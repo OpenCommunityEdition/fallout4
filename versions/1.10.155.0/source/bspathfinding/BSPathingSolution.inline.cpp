@@ -1,5 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSPathingSolution.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSPathingSolution;
+class __declspec(dllexport) BSPathingGoal;
+
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
@@ -7,6 +10,7 @@
 #include "bscore/bstsingleton.h"
 #include "bscore/bstsmallarray.h"
 #include "bscore/bststatichashmap.h"
+#include "bspathfinding/bspathinggoal.h"
 #include "bspathfinding/bspathingnode.h"
 #include "bspathfinding/bspathingsolution.h"
 #include "bspathfinding/bspathingstream.h"
@@ -50,6 +54,8 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCrea
 template bool BSTArrayConstIterator<BSVirtualPathingNode>::operator!=(BSTArrayConstIterator<BSVirtualPathingNode> const &) const;
 template BSPathingNode & BSTArray<BSPathingNode, BSScrapArrayAllocator>::operator[](unsigned int);
 template BSPathingNode const & BSTArray<BSPathingNode, BSScrapArrayAllocator>::operator[](unsigned int) const;
+template BSVirtualPathingNode const & BSTArrayConstIterator<BSVirtualPathingNode>::operator*() const;
+template BSTArrayConstIterator<BSVirtualPathingNode> & BSTArrayConstIterator<BSVirtualPathingNode>::operator++();
 template unsigned int BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112>>::Add(BSVirtualPathingNode const &);
 template BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingSolution> const *, ::BSTScatterTableDefaultKVStorage> * StaticAllocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingSolution> const *, ::BSTScatterTableDefaultKVStorage>, 64>::Allocate(unsigned int) const;
 template void BSTArray<BSPathingNode *, BSScrapArrayAllocator>::Clear(bool);

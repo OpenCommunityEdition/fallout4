@@ -5,7 +5,7 @@
 
 namespace CreateNS_BSRotAccumTransfInterpolator {
 
-NiObject * Create() {
+NiObject *Create() {
     return BSRotAccumTransfInterpolator::CreateObject();
 }
 

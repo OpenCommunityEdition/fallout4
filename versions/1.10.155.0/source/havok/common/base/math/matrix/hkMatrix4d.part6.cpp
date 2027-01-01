@@ -234,50 +234,6 @@ bool hkMatrix4d::isOk() const
 }
 }   // namespace f4m_141a7e260
 
-// @f4 0x141a7e8f0
-// hkTransformd::set   hktransformd.inl:106
-namespace f4m_141a7e900 {
-struct hkQuadDouble64
-{
-    __m128d xy;
-    __m128d zw;
-};
-
-class hkVector4d
-{
-public:
-    hkQuadDouble64 m_quad;
-};
-
-class hkQuaterniond;
-
-class hkRotationd
-{
-public:
-    void set(const hkQuaterniond& quaternion);
-
-    hkVector4d m_col0;
-    hkVector4d m_col1;
-    hkVector4d m_col2;
-};
-
-class hkTransformd
-{
-public:
-    void set(const hkQuaterniond& q, const hkVector4d& t);
-
-    hkRotationd m_rotation;
-    hkVector4d m_translation;
-};
-
-// src: PC_PDB_2019 0x141a7e900
-void hkTransformd::set(const hkQuaterniond& q, const hkVector4d& t)
-{
-    m_rotation.set(q);
-    m_translation = t;
-}
-}   // namespace f4m_141a7e900
-
 // @f4 0x141a7e970
 // hkMatrix4UtilImpl<double>::setInverse   hkmatrix4util.inl:119
 namespace f4m_141a7e980 {

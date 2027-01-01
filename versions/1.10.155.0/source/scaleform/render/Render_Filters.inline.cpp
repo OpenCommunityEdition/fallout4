@@ -1,6 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Render_Filters.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace Scaleform { namespace Render { class __declspec(dllexport) Filter; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) CacheAsBitmapFilter; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) DisplacementMapFilter; } }
 
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
@@ -26,6 +28,8 @@ template bool Scaleform::Ptr<Scaleform::Render::Filter>::operator==(Scaleform::R
 template Scaleform::Ptr<Scaleform::Render::Filter> & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Ptr<Scaleform::Render::Filter>, Scaleform::AllocatorGH<Scaleform::Ptr<Scaleform::Render::Filter>, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
 template Scaleform::Ptr<Scaleform::Render::Filter> const & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Ptr<Scaleform::Render::Filter>, Scaleform::AllocatorGH<Scaleform::Ptr<Scaleform::Render::Filter>, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64) const;
 template Scaleform::Ptr<Scaleform::Render::CacheAsBitmapFilter>::operator Scaleform::Render::CacheAsBitmapFilter *() const;
+template Scaleform::Render::CacheAsBitmapFilter * Scaleform::Ptr<Scaleform::Render::CacheAsBitmapFilter>::operator->() const;
+template Scaleform::Render::Filter * Scaleform::Ptr<Scaleform::Render::Filter>::operator->() const;
 template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Ptr<Scaleform::Render::Filter>, Scaleform::AllocatorGH<Scaleform::Ptr<Scaleform::Render::Filter>, 2>, Scaleform::ArrayDefaultPolicy>>::Clear();
 template void Scaleform::ConstructorMov<Scaleform::Ptr<Scaleform::Render::Filter>>::Construct(void *);
 template void Scaleform::ConstructorMov<Scaleform::Ptr<Scaleform::Render::Filter>>::Construct(void *, Scaleform::Ptr<Scaleform::Render::Filter> const &);

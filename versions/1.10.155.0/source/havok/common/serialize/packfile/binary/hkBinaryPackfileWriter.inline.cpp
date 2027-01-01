@@ -22,6 +22,7 @@ template char const * hkPointerMap<void const *, char const *, hkContainerHeapAl
 template void const * hkPointerMap<void const *, char const *, hkContainerHeapAllocator>::LoadCast<void const *>(unsigned __int64);
 template void hkArrayUtil::construct<hkRelocationInfo::Global>(hkRelocationInfo::Global *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::construct<hkRelocationInfo::Import>(hkRelocationInfo::Import *, int, hkTrait::TraitBool<1>);
+template void hkArrayUtil::construct<hkRelocationInfo>(hkRelocationInfo *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithCopy<hkRelocationInfo::Local>(hkRelocationInfo::Local *, int, hkRelocationInfo::Local const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkRelocationInfo>(hkRelocationInfo *, int, hkTrait::TraitBool<0>);
 template void hkMemUtil::memCpyOneAligned<32, 8>(void *, void const *);
@@ -47,6 +48,7 @@ template hkResult hkArrayBase<hkPackfileSectionHeader>::_reserve(hkMemoryAllocat
 template hkResult hkArrayBase<hkRelocationInfo>::_reserve(hkMemoryAllocator &, int);
 template void hkArrayBase<char>::_setSize(hkMemoryAllocator &, int, char const &);
 template void hkArrayBase<hkRelocationInfo::Global>::_setSize(hkMemoryAllocator &, int);
+template void hkArrayBase<hkRelocationInfo>::_setSize(hkMemoryAllocator &, int);
 template hkRelocationInfo::Local * hkArrayBase<hkRelocationInfo::Local>::begin();
 template hkPackfileSectionHeader * hkArrayBase<hkPackfileSectionHeader>::begin();
 template void hkArrayBase<hkRelocationInfo>::clear();
@@ -69,6 +71,7 @@ template void hkArray<hkRelocationInfo::Local, hkContainerHeapAllocator>::pushBa
 template void hkArrayBase<hkRelocationInfo::Global>::removeAt(int);
 template void hkArray<char, hkContainerHeapAllocator>::setSize(int, char const &);
 template void hkArray<hkRelocationInfo::Global, hkContainerHeapAllocator>::setSize(int);
+template void hkArray<hkRelocationInfo, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hkRelocationInfo::Finish, hkContainerHeapAllocator>::swap(hkArray<hkRelocationInfo::Finish, hkContainerHeapAllocator> &);
 template void hkArray<hkRelocationInfo::Global, hkContainerHeapAllocator>::swap(hkArray<hkRelocationInfo::Global, hkContainerHeapAllocator> &);
 template void hkArray<hkRelocationInfo::Import, hkContainerHeapAllocator>::swap(hkArray<hkRelocationInfo::Import, hkContainerHeapAllocator> &);

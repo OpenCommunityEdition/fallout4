@@ -61,6 +61,7 @@ template hkRefPtr<hkbBoneWeightArray>::~hkRefPtr();
 template hkbBlenderGeneratorChild *& hkArrayBase<hkbBlenderGeneratorChild *>::operator[](int);
 template hkbGeneratorSyncInfo *& hkArrayBase<hkbGeneratorSyncInfo *>::operator[](int);
 template hkbBlenderGenerator::ChildInternalState & hkArrayBase<hkbBlenderGenerator::ChildInternalState>::operator[](int);
+template hkbBoneWeightArray * hkRefPtr<hkbBoneWeightArray>::operator->() const;
 template void hkArrayBase<hkbBlenderGeneratorChild *>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkbGenerator *>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkbGeneratorSyncInfo *>::_clearAndDeallocate(hkMemoryAllocator &);

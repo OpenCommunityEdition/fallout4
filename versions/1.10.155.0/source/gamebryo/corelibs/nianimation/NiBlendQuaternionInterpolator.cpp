@@ -24,7 +24,7 @@ bool NiBlendQuaternionInterpolator::Update(float fTime, NiObjectNET *pkInterpTar
 
 namespace CreateNS_NiBlendQuaternionInterpolator {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiBlendQuaternionInterpolator::CreateObject();
 }
 

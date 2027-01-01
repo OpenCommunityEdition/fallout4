@@ -24,6 +24,10 @@ template bool BSTArrayConstIterator<BSTEventSink<HUDInventoryChangeMessageEvent>
 template bool BSTArrayConstIterator<HUDInventoryChangeMessageEvent>::operator!=(BSTArrayConstIterator<HUDInventoryChangeMessageEvent> const &) const;
 template HUDInventoryChangeMessageEvent & BSTArray<HUDInventoryChangeMessageEvent, BSTSmallArrayHeapAllocator<96>>::operator[](unsigned int);
 template HUDInventoryChangeMessageEvent const & BSTArray<HUDInventoryChangeMessageEvent, BSTSmallArrayHeapAllocator<96>>::operator[](unsigned int) const;
+template BSTEventSink<HUDInventoryChangeMessageEvent> *& BSTArrayIterator<BSTEventSink<HUDInventoryChangeMessageEvent> *>::operator*() const;
+template HUDInventoryChangeMessageEvent & BSTArrayIterator<HUDInventoryChangeMessageEvent>::operator*() const;
+template BSTArrayIterator<BSTEventSink<HUDInventoryChangeMessageEvent> *> & BSTArrayIterator<BSTEventSink<HUDInventoryChangeMessageEvent> *>::operator++();
+template BSTArrayIterator<HUDInventoryChangeMessageEvent> & BSTArrayIterator<HUDInventoryChangeMessageEvent>::operator++();
 template unsigned int BSTArray<HUDInventoryChangeMessageEvent, BSTSmallArrayHeapAllocator<96>>::Add(HUDInventoryChangeMessageEvent const &);
 template unsigned int BSTArray<HUDInventoryChangeMessageEvent, BSTSmallArrayHeapAllocator<96>>::AddUninitialized();
 template void BSTArray<HUDInventoryChangeMessageEvent, BSTSmallArrayHeapAllocator<96>>::Clear(bool);

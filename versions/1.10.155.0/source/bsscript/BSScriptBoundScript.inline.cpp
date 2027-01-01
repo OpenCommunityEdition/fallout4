@@ -15,6 +15,7 @@ namespace BSScript { class __declspec(dllexport) BoundScript; }
 #include "bssystem/bsfixedstring.h"
 
 template void BSSwap<BSTScatterTableEntry<BSFixedString, BSScript::BoundScript::SimpleValue, ::BSTScatterTableDefaultKVStorage> *>(BSTScatterTableEntry<BSFixedString, BSScript::BoundScript::SimpleValue, ::BSTScatterTableDefaultKVStorage> *&, BSTScatterTableEntry<BSFixedString, BSScript::BoundScript::SimpleValue, ::BSTScatterTableDefaultKVStorage> *&);
+template void BSSwap<BSFixedString>(BSFixedString &, BSFixedString &);
 template void BSSwap<__int64>(__int64 &, __int64 &);
 template void BSTBTreePolicy<BSFixedString, BSFixedString, BSTScrapSet<BSFixedString>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::ClearEachImpl<BSTBTreePolicy<BSFixedString, BSFixedString, BSTScrapSet<BSFixedString>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(BSTBTreePolicy<BSFixedString, BSFixedString, BSTScrapSet<BSFixedString>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &, bool);
 template void BSTBTreePolicy<BSFixedString, BSFixedString, BSTScrapSet<BSFixedString>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::ClearNode<BSTBTreePolicy<BSFixedString, BSFixedString, BSTScrapSet<BSFixedString>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(BSTBTreePolicy<BSFixedString, BSFixedString, BSTScrapSet<BSFixedString>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node **, BSTBTreePolicy<BSFixedString, BSFixedString, BSTScrapSet<BSFixedString>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &, bool);

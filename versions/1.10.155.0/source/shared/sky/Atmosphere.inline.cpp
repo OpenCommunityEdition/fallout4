@@ -15,6 +15,7 @@ class __declspec(dllexport) NiFogProperty;
 template NiPointer<BSFogProperty>::NiPointer();
 template NiPointer<BSFogProperty>::~NiPointer();
 template NiPointer<BSFogProperty> & NiPointer<BSFogProperty>::operator=(BSFogProperty *);
+template BSFogProperty * NiPointer<BSFogProperty>::operator->() const;
 template BSFogProperty * NiPointer<BSFogProperty>::Acquire(BSFogProperty *);
 template void NiPointer<BSFogProperty>::Release(BSFogProperty *);
 template void NiTFlags<unsigned short, NiFogProperty>::SetBit(bool, unsigned short);

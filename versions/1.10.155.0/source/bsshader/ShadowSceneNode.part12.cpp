@@ -3308,33 +3308,6 @@ int CompareLightLum_f(const void* left, const void* right)
 }
 }   // namespace f4m_1428140a0
 
-// @f4 0x142814200
-// <lambda_79393ea8af8dc5740c9efafae1f5e40e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_142814210 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_79393ea8_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_142814210
-
-// @f4 0x142814220
-// <lambda_79393ea8af8dc5740c9efafae1f5e40e>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_142814230 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_79393ea8(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1458d0800, apArg);
-	return true;
-}
-}   // namespace f4m_142814230
-
 // @f4 0x142814510
 // `anonymous namespace'::AddFadeNodeHelper<1>   shadowscenenode.cpp:2240
 namespace f4m_142814520 {
@@ -3682,21 +3655,6 @@ const NiRTTI* ShadowSceneNode::GetRTTI() const
     return &ShadowSceneNode_ms_RTTI;
 }
 }   // namespace f4m_142817800
-
-// @f4 0x142817870
-// NiCullingProcess::IsExactKindOf   nicullingprocess.h:44
-namespace f4m_142817880 {
-class Object_142817880 {
-public:
-    virtual void* Get();  // slot 0
-};
-
-// True when slot 0 returns the given pointer.
-bool NiCullingProcess_IsExactKindOf(Object_142817880* object, void* expected)
-{
-    return object->Get() == expected;
-}
-}   // namespace f4m_142817880
 
 // @f4 0x142817890
 // NiCullingProcess::IsExactKindOf   nicullingprocess.h:44

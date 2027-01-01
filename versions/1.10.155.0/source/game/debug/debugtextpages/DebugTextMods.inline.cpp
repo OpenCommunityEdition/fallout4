@@ -6,9 +6,14 @@
 #include "game/ai/aiprocess.h"
 #ifdef BETAVERSION
 #include "bscore/bstarray.h"
+#include "bssystem/bstsmartpointer.h"
 #include "shared/formcomponents/bgskeywordform.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/misc/bgsinventorylist.h"
+#include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #endif
 
+#ifdef BETAVERSION
+template TBO_InstanceData & BSTSmartPointer<TBO_InstanceData, ::BSTSmartPointerIntrusiveRefCount>::operator*() const;
+#endif

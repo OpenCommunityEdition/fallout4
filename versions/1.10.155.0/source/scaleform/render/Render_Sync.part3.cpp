@@ -6,26 +6,6 @@
 #include <atomic>
 #include <math.h>
 
-// @f4 0x142326650
-// Scaleform::Render::Fence::Fence   render_sync.h:128
-namespace f4m_142326660 {
-struct Object
-{
-	unsigned __int64 u0;
-	unsigned short u8;
-	unsigned char ua;
-};
-
-
-Object* Render_Fence_ctor(Object* apThis)
-{
-	apThis->u0 = 0;
-	apThis->ua = 0;
-	apThis->u8 = 1;
-	return apThis;
-}
-}   // namespace f4m_142326660
-
 // @f4 0x142326670
 // Scaleform::Render::FenceFrame::FenceFrame   render_sync.h:158
 namespace f4m_142326680 {
@@ -433,24 +413,6 @@ bool FUN_142326a20_Entry::Render_FenceImpl_op_greater(const FUN_142326a20_Entry*
     return key > other->key;
 }
 }   // namespace f4m_142326a20
-
-// @f4 0x142326aa0
-// Scaleform::ListAllocBase<Scaleform::Render::Fence,127,Scaleform::AllocatorLH<Scaleform::Render::Fence,2> >::Alloc   sf_listalloc.h:122
-namespace f4m_142326ab0 {
-uint64_t Scaleform_ListAllocBase_allocate();
-
-void Scaleform_ListAllocBase_Alloc()
-{
-    const uint64_t callResult1 = Scaleform_ListAllocBase_allocate();
-    if (callResult1 == 0) {
-        return;
-    }
-    *reinterpret_cast<uint64_t*>(callResult1) = 0;
-    *reinterpret_cast<uint8_t*>(callResult1 + 0xa) = 0;
-    *reinterpret_cast<uint16_t*>(callResult1 + 0x8) = static_cast<uint16_t>(1);
-    return;
-}
-}   // namespace f4m_142326ab0
 
 // @f4 0x142326ad0
 // Scaleform::ListAllocBase<Scaleform::Render::FenceFrame,127,Scaleform::AllocatorLH<Scaleform::Render::FenceFrame,2> >::Alloc   sf_listalloc.h:122

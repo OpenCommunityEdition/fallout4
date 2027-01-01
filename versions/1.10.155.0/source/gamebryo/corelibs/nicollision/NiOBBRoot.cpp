@@ -4,6 +4,10 @@
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 
+NiOBBRoot::~NiOBBRoot() {
+    delete m_pTree;
+}
+
 bool NiOBBRoot::TestCollision(NiOBBRoot *pTestRoot, NiAVObject *pThisObj, NiAVObject *pOtherObj, int iMaxDepth, int iTestMaxDepth) {
     if (this == pTestRoot || !pTestRoot)
         return false;

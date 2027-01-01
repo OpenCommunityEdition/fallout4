@@ -352,51 +352,6 @@ bool BSTArray<BSPathingLocation, BSTArrayHeapAllocator>::CopyTo<BSPathingLocatio
 }
 }   // namespace f4m_14078f940
 
-// @f4 0x14078fb70
-// AutoRegisterPathBuilderFactory<PathingRequestClosestGoal,PathingRequestClosestGoal::PathBuilder>::AutoRegisterPathBuilderFactory<PathingRequestClosestGoal,PathingRequestClosestGoal::PathBuilder>   bspathfind.h:553
-namespace f4m_14078fb80 {
-class PathingRequestClosestGoal
-{
-public:
-    struct PathBuilder;
-};
-
-char* BSTSingletonImplicit_QInstance_2();
-void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
-bool BSTScatterTableKernel_SetAt(char* registry, void* entries, unsigned int hash, unsigned int* key, void** factory, bool* inserted);
-void BSTScatterTableBase_Rehash(char* registry);
-
-// src: RTTI (AutoRegisterPathBuilderFactory<PathingRequestClosestGoal, PathingRequestClosestGoal::PathBuilder>)
-template <class Request, class Builder>
-class AutoRegisterPathBuilderFactory
-{
-public:
-    AutoRegisterPathBuilderFactory(unsigned int typeId);
-    virtual ~AutoRegisterPathBuilderFactory();
-    virtual void* CreateBuilder();
-};
-
-// Registers the factory under its type id, growing the registry until the
-// insert succeeds.
-template <class Request, class Builder>
-AutoRegisterPathBuilderFactory<Request, Builder>::AutoRegisterPathBuilderFactory(unsigned int typeId)
-{
-    const unsigned int key = typeId;
-    void* factory = this;
-    char* registry = BSTSingletonImplicit_QInstance_2() + 8;
-    unsigned int hashOut;
-    BSCRC32_GenerateCRC_2(&hashOut, key, 0);
-    const unsigned int hash = hashOut;
-    bool inserted;
-    while (!BSTScatterTableKernel_SetAt(registry, *(void**)(registry + 0x618), hash, &typeId, &factory, &inserted))
-    {
-        BSTScatterTableBase_Rehash(registry);
-    }
-}
-
-template AutoRegisterPathBuilderFactory<PathingRequestClosestGoal, PathingRequestClosestGoal::PathBuilder>::AutoRegisterPathBuilderFactory(unsigned int);
-}   // namespace f4m_14078fb80
-
 // @f4 0x14078fff0
 // BSScrapArray<BSPathingSolution>::~BSScrapArray<BSPathingSolution>
 namespace f4m_140790000 {
@@ -474,40 +429,6 @@ void Owner::PathingRequestClosestGoal_dtor() {
     PathingRequest_dtor(this);
 }
 }   // namespace f4m_140790170
-
-// @f4 0x1407902f0
-// AutoRegisterPathBuilderFactory<PathingRequestClosestGoal,PathingRequestClosestGoal::PathBuilder>::`scalar deleting destructor'
-namespace f4m_140790300 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142c69d00;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PathBuilderFactory {
-    void* vtable;
-};
-
-// Stores the factory base vtable, then frees the object when the low flag bit is set.
-void* AutoRegisterPathBuilderFactory_scalar_deleting_destructor(PathBuilderFactory* object, uint32_t flags)
-{
-    object->vtable = &DAT_142c69d00;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
-}
-}   // namespace f4m_140790300
 
 // @f4 0x1407903e0
 // PathingRequestClosestGoal::`scalar deleting destructor'

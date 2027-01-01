@@ -876,34 +876,6 @@ bool BSFlattenedBoneRef::BSFlattenedBoneRef_GetParent(BSFlattenedBoneRef *arOutP
 }
 }   // namespace f4m_14284bfc0
 
-// @f4 0x14284c1c0
-// BSParticleShaderProperty::GetWorldSpace   bsparticleshaderproperty.h:118
-namespace f4m_14284c1d0 {
-// The object this accessor reads from; the byte it returns sits at 0x70.
-struct Rec14284c1d0 {
-    uint64_t unk00;   // 0x00
-    uint64_t unk08;   // 0x08
-    uint64_t unk10;   // 0x10
-    uint64_t unk18;   // 0x18
-    uint64_t unk20;   // 0x20
-    uint64_t unk28;   // 0x28
-    uint64_t unk30;   // 0x30
-    uint64_t unk38;   // 0x38
-    uint64_t unk40;   // 0x40
-    uint64_t unk48;   // 0x48
-    uint64_t unk50;   // 0x50
-    uint64_t unk58;   // 0x58
-    uint64_t unk60;   // 0x60
-    uint64_t unk68;   // 0x68
-    uint8_t unk70;    // 0x70
-};
-
-uint8_t BSParticleShaderProperty_GetWorldSpace(Rec14284c1d0* self)
-{
-    return self->unk70;
-}
-}   // namespace f4m_14284c1d0
-
 // @f4 0x142b4bfb0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162
 namespace f4m_142b4bfc0 {

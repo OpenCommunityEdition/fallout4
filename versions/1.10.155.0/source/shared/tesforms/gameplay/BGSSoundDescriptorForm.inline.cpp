@@ -1,7 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSSoundDescriptorForm.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSSoundDescriptor;
+class __declspec(dllexport) BSISoundDescriptor;
 
+#include "bsaudio/bsisounddescriptor.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstset.h"

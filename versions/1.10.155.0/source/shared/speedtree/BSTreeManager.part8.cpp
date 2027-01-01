@@ -694,26 +694,6 @@ void BSTreeNodeUtils_Iterate(ItemArray& a_items, UpdateContext& a_context)
 }
 }   // namespace f4m_140697950
 
-// @f4 0x140697c70
-// BSFadeNodeCuller::BSFadeNodeCuller   bsfadenodeculler.h:47
-namespace f4m_140697c80 {
-extern char DAT_142cebd28;
-
-struct VtableObject {
-    void* vtable;
-};
-
-void NiCullingProcess_ctor(VtableObject* object);
-
-// Initializes the base part, then stores this type's vtable.
-VtableObject* BSFadeNodeCuller_ctor(VtableObject* object)
-{
-    NiCullingProcess_ctor(object);
-    object->vtable = &DAT_142cebd28;
-    return object;
-}
-}   // namespace f4m_140697c80
-
 // @f4 0x140697ca0
 // BaseTreeData::BaseTreeData   tesobjecttree_defs.h:95
 namespace f4m_140697cb0 {

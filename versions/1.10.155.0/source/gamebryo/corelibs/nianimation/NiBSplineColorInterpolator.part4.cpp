@@ -247,25 +247,6 @@ void NiBSplineColorInterpolator::NiBSplineColorInterpolator_SaveBinary(NiStream&
 }
 }   // namespace f4m_141c364e0
 
-// @f4 0x141c36650
-// NiBSplineColorInterpolator::NiBSplineColorInterpolator   nibsplinecolorinterpolator.cpp:27
-namespace f4m_141c36660 {
-extern uint8_t DAT_142e20a08[];
-void NiBSplineInterpolator_ctor(uint64_t, uint64_t, uint64_t);
-
-uint64_t *
-NiBSplineColorInterpolator_ctor(uint64_t *argument1,uint64_t argument2,uint32_t argument3,uint64_t argument4)
-
-{
-  NiBSplineInterpolator_ctor((uint64_t)(argument1),(uint64_t)(argument2),(uint64_t)(argument4));
-  *argument1 = (uint64_t)DAT_142e20a08;
-  argument1[6] = 0;
-  argument1[7] = 0;
-  *(uint32_t *)(argument1 + 8) = argument3;
-  return argument1;
-}
-}   // namespace f4m_141c36660
-
 // @f4 0x141c366a0
 // NiBSplineColorInterpolator::NiBSplineColorInterpolator   nibsplinecolorinterpolator.cpp:34
 namespace f4m_141c366b0 {
@@ -438,30 +419,6 @@ bool CheckObject_IsEmpty(CheckObject* self, uint16_t id)
     return false;
 }
 }   // namespace f4m_141c368b0
-
-// @f4 0x141c369b0
-// NiBSplineColorInterpolator::`scalar deleting destructor'
-namespace f4m_141c369c0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiBSplineInterpolator_dtor(void*, int);
-
-void* NiBSplineColorInterpolator_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiBSplineInterpolator_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c369c0
 
 // @f4 0x142af1600
 // `dynamic initializer for 'NiBSplineColorInterpolator::ms_RTTI''   nibsplinecolorinterpolator.cpp:20

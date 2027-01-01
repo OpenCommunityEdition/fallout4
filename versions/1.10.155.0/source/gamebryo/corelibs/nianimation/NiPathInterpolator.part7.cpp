@@ -1624,34 +1624,6 @@ void* NiKeyBasedInterpolator_GetChannelTimeRange(void* a, uint16_t b, float* c, 
 void* NiPathInterpolator_GetActiveTimeRangeImpl(void* a, float* b, float* c) { return NiKeyBasedInterpolator_GetChannelTimeRange(a, 1, b, c); }
 }   // namespace f4m_141c23490
 
-// @f4 0x141c236c0
-// NiPosData::NiPosData   niposdata.inl:17
-namespace f4m_141c236d0 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x8];
-	unsigned int u10;
-	char pad14[0x4];
-	unsigned __int64 u18;
-	unsigned int u20;
-	unsigned char u24;
-};
-extern void* DAT_142e1d818[];
-void NiObject_ctor(Object* apThis);
-
-Object* NiPosData_ctor(Object* apThis)
-{
-	NiObject_ctor(apThis);
-	apThis->pVtable = DAT_142e1d818;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	apThis->u24 = 0;
-	return apThis;
-}
-}   // namespace f4m_141c236d0
-
 // @f4 0x141c23780
 // NiPathInterpolator::`scalar deleting destructor'
 namespace f4m_141c23790 {
@@ -1675,30 +1647,6 @@ void* NiPathInterpolator_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_141c23790
-
-// @f4 0x141c237e0
-// NiPosData::`scalar deleting destructor'
-namespace f4m_141c237f0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiPosData_dtor(void*, int);
-
-void* NiPosData_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiPosData_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c237f0
 
 // @f4 0x141c23b70
 // NiPathInterpolator::SetConstVelocity   nipathinterpolator.inl:101

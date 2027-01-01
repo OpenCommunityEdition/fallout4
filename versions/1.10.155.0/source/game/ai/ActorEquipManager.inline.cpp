@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for ActorEquipManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace ActorEquipManagerEvent { struct __declspec(dllexport) Event; }
+struct __declspec(dllexport) ObjectEquipParams;
 class __declspec(dllexport) PlayerCharacter;
 class __declspec(dllexport) BGSInventoryEquipSlots;
 class __declspec(dllexport) PipboyManager;
@@ -40,6 +42,8 @@ template BSTArrayIterator<BSTEventSink<ActorEquipManagerEvent::Event> *>::BSTArr
 template BSTArrayConstIterator<BSTEventSink<ActorEquipManagerEvent::Event> *>::~BSTArrayConstIterator();
 template BSTArrayIterator<BSTEventSink<ActorEquipManagerEvent::Event> *>::~BSTArrayIterator();
 template bool BSTArrayConstIterator<BSTEventSink<ActorEquipManagerEvent::Event> *>::operator!=(BSTArrayConstIterator<BSTEventSink<ActorEquipManagerEvent::Event> *> const &) const;
+template BSTEventSink<ActorEquipManagerEvent::Event> *& BSTArrayIterator<BSTEventSink<ActorEquipManagerEvent::Event> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<ActorEquipManagerEvent::Event> *> & BSTArrayIterator<BSTEventSink<ActorEquipManagerEvent::Event> *>::operator++();
 template void BSTEventSource<ActorEquipManagerEvent::Event>::Notify(ActorEquipManagerEvent::Event const &);
 template TESBoundObject::InstanceData const * BGSObjectInstanceT<TESBoundObject>::QInstanceData() const;
 template BSTArrayIterator<BSTEventSink<ActorEquipManagerEvent::Event> *> BSTArray<BSTEventSink<ActorEquipManagerEvent::Event> *, BSTArrayHeapAllocator>::begin();

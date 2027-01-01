@@ -5795,27 +5795,6 @@ bool lambda_ffc574ff_op_call(const uint32_t& key, void* const& item)
 }
 }   // namespace f4m_140623ff0
 
-// @f4 0x140624060
-// <lambda_cbf5f4518fe6ee95155a863b831af0d0>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140624070 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_3(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_cbf5f451_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_3(&DAT_1438ccfd0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140624070
-
 // @f4 0x1406240f0
 // <lambda_088e6daaf470c6cd64a817836609b9f6>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_140624100 {
@@ -5843,72 +5822,6 @@ bool lambda_088e6daa(void* const& item)
     return true;
 }
 }   // namespace f4m_140624120
-
-// @f4 0x140624160
-// <lambda_85a41eeeff7a417584ce020785100d39>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140624170 {
-// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
-// dispatcher's sink, then reports success.
-
-struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
-extern Dispatcher* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(DispatchSink* sink, Record* record);
-
-bool lambda_85a41eee_op_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
-    Dispatcher* dispatcher = DAT_1438ccfd0;
-    uint32_t kind = record->flags & 0x70000000;
-    if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(&dispatcher->sink, record);
-        record->flags;
-    }
-    return true;
-}
-}   // namespace f4m_140624170
-
-// @f4 0x1406241b0
-// <lambda_85a41eeeff7a417584ce020785100d39>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1406241c0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_85a41eee(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1406241c0
 
 // @f4 0x140624c00
 // BSTScatterTableBase<BSTScatterTableTraits<TESTopicInfo const *,enum CHARISMA_CHALLENGE_SUCCESS,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESTopicInfo const *>,BSTScatterTableHea   bstscattertable.h:1505
@@ -6046,136 +5959,6 @@ void ChallengeTable::BSTScatterTableBase_ForEachImpl<SaveChallenges>(SaveChallen
     }
 }
 }   // namespace f4m_140624c10
-
-// @f4 0x1406258e0
-// BSTScatterTableBase<BSTScatterTableTraits<TESTopicInfo const *,BGSLocalizedString,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESTopicInfo const *>,BSTScatterTableHeapAllocator<BS   bstscattertable.h:962
-namespace f4m_1406258f0 {
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-struct HashMapValue_1406258f0 {
-    uint64_t data;
-};
-
-void BSFixedStringCS_dtor(HashMapValue_1406258f0* value);
-
-struct HashMapEntry_1406258f0 {
-    uint64_t key;
-    HashMapValue_1406258f0 value;
-    HashMapEntry_1406258f0* next;
-};
-
-struct HashMap_1406258f0 {
-    uint32_t unk00;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-    uint64_t unk10;
-    HashMapEntry_1406258f0* sentinel;
-    HashMapEntry_1406258f0* entries;
-};
-
-typedef void (*HashMapEntryVisitor)(HashMapEntry_1406258f0* entry, HashMapValue_1406258f0* value);
-
-void BSTScatterTableBase_KillTable_9(HashMap_1406258f0* map, HashMapEntryVisitor visitor, bool freeEntries)
-{
-    HashMapEntry_1406258f0* entries = map->entries;
-    if (entries) {
-        uint32_t count = map->capacity;
-        while (count != 0) {
-            --count;
-            if (entries->next) {
-                visitor(entries, &entries->value);
-                entries->next = 0;
-                BSFixedStringCS_dtor(&entries->value);
-            }
-            ++entries;
-        }
-        if (freeEntries) {
-            HashMapEntry_1406258f0* block = map->entries;
-            if (DAT_1438cce00 != 2) {
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            }
-            DAT_1438cc980.Deallocate(block, false);
-            map->capacity = 0;
-            map->entries = 0;
-        }
-    } else {
-        map->capacity = 0;
-    }
-    map->freeCount = map->capacity;
-    map->freeOffset = map->capacity;
-}
-}   // namespace f4m_1406258f0
-
-// @f4 0x1406259c0
-// BSTScatterTableBase<BSTScatterTableTraits<TESTopicInfo const *,BSFixedString,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESTopicInfo const *>,BSTScatterTableHeapAllocator<BSTScat   bstscattertable.h:962
-namespace f4m_1406259d0 {
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
-
-static inline void HeapFree(void* memory) {
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    DAT_1438cc980.Deallocate(memory, false);
-}
-
-class BSFixedString {
-public:
-    ~BSFixedString() throw();
-    const char* data;
-};
-
-struct Entry {
-    uint64_t unk00;
-    BSFixedString name;
-    void* value;
-};
-
-typedef void (*EntryCallback)(Entry* entry, BSFixedString* name);
-
-class EntryTable {
-public:
-    void Clear(EntryCallback callback, bool freeMemory);
-    uint32_t unk00;
-    uint32_t count;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint64_t unk10;
-    uint64_t unk18;
-    Entry* entries;
-};
-
-void EntryTable::Clear(EntryCallback callback, bool freeMemory)
-{
-    Entry* e = entries;
-    if (e) {
-        uint32_t n = count;
-        if (n) {
-                    do {
-                --n;
-                if (e->value) {
-                    callback(e, &e->name);
-                    e->value = 0;
-                    e->name.~BSFixedString();
-                }
-                ++e;
-            } while (n);
-        }
-        if (freeMemory) {
-            HeapFree(entries);
-            count = 0;
-            entries = 0;
-        }
-    } else {
-        count = 0;
-    }
-    unk08 = count;
-    unk0c = count;
-}
-}   // namespace f4m_1406259d0
 
 // @f4 0x140628340
 // REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::TopicResultCallBack>::ConcreteEventCallbackFactory<`anonymous namespace'::TopicResultCallBack>   tesobjectrefr_events.h:92
@@ -6770,17 +6553,6 @@ void InitIdentityMatrix_1429d88a0()
 }
 }   // namespace f4m_1429d88a0
 
-// @f4 0x1429d88f0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_1429d8900 {
-extern uint8_t destroy_MaxKeyValue_2;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_2(void) {
-    return atexit_f(&destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_1429d8900
-
 // @f4 0x1429d8900
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
 namespace f4m_1429d8910 {
@@ -6940,18 +6712,6 @@ void* init_AllSuccessChallengeMap(void) {
     return atexit_f(&destroy_AllSuccessChallengeMap);
 }
 }   // namespace f4m_1429d8a00
-
-// @f4 0x1429d8a40
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429d8a50 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429d8a50
 
 // @f4 0x1429d8a50
 // `anonymous namespace'::`dynamic initializer for 'InfoMapLock''   testopicinfo.cpp:80
@@ -7124,16 +6884,6 @@ void destroy_HandleEntries()
     }
 }
 }   // namespace f4m_142b6fca0
-
-// @f4 0x142b6fd00
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142b6fd10 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_5()
-{
-}
-}   // namespace f4m_142b6fd10
 
 // @f4 0x142b6fd10
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr

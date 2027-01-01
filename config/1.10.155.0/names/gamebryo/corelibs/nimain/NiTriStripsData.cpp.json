@@ -62,7 +62,6 @@
 "?NiTriBasedGeomData_ctor@f4m_141bd6b10@@YAXPEAUNiTriBasedGeomData@1@GV?$TPtrAllocation@UNiPoint3@f4m_141bd6b10@@@NiGeometryData@1@1V?$TPtrAllocation@UNiColorA@f4m_141bd6b10@@@41@V?$TPtrAllocation@UNiPoint2@f4m_141bd6b10@@@41@GW4DataFlags@41@G@Z": "??0NiTriBasedGeomData@@IEAA@GV?$TPtrAllocation@VNiPoint3@@@NiGeometryData@@0V?$TPtrAllocation@VNiColorA@@@2@V?$TPtrAllocation@VNiPoint2@@@2@GW4DataFlags@2@G@Z",
 "?NiTriBasedGeomData_ms_RTTI@f4m_142af0190@@3UTypeInfo@1@A": "?ms_RTTI@NiTriBasedGeomData@@2VNiRTTI@@B",
 "?NiTriStripsData_GetBlockAllocationSize@f4m_141bd7260@@YAHPEAUNiTriStripsData@1@@Z": "?GetBlockAllocationSize@NiTriStripsData@@UEBAIXZ",
-"?NiTriStripsData_GetStripLengthSum@f4m_141bd7400@@YAHPEBUObject_141bd7400@1@@Z": "?GetStripLengthSum@NiTriStripsData@@QEBAGXZ",
 "?NiTriStripsData_ms_RTTI@f4m_142af0190@@3UTypeRegistration@1@A": "?ms_RTTI@NiTriStripsData@@2VNiRTTI@@B",
 "?Replace@NiTriStripsData@f4m_141bd70b0@@QEAAXGPEAG0@Z": "?Replace@NiTriStripsData@@QEAAXGPEAG0@Z",
 "?SaveBinary@NiTriBasedGeomData@f4m_141bd6740@@UEAAXAEAVNiStream@2@@Z": "?SaveBinary@NiTriBasedGeomData@@UEAAXAEAVNiStream@@@Z",

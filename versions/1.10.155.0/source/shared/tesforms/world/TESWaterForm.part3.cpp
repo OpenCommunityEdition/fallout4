@@ -1899,33 +1899,6 @@ void* TESWaterForm_scalar_deleting_destructor(void* object, uint32_t flags)
 }
 }   // namespace f4m_14048b900
 
-// @f4 0x14048ba00
-// NiColorA::Linearize   nicolor.inl:307
-namespace f4m_14048ba10 {
-float powf_f(float, float);
-
-extern float DAT_142c5fdb4;
-
-uint64_t NiColorA_Linearize(uint64_t arg1, uint64_t arg2)
-{
-    const float value1 = DAT_142c5fdb4;
-    const float value2 = *reinterpret_cast<const float*>(arg1);
-    const float callResult1 = powf_f(value2, value1);
-    const float value4 = DAT_142c5fdb4;
-    *reinterpret_cast<float*>(arg2) = callResult1;
-    const float value6 = *reinterpret_cast<const float*>(arg1 + 0x4);
-    const float callResult2 = powf_f(value6, value4);
-    const float value8 = DAT_142c5fdb4;
-    *reinterpret_cast<float*>(arg2 + 0x4) = callResult2;
-    const float value10 = *reinterpret_cast<const float*>(arg1 + 0x8);
-    const float callResult3 = powf_f(value10, value8);
-    const uint32_t value12 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
-    *reinterpret_cast<float*>(arg2 + 0x8) = callResult3;
-    *reinterpret_cast<uint32_t*>(arg2 + 0xc) = value12;
-    return arg2;
-}
-}   // namespace f4m_14048ba10
-
 // @f4 0x1429ce820
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_1429ce830 {

@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 namespace Scaleform { namespace Render { class __declspec(dllexport) StrokeSorter; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) Stroker; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) StrokePath; } }
 
 #include "scaleform/render/render_containers.h"
 #include "scaleform/render/render_stroker.h"

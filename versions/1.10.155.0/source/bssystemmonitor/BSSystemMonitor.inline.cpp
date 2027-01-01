@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSSystemMonitor.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) BSSysMonFrameCaptured;
 namespace BSCoreUtils { struct __declspec(dllexport) StackTrace; }
 class __declspec(dllexport) BSSystemMonitorMessageModelInfoSendPacket;
 class __declspec(dllexport) BSSystemMonitorMessageTextureInfoSendPacket;
@@ -48,6 +49,8 @@ template BSTSingletonSDMBase<BSTSDMTraits<BSSystemMonitor, BSTSingletonSDMOpStat
 template BSTSingletonSDMOpStaticBuffer<BSSystemMonitor>::~BSTSingletonSDMOpStaticBuffer();
 template bool BSTArrayConstIterator<BSTEventSink<BSSysMonFrameCaptured> *>::operator!=(BSTArrayConstIterator<BSTEventSink<BSSysMonFrameCaptured> *> const &) const;
 template BSTEventSink<BSSysMonFrameCaptured> *const & BSTArray<BSTEventSink<BSSysMonFrameCaptured> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<BSSysMonFrameCaptured> *& BSTArrayIterator<BSTEventSink<BSSysMonFrameCaptured> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<BSSysMonFrameCaptured> *> & BSTArrayIterator<BSTEventSink<BSSysMonFrameCaptured> *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<BSSysMonFrameCaptured> *, BSTEventSink<BSSysMonFrameCaptured> *>::operator()(BSTEventSink<BSSysMonFrameCaptured> *const &, BSTEventSink<BSSysMonFrameCaptured> *const &) const;
 template unsigned int BSTArray<BSTEventSink<BSSysMonFrameCaptured> *, BSTArrayHeapAllocator>::Add(BSTEventSink<BSSysMonFrameCaptured> *const &);
 template void BSTLocklessQueue::PtrMultiProdCons<BSSystemMonitorMessageMemOps::MemOp, 2048, 0>::Add(BSSystemMonitorMessageMemOps::MemOp *);
@@ -79,15 +82,20 @@ template BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::BSTObje
 template BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(AddressSpaceInfo *, BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::Page *);
 template BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::Iterator const &);
 template BSTArray<AddressSpaceInfo::PAGE_STATE, BSScrapArrayAllocator>::~BSTArray();
+template BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
 template bool BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::Iterator::operator==(BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template bool BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::Iterator::operator!=(BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template AddressSpaceInfo::PAGE_STATE & BSTArray<AddressSpaceInfo::PAGE_STATE, BSScrapArrayAllocator>::operator[](unsigned int);
+template AddressSpaceInfo & BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
+template BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
 template BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 template void BSTArray<AddressSpaceInfo::PAGE_STATE, BSScrapArrayAllocator>::Clear(bool);
+template void BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
 template void BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
 template void BSTArray<AddressSpaceInfo::PAGE_STATE, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::End() const;
 template char const * BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::PageEnd(BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::Page const *);
 template AddressSpaceInfo const * BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::PageEndT(BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::Page const *);
 template bool BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::QEmpty() const;
+template void BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 #endif

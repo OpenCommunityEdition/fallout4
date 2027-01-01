@@ -1382,46 +1382,6 @@ bool hknpBSCustomCollisionFilter::IsCollisionEnabled(CFilter a, CFilter b) const
 }
 }   // namespace f4m_141d8b950
 
-// @f4 0x141d8ba50
-// bhkCollisionFilter::~bhkCollisionFilter
-namespace f4m_141d8ba60 {
-uint64_t BSFixedString_dtor(uint64_t);
-
-extern unsigned char DAT_142c4a7c0[];
-extern uint64_t DAT_1458e0ad8;
-
-uint64_t bhkCollisionFilter_dtor(uint64_t arg1)
-{
-    uint64_t loopValue9_1 = arg1 + 0x7b0;
-    uint32_t loopValue9_2 = 0x1f;
-    for (;;) {
-        loopValue9_1 = (loopValue9_1 - 8);
-        BSFixedString_dtor(loopValue9_1);
-        loopValue9_2 = (loopValue9_2 - 1);
-        if (static_cast<int32_t>(loopValue9_2) >= 0) {
-            continue;
-        } else {
-            loopValue9_1 = arg1 + 0x5b0;
-            loopValue9_2 = 0x3f;
-            uint64_t loopValue17_1 = loopValue9_1;
-            uint32_t loopValue17_2 = loopValue9_2;
-            for (;;) {
-                loopValue17_1 = (loopValue17_1 - 8);
-                BSFixedString_dtor(loopValue17_1);
-                loopValue17_2 = (loopValue17_2 - 1);
-                if (static_cast<int32_t>(loopValue17_2) >= 0) {
-                    continue;
-                } else {
-                    DAT_1458e0ad8 = 0;
-                    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142c4a7c0);
-                    return reinterpret_cast<uintptr_t>(DAT_142c4a7c0);
-                }
-            }
-        }
-    }
-}
-}   // namespace f4m_141d8ba60
-
 // @f4 0x141d8bad0
 // bhkCollisionFilter::`scalar deleting destructor'
 namespace f4m_141d8bae0 {

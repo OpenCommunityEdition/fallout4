@@ -4,6 +4,7 @@ class __declspec(dllexport) CFilter;
 class __declspec(dllexport) NiQuaternion;
 class __declspec(dllexport) NiRefObject;
 class __declspec(dllexport) hkAabb;
+struct __declspec(dllexport) hknpMotionId;
 class __declspec(dllexport) hkRefCountedProperties;
 class __declspec(dllexport) hknpCompressedHeightFieldShape;
 class __declspec(dllexport) hknpPhysicsSystemData;
@@ -139,6 +140,12 @@ template bool BSTArrayConstIterator<NiPointer<bhkNPCollisionObject>>::operator!=
 template hkRefPtr<hknpShape const> & BSTArray<hkRefPtr<hknpShape const>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template hknpBodyCinfo & hkArrayBase<hknpBodyCinfo>::operator[](int);
 template hkRefPtr<hknpShape>::operator hknpShape *() const;
+template NiCollisionObject * NiPointer<NiCollisionObject>::operator->() const;
+template hkObjectResource * hkRefPtr<hkObjectResource>::operator->() const;
+template NiPointer<bhkNPCollisionObject> const & BSTArrayConstIterator<NiPointer<bhkNPCollisionObject>>::operator*() const;
+template NiPointer<bhkNPCollisionObject> & BSTArrayIterator<NiPointer<bhkNPCollisionObject>>::operator*() const;
+template BSTArrayConstIterator<NiPointer<bhkNPCollisionObject>> & BSTArrayConstIterator<NiPointer<bhkNPCollisionObject>>::operator++();
+template BSTArrayIterator<NiPointer<bhkNPCollisionObject>> & BSTArrayIterator<NiPointer<bhkNPCollisionObject>>::operator++();
 template NiCollisionObject * NiPointer<NiCollisionObject>::Acquire(NiCollisionObject *);
 template bhkNPCollisionObject * NiPointer<bhkNPCollisionObject>::Acquire(bhkNPCollisionObject *);
 template unsigned int BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>::AddUninitialized();
@@ -205,6 +212,7 @@ template hknpShape * hkRefPtr<hknpShape>::val() const;
 template unsigned int hkHandle<unsigned int, 2147483647, hknpMotionIdBaseDiscriminant>::valueUnchecked() const;
 
 #ifdef BETAVERSION
+int (*phkMath_clamp_int_int_int)(int, int, int) = &hkMath::clamp<int, int, int>;
 template void hkRefPtr<hknpShape const>::operator delete(void *, void *);
 template int hkArrayBase<hknpBodyCinfo>::getSize() const;
 #endif

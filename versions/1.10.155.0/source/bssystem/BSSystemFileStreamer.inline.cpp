@@ -46,6 +46,7 @@ template BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigned int
 template BSTSingletonImplicit<BSSystemFileStreamer::Streamer>::~BSTSingletonImplicit();
 template BSTAtomicValue<unsigned __int64> & BSTAtomicValue<unsigned __int64>::operator=(unsigned __int64);
 template unsigned __int64 & BSTArray<unsigned __int64, BSTArrayHeapAllocator>::operator[](unsigned int);
+template unsigned __int64 BSTAtomicValue<unsigned __int64>::operator++();
 template unsigned __int64 BSTAtomicValue<unsigned __int64>::operator+=(unsigned __int64);
 template unsigned __int64 BSTAtomicValue<unsigned __int64>::Add(unsigned __int64);
 template void BSTLocklessQueue::PtrMultiProdCons<BSSystemFileStreamer::ControlRequest, 16384, 0>::Add(BSSystemFileStreamer::ControlRequest *);

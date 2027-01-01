@@ -12,6 +12,10 @@
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/bitfield/hkbitfield.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#include "havok/common/base/math/functions/hkmathfuncs.h"
+#endif
 
 template void hkBitFieldBase<hkBitFieldInplaceStorage<8>>::andWith<hkBitFieldInplaceStorage<8>>(hkBitFieldBase<hkBitFieldInplaceStorage<8>> const &);
 template void hkArrayUtil::construct<hkQsTransformf>(hkQsTransformf *, int, hkTrait::TraitBool<1>);
@@ -59,3 +63,13 @@ template void hkArray<short, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hkBool, hkContainerHeapAllocator>::setSize(int, hkBool const &);
 template void hkArray<hkQsTransformf, hkContainerHeapAllocator>::setSize(int);
 template hkBool hkLocalArray<hkBool>::wasReallocated() const;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+int (*phkMath_countBitsSet)(unsigned int) = &hkMath::countBitsSet;
+unsigned int (*phkMath_intInRange)(int, int, int) = &hkMath::intInRange;
+unsigned int (*phkBitFieldImpl_op_and)(unsigned int, unsigned int) = &hkBitFieldImpl::op_and;
+unsigned int (*phkBitFieldImpl_op_or)(unsigned int, unsigned int) = &hkBitFieldImpl::op_or;
+void (*phkBitFieldImpl_inplaceBitwiseOp_hkBitFieldInplaceStorage_8_hkBitFieldInplaceStorage_8_unsigned_int___cdecl_unsigned_int_unsigned_int)(hkBitFieldBase<hkBitFieldInplaceStorage<8> > &, const hkBitFieldBase<hkBitFieldInplaceStorage<8> > &, unsigned int (*)(unsigned int, unsigned int)) = &hkBitFieldImpl::inplaceBitwiseOp<hkBitFieldInplaceStorage<8>, hkBitFieldInplaceStorage<8>, unsigned int (__cdecl*)(unsigned int, unsigned int)>;
+#endif

@@ -2,6 +2,9 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) NiBound;
 class __declspec(dllexport) BSFadeNode;
+class __declspec(dllexport) BSPackedCombinedSharedGeomDataExtra;
+namespace BSStaticTriShapeDB { class __declspec(dllexport) Builder; }
+class __declspec(dllexport) BSMergeInstancedTriShape;
 class __declspec(dllexport) BSTriShape;
 
 #include "bscore/bscoretypes.h"
@@ -12,6 +15,7 @@ class __declspec(dllexport) BSTriShape;
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstscattertable.h"
 #include "bsgraphics/win32/bsgraphicsrenderer_win32.h"
+#include "bsmain/bsmergeinstancedtrishape.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
@@ -64,6 +68,14 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<BSGraphics::TriShape *, 
 template bool BSTObjectArena<BSStaticTriShapeDB::Builder::DataListElem *, BSTObjectArenaHeapAlloc, 1024>::Iterator::operator!=(BSTObjectArena<BSStaticTriShapeDB::Builder::DataListElem *, BSTObjectArenaHeapAlloc, 1024>::Iterator const &) const;
 template BSPackedCombinedGeomDataExtra::ShapeData & BSTArray<BSPackedCombinedGeomDataExtra::ShapeData, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSPackedCombinedGeomDataExtra::ShapeData const & BSTArray<BSPackedCombinedGeomDataExtra::ShapeData, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSPackedCombinedGeomDataExtra::ShapeData const & BSTArrayConstIterator<BSPackedCombinedGeomDataExtra::ShapeData>::operator*() const;
+template BSPackedCombinedGeomDataExtra::GeomData & BSTArrayIterator<BSPackedCombinedGeomDataExtra::GeomData>::operator*() const;
+template BSStaticTriShapeDB::Builder::DataListElem *& BSTObjectArena<BSStaticTriShapeDB::Builder::DataListElem *, BSTObjectArenaHeapAlloc, 1024>::Iterator::operator*();
+template BSTArrayConstIterator<BSPackedCombinedGeomDataExtra::ShapeData> & BSTArrayConstIterator<BSPackedCombinedGeomDataExtra::ShapeData>::operator++();
+template BSTArrayIterator<BSPackedCombinedGeomDataExtra::GeomData> & BSTArrayIterator<BSPackedCombinedGeomDataExtra::GeomData>::operator++();
+template BSTScatterTableBase<BSTScatterTableTraits<BSStaticTriShapeDB::CpuBuffer *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSStaticTriShapeDB::CpuBuffer *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSStaticTriShapeDB::CpuBuffer *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<BSStaticTriShapeDB::CpuBuffer *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSStaticTriShapeDB::CpuBuffer *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSStaticTriShapeDB::CpuBuffer *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();
+template BSTScatterTableBase<BSTScatterTableTraits<BSGraphics::TriShape *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSGraphics::TriShape *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSGraphics::TriShape *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<BSGraphics::TriShape *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSGraphics::TriShape *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSGraphics::TriShape *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();
+template BSTObjectArena<BSStaticTriShapeDB::Builder::DataListElem *, BSTObjectArenaHeapAlloc, 1024>::Iterator & BSTObjectArena<BSStaticTriShapeDB::Builder::DataListElem *, BSTObjectArenaHeapAlloc, 1024>::Iterator::operator++();
 template unsigned int BSTArray<BSPackedCombinedGeomDataExtra::GeomData, BSTAlignedHeapArrayAllocator<16>::Allocator>::Add(BSPackedCombinedGeomDataExtra::GeomData const &);
 template unsigned int BSTArray<BSPackedCombinedGeomDataExtra::ShapeData, BSTArrayHeapAllocator>::Add();
 template unsigned int BSTArray<NiBound, BSTAlignedHeapArrayAllocator<16>::Allocator>::Add(NiBound const &);

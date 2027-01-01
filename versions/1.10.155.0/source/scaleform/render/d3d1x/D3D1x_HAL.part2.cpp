@@ -538,40 +538,6 @@ Object2* Render_ProfileViews_GetColor(void* apArg1, Object2* apArg2, Object* apA
 }
 }   // namespace f4m_14214c730
 
-// @f4 0x14214c730
-// Scaleform::Render::ProfileViews::GetCurrentProfileModifier   render_profiler.h:252
-namespace f4m_14214c740 {
-// An object whose second word is handed out by address.
-struct Object
-{
-    uint64_t unk00; // 000
-    uint64_t unk08; // 008
-};
-
-// Returns the address of the object's field at 0x08.
-uint64_t* Render_ProfileViews_GetCurrentProfileModifier(Object* object)
-{
-    return &object->unk08;
-}
-}   // namespace f4m_14214c740
-
-// @f4 0x14214c740
-// Scaleform::Render::ProfileViews::GetCurrentProfileModifier   render_profiler.h:251
-namespace f4m_14214c750 {
-// An object whose second word is handed out by address.
-struct Object
-{
-    uint64_t unk00; // 000
-    uint64_t unk08; // 008
-};
-
-// Returns the address of the object's field at 0x08.
-uint64_t* Render_ProfileViews_GetCurrentProfileModifier_2(Object* object)
-{
-    return &object->unk08;
-}
-}   // namespace f4m_14214c750
-
 // @f4 0x14214c750
 // Scaleform::Render::D3D1x::ShaderInterface::GetCurrentShaders   d3d1x_shader.h:106
 namespace f4m_14214c760 {
@@ -835,41 +801,6 @@ int BGSActionData::D3D1x_ShaderManager_GetDrawableImageFlags() {
     return 0;
 }
 }   // namespace f4m_14214c8b0
-
-// @f4 0x14214c8b0
-// Scaleform::Render::MatrixPoolImpl::DataHeader::GetElementInfo   render_matrixpool.h:247
-namespace f4m_14214c8c0 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-namespace Scaleform {
-namespace Render {
-namespace MatrixPoolImpl {
-
-struct HMatrixConstants
-{
-    struct ElementsInfo
-    {
-        uint8_t unknown000[5];
-    };
-};
-
-struct DataHeader
-{
-    uint8_t unknown000[0xf];
-    uint8_t elementCount;
-};
-
-}
-}
-}
-
-extern const Scaleform::Render::MatrixPoolImpl::HMatrixConstants::ElementsInfo MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable[];
-
-const Scaleform::Render::MatrixPoolImpl::HMatrixConstants::ElementsInfo& MatrixPoolImpl_DataHeader_GetElementInfo(const Scaleform::Render::MatrixPoolImpl::DataHeader* object)
-{
-    return MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable[object->elementCount & 0xf];
-}
-}   // namespace f4m_14214c8c0
 
 // @f4 0x14214c8d0
 // Scaleform::Render::D3D1x::HAL::GetEvent   d3d1x_hal.cpp:1039

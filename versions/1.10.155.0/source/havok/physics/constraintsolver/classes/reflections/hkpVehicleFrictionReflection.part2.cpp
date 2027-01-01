@@ -104,15 +104,6 @@ void* hkpVehicleFrictionStatus_AxisStatus_ctor(void* object)
 }
 }   // namespace f4m_141dfec80
 
-// @f4 0x141dfec80
-// hkpVehicleFrictionStatus::AxisStatus::AxisStatus   hkpvehiclefriction.h:136
-namespace f4m_141dfec90 {
-void* hkpVehicleFrictionStatus_AxisStatus_ctor_2(void* value)
-{
-    return value;
-}
-}   // namespace f4m_141dfec90
-
 // @f4 0x141dfec90
 // hkpVehicleFrictionDescription::hkpVehicleFrictionDescription   hkpvehiclefriction.h:121
 namespace f4m_141dfeca0 {
@@ -125,15 +116,6 @@ DispatchObject141dfeca0* hkpVehicleFrictionDescription_ctor(DispatchObject141dfe
     return self;
 }
 }   // namespace f4m_141dfeca0
-
-// @f4 0x141dfeca0
-// hkpVehicleFrictionStatus::hkpVehicleFrictionStatus   hkpvehiclefriction.h:189
-namespace f4m_141dfecb0 {
-void* hkpVehicleFrictionStatus_ctor(void* value)
-{
-    return value;
-}
-}   // namespace f4m_141dfecb0
 
 // @f4 0x141dfecc0
 // hkpVehicleFrictionStatus::AxisStatus::operator new   hkpvehiclefriction.h:134

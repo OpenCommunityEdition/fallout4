@@ -1,10 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for NavMeshInfo.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSNavmesh;
+
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bspathfinding/bsnavmesh.h"
 #include "bspathfinding/bsnavmeshedgeextrainfo.h"
 #include "bspathfinding/bspathingcell.h"
 #include "bspathfinding/bspathingdoor.h"
@@ -21,9 +24,11 @@ template BSScrapArray<BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveR
 template BSTArray<BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::BSTArray();
 template BSTSmartPointer<BSPathingDoor const, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
 template BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSPathingDoor *);
+template bool BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
 template bool BSTSmartPointer<BSPathingCell, ::BSTSmartPointerIntrusiveRefCount>::operator==(BSPathingCell const *) const;
 template BSNavmeshEdgeExtraInfo const & BSTArray<BSNavmeshEdgeExtraInfo, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount> const & BSTArray<BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::operator[](unsigned int) const;
+template BSPathingDoor * BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template bool ArrayEqualFunctor<BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>>::operator()(BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount> const &, BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount> const &) const;
 template unsigned int BSTArray<BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::Add(BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount> const &);
 template unsigned int BSTArray<BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::AddUninitialized();

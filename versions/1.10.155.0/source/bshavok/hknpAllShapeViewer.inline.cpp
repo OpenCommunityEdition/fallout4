@@ -24,6 +24,8 @@ template BSTArrayConstIterator<hknpWorld *>::~BSTArrayConstIterator();
 template BSTArrayIterator<hknpWorld *>::~BSTArrayIterator();
 template bool BSTArrayConstIterator<hknpWorld *>::operator!=(BSTArrayConstIterator<hknpWorld *> const &) const;
 template hknpWorld *const & BSTArray<hknpWorld *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template hknpWorld *& BSTArrayIterator<hknpWorld *>::operator*() const;
+template BSTArrayIterator<hknpWorld *> & BSTArrayIterator<hknpWorld *>::operator++();
 template bool ArrayEqualFunctor<hknpWorld *, hknpWorld *>::operator()(hknpWorld *const &, hknpWorld *const &) const;
 template unsigned int BSTArray<hknpWorld *, BSTArrayHeapAllocator>::Add(hknpWorld *const &);
 template unsigned int BSTArray<hknpWorld *, BSTArrayHeapAllocator>::AddUninitialized();

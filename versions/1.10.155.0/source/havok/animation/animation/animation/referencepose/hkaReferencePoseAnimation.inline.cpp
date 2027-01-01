@@ -29,6 +29,7 @@ template hkArrayBase<hkaAnnotationTrack>::~hkArrayBase();
 template hkRefPtr<hkaAnimatedReferenceFrame const>::~hkRefPtr();
 template void hkEnum<hkaAnimation::AnimationType, int>::operator=(hkaAnimation::AnimationType);
 template void hkRefPtr<hkaAnimatedReferenceFrame const>::operator=(hkaAnimatedReferenceFrame const *);
+template hkaAnimatedReferenceFrame const * hkRefPtr<hkaAnimatedReferenceFrame const>::operator->() const;
 template void hkArrayBase<hkaAnnotationTrack::Annotation>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkaAnnotationTrack>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkaAnnotationTrack::Annotation>::clear();
@@ -37,3 +38,7 @@ template void hkArray<hkaAnnotationTrack::Annotation, hkContainerHeapAllocator>:
 template void hkArray<hkaAnnotationTrack, hkContainerHeapAllocator>::clearAndDeallocate();
 template int hkArrayBase<hkaAnnotationTrack::Annotation>::getCapacity() const;
 template int hkArrayBase<hkaAnnotationTrack>::getCapacity() const;
+
+#ifdef BETAVERSION
+int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
+#endif

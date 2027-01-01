@@ -12,6 +12,7 @@ class __declspec(dllexport) bhkNPCollisionObjectBase;
 class __declspec(dllexport) bhkNPCollisionObject;
 class __declspec(dllexport) hkVector4f;
 class __declspec(dllexport) hkIntVector;
+class __declspec(dllexport) hkcdVertex;
 class __declspec(dllexport) hkAabb;
 class __declspec(dllexport) hkMatrix3f;
 
@@ -32,6 +33,7 @@ class __declspec(dllexport) hkMatrix3f;
 #include "havok/common/base/math/vector/hkintvector.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/math/vector/hkvector4util.h"
 #include "havok/common/base/math/vector/mx/hkmxvectorf.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/geometry/hkgeometry.h"
@@ -39,16 +41,15 @@ class __declspec(dllexport) hkMatrix3f;
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/relarray/hkrelarray.h"
 #include "havok/source/common/base/types/geometry/aabb/hkaabb.h"
-#include "havok/source/common/base/types/hkhandle.h"
 #include "havok/source/geometry/internal/types/hkcdvertex.h"
 #include "havok/source/physics/physics/collide/query/hknpcollisionquery.h"
-#include "havok/source/physics/physics/collide/shape/composite/compound/hknpshapeinstance.h"
 #include "havok/source/physics/physics/collide/shape/hknpshape.h"
 #include "havok/source/physics/physics/collide/shape/hknpshapecollector.h"
 #include "sdk/nvidia/include/flex.h"
 #include "shared/nvflex/pinnedarrayallocator.h"
 #include "shared/nvflex/utility.h"
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #endif
 
@@ -82,6 +83,8 @@ template void hkMxVectorf<4>::getVector<2>(hkVector4f &) const;
 template void hkMxVectorf<4>::getVector<3>(hkVector4f &) const;
 template void hkMxVectorf<4>::getVector<0>(hkVector4f &) const;
 template hkSimdFloat32 const hkVector4f::lengthInverse<3>() const;
+template int && std::move<int &>(int &);
+template NVFlex::Triangle && std::move<NVFlex::Triangle &>(NVFlex::Triangle &);
 template void hkVector4f::setBroadcast<1>(hkVector4f const &);
 template void hkVector4f::setBroadcast<2>(hkVector4f const &);
 template void hkVector4f::setBroadcast<0>(hkVector4f const &);
@@ -212,14 +215,18 @@ template int hkArrayBase<int>::getCapacity() const;
 template int hkArrayBase<hkGeometry::Triangle>::getCapacity() const;
 template int hkArrayBase<hkVector4f>::getCapacity() const;
 template int hkArrayBase<int>::getSize() const;
-template int hkArrayBase<hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>>::getSize() const;
 template int hkArrayBase<hkGeometry::Triangle>::getSize() const;
 template int hkArrayBase<hkVector4f>::getSize() const;
 template void hkArray<int, hkContainerHeapAllocator>::pushBack(int const &);
 template struct Emit<void (hknpShape::GetShapeKeysConfig::*)(), &hknpShape::GetShapeKeysConfig::reset>;
+template void hkVector4UtilImpl<float>::setNormalOfTriangle(hkVector4f &, hkVector4f const &, hkVector4f const &, hkVector4f const &);
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template void BSTArray<NiColorA, BSTArrayHeapAllocator>::ConstructItems<NiColorA const &>(unsigned int, unsigned int, NiColorA const &);
+template unsigned short && std::move<unsigned short &>(unsigned short &);
 template NiColorA & BSTArray<NiColorA, BSTArrayHeapAllocator>::operator[](unsigned int);
 template unsigned int BSTArray<unsigned short, BSTArrayHeapAllocator>::Add(unsigned short &&);
 template unsigned int BSTArray<NiColorA, BSTArrayHeapAllocator>::Add(NiColorA const &);

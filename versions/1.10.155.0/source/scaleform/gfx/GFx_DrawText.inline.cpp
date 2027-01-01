@@ -1,6 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for GFx_DrawText.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace Scaleform { class __declspec(dllexport) MemoryHeap; }
+#ifdef BETAVERSION
+namespace Scaleform { namespace GFx { class __declspec(dllexport) LoaderImpl; } }
+#endif
 
 #include "scaleform/gfx/gfx_resource.h"
 #include "scaleform/kernel/sf_log.h"
@@ -19,9 +22,17 @@ namespace Scaleform { class __declspec(dllexport) MemoryHeap; }
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/render/render_matrix2x4.h"
+#include "scaleform/render/render_treenode.h"
 #include "scaleform/render/text/text_core.h"
 #include "scaleform/render/text/text_styledtext.h"
 #endif
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template Scaleform::Ptr<Scaleform::Render::Text::DocView>::Ptr(Scaleform::Render::Text::DocView &);
 template Scaleform::Ptr<Scaleform::GFx::DrawTextManager>::Ptr(Scaleform::GFx::DrawTextManager *);
@@ -39,6 +50,7 @@ template void Scaleform::NewOverrideBase<325>::operator delete(void *);
 template void Scaleform::RefCountBaseStatImpl<Scaleform::RefCountNTSImpl, 325>::operator delete(void *);
 template Scaleform::Ptr<Scaleform::GFx::ResourceWeakLib> const & Scaleform::Ptr<Scaleform::GFx::ResourceWeakLib>::operator=(Scaleform::GFx::ResourceWeakLib &);
 template Scaleform::Ptr<Scaleform::Render::TreeText> const & Scaleform::Ptr<Scaleform::Render::TreeText>::operator=(Scaleform::Render::TreeText &);
+template Scaleform::GFx::ResourceLib * Scaleform::Ptr<Scaleform::GFx::ResourceLib>::operator->() const;
 template Scaleform::Render::Size<float> & Scaleform::Render::Size<float>::Expand(float);
 template Scaleform::Render::Size<float> & Scaleform::Render::Size<float>::Expand(float, float);
 
@@ -67,7 +79,11 @@ template Scaleform::Ptr<Scaleform::GFx::FontManager> const & Scaleform::Ptr<Scal
 template Scaleform::Ptr<Scaleform::GFx::ImageCreator> const & Scaleform::Ptr<Scaleform::GFx::ImageCreator>::operator=(Scaleform::Ptr<Scaleform::GFx::ImageCreator> const &);
 template Scaleform::Render::Text::StyledText::HTMLImageTagInfo & Scaleform::ArrayBase<Scaleform::ArrayDataDH<Scaleform::Render::Text::StyledText::HTMLImageTagInfo, Scaleform::AllocatorDH<Scaleform::Render::Text::StyledText::HTMLImageTagInfo, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
 template Scaleform::Ptr<Scaleform::Render::Text::HTMLImageTagDesc>::operator Scaleform::Render::Text::HTMLImageTagDesc *() const;
+template Scaleform::Render::Text::HTMLImageTagDesc * Scaleform::Ptr<Scaleform::Render::Text::HTMLImageTagDesc>::operator->() const;
+template Scaleform::Render::Text::FontHandle * Scaleform::Ptr<Scaleform::Render::Text::FontHandle>::operator->() const;
+template Scaleform::Render::TreeText * Scaleform::Ptr<Scaleform::Render::TreeText>::operator->() const;
 template void Scaleform::ConstructorMov<Scaleform::Render::Text::StyledText::HTMLImageTagInfo>::DestructArray(Scaleform::Render::Text::StyledText::HTMLImageTagInfo *, unsigned __int64);
 template unsigned __int64 Scaleform::ArrayBase<Scaleform::ArrayDataDH<Scaleform::Render::Text::StyledText::HTMLImageTagInfo, Scaleform::AllocatorDH<Scaleform::Render::Text::StyledText::HTMLImageTagInfo, 2>, Scaleform::ArrayDefaultPolicy>>::GetSize() const;
+template struct Emit<bool (Scaleform::Render::TreeNode::NodeData::*)() const, &Scaleform::Render::TreeNode::NodeData::IsVisible>;
 template Scaleform::Render::Matrix2x4<float> & Scaleform::Render::Matrix2x4<float>::PrependScaling(float);
 #endif

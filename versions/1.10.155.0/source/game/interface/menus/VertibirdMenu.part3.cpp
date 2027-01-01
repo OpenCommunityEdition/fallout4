@@ -353,46 +353,6 @@ void* TMenuFactory_ctor(void* object, void* object2)
 }
 }   // namespace f4m_140be9b70
 
-// @f4 0x140be9bd0
-// VertibirdMenu::`scalar deleting destructor'
-namespace f4m_140be9be0 {
-// Scaleform memory heap: only its Free slot (vtable +0x60) is used here
-struct ScaleformMemoryHeapVtbl {
-    void* unk00[12];
-    void (*Free)(void* heap, void* memory);
-};
-struct ScaleformMemoryHeap {
-    ScaleformMemoryHeapVtbl* vtbl;
-};
-// Scaleform::Memory::pGlobalHeap
-extern ScaleformMemoryHeap* Scaleform_Memory_pGlobalHeap;
-
-// VertibirdMenu: a GameMenuBase (vtable at +0) that is also a BSInputEventUser (vtable at +0x10).  src: RTTI
-struct VertibirdMenu {
-    const void* const* vtable;
-    void* unk08;
-    const void* const* inputEventUserVtable;
-};
-
-// vtables of VertibirdMenu and of its BSInputEventUser subobject (src: RTTI)
-extern const void* const DAT_142d281e8[];
-extern const void* const DAT_142d28298[];
-// GameMenuBase destructor
-void GameMenuBase_dtor(VertibirdMenu* menu);
-
-// src: RTTI: scalar deleting destructor of VertibirdMenu (vtable slot 0)
-VertibirdMenu* VertibirdMenu_ScalarDeletingDestructor(VertibirdMenu* menu, uint32_t flags)
-{
-    menu->vtable = DAT_142d281e8;
-    menu->inputEventUserVtable = DAT_142d28298;
-    GameMenuBase_dtor(menu);
-    if (flags & 1) {
-        Scaleform_Memory_pGlobalHeap->vtbl->Free(Scaleform_Memory_pGlobalHeap, menu);
-    }
-    return menu;
-}
-}   // namespace f4m_140be9be0
-
 // @f4 0x142a8d410
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142a8d420 {
@@ -501,31 +461,6 @@ void init_MaxKeyValue_4()
     atexit_f(destroy_MaxKeyValue_4);
 }
 }   // namespace f4m_142a8d4e0
-
-// @f4 0x142a8d4e0
-// `dynamic initializer for 'DEG_15''   bscoremath.h:47
-namespace f4m_142a8d4f0 {
-extern float DEG_1_f;
-extern float DEG_15_f;
-
-// Derives one global setting from another at startup.
-void init_DEG_15()
-{
-    DEG_15_f = DEG_1_f * 15.0f;
-}
-}   // namespace f4m_142a8d4f0
-
-// @f4 0x142a8d500
-// `dynamic initializer for 'DEG_1''   bscoremath.h:44
-namespace f4m_142a8d510 {
-extern float DEG_TO_RAD;
-extern float DEG_1_f;
-
-void init_DEG_1()
-{
-    DEG_1_f = DEG_TO_RAD;
-}
-}   // namespace f4m_142a8d510
 
 // @f4 0x142a8d520
 // SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71

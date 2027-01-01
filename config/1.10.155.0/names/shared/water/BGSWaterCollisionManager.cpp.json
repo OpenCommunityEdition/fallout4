@@ -385,7 +385,6 @@
 "?Remove@RefInWater@BGSWaterCollisionManager@f4m_1407dabd0@@QEAAIUhknpBodyId@3@@Z": "?Remove@RefInWater@BGSWaterCollisionManager@@QEAAIUhknpBodyId@@@Z",
 "?RemoveFromList@BGSWaterUpdateI@BGSWaterCollisionManager@f4m_1407d7a70@@QEAAXXZ": "?RemoveFromList@BGSWaterUpdateI@BGSWaterCollisionManager@@QEAAXXZ",
 "?ResetAllWaterRefData@BGSWaterUpdateI@BGSWaterCollisionManager@f4m_1407d78d0@@MEBAXXZ": "?ResetAllWaterRefData@BGSWaterUpdateI@BGSWaterCollisionManager@@MEBAXXZ",
-"?ScatterSetContains_1407daa20@f4m_1407daa20@@YA_NPEAUOwner_1407daa20@1@AEBI@Z": "?GetIsElement@?$BSTSetBase@U?$BSTSetTraits@UhknpBodyId@@UBSTScatterTableDefaultHashPolicy@@UBSTScatterTableHeapAllocator@@@@@@QEBA_NAEBUhknpBodyId@@@Z",
 "?TESObjectCELL_GetWaterType@f4m_1407d6760@@YAPEAVTESWaterForm@1@PEBVTESObjectCELL@1@@Z": "?GetWaterType@TESObjectCELL@@QEBAPEAVTESWaterForm@@XZ",
 "?TaskQueueInterface_QueueAddRipple@f4m_1407d6760@@YAXPEAVTaskQueueInterface@1@MAEBVNiPoint3@@@Z": "?QueueAddRipple@TaskQueueInterface@@QEAAXMAEBVNiPoint3@@@Z",
 "?TaskQueueInterface_pInstance@f4m_1407d6760@@3PEAVTaskQueueInterface@1@EA": "?pInstance@TaskQueueInterface@@0PEAV1@EA",

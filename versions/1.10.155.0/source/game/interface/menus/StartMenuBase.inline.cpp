@@ -50,6 +50,8 @@ template BSTArrayConstIterator<BSTEventSink<ColorUpdateEvent> *>::~BSTArrayConst
 template BSTArrayIterator<BSTEventSink<ColorUpdateEvent> *>::~BSTArrayIterator();
 template BSTOptional<DifficultyLevel>::~BSTOptional();
 template bool BSTArrayConstIterator<BSTEventSink<ColorUpdateEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<ColorUpdateEvent> *> const &) const;
+template BSTEventSink<ColorUpdateEvent> *& BSTArrayIterator<BSTEventSink<ColorUpdateEvent> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<ColorUpdateEvent> *> & BSTArrayIterator<BSTEventSink<ColorUpdateEvent> *>::operator++();
 template void BSTOptional<DifficultyLevel>::Create(DifficultyLevel &&);
 template void BSTEventSource<ColorUpdateEvent>::Notify(ColorUpdateEvent const &);
 template void BSTOptional<DifficultyLevel>::OnCreated();

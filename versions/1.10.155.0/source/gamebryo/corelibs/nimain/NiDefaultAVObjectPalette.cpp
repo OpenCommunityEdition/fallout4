@@ -1,7 +1,12 @@
 #include "gamebryo/corelibs/nimain/niavobjectpalette.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/nidefaultavobjectpalette.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+
+void NiDefaultAVObjectPalette::CopyMembers(NiDefaultAVObjectPalette *pDest, NiCloningProcess &kCloning) {
+    NiAVObjectPalette::CopyMembers(pDest, kCloning);
+}
 
 namespace CreateNS_NiDefaultAVObjectPalette {
 

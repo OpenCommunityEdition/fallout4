@@ -11,6 +11,8 @@ template BSTArrayIterator<BSGUIWidget *>::BSTArrayIterator(BSGUIWidget **);
 template BSTArrayConstIterator<BSGUIWidget *>::~BSTArrayConstIterator();
 template BSTArrayIterator<BSGUIWidget *>::~BSTArrayIterator();
 template bool BSTArrayConstIterator<BSGUIWidget *>::operator!=(BSTArrayConstIterator<BSGUIWidget *> const &) const;
+template BSGUIWidget *& BSTArrayIterator<BSGUIWidget *>::operator*() const;
+template BSTArrayIterator<BSGUIWidget *> & BSTArrayIterator<BSGUIWidget *>::operator++();
 template void BSTArray<BSGUIWidget *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template BSTArrayIterator<BSGUIWidget *> BSTArray<BSGUIWidget *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSGUIWidget *> BSTArray<BSGUIWidget *, BSTArrayHeapAllocator>::end();

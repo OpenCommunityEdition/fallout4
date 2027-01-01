@@ -27,7 +27,6 @@
 "?setAll@Entry@hkFileSystem@f4m_1416dd640@@QEAAXPEAV23@PEBDV?$hkFlags@W4FlagValues@Entry@hkFileSystem@f4m_1416dd640@@I@@UTimeStamp@23@_J@Z": "?setAll@Entry@hkFileSystem@@QEAAXPEAV2@PEBDV?$hkFlags@W4FlagValues@Entry@hkFileSystem@@I@@UTimeStamp@2@_J@Z"
 },
 "5": {
-"??1WideFromUtf8@hkUtf8@f4m_1416dd940@@QEAA@XZ": "??1WideFromUtf8@hkUtf8@@QEAA@XZ",
 "?DAT_142c4a7c0@f4m_1416dd9a0@@3DB": "??_7hkBaseObject@@6B@",
 "?DAT_142c4a7c0@f4m_1416ddb00@@3PAPEAXA": "??_7hkBaseObject@@6B@",
 "?DAT_142dc0df0@f4m_1416dd520@@3DB": "??_7Win32Impl@?A0xd6211de4@@6B@",
@@ -41,8 +40,6 @@
 "?Win32Impl_scalar_deleting_destructor@Owner@f4m_1416ddb00@@QEAAPEAU12@I@Z": "??_EWin32Impl@?A0xd6211de4@@UEAAPEAXI@Z",
 "?hkContainerTempAllocator_s_alloc@f4m_1416dcfe0@@3VManager_1416dcfe0@1@A": "?s_alloc@hkContainerTempAllocator@@2UAllocator@1@A",
 "?hkContainerTempAllocator_s_alloc@f4m_1416dd1f0@@3PAEA": "?s_alloc@hkContainerTempAllocator@@2UAllocator@1@A",
-"?hkContainerTempAllocator_s_alloc@f4m_1416dd8e0@@3VAllocator_1416dd8e0@1@A": "?s_alloc@hkContainerTempAllocator@@2UAllocator@1@A",
-"?hkContainerTempAllocator_s_alloc@f4m_1416dd940@@3VhkContainerTempAllocator@1@A": "?s_alloc@hkContainerTempAllocator@@2UAllocator@1@A",
 "?hkFileSystem_handleFlags@f4m_1416dcfe0@@YAPEAUObject_1416dcfe0@1@PEAUContext_1416dcfe0@1@PEAXI@Z": "?_handleFlags@hkFileSystem@@IEAAPEAVhkStreamReader@@PEAV2@W4OpenFlags@1@@Z",
 "?hkMemoryRouter_s_memoryRouter@f4m_1416dd9f0@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkMemoryRouter_s_memoryRouter@f4m_1416dda20@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
@@ -55,7 +52,6 @@
 "?hkStringPtr_ctor@f4m_1416dd800@@YAX_K0@Z": "??0hkStringPtr@@QEAA@PEBD@Z",
 "?hkStringPtr_dtor@Part@f4m_1416ddb00@@QEAAXXZ": "??1hkStringPtr@@QEAA@XZ",
 "?hkStringPtr_dtor@f4m_1416dd9a0@@YAXPEAX@Z": "??1hkStringPtr@@QEAA@XZ",
-"?hkUtf8_Utf8FromWide_dtor@f4m_1416dd8e0@@YAXPEAUByteBuffer_1416dd8e0@1@@Z": "??1Utf8FromWide@hkUtf8@@QEAA@XZ",
 "?hkUtf8_WideFromUtf8_ctor@f4m_1416dd1f0@@YAPEAUObject@1@PEAX0@Z": "??0WideFromUtf8@hkUtf8@@QEAA@PEBD@Z",
 "?hkWin32FileSystem_createIterator@f4m_1416dd520@@YAPEAXPEAXPEAPEAUWin32Impl_1416dd520@1@PEBX2@Z": "?createIterator@hkWin32FileSystem@@UEAA?AV?$hkRefNew@UImpl@Iterator@hkFileSystem@@@@PEBD0@Z",
 "?hkWin32FileSystem_mkdir@f4m_1416dd1f0@@YAHXZ": "?mkdir@hkWin32FileSystem@@UEAA?AW4Result@hkFileSystem@@PEBD@Z",

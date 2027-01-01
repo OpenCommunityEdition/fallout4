@@ -11,6 +11,7 @@ class __declspec(dllexport) BSPSysMultiTargetEmitterCtlr;
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
 
+template NiParticles *&& std::move<NiParticles *&>(NiParticles *&);
 template BSTArray<NiParticles *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<NiParticles *>::BSTArrayConstIterator(NiParticles *const *);
 template BSTArrayConstIterator<NiPointer<NiAVObject>>::BSTArrayConstIterator(BSTArrayConstIterator<NiPointer<NiAVObject>> const &);
@@ -19,6 +20,8 @@ template BSTArray<NiParticles *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArrayConstIterator<NiParticles *>::~BSTArrayConstIterator();
 template BSTArrayIterator<NiPointer<NiAVObject>> const & BSTArrayIterator<NiPointer<NiAVObject>>::operator=(BSTArrayIterator<NiPointer<NiAVObject>> const &);
 template bool BSTArrayConstIterator<NiParticles *>::operator!=(BSTArrayConstIterator<NiParticles *> const &) const;
+template NiParticles *const & BSTArrayConstIterator<NiParticles *>::operator*() const;
+template BSTArrayConstIterator<NiParticles *> & BSTArrayConstIterator<NiParticles *>::operator++();
 template unsigned int BSTArray<NiParticles *, BSTArrayHeapAllocator>::Add(NiParticles *&&);
 template unsigned int BSTArray<NiParticles *, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<NiParticles *, BSTArrayHeapAllocator>::Clear(bool);

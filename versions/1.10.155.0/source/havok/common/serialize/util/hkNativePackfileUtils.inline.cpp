@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkNativePackfileUtils.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkResource;
+class __declspec(dllexport) hkPackfileSectionHeader;
 
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"

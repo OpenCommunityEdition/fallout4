@@ -246,37 +246,6 @@ void ImageSpaceShaderParam_SetBlurClearMode(Object_14282c4d0* object)
 }
 }   // namespace f4m_14282c4d0
 
-// @f4 0x14282c9a0
-// ImageSpaceEffectParam::`scalar deleting destructor'
-namespace f4m_14282c9b0 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// src: RTTI (ImageSpaceEffectParam, vtable slot 0 is its scalar deleting destructor)
-class ImageSpaceEffectParam
-{
-public:
-	virtual ~ImageSpaceEffectParam() {}
-
-	void* ImageSpaceEffectParam_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* ImageSpaceEffectParam::ImageSpaceEffectParam_scalar_deleting_destructor(unsigned int flags)
-{
-	this->ImageSpaceEffectParam::~ImageSpaceEffectParam();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_14282c9b0
-
 // @f4 0x14282c9f0
 // ImageSpaceShaderParam::`scalar deleting destructor'
 namespace f4m_14282ca00 {

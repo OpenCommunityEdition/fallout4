@@ -19,6 +19,7 @@ template NiPointer<BGSAttackDataMap>::NiPointer();
 template NiPointer<BGSAttackDataMap>::~NiPointer();
 template NiPointer<BGSAttackDataMap> & NiPointer<BGSAttackDataMap>::operator=(NiPointer<BGSAttackDataMap> const &);
 template NiPointer<BGSAttackDataMap> & NiPointer<BGSAttackDataMap>::operator=(BGSAttackDataMap *);
+template BGSAttackDataMap * NiPointer<BGSAttackDataMap>::operator->() const;
 template BGSAttackDataMap * NiPointer<BGSAttackDataMap>::Acquire(BGSAttackDataMap *);
 template struct Emit<const NiPointer<BGSAttackDataMap> & (BGSAttackDataForm::*)() const, &BGSAttackDataForm::QAttackDataMap>;
 template void NiPointer<BGSAttackDataMap>::Release(BGSAttackDataMap *);

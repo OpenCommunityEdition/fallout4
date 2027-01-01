@@ -1,5 +1,12 @@
+#include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
+#include "shared/formulas/aiformulas.h"
+#include "shared/formulas/aiformulas.local.h"
 #include "shared/misc/xgamesetting.h"
+
+extern SettingT<GameSettingCollection> fBleedoutRate;
+extern SettingT<GameSettingCollection> fSpeechcraftFavorMin;
+extern SettingT<GameSettingCollection> fSpeechcraftFavorMax;
 
 SettingT<GameSettingCollection> fSneakAmbushTargetMod("fSneakAmbushTargetMod", 0.5f);
 SettingT<GameSettingCollection> fSneakVisualRatingMult("fSneakVisualRatingMult", 0.025f);
@@ -544,6 +551,9 @@ SettingT<GameSettingCollection> fAIRangeMinOffScreenRangingSpeed("fAIRangeMinOff
 SettingT<GameSettingCollection> fAIRangeLineFormationSpacing("fAIRangeLineFormationSpacing", 50.0f);
 SettingT<GameSettingCollection> fAIRangeWaypointVelocityFactor("fAIRangeWaypointVelocityFactor", 2.0f);
 SettingT<GameSettingCollection> fActorLookingHeightMult("fActorLookingHeightMult", 0.75f);
+
+PerActivitySettings::PerActivitySettings(SettingT<GameSettingCollection> &apStartMin, SettingT<GameSettingCollection> &apStartMax, SettingT<GameSettingCollection> &apDurMin, SettingT<GameSettingCollection> &apDurMax) : StartMin(apStartMin), StartMax(apStartMax), DurMin(apDurMin), DurMax(apDurMax) {}
+
 SettingT<GameSettingCollection> fPlayerDetectionSneakBase("fPlayerDetectionSneakBase", 0.0f);
 SettingT<GameSettingCollection> fPlayerDetectionSneakMult("fPlayerDetectionSneakMult", 1.0f);
 SettingT<GameSettingCollection> fPickPocketActorSkillBase("fPickPocketActorSkillBase", 50.0f);
@@ -562,6 +572,13 @@ SettingT<GameSettingCollection> fAVDUnarmedDamageMult("fAVDUnarmedDamageMult", 0
 SettingT<GameSettingCollection> fAVDMeleeDamageMult("fAVDMeleeDamageMult", 0.01f);
 SettingT<GameSettingCollection> iVoicePointsDefault("iVoicePointsDefault", 50);
 SettingT<GameSettingCollection> fVoiceRateBase("fVoiceRateBase", 5.0f);
+
+bool FollowerDist::operator>(const FollowerDist &aFollowerDist) const {
+    if (fPackDesiredDist == aFollowerDist.fPackDesiredDist)
+        return aFollowerDist.fActualDistSqr < fActualDistSqr;
+    return fPackDesiredDist > aFollowerDist.fPackDesiredDist;
+}
+
 SettingT<GameSettingCollection> fHealthRegenDelayMax("fHealthRegenDelayMax", 5.0f);
 SettingT<GameSettingCollection> fConditionRegenDelayMax("fConditionRegenDelayMax", 15.0f);
 SettingT<GameSettingCollection> fStaminaRegenDelayMax("fStaminaRegenDelayMax", 5.0f);
@@ -579,9 +596,25 @@ SettingT<GameSettingCollection> fBleedoutDefault("fBleedoutDefault", 0.2f);
 SettingT<GameSettingCollection> fBleedoutRate("fBleedoutRate", 15.0f);
 SettingT<GameSettingCollection> fBleedoutMin("fBleedoutMin", 5.0f);
 SettingT<GameSettingCollection> fBleedoutCheck("fBleedoutCheck", 1.0f);
+
+float AiFormulas::CalcBleedoutTimer(float afCurrentHealth, float afBleedoutHealth) {
+    if (afBleedoutHealth > 0.0f && (afBleedoutHealth - afCurrentHealth) / afBleedoutHealth * fBleedoutRate.Float() > 0.0f)
+        return (afBleedoutHealth - afCurrentHealth) / afBleedoutHealth * fBleedoutRate.Float();
+    return 0.0f;
+}
+
 SettingT<GameSettingCollection> fDefaultBowSpeedBonus("fDefaultBowSpeedBonus", 0.5f);
 SettingT<GameSettingCollection> fSpeechcraftFavorMin("fSpeechcraftFavorMin", 0.5f);
 SettingT<GameSettingCollection> fSpeechcraftFavorMax("fSpeechcraftFavorMax", 1.0f);
+
+float AiFormulas::ApplySpeechCraftFavorModifier(float afBaseCost, float afSpeechCraft) {
+    return ((fSpeechcraftFavorMin.Float() - fSpeechcraftFavorMax.Float()) * (afSpeechCraft * 0.01f) + fSpeechcraftFavorMax.Float()) * afBaseCost;
+}
+
+float AiFormulas::ApplySpeechCraftFavorModifierToTotalPoints(float afBaseCost, float afSpeechCraft) {
+    return afBaseCost / ((fSpeechcraftFavorMin.Float() - fSpeechcraftFavorMax.Float()) * (afSpeechCraft * 0.01f) + fSpeechcraftFavorMax.Float());
+}
+
 SettingT<GameSettingCollection> fAVDActionPointsMult("fAVDActionPointsMult", 2.0f);
 SettingT<GameSettingCollection> fAVDActionPointsBase("fAVDActionPointsBase", 65.0f);
 SettingT<GameSettingCollection> fAVDCarryWeightMult("fAVDCarryWeightMult", 25.0f);

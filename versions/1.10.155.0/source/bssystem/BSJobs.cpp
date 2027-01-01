@@ -1,3 +1,5 @@
+#include "bscore/bstarray.h"
+#include "bssystem/bsfixedstring.h"
 #include "bssystem/bsjobs.h"
 #include "bssystem/bsjobs.local.h"
 
@@ -24,10 +26,192 @@ void GetCPUCount(int &arLogicalNum, int &arCoreNum, int &arPackageNum) {
     arPackageNum = iValue;
 }
 
+ThreadJobListState::ThreadJobListState(bool abSingleThreaded) : pJobList(0), Version(-1), SignalIndex(0), LastJobIndex(0), NextJobIndex(0), bSingleThreaded(abSingleThreaded), Priority(0) {}
+
+ThreadJobListState::ThreadJobListState(int aVersion, bool abSingleThreaded) : pJobList(0), Version(aVersion), SignalIndex(0), LastJobIndex(0), NextJobIndex(0), bSingleThreaded(abSingleThreaded), Priority(0) {}
+
+SubmitJobDesc::SubmitJobDesc() : pJobList(0), JobIndexStart(0), SignalIndexStart(0), Version(-1) {}
+
+SubmitJobDesc::SubmitJobDesc(JobListLocal *apJobList, unsigned int aJobIndexStart, unsigned int aSignalIndexStart, int aVersion) : pJobList(apJobList), JobIndexStart(aJobIndexStart), SignalIndexStart(aSignalIndexStart), Version(aVersion) {}
+
+unsigned int JobListLocal::QNumUsedThreads() const {
+    return UsedThreads;
+}
+
+bool JobListLocal::GetSingleThreaded() const {
+    return UsedThreads == 0;
+}
+
+const BSFixedString &JobListLocal::QName() const {
+    return Name;
+}
+
+unsigned int JobListLocal::QNumJobLists() {
+    return JobListA.QSize();
+}
+
+int JobListLocal::RunJobs(unsigned int auiThreadNum, ThreadJobListState &arState, bool abSingleJob) {
+    return RunJobsInternal(auiThreadNum, arState, abSingleJob);
+}
+
+void JobListLocal::SetStatic(bool abTF) {
+    if (abTF)
+        Flags |= 0x10;
+    else
+        Flags &= ~0x10;
+}
+
+bool JobListLocal::QStatic() const {
+    return ((Flags >> 4) & 1) != 0;
+}
+
+bool JobListLocal::QDone() const {
+    return ((Flags >> 1) & 1) != 0;
+}
+
+unsigned int JobListLocal::QNumJobs() const {
+    return JobA.QSize();
+}
+
+void JobListLocal::InitThreadState(ThreadJobListState &arState, unsigned int aJobIndexStart, unsigned int aSignalIndexStart, int aVersion) {
+    arState.pJobList = this;
+    arState.SignalIndex = aSignalIndexStart;
+    arState.NextJobIndex = aJobIndexStart;
+    arState.LastJobIndex = aJobIndexStart;
+    arState.Version = aVersion;
+    arState.Priority = OverallPriority;
+}
+
+bool JobListLocal::QAllowSecondary() const {
+    return ((Flags >> 6) & 1) != 0;
+}
+
+void JobListLocal::SetConcurrencyParameters(unsigned char aPriority, unsigned int aNumThreads) {
+    OverallPriority = aPriority;
+    UsedThreads = aNumThreads < 32 ? aNumThreads : 32;
+}
+
 }  // namespace BSJobs
 
 void BSJobs::JobListLocal::Nop(void *__formal) {
 }
+
+namespace BSJobs {
+
+bool JobListLocal::IsFlagSet(unsigned int aFlags) const {
+    return (Flags &aFlags) != 0;
+}
+
+unsigned int JobListLocal::GetFlag(unsigned int aFlags) const {
+    return Flags & aFlags;
+}
+
+void JobListLocal::MarkFlag(unsigned int aFlags) {
+    Flags |= aFlags;
+}
+
+void JobListLocal::ClearFlag(unsigned int aFlags) {
+    Flags &= ~aFlags;
+}
+
+void JobListLocal::SetFlag(unsigned int aFlags, bool abMark) {
+    if (abMark)
+        Flags |= aFlags;
+    else
+        Flags &= ~aFlags;
+}
+
+void JobListLocal::SetThreaded(bool abTF) {
+    if (abTF)
+        Flags |= 1;
+    else
+        Flags &= ~0x1;
+}
+
+void JobListLocal::SetDone(bool abTF) {
+    if (abTF)
+        Flags |= 2;
+    else
+        Flags &= ~0x2;
+}
+
+void JobListLocal::SetHasSignal(bool abTF) {
+    if (abTF)
+        Flags |= 4;
+    else
+        Flags &= ~0x4;
+}
+
+bool JobListLocal::QHasSignal() const {
+    return ((Flags >> 2) & 1) != 0;
+}
+
+void JobListLocal::SetTerminatorAdded(bool abTF) {
+    if (abTF)
+        Flags |= BJ_TERMINATOR_ADDED;
+    else
+        Flags &= ~BJ_TERMINATOR_ADDED;
+}
+
+bool JobListLocal::QTerminatorAdded() const {
+    return ((Flags >> 3) & 1) != 0;
+}
+
+JobThread::SubmitRingBuffer::~SubmitRingBuffer() {}
+
+void JobThread::SetShutDown() {
+    bShutDown = true;
+}
+
+bool JobThread::QShutDown() const {
+    return bShutDown;
+}
+
+unsigned int JobThread::QNumJobThreads() {
+    return uiNumJobThreads;
+}
+
+void JobThread::StopThread() {
+    if (!bShutDown)
+        bShutDown = true;
+}
+
+const JobThread *JobThread::QJobThread(unsigned int auiIndex) {
+    return &ThreadA[auiIndex];
+}
+
+bool JobThread::QStateAvail() const {
+    return NextAvailStateIndex != 0xFFFFFFFF;
+}
+
+void JobThread::RemoveFrom(unsigned int &arList, unsigned int aState) {
+    unsigned int uiValue = LinkA[aState][0];
+    if (uiValue == aState) {
+        arList = 0xFFFFFFFF;
+    } else {
+        unsigned int uiValue2 = LinkA[aState][1];
+        if (arList == aState)
+            arList = uiValue;
+        LinkA[uiValue][1] = uiValue2;
+        LinkA[uiValue2][0] = uiValue;
+    }
+}
+
+void JobThread::PushTo(unsigned int &arList, unsigned int aState) {
+    if (arList == 0xFFFFFFFF) {
+        LinkA[aState][1] = aState;
+        LinkA[aState][0] = aState;
+        arList = aState;
+    } else {
+        unsigned int uiValue = LinkA[arList][1];
+        LinkA[aState][0] = arList;
+        LinkA[aState][1] = uiValue;
+        LinkA[uiValue][0] = aState;
+        LinkA[arList][1] = aState;
+    }
+}
+
+}  // namespace BSJobs
 
 unsigned int BSJobs::JobThread::ActivateNextAvail() {
     unsigned int result = NextAvailStateIndex;
@@ -46,6 +230,27 @@ unsigned int BSJobs::JobThread::ActivateNextAvail() {
     LinkA[ActiveStateList][1] = result;
     return result;
 }
+
+namespace BSJobs {
+
+void JobThread::Deactivate(unsigned int aState) {
+    unsigned int uiValue = LinkA[aState][0];
+    if (uiValue == aState) {
+        ActiveStateList = 0xFFFFFFFF;
+    } else {
+        unsigned int uiValue2 = LinkA[aState][1];
+        if (ActiveStateList == aState)
+            ActiveStateList = uiValue;
+        LinkA[uiValue][1] = uiValue2;
+        LinkA[uiValue2][0] = uiValue;
+    }
+    unsigned int uiNextAvailStateIndex = NextAvailStateIndex;
+    LinkA[aState][1] = 0xFFFFFFFF;
+    LinkA[aState][0] = uiNextAvailStateIndex;
+    NextAvailStateIndex = aState;
+}
+
+}  // namespace BSJobs
 
 void BSJobs::JobList::InsertSyncPoint(BSJobs::SyncType aeSyncType) {
     pJob->InsertSyncPoint(aeSyncType);

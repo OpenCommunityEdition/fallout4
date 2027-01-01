@@ -14,4 +14,6 @@ template BSTArray<CachedValueData, BSTArrayHeapAllocator>::~BSTArray();
 template CachedValueData & BSTArray<CachedValueData, BSTArrayHeapAllocator>::operator[](unsigned int);
 template CachedValueData const & BSTArray<CachedValueData, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template void BSTArray<CachedValueData, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<CachedValueData, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTArray<CachedValueData, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template bool BSTArray<CachedValueData, BSTArrayHeapAllocator>::SetSize(unsigned int);

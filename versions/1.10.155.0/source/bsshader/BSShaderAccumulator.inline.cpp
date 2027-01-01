@@ -1,17 +1,23 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSShaderAccumulator.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSBatchRenderer;
+class __declspec(dllexport) BSShaderAccumulator;
 class __declspec(dllexport) NiAlphaAccumulator;
 class __declspec(dllexport) NiAVObject;
+class __declspec(dllexport) ImageSpaceManager;
 class __declspec(dllexport) ImageSpaceEffectRefraction;
 class __declspec(dllexport) BSShaderProperty;
 class __declspec(dllexport) BSShaderPropertyLightData;
 
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsshader/bsbatchrenderer.h"
 #include "bsshader/bsmultiindextrishape.h"
+#include "bsshader/bsshaderaccumulator.h"
 #include "bsshader/bsshaderproperty.h"
 #include "bsshader/bsshaderpropertylightdata.h"
 #include "bsshader/imagespaceeffectrefraction.h"
+#include "bsshader/imagespacemanager.h"
 #include "gamebryo/corelibs/nimain/nialphaaccumulator.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
@@ -28,6 +34,7 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+template struct Emit<BSBatchRenderer * (BSBatchRenderer::GeometryGroup::*)(), &BSBatchRenderer::GeometryGroup::GetBatchRenderer>;
 template struct Emit<const NiPointer<BSShaderProperty> & (BSMultiIndexTriShape::*)() const, &BSMultiIndexTriShape::QAdditionalShaderProperty>;
 
 #ifdef BETAVERSION

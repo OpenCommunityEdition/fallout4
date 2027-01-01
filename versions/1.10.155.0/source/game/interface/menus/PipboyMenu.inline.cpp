@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for PipboyMenu.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) Inventory3DManager;
+class __declspec(dllexport) UI;
 class __declspec(dllexport) PipboyMenu;
 namespace Interface3D { class __declspec(dllexport) Renderer; }
 class __declspec(dllexport) PipboyManager;
@@ -13,6 +14,7 @@ class __declspec(dllexport) PipboyMapMenu;
 #include "bscore/bstscattertable.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmenu/ui.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "game/ai/playercharacter.h"
 #include "game/interface/bsidleinputwatcher.h"

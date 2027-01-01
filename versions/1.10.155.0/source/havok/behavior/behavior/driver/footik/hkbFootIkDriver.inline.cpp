@@ -5,10 +5,13 @@ class __declspec(dllexport) hkQsTransformf;
 struct __declspec(dllexport) hkbFootIkGains;
 class __declspec(dllexport) hkaFootPlacementIkSolver;
 class __declspec(dllexport) hkbFootIkDriver;
+class __declspec(dllexport) BSIFootIkRaycastInterfaceDB;
 class __declspec(dllexport) hkVector4f;
+class __declspec(dllexport) hkbCharacter;
 class __declspec(dllexport) hkbGeneratorOutput;
 class __declspec(dllexport) hkbSpatialQueryInterface;
 
+#include "havok/behavior/behavior/modifier/footik/bsifootikraycastinterfacedb.h"
 #include "havok/behavior/behavior/modifier/footik/hkbfootikgains.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -20,12 +23,18 @@ class __declspec(dllexport) hkbSpatialQueryInterface;
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/animation/animation/ik/footplacement/hkafootplacementiksolver.h"
+#include "havok/source/behavior/behavior/character/hkbcharacter.h"
 #include "havok/source/behavior/behavior/driver/footik/hkbfootikdriver.h"
+#include "havok/source/behavior/behavior/driver/footik/hkbfootikdriverinfo.h"
 #include "havok/source/behavior/behavior/generator/hkbgeneratoroutput.h"
 #include "havok/source/behavior/behavior/hkbbase.h"
 #include "havok/source/behavior/utilities/physics/interface/hkbspatialqueryinterface.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
+#include "havok/source/common/base/types/hkrefptr.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template void hkArrayUtil::construct<hkQuaternionf>(hkQuaternionf *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkbFootIkDriver::InternalLegData>(hkbFootIkDriver::InternalLegData *, int, hkTrait::TraitBool<0>);
@@ -55,6 +64,7 @@ template hkbFootIkDriver::InternalLegData const & hkArrayBase<hkbFootIkDriver::I
 template hkQuaternionf & hkArrayBase<hkQuaternionf>::operator[](int);
 template bool & hkFixedArray<bool>::operator[](int);
 template hkPadSpu<bool *>::operator bool *() const;
+template hkbFootIkDriverInfo * hkRefPtr<hkbFootIkDriverInfo>::operator->() const;
 template void hkArrayBase<hkbFootIkDriver::InternalLegData>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkQuaternionf>::_clearAndDeallocate(hkMemoryAllocator &);
 template hkResult hkArrayBase<hkbFootIkDriver::InternalLegData>::_reserve(hkMemoryAllocator &, int);
@@ -71,3 +81,10 @@ template int hkArrayBase<hkQuaternionf>::getCapacity() const;
 template int hkArrayBase<hkbFootIkDriver::InternalLegData>::getSize() const;
 template void hkArray<hkQuaternionf, hkContainerHeapAllocator>::setSize(int);
 template bool * hkPadSpu<bool *>::val() const;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+float (*phkMath_fabs)(const float) = &hkMath::fabs;
+#endif

@@ -1,7 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpTyremarksInfoReflection.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) hknpTyremarksWheel;
 struct __declspec(dllexport) hknpTyremarkPoint;
+class __declspec(dllexport) hknpTyremarksWheel;
 class __declspec(dllexport) hknpTyremarksInfo;
 
 #include "havok/common/base/container/array/hkarrayutil.h"

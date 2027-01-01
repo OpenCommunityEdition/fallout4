@@ -2,10 +2,10 @@
 // Once the code there uses them itself, their lines can go.
 namespace BGSCharacterTint { class __declspec(dllexport) Entry; }
 namespace BGSCharacterTint { namespace Template { class __declspec(dllexport) Entry; } }
+namespace BGSCharacterTint { namespace Template { class __declspec(dllexport) Group; } }
 namespace BGSCharacterTint { class __declspec(dllexport) Entries; }
 class __declspec(dllexport) BGSColorForm;
 namespace BGSCharacterTint { class __declspec(dllexport) PaletteEntry; }
-namespace BGSCharacterTint { namespace Template { class __declspec(dllexport) Group; } }
 
 #include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
@@ -106,6 +106,22 @@ template BGSCharacterTint::Entry *& BSTArray<BGSCharacterTint::Entry *, BSTArray
 template BGSCharacterTint::Entry *const & BSTArray<BGSCharacterTint::Entry *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BGSCharacterTint::Template::Palette::ColorValue & BSTArray<BGSCharacterTint::Template::Palette::ColorValue, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BGSCharacterTint::Template::Palette::ColorValue const & BSTArray<BGSCharacterTint::Template::Palette::ColorValue, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BGSCharacterTint::Entry *const & BSTArrayConstIterator<BGSCharacterTint::Entry *>::operator*() const;
+template BGSCharacterTint::Template::Entry *const & BSTArrayConstIterator<BGSCharacterTint::Template::Entry *>::operator*() const;
+template BGSCharacterTint::Template::Group *const & BSTArrayConstIterator<BGSCharacterTint::Template::Group *>::operator*() const;
+template BGSCharacterTint::Template::Palette::ColorValue const & BSTArrayConstIterator<BGSCharacterTint::Template::Palette::ColorValue>::operator*() const;
+template BGSCharacterTint::Entry *& BSTArrayIterator<BGSCharacterTint::Entry *>::operator*() const;
+template BGSCharacterTint::Template::Entry *& BSTArrayIterator<BGSCharacterTint::Template::Entry *>::operator*() const;
+template BGSCharacterTint::Template::Group *& BSTArrayIterator<BGSCharacterTint::Template::Group *>::operator*() const;
+template BGSCharacterTint::Template::Palette::ColorValue & BSTArrayIterator<BGSCharacterTint::Template::Palette::ColorValue>::operator*() const;
+template BSTArrayConstIterator<BGSCharacterTint::Entry *> & BSTArrayConstIterator<BGSCharacterTint::Entry *>::operator++();
+template BSTArrayConstIterator<BGSCharacterTint::Template::Entry *> & BSTArrayConstIterator<BGSCharacterTint::Template::Entry *>::operator++();
+template BSTArrayConstIterator<BGSCharacterTint::Template::Group *> & BSTArrayConstIterator<BGSCharacterTint::Template::Group *>::operator++();
+template BSTArrayConstIterator<BGSCharacterTint::Template::Palette::ColorValue> & BSTArrayConstIterator<BGSCharacterTint::Template::Palette::ColorValue>::operator++();
+template BSTArrayIterator<BGSCharacterTint::Entry *> & BSTArrayIterator<BGSCharacterTint::Entry *>::operator++();
+template BSTArrayIterator<BGSCharacterTint::Template::Entry *> & BSTArrayIterator<BGSCharacterTint::Template::Entry *>::operator++();
+template BSTArrayIterator<BGSCharacterTint::Template::Group *> & BSTArrayIterator<BGSCharacterTint::Template::Group *>::operator++();
+template BSTArrayIterator<BGSCharacterTint::Template::Palette::ColorValue> & BSTArrayIterator<BGSCharacterTint::Template::Palette::ColorValue>::operator++();
 template BSContainer::ForEachResult BSContainer::ArrayElementDeleter<BGSCharacterTint::Entry>::operator()(BGSCharacterTint::Entry *);
 template BSContainer::ForEachResult BSContainer::ArrayElementDeleter<BGSCharacterTint::Template::Group>::operator()(BGSCharacterTint::Template::Group *);
 template bool ArrayEqualFunctor<BGSCharacterTint::Entry *, BGSCharacterTint::Entry *>::operator()(BGSCharacterTint::Entry *const &, BGSCharacterTint::Entry *const &) const;

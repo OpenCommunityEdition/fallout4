@@ -1,4 +1,6 @@
 #include "bsmain/xinisetting.h"
+#include "game/ai/actor.h"
+#include "shared/tesforms/objects/teslight.h"
 
 namespace ATTENUATION_SETTINGS {
 
@@ -12,3 +14,5 @@ SettingT<INISettingCollection> fLinearRadiusMult("fLinearRadiusMult:bLightAttenu
 SettingT<INISettingCollection> fQuadraticRadiusMult("fQuadraticRadiusMult:bLightAttenuation", 1.0f);
 
 }  // namespace ATTENUATION_SETTINGS
+
+void TESObjectLIGH::InitializeGlowLight(Actor *apActor) {}

@@ -972,68 +972,6 @@ bool Map::BSTScatterTableKernel_GetAt_2(Node* buckets, uint32_t hash, const uint
 }
 }   // namespace f4m_1401b4830
 
-// @f4 0x1401b4900
-// BSTScatterTableBase<BSTScatterTableTraits<unsigned int,BSFixedStringCS,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<   bstscattertable.h:962
-namespace f4m_1401b4910 {
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-struct HashMapValue_1401b4910 {
-    uint64_t data;
-};
-
-void BSFixedStringCS_dtor(HashMapValue_1401b4910* value);
-
-struct HashMapEntry_1401b4910 {
-    uint64_t key;
-    HashMapValue_1401b4910 value;
-    HashMapEntry_1401b4910* next;
-};
-
-struct HashMap_1401b4910 {
-    uint32_t unk00;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-    uint64_t unk10;
-    HashMapEntry_1401b4910* sentinel;
-    HashMapEntry_1401b4910* entries;
-};
-
-typedef void (*HashMapEntryVisitor)(HashMapEntry_1401b4910* entry, HashMapValue_1401b4910* value);
-
-void BSTScatterTableBase_KillTable(HashMap_1401b4910* map, HashMapEntryVisitor visitor, bool freeEntries)
-{
-    HashMapEntry_1401b4910* entries = map->entries;
-    if (entries) {
-        uint32_t count = map->capacity;
-        while (count != 0) {
-            --count;
-            if (entries->next) {
-                visitor(entries, &entries->value);
-                entries->next = 0;
-                BSFixedStringCS_dtor(&entries->value);
-            }
-            ++entries;
-        }
-        if (freeEntries) {
-            HashMapEntry_1401b4910* block = map->entries;
-            if (DAT_1438cce00 != 2) {
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            }
-            DAT_1438cc980.Deallocate(block, false);
-            map->capacity = 0;
-            map->entries = 0;
-        }
-    } else {
-        map->capacity = 0;
-    }
-    map->freeCount = map->capacity;
-    map->freeOffset = map->capacity;
-}
-}   // namespace f4m_1401b4910
-
 // @f4 0x1401b49e0
 // BSTScatterTableBase<BSTScatterTableTraits<BSFixedString,`anonymous namespace'::PersistentStringInfo *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTScatterTableHea   bstscattertable.h:962
 namespace f4m_1401b49f0 {
@@ -1637,27 +1575,6 @@ PairItem* PairItem::BSTScatterTableEntry_ctor_3(uint64_t a, const void* s, const
     return this;
 }
 }   // namespace f4m_1401b5680
-
-// @f4 0x1401b5d00
-// BGSLocalizedStrings::ScrapStringBuffer::ScrapStringBuffer   bgslocalizedstring.h:214
-namespace f4m_1401b5d10 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x8];
-	unsigned __int64 u8;
-};
-
-void MemoryManager_AutoScrapBuffer_ctor(Object*, unsigned __int64, unsigned int);
-
-Object* BGSLocalizedStrings_ScrapStringBuffer_ctor_2(Object* apThis, unsigned __int64 auiArg1)
-{
-	MemoryManager_AutoScrapBuffer_ctor(apThis, auiArg1, 8);
-	apThis->u8 = 0;
-	return apThis;
-}
-}   // namespace f4m_1401b5d10
 
 // @f4 0x1401b5d30
 // BGSLocalizedStrings::ScrapStringBuffer::ScrapStringBuffer   bgslocalizedstring.h:222

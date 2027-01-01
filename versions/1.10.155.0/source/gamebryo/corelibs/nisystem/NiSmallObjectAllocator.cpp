@@ -2,6 +2,7 @@
 
 void * _NiExternalAlignedMalloc(unsigned __int64 stSizeInBytes, unsigned __int64 stAlignment);
 void * _NiExternalRealloc(void * pvMem, unsigned __int64 stSizeInBytes);
+void _NiExternalAlignedFree(void *);
 
 void NiFixedAllocator::Chunk::Init(unsigned __int64 stBlockSize, unsigned char ucBlocks) {
     unsigned char * p = static_cast<unsigned char *>(_NiExternalAlignedMalloc(ucBlocks *stBlockSize, 8));
@@ -15,6 +16,50 @@ void NiFixedAllocator::Chunk::Init(unsigned __int64 stBlockSize, unsigned char u
         *slot = i;
         slot += stBlockSize;
     }
+}
+
+void NiFixedAllocator::Chunk::Reset(unsigned __int64 stBlockSize, unsigned char ucBlocks) {
+    m_ucFirstAvailableBlock = 0;
+    m_ucBlocksAvailable = ucBlocks;
+    unsigned char ucValue = 0;
+    unsigned char *pM_pucData = m_pucData;
+    while (ucValue != ucBlocks) {
+        *pM_pucData = ucValue + 1;
+        ucValue = *pM_pucData;
+        pM_pucData = &pM_pucData[stBlockSize];
+    }
+}
+
+void NiFixedAllocator::Chunk::Release() {
+    _NiExternalAlignedFree(m_pucData);
+}
+
+bool NiFixedAllocator::Chunk::HasAvailable(unsigned char ucNumBlocks) const {
+    return m_ucBlocksAvailable == ucNumBlocks;
+}
+
+bool NiFixedAllocator::Chunk::HasBlock(unsigned char *p, unsigned __int64 stChunkLength) const {
+    return m_pucData <= p && p < &m_pucData[stChunkLength];
+}
+
+bool NiFixedAllocator::Chunk::IsFilled() const {
+    return m_ucBlocksAvailable == 0;
+}
+
+void NiFixedAllocator::Init(unsigned __int64 stBlockSize) {
+    m_stBlockSize = stBlockSize;
+    m_stNumChunks = 0;
+    m_stMaxNumChunks = 0;
+    m_pkChunks = 0;
+    m_pkAllocChunk = 0;
+    if (static_cast<unsigned __int64>(25600 / stBlockSize) > 255)
+        m_ucNumBlocks = 255;
+    else
+        m_ucNumBlocks = 25600 / stBlockSize == 0 ? stBlockSize * 8 : 25600 / stBlockSize;
+}
+
+void NiFixedAllocator::Pop_Back() {
+    --m_stNumChunks;
 }
 
 void NiFixedAllocator::Reserve(unsigned __int64 stNewSize) {

@@ -809,49 +809,6 @@ bool lambda_fdbdf0e6(void* apArg)
 }
 }   // namespace f4m_14287bd40
 
-// @f4 0x14287bd60
-// BSSkyShader::`scalar deleting destructor'
-namespace f4m_14287bd70 {
-extern const unsigned char DAT_1430990c8[];
-extern const unsigned char DAT_143099138[];
-extern unsigned char DAT_1438cc980[];
-extern unsigned int DAT_1438cce00;
-extern void* BSSkyShader_pInstance;
-
-// MemoryManager::UpdateInitState  // src: PDB 1.10.155
-extern void MemoryManager_UpdateInitState(void* cbuffer, unsigned int* initFence);
-
-// MemoryManager::Deallocate  // src: PDB 1.10.155
-extern void MemoryManager_Deallocate(void* cbuffer, void* ptr, bool zero);
-
-// BSShader::~BSShader  // src: PDB 1.10.155
-extern void BSShader_dtor(void* self);
-
-struct BSSkyShader {
-    const void* vftableNiRefObject;     // 0x00 // src: PDB 1.10.155
-    char pad08[0x08];                   // 0x08
-    const void* vftableBSReloadShaderI; // 0x10 // src: PDB 1.10.155
-};
-
-// BSSkyShader::`scalar deleting destructor'  // src: PDB 1.10.155
-BSSkyShader* BSSkyShader_scalar_deleting_destructor(BSSkyShader* self, unsigned int flags)
-{
-    self->vftableNiRefObject = DAT_1430990c8;
-    self->vftableBSReloadShaderI = DAT_143099138;
-    BSSkyShader_pInstance = nullptr;
-    BSShader_dtor(self);
-
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, self, false);
-    }
-
-    return self;
-}
-}   // namespace f4m_14287bd70
-
 // @f4 0x142b4dea0
 // `dynamic initializer for 'BSSkyShader::pSkyColor''   bsskyshader.cpp:37
 namespace f4m_142b4deb0 {

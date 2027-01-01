@@ -27,6 +27,8 @@ template BSTSingletonSDMBase<BSTSDMTraits<PlayerRegionState, BSTSingletonSDMOpSt
 template BSTSingletonSDMOpStaticBuffer<PlayerRegionState>::~BSTSingletonSDMOpStaticBuffer();
 template bool BSTArrayConstIterator<TESRegion *>::operator!=(BSTArrayConstIterator<TESRegion *> const &) const;
 template TESRegionSound *& BSTArray<TESRegionSound *, BSTArrayHeapAllocator>::operator[](unsigned int);
+template TESRegion *& BSTArrayIterator<TESRegion *>::operator*() const;
+template BSTArrayIterator<TESRegion *> & BSTArrayIterator<TESRegion *>::operator++();
 template unsigned int BSTArray<TESRegion *, BSTArrayHeapAllocator>::Add(TESRegion *const &);
 template unsigned int BSTArray<TESRegion *, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<TESRegionSound *, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);

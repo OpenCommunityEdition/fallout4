@@ -1960,40 +1960,6 @@ void Render_TreeNode_GetState(uint64_t argument1,uint32_t argument2)
 }
 }   // namespace f4m_1421ce100
 
-// @f4 0x1421ce140
-// Scaleform::Render::StateData::Interface::GetType   render_statebag.h:79
-namespace f4m_1421ce150 {
-namespace Scaleform {
-namespace Render {
-
-enum StateType {
-    StateType_Unknown = 0,
-    StateType_Blend,
-    StateType_Filter,
-    StateType_Transform
-};
-
-namespace StateData {
-
-class Interface {
-public:
-    virtual void GetTypeSlot() = 0;  // vtable entry keeps Type at offset 8
-    StateType Type;                  // offset 8
-
-    StateType GetType() const;
-};
-
-} // namespace StateData
-} // namespace Render
-} // namespace Scaleform
-
-// src: PC_PDB_2019 0x1421ce150
-Scaleform::Render::StateType Scaleform::Render::StateData::Interface::GetType() const
-{
-    return Type;
-}
-}   // namespace f4m_1421ce150
-
 // @f4 0x1421ce150
 // Scaleform::Render::State::GetType   render_statebag.h:196
 namespace f4m_1421ce160 {
@@ -2012,30 +1978,6 @@ uint32_t Render_State_GetType(const uint64_t* holder)
     return 0;
 }
 }   // namespace f4m_1421ce160
-
-// @f4 0x1421ce1e0
-// Scaleform::Render::UserDataState::GetUserData   render_states.h:194
-namespace f4m_1421ce1f0 {
-class EnchantmentItem;
-
-// src: RTTI ?$ConcreteFormFactory@VEnchantmentItem@@$0BI@ ($0BI@ = 0x18 = 24).
-// The factory is polymorphic, so the vtable pointer occupies offset 0 and the
-// form it hands out lives in the pointer at offset 8.
-template <class T, int FormType>
-class ConcreteFormFactory
-{
-public:
-    virtual ~ConcreteFormFactory();
-    virtual void *Render_UserDataState_GetUserData();
-
-    void *form;
-};
-
-void *ConcreteFormFactory<EnchantmentItem, 24>::Render_UserDataState_GetUserData()
-{
-    return form;
-}
-}   // namespace f4m_1421ce1f0
 
 // @f4 0x1421ce1f0
 // Scaleform::Render::TreeNode::GetViewMatrix3D   render_treenode.h:185

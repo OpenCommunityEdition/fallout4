@@ -57,7 +57,6 @@
 "?NiStepBoolKey_vector_deleting_destructor@f4m_141c504c0@@YAPEAXPEAXE@Z": "??_ENiStepBoolKey@@QEAAPEAXI@Z",
 "?NiStepBoolKeyautoloaderresult@f4m_142af2130@@3IA": "?NiStepBoolKeyautoloaderresult@@3HA",
 "?ProcessElements_141c50130@f4m_141c50130@@YAXPEAXPEAPEAXI@Z": "?SaveToStream@NiStepBoolKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@I@Z",
-"?RegisterHandlerSlot_141c4ffb0@f4m_141c4ffb0@@YAXHH@Z": "?RegisterSupportedFunctions@NiStepBoolKey@@SAXW4KeyContent@NiAnimationKey@@W4KeyType@3@@Z",
 "?bRegistered@f4m_141c4fef0@@3_NA": "bRegistered",
 "?init_theNiStepBoolKeyautoloader@f4m_142af2130@@YAXXZ": "`dynamic initializer for 'theNiStepBoolKeyautoloader''",
 "NiAnimationKey_ms_curves": "?ms_curves@NiAnimationKey@@1PAP6AMPEAV1@I@ZA",

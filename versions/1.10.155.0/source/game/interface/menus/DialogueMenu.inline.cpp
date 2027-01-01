@@ -26,6 +26,8 @@ template BSTArrayIterator<BSTEventSink<ShowingDialogueSpeechChallengeAnim> *>::~
 template BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>>::~BSTEventSink();
 template BSTValueEventSource<ShowingDialogueSpeechChallengeAnim>::~BSTValueEventSource();
 template bool BSTArrayConstIterator<BSTEventSink<ShowingDialogueSpeechChallengeAnim> *>::operator!=(BSTArrayConstIterator<BSTEventSink<ShowingDialogueSpeechChallengeAnim> *> const &) const;
+template BSTEventSink<ShowingDialogueSpeechChallengeAnim> *& BSTArrayIterator<BSTEventSink<ShowingDialogueSpeechChallengeAnim> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<ShowingDialogueSpeechChallengeAnim> *> & BSTArrayIterator<BSTEventSink<ShowingDialogueSpeechChallengeAnim> *>::operator++();
 template void BSTValueEventSource<ShowingDialogueSpeechChallengeAnim>::BroadcastEvent();
 template void BSTValueEventSource<ShowingDialogueSpeechChallengeAnim>::ClearValue();
 template void BSTEventSource<ShowingDialogueSpeechChallengeAnim>::Notify(ShowingDialogueSpeechChallengeAnim const &);
@@ -36,3 +38,7 @@ template bool BSTValueEventSource<ShowingDialogueSpeechChallengeAnim>::SetValueI
 template void BSTEventSource<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>>::UnregisterSink(BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>> *);
 template BSTArrayIterator<BSTEventSink<ShowingDialogueSpeechChallengeAnim> *> BSTArray<BSTEventSink<ShowingDialogueSpeechChallengeAnim> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<ShowingDialogueSpeechChallengeAnim> *> BSTArray<BSTEventSink<ShowingDialogueSpeechChallengeAnim> *, BSTArrayHeapAllocator>::end();
+
+#ifdef BETAVERSION
+template bool const & BSTValueEventSource<ShowingDialogueSpeechChallengeAnim>::QValue() const;
+#endif

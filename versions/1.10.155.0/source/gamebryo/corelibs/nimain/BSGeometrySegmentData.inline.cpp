@@ -39,6 +39,8 @@ template BSTSmartPointer<BSGeometrySegmentSharedData, ::BSTSmartPointerIntrusive
 template BSTSmartPointer<BSGeometrySegmentSharedData, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSGeometrySegmentSharedData, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSGeometrySegmentSharedData *);
 template bool BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::Iterator::operator==(BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::Iterator const &) const;
 template bool BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::Iterator::operator!=(BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::Iterator const &) const;
+template unsigned int & BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::Iterator::operator*();
+template BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::Iterator & BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::Iterator::operator++();
 template BSGeometrySegmentSharedData * BSTSmartPointerIntrusiveRefCount<BSGeometrySegmentSharedData>::Acquire(BSGeometrySegmentSharedData *);
 template unsigned int BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::Add(unsigned int &&);
 template unsigned int BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::Add(unsigned int const &);

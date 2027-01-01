@@ -32,3 +32,7 @@ template int hkArrayBase<hkArray<short, hkContainerHeapAllocator>>::getCapacity(
 template int hkArrayBase<hkArray<short, hkContainerHeapAllocator>>::getSize() const;
 template void hkArray<hkArray<short, hkContainerHeapAllocator>, hkContainerHeapAllocator>::setSize(int);
 template hkBool hkLocalArray<hkQsTransformf>::wasReallocated() const;
+
+#ifdef BETAVERSION
+int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
+#endif

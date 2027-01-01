@@ -312,30 +312,6 @@ void* Json_BuiltStyledStreamWriter_scalar_deleting_destructor(void* object, uint
 }
 }   // namespace f4m_14148c8a0
 
-// @f4 0x14148c8c0
-// Json::CharReader::`scalar deleting destructor'
-namespace f4m_14148c8d0 {
-// Json::CharReader's scalar deleting destructor re-installs the vftable and,
-// when the deleting flag is set, releases the object through the game's
-// aligned allocator.
-// src: RTTI
-
-void op_delete(void* p);
-
-namespace Json {
-
-class CharReader {
-public:
-    virtual ~CharReader() {}
-
-    static void operator delete(void* p) { op_delete(p); }
-};
-
-}  // namespace Json
-
-Json::CharReader g_reader;
-}   // namespace f4m_14148c8d0
-
 // @f4 0x14148c9a0
 // Json::Exception::`scalar deleting destructor'
 namespace f4m_14148c9b0 {

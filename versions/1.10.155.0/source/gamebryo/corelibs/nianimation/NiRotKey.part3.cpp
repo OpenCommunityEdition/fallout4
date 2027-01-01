@@ -51,32 +51,6 @@ int NiRotKey_RegisterLoader()
 }
 }   // namespace f4m_141c2dbf0
 
-// @f4 0x141c2dca0
-// NiRotKey::RegisterSupportedFunctions   nirotkey.cpp:27
-namespace f4m_141c2dcb0 {
-extern void* NiAnimationKey_ms_interps[];
-extern unsigned __int64 NiAnimationKey_ms_curves[];
-extern void* NiAnimationKey_ms_equals[];
-extern unsigned __int64 NiAnimationKey_ms_interpd1s[];
-extern unsigned __int64 NiAnimationKey_ms_interpd2s[];
-extern unsigned __int64 NiAnimationKey_ms_inserts[];
-extern void* NiAnimationKey_ms_fillderived[];
-void NiRotKey_Interpolate();
-void NiRotKey_Equal();
-void NiRotKey_FillDerivedVals();
-
-void NiRotKey_RegisterSupportedFunctions(unsigned int auiArg0, unsigned int auiArg1)
-{
-	NiAnimationKey_ms_interps[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = (void*)NiRotKey_Interpolate;
-	NiAnimationKey_ms_curves[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = 0;
-	NiAnimationKey_ms_equals[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = (void*)NiRotKey_Equal;
-	NiAnimationKey_ms_interpd1s[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = 0;
-	NiAnimationKey_ms_interpd2s[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = 0;
-	NiAnimationKey_ms_inserts[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = 0;
-	NiAnimationKey_ms_fillderived[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = (void*)NiRotKey_FillDerivedVals;
-}
-}   // namespace f4m_141c2dcb0
-
 // @f4 0x141c2dd20
 // NiRotKey::LoadBinary   nirotkey.cpp:203
 namespace f4m_141c2dd30 {

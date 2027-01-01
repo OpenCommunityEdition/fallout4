@@ -22,6 +22,8 @@ template BSTArrayIterator<BSTEventSink<PipboyValueChangedEvent> *>::~BSTArrayIte
 template BSTEventSource<PipboyValueChangedEvent>::~BSTEventSource();
 template bool BSTArrayConstIterator<BSTEventSink<PipboyValueChangedEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<PipboyValueChangedEvent> *> const &) const;
 template BSTEventSink<PipboyValueChangedEvent> *const & BSTArray<BSTEventSink<PipboyValueChangedEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<PipboyValueChangedEvent> *& BSTArrayIterator<BSTEventSink<PipboyValueChangedEvent> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<PipboyValueChangedEvent> *> & BSTArrayIterator<BSTEventSink<PipboyValueChangedEvent> *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<PipboyValueChangedEvent> *, BSTEventSink<PipboyValueChangedEvent> *>::operator()(BSTEventSink<PipboyValueChangedEvent> *const &, BSTEventSink<PipboyValueChangedEvent> *const &) const;
 template unsigned int BSTArray<BSTEventSink<PipboyValueChangedEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<PipboyValueChangedEvent> *const &);
 template unsigned int BSTArray<BSTEventSink<PipboyValueChangedEvent> *, BSTArrayHeapAllocator>::AddUninitialized();

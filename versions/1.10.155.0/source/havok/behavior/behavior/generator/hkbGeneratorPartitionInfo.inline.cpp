@@ -11,6 +11,13 @@ class __declspec(dllexport) hkbGeneratorPartitionInfo;
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template void hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator>>>::andWith<hkBitFieldStorage<hkLocalArray<unsigned int>>>(hkBitFieldBase<hkBitFieldStorage<hkLocalArray<unsigned int>>> const &);
 template void hkBitFieldBase<hkBitFieldStorage<hkLocalArray<unsigned int>>>::assignAll<0>();
 template void hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator>>>::orWith<hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator>>>(hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator>>> const &);
@@ -23,12 +30,17 @@ template hkaSkeleton::Partition const & hkArrayBase<hkaSkeleton::Partition>::ope
 template short & hkFixedArray<short>::operator[](int);
 template hkPadSpu<short *>::operator short *() const;
 template short * hkFixedArray<short>::begin();
+template struct Emit<short (hkaSkeleton::Partition::*)() const, &hkaSkeleton::Partition::getEndBoneIndex>;
 template int hkBitFieldBase<hkBitFieldStorage<hkLocalArray<unsigned int>>>::getNumWords() const;
 template int hkBitFieldBase<hkBitFieldStorage<hkLocalArray<unsigned int>>>::getOffset() const;
 template unsigned int const * hkBitFieldBase<hkBitFieldStorage<hkLocalArray<unsigned int>>>::getWords() const;
 template short * hkPadSpu<short *>::val() const;
 
 #ifdef BETAVERSION
+int (*phkMath_countBitsSet)(unsigned int) = &hkMath::countBitsSet;
+unsigned int (*phkBitFieldImpl_op_and)(unsigned int, unsigned int) = &hkBitFieldImpl::op_and;
+unsigned int (*phkBitFieldImpl_op_or)(unsigned int, unsigned int) = &hkBitFieldImpl::op_or;
+void (*phkBitFieldImpl_inplaceBitwiseOp_hkBitFieldStorage_hkArray_unsigned_int_hkContainerHeapAllocator_hkBitFieldStorage_hkArray_unsigned_int_hkContainerHeapAllocator_unsigned_int___cdecl_unsigned_int_unsigned_int)(hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator> > > &, const hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator> > > &, unsigned int (*)(unsigned int, unsigned int)) = &hkBitFieldImpl::inplaceBitwiseOp<hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator> >, hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator> >, unsigned int (__cdecl*)(unsigned int, unsigned int)>;
 template short * hkAllocateStack<short>(int, char const *);
 template void hkDeallocateStack<short>(short *, int);
 template int hkArrayBase<hkaSkeleton::Partition>::getSize() const;

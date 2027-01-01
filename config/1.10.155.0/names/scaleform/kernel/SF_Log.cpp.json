@@ -12,7 +12,6 @@
 "?GetDefaultLog@Log@Scaleform@f4m_1421afa50@@SAPEAV123@XZ": "?GetDefaultLog@Log@Scaleform@@SAPEAV12@XZ",
 "?GetDefaultLog_2_destroy_defaultLog@f4m_1421afa50@@YAXXZ": "`Scaleform::Log::GetDefaultLog'::`2'::`dynamic atexit destructor for 'defaultLog''",
 "?GetDefaultLog_2_destroy_defaultLog@f4m_142c016c0@@YAXXZ": "`Scaleform::Log::GetDefaultLog'::`2'::`dynamic atexit destructor for 'defaultLog''",
-"?Scaleform_LogMessageId_GetMessageType@f4m_1421afac0@@YAHPEAUObject@1@@Z": "?GetMessageType@LogMessageId@Scaleform@@QEBA?AW4LogMessageType@2@XZ",
 "?Scaleform_Log_DefaultLogMessageVarg@f4m_1421af920@@YAXXZ": "?DefaultLogMessageVarg@Log@Scaleform@@SAXVLogMessageId@2@PEBDPEAD@Z",
 "?Scaleform_Log_GetGlobalLog@f4m_1421afab0@@YAPEAXXZ": "?GetGlobalLog@Log@Scaleform@@SAPEAV12@XZ",
 "?Scaleform_Log_LogMessageById@Log@f4m_1421afad0@@QEAAXPEBULogMessageId@2@PEBDZZ": "?LogMessageById@Log@Scaleform@@QEAAXVLogMessageId@2@PEBDZZ",

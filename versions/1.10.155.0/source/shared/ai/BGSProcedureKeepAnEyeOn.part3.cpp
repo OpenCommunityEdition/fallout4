@@ -1272,25 +1272,6 @@ bool lambda_d714a6b4(ManagedObject* const& object)
 }
 }   // namespace f4m_1406e7c00
 
-// @f4 0x1406e81b0
-// DetectionState::Q360LOS   detectionstate.h:40
-namespace f4m_1406e81c0 {
-struct Object_1406e81c0
-{
-    uint32_t DetectionState_Q360LOS() const;
-
-    uint8_t unk00[0x50];
-    uint32_t unkBits : 3; // 0x50
-    uint32_t flag : 1;    // bit 3
-};
-
-// Returns flag bit 3.
-uint32_t Object_1406e81c0::DetectionState_Q360LOS() const
-{
-    return flag;
-}
-}   // namespace f4m_1406e81c0
-
 // @f4 0x142a5cf90
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142a5cfa0 {

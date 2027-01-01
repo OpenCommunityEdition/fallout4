@@ -2029,43 +2029,6 @@ void* BSTextureArray_MasterTexture_scalar_deleting_destructor(void* apArg1, int 
 }
 }   // namespace f4m_141ce8c30
 
-// @f4 0x141ce8ce0
-// BSTextureArray::StaticTexture::`scalar deleting destructor'
-namespace f4m_141ce8cf0 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// BSTextureArray::Texture's destructor, called on the derived object.
-void NiTexture_dtor(void* texture);
-
-namespace BSTextureArray
-{
-	// src: RTTI (BSTextureArray::StaticTexture, vtable slot 0 is its scalar deleting destructor)
-	class StaticTexture
-	{
-	public:
-		virtual ~StaticTexture() { NiTexture_dtor(this); }
-
-		void* BSTextureArray_StaticTexture_scalar_deleting_destructor(unsigned int flags);
-	};
-
-	void* StaticTexture::BSTextureArray_StaticTexture_scalar_deleting_destructor(unsigned int flags)
-	{
-		this->StaticTexture::~StaticTexture();
-		if (flags & 1) {
-			if (DAT_1438cce00 != 2)
-				MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-			MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-		}
-		return this;
-	}
-}
-}   // namespace f4m_141ce8cf0
-
 // @f4 0x141ce8d40
 // BSTextureArray::StaticTextureIndexed::`scalar deleting destructor'
 namespace f4m_141ce8d50 {

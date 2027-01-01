@@ -9,3 +9,9 @@ class __declspec(dllexport) hkcdConvexCellsTree2D;
 #include "havok/source/common/base/types/hkhandle.h"
 
 template void hkcdConvexCellsTree<hkcdPlanarGeometryPolygonCollection::Polygon, hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>, hkcdPlanarGeometry>::operator delete(void *, unsigned __int64);
+
+#ifdef BETAVERSION
+int (*phkMath_countBitsSet)(unsigned int) = &hkMath::countBitsSet;
+unsigned int (*phkMath_max2_unsigned_int_unsigned___int64)(unsigned int, unsigned __int64) = &hkMath::max2<unsigned int, unsigned __int64>;
+unsigned int (*phkMath_min2_unsigned_int_unsigned_int)(unsigned int, unsigned int) = &hkMath::min2<unsigned int, unsigned int>;
+#endif

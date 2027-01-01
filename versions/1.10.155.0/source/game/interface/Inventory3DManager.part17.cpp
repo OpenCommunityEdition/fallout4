@@ -3455,33 +3455,6 @@ bool lambda_ece5f08e_op_call(HandleOwner* owner, void** handle)
 }
 }   // namespace f4m_141290030
 
-// @f4 0x1412901c0
-// <lambda_31a88824dbca5bd1f9dbf1cf2f76ea0c>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1412901d0 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_31a88824_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_1412901d0
-
-// @f4 0x1412901e0
-// <lambda_31a88824dbca5bd1f9dbf1cf2f76ea0c>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1412901f0 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force(void* owner, void* entry);
-
-bool lambda_31a88824(void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, entry);
-    return true;
-}
-}   // namespace f4m_1412901f0
-
 // @f4 0x141290280
 // <lambda_6f19b897713a509ecedffb263dc2b1ee>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_141290290 {
@@ -5338,93 +5311,6 @@ void BSTArray_dtor_4(Array* apThis)
 	BSTArrayHeapAllocator_dtor(&apThis->kAlloc);
 }
 }   // namespace f4m_141293400
-
-// @f4 0x1412938e0
-// nsInventory3DManager::NewInventoryMenuItemMaterialSwapTextureLoadTask::~NewInventoryMenuItemMaterialSwapTextureLoadTask
-namespace f4m_1412938f0 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    uint8_t pad0[0x60];
-    unsigned char m60; // +0x60
-    uint8_t pad61[0x27];
-    unsigned char m88; // +0x88
-    uint8_t pad89[0x1f];
-    unsigned char ma8; // +0xa8
-    uint8_t pada9[0xf];
-    unsigned char mb8; // +0xb8
-    uint8_t padb9[0x17];
-    Object2* md0; // +0xd0
-};
-
-struct Object2
-{
-    virtual void vf0(int);
-    uint8_t pad8[0x28];
-    int m30; // +0x30
-};
-
-struct Object3
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x8];
-    int m10; // +0x10
-};
-
-
-void BSTArray_Clear_2(void*, unsigned char);
-void BSTArrayBase_dtor(void*);
-void BSTArrayHeapAllocator_Deallocate(Object3*);
-void BSTArrayHeapAllocator_dtor(Object3*);
-void BSFixedString_dtor(void*);
-void IEntryDB_PostFlushNotify_dtor(void*);
-void QueuedFile_dtor(void*);
-
-void nsInventory3DManager_NewInventoryMenuItemMaterialSwapTextureLoadTask_dtor(Object* apArg1)
-{
-    if (apArg1->md0 != 0)
-    {
-        Object2* value = apArg1->md0;
-        long count0 = _InterlockedDecrement((long*)&apArg1->md0->m30);
-        if (count0 == 0)
-        {
-            value->vf0(1);
-        }
-    }
-    Object3* sub = (Object3*)&apArg1->mb8;
-    void* value8 = sub->m0;
-    if (sub->m0 != 0)
-    {
-        void* value7 = sub->m0;
-        if (sub->m10 != 0)
-        {
-            void* value3 = sub->m0;
-            int value4 = sub->m10;
-            void* cur = value3;
-            unsigned __int64 cur2 = (unsigned int)value4;
-            do
-            {
-                BSFixedString_dtor(cur);
-                cur = (uint8_t*)cur + 0x10;
-                cur2 = cur2 - 1;
-            } while ((cur2) != 0);
-            value7 = cur;
-        }
-        BSTArrayHeapAllocator_Deallocate(sub);
-        sub->m10 = 0;
-        value8 = value7;
-    }
-    BSTArrayBase_dtor(&sub->m10);
-    BSTArrayHeapAllocator_dtor(sub);
-    BSTArray_Clear_2(&apArg1->m88, 1);
-    BSTArrayBase_dtor(&apArg1->ma8);
-    IEntryDB_PostFlushNotify_dtor(&apArg1->m60);
-    QueuedFile_dtor(apArg1);
-}
-}   // namespace f4m_1412938f0
 
 // @f4 0x141293c60
 // BSTSetBase<BSTSetTraits<Inventory3DManager *,BSTScatterTableDefaultHashPolicy,BSTScatterTableHeapAllocator> >::SetForEachConstShimFunctor<<lambda_130e467df80e78c6bfc81450b6f7790f> >::operator()   bstset.h:155

@@ -2,12 +2,14 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSSceneActionPackage;
 class __declspec(dllexport) ActorValue;
+class __declspec(dllexport) Actor;
 
 #include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "game/ai/actor.h"
 #include "game/ai/aiprocess.h"
 #include "shared/ai/actorvalue.h"
 #include "shared/ai/package.h"
@@ -21,6 +23,8 @@ template BSTArrayIterator<TESPackage *>::BSTArrayIterator(TESPackage **);
 template BSTArrayIterator<TESPackage *>::~BSTArrayIterator();
 template TESPackage *& BSTArray<TESPackage *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template TESPackage *const & BSTArray<TESPackage *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template TESPackage *& BSTArrayIterator<TESPackage *>::operator*() const;
+template BSTArrayIterator<TESPackage *> & BSTArrayIterator<TESPackage *>::operator++();
 template unsigned int BSTArray<TESPackage *, BSTArrayHeapAllocator>::Add(TESPackage *const &);
 template unsigned int BSTArray<TESPackage *, BSTArrayHeapAllocator>::QAllocSize() const;
 template bool BSTArray<TESPackage *, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);

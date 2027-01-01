@@ -18,13 +18,10 @@
 "?releaseReadAccess@hknpThreadSafetyCheck@f4m_141d8b6f0@@QEAAXXZ": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ"
 },
 "4": {
-"?BSFixedString_dtor@f4m_141d8ba60@@YA_K_K@Z": "??1BSFixedString@@QEAA@XZ",
-"?DAT_142c4a7c0@f4m_141d8ba60@@3PAEA": "??_7hkBaseObject@@6B@",
 "?DAT_142c5b73c@f4m_141d88fd0@@3MB": "__real@3b808081",
 "?DAT_1458e0ad8@f4m_141d890b0@@3PEAVbhkCollisionFilter@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VbhkCollisionFilter@@U?$BSTSingletonSDMOpStaticBuffer@VbhkCollisionFilter@@@@@@@@CAAEAPEAVbhkCollisionFilter@@XZ@4PEAV3@EA",
 "?DAT_1458e0ad8@f4m_141d891c0@@3_KA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VbhkCollisionFilter@@U?$BSTSingletonSDMOpStaticBuffer@VbhkCollisionFilter@@@@@@@@CAAEAPEAVbhkCollisionFilter@@XZ@4PEAV3@EA",
 "?DAT_1458e0ad8@f4m_141d891e0@@3_KA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VbhkCollisionFilter@@U?$BSTSingletonSDMOpStaticBuffer@VbhkCollisionFilter@@@@@@@@CAAEAPEAVbhkCollisionFilter@@XZ@4PEAV3@EA",
-"?DAT_1458e0ad8@f4m_141d8ba60@@3_KA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VbhkCollisionFilter@@U?$BSTSingletonSDMOpStaticBuffer@VbhkCollisionFilter@@@@@@@@CAAEAPEAVbhkCollisionFilter@@XZ@4PEAV3@EA",
 "?DeletebhkCollisionFilter@f4m_141d8bae0@@YAPEAXPEAXI@Z": "??_EbhkCollisionFilter@@UEAAPEAXI@Z",
 "?FindLayerByName@bhkCollisionFilter@f4m_141d89040@@QEBA_NAEBVBSFixedString@2@AEAW4COL_LAYER@2@@Z": "?FindLayerByName@bhkCollisionFilter@@QEBA_NAEBVBSFixedString@@AEAW4COL_LAYER@@@Z",
 "?IsCollisionEnabled@bhkCollisionFilter@f4m_141d88e60@@QEBA_NVCFilter@2@0@Z": "?IsCollisionEnabled@bhkCollisionFilter@@QEBA_NVCFilter@@0@Z",
@@ -40,7 +37,6 @@
 "?bhkCollisionFilter_SetMultiLayerCollision@f4m_141d89200@@YAXPEAUCollisionFilter@1@W4CollisionLayer@1@_K@Z": "?SetMultiLayerCollision@bhkCollisionFilter@@IEAAXW4COL_LAYER@@_K@Z",
 "?bhkCollisionFilter_SetMultiLayerCollision@f4m_141d8b6a0@@YAXPEAUObject@1@H_K@Z": "?SetMultiLayerCollision@bhkCollisionFilter@@IEAAXW4COL_LAYER@@_K@Z",
 "?bhkCollisionFilter_SetPartCollision@f4m_141d8b5b0@@YAXPEAUCollisionFilter@1@HH_N@Z": "?SetPartCollision@bhkCollisionFilter@@IEAAXW4BIPED_PART@@0_N@Z",
-"?bhkCollisionFilter_dtor@f4m_141d8ba60@@YA_K_K@Z": "??1bhkCollisionFilter@@UEAA@XZ",
 "?bhkCollisionFilter_dtor@f4m_141d8bae0@@YAXPEAX@Z": "??1bhkCollisionFilter@@UEAA@XZ",
 "?bhkCollisionFilter_isCollisionEnabled@f4m_141d891a0@@YA_NPEBVbhkCollisionFilter@1@@Z": "?isCollisionEnabled@bhkCollisionFilter@@UEBA_NW4Enum@hknpCollisionQueryType@@E@Z",
 "?bhkCollisionFilter_isCollisionEnabled_2@f4m_141d891b0@@YA_NPEAVbhkCollisionFilter@1@@Z": "?isCollisionEnabled@bhkCollisionFilter@@UEBA_NW4Enum@hknpCollisionQueryType@@UhknpBodyId@@1@Z",

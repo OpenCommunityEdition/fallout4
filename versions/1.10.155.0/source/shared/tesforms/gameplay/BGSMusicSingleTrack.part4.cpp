@@ -937,49 +937,6 @@ void* BGSAudio_MusicContext_ctor(char* apThis, const char* apName)
 }
 }   // namespace f4m_1404b9cf0
 
-// @f4 0x1404b9e60
-// BGSMusicSingleTrack::`scalar deleting destructor'
-namespace f4m_1404b9e70 {
-// BGSMusicSingleTrack_scalar_deleting_destructor: deleting destructor. Runs the destructor body, then returns the object to its pool when bit 0 of
-// a_flags asks for it, setting the pool up first if that has not happened yet.
-
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
-
-extern InstancePool DAT_1438cc980;
-extern PoolState DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
-void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
-
-class BGSMusicSingleTrack
-{
-public:
-    virtual BGSMusicSingleTrack* BGSMusicSingleTrack_scalar_deleting_destructor(unsigned int a_flags);
-
-    void BGSMusicSingleTrack_dtor();
-};
-
-BGSMusicSingleTrack* BGSMusicSingleTrack::BGSMusicSingleTrack_scalar_deleting_destructor(unsigned int a_flags)
-{
-    BGSMusicSingleTrack_dtor();
-    if (a_flags & 1) {
-        if (DAT_1438cce00.state != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, this, 0);
-    }
-    return this;
-}
-}   // namespace f4m_1404b9e70
-
 // @f4 0x1404b9f30
 // BGSMusicSingleTrack::GetType   bgsmusicsingletrack.h:124
 namespace f4m_1404b9f40 {

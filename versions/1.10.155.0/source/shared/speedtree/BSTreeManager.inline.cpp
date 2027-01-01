@@ -1,14 +1,15 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSTreeManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSFadeNodeCuller;
 namespace DirectX { struct __declspec(dllexport) XMVECTORF32; }
 namespace DirectX { struct __declspec(dllexport) XMVECTORI32; }
+class __declspec(dllexport) BSLeafAnimNode;
 class __declspec(dllexport) BSPrecisionTimer;
 class __declspec(dllexport) NiCullingProcess;
-class __declspec(dllexport) BSFadeNodeCuller;
 class __declspec(dllexport) TESObjectTREE;
 class __declspec(dllexport) BSMultiBoundShape;
 class __declspec(dllexport) BSFadeNode;
-class __declspec(dllexport) BSLeafAnimNode;
+class __declspec(dllexport) BSTreeManager;
 class __declspec(dllexport) NiUpdateData;
 
 #include "bscore/bsprecisiontimer.h"

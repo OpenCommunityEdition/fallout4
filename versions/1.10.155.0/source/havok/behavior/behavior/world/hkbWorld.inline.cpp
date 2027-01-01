@@ -36,6 +36,7 @@ class __declspec(dllexport) hkbBehaviorGraph;
 #include "havok/source/behavior/behavior/generator/clip/hkbunloadedanimationlistener.h"
 #include "havok/source/behavior/behavior/generator/hkbgeneratoroutput.h"
 #include "havok/source/behavior/behavior/world/hkbworld.h"
+#include "havok/source/behavior/utilities/physics/interface/hkbphysicsinterface.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
@@ -43,6 +44,7 @@ class __declspec(dllexport) hkbBehaviorGraph;
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "havok/common/base/container/stringmap/hkstringmap.h"
 #include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
 #endif
@@ -127,6 +129,7 @@ template hkbSceneModifier *& hkFixedArray<hkbSceneModifier *>::operator[](int);
 template hkbSceneCharacters::SceneCharacterInfo & hkFixedArray<hkbSceneCharacters::SceneCharacterInfo>::operator[](int);
 template hkPadSpu<hkbSceneModifier **>::operator hkbSceneModifier **() const;
 template hkPadSpu<hkbSceneCharacters::SceneCharacterInfo *>::operator hkbSceneCharacters::SceneCharacterInfo *() const;
+template hkbPhysicsInterface * hkRefPtr<hkbPhysicsInterface>::operator->() const;
 template unsigned __int64 hkPointerMapCast<hkbEventQueue *, unsigned __int64>::StoreCast(hkbEventQueue *);
 template unsigned __int64 hkPointerMapCast<hkbCharacter const *, unsigned __int64>::StoreCast(hkbCharacter const *);
 template void hkArrayBase<hkbSceneCharacters::SceneCharacterInfo *>::_clearAndDeallocate(hkMemoryAllocator &);
@@ -167,6 +170,7 @@ template hkbSceneModifier * hkRefPtr<hkbSceneModifier>::val() const;
 template hkBool hkLocalArray<hkbCharacter *>::wasReallocated() const;
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template hkbCharacter *const & hkArrayBase<hkbCharacter *>::operator[](int) const;
 template int hkStringMap<int, hkContainerHeapAllocator>::getWithDefault(char const *, int) const;
 #endif

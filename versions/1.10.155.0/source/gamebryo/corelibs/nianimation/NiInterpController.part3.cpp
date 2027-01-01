@@ -418,15 +418,6 @@ void* NiInterpController_scalar_deleting_destructor(NiInterpController* self, un
 }
 }   // namespace f4m_141c1b850
 
-// @f4 0x141c1b8c0
-// BSGeometry::QProperty   bsgeometry.h:119
-namespace f4m_141c1b8d0 {
-unsigned __int64 BSGeometry_QProperty(const unsigned __int64* values, unsigned int index)
-{
-    return values[static_cast<unsigned __int64>(index) + 38];
-}
-}   // namespace f4m_141c1b8d0
-
 // @f4 0x142af08b0
 // `dynamic initializer for 'NiInterpController::ms_RTTI''   niinterpcontroller.cpp:24
 namespace f4m_142af08c0 {

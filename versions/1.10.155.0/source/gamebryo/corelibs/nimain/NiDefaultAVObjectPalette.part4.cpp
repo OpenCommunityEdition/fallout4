@@ -411,29 +411,6 @@ struct Obj {
 int NiDefaultAVObjectPalette_GetObjectCount(Obj* self) { return self->m_a - self->m_b; }
 }   // namespace f4m_141bc0930
 
-// @f4 0x141bc13d0
-// NiAVObjectPalette::NiAVObjectPalette   niavobjectpalette.h:31
-namespace f4m_141bc13e0 {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const DAT_142e17688[];
-
-struct CombatInventoryItem {
-    const void* const* vftable;
-
-    CombatInventoryItem* NiAVObjectPalette_ctor();
-};
-// Base class constructor.
-void NiObject_ctor(CombatInventoryItem* item);
-
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiAVObjectPalette_ctor()
-{
-    NiObject_ctor(this);
-    vftable = DAT_142e17688;
-    return this;
-}
-}   // namespace f4m_141bc13e0
-
 // @f4 0x141bc1400
 // NiDefaultAVObjectPalette::NiDefaultAVObjectPalette   nidefaultavobjectpalette.inl:18
 namespace f4m_141bc1410 {

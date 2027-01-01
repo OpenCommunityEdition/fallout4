@@ -1,9 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for NavMesh.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) NAVMESH_PORTAL;
 struct __declspec(dllexport) NavMeshWarningData;
 struct __declspec(dllexport) BSNavmeshEdgeExtraInfo;
 struct __declspec(dllexport) BSNavmeshTriangleEdgePortal;
 struct __declspec(dllexport) BSNavmeshTriangle;
+class __declspec(dllexport) BSNavmesh;
 class __declspec(dllexport) NavMeshInfo;
 
 #include "bscore/bscoretypes.h"
@@ -31,12 +33,16 @@ class __declspec(dllexport) NavMeshInfo;
 #include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/extradata/extradataobjects.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/pathfinding/navmesh/navmesh.h"
 #include "shared/pathfinding/navmeshinfo/navmeshinfo.h"
 #include "shared/pathfinding/pathing/pathingdoor.h"
 #include "shared/tesforms/world/tesobjectcell.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template void BSSwap<unsigned short>(unsigned short &, unsigned short &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor>(BSTScatterTableEntry<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage> *, unsigned int, unsigned short const &, BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor &);
@@ -162,6 +168,34 @@ template BSNavmeshWaypoint & BSTArray<BSNavmeshWaypoint, BSTArrayHeapAllocator>:
 template BSNavmesh::DisabledLink & BSTArray<BSNavmesh::DisabledLink, BSTArrayHeapAllocator>::operator[](unsigned int);
 template NiPointer<BSNavmeshObstacleUndoData> & BSTArray<NiPointer<BSNavmeshObstacleUndoData>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSNavmeshCoverEdge & BSTArray<BSNavmeshCoverEdge, BSTArrayHeapAllocator>::operator[](unsigned int);
+template PathingDoor * BSTSmartPointer<PathingDoor, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template unsigned short const & BSTArrayConstIterator<unsigned short>::operator*() const;
+template BSNavmeshClosedDoorInfo const & BSTArrayConstIterator<BSNavmeshClosedDoorInfo>::operator*() const;
+template BSNavmeshEdgeExtraInfo const & BSTArrayConstIterator<BSNavmeshEdgeExtraInfo>::operator*() const;
+template BSNavmeshTriangle const & BSTArrayConstIterator<BSNavmeshTriangle>::operator*() const;
+template BSNavmeshTriangleDoorPortal const & BSTArrayConstIterator<BSNavmeshTriangleDoorPortal>::operator*() const;
+template BSNavmeshVertex const & BSTArrayConstIterator<BSNavmeshVertex>::operator*() const;
+template BSNavmeshWaypoint const & BSTArrayConstIterator<BSNavmeshWaypoint>::operator*() const;
+template BSNavmesh::DisabledLink const & BSTArrayConstIterator<BSNavmesh::DisabledLink>::operator*() const;
+template NiPointer<BSNavmeshObstacleUndoData> const & BSTArrayConstIterator<NiPointer<BSNavmeshObstacleUndoData>>::operator*() const;
+template BSNavmeshCoverEdge const & BSTArrayConstIterator<BSNavmeshCoverEdge>::operator*() const;
+template BSNavmeshVertex & BSTArrayIterator<BSNavmeshVertex>::operator*() const;
+template TESObjectCELL *& BSTObjectArena<TESObjectCELL *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
+template BSTArrayConstIterator<unsigned short> & BSTArrayConstIterator<unsigned short>::operator++();
+template BSTArrayConstIterator<BSNavmeshClosedDoorInfo> & BSTArrayConstIterator<BSNavmeshClosedDoorInfo>::operator++();
+template BSTArrayConstIterator<BSNavmeshEdgeExtraInfo> & BSTArrayConstIterator<BSNavmeshEdgeExtraInfo>::operator++();
+template BSTArrayConstIterator<BSNavmeshTriangle> & BSTArrayConstIterator<BSNavmeshTriangle>::operator++();
+template BSTArrayConstIterator<BSNavmeshTriangleDoorPortal> & BSTArrayConstIterator<BSNavmeshTriangleDoorPortal>::operator++();
+template BSTArrayConstIterator<BSNavmeshVertex> & BSTArrayConstIterator<BSNavmeshVertex>::operator++();
+template BSTArrayConstIterator<BSNavmeshWaypoint> & BSTArrayConstIterator<BSNavmeshWaypoint>::operator++();
+template BSTArrayConstIterator<BSNavmesh::DisabledLink> & BSTArrayConstIterator<BSNavmesh::DisabledLink>::operator++();
+template BSTArrayConstIterator<NiPointer<BSNavmeshObstacleUndoData>> & BSTArrayConstIterator<NiPointer<BSNavmeshObstacleUndoData>>::operator++();
+template BSTArrayConstIterator<BSNavmeshCoverEdge> & BSTArrayConstIterator<BSNavmeshCoverEdge>::operator++();
+template BSTArrayIterator<BSNavmeshVertex> & BSTArrayIterator<BSNavmeshVertex>::operator++();
+template BSTScatterTableBase<BSTScatterTableTraits<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();
+template BSTScatterTableBase<BSTScatterTableTraits<unsigned short, NiPointer<BSNavmeshObstacleData>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, NiPointer<BSNavmeshObstacleData>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<unsigned short, NiPointer<BSNavmeshObstacleData>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, NiPointer<BSNavmeshObstacleData>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();
+template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();
+template BSTObjectArena<TESObjectCELL *, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<TESObjectCELL *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
 template bool ArrayEqualFunctor<unsigned short, unsigned short>::operator()(unsigned short const &, unsigned short const &) const;
 template bool ArrayEqualFunctor<unsigned short, unsigned int>::operator()(unsigned short const &, unsigned int const &) const;
 template BSContainer::ForEachResult BSTHashMapBase<BSTHashMapTraits<unsigned short, unsigned short, BSTDefaultScatterTable<unsigned short, unsigned short>>>::CopyKV<BSTHashMapTraits<unsigned short, unsigned short, BSTDefaultScatterTable<unsigned short, unsigned short>>>::operator()(unsigned short const &, unsigned short const &) const;
@@ -217,6 +251,7 @@ template void BSTArray<BSNavmeshVertex, BSTArrayHeapAllocator>::ConstructDefault
 template void BSTArray<BSNavmeshWaypoint, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTArray<BSNavmesh::DisabledLink, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTArray<NiPointer<BSNavmeshObstacleUndoData>, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
+template void BSTArray<BSNavmeshCoverEdge, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage> *, unsigned short const &, unsigned short const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, NiPointer<BSNavmeshObstacleData>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, NiPointer<BSNavmeshObstacleData>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<unsigned short, NiPointer<BSNavmeshObstacleData>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned short, NiPointer<BSNavmeshObstacleData>, ::BSTScatterTableDefaultKVStorage> *, unsigned short const &, NiPointer<BSNavmeshObstacleData> const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *, unsigned int const &, BSTArray<unsigned short, BSTArrayHeapAllocator> *const &);
@@ -323,6 +358,7 @@ template bool BSTArray<BSNavmeshVertex, BSTArrayHeapAllocator>::SetSize(unsigned
 template bool BSTArray<BSNavmeshWaypoint, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template bool BSTArray<BSNavmesh::DisabledLink, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template bool BSTArray<NiPointer<BSNavmeshObstacleUndoData>, BSTArrayHeapAllocator>::SetSize(unsigned int);
+template bool BSTArray<BSNavmeshCoverEdge, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, NiPointer<BSNavmeshObstacleData>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, NiPointer<BSNavmeshObstacleData>, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
@@ -358,6 +394,7 @@ template BSTArrayConstIterator<BSNavmeshCoverEdge> BSTArray<BSNavmeshCoverEdge, 
 template BSTObjectArena<TESObjectCELL *, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<TESObjectCELL *, BSTObjectArenaScrapAlloc, 32>::end() const;
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 template bool BSTArray<BSNavmeshEdgeExtraInfo, BSTArrayHeapAllocator>::CopyTo<BSNavmeshEdgeExtraInfo, BSTArrayHeapAllocator>(BSTArray<BSNavmeshEdgeExtraInfo, BSTArrayHeapAllocator> &) const;
 template bool BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator>::CopyTo<BSNavmeshTriangle, BSTArrayHeapAllocator>(BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator> &) const;
 template bool BSTArray<BSNavmeshVertex, BSTArrayHeapAllocator>::CopyTo<BSNavmeshVertex, BSTArrayHeapAllocator>(BSTArray<BSNavmeshVertex, BSTArrayHeapAllocator> &) const;
@@ -366,5 +403,7 @@ template bool BSTArray<BSNavmesh::DisabledLink, BSTArrayHeapAllocator>::CopyTo<B
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned short, NiPointer<BSNavmeshObstacleData>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, NiPointer<BSNavmeshObstacleData>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned short, NiPointer<BSNavmeshObstacleData>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned short, NiPointer<BSNavmeshObstacleData>, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
+template bool BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
+template BSPathingDoor * BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template TESForm * ConcreteFormFactory<NavMesh, 76>::Create();
 #endif

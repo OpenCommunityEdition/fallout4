@@ -207,7 +207,6 @@
 "?hkServerDebugDisplayHandler_sendMemStatsDump@f4m_141a93830@@YAPEAI_JPEAI_KH@Z": "?sendMemStatsDump@hkServerDebugDisplayHandler@@UEAA?AUhkResult@@PEBDH@Z",
 "?hkServerDebugDisplayHandler_setGeometryColor@f4m_141a92680@@YAPEAI_JPEAII_KI@Z": "?setGeometryColor@hkServerDebugDisplayHandler@@UEAA?AUhkResult@@I_KH@Z",
 "?hkServerDebugDisplayHandler_setGeometryTransparency@f4m_141a92740@@YAPEAXPEAUObject@1@PEAUObject3@1@MPEAXH@Z": "?setGeometryTransparency@hkServerDebugDisplayHandler@@UEAA?AUhkResult@@M_KH@Z",
-"?hkServerDebugDisplayHandler_setGeometryVisibility@f4m_141a94e10@@YAPEAUObject@1@PEAXPEAU21@@Z": "?setGeometryVisibility@hkServerDebugDisplayHandler@@UEAA?AUhkResult@@H_N_KH@Z",
 "?hkServerDebugDisplayHandler_updateGeometries@f4m_141a92990@@YAPEAI_JPEAI0PEA_KII@Z": "?updateGeometries@hkServerDebugDisplayHandler@@UEAA?AUhkResult@@PEBVhkTransformf@@PEB_KHH@Z",
 "?hkServerDebugDisplayHandler_updateGeometry@f4m_141a92800@@YAPEAI_JPEAI_K2I@Z": "?updateGeometry@hkServerDebugDisplayHandler@@UEAA?AUhkResult@@AEBVhkTransformf@@_KH@Z",
 "?hkServerDebugDisplayHandler_updateGeometryVerts@f4m_141a92a90@@YAPEAI_JPEAI_KPEA_JI@Z": "?updateGeometryVerts@hkServerDebugDisplayHandler@@UEAA?AUhkResult@@_KAEBV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@H@Z",

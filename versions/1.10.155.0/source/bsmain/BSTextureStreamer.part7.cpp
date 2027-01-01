@@ -50,39 +50,6 @@ extern "C" DataBlock* BSTextureStreamer_ChunkDesc_ctor_2(DataBlock* self, DataBl
 }
 }   // namespace f4m_141caeb50
 
-// @f4 0x141caebb0
-// BSTextureStreamer::TextureDescHeader::TextureDescHeader   bstexturestreamer.cpp:117
-namespace f4m_141caebc0 {
-// The four fields this routine writes, back to back with nothing between them: eight bytes, four bytes,
-// and two two-byte fields.
-struct Block
-{
-    unsigned long long at0;
-    unsigned int at8;
-    unsigned short atC;
-    unsigned short atE;
-};
-
-// BSTextureStreamer_TextureDescHeader_ctor  // src: unknown
-//
-// Starts the block over: the eight-byte field at the front, the four-byte field below it and the first
-// of the two two-byte fields are all set to zero - one zero value, each field written at its own width -
-// and the last two bytes take the incoming value instead. Then the block is handed back to the caller,
-// the same block it came in as: nothing here copies or reallocates it, and nothing reads it before
-// overwriting it, so this fills the block out rather than amending what it already held. The eight
-// bytes at the front go as one value, the four below them as one value, and the last four as two
-// two-byte writes, which is the widest way each of these fields can be written.
-Block* BSTextureStreamer_TextureDescHeader_ctor(Block* block, unsigned short value)
-{
-    unsigned long long& head = block->at0;
-    head = 0;
-    block->at8 = 0;
-    block->atC = 0;
-    block->atE = value;
-    return block;
-}
-}   // namespace f4m_141caebc0
-
 // @f4 0x141caec70
 // BSTextureStreamer::CopyChunkData   bstexturestreamer.cpp:149
 namespace f4m_141caec80 {
@@ -548,32 +515,6 @@ void BSTextureStreamer_GetAvailableMipsFromStream(Object_141caf110* object, unsi
     *second = object->entries[object->indexB].second;
 }
 }   // namespace f4m_141caf110
-
-// @f4 0x141caf130
-// BSTextureStreamer::ReadMipsToTexture   bstexturestreamer.cpp:3237
-namespace f4m_141caf140 {
-struct Owner_FUN_141caf140;
-
-void BSTextureStreamer_PreloadState_ReadMipsToTexture(void* a, Owner_FUN_141caf140* self, void* arg);
-void BSTextureStreamer_ReadState_ReadMipsToTexture(void* a, Owner_FUN_141caf140* self, void* arg);
-
-struct Owner_FUN_141caf140
-{
-    char pad0[0x18];
-    void* first;    // 0x18
-    void* second;   // 0x20
-
-    void BSTextureStreamer_ReadMipsToTexture(void* arg);
-};
-
-void Owner_FUN_141caf140::BSTextureStreamer_ReadMipsToTexture(void* arg)
-{
-    if (first)
-        BSTextureStreamer_PreloadState_ReadMipsToTexture(first, this, arg);
-    else if (second)
-        BSTextureStreamer_ReadState_ReadMipsToTexture(second, this, arg);
-}
-}   // namespace f4m_141caf140
 
 // @f4 0x141caf170
 // BSTextureStreamer::BeginMipIteration   bstexturestreamer.cpp:3255
@@ -1940,36 +1881,6 @@ __int64 lambda_b4ccce7b_op_call(PagerRemoveContext* self, const BSResourceID* id
     return 1;
 }
 }   // namespace f4m_141cb0300
-
-// @f4 0x141cb0610
-// <lambda_ef818c5b941584a4d06a41e0bc6cf7be>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_141cb0620 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_ef818c5b_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_141cb0620
-
-// @f4 0x141cb0630
-// <lambda_ef818c5b941584a4d06a41e0bc6cf7be>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_141cb0640 {
-// The engine-wide object the registration is sent to.
-extern void* DAT_1458d0800;
-
-void BSResource_EntryDB_Force(void* registry, void* item);
-
-// Registers the caller's object with the engine-wide registry and reports success.
-bool lambda_ef818c5b(void* item)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, item);
-    return true;
-}
-}   // namespace f4m_141cb0640
 
 // @f4 0x141cb06c0
 // BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>,BSResource::ID,4096>::ClearEach<BSBTreeFile::BPTree<BSTextureStreamer::Pager,BSBTreeFile::PGFSEDL<BSTextureStreamer::Nativ   bstbtreefile.h:2070
@@ -3762,43 +3673,6 @@ void* BSTextureStreamer_Pager_ctor(void* apArg1, void* apArg2)
 }
 }   // namespace f4m_141cb2a60
 
-// @f4 0x141cb2a80
-// BSTextureIndex::Index<BSTextureStreamer::Pager,BSGraphics::TextureHeader>::Reader::Reader   bstextureindex.h:125
-namespace f4m_141cb2a90 {
-struct Arg1;
-struct Object;
-
-struct Memberc58_Arg1
-{
-	char data[0x8];
-};
-
-struct Arg1
-{
-	char pad00[0xc58];
-	Memberc58_Arg1 kc58;
-};
-
-struct Object
-{
-	char pad00[0x1c8];
-	void* p1c8;
-	Arg1* p1d0;
-};
-
-void Index_CursorWithEntry_ctor();
-void BSReadWriteLock_LockForRead(void*);
-
-Object* Index_Reader_ctor(Object* apThis, Arg1* apArg1)
-{
-	Index_CursorWithEntry_ctor();
-	apThis->p1c8 = &apArg1->kc58;
-	BSReadWriteLock_LockForRead(&apArg1->kc58);
-	apThis->p1d0 = apArg1;
-	return apThis;
-}
-}   // namespace f4m_141cb2a90
-
 // @f4 0x141cb2b70
 // BSTextureStreamer::TextureRequest::TextureRequest   bstexturestreamer.cpp:988
 namespace f4m_141cb2b80 {
@@ -3887,43 +3761,6 @@ extern "C" TextureModifyBatch_141cb2c90* Manager_UpdateContext_ctor(TextureModif
     return self;
 }
 }   // namespace f4m_141cb2c90
-
-// @f4 0x141cb2cc0
-// BSTextureIndex::Index<BSTextureStreamer::Pager,BSGraphics::TextureHeader>::Writer::Writer   bstextureindex.h:105
-namespace f4m_141cb2cd0 {
-struct Arg1;
-struct Object;
-
-struct Memberc58_Arg1
-{
-	char data[0x8];
-};
-
-struct Arg1
-{
-	char pad00[0xc58];
-	Memberc58_Arg1 kc58;
-};
-
-struct Object
-{
-	char pad00[0x1c8];
-	void* p1c8;
-	Arg1* p1d0;
-};
-
-void Index_CursorWithEntry_ctor();
-void BSReadWriteLock_LockForWrite(void*);
-
-Object* Index_Writer_ctor(Object* apThis, Arg1* apArg1)
-{
-	Index_CursorWithEntry_ctor();
-	apThis->p1c8 = &apArg1->kc58;
-	BSReadWriteLock_LockForWrite(&apArg1->kc58);
-	apThis->p1d0 = apArg1;
-	return apThis;
-}
-}   // namespace f4m_141cb2cd0
 
 // @f4 0x141cb2f40
 // BSTLocklessQueue::ObjMultiProdCons<BSTextureStreamer::TextureRequest,2048,0>::~ObjMultiProdCons<BSTextureStreamer::TextureRequest,2048,0>
@@ -4279,33 +4116,6 @@ void* BSTextureStreamer_Manager_scalar_deleting_destructor(void* apArg1, int apA
     return apArg1;
 }
 }   // namespace f4m_141cb3c30
-
-// @f4 0x141cb3c80
-// BSTextureStreamer::StreamDetailI::`scalar deleting destructor'
-namespace f4m_141cb3c90 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-extern uint8_t DAT_142e2ef88[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* BSTextureStreamer_StreamDetailI_scalar_deleting_destructor(void** self, uint32_t flags) {
-    *self = DAT_142e2ef88;
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_141cb3c90
 
 // @f4 0x141cb3cd0
 // BSTextureStreamer::TextureModifyBatch::`scalar deleting destructor'

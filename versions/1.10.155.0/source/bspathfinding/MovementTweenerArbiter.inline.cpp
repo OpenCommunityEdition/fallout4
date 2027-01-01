@@ -1,11 +1,15 @@
 // The inline functions and templates of headers that the original's compiler wrote out for MovementTweenerArbiter.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) IMovementQueryTweener;
+class __declspec(dllexport) IMovementSetTweener;
+struct __declspec(dllexport) MovementTweenerAgentOutputData;
 struct __declspec(dllexport) IMovementSetCorrectionData;
 class __declspec(dllexport) MovementCorrection;
 
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstsingleton.h"
+#include "bspathfinding/imovementquerytweener.h"
 #include "bspathfinding/imovementsettweener.h"
 #include "bspathfinding/imovementtweeneragent.h"
 #include "bspathfinding/movementagentdatatracker.h"

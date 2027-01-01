@@ -8,9 +8,13 @@ class __declspec(dllexport) hclCollidable;
 #endif
 
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "havok/cloth/cloth/collide/shape/convexheightfield/hclconvexheightfieldshape.h"
 #include "havok/source/cloth/cloth/collide/hclcollidable.h"
 #include "havok/source/cloth/cloth/utilities/visualdebugger/collidableviewer/hclcollidableviewer.h"
 #include "havok/source/cloth/cloth/utilities/visualdebugger/hclclothcontext.h"
 #endif
 
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+#endif

@@ -12,3 +12,4 @@ template BSJobs::JobThread::SubmitRingBuffer::Desc && std::move<BSJobs::JobThrea
 template BSTAtomicValue<int> && std::move<BSTAtomicValue<int> &>(BSTAtomicValue<int> &);
 template BSTArray<BSJobs::JobList *, BSTArrayHeapAllocator>::BSTArray(unsigned int);
 template BSTArray<BSJobs::JobListLocal::JobInstance, BSTArrayHeapAllocator>::BSTArray(unsigned int);
+template BSTArray<BSTAtomicValue<unsigned int>, BSTArrayHeapAllocator>::BSTArray(unsigned int);

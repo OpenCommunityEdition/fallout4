@@ -2626,46 +2626,6 @@ void* Rumble_AutoRumblePause_scalar_deleting_destructor(void* apArg1, int apArg2
 }
 }   // namespace f4m_141261b90
 
-// @f4 0x141261be0
-// Console::`scalar deleting destructor'
-namespace f4m_141261bf0 {
-// Scaleform memory heap: only its Free slot (vtable +0x60) is used here
-struct ScaleformMemoryHeapVtbl {
-    void* unk00[12];
-    void (*Free)(void* heap, void* memory);
-};
-struct ScaleformMemoryHeap {
-    ScaleformMemoryHeapVtbl* vtbl;
-};
-// Scaleform::Memory::pGlobalHeap
-extern ScaleformMemoryHeap* Scaleform_Memory_pGlobalHeap;
-
-// Console: a GameMenuBase (vtable at +0) that is also a BSInputEventUser (vtable at +0x10).  src: RTTI
-struct Console {
-    const void* const* vtable;
-    void* unk08;
-    const void* const* inputEventUserVtable;
-};
-
-// vtables of Console and of its BSInputEventUser subobject (src: RTTI)
-extern const void* const DAT_142d85958[];
-extern const void* const DAT_142d85a08[];
-// GameMenuBase destructor
-void GameMenuBase_dtor(Console* menu);
-
-// src: RTTI: scalar deleting destructor of Console (vtable slot 0)
-Console* Console_ScalarDeletingDestructor(Console* menu, uint32_t flags)
-{
-    menu->vtable = DAT_142d85958;
-    menu->inputEventUserVtable = DAT_142d85a08;
-    GameMenuBase_dtor(menu);
-    if (flags & 1) {
-        Scaleform_Memory_pGlobalHeap->vtbl->Free(Scaleform_Memory_pGlobalHeap, menu);
-    }
-    return menu;
-}
-}   // namespace f4m_141261bf0
-
 // @f4 0x141261ca0
 // `anonymous namespace'::ConsoleHotkey::`scalar deleting destructor'
 namespace f4m_141261cb0 {
@@ -3078,20 +3038,6 @@ Item* BSTArray_GetAt(Item** items, uint32_t index)
     return &(*items)[index];
 }
 }   // namespace f4m_141262530
-
-// @f4 0x141262530
-// ButtonEvent::GetBSButtonCode   bsinputevent.h:142
-namespace f4m_141262540 {
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t ButtonEvent_GetBSButtonCode(char* arg0)
-{
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0x8));
-    uint32_t value2 = value1 == 2 ? 0x10000 : 0;
-    uint32_t value3 = *reinterpret_cast<uint32_t*>((arg0 + 0x30));
-    uint32_t value4 = value2 | value3;
-    return value4;
-}
-}   // namespace f4m_141262540
 
 // @f4 0x141262590
 // BSTSingletonSDM<`anonymous namespace'::ConsoleHotkeyManager,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184

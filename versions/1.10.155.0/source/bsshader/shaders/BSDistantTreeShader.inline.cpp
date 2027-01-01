@@ -3,6 +3,7 @@
 class __declspec(dllexport) NiFogProperty;
 class __declspec(dllexport) BSFogProperty;
 
+#include "bsgraphics/win32/bsgraphicsrenderer_win32.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsshader/bsfogproperty.h"

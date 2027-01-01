@@ -506,7 +506,6 @@
 "?KillSDM@BGSScene@f4m_14058a7e0@@SAXXZ": "?KillSDM@BGSScene@@SAXXZ",
 "?Load@IEventCallback@REFREventCallbacks@f4m_140595b10@@MEAA_NAEBVBSStorage@3@@Z": "?Load@IEventCallback@REFREventCallbacks@@MEAA_NAEBVBSStorage@@@Z",
 "?Load@SceneResultsCallBack@f4m_140595b10@@MEAA_NAEBVBSStorage@2@@Z": "?Load@SceneResultsCallBack@?A0x09b531be@@MEAA_NAEBVBSStorage@@@Z",
-"?MaskDwordAt18By3FFFFFFF@f4m_140595cc0@@YAIPEBI@Z": "?QID@BGSSceneAction@@QEBAIXZ",
 "?MemoryManager_Deallocate@f4m_140594b70@@YAXPEAX0_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_Deallocate@f4m_140594c50@@YAXPEAX0I@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_Deallocate@f4m_140594cb0@@YAXPEAX0I@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",

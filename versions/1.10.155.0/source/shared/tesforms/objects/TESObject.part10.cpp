@@ -2329,38 +2329,6 @@ void* TESObject::TESObject_scalar_deleting_destructor(unsigned int flags)
 }
 }   // namespace f4m_140327510
 
-// @f4 0x140327650
-// TESBoundObject::GetPropertyBridge   tesobject.h:222
-namespace f4m_140327660 {
-// The form's vtable: the handler is at slot 7.  src: reasoned name
-struct FormVtbl {
-    void* m_pad00[7];
-    void (*handle)(void* self);   // +0x38
-};
-
-// A form looked up by its type byte.  src: reasoned name
-struct Form {
-    FormVtbl* m_pVtable;   // +0x00
-};
-
-// The object whose type byte is looked up.  src: reasoned name
-struct FormHolder {
-    uint8_t m_pad00[0x1a];
-    uint8_t m_ucType1a;   // +0x1a
-};
-
-// Looks the form up by type.  src: traced callee
-extern "C" Form* IFormFactory_GetFormFactory(uint8_t ucType);
-
-// Runs the form's handler.  src: reasoned name
-void TESBoundObject_GetPropertyBridge(FormHolder* self)
-{
-    Form* pForm = IFormFactory_GetFormFactory(self->m_ucType1a);
-    if (pForm != NULL)
-        pForm->m_pVtable->handle(pForm);
-}
-}   // namespace f4m_140327660
-
 // @f4 0x1429c4950
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_1429c4960 {

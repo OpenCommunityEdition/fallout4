@@ -518,51 +518,6 @@ namespace CreateNS_BSEffectShaderPropertyFloatController
 }
 }   // namespace f4m_1428c6030
 
-// @f4 0x1428c6030
-// BSEffectShaderPropertyFloatController::~BSEffectShaderPropertyFloatController
-namespace f4m_1428c6040 {
-struct RefCounted
-{
-	virtual ~RefCounted() {}
-	virtual void DeleteThis() {}
-	long refCount;
-
-	void DecRef()
-	{
-		if ( _InterlockedDecrement( &refCount ) == 0 )
-		{
-			DeleteThis();
-		}
-	}
-};
-
-struct Container
-{
-	uint64_t unk_field_1;
-	uint64_t unk_field_2;
-	uint64_t unk_field_3;
-	uint64_t unk_field_4;
-	uint64_t unk_field_5;
-	uint64_t unk_field_6;
-	uint64_t unk_field_7;
-	uint64_t unk_field_8;
-	uint64_t unk_field_9;
-	RefCounted* refCountedPtr;
-};
-
-extern "C" void NiTimeController_dtor(void* param);
-
-void BSEffectShaderPropertyFloatController_dtor(Container* container)
-{
-	RefCounted* ptr = container->refCountedPtr;
-	if ( ptr )
-	{
-		ptr->DecRef();
-	}
-	NiTimeController_dtor(container);
-}
-}   // namespace f4m_1428c6040
-
 // @f4 0x1428c6060
 // BSEffectShaderPropertyFloatController::`scalar deleting destructor'
 namespace f4m_1428c6070 {
@@ -611,20 +566,6 @@ void* BSEffectShaderPropertyFloatController_GetCtlrID(Object_1428c60e0* object)
 }
 }   // namespace f4m_1428c60e0
 
-// @f4 0x1428c60e0
-// BSEffectShaderPropertyFloatController::GetRTTI   bseffectshaderpropertyfloatcontroller.h:31
-namespace f4m_1428c60f0 {
-class NiRTTI;
-class BSEffectShaderPropertyFloatController;
-extern const NiRTTI BSEffectShaderPropertyFloatController_ms_RTTI;
-
-// src: RTTI identifies the receiver of BSEffectShaderPropertyFloatController_GetRTTI_f. The modding community identifies slot 2 as GetRTTI.
-const NiRTTI* BSEffectShaderPropertyFloatController_GetRTTI(const BSEffectShaderPropertyFloatController*)
-{
-    return &BSEffectShaderPropertyFloatController_ms_RTTI;
-}
-}   // namespace f4m_1428c60f0
-
 // @f4 0x1428c60f0
 // BSEffectShaderPropertyFloatController::QTarget   bseffectshaderpropertyfloatcontroller.h:118
 namespace f4m_1428c6100 {
@@ -647,50 +588,6 @@ uint32_t* BSEffectShaderPropertyFloatController_QTarget(Object_1428c6100* object
     return &object->inner->base[index];
 }
 }   // namespace f4m_1428c6100
-
-// @f4 0x1428c6110
-// BSEffectShaderPropertyFloatController::QType   bseffectshaderpropertyfloatcontroller.h:106
-namespace f4m_1428c6120 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    int unk50;
-};
-
-int BSEffectShaderPropertyFloatController_QType(UnkObject* self) {
-    return self->unk50;
-}
-}   // namespace f4m_1428c6120
-
-// @f4 0x1428c6120
-// BSEffectShaderPropertyFloatController::SetType   bseffectshaderpropertyfloatcontroller.h:112
-namespace f4m_1428c6130 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    int unk50;
-};
-
-void BSEffectShaderPropertyFloatController_SetType(UnkObject* self, int value) {
-    self->unk50 = value;
-}
-}   // namespace f4m_1428c6130
 
 // @f4 0x142b4fbd0
 // `dynamic initializer for 'BSEffectShaderPropertyFloatController::ms_RTTI''   bseffectshaderpropertyfloatcontroller.cpp:22

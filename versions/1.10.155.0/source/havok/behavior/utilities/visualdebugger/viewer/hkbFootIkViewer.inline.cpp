@@ -5,11 +5,14 @@ class __declspec(dllexport) hkbFootIkViewer;
 #endif
 
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "havok/source/behavior/behavior/world/hkbworld.h"
 #include "havok/source/behavior/utilities/visualdebugger/viewer/hkbfootikviewer.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #endif
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template hkbWorld *const & hkArrayBase<hkbWorld *>::operator[](int) const;
 #endif

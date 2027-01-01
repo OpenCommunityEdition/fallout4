@@ -1,9 +1,12 @@
 // The inline functions and templates of headers that the original's compiler wrote out for MovementActorAvoidanceParameters.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) MovementAvoidancePriority;
+
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstsmallarray.h"
 #include "bspathfinding/bspathingstream.h"
+#include "bspathfinding/movementavoidancepriority.h"
 
 template void BSTArray<unsigned int, BSTSmallArrayHeapAllocator<4>>::ConstructItems<unsigned int const &>(unsigned int, unsigned int, unsigned int const &);
 template unsigned int Find<unsigned int, ArrayEqualFunctor<unsigned int, unsigned int>, BSTSmallArrayHeapAllocator<4>, unsigned int>(BSTArray<unsigned int, BSTSmallArrayHeapAllocator<4>> const &, unsigned int const &, unsigned int, ArrayEqualFunctor<unsigned int, unsigned int> const &);

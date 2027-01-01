@@ -32,6 +32,8 @@ template BSTArrayIterator<TESQuestStageItem *>::BSTArrayIterator(TESQuestStageIt
 template BSTArray<TESQuestStageItem *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArrayIterator<TESQuestStageItem *>::~BSTArrayIterator();
 template TESQuestStageItem *const & BSTArray<TESQuestStageItem *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template TESQuestStageItem *& BSTArrayIterator<TESQuestStageItem *>::operator*() const;
+template BSTArrayIterator<TESQuestStageItem *> & BSTArrayIterator<TESQuestStageItem *>::operator++();
 template bool ArrayEqualFunctor<TESQuestStageItem *, TESQuestStageItem *>::operator()(TESQuestStageItem *const &, TESQuestStageItem *const &) const;
 template unsigned int BSTArray<TESQuestStageItem *, BSTArrayHeapAllocator>::Add(TESQuestStageItem *const &);
 template unsigned int BSTArray<TESQuestStageItem *, BSTArrayHeapAllocator>::AddUninitialized();

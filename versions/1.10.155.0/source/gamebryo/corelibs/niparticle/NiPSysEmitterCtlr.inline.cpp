@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for NiPSysEmitterCtlr.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) NiPSysEmitterCtlrData;
 class __declspec(dllexport) NiParticleSystem;
 class __declspec(dllexport) NiPSysEmitter;
 class __declspec(dllexport) NiPSysModifierCtlr;
@@ -16,5 +17,6 @@ class __declspec(dllexport) NiPSysEmitterCtlr;
 
 template NiPointer<NiPSysEmitterCtlrData>::NiPointer(NiPSysEmitterCtlrData *);
 template NiPointer<NiPSysEmitterCtlrData>::~NiPointer();
+template NiPSysEmitterCtlrData * NiPointer<NiPSysEmitterCtlrData>::operator->() const;
 template NiPSysEmitterCtlrData * NiPointer<NiPSysEmitterCtlrData>::Acquire(NiPSysEmitterCtlrData *);
 template void NiPointer<NiPSysEmitterCtlrData>::Release(NiPSysEmitterCtlrData *);

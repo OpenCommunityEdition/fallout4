@@ -1,7 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkMemoryMeshShape.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) hkMemoryMeshShape;
 class __declspec(dllexport) hkMeshShape;
+class __declspec(dllexport) hkMemoryMeshShape;
 
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"

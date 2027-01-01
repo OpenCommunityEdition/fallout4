@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TrespassPackage.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Trespass { struct __declspec(dllexport) Event; }
 class __declspec(dllexport) TrespassPackage;
 
 #include "bscore/bstarray.h"
@@ -25,6 +26,8 @@ template BSTArrayConstIterator<BSTEventSink<Trespass::Event> *>::~BSTArrayConstI
 template BSTArrayIterator<BSTEventSink<Trespass::Event> *>::~BSTArrayIterator();
 template bool BSTArrayConstIterator<BSTEventSink<Trespass::Event> *>::operator!=(BSTArrayConstIterator<BSTEventSink<Trespass::Event> *> const &) const;
 template BSTEventSink<Trespass::Event> *const & BSTArray<BSTEventSink<Trespass::Event> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<Trespass::Event> *& BSTArrayIterator<BSTEventSink<Trespass::Event> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<Trespass::Event> *> & BSTArrayIterator<BSTEventSink<Trespass::Event> *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<Trespass::Event> *, BSTEventSink<Trespass::Event> *>::operator()(BSTEventSink<Trespass::Event> *const &, BSTEventSink<Trespass::Event> *const &) const;
 template unsigned int BSTArray<BSTEventSink<Trespass::Event> *, BSTArrayHeapAllocator>::Add(BSTEventSink<Trespass::Event> *const &);
 template unsigned int BSTArray<BSTEventSink<Trespass::Event> *, BSTArrayHeapAllocator>::AddUninitialized();

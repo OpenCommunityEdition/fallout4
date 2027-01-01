@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkGeomConvexHullBuilder.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
@@ -9,6 +10,10 @@
 #endif
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+float (*phkMath_fabs)(const float) = &hkMath::fabs;
 template unsigned int hkVector4fComparison::allAreSet<3>() const;
 template hkInplaceArray<int, 3, hkContainerHeapAllocator>::hkInplaceArray(int);
 template hkInplaceArrayAligned16<hkVector4f, 64, hkContainerHeapAllocator>::hkInplaceArrayAligned16(int);

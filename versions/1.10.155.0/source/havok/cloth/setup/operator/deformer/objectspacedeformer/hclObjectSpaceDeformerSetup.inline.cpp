@@ -10,6 +10,7 @@
 #endif
 
 #ifdef BETAVERSION
+int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
 template void hkArrayUtil::constructWithCopy<hclObjectSpaceDeformer::FourBlendEntryBlock>(hclObjectSpaceDeformer::FourBlendEntryBlock *, int, hclObjectSpaceDeformer::FourBlendEntryBlock const &, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithCopy<hclObjectSpaceDeformer::LocalBlockPNTB>(hclObjectSpaceDeformer::LocalBlockPNTB *, int, hclObjectSpaceDeformer::LocalBlockPNTB const &, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithCopy<hclObjectSpaceDeformer::LocalBlockUnpackedPNTB>(hclObjectSpaceDeformer::LocalBlockUnpackedPNTB *, int, hclObjectSpaceDeformer::LocalBlockUnpackedPNTB const &, hkTrait::TraitBool<0>);

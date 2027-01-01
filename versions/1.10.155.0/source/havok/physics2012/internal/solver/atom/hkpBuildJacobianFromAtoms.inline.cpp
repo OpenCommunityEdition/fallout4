@@ -1,11 +1,24 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkpBuildJacobianFromAtoms.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+#include <xmmintrin.h>
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/physics/constraintsolver/accumulator/hkpvelocityaccumulator.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/constraint/atom/hkpconstraintatom.h"
+#include "havok/source/physics/constraintsolver/solve/hkpsolverinfo.h"
 #endif
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+float (*phkMath_sqrt)(const float) = &hkMath::sqrt;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+__m128 (*phkMath_quadFloor)(const __m128 &) = &hkMath::quadFloor;
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
+int (*phkMath__max2_int)(int, int) = &hkMath::_max2<int>;
 template hkBool hkEnum<hkpConstraintAtom::SolvingMethod, unsigned char>::operator!=(hkpConstraintAtom::SolvingMethod) const;
+template hkpViolatedConstraintArray * hkPadSpu<hkpViolatedConstraintArray *>::operator->() const;
+template hkpVelocityAccumulator const * hkPadSpu<hkpVelocityAccumulator const *>::operator->() const;
 #endif

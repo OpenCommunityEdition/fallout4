@@ -54,7 +54,6 @@
 "?SetLimitHandler@MemoryHeapMH@Scaleform@f4m_14203a520@@UEAAXPEAULimitHandler@MemoryHeap@23@@Z": "?SetLimitHandler@MemoryHeapMH@Scaleform@@UEAAXPEAULimitHandler@MemoryHeap@2@@Z"
 },
 "4": {
-"?DAT_142eae230@f4m_142039210@@3UResourceDispatch@1@B": "??_7MemoryHeap@Scaleform@@6B@",
 "?DAT_142eae350@f4m_142039120@@3PAEA": "??_7MemoryHeapMH@Scaleform@@6B@",
 "?DestroyHeap@RootMH@HeapMH@Scaleform@f4m_14203a300@@QEAAXPEAVMemoryHeapMH@34@@Z": "?DestroyHeap@RootMH@HeapMH@Scaleform@@QEAAXPEAVMemoryHeapMH@3@@Z",
 "?FreeDefaultAlignedAllocation@f4m_142039260@@YAXPEAX@Z": "??3@YAXPEAX@Z",
@@ -84,7 +83,6 @@
 "?Scaleform_HeapMH_GlobalRootMH@f4m_14203a6a0@@3PEAUNodeManager@1@EA": "?GlobalRootMH@HeapMH@Scaleform@@3PEAVRootMH@12@EA",
 "?Scaleform_HeapMH_GlobalRootMH@f4m_14203a890@@3PEAXEA": "?GlobalRootMH@HeapMH@Scaleform@@3PEAVRootMH@12@EA",
 "?Scaleform_HeapMH_GlobalRootMH@f4m_14203a9f0@@3PEAXEA": "?GlobalRootMH@HeapMH@Scaleform@@3PEAVRootMH@12@EA",
-"?Scaleform_Lock_dtor@f4m_142039210@@YAXPEAUResourceState@1@@Z": "??1Lock@Scaleform@@QEAA@XZ",
 "?Scaleform_MemoryHeapMH_AddRef@f4m_142039290@@YAXPEAVhkDefaultImage@1@@Z": "?AddRef@MemoryHeapMH@Scaleform@@UEAAXXZ",
 "?Scaleform_MemoryHeapMH_ArenaIsEmpty@f4m_142039780@@YA_NXZ": "?ArenaIsEmpty@MemoryHeapMH@Scaleform@@UEAA_N_K@Z",
 "?Scaleform_MemoryHeapMH_CreateArena@f4m_1420397c0@@YAXXZ": "?CreateArena@MemoryHeapMH@Scaleform@@UEAAX_KPEAVSysAllocPaged@2@@Z",
@@ -107,7 +105,6 @@
 "?Scaleform_MemoryHeapMH_dumpMemoryLeaks@f4m_14203a710@@YA_NXZ": "?dumpMemoryLeaks@MemoryHeapMH@Scaleform@@EEAA_NXZ",
 "?Scaleform_MemoryHeapMH_reallocMem@f4m_14203a8d0@@YAPEAXPEAVMemoryHeapMH@Scaleform@1@PEAUNodeMH@HeapMH@31@PEAX_K_N@Z": "?reallocMem@MemoryHeapMH@Scaleform@@AEAAPEAXPEAUNodeMH@HeapMH@2@PEAX_K_N@Z",
 "?Scaleform_MemoryHeapMH_releaseCachedMem@f4m_14203a9e0@@YAXXZ": "?releaseCachedMem@MemoryHeapMH@Scaleform@@EEAAXXZ",
-"?Scaleform_MemoryHeapMH_scalar_deleting_destructor@Resource@f4m_142039210@@QEAAPEAU12@I@Z": "??_EMemoryHeapMH@Scaleform@@EEAAPEAXI@Z",
 "?Scaleform_MemoryHeapMH_ultimateCheck@f4m_14203aa30@@YAXXZ": "?ultimateCheck@MemoryHeapMH@Scaleform@@EEAAXXZ",
 "?Scaleform_MemoryHeap_CleanUpMH@f4m_142039790@@YAXXZ": "?CleanUpMH@MemoryHeap@Scaleform@@SAXXZ",
 "?Scaleform_MemoryHeap_CreateRootHeapMH@f4m_142039890@@YAPEAUNode_142039890@1@AEBUParams_142039890@1@@Z": "?CreateRootHeapMH@MemoryHeap@Scaleform@@SAPEAV12@AEBUHeapDesc@12@@Z",
@@ -124,7 +121,6 @@
 "?SetLimit@MemoryHeapMH@Scaleform@f4m_14203a4a0@@UEAAX_K@Z": "?SetLimit@MemoryHeapMH@Scaleform@@UEAAX_K@Z",
 "?imp_EnterCriticalSection@f4m_142039a80@@3PEAXEA": "__imp_EnterCriticalSection",
 "?imp_LeaveCriticalSection@f4m_142039a80@@3PEAXEA": "__imp_LeaveCriticalSection",
-"?op_delete@f4m_142039210@@YAXPEAX@Z": "??3@YAXPEAX@Z",
 "HeapMH_AllocEngineMH_Alloc_2": "?Alloc@AllocEngineMH@HeapMH@Scaleform@@QEAAPEAX_KPEAUPageInfoMH@23@_N@Z",
 "Scaleform_HeapMH_GlobalRootMH": "?GlobalRootMH@HeapMH@Scaleform@@3PEAVRootMH@12@EA",
 "Scaleform_MemoryHeapMH_FreeSysDirect": "?FreeSysDirect@MemoryHeapMH@Scaleform@@UEAAXPEAX_K@Z"

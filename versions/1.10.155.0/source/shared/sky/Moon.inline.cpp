@@ -37,6 +37,7 @@ template NiPointer<NiBillboardNode> & NiPointer<NiBillboardNode>::operator=(NiBi
 template NiColorA & NiGeometryData::TPtrAccessor<NiColorA>::operator[](int);
 template NiPoint2 & NiGeometryData::TPtrAccessor<NiPoint2>::operator[](int);
 template NiPoint3 & NiGeometryData::TPtrAccessor<NiPoint3>::operator[](int);
+template NiBillboardNode * NiPointer<NiBillboardNode>::operator->() const;
 template NiBillboardNode * NiPointer<NiBillboardNode>::Acquire(NiBillboardNode *);
 template void NiPointer<NiBillboardNode>::Release(NiBillboardNode *);
 template void NiTFlags<unsigned short, NiBillboardNode>::SetField(unsigned short, unsigned short, unsigned short);

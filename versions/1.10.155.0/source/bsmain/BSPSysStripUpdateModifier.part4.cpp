@@ -306,40 +306,6 @@ void CreateNS_BSPSysStripUpdateModifier_Create(void)
 }
 }   // namespace f4m_141cfd9a0
 
-// @f4 0x141cfd9a0
-// BSPSysStripUpdateModifier::`scalar deleting destructor'
-namespace f4m_141cfd9b0 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// The base class destructor, called on this object.
-void NiPSysModifier_dtor(void* object);
-
-// src: RTTI (BSPSysStripUpdateModifier, vtable slot 0 is its scalar deleting destructor)
-class BSPSysStripUpdateModifier
-{
-public:
-	virtual ~BSPSysStripUpdateModifier() { NiPSysModifier_dtor(this); }
-
-	void* BSPSysStripUpdateModifier_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* BSPSysStripUpdateModifier::BSPSysStripUpdateModifier_scalar_deleting_destructor(unsigned int flags)
-{
-	this->BSPSysStripUpdateModifier::~BSPSysStripUpdateModifier();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_141cfd9b0
-
 // @f4 0x142af5970
 // `dynamic initializer for 'BSPSysStripUpdateModifier::ms_RTTI''   bspsysstripupdatemodifier.cpp:14
 namespace f4m_142af5980 {

@@ -10,7 +10,7 @@ NiKeyBasedInterpolator::NiKeyBasedInterpolator() {
 NiKeyBasedInterpolator::~NiKeyBasedInterpolator() {
 }
 
-NiAnimationKey * NiKeyBasedInterpolator::GetAnim(unsigned int &uiNumKeys, NiAnimationKey::KeyType &eType, unsigned char &ucSize,
+NiAnimationKey *NiKeyBasedInterpolator::GetAnim(unsigned int &uiNumKeys, NiAnimationKey::KeyType &eType, unsigned char &ucSize,
     unsigned short usChannel) const {
     uiNumKeys = const_cast<NiKeyBasedInterpolator *>(this)->GetKeyCount(usChannel);
     eType = const_cast<NiKeyBasedInterpolator *>(this)->GetKeyType(usChannel);

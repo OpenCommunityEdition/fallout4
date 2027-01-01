@@ -892,37 +892,6 @@ bool lambda_11b999de_op_call(uint32_t* key, uint64_t* value) {
 }
 }   // namespace f4m_140b12980
 
-// @f4 0x140b12b60
-// <lambda_ada9743e775a46a91442baa12ee59fdd>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140b12b70 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_ada9743e_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_140b12b70
-
-// @f4 0x140b12b80
-// <lambda_ada9743e775a46a91442baa12ee59fdd>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140b12b90 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1458d0800;
-void BSResource_EntryDB_Force(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_ada9743e(EventSink* sink)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, sink);
-    return true;
-}
-}   // namespace f4m_140b12b90
-
 // @f4 0x140b12c20
 // <lambda_3ee5db9eb2f90eebebe1d72abee9c8c6>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_140b12c30 {
@@ -1572,20 +1541,6 @@ Registration* TMenuFactory_ctor(Registration* registration, Argument* argument)
     return registration;
 }
 }   // namespace f4m_140b13c30
-
-// @f4 0x140b13c80
-// TutorialEvent::TutorialEvent   ui.h:100
-namespace f4m_140b13c90 {
-void BSFixedString_ctor(char*);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* TutorialEvent_ctor(char* p0, void* p1, char* p2)
-{
-    BSFixedString_ctor(p0);
-    *reinterpret_cast<char**>((p0 + 0x8)) = p2;
-    return p0;
-}
-}   // namespace f4m_140b13c90
 
 // @f4 0x140b13f20
 // CookingMenu::`scalar deleting destructor'

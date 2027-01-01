@@ -11,6 +11,10 @@ class __declspec(dllexport) hkbCompiledExpressionSet;
 #include "havok/source/behavior/behavior/variables/hkbvariableinfo.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#include "havok/common/base/math/functions/hkmathfuncs.h"
+#endif
 
 template void hkArrayUtil::construct<hkbCompiledExpressionSet::Token>(hkbCompiledExpressionSet::Token *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithCopy<hkbCompiledExpressionSet::Token>(hkbCompiledExpressionSet::Token *, int, hkbCompiledExpressionSet::Token const &, hkTrait::TraitBool<0>);
@@ -50,3 +54,18 @@ template void hkArrayBase<bool>::popBack(int);
 template void hkArray<hkbCompiledExpressionSet::Token, hkContainerHeapAllocator>::pushBack(hkbCompiledExpressionSet::Token const &);
 template void hkArray<bool, hkContainerHeapAllocator>::pushBack(bool const &);
 template void hkArray<hkbCompiledExpressionSet::Token, hkContainerHeapAllocator>::setSize(int);
+
+#ifdef BETAVERSION
+float (*phkMath_sqrt)(const float) = &hkMath::sqrt;
+float (*phkMath_sqrtInverse)(const float) = &hkMath::sqrtInverse;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+float (*phkMath_fabs)(const float) = &hkMath::fabs;
+__m128 (*phkMath_quadFloor)(const __m128 &) = &hkMath::quadFloor;
+float (*phkMath_floor)(const float) = &hkMath::floor;
+float (*phkMath_ceil)(const float) = &hkMath::ceil;
+__m128 (*phkMath_quadAsin)(const __m128 &) = &hkMath::quadAsin;
+__m128 (*phkMath_quadAcos)(const __m128 &) = &hkMath::quadAcos;
+float (*phkMath_asin)(const float) = &hkMath::asin;
+float (*phkMath_pow)(const float, const float) = &hkMath::pow;
+float (*phkMath_atan2)(const float, const float) = &hkMath::atan2;
+#endif

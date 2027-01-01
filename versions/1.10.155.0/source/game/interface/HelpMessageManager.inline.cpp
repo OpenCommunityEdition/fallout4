@@ -34,6 +34,8 @@ template struct Emit<bool (HelpMessageManager::Data::*)(const BGSMessage *) cons
 template bool BSTArrayConstIterator<HelpMessageManager::Data>::operator!=(BSTArrayConstIterator<HelpMessageManager::Data> const &) const;
 template HelpMessageManager::Data & BSTArray<HelpMessageManager::Data, BSTArrayHeapAllocator>::operator[](unsigned int);
 template HelpMessageManager::Data const & BSTArray<HelpMessageManager::Data, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template HelpMessageManager::Data & BSTArrayIterator<HelpMessageManager::Data>::operator*() const;
+template BSTArrayIterator<HelpMessageManager::Data> & BSTArrayIterator<HelpMessageManager::Data>::operator++();
 template bool ArrayEqualFunctor<HelpMessageManager::Data, BGSMessage const *>::operator()(HelpMessageManager::Data const &, BGSMessage const *const &) const;
 template bool ArrayEqualFunctor<HelpMessageManager::Data, BSFixedString>::operator()(HelpMessageManager::Data const &, BSFixedString const &) const;
 template unsigned int BSTArray<HelpMessageManager::Data, BSTArrayHeapAllocator>::Add(HelpMessageManager::Data const &);

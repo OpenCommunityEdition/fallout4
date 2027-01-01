@@ -50,24 +50,6 @@ bool Render_D3D1x_IsD3DFormatRescaleCompatible(int key, int* first, int* second)
 }
 }   // namespace f4m_142144330
 
-// @f4 0x1421443c0
-// Scaleform::Render::D3D1x::Texture::IsValid   d3d1x_texture.h:99
-namespace f4m_1421443d0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x58];
-    void* m58; // +0x58
-};
-
-
-bool D3D1x_Texture_IsValid(Object* apArg1)
-{
-    return (apArg1->m58 != 0);
-}
-}   // namespace f4m_1421443d0
-
 // @f4 0x142144970
 // Scaleform::Render::D3D1x::Texture::ReleaseHWTextures   d3d1x_texture.cpp:350
 namespace f4m_142144980 {

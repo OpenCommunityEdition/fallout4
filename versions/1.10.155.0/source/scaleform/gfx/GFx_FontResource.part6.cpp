@@ -38,3 +38,13 @@ void ReleaseRefPointerArray_1423071c0(RefPointerArray* array)
     Scaleform_Memory_pGlobalHeap->functions[12](Scaleform_Memory_pGlobalHeap, array->data);
 }
 }   // namespace f4m_1423071c0
+
+// @f4 0x14230c230
+// Scaleform::GFx::LoadProcess::IsLoadingFontShapes   gfx_loadprocess.h:254
+namespace f4m_14230c240 {
+// Always true (a trivial override).
+bool GFx_LoadProcess_IsLoadingFontShapes()
+{
+    return true;
+}
+}   // namespace f4m_14230c240

@@ -16,6 +16,8 @@ template BSTArrayConstIterator<BGSEquipSlot *>::BSTArrayConstIterator(BGSEquipSl
 template BSTArray<char const * (*)(), BSTArrayHeapAllocator>::~BSTArray();
 template BSTArrayConstIterator<BGSEquipSlot *>::~BSTArrayConstIterator();
 template bool BSTArrayConstIterator<BGSEquipSlot *>::operator!=(BSTArrayConstIterator<BGSEquipSlot *> const &) const;
+template BGSEquipSlot *const & BSTArrayConstIterator<BGSEquipSlot *>::operator*() const;
+template BSTArrayConstIterator<BGSEquipSlot *> & BSTArrayConstIterator<BGSEquipSlot *>::operator++();
 template BSStringT<char, -1, ::DynamicMemoryManagementPol> & BSStringT<char, -1, ::DynamicMemoryManagementPol>::operator+=(BSStringT<char, -1, ::DynamicMemoryManagementPol> const &);
 template unsigned int BSTArray<char const * (*)(), BSTArrayHeapAllocator>::Add(char const * (*const &)());
 template unsigned int BSTArray<char const * (*)(), BSTArrayHeapAllocator>::AddUninitialized();

@@ -1,3 +1,4 @@
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/nipsysemitterdeclinationvarctlr.h"
@@ -7,6 +8,10 @@ NiPSysEmitterDeclinationVarCtlr::NiPSysEmitterDeclinationVarCtlr(const char *pcM
 }
 
 NiPSysEmitterDeclinationVarCtlr::NiPSysEmitterDeclinationVarCtlr() {
+}
+
+void NiPSysEmitterDeclinationVarCtlr::CopyMembers(NiPSysEmitterDeclinationVarCtlr *pkDest, NiCloningProcess &kCloning) {
+    NiPSysModifierFloatCtlr::CopyMembers(pkDest, kCloning);
 }
 
 namespace CreateNS_NiPSysEmitterDeclinationVarCtlr {

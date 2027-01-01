@@ -4,6 +4,8 @@ class __declspec(dllexport) NiAlphaProperty;
 class __declspec(dllexport) BSLightingShaderProperty;
 class __declspec(dllexport) BSShaderPropertyLightData;
 class __declspec(dllexport) BSFadeNode;
+class __declspec(dllexport) BSShaderAccumulator;
+class __declspec(dllexport) BSLightingShaderMaterialEnvmap;
 class __declspec(dllexport) BSShadowLight;
 
 #include "bscore/bstarray.h"
@@ -11,8 +13,10 @@ class __declspec(dllexport) BSShadowLight;
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsshader/bsfadenode.h"
+#include "bsshader/bsshaderaccumulator.h"
 #include "bsshader/bsshaderpropertylightdata.h"
 #include "bsshader/bsshadowlight.h"
+#include "bsshader/shaders/bslightingshadermaterial.h"
 #include "bsshader/shaders/bslightingshaderproperty.h"
 #include "gamebryo/corelibs/nimain/nialphaproperty.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"

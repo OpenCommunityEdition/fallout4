@@ -5,11 +5,6 @@ namespace hkcdDynamicTree { class __declspec(dllexport) DefaultTree32Storage; }
 namespace hkcdStaticTree { class __declspec(dllexport) DefaultTreeStorage6; }
 namespace hkcdDynamicTree { struct __declspec(dllexport) DynamicStorage16; }
 namespace hkcdStaticTree { class __declspec(dllexport) DynamicStorage6; }
-struct __declspec(dllexport) hknpCompoundShapeInternalsKeyMask;
-struct __declspec(dllexport) hknpDynamicCompoundShapeData;
-struct __declspec(dllexport) hknpDynamicCompoundShapeTree;
-struct __declspec(dllexport) hknpStaticCompoundShapeData;
-struct __declspec(dllexport) hknpStaticCompoundShapeTree;
 #ifdef BETAVERSION
 class __declspec(dllexport) hkBaseObject;
 #endif
@@ -23,10 +18,10 @@ class __declspec(dllexport) hkBaseObject;
 #include "havok/geometry/internal/datastructures/statictree/hkcdstatictree.h"
 #include "havok/geometry/internal/datastructures/statictree/hkcdstatictreecodecs.h"
 #include "havok/geometry/internal/datastructures/statictree/hkcdstatictreestorages.h"
-#include "havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/physics/physics/collide/shape/hknpshapekeymask.h"
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "havok/common/base/object/hkbaseobject.h"
 #endif
 
@@ -43,3 +38,9 @@ template hkArrayBase<unsigned int>::hkArrayBase(hkFinishLoadedObjectFlag);
 template hkArrayBase<hknpShapeKeyMask *>::hkArrayBase(hkFinishLoadedObjectFlag);
 template hkArrayBase<hkcdDynamicTree::Codec32>::hkArrayBase(hkFinishLoadedObjectFlag);
 template hkArrayBase<hkcdStaticTree::Codec3Axis6>::hkArrayBase(hkFinishLoadedObjectFlag);
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+#endif

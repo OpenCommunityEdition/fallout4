@@ -15,6 +15,10 @@ void BSPSysHavokUpdateModifier::SetCollisionObjectHandler(BSPSysHavokUpdateModif
     }
 }
 
+void BSPSysHavokUpdateModifier::SetRotationModifier(NiPointer<NiPSysRotationModifier> &aspRotationModifier) {
+    spRotationModifier = aspRotationModifier;
+}
+
 namespace CreateNS_BSPSysHavokUpdateModifier {
 
 NiObject * Create() {

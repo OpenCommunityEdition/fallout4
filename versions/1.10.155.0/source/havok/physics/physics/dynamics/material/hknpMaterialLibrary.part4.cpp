@@ -551,49 +551,6 @@ void Signal_1414b1d50::Fire(Arg_1414b1d50 arg) {
 }
 }   // namespace f4m_1414b1d50
 
-// @f4 0x1414b1e80
-// hkFreeListArray<hknpMaterial,hknpMaterialId,8,hknpMaterial::FreeListArrayOperations>::allocate   hkfreelistarray.inl:121
-namespace f4m_1414b1e90 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    void* m0;
-    uint8_t pad8[0x8];
-    int m10;
-};
-
-struct Object2
-{
-    uint8_t pad0[0x8];
-    int m8;
-};
-
-struct Object3
-{
-    unsigned short m0;
-};
-
-extern "C" void hkFreeListArray_grow(Object*, int);
-extern "C" void hknpMaterial_ctor(Object2*, void*);
-
-void* hkFreeListArray_allocate(Object* apArg1, Object3* apArg2, void* apArg3)
-{
-    if (apArg1->m10 < 0)
-    {
-        hkFreeListArray_grow(apArg1, 8);
-    }
-    int value2 = apArg1->m10;
-    Object2* sub = (Object2*)((uint8_t*)apArg1->m0 + ((((unsigned __int64)(unsigned short)value2) * 5) << 4));
-    apArg1->m10 = sub->m8;
-    hknpMaterial_ctor(sub, apArg3);
-    apArg2->m0 = value2;
-    return apArg2;
-}
-}   // namespace f4m_1414b1e90
-
 // @f4 0x1414b1f10
 // hkFreeListArray<hknpMaterial,hknpMaterialId,8,hknpMaterial::FreeListArrayOperations>::clear   hkfreelistarray.inl:41
 namespace f4m_1414b1f20 {

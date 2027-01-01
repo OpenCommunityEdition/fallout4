@@ -1264,6 +1264,18 @@ void BSTArray_InitialReserve_2(void* self, uint32_t index)
 }
 }   // namespace f4m_1406fd250
 
+// @f4 0x1406fd280
+// Actor::IsFloating   actor.h:1148
+namespace f4m_1406fd290 {
+extern "C" float Actor_GetFloatHeight();
+
+extern "C" bool Actor_IsFloating()
+{
+    float val = Actor_GetFloatHeight();
+    return (val > 0.0f);
+}
+}   // namespace f4m_1406fd290
+
 // @f4 0x1406fd5e0
 // BSTBinaryHeap<BSTTuple<unsigned int,float>,TupleUtils::SecondObjectGreaterThanOperator<unsigned int,float>,BSTArrayHeapAllocator>::PushImpl   bstbinaryheap.inl:144
 namespace f4m_1406fd5f0 {
@@ -1542,6 +1554,27 @@ float BSPathingStart_QTangent(float* fields)
     return fields[12];
 }
 }   // namespace f4m_1406fd7b0
+
+// @f4 0x1406fd7b0
+// BSPathingStart::QTangentType   bspathingstart.h:91
+namespace f4m_1406fd7c0 {
+struct Self1406fd7c0 {
+    void* unk00;
+    void* unk08;
+    void* unk10;
+    void* unk18;
+    void* unk20;
+    uint8_t b28;
+    uint8_t b29;
+    uint8_t b2a;
+    uint8_t value;
+};
+
+uint32_t BSPathingStart_QTangentType(const Self1406fd7c0* self)
+{
+    return self->value & 3;
+}
+}   // namespace f4m_1406fd7c0
 
 // @f4 0x1406fd7d0
 // BGSTypedItem<BGSProcedureSandboxExecState,IProcedureTreeExecState>::QType   bgstypeditem.h:46

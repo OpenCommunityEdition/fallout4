@@ -1,4 +1,9 @@
+#include <float.h>
+#include "bssystem/bstsmartpointer.h"
+#include "shared/formcomponents/tesformdef.h"
 #include "shared/misc/xgamesetting.h"
+#include "shared/tesforms/objects/tesobject.h"
+#include "shared/tesforms/objects/tesobjectarmo.h"
 
 SettingT<GameSettingCollection> sPropModNameArmoEnchantment("sPropModNameArmoEnchantment", "Enchantment");
 SettingT<GameSettingCollection> fPropModScaleArmofWeight("fPropModScaleArmofWeight", 1.0f);
@@ -13,3 +18,5 @@ SettingT<GameSettingCollection> fPropModScaleArmousIndex("fPropModScaleArmousInd
 SettingT<GameSettingCollection> sPropModNameArmousIndex("sPropModNameArmousIndex", "usIndex");
 SettingT<GameSettingCollection> fPropModScaleArmofColorRemappingIndex("fPropModScaleArmofColorRemappingIndex", 1.0f);
 SettingT<GameSettingCollection> sPropModNameArmofColorRemappingIndex("sPropModNameArmofColorRemappingIndex", "fColorRemappingIndex");
+
+TESObjectARMO::InstanceData::InstanceData() : pEnchantments(0), pMaterialSwapA(0), pBlockBashData(0), pKeywords(0), pDamageTypesA(0), pActorValuesA(0), fWeight(0.0f), fColorRemappingIndex(FLT_MAX), uiValue(0), uiHealth(0), eStaggerRating(STAGGER_NONE), usRating(0), usIndex(0) {}

@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpMotionManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hknpMotionManager;
+class __declspec(dllexport) hknpSpaceSplitter;
 
 #include "havok/common/base/algorithm/sort/hksort.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
@@ -9,6 +10,7 @@ class __declspec(dllexport) hknpMotionManager;
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
+#include "havok/physics/physics/dynamics/simulation/spacesplitter/hknpspacesplitter.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkhandle.h"
@@ -25,6 +27,7 @@ template hknpMotionId * hkAllocateStack<hknpMotionId>(int, char const *);
 template void hkDeallocateStack<hknpMotionId>(hknpMotionId *, int);
 template void hkAlgorithm::quickSort<hknpMotionId>(hknpMotionId *, int);
 template void hkAlgorithm::quickSort<hknpMotionId, hkAlgorithm::less<hknpMotionId>>(hknpMotionId *, int, hkAlgorithm::less<hknpMotionId>);
+template void hkAlgorithm::quickSortRecursive<hknpMotionId, hkAlgorithm::less<hknpMotionId>>(hknpMotionId *, int, int, hkAlgorithm::less<hknpMotionId>);
 template hkArray<hknpMotionManager::CellData, hkContainerHeapAllocator>::hkArray();
 template hkArray<hknpMotionId, hkContainerHeapAllocator>::hkArray();
 template hkArray<hknpMotion, hkContainerHeapAllocator>::hkArray();
@@ -57,6 +60,7 @@ template void hkArrayBase<hknpMotion>::clear();
 template void hkArray<hknpMotionManager::CellData, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArray<hknpMotionId, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArray<hknpMotion, hkContainerHeapAllocator>::clearAndDeallocate();
+template hknpMotionId * hkArrayBase<hknpMotionId>::expandByUnchecked(int);
 template int hkArrayBase<hknpMotionManager::CellData>::getCapacity() const;
 template int hkArrayBase<hknpMotionManager::CellData>::getSize() const;
 template int hkArrayBase<hknpMotion>::getSize() const;
@@ -67,3 +71,8 @@ template hkResult hkArray<hknpMotionId, hkContainerHeapAllocator>::reserve(int);
 template void hkArrayBase<hknpMotion>::setDataUserFree(hknpMotion *, int, int);
 template void hkArray<hknpMotionManager::CellData, hkContainerHeapAllocator>::swap(hkArray<hknpMotionManager::CellData, hkContainerHeapAllocator> &);
 template hknpMotionId * hkPadSpu<hknpMotionId *>::val() const;
+
+#ifdef BETAVERSION
+unsigned int (*phkMath_min2_unsigned_int_unsigned_int)(unsigned int, unsigned int) = &hkMath::min2<unsigned int, unsigned int>;
+unsigned int (*phkMath_max2_unsigned_int_unsigned_int)(unsigned int, unsigned int) = &hkMath::max2<unsigned int, unsigned int>;
+#endif

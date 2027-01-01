@@ -492,53 +492,6 @@ extern "C" void* TESImageSpaceModifier_GetInspectIMod(void* self)
 }
 }   // namespace f4m_14039b690
 
-// @f4 0x14039bbe0
-// NiColorData::NiColorData   nicolordata.inl:17
-namespace f4m_14039bbf0 {
-struct Base_FUN_141b94ee0
-{
-    virtual void slot0();
-    virtual void slot1();
-    long referenceCount;
-    Base_FUN_141b94ee0() throw();
-};
-struct NiColorData : Base_FUN_141b94ee0
-{
-    unsigned int count;
-    void* keys;
-    int type;
-    unsigned char typeByte;
-    NiColorData() throw();
-};
-// src: RTTI vtable.
-NiColorData::NiColorData() throw()
-{
-    count = 0;
-    keys = 0;
-    type = 0;
-    typeByte = 0;
-}
-}   // namespace f4m_14039bbf0
-
-// @f4 0x14039bc30
-// NiFloatData::NiFloatData   nifloatdata.inl:17
-namespace f4m_14039bc40 {
-extern void* DAT_142c85658[];
-struct BaseData {
- void* vtable; long references;
- void NiObject_ctor();
-};
-struct Data : BaseData {
- int count; void* keys; int type; unsigned char typeByte;
- Data* NiFloatData_ctor();
-};
-// Initializes the base and clears the key-data fields.
-Data* Data::NiFloatData_ctor() {
- NiObject_ctor(); vtable=DAT_142c85658;
- count=0; keys=0; type=0; typeByte=0; return this;
-}
-}   // namespace f4m_14039bc40
-
 // @f4 0x14039be40
 // NiPointer<NiColorInterpolator>::operator NiColorInterpolator *   nismartpointer.h:125
 namespace f4m_14039be50 {
@@ -635,62 +588,6 @@ void* NiLinFloatKey_vector_deleting_destructor(void* apArg1, unsigned char apArg
     return apArg1;
 }
 }   // namespace f4m_14039bf20
-
-// @f4 0x14039c080
-// NiColorData::`scalar deleting destructor'
-namespace f4m_14039c090 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void NiColorData_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* NiColorData_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    NiColorData_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_14039c090
-
-// @f4 0x14039c0e0
-// NiFloatData::`scalar deleting destructor'
-namespace f4m_14039c0f0 {
-struct NiFloatData;
-struct MemoryManager;
-
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void NiFloatData_dtor(NiFloatData* data);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-inline void FreeFloatDataMemory(void* memory)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-
-    MemoryManager_Deallocate(&DAT_1438cc980, memory, false);
-}
-
-NiFloatData* NiFloatData_scalar_deleting_destructor(NiFloatData* data, uint32_t deleteFlags)
-{
-    NiFloatData_dtor(data);
-    if (deleteFlags & 1)
-        FreeFloatDataMemory(data);
-
-    return data;
-}
-}   // namespace f4m_14039c0f0
 
 // @f4 0x14039c140
 // TESImageSpaceModifier::`scalar deleting destructor'

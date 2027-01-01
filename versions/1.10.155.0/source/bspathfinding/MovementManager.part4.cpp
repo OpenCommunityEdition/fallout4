@@ -227,33 +227,6 @@ void MovementManager_dtor(Object* apThis)
 }
 }   // namespace f4m_1425187d0
 
-// @f4 0x1425188d0
-// BSTSmartPointer<IMovementPlayIdleResult,BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer<IMovementPlayIdleResult,BSTSmartPointerIntrusiveRefCount><NullMovementSelectIdleResult>   bstsmartpointer.h:141
-namespace f4m_1425188e0 {
-extern "C" {
-    void FUN_14250b390_Callee(void* param);
-}
-
-struct TargetObject {
-    void* unk_field_0;
-};
-
-TargetObject* BSTSmartPointer_ctor(TargetObject* self, void* value) {
-    self->unk_field_0 = value;
-    if (value != nullptr) {
-        
-        
-        
-        
-        
-        void** vtable = *(void***)value;
-        void (*func)(void*) = (void (*)(void*))vtable[2]; 
-        func(value);
-    }
-    return self;
-}
-}   // namespace f4m_1425188e0
-
 // @f4 0x142518cb0
 // MovementArbitrationMaxWeight<BSTSmartPointer<IMovementParameters,BSTSmartPointerIntrusiveRefCount> >::`scalar deleting destructor'
 namespace f4m_142518cc0 {
@@ -429,25 +402,6 @@ void* NullMovementSelectIdleResult_scalar_deleting_destructor(void* apArg1, int 
     return apArg1;
 }
 }   // namespace f4m_142518f40
-
-// @f4 0x142518fe0
-// BSTSmartPointerIntrusiveRefCount<NullMovementSelectIdleResult>::Acquire   bstsmartpointer.h:416
-namespace f4m_142518ff0 {
-struct Self_142518ff0 {
-    virtual void Unused0();
-    virtual void Unused1();
-    virtual void Notify();
-};
-
-// Calls the object's third virtual function when the object is not null; returns the object.
-Self_142518ff0* BSTSmartPointerIntrusiveRefCount_Acquire(Self_142518ff0* object)
-{
-    if (object) {
-        object->Notify();
-    }
-    return object;
-}
-}   // namespace f4m_142518ff0
 
 // @f4 0x142519100
 // MovementArbitrationMaxWeight<BSTSmartPointer<IMovementParameters,BSTSmartPointerIntrusiveRefCount> >::Arbitrate   movementarbitrationmaxweight.h:62

@@ -875,25 +875,6 @@ void NiExtraDataController_GetExtraDataPointerFromName(Holder* holder)
 }
 }   // namespace f4m_141c555f0
 
-// @f4 0x141c55640
-// NiExtraDataController::SetExtraDataName   niextradatacontroller.inl:36
-namespace f4m_141c55650 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x50];
-    unsigned char m50; // +0x50
-};
-
-void BSFixedString_op_assign(void*);
-
-void NiExtraDataController_SetExtraDataName(Object* apArg1)
-{
-    BSFixedString_op_assign(&apArg1->m50);
-}
-}   // namespace f4m_141c55650
-
 // @f4 0x142af22c0
 // `dynamic initializer for 'NiExtraDataController::ms_RTTI''   niextradatacontroller.cpp:21
 namespace f4m_142af22d0 {

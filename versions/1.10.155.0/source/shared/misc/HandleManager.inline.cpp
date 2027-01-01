@@ -6,7 +6,9 @@
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
 template TESObjectREFR * BSBetaDyncast<TESObjectREFR *, BSHandleRefObject *>(BSHandleRefObject *);
+template BSHandleRefObject & NiPointer<BSHandleRefObject>::operator*() const;
 template void BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::KillSDM();

@@ -18,6 +18,11 @@ class __declspec(dllexport) hkIntVector;
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkhandle.h"
+#ifdef BETAVERSION
+#include <emmintrin.h>
+#include <xmmintrin.h>
+#include "havok/common/base/math/functions/hkmathfuncs.h"
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -182,3 +187,12 @@ template void hkArray<hkcdVertexGeometry::Vertex, hkContainerHeapAllocator>::swa
 template hkcdVertexGeometryImpl::VertexPlanePair * hkPadSpu<hkcdVertexGeometryImpl::VertexPlanePair *>::val() const;
 template unsigned int hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant>::value() const;
 template unsigned int hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant>::valueUnchecked() const;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128d (*phkMath_twoFabs)(const __m128d &) = &hkMath::twoFabs;
+int (*phkMath_countBitsSet)(unsigned int) = &hkMath::countBitsSet;
+__int64 (*phkMath_abs___int64)(__int64) = &hkMath::abs<__int64>;
+unsigned int (*phkMath_max2_unsigned_int_unsigned___int64)(unsigned int, unsigned __int64) = &hkMath::max2<unsigned int, unsigned __int64>;
+unsigned int (*phkMath_min2_unsigned_int_unsigned_int)(unsigned int, unsigned int) = &hkMath::min2<unsigned int, unsigned int>;
+#endif

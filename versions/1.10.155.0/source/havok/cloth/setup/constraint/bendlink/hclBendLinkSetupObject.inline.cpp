@@ -8,6 +8,7 @@ class __declspec(dllexport) hclStandardLinkConstraintSetMx;
 #endif
 
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "havok/cloth/cloth/constraint/bendlink/hclbendlinkconstraintset.h"
 #include "havok/cloth/cloth/constraint/bendlink/hclbendlinkconstraintsetmx.h"
 #include "havok/cloth/cloth/constraint/standardlink/hclstandardlinkconstraintset.h"
@@ -23,6 +24,7 @@ class __declspec(dllexport) hclStandardLinkConstraintSetMx;
 #endif
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 template void hkArrayUtil::construct<hclBendLinkConstraintSetMx::Batch>(hclBendLinkConstraintSetMx::Batch *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hclStandardLinkConstraintSetMx::Batch>(hclStandardLinkConstraintSetMx::Batch *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hclBendLinkConstraintSet::Link>(hclBendLinkConstraintSet::Link *, int, hkTrait::TraitBool<0>);

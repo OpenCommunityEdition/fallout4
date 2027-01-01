@@ -1,15 +1,16 @@
+#include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nianimation/bsblendtreadtransfinterpolator.h"
 #include "gamebryo/corelibs/nianimation/bsmultitargettreadtransfcontroller.h"
 #include "gamebryo/corelibs/nianimation/niinterpcontroller.h"
 #include "gamebryo/corelibs/nianimation/niinterpolator.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nirtti.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
-
-void _NiFree(void * pvMem);
+#include "gamebryo/corelibs/nisystem/nimemorydefines.h"
 
 BSMultiTargetTreadTransfController::BSMultiTargetTreadTransfController() {
     BlendInterpsA = 0;
@@ -28,7 +29,7 @@ BSMultiTargetTreadTransfController::BSMultiTargetTreadTransfController(unsigned 
 
 namespace CreateNS_BSMultiTargetTreadTransfController {
 
-NiObject * Create() {
+NiObject *Create() {
     return BSMultiTargetTreadTransfController::CreateObject();
 }
 
@@ -54,11 +55,15 @@ bool BSMultiTargetTreadTransfController::IsEqual(NiObject *apObject) {
     return NiInterpController::IsEqual(apObject);
 }
 
+void BSMultiTargetTreadTransfController::CopyMembers(BSMultiTargetTreadTransfController *pkDest, NiCloningProcess &kCloning) {
+    NiInterpController::CopyMembers(pkDest, kCloning);
+}
+
 bool BSMultiTargetTreadTransfController::TargetIsRequiredType() const {
-    NiObjectNET * child = m_pkTarget;
+    NiObjectNET *child = m_pkTarget;
     if (!child)
         return false;
-    NiRTTI * pkTmp = const_cast<NiRTTI *>(child->GetRTTI());
+    NiRTTI *pkTmp = const_cast<NiRTTI *>(child->GetRTTI());
     if (!pkTmp)
         return false;
     do {
@@ -73,20 +78,29 @@ unsigned short BSMultiTargetTreadTransfController::GetInterpolatorCount() const 
     return usNumInterps;
 }
 
-void BSMultiTargetTreadTransfController::SetInterpolator(NiInterpolator *__formal, unsigned short __formal_) {
+unsigned short BSMultiTargetTreadTransfController::GetInterpolatorIndexFx(const BSFixedString &arName) const {
+    for (unsigned short us = 0; us < usNumInterps; ++us) {
+        NiAVObject *t = pLinksA[us]->pTarget;
+        if (t && operator==(t->GetName(), arName))
+            return us;
+    }
+    return INVALID_INDEX;
 }
 
-void BSMultiTargetTreadTransfController::SynchronizePoseInterpolator(NiInterpolator *__formal, unsigned short __formal_) {
+void BSMultiTargetTreadTransfController::SetInterpolator(NiInterpolator *, unsigned short) {
 }
 
-NiInterpolator * BSMultiTargetTreadTransfController::CreatePoseInterpolator(unsigned short __formal) {
+void BSMultiTargetTreadTransfController::SynchronizePoseInterpolator(NiInterpolator *, unsigned short) {
+}
+
+NiInterpolator *BSMultiTargetTreadTransfController::CreatePoseInterpolator(unsigned short) {
     return 0;
 }
 
 void BSMultiTargetTreadTransfController::ReAllocateStorage(unsigned short ausCount, unsigned short ausLinkCount) {
     unsigned short usoldNumInterps = usNumInterps;
     if (usoldNumInterps < ausCount) {
-        BSMultiTargetTreadTransfController::LinkAVObj ** poldLinksA = pLinksA;
+        BSMultiTargetTreadTransfController::LinkAVObj **poldLinksA = pLinksA;
         delete[] BlendInterpsA;
         BlendInterpsA = 0;
         pLinksA = 0;
@@ -99,8 +113,8 @@ void BSMultiTargetTreadTransfController::ReAllocateStorage(unsigned short ausCou
 
 unsigned short BSMultiTargetTreadTransfController::GetInterpolatorTargetIndex(NiAVObject *apTarget) {
     for (unsigned short us = 0; us < usNumLinks; ++us) {
-        BSMultiTargetTreadTransfController::LinkAVObj ** arr = pLinksA;
-        BSMultiTargetTreadTransfController::LinkAVObj * e = arr[us];
+        BSMultiTargetTreadTransfController::LinkAVObj **arr = pLinksA;
+        BSMultiTargetTreadTransfController::LinkAVObj *e = arr[us];
         if (e->pTarget == apTarget)
             return us;
     }

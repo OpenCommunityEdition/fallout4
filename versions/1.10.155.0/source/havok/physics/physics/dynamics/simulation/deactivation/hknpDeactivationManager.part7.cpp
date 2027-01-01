@@ -6638,39 +6638,6 @@ void* hknpDeactivatedIsland_scalar_deleting_destructor(void* arg, uint32_t flags
 }
 }   // namespace f4m_141759c80
 
-// @f4 0x141759f90
-// hkArrayBase<hknpCollisionCacheRange>::_expandOne   hkarray.inl:361
-namespace f4m_141759fa0 {
-struct QwordArray_14175a4b0;
-
-struct Object_141759fa0
-{
-    uint64_t unk00;
-    uint32_t unk08;
-    uint32_t unk0c;
-};
-
-struct EntryArray_141759fa0
-{
-    Object_141759fa0* data;
-    int32_t size;
-    uint32_t flags;
-};
-void hkArrayUtil_reserveMore(void*,QwordArray_14175a4b0*,uint32_t);
-
-Object_141759fa0* hkArrayBase_expandOne(EntryArray_141759fa0* array, void* lock)
-{
-    if (array->size == (int32_t)(array->flags & 0x3fffffff))
-        hkArrayUtil_reserveMore(lock, (QwordArray_14175a4b0*)array, 0x10);
-
-    Object_141759fa0* entry = array->data + array->size;
-    if (entry != 0)
-        entry->unk0c = 0;
-
-    return array->data + array->size++;
-}
-}   // namespace f4m_141759fa0
-
 // @f4 0x14175a430
 // hknpCollisionCache::destruct   hknpcollisioncache.inl:36
 namespace f4m_14175a440 {
@@ -6734,41 +6701,6 @@ void hknpCollisionCache_destruct(IndexSource_14175a440* first, Holder_14175a440*
     target->unk10(second, third, first, fourth, ninth, tenth, eleventh, twelfth);
 }
 }   // namespace f4m_14175a440
-
-// @f4 0x14175a4f0
-// hkArray<hknpCollisionCacheRange,hkContainerHeapAllocator>::expandOne   hkarray.h:351
-namespace f4m_14175a500 {
-struct QwordArray_14175a4b0;
-
-struct Object_14175a500
-{
-    uint64_t unk00;
-    uint32_t unk08;
-    uint32_t unk0c;
-};
-
-struct EntryArray_14175a500
-{
-    Object_14175a500* data;
-    int32_t size;
-    uint32_t flags;
-};
-
-extern uint32_t hkContainerHeapAllocator_s_alloc;
-void hkArrayUtil_reserveMore(void*,QwordArray_14175a4b0*,uint32_t);
-
-Object_14175a500* hkArray_expandOne_2(EntryArray_14175a500* array)
-{
-    if (array->size == (int32_t)(array->flags & 0x3fffffff))
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (QwordArray_14175a4b0*)array, 0x10);
-
-    Object_14175a500* entry = array->data + array->size;
-    if (entry != 0)
-        entry->unk0c = 0;
-
-    return array->data + array->size++;
-}
-}   // namespace f4m_14175a500
 
 // @f4 0x14175a760
 // hknpCollisionCacheUtils::moveAndConsumeChildCachesZeroJacobianPointers   hknpcollisioncacheutils.h:22

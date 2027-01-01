@@ -1068,24 +1068,6 @@ void* BSMultiBoundRoom_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_141cab4f0
 
-// @f4 0x141cab690
-// BSMultiBoundRoom::GetRTTI   bsmultiboundroom.h:43
-namespace f4m_141cab6a0 {
-struct NiRTTI;
-extern const NiRTTI BSMultiBoundRoom_ms_RTTI;
-
-class BSMultiBoundRoom {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
-
-// src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
-const NiRTTI* BSMultiBoundRoom::GetRTTI() const
-{
-    return &BSMultiBoundRoom_ms_RTTI;
-}
-}   // namespace f4m_141cab6a0
-
 // @f4 0x141cab6b0
 // BSCullingProcess::QCompoundFrustum   bscullingprocess.h:425
 namespace f4m_141cab6c0 {

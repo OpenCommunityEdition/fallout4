@@ -1771,40 +1771,6 @@ void* LipSynchAnimDB_NameContext_ctor(char* apThis, const char* apName)
 }
 }   // namespace f4m_1401d8d40
 
-// @f4 0x1401d9410
-// BSExternalAudioIO::ExternalIOInterface::`scalar deleting destructor'
-namespace f4m_1401d9420 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142c5f928;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* BSExternalAudioIO_ExternalIOInterface_scalar_deleting_destructor(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &DAT_142c5f928;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
-}
-}   // namespace f4m_1401d9420
-
 // @f4 0x1401d9460
 // LipSynchAnimDB::LipAudioInterface::`scalar deleting destructor'
 namespace f4m_1401d9470 {

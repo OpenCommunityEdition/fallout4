@@ -26,6 +26,9 @@ class __declspec(dllexport) hknpBSCharacterRigidBody;
 #include "havok/source/physics/physics/extensions/charactercontrol/rigidbody/hknpcharacterrigidbody.h"
 #include "havok/source/physics/physics/extensions/charactercontrol/rigidbody/hknpcharacterrigidbodylistener.h"
 #include "havok/source/physics/physics/extensions/charactercontrol/statemachine/hknpcharacterstatemanager.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template void BSTArray<bhkCharRigidBodyManager::HandleBumpedCharacterCmd, BSTAlignedHeapArrayAllocator<16>::Allocator>::ConstructItems<bhkCharRigidBodyManager::HandleBumpedCharacterCmd const &>(unsigned int, unsigned int, bhkCharRigidBodyManager::HandleBumpedCharacterCmd const &);
 template unsigned int Find<hknpBody const *, ArrayEqualFunctor<hknpBody const *, hknpBody const *>, BSScrapArrayAllocator, hknpBody const *>(BSTArray<hknpBody const *, BSScrapArrayAllocator> const &, hknpBody const *const &, unsigned int, ArrayEqualFunctor<hknpBody const *, hknpBody const *> const &);
@@ -45,3 +48,9 @@ template unsigned int BSTEventSource<bhkNonSupportContactEvent>::QNumSinks() con
 template hknpCharacterRigidBody::ContactPointInfo * hkArrayBase<hknpCharacterRigidBody::ContactPointInfo>::begin();
 template hknpCharacterRigidBody::ContactPointInfo * hkArrayBase<hknpCharacterRigidBody::ContactPointInfo>::end();
 template hkBool hkLocalArray<hknpCharacterRigidBody::ContactPointInfo>::wasReallocated() const;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+#endif

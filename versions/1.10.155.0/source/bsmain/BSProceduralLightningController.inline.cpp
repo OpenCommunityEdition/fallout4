@@ -1,5 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSProceduralLightningController.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSProceduralGeomEvent;
+namespace BSProceduralGeometry { namespace Lightning { struct __declspec(dllexport) GenerationParams; } }
+namespace BSProceduralGeometry { namespace Lightning { struct __declspec(dllexport) ProcessParams; } }
 class __declspec(dllexport) BSProceduralLightningController;
 
 #include "bscore/bstarray.h"
@@ -31,6 +34,10 @@ template NiPointer<BSDynamicTriShape> & NiPointer<BSDynamicTriShape>::operator=(
 template NiPointer<NiShadeProperty> & NiPointer<NiShadeProperty>::operator=(NiPointer<NiShadeProperty> const &);
 template bool NiPointer<NiInterpolator>::operator==(NiPointer<NiInterpolator> const &) const;
 template bool BSTArrayConstIterator<BSTEventSink<BSProceduralGeomEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<BSProceduralGeomEvent> *> const &) const;
+template BSDynamicTriShape * NiPointer<BSDynamicTriShape>::operator->() const;
+template NiShadeProperty * NiPointer<NiShadeProperty>::operator->() const;
+template BSTEventSink<BSProceduralGeomEvent> *& BSTArrayIterator<BSTEventSink<BSProceduralGeomEvent> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<BSProceduralGeomEvent> *> & BSTArrayIterator<BSTEventSink<BSProceduralGeomEvent> *>::operator++();
 template BSDynamicTriShape * NiPointer<BSDynamicTriShape>::Acquire(BSDynamicTriShape *);
 template void BSTArray<BSTEventSink<BSProceduralGeomEvent> *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTEventSource<BSProceduralGeomEvent>::Notify(BSProceduralGeomEvent const &);

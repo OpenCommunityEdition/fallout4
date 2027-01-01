@@ -5,7 +5,7 @@
 
 namespace CreateNS_NiStringPalette {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiStringPalette::CreateObject();
 }
 
@@ -24,8 +24,8 @@ bool NiStringPalette::IsEqual(NiObject *pkObject) {
         return false;
     unsigned int uiSize = m_uiAllocatedSize;
     if (static_cast<NiStringPalette *>(pkObject)->m_uiAllocatedSize == uiSize
-        && static_cast<NiStringPalette *>(pkObject)->m_uiEndOfBuffer == m_uiEndOfBuffer && (uiSize == 0
-            || memcmp(static_cast<NiStringPalette *>(pkObject)->m_pcBuffer, m_pcBuffer, uiSize) == 0))
+        && static_cast<NiStringPalette *>(pkObject)->m_uiEndOfBuffer == m_uiEndOfBuffer && (!uiSize
+        || !memcmp(static_cast<NiStringPalette *>(pkObject)->m_pcBuffer, m_pcBuffer, uiSize)))
         return true;
     return false;
 }

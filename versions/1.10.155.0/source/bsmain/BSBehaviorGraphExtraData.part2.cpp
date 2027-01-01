@@ -287,33 +287,6 @@ void CreateNS_BSBehaviorGraphExtraData_Create(void)
 }
 }   // namespace f4m_141ccb780
 
-// @f4 0x141ccb780
-// BSBehaviorGraphExtraData::BSBehaviorGraphExtraData   bsbehaviorgraphextradata.h:62
-namespace f4m_141ccb790 {
-struct Member18
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x10];
-	Member18 k18;
-};
-void NiExtraData_ctor(Object* apThis);
-extern void* DAT_142e30f98[];
-void BSFixedString_ctor(void* apThis);
-
-Object* BSBehaviorGraphExtraData_ctor(Object* apThis)
-{
-	NiExtraData_ctor(apThis);
-	apThis->pVtable = DAT_142e30f98;
-	BSFixedString_ctor(&apThis->k18);
-	return apThis;
-}
-}   // namespace f4m_141ccb790
-
 // @f4 0x141ccb7b0
 // BSBehaviorGraphExtraData::`scalar deleting destructor'
 namespace f4m_141ccb7c0 {
@@ -344,35 +317,6 @@ void* BSBehaviorGraphExtraData_scalar_deleting_destructor(void** self, uint32_t 
     return self;
 }
 }   // namespace f4m_141ccb7c0
-
-// @f4 0x141ccb820
-// BSBehaviorGraphExtraData::GetRTTI   bsbehaviorgraphextradata.h:39
-namespace f4m_141ccb830 {
-struct NiRTTI;
-extern const NiRTTI BSBehaviorGraphExtraData_ms_RTTI;
-
-class BSBehaviorGraphExtraData {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
-
-// src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
-const NiRTTI* BSBehaviorGraphExtraData::GetRTTI() const
-{
-    return &BSBehaviorGraphExtraData_ms_RTTI;
-}
-}   // namespace f4m_141ccb830
-
-// @f4 0x141ccb830
-// BSBehaviorGraphExtraData::KeepForExport   bsbehaviorgraphextradata.h:58
-namespace f4m_141ccb840 {
-class BSBehaviorGraphExtraData;
-
-bool BSBehaviorGraphExtraData_KeepForExport(const BSBehaviorGraphExtraData*)
-{
-    return true;
-}
-}   // namespace f4m_141ccb840
 
 // @f4 0x142af4c00
 // `dynamic initializer for 'BSBehaviorGraphExtraData::TagS''   bsbehaviorgraphextradata.cpp:27

@@ -24,6 +24,8 @@ namespace nsUIDebug { class __declspec(dllexport) UIDebugLogger_NoOp; }
 #include "game/interface/hud/hudevents.h"
 #include "game/magic/activeeffect.h"
 #include "game/magic/magictarget.h"
+#include "shared/formcomponents/tesform.h"
+#include "shared/magic/alchemyitem.h"
 #include "shared/magic/effectitem.h"
 #ifdef BETAVERSION
 #include "bscore/bsstring.h"
@@ -38,6 +40,7 @@ template void BSTArray<PlayerActiveEffectData, BSTSmallArrayHeapAllocator<1024>>
 template BSTGlobalEvent::EventSource<EndLoadGameEvent> * BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<EndLoadGameEvent>>::Create<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
 template unsigned int Find<BSTEventSink<EndLoadGameEvent> *, ArrayEqualFunctor<BSTEventSink<EndLoadGameEvent> *, BSTEventSink<EndLoadGameEvent> *>, BSTArrayHeapAllocator, BSTEventSink<EndLoadGameEvent> *>(BSTArray<BSTEventSink<EndLoadGameEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<EndLoadGameEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<EndLoadGameEvent> *, BSTEventSink<EndLoadGameEvent> *> const &);
 template unsigned int Find<BSTEventSink<EndLoadGameEvent> *, BSTArrayHeapAllocator, BSTEventSink<EndLoadGameEvent> *>(BSTArray<BSTEventSink<EndLoadGameEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<EndLoadGameEvent> *const &);
+template AlchemyItem * GetFormAsTypeChecked<AlchemyItem>(TESForm *);
 template void BSTSingletonSDM<BSTGlobalEvent::EventSource<EndLoadGameEvent>, ::BSTSingletonSDMOpStaticBuffer>::InitSDM<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
 template void BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<EndLoadGameEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<EndLoadGameEvent>>>>::InitSDM<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
 template bool IsInArray<BSTEventSink<EndLoadGameEvent> *, ArrayEqualFunctor<BSTEventSink<EndLoadGameEvent> *, BSTEventSink<EndLoadGameEvent> *>, BSTArrayHeapAllocator, BSTEventSink<EndLoadGameEvent> *>(BSTArray<BSTEventSink<EndLoadGameEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<EndLoadGameEvent> *const &, ArrayEqualFunctor<BSTEventSink<EndLoadGameEvent> *, BSTEventSink<EndLoadGameEvent> *> const &);
@@ -87,6 +90,10 @@ template bool BSTArrayConstIterator<BSTEventSink<PlayerActiveEffectIconsEvent> *
 template bool BSTArrayConstIterator<PlayerActiveEffectData>::operator!=(BSTArrayConstIterator<PlayerActiveEffectData> const &) const;
 template BSTEventSink<EndLoadGameEvent> *const & BSTArray<BSTEventSink<EndLoadGameEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template PlayerActiveEffectData const & BSTArray<PlayerActiveEffectData, BSTSmallArrayHeapAllocator<1024>>::operator[](unsigned int) const;
+template BSTEventSink<PlayerActiveEffectIconsEvent> *& BSTArrayIterator<BSTEventSink<PlayerActiveEffectIconsEvent> *>::operator*() const;
+template PlayerActiveEffectData & BSTArrayIterator<PlayerActiveEffectData>::operator*() const;
+template BSTArrayIterator<BSTEventSink<PlayerActiveEffectIconsEvent> *> & BSTArrayIterator<BSTEventSink<PlayerActiveEffectIconsEvent> *>::operator++();
+template BSTArrayIterator<PlayerActiveEffectData> & BSTArrayIterator<PlayerActiveEffectData>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<EndLoadGameEvent> *, BSTEventSink<EndLoadGameEvent> *>::operator()(BSTEventSink<EndLoadGameEvent> *const &, BSTEventSink<EndLoadGameEvent> *const &) const;
 template ActiveEffect * BSTSmartPointerIntrusiveRefCount<ActiveEffect>::Acquire(ActiveEffect *);
 template unsigned int BSTArray<BSTEventSink<EndLoadGameEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<EndLoadGameEvent> *const &);

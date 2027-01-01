@@ -51,6 +51,7 @@ template BSTBTreePolicy<NiAVObject *, NiAVObject *, BSTScrapSet<NiAVObject *>::E
 template BSTScrapSet<NiAVObject *>::Entry const & BSTScrapSet<NiAVObject *>::Entry::operator=(BSTScrapSet<NiAVObject *>::Entry const &);
 template BSTBTreePolicy<NiAVObject *, NiAVObject *, BSTScrapSet<NiAVObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum const & BSTBTreePolicy<NiAVObject *, NiAVObject *, BSTScrapSet<NiAVObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum::operator=(BSTBTreePolicy<NiAVObject *, NiAVObject *, BSTScrapSet<NiAVObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum const &);
 template void BSTBTreePolicy<NiAVObject *, NiAVObject *, BSTScrapSet<NiAVObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor::operator=(NiAVObject *const &);
+template BGSParticleObjectCloneTask * NiPointer<BGSParticleObjectCloneTask>::operator->() const;
 template BSContainer::ForEachResult BSTBTreePolicy<NiAVObject *, NiAVObject *, BSTScrapSet<NiAVObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor::operator()(NiAVObject *const &, NiAVObject *const &);
 template BGSParticleObjectCloneTask * NiPointer<BGSParticleObjectCloneTask>::Acquire(BGSParticleObjectCloneTask *);
 template bool BSTScrapSet<NiAVObject *>::AddElement(NiAVObject *const &);

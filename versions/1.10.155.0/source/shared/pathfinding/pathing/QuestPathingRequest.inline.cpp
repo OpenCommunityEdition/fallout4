@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for QuestPathingRequest.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) IPathBuilderFactoryBase;
 class __declspec(dllexport) QuestPathingRequest;
 
 #include "bscore/bstarray.h"
@@ -9,6 +10,7 @@ class __declspec(dllexport) QuestPathingRequest;
 #include "bscore/bstsmallarray.h"
 #include "bscore/bststatichashmap.h"
 #include "bspathfinding/bspathfind.h"
+#include "bspathfinding/bspathingcell.h"
 #include "bspathfinding/bspathinglocation.h"
 #include "bspathfinding/bspathingrequest.h"
 #include "bspathfinding/bspathingstart.h"
@@ -36,6 +38,7 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, IBSTCreato
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, IPathBuilderFactoryBase const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IPathBuilderFactoryBase const *, 48, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IPathBuilderFactoryBase const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::SetAtImpl<BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IPathBuilderFactoryBase const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IPathBuilderFactoryBase const *, 48, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IPathBuilderFactoryBase const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::NoOpPreviousValueFunctor>(unsigned int const &, IPathBuilderFactoryBase const *const &, BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IPathBuilderFactoryBase const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IPathBuilderFactoryBase const *, 48, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IPathBuilderFactoryBase const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::NoOpPreviousValueFunctor &);
 template AutoRegisterCreator<QuestPathingRequest, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::AutoRegisterCreator(unsigned int const &);
 template AutoRegisterFactory<BSTDerivedCreator<QuestPathingRequest, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::AutoRegisterFactory(unsigned int const &);
+template AutoRegisterPathBuilderFactory<QuestPathingRequest, QuestPathingRequestBuilder>::AutoRegisterPathBuilderFactory(unsigned int);
 template AutoRegisterSmartPtrDerivedPathingType<QuestPathingRequest, BSPathingRequest, 64>::AutoRegisterSmartPtrDerivedPathingType(unsigned int);
 template BSTDerivedCreator<QuestPathingRequest, BSPathingRequest>::BSTDerivedCreator();
 template BSTFactoryManager<unsigned int, IBSTCreator<BSPathingRequest>, 64, ::BSTSingletonImplicit>::BSTFactoryManager();
@@ -64,6 +67,7 @@ template BSTStaticHashMapBase<unsigned int, IBSTCreator<BSPathingRequest> const 
 template BSTStaticHashMapBase<unsigned int, IPathBuilderFactoryBase const *, 48, ::BSTScatterTableDefaultHashPolicy>::ScatterTableType<unsigned int, IPathBuilderFactoryBase const *>::ScatterTableType();
 template AutoRegisterCreator<QuestPathingRequest, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::~AutoRegisterCreator();
 template AutoRegisterFactory<BSTDerivedCreator<QuestPathingRequest, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::~AutoRegisterFactory();
+template AutoRegisterPathBuilderFactory<QuestPathingRequest, QuestPathingRequestBuilder>::~AutoRegisterPathBuilderFactory();
 template AutoRegisterSmartPtrDerivedPathingType<QuestPathingRequest, BSPathingRequest, 64>::~AutoRegisterSmartPtrDerivedPathingType();
 template BSTDerivedCreator<QuestPathingRequest, BSPathingRequest>::~BSTDerivedCreator();
 template BSTFactoryManager<unsigned int, IBSTCreator<BSPathingRequest>, 64, ::BSTSingletonImplicit>::~BSTFactoryManager();
@@ -90,6 +94,9 @@ template BSTStaticHashMapBase<unsigned int, IBSTCreator<BSPathingRequest> const 
 template BSTStaticHashMapBase<unsigned int, IPathBuilderFactoryBase const *, 48, ::BSTScatterTableDefaultHashPolicy>::ScatterTableType<unsigned int, IPathBuilderFactoryBase const *>::~ScatterTableType();
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<BSPathingRequest> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSPathingRequest> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingRequest> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::NoOpPreviousValueFunctor::operator=(IBSTCreator<BSPathingRequest> const *const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IPathBuilderFactoryBase const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IPathBuilderFactoryBase const *, 48, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IPathBuilderFactoryBase const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::NoOpPreviousValueFunctor::operator=(IPathBuilderFactoryBase const *const &);
+template bool BSTSmartPointer<BSPathingCell, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
+template BSPathingCell * BSTSmartPointer<BSPathingCell, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template QuestPathingRequest * BSTSmartPointer<QuestPathingRequest, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template QuestPathingRequest * BSTSmartPointerIntrusiveRefCount<QuestPathingRequest>::Acquire(QuestPathingRequest *);
 template unsigned int BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112>>::AddUninitialized();
 template BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingRequest> const *, ::BSTScatterTableDefaultKVStorage> * StaticAllocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingRequest> const *, ::BSTScatterTableDefaultKVStorage>, 64>::Allocate(unsigned int) const;

@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSResource.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace BSResource { struct __declspec(dllexport) NameFoundEvent; }
+namespace BSResource { class __declspec(dllexport) LocationTraverser; }
 namespace BSResource { class __declspec(dllexport) Location; }
 
 #include "bscore/bstarray.h"
@@ -65,6 +67,8 @@ template BSTStaticHashMapBase<unsigned int, BSResource::IEntryDB *, 128, BSResou
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSResource::IEntryDB *, ::BSTScatterTableDefaultKVStorage, BSResource::Hash::HPol<unsigned int>, BSTStaticHashMapBase<unsigned int, BSResource::IEntryDB *, 128, BSResource::Hash::HPol>::Allocator<BSTScatterTableEntry<unsigned int, BSResource::IEntryDB *, ::BSTScatterTableDefaultKVStorage>>, 128>>::NoOpPreviousValueFunctor::operator=(BSResource::IEntryDB *const &);
 template bool BSTArrayConstIterator<BSTEventSink<BSResource::NameFoundEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<BSResource::NameFoundEvent> *> const &) const;
 template BSTEventSink<BSResource::NameFoundEvent> *const & BSTArray<BSTEventSink<BSResource::NameFoundEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<BSResource::NameFoundEvent> *& BSTArrayIterator<BSTEventSink<BSResource::NameFoundEvent> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<BSResource::NameFoundEvent> *> & BSTArrayIterator<BSTEventSink<BSResource::NameFoundEvent> *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<BSResource::NameFoundEvent> *, BSTEventSink<BSResource::NameFoundEvent> *>::operator()(BSTEventSink<BSResource::NameFoundEvent> *const &, BSTEventSink<BSResource::NameFoundEvent> *const &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSResource::IEntryDB *, ::BSTScatterTableDefaultKVStorage, BSResource::Hash::HPol<unsigned int>, BSTStaticHashMapBase<unsigned int, BSResource::IEntryDB *, 128, BSResource::Hash::HPol>::Allocator<BSTScatterTableEntry<unsigned int, BSResource::IEntryDB *, ::BSTScatterTableDefaultKVStorage>>, 128>>::AlwaysMatchExtractValueFunctor::operator()(unsigned int const &, BSResource::IEntryDB *const &) const;
 template unsigned int BSTArray<BSTEventSink<BSResource::NameFoundEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<BSResource::NameFoundEvent> *const &);

@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkGeometryMatchingUtils.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "havok/common/base/algorithm/collide/1axissweep/hk1axissweep.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -11,6 +12,8 @@
 #endif
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
 template void hkArrayUtil::destruct<hkKeyPair>(hkKeyPair *, int, hkTrait::TraitBool<0>);
 template int const * hkAddByteOffsetConst<int>(int const *, __int64);
 template hkArray<hkKeyPair, hkContainerTempAllocator>::hkArray();

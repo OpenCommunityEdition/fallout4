@@ -43,6 +43,9 @@ template bool BSTArrayConstIterator<NiPointer<DetectionListener>>::operator!=(BS
 template NiPointer<ActorKnowledge> & BSTArray<NiPointer<ActorKnowledge>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template NiPointer<ActorKnowledge> const & BSTArray<NiPointer<ActorKnowledge>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template NiPointer<DetectionListener> const & BSTArray<NiPointer<DetectionListener>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template DetectionListener * NiPointer<DetectionListener>::operator->() const;
+template NiPointer<DetectionListener> & BSTArrayIterator<NiPointer<DetectionListener>>::operator*() const;
+template BSTArrayIterator<NiPointer<DetectionListener>> & BSTArrayIterator<NiPointer<DetectionListener>>::operator++();
 template bool ArrayEqualFunctor<NiPointer<ActorKnowledge>, ActorKnowledge *>::operator()(NiPointer<ActorKnowledge> const &, ActorKnowledge *const &) const;
 template bool ArrayEqualFunctor<NiPointer<DetectionListener>, DetectionListener *>::operator()(NiPointer<DetectionListener> const &, DetectionListener *const &) const;
 template DetectionListener * NiPointer<DetectionListener>::Acquire(DetectionListener *);

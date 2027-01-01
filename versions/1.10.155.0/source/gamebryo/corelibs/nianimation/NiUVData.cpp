@@ -4,7 +4,7 @@
 
 namespace CreateNS_NiUVData {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiUVData::CreateObject();
 }
 

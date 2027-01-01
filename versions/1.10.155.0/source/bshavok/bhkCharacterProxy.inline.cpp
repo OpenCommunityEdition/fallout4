@@ -3,4 +3,11 @@
 class __declspec(dllexport) hknpBSCharacterProxy;
 
 #include "bshavok/bhkcharacterproxy.h"
+#ifdef BETAVERSION
+#include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/source/common/base/types/hkrefptr.h"
+#endif
 
+#ifdef BETAVERSION
+template hkReferencedObject * hkRefPtr<hkReferencedObject>::operator->() const;
+#endif

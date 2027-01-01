@@ -366,29 +366,6 @@ void* AutoRegisterBSCXAPOCreator_ctor(void* apArg1, int apArg2, void* apArg3)
 }
 }   // namespace f4m_141b03f40
 
-// @f4 0x141b03fe0
-// BSCXAPOWrapper::BSCXAPOWrapper   bsxaudio2audioeffect.h:26
-namespace f4m_141b03ff0 {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
-// Base constructor of the object.
-void CXAPOBase_ctor(ConstructedObject* object);
-
-extern const char DAT_142e0a208;
-
-// Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* BSCXAPOWrapper_ctor(ConstructedObject* object)
-{
-    CXAPOBase_ctor(object);
-    object->vtable = &DAT_142e0a208;
-    return object;
-}
-}   // namespace f4m_141b03ff0
-
 // @f4 0x141b04010
 // `anonymous namespace'::BSDelayEffect_XAPO::BSDelayEffect_XAPO   bsxaudio2audioeffect.cpp:279
 namespace f4m_141b04020 {
@@ -573,40 +550,6 @@ extern "C" void BSCXAPOCache_dtor_3(void* self)
     } while (edi >= 0);
 }
 }   // namespace f4m_141b04220
-
-// @f4 0x141b04420
-// BSCXAPOWrapper::`scalar deleting destructor'
-namespace f4m_141b04430 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// The base class destructor, called on this object.
-void CXAPOBase_dtor(void* object);
-
-// src: RTTI (BSCXAPOWrapper, vtable slot 0 is its scalar deleting destructor)
-class BSCXAPOWrapper
-{
-public:
-	virtual ~BSCXAPOWrapper() { CXAPOBase_dtor(this); }
-
-	void* BSCXAPOWrapper_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* BSCXAPOWrapper::BSCXAPOWrapper_scalar_deleting_destructor(unsigned int flags)
-{
-	this->BSCXAPOWrapper::~BSCXAPOWrapper();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_141b04430
 
 // @f4 0x141b04480
 // `anonymous namespace'::BSDelayEffect_XAPO::`scalar deleting destructor'

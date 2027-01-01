@@ -98,25 +98,6 @@ Scaleform::GFx::TextKeyMap::KeyMapEntry::KeyMapEntry(Scaleform::GFx::TextKeyMap:
 }
 }   // namespace f4m_1422f73b0
 
-// @f4 0x1422f73c0
-// Scaleform::GFx::TextKeyMap::KeyMapEntry::KeyMapEntry   gfx_loader.h:1065
-namespace f4m_1422f73d0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x4];
-    unsigned int m4; // +0x4
-};
-
-
-Object* TextKeyMap_KeyMapEntry_ctor(Object* apArg1)
-{
-    apArg1->m4 = 0xffffffff;
-    return apArg1;
-}
-}   // namespace f4m_1422f73d0
-
 // @f4 0x1422f73d0
 // Scaleform::GFx::TextFieldDef::TextFieldDef   gfx_textfielddef.cpp:45
 namespace f4m_1422f73e0 {
@@ -969,37 +950,6 @@ int KeyMapEntryComparator::Compare(const TextKeyMap::KeyMapEntry& p1, const Text
 }
 }   // namespace f4m_1422f7880
 
-// @f4 0x1422f7880
-// Scaleform::ConstructorMov<Scaleform::GFx::TextKeyMap::KeyMapEntry>::Construct   sf_allocator.h:321
-namespace f4m_1422f7890 {
-struct Object_1422f7890
-{
-    uint32_t unk00;
-    uint32_t unk04;
-};
-
-void Scaleform_ConstructorMov_Construct(Object_1422f7890* object)
-{
-    if (object != 0)
-        object->unk04 = 0xffffffff;
-}
-}   // namespace f4m_1422f7890
-
-// @f4 0x1422f78b0
-// Scaleform::ConstructorMov<Scaleform::GFx::TextKeyMap::KeyMapEntry>::ConstructArray   sf_allocator.h:338
-namespace f4m_1422f78c0 {
-void Scaleform_ConstructorMov_ConstructArray(int64_t argument1,int64_t argument2)
-{
-  for (; argument2 != 0; argument2 = argument2 + -1) {
-    if (argument1 != 0) {
-      *(uint32_t *)(argument1 + 4) = 0xffffffff;
-    }
-    argument1 = argument1 + 0x10;
-  }
-  return;
-}
-}   // namespace f4m_1422f78c0
-
 // @f4 0x1422f7910
 // Scaleform::GFx::TextKeyMap::Find   gfx_textfielddef.cpp:237
 namespace f4m_1422f7920 {
@@ -1450,75 +1400,6 @@ void GFx_Clipboard_ReleaseStyledText(Object* apArg1)
     }
 }
 }   // namespace f4m_1422f9690
-
-// @f4 0x1422f9750
-// Scaleform::ArrayData<Scaleform::GFx::TextKeyMap::KeyMapEntry,Scaleform::AllocatorGH<Scaleform::GFx::TextKeyMap::KeyMapEntry,2>,Scaleform::ArrayDefaultPolicy>::Resize   sf_array.h:234
-namespace f4m_1422f9760 {
-namespace Scaleform {
-
-typedef unsigned __int64 UPInt;
-
-struct ArrayDefaultPolicy
-{
-    UPInt Capacity;
-    UPInt GetCapacity() const { return Capacity; }
-};
-
-template <class T, int Stat> struct AllocatorGH {};
-
-namespace GFx { namespace TextKeyMap {
-struct KeyMapEntry
-{
-    KeyMapEntry() : Code(-1) {}
-    uint32_t Mods;
-    int Code;               // 0x04
-    uint64_t Data;
-};
-}}
-
-template <class T, class Allocator, class SizePolicy>
-struct ArrayDataBase
-{
-    T* Data;
-    UPInt Size;
-    SizePolicy Policy;
-
-    void Reserve(const void* pheapAddr, UPInt newCapacity);
-};
-
-template <class T, class Allocator, class SizePolicy>
-struct ArrayData : ArrayDataBase<T, Allocator, SizePolicy>
-{
-    void Resize(UPInt newSize);
-};
-
-typedef ArrayData<GFx::TextKeyMap::KeyMapEntry, AllocatorGH<GFx::TextKeyMap::KeyMapEntry, 2>, ArrayDefaultPolicy> KeyMapArrayData;
-
-// src: PC_PDB_2019 0x1422f9760
-template <>
-void KeyMapArrayData::Resize(UPInt newSize)
-{
-    UPInt oldSize = Size;
-    if (newSize < oldSize)
-    {
-        if (newSize < (Policy.GetCapacity() >> 1))
-            Reserve(this, newSize);
-    }
-    else if (newSize > Policy.GetCapacity())
-    {
-        Reserve(this, newSize + (newSize >> 2));
-    }
-    Size = newSize;
-    if (newSize > oldSize)
-    {
-        GFx::TextKeyMap::KeyMapEntry* p = Data + oldSize;
-        for (UPInt n = newSize - oldSize; n > 0; --n, ++p)
-            ::new (p) GFx::TextKeyMap::KeyMapEntry;
-    }
-}
-
-}
-}   // namespace f4m_1422f9760
 
 // @f4 0x1422f99a0
 // Scaleform::GFx::Clipboard::SetPlainText   gfx_textfielddef.cpp:352

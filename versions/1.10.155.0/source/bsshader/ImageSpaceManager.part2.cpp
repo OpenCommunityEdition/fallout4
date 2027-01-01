@@ -4831,44 +4831,6 @@ void Owner_142805b20::BSImagespaceShaderSSLRRaytracing_RestoreTechnique()
 }
 }   // namespace f4m_142805b20
 
-// @f4 0x142805de0
-// BSGraphics::Renderer::SetTexture   bsgraphicsrenderer.inl:1001
-namespace f4m_142805df0 {
-struct RenderState {
-    uint32_t dirty;
-    unsigned char gap04[0x10];
-    uint32_t dirtyResources;
-    uint32_t dirtySamplers;
-    unsigned char gap1c[0x344];
-    uint32_t samplerFilter[2];
-
-    void SetSamplerFilter(unsigned slot, unsigned filter) {
-        if (samplerFilter[slot] != filter) {
-            samplerFilter[slot] = filter;
-            dirtySamplers |= 1u << slot;
-        }
-    }
-};
-
-struct RenderContext {
-    unsigned char context[0x1b70];
-    RenderState state;
-};
-
-extern __declspec(thread) RenderContext* BSGraphics_pCurContext;
-extern RenderContext* BSGraphics_pDefaultContext;
-
-
-
-void BSGraphics_Renderer_SetTexture(void* self, unsigned slot, unsigned mode);
-void BSGraphics_Renderer_SetTexture_2(void* self, unsigned slot, unsigned mode, unsigned filter) {
-    BSGraphics_Renderer_SetTexture(self, slot, mode);
-    RenderContext* local = BSGraphics_pCurContext;
-    RenderState& state = local ? local->state : BSGraphics_pDefaultContext->state;
-    state.SetSamplerFilter(slot, filter);
-}
-}   // namespace f4m_142805df0
-
 // @f4 0x142805e90
 // BSImagespaceShaderCopyShadowMapToArray::SetupGeometry   bsimagespaceshadercopy.h:457
 namespace f4m_142805ea0 {

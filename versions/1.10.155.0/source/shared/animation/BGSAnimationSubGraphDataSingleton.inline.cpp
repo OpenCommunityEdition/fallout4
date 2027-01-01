@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSAnimationSubGraphDataSingleton.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) SubgraphIdentifier;
+class __declspec(dllexport) IRaceSubGraphDataFunctor;
 class __declspec(dllexport) TESForm;
 class __declspec(dllexport) BSScrapArrayAllocator;
 #ifdef BETAVERSION
@@ -50,6 +51,7 @@ template unsigned int Find<unsigned int, ArrayEqualFunctor<unsigned int, unsigne
 template unsigned int Find<unsigned int, BSTSmallArrayHeapAllocator<8>, unsigned int>(BSTArray<unsigned int, BSTSmallArrayHeapAllocator<8>> const &, unsigned int const &);
 template unsigned int Find<BGSKeyword const *, ArrayEqualFunctor<BGSKeyword const *, BGSKeyword const *>, BSScrapArrayAllocator, BGSKeyword const *>(BSTArray<BGSKeyword const *, BSScrapArrayAllocator> const &, BGSKeyword const *const &, unsigned int, ArrayEqualFunctor<BGSKeyword const *, BGSKeyword const *> const &);
 template unsigned int Find<BGSKeyword const *, BSScrapArrayAllocator, BGSKeyword const *>(BSTArray<BGSKeyword const *, BSScrapArrayAllocator> const &, BGSKeyword const *const &);
+template BSContainer::ForEachResult BSTArray<SubGraphData, BSTArrayHeapAllocator>::ForEach<IRaceSubGraphDataFunctor>(IRaceSubGraphDataFunctor &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<unsigned int>(BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &, unsigned int &) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (unsigned int const &, unsigned int const &)>(void (&)(unsigned int const &, unsigned int const &), bool);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt<BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage> *, unsigned int, unsigned int const &, unsigned int const &, BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
@@ -135,6 +137,18 @@ template SubGraphData & BSTArray<SubGraphData, BSTArrayHeapAllocator>::operator[
 template SubGraphData const & BSTArray<SubGraphData, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template RaceSubGraphData & BSTArray<RaceSubGraphData, BSTArrayHeapAllocator>::operator[](unsigned int);
 template RaceSubGraphData const & BSTArray<RaceSubGraphData, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BGSKeyword const *const & BSTArrayConstIterator<BGSKeyword const *>::operator*() const;
+template SubGraphData const & BSTArrayConstIterator<SubGraphData>::operator*() const;
+template BGSKeyword const *& BSTArrayIterator<BGSKeyword const *>::operator*() const;
+template SubGraphData & BSTArrayIterator<SubGraphData>::operator*() const;
+template RaceSubGraphData & BSTArrayIterator<RaceSubGraphData>::operator*() const;
+template BSFixedString & BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
+template BSTArrayConstIterator<BGSKeyword const *> & BSTArrayConstIterator<BGSKeyword const *>::operator++();
+template BSTArrayConstIterator<SubGraphData> & BSTArrayConstIterator<SubGraphData>::operator++();
+template BSTArrayIterator<BGSKeyword const *> & BSTArrayIterator<BGSKeyword const *>::operator++();
+template BSTArrayIterator<SubGraphData> & BSTArrayIterator<SubGraphData>::operator++();
+template BSTArrayIterator<RaceSubGraphData> & BSTArrayIterator<RaceSubGraphData>::operator++();
+template BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
 template bool ArrayEqualFunctor<unsigned int, unsigned int>::operator()(unsigned int const &, unsigned int const &) const;
 template bool ArrayEqualFunctor<BGSKeyword const *, BGSKeyword const *>::operator()(BGSKeyword const *const &, BGSKeyword const *const &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor::operator()(unsigned int const &, unsigned int const &) const;
@@ -239,4 +253,6 @@ template BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>::Iterator B
 #ifdef BETAVERSION
 template bool BSTArray<BGSKeyword const *, BSTSmallArrayHeapAllocator<8>>::AppendTo<BGSKeyword const *, BSTSmallArrayHeapAllocator<8>>(BSTArray<BGSKeyword const *, BSTSmallArrayHeapAllocator<8>> &) const;
 template bool BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<8>>::AppendTo<BSFixedString, BSTSmallArrayHeapAllocator<8>>(BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<8>> &) const;
+template unsigned int & BSTArray<unsigned int, BSTSmallArrayHeapAllocator<8>>::operator[](unsigned int);
+template unsigned int & BSTArray<unsigned int, BSTSmallArrayHeapAllocator<8>>::GetFirst();
 #endif

@@ -375,14 +375,3 @@ extern "C" void BSScaleformExternalTexture_GetTextureName(void* rcx)
     }
 }
 }   // namespace f4m_142114620
-
-// @f4 0x142114630
-// BSScaleformManager::QImageLoader   bsscaleformmanager.h:77
-namespace f4m_142114640 {
-// mov rax, qword ptr [rcx + 0x28]. // src: reasoned name
-
-void* BSScaleformManager_QImageLoader(void* self, void* a2)
-{
-    return *(void**)((char*)self + 0x28);
-}
-}   // namespace f4m_142114640

@@ -196,5 +196,31 @@
 "?op_delete@f4m_14226b800@@YAXXZ": "??3@YAXPEAX@Z",
 "Scaleform_Memory_pGlobalHeap": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "Scaleform_RefCountNTSImpl_Release": "?Release@RefCountNTSImpl@Scaleform@@QEBAXXZ"
+},
+"5": {
+"??4?$Ptr@VFontHandle@GFx@Scaleform@f4m_14226b660@@@Scaleform@f4m_14226b660@@QEAAAEBV012@AEAVFontHandle@GFx@12@@Z": "??4?$Ptr@VFontHandle@GFx@Scaleform@@@Scaleform@@QEAAAEBV01@AEAVFontHandle@GFx@1@@Z",
+"?GFx_DisplayObjectBase_SetSpriteFlag@f4m_14226db20@@YAXPEAUFlagsObject_14226db20@1@@Z": "?SetSpriteFlag@DisplayObjectBase@GFx@Scaleform@@IEAAXXZ",
+"?GFx_Resource_AddRef@f4m_14226af00@@YAXPEAX@Z": "?AddRef@Resource@GFx@Scaleform@@QEAAXXZ",
+"?GFx_Resource_AddRef@f4m_14226af40@@YAXPEAX@Z": "?AddRef@Resource@GFx@Scaleform@@QEAAXXZ",
+"?GFx_Sprite_GetCurrentFrame@f4m_14226bf90@@YAIPEBUSpriteStub@1@@Z": "?GetCurrentFrame@Sprite@GFx@Scaleform@@UEBAIXZ",
+"?GFx_Sprite_GetHitAreaHolder@f4m_14226c200@@YAPEAXPEAUObject@1@@Z": "?GetHitAreaHolder@Sprite@GFx@Scaleform@@UEBAPEAV123@XZ",
+"?GFx_Sprite_GetType@f4m_14226c680@@YAHXZ": "?GetType@Sprite@GFx@Scaleform@@UEBA?AW4CharacterDefType@CharacterDef@23@XZ",
+"?GFx_Sprite_HasLooped@f4m_14226c9d0@@YAIPEBUUnkObject_14226c9d0@1@@Z": "?HasLooped@Sprite@GFx@Scaleform@@UEBA_NXZ",
+"?Scaleform_ListAllocBase_dtor@f4m_14226b360@@YAXPEAPEAUNode@1@@Z": "??1?$ListAllocBase@USnapshotElement@TimelineSnapshot@GFx@Scaleform@@$0DC@U?$AllocatorDH@USnapshotElement@TimelineSnapshot@GFx@Scaleform@@$01@4@@Scaleform@@QEAA@XZ",
+"?Scaleform_ListAllocBase_freeMem@f4m_14226dc00@@YAXPEAPEAUNode@1@@Z": "?freeMem@?$ListAllocBase@USnapshotElement@TimelineSnapshot@GFx@Scaleform@@$0DC@U?$AllocatorDH@USnapshotElement@TimelineSnapshot@GFx@Scaleform@@$01@4@@Scaleform@@AEAAXXZ",
+"?Scaleform_List_GetNext@?$ConcreteFormFactory@VEnchantmentItem@f4m_14226c2a0@@$0BI@@f4m_14226c2a0@@UEAAPEAXXZ": "?GetNext@?$List@USnapshotElement@TimelineSnapshot@GFx@Scaleform@@U1234@@Scaleform@@SAPEAUSnapshotElement@TimelineSnapshot@GFx@2@PEAU3452@@Z",
+"?Scaleform_Memory_pGlobalHeap@f4m_14226b360@@3PEAUInterface@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
+"?Scaleform_Memory_pGlobalHeap@f4m_14226b6d0@@3PEAUObject@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
+"?Scaleform_Memory_pGlobalHeap@f4m_14226b710@@3PEAUObject@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
+"?Scaleform_Memory_pGlobalHeap@f4m_14226dc00@@3PEAUInterface@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
+"?Scaleform_Ptr_ctor@f4m_14226af00@@YAPEAUObjectSlot@1@PEAU21@PEAX@Z": "??0?$Ptr@VMovieDef@GFx@Scaleform@@@Scaleform@@QEAA@PEAVMovieDef@GFx@1@@Z",
+"?Scaleform_Ptr_ctor_2@f4m_14226af40@@YAPEAUObjectSlot@1@PEAU21@PEAX@Z": "??0?$Ptr@VTimelineDef@GFx@Scaleform@@@Scaleform@@QEAA@PEAVTimelineDef@GFx@1@@Z",
+"?Scaleform_RefCountBaseStatImpl_scalar_deleting_destructor@f4m_14226b710@@YAPEAXPEAXH@Z": "??_E?$RefCountBaseStatImpl@VRefCountImpl@Scaleform@@$0EK@@Scaleform@@UEAAPEAXI@Z",
+"?Scaleform_RefCountBase_scalar_deleting_destructor@f4m_14226b6d0@@YAPEAXPEAXH@Z": "??_E?$RefCountBase@VFontHandle@Text@Render@Scaleform@@$0EK@@Scaleform@@UEAAPEAXI@Z",
+"?Scaleform_RefCountImplCore_dtor@f4m_14226b6d0@@YAXPEAXH@Z": "??1RefCountImplCore@Scaleform@@UEAA@XZ",
+"?Scaleform_RefCountImplCore_dtor@f4m_14226b710@@YAXPEAXH@Z": "??1RefCountImplCore@Scaleform@@UEAA@XZ",
+"?Scaleform_RefCountImpl_Release@Scaleform@f4m_14226b660@@YAXPEAX@Z": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
+"Scaleform_Memory_pGlobalHeap": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
+"Scaleform_RefCountNTSImpl_Release": "?Release@RefCountNTSImpl@Scaleform@@QEBAXXZ"
 }
 }

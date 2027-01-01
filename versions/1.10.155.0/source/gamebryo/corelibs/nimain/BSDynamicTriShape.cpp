@@ -30,6 +30,14 @@ void BSDynamicTriShape::SetDynamicDataSize(unsigned int auiDynamicDataSize) {
     BSGraphics::gRenderer.BuildDynamicTriShapeData(DynamicData, uiDynamicDataSize);
 }
 
+namespace CreateNS_BSDynamicTriShape {
+
+NiObject *Create() {
+    return BSDynamicTriShape::CreateObject();
+}
+
+}  // namespace CreateNS_BSDynamicTriShape
+
 void BSDynamicTriShape::LinkObject(NiStream &kStream) {
     BSTriShape::LinkObject(kStream);
 }

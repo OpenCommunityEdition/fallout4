@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TerminalMenu.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) TerminalMenu;
+namespace Scaleform { namespace GFx { class __declspec(dllexport) Value; } }
 class __declspec(dllexport) BGSTerminal;
 class __declspec(dllexport) BGSHackTerminal;
 
@@ -115,6 +116,10 @@ template HackingGame::WordMapping const & BSTArray<HackingGame::WordMapping, BST
 template BSFixedStringCS const & BSTArray<BSFixedStringCS, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template HackingGame::WordBucket & BSTArray<HackingGame::WordBucket, BSTArrayHeapAllocator>::operator[](unsigned int);
 template HackingGame::WordBucket const & BSTArray<HackingGame::WordBucket, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BGSTerminal::MenuItem const & BSTArrayConstIterator<BGSTerminal::MenuItem>::operator*() const;
+template BSFixedStringCS & BSTObjectArena<BSFixedStringCS, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
+template BSTArrayConstIterator<BGSTerminal::MenuItem> & BSTArrayConstIterator<BGSTerminal::MenuItem>::operator++();
+template BSTObjectArena<BSFixedStringCS, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BSFixedStringCS, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
 template BSStaticStringT<21> & BSStaticStringT<21>::operator+=(char const *);
 template BSStringT<char, 21, ::FixedLengthMemoryManagementPol> & BSStringT<char, 21, ::FixedLengthMemoryManagementPol>::operator+=(char const *);
 template TerminalMenuUtils::HolotapeSelectionCallback * BSTSmartPointerIntrusiveRefCount<TerminalMenuUtils::HolotapeSelectionCallback>::Acquire(TerminalMenuUtils::HolotapeSelectionCallback *);
@@ -206,3 +211,7 @@ template BSTArrayConstIterator<BGSTerminal::MenuItem> BSTArray<BGSTerminal::Menu
 template BSTObjectArena<BSFixedStringCS, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSFixedStringCS, BSTObjectArenaScrapAlloc, 32>::begin() const;
 template BSTArrayConstIterator<BGSTerminal::MenuItem> BSTArray<BGSTerminal::MenuItem, BSTArrayHeapAllocator>::end() const;
 template BSTObjectArena<BSFixedStringCS, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSFixedStringCS, BSTObjectArenaScrapAlloc, 32>::end() const;
+
+#ifdef BETAVERSION
+template bool BSTSmartPointer<REFREventCallbacks::IEventCallback, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
+#endif

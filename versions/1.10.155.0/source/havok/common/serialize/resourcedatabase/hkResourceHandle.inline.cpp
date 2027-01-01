@@ -1,22 +1,30 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkResourceHandle.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) hkMemoryResourceContainer;
-class __declspec(dllexport) hkMemoryResourceHandle;
-class __declspec(dllexport) hkContainerResourceMap;
+class __declspec(dllexport) hkClassMemberAccessor;
 class __declspec(dllexport) hkResourceBase;
 class __declspec(dllexport) hkResourceContainer;
 class __declspec(dllexport) hkResourceHandle;
 class __declspec(dllexport) hkResourceMap;
+class __declspec(dllexport) hkMemoryResourceContainer;
+class __declspec(dllexport) hkMemoryResourceHandle;
+class __declspec(dllexport) hkContainerResourceMap;
+#ifdef BETAVERSION
+class __declspec(dllexport) hkClassMember;
+#endif
 
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/stringmap/hkstringmap.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/reflection/hkclassmemberaccessor.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/common/serialize/resourcedatabase/hkresourcehandle.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
+#ifdef BETAVERSION
+#include "havok/common/base/reflection/hkclassmember.h"
+#endif
 
 template void hkArrayUtil::constructWithCopy<hkResourceContainer *>(hkResourceContainer **, int, hkResourceContainer *const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<hkResourceHandle *>(hkResourceHandle **, int, hkResourceHandle *const &, hkTrait::TraitBool<1>);
@@ -73,6 +81,7 @@ template hkRefPtr<hkMemoryResourceContainer> const & hkArrayBase<hkRefPtr<hkMemo
 template hkRefPtr<hkMemoryResourceHandle> const & hkArrayBase<hkRefPtr<hkMemoryResourceHandle>>::operator[](int) const;
 template hkRefPtr<hkMemoryResourceContainer>::operator hkMemoryResourceContainer *() const;
 template hkRefPtr<hkMemoryResourceHandle>::operator hkMemoryResourceHandle *() const;
+template hkMemoryResourceContainer * hkRefPtr<hkMemoryResourceContainer>::operator->() const;
 template void hkArrayBase<hkResourceHandle *>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkMemoryResourceHandle::ExternalLink>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkResourceHandle::Link>::_clearAndDeallocate(hkMemoryAllocator &);

@@ -4,6 +4,7 @@ class __declspec(dllexport) CastPermanentMagicFunctor;
 class __declspec(dllexport) EffectItem;
 class __declspec(dllexport) EffectSetting;
 class __declspec(dllexport) BGSProjectile;
+class __declspec(dllexport) BGSMaterialType;
 class __declspec(dllexport) BGSExplosion;
 class __declspec(dllexport) MagicItem;
 class __declspec(dllexport) MagicCaster;
@@ -13,6 +14,7 @@ class __declspec(dllexport) Projectile;
 class __declspec(dllexport) TESRace;
 class __declspec(dllexport) ActiveEffect;
 
+#include "bsaudio/bssoundhandle.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
@@ -36,9 +38,13 @@ class __declspec(dllexport) ActiveEffect;
 #include "shared/magic/magicitem.h"
 #include "shared/misc/handlemanager.h"
 #include "shared/tesforms/character/tesrace.h"
+#include "shared/tesforms/gameplay/bgsmaterialtype.h"
 #include "shared/tesforms/objects/bgsexplosion.h"
 #include "shared/tesforms/objects/bgsprojectile.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template unsigned int BGSStoryEventManager::AddEvent<BGSCastMagicEvent>(BGSCastMagicEvent const &);
 template unsigned int Find<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager>>, Projectile::FindMatchingProjectileFunctor, BSTArrayHeapAllocator, ProjectileLaunchData>(BSTArray<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager>>, BSTArrayHeapAllocator> const &, ProjectileLaunchData const &, unsigned int, Projectile::FindMatchingProjectileFunctor const &);
@@ -49,4 +55,9 @@ template NiPointer<Projectile> & NiPointer<Projectile>::operator=(NiPointer<Proj
 template BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager>> & BSTArray<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager>>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager>> const & BSTArray<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager>>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template bool BSPointerHandleManagerInterface<Projectile, HandleManager>::GetSmartPointer(BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>> &, NiPointer<Projectile> &);
+template bool BSTArray<BSSoundHandle, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template Projectile * NiPointer<Projectile>::getPtr() const;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+#endif

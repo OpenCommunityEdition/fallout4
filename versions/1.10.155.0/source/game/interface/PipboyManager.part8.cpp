@@ -3040,37 +3040,6 @@ bool lambda_13444106_op_call(unsigned int* apValue, void** appObject)
 }
 }   // namespace f4m_140c21cd0
 
-// @f4 0x140c21de0
-// <lambda_def6199d76339e7f5190b34b68712858>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140c21df0 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_def6199d_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_140c21df0
-
-// @f4 0x140c21e00
-// <lambda_def6199d76339e7f5190b34b68712858>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140c21e10 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1458d0800;
-void BSResource_EntryDB_Force(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_def6199d(EventSink* sink)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, sink);
-    return true;
-}
-}   // namespace f4m_140c21e10
-
 // @f4 0x140c21f70
 // <lambda_89e3078b14a2c88d8ef35048238d5a5b>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_140c21f80 {

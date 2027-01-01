@@ -4,6 +4,9 @@
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/physics/internal/collide/narrowphase/welding/hknpweldingutil.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template hkSimdFloat32 const hkSimdFloat32::getConstant<23>();
 template hknpWeldingUtil::ManifoldData * hkAllocateStack<hknpWeldingUtil::ManifoldData>(int, char const *);
@@ -17,3 +20,9 @@ template hknpWeldingUtil::ManifoldData & hkFixedArray<hknpWeldingUtil::ManifoldD
 template hkPadSpu<hknpWeldingUtil::ManifoldData *>::operator hknpWeldingUtil::ManifoldData *() const;
 template hknpWeldingUtil::ManifoldData * hkFixedArray<hknpWeldingUtil::ManifoldData>::begin();
 template hknpWeldingUtil::ManifoldData * hkPadSpu<hknpWeldingUtil::ManifoldData *>::val() const;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
+#endif

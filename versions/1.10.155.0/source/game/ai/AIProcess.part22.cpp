@@ -6516,32 +6516,6 @@ Object* EvaluateGenericLocation_Results_ctor(Object* apThis)
 }
 }   // namespace f4m_140e33630
 
-// @f4 0x140e336f0
-// BSScrapArray<ObjectstoAcquire>::~BSScrapArray<ObjectstoAcquire>
-namespace f4m_140e33700 {
-void BSTArray_Clear(void*, unsigned char);
-void BSTArrayBase_dtor(void*);
-
-void BSScrapArray_dtor(void* apArg1)
-{
-    BSTArray_Clear(apArg1, 1);
-    BSTArrayBase_dtor(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 0x18));
-}
-}   // namespace f4m_140e33700
-
-// @f4 0x140e337b0
-// BSTArray<ObjectstoAcquire,BSScrapArrayAllocator>::~BSTArray<ObjectstoAcquire,BSScrapArrayAllocator>   bstarray.inl:155
-namespace f4m_140e337c0 {
-void BSTArray_Clear(void*, unsigned char);
-void BSTArrayBase_dtor(void*);
-
-void BSTArray_dtor(void* apArg1)
-{
-    BSTArray_Clear(apArg1, 1);
-    BSTArrayBase_dtor(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 0x18));
-}
-}   // namespace f4m_140e337c0
-
 // @f4 0x140e337f0
 // EvaluateForAcquire_Results::~EvaluateForAcquire_Results
 namespace f4m_140e33800 {
@@ -6596,35 +6570,6 @@ void EvaluateGenericLocation_Results_dtor(ScrapArrayOwner10* owner)
     BSTArrayBase_dtor(&array->base);
 }
 }   // namespace f4m_140e33830
-
-// @f4 0x140e33850
-// ObjectstoAcquire::~ObjectstoAcquire   aiprocesspriv.h:88
-namespace f4m_140e33860 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-void ExtraDataList_dtor(char*);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ObjectstoAcquire_dtor(char* arg0)
-{
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x18));
-    if (value1 != 0) {
-        long value2 = _InterlockedDecrement(reinterpret_cast<long*>(value1));
-        if (value2 == 0) {
-            ExtraDataList_dtor(value1);
-            int value4 = DAT_1438cce00;
-            if (value4 != 2) {
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            }
-            DAT_1438cc980.Deallocate(value1, false);
-        }
-        return;
-    }
-}
-}   // namespace f4m_140e33860
 
 // @f4 0x140e33950
 // AIProcessPriv::AddIfHelper::operator()   aiprocess.cpp:1888
@@ -6818,56 +6763,6 @@ void* BGSVisitProceduresInitActorAnimPose::ScalarDeletingDestructor(unsigned int
 }
 }   // namespace f4m_140e33dd0
 
-// @f4 0x140e33e60
-// ObjectstoAcquire::`scalar deleting destructor'
-namespace f4m_140e33e70 {
-// src: reasoned name (a ref-counted handle releaser: drops the owned block,
-// optionally reports this object to the heap tracker as well).
-
-extern "C" long _InterlockedDecrement(volatile long *Addend);
-
-extern int32_t DAT_1438cce00;
-extern char DAT_1438cc980[];
-
-void ExtraDataList_dtor(void *block);
-void MemoryManager_UpdateInitState(void *heap, int32_t *state);
-void MemoryManager_Deallocate(void *heap, void *block, bool aligned);
-
-// The heap-tracked block held by the owner; its first word is a ref count.
-struct Block_140e33e70
-{
-    long refCount;  // 0x00
-};
-
-// Owner of one ref-counted block.  src: reasoned name (only +0x18 is used).
-struct Owner_140e33e70
-{
-    void* unk00;    // 0x00
-    void* unk08;    // 0x08
-    void* unk10;    // 0x10
-    Block_140e33e70* block;  // 0x18
-};
-
-Owner_140e33e70* ReleaseOwner(Owner_140e33e70* self, uint32_t flags)
-{
-    Block_140e33e70* block = self->block;
-    if (block) {
-        if (_InterlockedDecrement(&block->refCount) == 0) {
-            ExtraDataList_dtor(block);
-            if (DAT_1438cce00 != 2)
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            MemoryManager_Deallocate(&DAT_1438cc980, block, false);
-        }
-    }
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, self, false);
-    }
-    return self;
-}
-}   // namespace f4m_140e33e70
-
 // @f4 0x140e33f00
 // BSTArray<ObjectstoAcquire,BSScrapArrayAllocator>::Add   bstarray.inl:584
 namespace f4m_140e33f10 {
@@ -6909,125 +6804,6 @@ uint32_t BSTArray_Add_3(ScrapEntryArray* self, const ScrapEntry* entry) {
     return index;
 }
 }   // namespace f4m_140e33f10
-
-// @f4 0x140e340a0
-// BSTArray<ObjectstoAcquire,BSScrapArrayAllocator>::Clear   bstarray.inl:1188
-namespace f4m_140e340b0 {
-extern MemoryManager DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, uint32_t* apFence) throw();
-
-struct Record_140080790
-{
-    volatile long refCount;
-
-    static void operator delete(void* p) throw()
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        DAT_1438cc980.Deallocate(p, false);
-    }
-};
-void ClearEmbeddedList(Record_140080790* p) throw();
-
-struct ObjectstoAcquire
-{
-    char pad00[0x18];
-    Record_140080790* pList;
-    char pad20[8];
-};
-
-template <class T, class A> class BSTArray;
-
-template <>
-class BSTArray<ObjectstoAcquire, BSScrapArrayAllocator> : public BSScrapArrayAllocator, public BSTArrayBase
-{
-public:
-    void Clear(bool abFreeMemory);
-};
-
-// src: PC_PDB_2019 0x140e340b0
-void BSTArray<ObjectstoAcquire, BSScrapArrayAllocator>::Clear(bool abFreeMemory)
-{
-    ObjectstoAcquire* items = (ObjectstoAcquire*)data;
-    if (items)
-    {
-        uint32_t n = size;
-        if (n)
-        {
-            uint64_t remaining = n;
-            ObjectstoAcquire* it = items;
-            do
-            {
-                Record_140080790* p = it->pList;
-                if (p && _InterlockedDecrement(&p->refCount) == 0)
-                {
-                    ClearEmbeddedList(p);
-                    delete p;
-                }
-                ++it;
-            } while (--remaining != 0);
-        }
-        if (abFreeMemory)
-            Deallocate();
-        size = 0;
-    }
-}
-}   // namespace f4m_140e340b0
-
-// @f4 0x140e341f0
-// BSTArray<ObjectstoAcquire,BSScrapArrayAllocator>::DestructItems   bstarray.inl:1452
-namespace f4m_140e34200 {
-class MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
-extern void MemoryManager_Deallocate(MemoryManager*, void*, bool);
-
-struct Record_140080790 {
-    long refs;
-};
-extern void ExtraDataList_dtor(Record_140080790*);
-
-struct ObjectstoAcquire {
-    unsigned handle;
-    unsigned char state[20];
-    Record_140080790* records;
-    unsigned char acquisitionState[8];
-
-    ~ObjectstoAcquire() {
-        Record_140080790* old = records;
-        if (old && !_InterlockedDecrement(&old->refs)) {
-            ExtraDataList_dtor(old);
-            if (DAT_1438cce00 != 2)
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            MemoryManager_Deallocate(&DAT_1438cc980, old, false);
-        }
-    }
-};
-
-class ScrapHeap;
-class BSScrapArrayAllocator {
-protected:
-    ScrapHeap* pScrapHeap;
-    void* pBuffer;
-    unsigned uiAllocSize;
-};
-
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned aiStartIndex, unsigned aiCount);
-};
-
-template<>
-// src: PC_PDB_2019 0x140e34200
-void BSTArray<ObjectstoAcquire, BSScrapArrayAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
-{
-    ObjectstoAcquire* items = static_cast<ObjectstoAcquire*>(pBuffer) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i)
-        items[i].~ObjectstoAcquire();
-}
-}   // namespace f4m_140e34200
 
 // @f4 0x140e34600
 // BSSimpleList<ObjectstoAcquire *>::Remove   bssimplelist.inl:125
@@ -7170,18 +6946,6 @@ float bhkConvert_init_fBS2HkScaleSC()
 }
 }   // namespace f4m_142aa7e10
 
-// @f4 0x142aa7e20
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142aa7e30 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142aa7e30
-
 // @f4 0x142aa7e40
 // AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
 namespace f4m_142aa7e50 {
@@ -7193,30 +6957,6 @@ void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDeter
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
 }
 }   // namespace f4m_142aa7e50
-
-// @f4 0x142aa7e60
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142aa7e70 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142aa7e70
-
-// @f4 0x142aa7e80
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142aa7e90 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142aa7e90
 
 // @f4 0x142aa7ea0
 // bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61

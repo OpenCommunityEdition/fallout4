@@ -23,3 +23,10 @@ ContainerObject * TESContainer::GetFirstContainerObject() {
 bool TESContainer::IsGold(const TESObject *pObj) {
     return pObj != 0 && pObj->GetFormID() == 15;
 }
+
+void TESContainer::ReplaceObject(TESObject *apObject, TESObject *apReplace) {
+    for (unsigned int i = 0; i < uiNumContainerObjects; ++i) {
+        if (pContainerObjectsA[i]->pObj == apObject)
+            pContainerObjectsA[i]->pObj = static_cast<TESBoundObject *>(apReplace);
+    }
+}

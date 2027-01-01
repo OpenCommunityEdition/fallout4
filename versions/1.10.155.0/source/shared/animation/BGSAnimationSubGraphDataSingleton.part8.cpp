@@ -2108,61 +2108,6 @@ void BSTArray_ConditionalRemove(SubGraphArray* apArray, const SubGraphRemoveFunc
 }
 }   // namespace f4m_1400337f0
 
-// @f4 0x1400341c0
-// BSTArray<SubGraphData,BSTArrayHeapAllocator>::ForEach<IRaceSubGraphDataFunctor>   bstarray.h:688
-namespace f4m_1400341c0 {
-namespace BSContainer {
-// What a for-each functor tells the loop.  src: modding community (Buffout 4 PDB)
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
-}
-
-// class key unknown (no RTTI)
-class SubGraphData {
-public:
-    uint8_t bytes[0x70];
-};
-
-// src: RTTI (class key)
-class IRaceSubGraphDataFunctor {
-public:
-    virtual BSContainer::ForEachResult operator()(SubGraphData& item) = 0;
-};
-
-template <class T, class Allocator>
-class BSTArray;
-
-// BSTArray<SubGraphData, BSTArrayHeapAllocator>
-template <>
-class BSTArray<SubGraphData, BSTArrayHeapAllocator> : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    template <class Functor>
-    BSContainer::ForEachResult ForEach(Functor& functor);
-};
-
-// Calls functor on each item until it asks to stop; returns its last answer.  src: modding community (Buffout 4 PDB)
-template <>
-BSContainer::ForEachResult BSTArray<SubGraphData, BSTArrayHeapAllocator>::ForEach<IRaceSubGraphDataFunctor>(IRaceSubGraphDataFunctor& functor)
-{
-    SubGraphData* last = 0;
-    SubGraphData* it = 0;
-    if (size) {
-        it = static_cast<SubGraphData*>(data);
-        last = it + size;
-    }
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    for (; it != last; ++it) {
-        result = functor(*it);
-        if (result != BSContainer::kContinue) {
-            break;
-        }
-    }
-    return result;
-}
-}   // namespace f4m_1400341c0
-
 // @f4 0x140034390
 // RaceSubGraphData::ForEachSubGraphData<<lambda_7c2dbf6fec8707fd480cff79f14ce400> >   bgsanimationsubgraphdatasingleton.cpp:785
 namespace f4m_140034390 {
@@ -2324,22 +2269,6 @@ void FUN_140000000(ArrayPair* self)
     BSTArrayHeapAllocator_dtor(&self->firstAllocator);
 }
 }   // namespace f4m_140035210
-
-// @f4 0x140035500
-// IRaceSubGraphDataFunctor::operator()   bgsanimationsubgraphdatasingleton.h:134
-namespace f4m_140035500 {
-struct vc0 {
-    virtual void s0();
-};
-
-
-void IRaceSubGraphDataFunctor_op_call(__int64 a0)
-{
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s0();
-    return;
-}
-}   // namespace f4m_140035500
 
 // @f4 0x140035e80
 // RaceSubGraphData::ForEachData   bgsanimationsubgraphdatasingleton.cpp:64

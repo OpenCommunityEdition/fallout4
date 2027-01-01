@@ -31,6 +31,8 @@ template ConcreteFormFactory<TESAmmo, 44>::~ConcreteFormFactory();
 template ConcreteObjectFormFactory<TESAmmo, 44, 20, 1>::~ConcreteObjectFormFactory();
 template bool BSTArrayConstIterator<bhkUtilFunctions::SystemIndexData>::operator!=(BSTArrayConstIterator<bhkUtilFunctions::SystemIndexData> const &) const;
 template bhkUtilFunctions::SystemIndexData & BSTArray<bhkUtilFunctions::SystemIndexData, BSScrapArrayAllocator>::operator[](unsigned int);
+template bhkUtilFunctions::SystemIndexData & BSTArrayIterator<bhkUtilFunctions::SystemIndexData>::operator*() const;
+template BSTArrayIterator<bhkUtilFunctions::SystemIndexData> & BSTArrayIterator<bhkUtilFunctions::SystemIndexData>::operator++();
 template unsigned int BSTArray<bhkUtilFunctions::SystemIndexData, BSScrapArrayAllocator>::AddUninitialized();
 template void BSTArray<bhkUtilFunctions::SystemIndexData, BSScrapArrayAllocator>::Clear(bool);
 template TESForm * ConcreteFormFactory<TESAmmo, 44>::Create();

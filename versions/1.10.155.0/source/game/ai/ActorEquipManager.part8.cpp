@@ -1531,33 +1531,6 @@ bool lambda_0d679f4f(void* apArg)
 }
 }   // namespace f4m_140e1dc00
 
-// @f4 0x140e1dde0
-// <lambda_b258a6455e54485d96db508cb94d6c1b>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140e1ddf0 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force_2(void* database, void** handle);
-
-bool lambda_b258a645_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_2(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_140e1ddf0
-
-// @f4 0x140e1de00
-// <lambda_b258a6455e54485d96db508cb94d6c1b>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140e1de10 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force_2(void* apManager, void* apArg);
-
-bool lambda_b258a645(void* apArg)
-{
-	BSResource_EntryDB_Force_2(DAT_1458d0800, apArg);
-	return true;
-}
-}   // namespace f4m_140e1de10
-
 // @f4 0x140e1df70
 // <lambda_0dd7b51047f1f81285978c35c1eaf128>::operator()   actorequipmanager.cpp:713
 namespace f4m_140e1df80 {

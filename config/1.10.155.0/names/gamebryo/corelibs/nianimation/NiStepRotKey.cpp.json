@@ -29,9 +29,7 @@
 "ISQRT_FACTOR_f": "ISQRT_FACTOR"
 },
 "4": {
-"?DAT_1438cc980@f4m_141c51e00@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cc980@f4m_141c52160@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141c51e00@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_1438cce00@f4m_141c52160@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_145c0aae8@f4m_141c51a50@@3P6AXXZEA": "?ms_loaders@NiAnimationKey@@1PAP6APEAV1@AEAVNiStream@@I@ZA+0x88",
 "?DAT_145c0ac08@f4m_141c51a50@@3PEAXEA": "?ms_curves@NiAnimationKey@@1PAP6AMPEAV1@I@ZA+0x88",
@@ -46,9 +44,7 @@
 "?DAT_145c0b628@f4m_141c51a50@@3P6AXXZEA": "?ms_saves@NiAnimationKey@@1PAP6AXAEAVNiStream@@PEAV1@I@ZA+0x88",
 "?DAT_145c0b748@f4m_141c51a50@@3P6AXXZEA": "?ms_fillderived@NiAnimationKey@@1PAP6AXPEAV1@IE@ZA+0x88",
 "?DAT_145c0b7f1@f4m_141c51a50@@3EA": "?ms_keysizes@NiAnimationKey@@1PAEA+0x11",
-"?MemoryManager_Deallocate@f4m_141c51e00@@YAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_Deallocate@f4m_141c52160@@YAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_UpdateInitState@f4m_141c51e00@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?MemoryManager_UpdateInitState@f4m_141c52160@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiAnimationKey_ms_curves@f4m_141c51b10@@3PAY05P6AXXZA": "?ms_curves@NiAnimationKey@@1PAP6AMPEAV1@I@ZA",
 "?NiAnimationKey_ms_equals@f4m_141c51b10@@3PAY05P6AXXZA": "?ms_equals@NiAnimationKey@@1PAP6A_NAEBV1@0@ZA",
@@ -65,7 +61,6 @@
 "?NiStepRotKey_CreateArray@f4m_141c51a50@@YAXXZ": "?CreateArray@NiStepRotKey@@KAPEAVNiAnimationKey@@I@Z",
 "?NiStepRotKey_CreateFromStream@f4m_141c51a50@@YAXXZ": "?CreateFromStream@NiStepRotKey@@KAPEAVNiAnimationKey@@AEAVNiStream@@I@Z",
 "?NiStepRotKey_DeleteArray@f4m_141c51a50@@YAXXZ": "?DeleteArray@NiStepRotKey@@KAXPEAVNiAnimationKey@@@Z",
-"?NiStepRotKey_DeleteArray@f4m_141c51e00@@YAXPEAX@Z": "?DeleteArray@NiStepRotKey@@KAXPEAVNiAnimationKey@@@Z",
 "?NiStepRotKey_Equal@f4m_141c51a50@@YAXXZ": "?Equal@NiStepRotKey@@KA_NAEBVNiAnimationKey@@0@Z",
 "?NiStepRotKey_Equal@f4m_141c51b10@@YAXXZ": "?Equal@NiStepRotKey@@KA_NAEBVNiAnimationKey@@0@Z",
 "?NiStepRotKey_FillDerivedVals@f4m_141c51a50@@YAXXZ": "?FillDerivedVals@NiStepRotKey@@KAXPEAVNiAnimationKey@@IE@Z",

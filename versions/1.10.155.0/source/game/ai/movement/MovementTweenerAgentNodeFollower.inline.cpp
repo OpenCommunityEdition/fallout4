@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for MovementTweenerAgentNodeFollower.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) ITweenerNodeFollowerSetup;
+
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bspathfinding/movementagent.h"
@@ -7,6 +9,7 @@
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
+#include "game/ai/movement/itweenernodefollowersetup.h"
 #include "game/ai/movement/movementtweeneragentnodefollower.h"
 
 template AutoRegisterCreator<MovementTweenerAgentNodeFollower, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterCreator(BSFixedString const &);

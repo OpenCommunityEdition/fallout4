@@ -21,6 +21,7 @@ template NiPointer<NiTransformController>::NiPointer(NiTransformController *);
 template NiPointer<NiTransformController>::~NiPointer();
 template NiPointer<NiTransformController> & NiPointer<NiTransformController>::operator=(NiTransformController *);
 template bool NiPointer<NiTransformController>::operator==(NiTransformController *) const;
+template NiTransformController * NiPointer<NiTransformController>::operator->() const;
 template NiTransformController * NiPointer<NiTransformController>::Acquire(NiTransformController *);
 template bool NiTFlags<unsigned short, NiLookAtController>::GetBit(unsigned short) const;
 template bool NiTFlags<unsigned short, NiPathController>::GetBit(unsigned short) const;

@@ -143,6 +143,13 @@ template hkRefPtr<hkcdConvexCellsCollection> & hkArrayBase<hkRefPtr<hkcdConvexCe
 template hkRefPtr<hkcdPlanarGeometryPolygonCollection> & hkArrayBase<hkRefPtr<hkcdPlanarGeometryPolygonCollection>>::operator[](int);
 template hkRefPtr<hkcdPlanarSolid> & hkArrayBase<hkRefPtr<hkcdPlanarSolid>>::operator[](int);
 template hkRefPtr<hkcdPlanarSolid> const & hkArrayBase<hkRefPtr<hkcdPlanarSolid>>::operator[](int) const;
+template hkcdPlanarSolid::ArrayMgr * hkRefPtr<hkcdPlanarSolid::ArrayMgr>::operator->() const;
+template hkcdPlanarSolid::NodeStorage * hkRefPtr<hkcdPlanarSolid::NodeStorage>::operator->() const;
+template hkcdConvexCellsCollection * hkRefPtr<hkcdConvexCellsCollection>::operator->() const;
+template hkcdConvexCellsTree3D * hkRefPtr<hkcdConvexCellsTree3D>::operator->() const;
+template hkcdPlanarGeometry * hkRefPtr<hkcdPlanarGeometry>::operator->() const;
+template hkcdPlanarGeometryPolygonCollection * hkRefPtr<hkcdPlanarGeometryPolygonCollection>::operator->() const;
+template hkcdPlanarSolid * hkRefPtr<hkcdPlanarSolid>::operator->() const;
 template void hkArrayBase<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>>::_append(hkMemoryAllocator &, hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> const *, int);
 template void hkArrayBase<hkcdPlanarCsgOperand::GeomSource>::_append(hkMemoryAllocator &, hkcdPlanarCsgOperand::GeomSource const *, int);
 template void hkArrayBase<hkFreeListArrayElement<hkcdPlanarSolid::ArraySlot>>::_clearAndDeallocate(hkMemoryAllocator &);
@@ -241,3 +248,8 @@ template hkcdPlanarGeometryPlanesCollection * hkRefPtr<hkcdPlanarGeometryPlanesC
 template hkcdPlanarGeometryPolygonCollection * hkRefPtr<hkcdPlanarGeometryPolygonCollection>::val() const;
 template hkcdPlanarSolid * hkRefPtr<hkcdPlanarSolid>::val() const;
 template unsigned int hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>::value() const;
+
+#ifdef BETAVERSION
+unsigned int (*phkBitFieldImpl_op_not_b)(unsigned int, unsigned int) = &hkBitFieldImpl::op_not_b;
+void (*phkBitFieldImpl_inplaceBitwiseOp_hkBitFieldStorage_hkArray_unsigned_int_hkContainerHeapAllocator_hkBitFieldStorage_hkArray_unsigned_int_hkContainerHeapAllocator_unsigned_int___cdecl_unsigned_int_unsigned_int)(hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator> > > &, const hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator> > > &, unsigned int (*)(unsigned int, unsigned int)) = &hkBitFieldImpl::inplaceBitwiseOp<hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator> >, hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator> >, unsigned int (__cdecl*)(unsigned int, unsigned int)>;
+#endif

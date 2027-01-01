@@ -1,6 +1,7 @@
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nianimation/nicolorextradatacontroller.h"
 #include "gamebryo/corelibs/nianimation/niextradatacontroller.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 
@@ -8,6 +9,10 @@ NiColorExtraDataController::NiColorExtraDataController(const BSFixedString &kCol
 }
 
 NiColorExtraDataController::NiColorExtraDataController() {
+}
+
+void NiColorExtraDataController::CopyMembers(NiColorExtraDataController *pkDest, NiCloningProcess &kCloning) {
+    NiExtraDataController::CopyMembers(pkDest, kCloning);
 }
 
 namespace CreateNS_NiColorExtraDataController {

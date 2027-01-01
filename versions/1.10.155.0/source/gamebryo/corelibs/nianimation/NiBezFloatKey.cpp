@@ -8,5 +8,5 @@ NiBezFloatKeyautoloader::NiBezFloatKeyautoloader() {
     NiBezFloatKeyautoloaderresult = NiBezFloatKey::RegisterLoader();
 }
 
-void NiBezFloatKey::FillDerivedVals(NiAnimationKey *__formal, unsigned int __formal_, unsigned char __formal__) {
+void NiBezFloatKey::FillDerivedVals(NiAnimationKey *, unsigned int, unsigned char) {
 }

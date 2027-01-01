@@ -7,11 +7,6 @@
 "?DAT_143828640@f4m_141e18a80@@3T__m128@@A": "?g_vectorfConstants@@3QBT__m128@@B+0x1f0",
 "?DAT_143828650@f4m_141e18a80@@3T__m128@@A": "?g_vectorfConstants@@3QBT__m128@@B+0x200",
 "?hclBuffer_dtor@f4m_141e18b50@@YAXPEAX@Z": "??1hclBuffer@@UEAA@XZ",
-"?hclBuffer_dtor@f4m_141e18b90@@YAXPEAUHavokObject@1@@Z": "??1hclBuffer@@UEAA@XZ",
-"?hclBuffer_notifyBeginAccess@Object_141e18bf0@f4m_141e18bf0@@QEAA?AUResult_141e18bf0@2@XZ": "?notifyBeginAccess@hclBuffer@@UEAA?AUhkResult@@AEBUhclBufferUsage@@@Z",
-"?hclBuffer_notifyEndAccess@Object_141e18c00@f4m_141e18c00@@QEAA?AUResult_141e18c00@2@XZ": "?notifyEndAccess@hclBuffer@@UEAA?AUhkResult@@XZ",
-"?hclBuffer_scalar_deleting_destructor@HavokObject@f4m_141e18b90@@QEAAPEAU12@I@Z": "??_EhclBuffer@@UEAAPEAXI@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141e18b90@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@"
 }
 }

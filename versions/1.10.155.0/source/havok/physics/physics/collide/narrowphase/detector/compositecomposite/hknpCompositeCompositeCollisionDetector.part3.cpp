@@ -79,28 +79,6 @@ void hknpGskCollisionCache::_destructCollisionCacheImpl(const hknpSimulationThre
 }
 }   // namespace f4m_14176dec0
 
-// @f4 0x14176df60
-// hkBlockStreamBase::RandomAccessConsumer::consume   hkblockstreambaseiterators.inl:285
-namespace f4m_14176df70 {
-extern void hkBlockStreamBase_RandomAccessConsumer_consumeCurrentBlock(void);
-
-void hkBlockStreamBase_RandomAccessConsumer_consume(int64_t argument1,int64_t argument2,uint32_t argument3)
-{
-  if (argument2 == *(int64_t *)(argument1 + 0x18)) {
-    *(int *)(argument1 + 0x20) = *(int *)(argument1 + 0x20) + 1;
-    *(uint32_t *)(argument1 + 8) = argument3;
-    return;
-  }
-  if (*(int64_t *)(argument1 + 0x18) != 0) {
-    hkBlockStreamBase_RandomAccessConsumer_consumeCurrentBlock();
-  }
-  *(int64_t *)(argument1 + 0x18) = argument2;
-  *(uint32_t *)(argument1 + 0x20) = 1;
-  *(uint32_t *)(argument1 + 8) = argument3;
-  return;
-}
-}   // namespace f4m_14176df70
-
 // @f4 0x14176dfc0
 // hknpShapeTagCodec::decode   hknpshapetagcodec.h:83
 namespace f4m_14176dfd0 {

@@ -5,6 +5,7 @@ class __declspec(dllexport) BSLight;
 
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bsgraphics/win32/bsgraphicsrenderer_win32.h"
 #include "bsmain/bsmultiboundnode.h"
 #include "bsmain/bsmultiboundroom.h"
 #include "bsmain/bsportal.h"
@@ -12,6 +13,7 @@ class __declspec(dllexport) BSLight;
 #include "bsresource/bsresourceentrydb.h"
 #include "bsshader/bsfadenode.h"
 #include "bsshader/bslight.h"
+#include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitlistbase.h"
 #include "gamebryo/corelibs/nimain/nitpointerallocator.h"
@@ -34,6 +36,8 @@ template NiTListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<BSFadeNode
 template NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<BSFadeNode>>::~NiTPointerListBase();
 template bool NiPointer<BSFadeNode>::operator==(NiPointer<BSFadeNode> const &) const;
 template bool BSTArrayConstIterator<BSPortal *>::operator!=(BSTArrayConstIterator<BSPortal *> const &) const;
+template BSPortal *& BSTArrayIterator<BSPortal *>::operator*() const;
+template BSTArrayIterator<BSPortal *> & BSTArrayIterator<BSPortal *>::operator++();
 template bool ArrayEqualFunctor<BSMultiBoundNode *, BSMultiBoundRoom *>::operator()(BSMultiBoundNode *const &, BSMultiBoundRoom *const &) const;
 template void NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<BSFadeNode>>::AddHead(NiPointer<BSFadeNode> const &);
 template void NiTListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<BSFadeNode>>::AddNodeHead(NiTListItem<NiPointer<BSFadeNode>> *);

@@ -15,3 +15,11 @@ template hclObjectSpaceDeformer::OneBlendEntryBlock const * hkArrayBase<hclObjec
 template hclObjectSpaceDeformer::ThreeBlendEntryBlock const * hkArrayBase<hclObjectSpaceDeformer::ThreeBlendEntryBlock>::begin() const;
 template hclObjectSpaceDeformer::TwoBlendEntryBlock const * hkArrayBase<hclObjectSpaceDeformer::TwoBlendEntryBlock>::begin() const;
 template int hkArrayBase<hclObjectSpaceDeformer::LocalBlockP>::getSize() const;
+
+#ifdef BETAVERSION
+void (*phkMath_forcePrefetch_512)(const void *) = &hkMath::forcePrefetch<512>;
+void (*phkMath_forcePrefetch_224)(const void *) = &hkMath::forcePrefetch<224>;
+void (*phkMath_forcePrefetch_176)(const void *) = &hkMath::forcePrefetch<176>;
+void (*phkMath_forcePrefetch_128)(const void *) = &hkMath::forcePrefetch<128>;
+void (*phkMath_forcePrefetch_64)(const void *) = &hkMath::forcePrefetch<64>;
+#endif

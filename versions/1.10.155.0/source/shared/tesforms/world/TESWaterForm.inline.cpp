@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TESWaterForm.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) NiColorA;
 class __declspec(dllexport) TESWaterForm;
 class __declspec(dllexport) TESObjectACTI;
 
@@ -9,6 +10,7 @@ class __declspec(dllexport) TESObjectACTI;
 #include "bsresource/bsresourceentrydb.h"
 #include "bsshader/bsmaterialmanager.h"
 #include "bssystem/bsbasicstreamer.h"
+#include "gamebryo/corelibs/nimain/nicolor.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"

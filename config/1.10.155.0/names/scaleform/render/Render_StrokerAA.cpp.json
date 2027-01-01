@@ -22,7 +22,6 @@
 "?Render_StrokerAA_GetLastX@FUN_14238a580_Deque@f4m_14238a580@@QEBAMXZ": "?GetLastX@StrokerAA@Render@Scaleform@@UEBAMXZ",
 "?Render_StrokerAA_GetLastY@FUN_14238a5b0_Deque@f4m_14238a5b0@@QEBAMXZ": "?GetLastY@StrokerAA@Render@Scaleform@@UEBAMXZ",
 "?Render_StrokerAA_GetMesh@f4m_14238a5e0@@YAXPEAUObject@1@PEAXPEAUArg2@1@@Z": "?GetMesh@StrokerAA@Render@Scaleform@@UEBAXIPEAUTessMesh@23@@Z",
-"?Render_StrokerAA_GetMeshCount@f4m_14238a600@@YA_NPEAUObj@1@@Z": "?GetMeshCount@StrokerAA@Render@Scaleform@@UEBAIXZ",
 "?Render_StrokerAA_GetMeshTriangleCount@f4m_14238a610@@YAHPEAUObj@1@@Z": "?GetMeshTriangleCount@StrokerAA@Render@Scaleform@@UEBAII@Z",
 "?Render_StrokerAA_GetMeshVertexCount@f4m_14238a620@@YAHPEBURecord_14238a620@1@@Z": "?GetMeshVertexCount@StrokerAA@Render@Scaleform@@UEBAII@Z",
 "?Render_StrokerAA_GetVertexCount@f4m_14238a6d0@@YAHPEBURecord_14238a6d0@1@@Z": "?GetVertexCount@StrokerAA@Render@Scaleform@@UEBAIXZ",

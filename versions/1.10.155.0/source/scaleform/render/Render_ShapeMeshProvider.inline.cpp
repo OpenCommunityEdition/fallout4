@@ -1,10 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Render_ShapeMeshProvider.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace Scaleform { namespace Render { class __declspec(dllexport) BitSet; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) MeshKeySetHandle; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) TransformerBase; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) ShapeMeshProvider; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) LinearHeap; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) Renderer2DImpl; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) VertexPath; } }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) Scale9GridTess; } }
-namespace Scaleform { namespace Render { class __declspec(dllexport) ShapeMeshProvider; } }
 
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
@@ -91,6 +94,11 @@ template Scaleform::Render::ShapeMeshProvider::TmpPathInfoType const & Scaleform
 template Scaleform::Ptr<Scaleform::Render::MorphShapeData>::operator Scaleform::Render::MorphShapeData *() const;
 template Scaleform::Ptr<Scaleform::Render::Scale9GridData>::operator Scaleform::Render::Scale9GridData *() const;
 template Scaleform::Ptr<Scaleform::Render::ShapeDataInterface>::operator Scaleform::Render::ShapeDataInterface *() const;
+template Scaleform::Render::MorphShapeData * Scaleform::Ptr<Scaleform::Render::MorphShapeData>::operator->() const;
+template Scaleform::Render::GradientData * Scaleform::Ptr<Scaleform::Render::GradientData>::operator->() const;
+template Scaleform::Render::ShapeDataInterface * Scaleform::Ptr<Scaleform::Render::ShapeDataInterface>::operator->() const;
+template Scaleform::Render::GradientData & Scaleform::Ptr<Scaleform::Render::GradientData>::operator*() const;
+template Scaleform::Render::ShapeDataInterface & Scaleform::Ptr<Scaleform::Render::ShapeDataInterface>::operator*() const;
 template void Scaleform::ArrayBase<Scaleform::ArrayData<unsigned char, Scaleform::AllocatorLH_POD<unsigned char, 2>, Scaleform::ArrayDefaultPolicy>>::Clear();
 template void Scaleform::ArrayBase<Scaleform::ArrayData<unsigned int, Scaleform::AllocatorLH_POD<unsigned int, 2>, Scaleform::ArrayDefaultPolicy>>::Clear();
 template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::ShapeMeshProvider::DrawLayerType, Scaleform::AllocatorLH_POD<Scaleform::Render::ShapeMeshProvider::DrawLayerType, 2>, Scaleform::ArrayDefaultPolicy>>::Clear();

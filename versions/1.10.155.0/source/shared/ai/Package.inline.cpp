@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Package.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) DialoguePackage;
 struct __declspec(dllexport) PACK_CUSTOM_DATA;
 class __declspec(dllexport) TESPackage;
 class __declspec(dllexport) PackageSchedule;
@@ -16,6 +17,7 @@ class __declspec(dllexport) IProcedureTreeVisitor;
 #include "bsresource/bsresourceentrydb.h"
 #include "game/ai/actor.h"
 #include "game/ai/aiprocess.h"
+#include "game/ai/custompackages/dialoguepackage.h"
 #include "shared/ai/package.h"
 #include "shared/ai/packagedatacustom.h"
 #include "shared/ai/packageeventaction.h"

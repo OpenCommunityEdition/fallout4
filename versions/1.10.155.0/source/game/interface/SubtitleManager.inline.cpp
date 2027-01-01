@@ -28,6 +28,8 @@ template BSTArrayIterator<SubtitleInfo>::~BSTArrayIterator();
 template BSTArrayIterator<SubtitleInfo> const & BSTArrayIterator<SubtitleInfo>::operator=(BSTArrayIterator<SubtitleInfo> const &);
 template bool BSTArrayConstIterator<SubtitleInfo>::operator!=(BSTArrayConstIterator<SubtitleInfo> const &) const;
 template SubtitleInfo & BSTArray<SubtitleInfo, BSTArrayHeapAllocator>::operator[](unsigned int);
+template SubtitleInfo & BSTArrayIterator<SubtitleInfo>::operator*() const;
+template BSTArrayIterator<SubtitleInfo> & BSTArrayIterator<SubtitleInfo>::operator++();
 template unsigned int BSTArray<SubtitleInfo, BSTArrayHeapAllocator>::Add(SubtitleInfo const &);
 template unsigned int BSTArray<SubtitleInfo, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTValueEventSource<HUDSubtitleDisplayEvent>::ClearValueIfHasValue();

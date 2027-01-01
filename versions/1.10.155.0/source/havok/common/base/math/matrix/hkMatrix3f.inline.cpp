@@ -4,6 +4,9 @@ class __declspec(dllexport) hkMatrix3f;
 
 #include "havok/common/base/math/matrix/hkmatrix3f.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template hkSimdFloat32 const hkMatrix3f::getElement<1, 1>() const;
 template hkSimdFloat32 const hkMatrix3f::getElement<1, 2>() const;
@@ -11,3 +14,12 @@ template hkSimdFloat32 const hkMatrix3f::getElement<2, 2>() const;
 template hkSimdFloat32 const hkMatrix3f::getElement<0, 1>() const;
 template hkSimdFloat32 const hkMatrix3f::getElement<0, 2>() const;
 template hkSimdFloat32 const hkMatrix3f::getElement<0, 0>() const;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+float (*phkMath_sqrt)(const float) = &hkMath::sqrt;
+float (*phkMath_sqrtInverse)(const float) = &hkMath::sqrtInverse;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+float (*phkMath_fabs)(const float) = &hkMath::fabs;
+#endif

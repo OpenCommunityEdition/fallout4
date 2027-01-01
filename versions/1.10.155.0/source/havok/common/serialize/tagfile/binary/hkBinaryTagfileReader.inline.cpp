@@ -1,6 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkBinaryTagfileReader.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkDataArray_Value;
 class __declspec(dllexport) hkBinaryTagfileReader;
+class __declspec(dllexport) hkDataObject_Value;
+class __declspec(dllexport) hkDataArray;
+class __declspec(dllexport) hkDataObject;
+class __declspec(dllexport) hkDataClass;
 
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -100,5 +105,6 @@ template void hkArray<float, hkContainerTempAllocator>::setSize(int);
 template void hkArray<hkDataClass::Cinfo::Member, hkContainerHeapAllocator>::setSize(int);
 template void hkArrayBase<unsigned char>::setSizeUnchecked(int);
 template void hkArrayBase<_hkDataObject_MemberHandle const *>::setSizeUnchecked(int);
+template void hkArrayBase<hkDataClass_MemberInfo>::setSizeUnchecked(int);
 template hkBool hkLocalArray<_hkDataObject_MemberHandle const *>::wasReallocated() const;
 template hkBool hkLocalArray<hkDataClass_MemberInfo>::wasReallocated() const;

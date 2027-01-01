@@ -24,6 +24,8 @@ template BSTArrayIterator<ActorCause *> const & BSTArrayIterator<ActorCause *>::
 template bool BSTArrayConstIterator<ActorCause *>::operator!=(BSTArrayConstIterator<ActorCause *> const &) const;
 template ActorCause *& BSTArray<ActorCause *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template ActorCause *const & BSTArray<ActorCause *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template ActorCause *& BSTArrayIterator<ActorCause *>::operator*() const;
+template BSTArrayIterator<ActorCause *> & BSTArrayIterator<ActorCause *>::operator++();
 template bool ArrayEqualFunctor<ActorCause *, ActorCause *>::operator()(ActorCause *const &, ActorCause *const &) const;
 template unsigned int BSTArray<ActorCause *, BSTArrayHeapAllocator>::Add(ActorCause *const &);
 template unsigned int BSTArray<ActorCause *, BSTArrayHeapAllocator>::AddUninitialized();

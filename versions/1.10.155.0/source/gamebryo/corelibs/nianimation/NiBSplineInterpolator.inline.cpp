@@ -14,5 +14,6 @@ template NiPointer<NiBSplineData>::~NiPointer();
 template NiPointer<NiBSplineBasisData> & NiPointer<NiBSplineBasisData>::operator=(NiBSplineBasisData *);
 template NiPointer<NiBSplineData> & NiPointer<NiBSplineData>::operator=(NiPointer<NiBSplineData> const &);
 template bool NiPointer<NiBSplineData>::operator==(NiBSplineData *) const;
+template NiBSplineBasisData * NiPointer<NiBSplineBasisData>::operator->() const;
 template NiBSplineBasisData * NiPointer<NiBSplineBasisData>::Acquire(NiBSplineBasisData *);
 template void NiPointer<NiBSplineBasisData>::Release(NiBSplineBasisData *);

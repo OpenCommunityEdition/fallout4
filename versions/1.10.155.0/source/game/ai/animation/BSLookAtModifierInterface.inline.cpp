@@ -13,6 +13,7 @@ class __declspec(dllexport) hkVector4f;
 #include "bsresource/bsresourceentrydb.h"
 #include "game/ai/animation/bslookatmodifierinterface.h"
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "bsanimation/bsanimationgraphmanager.h"
 #include "bsanimation/bshkbanimationgraph.h"
 #include "bscore/bsscraparray.h"
@@ -33,6 +34,8 @@ template BSTSingletonSDMOpStaticBuffer<BSLookAtModifierInterface>::~BSTSingleton
 template BSLookAtModifierInterface *& BSTSingletonSDMBase<BSTSDMTraits<BSLookAtModifierInterface, BSTSingletonSDMOpStaticBuffer<BSLookAtModifierInterface>>>::QInstancePtr();
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 template unsigned int BSTArray<BSLookAtModifier const *, BSScrapArrayAllocator>::Add<BSLookAtModifier *>(BSLookAtModifier *);
 template void BSTArray<BSLookAtModifier const *, BSScrapArrayAllocator>::ConstructItems<BSLookAtModifier *>(unsigned int, unsigned int, BSLookAtModifier *);
 template BSScrapArray<BSLookAtModifier const *>::BSScrapArray(unsigned int);

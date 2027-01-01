@@ -6,6 +6,9 @@ namespace BSScript { class __declspec(dllexport) TypeInfo; }
 namespace BSScript { class __declspec(dllexport) Variable; }
 class __declspec(dllexport) IVisitProcedures;
 namespace BSScript { class __declspec(dllexport) Object; }
+namespace MovementLargeDelta { struct __declspec(dllexport) CurrentState; }
+namespace MovementLargeDelta { struct __declspec(dllexport) DesiredState; }
+namespace MovementLargeDelta { struct __declspec(dllexport) IdleSelectionData; }
 class __declspec(dllexport) AIProcess;
 class __declspec(dllexport) PlayerCharacter;
 class __declspec(dllexport) TESObjectWEAP;
@@ -13,6 +16,7 @@ class __declspec(dllexport) SpellItem;
 class __declspec(dllexport) TESNPC;
 class __declspec(dllexport) TESQuest;
 class __declspec(dllexport) DialogueCameraState;
+class __declspec(dllexport) ActorState;
 class __declspec(dllexport) IAnimationGraphManagerHolder;
 class __declspec(dllexport) TESForm;
 class __declspec(dllexport) CombatGroup;
@@ -56,6 +60,7 @@ class __declspec(dllexport) ActorValue;
 #include "bshavok/bhkcharactercontroller.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bspathfinding/movementlargedelta.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsscript/bsscriptivirtualmachine.h"
 #include "bsscript/bsscriptobject.h"
@@ -64,6 +69,7 @@ class __declspec(dllexport) ActorValue;
 #include "bsscript/bsscriptvariable.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/actor.h"
+#include "game/ai/actorstate.h"
 #include "game/ai/aiprocess.h"
 #include "game/ai/camera/dialoguecamerastate.h"
 #include "game/ai/combat/combatgroup.h"
@@ -79,6 +85,7 @@ class __declspec(dllexport) ActorValue;
 #include "game/ai/processlists.h"
 #include "game/interface/pipboymanager.h"
 #include "game/interface/pipboyradiocontroller.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/actorvalue.h"
 #include "shared/ai/bgsattackdata.h"
 #include "shared/ai/bgsprocesscontext.h"
@@ -140,10 +147,16 @@ template std::_Func_base<BSContainer::ForEachResult, BSScript::Object *, std::_N
 template std::_Func_class<BSContainer::ForEachResult, BSScript::Object *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_class();
 template std::function<BSContainer::ForEachResult (BSScript::Object *)>::~function();
 template BSTSmartPointer<BSScript::ObjectTypeInfo, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSScript::ObjectTypeInfo, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<BSScript::ObjectTypeInfo, ::BSTSmartPointerIntrusiveRefCount> const &);
+template bool BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
+template bool BSTSmartPointer<BSScript::ObjectTypeInfo, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
+template bool BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
 template bool BSTSmartPointer<BSScript::ObjectTypeInfo, ::BSTSmartPointerIntrusiveRefCount>::operator==(BSScript::ObjectTypeInfo const *) const;
 template bool BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>::operator==(TESCameraState const *) const;
 template bool BSTSmartPointer<BSScript::ObjectTypeInfo, ::BSTSmartPointerIntrusiveRefCount>::operator!=(BSScript::ObjectTypeInfo const *) const;
 template BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount> const & BSTArray<BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>, BSTSmallArrayHeapAllocator<104>>::operator[](unsigned int) const;
+template BSScript::ObjectTypeInfo * BSTSmartPointer<BSScript::ObjectTypeInfo, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template BGSAttackData * NiPointer<BGSAttackData>::operator->() const;
+template BSScript::IVirtualMachine & BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount>::operator*() const;
 template bool ArrayEqualFunctor<BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>, TESCameraState *>::operator()(BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount> const &, TESCameraState *const &) const;
 template BSScript::ObjectTypeInfo * BSTSmartPointerIntrusiveRefCount<BSScript::ObjectTypeInfo>::Acquire(BSScript::ObjectTypeInfo *);
 template void BSTArray<EquippedItem, BSScrapArrayAllocator>::Clear(bool);

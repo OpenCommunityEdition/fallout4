@@ -9,7 +9,14 @@ class __declspec(dllexport) hknpTriangleShape;
 #include "havok/source/physics/physics/collide/shape/convex/polytope/hknpconvexpolytopeshape.h"
 #include "havok/source/physics/physics/collide/shape/convex/triangle/hknptriangleshape.h"
 #include "havok/source/physics/physics/hknpglobals.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template unsigned char * hkRelArray<unsigned char>::begin();
 template hknpConvexPolytopeShape::Face * hkRelArray<hknpConvexPolytopeShape::Face>::begin();
 template hknpGlobals & hkSingleton<hknpGlobals>::getInstance();
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+#endif

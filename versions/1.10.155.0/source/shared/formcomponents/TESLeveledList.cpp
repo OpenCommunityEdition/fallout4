@@ -1,3 +1,5 @@
+#include "bscore/bsscraparray.h"
+#include "bscore/bstarray.h"
 #include "bsmain/xinisetting.h"
 #include "shared/formcomponents/tesleveledlist.h"
 #include "shared/misc/xgamesetting.h"
@@ -54,6 +56,11 @@ void TESLeveledList::SetUseAll(bool abVal) {
         cLLFlags |= 4;
     else
         cLLFlags &= 251;
+}
+
+void TESLeveledList::MultiplyCounts(BSScrapArray<CALCED_OBJECT> &arCont, int aiCount) {
+    for (unsigned int i = 0; i < arCont.QSize(); ++i)
+        arCont[i].iCount *= aiCount;
 }
 
 void LEVELED_OBJECT::CopyFrom(const LEVELED_OBJECT &arObj) {

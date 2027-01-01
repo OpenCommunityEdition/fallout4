@@ -102,6 +102,12 @@ template bool BSTArrayConstIterator<BSTEventSink<ShowingLongSubtitleEvent> *>::o
 template bool BSTArrayConstIterator<BSTEventSink<ShowingWideSubtitleEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<ShowingWideSubtitleEvent> *> const &) const;
 template BSTEventSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent>> *const & BSTArray<BSTEventSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent>> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<HUDSubtitleDisplayEvent> *const & BSTArray<BSTEventSink<HUDSubtitleDisplayEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent>> *>::operator*() const;
+template BSTEventSink<ShowingLongSubtitleEvent> *& BSTArrayIterator<BSTEventSink<ShowingLongSubtitleEvent> *>::operator*() const;
+template BSTEventSink<ShowingWideSubtitleEvent> *& BSTArrayIterator<BSTEventSink<ShowingWideSubtitleEvent> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent>> *>::operator++();
+template BSTArrayIterator<BSTEventSink<ShowingLongSubtitleEvent> *> & BSTArrayIterator<BSTEventSink<ShowingLongSubtitleEvent> *>::operator++();
+template BSTArrayIterator<BSTEventSink<ShowingWideSubtitleEvent> *> & BSTArrayIterator<BSTEventSink<ShowingWideSubtitleEvent> *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent>> *, BSTEventSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent>> *>::operator()(BSTEventSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent>> *const &, BSTEventSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent>> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<HUDSubtitleDisplayEvent> *, BSTEventSink<HUDSubtitleDisplayEvent> *>::operator()(BSTEventSink<HUDSubtitleDisplayEvent> *const &, BSTEventSink<HUDSubtitleDisplayEvent> *const &) const;
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent>> *, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent>> *const &);

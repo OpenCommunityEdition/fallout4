@@ -4,11 +4,17 @@
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternals.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template hkArray<hknpCompressedMeshShapeTreeDataRun, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
 template hkArrayBase<hknpCompressedMeshShapeTreeDataRun>::hkArrayBase(hkFinishLoadedObjectFlag);
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template hkArray<unsigned __int64, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
 template hkArrayBase<unsigned __int64>::hkArrayBase(hkFinishLoadedObjectFlag);
 #endif

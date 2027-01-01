@@ -545,8 +545,6 @@
 "?TESRace_GetFacialBoneRegion@f4m_140caddd0@@YAPEADPEAD@Z": "?GetFacialBoneRegion@TESRace@@QEBAPEAVFacialBoneRegion@BGSCharacterMorph@@I@Z",
 "?TESRace_GetFacialBoneRegion@f4m_140cade10@@YAPEAXPEAUChannelCatalog@1@I@Z": "?GetFacialBoneRegion@TESRace@@QEBAPEAVFacialBoneRegion@BGSCharacterMorph@@I@Z",
 "?TESRace_GetTintingTemplateEntryByID@f4m_140cb00d0@@YAPEAURaceTintEntry_140cb00d0@1@PEAURace_140cb00d0@1@G@Z": "?GetTintingTemplateEntryByID@TESRace@@QEBAPEAVEntry@Template@BGSCharacterTint@@G@Z",
-"?TESRace_QAvailableHeadPresets@f4m_140cb9e90@@YAPEAUFaceRelatedData@1@PEAUTESRace@1@H@Z": "?QAvailableHeadPresets@TESRace@@QEBAPEAV?$BSTArray@PEAVTESNPC@@VBSTArrayHeapAllocator@@@@W4SEX@@@Z",
-"?TESRace_QFaceDetailsTextureSets@f4m_140cb9f20@@YAPEAUFaceRelatedData@1@PEAUTESRace@1@H@Z": "?QFaceDetailsTextureSets@TESRace@@QEBAPEAV?$BSTArray@PEAVBGSTextureSet@@VBSTArrayHeapAllocator@@@@W4SEX@@@Z",
 "?TaskQueueInterface_QueueReplaceHeadPart@f4m_140cad7d0@@YAXPEAX0PEAUItem140cad7d0@1@1@Z": "?QueueReplaceHeadPart@TaskQueueInterface@@QEAAXV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@PEAVBGSHeadPart@@1@Z",
 "?TaskQueueInterface_pInstance@f4m_140cad7d0@@3PEAXEA": "?pInstance@TaskQueueInterface@@0PEAV1@EA",
 "?UnsignedInt@BSRandom@f4m_140caf700@@YAIII@Z": "?UnsignedInt@BSRandom@@YAIII@Z",

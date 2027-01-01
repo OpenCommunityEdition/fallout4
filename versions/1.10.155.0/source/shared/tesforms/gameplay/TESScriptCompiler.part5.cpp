@@ -3934,23 +3934,6 @@ uint32_t BGSEquipSlot_ForEachBaseSlot(ItemList* list, void* arg, Key** keyRef)
 }
 }   // namespace f4m_1404ee0b0
 
-// @f4 0x1404ee1f0
-// SCRIPT_LINE::SCRIPT_LINE   tesscriptcompiler.h:90
-namespace f4m_1404ee200 {
-uint64_t memset_f(uint64_t, uint32_t, uint32_t);
-
-uint64_t SCRIPT_LINE_ctor(uint64_t arg1)
-{
-    *reinterpret_cast<uint32_t*>(arg1) = 0;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x204) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x40c) = 0;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x418) = 0;
-    memset_f((arg1 + 4), 0, 0x200);
-    memset_f(arg1 + 0x20c, 0, 0x200);
-    return arg1;
-}
-}   // namespace f4m_1404ee200
-
 // @f4 0x1404ee240
 // SCRIPT_WORD::SCRIPT_WORD   tesscriptcompiler.h:57
 namespace f4m_1404ee250 {
@@ -4125,31 +4108,6 @@ void* FindObjectTypeHelper_scalar_deleting_destructor(void* object, uint32_t fla
     return object;
 }
 }   // namespace f4m_1404ee510
-
-// @f4 0x1404ee560
-// MovementLargeDelta::IEnumVisitor::`scalar deleting destructor'
-namespace f4m_1404ee570 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void MovementLargeDelta_IEnumVisitor_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* MovementLargeDelta_IEnumVisitor_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    MovementLargeDelta_IEnumVisitor_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_1404ee570
 
 // @f4 0x1404ee7d0
 // BSSimpleList<SCRIPT_LINE *>::RemoveHead   bssimplelist.inl:190

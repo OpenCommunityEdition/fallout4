@@ -1,3 +1,4 @@
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/nipsysinitialrotanglectlr.h"
@@ -7,6 +8,10 @@ NiPSysInitialRotAngleCtlr::NiPSysInitialRotAngleCtlr(const char *pcModifierName)
 }
 
 NiPSysInitialRotAngleCtlr::NiPSysInitialRotAngleCtlr() {
+}
+
+void NiPSysInitialRotAngleCtlr::CopyMembers(NiPSysInitialRotAngleCtlr *pkDest, NiCloningProcess &kCloning) {
+    NiPSysModifierFloatCtlr::CopyMembers(pkDest, kCloning);
 }
 
 namespace CreateNS_NiPSysInitialRotAngleCtlr {

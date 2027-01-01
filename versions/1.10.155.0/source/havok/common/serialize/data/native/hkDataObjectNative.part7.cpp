@@ -2198,22 +2198,6 @@ void hkDataClassNative_fillMemberInfo_2(Object* apArg1, void* apArg2, void* apAr
 }
 }   // namespace f4m_1417da9f0
 
-// @f4 0x1417da9f0
-// hkClassAccessor::getAddress   hkclassmemberaccessor.h:233
-namespace f4m_1417daa00 {
-// src: PC_PDB_2019 0x1417daa00  hkClassAccessor::getAddress
-struct hkClassAccessor
-{
-    void* addr;               // 0x00
-    void* getAddress() const;
-};
-
-void* hkClassAccessor::getAddress() const
-{
-    return addr;
-}
-}   // namespace f4m_1417daa00
-
 // @f4 0x1417daa00
 // hkDataObjectNative::getAllMemberHandles   hkdataobjectnative.cpp:539
 namespace f4m_1417daa10 {
@@ -2641,21 +2625,6 @@ void hkDataClassNative_getNumMembers(Object* apArg1)
     hkClass_getNumMembers(apArg1->m10);
 }
 }   // namespace f4m_1417dada0
-
-// @f4 0x1417dada0
-// hkClassMember::getOffset   hkclassmember.inl:35
-namespace f4m_1417dadb0 {
-// src: PC_PDB_2019 0x1417dadb0
-class hkClassMember {
-public:
-    int getOffset() const;
-};
-
-int hkClassMember::getOffset() const
-{
-    return *reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 0x1e);
-}
-}   // namespace f4m_1417dadb0
 
 // @f4 0x1417dadb0
 // hkDataClassNative::getParent   hkdataobjectnative.cpp:56

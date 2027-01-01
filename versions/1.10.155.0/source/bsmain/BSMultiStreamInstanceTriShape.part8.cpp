@@ -741,42 +741,6 @@ unsigned int BSTArray_Add(Object* apThis, unsigned __int64 auiArg1, unsigned __i
 }
 }   // namespace f4m_141cc4e90
 
-// @f4 0x141cc5090
-// BSInstanceTriShape::BSInstanceTriShape   bsinstancetrishape.h:41
-namespace f4m_141cc50a0 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-};
-
-extern void* DAT_142e30258[];
-void BSTriShape_ctor(Object*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int);
-
-Object* BSInstanceTriShape_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4)
-{
-	BSTriShape_ctor(apThis, auiArg1, auiArg2, auiArg3, (unsigned int)auiArg4);
-	apThis->pVtable = DAT_142e30258;
-	return apThis;
-}
-}   // namespace f4m_141cc50a0
-
-// @f4 0x141cc50c0
-// BSInstanceTriShape::BSInstanceTriShape   bsinstancetrishape.h:43
-namespace f4m_141cc50d0 {
-struct DispatchObject141cc50d0 { const void* dispatch; };
-extern const char DAT_142e30258[];
-void BSTriShape_ctor_2(DispatchObject141cc50d0* self);
-
-DispatchObject141cc50d0* BSInstanceTriShape_ctor_2(DispatchObject141cc50d0* self)
-{
-    BSTriShape_ctor_2(self);
-    self->dispatch = DAT_142e30258;
-    return self;
-}
-}   // namespace f4m_141cc50d0
-
 // @f4 0x141cc5100
 // BSMultiStreamInstanceTriShape::InstanceGroup::InstanceGroup   bsmultistreaminstancetrishape.cpp:51
 namespace f4m_141cc5110 {
@@ -894,30 +858,6 @@ extern "C" void BSMultiStreamInstanceTriShape_InstanceGroup_dtor(void* self)
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
 }
 }   // namespace f4m_141cc5460
-
-// @f4 0x141cc54c0
-// BSInstanceTriShape::`scalar deleting destructor'
-namespace f4m_141cc54d0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSTriShape_dtor(void*, int);
-
-void* BSInstanceTriShape_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSTriShape_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141cc54d0
 
 // @f4 0x141cc5520
 // BSMultiStreamInstanceTriShape::`scalar deleting destructor'

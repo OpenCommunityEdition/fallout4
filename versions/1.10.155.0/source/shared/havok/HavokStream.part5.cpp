@@ -1683,22 +1683,6 @@ int Obj_140635bf0::hkFileSystem_remove()
 }
 }   // namespace f4m_140635bf0
 
-// @f4 0x140635d10
-// hkError::sectionBegin   hkerror.h:61
-namespace f4m_140635d20 {
-// src: PC_PDB_2019 (hkError), 16 bytes
-class hkError {
-public:
-    virtual void sectionEnd();
-};
-
-// Nothing to close.
-// src: PC_PDB_2019 0x140635d20
-void hkError::sectionEnd()
-{
-}
-}   // namespace f4m_140635d20
-
 // @f4 0x140635d30
 // HavokError::setEnabled   havokerror.h:81
 namespace f4m_140635d40 {

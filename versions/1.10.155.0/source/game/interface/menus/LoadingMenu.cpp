@@ -1,4 +1,9 @@
+#include "bscore/bsscraparray.h"
+#include "bscore/bstarray.h"
 #include "bsmain/xinisetting.h"
+#include "game/interface/menus/loadingmenu.h"
+#include "game/interface/menus/loadingmenu.local.h"
+#include "shared/tesforms/gameplay/tesloadscreen.h"
 
 SettingT<INISettingCollection> bUseAllNonDefaultLoadScreensFirst("bUseAllNonDefaultLoadScreensFirst:Interface", false);
 SettingT<INISettingCollection> sForcedLoadScreenEditorID("sForcedLoadScreenEditorID:Interface", "");
@@ -49,3 +54,13 @@ SettingT<INISettingCollection> fLoadingMenuSceneLight3DimmerValue("fLoadingMenuS
 SettingT<INISettingCollection> fLoadingMenuSceneLight3SpotFOV("fLoadingMenuSceneLight3SpotFOV:Interface", 10.0f);
 SettingT<INISettingCollection> bDefRenderLoadingMenu("bDefRenderLoadingMenu:Interface", true);
 SettingT<INISettingCollection> sLoadScreenLUT("sLoadScreenLUT:Display", "Textures\\Effects\\LUTs\\LoadingMenuColorLUT.dds");
+
+namespace {
+
+CollectGoodLoadingScreensFunctor::CollectGoodLoadingScreensFunctor(LoadingMenu *apLoad, unsigned int &arNumNonDefaultScreens, BSScrapArray<TESLoadScreen *> &arArtScreensA, BSTArray<TESLoadScreen *, BSTArrayHeapAllocator> &arValidScreensA) : pLoad(apLoad), rNumNonDefaultScreens(arNumNonDefaultScreens), rArtScreensA(arArtScreensA), rValidScreensA(arValidScreensA), uiArtNonDefault(0) {}
+
+}  // namespace
+
+void LoadingMenu::StopTestingLoadingMenu() {
+    bTestingLoadingMenu_S = false;
+}

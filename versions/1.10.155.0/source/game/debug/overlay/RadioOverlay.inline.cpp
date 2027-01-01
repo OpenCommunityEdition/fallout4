@@ -36,6 +36,7 @@ template BSTDefaultScatterTable<unsigned __int64, BSFixedString>::~BSTDefaultSca
 template BSTHashMap<unsigned __int64, BSFixedString, ::BSTDefaultScatterTable>::~BSTHashMap();
 template BSTHashMapBase<BSTHashMapTraits<unsigned __int64, BSFixedString, BSTDefaultScatterTable<unsigned __int64, BSFixedString>>>::~BSTHashMapBase();
 template BSTScatterTable<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator, 8>::~BSTScatterTable();
+template BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableBase();
 template BSTScatterTableDefaultKVStorage<unsigned __int64, BSFixedString>::~BSTScatterTableDefaultKVStorage();
 template BSTScatterTableEntry<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage>::~BSTScatterTableEntry();
 template BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage>>::~BSTScatterTableHeapAllocator();
@@ -43,6 +44,7 @@ template BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BSFixedSt
 template FixedLengthMemoryManagementPol<char, 7680>::~FixedLengthMemoryManagementPol();
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(BSFixedString const &);
 template BSStringT<char, 7680, ::FixedLengthMemoryManagementPol> & BSTArray<BSStringT<char, 7680, ::FixedLengthMemoryManagementPol>, BSScrapArrayAllocator>::operator[](unsigned int);
+template BSStringT<char, 7680, ::FixedLengthMemoryManagementPol> & BSStringT<char, 7680, ::FixedLengthMemoryManagementPol>::operator+=(char const *);
 template BSTScatterTableEntry<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 template unsigned __int64 FixedLengthMemoryManagementPol<char, 7680>::Allocate(unsigned __int64, char *&);
 template void BSTArray<BSStringT<char, 7680, ::FixedLengthMemoryManagementPol>, BSScrapArrayAllocator>::Clear(bool);

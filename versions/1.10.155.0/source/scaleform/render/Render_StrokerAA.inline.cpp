@@ -1,6 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Render_StrokerAA.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace Render { struct __declspec(dllexport) StrokeVertex; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) StrokerAA; } }
+
 #include "scaleform/render/render_containers.h"
+#include "scaleform/render/render_stroker.h"
 #include "scaleform/render/render_strokeraa.h"
 
 template Scaleform::Render::ArrayPaged<Scaleform::Render::StrokerAA::TriangleType, 4, 16>::ArrayPaged(Scaleform::Render::LinearHeap *);

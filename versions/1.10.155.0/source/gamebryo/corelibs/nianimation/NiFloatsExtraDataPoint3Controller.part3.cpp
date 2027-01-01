@@ -28,109 +28,6 @@ void NiFloatsExtraDataPoint3Controller_CopyMembers(UnkObject* self, UnkObject* t
 }
 }   // namespace f4m_141c3aac0
 
-// @f4 0x141c3aae0
-// NiFloatsExtraDataPoint3Controller::LoadBinary   nifloatsextradatapoint3controller.cpp:165
-namespace f4m_141c3aaf0 {
-// A byte stream.  src: reasoned name
-struct Stream {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t position;
-};
-
-// The file's stream sits at +0x398.  src: reasoned name
-struct File {
-    char unknown000[0x398];
-    Stream* stream;
-};
-
-// A record with a 4-byte field at +0x60.  src: reasoned name
-struct Record {
-    char unknown000[0x60];
-    uint32_t value;
-
-    void NiFloatsExtraDataPoint3Controller_LoadBinary(File* file);
-};
-
-void NiExtraDataController_LoadBinary(Record* record, File* file);
-
-// Reads the field from the file after the shared setup.
-void Record::NiFloatsExtraDataPoint3Controller_LoadBinary(File* file)
-{
-    NiExtraDataController_LoadBinary(this, file);
-    Stream* s = file->stream;
-    s->position += s->Read(&value, 4);
-}
-}   // namespace f4m_141c3aaf0
-
-// @f4 0x141c3ab30
-// NiFloatsExtraDataPoint3Controller::LinkObject   nifloatsextradatapoint3controller.cpp:172
-namespace f4m_141c3ab40 {
-void NiExtraDataController_LinkObject();
-
-void NiFloatsExtraDataPoint3Controller_LinkObject(void)
-{
-    NiExtraDataController_LinkObject();
-    return;
-}
-}   // namespace f4m_141c3ab40
-
-// @f4 0x141c3ab40
-// NiFloatsExtraDataPoint3Controller::RegisterStreamables   nifloatsextradatapoint3controller.cpp:177
-namespace f4m_141c3ab50 {
-void NiExtraDataController_RegisterStreamables();
-
-void NiFloatsExtraDataPoint3Controller_RegisterStreamables(void)
-{
-    NiExtraDataController_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c3ab50
-
-// @f4 0x141c3ab50
-// NiFloatsExtraDataPoint3Controller::SaveBinary   nifloatsextradatapoint3controller.cpp:182
-namespace f4m_141c3ab60 {
-// A byte stream.  src: reasoned name
-struct Stream {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
-    uint64_t position;
-};
-
-// The file's stream sits at +0x3a0.  src: reasoned name
-struct File {
-    char unknown000[0x3a0];
-    Stream* stream;
-};
-
-// A record with a 4-byte field at +0x60.  src: reasoned name
-struct Record {
-    char unknown000[0x60];
-    uint32_t value;
-
-    void NiFloatsExtraDataPoint3Controller_SaveBinary(File* file);
-};
-
-void NiExtraDataController_SaveBinary(Record* record, File* file);
-
-// Reads the field from the file after the shared setup.
-void Record::NiFloatsExtraDataPoint3Controller_SaveBinary(File* file)
-{
-    NiExtraDataController_SaveBinary(this, file);
-    Stream* s = file->stream;
-    s->position += s->Read(&value, 4);
-}
-}   // namespace f4m_141c3ab60
-
 // @f4 0x141c3aba0
 // NiFloatsExtraDataPoint3Controller::IsEqual   nifloatsextradatapoint3controller.cpp:189
 namespace f4m_141c3abb0 {
@@ -264,22 +161,6 @@ Object* NiFloatsExtraDataPoint3Controller_ctor(Object* apThis, void*, unsigned i
 	return apThis;
 }
 }   // namespace f4m_141c3acb0
-
-// @f4 0x141c3ace0
-// NiFloatsExtraDataPoint3Controller::~NiFloatsExtraDataPoint3Controller   nifloatsextradatapoint3controller.cpp:40
-namespace f4m_141c3acf0 {
-uint64_t BSFixedString_dtor(uint64_t);
-uint64_t NiExtraDataController_dtor(uint64_t);
-
-extern unsigned char DAT_142e22058[];
-
-uint64_t NiFloatsExtraDataPoint3Controller_dtor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>((arg1 + 0x68) - 0x68) = reinterpret_cast<uintptr_t>(DAT_142e22058);
-    BSFixedString_dtor((arg1 + 0x68));
-    return NiExtraDataController_dtor(arg1);
-}
-}   // namespace f4m_141c3acf0
 
 // @f4 0x141c3ad10
 // NiFloatsExtraDataPoint3Controller::Update   nifloatsextradatapoint3controller.cpp:105
@@ -681,49 +562,6 @@ void Object_141c3b140::NiFloatsExtraDataPoint3Controller_InterpolatorIsCorrectTy
     a_object->Unk31();
 }
 }   // namespace f4m_141c3b140
-
-// @f4 0x141c3b150
-// CreateNS_NiFloatsExtraDataPoint3Controller::Create   nifloatsextradatapoint3controller.cpp:162
-namespace f4m_141c3b160 {
-void NiFloatsExtraDataPoint3Controller_CreateObject();
-
-void CreateNS_NiFloatsExtraDataPoint3Controller_Create(void)
-{
-    NiFloatsExtraDataPoint3Controller_CreateObject();
-    return;
-}
-}   // namespace f4m_141c3b160
-
-// @f4 0x141c3b160
-// NiFloatsExtraDataPoint3Controller::`scalar deleting destructor'
-namespace f4m_141c3b170 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-extern uint8_t DAT_142e22058[];
-void BSFixedString_dtor(void* ptr);
-void NiExtraDataController_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* NiFloatsExtraDataPoint3Controller_scalar_deleting_destructor(void** self, uint32_t flags) {
-    self[0] = DAT_142e22058;
-    BSFixedString_dtor(reinterpret_cast<uint8_t*>(self) + 104);
-    NiExtraDataController_dtor(self);
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_141c3b170
 
 // @f4 0x142af17e0
 // `dynamic initializer for 'NiFloatsExtraDataPoint3Controller::ms_RTTI''   nifloatsextradatapoint3controller.cpp:24

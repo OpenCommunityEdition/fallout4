@@ -900,18 +900,6 @@ uint32_t PackedFlags::BSNavmeshCoverEdge_QConnectedHeight(uint32_t field) const
 }
 }   // namespace f4m_1424fadd0
 
-// @f4 0x1424fade0
-// BSNavmeshCoverEdge::QConnectedStart   bsnavmeshcoveredge.h:82
-namespace f4m_1424fadf0 {
-extern unsigned int BSNavmeshCoverEdgeBase_CONNECTED_START_MASK;  // a global bit mask
-
-// Returns the 32-bit value at offset 4 of the object masked with the global mask BSNavmeshCoverEdgeBase_CONNECTED_START_MASK.
-unsigned int BSNavmeshCoverEdge_QConnectedStart(const unsigned int* object)
-{
-    return object[1] & BSNavmeshCoverEdgeBase_CONNECTED_START_MASK;
-}
-}   // namespace f4m_1424fadf0
-
 // @f4 0x142b3a560
 // `dynamic initializer for 'BSNavmeshCoverEdgeBase::CONNECTED_HEIGHT_MAX''   bsnavmeshcoveredge.cpp:44
 namespace f4m_142b3a570 {

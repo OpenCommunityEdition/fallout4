@@ -37,3 +37,7 @@ template int hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>::getV
 template void hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>::remove(Dummy *);
 template void hkArrayBase<hkServerDebugDisplayHandler::UnbuiltGeometryInfo>::removeAt(int);
 template void hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>::setValue(Dummy *, int);
+
+#ifdef BETAVERSION
+int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
+#endif

@@ -19,6 +19,7 @@ class __declspec(dllexport) HUDCompassMarker;
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "game/interface/hud/hudcompassmarker.h"
+#include "game/interface/hud/huddatamodel.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/hud/hudmarkerdata.h"
 #include "game/interface/hud/hudmarkerutils.h"
@@ -37,6 +38,7 @@ template void BSTArray<BSGFxShaderFXTarget *, BSTArrayHeapAllocator>::ConstructI
 template void BSTArray<std::unique_ptr<HUDCompassMarker, std::default_delete<HUDCompassMarker>>, BSTArrayHeapAllocator>::ConstructItems<HUDCompassMarker *>(unsigned int, unsigned int, HUDCompassMarker *);
 template void BSTArray<HUDMarkerData const *, BSScrapArrayAllocator>::ConstructItems<HUDMarkerData *>(unsigned int, unsigned int, HUDMarkerData *);
 template void CalculateCompassMarkersFunctor::CopyOutHUDMarkerData<BSTObjectArena<HUDMarkerData, BSTObjectArenaScrapAlloc, 48>>(BSTObjectArena<HUDMarkerData, BSTObjectArenaScrapAlloc, 48> &) const;
+template void HUDDataModel::CopyOutHUDMarkerData<BSTObjectArena<HUDMarkerData, BSTObjectArenaScrapAlloc, 48>>(BSTObjectArena<HUDMarkerData, BSTObjectArenaScrapAlloc, 48> &) const;
 template void BSTObjectArena<HUDMarkerData, BSTObjectArenaHeapAlloc, 48>::CopyTo<BSTObjectArenaScrapAlloc, 48>(BSTObjectArena<HUDMarkerData, BSTObjectArenaScrapAlloc, 48> &) const;
 template BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingLongSubtitleEvent>> * BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingLongSubtitleEvent>>>::Create<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
 template BSTGlobalEvent::EventSource<ShowingLongSubtitleEvent> * BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ShowingLongSubtitleEvent>>::Create<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
@@ -149,6 +151,22 @@ template bool BSTObjectArena<HUDMarkerData, BSTObjectArenaScrapAlloc, 48>::Itera
 template BSTEventSink<BSTValueRequestEvent<ShowingLongSubtitleEvent>> *const & BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingLongSubtitleEvent>> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<ShowingLongSubtitleEvent> *const & BSTArray<BSTEventSink<ShowingLongSubtitleEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template HUDModeType const & BSTArray<HUDModeType, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<BSTValueRequestEvent<ShowingLongSubtitleEvent>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ShowingLongSubtitleEvent>> *>::operator*() const;
+template HUDCompassMarker *& BSTArrayIterator<HUDCompassMarker *>::operator*() const;
+template HUDMarkerData const *& BSTArrayIterator<HUDMarkerData const *>::operator*() const;
+template std::unique_ptr<HUDCompassDirectionMarker, std::default_delete<HUDCompassDirectionMarker>> & BSTArrayIterator<std::unique_ptr<HUDCompassDirectionMarker, std::default_delete<HUDCompassDirectionMarker>>>::operator*() const;
+template std::unique_ptr<HUDCompassMarker, std::default_delete<HUDCompassMarker>> & BSTArrayIterator<std::unique_ptr<HUDCompassMarker, std::default_delete<HUDCompassMarker>>>::operator*() const;
+template HUDCompassDirectionMarker & std::unique_ptr<HUDCompassDirectionMarker, std::default_delete<HUDCompassDirectionMarker>>::operator*() const;
+template HUDCompassMarker & std::unique_ptr<HUDCompassMarker, std::default_delete<HUDCompassMarker>>::operator*() const;
+template HUDMarkerData & BSTObjectArena<HUDMarkerData, BSTObjectArenaHeapAlloc, 48>::Iterator::operator*();
+template HUDMarkerData & BSTObjectArena<HUDMarkerData, BSTObjectArenaScrapAlloc, 48>::Iterator::operator*();
+template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ShowingLongSubtitleEvent>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ShowingLongSubtitleEvent>> *>::operator++();
+template BSTArrayIterator<HUDCompassMarker *> & BSTArrayIterator<HUDCompassMarker *>::operator++();
+template BSTArrayIterator<HUDMarkerData const *> & BSTArrayIterator<HUDMarkerData const *>::operator++();
+template BSTArrayIterator<std::unique_ptr<HUDCompassDirectionMarker, std::default_delete<HUDCompassDirectionMarker>>> & BSTArrayIterator<std::unique_ptr<HUDCompassDirectionMarker, std::default_delete<HUDCompassDirectionMarker>>>::operator++();
+template BSTArrayIterator<std::unique_ptr<HUDCompassMarker, std::default_delete<HUDCompassMarker>>> & BSTArrayIterator<std::unique_ptr<HUDCompassMarker, std::default_delete<HUDCompassMarker>>>::operator++();
+template BSTObjectArena<HUDMarkerData, BSTObjectArenaHeapAlloc, 48>::Iterator & BSTObjectArena<HUDMarkerData, BSTObjectArenaHeapAlloc, 48>::Iterator::operator++();
+template BSTObjectArena<HUDMarkerData, BSTObjectArenaScrapAlloc, 48>::Iterator & BSTObjectArena<HUDMarkerData, BSTObjectArenaScrapAlloc, 48>::Iterator::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<ShowingLongSubtitleEvent>> *, BSTEventSink<BSTValueRequestEvent<ShowingLongSubtitleEvent>> *>::operator()(BSTEventSink<BSTValueRequestEvent<ShowingLongSubtitleEvent>> *const &, BSTEventSink<BSTValueRequestEvent<ShowingLongSubtitleEvent>> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<ShowingLongSubtitleEvent> *, BSTEventSink<ShowingLongSubtitleEvent> *>::operator()(BSTEventSink<ShowingLongSubtitleEvent> *const &, BSTEventSink<ShowingLongSubtitleEvent> *const &) const;
 template bool ArrayEqualFunctor<HUDModeType, HUDModeType>::operator()(HUDModeType const &, HUDModeType const &) const;
@@ -214,10 +232,13 @@ template bool BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BSTVa
 template bool BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<ShowingLongSubtitleEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ShowingLongSubtitleEvent>>>>::QInitialized();
 template BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingLongSubtitleEvent>> & BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingLongSubtitleEvent>>, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template BSTGlobalEvent::EventSource<ShowingLongSubtitleEvent> & BSTSingletonSDM<BSTGlobalEvent::EventSource<ShowingLongSubtitleEvent>, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
+template HUDDataModel & BSTSingletonSDM<HUDDataModel, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingLongSubtitleEvent>> & BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingLongSubtitleEvent>>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingLongSubtitleEvent>>>>>::QInstance();
 template BSTGlobalEvent::EventSource<ShowingLongSubtitleEvent> & BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<ShowingLongSubtitleEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ShowingLongSubtitleEvent>>>>::QInstance();
+template HUDDataModel & BSTSingletonSDMBase<BSTSDMTraits<HUDDataModel, BSTSingletonSDMOpStaticBuffer<HUDDataModel>>>::QInstance();
 template BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingLongSubtitleEvent>> *& BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingLongSubtitleEvent>>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingLongSubtitleEvent>>>>>::QInstancePtr();
 template BSTGlobalEvent::EventSource<ShowingLongSubtitleEvent> *& BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<ShowingLongSubtitleEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ShowingLongSubtitleEvent>>>>::QInstancePtr();
+template HUDDataModel *& BSTSingletonSDMBase<BSTSDMTraits<HUDDataModel, BSTSingletonSDMOpStaticBuffer<HUDDataModel>>>::QInstancePtr();
 template unsigned int BSTObjectArena<HUDMarkerData, BSTObjectArenaScrapAlloc, 48>::QSize() const;
 template void BSTEventSource<ShowingLongSubtitleEvent>::RegisterSink(BSTEventSink<ShowingLongSubtitleEvent> *);
 template void BSTArray<HUDCompassMarker *, BSScrapArrayAllocator>::Remove(unsigned int, unsigned int);

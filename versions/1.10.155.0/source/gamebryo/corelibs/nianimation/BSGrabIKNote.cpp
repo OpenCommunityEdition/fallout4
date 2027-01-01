@@ -2,10 +2,11 @@
 #include "gamebryo/corelibs/nianimation/bsgrabiknote.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 namespace CreateNS_BSGrabIKNote {
 
-NiObject * Create() {
+NiObject *Create() {
     return BSGrabIKNote::CreateObject();
 }
 
@@ -18,6 +19,16 @@ void BSGrabIKNote::LinkObject(NiStream &arStream) {
 bool BSGrabIKNote::RegisterStreamables(NiStream &arStream) {
     bool bResult = BSAnimNote::RegisterStreamables(arStream);
     return bResult != false;
+}
+
+void BSGrabIKNote::SaveBinary(NiStream &arStream) {
+    BSAnimNote::SaveBinary(arStream);
+    NiBinaryStream *input = &arStream.Ostr();
+    input->Write(&eArm, 4);
+    input = &arStream.Ostr();
+    input->Write(&fGain, 4);
+    input = &arStream.Ostr();
+    input->Write(&eState, 4);
 }
 
 bool BSGrabIKNote::IsEqual(NiObject *apObject) {

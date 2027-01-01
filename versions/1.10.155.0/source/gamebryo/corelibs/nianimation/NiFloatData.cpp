@@ -6,7 +6,7 @@
 
 void NiFloatData::GuaranteeKeysAtStartAndEnd(float fStartTime, float fEndTime) {
     if (m_uiNumKeys > 0) {
-        NiFloatKey * slot = m_pkKeys;
+        NiFloatKey *slot = m_pkKeys;
         NiAnimationKey::GuaranteeKeyAtStartAndEnd(NiAnimationKey::FLOATKEY, m_eType, *reinterpret_cast<NiAnimationKey **>(&slot),
             m_uiNumKeys, fStartTime, fEndTime);
         m_pkKeys = slot;
@@ -15,7 +15,7 @@ void NiFloatData::GuaranteeKeysAtStartAndEnd(float fStartTime, float fEndTime) {
 
 namespace CreateNS_NiFloatData {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiFloatData::CreateObject();
 }
 

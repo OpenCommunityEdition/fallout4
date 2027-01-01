@@ -1,11 +1,24 @@
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/niextradata.h"
+#include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nistringextradata.h"
 
 NiStringExtraData::NiStringExtraData(const BSFixedString &kString) {
     m_kString = kString;
 }
+
+void NiStringExtraData::SetValue(const BSFixedString &kString) {
+    m_kString = kString;
+}
+
+namespace CreateNS_NiStringExtraData {
+
+NiObject *Create() {
+    return NiStringExtraData::CreateObject();
+}
+
+}  // namespace CreateNS_NiStringExtraData
 
 void NiStringExtraData::LoadBinary(NiStream &stream) {
     NiExtraData::LoadBinary(stream);

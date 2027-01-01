@@ -1,11 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSExplosion.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSExplosion;
+class __declspec(dllexport) Explosion;
 
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsbasicstreamer.h"
+#include "game/ai/combat/explosion.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"

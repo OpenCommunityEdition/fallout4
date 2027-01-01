@@ -98,7 +98,6 @@
 "?MovementTweenerAgentFixedDelta_QClassAgentSaveType@f4m_1424f83d0@@YAEXZ": "?QClassAgentSaveType@MovementTweenerAgentFixedDelta@@SAEXZ",
 "?MovementTweenerAgentFixedDelta_QClassAgentType@f4m_1424f8360@@YAPEAXXZ": "?QClassAgentType@MovementTweenerAgentFixedDelta@@SAAEBVBSFixedString@@XZ",
 "?MovementTweenerAgentFixedDelta_SaveGame@f4m_1424f86c0@@YAXPEAUObject@1@PEAVArg1@1@@Z": "?SaveGame@MovementTweenerAgentFixedDelta@@UEBAXAEAVBSPathingStreamWrite@@@Z",
-"?MovementTweenerAgentFixedDelta_StateData_Init@f4m_1424f92f0@@YAXPEAUObj@1@@Z": "?Init@StateData@MovementTweenerAgentFixedDelta@@QEAAXXZ",
 "?MovementTweenerAgentFixedDelta_ctor@f4m_1424f7f00@@YAPEA_KPEA_K@Z": "??0MovementTweenerAgentFixedDelta@@QEAA@XZ",
 "?MovementTweenerAgentFixedDelta_dtor@f4m_1424f8060@@YA_K_K@Z": "??1MovementTweenerAgentFixedDelta@@UEAA@XZ",
 "?MovementTweenerAgentFixedDelta_dtor@f4m_1424f9220@@YAXPEAXH@Z": "??1MovementTweenerAgentFixedDelta@@UEAA@XZ",

@@ -8,3 +8,6 @@ class __declspec(dllexport) hkVector4f;
 #include "havok/common/base/math/vector/hkvector4f.h"
 #endif
 
+#ifdef BETAVERSION
+int (*phkMath_countBitsSet)(unsigned int) = &hkMath::countBitsSet;
+#endif

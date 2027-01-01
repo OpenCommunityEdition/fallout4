@@ -39,6 +39,7 @@
 #include "bspathfinding/bspatheventmanager.h"
 #include "bspathfinding/movementavoidboxmanager.h"
 #include "bspathfinding/movementcontrollerdescription.h"
+#include "bspathfinding/movementnavmeshboundsmanager.h"
 #include "bsshader/bsfogproperty.h"
 #include "bsshader/bsmaterialmanager.h"
 #include "bsshader/bsresourcereloadmanager.h"
@@ -56,6 +57,7 @@
 #include "game/ai/bgsfootstepmanager.h"
 #include "game/ai/camera/dialoguecamerastate.h"
 #include "game/ai/combat/combatmanager.h"
+#include "game/ai/combat/explosion.h"
 #include "game/ai/combat/hazard.h"
 #include "game/ai/combat/projectile.h"
 #include "game/ai/combat/vats.h"
@@ -72,6 +74,7 @@
 #include "game/interface/bsidleinputwatcher.h"
 #include "game/interface/flatscreenmodel.h"
 #include "game/interface/helpmessagemanager.h"
+#include "game/interface/hud/huddatamodel.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/hudscreenmodel.h"
 #include "game/interface/menucontrols.h"
@@ -185,6 +188,8 @@ template BSTArray<BSTTuple<float, BSPointerHandle<Actor, BSUntypedPointerHandle<
 template BSTArray<BGSInventoryInterface::Agent, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<BGSImpactManagerDebugDatum, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<SubtitleInfo, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<Explosion::Manager::TransientRefData, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<BSPointerHandle<Explosion, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<BSTPoint2<int, BSTPointDefaultOps<int>>, BSScrapArrayAllocator>::BSTArray();
 template BSTArray<BGSSceneFillerData, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<HelpMessageManager::Data, BSTArrayHeapAllocator>::BSTArray();
@@ -246,6 +251,7 @@ template BSTSingletonSDM<BSGFxEventBuffer, ::BSTSingletonSDMOpStaticBuffer>::BST
 template BSTSingletonSDM<ConsoleLog, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDM<HelpMessageManager, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDM<LooksMenuEventHelper, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDM<Explosion::Manager, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDM<Hazard::Manager, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDM<SubtitleManager, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDM<UISaveLoadManager, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
@@ -259,6 +265,7 @@ template BSTSingletonSDMBase<BSTSDMTraits<BSGFxEventBuffer, BSTSingletonSDMOpSta
 template BSTSingletonSDMBase<BSTSDMTraits<ConsoleLog, BSTSingletonSDMOpStaticBuffer<ConsoleLog>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMBase<BSTSDMTraits<HelpMessageManager, BSTSingletonSDMOpStaticBuffer<HelpMessageManager>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMBase<BSTSDMTraits<LooksMenuEventHelper, BSTSingletonSDMOpStaticBuffer<LooksMenuEventHelper>>>::BSTSingletonSDMBase();
+template BSTSingletonSDMBase<BSTSDMTraits<Explosion::Manager, BSTSingletonSDMOpStaticBuffer<Explosion::Manager>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMBase<BSTSDMTraits<Hazard::Manager, BSTSingletonSDMOpStaticBuffer<Hazard::Manager>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMBase<BSTSDMTraits<SubtitleManager, BSTSingletonSDMOpStaticBuffer<SubtitleManager>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMBase<BSTSDMTraits<UISaveLoadManager, BSTSingletonSDMOpStaticBuffer<UISaveLoadManager>>>::BSTSingletonSDMBase();
@@ -272,6 +279,7 @@ template BSTSingletonSDMOpStaticBuffer<BSGFxEventBuffer>::BSTSingletonSDMOpStati
 template BSTSingletonSDMOpStaticBuffer<ConsoleLog>::BSTSingletonSDMOpStaticBuffer();
 template BSTSingletonSDMOpStaticBuffer<HelpMessageManager>::BSTSingletonSDMOpStaticBuffer();
 template BSTSingletonSDMOpStaticBuffer<LooksMenuEventHelper>::BSTSingletonSDMOpStaticBuffer();
+template BSTSingletonSDMOpStaticBuffer<Explosion::Manager>::BSTSingletonSDMOpStaticBuffer();
 template BSTSingletonSDMOpStaticBuffer<Hazard::Manager>::BSTSingletonSDMOpStaticBuffer();
 template BSTSingletonSDMOpStaticBuffer<SubtitleManager>::BSTSingletonSDMOpStaticBuffer();
 template BSTSingletonSDMOpStaticBuffer<UISaveLoadManager>::BSTSingletonSDMOpStaticBuffer();
@@ -307,6 +315,8 @@ template BSTArray<BGSImpactManagerDebugDatum, BSTArrayHeapAllocator>::~BSTArray(
 template BSTArray<MovementControllerActiveSetDescription::Description, BSTSmallArrayHeapAllocator<256>>::~BSTArray();
 template BSTArray<MovementControllerActiveSetDescription::Description, BSTSmallArrayHeapAllocator<1024>>::~BSTArray();
 template BSTArray<SubtitleInfo, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<Explosion::Manager::TransientRefData, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<BSPointerHandle<Explosion, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<BSTPoint2<int, BSTPointDefaultOps<int>>, BSScrapArrayAllocator>::~BSTArray();
 template BSTArray<BSTSmartPointer<BSInputEnableLayer, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<BGSSceneFillerData, BSTArrayHeapAllocator>::~BSTArray();
@@ -393,6 +403,7 @@ template BSTSingletonSDM<BSInputEnableManager, ::BSTSingletonSDMOpStaticBuffer>:
 template BSTSingletonSDM<ConsoleLog, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
 template BSTSingletonSDM<HelpMessageManager, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
 template BSTSingletonSDM<LooksMenuEventHelper, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDM<Explosion::Manager, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
 template BSTSingletonSDM<Hazard::Manager, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
 template BSTSingletonSDM<SubtitleManager, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
 template BSTSingletonSDM<UISaveLoadManager, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
@@ -407,6 +418,7 @@ template BSTSingletonSDMBase<BSTSDMTraits<BSInputEnableManager, BSTSingletonSDMO
 template BSTSingletonSDMBase<BSTSDMTraits<ConsoleLog, BSTSingletonSDMOpStaticBuffer<ConsoleLog>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMBase<BSTSDMTraits<HelpMessageManager, BSTSingletonSDMOpStaticBuffer<HelpMessageManager>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMBase<BSTSDMTraits<LooksMenuEventHelper, BSTSingletonSDMOpStaticBuffer<LooksMenuEventHelper>>>::~BSTSingletonSDMBase();
+template BSTSingletonSDMBase<BSTSDMTraits<Explosion::Manager, BSTSingletonSDMOpStaticBuffer<Explosion::Manager>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMBase<BSTSDMTraits<Hazard::Manager, BSTSingletonSDMOpStaticBuffer<Hazard::Manager>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMBase<BSTSDMTraits<SubtitleManager, BSTSingletonSDMOpStaticBuffer<SubtitleManager>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMBase<BSTSDMTraits<UISaveLoadManager, BSTSingletonSDMOpStaticBuffer<UISaveLoadManager>>>::~BSTSingletonSDMBase();
@@ -421,6 +433,7 @@ template BSTSingletonSDMOpStaticBuffer<BSInputEnableManager>::~BSTSingletonSDMOp
 template BSTSingletonSDMOpStaticBuffer<ConsoleLog>::~BSTSingletonSDMOpStaticBuffer();
 template BSTSingletonSDMOpStaticBuffer<HelpMessageManager>::~BSTSingletonSDMOpStaticBuffer();
 template BSTSingletonSDMOpStaticBuffer<LooksMenuEventHelper>::~BSTSingletonSDMOpStaticBuffer();
+template BSTSingletonSDMOpStaticBuffer<Explosion::Manager>::~BSTSingletonSDMOpStaticBuffer();
 template BSTSingletonSDMOpStaticBuffer<Hazard::Manager>::~BSTSingletonSDMOpStaticBuffer();
 template BSTSingletonSDMOpStaticBuffer<SubtitleManager>::~BSTSingletonSDMOpStaticBuffer();
 template BSTSingletonSDMOpStaticBuffer<UISaveLoadManager>::~BSTSingletonSDMOpStaticBuffer();
@@ -448,6 +461,22 @@ template BSTEventSink<MainStatus::StageEvent> *const & BSTArray<BSTEventSink<Mai
 template BSTTuple<float, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>> & BSTArray<BSTTuple<float, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSTPoint2<int, BSTPointDefaultOps<int>> & BSTArray<BSTPoint2<int, BSTPointDefaultOps<int>>, BSScrapArrayAllocator>::operator[](unsigned int);
 template BSTPoint2<int, BSTPointDefaultOps<int>> const & BSTArray<BSTPoint2<int, BSTPointDefaultOps<int>>, BSScrapArrayAllocator>::operator[](unsigned int) const;
+template BSParticleSystemManager * NiPointer<BSParticleSystemManager>::operator->() const;
+template SceneGraph * NiPointer<SceneGraph>::operator->() const;
+template BSTEventSink<DoBeforeNewOrLoadCompletedEvent> *& BSTArrayIterator<BSTEventSink<DoBeforeNewOrLoadCompletedEvent> *>::operator*() const;
+template BSTEventSink<PlayerUpdateEvent> *& BSTArrayIterator<BSTEventSink<PlayerUpdateEvent> *>::operator*() const;
+template BSTEventSink<MainStatus::StageEvent> *& BSTArrayIterator<BSTEventSink<MainStatus::StageEvent> *>::operator*() const;
+template BSTEventSink<HUDSubtitleDisplayEvent> *& BSTArrayIterator<BSTEventSink<HUDSubtitleDisplayEvent> *>::operator*() const;
+template BSTTuple<float, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>> & BSTArrayIterator<BSTTuple<float, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>>::operator*() const;
+template BSTTuple<float, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>> & BSTObjectArena<BSTTuple<float, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
+template BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> & BSTObjectArena<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
+template BSTArrayIterator<BSTEventSink<DoBeforeNewOrLoadCompletedEvent> *> & BSTArrayIterator<BSTEventSink<DoBeforeNewOrLoadCompletedEvent> *>::operator++();
+template BSTArrayIterator<BSTEventSink<PlayerUpdateEvent> *> & BSTArrayIterator<BSTEventSink<PlayerUpdateEvent> *>::operator++();
+template BSTArrayIterator<BSTEventSink<MainStatus::StageEvent> *> & BSTArrayIterator<BSTEventSink<MainStatus::StageEvent> *>::operator++();
+template BSTArrayIterator<BSTEventSink<HUDSubtitleDisplayEvent> *> & BSTArrayIterator<BSTEventSink<HUDSubtitleDisplayEvent> *>::operator++();
+template BSTArrayIterator<BSTTuple<float, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>> & BSTArrayIterator<BSTTuple<float, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>>::operator++();
+template BSTObjectArena<BSTTuple<float, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BSTTuple<float, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
+template BSTObjectArena<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<BGSFootstepEvent> *, BSTEventSink<BGSFootstepEvent> *>::operator()(BSTEventSink<BGSFootstepEvent> *const &, BSTEventSink<BGSFootstepEvent> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<MainStatus::StageEvent> *, BSTEventSink<MainStatus::StageEvent> *>::operator()(BSTEventSink<MainStatus::StageEvent> *const &, BSTEventSink<MainStatus::StageEvent> *const &) const;
 template bool ArrayEqualFunctor<BSTPoint2<int, BSTPointDefaultOps<int>>, BSTPoint2<int, BSTPointDefaultOps<int>>>::operator()(BSTPoint2<int, BSTPointDefaultOps<int>> const &, BSTPoint2<int, BSTPointDefaultOps<int>> const &) const;
@@ -475,6 +504,8 @@ template void BSTArray<BSTTuple<float, BSPointerHandle<Actor, BSUntypedPointerHa
 template void BSTArray<MovementControllerActiveSetDescription::Description, BSTSmallArrayHeapAllocator<256>>::Clear(bool);
 template void BSTArray<MovementControllerActiveSetDescription::Description, BSTSmallArrayHeapAllocator<1024>>::Clear(bool);
 template void BSTArray<SubtitleInfo, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<Explosion::Manager::TransientRefData, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<BSPointerHandle<Explosion, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSTPoint2<int, BSTPointDefaultOps<int>>, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<BSTSmartPointer<BSInputEnableLayer, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<256>>::Clear(bool);
@@ -521,6 +552,7 @@ template DynamicNavmesh * BSTSingletonSDMOpStaticBuffer<DynamicNavmesh>::Create(
 template FOCollisionListener * BSTSingletonSDMOpStaticBuffer<FOCollisionListener>::Create();
 template FavoritesManager * BSTSingletonSDMOpStaticBuffer<FavoritesManager>::Create();
 template FlatScreenModel * BSTSingletonSDMOpStaticBuffer<FlatScreenModel>::Create();
+template GameUIModel * BSTSingletonSDMOpStaticBuffer<GameUIModel>::Create();
 template GameVM * BSTSingletonSDMOpStaticBuffer<GameVM>::Create();
 template HUDScreenModel * BSTSingletonSDMOpStaticBuffer<HUDScreenModel>::Create();
 template HelpMessageManager * BSTSingletonSDMOpStaticBuffer<HelpMessageManager>::Create();
@@ -534,6 +566,7 @@ template MenuTopicManager * BSTSingletonSDMOpStaticBuffer<MenuTopicManager>::Cre
 template MessageMenuManager * BSTSingletonSDMOpStaticBuffer<MessageMenuManager>::Create();
 template MovementAvoidBoxManager * BSTSingletonSDMOpStaticBuffer<MovementAvoidBoxManager>::Create();
 template MovementAvoidanceManager * BSTSingletonSDMOpStaticBuffer<MovementAvoidanceManager>::Create();
+template MovementNavmeshBoundsManager * BSTSingletonSDMOpStaticBuffer<MovementNavmeshBoundsManager>::Create();
 template MultiActivateManager * BSTSingletonSDMOpStaticBuffer<MultiActivateManager>::Create();
 template NavMeshObstacleManager * BSTSingletonSDMOpStaticBuffer<NavMeshObstacleManager>::Create();
 template Pathing * BSTSingletonSDMOpStaticBuffer<Pathing>::Create();
@@ -584,11 +617,13 @@ template void BSTSingletonSDMOpStaticBuffer<DynamicNavmesh>::Destroy(DynamicNavm
 template void BSTSingletonSDMOpStaticBuffer<FOCollisionListener>::Destroy(FOCollisionListener *);
 template void BSTSingletonSDMOpStaticBuffer<FavoritesManager>::Destroy(FavoritesManager *);
 template void BSTSingletonSDMOpStaticBuffer<FlatScreenModel>::Destroy(FlatScreenModel *);
+template void BSTSingletonSDMOpStaticBuffer<GameUIModel>::Destroy(GameUIModel *);
 template void BSTSingletonSDMOpStaticBuffer<GameVM>::Destroy(GameVM *);
 template void BSTSingletonSDMOpStaticBuffer<HUDScreenModel>::Destroy(HUDScreenModel *);
 template void BSTSingletonSDMOpStaticBuffer<HelpMessageManager>::Destroy(HelpMessageManager *);
 template void BSTSingletonSDMOpStaticBuffer<HolotapeDataManager>::Destroy(HolotapeDataManager *);
 template void BSTSingletonSDMOpStaticBuffer<LooksMenuEventHelper>::Destroy(LooksMenuEventHelper *);
+template void BSTSingletonSDMOpStaticBuffer<Explosion::Manager>::Destroy(Explosion::Manager *);
 template void BSTSingletonSDMOpStaticBuffer<NonActorMagicCaster::Manager>::Destroy(NonActorMagicCaster::Manager *);
 template void BSTSingletonSDMOpStaticBuffer<Projectile::Manager>::Destroy(Projectile::Manager *);
 template void BSTSingletonSDMOpStaticBuffer<MenuControls>::Destroy(MenuControls *);
@@ -597,6 +632,7 @@ template void BSTSingletonSDMOpStaticBuffer<MenuTopicManager>::Destroy(MenuTopic
 template void BSTSingletonSDMOpStaticBuffer<MessageMenuManager>::Destroy(MessageMenuManager *);
 template void BSTSingletonSDMOpStaticBuffer<MovementAvoidBoxManager>::Destroy(MovementAvoidBoxManager *);
 template void BSTSingletonSDMOpStaticBuffer<MovementAvoidanceManager>::Destroy(MovementAvoidanceManager *);
+template void BSTSingletonSDMOpStaticBuffer<MovementNavmeshBoundsManager>::Destroy(MovementNavmeshBoundsManager *);
 template void BSTSingletonSDMOpStaticBuffer<MultiActivateManager>::Destroy(MultiActivateManager *);
 template void BSTSingletonSDMOpStaticBuffer<NavMeshObstacleManager>::Destroy(NavMeshObstacleManager *);
 template void BSTSingletonSDMOpStaticBuffer<Pathing>::Destroy(Pathing *);
@@ -622,6 +658,8 @@ template void BSTArray<BSTTuple<float, BSPointerHandle<Actor, BSUntypedPointerHa
 template void BSTArray<MovementControllerActiveSetDescription::Description, BSTSmallArrayHeapAllocator<256>>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<MovementControllerActiveSetDescription::Description, BSTSmallArrayHeapAllocator<1024>>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<SubtitleInfo, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<Explosion::Manager::TransientRefData, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<BSPointerHandle<Explosion, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSTPoint2<int, BSTPointDefaultOps<int>>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSTSmartPointer<BSInputEnableLayer, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<256>>::DestructItems(unsigned int, unsigned int);
@@ -671,6 +709,7 @@ template void BSTSingletonSDM<DynamicNavmesh, ::BSTSingletonSDMOpStaticBuffer>::
 template void BSTSingletonSDM<FOCollisionListener, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDM<FavoritesManager, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDM<FlatScreenModel, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
+template void BSTSingletonSDM<GameUIModel, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDM<GameVM, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDM<HUDScreenModel, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDM<HelpMessageManager, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
@@ -684,6 +723,7 @@ template void BSTSingletonSDM<MenuTopicManager, ::BSTSingletonSDMOpStaticBuffer>
 template void BSTSingletonSDM<MessageMenuManager, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDM<MovementAvoidBoxManager, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDM<MovementAvoidanceManager, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
+template void BSTSingletonSDM<MovementNavmeshBoundsManager, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDM<MultiActivateManager, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDM<NavMeshObstacleManager, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDM<Pathing, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
@@ -731,6 +771,7 @@ template void BSTSingletonSDMBase<BSTSDMTraits<DynamicNavmesh, BSTSingletonSDMOp
 template void BSTSingletonSDMBase<BSTSDMTraits<FOCollisionListener, BSTSingletonSDMOpStaticBuffer<FOCollisionListener>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<FavoritesManager, BSTSingletonSDMOpStaticBuffer<FavoritesManager>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<FlatScreenModel, BSTSingletonSDMOpStaticBuffer<FlatScreenModel>>>::InitSDM();
+template void BSTSingletonSDMBase<BSTSDMTraits<GameUIModel, BSTSingletonSDMOpStaticBuffer<GameUIModel>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<GameVM, BSTSingletonSDMOpStaticBuffer<GameVM>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<HUDScreenModel, BSTSingletonSDMOpStaticBuffer<HUDScreenModel>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<HelpMessageManager, BSTSingletonSDMOpStaticBuffer<HelpMessageManager>>>::InitSDM();
@@ -744,6 +785,7 @@ template void BSTSingletonSDMBase<BSTSDMTraits<MenuTopicManager, BSTSingletonSDM
 template void BSTSingletonSDMBase<BSTSDMTraits<MessageMenuManager, BSTSingletonSDMOpStaticBuffer<MessageMenuManager>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<MovementAvoidBoxManager, BSTSingletonSDMOpStaticBuffer<MovementAvoidBoxManager>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<MovementAvoidanceManager, BSTSingletonSDMOpStaticBuffer<MovementAvoidanceManager>>>::InitSDM();
+template void BSTSingletonSDMBase<BSTSDMTraits<MovementNavmeshBoundsManager, BSTSingletonSDMOpStaticBuffer<MovementNavmeshBoundsManager>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<MultiActivateManager, BSTSingletonSDMOpStaticBuffer<MultiActivateManager>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<NavMeshObstacleManager, BSTSingletonSDMOpStaticBuffer<NavMeshObstacleManager>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<Pathing, BSTSingletonSDMOpStaticBuffer<Pathing>>>::InitSDM();
@@ -794,11 +836,13 @@ template void BSTSingletonSDM<DynamicNavmesh, ::BSTSingletonSDMOpStaticBuffer>::
 template void BSTSingletonSDM<FOCollisionListener, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDM<FavoritesManager, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDM<FlatScreenModel, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
+template void BSTSingletonSDM<GameUIModel, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDM<GameVM, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDM<HUDScreenModel, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDM<HelpMessageManager, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDM<HolotapeDataManager, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDM<LooksMenuEventHelper, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
+template void BSTSingletonSDM<Explosion::Manager, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDM<NonActorMagicCaster::Manager, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDM<Projectile::Manager, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDM<MenuControls, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
@@ -807,6 +851,7 @@ template void BSTSingletonSDM<MenuTopicManager, ::BSTSingletonSDMOpStaticBuffer>
 template void BSTSingletonSDM<MessageMenuManager, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDM<MovementAvoidBoxManager, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDM<MovementAvoidanceManager, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
+template void BSTSingletonSDM<MovementNavmeshBoundsManager, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDM<MultiActivateManager, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDM<NavMeshObstacleManager, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDM<Pathing, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
@@ -859,11 +904,13 @@ template void BSTSingletonSDMBase<BSTSDMTraits<DynamicNavmesh, BSTSingletonSDMOp
 template void BSTSingletonSDMBase<BSTSDMTraits<FOCollisionListener, BSTSingletonSDMOpStaticBuffer<FOCollisionListener>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<FavoritesManager, BSTSingletonSDMOpStaticBuffer<FavoritesManager>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<FlatScreenModel, BSTSingletonSDMOpStaticBuffer<FlatScreenModel>>>::KillSDM();
+template void BSTSingletonSDMBase<BSTSDMTraits<GameUIModel, BSTSingletonSDMOpStaticBuffer<GameUIModel>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<GameVM, BSTSingletonSDMOpStaticBuffer<GameVM>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<HUDScreenModel, BSTSingletonSDMOpStaticBuffer<HUDScreenModel>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<HelpMessageManager, BSTSingletonSDMOpStaticBuffer<HelpMessageManager>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<HolotapeDataManager, BSTSingletonSDMOpStaticBuffer<HolotapeDataManager>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<LooksMenuEventHelper, BSTSingletonSDMOpStaticBuffer<LooksMenuEventHelper>>>::KillSDM();
+template void BSTSingletonSDMBase<BSTSDMTraits<Explosion::Manager, BSTSingletonSDMOpStaticBuffer<Explosion::Manager>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<NonActorMagicCaster::Manager, BSTSingletonSDMOpStaticBuffer<NonActorMagicCaster::Manager>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<Projectile::Manager, BSTSingletonSDMOpStaticBuffer<Projectile::Manager>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<MenuControls, BSTSingletonSDMOpStaticBuffer<MenuControls>>>::KillSDM();
@@ -872,6 +919,7 @@ template void BSTSingletonSDMBase<BSTSDMTraits<MenuTopicManager, BSTSingletonSDM
 template void BSTSingletonSDMBase<BSTSDMTraits<MessageMenuManager, BSTSingletonSDMOpStaticBuffer<MessageMenuManager>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<MovementAvoidBoxManager, BSTSingletonSDMOpStaticBuffer<MovementAvoidBoxManager>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<MovementAvoidanceManager, BSTSingletonSDMOpStaticBuffer<MovementAvoidanceManager>>>::KillSDM();
+template void BSTSingletonSDMBase<BSTSDMTraits<MovementNavmeshBoundsManager, BSTSingletonSDMOpStaticBuffer<MovementNavmeshBoundsManager>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<MultiActivateManager, BSTSingletonSDMOpStaticBuffer<MultiActivateManager>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<NavMeshObstacleManager, BSTSingletonSDMOpStaticBuffer<NavMeshObstacleManager>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<Pathing, BSTSingletonSDMOpStaticBuffer<Pathing>>>::KillSDM();
@@ -939,11 +987,13 @@ template void * BSTSingletonSDMOpStaticBuffer<DynamicNavmesh>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<FOCollisionListener>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<FavoritesManager>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<FlatScreenModel>::QBuffer();
+template void * BSTSingletonSDMOpStaticBuffer<GameUIModel>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<GameVM>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<HUDScreenModel>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<HelpMessageManager>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<HolotapeDataManager>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<LooksMenuEventHelper>::QBuffer();
+template void * BSTSingletonSDMOpStaticBuffer<Explosion::Manager>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<Hazard::Manager>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<NonActorMagicCaster::Manager>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<Projectile::Manager>::QBuffer();
@@ -953,6 +1003,7 @@ template void * BSTSingletonSDMOpStaticBuffer<MenuTopicManager>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<MessageMenuManager>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<MovementAvoidBoxManager>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<MovementAvoidanceManager>::QBuffer();
+template void * BSTSingletonSDMOpStaticBuffer<MovementNavmeshBoundsManager>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<MultiActivateManager>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<NavMeshObstacleManager>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<Pathing>::QBuffer();

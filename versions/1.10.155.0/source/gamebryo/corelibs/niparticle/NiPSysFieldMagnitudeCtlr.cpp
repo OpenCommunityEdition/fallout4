@@ -1,3 +1,4 @@
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/nipsysfieldmagnitudectlr.h"
@@ -7,6 +8,10 @@ NiPSysFieldMagnitudeCtlr::NiPSysFieldMagnitudeCtlr(const char *pcModifierName) :
 }
 
 NiPSysFieldMagnitudeCtlr::NiPSysFieldMagnitudeCtlr() {
+}
+
+void NiPSysFieldMagnitudeCtlr::CopyMembers(NiPSysFieldMagnitudeCtlr *pkDest, NiCloningProcess &kCloning) {
+    NiPSysModifierFloatCtlr::CopyMembers(pkDest, kCloning);
 }
 
 namespace CreateNS_NiPSysFieldMagnitudeCtlr {

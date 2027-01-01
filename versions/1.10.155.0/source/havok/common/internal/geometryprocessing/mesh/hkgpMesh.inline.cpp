@@ -9,6 +9,9 @@
 #include "havok/common/internal/geometryprocessing/triangulator/hkgptriangulator.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template int hkPointerMap<hkgpMeshBase::Vertex *, int, hkContainerHeapAllocator>::LoadCast<int>(unsigned __int64);
 template hkgpMeshBase::Vertex * hkPointerMap<hkgpMeshBase::Vertex *, hkgpMeshBase::Vertex *, hkContainerHeapAllocator>::LoadCast<hkgpMeshBase::Vertex *>(unsigned __int64);
@@ -47,3 +50,14 @@ template void hkArrayUtil::destruct<hkgpMesh *>(hkgpMesh **, int, hkTrait::Trait
 template void hkArrayUtil::destruct<hkgpTriangulatorType<hkContainerHeapAllocator, hkgpTriangulatorBase::VertexBase, hkgpTriangulatorBase::TriangleBase, hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>, hkgpTriangulatorBase::SparseEdgeDataPolicy<hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>, hkContainerHeapAllocator>, -1, 4, 15, 0>::Edge>(hkgpTriangulatorType<hkContainerHeapAllocator, hkgpTriangulatorBase::VertexBase, hkgpTriangulatorBase::TriangleBase, hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>, hkgpTriangulatorBase::SparseEdgeDataPolicy<hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>, hkContainerHeapAllocator>, -1, 4, 15, 0>::Edge *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkgpMeshBase::Edge>(hkgpMeshBase::Edge *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkgpTriangulatorBase::SparseEdgeDataPolicy<hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>, hkContainerHeapAllocator>::EdgeDataBox>(hkgpTriangulatorBase::SparseEdgeDataPolicy<hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>, hkContainerHeapAllocator>::EdgeDataBox *, int, hkTrait::TraitBool<0>);
+template void hkArrayUtil::destruct<hkgpMeshInternals::Ring::Segment>(hkgpMeshInternals::Ring::Segment *, int, hkTrait::TraitBool<0>);
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+__m128 (*phkMath_quadAsin)(const __m128 &) = &hkMath::quadAsin;
+__m128 (*phkMath_quadAcos)(const __m128 &) = &hkMath::quadAcos;
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
+int (*phkMath_clamp_int_int_int)(int, int, int) = &hkMath::clamp<int, int, int>;
+#endif

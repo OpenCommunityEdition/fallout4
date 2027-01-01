@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for ChainExplosion.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) Explosion;
+class __declspec(dllexport) ChainExplosion;
 class __declspec(dllexport) BGSExplosion;
 class __declspec(dllexport) Projectile;
 
@@ -12,6 +14,8 @@ class __declspec(dllexport) Projectile;
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "game/ai/combat/beamprojectile.h"
+#include "game/ai/combat/chainexplosion.h"
+#include "game/ai/combat/explosion.h"
 #include "game/ai/combat/projectile.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
@@ -28,6 +32,7 @@ template void BGSSaveGameBuffer::SaveFormID<Projectile, BSUntypedPointerHandle<2
 template BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>::BSPointerHandle(BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>> const &);
 template BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>::BSPointerHandle(BSUntypedPointerHandle<21, 5> const &);
 template BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>::BSPointerHandle();
+template BSTEventSink<BeamProjectileImpactEvent>::BSTEventSink();
 template BSTEventSink<BeamProjectileImpactEvent>::~BSTEventSink();
 template BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>> const & BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>::operator=(BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>> const &);
 template BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>> const & BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>::operator=(BSUntypedPointerHandle<21, 5> const &);

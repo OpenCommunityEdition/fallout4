@@ -19,6 +19,8 @@ template BSTArray<char *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArrayConstIterator<char *>::~BSTArrayConstIterator();
 template BSTArrayIterator<char *>::~BSTArrayIterator();
 template bool BSTArrayConstIterator<char *>::operator!=(BSTArrayConstIterator<char *> const &) const;
+template char *& BSTArrayIterator<char *>::operator*() const;
+template BSTArrayIterator<char *> & BSTArrayIterator<char *>::operator++();
 template BSContainer::ForEachResult BSContainer::ArrayDeleteArrayElements<char>::operator()(char *);
 template unsigned int BSTArray<char *, BSTArrayHeapAllocator>::Add(char *const &);
 template unsigned int BSTArray<char *, BSTArrayHeapAllocator>::AddUninitialized();

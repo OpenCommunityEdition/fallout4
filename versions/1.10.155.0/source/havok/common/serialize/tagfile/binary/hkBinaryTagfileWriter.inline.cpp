@@ -1,6 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkBinaryTagfileWriter.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkDataObject;
+class __declspec(dllexport) hkDataArray;
+class __declspec(dllexport) hkDataArray_Value;
+class __declspec(dllexport) hkDataObject_Value;
+class __declspec(dllexport) hkDataClass;
 
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"

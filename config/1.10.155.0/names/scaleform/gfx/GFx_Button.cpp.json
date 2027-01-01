@@ -95,5 +95,16 @@
 "Scaleform_ArrayDataBase_ResizeNoConstruct": "?ResizeNoConstruct@?$ArrayDataBase@UCharToRec@Button@GFx@Scaleform@@U?$AllocatorLH@UCharToRec@Button@GFx@Scaleform@@$01@4@UArrayDefaultPolicy@4@@Scaleform@@QEAAXPEBX_K@Z",
 "Scaleform_RefCountNTSImpl_Release": "?Release@RefCountNTSImpl@Scaleform@@QEBAXXZ",
 "TreeNode_NodeData_ctor": "??0NodeData@TreeNode@Render@Scaleform@@QEAA@W4EntryType@EntryData@ContextImpl@23@@Z"
+},
+"5": {
+"?GFx_Button_GetType@f4m_1422745a0@@YAHXZ": "?GetType@Button@GFx@Scaleform@@UEBA?AW4CharacterDefType@CharacterDef@23@XZ",
+"ContextImpl_Context_createEntryHelper": "?createEntryHelper@Context@ContextImpl@Render@Scaleform@@AEAAPEAVEntry@234@PEAVEntryData@234@@Z",
+"ContextImpl_Entry_destroyHelper": "?destroyHelper@Entry@ContextImpl@Render@Scaleform@@IEAAXXZ",
+"DAT_142eb44e0": "??_7NodeData@TreeContainer@Render@Scaleform@@6B@",
+"GFx_DisplayObjectBase_GetRenderContext": "?GetRenderContext@DisplayObjectBase@GFx@Scaleform@@QEBAAEAVContext@ContextImpl@Render@3@XZ",
+"Render_TreeContainer_Remove": "?Remove@TreeContainer@Render@Scaleform@@QEAAX_K0@Z",
+"Scaleform_ArrayDataBase_ResizeNoConstruct": "?ResizeNoConstruct@?$ArrayDataBase@UCharToRec@Button@GFx@Scaleform@@U?$AllocatorLH@UCharToRec@Button@GFx@Scaleform@@$01@4@UArrayDefaultPolicy@4@@Scaleform@@QEAAXPEBX_K@Z",
+"Scaleform_RefCountNTSImpl_Release": "?Release@RefCountNTSImpl@Scaleform@@QEBAXXZ",
+"TreeNode_NodeData_ctor": "??0NodeData@TreeNode@Render@Scaleform@@QEAA@W4EntryType@EntryData@ContextImpl@23@@Z"
 }
 }

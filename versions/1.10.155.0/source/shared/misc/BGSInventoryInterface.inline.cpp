@@ -14,6 +14,7 @@ class __declspec(dllexport) BGSInventoryItem;
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bssystem/bstsmartpointer.h"
 #include "shared/extradata/extradatalist.h"
 #include "shared/misc/bgsinventoryequipslots.h"
 #include "shared/misc/bgsinventoryinterface.h"
@@ -47,6 +48,11 @@ template bool BSTArrayConstIterator<BGSInventoryInterface::Agent>::operator!=(BS
 template BSTEventSink<InventoryInterface::FavoriteChangedEvent> *const & BSTArray<BSTEventSink<InventoryInterface::FavoriteChangedEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BGSInventoryInterface::Agent & BSTArray<BGSInventoryInterface::Agent, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BGSInventoryInterface::Agent const & BSTArray<BGSInventoryInterface::Agent, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<InventoryInterface::FavoriteChangedEvent> *& BSTArrayIterator<BSTEventSink<InventoryInterface::FavoriteChangedEvent> *>::operator*() const;
+template BGSInventoryInterface::Agent & BSTArrayIterator<BGSInventoryInterface::Agent>::operator*() const;
+template BGSInventoryItem::Stack & BSTSmartPointer<BGSInventoryItem::Stack, ::BSTSmartPointerIntrusiveRefCount>::operator*() const;
+template BSTArrayIterator<BSTEventSink<InventoryInterface::FavoriteChangedEvent> *> & BSTArrayIterator<BSTEventSink<InventoryInterface::FavoriteChangedEvent> *>::operator++();
+template BSTArrayIterator<BGSInventoryInterface::Agent> & BSTArrayIterator<BGSInventoryInterface::Agent>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<InventoryInterface::FavoriteChangedEvent> *, BSTEventSink<InventoryInterface::FavoriteChangedEvent> *>::operator()(BSTEventSink<InventoryInterface::FavoriteChangedEvent> *const &, BSTEventSink<InventoryInterface::FavoriteChangedEvent> *const &) const;
 template unsigned int BSTArray<BSTEventSink<InventoryInterface::FavoriteChangedEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<InventoryInterface::FavoriteChangedEvent> *const &);
 template unsigned int BSTArray<BSTEventSink<InventoryInterface::FavoriteChangedEvent> *, BSTArrayHeapAllocator>::AddUninitialized();

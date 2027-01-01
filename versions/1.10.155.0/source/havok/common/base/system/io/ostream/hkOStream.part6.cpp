@@ -1476,92 +1476,6 @@ void* hkArrayStreamWriter_getClassType()
 }
 }   // namespace f4m_14174dff0
 
-// @f4 0x14174dff0
-// hkMatrix3d::getColumn   hkmatrix3d.inl:16
-namespace f4m_14174e000 {
-uint8_t* hkMatrix3d_getColumn(uint8_t* base, int32_t index)
-{
-    return base + (int64_t)index * 32;
-}
-}   // namespace f4m_14174e000
-
-// @f4 0x14174e020
-// hkTransformd::getRotation   hktransformd.inl:42
-namespace f4m_14174e030 {
-// src: PC_PDB_2019 0x14174e030  hkRotationd const& hkTransformd::getRotation() const
-struct hkTransformd_getRotation
-{
-    hkTransformd_getRotation();
-};
-
-hkTransformd_getRotation::hkTransformd_getRotation()
-{
-}
-}   // namespace f4m_14174e030
-
-// @f4 0x14174e040
-// hkMemoryTrack::getSize   hkarraystreamwriter.h:45
-namespace f4m_14174e050 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
-struct hkArray
-{
-    uint8_t unknown000[8];
-    int unknown008;
-    int unknown00c;
-};
-
-struct hkMemoryTrack
-{
-    int m_numBytesPerSector;
-    int m_numBytesLastSector;
-    int m_numBytesRead;
-    int m_numSectorsUnloaded;
-    hkArray m_sectors;
-};
-
-int hkMemoryTrack_getSize(const hkMemoryTrack* object)
-{
-    return (object->m_numSectorsUnloaded - 1 + object->m_sectors.unknown008) * object->m_numBytesPerSector + object->m_numBytesLastSector;
-}
-}   // namespace f4m_14174e050
-
-// @f4 0x14174e050
-// hkTransformd::getTranslation   hktransformd.inl:136
-namespace f4m_14174e060 {
-// src: PC_PDB_2019 0x14174e060
-class hkVector4d;
-class hkTransformd {
-public:
-    class hkVector4d const & getTranslation() const;
-};
-
-class hkVector4d const & hkTransformd::getTranslation() const
-{
-    return *reinterpret_cast<class hkVector4d const*>(reinterpret_cast<const char*>(this) + 0x60);
-}
-}   // namespace f4m_14174e060
-
-// @f4 0x14174e060
-// hkArrayStreamWriter::isOk   hkarraystreamwriter.h:230
-namespace f4m_14174e070 {
-unsigned char* hkArrayStreamWriter_isOk(const void* context, unsigned char* value)
-{
-    *value = 0x1u;
-    return value;
-}
-}   // namespace f4m_14174e070
-
-// @f4 0x14174e070
-// hkMemoryTrackStreamWriter::isOk   hkarraystreamwriter.h:119
-namespace f4m_14174e080 {
-unsigned char* hkMemoryTrackStreamWriter_isOk(const void* context, unsigned char* value)
-{
-    *value = 0x1u;
-    return value;
-}
-}   // namespace f4m_14174e080
-
 // @f4 0x14174e080
 // hkArrayStreamWriter::nullTerminate   hkarraystreamwriter.h:191
 namespace f4m_14174e090 {
@@ -1608,34 +1522,6 @@ void hkArrayStreamWriter_nullTerminate(Container_14174e090* container)
 }
 }   // namespace f4m_14174e090
 
-// @f4 0x14174e0e0
-// hkMemoryTrackStreamWriter::seek   hkarraystreamwriter.h:124
-namespace f4m_14174e0f0 {
-struct Object;
-
-struct Object
-{
-    int m0; // +0x0
-};
-
-
-Object* hkMemoryTrackStreamWriter_seek(void* apArg1, Object* apArg2)
-{
-    apArg2->m0 = 1;
-    return apArg2;
-}
-}   // namespace f4m_14174e0f0
-
-// @f4 0x14174e0f0
-// hkArrayStreamWriter::seekTellSupported   hkarraystreamwriter.h:235
-namespace f4m_14174e100 {
-unsigned char* hkArrayStreamWriter_seekTellSupported(const void* context, unsigned char* value)
-{
-    *value = 0x1u;
-    return value;
-}
-}   // namespace f4m_14174e100
-
 // @f4 0x14174e100
 // hkMemoryTrackStreamWriter::seekTellSupported   hkarraystreamwriter.h:123
 namespace f4m_14174e110 {
@@ -1645,38 +1531,6 @@ unsigned char* hkMemoryTrackStreamWriter_seekTellSupported(const void* context, 
     return value;
 }
 }   // namespace f4m_14174e110
-
-// @f4 0x14174e130
-// hkMemoryTrackStreamWriter::tell   hkarraystreamwriter.h:125
-namespace f4m_14174e140 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-struct TrackData
-{
-    uint32_t unknown000;
-    uint32_t unknown004;
-    uint8_t unknown008[0x4];
-    uint32_t unknown00c;
-    uint8_t unknown010[0x8];
-    uint32_t unknown018;
-};
-
-struct hkMemoryTrackStreamWriter
-{
-    uint8_t unknown000[0x10];
-    TrackData* data;
-};
-
-int hkMemoryTrackStreamWriter_tell(const hkMemoryTrackStreamWriter* object)
-{
-    TrackData* data = object->data;
-    uint32_t value = data->unknown00c - 1;
-    value += data->unknown018;
-    value *= data->unknown000;
-    value += data->unknown004;
-    return value;
-}
-}   // namespace f4m_14174e140
 
 // @f4 0x142ae19b0
 // `dynamic initializer for 'hkOstreamClass''   hkostream.cpp:24

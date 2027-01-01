@@ -909,23 +909,6 @@ extern "C" void NiObjectGroup_DecRefCount(Cls_141bd73a0* self)
 }
 }   // namespace f4m_141bd73a0
 
-// @f4 0x141bd73f0
-// NiTriStripsData::GetStripLengthSum   nitristripsdata.inl:28
-namespace f4m_141bd7400 {
-struct Object_141bd7400 {
-    char unk00[0x70];
-    unsigned short base;    // 70
-    char unk72[0xe];
-    unsigned short pairs;   // 80
-};
-
-// src: reasoned; the base count plus two per pair. Name unknown.
-int NiTriStripsData_GetStripLengthSum(const Object_141bd7400* object)
-{
-    return object->base + object->pairs * 2;
-}
-}   // namespace f4m_141bd7400
-
 // @f4 0x142af0180
 // `dynamic initializer for 'NiTriStripsData::ms_RTTI''   nitristripsdata.cpp:22
 namespace f4m_142af0190 {

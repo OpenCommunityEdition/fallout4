@@ -1,6 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSBizIntHelpers.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace BSPlatform { struct __declspec(dllexport) BSEventLogInfo; }
+
 #include "bscore/bsstring.h"
+#include "bsplatform/bsbnetlogger.h"
 
 template bool BSStringT<char, -1, ::DynamicMemoryManagementPol>::operator!=(char const *) const;
 template unsigned __int64 FixedLengthMemoryManagementPol<char, 40>::Allocate(unsigned __int64, char *&);

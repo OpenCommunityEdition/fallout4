@@ -5,8 +5,10 @@
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/geometry/internal/types/hkcdvertex.h"
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "external/depot/clients/bethesda/2014_1_0/source/geometry/internal/algorithms/gsk/hkcdgsk.local.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/math/vector/hkvector4util.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/geometry/internal/algorithms/gsk/hkcdgskimpl.h"
 #include "havok/source/common/base/container/array/hkarray.h"
@@ -20,6 +22,10 @@ template hkVector4f const & hkVector4f::getConstant<33>();
 template int hkVector4f::getIndexOfMaxComponent<3>() const;
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
 template hkArray<hkcdVertex, hkContainerHeapAllocator>::hkArray();
 template hkLocalArray<hkcdVertex>::hkLocalArray(int);
 template hkArray<hkcdVertex, hkContainerHeapAllocator>::~hkArray();
@@ -30,5 +36,6 @@ template int hkPadSpu<int>::operator--(int);
 template void hkPadSpu<int>::operator+=(int);
 template void hkPadSpu<int>::operator-=(int);
 template void hkArray<hkcdVertex, hkContainerHeapAllocator>::clearAndDeallocate();
+template void hkVector4UtilImpl<float>::dot3_1vs3(hkVector4f const &, hkVector4f const &, hkVector4f const &, hkVector4f const &, hkVector4f &);
 template hkBool hkLocalArray<hkcdVertex>::wasReallocated() const;
 #endif

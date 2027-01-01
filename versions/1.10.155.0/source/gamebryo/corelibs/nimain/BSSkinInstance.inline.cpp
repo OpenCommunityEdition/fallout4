@@ -6,6 +6,7 @@ namespace BSSkin { class __declspec(dllexport) Instance; }
 #ifdef BETAVERSION
 class __declspec(dllexport) NiSkinData;
 class __declspec(dllexport) NiSkinPartition;
+class __declspec(dllexport) NiSkinInstance;
 class __declspec(dllexport) BSTriShape;
 #endif
 
@@ -19,6 +20,7 @@ class __declspec(dllexport) BSTriShape;
 #ifdef BETAVERSION
 #include "gamebryo/corelibs/nimain/bstrishape.h"
 #include "gamebryo/corelibs/nimain/niskindata.h"
+#include "gamebryo/corelibs/nimain/niskininstance.h"
 #include "gamebryo/corelibs/nimain/niskinpartition.h"
 #endif
 
@@ -49,6 +51,14 @@ template NiPointer<BSSkin::BoneData>::~NiPointer();
 template NiPointer<BSSkin::BoneData> & NiPointer<BSSkin::BoneData>::operator=(NiPointer<BSSkin::BoneData> const &);
 template NiPointer<BSSkin::BoneData> & NiPointer<BSSkin::BoneData>::operator=(BSSkin::BoneData *);
 template bool BSTArrayConstIterator<BSSkin::BoundTransform>::operator!=(BSTArrayConstIterator<BSSkin::BoundTransform> const &) const;
+template BSSkin::BoundTransform * BSTArrayIterator<BSSkin::BoundTransform>::operator->() const;
+template BSSkin::BoneData * NiPointer<BSSkin::BoneData>::operator->() const;
+template NiAVObject const *& BSTArrayIterator<NiAVObject const *>::operator*() const;
+template NiTransform const *& BSTArrayIterator<NiTransform const *>::operator*() const;
+template BSSkin::BoundTransform & BSTArrayIterator<BSSkin::BoundTransform>::operator*() const;
+template BSTArrayIterator<NiAVObject const *> & BSTArrayIterator<NiAVObject const *>::operator++();
+template BSTArrayIterator<NiTransform const *> & BSTArrayIterator<NiTransform const *>::operator++();
+template BSTArrayIterator<BSSkin::BoundTransform> & BSTArrayIterator<BSSkin::BoundTransform>::operator++();
 template BSSkin::BoneData * NiPointer<BSSkin::BoneData>::Acquire(BSSkin::BoneData *);
 template bool BSTAlignedHeapArrayAllocator<16>::Allocator::Allocate(unsigned int, unsigned int);
 template void BSTArray<NiAVObject const *, BSTArrayHeapAllocator>::Clear(bool);

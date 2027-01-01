@@ -37,6 +37,11 @@ template BSTSingletonSDMBase<BSTSDMTraits<BSResourceReloadManager, BSTSingletonS
 template BSTSingletonSDMOpStaticBuffer<BSResourceReloadManager>::~BSTSingletonSDMOpStaticBuffer();
 template bool BSTListConstIterator<BSResourceReloadManager::MaterialReloadData>::operator!=(BSTListConstIterator<BSResourceReloadManager::MaterialReloadData> const &) const;
 template bool BSTListConstIterator<BSFixedString>::operator!=(BSTListConstIterator<BSFixedString> const &) const;
+template NiAVObject *& BSTListIterator<NiAVObject *>::operator*() const;
+template BSResourceReloadManager::MaterialReloadData & BSTListIterator<BSResourceReloadManager::MaterialReloadData>::operator*() const;
+template BSFixedString & BSTListIterator<BSFixedString>::operator*() const;
+template BSTListIterator<BSResourceReloadManager::MaterialReloadData> & BSTListIterator<BSResourceReloadManager::MaterialReloadData>::operator++();
+template BSTListIterator<BSFixedString> & BSTListIterator<BSFixedString>::operator++();
 template void BSTList<BSResourceReloadManager::MaterialReloadData, ::BSTListHeapAllocator>::AddBack(BSTListNode<BSResourceReloadManager::MaterialReloadData> *);
 template void BSTList<BSFixedString, ::BSTListHeapAllocator>::AddBack(BSTListNode<BSFixedString> *);
 template BSTListNode<NiAVObject *> * BSTListHeapAllocator<NiAVObject *>::Allocate();

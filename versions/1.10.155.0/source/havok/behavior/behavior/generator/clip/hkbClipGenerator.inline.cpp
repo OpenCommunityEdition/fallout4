@@ -12,6 +12,7 @@ class __declspec(dllexport) IAnimationClipLoaderSingleton;
 class __declspec(dllexport) ISynchronizedAnimationSingleton;
 class __declspec(dllexport) hkaDefaultAnimationControl;
 class __declspec(dllexport) hkbWorld;
+class __declspec(dllexport) hkaAnimation;
 
 #include "havok/animation/animation/animation/referencepose/hkareferenceposeanimation.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
@@ -35,6 +36,10 @@ class __declspec(dllexport) hkbWorld;
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#include "havok/common/base/math/functions/hkmathfuncs.h"
+#endif
 
 template void hkArrayUtil::construct<hkbClipGenerator::Echo>(hkbClipGenerator::Echo *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::construct<hkbClipTrigger>(hkbClipTrigger *, int, hkTrait::TraitBool<0>);
@@ -69,9 +74,11 @@ template void hkRefPtr<hkbClipTriggerArray>::operator=(hkRefPtr<hkbClipTriggerAr
 template void hkRefPtr<hkbClipTriggerArray>::operator=(hkbClipTriggerArray *);
 template hkBool hkEnum<hkaAnimationBinding::BlendHint, signed char>::operator==(hkaAnimationBinding::BlendHint) const;
 template hkbAnimationBindingWithTriggers *const & hkArrayBase<hkbAnimationBindingWithTriggers *>::operator[](int) const;
+template hkbAnimationBindingWithTriggers::Trigger & hkArrayBase<hkbAnimationBindingWithTriggers::Trigger>::operator[](int);
 template hkbEventInfo & hkArrayBase<hkbEventInfo>::operator[](int);
 template hkRefPtr<hkaAnimatedReferenceFrame const>::operator hkaAnimatedReferenceFrame const *() const;
 template hkRefPtr<hkbUnloadedAnimationListener>::operator hkbUnloadedAnimationListener *() const;
+template hkaAnimationBinding const * hkRefPtr<hkaAnimationBinding const>::operator->() const;
 template void hkArrayBase<hkbClipTrigger>::_clearAndDeallocate(hkMemoryAllocator &);
 template hkResult hkArrayBase<hkbClipTrigger>::_reserve(hkMemoryAllocator &, int);
 template void hkArrayBase<hkbClipTrigger>::_setSize(hkMemoryAllocator &, int);
@@ -93,3 +100,11 @@ template void hkRefPtr<hkbClipTriggerArray>::setAndDontIncrementRefCount(hkbClip
 template void hkArray<hkbClipTrigger, hkContainerHeapAllocator>::setSize(int);
 template hkaAnimatedReferenceFrame const * hkRefPtr<hkaAnimatedReferenceFrame const>::val() const;
 template hkbUnloadedAnimationListener * hkRefPtr<hkbUnloadedAnimationListener>::val() const;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+float (*phkMath_fabs)(const float) = &hkMath::fabs;
+__m128 (*phkMath_quadFloor)(const __m128 &) = &hkMath::quadFloor;
+float (*phkMath_floor)(const float) = &hkMath::floor;
+int (*phkMath_abs_int)(int) = &hkMath::abs<int>;
+#endif

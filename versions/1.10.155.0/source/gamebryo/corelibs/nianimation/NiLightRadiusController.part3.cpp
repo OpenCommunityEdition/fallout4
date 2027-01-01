@@ -54,66 +54,6 @@ void* CreateGuardedProperty_141c3cd70(void* self, void* arg) {
 }
 }   // namespace f4m_141c3cd70
 
-// @f4 0x141c3ce40
-// NiLightRadiusController::LoadBinary   nilightradiuscontroller.cpp:77
-namespace f4m_141c3ce50 {
-void NiFloatInterpController_LoadBinary();
-
-void NiLightRadiusController_LoadBinary(void)
-{
-    NiFloatInterpController_LoadBinary();
-    return;
-}
-}   // namespace f4m_141c3ce50
-
-// @f4 0x141c3ce50
-// NiLightRadiusController::LinkObject   nilightradiuscontroller.cpp:84
-namespace f4m_141c3ce60 {
-void NiFloatInterpController_LinkObject();
-
-void NiLightRadiusController_LinkObject(void)
-{
-    NiFloatInterpController_LinkObject();
-    return;
-}
-}   // namespace f4m_141c3ce60
-
-// @f4 0x141c3ce60
-// NiLightRadiusController::RegisterStreamables   nilightradiuscontroller.cpp:92
-namespace f4m_141c3ce70 {
-void NiFloatInterpController_RegisterStreamables();
-
-void NiLightRadiusController_RegisterStreamables(void)
-{
-    NiFloatInterpController_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c3ce70
-
-// @f4 0x141c3ce70
-// NiLightRadiusController::SaveBinary   nilightradiuscontroller.cpp:99
-namespace f4m_141c3ce80 {
-void NiFloatInterpController_SaveBinary();
-
-void NiLightRadiusController_SaveBinary(void)
-{
-    NiFloatInterpController_SaveBinary();
-    return;
-}
-}   // namespace f4m_141c3ce80
-
-// @f4 0x141c3ce80
-// NiLightRadiusController::IsEqual   nilightradiuscontroller.cpp:107
-namespace f4m_141c3ce90 {
-void NiFloatInterpController_IsEqual();
-
-void NiLightRadiusController_IsEqual(void)
-{
-    NiFloatInterpController_IsEqual();
-    return;
-}
-}   // namespace f4m_141c3ce90
-
 // @f4 0x141c3ce90
 // NiLightRadiusController::CreateObject   nilightradiuscontroller.cpp:15
 namespace f4m_141c3cea0 {
@@ -162,29 +102,6 @@ void* Create_NiLightRadiusController_141c3cea0()
 }
 }   // namespace f4m_141c3cea0
 
-// @f4 0x141c3cf40
-// NiLightRadiusController::NiLightRadiusController   nilightradiuscontroller.cpp:19
-namespace f4m_141c3cf50 {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const DAT_142e229b8[];
-
-struct CombatInventoryItem {
-    const void* const* vftable;
-
-    CombatInventoryItem* NiLightRadiusController_ctor();
-};
-// Base class constructor.
-void NiFloatInterpController_ctor(CombatInventoryItem* item);
-
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiLightRadiusController_ctor()
-{
-    NiFloatInterpController_ctor(this);
-    vftable = DAT_142e229b8;
-    return this;
-}
-}   // namespace f4m_141c3cf50
-
 // @f4 0x141c3cf70
 // NiLightRadiusController::~NiLightRadiusController   nilightradiuscontroller.cpp:24
 namespace f4m_141c3cf80 {
@@ -215,29 +132,6 @@ void NiLightRadiusController_dtor(Object* apThis)
 	NiTimeController_dtor(apThis);
 }
 }   // namespace f4m_141c3cf80
-
-// @f4 0x141c3d100
-// NiLightRadiusController::GetTargetFloatValue   nilightradiuscontroller.cpp:49
-namespace f4m_141c3d110 {
-struct Data_141c3d110 {
-    char unk000[0x138];
-    unsigned int value;  // 138
-};
-
-struct Object_141c3d110 {
-    char unk00[0x38];
-    Data_141c3d110* data;  // 38
-};
-
-// src: reasoned; copies the data +0x138 value into *result when there is data. Name unknown.
-void NiLightRadiusController_GetTargetFloatValue(const Object_141c3d110* object, unsigned int* result)
-{
-    Data_141c3d110* data = object->data;
-    if (data) {
-        *result = data->value;
-    }
-}
-}   // namespace f4m_141c3d110
 
 // @f4 0x141c3d130
 // NiLightRadiusController::`scalar deleting destructor'

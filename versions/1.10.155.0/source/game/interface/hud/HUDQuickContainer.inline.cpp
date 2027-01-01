@@ -1,6 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for HUDQuickContainer.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace GFx { class __declspec(dllexport) Value; } }
 struct __declspec(dllexport) QuickContainerStateData;
+class __declspec(dllexport) BSGFxObject;
 
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -19,6 +21,7 @@ struct __declspec(dllexport) QuickContainerStateData;
 #include "game/interface/hud/hudquickcontainerdatamodel.h"
 #include "game/interface/inventoryuseruiinterface.h"
 #include "game/interface/menus/gamemenubase.h"
+#include "scaleform/gfx/gfx_player.h"
 
 template unsigned int BSTArray<BSGFxShaderFXTarget *, BSTArrayHeapAllocator>::Add<ButtonHintBar *>(ButtonHintBar *);
 template void BSTArray<BSTEventSink<BSTValueRequestEvent<ControlsRemappedEvent>> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BSTValueRequestEvent<ControlsRemappedEvent>> *const &>(unsigned int, unsigned int, BSTEventSink<BSTValueRequestEvent<ControlsRemappedEvent>> *const &);
@@ -152,6 +155,10 @@ template BSTEventSink<ControlsRemappedEvent> *const & BSTArray<BSTEventSink<Cont
 template BSTEventSink<QuickContainerStateEvent> *const & BSTArray<BSTEventSink<QuickContainerStateEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSGFxObject & BSTArray<BSGFxObject, BSTSmallArrayHeapAllocator<280>>::operator[](unsigned int);
 template InventoryItemDisplayData const & BSTArray<InventoryItemDisplayData, BSTSmallArrayHeapAllocator<120>>::operator[](unsigned int) const;
+template BSTEventSink<BSTValueRequestEvent<ControlsRemappedEvent>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ControlsRemappedEvent>> *>::operator*() const;
+template BSTEventSink<BSTValueRequestEvent<QuickContainerStateEvent>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<QuickContainerStateEvent>> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ControlsRemappedEvent>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ControlsRemappedEvent>> *>::operator++();
+template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<QuickContainerStateEvent>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<QuickContainerStateEvent>> *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<ControlsRemappedEvent>> *, BSTEventSink<BSTValueRequestEvent<ControlsRemappedEvent>> *>::operator()(BSTEventSink<BSTValueRequestEvent<ControlsRemappedEvent>> *const &, BSTEventSink<BSTValueRequestEvent<ControlsRemappedEvent>> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<QuickContainerStateEvent>> *, BSTEventSink<BSTValueRequestEvent<QuickContainerStateEvent>> *>::operator()(BSTEventSink<BSTValueRequestEvent<QuickContainerStateEvent>> *const &, BSTEventSink<BSTValueRequestEvent<QuickContainerStateEvent>> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<ControlsRemappedEvent> *, BSTEventSink<ControlsRemappedEvent> *>::operator()(BSTEventSink<ControlsRemappedEvent> *const &, BSTEventSink<ControlsRemappedEvent> *const &) const;

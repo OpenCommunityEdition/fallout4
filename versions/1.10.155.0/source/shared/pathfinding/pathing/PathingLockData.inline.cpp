@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for PathingLockData.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSPathingLockData;
+
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
@@ -12,6 +14,8 @@
 #include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
+#include "bssystem/bstsmartpointer.h"
+#include "shared/pathfinding/pathing/pathingdoor.h"
 #include "shared/pathfinding/pathing/pathinglockdata.h"
 
 template <class Function, Function pFunction>
@@ -55,6 +59,7 @@ template BSTStaticHashMap<unsigned int, IBSTCreator<BSPathingLockData> const *, 
 template IBSTCreator<BSPathingLockData>::~IBSTCreator();
 template BSTStaticHashMapBase<unsigned int, IBSTCreator<BSPathingLockData> const *, 64, ::BSTScatterTableDefaultHashPolicy>::ScatterTableType<unsigned int, IBSTCreator<BSPathingLockData> const *>::~ScatterTableType();
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<BSPathingLockData> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSPathingLockData> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingLockData> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::NoOpPreviousValueFunctor::operator=(IBSTCreator<BSPathingLockData> const *const &);
+template bool BSTSmartPointer<PathingDoor, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
 template BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingLockData> const *, ::BSTScatterTableDefaultKVStorage> * StaticAllocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingLockData> const *, ::BSTScatterTableDefaultKVStorage>, 64>::Allocate(unsigned int) const;
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<BSPathingLockData> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSPathingLockData> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingLockData> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::ConstructEntry(BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingLockData> const *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingLockData> const *, ::BSTScatterTableDefaultKVStorage> *, unsigned int const &, IBSTCreator<BSPathingLockData> const *const &);
 template void StaticAllocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingLockData> const *, ::BSTScatterTableDefaultKVStorage>, 64>::Deallocate(BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingLockData> const *, ::BSTScatterTableDefaultKVStorage> *) const;

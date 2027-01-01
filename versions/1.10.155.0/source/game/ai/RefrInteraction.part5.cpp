@@ -2254,41 +2254,6 @@ void* ScalarDeletingDestructor(RefrInteraction* object, unsigned int flags)
 }
 }   // namespace f4m_140f1e3b0
 
-// @f4 0x140f1e3f0
-// SyncQueueObj::`scalar deleting destructor'
-namespace f4m_140f1e400 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
-
-// src: RTTI (.?AVSyncQueueObj@@)
-class SyncQueueObj : public BSIntrusiveRefCounted {
-public:
-    virtual ~SyncQueueObj() {}
-};
-
-// src: RTTI (slot 0 of SyncQueueObj's vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(SyncQueueObj* object, unsigned int flags)
-{
-    object->SyncQueueObj::~SyncQueueObj();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140f1e400
-
 // @f4 0x142aadcc0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
 namespace f4m_142aadcd0 {

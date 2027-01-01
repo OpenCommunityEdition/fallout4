@@ -95186,29 +95186,6 @@ void LuaPlus_KeyValue_dtor(Object* apArg1)
 }
 }   // namespace f4m_141a4aaa0
 
-// @f4 0x141a4ab10
-// hkbInternal::LuaPlus::LuaTableIterator::~LuaTableIterator   luatableiterator.h:31
-namespace f4m_141a4ab20 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x28];
-    unsigned char m28; // +0x28
-    uint8_t pad29[0x27];
-    unsigned char m50; // +0x50
-};
-
-void LuaPlus_LuaObject_dtor(void*);
-
-void LuaPlus_LuaTableIterator_dtor(Object* apArg1)
-{
-    LuaPlus_LuaObject_dtor(&apArg1->m50);
-    LuaPlus_LuaObject_dtor(&apArg1->m28);
-    LuaPlus_LuaObject_dtor(apArg1);
-}
-}   // namespace f4m_141a4ab20
-
 // @f4 0x141a4ae00
 // hkbInternal::LuaPlus::LuaObject::operator==   luaobject.inl:83
 namespace f4m_141a4ae10 {
@@ -95298,18 +95275,6 @@ uint8_t hks_SafePattern_op_times(Cursor_141a4b170* cursor)
     return result;
 }
 }   // namespace f4m_141a4b170
-
-// @f4 0x141a4b170
-// hkbInternal::LuaPlus::LuaTableIterator::operator++   luatableiterator.h:68
-namespace f4m_141a4b180 {
-void LuaPlus_LuaTableIterator_Next(void*);
-
-void* LuaPlus_LuaTableIterator_op_increment(void* apArg1)
-{
-    LuaPlus_LuaTableIterator_Next(apArg1);
-    return apArg1;
-}
-}   // namespace f4m_141a4b180
 
 // @f4 0x141a4b1a0
 // hkbInternal::LuaPlus::KeyValue::operator<   luastate_dumpobject.cpp:117
@@ -95448,27 +95413,6 @@ void* hks_CompilerFuncObject_scalar_deleting_destructor(Object* apArg1, int apAr
     return apArg1;
 }
 }   // namespace f4m_141a4b310
-
-// @f4 0x141a4b360
-// hkbInternal::hks::CompilerParseAcceptor::`scalar deleting destructor'
-namespace f4m_141a4b370 {
-void op_delete(void *object);
-
-extern void *DAT_142df6cc8;
-
-struct UnkObject {
-    void *vftable;   // 00
-};
-
-// Releases the object when the delete flag is set.
-UnkObject *hks_CompilerParseAcceptor_scalar_deleting_destructor(UnkObject *object, unsigned char flags)
-{
-    object->vftable = &DAT_142df6cc8;
-    if (flags & 1)
-        op_delete(object);
-    return object;
-}
-}   // namespace f4m_141a4b370
 
 // @f4 0x141a4b3c0
 // hkbInternal::hks::DebugInstance::`scalar deleting destructor'
@@ -95610,23 +95554,6 @@ void* hks_StringPinner_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_141a4b690
 
-// @f4 0x141a4b6f0
-// hkbInternal::hks::netTransport::`scalar deleting destructor'
-namespace f4m_141a4b700 {
-void op_delete(void*);
-void hks_netTransport_dtor(void*, int);
-
-void* hks_netTransport_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    hks_netTransport_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        op_delete(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141a4b700
-
 // @f4 0x141a4b720
 // hkbInternal::hks::netTransportTCPIP::`scalar deleting destructor'
 namespace f4m_141a4b730 {
@@ -95695,22 +95622,6 @@ bool hkbInternal::LuaPlus::LuaObject::GetBoolean() const
     return !!(t ? (t != 1 || m_object.m_Value != 0) : 0);
 }
 }   // namespace f4m_141a4b9d0
-
-// @f4 0x141a4b9f0
-// hkbInternal::LuaPlus::LuaObject::GetCState   luaobject.inl:124
-namespace f4m_141a4ba00 {
-// src: PC_PDB_2019 0x141a4ba00  
-struct LuaPlus_LuaObject_GetCState
-{
-    void* ptr;                // 0x00
-    void* getPtr() const;
-};
-
-void* LuaPlus_LuaObject_GetCState::getPtr() const
-{
-    return ptr;
-}
-}   // namespace f4m_141a4ba00
 
 // @f4 0x141a4ba00
 // hkbInternal::LuaPlus::LuaState::GetCState   luastate.h:246
@@ -95922,28 +95833,6 @@ void* hks_StringReader_Read_2(void* apArg1, Object_141a4c220* apArg2, Object2_14
     return value;
 }
 }   // namespace f4m_141a4c220
-
-// @f4 0x141a4c2e0
-// hkbInternal::LuaPlus::LuaTableIterator::Reset   luatableiterator.h:34
-namespace f4m_141a4c2f0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x20];
-    unsigned char m28; // +0x28
-};
-
-void LuaPlus_LuaObject_AssignNil(void*, void*);
-void LuaPlus_LuaTableIterator_Next(void*);
-
-void LuaPlus_LuaTableIterator_Reset(Object* apArg1)
-{
-    LuaPlus_LuaObject_AssignNil(&apArg1->m28, apArg1->m0);
-    LuaPlus_LuaTableIterator_Next(apArg1);
-}
-}   // namespace f4m_141a4c2f0
 
 // @f4 0x141a4c340
 // hkbInternal::hks::SET_INSN_ARGB   instruction.h:391
@@ -97830,24 +97719,6 @@ const char* hks::getCompilerTypeName(int t)
 }
 }   // namespace f4m_141a4f400
 
-// @f4 0x141a4f400
-// hkbInternal::hks::Breakpoint::getCoroutine   breakpoint.h:197
-namespace f4m_141a4f410 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x410];
-    void* m410; // +0x410
-};
-
-
-void* hks_Breakpoint_getCoroutine(Object* apArg1)
-{
-    return apArg1->m410;
-}
-}   // namespace f4m_141a4f410
-
 // @f4 0x141a4f420
 // hkbInternal::hks::CallStack::getCurrentFunction   callstack.inl:220
 namespace f4m_141a4f430 {
@@ -97897,92 +97768,6 @@ extern "C" void* hks_CallStack_getCurrentLuaFunction(void* owner, const ArrayEnd
     return holder->m_end[-1];
 }
 }   // namespace f4m_141a4f450
-
-// @f4 0x141a4f450
-// hkbInternal::hks::CallStack::getCurrentNumVarArgs   callstack.inl:242
-namespace f4m_141a4f460 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    Object2* m10; // +0x10
-};
-
-struct Object2
-{
-    uint8_t pad0[0x12];
-    short m12; // +0x12
-};
-
-
-int hks_CallStack_getCurrentNumVarArgs(Object* apArg1)
-{
-    return apArg1->m10->m12;
-}
-}   // namespace f4m_141a4f460
-
-// @f4 0x141a4f890
-// hkbInternal::hks::CodeGenerator::getLHS   compilersdcodegenerator.h:896
-namespace f4m_141a4f8a0 {
-extern uint64_t hks_CodeGenerator_getTopFun(void);
-
-int64_t hks_CodeGenerator_getLHS(void)
-{
-  int64_t value1;
-
-  value1 = hks_CodeGenerator_getTopFun();
-  return value1 + 0x1138;
-}
-}   // namespace f4m_141a4f8a0
-
-// @f4 0x141a4f950
-// hkbInternal::hks::Breakpoint::getLineNumber   breakpoint.h:177
-namespace f4m_141a4f960 {
-namespace hkbInternal {
-namespace hks {
-
-struct lua_State;
-
-class Breakpoint {
-public:
-    char m_file[512];                       // 0
-    char m_expression[512];                 // 512
-    Breakpoint* m_next;                     // 1024
-    Breakpoint* m_nextInChain;              // 1032
-    lua_State* m_coroutine;                 // 1040
-    int m_targetHitCount;                   // 1048
-    int m_hitCount;                         // 1052
-    int m_line;                             // 1056
-    int m_refCount;                         // 1060
-    int m_bpState;                          // 1064
-    int m_hitCountExpression;               // 1068
-};
-
-} // namespace hks
-} // namespace hkbInternal
-
-// src: PC_PDB_2019 0x141a4f960
-int hks_Breakpoint_getLineNumber(const hkbInternal::hks::Breakpoint* pThis)
-{
-    return pThis->m_line;
-}
-}   // namespace f4m_141a4f960
-
-// @f4 0x141a4f960
-// hkbInternal::hks::CodeGenerator::getLoopStack   compilersdcodegenerator.h:900
-namespace f4m_141a4f970 {
-extern uint64_t hks_CodeGenerator_getTopFun(void);
-
-int64_t hks_CodeGenerator_getLoopStack(void)
-{
-  int64_t value1;
-
-  value1 = hks_CodeGenerator_getTopFun();
-  return value1 + 0x1708;
-}
-}   // namespace f4m_141a4f970
 
 // @f4 0x141a4fa30
 // hkbInternal::hks::getNextInstruction   bytecodereader.cpp:801
@@ -98998,169 +98783,6 @@ hkbInternal::HksObject gettable_event_string_141a50b40(
     return hkbInternal::hks::gettable_event_string_outofline_other(s, t, k, pc, meta);
 }
 }   // namespace f4m_141a50b40
-
-// @f4 0x141a50d60
-// hkbInternal::hks::Breakpoint::hitCountMatch   breakpoint.h:120
-namespace f4m_141a50d70 {
-namespace hkbInternal { namespace hks {
-class Breakpoint {
-public:
-    enum HitCondition { HIT_LESS = -1, HIT_EQUAL = 0, HIT_GREATER = 1, HIT_ALWAYS = 2 };
-    int hitCountMatch();
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unka0;
-    uint64_t unka8;
-    uint64_t unkb0;
-    uint64_t unkb8;
-    uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
-    uint64_t unkd8;
-    uint64_t unke0;
-    uint64_t unke8;
-    uint64_t unkf0;
-    uint64_t unkf8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
-    uint64_t unk130;
-    uint64_t unk138;
-    uint64_t unk140;
-    uint64_t unk148;
-    uint64_t unk150;
-    uint64_t unk158;
-    uint64_t unk160;
-    uint64_t unk168;
-    uint64_t unk170;
-    uint64_t unk178;
-    uint64_t unk180;
-    uint64_t unk188;
-    uint64_t unk190;
-    uint64_t unk198;
-    uint64_t unk1a0;
-    uint64_t unk1a8;
-    uint64_t unk1b0;
-    uint64_t unk1b8;
-    uint64_t unk1c0;
-    uint64_t unk1c8;
-    uint64_t unk1d0;
-    uint64_t unk1d8;
-    uint64_t unk1e0;
-    uint64_t unk1e8;
-    uint64_t unk1f0;
-    uint64_t unk1f8;
-    uint64_t unk200;
-    uint64_t unk208;
-    uint64_t unk210;
-    uint64_t unk218;
-    uint64_t unk220;
-    uint64_t unk228;
-    uint64_t unk230;
-    uint64_t unk238;
-    uint64_t unk240;
-    uint64_t unk248;
-    uint64_t unk250;
-    uint64_t unk258;
-    uint64_t unk260;
-    uint64_t unk268;
-    uint64_t unk270;
-    uint64_t unk278;
-    uint64_t unk280;
-    uint64_t unk288;
-    uint64_t unk290;
-    uint64_t unk298;
-    uint64_t unk2a0;
-    uint64_t unk2a8;
-    uint64_t unk2b0;
-    uint64_t unk2b8;
-    uint64_t unk2c0;
-    uint64_t unk2c8;
-    uint64_t unk2d0;
-    uint64_t unk2d8;
-    uint64_t unk2e0;
-    uint64_t unk2e8;
-    uint64_t unk2f0;
-    uint64_t unk2f8;
-    uint64_t unk300;
-    uint64_t unk308;
-    uint64_t unk310;
-    uint64_t unk318;
-    uint64_t unk320;
-    uint64_t unk328;
-    uint64_t unk330;
-    uint64_t unk338;
-    uint64_t unk340;
-    uint64_t unk348;
-    uint64_t unk350;
-    uint64_t unk358;
-    uint64_t unk360;
-    uint64_t unk368;
-    uint64_t unk370;
-    uint64_t unk378;
-    uint64_t unk380;
-    uint64_t unk388;
-    uint64_t unk390;
-    uint64_t unk398;
-    uint64_t unk3a0;
-    uint64_t unk3a8;
-    uint64_t unk3b0;
-    uint64_t unk3b8;
-    uint64_t unk3c0;
-    uint64_t unk3c8;
-    uint64_t unk3d0;
-    uint64_t unk3d8;
-    uint64_t unk3e0;
-    uint64_t unk3e8;
-    uint64_t unk3f0;
-    uint64_t unk3f8;
-    uint64_t unk400;
-    uint64_t unk408;
-    uint64_t unk410;
-    int m_hitCountTarget;   // 418
-    int m_hitCount;         // 41c
-    uint64_t unk420;
-    uint32_t unk428;
-    int m_hitCondition;     // 42c
-};
-}}
-
-// src: PC_PDB_2019 0x141a50d70
-int hkbInternal::hks::Breakpoint::hitCountMatch() {
-    switch (m_hitCondition) {
-    case HIT_LESS:
-        return m_hitCount < m_hitCountTarget;
-    case HIT_EQUAL:
-        return m_hitCount == m_hitCountTarget;
-    case HIT_GREATER:
-        return m_hitCount > m_hitCountTarget;
-    case HIT_ALWAYS:
-        return 1;
-    }
-    return 0;
-}
-}   // namespace f4m_141a50d70
 
 // @f4 0x141a50dc0
 // hkbInternal::hksAlloc   memory.cpp:18
@@ -107558,42 +107180,6 @@ int runProtected(lua_State* s, void (*func)(lua_State*, void*, int, const hksIns
 }
 }
 }   // namespace f4m_141a5c820
-
-// @f4 0x141a5cb30
-// hkbInternal::hks::Breakpoint::setNext   breakpoint.h:187
-namespace f4m_141a5cb40 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x400];
-    void* m400; // +0x400
-};
-
-
-void hks_Breakpoint_setNext(Object* apArg1, void* apArg2)
-{
-    apArg1->m400 = apArg2;
-}
-}   // namespace f4m_141a5cb40
-
-// @f4 0x141a5cb50
-// hkbInternal::hks::Breakpoint::setNextInChain   breakpoint.h:202
-namespace f4m_141a5cb60 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x408];
-    void* m408; // +0x408
-};
-
-
-void hks_Breakpoint_setNextInChain(Object* apArg1, void* apArg2)
-{
-    apArg1->m408 = apArg2;
-}
-}   // namespace f4m_141a5cb60
 
 // @f4 0x141a5cba0
 // hkbInternal::hks::CodeGenerator::ExpDescription::setNumericValue   compilersdcodegenerator.h:506

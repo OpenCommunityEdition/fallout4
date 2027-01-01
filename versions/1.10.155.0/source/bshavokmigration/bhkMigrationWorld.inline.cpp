@@ -13,6 +13,7 @@ class __declspec(dllexport) hkFixedBlockStreamAllocator;
 #endif
 
 #ifdef BETAVERSION
+template bhkIWorldStepListener *&& std::move<bhkIWorldStepListener *&>(bhkIWorldStepListener *&);
 template BSTArray<bhkIWorldStepListener *, BSTArrayHeapAllocator>::BSTArray();
 template hkFlags<hkMemorySystem::FlagBits, int>::hkFlags(int);
 template BSTArray<bhkIWorldStepListener *, BSTArrayHeapAllocator>::~BSTArray();

@@ -11,6 +11,9 @@ class __declspec(dllexport) hkaMirroredSkeleton;
 #include "havok/source/animation/animation/animation/mirrored/hkamirroredskeleton.h"
 #include "havok/source/animation/animation/rig/hkaskeleton.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template short * hkAlignedAllocate<short>(int, int, int);
 template hkQuaternionf * hkAlignedAllocate<hkQuaternionf>(int, int, int);
@@ -26,3 +29,8 @@ template hkResult hkStringMap<char const *, hkContainerHeapAllocator>::get(char 
 template void hkStringMap<char const *, hkContainerHeapAllocator>::insert(char const *, char const *);
 template hkResult hkArray<unsigned int, hkContainerHeapAllocator>::reserveExactly(int);
 template hkResult hkArray<hkQsTransformf, hkContainerHeapAllocator>::reserveExactly(int);
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+#endif

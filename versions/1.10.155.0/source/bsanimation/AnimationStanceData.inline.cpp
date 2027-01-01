@@ -75,6 +75,12 @@ template BSTTuple<unsigned int, AnimationStanceFireLocationData<AnimationBoneTra
 template BSTTuple<unsigned int, AnimationStanceFireLocationData<AnimationBoneTransform>> const & BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<AnimationBoneTransform>>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>> & BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSTTuple<unsigned int, AnimationStanceNodeLocationData<AnimationBoneTransform>> & BSTArray<BSTTuple<unsigned int, AnimationStanceNodeLocationData<AnimationBoneTransform>>, BSTArrayHeapAllocator>::operator[](unsigned int);
+template hkQsTransformf const & BSTArrayConstIterator<hkQsTransformf>::operator*() const;
+template BSTTuple<unsigned int, AnimationStanceFireLocationData<AnimationBoneTransform>> & BSTArrayIterator<BSTTuple<unsigned int, AnimationStanceFireLocationData<AnimationBoneTransform>>>::operator*() const;
+template BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>> & BSTArrayIterator<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>>::operator*() const;
+template BSTArrayConstIterator<hkQsTransformf> & BSTArrayConstIterator<hkQsTransformf>::operator++();
+template BSTArrayIterator<BSTTuple<unsigned int, AnimationStanceFireLocationData<AnimationBoneTransform>>> & BSTArrayIterator<BSTTuple<unsigned int, AnimationStanceFireLocationData<AnimationBoneTransform>>>::operator++();
+template BSTArrayIterator<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>> & BSTArrayIterator<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>>::operator++();
 template bool TupleUtils::FirstObjectComparisonFunctor<unsigned int, AnimationStanceFireLocationData<AnimationBoneTransform>>::operator()(BSTTuple<unsigned int, AnimationStanceFireLocationData<AnimationBoneTransform>> const &, unsigned int const &) const;
 template unsigned int BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<AnimationBoneTransform>>, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>, BSTArrayHeapAllocator>::AddUninitialized();
@@ -111,25 +117,8 @@ template BSTArrayIterator<BSTTuple<unsigned int, AnimationStanceFireLocationData
 template BSTArrayConstIterator<hkQsTransformf> BSTArray<hkQsTransformf, BSTAlignedHeapArrayAllocator<16>::Allocator>::end() const;
 
 #ifdef BETAVERSION
-template void NiBinaryStreamSave<AnimationBoneTransform>(NiBinaryStream &, AnimationBoneTransform const *, unsigned int);
 template void NiBinaryStreamSave<NiPoint3>(NiBinaryStream &, NiPoint3 const *, unsigned int);
 template void NiStreamSaveBinary<char const>(NiBinaryStream &, char const &);
-template void NiStreamSaveBinary<AnimationBoneTransform const>(NiBinaryStream &, AnimationBoneTransform const &);
 template void NiStreamSaveBinary<NiPoint3 const>(NiBinaryStream &, NiPoint3 const &);
-template void NiStreamSaveBinary<AnimationBoneTransform>(NiBinaryStream &, AnimationBoneTransform &);
 template void NiStreamSaveBinary<NiPoint3>(NiBinaryStream &, NiPoint3 &);
-template BSTArrayConstIterator<BSTTuple<unsigned int, AnimationStanceNodeLocationData<AnimationBoneTransform>>>::BSTArrayConstIterator(BSTTuple<unsigned int, AnimationStanceNodeLocationData<AnimationBoneTransform>> const *);
-template TupleUtils::FirstObjectComparisonFunctor<unsigned int, AnimationStanceNodeLocationData<AnimationBoneTransform>>::FirstObjectComparisonFunctor();
-template BSTArrayConstIterator<BSTTuple<unsigned int, AnimationStanceNodeLocationData<AnimationBoneTransform>>>::~BSTArrayConstIterator();
-template bool BSTArrayConstIterator<BSTTuple<unsigned int, AnimationStanceNodeLocationData<AnimationBoneTransform>>>::operator!=(BSTArrayConstIterator<BSTTuple<unsigned int, AnimationStanceNodeLocationData<AnimationBoneTransform>>> const &) const;
-template BSTTuple<unsigned int, AnimationStanceNodeLocationData<AnimationBoneTransform>> const & BSTArray<BSTTuple<unsigned int, AnimationStanceNodeLocationData<AnimationBoneTransform>>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
-template bool TupleUtils::FirstObjectComparisonFunctor<unsigned int, AnimationStanceNodeLocationData<AnimationBoneTransform>>::operator()(BSTTuple<unsigned int, AnimationStanceNodeLocationData<AnimationBoneTransform>> const &, unsigned int const &) const;
-template BSTArrayConstIterator<BSTTuple<unsigned int, AnimationStanceFireLocationData<AnimationBoneTransform>>> BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<AnimationBoneTransform>>, BSTArrayHeapAllocator>::begin() const;
-template BSTArrayConstIterator<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>> BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>, BSTArrayHeapAllocator>::begin() const;
-template BSTArrayConstIterator<BSTTuple<unsigned int, AnimationStanceNodeLocationData<AnimationBoneTransform>>> BSTArray<BSTTuple<unsigned int, AnimationStanceNodeLocationData<AnimationBoneTransform>>, BSTArrayHeapAllocator>::begin() const;
-template BSTArrayConstIterator<BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>>> BSTArray<BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>>, BSTArrayHeapAllocator>::begin() const;
-template BSTArrayConstIterator<BSTTuple<unsigned int, AnimationStanceFireLocationData<AnimationBoneTransform>>> BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<AnimationBoneTransform>>, BSTArrayHeapAllocator>::end() const;
-template BSTArrayConstIterator<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>> BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>, BSTArrayHeapAllocator>::end() const;
-template BSTArrayConstIterator<BSTTuple<unsigned int, AnimationStanceNodeLocationData<AnimationBoneTransform>>> BSTArray<BSTTuple<unsigned int, AnimationStanceNodeLocationData<AnimationBoneTransform>>, BSTArrayHeapAllocator>::end() const;
-template BSTArrayConstIterator<BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>>> BSTArray<BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>>, BSTArrayHeapAllocator>::end() const;
 #endif

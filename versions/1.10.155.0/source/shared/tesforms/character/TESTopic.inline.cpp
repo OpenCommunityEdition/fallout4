@@ -87,6 +87,8 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<TESTopic *, unsigned i
 template bool BSTObjectArena<TESTopicInfo *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator==(BSTObjectArena<TESTopicInfo *, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template bool BSTObjectArena<TESTopicInfo *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator!=(BSTObjectArena<TESTopicInfo *, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template TESTopicInfo *& BSTArray<TESTopicInfo *, BSScrapArrayAllocator>::operator[](unsigned int);
+template TESTopicInfo *& BSTObjectArena<TESTopicInfo *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
+template BSTObjectArena<TESTopicInfo *, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<TESTopicInfo *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
 template bool BSTScatterTableKernel<BSTScatterTableTraits<TESTopic *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESTopic *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESTopic *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor::operator()(TESTopic *const &, unsigned int const &) const;
 template unsigned int BSTArray<TESTopicInfo *, BSTArrayHeapAllocator>::Add(TESTopicInfo *const &);
 template unsigned int BSTObjectArena<TESTopicInfo *, BSTObjectArenaScrapAlloc, 32>::Add(TESTopicInfo *const &);

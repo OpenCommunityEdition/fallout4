@@ -1132,51 +1132,6 @@ ViewMatrix3DPrimitive* Render_ViewMatrix3DPrimitive_ctor(ViewMatrix3DPrimitive* 
 }
 }   // namespace f4m_142398bd0
 
-// @f4 0x142398cb0
-// Scaleform::ArrayDataBase<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry,Scaleform::AllocatorLH<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry,2>,Scaleform::ArrayDefaultPolicy>::~Ar   sf_array.h:94
-namespace f4m_142398cc0 {
-extern "C" void Scaleform_RefCountImpl_Release(void* ptr);
-extern "C" void MatrixPoolImpl_DataHeader_Release(void* ptr);
-extern "C" void* Scaleform_Memory_pGlobalHeap;
-extern "C" uint8_t MatrixPoolImpl_HMatrix_NullHandle[];
-
-struct Cls_142398cc0 {
-    void* begin;
-    uint64_t count;
-};
-
-struct Elem_142398cc0 {
-    void* unk00;
-    void* unk08;
-};
-
-extern "C" void Scaleform_ArrayDataBase_dtor(Cls_142398cc0* self)
-{
-    Elem_142398cc0* cur = reinterpret_cast<Elem_142398cc0*>(
-        reinterpret_cast<uint8_t*>(self->begin) + (self->count << 4) - 0x10);
-    uint64_t n = self->count;
-    if (n != 0) {
-        void* sentinel = MatrixPoolImpl_HMatrix_NullHandle;
-        do {
-            void* p = cur->unk08;
-            if (p != nullptr) {
-                Scaleform_RefCountImpl_Release(p);
-            }
-            void* q = cur->unk00;
-            if (q != sentinel) {
-                MatrixPoolImpl_DataHeader_Release(*reinterpret_cast<void**>(q));
-            }
-            --cur;
-            --n;
-        } while (n != 0);
-    }
-    void* mgr = Scaleform_Memory_pGlobalHeap;
-    void* data = self->begin;
-    void** vtbl = *reinterpret_cast<void***>(mgr);
-    reinterpret_cast<void(*)(void*, void*)>(vtbl[0xc])(mgr, data);
-}
-}   // namespace f4m_142398cc0
-
 // @f4 0x142398e60
 // Scaleform::Render::BlendModeBundle::~BlendModeBundle
 namespace f4m_142398e70 {
@@ -1426,28 +1381,6 @@ void Render_FilterPrimitive_dtor(Object* apThis)
 	Render_CacheablePrimitive_dtor(apThis);
 }
 }   // namespace f4m_142399000
-
-// @f4 0x142399020
-// Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry::~InstanceEntry
-namespace f4m_142399030 {
-// src: reasoned name from the vtable-style sentinel compare and the two call sites
-extern "C" void Scaleform_RefCountImpl_Release(void* arg);
-extern "C" void MatrixPoolImpl_DataHeader_Release(void* arg);
-extern "C" char MatrixPoolImpl_HMatrix_NullHandle;
-
-struct TrackedHandle {
-    void* handle;   // offset 0
-    void* owner;    // offset 8
-};
-
-void ReleaseTrackedHandle(TrackedHandle* self)
-{
-    if (self->owner)
-        Scaleform_RefCountImpl_Release(self->owner);
-    if (self->handle != &MatrixPoolImpl_HMatrix_NullHandle)
-        MatrixPoolImpl_DataHeader_Release(*(void**)self->handle);
-}
-}   // namespace f4m_142399030
 
 // @f4 0x142399060
 // Scaleform::Render::MaskBundle::~MaskBundle
@@ -1939,33 +1872,6 @@ ResourceOwner* ResourceOwner::Render_FilterPrimitive_scalar_deleting_destructor(
 }
 }   // namespace f4m_1423999c0
 
-// @f4 0x142399a00
-// Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry::`scalar deleting destructor'
-namespace f4m_142399a10 {
-uint64_t op_delete(uint64_t);
-uint64_t MatrixPoolImpl_DataHeader_Release(uint64_t);
-uint64_t Scaleform_RefCountImpl_Release(uint64_t);
-
-extern unsigned char MatrixPoolImpl_HMatrix_NullHandle[];
-
-uint64_t ComplexPrimitiveBundle_InstanceEntry_scalar_deleting_destructor(uint64_t arg1, uint32_t arg2)
-{
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    if (!(value131 == 0)) {
-        Scaleform_RefCountImpl_Release(value131);
-    }
-    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(arg1);
-    if (!(value291 == reinterpret_cast<uintptr_t>(MatrixPoolImpl_HMatrix_NullHandle))) {
-        const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value291);
-        MatrixPoolImpl_DataHeader_Release(value441);
-    }
-    if (!((static_cast<uint8_t>(arg2) & 1) == 0)) {
-        op_delete(arg1);
-    }
-    return arg1;
-}
-}   // namespace f4m_142399a10
-
 // @f4 0x142399a50
 // Scaleform::Render::MaskBundle::`scalar deleting destructor'
 namespace f4m_142399a60 {
@@ -2391,36 +2297,6 @@ void** Render_SKI_ViewMatrix3D_scalar_deleting_destructor(void** apThis, unsigne
 }
 }   // namespace f4m_142399e10
 
-// @f4 0x142399e30
-// Scaleform::Render::SortKeyInterface::`scalar deleting destructor'
-namespace f4m_142399e40 {
-extern void* DAT_142f008a0[];
-void FreeDefaultAlignedAllocation(void* apMemory);
-
-void** Render_SortKeyInterface_scalar_deleting_destructor(void** apThis, unsigned int auiFlags)
-{
-	*apThis = DAT_142f008a0;
-	if (auiFlags & 1)
-		FreeDefaultAlignedAllocation(apThis);
-	return apThis;
-}
-}   // namespace f4m_142399e40
-
-// @f4 0x142399e60
-// Scaleform::Render::SortKeyInterface_RefCountImpl::`scalar deleting destructor'
-namespace f4m_142399e70 {
-extern void* DAT_142f008a0[];
-void FreeDefaultAlignedAllocation(void* apMemory);
-
-void** Render_SortKeyInterface_RefCountImpl_scalar_deleting_destructor(void** apThis, unsigned int auiFlags)
-{
-	*apThis = DAT_142f008a0;
-	if (auiFlags & 1)
-		FreeDefaultAlignedAllocation(apThis);
-	return apThis;
-}
-}   // namespace f4m_142399e70
-
 // @f4 0x142399e90
 // Scaleform::Render::UserDataBundle::`scalar deleting destructor'
 namespace f4m_142399ea0 {
@@ -2742,72 +2618,6 @@ void Scaleform_ConstructorMov_Construct(ResourceBinding* destination, const Reso
     new (destination) ResourceBinding(source);
 }
 }   // namespace f4m_14239a260
-
-// @f4 0x14239a2f0
-// Scaleform::ConstructorMov<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry>::Destruct   sf_allocator.h:359
-namespace f4m_14239a300 {
-uint64_t MatrixPoolImpl_DataHeader_Release(uint64_t);
-uint64_t Scaleform_RefCountImpl_Release(uint64_t);
-
-extern unsigned char MatrixPoolImpl_HMatrix_NullHandle[];
-
-uint64_t Scaleform_ConstructorMov_Destruct(uint64_t arg1)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    if (value1 == 0) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
-        if (value2 == reinterpret_cast<uintptr_t>(MatrixPoolImpl_HMatrix_NullHandle)) {
-            return reinterpret_cast<uintptr_t>(MatrixPoolImpl_HMatrix_NullHandle);
-        }
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2);
-        return MatrixPoolImpl_DataHeader_Release(value3);
-    }
-    Scaleform_RefCountImpl_Release(value1);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1);
-    if (value3 == reinterpret_cast<uintptr_t>(MatrixPoolImpl_HMatrix_NullHandle)) {
-        return reinterpret_cast<uintptr_t>(MatrixPoolImpl_HMatrix_NullHandle);
-    }
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);
-    return MatrixPoolImpl_DataHeader_Release(value4);
-}
-}   // namespace f4m_14239a300
-
-// @f4 0x14239a340
-// Scaleform::ConstructorMov<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry>::DestructArray   sf_allocator.h:365
-namespace f4m_14239a350 {
-// An array of 16-byte entries destroyed from the last to the first: each entry releases its object at +8 (when
-// set) and then its shared data block at +0 unless it is the global empty block.
-struct SharedData_14239a350
-{
-	void* m_payload;
-};
-
-void Scaleform_RefCountImpl_Release(void* a_object);
-void MatrixPoolImpl_DataHeader_Release(void* a_payload);
-
-extern SharedData_14239a350 MatrixPoolImpl_HMatrix_NullHandle;
-
-struct Entry_14239a350
-{
-	SharedData_14239a350* m_data;
-	void* m_object;
-
-	~Entry_14239a350()
-	{
-		if (m_object)
-			Scaleform_RefCountImpl_Release(m_object);
-		if (m_data != &MatrixPoolImpl_HMatrix_NullHandle)
-			MatrixPoolImpl_DataHeader_Release(m_data->m_payload);
-	}
-};
-
-void Scaleform_ConstructorMov_DestructArray(Entry_14239a350* a_entries, unsigned long long a_count)
-{
-	a_entries += a_count - 1;
-	for (unsigned long long i = 0; i < a_count; ++i, --a_entries)
-		a_entries->~Entry_14239a350();
-}
-}   // namespace f4m_14239a350
 
 // @f4 0x14239a3b0
 // Scaleform::Render::BlendModeBundle::Draw   render_primitivebundle.h:183
@@ -4949,43 +4759,6 @@ void* Render_RenderQueueProcessor_GetMeshCache(UnkObject* self) {
 }
 }   // namespace f4m_14239aaa0
 
-// @f4 0x14239aab0
-// Scaleform::Render::SortKey::GetPrimitiveFill   render_bundle.h:245
-namespace f4m_14239aac0 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
-};
-
-void* Render_SortKey_GetPrimitiveFill(UnkObject* self) {
-    return self->unk08;
-}
-}   // namespace f4m_14239aac0
-
-// @f4 0x14239aac0
-// Scaleform::Render::RenderQueueProcessor::GetQueuePrepareFilter   render_queue.h:213
-namespace f4m_14239aad0 {
-struct Record_14239aad0
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-};
-int Render_RenderQueueProcessor_GetQueuePrepareFilter(const Record_14239aad0* record)
-{
-    return record->unk2c;
-}
-}   // namespace f4m_14239aad0
-
 // @f4 0x14239aad0
 // Scaleform::Render::SKI_BlendMode::GetRangeTransition   render_primitivebundle.cpp:547
 namespace f4m_14239aae0 {
@@ -5536,115 +5309,6 @@ void Render_PrimitiveBundle_RemoveEntries(unsigned __int64 auiArg0, unsigned __i
 	Render_Bundle_RemoveEntries(auiArg0, auiArg1, auiArg2);
 }
 }   // namespace f4m_14239b190
-
-// @f4 0x14239b1c0
-// Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry,Scaleform::AllocatorLH<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry,2>,Scaleform::ArrayDe   sf_array.h:558
-namespace f4m_14239b1d0 {
-typedef unsigned long long uint64_t;
-typedef long long int64_t;
-typedef unsigned long long size_t;
-
-extern void Scaleform_ConstructorMov_DestructArray(uint64_t, uint64_t);
-extern void Scaleform_ArrayDataBase_ResizeNoConstruct(uint64_t, uint64_t, uint64_t);
-extern "C" void * memmove(void *, const void *, size_t);
-
-void Scaleform_ArrayBase_RemoveMultipleAt(int64_t *argument1,int64_t argument2,int64_t argument3)
-{
-  if (argument1[1] == argument3) {
-    Scaleform_ArrayDataBase_ResizeNoConstruct((uint64_t)(argument1), (uint64_t)(argument1), (uint64_t)(0));
-    return;
-  }
-  Scaleform_ConstructorMov_DestructArray((uint64_t)(*argument1 + argument2 * 0x10), (uint64_t)(argument3));
-  memmove((void *)(*argument1 + argument2 * 0x10), (const void *)((argument2 + argument3) * 0x10 + *argument1), (size_t)(((argument1[1] - argument2) - argument3) * 0x10));
-  argument1[1] = argument1[1] - argument3;
-  return;
-}
-}   // namespace f4m_14239b1d0
-
-// @f4 0x14239b300
-// Scaleform::ArrayData<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry,Scaleform::AllocatorLH<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry,2>,Scaleform::ArrayDefaultPolicy>::Resize   sf_array.h:234
-namespace f4m_14239b310 {
-struct Entry
-{
-    void* unknown000;
-    uint64_t unknown008;
-};
-
-struct Object
-{
-    Entry* entries;
-    uint64_t count;
-};
-
-extern unsigned char MatrixPoolImpl_HMatrix_NullHandle[];
-
-void Scaleform_ArrayDataBase_ResizeNoConstruct(Object* object, Object* other, uint64_t count);
-
-void Scaleform_ArrayData_Resize(Object* object, uint64_t count)
-{
-    uint64_t oldCount = object->count;
-    Scaleform_ArrayDataBase_ResizeNoConstruct(object, object, count);
-    if (count > oldCount)
-    {
-        Entry* entry = object->entries + oldCount;
-        count -= oldCount;
-        while (count != 0)
-        {
-            if (entry)
-            {
-                entry->unknown000 = &MatrixPoolImpl_HMatrix_NullHandle;
-                entry->unknown008 = 0;
-            }
-            ++entry;
-            --count;
-        }
-    }
-}
-}   // namespace f4m_14239b310
-
-// @f4 0x14239b370
-// Scaleform::ArrayDataBase<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry,Scaleform::AllocatorLH<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry,2>,Scaleform::ArrayDefaultPolicy>::Res   sf_array.h:176
-namespace f4m_14239b380 {
-// A 16-byte entry.
-struct Entry_14239b380
-{
-    uint64_t unk00;
-    uint64_t unk08;
-};
-
-void Scaleform_ConstructorMov_DestructArray(Entry_14239b380* entries, uint64_t count); // destroys entries, last to first
-
-struct Allocator_14239b380;
-
-// A resizable array of 16-byte entries.
-struct Array_14239b380
-{
-    void Scaleform_ArrayDataBase_ResizeNoConstruct(Allocator_14239b380* allocator, uint64_t newSize);
-    void Scaleform_ArrayDataBase_Reserve(Allocator_14239b380* allocator, uint64_t capacity); // reallocates the storage
-
-    Entry_14239b380* data;     // 0x00
-    uint64_t         size;     // 0x08
-    uint64_t         capacity; // 0x10
-};
-
-// Resizes the array, destroying removed entries and shrinking or growing the storage as needed.
-void Array_14239b380::Scaleform_ArrayDataBase_ResizeNoConstruct(Allocator_14239b380* allocator, uint64_t newSize)
-{
-    if (newSize < size)
-    {
-        Scaleform_ConstructorMov_DestructArray(data + newSize, size - newSize);
-        if (newSize < capacity >> 1)
-        {
-            Scaleform_ArrayDataBase_Reserve(allocator, newSize);
-        }
-    }
-    else if (newSize > capacity)
-    {
-        Scaleform_ArrayDataBase_Reserve(allocator, newSize + (newSize >> 2));
-    }
-    size = newSize;
-}
-}   // namespace f4m_14239b380
 
 // @f4 0x14239b410
 // Scaleform::Render::BundleEntry::SetBundle   render_bundle.h:590

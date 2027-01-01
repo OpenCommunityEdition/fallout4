@@ -136,43 +136,6 @@ void SIF_SIFFileImageSource_dtor(SIFFileImageSource* source)
 }
 }   // namespace f4m_142422860
 
-// @f4 0x1424228a0
-// Scaleform::Render::ImageFileReader_Mixin<Scaleform::Render::SIF::FileReader,Scaleform::Render::ImageFileReader>::`scalar deleting destructor'
-namespace f4m_1424228b0 {
-extern void* DAT_142f1a740[];
-void FreeDefaultAlignedAllocation(void* apMemory);
-
-void** Render_ImageFileReader_Mixin_scalar_deleting_destructor(void** apThis, unsigned int auiFlags)
-{
-	*apThis = DAT_142f1a740;
-	if (auiFlags & 1)
-		FreeDefaultAlignedAllocation(apThis);
-	return apThis;
-}
-}   // namespace f4m_1424228b0
-
-// @f4 0x1424228d0
-// Scaleform::Render::SIF::FileReader::`scalar deleting destructor'
-namespace f4m_1424228e0 {
-extern char DAT_142f1a740;
-
-// Frees an allocation made by the aligned allocator (src: reasoned name, mangled symbol in the executable).
-void FreeDefaultAlignedAllocation(void* memory);
-
-// Stand-in for a heap-allocated object whose first pointer is a table address.
-struct FUN_1424228e0_Object {
-	void** table;
-};
-
-void* SIF_FileReader_scalar_deleting_destructor(FUN_1424228e0_Object* object, unsigned char flags)
-{
-	object->table = (void**)&DAT_142f1a740;
-	if (flags & 1)
-		FreeDefaultAlignedAllocation(object);
-	return object;
-}
-}   // namespace f4m_1424228e0
-
 // @f4 0x142422980
 // Scaleform::Render::SIF::SIFFileImageSource::Decode   sif_imagereader.cpp:69
 namespace f4m_142422990 {

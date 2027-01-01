@@ -219,39 +219,3 @@ bool lambda_dd3fcfe4_op_call(Source14211c190* source, MatchTarget14211c190** tar
     return *source->flag == 0;
 }
 }   // namespace f4m_14211c190
-
-// @f4 0x142b15c00
-// `dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''   niquaternion.inl:220
-namespace f4m_142b15c10 {
-// Two tuning constants and the slot the derived value is written back to.
-extern float DAT_142d055b0;
-extern float DAT_142d055b4;
-extern float ISQRT_ADDITIVE_CONSTANT_f;
-
-// Divides the second constant by the square root of the first and stores the result.
-void init_ISQRT_ADDITIVE_CONSTANT() {
-    ISQRT_ADDITIVE_CONSTANT_f = DAT_142d055b4 / sqrtf(DAT_142d055b0);
-}
-}   // namespace f4m_142b15c10
-
-// @f4 0x142b15c20
-// `dynamic initializer for 'ISQRT_FACTOR''   niquaternion.inl:222
-namespace f4m_142b15c30 {
-extern "C" float DAT_142d055b0;
-extern "C" float DAT_142c5d278;
-extern "C" float DAT_142d055b4;
-extern "C" float ISQRT_FACTOR_f;
-
-void init_ISQRT_FACTOR()
-{
-    float val1 = DAT_142d055b0;
-    float val2 = DAT_142c5d278;
-    float val3 = DAT_142d055b4;
-
-    float sqrt_val = std::sqrt(val1);
-    float product = sqrt_val * val1;
-    float result = (val2 / product) * val3;
-
-    ISQRT_FACTOR_f = result;
-}
-}   // namespace f4m_142b15c30

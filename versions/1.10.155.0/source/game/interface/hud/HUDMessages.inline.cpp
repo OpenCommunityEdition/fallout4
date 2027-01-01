@@ -2,6 +2,8 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) CanDisplayNextHUDMessage;
 class __declspec(dllexport) HasHUDMessagesEvent;
+namespace Scaleform { namespace GFx { class __declspec(dllexport) Value; } }
+class __declspec(dllexport) BSGFxObject;
 
 #include <memory>
 #include "bscore/bstarray.h"
@@ -14,9 +16,11 @@ class __declspec(dllexport) HasHUDMessagesEvent;
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmenu/components/bsgfxfunctionhandler.h"
+#include "bsmenu/components/bsgfxobject.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/interface/hud/hudevents.h"
+#include "scaleform/gfx/gfx_player.h"
 
 template void BSTArray<BSTEventSink<ClearHUDMessagesEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<ClearHUDMessagesEvent> *const &>(unsigned int, unsigned int, BSTEventSink<ClearHUDMessagesEvent> *const &);
 template void BSTArray<BSTEventSink<BSTValueRequestEvent<CanDisplayNextHUDMessage>> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BSTValueRequestEvent<CanDisplayNextHUDMessage>> *const &>(unsigned int, unsigned int, BSTEventSink<BSTValueRequestEvent<CanDisplayNextHUDMessage>> *const &);
@@ -333,6 +337,16 @@ template BSTEventSink<HUDMessageDisplayDataEvent> *const & BSTArray<BSTEventSink
 template BSTEventSink<HUDQuestVaultBoySwfName> *const & BSTArray<BSTEventSink<HUDQuestVaultBoySwfName> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<HasHUDMessagesEvent> *const & BSTArray<BSTEventSink<HasHUDMessagesEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<ShowingFeaturedItemVaultBoyEvent> *const & BSTArray<BSTEventSink<ShowingFeaturedItemVaultBoyEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<BSTValueRequestEvent<HUDMessageDisplayDataEvent>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<HUDMessageDisplayDataEvent>> *>::operator*() const;
+template BSTEventSink<BSTValueRequestEvent<HUDQuestVaultBoySwfName>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<HUDQuestVaultBoySwfName>> *>::operator*() const;
+template BSTEventSink<BSTValueRequestEvent<ShowingFeaturedItemVaultBoyEvent>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ShowingFeaturedItemVaultBoyEvent>> *>::operator*() const;
+template BSTEventSink<CanDisplayNextHUDMessage> *& BSTArrayIterator<BSTEventSink<CanDisplayNextHUDMessage> *>::operator*() const;
+template BSTEventSink<HasHUDMessagesEvent> *& BSTArrayIterator<BSTEventSink<HasHUDMessagesEvent> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<HUDMessageDisplayDataEvent>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<HUDMessageDisplayDataEvent>> *>::operator++();
+template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<HUDQuestVaultBoySwfName>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<HUDQuestVaultBoySwfName>> *>::operator++();
+template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ShowingFeaturedItemVaultBoyEvent>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ShowingFeaturedItemVaultBoyEvent>> *>::operator++();
+template BSTArrayIterator<BSTEventSink<CanDisplayNextHUDMessage> *> & BSTArrayIterator<BSTEventSink<CanDisplayNextHUDMessage> *>::operator++();
+template BSTArrayIterator<BSTEventSink<HasHUDMessagesEvent> *> & BSTArrayIterator<BSTEventSink<HasHUDMessagesEvent> *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<ClearHUDMessagesEvent> *, BSTEventSink<ClearHUDMessagesEvent> *>::operator()(BSTEventSink<ClearHUDMessagesEvent> *const &, BSTEventSink<ClearHUDMessagesEvent> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<CanDisplayNextHUDMessage>> *, BSTEventSink<BSTValueRequestEvent<CanDisplayNextHUDMessage>> *>::operator()(BSTEventSink<BSTValueRequestEvent<CanDisplayNextHUDMessage>> *const &, BSTEventSink<BSTValueRequestEvent<CanDisplayNextHUDMessage>> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<HUDMessageDisplayDataEvent>> *, BSTEventSink<BSTValueRequestEvent<HUDMessageDisplayDataEvent>> *>::operator()(BSTEventSink<BSTValueRequestEvent<HUDMessageDisplayDataEvent>> *const &, BSTEventSink<BSTValueRequestEvent<HUDMessageDisplayDataEvent>> *const &) const;

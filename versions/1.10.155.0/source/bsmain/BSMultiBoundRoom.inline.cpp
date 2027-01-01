@@ -1,7 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSMultiBoundRoom.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSMultiBoundRoom;
+
 #include "bscore/bstarray.h"
 #include "bsmain/bsmultibound.h"
+#include "bsmain/bsmultiboundroom.h"
 #include "bsmain/bsocclusionshape.h"
 #include "bsmain/bsportal.h"
 #include "bsshader/bslight.h"

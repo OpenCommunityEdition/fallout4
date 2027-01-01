@@ -1,11 +1,16 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSAudioManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSSoundInfo;
+namespace BSAudioUtil { struct __declspec(dllexport) MasterVolumeChangedEvent; }
+class __declspec(dllexport) SoundMessageList;
+class __declspec(dllexport) SoundMessageStack;
+class __declspec(dllexport) BSAudioManager;
 class __declspec(dllexport) BSAudio;
+class __declspec(dllexport) BSGameSound;
 class __declspec(dllexport) BSAudioListener;
 class __declspec(dllexport) BSSoundMessage;
+class __declspec(dllexport) BSISoundOutputModel;
 class __declspec(dllexport) BSAudioDataSrcBase;
-class __declspec(dllexport) SoundMessageStack;
 
 #include "bsaudio/bsaudio.h"
 #include "bsaudio/bsaudiodatasrc.h"
@@ -37,6 +42,7 @@ class __declspec(dllexport) SoundMessageStack;
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
+#include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
@@ -355,6 +361,7 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, NiPointe
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSISoundOutputModel const *, float, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSISoundOutputModel const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSISoundOutputModel const *, float, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(float const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject const *, BSISoundOutputModel const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject const *, BSISoundOutputModel const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(BSISoundOutputModel const *const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject const *, NiPoint3, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject const *, NiPoint3, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(NiPoint3 const &);
+template bool BSTSmartPointer<BSAudioDataSrcBase, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
 template bool BSTObjectArena<BSGameSound *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator==(BSTObjectArena<BSGameSound *, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template bool BSTArrayConstIterator<BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent> *> const &) const;
 template bool BSTArrayConstIterator<BSTSmallArray<unsigned int, 2> *>::operator!=(BSTArrayConstIterator<BSTSmallArray<unsigned int, 2> *> const &) const;
@@ -367,6 +374,25 @@ template bool BSTObjectArena<BSGameSound *, BSTObjectArenaScrapAlloc, 32>::Itera
 template BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent> *const & BSTArray<BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTSmallArray<unsigned int, 2> *const & BSTArray<BSTSmallArray<unsigned int, 2> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSGameSound *& BSTArray<BSGameSound *, BSScrapArrayAllocator>::operator[](unsigned int);
+template BSAudioDataSrcBase * BSTSmartPointer<BSAudioDataSrcBase, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template BSGameSound *const & BSTArrayConstIterator<BSGameSound *>::operator*() const;
+template BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent> *& BSTArrayIterator<BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent> *>::operator*() const;
+template BSTSmallArray<unsigned int, 2> *& BSTArrayIterator<BSTSmallArray<unsigned int, 2> *>::operator*() const;
+template BSGameSound *& BSTArrayIterator<BSGameSound *>::operator*() const;
+template BSGameSound *const & BSTListConstIterator<BSGameSound *>::operator*() const;
+template BSGameSound *& BSTListIterator<BSGameSound *>::operator*() const;
+template BSGameSound *& BSTObjectArena<BSGameSound *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
+template BSTArrayConstIterator<BSGameSound *> & BSTArrayConstIterator<BSGameSound *>::operator++();
+template BSTArrayIterator<BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent> *> & BSTArrayIterator<BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent> *>::operator++();
+template BSTArrayIterator<BSTSmallArray<unsigned int, 2> *> & BSTArrayIterator<BSTSmallArray<unsigned int, 2> *>::operator++();
+template BSTArrayIterator<BSGameSound *> & BSTArrayIterator<BSGameSound *>::operator++();
+template BSTListConstIterator<BSGameSound *> & BSTListConstIterator<BSGameSound *>::operator++();
+template BSTListIterator<BSGameSound *> & BSTListIterator<BSGameSound *>::operator++();
+template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSGameSound *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSGameSound *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSGameSound *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSGameSound *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();
+template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSMultisound *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSMultisound *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSMultisound *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSMultisound *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();
+template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, NiPointer<NiAVObject>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<NiAVObject>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<unsigned int, NiPointer<NiAVObject>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<NiAVObject>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();
+template BSTObjectArena<BSGameSound *, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BSGameSound *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
+template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, NiPointer<NiAVObject>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<NiAVObject>, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator const & BSTScatterTableBase<BSTScatterTableTraits<unsigned int, NiPointer<NiAVObject>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<NiAVObject>, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::operator++();
 template BSContainer::ForEachResult BSContainer::ArrayElementDeleter<BSTSmallArray<unsigned int, 2>>::operator()(BSTSmallArray<unsigned int, 2> *);
 template bool ArrayEqualFunctor<BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent> *, BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent> *>::operator()(BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent> *const &, BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent> *const &) const;
 template bool ArrayEqualFunctor<BSTSmallArray<unsigned int, 2> *, BSTSmallArray<unsigned int, 2> *>::operator()(BSTSmallArray<unsigned int, 2> *const &, BSTSmallArray<unsigned int, 2> *const &) const;
@@ -578,6 +604,8 @@ template NiAVObject const *const & BSTScatterTableEntry<NiAVObject const *, NiPo
 template BSFixedString const & BSTScatterTableEntry<BSFixedString, IBSTCreator<BSAudio> const *, ::BSTScatterTableDefaultKVStorage>::QKey() const;
 template BSGameSound *const & BSTScrapSet<BSGameSound *>::Entry::QKey() const;
 template BSTBTreePolicy<BSGameSound *, BSGameSound *, BSTScrapSet<BSGameSound *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node * BSTBTreePolicy<BSGameSound *, BSGameSound *, BSTScrapSet<BSGameSound *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::QLeftEntryNode(unsigned int) const;
+template struct Emit<BSTSmallArray<BSAudioMonitor::Request, 3> & (BSGameSound::*)(), &BSGameSound::QMonitors>;
+template struct Emit<const BSTSmallArray<BSAudioMonitor::Request, 3> & (BSGameSound::*)() const, &BSGameSound::QMonitors>;
 template BSTBTreePolicy<BSGameSound *, BSGameSound *, BSTScrapSet<BSGameSound *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node * BSTBTreePolicy<BSGameSound *, BSGameSound *, BSTScrapSet<BSGameSound *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::QRightEntryNode(unsigned int) const;
 template struct Emit<const NiPointer<NiAVObject> & (BSSoundMessage::*)() const, &BSSoundMessage::QSPData>;
 template unsigned int BSTHashMapBase<BSTHashMapTraits<unsigned int, BSGameSound *, BSTDefaultScatterTable<unsigned int, BSGameSound *>>>::QSize() const;

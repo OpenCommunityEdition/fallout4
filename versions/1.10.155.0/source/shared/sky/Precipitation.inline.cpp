@@ -5,6 +5,7 @@ namespace DirectX { struct __declspec(dllexport) XMFLOAT4A; }
 namespace DirectX { struct __declspec(dllexport) XMFLOAT4X4; }
 namespace DirectX { struct __declspec(dllexport) XMFLOAT4X4A; }
 class __declspec(dllexport) TESWeather;
+namespace BSGraphics { class __declspec(dllexport) Renderer; }
 class __declspec(dllexport) TESWaterSystem;
 class __declspec(dllexport) NiMatrix3;
 class __declspec(dllexport) NiCullingProcess;
@@ -12,6 +13,7 @@ class __declspec(dllexport) Main;
 
 #include "bscore/bstobjectarena.h"
 #include "bsdevices/xprefsettings.h"
+#include "bsgraphics/bsgraphicsrenderer.h"
 #include "bsmain/bscullingprocess.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
@@ -35,6 +37,7 @@ template BSTObjectArena<CullingJob::SubGroup, BSCullingGroup::CullerArenaAlloc, 
 template BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>::~BSTObjectArena();
 template NiPointer<BSGeometry> & NiPointer<BSGeometry>::operator=(NiPointer<BSGeometry> const &);
 template bool NiPointer<BSGeometry>::operator!=(NiPointer<BSGeometry> const &) const;
+template NiCamera & NiPointer<NiCamera>::operator*() const;
 template void BSTObjectArena<CullingJob::SubGroup, BSCullingGroup::CullerArenaAlloc, 16>::Clear(bool);
 template void BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>::Clear(bool);
 template void BSTObjectArena<CullingJob::SubGroup, BSCullingGroup::CullerArenaAlloc, 16>::ClearFront(bool);

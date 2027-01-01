@@ -2107,15 +2107,3 @@ void BSTEventSource_UnregisterSink(ObjectLists* lists, ListedObject* object)
     }
 }
 }   // namespace f4m_14035b3d0
-
-// @f4 0x1429c6680
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429c6690 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor_2(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor_2(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429c6690

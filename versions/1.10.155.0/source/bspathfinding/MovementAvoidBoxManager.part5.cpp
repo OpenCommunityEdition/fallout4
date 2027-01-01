@@ -323,24 +323,6 @@ MovementAvoidBoxOperation::MovementAvoidBoxOperation(unsigned int aiSenderID, Mo
 }
 }   // namespace f4m_142531780
 
-// @f4 0x1425317d0
-// MovementAvoidBoxQuery::MovementAvoidBoxQuery   movementavoidboxquery.h:64
-namespace f4m_1425317e0 {
-void BSPathingLocation_ctor(void* object, const void* source);
-
-// Copies the common part from the source (BSPathingLocation_ctor) and the three 32-bit values at +0x30; returns the object.
-char* MovementAvoidBoxQuery_ctor(char* object, const char* source)
-{
-    BSPathingLocation_ctor(object, source);
-    uint32_t* target = reinterpret_cast<uint32_t*>(object + 0x30);
-    const uint32_t* values = reinterpret_cast<const uint32_t*>(source + 0x30);
-    target[0] = values[0];
-    target[1] = values[1];
-    target[2] = values[2];
-    return object;
-}
-}   // namespace f4m_1425317e0
-
 // @f4 0x142531830
 // BSTArray<MovementAvoidBoxOperation,BSTArrayHeapAllocator>::~BSTArray<MovementAvoidBoxOperation,BSTArrayHeapAllocator>   bstarray.inl:155
 namespace f4m_142531840 {

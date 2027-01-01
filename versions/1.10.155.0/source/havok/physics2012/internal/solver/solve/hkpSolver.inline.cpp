@@ -1,6 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkpSolver.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+class __declspec(dllexport) hkp1Lin2AngJacobian;
+#endif
+
+#ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/math/matrix/hkmatrix6f.h"
@@ -27,6 +32,11 @@ template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+float (*phkMath_sqrt)(const float) = &hkMath::sqrt;
+void (*phkMath_prefetch128)(const void *) = &hkMath::prefetch128;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template void hkArrayUtil::construct<hkpConstraintChainMatrixTriple>(hkpConstraintChainMatrixTriple *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hkp1Lin2AngJacobian>(hkp1Lin2AngJacobian *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkpConstraintChainMatrixTriple>(hkpConstraintChainMatrixTriple *, int, hkTrait::TraitBool<0>);

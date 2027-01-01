@@ -33,6 +33,8 @@ template NiPointer<ActorKnowledge> & NiPointer<ActorKnowledge>::operator=(NiPoin
 template NiPointer<DetectionState> & NiPointer<DetectionState>::operator=(NiPointer<DetectionState> const &);
 template bool NiPointer<ActorKnowledge>::operator==(NiPointer<ActorKnowledge> const &) const;
 template bool BSTArrayConstIterator<NiPointer<DetectionState>>::operator!=(BSTArrayConstIterator<NiPointer<DetectionState>> const &) const;
+template NiPointer<DetectionState> const & BSTArrayConstIterator<NiPointer<DetectionState>>::operator*() const;
+template BSTArrayConstIterator<NiPointer<DetectionState>> & BSTArrayConstIterator<NiPointer<DetectionState>>::operator++();
 template bool ArrayEqualFunctor<NiPointer<ActorKnowledge>, NiPointer<ActorKnowledge>>::operator()(NiPointer<ActorKnowledge> const &, NiPointer<ActorKnowledge> const &) const;
 template unsigned int BSTArray<NiPointer<ActorKnowledge>, BSTArrayHeapAllocator>::Add(NiPointer<ActorKnowledge> const &);
 template unsigned int BSTArray<NiPointer<DetectionState>, BSTArrayHeapAllocator>::Add(NiPointer<DetectionState> const &);

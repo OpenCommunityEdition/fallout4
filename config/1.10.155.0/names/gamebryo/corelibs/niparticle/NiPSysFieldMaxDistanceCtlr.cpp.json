@@ -30,7 +30,6 @@
 "?NiPSysFieldMaxDistanceCtlr_InterpTargetIsCorrectType@f4m_141c725e0@@YA_NPEAUHost@1@PEAUArg2@1@@Z": "?InterpTargetIsCorrectType@NiPSysFieldMaxDistanceCtlr@@MEBA_NPEAVNiObjectNET@@@Z",
 "?NiPSysFieldMaxDistanceCtlr_SetTargetFloatValue@NiPSysFieldMaxDistanceCtlr@f4m_141c72690@@QEAAXM@Z": "?SetTargetFloatValue@NiPSysFieldMaxDistanceCtlr@@MEAAXM@Z",
 "?NiPSysFieldMaxDistanceCtlr_ms_RTTI@f4m_142af36a0@@3UTypeRegistration@1@A": "?ms_RTTI@NiPSysFieldMaxDistanceCtlr@@2VNiRTTI@@B",
-"?NiPSysFieldModifier_SetMaxDistance@f4m_141c72750@@YAXPEAUValueCache@1@M@Z": "?SetMaxDistance@NiPSysFieldModifier@@QEAAXM@Z",
 "?NiPSysModifierFloatCtlr_CopyMembers@f4m_141c723a0@@YAXPEAX00@Z": "?CopyMembers@NiPSysModifierFloatCtlr@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "?NiPSysModifierFloatCtlr_ctor@f4m_141c723a0@@YAXPEAX@Z": "??0NiPSysModifierFloatCtlr@@IEAA@XZ",
 "?NiPSysModifierFloatCtlr_ms_RTTI@f4m_142af36a0@@3UTypeInfo@1@A": "?ms_RTTI@NiPSysModifierFloatCtlr@@2VNiRTTI@@B",

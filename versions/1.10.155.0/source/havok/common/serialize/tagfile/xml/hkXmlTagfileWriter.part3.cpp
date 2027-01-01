@@ -271,17 +271,6 @@ void HandleMap::hkMapBase_reserve(hkMemoryAllocator& alloc, int numElements) {
 }
 }   // namespace f4m_1417f3540
 
-// @f4 0x1417f3ba0
-// hkArray<hkDataClass_MemberInfo,hkContainerTempAllocator>::setSize   hkarray.h:348
-namespace f4m_1417f3bb0 {
-struct hkDataClass_MemberInfo {
- void* field00; void* field08; void* field10; void* field18;
- hkDataClass_MemberInfo():field00(0),field08(0),field10(0),field18(0){}
-};
-// src: PC_PDB_2019 0x1417f3bb0
-void hkArray_setSize(hkArray<hkDataClass_MemberInfo,hkContainerTempAllocator>* self,int size){self->setSize(size);}
-}   // namespace f4m_1417f3bb0
-
 // @f4 0x1417f3c70
 // hkMap<hkDataObject_Handle,int,`anonymous namespace'::HandleOps,hkContainerHeapAllocator>::tryInsert   hkmap.h:243
 namespace f4m_1417f3c80 {

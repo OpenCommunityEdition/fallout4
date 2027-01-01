@@ -7,6 +7,11 @@
 #include "havok/common/base/math/vector/mx/hkmxvectorf.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/physics/internal/dynamics/solver/contact/mx/hknpmxcontactsolver.h"
+#include "havok/source/common/base/container/blockstream/hkblockstream.h"
+#include "havok/source/physics/internal/dynamics/solver/contact/mx/hknpmxcontactjacobian.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -15,6 +20,7 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+template hknpMxContactJacobianBase<1> const * hkBlockStream<unsigned char>::Reader::access<hknpMxContactJacobianBase<1>>();
 template struct Emit<void (*)(hkVector4f *, const hkVector4f *), &hkMxVectorf_Implementation::addMXV_MXV_MXV<1>>;
 template void hkMxVectorf_Implementation::addMXV_MXV_MXV<2>(hkVector4f *, hkVector4f const *);
 template void hkMxVectorf_Implementation::addMXV_MXV_MXV<3>(hkVector4f *, hkVector4f const *);
@@ -23,6 +29,7 @@ template struct Emit<void (*)(hkVector4f *, const hkVector4f &, const hkVector4f
 template void hkMxVectorf_Implementation::addMulMX_SS<2>(hkVector4f *, hkVector4f const &, hkVector4f const &);
 template void hkMxVectorf_Implementation::addMulMX_SS<3>(hkVector4f *, hkVector4f const &, hkVector4f const &);
 template void hkMxVectorf_Implementation::addMulMX_SS<4>(hkVector4f *, hkVector4f const &, hkVector4f const &);
+template hknpMxContactJacobianBase<1> const * hkBlockStream<unsigned char>::Reader::advanceAndAccessNext<hknpMxContactJacobianBase<1>>(int);
 template void hkMxVectorf<1>::dot<3>(hkMxVectorf<1> const &, hkMxRealf<1> &) const;
 template hkVector4f const & hkMatrix4f::getColumn<3>() const;
 template hkVector4f const & hkVector4f::getConstant<4>();
@@ -61,5 +68,11 @@ template struct Emit<void (*)(hkVector4f *, const hkVector4f *, const hkVector4f
 template void hkMxVectorf_Implementation::setMulH<2>(hkVector4f *, hkVector4f const *, hkVector4f const *);
 template void hkMxVectorf_Implementation::setMulH<3>(hkVector4f *, hkVector4f const *, hkVector4f const *);
 template void hkMxVectorf_Implementation::setMulSH<2>(hkVector4f *, hkVector4f const *, hkVector4f const &);
-template void hkMxVectorf_Implementation::setMulSH<3>(hkVector4f *, hkVector4f const *, hkVector4f const &);
-template void hkMxVectorf_Implementation::setMulSH<4>(hkVector4f *, hkVector4f const *, hkVector4f const &);
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+void (*phkMath_prefetch128)(const void *) = &hkMath::prefetch128;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+unsigned char (*phkMath_max2_unsigned_char_unsigned_char)(unsigned char, unsigned char) = &hkMath::max2<unsigned char, unsigned char>;
+#endif

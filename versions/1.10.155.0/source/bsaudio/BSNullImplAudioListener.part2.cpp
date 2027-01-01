@@ -121,26 +121,6 @@ BSAudioListener::BSAudioListener() : unk08(NiPoint3_ZERO), unk0c(DAT_145c08da4),
 }
 }   // namespace f4m_141af5090
 
-// @f4 0x141af5140
-// BSAudioListener::~BSAudioListener   bsaudiolistener.h:51
-namespace f4m_141af5150 {
-// src: RTTI
-class BSAudioListener
-{
-public:
-    BSAudioListener() {}
-    virtual ~BSAudioListener();
-
-    void BSAudioListener_dtor();
-};
-
-// Installs the class vtable (the body of an empty constructor or destructor).
-void BSAudioListener::BSAudioListener_dtor()
-{
-    this->BSAudioListener::BSAudioListener();
-}
-}   // namespace f4m_141af5150
-
 // @f4 0x141af5150
 // BSNullImplAudioListener::~BSNullImplAudioListener
 namespace f4m_141af5160 {
@@ -160,35 +140,6 @@ void BSAudioListener::BSNullImplAudioListener_dtor()
     this->BSAudioListener::BSAudioListener();
 }
 }   // namespace f4m_141af5160
-
-// @f4 0x141af5160
-// BSAudioListener::`scalar deleting destructor'
-namespace f4m_141af5170 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AVBSAudioListener@@)
-class BSAudioListener {
-public:
-    virtual ~BSAudioListener() {}
-};
-
-// src: RTTI (slot 0 of BSAudioListener's vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(BSAudioListener* object, unsigned int flags)
-{
-    object->BSAudioListener::~BSAudioListener();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_141af5170
 
 // @f4 0x141af51b0
 // BSNullImplAudioListener::`scalar deleting destructor'

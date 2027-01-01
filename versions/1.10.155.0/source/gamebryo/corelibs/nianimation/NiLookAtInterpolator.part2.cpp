@@ -99,59 +99,6 @@ NiObject* NiLookAtInterpolator::CreateClone(NiCloningProcess& kCloning)
 }
 }   // namespace f4m_141c3dfe0
 
-// @f4 0x141c3e4b0
-// NiLookAtInterpolator::CreateObject   nilookatinterpolator.cpp:359
-namespace f4m_141c3e4c0 {
-extern __declspec(thread) int32_t etMemContextS;
-struct MemoryContextScope {
-    MemoryContextScope(int32_t context) : saved(etMemContextS) { etMemContextS = context; }
-    ~MemoryContextScope() { etMemContextS = saved; }
-    int32_t saved;
-};
-
-struct MemAccess;
-class MemoryManager {
-public:
-    friend struct MemAccess;
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-protected:
-    static void UpdateInitState(char* mgr, unsigned int* state);
-};
-
-extern char DAT_1438cc980;
-extern unsigned int DAT_1438cce00;
-
-struct MemAccess {
-    static void Update() { MemoryManager::UpdateInitState(&DAT_1438cc980, &DAT_1438cce00); }
-};
-
-class NiAVObject;
-class NiInterpolator : public NiObject {
-public:
-    char pad1[8];
-};
-
-class NiLookAtInterpolator : public NiInterpolator {
-public:
-    enum Axis { X, Y, Z };
-    NiLookAtInterpolator(NiAVObject* apLookAt, Axis aeAxis, bool abFlip) throw();
-    static NiObject* CreateObject();
-    static void* operator new(size_t size) {
-        if (DAT_1438cce00 != 2)
-            MemAccess::Update();
-        return ((MemoryManager*)&DAT_1438cc980)->Allocate(size, 0, false);
-    }
-    char pad2[0x68 - 24];
-};
-
-// src: PC_PDB_2019 0x141c3e4c0
-NiObject* NiLookAtInterpolator::CreateObject()
-{
-    MemoryContextScope scope(0x74);
-    return new NiLookAtInterpolator(0, X, false);
-}
-}   // namespace f4m_141c3e4c0
-
 // @f4 0x141c3e550
 // NiLookAtInterpolator::NiLookAtInterpolator   nilookatinterpolator.cpp:28
 namespace f4m_141c3e560 {

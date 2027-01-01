@@ -39,6 +39,8 @@ template BSTArray<ObjectListItem, BSTArrayHeapAllocator>::~BSTArray();
 template BSTDerivedCreator<BGSPackageDataObjectList, IPackageData>::~BSTDerivedCreator();
 template ObjectListItem & BSTArray<ObjectListItem, BSTArrayHeapAllocator>::operator[](unsigned int);
 template ObjectListItem const & BSTArray<ObjectListItem, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template ObjectListItem const & BSTArrayConstIterator<ObjectListItem>::operator*() const;
+template BSTArrayConstIterator<ObjectListItem> & BSTArrayConstIterator<ObjectListItem>::operator++();
 template bool ArrayEqualFunctor<ObjectListItem, ObjectListItem>::operator()(ObjectListItem const &, ObjectListItem const &) const;
 template unsigned int BSTArray<ObjectListItem, BSTArrayHeapAllocator>::Add(ObjectListItem const &);
 template unsigned int BSTArray<ObjectListItem, BSTArrayHeapAllocator>::AddUninitialized();

@@ -8,6 +8,9 @@ class __declspec(dllexport) hkaQuantizedAnimation;
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/animation/animation/animation/quantized/hkaquantizedanimation.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template hkaQuantizedAnimationBuilder::Range * hkMemoryAllocator::_bufAlloc<hkaQuantizedAnimationBuilder::Range>(int &);
 template hkaQuantizedAnimation::TrackCompressionParams * hkMemoryAllocator::_bufAlloc<hkaQuantizedAnimation::TrackCompressionParams>(int &);
@@ -102,3 +105,8 @@ template void hkArray<hkaQuantizedAnimationBuilder::DynamicRotation, hkContainer
 template void hkArray<hkaQuantizedAnimationBuilder::DynamicScalar, hkContainerHeapAllocator>::pushBack(hkaQuantizedAnimationBuilder::DynamicScalar const &);
 template void hkArray<hkaQuantizedAnimationBuilder::StaticRotation, hkContainerHeapAllocator>::pushBack(hkaQuantizedAnimationBuilder::StaticRotation const &);
 template void hkArray<hkaQuantizedAnimationBuilder::StaticScalar, hkContainerHeapAllocator>::pushBack(hkaQuantizedAnimationBuilder::StaticScalar const &);
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+#endif

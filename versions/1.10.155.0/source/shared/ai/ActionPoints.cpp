@@ -1,4 +1,8 @@
+#include "bsmain/setting.h"
+#include "shared/ai/actionpoints.h"
 #include "shared/misc/xgamesetting.h"
+
+extern SettingT<GameSettingCollection> fActionPointsRestoreRate;
 
 SettingT<GameSettingCollection> fActionPointsAttackUnarmed("fActionPointsAttackUnarmed", 1.0f);
 SettingT<GameSettingCollection> fActionPointsAttackOneHandMelee("fActionPointsAttackOneHandMelee", 1.0f);
@@ -13,3 +17,7 @@ SettingT<GameSettingCollection> fActionPointsPowerAttackMult("fActionPointsPower
 SettingT<GameSettingCollection> fActionPointsRunAndGunMult("fActionPointsRunAndGunMult", 0.5f);
 SettingT<GameSettingCollection> fActionPointsVATSMeleeMult("fActionPointsVATSMeleeMult", 5.0f);
 SettingT<GameSettingCollection> fActionPointsRestoreRate("fActionPointsRestoreRate", 1.0f);
+
+float ActionPoints::GetActionPointsRestoreRate() {
+    return fActionPointsRestoreRate.Float();
+}

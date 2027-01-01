@@ -16,11 +16,10 @@ unsigned short NiQuaternionInterpolator::GetKeyChannelCount() const {
 }
 
 unsigned int NiQuaternionInterpolator::GetKeyCount(unsigned short usChannel) const {
-    NiRotData * pRotData = m_spQuaternionData;
+    NiRotData *pRotData = m_spQuaternionData;
     if (!pRotData)
         return reinterpret_cast<unsigned int>(pRotData);
-    unsigned int uiValue = pRotData->GetNumKeys();
-    return uiValue;
+    return pRotData->GetNumKeys();
 }
 
 NiAnimationKey::KeyContent NiQuaternionInterpolator::GetKeyContent(unsigned short usChannel) const {
@@ -43,7 +42,7 @@ void NiQuaternionInterpolator::GuaranteeTimeRange(float fStartTime, float fEndTi
 
 namespace CreateNS_NiQuaternionInterpolator {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiQuaternionInterpolator::CreateObject();
 }
 

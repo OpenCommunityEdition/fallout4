@@ -1,7 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for MovementAgentPathFollowerFlight.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) IMovementQueryFlight;
+class __declspec(dllexport) BSBezierCurve;
 
+#include "bsmain/bsbeziercurve.h"
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/imovementqueryflight.h"
 #include "bspathfinding/movementagent.h"

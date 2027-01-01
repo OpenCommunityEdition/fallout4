@@ -2874,37 +2874,6 @@ bool lambda_46893360_op_call(void* context, ManagedObject* const& object)
 }
 }   // namespace f4m_140bced60
 
-// @f4 0x140bcee00
-// <lambda_8f876edf81b5b80035da32017bc4bb20>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140bcee10 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force_2(void* database, void** handle);
-
-bool lambda_8f876edf_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_2(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_140bcee10
-
-// @f4 0x140bcee20
-// <lambda_8f876edf81b5b80035da32017bc4bb20>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140bcee30 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1458d0800;
-void BSResource_EntryDB_Force_2(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_8f876edf(EventSink* sink)
-{
-    BSResource_EntryDB_Force_2(DAT_1458d0800, sink);
-    return true;
-}
-}   // namespace f4m_140bcee30
-
 // @f4 0x140bcee50
 // <lambda_6ff1789eaab3b6c8b42e1c1e5262ab70>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_140bcee60 {
@@ -5076,33 +5045,6 @@ void *ObjectStub::TerminalMenuButtons_scalar_deleting_destructor(unsigned int fl
 }
 }   // namespace f4m_140bd1b90
 
-// @f4 0x140bd1bc0
-// TerminalRunResultsCallback::`scalar deleting destructor'
-namespace f4m_140bd1bd0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class TerminalRunResultsCallback;
-
-void REFREventCallbacks_IEventCallback_dtor(TerminalRunResultsCallback* object);  // TerminalRunResultsCallback's destructor
-
-// src: RTTI (slot 0 of TerminalRunResultsCallback's vtable, .?AVTerminalRunResultsCallback@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(TerminalRunResultsCallback* object, unsigned int flags)
-{
-    REFREventCallbacks_IEventCallback_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140bd1bd0
-
 // @f4 0x140bd20f0
 // HolotapeMenuItemHandler::CheckActivateOptionText   terminalmenu.cpp:110
 namespace f4m_140bd2100 {
@@ -5271,18 +5213,6 @@ namespace TerminalMenuUtils
     }
 }
 }   // namespace f4m_140bd26f0
-
-// @f4 0x140bd2a80
-// Scaleform::GFx::Value::GetDisplayInfo   gfx_player.h:1163
-namespace f4m_140bd2a90 {
-void Value_ObjectInterface_GetDisplayInfo(void*, void*, void*);
-
-// src: reasoned name (a forwarding stub: it rearranges its arguments and tail-calls Value_ObjectInterface_GetDisplayInfo).
-void GFx_Value_GetDisplayInfo(void* p0, void* p1)
-{
-    Value_ObjectInterface_GetDisplayInfo(*static_cast<void**>(p0), *reinterpret_cast<void**>(static_cast<char*>(p0) + 0x10), p1);
-}
-}   // namespace f4m_140bd2a90
 
 // @f4 0x140bd2a90
 // BGSTerminal::MenuItem::GetDisplayText   bgsterminal.h:140

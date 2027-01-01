@@ -6,6 +6,7 @@ class __declspec(dllexport) hclSimpleMeshBoneDeformOperator;
 #endif
 
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "havok/cloth/cloth/operator/meshbonedeform/hclmeshbonedeformoperator.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -18,6 +19,9 @@ class __declspec(dllexport) hclSimpleMeshBoneDeformOperator;
 #endif
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+float (*phkMath_fabs)(const float) = &hkMath::fabs;
 template void hkArrayUtil::construct<hclMeshBoneDeformOperator::TriangleBonePair>(hclMeshBoneDeformOperator::TriangleBonePair *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hkArray<hclMeshBoneDeformOperator::TriangleBonePair, hkContainerTempAllocator>>(hkArray<hclMeshBoneDeformOperator::TriangleBonePair, hkContainerTempAllocator> *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithCopy<hclMeshBoneDeformOperator::TriangleBonePair>(hclMeshBoneDeformOperator::TriangleBonePair *, int, hclMeshBoneDeformOperator::TriangleBonePair const &, hkTrait::TraitBool<0>);

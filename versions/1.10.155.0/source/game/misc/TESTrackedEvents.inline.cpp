@@ -1,5 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TESTrackedEvents.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) TESObjectWEAP;
+class __declspec(dllexport) BGSQuestObjective;
+
 #include "bscore/bstevent.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
@@ -19,6 +22,7 @@
 #include "shared/tesforms/character/tesquest.h"
 #include "shared/tesforms/gameplay/bgsdefaultobject.h"
 #include "shared/tesforms/objects/tesobjectbook.h"
+#include "shared/tesforms/objects/tesobjectweap.h"
 #include "shared/tesforms/world/bgslocation.h"
 #include "shared/tesforms/world/tesworldspace.h"
 

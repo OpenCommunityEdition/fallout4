@@ -434,36 +434,3 @@ BSContainer::ForEachResult PackListFilterFunc::operator()(TESForm* apForm)
 }
 }
 }   // namespace f4m_1401462d0
-
-// @f4 0x140146360
-// BGSOverridePackCollection::`scalar deleting destructor'
-namespace f4m_140146370 {
-struct MemoryManager;
-struct FormComponentVTable;
-
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-extern FormComponentVTable DAT_142c4bf38;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
-
-struct BGSOverridePackCollection
-{
-    FormComponentVTable* vtable;
-
-    BGSOverridePackCollection* BGSOverridePackCollection_scalar_deleting_destructor(uint32_t destructionFlags);
-};
-
-BGSOverridePackCollection* BGSOverridePackCollection::BGSOverridePackCollection_scalar_deleting_destructor(uint32_t destructionFlags)
-{
-    vtable = &DAT_142c4bf38;
-    if (destructionFlags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-    }
-    return this;
-}
-}   // namespace f4m_140146370

@@ -10934,34 +10934,6 @@ bool lambda_f5654859_op_call(unsigned int* apValue, void** appObject)
 }
 }   // namespace f4m_14282b410
 
-// @f4 0x14282b490
-// <lambda_fc2d478852732213a489f7017b19af8c>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14282b4a0 {
-extern void* DAT_1458d0800;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager (the first argument is not used); always returns true.
-bool lambda_fc2d4788_op_call(void* context, void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, item);
-    return true;
-}
-}   // namespace f4m_14282b4a0
-
-// @f4 0x14282b4b0
-// <lambda_fc2d478852732213a489f7017b19af8c>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14282b4c0 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_fc2d4788(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1458d0800, apArg);
-	return true;
-}
-}   // namespace f4m_14282b4c0
-
 // @f4 0x14282b500
 // <lambda_f5c7006099f0ec37a21f0b93ef3b7d66>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_14282b510 {
@@ -11791,14 +11763,6 @@ void* BSLightingShaderMaterialSnow_scalar_deleting_destructor(void* apArg1, int 
     return apArg1;
 }
 }   // namespace f4m_14282bf30
-
-// @f4 0x14282bfd0
-// BSLightingShaderMaterialEnvmap::IsLightingShaderMaterialEnvmap   bslightingshadermaterial.h:282
-namespace f4m_14282bfe0 {
-void* BSLightingShaderMaterialEnvmap_IsLightingShaderMaterialEnvmap(void* self) {
-    return self;
-}
-}   // namespace f4m_14282bfe0
 
 // @f4 0x14282bfe0
 // BSLightingShaderMaterialBase::LoadBaseTextures   bslightingshadermaterial.cpp:664

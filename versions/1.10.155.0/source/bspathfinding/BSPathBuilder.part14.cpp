@@ -3168,29 +3168,6 @@ void BSTArray_Remove_2(void* self, uint32_t index, uint32_t count)
 }
 }   // namespace f4m_142529ed0
 
-// @f4 0x142529f30
-// BSTArray<BSPathingStart,BSTArrayHeapAllocator>::RemoveLast   bstarray.inl:1173
-namespace f4m_142529f40 {
-void BSPathingLocation_dtor(void* item);  // destroys one 0x38-byte item
-
-struct Item_142529f40 {
-    char bytes[0x38];
-};
-
-struct Array_142529f40 {
-    Item_142529f40* data;
-    void* unused8;
-    uint32_t count;
-};
-
-// Removes the last 0x38-byte item of the array: destroys it with BSPathingLocation_dtor, then lowers the count.
-void BSTArray_RemoveLast(Array_142529f40* array)
-{
-    BSPathingLocation_dtor(&array->data[array->count - 1]);
-    --array->count;
-}
-}   // namespace f4m_142529f40
-
 // @f4 0x142529fd0
 // BSTArray<`BSPathBuilder::ApplyMeanderSettings'::`41'::NodeLocationData,BSScrapArrayAllocator>::SetSize   bstarray.inl:380
 namespace f4m_142529fe0 {

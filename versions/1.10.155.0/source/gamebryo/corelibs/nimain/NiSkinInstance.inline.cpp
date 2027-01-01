@@ -18,6 +18,9 @@ template NiPointer<NiSkinData> & NiPointer<NiSkinData>::operator=(NiPointer<NiSk
 template NiPointer<NiSkinData> & NiPointer<NiSkinData>::operator=(NiSkinData *);
 template NiPointer<NiSkinPartition> & NiPointer<NiSkinPartition>::operator=(NiPointer<NiSkinPartition> const &);
 template NiPointer<NiSkinPartition> & NiPointer<NiSkinPartition>::operator=(NiSkinPartition *);
+template NiPointer<NiSkinPartition>::operator NiSkinPartition *() const;
+template NiSkinData * NiPointer<NiSkinData>::operator->() const;
+template NiSkinPartition * NiPointer<NiSkinPartition>::operator->() const;
 template NiSkinData * NiPointer<NiSkinData>::Acquire(NiSkinData *);
 template NiSkinPartition * NiPointer<NiSkinPartition>::Acquire(NiSkinPartition *);
 template void NiPointer<NiSkinData>::Release(NiSkinData *);

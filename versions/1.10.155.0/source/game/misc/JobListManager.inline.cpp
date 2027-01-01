@@ -3,6 +3,8 @@
 struct __declspec(dllexport) RunAnimationsParams;
 class __declspec(dllexport) Main;
 class __declspec(dllexport) BSSystemUtility;
+class __declspec(dllexport) UI;
+namespace BSClothUtils { class __declspec(dllexport) BSTransformSet; }
 class __declspec(dllexport) bhkWorld;
 class __declspec(dllexport) PipboyDataManager;
 
@@ -12,10 +14,13 @@ class __declspec(dllexport) PipboyDataManager;
 #include "bscore/bstarray.h"
 #include "bscore/bstsingleton.h"
 #include "bshavok/bhkworld.h"
+#include "bshavok/bsclothutils.h"
 #include "bsmain/bsmaterialdb.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmenu/ui.h"
 #include "bspathfinding/movementavoidboxmanager.h"
+#include "bspathfinding/movementnavmeshboundsmanager.h"
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrycache.h"
 #include "bsresource/bsresourceentrydb.h"
@@ -28,6 +33,7 @@ class __declspec(dllexport) PipboyDataManager;
 #include "game/ai/combat/combatmathutilities.h"
 #include "game/ai/combat/hazard.h"
 #include "game/ai/movement/movementavoidancemanager.h"
+#include "game/interface/hud/huddatamodel.h"
 #include "game/interface/pipboydatamanager.h"
 #include "game/misc/joblistmanager.local.h"
 #include "game/misc/main.h"
@@ -36,6 +42,13 @@ class __declspec(dllexport) PipboyDataManager;
 #include "shared/tempeffects/bsdismember.h"
 #include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/water/bgswateraudio.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template void BSTArray<JobListManager::ManagerJL *, BSTArrayHeapAllocator>::ConstructItems<JobListManager::ManagerJL *const &>(unsigned int, unsigned int, JobListManager::ManagerJL *const &);
 template BSResource::EntryCacheTryReleaseResult BSResource::REntryCache<BSResource::EntryCacheTraits<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs, BSResource::DAP, 64>>::TryRelease<bool (BSResource::ID const &, BSShaderData *const &)>(BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> *, bool (&)(BSResource::ID const &, BSShaderData *const &), bool);
@@ -61,6 +74,10 @@ template std::unique_ptr<JobListManager::ManagerJL, std::default_delete<JobListM
 template std::unique_ptr<JobListManager::ManagerJL, std::default_delete<JobListManager::ManagerJL>> & std::unique_ptr<JobListManager::ManagerJL, std::default_delete<JobListManager::ManagerJL>>::operator=(std::nullptr_t);
 template bool BSTArrayConstIterator<JobListManager::ManagerJL *>::operator!=(BSTArrayConstIterator<JobListManager::ManagerJL *> const &) const;
 template JobListManager::ManagerJL *& BSTArray<JobListManager::ManagerJL *, BSTArrayHeapAllocator>::operator[](unsigned int);
+template JobListManager::ManagerJL * std::unique_ptr<JobListManager::ManagerJL, std::default_delete<JobListManager::ManagerJL>>::operator->() const;
+template JobListManager::ManagerJL *& BSTArrayIterator<JobListManager::ManagerJL *>::operator*() const;
+template JobListManager::ManagerJL & std::unique_ptr<JobListManager::ManagerJL, std::default_delete<JobListManager::ManagerJL>>::operator*() const;
+template BSTArrayIterator<JobListManager::ManagerJL *> & BSTArrayIterator<JobListManager::ManagerJL *>::operator++();
 template void std::default_delete<JobListManager::ManagerJL>::operator()(JobListManager::ManagerJL *) const;
 template unsigned int BSTArray<JobListManager::ManagerJL *, BSTArrayHeapAllocator>::Add(JobListManager::ManagerJL *&&);
 template unsigned int BSTArray<JobListManager::ManagerJL *, BSTArrayHeapAllocator>::Add(JobListManager::ManagerJL *const &);
@@ -78,6 +95,7 @@ template void BSTSingletonSDMBase<BSTSDMTraits<JobListManager::ServingThread, BS
 template void BSTSingletonSDM<JobListManager::ServingThread, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<JobListManager::ServingThread, BSTSingletonSDMOpStaticBuffer<JobListManager::ServingThread>>>::KillSDM();
 template bool BSResource::EntryQueue<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>>::Pop(BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> *&);
+template struct Emit<const BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> & (BSClothUtils::BSTransformSet::*)() const, &BSClothUtils::BSTransformSet::QBoneMap>;
 template void * BSTSingletonSDMOpStaticBuffer<JobListManager::ServingThread>::QBuffer();
 template bool BSTSingletonSDMBase<BSTSDMTraits<BGSDismembermentManager, BSTSingletonSDMOpStaticBuffer<BGSDismembermentManager>>>::QInitialized();
 template bool BSTSingletonSDMBase<BSTSDMTraits<BGSWaterAudio, BSTSingletonSDMOpStaticBuffer<BGSWaterAudio>>>::QInitialized();
@@ -85,21 +103,26 @@ template bool BSTSingletonSDMBase<BSTSDMTraits<JobListManager::ServingThread, BS
 template AnimationFileManagerSingleton & BSTSingletonSDM<AnimationFileManagerSingleton, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template AttractionObjectLOSManager & BSTSingletonSDM<AttractionObjectLOSManager, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template BSThreadStagesManager & BSTSingletonSDM<BSThreadStagesManager, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
+template GameUIModel & BSTSingletonSDM<GameUIModel, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template Hazard::Manager & BSTSingletonSDM<Hazard::Manager, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template MovementAvoidBoxManager & BSTSingletonSDM<MovementAvoidBoxManager, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template MovementAvoidanceManager & BSTSingletonSDM<MovementAvoidanceManager, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
+template MovementNavmeshBoundsManager & BSTSingletonSDM<MovementNavmeshBoundsManager, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template JobListManager::ServingThread & BSTSingletonSDM<JobListManager::ServingThread, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template AnimationFileManagerSingleton & BSTSingletonSDMBase<BSTSDMTraits<AnimationFileManagerSingleton, BSTSingletonSDMOpStaticBuffer<AnimationFileManagerSingleton>>>::QInstance();
 template AttractionObjectLOSManager & BSTSingletonSDMBase<BSTSDMTraits<AttractionObjectLOSManager, BSTSingletonSDMOpStaticBuffer<AttractionObjectLOSManager>>>::QInstance();
 template BSThreadStagesManager & BSTSingletonSDMBase<BSTSDMTraits<BSThreadStagesManager, BSTSingletonSDMOpStaticBuffer<BSThreadStagesManager>>>::QInstance();
+template GameUIModel & BSTSingletonSDMBase<BSTSDMTraits<GameUIModel, BSTSingletonSDMOpStaticBuffer<GameUIModel>>>::QInstance();
 template Hazard::Manager & BSTSingletonSDMBase<BSTSDMTraits<Hazard::Manager, BSTSingletonSDMOpStaticBuffer<Hazard::Manager>>>::QInstance();
 template MovementAvoidBoxManager & BSTSingletonSDMBase<BSTSDMTraits<MovementAvoidBoxManager, BSTSingletonSDMOpStaticBuffer<MovementAvoidBoxManager>>>::QInstance();
 template MovementAvoidanceManager & BSTSingletonSDMBase<BSTSDMTraits<MovementAvoidanceManager, BSTSingletonSDMOpStaticBuffer<MovementAvoidanceManager>>>::QInstance();
+template MovementNavmeshBoundsManager & BSTSingletonSDMBase<BSTSDMTraits<MovementNavmeshBoundsManager, BSTSingletonSDMOpStaticBuffer<MovementNavmeshBoundsManager>>>::QInstance();
 template JobListManager::ServingThread & BSTSingletonSDMBase<BSTSDMTraits<JobListManager::ServingThread, BSTSingletonSDMOpStaticBuffer<JobListManager::ServingThread>>>::QInstance();
 template BSThreadStagesManager *& BSTSingletonSDMBase<BSTSDMTraits<BSThreadStagesManager, BSTSingletonSDMOpStaticBuffer<BSThreadStagesManager>>>::QInstancePtr();
 template Hazard::Manager *& BSTSingletonSDMBase<BSTSDMTraits<Hazard::Manager, BSTSingletonSDMOpStaticBuffer<Hazard::Manager>>>::QInstancePtr();
 template MovementAvoidBoxManager *& BSTSingletonSDMBase<BSTSDMTraits<MovementAvoidBoxManager, BSTSingletonSDMOpStaticBuffer<MovementAvoidBoxManager>>>::QInstancePtr();
 template MovementAvoidanceManager *& BSTSingletonSDMBase<BSTSDMTraits<MovementAvoidanceManager, BSTSingletonSDMOpStaticBuffer<MovementAvoidanceManager>>>::QInstancePtr();
+template MovementNavmeshBoundsManager *& BSTSingletonSDMBase<BSTSDMTraits<MovementNavmeshBoundsManager, BSTSingletonSDMOpStaticBuffer<MovementNavmeshBoundsManager>>>::QInstancePtr();
 template JobListManager::ServingThread *& BSTSingletonSDMBase<BSTSDMTraits<JobListManager::ServingThread, BSTSingletonSDMOpStaticBuffer<JobListManager::ServingThread>>>::QInstancePtr();
 template BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> * BSResource::REntryCache<BSResource::EntryCacheTraits<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs, BSResource::DAP, 64>>::QTombstone();
 template void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>>::ReleaseEntry(BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> *, unsigned int);

@@ -76,6 +76,10 @@ template bool BSTArrayConstIterator<BSTEventSink<TESHarvestEvent::ItemHarvested>
 template bool BSTArrayConstIterator<BSTEventSink<PickRefStateChangedEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<PickRefStateChangedEvent> *> const &) const;
 template BSTEventSink<TESHarvestEvent::ItemHarvested> *const & BSTArray<BSTEventSink<TESHarvestEvent::ItemHarvested> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<PickRefStateChangedEvent> *const & BSTArray<BSTEventSink<PickRefStateChangedEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<TESHarvestEvent::ItemHarvested> *& BSTArrayIterator<BSTEventSink<TESHarvestEvent::ItemHarvested> *>::operator*() const;
+template BSTEventSink<PickRefStateChangedEvent> *& BSTArrayIterator<BSTEventSink<PickRefStateChangedEvent> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<TESHarvestEvent::ItemHarvested> *> & BSTArrayIterator<BSTEventSink<TESHarvestEvent::ItemHarvested> *>::operator++();
+template BSTArrayIterator<BSTEventSink<PickRefStateChangedEvent> *> & BSTArrayIterator<BSTEventSink<PickRefStateChangedEvent> *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<TESHarvestEvent::ItemHarvested> *, BSTEventSink<TESHarvestEvent::ItemHarvested> *>::operator()(BSTEventSink<TESHarvestEvent::ItemHarvested> *const &, BSTEventSink<TESHarvestEvent::ItemHarvested> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<PickRefStateChangedEvent> *, BSTEventSink<PickRefStateChangedEvent> *>::operator()(BSTEventSink<PickRefStateChangedEvent> *const &, BSTEventSink<PickRefStateChangedEvent> *const &) const;
 template TESBoundObject * TESForm::DefaultFormIDResolver<TESBoundObject>::operator()(unsigned int &);

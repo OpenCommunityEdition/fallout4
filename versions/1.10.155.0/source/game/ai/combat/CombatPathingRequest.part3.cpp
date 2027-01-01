@@ -6,68 +6,6 @@
 #include <cstdint>
 #include <cmath>
 
-// @f4 0x1411f0aa0
-// Find<BSFastNavmeshTriLocation,ArrayEqualFunctor<BSFastNavmeshTriLocation,CombatNavmeshSearchNode>,BSTArrayHeapAllocator,CombatNavmeshSearchNode>   bstarrayalg.h:197
-namespace f4m_1411f0ab0 {
-class NiPoint3 {
-public:
-    float x, y, z;
-    bool operator==(const NiPoint3& point) const {
-        return x == point.x && y == point.y && z == point.z;
-    }
-};
-
-class BSNavmesh;
-struct BSFastNavmeshTriHandle {
-    BSNavmesh* pNavMesh;
-    unsigned short usTriangle;
-};
-
-struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
-    NiPoint3 Location;
-};
-
-template<class T> class CombatFlagsT { T value; };
-class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {
-    float fDistance;
-    unsigned short usUserData;
-    unsigned char ucGoalIndex;
-    CombatFlagsT<char> Flags;
-};
-
-template<class T, class A> class BSTArray : public A, public BSTArrayBase {
-public:
-    const T& operator[](unsigned index) const { return static_cast<const T*>(this->data)[index]; }
-};
-
-template<class T, class U> struct ArrayEqualFunctor {
-    bool operator()(const T& entry, const U& value) const {
-        if (entry.pNavMesh != value.pNavMesh || entry.usTriangle != value.usTriangle)
-            return false;
-        return entry.Location == value.Location;
-    }
-};
-
-template<class T, class F, class A, class U>
-unsigned Find(const BSTArray<T, A>&, const U&, unsigned, const F&);
-
-template<>
-// src: PC_PDB_2019 0x1411f0ab0
-unsigned Find<BSFastNavmeshTriLocation, ArrayEqualFunctor<BSFastNavmeshTriLocation, CombatNavmeshSearchNode>,
-              BSTArrayHeapAllocator, CombatNavmeshSearchNode>(
-    const BSTArray<BSFastNavmeshTriLocation, BSTArrayHeapAllocator>& arArray,
-    const CombatNavmeshSearchNode& arValue, unsigned aiStartIndex,
-    const ArrayEqualFunctor<BSFastNavmeshTriLocation, CombatNavmeshSearchNode>& arFunctor) {
-    unsigned found = ~0u;
-    const unsigned count = arArray.size;
-    for (unsigned i = aiStartIndex; i < count && found == ~0u; ++i) {
-        if (arFunctor(arArray[i], arValue))
-            found = i;
-    }
-    return found;
-}
-}   // namespace f4m_1411f0ab0
-
 // @f4 0x1411f0f40
 // BSTArray<StaticAvoidNode,BSTArrayHeapAllocator>::ForEach<<lambda_a9339ce2bcea7d1e2378343965cdf82e> >   bstarray.h:700
 namespace f4m_1411f0f50 {

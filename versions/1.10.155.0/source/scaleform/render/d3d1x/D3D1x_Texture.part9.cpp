@@ -630,42 +630,6 @@ void* Render_DepthStencilSurface_scalar_deleting_destructor(Object* apArg1, int 
 }
 }   // namespace f4m_142143150
 
-// @f4 0x142143190
-// Scaleform::Render::D3D1x::Texture::`scalar deleting destructor'
-namespace f4m_1421431a0 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object* Scaleform_Memory_pGlobalHeap;
-void D3D1x_Texture_dtor(void*, int);
-
-void* D3D1x_Texture_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    D3D1x_Texture_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1421431a0
-
 // @f4 0x1421431d0
 // Scaleform::Render::Texture::`scalar deleting destructor'
 namespace f4m_1421431e0 {
@@ -1172,47 +1136,6 @@ Render::Texture* TextureManager::CreateTexture(ImageFormat format, unsigned mipL
 }
 }   // namespace f4m_1421438a0
 
-// @f4 0x142143ae0
-// Scaleform::Render::D3D1x::Texture::GetFormat   d3d1x_texture.h:111
-namespace f4m_142143af0 {
-struct vc0 {
-    virtual void s0();
-    virtual void s1();
-    virtual void s2();
-    virtual void s3();
-    virtual void s4();
-    virtual void s5();
-};
-
-
-void D3D1x_Texture_GetFormat(__int64 a0)
-{
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s5();
-    return;
-}
-}   // namespace f4m_142143af0
-
-// @f4 0x142143b00
-// Scaleform::Render::D3D1x::Texture::GetImage   d3d1x_texture.h:110
-namespace f4m_142143b10 {
-// An object whose 8-byte field at offset 0x28 is read and returned.
-struct Word28Holder
-{
-    uint64_t unk00; // 000
-    uint64_t unk08; // 008
-    uint64_t unk10; // 010
-    uint64_t unk18; // 018
-    uint64_t unk20; // 020
-    uint64_t unk28; // 028
-};
-
-uint64_t D3D1x_Texture_GetImage(Word28Holder* object)
-{
-    return object->unk28;
-}
-}   // namespace f4m_142143b10
-
 // @f4 0x142143b10
 // Scaleform::Render::Texture::GetImageFormat   render_image.h:1864
 namespace f4m_142143b20 {
@@ -1249,44 +1172,6 @@ Scaleform::Render::ImageFormat Render_Texture_GetImageFormat(const Scaleform::Re
     return Scaleform::Render::imageFormatNone;
 }
 }   // namespace f4m_142143b20
-
-// @f4 0x142143b30
-// Scaleform::Render::D3D1x::TextureFormat::GetImageFormat   d3d1x_texture.h:61
-namespace f4m_142143b40 {
-// src: PC_PDB_2019 0x142143b40
-
-namespace Scaleform
-{
-    namespace Render
-    {
-        enum ImageFormat
-        {
-            kImageFormatNone = 0
-        };
-
-        namespace D3D1x
-        {
-            struct TextureFormat
-            {
-                struct Mapping
-                {
-                    ImageFormat Format;  // 0x00
-                };
-
-                virtual ImageFormat GetImageFormat() const;
-
-                const Mapping* pMapping;  // 0x08
-                unsigned long  D3DUsage;  // 0x10
-            };
-
-            ImageFormat TextureFormat::GetImageFormat() const
-            {
-                return pMapping->Format;
-            }
-        }
-    }
-}
-}   // namespace f4m_142143b40
 
 // @f4 0x142143b40
 // Scaleform::Render::D3D1x::Texture::GetManager   d3d1x_texture.h:98
@@ -1401,20 +1286,6 @@ void* D3D1x_TextureFormat_GetScanlineUncopyFn(Object* apArg1)
 }
 }   // namespace f4m_142143bd0
 
-// @f4 0x142143bd0
-// Scaleform::Render::TextureFormat::GetScanlineUncopyFn   render_image.h:1852
-namespace f4m_142143be0 {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
-public:
-    virtual int Render_TextureFormat_GetScanlineUncopyFn();
-};
-
-int BGSActionData::Render_TextureFormat_GetScanlineUncopyFn() {
-    return 0;
-}
-}   // namespace f4m_142143be0
-
 // @f4 0x142143c00
 // Scaleform::Render::DepthStencilSurface::GetSize   render_image.h:1019
 namespace f4m_142143c10 {
@@ -1442,43 +1313,6 @@ Object2* Render_DepthStencilSurface_GetSize(Object* apArg1, Object2* apArg2)
     return apArg2;
 }
 }   // namespace f4m_142143c10
-
-// @f4 0x142143c10
-// Scaleform::Render::D3D1x::Texture::GetTextureFormat   d3d1x_texture.h:112
-namespace f4m_142143c20 {
-namespace Scaleform {
-namespace Render {
-
-struct TextureFormat {
-    int Format;
-};
-
-namespace D3D1x {
-
-struct TextureFormat : public Scaleform::Render::TextureFormat {
-    int D3DFormat;
-};
-
-class Texture {
-public:
-    Scaleform::Render::D3D1x::TextureFormat const* GetTextureFormat() const;
-
-private:
-    unsigned char reserved[0x50];
-    Scaleform::Render::D3D1x::TextureFormat const* pTextureFormat;
-};
-
-} // namespace D3D1x
-} // namespace Render
-} // namespace Scaleform
-
-// src: PC_PDB_2019 0x142143c20
-Scaleform::Render::D3D1x::TextureFormat const*
-Scaleform::Render::D3D1x::Texture::GetTextureFormat() const
-{
-    return pTextureFormat;
-}
-}   // namespace f4m_142143c20
 
 // @f4 0x142143c20
 // Scaleform::Render::DepthStencilSurface::GetTextureManager   render_image.h:1018

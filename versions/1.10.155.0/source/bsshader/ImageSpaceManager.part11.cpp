@@ -5,69 +5,6 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 
-// @f4 0x142801e30
-// BSGraphics::Renderer::FlushConstantGroup   bsgraphicsrenderer.inl:1694
-namespace f4m_142801e40 {
-uint64_t BSGraphics_CheckCurrentThread();
-class DispatchInterface142801e40_66 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual void ReservedSlot6() = 0;
-    virtual void ReservedSlot7() = 0;
-    virtual void ReservedSlot8() = 0;
-    virtual void ReservedSlot9() = 0;
-    virtual void ReservedSlot10() = 0;
-    virtual void ReservedSlot11() = 0;
-    virtual void ReservedSlot12() = 0;
-    virtual void ReservedSlot13() = 0;
-    virtual void ReservedSlot14() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-class DispatchInterface142801e40_44 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual void ReservedSlot6() = 0;
-    virtual void ReservedSlot7() = 0;
-    virtual void ReservedSlot8() = 0;
-    virtual void ReservedSlot9() = 0;
-    virtual void ReservedSlot10() = 0;
-    virtual void ReservedSlot11() = 0;
-    virtual void ReservedSlot12() = 0;
-    virtual void ReservedSlot13() = 0;
-    virtual void ReservedSlot14() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-
-extern __declspec(thread) uint64_t BSGraphics_pContext;
-
-void BSGraphics_Renderer_FlushConstantGroup(uint64_t arg1, uint64_t arg2, uint64_t arg3)
-{
-    BSGraphics_CheckCurrentThread();
-    const uint64_t value261 = *reinterpret_cast<const uint64_t*>(arg2);
-    if (!(value261 == 0)) {
-        const uint64_t value611 = BSGraphics_pContext;
-        const uint64_t value651 = *reinterpret_cast<const uint64_t*>(value611);
-        reinterpret_cast<DispatchInterface142801e40_44*>(value611)->Invoke(value261, 0);
-    }
-    const uint64_t value711 = *reinterpret_cast<const uint64_t*>(arg3);
-    if (!(value711 == 0)) {
-        const uint64_t value951 = BSGraphics_pContext;
-        const uint64_t value991 = *reinterpret_cast<const uint64_t*>(value951);
-        reinterpret_cast<DispatchInterface142801e40_66*>(value951)->Invoke(value711, 0);
-    }
-}
-}   // namespace f4m_142801e40
-
 // @f4 0x142801ec0
 // BSShader::GetBonesVertexConstant   bsshader.h:257
 namespace f4m_142801ed0 {

@@ -1,13 +1,16 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkSerializeUtil.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkDataClass;
+class __declspec(dllexport) hkDataObject;
 class __declspec(dllexport) hkBinaryTagfileWriter;
 class __declspec(dllexport) hkTagfileReader;
 class __declspec(dllexport) hkTagfileWriter;
 class __declspec(dllexport) hkTypeInfoRegistry;
 class __declspec(dllexport) hkXmlTagfileReader;
 class __declspec(dllexport) hkXmlTagfileWriter;
+class __declspec(dllexport) hkDataRefCounted;
 class __declspec(dllexport) hkPackfileSectionHeader;
-class __declspec(dllexport) hkDataObject;
+class __declspec(dllexport) hkTypeInfo;
 namespace hkBinaryTagfile { struct __declspec(dllexport) Header; }
 namespace hkXmlTagfile { struct __declspec(dllexport) Header; }
 
@@ -44,6 +47,13 @@ namespace hkXmlTagfile { struct __declspec(dllexport) Header; }
 #include "havok/source/common/serialize/serialize/hkcontentpredicate.h"
 #include "havok/source/common/serialize/tagfile/hktagfilewriter.h"
 #include "havok/source/common/serialize/util/hkserializeutil.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template int hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>::LoadCast<int>(unsigned __int64);
 template unsigned __int64 hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>::StoreCast<int>(int);
@@ -82,6 +92,7 @@ template void hkPadSpu<int>::operator=(int);
 template hkBool hkEnum<hkSerializeUtil::ErrorDetails::ErrorID, int>::operator==(hkSerializeUtil::ErrorDetails::ErrorID) const;
 template hkBool hkEnum<hkSerializeUtil::FormatType, int>::operator==(hkSerializeUtil::FormatType) const;
 template hkDataClassImpl *& hkArrayBase<hkDataClassImpl *>::operator[](int);
+template hkResource * hkRefPtr<hkResource>::operator->() const;
 template unsigned __int64 hkPointerMapCast<unsigned __int64, unsigned __int64>::StoreCast(unsigned __int64);
 template void hkArrayBase<unsigned short>::_append(hkMemoryAllocator &, unsigned short const *, int);
 template void hkArrayBase<hkDataClassImpl *>::_clearAndDeallocate(hkMemoryAllocator &);
@@ -114,5 +125,6 @@ template hkBool hkStringMap<hkTypeInfo const *, hkContainerHeapAllocator>::isVal
 template void hkArray<unsigned short, hkContainerHeapAllocator>::pushBack(unsigned short const &);
 template hkResult hkArray<char, hkContainerTempAllocator>::reserveExactly(int);
 template void hkRefPtr<hkResource>::setAndDontIncrementRefCount(hkResource *);
+template struct Emit<bool (hkSerializeDeprecated::XmlPackfileHeader::*)() const, &hkSerializeDeprecated::XmlPackfileHeader::supportsPredicates>;
 template hkResource * hkRefPtr<hkResource>::val() const;
 template hkStreamReader * hkRefPtr<hkStreamReader>::val() const;

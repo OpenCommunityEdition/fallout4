@@ -2753,24 +2753,6 @@ hknpCharacterProxyCinfo::hknpCharacterProxyCinfo()
 }   // namespace f4m_141dc6ce0
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141dc6d80
-// hknpCharacterProxyListener::hknpCharacterProxyListener
-namespace f4m_141dc6d90 {
-struct Object
-{
-	void** pVtable;
-	unsigned int u8;
-};
-extern void* DAT_142e439b8[];
-
-Object* hknpCharacterProxyListener_ctor(Object* apThis)
-{
-	apThis->u8 = 0xffff0001;
-	apThis->pVtable = DAT_142e439b8;
-	return apThis;
-}
-}   // namespace f4m_141dc6d90
-
 // @f4 0x141dc6e80
 // BSTSmallArray<bhkCharProxyController *,20>::~BSTSmallArray<bhkCharProxyController *,20>
 namespace f4m_141dc6e90 {
@@ -2912,65 +2894,6 @@ void* bhkCharacterProxy_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_141dc7320
-
-// @f4 0x141dc7370
-// hknpCharacterProxyListener::`scalar deleting destructor'
-namespace f4m_141dc7380 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
-
-extern unsigned long hkMemoryRouter_s_memoryRouter;   // memory router TLS slot
-
-class hkMemoryAllocator_141dc7380
-{
-public:
-    virtual void Unknown00();
-    virtual void Unknown08();
-    virtual void BlockFree(void* memory, int bytes);   // 0x10
-};
-
-struct hkMemoryRouter_141dc7380
-{
-    char pad00[0x58];
-    hkMemoryAllocator_141dc7380* heap;   // 0x58
-};
-
-// src: RTTI (vtable ??_7hkBaseObject@@6B@)
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
-
-class hkReferencedObject_141dc7380 : public hkBaseObject
-{
-public:
-    static void operator delete(void* memory, size_t bytes)
-    {
-        hkReferencedObject_141dc7380* object = static_cast<hkReferencedObject_141dc7380*>(memory);
-        int size = object->memSizeAndFlags == 0xffff ? (int)bytes : object->memSizeAndFlags;
-        static_cast<hkMemoryRouter_141dc7380*>(TlsGetValue(hkMemoryRouter_s_memoryRouter))->heap->BlockFree(memory, size);
-    }
-
-    uint16_t referenceCount;    // 0x08
-    uint16_t memSizeAndFlags;   // 0x0A
-};
-
-class hknpCharacterProxyListener_141dc7380 : public hkReferencedObject_141dc7380
-{
-public:
-    void* hknpCharacterProxyListener_scalar_deleting_destructor(uint32_t flags);
-
-};
-
-// Destroys the listener and returns its memory to the Havok heap when bit 0 of the flags is set.
-void* hknpCharacterProxyListener_141dc7380::hknpCharacterProxyListener_scalar_deleting_destructor(uint32_t flags)
-{
-    this->hknpCharacterProxyListener_141dc7380::~hknpCharacterProxyListener_141dc7380();
-    if (flags & 1)
-        operator delete(this, sizeof(hknpCharacterProxyListener_141dc7380));
-    return this;
-}
-}   // namespace f4m_141dc7380
 
 // @f4 0x141dc7900
 // bhkCharacterProxy::CheckSupport   bhkcharacterproxy.h:272
@@ -3386,18 +3309,6 @@ void hknpBSCharacterProxy_createConstraintsFromManifold(void* self, float value,
     hknpCharacterProxyInternals_createConstraintsFromManifold(obj, value, arg);
 }
 }   // namespace f4m_141dc8d90
-
-// @f4 0x141dc9010
-// hknpBSCharacterProxy::removeWorldSubscriptions   bhkcharacterproxy.h:160
-namespace f4m_141dc9020 {
-void hknpBSCharacterProxy_removeWorldSubscriptions(int64_t argument1)
-{
-  if ((*(int64_t *)(argument1 + 0x38) != 0) && (*(char *)(argument1 + 0x138) != '\0')) {
-    *(uint8_t *)(argument1 + 0x138) = 0;
-  }
-  return;
-}
-}   // namespace f4m_141dc9020
 
 // @f4 0x141dc9030
 // hknpBSCharacterProxy::resetLastDisplacement   bhkcharacterproxy.h:73

@@ -22,7 +22,6 @@
 "??_7BGSMovementType@f4m_14056c7c0@@6B@": "??_7BGSMovementType@@6B@",
 "?BGSMovementType_GetMovementTypeFromID@BGSMovementType_14056cf30@f4m_14056cf30@@SAPEAV12@AEBQEBX@Z": "?GetMovementTypeFromID@BGSMovementType@@SAPEAV1@AEBVBSFixedString@@@Z",
 "?BGSMovementType_InitializeData@f4m_14056c8b0@@YAXPEIAUObject_14056c8b0@1@@Z": "?InitializeData@BGSMovementType@@UEAAXXZ",
-"?BGSMovementType_QTypeName@f4m_14056de00@@YAPEAXPEAUUnkObject@1@@Z": "?QTypeName@BGSMovementType@@QEBAAEBVBSFixedString@@XZ",
 "?BGSMovementType_dtor@f4m_14056d990@@YAXPEAX@Z": "??1BGSMovementType@@UEAA@XZ",
 "?BGSMovementType_scalar_deleting_destructor@f4m_14056d990@@YAPEAXPEAXI@Z": "??_EBGSMovementType@@UEAAPEAXI@Z",
 "?BSCRC32_GenerateCRC@f4m_14056cf30@@YAXAEAI_KI@Z": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",

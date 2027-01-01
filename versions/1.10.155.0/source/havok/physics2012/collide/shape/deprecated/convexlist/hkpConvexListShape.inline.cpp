@@ -1,9 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkpConvexListShape.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "havok/common/base/math/vector/hkintvector.h"
 #endif
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template void hkIntVector::setShiftLeft32<8>(hkIntVector const &);
 #endif

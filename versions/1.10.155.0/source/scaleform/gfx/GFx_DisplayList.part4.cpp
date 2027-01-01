@@ -3,18 +3,6 @@
 #include <stddef.h>
 #include <string.h>
 
-// @f4 0x142204cb0
-// Scaleform::Alg::LowerBound<Scaleform::GFx::DisplayList::DepthToIndexContainer,int,int (__cdecl*)(Scaleform::GFx::DisplayList::DepthToIndexMapElem const &,int)>   sf_alg.h:564
-namespace f4m_142204cc0 {
-extern void Scaleform_Alg_LowerBoundSliced(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
-
-void Scaleform_Alg_LowerBound(int64_t argument1,uint64_t argument2,uint64_t argument3)
-{
-  Scaleform_Alg_LowerBoundSliced((uint64_t)(argument1), (uint64_t)(0), (uint64_t)(*(uint64_t *)(argument1 + 8)), (uint64_t)(argument2), (uint64_t)(argument3));
-  return;
-}
-}   // namespace f4m_142204cc0
-
 // @f4 0x142204cf0
 // Scaleform::Alg::LowerBoundSliced<Scaleform::GFx::DisplayList::DepthToIndexContainer,int,int (__cdecl*)(Scaleform::GFx::DisplayList::DepthToIndexMapElem const &,int)>   sf_alg.h:515
 namespace f4m_142204d00 {
@@ -3742,41 +3730,6 @@ void Scaleform_ArrayData_Resize(Object_142207920* array, uint64_t count)
     }
 }
 }   // namespace f4m_142207920
-
-// @f4 0x1422079a0
-// Scaleform::ArrayData<Scaleform::GFx::DisplayList::DisplayEntry,Scaleform::AllocatorLH<Scaleform::GFx::DisplayList::DisplayEntry,2>,Scaleform::ArrayDefaultPolicy>::Resize   sf_array.h:234
-namespace f4m_1422079b0 {
-void Scaleform_ArrayDataBase_ResizeNoConstruct(void* array, void* self, uint64_t count);
-
-struct Entry16_1422079b0 {
-    void* unk00;
-    uint64_t unk08;
-};
-
-struct ArrayOwner_1422079b0 {
-    Entry16_1422079b0* data;
-    uint64_t size;
-};
-
-void Scaleform_ArrayData_Resize_2(ArrayOwner_1422079b0* array, uint64_t count)
-{
-    uint64_t oldSize = array->size;
-    Scaleform_ArrayDataBase_ResizeNoConstruct(array, array, count);
-
-    if (count > oldSize) {
-        Entry16_1422079b0* entry = &array->data[oldSize];
-        uint64_t remaining = count - oldSize;
-        while (remaining != 0) {
-            if (entry != 0) {
-                entry->unk00 = 0;
-                entry->unk08 = 0xffffffffffffffff;
-            }
-            ++entry;
-            --remaining;
-        }
-    }
-}
-}   // namespace f4m_1422079b0
 
 // @f4 0x142207a10
 // Scaleform::ArrayDataBase<Scaleform::GFx::DisplayList::DepthToIndexMapElem,Scaleform::AllocatorLH<Scaleform::GFx::DisplayList::DepthToIndexMapElem,2>,Scaleform::ArrayDefaultPolicy>::ResizeNoConstruct   sf_array.h:176

@@ -9,6 +9,7 @@
 #endif
 
 #ifdef BETAVERSION
+template BSTSingletonSDM<BGSLOSGenerator, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<BGSLOSGenerator, BSTSingletonSDMOpStaticBuffer<BGSLOSGenerator>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BGSLOSGenerator>::BSTSingletonSDMOpStaticBuffer();
 template BSTSingletonSDM<BGSLOSGenerator, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();

@@ -21,12 +21,14 @@ class __declspec(dllexport) BGSLoadGameBuffer;
 namespace BGSMod { namespace Template { class __declspec(dllexport) Item; } }
 class __declspec(dllexport) BGSDefaultObject;
 namespace BSConnectPoint { class __declspec(dllexport) ChildOrigin; }
+class __declspec(dllexport) BGSInstanceNamingRulesForm;
 namespace BGSMod { namespace Attachment { class __declspec(dllexport) Mod; } }
 class __declspec(dllexport) TESRace;
 class __declspec(dllexport) BGSSaveGameBuffer;
 #ifdef BETAVERSION
 class __declspec(dllexport) Setting;
 class __declspec(dllexport) NiRefObject;
+class __declspec(dllexport) Main;
 class __declspec(dllexport) TES;
 #endif
 
@@ -85,6 +87,7 @@ class __declspec(dllexport) TES;
 #include "bscore/bstobjectarena.h"
 #include "bsmain/setting.h"
 #include "bsresource/bsresourceentry.h"
+#include "game/misc/main.h"
 #include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "shared/fileio/tes.h"
 #endif
@@ -185,6 +188,12 @@ template BGSMod::Template::Item *const & BSTArray<BGSMod::Template::Item *, BSTA
 template BGSMod::Attachment::Mod const *& BSTArray<BGSMod::Attachment::Mod const *, BSScrapArrayAllocator>::operator[](unsigned int);
 template BGSMod::Attachment::Mod const *const & BSTArray<BGSMod::Attachment::Mod const *, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template NiPointer<NiAVObject>::operator NiAVObject *() const;
+template BGSMod::Attachment::Mod const *const & BSTArrayConstIterator<BGSMod::Attachment::Mod const *>::operator*() const;
+template BSFadeNode::FlattenedGeometryData const & BSTArrayConstIterator<BSFadeNode::FlattenedGeometryData>::operator*() const;
+template BGSMod::Attachment::Mod const *& BSTArrayIterator<BGSMod::Attachment::Mod const *>::operator*() const;
+template BSTArrayConstIterator<BGSMod::Attachment::Mod const *> & BSTArrayConstIterator<BGSMod::Attachment::Mod const *>::operator++();
+template BSTArrayConstIterator<BSFadeNode::FlattenedGeometryData> & BSTArrayConstIterator<BSFadeNode::FlattenedGeometryData>::operator++();
+template BSTArrayIterator<BGSMod::Attachment::Mod const *> & BSTArrayIterator<BGSMod::Attachment::Mod const *>::operator++();
 template bool ArrayEqualFunctor<BGSKeyword const *, BGSKeyword *>::operator()(BGSKeyword const *const &, BGSKeyword *const &) const;
 template bool ArrayEqualFunctor<BGSMod::Attachment::Mod const *, BGSMod::Attachment::Mod const *>::operator()(BGSMod::Attachment::Mod const *const &, BGSMod::Attachment::Mod const *const &) const;
 template NiAVObject * NiPointer<NiAVObject>::Acquire(NiAVObject *);
@@ -282,10 +291,14 @@ template BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource
 template BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BGSMod::Attachment::Instance const **, BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::Page *);
 template BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::Iterator const &);
 template BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::Page::Page(BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::Page **&);
+template BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
 template bool BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator==(BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template bool BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator!=(BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
+template BGSMod::Attachment::Instance const *& BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
+template BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
 template unsigned int BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::Add(BGSMod::Attachment::Instance const &);
 template BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::Begin() const;
+template void BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
 template void BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
 template BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::End() const;
 template char const * BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::PageEnd(BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::Page const *);
@@ -293,6 +306,8 @@ template char const * BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectAren
 template BGSMod::Attachment::Instance const *const * BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::PageEndT(BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::Page const *);
 template bool BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::QEmpty() const;
 template unsigned int BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::QSize() const;
+template void BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
+template void * BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::Reserve();
 template BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::begin() const;
 template BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::end() const;
 #endif

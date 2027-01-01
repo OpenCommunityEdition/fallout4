@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Render_BufferGeneric.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace Render { class __declspec(dllexport) RenderBufferManager; } }
 namespace Scaleform { namespace Render { namespace RBGenericImpl { class __declspec(dllexport) RenderTarget; } } }
 namespace Scaleform { namespace Render { namespace RBGenericImpl { class __declspec(dllexport) DepthStencilBuffer; } } }
 

@@ -87,33 +87,6 @@ void Render_MeshCacheListSet_RemoveNode(Scaleform::Render::MeshCacheListSet* obj
 }
 }   // namespace f4m_14214f1b0
 
-// @f4 0x14214f1e0
-// Scaleform::Render::Cxform::RequiresBlend   render_cxform.h:76
-namespace f4m_14214f1f0 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
-namespace Scaleform {
-namespace Render {
-
-class Cxform
-{
-public:
-    float M[2][4];
-    bool RequiresBlend() const;
-};
-
-}
-
-}
-
-extern float DAT_142c48d60;
-
-bool Render_Cxform_RequiresBlend(const Scaleform::Render::Cxform* object)
-{
-    return DAT_142c48d60 > object->M[0][3];
-}
-}   // namespace f4m_14214f1f0
-
 // @f4 0x14214f1f0
 // Scaleform::Render::PrimitiveFill::RequiresBlend   render_primitive.h:685
 namespace f4m_14214f200 {

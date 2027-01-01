@@ -1,5 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSIAudioEffect.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace BSAudioEffects { class __declspec(dllexport) BSOverdriveParams; }
+namespace BSAudioEffects { class __declspec(dllexport) BSStateVariableFilterParams; }
+
 #include "bsaudio/bsiaudioeffect.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
@@ -36,6 +39,8 @@ template IBSTCreator<BSIAudioEffectParameters>::~IBSTCreator();
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *, 3, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(IBSTCreator<BSIAudioEffectParameters> const *const &);
 template BSTScatterTableEntry<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *, ::BSTScatterTableDefaultKVStorage> * StaticAllocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *, ::BSTScatterTableDefaultKVStorage>, 8>::Allocate(unsigned int) const;
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *, 3, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *, ::BSTScatterTableDefaultKVStorage> *, unsigned int const &, IBSTCreator<BSIAudioEffectParameters> const *const &);
+template BSIAudioEffectParameters * BSTDerivedCreator<BSAudioEffects::BSOverdriveParams, BSIAudioEffectParameters>::Create() const;
+template BSIAudioEffectParameters * BSTDerivedCreator<BSAudioEffects::BSStateVariableFilterParams, BSIAudioEffectParameters>::Create() const;
 template void BSTDerivedCreator<BSAudioEffects::BSDelayEffectParams, BSIAudioEffectParameters>::Destroy(BSIAudioEffectParameters const *) const;
 template void BSTDerivedCreator<BSAudioEffects::BSOverdriveParams, BSIAudioEffectParameters>::Destroy(BSIAudioEffectParameters const *) const;
 template void BSTDerivedCreator<BSAudioEffects::BSStateVariableFilterParams, BSIAudioEffectParameters>::Destroy(BSIAudioEffectParameters const *) const;

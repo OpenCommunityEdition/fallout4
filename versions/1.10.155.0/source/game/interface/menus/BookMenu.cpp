@@ -1,4 +1,5 @@
 #include "bsmain/xinisetting.h"
+#include "game/interface/menus/bookmenu.local.h"
 
 SettingT<INISettingCollection> fBookPosHeightPercentage("fBookPosHeightPercentage:Interface", 0.5f);
 SettingT<INISettingCollection> fBookPosWidthPercentage("fBookPosWidthPercentage:Interface", 0.5f);
@@ -16,3 +17,11 @@ SettingT<INISettingCollection> fBookMenuLightSpecularX("fBookMenuLightSpecularX:
 SettingT<INISettingCollection> fBookMenuLightSpecularY("fBookMenuLightSpecularY:Interface", 0.0f);
 SettingT<INISettingCollection> fBookMenuLightSpecularZ("fBookMenuLightSpecularZ:Interface", 0.0f);
 SettingT<INISettingCollection> fBookMenuLightDimmerVal("fBookMenuLightDimmerVal:Interface", 1.33f);
+
+namespace {
+
+bool LocationRotationInterpolator::GetFinished() {
+    return bFinished;
+}
+
+}  // namespace

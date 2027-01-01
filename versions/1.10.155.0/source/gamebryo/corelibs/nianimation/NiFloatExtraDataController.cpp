@@ -1,6 +1,7 @@
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nianimation/niextradatacontroller.h"
 #include "gamebryo/corelibs/nianimation/nifloatextradatacontroller.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 
@@ -8,6 +9,10 @@ NiFloatExtraDataController::NiFloatExtraDataController(const BSFixedString &kFlo
 }
 
 NiFloatExtraDataController::NiFloatExtraDataController() {
+}
+
+void NiFloatExtraDataController::CopyMembers(NiFloatExtraDataController *pkDest, NiCloningProcess &kCloning) {
+    NiExtraDataController::CopyMembers(pkDest, kCloning);
 }
 
 namespace CreateNS_NiFloatExtraDataController {

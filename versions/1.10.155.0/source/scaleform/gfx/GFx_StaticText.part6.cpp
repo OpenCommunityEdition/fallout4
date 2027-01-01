@@ -1398,19 +1398,6 @@ int   StaticTextSnapshotData::FindTextA(UPInt start, const char* query, bool bca
 }}
 }   // namespace f4m_1422ff560
 
-// @f4 0x1422ff880
-// Scaleform::GFx::StaticTextDef::GetBoundsLocal   gfx_textfielddef.h:237
-namespace f4m_1422ff890 {
-// src: REASONED copies the observed fields in order.
-uint32_t* CopyDword20To0And24To4And28To8And2CToC(const uint32_t* src, uint32_t* dest) {
-    dest[0] = src[8];
-    dest[1] = src[9];
-    dest[2] = src[10];
-    dest[3] = src[11];
-    return dest;
-}
-}   // namespace f4m_1422ff890
-
 // @f4 0x1422ff8b0
 // Scaleform::ArrayDataBase<Scaleform::GFx::StaticTextSnapshotData::CharRef,Scaleform::AllocatorLH<Scaleform::GFx::StaticTextSnapshotData::CharRef,2>,Scaleform::ArrayDefaultPolicy>::GetCapacity   sf_array.h:100
 namespace f4m_1422ff8c0 {

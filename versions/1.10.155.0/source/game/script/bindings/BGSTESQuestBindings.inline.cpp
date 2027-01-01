@@ -12,6 +12,12 @@ namespace GameScript { class __declspec(dllexport) QuestCallbackMgr; }
 #include "game/script/eventhandlers/bgsgamescriptquestcallbackmgr.h"
 #include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/tesquest.h"
+#ifdef BETAVERSION
+#include "bsscript/bsscriptivirtualmachine.h"
+#include "bsscript/bsscriptobject.h"
+#include "bsscript/bsscriptvariable.h"
+#include "bssystem/bstsmartpointer.h"
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -31,3 +37,8 @@ template void * BSTSingletonSDMOpStaticBuffer<GameScript::QuestCallbackMgr>::QBu
 template TESQuest * BSScript::SelfTraits<TESQuest>::TypeToPointer(TESQuest *&);
 template struct Emit<unsigned short (*)(), &std::numeric_limits<unsigned short>::max>;
 template struct Emit<unsigned short (*)(), &std::numeric_limits<unsigned short>::min>;
+
+#ifdef BETAVERSION
+BSScript::Variable (*pBSScript_Internal_CreateVarFromValue_BGSBaseAlias)(const BGSBaseAlias *, BSScript::IVirtualMachine &) = &BSScript::Internal::CreateVarFromValue<BGSBaseAlias>;
+void (*pBSScript_Internal_BindCObject_BGSBaseAlias)(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &, const BGSBaseAlias *, const BSScript::IObjectHandlePolicy &, BSScript::IVirtualMachine &) = &BSScript::Internal::BindCObject<BGSBaseAlias>;
+#endif

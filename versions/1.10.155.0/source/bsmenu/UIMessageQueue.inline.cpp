@@ -17,6 +17,13 @@ template BSTSingletonSDMOpStaticBuffer<UIMessageQueue>::BSTSingletonSDMOpStaticB
 template BSTSingletonSDM<UIMessageQueue, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<UIMessageQueue, BSTSingletonSDMOpStaticBuffer<UIMessageQueue>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<UIMessageQueue>::~BSTSingletonSDMOpStaticBuffer();
+template UIMessage * std::unique_ptr<UIMessage, std::default_delete<UIMessage>>::operator->() const;
+template std::unique_ptr<UIMessage, std::default_delete<UIMessage>> const & BSTArrayConstIterator<std::unique_ptr<UIMessage, std::default_delete<UIMessage>>>::operator*() const;
+template BSTArrayConstIterator<std::unique_ptr<UIMessage, std::default_delete<UIMessage>>> & BSTArrayConstIterator<std::unique_ptr<UIMessage, std::default_delete<UIMessage>>>::operator++();
 template BSTArrayConstIterator<std::unique_ptr<UIMessage, std::default_delete<UIMessage>>> BSTArray<std::unique_ptr<UIMessage, std::default_delete<UIMessage>>, BSTSmallArrayHeapAllocator<512>>::begin() const;
 template BSTArrayConstIterator<std::unique_ptr<UIMessage, std::default_delete<UIMessage>>> BSTArray<std::unique_ptr<UIMessage, std::default_delete<UIMessage>>, BSTSmallArrayHeapAllocator<512>>::end() const;
 template UIMessage * std::pointer_traits<UIMessage *>::pointer_to(UIMessage &);
+
+#ifdef BETAVERSION
+template UIMessage & std::unique_ptr<UIMessage, std::default_delete<UIMessage>>::operator*() const;
+#endif

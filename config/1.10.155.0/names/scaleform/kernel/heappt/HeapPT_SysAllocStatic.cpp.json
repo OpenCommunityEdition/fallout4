@@ -5,7 +5,6 @@
 "?DAT_142eae470@f4m_14203aa50@@3PAEA": "??_7SysAllocStatic@Scaleform@@6B@",
 "?DAT_142eae470@f4m_14203ab20@@3PEAXEA": "??_7SysAllocStatic@Scaleform@@6B@",
 "?Free@SysAllocStatic@Scaleform@f4m_14203ac80@@UEAA_NPEAX_K1@Z": "?Free@SysAllocStatic@Scaleform@@UEAA_NPEAX_K1@Z",
-"?GetFreeBytes@AllocLite@HeapPT@Scaleform@f4m_14203ad80@@QEBA_KXZ": "?GetFreeBytes@AllocLite@HeapPT@Scaleform@@QEBA_KXZ",
 "?GetSize@SysAllocStatic@Scaleform@f4m_14203add0@@UEBA_KXZ": "?GetSize@SysAllocStatic@Scaleform@@UEBA_KXZ",
 "?HeapPT_AllocLite_Alloc@f4m_14203ac50@@YAXPEAX000@Z": "?Alloc@AllocLite@HeapPT@Scaleform@@QEAAPEAX_K0PEAPEAUTreeSeg@23@@Z",
 "?HeapPT_AllocLite_VisitMem@f4m_14203af30@@YAXPEAX0H@Z": "?VisitMem@AllocLite@HeapPT@Scaleform@@QEBAXPEAVMemVisitor@Heap@3@W4Category@453@@Z",

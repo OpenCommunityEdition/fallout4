@@ -26,12 +26,17 @@ class __declspec(dllexport) bhkRagdollSystem;
 #include "havok/source/physics/physics/extensions/physicssystem/hknpphysicssystem.h"
 #include "havok/source/physics/physics/extensions/shapeprocessing/shapescaling/hknpshapescalingutil.h"
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "havok/source/common/base/types/geometry/localframe/hklocalframe.h"
 #endif
 
 template void BSTArray<hknpMaterialId, BSScrapArrayAllocator>::ConstructItems<hknpMaterialId const &>(unsigned int, unsigned int, hknpMaterialId const &);
 template void BSTArray<hknpMotionId, BSScrapArrayAllocator>::ConstructItems<hknpMotionId const &>(unsigned int, unsigned int, hknpMotionId const &);
 template void BSTArray<hknpMotionPropertiesId, BSScrapArrayAllocator>::ConstructItems<hknpMotionPropertiesId const &>(unsigned int, unsigned int, hknpMotionPropertiesId const &);
+template unsigned int Find<hknpMaterialId, ArrayEqualFunctor<hknpMaterialId, hknpMaterialId>, BSScrapArrayAllocator, hknpMaterialId>(BSTArray<hknpMaterialId, BSScrapArrayAllocator> const &, hknpMaterialId const &, unsigned int, ArrayEqualFunctor<hknpMaterialId, hknpMaterialId> const &);
+template unsigned int Find<hknpMaterialId, BSScrapArrayAllocator, hknpMaterialId>(BSTArray<hknpMaterialId, BSScrapArrayAllocator> const &, hknpMaterialId const &);
+template unsigned int Find<hknpMotionId, ArrayEqualFunctor<hknpMotionId, hknpMotionId>, BSScrapArrayAllocator, hknpMotionId>(BSTArray<hknpMotionId, BSScrapArrayAllocator> const &, hknpMotionId const &, unsigned int, ArrayEqualFunctor<hknpMotionId, hknpMotionId> const &);
+template unsigned int Find<hknpMotionId, BSScrapArrayAllocator, hknpMotionId>(BSTArray<hknpMotionId, BSScrapArrayAllocator> const &, hknpMotionId const &);
 template unsigned int Find<hknpMotionPropertiesId, ArrayEqualFunctor<hknpMotionPropertiesId, hknpMotionPropertiesId>, BSScrapArrayAllocator, hknpMotionPropertiesId>(BSTArray<hknpMotionPropertiesId, BSScrapArrayAllocator> const &, hknpMotionPropertiesId const &, unsigned int, ArrayEqualFunctor<hknpMotionPropertiesId, hknpMotionPropertiesId> const &);
 template unsigned int Find<hknpMotionPropertiesId, BSScrapArrayAllocator, hknpMotionPropertiesId>(BSTArray<hknpMotionPropertiesId, BSScrapArrayAllocator> const &, hknpMotionPropertiesId const &);
 template void hkArrayUtil::constructWithCopy<hknpShapeScalingUtil::ShapePair>(hknpShapeScalingUtil::ShapePair *, int, hknpShapeScalingUtil::ShapePair const &, hkTrait::TraitBool<0>);
@@ -67,6 +72,10 @@ template hknpMotionId & BSTArray<hknpMotionId, BSScrapArrayAllocator>::operator[
 template hknpMotionId const & BSTArray<hknpMotionId, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template hknpMotionPropertiesId & BSTArray<hknpMotionPropertiesId, BSScrapArrayAllocator>::operator[](unsigned int);
 template hknpMotionPropertiesId const & BSTArray<hknpMotionPropertiesId, BSScrapArrayAllocator>::operator[](unsigned int) const;
+template hknpPhysicsSystemData * hkRefPtr<hknpPhysicsSystemData>::operator->() const;
+template hknpShape * hkRefPtr<hknpShape>::operator->() const;
+template bool ArrayEqualFunctor<hknpMaterialId, hknpMaterialId>::operator()(hknpMaterialId const &, hknpMaterialId const &) const;
+template bool ArrayEqualFunctor<hknpMotionId, hknpMotionId>::operator()(hknpMotionId const &, hknpMotionId const &) const;
 template bool ArrayEqualFunctor<hknpMotionPropertiesId, hknpMotionPropertiesId>::operator()(hknpMotionPropertiesId const &, hknpMotionPropertiesId const &) const;
 template unsigned int BSTArray<hknpMaterialId, BSScrapArrayAllocator>::Add(hknpMaterialId const &);
 template unsigned int BSTArray<hknpMotionId, BSScrapArrayAllocator>::Add(hknpMotionId const &);
@@ -93,3 +102,7 @@ template void hkArray<hknpShapeScalingUtil::ShapePair, hkContainerHeapAllocator>
 template void hkRefPtr<hknpPhysicsSystem>::setAndDontIncrementRefCount(hknpPhysicsSystem *);
 template void hkArray<hknpBodyCinfo, hkContainerHeapAllocator>::setSize(int);
 template hkBool hkLocalArray<hknpShapeScalingUtil::ShapePair>::wasReallocated() const;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+#endif

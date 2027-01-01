@@ -7038,27 +7038,6 @@ void GFx_Value_ChangeType(ScriptValue* value, uint32_t type) {
 }
 }   // namespace f4m_140af7b70
 
-// @f4 0x140af7e60
-// Scaleform::GFx::Value::GetMember   gfx_player.h:981
-namespace f4m_140af7e70 {
-struct Object {
-    void* unknown000;
-    uint32_t unknown008;
-    uint8_t unknown00c[4];
-    void* unknown010;
-};
-
-void Value_ObjectInterface_GetMember(void* object, void* target, void* source, void* context, bool condition);
-
-void GFx_Value_GetMember(Object* object, void* source, void* context)
-{
-    uint32_t flags = object->unknown008;
-    void* destination = object->unknown010;
-    void* target = object->unknown000;
-    Value_ObjectInterface_GetMember(target, destination, source, context, (flags & 0x8f) == 0xa);
-}
-}   // namespace f4m_140af7e70
-
 // @f4 0x140af8000
 // `anonymous namespace'::MainStatusHandler::ProcessEvent   inventoryuseruiinterface.cpp:128
 namespace f4m_140af8010 {
@@ -7199,28 +7178,6 @@ void Scaleform::GFx::Value::GFx_Value_SetInt(int32_t v)
     mValue.IValue = v;
 }
 }   // namespace f4m_140af8340
-
-// @f4 0x140af8390
-// Scaleform::GFx::Value::SetMember   gfx_player.h:989
-namespace f4m_140af83a0 {
-struct ObjectInterface;
-struct ScriptValue
-{
-    ObjectInterface* objectInterface;
-    enum ValueType { DisplayObject = 10, TypeMask = 0x8f } type;
-    void* objectData;
-};
-
-bool Value_ObjectInterface_SetMember(ObjectInterface* objectInterface, void* objectData,
-                   const char* name, ScriptValue* result, bool displayObject);
-
-bool GFx_Value_SetMember(const ScriptValue* object, const char* name, ScriptValue* result)
-{
-    const uint32_t type = object->type;
-    return Value_ObjectInterface_SetMember(object->objectInterface, object->objectData, name, result,
-                         (type & ScriptValue::TypeMask) == ScriptValue::DisplayObject);
-}
-}   // namespace f4m_140af83a0
 
 // @f4 0x140af83c0
 // Scaleform::GFx::Value::SetNumber   gfx_player.h:949

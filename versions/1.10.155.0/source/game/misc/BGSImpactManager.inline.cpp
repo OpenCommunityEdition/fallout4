@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) BGSImpactManagerDebugDatum;
 class __declspec(dllexport) BGSImpactData;
+class __declspec(dllexport) PlayerCharacter;
 class __declspec(dllexport) TESObjectARMA;
 class __declspec(dllexport) BGSMaterialType;
 class __declspec(dllexport) BGSFootstep;
@@ -14,6 +15,7 @@ class __declspec(dllexport) BGSFootstep;
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "game/ai/playercharacter.h"
 #include "game/misc/bgsimpactmanager.h"
 #include "shared/misc/bipedanim.h"
 #include "shared/tesforms/gameplay/bgsfootstep.h"
@@ -21,6 +23,9 @@ class __declspec(dllexport) BGSFootstep;
 #include "shared/tesforms/gameplay/bgsimpactdata.h"
 #include "shared/tesforms/gameplay/bgsmaterialtype.h"
 #include "shared/tesforms/objects/tesobjectarma.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -64,6 +69,13 @@ template bool BSTListConstIterator<BGSImpactManager::CollisionSoundHistoryItem>:
 template BGSFootstepSet *const & BSTArray<BGSFootstepSet *, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template BGSImpactManagerDebugDatum & BSTArray<BGSImpactManagerDebugDatum, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BGSImpactManager::SoundHandlePool::HandleEntry & BSTArray<BGSImpactManager::SoundHandlePool::HandleEntry, BSTArrayHeapAllocator>::operator[](unsigned int);
+template BGSImpactManager::CollisionSoundHistoryItem * BSTListIterator<BGSImpactManager::CollisionSoundHistoryItem>::operator->() const;
+template BGSFootstepSet *& BSTArrayIterator<BGSFootstepSet *>::operator*() const;
+template BGSImpactManagerDebugDatum & BSTArrayIterator<BGSImpactManagerDebugDatum>::operator*() const;
+template BGSImpactManager::CollisionSoundHistoryItem & BSTListIterator<BGSImpactManager::CollisionSoundHistoryItem>::operator*() const;
+template BSTArrayIterator<BGSFootstepSet *> & BSTArrayIterator<BGSFootstepSet *>::operator++();
+template BSTArrayIterator<BGSImpactManagerDebugDatum> & BSTArrayIterator<BGSImpactManagerDebugDatum>::operator++();
+template BSTListIterator<BGSImpactManager::CollisionSoundHistoryItem> & BSTListIterator<BGSImpactManager::CollisionSoundHistoryItem>::operator++();
 template bool ArrayEqualFunctor<BGSFootstepSet *, BGSFootstepSet *>::operator()(BGSFootstepSet *const &, BGSFootstepSet *const &) const;
 template unsigned int BSTArray<BGSFootstepSet *, BSScrapArrayAllocator>::Add(BGSFootstepSet *const &);
 template unsigned int BSTArray<BGSImpactManager::SoundHandlePool::HandleEntry, BSTArrayHeapAllocator>::Add(BGSImpactManager::SoundHandlePool::HandleEntry &&);
@@ -93,3 +105,7 @@ template BSTArrayIterator<BGSFootstepSet *> BSTArray<BGSFootstepSet *, BSScrapAr
 template BSTArrayIterator<BGSImpactManagerDebugDatum> BSTArray<BGSImpactManagerDebugDatum, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BGSFootstepSet *> BSTArray<BGSFootstepSet *, BSScrapArrayAllocator>::end();
 template BSTArrayIterator<BGSImpactManagerDebugDatum> BSTArray<BGSImpactManagerDebugDatum, BSTArrayHeapAllocator>::end();
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+#endif

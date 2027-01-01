@@ -128,26 +128,6 @@ void* RBGenericImpl_RenderBufferManager_ctor(Object* apArg1, int apArg2, void* a
 }
 }   // namespace f4m_14233cc70
 
-// @f4 0x14233ccf0
-// Scaleform::Render::RenderBufferManager::RenderBufferManager
-namespace f4m_14233cd00 {
-struct Object
-{
-	void** pVtable;
-	volatile unsigned int u8;
-};
-extern void* DAT_142d274a0[];
-extern void* DAT_142eeb770[];
-
-Object* Render_RenderBufferManager_ctor(Object* apThis)
-{
-	apThis->pVtable = DAT_142d274a0;
-	apThis->u8 = 1;
-	apThis->pVtable = DAT_142eeb770;
-	return apThis;
-}
-}   // namespace f4m_14233cd00
-
 // @f4 0x14233cdc0
 // Scaleform::Render::RBGenericImpl::DepthStencilBuffer::~DepthStencilBuffer
 namespace f4m_14233cdd0 {
@@ -231,60 +211,6 @@ void RenderBufferManager::RBGenericImpl_RenderBufferManager_dtor() {
     Scaleform_RefCountImplCore_dtor(this);
 }
 }   // namespace f4m_14233ce20
-
-// @f4 0x14233ce70
-// Scaleform::Render::RBGenericImpl::RenderTarget::~RenderTarget
-namespace f4m_14233ce80 {
-// The vtable installed on this object during destruction (src: RTTI/vtable reference).
-extern "C" char DAT_142ebb990;
-
-// Scaleform RefCount release (bound by address in the shared symbol map).
-extern "C" void Scaleform_RefCountImpl_Release(void* object);
-// Scaleform RefCountImplCore destructor (bound by address).
-extern "C" void Scaleform_RefCountImplCore_dtor(void* object);
-
-// A reference-counted Scaleform object: the first virtual slot is its destructor.
-// src: Scaleform vtable layout.
-struct RefCounted {
-    virtual void destroy(int flag) = 0;  // slot 0: virtual destructor, flag 1 = delete
-};
-
-// The target object. Named fields are placed at their real offsets.
-// src: RTTI / vtable references in the executable.
-struct Holder {
-    void* vptr;                 // 0x00
-    uint64_t field08;           // 0x08
-    uint64_t field10;           // 0x10
-    uint64_t field18;           // 0x18
-    RefCounted* child;          // 0x20
-    uint64_t field28;           // 0x28
-    uint64_t field30;           // 0x30
-    uint64_t field38;           // 0x38
-    uint64_t field40;           // 0x40
-    uint64_t field48;           // 0x48
-    uint64_t field50;           // 0x50
-    uint64_t field58;           // 0x58
-    uint64_t field60;           // 0x60
-    RefCounted* member;         // 0x68
-};
-
-// Release the owned references and install this object's vtable before the
-// base RefCountImplCore destructor runs.
-void RBGenericImpl_RenderTarget_dtor(Holder* self)
-{
-    RefCounted* member = self->member;
-    if (member)
-        Scaleform_RefCountImpl_Release(member);
-
-    RefCounted* child = self->child;
-    self->vptr = &DAT_142ebb990;
-    if (child) {
-        child->destroy(1);
-        self->child = 0;
-    }
-    Scaleform_RefCountImplCore_dtor(self);
-}
-}   // namespace f4m_14233ce80
 
 // @f4 0x14233cf50
 // Scaleform::Render::RBGenericImpl::DepthStencilBuffer::`scalar deleting destructor'
@@ -383,85 +309,6 @@ RenderBufferManager* RBGenericImpl_RenderBufferManager_scalar_deleting_destructo
     return manager;
 }
 }   // namespace f4m_14233cfd0
-
-// @f4 0x14233d040
-// Scaleform::Render::RenderBufferManager::`scalar deleting destructor'
-namespace f4m_14233d050 {
-extern "C" void Scaleform_RefCountImplCore_dtor(void* self);
-extern "C" void* Scaleform_Memory_pGlobalHeap;
-extern "C" void* DAT_142eeb770;
-
-struct Cls_1423281a0 {
-    void* vtable;
-};
-
-extern "C" Cls_1423281a0* Render_RenderBufferManager_scalar_deleting_destructor(Cls_1423281a0* self, uint32_t flags)
-{
-    self->vtable = &DAT_142eeb770;
-    Scaleform_RefCountImplCore_dtor(self);
-    if (flags & 1) {
-        void* mgr = Scaleform_Memory_pGlobalHeap;
-        void** vt = *reinterpret_cast<void***>(mgr);
-        typedef void (*FreeFn)(void*, void*);
-        FreeFn fn = reinterpret_cast<FreeFn>(vt[0x60 / 8]);
-        fn(mgr, self);
-    }
-    return self;
-}
-}   // namespace f4m_14233d050
-
-// @f4 0x14233d090
-// Scaleform::Render::RBGenericImpl::RenderTarget::`scalar deleting destructor'
-namespace f4m_14233d0a0 {
-uint64_t Scaleform_RefCountImplCore_dtor(uint64_t);
-class DispatchInterface14233d0a0_5d {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual void ReservedSlot6() = 0;
-    virtual void ReservedSlot7() = 0;
-    virtual void ReservedSlot8() = 0;
-    virtual void ReservedSlot9() = 0;
-    virtual void ReservedSlot10() = 0;
-    virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
-};
-class DispatchInterface14233d0a0_38 {
-public:
-
-    virtual uint64_t Invoke(uint32_t) = 0;
-};
-uint64_t Scaleform_RefCountImpl_Release(uint64_t);
-
-extern unsigned char DAT_142ebb990[];
-extern uint64_t Scaleform_Memory_pGlobalHeap;
-
-uint64_t RBGenericImpl_RenderTarget_scalar_deleting_destructor(uint64_t arg1, uint32_t arg2)
-{
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1 + 0x68);
-    if (!(value131 == 0)) {
-        Scaleform_RefCountImpl_Release(value131);
-    }
-    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142ebb990);
-    if (!(value291 == 0)) {
-        const uint64_t value481 = *reinterpret_cast<const uint64_t*>(value291);
-        reinterpret_cast<DispatchInterface14233d0a0_38*>(value291)->Invoke(1);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x20) = 0;
-    }
-    Scaleform_RefCountImplCore_dtor(arg1);
-    if (!((static_cast<uint8_t>(arg2) & 1) == 0)) {
-        const uint64_t value801 = Scaleform_Memory_pGlobalHeap;
-        const uint64_t value901 = *reinterpret_cast<const uint64_t*>(value801);
-        reinterpret_cast<DispatchInterface14233d0a0_5d*>(value801)->Invoke(arg1);
-    }
-    return arg1;
-}
-}   // namespace f4m_14233d0a0
 
 // @f4 0x14233d100
 // Scaleform::Render::RBGenericImpl::DepthStencilBuffer::AddRef   render_buffergeneric.cpp:587
@@ -786,54 +633,6 @@ void* RBGenericImpl_CacheData_GetRenderTarget(Getter14233d7c0* self) {
     return self->value10;
 }
 }   // namespace f4m_14233d7c0
-
-// @f4 0x14233d7d0
-// Scaleform::Render::RBGenericImpl::DepthStencilBuffer::GetSurface   render_buffergeneric.h:253
-namespace f4m_14233d7e0 {
-struct Getter14233d7e0 {
-    void* f00;
-    void* f08;
-    void* f10;
-    void* f18;
-    void* f20;
-    void* f28;
-    void* f30;
-    void* f38;
-    void* f40;
-    void* f48;
-    void* f50;
-    void* value58;
-};
-
-void* RBGenericImpl_DepthStencilBuffer_GetSurface(Getter14233d7e0* self) {
-    return self->value58;
-}
-}   // namespace f4m_14233d7e0
-
-// @f4 0x14233d7e0
-// Scaleform::Render::RBGenericImpl::RenderTarget::GetTexture   render_buffergeneric.h:213
-namespace f4m_14233d7f0 {
-struct Getter14233d7f0 {
-    void* f00;
-    void* f08;
-    void* f10;
-    void* f18;
-    void* f20;
-    void* f28;
-    void* f30;
-    void* f38;
-    void* f40;
-    void* f48;
-    void* f50;
-    void* f58;
-    void* f60;
-    void* value68;
-};
-
-void* RBGenericImpl_RenderTarget_GetTexture(Getter14233d7f0* self) {
-    return self->value68;
-}
-}   // namespace f4m_14233d7f0
 
 // @f4 0x14233d7f0
 // Scaleform::Render::RBGenericImpl::RenderBufferManager::Initialize   render_buffergeneric.cpp:99

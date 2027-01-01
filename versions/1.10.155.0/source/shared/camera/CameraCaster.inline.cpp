@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) bhkCollisionQueryRequest;
 struct __declspec(dllexport) bhkCollisionQueryResultHandle;
+struct __declspec(dllexport) hknpShapeCastQueryResult;
 
 #include "bshavok/bhkcollisionquery.h"
 #include "bsmain/bsmodeldb.h"
@@ -14,9 +15,11 @@ struct __declspec(dllexport) bhkCollisionQueryResultHandle;
 #include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "havok/source/common/base/types/hkrefptr.h"
+#include "havok/source/physics/physics/collide/query/hknpcollisionresult.h"
 #include "havok/source/physics/physics/collide/shape/hknpshape.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -40,6 +43,10 @@ template struct Emit<const NiPointer<TESObjectREFR> & (VATS::*)() const, &VATS::
 template struct Emit<void (BSSpring::SpringState<NiPoint2>::*)(), &BSSpring::SpringState<NiPoint2>::Reset>;
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
 template void hkArrayUtil::constructWithCopy<hkDisplayGeometry *>(hkDisplayGeometry **, int, hkDisplayGeometry *const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkDisplayGeometry *>(hkDisplayGeometry **, int, hkTrait::TraitBool<1>);
 template hkArray<hkDisplayGeometry *, hkContainerHeapAllocator>::hkArray(hkDisplayGeometry **, int, int);

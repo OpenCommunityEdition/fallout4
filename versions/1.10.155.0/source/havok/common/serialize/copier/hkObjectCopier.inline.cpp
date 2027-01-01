@@ -1,6 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkObjectCopier.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkObjectCopier;
+#ifdef BETAVERSION
+class __declspec(dllexport) hkClassMember;
+#endif
 
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -14,6 +17,9 @@ class __declspec(dllexport) hkObjectCopier;
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
 #include "havok/source/common/base/container/relarray/hkrelarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
+#ifdef BETAVERSION
+#include "havok/common/base/reflection/hkclassmember.h"
+#endif
 
 template void hkArrayUtil::constructWithCopy<hkRelocationInfo::Finish>(hkRelocationInfo::Finish *, int, hkRelocationInfo::Finish const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<hkRelocationInfo::Global>(hkRelocationInfo::Global *, int, hkRelocationInfo::Global const &, hkTrait::TraitBool<1>);

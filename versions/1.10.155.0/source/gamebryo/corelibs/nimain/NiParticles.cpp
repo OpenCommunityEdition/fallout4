@@ -1,6 +1,15 @@
 #include <math.h>
+#include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niparticles.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+
+namespace CreateNS_NiParticles {
+
+NiObject *Create() {
+    return NiParticles::CreateObject();
+}
+
+}  // namespace CreateNS_NiParticles
 
 NiParticles * NiParticles::IsParticlesGeom() {
     return this;

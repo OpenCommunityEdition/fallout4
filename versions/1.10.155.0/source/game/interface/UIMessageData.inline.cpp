@@ -90,6 +90,18 @@ template std::unique_ptr<LoadingMenuData, std::default_delete<LoadingMenuData>>:
 template std::unique_ptr<RefHandleUIData, std::default_delete<RefHandleUIData>>::~unique_ptr();
 template std::unique_ptr<TESFormUIData, std::default_delete<TESFormUIData>>::~unique_ptr();
 template bool BSTArrayConstIterator<BSTEventSink<InventoryUpdateEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<InventoryUpdateEvent> *> const &) const;
+template FaderData * std::unique_ptr<FaderData, std::default_delete<FaderData>>::operator->() const;
+template DialogueMenuUtils::DialogueMessageData * std::unique_ptr<DialogueMenuUtils::DialogueMessageData, std::default_delete<DialogueMenuUtils::DialogueMessageData>>::operator->() const;
+template LoadingMenuData * std::unique_ptr<LoadingMenuData, std::default_delete<LoadingMenuData>>::operator->() const;
+template RefHandleUIData * std::unique_ptr<RefHandleUIData, std::default_delete<RefHandleUIData>>::operator->() const;
+template TESFormUIData * std::unique_ptr<TESFormUIData, std::default_delete<TESFormUIData>>::operator->() const;
+template BSTEventSink<InventoryUpdateEvent> *& BSTArrayIterator<BSTEventSink<InventoryUpdateEvent> *>::operator*() const;
+template FaderData & std::unique_ptr<FaderData, std::default_delete<FaderData>>::operator*() const;
+template DialogueMenuUtils::DialogueMessageData & std::unique_ptr<DialogueMenuUtils::DialogueMessageData, std::default_delete<DialogueMenuUtils::DialogueMessageData>>::operator*() const;
+template LoadingMenuData & std::unique_ptr<LoadingMenuData, std::default_delete<LoadingMenuData>>::operator*() const;
+template RefHandleUIData & std::unique_ptr<RefHandleUIData, std::default_delete<RefHandleUIData>>::operator*() const;
+template TESFormUIData & std::unique_ptr<TESFormUIData, std::default_delete<TESFormUIData>>::operator*() const;
+template BSTArrayIterator<BSTEventSink<InventoryUpdateEvent> *> & BSTArrayIterator<BSTEventSink<InventoryUpdateEvent> *>::operator++();
 template void std::default_delete<FaderData>::operator()(FaderData *) const;
 template void std::default_delete<DialogueMenuUtils::DialogueMessageData>::operator()(DialogueMenuUtils::DialogueMessageData *) const;
 template void std::default_delete<LoadingMenuData>::operator()(LoadingMenuData *) const;

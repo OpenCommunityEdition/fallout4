@@ -2370,32 +2370,6 @@ void SlotPool::BSTObjectArena_ClearFront(bool releaseBlock)
 }
 }   // namespace f4m_141b00010
 
-// @f4 0x141b00270
-// BSISoundOutputModel::GetReverbSendLevel   bsisoundoutputmodel.h:70
-namespace f4m_141b00280 {
-struct vc0 {
-    virtual void s0();
-    virtual void s1();
-    virtual void s2();
-    virtual void s3();
-    virtual void s4();
-    virtual void s5();
-    virtual void s6();
-    virtual void s7();
-    virtual void s8();
-    virtual void s9();
-    virtual void s10();
-};
-
-
-void BSISoundOutputModel_GetReverbSendLevel(__int64 a0)
-{
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s10();
-    return;
-}
-}   // namespace f4m_141b00280
-
 // @f4 0x141b00280
 // BSISoundOutputModel::GetSpeakerBias   bsisoundoutputmodel.h:67
 namespace f4m_141b00290 {
@@ -2414,70 +2388,6 @@ void BSISoundOutputModel_GetSpeakerBias(__int64 a0)
     return;
 }
 }   // namespace f4m_141b00290
-
-// @f4 0x141b00290
-// BSISoundOutputModel::GetSupportsMonitor   bsisoundoutputmodel.h:71
-namespace f4m_141b002a0 {
-struct vc0 {
-    virtual void s0();
-    virtual void s1();
-    virtual void s2();
-    virtual void s3();
-    virtual void s4();
-    virtual void s5();
-    virtual void s6();
-    virtual void s7();
-    virtual void s8();
-    virtual void s9();
-    virtual void s10();
-    virtual void s11();
-};
-
-
-void BSISoundOutputModel_GetSupportsMonitor(__int64 a0)
-{
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s11();
-    return;
-}
-}   // namespace f4m_141b002a0
-
-// @f4 0x141b002a0
-// BSISoundOutputModel::GetUseDoppler   bsisoundoutputmodel.h:64
-namespace f4m_141b002b0 {
-struct vc0 {
-    virtual void s0();
-    virtual void s1();
-    virtual void s2();
-    virtual void s3();
-    virtual void s4();
-    virtual void s5();
-};
-
-
-void BSISoundOutputModel_GetUseDoppler(__int64 a0)
-{
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s5();
-    return;
-}
-}   // namespace f4m_141b002b0
-
-// @f4 0x141b00320
-// BSGameSound::IsEnvelopeLoop   bsgamesound.h:228
-namespace f4m_141b00330 {
-// src: reasoned layout: state flags at +0x94
-struct Voice_141b00330 {
-    char unk00[0x94];
-    unsigned int flags;  // 94
-};
-
-// src: reasoned; true when flag bit 13 or bit 12 is set. Name unknown.
-bool BSGameSound_IsEnvelopeLoop(const Voice_141b00330* voice)
-{
-    return (voice->flags & 0x2000) != 0 || (voice->flags & 0x1000) != 0;
-}
-}   // namespace f4m_141b00330
 
 // @f4 0x141b00340
 // BSGameSound::IsInDecay   bsgamesound.h:176
@@ -2508,100 +2418,6 @@ uint32_t Flags::BSGameSound_IsMusic() const
 }
 }   // namespace f4m_141b00360
 
-// @f4 0x141b00390
-// BSXAudio2DataSrc::StreamPacket::QContainsByte   bsxaudio2datasrc.h:102
-namespace f4m_141b003a0 {
-// src: reasoned; a range (count at +4, start at +8)
-struct Range_141b003a0 {
-    unsigned int unk00;  // 00
-    unsigned int count;  // 04
-    unsigned int start;  // 08
-};
-
-// src: reasoned; true when the position falls inside the range. Name unknown.
-bool BSXAudio2DataSrc_StreamPacket_QContainsByte(const Range_141b003a0* range, unsigned int position)
-{
-    return position >= range->start && position < range->start + range->count;
-}
-}   // namespace f4m_141b003a0
-
-// @f4 0x141b003b0
-// BSXAudio2DataSrc::QDPDSPacketArray   bsxaudio2datasrc.h:153
-namespace f4m_141b003c0 {
-struct Obj {
-    char m_pad_0x0[0xc0];
-    void* m_value;
-};
-
-void* BSXAudio2DataSrc_QDPDSPacketArray(Obj* self) { return self->m_value; }
-}   // namespace f4m_141b003c0
-
-// @f4 0x141b003c0
-// BSXAudio2DataSrc::QDPDSPacketCount   bsxaudio2datasrc.h:152
-namespace f4m_141b003d0 {
-struct Obj {
-    char m_pad[0x84];
-    int m_value;
-};
-
-int BSXAudio2DataSrc_QDPDSPacketCount(Obj* self) { return self->m_value; }
-}   // namespace f4m_141b003d0
-
-// @f4 0x141b003d0
-// BSGameSound::QDebugIDCString   bsgamesound.h:145
-namespace f4m_141b003e0 {
-extern char DAT_142c4bb83;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSGameSound_QDebugIDCString() const;
-};
-
-const void* BGSProcedureRangeExecState::BSGameSound_QDebugIDCString() const
-{
-    return &DAT_142c4bb83;
-}
-}   // namespace f4m_141b003e0
-
-// @f4 0x141b00400
-// BSXAudio2DataSrc::StreamPacket::QLastPacket   bsxaudio2datasrc.h:94
-namespace f4m_141b00410 {
-struct Record_141b00410
-{
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
-    unsigned int unk0c;
-};
-unsigned int BSXAudio2DataSrc_StreamPacket_QLastPacket(const Record_141b00410* record)
-{
-    return record->unk0c & 0x1u;
-}
-}   // namespace f4m_141b00410
-
-// @f4 0x141b00410
-// BSGameSound::QLastPositionSetTime   bsgamesound.h:281
-namespace f4m_141b00420 {
-struct Obj {
-    char m_pad_0x0[0x88];
-    void* m_value;
-};
-
-void* BSGameSound_QLastPositionSetTime(Obj* self) { return self->m_value; }
-}   // namespace f4m_141b00420
-
-// @f4 0x141b00420
-// BSXAudio2StreamState::QLoopState   bsxaudio2datasrc.h:244
-namespace f4m_141b00430 {
-// movzx eax, byte ptr [rcx + 0x94]. // src: reasoned name
-
-unsigned char BSXAudio2StreamState_QLoopState(void* self, void* a2)
-{
-    return *(unsigned char*)((char*)self + 0x94);
-}
-}   // namespace f4m_141b00430
-
 // @f4 0x141b00430
 // BSGameSound::QProtectedOutput   bsgamesound.h:247
 namespace f4m_141b00440 {
@@ -2612,32 +2428,6 @@ struct Obj {
 
 unsigned BSGameSound_QProtectedOutput(Obj* self) { return (self->m_value >> 15) & 1; }
 }   // namespace f4m_141b00440
-
-// @f4 0x141b00440
-// BSXAudio2GameSound::QSeeking   bsxaudio2gamesound.h:108
-namespace f4m_141b00450 {
-bool BSXAudio2GameSound_QSeeking(const void* self)
-{
-    return *reinterpret_cast<const uint32_t*>(static_cast<const unsigned char*>(self) + 0x23c) != 0xffffffffu;
-}
-}   // namespace f4m_141b00450
-
-// @f4 0x141b00460
-// BSXAudio2DataSrc::QSourceChannels   bsxaudio2datasrc.h:151
-namespace f4m_141b00470 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint16_t unk20;
-    uint16_t unk22;
-};
-
-unsigned int BSXAudio2DataSrc_QSourceChannels(UnkObject* self) {
-    return self->unk22;
-}
-}   // namespace f4m_141b00470
 
 // @f4 0x141b00470
 // BSXAudio2GameSound::QSrc   bsxaudio2gamesound.h:139

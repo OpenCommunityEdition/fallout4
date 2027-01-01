@@ -7993,36 +7993,6 @@ bool lambda_4349bc20(void* item)
 }
 }   // namespace f4m_1413919a0
 
-// @f4 0x141391ab0
-// <lambda_99566ae106cca9328e37aa3abb0963e6>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_141391ac0 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force_2(void* database, void** handle);
-
-bool lambda_99566ae1_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_2(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_141391ac0
-
-// @f4 0x141391ad0
-// <lambda_99566ae106cca9328e37aa3abb0963e6>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_141391ae0 {
-struct Receiver;
-extern Receiver* DAT_1458d0800;
-
-void BSResource_EntryDB_Force_2(Receiver* receiver, void* item);
-
-// Passes the item to the global receiver; always reports success.
-bool lambda_99566ae1(void* item)
-{
-    BSResource_EntryDB_Force_2(DAT_1458d0800, item);
-    return true;
-}
-}   // namespace f4m_141391ae0
-
 // @f4 0x141391b50
 // BSScript::Internal::CreateVarFromValue<SpellItem>   bsscripttypetraitsobject.inl:44
 namespace f4m_141391b60 {

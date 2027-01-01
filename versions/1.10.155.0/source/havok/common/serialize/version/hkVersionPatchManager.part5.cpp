@@ -1556,17 +1556,6 @@ uint32_t* hkArray_reserveExactly(Source_1417f9c10* source, uint32_t* dest, int i
 }
 }   // namespace f4m_1417f9c10
 
-// @f4 0x1417f9d50
-// hkArray<hkDataClass_MemberInfo,hkContainerHeapAllocator>::setSize   hkarray.h:348
-namespace f4m_1417f9d60 {
-struct hkDataClass_MemberInfo {
- void* field00; void* field08; void* field10; void* field18;
- hkDataClass_MemberInfo():field00(0),field08(0),field10(0),field18(0){}
-};
-// src: PC_PDB_2019 0x1417f9d60
-void hkArray_setSize(hkArray<hkDataClass_MemberInfo,hkContainerHeapAllocator>* self,int size){self->setSize(size);}
-}   // namespace f4m_1417f9d60
-
 // @f4 0x1417f9e10
 // HeapArray<UidItem>::top   hkversionpatchmanager.cpp:566
 namespace f4m_1417f9e20 {

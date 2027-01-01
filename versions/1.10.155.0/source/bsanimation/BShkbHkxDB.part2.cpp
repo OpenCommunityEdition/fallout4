@@ -21,50 +21,6 @@ void BSTSmallArray_dtor_2(Object* object)
 }
 }   // namespace f4m_1414aa2d0
 
-// @f4 0x1414aa460
-// BSResource::EntryDBBase<BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTraits> > >::~EntryDBBase<BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BS   bsresourceentrydb.h:488
-namespace f4m_1414aa470 {
-void BSResource_REntryCache_Clear(uint64_t);
-void BSFixedString_dtor(uint64_t);
-void BSResource_DAP_Deallocate(uint64_t);
-
-void BSResource_EntryDBBase_dtor(int64_t arg1)
-{
-    int count = 0x3ff;
-    uint64_t* entry = (uint64_t*)(arg1 + 0x22508);
-    do {
-        entry -= 3;
-        BSFixedString_dtor((uint64_t)&entry[1]);
-        BSFixedString_dtor((uint64_t)&entry[0]);
-        --count;
-    } while (count >= 0);
-    BSResource_REntryCache_Clear((uint64_t)(arg1 + 0x80));
-    BSResource_DAP_Deallocate((uint64_t)(*(uint64_t *)(arg1 + 0x88)));
-}
-}   // namespace f4m_1414aa470
-
-// @f4 0x1414aa530
-// BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTraits> >::CArgs>,BSResource::EntryD   bsresourcestreamer.h:449
-namespace f4m_1414aa540 {
-void BSFixedString_dtor(void* fixedString);
-
-struct Table_1414aa540 {
-    uint8_t unk00[0x22408];
-};
-
-void BSResource_Streamer_dtor(Table_1414aa540* table)
-{
-    int i = 0x3ff;
-    char* cursor = (char*)table + 0x22408;
-    do {
-        cursor -= 0x18;
-        BSFixedString_dtor(cursor + 8);
-        BSFixedString_dtor(cursor);
-        --i;
-    } while (i >= 0);
-}
-}   // namespace f4m_1414aa540
-
 // @f4 0x1414aa760
 // BShkbHkxDB::StreamAdaptor::~StreamAdaptor   bshkbhkxdb.cpp:150
 namespace f4m_1414aa770 {

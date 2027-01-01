@@ -317,46 +317,6 @@ Registration* TMenuFactory_ctor(Registration* registration, Argument* argument)
 }
 }   // namespace f4m_1412b5d20
 
-// @f4 0x1412b5e00
-// TutorialMenu::`scalar deleting destructor'
-namespace f4m_1412b5e10 {
-// Scaleform memory heap: only its Free slot (vtable +0x60) is used here
-struct ScaleformMemoryHeapVtbl {
-    void* unk00[12];
-    void (*Free)(void* heap, void* memory);
-};
-struct ScaleformMemoryHeap {
-    ScaleformMemoryHeapVtbl* vtbl;
-};
-// Scaleform::Memory::pGlobalHeap
-extern ScaleformMemoryHeap* Scaleform_Memory_pGlobalHeap;
-
-// TutorialMenu: a GameMenuBase (vtable at +0) that is also a BSInputEventUser (vtable at +0x10).  src: RTTI
-struct TutorialMenu {
-    const void* const* vtable;
-    void* unk08;
-    const void* const* inputEventUserVtable;
-};
-
-// vtables of TutorialMenu and of its BSInputEventUser subobject (src: RTTI)
-extern const void* const DAT_142d8c7b8[];
-extern const void* const DAT_142d8c868[];
-// GameMenuBase destructor
-void GameMenuBase_dtor(TutorialMenu* menu);
-
-// src: RTTI: scalar deleting destructor of TutorialMenu (vtable slot 0)
-TutorialMenu* TutorialMenu_ScalarDeletingDestructor(TutorialMenu* menu, uint32_t flags)
-{
-    menu->vtable = DAT_142d8c7b8;
-    menu->inputEventUserVtable = DAT_142d8c868;
-    GameMenuBase_dtor(menu);
-    if (flags & 1) {
-        Scaleform_Memory_pGlobalHeap->vtbl->Free(Scaleform_Memory_pGlobalHeap, menu);
-    }
-    return menu;
-}
-}   // namespace f4m_1412b5e10
-
 // @f4 0x1412b5e80
 // TMenuFactory<TutorialMenu,&g_pTutorialMenuNameA>::CreateMenu   tmenufactory.h:49
 namespace f4m_1412b5e90 {

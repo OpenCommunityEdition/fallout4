@@ -5,6 +5,7 @@ class __declspec(dllexport) hkReferencedObject;
 #endif
 
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
@@ -20,6 +21,7 @@ class __declspec(dllexport) hkReferencedObject;
 #endif
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 template void hkArrayUtil::constructWithArray<hkSimpleProperty>(hkSimpleProperty *, int, hkSimpleProperty const *, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkSimpleProperty>(hkSimpleProperty *, int, hkTrait::TraitBool<0>);
 template hkSimdFloat32 const hkSimdFloat32::getConstant<21>();

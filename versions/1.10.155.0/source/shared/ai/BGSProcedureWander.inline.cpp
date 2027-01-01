@@ -29,6 +29,7 @@ template AutoRegisterCreator<BGSProcedureWander, BSTCreateFactoryManager<BSFixed
 template AutoRegisterFactory<BSTDerivedCreator<BGSProcedureWander, IProcedure>, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::~AutoRegisterFactory();
 template BSTDerivedCreator<BGSProcedureWander, IProcedure>::~BSTDerivedCreator();
 template BSTSmartPointer<PathingRequestClosePoint, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
+template PathingRequestClosePoint * BSTSmartPointer<PathingRequestClosePoint, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template PathingRequestClosePoint * BSTSmartPointerIntrusiveRefCount<PathingRequestClosePoint>::Acquire(PathingRequestClosePoint *);
 template IProcedure * BSTDerivedCreator<BGSProcedureWander, IProcedure>::Create() const;
 template void BSTDerivedCreator<BGSProcedureWander, IProcedure>::Destroy(IProcedure const *) const;

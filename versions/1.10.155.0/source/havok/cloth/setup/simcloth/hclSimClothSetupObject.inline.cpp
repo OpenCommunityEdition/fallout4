@@ -7,6 +7,7 @@ class __declspec(dllexport) hclSimClothPose;
 #endif
 
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "havok/cloth/cloth/constraint/antipinch/hclantipinchconstraintset.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
@@ -19,6 +20,9 @@ class __declspec(dllexport) hclSimClothPose;
 #endif
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+float (*phkMath_fabs)(const float) = &hkMath::fabs;
 template bool * hkMemoryAllocator::_bufAlloc<bool>(int &);
 template hclAntiPinchConstraintSet::PerParticle const * hkAddByteOffsetConst<hclAntiPinchConstraintSet::PerParticle>(hclAntiPinchConstraintSet::PerParticle const *, __int64);
 template hkArray<hclConstraintSet *, hkContainerHeapAllocator>::hkArray();

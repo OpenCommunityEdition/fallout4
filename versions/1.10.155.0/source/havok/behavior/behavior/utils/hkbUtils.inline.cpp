@@ -15,6 +15,10 @@
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#include "havok/common/base/math/functions/hkmathfuncs.h"
+#endif
 
 template int hkPointerMap<int, bool, hkContainerHeapAllocator>::LoadCast<int>(unsigned __int64);
 template hkbEventPayload * hkPointerMap<int, hkbEventPayload *, hkContainerHeapAllocator>::LoadCast<hkbEventPayload *>(unsigned __int64);
@@ -63,3 +67,10 @@ template void hkArray<hkbNode *, hkContainerTempAllocator>::pushBack(hkbNode *co
 template void hkArray<hkbUtils::NodeBehaviorPair, hkContainerTempAllocator>::pushBack(hkbUtils::NodeBehaviorPair const &);
 template hkResult hkArray<short, hkContainerHeapAllocator>::reserveExactly(int);
 template hkbEvent * hkPadSpu<hkbEvent *>::val() const;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadAsin)(const __m128 &) = &hkMath::quadAsin;
+__m128 (*phkMath_quadAcos)(const __m128 &) = &hkMath::quadAcos;
+float (*phkMath_pow)(const float, const float) = &hkMath::pow;
+#endif

@@ -506,26 +506,6 @@ uint32_t Object_140a01cb0::GFx_Value_IsManagedValue() const
 }
 }   // namespace f4m_140a01cb0
 
-// @f4 0x140a01cc0
-// Scaleform::GFx::Value::ReleaseManagedValue   gfx_player.h:1396
-namespace f4m_140a01cd0 {
-// src: reasoned name. The fields this function touches.
-struct Record_140a01cd0 {
-    void* handle;  // 0
-    char unk8[0x8];
-    void* context;  // 10
-};
-
-void Value_ObjectInterface_ObjectRelease(void* handle, Record_140a01cd0* record, void* context);  // closes the handle
-
-// src: reasoned name. Closes the handle with the record and its context, then forgets it.
-void GFx_Value_ReleaseManagedValue(Record_140a01cd0* record)
-{
-    Value_ObjectInterface_ObjectRelease(record->handle, record, record->context);
-    record->handle = 0;
-}
-}   // namespace f4m_140a01cd0
-
 // @f4 0x142a77780
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142a77790 {

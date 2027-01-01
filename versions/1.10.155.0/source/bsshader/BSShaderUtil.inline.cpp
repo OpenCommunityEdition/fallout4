@@ -1,13 +1,21 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSShaderUtil.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace BSGraphics { class __declspec(dllexport) Renderer; }
+class __declspec(dllexport) BSBatchRenderer;
+class __declspec(dllexport) BSCombinedTriShape;
+class __declspec(dllexport) BSShaderAccumulator;
 class __declspec(dllexport) BSOcclusionPlane;
 class __declspec(dllexport) NiCullingProcess;
+class __declspec(dllexport) BSLightingShaderMaterialGlowmap;
+class __declspec(dllexport) BSLightingShaderMaterialBase;
 class __declspec(dllexport) BSSceneGraph;
 class __declspec(dllexport) NiAccumulator;
 class __declspec(dllexport) BSLightingShaderProperty;
 class __declspec(dllexport) NiAVObject;
+class __declspec(dllexport) BSShadowLight;
 #ifdef BETAVERSION
 class __declspec(dllexport) BSLight;
+class __declspec(dllexport) BSLightingShaderMaterialEnvmap;
 class __declspec(dllexport) BSFadeNode;
 #endif
 
@@ -15,30 +23,36 @@ class __declspec(dllexport) BSFadeNode;
 #include "bscore/bsstaticarray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstobjectarena.h"
+#include "bsgraphics/bsgraphicsrenderer.h"
 #include "bsgraphics/win32/bsgraphicsrenderer_win32.h"
+#include "bsmain/bscombinedtrishape.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsocclusionplane.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsscenegraph.h"
+#include "bsmain/bstexturearray.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourceentryqueue.h"
+#include "bsshader/bsbatchrenderer.h"
 #include "bsshader/bsfadenode.h"
+#include "bsshader/bsshaderaccumulator.h"
+#include "bsshader/bsshadowlight.h"
+#include "bsshader/shaders/bslightingshadermaterial.h"
 #include "bsshader/shaders/bslightingshaderproperty.h"
 #include "gamebryo/corelibs/nimain/bstrishape.h"
 #include "gamebryo/corelibs/nimain/niaccumulator.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicullingprocess.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #ifdef BETAVERSION
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bsshader/bslight.h"
 #include "bsshader/bsmultiindextrishape.h"
 #include "bsshader/bsshaderproperty.h"
-#include "bsshader/bsshadowlight.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/bsskininstance.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
-#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #endif
 
 template <class Function, Function pFunction>
@@ -55,11 +69,13 @@ template BSStaticArray<unsigned int>::~BSStaticArray();
 template BSTArray<BSGraphics::TriShape *, BSScrapArrayAllocator>::~BSTArray();
 template BSTriShape *& BSTArray<BSTriShape *, BSScrapArrayAllocator>::operator[](unsigned int);
 template BSGraphics::TriShape *& BSTArray<BSGraphics::TriShape *, BSScrapArrayAllocator>::operator[](unsigned int);
+template NiPointer<BSTextureArray::StaticTexture>::operator BSTextureArray::StaticTexture *() const;
 template void BSTArray<BSGraphics::TriShape *, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<BSGraphics::TriShape *, BSScrapArrayAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTArray<BSGraphics::TriShape *, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template bool BSTArray<BSGraphics::TriShape *, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 template bool BSTArray<BSGraphics::TriShape *, BSScrapArrayAllocator>::InitialSetup(unsigned int, unsigned int);
+template struct Emit<unsigned int (BSBatchRenderer::GeometryGroup::*)() const, &BSBatchRenderer::GeometryGroup::QCount>;
 
 #ifdef BETAVERSION
 template bool BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, NiPointer<NiAVObject>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, NiPointer<NiAVObject>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, NiPointer<NiAVObject>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, NiPointer<NiAVObject>, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor>(BSTScatterTableEntry<NiAVObject *, NiPointer<NiAVObject>, ::BSTScatterTableDefaultKVStorage> *, unsigned int, NiAVObject *const &, BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, NiPointer<NiAVObject>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, NiPointer<NiAVObject>, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor &);
@@ -120,6 +136,7 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, NiPointe
 template void BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(NiPointer<NiNode> const &);
 template bool NiPointer<NiAccumulator>::operator!=(NiAccumulator *) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<NiAVObject *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator!=(BSTScatterTableBase<BSTScatterTableTraits<NiAVObject *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &) const;
+template BSTScatterTableBase<BSTScatterTableTraits<NiAVObject *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<NiAVObject *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();
 template bool BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, NiPointer<NiAVObject>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, NiPointer<NiAVObject>, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor::operator()(NiAVObject *const &, NiPointer<NiAVObject> const &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor::operator()(NiAVObject *const &, NiPointer<NiNode> const &) const;
 template BSTScatterTableEntry<NiAVObject *, NiPointer<NiAVObject>, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, NiPointer<NiAVObject>, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;

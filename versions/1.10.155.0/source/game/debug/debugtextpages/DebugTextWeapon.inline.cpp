@@ -13,7 +13,6 @@ class __declspec(dllexport) EquippedWeaponData;
 #include "game/ai/aiprocess.h"
 #include "game/ai/playercharacter.h"
 #include "shared/formcomponents/tesform.h"
-#include "shared/misc/bsclonepool.h"
 #include "shared/tesforms/character/bgsequipslot.h"
 #include "shared/tesforms/objects/tesobjectweap.h"
 #endif

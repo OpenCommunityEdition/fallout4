@@ -6,6 +6,7 @@ class __declspec(dllexport) hclStretchLinkConstraintSetMx;
 #endif
 
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "havok/cloth/cloth/constraint/stretchlink/hclstretchlinkconstraintset.h"
 #include "havok/cloth/cloth/constraint/stretchlink/hclstretchlinkconstraintsetmx.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -16,6 +17,7 @@ class __declspec(dllexport) hclStretchLinkConstraintSetMx;
 #endif
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 template hclStretchLinkConstraintSet::Link const * hkAddByteOffsetConst<hclStretchLinkConstraintSet::Link>(hclStretchLinkConstraintSet::Link const *, __int64);
 template hkArray<hkArray<bool, hkContainerHeapAllocator>, hkContainerHeapAllocator>::hkArray();
 template hkArrayBase<hkArray<bool, hkContainerHeapAllocator>>::hkArrayBase();

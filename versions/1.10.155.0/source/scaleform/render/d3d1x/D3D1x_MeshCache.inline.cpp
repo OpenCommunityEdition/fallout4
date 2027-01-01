@@ -1,5 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for D3D1x_MeshCache.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace Render { namespace D3D1x { class __declspec(dllexport) MeshCache; } } }
+namespace Scaleform { namespace Render { namespace D3D1x { class __declspec(dllexport) MeshBufferSet; } } }
+namespace Scaleform { namespace Render { namespace D3D1x { class __declspec(dllexport) IndexBuffer; } } }
+namespace Scaleform { namespace Render { namespace D3D1x { class __declspec(dllexport) VertexBuffer; } } }
+namespace Scaleform { namespace Render { namespace D3D1x { class __declspec(dllexport) MeshBuffer; } } }
+
 #include <d3d11.h>
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"

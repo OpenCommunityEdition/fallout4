@@ -50,7 +50,6 @@
 "?BSNavmeshCoverEdgeBase_CONTINUOUS_MASK@f4m_14074b440@@3PAEA": "?CONTINUOUS_MASK@BSNavmeshCoverEdgeBase@@2QBUBitMask@1@B",
 "?BSNavmeshCoverEdgeBase_CONTINUOUS_MASK@f4m_14074b470@@3PAUFUN_14074b470_Field@1@A": "?CONTINUOUS_MASK@BSNavmeshCoverEdgeBase@@2QBUBitMask@1@B",
 "?BSNavmeshCoverEdge_QContinuous@f4m_14074b440@@YAI_K0@Z": "?QContinuous@BSNavmeshCoverEdge@@QEBAII@Z",
-"?BSNavmeshCoverEdge_QData@f4m_14074b460@@YAIPEAUSelf14074b460@1@PEBI@Z": "?QData@BSNavmeshCoverEdge@@IEBAIAEBUBitMask@BSNavmeshCoverEdgeBase@@@Z",
 "?BSNavmeshCoverEdge_QVertexIndex@FUN_14074b470_Values@f4m_14074b470@@QEBAGI@Z": "?QVertexIndex@BSNavmeshCoverEdge@@QEBAGI@Z",
 "?BSPointerHandleManager_HandleManagerLock@f4m_142a64920@@3DA": "?HandleManagerLock@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1VBSReadWriteLock@@A",
 "?BSReadWriteLock_ctor@f4m_142a64920@@YAXPEAX@Z": "??0BSReadWriteLock@@QEAA@XZ",

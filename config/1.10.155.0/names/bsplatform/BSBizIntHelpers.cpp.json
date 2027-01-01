@@ -1,7 +1,6 @@
 {
 "2": {
 "??1BSEventLogInfo@BSPlatform@f4m_1425b1600@@QEAA@XZ": "??1BSEventLogInfo@BSPlatform@@QEAA@XZ",
-"??1BSEventLogInfo@BSPlatform@f4m_1425b18b0@@QEAA@XZ": "??1BSEventLogInfo@BSPlatform@@QEAA@XZ",
 "?BSPlatform_BSBizIntEventManager_HandleBNetInitialize@f4m_1425b0f80@@YAXXZ": "?HandleBNetInitialize@BSBizIntEventManager@BSPlatform@@QEAAXXZ",
 "?BSPlatform_BSBizIntEventManager_HandleBNetLogin@f4m_1425b0fa0@@YAXPEAUEventManager_1425b0fa0@1@PEBD@Z": "?HandleBNetLogin@BSBizIntEventManager@BSPlatform@@QEAAXPEBD@Z",
 "?BSPlatform_BSBizIntEventManager_HandleBNetLogout@f4m_1425b1060@@YAXXZ": "?HandleBNetLogout@BSBizIntEventManager@BSPlatform@@QEAAXXZ",
@@ -9,7 +8,6 @@
 "?BSPlatform_BSBizIntEventManager_HandleClientTrackingEvent@Object@f4m_1425b1070@@QEAAXI@Z": "?HandleClientTrackingEvent@BSBizIntEventManager@BSPlatform@@QEAAXW4ClientTrackingEventType@BizInt@2@@Z",
 "?BSPlatform_BSBizIntEventManager_HandleFirstPartyUserSignedIn@f4m_1425b0f80@@YAXXZ": "?HandleFirstPartyUserSignedIn@BSBizIntEventManager@BSPlatform@@QEAAXXZ",
 "?BSPlatform_BSBizIntEventManager_HandleFirstPartyUserSignedIn@f4m_1425b10b0@@YA_K_K@Z": "?HandleFirstPartyUserSignedIn@BSBizIntEventManager@BSPlatform@@QEAAXXZ",
-"?BSPlatform_BSEventLogInfo_ctor@f4m_1425b1880@@YAPEAUObject@1@PEAU21@I_K@Z": "??0BSEventLogInfo@BSPlatform@@QEAA@W4EventLogType@1@_J@Z",
 "?BSPlatform_QBizIntPlatformId@f4m_1425b1870@@YAHPEAX@Z": "?QBizIntPlatformId@BSPlatform@@YAIXZ",
 "?BSStringT_SPrintF@f4m_1425b1340@@YA_J_J0HHHHHH@Z": "?SPrintF@?$BSStringT@D$0CI@VFixedLengthMemoryManagementPol@@@@QEAAHPEBDZZ",
 "?BSStringT_SPrintF_2@f4m_1425b1600@@YAHPEAXPEBDZZ": "?SPrintF@?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@QEAAHPEBDZZ",
@@ -37,8 +35,6 @@
 "?DAT_1438b0bc0@f4m_1425b14b0@@3HA": "?uPersistentUuidData2@@3V?$SettingT@VINIPrefSettingCollection@@@@A+0x8",
 "?DAT_1438b0bd8@f4m_1425b1340@@3HA": "?uPersistentUuidData3@@3V?$SettingT@VINIPrefSettingCollection@@@@A+0x8",
 "?DAT_1438b0bd8@f4m_1425b14b0@@3HA": "?uPersistentUuidData3@@3V?$SettingT@VINIPrefSettingCollection@@@@A+0x8",
-"?DAT_1438cc980@f4m_1425b18b0@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_1425b18b0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?GenerateUuid_f@f4m_1425b10b0@@YA_K_KI@Z": "?GenerateUuid@?A0x6c9fb417@@YAXAEAV?$BSStaticStringT@$0CI@@@_N@Z",
 "?GenerateUuid_f@f4m_1425b1340@@YA_J_JE@Z": "?GenerateUuid@?A0x6c9fb417@@YAXAEAV?$BSStaticStringT@$0CI@@@_N@Z",
 "?GetPersistentUuid_f@f4m_1425b10b0@@YA_K_K@Z": "?GetPersistentUuid@?A0x6c9fb417@@YAXAEAV?$BSStaticStringT@$0CI@@@@Z",
@@ -46,8 +42,6 @@
 "?LogClientEventToBNet@?A0x@f4m_1425b1600@@YAXW4InternalEventType@12@AEBVBSBizIntEventManager@BSPlatform@2@PEBDZZ": "?LogClientEventToBNet@?A0x6c9fb417@@YAXW4InternalEventType@1@AEBVBSBizIntEventManager@BSPlatform@@PEBDZZ",
 "?LogClientEventToBNet_f@f4m_1425b10b0@@YA_KI_K0@Z": "?LogClientEventToBNet@?A0x6c9fb417@@YAXW4InternalEventType@1@AEBVBSBizIntEventManager@BSPlatform@@PEBDZZ",
 "?LogEventToBNet@BSPlatform@f4m_1425b1600@@YAXAEBUBSEventLogInfo@12@PEBD@Z": "?LogEventToBNet@BSPlatform@@YAXAEBUBSEventLogInfo@1@PEBD@Z",
-"?MemoryManager_Deallocate@f4m_1425b18b0@@YAXPEAEPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_UpdateInitState@f4m_1425b18b0@@YAXPEAEPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?SettingHandlerMap_SettingUpdated@f4m_1425b1340@@YAX_J@Z": "?SettingUpdated@SettingHandlerMap@@YAXAEBVSetting@@@Z",
 "?SettingHandlerMap_SettingUpdated@f4m_1425b14b0@@YAXPEAX@Z": "?SettingUpdated@SettingHandlerMap@@YAXAEBVSetting@@@Z",
 "?SettingT_InitCollection@f4m_1425b1340@@YAXXZ": "?InitCollection@?$SettingT@VINIPrefSettingCollection@@@@KAXXZ",

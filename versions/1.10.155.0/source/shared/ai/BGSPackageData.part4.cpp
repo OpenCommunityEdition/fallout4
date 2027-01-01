@@ -2310,31 +2310,6 @@ uint64_t BGSPackageDataInt_ctor(uint64_t arg1)
 }
 }   // namespace f4m_1406ab4d0
 
-// @f4 0x1406acad0
-// BGSPackageDataLocationWrapper::`scalar deleting destructor'
-namespace f4m_1406acae0 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void BGSPackageDataLocationWrapper_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* BGSPackageDataLocationWrapper_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    BGSPackageDataLocationWrapper_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_1406acae0
-
 // @f4 0x1406acf10
 // BGSPackageDataBasicTemplate<IAITarget,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,kPackageDataRefTypeName,0>::Compare   bgsnamedpackagedata.h:356
 namespace f4m_1406acf20 {

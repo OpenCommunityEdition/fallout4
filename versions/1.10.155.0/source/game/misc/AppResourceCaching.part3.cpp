@@ -243,133 +243,6 @@ bool lambda_73578b3f(void* apArg)
 }
 }   // namespace f4m_140d0cf40
 
-// @f4 0x140d0d040
-// BSTScatterTableKernel<BSTScatterTableTraits<BSResource::ID,unsigned int,BSTScatterTableDefaultKVStorage,AppResourceCaching::Internal::HPol<BSResource::ID>,BSTScatterTableHeapAllocator<BSTScatterTableE   bstscattertable.h:342
-namespace f4m_140d0d050 {
-struct FUN_140d0d050_Data
-{
-    uint8_t  unk00[0xc];
-    uint32_t value; // 0x0c
-};
-
-FUN_140d0d050_Data* BSTScatterTableKernel_GetAt(void* a, void* b, void* c, void* d);
-
-// Reasoned: looks the data up; writes its value and returns whether it was found.
-bool BSTScatterTableKernel_GetAt_2(void* a, void* b, void* c, void* d, uint32_t* value)
-{
-    FUN_140d0d050_Data* data = BSTScatterTableKernel_GetAt(a, b, c, d);
-    bool found = data != NULL;
-    if (found)
-        *value = data->value;
-    return found;
-}
-}   // namespace f4m_140d0d050
-
-// @f4 0x140d0d0c0
-// BSTScatterTableBase<BSTScatterTableTraits<unsigned int,unsigned int,BSTScatterTableDefaultKVStorage,AppResourceCaching::Internal::HPol<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<u   bstscattertable.h:962
-namespace f4m_140d0d0d0 {
-extern "C" void MemoryManager_UpdateInitState(void *pool, int *state);
-extern "C" void MemoryManager_Deallocate(void *pool, void *block, unsigned int mode);
-extern "C" int DAT_1438cce00;
-extern "C" unsigned char DAT_1438cc980[8];
-
-struct NodeStub
-{
-    unsigned int unk00;
-    unsigned int field4;
-    void *field8;
-};
-
-struct OwnerStub
-{
-    unsigned int unk00;
-    unsigned int count;
-    unsigned int field8;
-    unsigned int fieldC;
-    void *unk10;
-    void *unk18;
-    NodeStub *list;
-
-    void BSTScatterTableBase_KillTable(void (*callback)(NodeStub *, unsigned int *), unsigned char freeFlag);
-};
-
-// src: reasoned name - runs a callback over each list node, optionally frees the block, and resets the counts.
-void OwnerStub::BSTScatterTableBase_KillTable(void (*callback)(NodeStub *, unsigned int *), unsigned char freeFlag)
-{
-    NodeStub *node = this->list;
-
-    if (node != 0) {
-        unsigned int count = this->count;
-        while (count != 0) {
-            --count;
-            if (node->field8 != 0) {
-                callback(node, &node->field4);
-                node->field8 = 0;
-            }
-            ++node;
-        }
-
-        if (freeFlag) {
-            void *block = this->list;
-            if (DAT_1438cce00 != 2)
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            MemoryManager_Deallocate(&DAT_1438cc980, block, 0);
-            this->count = 0;
-            this->list = 0;
-        }
-    } else {
-        this->count = 0;
-    }
-
-    unsigned int c = this->count;
-    this->field8 = c;
-    this->fieldC = c;
-}
-}   // namespace f4m_140d0d0d0
-
-// @f4 0x140d0d240
-// BSTScatterTableBase<BSTScatterTableTraits<BSResource::ID,unsigned int,BSTScatterTableDefaultKVStorage,AppResourceCaching::Internal::HPol<BSResource::ID>,BSTScatterTableHeapAllocator<BSTScatterTableEnt   bstscattertable.h:962
-namespace f4m_140d0d250 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void BSTScatterTableBase_KillTable_3(uint8_t* self, void (*fn)(void*, void*), bool freeTable) {
-    uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
-    if (table != nullptr) {
-        uint32_t i = *reinterpret_cast<const uint32_t*>(self + 4);
-        while (i != 0) {
-            --i;
-            if (*reinterpret_cast<void* const*>(table + 16) != nullptr) {
-                fn(table, table + 12);
-                *reinterpret_cast<void**>(table + 16) = nullptr;
-            }
-            table += 24;
-        }
-        if (freeTable) {
-            HeapFree(*reinterpret_cast<void**>(self + 0x20));
-            *reinterpret_cast<uint32_t*>(self + 4) = 0;
-            *reinterpret_cast<void**>(self + 0x20) = nullptr;
-        }
-    } else {
-        *reinterpret_cast<uint32_t*>(self + 4) = 0;
-    }
-    uint32_t cap = *reinterpret_cast<const uint32_t*>(self + 4);
-    *reinterpret_cast<uint32_t*>(self + 8) = cap;
-    *reinterpret_cast<uint32_t*>(self + 0xc) = cap;
-}
-}   // namespace f4m_140d0d250
-
 // @f4 0x140d0d7a0
 // BSTScatterTableBase<BSTScatterTableTraits<unsigned int,unsigned int,BSTScatterTableDefaultKVStorage,AppResourceCaching::Internal::HPol<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<u   bstscattertable.h:1058
 namespace f4m_140d0d7b0 {
@@ -813,32 +686,6 @@ Op::~Op() throw()
 }
 }   // namespace f4m_140d0e5c0
 
-// @f4 0x140d0e7b0
-// BSTScatterTableEntry<BSResource::ID,unsigned int,BSTScatterTableDefaultKVStorage>::`scalar deleting destructor'
-namespace f4m_140d0e7c0 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* BSTScatterTableEntry_scalar_deleting_destructor(void** self, uint32_t flags) {
-    self[2] = nullptr;
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_140d0e7c0
-
 // @f4 0x140d0e8b0
 // AppResourceCaching::`anonymous namespace'::CacheESMOp::`scalar deleting destructor'
 namespace f4m_140d0e8c0 {
@@ -1116,55 +963,6 @@ bool BSTHashMapBase_GetAt(Owner_140d0f3e0* self, const uint32_t* key, uint32_t* 
 }
 }   // namespace f4m_140d0f3e0
 
-// @f4 0x140d0f460
-// BSTScatterTableKernel<BSTScatterTableTraits<BSResource::ID,unsigned int,BSTScatterTableDefaultKVStorage,AppResourceCaching::Internal::HPol<BSResource::ID>,BSTScatterTableHeapAllocator<BSTScatterTableE   bstscattertable.h:301
-namespace f4m_140d0f470 {
-struct Key {
-    uint32_t a;
-    uint32_t b;
-    uint32_t c;
-};
-
-struct Entry {
-    Key key;
-    uint32_t pad;
-    Entry* next;
-};
-
-class Table {
-public:
-    Entry* Find(Entry* entries, uint32_t hash, const Key* key);
-
-    uint32_t unused;
-    uint32_t mask;
-    uint64_t unused2;
-    Entry* sentinel;
-};
-
-Entry* Table::Find(Entry* entries, uint32_t hash, const Key* key)
-{
-    Entry* result = 0;
-    if (entries) {
-        Entry* e = entries + (uint64_t)((mask - 1) & hash);
-        if (e && e->next) {
-            uint64_t rhs = ((uint64_t)key->b << 32) | key->a;
-            uint32_t rc = key->c;
-            do {
-                uint64_t lhs = ((uint64_t)e->key.b << 32) | e->key.a;
-                bool x = lhs == rhs;
-                bool y = e->key.c == rc;
-                if (x & y) {
-                    result = e;
-                    break;
-                }
-                e = e->next;
-            } while (e && e != sentinel);
-        }
-    }
-    return result;
-}
-}   // namespace f4m_140d0f470
-
 // @f4 0x140d0f5f0
 // BSTScatterTableBase<BSTScatterTableTraits<BSResource::ID,unsigned int,BSTScatterTableDefaultKVStorage,AppResourceCaching::Internal::HPol<BSResource::ID>,BSTScatterTableHeapAllocator<BSTScatterTableEnt   bstscattertable.h:1133
 namespace f4m_140d0f600 {
@@ -1184,83 +982,6 @@ bool BSTScatterTableBase_GetAtImpl(char* arg0, char* arg1, char* arg2)
     return value4;
 }
 }   // namespace f4m_140d0f600
-
-// @f4 0x140d0f6f0
-// BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,unsigned int,BSTScatterTableDefaultKVStorage,AppResourceCaching::Internal::HPol<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry   bstscattertable.h:236
-namespace f4m_140d0f700 {
-struct HashEntry_140d0f700
-{
-    uint64_t value;     // 00
-    HashEntry_140d0f700* next;    // 08
-};
-
-struct HashTable_140d0f700
-{
-    uint32_t unk00;       // 00
-    uint32_t capacity;    // 04
-    uint32_t freeCount;   // 08
-    uint32_t freeOffset;  // 0C
-};
-
-// Finds an unused entry in the table's storage, scanning down from the last free slot.
-HashEntry_140d0f700* BSTScatterTableKernel_GetNewEntry_2(HashTable_140d0f700* table, HashEntry_140d0f700* entries)
-{
-    HashEntry_140d0f700* result = 0;
-    if (table->freeCount != 0) {
-        uint32_t mask = table->capacity - 1;
-        do {
-            table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry_140d0f700* entry = &entries[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
-            }
-        } while (result == 0);
-        --table->freeCount;
-    }
-    return result;
-}
-}   // namespace f4m_140d0f700
-
-// @f4 0x140d0f740
-// BSTScatterTableKernel<BSTScatterTableTraits<BSResource::ID,unsigned int,BSTScatterTableDefaultKVStorage,AppResourceCaching::Internal::HPol<BSResource::ID>,BSTScatterTableHeapAllocator<BSTScatterTableE   bstscattertable.h:236
-namespace f4m_140d0f750 {
-// The same machine code as BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixedString,IBSTCreator<IProcedure>*,256,BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>>,256>>::GetNewEntry(BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>*) (0x140011ca0); the declarations below are named after that copy's types.
-
-// BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure>*>: one slot of the hash table.
-struct BSFixedStringIBSTCreatorIProcedureEntry {
-    void* key;
-    void* value;
-    BSFixedStringIBSTCreatorIProcedureEntry* next;
-};
-
-// BSTScatterTableKernel for keys BSFixedString and values IBSTCreator<IProcedure>*: the counts of a hash table.
-struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
-    uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel_GetNewEntry_3(BSFixedStringIBSTCreatorIProcedureEntry* entries);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_3(BSFixedStringIBSTCreatorIProcedureEntry* entries)
-{
-    BSFixedStringIBSTCreatorIProcedureEntry* entry = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
-        do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
-            }
-        } while (!entry);
-        --freeCount;
-    }
-    return entry;
-}
-}   // namespace f4m_140d0f750
 
 // @f4 0x140d0f940
 // BSTSingletonSDM<AppResourceCaching::`anonymous namespace'::Manager,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
@@ -1340,24 +1061,6 @@ void AppResourceCaching_Anonymous_namespace_ManagerSDMBase::KillSDM()
     }
 }
 }   // namespace f4m_140d0fa40
-
-// @f4 0x140d0fa60
-// BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,unsigned int,BSTScatterTableDefaultKVStorage,AppResourceCaching::Internal::HPol<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry   bstscattertable.h:148
-namespace f4m_140d0fa70 {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor()
-{
-}
-}   // namespace f4m_140d0fa70
-
-// @f4 0x140d0fa70
-// BSTScatterTableKernel<BSTScatterTableTraits<BSResource::ID,unsigned int,BSTScatterTableDefaultKVStorage,AppResourceCaching::Internal::HPol<BSResource::ID>,BSTScatterTableHeapAllocator<BSTScatterTableE   bstscattertable.h:148
-namespace f4m_140d0fa80 {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_2()
-{
-}
-}   // namespace f4m_140d0fa80
 
 // @f4 0x140d0fa90
 // AppResourceCaching::`anonymous namespace'::CacheESMOp::OnComplete   appresourcecaching.cpp:115
@@ -1656,79 +1359,6 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_QBuffer() 
     return &DAT_145a738e0;
 }
 }   // namespace f4m_140d0ffc0
-
-// @f4 0x140d0ffc0
-// BSTSingletonSDM<AppResourceCaching::`anonymous namespace'::Manager,BSTSingletonSDMOpStaticBuffer>::QInstance   bstsingleton.h:200
-namespace f4m_140d0ffd0 {
-extern void* DAT_145a738d0;
-
-void* BSTSingletonSDM_QInstance()
-{
-    return DAT_145a738d0;
-}
-}   // namespace f4m_140d0ffd0
-
-// @f4 0x140d0ffd0
-// BSTSingletonSDMBase<BSTSDMTraits<AppResourceCaching::`anonymous namespace'::Manager,BSTSingletonSDMOpStaticBuffer<AppResourceCaching::`anonymous namespace'::Manager> > >::QInstance   bstsingleton.h:138
-namespace f4m_140d0ffe0 {
-extern void* DAT_145a738d0;
-
-void* BSTSingletonSDMBase_QInstance()
-{
-    return DAT_145a738d0;
-}
-}   // namespace f4m_140d0ffe0
-
-// @f4 0x140d0ffe0
-// BSTSingletonSDMBase<BSTSDMTraits<AppResourceCaching::`anonymous namespace'::Manager,BSTSingletonSDMOpStaticBuffer<AppResourceCaching::`anonymous namespace'::Manager> > >::QInstancePtr   bstsingleton.h:81
-namespace f4m_140d0fff0 {
-extern char DAT_145a738d0;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTSingletonSDMBase_QInstancePtr() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr() const
-{
-    return &DAT_145a738d0;
-}
-}   // namespace f4m_140d0fff0
-
-// @f4 0x140d10030
-// BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,unsigned int,BSTScatterTableDefaultKVStorage,AppResourceCaching::Internal::HPol<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry   bstscattertable.h:163
-namespace f4m_140d10040 {
-extern char DAT_14378a30c;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTScatterTableKernel_QTerminatorAddr() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr() const
-{
-    return &DAT_14378a30c;
-}
-}   // namespace f4m_140d10040
-
-// @f4 0x140d10040
-// BSTScatterTableKernel<BSTScatterTableTraits<BSResource::ID,unsigned int,BSTScatterTableDefaultKVStorage,AppResourceCaching::Internal::HPol<BSResource::ID>,BSTScatterTableHeapAllocator<BSTScatterTableE   bstscattertable.h:163
-namespace f4m_140d10050 {
-extern char DAT_14378a310;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_2() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_2() const
-{
-    return &DAT_14378a310;
-}
-}   // namespace f4m_140d10050
 
 // @f4 0x140d100a0
 // AppResourceCaching::`anonymous namespace'::Manager::RegisterForEvents   appresourcecaching.cpp:233

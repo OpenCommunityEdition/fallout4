@@ -1250,39 +1250,6 @@ bool lambda_eec004f9(void* apArg)
 }
 }   // namespace f4m_1427d2b80
 
-// @f4 0x1427d2c70
-// BSShaderPropertyLightData::BSShaderPropertyLightData   bsshaderpropertylightdata.h:41
-namespace f4m_1427d2c80 {
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(void* array);
-// BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_ctor(void* allocator);
-
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// The lights that touch one shader property.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class BSShaderPropertyLightData {
-public:
-    BSShaderPropertyLightData();
-
-    int32_t lightCount;
-    uint32_t shadowLightCount;
-    uint32_t flags;
-    BSTArray lights;
-};
-
-// src: modding community (Buffout 4 PDB)
-BSShaderPropertyLightData::BSShaderPropertyLightData() : lightCount(-1), shadowLightCount(0), flags(0)
-{
-}
-}   // namespace f4m_1427d2c80
-
 // @f4 0x1427d2cb0
 // DoBuildGeomArray::DoBuildGeomArray   bsfadenode.cpp:1401
 namespace f4m_1427d2cc0 {
@@ -1334,38 +1301,6 @@ Builder::Builder(Node* node, EntryList* entries)
     node->flags &= ~0x20000000ull;
 }
 }   // namespace f4m_1427d2cc0
-
-// @f4 0x1427d2e80
-// BSShaderPropertyLightData::~BSShaderPropertyLightData
-namespace f4m_1427d2e90 {
-struct Array_1427d2e90 {
-    BSTArrayHeapAllocator allocator;  // 00
-    BSTArrayBase base;                // 10
-};
-struct Object_1427d2e90 {
-    char pad00[0x10];
-    Array_1427d2e90 array;  // 10
-};
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Frees the array's block, then runs the base and allocator destructors.
-inline void DestroyArray_1427d2e90(Array_1427d2e90* array)
-{
-    if (array->allocator.data) {
-        array->allocator.Deallocate();
-        array->base.size = 0;
-    }
-    BSTArrayBase_dtor(&array->base);
-    BSTArrayHeapAllocator_dtor(&array->allocator);
-}
-
-// Destroys the array at +0x10.
-void BSShaderPropertyLightData_dtor(Object_1427d2e90* object)
-{
-    DestroyArray_1427d2e90(&object->array);
-}
-}   // namespace f4m_1427d2e90
 
 // @f4 0x1427d2f10
 // BSFadeNode::`scalar deleting destructor'

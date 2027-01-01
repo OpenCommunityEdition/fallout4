@@ -3822,44 +3822,6 @@ template BSTScatterTableEntry<BSFixedString, UIMenuEntry, BSTScatterTableDefault
     BSTScatterTableEntry*, const BSFixedString&, const UIMenuEntry&);
 }   // namespace f4m_142047140
 
-// @f4 0x142047330
-// MenuModeChangeEvent::MenuModeChangeEvent   ui.h:115
-namespace f4m_142047340 {
-extern "C" {
-    void BSFixedString_ctor(void* this_ptr);
-}
-
-struct BSFixedString {
-    uint64_t unk_field_0;
-    uint8_t unk_field_8;
-};
-
-BSFixedString* MenuModeChangeEvent_ctor(BSFixedString* self, void* arg_rdx, uint8_t arg_r8b) {
-    BSFixedString_ctor(self);
-    self->unk_field_8 = arg_r8b;
-    return self;
-}
-}   // namespace f4m_142047340
-
-// @f4 0x142047360
-// MenuOpenCloseEvent::MenuOpenCloseEvent   ui.h:81
-namespace f4m_142047370 {
-extern "C" {
-    void BSFixedString_ctor(void* this_ptr);
-}
-
-struct BSFixedString {
-    uint64_t unk_field_0;
-    uint8_t unk_field_8;
-};
-
-BSFixedString* MenuOpenCloseEvent_ctor(BSFixedString* self, void* arg_rdx, uint8_t arg_r8b) {
-    BSFixedString_ctor(self);
-    self->unk_field_8 = arg_r8b;
-    return self;
-}
-}   // namespace f4m_142047370
-
 // @f4 0x142047390
 // UIMenuEntry::UIMenuEntry   ui.cpp:59
 namespace f4m_1420473a0 {

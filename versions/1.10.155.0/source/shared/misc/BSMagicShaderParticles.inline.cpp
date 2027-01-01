@@ -2,15 +2,19 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) NiExtraDataContainer;
 class __declspec(dllexport) BSGeometry;
+class __declspec(dllexport) BSXFlags;
 class __declspec(dllexport) BSPositionData;
+namespace BSGraphics { class __declspec(dllexport) Renderer; }
 class __declspec(dllexport) BSTriShape;
 class __declspec(dllexport) NiParticleSystem;
 class __declspec(dllexport) NiPSysMeshEmitter;
 
 #include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
+#include "bsgraphics/bsgraphicsrenderer.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsxflags.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/bspositiondata.h"
@@ -28,6 +32,7 @@ template NiExtraDataContainer * BSAtomicCompareExchange<NiExtraDataContainer *>(
 template NiExtraDataContainer * BSAtomicCompareExchange<NiExtraDataContainer *>(NiExtraDataContainer *volatile *, NiExtraDataContainer *, NiExtraDataContainer *, BSIntToType<8>);
 template void BSTArray<NiPSysMeshEmitter *, BSTArrayHeapAllocator>::ConstructItems<NiPSysMeshEmitter *const &>(unsigned int, unsigned int, NiPSysMeshEmitter *const &);
 template void BSTArray<NiPointer<NiExtraData>, BSTArrayHeapAllocator>::ConstructItems<NiExtraData *>(unsigned int, unsigned int, NiExtraData *);
+template BSXFlags * NiObjectNET::GetOrCreateExtraDataType<BSXFlags>();
 template BSTArray<NiPSysMeshEmitter *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<NiPointer<NiExtraData>, BSTArrayHeapAllocator>::BSTArray(unsigned int);
 template BSTArrayConstIterator<NiPSysMeshEmitter *>::BSTArrayConstIterator(NiPSysMeshEmitter *const *);
@@ -41,6 +46,8 @@ template BSTArrayIterator<NiPSysMeshEmitter *>::~BSTArrayIterator();
 template NiPointer<NiExtraData>::~NiPointer();
 template bool BSTArrayConstIterator<NiPSysMeshEmitter *>::operator!=(BSTArrayConstIterator<NiPSysMeshEmitter *> const &) const;
 template NiPointer<NiExtraData>::operator NiExtraData *() const;
+template NiPSysMeshEmitter *& BSTArrayIterator<NiPSysMeshEmitter *>::operator*() const;
+template BSTArrayIterator<NiPSysMeshEmitter *> & BSTArrayIterator<NiPSysMeshEmitter *>::operator++();
 template NiExtraData * NiPointer<NiExtraData>::Acquire(NiExtraData *);
 template unsigned int BSTArray<NiPSysMeshEmitter *, BSTArrayHeapAllocator>::Add(NiPSysMeshEmitter *const &);
 template unsigned int BSTArray<NiPSysMeshEmitter *, BSTArrayHeapAllocator>::AddUninitialized();

@@ -37,6 +37,8 @@ template BSTArrayIterator<BSTEventSink<LocksPicked::Event> *>::~BSTArrayIterator
 template bool BSTArrayConstIterator<BSTEventSink<LocksPicked::Event> *>::operator!=(BSTArrayConstIterator<BSTEventSink<LocksPicked::Event> *> const &) const;
 template bool BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>>::operator!=(BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs> const *);
 template BSTEventSink<LocksPicked::Event> *const & BSTArray<BSTEventSink<LocksPicked::Event> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<LocksPicked::Event> *& BSTArrayIterator<BSTEventSink<LocksPicked::Event> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<LocksPicked::Event> *> & BSTArrayIterator<BSTEventSink<LocksPicked::Event> *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<LocksPicked::Event> *, BSTEventSink<LocksPicked::Event> *>::operator()(BSTEventSink<LocksPicked::Event> *const &, BSTEventSink<LocksPicked::Event> *const &) const;
 template unsigned int BSTArray<BSTEventSink<LocksPicked::Event> *, BSTArrayHeapAllocator>::Add(BSTEventSink<LocksPicked::Event> *const &);
 template unsigned int BSTArray<BSTEventSink<LocksPicked::Event> *, BSTArrayHeapAllocator>::AddUninitialized();

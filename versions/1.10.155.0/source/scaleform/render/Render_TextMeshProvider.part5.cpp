@@ -368,60 +368,6 @@ ValuePair_1424697b0* ValuePair_1424697b0::TextMeshProvider_VertexCountType_ctor(
 }
 }   // namespace f4m_1424697b0
 
-// @f4 0x142469a00
-// Scaleform::Render::TextMeshLayer::~TextMeshLayer
-namespace f4m_142469a10 {
-extern void* MatrixPoolImpl_HMatrix_NullHandle;
-
-void Scaleform_RefCountNTSImpl_Release(void* ptr);
-void MatrixPoolImpl_DataHeader_Release(void* value);
-void Render_MeshKey_Release(void* ptr);
-void Scaleform_RefCountImpl_Release(void* ptr);
-
-struct Interface_142469a10
-{
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-};
-
-struct OuterObject_142469a10
-{
-    void* unk00;                  
-    void* unk08;                  
-    Interface_142469a10 iface;    
-};
-
-struct ResourceHolder_142469a10
-{
-    void* unk00;                            
-    void* unk08;                            
-    void* lastResource;                     
-    void* secondResource;                   
-    OuterObject_142469a10* virtualResource; 
-    void** defaultCheckedPointer;           
-    void* firstResource;                    
-};
-
-void Render_TextMeshLayer_dtor(ResourceHolder_142469a10* self)
-{
-    if (self->firstResource != 0)
-        Scaleform_RefCountNTSImpl_Release(self->firstResource);
-
-    if (self->defaultCheckedPointer != &MatrixPoolImpl_HMatrix_NullHandle)
-        MatrixPoolImpl_DataHeader_Release(*self->defaultCheckedPointer);
-
-    if (self->virtualResource != 0)
-        self->virtualResource->iface.unk10();
-
-    if (self->secondResource != 0)
-        Render_MeshKey_Release(self->secondResource);
-
-    if (self->lastResource != 0)
-        return Scaleform_RefCountImpl_Release(self->lastResource);
-}
-}   // namespace f4m_142469a10
-
 // @f4 0x142469a70
 // Scaleform::Render::TextMeshProvider::~TextMeshProvider   render_textmeshprovider.cpp:317
 namespace f4m_142469a80 {
@@ -492,23 +438,6 @@ void Render_TextMeshProvider_dtor(LoaderState* loader)
     loader->dispatch = DAT_142ec95f0;
 }
 }   // namespace f4m_142469a80
-
-// @f4 0x142469cf0
-// Scaleform::Render::TextMeshLayer::`scalar deleting destructor'
-namespace f4m_142469d00 {
-void Render_TextMeshLayer_dtor(void* apArg1, int apArg2);
-void FreeDefaultAlignedAllocation(void* apArg1);
-
-void* Render_TextMeshLayer_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    Render_TextMeshLayer_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        FreeDefaultAlignedAllocation(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_142469d00
 
 // @f4 0x142469d50
 // Scaleform::Render::TextMeshProvider::AddNotifier   render_textmeshprovider.cpp:436
@@ -1797,47 +1726,6 @@ void ArrayStaticBuffPOD_1421d8ac0::PushBack_14246cc80(const uint32_t& val) {
     Data[Size++] = val;
 }
 }   // namespace f4m_14246cc80
-
-// @f4 0x14246d0a0
-// Scaleform::ArrayDataDH<Scaleform::Render::TextMeshLayer,Scaleform::AllocatorDH<Scaleform::Render::TextMeshLayer,2>,Scaleform::ArrayDefaultPolicy>::Resize   sf_array.h:298
-namespace f4m_14246d0b0 {
-struct ListHead;
-extern ListHead MatrixPoolImpl_HMatrix_NullHandle;
-
-struct Element {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    ListHead* unk28;
-    void* unk30;
-    uint64_t unk38;
-
-    Element() : unk10(0), unk18(0), unk20(0), unk28(&MatrixPoolImpl_HMatrix_NullHandle), unk30(0) {}
-};
-
-struct ElementArray {
-    Element* data;
-    size_t size;
-    size_t capacity;
-    const void* heap;
-
-    void Scaleform_ArrayDataBase_ResizeNoConstruct_2(const void* heapAddress, size_t newSize);
-    void Scaleform_ArrayDataDH_Resize_2(size_t newSize);
-};
-
-void ElementArray::Scaleform_ArrayDataDH_Resize_2(size_t newSize) {
-    size_t oldSize = size;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_2(heap, newSize);
-    if (newSize > oldSize) {
-        Element* item = data + oldSize;
-        size_t count = newSize - oldSize;
-        for (size_t i = 0; i < count; ++i, ++item)
-            new (item) Element();
-    }
-}
-}   // namespace f4m_14246d0b0
 
 // @f4 0x14246d340
 // Scaleform::Render::GlyphParam::SetFontSize   render_glyphparam.h:130

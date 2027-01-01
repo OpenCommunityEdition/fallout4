@@ -3,4 +3,10 @@
 class __declspec(dllexport) bhkCharacterController;
 
 #include "bshavok/bhkcharactercontroller.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+#endif

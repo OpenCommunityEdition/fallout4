@@ -31,6 +31,7 @@ template hkArrayBase<hkbVariableBounds>::~hkArrayBase();
 template hkArrayBase<hkbEventInfo>::~hkArrayBase();
 template hkRefPtr<hkbBehaviorGraphStringData>::~hkRefPtr();
 template void hkRefPtr<hkbBehaviorGraphStringData>::operator=(hkbBehaviorGraphStringData *);
+template hkbBehaviorGraphStringData * hkRefPtr<hkbBehaviorGraphStringData>::operator->() const;
 template void hkArrayBase<hkbVariableBounds>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkbEventInfo>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkbEventInfo>::clear();

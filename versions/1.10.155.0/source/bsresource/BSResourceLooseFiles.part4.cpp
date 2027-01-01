@@ -2115,23 +2115,6 @@ void LooseFileAsyncBase_FunctorType_op_call(void* self, void* a2, void* a3, void
 }
 }   // namespace f4m_141b85950
 
-// @f4 0x141b85950
-// BSResource::LocationTraverser::operator()   bsresourcelocation.h:522
-namespace f4m_141b85960 {
-struct vc0 {
-    virtual void s0();
-    virtual void s1();
-};
-
-
-void BSResource_LocationTraverser_op_call(__int64 a0)
-{
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s1();
-    return;
-}
-}   // namespace f4m_141b85960
-
 // @f4 0x141b85960
 // BSResource::StreamBuffer<BSResource::`anonymous namespace'::LooseFileSBTraits>::`scalar deleting destructor'
 namespace f4m_141b85970 {

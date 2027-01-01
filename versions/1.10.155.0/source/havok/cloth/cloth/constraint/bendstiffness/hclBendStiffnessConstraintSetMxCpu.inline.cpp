@@ -7,6 +7,9 @@
 #include "havok/common/base/math/vector/mx/hkmxrealf.h"
 #include "havok/common/base/math/vector/mx/hkmxvectorf.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -43,3 +46,9 @@ template int hkArrayBase<hclBendStiffnessConstraintSetMx::Batch>::getSize() cons
 template void hkMxVectorf<4>::mul(hkMxVectorf<4> const &);
 template void hkMxVectorf<4>::setDiv(hkMxVectorf<4> const &, hkMxVectorf<4> const &);
 template void hkMxVectorf<4>::setMul(hkMxVectorf<4> const &, hkMxVectorf<4> const &);
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+void (*phkMath_forcePrefetch_512)(const void *) = &hkMath::forcePrefetch<512>;
+#endif

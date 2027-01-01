@@ -512,38 +512,6 @@ void Render_MeshGenerator_dtor(Object* apThis)
 }
 }   // namespace f4m_142323f60
 
-// @f4 0x142323fb0
-// Scaleform::Render::MeshKeyManager::~MeshKeyManager   render_meshkey.h:259
-namespace f4m_142323fc0 {
-// Vtable of the derived object.  src: reasoned name
-extern "C" char DAT_142eeaee8[];
-
-// Releases the object's resources.  src: reasoned name
-void Render_MeshKeyManager_DestroyAllKeys(void* self);
-
-// Destroys the array member at +0x10.  src: reasoned name
-void Scaleform_Lock_dtor(void* member);
-
-// Base destructor.  src: reasoned name
-void Scaleform_RefCountImplCore_dtor(void* self);
-
-// Object torn down here.  src: reasoned name
-struct Teardown {
-    void** vtable;      // +0
-    char pad008[8];
-    void* member10;     // +0x10
-};
-
-// Tears the object down: derived vtable, member, then the base destructor.  src: reasoned name
-void Render_MeshKeyManager_dtor(Teardown* self)
-{
-    self->vtable = (void**)DAT_142eeaee8;
-    Render_MeshKeyManager_DestroyAllKeys(self);
-    Scaleform_Lock_dtor(&self->member10);
-    Scaleform_RefCountImplCore_dtor(self);
-}
-}   // namespace f4m_142323fc0
-
 // @f4 0x142323fe0
 // Scaleform::Render::PrimitiveFillManager::~PrimitiveFillManager   render_primitive.h:726
 namespace f4m_142323ff0 {
@@ -681,53 +649,6 @@ UnkObject *Render_HALNotify_scalar_deleting_destructor(UnkObject *object, unsign
 }
 }   // namespace f4m_142324450
 
-// @f4 0x142324470
-// Scaleform::Render::MeshKeyManager::`scalar deleting destructor'
-namespace f4m_142324480 {
-struct ScaleformHeap
-{
-    enum { kFreeSlot = 12 };
-    const void* const* dispatch;
-
-    void Free(void* memory)
-    {
-        typedef void (*FreeFunction)(ScaleformHeap*, void*);
-        reinterpret_cast<FreeFunction>(dispatch[kFreeSlot])(this, memory);
-    }
-};
-
-struct ResourceState;
-
-struct Resource
-{
-    const void* vtable;
-    uintptr_t resourceFlags;
-
-    ResourceState& State() { return *reinterpret_cast<ResourceState*>(this + 1); }
-    Resource* Render_MeshKeyManager_scalar_deleting_destructor(uint32_t deleteFlags);
-};
-
-extern const void* DAT_142eeaee8;
-extern ScaleformHeap* Scaleform_Memory_pGlobalHeap;
-
-void Render_MeshKeyManager_DestroyAllKeys(Resource* resource);
-void Scaleform_Lock_dtor(ResourceState* state);
-void Scaleform_RefCountImplCore_dtor(Resource* resource);
-
-Resource* Resource::Render_MeshKeyManager_scalar_deleting_destructor(uint32_t deleteFlags)
-{
-    vtable = &DAT_142eeaee8;
-    Render_MeshKeyManager_DestroyAllKeys(this);
-    Scaleform_Lock_dtor(&State());
-    Scaleform_RefCountImplCore_dtor(this);
-    if (deleteFlags & 1)
-    {
-        Scaleform_Memory_pGlobalHeap->Free(this);
-    }
-    return this;
-}
-}   // namespace f4m_142324480
-
 // @f4 0x1423244d0
 // Scaleform::Render::PrimitiveFillManager::`scalar deleting destructor'
 namespace f4m_1423244e0 {
@@ -826,21 +747,6 @@ void* RenderNotify_ServiceCommand_scalar_deleting_destructor(void* apThis, unsig
 	return apThis;
 }
 }   // namespace f4m_142324560
-
-// @f4 0x142324590
-// Scaleform::Render::TessBase::`scalar deleting destructor'
-namespace f4m_1423245a0 {
-extern void* DAT_142eeade0[];
-void FreeDefaultAlignedAllocation(void* apMemory);
-
-void** Render_TessBase_scalar_deleting_destructor(void** apThis, unsigned int auiFlags)
-{
-	*apThis = DAT_142eeade0;
-	if (auiFlags & 1)
-		FreeDefaultAlignedAllocation(apThis);
-	return apThis;
-}
-}   // namespace f4m_1423245a0
 
 // @f4 0x1423245c0
 // Scaleform::Render::TreeCacheRoot::`scalar deleting destructor'
@@ -1502,27 +1408,6 @@ void* Unk142325120::Render_HAL_GetThreadCommandQueue()
 }
 }   // namespace f4m_142325120
 
-// @f4 0x142325150
-// Scaleform::Render::TreeRoot::NodeData::HasViewport   render_treenode.h:586
-namespace f4m_142325160 {
-struct TargetStruct
-{
-    uint8_t unk00[0xa0];
-    uint32_t unk0a0;
-    uint32_t unk0a4;
-};
-
-extern "C" bool TreeRoot_NodeData_HasViewport(TargetStruct* self)
-{
-    if (self->unk0a0 != 0 && self->unk0a4 != 0)
-    {
-        return true;
-    }
-
-    return false;
-}
-}   // namespace f4m_142325160
-
 // @f4 0x142325170
 // Scaleform::Render::Rect<int>::IntersectRect   render_types2d.h:754
 namespace f4m_142325180 {
@@ -1563,26 +1448,6 @@ uint8_t Render_Rect_IntersectRect(uint64_t arg1, uint64_t arg2, uint64_t arg3)
     return 0;
 }
 }   // namespace f4m_142325180
-
-// @f4 0x142325250
-// Scaleform::Render::Viewport::IsValid   render_viewport.h:127
-namespace f4m_142325260 {
-// Reasoned: whether both words are nonzero.
-struct FUN_142325260_Pair
-{
-    bool Render_Viewport_IsValid() const;
-
-    uint32_t first;  // 0x00
-    uint32_t second; // 0x04
-};
-
-bool FUN_142325260_Pair::Render_Viewport_IsValid() const
-{
-    if (first && second)
-        return true;
-    return false;
-}
-}   // namespace f4m_142325260
 
 // @f4 0x142325270
 // Scaleform::Render::Renderer2DImpl::OnHALEvent   renderer2dimpl.cpp:401

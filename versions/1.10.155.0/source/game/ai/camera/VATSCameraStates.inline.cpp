@@ -41,6 +41,8 @@ template BSTArray<VATSCamera::ModifierBase *, BSTArrayHeapAllocator>::~BSTArray(
 template BSTArrayConstIterator<VATSCamera::ModifierBase *>::~BSTArrayConstIterator();
 template BSTArrayIterator<VATSCamera::ModifierBase *>::~BSTArrayIterator();
 template bool BSTArrayConstIterator<VATSCamera::ModifierBase *>::operator!=(BSTArrayConstIterator<VATSCamera::ModifierBase *> const &) const;
+template VATSCamera::ModifierBase *& BSTArrayIterator<VATSCamera::ModifierBase *>::operator*() const;
+template BSTArrayIterator<VATSCamera::ModifierBase *> & BSTArrayIterator<VATSCamera::ModifierBase *>::operator++();
 template unsigned int BSTArray<VATSCamera::ModifierBase *, BSTArrayHeapAllocator>::AddUninitialized();
 template void VATSCamera::Modifier<VATSCamera::ModFuncEulerAngleSpring, VATSCamera::ModFuncSpringData<NiPoint3>>::Call(VATSCamera::StateOutput &);
 template void VATSCamera::Modifier<VATSCamera::ModFuncLookAtEuler, NiPoint3>::Call(VATSCamera::StateOutput &);

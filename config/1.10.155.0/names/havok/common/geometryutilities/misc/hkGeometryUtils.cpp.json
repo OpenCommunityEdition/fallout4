@@ -68,19 +68,6 @@
 "?hashTriangle@f4m_1418313c0@@YA_KAEBUTriangle@hkGeometry@1@@Z": "?hashTriangle@@YA_KAEBUTriangle@hkGeometry@@@Z",
 "?removeDuplicateTrianglesFast@hkGeometryUtils@f4m_1418313c0@@SA?AUhkResult@@AEAUhkGeometry@2@AEAV?$hkArray@UTriangle@hkGeometry@f4m_1418313c0@@UhkContainerHeapAllocator@@@@@Z": "?removeDuplicateTrianglesFast@hkGeometryUtils@@SA?AUhkResult@@AEAUhkGeometry@@AEAV?$hkArray@UTriangle@hkGeometry@@UhkContainerHeapAllocator@@@@@Z"
 },
-"8": {
-"?coeff0_f@@3QBHB": "coeff0",
-"?coeff1_f@@3QBHB": "coeff1",
-"?coeff2_f@@3QBHB": "coeff2",
-"?coeff3_f@@3QBHB": "coeff3",
-"?coeff4_f@@3QBHB": "coeff4",
-"?hkMath_hkSse_floatHalf@hkMath@@3QBHB": "?hkSse_floatHalf@hkMath@@3QBHB",
-"?hkMath_hkSse_floatOne@hkMath@@3QBHB": "?hkSse_floatOne@hkMath@@3QBHB",
-"?hkMath_hkSse_piOver2@hkMath@@3QBHB": "?hkSse_piOver2@hkMath@@3QBHB",
-"?hkMath_hkSse_signMask@hkMath@@3QBHB": "?hkSse_signMask@hkMath@@3QBHB",
-"?hkVector4UtilImpl_aSin@@YA?AVhkSimdFloat32@@AEBV1@@Z": "?aSin@?$hkVector4UtilImpl@M@@SA?AVhkSimdFloat32@@AEBV2@@Z",
-"?linearLimit_f@@3QBHB": "linearLimit"
-},
 "9": {
 "??0Edge@Node@hkGeometryUtils@f4m_141834940@@QEAA@IAEBUTriangle@123@I@Z": "??0Edge@Node@hkGeometryUtils@@QEAA@IAEBUTriangle@12@I@Z",
 "??0Edge@Node@hkGeometryUtils@f4m_141834c30@@QEAA@AEBU0123@@Z": "??0Edge@Node@hkGeometryUtils@@QEAA@AEBU012@@Z",

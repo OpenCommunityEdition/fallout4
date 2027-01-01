@@ -6,6 +6,7 @@ class __declspec(dllexport) CombatDisableAimController;
 class __declspec(dllexport) CombatMatchTargetAimController;
 class __declspec(dllexport) CombatMeleeAimController;
 class __declspec(dllexport) CombatProjectileAimController;
+class __declspec(dllexport) CombatProjectileDebugData;
 class __declspec(dllexport) CombatTrackTargetAimController;
 class __declspec(dllexport) BGSLoadGameBuffer;
 class __declspec(dllexport) CombatInventory;
@@ -66,6 +67,7 @@ template AutoRegisterCombatObject<CombatDisableAimController>::AutoRegisterComba
 template AutoRegisterCombatObject<CombatMatchTargetAimController>::AutoRegisterCombatObject();
 template AutoRegisterCombatObject<CombatMeleeAimController>::AutoRegisterCombatObject();
 template AutoRegisterCombatObject<CombatProjectileAimController>::AutoRegisterCombatObject();
+template AutoRegisterCombatObject<CombatProjectileDebugData>::AutoRegisterCombatObject();
 template AutoRegisterCombatObject<CombatTrackTargetAimController>::AutoRegisterCombatObject();
 template AutoRegisterCreator<CombatAimController, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterCreator(unsigned int const &);
 template AutoRegisterCreator<CombatDisableAimController, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterCreator(unsigned int const &);
@@ -130,6 +132,9 @@ template CombatProjectileDebugData::ProjectileData *& BSTArray<CombatProjectileD
 template CombatProjectileDebugData::ProjectileData *const & BSTArray<CombatProjectileDebugData::ProjectileData *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTTuple<NiPoint3, NiPoint3> & BSTArray<BSTTuple<NiPoint3, NiPoint3>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template CombatHandlePtr<TESObjectREFR>::operator TESObjectREFR *() const;
+template TESObjectREFR * CombatHandlePtr<TESObjectREFR>::operator->() const;
+template CombatProjectileDebugData::ProjectileData *& BSTArrayIterator<CombatProjectileDebugData::ProjectileData *>::operator*() const;
+template BSTArrayIterator<CombatProjectileDebugData::ProjectileData *> & BSTArrayIterator<CombatProjectileDebugData::ProjectileData *>::operator++();
 template void BSTArray<CombatProjectileDebugData::ProjectileData *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSTTuple<NiPoint3, NiPoint3>, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<CombatProjectileDebugData::ProjectileData *, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
@@ -173,6 +178,8 @@ template BSTArray<NiPointer<CombatProjectileDebugData>, BSScrapArrayAllocator>::
 template BSTScatterTableDefaultKVStorage<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *>::~BSTScatterTableDefaultKVStorage();
 template BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>::~BSTTuple();
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *const &);
+template CombatProjectileDebugData::ProjectileData *const & BSTArrayConstIterator<CombatProjectileDebugData::ProjectileData *>::operator*() const;
+template BSTArrayConstIterator<CombatProjectileDebugData::ProjectileData *> & BSTArrayConstIterator<CombatProjectileDebugData::ProjectileData *>::operator++();
 template BSContainer::ForEachResult BSContainer::ArrayElementDeleter<CombatProjectileDebugData::ProjectileData>::operator()(CombatProjectileDebugData::ProjectileData *);
 template unsigned int BSTArray<CombatProjectileDebugData::ProjectileData *, BSTArrayHeapAllocator>::Add(CombatProjectileDebugData::ProjectileData *&&);
 template unsigned int BSTArray<NiPointer<CombatProjectileDebugData>, BSScrapArrayAllocator>::Add(NiPointer<CombatProjectileDebugData> const &);

@@ -840,23 +840,6 @@ void BGSExplosion_1402edbd0::BGSExplosion_QueueModelsImpl(QueuedCollection_1402e
 }
 }   // namespace f4m_1402edbd0
 
-// @f4 0x1402edce0
-// <lambda_cb6eb17422f3355a409f1eedf47fcd59>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1402edcf0 {
-extern void* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_cb6eb174_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1402edcf0
-
 // @f4 0x1402edd60
 // <lambda_73f8accaae6a98013d9cdd1e93c5ee20>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_1402edd70 {
@@ -873,62 +856,6 @@ bool lambda_73f8acca_op_call(const uint32_t& key, void* const& item)
     return false;
 }
 }   // namespace f4m_1402edd70
-
-// @f4 0x1402eddf0
-// <lambda_8b923e743bf67d4dc6e22c6e1dc3fd65>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1402ede00 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_8b923e74_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1402ede00
-
-// @f4 0x1402ede40
-// <lambda_8b923e743bf67d4dc6e22c6e1dc3fd65>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1402ede50 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_8b923e74(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1402ede50
 
 // @f4 0x1402edec0
 // <lambda_e038d2d89a3a31037d9cc14240905295>::operator()   bsqueuedresourcecollection.h:251
@@ -981,27 +908,6 @@ void* BGSExplosion_scalar_deleting_destructor(void* object, uint32_t flags)
     return object;
 }
 }   // namespace f4m_1402ee250
-
-// @f4 0x1402ee350
-// Explosion::IsFlagSet   explosion.h:366
-namespace f4m_1402ee360 {
-bool Explosion_IsFlagSet(const void *object, uint32_t mask) {
-  const char *bytes = static_cast<const char *>(object);
-  return (*reinterpret_cast<const uint32_t *>(bytes + 0x5f8) & mask) != 0;
-}
-}   // namespace f4m_1402ee360
-
-// @f4 0x1429c1610
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429c1620 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429c1620
 
 // @f4 0x1429c1620
 // `anonymous namespace'::`dynamic initializer for 'sExplosionFactory''   bgsexplosion.cpp:58

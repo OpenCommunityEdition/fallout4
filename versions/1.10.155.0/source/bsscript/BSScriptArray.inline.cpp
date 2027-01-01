@@ -16,6 +16,8 @@ template BSTArrayIterator<BSScript::Variable>::BSTArrayIterator(BSScript::Variab
 template BSTArray<BSScript::Variable, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArrayIterator<BSScript::Variable>::~BSTArrayIterator();
 template BSScript::Variable const & BSTArray<BSScript::Variable, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSScript::Variable & BSTArrayIterator<BSScript::Variable>::operator*() const;
+template BSTArrayIterator<BSScript::Variable> & BSTArrayIterator<BSScript::Variable>::operator++();
 template unsigned int BSTArray<BSScript::Variable, BSTArrayHeapAllocator>::Add(BSScript::Variable &&);
 template unsigned int BSTArray<BSScript::Variable, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<BSScript::Variable, BSTArrayHeapAllocator>::Clear(bool);

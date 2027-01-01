@@ -273,31 +273,6 @@ void NiCullingProcess_Process_2(NiCullingProcess* cullingProcess, NiAVObject* ob
 }
 }   // namespace f4m_141bc4e00
 
-// @f4 0x141bc4ea0
-// NiFrustumPlanes::DisablePlane   nifrustumplanes.inl:88
-namespace f4m_141bc4eb0 {
-// NiPlane  // src: PDB 1.10.155
-struct NiPlane
-{
-    float a[4];
-};
-
-// NiFrustumPlanes  // src: PDB 1.10.155
-struct NiFrustumPlanes
-{
-    NiPlane m_akCullingPlanes[6];
-    unsigned int m_uiActivePlanes;
-    unsigned int m_uiBasePlaneStates;
-    unsigned int m_Pad[2];
-};
-
-// NiFrustumPlanes::DisablePlane  // src: PDB 1.10.155
-void NiFrustumPlanes_DisablePlane(NiFrustumPlanes* this_, int ePlane)
-{
-    this_->m_uiActivePlanes &= ~(1 << ePlane);
-}
-}   // namespace f4m_141bc4eb0
-
 // @f4 0x141bc4ee0
 // NiFrustumPlanes::IsAnyPlaneActive   nifrustumplanes.inl:72
 namespace f4m_141bc4ef0 {

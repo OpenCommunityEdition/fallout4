@@ -1,5 +1,14 @@
+#include "bscore/bstarray.h"
 #include "bsmain/xinisetting.h"
+#include "game/gameenums.h"
 #include "game/interface/ui3dscenemanager.h"
+#include "game/interface/ui3dscenemanager.local.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nicamera.h"
+#include "gamebryo/corelibs/nimain/ninode.h"
+#include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nitransform.h"
 
 SettingT<INISettingCollection> UI3DSceneManager::fBookLightX("fBookLightX:Interface", 100.0f);
 SettingT<INISettingCollection> UI3DSceneManager::fBookLightY("fBookLightY:Interface", 350.0f);
@@ -65,3 +74,28 @@ SettingT<INISettingCollection> fLockpickLightDiffuseColorG("fLockpickLightDiffus
 SettingT<INISettingCollection> fLockpickLightDiffuseColorB("fLockpickLightDiffuseColorB:Interface", 0.83f);
 SettingT<INISettingCollection> fLockpickLightRadius("fLockpickLightRadius:Interface", 400.0f);
 SettingT<INISettingCollection> fLockpickLightDimmerValue("fLockpickLightDimmerValue:Interface", 1.75f);
+
+void UI3DSceneManager::Update(NiUpdateData &arUpdateData) {
+    pSchemeParentNodesA[eLightScheme]->Update(arUpdateData);
+}
+
+void UI3DSceneManager::DetachChild(NiAVObject *apDetachChild) {
+    DetachChild(apDetachChild, eLightScheme);
+}
+
+void UI3DSceneManager::AttachLightingToNode(NiNode *apNode) {
+    if (eLightScheme != ILS_NONE && LightingSchemes[eLightScheme])
+        LightingSchemes[eLightScheme]->AttachLightsToNode(apNode);
+}
+
+void MenuLight::UpdateLights() {
+    for (MenuLight *pNext2 = pNext; pNext2; pNext2 = pNext2->pNext)
+        ;
+}
+
+void MenuLight::AddLights() {}
+
+void UI3DSceneManager::QCameraPosition(NiPoint3 &akPos) const {
+    if (spUICamera)
+        akPos = spUICamera->GetWorldTransform().m_Translate;
+}

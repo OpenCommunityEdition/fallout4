@@ -5,6 +5,7 @@ class __declspec(dllexport) BGSProcedureEscort;
 class __declspec(dllexport) BGSProcessContext;
 class __declspec(dllexport) BGSProcessParams;
 class __declspec(dllexport) BSPathingGoal;
+class __declspec(dllexport) BSPathingRequest;
 class __declspec(dllexport) BSPathingActorAttributes;
 
 #include "bscore/bstarray.h"
@@ -51,8 +52,10 @@ template BSTDerivedCreator<BGSProcedureEscort, IProcedure>::~BSTDerivedCreator()
 template BSTSmartPointer<PathingRequest, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
 template BSTSmartPointer<PathingRequest, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<PathingRequest, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<PathingRequest, ::BSTSmartPointerIntrusiveRefCount> const &);
 template BSTSmartPointer<PathingRequest, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<PathingRequest, ::BSTSmartPointerIntrusiveRefCount>::operator=(PathingRequest *);
+template bool BSTSmartPointer<PathingRequest, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
 template bool BSTSmartPointer<PathingRequest, ::BSTSmartPointerIntrusiveRefCount>::operator==(PathingRequest const *) const;
 template bool BSTSmartPointer<PathingRequest, ::BSTSmartPointerIntrusiveRefCount>::operator!=(PathingRequest const *) const;
+template PathingRequest * BSTSmartPointer<PathingRequest, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template bool ArrayEqualFunctor<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>::operator()(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> const &, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &) const;
 template PathingRequest * BSTSmartPointerIntrusiveRefCount<PathingRequest>::Acquire(PathingRequest *);
 template unsigned int BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::Add(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> &&);

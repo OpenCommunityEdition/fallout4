@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for GFx_StaticText.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace GFx { class __declspec(dllexport) StaticTextRecordList; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) StaticTextDef; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) StaticTextCharacter; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) Font; } }
@@ -43,6 +44,7 @@ template Scaleform::Ptr<Scaleform::GFx::StaticTextDef>::~Ptr();
 template Scaleform::Ptr<Scaleform::GFx::StaticTextCharacter> const & Scaleform::Ptr<Scaleform::GFx::StaticTextCharacter>::operator=(Scaleform::GFx::StaticTextCharacter *);
 template Scaleform::GFx::ResourcePtr<Scaleform::GFx::FontResource> & Scaleform::GFx::ResourcePtr<Scaleform::GFx::FontResource>::operator=(Scaleform::GFx::ResourcePtr<Scaleform::GFx::FontResource> const &);
 template Scaleform::Ptr<Scaleform::GFx::StaticTextDef>::operator Scaleform::GFx::StaticTextDef *() const;
+template Scaleform::GFx::StaticTextDef * Scaleform::Ptr<Scaleform::GFx::StaticTextDef>::operator->() const;
 template Scaleform::Render::Point<float> const & Scaleform::Render::Point<float>::operator-=(Scaleform::Render::Point<float> const &);
 template void Scaleform::ArrayStaticBuffPOD<unsigned char, 1024, 2>::Clear();
 template void Scaleform::ArrayStaticBuffPOD<Scaleform::Render::Font *, 32, 2>::Clear();

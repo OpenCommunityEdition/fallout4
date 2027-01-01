@@ -1,8 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for ImageSpaceShaderParam.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) ImageSpaceEffectParam;
 class __declspec(dllexport) NiColorA;
 
 #include "bsgraphics/bsgraphicstypes.h"
+#include "bsshader/imagespaceeffectparam.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitarray.h"

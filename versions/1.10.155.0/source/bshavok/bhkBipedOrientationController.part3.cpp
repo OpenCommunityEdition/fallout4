@@ -267,19 +267,6 @@ bool bhkBipedOrientationController_IsReleasableImpl(const bhkBipedOrientationCon
 }
 }   // namespace f4m_141dd6100
 
-// @f4 0x141dd6170
-// bhkICharOrientationController::bhkICharOrientationController   bhkicharorientationcontroller.h:62
-namespace f4m_141dd6180 {
-struct DispatchObject141dd6180 { const void* dispatch; };
-extern const char DAT_142e42ae8[];
-
-DispatchObject141dd6180* bhkICharOrientationController_ctor(DispatchObject141dd6180* self)
-{
-    self->dispatch = DAT_142e42ae8;
-    return self;
-}
-}   // namespace f4m_141dd6180
-
 // @f4 0x141dd61b0
 // bhkBipedOrientationController::`scalar deleting destructor'
 namespace f4m_141dd61c0 {

@@ -18,8 +18,10 @@ template BSTSingletonSDMOpStaticBuffer<GameScript::SoundCallbackMgr>::~BSTSingle
 template BSTSmartPointer<GameScript::SoundMgrInternal::WaitingOnSoundScripts, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
 template BSTSmartPointer<GameScript::SoundMgrInternal::WaitingOnSoundScripts, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<GameScript::SoundMgrInternal::WaitingOnSoundScripts, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<GameScript::SoundMgrInternal::WaitingOnSoundScripts, ::BSTSmartPointerIntrusiveRefCount> &&);
 template BSTSmartPointer<GameScript::SoundMgrInternal::WaitingOnSoundScripts, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<GameScript::SoundMgrInternal::WaitingOnSoundScripts, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<GameScript::SoundMgrInternal::WaitingOnSoundScripts, ::BSTSmartPointerIntrusiveRefCount> const &);
+template bool BSTSmartPointer<GameScript::SoundMgrInternal::WaitingOnSoundScripts, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
 template bool BSTSmartPointer<GameScript::SoundMgrInternal::WaitingOnSoundScripts, ::BSTSmartPointerIntrusiveRefCount>::operator==(GameScript::SoundMgrInternal::WaitingOnSoundScripts const *) const;
 template bool BSTSmartPointer<GameScript::SoundMgrInternal::WaitingOnSoundScripts, ::BSTSmartPointerIntrusiveRefCount>::operator!=(GameScript::SoundMgrInternal::WaitingOnSoundScripts const *) const;
+template GameScript::SoundMgrInternal::WaitingOnSoundScripts * BSTSmartPointer<GameScript::SoundMgrInternal::WaitingOnSoundScripts, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template GameScript::SoundMgrInternal::WaitingOnSoundScripts * BSTSmartPointerIntrusiveRefCount<GameScript::SoundMgrInternal::WaitingOnSoundScripts>::Acquire(GameScript::SoundMgrInternal::WaitingOnSoundScripts *);
 template GameScript::SoundCallbackMgr & BSTSingletonSDM<GameScript::SoundCallbackMgr, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template GameScript::SoundCallbackMgr & BSTSingletonSDMBase<BSTSDMTraits<GameScript::SoundCallbackMgr, BSTSingletonSDMOpStaticBuffer<GameScript::SoundCallbackMgr>>>::QInstance();

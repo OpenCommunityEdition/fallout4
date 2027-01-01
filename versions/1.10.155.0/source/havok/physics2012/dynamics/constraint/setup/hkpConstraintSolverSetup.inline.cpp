@@ -13,6 +13,8 @@ class __declspec(dllexport) hkMemoryRouter;
 #endif
 
 #ifdef BETAVERSION
+float (*phkMath_sqrt)(const float) = &hkMath::sqrt;
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
 template void hkMemoryAllocator::_bufFree<char>(void *, int);
 template hkpConstraintAtom * hkAddByteOffset<hkpConstraintAtom>(hkpConstraintAtom *, __int64);
 template hkpImpulseLimitBreachedHeader * hkAddByteOffset<hkpImpulseLimitBreachedHeader>(hkpImpulseLimitBreachedHeader *, __int64);

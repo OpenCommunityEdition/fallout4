@@ -1,5 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSBGSSoundDescriptorFormBindings.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSSoundHandle;
+
+#include "bsaudio/bssoundhandle.h"
 #include "bscore/bstsingleton.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"

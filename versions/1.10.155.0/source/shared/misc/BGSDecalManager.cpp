@@ -1,5 +1,6 @@
 #include "bsdevices/xprefsettings.h"
 #include "bsmain/xinisetting.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "shared/misc/bgsdecalmanager.h"
 #include "shared/misc/xgamesetting.h"
 
@@ -18,3 +19,10 @@ SettingT<INISettingCollection> fDecalLODStart("fDecalLOD0:Display", 800.0f);
 SettingT<GameSettingCollection> fSprayDecalsDistance("fSprayDecalsDistance", 64.0f);
 SettingT<GameSettingCollection> fSprayDecalsGravity("fSprayDecalsGravity", 128.0f);
 SettingT<GameSettingCollection> iSprayDecalsDebug("iSprayDecalsDebug", 0);
+
+void BGSDecalManager::ClearDecalsThisFrame() {
+    uiDecalsThisFrame = 0;
+    uiSkinnedDecalsThisFrame = 0;
+}
+
+void BGSDecalManager::Spray(int aiValue, NiPoint3 *apPoint3, NiPoint3 *apPoint32, float afValue, float afValue2, float afValue3, float afValue4) {}

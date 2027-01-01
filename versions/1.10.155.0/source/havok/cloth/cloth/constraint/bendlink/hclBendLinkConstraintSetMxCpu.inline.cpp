@@ -11,6 +11,9 @@
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template void hkArrayUtil::construct<hkMxVectorf<4>>(hkMxVectorf<4> *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkMxVectorf<4>>(hkMxVectorf<4> *, int, hkTrait::TraitBool<0>);
@@ -42,3 +45,8 @@ template int hkArrayBase<hclBendLinkConstraintSetMx::Batch>::getSize() const;
 template void hkArrayBase<hkMxVectorf<4>>::setSizeUnchecked(int);
 template void hkMxVectorf<4>::setSqrtInverse(hkMxVectorf<4> const &);
 template hkBool hkLocalArray<hkMxVectorf<4>>::wasReallocated() const;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+void (*phkMath_forcePrefetch_512)(const void *) = &hkMath::forcePrefetch<512>;
+#endif

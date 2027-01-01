@@ -28,6 +28,8 @@ template BSStringT<char, 32, ::FixedLengthMemoryManagementPol>::~BSStringT();
 template FixedLengthMemoryManagementPol<char, 32>::~FixedLengthMemoryManagementPol();
 template std::unique_ptr<BSGFxDisplayObject, std::default_delete<BSGFxDisplayObject>>::~unique_ptr();
 template std::unique_ptr<BSGFxDisplayObject, std::default_delete<BSGFxDisplayObject>> & std::unique_ptr<BSGFxDisplayObject, std::default_delete<BSGFxDisplayObject>>::operator=(std::unique_ptr<BSGFxDisplayObject, std::default_delete<BSGFxDisplayObject>> &&);
+template BSGFxDisplayObject * std::unique_ptr<BSGFxDisplayObject, std::default_delete<BSGFxDisplayObject>>::operator->() const;
+template BSGFxDisplayObject & std::unique_ptr<BSGFxDisplayObject, std::default_delete<BSGFxDisplayObject>>::operator*() const;
 template void std::default_delete<BSGFxDisplayObject>::operator()(BSGFxDisplayObject *) const;
 template unsigned __int64 FixedLengthMemoryManagementPol<char, 32>::Allocate(unsigned __int64, char *&);
 template void BSStringT<char, 32, ::FixedLengthMemoryManagementPol>::CopyFrom(unsigned __int64, char const *, unsigned __int64);

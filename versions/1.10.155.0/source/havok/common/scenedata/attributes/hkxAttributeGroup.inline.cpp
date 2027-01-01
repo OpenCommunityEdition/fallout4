@@ -6,11 +6,14 @@
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/common/scenedata/attributes/hkxattribute.h"
+#include "havok/source/common/scenedata/attributes/hkxsparselyanimatedenum.h"
 
 template void hkArrayUtil::construct<hkxAttribute>(hkxAttribute *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithArray<hkxAttribute>(hkxAttribute *, int, hkxAttribute const *, hkTrait::TraitBool<0>);
 template hkxAttribute const & hkArrayBase<hkxAttribute>::operator[](int) const;
+template hkxEnum * hkRefPtr<hkxEnum>::operator->() const;
 template void hkArrayBase<hkxAttribute>::_insertAt(hkMemoryAllocator &, int, hkxAttribute const *, int);
 template hkResult hkArrayBase<hkxAttribute>::_reserve(hkMemoryAllocator &, int);
 template void hkArrayBase<hkxAttribute>::_setSize(hkMemoryAllocator &, int);

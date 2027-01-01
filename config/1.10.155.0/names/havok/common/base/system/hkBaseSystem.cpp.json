@@ -40,7 +40,6 @@
 "?hkSocket_s_platformNetQuit@f4m_141893af0@@3P6AXXZEA": "?s_platformNetQuit@hkSocket@@2P6AXXZEA",
 "?init@hkBaseSystem@f4m_141893950@@YA?AUhkResult@2@PEAVhkMemoryRouter@2@P6AXPEBDPEAX@Z2@Z": "?init@hkBaseSystem@@YA?AUhkResult@@PEAVhkMemoryRouter@@P6AXPEBDPEAX@Z2@Z",
 "?init_hkSingletonRegisterhkDummySingleton@f4m_142ae21b0@@YAXXZ": "`dynamic initializer for 'hkSingletonRegisterhkDummySingleton''",
-"?target_1418941d0@f4m_1418941d0@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkDummySingleton@@UEAAPEAXI@Z",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
 "DAT_143831c40": "hkSingletonRegisterhkDummySingleton+0x10",
 "hkBaseSystem_quitSingletons": "?quitSingletons@hkBaseSystem@@YAXXZ",

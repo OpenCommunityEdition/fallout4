@@ -548,48 +548,6 @@ void hkbGeneratorPartitionInfo::truncateMasksToLOD(const hkaSkeleton& skeleton)
 }
 }   // namespace f4m_141872ae0
 
-// @f4 0x141872e20
-// hkBitFieldImpl::inplaceBitwiseOp<hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> >,hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> >,unsigned int (__cdecl*)(unsigned    hkbitfield.inl:209
-namespace f4m_141872e30 {
-struct BitFieldWords {
-    unsigned int* m_words;  // 00 (the word array)
-    int m_numWords;         // 08
-};
-
-// src: PC_PDB_2019 0x141872e30 (hkBitFieldImpl::inplaceBitwiseOp<...>)
-// ret = op(ret, a) word by word, from the last word down.
-void hkBitFieldImpl_inplaceBitwiseOp(BitFieldWords* ret, const BitFieldWords* a, unsigned int (*op)(unsigned int, unsigned int))
-{
-    int i = a->m_numWords;
-    unsigned int* retWords = ret->m_words;
-    const unsigned int* aWords = a->m_words;
-    while (i--) {
-        retWords[i] = op(retWords[i], aWords[i]);
-    }
-}
-}   // namespace f4m_141872e30
-
-// @f4 0x141872e80
-// hkBitFieldImpl::inplaceBitwiseOp<hkBitFieldStorage<hkLocalArray<unsigned int> >,hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> >,unsigned int (__cdecl*)(unsigned int,unsigned int)>   hkbitfield.inl:209
-namespace f4m_141872e90 {
-struct BitFieldWords {
-    unsigned int* m_words;  // 00 (the word array)
-    int m_numWords;         // 08
-};
-
-// src: PC_PDB_2019 0x141872e90 (hkBitFieldImpl::inplaceBitwiseOp<...>)
-// ret = op(ret, a) word by word, from the last word down.
-void hkBitFieldImpl_inplaceBitwiseOp_2(BitFieldWords* ret, const BitFieldWords* a, unsigned int (*op)(unsigned int, unsigned int))
-{
-    int i = a->m_numWords;
-    unsigned int* retWords = ret->m_words;
-    const unsigned int* aWords = a->m_words;
-    while (i--) {
-        retWords[i] = op(retWords[i], aWords[i]);
-    }
-}
-}   // namespace f4m_141872e90
-
 // @f4 0x141873180
 // hkBitFieldBase<hkBitFieldStorage<hkLocalArray<unsigned int> > >::assignRange   hkbitfield.inl:96
 namespace f4m_141873190 {

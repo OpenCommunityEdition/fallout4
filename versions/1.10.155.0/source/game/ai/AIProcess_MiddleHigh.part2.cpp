@@ -7774,67 +7774,6 @@ int lambda_fe7b3b38_op_call(void* unused, Args_140e87450* args)
 }
 }   // namespace f4m_140e87450
 
-// @f4 0x140e885a0
-// BSTArray<SubGraphIdleRootData,BSTArrayHeapAllocator>::Add<SubgraphIdentifier const &,BSFixedString const &,bool>   bstarray.inl:653
-namespace f4m_140e885b0 {
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-
-    const char* data;
-};
-
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
-extern const void* DAT_142c4a948[];
-extern const void* DAT_142c496c8[];
-
-// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
-struct Unknown140e885b0Functor {
-    const void* const* vtable;
-    BSTArrayHeapAllocator* allocator;
-};
-
-// Names one animation subgraph.  src: PC_PDB_2019 SubgraphIdentifier
-struct SubgraphIdentifier {
-    uint64_t ulIdentifier;
-};
-
-// src: PC_PDB_2019 SubGraphIdleRootData
-struct SubGraphIdleRootData {
-    SubGraphIdleRootData(const SubgraphIdentifier& aSubGraphID, const BSFixedString& aIdleRootName, bool abForFirstPerson)
-        : SubGraphID(aSubGraphID), IdleRootName(aIdleRootName), cCount(0), cActiveCount(0), bForFirstPerson(abForFirstPerson)
-    {
-    }
-
-    SubgraphIdentifier SubGraphID;
-    BSFixedString IdleRootName;
-    uint8_t cCount;
-    uint8_t cActiveCount;
-    bool bForFirstPerson;
-};
-
-// A BSTArray<SubGraphIdleRootData, BSTArrayHeapAllocator>.  src: PC_PDB_2019 0x140e885b0
-class Unknown140e885b0Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    // Builds a SubGraphIdleRootData at the end; returns its index.  src: PC_PDB_2019 0x140e885b0
-    uint32_t BSTArray_Add(const SubgraphIdentifier& aP0, const BSFixedString& aP1, bool aP2);
-};
-
-uint32_t Unknown140e885b0Array::BSTArray_Add(const SubgraphIdentifier& aP0, const BSFixedString& aP1, bool aP2)
-{
-    Unknown140e885b0Functor functor;
-    functor.vtable = DAT_142c4a948;
-    functor.allocator = this;
-    uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(SubGraphIdleRootData));
-    functor.vtable = DAT_142c496c8;
-    if (index != 0xffffffff) {
-        new (static_cast<SubGraphIdleRootData*>(data) + index) SubGraphIdleRootData(aP0, aP1, aP2);
-    }
-    return index;
-}
-}   // namespace f4m_140e885b0
-
 // @f4 0x140e88780
 // BSTArray<SubGraphIdleRootData,BSTArrayHeapAllocator>::ConditionalRemove<<lambda_405b5eaf775c73550d65684c6abb5d81> >   bstarray.h:614
 namespace f4m_140e88790 {

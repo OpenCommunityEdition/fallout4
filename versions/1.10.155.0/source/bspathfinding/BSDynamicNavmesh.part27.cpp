@@ -2566,23 +2566,6 @@ OrientedBoundingBox& OrientedBoundingBox::operator=(const OrientedBoundingBox& _
 }
 }   // namespace f4m_1424e40b0
 
-// @f4 0x1424e4150
-// BSTSmartPointer<DynamicNavmesh::BuildTask,BSTSmartPointerIntrusiveRefCount>::operator!   bstsmartpointer.h:258
-namespace f4m_1424e4160 {
-struct Object_1424e4160
-{
-    bool BSTSmartPointer_op_not() const;
-
-    void* value; // 0x00
-};
-
-// Compares the field with zero.
-bool Object_1424e4160::BSTSmartPointer_op_not() const
-{
-    return value == NULL;
-}
-}   // namespace f4m_1424e4160
-
 // @f4 0x1424e4190
 // BSTArrayConstIterator<`DynamicNavmesh::BuildThread::InjectNewNavmeshes'::`5'::NavmeshInjection>::operator!=   bstarray.inl:1595
 namespace f4m_1424e41a0 {
@@ -2643,48 +2626,6 @@ TestFunction BSTSmartPointer_op_convert(void** handle)
 }
 }   // namespace f4m_1424e4280
 
-// @f4 0x1424e4290
-// BSTSmartPointer<DynamicNavmesh::BuildTask,BSTSmartPointerIntrusiveRefCount>::operator->   bstsmartpointer.h:255
-namespace f4m_1424e42a0 {
-__int64 BSTSmartPointer_op_arrow(const __int64* value)
-{
-    return *value;
-}
-}   // namespace f4m_1424e42a0
-
-// @f4 0x1424e42c0
-// BSTArrayIterator<NavMeshInfo *>::operator*   bstarray.inl:1707
-namespace f4m_1424e42d0 {
-struct Object_1424e42d0
-{
-    uint64_t value; // 0x00
-};
-
-// Returns the 64-bit field at offset 0x0.
-uint64_t BSTArrayIterator_op_times(const Object_1424e42d0* object)
-{
-    return object->value;
-}
-}   // namespace f4m_1424e42d0
-
-// @f4 0x1424e42d0
-// BSTArrayIterator<BSFastNavmeshEdgeHandle>::operator*   bstarray.inl:1707
-namespace f4m_1424e42e0 {
-__int64 BSTArrayIterator_op_times_2(const __int64* value)
-{
-    return *value;
-}
-}   // namespace f4m_1424e42e0
-
-// @f4 0x1424e42e0
-// BSTArrayIterator<DynamicNavmesh::BuildThread::InjectedNavmeshRecord>::operator*   bstarray.inl:1707
-namespace f4m_1424e42f0 {
-__int64 BSTArrayIterator_op_times_3(const __int64* value)
-{
-    return *value;
-}
-}   // namespace f4m_1424e42f0
-
 // @f4 0x1424e42f0
 // BSTArrayIterator<`DynamicNavmesh::BuildThread::InjectNewNavmeshes'::`5'::NavmeshInjection>::operator*   bstarray.inl:1707
 namespace f4m_1424e4300 {
@@ -2693,95 +2634,6 @@ __int64 BSTArrayIterator_op_times_4(const __int64* value)
     return *value;
 }
 }   // namespace f4m_1424e4300
-
-// @f4 0x1424e4300
-// BSTArrayIterator<DynamicNavmesh::NavmeshPartition>::operator*   bstarray.inl:1707
-namespace f4m_1424e4310 {
-struct Object_1424e4310
-{
-    uint64_t value; // 0x00
-};
-
-// Returns the 64-bit field at offset 0x0.
-uint64_t BSTArrayIterator_op_times_5(const Object_1424e4310* object)
-{
-    return object->value;
-}
-}   // namespace f4m_1424e4310
-
-// @f4 0x1424e4310
-// BSTArrayIterator<DynamicNavmesh::BuildThread::NavmeshReplacementRecord>::operator*   bstarray.inl:1707
-namespace f4m_1424e4320 {
-__int64 BSTArrayIterator_op_times_6(const __int64* value)
-{
-    return *value;
-}
-}   // namespace f4m_1424e4320
-
-// @f4 0x1424e4320
-// BSTArrayIterator<DynamicNavmesh::OperationRecord>::operator*   bstarray.inl:1707
-namespace f4m_1424e4330 {
-__int64 BSTArrayIterator_op_times_7(const __int64* value)
-{
-    return *value;
-}
-}   // namespace f4m_1424e4330
-
-// @f4 0x1424e4330
-// BSTArrayIterator<DynamicNavmesh::PrecutActivationRecord>::operator*   bstarray.inl:1707
-namespace f4m_1424e4340 {
-__int64 BSTArrayIterator_op_times_8(const __int64* value)
-{
-    return *value;
-}
-}   // namespace f4m_1424e4340
-
-// @f4 0x1424e4340
-// BSTObjectArena<BSTSmartPointer<NavMesh,BSTSmartPointerIntrusiveRefCount>,BSTObjectArenaScrapAlloc,32>::Iterator::operator*   bstobjectarena.h:517
-namespace f4m_1424e4350 {
-struct Object_1424e4350
-{
-    uint64_t value; // 0x00
-};
-
-// Returns the 64-bit field at offset 0x0.
-uint64_t BSTObjectArena_Iterator_op_times(const Object_1424e4350* object)
-{
-    return object->value;
-}
-}   // namespace f4m_1424e4350
-
-// @f4 0x1424e4370
-// BSTArrayIterator<NavMeshInfo *>::operator++   bstarray.inl:1729
-namespace f4m_1424e4380 {
-struct Object {
-    uintptr_t value;
-};
-
-uintptr_t BSTArrayIterator_op_increment(Object* obj)
-{
-    obj->value += 8;
-    return reinterpret_cast<uintptr_t>(obj);
-}
-}   // namespace f4m_1424e4380
-
-// @f4 0x1424e4380
-// BSTArrayIterator<BSFastNavmeshEdgeHandle>::operator++   bstarray.inl:1729
-namespace f4m_1424e4390 {
-struct Obj {
-    unsigned __int64 m_value;
-};
-Obj* BSTArrayIterator_op_increment_2(Obj* self) { self->m_value += 0x18; return self; }
-}   // namespace f4m_1424e4390
-
-// @f4 0x1424e4390
-// BSTArrayIterator<DynamicNavmesh::BuildThread::InjectedNavmeshRecord>::operator++   bstarray.inl:1729
-namespace f4m_1424e43a0 {
-struct Obj {
-    unsigned __int64 m_value;
-};
-Obj* BSTArrayIterator_op_increment_3(Obj* self) { self->m_value += 0x20; return self; }
-}   // namespace f4m_1424e43a0
 
 // @f4 0x1424e43a0
 // BSTArrayIterator<`DynamicNavmesh::BuildThread::InjectNewNavmeshes'::`5'::NavmeshInjection>::operator++   bstarray.inl:1729
@@ -2796,71 +2648,6 @@ uintptr_t BSTArrayIterator_op_increment_4(Object* obj)
     return reinterpret_cast<uintptr_t>(obj);
 }
 }   // namespace f4m_1424e43b0
-
-// @f4 0x1424e43b0
-// BSTArrayIterator<DynamicNavmesh::NavmeshPartition>::operator++   bstarray.inl:1729
-namespace f4m_1424e43c0 {
-struct Obj {
-    unsigned __int64 m_value;
-};
-Obj* BSTArrayIterator_op_increment_5(Obj* self) { self->m_value += 0x24; return self; }
-}   // namespace f4m_1424e43c0
-
-// @f4 0x1424e43c0
-// BSTArrayIterator<DynamicNavmesh::BuildThread::NavmeshReplacementRecord>::operator++   bstarray.inl:1729
-namespace f4m_1424e43d0 {
-struct Obj {
-    unsigned __int64 m_value;
-};
-Obj* BSTArrayIterator_op_increment_6(Obj* self) { self->m_value += 0x30; return self; }
-}   // namespace f4m_1424e43d0
-
-// @f4 0x1424e43d0
-// BSTArrayIterator<DynamicNavmesh::OperationRecord>::operator++   bstarray.inl:1729
-namespace f4m_1424e43e0 {
-struct Object_1424e43e0
-{
-    Object_1424e43e0& BSTArrayIterator_op_increment_7();
-
-    uint64_t value; // 0x00
-};
-
-// Advances the value by 0xc0 and returns the object.
-Object_1424e43e0& Object_1424e43e0::BSTArrayIterator_op_increment_7()
-{
-    value += 0xc0;
-    return *this;
-}
-}   // namespace f4m_1424e43e0
-
-// @f4 0x1424e43e0
-// BSTArrayIterator<DynamicNavmesh::PrecutActivationRecord>::operator++   bstarray.inl:1729
-namespace f4m_1424e43f0 {
-// BSTArrayIterator_op_increment_8: adds 0x80 to the qword it points to, returns the pointer.
-__int64 *BSTArrayIterator_op_increment_8(__int64 *x)
-{
-    *x += 0x80;
-    return x;
-}
-}   // namespace f4m_1424e43f0
-
-// @f4 0x1424e43f0
-// BSTObjectArena<BSTSmartPointer<NavMesh,BSTSmartPointerIntrusiveRefCount>,BSTObjectArenaScrapAlloc,32>::Iterator::operator++   bstobjectarena.h:491
-namespace f4m_1424e4400 {
-// src: REASONED advances the iterator and follows the next chunk when the current one ends.
-uintptr_t* AdvanceChunkIteratorBy8ToBoundary100_1424e4400(uintptr_t* fields) {
-    const uintptr_t chunk = fields[1];
-    fields[0] += 0x8;
-    const uintptr_t end = chunk + 0x100;
-    if (fields[0] >= end) {
-        fields[1] = *reinterpret_cast<const uintptr_t*>(end);
-        if (fields[1]) {
-            fields[0] = fields[1];
-        }
-    }
-    return fields;
-}
-}   // namespace f4m_1424e4400
 
 // @f4 0x1424e4480
 // DynamicNavmesh::BuildThread::`scalar deleting destructor'
@@ -3148,20 +2935,6 @@ void OperationArray::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCou
 }
 }   // namespace f4m_1424e5380
 
-// @f4 0x1424e5a30
-// BSNavmesh::GetVertexArray   bsnavmesh.h:454
-namespace f4m_1424e5a40 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
-};
-
-void* BSNavmesh_GetVertexArray(UnkObject* self) {
-    return &self->unk10;
-}
-}   // namespace f4m_1424e5a40
-
 // @f4 0x1424e5b90
 // BSTArray<`DynamicNavmesh::BuildThread::ConnectExternalPortals'::`2'::ValidPortalLink,BSScrapArrayAllocator>::MoveItems   bstarray.inl:1478
 namespace f4m_1424e5ba0 {
@@ -3170,25 +2943,6 @@ void MoveHeapArrayItemsOfSize38_1424e5ba0(uint8_t* array, uint32_t dest, uint32_
     reinterpret_cast<BSTArrayBase*>(array + 0x18)->MoveItems(*reinterpret_cast<void**>(array + 8), dest, source, count, 0x38);
 }
 }   // namespace f4m_1424e5ba0
-
-// @f4 0x1424e5be0
-// DynamicNavmesh::QActivePrecuts   bsdynamicnavmesh.h:64
-namespace f4m_1424e5bf0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint8_t unk38;
-};
-
-void* DynamicNavmesh_QActivePrecuts(UnkObject* self) {
-    return &self->unk38;
-}
-}   // namespace f4m_1424e5bf0
 
 // @f4 0x1424e5e80
 // BSTArray<`DynamicNavmesh::BuildThread::ConnectExternalPortals'::`2'::ValidPortalLink,BSScrapArrayAllocator>::Remove   bstarray.inl:1040

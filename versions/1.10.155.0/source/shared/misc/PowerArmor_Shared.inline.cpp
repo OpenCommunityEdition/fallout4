@@ -3,6 +3,7 @@
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/setting.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "shared/ai/actorvalue.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/character/bgsperk.h"
 #include "shared/tesforms/gameplay/bgssoundcategorysnapshot.h"
@@ -13,6 +14,7 @@
 #include "shared/tesforms/objects/tesobjectarmo.h"
 #include "shared/tesforms/objects/tesobjectweap.h"
 
+template ActorValueInfo * GetFormAsTypeChecked<ActorValueInfo>(TESForm *);
 template BGSPerk * GetFormAsTypeChecked<BGSPerk>(TESForm *);
 template BGSSoundCategorySnapshot * GetFormAsTypeChecked<BGSSoundCategorySnapshot>(TESForm *);
 template BGSSoundDescriptorForm * GetFormAsTypeChecked<BGSSoundDescriptorForm>(TESForm *);

@@ -1,10 +1,12 @@
 #include <string.h>
 #include "gamebryo/corelibs/nimain/niadditionalgeometrydata.h"
+#include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 
 void _NiFree(void * pvMem);
 void * _NiMalloc(unsigned __int64 stSizeInBytes);
+void *_NiMalloc(unsigned __int64);
 
 void NiAdditionalGeometryData::NiAGDDataStream::FillInByteSizeArray(unsigned int *pauiDataArray, unsigned int &uiIndex,
     unsigned int uiArraySize) {
@@ -86,10 +88,18 @@ void NiAdditionalGeometryData::NiAGDDataStream::FillInByteSizeArray(unsigned int
     }
 }
 
+bool NiAdditionalGeometryData::NiAGDDataStream::IsEqual(const NiAdditionalGeometryData::NiAGDDataStream *pkOther) {
+    return m_uiType == pkOther->m_uiType && m_uiUnitSize == pkOther->m_uiUnitSize && m_uiTotalSize == pkOther->m_uiTotalSize && m_uiStride == pkOther->m_uiStride && m_uiBlockOffset == pkOther->m_uiBlockOffset && m_uFlags.QFlags() == pkOther->m_uFlags.QFlags();
+}
+
 bool NiAdditionalGeometryData::NiAGDDataBlock::IsEqual(const NiAdditionalGeometryData::NiAGDDataBlock *pkOther) {
     if (m_uiDataBlockSize != pkOther->m_uiDataBlockSize)
         return false;
     return memcmp(m_pucDataBlock, pkOther->m_pucDataBlock, m_uiDataBlockSize) == 0;
+}
+
+unsigned char *NiAdditionalGeometryData::NiAGDDataBlock::AllocateBuffer(unsigned int uiBufferSize) {
+    return static_cast<unsigned char *>(_NiMalloc(uiBufferSize));
 }
 
 void NiAdditionalGeometryData::NiAGDDataBlock::FreeBuffer() {
@@ -127,6 +137,32 @@ bool NiAdditionalGeometryData::SetDataBlock(unsigned char *pucData, unsigned int
     DataBlock.m_bOwnData = bCopyData;
     return true;
 }
+
+const unsigned char *NiAdditionalGeometryData::GetDataBlock(unsigned int &uiBlockSize) {
+    uiBlockSize = DataBlock.m_uiDataBlockSize;
+    return DataBlock.m_pucDataBlock;
+}
+
+unsigned char *NiAdditionalGeometryData::LockDataBlock(unsigned int &uiBlockSize) {
+    uiBlockSize = DataBlock.m_uiDataBlockSize;
+    return DataBlock.m_pucDataBlock;
+}
+
+void NiAdditionalGeometryData::UnlockDataBlock() {
+    ++m_uiRevID;
+}
+
+unsigned int NiAdditionalGeometryData::GetDataStreamCount() {
+    return m_uiDataStreamCount;
+}
+
+namespace CreateNS_NiAdditionalGeometryData {
+
+NiObject *Create() {
+    return NiAdditionalGeometryData::CreateObject();
+}
+
+}  // namespace CreateNS_NiAdditionalGeometryData
 
 void NiAdditionalGeometryData::LinkObject(NiStream &kStream) {
     NiObject::LinkObject(kStream);

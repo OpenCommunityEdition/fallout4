@@ -1,9 +1,14 @@
+#include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niparticlemeshesdata.h"
 #include "gamebryo/corelibs/nimain/niparticlesdata.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+
+void NiParticleMeshesData::SetMeshAt(unsigned short usIndex, NiAVObject *pkMesh) {
+    m_spParticleMeshes->SetAt(usIndex, pkMesh);
+}
 
 void NiParticleMeshesData::LoadBinary(NiStream &kStream) {
     NiParticlesData::LoadBinary(kStream);

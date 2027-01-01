@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) PlayerCharacter;
 struct __declspec(dllexport) REFR_LOCK;
+class __declspec(dllexport) ActorState;
 class __declspec(dllexport) ExtraLock;
 
 #include "bscore/bstarray.h"
@@ -9,11 +10,13 @@ class __declspec(dllexport) ExtraLock;
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/setting.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "game/ai/actorstate.h"
 #include "game/ai/aiprocess.h"
 #include "game/ai/playercharacter.h"
 #include "shared/extradata/extradataobjects.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
+#include "shared/formcomponents/testexture.h"
 #include "shared/tesforms/character/bgsnote.h"
 #include "shared/tesforms/objects/bgsterminal.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
@@ -46,6 +49,10 @@ template ConcreteFormFactory<BGSTerminal, 55>::~ConcreteFormFactory();
 template ConcreteObjectFormFactory<BGSTerminal, 55, 116, 3>::~ConcreteObjectFormFactory();
 template bool BSTArrayConstIterator<BGSTerminal::BodyTextItem>::operator!=(BSTArrayConstIterator<BGSTerminal::BodyTextItem> const &) const;
 template bool BSTArrayConstIterator<BGSTerminal::MenuItem>::operator!=(BSTArrayConstIterator<BGSTerminal::MenuItem> const &) const;
+template BGSTerminal::BodyTextItem & BSTArrayIterator<BGSTerminal::BodyTextItem>::operator*() const;
+template BGSTerminal::MenuItem & BSTArrayIterator<BGSTerminal::MenuItem>::operator*() const;
+template BSTArrayIterator<BGSTerminal::BodyTextItem> & BSTArrayIterator<BGSTerminal::BodyTextItem>::operator++();
+template BSTArrayIterator<BGSTerminal::MenuItem> & BSTArrayIterator<BGSTerminal::MenuItem>::operator++();
 template BGSNote * TESForm::DefaultFormIDResolver<BGSNote>::operator()(unsigned int &);
 template unsigned int BSTArray<BGSTerminal::BodyTextItem, BSTArrayHeapAllocator>::Add();
 template unsigned int BSTArray<BGSTerminal::BodyTextItem, BSTArrayHeapAllocator>::AddUninitialized();
@@ -54,8 +61,10 @@ template void BSTArray<BGSTerminal::BodyTextItem, BSTArrayHeapAllocator>::Clear(
 template void BSTArray<BGSTerminal::BodyTextItem, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template TESForm * ConcreteFormFactory<BGSTerminal, 55>::Create();
 template void BSTArray<BGSTerminal::BodyTextItem, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template struct Emit<TESTexture * (BGSTerminal::MenuItem::*)() const, &BGSTerminal::MenuItem::GetDisplayImage>;
 template ENUM_FORM_ID ConcreteFormFactory<BGSTerminal, 55>::GetFormID() const;
 template char const * ConcreteFormFactory<BGSTerminal, 55>::GetFormName() const;
+template struct Emit<BGSNote * (BGSTerminal::MenuItem::*)() const, &BGSTerminal::MenuItem::GetHolotape>;
 template BGSTerminal::BodyTextItem & BSTArray<BGSTerminal::BodyTextItem, BSTArrayHeapAllocator>::GetLast();
 template BGSTerminal::MenuItem & BSTArray<BGSTerminal::MenuItem, BSTArrayHeapAllocator>::GetLast();
 template OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory<BGSTerminal, 55, 116, 3>::GetObjectCategory() const;

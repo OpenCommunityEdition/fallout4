@@ -6,6 +6,7 @@ class __declspec(dllexport) hkTypeInfoRegistry;
 class __declspec(dllexport) hkVtableClassRegistry;
 class __declspec(dllexport) hkClassNameRegistry;
 class __declspec(dllexport) hkDynamicClassNameRegistry;
+class __declspec(dllexport) hkTypeInfo;
 
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -13,6 +14,7 @@ class __declspec(dllexport) hkDynamicClassNameRegistry;
 #include "havok/common/base/container/stringmap/hkstringmap.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/reflection/hkclass.h"
+#include "havok/common/base/reflection/hktypeinfo.h"
 #include "havok/common/base/reflection/registry/hkdefaultclassnameregistry.h"
 #include "havok/common/base/reflection/registry/hkdynamicclassnameregistry.h"
 #include "havok/common/base/types/hkbasetypes.h"

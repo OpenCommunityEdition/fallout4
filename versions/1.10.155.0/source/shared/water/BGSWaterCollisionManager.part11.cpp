@@ -3157,51 +3157,6 @@ bool BGSWaterCollisionManager::RefInWater::ContainsBody(hknpBodyId aBodyId) cons
 }
 }   // namespace f4m_1407da8e0
 
-// @f4 0x1407daa10
-// BSTSetBase<BSTSetTraits<hknpBodyId,BSTScatterTableDefaultHashPolicy,BSTScatterTableHeapAllocator> >::GetIsElement   bstset.h:68
-namespace f4m_1407daa20 {
-extern "C" void BSCRC32_GenerateCRC(uint32_t* hash, uint32_t key, uint32_t seed);
-
-struct Entry_1407daa20 { uint32_t key; Entry_1407daa20* next; };
-
-struct Table_1407daa20 {
-    uint8_t pad0[0x4];
-    uint32_t capacity;
-    uint8_t pad8[0x8];
-    Entry_1407daa20* sentinel;
-    uint8_t pad18[0x8];
-    Entry_1407daa20* entries;
-
-    __forceinline Entry_1407daa20* find(const uint32_t& key)
-    {
-        uint32_t hash;
-        BSCRC32_GenerateCRC(&hash, key, 0);
-        Entry_1407daa20* result = 0;
-        if (entries) {
-            Entry_1407daa20* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
-                do {
-                    if (e->key == key) { result = e; break; }
-                    e = e->next;
-                } while (e && e != sentinel);
-            }
-        }
-        return result;
-    }
-};
-
-struct Owner_1407daa20 {
-    uint8_t pad0[0x8];
-    Table_1407daa20 table;
-};
-
-// src: reasoned name (hash-table membership test)
-bool ScatterSetContains_1407daa20(Owner_1407daa20* table, const uint32_t& key)
-{
-    return table->table.find(key) ? true : false;
-}
-}   // namespace f4m_1407daa20
-
 // @f4 0x1407dabc0
 // BGSWaterCollisionManager::RefInWater::Remove   bgswatercollisionmanager.cpp:635
 namespace f4m_1407dabd0 {

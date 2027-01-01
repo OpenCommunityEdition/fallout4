@@ -17,6 +17,7 @@ class __declspec(dllexport) Actor;
 #include "game/ai/actor.h"
 #include "game/ai/aiprocess.h"
 #include "game/ai/combat/combatcontroller.h"
+#include "game/ai/combat/combatcovermap.h"
 #include "game/ai/combat/combatdebugmanager.h"
 #include "game/ai/combat/combatdefs.h"
 #include "game/ai/combat/combatdialoguemanager.h"
@@ -24,12 +25,18 @@ class __declspec(dllexport) Actor;
 #include "game/ai/combat/combatmagiccaster.h"
 #include "game/ai/combat/combatmanager.h"
 #include "game/ai/combat/combatmathutilities.h"
+#include "game/ai/combat/combatpath.h"
+#include "game/ai/combat/combatpathingrequest.h"
 #include "game/ai/combat/combatpositionmap.h"
+#include "game/ai/combat/combattargetmap.h"
 #include "game/ai/combat/combatthreatmap.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitarray.h"
 #include "gamebryo/corelibs/nimain/nitcollection.h"
 #include "shared/misc/handletypes.h"
+#ifdef BETAVERSION
+#include "game/ai/combat/combatcoverutilities.h"
+#endif
 
 template unsigned int BSTArray<NiPointer<Actor>, BSTSmallArrayHeapAllocator<1024>>::Add<CombatHandlePtr<Actor>>(CombatHandlePtr<Actor>);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor>(BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> const &, BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor &);
@@ -84,6 +91,8 @@ template BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor, BSUnty
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(__int64 const &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator!=(BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &) const;
 template NiPointer<Actor> & BSTArray<NiPointer<Actor>, BSTSmallArrayHeapAllocator<1024>>::operator[](unsigned int);
+template BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();
+template BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator const & BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::operator++();
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor::operator()(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> const &, __int64 const &) const;
 template unsigned int NiTArray<CombatGroup *, NiTMallocInterface<CombatGroup *>>::AddFirstEmpty(CombatGroup *const &);
 template unsigned int BSTArray<NiPointer<Actor>, BSTSmallArrayHeapAllocator<1024>>::AddUninitialized();
@@ -97,16 +106,22 @@ template void BSTHashMapBase<BSTHashMapTraits<BSPointerHandle<Actor, BSUntypedPo
 template void BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage>>, 8>>::ClearImpl(bool);
 template void NiTArray<CombatGroup *, NiTMallocInterface<CombatGroup *>>::Compact();
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage> *, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> const &, __int64 const &);
+template CombatCoverMap * BSTSingletonSDMOpStaticBuffer<CombatCoverMap>::Create();
 template CombatDialogueManager * BSTSingletonSDMOpStaticBuffer<CombatDialogueManager>::Create();
 template CombatMagicEffectDataManager * BSTSingletonSDMOpStaticBuffer<CombatMagicEffectDataManager>::Create();
+template CombatPathManager * BSTSingletonSDMOpStaticBuffer<CombatPathManager>::Create();
 template CombatPositionMap * BSTSingletonSDMOpStaticBuffer<CombatPositionMap>::Create();
+template CombatTargetMap * BSTSingletonSDMOpStaticBuffer<CombatTargetMap>::Create();
 template CombatThreatMap * BSTSingletonSDMOpStaticBuffer<CombatThreatMap>::Create();
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage> *) const;
 template void NiTMallocInterface<CombatGroup *>::Deallocate(CombatGroup **);
+template void BSTSingletonSDMOpStaticBuffer<CombatCoverMap>::Destroy(CombatCoverMap *);
 template void BSTSingletonSDMOpStaticBuffer<CombatDebugManager>::Destroy(CombatDebugManager *);
 template void BSTSingletonSDMOpStaticBuffer<CombatDialogueManager>::Destroy(CombatDialogueManager *);
 template void BSTSingletonSDMOpStaticBuffer<CombatMagicEffectDataManager>::Destroy(CombatMagicEffectDataManager *);
+template void BSTSingletonSDMOpStaticBuffer<CombatPathManager>::Destroy(CombatPathManager *);
 template void BSTSingletonSDMOpStaticBuffer<CombatPositionMap>::Destroy(CombatPositionMap *);
+template void BSTSingletonSDMOpStaticBuffer<CombatTargetMap>::Destroy(CombatTargetMap *);
 template void BSTSingletonSDMOpStaticBuffer<CombatThreatMap>::Destroy(CombatThreatMap *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage>>, 8>>::DestructEntry(BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage> *);
 template void BSTArray<NiPointer<Actor>, BSTSmallArrayHeapAllocator<1024>>::DestructItems(unsigned int, unsigned int);
@@ -124,30 +139,46 @@ template BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 
 template BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage> *, unsigned int);
 template BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
 template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToIndex(unsigned int) const;
+template void BSTSingletonSDM<CombatCoverMap, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDM<CombatDialogueManager, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDM<CombatMagicEffectDataManager, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
+template void BSTSingletonSDM<CombatPathManager, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDM<CombatPositionMap, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
+template void BSTSingletonSDM<CombatTargetMap, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDM<CombatThreatMap, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
+template void BSTSingletonSDMBase<BSTSDMTraits<CombatCoverMap, BSTSingletonSDMOpStaticBuffer<CombatCoverMap>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<CombatDialogueManager, BSTSingletonSDMOpStaticBuffer<CombatDialogueManager>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<CombatMagicEffectDataManager, BSTSingletonSDMOpStaticBuffer<CombatMagicEffectDataManager>>>::InitSDM();
+template void BSTSingletonSDMBase<BSTSDMTraits<CombatPathManager, BSTSingletonSDMOpStaticBuffer<CombatPathManager>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<CombatPositionMap, BSTSingletonSDMOpStaticBuffer<CombatPositionMap>>>::InitSDM();
+template void BSTSingletonSDMBase<BSTSDMTraits<CombatTargetMap, BSTSingletonSDMOpStaticBuffer<CombatTargetMap>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<CombatThreatMap, BSTSingletonSDMOpStaticBuffer<CombatThreatMap>>>::InitSDM();
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage>>, 8>>::InitializeTable(BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage> *);
+template void BSTSingletonSDM<CombatCoverMap, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDM<CombatDebugManager, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDM<CombatDialogueManager, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDM<CombatMagicEffectDataManager, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
+template void BSTSingletonSDM<CombatPathManager, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDM<CombatPositionMap, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
+template void BSTSingletonSDM<CombatTargetMap, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDM<CombatThreatMap, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
+template void BSTSingletonSDMBase<BSTSDMTraits<CombatCoverMap, BSTSingletonSDMOpStaticBuffer<CombatCoverMap>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<CombatDebugManager, BSTSingletonSDMOpStaticBuffer<CombatDebugManager>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<CombatDialogueManager, BSTSingletonSDMOpStaticBuffer<CombatDialogueManager>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<CombatMagicEffectDataManager, BSTSingletonSDMOpStaticBuffer<CombatMagicEffectDataManager>>>::KillSDM();
+template void BSTSingletonSDMBase<BSTSDMTraits<CombatPathManager, BSTSingletonSDMOpStaticBuffer<CombatPathManager>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<CombatPositionMap, BSTSingletonSDMOpStaticBuffer<CombatPositionMap>>>::KillSDM();
+template void BSTSingletonSDMBase<BSTSDMTraits<CombatTargetMap, BSTSingletonSDMOpStaticBuffer<CombatTargetMap>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<CombatThreatMap, BSTSingletonSDMOpStaticBuffer<CombatThreatMap>>>::KillSDM();
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> const &, __int64 const &);
+template void * BSTSingletonSDMOpStaticBuffer<CombatCoverMap>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<CombatDialogueManager>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<CombatMagicEffectDataManager>::QBuffer();
+template void * BSTSingletonSDMOpStaticBuffer<CombatPathManager>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<CombatPositionMap>::QBuffer();
+template void * BSTSingletonSDMOpStaticBuffer<CombatTargetMap>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<CombatThreatMap>::QBuffer();
+template CombatTargetMap *& BSTSingletonSDMBase<BSTSDMTraits<CombatTargetMap, BSTSingletonSDMOpStaticBuffer<CombatTargetMap>>>::QInstancePtr();
 template BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> HandleDetail::AsKeyStorage<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64>::QKey() const;
 template BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage>::QKey() const;
 template unsigned int BSTHashMapBase<BSTHashMapTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64>>>::QSize() const;

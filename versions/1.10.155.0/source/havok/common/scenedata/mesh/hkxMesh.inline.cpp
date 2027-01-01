@@ -32,6 +32,7 @@ template void hkRefPtr<hkxMesh::UserChannelInfo>::operator delete(void *, unsign
 template void hkRefPtr<hkxMeshSection>::operator delete(void *, unsigned __int64);
 template hkRefPtr<hkxMeshSection> & hkArrayBase<hkRefPtr<hkxMeshSection>>::operator[](int);
 template hkRefPtr<hkxMeshSection> const & hkArrayBase<hkRefPtr<hkxMeshSection>>::operator[](int) const;
+template hkxMeshSection * hkRefPtr<hkxMeshSection>::operator->() const;
 template void hkArrayBase<hkRefPtr<hkxMesh::UserChannelInfo>>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkRefPtr<hkxMeshSection>>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkGeometry::Triangle>::_insertAt(hkMemoryAllocator &, int, hkGeometry::Triangle const *, int);

@@ -1,10 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for ButtonHintBar.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace GFx { class __declspec(dllexport) Value; } }
 class __declspec(dllexport) BSGFxObject;
 class __declspec(dllexport) ButtonHintBar;
-#ifdef BETAVERSION
-namespace Scaleform { namespace GFx { class __declspec(dllexport) Value; } }
-#endif
 
 #include <memory>
 #include "bscore/bstarray.h"

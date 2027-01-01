@@ -1,7 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkMemoryMeshMaterial.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) hkMemoryMeshMaterial;
 class __declspec(dllexport) hkMeshMaterial;
+class __declspec(dllexport) hkMemoryMeshMaterial;
 
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -36,6 +36,7 @@ template void hkRefPtr<hkMeshTexture>::operator delete(void *, unsigned __int64)
 template void hkRefPtr<hkMeshTexture>::operator=(hkMeshTexture *);
 template hkRefPtr<hkMeshTexture> & hkArrayBase<hkRefPtr<hkMeshTexture>>::operator[](int);
 template hkRefPtr<hkMeshTexture> const & hkArrayBase<hkRefPtr<hkMeshTexture>>::operator[](int) const;
+template hkMeshTexture * hkRefPtr<hkMeshTexture>::operator->() const;
 template void hkArrayBase<hkRefPtr<hkMeshTexture>>::_append(hkMemoryAllocator &, hkRefPtr<hkMeshTexture> const *, int);
 template void hkArrayBase<hkRefPtr<hkMeshTexture>>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkRefPtr<hkMeshTexture>>::_insertAt(hkMemoryAllocator &, int, hkRefPtr<hkMeshTexture> const &);

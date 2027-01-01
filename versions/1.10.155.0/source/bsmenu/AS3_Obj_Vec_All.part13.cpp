@@ -5842,27 +5842,6 @@ TraitsSub_1422bac50::~TraitsSub_1422bac50() {
 }
 }   // namespace f4m_1422bac50
 
-// @f4 0x1422bacc0
-// Scaleform::GFx::AS3::Instances::fl_vec::Vector_String::~Vector_String
-namespace f4m_1422bacd0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x40];
-    unsigned char m40; // +0x40
-};
-
-void AS3_Instance_dtor(void*);
-void AS3_VectorBase_dtor_4(void*);
-
-void fl_vec_Vector_String_dtor(Object* apArg1)
-{
-    AS3_VectorBase_dtor_4(&apArg1->m40);
-    AS3_Instance_dtor(apArg1);
-}
-}   // namespace f4m_1422bacd0
-
 // @f4 0x1422bace0
 // Scaleform::GFx::AS3::ClassTraits::fl_vec::Vector_double::~Vector_double
 namespace f4m_1422bacf0 {
@@ -15965,24 +15944,6 @@ void Scaleform::GFx::AS3::Instances::fl_vec::Vector_uint::GetNextPropertyName(
     name.value = temp;
 }
 }   // namespace f4m_1422c90b0
-
-// @f4 0x1422c99c0
-// Scaleform::GFx::AS3::VM::GetVectorNamespace   as3_vm.h:2328
-namespace f4m_1422c99d0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x1b8];
-    void* m1b8; // +0x1b8
-};
-
-
-void* AS3_VM_GetVectorNamespace(Object* apArg1)
-{
-    return apArg1->m1b8;
-}
-}   // namespace f4m_1422c99d0
 
 // @f4 0x1422c99d0
 // Scaleform::GFx::AS3::Instances::fl_vec::Vector_String::HasProperty   as3_obj_vec_vector_string.cpp:381

@@ -2191,24 +2191,6 @@ uint32_t Owner_141cd74a0::BSMasterParticleSystem_GetChildParticleCount()
 }
 }   // namespace f4m_141cd74a0
 
-// @f4 0x141cd7510
-// BSParticleSystemManager::GetRTTI   bsparticlesystemmanager.h:44
-namespace f4m_141cd7520 {
-struct NiRTTI;
-extern const NiRTTI BSParticleSystemManager_ms_RTTI;
-
-class BSParticleSystemManager {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
-
-// src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
-const NiRTTI* BSParticleSystemManager::GetRTTI() const
-{
-    return &BSParticleSystemManager_ms_RTTI;
-}
-}   // namespace f4m_141cd7520
-
 // @f4 0x141cd75f0
 // BSParticleSystemManager::RemoveMasterParticleSystem   bsparticlesystemmanager.h:81
 namespace f4m_141cd7600 {

@@ -15,8 +15,10 @@ namespace RadioManager { struct __declspec(dllexport) PipboyTransmitterDetection
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bssystem/bstsmartpointer.h"
 #include "game/misc/radiomanager.h"
 #include "shared/misc/workshop.h"
+#include "shared/pathfinding/pathing/questpathingrequest.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -99,12 +101,19 @@ template BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, int, ::BSTScat
 template BSTScatterTableKernel<BSTScatterTableTraits<float, int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<float>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, int, ::BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel();
 template void BSTScatterTableKernel<BSTScatterTableTraits<float, int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<float>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, int, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(int const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<float, float, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<float>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, float, ::BSTSetKeyValuePolicy>>, 8>>::NoOpPreviousValueFunctor::operator=(float const &);
+template bool BSTSmartPointer<QuestPathingRequest, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
 template bool BSTArrayConstIterator<BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *> const &) const;
 template bool BSTArrayConstIterator<BSTEventSink<RadioManager::PipboyRadioTuningEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<RadioManager::PipboyRadioTuningEvent> *> const &) const;
 template bool BSTArrayConstIterator<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *> const &) const;
 template BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *const & BSTArray<BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<RadioManager::PipboyRadioTuningEvent> *const & BSTArray<BSTEventSink<RadioManager::PipboyRadioTuningEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *const & BSTArray<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *& BSTArrayIterator<BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *>::operator*() const;
+template BSTEventSink<RadioManager::PipboyRadioTuningEvent> *& BSTArrayIterator<BSTEventSink<RadioManager::PipboyRadioTuningEvent> *>::operator*() const;
+template BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *& BSTArrayIterator<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *> & BSTArrayIterator<BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *>::operator++();
+template BSTArrayIterator<BSTEventSink<RadioManager::PipboyRadioTuningEvent> *> & BSTArrayIterator<BSTEventSink<RadioManager::PipboyRadioTuningEvent> *>::operator++();
+template BSTArrayIterator<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *> & BSTArrayIterator<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *, BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *>::operator()(BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *const &, BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<RadioManager::PipboyRadioTuningEvent> *, BSTEventSink<RadioManager::PipboyRadioTuningEvent> *>::operator()(BSTEventSink<RadioManager::PipboyRadioTuningEvent> *const &, BSTEventSink<RadioManager::PipboyRadioTuningEvent> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *, BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *>::operator()(BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *const &, BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *const &) const;

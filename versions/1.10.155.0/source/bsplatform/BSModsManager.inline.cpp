@@ -46,6 +46,7 @@
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/ugc/ugclistcategoriesresult.h"
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/ugc/ugcpagedcontentlistresult.h"
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/uniqueptr.h"
+#include "sdk/bethesdanet/bnet-sdk-cpp/include/user.h"
 #include "sdk/sdkenums.h"
 
 template <class Function, Function pFunction>
@@ -1099,6 +1100,28 @@ template bool bnet::UniquePtr<bnet::UgcCreationResult>::operator!=(void const *)
 template bool bnet::UniquePtr<bnet::UgcListCategoriesResult>::operator!=(void const *) const;
 template bool bnet::UniquePtr<bnet::UgcPagedContentListResult>::operator!=(void const *) const;
 template bool std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<bnet::Platform>>>::operator!=(std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<bnet::Platform>>> const &) const;
+template bnet::_impl::FixedVector<bnet::_impl::FixedString<10, 1, 1, bnet::_impl::StdAllocator<char>>, 16, 1, bnet::_impl::StdAllocator<bnet::_impl::FixedString<10, 1, 1, bnet::_impl::StdAllocator<char>>>> const * bnet::UniquePtr<bnet::_impl::FixedVector<bnet::_impl::FixedString<10, 1, 1, bnet::_impl::StdAllocator<char>>, 16, 1, bnet::_impl::StdAllocator<bnet::_impl::FixedString<10, 1, 1, bnet::_impl::StdAllocator<char>>>> const>::operator->() const;
+template bnet::_impl::FixedVector<bnet::UgcContent, 25, 1, bnet::_impl::StdAllocator<bnet::UgcContent>> * bnet::UniquePtr<bnet::_impl::FixedVector<bnet::UgcContent, 25, 1, bnet::_impl::StdAllocator<bnet::UgcContent>>>::operator->() const;
+template bnet::FileChunk * bnet::UniquePtr<bnet::FileChunk>::operator->() const;
+template bnet::UgcChunkUploadResult * bnet::UniquePtr<bnet::UgcChunkUploadResult>::operator->() const;
+template bnet::UgcContent * bnet::UniquePtr<bnet::UgcContent>::operator->() const;
+template bnet::UgcCreationResult * bnet::UniquePtr<bnet::UgcCreationResult>::operator->() const;
+template bnet::UgcListCategoriesResult * bnet::UniquePtr<bnet::UgcListCategoriesResult>::operator->() const;
+template bnet::UgcPagedContentListResult * bnet::UniquePtr<bnet::UgcPagedContentListResult>::operator->() const;
+template BSPlatform::BSDownloadRequest * std::unique_ptr<BSPlatform::BSDownloadRequest, std::default_delete<BSPlatform::BSDownloadRequest>>::operator->() const;
+template BSStorage * std::unique_ptr<BSStorage, std::default_delete<BSStorage>>::operator->() const;
+template BSSystemFileStorage * std::unique_ptr<BSSystemFileStorage, std::default_delete<BSSystemFileStorage>>::operator->() const;
+template BSPlatform::BSUploadRequest * std::unique_ptr<BSPlatform::BSUploadRequest, std::default_delete<BSPlatform::BSUploadRequest>>::operator->() const;
+template bnet::UgcContent & bnet::UniquePtr<bnet::UgcContent>::operator*() const;
+template bnet::User & bnet::UniquePtr<bnet::User>::operator*() const;
+template char & std::_Vector_iterator<std::_Vector_val<std::_Simple_types<char>>>::operator*() const;
+template char && std::move_iterator<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<char>>>>::operator*() const;
+template BSPlatform::BSDownloadRequest & std::unique_ptr<BSPlatform::BSDownloadRequest, std::default_delete<BSPlatform::BSDownloadRequest>>::operator*() const;
+template BSStorage & std::unique_ptr<BSStorage, std::default_delete<BSStorage>>::operator*() const;
+template BSSystemFileStorage & std::unique_ptr<BSSystemFileStorage, std::default_delete<BSSystemFileStorage>>::operator*() const;
+template BSPlatform::BSUploadRequest & std::unique_ptr<BSPlatform::BSUploadRequest, std::default_delete<BSPlatform::BSUploadRequest>>::operator*() const;
+template std::_Vector_iterator<std::_Vector_val<std::_Simple_types<char>>> & std::_Vector_iterator<std::_Vector_val<std::_Simple_types<char>>>::operator++();
+template std::move_iterator<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<char>>>> & std::move_iterator<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<char>>>>::operator++();
 template __int64 std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<char>>>::operator-(std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<char>>> const &) const;
 template __int64 std::_Vector_iterator<std::_Vector_val<std::_Simple_types<char>>>::operator-(std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<char>>> const &) const;
 template std::_Vector_iterator<std::_Vector_val<std::_Simple_types<bnet::Platform>>> std::_Vector_iterator<std::_Vector_val<std::_Simple_types<bnet::Platform>>>::operator+(__int64) const;

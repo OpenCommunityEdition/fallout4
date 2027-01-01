@@ -1268,93 +1268,6 @@ extern "C" void hkSerializeDeprecated_XmlPackfileHeader_dtor(Cls_141503770* self
 }
 }   // namespace f4m_141503770
 
-// @f4 0x1415038f0
-// hkTagfileWriter::AddDataObjectListener::operator delete   hktagfilewriter.h:21
-namespace f4m_141503900 {
-// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
-// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
-// code needs; offsets as in the x64 build.
-typedef unsigned char hkUint8;
-typedef unsigned short hkUint16;
-typedef unsigned int hkUint32;
-typedef unsigned long long hkUlong;
-typedef unsigned long long hk_size_t;
-
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
-
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
-
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
-extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];         // hkLifoAllocator
-    Allocator* m_temp;          // +0x50
-    Allocator* m_heap;          // +0x58
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
-
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
-
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
-
-// hkReferencedObject::operator delete (HK_DECLARE_CLASS_ALLOCATOR, hkMemoryRouter.h), out of line
-void hkTagfileWriter_AddDataObjectListener_op_delete(void* p, hk_size_t nbytes)
-{
-    hkReferencedObject::operator delete(p, nbytes);
-}
-}   // namespace f4m_141503900
-
 // @f4 0x141503940
 // `anonymous namespace'::PeekStreamReader::operator delete   hkserializeutil.cpp:784
 namespace f4m_141503950 {
@@ -1441,42 +1354,6 @@ void PeekStreamReader_op_delete(void* p, hk_size_t nbytes)
     hkReferencedObject::operator delete(p, nbytes);
 }
 }   // namespace f4m_141503950
-
-// @f4 0x141503c80
-// hkTagfileWriter::AddDataObjectListener::`scalar deleting destructor'
-namespace f4m_141503c90 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* DAT_142c4a7c0;
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_141503c90(hkObj* self, uint32_t flags) {
-    self->vtbl = &DAT_142c4a7c0;
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0x10 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_141503c90
 
 // @f4 0x141503ce0
 // `anonymous namespace'::ForwardingPackfileListerer::`scalar deleting destructor'
@@ -1779,66 +1656,6 @@ void* hkTypeInfoRegistry_finishLoadedObject(FactoryContext_141504620* context, v
 }
 }   // namespace f4m_141504620
 
-// @f4 0x1415046a0
-// hkDataObject::getClass   hkdataobject.inl:144
-namespace f4m_1415046b0 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    Object2* m0; // +0x0
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void* vf2(void*);
-};
-
-struct Object3
-{
-    void* m0; // +0x0
-};
-
-
-void* hkDataObject_getClass(Object* apArg1, Object3* apArg2)
-{
-    apArg2->m0 = apArg1->m0->vf2(apArg2);
-    return apArg2;
-}
-}   // namespace f4m_1415046b0
-
-// @f4 0x1415046d0
-// hkDataObject::getHandle   hkdataobject.inl:137
-namespace f4m_1415046e0 {
-struct hkDataObject_Handle {
-    void* p0;
-    void* p1;
-};
-
-class hkDataObjectImpl {
-public:
-    virtual void dummy0();
-    virtual hkDataObject_Handle getHandle() const;
-};
-
-class hkDataObject {
-public:
-    // src: PC_PDB_2019 0x1415046e0
-    hkDataObject_Handle getHandle() const;
-    hkDataObjectImpl* m_impl;
-};
-
-hkDataObject_Handle hkDataObject::getHandle() const
-{
-    hkDataObject_Handle h = { 0, 0 };
-    return m_impl ? m_impl->getHandle() : h;
-}
-}   // namespace f4m_1415046e0
-
 // @f4 0x141504800
 // hkTypeInfoRegistry::getTypeInfo   hktypeinforegistry.h:89
 namespace f4m_141504810 {
@@ -1857,15 +1674,6 @@ void hkTypeInfoRegistry_getTypeInfo(Object* apArg1, void* apArg2)
     hkCachedHashMap_getWithDefault(&apArg1->m10, apArg2, 0);
 }
 }   // namespace f4m_141504810
-
-// @f4 0x141504810
-// hkTypeInfo::getTypeName   hktypeinfo.h:37
-namespace f4m_141504820 {
-__int64 hkTypeInfo_getTypeName(const __int64* value)
-{
-    return *value;
-}
-}   // namespace f4m_141504820
 
 // @f4 0x1415048b0
 // `anonymous namespace'::PeekStreamReader::isOk   hkserializeutil.cpp:793
@@ -2023,46 +1831,6 @@ void hkTypeInfoRegistry_registerTypeInfo(void* self, void** arg)
     hkCachedHashMap_insert((char*)self + 0x10, *arg, arg);
 }
 }   // namespace f4m_141504af0
-
-// @f4 0x141504af0
-// hkDataRefCounted::removeExternalReference   hkdataobjectimpl.h:87
-namespace f4m_141504b00 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-class hkDataRefCounted
-{
-public:
-    virtual void unknown000(int flags) const;
-    mutable uint16_t externalReferences;
-    mutable uint32_t referenceCount;
-};
-
-void hkDataRefCounted_removeExternalReference(const hkDataRefCounted* object)
-{
-    object->externalReferences += 0xffff;
-    if (--object->referenceCount == 0)
-        object->unknown000(1);
-}
-}   // namespace f4m_141504b00
-
-// @f4 0x141504b10
-// hkDataRefCounted::removeReference   hkdataobjectimpl.h:67
-namespace f4m_141504b20 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-struct hkDataRefCounted
-{
-    virtual void unknown000(int flags) const;
-    uint8_t unknown008[0x4];
-    mutable uint32_t refCount;
-};
-
-void hkDataRefCounted_removeReference(const hkDataRefCounted* object)
-{
-    if (--object->refCount == 0)
-        object->unknown000(1);
-}
-}   // namespace f4m_141504b20
 
 // @f4 0x141504cc0
 // `anonymous namespace'::ForwardingPackfileListerer::wrapObject   hkserializeutil.cpp:287

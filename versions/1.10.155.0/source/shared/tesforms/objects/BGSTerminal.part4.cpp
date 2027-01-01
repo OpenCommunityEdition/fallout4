@@ -1588,46 +1588,6 @@ void BSTArray_DestructItems(ElementTable_1403097d0* table, uint32_t index, uint3
 }
 }   // namespace f4m_1403097d0
 
-// @f4 0x140309850
-// BGSTerminal::MenuItem::GetHolotape   bgsterminal.h:149
-namespace f4m_140309860 {
-// Reasoned: the object at 0x10 when flag 0x20 of the byte at 0x22 is set, else NULL.
-struct FUN_140309860_Object
-{
-    void* BGSTerminal_MenuItem_GetHolotape() const;
-
-    uint8_t unk00[0x10];
-    void*   object; // 0x10
-    uint8_t unk18[0xa];
-    uint8_t flags;  // 0x22
-};
-
-void* FUN_140309860_Object::BGSTerminal_MenuItem_GetHolotape() const
-{
-    if (flags & 0x20)
-        return object;
-    return NULL;
-}
-}   // namespace f4m_140309860
-
-// @f4 0x140309900
-// ActorState::QInteractingState   actorstate.h:145
-namespace f4m_140309910 {
-// An object with packed flags at +0xc.  src: reasoned name
-struct Flags {
-    char unknown000[0xc];
-    uint32_t bits;
-
-    uint32_t ActorState_QInteractingState() const;
-};
-
-// The 2-bit field at bit 18.
-uint32_t Flags::ActorState_QInteractingState() const
-{
-    return (bits >> 18) & 3;
-}
-}   // namespace f4m_140309910
-
 // @f4 0x140309910
 // REFR_LOCK::QLeveled   extradataobjects.h:367
 namespace f4m_140309920 {

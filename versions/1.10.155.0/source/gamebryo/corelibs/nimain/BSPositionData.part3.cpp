@@ -551,64 +551,6 @@ void BSPositionData::LoadData(NiStream& arStream, unsigned int auiSize)
 }
 }   // namespace f4m_141baaa40
 
-// @f4 0x141baab70
-// BSPositionData::BSPositionData   bspositiondata.h:64
-namespace f4m_141baab80 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x10];
-	unsigned __int64 u18;
-	unsigned __int64 u20;
-	unsigned __int64 u28;
-	unsigned int u30;
-};
-
-extern char BSPositionData_TagS[];
-extern void* DAT_142e15c48[];
-void NiExtraData_ctor(Object*, void*);
-
-Object* BSPositionData_ctor_2(Object* apThis)
-{
-	NiExtraData_ctor(apThis, BSPositionData_TagS);
-	apThis->u30 = 1;
-	apThis->pVtable = DAT_142e15c48;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	apThis->u28 = 0;
-	return apThis;
-}
-}   // namespace f4m_141baab80
-
-// @f4 0x141baabb0
-// BSPositionData::`scalar deleting destructor'
-namespace f4m_141baabc0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class BSPositionData;
-
-void BSPositionData_dtor(BSPositionData* object);  // BSPositionData's destructor
-
-// src: RTTI (slot 0 of BSPositionData's vtable, .?AVBSPositionData@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(BSPositionData* object, unsigned int flags)
-{
-    BSPositionData_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_141baabc0
-
 // @f4 0x142aeeef0
 // `dynamic initializer for 'BSPositionData::TagS''   bspositiondata.cpp:25
 namespace f4m_142aeef00 {

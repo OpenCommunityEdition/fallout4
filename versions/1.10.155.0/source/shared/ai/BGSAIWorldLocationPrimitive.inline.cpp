@@ -77,6 +77,8 @@ template NiPointer<TESObjectREFR> & NiPointer<TESObjectREFR>::operator=(TESObjec
 template bool BSUntypedPointerHandle<21, 5>::operator==(BSUntypedPointerHandle<21, 5> const &) const;
 template bool NiPointer<TESObjectREFR>::operator!=(TESObjectREFR *) const;
 template NiPointer<TESObjectREFR>::operator TESObjectREFR *() const;
+template BSHandleRefObject * NiPointer<BSHandleRefObject>::operator->() const;
+template TESObjectREFR * NiPointer<TESObjectREFR>::operator->() const;
 template BSHandleRefObject * NiPointer<BSHandleRefObject>::Acquire(BSHandleRefObject *);
 template TESObjectREFR * NiPointer<TESObjectREFR>::Acquire(TESObjectREFR *);
 template BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::CreateHandle(TESObjectREFR *);

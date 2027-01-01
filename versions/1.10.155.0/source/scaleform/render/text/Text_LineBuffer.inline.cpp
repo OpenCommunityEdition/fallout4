@@ -23,6 +23,7 @@ template Scaleform::ArrayData<Scaleform::Render::Text::LineBuffer::Line *, Scale
 template Scaleform::ArrayDataBase<Scaleform::Render::Text::LineBuffer::Line *, Scaleform::AllocatorLH<Scaleform::Render::Text::LineBuffer::Line *, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase();
 template Scaleform::ArrayLH<Scaleform::Render::Text::LineBuffer::Line *, 2, Scaleform::ArrayDefaultPolicy>::~ArrayLH();
 template Scaleform::Render::Text::LineBuffer::Line *const & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::LineBuffer::Line *, Scaleform::AllocatorLH<Scaleform::Render::Text::LineBuffer::Line *, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64) const;
+template Scaleform::Render::Point<float> const Scaleform::Render::Point<float>::operator-() const;
 template Scaleform::Render::Rect<float> & Scaleform::Render::Rect<float>::operator-=(Scaleform::Render::Point<float> const &);
 template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::LineBuffer::Line *, Scaleform::AllocatorLH<Scaleform::Render::Text::LineBuffer::Line *, 2>, Scaleform::ArrayDefaultPolicy>>::Clear();
 template void Scaleform::ConstructorMov<Scaleform::Render::Text::LineBuffer::Line *>::Construct(void *);

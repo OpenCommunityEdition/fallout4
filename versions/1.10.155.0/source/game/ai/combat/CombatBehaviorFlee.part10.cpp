@@ -14,24 +14,6 @@
 #include <cstdint>
 #include <windows.h>
 
-// @f4 0x14113a510
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::<lambda_3763db3ea44bebb6b5a5ba80abe5d030>   bsmodeldb.h:365
-namespace f4m_14113a520 {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
-    void* first;
-    void* second;
-};
-
-// Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
-{
-    self->first = first;
-    self->second = second;
-    return self;
-}
-}   // namespace f4m_14113a520
-
 // @f4 0x14113f3e0
 // CombatBehaviorExpression<CombatBehaviorFunc1<bool (__cdecl*)(float),CombatBehaviorExpression<CombatBehaviorFunc1<float (__cdecl*)(SettingT<GameSettingCollection> *),SettingT<GameSettingCollection> *>    combatbehaviorexpression.h:63
 namespace f4m_14113f3f0 {
@@ -2484,44 +2466,6 @@ bool CombatBehaviorTreeNodeObjectBase_Validate_11(CombatBehaviorTreeNodeObjectBa
     return CombatBehaviorAction_Validate(thread);
 }
 }   // namespace f4m_14114e920
-
-// @f4 0x142abdae0
-// `dynamic initializer for 'DEG_15''   bscoremath.h:47
-namespace f4m_142abdaf0 {
-extern float DEG_1_f;
-extern float DEG_15_f;
-
-// Derives one global setting from another at startup.
-void init_DEG_15()
-{
-    DEG_15_f = DEG_1_f * 15.0f;
-}
-}   // namespace f4m_142abdaf0
-
-// @f4 0x142abdb00
-// `dynamic initializer for 'DEG_180''   bscoremath.h:56
-namespace f4m_142abdb10 {
-extern float DEG_1_f;
-extern float DEG_180_f;
-
-// Derives one global setting from another at startup.
-void init_DEG_180()
-{
-    DEG_180_f = DEG_1_f * 180.0f;
-}
-}   // namespace f4m_142abdb10
-
-// @f4 0x142abdb20
-// `dynamic initializer for 'DEG_1''   bscoremath.h:44
-namespace f4m_142abdb30 {
-extern float DEG_TO_RAD;
-extern float DEG_1_f;
-
-void init_DEG_1()
-{
-    DEG_1_f = DEG_TO_RAD;
-}
-}   // namespace f4m_142abdb30
 
 // @f4 0x142bec540
 // `CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorFunc1<bool (__cdecl*)(float),CombatBehaviorExpression<CombatBehaviorFunc1<float (__cdecl*)(SettingT<GameSettingCollection> *),

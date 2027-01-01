@@ -563,29 +563,6 @@ void* BGSStandardSoundDef_SoundPlaybackCharacteristics_scalar_deleting_destructo
 }
 }   // namespace f4m_1404c2a80
 
-// @f4 0x1404c2c10
-// BSISoundOutputModel::GetAudibility   bsisoundoutputmodel.h:66
-namespace f4m_1404c2c20 {
-struct vc0 {
-    virtual void s0();
-    virtual void s1();
-    virtual void s2();
-    virtual void s3();
-    virtual void s4();
-    virtual void s5();
-    virtual void s6();
-    virtual void s7();
-};
-
-
-void BSISoundOutputModel_GetAudibility(__int64 a0)
-{
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s7();
-    return;
-}
-}   // namespace f4m_1404c2c20
-
 // @f4 0x1404c2c20
 // BGSSoundOutput::GetMaxAudibleDistance   bgssoundoutput.h:242
 namespace f4m_1404c2c30 {
@@ -626,40 +603,6 @@ uint32_t BGSStandardSoundDef_QBigRumbleSend(Object* obj)
     return high & 0xf;
 }
 }   // namespace f4m_1404c2c60
-
-// @f4 0x1404c2c60
-// BGSSoundDescriptor::QCategory   bgssounddescriptor.h:105
-namespace f4m_1404c2c70 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
-};
-
-void* BGSSoundDescriptor_QCategory(UnkObject* self) {
-    return self->unk08;
-}
-}   // namespace f4m_1404c2c70
-
-// @f4 0x1404c2c80
-// BGSStandardSoundDef::QOutputModel   bgsstandardsounddef.h:51
-namespace f4m_1404c2c90 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    void* unk48;
-};
-
-void* BGSStandardSoundDef_QOutputModel(UnkObject* self) {
-    return self->unk48;
-}
-}   // namespace f4m_1404c2c90
 
 // @f4 0x1404c2ca0
 // BGSStandardSoundDef::QSmallRumbleSend   bgsstandardsounddef.h:225

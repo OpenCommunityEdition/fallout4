@@ -1,7 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for NiPathInterpolator.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) NiPathInterpolator;
 class __declspec(dllexport) NiPosData;
+class __declspec(dllexport) NiPathInterpolator;
 class __declspec(dllexport) NiAnimationKey;
 class __declspec(dllexport) NiQuatTransform;
 
@@ -31,6 +31,7 @@ template NiTFlags<unsigned short, NiPathInterpolator>::NiTFlags();
 template NiPointer<NiPosData>::~NiPointer();
 template NiPointer<NiPosData> & NiPointer<NiPosData>::operator=(NiPosData *);
 template NiTFlags<unsigned short, NiPathInterpolator> & NiTFlags<unsigned short, NiPathInterpolator>::operator=(unsigned short const &);
+template NiPosData * NiPointer<NiPosData>::operator->() const;
 template NiPosData * NiPointer<NiPosData>::Acquire(NiPosData *);
 template bool NiTFlags<unsigned short, NiPathInterpolator>::GetBit(unsigned short) const;
 template void NiPointer<NiPosData>::Release(NiPosData *);

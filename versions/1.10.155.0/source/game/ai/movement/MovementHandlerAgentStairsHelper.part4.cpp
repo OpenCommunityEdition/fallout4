@@ -390,42 +390,6 @@ bool lambda_3a13a112(ManagedObject* const& object)
 }
 }   // namespace f4m_140f3ad20
 
-// @f4 0x140f3b020
-// MovementHandlerAgentStairsHelper::`scalar deleting destructor'
-namespace f4m_140f3b030 {
-extern int DAT_1438cce00;
-extern char DAT_1438cc980[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-// MovementHandlerAgentStairsHelper (src: RTTI)
-struct MovementHandlerAgentStairsHelper {
-    const void* const* vtable;
-    char unknown08[0x10];
-    const void* const* vtableIMovementHandlerAgent;
-};
-
-// src: RTTI vtable ??_7MovementHandlerAgentStairsHelper@@6B@
-extern const void* const DAT_142d48308[];
-// src: RTTI vtable ??_7MovementHandlerAgentStairsHelper@@6BIMovementHandlerAgent@@@
-extern const void* const DAT_142d48380[];
-void MovementHandlerAgent_dtor(void* object);
-
-// src: RTTI (scalar deleting destructor, slot 0 of the MovementHandlerAgentStairsHelper vtable)
-MovementHandlerAgentStairsHelper* MovementHandlerAgentStairsHelper_ScalarDeletingDestructor(MovementHandlerAgentStairsHelper* object, uint32_t flags)
-{
-    object->vtable = DAT_142d48308;
-    object->vtableIMovementHandlerAgent = DAT_142d48380;
-    MovementHandlerAgent_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_140f3b030
-
 // @f4 0x140f3b090
 // BSTDerivedCreator<MovementHandlerAgentStairsHelper,MovementAgent>::Create   bstcreatefactory.h:110
 namespace f4m_140f3b0a0 {

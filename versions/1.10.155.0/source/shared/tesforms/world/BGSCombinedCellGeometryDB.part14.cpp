@@ -1637,33 +1637,6 @@ bool lambda_9cd72009_op_call(const uint32_t& key, void* const& item)
 }
 }   // namespace f4m_14035f100
 
-// @f4 0x14035f180
-// <lambda_8c482efdbec60c334237b106c6f5cd8f>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14035f190 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_8c482efd_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_14035f190
-
-// @f4 0x14035f1a0
-// <lambda_8c482efdbec60c334237b106c6f5cd8f>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14035f1b0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_8c482efd(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_14035f1b0
-
 // @f4 0x14035f350
 // <lambda_239a8b1ba58c05f4d05693f9da1b4f21>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_14035f360 {
@@ -4303,53 +4276,6 @@ extern "C" Cls_140364710* BGSCombinedCellGeometryDB_Unpacker_ctor(Cls_140364710*
 }
 }   // namespace f4m_140364710
 
-// @f4 0x140364c30
-// BSTObjectArena<BSTTuple<BGSCombinedCellGeometryDB::CDXInfoKey,NiPointer<BGSCombinedCellGeometryDB::LoadTask> >,BSTObjectArenaScrapAlloc,32>::~BSTObjectArena<BSTTuple<BGSCombinedCellGeometryDB::CDXInfo   bstobjectarena.h:149
-namespace f4m_140364c40 {
-extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
-extern "C" void BSTObjectArenaScrapAllocBase_dtor(void* q);
-struct RefObj_140364c40 {
-    virtual void ReleaseThis(uint32_t flags) = 0;
-    uint8_t pad08[0x28];
-    long refCount;
-    uint32_t DecRef() {
-        uint32_t r = (uint32_t)_InterlockedDecrement(&refCount);
-        if (r == 0) ReleaseThis(1);
-        return r;
-    }
-};
-struct SmartPtr_140364c40 {
-    RefObj_140364c40* ptr;
-    ~SmartPtr_140364c40() { if (ptr) ptr->DecRef(); }
-};
-struct Item_140364c40 {
-    uint64_t pad00[2];
-    SmartPtr_140364c40 obj;
-};
-struct Page_140364c40 { Item_140364c40 items[32]; Page_140364c40* next; };
-struct ChunkQueue_140364c40 {
-    uint64_t unk00; Page_140364c40* head; Page_140364c40** tailNext; Page_140364c40* tail;
-    Page_140364c40* freeList; Item_140364c40* headPtr; Item_140364c40* curItem; uint32_t count;
-    void PopFront() {
-        Page_140364c40* next = head->next;
-        if (head == tail) { headPtr = NULL; curItem = NULL; tailNext = &head; tail = NULL; }
-        else { curItem = next->items; }
-        BSTObjectArenaScrapAlloc_Deallocate(this, head); head = next;
-    }
-    ~ChunkQueue_140364c40();
-};
-
-// Releases remaining queued smart-pointer items and frees active and free-list pages.
-// src: reasoned name
-ChunkQueue_140364c40::~ChunkQueue_140364c40() {
-    while (count != 0) { curItem->~Item_140364c40(); ++curItem; if (curItem >= &head->items[32]) PopFront(); --count; }
-    while (head != NULL) { PopFront(); }
-    tail = NULL; headPtr = NULL; curItem = NULL; tailNext = &head;
-    while (freeList != NULL) { Page_140364c40* next = freeList->next; BSTObjectArenaScrapAlloc_Deallocate(this, freeList); freeList = next; }
-    BSTObjectArenaScrapAllocBase_dtor(this);
-}
-}   // namespace f4m_140364c40
-
 // @f4 0x140365150
 // BSResource::EntryDB<BGSCombinedCellGeometryDB::DBTraits>::~EntryDB<BGSCombinedCellGeometryDB::DBTraits>   bsresourceentrydb.h:1388
 namespace f4m_140365160 {
@@ -4552,40 +4478,6 @@ Cache_140365310::~Cache_140365310() throw()
 }
 }   // namespace f4m_140365310
 
-// @f4 0x1403653f0
-// BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BGSCombinedCellGeometryDB::PreloadTask::PreloadRequest,2048,0>,BGSCombinedCellGeometryDB::PreloadTask::PreloadRequest,1024,0>::~ObjQue
-namespace f4m_140365400 {
-struct RefObject {
-    virtual void Destroy(unsigned flags);
-    char pad8[0x28];
-    volatile long refCount;
-};
-
-struct Slot {
-    RefObject* object;
-    char pad[0x10];
-};
-
-struct SlotTable {
-    char header[0x10];
-    Slot slots[0x400];
-};
-
-void BSTLocklessQueue_ObjQueueBase_dtor(SlotTable* self) {
-    int i = 0x3ff;
-    Slot* slot = self->slots + 0x400;
-    for (; i >= 0; i--) {
-        --slot;
-        RefObject* object = slot->object;
-        if (object) {
-            long count = _InterlockedDecrement(&object->refCount);
-            if (count == 0)
-                object->Destroy(1);
-        }
-    }
-}
-}   // namespace f4m_140365400
-
 // @f4 0x140365440
 // BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType,16384,0>,BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType,8192,0>::
 namespace f4m_140365450 {
@@ -4735,15 +4627,6 @@ void BGSCombinedCellGeometryDB_CDX_dtor(Object* apThis)
 	apThis->pVtable = DAT_142c57290;
 }
 }   // namespace f4m_140365680
-
-// @f4 0x1403659d0
-// BSTextureDB::TextureIDs::~TextureIDs   bstexturedb.h:48
-namespace f4m_1403659e0 {
-// Does nothing (an empty override or callback).
-void BSTextureDB_TextureIDs_dtor()
-{
-}
-}   // namespace f4m_1403659e0
 
 // @f4 0x1403659e0
 // BGSCombinedCellGeometryDB::Unpacker::Thread::~Thread
@@ -4986,50 +4869,6 @@ extern "C" Cls_140365dd0* PreloadTask_PreloadRequest_op_assign(Cls_140365dd0* se
 }
 }   // namespace f4m_140365dd0
 
-// @f4 0x1403666d0
-// BSTTuple<BGSCombinedCellGeometryDB::CDXInfoKey,NiPointer<BGSCombinedCellGeometryDB::LoadTask> >::`scalar deleting destructor'
-namespace f4m_1403666e0 {
-extern "C" void MemoryManager_UpdateInitState(void* lock, void* a);
-extern "C" void MemoryManager_Deallocate(void* memoryManager, void* ptr, bool flag);
-extern "C" uint8_t DAT_1438cc980[];
-extern "C" int32_t DAT_1438cce00;
-
-struct RefCounted_1403666e0 {
-    void** vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    volatile long refCount;
-};
-
-struct Object_1403666e0 {
-    uint64_t unk00;
-    uint64_t unk08;
-    RefCounted_1403666e0* ptr;
-};
-
-extern "C" Object_1403666e0* BSTTuple_scalar_deleting_destructor(Object_1403666e0* self, uint32_t flags)
-{
-    RefCounted_1403666e0* obj = self->ptr;
-    if (obj != nullptr) {
-        if (_InterlockedDecrement(&obj->refCount) == 0) {
-            typedef void (*DtorFunc)(RefCounted_1403666e0*, int);
-            DtorFunc dtor = reinterpret_cast<DtorFunc>(obj->vtable[0]);
-            dtor(obj, 1);
-        }
-    }
-    if ((flags & 1) != 0) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, self, false);
-    }
-    return self;
-}
-}   // namespace f4m_1403666e0
-
 // @f4 0x140366860
 // BGSCombinedCellGeometryDB::CDX::`scalar deleting destructor'
 namespace f4m_140366870 {
@@ -5190,81 +5029,6 @@ void* BGSCombinedCellGeometryDB_LoadTask_scalar_deleting_destructor(void* object
     return object;
 }
 }   // namespace f4m_140366a70
-
-// @f4 0x140366b30
-// BGSCombinedCellGeometryDB::PreloadTask::`scalar deleting destructor'
-namespace f4m_140366b40 {
-// BGSCombinedCellGeometryDB_PreloadTask_scalar_deleting_destructor: BGSCombinedCellGeometryDB::PreloadTask, virtual function slot 0 (the deleting
-// destructor). Drops the pending request, tears down the request queue and the BSTask base, then
-// returns the object to its pool when bit 0 of a_flags asks for it.
-
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
-
-extern InstancePool DAT_1438cc980;
-extern PoolState DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
-void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
-
-template <class T>
-class BSTMessageQueue
-{
-public:
-    virtual ~BSTMessageQueue() {}
-
-    unsigned char pad08[0xe478];
-};
-
-namespace BGSCombinedCellGeometryDB
-{
-    class PreloadTask;
-}
-
-void IOSystemTask_dtor(BGSCombinedCellGeometryDB::PreloadTask* a_task);
-
-namespace BGSCombinedCellGeometryDB
-{
-    class PreloadTask
-    {
-    public:
-        struct PreloadRequest
-        {
-            void* unk00;
-        };
-
-        virtual ~PreloadTask() {}
-
-        PreloadTask* BGSCombinedCellGeometryDB_PreloadTask_scalar_deleting_destructor(unsigned int a_flags);
-
-        unsigned char pad08[0x78];
-        BSTMessageQueue<PreloadRequest> requests;
-        void* pending;
-    };
-}
-
-BGSCombinedCellGeometryDB::PreloadTask* BGSCombinedCellGeometryDB::PreloadTask::BGSCombinedCellGeometryDB_PreloadTask_scalar_deleting_destructor(unsigned int a_flags)
-{
-    this->PreloadTask::~PreloadTask();
-    pending = 0;
-    requests.BSTMessageQueue<PreloadRequest>::~BSTMessageQueue();
-    IOSystemTask_dtor(this);
-    if (a_flags & 1) {
-        if (DAT_1438cce00.state != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, this, 0);
-    }
-    return this;
-}
-}   // namespace f4m_140366b40
 
 // @f4 0x140366bb0
 // BGSCombinedCellGeometryDB::ModelDB::QueuedHandles::`scalar deleting destructor'
@@ -6066,102 +5830,6 @@ void BSResource::EntryDBBase<BSResource::CCGTraits>::CancelEntry(CCGEntry* apEnt
 }
 }   // namespace f4m_140368430
 
-// @f4 0x140368850
-// BSTObjectArena<BSTTuple<BGSCombinedCellGeometryDB::CDXInfoKey,NiPointer<BGSCombinedCellGeometryDB::LoadTask> >,BSTObjectArenaScrapAlloc,32>::Clear   bstobjectarena.h:367
-namespace f4m_140368860 {
-extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
-
-struct RefObj_140368860 {
-    virtual ~RefObj_140368860();
-    uint8_t pad08[0x28];
-    long refCount;
-
-    uint32_t DecRef() {
-        uint32_t r = _InterlockedDecrement(&refCount);
-        if (r == 0) {
-            delete this;
-        }
-        return r;
-    }
-};
-
-struct Item_140368860 {
-    uint64_t unk00[2];
-    RefObj_140368860* ptr;
-
-    ~Item_140368860() {
-        RefObj_140368860* p = ptr;
-        if (p) {
-            p->DecRef();
-        }
-    }
-};
-
-struct Page_140368860 {
-    Item_140368860 items[32];
-    Page_140368860* next;
-};
-
-struct ChunkQueue_140368860 {
-    uint64_t unk00;
-    Page_140368860* head;
-    Page_140368860** tailNext;
-    Page_140368860* tail;
-    Page_140368860* freeList;
-    Item_140368860* headPtr;
-    Item_140368860* curItem;
-    uint32_t count;
-
-    void PopFrontPage(Page_140368860* cur, Page_140368860* next, bool freePages) {
-        if (cur == tail) {
-            headPtr = NULL;
-            curItem = NULL;
-            tailNext = &head;
-            tail = NULL;
-        } else {
-            curItem = next->items;
-        }
-        if (freePages) {
-            BSTObjectArenaScrapAlloc_Deallocate(this, cur);
-        } else {
-            cur->next = freeList;
-            freeList = head;
-        }
-        head = next;
-    }
-
-    void Clear(bool freePages);
-};
-
-// Destroys remaining smart-pointer items and clears or frees backing queue pages.
-// src: reasoned name
-void ChunkQueue_140368860::Clear(bool freePages) {
-    while (count != 0) {
-        curItem->~Item_140368860();
-        Page_140368860* cur = head;
-        ++curItem;
-        if (curItem >= &cur->items[32]) {
-            PopFrontPage(cur, cur->next, freePages);
-        }
-        --count;
-    }
-    while (head != NULL) {
-        PopFrontPage(head, head->next, freePages);
-    }
-    tail = NULL;
-    headPtr = NULL;
-    curItem = NULL;
-    tailNext = &head;
-    if (freePages) {
-        while (freeList != NULL) {
-            Page_140368860* next = freeList->next;
-            BSTObjectArenaScrapAlloc_Deallocate(this, freeList);
-            freeList = next;
-        }
-    }
-}
-}   // namespace f4m_140368860
-
 // @f4 0x140368c30
 // BSTObjectArena<BSResource::Entry<BGSCombinedCellGeometryDB::Data *,BSResource::EntryDBTraits<BGSCombinedCellGeometryDB::DBTraits,BSResource::EntryDB<BGSCombinedCellGeometryDB::DBTraits> >::CArgs> *,BS   bstobjectarena.h:346
 namespace f4m_140368c40 {
@@ -6283,45 +5951,6 @@ void SlotPool::BSTObjectArena_ClearFront_2(bool releaseBlock)
     --count;
 }
 }   // namespace f4m_140368cd0
-
-// @f4 0x140368d50
-// BSTObjectArena<BSTTuple<BGSCombinedCellGeometryDB::CDXInfoKey,NiPointer<BGSCombinedCellGeometryDB::LoadTask> >,BSTObjectArenaScrapAlloc,32>::ClearFront   bstobjectarena.h:346
-namespace f4m_140368d60 {
-uint64_t BSTObjectArena_RemoveHeadPage(uint64_t, uint32_t);
-struct InterlockedWord4At30 {
-    uint8_t precedingFields[48];
-    volatile long value;
-};
-class DispatchInterface140368d60_2b {
-public:
-
-    virtual uint64_t Invoke(uint32_t) = 0;
-};
-
-uint64_t BSTObjectArena_ClearFront_3(uint64_t arg1, uint8_t arg2)
-{
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
-    const uint64_t value201 = *reinterpret_cast<const uint64_t*>(value101 + 0x10);
-    if (!(value201 == 0)) {
-        const uint32_t atomicValue291 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At30*>(value201)->value));
-        if (!(atomicValue291 != 0)) {
-            const uint64_t value351 = *reinterpret_cast<const uint64_t*>(value201);
-            reinterpret_cast<DispatchInterface140368d60_2b*>(value201)->Invoke(1);
-        }
-    }
-    const uint64_t value451 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x30) = (*reinterpret_cast<const uint64_t*>(arg1 + 0x30) + 0x18);
-    const uint64_t value601 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
-    if (value601 < (value451 + 0x300)) {
-        *reinterpret_cast<uint32_t*>(arg1 + 0x38) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x38) - 1);
-        return (value451 + 0x300);
-    } else {
-        const uint64_t callResult731 = BSTObjectArena_RemoveHeadPage(arg1, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(arg2))));
-        *reinterpret_cast<uint32_t*>(arg1 + 0x38) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x38) - 1);
-        return callResult731;
-    }
-}
-}   // namespace f4m_140368d60
 
 // @f4 0x1403690c0
 // BSResource::REntryCache<BSResource::EntryCacheTraits<BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType,BSResource::EntryDBTraits<BGSCombinedCellGeometryDB::ModelDB::DBTraits,BSResource::EntryD   bsresourceentrycache.h:770
@@ -12253,17 +11882,6 @@ void BGSCombinedCellGeometryDB_init_spPreloadTaskInstance()
     atexit_f(BGSCombinedCellGeometryDB_destroy_spPreloadTaskInstance);
 }
 }   // namespace f4m_1429ca8a0
-
-// @f4 0x142b67ea0
-// `BSTSingletonImplicit<BSTextureDB::TextureIDs>::QInstance'::`10'::`dynamic atexit destructor for 'instance''
-namespace f4m_142b67eb0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_1458e3f48;
-void BSTextureDB_TextureIDs_dtor(void *object);
-
-void QInstance_10_destroy_instance() { BSTextureDB_TextureIDs_dtor(&DAT_1458e3f48); }
-}   // namespace f4m_142b67eb0
 
 // @f4 0x142b67eb0
 // BGSCombinedCellGeometryDB::`dynamic atexit destructor for 'spPreloadTaskInstance''

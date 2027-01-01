@@ -9,3 +9,9 @@
 template hkResult hkArrayBase<hknpMinMaxQuadTree::MinMaxLevel>::_reserveExactly(hkMemoryAllocator &, int);
 template int hkArrayBase<hknpMinMaxQuadTree::MinMaxLevel>::getSize() const;
 template hkResult hkArray<hknpMinMaxQuadTree::MinMaxLevel, hkContainerHeapAllocator>::reserveExactly(int);
+
+#ifdef BETAVERSION
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
+unsigned int (*phkMath_min2_unsigned_int_unsigned_int)(unsigned int, unsigned int) = &hkMath::min2<unsigned int, unsigned int>;
+unsigned int (*phkMath_max2_unsigned_int_unsigned_int)(unsigned int, unsigned int) = &hkMath::max2<unsigned int, unsigned int>;
+#endif

@@ -5,6 +5,7 @@
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 bool NiBoolInterpolator::IsBoolValueSupported() const {
     return true;
@@ -15,7 +16,7 @@ unsigned short NiBoolInterpolator::GetKeyChannelCount() const {
 }
 
 unsigned int NiBoolInterpolator::GetKeyCount(unsigned short usChannel) const {
-    NiBoolData * data = m_spBoolData;
+    NiBoolData *data = m_spBoolData;
     if (!data)
         return 0;
     return data->GetNumKeys();
@@ -34,14 +35,14 @@ bool NiBoolInterpolator::GetChannelPosed(unsigned short usChannel) const {
 }
 
 void NiBoolInterpolator::GuaranteeTimeRange(float fStartTime, float fEndTime) {
-    NiBoolData * data = m_spBoolData;
+    NiBoolData *data = m_spBoolData;
     if (data)
         data->GuaranteeKeysAtStartAndEnd(fStartTime, fEndTime);
 }
 
 namespace CreateNS_NiBoolInterpolator {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiBoolInterpolator::CreateObject();
 }
 
@@ -49,4 +50,19 @@ NiObject * Create() {
 
 void NiBoolInterpolator::LinkObject(NiStream &kStream) {
     NiKeyBasedInterpolator::LinkObject(kStream);
+}
+
+bool NiBoolInterpolator::RegisterStreamables(NiStream &kStream) {
+    if (!NiKeyBasedInterpolator::RegisterStreamables(kStream))
+        return false;
+    NiBoolData *obj = m_spBoolData;
+    if (obj)
+        obj->RegisterStreamables(kStream);
+    return true;
+}
+
+void NiBoolInterpolator::SaveBinary(NiStream &kStream) {
+    NiKeyBasedInterpolator::SaveBinary(kStream);
+    NiStreamSaveBinary(kStream, m_bBoolValue);
+    kStream.SaveLinkID(m_spBoolData);
 }

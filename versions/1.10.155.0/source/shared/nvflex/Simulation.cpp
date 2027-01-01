@@ -1,4 +1,9 @@
+#include "bscore/bstarray.h"
 #include "bsdevices/xprefsettings.h"
+#include "sdk/nvidia/include/flex.h"
+#include "shared/nvflex/callbacks.h"
+#include "shared/nvflex/collisiongeometrycache.h"
+#include "shared/nvflex/simulation.h"
 
 namespace NVFlex {
 
@@ -12,5 +17,15 @@ SettingT<INIPrefSettingCollection> iMaxParticles2("iMaxParticles2:NVFlex", 32768
 SettingT<INIPrefSettingCollection> iMaxNeighbors0("iMaxNeighbors0:NVFlex", 32);
 SettingT<INIPrefSettingCollection> iMaxNeighbors1("iMaxNeighbors1:NVFlex", 48);
 SettingT<INIPrefSettingCollection> iMaxNeighbors2("iMaxNeighbors2:NVFlex", 64);
+
+int Simulation::numCollisionShapes() const {
+    return collisionGeometry.shapeFlags.QSize();
+}
+
+void Simulation::prepareCallbackParameters() {
+    predictBoundsCallbackParameters.dt = maxTimeStep;
+    predictBoundsCallbackParameters.pad = parameters.mRadius;
+    predictBoundsCallbackParameters.numBodies = instances.QSize();
+}
 
 }  // namespace NVFlex

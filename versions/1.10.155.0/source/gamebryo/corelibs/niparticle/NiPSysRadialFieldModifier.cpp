@@ -1,3 +1,4 @@
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/nipsysfieldmodifier.h"
@@ -5,6 +6,10 @@
 
 NiPSysRadialFieldModifier::NiPSysRadialFieldModifier() {
     m_fRadialType = 0.0f;
+}
+
+void NiPSysRadialFieldModifier::CopyMembers(NiPSysRadialFieldModifier *pkDest, NiCloningProcess &kCloning) {
+    NiPSysFieldModifier::CopyMembers(pkDest, kCloning);
 }
 
 namespace CreateNS_NiPSysRadialFieldModifier {

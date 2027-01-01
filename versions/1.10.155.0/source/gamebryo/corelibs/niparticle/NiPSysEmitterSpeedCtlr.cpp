@@ -1,3 +1,4 @@
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/nipsysemitterspeedctlr.h"
@@ -7,6 +8,10 @@ NiPSysEmitterSpeedCtlr::NiPSysEmitterSpeedCtlr(const char *pcModifierName) : NiP
 }
 
 NiPSysEmitterSpeedCtlr::NiPSysEmitterSpeedCtlr() {
+}
+
+void NiPSysEmitterSpeedCtlr::CopyMembers(NiPSysEmitterSpeedCtlr *pkDest, NiCloningProcess &kCloning) {
+    NiPSysModifierFloatCtlr::CopyMembers(pkDest, kCloning);
 }
 
 namespace CreateNS_NiPSysEmitterSpeedCtlr {

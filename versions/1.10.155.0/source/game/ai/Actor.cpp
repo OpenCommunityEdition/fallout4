@@ -1,4 +1,12 @@
 #include "bsmain/xinisetting.h"
+#include "game/ai/actor.h"
+#include "game/ai/actor.local.h"
+#include "game/ai/aiprocess.h"
+#include "game/savegame/buffers/bgsloadformbuffer.h"
+#include "shared/ai/packagedefs.h"
+#include "shared/tesforms/character/tesfaction.h"
+#include "shared/tesforms/objects/tesobject.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 SettingT<INISettingCollection> bActorSelfShadowing("bActorSelfShadowing:Display", false);
 SettingT<INISettingCollection> bDialogueDelayMenuExit("bDialogueDelayMenuExit:Dialogue", true);
@@ -72,6 +80,34 @@ SettingT<INISettingCollection> fFollowerTeleportOffsetFudgeSC("fFollowerTeleport
 
 }  // namespace
 
+UnequipObjectFunctor::UnequipObjectFunctor(Actor *apActor) : pActor(apActor) {}
+
+GetBestFoodItemFunctor::GetBestFoodItemFunctor() : pObj(0) {}
+
+TESBoundObject *GetBestFoodItemFunctor::QObj() const {
+    return pObj;
+}
+
+HasObjectsFunctor::HasObjectsFunctor(TESBoundObject *apObj, PACKAGE_OBJECT_TYPE aeObjectType, int aiNumber, AIProcess *apProcess, PACKAGE_OBJECT_TYPE aeMatchID) : pObj(apObj), eObjectType(aeObjectType), iNumber(aiNumber), pProcess(apProcess), eMatchID(aeMatchID), iAmount(0) {}
+
+bool HasObjectsFunctor::QHasObjects() const {
+    return iAmount >= iNumber;
+}
+
+PACKAGE_OBJECT_TYPE HasObjectsFunctor::QMatchID() const {
+    return eMatchID;
+}
+
+PutItemInReferenceFunctor::PutItemInReferenceFunctor(TESObjectREFR &arSourceRef, TESObjectREFR *apTargetRef, TESBoundObject *apObj, int aiNumber) : rSourceRef(arSourceRef), pTargetRef(apTargetRef), pObj(apObj), iNumber(aiNumber) {}
+
+CalcEquippedWeightFunctor::CalcEquippedWeightFunctor(Actor *apOwner) : pOwner(apOwner), fTotal(0.0f) {}
+
+FindObjRefIDFunctor::FindObjRefIDFunctor(TESBoundObject *apObject, unsigned int aiID) : pObject(apObject), iID(aiID), bFound(false) {}
+
+bool FindObjRefIDFunctor::QFound() const {
+    return bFound;
+}
+
 namespace NavMeshMovement {
 
 SettingT<INISettingCollection> bUseNavMeshForMovement("bUseNavMeshForMovement:Actor", true);
@@ -79,6 +115,24 @@ SettingT<INISettingCollection> fNotVisibleNavmeshMoveDist("fNotVisibleNavmeshMov
 SettingT<INISettingCollection> fVisibleNavmeshMoveDist("fVisibleNavmeshMoveDist:Actor", 4096.0f);
 
 }  // namespace NavMeshMovement
+
+SaveLoadMagicCasterVisitor::SaveLoadMagicCasterVisitor(Actor *apCastersOwner) : pCastersOwner(apCastersOwner), ucActiveCasters(0) {}
+
+unsigned char SaveLoadMagicCasterVisitor::QActiveCasters() const {
+    return ucActiveCasters;
+}
+
+void SaveGameMagicCasterVisitor::TriggerSaveMode() {
+    bTrackMode = false;
+}
+
+FinishLoadGameMagicCasterVisitor::FinishLoadGameMagicCasterVisitor(BGSLoadFormBuffer *apLoadGameBuffer) : pLoadGameBuffer(apLoadGameBuffer) {}
+
+ClearActorCachedFightReactionFunctor::ClearActorCachedFightReactionFunctor(Actor *apActor) : pActor(apActor) {}
+
+FindHorsetoRideFunctor::FindHorsetoRideFunctor(Actor *apActor) : pActor(apActor), pHorse(0), bSteal(false) {}
+
+FindNPCActorInFactionFunctor::FindNPCActorInFactionFunctor(TESFaction *apFaction) : pNPC(0), pActor(0), pFaction(apFaction) {}
 
 namespace {
 

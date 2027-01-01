@@ -6,6 +6,7 @@
 #endif
 
 #ifdef BETAVERSION
+template BSTSingletonSDM<BSNavmeshRender, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<BSNavmeshRender, BSTSingletonSDMOpStaticBuffer<BSNavmeshRender>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BSNavmeshRender>::BSTSingletonSDMOpStaticBuffer();
 template BSTSingletonSDM<BSNavmeshRender, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();

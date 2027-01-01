@@ -48,6 +48,13 @@ template Scaleform::Ptr<Scaleform::GFx::Text::CompositionString> const & Scalefo
 template Scaleform::RangeData<void *> & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::RangeData<void *>, Scaleform::AllocatorLH<Scaleform::RangeData<void *>, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
 template Scaleform::RangeData<void *> const & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::RangeData<void *>, Scaleform::AllocatorLH<Scaleform::RangeData<void *>, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64) const;
 template Scaleform::RangeData<void *> & Scaleform::RangeDataArray<void *, Scaleform::ArrayLH<Scaleform::RangeData<void *>, 2, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
+template Scaleform::GFx::Text::EditorKit::RestrictParams * Scaleform::AutoPtr<Scaleform::GFx::Text::EditorKit::RestrictParams>::operator->() const;
+template Scaleform::GFx::Clipboard * Scaleform::Ptr<Scaleform::GFx::Clipboard>::operator->() const;
+template Scaleform::GFx::TextKeyMap * Scaleform::Ptr<Scaleform::GFx::TextKeyMap>::operator->() const;
+template Scaleform::RangeData<void *> * Scaleform::RangeDataArray<void *, Scaleform::ArrayLH<Scaleform::RangeData<void *>, 2, Scaleform::ArrayDefaultPolicy>>::Iterator::operator->();
+template Scaleform::RangeData<void *> & Scaleform::RangeDataArray<void *, Scaleform::ArrayLH<Scaleform::RangeData<void *>, 2, Scaleform::ArrayDefaultPolicy>>::Iterator::operator*();
+template Scaleform::RangeDataArray<void *, Scaleform::ArrayLH<Scaleform::RangeData<void *>, 2, Scaleform::ArrayDefaultPolicy>>::Iterator & Scaleform::RangeDataArray<void *, Scaleform::ArrayLH<Scaleform::RangeData<void *>, 2, Scaleform::ArrayDefaultPolicy>>::Iterator::operator++();
+template Scaleform::RangeDataArray<void *, Scaleform::ArrayLH<Scaleform::RangeData<void *>, 2, Scaleform::ArrayDefaultPolicy>>::Iterator & Scaleform::RangeDataArray<void *, Scaleform::ArrayLH<Scaleform::RangeData<void *>, 2, Scaleform::ArrayDefaultPolicy>>::Iterator::operator--();
 template Scaleform::RangeDataArray<void *, Scaleform::ArrayLH<Scaleform::RangeData<void *>, 2, Scaleform::ArrayDefaultPolicy>>::Iterator Scaleform::RangeDataArray<void *, Scaleform::ArrayLH<Scaleform::RangeData<void *>, 2, Scaleform::ArrayDefaultPolicy>>::Iterator::operator+(__int64) const;
 template Scaleform::RangeDataArray<void *, Scaleform::ArrayLH<Scaleform::RangeData<void *>, 2, Scaleform::ArrayDefaultPolicy>>::Iterator Scaleform::RangeDataArray<void *, Scaleform::ArrayLH<Scaleform::RangeData<void *>, 2, Scaleform::ArrayDefaultPolicy>>::Begin();
 template void Scaleform::RangeDataArray<void *, Scaleform::ArrayLH<Scaleform::RangeData<void *>, 2, Scaleform::ArrayDefaultPolicy>>::CheckIntegrity();

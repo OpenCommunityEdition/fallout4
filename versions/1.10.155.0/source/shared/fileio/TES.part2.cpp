@@ -568,34 +568,6 @@ bool lambda_7f75bf8a_op_call(void* context, ManagedObject* const& object)
 }
 }   // namespace f4m_140101be0
 
-// @f4 0x140101c80
-// <lambda_a566b5dc66bfb81d5af9c75cbc5bea5c>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140101c90 {
-extern void* DAT_1458d0800;
-
-void BSResource_EntryDB_Force_2(void* manager, void* const& item);
-
-// Hands the item to the global manager (the first argument is not used); always returns true.
-bool lambda_a566b5dc_op_call(void* context, void* const& item)
-{
-    BSResource_EntryDB_Force_2(DAT_1458d0800, item);
-    return true;
-}
-}   // namespace f4m_140101c90
-
-// @f4 0x140101ca0
-// <lambda_a566b5dc66bfb81d5af9c75cbc5bea5c>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140101cb0 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force_2(void* manager, void* object);
-
-// Hands the object to the global manager and reports success.
-bool lambda_a566b5dc(void* object) {
-    BSResource_EntryDB_Force_2(DAT_1458d0800, object);
-    return true;
-}
-}   // namespace f4m_140101cb0
-
 // @f4 0x142b55550
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc
 namespace f4m_142b55560 {

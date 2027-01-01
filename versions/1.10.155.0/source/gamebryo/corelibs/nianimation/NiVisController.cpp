@@ -1,6 +1,7 @@
 #include "gamebryo/corelibs/nianimation/niboolinterpcontroller.h"
 #include "gamebryo/corelibs/nianimation/niviscontroller.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nirtti.h"
@@ -12,7 +13,7 @@ NiVisController::NiVisController() {
 bool NiVisController::InterpTargetIsCorrectType(NiObjectNET *pkTarget) const {
     if (!pkTarget)
         return false;
-    const NiRTTI * pkTmp = pkTarget->GetRTTI();
+    const NiRTTI *pkTmp = pkTarget->GetRTTI();
     if (!pkTmp)
         return false;
     do {
@@ -23,9 +24,13 @@ bool NiVisController::InterpTargetIsCorrectType(NiObjectNET *pkTarget) const {
     return false;
 }
 
+void NiVisController::CopyMembers(NiVisController *pDest, NiCloningProcess &kCloning) {
+    NiBoolInterpController::CopyMembers(pDest, kCloning);
+}
+
 namespace CreateNS_NiVisController {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiVisController::CreateObject();
 }
 

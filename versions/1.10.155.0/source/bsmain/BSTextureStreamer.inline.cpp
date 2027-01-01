@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSTextureStreamer.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace BSGraphics { struct __declspec(dllexport) TextureHeader; }
 namespace BSTextureStreamer { struct __declspec(dllexport) TextureModifyBatch; }
 
 #include <memory>
@@ -66,6 +67,8 @@ template BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTe
 template BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::PagePtr::PagePtr(BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::PagePtr const &);
 template BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::PagePtr::PagePtr(BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>::LeafNode *);
 template BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::PagePtr::PagePtr();
+template BSTextureIndex::Index<BSTextureStreamer::Pager, BSGraphics::TextureHeader>::Reader::Reader(BSTextureIndex::Index<BSTextureStreamer::Pager, BSGraphics::TextureHeader> &);
+template BSTextureIndex::Index<BSTextureStreamer::Pager, BSGraphics::TextureHeader>::Writer::Writer(BSTextureIndex::Index<BSTextureStreamer::Pager, BSGraphics::TextureHeader> &);
 template BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::~BPTree();
 template BSTArray<BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::~BSTArray();
 template BSTObjectArena<BSTextureStreamer::TextureRequest, BSTObjectArenaHeapAlloc, 512>::~BSTObjectArena();
@@ -97,7 +100,12 @@ template BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTe
 template BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::PagePtr::operator BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>::LeafNode const *() const;
 template BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::PagePtr::operator void const *() const;
 template BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::PagePtr::operator bool() const;
+template BSTextureStreamer::StreamDetailI * std::unique_ptr<BSTextureStreamer::StreamDetailI, std::default_delete<BSTextureStreamer::StreamDetailI>>::operator->() const;
+template BSTextureStreamer::StreamDetailI & std::unique_ptr<BSTextureStreamer::StreamDetailI, std::default_delete<BSTextureStreamer::StreamDetailI>>::operator*() const;
+template BSTextureStreamer::TextureRequest & BSTObjectArena<BSTextureStreamer::TextureRequest, BSTObjectArenaHeapAlloc, 512>::Iterator::operator*();
 template unsigned int BSTAtomicValue<unsigned int>::operator++(int);
+template BSTScatterTableBase<BSTScatterTableTraits<BSResource::ID, BSResource::ID, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSResource::ID>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSResource::ID, BSResource::ID, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<BSResource::ID, BSResource::ID, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSResource::ID>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSResource::ID, BSResource::ID, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::operator++();
+template BSTObjectArena<BSTextureStreamer::TextureRequest, BSTObjectArenaHeapAlloc, 512>::Iterator & BSTObjectArena<BSTextureStreamer::TextureRequest, BSTObjectArenaHeapAlloc, 512>::Iterator::operator++();
 template void std::default_delete<BSTextureStreamer::StreamDetailI>::operator()(BSTextureStreamer::StreamDetailI *) const;
 template void BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::NOOPFunctor::operator()(BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader> const &);
 template unsigned int BSTArray<BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Add(BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount> const &);
@@ -177,6 +185,7 @@ template void std::unique_ptr<BSTextureStreamer::StreamDetailI, std::default_del
 
 #ifdef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BSResource::ID, BSResource::ID, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSResource::ID>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSResource::ID, BSResource::ID, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSResource::ID, BSResource::ID, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<BSResource::ID, BSResource::ID, ::BSTSetKeyValuePolicy> const *, unsigned int);
+template bool BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::PagePtr::operator!() const;
 template void BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>::MoveRight(BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>::LeafNode *, unsigned int, unsigned int, unsigned int);
 template BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>::LeafNode const * BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>::QLeafNode(void const *);
 #endif

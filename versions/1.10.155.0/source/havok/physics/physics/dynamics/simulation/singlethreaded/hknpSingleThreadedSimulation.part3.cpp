@@ -279,19 +279,6 @@ void* hknpDeactivationStepInfo_scalar_deleting_destructor(void* object, uint32_t
 }
 }   // namespace f4m_141776f60
 
-// @f4 0x141776fb0
-// hkBlockStream<hknpCollisionCache>::clearAndSteal   hkblockstream.inl:37
-namespace f4m_141776fc0 {
-void hkBlockStreamBase_Stream_clear(void*, void*, void*);
-void hkBlockStreamBase_Stream_append(void*, void*, void*);
-
-void hkBlockStream_clearAndSteal(void* apArg1, void* apArg2, void* apArg3)
-{
-    hkBlockStreamBase_Stream_clear(apArg1, apArg2, apArg3);
-    hkBlockStreamBase_Stream_append(apArg1, apArg2, apArg3);
-}
-}   // namespace f4m_141776fc0
-
 // @f4 0x141777010
 // hknpWorld::getNumConstraints   hknpworld.inl:308
 namespace f4m_141777020 {

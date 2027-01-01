@@ -1,8 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for NavMeshSearchClosePoint.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) BSFastNavmeshTriLocation;
-struct __declspec(dllexport) BSFastNavmeshTriHandle;
 struct __declspec(dllexport) BSNavmeshFlagFilters;
+struct __declspec(dllexport) BSFastNavmeshTriHandle;
+class __declspec(dllexport) BSNavmesh;
 class __declspec(dllexport) PathingRequestClosePoint;
 struct __declspec(dllexport) BSNavmeshTriangle;
 
@@ -25,8 +26,10 @@ struct __declspec(dllexport) BSNavmeshTriangle;
 #include "bspathfinding/bsnavmeshflagfilters.h"
 #include "bspathfinding/bsnavmeshinfo.h"
 #include "bspathfinding/bsnavmeshtriangle.h"
+#include "bspathfinding/bspathingavoidnode.h"
 #include "bspathfinding/bspathinglockdata.h"
 #include "bssystem/bstsmartpointer.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/pathfinding/searches/pathingrequestclosepoint.h"
 
 template AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> * BSTObjectArena<AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>, BSTObjectArenaHeapAlloc, 512>::Allocate<BSFastNavmeshTriLocation>(BSFastNavmeshTriLocation const &);
@@ -102,6 +105,8 @@ template void BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocatio
 template AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *& BSTArray<AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, BSTSmallArrayHeapAllocator<24>>::operator[](unsigned int);
 template BSNavmeshFlagFilters::FlagCosts & BSTArray<BSNavmeshFlagFilters::FlagCosts, BSTSmallArrayHeapAllocator<64>>::operator[](unsigned int);
 template BSNavmeshFlagFilters::FlagCosts const & BSTArray<BSNavmeshFlagFilters::FlagCosts, BSTSmallArrayHeapAllocator<64>>::operator[](unsigned int) const;
+template BSPathingAvoidNodeArray * NiPointer<BSPathingAvoidNodeArray>::operator->() const;
+template PathingRequestClosePoint & BSTSmartPointer<PathingRequestClosePoint, ::BSTSmartPointerIntrusiveRefCount>::operator*() const;
 template bool ArrayEqualFunctor<BSNavmeshInfo const *, BSNavmeshInfo *>::operator()(BSNavmeshInfo const *const &, BSNavmeshInfo *const &) const;
 template void BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::ExtractValueFunctor::operator()(AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *const &);
 template BSContainer::ForEachResult BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::NoOpFunctor::operator()(unsigned __int64 const &, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *const &);

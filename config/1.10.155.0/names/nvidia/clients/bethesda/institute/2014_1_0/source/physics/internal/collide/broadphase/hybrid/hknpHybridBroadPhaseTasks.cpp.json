@@ -87,7 +87,6 @@
 "?setToEndOfStream@Writer@hkBlockStreamBase@f4m_14191b820@@QEAAXPEAVhkThreadLocalBlockStreamAllocator@3@PEAVStream@23@@Z": "?setToEndOfStream@Writer@hkBlockStreamBase@@QEAAXPEAVhkThreadLocalBlockStreamAllocator@@PEAVStream@2@@Z",
 "?target_14191c4d0@f4m_14191c4d0@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhknpHBPFinishUpdateTask@@UEAAPEAXI@Z",
 "?target_14191c5d0@f4m_14191c5d0@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhknpHBPUpdateDirtyBodiesTask@@UEAAPEAXI@Z",
-"?target_14191c630@f4m_14191c630@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhknpHBPUpdateTreeTask@@UEAAPEAXI@Z",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
 "hkContainerTempAllocator_s_alloc": "?s_alloc@hkContainerTempAllocator@@2UAllocator@1@A",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"

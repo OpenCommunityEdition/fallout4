@@ -1,11 +1,16 @@
 #include "gamebryo/corelibs/nianimation/nifloatcontroller.h"
 #include "gamebryo/corelibs/nianimation/nirollcontroller.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 
+void NiRollController::CopyMembers(NiRollController *pDest, NiCloningProcess &kCloning) {
+    NiFloatController::CopyMembers(pDest, kCloning);
+}
+
 namespace CreateNS_NiRollController {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiRollController::CreateObject();
 }
 

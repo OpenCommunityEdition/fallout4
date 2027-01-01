@@ -1,20 +1,25 @@
 // The inline functions and templates of headers that the original's compiler wrote out for D3D1x_HAL.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace Render { class __declspec(dllexport) FenceWrapperList; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) ProfileModifier; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) ProfileViews; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) RenderBuffer; } }
 namespace Scaleform { class __declspec(dllexport) RefCountImplCore; }
 namespace Scaleform { namespace Render { class __declspec(dllexport) Fence; } }
-namespace Scaleform { namespace Render { class __declspec(dllexport) RenderBuffer; } }
-namespace Scaleform { namespace Render { class __declspec(dllexport) ProfileModifier; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) RenderSync; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) Color; } }
-namespace Scaleform { namespace Render { class __declspec(dllexport) ProfileViews; } }
-namespace Scaleform { namespace Render { class __declspec(dllexport) Filter; } }
 namespace Scaleform { namespace Render { namespace MatrixPoolImpl { class __declspec(dllexport) DataHeader; } } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) Filter; } }
 namespace Scaleform { namespace Render { namespace MatrixPoolImpl { class __declspec(dllexport) HMatrix; } } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) BlurFilterImpl; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) RenderQueueProcessor; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) RenderTarget; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) DepthStencilBuffer; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) Texture; } }
+namespace Scaleform { namespace Render { namespace D3D1x { class __declspec(dllexport) FenceWrapper; } } }
+namespace Scaleform { namespace Render { namespace D3D1x { class __declspec(dllexport) RenderSync; } } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) Cxform; } }
+namespace Scaleform { namespace Render { namespace D3D1x { class __declspec(dllexport) RenderEvent; } } }
 #ifdef BETAVERSION
 namespace Scaleform { namespace Render { class __declspec(dllexport) RenderEvent; } }
 #endif
@@ -27,6 +32,7 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) RenderEvent
 #include "scaleform/kernel/sf_listalloc.h"
 #include "scaleform/kernel/sf_memory.h"
 #include "scaleform/kernel/sf_refcount.h"
+#include "scaleform/render/d3d1x/d3d1x_events.h"
 #include "scaleform/render/d3d1x/d3d1x_shader.h"
 #include "scaleform/render/d3d1x/d3d1x_shaderdescs.h"
 #include "scaleform/render/d3d1x/d3d1x_sync.h"
@@ -34,6 +40,7 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) RenderEvent
 #include "scaleform/render/render_buffer.h"
 #include "scaleform/render/render_color.h"
 #include "scaleform/render/render_containers.h"
+#include "scaleform/render/render_cxform.h"
 #include "scaleform/render/render_filters.h"
 #include "scaleform/render/render_hal.h"
 #include "scaleform/render/render_image.h"
@@ -164,7 +171,6 @@ template Scaleform::RefCountBase<Scaleform::Render::FenceWrapper, 65>::~RefCount
 template Scaleform::RefCountBase<Scaleform::Render::HAL, 65>::~RefCountBase();
 template Scaleform::RefCountBase<Scaleform::Render::MatrixState, 65>::~RefCountBase();
 template Scaleform::RefCountBase<Scaleform::Render::RenderSync, 2>::~RefCountBase();
-template Scaleform::Render::StaticShaderManager<Scaleform::Render::D3D1x::ShaderDesc, Scaleform::Render::D3D1x::VertexShaderDesc, Scaleform::Render::D3D1x::Uniform, Scaleform::Render::D3D1x::ShaderInterface, Scaleform::Render::D3D1x::Texture>::~StaticShaderManager();
 template Scaleform::Render::MultiKeyCollection<Scaleform::Render::VertexElement, Scaleform::Render::VertexFormat, 32, 8>::ValueItem::~ValueItem();
 template void Scaleform::NewOverrideBase<65>::operator delete(void *);
 template Scaleform::Ptr<ID3D11DepthStencilView> const & Scaleform::Ptr<ID3D11DepthStencilView>::operator=(ID3D11DepthStencilView *);
@@ -206,6 +212,21 @@ template Scaleform::Ptr<Scaleform::Render::RenderBufferManager>::operator Scalef
 template Scaleform::Ptr<Scaleform::Render::RenderTarget>::operator Scaleform::Render::RenderTarget *() const;
 template Scaleform::Ptr<Scaleform::Render::StereoImplBase>::operator Scaleform::Render::StereoImplBase *() const;
 template Scaleform::Ptr<Scaleform::Render::TextureManager>::operator Scaleform::Render::TextureManager *() const;
+template ID3D11DepthStencilView * Scaleform::Ptr<ID3D11DepthStencilView>::operator->() const;
+template ID3D11RenderTargetView * Scaleform::Ptr<ID3D11RenderTargetView>::operator->() const;
+template ID3D11Texture2D * Scaleform::Ptr<ID3D11Texture2D>::operator->() const;
+template Scaleform::Render::BlendPrimitive * Scaleform::Ptr<Scaleform::Render::BlendPrimitive>::operator->() const;
+template Scaleform::Render::DepthStencilBuffer * Scaleform::Ptr<Scaleform::Render::DepthStencilBuffer>::operator->() const;
+template Scaleform::Render::D3D1x::FenceWrapper * Scaleform::Ptr<Scaleform::Render::D3D1x::FenceWrapper>::operator->() const;
+template Scaleform::Render::FilterPrimitive * Scaleform::Ptr<Scaleform::Render::FilterPrimitive>::operator->() const;
+template Scaleform::Render::MatrixState * Scaleform::Ptr<Scaleform::Render::MatrixState>::operator->() const;
+template Scaleform::Render::Mesh * Scaleform::Ptr<Scaleform::Render::Mesh>::operator->() const;
+template Scaleform::Render::PrimitiveFill * Scaleform::Ptr<Scaleform::Render::PrimitiveFill>::operator->() const;
+template Scaleform::Render::RenderBufferManager * Scaleform::Ptr<Scaleform::Render::RenderBufferManager>::operator->() const;
+template Scaleform::Render::RenderTarget * Scaleform::Ptr<Scaleform::Render::RenderTarget>::operator->() const;
+template Scaleform::Render::StereoImplBase * Scaleform::Ptr<Scaleform::Render::StereoImplBase>::operator->() const;
+template Scaleform::Render::Texture * Scaleform::Ptr<Scaleform::Render::Texture>::operator->() const;
+template Scaleform::Render::D3D1x::TextureManager * Scaleform::Ptr<Scaleform::Render::D3D1x::TextureManager>::operator->() const;
 template Scaleform::Render::Size<float> const Scaleform::Render::Size<float>::operator/(Scaleform::Render::Size<float> const &) const;
 template Scaleform::Render::Matrix2x4<float> & Scaleform::Render::Matrix2x4<float>::AppendScaling(Scaleform::Render::Size<float>);
 template Scaleform::Render::HAL::BlendStackEntry & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::HAL::BlendStackEntry, Scaleform::AllocatorLH<Scaleform::Render::HAL::BlendStackEntry, 2>, Scaleform::ArrayConstPolicy<0, 8, 1>>>::At(unsigned __int64);
@@ -251,6 +272,7 @@ template unsigned __int64 Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::R
 template unsigned __int64 Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Primitive::MeshEntry, Scaleform::AllocatorLH<Scaleform::Render::Primitive::MeshEntry, 2>, Scaleform::ArrayDefaultPolicy>>::GetSize() const;
 template unsigned __int64 Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::HAL::RenderTargetEntry, Scaleform::AllocatorLH<Scaleform::Render::HAL::RenderTargetEntry, 2>, Scaleform::ArrayConstPolicy<0, 8, 1>>>::GetSize() const;
 template unsigned __int64 Scaleform::Render::StrideArray<Scaleform::Render::MatrixPoolImpl::HMatrix>::GetSize() const;
+template struct Emit<const Scaleform::Render::Size<unsigned long> (Scaleform::Render::RenderTarget::*)() const, &Scaleform::Render::RenderTarget::GetSize>;
 template int Scaleform::Render::Rect<int>::Height() const;
 template bool Scaleform::Render::ShaderInterfaceBase<Scaleform::Render::D3D1x::Uniform, Scaleform::Render::D3D1x::ShaderPair>::IsBuiltinUniform(unsigned int);
 template bool Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::Render::SourceFormatHash, Scaleform::Render::ResultFormat, Scaleform::FixedSizeHash<Scaleform::Render::SourceFormatHash>>, Scaleform::HashNode<Scaleform::Render::SourceFormatHash, Scaleform::Render::ResultFormat, Scaleform::FixedSizeHash<Scaleform::Render::SourceFormatHash>>::NodeHashF>::IsEmpty() const;

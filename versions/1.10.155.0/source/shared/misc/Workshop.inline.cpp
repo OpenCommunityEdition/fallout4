@@ -35,6 +35,7 @@
 #include "shared/tesforms/world/bgslocation.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "shared/tesforms/gameplay/bgscomponent.h"
 #endif
 
@@ -152,9 +153,22 @@ template bool IsInArray<BSTEventSink<Workshop::ItemRepairedEvent> *, BSTArrayHea
 template bool IsInArray<BSTEventSink<Workshop::ItemScrappedEvent> *, ArrayEqualFunctor<BSTEventSink<Workshop::ItemScrappedEvent> *, BSTEventSink<Workshop::ItemScrappedEvent> *>, BSTArrayHeapAllocator, BSTEventSink<Workshop::ItemScrappedEvent> *>(BSTArray<BSTEventSink<Workshop::ItemScrappedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::ItemScrappedEvent> *const &, ArrayEqualFunctor<BSTEventSink<Workshop::ItemScrappedEvent> *, BSTEventSink<Workshop::ItemScrappedEvent> *> const &);
 template bool IsInArray<BSTEventSink<Workshop::ItemScrappedEvent> *, BSTArrayHeapAllocator, BSTEventSink<Workshop::ItemScrappedEvent> *>(BSTArray<BSTEventSink<Workshop::ItemScrappedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::ItemScrappedEvent> *const &);
 template bool IsInArray<BSTEventSink<PickRefUpdateEvent> *, ArrayEqualFunctor<BSTEventSink<PickRefUpdateEvent> *, BSTEventSink<PickRefUpdateEvent> *>, BSTArrayHeapAllocator, BSTEventSink<PickRefUpdateEvent> *>(BSTArray<BSTEventSink<PickRefUpdateEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<PickRefUpdateEvent> *const &, ArrayEqualFunctor<BSTEventSink<PickRefUpdateEvent> *, BSTEventSink<PickRefUpdateEvent> *> const &);
+template bool IsInArray<BSTEventSink<PickRefUpdateEvent> *, BSTArrayHeapAllocator, BSTEventSink<PickRefUpdateEvent> *>(BSTArray<BSTEventSink<PickRefUpdateEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<PickRefUpdateEvent> *const &);
+template bool IsInArray<BSTEventSink<Workshop::PlacementStatusEvent> *, ArrayEqualFunctor<BSTEventSink<Workshop::PlacementStatusEvent> *, BSTEventSink<Workshop::PlacementStatusEvent> *>, BSTArrayHeapAllocator, BSTEventSink<Workshop::PlacementStatusEvent> *>(BSTArray<BSTEventSink<Workshop::PlacementStatusEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::PlacementStatusEvent> *const &, ArrayEqualFunctor<BSTEventSink<Workshop::PlacementStatusEvent> *, BSTEventSink<Workshop::PlacementStatusEvent> *> const &);
+template bool IsInArray<BSTEventSink<Workshop::PlacementStatusEvent> *, BSTArrayHeapAllocator, BSTEventSink<Workshop::PlacementStatusEvent> *>(BSTArray<BSTEventSink<Workshop::PlacementStatusEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::PlacementStatusEvent> *const &);
+template bool IsInArray<BSTEventSink<Workshop::PowerOffEvent> *, ArrayEqualFunctor<BSTEventSink<Workshop::PowerOffEvent> *, BSTEventSink<Workshop::PowerOffEvent> *>, BSTArrayHeapAllocator, BSTEventSink<Workshop::PowerOffEvent> *>(BSTArray<BSTEventSink<Workshop::PowerOffEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::PowerOffEvent> *const &, ArrayEqualFunctor<BSTEventSink<Workshop::PowerOffEvent> *, BSTEventSink<Workshop::PowerOffEvent> *> const &);
+template bool IsInArray<BSTEventSink<Workshop::PowerOffEvent> *, BSTArrayHeapAllocator, BSTEventSink<Workshop::PowerOffEvent> *>(BSTArray<BSTEventSink<Workshop::PowerOffEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::PowerOffEvent> *const &);
+template bool IsInArray<BSTEventSink<Workshop::PowerOnEvent> *, ArrayEqualFunctor<BSTEventSink<Workshop::PowerOnEvent> *, BSTEventSink<Workshop::PowerOnEvent> *>, BSTArrayHeapAllocator, BSTEventSink<Workshop::PowerOnEvent> *>(BSTArray<BSTEventSink<Workshop::PowerOnEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::PowerOnEvent> *const &, ArrayEqualFunctor<BSTEventSink<Workshop::PowerOnEvent> *, BSTEventSink<Workshop::PowerOnEvent> *> const &);
+template bool IsInArray<BSTEventSink<Workshop::PowerOnEvent> *, BSTArrayHeapAllocator, BSTEventSink<Workshop::PowerOnEvent> *>(BSTArray<BSTEventSink<Workshop::PowerOnEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::PowerOnEvent> *const &);
+template bool IsInArray<BSTEventSink<Workshop::WorkshopModeEvent> *, ArrayEqualFunctor<BSTEventSink<Workshop::WorkshopModeEvent> *, BSTEventSink<Workshop::WorkshopModeEvent> *>, BSTArrayHeapAllocator, BSTEventSink<Workshop::WorkshopModeEvent> *>(BSTArray<BSTEventSink<Workshop::WorkshopModeEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::WorkshopModeEvent> *const &, ArrayEqualFunctor<BSTEventSink<Workshop::WorkshopModeEvent> *, BSTEventSink<Workshop::WorkshopModeEvent> *> const &);
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+__m128 (*phkMath_quadAsin)(const __m128 &) = &hkMath::quadAsin;
+__m128 (*phkMath_quadAcos)(const __m128 &) = &hkMath::quadAcos;
+int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
 template void ClearArray<Workshop::WorkshopMenuNode, BSTArrayHeapAllocator>(BSTArray<Workshop::WorkshopMenuNode *, BSTArrayHeapAllocator> &, bool);
 template BGSComponent * GetFormAsTypeChecked<BGSComponent>(TESForm *);
-template bool IsInArray<BSTEventSink<PickRefUpdateEvent> *, BSTArrayHeapAllocator, BSTEventSink<PickRefUpdateEvent> *>(BSTArray<BSTEventSink<PickRefUpdateEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<PickRefUpdateEvent> *const &);
 #endif

@@ -4417,33 +4417,6 @@ bool lambda_46d5e3f6_op_call(unsigned int* apValue, void** appObject)
 }
 }   // namespace f4m_1427c98a0
 
-// @f4 0x1427c9920
-// <lambda_c59051889d951e2ec9cf2057cd5fd444>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1427c9930 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_c5905188_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_1427c9930
-
-// @f4 0x1427c9940
-// <lambda_c59051889d951e2ec9cf2057cd5fd444>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1427c9950 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_c5905188(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1458d0800, apArg);
-	return true;
-}
-}   // namespace f4m_1427c9950
-
 // @f4 0x1427c9990
 // <lambda_45173be8f26577fd6540a88e8272ddf8>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_1427c99a0 {
@@ -4636,17 +4609,6 @@ void* BSLightingShaderMaterial_scalar_deleting_destructor(void* apArg1, int apAr
     return apArg1;
 }
 }   // namespace f4m_1427c9f70
-
-// @f4 0x1427c9fe0
-// BSLightingShaderMaterialBase::IsLightingShaderMaterialEnvmap   bslightingshadermaterial.h:67
-namespace f4m_1427c9ff0 {
-class BSLightingShaderMaterial;
-
-int BSLightingShaderMaterialBase_IsLightingShaderMaterialEnvmap(const BSLightingShaderMaterial*)
-{
-    return 0;
-}
-}   // namespace f4m_1427c9ff0
 
 // @f4 0x1427c9ff0
 // BSLightingShaderProperty::SetBackLightPower   bslightingshaderproperty.h:554
@@ -5089,25 +5051,6 @@ void Object_1427ca1a0::BSLightingShaderProperty_SetRimLightPower(float a_value)
 }
 }   // namespace f4m_1427ca1a0
 
-// @f4 0x1427ca1a0
-// BSLightingShaderProperty::SetRootName   bslightingshaderproperty.h:529
-namespace f4m_1427ca1b0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xc0];
-    unsigned char mc0; // +0xc0
-};
-
-void BSFixedString_op_assign(void*);
-
-void BSLightingShaderProperty_SetRootName(Object* apArg1)
-{
-    BSFixedString_op_assign(&apArg1->mc0);
-}
-}   // namespace f4m_1427ca1b0
-
 // @f4 0x1427ca1b0
 // BSLightingShaderProperty::SetSmoothness   bslightingshaderproperty.h:430
 namespace f4m_1427ca1c0 {
@@ -5341,25 +5284,6 @@ void Object_1427ca210::BSLightingShaderProperty_SetSubSurfaceLightRolloff(float 
     inner->value = a_value;
 }
 }   // namespace f4m_1427ca210
-
-// @f4 0x1427ca210
-// BSGrassShaderProperty::SetTextureFile   bsgrassshaderproperty.h:70
-namespace f4m_1427ca220 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xe8];
-    unsigned char me8; // +0xe8
-};
-
-void BSFixedString_op_assign(void*);
-
-void BSGrassShaderProperty_SetTextureFile(Object* apArg1)
-{
-    BSFixedString_op_assign(&apArg1->me8);
-}
-}   // namespace f4m_1427ca220
 
 // @f4 0x1427ca220
 // BSLightingShaderProperty::SetTextureSet   bslightingshaderproperty.h:330

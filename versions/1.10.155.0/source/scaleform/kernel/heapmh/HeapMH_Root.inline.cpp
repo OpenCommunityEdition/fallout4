@@ -2,7 +2,9 @@
 // Once the code there uses them itself, their lines can go.
 namespace Scaleform { class __declspec(dllexport) LockSafe; }
 namespace Scaleform { namespace HeapMH { struct __declspec(dllexport) MagicHeader; } }
+namespace Scaleform { namespace HeapMH { class __declspec(dllexport) AllocEngineMH; } }
 
+#include "scaleform/kernel/heapmh/heapmh_allocengine.h"
 #include "scaleform/kernel/heapmh/heapmh_root.h"
 #include "scaleform/kernel/sf_atomic.h"
 #include "scaleform/kernel/sf_list.h"

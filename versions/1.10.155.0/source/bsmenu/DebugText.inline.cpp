@@ -1,19 +1,20 @@
 // The inline functions and templates of headers that the original's compiler wrote out for DebugText.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#ifdef BETAVERSION
 namespace Scaleform { namespace Render { class __declspec(dllexport) Color; } }
-#endif
+class __declspec(dllexport) IDebugText;
+class __declspec(dllexport) DebugText;
 
 #include "bscore/bstarray.h"
 #include "bsmenu/debugtext.h"
 #include "bsmenu/debugtext.local.h"
+#include "bsmenu/idebugtext.h"
 #include "gamebryo/corelibs/nimain/nitdefaultallocator.h"
 #include "gamebryo/corelibs/nimain/nitlistbase.h"
 #include "gamebryo/corelibs/nimain/nitpointerlistbase.h"
+#include "scaleform/render/render_color.h"
 #include "scaleform/render/render_types2d.h"
 #ifdef BETAVERSION
 #include "scaleform/kernel/sf_refcount.h"
-#include "scaleform/render/render_color.h"
 #include "scaleform/render/render_context.h"
 #include "scaleform/src/gfx/gfx_drawtext.h"
 #endif
@@ -30,6 +31,8 @@ template NiTListBase<DFALL<NiTListItem<DebugTextData *>>, DebugTextData *>::~NiT
 template NiTPointerListBase<DFALL<NiTListItem<DebugTextData *>>, DebugTextData *>::~NiTPointerListBase();
 template bool BSTArrayConstIterator<DebugText::sPrintData *>::operator!=(BSTArrayConstIterator<DebugText::sPrintData *> const &) const;
 template DebugText::sPrintData *& BSTArray<DebugText::sPrintData *, BSTArrayHeapAllocator>::operator[](unsigned int);
+template DebugText::sPrintData *& BSTArrayIterator<DebugText::sPrintData *>::operator*() const;
+template BSTArrayIterator<DebugText::sPrintData *> & BSTArrayIterator<DebugText::sPrintData *>::operator++();
 template Scaleform::Render::Point<float> const Scaleform::Render::Point<float>::operator+(Scaleform::Render::Size<float> const &) const;
 template unsigned int BSTArray<DebugText::sPrintData *, BSTArrayHeapAllocator>::Add(DebugText::sPrintData *const &);
 template unsigned int BSTArray<DebugText::sPrintData *, BSTArrayHeapAllocator>::AddUninitialized();
@@ -56,6 +59,7 @@ template Scaleform::Ptr<Scaleform::Render::ContextImpl::RTHandle::HandleData>::P
 template Scaleform::Ptr<Scaleform::GFx::DrawTextManager>::Ptr();
 template Scaleform::Ptr<Scaleform::Render::ContextImpl::RTHandle::HandleData>::~Ptr();
 template Scaleform::Ptr<Scaleform::GFx::DrawTextManager>::~Ptr();
+template Scaleform::GFx::DrawTextManager * Scaleform::Ptr<Scaleform::GFx::DrawTextManager>::operator->() const;
 template void Scaleform::Render::Point<float>::SetPoint(float, float);
 template void Scaleform::Render::Rect<float>::SetRect(float, float, float, float);
 template Scaleform::Render::Point<float> Scaleform::Render::Rect<float>::TopLeft() const;

@@ -1,7 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for SF_MsgFormat.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-namespace Scaleform { struct __declspec(dllexport) MemPoolImmediateFree; }
 namespace Scaleform { class __declspec(dllexport) Formatter; }
+namespace Scaleform { struct __declspec(dllexport) MemPoolImmediateFree; }
+namespace Scaleform { class __declspec(dllexport) FmtResource; }
 namespace Scaleform { class __declspec(dllexport) MsgFormat; }
 namespace Scaleform { class __declspec(dllexport) Locale; }
 
@@ -13,6 +14,13 @@ namespace Scaleform { class __declspec(dllexport) Locale; }
 #include "scaleform/kernel/sf_msgformat.h"
 #include "scaleform/kernel/sf_stackmempool.h"
 #include "scaleform/kernel/sf_string.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template void operator delete<512, 8>(void *, Scaleform::StackMemPool<512, 8, Scaleform::MemPoolImmediateFree> &);
 template bool Scaleform::HashNode<int, Scaleform::StringDataPtr, Scaleform::FixedSizeHash<int>>::operator==<int>(int const &) const;
@@ -74,7 +82,10 @@ template unsigned __int64 Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<
 template unsigned __int64 Scaleform::ArrayDataBase<Scaleform::MsgFormat::fmt_record, Scaleform::AllocatorGH_POD<Scaleform::MsgFormat::fmt_record, 2>, Scaleform::ArrayDefaultPolicy>::GetCapacity() const;
 template unsigned __int64 Scaleform::HashNode<int, Scaleform::StringDataPtr, Scaleform::FixedSizeHash<int>>::GetHash() const;
 template unsigned __int64 Scaleform::HashNode<int, Scaleform::StringDataPtr, Scaleform::FixedSizeHash<int>>::NodeRef::GetHash() const;
+template struct Emit<const Scaleform::ResouceProvider * (Scaleform::ResourceFormatter::ValueType::*)() const, &Scaleform::ResourceFormatter::ValueType::GetResouceProvider>;
 template unsigned __int64 Scaleform::MsgFormat::StackArray<Scaleform::MsgFormat::fmt_record, 16, Scaleform::ArrayPOD<Scaleform::MsgFormat::fmt_record, 2, Scaleform::ArrayDefaultPolicy>>::GetSize() const;
+template struct Emit<Scaleform::MsgFormat::ERecType (Scaleform::MsgFormat::fmt_record::*)() const, &Scaleform::MsgFormat::fmt_record::GetType>;
+template struct Emit<const Scaleform::MsgFormat::fmt_value & (Scaleform::MsgFormat::fmt_record::*)() const, &Scaleform::MsgFormat::fmt_record::GetValue>;
 template bool Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<int, Scaleform::StringDataPtr, Scaleform::FixedSizeHash<int>>, Scaleform::HashNode<int, Scaleform::StringDataPtr, Scaleform::FixedSizeHash<int>>::NodeHashF>::IsEmpty() const;
 template bool Scaleform::ConstructorPOD<Scaleform::MsgFormat::fmt_record>::IsMovable();
 template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::MsgFormat::fmt_record, Scaleform::AllocatorGH_POD<Scaleform::MsgFormat::fmt_record, 2>, Scaleform::ArrayDefaultPolicy>>::PushBack(Scaleform::MsgFormat::fmt_record const &);

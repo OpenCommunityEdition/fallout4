@@ -1,12 +1,15 @@
 // The inline functions and templates of headers that the original's compiler wrote out for MovementPathManagerArbiter.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) IMovementPathManagerDataTracker;
+class __declspec(dllexport) IMovementQueryPathingState;
+class __declspec(dllexport) IMovementSetGoal;
 class __declspec(dllexport) MovementPathManagerNullTracker;
 class __declspec(dllexport) IMovementPlannerSetArbitration;
 class __declspec(dllexport) IMovementSetPathFollowing;
 class __declspec(dllexport) BSPathingActorAttributes;
 struct __declspec(dllexport) MovementUpdateDataLargeDelta;
 struct __declspec(dllexport) MovementUpdateDataSmallDelta;
+struct __declspec(dllexport) IMovementPathManagerAgent;
 
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
@@ -16,7 +19,9 @@ struct __declspec(dllexport) MovementUpdateDataSmallDelta;
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/imovementpathmanageragent.h"
 #include "bspathfinding/imovementplannersetarbitration.h"
+#include "bspathfinding/imovementquerypathingstate.h"
 #include "bspathfinding/imovementregisteragent.h"
+#include "bspathfinding/imovementsetgoal.h"
 #include "bspathfinding/imovementsetpathfollowing.h"
 #include "bspathfinding/movementagentdatatracker.h"
 #include "bspathfinding/movementarbiter.h"

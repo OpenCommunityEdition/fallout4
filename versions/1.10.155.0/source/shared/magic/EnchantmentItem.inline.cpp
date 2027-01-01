@@ -61,6 +61,8 @@ template BSTArrayIterator<EnchantmentItem *> const & BSTArrayIterator<Enchantmen
 template struct Emit<EnchantmentItem::Data & (EnchantmentItem::Data::*)(const EnchantmentItem::Data &), &EnchantmentItem::Data::operator=>;
 template bool BSTArrayConstIterator<EnchantmentItem *>::operator!=(BSTArrayConstIterator<EnchantmentItem *> const &) const;
 template EffectItem *const & BSTArray<EffectItem *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template EnchantmentItem *& BSTArrayIterator<EnchantmentItem *>::operator*() const;
+template BSTArrayIterator<EnchantmentItem *> & BSTArrayIterator<EnchantmentItem *>::operator++();
 template bool ArrayEqualFunctor<EnchantmentItem *, EnchantmentItem *>::operator()(EnchantmentItem *const &, EnchantmentItem *const &) const;
 template BGSListForm * TESForm::DefaultFormIDResolver<BGSListForm>::operator()(unsigned int &);
 template EnchantmentItem * TESForm::DefaultFormIDResolver<EnchantmentItem>::operator()(unsigned int &);

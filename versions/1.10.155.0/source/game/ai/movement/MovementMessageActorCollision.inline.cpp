@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for MovementMessageActorCollision.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) MovementMessage;
+
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"

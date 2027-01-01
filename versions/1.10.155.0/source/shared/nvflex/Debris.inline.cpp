@@ -72,6 +72,10 @@ template BSTriShape *& BSTArray<BSTriShape *, BSTArrayHeapAllocator>::operator[]
 template BSTArray<NVFlex::DebrisTemplate *, BSTArrayHeapAllocator> & BSTArray<BSTArray<NVFlex::DebrisTemplate *, BSTArrayHeapAllocator>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template NiPoint3 & BSTArray<NiPoint3, BSTArrayHeapAllocator>::operator[](unsigned int);
 template std::fpos<int>::operator __int64() const;
+template NVFlex::DebrisTemplate *const & BSTArrayConstIterator<NVFlex::DebrisTemplate *>::operator*() const;
+template char const & std::_String_const_iterator<std::_String_val<std::_Simple_types<char>>>::operator*() const;
+template char & std::_String_iterator<std::_String_val<std::_Simple_types<char>>>::operator*() const;
+template BSTArrayConstIterator<NVFlex::DebrisTemplate *> & BSTArrayConstIterator<NVFlex::DebrisTemplate *>::operator++();
 template unsigned int BSTArray<NVFlex::CreatureTemplate *, BSTArrayHeapAllocator>::Add(NVFlex::CreatureTemplate *const &);
 template unsigned int BSTArray<NVFlex::DebrisTemplate *, BSTArrayHeapAllocator>::Add(NVFlex::DebrisTemplate *const &);
 template unsigned int BSTArray<NVFlex::ExplosionTemplate *, BSTArrayHeapAllocator>::Add(NVFlex::ExplosionTemplate *const &);

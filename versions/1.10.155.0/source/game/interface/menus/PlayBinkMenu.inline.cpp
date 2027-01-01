@@ -21,6 +21,13 @@ class __declspec(dllexport) MoviePlayer;
 #include "game/interface/menus/playbinkmenu.h"
 #include "game/interface/menus/playbinkmenu.local.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template std::_Unique_ptr_base<UIMessage, std::default_delete<UIMessage>, 1>::_Unique_ptr_base(nsPlayBinkMenu::InitDataMessage *, std::default_delete<nsPlayBinkMenu::InitDataMessage>);
 template std::default_delete<UIMessage>::default_delete(std::default_delete<nsPlayBinkMenu::InitDataMessage> const &, void **);
 template std::unique_ptr<UIMessage, std::default_delete<UIMessage>>::unique_ptr(std::unique_ptr<nsPlayBinkMenu::InitDataMessage, std::default_delete<nsPlayBinkMenu::InitDataMessage>> &&, void **);
@@ -56,6 +63,7 @@ template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BinkMovieStop
 template BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>::~EventSource();
 template std::unique_ptr<nsPlayBinkMenu::InitDataMessage, std::default_delete<nsPlayBinkMenu::InitDataMessage>>::~unique_ptr();
 template BSTEventSink<BinkMovieStoppedPlayingEvent> *const & BSTArray<BSTEventSink<BinkMovieStoppedPlayingEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template nsPlayBinkMenu::InitDataMessage & std::unique_ptr<nsPlayBinkMenu::InitDataMessage, std::default_delete<nsPlayBinkMenu::InitDataMessage>>::operator*() const;
 template bool ArrayEqualFunctor<BSTEventSink<BinkMovieStoppedPlayingEvent> *, BSTEventSink<BinkMovieStoppedPlayingEvent> *>::operator()(BSTEventSink<BinkMovieStoppedPlayingEvent> *const &, BSTEventSink<BinkMovieStoppedPlayingEvent> *const &) const;
 template void std::default_delete<nsPlayBinkMenu::InitDataMessage>::operator()(nsPlayBinkMenu::InitDataMessage *) const;
 template unsigned int BSTArray<BSTEventSink<BinkMovieStoppedPlayingEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<BinkMovieStoppedPlayingEvent> *const &);
@@ -78,6 +86,7 @@ template void BSTEventSource<BinkMovieStoppedPlayingEvent>::UnregisterSink(BSTEv
 template void std::unique_ptr<nsPlayBinkMenu::InitDataMessage, std::default_delete<nsPlayBinkMenu::InitDataMessage>>::_Delete();
 template std::default_delete<nsPlayBinkMenu::InitDataMessage> & std::_Unique_ptr_base<nsPlayBinkMenu::InitDataMessage, std::default_delete<nsPlayBinkMenu::InitDataMessage>, 1>::get_deleter();
 template nsPlayBinkMenu::InitDataMessage * std::unique_ptr<nsPlayBinkMenu::InitDataMessage, std::default_delete<nsPlayBinkMenu::InitDataMessage>>::release();
+template struct Emit<void (Movie::PlaybackSettings::*)(unsigned char, bool), &Movie::PlaybackSettings::toggleOptions>;
 
 #ifdef BETAVERSION
 template nsPlayBinkMenu::InitDataMessage * std::unique_ptr<nsPlayBinkMenu::InitDataMessage, std::default_delete<nsPlayBinkMenu::InitDataMessage>>::get() const;

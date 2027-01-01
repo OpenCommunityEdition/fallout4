@@ -51,6 +51,8 @@ template void hkRefPtr<hkMeshVertexBuffer>::operator=(hkRefPtr<hkMeshVertexBuffe
 template hkMultipleVertexBuffer::ElementInfo & hkArrayBase<hkMultipleVertexBuffer::ElementInfo>::operator[](int);
 template hkMultipleVertexBuffer::LockedElement & hkArrayBase<hkMultipleVertexBuffer::LockedElement>::operator[](int);
 template hkMultipleVertexBuffer::VertexBufferInfo & hkArrayBase<hkMultipleVertexBuffer::VertexBufferInfo>::operator[](int);
+template hkMemoryMeshVertexBuffer * hkRefPtr<hkMemoryMeshVertexBuffer>::operator->() const;
+template hkMeshVertexBuffer * hkRefPtr<hkMeshVertexBuffer>::operator->() const;
 template void hkArrayBase<hkMultipleVertexBuffer::ElementInfo>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkMultipleVertexBuffer::LockedElement>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkMultipleVertexBuffer::VertexBufferInfo>::_clearAndDeallocate(hkMemoryAllocator &);

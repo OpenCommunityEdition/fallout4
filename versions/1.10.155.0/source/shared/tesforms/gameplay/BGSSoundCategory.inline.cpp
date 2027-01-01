@@ -1,8 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSSoundCategory.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace BGSSoundCategoryUtils { struct __declspec(dllexport) MenuCategoryVolumeChangedEvent; }
+class __declspec(dllexport) BSISoundCategory;
 class __declspec(dllexport) BGSSoundCategory;
 
+#include "bsaudio/bsisoundcategory.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
@@ -30,6 +32,8 @@ template ConcreteFormFactory<BGSSoundCategory, 134>::~ConcreteFormFactory();
 template ConcreteObjectFormFactory<BGSSoundCategory, 134, 96, 8>::~ConcreteObjectFormFactory();
 template bool BSTArrayConstIterator<BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent> *> const &) const;
 template BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent> *const & BSTArray<BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent> *& BSTArrayIterator<BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent> *> & BSTArrayIterator<BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent> *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent> *, BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent> *>::operator()(BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent> *const &, BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent> *const &) const;
 template unsigned int BSTArray<BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent> *const &);
 template unsigned int BSTArray<BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent> *, BSTArrayHeapAllocator>::AddUninitialized();

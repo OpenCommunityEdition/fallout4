@@ -35,6 +35,7 @@ template ConcreteObjectFormFactory<BGSArtObject, 129, 84, 4>::~ConcreteObjectFor
 template BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::HandleEntry::~HandleEntry();
 template NiPointer<BGSArtObjectCloneTask> & NiPointer<BGSArtObjectCloneTask>::operator=(BGSArtObjectCloneTask *);
 template BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::HandleEntry & BSTArray<BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::HandleEntry, BSTSmallArrayHeapAllocator<24>>::operator[](unsigned int);
+template BGSArtObjectCloneTask * NiPointer<BGSArtObjectCloneTask>::operator->() const;
 template BGSArtObjectCloneTask * NiPointer<BGSArtObjectCloneTask>::Acquire(BGSArtObjectCloneTask *);
 template void BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::Add(BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>> &&, bool, BSFixedString &&);
 template unsigned int BSTArray<BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::HandleEntry, BSTSmallArrayHeapAllocator<24>>::Add(BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::HandleEntry &&);

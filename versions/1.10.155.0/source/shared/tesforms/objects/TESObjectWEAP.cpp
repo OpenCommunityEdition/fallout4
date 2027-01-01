@@ -1,11 +1,22 @@
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bsscraparray.h"
+#include "bscore/bstscrapset.h"
 #include "bsmain/xinisetting.h"
+#include "shared/formcomponents/ikeywordformbase.h"
 #include "shared/misc/xgamesetting.h"
+#include "shared/tesforms/objects/tesobjectweap.local.h"
 
 SettingT<INISettingCollection> bLaserSights("bLaserSights:Combat", false);
 SettingT<INISettingCollection> bAimSights("bAimSights:Combat", false);
 SettingT<INISettingCollection> bForceNPCsUseAmmo("bForceNPCsUseAmmo:Combat", false);
 SettingT<INISettingCollection> f1PArrowTiltUpAngle("f1PArrowTiltUpAngle:Combat", 2.0f);
 SettingT<INISettingCollection> f3PArrowTiltUpAngle("f3PArrowTiltUpAngle:Combat", 2.5f);
+
+namespace WeaponUtils { namespace {
+
+CollectCalculationIdentifiers::CollectCalculationIdentifiers(BSTScrapSet<SubgraphIdentifier> &arImportantIdentifiersA, const BSScrapArray<const IKeywordFormBase *> &arRaceKeywordBaseA) : rImportantIdentifiersA(arImportantIdentifiersA), rRaceKeywordBaseA(arRaceKeywordBaseA) {}
+
+}}  // namespace WeaponUtils
 
 namespace WeaponProperties {
 

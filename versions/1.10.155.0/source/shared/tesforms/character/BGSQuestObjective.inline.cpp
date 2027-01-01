@@ -49,6 +49,12 @@ template bool BSTObjectArena<BGSQuestObjective *, BSTObjectArenaScrapAlloc, 32>:
 template BSTEventSink<ObjectiveState::Event> *const & BSTArray<BSTEventSink<ObjectiveState::Event> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template TESQuestTarget *const & BSTArray<TESQuestTarget *, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template TESQuestTarget *const & BSTArray<TESQuestTarget *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template TESQuestTarget *const & BSTArrayConstIterator<TESQuestTarget *>::operator*() const;
+template BSTEventSink<ObjectiveState::Event> *& BSTArrayIterator<BSTEventSink<ObjectiveState::Event> *>::operator*() const;
+template BGSQuestObjective *& BSTObjectArena<BGSQuestObjective *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
+template BSTArrayConstIterator<TESQuestTarget *> & BSTArrayConstIterator<TESQuestTarget *>::operator++();
+template BSTArrayIterator<BSTEventSink<ObjectiveState::Event> *> & BSTArrayIterator<BSTEventSink<ObjectiveState::Event> *>::operator++();
+template BSTObjectArena<BGSQuestObjective *, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BGSQuestObjective *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<ObjectiveState::Event> *, BSTEventSink<ObjectiveState::Event> *>::operator()(BSTEventSink<ObjectiveState::Event> *const &, BSTEventSink<ObjectiveState::Event> *const &) const;
 template bool ArrayEqualFunctor<TESQuestTarget *, TESQuestTarget *>::operator()(TESQuestTarget *const &, TESQuestTarget *const &) const;
 template unsigned int BSTArray<BSTEventSink<ObjectiveState::Event> *, BSTArrayHeapAllocator>::Add(BSTEventSink<ObjectiveState::Event> *const &);

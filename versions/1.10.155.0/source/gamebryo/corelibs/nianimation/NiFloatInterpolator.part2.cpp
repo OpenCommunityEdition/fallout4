@@ -328,17 +328,3 @@ void NiFloatInterpolator_Collapse(Interpolator_141c1e160* self)
     self->value = first;
 }
 }   // namespace f4m_141c1e160
-
-// @f4 0x141c1e4c0
-// NiInterpolator::TimeHasChanged   niinterpolator.inl:22
-namespace f4m_141c1e4d0 {
-uint8_t NiInterpolator_TimeHasChanged(uint64_t arg1, float arg2)
-{
-    const float value1 = *reinterpret_cast<const float*>(arg1 + 0x10);
-    if (!(arg2 == value1)) {
-        return 1;
-    } else {
-        return 0;
-    }
-}
-}   // namespace f4m_141c1e4d0

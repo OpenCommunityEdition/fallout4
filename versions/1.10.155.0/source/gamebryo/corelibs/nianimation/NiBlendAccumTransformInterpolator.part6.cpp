@@ -606,58 +606,6 @@ Object* NiBlendAccumTransformInterpolator_AccumArrayItem_op_assign(Object* objec
 }
 }   // namespace f4m_141c29720
 
-// @f4 0x141c29830
-// NiBlendAccumTransformInterpolator::AccumArrayItem::LoadBinary   niblendaccumtransforminterpolator.inl:31
-namespace f4m_141c29840 {
-// The stream reader the two loaders read from.  src: reasoned name
-struct Reader;
-
-// The record whose three parts this function fills from the reader.
-// src: reasoned name
-struct LoadTarget {
-    unsigned char pad00[4];
-    unsigned char first[0x20];       // 0x04
-    unsigned char second[0x20];      // 0x24
-    unsigned char pad44[0x0c];       // 0x44
-    unsigned char third[0x30];       // 0x50
-};
-
-// Reads the first part from the reader.  src: reasoned name
-extern "C" void NiQuatTransform_LoadBinary(void* apDest, Reader* apReader);
-
-// Reads the third part from the reader.  src: reasoned name
-extern "C" void NiMatrix3_LoadBinary(void* apDest, Reader* apReader);
-
-// Fills the three parts of the record.  src: reasoned name
-void NiBlendAccumTransformInterpolator_AccumArrayItem_LoadBinary(LoadTarget* self, Reader* reader)
-{
-    NiQuatTransform_LoadBinary(self->first, reader);
-    NiQuatTransform_LoadBinary(self->second, reader);
-    NiMatrix3_LoadBinary(self->third, reader);
-}
-}   // namespace f4m_141c29840
-
-// @f4 0x141c29870
-// NiBlendAccumTransformInterpolator::AccumArrayItem::SaveBinary   niblendaccumtransforminterpolator.inl:39
-namespace f4m_141c29880 {
-extern "C" void NiQuatTransform_SaveBinary(void* object, void* argument);
-extern "C" void NiMatrix3_SaveBinary(void* object, void* argument);
-
-// The object holding the three sub-objects.  src: reasoned name
-struct Container
-{
-    uint8_t m_auData[0x60];
-};
-
-// src: reasoned name — initialises the three sub-objects.
-void NiBlendAccumTransformInterpolator_AccumArrayItem_SaveBinary(Container* self, void* argument)
-{
-    NiQuatTransform_SaveBinary((uint8_t*)self + 4, argument);
-    NiQuatTransform_SaveBinary((uint8_t*)self + 0x24, argument);
-    NiMatrix3_SaveBinary((uint8_t*)self + 0x50, argument);
-}
-}   // namespace f4m_141c29880
-
 // @f4 0x142af0f50
 // `dynamic initializer for 'NiBlendAccumTransformInterpolator::ms_RTTI''   niblendaccumtransforminterpolator.cpp:20
 namespace f4m_142af0f60 {

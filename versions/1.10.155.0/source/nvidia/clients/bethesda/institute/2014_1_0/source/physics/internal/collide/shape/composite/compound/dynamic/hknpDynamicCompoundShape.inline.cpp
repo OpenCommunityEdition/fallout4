@@ -1,43 +1,27 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpDynamicCompoundShape.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#include "havok/common/base/container/array/hkarray.h"
-#include "havok/common/base/container/hkcontainerallocators.h"
-#include "havok/common/base/memory/allocator/hkmemoryallocator.h"
-#include "havok/common/base/types/hkbasetypes.h"
-#include "havok/source/common/base/container/array/hkarray.h"
-#include "havok/source/common/base/container/localarray/hklocalarray.h"
-#include "havok/source/common/base/types/hkbasetypes.h"
-#include "havok/source/physics/physics/collide/shape/hknpshapekeymask.h"
-#include "havok/source/physics/physics/collide/shape/hknpshapetype.h"
-#ifdef BETAVERSION
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/types/hktrait.h"
+#include "havok/geometry/internal/datastructures/dynamictree/hkcddynamictree.h"
+#include "havok/geometry/internal/datastructures/dynamictree/hkcddynamictreecodecs.h"
+#include "havok/geometry/internal/datastructures/dynamictree/hkcddynamictreestorages.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #endif
 
-template unsigned short * hkAllocateStack<unsigned short>(int, char const *);
-template void hkDeallocateStack<unsigned short>(unsigned short *, int);
-template void hkMemUtil::memCpyOneAligned<2, 2>(void *, void const *);
-template hkArray<unsigned short, hkContainerHeapAllocator>::hkArray(unsigned short *, int, int);
-template hkArrayBase<unsigned short>::hkArrayBase(unsigned short *, int, int);
-template hkInplaceArray<unsigned short, 64, hkContainerHeapAllocator>::hkInplaceArray(int);
-template hkLocalArray<unsigned short>::hkLocalArray(int);
-template hkInplaceArray<unsigned short, 64, hkContainerHeapAllocator>::~hkInplaceArray();
-template hkLocalArray<unsigned short>::~hkLocalArray();
-template hkBool hkEnum<hknpCollisionDispatchType::Enum, unsigned char>::operator!=(hknpCollisionDispatchType::Enum) const;
-template hknpShapeKeyMask *const & hkArrayBase<hknpShapeKeyMask *>::operator[](int) const;
-template unsigned short & hkArrayBase<unsigned short>::_expandOne(hkMemoryAllocator &);
-template void hkArrayBase<unsigned short>::_setSize(hkMemoryAllocator &, int, unsigned short const &);
-template unsigned short & hkArrayBase<unsigned short>::back();
-template unsigned short * hkArrayBase<unsigned short>::begin();
-template unsigned short & hkArray<unsigned short, hkContainerHeapAllocator>::expandOne();
-template void hkArrayBase<unsigned short>::popBack(int);
-template void hkArrayBase<unsigned short>::removeAt(int);
-template void hkArray<unsigned short, hkContainerHeapAllocator>::setSize(int, unsigned short const &);
-template void hkArray<unsigned short, hkContainerHeapAllocator>::swap(hkArray<unsigned short, hkContainerHeapAllocator> &);
-template hkBool hkLocalArray<unsigned short>::wasReallocated() const;
+template void hkArrayUtil::construct<hkcdDynamicTree::Codec32>(hkcdDynamicTree::Codec32 *, int, hkTrait::TraitBool<1>);
+template void hkArrayUtil::construct<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext>(hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext *, int, hkTrait::TraitBool<1>);
+template void hkArrayUtil::construct<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::SAHBin>(hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::SAHBin *, int, hkTrait::TraitBool<0>);
+template void hkArrayUtil::destruct<hkcdDynamicTree::Codec32>(hkcdDynamicTree::Codec32 *, int, hkTrait::TraitBool<1>);
+template void hkArrayUtil::destruct<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext>(hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext *, int, hkTrait::TraitBool<1>);
+template void hkArrayUtil::destruct<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::SAHBin>(hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::SAHBin *, int, hkTrait::TraitBool<0>);
+template void hkArrayUtil::destruct<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::SAHTask>(hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::SAHTask *, int, hkTrait::TraitBool<0>);
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
 template void hkArrayUtil::constructWithArray<unsigned short>(unsigned short *, int, unsigned short const *, hkTrait::TraitBool<1>);
-template void hkArrayBase<unsigned short>::_append(hkMemoryAllocator &, unsigned short const *, int);
-template void hkArray<unsigned short, hkContainerHeapAllocator>::append(unsigned short const *, int);
 #endif

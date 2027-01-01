@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSAutoWeaponSoundDef.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSSoundDescriptor;
+class __declspec(dllexport) BSISoundDescriptor;
 namespace BSResource { struct __declspec(dllexport) ID; }
 
 #include "bsaudio/bsaudio.h"

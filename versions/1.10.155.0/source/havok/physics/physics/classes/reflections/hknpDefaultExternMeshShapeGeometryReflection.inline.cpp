@@ -11,3 +11,4 @@ class __declspec(dllexport) hknpDefaultExternMeshShapeGeometry;
 
 template hkRefPtr<hkGeometry>::hkRefPtr(hkFinishLoadedObjectFlag);
 template hkRefPtr<hkGeometry>::~hkRefPtr();
+template hkGeometry * hkRefPtr<hkGeometry>::operator->() const;

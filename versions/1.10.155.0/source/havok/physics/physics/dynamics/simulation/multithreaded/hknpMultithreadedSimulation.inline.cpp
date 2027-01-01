@@ -9,6 +9,7 @@ class __declspec(dllexport) hknpSolverTask;
 struct __declspec(dllexport) hkTaskGraph;
 class __declspec(dllexport) hknpGridSpaceSplitter;
 class __declspec(dllexport) hknpSingleCellSpaceSplitter;
+namespace hkBlockStreamBase { class __declspec(dllexport) Stream; }
 
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -28,7 +29,9 @@ class __declspec(dllexport) hknpSingleCellSpaceSplitter;
 #include "havok/physics/physics/dynamics/world/commands/hknpinternalcommands.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/blockstream/allocator/hkblockstreamallocator.h"
+#include "havok/source/common/base/container/blockstream/hkblockstream.h"
 #include "havok/source/common/base/container/blockstream/hkblockstreambaserange.h"
+#include "havok/source/common/base/container/blockstream/hkblockstreambasestream.h"
 #include "havok/source/common/base/container/commandstream/hkcommandstream.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
 #include "havok/source/common/base/thread/task/hktaskgraph.h"
@@ -59,6 +62,7 @@ template void hkArrayUtil::destruct<hknpConstraintAtomSolverSetup::ConstraintGro
 template void hkArrayUtil::destruct<hknpConstraintAtomSolverSetup::ConstraintState>(hknpConstraintAtomSolverSetup::ConstraintState *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hknpNarrowPhaseTask::ExistingPairsSubTask>(hknpNarrowPhaseTask::ExistingPairsSubTask *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hknpNarrowPhaseTask::NewPairSubTask>(hknpNarrowPhaseTask::NewPairSubTask *, int, hkTrait::TraitBool<0>);
+template void hkArrayUtil::destruct<hknpNarrowPhaseTask::ThreadOutput>(hknpNarrowPhaseTask::ThreadOutput *, int, hkTrait::TraitBool<0>);
 template hkBlockStreamBase::Range const ** hkAllocateStack<hkBlockStreamBase::Range const *>(int, char const *);
 template hknpCsContactJacRange const ** hkAllocateStack<hknpCsContactJacRange const *>(int, char const *);
 template void hkDeallocateStack<hkBlockStreamBase::Range const *>(hkBlockStreamBase::Range const **, int);
@@ -99,6 +103,7 @@ template hkArray<hknpConstraintAtomSolverSetup::ConstraintGroup, hkContainerHeap
 template hkArray<hknpConstraintAtomSolverSetup::ConstraintState, hkContainerHeapAllocator>::~hkArray();
 template hkArray<hknpNarrowPhaseTask::ExistingPairsSubTask, hkContainerHeapAllocator>::~hkArray();
 template hkArray<hknpNarrowPhaseTask::NewPairSubTask, hkContainerHeapAllocator>::~hkArray();
+template hkArray<hknpNarrowPhaseTask::ThreadOutput, hkContainerHeapAllocator>::~hkArray();
 template hkArrayBase<hkBlockStreamBase::Range const *>::~hkArrayBase();
 template hkArrayBase<hknpCsContactJacRange const *>::~hkArrayBase();
 template hkArrayBase<hknpConstraintAtomSolverSetup::ConstraintGroup>::~hkArrayBase();
@@ -106,6 +111,7 @@ template hkArrayBase<hknpConstraintAtomSolverSetup::ConstraintState>::~hkArrayBa
 template hkArrayBase<hknpNarrowPhaseTask::ExistingPairsSubTask>::~hkArrayBase();
 template hkArrayBase<hknpNarrowPhaseTask::NewPairSubTask>::~hkArrayBase();
 template hkArrayBase<hknpNarrowPhaseTask::ThreadOutput>::~hkArrayBase();
+template hkBlockStream<unsigned char>::~hkBlockStream();
 template hkLocalArray<hkBlockStreamBase::Range const *>::~hkLocalArray();
 template hkLocalArray<hknpCsContactJacRange const *>::~hkLocalArray();
 template hkRefPtr<hknpBuildConstraintJacobiansTask>::~hkRefPtr();
@@ -122,12 +128,16 @@ template void hkRefPtr<hknpSolverTask>::operator=(hknpSolverTask *);
 template hknpNarrowPhaseTask::ExistingPairsSubTask & hkArrayBase<hknpNarrowPhaseTask::ExistingPairsSubTask>::operator[](int);
 template hknpNarrowPhaseTask::NewPairSubTask & hkArrayBase<hknpNarrowPhaseTask::NewPairSubTask>::operator[](int);
 template hknpNarrowPhaseTask::ThreadOutput & hkArrayBase<hknpNarrowPhaseTask::ThreadOutput>::operator[](int);
+template hknpNarrowPhaseTask * hkRefPtr<hknpNarrowPhaseTask>::operator->() const;
+template hknpPrepare2ndRoundNarrowPhaseTask * hkRefPtr<hknpPrepare2ndRoundNarrowPhaseTask>::operator->() const;
+template hknpSolverTask * hkRefPtr<hknpSolverTask>::operator->() const;
 template void hkArrayBase<hkBlockStreamBase::Range const *>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hknpCsContactJacRange const *>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hknpConstraintAtomSolverSetup::ConstraintGroup>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hknpConstraintAtomSolverSetup::ConstraintState>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hknpNarrowPhaseTask::ExistingPairsSubTask>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hknpNarrowPhaseTask::NewPairSubTask>::_clearAndDeallocate(hkMemoryAllocator &);
+template void hkArrayBase<hknpNarrowPhaseTask::ThreadOutput>::_clearAndDeallocate(hkMemoryAllocator &);
 template hkTaskGraph::Dependency & hkArrayBase<hkTaskGraph::Dependency>::_expandOne(hkMemoryAllocator &);
 template void hkArrayBase<hkBlockStreamBase::Range const *>::clear();
 template void hkArrayBase<hknpCsContactJacRange const *>::clear();
@@ -135,12 +145,14 @@ template void hkArrayBase<hknpConstraintAtomSolverSetup::ConstraintGroup>::clear
 template void hkArrayBase<hknpConstraintAtomSolverSetup::ConstraintState>::clear();
 template void hkArrayBase<hknpNarrowPhaseTask::ExistingPairsSubTask>::clear();
 template void hkArrayBase<hknpNarrowPhaseTask::NewPairSubTask>::clear();
+template void hkArrayBase<hknpNarrowPhaseTask::ThreadOutput>::clear();
 template void hkArray<hkBlockStreamBase::Range const *, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArray<hknpCsContactJacRange const *, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArray<hknpConstraintAtomSolverSetup::ConstraintGroup, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArray<hknpConstraintAtomSolverSetup::ConstraintState, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArray<hknpNarrowPhaseTask::ExistingPairsSubTask, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArray<hknpNarrowPhaseTask::NewPairSubTask, hkContainerHeapAllocator>::clearAndDeallocate();
+template void hkArray<hknpNarrowPhaseTask::ThreadOutput, hkContainerHeapAllocator>::clearAndDeallocate();
 template hkTaskGraph::Dependency & hkArray<hkTaskGraph::Dependency, hkContainerHeapAllocator>::expandOne();
 template int hkArrayBase<hkBlockStreamBase::Range const *>::getCapacity() const;
 template int hkArrayBase<hknpCsContactJacRange const *>::getCapacity() const;
@@ -171,5 +183,6 @@ template hkBool hkLocalArray<hkBlockStreamBase::Range const *>::wasReallocated()
 template hkBool hkLocalArray<hknpCsContactJacRange const *>::wasReallocated() const;
 
 #ifdef BETAVERSION
+int (*phkMath_min2_int_unsigned_int)(int, unsigned int) = &hkMath::min2<int, unsigned int>;
 template int hkArrayBase<hkBlockStreamBase::Block *>::getSize() const;
 #endif

@@ -135,28 +135,6 @@ void NiStepPosKey_Copy_2(FourU32* dst, const FourU32* src) {
 }
 }   // namespace f4m_141c515b0
 
-// @f4 0x141c51660
-// NiStepPosKey::DeleteArray   nistepposkey.cpp:57
-namespace f4m_141c51670 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void NiStepPosKey_DeleteArray(void* apArg1)
-{
-    if (apArg1 != 0)
-    {
-        void* rbx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) - 4);
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, rbx, 0);
-    }
-}
-}   // namespace f4m_141c51670
-
 // @f4 0x141c51990
 // NiStepPosKey::`vector deleting destructor'
 namespace f4m_141c519a0 {

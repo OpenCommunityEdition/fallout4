@@ -1,8 +1,14 @@
 // The inline functions and templates of headers that the original's compiler wrote out for MovementAgentPathFollowerStandard.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-struct __declspec(dllexport) MovementTweenerAgentOutputData;
-class __declspec(dllexport) BSPathingGoal;
+struct __declspec(dllexport) ICheckEndReachedFunctorMapper;
 class __declspec(dllexport) IMovementQueryPathFollowing;
+class __declspec(dllexport) IMovementSetPathFollowing;
+struct __declspec(dllexport) PathFollowerActionExecuteData;
+struct __declspec(dllexport) PathFollowerActionPrepareData;
+struct __declspec(dllexport) MovementTweenerAgentOutputData;
+class __declspec(dllexport) IMovementQueryActorAvoidance;
+struct __declspec(dllexport) IMovementPlannerAgent;
+class __declspec(dllexport) BSPathingGoal;
 
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
@@ -12,12 +18,17 @@ class __declspec(dllexport) IMovementQueryPathFollowing;
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/bspathingstreamhelper.h"
 #include "bspathfinding/imovementformidmanager.h"
+#include "bspathfinding/imovementparameters.h"
+#include "bspathfinding/imovementplanneragent.h"
 #include "bspathfinding/imovementquerypathfollowing.h"
 #include "bspathfinding/imovementquerystate.h"
 #include "bspathfinding/imovementregisteragent.h"
 #include "bspathfinding/imovementselectidle.h"
+#include "bspathfinding/imovementsetpathfollowing.h"
+#include "bspathfinding/ipathfolloweraction.h"
 #include "bspathfinding/ipathfollowerstate.h"
 #include "bspathfinding/movementagent.h"
+#include "bspathfinding/movementagentactoravoider.h"
 #include "bspathfinding/movementagentpathfollowerstandard.h"
 #include "bspathfinding/movementmessage.h"
 #include "bspathfinding/movementtweeneragentoutputdata.h"
@@ -52,6 +63,7 @@ template AutoRegisterMovementAgentCreator<MovementAgentPathFollowerStandard>::Au
 template BSScrapArray<ICheckEndReachedFunctor const *>::BSScrapArray(unsigned int);
 template BSTArray<ICheckEndReachedFunctor const *, BSScrapArrayAllocator>::BSTArray(unsigned int);
 template BSTDerivedCreator<MovementAgentPathFollowerStandard, MovementAgent>::BSTDerivedCreator();
+template BSTSmartPointer<IMovementPlayIdleResult, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(IMovementPlayIdleResult *);
 template BSTSmartPointer<PathIdleData, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
 template AutoRegisterCreator<MovementAgentPathFollowerStandard, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterCreator();
 template AutoRegisterFactory<BSTDerivedCreator<MovementAgentPathFollowerStandard, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterFactory();
@@ -65,6 +77,8 @@ template bool BSTSmartPointer<PathIdleData, ::BSTSmartPointerIntrusiveRefCount>:
 template bool BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount>::operator!=(MovementMessage const *) const;
 template bool BSTSmartPointer<PathIdleData, ::BSTSmartPointerIntrusiveRefCount>::operator!=(PathIdleData const *) const;
 template ICheckEndReachedFunctor const *const & BSTArray<ICheckEndReachedFunctor const *, BSScrapArrayAllocator>::operator[](unsigned int) const;
+template PathIdleData * BSTSmartPointer<PathIdleData, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template IMovementParameters & BSTSmartPointer<IMovementParameters, ::BSTSmartPointerIntrusiveRefCount>::operator*() const;
 template bool ArrayEqualFunctor<ICheckEndReachedFunctor const *, ICheckEndReachedFunctor const *>::operator()(ICheckEndReachedFunctor const *const &, ICheckEndReachedFunctor const *const &) const;
 template PathIdleData * BSTSmartPointerIntrusiveRefCount<PathIdleData>::Acquire(PathIdleData *);
 template unsigned int BSTArray<ICheckEndReachedFunctor const *, BSScrapArrayAllocator>::Add(ICheckEndReachedFunctor const *const &);
@@ -80,3 +94,7 @@ template struct Emit<bool (*)(BSPathingStreamRead &, NiPoint3A &), &BSPathingStr
 template void BSTSmartPointerIntrusiveRefCount<PathIdleData>::Release(PathIdleData *);
 template struct Emit<bool (*)(BSPathingStreamWrite &, const BSTSmartPointer<IMovementPlayIdleResult, BSTSmartPointerIntrusiveRefCount> &), &BSPathingStream::Trait<BSTSmartPointer<IMovementPlayIdleResult, BSTSmartPointerIntrusiveRefCount> >::Write>;
 template struct Emit<bool (*)(BSPathingStreamWrite &, const NiPoint3A &), &BSPathingStream::Trait<NiPoint3A>::Write>;
+
+#ifdef BETAVERSION
+template bool BSTSmartPointer<PathIdleData, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
+#endif

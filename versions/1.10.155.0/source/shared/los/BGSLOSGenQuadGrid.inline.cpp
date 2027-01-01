@@ -1,8 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSLOSGenQuadGrid.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+class __declspec(dllexport) BSBoxConstructor;
+#endif
+
+#ifdef BETAVERSION
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bsmain/bsshapeconstructor.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"

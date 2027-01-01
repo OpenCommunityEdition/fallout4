@@ -12,9 +12,10 @@ class __declspec(dllexport) hkbSetNodePropertyCommand;
 class __declspec(dllexport) hkbSetSelectedCharacterCommand;
 class __declspec(dllexport) hkbSetWordVariableCommand;
 class __declspec(dllexport) hkbSimulationControlCommand;
-class __declspec(dllexport) hkbClientCharacterState;
 class __declspec(dllexport) hkRemoteObjectClientSideListener;
+class __declspec(dllexport) hkbClientCharacterState;
 class __declspec(dllexport) hkbBehaviorClient;
+class __declspec(dllexport) hkbVariableInfo;
 
 #include "havok/behavior/behavior/behaviorgraph/hkbbehaviorgraphinternalstate.h"
 #include "havok/behavior/utilities/visualdebugger/client/hkbbehaviorclient.h"
@@ -35,6 +36,9 @@ class __declspec(dllexport) hkbBehaviorClient;
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template hkReferencedObject * hkPointerMap<unsigned short, hkReferencedObject *, hkContainerHeapAllocator>::LoadCast<hkReferencedObject *>(unsigned __int64);
 template unsigned __int64 hkPointerMap<unsigned short, hkReferencedObject *, hkContainerHeapAllocator>::StoreCast<unsigned short>(unsigned short);
@@ -90,6 +94,10 @@ template hkRefPtr<hkbClientCharacterState> & hkArrayBase<hkRefPtr<hkbClientChara
 template hkRefPtr<hkbClientCharacterState> const & hkArrayBase<hkRefPtr<hkbClientCharacterState>>::operator[](int) const;
 template hkRefPtr<hkbNodeInternalStateInfo> & hkArrayBase<hkRefPtr<hkbNodeInternalStateInfo>>::operator[](int);
 template hkRefPtr<hkbClientCharacterState>::operator hkbClientCharacterState *() const;
+template hkbLinkedSymbolInfo const * hkRefPtr<hkbLinkedSymbolInfo const>::operator->() const;
+template hkbBehaviorGraphInternalState * hkRefPtr<hkbBehaviorGraphInternalState>::operator->() const;
+template hkbClientCharacterState * hkRefPtr<hkbClientCharacterState>::operator->() const;
+template hkbNodeInternalStateInfo * hkRefPtr<hkbNodeInternalStateInfo>::operator->() const;
 template hkReferencedObject * hkPointerMapCast<hkReferencedObject *, unsigned __int64>::LoadCast(unsigned __int64);
 template void hkArrayBase<hkStringPtr>::_append(hkMemoryAllocator &, hkStringPtr const *, int);
 template void hkArrayBase<hkbBehaviorClientListener *>::_clearAndDeallocate(hkMemoryAllocator &);
@@ -125,3 +133,7 @@ template hkbLinkedSymbolInfo const * hkRefPtr<hkbLinkedSymbolInfo const>::val() 
 template hkbAuxiliaryNodeInfo * hkRefPtr<hkbAuxiliaryNodeInfo>::val() const;
 template hkbBehaviorGraphInternalState * hkRefPtr<hkbBehaviorGraphInternalState>::val() const;
 template hkbClientCharacterState * hkRefPtr<hkbClientCharacterState>::val() const;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+#endif

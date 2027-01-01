@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkbRagdollDriver.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) hkbRagdollControllerSetup;
+class __declspec(dllexport) hkbGeneratorPartitionInfo;
 class __declspec(dllexport) hkbRagdollDriver;
 class __declspec(dllexport) BSIRagdollDriverSingleton;
 class __declspec(dllexport) hkbGeneratorOutput;
@@ -20,12 +21,16 @@ class __declspec(dllexport) hkVector4f;
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/behavior/behavior/driver/ragdoll/hkbragdolldriver.h"
 #include "havok/source/behavior/behavior/generator/hkbgeneratoroutput.h"
+#include "havok/source/behavior/behavior/generator/hkbgeneratorpartitioninfo.h"
 #include "havok/source/behavior/behavior/modifier/ragdoll/hkbworldfrommodelmodedata.h"
 #include "havok/source/behavior/utilities/physics/hkbphysicsbasetypes.h"
 #include "havok/source/behavior/utilities/physics/interface/hkbphysicsinterface.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -119,3 +124,8 @@ template float * hkPadSpu<float *>::val() const;
 template hkbRagdollDriver::KeyframeInfo * hkPadSpu<hkbRagdollDriver::KeyframeInfo *>::val() const;
 template hkQsTransformf * hkPadSpu<hkQsTransformf *>::val() const;
 template hkVector4f * hkPadSpu<hkVector4f *>::val() const;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
+#endif

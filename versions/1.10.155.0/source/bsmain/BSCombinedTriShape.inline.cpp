@@ -36,6 +36,11 @@ template NiPointer<BSTextureArray::StaticTexture> & NiPointer<BSTextureArray::St
 template bool BSTArrayConstIterator<BSCombinedTriShape::WorldData>::operator!=(BSTArrayConstIterator<BSCombinedTriShape::WorldData> const &) const;
 template unsigned int & BSStaticArray<unsigned int>::operator[](unsigned int);
 template BSCombinedTriShape::WorldData & BSTArray<BSCombinedTriShape::WorldData, BSTArrayHeapAllocator>::operator[](unsigned int);
+template BSCombinedTriShape::TextureFileNameArray * BSTSmartPointer<BSCombinedTriShape::TextureFileNameArray, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template BSCombinedTriShape::WorldData const & BSTArrayConstIterator<BSCombinedTriShape::WorldData>::operator*() const;
+template BSCombinedTriShape::WorldData & BSTArrayIterator<BSCombinedTriShape::WorldData>::operator*() const;
+template BSTArrayConstIterator<BSCombinedTriShape::WorldData> & BSTArrayConstIterator<BSCombinedTriShape::WorldData>::operator++();
+template BSTArrayIterator<BSCombinedTriShape::WorldData> & BSTArrayIterator<BSCombinedTriShape::WorldData>::operator++();
 template BSCombinedTriShape::TextureFileNameArray * BSTSmartPointerIntrusiveRefCount<BSCombinedTriShape::TextureFileNameArray>::Acquire(BSCombinedTriShape::TextureFileNameArray *);
 template BSTextureArray::StaticTexture * NiPointer<BSTextureArray::StaticTexture>::Acquire(BSTextureArray::StaticTexture *);
 template unsigned int BSTArray<BSGraphics::Texture *, BSTArrayHeapAllocator>::Add(BSGraphics::Texture *const &);

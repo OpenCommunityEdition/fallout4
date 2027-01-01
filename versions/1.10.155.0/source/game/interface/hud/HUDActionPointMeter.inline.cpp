@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for HUDActionPointMeter.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace GFx { class __declspec(dllexport) Value; } }
 class __declspec(dllexport) HUDDataBase;
 class __declspec(dllexport) HUDComponentBase;
 class __declspec(dllexport) HUDMeter;
@@ -24,6 +25,7 @@ class __declspec(dllexport) HUDMeter;
 #include "game/interface/hud/hudmodes.h"
 #include "game/interface/menus/hudmenu.h"
 #include "game/interface/uimessagedata.h"
+#include "scaleform/gfx/gfx_player.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -118,6 +120,9 @@ template bool BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<ShowingWid
 template BSTEventSink<MeleeAttackJustReleasedEvent> *const & BSTArray<BSTEventSink<MeleeAttackJustReleasedEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<BSTValueRequestEvent<ShowingWideSubtitleEvent>> *const & BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingWideSubtitleEvent>> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<ShowingWideSubtitleEvent> *const & BSTArray<BSTEventSink<ShowingWideSubtitleEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<BSTValueRequestEvent<ShowingWideSubtitleEvent>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ShowingWideSubtitleEvent>> *>::operator*() const;
+template BSGFxShaderFXTarget & std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>>::operator*() const;
+template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ShowingWideSubtitleEvent>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ShowingWideSubtitleEvent>> *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<MeleeAttackJustReleasedEvent> *, BSTEventSink<MeleeAttackJustReleasedEvent> *>::operator()(BSTEventSink<MeleeAttackJustReleasedEvent> *const &, BSTEventSink<MeleeAttackJustReleasedEvent> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<ShowingWideSubtitleEvent>> *, BSTEventSink<BSTValueRequestEvent<ShowingWideSubtitleEvent>> *>::operator()(BSTEventSink<BSTValueRequestEvent<ShowingWideSubtitleEvent>> *const &, BSTEventSink<BSTValueRequestEvent<ShowingWideSubtitleEvent>> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<ShowingWideSubtitleEvent> *, BSTEventSink<ShowingWideSubtitleEvent> *>::operator()(BSTEventSink<ShowingWideSubtitleEvent> *const &, BSTEventSink<ShowingWideSubtitleEvent> *const &) const;

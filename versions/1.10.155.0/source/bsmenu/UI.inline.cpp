@@ -1,5 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for UI.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) BlurEvent;
+class __declspec(dllexport) MenuModeChangeEvent;
+class __declspec(dllexport) MenuOpenCloseEvent;
 class __declspec(dllexport) IMenu;
 
 #include <memory>
@@ -136,6 +139,28 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, UIMenuEnt
 template Scaleform::Ptr<IMenu> & BSTArray<Scaleform::Ptr<IMenu>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template Scaleform::Ptr<IMenu> const & BSTArray<Scaleform::Ptr<IMenu>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template Scaleform::Ptr<IMenu>::operator IMenu *() const;
+template Scaleform::Ptr<IMenu> const * BSTArrayConstIterator<Scaleform::Ptr<IMenu>>::operator->() const;
+template IMenu * Scaleform::Ptr<IMenu>::operator->() const;
+template Scaleform::Ptr<IMenu> const & BSTArrayConstIterator<Scaleform::Ptr<IMenu>>::operator*() const;
+template BSTEventSink<BlurEvent> *& BSTArrayIterator<BSTEventSink<BlurEvent> *>::operator*() const;
+template BSTEventSink<UIAdvanceMenusFunctionCompleteEvent> *& BSTArrayIterator<BSTEventSink<UIAdvanceMenusFunctionCompleteEvent> *>::operator*() const;
+template BSTEventSink<MenuModeChangeEvent> *& BSTArrayIterator<BSTEventSink<MenuModeChangeEvent> *>::operator*() const;
+template BSTEventSink<MenuModeCounterChangedEvent> *& BSTArrayIterator<BSTEventSink<MenuModeCounterChangedEvent> *>::operator*() const;
+template BSTEventSink<MenuOpenCloseEvent> *& BSTArrayIterator<BSTEventSink<MenuOpenCloseEvent> *>::operator*() const;
+template Scaleform::Ptr<IMenu> & BSTArrayIterator<Scaleform::Ptr<IMenu>>::operator*() const;
+template std::unique_ptr<UIMessage, std::default_delete<UIMessage>> & BSTArrayIterator<std::unique_ptr<UIMessage, std::default_delete<UIMessage>>>::operator*() const;
+template BSTArrayConstIterator<Scaleform::Ptr<IMenu>> & BSTArrayConstIterator<Scaleform::Ptr<IMenu>>::operator++();
+template BSTArrayIterator<BSTEventSink<BlurEvent> *> & BSTArrayIterator<BSTEventSink<BlurEvent> *>::operator++();
+template BSTArrayIterator<BSTEventSink<UIAdvanceMenusFunctionCompleteEvent> *> & BSTArrayIterator<BSTEventSink<UIAdvanceMenusFunctionCompleteEvent> *>::operator++();
+template BSTArrayIterator<BSTEventSink<MenuModeChangeEvent> *> & BSTArrayIterator<BSTEventSink<MenuModeChangeEvent> *>::operator++();
+template BSTArrayIterator<BSTEventSink<MenuModeCounterChangedEvent> *> & BSTArrayIterator<BSTEventSink<MenuModeCounterChangedEvent> *>::operator++();
+template BSTArrayIterator<BSTEventSink<MenuOpenCloseEvent> *> & BSTArrayIterator<BSTEventSink<MenuOpenCloseEvent> *>::operator++();
+template BSTArrayIterator<Scaleform::Ptr<IMenu>> & BSTArrayIterator<Scaleform::Ptr<IMenu>>::operator++();
+template BSTArrayIterator<std::unique_ptr<UIMessage, std::default_delete<UIMessage>>> & BSTArrayIterator<std::unique_ptr<UIMessage, std::default_delete<UIMessage>>>::operator++();
+template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, UIMenuEntry, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, UIMenuEntry, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, UIMenuEntry, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, UIMenuEntry, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();
+template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, UIMenuEntry, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, UIMenuEntry, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator const & BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, UIMenuEntry, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, UIMenuEntry, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::operator++();
+template BSTArrayConstIterator<Scaleform::Ptr<IMenu>> & BSTArrayConstIterator<Scaleform::Ptr<IMenu>>::operator--();
+template BSTArrayIterator<Scaleform::Ptr<IMenu>> & BSTArrayIterator<Scaleform::Ptr<IMenu>>::operator--();
 template bool ArrayEqualFunctor<Scaleform::Ptr<IMenu>, Scaleform::Ptr<IMenu>>::operator()(Scaleform::Ptr<IMenu> const &, Scaleform::Ptr<IMenu> const &) const;
 template unsigned int BSTArray<Scaleform::Ptr<IMenu>, BSScrapArrayAllocator>::Add(Scaleform::Ptr<IMenu> const &);
 template unsigned int BSTArray<Scaleform::Ptr<IMenu>, BSTArrayHeapAllocator>::Add(Scaleform::Ptr<IMenu> const &);

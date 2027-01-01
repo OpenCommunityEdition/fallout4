@@ -23,6 +23,8 @@ template BSTArrayConstIterator<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> 
 template BSTArrayIterator<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *>::~BSTArrayIterator();
 template bool BSTArrayConstIterator<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *> const &) const;
 template BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *const & BSTArray<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *& BSTArrayIterator<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *> & BSTArrayIterator<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *, BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *>::operator()(BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *const &, BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *const &) const;
 template unsigned int BSTArray<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *const &);
 template unsigned int BSTArray<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *, BSTArrayHeapAllocator>::AddUninitialized();

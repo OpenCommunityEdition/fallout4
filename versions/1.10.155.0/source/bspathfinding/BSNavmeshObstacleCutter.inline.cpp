@@ -2,11 +2,13 @@
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) BSNavmeshEdgeHandle;
 struct __declspec(dllexport) BSNavmeshTriHandle;
+class __declspec(dllexport) BSNavmeshCoverEdge;
 
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bspathfinding/bsnavmeshcoveredge.h"
 #include "bspathfinding/bsnavmeshhandles.h"
 #include "bspathfinding/bsnavmeshobstaclecutter.local.h"
 #include "bspathfinding/bsnavmeshobstacledata.h"
@@ -46,6 +48,7 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<BSNavmeshEdgeHandle, u
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSNavmeshEdgeHandle, unsigned short, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSNavmeshEdgeHandle>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSNavmeshEdgeHandle, unsigned short, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator!=(BSTScatterTableBase<BSTScatterTableTraits<BSNavmeshEdgeHandle, unsigned short, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSNavmeshEdgeHandle>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSNavmeshEdgeHandle, unsigned short, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &) const;
 template ObstacleCoverEdgeSegment & BSTArray<ObstacleCoverEdgeSegment, BSScrapArrayAllocator>::operator[](unsigned int);
 template ObstacleCoverEdgeSegment const & BSTArray<ObstacleCoverEdgeSegment, BSScrapArrayAllocator>::operator[](unsigned int) const;
+template BSTScatterTableBase<BSTScatterTableTraits<BSNavmeshEdgeHandle, unsigned short, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSNavmeshEdgeHandle>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSNavmeshEdgeHandle, unsigned short, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<BSNavmeshEdgeHandle, unsigned short, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSNavmeshEdgeHandle>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSNavmeshEdgeHandle, unsigned short, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, NiPointer<BSNavmeshObstacleData>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, NiPointer<BSNavmeshObstacleData>, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor::operator()(unsigned short const &, NiPointer<BSNavmeshObstacleData> const &) const;
 template BSTScatterTableEntry<BSNavmeshEdgeHandle, unsigned short, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSNavmeshEdgeHandle, unsigned short, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 template BSTScatterTableBase<BSTScatterTableTraits<BSNavmeshEdgeHandle, unsigned short, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSNavmeshEdgeHandle>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSNavmeshEdgeHandle, unsigned short, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator BSTScatterTableBase<BSTScatterTableTraits<BSNavmeshEdgeHandle, unsigned short, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSNavmeshEdgeHandle>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSNavmeshEdgeHandle, unsigned short, ::BSTScatterTableDefaultKVStorage>>, 8>>::BeginImpl() const;

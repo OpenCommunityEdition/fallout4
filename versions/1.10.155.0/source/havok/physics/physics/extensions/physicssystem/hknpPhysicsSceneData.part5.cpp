@@ -392,31 +392,6 @@ Segment_141f93e60* hknpPhysicsSceneData_getBodySystem(SegmentList_141f93e60* lis
 }
 }   // namespace f4m_141f93e60
 
-// @f4 0x141f93fe0
-// hknpRefWorldCinfo::hknpRefWorldCinfo   hknpphysicsscenedata.h:25
-namespace f4m_141f93ff0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    unsigned int m8; // +0x8
-    uint8_t padc[0x4];
-    unsigned char m10; // +0x10
-};
-
-extern unsigned char DAT_142e91ec0[];
-void hknpWorldCinfo_ctor(void*);
-
-void* hknpRefWorldCinfo_ctor(Object* apArg1)
-{
-    apArg1->m8 = 0xffff0001;
-    apArg1->m0 = DAT_142e91ec0;
-    hknpWorldCinfo_ctor(&apArg1->m10);
-    return apArg1;
-}
-}   // namespace f4m_141f93ff0
-
 // @f4 0x141f94210
 // hknpPhysicsSceneData::`scalar deleting destructor'
 namespace f4m_141f94220 {

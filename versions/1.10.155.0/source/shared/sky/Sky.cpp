@@ -2,6 +2,8 @@
 #include "bsmain/xinisetting.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/sky/sky.h"
+#include "shared/sky/sky.local.h"
+#include "shared/tesforms/objects/tesobject.h"
 
 SettingT<GameSettingCollection> fMasserAngleFadeStart("fMasserAngleFadeStart", 5.0f);
 SettingT<GameSettingCollection> fMasserAngleFadeEnd("fMasserAngleFadeEnd", 10.0f);
@@ -38,3 +40,5 @@ SettingT<INISettingCollection> fWindInteriorCellSpeed("fWindInteriorCellSpeed:We
 SettingT<INISettingCollection> fWindInteriorCellTurbulence("fWindInteriorCellTurbulence:Weather", 0.1f);
 SettingT<GameSettingCollection> fWeatherDurationMin("fWeatherDurationMin", 1.0f);
 SettingT<GameSettingCollection> fWeatherDurationMax("fWeatherDurationMax", 23.0f);
+
+SkyStaticFindFunctor::SkyStaticFindFunctor(const TESBoundObject &arTargetObj) : rTargetObj(arTargetObj), bFound(false) {}

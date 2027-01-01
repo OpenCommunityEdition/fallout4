@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) hclInstantiationInput;
 class __declspec(dllexport) hclInstantiationUtil;
+class __declspec(dllexport) hkBitField;
 class __declspec(dllexport) hclBuffer;
 class __declspec(dllexport) hclTransformSet;
 class __declspec(dllexport) NiMatrix3;
@@ -66,6 +67,7 @@ template BSTObjectArena<BSClothUtils::BSInstantiationUtil::Mesh, BSTObjectArenaS
 template hkArray<unsigned short, hkContainerTempAllocator>::hkArray();
 template hkArray<hclTransformSetUsage::TransformTracker, hkContainerHeapAllocator>::hkArray();
 template hkArrayBase<hclTransformSetUsage::TransformTracker>::hkArrayBase();
+template hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator>>>::hkBitFieldBase(hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator>>> const &);
 template BSTObjectArena<BSClothUtils::BSInstantiationUtil::Mesh, BSTObjectArenaScrapAlloc, 32>::Page::Page(BSTObjectArena<BSClothUtils::BSInstantiationUtil::Mesh, BSTObjectArenaScrapAlloc, 32>::Page **&);
 template BSTArray<BSClothUtils::BSTransformSet::DeformationBone, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<NiPoint3A, BSTArrayHeapAllocator>::~BSTArray();
@@ -87,6 +89,10 @@ template hclTransformSetDefinition const *const & hkArrayBase<hclTransformSetDef
 template hclClothState::TransformSetAccess const & hkArrayBase<hclClothState::TransformSetAccess>::operator[](int) const;
 template hclTransformSetUsage::TransformTracker & hkArrayBase<hclTransformSetUsage::TransformTracker>::operator[](int);
 template hclTransformSetUsage::TransformTracker const & hkArrayBase<hclTransformSetUsage::TransformTracker>::operator[](int) const;
+template unsigned short & BSTArrayIterator<unsigned short>::operator*() const;
+template BSClothUtils::BSTransformSet::DeformationBone & BSTArrayIterator<BSClothUtils::BSTransformSet::DeformationBone>::operator*() const;
+template BSTArrayIterator<unsigned short> & BSTArrayIterator<unsigned short>::operator++();
+template BSTArrayIterator<BSClothUtils::BSTransformSet::DeformationBone> & BSTArrayIterator<BSClothUtils::BSTransformSet::DeformationBone>::operator++();
 template unsigned int hkAlgorithm::eq<unsigned short>::operator()(unsigned short const &, unsigned short const &);
 template unsigned int hkAlgorithm::less<unsigned short>::operator()(unsigned short const &, unsigned short const &);
 template unsigned int BSTArray<BSDynamicTriShape *, BSScrapArrayAllocator>::Add(BSDynamicTriShape *&&);

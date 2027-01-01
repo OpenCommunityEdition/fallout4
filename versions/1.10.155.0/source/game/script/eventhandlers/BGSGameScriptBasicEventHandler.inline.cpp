@@ -25,6 +25,16 @@
 #include "shared/tesforms/character/tesquest.h"
 #include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesobjectrefr_events.h"
+#ifdef BETAVERSION
+#include "bsscript/bsscriptobject.h"
+#include "bssystem/bstsmartpointer.h"
+#include "shared/ai/actorvalue.h"
+#include "shared/formcomponents/tesform.h"
+#include "shared/tesforms/character/bgskeyword.h"
+#include "shared/tesforms/objects/bgsmod_object.h"
+#include "shared/tesforms/world/bgslocation.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
+#endif
 
 template std::_Func_impl<std::_Callable_obj<GameScript::SingleSimpleArgument<bool>, 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Func_impl(std::_Callable_obj<GameScript::SingleSimpleArgument<bool>, 0> &, BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_obj<GameScript::SingleSimpleArgument<bool>, 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>> const &);
 template std::_Callable_base<GameScript::SingleSimpleArgument<bool>, 0>::_Callable_base(GameScript::SingleSimpleArgument<bool> &);
@@ -116,3 +126,18 @@ template std::_Func_base<bool, BSScrapArray<BSScript::Variable> &, std::_Nil, st
 template type_info const & std::_Func_impl<std::_Callable_obj<GameScript::SingleSimpleArgument<bool>, 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Target_type() const;
 template void BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_obj<GameScript::SingleSimpleArgument<bool>, 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>::deallocate(std::_Func_impl<std::_Callable_obj<GameScript::SingleSimpleArgument<bool>, 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> *, unsigned __int64);
 template void BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_obj<GameScript::SingleSimpleArgument<bool>, 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>::destroy(std::_Func_impl<std::_Callable_obj<GameScript::SingleSimpleArgument<bool>, 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> *);
+
+#ifdef BETAVERSION
+BSScript::Variable (*pBSScript_Internal_CreateVarFromValue_TESForm)(const TESForm *, BSScript::IVirtualMachine &) = &BSScript::Internal::CreateVarFromValue<TESForm>;
+BSScript::Variable (*pBSScript_Internal_CreateVarFromValue_BGSMod_Attachment_Mod)(const BGSMod::Attachment::Mod *, BSScript::IVirtualMachine &) = &BSScript::Internal::CreateVarFromValue<BGSMod::Attachment::Mod>;
+BSScript::Variable (*pBSScript_Internal_CreateVarFromValue_BGSLocation)(const BGSLocation *, BSScript::IVirtualMachine &) = &BSScript::Internal::CreateVarFromValue<BGSLocation>;
+BSScript::Variable (*pBSScript_Internal_CreateVarFromValue_TESObjectREFR)(const TESObjectREFR *, BSScript::IVirtualMachine &) = &BSScript::Internal::CreateVarFromValue<TESObjectREFR>;
+BSScript::Variable (*pBSScript_Internal_CreateVarFromValue_ActorValueInfo)(const ActorValueInfo *, BSScript::IVirtualMachine &) = &BSScript::Internal::CreateVarFromValue<ActorValueInfo>;
+BSScript::Variable (*pBSScript_Internal_CreateVarFromValue_BGSKeyword)(const BGSKeyword *, BSScript::IVirtualMachine &) = &BSScript::Internal::CreateVarFromValue<BGSKeyword>;
+void (*pBSScript_Internal_BindCObject_TESForm)(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &, const TESForm *, const BSScript::IObjectHandlePolicy &, BSScript::IVirtualMachine &) = &BSScript::Internal::BindCObject<TESForm>;
+void (*pBSScript_Internal_BindCObject_BGSMod_Attachment_Mod)(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &, const BGSMod::Attachment::Mod *, const BSScript::IObjectHandlePolicy &, BSScript::IVirtualMachine &) = &BSScript::Internal::BindCObject<BGSMod::Attachment::Mod>;
+void (*pBSScript_Internal_BindCObject_BGSLocation)(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &, const BGSLocation *, const BSScript::IObjectHandlePolicy &, BSScript::IVirtualMachine &) = &BSScript::Internal::BindCObject<BGSLocation>;
+void (*pBSScript_Internal_BindCObject_TESObjectREFR)(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &, const TESObjectREFR *, const BSScript::IObjectHandlePolicy &, BSScript::IVirtualMachine &) = &BSScript::Internal::BindCObject<TESObjectREFR>;
+void (*pBSScript_Internal_BindCObject_ActorValueInfo)(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &, const ActorValueInfo *, const BSScript::IObjectHandlePolicy &, BSScript::IVirtualMachine &) = &BSScript::Internal::BindCObject<ActorValueInfo>;
+void (*pBSScript_Internal_BindCObject_BGSKeyword)(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &, const BGSKeyword *, const BSScript::IObjectHandlePolicy &, BSScript::IVirtualMachine &) = &BSScript::Internal::BindCObject<BGSKeyword>;
+#endif

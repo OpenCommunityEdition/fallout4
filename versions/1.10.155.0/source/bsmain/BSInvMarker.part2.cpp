@@ -495,54 +495,6 @@ void CreateNS_BSInvMarker_Create(void)
 }
 }   // namespace f4m_141cfcbe0
 
-// @f4 0x141cfcc50
-// BSInvMarker::`scalar deleting destructor'
-namespace f4m_141cfcc60 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// The base class destructor, called on this object.
-void NiExtraData_dtor(void* object);
-
-// src: RTTI (BSInvMarker, vtable slot 0 is its scalar deleting destructor)
-class BSInvMarker
-{
-public:
-	virtual ~BSInvMarker() { NiExtraData_dtor(this); }
-
-	void* BSInvMarker_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* BSInvMarker::BSInvMarker_scalar_deleting_destructor(unsigned int flags)
-{
-	this->BSInvMarker::~BSInvMarker();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_141cfcc60
-
-// @f4 0x141cfccb0
-// BSInvMarker::GetRTTI   bsinvmarker.h:96
-namespace f4m_141cfccc0 {
-class NiRTTI;
-class BSInvMarker;
-extern const NiRTTI BSInvMarker_ms_RTTI;
-
-// src: RTTI identifies the receiver of BSInvMarker_GetRTTI_f. The modding community identifies slot 2 as GetRTTI.
-const NiRTTI* BSInvMarker_GetRTTI(const BSInvMarker*)
-{
-    return &BSInvMarker_ms_RTTI;
-}
-}   // namespace f4m_141cfccc0
-
 // @f4 0x141cfccc0
 // BSInvMarker::SetMark   bsinvmarker.h:112
 namespace f4m_141cfccd0 {
@@ -577,23 +529,6 @@ void BSInvMarker_SetMark(Object* apThis, Arg1* apArg1)
 	apThis->u18 = v0;
 }
 }   // namespace f4m_141cfccd0
-
-// @f4 0x141cfcce0
-// BSInvMarker::Tag   bsinvmarker.h:106
-namespace f4m_141cfccf0 {
-extern char BSInvMarker_TagS;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSInvMarker_Tag() const;
-};
-
-const void* BGSProcedureRangeExecState::BSInvMarker_Tag() const
-{
-    return &BSInvMarker_TagS;
-}
-}   // namespace f4m_141cfccf0
 
 // @f4 0x142af58b0
 // `dynamic initializer for 'BSInvMarker::TagS''   bsinvmarker.cpp:28

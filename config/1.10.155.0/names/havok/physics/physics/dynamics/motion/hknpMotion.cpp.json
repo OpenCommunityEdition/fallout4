@@ -17,7 +17,6 @@
 "?buildEffMassMatrixAt@hknpMotion@f4m_14174ef80@@QEBAXAEBVhkVector4f@@AEAVhkMatrix3f@@@Z": "?buildEffMassMatrixAt@hknpMotion@@QEBAXAEBVhkVector4f@@AEAVhkMatrix3f@@@Z",
 "?getInertiaWorld@hknpMotion@f4m_14174ebb0@@QEBAXAEAVhkMatrix3f@@@Z": "?getInertiaWorld@hknpMotion@@QEBAXAEAVhkMatrix3f@@@Z",
 "?getPointVelocity@hknpMotion@f4m_14174ed00@@QEBAXAEBVhkVector4f@@AEAV3@@Z": "?getPointVelocity@hknpMotion@@QEBAXAEBVhkVector4f@@AEAV2@@Z",
-"?hkMath_quadReciprocal@f4m_14174e8b0@@YA?AT__m128@@PEBT2@@Z": "hkMath::quadReciprocal",
 "?hkMath_quadReciprocalSquareRoot@f4m_14174e8d0@@YA?AT__m128@@PEBUVector4@1@@Z": "hkMath::quadReciprocalSquareRoot",
 "?hkMatrix3f_setMulInverse@f4m_14174eb20@@YAXPEAXPEBUMatrix_14174eb20@1@1@Z": "?setMulInverse@hkMatrix3f@@QEAAXAEBV1@AEBVhkRotationf@@@Z",
 "?hkRotationf_set@f4m_14174eb20@@YAXPEAXPEBX@Z": "?set@hkRotationf@@QEAAXAEBVhkQuaternionf@@@Z",

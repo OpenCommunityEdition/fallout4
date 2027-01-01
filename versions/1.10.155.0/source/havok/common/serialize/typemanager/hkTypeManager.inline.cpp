@@ -17,6 +17,13 @@ class __declspec(dllexport) hkTypeManager;
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
 #include "havok/source/common/base/container/pointermultimap/hkmultimap.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template hkTypeManager::Type * hkPointerMultiMap<unsigned int, hkTypeManager::Type *>::LoadCast<hkTypeManager::Type *>(unsigned __int64);
 template unsigned __int64 hkPointerMultiMap<unsigned int, hkTypeManager::Type *>::StoreCast<unsigned int>(unsigned int);
 template unsigned __int64 hkPointerMultiMap<unsigned int, hkTypeManager::Type *>::StoreCast<hkTypeManager::Type *>(hkTypeManager::Type *);
@@ -68,6 +75,7 @@ template hkBool hkMultiMap<unsigned __int64, unsigned __int64, hkMultiMapOperati
 template unsigned int hkMultiMapOperations<unsigned __int64>::isValid(unsigned __int64);
 template hkBool hkPointerMultiMap<unsigned int, hkTypeManager::Type *>::isValid(Dummy *) const;
 template hkBool hkStringMap<hkTypeManager::Type *, hkContainerHeapAllocator>::isValid(Dummy *) const;
+template struct Emit<hkBool (hkTypeManager::Type::*)() const, &hkTypeManager::Type::isValid>;
 template void hkArray<hkTypeManager::Type *, hkContainerHeapAllocator>::pushBack(hkTypeManager::Type *const &);
 template hkResult hkPointerMultiMap<unsigned int, hkTypeManager::Type *>::remove(unsigned int, hkTypeManager::Type *);
 template hkResult hkStorageStringMap<hkTypeManager::Type *, hkContainerHeapAllocator>::remove(char const *);

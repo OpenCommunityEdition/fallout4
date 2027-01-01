@@ -212,32 +212,6 @@ bool lambda_4de0ea8d(void* const& item)
 }
 }   // namespace f4m_140833fc0
 
-// @f4 0x140834200
-// BSAlignBoneModifierInterface::`scalar deleting destructor'
-namespace f4m_140834210 {
-extern void* DAT_145a59060;
-extern const void* const DAT_142d073a8[];
-void BSIAlignBoneModifierSingleton_dtor(void* object);
-extern unsigned char DAT_1438cc980[];
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
-
-// src: RTTI BSAlignBoneModifierInterface; REASONED; destroys the object and conditionally releases its storage.
-void* DeleteBSAlignBoneModifierInterface(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = DAT_142d073a8;
-    DAT_145a59060 = nullptr;
-    BSIAlignBoneModifierSingleton_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140834210
-
 // @f4 0x140834340
 // NI2HKNS   bhkconvert.h:449
 #pragma push_macro("hkSse_floatHalf")

@@ -1,11 +1,23 @@
 #include "bsmain/xinisetting.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/bsflattenedbonetree.h"
+#include "gamebryo/corelibs/nimain/bsflattenedbonetree.local.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
 SettingT<INISettingCollection> bUseFlattenedBoneTree("bUseFlattenedBoneTree:Debug", true);
+
+namespace {
+
+void ChildBoneAccum::AddChild(int aChildIndex) {
+    unsigned short usChildCount = uiChildCount;
+    uiChildCount = usChildCount + 1;
+    if (usChildCount == 0)
+        iFirstChild = aChildIndex;
+}
+
+}  // namespace
 
 void BSFlattenedBoneTree::UpdateDownwardPass(NiUpdateData &arUpdateData, unsigned int auFlags) {
     AttachDeferredNodes();

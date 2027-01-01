@@ -3032,17 +3032,6 @@ bool lambda_9ebca2b1_op_call(const uint32_t& key, void* const& item)
 }
 }   // namespace f4m_1401c57e0
 
-// @f4 0x1401c5840
-// <lambda_fe292b1845a15aea88efb76a31f23f2d>::<lambda_fe292b1845a15aea88efb76a31f23f2d>   bsqueuedresourcecollection.h:216
-namespace f4m_1401c5850 {
-// Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_fe292b18_ctor(unsigned int* self, const unsigned int* source)
-{
-    *self = *source;
-    return self;
-}
-}   // namespace f4m_1401c5850
-
 // @f4 0x1401c5850
 // <lambda_fe292b1845a15aea88efb76a31f23f2d>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_1401c5860 {
@@ -3059,23 +3048,6 @@ bool lambda_fe292b18_op_call(const uint32_t& key, void* const& item)
     return false;
 }
 }   // namespace f4m_1401c5860
-
-// @f4 0x1401c58d0
-// <lambda_64070ba24c208f6540ceb4df85be8ad6>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1401c58e0 {
-extern void* DAT_1458cd0a0;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_64070ba2_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1458cd0a0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1401c58e0
 
 // @f4 0x1401c5a50
 // <lambda_f7787319766fa6308afeebc3ed898815>::operator()   bsqueuedresourcecollection.h:251
@@ -3160,34 +3132,6 @@ bool lambda_0e1d8e7b(ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_1401c5b20
-
-// @f4 0x1401c5b90
-// <lambda_39cb396ce92d4a04313af07ec5aff8f1>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1401c5ba0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_39cb396c_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1401c5ba0
 
 // @f4 0x1401c5d20
 // <lambda_e8e6ca5966f092b0f919d9da797bb8b6>::operator()   bgsobjectinstanceextra.h:177
@@ -3301,44 +3245,6 @@ extern "C" bool BipedAnim_CollectBipedAnimationProjects(void* self, void* arg)
     return found;
 }
 }   // namespace f4m_1401c5fb0
-
-// @f4 0x1401c60f0
-// Find<BGSObjectInstance,ArrayEqualFunctor<BGSObjectInstance,BGSObjectInstance>,BSTArrayHeapAllocator,BGSObjectInstance>   bstarrayalg.h:197
-namespace f4m_1401c6100 {
-struct Entry
-{
-    uint64_t first;
-    uint64_t second;
-};
-
-struct Container
-{
-    Entry* entries;
-    uint8_t unknown008[0x8];
-    uint32_t count;
-};
-
-struct SearchValue
-{
-    uint64_t first;
-    uint64_t second;
-};
-
-int Find_f(Container* object, SearchValue* target, uint32_t startIndex)
-{
-    uint32_t count = object->count;
-    int result = -1;
-    for (; startIndex < count; ++startIndex)
-    {
-        if (result != -1)
-            break;
-        if (target->first == object->entries[startIndex].first &&
-            target->second == object->entries[startIndex].second)
-            result = startIndex;
-    }
-    return result;
-}
-}   // namespace f4m_1401c6100
 
 // @f4 0x1401c6140
 // BSTArray<NiAVObject const *,BSTArrayHeapAllocator>::ForEach<<lambda_626d76149994807d5485aae6653c556a> >   bstarray.h:712
@@ -4129,82 +4035,6 @@ void BGSObjectInstanceExtra_1401c6590::BGSObjectInstanceExtra_ForEachModIndexDat
     }
 }
 }   // namespace f4m_1401c6590
-
-// @f4 0x1401c6860
-// IsInArray<BGSObjectInstance,ArrayEqualFunctor<BGSObjectInstance,BGSObjectInstance>,BSTArrayHeapAllocator,BGSObjectInstance>   bstarrayalg.h:305
-namespace f4m_1401c6870 {
-// An entry of the local form ID table: two 64-bit words compared as a unit.
-struct ScopeEntry {
-    uint64_t low;
-    uint64_t high;
-};
-
-// Table of scope entries with the element count in the functor vtable slot
-// that follows the allocator pointer.
-struct ScopeTable {
-    ScopeEntry* entries;
-    uint64_t unused;
-    uint32_t size;
-};
-
-// Returns true when no entry of the table matches the given 16-byte key.
-bool IsInArray_f(ScopeTable* table, const ScopeEntry* key) {
-    uint32_t index = 0;
-    uint32_t found = 0xFFFFFFFF;
-    for (; index < table->size && found == 0xFFFFFFFF; ++index) {
-        const ScopeEntry& entry = table->entries[index];
-        if (key->low == entry.low && key->high == entry.high) {
-            found = index;
-        }
-    }
-    return found != 0xFFFFFFFF;
-}
-}   // namespace f4m_1401c6870
-
-// @f4 0x1401c68c0
-// IsInArray<BGSObjectInstance,BSTArrayHeapAllocator,BGSObjectInstance>   bstarrayalg.h:310
-namespace f4m_1401c68d0 {
-struct BindingKey
-{
-    const void* handler;
-    const void* context;
-
-    bool operator==(const BindingKey& other) const
-    {
-        return handler == other.handler && context == other.context;
-    }
-};
-
-struct BindingArray
-{
-    const BindingKey* entries;
-    void* allocator;
-    uint32_t count;
-};
-
-bool IsInArray_2(const BindingArray* bindings, const BindingKey& key)
-{
-    uint32_t index = 0;
-    uint32_t found = uint32_t(-1);
-    const uint32_t count = bindings->count;
-    if (count)
-    {
-        size_t byteOffset = 0;
-        do
-        {
-            if (found != uint32_t(-1))
-                break;
-            const BindingKey* entry = reinterpret_cast<const BindingKey*>(
-                reinterpret_cast<const uint8_t*>(bindings->entries) + byteOffset);
-            if (key == *entry)
-                found = index;
-            ++index;
-            byteOffset += sizeof(BindingKey);
-        } while (index < count);
-    }
-    return found != uint32_t(-1);
-}
-}   // namespace f4m_1401c68d0
 
 // @f4 0x1401c6920
 // BSVisit::TraverseScenegraphAVObjects<<lambda_170789d241c91d9361aaaea80beb7801> >   bsnodevisitation.h:431
@@ -5120,60 +4950,6 @@ void BSModelDB::HandleListHead::Clear()
     }
 }
 }   // namespace f4m_1401c85b0
-
-// @f4 0x1401c8eb0
-// NiCloningProcess::SetScale   nicloningprocess.h:163
-namespace f4m_1401c8ec0 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x68];
-	float f68;
-	float f6c;
-	float f70;
-};
-
-
-
-void NiCloningProcess_SetScale(Object* apThis, float afArg1)
-{
-	apThis->f70 = afArg1;
-	apThis->f6c = afArg1;
-	apThis->f68 = afArg1;
-}
-}   // namespace f4m_1401c8ec0
-
-// @f4 0x1401c8f00
-// TESRace::UseBipedObjectFor1stPerson   tesrace.h:586
-namespace f4m_1401c8f10 {
-// The interface held at 0x68 (virtual 0x38).
-class FUN_1401c8f10_Interface
-{
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();    virtual void Run();
-};
-
-// Reasoned: forwards to the interface member at 0x68.
-struct FUN_1401c8f10_Owner
-{
-    void TESRace_UseBipedObjectFor1stPerson();
-
-    uint8_t           unk00[0x68];
-    FUN_1401c8f10_Interface part; // 0x68
-};
-
-void FUN_1401c8f10_Owner::TESRace_UseBipedObjectFor1stPerson()
-{
-    part.Run();
-}
-}   // namespace f4m_1401c8f10
 
 // @f4 0x1429af5b0
 // `dynamic initializer for 'AmmoWornKeyword''   bipedanim.cpp:968

@@ -838,45 +838,6 @@ void* BSTArray_scalar_deleting_destructor(ArrayObject* object, uint32_t flags)
 }
 }   // namespace f4m_1407d5610
 
-// @f4 0x1407d5c90
-// BSTArray<BSSoundHandle,BSTArrayHeapAllocator>::InitialSetup   bstarray.inl:1495
-namespace f4m_1407d5ca0 {
-class BSSoundHandle {
-public:
-    BSSoundHandle() : uiSoundID(0xFFFFFFFF), bAssumeSuccess(false), uiState(0) {}
-
-    uint32_t uiSoundID;
-    bool bAssumeSuccess;
-    uint8_t uiState;
-};
-
-bool BSTArrayBase_InitialReserve(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& functor, uint32_t reserveSize, uint32_t itemSize);
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-private:
-    bool InitialSetup(unsigned int aiReserveSize, unsigned int aiInitialSize);
-};
-
-// src: PC_PDB_2019 0x1407d5ca0
-template <class T, class Allocator>
-bool BSTArray<T, Allocator>::InitialSetup(unsigned int aiReserveSize, unsigned int aiInitialSize) {
-    size = 0;
-    BSTArrayAllocatorFunctor<Allocator> functor(this);
-    bool ok = BSTArrayBase_InitialReserve(this, functor, aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize, sizeof(T));
-    if (ok && aiInitialSize > 0) {
-        T* items = static_cast<T*>(data);
-        for (uint32_t i = 0; i < aiInitialSize; ++i) {
-            new (&items[i]) T();
-        }
-        size = aiInitialSize;
-    }
-    return ok;
-}
-
-template bool BSTArray<BSSoundHandle, BSTArrayHeapAllocator>::InitialSetup(unsigned int, unsigned int);
-}   // namespace f4m_1407d5ca0
-
 // @f4 0x142a67ed0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
 namespace f4m_142a67ee0 {

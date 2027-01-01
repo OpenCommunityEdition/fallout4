@@ -2412,37 +2412,6 @@ bool lambda_ee9bf4be(EventSink* sink)
 }
 }   // namespace f4m_140b96f10
 
-// @f4 0x140b96fe0
-// <lambda_11da5daabeed9feb5e24081bc7b8c0a6>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140b96ff0 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force_2(void* database, void** handle);
-
-bool lambda_11da5daa_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_2(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_140b96ff0
-
-// @f4 0x140b97000
-// <lambda_11da5daabeed9feb5e24081bc7b8c0a6>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140b97010 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1458d0800;
-void BSResource_EntryDB_Force_2(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_11da5daa(EventSink* sink)
-{
-    BSResource_EntryDB_Force_2(DAT_1458d0800, sink);
-    return true;
-}
-}   // namespace f4m_140b97010
-
 // @f4 0x140b97080
 // BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTArrayHeapAllocator>::ForEach<<lambda_08aa2a5fb03995d5639ea50397b2ee94> >   bstarray.h:700
 namespace f4m_140b97090 {

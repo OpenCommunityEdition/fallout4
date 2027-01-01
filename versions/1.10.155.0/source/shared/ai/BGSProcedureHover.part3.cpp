@@ -1174,55 +1174,6 @@ void* BGSProcedureHoverExecState_scalar_deleting_destructor(Object* apArg1, int 
 }
 }   // namespace f4m_1406e6c20
 
-// @f4 0x1406e6d90
-// IMovementState::IsHovering   imovementstate.h:113
-namespace f4m_1406e6da0 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-};
-
-
-void IMovementState_IsHovering(Object* apArg1)
-{
-    apArg1->vf32();
-}
-}   // namespace f4m_1406e6da0
-
 // @f4 0x142a5cb60
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142a5cb70 {

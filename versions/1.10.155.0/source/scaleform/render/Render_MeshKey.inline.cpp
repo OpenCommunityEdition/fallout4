@@ -1,7 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Render_MeshKey.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-namespace Scaleform { namespace Render { class __declspec(dllexport) MeshKeySet; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) MeshKey; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) MeshKeySet; } }
 
 #include "scaleform/kernel/sf_atomic.h"
 #include "scaleform/kernel/sf_list.h"
@@ -11,6 +11,7 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) MeshKey; } 
 #include "scaleform/render/render_meshkey.h"
 #include "scaleform/render/render_primitive.h"
 
+template Scaleform::Render::MeshKey * Scaleform::Construct<Scaleform::Render::MeshKey>(void *);
 template Scaleform::List<Scaleform::Render::MeshKey, Scaleform::Render::MeshKey>::List();
 template Scaleform::Ptr<Scaleform::Render::MeshKeyManager>::Ptr(Scaleform::Render::MeshKeyManager *);
 template void * Scaleform::NewOverrideBase<65>::operator new(unsigned __int64, Scaleform::MemoryHeap *);

@@ -120,6 +120,12 @@ template bool BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<HasHUDMess
 template bool BSTArrayConstIterator<BSTEventSink<HUDMessageDisplayDataEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<HUDMessageDisplayDataEvent> *> const &) const;
 template BSTEventSink<HUDInventoryChangeMessageEvent> *const & BSTArray<BSTEventSink<HUDInventoryChangeMessageEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<ShowHUDMessageEvent> *const & BSTArray<BSTEventSink<ShowHUDMessageEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<BSTValueRequestEvent<CanDisplayNextHUDMessage>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<CanDisplayNextHUDMessage>> *>::operator*() const;
+template BSTEventSink<BSTValueRequestEvent<HasHUDMessagesEvent>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<HasHUDMessagesEvent>> *>::operator*() const;
+template BSTEventSink<HUDMessageDisplayDataEvent> *& BSTArrayIterator<BSTEventSink<HUDMessageDisplayDataEvent> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<CanDisplayNextHUDMessage>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<CanDisplayNextHUDMessage>> *>::operator++();
+template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<HasHUDMessagesEvent>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<HasHUDMessagesEvent>> *>::operator++();
+template BSTArrayIterator<BSTEventSink<HUDMessageDisplayDataEvent> *> & BSTArrayIterator<BSTEventSink<HUDMessageDisplayDataEvent> *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<HUDInventoryChangeMessageEvent> *, BSTEventSink<HUDInventoryChangeMessageEvent> *>::operator()(BSTEventSink<HUDInventoryChangeMessageEvent> *const &, BSTEventSink<HUDInventoryChangeMessageEvent> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<ShowHUDMessageEvent> *, BSTEventSink<ShowHUDMessageEvent> *>::operator()(BSTEventSink<ShowHUDMessageEvent> *const &, BSTEventSink<ShowHUDMessageEvent> *const &) const;
 template unsigned int BSTArray<BSTEventSink<HUDInventoryChangeMessageEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<HUDInventoryChangeMessageEvent> *const &);

@@ -2,9 +2,21 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hknpCharacterContext;
 
+#include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/physics/extensions/charactercontrol/hknpcharactersurfaceinfo.h"
 #include "havok/source/physics/physics/extensions/charactercontrol/statemachine/hknpcharactercontext.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#include "havok/common/base/math/functions/hkmathfuncs.h"
+#endif
 
+template bool hkVector4f::isNormalized<3>(float) const;
 template hkBool hkEnum<hknpCharacterSurfaceInfo::SupportedState, unsigned char>::operator==(hknpCharacterSurfaceInfo::SupportedState) const;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+bool (*phkMath_isFinite)(const float) = &hkMath::isFinite;
+#endif

@@ -14,6 +14,10 @@
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
 #include "havok/source/common/base/math/vector/hkfourtransposedpointsf.h"
 #include "havok/source/common/internal/geometryprocessing/convexhull/hkgpconvexhull.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#include "havok/common/base/math/functions/hkmathfuncs.h"
+#endif
 
 template int hkPointerMap<hkgpConvexHullImpl::Triangle *, int, hkContainerHeapAllocator>::LoadCast<int>(unsigned __int64);
 template int hkPointerMap<hkgpConvexHullImpl::Vertex *, int, hkContainerHeapAllocator>::LoadCast<int>(unsigned __int64);
@@ -32,6 +36,7 @@ template void hkArrayUtil::construct<hkgpConvexHullImpl::SortedTriangle>(hkgpCon
 template void hkArrayUtil::construct<hkgpConvexHullImpl::Vertex>(hkgpConvexHullImpl::Vertex *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hkArray<int, hkContainerHeapAllocator>>(hkArray<int, hkContainerHeapAllocator> *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hkArray<hkVector4f, hkContainerHeapAllocator>>(hkArray<hkVector4f, hkContainerHeapAllocator> *, int, hkTrait::TraitBool<0>);
+template void hkArrayUtil::construct<hkSphere>(hkSphere *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithArray<int>(int *, int, int const *, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<hkgpConvexHullImpl::Triangle *>(hkgpConvexHullImpl::Triangle **, int, hkgpConvexHullImpl::Triangle *const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<hkgpConvexHullImpl::Vertex *>(hkgpConvexHullImpl::Vertex **, int, hkgpConvexHullImpl::Vertex *const &, hkTrait::TraitBool<1>);
@@ -60,3 +65,11 @@ template hkMxVector<4> * hkAllocateStack<hkMxVector<4>>(int, char const *);
 template void hkDeallocateStack<hkMxVector<4>>(hkMxVector<4> *, int);
 template void hkMxVectorf<4>::horizontalAdd<4>(hkVector4f &) const;
 template void hkMxVectorf<4>::horizontalMax<4>(hkVector4f &) const;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+int (*phkMath_countBitsSet)(unsigned int) = &hkMath::countBitsSet;
+float (*phkMath_pow)(const float, const float) = &hkMath::pow;
+#endif

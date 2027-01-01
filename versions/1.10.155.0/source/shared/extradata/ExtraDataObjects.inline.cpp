@@ -2,28 +2,36 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSAnimationSequencer;
 class __declspec(dllexport) BSNonReentrantSpinLock;
+struct __declspec(dllexport) BSPathingSplineKey;
 struct __declspec(dllexport) D3DXMATRIX;
 class __declspec(dllexport) NiUpdateData;
 class __declspec(dllexport) hkBool;
+struct __declspec(dllexport) hknpMotionPropertiesId;
+class __declspec(dllexport) BSPathingSpline;
 class __declspec(dllexport) ExtraPatrolRefInUseData;
 class __declspec(dllexport) ExtraRoomRefData;
+class __declspec(dllexport) BGSObjectInstance;
 class __declspec(dllexport) BSFixedStringCS;
 class __declspec(dllexport) NiPoint3;
 class __declspec(dllexport) BGSBaseAlias;
 class __declspec(dllexport) BGSLoadGameSubBuffer;
 class __declspec(dllexport) BGSSaveLoadBuffer;
+class __declspec(dllexport) ExtraDismemberedLimbs;
 class __declspec(dllexport) MagicCaster;
 class __declspec(dllexport) IAnimationGraphManagerHolder;
 class __declspec(dllexport) BGSPrimitive;
 class __declspec(dllexport) TaskQueueInterface;
+class __declspec(dllexport) ActorState;
 class __declspec(dllexport) TESQuest;
 class __declspec(dllexport) NiAVObject;
 class __declspec(dllexport) BGSLoadGameBuffer;
 class __declspec(dllexport) BGSRefAlias;
 class __declspec(dllexport) TESRace;
 class __declspec(dllexport) BSFadeNode;
+class __declspec(dllexport) ExtraTextDisplayData;
 class __declspec(dllexport) BSFixedString;
 class __declspec(dllexport) BGSOverridePackCollection;
+class __declspec(dllexport) BGSMaterialType;
 class __declspec(dllexport) BGSSaveGameBuffer;
 class __declspec(dllexport) NiMatrix3;
 class __declspec(dllexport) NiPoint4;
@@ -63,6 +71,7 @@ class __declspec(dllexport) NiBound;
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/queuedfiles.h"
 #include "bsmain/setting.h"
+#include "bspathfinding/bspathingspline.h"
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourceentryqueue.h"
@@ -71,6 +80,7 @@ class __declspec(dllexport) NiBound;
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/actor.h"
+#include "game/ai/actorstate.h"
 #include "game/ai/aiprocess.h"
 #include "game/ai/aitimer.h"
 #include "game/ai/custompackages/alarmpackage.h"
@@ -88,6 +98,7 @@ class __declspec(dllexport) NiBound;
 #include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/nilight.h"
 #include "gamebryo/corelibs/nimain/nimatrix3.h"
+#include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nipoint4.h"
@@ -193,6 +204,7 @@ template void BSTArray<bhkNPCollisionObject *, BSScrapArrayAllocator>::Construct
 template void BSTArray<BSTTuple<BGSKeyword const *, bool>, BSTArrayHeapAllocator>::ConstructItems<BSTTuple<BGSKeyword const *, bool> const &>(unsigned int, unsigned int, BSTTuple<BGSKeyword const *, bool> const &);
 template void BSTArray<BSTTuple<BSFixedString, TESForm *>, BSTArrayHeapAllocator>::ConstructItems<BSTTuple<BSFixedString, TESForm *> const &>(unsigned int, unsigned int, BSTTuple<BSFixedString, TESForm *> const &);
 template void BSTArray<BGSRefAliasInstanceData, BSTArrayHeapAllocator>::ConstructItems<BGSRefAliasInstanceData const &>(unsigned int, unsigned int, BGSRefAliasInstanceData const &);
+template void BSTArray<ExtraPowerLinks::Element, BSTArrayHeapAllocator>::ConstructItems<ExtraPowerLinks::Element const &>(unsigned int, unsigned int, ExtraPowerLinks::Element const &);
 template void BSTArray<FACTION_RANK, BSTArrayHeapAllocator>::ConstructItems<FACTION_RANK const &>(unsigned int, unsigned int, FACTION_RANK const &);
 template void BSTArray<SubGraphData, BSTSmallArrayHeapAllocator<112>>::ConstructItems<SubGraphData const &>(unsigned int, unsigned int, SubGraphData const &);
 template void BSTArray<SubgraphHandle, BSTSmallArrayHeapAllocator<8>>::ConstructItems<SubgraphHandle const &>(unsigned int, unsigned int, SubgraphHandle const &);
@@ -560,11 +572,68 @@ template ExtraAttachedArrows3D::DataItem & BSTArray<ExtraAttachedArrows3D::DataI
 template ExtraAttachedArrows3D::DataItem const & BSTArray<ExtraAttachedArrows3D::DataItem, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template bool & BSTArray<bool, BSScrapArrayAllocator>::operator[](unsigned int);
 template hknpMotion const & hkArrayBase<hknpMotion>::operator[](int) const;
+template BGSRefAliasInstanceData const * BSTArrayConstIterator<BGSRefAliasInstanceData>::operator->() const;
+template BGSRefAliasInstanceData * BSTArrayIterator<BGSRefAliasInstanceData>::operator->() const;
+template BSAnimationGraphManager * BSTSmartPointer<BSAnimationGraphManager, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template BSInputEnableLayer * BSTSmartPointer<BSInputEnableLayer, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template BipedAnim * BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template BShkbHkxDB::QueuedHandles * BSTSmartPointer<BShkbHkxDB::QueuedHandles, ::BSTSmartPointerGamebryoRefCount>::operator->() const;
+template ExtraAnimSounds::SoundData * BSTSmartPointer<ExtraAnimSounds::SoundData, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template BSLines * NiPointer<BSLines>::operator->() const;
+template NiAVObject * NiPointer<NiAVObject>::operator->() const;
+template NiNode * NiPointer<NiNode>::operator->() const;
+template float const & BSTArrayConstIterator<float>::operator*() const;
+template TESPackage *const & BSTArrayConstIterator<TESPackage *>::operator*() const;
+template BSTTuple<BGSKeyword const *, bool> const & BSTArrayConstIterator<BSTTuple<BGSKeyword const *, bool>>::operator*() const;
+template BSTTuple<BSFixedString, TESForm *> const & BSTArrayConstIterator<BSTTuple<BSFixedString, TESForm *>>::operator*() const;
+template FACTION_RANK const & BSTArrayConstIterator<FACTION_RANK>::operator*() const;
+template ExtraLinkedRef::LinkedRef const & BSTArrayConstIterator<ExtraLinkedRef::LinkedRef>::operator*() const;
+template MarkerUsedData const & BSTArrayConstIterator<MarkerUsedData>::operator*() const;
+template BSMagicShaderParticles *& BSTArrayIterator<BSMagicShaderParticles *>::operator*() const;
+template DismemberedLimb *& BSTArrayIterator<DismemberedLimb *>::operator*() const;
+template TESForm *& BSTArrayIterator<TESForm *>::operator*() const;
+template bhkNPCollisionObject *& BSTArrayIterator<bhkNPCollisionObject *>::operator*() const;
+template BSTTuple<BSFixedString, TESForm *> & BSTArrayIterator<BSTTuple<BSFixedString, TESForm *>>::operator*() const;
+template BreakableFXManager::ActiveFX & BSTArrayIterator<BreakableFXManager::ActiveFX>::operator*() const;
+template BGSRefAliasInstanceData & BSTArrayIterator<BGSRefAliasInstanceData>::operator*() const;
+template ExtraFollower::FollowerInfo & BSTArrayIterator<ExtraFollower::FollowerInfo>::operator*() const;
+template MarkerUsedData & BSTArrayIterator<MarkerUsedData>::operator*() const;
+template SubgraphIdentifier & BSTArrayIterator<SubgraphIdentifier>::operator*() const;
+template ExtraAttachedArrows3D::DataItem & BSTArrayIterator<ExtraAttachedArrows3D::DataItem>::operator*() const;
+template BSAnimationGraphManager & BSTSmartPointer<BSAnimationGraphManager, ::BSTSmartPointerIntrusiveRefCount>::operator*() const;
+template BShkbHkxDB::QueuedHandles & BSTSmartPointer<BShkbHkxDB::QueuedHandles, ::BSTSmartPointerGamebryoRefCount>::operator*() const;
+template ExtraAnimSounds::SoundData & BSTSmartPointer<ExtraAnimSounds::SoundData, ::BSTSmartPointerIntrusiveRefCount>::operator*() const;
+template SubGraphData & BSTObjectArena<SubGraphData, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
+template SubgraphHandle & BSTObjectArena<SubgraphHandle, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
+template BSTArrayConstIterator<float> & BSTArrayConstIterator<float>::operator++();
+template BSTArrayConstIterator<TESPackage *> & BSTArrayConstIterator<TESPackage *>::operator++();
+template BSTArrayConstIterator<BSTTuple<BGSKeyword const *, bool>> & BSTArrayConstIterator<BSTTuple<BGSKeyword const *, bool>>::operator++();
+template BSTArrayConstIterator<BSTTuple<BSFixedString, TESForm *>> & BSTArrayConstIterator<BSTTuple<BSFixedString, TESForm *>>::operator++();
+template BSTArrayConstIterator<BGSRefAliasInstanceData> & BSTArrayConstIterator<BGSRefAliasInstanceData>::operator++();
+template BSTArrayConstIterator<FACTION_RANK> & BSTArrayConstIterator<FACTION_RANK>::operator++();
+template BSTArrayConstIterator<ExtraLinkedRef::LinkedRef> & BSTArrayConstIterator<ExtraLinkedRef::LinkedRef>::operator++();
+template BSTArrayConstIterator<MarkerUsedData> & BSTArrayConstIterator<MarkerUsedData>::operator++();
+template BSTArrayIterator<BSMagicShaderParticles *> & BSTArrayIterator<BSMagicShaderParticles *>::operator++();
+template BSTArrayIterator<DismemberedLimb *> & BSTArrayIterator<DismemberedLimb *>::operator++();
+template BSTArrayIterator<TESForm *> & BSTArrayIterator<TESForm *>::operator++();
+template BSTArrayIterator<bhkNPCollisionObject *> & BSTArrayIterator<bhkNPCollisionObject *>::operator++();
+template BSTArrayIterator<BSTTuple<BSFixedString, TESForm *>> & BSTArrayIterator<BSTTuple<BSFixedString, TESForm *>>::operator++();
+template BSTArrayIterator<BreakableFXManager::ActiveFX> & BSTArrayIterator<BreakableFXManager::ActiveFX>::operator++();
+template BSTArrayIterator<BGSRefAliasInstanceData> & BSTArrayIterator<BGSRefAliasInstanceData>::operator++();
+template BSTArrayIterator<ExtraFollower::FollowerInfo> & BSTArrayIterator<ExtraFollower::FollowerInfo>::operator++();
+template BSTArrayIterator<MarkerUsedData> & BSTArrayIterator<MarkerUsedData>::operator++();
+template BSTArrayIterator<SubgraphIdentifier> & BSTArrayIterator<SubgraphIdentifier>::operator++();
+template BSTArrayIterator<ExtraAttachedArrows3D::DataItem> & BSTArrayIterator<ExtraAttachedArrows3D::DataItem>::operator++();
+template BSTScatterTableBase<BSTScatterTableTraits<BGSMaterialType const *, BSTSmallArray<BSMagicShaderParticles *, 5> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSMaterialType const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSMaterialType const *, BSTSmallArray<BSMagicShaderParticles *, 5> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<BGSMaterialType const *, BSTSmallArray<BSMagicShaderParticles *, 5> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSMaterialType const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSMaterialType const *, BSTSmallArray<BSMagicShaderParticles *, 5> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();
+template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTSmartPointer<ExtraAnimSounds::SoundData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<ExtraAnimSounds::SoundData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTSmartPointer<ExtraAnimSounds::SoundData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<ExtraAnimSounds::SoundData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();
+template BSTObjectArena<SubGraphData, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<SubGraphData, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
+template BSTObjectArena<SubgraphHandle, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<SubgraphHandle, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
 template bool ArrayEqualFunctor<float, float>::operator()(float const &, float const &) const;
 template bool ArrayEqualFunctor<TESQuest *, TESQuest *>::operator()(TESQuest *const &, TESQuest *const &) const;
 template bool ArrayEqualFunctor<BSTTuple<BGSKeyword const *, bool>, BSTTuple<BGSKeyword const *, bool>>::operator()(BSTTuple<BGSKeyword const *, bool> const &, BSTTuple<BGSKeyword const *, bool> const &) const;
 template bool ArrayEqualFunctor<ExtraGuardedRefData::GuardInfo, ExtraGuardedRefData::GuardInfo>::operator()(ExtraGuardedRefData::GuardInfo const &, ExtraGuardedRefData::GuardInfo const &) const;
 template bool ArrayEqualFunctor<ExtraLinkedRef::LinkedRef, ExtraLinkedRef::LinkedRef>::operator()(ExtraLinkedRef::LinkedRef const &, ExtraLinkedRef::LinkedRef const &) const;
+template bool ArrayEqualFunctor<BGSObjectInstance, BGSObjectInstance>::operator()(BGSObjectInstance const &, BGSObjectInstance const &) const;
 template bool ArrayEqualFunctor<ExtraAttachedArrows3D::DataItem, ExtraAttachedArrows3D::DataItem>::operator()(ExtraAttachedArrows3D::DataItem const &, ExtraAttachedArrows3D::DataItem const &) const;
 template bool TupleUtils::FirstObjectComparisonFunctor<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>::operator()(BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int> const &, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &) const;
 template bool TupleUtils::FirstObjectComparisonFunctor<BSFixedString, BSFixedString>::operator()(BSTTuple<BSFixedString, BSFixedString> const &, BSFixedString const &) const;
@@ -582,6 +651,7 @@ template unsigned int BSTArray<IKeywordFormBase const *, BSScrapArrayAllocator>:
 template unsigned int BSTArray<BSTTuple<BGSKeyword const *, bool>, BSTArrayHeapAllocator>::Add(BSTTuple<BGSKeyword const *, bool> const &);
 template unsigned int BSTArray<BSTTuple<BSFixedString, TESForm *>, BSTArrayHeapAllocator>::Add(BSTTuple<BSFixedString, TESForm *> const &);
 template unsigned int BSTArray<BreakableFXManager::ActiveFX, BSTArrayHeapAllocator>::Add(BreakableFXManager::ActiveFX &&);
+template unsigned int BSTArray<ExtraPowerLinks::Element, BSTArrayHeapAllocator>::Add(ExtraPowerLinks::Element const &);
 template unsigned int BSTArray<FACTION_RANK, BSTArrayHeapAllocator>::Add(FACTION_RANK const &);
 template unsigned int BSTArray<ExtraGuardedRefData::GuardInfo, BSTArrayHeapAllocator>::Add();
 template unsigned int BSTArray<SubGraphData, BSTSmallArrayHeapAllocator<112>>::Add(SubGraphData const &);
@@ -939,6 +1009,7 @@ template hkBool hkLocalArray<hknpBodyId>::wasReallocated() const;
 #ifdef BETAVERSION
 template bool CompareArrays<BSTTuple<BGSKeyword const *, bool>, ArrayEqualFunctor<BSTTuple<BGSKeyword const *, bool>, BSTTuple<BGSKeyword const *, bool>>, BSTArrayHeapAllocator, BSTArrayHeapAllocator>(BSTArray<BSTTuple<BGSKeyword const *, bool>, BSTArrayHeapAllocator> const &, BSTArray<BSTTuple<BGSKeyword const *, bool>, BSTArrayHeapAllocator> const &, ArrayEqualFunctor<BSTTuple<BGSKeyword const *, bool>, BSTTuple<BGSKeyword const *, bool>> const &);
 template bool CompareArrays<BSTTuple<BGSKeyword const *, bool>, BSTArrayHeapAllocator, BSTArrayHeapAllocator>(BSTArray<BSTTuple<BGSKeyword const *, bool>, BSTArrayHeapAllocator> const &, BSTArray<BSTTuple<BGSKeyword const *, bool>, BSTArrayHeapAllocator> const &);
+template bool CompareArrays<BGSObjectInstance, ArrayEqualFunctor<BGSObjectInstance, BGSObjectInstance>, BSTArrayHeapAllocator, BSTArrayHeapAllocator>(BSTArray<BGSObjectInstance, BSTArrayHeapAllocator> const &, BSTArray<BGSObjectInstance, BSTArrayHeapAllocator> const &, ArrayEqualFunctor<BGSObjectInstance, BGSObjectInstance> const &);
 template bool CompareArrays<BGSObjectInstance, BSTArrayHeapAllocator, BSTArrayHeapAllocator>(BSTArray<BGSObjectInstance, BSTArrayHeapAllocator> const &, BSTArray<BGSObjectInstance, BSTArrayHeapAllocator> const &);
 template bool CompareArrays<ExtraAttachedArrows3D::DataItem, ArrayEqualFunctor<ExtraAttachedArrows3D::DataItem, ExtraAttachedArrows3D::DataItem>, BSTArrayHeapAllocator, BSTArrayHeapAllocator>(BSTArray<ExtraAttachedArrows3D::DataItem, BSTArrayHeapAllocator> const &, BSTArray<ExtraAttachedArrows3D::DataItem, BSTArrayHeapAllocator> const &, ArrayEqualFunctor<ExtraAttachedArrows3D::DataItem, ExtraAttachedArrows3D::DataItem> const &);
 template bool CompareArrays<ExtraAttachedArrows3D::DataItem, BSTArrayHeapAllocator, BSTArrayHeapAllocator>(BSTArray<ExtraAttachedArrows3D::DataItem, BSTArrayHeapAllocator> const &, BSTArray<ExtraAttachedArrows3D::DataItem, BSTArrayHeapAllocator> const &);

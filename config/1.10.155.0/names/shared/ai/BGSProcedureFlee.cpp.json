@@ -324,7 +324,6 @@
 "?FindTeleportDoor@BGSProcedureFleeExecState@f4m_1406d5d20@@IEAA_NPEAVActor@2@PEAVTESObjectREFR@2@@Z": "?FindTeleportDoor@BGSProcedureFleeExecState@@IEAA_NPEAVActor@@PEAVTESObjectREFR@@@Z",
 "?ForEachRemovable@UInt32Array_1406d7ce0@f4m_1406d7ce0@@QEAAXPEAX_N@Z": "??$ConditionalRemove@V<lambda_fd6042d759cfc159b9459f558d788a84>@@@?$BSTArray@V?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@VBSTArrayHeapAllocator@@@@QEAAXAEBV<lambda_fd6042d759cfc159b9459f558d788a84>@@_N@Z",
 "?GenerateCRC@BSCRC32@f4m_1406d5360@@YAXAEAI_KI@Z": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
-"?IMovementState_GetMovementRadius@f4m_1406d8590@@YAX_J@Z": "?GetMovementRadius@IMovementState@@QEBAMXZ",
 "?Init@BGSProcedureTravelExecState@f4m_1406d4220@@QEAAXPEBVIAIWorldLocation@2@@Z": "?Init@BGSProcedureTravelExecState@@QEAAXPEBVIAIWorldLocation@@@Z",
 "?InitSDM_2_destroy_autoRegBGSProcedureFlee_2@f4m_142bb9f60@@YAXXZ": "`BGSProcedureFlee::InitSDM'::`2'::`dynamic atexit destructor for 'autoRegBGSProcedureFlee''",
 "?IsInSittingSleepingState@Actor@f4m_1406d4220@@QEAA_N_N@Z": "?IsInSittingSleepingState@Actor@@QEAA_N_N@Z",

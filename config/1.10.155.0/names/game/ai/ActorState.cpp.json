@@ -1,6 +1,5 @@
 {
 "2": {
-"??_7IMovementState@f4m_140e23880@@6B@": "??_7IMovementState@@6B@",
 "?ActorState_DoClearMoveModeBits@ActorState@f4m_140e23020@@QEAA_NG@Z": "?DoClearMoveModeBits@ActorState@@IEAA_NG@Z",
 "?ActorState_DoGetMoveMode@f4m_140e23040@@YAIPEAUSelf140e23040@1@@Z": "?DoGetMoveMode@ActorState@@IEBAGXZ",
 "?ActorState_DoGetMoveModeBits@ActorState@f4m_140e23070@@QEBA_NG@Z": "?DoGetMoveModeBits@ActorState@@IEBA_NG@Z",
@@ -15,17 +14,11 @@
 "?ActorState_SetReloadingImpl@f4m_140e23090@@YAXPEAVActor@1@@Z": "?SetReloadingImpl@ActorState@@MEAAX_N@Z",
 "?ActorState_SetWeaponState@FUN_140e22e40_Object@f4m_140e22e40@@QEAA_NI@Z": "?SetWeaponState@ActorState@@UEAA_NW4WEAPON_STATE@@@Z",
 "?ActorState_ctor@f4m_140e22fb0@@YAPEAUObject@1@PEAU21@@Z": "??0ActorState@@IEAA@XZ",
-"?ActorState_scalar_deleting_destructor@IMovementState@f4m_140e23880@@QEAAPEAXI@Z": "??_EActorState@@UEAAPEAXI@Z",
 "?BGSLoadGameBuffer_LoadDataEndian@f4m_140e234d0@@YAXPEAVReader_140e234d0@1@PEAXII@Z": "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
 "?DAT_142d3f208@f4m_140e23870@@3QBDB": "??_7IMovementState@@6B@",
 "?DAT_142d41bb8@f4m_140e22fb0@@3PAPEAXA": "??_7ActorState@@6B@",
-"?DAT_1438cc980@f4m_140e23880@@3UMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_140e23880@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?ExpandBuffer@BGSSaveGameBuffer@f4m_140e230b0@@IEAAXI@Z": "?ExpandBuffer@BGSSaveGameBuffer@@IEAAXI@Z",
-"?IMovementInterface_dtor@f4m_140e23880@@YAXPEAX@Z": "??1IMovementInterface@@UEAA@XZ",
 "?IMovementState_ctor@f4m_140e23870@@YAPEAUDispatchObject140e23870@1@PEAU21@@Z": "??0IMovementState@@QEAA@XZ",
-"?MemoryManager_Deallocate@f4m_140e23880@@YAXPEAUMemoryManager@1@PEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_UpdateInitState@f4m_140e23880@@YAXPEAUMemoryManager@1@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?SaveGame@ActorState@f4m_140e230b0@@IEAAXPEAVBGSSaveFormBuffer@2@@Z": "?SaveGame@ActorState@@IEAAXPEAVBGSSaveFormBuffer@@@Z",
 "?SetWeaponMagicDrawn@ActorState@f4m_140e22df0@@QEAA_N_N@Z": "?SetWeaponMagicDrawn@ActorState@@UEAA_N_N@Z"
 }

@@ -5,6 +5,11 @@ class __declspec(dllexport) hkDisplayCapsule;
 #endif
 
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "havok/source/common/visualize/shape/hkdisplaycapsule.h"
 #endif
 
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+float (*phkMath_sqrt)(const float) = &hkMath::sqrt;
+#endif

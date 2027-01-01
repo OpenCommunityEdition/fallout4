@@ -7,5 +7,16 @@ class __declspec(dllexport) hkMatrix4f;
 #include "havok/common/base/math/matrix/hktransformf.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/math/vector/hkvector4util.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template unsigned int hkVector4f::allEqual<4>(hkVector4f const &, hkSimdFloat32 const &) const;
+template void hkVector4UtilImpl<float>::dot4_4vs4(hkVector4f const &, hkVector4f const &, hkVector4f const &, hkVector4f const &, hkVector4f const &, hkVector4f const &, hkVector4f const &, hkVector4f const &, hkVector4f &);
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+#endif

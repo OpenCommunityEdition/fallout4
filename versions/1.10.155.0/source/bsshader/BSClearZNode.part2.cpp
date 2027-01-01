@@ -80,48 +80,6 @@ BSClearZNode::BSClearZNode() : NiNode(0) {
 }
 }   // namespace f4m_14289a540
 
-// @f4 0x14289a5b0
-// BSClearZNode::`scalar deleting destructor'
-namespace f4m_14289a5c0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x138];
-    uint8_t m140;
-    uint8_t m140_hi; // +0x140
-    uint8_t pad142[0x2];
-    int m144; // +0x144
-    int m148; // +0x148
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_14309a698[];
-extern unsigned char DAT_1438cc980[];
-void* MemoryManager_Deallocate(void*, void*, unsigned char);
-void* MemoryManager_UpdateInitState(void*, void*);
-void* NiNode_dtor(Object*, int);
-
-void* BSClearZNode_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m140 = 0x0; apArg1->m140_hi = 0x0;
-    apArg1->m148 = 0x42c80000;
-    apArg1->m144 = 0x488a9800;
-    apArg1->m0 = DAT_14309a698;
-    NiNode_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_14289a5c0
-
 // @f4 0x142b4f4d0
 // `dynamic initializer for 'BSClearZNode::ms_RTTI''   bsclearznode.cpp:18
 namespace f4m_142b4f4e0 {

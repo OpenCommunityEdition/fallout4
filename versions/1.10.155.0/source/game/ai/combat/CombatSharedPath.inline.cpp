@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for CombatSharedPath.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) CombatPathingRequest;
+
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentrydb.h"
@@ -8,6 +10,7 @@
 #include "game/ai/combat/combatevent.h"
 #include "game/ai/combat/combatevents.h"
 #include "game/ai/combat/combatmathutilities.h"
+#include "game/ai/combat/combatpathingrequest.h"
 #include "game/ai/combat/combattacticalutilities.h"
 
 template CombatTacticalUtilities::FIND_PARTNER_FLAGS CombatFlagsT<__int64>::ConvertFlag<CombatTacticalUtilities::FIND_PARTNER_FLAGS>(__int64, CombatTacticalUtilities::FIND_PARTNER_FLAGS) const;

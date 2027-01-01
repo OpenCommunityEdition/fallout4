@@ -5,6 +5,7 @@ class __declspec(dllexport) hkDisplayBox;
 #endif
 
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "havok/common/base/container/localarray/hklocalbuffer.h"
 #include "havok/common/visualize/shape/hkdisplaybox.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
@@ -12,6 +13,9 @@ class __declspec(dllexport) hkDisplayBox;
 #endif
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+float (*phkMath_sqrt)(const float) = &hkMath::sqrt;
+int (*phkMath_countBitsSet)(unsigned int) = &hkMath::countBitsSet;
 template hkDisplayGeometry ** hkAllocateStack<hkDisplayGeometry *>(int, char const *);
 template hkDisplayBox * hkAllocateStack<hkDisplayBox>(int, char const *);
 template void hkDeallocateStack<hkDisplayGeometry *>(hkDisplayGeometry **, int);

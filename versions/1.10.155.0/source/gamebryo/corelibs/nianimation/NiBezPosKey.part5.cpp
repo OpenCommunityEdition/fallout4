@@ -2,61 +2,6 @@
 #include "NiPoint3.h"
 #include <stdint.h>
 
-// @f4 0x141c4b560
-// NiBezPosKey::RegisterLoader   nibezposkey.cpp:21
-namespace f4m_141c4b570 {
-typedef void (*ObjectCallback)();
-void NiBezPosKey_CreateFromStream();
-void NiBezPosKey_SaveToStream();
-void NiBezPosKey_Copy();
-void NiBezPosKey_CreateArray();
-void NiBezPosKey_DeleteArray();
-void NiBezPosKey_ComputeMaxCurvature();
-void NiBezPosKey_Interpolate();
-void NiBezPosKey_InterpolateD1();
-void NiBezPosKey_InterpolateD2();
-void NiBezPosKey_Equal();
-void NiBezPosKey_FillDerivedVals();
-void NiBezPosKey_Insert();
-
-extern bool bRegistered;
-extern uint8_t DAT_145c0b7e8;
-extern ObjectCallback DAT_145c0aaa0;
-extern ObjectCallback DAT_145c0b5e0;
-extern ObjectCallback DAT_145c0b160;
-extern ObjectCallback DAT_145c0b280;
-extern ObjectCallback DAT_145c0b3a0;
-extern ObjectCallback DAT_145c0abc0;
-extern ObjectCallback DAT_145c0ace0;
-extern ObjectCallback DAT_145c0ae00;
-extern ObjectCallback DAT_145c0af20;
-extern ObjectCallback DAT_145c0b040;
-extern ObjectCallback DAT_145c0b700;
-extern ObjectCallback DAT_145c0b4c0;
-
-int NiBezPosKey_RegisterLoader()
-{
-    if (bRegistered)
-        return 0;
-
-    bRegistered = true;
-    DAT_145c0b7e8 = 0x40;
-    DAT_145c0aaa0 = NiBezPosKey_CreateFromStream;
-    DAT_145c0b5e0 = NiBezPosKey_SaveToStream;
-    DAT_145c0b160 = NiBezPosKey_Copy;
-    DAT_145c0b280 = NiBezPosKey_CreateArray;
-    DAT_145c0b3a0 = NiBezPosKey_DeleteArray;
-    DAT_145c0abc0 = NiBezPosKey_ComputeMaxCurvature;
-    DAT_145c0ace0 = NiBezPosKey_Interpolate;
-    DAT_145c0ae00 = NiBezPosKey_InterpolateD1;
-    DAT_145c0af20 = NiBezPosKey_InterpolateD2;
-    DAT_145c0b040 = NiBezPosKey_Equal;
-    DAT_145c0b700 = NiBezPosKey_FillDerivedVals;
-    DAT_145c0b4c0 = NiBezPosKey_Insert;
-    return 1;
-}
-}   // namespace f4m_141c4b570
-
 // @f4 0x141c4b630
 // NiBezPosKey::RegisterSupportedFunctions   nibezposkey.cpp:26
 namespace f4m_141c4b640 {
@@ -179,58 +124,6 @@ void NiBezPosKey_SaveBinary(unsigned __int64 auiArg0, Arg1* apArg1)
 	NiPoint3_SaveBinary(&apArg1->k1c, auiArg0);
 }
 }   // namespace f4m_141c4b880
-
-// @f4 0x141c4b8b0
-// NiBezPosKey::Copy   nibezposkey.cpp:51
-namespace f4m_141c4b8c0 {
-class NiAnimationKey;
-struct BezierPositionKeyData
-{
-    BezierPositionKeyData& operator=(const BezierPositionKeyData& other)
-    {
-        time = other.time;
-        positionX = other.positionX;
-        positionY = other.positionY;
-        positionZ = other.positionZ;
-        inTangentX = other.inTangentX;
-        inTangentY = other.inTangentY;
-        inTangentZ = other.inTangentZ;
-        firstCoefficientX = other.firstCoefficientX;
-        firstCoefficientY = other.firstCoefficientY;
-        firstCoefficientZ = other.firstCoefficientZ;
-        secondCoefficientX = other.secondCoefficientX;
-        secondCoefficientY = other.secondCoefficientY;
-        secondCoefficientZ = other.secondCoefficientZ;
-        thirdCoefficientX = other.thirdCoefficientX;
-        thirdCoefficientY = other.thirdCoefficientY;
-        thirdCoefficientZ = other.thirdCoefficientZ;
-        return *this;
-    }
-
-    float time;     // 0x00
-    float positionX;     // 0x04
-    float positionY;     // 0x08
-    float positionZ;     // 0x0c
-    float inTangentX;     // 0x10
-    float inTangentY;     // 0x14
-    float inTangentZ;     // 0x18
-    float firstCoefficientX;     // 0x1c
-    float firstCoefficientY;     // 0x20
-    float firstCoefficientZ;     // 0x24
-    float secondCoefficientX;     // 0x28
-    float secondCoefficientY;     // 0x2c
-    float secondCoefficientZ;     // 0x30
-    float thirdCoefficientX;     // 0x34
-    float thirdCoefficientY;     // 0x38
-    float thirdCoefficientZ;     // 0x3c
-};
-
-// Copy function in the table of the animation keys: assigns one cubic position key to another.
-void NiBezPosKey_Copy_2(NiAnimationKey* target, const NiAnimationKey* source)
-{
-    *reinterpret_cast<BezierPositionKeyData*>(target) = *reinterpret_cast<const BezierPositionKeyData*>(source);
-}
-}   // namespace f4m_141c4b8c0
 
 // @f4 0x141c4b9c0
 // NiBezPosKey::DeleteArray   nibezposkey.cpp:69

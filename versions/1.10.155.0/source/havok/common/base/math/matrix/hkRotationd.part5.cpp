@@ -80,43 +80,6 @@ bool hkRotationd_isOk(Object_141a96220* object)
 }
 }   // namespace f4m_141a96220
 
-// @f4 0x141a96570
-// hkVector4d::allEqual<3>   hkvector4d.inl:151
-namespace f4m_141a96580 {
-// src: PC_PDB_2019 0x141a96580
-
-// The double-precision vector pair and its tolerance are not in the shared headers; only the 32-byte
-// vector shape this comparison loads is declared here.
-struct __declspec(align(32)) hkQuadDouble64
-{
-    __m128d m_real[2];
-};
-
-struct hkSimdDouble64
-{
-    __m128d m_real;
-};
-
-unsigned int hkVector4d_allEqual(const hkQuadDouble64* self, const hkQuadDouble64* other,
-                           const hkSimdDouble64* epsilon)
-{
-    hkQuadDouble64 diff;
-    diff.m_real[1] = _mm_sub_pd(self->m_real[1], other->m_real[1]);
-    diff.m_real[0] = _mm_sub_pd(self->m_real[0], other->m_real[0]);
-
-    __m128d hi = _mm_castsi128_pd(_mm_srli_epi64(_mm_slli_epi64(_mm_castpd_si128(diff.m_real[1]), 1), 1));
-    __m128d lo = _mm_castsi128_pd(_mm_srli_epi64(_mm_slli_epi64(_mm_castpd_si128(diff.m_real[0]), 1), 1));
-    hi = _mm_cmple_pd(hi, epsilon->m_real);
-    lo = _mm_cmple_pd(lo, epsilon->m_real);
-
-    unsigned int loMask = (unsigned int)_mm_movemask_pd(lo);
-    unsigned int hiMask = (unsigned int)_mm_movemask_pd(hi);
-    unsigned int mask = (hiMask << 2) | loMask;
-
-    return (mask & 7u) == 7u;
-}
-}   // namespace f4m_141a96580
-
 // @f4 0x141a96890
 // hkQuaterniond::_set   hkquaterniond.inl:328
 namespace f4m_141a968a0 {

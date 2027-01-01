@@ -3900,101 +3900,6 @@ int BSVisit_TraverseScenegraphNPCollision(Node* node, Context* context)
 }
 }   // namespace f4m_141d6a800
 
-// @f4 0x141d6abe0
-// BSConnectPoint::Children::Children   bsconnectpoint.h:123
-namespace f4m_141d6abf0 {
-struct FixedString;
-extern const FixedString BSConnectPoint_Children_TagS;
-extern const void* const DAT_142e3cdf8[];
-
-struct ExtraData;
-struct ChildArray;
-struct ChildArrayStorage;
-
-ExtraData* NiExtraData_ctor(ExtraData* extra, const FixedString& name);
-ChildArray* BSTArrayHeapAllocator_ctor(ChildArray* children);
-ChildArrayStorage* BSTArrayBase_ctor(ChildArrayStorage* storage);
-
-struct ExtraData
-{
-    const void* dispatch;
-    uint32_t references;
-    const char* name;
-
-    ExtraData()
-    {
-        NiExtraData_ctor(this, BSConnectPoint_Children_TagS);
-    }
-};
-
-struct ChildArray
-{
-    void* entries;
-    uint32_t capacity;
-    uint32_t size;
-
-    ChildArray()
-    {
-        BSTArrayHeapAllocator_ctor(this);
-    }
-};
-
-struct ChildArrayStorage
-{
-    uint64_t allocatorState;
-
-    ChildArrayStorage()
-    {
-        BSTArrayBase_ctor(this);
-    }
-};
-
-struct ChildrenExtraData : ExtraData
-{
-    ChildrenExtraData()
-    {
-        dispatch = DAT_142e3cdf8;
-    }
-};
-
-struct ChildrenCollection
-{
-    ChildArray children;
-    ChildArrayStorage storage;
-};
-
-struct ConnectPointChildren : ChildrenExtraData
-{
-    ChildrenCollection collection;
-    bool includesRoot;
-
-    ConnectPointChildren()
-    {
-        includesRoot = false;
-    }
-
-    ConnectPointChildren* BSConnectPoint_Children_ctor_2();
-};
-
-ConnectPointChildren* ConnectPointChildren::BSConnectPoint_Children_ctor_2()
-{
-    this->ConnectPointChildren::ConnectPointChildren();
-    return this;
-}
-}   // namespace f4m_141d6abf0
-
-// @f4 0x141d6ac30
-// BSConnectPoint::ConnectPointName::ConnectPointName   bsconnectpoint.cpp:55
-namespace f4m_141d6ac40 {
-void BSConnectPoint_ConnectPointName_Init(void* apThis);
-
-void* BSConnectPoint_ConnectPointName_ctor(void* apThis)
-{
-	BSConnectPoint_ConnectPointName_Init(apThis);
-	return apThis;
-}
-}   // namespace f4m_141d6ac40
-
 // @f4 0x141d6ac50
 // BSConnectPoint::ConnectPointName::ConnectPointName   bsconnectpoint.cpp:56
 namespace f4m_141d6ac60 {
@@ -4101,30 +4006,6 @@ bool BSConnectPoint_ConnectPointName_op_equals(const Rec_141d6b1c0* a, const Rec
     return false;
 }
 }   // namespace f4m_141d6b1c0
-
-// @f4 0x141d6b340
-// BSConnectPoint::Children::`scalar deleting destructor'
-namespace f4m_141d6b350 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSConnectPoint_Children_dtor(void*, int);
-
-void* BSConnectPoint_Children_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSConnectPoint_Children_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141d6b350
 
 // @f4 0x141d6b3a0
 // BSConnectPoint::Parents::`scalar deleting destructor'

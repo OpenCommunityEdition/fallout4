@@ -5,6 +5,7 @@
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
+#include "game/ai/combat/combatbehavior.h"
 #include "game/ai/combat/combatbehaviorcontext.h"
 #include "game/ai/combat/combatbehaviorequip.h"
 #include "game/ai/combat/combatbehaviorexpression.h"
@@ -22,6 +23,7 @@
 
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorBowAttack>();
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorContextBow>();
+template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorContextBow, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>>>(CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>> const &);
 template CombatBehaviorTreeNode * CombatBehaviorTree::CreateContext<CombatBehaviorContextBow, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>>>(CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>> const &);
 template CombatBehaviorTreeNode * CombatBehaviorTree::CreateObject<CombatBehaviorBowAttack>();
 template void CombatBehaviorStack::Deallocate<CombatBehaviorBowAttack>();
@@ -51,6 +53,7 @@ template CombatBehaviorTreeNodeObject<CombatBehaviorBowAttack>::~CombatBehaviorT
 template CombatBehaviorTreeNodeObjectBase<CombatBehaviorBowAttack>::~CombatBehaviorTreeNodeObjectBase();
 template CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextBow, CombatBehaviorContextBase>>::~CombatStaticBlackboard();
 template CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextBow, CombatBehaviorContextBase>>::~CombatStaticBlackboardMemberArray();
+template void CombatBehaviorContext<CombatBehaviorContextBow>::Abort();
 template void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextBow>::Abort(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorBowAttack>::Abort(CombatBehaviorThread *) const;
 template void CombatBehaviorStaticBlackboardBase<CombatBehaviorContextBow, CombatBehaviorContextBase>::AllocateBuffer(unsigned int);
@@ -65,7 +68,10 @@ template void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextBow>::Exi
 template void CombatBehaviorContext<CombatBehaviorContextBow>::Fail();
 template CombatStaticBlackboardMemberBase const * CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextBow, CombatBehaviorContextBase>>::FindMember(BSFixedString const &) const;
 template char * CombatBehaviorStaticBlackboardBase<CombatBehaviorContextBow, CombatBehaviorContextBase>::GetBuffer() const;
+template CombatBehaviorContextBow * CombatBehaviorContext<CombatBehaviorContextBow>::GetClass(CombatBehaviorThread *);
 template BSFixedString const & CombatBehaviorTreeNodeObjectBase<CombatBehaviorBowAttack>::GetClassType();
+template CombatBehaviorContextBow * CombatBehaviorContext<CombatBehaviorContextBow>::GetContext();
+template CombatBehaviorContextBow * CombatBehaviorContextChild<CombatBehaviorContextBow, CombatBehaviorAction>::GetContext() const;
 template unsigned int CombatBehaviorStaticBlackboardBase<CombatBehaviorContextBow, CombatBehaviorContextBase>::GetMemberSize();
 template unsigned int CombatBehaviorContext<CombatBehaviorContextBow>::GetObjectExtraSize();
 template BSFixedString const & CombatBehaviorTreeNodeObjectBase<CombatBehaviorBowAttack>::GetType() const;

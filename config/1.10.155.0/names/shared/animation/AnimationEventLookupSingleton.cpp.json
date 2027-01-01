@@ -82,7 +82,6 @@
 "?BSTArray_ConstructItems@EntryArray_14002bfc0@f4m_14002bfc0@@QEAAXIIPEBX@Z": "??$ConstructItems@AEBVBSFixedString@@@?$BSTArray@UImportantEventData@@VBSTArrayHeapAllocator@@@@AEAAXIIAEBVBSFixedString@@@Z",
 "?BSTArray_DestructItems@f4m_14002dc00@@YAXPEAXII@Z": "?DestructItems@?$BSTArray@UImportantEventData@@VBSTArrayHeapAllocator@@@@AEAAXII@Z",
 "?BSTArray_DestructItems@f4m_14002dd90@@YAXPEAXII@Z": "?DestructItems@?$BSTArray@UImportantEventData@@VBSTArrayHeapAllocator@@@@AEAAXII@Z",
-"?BSTArray_ForEach@f4m_14002c4c0@@YA?AW4ProcedureVisitResult@1@PEBUProcedureEntries@1@PEAUProcedureVisitor@1@@Z": "??$ForEach@VIAnimationEventDataForEachFunctor@@@?$BSTArray@UImportantEventData@@VBSTArrayHeapAllocator@@@@QEAA?AW4ForEachResult@BSContainer@@AEAVIAnimationEventDataForEachFunctor@@@Z",
 "?BSTArray_ctor@f4m_14002ad40@@YAXPEAX0@Z": "??0?$BSTArray@VBSFixedString@@V?$BSTSmallArrayHeapAllocator@$07@@@@QEAA@AEBV0@@Z",
 "?BSTEventSource_RegisterSink@f4m_14002b030@@YAXPEA_KPEAUSingleton_14002b030@1@@Z": "?RegisterSink@?$BSTEventSource@UAnimationDataSetupEvent@@@@QEAAXPEAV?$BSTEventSink@UAnimationDataSetupEvent@@@@@Z",
 "?BSTEventSource_RegisterSink_2@f4m_14002b030@@YAXPEA_KPEBX@Z": "?RegisterSink@?$BSTEventSource@UAnimationDataCleanupEvent@@@@QEAAXPEAV?$BSTEventSink@UAnimationDataCleanupEvent@@@@@Z",

@@ -13549,39 +13549,6 @@ void BSTScatterTableBase_SetAtImpl_16(HashMap_140cd5fd0* map, const uint32_t* ke
 }
 }   // namespace f4m_140cd5fd0
 
-// @f4 0x142a9b8b0
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_142a9b8c0 {
-extern unsigned char DAT_1438cd038[];
-void destroy_HandleEntries();
-int atexit_f(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_HandleEntries() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_142a9b8c0
-
-// @f4 0x142a9b8e0
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_142a9b8f0 {
-extern unsigned char BSPointerHandleManager_HandleManagerLock[];
-void BSReadWriteLock_ctor(void*);
-
-void init_HandleManagerLock()
-{
-    BSReadWriteLock_ctor(BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_142a9b8f0
-
 // @f4 0x142a9b910
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
 namespace f4m_142a9b920 {
@@ -14240,42 +14207,6 @@ float bhkConvert_init_fBS2HkScaleSC()
 }
 }   // namespace f4m_142a9bdb0
 
-// @f4 0x142a9bdc0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a9bdd0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a9bdd0
-
-// @f4 0x142a9c010
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a9c020 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a9c020
-
-// @f4 0x142a9c030
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a9c040 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a9c040
-
 // @f4 0x142a9c0b0
 // bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
 namespace f4m_142a9c0c0 {
@@ -14307,43 +14238,6 @@ void bhkConvert_init_vHk2BSScaleSC()
 	DAT_145a732f8 = fHk2BSScaleSC;
 }
 }   // namespace f4m_142a9c0f0
-
-// @f4 0x142bd79f0
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142bd7a00 {
-// dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'  // src: PDB 1.10.155
-
-// One past the end of the 2^21-entry handle table cleared here.  // src: PDB 1.10.155
-extern unsigned char DAT_1458cd038[];
-
-// Handle table object with the reference count and the release slot.  // src: PDB 1.10.155
-struct BSHandleRefObject  // src: PDB 1.10.155
-{
-    virtual void slot0();
-    virtual void DeleteThis();  // src: F4SE
-    volatile long m_uiRefCount;  // src: PDB 1.10.155
-};
-
-struct HandleEntry  // src: PDB 1.10.155
-{
-    BSHandleRefObject* pObject;  // src: PDB 1.10.155
-    unsigned __int64 uiUnused;
-};
-
-// Drops the table's reference to every live handle, newest entry first.
-void destroy_HandleEntries()
-{
-    int index = 0x1FFFFF;
-    HandleEntry* pEntry = reinterpret_cast<HandleEntry*>(DAT_1458cd038);
-    do
-    {
-        --pEntry;
-        BSHandleRefObject* pObject = pEntry->pObject;
-        if (pObject != nullptr && (_InterlockedDecrement(&pObject->m_uiRefCount) & 0x3FF) == 0)
-            pObject->DeleteThis();
-    } while (--index >= 0);
-}
-}   // namespace f4m_142bd7a00
 
 // @f4 0x142bd7a70
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

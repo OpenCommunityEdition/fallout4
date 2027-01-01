@@ -1,5 +1,12 @@
+#include "bsmain/bstexturestreamer.h"
 #include "bsmain/xinisetting.h"
 #include "game/misc/texturemanager.local.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
+
+namespace BSTextureStreamer { void CreateTextureModifyBatchNoLimit(TextureModifyBatch *&); }
+extern volatile unsigned int LocalTag;
+extern unsigned int LocalTagValue;
 
 namespace {
 
@@ -14,4 +21,80 @@ SettingT<INISettingCollection> bDegradeDetachedTextures("bDegradeDetachedTexture
 
 }  // namespace
 
+TextureUpdateStage::TextureUpdateStage(const char *apName) {}
+
+bool TextureUpdateStage::QToggle() {
+    return bRoundToggleS;
+}
+
+bool TextureUpdateStage::QNoUpgrade() {
+    return bNoUpgradeS;
+}
+
+void TextureUpdateStage::ForceAllowUpgrade() {
+    bNoUpgradeS = false;
+}
+
+const NiPoint3 &TextureUpdateStage::QWorldCenter() {
+    return WorldCenter;
+}
+
+void TextureUpdateStage::SetEnabled(bool abTF) {
+    bEnabledS = abTF;
+}
+
+void TextureUpdateStage::SetRestricted(bool abTF) {
+    bRestrictedS = abTF;
+}
+
+void TextureUpdateStage::OutputTotals() {}
+
+void TextureUpdateStage::SetRoundToggle(bool abToggle) {
+    bRoundToggleS = abToggle;
+}
+
+void TextureUpdateStage::CreateTextureModifyBatchForce() {
+    BSTextureStreamer::CreateTextureModifyBatchNoLimit(pTextureBatchForce);
+}
+
+void TextureUpdateStage::SetCurrentTextureModifyBatch(BSTextureStreamer::TextureModifyBatch &arTextureBatch) {
+    pCurTextureBatch = &arTextureBatch;
+}
+
+BSTextureStreamer::TextureModifyBatch &TextureUpdateStage::QCurrentTextureModifyBatch() {
+    return *pCurTextureBatch;
+}
+
+BSTextureStreamer::TextureModifyBatch &TextureUpdateStage::QTextureModifyBatch() {
+    return TextureBatch;
+}
+
+BSTextureStreamer::TextureModifyBatch &TextureUpdateStage::QTextureModifyBatchForce() {
+    return *pTextureBatchForce;
+}
+
+void TextureUpdateStage::AddFrame() {
+    ++uiFrameS;
+}
+
+void TextureUpdateStage::ResetFrame() {}
+
 SettingT<INISettingCollection> TextureUpdateStage::bUseTextureUpgrade("bUseTextureUpgrade:LOD", true);
+
+void TextureUpdateStage::NextStage() {
+    ++uiUpdateStageS;
+    if (uiFuncCountS != 0 && uiUpdateStageS >= uiFuncCountS)
+        uiUpdateStageS %= uiFuncCountS;
+}
+
+bool ProcessObjectsLocal::QDone() const {
+    return LocalTag == LocalTagValue;
+}
+
+void ProcessObjectsLocal::SetRoot(NiAVObject *apRoot) {
+    pRoot = apRoot;
+}
+
+NiAVObject *ProcessObjectsLocal::QRoot() const {
+    return pRoot;
+}

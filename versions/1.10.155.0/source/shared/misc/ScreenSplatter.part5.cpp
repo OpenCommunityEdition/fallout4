@@ -116,46 +116,6 @@ void ScreenSplatter::Shutdown()
 }
 }   // namespace f4m_1401e51c0
 
-// @f4 0x1401e6240
-// BSSplatterExtraData::BSSplatterExtraData   screensplatter.h:56
-namespace f4m_1401e6250 {
-struct Object;
-struct Arg1;
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x10];
-	unsigned int u18;
-	unsigned int u1c;
-	unsigned int u20;
-	unsigned int u24;
-};
-
-struct Arg1
-{
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
-	unsigned int uc;
-};
-
-extern char BSSplatterExtraData_sTag[];
-extern void* DAT_142c60da8[];
-void NiExtraData_ctor(Object*, void*);
-
-Object* BSSplatterExtraData_ctor(Object* apThis, Arg1* apArg1)
-{
-	NiExtraData_ctor(apThis, BSSplatterExtraData_sTag);
-	apThis->pVtable = DAT_142c60da8;
-	apThis->u18 = apArg1->u0;
-	apThis->u1c = apArg1->u4;
-	apThis->u20 = apArg1->u8;
-	apThis->u24 = apArg1->uc;
-	return apThis;
-}
-}   // namespace f4m_1401e6250
-
 // @f4 0x1401e6290
 // ScreenSplatterTextureManager::ScreenSplatterTextureManager   screensplatter.cpp:91
 namespace f4m_1401e62a0 {
@@ -263,32 +223,6 @@ Vector2* NiPoint2_op_plus(const Vector2* object, Vector2* output, const Vector2*
     return output;
 }
 }   // namespace f4m_1401e64a0
-
-// @f4 0x1401e64c0
-// BSSplatterExtraData::`scalar deleting destructor'
-namespace f4m_1401e64d0 {
-struct NiExtraData;
-struct MemoryManager;
-
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void NiExtraData_dtor(NiExtraData* data);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-NiExtraData* BSSplatterExtraData_scalar_deleting_destructor(NiExtraData* data, uint32_t flags)
-{
-    NiExtraData_dtor(data);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, data, false);
-    }
-    return data;
-}
-}   // namespace f4m_1401e64d0
 
 // @f4 0x1401e6530
 // ScreenSplatterTextureManager::Begin   screensplatter.cpp:101

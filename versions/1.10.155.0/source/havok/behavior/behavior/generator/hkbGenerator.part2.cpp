@@ -224,32 +224,3 @@ void hkbGenerator_discardSyncInfo(Owner_1418a4ff0* owner)
     owner->buffer = 0;
 }
 }   // namespace f4m_1418a4ff0
-
-// @f4 0x1418a5040
-// hkbGeneratorSyncInfo::operator delete   hkbgeneratorsyncinfo.h:27
-namespace f4m_1418a5050 {
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-
-struct TlsSlot_1418a5050
-{
-    void* unk00[0xb];
-    void* unk58;
-};
-
-struct Object_1418a5050
-{
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* pointer, uint32_t size);
-};
-
-void hkbGeneratorSyncInfo_op_delete(void* pointer)
-{
-    if (pointer == 0)
-        return;
-
-    TlsSlot_1418a5050* tls = (TlsSlot_1418a5050*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Object_1418a5050* allocator = (Object_1418a5050*)tls->unk58;
-    allocator->unk10(pointer, 0xa8);
-}
-}   // namespace f4m_1418a5050

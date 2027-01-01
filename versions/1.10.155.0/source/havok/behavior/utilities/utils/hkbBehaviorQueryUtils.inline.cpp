@@ -79,3 +79,7 @@ template void hkPointerMap<int, bool, hkContainerHeapAllocator>::reserve(int);
 template hkResult hkArray<hkbAnimationBindingWithTriggers const *, hkContainerHeapAllocator>::reserveExactly(int);
 template hkResult hkArray<hkbAssetBundle const *, hkContainerHeapAllocator>::reserveExactly(int);
 template void hkArray<hkbAssetBundleStringData, hkContainerHeapAllocator>::setSize(int);
+
+#ifdef BETAVERSION
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
+#endif

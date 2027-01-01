@@ -184,7 +184,6 @@
 "?postContactImpulseClipped@hknpModifier@f4m_140635b20@@UEAAXAEBVhknpSimulationThreadContext@2@AEBUContactSolverCallbackInput@12@AEBM2@Z": "?postContactImpulseClipped@hknpModifier@@UEAAXAEBVhknpSimulationThreadContext@@AEBUContactSolverCallbackInput@1@AEBM2@Z",
 "?postContactJacobianReused@hknpModifier@f4m_140635b10@@UEAAXAEBVhknpSimulationThreadContext@2@AEBUhknpSolverInfo@2@AEBUhknpCdBodyBase@2@2PEAUhknpManifoldCollisionCache@2@PEAUhknpStreamContactJacobian@2@@Z": "?postConstraintExport@hknpModifier@@UEAAXAEBVhknpSimulationThreadContext@@AEBUConstraintSolverCallbackInput@1@PEAVhkpSolverResults@@@Z",
 "?programFlowMessage@HavokError@f4m_140635b50@@UEAAXPEBDH00H@Z": "?postContactSolve@hknpModifier@@UEAAXAEBVhknpSimulationThreadContext@@AEBUContactSolverCallbackInput@1@AEBVhkVector4f@@M@Z",
-"?sectionEnd@hkError@f4m_140635d20@@UEAAXXZ": "?sectionBegin@hkError@@UEAAXHPEBD@Z",
 "?target_140634f60@f4m_140634f60@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkWin32FileSystem@@UEAAPEAXI@Z",
 "?vBS2HkScaleSC_f@f4m_1429d9580@@3MA": "vBS2HkScaleSC",
 "?vHk2BSScaleSC_f@f4m_1429d95b0@@3MA": "vHk2BSScaleSC",

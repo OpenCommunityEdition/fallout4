@@ -18,24 +18,6 @@ __m128 hkMath_quadReciprocal(const __m128* values)
 }
 }   // namespace f4m_1418852c0
 
-// @f4 0x1418852d0
-// hkMath::quadReciprocalSquareRoot   hkssemathfuncs.inl:104
-namespace f4m_1418852e0 {
-struct Vector4
-{
-    __m128 value;
-};
-
-// Reciprocal square root of four values with one Newton-Raphson refinement step.
-__m128 hkMath_quadReciprocalSquareRoot(const Vector4* vector)
-{
-    const __m128 estimate = _mm_rsqrt_ps(vector->value);
-    const __m128 squared = _mm_mul_ps(_mm_mul_ps(vector->value, estimate), estimate);
-    const __m128 residual = _mm_sub_ps(_mm_set1_ps(3.0f), squared);
-    return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
-}
-}   // namespace f4m_1418852e0
-
 // @f4 0x141885300
 // hkMath::countBitsSet   hkssemathfuncs.inl:2300
 namespace f4m_141885310 {
@@ -421,27 +403,6 @@ void hkaSkeletonUtils_getModelSpaceScale(hkaSkeleton const& skeleton, hkQsTransf
     result.value = scale;
 }
 }   // namespace f4m_1418872c0
-
-// @f4 0x141887d30
-// hkBitFieldImpl::inplaceBitwiseOp<hkBitFieldInplaceStorage<8>,hkBitFieldInplaceStorage<8>,unsigned int (__cdecl*)(unsigned int,unsigned int)>   hkbitfield.inl:209
-namespace f4m_141887d40 {
-struct BitFieldWords {
-    unsigned int* m_words;  // 00 (the word array)
-    int m_numWords;         // 08
-};
-
-// src: PC_PDB_2019 0x141887d40 (hkBitFieldImpl::inplaceBitwiseOp<...>)
-// ret = op(ret, a) word by word, from the last word down.
-void hkBitFieldImpl_inplaceBitwiseOp(BitFieldWords* ret, const BitFieldWords* a, unsigned int (*op)(unsigned int, unsigned int))
-{
-    int i = a->m_numWords;
-    unsigned int* retWords = ret->m_words;
-    const unsigned int* aWords = a->m_words;
-    while (i--) {
-        retWords[i] = op(retWords[i], aWords[i]);
-    }
-}
-}   // namespace f4m_141887d40
 
 // @f4 0x141888450
 // hkInplaceBitField<256>::~hkInplaceBitField<256>

@@ -1,7 +1,16 @@
+#include <float.h>
+#include "bscore/bsscraparray.h"
 #include "bsdevices/xprefsettings.h"
 #include "bsmain/xinisetting.h"
+#include "gamebryo/corelibs/nimain/ninode.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/fileio/tes.h"
+#include "shared/fileio/tes.local.h"
 #include "shared/misc/xgamesetting.h"
+#include "shared/sky/sky.h"
+#include "shared/tesforms/objects/tesobjectstat.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 SettingT<INISettingCollection> iNumHWThreads("iNumHWThreads:General", 4);
 SettingT<INISettingCollection> fFadeToBlackFadeSeconds("fFadeToBlackFadeSeconds:Interface", 1.0f);
@@ -68,3 +77,51 @@ SettingT<INISettingCollection> bUseMenuLoadCellPreload("bUseMenuLoadCellPreload:
 SettingT<INISettingCollection> bAllowClearOldestBufferedExterior("bAllowClearOldestBufferedExterior:General", true);
 SettingT<INISettingCollection> bOnlyQueueCellsWhenRefsLoaded("bOnlyQueueCellsWhenRefsLoaded:General", false);
 SettingT<INISettingCollection> iLargeIntRefCount("iLargeIntRefCount:General", 1000);
+
+namespace {
+
+OptimizationData::OptimizationData() : pNext(0), pGetLandTexLastTex(0), iGetLandTexLastX(0x7FFFFFFF), iGetLandTexLastY(0x7FFFFFFF) {}
+
+void OptimizationData::Reset() {
+    pGetLandTexLastTex = 0;
+    iGetLandTexLastX = 0x7FFFFFFF;
+    iGetLandTexLastY = 0x7FFFFFFF;
+}
+
+SetCullMarkersFunctor::SetCullMarkersFunctor(bool abCull) : bCull(abCull) {}
+
+SetCullMarkersMultiBoundFunctor::SetCullMarkersMultiBoundFunctor(bool abCull, const TESObjectSTAT *apBoundMarker) : pBoundMarker(apBoundMarker), bCull(abCull) {}
+
+}  // namespace
+
+bool TES::AllCellsInGridLoaded() {
+    return AllCellsInGridLoaded(pWorldSpace, iCurrentGridX, iCurrentGridY);
+}
+
+void TES::HideSky() {
+    if (pSky)
+        pSky->GetRoot()->SetAppCulled(true);
+}
+
+void TES::ShowSky() {
+    if (pSky)
+        pSky->GetRoot()->SetAppCulled(false);
+}
+
+void TES::UpdateSky(const NiPoint3 &aPos) {}
+
+void TES::SetShowLandBorders(bool abShow) {
+    bShowLANDborders = abShow;
+}
+
+void TES::ShowLoadingAreaMessage(const char *apText) {}
+
+namespace {
+
+RunCellTestFunctor::RunCellTestFunctor(unsigned __int64 auiCellTestStartTime, unsigned int auiOptions) : uiCellTestStartTime(auiCellTestStartTime), uiOptions(auiOptions) {}
+
+CollectReferences::CollectReferences(BSScrapArray<NiPointer<TESObjectREFR> > &arOutArray) : rOutArray(arOutArray) {}
+
+FindClosestReference::FindClosestReference(const NiPoint3 &arCenter, NiPointer<TESObjectREFR> &aspOutRef) : Center(arCenter), fClosestDistSqr(FLT_MAX), rspClosestRef(aspOutRef) {}
+
+}  // namespace

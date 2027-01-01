@@ -520,33 +520,6 @@ char* BSPathManager_QInstance()
 }
 }   // namespace f4m_14000e820
 
-// @f4 0x14000f140
-// BSPathingStart::SetLocation   bspathingstart.h:82
-namespace f4m_14000f140 {
-struct S140 { uint8_t pad[0x2b]; uint8_t flag; };
-void BSPathingLocation_op_assign(void*);
-void BSPathingStart_SetLocation(S140* self)
-{
-    uint8_t saved = self->flag;
-    BSPathingLocation_op_assign(self);
-    self->flag = saved;
-}
-}   // namespace f4m_14000f140
-
-// @f4 0x14000f170
-// BSPathingRequest::SetOrigin   bspathingrequest.h:125
-namespace f4m_14000f170 {
-struct S170 { uint8_t pad[0x2b]; uint8_t flag; };
-void BSPathingLocation_op_assign(void*);
-void BSPathingRequest_SetOrigin(void* p)
-{
-    S170* self = (S170*)((char*)p + 0x10);
-    uint8_t saved = self->flag;
-    BSPathingLocation_op_assign(self);
-    self->flag = saved;
-}
-}   // namespace f4m_14000f170
-
 // @f4 0x1429a0000
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_1429a0010 {

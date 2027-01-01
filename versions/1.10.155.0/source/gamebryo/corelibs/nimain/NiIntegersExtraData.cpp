@@ -1,5 +1,6 @@
 #include "gamebryo/corelibs/nimain/niextradata.h"
 #include "gamebryo/corelibs/nimain/niintegersextradata.h"
+#include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 
 void * _NiMalloc(unsigned __int64 stSizeInBytes);
@@ -24,6 +25,28 @@ void NiIntegersExtraData::SetArray(unsigned int uiSize, const int *piValue) {
         m_piValue = 0;
     }
 }
+
+bool NiIntegersExtraData::SetValue(unsigned int uiIndex, int iValue) {
+    if (uiIndex < m_uiSize) {
+        m_piValue[uiIndex] = iValue;
+        return true;
+    }
+    return false;
+}
+
+int NiIntegersExtraData::GetValue(unsigned int uiIndex) const {
+    if (uiIndex < m_uiSize)
+        return m_piValue[uiIndex];
+    return 0;
+}
+
+namespace CreateNS_NiIntegersExtraData {
+
+NiObject *Create() {
+    return NiIntegersExtraData::CreateObject();
+}
+
+}  // namespace CreateNS_NiIntegersExtraData
 
 void NiIntegersExtraData::LinkObject(NiStream &kStream) {
     NiExtraData::LinkObject(kStream);

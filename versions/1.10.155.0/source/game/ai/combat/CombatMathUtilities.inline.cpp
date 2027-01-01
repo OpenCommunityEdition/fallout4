@@ -12,6 +12,7 @@ namespace CombatMathUtilities { class __declspec(dllexport) Box; }
 namespace CombatMathUtilities { class __declspec(dllexport) Cone; }
 namespace CombatMathUtilities { class __declspec(dllexport) Point; }
 namespace CombatMathUtilities { class __declspec(dllexport) Sphere; }
+class __declspec(dllexport) ActorState;
 namespace CombatMathUtilities { class __declspec(dllexport) ShapeCollection; }
 namespace CombatMathUtilities { class __declspec(dllexport) Shape; }
 
@@ -21,6 +22,7 @@ namespace CombatMathUtilities { class __declspec(dllexport) Shape; }
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "game/ai/actorstate.h"
 #include "game/ai/combat/combatdefs.h"
 #include "game/ai/combat/combatmathutilities.h"
 #include "game/ai/combat/combatmathutilities.local.h"
@@ -1437,6 +1439,8 @@ template BSTArrayIterator<CombatMathUtilities::GenericShape> const & BSTArrayIte
 template CombatMathUtilities::GenericShape const & BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320>>::operator[](unsigned int) const;
 template NiPoint3 & BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<48>>::operator[](unsigned int);
 template NiPoint3 const & BSTArray<NiPoint3, BSScrapArrayAllocator>::operator[](unsigned int) const;
+template CombatMathUtilities::GenericShape & BSTArrayIterator<CombatMathUtilities::GenericShape>::operator*() const;
+template BSTArrayIterator<CombatMathUtilities::GenericShape> & BSTArrayIterator<CombatMathUtilities::GenericShape>::operator++();
 template unsigned int BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<48>>::Add(NiPoint3 &&);
 template unsigned int BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<48>>::AddUninitialized();
 template float CombatMathUtilities::CalculateDistanceDispatcher2<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<CombatMathUtilities::AABB>>, CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<CombatMathUtilities::AABB>>>::CalculateDistance(CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<CombatMathUtilities::AABB>> const &, CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<CombatMathUtilities::AABB>> const &);

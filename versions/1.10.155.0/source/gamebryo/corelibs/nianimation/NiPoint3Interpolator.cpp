@@ -1,13 +1,25 @@
 #include "gamebryo/corelibs/nianimation/nianimationkey.h"
 #include "gamebryo/corelibs/nianimation/nikeybasedinterpolator.h"
 #include "gamebryo/corelibs/nianimation/nipoint3interpolator.h"
+#include "gamebryo/corelibs/nianimation/niposdata.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 
+bool NiPoint3Interpolator::IsPoint3ValueSupported() const {
+    return true;
+}
+
 unsigned short NiPoint3Interpolator::GetKeyChannelCount() const {
     return 1;
+}
+
+unsigned int NiPoint3Interpolator::GetKeyCount(unsigned short usChannel) const {
+    NiPosData *pPosData = m_spPoint3Data;
+    if (!pPosData)
+        return 0;
+    return pPosData->GetNumKeys();
 }
 
 NiAnimationKey::KeyContent NiPoint3Interpolator::GetKeyContent(unsigned short usChannel) const {
@@ -22,9 +34,14 @@ bool NiPoint3Interpolator::GetChannelPosed(unsigned short usChannel) const {
     return false;
 }
 
+void NiPoint3Interpolator::GuaranteeTimeRange(float fStartTime, float fEndTime) {
+    if (m_spPoint3Data)
+        m_spPoint3Data->GuaranteeKeysAtStartAndEnd(fStartTime, fEndTime);
+}
+
 namespace CreateNS_NiPoint3Interpolator {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiPoint3Interpolator::CreateObject();
 }
 

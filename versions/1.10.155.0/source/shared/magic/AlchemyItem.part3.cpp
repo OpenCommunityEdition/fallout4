@@ -911,18 +911,6 @@ void* AlchemyItem::AlchemyItem_scalar_deleting_destructor(unsigned int flags)
 }
 }   // namespace f4m_14006ab20
 
-// @f4 0x14006acd0
-// BGSDefaultObjectManager::GetDefaultObject   bgsdefaultobjectmanager.h:547
-namespace f4m_14006acd0 {
-extern void* BSTSingletonImplicit_QInstance();
-// src: reasoned — retrieves a signed-index entry from the registry's pointer table.
-void* GetIndexedRegistryEntry(int32_t index)
-{
-    void* registry = BSTSingletonImplicit_QInstance();
-    return reinterpret_cast<void**>(static_cast<uint8_t*>(registry) + 0x20)[index];
-}
-}   // namespace f4m_14006acd0
-
 // @f4 0x1429a2f80
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
 namespace f4m_1429a2f90 {

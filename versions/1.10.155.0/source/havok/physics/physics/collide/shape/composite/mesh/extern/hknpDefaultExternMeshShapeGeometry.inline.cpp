@@ -17,4 +17,5 @@ template void hkRefPtr<hkGeometry>::setAndDontIncrementRefCount(hkGeometry *);
 
 #ifdef BETAVERSION
 template hkRefPtr<hkGeometry>::~hkRefPtr();
+template hkGeometry * hkRefPtr<hkGeometry>::operator->() const;
 #endif

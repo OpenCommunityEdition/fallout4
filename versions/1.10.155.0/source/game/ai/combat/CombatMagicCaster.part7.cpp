@@ -13133,24 +13133,6 @@ unsigned int CheckForHostileCasterFunctor_QHostileCaster(UnkObject* self) {
 }
 }   // namespace f4m_141083660
 
-// @f4 0x141083700
-// CombatThreat::QThreatRef   combatthreatmap.h:62
-namespace f4m_141083710 {
-struct Self141083710 {
-    void* f00;
-    void* f08;
-    int f10;
-    int value;
-};
-
-// src: reasoned - copies the field at 0x14 through an out pointer
-int* CombatThreat_QThreatRef(Self141083710* self, int* out)
-{
-    *out = self->value;
-    return out;
-}
-}   // namespace f4m_141083710
-
 // @f4 0x141083b50
 // CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterRestore>::Unequip   combatinventoryitem.h:448
 namespace f4m_141083b60 {

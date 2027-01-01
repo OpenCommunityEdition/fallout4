@@ -27,6 +27,12 @@ template BSTArrayIterator<BSDistantObjectInstanceRenderer::InstancedGeom>::~BSTA
 template bool BSTArrayConstIterator<BSDistantObjectInstanceRenderer::InstanceBlock>::operator!=(BSTArrayConstIterator<BSDistantObjectInstanceRenderer::InstanceBlock> const &) const;
 template bool BSTArrayConstIterator<BSDistantObjectInstanceRenderer::InstancedGeom>::operator!=(BSTArrayConstIterator<BSDistantObjectInstanceRenderer::InstancedGeom> const &) const;
 template BSDistantObjectInstanceRenderer::InstanceBlock & BSTArray<BSDistantObjectInstanceRenderer::InstanceBlock, BSTArrayHeapAllocator>::operator[](unsigned int);
+template BSDistantObjectInstanceRenderer::InstanceBlock const & BSTArrayConstIterator<BSDistantObjectInstanceRenderer::InstanceBlock>::operator*() const;
+template BSDistantObjectInstanceRenderer::InstanceBlock & BSTArrayIterator<BSDistantObjectInstanceRenderer::InstanceBlock>::operator*() const;
+template BSDistantObjectInstanceRenderer::InstancedGeom & BSTArrayIterator<BSDistantObjectInstanceRenderer::InstancedGeom>::operator*() const;
+template BSTArrayConstIterator<BSDistantObjectInstanceRenderer::InstanceBlock> & BSTArrayConstIterator<BSDistantObjectInstanceRenderer::InstanceBlock>::operator++();
+template BSTArrayIterator<BSDistantObjectInstanceRenderer::InstanceBlock> & BSTArrayIterator<BSDistantObjectInstanceRenderer::InstanceBlock>::operator++();
+template BSTArrayIterator<BSDistantObjectInstanceRenderer::InstancedGeom> & BSTArrayIterator<BSDistantObjectInstanceRenderer::InstancedGeom>::operator++();
 template unsigned int BSTArray<BSDistantObjectInstanceRenderer::InstanceBlock, BSTArrayHeapAllocator>::Add(BSDistantObjectInstanceRenderer::InstanceBlock const &);
 template unsigned int BSTArray<BSDistantObjectInstanceRenderer::InstancedGeom, BSTArrayHeapAllocator>::Add(BSDistantObjectInstanceRenderer::InstancedGeom const &);
 template unsigned int BSTArray<BSDistantObjectInstanceRenderer::InstanceBlock, BSTArrayHeapAllocator>::AddUninitialized();

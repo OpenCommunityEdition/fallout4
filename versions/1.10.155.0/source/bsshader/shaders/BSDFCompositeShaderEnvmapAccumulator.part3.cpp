@@ -342,33 +342,3 @@ struct Obj {
 
 void BSTAtomicValue_default_constructor_closure(Obj* self) { self->m_value = 0; }
 }   // namespace f4m_14289cca0
-
-// @f4 0x14289cca0
-// BSGraphics::Renderer::CheckCompatibleWithArray   bsgraphicsrenderer.inl:617
-namespace f4m_14289ccb0 {
-struct CompareRecord_14289ccb0 {
-    uint8_t unk00[0x28];
-    uint16_t field28;   
-    uint16_t field2a;   
-    uint8_t field2c;    
-    uint8_t field2d;    
-    uint8_t field2e;    
-};
-
-bool BSGraphics_Renderer_CheckCompatibleWithArray(const CompareRecord_14289ccb0* lhs, const CompareRecord_14289ccb0* rhs)
-{
-    if (lhs->field28 != rhs->field28)
-        goto fail;
-    if (lhs->field2a != rhs->field2a)
-        goto fail;
-    if (lhs->field2d != rhs->field2d)
-        goto fail;
-    if (lhs->field2e != rhs->field2e)
-        goto fail;
-    if (lhs->field2c < rhs->field2c)
-        goto fail;
-    return true;
-fail:
-    return false;
-}
-}   // namespace f4m_14289ccb0

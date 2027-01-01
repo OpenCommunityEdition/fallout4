@@ -13,4 +13,5 @@ template BSTDerivedCreator<BGSMusicSilenceTrack, BSIMusicTrack>::BSTDerivedCreat
 template AutoRegisterCreator<BGSMusicSilenceTrack, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>::~AutoRegisterCreator();
 template AutoRegisterFactory<BSTDerivedCreator<BGSMusicSilenceTrack, BSIMusicTrack>, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>::~AutoRegisterFactory();
 template BSTDerivedCreator<BGSMusicSilenceTrack, BSIMusicTrack>::~BSTDerivedCreator();
+template BSIMusicTrack * BSTDerivedCreator<BGSMusicSilenceTrack, BSIMusicTrack>::Create() const;
 template void BSTDerivedCreator<BGSMusicSilenceTrack, BSIMusicTrack>::Destroy(BSIMusicTrack const *) const;

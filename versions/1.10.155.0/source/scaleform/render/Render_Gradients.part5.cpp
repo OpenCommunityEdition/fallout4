@@ -608,15 +608,6 @@ float FocalRadialGradient::Calculate(float x, float y) const
 } // namespace Scaleform
 }   // namespace f4m_142367740
 
-// @f4 0x142367ce0
-// Scaleform::Render::GradientImage::GetAsImage   render_gradients.h:191
-namespace f4m_142367cf0 {
-void* Render_GradientImage_GetAsImage(void* value)
-{
-    return value;
-}
-}   // namespace f4m_142367cf0
-
 // @f4 0x142367d20
 // Scaleform::Render::GradientData::GetHashValue   render_gradients.cpp:94
 namespace f4m_142367d30 {
@@ -689,25 +680,6 @@ UPInt GradientData::GetHashValue(float morphRatio) const
 } // Scaleform
 }   // namespace f4m_142367d30
 
-// @f4 0x142367d80
-// Scaleform::Render::GradientRecord::GetHashValue   render_gradients.h:46
-namespace f4m_142367d90 {
-// A key of a byte and a 32-bit value.
-struct ByteAndValueKey_142367d90
-{
-	unsigned char m_byte;   // 00
-	unsigned int m_value;   // 04
-
-	unsigned int Render_GradientRecord_GetHashValue() const;
-};
-
-// Hash of the key: the value folded with its high half and the byte.
-unsigned int ByteAndValueKey_142367d90::Render_GradientRecord_GetHashValue() const
-{
-	return (m_value >> 16) ^ m_byte ^ m_value;
-}
-}   // namespace f4m_142367d90
-
 // @f4 0x142367db0
 // Scaleform::Render::GradientRamp::GetRampBytes   render_gradients.cpp:209
 namespace f4m_142367dc0 {
@@ -716,32 +688,6 @@ void* Render_GradientRamp_GetRampBytes(void* value)
     return value;
 }
 }   // namespace f4m_142367dc0
-
-// @f4 0x142367dc0
-// Scaleform::Render::GradientData::GetRecords   render_gradients.h:86
-namespace f4m_142367dd0 {
-struct Getter142367dd0 {
-    void* f00;
-    void* f08;
-    void* f10;
-    void* value18;
-};
-
-void* Render_GradientData_GetRecords(Getter142367dd0* self) {
-    return self->value18;
-}
-}   // namespace f4m_142367dd0
-
-// @f4 0x142367dd0
-// Scaleform::Render::GradientImage::GetSize   render_gradients.h:161
-namespace f4m_142367de0 {
-// src: REASONED copies the observed fields in order.
-uint32_t* CopyDword38To0And3CTo4(const uint32_t* src, uint32_t* dest) {
-    dest[0] = src[14];
-    dest[1] = src[15];
-    return dest;
-}
-}   // namespace f4m_142367de0
 
 // @f4 0x142367de0
 // Scaleform::Render::GradientImage::GetTexture   render_gradients.cpp:538

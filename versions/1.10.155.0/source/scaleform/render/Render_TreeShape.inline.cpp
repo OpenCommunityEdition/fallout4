@@ -2,9 +2,10 @@
 // Once the code there uses them itself, their lines can go.
 namespace Scaleform { namespace Render { class __declspec(dllexport) SortKey; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) MeshKey; } }
-namespace Scaleform { namespace Render { class __declspec(dllexport) TreeCacheNode; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) Renderer2DImpl; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) OrigScale9ParentState; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) TreeCacheNode; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) TreeCacheRoot; } }
 
 #include "scaleform/kernel/sf_list.h"
 #include "scaleform/kernel/sf_memory.h"
@@ -16,6 +17,7 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) OrigScale9P
 #include "scaleform/render/render_primitive.h"
 #include "scaleform/render/render_states.h"
 #include "scaleform/render/render_treecachenode.h"
+#include "scaleform/render/render_types2d.h"
 #include "scaleform/render/renderer2dimpl.h"
 
 template <class Function, Function pFunction>
@@ -45,8 +47,13 @@ template Scaleform::Ptr<Scaleform::Render::MeshKey> const & Scaleform::Ptr<Scale
 template Scaleform::Ptr<Scaleform::Render::MeshKey> const & Scaleform::Ptr<Scaleform::Render::MeshKey>::operator=(Scaleform::Render::MeshKey *);
 template Scaleform::Ptr<Scaleform::Render::Bundle>::operator Scaleform::Render::Bundle *() const;
 template Scaleform::Ptr<Scaleform::Render::MeshBase>::operator Scaleform::Render::MeshBase *() const;
+template Scaleform::Ptr<Scaleform::Render::MeshKeyManager>::operator Scaleform::Render::MeshKeyManager *() const;
+template Scaleform::Render::Bundle * Scaleform::Ptr<Scaleform::Render::Bundle>::operator->() const;
+template Scaleform::Render::MeshBase * Scaleform::Ptr<Scaleform::Render::MeshBase>::operator->() const;
+template Scaleform::Render::MeshKey * Scaleform::Ptr<Scaleform::Render::MeshKey>::operator->() const;
 template void Scaleform::Ptr<Scaleform::Render::Bundle>::Clear();
 template void Scaleform::Ptr<Scaleform::Render::MeshKey>::Clear();
+template struct Emit<const Scaleform::Render::RectRef<float> * (Scaleform::Render::OrigNodeBoundsState::*)() const, &Scaleform::Render::OrigNodeBoundsState::GetBounds>;
 template float Scaleform::Render::Matrix2x4<float>::GetDeterminant() const;
 template Scaleform::Render::TreeCacheNode * Scaleform::List<Scaleform::Render::TreeCacheNode, Scaleform::Render::TreeCacheNode>::GetFirst();
 template struct Emit<const Scaleform::Render::Matrix3x4<float> & (Scaleform::Render::TransformArgs::*)() const, &Scaleform::Render::TransformArgs::GetMat3DDirect>;

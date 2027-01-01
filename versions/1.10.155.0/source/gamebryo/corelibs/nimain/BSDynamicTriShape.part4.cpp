@@ -797,38 +797,6 @@ void* BSDynamicTriShape_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_141bc3fb0
 
-// @f4 0x141bc4070
-// BSDynamicTriShape::SetSegmentData   bsdynamictrishape.h:62
-namespace f4m_141bc4080 {
-// A reference-counted object that frees itself.  src: reasoned name
-struct RefObject {
-    virtual void Unknown00();
-    virtual void DeleteThis() = 0;  // vtable +0x8
-    volatile long refCount;
-};
-
-// An object holding a counted pointer at +0x188.  src: reasoned name
-struct Holder {
-    char unknown000[0x188];
-    RefObject* object;
-
-    void BSDynamicTriShape_SetSegmentData(RefObject* other);
-};
-
-// Takes a reference to the new object and releases the old one.
-void Holder::BSDynamicTriShape_SetSegmentData(RefObject* other)
-{
-    RefObject* old = object;
-    if (old != other) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        object = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
-            old->DeleteThis();
-    }
-}
-}   // namespace f4m_141bc4080
-
 // @f4 0x141bc40b0
 // DirectX::PackedVector::XMConvertFloatToHalfStream   directxpackedvector.inl:148
 namespace f4m_141bc40c0 {

@@ -1,11 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSProcedureHover.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSProcedureHover;
+struct __declspec(dllexport) IMovementState;
 class __declspec(dllexport) BSPathingRequest;
 
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bspathfinding/bspathingrequest.h"
+#include "bspathfinding/imovementstate.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
@@ -29,6 +31,8 @@ template AutoRegisterCreator<BGSProcedureHover, BSTCreateFactoryManager<BSFixedS
 template AutoRegisterFactory<BSTDerivedCreator<BGSProcedureHover, IProcedure>, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::~AutoRegisterFactory();
 template BSTDerivedCreator<BGSProcedureHover, IProcedure>::~BSTDerivedCreator();
 template BSTSmartPointer<PathingRequestFlyHover, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
+template PathingRequestFlyHover * BSTSmartPointer<PathingRequestFlyHover, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template PathingRequestFlyHover & BSTSmartPointer<PathingRequestFlyHover, ::BSTSmartPointerIntrusiveRefCount>::operator*() const;
 template PathingRequestFlyHover * BSTSmartPointerIntrusiveRefCount<PathingRequestFlyHover>::Acquire(PathingRequestFlyHover *);
 template IProcedure * BSTDerivedCreator<BGSProcedureHover, IProcedure>::Create() const;
 template void BSTDerivedCreator<BGSProcedureHover, IProcedure>::Destroy(IProcedure const *) const;

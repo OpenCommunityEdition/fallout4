@@ -147,28 +147,6 @@ void NiStepColorKey_Copy(uint32_t *argument1,uint32_t *argument2)
 }
 }   // namespace f4m_141c50810
 
-// @f4 0x141c508f0
-// NiStepColorKey::DeleteArray   nistepcolorkey.cpp:51
-namespace f4m_141c50900 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void NiStepColorKey_DeleteArray(void* apArg1)
-{
-    if (apArg1 != 0)
-    {
-        void* rbx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) - 4);
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, rbx, 0);
-    }
-}
-}   // namespace f4m_141c50900
-
 // @f4 0x141c50bd0
 // NiStepColorKey::`vector deleting destructor'
 namespace f4m_141c50be0 {

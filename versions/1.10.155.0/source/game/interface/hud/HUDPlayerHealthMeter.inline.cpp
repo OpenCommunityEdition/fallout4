@@ -71,6 +71,8 @@ template BSTValueEventSink<CurrentRadsPercentOfLethal>::BSTEventValueData::~BSTE
 template bool BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<CurrentRadsPercentOfLethal>> *>::operator!=(BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<CurrentRadsPercentOfLethal>> *> const &) const;
 template BSTEventSink<CurrentRadsPercentOfLethal> *const & BSTArray<BSTEventSink<CurrentRadsPercentOfLethal> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<BSTValueRequestEvent<CurrentRadsPercentOfLethal>> *const & BSTArray<BSTEventSink<BSTValueRequestEvent<CurrentRadsPercentOfLethal>> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<BSTValueRequestEvent<CurrentRadsPercentOfLethal>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<CurrentRadsPercentOfLethal>> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<CurrentRadsPercentOfLethal>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<CurrentRadsPercentOfLethal>> *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<CurrentRadsPercentOfLethal> *, BSTEventSink<CurrentRadsPercentOfLethal> *>::operator()(BSTEventSink<CurrentRadsPercentOfLethal> *const &, BSTEventSink<CurrentRadsPercentOfLethal> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<CurrentRadsPercentOfLethal>> *, BSTEventSink<BSTValueRequestEvent<CurrentRadsPercentOfLethal>> *>::operator()(BSTEventSink<BSTValueRequestEvent<CurrentRadsPercentOfLethal>> *const &, BSTEventSink<BSTValueRequestEvent<CurrentRadsPercentOfLethal>> *const &) const;
 template unsigned int BSTArray<BSTEventSink<CurrentRadsPercentOfLethal> *, BSTArrayHeapAllocator>::Add(BSTEventSink<CurrentRadsPercentOfLethal> *const &);

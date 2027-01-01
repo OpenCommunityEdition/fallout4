@@ -8,5 +8,6 @@ class __declspec(dllexport) NiBoolData;
 template NiPointer<NiBoolData>::NiPointer(NiBoolData *);
 template NiPointer<NiBoolData>::~NiPointer();
 template NiPointer<NiBoolData> & NiPointer<NiBoolData>::operator=(NiPointer<NiBoolData> const &);
+template NiBoolData * NiPointer<NiBoolData>::operator->() const;
 template NiBoolData * NiPointer<NiBoolData>::Acquire(NiBoolData *);
 template void NiPointer<NiBoolData>::Release(NiBoolData *);

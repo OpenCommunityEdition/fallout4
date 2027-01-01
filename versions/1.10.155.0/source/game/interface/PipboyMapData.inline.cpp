@@ -64,8 +64,11 @@ template void BSTArray<BSTEventSink<BGSActorCellEvent> *, BSTArrayHeapAllocator>
 template void BSTArray<BSTEventSink<PlayerUpdateEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<PlayerUpdateEvent> *const &>(unsigned int, unsigned int, BSTEventSink<PlayerUpdateEvent> *const &);
 template BSTGlobalEvent::EventSource<PlayerUpdateEvent> * BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<PlayerUpdateEvent>>::Create<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
 template PipboyPrimitiveValue<unsigned char> & PipboyObject::CreateMember<unsigned char>(BSFixedString const &, unsigned char const &);
+template PipboyPrimitiveValue<unsigned char> & PipboyObject::CreateMember<unsigned char>(BSFixedString const &, unsigned char const &, PipboyThrottleManager &, PipboyThrottleSettings<unsigned char> const &);
+template PipboyPrimitiveValue<float> & PipboyObject::CreateMember<float>(BSFixedString const &, float const &, PipboyThrottleManager &, PipboyThrottleSettings<float> const &);
 template PipboyPrimitiveValue<BSStringT<char, -1, ::DynamicMemoryManagementPol>> & PipboyObject::CreateMember<BSStringT<char, -1, ::DynamicMemoryManagementPol>>(BSFixedString const &, BSStringT<char, -1, ::DynamicMemoryManagementPol> const &);
 template PipboyPrimitiveValue<BGSLocalizedString> & PipboyObject::CreateMember<BGSLocalizedString>(BSFixedString const &, BGSLocalizedString const &);
+template PipboyPrimitiveValue<bool> & PipboyObject::CreateMember<bool>(BSFixedString const &, bool const &, PipboyThrottleManager &, PipboyThrottleSettings<bool> const &);
 template unsigned int Find<BSTEventSink<BGSActorCellEvent> *, ArrayEqualFunctor<BSTEventSink<BGSActorCellEvent> *, BSTEventSink<BGSActorCellEvent> *>, BSTArrayHeapAllocator, BSTEventSink<BGSActorCellEvent> *>(BSTArray<BSTEventSink<BGSActorCellEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BGSActorCellEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<BGSActorCellEvent> *, BSTEventSink<BGSActorCellEvent> *> const &);
 template unsigned int Find<BSTEventSink<BGSActorCellEvent> *, BSTArrayHeapAllocator, BSTEventSink<BGSActorCellEvent> *>(BSTArray<BSTEventSink<BGSActorCellEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BGSActorCellEvent> *const &);
 template unsigned int Find<BSTEventSink<PlayerUpdateEvent> *, ArrayEqualFunctor<BSTEventSink<PlayerUpdateEvent> *, BSTEventSink<PlayerUpdateEvent> *>, BSTArrayHeapAllocator, BSTEventSink<PlayerUpdateEvent> *>(BSTArray<BSTEventSink<PlayerUpdateEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<PlayerUpdateEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<PlayerUpdateEvent> *, BSTEventSink<PlayerUpdateEvent> *> const &);
@@ -144,6 +147,9 @@ template PipboyPrimitiveThrottledValue<bool>::PipboyPrimitiveThrottledValue(Pipb
 template PipboyPrimitiveValue<unsigned char>::PipboyPrimitiveValue(unsigned char, PipboyValue *);
 template PipboyPrimitiveValue<BSStringT<char, -1, ::DynamicMemoryManagementPol>>::PipboyPrimitiveValue(BSStringT<char, -1, ::DynamicMemoryManagementPol>, PipboyValue *);
 template PipboyPrimitiveValue<BGSLocalizedString>::PipboyPrimitiveValue(BGSLocalizedString, PipboyValue *);
+template PipboyThrottleSettings<unsigned char>::PipboyThrottleSettings();
+template PipboyThrottleSettings<float>::PipboyThrottleSettings();
+template PipboyThrottleSettings<bool>::PipboyThrottleSettings();
 template std::allocator<std::_Func_class<bool, float, float, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>::allocator(std::allocator<std::_Func_class<bool, float, float, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>> const &);
 template std::allocator<std::_Func_class<bool, float, float, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>::allocator();
 template std::allocator<std::_Func_class<bool, bool, bool, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>::allocator(std::allocator<std::_Func_class<bool, bool, bool, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>> const &);
@@ -199,6 +205,9 @@ template bool BSTListConstIterator<NiPointer<TESObjectREFR>>::operator!=(BSTList
 template BSTEventSink<BGSActorCellEvent> *const & BSTArray<BSTEventSink<BGSActorCellEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<PlayerUpdateEvent> *const & BSTArray<BSTEventSink<PlayerUpdateEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BGSInstancedQuestObjective & BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>::operator[](unsigned int);
+template NiPointer<TESObjectREFR> & BSTListIterator<NiPointer<TESObjectREFR>>::operator*() const;
+template BSTListIterator<NiPointer<TESObjectREFR>> & BSTListIterator<NiPointer<TESObjectREFR>>::operator++();
+template BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, PipboyObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, PipboyObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator const & BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, PipboyObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, PipboyObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<BGSActorCellEvent> *, BSTEventSink<BGSActorCellEvent> *>::operator()(BSTEventSink<BGSActorCellEvent> *const &, BSTEventSink<BGSActorCellEvent> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<PlayerUpdateEvent> *, BSTEventSink<PlayerUpdateEvent> *>::operator()(BSTEventSink<PlayerUpdateEvent> *const &, BSTEventSink<PlayerUpdateEvent> *const &) const;
 template bool std::_Func_class<bool, unsigned char, unsigned char, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::operator()(unsigned char, unsigned char) const;
@@ -339,6 +348,9 @@ template void BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPoint
 template void BSTSetKeyValuePolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>::SetValue(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &);
 template void BSTEventSource<BGSActorCellEvent>::UnregisterSink(BSTEventSink<BGSActorCellEvent> *);
 template void BSTEventSource<PlayerUpdateEvent>::UnregisterSink(BSTEventSink<PlayerUpdateEvent> *);
+template void PipboyPrimitiveThrottledValue<unsigned char>::Update();
+template void PipboyPrimitiveThrottledValue<float>::Update();
+template void PipboyPrimitiveThrottledValue<bool>::Update();
 template bool std::_Func_class<bool, unsigned char, unsigned char, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Empty() const;
 template bool std::_Func_class<bool, float, float, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Empty() const;
 template bool std::_Func_class<bool, bool, bool, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Empty() const;

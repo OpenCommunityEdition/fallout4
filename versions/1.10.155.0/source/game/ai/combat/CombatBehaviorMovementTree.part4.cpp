@@ -149,34 +149,6 @@ void AppendEvaluatedValue(CombatBehaviorNode* self, ValueArray* array)
 }
 }   // namespace f4m_141187d50
 
-// @f4 0x141187ee0
-// CombatBehaviorDynamicSelector<ConditionalChildSelector>::GetSelectedNode   combatbehaviorflowcontrol.inl:277
-namespace f4m_141187ef0 {
-class CombatBehaviorTreeNode;
-class ConditionalChildSelector;
-template <class T> class CombatBehaviorDynamicSelector {
-public:
-    static const CombatBehaviorTreeNode* GetSelectedNode();
-};
-extern __declspec(thread) void* CombatBehaviorController_pCurrentThread;
-struct NodeArray {
-    void* first;
-    void* second;
-    unsigned int flags;
-    CombatBehaviorTreeNode** nodes;
-};
-// src: PC_PDB_2019 0x141187ef0
-template <> const CombatBehaviorTreeNode* CombatBehaviorDynamicSelector<ConditionalChildSelector>::GetSelectedNode()
-{
-    char* context = static_cast<char*>(CombatBehaviorController_pCurrentThread);
-    if (*reinterpret_cast<int*>(context + 0x190)) {
-        NodeArray* array = *(*reinterpret_cast<unsigned*>(context + 0x168) & 0x80000000 ? reinterpret_cast<NodeArray**>(context + 0x170) : *reinterpret_cast<NodeArray***>(context + 0x170));
-        return *(array->flags & 0x80000000 ? reinterpret_cast<CombatBehaviorTreeNode**>(&array->nodes) : array->nodes);
-    }
-    return 0;
-}
-}   // namespace f4m_141187ef0
-
 // @f4 0x142abec20
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
 namespace f4m_142abec30 {

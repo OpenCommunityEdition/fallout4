@@ -890,22 +890,6 @@ void* BGSMovementType_scalar_deleting_destructor(void* object, uint32_t flags)
 }
 }   // namespace f4m_14056d990
 
-// @f4 0x14056ddf0
-// BGSMovementType::QTypeName   bgsmovementtype.h:62
-namespace f4m_14056de00 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint8_t unk20;
-};
-
-void* BGSMovementType_QTypeName(UnkObject* self) {
-    return &self->unk20;
-}
-}   // namespace f4m_14056de00
-
 // @f4 0x1429d3ce0
 // `dynamic initializer for 'BGSMovementType::MovementTypeMap''   bgsmovementtype.cpp:44
 namespace f4m_1429d3cf0 {

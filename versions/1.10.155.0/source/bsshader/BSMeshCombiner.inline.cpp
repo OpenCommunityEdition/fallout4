@@ -1,7 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSMeshCombiner.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) BSLeafAnimNode;
+class __declspec(dllexport) BSPackedCombinedGeomDataExtra;
 struct __declspec(dllexport) MeshOffsetsEntry;
+class __declspec(dllexport) BSLeafAnimNode;
+class __declspec(dllexport) BSMeshLODTriShape;
 
 #include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
@@ -17,14 +19,24 @@ struct __declspec(dllexport) MeshOffsetsEntry;
 #include "bsshader/bsleafanimnode.h"
 #include "bsshader/bsmeshcombiner.h"
 #include "bsshader/bsmeshcombinerutility.h"
+#include "bsshader/bsmeshlodtrishape.h"
 #include "bsshader/bspackedcombinedgeomdataextra.h"
 #include "gamebryo/corelibs/nimain/bstrishape.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template void BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::ClearEachImpl<BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &, bool);
 template void BSTBTreePolicy<void const *, unsigned short, MeshOffsetsEntry, BSTObjectArenaScrapAlloc, 128, 0>::ClearEachImpl<BSTBTreePolicy<void const *, unsigned short, MeshOffsetsEntry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(BSTBTreePolicy<void const *, unsigned short, MeshOffsetsEntry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &, bool);
 template void BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::ClearNode<BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node **, BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &, bool);
+template void BSTBTreePolicy<void const *, unsigned short, MeshOffsetsEntry, BSTObjectArenaScrapAlloc, 128, 0>::ClearNode<BSTBTreePolicy<void const *, unsigned short, MeshOffsetsEntry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(BSTBTreePolicy<void const *, unsigned short, MeshOffsetsEntry, BSTObjectArenaScrapAlloc, 128, 0>::Node **, BSTBTreePolicy<void const *, unsigned short, MeshOffsetsEntry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &, bool);
 template void BSTArray<BSMeshCombiner::ShapeEntry, BSTArrayHeapAllocator>::ConstructItems<BSMeshCombiner::ShapeEntry const &>(unsigned int, unsigned int, BSMeshCombiner::ShapeEntry const &);
+template bool BSTBTreePolicy<void const *, unsigned short, MeshOffsetsEntry, BSTObjectArenaScrapAlloc, 128, 0>::InsertEntry<unsigned short>(BSTBTreePolicy<void const *, unsigned short, MeshOffsetsEntry, BSTObjectArenaScrapAlloc, 128, 0>::Node *&, void const *const &, unsigned short const &, unsigned short &, bool);
 template bool BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::InsertEntry<BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *&, BSTriShape const *const &, BSTriShape const *const &, BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &, bool);
 template bool BSTBTreePolicy<void const *, unsigned short, MeshOffsetsEntry, BSTObjectArenaScrapAlloc, 128, 0>::InsertEntryAtRoot<unsigned short>(void const *const &, unsigned short const &, unsigned short &, bool);
 template bool BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::InsertEntryAtRoot<BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(BSTriShape const *const &, BSTriShape const *const &, BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &, bool);
@@ -67,6 +79,7 @@ template BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTr
 template BSTScrapSet<BSTriShape const *>::Entry::Entry(BSTScrapSet<BSTriShape const *>::Entry const &);
 template BSTScrapSet<BSTriShape const *>::Entry::Entry();
 template BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum::EntryAccum();
+template BSTBTreePolicy<void const *, unsigned short, MeshOffsetsEntry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum::EntryAccum();
 template BSTArray<BSPackedCombinedGeomDataExtra::ShapeData, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArrayConstIterator<BSMeshCombiner::DescEntry>::~BSTArrayConstIterator();
 template BSTArrayConstIterator<NiPointer<BSTriShape>>::~BSTArrayConstIterator();
@@ -75,6 +88,7 @@ template BSTArrayIterator<NiPointer<BSTriShape>>::~BSTArrayIterator();
 template BSTBTree<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::~BSTBTree();
 template BSTBTree<void const *, unsigned short, MeshOffsetsEntry, BSTObjectArenaScrapAlloc, 128, 0>::~BSTBTree();
 template BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::~BSTBTreePolicy();
+template BSTBTreePolicy<void const *, unsigned short, MeshOffsetsEntry, BSTObjectArenaScrapAlloc, 128, 0>::~BSTBTreePolicy();
 template BSTDefaultScatterTable<BSStaticTriShapeDB::CpuBuffer *, unsigned int>::~BSTDefaultScatterTable();
 template BSTDefaultScatterTable<BSGraphics::TriShape *, unsigned int>::~BSTDefaultScatterTable();
 template BSTHashMap<BSStaticTriShapeDB::CpuBuffer *, unsigned int, ::BSTDefaultScatterTable>::~BSTHashMap();
@@ -98,6 +112,7 @@ template BSTScatterTableKernel<BSTScatterTableTraits<BSGraphics::TriShape *, uns
 template BSTScrapSet<BSTriShape const *>::~BSTScrapSet();
 template BSTScrapSet<BSTriShape const *>::Entry::~Entry();
 template BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum::~EntryAccum();
+template BSTBTreePolicy<void const *, unsigned short, MeshOffsetsEntry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum::~EntryAccum();
 template BSTBTreePolicy<void const *, unsigned short, MeshOffsetsEntry, BSTObjectArenaScrapAlloc, 128, 0>::PreviousValueInvokedDetect<unsigned short> const & BSTBTreePolicy<void const *, unsigned short, MeshOffsetsEntry, BSTObjectArenaScrapAlloc, 128, 0>::PreviousValueInvokedDetect<unsigned short>::operator=(unsigned short const &);
 template BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::PreviousValueInvokedDetect<BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor> const & BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::PreviousValueInvokedDetect<BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>::operator=(BSTriShape const *const &);
 template BSTScrapSet<BSTriShape const *>::Entry const & BSTScrapSet<BSTriShape const *>::Entry::operator=(BSTScrapSet<BSTriShape const *>::Entry const &);
@@ -109,6 +124,10 @@ template bool BSTArrayConstIterator<NiPointer<BSTriShape>>::operator!=(BSTArrayC
 template BSMeshCombiner::DescEntry & BSTArray<BSMeshCombiner::DescEntry, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSMeshCombiner::ShapeEntry & BSTArray<BSMeshCombiner::ShapeEntry, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSMeshCombiner::ShapeEntry const & BSTArray<BSMeshCombiner::ShapeEntry, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSMeshCombiner::DescEntry & BSTArrayIterator<BSMeshCombiner::DescEntry>::operator*() const;
+template NiPointer<BSTriShape> & BSTArrayIterator<NiPointer<BSTriShape>>::operator*() const;
+template BSTArrayIterator<BSMeshCombiner::DescEntry> & BSTArrayIterator<BSMeshCombiner::DescEntry>::operator++();
+template BSTArrayIterator<NiPointer<BSTriShape>> & BSTArrayIterator<NiPointer<BSTriShape>>::operator++();
 template BSContainer::ForEachResult BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor::operator()(BSTriShape const *const &, BSTriShape const *const &);
 template BSContainer::ForEachResult BSTBTreePolicy<void const *, unsigned short, MeshOffsetsEntry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor::operator()(void const *const &, unsigned short const &);
 template unsigned int BSTArray<BSMeshCombiner::ShapeEntry, BSTArrayHeapAllocator>::Add(BSMeshCombiner::ShapeEntry const &);
@@ -116,6 +135,7 @@ template bool BSTScrapSet<BSTriShape const *>::AddElementUnique(BSTriShape const
 template unsigned int BSTArray<BSMeshCombiner::DescEntry, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSMeshCombiner::ShapeEntry, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum::AdoptNodeEntry(BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, unsigned int);
+template void BSTBTreePolicy<void const *, unsigned short, MeshOffsetsEntry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum::AdoptNodeEntry(BSTBTreePolicy<void const *, unsigned short, MeshOffsetsEntry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, unsigned int);
 template void BSTArray<BSPackedCombinedGeomDataExtra::ShapeData, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTHashMapBase<BSTHashMapTraits<BSTriShape const *, BSTriShape const *, BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>::Clear(bool);
 template void BSTScrapSet<BSTriShape const *>::Clear(bool);
@@ -141,6 +161,7 @@ template BSGraphics::TriShape *const & BSTScatterTableEntry<BSGraphics::TriShape
 template BSTriShape const *const & BSTScrapSet<BSTriShape const *>::Entry::QKey() const;
 template BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node * BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::QLeftEntryNode(unsigned int) const;
 template BSTBTreePolicy<void const *, unsigned short, MeshOffsetsEntry, BSTObjectArenaScrapAlloc, 128, 0>::Node * BSTBTreePolicy<void const *, unsigned short, MeshOffsetsEntry, BSTObjectArenaScrapAlloc, 128, 0>::Node::QLeftEntryNode(unsigned int) const;
+template struct Emit<void * (BSMeshCombinerUtility::AutoBuffer::*)(), &BSMeshCombinerUtility::AutoBuffer::QPtr>;
 template BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node * BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::QRightEntryNode(unsigned int) const;
 template BSTBTreePolicy<void const *, unsigned short, MeshOffsetsEntry, BSTObjectArenaScrapAlloc, 128, 0>::Node * BSTBTreePolicy<void const *, unsigned short, MeshOffsetsEntry, BSTObjectArenaScrapAlloc, 128, 0>::Node::QRightEntryNode(unsigned int) const;
 template BSTScatterTableEntry<BSStaticTriShapeDB::CpuBuffer *, unsigned int, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSStaticTriShapeDB::CpuBuffer *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSStaticTriShapeDB::CpuBuffer *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSStaticTriShapeDB::CpuBuffer *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::QTerminatorAddr();
@@ -154,6 +175,7 @@ template void BSTScrapSet<BSTriShape const *>::Entry::Set(BSTriShape const *cons
 template bool BSTHashMapBase<BSTHashMapTraits<BSTriShape const *, BSTriShape const *, BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>::SetAtIfNotPresent(BSTriShape const *const &, BSTriShape const *const &);
 template bool BSTHashMapBase<BSTHashMapTraits<void const *, unsigned short, BSTBTreePolicy<void const *, unsigned short, MeshOffsetsEntry, BSTObjectArenaScrapAlloc, 128, 0>>>::SetAtIfNotPresent(void const *const &, unsigned short const &, unsigned short &);
 template void BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetFromAccum(unsigned int, BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum const &);
+template void BSTBTreePolicy<void const *, unsigned short, MeshOffsetsEntry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetFromAccum(unsigned int, BSTBTreePolicy<void const *, unsigned short, MeshOffsetsEntry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum const &);
 template void BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetLeftEntryNode(unsigned int, BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *);
 template void BSTBTreePolicy<void const *, unsigned short, MeshOffsetsEntry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetLeftEntryNode(unsigned int, BSTBTreePolicy<void const *, unsigned short, MeshOffsetsEntry, BSTObjectArenaScrapAlloc, 128, 0>::Node *);
 template void BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetRightEntryNode(unsigned int, BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *);

@@ -3,8 +3,8 @@
 class __declspec(dllexport) hclObjectSpaceSkinPOperator;
 #ifdef BETAVERSION
 class __declspec(dllexport) hclObjectSpaceDeformer;
-class __declspec(dllexport) hclObjectSpaceSkinOperator;
 class __declspec(dllexport) hclOperator;
+class __declspec(dllexport) hclObjectSpaceSkinOperator;
 #endif
 
 #include "havok/cloth/cloth/operator/objectspaceskin/hclobjectspaceskinpoperator.h"

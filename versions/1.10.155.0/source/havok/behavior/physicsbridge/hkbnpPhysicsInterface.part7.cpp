@@ -4781,55 +4781,6 @@ void* DeleteHkSignal3HknpWorldHknpBodyCinfoConstHknpBodyIdSlot(void* object, uin
 }
 }   // namespace f4m_1418da320
 
-// @f4 0x1418da350
-// hkbPhysicsInterface::`scalar deleting destructor'
-namespace f4m_1418da360 {
-extern void* DAT_142d056f8;
-extern void* DAT_142c4a7c0;
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern void* (__stdcall* imp_TlsGetValue)(DWORD);
-
-struct Object2_1418da360
-{
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* object, uint32_t size);
-};
-
-struct TlsData_1418da360
-{
-    char pad00[0x58];
-    Object2_1418da360* allocator58;
-};
-
-struct Object_1418da360
-{
-    void* vtable00;      
-    uint16_t unk08;
-    uint16_t size0a;     
-    uint32_t unk0c;
-    void* vtable10;      
-};
-
-Object_1418da360* hkbPhysicsInterface_scalar_deleting_destructor(Object_1418da360* object, uint8_t shouldFree)
-{
-    object->vtable10 = &DAT_142d056f8;
-    object->vtable00 = &DAT_142c4a7c0;
-
-    if (shouldFree & 1)
-    {
-        uint32_t size = 0x18;
-        if (object->size0a != 0xffff)
-            size = object->size0a;
-
-        TlsData_1418da360* tls = (TlsData_1418da360*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        tls->allocator58->unk10(object, size);
-    }
-
-    return object;
-}
-}   // namespace f4m_1418da360
-
 // @f4 0x1418da3c0
 // hkbnpPhysicsInterface::`scalar deleting destructor'
 namespace f4m_1418da3d0 {

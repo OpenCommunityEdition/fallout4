@@ -1,8 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for MovementControllerNPC.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) IMovementDirectControl;
+class __declspec(dllexport) IMovementMessageInterface;
+class __declspec(dllexport) IMovementMotionDrivenControl;
 class __declspec(dllexport) IMovementPlannerDirectControl;
 class __declspec(dllexport) IMovementQueryAnimDeltas;
+class __declspec(dllexport) IMovementSelectIdle;
 class __declspec(dllexport) MovementCorrection;
 
 #include "bscore/bsscraparray.h"
@@ -11,13 +14,18 @@ class __declspec(dllexport) MovementCorrection;
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
+#include "bscore/bstsmallarray.h"
 #include "bscore/bststatichashmap.h"
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/bstpathingfactory.h"
 #include "bspathfinding/idleselectionmovementdata.h"
+#include "bspathfinding/imovementmessageinterface.h"
+#include "bspathfinding/imovementmotiondrivencontrol.h"
 #include "bspathfinding/imovementqueryanimdeltas.h"
+#include "bspathfinding/imovementselectidle.h"
 #include "bspathfinding/movementagent.h"
 #include "bspathfinding/movementarbiter.h"
+#include "bspathfinding/movementcontrollerai.h"
 #include "bspathfinding/movementcorrection.h"
 #include "bspathfinding/movementmessage.h"
 #include "bspathfinding/movementmessageplayidle.h"
@@ -27,6 +35,7 @@ class __declspec(dllexport) MovementCorrection;
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/movement/imovementdirectcontrol.h"
 #include "game/ai/movement/imovementplannerdirectcontrol.h"
+#include "game/ai/movement/movementcontrollernpc.h"
 #include "game/ai/movement/movementcontrollernpc.local.h"
 #include "game/ai/movement/movementcontrollernpcsetdescriptions.h"
 
@@ -40,6 +49,8 @@ template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCre
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<MovementMessage> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<MovementMessage> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<MovementMessage> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::GetAt<IBSTCreator<MovementMessage> const *>(BSTScatterTableEntry<unsigned int, IBSTCreator<MovementMessage> const *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &, IBSTCreator<MovementMessage> const *&) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, IBSTCreator<MovementMessage> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<MovementMessage> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<MovementMessage> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::KillTable<void (unsigned int const &, IBSTCreator<MovementMessage> const *const &)>(void (&)(unsigned int const &, IBSTCreator<MovementMessage> const *const &), bool);
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, IBSTCreator<MovementArbiter> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<MovementArbiter> const *, 32, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<MovementArbiter> const *, ::BSTScatterTableDefaultKVStorage>>, 32>>::KillTable<void (BSFixedString const &, IBSTCreator<MovementArbiter> const *const &)>(void (&)(BSFixedString const &, IBSTCreator<MovementArbiter> const *const &), bool);
+template bool BSPathingStreamRead::ReadEnum<MovementControllerNPC::MOVEMENT_TYPE>(MovementControllerNPC::MOVEMENT_TYPE &);
+template bool BSPathingStreamWrite::WriteEnum<MovementControllerNPC::MOVEMENT_TYPE>(MovementControllerNPC::MOVEMENT_TYPE);
 template BSScrapArray<OptWarpToMessage>::BSScrapArray();
 template BSScrapArray<BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount>>::BSScrapArray();
 template BSTArray<OptWarpToMessage, BSScrapArrayAllocator>::BSTArray();
@@ -48,6 +59,8 @@ template BSTArray<BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRef
 template BSTArray<BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<OptWarpToMessage>::BSTArrayConstIterator(OptWarpToMessage const *);
 template BSTArrayConstIterator<BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount>>::BSTArrayConstIterator(BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount> const *);
+template BSTArrayConstIterator<MovementControllerAI::ActiveAgentSmartPtr>::BSTArrayConstIterator(MovementControllerAI::ActiveAgentSmartPtr const *);
+template BSTArrayConstIterator<MovementControllerAI::ActiveArbiterSmartPtr>::BSTArrayConstIterator(MovementControllerAI::ActiveArbiterSmartPtr const *);
 template BSTFactoryManager<unsigned int, IBSTCreator<MovementMessage>, 64, ::BSTSingletonImplicit>::BSTFactoryManager();
 template BSTFactoryManager<BSFixedString, IBSTCreator<MovementArbiter>, 32, ::BSTSingletonImplicit>::BSTFactoryManager();
 template BSTHashMap<unsigned int, IBSTCreator<MovementMessage> const *, BSTStaticHashMapBase<unsigned int, IBSTCreator<MovementMessage> const *, 64, ::BSTScatterTableDefaultHashPolicy>::ScatterTableType>::BSTHashMap();
@@ -78,6 +91,8 @@ template BSTArray<BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRef
 template BSTArray<BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArrayConstIterator<OptWarpToMessage>::~BSTArrayConstIterator();
 template BSTArrayConstIterator<BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount>>::~BSTArrayConstIterator();
+template BSTArrayConstIterator<MovementControllerAI::ActiveAgentSmartPtr>::~BSTArrayConstIterator();
+template BSTArrayConstIterator<MovementControllerAI::ActiveArbiterSmartPtr>::~BSTArrayConstIterator();
 template BSTFactoryManager<unsigned int, IBSTCreator<MovementMessage>, 64, ::BSTSingletonImplicit>::~BSTFactoryManager();
 template BSTFactoryManager<BSFixedString, IBSTCreator<MovementArbiter>, 32, ::BSTSingletonImplicit>::~BSTFactoryManager();
 template BSTHashMap<unsigned int, IBSTCreator<MovementMessage> const *, BSTStaticHashMapBase<unsigned int, IBSTCreator<MovementMessage> const *, 64, ::BSTScatterTableDefaultHashPolicy>::ScatterTableType>::~BSTHashMap();
@@ -108,9 +123,14 @@ template BSTSmartPointer<MovementArbiter, ::BSTSmartPointerIntrusiveRefCount> co
 template BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount> const &);
 template BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount>::operator=(MovementMessage *);
 template BSTSmartPointer<MovementMessagePlayIdle, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<MovementMessagePlayIdle, ::BSTSmartPointerIntrusiveRefCount>::operator=(MovementMessagePlayIdle *);
+template bool BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
+template bool BSTSmartPointer<MovementArbiter, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
+template bool BSTSmartPointer<MovementMessagePlayIdle, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
 template bool BSTSmartPointer<MovementMessagePlayIdle, ::BSTSmartPointerIntrusiveRefCount>::operator==(MovementMessagePlayIdle const *) const;
 template bool BSTArrayConstIterator<OptWarpToMessage>::operator!=(BSTArrayConstIterator<OptWarpToMessage> const &) const;
 template bool BSTArrayConstIterator<BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount>>::operator!=(BSTArrayConstIterator<BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount>> const &) const;
+template bool BSTArrayConstIterator<MovementControllerAI::ActiveAgentSmartPtr>::operator!=(BSTArrayConstIterator<MovementControllerAI::ActiveAgentSmartPtr> const &) const;
+template bool BSTArrayConstIterator<MovementControllerAI::ActiveArbiterSmartPtr>::operator!=(BSTArrayConstIterator<MovementControllerAI::ActiveArbiterSmartPtr> const &) const;
 template bool BSTSmartPointer<MovementMessagePlayIdle, ::BSTSmartPointerIntrusiveRefCount>::operator!=(MovementMessagePlayIdle const *) const;
 template OptWarpToMessage & BSTArray<OptWarpToMessage, BSScrapArrayAllocator>::operator[](unsigned int);
 template OptWarpToMessage const & BSTArray<OptWarpToMessage, BSScrapArrayAllocator>::operator[](unsigned int) const;
@@ -120,6 +140,19 @@ template BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount> & 
 template BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount> const & BSTArray<BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount> & BSTArray<BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount> const & BSTArray<BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template MovementAgent * BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template MovementArbiter * BSTSmartPointer<MovementArbiter, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template MovementMessagePlayIdle * BSTSmartPointer<MovementMessagePlayIdle, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template OptWarpToMessage const & BSTArrayConstIterator<OptWarpToMessage>::operator*() const;
+template BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount> const & BSTArrayConstIterator<BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount>>::operator*() const;
+template MovementControllerAI::ActiveAgentSmartPtr const & BSTArrayConstIterator<MovementControllerAI::ActiveAgentSmartPtr>::operator*() const;
+template MovementControllerAI::ActiveArbiterSmartPtr const & BSTArrayConstIterator<MovementControllerAI::ActiveArbiterSmartPtr>::operator*() const;
+template MovementMessage & BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount>::operator*() const;
+template MovementMessagePlayIdle & BSTSmartPointer<MovementMessagePlayIdle, ::BSTSmartPointerIntrusiveRefCount>::operator*() const;
+template BSTArrayConstIterator<OptWarpToMessage> & BSTArrayConstIterator<OptWarpToMessage>::operator++();
+template BSTArrayConstIterator<BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount>> & BSTArrayConstIterator<BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount>>::operator++();
+template BSTArrayConstIterator<MovementControllerAI::ActiveAgentSmartPtr> & BSTArrayConstIterator<MovementControllerAI::ActiveAgentSmartPtr>::operator++();
+template BSTArrayConstIterator<MovementControllerAI::ActiveArbiterSmartPtr> & BSTArrayConstIterator<MovementControllerAI::ActiveArbiterSmartPtr>::operator++();
 template MovementAgent * BSTSmartPointerIntrusiveRefCount<MovementAgent>::Acquire(MovementAgent *);
 template MovementArbiter * BSTSmartPointerIntrusiveRefCount<MovementArbiter>::Acquire(MovementArbiter *);
 template MovementMessage * BSTSmartPointerIntrusiveRefCount<MovementMessage>::Acquire(MovementMessage *);
@@ -232,8 +265,12 @@ template bool BSTArray<BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusi
 template bool BSTPathingFactoryManager<MovementMessage, ::BSTSmartPointerIntrusiveRefCount, 64>::Write(BSPathingStreamWrite &, BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount> const &);
 template BSTArrayConstIterator<OptWarpToMessage> BSTArray<OptWarpToMessage, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayConstIterator<BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::begin() const;
+template BSTArrayConstIterator<MovementControllerAI::ActiveAgentSmartPtr> BSTArray<MovementControllerAI::ActiveAgentSmartPtr, BSTSmallArrayHeapAllocator<8>>::begin() const;
+template BSTArrayConstIterator<MovementControllerAI::ActiveArbiterSmartPtr> BSTArray<MovementControllerAI::ActiveArbiterSmartPtr, BSTSmallArrayHeapAllocator<16>>::begin() const;
 template BSTArrayConstIterator<OptWarpToMessage> BSTArray<OptWarpToMessage, BSTArrayHeapAllocator>::end() const;
 template BSTArrayConstIterator<BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::end() const;
+template BSTArrayConstIterator<MovementControllerAI::ActiveAgentSmartPtr> BSTArray<MovementControllerAI::ActiveAgentSmartPtr, BSTSmallArrayHeapAllocator<8>>::end() const;
+template BSTArrayConstIterator<MovementControllerAI::ActiveArbiterSmartPtr> BSTArray<MovementControllerAI::ActiveArbiterSmartPtr, BSTSmallArrayHeapAllocator<16>>::end() const;
 
 #ifdef BETAVERSION
 template bool BSTArray<OptWarpToMessage, BSTArrayHeapAllocator>::CopyTo<OptWarpToMessage, BSScrapArrayAllocator>(BSTArray<OptWarpToMessage, BSScrapArrayAllocator> &) const;

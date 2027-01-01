@@ -1,24 +1,35 @@
 // The inline functions and templates of headers that the original's compiler wrote out for MovementHandlerAgentPlayerControls.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) CurrentMovementData;
+namespace MovementLargeDelta { struct __declspec(dllexport) CurrentState; }
+struct __declspec(dllexport) DesiredMovementData;
+namespace MovementLargeDelta { struct __declspec(dllexport) DesiredState; }
+class __declspec(dllexport) IMovementQueryDesiredDeltas;
+struct __declspec(dllexport) IPipelineStageInterface;
+namespace MovementLargeDelta { struct __declspec(dllexport) IdleSelectionData; }
 namespace Movement { struct __declspec(dllexport) MaxSpeeds; }
 class __declspec(dllexport) MovementVector;
-namespace MovementLargeDelta { struct __declspec(dllexport) CurrentState; }
-namespace MovementLargeDelta { struct __declspec(dllexport) DesiredState; }
-namespace MovementLargeDelta { struct __declspec(dllexport) IdleSelectionData; }
 class __declspec(dllexport) NiPoint3A;
+struct __declspec(dllexport) IMovementState;
 class __declspec(dllexport) IMovementMessageInterface;
 struct __declspec(dllexport) IMovementPlayerControls;
 struct __declspec(dllexport) IMovementPlayerControlsFilter;
-class __declspec(dllexport) IMovementQueryDesiredDeltas;
 class __declspec(dllexport) IMovementSelectIdle;
 struct __declspec(dllexport) IMovementSetPlayerControls;
+struct __declspec(dllexport) IMovementHandlerAgent;
+struct __declspec(dllexport) IMovementTweenerAgent;
 
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/bspathingstreamhelper.h"
+#include "bspathfinding/idleselectionmovementdata.h"
+#include "bspathfinding/imovementhandleragent.h"
 #include "bspathfinding/imovementmessageinterface.h"
 #include "bspathfinding/imovementquerydesireddeltas.h"
 #include "bspathfinding/imovementregisteragent.h"
 #include "bspathfinding/imovementselectidle.h"
+#include "bspathfinding/imovementstate.h"
+#include "bspathfinding/imovementtweeneragent.h"
+#include "bspathfinding/ipipelinestageinterface.h"
 #include "bspathfinding/movementagent.h"
 #include "bspathfinding/movementdefines.h"
 #include "bspathfinding/movementlargedelta.h"

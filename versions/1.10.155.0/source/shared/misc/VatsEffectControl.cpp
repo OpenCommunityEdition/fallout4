@@ -1,4 +1,7 @@
 #include "bsmain/xinisetting.h"
+#include "shared/misc/vatseffectcontrol.h"
+
+namespace { extern bool ClearMaskRequested; }
 
 SettingT<INISettingCollection> fVatsEffectBurstIntensity("fVatsEffectBurstIntensity:VATS", 1.5f);
 SettingT<INISettingCollection> fVatsEffectBurstFadeRate("fVatsEffectBurstFadeRate:VATS", 5.0f);
@@ -13,3 +16,7 @@ SettingT<INISettingCollection> fVatsEffectFlickerDurationMax("fVatsEffectFlicker
 SettingT<INISettingCollection> fVatsEffectVerticalScanRate("fVatsEffectVerticalScanRate:VATS", 0.5f);
 SettingT<INISettingCollection> fVatsEffectVerticalScanDelayMin("fVatsEffectVerticalScanDelayMin:VATS", 1.0f);
 SettingT<INISettingCollection> fVatsEffectVerticalScanDelayMax("fVatsEffectVerticalScanDelayMax:VATS", 5.0f);
+
+void VatsEffectControl::RequestClearMask() {
+    ClearMaskRequested = true;
+}

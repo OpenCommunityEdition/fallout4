@@ -47,7 +47,6 @@
 "?hkSkinnedMeshShape_ctor_2@f4m_141f56e30@@YAPEAUObject@1@PEAU21@@Z": "??0hkSkinnedMeshShape@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hkSkinnedMeshShape_ctor_2@f4m_141f57e40@@YAXPEAXH@Z": "??0hkSkinnedMeshShape@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hkSkinnedMeshShape_dtor@f4m_141f56e50@@YAPEAXPEAUObject@1@@Z": "??1hkSkinnedMeshShape@@UEAA@XZ",
-"?hkSkinnedMeshShape_getName@BGSActionData@f4m_141f59800@@UEAAHXZ": "?getName@hkSkinnedMeshShape@@UEBAPEBDXZ",
 "?hkStorageSkinnedMeshShapeClass@f4m_141f58170@@3PAEA": "?hkStorageSkinnedMeshShapeClass@@3VhkClass@@B",
 "?hkStorageSkinnedMeshShape_addPart@f4m_141f58100@@YAXPEAUOwner_141f58100@1@PEBUObject_141f58100@1@@Z": "?addPart@hkStorageSkinnedMeshShape@@UEAAXAEBUPart@hkSkinnedMeshShape@@@Z",
 "?hkStorageSkinnedMeshShape_ctor@f4m_141f57e40@@YAPEAXPEAUObject@1@H@Z": "??0hkStorageSkinnedMeshShape@@QEAA@VhkFinishLoadedObjectFlag@@@Z",

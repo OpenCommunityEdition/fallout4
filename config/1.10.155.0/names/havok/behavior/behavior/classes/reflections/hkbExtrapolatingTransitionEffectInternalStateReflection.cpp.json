@@ -1,6 +1,5 @@
 {
 "3": {
-"?DAT_142c4a7c0@f4m_141de3980@@3PAEA": "??_7hkBaseObject@@6B@",
 "?DAT_142e51770@f4m_141de38e0@@3PAEA": "??_7hkbExtrapolatingTransitionEffectInternalState@@6B@",
 "?DAT_146567368@f4m_142afc380@@3PEBDEB": "?hkbExtrapolatingTransitionEffectInternalStateTypeInfo@@3VhkTypeInfo@@B+0x8",
 "?DAT_146567370@f4m_142afc380@@3PEAXEA": "?hkbExtrapolatingTransitionEffectInternalStateTypeInfo@@3VhkTypeInfo@@B+0x10",
@@ -14,12 +13,10 @@
 "?getVtablehkbExtrapolatingTransitionEffectInternalState_f@f4m_141de3920@@YAPEAXXZ": "getVtablehkbExtrapolatingTransitionEffectInternalState",
 "?getVtablehkbExtrapolatingTransitionEffectInternalState_f@f4m_142afc380@@YAPEAXXZ": "getVtablehkbExtrapolatingTransitionEffectInternalState",
 "?hkClass_ctor@f4m_142afc310@@YAXPEAXPEBD0I_JH2H0I22HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkContainerHeapAllocator_s_alloc@f4m_141de3980@@3PAEA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkReferencedObjectClass_f@f4m_142afc310@@3PAEA": "?hkReferencedObjectClass@@3VhkClass@@B",
 "?hkbExtrapolatingTransitionEffectInternalStateClass_Members@f4m_142afc310@@3PAEA": "hkbExtrapolatingTransitionEffectInternalStateClass_Members",
 "?hkbExtrapolatingTransitionEffectInternalStateClass_f@f4m_142afc310@@3PAEA": "?hkbExtrapolatingTransitionEffectInternalStateClass@@3VhkClass@@B",
 "?hkbExtrapolatingTransitionEffectInternalStateTypeInfo_f@f4m_142afc380@@3PEBDEB": "?hkbExtrapolatingTransitionEffectInternalStateTypeInfo@@3VhkTypeInfo@@B",
-"?hkbExtrapolatingTransitionEffectInternalState_dtor@f4m_141de3980@@YAPEAXPEAUObject@1@@Z": "??1hkbExtrapolatingTransitionEffectInternalState@@UEAA@XZ",
 "?hkbGeneratorSyncInfo_ctor@f4m_141de38e0@@YA_K_K@Z": "??0hkbGeneratorSyncInfo@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?init_hkbExtrapolatingTransitionEffectInternalStateClass@f4m_142afc310@@YAXXZ": "`dynamic initializer for 'hkbExtrapolatingTransitionEffectInternalStateClass''",
 "?init_hkbExtrapolatingTransitionEffectInternalStateTypeInfo@f4m_142afc380@@YAXXZ": "`dynamic initializer for 'hkbExtrapolatingTransitionEffectInternalStateTypeInfo''",

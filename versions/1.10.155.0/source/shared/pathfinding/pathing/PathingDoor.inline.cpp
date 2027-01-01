@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for PathingDoor.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSPathingDoor;
+
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
@@ -40,6 +42,8 @@ template BSTStaticHashMap<unsigned int, IBSTCreator<BSPathingDoor> const *, 64, 
 template IBSTCreator<BSPathingDoor>::~IBSTCreator();
 template BSTStaticHashMapBase<unsigned int, IBSTCreator<BSPathingDoor> const *, 64, ::BSTScatterTableDefaultHashPolicy>::ScatterTableType<unsigned int, IBSTCreator<BSPathingDoor> const *>::~ScatterTableType();
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<BSPathingDoor> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSPathingDoor> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingDoor> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::NoOpPreviousValueFunctor::operator=(IBSTCreator<BSPathingDoor> const *const &);
+template bool BSTSmartPointer<BSPathingDoor const, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
+template BSPathingDoor const * BSTSmartPointer<BSPathingDoor const, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingDoor> const *, ::BSTScatterTableDefaultKVStorage> * StaticAllocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingDoor> const *, ::BSTScatterTableDefaultKVStorage>, 64>::Allocate(unsigned int) const;
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<BSPathingDoor> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSPathingDoor> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingDoor> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::ConstructEntry(BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingDoor> const *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingDoor> const *, ::BSTScatterTableDefaultKVStorage> *, unsigned int const &, IBSTCreator<BSPathingDoor> const *const &);
 template void StaticAllocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingDoor> const *, ::BSTScatterTableDefaultKVStorage>, 64>::Deallocate(BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingDoor> const *, ::BSTScatterTableDefaultKVStorage> *) const;

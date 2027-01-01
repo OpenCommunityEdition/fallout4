@@ -1,10 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for ExamineMenu.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) ShowingFeaturedItemVaultBoyEvent;
+namespace InventoryInterface { class __declspec(dllexport) Handle; }
 class __declspec(dllexport) ExamineConfirmMenu;
+namespace Scaleform { namespace GFx { class __declspec(dllexport) Value; } }
 class __declspec(dllexport) WorkbenchMenuBase;
 class __declspec(dllexport) Inventory3DManager;
 class __declspec(dllexport) BGSMessage;
+class __declspec(dllexport) PipboyManager;
 class __declspec(dllexport) PlayerControls;
 class __declspec(dllexport) ImageSpaceEffectTemporalAA;
 
@@ -24,14 +27,18 @@ class __declspec(dllexport) ImageSpaceEffectTemporalAA;
 #include "bsmenu/iuimessagedata.h"
 #include "bsmenu/menucursor.h"
 #include "bsshader/imagespaceeffecttemporalaa.h"
+#include "bssystem/bstsmartpointer.h"
 #include "game/ai/movement/playercontrols.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/inventory3dmanager.h"
 #include "game/interface/menus/examineconfirmmenu.h"
 #include "game/interface/menus/examinemenu.h"
 #include "game/interface/menus/workbenchmenubase.h"
+#include "game/interface/pipboymanager.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
+#include "scaleform/gfx/gfx_player.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/misc/bgsinventoryinterface.h"
 #include "shared/misc/bgsinventoryitem.h"
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/gameplay/bgscomponent.h"
@@ -119,6 +126,11 @@ template BSTTuple<TESBoundObject *, unsigned int> & BSTArray<BSTTuple<TESBoundOb
 template BSTTuple<TESForm *, unsigned int> & BSTArray<BSTTuple<TESForm *, unsigned int>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSTTuple<TESForm *, unsigned int> const & BSTArray<BSTTuple<TESForm *, unsigned int>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template WorkbenchMenuBase::ModChoiceData const & BSTArray<WorkbenchMenuBase::ModChoiceData, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<ShowingFeaturedItemVaultBoyEvent> *& BSTArrayIterator<BSTEventSink<ShowingFeaturedItemVaultBoyEvent> *>::operator*() const;
+template BSTTuple<BGSComponent *, unsigned char> & BSTArrayIterator<BSTTuple<BGSComponent *, unsigned char>>::operator*() const;
+template TBO_InstanceData & BSTSmartPointer<TBO_InstanceData, ::BSTSmartPointerIntrusiveRefCount>::operator*() const;
+template BSTArrayIterator<BSTEventSink<ShowingFeaturedItemVaultBoyEvent> *> & BSTArrayIterator<BSTEventSink<ShowingFeaturedItemVaultBoyEvent> *>::operator++();
+template BSTArrayIterator<BSTTuple<BGSComponent *, unsigned char>> & BSTArrayIterator<BSTTuple<BGSComponent *, unsigned char>>::operator++();
 template void std::default_delete<ExamineMenu::FXExamineMenu>::operator()(ExamineMenu::FXExamineMenu *) const;
 template unsigned int BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSScrapArrayAllocator>::Add(BSTTuple<TESBoundObject *, unsigned int> const &);
 template unsigned int BSTArray<BSTTuple<TESForm *, unsigned int>, BSTArrayHeapAllocator>::Add(BSTTuple<TESForm *, unsigned int> &&);

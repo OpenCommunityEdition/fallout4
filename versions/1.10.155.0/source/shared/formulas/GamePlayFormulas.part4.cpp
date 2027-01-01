@@ -1121,33 +1121,6 @@ bool lambda_e0316cb8(void* const& item)
 }
 }   // namespace f4m_1406657d0
 
-// @f4 0x140665990
-// <lambda_1e7dba1c7e1d8a2c339c56841feb1540>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1406659a0 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force_2(void* database, void** handle);
-
-bool lambda_1e7dba1c_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_2(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_1406659a0
-
-// @f4 0x1406659b0
-// <lambda_1e7dba1c7e1d8a2c339c56841feb1540>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1406659c0 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force_2(void* manager, void* object);
-
-// Hands the object to the global manager and reports success.
-bool lambda_1e7dba1c(void* object) {
-    BSResource_EntryDB_Force_2(DAT_1458d0800, object);
-    return true;
-}
-}   // namespace f4m_1406659c0
-
 // @f4 0x142a297d0
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142a297e0 {

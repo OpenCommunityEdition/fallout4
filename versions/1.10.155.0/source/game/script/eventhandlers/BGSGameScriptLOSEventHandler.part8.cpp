@@ -3165,30 +3165,6 @@ EventSink141335320* EventSink141335320::std_Func_impl_scalar_deleting_destructor
 }
 }   // namespace f4m_141335320
 
-// @f4 0x141335360
-// GameScript::Internal::LOSDetectionEventData::`scalar deleting destructor'
-namespace f4m_141335370 {
-extern int DAT_1438cce00;      // memory manager init state
-extern uint8_t DAT_1438cc980[]; // memory manager
-
-void Internal_LOSEventData_dtor(void* object);
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* block, bool aligned);
-
-// Scalar deleting destructor: destroys the object and frees it through the game heap when asked.
-void* Internal_LOSDetectionEventData_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    Internal_LOSEventData_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_141335370
-
 // @f4 0x1413353c0
 // GameScript::Internal::LOSDirectEventData::`scalar deleting destructor'
 namespace f4m_1413353d0 {
@@ -3225,30 +3201,6 @@ void* Internal_LOSDirectEventData_scalar_deleting_destructor(Object* apArg1, int
     return apArg1;
 }
 }   // namespace f4m_1413353d0
-
-// @f4 0x141335430
-// GameScript::Internal::LOSEventData::`scalar deleting destructor'
-namespace f4m_141335440 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void Internal_LOSEventData_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* Internal_LOSEventData_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    Internal_LOSEventData_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141335440
 
 // @f4 0x141335490
 // GameScript::LOSEventHandler::`scalar deleting destructor'

@@ -6,6 +6,7 @@ class __declspec(dllexport) TESQuestTarget;
 #include "bscore/bstarray.h"
 #include "bscore/bstobjectarena.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandle.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "game/ai/playercharacter.h"
@@ -14,6 +15,14 @@ class __declspec(dllexport) TESQuestTarget;
 #include "game/interface/questmenuutils.h"
 #include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/tesquesttarget.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template unsigned int ArrayPartitionRecursive<unsigned int, CompassLocationComparator, BSTArrayHeapAllocator>(BSTArray<unsigned int, BSTArrayHeapAllocator> &, CompassLocationComparator const &, unsigned int, unsigned int);
 template void ArrayQuickSortRecursive<unsigned int, CompassLocationComparator, BSTArrayHeapAllocator>(BSTArray<unsigned int, BSTArrayHeapAllocator> &, CompassLocationComparator const &, unsigned int, unsigned int);
@@ -25,6 +34,7 @@ template BSTObjectArena<HUDMarkerData, BSTObjectArenaHeapAlloc, 48>::~BSTObjectA
 template unsigned int BSTObjectArena<HUDMarkerData, BSTObjectArenaHeapAlloc, 48>::Add(HUDMarkerData &&);
 template void BSTObjectArena<HUDMarkerData, BSTObjectArenaHeapAlloc, 48>::Clear(bool);
 template bool BSTObjectArena<HUDMarkerData, BSTObjectArenaHeapAlloc, 48>::QEmpty() const;
+template struct Emit<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > (PlayerCharacter::*)() const, &PlayerCharacter::QHomingTarget>;
 template unsigned int BSTObjectArena<HUDMarkerData, BSTObjectArenaHeapAlloc, 48>::QSize() const;
 template BSTArrayIterator<unsigned int> BSTArray<unsigned int, BSTArrayHeapAllocator>::RemoveFast(BSTArrayIterator<unsigned int>);
 template void BSTObjectArena<HUDMarkerData, BSTObjectArenaHeapAlloc, 48>::RemoveHeadPage(bool);

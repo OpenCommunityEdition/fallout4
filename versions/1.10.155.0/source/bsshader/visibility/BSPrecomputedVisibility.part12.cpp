@@ -3943,16 +3943,6 @@ uint32_t BSPrecomputedVisibility_GetOcclusionObjectID(uint32_t value)
 }
 }   // namespace f4m_1427b5740
 
-// @f4 0x1427b5760
-// BSPrecomputedVisibility::CellVisibilityData::GetUmbraTome   bsprecomputedvisibility.h:169
-namespace f4m_1427b5770 {
-// Answers the block's secondary link.
-void* BSPrecomputedVisibility_CellVisibilityData_GetUmbraTome(void** block)
-{
-    return block[1];
-}
-}   // namespace f4m_1427b5770
-
 // @f4 0x1427b5930
 // BSPrecomputedVisibility::BackgroundQuery::PopulateObjects   bsprecomputedvisibility.cpp:1052
 namespace f4m_1427b5940 {

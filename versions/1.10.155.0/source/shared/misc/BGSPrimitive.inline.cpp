@@ -1,8 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSPrimitive.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSPortal;
 class __declspec(dllexport) NiPoint3;
 class __declspec(dllexport) BSMultiBoundSphere;
-class __declspec(dllexport) BSPortal;
 class __declspec(dllexport) BGSPrimitive;
 class __declspec(dllexport) BGSPrimitiveSphere;
 #ifdef BETAVERSION
@@ -35,6 +35,7 @@ template NiPointer<BSGeometry>::NiPointer();
 template NiPointer<BSGeometry>::~NiPointer();
 template NiPointer<BSGeometry> & NiPointer<BSGeometry>::operator=(BSGeometry *);
 template NiPointer<NiAlphaProperty> & NiPointer<NiAlphaProperty>::operator=(NiAlphaProperty *);
+template BSGeometry * NiPointer<BSGeometry>::operator->() const;
 template BSGeometry * NiPointer<BSGeometry>::Acquire(BSGeometry *);
 template void NiPointer<BSGeometry>::Release(BSGeometry *);
 #endif

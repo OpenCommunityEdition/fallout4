@@ -1,5 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for GFx_Input.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace GFx { class __declspec(dllexport) InputEventsQueueEntry; } }
+
+#include "scaleform/gfx/gfx_input.h"
 #include "scaleform/gfx/gfx_interactiveobject.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"

@@ -3530,40 +3530,6 @@ void* FixedString::TESCondition_vector_deleting_destructor(uint32_t flags)
 }
 }   // namespace f4m_140572fb0
 
-// @f4 0x140573160
-// BGSAbilityPerkEntry::`scalar deleting destructor'
-namespace f4m_140573170 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142cb6108;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* BGSAbilityPerkEntry_scalar_deleting_destructor(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &DAT_142cb6108;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
-}
-}   // namespace f4m_140573170
-
 // @f4 0x1405731b0
 // BGSEntryPointPerkEntry::`scalar deleting destructor'
 namespace f4m_1405731c0 {
@@ -3622,40 +3588,6 @@ void* BGSPerk_scalar_deleting_destructor(void* object, uint32_t flags)
     return object;
 }
 }   // namespace f4m_140573230
-
-// @f4 0x140573280
-// BGSPerkEntry::`scalar deleting destructor'
-namespace f4m_140573290 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142cb6108;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* BGSPerkEntry_scalar_deleting_destructor(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &DAT_142cb6108;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
-}
-}   // namespace f4m_140573290
 
 // @f4 0x1405732d0
 // BGSQuestPerkEntry::`scalar deleting destructor'
@@ -3724,21 +3656,6 @@ void* MainStatusHandler_scalar_deleting_destructor(PolymorphicObject* object, ui
     return object;
 }
 }   // namespace f4m_140573330
-
-// @f4 0x140573760
-// BGSEntryPointPerkEntry::GetFunctionData   bgsperk.h:297
-namespace f4m_140573770 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
-};
-
-void* BGSEntryPointPerkEntry_GetFunctionData(UnkObject* self) {
-    return self->unk18;
-}
-}   // namespace f4m_140573770
 
 // @f4 0x140573f80
 // `anonymous namespace'::MainStatusHandler::ProcessEvent   bgsperk.cpp:78

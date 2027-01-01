@@ -1120,34 +1120,6 @@ bool lambda_a77aeb9d_op_call(void* unused, Record** recordSlot) {
 }
 }   // namespace f4m_14033a650
 
-// @f4 0x14033a6f0
-// <lambda_5514300b4756db47022f4984ab2af175>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14033a700 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force_2(void* database, void** handle);
-
-bool lambda_5514300b_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_2(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_14033a700
-
-// @f4 0x14033a710
-// <lambda_5514300b4756db47022f4984ab2af175>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14033a720 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force_2(void* database, void** handle);
-
-bool lambda_5514300b(void** handle)
-{
-    BSResource_EntryDB_Force_2(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_14033a720
-
 // @f4 0x14033a740
 // <lambda_f0ae78e4018f635e75cba9d294120a76>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_14033a750 {

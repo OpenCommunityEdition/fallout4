@@ -1,7 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for GFx_Loader.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-namespace Scaleform { class __declspec(dllexport) String; }
+namespace Scaleform { namespace GFx { class __declspec(dllexport) State; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) StateBag; } }
+namespace Scaleform { class __declspec(dllexport) String; }
+namespace Scaleform { namespace GFx { class __declspec(dllexport) ResourceLib; } }
 
 #include "scaleform/gfx/gfx_loader.h"
 #include "scaleform/gfx/gfx_resource.h"
@@ -28,4 +30,5 @@ template Scaleform::Ptr<Scaleform::GFx::ZlibSupportBase>::~Ptr();
 template Scaleform::RefCountBase<Scaleform::GFx::State, 2>::~RefCountBase();
 template Scaleform::Ptr<Scaleform::GFx::ResourceWeakLib> const & Scaleform::Ptr<Scaleform::GFx::ResourceWeakLib>::operator=(Scaleform::GFx::ResourceWeakLib *);
 template Scaleform::Ptr<Scaleform::Log>::operator Scaleform::Log *() const;
+template Scaleform::GFx::FileOpenerBase * Scaleform::Ptr<Scaleform::GFx::FileOpenerBase>::operator->() const;
 template struct Emit<unsigned __int64 (Scaleform::String::DataDesc::*)() const, &Scaleform::String::DataDesc::GetSize>;

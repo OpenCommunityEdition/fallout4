@@ -69,15 +69,6 @@ void* getVtablehknpBodyReference_f()
 }
 }   // namespace f4m_141e03a10
 
-// @f4 0x141e03a10
-// hknpBodyId::hknpBodyId   hknpbodyid.h:31
-namespace f4m_141e03a20 {
-void* hknpBodyId_ctor(void* value)
-{
-    return value;
-}
-}   // namespace f4m_141e03a20
-
 // @f4 0x141e03a20
 // hknpBodyReference::hknpBodyReference   hknpbodyid.h:60
 namespace f4m_141e03a30 {

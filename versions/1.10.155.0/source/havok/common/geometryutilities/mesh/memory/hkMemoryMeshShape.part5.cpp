@@ -369,20 +369,6 @@ void* hkMemoryMeshShape::getMesh() const
 }
 }   // namespace f4m_141f5ccd0
 
-// @f4 0x141f5ccd0
-// hkMeshShape::getName   hkmeshshape.h:277
-namespace f4m_141f5cce0 {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
-public:
-    virtual int hkMeshShape_getName();
-};
-
-int BGSActionData::hkMeshShape_getName() {
-    return 0;
-}
-}   // namespace f4m_141f5cce0
-
 // @f4 0x141f5ccf0
 // hkMemoryMeshShape::setName   hkmemorymeshshape.h:99
 namespace f4m_141f5cd00 {

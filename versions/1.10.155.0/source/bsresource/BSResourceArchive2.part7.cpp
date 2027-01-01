@@ -4330,45 +4330,6 @@ void* ScalarDeletingDestructor(BSResource::Archive2::AsyncReaderStream* object, 
 }
 }   // namespace f4m_141b76060
 
-// @f4 0x141b760b0
-// BSResource::AsyncStream::`scalar deleting destructor'
-namespace f4m_141b760c0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AVStreamBase@BSResource@@)
-namespace BSResource {
-    class StreamBase {
-    public:
-        virtual ~StreamBase() {}
-    };
-}
-
-// src: RTTI (.?AVAsyncStream@BSResource@@)
-namespace BSResource {
-    class AsyncStream : public BSResource::StreamBase {
-    public:
-        virtual ~AsyncStream() {}
-    };
-}
-
-// src: RTTI (slot 0 of BSResource::AsyncStream's vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(BSResource::AsyncStream* object, unsigned int flags)
-{
-    object->BSResource::AsyncStream::~AsyncStream();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_141b760c0
-
 // @f4 0x141b76100
 // BSResource::SDirectory2::Cursor::`scalar deleting destructor'
 namespace f4m_141b76110 {
@@ -4503,49 +4464,6 @@ void* Index_Loose_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_141b76260
-
-// @f4 0x141b76310
-// BSResource::Archive2::Manager::MemoryCacheLocation::`scalar deleting destructor'
-namespace f4m_141b76320 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// The base class destructor, called on this object.
-void BSResource_MemoryFileLocation_dtor(void* object);
-
-namespace BSResource
-{
-	namespace Archive2
-	{
-		namespace Manager
-		{
-// src: RTTI (BSResource::Archive2::Manager::MemoryCacheLocation, vtable slot 0 is its scalar deleting destructor)
-			class MemoryCacheLocation
-			{
-			public:
-				virtual ~MemoryCacheLocation() { BSResource_MemoryFileLocation_dtor(this); }
-
-				void* Manager_MemoryCacheLocation_scalar_deleting_destructor(unsigned int flags);
-			};
-
-			void* MemoryCacheLocation::Manager_MemoryCacheLocation_scalar_deleting_destructor(unsigned int flags)
-			{
-				this->MemoryCacheLocation::~MemoryCacheLocation();
-				if (flags & 1) {
-					if (DAT_1438cce00 != 2)
-						MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-					MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-				}
-				return this;
-			}
-		}
-	}
-}
-}   // namespace f4m_141b76320
 
 // @f4 0x141b76370
 // BSResource::Archive2::ReaderStream::`scalar deleting destructor'
@@ -6850,58 +6768,6 @@ void BSTSmallIndexScatterTable<NameTraits>::Resize(BSResource::ID* const& arCont
     BSTSmallIndexScatterTableUtil::DeleteTable(oldTable);
 }
 }   // namespace f4m_141b7b740
-
-// @f4 0x141b7b8c0
-// BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry,BSResource::ID,4096>::Search   bstbtreefile.h:1770
-namespace f4m_141b7b8d0 {
-struct EntryKey {
-    __forceinline uint64_t Id() const {
-        return (static_cast<uint64_t>(high) << 32) | low;
-    }
-
-    uint32_t low;
-    uint32_t high;
-    uint32_t type;
-};
-
-__forceinline bool KeyGreater(const EntryKey& left, const EntryKey& right) {
-    return (left.Id() > right.Id()) & (left.type == right.type) | (left.type > right.type);
-}
-
-__forceinline bool KeyEqual(const EntryKey& left, const EntryKey& right) {
-    return (left.Id() == right.Id()) & (left.type == right.type);
-}
-
-struct KeyedEntry {
-    EntryKey key;
-    uint8_t unk0c[0x1c];
-};
-
-struct KeyedTable {
-    bool BSBTreeFile_PGFSEDL_Search(const EntryKey& key, uint32_t* index);
-
-    KeyedEntry entries[0x66];
-    uint8_t unkff0[0xc];
-    uint32_t count;
-};
-
-// Binary-searches the table; stores the insertion index and returns whether key exists.
-bool KeyedTable::BSBTreeFile_PGFSEDL_Search(const EntryKey& key, uint32_t* index) {
-    uint32_t total = count & 0x7fffffff;
-    uint32_t low = 0;
-    uint32_t high = total;
-    while (low < high) {
-        uint32_t middle = (high + low) >> 1;
-        if (!KeyGreater(key, entries[middle].key)) {
-            high = middle;
-        } else {
-            low = middle + 1;
-        }
-    }
-    *index = high;
-    return high < total && KeyEqual(entries[high].key, key);
-}
-}   // namespace f4m_141b7b8d0
 
 // @f4 0x141b7bc70
 // BSBTreeFile::PageBasics<BSResource::ID,4096>::TryOverflowLeft   bstbtreefile.h:470

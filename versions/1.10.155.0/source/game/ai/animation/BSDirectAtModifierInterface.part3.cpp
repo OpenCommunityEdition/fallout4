@@ -176,32 +176,6 @@ bool lambda_258f163d(void* entry)
 }
 }   // namespace f4m_140f9b2f0
 
-// @f4 0x140f9b4a0
-// BSDirectAtModifierInterface::`scalar deleting destructor'
-namespace f4m_140f9b4b0 {
-extern void* DAT_145ad6900;
-extern const void* const DAT_142d51998[];
-void BSIDirectAtModifierSingleton_dtor(void* object);
-extern unsigned char DAT_1438cc980[];
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
-
-// src: RTTI BSDirectAtModifierInterface; REASONED; destroys the object and conditionally releases its storage.
-void* DeleteBSDirectAtModifierInterface(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = DAT_142d51998;
-    DAT_145ad6900 = nullptr;
-    BSIDirectAtModifierSingleton_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140f9b4b0
-
 // @f4 0x142ab3f20
 // SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
 namespace f4m_142ab3f30 {

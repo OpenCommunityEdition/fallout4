@@ -1,13 +1,14 @@
 // The inline functions and templates of headers that the original's compiler wrote out for ProcessLists.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) IMovementFormIDManager;
 class __declspec(dllexport) Actor;
+class __declspec(dllexport) Crime;
 class __declspec(dllexport) BSTempEffectParticle;
 class __declspec(dllexport) BSTempEffect;
 class __declspec(dllexport) MuzzleFlash;
 class __declspec(dllexport) BSTempEffectDebris;
 class __declspec(dllexport) bhkRagdollPenetrationUtil;
 class __declspec(dllexport) MobIterOperator;
-class __declspec(dllexport) Crime;
 class __declspec(dllexport) AIProcess;
 class __declspec(dllexport) ReferenceEffect;
 
@@ -41,6 +42,7 @@ class __declspec(dllexport) ReferenceEffect;
 #include "game/ai/aiprocess.h"
 #include "game/ai/combat/muzzleflash.h"
 #include "game/ai/custompackages/alarmpackage.h"
+#include "game/ai/movement/movementcontrollernpc.h"
 #include "game/ai/processlists.h"
 #include "game/ai/processlists.local.h"
 #include "game/ai/refrinteraction.h"
@@ -140,6 +142,7 @@ template BSTSingletonSDMOpStaticBuffer<ProcessLists>::~BSTSingletonSDMOpStaticBu
 template BSAutoLock<BSSpinLock, ::BSAutoLockDefaultPolicy> & BSAutoLock<BSSpinLock, ::BSAutoLockDefaultPolicy>::operator=(BSAutoLock<BSSpinLock, ::BSAutoLockDefaultPolicy> &&);
 template BSAutoLock<BSSpinLock, ::BSAutoLockDefaultPolicy> & BSAutoLock<BSSpinLock, ::BSAutoLockDefaultPolicy>::operator=(BSSpinLock &);
 template BSTArrayIterator<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>> const & BSTArrayIterator<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>>::operator=(BSTArrayIterator<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>> const &);
+template bool BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
 template bool BSTSmartPointer<PathingRequestClosePoint, ::BSTSmartPointerIntrusiveRefCount>::operator==(PathingRequestClosePoint const *) const;
 template bool BSTObjectArena<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator==(BSTObjectArena<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template bool BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator==(BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
@@ -156,6 +159,18 @@ template ProcessListJobs::MFJobData & BSTArray<ProcessListJobs::MFJobData, BSTAr
 template BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager>> const & BSTArray<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager>>, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount> const & BSTArray<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template NiPointer<BSTempEffect> const & BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template SyncQueueObj * BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template BSClothExtraData *const & BSTArrayConstIterator<BSClothExtraData *>::operator*() const;
+template BSTTuple<Actor *, bhkNPCollisionObject *> const & BSTArrayConstIterator<BSTTuple<Actor *, bhkNPCollisionObject *>>::operator*() const;
+template BSTTuple<Actor *, float> & BSTArrayIterator<BSTTuple<Actor *, float>>::operator*() const;
+template BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount> & BSTArrayIterator<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>>::operator*() const;
+template MovementControllerNPC & BSTSmartPointer<MovementControllerNPC, ::BSTSmartPointerIntrusiveRefCount>::operator*() const;
+template BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> & BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
+template BSTArrayConstIterator<BSClothExtraData *> & BSTArrayConstIterator<BSClothExtraData *>::operator++();
+template BSTArrayConstIterator<BSTTuple<Actor *, bhkNPCollisionObject *>> & BSTArrayConstIterator<BSTTuple<Actor *, bhkNPCollisionObject *>>::operator++();
+template BSTArrayIterator<BSTTuple<Actor *, float>> & BSTArrayIterator<BSTTuple<Actor *, float>>::operator++();
+template BSTArrayIterator<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>> & BSTArrayIterator<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>>::operator++();
+template BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
 template bool ArrayEqualFunctor<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager>>, BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager>>>::operator()(BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager>> const &, BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager>> const &) const;
 template bool ArrayEqualFunctor<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>>::operator()(BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount> const &, BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount> const &) const;
 template bool ArrayEqualFunctor<NiPointer<BSTempEffect>, BSTempEffect *>::operator()(NiPointer<BSTempEffect> const &, BSTempEffect *const &) const;

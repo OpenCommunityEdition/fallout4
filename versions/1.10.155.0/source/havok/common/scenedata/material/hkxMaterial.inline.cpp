@@ -6,6 +6,9 @@
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/common/scenedata/material/hkxmaterial.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template hkBool hkEnum<hkxMaterial::TextureType, int>::operator==(hkxMaterial::TextureType) const;
 template hkBool hkEnum<hkxMaterial::TextureType, int>::operator!=(hkxMaterial::TextureType) const;
@@ -14,8 +17,13 @@ template hkBool hkEnum<hkxMaterial::UVMappingAlgorithm, unsigned int>::operator!
 template hkxMaterial::Property const & hkArrayBase<hkxMaterial::Property>::operator[](int) const;
 template hkxMaterial::TextureStage const & hkArrayBase<hkxMaterial::TextureStage>::operator[](int) const;
 template hkRefPtr<hkxMaterial> const & hkArrayBase<hkRefPtr<hkxMaterial>>::operator[](int) const;
+template hkxMaterial * hkRefPtr<hkxMaterial>::operator->() const;
 template hkResult hkArrayBase<hkxMaterial::Property>::_reserve(hkMemoryAllocator &, int);
 template hkxMaterial::TextureStage * hkArrayBase<hkxMaterial::TextureStage>::begin();
 template int hkArrayBase<hkxMaterial::Property>::getSize() const;
 template int hkArrayBase<hkxMaterial::TextureStage>::getSize() const;
 template int hkArrayBase<hkRefPtr<hkxMaterial>>::getSize() const;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+#endif

@@ -55,6 +55,7 @@ class __declspec(dllexport) CombatState;
 #include "game/savegame/buffers/bgssaveformbuffer.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -993,6 +994,8 @@ template CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterWa
 template NiPointer<CombatInventoryItemMagic>::~NiPointer();
 template NiPointer<CombatInventoryItemMagic> & NiPointer<CombatInventoryItemMagic>::operator=(CombatInventoryItemMagic *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(CombatMagicEffectData *const &);
+template CombatInventoryItemMagic * NiPointer<CombatInventoryItemMagic>::operator->() const;
+template CombatThreat * NiPointer<CombatThreat>::operator->() const;
 template CombatInventoryItemMagic * NiPointer<CombatInventoryItemMagic>::Acquire(CombatInventoryItemMagic *);
 template BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 template bool CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterArmor>::CheckShouldEquip(CombatController *) const;
@@ -1571,6 +1574,7 @@ template unsigned __int64 const & BSTScatterTableDefaultKVStorage<unsigned __int
 template unsigned __int64 const & BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage>::QKey() const;
 template struct Emit<const NiPointer<Actor> & (CombatMagicItemData::*)() const, &CombatMagicItemData::QTarget>;
 template BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::QTerminatorAddr();
+template struct Emit<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > (CombatThreat::*)() const, &CombatThreat::QThreatRef>;
 template CombatMagicEffectData *const & BSTScatterTableDefaultKVStorage<unsigned __int64, CombatMagicEffectData *>::QValue() const;
 template CombatMagicEffectData *const & BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage>::QValue() const;
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Rehash();

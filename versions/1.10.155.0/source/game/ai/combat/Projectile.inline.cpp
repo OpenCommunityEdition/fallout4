@@ -12,6 +12,8 @@ class __declspec(dllexport) BGSDecalGroup;
 class __declspec(dllexport) LoadedAreaBound;
 namespace AnimationSystemUtils { class __declspec(dllexport) TESModelAndAnimationHandles; }
 class __declspec(dllexport) BSMagicShaderParticles;
+struct __declspec(dllexport) hknpShapeCastQueryResult;
+struct __declspec(dllexport) hknpAabbQueryResult;
 
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -32,6 +34,7 @@ class __declspec(dllexport) BSMagicShaderParticles;
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
+#include "havok/source/physics/physics/collide/query/hknpcollisionresult.h"
 #include "shared/animation/animationsystemfileloadutils.h"
 #include "shared/events/bgscombatevents.h"
 #include "shared/events/bgsstoryeventmanager.h"
@@ -51,6 +54,9 @@ class __declspec(dllexport) BSMagicShaderParticles;
 #include "shared/tesforms/objects/bgsprojectile.h"
 #include "shared/tesforms/objects/tesobjectweap.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template unsigned int BSTArray<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager>>, BSTArrayHeapAllocator>::Add<BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>>(BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>);
 template unsigned int BGSStoryEventManager::AddEvent<BGSTriggerMineExplosionEvent>(BGSTriggerMineExplosionEvent const &);
@@ -112,6 +118,14 @@ template bool BSTArrayConstIterator<BSTEventSink<ProjectileBeginUpdateEvent> *>:
 template bool BSTArrayConstIterator<Projectile::WobbleControl>::operator!=(BSTArrayConstIterator<Projectile::WobbleControl> const &) const;
 template BSTEventSink<InventoryKill::Event> *const & BSTArray<BSTEventSink<InventoryKill::Event> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<ProjectileBeginUpdateEvent> *const & BSTArray<BSTEventSink<ProjectileBeginUpdateEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template Projectile::ImpactData const & BSTArrayConstIterator<Projectile::ImpactData>::operator*() const;
+template BSTEventSink<InventoryKill::Event> *& BSTArrayIterator<BSTEventSink<InventoryKill::Event> *>::operator*() const;
+template BSTEventSink<ProjectileBeginUpdateEvent> *& BSTArrayIterator<BSTEventSink<ProjectileBeginUpdateEvent> *>::operator*() const;
+template Projectile::WobbleControl & BSTArrayIterator<Projectile::WobbleControl>::operator*() const;
+template BSTArrayConstIterator<Projectile::ImpactData> & BSTArrayConstIterator<Projectile::ImpactData>::operator++();
+template BSTArrayIterator<BSTEventSink<InventoryKill::Event> *> & BSTArrayIterator<BSTEventSink<InventoryKill::Event> *>::operator++();
+template BSTArrayIterator<BSTEventSink<ProjectileBeginUpdateEvent> *> & BSTArrayIterator<BSTEventSink<ProjectileBeginUpdateEvent> *>::operator++();
+template BSTArrayIterator<Projectile::WobbleControl> & BSTArrayIterator<Projectile::WobbleControl>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<InventoryKill::Event> *, BSTEventSink<InventoryKill::Event> *>::operator()(BSTEventSink<InventoryKill::Event> *const &, BSTEventSink<InventoryKill::Event> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<ProjectileBeginUpdateEvent> *, BSTEventSink<ProjectileBeginUpdateEvent> *>::operator()(BSTEventSink<ProjectileBeginUpdateEvent> *const &, BSTEventSink<ProjectileBeginUpdateEvent> *const &) const;
 template bool ArrayEqualFunctor<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager>>, Projectile *>::operator()(BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager>> const &, Projectile *const &) const;
@@ -170,3 +184,9 @@ template BSTArrayIterator<BSTEventSink<ProjectileBeginUpdateEvent> *> BSTArray<B
 template BSTArrayConstIterator<Projectile::ImpactData> BSTArray<Projectile::ImpactData, BSTArrayHeapAllocator>::end() const;
 template BSTArrayIterator<Projectile::WobbleControl> BSTArray<Projectile::WobbleControl, BSTArrayHeapAllocator>::end();
 template unsigned __int64 hkPadSpu<unsigned __int64>::val() const;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+#endif

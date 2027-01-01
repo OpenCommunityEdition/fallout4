@@ -10,6 +10,13 @@ struct __declspec(dllexport) CD3D11_BUFFER_DESC;
 #include "bsgraphics/win32/bsd3dresourcecreator.h"
 #include "bsgraphics/win32/bsgraphicsrenderer_win32.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template BSTLocklessQueue::PtrMultiProdCons<BSD3DResourceCreator::Request, 8192, 1>::PtrMultiProdCons();
 template BSTLocklessQueue::PtrMultiProdCons<BSD3DResourceCreator::ResourceToEscalatePriority, 64, 1>::PtrMultiProdCons();
 template BSTLocklessQueue::PtrSingleProdCons<BSGraphics::DeferredTextureCopyInfo, 32768>::PtrSingleProdCons();
@@ -57,6 +64,9 @@ template BSD3DResourceCreator::ResourceToEscalatePriority * BSTLocklessQueue::Pt
 template BSGraphics::DeferredTextureCopyInfo * BSTLocklessQueue::PtrSingleProdCons<BSGraphics::DeferredTextureCopyInfo, 32768>::Next();
 template void BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSD3DResourceCreator::Request, 8192, 1>, BSD3DResourceCreator::Request, 4096, 1>::Produce(BSD3DResourceCreator::Request *);
 template void BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSD3DResourceCreator::ResourceToEscalatePriority, 64, 1>, BSD3DResourceCreator::ResourceToEscalatePriority, 32, 1>::Produce(BSD3DResourceCreator::ResourceToEscalatePriority *);
+template struct Emit<void (BSD3DResourceCreator::BufferCreationRequest::*)(const BSD3DResourceCreator::BufferCreationRequest &), &BSD3DResourceCreator::BufferCreationRequest::Setup>;
+template struct Emit<void (BSD3DResourceCreator::StructuredBufferCreationRequest::*)(const BSD3DResourceCreator::StructuredBufferCreationRequest &), &BSD3DResourceCreator::StructuredBufferCreationRequest::Setup>;
+template struct Emit<void (BSD3DResourceCreator::TextureCreationRequest::*)(const BSD3DResourceCreator::TextureCreationRequest &), &BSD3DResourceCreator::TextureCreationRequest::Setup>;
 template void BSGraphics::ResourceCache<BSGraphics::DeferredTextureCopyInfo>::Shutdown();
 template void BSGraphics::ResourceCache<BSGraphics::ImmutableConstantBuffer>::Shutdown();
 template void BSGraphics::ResourceCache<BSGraphics::Buffer>::Shutdown();

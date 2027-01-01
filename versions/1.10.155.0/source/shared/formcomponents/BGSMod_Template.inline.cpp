@@ -7,6 +7,7 @@ namespace BGSMod { namespace Template { class __declspec(dllexport) Item; } }
 class __declspec(dllexport) BGSKeyword;
 #ifdef BETAVERSION
 namespace BGSMod { namespace Property { class __declspec(dllexport) InterpValue; } }
+class __declspec(dllexport) TESBoundObject;
 namespace BGSMod { namespace Property { class __declspec(dllexport) Mod; } }
 namespace BGSMod { namespace Attachment { class __declspec(dllexport) Mod; } }
 #endif
@@ -22,6 +23,7 @@ namespace BGSMod { namespace Attachment { class __declspec(dllexport) Mod; } }
 #ifdef BETAVERSION
 #include "shared/tesforms/objects/bgsmod_object.h"
 #include "shared/tesforms/objects/bgsmod_property.h"
+#include "shared/tesforms/objects/tesobject.h"
 #endif
 
 template void BSTArray<BGSMod::Template::Item *, BSTArrayHeapAllocator>::ConstructItems<BGSMod::Template::Item *const &>(unsigned int, unsigned int, BGSMod::Template::Item *const &);
@@ -36,6 +38,8 @@ template BSTArrayIterator<BGSMod::Template::Item *>::~BSTArrayIterator();
 template bool BSTArrayConstIterator<BGSMod::Template::Item *>::operator!=(BSTArrayConstIterator<BGSMod::Template::Item *> const &) const;
 template BGSMod::Template::Item *& BSTArray<BGSMod::Template::Item *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSTTuple<BGSKeyword *, unsigned int> const & BSTArray<BSTTuple<BGSKeyword *, unsigned int>, BSScrapArrayAllocator>::operator[](unsigned int) const;
+template BGSMod::Template::Item *& BSTArrayIterator<BGSMod::Template::Item *>::operator*() const;
+template BSTArrayIterator<BGSMod::Template::Item *> & BSTArrayIterator<BGSMod::Template::Item *>::operator++();
 template unsigned int BSTArray<BGSMod::Template::Item *, BSTArrayHeapAllocator>::Add(BGSMod::Template::Item *const &);
 template unsigned int BSTArray<BGSMod::Template::Item *, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<BGSMod::Template::Item *, BSTArrayHeapAllocator>::Clear(bool);

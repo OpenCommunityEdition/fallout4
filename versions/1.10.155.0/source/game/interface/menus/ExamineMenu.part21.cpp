@@ -5324,37 +5324,6 @@ bool lambda_72f604ab_op_call(uint32_t* key, uint64_t* value) {
 }
 }   // namespace f4m_140b27e60
 
-// @f4 0x140b28040
-// <lambda_12cfeae7d068c45e4c4628a81d3a72a6>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140b28050 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_12cfeae7_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_140b28050
-
-// @f4 0x140b28060
-// <lambda_12cfeae7d068c45e4c4628a81d3a72a6>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140b28070 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1458d0800;
-void BSResource_EntryDB_Force(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_12cfeae7(EventSink* sink)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, sink);
-    return true;
-}
-}   // namespace f4m_140b28070
-
 // @f4 0x140b28100
 // <lambda_54a342da1069e7e53b41ce52dc0af38b>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_140b28110 {
@@ -13082,36 +13051,6 @@ void ScrapItemCallback_OnAccept(void* p0)
 }
 }   // namespace f4m_140b30f00
 
-// @f4 0x140b31430
-// PipboyManager::RequestItemInspection   pipboymanager.h:101
-namespace f4m_140b31440 {
-struct RefHandle
-{
-    uint32_t handle;
-
-    RefHandle& InventoryInterface_Handle_op_assign(const RefHandle& other);
-};
-
-void InventoryInterface_Handle_dtor(RefHandle* handle);
-
-struct HandleHolder
-{
-    uint8_t unk000[0x1bc];
-    RefHandle target;
-    uint32_t value;
-
-    void PipboyManager_RequestItemInspection(RefHandle& newTarget, uint32_t newValue);
-};
-
-// Takes over the passed handle as the target together with its value, then releases the passed handle.
-void HandleHolder::PipboyManager_RequestItemInspection(RefHandle& newTarget, uint32_t newValue)
-{
-    target.InventoryInterface_Handle_op_assign(newTarget);
-    value = newValue;
-    InventoryInterface_Handle_dtor(&newTarget);
-}
-}   // namespace f4m_140b31440
-
 // @f4 0x140b316e0
 // `anonymous namespace'::InspectModeRepeatHandler::ShouldHandleEvent   examinemenu.cpp:301
 namespace f4m_140b316f0 {
@@ -13419,34 +13358,6 @@ void FindFormFunc_Visit(FindFormFunc* thisPtr,
     }
 }
 }   // namespace f4m_140b31e70
-
-// @f4 0x140b321d0
-// Scaleform::GFx::Value::VisitElements   gfx_player.h:1082
-namespace f4m_140b321e0 {
-void Value_ObjectInterface_VisitElements(char*, char*, void*, uint32_t, uint32_t);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void GFx_Value_VisitElements(char* p0, void* p1)
-{
-    char* v1 = *reinterpret_cast<char**>((p0 + 0x10));
-    char* v2 = *reinterpret_cast<char**>(p0);
-    Value_ObjectInterface_VisitElements(v2, v1, p1, 0, 0xFFFFFFFF);
-}
-}   // namespace f4m_140b321e0
-
-// @f4 0x140b32200
-// Scaleform::GFx::Value::VisitElements   gfx_player.h:1078
-namespace f4m_140b32210 {
-void Value_ObjectInterface_VisitElements(char*, char*, void*, uint32_t, uint32_t);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void GFx_Value_VisitElements_2(char* p0, void* p1, uint32_t p2, uint32_t p3)
-{
-    char* v1 = *reinterpret_cast<char**>((p0 + 0x10));
-    char* v2 = *reinterpret_cast<char**>(p0);
-    Value_ObjectInterface_VisitElements(v2, v1, p1, p2, p3);
-}
-}   // namespace f4m_140b32210
 
 // @f4 0x142a837e0
 // `anonymous namespace'::`dynamic initializer for 'InputRepeatHandler''   examinemenu.cpp:358

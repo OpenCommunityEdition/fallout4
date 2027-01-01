@@ -24,6 +24,14 @@ template bool BSTArrayConstIterator<bhkCharRigidBodyManager::AddConstraintImmedi
 template bool BSTArrayConstIterator<bhkCharRigidBodyManager::HandleBumpedCharacterCmd>::operator!=(BSTArrayConstIterator<bhkCharRigidBodyManager::HandleBumpedCharacterCmd> const &) const;
 template bool BSTArrayConstIterator<bhkCharRigidBodyManager::SetCharRBLinVelCmd>::operator!=(BSTArrayConstIterator<bhkCharRigidBodyManager::SetCharRBLinVelCmd> const &) const;
 template bool BSTArrayConstIterator<bhkCharRigidBodyManager::ThreadLocalCharRBDeferredCmds>::operator!=(BSTArrayConstIterator<bhkCharRigidBodyManager::ThreadLocalCharRBDeferredCmds> const &) const;
+template bhkCharRigidBodyManager::AddConstraintImmediateCmd const & BSTArrayConstIterator<bhkCharRigidBodyManager::AddConstraintImmediateCmd>::operator*() const;
+template bhkCharRigidBodyManager::HandleBumpedCharacterCmd const & BSTArrayConstIterator<bhkCharRigidBodyManager::HandleBumpedCharacterCmd>::operator*() const;
+template bhkCharRigidBodyManager::SetCharRBLinVelCmd const & BSTArrayConstIterator<bhkCharRigidBodyManager::SetCharRBLinVelCmd>::operator*() const;
+template bhkCharRigidBodyManager::ThreadLocalCharRBDeferredCmds const & BSTArrayConstIterator<bhkCharRigidBodyManager::ThreadLocalCharRBDeferredCmds>::operator*() const;
+template BSTArrayConstIterator<bhkCharRigidBodyManager::AddConstraintImmediateCmd> & BSTArrayConstIterator<bhkCharRigidBodyManager::AddConstraintImmediateCmd>::operator++();
+template BSTArrayConstIterator<bhkCharRigidBodyManager::HandleBumpedCharacterCmd> & BSTArrayConstIterator<bhkCharRigidBodyManager::HandleBumpedCharacterCmd>::operator++();
+template BSTArrayConstIterator<bhkCharRigidBodyManager::SetCharRBLinVelCmd> & BSTArrayConstIterator<bhkCharRigidBodyManager::SetCharRBLinVelCmd>::operator++();
+template BSTArrayConstIterator<bhkCharRigidBodyManager::ThreadLocalCharRBDeferredCmds> & BSTArrayConstIterator<bhkCharRigidBodyManager::ThreadLocalCharRBDeferredCmds>::operator++();
 template unsigned int BSTArray<bhkCharRigidBodyManager::AddConstraintImmediateCmd, BSTAlignedHeapArrayAllocator<16>::Allocator>::Add(bhkCharRigidBodyManager::AddConstraintImmediateCmd const &);
 template unsigned int BSTArray<bhkCharRigidBodyManager::SetCharRBLinVelCmd, BSTAlignedHeapArrayAllocator<16>::Allocator>::Add(bhkCharRigidBodyManager::SetCharRBLinVelCmd const &);
 template unsigned int BSTArray<bhkCharRigidBodyManager::AddConstraintImmediateCmd, BSTAlignedHeapArrayAllocator<16>::Allocator>::AddUninitialized();

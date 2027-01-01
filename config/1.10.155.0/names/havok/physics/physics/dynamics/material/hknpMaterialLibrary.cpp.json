@@ -49,7 +49,6 @@
 "?hkArrayBase_indexOf@f4m_1414b2250@@YAHAEBV?$hkArrayBase@VhknpMaterial@f4m_1414b2250@@@@AEBVhknpMaterial@1@HH@Z": "?indexOf@?$hkArrayBase@VhknpMaterial@@@@QEBAHAEBVhknpMaterial@@HH@Z",
 "?hkContainerHeapAllocator_s_alloc@f4m_1414b19e0@@3DA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkContainerHeapAllocator_s_alloc@f4m_1414b1ad0@@3DA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkFreeListArray_allocate@f4m_1414b1e90@@YAPEAXPEAUObject@1@PEAUObject3@1@PEAX@Z": "?allocate@?$hkFreeListArray@VhknpMaterial@@UhknpMaterialId@@$07UFreeListArrayOperations@1@@@QEAA?AUhknpMaterialId@@AEBVhknpMaterial@@@Z",
 "?hkFreeListArray_dtor@f4m_1414b19e0@@YAXPEAUObject_1414b19e0@1@@Z": "??1?$hkFreeListArray@VhknpMaterial@@UhknpMaterialId@@$07UFreeListArrayOperations@1@@@QEAA@XZ",
 "?hkSignal_destroy@f4m_1414b1ad0@@YAXPEAX@Z": "?destroy@hkSignal@@QEAAXXZ",
 "?hkStringPtr_dtor@f4m_1414b19e0@@YAXPEAX@Z": "??1hkStringPtr@@QEAA@XZ",

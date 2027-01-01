@@ -464,75 +464,6 @@ namespace Scaleform
 }
 }   // namespace f4m_14214d8d0
 
-// @f4 0x14214d950
-// Scaleform::Render::ProfileViews::IsBlendCachingEnabled   render_profiler.h:249
-namespace f4m_14214d960 {
-// Constant affirmative answer for the interior-cell world location query.
-bool Render_ProfileViews_IsBlendCachingEnabled()
-{
-    return true;
-}
-}   // namespace f4m_14214d960
-
-// @f4 0x14214d980
-// Scaleform::Render::ProfileModifier::IsCxformChanged   render_profiler.h:85
-namespace f4m_14214d990 {
-// Constant affirmative answer for the interior-cell world location query.
-bool Render_ProfileModifier_IsCxformChanged()
-{
-    return true;
-}
-}   // namespace f4m_14214d990
-
-// @f4 0x14214d9e0
-// Scaleform::Render::D3D1x::FenceWrapper::IsFencePending   d3d1x_sync.h:76
-namespace f4m_14214d9f0 {
-namespace Scaleform
-{
-    template<class C>
-    class Ptr
-    {
-    public:
-        C* operator->() const { return pObject; }
-        C* GetPtr() const { return pObject; }
-
-        C* pObject;
-    };
-
-    namespace Render
-    {
-        class FenceWrapper
-        {
-        public:
-            virtual ~FenceWrapper();
-
-            uint64_t unk08;
-            uint64_t unk10;
-            uint64_t unk18;
-        };
-
-        namespace D3D1x
-        {
-            class FenceWrapper : public Render::FenceWrapper
-            {
-            public:
-                bool IsFencePending();
-
-                Ptr<ID3D11DeviceContext> pDeviceContext;
-                Ptr<ID3D11Query>         pQuery;
-            };
-
-            // The query's data is not ready (S_FALSE) while the GPU has not reached the fence.
-            // src: PC_PDB_2019 0x14214d9f0
-            bool FenceWrapper::IsFencePending()
-            {
-                return pDeviceContext->GetData(pQuery.GetPtr(), 0, 0, D3D11_ASYNC_GETDATA_DONOTFLUSH) != S_OK;
-            }
-        }
-    }
-}
-}   // namespace f4m_14214d9f0
-
 // @f4 0x14214da20
 // Scaleform::Render::HAL::IsInitialized   render_hal.h:289
 namespace f4m_14214da30 {
@@ -723,14 +654,6 @@ bool Render_HAL_IsRasterModeSupported()
     return true;
 }
 }   // namespace f4m_14214db00
-
-// @f4 0x14214db00
-// Scaleform::Render::D3D1x::RenderSync::KickOffFences   d3d1x_sync.h:206
-namespace f4m_14214db10 {
-// Empty stub: returns immediately without touching any state.
-void D3D1x_RenderSync_KickOffFences() {
-}
-}   // namespace f4m_14214db10
 
 // @f4 0x14214db10
 // Scaleform::Render::D3D1x::HAL::MapVertexFormat   d3d1x_hal.h:195

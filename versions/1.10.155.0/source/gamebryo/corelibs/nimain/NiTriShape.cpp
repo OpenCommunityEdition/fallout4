@@ -13,6 +13,14 @@ NiTriShape::NiTriShape() {
 NiTriShape::~NiTriShape() {
 }
 
+namespace CreateNS_NiTriShape {
+
+NiObject *Create() {
+    return NiTriShape::CreateObject();
+}
+
+}  // namespace CreateNS_NiTriShape
+
 void NiTriShape::LoadBinary(NiStream &kStream) {
     NiTriBasedGeom::LoadBinary(kStream);
 }

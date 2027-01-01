@@ -1,4 +1,11 @@
+#include "bscore/bssimplelist.h"
 #include "bsmain/xinisetting.h"
+#include "game/ai/combat/vats.h"
+#include "game/ai/combat/vats.local.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "shared/magic/magicitem.h"
+#include "shared/tesforms/gameplay/bgscamerapath.h"
+#include "shared/tesforms/gameplay/bgscamerashot.h"
 
 SettingT<INISettingCollection> fVATSPathGenTimeMax("fVATSPathGenTimeMax:VATS", 1.0f);
 SettingT<INISettingCollection> bVATSDisable("bVATSDisable:VATS", true);
@@ -25,9 +32,44 @@ SettingT<INISettingCollection> fVATSProjectileMissLimitDeg("fVATSProjectileMissL
 SettingT<INISettingCollection> fVATSProjectileHide3DAngleDeg("fVATSProjectileHide3DAngleDeg:VATS", 20.0f);
 SettingT<INISettingCollection> fVATSSightedEnterSec("fVATSSightedEnterSec:VATS", 0.5f);
 SettingT<INISettingCollection> fVATSReloadMinTimeMult("fVATSReloadMinTimeMult:VATS", 0.66f);
+
+void VATSCameraContext::ResetDolly() {
+    DollyStartingPos = NiPoint3::ZERO;
+    fDollyStartTime = -1.0f;
+    fDollyPercentage = 0.0f;
+    fDollyTime = 0.0f;
+    bDollyToNewPos = false;
+}
+
+BSSimpleList<BGSCameraShot *> *VATS::GetCameraList() const {
+    return rCameraContext.pCameraList;
+}
+
+BGSCameraPath *VATS::QCameraPath() const {
+    return rCameraContext.pCameraPath;
+}
+
+int VATS::QCameraAction() const {
+    return rCameraContext.eCameraAction;
+}
+
+namespace {
+
+float VATSCalculator::QEnemyDamage() const {
+    return fEnemyDamage;
+}
+
+}  // namespace
+
 SettingT<INISettingCollection> fVATSRangedLowHealthPercent("fVATSRangedLowHealthPercent:VATS", 5.0f);
 SettingT<INISettingCollection> fVATSRangedPercentSneakKill("fVATSRangedPercentSneakKill:VATS", 20.0f);
 SettingT<INISettingCollection> fVATSRangedPercentTargetNoThreat("fVATSRangedPercentTargetNoThreat:VATS", 10.0f);
 SettingT<INISettingCollection> fVATSRangedTargetLowLevelMult("fVATSRangedTargetLowLevelMult:VATS", 0.3f);
 SettingT<INISettingCollection> fVATSRangedPercentMin("fVATSRangedPercentMin:VATS", 50.0f);
 SettingT<INISettingCollection> fVATSRangedLongDistance("fVATSRangedLongDistance:VATS", 2500.0f);
+
+namespace {
+
+WouldKillAllCombatantsAlreadyHaveTargetFunctor::WouldKillAllCombatantsAlreadyHaveTargetFunctor(MagicItem *apSpell, bool abDualCasting) : pSpell(apSpell), bIsDualCasting(abDualCasting), bWouldKillAll(true) {}
+
+}  // namespace

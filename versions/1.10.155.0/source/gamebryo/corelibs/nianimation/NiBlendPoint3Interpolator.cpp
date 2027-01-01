@@ -24,11 +24,18 @@ bool NiBlendPoint3Interpolator::Update(float fTime, NiObjectNET *pkInterpTarget,
 
 namespace CreateNS_NiBlendPoint3Interpolator {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiBlendPoint3Interpolator::CreateObject();
 }
 
 }  // namespace CreateNS_NiBlendPoint3Interpolator
+
+void NiBlendPoint3Interpolator::LoadBinary(NiStream &kStream) {
+    NiBlendInterpolator::LoadBinary(kStream);
+    m_kPoint3Value.LoadBinary(kStream);
+    if (m_kPoint3Value != INVALID_POINT3)
+        m_bValidValue = true;
+}
 
 void NiBlendPoint3Interpolator::LinkObject(NiStream &kStream) {
     NiBlendInterpolator::LinkObject(kStream);
@@ -48,7 +55,7 @@ bool NiBlendPoint3Interpolator::IsEqual(NiObject *pkObject) {
         return false;
     if (m_kPoint3Value.x != static_cast<NiBlendPoint3Interpolator *>(pkObject)->m_kPoint3Value.x
         || m_kPoint3Value.y != static_cast<NiBlendPoint3Interpolator *>(pkObject)->m_kPoint3Value.y
-            || m_kPoint3Value.z != static_cast<NiBlendPoint3Interpolator *>(pkObject)->m_kPoint3Value.z)
+        || m_kPoint3Value.z != static_cast<NiBlendPoint3Interpolator *>(pkObject)->m_kPoint3Value.z)
         return false;
     return true;
 }

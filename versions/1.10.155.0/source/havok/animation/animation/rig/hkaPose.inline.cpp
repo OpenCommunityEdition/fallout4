@@ -7,6 +7,7 @@
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarrayutil.h"
 #endif
 
@@ -18,6 +19,7 @@ template void hkArrayBase<hkQsTransformf>::setDataUserFree(hkQsTransformf *, int
 template void hkArray<float, hkContainerHeapAllocator>::setSize(int, float const &);
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 template void hkArrayUtil::constructWithCopy<float>(float *, int, float const &, hkTrait::TraitBool<1>);
 template void hkArrayBase<float>::_setSize(hkMemoryAllocator &, int, float const &);
 #endif

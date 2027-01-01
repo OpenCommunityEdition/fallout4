@@ -16,6 +16,9 @@ namespace BSConnectPoint { class __declspec(dllexport) Parent; }
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
 #include "havok/common/base/math/quaternion/hkquaternionf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template hkVector4f const & hkVector4f::getConstant<32>();
 template BSTSingletonSDM<BSAlignBoneModifierInterface, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
@@ -26,3 +29,7 @@ template BSTSingletonSDMBase<BSTSDMTraits<BSAlignBoneModifierInterface, BSTSingl
 template BSTSingletonSDMOpStaticBuffer<BSAlignBoneModifierInterface>::~BSTSingletonSDMOpStaticBuffer();
 template BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount> &&);
 template BSAlignBoneModifierInterface *& BSTSingletonSDMBase<BSTSDMTraits<BSAlignBoneModifierInterface, BSTSingletonSDMOpStaticBuffer<BSAlignBoneModifierInterface>>>::QInstancePtr();
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+#endif

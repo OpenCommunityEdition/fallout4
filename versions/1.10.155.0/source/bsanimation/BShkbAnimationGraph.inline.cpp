@@ -20,6 +20,7 @@ namespace BShkbUtils { struct __declspec(dllexport) SavedPoseMatchingGenData; }
 namespace BShkbUtils { struct __declspec(dllexport) SavedStateMachineData; }
 namespace BShkbUtils { struct __declspec(dllexport) SavedSyncClipGenData; }
 namespace BShkbUtils { struct __declspec(dllexport) SavedTweenerModifierData; }
+class __declspec(dllexport) bhkIWorldStepListener;
 class __declspec(dllexport) hkQsTransformf;
 class __declspec(dllexport) hkReferencedObject;
 class __declspec(dllexport) hkbEvent;
@@ -29,7 +30,7 @@ class __declspec(dllexport) hkbEventQueue;
 class __declspec(dllexport) hkbGeneratorOutput;
 class __declspec(dllexport) hkbStringEventPayload;
 class __declspec(dllexport) hkbSymbolLinker;
-class __declspec(dllexport) bhkIWorldStepListener;
+class __declspec(dllexport) BSAnimationGraphLoadScrapper;
 class __declspec(dllexport) hkaSkeleton;
 class __declspec(dllexport) hkaSkeletonMapper;
 class __declspec(dllexport) hkbAnimationBindingSet;
@@ -50,6 +51,8 @@ class __declspec(dllexport) hkbVariableValueSet;
 class __declspec(dllexport) hkVector4f;
 class __declspec(dllexport) hkbContext;
 class __declspec(dllexport) hkbCharacterData;
+class __declspec(dllexport) hkbPhysicsInterface;
+class __declspec(dllexport) hkbPhysicsUtils;
 
 #include "bsanimation/bsanimationdbdata.h"
 #include "bsanimation/bsanimationgraph.h"
@@ -110,6 +113,7 @@ class __declspec(dllexport) hkbCharacterData;
 #include "havok/source/animation/animation/mapper/hkaskeletonmapperdata.h"
 #include "havok/source/animation/animation/rig/hkabone.h"
 #include "havok/source/animation/animation/rig/hkaskeleton.h"
+#include "havok/source/animation/physicsbridge/ragdoll/hknpragdoll.h"
 #include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
 #include "havok/source/behavior/behavior/character/hkbanimationbindingset.h"
 #include "havok/source/behavior/behavior/character/hkbcharacter.h"
@@ -132,6 +136,8 @@ class __declspec(dllexport) hkbCharacterData;
 #include "havok/source/behavior/behavior/variables/hkbvariablevalue.h"
 #include "havok/source/behavior/behavior/variables/hkbvariablevalueset.h"
 #include "havok/source/behavior/physicsbridge/hkbnpphysicsinterface.h"
+#include "havok/source/behavior/utilities/physics/hkbphysicsutils.h"
+#include "havok/source/behavior/utilities/physics/interface/hkbphysicsinterface.h"
 #include "havok/source/behavior/utilities/physics/interface/hkbragdollinterface.h"
 #include "havok/source/behavior/utilities/utils/hkbassetloader.h"
 #include "havok/source/common/base/container/array/hkarray.h"
@@ -145,6 +151,9 @@ class __declspec(dllexport) hkbCharacterData;
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/physics/physics/dynamics/constraint/hknpconstraintid.h"
 #include "havok/source/physics/physics/extensions/physicssystem/hknpphysicssystem.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -188,10 +197,13 @@ template struct Emit<int (BSAnimationGraphChannel::*)() const, &BSAnimationGraph
 template void BSTScatterTableBase<BSTScatterTableTraits<short, short, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<short>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<short, short, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (short const &, short const &)>(void (&)(short const &, short const &), bool);
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, short, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, short, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BSFixedString const &, short const &)>(void (&)(BSFixedString const &, short const &), bool);
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, float, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, float, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BSFixedString const &, float const &)>(void (&)(BSFixedString const &, float const &), bool);
+template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BShkbUtils::ClipGeneratorSaveData, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BShkbUtils::ClipGeneratorSaveData, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BSFixedString const &, BShkbUtils::ClipGeneratorSaveData const &)>(void (&)(BSFixedString const &, BShkbUtils::ClipGeneratorSaveData const &), bool);
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BShkbUtils::SavedDirectAtModifierData, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BShkbUtils::SavedDirectAtModifierData, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BSFixedString const &, BShkbUtils::SavedDirectAtModifierData const &)>(void (&)(BSFixedString const &, BShkbUtils::SavedDirectAtModifierData const &), bool);
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BShkbUtils::SavedLayerGeneratorData, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BShkbUtils::SavedLayerGeneratorData, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BSFixedString const &, BShkbUtils::SavedLayerGeneratorData const &)>(void (&)(BSFixedString const &, BShkbUtils::SavedLayerGeneratorData const &), bool);
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BShkbUtils::SavedLookAtModifierData, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BShkbUtils::SavedLookAtModifierData, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BSFixedString const &, BShkbUtils::SavedLookAtModifierData const &)>(void (&)(BSFixedString const &, BShkbUtils::SavedLookAtModifierData const &), bool);
+template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BShkbUtils::SavedManualSelectorGeneratorData, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BShkbUtils::SavedManualSelectorGeneratorData, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BSFixedString const &, BShkbUtils::SavedManualSelectorGeneratorData const &)>(void (&)(BSFixedString const &, BShkbUtils::SavedManualSelectorGeneratorData const &), bool);
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BShkbUtils::SavedPoseMatchingGenData, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BShkbUtils::SavedPoseMatchingGenData, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BSFixedString const &, BShkbUtils::SavedPoseMatchingGenData const &)>(void (&)(BSFixedString const &, BShkbUtils::SavedPoseMatchingGenData const &), bool);
+template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BShkbUtils::SavedStateMachineData, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BShkbUtils::SavedStateMachineData, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BSFixedString const &, BShkbUtils::SavedStateMachineData const &)>(void (&)(BSFixedString const &, BShkbUtils::SavedStateMachineData const &), bool);
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BShkbUtils::SavedSyncClipGenData, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BShkbUtils::SavedSyncClipGenData, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BSFixedString const &, BShkbUtils::SavedSyncClipGenData const &)>(void (&)(BSFixedString const &, BShkbUtils::SavedSyncClipGenData const &), bool);
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BShkbUtils::SavedTweenerModifierData, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BShkbUtils::SavedTweenerModifierData, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BSFixedString const &, BShkbUtils::SavedTweenerModifierData const &)>(void (&)(BSFixedString const &, BShkbUtils::SavedTweenerModifierData const &), bool);
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BSFixedString const &, bool const &)>(void (&)(BSFixedString const &, bool const &), bool);
@@ -248,6 +260,7 @@ template void hkMemoryAllocator::_bufFree<short>(void *, int);
 template void hkMemoryAllocator::_bufFree<float>(void *, int);
 template void hkMemoryAllocator::_bufFree<hkQsTransformf>(void *, int);
 template void hkArrayUtil::constructWithArray<hkaSkeleton::LocalFrameOnBone>(hkaSkeleton::LocalFrameOnBone *, int, hkaSkeleton::LocalFrameOnBone const *, hkTrait::TraitBool<0>);
+template void hkArrayUtil::constructWithArray<hkaSkeleton::Partition>(hkaSkeleton::Partition *, int, hkaSkeleton::Partition const *, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithArray<hkStringPtr>(hkStringPtr *, int, hkStringPtr const *, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<float>(float *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkbAnimationBindingWithTriggers *>(hkbAnimationBindingWithTriggers **, int, hkTrait::TraitBool<1>);
@@ -722,6 +735,7 @@ template BSTSmartPointer<hkbBehaviorGraph, ::BSTSmartPointerHavokRefCount> const
 template hkArray<short, hkContainerHeapAllocator> & hkArray<short, hkContainerHeapAllocator>::operator=(hkArray<short, hkContainerHeapAllocator> const &);
 template hkArray<float, hkContainerHeapAllocator> & hkArray<float, hkContainerHeapAllocator>::operator=(hkArray<float, hkContainerHeapAllocator> const &);
 template hkArray<hkaSkeleton::LocalFrameOnBone, hkContainerHeapAllocator> & hkArray<hkaSkeleton::LocalFrameOnBone, hkContainerHeapAllocator>::operator=(hkArray<hkaSkeleton::LocalFrameOnBone, hkContainerHeapAllocator> const &);
+template hkArray<hkaSkeleton::Partition, hkContainerHeapAllocator> & hkArray<hkaSkeleton::Partition, hkContainerHeapAllocator>::operator=(hkArray<hkaSkeleton::Partition, hkContainerHeapAllocator> const &);
 template hkArray<hkQsTransformf, hkContainerHeapAllocator> & hkArray<hkQsTransformf, hkContainerHeapAllocator>::operator=(hkArray<hkQsTransformf, hkContainerHeapAllocator> const &);
 template hkArray<hkStringPtr, hkContainerHeapAllocator> & hkArray<hkStringPtr, hkContainerHeapAllocator>::operator=(hkArray<hkStringPtr, hkContainerHeapAllocator> const &);
 template void hkPadSpu<hkbGeneratorOutputUtils::TrackInfo *>::operator=(hkbGeneratorOutputUtils::TrackInfo *);
@@ -810,10 +824,58 @@ template hkaBone const & hkArrayBase<hkaBone>::operator[](int) const;
 template hkbVariableValue & hkArrayBase<hkbVariableValue>::operator[](int);
 template hkbVariableValue const & hkArrayBase<hkbVariableValue>::operator[](int) const;
 template hkPadSpu<hkbGeneratorOutputUtils::TrackInfo *>::operator hkbGeneratorOutputUtils::TrackInfo *() const;
+template hkRefPtr<hkbAnimationBindingSet>::operator hkbAnimationBindingSet *() const;
 template hkRefPtr<hkbCharacterStringData>::operator hkbCharacterStringData *() const;
 template hkRefPtr<hkbHandIkDriver>::operator hkbHandIkDriver *() const;
 template hkRefPtr<hkbRagdollDriver>::operator hkbRagdollDriver *() const;
 template hkRefPtr<hkbSymbolIdMap>::operator hkbSymbolIdMap *() const;
+template hkRefPtr<hkbnpPhysicsInterface>::operator hkbnpPhysicsInterface *() const;
+template hkaSkeletonMapper const * hkRefPtr<hkaSkeletonMapper const>::operator->() const;
+template hkbBehaviorGraph * hkRefPtr<hkbBehaviorGraph>::operator->() const;
+template BSTTuple<BSFixedString, BShkbUtils::ClipGeneratorSaveData> * BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::ClipGeneratorSaveData>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator->();
+template BSTTuple<BSFixedString, BShkbUtils::SavedLookAtModifierData> * BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::SavedLookAtModifierData>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator->();
+template BSTTuple<BSFixedString, BShkbUtils::SavedPoseMatchingGenData> * BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::SavedPoseMatchingGenData>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator->();
+template BSTTuple<BSFixedString, BShkbUtils::SavedStateMachineData> * BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::SavedStateMachineData>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator->();
+template BSTTuple<BSFixedString, BShkbUtils::SavedSyncClipGenData> * BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::SavedSyncClipGenData>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator->();
+template BSTTuple<BSFixedString, BShkbUtils::SavedTweenerModifierData> * BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::SavedTweenerModifierData>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator->();
+template BSTTuple<BSFixedString, BSFixedString> * BSTObjectArena<BSTTuple<BSFixedString, BSFixedString>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator->();
+template BSTTuple<BSFixedString, bool> * BSTObjectArena<BSTTuple<BSFixedString, bool>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator->();
+template BShkbUtils::SavedActiveTransitionInfo * BSTObjectArena<BShkbUtils::SavedActiveTransitionInfo, BSTObjectArenaScrapAlloc, 32>::Iterator::operator->();
+template BShkbUtils::SavedIntervalTransitionInfo * BSTObjectArena<BShkbUtils::SavedIntervalTransitionInfo, BSTObjectArenaScrapAlloc, 32>::Iterator::operator->();
+template BShkbUtils::SavedLookAtModifierBoneData const & BSTArrayConstIterator<BShkbUtils::SavedLookAtModifierBoneData>::operator*() const;
+template BSTEventSink<BSMovementDataChangedEvent> *& BSTArrayIterator<BSTEventSink<BSMovementDataChangedEvent> *>::operator*() const;
+template BSTEventSink<BSTransformDeltaEvent> *& BSTArrayIterator<BSTEventSink<BSTransformDeltaEvent> *>::operator*() const;
+template BShkNonTransformController *& BSTArrayIterator<BShkNonTransformController *>::operator*() const;
+template BShkbAnimationGraph::PushedSpeedContourInfo & BSTArrayIterator<BShkbAnimationGraph::PushedSpeedContourInfo>::operator*() const;
+template hkbBehaviorGraph & BSTSmartPointer<hkbBehaviorGraph, ::BSTSmartPointerHavokRefCount>::operator*() const;
+template BSTTuple<BSFixedString, short> & BSTObjectArena<BSTTuple<BSFixedString, short>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
+template BSTTuple<BSFixedString, BShkbUtils::SavedDirectAtModifierData> & BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::SavedDirectAtModifierData>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
+template BSTTuple<BSFixedString, BShkbUtils::SavedLayerGeneratorData> & BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::SavedLayerGeneratorData>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
+template BSTTuple<BSFixedString, BShkbUtils::SavedManualSelectorGeneratorData> & BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::SavedManualSelectorGeneratorData>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
+template LoadedBehavior & BSTObjectArena<LoadedBehavior, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
+template BShkbUtils::SavedLayerData & BSTObjectArena<BShkbUtils::SavedLayerData, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
+template BSTArrayConstIterator<BShkbUtils::SavedLookAtModifierBoneData> & BSTArrayConstIterator<BShkbUtils::SavedLookAtModifierBoneData>::operator++();
+template BSTArrayIterator<BSTEventSink<BSMovementDataChangedEvent> *> & BSTArrayIterator<BSTEventSink<BSMovementDataChangedEvent> *>::operator++();
+template BSTArrayIterator<BSTEventSink<BSTransformDeltaEvent> *> & BSTArrayIterator<BSTEventSink<BSTransformDeltaEvent> *>::operator++();
+template BSTArrayIterator<BShkNonTransformController *> & BSTArrayIterator<BShkNonTransformController *>::operator++();
+template BSTArrayIterator<BShkbAnimationGraph::PushedSpeedContourInfo> & BSTArrayIterator<BShkbAnimationGraph::PushedSpeedContourInfo>::operator++();
+template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();
+template BSTObjectArena<BSTTuple<BSFixedString, short>, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BSTTuple<BSFixedString, short>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
+template BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::ClipGeneratorSaveData>, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::ClipGeneratorSaveData>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
+template BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::SavedDirectAtModifierData>, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::SavedDirectAtModifierData>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
+template BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::SavedLayerGeneratorData>, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::SavedLayerGeneratorData>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
+template BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::SavedLookAtModifierData>, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::SavedLookAtModifierData>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
+template BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::SavedManualSelectorGeneratorData>, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::SavedManualSelectorGeneratorData>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
+template BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::SavedPoseMatchingGenData>, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::SavedPoseMatchingGenData>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
+template BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::SavedStateMachineData>, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::SavedStateMachineData>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
+template BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::SavedSyncClipGenData>, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::SavedSyncClipGenData>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
+template BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::SavedTweenerModifierData>, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::SavedTweenerModifierData>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
+template BSTObjectArena<BSTTuple<BSFixedString, BSFixedString>, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BSTTuple<BSFixedString, BSFixedString>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
+template BSTObjectArena<BSTTuple<BSFixedString, bool>, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BSTTuple<BSFixedString, bool>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
+template BSTObjectArena<LoadedBehavior, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<LoadedBehavior, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
+template BSTObjectArena<BShkbUtils::SavedActiveTransitionInfo, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BShkbUtils::SavedActiveTransitionInfo, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
+template BSTObjectArena<BShkbUtils::SavedIntervalTransitionInfo, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BShkbUtils::SavedIntervalTransitionInfo, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
+template BSTObjectArena<BShkbUtils::SavedLayerData, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BShkbUtils::SavedLayerData, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
 template bool ArrayEqualFunctor<BSTTuple<BSFixedString, BSFixedString>, BSTTuple<BSFixedString, BSFixedString>>::operator()(BSTTuple<BSFixedString, BSFixedString> const &, BSTTuple<BSFixedString, BSFixedString> const &) const;
 template bool ArrayEqualFunctor<BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointerIntrusiveRefCount>>::operator()(BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointerIntrusiveRefCount> const &, BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointerIntrusiveRefCount> const &) const;
 template BSContainer::ForEachResult BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor::operator()(hkbNode *const &, hkbNode *const &);
@@ -1451,6 +1513,7 @@ template void hkArrayBase<hkStringPtr>::copy(hkStringPtr *, hkStringPtr const *,
 template hkArrayBase<short> & hkArrayBase<short>::copyFromArray(hkMemoryAllocator &, hkArrayBase<short> const &, hkTrait::TraitBool<1>);
 template hkArrayBase<float> & hkArrayBase<float>::copyFromArray(hkMemoryAllocator &, hkArrayBase<float> const &, hkTrait::TraitBool<1>);
 template hkArrayBase<hkaSkeleton::LocalFrameOnBone> & hkArrayBase<hkaSkeleton::LocalFrameOnBone>::copyFromArray(hkMemoryAllocator &, hkArrayBase<hkaSkeleton::LocalFrameOnBone> const &, hkTrait::TraitBool<0>);
+template hkArrayBase<hkaSkeleton::Partition> & hkArrayBase<hkaSkeleton::Partition>::copyFromArray(hkMemoryAllocator &, hkArrayBase<hkaSkeleton::Partition> const &, hkTrait::TraitBool<0>);
 template hkArrayBase<hkQsTransformf> & hkArrayBase<hkQsTransformf>::copyFromArray(hkMemoryAllocator &, hkArrayBase<hkQsTransformf> const &, hkTrait::TraitBool<1>);
 template hkArrayBase<hkStringPtr> & hkArrayBase<hkStringPtr>::copyFromArray(hkMemoryAllocator &, hkArrayBase<hkStringPtr> const &, hkTrait::TraitBool<0>);
 template BSTArrayIterator<BSTEventSink<BSMovementDataChangedEvent> *> BSTArray<BSTEventSink<BSMovementDataChangedEvent> *, BSTArrayHeapAllocator>::end();
@@ -1477,6 +1540,7 @@ template int hkArrayBase<hkRefPtr<hkbAssetBundle>>::getCapacity() const;
 template int hkArrayBase<hkQsTransformf>::getCapacity() const;
 template int hkArrayBase<hkStringPtr>::getCapacity() const;
 template int hkArrayBase<hkaBone>::getCapacity() const;
+template struct Emit<const hkArray<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>, hkContainerHeapAllocator> & (hknpRagdoll::*)() const, &hknpRagdoll::getConstraintArray>;
 template struct Emit<int (hkbGeneratorOutput::ConstTrack::*)() const, &hkbGeneratorOutput::ConstTrack::getNumData>;
 template int hkArrayBase<float>::getSize() const;
 template int hkArrayBase<hkbNodeInfo *>::getSize() const;
@@ -1517,11 +1581,11 @@ template hknpPhysicsSystem * hkRefPtr<hknpPhysicsSystem>::val() const;
 template hkBool hkLocalArray<short>::wasReallocated() const;
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template void AllocateSufficient<BSTTuple<BSFixedString, float>, BSScrapArrayAllocator>(BSTArray<BSTTuple<BSFixedString, float>, BSScrapArrayAllocator> &, unsigned int);
 template void BSTArray<BSTTuple<BSFixedString, float>, BSScrapArrayAllocator>::ConstructItems<BSTTuple<BSFixedString, float> const &>(unsigned int, unsigned int, BSTTuple<BSFixedString, float> const &);
-template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BShkbUtils::ClipGeneratorSaveData, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BShkbUtils::ClipGeneratorSaveData, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BSFixedString const &, BShkbUtils::ClipGeneratorSaveData const &)>(void (&)(BSFixedString const &, BShkbUtils::ClipGeneratorSaveData const &), bool);
-template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BShkbUtils::SavedManualSelectorGeneratorData, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BShkbUtils::SavedManualSelectorGeneratorData, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BSFixedString const &, BShkbUtils::SavedManualSelectorGeneratorData const &)>(void (&)(BSFixedString const &, BShkbUtils::SavedManualSelectorGeneratorData const &), bool);
-template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BShkbUtils::SavedStateMachineData, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BShkbUtils::SavedStateMachineData, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BSFixedString const &, BShkbUtils::SavedStateMachineData const &)>(void (&)(BSFixedString const &, BShkbUtils::SavedStateMachineData const &), bool);
 template hkQsTransformf * hkAllocateStack<hkQsTransformf>(int, char const *);
 template void hkDeallocateStack<hkQsTransformf>(hkQsTransformf *, int);
 template BSTTuple<BSFixedString, float>::BSTTuple(BSTTuple<BSFixedString, float> const &);
@@ -1534,6 +1598,7 @@ template void hkPadSpu<hkQsTransformf *>::operator=(hkQsTransformf *);
 template hkPadSpu<hkQsTransformf *>::operator hkQsTransformf *() const;
 template unsigned int BSTArray<BSTTuple<BSFixedString, float>, BSScrapArrayAllocator>::Add(BSTTuple<BSFixedString, float> const &);
 template unsigned int BSTArray<BSTTuple<BSFixedString, float>, BSScrapArrayAllocator>::AddUninitialized();
+template LoadedBehavior const & BSTArray<LoadedBehavior, BSTSmallArrayHeapAllocator<16>>::GetAt(unsigned int) const;
 template unsigned int BSTArray<BSTTuple<BSFixedString, float>, BSScrapArrayAllocator>::QAllocSize() const;
 template bool BSTArray<BSTTuple<BSFixedString, float>, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 template hkQsTransformf * hkFixedArray<hkQsTransformf>::begin();

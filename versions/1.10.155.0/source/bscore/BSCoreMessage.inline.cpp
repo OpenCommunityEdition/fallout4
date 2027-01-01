@@ -37,6 +37,8 @@ template BSTArrayIterator<BSTEventSink<BSCoreMessage::Event> *>::BSTArrayIterato
 template BSTArrayConstIterator<BSTEventSink<BSCoreMessage::Event> *>::~BSTArrayConstIterator();
 template BSTArrayIterator<BSTEventSink<BSCoreMessage::Event> *>::~BSTArrayIterator();
 template bool BSTArrayConstIterator<BSTEventSink<BSCoreMessage::Event> *>::operator!=(BSTArrayConstIterator<BSTEventSink<BSCoreMessage::Event> *> const &) const;
+template BSTEventSink<BSCoreMessage::Event> *& BSTArrayIterator<BSTEventSink<BSCoreMessage::Event> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<BSCoreMessage::Event> *> & BSTArrayIterator<BSTEventSink<BSCoreMessage::Event> *>::operator++();
 template BSTArrayIterator<BSTEventSink<BSCoreMessage::Event> *> BSTArray<BSTEventSink<BSCoreMessage::Event> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<BSCoreMessage::Event> *> BSTArray<BSTEventSink<BSCoreMessage::Event> *, BSTArrayHeapAllocator>::end();
 #endif

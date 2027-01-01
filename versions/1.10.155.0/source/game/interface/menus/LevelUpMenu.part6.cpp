@@ -1292,37 +1292,6 @@ bool lambda_52eb583a(EventSink* sink)
 }
 }   // namespace f4m_140b3ab50
 
-// @f4 0x140b3ac20
-// <lambda_70654efe72c26bfca3186658d16df9b9>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140b3ac30 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force_2(void* database, void** handle);
-
-bool lambda_70654efe_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_2(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_140b3ac30
-
-// @f4 0x140b3ac40
-// <lambda_70654efe72c26bfca3186658d16df9b9>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140b3ac50 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1458d0800;
-void BSResource_EntryDB_Force_2(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_70654efe(EventSink* sink)
-{
-    BSResource_EntryDB_Force_2(DAT_1458d0800, sink);
-    return true;
-}
-}   // namespace f4m_140b3ac50
-
 // @f4 0x140b3b3e0
 // TMenuFactory<LevelUpMenu,&g_pLevelUpMenuNameA>::TMenuFactory<LevelUpMenu,&g_pLevelUpMenuNameA>   tmenufactory.h:39
 namespace f4m_140b3b3f0 {

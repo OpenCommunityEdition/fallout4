@@ -635,16 +635,6 @@ uint32_t BlockPoolManager::HeapMH_RootMH_GetPageIndex(const PoolBlock* block) co
 }
 }   // namespace f4m_14211e910
 
-// @f4 0x14211e960
-// Scaleform::HeapMH::AllocEngineMH::IsValid   heapmh_allocengine.h:43
-namespace f4m_14211e970 {
-// Always true (a trivial override).
-bool HeapMH_AllocEngineMH_IsValid()
-{
-    return true;
-}
-}   // namespace f4m_14211e970
-
 // @f4 0x14211e9b0
 // Scaleform::HeapMH::RootMH::ResolveAddress   heapmh_root.cpp:230
 namespace f4m_14211e9c0 {

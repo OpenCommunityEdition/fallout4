@@ -1,8 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSRefCollectionAlias.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSRefAlias;
-class __declspec(dllexport) BGSBaseAlias;
 class __declspec(dllexport) BGSRefCollectionAlias;
+class __declspec(dllexport) BGSBaseAlias;
 
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"

@@ -558,57 +558,6 @@ uint8_t IntReader_fillBuffer(Reader_1417e4630* reader)
 }
 }   // namespace f4m_1417e4630
 
-// @f4 0x1417e5500
-// hkDataArray_Value::asArray   hkdataobject.inl:412
-namespace f4m_1417e5510 {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
-
-int64_t * hkDataArray_Value_asArray(uint64_t *argument1,int64_t *argument2)
-{
-  int64_t value1;
-
-  value1 = ((Callback2R)(*(uint64_t *)(*(int64_t *)*argument1 + 0xb8)))((uint64_t)((int64_t *)*argument1), (uint64_t)(*(uint32_t *)(argument1 + 1)));
-  *argument2 = value1;
-  if (value1 != 0) {
-    *(short *)(value1 + 8) = *(short *)(value1 + 8) + 1;
-    *(int *)(value1 + 0xc) = *(int *)(value1 + 0xc) + 1;
-  }
-  return argument2;
-}
-}   // namespace f4m_1417e5510
-
-// @f4 0x1417e5530
-// hkDataArray::asStridedBasicArray   hkdataobject.inl:491
-namespace f4m_1417e5540 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    Object2* m0; // +0x0
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8(void*);
-};
-
-
-void* hkDataArray_asStridedBasicArray(Object* apArg1, void* apArg2)
-{
-    apArg1->m0->vf8(apArg2);
-    return apArg2;
-}
-}   // namespace f4m_1417e5540
-
 // @f4 0x1417e5550
 // `anonymous namespace'::Reader::ForwardReferences::assign   hkbinarytagfilereader.cpp:941
 namespace f4m_1417e5560 {
@@ -678,42 +627,6 @@ void Reader_ForwardReferences_assign(Container_1417e5560* container, void** arg)
     }
 }
 }   // namespace f4m_1417e5560
-
-// @f4 0x1417e59b0
-// hkDataArray::getClass   hkdataobject.inl:377
-namespace f4m_1417e59c0 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    Object2* m0; // +0x0
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void* vf6(void*);
-};
-
-struct Object3
-{
-    void* m0; // +0x0
-};
-
-
-void* hkDataArray_getClass(Object* apArg1, Object3* apArg2)
-{
-    apArg2->m0 = apArg1->m0->vf6(apArg2);
-    return apArg2;
-}
-}   // namespace f4m_1417e59c0
 
 // @f4 0x1417e5bf0
 // hkIArchive::read16u   hkiarchive.inl:27
@@ -1150,22 +1063,3 @@ void Reader_ForwardReferences_remember_2(PairArrayOwner_1417e7e70* owner, const 
     array->size++;
 }
 }   // namespace f4m_1417e7e70
-
-// @f4 0x1417e8150
-// hkDataArray::swizzleObjectMember   hkdataobject.inl:486
-namespace f4m_1417e8160 {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
-
-int64_t * hkDataArray_swizzleObjectMember(uint64_t *argument1,int64_t *argument2,uint64_t argument3)
-{
-  int64_t value1;
-
-  value1 = ((Callback2R)(*(uint64_t *)(*(int64_t *)*argument1 + 0x50)))((uint64_t)((int64_t *)*argument1), (uint64_t)(argument3));
-  *argument2 = value1;
-  if (value1 != 0) {
-    *(short *)(value1 + 8) = *(short *)(value1 + 8) + 1;
-    *(int *)(value1 + 0xc) = *(int *)(value1 + 0xc) + 1;
-  }
-  return argument2;
-}
-}   // namespace f4m_1417e8160

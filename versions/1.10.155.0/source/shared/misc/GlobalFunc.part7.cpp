@@ -2703,26 +2703,6 @@ uint64_t NiFrustumPlanes_ctor(uint64_t arg1)
 }
 }   // namespace f4m_1401d11f0
 
-// @f4 0x1401d1260
-// NiProperty::NiProperty   niproperty.inl:18
-namespace f4m_1401d1270 {
-extern char DAT_142c5df98;
-
-struct VtableObject {
-    void* vtable;
-};
-
-void NiObjectNET_ctor(VtableObject* object);
-
-// Initializes the base part, then stores this type's vtable.
-VtableObject* NiProperty_ctor(VtableObject* object)
-{
-    NiObjectNET_ctor(object);
-    object->vtable = &DAT_142c5df98;
-    return object;
-}
-}   // namespace f4m_1401d1270
-
 // @f4 0x1401d12b0
 // std::_Deque_alloc<0,std::_Deque_base_types<Json::Value *,std::allocator<Json::Value *> > >::~_Deque_alloc<0,std::_Deque_base_types<Json::Value *,std::allocator<Json::Value *> > >   deque:883
 namespace f4m_1401d12c0 {
@@ -3398,41 +3378,6 @@ void* NiAlphaProperty_scalar_deleting_destructor(void* object, uint32_t flags)
 }
 }   // namespace f4m_1401d1a40
 
-// @f4 0x1401d1a90
-// NiProperty::`scalar deleting destructor'
-namespace f4m_1401d1aa0 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void NiObjectNET_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* NiProperty_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    NiObjectNET_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_1401d1aa0
-
-// @f4 0x1401d1bc0
-// NiFrustumPlanes::GetPlane   nifrustumplanes.inl:40
-namespace f4m_1401d1bd0 {
-// Returns the address of an element in a 16-byte-strided array rooted at base.
-char* NiFrustumPlanes_GetPlane(char* base, uint32_t index)
-{
-    return base + (uint64_t)index * 16;
-}
-}   // namespace f4m_1401d1bd0
-
 // @f4 0x1401d1c30
 // FixedStrings::QArrow   globalfunc.h:547
 namespace f4m_1401d1c40 {
@@ -3478,28 +3423,6 @@ uint32_t Object_1401d1c60::BSXFlags_QEditorMarker() const
     return flag;
 }
 }   // namespace f4m_1401d1c60
-
-// @f4 0x1401d1c60
-// BSShaderProperty::QEffectShaderData   bsshaderproperty.h:423
-namespace f4m_1401d1c70 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    void* unk50;
-};
-
-void* BSShaderProperty_QEffectShaderData(UnkObject* self) {
-    return self->unk50;
-}
-}   // namespace f4m_1401d1c70
 
 // @f4 0x1401d1c70
 // BSEffectShaderData::QFillColor   bseffectshaderdata.h:115

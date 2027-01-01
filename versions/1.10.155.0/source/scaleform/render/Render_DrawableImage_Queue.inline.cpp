@@ -18,6 +18,7 @@ template Scaleform::RefCountBase<Scaleform::Render::DICommandQueue, 2>::RefCount
 template Scaleform::Ptr<Scaleform::Render::DICommandQueue::ExecuteCommand>::~Ptr();
 template Scaleform::RefCountBase<Scaleform::Render::DICommandQueue, 2>::~RefCountBase();
 template bool Scaleform::Ptr<Scaleform::Render::DrawableImage>::operator!=(Scaleform::Ptr<Scaleform::Render::DrawableImage> const &) const;
+template Scaleform::Render::DICommandQueue::ExecuteCommand * Scaleform::Ptr<Scaleform::Render::DICommandQueue::ExecuteCommand>::operator->() const;
 template void Scaleform::List<Scaleform::Render::DIQueuePage, Scaleform::Render::DIQueuePage>::Clear();
 template Scaleform::Render::DIQueuePage * Scaleform::List<Scaleform::Render::DIQueuePage, Scaleform::Render::DIQueuePage>::GetFirst();
 template Scaleform::Render::DIQueuePage * Scaleform::List<Scaleform::Render::DIQueuePage, Scaleform::Render::DIQueuePage>::GetLast();

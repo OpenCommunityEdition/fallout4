@@ -3,7 +3,6 @@
 class __declspec(dllexport) hknpCompressedMeshShapeCinfo;
 class __declspec(dllexport) hknpCompressedMeshShape;
 class __declspec(dllexport) hknpMaskedShape;
-class __declspec(dllexport) hknpStaticCompoundShape;
 class __declspec(dllexport) hknpBSMaterial;
 class __declspec(dllexport) hknpDefaultCompressedMeshShapeCinfo;
 struct __declspec(dllexport) hkcdRayCastResult;
@@ -17,26 +16,25 @@ struct __declspec(dllexport) hkcdRayCastResult;
 #include "bscore/bstscattertable.h"
 #include "bscore/bstscrapset.h"
 #include "bshavok/bhkphysicssystem.h"
-#include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/geometry/hkgeometry.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/geometry/internal/types/hkcdray.h"
 #include "havok/source/physics/custom/collide/shape/material/hknpbsmaterial.h"
-#include "havok/source/physics/physics/collide/shape/composite/compound/hknpshapeinstance.h"
-#include "havok/source/physics/physics/collide/shape/composite/compound/static/hknpstaticcompoundshape.h"
 #include "havok/source/physics/physics/collide/shape/composite/mesh/compressed/hknpcompressedmeshshape.h"
 #include "havok/source/physics/physics/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapecinfo.h"
 #include "havok/source/physics/physics/collide/shape/decorator/masked/hknpmaskedshape.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbody.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template unsigned int AddUnique<bhkPhysicsSystem *, BSScrapArrayAllocator>(BSTArray<bhkPhysicsSystem *, BSScrapArrayAllocator> &, bhkPhysicsSystem *const &);
 template void BSTArray<bhkPhysicsSystem *, BSScrapArrayAllocator>::ConstructItems<bhkPhysicsSystem *const &>(unsigned int, unsigned int, bhkPhysicsSystem *const &);
 template unsigned int Find<bhkPhysicsSystem *, ArrayEqualFunctor<bhkPhysicsSystem *, bhkPhysicsSystem *>, BSScrapArrayAllocator, bhkPhysicsSystem *>(BSTArray<bhkPhysicsSystem *, BSScrapArrayAllocator> const &, bhkPhysicsSystem *const &, unsigned int, ArrayEqualFunctor<bhkPhysicsSystem *, bhkPhysicsSystem *> const &);
 template unsigned int Find<bhkPhysicsSystem *, BSScrapArrayAllocator, bhkPhysicsSystem *>(BSTArray<bhkPhysicsSystem *, BSScrapArrayAllocator> const &, bhkPhysicsSystem *const &);
-template hknpShapeInstance const * hkAddByteOffsetConst<hknpShapeInstance>(hknpShapeInstance const *, __int64);
 template hknpBody const *&& std::move<hknpBody const *&>(hknpBody const *&);
 template BSScrapArray<bhkPhysicsSystem *>::BSScrapArray(unsigned int);
 template BSTArray<bhkPhysicsSystem *, BSScrapArrayAllocator>::BSTArray(unsigned int);
@@ -53,6 +51,8 @@ template BSTArrayIterator<bhkPhysicsSystem *>::~BSTArrayIterator();
 template bool BSTArrayConstIterator<bhkPhysicsSystem *>::operator!=(BSTArrayConstIterator<bhkPhysicsSystem *> const &) const;
 template bhkPhysicsSystem *const & BSTArray<bhkPhysicsSystem *, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template hknpBSMaterial & hkArrayBase<hknpBSMaterial>::operator[](int);
+template bhkPhysicsSystem *& BSTArrayIterator<bhkPhysicsSystem *>::operator*() const;
+template BSTArrayIterator<bhkPhysicsSystem *> & BSTArrayIterator<bhkPhysicsSystem *>::operator++();
 template bool ArrayEqualFunctor<bhkPhysicsSystem *, bhkPhysicsSystem *>::operator()(bhkPhysicsSystem *const &, bhkPhysicsSystem *const &) const;
 template unsigned int BSTArray<bhkPhysicsSystem *, BSScrapArrayAllocator>::Add(bhkPhysicsSystem *const &);
 template unsigned int BSTObjectArena<hknpBody const *, BSTObjectArenaScrapAlloc, 32>::Add(hknpBody const *&&);
@@ -65,7 +65,6 @@ template unsigned int BSTObjectArena<hknpBody const *, BSTObjectArenaScrapAlloc,
 template unsigned int BSTScrapSet<unsigned int>::QSize() const;
 template unsigned int BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::QSizeImpl() const;
 template void * BSTObjectArena<hknpBody const *, BSTObjectArenaScrapAlloc, 32>::Reserve();
-template void hkArrayBase<hknpShapeInstance>::_pushBack(hkMemoryAllocator &, hknpShapeInstance const &);
 template hkResult hkArrayBase<hknpBSMaterial>::_reserve(hkMemoryAllocator &, int);
 template BSTArrayIterator<bhkPhysicsSystem *> BSTArray<bhkPhysicsSystem *, BSScrapArrayAllocator>::begin();
 template hknpBodyCinfo const * hkArrayBase<hknpBodyCinfo>::begin() const;
@@ -73,4 +72,9 @@ template BSTArrayIterator<bhkPhysicsSystem *> BSTArray<bhkPhysicsSystem *, BSScr
 template hknpBodyCinfo const * hkArrayBase<hknpBodyCinfo>::end() const;
 template int hkArrayBase<hknpBSMaterial>::getSize() const;
 template hkBool hkArrayBase<hkGeometry::Triangle>::isEmpty() const;
-template void hkArray<hknpShapeInstance, hkContainerHeapAllocator>::pushBack(hknpShapeInstance const &);
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+#endif

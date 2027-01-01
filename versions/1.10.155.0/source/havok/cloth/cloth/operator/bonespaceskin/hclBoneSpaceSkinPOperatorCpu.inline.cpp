@@ -18,3 +18,10 @@ template hclBoneSpaceDeformer::OneBlendEntryBlock const * hkArrayBase<hclBoneSpa
 template hclBoneSpaceDeformer::ThreeBlendEntryBlock const * hkArrayBase<hclBoneSpaceDeformer::ThreeBlendEntryBlock>::begin() const;
 template hclBoneSpaceDeformer::TwoBlendEntryBlock const * hkArrayBase<hclBoneSpaceDeformer::TwoBlendEntryBlock>::begin() const;
 template int hkArrayBase<hclBoneSpaceDeformer::LocalBlockP>::getSize() const;
+
+#ifdef BETAVERSION
+void (*phkMath_prefetch128)(const void *) = &hkMath::prefetch128;
+void (*phkMath_forcePrefetch_512)(const void *) = &hkMath::forcePrefetch<512>;
+void (*phkMath_forcePrefetch_48)(const void *) = &hkMath::forcePrefetch<48>;
+void (*phkMath_forcePrefetch_64)(const void *) = &hkMath::forcePrefetch<64>;
+#endif

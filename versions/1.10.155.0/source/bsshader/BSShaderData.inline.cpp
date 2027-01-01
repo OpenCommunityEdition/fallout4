@@ -1,6 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSShaderData.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSLightingShaderMaterialBase;
 class __declspec(dllexport) NiAVObject;
+class __declspec(dllexport) BSLightingShaderProperty;
+class __declspec(dllexport) BSGrassShaderProperty;
 
 #include "bscore/bstarray.h"
 #include "bsgraphics/bsgraphicstypes.h"
@@ -12,6 +15,9 @@ class __declspec(dllexport) NiAVObject;
 #include "bsshader/bslightingshaderpropertyfloatcontroller.h"
 #include "bsshader/bslightingshaderpropertyushortcontroller.h"
 #include "bsshader/bsshadertextureset.h"
+#include "bsshader/shaders/bsgrassshaderproperty.h"
+#include "bsshader/shaders/bslightingshadermaterial.h"
+#include "bsshader/shaders/bslightingshaderproperty.h"
 #include "bssystem/bsbasicstreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/nialphaproperty.h"
@@ -45,4 +51,5 @@ template BSEffectShaderPropertyFloatController *& BSTArray<BSEffectShaderPropert
 template BSLightingShaderPropertyColorController *& BSTArray<BSLightingShaderPropertyColorController *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSLightingShaderPropertyFloatController *& BSTArray<BSLightingShaderPropertyFloatController *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSLightingShaderPropertyUShortController *& BSTArray<BSLightingShaderPropertyUShortController *, BSTArrayHeapAllocator>::operator[](unsigned int);
+template BSShaderTextureSet & NiPointer<BSShaderTextureSet>::operator*() const;
 template struct Emit<const NiGeometryData::TPtrAllocation<NiColorA> & (NiGeometryData::*)(), &NiGeometryData::GetColors>;

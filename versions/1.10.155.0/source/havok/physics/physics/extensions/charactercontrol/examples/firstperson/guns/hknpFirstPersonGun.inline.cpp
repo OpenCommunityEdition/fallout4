@@ -9,6 +9,9 @@ class __declspec(dllexport) hknpFirstPersonGun;
 #include "havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpfirstpersongun.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template void hkArrayUtil::destruct<hknpFirstPersonGunBulletListener *>(hknpFirstPersonGunBulletListener **, int, hkTrait::TraitBool<1>);
 template hkArray<hknpFirstPersonGunBulletListener *, hkContainerHeapAllocator>::hkArray();
@@ -23,3 +26,8 @@ template void hkArrayBase<hknpFirstPersonGunBulletListener *>::_clearAndDealloca
 template void hkArrayBase<hknpFirstPersonGunBulletListener *>::clear();
 template void hkArray<hknpFirstPersonGunBulletListener *, hkContainerHeapAllocator>::clearAndDeallocate();
 template int hkArrayBase<hknpFirstPersonGunBulletListener *>::getCapacity() const;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+#endif

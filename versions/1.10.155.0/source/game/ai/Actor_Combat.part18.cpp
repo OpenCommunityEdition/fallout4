@@ -11069,23 +11069,6 @@ unsigned __int64 BGSObjectInstanceT_ctor_2(unsigned __int64 auiArg0, Arg1* apArg
 }
 }   // namespace f4m_140e0cb00
 
-// @f4 0x140e0ccb0
-// AutoCacheCombatActorHandles::AutoCacheCombatActorHandles   combatcontroller.h:315
-namespace f4m_140e0ccc0 {
-struct Holder {
-    void* value;
-};
-
-void CombatController_CacheActorHandles(void* value);
-
-Holder* AutoCacheCombatActorHandles_ctor(Holder* object, void* value)
-{
-    object->value = value;
-    CombatController_CacheActorHandles(value);
-    return object;
-}
-}   // namespace f4m_140e0ccc0
-
 // @f4 0x140e0cd10
 // SweepAttackFunctor::SweepAttackFunctor   actor_combat.cpp:817
 namespace f4m_140e0cd20 {

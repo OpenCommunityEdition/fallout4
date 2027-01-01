@@ -14,8 +14,6 @@
 "?BSSteamSystemUtility_OnUserAuthenticated@f4m_141481900@@YAXXZ": "?OnUserAuthenticated@BSSteamSystemUtility@@QEAAXPEAUEncryptedAppTicketResponse_t@@_N@Z",
 "?BSSteamSystemUtility_dtor@f4m_141481e20@@YAXPEAXH@Z": "??1BSSteamSystemUtility@@UEAA@XZ",
 "?BSSteamSystemUtility_scalar_deleting_destructor@f4m_141481e20@@YAPEAXPEAXH@Z": "??_EBSSteamSystemUtility@@UEAAPEAXI@Z",
-"?BSSystemUtility_DoDisplaySelectUserDialogAsync@f4m_141481eb0@@YAXPEAUOnceView_141481eb0@1@P6AX_N@Z@Z": "?DoDisplaySelectUserDialogAsync@BSSystemUtility@@EEAAXP6AX_N@Z@Z",
-"?BSSystemUtility_DoGetUserName@f4m_141481ef0@@YAXPEAXPEA_N0@Z": "?DoGetUserName@BSSystemUtility@@EEBAXPEAD_K@Z",
 "?BSsprintf@f4m_141481cb0@@YAHPEADIPEBDZZ": "?BSsprintf@@YAHPEAD_KPEBDZZ",
 "?DAT_1438cc980@f4m_141481e20@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_141481e20@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",

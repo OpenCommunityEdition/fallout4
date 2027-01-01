@@ -1,46 +1,6 @@
 #include "f4_common.h"
 
 
-// @f4 0x141c32430
-// NiBlendPoint3Interpolator::LoadBinary   niblendpoint3interpolator.cpp:160
-namespace f4m_141c32440 {
-// src: modding community (NiPoint3 with its inline equality)
-struct BlendPoint3Value {
-    float x;
-    float y;
-    float z;
-
-    bool operator==(const BlendPoint3Value& other) const
-    {
-        return x == other.x && y == other.y && z == other.z;
-    }
-};
-
-extern BlendPoint3Value NiInterpolator_INVALID_POINT3;  // NiPoint3 INVALID_POINT3 (modding-community name)
-
-// src: RTTI (.?AVNiBlendPoint3Interpolator@@); fields from this function, names from the modding community (Gamebryo)
-struct BlendPoint3InterpolatorView {
-    uint8_t unk00[0x48];
-    BlendPoint3Value point3Value;  // 48
-    bool validValue;               // 54
-};
-
-class NiStream;
-void NiBlendInterpolator_LoadBinary(BlendPoint3InterpolatorView* interpolator, NiStream& stream);  // NiBlendInterpolator::LoadBinary
-void NiPoint3_LoadBinary(BlendPoint3Value* point, NiStream& stream);                     // NiPoint3::LoadBinary
-
-// src: modding community (NiObject::LoadBinary, slot 27, overridden by NiBlendPoint3Interpolator) and RTTI. Loads the
-// base part and the stored value, which counts as valid unless it is the invalid point.
-void LoadBinary(BlendPoint3InterpolatorView* interpolator, NiStream& stream)
-{
-    NiBlendInterpolator_LoadBinary(interpolator, stream);
-    NiPoint3_LoadBinary(&interpolator->point3Value, stream);
-    if (!(interpolator->point3Value == NiInterpolator_INVALID_POINT3)) {
-        interpolator->validValue = true;
-    }
-}
-}   // namespace f4m_141c32440
-
 // @f4 0x141c327a0
 // NiBlendPoint3Interpolator::StoreSingleValue   niblendpoint3interpolator.cpp:49
 namespace f4m_141c327b0 {

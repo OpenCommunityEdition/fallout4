@@ -301,35 +301,6 @@ void* NiIntegerExtraData::BSXFlags_scalar_deleting_destructor(unsigned int flags
 }
 }   // namespace f4m_141cadf70
 
-// @f4 0x141cadfc0
-// BSXFlags::GetRTTI   bsxflags.h:44
-namespace f4m_141cadfd0 {
-struct NiRTTI;
-extern const NiRTTI BSXFlags_ms_RTTI;
-
-class BSXFlags {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
-
-// src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
-const NiRTTI* BSXFlags::GetRTTI() const
-{
-    return &BSXFlags_ms_RTTI;
-}
-}   // namespace f4m_141cadfd0
-
-// @f4 0x141cadfd0
-// BSXFlags::KeepForExport   bsxflags.h:143
-namespace f4m_141cadfe0 {
-class BSXFlags;
-
-bool BSXFlags_KeepForExport(const BSXFlags*)
-{
-    return true;
-}
-}   // namespace f4m_141cadfe0
-
 // @f4 0x142af4650
 // `dynamic initializer for 'BSXFlags::TagS''   bsxflags.cpp:29
 namespace f4m_142af4660 {

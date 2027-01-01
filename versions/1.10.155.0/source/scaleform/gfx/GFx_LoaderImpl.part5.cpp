@@ -4,47 +4,6 @@
 #include <new>
 #include <string.h>
 
-// @f4 0x14212a480
-// Scaleform::GFx::ExporterInfoImpl::ExporterInfoImpl   gfx_loaderimpl.h:90
-namespace f4m_14212a490 {
-struct Object;
-
-struct Object
-{
-    int m0; // +0x0
-    uint8_t pad4[0x4];
-    void* m8; // +0x8
-    void* m10; // +0x10
-    unsigned short m18; // +0x18
-    uint8_t pad1a[0x2];
-    int m1c; // +0x1c
-    unsigned char m20; // +0x20
-    uint8_t pad21[0x7];
-    unsigned char m28; // +0x28
-    uint8_t pad29[0x7];
-    void* m30; // +0x30
-    void* m38; // +0x38
-    void* m40; // +0x40
-};
-
-void Scaleform_String_ctor(void*);
-
-void* GFx_ExporterInfoImpl_ctor(Object* apArg1)
-{
-    Scaleform_String_ctor(&apArg1->m20);
-    Scaleform_String_ctor(&apArg1->m28);
-    apArg1->m30 = 0;
-    apArg1->m38 = 0;
-    apArg1->m40 = 0;
-    apArg1->m0 = 0;
-    apArg1->m10 = 0;
-    apArg1->m8 = 0;
-    apArg1->m1c = 0;
-    apArg1->m18 = 0;
-    return apArg1;
-}
-}   // namespace f4m_14212a490
-
 // @f4 0x14212a4f0
 // Scaleform::GFx::ImageResource::ImageResource   gfx_imageresource.h:104
 namespace f4m_14212a500 {
@@ -526,60 +485,6 @@ int64_t GFx_SWFProcessInfo_ctor(int64_t argument1,uint64_t argument2)
 }
 }   // namespace f4m_14212ad20
 
-// @f4 0x14212aff0
-// Scaleform::GFx::ExporterInfoImpl::~ExporterInfoImpl
-namespace f4m_14212b000 {
-struct Object_1421275e0;
-
-struct Allocator_14212b000 {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void Free(void* block);
-};
-
-extern Object_1421275e0* Scaleform_Memory_pGlobalHeap;
-
-struct RefBlock_14212b000 {
-    uint32_t unk00;
-    uint32_t unk04;
-    long refCount;
-};
-
-struct Object_14212b000 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-};
-
-void GFx_ExporterInfoImpl_dtor(Object_14212b000* object)
-{
-    if (object->unk30 != 0)
-        (*reinterpret_cast<Allocator_14212b000**>(&Scaleform_Memory_pGlobalHeap))->Free((void*)object->unk30);
-
-    RefBlock_14212b000* block28 = (RefBlock_14212b000*)(object->unk28 & ~(uint64_t)3);
-    if (_InterlockedDecrement(&block28->refCount) == 0)
-        (*reinterpret_cast<Allocator_14212b000**>(&Scaleform_Memory_pGlobalHeap))->Free(block28);
-
-    RefBlock_14212b000* block20 = (RefBlock_14212b000*)(object->unk20 & ~(uint64_t)3);
-    if (_InterlockedDecrement(&block20->refCount) == 0)
-        (*reinterpret_cast<Allocator_14212b000**>(&Scaleform_Memory_pGlobalHeap))->Free(block20);
-}
-}   // namespace f4m_14212b000
-
 // @f4 0x14212b060
 // Scaleform::GFx::LoaderImpl::~LoaderImpl   gfx_loaderimpl.cpp:359
 namespace f4m_14212b070 {
@@ -1019,50 +924,6 @@ void* GFx_MovieImageLoadTask_scalar_deleting_destructor(void* apArg1, int apArg2
     return apArg1;
 }
 }   // namespace f4m_14212b990
-
-// @f4 0x14212b9c0
-// Scaleform::GFx::Task::`scalar deleting destructor'
-namespace f4m_14212b9d0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object2* Scaleform_Memory_pGlobalHeap;
-extern unsigned char DAT_142eb9f00[];
-void Scaleform_RefCountImplCore_dtor(Object*, int);
-
-void* GFx_Task_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142eb9f00;
-    Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_14212b9d0
 
 // @f4 0x14212ba20
 // Scaleform::HashSetBase<Scaleform::GFx::StateBagImpl::StatePtr,Scaleform::GFx::StateBagImpl::StatePtrHashOp,Scaleform::GFx::StateBagImpl::StatePtrHashOp,Scaleform::AllocatorGH<Scaleform::GFx::StateBagI   sf_hash.h:220

@@ -2,13 +2,12 @@
 // Once the code there uses them itself, their lines can go.
 namespace Scaleform { namespace GFx { class __declspec(dllexport) DefaultFontLibNameState; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) ResourceWeakLib; } }
+namespace Scaleform { namespace GFx { class __declspec(dllexport) Resource; } }
 
 #include "scaleform/gfx/gfx_fontlib.h"
 #include "scaleform/gfx/gfx_loaderimpl.h"
-#include "scaleform/gfx/gfx_moviedef.h"
 #include "scaleform/gfx/gfx_resource.h"
 #include "scaleform/kernel/sf_allocator.h"
-#include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_hash.h"
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/kernel/sf_string.h"
@@ -17,7 +16,6 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) ResourceWeakLi
 #include "scaleform/gfx/gfx_imagecreator.h"
 #include "scaleform/gfx/gfx_loader.h"
 #include "scaleform/gfx/gfx_player.h"
-#include "scaleform/kernel/sf_atomic.h"
 #endif
 
 template bool Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>::operator==<Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>::NodeRef>(Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>::NodeRef const &) const;
@@ -40,7 +38,6 @@ template Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::String
 template Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>, Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>::NodeHashF>::HashsetCachedNodeEntry(Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>, Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>::NodeHashF> const &);
 template Scaleform::Ptr<Scaleform::GFx::DefaultFontLibNameState>::Ptr(Scaleform::GFx::DefaultFontLibNameState &);
 template Scaleform::Ptr<Scaleform::GFx::LoaderImpl>::Ptr(Scaleform::GFx::LoaderImpl &);
-template Scaleform::Ptr<Scaleform::GFx::MovieDataDef>::Ptr(Scaleform::Ptr<Scaleform::GFx::MovieDataDef> const &);
 template Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>::NodeRef::NodeRef(Scaleform::String const &, Scaleform::String const &);
 template Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>::~HashNode();
 template Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>, Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>::NodeHashF, Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>::NodeAltHashF, Scaleform::AllocatorGH<Scaleform::String, 2>, Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>, Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>::NodeHashF>>::~HashSetBase();
@@ -48,56 +45,36 @@ template Scaleform::Ptr<Scaleform::GFx::DefaultFontLibNameState>::~Ptr();
 template Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor> & Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>::operator=(Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor> const &);
 template void Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>::operator=(Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>::NodeRef const &);
 template bool Scaleform::Ptr<Scaleform::Render::Font>::operator==(Scaleform::Ptr<Scaleform::Render::Font> const &) const;
-template Scaleform::Ptr<Scaleform::GFx::MovieDataDef> & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>, Scaleform::AllocatorGH<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
 template Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>::NodeRef::operator Scaleform::String const &() const;
+template Scaleform::GFx::DefaultFontLibNameState * Scaleform::Ptr<Scaleform::GFx::DefaultFontLibNameState>::operator->() const;
 template void Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>, Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>::NodeHashF, Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>::NodeAltHashF, Scaleform::AllocatorGH<Scaleform::String, 2>, Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>, Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>::NodeHashF>>::CheckExpand(void *);
 template void Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>, Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>::NodeHashF, Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>::NodeAltHashF, Scaleform::AllocatorGH<Scaleform::String, 2>, Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>, Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>::NodeHashF>>::Clear();
 template void Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>, Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>::NodeHashF>::Clear();
-template void Scaleform::ConstructorMov<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>>::Construct(void *, Scaleform::Ptr<Scaleform::GFx::MovieDataDef> const &);
-template void Scaleform::ConstructorMov<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>>::Destruct(Scaleform::Ptr<Scaleform::GFx::MovieDataDef> *);
 template Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>, Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>::NodeHashF> & Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>, Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>::NodeHashF, Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>::NodeAltHashF, Scaleform::AllocatorGH<Scaleform::String, 2>, Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>, Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>::NodeHashF>>::E(unsigned __int64);
 template Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>, Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>::NodeHashF> const & Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>, Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>::NodeHashF, Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>::NodeAltHashF, Scaleform::AllocatorGH<Scaleform::String, 2>, Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>, Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>::NodeHashF>>::E(unsigned __int64) const;
 template void Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>, Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>::NodeHashF>::Free();
 template unsigned __int64 Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>, Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>::NodeHashF>::GetCachedHash(unsigned __int64) const;
-template unsigned __int64 Scaleform::ArrayDataBase<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>, Scaleform::AllocatorGH<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>, 2>, Scaleform::ArrayDefaultPolicy>::GetCapacity() const;
 template unsigned __int64 Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>::GetHash() const;
 template unsigned __int64 Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>::NodeRef::GetHash() const;
-template unsigned __int64 Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>, Scaleform::AllocatorGH<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>, 2>, Scaleform::ArrayDefaultPolicy>>::GetSize() const;
 template bool Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>, Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>::NodeHashF>::IsEmpty() const;
-template bool Scaleform::ConstructorMov<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>>::IsMovable();
-template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>, Scaleform::AllocatorGH<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>, 2>, Scaleform::ArrayDefaultPolicy>>::PushBack(Scaleform::Ptr<Scaleform::GFx::MovieDataDef> const &);
-template void Scaleform::ArrayData<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>, Scaleform::AllocatorGH<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>, 2>, Scaleform::ArrayDefaultPolicy>::PushBack(Scaleform::Ptr<Scaleform::GFx::MovieDataDef> const &);
-template void Scaleform::ArrayDataBase<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>, Scaleform::AllocatorGH<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>, 2>, Scaleform::ArrayDefaultPolicy>::Reserve(void const *, unsigned __int64);
-template void Scaleform::ArrayDataBase<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>, Scaleform::AllocatorGH<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>, 2>, Scaleform::ArrayDefaultPolicy>::ResizeNoConstruct(void const *, unsigned __int64);
 template void Scaleform::Hash<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor, Scaleform::AllocatorGH<Scaleform::String, 2>, Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>, Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>, Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>::NodeHashF>, Scaleform::HashSet<Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>, Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>::NodeHashF, Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>::NodeAltHashF, Scaleform::AllocatorGH<Scaleform::String, 2>, Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>, Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>::NodeHashF>>>::Set(Scaleform::String const &, Scaleform::String const &);
 template void Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>, Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>::NodeHashF>::SetCachedHash(unsigned __int64);
 template void Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>, Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>::NodeHashF, Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>::NodeAltHashF, Scaleform::AllocatorGH<Scaleform::String, 2>, Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>, Scaleform::HashNode<Scaleform::String, Scaleform::String, Scaleform::String::NoCaseHashFunctor>::NodeHashF>>::setRawCapacity(void *, unsigned __int64);
 
 #ifdef BETAVERSION
-template Scaleform::Array<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>, 2, Scaleform::ArrayDefaultPolicy>::Array();
-template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>, Scaleform::AllocatorGH<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>, 2>, Scaleform::ArrayDefaultPolicy>>::ArrayBase();
-template Scaleform::ArrayData<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>, Scaleform::AllocatorGH<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>, 2>, Scaleform::ArrayDefaultPolicy>::ArrayData();
-template Scaleform::ArrayDataBase<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>, Scaleform::AllocatorGH<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase();
 template Scaleform::Ptr<Scaleform::GFx::FileOpener>::Ptr();
 template Scaleform::Ptr<Scaleform::GFx::FontCompactorParams>::Ptr();
 template Scaleform::Ptr<Scaleform::GFx::FontPackParams>::Ptr();
 template Scaleform::Ptr<Scaleform::GFx::ImageFileHandlerRegistry>::Ptr();
 template Scaleform::Ptr<Scaleform::GFx::ImagePackParamsBase>::Ptr();
 template Scaleform::Ptr<Scaleform::GFx::ImportVisitor>::Ptr();
-template Scaleform::Ptr<Scaleform::GFx::MovieDefBindStates>::Ptr(Scaleform::GFx::MovieDefBindStates &);
 template Scaleform::Ptr<Scaleform::GFx::URLBuilder>::Ptr();
-template Scaleform::RefCountBase<Scaleform::GFx::MovieDefBindStates, 2>::RefCountBase();
-template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>, Scaleform::AllocatorGH<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase();
-template Scaleform::ArrayData<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>, Scaleform::AllocatorGH<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayData();
-template Scaleform::ArrayDataBase<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>, Scaleform::AllocatorGH<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase();
 template Scaleform::Ptr<Scaleform::GFx::FileOpener>::~Ptr();
 template Scaleform::Ptr<Scaleform::GFx::FontCompactorParams>::~Ptr();
 template Scaleform::Ptr<Scaleform::GFx::FontPackParams>::~Ptr();
 template Scaleform::Ptr<Scaleform::GFx::ImagePackParamsBase>::~Ptr();
 template Scaleform::Ptr<Scaleform::GFx::ImportVisitor>::~Ptr();
-template Scaleform::Ptr<Scaleform::GFx::MovieDefBindStates>::~Ptr();
 template Scaleform::Ptr<Scaleform::GFx::URLBuilder>::~Ptr();
-template Scaleform::RefCountBase<Scaleform::GFx::MovieDefBindStates, 2>::~RefCountBase();
 template Scaleform::Ptr<Scaleform::GFx::FileOpener> const & Scaleform::Ptr<Scaleform::GFx::FileOpener>::operator=(Scaleform::GFx::FileOpener &);
 template Scaleform::Ptr<Scaleform::GFx::FontCompactorParams> const & Scaleform::Ptr<Scaleform::GFx::FontCompactorParams>::operator=(Scaleform::GFx::FontCompactorParams &);
 template Scaleform::Ptr<Scaleform::GFx::FontPackParams> const & Scaleform::Ptr<Scaleform::GFx::FontPackParams>::operator=(Scaleform::GFx::FontPackParams &);
@@ -105,7 +82,4 @@ template Scaleform::Ptr<Scaleform::GFx::ImageCreator> const & Scaleform::Ptr<Sca
 template Scaleform::Ptr<Scaleform::GFx::ImagePackParamsBase> const & Scaleform::Ptr<Scaleform::GFx::ImagePackParamsBase>::operator=(Scaleform::GFx::ImagePackParamsBase &);
 template Scaleform::Ptr<Scaleform::GFx::ImportVisitor> const & Scaleform::Ptr<Scaleform::GFx::ImportVisitor>::operator=(Scaleform::GFx::ImportVisitor &);
 template Scaleform::Ptr<Scaleform::GFx::URLBuilder> const & Scaleform::Ptr<Scaleform::GFx::URLBuilder>::operator=(Scaleform::GFx::URLBuilder &);
-template void Scaleform::ConstructorMov<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>>::DestructArray(Scaleform::Ptr<Scaleform::GFx::MovieDataDef> *, unsigned __int64);
-template Scaleform::GFx::FontDataUseNode * Scaleform::AtomicOps<Scaleform::GFx::FontDataUseNode *>::Load_Acquire(Scaleform::GFx::FontDataUseNode *const volatile *);
-template Scaleform::GFx::FontDataUseNode * Scaleform::AtomicValueBase<Scaleform::GFx::FontDataUseNode *>::Load_Acquire() const;
 #endif

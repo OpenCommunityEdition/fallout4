@@ -779,54 +779,6 @@ hkResult hkArrayStreamWriter::seek(int offset, SeekWhence whence)
 }
 }   // namespace f4m_1418e32e0
 
-// @f4 0x1418e3770
-// hkMemoryTrackStreamReader::isOk   hkarraystreamwriter.h:163
-namespace f4m_1418e3780 {
-// Private layouts, since the shared headers do not define these types yet.
-struct hkBool {
-    char m_bool;
-
-    hkBool(bool value) : m_bool(value) {}
-    hkBool(const hkBool& other) : m_bool(other.m_bool) {}
-};
-
-struct hkMemoryTrack {
-    int m_scale;
-    int m_bias;
-    int m_reserved08;
-    int m_count;
-    int m_reserved10;
-    int m_reserved14;
-    int m_extent;
-};
-
-struct hkStreamReader {
-    virtual ~hkStreamReader() {}
-    void* m_reserved08;
-};
-
-class hkMemoryTrackStreamReader : public hkStreamReader {
-public:
-    enum MemoryType : int {
-        MEMORY_TYPE_NONE = 0
-    };
-
-    virtual hkBool isOk() const;
-
-    const hkMemoryTrack* m_track;
-    int m_overflowOffset;
-    MemoryType m_memType;
-    bool m_unloadSectorsAfterRead;
-};
-
-// src: PC_PDB_2019 0x1418e3780
-hkBool hkMemoryTrackStreamReader::isOk() const {
-    const hkMemoryTrack* track = m_track;
-    int end = (track->m_count - 1 + track->m_extent) * track->m_scale + track->m_bias;
-    return hkBool(end > m_overflowOffset);
-}
-}   // namespace f4m_1418e3780
-
 // @f4 0x142ae3000
 // `dynamic initializer for 'hkArrayStreamWriterClass''   hkarraystreamwriter.cpp:15
 namespace f4m_142ae3010 {

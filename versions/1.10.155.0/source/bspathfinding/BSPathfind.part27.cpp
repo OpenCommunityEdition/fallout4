@@ -3034,30 +3034,6 @@ void* FindTriangleForLocationFilter::FindTriangleForLocationWaterFilter_scalar_d
 }
 }   // namespace f4m_14249a700
 
-// @f4 0x14249a740
-// IPathSmootherRayCast::`scalar deleting destructor'
-namespace f4m_14249a750 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void IPathSmootherRayCast_dtor(void*, int);
-
-void* IPathSmootherRayCast_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    IPathSmootherRayCast_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_14249a750
-
 // @f4 0x14249a7a0
 // ITrianglePathSplitter::`scalar deleting destructor'
 namespace f4m_14249a7b0 {

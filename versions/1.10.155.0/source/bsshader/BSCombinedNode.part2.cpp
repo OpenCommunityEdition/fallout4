@@ -740,27 +740,3 @@ uint32_t Traverse_1428a27d0(NiAVObject_1428a27d0* obj, Functor_1428a27d0& fn) {
     return res;
 }
 }   // namespace f4m_1428a27d0
-
-// @f4 0x1428a2880
-// BSCombinedNode::`scalar deleting destructor'
-namespace f4m_1428a2890 {
-extern const void* const DAT_14309ae98[];
-void NiNode_dtor(void* object);
-extern unsigned char DAT_1438cc980[];
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
-
-// src: RTTI BSCombinedNode; REASONED; destroys the object and conditionally releases its storage.
-void* DeleteBSCombinedNode(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = DAT_14309ae98;
-    NiNode_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, true);
-    }
-    return object;
-}
-}   // namespace f4m_1428a2890

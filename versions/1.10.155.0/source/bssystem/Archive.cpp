@@ -49,8 +49,22 @@ bool ArchiveManager::OutputProfileStats(char *apFileName) {
     return false;
 }
 
+void ArchiveManager::SetRuntimeCollisions(bool abCheckRuntimeCollisions) {
+    bCheckRuntimeCollisions = abCheckRuntimeCollisions;
+}
+
+void ArchiveManager::SetRetainTables(int aiDirString, int aiFileString, int aiFileOffset) {
+    iRetainDirectoryStringTable = aiDirString;
+    iRetainFilenameStringTable = aiFileString;
+    iRetainFilenameOffsetTable = aiFileOffset;
+}
+
 void ArchiveManager::SetStartupFinished() {
     uiArchiveFileBufferSizeS = 0x20000;
+}
+
+bool ArchiveManager::CloseArchive(Archive *apArchiveName) {
+    return RemoveArchive(apArchiveName);
 }
 
 bool ArchiveManager::WildCardMatch(const char *apSearchName, BSHash *apHash) {

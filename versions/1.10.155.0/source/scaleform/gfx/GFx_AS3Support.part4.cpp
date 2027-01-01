@@ -517,50 +517,6 @@ void* MemoryHeap_LimitHandler_scalar_deleting_destructor(Object* apArg1, unsigne
 }
 }   // namespace f4m_1422ee130
 
-// @f4 0x1422ee150
-// Scaleform::GFx::MemoryContext::`scalar deleting destructor'
-namespace f4m_1422ee160 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object2* Scaleform_Memory_pGlobalHeap;
-extern unsigned char DAT_142ee89c0[];
-void Scaleform_RefCountImplCore_dtor(Object*, int);
-
-void* GFx_MemoryContext_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142ee89c0;
-    Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1422ee160
-
 // @f4 0x1422ee1a0
 // Scaleform::GFx::AS3::MemoryContextImpl::`scalar deleting destructor'
 namespace f4m_1422ee1b0 {

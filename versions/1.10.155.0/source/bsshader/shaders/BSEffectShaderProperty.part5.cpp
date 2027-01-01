@@ -1248,40 +1248,6 @@ uint32_t DoSetColorAlpha_op_call(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_1427cbef0
 
-// @f4 0x1427cbf60
-// BSEffectShaderProperty::`scalar deleting destructor'
-namespace f4m_1427cbf70 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// The base class destructor, called on this object.
-void BSShaderProperty_dtor(void* object);
-
-// src: RTTI (BSEffectShaderProperty, vtable slot 0 is its scalar deleting destructor)
-class BSEffectShaderProperty
-{
-public:
-	virtual ~BSEffectShaderProperty() { BSShaderProperty_dtor(this); }
-
-	void* BSEffectShaderProperty_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* BSEffectShaderProperty::BSEffectShaderProperty_scalar_deleting_destructor(unsigned int flags)
-{
-	this->BSEffectShaderProperty::~BSEffectShaderProperty();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_1427cbf70
-
 // @f4 0x1427cbfd0
 // BSEffectShaderProperty::GetBaseTexture   bseffectshaderproperty.h:61
 namespace f4m_1427cbfe0 {
@@ -1332,17 +1298,6 @@ float BSEffectShaderMaterial_GetLightingInfluence(Object_1427cc000* object)
     return static_cast<float>(object->level) * DAT_142c5b73c;
 }
 }   // namespace f4m_1427cc000
-
-// @f4 0x1427cc030
-// BSShaderAccumulator::GetShadowSceneNode   bsshaderaccumulator.h:196
-namespace f4m_1427cc040 {
-struct Obj {
-    char m_pad_0x0[0x558];
-    void* m_value;
-};
-
-void* BSShaderAccumulator_GetShadowSceneNode(Obj* self) { return self->m_value; }
-}   // namespace f4m_1427cc040
 
 // @f4 0x1427cc040
 // NiParticles::GetSubTextureOffsetCount   niparticles.inl:63
@@ -1395,15 +1350,6 @@ uint32_t Flags::BSFadeNode_IsMeshLODLevelChanged() const
     return (bits >> 31) & 1;
 }
 }   // namespace f4m_1427cc080
-
-// @f4 0x1427cc080
-// BSShaderAccumulator::Q1stPerson   bsshaderaccumulator.h:144
-namespace f4m_1427cc090 {
-uint32_t BSShaderAccumulator_Q1stPerson(const void* self)
-{
-    return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0xb0);
-}
-}   // namespace f4m_1427cc090
 
 // @f4 0x1427cc090
 // BSEffectShaderProperty::QBaseColorScale   bseffectshaderproperty.h:173
@@ -1610,21 +1556,6 @@ float BSEffectShaderProperty_QSoftFalloffDepth(Self1427cc130* self)
     return self->inner->value;
 }
 }   // namespace f4m_1427cc130
-
-// @f4 0x1427cc130
-// BSParticleShaderEmitter::QType   bsparticleshaderemitter.h:99
-namespace f4m_1427cc140 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-};
-
-unsigned int BSParticleShaderEmitter_QType(UnkObject* self) {
-    return self->unk18;
-}
-}   // namespace f4m_1427cc140
 
 // @f4 0x1427cc160
 // NiStream::ShouldLoadTextures   nistream.h:154

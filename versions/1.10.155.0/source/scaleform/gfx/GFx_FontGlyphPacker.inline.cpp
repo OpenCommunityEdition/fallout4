@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 namespace Scaleform { namespace GFx { class __declspec(dllexport) FontPackParams; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) Rasterizer; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) RectPacker; } }
 
 #include "scaleform/gfx/gfx_fontglyphpacker.h"
 #include "scaleform/gfx/gfx_fontresource.h"
@@ -57,6 +58,7 @@ template void Scaleform::HashNode<Scaleform::GFx::FontGlyphPacker::GlyphGeometry
 template Scaleform::GFx::FontResource *const & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::FontResource *, Scaleform::AllocatorGH<Scaleform::GFx::FontResource *, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64) const;
 template Scaleform::Render::RectPacker::PackType const & Scaleform::ArrayPagedBase<Scaleform::Render::RectPacker::PackType, 4, 16, Scaleform::AllocatorPagedLH_POD<Scaleform::Render::RectPacker::PackType, 2>>::operator[](unsigned __int64) const;
 template Scaleform::Render::RectPacker::RectType const & Scaleform::ArrayPagedBase<Scaleform::Render::RectPacker::RectType, 8, 64, Scaleform::AllocatorPagedLH_POD<Scaleform::Render::RectPacker::RectType, 2>>::operator[](unsigned __int64) const;
+template Scaleform::GFx::FontGlyphPacker * Scaleform::Ptr<Scaleform::GFx::FontGlyphPacker>::operator->() const;
 template void Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::GFx::FontGlyphPacker::GlyphGeometryKey, unsigned int, Scaleform::GFx::FontGlyphPacker::GlyphGeometryKey>, Scaleform::HashNode<Scaleform::GFx::FontGlyphPacker::GlyphGeometryKey, unsigned int, Scaleform::GFx::FontGlyphPacker::GlyphGeometryKey>::NodeHashF, Scaleform::HashNode<Scaleform::GFx::FontGlyphPacker::GlyphGeometryKey, unsigned int, Scaleform::GFx::FontGlyphPacker::GlyphGeometryKey>::NodeAltHashF, Scaleform::AllocatorLH<Scaleform::GFx::FontGlyphPacker::GlyphGeometryKey, 2>, Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::GFx::FontGlyphPacker::GlyphGeometryKey, unsigned int, Scaleform::GFx::FontGlyphPacker::GlyphGeometryKey>, Scaleform::HashNode<Scaleform::GFx::FontGlyphPacker::GlyphGeometryKey, unsigned int, Scaleform::GFx::FontGlyphPacker::GlyphGeometryKey>::NodeHashF>>::CheckExpand(void *);
 template void Scaleform::ArrayPagedBase<unsigned int, 6, 64, Scaleform::AllocatorPagedLH_POD<unsigned int, 2>>::Clear();
 template void Scaleform::ArrayPagedBase<Scaleform::Render::RectPacker::NodeType, 8, 64, Scaleform::AllocatorPagedLH_POD<Scaleform::Render::RectPacker::NodeType, 2>>::Clear();

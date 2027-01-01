@@ -226,24 +226,3 @@ float hknpVehicleDefaultAerodynamics_calcAerodynamicLift(const RatioSource* self
     return self->m_a * 0.5f * self->m_c * self->m_b * x * x;
 }
 }   // namespace f4m_141f95a30
-
-// @f4 0x141f95a40
-// hknpVehicleAerodynamics::hknpVehicleAerodynamics   hknpvehicleaerodynamics.h:48
-namespace f4m_141f95a50 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    unsigned int m8; // +0x8
-};
-
-extern unsigned char DAT_142e92f10[];
-
-Object* hknpVehicleAerodynamics_ctor(Object* apArg1)
-{
-    apArg1->m8 = 0xffff0001;
-    apArg1->m0 = DAT_142e92f10;
-    return apArg1;
-}
-}   // namespace f4m_141f95a50

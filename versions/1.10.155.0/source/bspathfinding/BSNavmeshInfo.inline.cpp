@@ -15,6 +15,9 @@
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 #include "bssystem/bstsmartpointer.h"
+#ifdef BETAVERSION
+#include "bspathfinding/bspathingnumericidvisitorhelper.h"
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {

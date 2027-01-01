@@ -78,8 +78,6 @@
 "?destroy_Iostream_object@f4m_142c0be90@@YAXXZ": "`dynamic atexit destructor for 'std::_Error_objects<int>::_Iostream_object''",
 "?destroy_System_object@f4m_142b50b50@@YAXXZ": "`dynamic atexit destructor for 'std::_Error_objects<int>::_System_object''",
 "?destroy_System_object@f4m_142c0bea0@@YAXXZ": "`dynamic atexit destructor for 'std::_Error_objects<int>::_System_object''",
-"?file_ptr_close@f4m_14292ecb0@@YAXPEAPEAU_iobuf@@@Z": "?close@file_ptr@@QEAAXXZ",
-"?file_ptr_dtor@FileHolder_14292ec80@f4m_14292ec80@@QEAAXXZ": "??1file_ptr@@QEAA@XZ",
 "?file_ptr_op_convert@f4m_14292eca0@@YAPEAXPEAUUnkObject@1@@Z": "??Bfile_ptr@@QEAAPEAU_iobuf@@XZ",
 "?fr2Assert@f4m_14292def0@@YAXPEBDH@Z": "?fr2Assert@@YAXPEBDH@Z",
 "?futSetLastError@f4m_14292df80@@YAXW4FutErrorCodeE@1@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "?futSetLastError@@YAXW4FutErrorCodeE@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",

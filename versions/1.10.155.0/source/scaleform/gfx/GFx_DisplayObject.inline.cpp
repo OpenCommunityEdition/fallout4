@@ -11,6 +11,7 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) CharacterHandl
 #include "scaleform/kernel/sf_memory.h"
 #include "scaleform/kernel/sf_memoryheap.h"
 #include "scaleform/kernel/sf_refcount.h"
+#include "scaleform/render/render_filters.h"
 #include "scaleform/render/render_matrix2x4.h"
 #include "scaleform/render/render_point3.h"
 #include "scaleform/render/render_treenode.h"
@@ -39,6 +40,7 @@ template void * Scaleform::NewOverrideBase<322>::operator new(unsigned __int64, 
 template void Scaleform::RefCountBaseStatImpl<Scaleform::RefCountWeakSupportImpl, 322>::operator delete(void *);
 template Scaleform::Render::Rect<double> const & Scaleform::Render::Rect<double>::operator=(Scaleform::Render::Rect<double> const &);
 template bool Scaleform::Render::Point<float>::operator!=(Scaleform::Render::Point<float> const &) const;
+template Scaleform::Render::FilterSet * Scaleform::Ptr<Scaleform::Render::FilterSet>::operator->() const;
 template Scaleform::Render::Point<float> const & Scaleform::Render::Point<float>::operator+=(Scaleform::Render::Point<float> const &);
 template Scaleform::Render::Point3<float> const & Scaleform::Render::Point3<float>::operator/=(float);
 template Scaleform::Render::Matrix2x4<float> & Scaleform::Render::Matrix2x4<float>::AppendRotation(float);

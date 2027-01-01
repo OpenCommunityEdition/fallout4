@@ -21,6 +21,8 @@ template BSTArrayConstIterator<TESRegionSound *>::~BSTArrayConstIterator();
 template BSTArrayIterator<TESRegionSound *>::~BSTArrayIterator();
 template BSTArrayIterator<TESRegionSound *> const & BSTArrayIterator<TESRegionSound *>::operator=(BSTArrayIterator<TESRegionSound *> const &);
 template bool BSTArrayConstIterator<TESRegionSound *>::operator!=(BSTArrayConstIterator<TESRegionSound *> const &) const;
+template TESRegionSound *& BSTArrayIterator<TESRegionSound *>::operator*() const;
+template BSTArrayIterator<TESRegionSound *> & BSTArrayIterator<TESRegionSound *>::operator++();
 template BGSMusicType * TESForm::DefaultFormIDResolver<BGSMusicType>::operator()(unsigned int &);
 template unsigned int BSTArray<TESRegionSound *, BSTArrayHeapAllocator>::Add(TESRegionSound *const &);
 template unsigned int BSTArray<TESRegionSound *, BSTArrayHeapAllocator>::AddUninitialized();

@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSTerrainChunk;
 class __declspec(dllexport) BSMultiBoundShape;
+class __declspec(dllexport) BSWaterShaderProperty;
 
 #include "bscore/bscoretypes.h"
 #include "bscore/bssafesleep.h"
@@ -23,6 +24,7 @@ class __declspec(dllexport) BSMultiBoundShape;
 #include "bsresource/bsresourcestream.h"
 #include "bsresource/bsresourcestreamer.h"
 #include "bsshader/shaders/bslightingshaderproperty.h"
+#include "bsshader/shaders/bswatershaderproperty.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/distantterrain/bgsterrainchunk.h"
@@ -88,6 +90,10 @@ template bool BSTObjectArena<BSResource::Entry<BGSTerrainChunk *, BSResource::En
 template bool BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits>>::CArgs>, BSResource::EntryDB<BGSBtrDB::DBTraits>>, 512>::StreamRequestKey::operator==(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits>>::CArgs>, BSResource::EntryDB<BGSBtrDB::DBTraits>>, 512>::StreamRequestKey const &) const;
 template bool BSTObjectArena<BSResource::Entry<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::Iterator::operator!=(BSTObjectArena<BSResource::Entry<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::Iterator const &) const;
 template bool BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits>>::CArgs>, BSResource::EntryDB<BGSBtrDB::DBTraits>>, 512>::StreamRequestKey::operator!=(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits>>::CArgs>, BSResource::EntryDB<BGSBtrDB::DBTraits>>, 512>::StreamRequestKey const &) const;
+template BSLightingShaderProperty * NiPointer<BSLightingShaderProperty>::operator->() const;
+template BSResource::Entry<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits>>::CArgs> * BSResource::RHandleType<BSResource::Entry<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits>>::CArgs>, BSResource::EntryDB<BGSBtrDB::DBTraits>>::operator->() const;
+template BSResource::Entry<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits>>::CArgs> *& BSTObjectArena<BSResource::Entry<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::Iterator::operator*();
+template BSTObjectArena<BSResource::Entry<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::Iterator & BSTObjectArena<BSResource::Entry<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::Iterator::operator++();
 template bool BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits>>::CArgs>, BSResource::EntryDB<BGSBtrDB::DBTraits>>, 512>::StreamRequestKey::operator<(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits>>::CArgs>, BSResource::EntryDB<BGSBtrDB::DBTraits>>, 512>::StreamRequestKey const &) const;
 template bool BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits>>::CArgs>, BSResource::EntryDB<BGSBtrDB::DBTraits>>, 512>::StreamRequestKey::operator>(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits>>::CArgs>, BSResource::EntryDB<BGSBtrDB::DBTraits>>, 512>::StreamRequestKey const &) const;
 template bool BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits>>::CArgs>, BSResource::EntryDB<BGSBtrDB::DBTraits>>, 512>::StreamRequestKey::operator>=(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits>>::CArgs>, BSResource::EntryDB<BGSBtrDB::DBTraits>>, 512>::StreamRequestKey const &) const;
@@ -220,6 +226,7 @@ template unsigned int BSResource::EntryDB<BGSBtrDB::DBTraits>::UserFlush(BSResou
 template BSResource::ErrorCode BSResource::EntryDB<BGSBtrDB::DBTraits>::WaitFor(BSResource::RHandleType<BSResource::Entry<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits>>::CArgs>, BSResource::EntryDB<BGSBtrDB::DBTraits>> const &, bool, unsigned int);
 
 #ifdef BETAVERSION
+template BSResource::Entry<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits>>::CArgs> * BSResource::REntryCache<BSResource::EntryCacheTraits<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits>>::CArgs, BSResource::DAP, 64>>::Acquire<void (BSResource::Entry<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits>>::CArgs> const &)>(BSResource::ID const &, void (&)(BSResource::Entry<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits>>::CArgs> const &));
 template void BSResource::EntryDBBase<BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits>>>::CachedForEach<BGSBtrDB::OutputModelInfoFunctor>(BGSBtrDB::OutputModelInfoFunctor &);
 template BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits>>::CArgs>, BSResource::EntryDB<BGSBtrDB::DBTraits>>, 512>::Streamer();
 template void BSTObjectArena<BSResource::Entry<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::ClearFront(bool);

@@ -97,3 +97,11 @@ template void hkArray<hkAabb16, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hkStringPtr, hkContainerHeapAllocator>::setSize(int, hkStringPtr const &);
 template void hkMapBase<unsigned short, hknpBodyManager::PropertyBuffer *, hkMapOperations<unsigned short>>::setValue(Dummy *, hknpBodyManager::PropertyBuffer *);
 template hkBool hkMapBase<unsigned short, hknpBodyManager::PropertyBuffer *, hkMapOperations<unsigned short>>::wasReallocated() const;
+
+#ifdef BETAVERSION
+void (*phkMath_prefetch128)(const void *) = &hkMath::prefetch128;
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
+int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
+unsigned int (*phkMath_min2_unsigned_int_unsigned_int)(unsigned int, unsigned int) = &hkMath::min2<unsigned int, unsigned int>;
+unsigned int (*phkMath_max2_unsigned_int_unsigned_int)(unsigned int, unsigned int) = &hkMath::max2<unsigned int, unsigned int>;
+#endif

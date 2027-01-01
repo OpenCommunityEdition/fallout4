@@ -3,4 +3,11 @@
 class __declspec(dllexport) hkVector4f;
 
 #include "havok/common/base/math/vector/hkvector4f.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+#endif

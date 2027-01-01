@@ -120,6 +120,7 @@ template BSTObjectArena<BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRef
 template BSTObjectArena<NiPointer<BSCloneReserver>, BSTObjectArenaHeapAlloc, 256>::~BSTObjectArena();
 template BSTObjectArena<NiPointer<BSTempEffect>, BSTObjectArenaHeapAlloc, 256>::~BSTObjectArena();
 template BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaHeapAlloc, 256>::~BSTObjectArena();
+template BSTObjectArena<NiPointer<QueuedFile>, BSTObjectArenaHeapAlloc, 256>::~BSTObjectArena();
 template BSTSingletonExplicit<IDDQueueCollection>::~BSTSingletonExplicit();
 template NiPointer<BSCloneReserver>::~NiPointer();
 template BSTLocklessQueue::ObjMultiProdCons<BSTSmartPointer<BSAnimationGraphManager, ::BSTSmartPointerIntrusiveRefCount>, 64, 0>::~ObjMultiProdCons();
@@ -128,12 +129,14 @@ template BSTLocklessQueue::ObjMultiProdCons<NiPointer<BSCloneReserver>, 64, 0>::
 template BSTLocklessQueue::ObjMultiProdCons<NiPointer<BSTempEffect>, 16, 0>::~ObjMultiProdCons();
 template BSTLocklessQueue::ObjMultiProdCons<NiPointer<BSTempEffect>, 2048, 0>::~ObjMultiProdCons();
 template BSTLocklessQueue::ObjMultiProdCons<NiPointer<NiAVObject>, 64, 0>::~ObjMultiProdCons();
+template BSTLocklessQueue::ObjMultiProdCons<NiPointer<QueuedFile>, 64, 0>::~ObjMultiProdCons();
 template BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSTSmartPointer<BSAnimationGraphManager, ::BSTSmartPointerIntrusiveRefCount>, 128, 0>, BSTSmartPointer<BSAnimationGraphManager, ::BSTSmartPointerIntrusiveRefCount>, 64, 0>::~ObjQueueBase();
 template BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount>, 128, 0>, BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount>, 64, 0>::~ObjQueueBase();
 template BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<NiPointer<BSCloneReserver>, 128, 0>, NiPointer<BSCloneReserver>, 64, 0>::~ObjQueueBase();
 template BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<NiPointer<BSTempEffect>, 4096, 0>, NiPointer<BSTempEffect>, 2048, 0>::~ObjQueueBase();
 template BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<NiPointer<BSTempEffect>, 32, 0>, NiPointer<BSTempEffect>, 16, 0>::~ObjQueueBase();
 template BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<NiPointer<NiAVObject>, 128, 0>, NiPointer<NiAVObject>, 64, 0>::~ObjQueueBase();
+template BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<NiPointer<QueuedFile>, 128, 0>, NiPointer<QueuedFile>, 64, 0>::~ObjQueueBase();
 template BSTSmartPointer<BSAnimationGraphManager, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSAnimationGraphManager, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<BSAnimationGraphManager, ::BSTSmartPointerIntrusiveRefCount> &&);
 template BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount> &&);
 template NiPointer<BSCloneReserver> & NiPointer<BSCloneReserver>::operator=(NiPointer<BSCloneReserver> const &);
@@ -143,6 +146,12 @@ template bool BSTArrayConstIterator<IGCQueue *>::operator!=(BSTArrayConstIterato
 template bool NiPointer<BSCloneReserver>::operator!=(BSCloneReserver *) const;
 template bool NiPointer<BSTempEffect>::operator!=(BSTempEffect *) const;
 template BSTEventSink<DeferredDeleter::QueueStatusEvent> *const & BSTArray<BSTEventSink<DeferredDeleter::QueueStatusEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template IGCQueue *const & BSTArrayConstIterator<IGCQueue *>::operator*() const;
+template BSTEventSink<DeferredDeleter::QueueStatusEvent> *& BSTArrayIterator<BSTEventSink<DeferredDeleter::QueueStatusEvent> *>::operator*() const;
+template IGCQueue *& BSTArrayIterator<IGCQueue *>::operator*() const;
+template BSTArrayConstIterator<IGCQueue *> & BSTArrayConstIterator<IGCQueue *>::operator++();
+template BSTArrayIterator<BSTEventSink<DeferredDeleter::QueueStatusEvent> *> & BSTArrayIterator<BSTEventSink<DeferredDeleter::QueueStatusEvent> *>::operator++();
+template BSTArrayIterator<IGCQueue *> & BSTArrayIterator<IGCQueue *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<DeferredDeleter::QueueStatusEvent> *, BSTEventSink<DeferredDeleter::QueueStatusEvent> *>::operator()(BSTEventSink<DeferredDeleter::QueueStatusEvent> *const &, BSTEventSink<DeferredDeleter::QueueStatusEvent> *const &) const;
 template BSCloneReserver * NiPointer<BSCloneReserver>::Acquire(BSCloneReserver *);
 template unsigned int BSTArray<BSTEventSink<DeferredDeleter::QueueStatusEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<DeferredDeleter::QueueStatusEvent> *const &);
@@ -180,6 +189,7 @@ template bool BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<
 template bool BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<NiPointer<BSTempEffect>, 4096, 0>, NiPointer<BSTempEffect>, 2048, 0>::AllocAndProduce(NiPointer<BSTempEffect> const &);
 template bool BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<NiPointer<BSTempEffect>, 32, 0>, NiPointer<BSTempEffect>, 16, 0>::AllocAndProduce(NiPointer<BSTempEffect> const &);
 template bool BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<NiPointer<NiAVObject>, 128, 0>, NiPointer<NiAVObject>, 64, 0>::AllocAndProduce(NiPointer<NiAVObject> const &);
+template bool BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<NiPointer<QueuedFile>, 128, 0>, NiPointer<QueuedFile>, 64, 0>::AllocAndProduce(NiPointer<QueuedFile> const &);
 template TESBoundObject ** BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<TESBoundObject *, 128, 0>, TESBoundObject *, 64, 0>::AllocObject();
 template MuzzleFlash const ** BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<MuzzleFlash const *, 64, 0>, MuzzleFlash const *, 32, 0>::AllocObject();
 template MovieResource * BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<MovieResource, 8, 0>, MovieResource, 4, 0>::AllocObject();
@@ -203,6 +213,7 @@ template void BSTObjectArena<BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusi
 template void BSTObjectArena<NiPointer<BSCloneReserver>, BSTObjectArenaHeapAlloc, 256>::Clear(bool);
 template void BSTObjectArena<NiPointer<BSTempEffect>, BSTObjectArenaHeapAlloc, 256>::Clear(bool);
 template void BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaHeapAlloc, 256>::Clear(bool);
+template void BSTObjectArena<NiPointer<QueuedFile>, BSTObjectArenaHeapAlloc, 256>::Clear(bool);
 template void BSTLocklessQueue::PtrMultiProdCons<TESBoundObject *, 128, 0>::Clear();
 template void BSTLocklessQueue::PtrMultiProdCons<MuzzleFlash const *, 64, 0>::Clear();
 template void BSTLocklessQueue::PtrMultiProdCons<MovieResource, 8, 0>::Clear();
@@ -220,6 +231,7 @@ template void BSTObjectArena<BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusi
 template void BSTObjectArena<NiPointer<BSCloneReserver>, BSTObjectArenaHeapAlloc, 256>::ClearFront(bool);
 template void BSTObjectArena<NiPointer<BSTempEffect>, BSTObjectArenaHeapAlloc, 256>::ClearFront(bool);
 template void BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaHeapAlloc, 256>::ClearFront(bool);
+template void BSTObjectArena<NiPointer<QueuedFile>, BSTObjectArenaHeapAlloc, 256>::ClearFront(bool);
 template TESBoundObject ** BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<TESBoundObject *, 128, 0>, TESBoundObject *, 64, 0>::Consume();
 template MuzzleFlash const ** BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<MuzzleFlash const *, 64, 0>, MuzzleFlash const *, 32, 0>::Consume();
 template MovieResource * BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<MovieResource, 8, 0>, MovieResource, 4, 0>::Consume();
@@ -430,8 +442,6 @@ template BSTArrayIterator<IGCQueue *> BSTArray<IGCQueue *, BSTArrayHeapAllocator
 template BSTArrayConstIterator<IGCQueue *> BSTArray<IGCQueue *, BSTArrayHeapAllocator>::end() const;
 
 #ifdef BETAVERSION
-template BSTLocklessQueue::ObjMultiProdCons<NiPointer<QueuedFile>, 64, 0>::~ObjMultiProdCons();
-template BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<NiPointer<QueuedFile>, 128, 0>, NiPointer<QueuedFile>, 64, 0>::~ObjQueueBase();
 template void BSTObjectArena<TESBoundObject *, BSTObjectArenaHeapAlloc, 256>::ClearFront(bool);
 template void BSTObjectArena<MuzzleFlash const *, BSTObjectArenaHeapAlloc, 256>::ClearFront(bool);
 template void BSTObjectArena<MovieResource, BSTObjectArenaHeapAlloc, 256>::ClearFront(bool);

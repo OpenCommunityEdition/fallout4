@@ -81,6 +81,12 @@ template Scaleform::Render::TextureFormat *const & Scaleform::ArrayBase<Scalefor
 template unsigned __int64 & Scaleform::ArrayBase<Scaleform::ArrayData<unsigned __int64, Scaleform::AllocatorLH<unsigned __int64, 72>, Scaleform::ArrayConstPolicy<4, 4, 0>>>::operator[](unsigned __int64);
 template Scaleform::Ptr<Scaleform::Render::Palette>::operator Scaleform::Render::Palette *() const;
 template Scaleform::Ptr<Scaleform::Render::TextureManagerLocks>::operator Scaleform::Render::TextureManagerLocks *() const;
+template Scaleform::Render::Texture * Scaleform::AtomicPtr<Scaleform::Render::Texture>::operator->() const;
+template Scaleform::Render::Palette * Scaleform::Ptr<Scaleform::Render::Palette>::operator->() const;
+template Scaleform::Render::RawImage * Scaleform::Ptr<Scaleform::Render::RawImage>::operator->() const;
+template Scaleform::Render::TextureCache * Scaleform::Ptr<Scaleform::Render::TextureCache>::operator->() const;
+template Scaleform::Render::TextureManagerLocks * Scaleform::Ptr<Scaleform::Render::TextureManagerLocks>::operator->() const;
+template Scaleform::Render::Palette & Scaleform::Ptr<Scaleform::Render::Palette>::operator*() const;
 template int Scaleform::AtomicInt<int>::operator++(int);
 template void * Scaleform::AllocatorBaseLH<72>::Alloc(void const *, unsigned __int64, char const *, unsigned int);
 template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::TextureFormat *, Scaleform::AllocatorLH<Scaleform::Render::TextureFormat *, 2>, Scaleform::ArrayDefaultPolicy>>::Clear();

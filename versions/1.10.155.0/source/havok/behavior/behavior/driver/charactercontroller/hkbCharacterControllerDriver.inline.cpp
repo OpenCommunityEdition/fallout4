@@ -11,5 +11,6 @@ class __declspec(dllexport) hkbCharacterControllerDriver;
 template hkRefPtr<hkbCharacterController>::hkRefPtr();
 template hkRefPtr<hkbCharacterController>::~hkRefPtr();
 template void hkRefPtr<hkbCharacterController>::operator=(hkbCharacterController *);
+template hkbCharacterController * hkRefPtr<hkbCharacterController>::operator->() const;
 template void hkRefPtr<hkbCharacterController>::setAndDontIncrementRefCount(hkbCharacterController *);
 template hkbCharacterController * hkRefPtr<hkbCharacterController>::val() const;

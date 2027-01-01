@@ -518,25 +518,6 @@ void FutBinaryFileC_close(Object_14292ec30* object)
 }
 }   // namespace f4m_14292ec30
 
-// @f4 0x14292ec70
-// file_ptr::~file_ptr   file_ptr.hpp:81
-namespace f4m_14292ec80 {
-// A file handle owner.
-struct FileHolder_14292ec80
-{
-	FILE* m_file;  // 00
-
-	void file_ptr_dtor();
-};
-
-// Closes the file when one is open.
-void FileHolder_14292ec80::file_ptr_dtor()
-{
-	if (m_file)
-		fclose(m_file);
-}
-}   // namespace f4m_14292ec80
-
 // @f4 0x14292ec90
 // file_ptr::operator _iobuf *   file_ptr.hpp:45
 namespace f4m_14292eca0 {
@@ -548,19 +529,6 @@ void* file_ptr_op_convert(UnkObject* self) {
     return self->unk00;
 }
 }   // namespace f4m_14292eca0
-
-// @f4 0x14292eca0
-// file_ptr::close   file_ptr.hpp:107
-namespace f4m_14292ecb0 {
-// Closes the held file, if any, and clears the holder.
-void file_ptr_close(FILE** holder)
-{
-    if (*holder) {
-        fclose(*holder);
-    }
-    *holder = 0;
-}
-}   // namespace f4m_14292ecb0
 
 // @f4 0x142b50b20
 // `dynamic initializer for 'std::_Error_objects<int>::_Generic_object''   xmemory0:627

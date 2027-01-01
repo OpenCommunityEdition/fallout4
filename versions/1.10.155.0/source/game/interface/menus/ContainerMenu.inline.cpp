@@ -60,6 +60,10 @@ template bool BSTArrayConstIterator<BSTEventSink<OpenContainerMenuEventData> *>:
 template bool BSTArrayConstIterator<nsContainerMenu::BatteryCollector::Data>::operator!=(BSTArrayConstIterator<nsContainerMenu::BatteryCollector::Data> const &) const;
 template unsigned int const & BSTArray<unsigned int, BSTSmallArrayHeapAllocator<16>>::operator[](unsigned int) const;
 template InventoryUserUIInterfaceEntry & BSTArray<InventoryUserUIInterfaceEntry, BSScrapArrayAllocator>::operator[](unsigned int);
+template nsContainerMenu::BatteryCollector::Data const & BSTArrayConstIterator<nsContainerMenu::BatteryCollector::Data>::operator*() const;
+template BSTEventSink<OpenContainerMenuEventData> *& BSTArrayIterator<BSTEventSink<OpenContainerMenuEventData> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<OpenContainerMenuEventData> *> & BSTArrayIterator<BSTEventSink<OpenContainerMenuEventData> *>::operator++();
+template BSTArrayConstIterator<nsContainerMenu::BatteryCollector::Data> & BSTArrayConstIterator<nsContainerMenu::BatteryCollector::Data>::operator--();
 template unsigned int BSTArray<InventoryUserUIInterfaceEntry, BSScrapArrayAllocator>::Add(InventoryUserUIInterfaceEntry const &);
 template unsigned int BSTArray<nsContainerMenu::BatteryCollector::Data, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<InventoryUserUIInterfaceEntry, BSScrapArrayAllocator>::AddUninitialized();

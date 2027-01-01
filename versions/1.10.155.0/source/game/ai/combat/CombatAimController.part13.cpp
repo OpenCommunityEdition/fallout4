@@ -3640,58 +3640,6 @@ void ClearArray_f(RecordArray* array, bool freeMemory)
 }
 }   // namespace f4m_140ff6550
 
-// @f4 0x140ff6b80
-// AutoRegisterCombatObject<CombatProjectileDebugData>::AutoRegisterCombatObject<CombatProjectileDebugData>   combatobject.h:106
-namespace f4m_140ff6b90 {
-struct Manager {
-    char field_0000[0x3018];
-    void* table;
-};
-
-struct Holder {
-    void* field_0000;
-    Manager manager;
-};
-
-struct Registrant {
-    void* vtable;
-};
-
-extern char DAT_142d59938;
-extern char DAT_142d59978;
-extern unsigned int DAT_145ad72a0;
-extern unsigned int DAT_145ad72a4;
-
-unsigned int CombatObjectBase_GenerateClassType(const char* name);
-Holder* BSTSingletonImplicit_QInstance();
-void BSCRC32_GenerateCRC(unsigned int* result, unsigned int key, int flag);
-bool BSTScatterTableKernel_SetAt(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
-void BSTScatterTableBase_Rehash(Manager* manager);
-
-// Registers the object with the factory manager, retrying until it is accepted.
-Registrant* AutoRegisterCombatObject_ctor_6(Registrant* object)
-{
-    if ((DAT_145ad72a4 & 1) == 0) {
-        DAT_145ad72a4 |= 1;
-        DAT_145ad72a0 = CombatObjectBase_GenerateClassType("CombatProjectileDebugData");
-    }
-    unsigned int handle;
-    unsigned int id = DAT_145ad72a0;
-    unsigned int key = id;
-    char extra;
-    Registrant* target = object;
-    object->vtable = &DAT_142d59938;
-    Manager* manager = &BSTSingletonImplicit_QInstance()->manager;
-    BSCRC32_GenerateCRC(&handle, id, 0);
-    id = handle;
-    while (!BSTScatterTableKernel_SetAt(manager, manager->table, id, &key, &target, &extra)) {
-        BSTScatterTableBase_Rehash(manager);
-    }
-    object->vtable = &DAT_142d59978;
-    return object;
-}
-}   // namespace f4m_140ff6b90
-
 // @f4 0x140ff7500
 // CombatProjectileAimController::CombatProjectileAimController
 namespace f4m_140ff7510 {
@@ -4078,80 +4026,6 @@ int BSContainer_ArrayElementDeleter_op_call(void* apArg1, Object* apArg2)
 }
 }   // namespace f4m_140ff7d10
 
-// @f4 0x140ff7f30
-// AutoRegisterCombatObject<CombatProjectileDebugData>::`scalar deleting destructor'
-namespace f4m_140ff7f40 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class CombatObjectBase;
-
-class CombatProjectileDebugData;
-
-template <class TDerived> class AutoRegisterCombatObject;
-
-template <class TDerived, class TManager> struct AutoRegisterCreator;
-
-template <class TCreator, class TManager> class AutoRegisterFactory;
-
-template <class TKey, class TBase, int N> class BSTCreateFactoryManager;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class TBase> struct IBSTCreator;
-
-// src: RTTI (.?AU?$IBSTCreator@VCombatObjectBase@@@@)
-template <>
-struct IBSTCreator<CombatObjectBase> {
-public:
-    virtual ~IBSTCreator() {}
-};
-
-// src: RTTI (.?AU?$BSTDerivedCreator@VCombatProjectileDebugData@@VCombatObjectBase@@@@)
-template <>
-struct BSTDerivedCreator<CombatProjectileDebugData, CombatObjectBase> : public IBSTCreator<CombatObjectBase> {
-public:
-    virtual ~BSTDerivedCreator() {}
-};
-
-// src: RTTI (.?AV?$AutoRegisterFactory@U?$BSTDerivedCreator@VCombatProjectileDebugData@@VCombatObjectBase@@@@V?$BSTCreateFactoryManager@IVCombatObjectBase@@$0CAA@@@@@)
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<CombatProjectileDebugData, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>> : public BSTDerivedCreator<CombatProjectileDebugData, CombatObjectBase> {
-public:
-    virtual ~AutoRegisterFactory() {}
-};
-
-// src: RTTI (.?AU?$AutoRegisterCreator@VCombatProjectileDebugData@@V?$BSTCreateFactoryManager@IVCombatObjectBase@@$0CAA@@@@@)
-template <>
-struct AutoRegisterCreator<CombatProjectileDebugData, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>> : public AutoRegisterFactory<BSTDerivedCreator<CombatProjectileDebugData, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>> {
-public:
-    virtual ~AutoRegisterCreator() {}
-};
-
-// src: RTTI (.?AV?$AutoRegisterCombatObject@VCombatProjectileDebugData@@@@)
-template <>
-class AutoRegisterCombatObject<CombatProjectileDebugData> : public AutoRegisterCreator<CombatProjectileDebugData, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>> {
-public:
-    virtual ~AutoRegisterCombatObject() {}
-};
-
-// src: RTTI (slot 0 of AutoRegisterCombatObject<CombatProjectileDebugData>'s vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatProjectileDebugData>* object, unsigned int flags)
-{
-    object->AutoRegisterCombatObject<CombatProjectileDebugData>::~AutoRegisterCombatObject();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140ff7f40
-
 // @f4 0x140ff8660
 // CombatAimController::`scalar deleting destructor'
 namespace f4m_140ff8670 {
@@ -4188,40 +4062,6 @@ extern "C" CombatAimController_140ff8670* CombatAimController_scalar_deleting_de
     return self;
 }
 }   // namespace f4m_140ff8670
-
-// @f4 0x140ff86e0
-// CombatAimControllerBase::`scalar deleting destructor'
-namespace f4m_140ff86f0 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// The base class destructor, called on this object.
-void CombatObjectBase_dtor(void* object);
-
-// src: RTTI (CombatAimControllerBase, vtable slot 0 is its scalar deleting destructor)
-class CombatAimControllerBase
-{
-public:
-	virtual ~CombatAimControllerBase() { CombatObjectBase_dtor(this); }
-
-	void* CombatAimControllerBase_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* CombatAimControllerBase::CombatAimControllerBase_scalar_deleting_destructor(unsigned int flags)
-{
-	this->CombatAimControllerBase::~CombatAimControllerBase();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_140ff86f0
 
 // @f4 0x140ff8740
 // CombatDisableAimController::`scalar deleting destructor'
@@ -5137,24 +4977,6 @@ Pair140ff8fd0 Holder140ff8fd0::GetPair() const
     return result;
 }
 }   // namespace f4m_140ff8fd0
-
-// @f4 0x140ff9160
-// CombatProjectileDebugData::GetClassType   combataimcontroller.h:407
-namespace f4m_140ff9170 {
-extern uint32_t DAT_145ad72a4;
-extern const char DAT_142d595f0[];
-extern uint32_t DAT_145ad72a0;
-uint32_t CombatObjectBase_GenerateClassType(const void* argument);
-
-uint32_t CombatProjectileDebugData_GetClassType()
-{
-    if ((DAT_145ad72a4 & 1) == 0) {
-        DAT_145ad72a4 |= 1;
-        DAT_145ad72a0 = CombatObjectBase_GenerateClassType(DAT_142d595f0);
-    }
-    return DAT_145ad72a0;
-}
-}   // namespace f4m_140ff9170
 
 // @f4 0x140ff91e0
 // CombatProjectileDebugData::GetObjectType   combataimcontroller.h:406

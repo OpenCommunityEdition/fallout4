@@ -221,22 +221,3 @@ void hkPseudoRandomGenerator::getRandomPointInTriangle(hkVector4f const& A, hkVe
     vecOut.m_quad = result;
 }
 }   // namespace f4m_1418920f0
-
-// @f4 0x141892230
-// hkPseudoRandomGenerator::getRandReal11   hkpseudorandomgenerator.h:87
-namespace f4m_141892240 {
-extern const float DAT_142c49180;   // 2.0f
-extern const float DAT_142c48d60;   // 1.0f
-class hkPseudoRandomGenerator {
-public:
-    float getRandReal01();
-    float getRandReal11();
-    unsigned m_seed;
-    unsigned m_current;
-};
-
-// src: PC_PDB_2019 0x141892240
-float hkPseudoRandomGenerator::getRandReal11() {
-    return getRandReal01() * DAT_142c49180 - DAT_142c48d60;
-}
-}   // namespace f4m_141892240

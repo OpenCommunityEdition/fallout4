@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for GFx_Log.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace GFx { class __declspec(dllexport) LogState; } }
+
 #include "scaleform/gfx/gfx_log.h"
 #include "scaleform/kernel/sf_log.h"
 #include "scaleform/kernel/sf_msgformat.h"

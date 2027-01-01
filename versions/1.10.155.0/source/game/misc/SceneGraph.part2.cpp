@@ -270,39 +270,6 @@ bool lambda_e0ef25c5(void* apArg)
 }
 }   // namespace f4m_140d56170
 
-// @f4 0x140d561d0
-// SceneGraph::`scalar deleting destructor'
-namespace f4m_140d561e0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_142d3db88[];
-extern unsigned char DAT_1438cc980[];
-void* MemoryManager_Deallocate(void*, void*, unsigned char);
-void* MemoryManager_UpdateInitState(void*, void*);
-void* BSSceneGraph_dtor(Object*, int);
-
-void* SceneGraph_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142d3db88;
-    BSSceneGraph_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140d561e0
-
 // @f4 0x142aa38c0
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142aa38d0 {

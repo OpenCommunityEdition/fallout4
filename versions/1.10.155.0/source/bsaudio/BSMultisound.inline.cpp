@@ -14,6 +14,8 @@ template bool BSTArrayConstIterator<BSMultisoundComponent>::operator!=(BSTArrayC
 template BSMultisoundComponent & BSTArray<BSMultisoundComponent, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSMultisoundComponent const & BSTArray<BSMultisoundComponent, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSISoundDescriptor::Resolution const & BSTArray<BSISoundDescriptor::Resolution, BSScrapArrayAllocator>::operator[](unsigned int) const;
+template BSMultisoundComponent & BSTArrayIterator<BSMultisoundComponent>::operator*() const;
+template BSTArrayIterator<BSMultisoundComponent> & BSTArrayIterator<BSMultisoundComponent>::operator++();
 template bool BSTArray<BSMultisoundComponent, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 template BSTArrayIterator<BSMultisoundComponent> BSTArray<BSMultisoundComponent, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSMultisoundComponent> BSTArray<BSMultisoundComponent, BSTArrayHeapAllocator>::end();

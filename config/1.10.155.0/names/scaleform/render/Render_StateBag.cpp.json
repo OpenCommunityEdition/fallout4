@@ -15,7 +15,6 @@
 "?Render_StateBag_ctor@f4m_1421cb760@@YAPEA_KPEA_K0@Z": "??0StateBag@Render@Scaleform@@QEAA@AEBV012@@Z",
 "?Render_StateData_InitDefaultStates_ForceLink@f4m_1421cb740@@YAXPEAX@Z": "?InitDefaultStates_ForceLink@StateData@Render@Scaleform@@SAXXZ",
 "?Render_StateData_InitDefaultStates_ForceLink@f4m_142b1ae40@@YAXXZ": "?InitDefaultStates_ForceLink@StateData@Render@Scaleform@@SAXXZ",
-"?Render_State_GetData@?$ConcreteFormFactory@VEnchantmentItem@f4m_1421cb870@@$0BI@@f4m_1421cb870@@UEAAPEAXXZ": "?GetData@State@Render@Scaleform@@QEBAPEAXXZ",
 "?Scaleform_Memory_pGlobalHeap@f4m_1421cb8f0@@3PEAUAllocator@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?Scaleform_Memory_pGlobalHeap@f4m_1421cbb90@@3PEAVIMemoryHeap@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?Scaleform_Render_init_Render_States_ForceLinkClassInstance@f4m_142b1ae40@@YAXXZ": "Scaleform::Render::`dynamic initializer for 'Render_States_ForceLinkClassInstance''",

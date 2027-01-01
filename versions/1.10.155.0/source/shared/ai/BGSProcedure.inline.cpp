@@ -36,6 +36,8 @@ template BSTDerivedCreator<BGSProcedureDone, IProcedure>::~BSTDerivedCreator();
 template bool BSTArrayConstIterator<BGSProcedureBase::ParameterArray::Parameter>::operator!=(BSTArrayConstIterator<BGSProcedureBase::ParameterArray::Parameter> const &) const;
 template BGSProcedureBase::ParameterArray::Parameter & BSTArray<BGSProcedureBase::ParameterArray::Parameter, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BGSProcedureBase::ParameterArray::Parameter const & BSTArray<BGSProcedureBase::ParameterArray::Parameter, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BGSProcedureBase::ParameterArray::Parameter & BSTArrayIterator<BGSProcedureBase::ParameterArray::Parameter>::operator*() const;
+template BSTArrayIterator<BGSProcedureBase::ParameterArray::Parameter> & BSTArrayIterator<BGSProcedureBase::ParameterArray::Parameter>::operator++();
 template void BSTArray<BGSProcedureBase::ParameterArray::Parameter, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template IProcedureTreeExecState * BSTCreateFactoryManager<BSFixedString, IProcedureTreeExecState, 256>::Create(BSFixedString const &);
 template IProcedure * BSTDerivedCreator<BGSProcedureDone, IProcedure>::Create() const;

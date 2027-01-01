@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for CookingMenu.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) TutorialEvent;
 class __declspec(dllexport) ExamineMenu;
 class __declspec(dllexport) WorkbenchMenuBase;
 class __declspec(dllexport) BGSConstructibleObject;
@@ -16,6 +17,8 @@ class __declspec(dllexport) BGSInventoryItem;
 #include "game/interface/menus/examinemenu.h"
 #include "game/interface/menus/workbenchmenubase.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
+#include "scaleform/gfx/gfx_player.h"
+#include "scaleform/kernel/sf_refcount.h"
 #include "shared/fileio/tesdatahandler.h"
 #include "shared/misc/bgsinventoryitem.h"
 #include "shared/tesforms/character/bgskeyword.h"
@@ -70,6 +73,17 @@ template BGSConstructibleObject *& BSTArray<BGSConstructibleObject *, BSTArrayHe
 template BSTTuple<NiAVObject *, BGSKeyword const *> & BSTArray<BSTTuple<NiAVObject *, BGSKeyword const *>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSTTuple<NiAVObject *, BGSKeyword const *> const & BSTArray<BSTTuple<NiAVObject *, BGSKeyword const *>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template WorkbenchMenuBase::ModChoiceData & BSTArray<WorkbenchMenuBase::ModChoiceData, BSTArrayHeapAllocator>::operator[](unsigned int);
+template BSTTuple<BGSPerk *, unsigned int> const & BSTArrayConstIterator<BSTTuple<BGSPerk *, unsigned int>>::operator*() const;
+template BSTEventSink<TutorialEvent> *& BSTArrayIterator<BSTEventSink<TutorialEvent> *>::operator*() const;
+template BGSConstructibleObject *& BSTArrayIterator<BGSConstructibleObject *>::operator*() const;
+template BSTTuple<NiAVObject *, BGSKeyword const *> & BSTArrayIterator<BSTTuple<NiAVObject *, BGSKeyword const *>>::operator*() const;
+template WorkbenchMenuBase::ModChoiceData & BSTArrayIterator<WorkbenchMenuBase::ModChoiceData>::operator*() const;
+template Scaleform::GFx::Movie & Scaleform::Ptr<Scaleform::GFx::Movie>::operator*() const;
+template BSTArrayConstIterator<BSTTuple<BGSPerk *, unsigned int>> & BSTArrayConstIterator<BSTTuple<BGSPerk *, unsigned int>>::operator++();
+template BSTArrayIterator<BSTEventSink<TutorialEvent> *> & BSTArrayIterator<BSTEventSink<TutorialEvent> *>::operator++();
+template BSTArrayIterator<BGSConstructibleObject *> & BSTArrayIterator<BGSConstructibleObject *>::operator++();
+template BSTArrayIterator<BSTTuple<NiAVObject *, BGSKeyword const *>> & BSTArrayIterator<BSTTuple<NiAVObject *, BGSKeyword const *>>::operator++();
+template BSTArrayIterator<WorkbenchMenuBase::ModChoiceData> & BSTArrayIterator<WorkbenchMenuBase::ModChoiceData>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<TutorialEvent> *, BSTEventSink<TutorialEvent> *>::operator()(BSTEventSink<TutorialEvent> *const &, BSTEventSink<TutorialEvent> *const &) const;
 template bool ArrayEqualFunctor<BSTTuple<NiAVObject *, BGSKeyword const *>, BSTTuple<NiAVObject *, BGSKeyword const *>>::operator()(BSTTuple<NiAVObject *, BGSKeyword const *> const &, BSTTuple<NiAVObject *, BGSKeyword const *> const &) const;
 template unsigned int BSTArray<BSTEventSink<TutorialEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<TutorialEvent> *const &);

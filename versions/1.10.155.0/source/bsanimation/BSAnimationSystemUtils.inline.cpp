@@ -13,6 +13,8 @@ template BSTObjectArena<SubgraphIdentifier, BSTObjectArenaHeapAlloc, 32>::Page::
 template BSTObjectArena<SubgraphIdentifier, BSTObjectArenaHeapAlloc, 32>::~BSTObjectArena();
 template bool BSTObjectArena<SubgraphIdentifier, BSTObjectArenaHeapAlloc, 32>::Iterator::operator==(BSTObjectArena<SubgraphIdentifier, BSTObjectArenaHeapAlloc, 32>::Iterator const &) const;
 template bool BSTObjectArena<SubgraphIdentifier, BSTObjectArenaHeapAlloc, 32>::Iterator::operator!=(BSTObjectArena<SubgraphIdentifier, BSTObjectArenaHeapAlloc, 32>::Iterator const &) const;
+template SubgraphIdentifier & BSTObjectArena<SubgraphIdentifier, BSTObjectArenaHeapAlloc, 32>::Iterator::operator*();
+template BSTObjectArena<SubgraphIdentifier, BSTObjectArenaHeapAlloc, 32>::Iterator & BSTObjectArena<SubgraphIdentifier, BSTObjectArenaHeapAlloc, 32>::Iterator::operator++();
 template unsigned int BSTObjectArena<SubgraphIdentifier, BSTObjectArenaHeapAlloc, 32>::Add(SubgraphIdentifier const &);
 template BSTObjectArena<SubgraphIdentifier, BSTObjectArenaHeapAlloc, 32>::Iterator BSTObjectArena<SubgraphIdentifier, BSTObjectArenaHeapAlloc, 32>::Begin() const;
 template void BSTObjectArena<SubgraphIdentifier, BSTObjectArenaHeapAlloc, 32>::Clear(bool);

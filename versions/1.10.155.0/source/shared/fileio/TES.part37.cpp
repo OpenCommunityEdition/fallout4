@@ -6434,18 +6434,6 @@ uint32_t VisitReferenceIfOwnerMatches(const uintptr_t* context, void* reference)
 }
 }   // namespace f4m_140107750
 
-// @f4 0x14010d660
-// bhkWorld::SetRecFunction   bhkworld.h:432
-namespace f4m_14010d670 {
-extern void* bhkWorld_pRecFunctionA[]; // a global table of pointers
-
-// Reasoned: sets entry i of the global table.
-void bhkWorld_SetRecFunction(int32_t index, void* value)
-{
-    bhkWorld_pRecFunctionA[index] = value;
-}
-}   // namespace f4m_14010d670
-
 // @f4 0x14010d670
 // BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMaterialDB::DBTraits,BSResource::EntryDB<BSMaterialDB::DBTraits> >::CArgs>,BSResource::E   bsresourcestreamer.h:133
 namespace f4m_14010d680 {
@@ -6474,17 +6462,6 @@ void bhkNPCollisionObjectBase_SetTransChangeCallback(void* rcx)
     bhkNPCollisionObjectBase_pTransChangeFunc = rcx;
 }
 }   // namespace f4m_14010d7b0
-
-// @f4 0x14010d7c0
-// BSRangeNode::SetVisibilityChangedCB   bsrangenode.h:67
-namespace f4m_14010d7d0 {
-extern void* BSRangeNode_pVisibilityChangedCB;
-
-void BSRangeNode_SetVisibilityChangedCB(void* rcx)
-{
-    BSRangeNode_pVisibilityChangedCB = rcx;
-}
-}   // namespace f4m_14010d7d0
 
 // @f4 0x14010d7f0
 // BSPortalGraphEntry::SetWorldID   bsportalgraph.h:157

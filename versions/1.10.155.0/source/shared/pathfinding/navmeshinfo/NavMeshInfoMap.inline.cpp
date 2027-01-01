@@ -16,6 +16,7 @@ struct __declspec(dllexport) PathingCellInfo;
 #include "bspathfinding/bspathingdoor.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bstsmartpointer.h"
+#include "shared/pathfinding/navmesh/navmesh.h"
 #include "shared/pathfinding/navmeshinfo/navmeshinfo.h"
 #include "shared/pathfinding/pathing/pathingcellinfo.h"
 #include "shared/pathfinding/pathing/pathingdoor.h"
@@ -123,6 +124,12 @@ template BSNavmeshInfo *const & BSTArray<BSNavmeshInfo *, BSScrapArrayAllocator>
 template BSNavmeshInfo *const & BSTArray<BSNavmeshInfo *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template NavMeshInfo *& BSTArray<NavMeshInfo *, BSScrapArrayAllocator>::operator[](unsigned int);
 template unsigned __int64 & BSTArray<unsigned __int64, BSScrapArrayAllocator>::operator[](unsigned int);
+template BSNavmeshInfo *& BSTArrayIterator<BSNavmeshInfo *>::operator*() const;
+template NavMesh & BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>::operator*() const;
+template BSTArrayIterator<BSNavmeshInfo *> & BSTArrayIterator<BSNavmeshInfo *>::operator++();
+template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, NavMeshInfo *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NavMeshInfo *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<unsigned int, NavMeshInfo *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NavMeshInfo *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();
+template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, NavMeshInfo *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NavMeshInfo *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator const & BSTScatterTableBase<BSTScatterTableTraits<unsigned int, NavMeshInfo *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NavMeshInfo *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::operator++();
+template BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, BSTArray<BSNavmeshInfo *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSTArray<BSNavmeshInfo *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator const & BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, BSTArray<BSNavmeshInfo *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSTArray<BSNavmeshInfo *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::operator++();
 template BSContainer::ForEachResult BSContainer::ArrayElementDeleter<BSNavmeshInfo>::operator()(BSNavmeshInfo *);
 template bool ArrayEqualFunctor<BSNavmeshInfo *, BSNavmeshInfo *>::operator()(BSNavmeshInfo *const &, BSNavmeshInfo *const &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, NavMeshInfo *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NavMeshInfo *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor::operator()(unsigned int const &, NavMeshInfo *const &) const;

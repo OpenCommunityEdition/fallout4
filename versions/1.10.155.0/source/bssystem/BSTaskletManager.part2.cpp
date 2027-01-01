@@ -349,32 +349,3 @@ extern "C" void BSTaskletManager_OnExit()
     }
 }
 }   // namespace f4m_141b6c9b0
-
-// @f4 0x141b6cb90
-// BSTaskletManagerCallback::`scalar deleting destructor'
-namespace f4m_141b6cba0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AVBSTaskletManagerCallback@@)
-class BSTaskletManagerCallback {
-public:
-    virtual ~BSTaskletManagerCallback() {}
-};
-
-// src: RTTI (slot 0 of BSTaskletManagerCallback's vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(BSTaskletManagerCallback* object, unsigned int flags)
-{
-    object->BSTaskletManagerCallback::~BSTaskletManagerCallback();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_141b6cba0

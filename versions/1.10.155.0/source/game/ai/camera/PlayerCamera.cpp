@@ -1,4 +1,8 @@
 #include "bsmain/xinisetting.h"
+#include "game/ai/camera/playercamera.h"
+#include "shared/camera/tescamerastate.h"
+
+namespace CameraCaster { unsigned int GetCollisionGroup(); }
 
 SettingT<INISettingCollection> bDisableAutoVanityMode_G("bDisableAutoVanityMode:Camera", false);
 SettingT<INISettingCollection> bForceAutoVanityMode_G("bForceAutoVanityMode:Camera", false);
@@ -18,3 +22,12 @@ SettingT<INISettingCollection> iDialogueTransitionMillis_G("iDialogueTransitionM
 SettingT<INISettingCollection> fHorseDismountYawCorrection("fHorseDismountYawCorrection:Camera", 0.32f);
 SettingT<INISettingCollection> fPitchZeroBlendTime_G("fPitchZeroBlendTime:Camera", 0.75f);
 SettingT<INISettingCollection> fDefaultEyeHeightSC("fDefaultEyeHeight:Camera", 120.0f);
+
+void PlayerCamera::UpdateTrailerCameraMode() {
+    if (bTrailerCameraMode)
+        CameraStatesA[3]->Update(CameraStatesA[3]);
+}
+
+unsigned int PlayerCamera::GetCameraCasterCollisionGroup() const {
+    return CameraCaster::GetCollisionGroup();
+}

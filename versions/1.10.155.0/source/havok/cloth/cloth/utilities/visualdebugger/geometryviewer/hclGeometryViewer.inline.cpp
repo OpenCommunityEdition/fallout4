@@ -7,6 +7,7 @@ class __declspec(dllexport) hkVector4f;
 #endif
 
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/types/hkbasetypes.h"
@@ -17,6 +18,7 @@ class __declspec(dllexport) hkVector4f;
 #endif
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 template unsigned int hkPointerMap<hclClothInstance *, unsigned int, hkContainerHeapAllocator>::LoadCast<unsigned int>(unsigned __int64);
 template unsigned __int64 hkPointerMap<hclClothInstance *, unsigned int, hkContainerHeapAllocator>::StoreCast<unsigned int>(unsigned int);
 template unsigned __int64 hkPointerMap<hclClothInstance *, unsigned int, hkContainerHeapAllocator>::StoreCast<hclClothInstance *>(hclClothInstance *);

@@ -1,5 +1,10 @@
 #include "bsdevices/xprefsettings.h"
 #include "bsmain/xinisetting.h"
+#include "game/ai/movement/playercontrols.h"
+#include "game/ai/movement/playercontrols.local.h"
+#include "gamebryo/corelibs/nimain/nipoint2.h"
+
+namespace PlayerControlsUtils { void ProcessLookControls(PlayerControlsData &); }
 
 SettingT<INISettingCollection> fReverseDirThreshold_G("fReverseDirThreshold:Controls", 0.3f);
 SettingT<INISettingCollection> fMovementAxisDeadzone_G("fMovementAxisDeadzone:Controls", 0.0f);
@@ -44,3 +49,39 @@ SettingT<INISettingCollection> fAttackQueueThresholdSec("fAttackQueueThresholdSe
 SettingT<INISettingCollection> uPlayerControlScheme("uPlayerControlScheme:Controls", 0u);
 SettingT<INISettingCollection> fLookCurveSensitivityThreshold_G("fLookCurveSensitivityThreshold:Controls", 0.1f);
 SettingT<INISettingCollection> fLookSnapToAxisStrength_G("fLookSnapToAxisStrength:Controls", 0.15f);
+
+void PlayerControls::HandleLookingInput() {
+    PlayerControlsUtils::ProcessLookControls(Data);
+}
+
+void AttackBlockHandler::ResetRightAttackHeldSeconds() {
+    fRightAttackHeldSeconds = -1.0f;
+}
+
+float AttackBlockHandler::QRightAttackHeldSeconds() const {
+    return fRightAttackHeldSeconds;
+}
+
+float AttackBlockHandler::QRightAttackLastHeldSeconds() const {
+    return fRightAttackLastHeldSeconds;
+}
+
+bool AttackBlockHandler::QRightAttackHeld() const {
+    return bRightAttackButtonHeld;
+}
+
+bool AttackBlockHandler::QLeftAttackHeld() const {
+    return bLeftAttackButtonHeld;
+}
+
+void TogglePOVHandler::DebounceTogglePOV() {
+    bPressRegistered = false;
+    NearbyWorkshop = false;
+}
+
+void PlayerControls::PerFrameReset() {
+    Data.MoveInputVec = NiPoint2::ZERO;
+    Data.LookInputVec = NiPoint2::ZERO;
+    if (pActivateHandler)
+        pActivateHandler->ReenableInput();
+}

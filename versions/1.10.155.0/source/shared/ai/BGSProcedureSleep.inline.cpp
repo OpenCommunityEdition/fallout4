@@ -34,6 +34,7 @@ template AutoRegisterFactory<BSTDerivedCreator<BGSProcedureSleep, IProcedure>, B
 template BSTDerivedCreator<BGSProcedureSit, IProcedure>::~BSTDerivedCreator();
 template BSTDerivedCreator<BGSProcedureSleep, IProcedure>::~BSTDerivedCreator();
 template BSTSmartPointer<PathingRequestFlyLand, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
+template PathingRequestFlyLand * BSTSmartPointer<PathingRequestFlyLand, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template PathingRequestFlyLand * BSTSmartPointerIntrusiveRefCount<PathingRequestFlyLand>::Acquire(PathingRequestFlyLand *);
 template IProcedure * BSTDerivedCreator<BGSProcedureSit, IProcedure>::Create() const;
 template IProcedure * BSTDerivedCreator<BGSProcedureSleep, IProcedure>::Create() const;

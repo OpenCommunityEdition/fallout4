@@ -14,6 +14,9 @@ class __declspec(dllexport) hkVector4f;
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template void hkArrayUtil::construct<hclDualQuaternion>(hclDualQuaternion *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hclDualQuaternion>(hclDualQuaternion *, int, hkTrait::TraitBool<0>);
@@ -40,3 +43,11 @@ template int hkArrayBase<hclSkinOperator::BoneInfluence>::getSize() const;
 template void hkArrayBase<hclDualQuaternion>::setSizeUnchecked(int);
 template hkBool hkLocalArray<hclDualQuaternion>::wasReallocated() const;
 template hkBool hkLocalArray<hkMatrix4f>::wasReallocated() const;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+void (*phkMath_prefetch128)(const void *) = &hkMath::prefetch128;
+void (*phkMath_forcePrefetch_512)(const void *) = &hkMath::forcePrefetch<512>;
+void (*phkMath_forcePrefetch_64)(const void *) = &hkMath::forcePrefetch<64>;
+void (*phkMath_forcePrefetch_16)(const void *) = &hkMath::forcePrefetch<16>;
+#endif

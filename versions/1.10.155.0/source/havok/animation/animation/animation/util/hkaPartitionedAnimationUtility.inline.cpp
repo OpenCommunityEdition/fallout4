@@ -9,6 +9,9 @@
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
+#ifdef BETAVERSION
+#include "havok/common/base/math/functions/hkmathfuncs.h"
+#endif
 
 template void hkArrayUtil::construct<hkStringPtr>(hkStringPtr *, int, hkTrait::TraitBool<0>);
 template hkStringPtr * hkAllocateStack<hkStringPtr>(int, char const *);
@@ -21,3 +24,7 @@ template unsigned int hkAlgorithm::less<short>::operator()(short const &, short 
 template void hkArrayBase<hkStringPtr>::_setSize(hkMemoryAllocator &, int);
 template void hkArray<hkStringPtr, hkContainerHeapAllocator>::setSize(int);
 template hkBool hkLocalArray<hkStringPtr>::wasReallocated() const;
+
+#ifdef BETAVERSION
+unsigned int (*phkMath_intInRange)(int, int, int) = &hkMath::intInRange;
+#endif

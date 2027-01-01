@@ -6,6 +6,7 @@ class __declspec(dllexport) hclBendStiffnessConstraintSetMx;
 #endif
 
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "havok/cloth/cloth/constraint/bendstiffness/hclbendstiffnessconstraintset.h"
 #include "havok/cloth/cloth/constraint/bendstiffness/hclbendstiffnessconstraintsetmx.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
@@ -17,6 +18,9 @@ class __declspec(dllexport) hclBendStiffnessConstraintSetMx;
 #endif
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFloor)(const __m128 &) = &hkMath::quadFloor;
+float (*phkMath_floor)(const float) = &hkMath::floor;
 template void hkArrayUtil::construct<hclBendStiffnessConstraintSetMx::Batch>(hclBendStiffnessConstraintSetMx::Batch *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hclBendStiffnessConstraintSet::Link>(hclBendStiffnessConstraintSet::Link *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hclBendStiffnessConstraintSetMx::Single>(hclBendStiffnessConstraintSetMx::Single *, int, hkTrait::TraitBool<0>);

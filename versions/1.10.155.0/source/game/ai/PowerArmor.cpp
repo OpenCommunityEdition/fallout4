@@ -1,5 +1,8 @@
+#include "bscore/bsspinlock.h"
 #include "bsmain/xinisetting.h"
+#include "game/ai/powerarmor.local.h"
 #include "shared/misc/xgamesetting.h"
+#include "shared/tesforms/character/bgskeyword.h"
 
 namespace PowerArmor {
 
@@ -19,3 +22,17 @@ SettingT<GameSettingCollection> fPowerArmorLimbMinDamageReduction("fPowerArmorLi
 SettingT<GameSettingCollection> fPowerArmorLimbMaxDamageReduction("fPowerArmorLimbMaxDamageReduction", 0.85f);
 
 }  // namespace
+
+namespace PowerArmor {
+
+CheckOutfitKeywordFunctor::CheckOutfitKeywordFunctor(BGSKeyword *apKeyword) : pKeyword(apKeyword), bfound(false) {}
+
+bool CheckOutfitKeywordFunctor::QFoundKeyword() {
+    return bfound;
+}
+
+EventHandler::EventHandler() : uiUseCount(0) {}
+
+EventHandler::~EventHandler() {}
+
+}  // namespace PowerArmor

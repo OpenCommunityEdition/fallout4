@@ -482,7 +482,6 @@
 "?GetBitStreamSize@Argument@ByteCode@BSScript@f4m_14278f2d0@@QEBAIII@Z": "?GetBitStreamSize@Argument@ByteCode@BSScript@@QEBAIII@Z",
 "?GetIndex@StackIndexMap@Internal@BSScript@f4m_14278ae70@@QEBA_NAEBVVDescTable@234@AEBVBSFixedString@4@AEAI@Z": "?GetIndex@StackIndexMap@Internal@BSScript@@QEBA_NAEBVVDescTable@23@AEBVBSFixedString@@AEAI@Z",
 "?GetVarName@Argument@ByteCode@BSScript@f4m_14278ae70@@QEBAXAEAVBSFixedString@4@@Z": "?GetVarName@Argument@ByteCode@BSScript@@QEBAXAEAVBSFixedString@@@Z",
-"?InstructionStream_InstructionFunctor_scalar_deleting_destructor@f4m_142792a00@@YAPEAXPEAPEAXI@Z": "??_EInstructionFunctor@InstructionStream@UnlinkedTypes@BSScript@@UEAAPEAXI@Z",
 "?Internal_CachedErrorMessageImpl_GetErrorMsg@f4m_142793030@@YAPEAXPEAUMessageObject@1@PEAX@Z": "?GetErrorMsg@?$CachedErrorMessageImpl@V<lambda_101df2fa8f221612756e26cbcc27a354>@@@Internal@BSScript@@UEBAXAEAVBSFixedString@@@Z",
 "?Internal_CachedErrorMessageImpl_GetErrorMsg_2@f4m_1427930b0@@YAPEAXPEAUMessageObject@1@PEAX@Z": "?GetErrorMsg@?$CachedErrorMessageImpl@V<lambda_2941130b797500212f7c3f53a9c0c1a2>@@@Internal@BSScript@@UEBAXAEAVBSFixedString@@@Z",
 "?Internal_CachedErrorMessageImpl_GetErrorMsg_3@f4m_142793130@@YAXPEAUObject@1@PEAX@Z": "?GetErrorMsg@?$CachedErrorMessageImpl@V<lambda_3215cdc43d63422065bc965ccdcf40a9>@@@Internal@BSScript@@UEBAXAEAVBSFixedString@@@Z",

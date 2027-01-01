@@ -2645,33 +2645,6 @@ bool lambda_c6a3e0ec(void* object) {
 }
 }   // namespace f4m_140aff0d0
 
-// @f4 0x140aff270
-// <lambda_c8c58512da93ec0db345ea3cd8b8e81d>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140aff280 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force_2(void* database, void** handle);
-
-bool lambda_c8c58512_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_2(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_140aff280
-
-// @f4 0x140aff290
-// <lambda_c8c58512da93ec0db345ea3cd8b8e81d>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140aff2a0 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force_2(void* manager, void* object);
-
-// Hands the object to the global manager and reports success.
-bool lambda_c8c58512(void* object) {
-    BSResource_EntryDB_Force_2(DAT_1458d0800, object);
-    return true;
-}
-}   // namespace f4m_140aff2a0
-
 // @f4 0x140aff350
 // <lambda_020d40740db188aa60cfe2941207ceac>::operator()   aiprocess.h:1441
 namespace f4m_140aff360 {
@@ -5592,49 +5565,6 @@ void* ScalarDeletingDestructor(nsBarterMenu::CancelTradeInProgressCallback* obje
 }
 }   // namespace f4m_140b030c0
 
-// @f4 0x140b03100
-// nsBarterMenu::ConfirmInvestmentCallback::`scalar deleting destructor'
-namespace f4m_140b03110 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
-
-// src: RTTI (.?AVIMessageBoxCallback@@)
-class IMessageBoxCallback : public BSIntrusiveRefCounted {
-public:
-    virtual ~IMessageBoxCallback() {}
-};
-
-// src: RTTI (.?AVConfirmInvestmentCallback@nsBarterMenu@@)
-namespace nsBarterMenu {
-    class ConfirmInvestmentCallback : public IMessageBoxCallback {
-    public:
-        virtual ~ConfirmInvestmentCallback() {}
-    };
-}
-
-// src: RTTI (slot 0 of nsBarterMenu::ConfirmInvestmentCallback's vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(nsBarterMenu::ConfirmInvestmentCallback* object, unsigned int flags)
-{
-    object->nsBarterMenu::ConfirmInvestmentCallback::~ConfirmInvestmentCallback();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140b03110
-
 // @f4 0x140b03150
 // nsBarterMenu::ConfirmTradeCallback::`scalar deleting destructor'
 namespace f4m_140b03160 {
@@ -5795,47 +5725,6 @@ void* ScalarDeletingDestructor(nsBarterMenu::VendorCapsTooLowCallback* object, u
     return object;
 }
 }   // namespace f4m_140b03320
-
-// @f4 0x140b03ca0
-// Scaleform::GFx::Value::Invoke   gfx_player.h:1018
-namespace f4m_140b03cb0 {
-void Value_ObjectInterface_Invoke(char*, char*, char*, char*, char*, char*, uint8_t);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void GFx_Value_Invoke(char* arg0, char* arg1, char* arg2)
-{
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0x8));
-    char* value2 = *reinterpret_cast<char**>((arg0 + 0x10));
-    char* value3 = *reinterpret_cast<char**>(arg0);
-    uint32_t value4 = value1 & 0x8f;
-    bool value5 = value4 == 0xA;
-    Value_ObjectInterface_Invoke(value3, value2, arg2, arg1, 0, 0, value5);
-}
-}   // namespace f4m_140b03cb0
-
-// @f4 0x140b03ce0
-// Scaleform::GFx::Value::Invoke   gfx_player.h:1011
-namespace f4m_140b03cf0 {
-// Runs the operation on the two objects.  src: reasoned name
-extern "C" void Value_ObjectInterface_Invoke(void* a0, void* a1, void* a3, void* a2, void* a4, void* a5, bool aFlag);
-
-// The owner.  src: reasoned name
-struct Self
-{
-    void* m_p0;           // 0x00
-    unsigned int m_u8;    // 0x08
-    char pad00c[0x04];
-    void* m_p10;          // 0x10
-};
-
-// Runs the operation with the state flag.
-// src: reasoned name
-void GFx_Value_Invoke_2(Self* self, void* a2, void* a3, void* a4, void* a5)
-{
-    bool flag = (self->m_u8 & 0x8f) == 0xa;
-    Value_ObjectInterface_Invoke(self->m_p0, self->m_p10, a3, a2, a4, a5, flag);
-}
-}   // namespace f4m_140b03cf0
 
 // @f4 0x140b03db0
 // UserEvents::QCancel   usereventdefines.h:107

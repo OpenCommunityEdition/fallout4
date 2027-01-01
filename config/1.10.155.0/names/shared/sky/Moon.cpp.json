@@ -104,7 +104,6 @@
 "?Sky_GetSunsetEnd@f4m_140648b40@@YAMPEAUActorState@1@@Z": "?GetSunsetEnd@Sky@@QEAAMXZ",
 "?SubgraphDataUtils_init_EmptyIdentifierSC@f4m_1429da370@@YAXXZ": "SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''",
 "?SubgraphIdentifier_ctor@f4m_1429da370@@YAXPEAXH@Z": "??0SubgraphIdentifier@@QEAA@_K@Z",
-"?TESClimate_GetTransTime@FUN_140648b90_Object@f4m_140648b90@@QEBAEH@Z": "?GetTransTime@TESClimate@@QEBAEW4TransTime@1@@Z",
 "?atexit_f@f4m_1406483a0@@YAXPEAX@Z": "atexit",
 "?etMemContextS@f4m_140646f20@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "?lambda_1e0d3821@f4m_1406486b0@@YA_NAEBQEAUManagedObject@1@@Z": "<lambda_1e0d3821a2a6e2fbc7565b7dbbb0cd3d>::<helper_func_cdecl>",

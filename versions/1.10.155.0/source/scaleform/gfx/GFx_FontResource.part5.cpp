@@ -3764,32 +3764,6 @@ namespace Scaleform
 }
 }   // namespace f4m_142306b50
 
-// @f4 0x142307790
-// Scaleform::Render::Font::~Font   render_font.h:133
-namespace f4m_1423077a0 {
-struct Member28
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x20];
-	Member28 k28;
-};
-extern void* DAT_142ee9950[];
-void Render_FontCacheHandleRef_releaseFont(void* apThis);
-void Scaleform_RefCountImplCore_dtor(Object* apThis);
-
-void Render_Font_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_142ee9950;
-	Render_FontCacheHandleRef_releaseFont(&apThis->k28);
-	Scaleform_RefCountImplCore_dtor(apThis);
-}
-}   // namespace f4m_1423077a0
-
 // @f4 0x1423077d0
 // Scaleform::GFx::FontData::~FontData   gfx_fontresource.cpp:215
 namespace f4m_1423077e0 {
@@ -4437,61 +4411,6 @@ namespace Scaleform
 }
 }   // namespace f4m_142307dd0
 #pragma pop_macro("SF_NOVTABLE")
-
-// @f4 0x142308520
-// Scaleform::Render::Font::`scalar deleting destructor'
-namespace f4m_142308530 {
-struct Object;
-class Type_146577eb0;
-
-struct Member28_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char* p0;
-	char pad08[0x20];
-	Member28_Object k28;
-};
-
-class Type_146577eb0
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12(Object*);
-};
-
-extern char DAT_142ee9950[];
-extern Type_146577eb0* Scaleform_Memory_pGlobalHeap;
-void Render_FontCacheHandleRef_releaseFont(void*);
-void Scaleform_RefCountImplCore_dtor(Object*);
-
-Object* Render_Font_scalar_deleting_destructor(Object* apThis, unsigned int auiArg1)
-{
-	apThis->p0 = DAT_142ee9950;
-	Render_FontCacheHandleRef_releaseFont(&apThis->k28);
-	Scaleform_RefCountImplCore_dtor(apThis);
-	if (((unsigned char)((unsigned int)auiArg1) & 1))
-	{
-	Scaleform_Memory_pGlobalHeap->V12(apThis);
-	}
-	return apThis;
-}
-}   // namespace f4m_142308530
 
 // @f4 0x142308570
 // Scaleform::GFx::FontData::`scalar deleting destructor'
@@ -6304,19 +6223,6 @@ void* Scaleform_ArrayDataBase_GetCapacity_3(Unk14230a4a0* self) {
 }
 }   // namespace f4m_14230a4a0
 
-// @f4 0x14230a4b0
-// Scaleform::Render::Font::GetCharRanges   render_font.h:288
-namespace f4m_14230a4c0 {
-extern unsigned char DAT_142c4bb83[];
-void Scaleform_String_ctor(void*, void*);
-
-void* Render_Font_GetCharRanges(void* apArg1, void* apArg2)
-{
-    Scaleform_String_ctor(apArg2, DAT_142c4bb83);
-    return apArg2;
-}
-}   // namespace f4m_14230a4c0
-
 // @f4 0x14230a6f0
 // Scaleform::GFx::FontDataBound::GetCharRanges   gfx_fontresource.h:547
 namespace f4m_14230a700 {
@@ -6584,26 +6490,6 @@ namespace Scaleform
     }
 }
 }   // namespace f4m_14230a870
-
-// @f4 0x14230a8b0
-// Scaleform::Render::Font::GetCodePage   render_font.h:310
-namespace f4m_14230a8c0 {
-struct Record_14230a8c0
-{
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
-    unsigned int unk0c;
-    unsigned int unk10;
-    unsigned int unk14;
-    unsigned int unk18;
-    unsigned int unk1c;
-};
-unsigned int Render_Font_GetCodePage(const Record_14230a8c0* record)
-{
-    return record->unk1c & 0x300u;
-}
-}   // namespace f4m_14230a8c0
 
 // @f4 0x14230a930
 // Scaleform::GFx::Stream::GetFileName   gfx_stream.h:150
@@ -9172,15 +9058,6 @@ struct Obj {
 void* GFx_FontDataCompactedSwf_GetName(Obj* self) { return self->m_value; }
 }   // namespace f4m_14230bd20
 
-// @f4 0x14230bd20
-// Scaleform::Render::Font::GetNominalGlyphHeight   render_font.h:292
-namespace f4m_14230bd30 {
-float Render_Font_GetNominalGlyphHeight()
-{
-    return 1024.0f;
-}
-}   // namespace f4m_14230bd30
-
 // @f4 0x14230bd30
 // Scaleform::GFx::FontDataBound::GetNominalGlyphHeight   gfx_fontresource.h:551
 namespace f4m_14230bd40 {
@@ -9745,32 +9622,6 @@ float GFx_TextureGlyphData_GetTextureGlyphScale(const Object* object)
     return GFx_FontPackParams_GlyphBoundBox / (float)object->value010;
 }
 }   // namespace f4m_14230c0c0
-
-// @f4 0x14230c0f0
-// Scaleform::Render::Font::HasTextureGlyphs   render_font.h:295
-namespace f4m_14230c100 {
-class FUN_14230c100_Object
-{
-public:
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void* unknown058();
-};
-
-bool Render_Font_HasTextureGlyphs(FUN_14230c100_Object* object)
-{
-    return object->unknown058() != nullptr;
-}
-}   // namespace f4m_14230c100
 
 // @f4 0x14230c120
 // Scaleform::GFx::FontData::HasVectorOrRasterGlyphs   gfx_fontresource.h:289

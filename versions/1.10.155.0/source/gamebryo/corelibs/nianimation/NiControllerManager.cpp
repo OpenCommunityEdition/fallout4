@@ -9,22 +9,33 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nitarray.h"
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
+#include "gamebryo/corelibs/nimain/nitset.h"
+
+bool NiControllerManager::StopMorph(NiControllerSequence *pkSourceSequence, NiControllerSequence *pkDestSequence, float fEaseOutTime) {
+    pkSourceSequence->Deactivate(fEaseOutTime, true);
+    pkDestSequence->Deactivate(fEaseOutTime, true);
+    return true;
+}
 
 bool NiControllerManager::BlendFromPose(NiControllerSequence *pkSequence, const BSFixedString &kDestTextKey, float fDuration,
     int iPriority, NiControllerSequence *pkSequenceToSynchronize) {
-    NiControllerSequence * pkTempSequence = CreateTempBlendSequence(pkSequence, pkSequenceToSynchronize);
-    const char * element = kDestTextKey.QString();
+    NiControllerSequence *pkTempSequence = CreateTempBlendSequence(pkSequence, pkSequenceToSynchronize);
+    const char *element = kDestTextKey.QString();
     bool flag = pkTempSequence->StartBlend(pkSequence, fDuration, element, iPriority, 1.0f, 1.0f, 0);
     return flag;
 }
 
 bool NiControllerManager::BlendFromPose(NiControllerSequence *pkSequence, float fDestFrame, float fDuration, int iPriority,
     NiControllerSequence *pkSequenceToSynchronize) {
-    if (pkSequence->GetState() != NiControllerSequence::INACTIVE)
+    if (pkSequence->GetState())
         return false;
-    NiControllerSequence * pkTempSequence = CreateTempBlendSequence(pkSequence, pkSequenceToSynchronize);
+    NiControllerSequence *pkTempSequence = CreateTempBlendSequence(pkSequence, pkSequenceToSynchronize);
     bool flag = pkTempSequence->StartBlend(pkSequence, fDuration, fDestFrame, iPriority, 1.0f, 1.0f, 0);
     return flag;
+}
+
+bool NiControllerManager::StopBlendFromPose(NiControllerSequence *kSequenceName) {
+    return false;
 }
 
 bool NiControllerManager::Sum(NiControllerSequence *pkSourceSequence, NiControllerSequence *pkDestSequence, float fWeight,
@@ -36,10 +47,10 @@ bool NiControllerManager::Sum(NiControllerSequence *pkSourceSequence, NiControll
 }
 
 bool NiControllerManager::TargetIsRequiredType() const {
-    NiObjectNET * child = m_pkTarget;
+    NiObjectNET *child = m_pkTarget;
     if (!child)
         return false;
-    NiRTTI * pkTmp = const_cast<NiRTTI *>(child->GetRTTI());
+    NiRTTI *pkTmp = const_cast<NiRTTI *>(child->GetRTTI());
     if (!pkTmp)
         return false;
     do {
@@ -52,7 +63,7 @@ bool NiControllerManager::TargetIsRequiredType() const {
 
 namespace CreateNS_NiControllerManager {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiControllerManager::CreateObject();
 }
 
@@ -60,14 +71,27 @@ NiObject * Create() {
 
 void NiControllerManager::PostLinkObject(NiStream &kStream) {
     NiObject::PostLinkObject(kStream);
-    NiObjectNET * rsi = m_pkTarget;
+    NiObjectNET *rsi = m_pkTarget;
     unsigned int ui = 0;
     if (ui < m_kSequenceArray.GetSize()) {
         do {
-            NiControllerSequence * pkSequence = m_kSequenceArray.QBase()[ui];
+            NiControllerSequence *pkSequence = m_kSequenceArray.QBase()[ui];
             if (pkSequence)
                 pkSequence->StoreTargets(static_cast<NiAVObject *>(rsi));
-            ui = ui + 1;
+            ui += 1;
         } while (ui < m_kSequenceArray.GetSize());
     }
+}
+
+bool NiControllerManager::StopTransSourceSequence(float fEaseOutTime) {
+    unsigned int ui = 0;
+    if (m_kActiveSequences.GetSize() > 0) {
+        do {
+            NiControllerSequence *pkSequence = m_kActiveSequences.GetBase()[ui];
+            if (pkSequence->GetState() == NiControllerSequence::TRANSSOURCE)
+                pkSequence->Deactivate(fEaseOutTime, false);
+            ++ui;
+        } while (ui < m_kActiveSequences.GetSize());
+    }
+    return false;
 }

@@ -142,7 +142,6 @@
 "?ShouldUpdate@BSFadeNode@f4m_1427d1c20@@QEAA_NPEAVNiCamera@2@M@Z": "?ShouldUpdate@BSFadeNode@@QEAA_NPEAVNiCamera@@M@Z"
 },
 "6": {
-"??0BSShaderPropertyLightData@f4m_1427d2c80@@QEAA@XZ": "??0BSShaderPropertyLightData@@QEAA@XZ",
 "??0Builder@f4m_1427d2cc0@@QEAA@PEAUNode@1@PEAUEntryList@1@@Z": "??0DoBuildGeomArray@@QEAA@PEAVBSFadeNode@@PEAV?$BSTArray@UFlattenedGeometryData@BSFadeNode@@VBSTArrayHeapAllocator@@@@@Z",
 "??1BSFadeNode@f4m_1427d0a00@@UEAA@XZ": "??1BSFadeNode@@UEAA@XZ",
 "??_7BSFadeNode@f4m_1427d0a00@@6B@": "??_7BSFadeNode@@6B@",
@@ -209,15 +208,10 @@
 "?BSResource_EntryDB_Force@f4m_1427d2b60@@YAXPEAXPEAPEAX@Z": "?Force@?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@QEAA?AW4ErrorCode@2@AEBV?$RHandleType@V?$Entry@V?$NiPointer@VNiTexture@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSTextureDB@@@2@@2@@Z",
 "?BSResource_EntryDB_Force@f4m_1427d2b80@@YAXPEAX0@Z": "?Force@?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@QEAA?AW4ErrorCode@2@AEBV?$RHandleType@V?$Entry@V?$NiPointer@VNiTexture@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSTextureDB@@@2@@2@@Z",
 "?BSResource_Streamer_RescheduleEntry@f4m_1427d2ad0@@YAXPEAX0I@Z": "?RescheduleEntry@?$Streamer@V?$RHandleType@V?$Entry@V?$NiPointer@VNiTexture@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSTextureDB@@@2@@BSResource@@$0EAA@@BSResource@@QEAAXPEAV?$Entry@V?$NiPointer@VNiTexture@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@BSResource@@@2@I@Z",
-"?BSShaderPropertyLightData_dtor@f4m_1427d2e90@@YAXPEAUObject_1427d2e90@1@@Z": "??1BSShaderPropertyLightData@@QEAA@XZ",
 "?BSTAlignedHeapArrayAllocatorBase_Deallocate@f4m_1427d0a00@@YAXPEAUBSTAlignedHeapArrayAllocator@1@@Z": "?Deallocate@BSTAlignedHeapArrayAllocatorBase@@QEAAXXZ",
 "?BSTAlignedHeapArrayAllocatorBase_dtor@f4m_1427d0a00@@YAXPEAUBSTAlignedHeapArrayAllocator@1@@Z": "??1BSTAlignedHeapArrayAllocatorBase@@IEAA@XZ",
-"?BSTArrayBase_ctor@f4m_1427d2c80@@YAXPEAX@Z": "??0BSTArrayBase@@QEAA@XZ",
 "?BSTArrayBase_dtor@f4m_1427d0a00@@YAXPEAUBSTArrayBase@@@Z": "??1BSTArrayBase@@IEAA@XZ",
-"?BSTArrayBase_dtor@f4m_1427d2e90@@YAXPEAUBSTArrayBase@@@Z": "??1BSTArrayBase@@IEAA@XZ",
-"?BSTArrayHeapAllocator_ctor@f4m_1427d2c80@@YAXPEAX@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ",
 "?BSTArrayHeapAllocator_dtor@f4m_1427d0a00@@YAXPEAVBSTArrayHeapAllocator@@@Z": "??1BSTArrayHeapAllocator@@IEAA@XZ",
-"?BSTArrayHeapAllocator_dtor@f4m_1427d2e90@@YAXPEAVBSTArrayHeapAllocator@@@Z": "??1BSTArrayHeapAllocator@@IEAA@XZ",
 "?BSTArray_dtor@f4m_1427d0a00@@YAXPEAX@Z": "??1?$BSTArray@UFlattenedGeometryData@BSFadeNode@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
 "?BSTreeNode_ms_RTTI@f4m_1427d1870@@3DA": "?ms_RTTI@BSTreeNode@@2VNiRTTI@@B",
 "?CheckFlag_f@f4m_1427d2a90@@YA_NHH@Z": "?CheckFlag@@YA_NII@Z",

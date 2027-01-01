@@ -6030,21 +6030,6 @@ void* NiPointer_op_convert(FirstPointer* self)
 }
 }   // namespace f4m_140042be0
 
-// @f4 0x140042c20
-// BSTArrayIterator<BGSMod::Attachment::Mod const *>::operator*   bstarray.inl:1707
-namespace f4m_140042c20 {
-// Object whose first member is a pointer, returned as-is.
-struct PointerHolderC
-{
-    void* first;
-};
-
-void* BSTArrayIterator_op_times(PointerHolderC* self)
-{
-    return self->first;
-}
-}   // namespace f4m_140042c20
-
 // @f4 0x140042c30
 // BSTArrayIterator<`anonymous namespace'::ModDamageData>::operator*   bstarray.inl:1707
 namespace f4m_140042c30 {
@@ -6059,20 +6044,6 @@ void* BSTArrayIterator_op_times_2(FirstPointerD* object)
     return object->first;
 }
 }   // namespace f4m_140042c30
-
-// @f4 0x140042c60
-// BSTArrayIterator<BGSMod::Attachment::Mod const *>::operator++   bstarray.inl:1729
-namespace f4m_140042c60 {
-struct Object {
-    uintptr_t value;
-};
-
-uintptr_t BSTArrayIterator_op_increment(Object* obj)
-{
-    obj->value += 8;
-    return reinterpret_cast<uintptr_t>(obj);
-}
-}   // namespace f4m_140042c60
 
 // @f4 0x140042c70
 // BSTArrayIterator<`anonymous namespace'::ModDamageData>::operator++   bstarray.inl:1729
@@ -6349,42 +6320,6 @@ Property::Mod* Container::PropertyMods(unsigned int& arCount) const
 }
 }   // namespace f4m_140043a40
 
-// @f4 0x140043b80
-// BGSMod::Template::Item::QFullNameEditorOnly   bgsmod_template.h:224
-namespace f4m_140043b80 {
-// Class carrying a byte of flags at offset 0x37.
-
-class CFlags037
-{
-public:
-    unsigned char Template_Item_QFullNameEditorOnly();
-
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    char unk34;
-    char unk35;
-    char unk36;
-    unsigned char bit37_0 : 1;
-    unsigned char bit37_1 : 1;
-};
-
-unsigned char CFlags037::Template_Item_QFullNameEditorOnly()
-{
-    return bit37_1;
-}
-}   // namespace f4m_140043b80
-
 // @f4 0x140043b90
 // BSFadeNode::FlattenedGeometryData::QGeometry   bsfadenode.h:111
 namespace f4m_140043b90 {
@@ -6398,22 +6333,6 @@ void* BSFadeNode_FlattenedGeometryData_QGeometry(UnkObject* self) {
     return &self->unk10;
 }
 }   // namespace f4m_140043b90
-
-// @f4 0x140043c30
-// BGSInstanceNamingRulesForm::QInstanceNamingRules   bgsinstancenamingrulesform.h:54
-namespace f4m_140043c30 {
-struct Object_140043c30
-{
-    uint8_t unk00[0x8];
-    uint64_t value; // 0x08
-};
-
-// Returns the 64-bit field at offset 0x8.
-uint64_t BGSInstanceNamingRulesForm_QInstanceNamingRules(const Object_140043c30* object)
-{
-    return object->value;
-}
-}   // namespace f4m_140043c30
 
 // @f4 0x140043db0
 // RandomFloat0To1   bsrandom.h:91

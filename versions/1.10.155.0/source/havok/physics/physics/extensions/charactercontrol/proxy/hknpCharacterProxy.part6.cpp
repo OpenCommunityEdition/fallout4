@@ -1680,69 +1680,6 @@ hkObj* target_141a70280(hkObj* self, uint32_t flags) {
 }
 }   // namespace f4m_141a70280
 
-// @f4 0x141a70500
-// hkArrayBase<hknpCharacterProxy::ObjectInteraction>::_expandOne   hkarray.inl:361
-namespace f4m_141a70510 {
-// Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
-class hkMemoryAllocator;
-
-// Success or failure.  src: modding community (Buffout 4 PDB)
-enum hkResultEnum {
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
-
-// src: modding community (Buffout 4 PDB)
-struct hkResult {
-    hkResult(hkResultEnum value) : m_enum(value) {}
-
-    hkResultEnum m_enum;
-};
-
-// Havok's untyped array growth.  src: modding community (Buffout 4 PDB)
-struct hkArrayUtil {
-    // hkArrayUtil::_reserve  // src: modding community (Buffout 4 PDB)
-    static hkResult hkArrayUtil_reserve(hkMemoryAllocator& allocator, void* array, int requestedCapacity, int elementSize);
-    // hkArrayUtil::_reserveMore  // src: modding community (Buffout 4 PDB)
-    static void hkArrayUtil_reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
-};
-
-// src: RTTI (class key)
-class hknpCharacterProxy {
-public:
-    // class key unknown (no RTTI)
-    struct ObjectInteraction {
-        uint8_t data[0x30];  // src: reasoned (the size the code uses)
-    };
-};
-
-// The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    hkResult _reserve(hkMemoryAllocator& allocator, int n);
-    T& _expandOne(hkMemoryAllocator& allocator);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// Adds one item at the end (growing the block when full) and returns it.  src: modding community (Buffout 4 PDB)
-template <>
-hknpCharacterProxy::ObjectInteraction& hkArrayBase<hknpCharacterProxy::ObjectInteraction>::_expandOne(hkMemoryAllocator& allocator)
-{
-    if (m_size == getCapacity()) {
-        hkArrayUtil::hkArrayUtil_reserveMore(allocator, this, sizeof(hknpCharacterProxy::ObjectInteraction));
-    }
-    return m_data[m_size++];
-}
-}   // namespace f4m_141a70510
-
 // @f4 0x141a70550
 // hkArrayBase<hknpCharacterProxyInternals::TriggerHit>::_expandOne   hkarray.inl:361
 namespace f4m_141a70560 {
@@ -1785,47 +1722,6 @@ void Object_141a70860::hkSignal1_MemberSlot_call()
     callback(context);
 }
 }   // namespace f4m_141a70860
-
-// @f4 0x141a70b00
-// hkArray<hknpCharacterProxy::ObjectInteraction,hkContainerHeapAllocator>::expandOne   hkarray.h:351
-namespace f4m_141a70b10 {
-struct ArrayAllocator;
-extern ArrayAllocator hkContainerHeapAllocator_s_alloc;
-
-struct Vector4
-{
-    float x;
-    float y;
-    float z;
-    float w;
-};
-
-struct TransformRows
-{
-    Vector4 rows[3];
-};
-
-struct TransformArray
-{
-    TransformRows* entries;
-    int32_t count;
-    uint32_t capacityAndFlags;
-
-    TransformRows* hkArray_expandOne();
-};
-
-void hkArrayUtil_reserveMore(ArrayAllocator* allocator, TransformArray* array, int32_t elementSize);
-
-TransformRows* TransformArray::hkArray_expandOne()
-{
-    if (count == static_cast<int32_t>(capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, this, sizeof(TransformRows));
-
-    TransformRows* entry = &entries[count];
-    ++count;
-    return entry;
-}
-}   // namespace f4m_141a70b10
 
 // @f4 0x141a70b50
 // hkArray<hknpCharacterProxyInternals::TriggerHit,hkContainerHeapAllocator>::expandOne   hkarray.h:351

@@ -1,5 +1,7 @@
 #include "bsdevices/xprefsettings.h"
 #include "bsmain/xinisetting.h"
+#include "game/savegame/bgssaveloadmanager.h"
+#include "game/savegame/bgssaveloadmanager.local.h"
 
 SettingT<INISettingCollection> bAllowScriptedAutosave("bAllowScriptedAutosave:SaveGame", true);
 SettingT<INISettingCollection> bAllowScriptedForceSave("bAllowScriptedForceSave:SaveGame", true);
@@ -21,3 +23,19 @@ SettingT<INISettingCollection> bDownloadOldSaves("bDownloadOldSaves:SaveGame", t
 SettingT<INISettingCollection> bAsyncDownload("bUseAsyncDownload:SaveGame", false);
 SettingT<INISettingCollection> fSaveGameFadeInDuration("fSaveGameFadeInDuration:SaveGame", -1.0f);
 SettingT<INIPrefSettingCollection> fAutosaveEveryXMins("fAutosaveEveryXMins:SaveGame", 10.0f);
+
+bool SavefileMetadata::QModded() const {
+    return Modded;
+}
+
+void BGSSaveLoadThread::Shutdown() {
+    IsRunnning = false;
+}
+
+namespace LoadGameJob {
+
+Data::Data(BGSSaveLoadManager &arManager, const char *apFileName, int aDeviceID, unsigned int aOutputStats, bool aCheckForMods, bool abIgnoreMissingContent) : rManager(arManager), pFileName(apFileName), DeviceID(aDeviceID), OutputStats(aOutputStats), _CheckForMods(aCheckForMods), bIgnoreMissingContent(abIgnoreMissingContent), bResult(false) {}
+
+void Init() {}
+
+}  // namespace LoadGameJob

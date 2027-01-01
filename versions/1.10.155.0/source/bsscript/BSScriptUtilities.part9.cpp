@@ -6165,48 +6165,6 @@ void** Internal_CachedErrorMessageImpl_ctor_8(void** apThis, void* apValue)
 }
 }   // namespace f4m_142714ed0
 
-// @f4 0x142715010
-// BSScript::Internal::ReadableTypeTable::SaveTypeInfo::SaveTypeInfo   bsscriptutilities.cpp:544
-namespace f4m_142715020 {
-struct Object;
-
-struct Member8_Object
-{
-	char data[0x8];
-};
-
-struct Member28_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	unsigned int u0;
-	char pad04[0x4];
-	Member8_Object k8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned int u20;
-	char pad24[0x4];
-	Member28_Object k28;
-};
-
-void BSFixedString_ctor_2(void*);
-void BSTArrayBase_ctor(void*);
-
-Object* ReadableTypeTable_SaveTypeInfo_ctor(Object* apThis)
-{
-	apThis->u0 = 0;
-	BSFixedString_ctor_2(&apThis->k8);
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	BSTArrayBase_ctor(&apThis->k28);
-	return apThis;
-}
-}   // namespace f4m_142715020
-
 // @f4 0x1427154b0
 // BSScript::Internal::CachedErrorMessageImpl<<lambda_03f6be1707c4dadc1e6a4f21830461d0> >::~CachedErrorMessageImpl<<lambda_03f6be1707c4dadc1e6a4f21830461d0> >
 namespace f4m_1427154c0 {

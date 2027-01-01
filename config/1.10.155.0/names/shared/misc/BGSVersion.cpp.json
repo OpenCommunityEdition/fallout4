@@ -1,8 +1,6 @@
 {
 "2": {
 "?BGSVersion_GetTargetFileName@f4m_1401bd4d0@@YAPEBDXZ": "?GetTargetFileName@BGSVersion@@YAPEBDXZ",
-"?GetBuildConfiguration@f4m_1401bd4b0@@YAPEBDXZ": "?GetConfigName@BGSVersion@@YAPEBDXZ",
-"?GetBuildMachine@f4m_1401bd4a0@@YAPEBDXZ": "?GetCompName@BGSVersion@@YAPEBDXZ",
-"?GetBuildVersion@f4m_1401bd4c0@@YAPEBDXZ": "?GetVersionNumber@BGSVersion@@YAPEBDXZ"
+"?GetBuildConfiguration@f4m_1401bd4b0@@YAPEBDXZ": "?GetConfigName@BGSVersion@@YAPEBDXZ"
 }
 }

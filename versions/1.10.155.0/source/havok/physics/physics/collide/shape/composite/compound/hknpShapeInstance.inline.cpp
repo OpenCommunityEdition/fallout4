@@ -7,5 +7,12 @@ class __declspec(dllexport) hkVector4fComparison;
 #include "havok/common/base/math/vector/hkvector4fcomparison.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/physics/physics/collide/shape/hknpshape.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template void hkRefPtr<hknpShape const>::operator=(hknpShape const *);
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+#endif

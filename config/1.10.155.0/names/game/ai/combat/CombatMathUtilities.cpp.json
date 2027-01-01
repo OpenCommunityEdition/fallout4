@@ -632,8 +632,6 @@
 "??$CheckIntersection@V?$SweptShape@VCapsule@CombatMathUtilities@f4m_1409ad480@@@CombatMathUtilities@f4m_1409ad480@@V123@@CombatMathUtilities@f4m_1409ad480@@YA_NAEBV?$SweptShape@VCapsule@CombatMathUtilities@f4m_1409ad480@@@01@0@Z": "??$CheckIntersection@V?$SweptShape@VCapsule@CombatMathUtilities@@@CombatMathUtilities@@V12@@CombatMathUtilities@@YA_NAEBV?$SweptShape@VCapsule@CombatMathUtilities@@@0@0@Z",
 "??0?$SweptShape@VCylinder@CombatMathUtilities@f4m_1409891e0@@@CombatMathUtilities@f4m_1409891e0@@QEAA@AEBVCylinder@12@AEBVNiPoint3@2@_N@Z": "??0?$SweptShape@VCylinder@CombatMathUtilities@@@CombatMathUtilities@@QEAA@AEBVCylinder@1@AEBVNiPoint3@@_N@Z",
 "??0Box@CombatMathUtilities@f4m_1408c4520@@QEAA@AEBVNiPoint3@2@00M@Z": "??0Box@CombatMathUtilities@@QEAA@AEBVNiPoint3@@00M@Z",
-"?ActorState_IsAttackingFromCover@f4m_1409b2a20@@YAEPEAUObject@1@@Z": "?IsAttackingFromCover@ActorState@@QEBA_NXZ",
-"?ActorState_IsInEdgeCover@f4m_1409b2a50@@YA_NPEBURecord_1409b2a50@1@@Z": "?IsInEdgeCover@ActorState@@QEBA_NXZ",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?BGSSaveGameBuffer_SaveVariableSizedValue@f4m_1408c9e60@@YAXPEAXI@Z": "?SaveVariableSizedValue@BGSSaveGameBuffer@@QEAAXI@Z",
 "?BSPointerHandleManager_HandleManagerLock@f4m_142a72ae0@@3DA": "?HandleManagerLock@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1VBSReadWriteLock@@A",

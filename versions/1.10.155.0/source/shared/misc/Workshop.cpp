@@ -1,5 +1,22 @@
 #include "bsmain/xinisetting.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "shared/formcomponents/tesfullname.h"
+#include "shared/misc/workshop.h"
 #include "shared/misc/xgamesetting.h"
+#include "shared/tesforms/character/bgskeyword.h"
+#include "shared/tesforms/gameplay/bgsdefaultobject.h"
+#include "shared/tesforms/world/tesobjectcell.h"
+#include "shared/tesforms/world/tesworldspace.h"
+
+namespace Workshop { void ClearItemRecipeMaps(); }
+namespace Workshop { extern bool bMenuModeFlag; }
+namespace Workshop { extern float BuildTimer; }
+namespace Workshop { extern bool bSnapMode; }
+namespace Workshop { extern bool bConfirmingExit; }
+namespace Workshop { extern bool bCurrentItemFloating; }
+namespace Workshop { extern bool bCurrentItemIntersecting; }
+namespace Workshop { extern bool bAllAttachedSplinesValid; }
+extern BGSDefaultObject WorkshopEditorPowerGridKeywordObject;
 
 SettingT<GameSettingCollection> sWorkshopMenuBuildText("sWorkshopMenuBuildText", "BUILD WITH");
 SettingT<GameSettingCollection> sWorkshopMenuRepairText("sWorkshopMenuRepairText", "REPAIR WITH");
@@ -34,6 +51,12 @@ SettingT<INISettingCollection> fWorkshopShaderSolidBurstAmount("fWorkshopShaderS
 SettingT<INISettingCollection> fWorkshopDropProxyMaxZDelta("fWorkshopDropProxyMaxZDelta:Workshop", 1.0f);
 SettingT<INISettingCollection> fWorkshopItemWouldBeSnappedDistance("fWorkshopItemWouldBeSnappedDistance:Workshop", 8.0f);
 
+const char *GetFilterDisplayString(const BGSKeyword *apKeyword) {
+    if (apKeyword)
+        return TESFullName::GetFullName(apKeyword);
+    return "Misc";
+}
+
 }  // namespace
 
 SettingT<GameSettingCollection> fWorkshopWireMaxLength("fWorkshopWireMaxLength", 1100.0f);
@@ -51,6 +74,11 @@ SettingT<INISettingCollection> fPointInFrustumRadius("fPointInFrustumRadius:Work
 SettingT<GameSettingCollection> fMaxPushAwayDistance("fMaxPushAwayDistance", 1024.0f);
 SettingT<GameSettingCollection> fWorkshopBuildBaseTimer("fWorkshopBuildBaseTimer", 0.1f);
 SettingT<GameSettingCollection> fWorkshopBuildResourceTimer("fWorkshopBuildResourceTimer", 0.4f);
+
+bool CheckBuildTimer() {
+    return BuildTimer <= 0.0f;
+}
+
 SettingT<INISettingCollection> fItemRotationSpeed("fItemRotationSpeed:Workshop", 5.0f);
 SettingT<INISettingCollection> fItemHoldDistantSpeed("fItemHoldDistantSpeed:Workshop", 10.0f);
 SettingT<INISettingCollection> fSnapVerticalUnits("fSnapVerticalUnits:Workshop", 32.0f);
@@ -93,8 +121,25 @@ SettingT<INISettingCollection> fEffectShaderDrawCountPerGeometry("fEffectShaderD
 
 namespace Workshop {
 
+bool QCurrentItemFloating() {
+    return bCurrentItemFloating;
+}
+
+bool QCurrentItemIntersecting() {
+    return bCurrentItemIntersecting;
+}
+
+bool QAllAttachedSplinesValid() {
+    return bAllAttachedSplinesValid;
+}
+
 SettingT<INISettingCollection> fRecalculateResourcesMaxTime("fRecalculateResourcesMaxTime:Workshop", 0.5f);
 SettingT<INISettingCollection> fWorkshopShelterCheckHeight("fWorkshopShelterCheckHeight:Workshop", 500.0f);
+
+AutoItemRecipeMaps::~AutoItemRecipeMaps() {
+    ClearItemRecipeMaps();
+}
+
 SettingT<GameSettingCollection> sWorkshopScrapItemPrompt("sWorkshopScrapItemPrompt", "Scrap %s?");
 SettingT<GameSettingCollection> sWorkshopScrapPrompt("sWorkshopScrapPrompt", "Scrap?");
 SettingT<GameSettingCollection> sWorkshopStoreItemPrompt("sWorkshopStoreItemPrompt", "Store %s in the Workshop?");
@@ -106,6 +151,11 @@ SettingT<GameSettingCollection> sWorkshopCannotRepairItemPrompt("sWorkshopCannot
     "You do not have components to repair %s:");
 
 SettingT<INISettingCollection> fWorkshopShapeCastMinNormal("fWorkshopShapeCastMinNormal:Workshop", 0.8f);
+
+void ToggleSnapMode() {
+    bSnapMode = !bSnapMode;
+}
+
 SettingT<INISettingCollection> fWorkshopForwardCastMaxXYBound("fWorkshopForwardCastMaxXYBound:Workshop", 0.75f);
 SettingT<INISettingCollection> fWorkshopSupportedItemRayCastStart("fWorkshopSupportedItemRayCastStart:Workshop", 16.0f);
 SettingT<INISettingCollection> fWorkshopSupportedItemRayCastLength("fWorkshopSupportedItemRayCastLength:Workshop", 64.0f);
@@ -113,8 +163,34 @@ SettingT<INISettingCollection> fWorkshopSupportedItemBoundsMult("fWorkshopSuppor
 SettingT<INISettingCollection> fWorkshopThinItemCeilingCheckHeight("fWorkshopThinItemCeilingCheckHeight:Workshop", 16.0f);
 SettingT<GameSettingCollection> fPlayerOutsideBuildAreaTimerDuration("fPlayerOutsideBuildAreaTimerDuration", 5.0f);
 
+bool QConfirmingExit() {
+    return bConfirmingExit;
+}
+
+void IncrementSelectedNodeFormListSelection() {}
+
+ContextData::ContextData(const NiPoint3 &arLookPos, const NiPoint3 &arLookDir, float afZAngle, TESObjectCELL *apParentCell, TESWorldSpace *apWorldSpace) : LookPos(arLookPos), LookDir(arLookDir), fZAngle(afZAngle), pParentCell(apParentCell), pWorldSpace(apWorldSpace) {}
+
+ContextData::ContextData(const ContextData &arActor) : LookPos(arActor.LookPos), LookDir(arActor.LookDir), fZAngle(arActor.fZAngle), pParentCell(arActor.pParentCell), pWorldSpace(arActor.pWorldSpace) {}
+
 }  // namespace Workshop
 
 SettingT<INISettingCollection> bWorkshopItemCastSphere("bWorkshopItemCastSphere:Workshop", false);
 SettingT<INISettingCollection> bWorkshopEnableGridBasedSnapping("bWorkshopEnableGridBasedSnapping:Workshop", false);
 SettingT<INISettingCollection> fWorkshopSnapIntersectAdjust("fWorkshopSnapIntersectAdjust:Workshop", 8.0f);
+
+namespace Workshop {
+
+bool QIsInEditMode() {
+    return bMenuModeFlag;
+}
+
+}  // namespace Workshop
+
+namespace {
+
+BGSKeyword *GetEditorPowerGridKeyword() {
+    return static_cast<BGSKeyword *>(WorkshopEditorPowerGridKeywordObject.QForm());
+}
+
+}  // namespace

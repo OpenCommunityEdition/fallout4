@@ -24,6 +24,8 @@ template SettingT<INISettingCollection>::SettingT(char const *, char const *);
 template BSTArrayConstIterator<TESFile *>::~BSTArrayConstIterator();
 template bool BSTArrayConstIterator<TESFile *>::operator!=(BSTArrayConstIterator<TESFile *> const &) const;
 template BSFixedString const & BSTArray<BSFixedString, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template TESFile *const & BSTArrayConstIterator<TESFile *>::operator*() const;
+template BSTArrayConstIterator<TESFile *> & BSTArrayConstIterator<TESFile *>::operator++();
 template unsigned int BSTArray<BSFixedString, BSTArrayHeapAllocator>::Add(BSFixedString const &);
 template unsigned int BSTArray<BSFixedString, BSTArrayHeapAllocator>::AddUninitialized();
 template int BSStringT<char, 260, ::FixedLengthMemoryManagementPol>::SPrintF(char const *, ...);

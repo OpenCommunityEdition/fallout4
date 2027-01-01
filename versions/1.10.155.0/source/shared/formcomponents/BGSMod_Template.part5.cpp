@@ -2321,23 +2321,6 @@ void* BSStreamer_ScrapAllocator_QBuffer(void* const* self)
 }
 }   // namespace f4m_140052a40
 
-// @f4 0x140052a50
-// BGSMod::Template::Item::QDefault   bgsmod_template.h:253
-namespace f4m_140052a50 {
-struct Self140052a50 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; int f030; short f034; char f036;
-    unsigned char value;
-};
-
-// src: reasoned - low bit of the byte at 0x37
-bool Template_Item_QDefault(Self140052a50* self)
-{
-    if (self->value & 1)
-        return true;
-    return false;
-}
-}   // namespace f4m_140052a50
-
 // @f4 0x140052a60
 // BSStreamer::ScrapAllocator::QMaxSize   bsbasicstreamer.h:78
 namespace f4m_140052a60 {

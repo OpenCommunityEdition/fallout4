@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Perks.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) ReferenceCountedPerk;
+
 #include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -17,8 +19,10 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+template unsigned int BSTArray<ReferenceCountedPerk, BSTArrayHeapAllocator>::Add<BGSPerk *>(BGSPerk *);
 template void BSTArray<PerkRankData *, BSTArrayHeapAllocator>::ConstructItems<PerkRankData *const &>(unsigned int, unsigned int, PerkRankData *const &);
 template void BSTArray<BGSPerk *, BSTArrayHeapAllocator>::ConstructItems<BGSPerk *const &>(unsigned int, unsigned int, BGSPerk *const &);
+template void BSTArray<ReferenceCountedPerk, BSTArrayHeapAllocator>::ConstructItems<BGSPerk *>(unsigned int, unsigned int, BGSPerk *);
 template unsigned int Find<PerkRankData *, ArrayEqualFunctor<PerkRankData *, PerkRankData *>, BSTArrayHeapAllocator, PerkRankData *>(BSTArray<PerkRankData *, BSTArrayHeapAllocator> const &, PerkRankData *const &, unsigned int, ArrayEqualFunctor<PerkRankData *, PerkRankData *> const &);
 template unsigned int Find<BGSPerk *, ArrayEqualFunctor<BGSPerk *, BGSPerk *>, BSTArrayHeapAllocator, BGSPerk *>(BSTArray<BGSPerk *, BSTArrayHeapAllocator> const &, BGSPerk *const &, unsigned int, ArrayEqualFunctor<BGSPerk *, BGSPerk *> const &);
 template unsigned int Find<BGSPerk *, BSTArrayHeapAllocator, BGSPerk *>(BSTArray<BGSPerk *, BSTArrayHeapAllocator> const &, BGSPerk *const &, unsigned int);
@@ -51,6 +55,10 @@ template BGSPerk *& BSTArray<BGSPerk *, BSTArrayHeapAllocator>::operator[](unsig
 template BGSPerk *const & BSTArray<BGSPerk *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template ReferenceCountedPerk & BSTArray<ReferenceCountedPerk, BSTArrayHeapAllocator>::operator[](unsigned int);
 template ReferenceCountedPerk const & BSTArray<ReferenceCountedPerk, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template PerkRankData *& BSTArrayIterator<PerkRankData *>::operator*() const;
+template ReferenceCountedPerk & BSTArrayIterator<ReferenceCountedPerk>::operator*() const;
+template BSTArrayIterator<PerkRankData *> & BSTArrayIterator<PerkRankData *>::operator++();
+template BSTArrayIterator<ReferenceCountedPerk> & BSTArrayIterator<ReferenceCountedPerk>::operator++();
 template bool ArrayEqualFunctor<PerkRankData *, PerkRankData *>::operator()(PerkRankData *const &, PerkRankData *const &) const;
 template bool ArrayEqualFunctor<BGSPerk *, BGSPerk *>::operator()(BGSPerk *const &, BGSPerk *const &) const;
 template unsigned int BSTArray<PerkRankData *, BSTArrayHeapAllocator>::Add(PerkRankData *const &);
@@ -63,6 +71,7 @@ template void BSTArray<BGSPerk *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<ReferenceCountedPerk, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<PerkRankData *, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTArray<BGSPerk *, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
+template void BSTArray<ReferenceCountedPerk, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTArray<PerkRankData *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BGSPerk *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<ReferenceCountedPerk, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
@@ -79,6 +88,7 @@ template void BSTArray<BGSPerk *, BSTArrayHeapAllocator>::RemoveFast(unsigned in
 template void BSTArray<ReferenceCountedPerk, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template bool BSTArray<PerkRankData *, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template bool BSTArray<BGSPerk *, BSTArrayHeapAllocator>::SetSize(unsigned int);
+template bool BSTArray<ReferenceCountedPerk, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template BSTArrayIterator<PerkRankData *> BSTArray<PerkRankData *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<ReferenceCountedPerk> BSTArray<ReferenceCountedPerk, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<PerkRankData *> BSTArray<PerkRankData *, BSTArrayHeapAllocator>::end();

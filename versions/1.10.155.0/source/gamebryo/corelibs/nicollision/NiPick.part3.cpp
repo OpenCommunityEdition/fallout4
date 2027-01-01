@@ -416,63 +416,6 @@ NiPick::Results* NiPick::Results::NiPick_Results_ctor(uint32_t maxSize, uint32_t
 }
 }   // namespace f4m_141bdbc50
 
-// @f4 0x141bdbce0
-// NiPick::Record::~Record
-namespace f4m_141bdbcf0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
-
-// Two reference-counted pointers, at +0 and +0x30; NiPick_Record_dtor releases both, the one at +0x30 first.
-struct PointerPair_141bdbcf0
-{
-	NiPointer<NiRefObject> m_first;   // 00
-	void* m_unk08;                    // 08
-	void* m_unk10;                    // 10
-	void* m_unk18;                    // 18
-	void* m_unk20;                    // 20
-	void* m_unk28;                    // 28
-	NiPointer<NiRefObject> m_second;  // 30
-
-	void NiPick_Record_dtor();
-};
-
-void PointerPair_141bdbcf0::NiPick_Record_dtor()
-{
-	m_second.Release();
-	m_first.Release();
-}
-}   // namespace f4m_141bdbcf0
-
 // @f4 0x141bdbd30
 // NiPick::Results::~Results   nipick.inl:305
 namespace f4m_141bdbd40 {
@@ -520,71 +463,6 @@ void NiPick_Results_dtor(uint8_t *self)
     return;
 }
 }   // namespace f4m_141bdbd40
-
-// @f4 0x141bdbec0
-// NiPick::Record::`scalar deleting destructor'
-namespace f4m_141bdbed0 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    Object3* m0; // +0x0
-    uint8_t pad8[0x28];
-    Object2* m30; // +0x30
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1(int);
-    int m8; // +0x8
-};
-
-struct Object3
-{
-    virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
-};
-
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* NiPick_Record_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    if (apArg1->m30 != 0)
-    {
-        Object2* value = apArg1->m30;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m30->m8);
-        if (count0 == 0)
-        {
-            value->vf1(apArg2);
-        }
-    }
-    if (apArg1->m0 != 0)
-    {
-        Object3* value2 = apArg1->m0;
-        if (_InterlockedDecrement((long*)&apArg1->m0->m8) == 0)
-        {
-            value2->vf1();
-        }
-    }
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141bdbed0
 
 // @f4 0x141bdbf50
 // NiPick::Results::`scalar deleting destructor'

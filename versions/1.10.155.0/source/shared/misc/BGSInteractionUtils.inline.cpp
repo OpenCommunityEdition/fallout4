@@ -6,6 +6,7 @@ class __declspec(dllexport) NiTransform;
 class __declspec(dllexport) hknpSphereShape;
 class __declspec(dllexport) hknpConvexShape;
 class __declspec(dllexport) hknpShape;
+class __declspec(dllexport) hkcdVertex;
 class __declspec(dllexport) NiPoint3;
 class __declspec(dllexport) BSFurnitureMarker;
 class __declspec(dllexport) TESIdleForm;
@@ -64,6 +65,9 @@ class __declspec(dllexport) hkReferencedObject;
 #include "shared/tesforms/objects/bgsterminal.h"
 #include "shared/tesforms/objects/tesfurniture.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -212,6 +216,16 @@ template InteractionUtils::InteractionData & BSTArray<InteractionUtils::Interact
 template InteractionUtils::MarkerData & BSTArray<InteractionUtils::MarkerData, BSScrapArrayAllocator>::operator[](unsigned int);
 template SubgraphIdentifier const & BSTArray<SubgraphIdentifier, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template BSFurnitureMarker & BSTArray<BSFurnitureMarker, BSTArrayHeapAllocator>::operator[](unsigned int);
+template TESIdleForm const *const & BSTArrayConstIterator<TESIdleForm const *>::operator*() const;
+template BGSBehaviorRootData & BSTArrayIterator<BGSBehaviorRootData>::operator*() const;
+template CollectQualifyingIdlesHelperData & BSTArrayIterator<CollectQualifyingIdlesHelperData>::operator*() const;
+template InteractionUtils::EntryPoint & BSTArrayIterator<InteractionUtils::EntryPoint>::operator*() const;
+template InteractionUtils::MarkerData & BSTArrayIterator<InteractionUtils::MarkerData>::operator*() const;
+template BSTArrayConstIterator<TESIdleForm const *> & BSTArrayConstIterator<TESIdleForm const *>::operator++();
+template BSTArrayIterator<BGSBehaviorRootData> & BSTArrayIterator<BGSBehaviorRootData>::operator++();
+template BSTArrayIterator<CollectQualifyingIdlesHelperData> & BSTArrayIterator<CollectQualifyingIdlesHelperData>::operator++();
+template BSTArrayIterator<InteractionUtils::EntryPoint> & BSTArrayIterator<InteractionUtils::EntryPoint>::operator++();
+template BSTArrayIterator<InteractionUtils::MarkerData> & BSTArrayIterator<InteractionUtils::MarkerData>::operator++();
 template bool ArrayEqualFunctor<SubgraphIdentifier, SubgraphIdentifier>::operator()(SubgraphIdentifier const &, SubgraphIdentifier const &) const;
 template BSPathingCell * BSTSmartPointerIntrusiveRefCount<BSPathingCell>::Acquire(BSPathingCell *);
 template unsigned int BSTArray<IKeywordFormBase const *, BSScrapArrayAllocator>::Add(IKeywordFormBase const *const &);
@@ -294,6 +308,7 @@ template void hkMxVectorf<4>::setSelect(hkMxMaskf<4> const &, hkMxVectorf<4> con
 template void hkMxSinglef<4>::setVector(hkVector4f const &);
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 template unsigned int AddUnique<TESIdleForm const *, BSScrapArrayAllocator>(BSTArray<TESIdleForm const *, BSScrapArrayAllocator> &, TESIdleForm const *const &);
 template unsigned int Find<TESIdleForm const *, ArrayEqualFunctor<TESIdleForm const *, TESIdleForm const *>, BSScrapArrayAllocator, TESIdleForm const *>(BSTArray<TESIdleForm const *, BSScrapArrayAllocator> const &, TESIdleForm const *const &, unsigned int, ArrayEqualFunctor<TESIdleForm const *, TESIdleForm const *> const &);
 template unsigned int Find<TESIdleForm const *, BSScrapArrayAllocator, TESIdleForm const *>(BSTArray<TESIdleForm const *, BSScrapArrayAllocator> const &, TESIdleForm const *const &);
@@ -301,6 +316,8 @@ template BSTArrayIterator<TESIdleForm const *>::BSTArrayIterator(TESIdleForm con
 template BSTArrayIterator<TESIdleForm const *>::~BSTArrayIterator();
 template TESIdleForm const *const & BSTArray<TESIdleForm const *, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template CollectQualifyingIdlesHelperData & BSTArray<CollectQualifyingIdlesHelperData, BSScrapArrayAllocator>::operator[](unsigned int);
+template TESIdleForm const *& BSTArrayIterator<TESIdleForm const *>::operator*() const;
+template BSTArrayIterator<TESIdleForm const *> & BSTArrayIterator<TESIdleForm const *>::operator++();
 template bool ArrayEqualFunctor<TESIdleForm const *, TESIdleForm const *>::operator()(TESIdleForm const *const &, TESIdleForm const *const &) const;
 template void BSTArray<InteractionUtils::InteractionData, BSScrapArrayAllocator>::Remove(unsigned int, unsigned int);
 template BSTArrayIterator<TESIdleForm const *> BSTArray<TESIdleForm const *, BSScrapArrayAllocator>::begin();

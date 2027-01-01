@@ -18352,44 +18352,6 @@ extern "C" int lambda_9f6bf713_op_call(void** self, void** other)
 }
 }   // namespace f4m_140e88510
 
-// @f4 0x140e889a0
-// BSTArray<SubGraphIdleRootData,BSTArrayHeapAllocator>::ConstructItems<SubgraphIdentifier const &,BSFixedString const &,bool>   bstarray.inl:1380
-namespace f4m_140e889b0 {
-struct SubgraphIdentifier { size_t identifier; };
-class BSFixedString;
-extern void BSFixedString_ctor_3(BSFixedString*, const BSFixedString&) throw();
-class BSFixedString {
-    const char* data;
-public:
-    BSFixedString(const BSFixedString& other) { BSFixedString_ctor_3(this, other); }
-};
-
-struct SubGraphIdleRootData {
-    SubgraphIdentifier subGraphID;
-    BSFixedString idleRootName;
-    signed char count, activeCount;
-    bool forFirstPerson;
-
-    SubGraphIdleRootData(const SubgraphIdentifier& id, const BSFixedString& name, bool firstPerson)
-        : subGraphID(id), idleRootName(name), count(0), activeCount(0), forFirstPerson(firstPerson) {}
-};
-
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
-    template<class P0, class P1, class P2>
-    void ConstructItems(unsigned aiStartIndex, unsigned aiCount, P0 aP0, P1 aP1, P2 aP2);
-};
-
-template<> template<>
-// src: PC_PDB_2019 0x140e889b0
-void BSTArray<SubGraphIdleRootData, BSTArrayHeapAllocator>::ConstructItems<const SubgraphIdentifier&, const BSFixedString&, bool>(
-    unsigned aiStartIndex, unsigned aiCount, const SubgraphIdentifier& aP0, const BSFixedString& aP1, bool aP2)
-{
-    SubGraphIdleRootData* next = static_cast<SubGraphIdleRootData*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) SubGraphIdleRootData(aP0, aP1, aP2);
-}
-}   // namespace f4m_140e889b0
-
 // @f4 0x140e88a70
 // BSTObjectArena<BSClothExtraData *,BSTObjectArenaScrapAlloc,32>::CopyTo<BSTArrayHeapAllocator>   bstobjectarena.h:259
 namespace f4m_140e88a80 {
@@ -21016,31 +20978,6 @@ Object* SitSleepUtilData_ctor(Object* apThis)
 }
 }   // namespace f4m_140e8b9a0
 
-// @f4 0x140e8b9c0
-// SubGraphIdleRootData::SubGraphIdleRootData   aiprocesspriv.h:125
-namespace f4m_140e8b9d0 {
-struct BSFixedString_FUN_141b41d70 {
-    BSFixedString_FUN_141b41d70(const BSFixedString_FUN_141b41d70& source) throw();
-    const char* value;
-};
-
-struct Entry_FUN_140e8b9d0 {
-    Entry_FUN_140e8b9d0(void* const& object, const BSFixedString_FUN_141b41d70& name, uint8_t flags) throw();
-
-    void* object;
-    BSFixedString_FUN_141b41d70 name;
-    uint8_t countLow;
-    uint8_t countHigh;
-    uint8_t flags;
-};
-
-Entry_FUN_140e8b9d0::Entry_FUN_140e8b9d0(void* const& object, const BSFixedString_FUN_141b41d70& name,
-                                       uint8_t flags) throw()
-    : object(object), name(name), countLow(0), countHigh(0), flags(flags)
-{
-}
-}   // namespace f4m_140e8b9d0
-
 // @f4 0x140e8bcf0
 // BSTEventSource<ActorInventoryEvent>::~BSTEventSource<ActorInventoryEvent>
 namespace f4m_140e8bd00 {
@@ -21253,87 +21190,6 @@ void* HitData_op_assign(void* apThis)
 	return apThis;
 }
 }   // namespace f4m_140e8c3a0
-
-// @f4 0x140e8c600
-// BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles>::operator*   bsqueuedresourcecollection.h:300
-namespace f4m_140e8c610 {
-// BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles>::operator*
-// src: PC_PDB_2019 0x140e8c610
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void* Allocate(unsigned __int64 auiSize, unsigned int auiAlignment, bool abAligned) throw();
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence) throw();
-};
-
-extern char DAT_1438cc980[];        // cbuffer
-extern unsigned int DAT_1438cce00;  // uiinitFence
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (DAT_1438cce00 != 2)
-        UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    return *(MemoryManager*)DAT_1438cc980;
-}
-
-enum IO_TASK_PRIORITY {};
-class QueuedFile;
-
-namespace AnimationSystemUtils {
-class TESModelAndAnimationHandles
-{
-public:
-    TESModelAndAnimationHandles(IO_TASK_PRIORITY aePriority, QueuedFile* apParent) throw();
-    virtual ~TESModelAndAnimationHandles();
-    char pad08[0x28];
-    volatile long iRefCount; // +0x30
-    char pad34[0xac];
-};
-}
-
-template <class T> class BSTSmartPointer
-{
-public:
-    BSTSmartPointer& operator=(T* apPtr)
-    {
-        T* pOld = pPtr;
-        if (apPtr != pOld)
-        {
-            if (apPtr)
-                _InterlockedIncrement(&apPtr->iRefCount);
-            pPtr = apPtr;
-            if (pOld && _InterlockedDecrement(&pOld->iRefCount) == 0)
-                delete pOld;
-        }
-        return *this;
-    }
-    T& operator*() const { return *pPtr; }
-    operator T*() const { return pPtr; }
-    T* pPtr;
-};
-
-template <class T> class BSAutoQueuedResourceCollection
-{
-public:
-    virtual ~BSAutoQueuedResourceCollection();
-    T& operator*();
-    BSTSmartPointer<T> spResource;  // +0x08
-    QueuedFile* pParent;            // +0x10
-    IO_TASK_PRIORITY ePriority;     // +0x18
-};
-
-template <> AnimationSystemUtils::TESModelAndAnimationHandles& BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles>::operator*()
-{
-    if (!spResource)
-    {
-        void* pMemory = MemoryManager::GetSingleton().Allocate(sizeof(AnimationSystemUtils::TESModelAndAnimationHandles), 0, false);
-        spResource = new (pMemory) AnimationSystemUtils::TESModelAndAnimationHandles(ePriority, pParent);
-    }
-    return *spResource;
-}
-}   // namespace f4m_140e8c610
 
 // @f4 0x140e8c800
 // `anonymous namespace'::DamageRootNodeSetter::operator()   aiprocess_middlehigh.cpp:5891

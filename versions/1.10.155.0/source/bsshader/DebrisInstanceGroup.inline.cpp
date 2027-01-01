@@ -3,6 +3,7 @@
 namespace NVFlex { class __declspec(dllexport) DebrisInstanceGroup; }
 namespace NVFlex { class __declspec(dllexport) DebrisInstanceNode; }
 class __declspec(dllexport) NiAVObject;
+namespace NVFlex { class __declspec(dllexport) DebrisInstanceGroupPass; }
 
 #include <functional>
 #include <xmemory0>
@@ -10,6 +11,7 @@ class __declspec(dllexport) NiAVObject;
 #include "bscore/bstalignedheaparrayallocator.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bsgraphics/win32/bsgraphicsrenderer_win32.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsshader/bsshaderproperty.h"
@@ -70,6 +72,11 @@ template bool NiPointer<NVFlex::DebrisInstanceNode>::operator==(NVFlex::DebrisIn
 template bool BSTArrayConstIterator<NiPointer<NVFlex::DebrisInstanceNode>>::operator!=(BSTArrayConstIterator<NiPointer<NVFlex::DebrisInstanceNode>> const &) const;
 template NVFlex::DebrisData const & BSTArray<NVFlex::DebrisData, BSTAlignedHeapArrayAllocator<16>::Allocator>::operator[](unsigned int) const;
 template NiPointer<NVFlex::DebrisInstanceNode> const & BSTArray<NiPointer<NVFlex::DebrisInstanceNode>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template NVFlex::DebrisInstanceData * NiPointer<NVFlex::DebrisInstanceData>::operator->() const;
+template NVFlex::DebrisInstanceGroupPass * NiPointer<NVFlex::DebrisInstanceGroupPass>::operator->() const;
+template NiPointer<NVFlex::DebrisInstanceNode> & BSTArrayIterator<NiPointer<NVFlex::DebrisInstanceNode>>::operator*() const;
+template NVFlex::DebrisInstanceNode & NiPointer<NVFlex::DebrisInstanceNode>::operator*() const;
+template BSTArrayIterator<NiPointer<NVFlex::DebrisInstanceNode>> & BSTArrayIterator<NiPointer<NVFlex::DebrisInstanceNode>>::operator++();
 template bool ArrayEqualFunctor<NiPointer<NVFlex::DebrisInstanceNode>, NVFlex::DebrisInstanceNode *>::operator()(NiPointer<NVFlex::DebrisInstanceNode> const &, NVFlex::DebrisInstanceNode *const &) const;
 template BSShaderProperty::RenderPassArray * std::_Func_class<BSShaderProperty::RenderPassArray *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::operator()() const;
 template void std::_Func_class<void, unsigned int, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::operator()(unsigned int) const;

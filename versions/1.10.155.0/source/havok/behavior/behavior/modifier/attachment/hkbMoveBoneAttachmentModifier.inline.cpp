@@ -7,6 +7,8 @@ class __declspec(dllexport) hkbMoveBoneAttachmentModifier;
 #include "havok/source/animation/animation/rig/hkaboneattachment.h"
 #include "havok/source/behavior/behavior/character/hkbcharacter.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/types/geometry/localframe/hklocalframe.h"
+#include "havok/source/common/base/types/hkrefptr.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -16,4 +18,5 @@ template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template hkaBoneAttachment *const & hkArrayBase<hkaBoneAttachment *>::operator[](int) const;
+template hkLocalFrame * hkRefPtr<hkLocalFrame>::operator->() const;
 template struct Emit<const hkArray<hkaBoneAttachment *, hkContainerHeapAllocator> & (hkbCharacter::*)() const, &hkbCharacter::getBoneAttachments>;

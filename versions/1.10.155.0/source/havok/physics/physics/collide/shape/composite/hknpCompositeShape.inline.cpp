@@ -1,10 +1,12 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpCompositeShape.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hknpCompositeShape;
+class __declspec(dllexport) hkStringBuf;
 
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/string/hkstringbuf.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
@@ -43,3 +45,7 @@ template void hkArrayBase<unsigned short>::pushBackUnchecked(unsigned short cons
 template hkResult hkArray<unsigned short, hkContainerHeapAllocator>::reserve(int);
 template hkResult hkArray<hknpSparseCompactMapUtil::Entry, hkContainerHeapAllocator>::reserve(int);
 template void hkArray<char, hkContainerTempAllocator>::setSize(int);
+
+#ifdef BETAVERSION
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
+#endif

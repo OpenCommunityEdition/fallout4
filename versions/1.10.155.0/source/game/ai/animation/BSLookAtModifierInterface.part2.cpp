@@ -269,43 +269,6 @@ bool lambda_30aa7e06(void* const& item)
 }
 }   // namespace f4m_140834c40
 
-// @f4 0x140834d00
-// BSLookAtModifierInterface::`scalar deleting destructor'
-namespace f4m_140834d10 {
-// BSLookAtModifierInterface // src: PDB 1.10.155
-struct BSLookAtModifierInterface
-{
-    const void **__vftable;
-};
-
-extern const void *DAT_142d074f8[]; // vtable
-extern BSLookAtModifierInterface *DAT_145a590b0; // singleton instance ptr
-extern unsigned char DAT_1438cc980[]; // MemoryManager buffer
-extern unsigned int DAT_1438cce00; // MemoryManager init fence
-
-// Callees
-void BSILookAtModifierSingleton_dtor(BSLookAtModifierInterface *thisPtr); // BSILookAtModifierSingleton::~BSILookAtModifierSingleton
-void MemoryManager_UpdateInitState(unsigned char *buffer, unsigned int *fence); // MemoryManager::UpdateInitState
-void MemoryManager_Deallocate(unsigned char *buffer, BSLookAtModifierInterface *ptr, int zero); // MemoryManager::Deallocate
-
-// Scalar deleting destructor for BSLookAtModifierInterface // src: PDB 1.10.155
-BSLookAtModifierInterface *BSLookAtModifierInterface_scalar_deleting_destructor(BSLookAtModifierInterface *thisPtr, int flags)
-{
-    thisPtr->__vftable = DAT_142d074f8;
-    DAT_145a590b0 = nullptr;
-    BSILookAtModifierSingleton_dtor(thisPtr);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, thisPtr, 0);
-    }
-    return thisPtr;
-}
-}   // namespace f4m_140834d10
-
 // @f4 0x142a6e2f0
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142a6e300 {

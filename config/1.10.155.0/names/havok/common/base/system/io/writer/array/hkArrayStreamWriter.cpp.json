@@ -30,7 +30,6 @@
 "?hkString_memCpy@f4m_1418e2bf0@@YAXPEAXPEBXH@Z": "?memCpy@hkString@@YAXPEAXPEBXH@Z",
 "?hkString_memCpy@f4m_1418e2ef0@@YAXPEAXPEBXH@Z": "?memCpy@hkString@@YAXPEAXPEBXH@Z",
 "?init_hkArrayStreamWriterClass@f4m_142ae3010@@YAXXZ": "`dynamic initializer for 'hkArrayStreamWriterClass''",
-"?isOk@hkMemoryTrackStreamReader@f4m_1418e3780@@UEBA?AUhkBool@2@XZ": "?isOk@hkMemoryTrackStreamReader@@UEBA?AVhkBool@@XZ",
 "?read@hkMemoryTrack@f4m_1418e2ef0@@QEAAXPEAXH@Z": "?read@hkMemoryTrack@@QEAAXPEAXH@Z",
 "?read@hkMemoryTrack@f4m_1418e30a0@@QEAAXPEAXH@Z": "?read@hkMemoryTrack@@QEAAXPEAXH@Z",
 "?read@hkMemoryTrackStreamReader@f4m_1418e30a0@@UEAAHPEAXH@Z": "?read@hkMemoryTrackStreamReader@@UEAAHPEAXH@Z",

@@ -7,6 +7,9 @@
 #include "havok/common/base/types/hktrait.h"
 #include "havok/common/internal/convexhull/hkplaneequationutil.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template void hkArrayUtil::constructWithCopy<hkPlaneEquationUtil::IntersectionPoint>(hkPlaneEquationUtil::IntersectionPoint *, int, hkPlaneEquationUtil::IntersectionPoint const &, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithCopy<hkPlaneEquationUtil::VisitedEdge>(hkPlaneEquationUtil::VisitedEdge *, int, hkPlaneEquationUtil::VisitedEdge const &, hkTrait::TraitBool<0>);
@@ -43,3 +46,8 @@ template int hkArrayBase<hkPlaneEquationUtil::IntersectionPoint>::getSize() cons
 template void hkArray<hkPlaneEquationUtil::IntersectionPoint, hkContainerHeapAllocator>::pushBack(hkPlaneEquationUtil::IntersectionPoint const &);
 template void hkArray<hkPlaneEquationUtil::VisitedEdge, hkContainerHeapAllocator>::pushBack(hkPlaneEquationUtil::VisitedEdge const &);
 template void hkArray<hkPlaneEquationUtil::hkpPlaneEqnIndexPair, hkContainerHeapAllocator>::pushBack(hkPlaneEquationUtil::hkpPlaneEqnIndexPair const &);
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+#endif

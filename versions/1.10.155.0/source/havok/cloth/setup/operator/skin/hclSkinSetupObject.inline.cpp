@@ -13,6 +13,7 @@ class __declspec(dllexport) hclSkinOperator;
 #endif
 
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "havok/cloth/cloth/operator/bonespaceskin/hclbonespaceskinpnoperator.h"
 #include "havok/cloth/cloth/operator/bonespaceskin/hclbonespaceskinpntboperator.h"
 #include "havok/cloth/cloth/operator/bonespaceskin/hclbonespaceskinpntoperator.h"
@@ -33,6 +34,10 @@ class __declspec(dllexport) hclSkinOperator;
 #endif
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+float (*phkMath_sqrt)(const float) = &hkMath::sqrt;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+float (*phkMath_fabs)(const float) = &hkMath::fabs;
 template void hkArrayUtil::construct<char const *>(char const **, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<signed char>(signed char *, int, signed char const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<hclSkinOperator::BoneInfluence>(hclSkinOperator::BoneInfluence *, int, hclSkinOperator::BoneInfluence const &, hkTrait::TraitBool<0>);

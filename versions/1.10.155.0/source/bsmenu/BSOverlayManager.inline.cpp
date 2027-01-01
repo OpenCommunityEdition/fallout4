@@ -27,6 +27,7 @@ template BSTArrayConstIterator<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIn
 template BSTArrayIterator<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>>::BSTArrayIterator(BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount> *);
 template BSTArrayIterator<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>>::BSTArrayIterator(BSTArrayIterator<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>> const &);
 template BSTArrayIterator<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>>::BSTArrayIterator();
+template BSTSingletonSDM<BSOverlayManager, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<BSOverlayManager, BSTSingletonSDMOpStaticBuffer<BSOverlayManager>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BSOverlayManager>::BSTSingletonSDMOpStaticBuffer();
 template BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount> const &);
@@ -40,6 +41,9 @@ template BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount> const
 template bool BSTArrayConstIterator<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>>::operator==(BSTArrayConstIterator<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>> const &) const;
 template BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount> & BSTArray<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount> const & BSTArray<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount> & BSTArrayIterator<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>>::operator*() const;
+template BSTArrayIterator<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>> & BSTArrayIterator<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>>::operator++();
+template BSTArrayIterator<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>> & BSTArrayIterator<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>>::operator--();
 template bool ArrayEqualFunctor<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>, BSGUIOverlay *>::operator()(BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount> const &, BSGUIOverlay *const &) const;
 template bool ArrayEqualFunctor<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>>::operator()(BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount> const &, BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount> const &) const;
 template unsigned int BSTArray<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Add(BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount> const &);

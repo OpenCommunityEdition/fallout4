@@ -1431,25 +1431,6 @@ extern "C" BSTSmallArray_14253d770* BSTArray_ctor_2(BSTSmallArray_14253d770* sel
 }
 }   // namespace f4m_14253d770
 
-// @f4 0x14253d7d0
-// BSTArray<MovementPlannerAgentReturnDataSmallDelta,BSTAlignedScrapArrayAllocator<16>::Allocator>::BSTArray<MovementPlannerAgentReturnDataSmallDelta,BSTAlignedScrapArrayAllocator<16>::Allocator>   bstarray.inl:56
-namespace f4m_14253d7e0 {
-extern void BSTArrayBase_ctor(BSTArrayBase*);
-extern const void* const DAT_14302e0d8[];
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
-extern void BSTAlignedScrapArrayAllocatorBase_ctor(void*);
-
-// src: REASONED initializes the array and reserves storage with the allocator identified by RTTI.
-uint8_t* InitializeAlignedScrapArrayFor80ByteEntries(uint8_t* fields, uint32_t count) {
-    BSTAlignedScrapArrayAllocatorBase_ctor(fields);
-    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x18);
-    BSTArrayBase_ctor(entries);
-    const void* callback[] = {DAT_14302e0d8, fields};
-    BSTArrayBase_InitialReserve(entries, callback, count, 0x80);
-    return fields;
-}
-}   // namespace f4m_14253d7e0
-
 // @f4 0x14253d870
 // BSTSmallArray<`anonymous namespace'::VelocitySample,10>::BSTSmallArray<`anonymous namespace'::VelocitySample,10>   bstsmallarray.inl:141
 namespace f4m_14253d880 {
@@ -1693,64 +1674,6 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterMovementArbiterCreator_scalar_de
 }
 }   // namespace f4m_14253e150
 
-// @f4 0x14253e1e0
-// IMovementAgentDataTracker<IMovementPlannerAgent,MovementPlannerAgentReturnDataSmallDelta>::`scalar deleting destructor'
-namespace f4m_14253e1f0 {
-// The event sink's virtual table.
-extern const void* const DAT_1430338f8[];
-
-extern int DAT_1438cce00;
-extern uint64_t DAT_1438cc980;
-
-struct TriggerEnterEventSink
-{
-    const void* const* vtable; // 0x00
-};
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, TriggerEnterEventSink* object, int mode);
-
-void* IMovementAgentDataTracker_scalar_deleting_destructor(TriggerEnterEventSink* sink, uint32_t flags)
-{
-    sink->vtable = DAT_1430338f8;
-
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, sink, 0);
-    }
-    return sink;
-}
-}   // namespace f4m_14253e1f0
-
-// @f4 0x14253e230
-// MovementAgentNullTracker<IMovementPlannerAgent,MovementPlannerAgentReturnDataSmallDelta>::`scalar deleting destructor'
-namespace f4m_14253e240 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-extern uint8_t DAT_1430338f8[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* MovementAgentNullTracker_scalar_deleting_destructor(void** self, uint32_t flags) {
-    *self = DAT_1430338f8;
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_14253e240
-
 // @f4 0x14253e280
 // VisitReturnData<BSTSmartPointer<IMovementParameters,BSTSmartPointerIntrusiveRefCount>,BSTAlignedScrapArrayAllocator<16>::Allocator>::`scalar deleting destructor'
 namespace f4m_14253e290 {
@@ -1845,39 +1768,6 @@ void* WeightedModifierVisitor<NiPoint3>::VisitReturnData_scalar_deleting_destruc
 	return this;
 }
 }   // namespace f4m_14253e330
-
-// @f4 0x14253e460
-// IMovementPlannerSetArbitration::`scalar deleting destructor'
-namespace f4m_14253e470 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// The base class destructor, called on this object.
-void IMovementInterface_dtor(void* object);
-
-// src: RTTI (IMovementPlannerSetArbitration, vtable slot 0 is its scalar deleting destructor)
-class IMovementPlannerSetArbitration
-{
-public:
-	virtual ~IMovementPlannerSetArbitration() { IMovementInterface_dtor(this); }
-
-	void* IMovementPlannerSetArbitration_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* IMovementPlannerSetArbitration::IMovementPlannerSetArbitration_scalar_deleting_destructor(unsigned int flags)
-{
-	this->IMovementPlannerSetArbitration::~IMovementPlannerSetArbitration();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_14253e470
 
 // @f4 0x14253e4c0
 // MovementPlannerAgent::`scalar deleting destructor'
@@ -2015,20 +1905,6 @@ uint32_t SmallRecordArray::BSTArray_AddUninitialized()
     return AddUninitialized(functor, capacity, 12);
 }
 }   // namespace f4m_14253e6f0
-
-// @f4 0x14253e720
-// BSTArray<MovementPlannerAgentReturnDataSmallDelta,BSTAlignedScrapArrayAllocator<16>::Allocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_14253e730 {
-extern const void* const DAT_14302e0d8[];
-
-// src: REASONED grows the array using the allocator identified by RTTI and returns the new entry index.
-uint32_t AppendAlignedScrapEntryOfSize80(uint8_t* fields) {
-    uint32_t capacity = *reinterpret_cast<uint32_t*>(fields + 0x10);
-    const void* callback[] = {DAT_14302e0d8, fields};
-    return reinterpret_cast<BSTArrayBase*>(fields + 0x18)->AddUninitialized(
-        *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(callback), capacity, 0x80);
-}
-}   // namespace f4m_14253e730
 
 // @f4 0x14253e870
 // BSTArray<`anonymous namespace'::VelocitySample,BSTSmallArrayHeapAllocator<120> >::Clear   bstarray.inl:1188
@@ -2586,89 +2462,6 @@ bool ReserveInlineArrayForCByteEntries(uint8_t* fields, uint32_t count) {
 }
 }   // namespace f4m_14253ec90
 
-// @f4 0x14253ecc0
-// BSTArray<MovementPlannerAgentReturnDataSmallDelta,BSTAlignedScrapArrayAllocator<16>::Allocator>::InitialReserve   bstarray.inl:1486
-namespace f4m_14253ecd0 {
-extern const void* const DAT_14302e0d8[];
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
-
-// src: REASONED reserves the requested capacity using the allocator identified by RTTI.
-bool ReserveAlignedScrapArrayFor80ByteEntries(uint8_t* fields, uint32_t count) {
-    const void* callback[] = {DAT_14302e0d8, fields};
-    return BSTArrayBase_InitialReserve(reinterpret_cast<BSTArrayBase*>(fields + 0x18), callback, count, 0x80);
-}
-}   // namespace f4m_14253ecd0
-
-// @f4 0x14253ed70
-// BSTSingletonImplicit<MovementAgentNullTracker<IMovementPlannerAgent,MovementPlannerAgentReturnDataSmallDelta> >::QInstance   bstsingleton.h:412
-namespace f4m_14253ed80 {
-extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
-
-struct StaticObject {
-    void* vtable;
-};
-
-extern int DAT_146594c74;
-extern uint32_t DAT_146594c80;
-extern StaticObject DAT_146594c78;
-extern char DAT_143033910;
-extern void QInstance_10_destroy_instance();
-
-void atexit_f(void (*function)());
-
-static inline int BeginInit(int* flag)
-{
-    int state = *flag;
-    if (state != 2) {
-        state = _InterlockedCompareExchange(reinterpret_cast<long*>(flag), 1, 0);
-        if (state == 1) {
-            unsigned int tries = 0;
-            do {
-                unsigned long delay;
-                if (tries < 10000) {
-                    ++tries;
-                    delay = 0;
-                } else {
-                    delay = 1;
-                }
-                Sleep(delay);
-                state = *flag;
-            } while (state == 1);
-        }
-    }
-    return state;
-}
-
-// Returns a lazily constructed static object, guarded by a spin-wait initialisation flag.
-StaticObject* BSTSingletonImplicit_QInstance()
-{
-    int state = BeginInit(&DAT_146594c74);
-    if ((DAT_146594c80 & 1) == 0) {
-        DAT_146594c80 |= 1;
-        DAT_146594c78.vtable = &DAT_143033910;
-        atexit_f(QInstance_10_destroy_instance);
-    }
-    if (state == 0) {
-        _mm_mfence();
-        DAT_146594c74 = 2;
-    }
-    return &DAT_146594c78;
-}
-}   // namespace f4m_14253ed80
-
-// @f4 0x14253ef30
-// MovementAgentNullTracker<IMovementPlannerAgent,MovementPlannerAgentReturnDataSmallDelta>::TrackAgentData   movementagentdatatracker.h:73
-namespace f4m_14253ef40 {
-struct IMovementPlannerAgent;
-class MovementPlannerAgentReturnDataSmallDelta;
-template <class Agent, class Data>
-class MovementAgentNullTracker;
-
-void MovementAgentNullTracker_TrackAgentData(MovementAgentNullTracker<IMovementPlannerAgent, MovementPlannerAgentReturnDataSmallDelta>*)
-{
-}
-}   // namespace f4m_14253ef40
-
 // @f4 0x142b3cb00
 // `dynamic initializer for 'IMovementPlannerAgent::StageString''   movementplannerarbiter.cpp:75
 namespace f4m_142b3cb10 {
@@ -2775,20 +2568,6 @@ void destroy_autoRegisterMovementPlannerArbiter()
     DAT_146594c58 = &DAT_14302ed88;
 }
 }   // namespace f4m_142c032f0
-
-// @f4 0x142c033f0
-// `BSTSingletonImplicit<MovementAgentNullTracker<IMovementPlannerAgent,MovementPlannerAgentReturnDataSmallDelta> >::QInstance'::`10'::`dynamic atexit destructor for 'instance''
-namespace f4m_142c03400 {
-// Same code as 0x141b0f540 (matched). Original name unknown.
-
-extern char DAT_1430338f8;
-extern void* DAT_146594c78;
-
-void QInstance_10_destroy_instance_2()
-{
-    DAT_146594c78 = &DAT_1430338f8;
-}
-}   // namespace f4m_142c03400
 
 // @f4 0x142c03400
 // `MovementPlannerArbiter::QClassArbiterType'::`2'::`dynamic atexit destructor for 'typeString''

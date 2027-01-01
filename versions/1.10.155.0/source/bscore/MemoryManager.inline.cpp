@@ -1,6 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for MemoryManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace MemoryManagement { struct __declspec(dllexport) PMPEvent; }
+class __declspec(dllexport) IMemoryStore;
+namespace CompactingStore { class __declspec(dllexport) Store; }
 class __declspec(dllexport) MemoryManager;
 
 #include "bscore/bscoretypes.h"
@@ -8,6 +10,8 @@ class __declspec(dllexport) MemoryManager;
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstsingleton.h"
+#include "bscore/compactingstore.h"
+#include "bscore/imemorystore.h"
 #include "bscore/memorymanager.h"
 #include "bscore/memorymanager.local.h"
 
@@ -29,6 +33,8 @@ template BSTArrayIterator<BSTEventSink<MemoryManagement::PMPEvent> *>::~BSTArray
 template BSTSingletonImplicit<MemoryManagement::PMPEventSource>::~BSTSingletonImplicit();
 template bool BSTArrayConstIterator<BSTEventSink<MemoryManagement::PMPEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<MemoryManagement::PMPEvent> *> const &) const;
 template BSTEventSink<MemoryManagement::PMPEvent> *const & BSTArray<BSTEventSink<MemoryManagement::PMPEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<MemoryManagement::PMPEvent> *& BSTArrayIterator<BSTEventSink<MemoryManagement::PMPEvent> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<MemoryManagement::PMPEvent> *> & BSTArrayIterator<BSTEventSink<MemoryManagement::PMPEvent> *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<MemoryManagement::PMPEvent> *, BSTEventSink<MemoryManagement::PMPEvent> *>::operator()(BSTEventSink<MemoryManagement::PMPEvent> *const &, BSTEventSink<MemoryManagement::PMPEvent> *const &) const;
 template unsigned int BSTArray<BSTEventSink<MemoryManagement::PMPEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<MemoryManagement::PMPEvent> *const &);
 template unsigned int BSTArray<BSTEventSink<MemoryManagement::PMPEvent> *, BSTArrayHeapAllocator>::AddUninitialized();

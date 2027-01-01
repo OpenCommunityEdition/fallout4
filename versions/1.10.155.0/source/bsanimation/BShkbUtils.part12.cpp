@@ -2509,134 +2509,6 @@ namespace
 }
 }   // namespace f4m_141708c60
 
-// @f4 0x1417091b0
-// ArrayPartitionRecursive<BSBoneLODSetting,ArrayQuickSortFunctor<BSBoneLODSetting>,BSTArrayHeapAllocator>   bstarrayalg.inl:49
-namespace f4m_1417091c0 {
-// src: PC_PDB_2019 0x1417091c0
-
-struct BSBoneLODSetting {
-	float fDistanceSquared;
-	unsigned short usBoneCount;
-	bool bFootIKEnabled;
-};
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-	T& operator[](uint32_t aiIndex) { T* pData = static_cast<T*>(Allocator::data); return pData[aiIndex]; }
-};
-
-template <class T>
-struct ArrayQuickSortFunctor;
-
-template <>
-struct ArrayQuickSortFunctor<BSBoneLODSetting> {
-	int operator()(const BSBoneLODSetting& arLeft, const BSBoneLODSetting& arRight) const
-	{
-		if (arLeft.fDistanceSquared <= arRight.fDistanceSquared)
-			return 0;
-		return 1;
-	}
-};
-
-template <class T, class Functor, class Allocator>
-unsigned int ArrayPartitionRecursive(BSTArray<T, Allocator>& arArray, const Functor& arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
-{
-	unsigned int uiLow = aiLowIndex;
-	unsigned int uiHigh = aiHighIndex;
-	T& kPivot = arArray[aiLowIndex];
-
-	while (uiLow < uiHigh) {
-		while (uiLow < uiHigh && arFunctor(arArray[uiHigh], kPivot) > 0)
-			--uiHigh;
-		while (uiLow < uiHigh && arFunctor(arArray[uiLow], kPivot) <= 0)
-			++uiLow;
-		if (uiLow < uiHigh) {
-			unsigned __int64* pLeft = reinterpret_cast<unsigned __int64*>(&arArray[uiLow]);
-			unsigned __int64* pRight = reinterpret_cast<unsigned __int64*>(&arArray[uiHigh]);
-			unsigned __int64 kTemp = *pLeft;
-			*pLeft = *pRight;
-			*pRight = kTemp;
-		}
-	}
-	unsigned __int64* pFirst = reinterpret_cast<unsigned __int64*>(&arArray[aiLowIndex]);
-	unsigned __int64* pLast = reinterpret_cast<unsigned __int64*>(&arArray[uiHigh]);
-	unsigned __int64 kTemp = *pFirst;
-	*pFirst = *pLast;
-	*pLast = kTemp;
-	return uiHigh;
-}
-
-template unsigned int ArrayPartitionRecursive<BSBoneLODSetting, ArrayQuickSortFunctor<BSBoneLODSetting>, BSTArrayHeapAllocator>(BSTArray<BSBoneLODSetting, BSTArrayHeapAllocator>&, const ArrayQuickSortFunctor<BSBoneLODSetting>&, unsigned int, unsigned int);
-}   // namespace f4m_1417091c0
-
-// @f4 0x141709490
-// Find<LoadedBehavior,ArrayEqualFunctor<LoadedBehavior,LoadedBehavior>,BSTObjectArenaScrapAlloc,LoadedBehavior,32>   bstarrayalg.h:226
-namespace f4m_1417094a0 {
-// Segmented pointer array: blocks of 32 pointers, the next block's address stored right after the last slot.
-// src: reasoned layout (block walk at +0x100, cursors at +0x28/+0x30)
-struct PointerBlock1417094a0 {
-    void* items[32];
-    PointerBlock1417094a0* next;
-};
-
-struct SegmentIterator1417094a0 {
-    void** current;
-    PointerBlock1417094a0* block;
-
-    SegmentIterator1417094a0(void** position, PointerBlock1417094a0* owner) : current(position), block(owner) {}
-    SegmentIterator1417094a0(const SegmentIterator1417094a0& other) : current(other.current), block(other.block) {}
-};
-
-struct SegmentedPointerArray1417094a0 {
-    void* unk00;
-    PointerBlock1417094a0* readBlock;
-    void* unk10;
-    PointerBlock1417094a0* lastBlock;
-    void* unk20;
-    void** writeCursor;
-    void** readCursor;
-
-    inline void** Normalize(void** position) const
-    {
-        PointerBlock1417094a0* block = lastBlock;
-        if (block && position >= block->items + 32) {
-            if (block->next)
-                position = (void**)block->next;
-        }
-        return position;
-    }
-
-    inline SegmentIterator1417094a0 Begin() const
-    {
-        return readCursor == writeCursor ? SegmentIterator1417094a0(Normalize(writeCursor), 0)
-                                         : SegmentIterator1417094a0(readBlock ? readCursor : 0, readBlock);
-    }
-};
-
-// src: reasoned name (index of the element equal to *value in read order, -1 when absent)
-int SegmentedPointerArray_IndexOf_1417094a0(SegmentedPointerArray1417094a0* array, void* const* value)
-{
-    int index = 0;
-    SegmentIterator1417094a0 it = array->Begin();
-    void** end = array->Normalize(array->writeCursor);
-    void** current = it.current;
-    PointerBlock1417094a0* block = it.block;
-    while (current != end) {
-        if (*current == *value)
-            return index;
-        ++current;
-        ++index;
-        if (current >= block->items + 32) {
-            block = block->next;
-            if (block)
-                current = (void**)block;
-        }
-    }
-    return -1;
-}
-}   // namespace f4m_1417094a0
-
 // @f4 0x141709750
 // BSTBTreePolicy<hkbNode *,hkbNode *,BSTScrapSet<hkbNode *>::Entry,BSTObjectArenaScrapAlloc,128,0>::InsertEntry<BSTBTreePolicy<hkbNode *,hkbNode *,BSTScrapSet<hkbNode *>::Entry,BSTObjectArenaScrapAlloc,   bstbtree.h:531
 namespace f4m_141709760 {
@@ -2768,71 +2640,6 @@ bool hkbNodeScrapTree::InsertEntry(
   return true;
 }
 }   // namespace f4m_141709760
-
-// @f4 0x141709c50
-// BSTScatterTableBase<BSTScatterTableTraits<BSFixedString,BSFixedString,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTScatterTableScrapAllocator<BSTScatterTableEntry   bstscattertable.h:962
-namespace f4m_141709c60 {
-// src: symbol map (destructor symbol)
-struct BSFixedString
-{
-    ~BSFixedString();
-    const char* data;   // 0x00
-};
-
-// One chained hash-map slot with two string handles.  src: reasoned name
-struct MapEntry_141709c60
-{
-    BSFixedString key;              // 0x00
-    BSFixedString value;            // 0x08
-    MapEntry_141709c60* next;       // 0x10
-};
-
-// src: reasoned name
-struct HashMap_141709c60
-{
-    uint32_t unk00;                 // 0x00
-    uint32_t count;                 // 0x04
-    uint32_t unk08;                 // 0x08
-    uint32_t unk0c;                 // 0x0c
-    uint32_t unk10;                 // 0x10
-    uint32_t unk14;                 // 0x14
-    void* allocator;                // 0x18
-    MapEntry_141709c60* buckets;    // 0x20
-};
-
-typedef void (*EntryCallback_141709c60)(MapEntry_141709c60* entry, BSFixedString* value);
-
-void ScrapHeap_Deallocate(void* allocator, void* memory);
-
-void BSTScatterTableBase_KillTable(HashMap_141709c60* map, EntryCallback_141709c60 callback, bool freeBuckets)
-{
-    MapEntry_141709c60* entry = map->buckets;
-    if (entry != 0) {
-        uint32_t remaining = map->count;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->next != 0) {
-                    callback(entry, &entry->value);
-                    entry->next = 0;
-                    entry->value.~BSFixedString();
-                    entry->key.~BSFixedString();
-                }
-                ++entry;
-            } while (remaining != 0);
-        }
-        if (freeBuckets) {
-            ScrapHeap_Deallocate(map->allocator, map->buckets);
-            map->count = 0;
-            map->buckets = 0;
-        }
-    } else {
-        map->count = 0;
-    }
-    map->unk08 = map->count;
-    map->unk0c = map->count;
-}
-}   // namespace f4m_141709c60
 
 // @f4 0x141709f30
 // `anonymous namespace'::LinkBehaviorReferencesInternal<BSTSmallArrayHeapAllocator<8> >   bshkbutils.cpp:464
@@ -3554,80 +3361,6 @@ KeyedReference::KeyedReference(const KeyedReference& other) : key(other.key), va
     value.object = other.value.object;
 }
 }   // namespace f4m_14170baa0
-
-// @f4 0x14170bb50
-// AnimationGraphData::WeightedClipData::WeightedClipData   bsanimationgraphdata.h:67
-namespace f4m_14170bb60 {
-uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
-
-uint64_t AnimationGraphData_WeightedClipData_ctor(uint64_t arg1, uint64_t arg2)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
-    *reinterpret_cast<uint64_t*>(arg1) = value1;
-    BSFixedString_ctor_2((arg1 + 8), (arg2 + 8));
-    BSFixedString_ctor_2(arg1 + 0x10, arg2 + 0x10);
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg2 + 0x18);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x18) = value5;
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arg2 + 0x1c);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x1c) = value7;
-    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(arg2 + 0x20);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x20) = value9;
-    const uint32_t value11 = *reinterpret_cast<const uint32_t*>(arg2 + 0x24);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x24) = value11;
-    const uint8_t value13 = *reinterpret_cast<const uint8_t*>(arg2 + 0x28);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x28) = static_cast<uint8_t>(static_cast<uint32_t>(value13));
-    const uint8_t value15 = *reinterpret_cast<const uint8_t*>(arg2 + 0x29);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x29) = static_cast<uint8_t>(static_cast<uint32_t>(value15));
-    const uint8_t value17 = *reinterpret_cast<const uint8_t*>(arg2 + 0x2a);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x2a) = static_cast<uint8_t>(static_cast<uint32_t>(value17));
-    return arg1;
-}
-}   // namespace f4m_14170bb60
-
-// @f4 0x14170bbc0
-// AnimationGraphData::WeightedClipData::WeightedClipData   bsanimationgraphdata.h:52
-namespace f4m_14170bbd0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* __restrict m0; // +0x0
-};
-
-struct Object2
-{
-    void* m0; // +0x0
-    unsigned char m8; // +0x8
-    uint8_t pad9[0x7];
-    unsigned char m10; // +0x10
-    uint8_t pad11[0x7];
-    float m18; // +0x18
-    float m1c; // +0x1c
-    float m20; // +0x20
-    float m24; // +0x24
-    uint8_t m28; // +0x28
-    unsigned char m29; // +0x29
-    unsigned char m2a; // +0x2a
-};
-
-void BSFixedString_ctor(void*, void*);
-
-void* AnimationGraphData_WeightedClipData_ctor_2(Object2* apArg1, Object* apArg2, void* apArg3, void* apArg4, float apArg5, float apArg6, float apArg7, float apArg8, unsigned char apArg9, unsigned char apArg10, unsigned char apArg11)
-{
-    apArg1->m0 = apArg2->m0;
-    BSFixedString_ctor(&apArg1->m8, apArg3);
-    BSFixedString_ctor(&apArg1->m10, apArg4);
-    apArg1->m18 = apArg5;
-    apArg1->m1c = apArg6;
-    apArg1->m28 = apArg9;
-    apArg1->m29 = apArg10;
-    apArg1->m20 = apArg7;
-    apArg1->m24 = apArg8;
-    apArg1->m2a = apArg11;
-    return apArg1;
-}
-}   // namespace f4m_14170bbd0
 
 // @f4 0x14170bde0
 // BSScrapArray<hkRefPtr<hkbBehaviorGraph> >::~BSScrapArray<hkRefPtr<hkbBehaviorGraph> >
@@ -4647,34 +4380,6 @@ Item_14170e3f0* Object_14170e3f0::BSBoneLODExtraData_QBoneLOD(uint32_t index) co
 }
 }   // namespace f4m_14170e3f0
 
-// @f4 0x14170e3f0
-// BSBoneLODTuple::QBoneName   bsbonelodextradata.h:66
-namespace f4m_14170e400 {
-struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
-};
-
-void* BSBoneLODTuple_QBoneName(UnkObject* self) {
-    return &self->unk08;
-}
-}   // namespace f4m_14170e400
-
-// @f4 0x14170e400
-// BSBoneLODTuple::QDistance   bsbonelodextradata.h:65
-namespace f4m_14170e410 {
-// src: reasoned; the object whose first word this reports.
-struct ValueHolder
-{
-    int value;              // 0x00
-};
-
-int BSBoneLODTuple_QDistance(ValueHolder* object)
-{
-    return object->value;
-}
-}   // namespace f4m_14170e410
-
 // @f4 0x14170e420
 // BSTObjectArena<`anonymous namespace'::BSResourceAssetLoader::Entry,BSTObjectArenaScrapAlloc,32>::QEmpty   bstobjectarena.h:157
 namespace f4m_14170e430 {
@@ -4743,22 +4448,6 @@ int BShkbUtils_CreateStateArrayFunctor_QMaxID(const UnknownRecord* record)
 }
 }   // namespace f4m_14170e460
 
-// @f4 0x14170e4a0
-// BSBoneLODExtraData::QNumBoneLOD   bsbonelodextradata.h:97
-namespace f4m_14170e4b0 {
-struct Object_14170e4b0
-{
-    uint8_t unk00[0x28];
-    uint32_t value; // 0x28
-};
-
-// Returns the 32-bit field at offset 0x28.
-uint32_t BSBoneLODExtraData_QNumBoneLOD(const Object_14170e4b0* object)
-{
-    return object->value;
-}
-}   // namespace f4m_14170e4b0
-
 // @f4 0x14170e4f0
 // BSTObjectArena<`anonymous namespace'::BSResourceAssetLoader::Entry,BSTObjectArenaScrapAlloc,32>::QSize   bstobjectarena.h:154
 namespace f4m_14170e500 {
@@ -4812,23 +4501,6 @@ int BShkbUtils_CreateStateArrayFunctor_QSize(const UnknownRecord* record)
     return record->unk38;
 }
 }   // namespace f4m_14170e530
-
-// @f4 0x14170e540
-// BSBoneLODExtraData::QTag   bsbonelodextradata.h:95
-namespace f4m_14170e550 {
-extern char BSBoneLODExtraData_TagS;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSBoneLODExtraData_QTag() const;
-};
-
-const void* BGSProcedureRangeExecState::BSBoneLODExtraData_QTag() const
-{
-    return &BSBoneLODExtraData_TagS;
-}
-}   // namespace f4m_14170e550
 
 // @f4 0x14170e8e0
 // BSTObjectArena<`anonymous namespace'::BSResourceAssetLoader::Entry,BSTObjectArenaScrapAlloc,32>::RemoveHeadPage   bstobjectarena.h:105

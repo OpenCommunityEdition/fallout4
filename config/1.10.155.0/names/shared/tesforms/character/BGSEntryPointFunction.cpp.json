@@ -42,7 +42,6 @@
 "?AllocateDefaultAlignedBytes@f4m_140562110@@YAPEAX_K@Z": "??2@YAPEAX_K@Z",
 "?ApplyOnAddAnimationGraphVisitor_op_call@f4m_140563400@@YAI_K0@Z": "??RApplyOnAddAnimationGraphVisitor@?A0xb2d010c0@@QEAA?AW4ForEachResult@BSContainer@@AEBV?$BSTSmartPointer@VBShkbAnimationGraph@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
 "?BGSEntryPointFunctionDataAVAndValue_InitItem@f4m_1405624f0@@YAX_K0@Z": "?InitItem@BGSEntryPointFunctionDataAVAndValue@@UEAAXPEAVTESForm@@@Z",
-"?BGSEntryPointFunctionDataAVAndValue_QActorValue@f4m_140563920@@YAPEAXPEAUUnkObject@1@@Z": "?QActorValue@BGSEntryPointFunctionDataAVAndValue@@QEBAPEBVActorValueInfo@@XZ",
 "?BGSEntryPointFunctionDataActivateChoice_ctor@f4m_140562110@@YAPEAUBGSEntryPointFunctionDataActivateChoice@1@PEAU21@PEAXG@Z": "??0BGSEntryPointFunctionDataActivateChoice@@QEAA@PEAVBGSPerk@@G@Z",
 "?BGSEntryPointFunctionDataActivateChoice_ctor@f4m_1405631a0@@YAPEAUBGSEntryPointFunctionDataActivateChoice@1@PEAU21@PEAUBGSPerk@1@G@Z": "??0BGSEntryPointFunctionDataActivateChoice@@QEAA@PEAVBGSPerk@@G@Z",
 "?BGSEntryPointFunctionDataBooleanGraphVariable_ApplyOnAdd@Handler_140562780@f4m_140562780@@QEAAXPEAUActor_140562780@2@PEBUData_140562780@2@@Z": "?ApplyOnAdd@BGSEntryPointFunctionDataBooleanGraphVariable@@UEAAXPEAVTESForm@@PEAVBGSPerkEntry@@@Z",

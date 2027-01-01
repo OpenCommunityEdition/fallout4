@@ -453,40 +453,6 @@ void BSPSysInheritVelocityModifier::ProcessClone(NiCloningProcess& arCloning)
 }
 }   // namespace f4m_141c5cd70
 
-// @f4 0x141c5ce80
-// BSPSysInheritVelocityModifier::`scalar deleting destructor'
-namespace f4m_141c5ce90 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// The base class destructor, called on this object.
-void NiPSysModifier_dtor(void* object);
-
-// src: RTTI (BSPSysInheritVelocityModifier, vtable slot 0 is its scalar deleting destructor)
-class BSPSysInheritVelocityModifier
-{
-public:
-	virtual ~BSPSysInheritVelocityModifier() { NiPSysModifier_dtor(this); }
-
-	void* BSPSysInheritVelocityModifier_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* BSPSysInheritVelocityModifier::BSPSysInheritVelocityModifier_scalar_deleting_destructor(unsigned int flags)
-{
-	this->BSPSysInheritVelocityModifier::~BSPSysInheritVelocityModifier();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_141c5ce90
-
 // @f4 0x142af2460
 // `dynamic initializer for 'BSPSysInheritVelocityModifier::ms_RTTI''   bspsysinheritvelocitymodifier.cpp:17
 namespace f4m_142af2470 {

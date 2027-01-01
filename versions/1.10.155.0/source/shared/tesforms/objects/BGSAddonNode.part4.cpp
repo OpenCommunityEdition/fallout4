@@ -2575,19 +2575,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_2(TableEntry* table, uint32_t
 }
 }   // namespace f4m_1402e3fd0
 
-// @f4 0x1402e4050
-// BSParticleSystemManager::GetMasterParticleSystemManager   bsparticlesystemmanager.h:90
-namespace f4m_1402e4060 {
-// A global singleton pointer.
-extern void* BSParticleSystemManager_spInstance;
-
-// Returns the singleton stored at BSParticleSystemManager_spInstance.
-void* BSParticleSystemManager_GetMasterParticleSystemManager()
-{
-    return BSParticleSystemManager_spInstance;
-}
-}   // namespace f4m_1402e4060
-
 // @f4 0x1402e4060
 // BSTScatterTableKernel<BSTScatterTableTraits<BGSAddonNodeSoundHandleExtra *,BSTSmartPointer<`anonymous namespace'::AddonLoopingSoundEntry,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaultKVStora   bstscattertable.h:236
 namespace f4m_1402e4070 {

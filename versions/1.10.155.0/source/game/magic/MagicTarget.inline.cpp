@@ -7,6 +7,7 @@ class __declspec(dllexport) EnchantmentItem;
 class __declspec(dllexport) ActiveEffectList;
 class __declspec(dllexport) AlchemyItem;
 class __declspec(dllexport) ActiveEffect;
+class __declspec(dllexport) Actor;
 
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
@@ -16,6 +17,7 @@ class __declspec(dllexport) ActiveEffect;
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/ai/actor.h"
 #include "game/magic/activeeffect.h"
 #include "game/magic/magictarget.h"
 #include "game/magic/magictarget.local.h"
@@ -75,6 +77,8 @@ template BSTSmartPointer<ActiveEffect, ::BSTSmartPointerIntrusiveRefCount> const
 template bool BSTArrayConstIterator<ActiveEffect *>::operator!=(BSTArrayConstIterator<ActiveEffect *> const &) const;
 template BSTSmartPointer<ActiveEffect, ::BSTSmartPointerIntrusiveRefCount> & BSTArray<BSTSmartPointer<ActiveEffect, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSTSmartPointer<ActiveEffect, ::BSTSmartPointerIntrusiveRefCount> const & BSTArray<BSTSmartPointer<ActiveEffect, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template ActiveEffect *& BSTArrayIterator<ActiveEffect *>::operator*() const;
+template BSTArrayIterator<ActiveEffect *> & BSTArrayIterator<ActiveEffect *>::operator++();
 template bool ArrayEqualFunctor<BSTSmartPointer<ActiveEffect, ::BSTSmartPointerIntrusiveRefCount>, ActiveEffect *>::operator()(BSTSmartPointer<ActiveEffect, ::BSTSmartPointerIntrusiveRefCount> const &, ActiveEffect *const &) const;
 template unsigned int BSTArray<ActiveEffect *, BSScrapArrayAllocator>::Add(ActiveEffect *const &);
 template unsigned int BSTArray<BSTSmartPointer<ActiveEffect, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Add(BSTSmartPointer<ActiveEffect, ::BSTSmartPointerIntrusiveRefCount> const &);
@@ -105,4 +109,5 @@ template BSTArrayIterator<ActiveEffect *> BSTArray<ActiveEffect *, BSScrapArrayA
 
 #ifdef BETAVERSION
 template BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::ForEach<KeywordDispelFunctor>(KeywordDispelFunctor &);
+template ActiveEffect & BSTSmartPointer<ActiveEffect, ::BSTSmartPointerIntrusiveRefCount>::operator*() const;
 #endif

@@ -43,6 +43,9 @@ template BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount> con
 template NiPointer<BSShaderAccumulator> & NiPointer<BSShaderAccumulator>::operator=(BSShaderAccumulator *);
 template NiPointer<NiCamera> & NiPointer<NiCamera>::operator=(NiCamera *);
 template TESObjectCELL *& BSTArray<TESObjectCELL *, BSTArrayHeapAllocator>::operator[](unsigned int);
+template LocalMapCamera::DefaultState * BSTSmartPointer<LocalMapCamera::DefaultState, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template TESCameraState * BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template BSShaderAccumulator * NiPointer<BSShaderAccumulator>::operator->() const;
 template LocalMapCamera::DefaultState * BSTSmartPointerIntrusiveRefCount<LocalMapCamera::DefaultState>::Acquire(LocalMapCamera::DefaultState *);
 template TESCameraState * BSTSmartPointerIntrusiveRefCount<TESCameraState>::Acquire(TESCameraState *);
 template BSShaderAccumulator * NiPointer<BSShaderAccumulator>::Acquire(BSShaderAccumulator *);

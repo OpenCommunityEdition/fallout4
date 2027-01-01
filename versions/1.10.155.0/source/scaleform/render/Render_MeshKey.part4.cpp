@@ -31,36 +31,6 @@ __m128 SSE_InstructionSet_Constant_2() {
 }
 }   // namespace f4m_14236d710
 
-// @f4 0x14236d710
-// Scaleform::Construct<Scaleform::Render::MeshKey>   sf_allocator.h:67
-namespace f4m_14236d720 {
-// Constructs a record in the given memory (null stays null): clears its two pointers and count and sets its
-// reference count to one.
-
-struct CountedRecord
-{
-	CountedRecord() :
-		first(0),
-		second(0),
-		count(0),
-		refCount(1)
-	{
-	}
-
-	uint64_t unk00;     // 00
-	uint64_t unk08;     // 08
-	void* first;        // 10
-	void* second;       // 18
-	uint32_t count;     // 20
-	uint32_t refCount;  // 24
-};
-
-CountedRecord* Scaleform_Construct(void* a_memory)
-{
-	return new (a_memory) CountedRecord();
-}
-}   // namespace f4m_14236d720
-
 // @f4 0x14236d730
 // Scaleform::SIMD::SSE::InstructionSet::PrefetchObj<Scaleform::Render::MeshBase>   sf_simd_sse.h:280
 namespace f4m_14236d740 {
@@ -1165,38 +1135,6 @@ void Owner_14236e3b0::Render_MeshKeySet_GetFillMatrix(void* a_first, void* a_sec
 }
 }   // namespace f4m_14236e3b0
 
-// @f4 0x14236e3d0
-// Scaleform::Render::MeshKeySet::GetIdentityBounds   render_meshkey.h:192
-namespace f4m_14236e3e0 {
-struct VirtualClass
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-};
-
-struct Inner
-{
-    uint8_t unknown000[0x10];
-    VirtualClass unknown010;
-};
-
-struct Object
-{
-    uint8_t unknown000[0x20];
-    Inner* unknown020;
-};
-
-Object* Render_MeshKeySet_GetIdentityBounds(Object* object, Object* source)
-{
-    object->unknown020->unknown010.unknown028();
-    return source;
-}
-}   // namespace f4m_14236e3e0
-
 // @f4 0x14236e400
 // Scaleform::Render::MeshKey::GetKeySize   render_meshkey.cpp:29
 namespace f4m_14236e410 {
@@ -1208,53 +1146,6 @@ uint32_t Render_MeshKey_GetKeySize(uint8_t flags)
     return result + 1;
 }
 }   // namespace f4m_14236e410
-
-// @f4 0x14236e430
-// Scaleform::Render::MeshKeySet::GetLayerCount   render_meshkey.h:204
-namespace f4m_14236e440 {
-// The interface held at +0x10 of the shared part; only the slots called here are named.
-class Interface_14236e390
-{
-public:
-	virtual void Slot00();  // 00
-	virtual void Slot01();  // 08
-	virtual void Slot02();  // 10
-	virtual void Slot03();  // 18
-	virtual void Slot04();  // 20
-	virtual void Slot05();  // 28
-	virtual void Slot06();  // 30
-	virtual void Slot07();  // 38
-	virtual void Slot08();  // 40
-	virtual void Slot09();  // 48
-	virtual void Slot10();  // 50
-};
-
-// The shared part the owner points to.
-struct Shared_14236e390
-{
-	void* m_first;                    // 00
-	void* m_second;                   // 08
-	Interface_14236e390 m_interface;  // 10
-};
-
-// The owner: the shared part's pointer at +0x20.
-struct Owner_14236e440
-{
-	void* m_00;                  // 00
-	void* m_08;                  // 08
-	void* m_10;                  // 10
-	void* m_18;                  // 18
-	Shared_14236e390* m_shared;  // 20
-
-	void Render_MeshKeySet_GetLayerCount();
-};
-
-// Forwards to slot 9 of the shared part's interface.
-void Owner_14236e440::Render_MeshKeySet_GetLayerCount()
-{
-	m_shared->m_interface.Slot09();
-}
-}   // namespace f4m_14236e440
 
 // @f4 0x14236e440
 // Scaleform::Render::MeshKeySet::HitTestShape   render_meshkey.h:202

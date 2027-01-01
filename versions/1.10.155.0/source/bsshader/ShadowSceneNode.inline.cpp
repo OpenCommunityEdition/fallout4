@@ -3,6 +3,7 @@
 class __declspec(dllexport) NiPointLight;
 class __declspec(dllexport) BSLight;
 class __declspec(dllexport) NiDirectionalLight;
+class __declspec(dllexport) NiCullingProcess;
 class __declspec(dllexport) BSShadowLight;
 class __declspec(dllexport) BSCompoundFrustum;
 
@@ -22,6 +23,7 @@ class __declspec(dllexport) BSCompoundFrustum;
 #include "bsshader/shadowscenenode.h"
 #include "gamebryo/corelibs/nimain/niaccumulator.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nicullingprocess.h"
 #include "gamebryo/corelibs/nimain/nidirectionallight.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nipointlight.h"
@@ -107,6 +109,16 @@ template BSShadowLight *& BSTArray<BSShadowLight *, BSTArrayHeapAllocator>::oper
 template NiPointer<BSDeferredDecal::BSDFDecal> const & BSTArray<NiPointer<BSDeferredDecal::BSDFDecal>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template NiPointer<BSLight> const & BSTArray<NiPointer<BSLight>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template NiPointer<NiNode> & BSTArray<NiPointer<NiNode>, BSTArrayHeapAllocator>::operator[](unsigned int);
+template BSLight *const & BSTArrayConstIterator<BSLight *>::operator*() const;
+template NiPointer<BSLight> const & BSTArrayConstIterator<NiPointer<BSLight>>::operator*() const;
+template BSLight *& BSTArrayIterator<BSLight *>::operator*() const;
+template BSShadowLight *& BSTArrayIterator<BSShadowLight *>::operator*() const;
+template NiPointer<BSLight> & BSTArrayIterator<NiPointer<BSLight>>::operator*() const;
+template BSTArrayConstIterator<BSLight *> & BSTArrayConstIterator<BSLight *>::operator++();
+template BSTArrayConstIterator<NiPointer<BSLight>> & BSTArrayConstIterator<NiPointer<BSLight>>::operator++();
+template BSTArrayIterator<BSLight *> & BSTArrayIterator<BSLight *>::operator++();
+template BSTArrayIterator<BSShadowLight *> & BSTArrayIterator<BSShadowLight *>::operator++();
+template BSTArrayIterator<NiPointer<BSLight>> & BSTArrayIterator<NiPointer<BSLight>>::operator++();
 template bool ArrayEqualFunctor<BSLight *, BSLight *>::operator()(BSLight *const &, BSLight *const &) const;
 template bool ArrayEqualFunctor<BSMultiBoundNode *, NiPointer<BSMultiBoundRoom>>::operator()(BSMultiBoundNode *const &, NiPointer<BSMultiBoundRoom> const &) const;
 template bool ArrayEqualFunctor<BSPortal *, BSPortal *>::operator()(BSPortal *const &, BSPortal *const &) const;
@@ -148,6 +160,8 @@ template void BSTArray<BSMultiBoundRoom *, BSScrapArrayAllocator>::MoveItems(uns
 template void BSTArray<BSPortal *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTArray<NiPointer<BSDeferredDecal::BSDFDecal>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTArray<NiPointer<BSLight>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
+template struct Emit<BSTArray<BSLight *, BSTArrayHeapAllocator> & (BSMultiBoundRoom::*)(), &BSMultiBoundRoom::QLights>;
+template struct Emit<const BSTArray<BSLight *, BSTArrayHeapAllocator> & (BSMultiBoundRoom::*)() const, &BSMultiBoundRoom::QLights>;
 template struct Emit<BSTArray<BSLight *, BSTArrayHeapAllocator> & (BSPortalSharedNode::*)(), &BSPortalSharedNode::QLights>;
 template struct Emit<const BSTArray<BSLight *, BSTArrayHeapAllocator> & (BSPortalSharedNode::*)() const, &BSPortalSharedNode::QLights>;
 template struct Emit<BSTArray<BSPortal *, BSTArrayHeapAllocator> & (BSLight::*)(), &BSLight::QPortals>;

@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) ActorValueInfo;
 class __declspec(dllexport) ActorValue;
+class __declspec(dllexport) TESAIForm;
 class __declspec(dllexport) MobIterOperator;
 
 #include "bsmain/bsmodeldb.h"
@@ -10,4 +11,5 @@ class __declspec(dllexport) MobIterOperator;
 #include "game/ai/aiprocess.h"
 #include "game/ai/processlists.h"
 #include "shared/ai/actorvalue.h"
+#include "shared/formcomponents/tesaiform.h"
 

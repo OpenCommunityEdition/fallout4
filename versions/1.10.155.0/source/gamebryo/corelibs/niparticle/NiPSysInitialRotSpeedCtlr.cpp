@@ -1,3 +1,4 @@
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/nipsysinitialrotspeedctlr.h"
@@ -7,6 +8,10 @@ NiPSysInitialRotSpeedCtlr::NiPSysInitialRotSpeedCtlr(const char *pcModifierName)
 }
 
 NiPSysInitialRotSpeedCtlr::NiPSysInitialRotSpeedCtlr() {
+}
+
+void NiPSysInitialRotSpeedCtlr::CopyMembers(NiPSysInitialRotSpeedCtlr *pkDest, NiCloningProcess &kCloning) {
+    NiPSysModifierFloatCtlr::CopyMembers(pkDest, kCloning);
 }
 
 namespace CreateNS_NiPSysInitialRotSpeedCtlr {

@@ -1,12 +1,14 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpSolverScheduler.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) hkTask;
 struct __declspec(dllexport) hknpSolverSchedulerTaskData;
+class __declspec(dllexport) hkTask;
+namespace hkBlockStreamBase { class __declspec(dllexport) LinkedRange; }
 
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/physics/internal/dynamics/solver/scheduler/hknpsolverscheduler.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/container/blockstream/hkblockstreambaserange.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
 #include "havok/source/common/base/thread/task/hktask.h"
 #include "havok/source/common/base/thread/task/hktaskgraph.h"

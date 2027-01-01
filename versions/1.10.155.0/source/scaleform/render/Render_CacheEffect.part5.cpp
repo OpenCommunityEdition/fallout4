@@ -382,24 +382,6 @@ void* Render_BlendModeEffect_scalar_deleting_destructor(void* apThis, unsigned i
 }
 }   // namespace f4m_14244f4c0
 
-// @f4 0x14244f4f0
-// Scaleform::Render::CacheEffect::`scalar deleting destructor'
-namespace f4m_14244f500 {
-extern "C" void* DAT_143029cb0;
-extern "C" void* Scaleform_Memory_pGlobalHeap;
-
-extern "C" void* Render_CacheEffect_scalar_deleting_destructor(void* self, uint32_t flags)
-{
-    *reinterpret_cast<void**>(self) = &DAT_143029cb0;
-    if (flags & 1) {
-        void* mgr = Scaleform_Memory_pGlobalHeap;
-        void** vtable = *reinterpret_cast<void***>(mgr);
-        reinterpret_cast<void(*)(void*, void*)>(vtable[0xC])(mgr, self);
-    }
-    return self;
-}
-}   // namespace f4m_14244f500
-
 // @f4 0x14244f530
 // Scaleform::Render::FilterEffect::`scalar deleting destructor'
 namespace f4m_14244f540 {
@@ -1325,23 +1307,6 @@ void Triple_14244fba0::Render_BundleEntryRange_Init(void* a, void* b, uint32_t c
     third = c;
 }
 }   // namespace f4m_14244fba0
-
-// @f4 0x14244fba0
-// Scaleform::Render::StateBag::IsEmpty   render_statebag.h:256
-namespace f4m_14244fbb0 {
-struct Object_14244fbb0
-{
-    bool Render_StateBag_IsEmpty() const;
-
-    void* value; // 0x00
-};
-
-// Compares the field with zero.
-bool Object_14244fbb0::Render_StateBag_IsEmpty() const
-{
-    return value == NULL;
-}
-}   // namespace f4m_14244fbb0
 
 // @f4 0x14244fbb0
 // Scaleform::Render::BundleEntry::SetNextPattern   render_bundle.h:361

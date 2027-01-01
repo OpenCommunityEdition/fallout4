@@ -5,20 +5,18 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 
 void NiColorData::GuaranteeKeysAtStartAndEnd(float fStartTime, float fEndTime) {
-    unsigned int uiValue = m_uiNumKeys;
-    if (uiValue <= 0)
+    if (m_uiNumKeys <= 0)
         return;
-    NiColorKey * pColorKey = m_pkKeys;
+    NiColorKey *pColorKey = m_pkKeys;
     NiAnimationKey::KeyType eValue = m_eType;
-    NiAnimationKey * pkKeys = pColorKey;
+    NiAnimationKey *pkKeys = pColorKey;
     NiAnimationKey::GuaranteeKeyAtStartAndEnd(NiAnimationKey::COLORKEY, eValue, pkKeys, m_uiNumKeys, fStartTime, fEndTime);
-    NiColorKey * pColorKey2 = static_cast<NiColorKey *>(pkKeys);
-    m_pkKeys = pColorKey2;
+    m_pkKeys = static_cast<NiColorKey *>(pkKeys);
 }
 
 namespace CreateNS_NiColorData {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiColorData::CreateObject();
 }
 

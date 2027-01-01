@@ -441,25 +441,6 @@ void hkVtableClassRegistry::getClasses(hkArray<const hkClass*>& classes) const
 }
 }   // namespace f4m_1415061a0
 
-// @f4 0x141506320
-// hkDynamicClassNameRegistry::getName   hkdynamicclassnameregistry.h:27
-namespace f4m_141506330 {
-// hkDynamicClassNameRegistry_getName: returns the 64-bit value stored at offset 0x10 of its object.
-struct FUN_14231e9c0_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
-uint64_t hkDynamicClassNameRegistry_getName(FUN_14231e9c0_Object *object)
-{
-    return object->unk10;
-}
-}   // namespace f4m_141506330
-
 // @f4 0x1415063d0
 // hkDefaultBuiltinTypeRegistry::getTypeInfoRegistry   hkbuiltintyperegistry.cpp:56
 namespace f4m_1415063e0 {
@@ -470,58 +451,6 @@ void* hkDefaultBuiltinTypeRegistry_getTypeInfoRegistry()
     return hkSingleton_s_instance_2;
 }
 }   // namespace f4m_1415063e0
-
-// @f4 0x141506410
-// hkTypeInfo::getVtable   hktypeinfo.h:45
-namespace f4m_141506420 {
-// Stand-in for the object whose layout is not yet in the shared headers:
-// the only known member is a pointer at offset 0x20.
-class Object20
-{
-public:
-    char unk00;
-    char unk01;
-    char unk02;
-    char unk03;
-    char unk04;
-    char unk05;
-    char unk06;
-    char unk07;
-    char unk08;
-    char unk09;
-    char unk0A;
-    char unk0B;
-    char unk0C;
-    char unk0D;
-    char unk0E;
-    char unk0F;
-    char unk10;
-    char unk11;
-    char unk12;
-    char unk13;
-    char unk14;
-    char unk15;
-    char unk16;
-    char unk17;
-    char unk18;
-    char unk19;
-    char unk1A;
-    char unk1B;
-    char unk1C;
-    char unk1D;
-    char unk1E;
-    char unk1F;
-    void * unk20;
-
-    void * hkTypeInfo_getVtable();
-};
-
-// hkTypeInfo_getVtable: returns the pointer stored at offset 0x20 of the object.
-void * Object20::hkTypeInfo_getVtable()
-{
-    return this->unk20;
-}
-}   // namespace f4m_141506420
 
 // @f4 0x141506420
 // hkDefaultBuiltinTypeRegistry::getVtableClassRegistry   hkbuiltintyperegistry.cpp:66

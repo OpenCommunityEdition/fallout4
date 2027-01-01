@@ -1,10 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSDestructibleObjectForm.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSCriticalSection;
+class __declspec(dllexport) DestructibleObjectStage;
 class __declspec(dllexport) NiMatrix3;
 struct __declspec(dllexport) SAVE_DESTRUCTIBLE_OBJECT_DATA;
 class __declspec(dllexport) NiControllerManager;
-class __declspec(dllexport) DestructibleObjectStage;
 class __declspec(dllexport) BGSExplosion;
 class __declspec(dllexport) BGSDestructibleObjectForm;
 class __declspec(dllexport) TESForm;
@@ -30,6 +30,7 @@ class __declspec(dllexport) NiAVObject;
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsrangenode.h"
+#include "bsmain/queuedfiles.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/ai/combat/combatthreatmap.h"
@@ -40,6 +41,7 @@ class __declspec(dllexport) NiAVObject;
 #include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/nimatrix3.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitdefaultallocator.h"
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
 #include "gamebryo/corelibs/nimain/nitmap.h"
@@ -84,6 +86,9 @@ template BSTArrayConstIterator<BSTTuple<TESForm *, BGSTypedFormValuePair::Shared
 template NiTMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>::~NiTMap();
 template NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>::~NiTMapBase();
 template bool BSTArrayConstIterator<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>>::operator!=(BSTArrayConstIterator<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>> const &) const;
+template QueuedFile * NiPointer<QueuedFile>::operator->() const;
+template BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal> const & BSTArrayConstIterator<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>>::operator*() const;
+template BSTArrayConstIterator<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>> & BSTArrayConstIterator<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>>::operator++();
 template unsigned int BSTArray<NiNode *, BSTArrayHeapAllocator>::Add(NiNode *const &);
 template unsigned int BSTArray<NiNode *, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSTTuple<BGSExplosion *, float>, BSScrapArrayAllocator>::AddUninitialized();

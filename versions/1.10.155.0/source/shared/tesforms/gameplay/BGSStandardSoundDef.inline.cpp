@@ -1,8 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSStandardSoundDef.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSISoundOutputModel;
 class __declspec(dllexport) BGSStandardSoundDef;
+class __declspec(dllexport) BGSSoundDescriptor;
 
 #include "bsaudio/bsaudio.h"
+#include "bsaudio/bsisoundoutputmodel.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstsmallarray.h"
 #include "bsmain/bsmodeldb.h"

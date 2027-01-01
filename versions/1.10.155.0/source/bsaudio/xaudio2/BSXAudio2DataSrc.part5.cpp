@@ -2090,47 +2090,6 @@ int SortedInsert_f(void* object, void* value)
 }
 }   // namespace f4m_141af8580
 
-// @f4 0x141af89a0
-// RiffFile::RiffMetaData::RiffMetaData   rifffileutils.h:45
-namespace f4m_141af89b0 {
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(void* array);
-// BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_ctor(void* allocator);
-
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-namespace RiffFile {
-struct XAudio2CompatibleFormat;
-}
-
-namespace RiffFile {
-// The chunks read from the header of a RIFF sound file.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class RiffMetaData {
-public:
-    RiffMetaData(XAudio2CompatibleFormat& format);
-
-    XAudio2CompatibleFormat* format;
-    BSTArray cuePoints;
-    void* data;
-    uint64_t dataSize;
-    void* loopData;
-    uint32_t loopCount;
-};
-
-// src: modding community (Buffout 4 PDB)
-RiffMetaData::RiffMetaData(XAudio2CompatibleFormat& format) : format(&format), data(0), dataSize(0), loopData(0), loopCount(0)
-{
-}
-}
-}   // namespace f4m_141af89b0
-
 // @f4 0x141af8e40
 // BSTSmallArray<BSXAudio2DataSrc::StreamPacket *,4>::~BSTSmallArray<BSXAudio2DataSrc::StreamPacket *,4>
 namespace f4m_141af8e50 {

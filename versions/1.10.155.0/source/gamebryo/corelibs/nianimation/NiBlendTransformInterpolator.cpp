@@ -2,6 +2,7 @@
 #include "gamebryo/corelibs/nianimation/niblendtransforminterpolator.h"
 #include "gamebryo/corelibs/nianimation/niinterpolator.h"
 #include "gamebryo/corelibs/nianimation/niquattransform.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
@@ -29,9 +30,13 @@ bool NiBlendTransformInterpolator::Update(float fTime, NiObjectNET *pkInterpTarg
     return bReturnValue;
 }
 
+void NiBlendTransformInterpolator::CopyMembers(NiBlendTransformInterpolator *pkDest, NiCloningProcess &kCloning) {
+    NiBlendInterpolator::CopyMembers(pkDest, kCloning);
+}
+
 namespace CreateNS_NiBlendTransformInterpolator {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiBlendTransformInterpolator::CreateObject();
 }
 

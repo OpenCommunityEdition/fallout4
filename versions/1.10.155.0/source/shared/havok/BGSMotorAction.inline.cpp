@@ -33,6 +33,9 @@ class __declspec(dllexport) hkVector4f;
 #include "havok/source/physics/physics/extensions/actions/hknpaction.h"
 #include "shared/extradata/extrainitactions.h"
 #include "shared/havok/bgsmotoraction.local.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -53,9 +56,14 @@ template hkRefPtr<BGSMotorAction::Action>::~hkRefPtr();
 template void hkRefPtr<BGSMotorAction::Action>::operator=(BGSMotorAction::Action *);
 template bool hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>::operator==(hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>) const;
 template hknpBody const & hkArrayBase<hknpBody>::operator[](int) const;
+template BGSMotorAction::Action * hkRefPtr<BGSMotorAction::Action>::operator->() const;
 template void BSTDerivedCreator<BGSMotorAction::FanMotor, InitActionI>::Destroy(InitActionI const *) const;
 template unsigned int hkFlags<void, int>::anyIsSet(int) const;
 template int hkArrayBase<hknpBody>::getCapacity() const;
 template bool hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>::isValid() const;
 template BGSMotorAction::Action * hkRefPtr<BGSMotorAction::Action>::val() const;
 template unsigned int hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>::value() const;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+#endif

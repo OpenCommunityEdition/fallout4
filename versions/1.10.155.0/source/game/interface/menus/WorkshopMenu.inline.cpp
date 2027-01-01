@@ -28,6 +28,7 @@ class __declspec(dllexport) Inventory3DManager;
 #include "game/interface/interface3drenderer.h"
 #include "game/interface/inventory3dmanager.h"
 #include "game/interface/menus/workshopmenu.h"
+#include "game/misc/bgscreatedobjectmanager.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "scaleform/gfx/gfx_player.h"
@@ -100,6 +101,7 @@ template std::default_delete<WorkshopMenu::FXWorkshopMenu>::default_delete();
 template std::unique_ptr<WorkshopMenu::FXWorkshopMenu, std::default_delete<WorkshopMenu::FXWorkshopMenu>>::unique_ptr(WorkshopMenu::FXWorkshopMenu *);
 template std::unique_ptr<WorkshopMenu::FXWorkshopMenu, std::default_delete<WorkshopMenu::FXWorkshopMenu>>::unique_ptr();
 template BSTArray<BGSPerk *, BSScrapArrayAllocator>::~BSTArray();
+template BSTArray<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3>, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArrayConstIterator<BGSPerk *>::~BSTArrayConstIterator();
 template BSTArrayConstIterator<BSTTuple<DisplayItemModel, TESObjectREFR *>>::~BSTArrayConstIterator();
 template BSTArrayConstIterator<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3>>::~BSTArrayConstIterator();
@@ -125,6 +127,18 @@ template bool BSTArrayConstIterator<BSTTuple<DisplayItemModel, TESObjectREFR *>>
 template bool BSTArrayConstIterator<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3>>::operator!=(BSTArrayConstIterator<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3>> const &) const;
 template BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3> & BSTArray<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3> const & BSTArray<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template TESForm * BSTSmartPointer<TESForm, BGSCreatedObjectManager::BSTCreatedObjectSmartPointerPolicy>::operator->() const;
+template WorkshopMenuGeometry * BSTSmartPointer<WorkshopMenuGeometry, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template nsInventory3DManager::NewInventoryMenuItemLoadTask * NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>::operator->() const;
+template WorkshopMenu::FXWorkshopMenu * std::unique_ptr<WorkshopMenu::FXWorkshopMenu, std::default_delete<WorkshopMenu::FXWorkshopMenu>>::operator->() const;
+template Workshop::WorkshopMenuNode *const & BSTArrayConstIterator<Workshop::WorkshopMenuNode *>::operator*() const;
+template BGSPerk *& BSTArrayIterator<BGSPerk *>::operator*() const;
+template BSTTuple<DisplayItemModel, TESObjectREFR *> & BSTArrayIterator<BSTTuple<DisplayItemModel, TESObjectREFR *>>::operator*() const;
+template BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3> & BSTArrayIterator<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3>>::operator*() const;
+template WorkshopMenu::FXWorkshopMenu & std::unique_ptr<WorkshopMenu::FXWorkshopMenu, std::default_delete<WorkshopMenu::FXWorkshopMenu>>::operator*() const;
+template BSTArrayConstIterator<Workshop::WorkshopMenuNode *> & BSTArrayConstIterator<Workshop::WorkshopMenuNode *>::operator++();
+template BSTArrayIterator<BGSPerk *> & BSTArrayIterator<BGSPerk *>::operator++();
+template BSTArrayIterator<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3>> & BSTArrayIterator<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3>>::operator++();
 template void std::default_delete<WorkshopMenu::FXWorkshopMenu>::operator()(WorkshopMenu::FXWorkshopMenu *) const;
 template WorkshopMenuGeometry * BSTSmartPointerIntrusiveRefCount<WorkshopMenuGeometry>::Acquire(WorkshopMenuGeometry *);
 template nsInventory3DManager::NewInventoryMenuItemLoadTask * NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>::Acquire(nsInventory3DManager::NewInventoryMenuItemLoadTask *);
@@ -133,6 +147,7 @@ template unsigned int BSTArray<BSTTuple<NiPointer<nsInventory3DManager::NewInven
 template unsigned int BSTArray<BGSPerk *, BSScrapArrayAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3>, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<BGSPerk *, BSScrapArrayAllocator>::Clear(bool);
+template void BSTArray<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3>, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BGSPerk *, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTInterpolator<float, EaseOutInterpolator, ::GetCurrentPositionFunctor>::GetCurrent(float &);
@@ -145,8 +160,10 @@ template void BSTSmartPointerIntrusiveRefCount<WorkshopMenuGeometry>::Release(Wo
 template void NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>::Release(nsInventory3DManager::NewInventoryMenuItemLoadTask *);
 template void NiPointer<nsInventory3DManager::NewInventoryMenuItemMaterialSwapMaterialLoadTask>::Release(nsInventory3DManager::NewInventoryMenuItemMaterialSwapMaterialLoadTask *);
 template void NiPointer<nsInventory3DManager::NewInventoryMenuItemMaterialSwapTextureLoadTask>::Release(nsInventory3DManager::NewInventoryMenuItemMaterialSwapTextureLoadTask *);
+template void BSTArray<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3>, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 template BSTArrayIterator<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3>> BSTArray<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3>, BSTArrayHeapAllocator>::RemoveAt(BSTArrayIterator<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3>>);
 template BSTArrayIterator<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3>> BSTArray<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3>, BSTArrayHeapAllocator>::RemoveFast(BSTArrayIterator<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3>>);
+template void BSTArray<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3>, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template void std::unique_ptr<WorkshopMenu::FXWorkshopMenu, std::default_delete<WorkshopMenu::FXWorkshopMenu>>::_Delete();
 template BSTArrayIterator<BGSPerk *> BSTArray<BGSPerk *, BSScrapArrayAllocator>::begin();
 template BSTArrayConstIterator<Workshop::WorkshopMenuNode *> BSTArray<Workshop::WorkshopMenuNode *, BSTArrayHeapAllocator>::begin() const;

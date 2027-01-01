@@ -373,28 +373,6 @@ Object* MethodBodyInfo_ExceptionInfo_ctor(Object* apArg1)
 }
 }   // namespace f4m_1421a8a00
 
-// @f4 0x1421a8a00
-// Scaleform::GFx::AS3::Abc::HasTraits::HasTraits   as3_abc.h:844
-namespace f4m_1421a8a10 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
-};
-
-
-Object* Abc_HasTraits_ctor(Object* apArg1)
-{
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
-    return apArg1;
-}
-}   // namespace f4m_1421a8a10
-
 // @f4 0x1421a8a20
 // Scaleform::GFx::AS3::Abc::MethodBodyInfo::MethodBodyInfo   as3_abc.cpp:598
 namespace f4m_1421a8a30 {
@@ -435,67 +413,6 @@ Object* Abc_MethodBodyInfo_ctor(Object* apArg1)
     return apArg1;
 }
 }   // namespace f4m_1421a8a30
-
-// @f4 0x1421a8a90
-// Scaleform::GFx::AS3::Abc::NamespaceInfo::NamespaceInfo   as3_abc_constpool.h:87
-namespace f4m_1421a8aa0 {
-struct Object;
-
-struct Object
-{
-    unsigned int m0; // +0x0
-    uint8_t pad4[0x4];
-    void* m8; // +0x8
-    void* m10; // +0x10
-};
-
-
-Object* Abc_NamespaceInfo_ctor_2(Object* apArg1)
-{
-    apArg1->m0 = 0xffffffff;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
-    return apArg1;
-}
-}   // namespace f4m_1421a8aa0
-
-// @f4 0x1421a8ab0
-// Scaleform::GFx::AS3::Abc::StringView::StringView   as3_abc_constpool.h:347
-namespace f4m_1421a8ac0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char Abc_StringView_Empty[];
-
-Object* Abc_StringView_ctor(Object* apArg1)
-{
-    apArg1->m0 = Abc_StringView_Empty;
-    return apArg1;
-}
-}   // namespace f4m_1421a8ac0
-
-// @f4 0x1421a8ac0
-// Scaleform::GFx::AS3::Abc::Code::~Code   as3_abc.h:1164
-namespace f4m_1421a8ad0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142ec3d20[];
-
-void* Abc_Code_dtor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142ec3d20;
-    return DAT_142ec3d20;
-}
-}   // namespace f4m_1421a8ad0
 
 // @f4 0x1421a8ad0
 // Scaleform::GFx::AS3::Abc::File::~File   as3_abc.cpp:655
@@ -626,48 +543,6 @@ void Abc_MethodBodyTable_dtor(int64_t *argument1)
   return;
 }
 }   // namespace f4m_1421a8bb0
-
-// @f4 0x1421a8c60
-// Scaleform::GFx::AS3::Abc::Code::`scalar deleting destructor'
-namespace f4m_1421a8c70 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object2* Scaleform_Memory_pGlobalHeap;
-extern unsigned char DAT_142ec3d20[];
-
-void* Abc_Code_scalar_deleting_destructor(Object* apArg1, unsigned char apArg2)
-{
-    apArg1->m0 = DAT_142ec3d20;
-    if ((apArg2 & 1) != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1421a8c70
 
 // @f4 0x1421a8ca0
 // Scaleform::GFx::AS3::Abc::MethodBodyInfo::`scalar deleting destructor'
@@ -1309,84 +1184,3 @@ bool IsValidValueKind(unsigned char vk) {
 }
 } } } }
 }   // namespace f4m_1421a9af0
-
-// @f4 0x1421aa750
-// Scaleform::ArrayData<Scaleform::GFx::AS3::Abc::NamespaceInfo,Scaleform::AllocatorLH<Scaleform::GFx::AS3::Abc::NamespaceInfo,339>,Scaleform::ArrayDefaultPolicy>::Resize   sf_array.h:234
-namespace f4m_1421aa760 {
-// src: PC_PDB_2019 0x1421aa760
-extern "C" void Scaleform_ArrayDataBase_Reserve(void* self, void* old, unsigned __int64 n);
-namespace Scaleform {
-namespace GFx { namespace AS3 { namespace Abc { class NamespaceInfo; } } }
-struct ArrayDefaultPolicy {};
-template<class T, int N> struct AllocatorLH {};
-template<class T, class A, class P> struct ArrayData {
-    void* data;
-    unsigned __int64 size;
-    unsigned __int64 capacity;
-    void Resize(unsigned __int64 newSize);
-};
-}
-typedef Scaleform::ArrayData<Scaleform::GFx::AS3::Abc::NamespaceInfo,
-    Scaleform::AllocatorLH<Scaleform::GFx::AS3::Abc::NamespaceInfo, 339>,
-    Scaleform::ArrayDefaultPolicy> ArrData;
-void ArrData::Resize(unsigned __int64 newSize) {
-    unsigned __int64 old = size;
-    if (newSize < old) {
-        if (newSize < capacity / 2)
-            Scaleform_ArrayDataBase_Reserve(this, this, newSize);
-    } else if (newSize > capacity) {
-        Scaleform_ArrayDataBase_Reserve(this, this, newSize + (newSize >> 2));
-    }
-    size = newSize;
-    if (newSize <= old) return;
-    char* p = (char*)data + old * 0x18;
-    unsigned __int64 n = newSize - old;
-    for (unsigned __int64 i = 0; i < n; ++i) {
-        if (p) {
-            *(unsigned int*)p = 0xffffffff;
-            *(unsigned __int64*)(p + 8) = 0;
-            *(unsigned __int64*)(p + 0x10) = 0;
-        }
-        p += 0x18;
-    }
-}
-}   // namespace f4m_1421aa760
-
-// @f4 0x1421aa860
-// Scaleform::ArrayData<Scaleform::GFx::AS3::Abc::StringView,Scaleform::AllocatorLH<Scaleform::GFx::AS3::Abc::StringView,339>,Scaleform::ArrayDefaultPolicy>::Resize   sf_array.h:234
-namespace f4m_1421aa870 {
-extern uint8_t Abc_StringView_Empty;
-
-struct Object_1421aa870 {
-    void** data;        
-    uint64_t count;     
-    uint64_t capacity;  
-};
-
-void Scaleform_ArrayDataBase_Reserve_2(Object_1421aa870* destination, Object_1421aa870* source, uint64_t newCapacity);
-
-void Scaleform_ArrayData_Resize_2(Object_1421aa870* array, uint64_t newCount)
-{
-    uint64_t oldCount = array->count;
-
-    if (newCount < oldCount) {
-        if (newCount < array->capacity / 2)
-            Scaleform_ArrayDataBase_Reserve_2(array, array, newCount);
-    } else if (newCount > array->capacity) {
-        Scaleform_ArrayDataBase_Reserve_2(array, array, newCount + newCount / 4);
-    }
-
-    array->count = newCount;
-
-    if (newCount > oldCount) {
-        void** slot = array->data + oldCount;
-        uint64_t remaining = newCount - oldCount;
-        while (remaining != 0) {
-            if (slot)
-                *slot = &Abc_StringView_Empty;
-            ++slot;
-            --remaining;
-        }
-    }
-}
-}   // namespace f4m_1421aa870

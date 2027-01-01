@@ -35,8 +35,6 @@
 "?findBindingByMemberPath@hkbVariableBindingSet@f4m_141f73f30@@QEBAPEBUBinding@12@PEBD@Z": "?findBindingByMemberPath@hkbVariableBindingSet@@QEBAPEBUBinding@1@PEBD@Z",
 "?hkContainerHeapAllocator_s_alloc@f4m_141f74370@@3VAllocator_141f74370@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkContainerHeapAllocator_s_alloc@f4m_141f74460@@3UAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkMath_fabs@f4m_141f73a00@@YAMM@Z": "hkMath::fabs",
-"?hkMath_quadFabs@f4m_141f739e0@@YA?AT__m128i@@T2@@Z": "hkMath::quadFabs",
 "?hkMath_sqrt@f4m_141f739c0@@YAMM@Z": "hkMath::sqrt",
 "?hkMemoryRouter_s_memoryRouter@f4m_141f74460@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkString_memCpy@f4m_141f73c50@@YAXPEAX0I@Z": "?memCpy@hkString@@YAXPEAXPEBXH@Z",

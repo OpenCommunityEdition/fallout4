@@ -46,16 +46,6 @@ float hkMath_sqrt(float value)
 }
 }   // namespace f4m_141699680
 
-// @f4 0x141699690
-// hkMath::quadFabs   hkssemathfuncs.inl:691
-namespace f4m_1416996a0 {
-// src: reasoned; clears the sign bit of each lane (a vector absolute value). Name unknown.
-__m128 hkMath_quadFabs(const __m128i* value)
-{
-    return _mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(*value, 1), 1));
-}
-}   // namespace f4m_1416996a0
-
 // @f4 0x1416996b0
 // hkMath::quadFloor   hkssemathfuncs.inl:948
 namespace f4m_1416996c0 {

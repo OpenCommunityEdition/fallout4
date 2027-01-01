@@ -715,44 +715,6 @@ CombatBehaviorTreeUsePotion* ConstructCombatBehaviorTreeUsePotion(CombatBehavior
 }
 }   // namespace f4m_1411d8470
 
-// @f4 0x1411d89a0
-// CombatBehaviorContext<CombatBehaviorContextUsePotion>::GetClass   combatbehaviorcontext.inl:48
-namespace f4m_1411d89b0 {
-// src: reasoned layout from this function: a 16-byte table entry (an offset at +8)
-struct OffsetTableEntry {
-    uint64_t unk00;    // 00
-    uint32_t offset;   // 08
-    uint32_t unk0C;    // 0C
-};
-
-// src: reasoned layout from this function: the table (a base, flags with 0x80000000 = entries stored in place at
-// +0x18, else a pointer to them there)
-struct OffsetTable {
-    uint8_t* base;              // 00
-    uint64_t unk08;             // 08
-    uint32_t flags;             // 10
-    uint32_t unk14;             // 14
-    OffsetTableEntry* entries;  // 18
-};
-
-// src: reasoned layout from this function: the owner (the table at +0x128, the index at +0x130)
-struct OffsetTableOwner {
-    uint8_t unk000[0x128];
-    OffsetTable* table;   // 128
-    uint64_t index;       // 130
-};
-
-// src: the function's name is not known. Returns the table's base plus the offset of the owner's entry.
-uint8_t* CombatBehaviorContext_GetClass(OffsetTableOwner* owner)
-{
-    OffsetTable* table = owner->table;
-    uint64_t index = owner->index;
-    OffsetTableEntry* entries = (table->flags & 0x80000000) ? reinterpret_cast<OffsetTableEntry*>(&table->entries)
-                                                            : table->entries;
-    return table->base + entries[static_cast<uint32_t>(index)].offset;
-}
-}   // namespace f4m_1411d89b0
-
 // @f4 0x1411d8c60
 // CombatBehaviorTreeCreateContextNode<CombatBehaviorContextUsePotion>::SaveGame   combatbehaviortreenode.inl:357
 namespace f4m_1411d8c70 {

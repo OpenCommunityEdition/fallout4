@@ -2202,43 +2202,6 @@ void ReadNodeData(IAnimationStreamRead &arReadFrom, ScrapHashMap &arDataMap,
 }
 }   // namespace f4m_14162c140
 
-// @f4 0x14162f020
-// hkArrayUtil::constructWithArray<hkaSkeleton::Partition>   hkarrayutil.inl:52
-namespace f4m_14162f030 {
-class hkStringPtr
-{
-public:
-	hkStringPtr(const hkStringPtr& strRef);
-	const char* m_stringAndFlag;
-};
-
-class hkaSkeleton
-{
-public:
-	struct Partition
-	{
-		hkStringPtr m_name;          // 00
-		int16_t m_startBoneIndex;    // 08
-		int16_t m_numBones;          // 0A
-	};
-};
-
-namespace hkTrait { template <int B> struct TraitBool {}; }
-
-struct hkArrayUtil
-{
-	template <class T> static void constructWithArray(T* t, int n, const T* tcopy, hkTrait::TraitBool<0>);
-};
-
-// src: PC_PDB_2019 0x14162f030
-template <>
-void hkArrayUtil::constructWithArray<hkaSkeleton::Partition>(hkaSkeleton::Partition* t, int n, const hkaSkeleton::Partition* tcopy, hkTrait::TraitBool<0>)
-{
-	for (int i = 0; i < n; ++i)
-		::new (t + i) hkaSkeleton::Partition(tcopy[i]);
-}
-}   // namespace f4m_14162f030
-
 // @f4 0x14162f0d0
 // hkArrayUtil::constructWithArray<hkaBone>   hkarrayutil.inl:52
 namespace f4m_14162f0e0 {
@@ -2828,26 +2791,6 @@ Unknown141638540::~Unknown141638540()
 }
 }   // namespace f4m_141638540
 
-// @f4 0x1416395c0
-// hkArray<hkaSkeleton::Partition,hkContainerHeapAllocator>::operator=   hkarray.inl:583
-namespace f4m_1416395d0 {
-struct Allocator;extern Allocator hkContainerHeapAllocator_s_alloc;
-class hkStringPtr{public:const char*data;void hkStringPtr_ctor_2(const hkStringPtr&);void hkStringPtr_dtor();void hkStringPtr_op_assign(const hkStringPtr&);hkStringPtr(const hkStringPtr&o){hkStringPtr_ctor_2(o);}~hkStringPtr(){hkStringPtr_dtor();}hkStringPtr&operator=(const hkStringPtr&o){hkStringPtr_op_assign(o);return *this;}};
-class hkaSkeleton{public:struct Partition{hkStringPtr name;unsigned short startBone,numBones;};};struct hkContainerHeapAllocator{};
-template<class T,class Alloc>class hkArray{public:T*data;int count,capacity;hkArray&operator=(const hkArray&);};
-typedef hkArray<hkaSkeleton::Partition,hkContainerHeapAllocator>PartitionArray;
-void hkArrayUtil_reserve(int*,Allocator*,PartitionArray*,int,int);
-// src: PC_PDB_2019 0x1416395d0
-template<>PartitionArray&PartitionArray::operator=(const PartitionArray&other){
- int n=other.count;int old=count;int common=n>old?old:n;int cap=capacity&0x3fffffff;
- if(cap<n){int twice=cap*2;int next=n<twice?twice:n;int status;hkArrayUtil_reserve(&status,&hkContainerHeapAllocator_s_alloc,this,next,16);}
- int removed=old-n;hkaSkeleton::Partition*end=data+n;while(--removed>=0)end[removed].~Partition();
- const hkaSkeleton::Partition*copySource=other.data;hkaSkeleton::Partition*copyDest=data;for(int i=0;i<common;++i)copyDest[i]=copySource[i];
- const hkaSkeleton::Partition*source=other.data+common;hkaSkeleton::Partition*first=data+common;
- int added=n-common;for(int i=0;i<added;++i)new(first+i)hkaSkeleton::Partition(source[i]);count=n;return *this;
-}
-}   // namespace f4m_1416395d0
-
 // @f4 0x141639920
 // hkArray<hkaBone,hkContainerHeapAllocator>::operator=   hkarray.inl:583
 namespace f4m_141639930 {
@@ -2867,110 +2810,6 @@ template<>BoneArray&BoneArray::operator=(const BoneArray&other){
  int added=n-common;for(int i=0;i<added;++i)new(first+i)hkaBone(source[i]);count=n;return *this;
 }
 }   // namespace f4m_141639930
-
-// @f4 0x1416498a0
-// hkArrayBase<hkaSkeleton::Partition>::copyFromArray   hkarray.inl:137
-namespace f4m_1416498b0 {
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int32_t numBytes) = 0;
-    virtual void blockFree(void* p, int32_t numBytes) = 0;
-    virtual void* bufAlloc(int32_t& reqNumBytesInOut) = 0;
-    virtual void bufFree(void* p, int32_t numBytes) = 0;
-};
-
-struct hkResult {
-    int32_t m_enum;
-    hkResult() {}
-};
-
-struct hkArrayUtil {
-    static hkResult __cdecl _reserve(hkMemoryAllocator& a, void* array, int32_t reqElem, int32_t sizeElem);
-};
-
-class hkStringPtr {
-public:
-    const char* m_stringAndFlag;
-    hkStringPtr();
-    hkStringPtr(const hkStringPtr& other);
-    ~hkStringPtr();
-    hkStringPtr& operator=(const hkStringPtr& other);
-};
-
-namespace hkTrait {
-template <bool B>
-struct TraitBool {};
-}
-
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-
-    __forceinline hkArrayBase() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
-
-    static __forceinline void destruct(T* p, int32_t n)
-    {
-        for (int32_t i = n - 1; i >= 0; --i) {
-            p[i].~T();
-        }
-    }
-
-    static __forceinline void copy(T* dst, const T* src, int32_t n)
-    {
-        for (int32_t i = 0; i < n; ++i) {
-            dst[i] = src[i];
-        }
-    }
-
-    static __forceinline void construct(T* dst, const T* src, int32_t n)
-    {
-        for (int32_t i = 0; i < n; ++i) {
-            new (&dst[i]) T(src[i]);
-        }
-    }
-
-protected:
-    hkArrayBase& copyFromArray(hkMemoryAllocator& a, const hkArrayBase& other, hkTrait::TraitBool<false>);
-    hkArrayBase& copyFromArray(hkMemoryAllocator& a, const hkArrayBase& other, hkTrait::TraitBool<true>);
-};
-
-class hkaSkeleton {
-public:
-    struct Partition {
-        hkStringPtr m_name;
-        int16_t m_startBoneIndex;
-        int16_t m_numBones;
-    };
-};
-
-// src: PC_PDB_2019 0x1416498b0
-template <>
-hkArrayBase<hkaSkeleton::Partition>&
-hkArrayBase<hkaSkeleton::Partition>::copyFromArray(
-    hkMemoryAllocator& a,
-    const hkArrayBase<hkaSkeleton::Partition>& other,
-    hkTrait::TraitBool<false>)
-{
-    int32_t oldSize = m_size;
-    int32_t newSize = other.m_size;
-    int32_t common = (newSize > oldSize) ? oldSize : newSize;
-    int32_t cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < newSize) {
-        int32_t cap2 = 2 * cap;
-        int32_t nextCap = (newSize < cap2) ? cap2 : newSize;
-        hkArrayUtil::_reserve(a, this, nextCap, sizeof(hkaSkeleton::Partition));
-    }
-    destruct(m_data + newSize, oldSize - newSize);
-    copy(m_data, other.m_data, common);
-    construct(m_data + common, other.m_data + common, newSize - common);
-    m_size = newSize;
-    return *this;
-}
-}   // namespace f4m_1416498b0
 
 // @f4 0x141649be0
 // hkArrayBase<hkaBone>::copyFromArray   hkarray.inl:137

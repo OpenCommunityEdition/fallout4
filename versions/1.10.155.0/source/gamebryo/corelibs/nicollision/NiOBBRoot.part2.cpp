@@ -163,12 +163,3 @@ void NiOBBRoot::Transform(const NiTransform& xform)
     }
 }
 }   // namespace f4m_141bf3b20
-
-// @f4 0x141bf3ce0
-// NiOBBRoot::`scalar deleting destructor'
-namespace f4m_141bf3cf0 {
-// src: FNV NiOBBRoot ownership reference; target vtable and child offset.
-extern const unsigned char DAT_142e1c188[];
-extern MemoryManager DAT_1438cc980;extern int DAT_1438cce00;void MemoryManager_UpdateInitState(MemoryManager*,int*);struct Child{virtual void Delete(unsigned);};
-struct Owner{const void* vptr;void* field8;Child* child;Owner* NiOBBRoot_scalar_deleting_destructor(unsigned);};Owner* Owner::NiOBBRoot_scalar_deleting_destructor(unsigned flags){vptr=DAT_142e1c188;if(child)child->Delete(1);if(flags&1){if(DAT_1438cce00!=2)MemoryManager_UpdateInitState(&DAT_1438cc980,&DAT_1438cce00);DAT_1438cc980.Deallocate(this,false);}return this;}
-}   // namespace f4m_141bf3cf0

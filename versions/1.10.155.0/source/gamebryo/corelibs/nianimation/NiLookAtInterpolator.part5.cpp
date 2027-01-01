@@ -1020,52 +1020,6 @@ void* NiLookAtInterpolator_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_141c3f530
 
-// @f4 0x141c3f600
-// NiLookAtInterpolator::GetRollInterpolator   nilookatinterpolator.inl:97
-namespace f4m_141c3f610 {
-struct GetterSelf141c3f610 {
-    long long unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50;
-    long long value;
-};
-
-// src: reasoned - trivial 8-byte field getter at offset 0x58
-long long NiLookAtInterpolator_GetRollInterpolator(GetterSelf141c3f610* self)
-{
-    return self->value;
-}
-}   // namespace f4m_141c3f610
-
-// @f4 0x141c3f610
-// NiLookAtInterpolator::GetScaleInterpolator   nilookatinterpolator.inl:103
-namespace f4m_141c3f620 {
-struct GetterSelf141c3f620 {
-    long long unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48;
-    long long unk50, unk58;
-    void* value; // 0x60
-};
-
-// src: reasoned â€” returns the pointer member at +0x60.
-void* NiLookAtInterpolator_GetScaleInterpolator(GetterSelf141c3f620* self)
-{
-    return self->value;
-}
-}   // namespace f4m_141c3f620
-
-// @f4 0x141c3f620
-// NiLookAtInterpolator::GetTranslateInterpolator   nilookatinterpolator.inl:91
-namespace f4m_141c3f630 {
-// src: reasoned â€” getter for the 8-byte field at offset 0x50
-struct C {
-    long long unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48;
-    long long value;
-};
-
-long long NiLookAtInterpolator_GetTranslateInterpolator(C* self)
-{
-    return self->value;
-}
-}   // namespace f4m_141c3f630
-
 // @f4 0x142af1a30
 // `dynamic initializer for 'NiLookAtInterpolator::ms_RTTI''   nilookatinterpolator.cpp:23
 namespace f4m_142af1a40 {

@@ -7,4 +7,6 @@
 #include "bsresource/bsresourceentrydb.h"
 #include "game/ai/aiprocess.h"
 
+template void BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::SetAt(unsigned int, BSPathingAvoidNode const &);
+template bool BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::SetSize(unsigned int);

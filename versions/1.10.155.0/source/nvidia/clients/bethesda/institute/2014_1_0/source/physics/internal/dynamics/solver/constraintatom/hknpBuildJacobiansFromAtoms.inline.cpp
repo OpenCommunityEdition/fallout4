@@ -4,6 +4,17 @@ class __declspec(dllexport) hkpVelocityAccumulator;
 struct __declspec(dllexport) hkpSetupStabilizationAtom;
 struct __declspec(dllexport) hkpDeformableAngConstraintAtom;
 struct __declspec(dllexport) hkpDeformableLinConstraintAtom;
+class __declspec(dllexport) hkpJacobian1dAngularFrictionSchema;
+class __declspec(dllexport) hkpJacobian1dAngularLimitsSchema;
+class __declspec(dllexport) hkpJacobian1dAngularMotorSchema;
+class __declspec(dllexport) hkpJacobian1dBilateralUserTauSchema;
+class __declspec(dllexport) hkpJacobian1dFrictionSchema;
+class __declspec(dllexport) hkpJacobian1dPulleySchema;
+class __declspec(dllexport) hknpDeformableAngSchema;
+class __declspec(dllexport) hknpDeformableLinSchema;
+class __declspec(dllexport) hknpStableAngularSchema3d;
+class __declspec(dllexport) hknpStableBallSocketSchema;
+class __declspec(dllexport) hknpStableStiffSpringSchema;
 struct __declspec(dllexport) hknpBridgeConstraintAtom;
 struct __declspec(dllexport) hkp2dAngConstraintAtom;
 struct __declspec(dllexport) hkp3dAngConstraintAtom;
@@ -24,17 +35,28 @@ struct __declspec(dllexport) hkpSetLocalTransformsConstraintAtom;
 struct __declspec(dllexport) hkpSetLocalTranslationsConstraintAtom;
 struct __declspec(dllexport) hkpStiffSpringConstraintAtom;
 struct __declspec(dllexport) hkpTwistLimitConstraintAtom;
+class __declspec(dllexport) hkpDeformableAngSchema;
+class __declspec(dllexport) hkpDeformableLinSchema;
+class __declspec(dllexport) hkpStableAngularSchema3d;
 
 #include "havok/common/base/math/matrix/hktransformf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/physics/constraintsolver/accumulator/hkpvelocityaccumulator.h"
+#include "havok/physics/constraintsolver/jacobian/hkpjacobian1dangularfrictionschema.h"
+#include "havok/physics/constraintsolver/jacobian/hkpjacobian1dangularlimitsschema.h"
+#include "havok/physics/constraintsolver/jacobian/hkpjacobian1dangularmotorschema.h"
+#include "havok/physics/constraintsolver/jacobian/hkpjacobian1dbilateralschema.h"
+#include "havok/physics/constraintsolver/jacobian/hkpjacobian1dfrictionschema.h"
+#include "havok/physics/constraintsolver/jacobian/hkpjacobian1dpulleyschema.h"
+#include "havok/physics/constraintsolver/jacobian/hkpstableschemas.h"
 #include "havok/physics/physics/dynamics/constraint/bridge/hknpbridgeconstraintatom.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/constraint/atom/hkpconstraintatom.h"
 #include "havok/source/physics/constraintsolver/constraint/hkpconstraintqueryin.h"
 #include "havok/source/physics/constraintsolver/solve/hkpsolverresults.h"
 #ifdef BETAVERSION
-#include "havok/common/base/math/vector/hksimdfloat32.h"
+#include <xmmintrin.h>
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #endif
 
 template hkpConstraintRuntime * hkAddByteOffset<hkpConstraintRuntime>(hkpConstraintRuntime *, __int64);
@@ -51,7 +73,10 @@ template hkTransformf const * hkPadSpu<hkTransformf const *>::val() const;
 template hkpVelocityAccumulator const * hkPadSpu<hkpVelocityAccumulator const *>::val() const;
 
 #ifdef BETAVERSION
-template hkSimdFloat32 const hkSimdFloat32::getConstant<50>();
-template hkSimdFloat32 const hkSimdFloat32::getConstant<51>();
-template hkSimdFloat32 const hkSimdFloat32::getConstant<54>();
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+float (*phkMath_sqrt)(const float) = &hkMath::sqrt;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+__m128 (*phkMath_quadFloor)(const __m128 &) = &hkMath::quadFloor;
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
 #endif

@@ -8,3 +8,4 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) ImageData; 
 #include "scaleform/render/render_image.h"
 
 template Scaleform::Render::ImageFileReader_Mixin<Scaleform::Render::SIF::FileReader, Scaleform::Render::ImageFileReader>::ImageFileReader_Mixin();
+template Scaleform::Render::ImageFileReader_Mixin<Scaleform::Render::SIF::FileReader, Scaleform::Render::ImageFileReader>::~ImageFileReader_Mixin();

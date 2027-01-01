@@ -52,7 +52,6 @@
 "?NiColorInterpolator_LoadBinary@NiColorInterpolator@f4m_141c1ed90@@QEAAXAEAVNiStream@2@@Z": "?LoadBinary@NiColorInterpolator@@UEAAXAEAVNiStream@@@Z",
 "?NiColorInterpolator_RegisterStreamables@NiColorInterpolator@f4m_141c1ee10@@QEAA_NAEAVNiStream@2@@Z": "?RegisterStreamables@NiColorInterpolator@@UEAA_NAEAVNiStream@@@Z",
 "?NiColorInterpolator_SaveBinary@NiColorInterpolator@f4m_141c1ee60@@QEAAXAEAVNiStream@2@@Z": "?SaveBinary@NiColorInterpolator@@UEAAXAEAVNiStream@@@Z",
-"?NiColorInterpolator_SetColorData@f4m_141c1f760@@YAXPEAURefHolder_141c1f760@1@PEAURefObject_141c1f760@1@@Z": "?SetColorData@NiColorInterpolator@@QEAAXPEAVNiColorData@@@Z",
 "?NiColorInterpolator_SetPoseValue@f4m_141c1f260@@YAI_K0@Z": "?SetPoseValue@NiColorInterpolator@@QEAAXVNiColorA@@@Z",
 "?NiColorInterpolator_ctor@f4m_141c1f020@@YAPEA_KPEA_K_J@Z": "??0NiColorInterpolator@@QEAA@PEAVNiColorData@@@Z",
 "?NiColorInterpolator_ms_RTTI@f4m_142af0a80@@3UTypeRegistration@1@A": "?ms_RTTI@NiColorInterpolator@@2VNiRTTI@@B",

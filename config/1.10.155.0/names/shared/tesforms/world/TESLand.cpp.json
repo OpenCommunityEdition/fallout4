@@ -516,7 +516,6 @@
 "?MergeLandTextureLayers@f4m_1403a67a0@@YAXPEBULandTexture@1@PEAPEAU21@PEAY0BCB@E@Z": "?MergeMatchingTextures@TESObjectLAND@@SAXPEAVTESLandTexture@@PEAPEAV2@QEAY0BCB@E@Z",
 "?NiBound_TestIntersect@f4m_1403a5fd0@@YA_NMAEBUNiBound@1@AEBVNiPoint3@@01@Z": "?TestIntersect@NiBound@@SA_NMAEBV1@AEBVNiPoint3@@01@Z",
 "?NiColorA_WHITE@f4m_1403a4560@@3UColor4@1@A": "?WHITE@NiColorA@@2V1@B",
-"?NiPoint2_SqrLength@f4m_1403aa970@@YAMPEBUVector2@1@@Z": "?SqrLength@NiPoint2@@QEBAMXZ",
 "?NiPoint3_ZERO@f4m_1403a5fd0@@3MA": "?ZERO@NiPoint3@@2V1@B",
 "?NiPoint3_ZERO@f4m_1403a70e0@@3VNiPoint3@@B": "?ZERO@NiPoint3@@2V1@B",
 "?QHighResEdgeSize@HeightField@f4m_1403a6a60@@YAIXZ": "?QHighResEdgeSize@HeightField@@YAIXZ",

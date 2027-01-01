@@ -28,6 +28,8 @@ template AutoRegisterSmartPtrDerivedPathingType<PathingRequestLOS, BSPathingRequ
 template BSTArrayConstIterator<NiPoint3>::~BSTArrayConstIterator();
 template BSTDerivedCreator<PathingRequestLOS, BSPathingRequest>::~BSTDerivedCreator();
 template bool BSTArrayConstIterator<NiPoint3>::operator!=(BSTArrayConstIterator<NiPoint3> const &) const;
+template NiPoint3 const & BSTArrayConstIterator<NiPoint3>::operator*() const;
+template BSTArrayConstIterator<NiPoint3> & BSTArrayConstIterator<NiPoint3>::operator++();
 template BSPathingRequest * BSTDerivedCreator<PathingRequestLOS, BSPathingRequest>::Create() const;
 template void BSTDerivedCreator<PathingRequestLOS, BSPathingRequest>::Destroy(BSPathingRequest const *) const;
 template unsigned int BSTArray<NiPoint3, BSTArrayHeapAllocator>::QAllocSize() const;

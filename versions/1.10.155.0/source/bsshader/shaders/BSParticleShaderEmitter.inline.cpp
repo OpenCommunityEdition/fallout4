@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSParticleShaderEmitter.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSFlattenedBoneSmartRef;
+class __declspec(dllexport) BSParticleShaderProperty;
 class __declspec(dllexport) BSFlattenedBoneTree;
 class __declspec(dllexport) BSFlattenedBoneRef;
 
@@ -8,6 +9,7 @@ class __declspec(dllexport) BSFlattenedBoneRef;
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsshader/shaders/bsparticleshaderemitter.h"
+#include "bsshader/shaders/bsparticleshaderproperty.h"
 #include "gamebryo/corelibs/nimain/bsflattenedbonetree.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/ninode.h"

@@ -7584,54 +7584,6 @@ FacialBoneRegion::FacialBoneRegion(unsigned int auiID)
 }
 }   // namespace f4m_14060c4c0
 
-// @f4 0x14060c5a0
-// BGSCharacterMorph::Group::Group   bgscharactermorph.h:107
-namespace f4m_14060c5b0 {
-class BSTArrayHeapAllocator_FUN_141b10fd0 : public BSTArrayHeapAllocator
-{
-public:
-    BSTArrayHeapAllocator_FUN_141b10fd0() throw();
-};
-
-struct BSTArrayBase_FUN_141b10d00 : public BSTArrayBase
-{
-    BSTArrayBase_FUN_141b10d00() throw();
-};
-
-template <class T>
-class BSTArray_14060c5b0 : public BSTArrayHeapAllocator_FUN_141b10fd0, public BSTArrayBase_FUN_141b10d00
-{
-public:
-    BSTArray_14060c5b0() throw() {}
-};
-
-struct BSFixedString_14060c5b0
-{
-    const char* data;
-};
-void BSFixedString_ctor(BSFixedString_14060c5b0* self) throw();
-
-struct FixedStringDefault_14060c5b0 : BSFixedString_14060c5b0
-{
-    FixedStringDefault_14060c5b0() throw() { BSFixedString_ctor(this); }
-};
-
-struct Record_14060c5b0
-{
-    Record_14060c5b0() throw();
-
-    FixedStringDefault_14060c5b0 name;      // 0x00
-    BSTArray_14060c5b0<void*> first;        // 0x08
-    BSTArray_14060c5b0<void*> second;       // 0x20
-    uint16_t id;                            // 0x38
-};
-
-Record_14060c5b0::Record_14060c5b0() throw()
-{
-    id = 0xffff;
-}
-}   // namespace f4m_14060c5b0
-
 // @f4 0x14060c620
 // `anonymous namespace'::LoadedSubGraphData::LoadedSubGraphData   tesrace.cpp:411
 namespace f4m_14060c630 {
@@ -7755,40 +7707,6 @@ extern "C" Cls_14060c790* TESRace_MOVEMENT_SPEED_OVERRIDE_ctor(Cls_14060c790* se
     return self;
 }
 }   // namespace f4m_14060c790
-
-// @f4 0x14060c860
-// BGSCharacterMorph::Preset::Preset   bgscharactermorph.h:62
-namespace f4m_14060c870 {
-struct Object;
-
-struct Member8_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x8];
-	Member8_Object k8;
-	unsigned __int64 u10;
-	unsigned char u18;
-	char pad19[0x3];
-	unsigned int u1c;
-};
-
-void BGSLocalizedString_ctor();
-void BSFixedString_ctor(void*);
-
-Object* BGSCharacterMorph_Preset_ctor_2(Object* apThis, unsigned int auiArg1)
-{
-	BGSLocalizedString_ctor();
-	BSFixedString_ctor(&apThis->k8);
-	apThis->u1c = (unsigned int)auiArg1;
-	apThis->u10 = 0;
-	apThis->u18 = 1;
-	return apThis;
-}
-}   // namespace f4m_14060c870
 
 // @f4 0x14060c900
 // BSScrapArray<InteractionUtils::InteractionCombatData>::~BSScrapArray<InteractionUtils::InteractionCombatData>

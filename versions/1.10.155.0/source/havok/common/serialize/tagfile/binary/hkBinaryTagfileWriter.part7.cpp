@@ -958,44 +958,6 @@ HashSlot_1417e9410* hkArrayBase_reserve_2(HashTable_1417e9410* table, HashSlot_1
 }
 }   // namespace f4m_1417e9410
 
-// @f4 0x1417e9e30
-// hkDataArray_Value::asObject   hkdataobject.inl:407
-namespace f4m_1417e9e40 {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
-
-int64_t * hkDataArray_Value_asObject(uint64_t *argument1,int64_t *argument2)
-{
-  int64_t value1;
-
-  value1 = ((Callback2R)(*(uint64_t *)(*(int64_t *)*argument1 + 0xa8)))((uint64_t)((int64_t *)*argument1), (uint64_t)(*(uint32_t *)(argument1 + 1)));
-  *argument2 = value1;
-  if (value1 != 0) {
-    *(short *)(value1 + 8) = *(short *)(value1 + 8) + 1;
-    *(int *)(value1 + 0xc) = *(int *)(value1 + 0xc) + 1;
-  }
-  return argument2;
-}
-}   // namespace f4m_1417e9e40
-
-// @f4 0x1417e9e60
-// hkDataObject_Value::asObject   hkdataobject.inl:233
-namespace f4m_1417e9e70 {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
-
-int64_t * hkDataObject_Value_asObject(uint64_t *argument1,int64_t *argument2)
-{
-  int64_t value1;
-
-  value1 = ((Callback2R)(*(uint64_t *)(*(int64_t *)*argument1 + 0x68)))((uint64_t)((int64_t *)*argument1), (uint64_t)(argument1[1]));
-  *argument2 = value1;
-  if (value1 != 0) {
-    *(short *)(value1 + 8) = *(short *)(value1 + 8) + 1;
-    *(int *)(value1 + 0xc) = *(int *)(value1 + 0xc) + 1;
-  }
-  return argument2;
-}
-}   // namespace f4m_1417e9e70
-
 // @f4 0x1417ea190
 // hkMapBase<hkDataObject_Handle,int,`anonymous namespace'::Writer::HandleOps>::clear   hkmap.cxx:56
 namespace f4m_1417ea1a0 {
@@ -1506,39 +1468,6 @@ store:
     return out;
 }
 }   // namespace f4m_1417ea810
-
-// @f4 0x1417ea990
-// hkDataObject::getMemberValue   hkdataobject.inl:175
-namespace f4m_1417ea9a0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    Object2* m0; // +0x0
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9(void*);
-};
-
-
-void* hkDataObject_getMemberValue(Object* apArg1, void* apArg2)
-{
-    apArg1->m0->vf9(apArg2);
-    return apArg2;
-}
-}   // namespace f4m_1417ea9a0
 
 // @f4 0x1417eaab0
 // hkMapBase<hkDataObject_Handle,int,`anonymous namespace'::Writer::HandleOps>::getWithDefault   hkmap.cxx:212

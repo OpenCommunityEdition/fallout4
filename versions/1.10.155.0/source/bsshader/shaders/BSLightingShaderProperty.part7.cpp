@@ -2029,26 +2029,6 @@ void* BSEffectShaderData_QBlockOutTexture(UnkObject* self) {
 }
 }   // namespace f4m_1427d01f0
 
-// @f4 0x1427d0200
-// BSShaderAccumulator::QDepthPassIndex   bsshaderaccumulator.h:241
-namespace f4m_1427d0210 {
-uint32_t BSShaderAccumulator_QDepthPassIndex(const void *object) {
-  const char *bytes = static_cast<const char *>(object);
-  return *reinterpret_cast<const uint32_t *>(bytes + 0x580);
-}
-}   // namespace f4m_1427d0210
-
-// @f4 0x1427d0210
-// BSLightingShaderMaterialEnvmap::QEnvTexture   bslightingshadermaterial.h:304
-namespace f4m_1427d0220 {
-struct Obj {
-    char m_pad_0x0[0xc0];
-    void* m_value;
-};
-
-void* BSLightingShaderMaterialEnvmap_QEnvTexture(Obj* self) { return self->m_value; }
-}   // namespace f4m_1427d0220
-
 // @f4 0x1427d0220
 // BSEffectShaderData::QGrayscaleToAlpha   bseffectshaderdata.h:300
 namespace f4m_1427d0230 {
@@ -2224,15 +2204,6 @@ float BSLightingShaderProperty_QSmoothness(Self1427d02d0* self)
     return self->inner->value;
 }
 }   // namespace f4m_1427d02d0
-
-// @f4 0x1427d02d0
-// BSShaderAccumulator::QZPrePass   bsshaderaccumulator.h:151
-namespace f4m_1427d02e0 {
-uint32_t BSShaderAccumulator_QZPrePass(const void* self)
-{
-    return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0xb1);
-}
-}   // namespace f4m_1427d02e0
 
 // @f4 0x1427d02e0
 // BSLightingShaderProperty::ReplaceEmitColor   bslightingshaderproperty.h:590

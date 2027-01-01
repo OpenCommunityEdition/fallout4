@@ -1,8 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for StartMenu_Settings.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSAudioManager;
 class __declspec(dllexport) BGSSoundCategory;
 class __declspec(dllexport) BSInputDeviceManager;
 
+#include "bsaudio/bsaudiomanager.h"
 #include "bscore/bstoptional.h"
 #include "bsdevices/bsinputdevicemanager.h"
 #include "bsmain/bsmodeldb.h"

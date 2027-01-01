@@ -8,7 +8,6 @@
 },
 "3": {
 "?DAT_142e088f8@f4m_141ac3560@@3PAEA": "??_7hkMemoryTracker@@6B@",
-"?DAT_142e088f8@f4m_141ac3570@@3PAEA": "??_7hkMemoryTracker@@6B@",
 "?DAT_142e088f8@f4m_142bfcb40@@3DA": "??_7hkMemoryTracker@@6B@",
 "?DAT_142e08968@f4m_141ac34b0@@3PEAXEA": "??_7hkDummyMemoryTrackerImpl@@6B@",
 "?DAT_145b0d120@f4m_141ac34b0@@3IA": "$S1",
@@ -32,10 +31,8 @@
 "?hkMemoryTracker_findClassDefinition_2@f4m_141ac3480@@YA_JPEA_J@Z": "?findClassDefinition@hkMemoryTracker@@QEAAPEBUClassDefinition@1@PEBD@Z",
 "?hkMemoryTracker_findTypeDefinition@f4m_141ac3410@@YAPEAXPEAX0@Z": "?findTypeDefinition@hkMemoryTracker@@QEAAPEBUTypeDefinition@1@AEBUhkSubString@@@Z",
 "?hkMemoryTracker_findTypeDefinition@f4m_141ac3450@@YA_KXZ": "?findTypeDefinition@hkMemoryTracker@@QEAAPEBUTypeDefinition@1@AEBUhkSubString@@@Z",
-"?hkMemoryTracker_getClassType@BGSActionData@f4m_141ac35b0@@UEAAHXZ": "?getClassType@hkMemoryTracker@@UEBAPEBVhkClass@@XZ",
 "?hkMemoryTracker_getInstance@f4m_141ac34b0@@YAPEAXXZ": "?getInstance@hkMemoryTracker@@SAAEAV1@XZ",
 "?hkMemoryTracker_isBasicType@f4m_141ac3410@@YAPEAUResultFlag_141ac3410@1@PEAXPEAU21@0@Z": "?isBasicType@hkMemoryTracker@@QEAA?AVhkBool@@AEBUhkSubString@@@Z",
-"?hkMemoryTracker_s_singleton@f4m_141ac34b0@@3PEAXEA": "?s_singleton@hkMemoryTracker@@1PEAV1@EA",
-"?hkMemoryTracker_scalar_deleting_destructor@f4m_141ac3570@@YAPEAUObject@1@PEAU21@@Z": "??_EhkMemoryTracker@@UEAAPEAXI@Z"
+"?hkMemoryTracker_s_singleton@f4m_141ac34b0@@3PEAXEA": "?s_singleton@hkMemoryTracker@@1PEAV1@EA"
 }
 }

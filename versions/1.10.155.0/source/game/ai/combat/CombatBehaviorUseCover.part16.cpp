@@ -3416,102 +3416,6 @@ void Holder_1411c20b0::CombatBehaviorWaitBehindCover_LoadGame(Source_1411c20b0* 
 }
 }   // namespace f4m_1411c20b0
 
-// @f4 0x1411c29b0
-// <lambda_c899123faa479a948b86db3d950cab2a>::operator()   combatpathingrequest.h:70
-namespace f4m_1411c29c0 {
-struct Node_1411c29c0
-{
-    uint8_t unk00;
-    uint8_t unk01;
-    uint8_t type;
-    uint8_t flags;
-};
-
-typedef bool (*MatchFunc)(Node_1411c29c0* a_node, Node_1411c29c0* a_other);
-
-extern MatchFunc** CombatMathUtilities_pCheckIntersectionFunctionArray;
-
-struct NodeRef_1411c29c0
-{
-    Node_1411c29c0* node;
-};
-
-uint32_t lambda_c899123f_op_call(NodeRef_1411c29c0* a_this, Node_1411c29c0* a_node)
-{
-    if ((a_node->flags & 0x80) ||
-        CombatMathUtilities_pCheckIntersectionFunctionArray[a_node->type][a_this->node->type](a_node, a_this->node) != (bool)(a_node->flags & 1))
-    {
-        return 1;
-    }
-    return 0;
-}
-}   // namespace f4m_1411c29c0
-
-// @f4 0x1411c2a20
-// <lambda_0d7a2012b669a1efeae486b1d1347a0b>::operator()   combatpathingrequest.h:71
-namespace f4m_1411c2a30 {
-struct Node_1411c2a30
-{
-    uint8_t unk00;
-    uint8_t unk01;
-    uint8_t type;
-    uint8_t flags;
-};
-
-typedef bool (*MatchFunc)(Node_1411c2a30* a_node, Node_1411c2a30* a_other);
-
-extern MatchFunc** CombatMathUtilities_pCheckIntersectionFunctionArray;
-
-struct NodeRef_1411c2a30
-{
-    Node_1411c2a30* node;
-};
-
-uint32_t lambda_0d7a2012_op_call(NodeRef_1411c2a30* a_this, Node_1411c2a30* a_node)
-{
-    if ((a_node->flags & 0x80) ||
-        CombatMathUtilities_pCheckIntersectionFunctionArray[a_node->type][a_this->node->type](a_node, a_this->node) != (bool)(a_node->flags & 1))
-    {
-        return 1;
-    }
-    return 0;
-}
-}   // namespace f4m_1411c2a30
-
-// @f4 0x1411c2a90
-// <lambda_5e06a2874019c318780fa75d56356dd9>::operator()   combatpathingrequest.h:72
-namespace f4m_1411c2aa0 {
-struct Condition1411c2aa0;
-struct Subject1411c2aa0;
-
-typedef bool (*ConditionFunction1411c2aa0)(Condition1411c2aa0* condition, Subject1411c2aa0* subject);
-
-extern ConditionFunction1411c2aa0** CombatMathUtilities_pCheckIntersectionFunctionArray;
-
-struct Subject1411c2aa0 {
-    uint8_t unk00[0x2];
-    uint8_t type;
-};
-
-struct Condition1411c2aa0 {
-    uint8_t unk00[0x2];
-    uint8_t type;
-    uint8_t flags;
-};
-
-// Evaluates an enabled condition for the subject; true when it passes (or is not enabled).
-uint32_t lambda_5e06a287_op_call(Subject1411c2aa0** subject, Condition1411c2aa0* condition)
-{
-    if (condition->flags & 0x80) {
-        Subject1411c2aa0* target = *subject;
-        bool result = CombatMathUtilities_pCheckIntersectionFunctionArray[condition->type][target->type](condition, target);
-        if (result != (condition->flags & 1))
-            return 0;
-    }
-    return 1;
-}
-}   // namespace f4m_1411c2aa0
-
 // @f4 0x1411c3550
 // CombatBehaviorMoveInCover::Initialize   combatbehaviorusecover.cpp:195
 namespace f4m_1411c3560 {
@@ -27794,23 +27698,6 @@ extern "C" uint32_t init_uiEventID()
     return value;
 }
 }   // namespace f4m_142abfad0
-
-// @f4 0x142abfb00
-// `dynamic initializer for 'CombatEventT<CombatSuppressiveFireRequest>::uiEventID''   combatevent.inl:23
-namespace f4m_142abfb10 {
-extern "C" uint32_t DAT_145a594e0;
-extern "C" uint32_t CombatEventT_uiEventID_2;
-
-extern "C" uint32_t init_uiEventID_3()
-{
-    uint32_t value = DAT_145a594e0;
-    CombatEventT_uiEventID_2 = value;
-    value++;
-    DAT_145a594e0 = value;
-
-    return value;
-}
-}   // namespace f4m_142abfb10
 
 // @f4 0x142abfb20
 // `dynamic initializer for 'CoverFlankRestrictionTimerKey''   combatbehaviorusecover.cpp:148

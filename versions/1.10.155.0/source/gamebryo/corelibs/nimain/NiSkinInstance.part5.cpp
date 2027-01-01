@@ -1805,37 +1805,6 @@ void* NiSkinInstance_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_141bcf130
 
-// @f4 0x141bcf1d0
-// NiSkinInstance::GetRootParent   niskininstance.inl:61
-namespace f4m_141bcf1e0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
-
-void* NiSkinInstance_GetRootParent(UnkObject* self) {
-    return self->unk20;
-}
-}   // namespace f4m_141bcf1e0
-
-// @f4 0x141bcf1f0
-// NiSkinInstance::GetSkinPartition   niskininstance.inl:76
-namespace f4m_141bcf200 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
-};
-
-void* NiSkinInstance_GetSkinPartition(UnkObject* self) {
-    return self->unk18;
-}
-}   // namespace f4m_141bcf200
-
 // @f4 0x142aefca0
 // `dynamic initializer for 'NiSkinInstance::ms_RTTI''   niskininstance.cpp:25
 namespace f4m_142aefcb0 {

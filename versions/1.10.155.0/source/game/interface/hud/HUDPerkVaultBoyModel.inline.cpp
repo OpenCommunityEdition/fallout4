@@ -189,6 +189,14 @@ template BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>> 
 template BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>> *const & BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<ShowingDialogueSpeechChallengeAnim> *const & BSTArray<BSTEventSink<ShowingDialogueSpeechChallengeAnim> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<ShowingVATSCritAnim> *const & BSTArray<BSTEventSink<ShowingVATSCritAnim> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>> *>::operator*() const;
+template BSTEventSink<BSTValueRequestEvent<ShowingPerkVaultBoyState>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ShowingPerkVaultBoyState>> *>::operator*() const;
+template BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>> *>::operator*() const;
+template BSTEventSink<HUDPerkVaultBoySwfDisplayEvent> *& BSTArrayIterator<BSTEventSink<HUDPerkVaultBoySwfDisplayEvent> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>> *>::operator++();
+template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ShowingPerkVaultBoyState>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ShowingPerkVaultBoyState>> *>::operator++();
+template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>> *>::operator++();
+template BSTArrayIterator<BSTEventSink<HUDPerkVaultBoySwfDisplayEvent> *> & BSTArrayIterator<BSTEventSink<HUDPerkVaultBoySwfDisplayEvent> *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<HUDPerkVaultBoyData> *, BSTEventSink<HUDPerkVaultBoyData> *>::operator()(BSTEventSink<HUDPerkVaultBoyData> *const &, BSTEventSink<HUDPerkVaultBoyData> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>> *, BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>> *>::operator()(BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>> *const &, BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>> *, BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>> *>::operator()(BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>> *const &, BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>> *const &) const;

@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSProcedureFlee;
 class __declspec(dllexport) BGSProcedureFleeExecState;
+struct __declspec(dllexport) IMovementState;
 class __declspec(dllexport) IMovementQueryPathFollowing;
 class __declspec(dllexport) PathingRequestFlee;
 class __declspec(dllexport) BSPathingLocation;
@@ -15,6 +16,7 @@ class __declspec(dllexport) BSPathingLocation;
 #include "bspathfinding/bspathinglocation.h"
 #include "bspathfinding/bspathingrequest.h"
 #include "bspathfinding/imovementquerypathfollowing.h"
+#include "bspathfinding/imovementstate.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
@@ -50,6 +52,7 @@ template AutoRegisterFactory<BSTDerivedCreator<BGSProcedureFlee, IProcedure>, BS
 template BGSTypedItem<BGSProcedureFleeExecState, IProcedureTreeExecState>::~BGSTypedItem();
 template BSTDerivedCreator<BGSProcedureFlee, IProcedure>::~BSTDerivedCreator();
 template BSTSmartPointer<PathingRequestFlee, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
+template PathingRequestFlee * BSTSmartPointer<PathingRequestFlee, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template PathingRequestFlee * BSTSmartPointerIntrusiveRefCount<PathingRequestFlee>::Acquire(PathingRequestFlee *);
 template BSPathingAvoidNodeArray * NiPointer<BSPathingAvoidNodeArray>::Acquire(BSPathingAvoidNodeArray *);
 template IProcedure * BSTDerivedCreator<BGSProcedureFlee, IProcedure>::Create() const;

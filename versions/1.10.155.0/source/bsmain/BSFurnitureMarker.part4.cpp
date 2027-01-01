@@ -434,40 +434,6 @@ void AllocateSufficient_f(Arr* self, uint32_t count) {
 }
 }   // namespace f4m_141cc6d80
 
-// @f4 0x141cc6db0
-// BSTArray<BSFurnitureMarker,BSTArrayHeapAllocator>::ConstructItems<BSFurnitureMarker const &>   bstarray.inl:1352
-namespace f4m_141cc6dc0 {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
-};
-class BGSKeyword;
-class BSFurnitureMarker {
-public:
-    NiPoint3 position;
-    BGSKeyword* actorMustHaveKeyword;
-    float heading;
-    unsigned allowedAnimations;
-};
-
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    template<class P0>
-    void ConstructItems(unsigned, unsigned, P0);
-};
-
-template<> template<>
-// src: PC_PDB_2019 0x141cc6dc0
-void BSTArray<BSFurnitureMarker, BSTArrayHeapAllocator>::ConstructItems<const BSFurnitureMarker&>(
-    unsigned aiStartIndex, unsigned aiCount, const BSFurnitureMarker& aP0)
-{
-    BSFurnitureMarker* next = static_cast<BSFurnitureMarker*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) BSFurnitureMarker(aP0);
-}
-}   // namespace f4m_141cc6dc0
-
 // @f4 0x141cc7030
 // BSFurnitureMarkerNode::`scalar deleting destructor'
 namespace f4m_141cc7040 {
@@ -536,63 +502,6 @@ void* BSFurnitureMarkerNode::BSFurnitureMarkerNode_scalar_deleting_destructor(ui
     return this;
 }
 }   // namespace f4m_141cc7040
-
-// @f4 0x141cc70d0
-// BSTArray<BSFurnitureMarker,BSTArrayHeapAllocator>::Add   bstarray.inl:584
-namespace f4m_141cc70e0 {
-// BSFurnitureMarker
-struct BSFurnitureMarker {
-    BSFurnitureMarker(const BSFurnitureMarker& other)
-    {
-        value0 = other.value0;
-        value1 = other.value1;
-        value2 = other.value2;
-        value3 = other.value3;
-        value4 = other.value4;
-        value5 = other.value5;
-    }
-
-    uint32_t value0;
-    uint32_t value1;
-    uint32_t value2;
-    uint64_t value3;
-    uint32_t value4;
-    uint32_t value5;
-};
-
-// BSTArray<BSFurnitureMarker, BSTArrayHeapAllocator>
-struct BSFurnitureMarkerArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const BSFurnitureMarker& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSFurnitureMarkerArray::Add(const BSFurnitureMarker& item)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSFurnitureMarker));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSFurnitureMarker*>(data)[index]) BSFurnitureMarker(item);
-    }
-    return index;
-}
-}   // namespace f4m_141cc70e0
-
-// @f4 0x141cc71d0
-// BSFurnitureMarkerNode::QNumMarkers   bsfurnituremarker.h:153
-namespace f4m_141cc71e0 {
-struct Object_141cc71e0
-{
-    uint8_t unk00[0x28];
-    uint32_t value; // 0x28
-};
-
-// Returns the 32-bit field at offset 0x28.
-uint32_t BSFurnitureMarkerNode_QNumMarkers(const Object_141cc71e0* object)
-{
-    return object->value;
-}
-}   // namespace f4m_141cc71e0
 
 // @f4 0x142af4a00
 // `dynamic initializer for 'BSFurnitureMarkerNode::TagS''   bsfurnituremarker.cpp:72

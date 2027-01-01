@@ -1063,21 +1063,6 @@ void** Render_HALEndDisplayItem_scalar_deleting_destructor(void** apThis, unsign
 }
 }   // namespace f4m_142331480
 
-// @f4 0x1423314a0
-// Scaleform::Render::RenderEvent::`scalar deleting destructor'
-namespace f4m_1423314b0 {
-extern void* DAT_142eeb158[];
-void FreeDefaultAlignedAllocation(void* apMemory);
-
-void** Render_RenderEvent_scalar_deleting_destructor(void** apThis, unsigned int auiFlags)
-{
-	*apThis = DAT_142eeb158;
-	if (auiFlags & 1)
-		FreeDefaultAlignedAllocation(apThis);
-	return apThis;
-}
-}   // namespace f4m_1423314b0
-
 // @f4 0x1423314d0
 // Scaleform::Render::StereoImplBase::`scalar deleting destructor'
 namespace f4m_1423314e0 {

@@ -835,20 +835,6 @@ void hkSkinnedMeshShape_addPart() {
 }
 }   // namespace f4m_141f59420
 
-// @f4 0x141f597f0
-// hkSkinnedMeshShape::getName   hkskinnedmeshshape.h:121
-namespace f4m_141f59800 {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
-public:
-    virtual int hkSkinnedMeshShape_getName();
-};
-
-int BGSActionData::hkSkinnedMeshShape_getName() {
-    return 0;
-}
-}   // namespace f4m_141f59800
-
 // @f4 0x141f59840
 // hkSkinnedMeshShape::Part::less   hkskinnedmeshshape.h:72
 namespace f4m_141f59850 {

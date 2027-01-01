@@ -2730,24 +2730,6 @@ bool NiObject::BSTArrayConstIterator_op_differs_2(const NiObject* other)
 }
 }   // namespace f4m_1416171b0
 
-// @f4 0x141617230
-// BSTArrayConstIterator<BSTTuple<float,BSFixedString> >::operator->   bstarray.inl:1614
-namespace f4m_141617240 {
-__int64 BSTArrayConstIterator_op_arrow(const __int64* value)
-{
-    return *value;
-}
-}   // namespace f4m_141617240
-
-// @f4 0x141617240
-// BSTSmartPointer<BoundAnimationData,BSTSmartPointerIntrusiveRefCount>::operator->   bstsmartpointer.h:255
-namespace f4m_141617250 {
-__int64 BSTSmartPointer_op_arrow(const __int64* value)
-{
-    return *value;
-}
-}   // namespace f4m_141617250
-
 // @f4 0x141617250
 // BSTArrayIterator<`anonymous namespace'::AnimBoundDataTemp>::operator*   bstarray.inl:1707
 namespace f4m_141617260 {
@@ -2757,15 +2739,6 @@ __int64 BSTArrayIterator_op_times(const __int64* value)
 }
 }   // namespace f4m_141617260
 
-// @f4 0x141617260
-// BSTArrayConstIterator<BSTTuple<float,BSFixedString> >::operator++   bstarray.inl:1627
-namespace f4m_141617270 {
-struct Obj {
-    unsigned __int64 m_value;
-};
-Obj* BSTArrayConstIterator_op_increment(Obj* self) { self->m_value += 0x10; return self; }
-}   // namespace f4m_141617270
-
 // @f4 0x141617270
 // BSTArrayIterator<`anonymous namespace'::AnimBoundDataTemp>::operator++   bstarray.inl:1729
 namespace f4m_141617280 {
@@ -2774,32 +2747,6 @@ struct Obj {
 };
 Obj* BSTArrayIterator_op_increment(Obj* self) { self->m_value += 0x70; return self; }
 }   // namespace f4m_141617280
-
-// @f4 0x141617280
-// BSTScatterTableBase<BSTScatterTableTraits<BSFixedString,BSTTuple<float,bool>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTScatterTableScrapAllocator<BSTScatterTab   bstscattertable.h:829
-namespace f4m_141617290 {
-struct Entry
-{
-    uint8_t unknown000[0x10];
-    uint64_t unknown010;
-};
-
-struct Iterator
-{
-    uint8_t* current;
-    uint8_t* end;
-};
-
-Iterator* BSTScatterTableBase_ConstIterator_op_increment(Iterator* object)
-{
-    uint8_t* end = object->end;
-    do
-    {
-        object->current += 0x18;
-    } while (object->current < end && ((Entry*)object->current)->unknown010 == 0);
-    return object;
-}
-}   // namespace f4m_141617290
 
 // @f4 0x141617860
 // `anonymous namespace'::AnimBoundDataTemp::`scalar deleting destructor'

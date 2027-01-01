@@ -102,6 +102,12 @@ template BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>> *cons
 template BSTEventSink<ExplosiveIndicatorResultEvent> *const & BSTArray<BSTEventSink<ExplosiveIndicatorResultEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template HUDExplosiveIndicatorData & BSTArray<HUDExplosiveIndicatorData, BSTArrayHeapAllocator>::operator[](unsigned int);
 template HUDExplosiveIndicatorData const & BSTArray<HUDExplosiveIndicatorData, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template HUDExplosiveIndicatorData const & BSTArrayConstIterator<HUDExplosiveIndicatorData>::operator*() const;
+template BSTEventSink<ExplosiveIndicatorResultEvent> *& BSTArrayIterator<BSTEventSink<ExplosiveIndicatorResultEvent> *>::operator*() const;
+template BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager>> & BSTArrayIterator<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager>>>::operator*() const;
+template BSTArrayConstIterator<HUDExplosiveIndicatorData> & BSTArrayConstIterator<HUDExplosiveIndicatorData>::operator++();
+template BSTArrayIterator<BSTEventSink<ExplosiveIndicatorResultEvent> *> & BSTArrayIterator<BSTEventSink<ExplosiveIndicatorResultEvent> *>::operator++();
+template BSTArrayIterator<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager>>> & BSTArrayIterator<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager>>>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>> *, BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>> *>::operator()(BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>> *const &, BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<ExplosiveIndicatorResultEvent> *, BSTEventSink<ExplosiveIndicatorResultEvent> *>::operator()(BSTEventSink<ExplosiveIndicatorResultEvent> *const &, BSTEventSink<ExplosiveIndicatorResultEvent> *const &) const;
 template bool ArrayEqualFunctor<HUDExplosiveIndicatorData, HUDExplosiveIndicatorData>::operator()(HUDExplosiveIndicatorData const &, HUDExplosiveIndicatorData const &) const;

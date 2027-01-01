@@ -5,6 +5,7 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) SwfShapeCharac
 namespace Scaleform { namespace GFx { class __declspec(dllexport) ShapeDataBase; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) ResourceId; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) Stream; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) GradientData; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) ShapeBaseCharacterDef; } }
 
 #include "scaleform/gfx/gfx_log.h"
@@ -17,7 +18,6 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) ShapeBaseChara
 #include "scaleform/kernel/sf_file.h"
 #include "scaleform/kernel/sf_hash.h"
 #include "scaleform/kernel/sf_refcount.h"
-#include "scaleform/render/imagefiles/jpeg_imagefile.h"
 #include "scaleform/render/render_gradients.h"
 #include "scaleform/render/render_scale9grid.h"
 #include "scaleform/render/render_shapedatadefs.h"
@@ -53,6 +53,9 @@ template Scaleform::Render::FillStyleType & Scaleform::ArrayBase<Scaleform::Arra
 template Scaleform::Render::FillStyleType const & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::FillStyleType, Scaleform::AllocatorGH<Scaleform::Render::FillStyleType, 259>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64) const;
 template Scaleform::Render::StrokeStyleType & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::StrokeStyleType, Scaleform::AllocatorGH<Scaleform::Render::StrokeStyleType, 259>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
 template Scaleform::Render::StrokeStyleType const & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::StrokeStyleType, Scaleform::AllocatorGH<Scaleform::Render::StrokeStyleType, 259>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64) const;
+template Scaleform::Render::Scale9GridInfo * Scaleform::Ptr<Scaleform::Render::Scale9GridInfo>::operator->() const;
+template Scaleform::GFx::ShapeDataBase * Scaleform::Ptr<Scaleform::GFx::ShapeDataBase>::operator->() const;
+template Scaleform::Render::ComplexFill & Scaleform::Ptr<Scaleform::Render::ComplexFill>::operator*() const;
 template void * Scaleform::AllocatorBaseGH<259>::Alloc(void const *, unsigned __int64, char const *, unsigned int);
 template void Scaleform::HashSetBase<unsigned int, Scaleform::FixedSizeHash<unsigned int>, Scaleform::FixedSizeHash<unsigned int>, Scaleform::AllocatorLH<unsigned int, 2>, Scaleform::HashsetCachedEntry<unsigned int, Scaleform::FixedSizeHash<unsigned int>>>::CheckExpand(void *);
 template void Scaleform::HashSetBase<unsigned int, Scaleform::FixedSizeHash<unsigned int>, Scaleform::FixedSizeHash<unsigned int>, Scaleform::AllocatorLH<unsigned int, 2>, Scaleform::HashsetCachedEntry<unsigned int, Scaleform::FixedSizeHash<unsigned int>>>::Clear();

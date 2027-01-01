@@ -1097,43 +1097,6 @@ void BSTArray_ConstructDefaultItems(Object* object, uint32_t index, uint32_t cou
 }
 }   // namespace f4m_141cdd070
 
-// @f4 0x141cdd0d0
-// BSProceduralGeometry::Lightning::Instance::QBranches   bsproceduralgeometry.h:163
-namespace f4m_141cdd0e0 {
-// lea rax, [rcx + 0x50]. // src: reasoned name
-
-void* Lightning_Instance_QBranches(void* self)
-{
-    return (char*)self + 0x50;
-}
-}   // namespace f4m_141cdd0e0
-
-// @f4 0x141cdd0f0
-// BSProceduralGeometry::Geometry::QNormals   bsproceduralgeometry.h:52
-namespace f4m_141cdd100 {
-// An eight-byte value returned through memory.
-struct Value_141cdd100
-{
-    Value_141cdd100(const Value_141cdd100& other) : value(other.value) {}
-
-    uint64_t value;
-};
-
-struct Object_141cdd100
-{
-    Value_141cdd100 BSProceduralGeometry_Geometry_QNormals() const;
-
-    uint8_t unk00[0x28];
-    Value_141cdd100 value; // 0x28
-};
-
-// Returns a copy of the value.
-Value_141cdd100 Object_141cdd100::BSProceduralGeometry_Geometry_QNormals() const
-{
-    return value;
-}
-}   // namespace f4m_141cdd100
-
 // @f4 0x142af4e00
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162
 namespace f4m_142af4e10 {

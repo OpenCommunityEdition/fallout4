@@ -732,40 +732,6 @@ bool lambda_dd64c516(ManagedObject* const& object)
 }
 }   // namespace f4m_140f3a1f0
 
-// @f4 0x140f3a550
-// IMovementSetSprinting::`scalar deleting destructor'
-namespace f4m_140f3a560 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// The base class destructor, called on this object.
-void IMovementInterface_dtor(void* object);
-
-// src: RTTI (IMovementSetSprinting, vtable slot 0 is its scalar deleting destructor)
-class IMovementSetSprinting
-{
-public:
-	virtual ~IMovementSetSprinting() { IMovementInterface_dtor(this); }
-
-	void* IMovementSetSprinting_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* IMovementSetSprinting::IMovementSetSprinting_scalar_deleting_destructor(unsigned int flags)
-{
-	this->IMovementSetSprinting::~IMovementSetSprinting();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_140f3a560
-
 // @f4 0x140f3a5b0
 // MovementHandlerAgentSprintActionTrigger::`scalar deleting destructor'
 namespace f4m_140f3a5c0 {
@@ -860,37 +826,6 @@ MovementHandlerAgentSprintActionTrigger* CreateMovementHandlerAgentSprintActionT
     return 0;
 }
 }   // namespace f4m_140f3a650
-
-// @f4 0x140f3a6f0
-// IMovementQueryPathFollowing::FindClosestPointOnPath   imovementquerypathfollowing.h:111
-namespace f4m_140f3a700 {
-// Target at 0x140f3a700: thin wrapper around a virtual call at vtable slot 0x80.
-struct TargetVtbl {
-    virtual void slot00() {}
-    virtual void slot01() {}
-    virtual void slot02() {}
-    virtual void slot03() {}
-    virtual void slot04() {}
-    virtual void slot05() {}
-    virtual void slot06() {}
-    virtual void slot07() {}
-    virtual void slot08() {}
-    virtual void slot09() {}
-    virtual void slot0a() {}
-    virtual void slot0b() {}
-    virtual void slot0c() {}
-    virtual void slot0d() {}
-    virtual void slot0e() {}
-    virtual void slot0f() {}
-    virtual void invoke(void* a, float* b, void* c, void* d) {}
-};
-
-void IMovementQueryPathFollowing_FindClosestPointOnPath(TargetVtbl* self, void* a, void* b, void* c)
-{
-    float zero = 0.0f;
-    self->invoke(a, &zero, b, c);
-}
-}   // namespace f4m_140f3a700
 
 // @f4 0x140f3a730
 // MovementHandlerAgentSprintActionTrigger::GetWantSprinting   movementhandleragentsprintactiontrigger.cpp:284

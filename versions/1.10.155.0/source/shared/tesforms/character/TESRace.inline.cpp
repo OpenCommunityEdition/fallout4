@@ -2,9 +2,11 @@
 // Once the code there uses them itself, their lines can go.
 namespace BGSCharacterMorph { struct __declspec(dllexport) BONE_MODIFIER_MIN_MAX; }
 struct __declspec(dllexport) EquipSlotData;
+namespace BGSCharacterMorph { struct __declspec(dllexport) Group; }
 namespace BGSCharacterTint { namespace Template { class __declspec(dllexport) Groups; } }
 struct __declspec(dllexport) IDLE_CHATTER_VALUE;
 namespace Movement { struct __declspec(dllexport) MaxSpeeds; }
+namespace BGSCharacterMorph { struct __declspec(dllexport) Preset; }
 namespace BGSCharacterMorph { struct __declspec(dllexport) Slider; }
 struct __declspec(dllexport) SubgraphIdentifier;
 class __declspec(dllexport) BGSBodyPart;
@@ -13,8 +15,8 @@ class __declspec(dllexport) BGSAttackData;
 class __declspec(dllexport) BGSMovementType;
 class __declspec(dllexport) BoundAnimationData;
 class __declspec(dllexport) ActorValue;
-namespace BGSCharacterMorph { class __declspec(dllexport) FacialBoneRegion; }
 class __declspec(dllexport) BGSHeadPart;
+namespace BGSCharacterMorph { class __declspec(dllexport) FacialBoneRegion; }
 #ifdef BETAVERSION
 class __declspec(dllexport) BGSAttackDataMap;
 #endif
@@ -292,6 +294,11 @@ template BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>> const
 template EquipSlotData & BSTArray<EquipSlotData, BSTArrayHeapAllocator>::operator[](unsigned int);
 template TESRace::MOVEMENT_SPEED_OVERRIDE & BSTArray<TESRace::MOVEMENT_SPEED_OVERRIDE, BSTArrayHeapAllocator>::operator[](unsigned int);
 template TESRace::MOVEMENT_SPEED_OVERRIDE const & BSTArray<TESRace::MOVEMENT_SPEED_OVERRIDE, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template IAnimationStanceData * BSTSmartPointer<IAnimationStanceData, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template BGSCharacterMorph::Group *& BSTArrayIterator<BGSCharacterMorph::Group *>::operator*() const;
+template BGSCharacterMorph::FacialBoneRegion *& BSTArrayIterator<BGSCharacterMorph::FacialBoneRegion *>::operator*() const;
+template BSTArrayIterator<BGSCharacterMorph::Group *> & BSTArrayIterator<BGSCharacterMorph::Group *>::operator++();
+template BSTArrayIterator<BGSCharacterMorph::FacialBoneRegion *> & BSTArrayIterator<BGSCharacterMorph::FacialBoneRegion *>::operator++();
 template bool ArrayEqualFunctor<BGSCharacterMorph::Group *, BGSCharacterMorph::Group *>::operator()(BGSCharacterMorph::Group *const &, BGSCharacterMorph::Group *const &) const;
 template bool ArrayEqualFunctor<BGSCharacterMorph::Group *, BGSCharacterMorph::Group const *>::operator()(BGSCharacterMorph::Group *const &, BGSCharacterMorph::Group const *const &) const;
 template bool ArrayEqualFunctor<EquipSlotData, BGSEquipSlot *>::operator()(EquipSlotData const &, BGSEquipSlot *const &) const;
@@ -526,6 +533,7 @@ template BSTArrayIterator<BSStringT<char, -1, ::DynamicMemoryManagementPol>>::~B
 template BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>::~BSTTuple();
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiPointer<BGSAttackData>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiPointer<BGSAttackData>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::~ConstIterator();
 template NiPointer<BGSAttackData> & NiPointer<BGSAttackData>::operator=(NiPointer<BGSAttackData> const &);
+template bool BSTSmartPointer<IAnimationStanceData, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
 template bool BSTArrayConstIterator<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>>::operator!=(BSTArrayConstIterator<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>> const &) const;
 template bool BSTArrayConstIterator<BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>>>::operator!=(BSTArrayConstIterator<BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>>> const &) const;
 template bool BSTArrayConstIterator<BSStringT<char, -1, ::DynamicMemoryManagementPol>>::operator!=(BSTArrayConstIterator<BSStringT<char, -1, ::DynamicMemoryManagementPol>> const &) const;
@@ -533,6 +541,13 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiPointer
 template BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>> const & BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTTuple<float, BGSAttackData *> & BSTArray<BSTTuple<float, BGSAttackData *>, BSScrapArrayAllocator>::operator[](unsigned int);
 template BSTTuple<float, BGSAttackData *> const & BSTArray<BSTTuple<float, BGSAttackData *>, BSScrapArrayAllocator>::operator[](unsigned int) const;
+template BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>> & BSTArrayIterator<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>>::operator*() const;
+template BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>> & BSTArrayIterator<BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>>>::operator*() const;
+template BSStringT<char, -1, ::DynamicMemoryManagementPol> & BSTArrayIterator<BSStringT<char, -1, ::DynamicMemoryManagementPol>>::operator*() const;
+template BSTArrayIterator<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>> & BSTArrayIterator<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>>::operator++();
+template BSTArrayIterator<BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>>> & BSTArrayIterator<BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>>>::operator++();
+template BSTArrayIterator<BSStringT<char, -1, ::DynamicMemoryManagementPol>> & BSTArrayIterator<BSStringT<char, -1, ::DynamicMemoryManagementPol>>::operator++();
+template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiPointer<BGSAttackData>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiPointer<BGSAttackData>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiPointer<BGSAttackData>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiPointer<BGSAttackData>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();
 template bool TupleUtils::FirstObjectComparisonFunctor<unsigned int, AnimationStanceFireLocationData<NiPoint3>>::operator()(BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>> const &, unsigned int const &) const;
 template int TupleUtils::FirstObjectSortingFunctor<float, BGSAttackData *>::operator()(BSTTuple<float, BGSAttackData *> const &, BSTTuple<float, BGSAttackData *> const &) const;
 template BGSAttackData * NiPointer<BGSAttackData>::Acquire(BGSAttackData *);

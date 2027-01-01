@@ -281,5 +281,26 @@
 "hkMath_hkSse_sinCoeff2": "?hkSse_sinCoeff2@hkMath@@3QBHB",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hkgpJobQueue_IJob_dtor": "??1IJob@hkgpJobQueue@@UEAA@XZ"
+},
+"12": {
+"?hkArrayBase_pushBack@f4m_1419f5d30@@YAXPEAUPtrArray_1419f5d30@1@PEAXPEAPEAX@Z": "?_pushBack@?$hkArrayBase@UHTriangle@hkgpCgoInternal@@@@QEAAXAEAVhkMemoryAllocator@@AEBUHTriangle@hkgpCgoInternal@@@Z",
+"?hkArrayUtil_reserveMore@f4m_1419f5d30@@YAXPEAXPEAUPtrArray_1419f5d30@1@H@Z": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
+"hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"hkMath_hkSse_DP1": "?hkSse_DP1@hkMath@@3QBHB",
+"hkMath_hkSse_DP2": "?hkSse_DP2@hkMath@@3QBHB",
+"hkMath_hkSse_DP3": "?hkSse_DP3@hkMath@@3QBHB",
+"hkMath_hkSse_cosCoeff0": "?hkSse_cosCoeff0@hkMath@@3QBHB",
+"hkMath_hkSse_cosCoeff1": "?hkSse_cosCoeff1@hkMath@@3QBHB",
+"hkMath_hkSse_cosCoeff2": "?hkSse_cosCoeff2@hkMath@@3QBHB",
+"hkMath_hkSse_floatHalf": "?hkSse_floatHalf@hkMath@@3QBHB",
+"hkMath_hkSse_floatOne": "?hkSse_floatOne@hkMath@@3QBHB",
+"hkMath_hkSse_fourOverPi": "?hkSse_fourOverPi@hkMath@@3QBHB",
+"hkMath_hkSse_intOne": "?hkSse_intOne@hkMath@@3QBHB",
+"hkMath_hkSse_signMask": "?hkSse_signMask@hkMath@@3QBHB",
+"hkMath_hkSse_sinCoeff0": "?hkSse_sinCoeff0@hkMath@@3QBHB",
+"hkMath_hkSse_sinCoeff1": "?hkSse_sinCoeff1@hkMath@@3QBHB",
+"hkMath_hkSse_sinCoeff2": "?hkSse_sinCoeff2@hkMath@@3QBHB",
+"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"hkgpJobQueue_IJob_dtor": "??1IJob@hkgpJobQueue@@UEAA@XZ"
 }
 }

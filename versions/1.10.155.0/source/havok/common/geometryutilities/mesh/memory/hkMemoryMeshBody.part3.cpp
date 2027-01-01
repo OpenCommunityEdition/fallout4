@@ -106,20 +106,6 @@ void* hkMemoryMeshBody_getIndexMappings(Object* apArg1)
 }
 }   // namespace f4m_141ac2fa0
 
-// @f4 0x141ac2fa0
-// hkMeshBody::getIndexMappings   hkmeshbody.h:105
-namespace f4m_141ac2fb0 {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
-public:
-    virtual int hkMeshBody_getIndexMappings();
-};
-
-int BGSActionData::hkMeshBody_getIndexMappings() {
-    return 0;
-}
-}   // namespace f4m_141ac2fb0
-
 // @f4 0x141ac2fb0
 // hkMemoryMeshBody::getIndexTransformNames   hkmemorymeshbody.h:65
 namespace f4m_141ac2fc0 {
@@ -145,20 +131,6 @@ void* hkMemoryMeshBody_getIndexTransformNames(Object* apArg1)
 }
 }   // namespace f4m_141ac2fc0
 
-// @f4 0x141ac2fc0
-// hkMeshBody::getIndexTransformNames   hkmeshbody.h:103
-namespace f4m_141ac2fd0 {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
-public:
-    virtual int hkMeshBody_getIndexTransformNames();
-};
-
-int BGSActionData::hkMeshBody_getIndexTransformNames() {
-    return 0;
-}
-}   // namespace f4m_141ac2fd0
-
 // @f4 0x141ac2fd0
 // hkMemoryMeshBody::getIndexTransformsOrder   hkmemorymeshbody.h:63
 namespace f4m_141ac2fe0 {
@@ -183,20 +155,6 @@ void* hkMemoryMeshBody_getIndexTransformsOrder(Object* apArg1)
     return apArg1->m50->m30;
 }
 }   // namespace f4m_141ac2fe0
-
-// @f4 0x141ac2fe0
-// hkMeshBody::getIndexTransformsOrder   hkmeshbody.h:101
-namespace f4m_141ac2ff0 {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
-public:
-    virtual int hkMeshBody_getIndexTransformsOrder();
-};
-
-int BGSActionData::hkMeshBody_getIndexTransformsOrder() {
-    return 0;
-}
-}   // namespace f4m_141ac2ff0
 
 // @f4 0x141ac2ff0
 // hkMemoryMeshBody::getIndexedInverseTransforms   hkmemorymeshbody.h:60
@@ -265,20 +223,6 @@ uint64_t hkMemoryMeshBody_getName(UnkObject_141ac3030* obj)
     return obj->unk70 & ~1ull;
 }
 }   // namespace f4m_141ac3030
-
-// @f4 0x141ac3030
-// hkMeshBody::getName   hkmeshbody.h:122
-namespace f4m_141ac3040 {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
-public:
-    virtual int hkMeshBody_getName();
-};
-
-int BGSActionData::hkMeshBody_getName() {
-    return 0;
-}
-}   // namespace f4m_141ac3040
 
 // @f4 0x141ac3040
 // hkMemoryMeshBody::getNumIndexMappings   hkmemorymeshbody.h:69
@@ -474,24 +418,6 @@ Object* hkMemoryMeshBody_setPickingData(void* apArg1, Object* apArg2)
     return apArg2;
 }
 }   // namespace f4m_141ac3190
-
-// @f4 0x141ac3190
-// hkMeshBody::setPickingData   hkmeshbody.h:111
-namespace f4m_141ac31a0 {
-struct Object;
-
-struct Object
-{
-    int m0; // +0x0
-};
-
-
-Object* hkMeshBody_setPickingData(void* apArg1, Object* apArg2)
-{
-    apArg2->m0 = 0;
-    return apArg2;
-}
-}   // namespace f4m_141ac31a0
 
 // @f4 0x141ac3200
 // hkMemoryMeshBody::setTransform   hkmemorymeshbody.h:45

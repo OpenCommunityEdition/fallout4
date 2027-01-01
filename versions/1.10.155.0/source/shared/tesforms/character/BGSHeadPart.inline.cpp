@@ -25,6 +25,8 @@ template ConcreteFormFactory<BGSHeadPart, 15>::~ConcreteFormFactory();
 template ConcreteObjectFormFactory<BGSHeadPart, 15, 52, 5>::~ConcreteObjectFormFactory();
 template BSTArrayIterator<BGSHeadPart *> const & BSTArrayIterator<BGSHeadPart *>::operator=(BSTArrayIterator<BGSHeadPart *> const &);
 template BGSHeadPart *& BSTArray<BGSHeadPart *, BSTArrayHeapAllocator>::operator[](unsigned int);
+template BGSHeadPart *const & BSTArrayConstIterator<BGSHeadPart *>::operator*() const;
+template BSTArrayConstIterator<BGSHeadPart *> & BSTArrayConstIterator<BGSHeadPart *>::operator++();
 template unsigned int BSTArray<BGSHeadPart *, BSTArrayHeapAllocator>::Add(BGSHeadPart *const &);
 template unsigned int BSTArray<BGSHeadPart *, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<BGSHeadPart *, BSTArrayHeapAllocator>::Clear(bool);

@@ -108,7 +108,6 @@
 "?DirectX_g_XMInfinity@f4m_1424f4290@@3T__m128@@B": "?g_XMInfinity@DirectX@@3UXMVECTORI32@1@B",
 "?DirectX_g_XMInfinity@f4m_1424f5aa0@@3QBMB": "?g_XMInfinity@DirectX@@3UXMVECTORI32@1@B",
 "?DirectX_g_XMNegateX@f4m_1424f5aa0@@3T__m128@@B": "?g_XMNegateX@DirectX@@3UXMVECTORF32@1@B",
-"?FindPointOnPath@IMovementQueryPathFollowing@f4m_1424f5df0@@QEBA_NMAEAVNiPoint3A@2@0@Z": "?FindPointOnPath@IMovementQueryPathFollowing@@QEBA_NMAEAVNiPoint3A@@0@Z",
 "?GetCCRotation@IMovementState@f4m_1424f4290@@QEBAXAEAVNiMatrix3@2@@Z": "?GetCCRotation@IMovementState@@QEBAXAEAVNiMatrix3@@@Z",
 "?IMovementPlayIdleResult_SelectIdleResultDecRef@f4m_1424f3b70@@YAIPEBVIMovementPlayIdleResult@1@@Z": "?SelectIdleResultDecRef@IMovementPlayIdleResult@@EEAAIXZ",
 "?IMovementPlayIdleResult_SelectIdleResultIncRef@StubOwner@f4m_1424f3b60@@QEAAXPEAXH@Z": "?SelectIdleResultIncRef@IMovementPlayIdleResult@@EEAAXXZ",

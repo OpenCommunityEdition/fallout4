@@ -4,8 +4,10 @@ class __declspec(dllexport) hkbBlendingTransitionEffect;
 class __declspec(dllexport) hkbStateMachine;
 class __declspec(dllexport) hkbModifierGenerator;
 class __declspec(dllexport) hkbBehaviorGraph;
+class __declspec(dllexport) hkbLayerGenerator;
 class __declspec(dllexport) hkbBlenderGenerator;
 class __declspec(dllexport) hkbBlenderGeneratorChild;
+class __declspec(dllexport) hkbNode;
 #ifdef BETAVERSION
 namespace BShkbUtils { struct __declspec(dllexport) StateRecursionData; }
 #endif

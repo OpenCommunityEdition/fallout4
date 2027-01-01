@@ -1232,36 +1232,6 @@ bool lambda_23212c89(void* item)
 }
 }   // namespace f4m_141267a80
 
-// @f4 0x141267c20
-// <lambda_b8cbc0de6b2c7c0e86a5503b2850e4a3>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_141267c30 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force_2(void* database, void** handle);
-
-bool lambda_b8cbc0de_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_2(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_141267c30
-
-// @f4 0x141267c40
-// <lambda_b8cbc0de6b2c7c0e86a5503b2850e4a3>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_141267c50 {
-// The engine-wide object the registration is sent to.
-extern void* DAT_1458d0800;
-
-void BSResource_EntryDB_Force_2(void* registry, void* item);
-
-// Registers the caller's object with the engine-wide registry and reports success.
-bool lambda_b8cbc0de(void* item)
-{
-    BSResource_EntryDB_Force_2(DAT_1458d0800, item);
-    return true;
-}
-}   // namespace f4m_141267c50
-
 // @f4 0x141267d80
 // <lambda_e684aac89406b89ccd660fb89311638e>::operator()   inventoryuseruiinterface.h:105
 namespace f4m_141267d90 {
@@ -2298,76 +2268,6 @@ void nsContainerMenu_ConfirmTakeAllTheThingsCallback_op_call(char* arg0, uint8_t
     ContainerMenuBase_SetMessageBoxMode(value3, 0);
 }
 }   // namespace f4m_141269270
-
-// @f4 0x141269780
-// nsContainerMenu::CanPickPocketAliasChecker::`scalar deleting destructor'
-namespace f4m_141269790 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AVIAliasFunctor@TESObjectREFRDef@@)
-namespace TESObjectREFRDef {
-    class IAliasFunctor {
-    public:
-        virtual ~IAliasFunctor() {}
-    };
-}
-
-// src: RTTI (.?AVCanPickPocketAliasChecker@nsContainerMenu@@)
-namespace nsContainerMenu {
-    class CanPickPocketAliasChecker : public TESObjectREFRDef::IAliasFunctor {
-    public:
-        virtual ~CanPickPocketAliasChecker() {}
-    };
-}
-
-// src: RTTI (slot 0 of nsContainerMenu::CanPickPocketAliasChecker's vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(nsContainerMenu::CanPickPocketAliasChecker* object, unsigned int flags)
-{
-    object->nsContainerMenu::CanPickPocketAliasChecker::~CanPickPocketAliasChecker();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_141269790
-
-// @f4 0x1412697d0
-// nsContainerMenu::ConfirmTakeAllTheThingsCallback::`scalar deleting destructor'
-namespace f4m_1412697e0 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// src: RTTI (IMessageBoxCallback, vtable slot 0 is its scalar deleting destructor)
-class IMessageBoxCallback
-{
-public:
-	virtual ~IMessageBoxCallback() {}
-
-	void* nsContainerMenu_ConfirmTakeAllTheThingsCallback_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* IMessageBoxCallback::nsContainerMenu_ConfirmTakeAllTheThingsCallback_scalar_deleting_destructor(unsigned int flags)
-{
-	this->IMessageBoxCallback::~IMessageBoxCallback();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_1412697e0
 
 // @f4 0x141269820
 // ContainerMenu::`scalar deleting destructor'

@@ -13,6 +13,9 @@ class __declspec(dllexport) hknpCharacterRigidBody;
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/physics/physics/extensions/charactercontrol/rigidbody/hknpcharacterrigidbody.h"
 #include "havok/source/physics/physics/extensions/charactercontrol/rigidbody/hknpcharacterrigidbodylistener.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template void hkArrayUtil::constructWithCopy<hknpCharacterRigidBody::ContactPointInfo>(hknpCharacterRigidBody::ContactPointInfo *, int, hknpCharacterRigidBody::ContactPointInfo const &, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hknpCharacterRigidBody::ContactPointInfo>(hknpCharacterRigidBody::ContactPointInfo *, int, hkTrait::TraitBool<0>);
@@ -30,6 +33,7 @@ template hkBool hkEnum<hknpCharacterRigidBody::ContactType, unsigned char>::oper
 template hkBool hkEnum<hknpCharacterRigidBody::ContactType, unsigned char>::operator!=(hknpCharacterRigidBody::ContactType) const;
 template hknpCharacterRigidBody::ContactPointInfo & hkArrayBase<hknpCharacterRigidBody::ContactPointInfo>::operator[](int);
 template hknpCharacterRigidBody::ContactPointInfo const & hkArrayBase<hknpCharacterRigidBody::ContactPointInfo>::operator[](int) const;
+template hknpCharacterRigidBodyListener * hkRefPtr<hknpCharacterRigidBodyListener>::operator->() const;
 template void hkArrayBase<hknpCharacterRigidBody::ContactPointInfo>::_clearAndDeallocate(hkMemoryAllocator &);
 template hkSurfaceConstraintInfo & hkArrayBase<hkSurfaceConstraintInfo>::_expandOne(hkMemoryAllocator &);
 template void hkArrayBase<hknpCharacterRigidBody::ContactPointInfo>::_pushBack(hkMemoryAllocator &, hknpCharacterRigidBody::ContactPointInfo const &);
@@ -43,3 +47,9 @@ template hkBool hkArrayBase<hknpCharacterRigidBody::ContactPointInfo>::isEmpty()
 template void hkArray<hknpCharacterRigidBody::ContactPointInfo, hkContainerHeapAllocator>::pushBack(hknpCharacterRigidBody::ContactPointInfo const &);
 template hkResult hkArray<hknpCharacterRigidBody::ContactPointInfo, hkContainerHeapAllocator>::reserve(int);
 template hknpCharacterRigidBodyListener * hkRefPtr<hknpCharacterRigidBodyListener>::val() const;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+#endif

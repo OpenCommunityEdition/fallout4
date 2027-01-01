@@ -13,6 +13,10 @@ class __declspec(dllexport) BGSLocation;
 #include "bsscript/bsscripttypetraits.h"
 #include "bsscript/bsscriptvariable.h"
 #include "shared/tesforms/world/bgslocation.h"
+#ifdef BETAVERSION
+#include "bsscript/bsscriptobject.h"
+#include "bssystem/bstsmartpointer.h"
+#endif
 
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSLocation *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<bool>(BSTScatterTableEntry<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BGSLocation *const &, bool &) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSLocation *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BGSLocation *const &, bool const &)>(void (&)(BGSLocation *const &, bool const &), bool);
@@ -72,3 +76,8 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<BGSLocation *, bool, :
 template void BSTScatterTableDefaultKVStorage<BGSLocation *, bool>::SetValue(bool const &);
 template void BSTScatterTableEntry<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage>::SetValue(bool const &);
 template BGSLocation * BSScript::SelfTraits<BGSLocation>::TypeToPointer(BGSLocation *&);
+
+#ifdef BETAVERSION
+BSScript::Variable (*pBSScript_Internal_CreateVarFromValue_BGSLocation)(const BGSLocation *, BSScript::IVirtualMachine &) = &BSScript::Internal::CreateVarFromValue<BGSLocation>;
+void (*pBSScript_Internal_BindCObject_BGSLocation)(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &, const BGSLocation *, const BSScript::IObjectHandlePolicy &, BSScript::IVirtualMachine &) = &BSScript::Internal::BindCObject<BGSLocation>;
+#endif

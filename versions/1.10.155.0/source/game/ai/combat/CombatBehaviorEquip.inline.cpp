@@ -8,6 +8,7 @@ class __declspec(dllexport) CombatInventoryItem;
 #include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/ai/aiprocess.h"
+#include "game/ai/combat/combatbehavior.h"
 #include "game/ai/combat/combatbehaviorcontext.h"
 #include "game/ai/combat/combatbehaviorequip.h"
 #include "game/ai/combat/combatblackboard.h"
@@ -18,6 +19,8 @@ class __declspec(dllexport) CombatInventoryItem;
 #include "shared/tesforms/character/bgsequipslot.h"
 
 template CombatStaticBlackboardMemberBase const * CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorEquipContext, CombatBehaviorContextBase>>::FindMember(BSFixedString const &) const;
+template CombatBehaviorEquipContext * CombatBehaviorContext<CombatBehaviorEquipContext>::GetContext();
+template CombatBehaviorEquipContext * CombatBehaviorContextChild<CombatBehaviorEquipContext, CombatBehaviorAction>::GetContext() const;
 template void CombatBehaviorContext<CombatBehaviorEquipContext>::LoadGame(BGSLoadFormBuffer *);
 template void CombatBehaviorContext<CombatBehaviorEquipContext>::SaveGame(BGSSaveFormBuffer *) const;
 template void CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorEquipContext, CombatBehaviorContextBase>>::SaveGame(BGSSaveGameBuffer *) const;

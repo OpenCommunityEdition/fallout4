@@ -10,6 +10,14 @@ void NiBSPNode::UpdateWorldData(NiUpdateData *apData) {
     UpdateWorldPlane();
 }
 
+namespace CreateNS_NiBSPNode {
+
+NiObject *Create() {
+    return NiBSPNode::CreateObject();
+}
+
+}  // namespace CreateNS_NiBSPNode
+
 void NiBSPNode::LoadBinary(NiStream &stream) {
     NiNode::LoadBinary(stream);
     m_kModelPlane.LoadBinary(stream);

@@ -56,6 +56,8 @@ template bool std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<ch
 template bool std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<char>>>::operator!=(std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<char>>> const &) const;
 template char & std::basic_string<char, std::char_traits<char>, std::allocator<char>>::operator[](unsigned __int64);
 template char & std::vector<char, std::allocator<char>>::operator[](unsigned __int64);
+template char const & std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<char>>>::operator*() const;
+template std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<char>>> & std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<char>>>::operator++();
 template std::_Vector_iterator<std::_Vector_val<std::_Simple_types<char>>> std::_Vector_iterator<std::_Vector_val<std::_Simple_types<char>>>::operator+(__int64) const;
 template std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<char>>> & std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<char>>>::operator+=(__int64);
 template std::_Vector_iterator<std::_Vector_val<std::_Simple_types<char>>> & std::_Vector_iterator<std::_Vector_val<std::_Simple_types<char>>>::operator+=(__int64);

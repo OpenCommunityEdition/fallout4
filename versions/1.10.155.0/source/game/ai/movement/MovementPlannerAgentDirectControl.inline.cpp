@@ -1,9 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for MovementPlannerAgentDirectControl.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) IMovementQueryState;
 class __declspec(dllexport) MovementVector;
 struct __declspec(dllexport) BSPathingFaceTarget;
 
 #include "bspathfinding/bspathingfacetarget.h"
+#include "bspathfinding/imovementquerystate.h"
 #include "bspathfinding/movementagent.h"
 #include "bspathfinding/movementmodifiers.h"
 #include "bspathfinding/movementtypes.h"

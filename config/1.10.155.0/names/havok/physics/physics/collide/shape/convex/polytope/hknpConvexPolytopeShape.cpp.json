@@ -87,8 +87,6 @@
 "?hkMath_hkSse_signMask@f4m_1416551a0@@3T__m128@@B": "?hkSse_signMask@hkMath@@3QBHB",
 "?hkMath_hkSse_signMask@f4m_1416552a0@@3T__m128@@B": "?hkSse_signMask@hkMath@@3QBHB",
 "?hkMath_quadAsin@hkMath@f4m_1416551a0@@YA?AT__m128@@AEBT3@@Z": "hkMath::quadAsin",
-"?hkMath_quadReciprocal@f4m_141655150@@YA?AT__m128@@PEBT2@@Z": "hkMath::quadReciprocal",
-"?hkMath_quadReciprocalSquareRoot@f4m_141655170@@YA?AT__m128@@PEBUVector4@1@@Z": "hkMath::quadReciprocalSquareRoot",
 "?hkMemoryRouter_s_memoryRouter@f4m_141657a30@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkcdDistancePointConvex_hkcdPointConvex@f4m_1416580c0@@YAXPEAX00PEBUData16_1416580c0@1@H000PEAU21@@Z": "?_hkcdPointConvex@hkcdDistancePointConvex@@CA_NAEBVhkVector4f@@PEIBV2@HAEBVhkSimdFloat32@@HAEAV2@3AEAV3@AEAH@Z",
 "?hkcdDistancePointConvex_hkcdPointConvexApprox@f4m_1416580c0@@YAXPEAX00000@Z": "?hkcdPointConvexApprox@hkcdDistancePointConvex@@SA_NAEBVhkVector4f@@PEIBV2@HAEAV2@2AEAVhkSimdFloat32@@@Z",

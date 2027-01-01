@@ -1,4 +1,5 @@
 #include "shared/formcomponents/bgskeywordform.h"
+#include "shared/formcomponents/bgskeywordform.local.h"
 #include "shared/formcomponents/ikeywordformbase.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/character/bgskeyword.h"
@@ -14,6 +15,12 @@ void BGSKeywordForm::ClearDataComponent() {
 }
 
 void BGSKeywordForm::InitComponent(TESForm *apOwner) {}
+
+namespace {
+
+FindKeywordFTor::FindKeywordFTor(const BGSKeyword *apKeyword) : pKeyword(apKeyword), uiIndex(0xFFFFFFFF), uiRunningIndex(0) {}
+
+}  // namespace
 
 void BGSKeywordForm::RemoveKeyword(BGSKeyword *apKeyword) {
     if (apKeyword) {

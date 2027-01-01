@@ -4,6 +4,7 @@ class __declspec(dllexport) TESFile;
 class __declspec(dllexport) BSFile;
 class __declspec(dllexport) TESForm;
 class __declspec(dllexport) BSSystemFile;
+namespace BSResource { class __declspec(dllexport) Location; }
 class __declspec(dllexport) NiBinaryStream;
 class __declspec(dllexport) MemoryManager;
 
@@ -16,6 +17,7 @@ class __declspec(dllexport) MemoryManager;
 #include "bscore/memorymanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcelocation.h"
 #include "bssystem/bsfile.h"
 #include "bssystem/bssystemfile.h"
 #include "bssystem/bstsmartpointer.h"

@@ -12,7 +12,7 @@ BSLookIKNote::BSLookIKNote(float afTime) {
 
 namespace CreateNS_BSLookIKNote {
 
-NiObject * Create() {
+NiObject *Create() {
     return BSLookIKNote::CreateObject();
 }
 

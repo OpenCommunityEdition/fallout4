@@ -26,6 +26,10 @@ class __declspec(dllexport) hkbEvent;
 #endif
 
 #ifdef BETAVERSION
+bool (*phkMath_clamp_bool_bool_bool)(bool, bool, bool) = &hkMath::clamp<bool, bool, bool>;
+signed char (*phkMath_clamp_signed_char_signed_char_signed_char)(signed char, signed char, signed char) = &hkMath::clamp<signed char, signed char, signed char>;
+short (*phkMath_clamp_short_short_short)(short, short, short) = &hkMath::clamp<short, short, short>;
+int (*phkMath_clamp_int_int_int)(int, int, int) = &hkMath::clamp<int, int, int>;
 template void hkArrayUtil::constructWithCopy<hkbClipGenerator *>(hkbClipGenerator **, int, hkbClipGenerator *const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<hkRefPtr<hkbAuxiliaryNodeInfo>>(hkRefPtr<hkbAuxiliaryNodeInfo> *, int, hkRefPtr<hkbAuxiliaryNodeInfo> const &, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkbClipGenerator *>(hkbClipGenerator **, int, hkTrait::TraitBool<1>);
@@ -51,6 +55,7 @@ template hkbClipGenerator *& hkArrayBase<hkbClipGenerator *>::operator[](int);
 template hkbBehaviorInfo::IdToNamePair & hkArrayBase<hkbBehaviorInfo::IdToNamePair>::operator[](int);
 template hkRefPtr<hkbAuxiliaryNodeInfo> & hkArrayBase<hkRefPtr<hkbAuxiliaryNodeInfo>>::operator[](int);
 template hkRefPtr<hkbBehaviorGraph> & hkArrayBase<hkRefPtr<hkbBehaviorGraph>>::operator[](int);
+template hkbAuxiliaryNodeInfo * hkRefPtr<hkbAuxiliaryNodeInfo>::operator->() const;
 template void hkArrayBase<hkbClipGenerator *>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkbClipGenerator *>::_pushBack(hkMemoryAllocator &, hkbClipGenerator *const &);
 template void hkArrayBase<hkRefPtr<hkbAuxiliaryNodeInfo>>::_pushBack(hkMemoryAllocator &, hkRefPtr<hkbAuxiliaryNodeInfo> const &);

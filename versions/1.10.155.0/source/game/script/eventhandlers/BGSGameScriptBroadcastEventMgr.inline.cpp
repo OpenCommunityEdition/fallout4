@@ -19,8 +19,12 @@ template BSTArrayConstIterator<BSTSmartPointer<BSScript::Object, ::BSTSmartPoint
 template BSTSmartPointer<BSScript::IStackCallbackFunctor, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<BSScript::IStackCallbackFunctor, ::BSTSmartPointerIntrusiveRefCount> const &);
 template BSTArray<BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArrayConstIterator<BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>>::~BSTArrayConstIterator();
+template bool BSTSmartPointer<BSScript::IStackCallbackFunctor, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
 template bool BSTArrayConstIterator<BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>>::operator!=(BSTArrayConstIterator<BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>> const &) const;
 template BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount> const & BSTArray<BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSScript::IStackCallbackFunctor * BSTSmartPointer<BSScript::IStackCallbackFunctor, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount> const & BSTArrayConstIterator<BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>>::operator*() const;
+template BSTArrayConstIterator<BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>> & BSTArrayConstIterator<BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>>::operator++();
 template bool ArrayEqualFunctor<BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>>::operator()(BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount> const &, BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount> const &) const;
 template unsigned int BSTArray<BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Add(BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount> const &);
 template unsigned int BSTArray<BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::AddUninitialized();

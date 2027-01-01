@@ -1932,34 +1932,6 @@ int BSVisit_TraverseScenegraphNPCollision(Node* node, Context* context)
 }
 }   // namespace f4m_14013df60
 
-// @f4 0x14013e1a0
-// DestructibleObjectStage::DestructibleObjectStage   bgsdestructibleobjectform.h:69
-namespace f4m_14013e1b0 {
-struct CachedStringStorage {
-  const char *entry;
-};
-extern void BSFixedString_ctor(CachedStringStorage *string);
-
-struct CachedEntryState {
-  CachedEntryState();
-  bool selected;
-  bool loaded;
-  bool enabled;
-  uint32_t flags;
-  void *first;
-  void *second;
-  uint32_t count;
-  void *owner;
-  CachedStringStorage name;
-};
-
-// src: reasoned initialization of entry state and a cached default string.
-CachedEntryState::CachedEntryState()
-    : selected(false), loaded(false), enabled(false), flags(0), first(0), second(0), count(0), owner(0) {
-  BSFixedString_ctor(&name);
-}
-}   // namespace f4m_14013e1b0
-
 // @f4 0x14013e310
 // BGSObjectInstanceT<TESObjectWEAP>::operator=
 namespace f4m_14013e320 {

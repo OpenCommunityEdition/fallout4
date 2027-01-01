@@ -1,5 +1,6 @@
 #include "bsdevices/xprefsettings.h"
 #include "bsmain/xinisetting.h"
+#include "shared/misc/bgsgrassmanager.local.h"
 
 SettingT<INISettingCollection> bDrawShaderGrass("bDrawShaderGrass:Grass", true);
 SettingT<INIPrefSettingCollection> fGrassMinStartFadeDistance("fGrassMinStartFadeDistance:Grass", 1000.0f);
@@ -15,3 +16,9 @@ SettingT<INISettingCollection> iGrassCellRadiusINI("iGrassCellRadius:Grass", 2);
 SettingT<INISettingCollection> bGenerateGrassDataFiles("bGenerateGrassDataFiles:Grass", false);
 SettingT<INISettingCollection> bAllowCreateGrass("bAllowCreateGrass:Grass", true);
 SettingT<INISettingCollection> bAllowLoadGrass("bAllowLoadGrass:Grass", false);
+
+namespace {
+
+NameContext::~NameContext() {}
+
+}  // namespace

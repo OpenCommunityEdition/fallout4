@@ -1,4 +1,5 @@
 #include "bsmain/xinisetting.h"
+#include "game/interface/inventory3dmanager.local.h"
 
 SettingT<INISettingCollection> bShowInventory3D("bShowInventory3D:Interface", true);
 SettingT<INISettingCollection> fModOffset("fModOffset:Interface", 5.0f);
@@ -50,4 +51,13 @@ SettingT<INISettingCollection> fInventoryLight3DiffuseColorG("fInventoryLight3Di
 SettingT<INISettingCollection> fInventoryLight3DiffuseColorB("fInventoryLight3DiffuseColorB:Interface", 0.63f);
 SettingT<INISettingCollection> fInventoryLight3Radius("fInventoryLight3Radius:Interface", 1800.0f);
 SettingT<INISettingCollection> fInventoryLight3DimmerValue("fInventoryLight3DimmerValue:Interface", 2.5f);
+
+namespace {
+
+ModelSearchFunctor::ModelSearchFunctor(unsigned __int64 aHash) {
+    ItemHash = aHash;
+}
+
+}  // namespace
+
 SettingT<INISettingCollection> fInventory3DBoundRadiusMult("fInventory3DBoundRadiusMult:Interface", 0.01f);

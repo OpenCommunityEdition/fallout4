@@ -20,6 +20,9 @@
 #include "gamebryo/corelibs/nimain/nitpointermap.h"
 #include "shared/water/bgswateraudio.h"
 #include "shared/water/teswater.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template unsigned int BSTArray<NiPointer<TESWaterObject>, BSTArrayHeapAllocator>::Add<TESWaterObject *>(TESWaterObject *);
 template void BSTArray<NiPointer<BSMultiBoundAABB>, BSTArrayHeapAllocator>::ConstructItems<NiPointer<BSMultiBoundAABB> const &>(unsigned int, unsigned int, NiPointer<BSMultiBoundAABB> const &);
@@ -79,6 +82,7 @@ template NiPointer<TESWaterNormals> & NiPointer<TESWaterNormals>::operator=(NiPo
 template NiPointer<TESWaterNormals> & NiPointer<TESWaterNormals>::operator=(TESWaterNormals *);
 template NiPointer<TESWaterReflections> & NiPointer<TESWaterReflections>::operator=(NiPointer<TESWaterReflections> const &);
 template NiPointer<TESWaterReflections> & NiPointer<TESWaterReflections>::operator=(TESWaterReflections *);
+template bool BSTSmartPointer<BSWaterShaderMaterial, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
 template bool NiPointer<TESWaterDisplacement>::operator==(NiPointer<TESWaterDisplacement> const &) const;
 template bool NiPointer<TESWaterNormals>::operator==(NiPointer<TESWaterNormals> const &) const;
 template bool NiPointer<TESWaterReflections>::operator==(NiPointer<TESWaterReflections> const &) const;
@@ -88,6 +92,14 @@ template NiPointer<TESWaterDisplacement> & BSTArray<NiPointer<TESWaterDisplaceme
 template NiPointer<TESWaterNormals> & BSTArray<NiPointer<TESWaterNormals>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template NiPointer<TESWaterObject> & BSTArray<NiPointer<TESWaterObject>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template NiPointer<TESWaterReflections> & BSTArray<NiPointer<TESWaterReflections>, BSTArrayHeapAllocator>::operator[](unsigned int);
+template BSWaterShaderMaterial * BSTSmartPointer<BSWaterShaderMaterial, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template BSCubeMapCamera * NiPointer<BSCubeMapCamera>::operator->() const;
+template TESWaterDisplacement * NiPointer<TESWaterDisplacement>::operator->() const;
+template TESWaterNormals * NiPointer<TESWaterNormals>::operator->() const;
+template TESWaterObject * NiPointer<TESWaterObject>::operator->() const;
+template TESWaterReflections * NiPointer<TESWaterReflections>::operator->() const;
+template NiPointer<BSMultiBoundAABB> const & BSTArrayConstIterator<NiPointer<BSMultiBoundAABB>>::operator*() const;
+template BSTArrayConstIterator<NiPointer<BSMultiBoundAABB>> & BSTArrayConstIterator<NiPointer<BSMultiBoundAABB>>::operator++();
 template BSWaterShaderMaterial * BSTSmartPointerIntrusiveRefCount<BSWaterShaderMaterial>::Acquire(BSWaterShaderMaterial *);
 template BSCubeMapCamera * NiPointer<BSCubeMapCamera>::Acquire(BSCubeMapCamera *);
 template TESWaterDisplacement * NiPointer<TESWaterDisplacement>::Acquire(TESWaterDisplacement *);
@@ -165,6 +177,9 @@ template TESWaterObject * NiPointer<TESWaterObject>::getPtr() const;
 template TESWaterReflections * NiPointer<TESWaterReflections>::getPtr() const;
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template bool BSTArray<NiPointer<BSMultiBoundAABB>, BSTArrayHeapAllocator>::AppendTo<NiPointer<BSMultiBoundAABB>, BSTArrayHeapAllocator>(BSTArray<NiPointer<BSMultiBoundAABB>, BSTArrayHeapAllocator> &) const;
 template NiPointer<TESWaterObject> const & BSTArray<NiPointer<TESWaterObject>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 #endif

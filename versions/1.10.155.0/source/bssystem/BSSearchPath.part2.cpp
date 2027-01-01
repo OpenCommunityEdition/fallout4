@@ -43,29 +43,6 @@ SearchPath* BSSearchPath_GetBSSearchPath()
 }
 }   // namespace f4m_141b672a0
 
-// @f4 0x141b67300
-// BSSearchPath::BSSearchPath   bssearchpath.h:46
-namespace f4m_141b67310 {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
-// Base constructor of the object.
-void NiSearchPath_ctor(ConstructedObject* object);
-
-extern const char DAT_142e105e0;
-
-// Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* BSSearchPath_ctor(ConstructedObject* object)
-{
-    NiSearchPath_ctor(object);
-    object->vtable = &DAT_142e105e0;
-    return object;
-}
-}   // namespace f4m_141b67310
-
 // @f4 0x141b67340
 // BSSearchPath::`scalar deleting destructor'
 namespace f4m_141b67350 {

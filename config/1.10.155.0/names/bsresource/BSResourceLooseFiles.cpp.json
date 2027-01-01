@@ -118,7 +118,6 @@
 "?BSResource_AsyncStream_ctor@f4m_141b84ff0@@YAPEAUAsyncStream_141b84ff0@1@PEAU21@I_NPEAUIStreamSource_141b84ff0@1@@Z": "??0AsyncStream@BSResource@@QEAA@I_NPEAVLocation@1@@Z",
 "?BSResource_BuildLooseFilePath@f4m_141b84930@@YAXPEAUObject@1@I_K11@Z": "?BuildLooseFilePath@?A0xaf4cad8a@BSResource@@YAXPEADIPEBD11@Z",
 "?BSResource_EnableSignalOnPrefetch@f4m_141b83b20@@YAEE@Z": "?EnableSignalOnPrefetch@BSResource@@YA_N_N@Z",
-"?BSResource_LocationTraverser_op_call@f4m_141b85960@@YAX_J@Z": "??RLocationTraverser@BSResource@@QEAAXPEBDAEAVLocation@1@@Z",
 "?BSResource_LooseFileAsyncBase_PrefetchAt@RequestOwner@f4m_141b87410@@QEAAIPEAURequestSource@2@PEAURequestTarget@2@IPEAURequestContext@2@@Z": "?PrefetchAt@LooseFileAsyncBase@?A0xaf4cad8a@BSResource@@QEBA?AW4ErrorCode@3@_K0IAEBVBSSystemFile@@@Z",
 "?BSResource_LooseFileAsyncBase_StartPacketAlignedBufferedRead@f4m_141b84c40@@YAHPEAUBlockRange@1@PEAUBlock@1@I_K0I@Z": "?StartPacketAlignedBufferedRead@LooseFileAsyncBase@?A0xaf4cad8a@BSResource@@QEBA?AW4ErrorCode@3@PEAUPacketAlignedBuffer@AsyncStream@3@_K1AEBVBSSystemFile@@I@Z",
 "?BSResource_LooseFileAsyncBase_StartPacketAlignedBufferedRead@f4m_141b867a0@@YAIPEAUAlignedReader@1@PEAUReadRequest@1@I_KPEAUReadCompletion@1@I@Z": "?StartPacketAlignedBufferedRead@LooseFileAsyncBase@?A0xaf4cad8a@BSResource@@QEBA?AW4ErrorCode@3@PEAUPacketAlignedBuffer@AsyncStream@3@_K1AEBVBSSystemFile@@I@Z",

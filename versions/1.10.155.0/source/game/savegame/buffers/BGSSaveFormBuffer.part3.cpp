@@ -74,67 +74,6 @@ BGSSaveFormBuffer::BGSSaveFormBuffer()
 }
 }   // namespace f4m_140d09300
 
-// @f4 0x140d09500
-// BGSSaveFormBuffer::SetHeader   bgssaveformbuffer.cpp:78
-namespace f4m_140d09510 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-enum ENUM_FORM_ID;
-class TESForm;
-
-class BGSChangeFlags
-{
-public:
-    uint32_t value;
-};
-
-class BGSNumericIDIndex
-{
-public:
-    void SetNumericID(unsigned int id);
-};
-
-class BGSSaveLoadFormInfo
-{
-public:
-    void SetFormType(ENUM_FORM_ID type);
-};
-
-class BGSSaveLoadFormHeader
-{
-public:
-    BGSNumericIDIndex NumericIDIndex;
-    uint8_t unknown001[2];
-    BGSChangeFlags ChangeFlags;
-    BGSSaveLoadFormInfo FormInfo;
-    uint8_t Version;
-};
-
-class BGSSaveGameBuffer
-{
-public:
-    uint8_t unknown000[0x18];
-};
-
-class BGSSaveFormBuffer : public BGSSaveGameBuffer
-{
-public:
-    BGSSaveLoadFormHeader Header;
-    uint8_t unknown021[7];
-    TESForm* pForm;
-};
-
-
-void BGSSaveFormBuffer_SetHeader(BGSSaveFormBuffer* object, unsigned int formID, BGSChangeFlags changeFlags, ENUM_FORM_ID formType, uint8_t version)
-{
-    object->Header.NumericIDIndex.SetNumericID(formID);
-    object->Header.ChangeFlags = changeFlags;
-    object->Header.FormInfo.SetFormType(formType);
-    object->Header.Version = version;
-}
-}   // namespace f4m_140d09510
-
 // @f4 0x140d09550
 // BGSSaveFormBuffer::GetReference   bgssaveformbuffer.cpp:94
 namespace f4m_140d09560 {

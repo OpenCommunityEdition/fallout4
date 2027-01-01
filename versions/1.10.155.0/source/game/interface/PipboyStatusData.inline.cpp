@@ -1,11 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for PipboyStatusData.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) UI;
 namespace LoadingStatusChanged { struct __declspec(dllexport) Event; }
 
 #include "bscore/bstarray.h"
 #include "bscore/bstsingleton.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmenu/ui.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "game/ai/camera/playercamera.h"
 #include "game/ai/playercharacter.h"

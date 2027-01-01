@@ -10,13 +10,13 @@ NiBoolInterpController::NiBoolInterpController() {
 }
 
 void NiBoolInterpController::SynchronizePoseInterpolator(NiInterpolator *pkInterp, unsigned short usIndex) {
-    NiInterpolator * pInterpolator;
+    NiInterpolator *pInterpolator;
     bool auStackX_8[8];
     if (!pkInterp) {
         pInterpolator = 0;
     } else {
         bool bValue;
-        for (const NiRTTI * pkTmp = pkInterp->GetRTTI(); pkTmp; pkTmp = pkTmp->GetBaseRTTI()) {
+        for (const NiRTTI *pkTmp = pkInterp->GetRTTI(); pkTmp; pkTmp = pkTmp->GetBaseRTTI()) {
             if (pkTmp == &NiBoolInterpolator::ms_RTTI) {
                 bValue = true;
                 goto finish;

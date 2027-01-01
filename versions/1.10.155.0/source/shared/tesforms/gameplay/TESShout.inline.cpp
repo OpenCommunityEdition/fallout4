@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) TESWordOfPower;
 class __declspec(dllexport) TESForm;
+class __declspec(dllexport) TESShout;
 
 #include "bscore/bstarray.h"
 #include "bsmain/bsqueuedresourcecollection.h"

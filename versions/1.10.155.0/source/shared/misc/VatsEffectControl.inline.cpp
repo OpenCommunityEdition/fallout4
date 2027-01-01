@@ -1,12 +1,15 @@
 // The inline functions and templates of headers that the original's compiler wrote out for VatsEffectControl.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSGeometrySegmentFlagData;
+namespace BSGraphics { class __declspec(dllexport) Renderer; }
 class __declspec(dllexport) BSShaderManager;
+class __declspec(dllexport) BSShaderAccumulator;
 class __declspec(dllexport) OldScreenEffectControl;
 class __declspec(dllexport) VatsEffectTarget;
 class __declspec(dllexport) BSGeometrySegmentData;
 class __declspec(dllexport) VatsEffectControl;
 class __declspec(dllexport) ImageSpaceEffect;
+class __declspec(dllexport) BSBatchRenderer;
 
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
@@ -14,6 +17,8 @@ class __declspec(dllexport) ImageSpaceEffect;
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsmallarray.h"
+#include "bsgraphics/bsgraphicsrenderer.h"
+#include "bsshader/bsbatchrenderer.h"
 #include "bsshader/bsshaderaccumulator.h"
 #include "bsshader/bsshadermanager.h"
 #include "bsshader/imagespaceeffect.h"
@@ -36,6 +41,7 @@ template void BSTArray<NiPointer<NiAVObject>, BSTSmallArrayHeapAllocator<32>>::C
 template unsigned int Find<unsigned int, ArrayEqualFunctor<unsigned int, unsigned int>, BSTArrayHeapAllocator, unsigned int>(BSTArray<unsigned int, BSTArrayHeapAllocator> const &, unsigned int const &, unsigned int, ArrayEqualFunctor<unsigned int, unsigned int> const &);
 template unsigned int Find<unsigned int, BSTArrayHeapAllocator, unsigned int>(BSTArray<unsigned int, BSTArrayHeapAllocator> const &, unsigned int const &);
 template unsigned int Find<BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount>, ArrayEqualFunctor<BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount>>, BSTArrayHeapAllocator, BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount>>(BSTArray<BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> const &, BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount> const &, unsigned int, ArrayEqualFunctor<BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount>> const &);
+template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (unsigned int const &, BSFixedString const &)>(void (&)(unsigned int const &, BSFixedString const &), bool);
 template bool RemoveFirstEqual<BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount>, ArrayEqualFunctor<BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount>>, BSTArrayHeapAllocator, BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount>>(BSTArray<BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> &, BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount> const &, ArrayEqualFunctor<BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount>> const &);
 template bool RemoveFirstEqual<BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator, BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount>>(BSTArray<BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> &, BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount> const &);
 template BSScrapArray<NiPointer<BSGeometrySegmentData>>::BSScrapArray(unsigned int);
@@ -90,6 +96,7 @@ template BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount>::
 template NiPointer<BSGeometrySegmentData>::~NiPointer();
 template BSTArrayIterator<BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount>> const & BSTArrayIterator<BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount>>::operator=(BSTArrayIterator<BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount>> const &);
 template NiPointer<BSGeometrySegmentData> & NiPointer<BSGeometrySegmentData>::operator=(NiPointer<BSGeometrySegmentData> const &);
+template bool BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
 template bool BSTArrayConstIterator<VatsEffectTarget::GeometrySegmentState>::operator!=(BSTArrayConstIterator<VatsEffectTarget::GeometrySegmentState> const &) const;
 template bool BSTArrayConstIterator<BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount>>::operator!=(BSTArrayConstIterator<BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount>> const &) const;
 template bool BSTArrayConstIterator<NiPointer<BSGeometrySegmentData>>::operator!=(BSTArrayConstIterator<NiPointer<BSGeometrySegmentData>> const &) const;
@@ -98,6 +105,18 @@ template VatsEffectTarget::GeometrySegmentState & BSTArray<VatsEffectTarget::Geo
 template BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount> & BSTArray<BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount> const & BSTArray<BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template NiPointer<NiAVObject> & BSTArray<NiPointer<NiAVObject>, BSTSmallArrayHeapAllocator<32>>::operator[](unsigned int);
+template VatsEffectTarget * BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template BSGeometrySegmentData * NiPointer<BSGeometrySegmentData>::operator->() const;
+template BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount> const & BSTArrayConstIterator<BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount>>::operator*() const;
+template VatsEffectTarget::GeometrySegmentState & BSTArrayIterator<VatsEffectTarget::GeometrySegmentState>::operator*() const;
+template BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount> & BSTArrayIterator<BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount>>::operator*() const;
+template NiPointer<BSGeometrySegmentData> & BSTArrayIterator<NiPointer<BSGeometrySegmentData>>::operator*() const;
+template VatsEffectTarget & BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount>::operator*() const;
+template BSGeometrySegmentData & NiPointer<BSGeometrySegmentData>::operator*() const;
+template BSTArrayConstIterator<BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount>> & BSTArrayConstIterator<BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount>>::operator++();
+template BSTArrayIterator<VatsEffectTarget::GeometrySegmentState> & BSTArrayIterator<VatsEffectTarget::GeometrySegmentState>::operator++();
+template BSTArrayIterator<BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount>> & BSTArrayIterator<BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount>>::operator++();
+template BSTArrayIterator<NiPointer<BSGeometrySegmentData>> & BSTArrayIterator<NiPointer<BSGeometrySegmentData>>::operator++();
 template bool ArrayEqualFunctor<BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount>>::operator()(BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount> const &, BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount> const &) const;
 template VatsEffectTarget * BSTSmartPointerIntrusiveRefCount<VatsEffectTarget>::Acquire(VatsEffectTarget *);
 template BSGeometrySegmentData * NiPointer<BSGeometrySegmentData>::Acquire(BSGeometrySegmentData *);
@@ -156,7 +175,6 @@ template BSTArrayIterator<NiPointer<BSGeometrySegmentData>> BSTArray<NiPointer<B
 
 #ifdef BETAVERSION
 template bool BSTArray<BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::AppendTo<BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>(BSTArray<BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> &) const;
-template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (unsigned int const &, BSFixedString const &)>(void (&)(unsigned int const &, BSFixedString const &), bool);
 template void BSTArray<BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 template BSTArrayIterator<BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::RemoveAt(BSTArrayIterator<BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount>>);
 #endif

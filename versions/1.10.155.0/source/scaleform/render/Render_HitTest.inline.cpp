@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Render_HitTest.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace Render { class __declspec(dllexport) VertexPath; } }
+
 #include "scaleform/kernel/sf_arraystaticbuff.h"
 #include "scaleform/kernel/sf_memoryheap.h"
 #include "scaleform/render/render_containers.h"

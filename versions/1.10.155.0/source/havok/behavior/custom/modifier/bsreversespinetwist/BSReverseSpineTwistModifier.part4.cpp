@@ -17,27 +17,6 @@ float hkMath_sqrt(float value)
 }
 }   // namespace f4m_141f739c0
 
-// @f4 0x141f739d0
-// hkMath::quadFabs   hkssemathfuncs.inl:691
-namespace f4m_141f739e0 {
-// Clears the sign bit of each of the four lanes (absolute value of four floats held as integers).
-__m128i hkMath_quadFabs(__m128i a_value)
-{
-	return _mm_srli_epi32(_mm_slli_epi32(a_value, 1), 1);
-}
-}   // namespace f4m_141f739e0
-
-// @f4 0x141f739f0
-// hkMath::fabs   hkssemathfuncs.inl:702
-namespace f4m_141f73a00 {
-// Returns the absolute value of the float (its sign bit cleared with SSE integer shifts).
-float hkMath_fabs(float value)
-{
-    __m128i bits = _mm_castps_si128(_mm_load_ss(&value));
-    return _mm_cvtss_f32(_mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(bits, 1), 1)));
-}
-}   // namespace f4m_141f73a00
-
 // @f4 0x141f73a10
 // BSSpringState::BSSpringState   bsreversespinetwistmodifier.cpp:192
 namespace f4m_141f73a20 {

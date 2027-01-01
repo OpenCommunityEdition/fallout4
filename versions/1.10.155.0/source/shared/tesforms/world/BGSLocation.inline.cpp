@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSLocation.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) BGSLocationLoadedEvent;
+struct __declspec(dllexport) BSMusicEvent;
 namespace LocationCleared { struct __declspec(dllexport) Event; }
 namespace LocationLinked { struct __declspec(dllexport) Event; }
 struct __declspec(dllexport) SpecialRefMetaData;
@@ -24,6 +25,7 @@ class __declspec(dllexport) BGSLocation;
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmusic/bsmusicevent.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/events/bgsmiscevents.h"
@@ -283,6 +285,25 @@ template BGSLocation::KEYWORD_DATA & BSTArray<BGSLocation::KEYWORD_DATA, BSTArra
 template SpecialRefData & BSTArray<SpecialRefData, BSTArrayHeapAllocator>::operator[](unsigned int);
 template UniqueNPCData & BSTArray<UniqueNPCData, BSTArrayHeapAllocator>::operator[](unsigned int);
 template UnloadedRefData & BSTArray<UnloadedRefData, BSTArrayHeapAllocator>::operator[](unsigned int);
+template QueuedPromoteLocationReferencesTask * NiPointer<QueuedPromoteLocationReferencesTask>::operator->() const;
+template BGSLocationRefType *const & BSTArrayConstIterator<BGSLocationRefType *>::operator*() const;
+template BSTTuple<unsigned int, unsigned int> const & BSTArrayConstIterator<BSTTuple<unsigned int, unsigned int>>::operator*() const;
+template BGSLocation::KEYWORD_DATA const & BSTArrayConstIterator<BGSLocation::KEYWORD_DATA>::operator*() const;
+template BSTEventSink<LocationCleared::Event> *& BSTArrayIterator<BSTEventSink<LocationCleared::Event> *>::operator*() const;
+template BSTEventSink<LocationLinked::Event> *& BSTArrayIterator<BSTEventSink<LocationLinked::Event> *>::operator*() const;
+template BSTTuple<unsigned int, unsigned int> & BSTArrayIterator<BSTTuple<unsigned int, unsigned int>>::operator*() const;
+template BSTTuple<BGSLocationRefType *, unsigned int> & BSTArrayIterator<BSTTuple<BGSLocationRefType *, unsigned int>>::operator*() const;
+template SpecialRefData & BSTArrayIterator<SpecialRefData>::operator*() const;
+template BSTArrayConstIterator<BGSLocationRefType *> & BSTArrayConstIterator<BGSLocationRefType *>::operator++();
+template BSTArrayConstIterator<BSTTuple<unsigned int, unsigned int>> & BSTArrayConstIterator<BSTTuple<unsigned int, unsigned int>>::operator++();
+template BSTArrayConstIterator<BGSLocation::KEYWORD_DATA> & BSTArrayConstIterator<BGSLocation::KEYWORD_DATA>::operator++();
+template BSTArrayIterator<BSTEventSink<LocationCleared::Event> *> & BSTArrayIterator<BSTEventSink<LocationCleared::Event> *>::operator++();
+template BSTArrayIterator<BSTEventSink<LocationLinked::Event> *> & BSTArrayIterator<BSTEventSink<LocationLinked::Event> *>::operator++();
+template BSTArrayIterator<BSTTuple<unsigned int, unsigned int>> & BSTArrayIterator<BSTTuple<unsigned int, unsigned int>>::operator++();
+template BSTArrayIterator<BSTTuple<BGSLocationRefType *, unsigned int>> & BSTArrayIterator<BSTTuple<BGSLocationRefType *, unsigned int>>::operator++();
+template BSTArrayIterator<SpecialRefData> & BSTArrayIterator<SpecialRefData>::operator++();
+template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();
+template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, SpecialRefMetaData, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, SpecialRefMetaData, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<unsigned int, SpecialRefMetaData, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, SpecialRefMetaData, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<LocationCleared::Event> *, BSTEventSink<LocationCleared::Event> *>::operator()(BSTEventSink<LocationCleared::Event> *const &, BSTEventSink<LocationCleared::Event> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<LocationLinked::Event> *, BSTEventSink<LocationLinked::Event> *>::operator()(BSTEventSink<LocationLinked::Event> *const &, BSTEventSink<LocationLinked::Event> *const &) const;
 template bool ArrayEqualFunctor<BSTTuple<BGSLocationRefType *, unsigned int>, BSTTuple<BGSLocationRefType *, unsigned int>>::operator()(BSTTuple<BGSLocationRefType *, unsigned int> const &, BSTTuple<BGSLocationRefType *, unsigned int> const &) const;

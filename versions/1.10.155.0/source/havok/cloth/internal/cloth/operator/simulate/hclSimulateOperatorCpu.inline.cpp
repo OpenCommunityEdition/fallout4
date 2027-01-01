@@ -16,6 +16,10 @@ class __declspec(dllexport) hclCollidable;
 #include "havok/source/cloth/cloth/simcloth/hclsimclothinstance.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#include "havok/common/base/math/functions/hkmathfuncs.h"
+#endif
 
 template hclCollidable * hkAllocate<hclCollidable>(int, int);
 template hclSimulateOperator::ParticleInterpolation * hkAllocateStack<hclSimulateOperator::ParticleInterpolation>(int, char const *);
@@ -34,3 +38,10 @@ template hclCollisionTriangles::Triangle const * hkArrayBase<hclCollisionTriangl
 template hclCollisionConvexes::Convex const * hkArrayBase<hclCollisionConvexes::Convex>::end() const;
 template int hkArrayBase<hclCollisionTriangles::Triangle>::getSize() const;
 template hclSimulateOperator::ParticleInterpolation * hkPadSpu<hclSimulateOperator::ParticleInterpolation *>::val() const;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+float (*phkMath_pow)(const float, const float) = &hkMath::pow;
+int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
+__int64 (*phkMath_abs___int64)(__int64) = &hkMath::abs<__int64>;
+#endif

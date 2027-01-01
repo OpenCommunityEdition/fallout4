@@ -1,5 +1,6 @@
 #include "bscore/bstevent.h"
 #include "shared/formcomponents/tesproduceform.h"
+#include "shared/formcomponents/tesproduceform.local.h"
 #include "shared/misc/xgamesetting.h"
 
 namespace TESHarvestEvent { namespace { BSTEventSource<ItemHarvested> & QEventSource(); } }
@@ -24,3 +25,11 @@ void UnregisterSink(BSTEventSink<ItemHarvested> *apSink) {
 }  // namespace TESHarvestEvent
 
 void TESProduceForm::ClearDataComponent() {}
+
+namespace {
+
+FloraAlphaTestSetter::FloraAlphaTestSetter(bool abEmpty) {
+    bEmpty = abEmpty;
+}
+
+}  // namespace

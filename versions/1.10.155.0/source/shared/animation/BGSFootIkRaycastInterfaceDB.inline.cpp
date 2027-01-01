@@ -32,6 +32,7 @@ class __declspec(dllexport) hkVector4f;
 #include "shared/tesforms/character/tesrace.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "bshavok/bhkworld.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #endif
@@ -82,6 +83,8 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<hkbCharacter const *, 
 template bool BSTArrayConstIterator<CachedRaycastData>::operator!=(BSTArrayConstIterator<CachedRaycastData> const &) const;
 template CachedRaycastData & BSTArray<CachedRaycastData, BSTArrayHeapAllocator>::operator[](unsigned int);
 template CachedRaycastData const & BSTArray<CachedRaycastData, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template CachedRaycastData & BSTArrayIterator<CachedRaycastData>::operator*() const;
+template BSTArrayIterator<CachedRaycastData> & BSTArrayIterator<CachedRaycastData>::operator++();
 template bool BSTScatterTableKernel<BSTScatterTableTraits<hkbCharacter const *, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<hkbCharacter const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hkbCharacter const *, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor::operator()(hkbCharacter const *const &, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int> const &) const;
 template BSTScatterTableEntry<hkbCharacter const *, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<hkbCharacter const *, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 template void BSTArray<CachedRaycastData, BSTArrayHeapAllocator>::Clear(bool);
@@ -126,3 +129,8 @@ template void BSTScatterTableDefaultKVStorage<hkbCharacter const *, BSTTuple<BSP
 template void BSTScatterTableEntry<hkbCharacter const *, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>, ::BSTScatterTableDefaultKVStorage>::SetValue(BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int> const &);
 template BSTArrayIterator<CachedRaycastData> BSTArray<CachedRaycastData, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<CachedRaycastData> BSTArray<CachedRaycastData, BSTArrayHeapAllocator>::end();
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+#endif

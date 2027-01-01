@@ -17239,27 +17239,6 @@ Object_14216d910* fl_Array_scalar_deleting_destructor_4(Object_14216d910* object
 }
 }   // namespace f4m_14216d910
 
-// @f4 0x14216d980
-// Scaleform::GFx::AS3::Impl::ArrayFunc::`scalar deleting destructor'
-namespace f4m_14216d990 {
-void op_delete(void *object);
-
-extern void *DAT_142ebf8a8;
-
-struct UnkObject {
-    void *vftable;   // 00
-};
-
-// Releases the object when the delete flag is set.
-UnkObject *Impl_ArrayFunc_scalar_deleting_destructor(UnkObject *object, unsigned char flags)
-{
-    object->vftable = &DAT_142ebf8a8;
-    if (flags & 1)
-        op_delete(object);
-    return object;
-}
-}   // namespace f4m_14216d990
-
 // @f4 0x14216d9b0
 // Scaleform::GFx::AS3::Instances::fl::AttrGet::`scalar deleting destructor'
 namespace f4m_14216d9c0 {
@@ -21473,30 +21452,6 @@ void* Impl_Value2NumberCollector_scalar_deleting_destructor(Object* apArg1, unsi
     return apArg1;
 }
 }   // namespace f4m_14216f5d0
-
-// @f4 0x14216f5f0
-// Scaleform::GFx::AS3::Impl::Value2StrCollector::`scalar deleting destructor'
-namespace f4m_14216f600 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142ebf8a8[];
-void op_delete(Object*, unsigned char);
-
-void* Impl_Value2StrCollector_scalar_deleting_destructor(Object* apArg1, unsigned char apArg2)
-{
-    apArg1->m0 = DAT_142ebf8a8;
-    if ((apArg2 & 1) != 0)
-    {
-        op_delete(apArg1, apArg2);
-    }
-    return apArg1;
-}
-}   // namespace f4m_14216f600
 
 // @f4 0x14216f620
 // Scaleform::GFx::AS3::Impl::ValuePtrCollector::`scalar deleting destructor'
@@ -53794,25 +53749,6 @@ bool fl_Array_IsSparse(const Scaleform::GFx::AS3::Instances::fl::Array* object)
     return object->SA > object->unknown080;
 }
 }   // namespace f4m_142196890
-
-// @f4 0x142196890
-// Scaleform::GFx::AS3::Impl::SparseArray::IsSparse   as3_obj_array.h:295
-namespace f4m_1421968a0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x38];
-    void* m40; // +0x40
-};
-
-
-bool Impl_SparseArray_IsSparse(Object* apArg1)
-{
-    return (apArg1->m0 > apArg1->m40);
-}
-}   // namespace f4m_1421968a0
 
 // @f4 0x1421968b0
 // Scaleform::GFx::AS3::Instances::fl::Namespace::IsVMPublic   as3_obj_namespace.cpp:339

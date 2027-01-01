@@ -327,6 +327,9 @@ template bnet::UniquePtr<bnet::VCCS::Catalog::Item> & bnet::UniquePtr<bnet::VCCS
 template bnet::UniquePtr<bnet::VCCS::Wallet::PurchaseResult> & bnet::UniquePtr<bnet::VCCS::Wallet::PurchaseResult>::operator=(bnet::UniquePtr<bnet::VCCS::Wallet::PurchaseResult> &&);
 template bool bnet::UniquePtr<bnet::VCCS::Wallet::Balance>::operator!=(void const *) const;
 template bool bnet::UniquePtr<bnet::VCCS::Catalog::Item>::operator!=(void const *) const;
+template BSPlatform::BSCreation const * BSTArrayConstIterator<BSPlatform::BSCreation>::operator->() const;
+template bnet::VCCS::Wallet::Balance * bnet::UniquePtr<bnet::VCCS::Wallet::Balance>::operator->() const;
+template bnet::VCCS::Catalog::Item * bnet::UniquePtr<bnet::VCCS::Catalog::Item>::operator->() const;
 template void std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, BSTArray<unsigned int, BSTArrayHeapAllocator> const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::operator()(BSPlatform::BNetResult, unsigned __int64, BSTArray<unsigned int, BSTArrayHeapAllocator> const &) const;
 template void std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator> const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::operator()(BSPlatform::BNetResult, unsigned __int64, BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator> const &) const;
 template void std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSCreation const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::operator()(BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSCreation const &) const;

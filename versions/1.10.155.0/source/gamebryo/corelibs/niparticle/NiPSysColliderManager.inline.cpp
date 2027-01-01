@@ -11,5 +11,6 @@ template NiPointer<NiPSysCollider>::NiPointer(NiPSysCollider *);
 template NiPointer<NiPSysCollider>::~NiPointer();
 template NiPointer<NiPSysCollider> & NiPointer<NiPSysCollider>::operator=(NiPSysCollider *);
 template NiPointer<NiPSysCollider>::operator NiPSysCollider *() const;
+template NiPSysCollider * NiPointer<NiPSysCollider>::operator->() const;
 template NiPSysCollider * NiPointer<NiPSysCollider>::Acquire(NiPSysCollider *);
 template void NiPointer<NiPSysCollider>::Release(NiPSysCollider *);

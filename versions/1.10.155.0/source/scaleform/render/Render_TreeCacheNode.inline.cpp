@@ -1,13 +1,15 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Render_TreeCacheNode.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace Render { class __declspec(dllexport) CacheEffectChain; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) Cxform; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) TreeCacheNode; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) BundleIterator; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) BundleEntryRange; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) SortKey; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) Renderer2DImpl; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) TreeCacheContainer; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) TreeCacheMeshBase; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) BundleEntry; } }
-namespace Scaleform { namespace Render { class __declspec(dllexport) BundleEntryRange; } }
-namespace Scaleform { namespace Render { class __declspec(dllexport) CacheEffectChain; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) Bundle; } }
 
 #include "scaleform/kernel/sf_list.h"
@@ -15,6 +17,7 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) Bundle; } }
 #include "scaleform/render/render_bundle.h"
 #include "scaleform/render/render_cacheeffect.h"
 #include "scaleform/render/render_containers.h"
+#include "scaleform/render/render_cxform.h"
 #include "scaleform/render/render_matrix2x4.h"
 #include "scaleform/render/render_treecachenode.h"
 #include "scaleform/render/renderer2dimpl.h"

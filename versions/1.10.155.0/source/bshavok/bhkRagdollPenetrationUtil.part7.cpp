@@ -1271,27 +1271,6 @@ void* bhkRagdollPenetrationUtil_scalar_deleting_destructor(Object* apArg1, int a
 }
 }   // namespace f4m_141db8040
 
-// @f4 0x141db80d0
-// hkaNpRagdollRaycastInterface::`scalar deleting destructor'
-namespace f4m_141db80e0 {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
-extern uint8_t DAT_142e43548[];
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-
-uint64_t * hkaNpRagdollRaycastInterface_scalar_deleting_destructor(uint64_t *argument1,uint64_t argument2)
-{
-  int64_t value1;
-
-  *argument1 = reinterpret_cast<uint64_t>(DAT_142e43548);
-  if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(8));
-  }
-  return argument1;
-}
-}   // namespace f4m_141db80e0
-
 // @f4 0x141db8110
 // `anonymous namespace'::hknpRagdollPenetrationHitCollector::`scalar deleting destructor'
 namespace f4m_141db8120 {

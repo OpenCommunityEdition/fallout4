@@ -110,6 +110,8 @@ template BSTEventSink<PlayerActiveEffectIconsEvent> *const & BSTArray<BSTEventSi
 template BSTEventSink<BSTValueRequestEvent<PlayerActiveEffectIconsEvent>> *const & BSTArray<BSTEventSink<BSTValueRequestEvent<PlayerActiveEffectIconsEvent>> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template ActiveEffectIcon & BSTArray<ActiveEffectIcon, BSScrapArrayAllocator>::operator[](unsigned int);
 template std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>> & BSTArray<std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>>, BSTArrayHeapAllocator>::operator[](unsigned int);
+template BSTEventSink<BSTValueRequestEvent<PlayerActiveEffectIconsEvent>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<PlayerActiveEffectIconsEvent>> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<PlayerActiveEffectIconsEvent>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<PlayerActiveEffectIconsEvent>> *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<PlayerActiveEffectIconsEvent> *, BSTEventSink<PlayerActiveEffectIconsEvent> *>::operator()(BSTEventSink<PlayerActiveEffectIconsEvent> *const &, BSTEventSink<PlayerActiveEffectIconsEvent> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<PlayerActiveEffectIconsEvent>> *, BSTEventSink<BSTValueRequestEvent<PlayerActiveEffectIconsEvent>> *>::operator()(BSTEventSink<BSTValueRequestEvent<PlayerActiveEffectIconsEvent>> *const &, BSTEventSink<BSTValueRequestEvent<PlayerActiveEffectIconsEvent>> *const &) const;
 template unsigned int BSTArray<BSTEventSink<PlayerActiveEffectIconsEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<PlayerActiveEffectIconsEvent> *const &);
@@ -176,4 +178,5 @@ template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<PlayerActiveEffectIc
 
 #ifdef BETAVERSION
 template Scaleform::ArrayDataBase<Scaleform::GFx::MemberValue, Scaleform::AllocatorGH_CPP<Scaleform::GFx::MemberValue, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase();
+template BSGFxShaderFXTarget & std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>>::operator*() const;
 #endif

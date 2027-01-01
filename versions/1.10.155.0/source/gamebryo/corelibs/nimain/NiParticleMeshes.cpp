@@ -1,4 +1,5 @@
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niparticlemeshes.h"
 #include "gamebryo/corelibs/nimain/niparticlemeshesdata.h"
@@ -19,6 +20,18 @@ void NiParticleMeshes::UpdateSelectedDownwardPass(NiUpdateData &UpdateData, unsi
     m_fTime = UpdateData.fTime;
     BSGeometry::UpdateSelectedDownwardPass(UpdateData, uFlags);
 }
+
+void NiParticleMeshes::CopyMembers(NiParticleMeshes *pkDest, NiCloningProcess &kCloning) {
+    NiParticles::CopyMembers(pkDest, kCloning);
+}
+
+namespace CreateNS_NiParticleMeshes {
+
+NiObject *Create() {
+    return NiParticleMeshes::CreateObject();
+}
+
+}  // namespace CreateNS_NiParticleMeshes
 
 void NiParticleMeshes::LoadBinary(NiStream &kStream) {
     NiParticles::LoadBinary(kStream);

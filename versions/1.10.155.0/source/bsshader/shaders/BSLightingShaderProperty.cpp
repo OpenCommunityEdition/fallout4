@@ -1,5 +1,7 @@
 #include "bsdevices/xprefsettings.h"
 #include "bsmain/xinisetting.h"
+#include "bsshader/shaders/bslightingshaderproperty.h"
+#include "gamebryo/corelibs/nimain/niobject.h"
 
 SettingT<INISettingCollection> fDefaultSpecularLODFadeStart("fSpecularLODFadeStart:LightingShader", 0.09f);
 SettingT<INISettingCollection> fDefaultSpecularLODFadeEnd("fSpecularLODFadeEnd:LightingShader", 0.1f);
@@ -20,3 +22,11 @@ SettingT<INISettingCollection> fHairPrimSpecShift("fHairPrimSpecShift:HairLighti
 SettingT<INISettingCollection> fHairSecSpecScale("fHairSecSpecScale:HairLighting", 1.2f);
 SettingT<INISettingCollection> fHairSecSpecPow("fHairSecSpecPow:HairLighting", 160.0f);
 SettingT<INISettingCollection> fHairSecSpecShift("fHairSecSpecShift:HairLighting", -0.4f);
+
+namespace CreateNS_BSLightingShaderProperty {
+
+NiObject *Create() {
+    return BSLightingShaderProperty::CreateObject();
+}
+
+}  // namespace CreateNS_BSLightingShaderProperty

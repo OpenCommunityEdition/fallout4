@@ -66,32 +66,6 @@ extern "C" FUN_14235e8f0_Struct* Scaleform_SysFile_scalar_deleting_destructor(FU
 }
 }   // namespace f4m_14235e940
 
-// @f4 0x14235e980
-// Scaleform::UnopenedFile::`scalar deleting destructor'
-namespace f4m_14235e990 {
-extern "C" void Scaleform_RefCountImplCore_dtor(void* self);
-extern "C" void* Scaleform_Memory_pGlobalHeap;
-extern "C" void* DAT_142f00060;
-
-struct Cls_1423281a0 {
-    void* vtable;
-};
-
-extern "C" Cls_1423281a0* Scaleform_UnopenedFile_scalar_deleting_destructor(Cls_1423281a0* self, uint32_t flags)
-{
-    self->vtable = &DAT_142f00060;
-    Scaleform_RefCountImplCore_dtor(self);
-    if (flags & 1) {
-        void* mgr = Scaleform_Memory_pGlobalHeap;
-        void** vt = *reinterpret_cast<void***>(mgr);
-        typedef void (*FreeFn)(void*, void*);
-        FreeFn fn = reinterpret_cast<FreeFn>(vt[0x60 / 8]);
-        fn(mgr, self);
-    }
-    return self;
-}
-}   // namespace f4m_14235e990
-
 // @f4 0x14235e9e0
 // Scaleform::UnopenedFile::BytesAvailable   sf_sysfile.cpp:54
 namespace f4m_14235e9f0 {

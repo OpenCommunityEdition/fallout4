@@ -10,6 +10,9 @@ class __declspec(dllexport) hknpProjectileGun;
 #include "havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpprojectilegun.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template void hkArrayUtil::constructWithCopy<hknpGunProjectile *>(hknpGunProjectile **, int, hknpGunProjectile *const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hknpGunProjectile *>(hknpGunProjectile **, int, hkTrait::TraitBool<1>);
@@ -31,3 +34,7 @@ template int hkArrayBase<hknpGunProjectile *>::getSize() const;
 template void hkFlags<hknpGunProjectile::Flags, unsigned char>::orWith(unsigned char);
 template void hkArray<hknpGunProjectile *, hkContainerHeapAllocator>::pushBack(hknpGunProjectile *const &);
 template void hkArrayBase<hknpGunProjectile *>::removeAt(int);
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+#endif

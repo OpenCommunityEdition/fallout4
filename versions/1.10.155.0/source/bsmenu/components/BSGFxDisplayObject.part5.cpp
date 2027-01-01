@@ -1067,23 +1067,3 @@ void* BSGFxDisplayObject::Destroy(unsigned int flags)
     return this;
 }
 }   // namespace f4m_14210e5a0
-
-// @f4 0x14210e640
-// Scaleform::GFx::Value::AttachMovie   gfx_player.h:1301
-namespace f4m_14210e650 {
-struct Object;
-
-struct Object
-{
-	unsigned __int64 u0;
-	char pad08[0x8];
-	unsigned __int64 u10;
-};
-
-void Value_ObjectInterface_AttachMovie(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64);
-
-void GFx_Value_AttachMovie(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
-{
-	Value_ObjectInterface_AttachMovie(apThis->u0, apThis->u10, auiArg1, auiArg2, auiArg3, (unsigned int)auiArg4, auiArg5);
-}
-}   // namespace f4m_14210e650

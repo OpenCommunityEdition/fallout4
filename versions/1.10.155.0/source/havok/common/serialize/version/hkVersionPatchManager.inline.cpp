@@ -9,6 +9,7 @@ class __declspec(dllexport) hkDefaultClassWrapper;
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
+#include "havok/common/serialize/data/hkdataobjectdeclarations.h"
 #include "havok/common/serialize/data/hkdataobjectimpl.h"
 #include "havok/common/serialize/util/hkserializemultimap.h"
 #include "havok/common/serialize/version/hkversionpatchmanager.h"
@@ -147,4 +148,5 @@ template void hkArrayBase<hkVersionPatchManager::PatchInfo const *>::removeAt(in
 template void hkArrayBase<UidItem>::removeAtAndCopy(int);
 template void hkArray<int, hkContainerHeapAllocator>::setSize(int, int const &);
 template void hkArray<hkVersionPatchManager::PatchInfo const *, hkContainerHeapAllocator>::setSize(int);
+template void hkArray<hkDataClass_MemberInfo, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hkVersionPatchManager::PatchInfo const *, hkContainerHeapAllocator>::swap(hkArray<hkVersionPatchManager::PatchInfo const *, hkContainerHeapAllocator> &);

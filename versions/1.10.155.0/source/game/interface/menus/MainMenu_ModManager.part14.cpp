@@ -8595,37 +8595,6 @@ void* DestroyAndFreeBlock(void* ptr, uint32_t flags)
 }
 }   // namespace f4m_140b78760
 
-// @f4 0x140b78970
-// ModManager::AsyncModRequest::`scalar deleting destructor'
-namespace f4m_140b78980 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AUAsyncModRequest@ModManager@@)
-namespace ModManager {
-    struct AsyncModRequest {
-    public:
-        virtual ~AsyncModRequest() {}
-    };
-}
-
-// src: RTTI (slot 0 of ModManager::AsyncModRequest's vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(ModManager::AsyncModRequest* object, unsigned int flags)
-{
-    object->ModManager::AsyncModRequest::~AsyncModRequest();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140b78980
-
 // @f4 0x140b78a20
 // ModManager::CategorySearchRequest::`scalar deleting destructor'
 namespace f4m_140b78a30 {
@@ -8662,92 +8631,6 @@ Object* ModManager_CategorySearchRequest_scalar_deleting_destructor(Object* apTh
 	return apThis;
 }
 }   // namespace f4m_140b78a30
-
-// @f4 0x140b78a90
-// ModManager::CloseModManager_ConfirmCallback::`scalar deleting destructor'
-namespace f4m_140b78aa0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
-
-// src: RTTI (.?AVIMessageBoxCallback@@)
-class IMessageBoxCallback : public BSIntrusiveRefCounted {
-public:
-    virtual ~IMessageBoxCallback() {}
-};
-
-// src: RTTI (.?AUCloseModManager_ConfirmCallback@ModManager@@)
-namespace ModManager {
-    struct CloseModManager_ConfirmCallback : public IMessageBoxCallback {
-    public:
-        virtual ~CloseModManager_ConfirmCallback() {}
-    };
-}
-
-// src: RTTI (slot 0 of ModManager::CloseModManager_ConfirmCallback's vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(ModManager::CloseModManager_ConfirmCallback* object, unsigned int flags)
-{
-    object->ModManager::CloseModManager_ConfirmCallback::~CloseModManager_ConfirmCallback();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140b78aa0
-
-// @f4 0x140b78ae0
-// ModManager::DeleteAllMods_ConfirmCallback::`scalar deleting destructor'
-namespace f4m_140b78af0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
-
-// src: RTTI (.?AVIMessageBoxCallback@@)
-class IMessageBoxCallback : public BSIntrusiveRefCounted {
-public:
-    virtual ~IMessageBoxCallback() {}
-};
-
-// src: RTTI (.?AUDeleteAllMods_ConfirmCallback@ModManager@@)
-namespace ModManager {
-    struct DeleteAllMods_ConfirmCallback : public IMessageBoxCallback {
-    public:
-        virtual ~DeleteAllMods_ConfirmCallback() {}
-    };
-}
-
-// src: RTTI (slot 0 of ModManager::DeleteAllMods_ConfirmCallback's vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(ModManager::DeleteAllMods_ConfirmCallback* object, unsigned int flags)
-{
-    object->ModManager::DeleteAllMods_ConfirmCallback::~DeleteAllMods_ConfirmCallback();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140b78af0
 
 // @f4 0x140b78b30
 // ModManager::DeleteLibraryMod_ConfirmCallback::`scalar deleting destructor'
@@ -9096,49 +8979,6 @@ void* ScalarDeletingDestructor(ModManager::GetIntRequest* object, unsigned int f
     return object;
 }
 }   // namespace f4m_140b78e20
-
-// @f4 0x140b78e60
-// ModManager::ModsChanged_ConfirmResetCallback::`scalar deleting destructor'
-namespace f4m_140b78e70 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
-
-// src: RTTI (.?AVIMessageBoxCallback@@)
-class IMessageBoxCallback : public BSIntrusiveRefCounted {
-public:
-    virtual ~IMessageBoxCallback() {}
-};
-
-// src: RTTI (.?AUModsChanged_ConfirmResetCallback@ModManager@@)
-namespace ModManager {
-    struct ModsChanged_ConfirmResetCallback : public IMessageBoxCallback {
-    public:
-        virtual ~ModsChanged_ConfirmResetCallback() {}
-    };
-}
-
-// src: RTTI (slot 0 of ModManager::ModsChanged_ConfirmResetCallback's vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(ModManager::ModsChanged_ConfirmResetCallback* object, unsigned int flags)
-{
-    object->ModManager::ModsChanged_ConfirmResetCallback::~ModsChanged_ConfirmResetCallback();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140b78e70
 
 // @f4 0x140b78f10
 // ModManager::ReportMod_CategoryCallback::`scalar deleting destructor'

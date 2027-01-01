@@ -6302,18 +6302,6 @@ void* BSScript_TypeTraits_ExtractFromVariable(void* apThis)
 }
 }   // namespace f4m_1413e3160
 
-// @f4 0x1413e3170
-// BSScript::TypeTraits<BSScript::Variable>::ExtractFromVariable   bsscripttypetraits.h:162
-namespace f4m_1413e3180 {
-void BSScript_Variable_AsVar(void*, void*);
-
-void* BSScript_TypeTraits_ExtractFromVariable_2(void* apArg1, void* apArg2)
-{
-    BSScript_Variable_AsVar(apArg2, apArg1);
-    return apArg1;
-}
-}   // namespace f4m_1413e3180
-
 // @f4 0x1413e31d0
 // BSScript::Internal::CachedErrorMessageImpl<<lambda_47e702b0c5ebec40c409f83a239e76ea> >::GetErrorMsg   bsscripterrorlogger.h:164
 namespace f4m_1413e32b0 {

@@ -33,7 +33,6 @@
 "?BSDFCompositeShaderEnvmapAccumulator_textureIdxToAdd@f4m_14289c7e0@@3_KA": "?textureIdxToAdd@BSDFCompositeShaderEnvmapAccumulator@@3PEAIEA",
 "?BSDFCompositeShaderEnvmapAccumulator_textureIdxToAdd@f4m_14289c9f0@@3PEAIEA": "?textureIdxToAdd@BSDFCompositeShaderEnvmapAccumulator@@3PEAIEA",
 "?BSDFCompositeShaderEnvmapAccumulator_textureIdxToAdd@f4m_14289cb60@@3PEAIEA": "?textureIdxToAdd@BSDFCompositeShaderEnvmapAccumulator@@3PEAIEA",
-"?BSGraphics_Renderer_CheckCompatibleWithArray@f4m_14289ccb0@@YA_NPEBUCompareRecord_14289ccb0@1@0@Z": "?CheckCompatibleWithArray@Renderer@BSGraphics@@SA_NPEBVTexture@2@0@Z",
 "?BSGraphics_Renderer_DecRef@f4m_14289c7e0@@YAXPEAX_K@Z": "?DecRef@Renderer@BSGraphics@@QEAAXPEAVTexture@2@@Z",
 "?BSGraphics_gRenderer@f4m_14289c7e0@@3PADA": "?gRenderer@BSGraphics@@3VRenderer@1@A",
 "?BSGraphics_gRenderer@f4m_14289c9f0@@3VRenderer@BSGraphics@1@A": "?gRenderer@BSGraphics@@3VRenderer@1@A",

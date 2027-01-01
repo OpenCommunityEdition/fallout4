@@ -20,6 +20,8 @@ template BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::Page:
 template BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
 template bool BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator==(BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template bool BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator!=(BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
+template BGSKeyword const *& BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
+template BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
 template unsigned int BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::Add(BGSKeyword const *&&);
 template BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 template void BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::Clear(bool);

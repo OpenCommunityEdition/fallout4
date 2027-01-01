@@ -3,6 +3,9 @@
 class __declspec(dllexport) IsPipboyActiveEvent;
 namespace Interface3D { class __declspec(dllexport) Renderer; }
 class __declspec(dllexport) MagicTarget;
+class __declspec(dllexport) ImageSpaceEffectFullScreenBlur;
+class __declspec(dllexport) ImageSpaceEffectGetHit;
+class __declspec(dllexport) ImageSpaceEffectRadialBlur;
 class __declspec(dllexport) OldScreenEffectControl;
 
 #include "bscore/bsspinlock.h"
@@ -16,6 +19,9 @@ class __declspec(dllexport) OldScreenEffectControl;
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsshader/imagespaceeffectblur.h"
+#include "bsshader/imagespaceeffectgethit.h"
+#include "bsshader/imagespaceeffectradialblur.h"
 #include "game/ai/aiprocess.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/interface3drenderer.h"
@@ -46,7 +52,9 @@ template BSTSingletonSDMBase<BSTSDMTraits<PipboyManager, BSTSingletonSDMOpStatic
 template BSTSingletonSDMOpStaticBuffer<PipboyManager>::~BSTSingletonSDMOpStaticBuffer();
 template BSTValueEventSource<IsPipboyActiveEvent>::~BSTValueEventSource();
 template bool BSTArrayConstIterator<BSTEventSink<IsPipboyActiveEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<IsPipboyActiveEvent> *> const &) const;
+template BSTEventSink<IsPipboyActiveEvent> *& BSTArrayIterator<BSTEventSink<IsPipboyActiveEvent> *>::operator*() const;
 template BSTPoint2<float, BSTPointDefaultOps<float>> BSTPoint2<float, BSTPointDefaultOps<float>>::operator*(float) const;
+template BSTArrayIterator<BSTEventSink<IsPipboyActiveEvent> *> & BSTArrayIterator<BSTEventSink<IsPipboyActiveEvent> *>::operator++();
 template BSTPoint2<float, BSTPointDefaultOps<float>> BSTPoint2<float, BSTPointDefaultOps<float>>::operator+(BSTPoint2<float, BSTPointDefaultOps<float>> const &) const;
 template BSTPoint2<float, BSTPointDefaultOps<float>> BSTPoint2<float, BSTPointDefaultOps<float>>::operator/(float) const;
 template BSTPoint2<float, BSTPointDefaultOps<float>> & BSTPoint2<float, BSTPointDefaultOps<float>>::operator*=(float);

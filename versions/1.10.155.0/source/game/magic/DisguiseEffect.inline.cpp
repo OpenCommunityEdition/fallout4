@@ -16,6 +16,7 @@ class __declspec(dllexport) DetectionCollector;
 
 template NiPointer<DisguiseEffect::DetectionChecker>::NiPointer(DisguiseEffect::DetectionChecker *);
 template NiPointer<DisguiseEffect::DetectionChecker>::~NiPointer();
+template DisguiseEffect::DetectionChecker * NiPointer<DisguiseEffect::DetectionChecker>::operator->() const;
 template DisguiseEffect::DetectionChecker * NiPointer<DisguiseEffect::DetectionChecker>::Acquire(DisguiseEffect::DetectionChecker *);
 template void NiPointer<DisguiseEffect::DetectionChecker>::Release(DisguiseEffect::DetectionChecker *);
 

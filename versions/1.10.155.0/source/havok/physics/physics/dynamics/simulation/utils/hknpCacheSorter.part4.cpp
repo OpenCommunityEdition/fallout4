@@ -1408,27 +1408,6 @@ struct hkArray_1418eeb70 {
 template struct hkArray_1418eeb70<Elem_1418eeb70>;
 }   // namespace f4m_1418eeb70
 
-// @f4 0x1418eec30
-// hkBlockStreamBase::Range::setEndPointExclusive   hkblockstreambaserange.inl:70
-namespace f4m_1418eec40 {
-struct Data1418eec40_1418eec40 {
-    uint8_t unk00[0x10];
-    int32_t value10;
-};
-
-void hkBlockStreamBase_Writer_allocateAndAccessNewBlock(Data1418eec40_1418eec40* data);
-void hkBlockStreamBase_Range_setEndPoint(void* object, Data1418eec40_1418eec40* data);
-
-void hkBlockStreamBase_Range_setEndPointExclusive(void* object, Data1418eec40_1418eec40* data)
-{
-    if (data->value10 != 0) {
-        data->value10 = 0xfe0;
-        hkBlockStreamBase_Writer_allocateAndAccessNewBlock(data);
-    }
-    return hkBlockStreamBase_Range_setEndPoint(object, data);
-}
-}   // namespace f4m_1418eec40
-
 // @f4 0x1418eec70
 // hkBlockStreamBase::Range::setStartPointExclusive   hkblockstreambaserange.inl:64
 namespace f4m_1418eec80 {

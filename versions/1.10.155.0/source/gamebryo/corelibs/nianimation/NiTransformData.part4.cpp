@@ -317,45 +317,6 @@ bool NiTransformData::IsEqual(NiObject* pkObject)
 }
 }   // namespace f4m_141c2f170
 
-// @f4 0x141c2f390
-// NiTransformData::NiTransformData   nitransformdata.cpp:25
-namespace f4m_141c2f3a0 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x8];
-	unsigned int u10;
-	unsigned short u14;
-	char pad16[0x2];
-	unsigned __int64 u18;
-	unsigned int u20;
-	unsigned short u24;
-	unsigned char u26;
-	char pad27[0x1];
-	unsigned __int64 u28;
-	unsigned __int64 u30;
-	unsigned __int64 u38;
-};
-extern void* DAT_142e1f7e8[];
-void NiObject_ctor(Object* apThis);
-
-Object* NiTransformData_ctor(Object* apThis)
-{
-	NiObject_ctor(apThis);
-	apThis->pVtable = DAT_142e1f7e8;
-	apThis->u10 = 0;
-	apThis->u28 = 0;
-	apThis->u18 = 0;
-	apThis->u24 = 0;
-	apThis->u30 = 0;
-	apThis->u14 = 0;
-	apThis->u38 = 0;
-	apThis->u20 = 0;
-	apThis->u26 = 0;
-	return apThis;
-}
-}   // namespace f4m_141c2f3a0
-
 // @f4 0x141c2f3e0
 // NiTransformData::~NiTransformData   nitransformdata.cpp:45
 namespace f4m_141c2f3f0 {
@@ -802,30 +763,6 @@ void NiTransformData_CleanRotAnim(int64_t argument1,int64_t argument2,uint64_t a
 
 }
 }   // namespace f4m_141c2fa20
-
-// @f4 0x141c2fa70
-// NiTransformData::`scalar deleting destructor'
-namespace f4m_141c2fa80 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiTransformData_dtor(void*, int);
-
-void* NiTransformData_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiTransformData_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c2fa80
 
 // @f4 0x141c2fb70
 // NiPosKey::GetSaveFunction   niposkey.inl:152

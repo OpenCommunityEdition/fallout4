@@ -51,6 +51,10 @@ template GridCellArray::QueuedAttach & BSTArray<GridCellArray::QueuedAttach, BST
 template GridCellArray::QueuedAttach const & BSTArray<GridCellArray::QueuedAttach, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template GridCellArray::QueuedDetach & BSTArray<GridCellArray::QueuedDetach, BSTArrayHeapAllocator>::operator[](unsigned int);
 template GridCellArray::QueuedDetach const & BSTArray<GridCellArray::QueuedDetach, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template GridCellArray::QueuedAttach & BSTArrayIterator<GridCellArray::QueuedAttach>::operator*() const;
+template GridCellArray::QueuedDetach & BSTArrayIterator<GridCellArray::QueuedDetach>::operator*() const;
+template BSTArrayIterator<GridCellArray::QueuedAttach> & BSTArrayIterator<GridCellArray::QueuedAttach>::operator++();
+template BSTArrayIterator<GridCellArray::QueuedDetach> & BSTArrayIterator<GridCellArray::QueuedDetach>::operator++();
 template bool ArrayEqualFunctor<GridCellArray::QueuedAttach, TESObjectCELL *>::operator()(GridCellArray::QueuedAttach const &, TESObjectCELL *const &) const;
 template bool ArrayEqualFunctor<GridCellArray::QueuedAttach, GridCellArray::QueuedAttach>::operator()(GridCellArray::QueuedAttach const &, GridCellArray::QueuedAttach const &) const;
 template bool ArrayEqualFunctor<GridCellArray::QueuedDetach, GridCellArray::QueuedDetach>::operator()(GridCellArray::QueuedDetach const &, GridCellArray::QueuedDetach const &) const;

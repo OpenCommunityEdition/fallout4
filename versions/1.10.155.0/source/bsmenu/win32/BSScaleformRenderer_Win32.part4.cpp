@@ -813,42 +813,6 @@ MappedTextureBase::MappedTextureBase()
 } // namespace Scaleform
 }   // namespace f4m_14204e1b0
 
-// @f4 0x14204e240
-// Scaleform::Render::MeshCacheParams::MeshCacheParams   render_meshcacheconfig.h:93
-namespace f4m_14204e250 {
-struct Object
-{
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned __int64 u20;
-	unsigned __int64 u28;
-	unsigned int u30;
-	unsigned int u34;
-	unsigned int u38;
-	unsigned int u3c;
-	unsigned int u40;
-};
-
-
-Object* Render_MeshCacheParams_ctor(Object* apThis)
-{
-	apThis->u0 = 0x300000;
-	apThis->u8 = 0x1000000;
-	apThis->u10 = 0x300000;
-	apThis->u18 = 0xa00000;
-	apThis->u20 = 0x200000;
-	apThis->u28 = 0x40000;
-	apThis->u30 = 0x18;
-	apThis->u34 = 5;
-	apThis->u38 = 0x2000;
-	apThis->u3c = 0x4000;
-	apThis->u40 = 0x1800;
-	return apThis;
-}
-}   // namespace f4m_14204e250
-
 // @f4 0x14204e2a0
 // Scaleform::Render::D3D1x::RenderTargetData::RenderTargetData   d3d1x_hal.h:274
 namespace f4m_14204e2b0 {
@@ -1658,41 +1622,6 @@ void ContextImpl_DisplayHandle_GetRenderEntry(void)
 }
 }   // namespace f4m_14204edc0
 
-// @f4 0x14204ede0
-// Scaleform::Render::D3D1x::TextureManager::IsDrawableImageFormat   d3d1x_texture.h:224
-namespace f4m_14204edf0 {
-// src: PC_PDB_2019 0x14204edf0
-//
-// TextureManager::IsDrawableImageFormat: the drawable formats are a short
-// contiguous run of the format enum, so a subtraction followed by an unsigned
-// bound test answers whether the format is one of them.
-
-namespace Scaleform
-{
-namespace Render
-{
-enum ImageFormat
-{
-	kImageFormat_None = 0
-};
-
-namespace D3D1x
-{
-class TextureManager
-{
-public:
-	virtual bool IsDrawableImageFormat(ImageFormat format) const;
-};
-
-bool TextureManager::IsDrawableImageFormat(ImageFormat format) const
-{
-	return (unsigned int)(format - 1) <= 1;
-}
-}
-}
-}
-}   // namespace f4m_14204edf0
-
 // @f4 0x14204f130
 // Scaleform::Render::Matrix2x4<float>::Prepend   render_matrix2x4.h:764
 namespace f4m_14204f140 {
@@ -1761,57 +1690,6 @@ void D3D1x_HALInitParams_SetTextureManager(Object* apArg1, void* apArg2)
     apArg1->m18 = apArg2;
 }
 }   // namespace f4m_14204f2c0
-
-// @f4 0x14204f480
-// Scaleform::Render::D3D1x::TextureManager::getDefaultMappedTexture   d3d1x_texture.h:186
-namespace f4m_14204f490 {
-// src: PC_PDB_2019 0x14204f490
-
-namespace Scaleform
-{
-	namespace Render
-	{
-		class MappedTextureBase
-		{
-		public:
-			virtual ~MappedTextureBase();
-		};
-
-		class MappedTexture : public MappedTextureBase
-		{
-		};
-
-		class TextureManager
-		{
-		public:
-			virtual ~TextureManager();
-
-		private:
-			// State of the shared texture manager below the Direct3D 11 members.
-			unsigned __int8 State[168]; // 0x08
-		};
-
-		namespace D3D1x
-		{
-			class TextureManager : public Scaleform::Render::TextureManager
-			{
-			public:
-				virtual MappedTextureBase& getDefaultMappedTexture();
-
-			private:
-				void*         pDevice;        // 0xB0
-				void*         pDeviceContext; // 0xB8
-				MappedTexture MappedTexture0; // 0xC0
-			};
-		}
-	}
-}
-
-Scaleform::Render::MappedTextureBase& Scaleform::Render::D3D1x::TextureManager::getDefaultMappedTexture()
-{
-	return MappedTexture0;
-}
-}   // namespace f4m_14204f490
 
 // @f4 0x14204f4a0
 // `anonymous namespace'::BSScaleformTextureManager::mapTexture   bsscaleformrenderer_win32.cpp:32

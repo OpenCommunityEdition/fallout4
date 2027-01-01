@@ -1,5 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSAnimationGraphVisitation.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace BSAnimGraphVisit { class __declspec(dllexport) BShkbVisitor; }
+
+#include "bsanimation/bsanimationgraphvisitation.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"

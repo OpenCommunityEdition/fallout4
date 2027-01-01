@@ -25,6 +25,10 @@ template bool BSTArrayConstIterator<BSSpeedSampleStateData::DirectionSampleData>
 template bool BSTArrayConstIterator<NiPoint2>::operator!=(BSTArrayConstIterator<NiPoint2> const &) const;
 template BSSpeedSampleStateData::DirectionSampleData const & BSTArray<BSSpeedSampleStateData::DirectionSampleData, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template NiPoint2 const & BSTArray<NiPoint2, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSSpeedSampleStateData::DirectionSampleData const & BSTArrayConstIterator<BSSpeedSampleStateData::DirectionSampleData>::operator*() const;
+template NiPoint2 const & BSTArrayConstIterator<NiPoint2>::operator*() const;
+template BSTArrayConstIterator<BSSpeedSampleStateData::DirectionSampleData> & BSTArrayConstIterator<BSSpeedSampleStateData::DirectionSampleData>::operator++();
+template BSTArrayConstIterator<NiPoint2> & BSTArrayConstIterator<NiPoint2>::operator++();
 template unsigned int BSTArray<BSSpeedSampleStateData::DirectionSampleData, BSTArrayHeapAllocator>::Add(BSSpeedSampleStateData::DirectionSampleData const &);
 template unsigned int BSTArray<BSSpeedSampleStateData::DirectionSampleData, BSTArrayHeapAllocator>::AddUninitialized();
 template bool BSTArray<NiPoint2, BSTArrayHeapAllocator>::InitialReserve(unsigned int);

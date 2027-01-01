@@ -2098,37 +2098,6 @@ const FixedString* nsHUDMarkerData_QCSLowRiseMarker()
 }
 }   // namespace f4m_140a3af40
 
-// @f4 0x140a3af90
-// nsHUDMarkerData::QCSMinutemenMarker   hudmarkerdata.cpp:113
-namespace f4m_140a3afa0 {
-inline void* operator new(size_t, void* aPlace) { return aPlace; }
-inline void operator delete(void*, void*) {}
-
-// Marker object created once and registered.  src: string "MinutemenMarker".
-struct _FUN_141b42740 {
-    __declspec(nothrow) _FUN_141b42740(const char* name);
-    const char* name;
-};
-
-extern "C" {
-extern _FUN_141b42740 MinutemenMarkerStr_f;
-extern int DAT_145a61978;
-extern char QCSMinutemenMarker_2_destroy_MinutemenMarkerStr;
-__declspec(nothrow) void atexit_f(char* aRegistry);
-}
-
-_FUN_141b42740& GetMinutemenMarker()
-{
-    const int guard = DAT_145a61978;
-    if ((guard & 1) == 0) {
-        DAT_145a61978 = guard | 1;
-        new (&MinutemenMarkerStr_f) _FUN_141b42740("MinutemenMarker");
-        atexit_f(&QCSMinutemenMarker_2_destroy_MinutemenMarkerStr);
-    }
-    return MinutemenMarkerStr_f;
-}
-}   // namespace f4m_140a3afa0
-
 // @f4 0x140a3aff0
 // nsHUDMarkerData::QCSPoliceStationMarker   hudmarkerdata.cpp:114
 namespace f4m_140a3b000 {
@@ -3687,17 +3656,6 @@ void BSFixedStringCS_dtor(void *object);
 
 void QCSMilitaryBaseMarker_2_destroy_MilitaryBaseMarkerStr_2() { BSFixedStringCS_dtor(&MilitaryBaseMarkerStr_f); }
 }   // namespace f4m_142bc9180
-
-// @f4 0x142bc9180
-// `nsHUDMarkerData::QCSMinutemenMarker'::`2'::`dynamic atexit destructor for 'MinutemenMarkerStr''
-namespace f4m_142bc9190 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char MinutemenMarkerStr_f;
-void BSFixedStringCS_dtor(void *object);
-
-void QCSMinutemenMarker_2_destroy_MinutemenMarkerStr_2() { BSFixedStringCS_dtor(&MinutemenMarkerStr_f); }
-}   // namespace f4m_142bc9190
 
 // @f4 0x142bc9190
 // `nsHUDMarkerData::QCSMonorailMarker'::`2'::`dynamic atexit destructor for 'MonorailMarkerStr''

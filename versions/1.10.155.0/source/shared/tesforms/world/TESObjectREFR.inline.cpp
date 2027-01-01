@@ -9,6 +9,7 @@ class __declspec(dllexport) NonActorMagicCaster;
 class __declspec(dllexport) OwnedCameraEffectController;
 class __declspec(dllexport) OwnedController;
 namespace MagicUtilities { struct __declspec(dllexport) QuickReleaseParameters; }
+namespace RagdollSystemUtils { struct __declspec(dllexport) SetUnlockedBoneConstraintsEnabledFunctor; }
 class __declspec(dllexport) ActorValueOwner;
 struct __declspec(dllexport) EquipSlotData;
 class __declspec(dllexport) TESMagicTargetForm;
@@ -18,10 +19,12 @@ class __declspec(dllexport) BGSSaveGameBuffer;
 class __declspec(dllexport) BGSInventoryList;
 class __declspec(dllexport) ExtraDismemberedLimbs;
 class __declspec(dllexport) PlayerCharacter;
+class __declspec(dllexport) AIProcess;
 class __declspec(dllexport) NiControllerSequence;
 class __declspec(dllexport) DecalData;
 class __declspec(dllexport) TESForm;
 class __declspec(dllexport) TESRace;
+class __declspec(dllexport) BSAudioManager;
 class __declspec(dllexport) MultiBoundMarkerData;
 class __declspec(dllexport) DialogueResponse;
 class __declspec(dllexport) BGSMovableStatic;
@@ -46,6 +49,7 @@ class __declspec(dllexport) BGSLoadGameBuffer;
 class __declspec(dllexport) IAnimationGraphManagerHolder;
 class __declspec(dllexport) ExtraInitActions;
 namespace BGSWaterCollisionManager { class __declspec(dllexport) AutoWater; }
+class __declspec(dllexport) TESWaterForm;
 class __declspec(dllexport) BGSSoundOutput;
 class __declspec(dllexport) ActorValue;
 class __declspec(dllexport) MenuTopicManager;
@@ -63,6 +67,7 @@ class __declspec(dllexport) PlayerCamera;
 class __declspec(dllexport) TESObjectDOOR;
 class __declspec(dllexport) LipSynchAnim;
 class __declspec(dllexport) BSLight;
+class __declspec(dllexport) Explosion;
 class __declspec(dllexport) bhkCharacterController;
 namespace TESSoundDefs { struct __declspec(dllexport) RepeaterData; }
 class __declspec(dllexport) BGSScene;
@@ -72,13 +77,16 @@ class __declspec(dllexport) BGSEncounterZone;
 class __declspec(dllexport) ExtraDataList;
 class __declspec(dllexport) bhkPhysicsSystem;
 class __declspec(dllexport) bhkPickData;
+class __declspec(dllexport) Actor;
 class __declspec(dllexport) BSSoundHandle;
 class __declspec(dllexport) BSFadeNode;
+class __declspec(dllexport) ActorState;
 namespace BGSWaterCollisionManager { class __declspec(dllexport) BGSWaterUpdateI; }
 namespace BSConnectPoint { class __declspec(dllexport) Children; }
 class __declspec(dllexport) hkVector4f;
 class __declspec(dllexport) hkAabb;
 class __declspec(dllexport) hkVector4fComparison;
+struct __declspec(dllexport) hkcdRay;
 #ifdef BETAVERSION
 class __declspec(dllexport) PatrolRefData;
 class __declspec(dllexport) BGSEquipIndex;
@@ -87,6 +95,7 @@ class __declspec(dllexport) BGSEquipIndex;
 #include "bsanimation/bsanimationgraphevent.h"
 #include "bsanimation/bsanimationgraphmanager.h"
 #include "bsanimation/bshkbanimationgraph.h"
+#include "bsaudio/bsaudiomanager.h"
 #include "bsaudio/bssoundhandle.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
@@ -129,9 +138,11 @@ class __declspec(dllexport) BGSEquipIndex;
 #include "game/ai/actordef.h"
 #include "game/ai/actorequipmanager.h"
 #include "game/ai/actorpackage.h"
+#include "game/ai/actorstate.h"
 #include "game/ai/aiprocess.h"
 #include "game/ai/animation/animationobjects.h"
 #include "game/ai/camera/playercamera.h"
+#include "game/ai/combat/explosion.h"
 #include "game/ai/playercharacter.h"
 #include "game/ai/refrinteraction.h"
 #include "game/dialogue/dialogueitem.h"
@@ -171,6 +182,7 @@ class __declspec(dllexport) BGSEquipIndex;
 #include "havok/common/base/math/vector/hkvector4fcomparison.h"
 #include "havok/source/common/base/types/geometry/aabb/hkaabb.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
+#include "havok/source/geometry/internal/types/hkcdray.h"
 #include "havok/source/physics/physics/dynamics/material/hknpmaterial.h"
 #include "havok/source/physics/physics/extensions/physicssystem/hknpphysicssystem.h"
 #include "shared/ai/actorvalue.h"
@@ -236,10 +248,12 @@ class __declspec(dllexport) BGSEquipIndex;
 #include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #include "shared/tesforms/world/tesobjectrefr.local.h"
+#include "shared/tesforms/world/teswaterform.h"
 #include "shared/water/bgswatercollisionmanager.h"
 #ifdef BETAVERSION
 #include <functional>
 #include <xmemory0>
+#include <xmmintrin.h>
 #include <xtr1common>
 #include "bssystem/bsfixedstring.h"
 #include "shared/ai/packagedatapatrol.h"
@@ -534,6 +548,34 @@ template TBO_InstanceData *const & BSTArray<TBO_InstanceData *, BSTSmallArrayHea
 template BSTTuple<bhkNPCollisionObject *, bhkNPCollisionObject *> & BSTArray<BSTTuple<bhkNPCollisionObject *, bhkNPCollisionObject *>, BSScrapArrayAllocator>::operator[](unsigned int);
 template BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> & BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSScrapArrayAllocator>::operator[](unsigned int);
 template BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount> const & BSTArray<BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::operator[](unsigned int) const;
+template RefrAudioUtils::RefrLoopingSoundEntry * BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template bhkRagdollPenetrationUtil * BSTSmartPointer<bhkRagdollPenetrationUtil, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template BSMultiBound * NiPointer<BSMultiBound>::operator->() const;
+template CALCED_OBJECT const & BSTArrayConstIterator<CALCED_OBJECT>::operator*() const;
+template BSTEventSink<ActorValueEvents::ActorValueChangedEvent> *& BSTArrayIterator<BSTEventSink<ActorValueEvents::ActorValueChangedEvent> *>::operator*() const;
+template BSTEventSink<BSAnimationGraphEvent> *& BSTArrayIterator<BSTEventSink<BSAnimationGraphEvent> *>::operator*() const;
+template BSTEventSink<InventoryInterface::CountChangedEvent> *& BSTArrayIterator<BSTEventSink<InventoryInterface::CountChangedEvent> *>::operator*() const;
+template BSTEventSink<Activation::Event> *& BSTArrayIterator<BSTEventSink<Activation::Event> *>::operator*() const;
+template BSTEventSource<BSAnimationGraphEvent> *& BSTArrayIterator<BSTEventSource<BSAnimationGraphEvent> *>::operator*() const;
+template BGSHeadPart *& BSTArrayIterator<BGSHeadPart *>::operator*() const;
+template TBO_InstanceData *& BSTArrayIterator<TBO_InstanceData *>::operator*() const;
+template TESBoundObject *& BSTArrayIterator<TESBoundObject *>::operator*() const;
+template BSTTuple<TESBoundObject *, TESObjectREFR::HandleOutfitItemsFunctor::SecondData> & BSTArrayIterator<BSTTuple<TESBoundObject *, TESObjectREFR::HandleOutfitItemsFunctor::SecondData>>::operator*() const;
+template BSTTuple<NiPointer<bhkNPCollisionObjectBase>, unsigned int> & BSTArrayIterator<BSTTuple<NiPointer<bhkNPCollisionObjectBase>, unsigned int>>::operator*() const;
+template BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount> & BSTArrayIterator<BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount>>::operator*() const;
+template BSTArrayConstIterator<CALCED_OBJECT> & BSTArrayConstIterator<CALCED_OBJECT>::operator++();
+template BSTArrayIterator<BSTEventSink<ActorValueEvents::ActorValueChangedEvent> *> & BSTArrayIterator<BSTEventSink<ActorValueEvents::ActorValueChangedEvent> *>::operator++();
+template BSTArrayIterator<BSTEventSink<BSAnimationGraphEvent> *> & BSTArrayIterator<BSTEventSink<BSAnimationGraphEvent> *>::operator++();
+template BSTArrayIterator<BSTEventSink<InventoryInterface::CountChangedEvent> *> & BSTArrayIterator<BSTEventSink<InventoryInterface::CountChangedEvent> *>::operator++();
+template BSTArrayIterator<BSTEventSink<Activation::Event> *> & BSTArrayIterator<BSTEventSink<Activation::Event> *>::operator++();
+template BSTArrayIterator<BSTEventSource<BSAnimationGraphEvent> *> & BSTArrayIterator<BSTEventSource<BSAnimationGraphEvent> *>::operator++();
+template BSTArrayIterator<BGSHeadPart *> & BSTArrayIterator<BGSHeadPart *>::operator++();
+template BSTArrayIterator<TBO_InstanceData *> & BSTArrayIterator<TBO_InstanceData *>::operator++();
+template BSTArrayIterator<TESBoundObject *> & BSTArrayIterator<TESBoundObject *>::operator++();
+template BSTArrayIterator<BSTTuple<TESBoundObject *, TESObjectREFR::HandleOutfitItemsFunctor::SecondData>> & BSTArrayIterator<BSTTuple<TESBoundObject *, TESObjectREFR::HandleOutfitItemsFunctor::SecondData>>::operator++();
+template BSTArrayIterator<BSTTuple<NiPointer<bhkNPCollisionObjectBase>, unsigned int>> & BSTArrayIterator<BSTTuple<NiPointer<bhkNPCollisionObjectBase>, unsigned int>>::operator++();
+template BSTArrayIterator<BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount>> & BSTArrayIterator<BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount>>::operator++();
+template BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator const & BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<ActorValueEvents::ActorValueChangedEvent> *, BSTEventSink<ActorValueEvents::ActorValueChangedEvent> *>::operator()(BSTEventSink<ActorValueEvents::ActorValueChangedEvent> *const &, BSTEventSink<ActorValueEvents::ActorValueChangedEvent> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<BSAnimationGraphEvent> *, BSTEventSink<BSAnimationGraphEvent> *>::operator()(BSTEventSink<BSAnimationGraphEvent> *const &, BSTEventSink<BSAnimationGraphEvent> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<InventoryInterface::CountChangedEvent> *, BSTEventSink<InventoryInterface::CountChangedEvent> *>::operator()(BSTEventSink<InventoryInterface::CountChangedEvent> *const &, BSTEventSink<InventoryInterface::CountChangedEvent> *const &) const;
@@ -785,6 +827,9 @@ template BSTArrayIterator<BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveR
 template void hkFlags<void, int>::orWith(int);
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template short BSLimit<short>(short, short, short);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<TESObjectREFR const *, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESObjectREFR const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectREFR const *, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<TESObjectREFR const *, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESObjectREFR const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectREFR const *, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor>(BSTScatterTableEntry<TESObjectREFR const *, BSFixedString, ::BSTScatterTableDefaultKVStorage> *, unsigned int, TESObjectREFR const *const &, BSTScatterTableKernel<BSTScatterTableTraits<TESObjectREFR const *, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESObjectREFR const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectREFR const *, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor &);
 template void BGSInventoryList::ForEach<CollectUsedUniqueIDsVisitor>(CollectUsedUniqueIDsVisitor &) const;
@@ -822,6 +867,7 @@ template BSTDefaultScatterTable<TESObjectREFR const *, BSFixedString>::~BSTDefau
 template BSTHashMap<TESObjectREFR const *, BSFixedString, ::BSTDefaultScatterTable>::~BSTHashMap();
 template BSTHashMapBase<BSTHashMapTraits<TESObjectREFR const *, BSFixedString, BSTDefaultScatterTable<TESObjectREFR const *, BSFixedString>>>::~BSTHashMapBase();
 template BSTScatterTable<TESObjectREFR const *, BSFixedString, ::BSTScatterTableDefaultKVStorage, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator, 8>::~BSTScatterTable();
+template BSTScatterTableBase<BSTScatterTableTraits<TESObjectREFR const *, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESObjectREFR const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectREFR const *, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableBase();
 template BSTScatterTableDefaultKVStorage<TESObjectREFR const *, BSFixedString>::~BSTScatterTableDefaultKVStorage();
 template BSTScatterTableEntry<TESObjectREFR const *, BSFixedString, ::BSTScatterTableDefaultKVStorage>::~BSTScatterTableEntry();
 template BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectREFR const *, BSFixedString, ::BSTScatterTableDefaultKVStorage>>::~BSTScatterTableHeapAllocator();

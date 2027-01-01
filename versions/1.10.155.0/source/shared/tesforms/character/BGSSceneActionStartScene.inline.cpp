@@ -39,6 +39,8 @@ template BSTArrayIterator<STARTSCENEACTIONDATA *>::~BSTArrayIterator();
 template bool BSTArrayConstIterator<STARTSCENEACTIONDATA *>::operator!=(BSTArrayConstIterator<STARTSCENEACTIONDATA *> const &) const;
 template STARTSCENEACTIONDATA *& BSTArray<STARTSCENEACTIONDATA *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BGSScenePhase *const & BSTArray<BGSScenePhase *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template STARTSCENEACTIONDATA *& BSTArrayIterator<STARTSCENEACTIONDATA *>::operator*() const;
+template BSTArrayIterator<STARTSCENEACTIONDATA *> & BSTArrayIterator<STARTSCENEACTIONDATA *>::operator++();
 template BSContainer::ForEachResult BSContainer::ArrayElementDeleter<STARTSCENEACTIONDATA>::operator()(STARTSCENEACTIONDATA *);
 template TESQuest * TESForm::DefaultFormIDResolver<TESQuest>::operator()(unsigned int &);
 template unsigned int BSTArray<STARTSCENEACTIONDATA *, BSTArrayHeapAllocator>::Add(STARTSCENEACTIONDATA *const &);

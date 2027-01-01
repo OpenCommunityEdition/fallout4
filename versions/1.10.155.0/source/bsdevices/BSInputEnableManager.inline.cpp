@@ -64,6 +64,16 @@ template BSTEventSink<UserEventEnabledEvent> *const & BSTArray<BSTEventSink<User
 template BSTSmartPointer<BSInputEnableLayer, ::BSTSmartPointerIntrusiveRefCount> & BSTArray<BSTSmartPointer<BSInputEnableLayer, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSInputEnableManager::EnableLayer & BSTArray<BSInputEnableManager::EnableLayer, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSInputEnableManager::EnableLayer const & BSTArray<BSInputEnableManager::EnableLayer, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTSmartPointer<BSInputEnableLayer, ::BSTSmartPointerIntrusiveRefCount> const & BSTArrayConstIterator<BSTSmartPointer<BSInputEnableLayer, ::BSTSmartPointerIntrusiveRefCount>>::operator*() const;
+template BSTEventSink<InputEnableLayerDestroyedEvent> *& BSTArrayIterator<BSTEventSink<InputEnableLayerDestroyedEvent> *>::operator*() const;
+template BSTEventSink<OtherEventEnabledEvent> *& BSTArrayIterator<BSTEventSink<OtherEventEnabledEvent> *>::operator*() const;
+template BSTEventSink<UserEventEnabledEvent> *& BSTArrayIterator<BSTEventSink<UserEventEnabledEvent> *>::operator*() const;
+template BSTSmartPointer<BSInputEnableLayer, ::BSTSmartPointerIntrusiveRefCount> & BSTArrayIterator<BSTSmartPointer<BSInputEnableLayer, ::BSTSmartPointerIntrusiveRefCount>>::operator*() const;
+template BSTArrayConstIterator<BSTSmartPointer<BSInputEnableLayer, ::BSTSmartPointerIntrusiveRefCount>> & BSTArrayConstIterator<BSTSmartPointer<BSInputEnableLayer, ::BSTSmartPointerIntrusiveRefCount>>::operator++();
+template BSTArrayIterator<BSTEventSink<InputEnableLayerDestroyedEvent> *> & BSTArrayIterator<BSTEventSink<InputEnableLayerDestroyedEvent> *>::operator++();
+template BSTArrayIterator<BSTEventSink<OtherEventEnabledEvent> *> & BSTArrayIterator<BSTEventSink<OtherEventEnabledEvent> *>::operator++();
+template BSTArrayIterator<BSTEventSink<UserEventEnabledEvent> *> & BSTArrayIterator<BSTEventSink<UserEventEnabledEvent> *>::operator++();
+template BSTArrayIterator<BSTSmartPointer<BSInputEnableLayer, ::BSTSmartPointerIntrusiveRefCount>> & BSTArrayIterator<BSTSmartPointer<BSInputEnableLayer, ::BSTSmartPointerIntrusiveRefCount>>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<InputEnableLayerDestroyedEvent> *, BSTEventSink<InputEnableLayerDestroyedEvent> *>::operator()(BSTEventSink<InputEnableLayerDestroyedEvent> *const &, BSTEventSink<InputEnableLayerDestroyedEvent> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<OtherEventEnabledEvent> *, BSTEventSink<OtherEventEnabledEvent> *>::operator()(BSTEventSink<OtherEventEnabledEvent> *const &, BSTEventSink<OtherEventEnabledEvent> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<UserEventEnabledEvent> *, BSTEventSink<UserEventEnabledEvent> *>::operator()(BSTEventSink<UserEventEnabledEvent> *const &, BSTEventSink<UserEventEnabledEvent> *const &) const;

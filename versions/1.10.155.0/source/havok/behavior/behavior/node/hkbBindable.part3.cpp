@@ -415,27 +415,6 @@ uint64_t * hkbBindable_CacheBindablesCollector_scalar_deleting_destructor(uint64
 }
 }   // namespace f4m_1418bb120
 
-// @f4 0x1418bb150
-// hkbBindableCollector::`scalar deleting destructor'
-namespace f4m_1418bb160 {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
-extern uint8_t DAT_142dcf720[];
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-
-uint64_t * hkbBindableCollector_scalar_deleting_destructor(uint64_t *argument1,uint64_t argument2)
-{
-  int64_t value1;
-
-  *argument1 = reinterpret_cast<uint64_t>(DAT_142dcf720);
-  if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(8));
-  }
-  return argument1;
-}
-}   // namespace f4m_1418bb160
-
 // @f4 0x1418bb250
 // hkbBindable::copyVariableToEnableInternal   hkbbindable.inl:74
 namespace f4m_1418bb260 {

@@ -1,22 +1,27 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSScaleformManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSResourceStreamParser;
+namespace Scaleform { namespace GFx { struct __declspec(dllexport) MemoryParams; } }
 namespace Scaleform { class __declspec(dllexport) SysMemMapper; }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) Translator; } }
+namespace Scaleform { namespace GFx { class __declspec(dllexport) StateBag; } }
 #ifdef BETAVERSION
-namespace Scaleform { class __declspec(dllexport) RefCountNTSImpl; }
 namespace Scaleform { namespace Render { class __declspec(dllexport) Color; } }
+namespace Scaleform { class __declspec(dllexport) RefCountNTSImpl; }
 #endif
 
 #include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
+#include "bsmain/bsresourcestreamparser.h"
 #include "bsmenu/bsscaleformimageloader.h"
 #include "bsmenu/bsscaleformmanager.h"
 #include "bsmenu/bsscaleformrenderer.h"
 #include "bsmenu/bsscaleformtranslator.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bsstreamparser.h"
+#include "scaleform/gfx/gfx_fontlib.h"
 #include "scaleform/gfx/gfx_loader.h"
 #include "scaleform/gfx/gfx_player.h"
 #include "scaleform/kernel/sf_log.h"
@@ -25,7 +30,6 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) Color; } }
 #include "scaleform/render/render_matrix2x4.h"
 #include "scaleform/src/gfx/gfx_drawtext.h"
 #ifdef BETAVERSION
-#include "scaleform/gfx/gfx_fontlib.h"
 #include "scaleform/render/render_color.h"
 #include "scaleform/render/render_types2d.h"
 #endif
@@ -78,6 +82,11 @@ template Scaleform::Ptr<Scaleform::GFx::MovieDef> const & Scaleform::Ptr<Scalefo
 template Scaleform::Ptr<Scaleform::GFx::MovieDef> const & Scaleform::Ptr<Scaleform::GFx::MovieDef>::operator=(Scaleform::Ptr<Scaleform::GFx::MovieDef> const &);
 template Scaleform::Ptr<Scaleform::GFx::DrawTextManager>::operator Scaleform::GFx::DrawTextManager *() const;
 template Scaleform::Ptr<Scaleform::GFx::MovieDef>::operator Scaleform::GFx::MovieDef *() const;
+template BSScaleformTranslator * Scaleform::Ptr<BSScaleformTranslator>::operator->() const;
+template Scaleform::GFx::DrawTextManager * Scaleform::Ptr<Scaleform::GFx::DrawTextManager>::operator->() const;
+template Scaleform::GFx::FontLib * Scaleform::Ptr<Scaleform::GFx::FontLib>::operator->() const;
+template Scaleform::GFx::FontMap * Scaleform::Ptr<Scaleform::GFx::FontMap>::operator->() const;
+template Scaleform::GFx::MovieDef * Scaleform::Ptr<Scaleform::GFx::MovieDef>::operator->() const;
 template bool BSStreamParser<char>::BeginParse();
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedStringWCS, BSFixedStringWCS, ::BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSFixedStringWCS, BSFixedStringWCS, ::BSTScatterTableDefaultKVStorage> *) const;
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedStringWCS, BSFixedStringWCS, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedStringWCS>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedStringWCS, BSFixedStringWCS, ::BSTScatterTableDefaultKVStorage>>, 8>>::DestructEntry(BSTScatterTableEntry<BSFixedStringWCS, BSFixedStringWCS, ::BSTScatterTableDefaultKVStorage> *);

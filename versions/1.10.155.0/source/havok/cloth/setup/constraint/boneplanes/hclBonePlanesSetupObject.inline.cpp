@@ -6,6 +6,7 @@ class __declspec(dllexport) hkVector4f;
 #endif
 
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "havok/cloth/cloth/constraint/boneplanes/hclboneplanesconstraintset.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -16,6 +17,8 @@ class __declspec(dllexport) hkVector4f;
 #endif
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 template void hkArrayUtil::constructWithCopy<hclBonePlanesConstraintSet::BonePlane>(hclBonePlanesConstraintSet::BonePlane *, int, hclBonePlanesConstraintSet::BonePlane const &, hkTrait::TraitBool<0>);
 template hclBonePlanesConstraintSet::BonePlane const * hkAddByteOffsetConst<hclBonePlanesConstraintSet::BonePlane>(hclBonePlanesConstraintSet::BonePlane const *, __int64);
 template void hkArrayBase<hclBonePlanesConstraintSet::BonePlane>::_pushBack(hkMemoryAllocator &, hclBonePlanesConstraintSet::BonePlane const &);

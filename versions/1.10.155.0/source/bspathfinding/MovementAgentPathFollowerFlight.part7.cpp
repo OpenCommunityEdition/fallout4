@@ -1023,40 +1023,6 @@ void WriteBezierCurve_f(BSPathingStreamWrite& arStream, const BSBezierCurve& arC
 }
 }   // namespace f4m_142541f40
 
-// @f4 0x142542510
-// IMovementQueryFlight::`scalar deleting destructor'
-namespace f4m_142542520 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// The base class destructor, called on this object.
-void IMovementInterface_dtor(void* object);
-
-// src: RTTI (IMovementQueryFlight, vtable slot 0 is its scalar deleting destructor)
-class IMovementQueryFlight
-{
-public:
-	virtual ~IMovementQueryFlight() { IMovementInterface_dtor(this); }
-
-	void* IMovementQueryFlight_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* IMovementQueryFlight::IMovementQueryFlight_scalar_deleting_destructor(unsigned int flags)
-{
-	this->IMovementQueryFlight::~IMovementQueryFlight();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_142542520
-
 // @f4 0x142542570
 // MovementAgentPathFollowerFlight::`scalar deleting destructor'
 namespace f4m_142542580 {
@@ -1080,23 +1046,6 @@ void* MovementAgentPathFollowerFlight_scalar_deleting_destructor(void* apArg1, i
     return apArg1;
 }
 }   // namespace f4m_142542580
-
-// @f4 0x142542660
-// BSBezierCurve::QNumPoints   bsbeziercurve.h:102
-namespace f4m_142542670 {
-struct Record_142542670
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-};
-int BSBezierCurve_QNumPoints(const Record_142542670* record)
-{
-    return record->unk10;
-}
-}   // namespace f4m_142542670
 
 // @f4 0x142542670
 // BSBezierCurve::QPoint   bsbeziercurve.h:109

@@ -6,6 +6,9 @@ class __declspec(dllexport) hkVector4f;
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template hclCompressibleLinkConstraintSetMx::Batch const * hkAddByteOffsetConst<hclCompressibleLinkConstraintSetMx::Batch>(hclCompressibleLinkConstraintSetMx::Batch const *, __int64);
 template hkArray<hclCompressibleLinkConstraintSetMx::Batch, hkContainerHeapAllocator>::hkArray();
@@ -14,3 +17,8 @@ template hkArrayBase<hclCompressibleLinkConstraintSetMx::Batch>::hkArrayBase();
 template hkArrayBase<hclCompressibleLinkConstraintSetMx::Single>::hkArrayBase();
 template hclCompressibleLinkConstraintSetMx::Batch const * hkArrayBase<hclCompressibleLinkConstraintSetMx::Batch>::begin() const;
 template int hkArrayBase<hclCompressibleLinkConstraintSetMx::Batch>::getSize() const;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+void (*phkMath_forcePrefetch_512)(const void *) = &hkMath::forcePrefetch<512>;
+#endif

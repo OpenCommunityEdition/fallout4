@@ -39,7 +39,6 @@
 "?BSTArrayBase_dtor@f4m_142831a80@@YAXPEAI@Z": "??1BSTArrayBase@@IEAA@XZ",
 "?BSTArrayHeapAllocator_dtor@f4m_142831a80@@YAXPEAVBSTArrayHeapAllocator@@@Z": "??1BSTArrayHeapAllocator@@IEAA@XZ",
 "?BSUtilityShader_pInstance@f4m_1428321d0@@3PEAVBSShader@1@EA": "?pInstance@BSUtilityShader@@2PEAV1@EA",
-"?BSWaterShaderMaterial_QNormalTexture01@f4m_1428325a0@@YAPEAXPEAUUnkObject@1@@Z": "?QNormalTexture01@BSWaterShaderMaterial@@QEBAPEAVNiTexture@@XZ",
 "?BSWaterShaderProperty_ClearUnusedMaterialValues@f4m_142832440@@YAX_K@Z": "?ClearUnusedMaterialValues@BSWaterShaderProperty@@UEAAXXZ",
 "?BSWaterShaderProperty_CopyMembers@f4m_142831770@@YAXPEAUObject_142831770@1@0@Z": "?CopyMembers@BSWaterShaderProperty@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "?BSWaterShaderProperty_CreateObject@f4m_1428324f0@@YAXXZ": "?CreateObject@BSWaterShaderProperty@@SAPEAVNiObject@@XZ",

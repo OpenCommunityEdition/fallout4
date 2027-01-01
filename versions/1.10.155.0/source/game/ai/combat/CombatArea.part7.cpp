@@ -19,69 +19,6 @@
 #include "BSFixedString.h"
 #include <type_traits>
 
-// @f4 0x140ffb2c0
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140ffb2d0 {
-struct Object_140ffb2d0;
-
-// Receives the forwarded events.
-struct EventSource_140ffb2d0
-{
-    void BSResource_Streamer_RescheduleEntry(Object_140ffb2d0* object, uint32_t value);
-};
-
-struct Manager_140ffb2d0
-{
-    uint8_t               unk000[0x200];
-    EventSource_140ffb2d0 source; // 0x200
-};
-
-extern Manager_140ffb2d0* DAT_1458cd0a0;
-
-struct Event_140ffb2d0
-{
-    uint32_t value; // 0x00
-};
-
-// Forwards the event to the manager when the object is set; always returns false.
-bool lambda_3917b636_op_call(const Event_140ffb2d0* event, Object_140ffb2d0* const* object)
-{
-    if (*object)
-    {
-        DAT_1458cd0a0->source.BSResource_Streamer_RescheduleEntry(*object, event->value);
-    }
-    return false;
-}
-}   // namespace f4m_140ffb2d0
-
-// @f4 0x140ffb310
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140ffb320 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140ffb320
-
 // @f4 0x140ffb390
 // CombatArea::~CombatArea   combatarea.cpp:78
 namespace f4m_140ffb3a0 {
@@ -1729,20 +1666,6 @@ bool lambda_b33a9f2a_op_call(unsigned int* apValue, void** appObject)
 }
 }   // namespace f4m_140ffdf90
 
-// @f4 0x140ffe000
-// <lambda_7be1ccda321b7645f6839c1a37664a6a>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140ffe010 {
-extern unsigned char* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_3(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_7be1ccda_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140ffe010
-
 // @f4 0x140ffe090
 // <lambda_35465d256099823fd18090f20a920b34>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_140ffe0a0 {
@@ -1769,62 +1692,6 @@ bool lambda_35465d25(void* entry)
     return true;
 }
 }   // namespace f4m_140ffe0c0
-
-// @f4 0x140ffe100
-// <lambda_f6ebb504fc86bb549f2ad64f04fe57e4>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140ffe110 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_f6ebb504_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140ffe110
-
-// @f4 0x140ffe150
-// <lambda_f6ebb504fc86bb549f2ad64f04fe57e4>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140ffe160 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_f6ebb504(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140ffe160
 
 // @f4 0x140ffe1c0
 // <lambda_5a5097b382407688a8c16d76f02643d8>::operator()   combatblackboard.inl:423
@@ -4531,30 +4398,6 @@ void init_HandleManagerLock()
 }
 }   // namespace f4m_142ab7860
 
-// @f4 0x142ab7860
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142ab7870 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue();
-
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142ab7870
-
-// @f4 0x142ab7870
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142ab7880 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_2();
-
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142ab7880
-
 // @f4 0x142ab7880
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
 namespace f4m_142ab7890 {
@@ -4615,18 +4458,6 @@ int init_CombatAreaInvalidatedAreaSetKey() {
     return atexit_f(destroy_CombatAreaInvalidatedAreaSetKey);
 }
 }   // namespace f4m_142ab7920
-
-// @f4 0x142ab7a10
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142ab7a20 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142ab7a20
 
 // @f4 0x142ab7a20
 // bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
@@ -4818,26 +4649,6 @@ void DestroyNiPtrArray_142be9e80() {
     }
 }
 }   // namespace f4m_142be9e80
-
-// @f4 0x142be9ed0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142be9ee0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142be9ee0
-
-// @f4 0x142be9ee0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142be9ef0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142be9ef0
 
 // @f4 0x142be9ef0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr

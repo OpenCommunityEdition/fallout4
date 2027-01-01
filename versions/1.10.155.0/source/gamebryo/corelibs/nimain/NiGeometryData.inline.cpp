@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for NiGeometryData.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) NiBlendWeights;
 class __declspec(dllexport) NiBound;
 class __declspec(dllexport) NiColorA;
 class __declspec(dllexport) NiGeometryData;
@@ -10,6 +11,7 @@ class __declspec(dllexport) NiPoint3;
 #include "gamebryo/corelibs/nimain/nibound.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nigeometrydata.h"
+#include "gamebryo/corelibs/nimain/nigeometrydataiterators.h"
 #include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
@@ -46,6 +48,7 @@ template NiPointer<NiAdditionalGeometryData>::operator NiAdditionalGeometryData 
 template NiGeometryData::TConstPtrAllocation<NiColorA>::operator bool() const;
 template NiGeometryData::TConstPtrAllocation<NiPoint2>::operator bool() const;
 template NiGeometryData::TConstPtrAllocation<NiPoint3>::operator bool() const;
+template NiAdditionalGeometryData * NiPointer<NiAdditionalGeometryData>::operator->() const;
 template NiAdditionalGeometryData * NiPointer<NiAdditionalGeometryData>::Acquire(NiAdditionalGeometryData *);
 template struct Emit<NiGeometryData::TPtrAllocation<NiColorA> (NiGeometryData::*)(unsigned int) const, &NiGeometryData::AllocateColors>;
 template void NiPointer<NiAdditionalGeometryData>::Release(NiAdditionalGeometryData *);

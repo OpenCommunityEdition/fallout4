@@ -22,6 +22,8 @@ template BSTArrayIterator<BSTEventSink<DefaultObjectsReadyEvent::Event> *>::~BST
 template BSTSingletonImplicit<BGSDefaultObjectManager>::~BSTSingletonImplicit();
 template bool BSTArrayConstIterator<BSTEventSink<DefaultObjectsReadyEvent::Event> *>::operator!=(BSTArrayConstIterator<BSTEventSink<DefaultObjectsReadyEvent::Event> *> const &) const;
 template BSTEventSink<DefaultObjectsReadyEvent::Event> *const & BSTArray<BSTEventSink<DefaultObjectsReadyEvent::Event> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<DefaultObjectsReadyEvent::Event> *& BSTArrayIterator<BSTEventSink<DefaultObjectsReadyEvent::Event> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<DefaultObjectsReadyEvent::Event> *> & BSTArrayIterator<BSTEventSink<DefaultObjectsReadyEvent::Event> *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<DefaultObjectsReadyEvent::Event> *, BSTEventSink<DefaultObjectsReadyEvent::Event> *>::operator()(BSTEventSink<DefaultObjectsReadyEvent::Event> *const &, BSTEventSink<DefaultObjectsReadyEvent::Event> *const &) const;
 template unsigned int BSTArray<BSTEventSink<DefaultObjectsReadyEvent::Event> *, BSTArrayHeapAllocator>::Add(BSTEventSink<DefaultObjectsReadyEvent::Event> *const &);
 template unsigned int BSTArray<BSTEventSink<DefaultObjectsReadyEvent::Event> *, BSTArrayHeapAllocator>::AddUninitialized();

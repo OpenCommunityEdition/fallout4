@@ -464,51 +464,6 @@ bool lambda_60c118ec(void* apArg)
 }
 }   // namespace f4m_1428c5380
 
-// @f4 0x1428c53a0
-// BSLightingShaderPropertyUShortController::~BSLightingShaderPropertyUShortController
-namespace f4m_1428c53b0 {
-struct RefCounted
-{
-	virtual ~RefCounted() {}
-	virtual void DeleteThis() {}
-	long refCount;
-
-	void DecRef()
-	{
-		if ( _InterlockedDecrement( &refCount ) == 0 )
-		{
-			DeleteThis();
-		}
-	}
-};
-
-struct Container
-{
-	uint64_t unk_field_1;
-	uint64_t unk_field_2;
-	uint64_t unk_field_3;
-	uint64_t unk_field_4;
-	uint64_t unk_field_5;
-	uint64_t unk_field_6;
-	uint64_t unk_field_7;
-	uint64_t unk_field_8;
-	uint64_t unk_field_9;
-	RefCounted* refCountedPtr;
-};
-
-extern "C" void NiTimeController_dtor(void* param);
-
-void BSLightingShaderPropertyUShortController_dtor(Container* container)
-{
-	RefCounted* ptr = container->refCountedPtr;
-	if ( ptr )
-	{
-		ptr->DecRef();
-	}
-	NiTimeController_dtor(container);
-}
-}   // namespace f4m_1428c53b0
-
 // @f4 0x1428c53d0
 // BSLightingShaderPropertyUShortController::`scalar deleting destructor'
 namespace f4m_1428c53e0 {
@@ -557,20 +512,6 @@ void* BSLightingShaderPropertyUShortController_GetCtlrID(Object_1428c5450* objec
 }
 }   // namespace f4m_1428c5450
 
-// @f4 0x1428c5450
-// BSLightingShaderPropertyUShortController::GetRTTI   bslightingshaderpropertyushortcontroller.h:32
-namespace f4m_1428c5460 {
-class NiRTTI;
-class BSLightingShaderPropertyUShortController;
-extern const NiRTTI BSLightingShaderPropertyUShortController_ms_RTTI;
-
-// src: RTTI identifies the receiver of BSLightingShaderPropertyUShortController_GetRTTI_f. The modding community identifies slot 2 as GetRTTI.
-const NiRTTI* BSLightingShaderPropertyUShortController_GetRTTI(const BSLightingShaderPropertyUShortController*)
-{
-    return &BSLightingShaderPropertyUShortController_ms_RTTI;
-}
-}   // namespace f4m_1428c5460
-
 // @f4 0x1428c5460
 // BSLightingShaderPropertyUShortController::QTarget   bslightingshaderpropertyushortcontroller.h:106
 namespace f4m_1428c5470 {
@@ -593,50 +534,6 @@ uint16_t* BSLightingShaderPropertyUShortController_QTarget(Object_1428c5470* obj
     return &object->inner->base[index];
 }
 }   // namespace f4m_1428c5470
-
-// @f4 0x1428c5480
-// BSLightingShaderPropertyUShortController::QType   bslightingshaderpropertyushortcontroller.h:94
-namespace f4m_1428c5490 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    int unk50;
-};
-
-int BSLightingShaderPropertyUShortController_QType(UnkObject* self) {
-    return self->unk50;
-}
-}   // namespace f4m_1428c5490
-
-// @f4 0x1428c5490
-// BSLightingShaderPropertyUShortController::SetType   bslightingshaderpropertyushortcontroller.h:100
-namespace f4m_1428c54a0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    int unk50;
-};
-
-void BSLightingShaderPropertyUShortController_SetType(UnkObject* self, int value) {
-    self->unk50 = value;
-}
-}   // namespace f4m_1428c54a0
 
 // @f4 0x142b4fb70
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162

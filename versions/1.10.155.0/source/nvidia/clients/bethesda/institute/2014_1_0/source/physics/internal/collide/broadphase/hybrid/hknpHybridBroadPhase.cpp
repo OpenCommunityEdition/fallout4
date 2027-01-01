@@ -1,0 +1,36 @@
+#include <xmmintrin.h>
+#include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/math/vector/hksimdfloat32.h"
+#include "havok/physics/internal/collide/broadphase/hybrid/hknphybridaabbtree.h"
+#include "havok/physics/internal/collide/broadphase/hybrid/hknphybridbroadphaseutils.local.h"
+#include "havok/source/common/base/algorithm/sort/hkradixsort.h"
+#include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/types/geometry/aabb16/hkaabb16.h"
+#include "havok/source/physics/physics/dynamics/body/hknpbody.h"
+#include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
+
+namespace {
+
+hkSimdFloat32 RayCastVisitor::getEarlyOutHitFraction() {
+    return m_hitFraction;
+}
+
+}  // namespace
+
+hkAabb16 &UpdateHelper::getAabb(unsigned int leafIdx) {
+    return m_leafSpace[m_idxMap[static_cast<int>(leafIdx)]];
+}
+
+void hknpHybridBroadPhaseUtils::checkConsistency(const hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16> *tree, hknpBody *bodies, hknpBodyId *idx, int numObjects) {}
+
+unsigned int Less::operator()(const hkRadixSort::SortData32 &a, const hkRadixSort::SortData32 &b) {
+    return a.m_key < b.m_key;
+}
+
+namespace {
+
+hkSimdFloat32 ShapeCastVisitor::getEarlyOutHitFraction() {
+    return m_hitFraction;
+}
+
+}  // namespace

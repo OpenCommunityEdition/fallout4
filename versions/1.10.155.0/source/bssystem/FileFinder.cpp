@@ -1,4 +1,5 @@
 #include <string.h>
+#include "bscore/bssimplelist.h"
 #include "bssystem/filefinder.h"
 
 FileFinder::FILE_LOCATION FileFinder::Exist(const char *apName, char *apFilePath, unsigned int aiFlags, unsigned int aiArchiveType) {
@@ -25,4 +26,16 @@ FileFinder::FILE_LOCATION FileFinder::Exist(const char *apName, char *apFilePath
     } else if (apFilePath)
         strcpy_s(apFilePath, 260, pexistFileName);
     return eres;
+}
+
+FileFinder::FILE_LOCATION FileFinder::LookForFile(char *apFilePath, unsigned int aiFlags) {
+    return LookForFile(apFilePath, aiFlags, 0xFFFF);
+}
+
+BSSimpleList<const char *> *FileFinder::BuildFileList(const char *apSearchName, const char *apBaseFilename) {
+    return BuildFileList(apSearchName, apBaseFilename, 0xFFFF, 0);
+}
+
+BSSimpleList<const char *> *FileFinder::BuildSingleFileList(const char *apSearchName, const char *apBaseFilename, BSSimpleList<const char *> *apFileList) {
+    return BuildFileList(apSearchName, apBaseFilename, 0xFFFF, apFileList);
 }

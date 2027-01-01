@@ -4,6 +4,8 @@ class __declspec(dllexport) BSSplatterExtraData;
 
 #include "bscore/bstarray.h"
 #include "bscore/bstsingleton.h"
+#include "bsgraphics/win32/bsgraphicsrenderer_win32.h"
+#include "gamebryo/corelibs/nimain/nicamera.h"
 #include "gamebryo/corelibs/nimain/nigeometrydata.h"
 #include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
@@ -21,6 +23,7 @@ template BSTArray<unsigned short, BSTArrayHeapAllocator>::~BSTArray();
 template BSTSingletonImplicit<ScreenSplatterTextureManager>::~BSTSingletonImplicit();
 template NiPointer<NiRefObject>::~NiPointer();
 template unsigned short & BSTArray<unsigned short, BSTArrayHeapAllocator>::operator[](unsigned int);
+template NiCamera * NiPointer<NiCamera>::operator->() const;
 template NiRefObject * NiPointer<NiRefObject>::Acquire(NiRefObject *);
 template void BSTArray<unsigned short, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<unsigned short, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);

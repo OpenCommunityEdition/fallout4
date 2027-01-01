@@ -1,7 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for AnimationSystemUtils.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace BShkbHkxDB { class __declspec(dllexport) NameContext; }
 class __declspec(dllexport) NiQuaternion;
 class __declspec(dllexport) BShkbAnimationGraph;
+class __declspec(dllexport) BSBehaviorGraphExtraData;
 struct __declspec(dllexport) SubgraphIdentifier;
 class __declspec(dllexport) BSILimbIKModifierSingleton;
 class __declspec(dllexport) IGamebryoSequenceGeneratorHolderSingleton;
@@ -13,6 +15,7 @@ class __declspec(dllexport) IiStateTaggingListenerSingleton;
 #include "bsanimation/bsanimationgraphmanager.h"
 #include "bsanimation/bsbehaviorgraphswapsingleton.h"
 #include "bsanimation/bshkbanimationgraph.h"
+#include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bsistatetagginglistenersingleton.h"
 #include "bsanimation/bslinearinterpolator.h"
 #include "bsanimation/bsstatemachinecallbacksingleton.h"
@@ -28,6 +31,7 @@ class __declspec(dllexport) IiStateTaggingListenerSingleton;
 #include "bscore/bstsingleton.h"
 #include "bscore/bstsmallarray.h"
 #include "bscore/bsttuple.h"
+#include "bsmain/bsbehaviorgraphextradata.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentrydb.h"
@@ -85,6 +89,10 @@ template bool BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrap
 template bool BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32>::Iterator::operator!=(BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template AnimationSystemUtils::UtilsClipData const & BSTArray<AnimationSystemUtils::UtilsClipData, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template BSFixedString & BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<32>>::operator[](unsigned int);
+template BSTTuple<BSFixedString, float> * BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator->();
+template AnimationGraphData::WeightedClipData & BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
+template BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
+template BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
 template BSContainer::ForEachResult BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor::operator()(SubgraphIdentifier const &, SubgraphIdentifier const &);
 template unsigned int BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<32>>::Add(BSFixedString const &);
 template unsigned int BSTArray<AnimationSystemUtils::UtilsClipData, BSScrapArrayAllocator>::AddUninitialized();

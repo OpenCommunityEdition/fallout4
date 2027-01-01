@@ -271,7 +271,6 @@
 "?BGSStaticCollection_ClearDataMap@f4m_1402fc910@@YAXPEAUForm_1402fc910@1@I@Z": "?ClearDataMap@BGSStaticCollection@@QEAAX_N@Z",
 "?BGSStaticCollection_ForEach@f4m_1402fd960@@YAXPEBUEntryOwner@1@PEAV?$function@$$A6AXPEAUEntryKey@f4m_1402fd960@@PEAUObjectEntry@2@@Z@std@@@Z": "?ForEach@BGSStaticCollection@@QEAAXV?$function@$$A6AXPEAVTESBoundObject@@AEBUREF_COL_DATA@BGSStaticCollection@@@Z@std@@@Z",
 "?BGSStaticCollection_GenerateNIFID@f4m_1402fdee0@@YAX_J0E@Z": "?GenerateNIFID@BGSStaticCollection@@IEBAXAEAUID@BSResource@@_N@Z",
-"?BGSStaticCollection_REF_COL_DATA_op_equals@f4m_140303170@@YA_NPEBX00@Z": "??8REF_COL_DATA@BGSStaticCollection@@QEBA_NAEBU01@@Z",
 "?BGSStaticCollection_RootFacade_CopyMembers@Holder@f4m_1403048a0@@QEAAXPEAV12@@Z": "?CopyMembers@RootFacade@BGSStaticCollection@@QEAAXPEAV12@AEAVNiCloningProcess@@@Z",
 "?BGSStaticCollection_RootFacade_GetRTTI@f4m_140304eb0@@YAPEAXXZ": "?GetRTTI@RootFacade@BGSStaticCollection@@UEBAPEBVNiRTTI@@XZ",
 "?BGSStaticCollection_RootFacade_dtor@f4m_140302cf0@@YAXPEAURootFacade_140302cf0@1@@Z": "??1RootFacade@BGSStaticCollection@@UEAA@XZ",

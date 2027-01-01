@@ -94,3 +94,8 @@ template void hkArray<hkSkinnedMeshShape::Part, hkContainerHeapAllocator>::pushB
 template void hkArray<hkMeshShape const *, hkContainerHeapAllocator>::setSize(int);
 template hkMeshShape * hkRefPtr<hkMeshShape>::val() const;
 template unsigned short hkHandle<unsigned short, 65535, hkSkinnedMeshShape::BoneSetIdDiscriminant>::value() const;
+
+#ifdef BETAVERSION
+short (*phkMath_min2_short_short)(short, short) = &hkMath::min2<short, short>;
+short (*phkMath_max2_short_short)(short, short) = &hkMath::max2<short, short>;
+#endif

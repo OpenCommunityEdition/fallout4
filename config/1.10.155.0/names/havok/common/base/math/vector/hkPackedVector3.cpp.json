@@ -37,8 +37,5 @@
 "?hkPackedVector3_exponentMask@@3T__m128i@@B": "?hkPackedVector3_exponentMask@@3QBIB",
 "?hkPackedVector8_3_rounding@@3T__m128i@@B": "?hkPackedVector8_3_rounding@@3QBIB",
 "?hkPackedVector8_3_roundingCorrectionCst_f@@3T__m128i@@B": "?hkPackedVector8_3_roundingCorrectionCst@@3QBIB"
-},
-"7": {
-"?hkVector4UtilImpl_convertVector@f4m_14175afa0@@YAXPEBUDoubleQuad_14175afa0@1@PEAT__m128@@@Z": "?convertVector@?$hkVector4UtilImpl@N@@SAXAEBVhkVector4d@@AEAVhkVector4f@@@Z"
 }
 }

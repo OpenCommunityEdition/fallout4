@@ -14,3 +14,7 @@ template void hkEnum<hkbGeneratorOutput::TrackTypes, signed char>::operator=(hkb
 template hkBool hkEnum<hkbWorldFromModelModeData::WorldFromModelMode, signed char>::operator!=(hkbWorldFromModelModeData::WorldFromModelMode) const;
 template int hkPointerMap<int, int, hkContainerHeapAllocator>::getSizeInBytesFor(int);
 template int hkPointerMap<float, int, hkContainerHeapAllocator>::getSizeInBytesFor(int);
+
+#ifdef BETAVERSION
+int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
+#endif

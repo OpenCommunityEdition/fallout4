@@ -1,5 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkDeepCopier.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#ifdef BETAVERSION
+class __declspec(dllexport) hkRelocationInfo;
+#endif
+
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/system/io/writer/hkstreamwriter.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"

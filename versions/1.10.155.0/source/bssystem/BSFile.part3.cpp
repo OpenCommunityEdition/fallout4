@@ -1740,46 +1740,6 @@ uint64_t Lambda_141b56010::lambda_3c105f59_op_call(void* apBuffer, uint64_t auiB
 }   // namespace f4m_141b56010
 #pragma pop_macro("RET_T")
 
-// @f4 0x141b564a0
-// BSFile::PageCache::PhysReadType::`scalar deleting destructor'
-namespace f4m_141b564b0 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// The base class destructor, called on this object.
-void BSSystemFileAsyncFunctor_dtor(void* object);
-
-namespace BSFile
-{
-	namespace PageCache
-	{
-// src: RTTI (BSFile::PageCache::PhysReadType, vtable slot 0 is its scalar deleting destructor)
-		class PhysReadType
-		{
-		public:
-			virtual ~PhysReadType() { BSSystemFileAsyncFunctor_dtor(this); }
-
-			void* PageCache_PhysReadType_scalar_deleting_destructor(unsigned int flags);
-		};
-
-		void* PhysReadType::PageCache_PhysReadType_scalar_deleting_destructor(unsigned int flags)
-		{
-			this->PhysReadType::~PhysReadType();
-			if (flags & 1) {
-				if (DAT_1438cce00 != 2)
-					MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-				MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-			}
-			return this;
-		}
-	}
-}
-}   // namespace f4m_141b564b0
-
 // @f4 0x141b56570
 // DynamicMemoryManagementPol<wchar_t,-1>::Allocate   bsstring.h:918
 namespace f4m_141b56580 {

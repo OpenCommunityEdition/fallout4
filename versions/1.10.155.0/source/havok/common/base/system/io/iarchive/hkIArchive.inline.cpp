@@ -18,6 +18,7 @@ template hkRefPtr<hkStreamReader>::hkRefPtr();
 template hkRefPtr<hkStreamReader>::~hkRefPtr();
 template void hkRefPtr<hkStreamReader>::operator=(hkStreamReader *);
 template void hkRefPtr<hkStreamReader>::operator=(hkRefNew<hkStreamReader>);
+template hkStreamReader * hkRefPtr<hkStreamReader>::operator->() const;
 template void hkRefPtr<hkStreamReader>::setAndDontIncrementRefCount(hkStreamReader *);
 template hkStreamReader * hkRefNew<hkStreamReader>::stealOwnership();
 #endif

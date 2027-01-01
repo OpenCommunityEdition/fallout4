@@ -11,5 +11,12 @@ class __declspec(dllexport) Projectile;
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/physics/dynamics/solver/event/hknpsolverevents.h"
 #include "shared/tesforms/objects/bgsprojectile.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template hkBool hkEnum<hknpContactImpulseEvent::Status, unsigned char>::operator==(hknpContactImpulseEvent::Status) const;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+#endif

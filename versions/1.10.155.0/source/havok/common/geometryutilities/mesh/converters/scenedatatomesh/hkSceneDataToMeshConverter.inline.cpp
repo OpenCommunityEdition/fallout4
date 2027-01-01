@@ -5,6 +5,7 @@ class __declspec(dllexport) hkSkinBinding;
 #endif
 
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -21,6 +22,9 @@ class __declspec(dllexport) hkSkinBinding;
 #endif
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template hkMeshVertexBuffer * hkPointerMap<hkxVertexBuffer *, hkMeshVertexBuffer *, hkContainerHeapAllocator>::LoadCast<hkMeshVertexBuffer *>(unsigned __int64);
 template unsigned __int64 hkPointerMap<hkxVertexBuffer *, hkMeshVertexBuffer *, hkContainerHeapAllocator>::StoreCast<hkMeshVertexBuffer *>(hkMeshVertexBuffer *);
 template unsigned __int64 hkPointerMap<hkxVertexBuffer *, hkMeshVertexBuffer *, hkContainerHeapAllocator>::StoreCast<hkxVertexBuffer *>(hkxVertexBuffer *);

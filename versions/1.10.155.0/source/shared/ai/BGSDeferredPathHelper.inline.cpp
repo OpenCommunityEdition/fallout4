@@ -5,6 +5,7 @@ class __declspec(dllexport) BSSpinLock;
 class __declspec(dllexport) BSTSmallArrayHeapAllocatorCore;
 class __declspec(dllexport) BSPathingLocation;
 class __declspec(dllexport) BSPathingStart;
+class __declspec(dllexport) BSPathingRequest;
 
 #include "bscore/bscoretypes.h"
 #include "bscore/bsspinlock.h"
@@ -66,6 +67,9 @@ template BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount> c
 template BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount> const &);
 template struct Emit<const BSModelDB::DBTraits::ArgsType & (BSModelDB::DBTraits::ArgsType::*)(const BSModelDB::DBTraits::ArgsType &), &BSModelDB::DBTraits::ArgsType::operator=>;
 template BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs const & BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs::operator=(BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs const &);
+template bool BSTSmartPointer<BSActorPathingMessageQueue, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
+template BSActorPathingMessageQueue * BSTSmartPointer<BSActorPathingMessageQueue, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template BSPathingRequest * BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template bool BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>>, 4096>::StreamRequestKey::operator<(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>>, 4096>::StreamRequestKey const &) const;
 template bool BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>>, 4096>::StreamRequestKey::operator>(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>>, 4096>::StreamRequestKey const &) const;
 template BSActorPathingMessageQueue * BSTSmartPointerIntrusiveRefCount<BSActorPathingMessageQueue>::Acquire(BSActorPathingMessageQueue *);

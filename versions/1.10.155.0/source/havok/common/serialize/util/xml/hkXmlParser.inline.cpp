@@ -33,6 +33,7 @@ template void * hkTree<hkRefPtr<hkXmlParser::Node>>::Node::operator new(unsigned
 template void hkTree<hkRefPtr<hkXmlParser::Node>>::Node::operator delete(void *, unsigned __int64);
 template hkXmlParser::Node *& hkArrayBase<hkXmlParser::Node *>::operator[](int);
 template hkXmlParser::Attribute const & hkArrayBase<hkXmlParser::Attribute>::operator[](int) const;
+template hkXmlParser::Node * hkRefPtr<hkXmlParser::Node>::operator->() const;
 template void hkArrayBase<hkXmlParser::Node *>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkXmlParser::Attribute>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkXmlParser::Node *>::_pushBack(hkMemoryAllocator &, hkXmlParser::Node *const &);

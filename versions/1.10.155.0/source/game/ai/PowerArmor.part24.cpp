@@ -12349,43 +12349,6 @@ bool SetAddonTextureDegradeFunctor_op_call(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_1409dc7a0
 
-// @f4 0x1409dc900
-// PowerArmor::EventHandler::`scalar deleting destructor'
-namespace f4m_1409dc910 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_142d11070[];
-extern unsigned char DAT_142d11210[];
-extern unsigned char DAT_142d11228[];
-extern unsigned char DAT_1438cc980[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-
-void* PowerArmor_EventHandler_scalar_deleting_destructor(Object* apArg1, unsigned char apArg2)
-{
-    apArg1->m10 = DAT_142d11228;
-    apArg1->m8 = DAT_142d11210;
-    apArg1->m0 = DAT_142d11070;
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1409dc910
-
 // @f4 0x1409dc970
 // `anonymous namespace'::LoadWatcher::`scalar deleting destructor'
 namespace f4m_1409dc980 {
@@ -12680,85 +12643,6 @@ bool RemoveLeveledExtraFunctor_WriteDataImpl(void* a, void* b, Unk18* c) {
 }
 }   // namespace f4m_1409dd060
 
-// @f4 0x1409dd0a0
-// BSTArray<Explosion::ExplodedLimb,BSTArrayHeapAllocator>::begin   bstarray.inl:276
-namespace f4m_1409dd0b0 {
-// Stand-in for the paired owner record (Q5 flagged until include/ has the class).
-struct Owner_1409dd0b0 {
-    void* unk00;       // +0x00
-    void* unk08;       // +0x08
-    uint32_t f10;      // +0x10
-};
-
-void* BSTArray_begin_3(Owner_1409dd0b0* self, void** dst)
-{
-    if (self->f10 == 0) {
-        *dst = 0;
-        return dst;
-    }
-    *dst = self->unk00;
-    return dst;
-}
-}   // namespace f4m_1409dd0b0
-
-// @f4 0x1409dd120
-// BSTArray<Explosion::ExplodedLimb,BSTArrayHeapAllocator>::end   bstarray.inl:297
-namespace f4m_1409dd130 {
-struct SourceStruct {
-    uint64_t unk_0x00;
-    uint64_t unk_0x08;
-    uint32_t unk_0x10;
-    uint32_t unk_0x14;
-};
-
-extern "C" uint64_t* BSTArray_end_3(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t offset = (uint64_t)count * 3;
-        uint64_t base = self->unk_0x00;
-        *dest = base + (offset * 8);
-    }
-
-    return dest;
-}
-}   // namespace f4m_1409dd130
-
-// @f4 0x142a74230
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_142a74240 {
-extern unsigned char DAT_1438cd038[];
-void destroy_HandleEntries();
-int atexit_f(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_HandleEntries() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_142a74240
-
-// @f4 0x142a74260
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_142a74270 {
-void BSReadWriteLock_ctor(void* object);
-extern char BSPointerHandleManager_HandleManagerLock;
-
-void init_HandleManagerLock()
-{
-    BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_142a74270
-
 // @f4 0x142a74270
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bstsingleton.h:138
 namespace f4m_142a74280 {
@@ -12872,18 +12756,6 @@ float bhkConvert_init_fBS2HkScaleSC()
 }
 }   // namespace f4m_142a74490
 
-// @f4 0x142a744a0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a744b0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a744b0
-
 // @f4 0x142a744c0
 // AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
 namespace f4m_142a744d0 {
@@ -12895,30 +12767,6 @@ void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDeter
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
 }
 }   // namespace f4m_142a744d0
-
-// @f4 0x142a747f0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a74800 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a74800
-
-// @f4 0x142a74810
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a74820 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a74820
 
 // @f4 0x142a74830
 // bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
@@ -12951,38 +12799,6 @@ void bhkConvert_init_vHk2BSScaleSC()
 	DAT_145a5f638 = fHk2BSScaleSC;
 }
 }   // namespace f4m_142a74870
-
-// @f4 0x142bc63b0
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142bc63c0 {
-class FUN_142bc63c0_Counter {
-public:
-    virtual void Unknown00();
-    virtual void Destroy();
-    uint32_t refCount;
-};
-
-struct FUN_142bc63c0_Slot {
-    FUN_142bc63c0_Counter* object;
-    void* reserved;
-};
-
-extern FUN_142bc63c0_Slot DAT_1458cd038[1];
-
-// Exit-time destructor of a global array of two million smart pointers, released from the last element to the first.
-void destroy_HandleEntries()
-{
-    int index = 0x1fffff;
-    FUN_142bc63c0_Slot* slot = DAT_1458cd038;
-    do {
-        --slot;
-        FUN_142bc63c0_Counter* object = slot->object;
-        if (object && (_InterlockedDecrement((long*)&object->refCount) & 0x3ff) == 0) {
-            object->Destroy();
-        }
-    } while (--index >= 0);
-}
-}   // namespace f4m_142bc63c0
 
 // @f4 0x142bc6430
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

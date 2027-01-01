@@ -1,8 +1,35 @@
+#include "bscore/bscoretypes.h"
+#include "bscore/bstarray.h"
+#include "bscore/bsttuple.h"
 #include "bsmain/xinisetting.h"
+#include "bssystem/bsfixedstring.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
+#include "shared/ai/package.h"
+#include "shared/extradata/extradataobjects.h"
+#include "shared/extradata/extradataobjects.local.h"
+#include "shared/formcomponents/tesform.h"
 #include "shared/misc/xgamesetting.h"
+#include "shared/tesforms/character/bgsrefalias.h"
+#include "shared/tesforms/character/tesquest.h"
+#include "shared/tesforms/world/tesobjectrefrdef.h"
+
+extern BSFixedString DestructionNodeNameSC;
 
 SettingT<GameSettingCollection> fRefTranslationAlmostDonePercentSC("fRefTranslationAlmostDonePercent", 0.9f);
 SettingT<GameSettingCollection> fLeveledLockMult("fLeveledLockMult", 1.5f);
+
+namespace {
+
+AliasInstanceDataTranslator::AliasInstanceDataTranslator(TESObjectREFRDef::IAliasFunctor &arkFunctor) : rkFunctor(arkFunctor) {}
+
+BSContainer::ForEachResult AliasInstanceDataTranslator::operator()(const BGSRefAliasInstanceData &arData) const {
+    if (arData.pAlias)
+        return rkFunctor(*arData.pAlias);
+    return BSContainer::Continue;
+}
+
+}  // namespace
+
 SettingT<GameSettingCollection> sLockLevelNameEasy("sLockLevelNameEasy", "Easy");
 SettingT<GameSettingCollection> sLockLevelNameAverage("sLockLevelNameAverage", "Average");
 SettingT<GameSettingCollection> sLockLevelNameHard("sLockLevelNameHard", "Hard");
@@ -21,6 +48,13 @@ SettingT<GameSettingCollection> iLockLevelMaxChained("iLockLevelMaxChained", 252
 SettingT<GameSettingCollection> iLockLevelMaxTerminal("iLockLevelMaxTerminal", 253);
 SettingT<GameSettingCollection> iLockLevelMaxInaccessible("iLockLevelMaxInaccessible", 254);
 SettingT<GameSettingCollection> iLockLevelMaxImpossible("iLockLevelMaxImpossible", 255);
+
+namespace {
+
+OWNERSHIP_SAVE_DATA::OWNERSHIP_SAVE_DATA() : uiOwner(0), uiRefOwnerID(0), bNoCrime(false) {}
+
+}  // namespace
+
 SettingT<GameSettingCollection> fHealthDataValue1("fHealthDataValue1", 1.1f);
 SettingT<GameSettingCollection> sHealthDataPrefixWeap1("sHealthDataPrefixWeap1", "Fine");
 SettingT<GameSettingCollection> sHealthDataPrefixArmo1("sHealthDataPrefixArmo1", "Fine");
@@ -43,8 +77,28 @@ SettingT<GameSettingCollection> fLeveledActorMultEasy("fLeveledActorMultEasy", 0
 SettingT<GameSettingCollection> fLeveledActorMultMedium("fLeveledActorMultMedium", 0.5f);
 SettingT<GameSettingCollection> fLeveledActorMultHard("fLeveledActorMultHard", 0.75f);
 SettingT<GameSettingCollection> fLeveledActorMultVeryHard("fLeveledActorMultVeryHard", 1.0f);
+
+BGSRefAliasInstanceData::BGSRefAliasInstanceData() : pQuest(0), pAlias(0), pInstancedPackagesA(0) {}
+
+BGSRefAliasInstanceData::BGSRefAliasInstanceData(TESQuest *apQuest, const BGSRefAlias *apAlias, const BSTArray<TESPackage *, BSTArrayHeapAllocator> *apInstancePackagesA) : pQuest(apQuest), pAlias(apAlias), pInstancedPackagesA(apInstancePackagesA) {}
+
+BGSRefAliasInstanceData::~BGSRefAliasInstanceData() {}
+
 SettingT<GameSettingCollection> fAttachedArrowAgeMax("fAttachedArrowAgeMax", 30.0f);
+
+DataItemTraversalFunctor::DataItemTraversalFunctor(NiAVObject *ap3DRoot) : p3DRoot(ap3DRoot) {}
+
+namespace {
+
+TextPairParserFunc::TextPairParserFunc(const BSTArray<BSTTuple<BSFixedString, TESForm *>, BSTArrayHeapAllocator> &arArray) : rPairArray(arArray) {}
+
+}  // namespace
+
 SettingT<GameSettingCollection> fDestructionMassHealthMult("fDestructionMassHealthMult", 4.0f);
+
+NiAVObject *ExtraObjectBreakable::GetDestructionNode(NiAVObject &ar3d) {
+    return ar3d.GetObjectByName(DestructionNodeNameSC);
+}
 
 namespace BreakableFXManager {
 

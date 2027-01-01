@@ -1,4 +1,5 @@
 #include <string.h>
+#include <windows.h>
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/nistring.h"
 
@@ -9,6 +10,10 @@ void NiString::Deallocate(char *&kHandle) {
         _NiFree(&kHandle[-24]);
         kHandle = 0;
     }
+}
+
+int NiString::CompareNoCase(const char *pcString) const {
+    return !pcString ? !m_kHandle ? 0 : *m_kHandle : !m_kHandle ? -*pcString : _stricmp(m_kHandle, pcString);
 }
 
 bool NiString::ContainsNoCase(const char *pcStr) const {

@@ -3,6 +3,14 @@
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 
+namespace CreateNS_NiFloatExtraData {
+
+NiObject *Create() {
+    return NiFloatExtraData::CreateObject();
+}
+
+}  // namespace CreateNS_NiFloatExtraData
+
 void NiFloatExtraData::LinkObject(NiStream &kStream) {
     NiExtraData::LinkObject(kStream);
 }

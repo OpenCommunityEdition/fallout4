@@ -57,37 +57,6 @@ int NiStepFloatKey_RegisterLoader()
 }
 }   // namespace f4m_141c50c80
 
-// @f4 0x141c50d30
-// NiStepFloatKey::RegisterSupportedFunctions   nistepfloatkey.cpp:28
-namespace f4m_141c50d40 {
-extern "C" {
-void NiStepFloatKey_Interpolate(void);
-void NiStepFloatKey_Equal(void);
-void NiStepFloatKey_FillDerivedVals(void);
-void NiStepFloatKey_Insert(void);
-extern void* NiAnimationKey_ms_interps[];
-extern void* NiAnimationKey_ms_curves[];
-extern void* NiAnimationKey_ms_equals[];
-extern void* NiAnimationKey_ms_interpd1s[];
-extern void* NiAnimationKey_ms_fillderived[];
-extern void* NiAnimationKey_ms_interpd2s[];
-extern void* NiAnimationKey_ms_inserts[];
-}
-
-// Registers handler slot callbacks in global dispatch tables.
-// src: reasoned name
-void RegisterHandlerSlot_141c50d40(int a, int b) {
-    intptr_t idx = (intptr_t)a * 6 + b;
-    NiAnimationKey_ms_interps[idx] = (void*)&NiStepFloatKey_Interpolate;
-    NiAnimationKey_ms_curves[idx] = 0;
-    NiAnimationKey_ms_equals[idx] = (void*)&NiStepFloatKey_Equal;
-    NiAnimationKey_ms_interpd1s[idx] = 0;
-    NiAnimationKey_ms_fillderived[idx] = (void*)&NiStepFloatKey_FillDerivedVals;
-    NiAnimationKey_ms_interpd2s[idx] = 0;
-    NiAnimationKey_ms_inserts[idx] = (void*)&NiStepFloatKey_Insert;
-}
-}   // namespace f4m_141c50d40
-
 // @f4 0x141c50eb0
 // NiStepFloatKey::SaveToStream   nistepfloatkey.cpp:144
 namespace f4m_141c50ec0 {
@@ -104,28 +73,6 @@ void NiStepFloatKey_Copy(unsigned* dest, const unsigned* source)
     dest[1] = source[1];
 }
 }   // namespace f4m_141c50f20
-
-// @f4 0x141c50fd0
-// NiStepFloatKey::DeleteArray   nistepfloatkey.cpp:77
-namespace f4m_141c50fe0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void NiStepFloatKey_DeleteArray(void* apArg1)
-{
-    if (apArg1 != 0)
-    {
-        void* rbx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) - 4);
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, rbx, 0);
-    }
-}
-}   // namespace f4m_141c50fe0
 
 // @f4 0x141c511d0
 // NiStepFloatKey::Interpolate   nistepfloatkey.cpp:52

@@ -93,7 +93,6 @@
 "DAT_142c4bb83": "??_C@_00CNPNBAHC@?$AA@"
 },
 "3": {
-"??_7IMessageBoxCallback@f4m_140bbb020@@6B@": "??_7IMessageBoxCallback@@6B@",
 "?Actor_GetNPC@f4m_140bb9160@@YAPEAUObject@1@PEAX@Z": "?GetNPC@Actor@@QEBAPEAVTESNPC@@XZ",
 "?Actor_GetNPC@f4m_140bb9c40@@YAPEAUActorBase@1@PEAUPlayer@1@@Z": "?GetNPC@Actor@@QEBAPEAVTESNPC@@XZ",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
@@ -141,9 +140,7 @@
 "?DAT_142d25308@f4m_140bb8c10@@3QBDB": "??_C@_0BA@HJKJDOH@IncrementPoints?$AA@",
 "?DAT_1437822e8@f4m_140bba600@@3PEBDEB": "?sValidNameCharsFile@?A0x87755b84@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
 "?DAT_1438cc980@f4m_140bbac50@@3DA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cc980@f4m_140bbb020@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_140bbac50@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?DAT_1438cce00@f4m_140bbb020@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_1438ccfd0@f4m_140bba910@@3PEAEEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@XZ@4PEAV34@EA",
 "?DAT_1438ccfd0@f4m_140bbaa10@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@XZ@4PEAV34@EA",
 "?DAT_1438ccfd0@f4m_140bbaa60@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@XZ@4PEAV34@EA",
@@ -187,7 +184,6 @@
 "?LoadValidChars_f@f4m_140bba600@@YAXXZ": "?LoadValidChars@?A0x87755b84@@YAXXZ",
 "?MemoryManager_Allocate@f4m_140bbac50@@YAPEAXPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?MemoryManager_UpdateInitState@f4m_140bbac50@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?MemoryManager_UpdateInitState@f4m_140bbb020@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?Movement_Constants_init_fMaxAngleToConsiderForwardC@f4m_142a8a8d0@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''",
 "?Movement_Constants_init_fSmallAngleS@f4m_142a8a8f0@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fSmallAngleS''",
 "?Movement_Constants_init_fSmallAngleSpeedS@f4m_142a8a910@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''",
@@ -219,7 +215,6 @@
 "?SPECIALMenu_VirtualKeyboardUserCancelled@f4m_140bb9240@@YAXPEAX@Z": "?VirtualKeyboardUserCancelled@SPECIALMenu@@SAXPEAXPEBD@Z",
 "?SPECIALMenu_scalar_deleting_destructor@ObjectStub@f4m_140bbb070@@QEAAPEAXI@Z": "??_ESPECIALMenu@@UEAAPEAXI@Z",
 "?SWFToCodeFunctionHandler_MapCodeMethodToASFunction@f4m_140bb8dc0@@YAXPEAXPEBDH@Z": "?MapCodeMethodToASFunction@SWFToCodeFunctionHandler@@QEAAXPEBDH@Z",
-"?ScalarDeletingDestructor@f4m_140bbb020@@YAPEAXPEAVConfirmResetPointsCallback@nsSPECIALMenu@1@I@Z": "??_EConfirmResetPointsCallback@nsSPECIALMenu@@UEAAPEAXI@Z",
 "?SetPlayerName@SPECIALMenu@f4m_140bb8e90@@QEAAXPEBD@Z": "?SetPlayerName@SPECIALMenu@@QEAAXPEBD@Z",
 "?SetPlayerName@SPECIALMenu@f4m_140bb9220@@QEAAXPEBD@Z": "?SetPlayerName@SPECIALMenu@@QEAAXPEBD@Z",
 "?SetTextEntryMode@ControlMap@f4m_140bb8e90@@QEAAX_N@Z": "?SetTextEntryMode@ControlMap@@QEAAX_N@Z",

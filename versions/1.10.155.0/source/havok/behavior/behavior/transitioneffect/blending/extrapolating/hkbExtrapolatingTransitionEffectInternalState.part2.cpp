@@ -155,29 +155,3 @@ void hkbExtrapolatingTransitionEffect::setInternalState(const hkReferencedObject
     m_gotAdditivePose = state.m_gotAdditivePose;
 }
 }   // namespace f4m_141ed71e0
-
-// @f4 0x141ed75d0
-// hkbExtrapolatingTransitionEffectInternalState::hkbExtrapolatingTransitionEffectInternalState   hkbextrapolatingtransitioneffectinternalstate.h:26
-namespace f4m_141ed75e0 {
-extern uint8_t DAT_142e51770[];
-extern void hkbGeneratorPartitionInfo_ctor(uint64_t);
-extern void hkbGeneratorSyncInfo_ctor(uint64_t);
-
-uint64_t * hkbExtrapolatingTransitionEffectInternalState_ctor(uint64_t *argument1)
-{
-  *(uint32_t *)(argument1 + 1) = 0xffff0001;
-  *argument1 = reinterpret_cast<uint64_t>(DAT_142e51770);
-  hkbGeneratorSyncInfo_ctor((uint64_t)(argument1 + 2));
-  hkbGeneratorPartitionInfo_ctor((uint64_t)(argument1 + 0x17));
-  *(uint32_t *)((int64_t)argument1 + 0x14c) = 0x80000000;
-  argument1[0x28] = 0;
-  *(uint32_t *)(argument1 + 0x29) = 0;
-  argument1[0x2a] = 0;
-  *(uint32_t *)(argument1 + 0x2b) = 0;
-  *(uint32_t *)((int64_t)argument1 + 0x15c) = 0x80000000;
-  argument1[0x2c] = 0;
-  *(uint32_t *)(argument1 + 0x2d) = 0;
-  *(uint32_t *)((int64_t)argument1 + 0x16c) = 0x80000000;
-  return argument1;
-}
-}   // namespace f4m_141ed75e0

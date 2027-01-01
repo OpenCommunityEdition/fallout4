@@ -7,6 +7,7 @@ class __declspec(dllexport) BSPathingStart;
 #include "bscore/bstarray.h"
 #include "bspathfinding/bsfastnavmeshhandles.h"
 #include "bspathfinding/bsfastnavmeshlocation.h"
+#include "bspathfinding/bspathfind.h"
 #include "bspathfinding/bspathinggoal.h"
 #include "bspathfinding/bspathinglocation.h"
 #include "bspathfinding/bspathingrequest.h"
@@ -32,6 +33,7 @@ template bool BSPathingStreamRead::Read<BSTArray<BSPathingLocation, BSTArrayHeap
 template bool BSPathingStreamWrite::Write<BSTArray<BSPathingLocation, BSTArrayHeapAllocator>>(BSTArray<BSPathingLocation, BSTArrayHeapAllocator> const &);
 template AutoRegisterCreator<PathingRequestClosestGoal, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::AutoRegisterCreator(unsigned int const &);
 template AutoRegisterFactory<BSTDerivedCreator<PathingRequestClosestGoal, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::AutoRegisterFactory(unsigned int const &);
+template AutoRegisterPathBuilderFactory<PathingRequestClosestGoal, PathingRequestClosestGoal::PathBuilder>::AutoRegisterPathBuilderFactory(unsigned int);
 template AutoRegisterSmartPtrDerivedPathingType<PathingRequestClosestGoal, BSPathingRequest, 64>::AutoRegisterSmartPtrDerivedPathingType(unsigned int);
 template BSScrapArray<BSFastNavmeshEdgeHandle>::BSScrapArray(unsigned int);
 template BSScrapArray<BSFastNavmeshTriLocation>::BSScrapArray(unsigned int);
@@ -45,6 +47,7 @@ template BSTDerivedCreator<PathingRequestClosestGoal, BSPathingRequest>::BSTDeri
 template BSTSmartPointer<PathingRequestClosestGoal, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(PathingRequestClosestGoal *);
 template AutoRegisterCreator<PathingRequestClosestGoal, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::~AutoRegisterCreator();
 template AutoRegisterFactory<BSTDerivedCreator<PathingRequestClosestGoal, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::~AutoRegisterFactory();
+template AutoRegisterPathBuilderFactory<PathingRequestClosestGoal, PathingRequestClosestGoal::PathBuilder>::~AutoRegisterPathBuilderFactory();
 template AutoRegisterSmartPtrDerivedPathingType<PathingRequestClosestGoal, BSPathingRequest, 64>::~AutoRegisterSmartPtrDerivedPathingType();
 template BSTArray<BSPathingLocation, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<BSPathingSolution, BSScrapArrayAllocator>::~BSTArray();
@@ -55,6 +58,9 @@ template bool BSTArrayConstIterator<BSPathingLocation>::operator!=(BSTArrayConst
 template BSPathingLocation & BSTArray<BSPathingLocation, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSPathingLocation const & BSTArray<BSPathingLocation, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSPathingSolution & BSTArray<BSPathingSolution, BSScrapArrayAllocator>::operator[](unsigned int);
+template PathingRequestClosestGoal * BSTSmartPointer<PathingRequestClosestGoal, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template BSPathingLocation const & BSTArrayConstIterator<BSPathingLocation>::operator*() const;
+template BSTArrayConstIterator<BSPathingLocation> & BSTArrayConstIterator<BSPathingLocation>::operator++();
 template PathingRequestClosestGoal * BSTSmartPointerIntrusiveRefCount<PathingRequestClosestGoal>::Acquire(PathingRequestClosestGoal *);
 template unsigned int BSTArray<BSPathingLocation, BSTArrayHeapAllocator>::Add(BSPathingLocation const &);
 template unsigned int BSTArray<BSPathingLocation, BSTArrayHeapAllocator>::AddUninitialized();
@@ -82,4 +88,5 @@ template BSTArrayConstIterator<BSPathingLocation> BSTArray<BSPathingLocation, BS
 #ifdef BETAVERSION
 template bool BSTArray<BSPathingLocation, BSScrapArrayAllocator>::CopyTo<BSPathingLocation, BSTArrayHeapAllocator>(BSTArray<BSPathingLocation, BSTArrayHeapAllocator> &) const;
 template bool BSTArray<BSPathingLocation, BSTArrayHeapAllocator>::CopyTo<BSPathingLocation, BSTArrayHeapAllocator>(BSTArray<BSPathingLocation, BSTArrayHeapAllocator> &) const;
+template bool BSTSmartPointer<PathingRequestClosestGoal, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
 #endif

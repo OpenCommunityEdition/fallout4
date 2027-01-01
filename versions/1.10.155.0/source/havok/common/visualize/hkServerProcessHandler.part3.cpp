@@ -780,27 +780,6 @@ int hkServerProcessHandler_findProcessByTag(ItemList_141a77d10* list, int id)
 }
 }   // namespace f4m_141a77d10
 
-// @f4 0x141a78120
-// hkProcessHandler::`scalar deleting destructor'
-namespace f4m_141a78130 {
-void op_delete(void *object);
-
-extern void *DAT_142e00388;
-
-struct UnkObject {
-    void *vftable;   // 00
-};
-
-// Releases the object when the delete flag is set.
-UnkObject *hkProcessHandler_scalar_deleting_destructor(UnkObject *object, unsigned char flags)
-{
-    object->vftable = &DAT_142e00388;
-    if (flags & 1)
-        op_delete(object);
-    return object;
-}
-}   // namespace f4m_141a78130
-
 // @f4 0x141a78150
 // hkServerProcessHandler::`scalar deleting destructor'
 namespace f4m_141a78160 {

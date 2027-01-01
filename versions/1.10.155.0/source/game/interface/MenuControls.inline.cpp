@@ -1,8 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for MenuControls.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) BGSAppPausedEvent;
+class __declspec(dllexport) ThumbstickEvent;
 class __declspec(dllexport) CharacterEvent;
 class __declspec(dllexport) DeviceConnectEvent;
+class __declspec(dllexport) UI;
 class __declspec(dllexport) PipboyManager;
 class __declspec(dllexport) ControlMap;
 
@@ -18,6 +20,7 @@ class __declspec(dllexport) ControlMap;
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmenu/bsgfxeventbuffer.h"
+#include "bsmenu/ui.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "game/ai/aiprocess.h"
 #include "game/interface/hud/hudevents.h"
@@ -86,6 +89,12 @@ template bool BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<BlockPipbo
 template bool BSTArrayConstIterator<BSInputEventUser *>::operator!=(BSTArrayConstIterator<BSInputEventUser *> const &) const;
 template BSTEventSink<BGSAppPausedEvent> *const & BSTArray<BSTEventSink<BGSAppPausedEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSInputEventUser *const & BSTArray<BSInputEventUser *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<BGSAppPausedEvent> *& BSTArrayIterator<BSTEventSink<BGSAppPausedEvent> *>::operator*() const;
+template BSTEventSink<BSTValueRequestEvent<BlockPipboyOpeningEvent>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<BlockPipboyOpeningEvent>> *>::operator*() const;
+template BSInputEventUser *& BSTArrayIterator<BSInputEventUser *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<BGSAppPausedEvent> *> & BSTArrayIterator<BSTEventSink<BGSAppPausedEvent> *>::operator++();
+template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<BlockPipboyOpeningEvent>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<BlockPipboyOpeningEvent>> *>::operator++();
+template BSTArrayIterator<BSInputEventUser *> & BSTArrayIterator<BSInputEventUser *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<BGSAppPausedEvent> *, BSTEventSink<BGSAppPausedEvent> *>::operator()(BSTEventSink<BGSAppPausedEvent> *const &, BSTEventSink<BGSAppPausedEvent> *const &) const;
 template bool ArrayEqualFunctor<BSInputEventUser *, BSInputEventUser *>::operator()(BSInputEventUser *const &, BSInputEventUser *const &) const;
 template unsigned int BSTArray<BSTEventSink<BGSAppPausedEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<BGSAppPausedEvent> *const &);

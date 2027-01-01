@@ -1,3 +1,4 @@
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/nipsysemitterplanaranglevarctlr.h"
@@ -7,6 +8,10 @@ NiPSysEmitterPlanarAngleVarCtlr::NiPSysEmitterPlanarAngleVarCtlr(const char *pcM
 }
 
 NiPSysEmitterPlanarAngleVarCtlr::NiPSysEmitterPlanarAngleVarCtlr() {
+}
+
+void NiPSysEmitterPlanarAngleVarCtlr::CopyMembers(NiPSysEmitterPlanarAngleVarCtlr *pkDest, NiCloningProcess &kCloning) {
+    NiPSysModifierFloatCtlr::CopyMembers(pkDest, kCloning);
 }
 
 void NiPSysEmitterPlanarAngleVarCtlr::LoadBinary(NiStream &kStream) {

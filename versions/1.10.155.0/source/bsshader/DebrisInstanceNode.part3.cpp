@@ -564,33 +564,6 @@ void NVFlex::DebrisInstanceNode::CacheProperties()
 }
 }   // namespace f4m_142834b30
 
-// @f4 0x142834dd0
-// <lambda_78ff440d70fa2eda6725d89f0d8b464d>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_142834de0 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_78ff440d_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_142834de0
-
-// @f4 0x142834df0
-// <lambda_78ff440d70fa2eda6725d89f0d8b464d>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_142834e00 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_78ff440d(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1458d0800, apArg);
-	return true;
-}
-}   // namespace f4m_142834e00
-
 // @f4 0x142834e40
 // NVFlex::DebrisInstanceNode::`scalar deleting destructor'
 namespace f4m_142834e50 {

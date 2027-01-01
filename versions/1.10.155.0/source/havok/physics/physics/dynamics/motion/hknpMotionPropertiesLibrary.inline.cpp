@@ -26,6 +26,9 @@ class __declspec(dllexport) hknpMotion;
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertieslibrary.h"
 #include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
 #include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -74,3 +77,8 @@ template struct Emit<bool (hknpMotionManager::MotionIterator::*)() const, &hknpM
 template hkResult hkArray<hkFreeListArrayElement<hknpMotionProperties>, hkContainerHeapAllocator>::reserveExactly(int);
 template void hkBitFieldBase<hkBitFieldStorage<hkLocalArray<unsigned int>>>::set(int);
 template hkBool hkLocalArray<unsigned int>::wasReallocated() const;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
+#endif

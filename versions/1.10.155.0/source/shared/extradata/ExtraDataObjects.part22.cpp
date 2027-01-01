@@ -22863,51 +22863,6 @@ PointSetWithDistance* BSPathingSpline_ctor(PointSetWithDistance* self)
 }
 }   // namespace f4m_1400d23e0
 
-// @f4 0x1400d24b0
-// BSPathingSplineKey::BSPathingSplineKey   bspathingspline.h:50
-namespace f4m_1400d24b0 {
-struct Arg1;
-struct Object;
-struct Arg2;
-
-struct Arg1
-{
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
-};
-
-struct Object
-{
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
-	unsigned int uc;
-	unsigned int u10;
-	unsigned int u14;
-};
-
-struct Arg2
-{
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
-};
-
-
-
-Object* BSPathingSplineKey_ctor(Object* apThis, Arg1* apArg1, Arg2* apArg2)
-{
-	apThis->u0 = apArg1->u0;
-	apThis->u4 = apArg1->u4;
-	apThis->u8 = apArg1->u8;
-	apThis->uc = apArg2->u0;
-	apThis->u10 = apArg2->u4;
-	apThis->u14 = apArg2->u8;
-	return apThis;
-}
-}   // namespace f4m_1400d24b0
-
 // @f4 0x1400d24e0
 // BSSpline::BSSpline   bsspline.h:118
 namespace f4m_1400d24e0 {
@@ -24747,33 +24702,6 @@ BSExtraData* ExtraDirectAtTarget_scalar_deleting_destructor(BSExtraData* object,
 }
 }   // namespace f4m_1400d5ef0
 #pragma pop_macro("BSExtraData_DESTRUCTOR_DECLARED")
-
-// @f4 0x1400d5f40
-// ExtraDismemberedLimbs::`scalar deleting destructor'
-namespace f4m_1400d5f40 {
-class ExtraDismemberedLimbs {
-public:
-    void* ExtraDismemberedLimbs_scalar_deleting_destructor(unsigned int flags);
-};
-
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void ExtraDismemberedLimbs_dtor(void* object);
-
-void* ExtraDismemberedLimbs::ExtraDismemberedLimbs_scalar_deleting_destructor(unsigned int flags)
-{
-    ExtraDismemberedLimbs_dtor(this);
-    if (flags & 1u) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, this, false);
-    }
-    return this;
-}
-}   // namespace f4m_1400d5f40
 
 // @f4 0x1400d5fa0
 // ExtraDistantData::`scalar deleting destructor'
@@ -27149,41 +27077,6 @@ void* RagDollData_scalar_deleting_destructor(void* object, unsigned int flags)
 }
 }   // namespace f4m_1400d7c10
 
-// @f4 0x1400d8060
-// BSTArray<ExtraPowerLinks::Element,BSTArrayHeapAllocator>::Add   bstarray.inl:584
-namespace f4m_1400d8060 {
-// The same machine code as BSTArray<BSTTuple<uint,uint>,BSTArrayHeapAllocator>::Add(BSTTuple<uint,uint>&) (0x1403890f0); the declarations below are named after that copy's types.
-
-// BSTTuple<uint,uint>
-struct BSTTupleUintUint {
-    BSTTupleUintUint(const BSTTupleUintUint& other)
-    {
-        value0 = other.value0;
-        value1 = other.value1;
-    }
-
-    uint32_t value0;
-    uint32_t value1;
-};
-
-// BSTArray<BSTTuple<uint,uint>, BSTArrayHeapAllocator>
-struct BSTTupleUintUintArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_Add_18(const BSTTupleUintUint& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSTTupleUintUintArray::BSTArray_Add_18(const BSTTupleUintUint& item)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleUintUint));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTTupleUintUint*>(data)[index]) BSTTupleUintUint(item);
-    }
-    return index;
-}
-}   // namespace f4m_1400d8060
-
 // @f4 0x1400d8c70
 // BSTArray<BGSRefAliasInstanceData,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
 namespace f4m_1400d8c70 {
@@ -27362,21 +27255,6 @@ bool ThreeArrayOwner::BGSStoryTeller_GetIsQuestStarted(Item* item)
     return second.GetItemIndex(item) != (uint32_t)-1 || first.GetItemIndex(item) != (uint32_t)-1 || third.GetItemIndex(item) != (uint32_t)-1;
 }
 }   // namespace f4m_1400d9f10
-
-// @f4 0x1400d9fd0
-// ActorState::GetLifeState   actorstate.h:50
-namespace f4m_1400d9fd0 {
-struct Flags
-{
-	char pad00[0x8];
-	unsigned int uiFlags;
-};
-
-unsigned int ActorState_GetLifeState(const Flags* apThis)
-{
-	return (apThis->uiFlags >> 17) & 0xf;
-}
-}   // namespace f4m_1400d9fd0
 
 // @f4 0x1400da140
 // BGSRefAlias::HasKeyword   bgsrefalias.h:236
@@ -27659,42 +27537,6 @@ void BSSimpleList_RemoveHead(ItemList* list, NodeCallback callback, void* contex
     }
 }
 }   // namespace f4m_1400dc3c0
-
-// @f4 0x1400dce00
-// BSPathingSpline::SetKeys   bspathingspline.h:176
-namespace f4m_1400dce00 {
-struct Arg2;
-struct Arg1;
-
-struct Memberc_Arg2
-{
-	char data[0x8];
-};
-
-struct Arg2
-{
-	char pad00[0xc];
-	Memberc_Arg2 kc;
-};
-
-struct Memberc_Arg1
-{
-	char data[0x8];
-};
-
-struct Arg1
-{
-	char pad00[0xc];
-	Memberc_Arg1 kc;
-};
-
-void BSPathingSpline_SetKeys(unsigned __int64, Arg1*, void*, Arg2*, void*, unsigned char);
-
-void BSPathingSpline_SetKeys_2(unsigned __int64 auiArg0, Arg1* apArg1, Arg2* apArg2, unsigned char auiArg3)
-{
-	BSPathingSpline_SetKeys(auiArg0, apArg1, &apArg1->kc, apArg2, &apArg2->kc, (unsigned char)auiArg3);
-}
-}   // namespace f4m_1400dce00
 
 // @f4 0x1400dce30
 // BSPathingSpline::SetKeys   bspathingspline.h:188

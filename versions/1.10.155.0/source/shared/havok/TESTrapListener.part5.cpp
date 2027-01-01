@@ -2016,44 +2016,6 @@ int ActiveTriggers::RemoveFoundTrigger::operator()(const TrapTriggerInfo_1406437
 }
 }   // namespace f4m_140643780
 
-// @f4 0x140643830
-// TESTrapListener::`scalar deleting destructor'
-namespace f4m_140643840 {
-struct MemoryManager;
-struct ZoneTarget;
-
-struct TESTrapListener
-{
-    const void* zoneListenerVtable;
-    ZoneTarget* activeTargets;
-    const void* trapListenerVtable;
-};
-
-extern const void* DAT_142cbf3c8[];
-extern const void* DAT_142cbf3e8[];
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void BGSZoneTargetListener_dtor(TESTrapListener* listener);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
-
-TESTrapListener* TESTrapListener_scalar_deleting_destructor(TESTrapListener* listener, uint32_t flags)
-{
-    listener->zoneListenerVtable = DAT_142cbf3c8;
-    listener->trapListenerVtable = DAT_142cbf3e8;
-    BGSZoneTargetListener_dtor(listener);
-
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, listener, false);
-    }
-    return listener;
-}
-}   // namespace f4m_140643840
-
 // @f4 0x1406438a0
 // TrapEntry::`scalar deleting destructor'
 namespace f4m_1406438b0 {

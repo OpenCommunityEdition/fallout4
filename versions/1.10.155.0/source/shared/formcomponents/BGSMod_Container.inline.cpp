@@ -2,10 +2,11 @@
 // Once the code there uses them itself, their lines can go.
 namespace BGSMod { namespace Property { class __declspec(dllexport) Mod; } }
 class __declspec(dllexport) Setting;
+namespace BGSMod { namespace Attachment { class __declspec(dllexport) Mod; } }
 #ifdef BETAVERSION
 class __declspec(dllexport) TESForm;
+class __declspec(dllexport) TESBoundObject;
 class __declspec(dllexport) BGSKeyword;
-namespace BGSMod { namespace Attachment { class __declspec(dllexport) Mod; } }
 #endif
 
 #include "bscore/bsscraparray.h"
@@ -26,6 +27,9 @@ namespace BGSMod { namespace Attachment { class __declspec(dllexport) Mod; } }
 #include "shared/tesforms/gameplay/bgsdefaultobject.h"
 #include "shared/tesforms/objects/bgsmod_object.h"
 #include "shared/tesforms/objects/bgsmod_property.h"
+#ifdef BETAVERSION
+#include "shared/tesforms/objects/tesobject.h"
+#endif
 
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> const & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator>><unsigned char>(unsigned char &) const;
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> const & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator>><bool>(bool &) const;
@@ -75,6 +79,10 @@ template unsigned int const & BSTArray<unsigned int, BSScrapArrayAllocator>::ope
 template BGSMod::Container const *const & BSTArray<BGSMod::Container const *, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template BSTTuple<BGSKeyword const *, unsigned int> const & BSTArray<BSTTuple<BGSKeyword const *, unsigned int>, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template BGSMod::Attachment::Instance & BSTArray<BGSMod::Attachment::Instance, BSScrapArrayAllocator>::operator[](unsigned int);
+template unsigned int const & BSTArrayConstIterator<unsigned int>::operator*() const;
+template BGSMod::Attachment::Instance & BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
+template BSTArrayConstIterator<unsigned int> & BSTArrayConstIterator<unsigned int>::operator++();
+template BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
 template bool ArrayEqualFunctor<BSTTuple<BGSKeyword const *, unsigned int>, BSTTuple<BGSKeyword const *, unsigned int>>::operator()(BSTTuple<BGSKeyword const *, unsigned int> const &, BSTTuple<BGSKeyword const *, unsigned int> const &) const;
 template BGSMod::Attachment::Mod * TESForm::DefaultFormIDResolver<BGSMod::Attachment::Mod>::operator()(unsigned int &);
 template unsigned int BSTArray<unsigned int, BSScrapArrayAllocator>::Add(unsigned int const &);

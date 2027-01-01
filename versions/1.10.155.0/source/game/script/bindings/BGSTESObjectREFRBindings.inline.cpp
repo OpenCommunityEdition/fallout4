@@ -43,6 +43,19 @@ class __declspec(dllexport) IOManager;
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/world/bgslocationreftype.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#include "bsscript/bsscriptobject.h"
+#include "shared/tesforms/character/bgsscene.h"
+#include "shared/tesforms/character/bgsvoicetype.h"
+#include "shared/tesforms/character/tesfaction.h"
+#include "shared/tesforms/character/tesnpc.h"
+#include "shared/tesforms/objects/teskey.h"
+#include "shared/tesforms/world/bgsencounterzone.h"
+#include "shared/tesforms/world/bgslocation.h"
+#include "shared/tesforms/world/tesobjectcell.h"
+#include "shared/tesforms/world/tesworldspace.h"
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -125,6 +138,8 @@ template std::function<void (ExtraDataList &)>::~function();
 template bool BSTArrayConstIterator<BGSComponent const *>::operator!=(BSTArrayConstIterator<BGSComponent const *> const &) const;
 template float const & BSTArray<float, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template BGSLocationRefType *const & BSTArray<BGSLocationRefType *, BSScrapArrayAllocator>::operator[](unsigned int) const;
+template BGSComponent const *& BSTArrayIterator<BGSComponent const *>::operator*() const;
+template BSTArrayIterator<BGSComponent const *> & BSTArrayIterator<BGSComponent const *>::operator++();
 template void std::_Func_class<void, ExtraDataList &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::operator()(ExtraDataList &) const;
 template unsigned int BSTArray<BGSLocationRefType *, BSScrapArrayAllocator>::Add(BGSLocationRefType *const &);
 template unsigned int BSTArray<GameScript::AnimCallbackMgr::AnimEvent, BSTArrayHeapAllocator>::Add(GameScript::AnimCallbackMgr::AnimEvent &&);
@@ -167,3 +182,31 @@ template void std::_Func_class<void, ExtraDataList &, std::_Nil, std::_Nil, std:
 template void std::_Func_class<void, ExtraDataList &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Tidy();
 template BSTArrayIterator<BGSComponent const *> BSTArray<BGSComponent const *, BSScrapArrayAllocator>::begin();
 template BSTArrayIterator<BGSComponent const *> BSTArray<BGSComponent const *, BSScrapArrayAllocator>::end();
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+BSScript::Variable (*pBSScript_Internal_CreateVarFromValue_TESObjectREFR)(const TESObjectREFR *, BSScript::IVirtualMachine &) = &BSScript::Internal::CreateVarFromValue<TESObjectREFR>;
+BSScript::Variable (*pBSScript_Internal_CreateVarFromValue_TESForm)(const TESForm *, BSScript::IVirtualMachine &) = &BSScript::Internal::CreateVarFromValue<TESForm>;
+BSScript::Variable (*pBSScript_Internal_CreateVarFromValue_TESNPC)(const TESNPC *, BSScript::IVirtualMachine &) = &BSScript::Internal::CreateVarFromValue<TESNPC>;
+BSScript::Variable (*pBSScript_Internal_CreateVarFromValue_BGSLocation)(const BGSLocation *, BSScript::IVirtualMachine &) = &BSScript::Internal::CreateVarFromValue<BGSLocation>;
+BSScript::Variable (*pBSScript_Internal_CreateVarFromValue_BGSScene)(const BGSScene *, BSScript::IVirtualMachine &) = &BSScript::Internal::CreateVarFromValue<BGSScene>;
+BSScript::Variable (*pBSScript_Internal_CreateVarFromValue_BGSEncounterZone)(const BGSEncounterZone *, BSScript::IVirtualMachine &) = &BSScript::Internal::CreateVarFromValue<BGSEncounterZone>;
+BSScript::Variable (*pBSScript_Internal_CreateVarFromValue_TESFaction)(const TESFaction *, BSScript::IVirtualMachine &) = &BSScript::Internal::CreateVarFromValue<TESFaction>;
+BSScript::Variable (*pBSScript_Internal_CreateVarFromValue_TESKey)(const TESKey *, BSScript::IVirtualMachine &) = &BSScript::Internal::CreateVarFromValue<TESKey>;
+BSScript::Variable (*pBSScript_Internal_CreateVarFromValue_TESObjectCELL)(const TESObjectCELL *, BSScript::IVirtualMachine &) = &BSScript::Internal::CreateVarFromValue<TESObjectCELL>;
+BSScript::Variable (*pBSScript_Internal_CreateVarFromValue_BGSVoiceType)(const BGSVoiceType *, BSScript::IVirtualMachine &) = &BSScript::Internal::CreateVarFromValue<BGSVoiceType>;
+BSScript::Variable (*pBSScript_Internal_CreateVarFromValue_TESWorldSpace)(const TESWorldSpace *, BSScript::IVirtualMachine &) = &BSScript::Internal::CreateVarFromValue<TESWorldSpace>;
+void (*pBSScript_Internal_BindCObject_TESObjectREFR)(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &, const TESObjectREFR *, const BSScript::IObjectHandlePolicy &, BSScript::IVirtualMachine &) = &BSScript::Internal::BindCObject<TESObjectREFR>;
+void (*pBSScript_Internal_BindCObject_TESForm)(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &, const TESForm *, const BSScript::IObjectHandlePolicy &, BSScript::IVirtualMachine &) = &BSScript::Internal::BindCObject<TESForm>;
+void (*pBSScript_Internal_BindCObject_TESNPC)(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &, const TESNPC *, const BSScript::IObjectHandlePolicy &, BSScript::IVirtualMachine &) = &BSScript::Internal::BindCObject<TESNPC>;
+void (*pBSScript_Internal_BindCObject_BGSLocation)(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &, const BGSLocation *, const BSScript::IObjectHandlePolicy &, BSScript::IVirtualMachine &) = &BSScript::Internal::BindCObject<BGSLocation>;
+void (*pBSScript_Internal_BindCObject_BGSScene)(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &, const BGSScene *, const BSScript::IObjectHandlePolicy &, BSScript::IVirtualMachine &) = &BSScript::Internal::BindCObject<BGSScene>;
+void (*pBSScript_Internal_BindCObject_BGSEncounterZone)(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &, const BGSEncounterZone *, const BSScript::IObjectHandlePolicy &, BSScript::IVirtualMachine &) = &BSScript::Internal::BindCObject<BGSEncounterZone>;
+void (*pBSScript_Internal_BindCObject_TESFaction)(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &, const TESFaction *, const BSScript::IObjectHandlePolicy &, BSScript::IVirtualMachine &) = &BSScript::Internal::BindCObject<TESFaction>;
+void (*pBSScript_Internal_BindCObject_TESKey)(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &, const TESKey *, const BSScript::IObjectHandlePolicy &, BSScript::IVirtualMachine &) = &BSScript::Internal::BindCObject<TESKey>;
+void (*pBSScript_Internal_BindCObject_TESObjectCELL)(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &, const TESObjectCELL *, const BSScript::IObjectHandlePolicy &, BSScript::IVirtualMachine &) = &BSScript::Internal::BindCObject<TESObjectCELL>;
+void (*pBSScript_Internal_BindCObject_BGSVoiceType)(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &, const BGSVoiceType *, const BSScript::IObjectHandlePolicy &, BSScript::IVirtualMachine &) = &BSScript::Internal::BindCObject<BGSVoiceType>;
+void (*pBSScript_Internal_BindCObject_TESWorldSpace)(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &, const TESWorldSpace *, const BSScript::IObjectHandlePolicy &, BSScript::IVirtualMachine &) = &BSScript::Internal::BindCObject<TESWorldSpace>;
+BSScript::Variable (*pBSScript_Internal_CreateVarFromValue_BGSLocationRefType)(const BGSLocationRefType *, BSScript::IVirtualMachine &) = &BSScript::Internal::CreateVarFromValue<BGSLocationRefType>;
+void (*pBSScript_Internal_BindCObject_BGSLocationRefType)(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &, const BGSLocationRefType *, const BSScript::IObjectHandlePolicy &, BSScript::IVirtualMachine &) = &BSScript::Internal::BindCObject<BGSLocationRefType>;
+#endif

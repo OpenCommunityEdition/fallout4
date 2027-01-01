@@ -1,8 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSTextureArray.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace BSGraphics { class __declspec(dllexport) Renderer; }
+
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstsingleton.h"
+#include "bsgraphics/bsgraphicsrenderer.h"
 #include "bsmain/bstexturearray.local.h"
 #include "bsresource/bsresourceid.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
@@ -11,6 +14,8 @@ template BSScrapArray<BSTextureArray::MasterTexture *>::BSScrapArray(BSTArray<BS
 template BSTArray<BSTextureArray::MasterTexture *, BSScrapArrayAllocator>::BSTArray(BSTArray<BSTextureArray::MasterTexture *, BSTArrayHeapAllocator> const &);
 template void BSTArray<BSTextureArray::MasterTexture *, BSScrapArrayAllocator>::ConstructItems<BSTextureArray::MasterTexture *const &>(unsigned int, unsigned int, BSTextureArray::MasterTexture *const &);
 template void BSTArray<BSTextureArray::MasterTexture *, BSTArrayHeapAllocator>::ConstructItems<BSTextureArray::MasterTexture *const &>(unsigned int, unsigned int, BSTextureArray::MasterTexture *const &);
+template BSTextureArray::MasterTexture::VirtualToPhysicalEntry && std::move<BSTextureArray::MasterTexture::VirtualToPhysicalEntry &>(BSTextureArray::MasterTexture::VirtualToPhysicalEntry &);
+template NiPointer<BSTextureArray::MasterTexture> && std::move<NiPointer<BSTextureArray::MasterTexture> &>(NiPointer<BSTextureArray::MasterTexture> &);
 template BSTArray<BSTextureArray::MasterTexture *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<BSTextureArray::MasterTexture::VirtualToPhysicalEntry, BSTArrayHeapAllocator>::BSTArray(unsigned int);
 template BSTArray<NiPointer<BSTextureArray::MasterTexture>, BSTArrayHeapAllocator>::BSTArray();
@@ -34,6 +39,10 @@ template NiPointer<BSTextureArray::MasterTexture>::~NiPointer();
 template bool BSTArrayConstIterator<BSTextureArray::MasterTexture *>::operator!=(BSTArrayConstIterator<BSTextureArray::MasterTexture *> const &) const;
 template BSResource::ID & BSTArray<BSResource::ID, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSTextureArray::MasterTexture::VirtualToPhysicalEntry & BSTArray<BSTextureArray::MasterTexture::VirtualToPhysicalEntry, BSTArrayHeapAllocator>::operator[](unsigned int);
+template BSTextureArray::MasterTexture *const & BSTArrayConstIterator<BSTextureArray::MasterTexture *>::operator*() const;
+template BSTextureArray::MasterTexture *& BSTArrayIterator<BSTextureArray::MasterTexture *>::operator*() const;
+template BSTArrayConstIterator<BSTextureArray::MasterTexture *> & BSTArrayConstIterator<BSTextureArray::MasterTexture *>::operator++();
+template BSTArrayIterator<BSTextureArray::MasterTexture *> & BSTArrayIterator<BSTextureArray::MasterTexture *>::operator++();
 template BSTextureArray::MasterTexture * NiPointer<BSTextureArray::MasterTexture>::Acquire(BSTextureArray::MasterTexture *);
 template unsigned int BSTArray<BSTextureArray::MasterTexture *, BSScrapArrayAllocator>::Add(BSTextureArray::MasterTexture *const &);
 template unsigned int BSTArray<BSTextureArray::MasterTexture *, BSTArrayHeapAllocator>::Add(BSTextureArray::MasterTexture *const &);

@@ -1,5 +1,6 @@
 #include "gamebryo/corelibs/nianimation/nifloatinterpcontroller.h"
 #include "gamebryo/corelibs/nianimation/nilightdimmercontroller.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/nilight.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
@@ -21,6 +22,10 @@ bool NiLightDimmerController::InterpTargetIsCorrectType(NiObjectNET *pkTarget) c
         }
     }
     return false;
+}
+
+void NiLightDimmerController::CopyMembers(NiLightDimmerController *pkDest, NiCloningProcess &kCloning) {
+    NiFloatInterpController::CopyMembers(pkDest, kCloning);
 }
 
 namespace CreateNS_NiLightDimmerController {

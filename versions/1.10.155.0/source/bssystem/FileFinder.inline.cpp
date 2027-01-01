@@ -1,10 +1,12 @@
 // The inline functions and templates of headers that the original's compiler wrote out for FileFinder.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) ArchiveManager;
+class __declspec(dllexport) FileFinder;
 
 #include "bscore/bssimplelist.h"
 #include "bscore/bstarray.h"
 #include "bssystem/archive.h"
+#include "bssystem/filefinder.h"
 
 template unsigned int BSTArray<char const *, BSTArrayHeapAllocator>::Add<char *>(char *);
 template void BSTArray<char const *, BSTArrayHeapAllocator>::ConstructItems<char *>(unsigned int, unsigned int, char *);

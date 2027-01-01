@@ -2,21 +2,34 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkServerProcessHandler;
 class __declspec(dllexport) hkVisualDebugger;
+class __declspec(dllexport) hkRemoteObjectProcess;
+class __declspec(dllexport) hkSocket;
+class __declspec(dllexport) hkStopwatch;
 
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/reflection/hkclass.h"
+#include "havok/common/base/system/io/socket/hksocket.h"
 #include "havok/common/base/system/io/writer/hkstreamwriter.h"
+#include "havok/common/base/system/stopwatch/hkstopwatch.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/common/visualize/hkprocess.h"
 #include "havok/common/visualize/hkprocesscontext.h"
 #include "havok/common/visualize/hkserverprocesshandler.h"
 #include "havok/common/visualize/hkvisualdebugger.h"
+#include "havok/common/visualize/process/hkremoteobjectprocess.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template void hkArrayUtil::construct<hkVisualDebuggerClient>(hkVisualDebuggerClient *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hkVisualDebuggerTrackedObject>(hkVisualDebuggerTrackedObject *, int, hkTrait::TraitBool<0>);
@@ -89,6 +102,7 @@ template int hkArrayBase<hkProcess *>::getCapacity() const;
 template int hkArrayBase<hkProcessContext *>::getCapacity() const;
 template int hkArrayBase<hkVisualDebuggerClient>::getCapacity() const;
 template int hkArrayBase<hkVisualDebuggerTrackedObject>::getCapacity() const;
+template struct Emit<const hkArray<hkProcess *, hkContainerHeapAllocator> & (hkServerProcessHandler::*)() const, &hkServerProcessHandler::getProcessList>;
 template int hkArrayBase<void (*)(void *, hkClass const *, hkBool, unsigned __int64, void *)>::getSize() const;
 template int hkArrayBase<hkProcess *>::getSize() const;
 template int hkArrayBase<hkProcessContext *>::getSize() const;

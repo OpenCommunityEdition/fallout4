@@ -22,3 +22,14 @@ void NiColor::Scale() {
         b *= fInvMax;
     }
 }
+
+void NiColorA::Clamp() {
+    if (1.0f < r)
+        r = 1.0f;
+    if (1.0f < g)
+        g = 1.0f;
+    if (1.0f < b)
+        b = 1.0f;
+    if (1.0f < a)
+        a = 1.0f;
+}

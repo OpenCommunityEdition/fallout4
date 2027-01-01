@@ -10,6 +10,7 @@ namespace NVFlex { class __declspec(dllexport) DebrisNode; }
 
 template NiPointer<NVFlex::DebrisInstanceManager>::NiPointer(NVFlex::DebrisInstanceManager *);
 template NiPointer<NVFlex::DebrisInstanceManager>::~NiPointer();
+template NVFlex::DebrisInstanceManager * NiPointer<NVFlex::DebrisInstanceManager>::operator->() const;
 template NVFlex::DebrisInstanceManager * NiPointer<NVFlex::DebrisInstanceManager>::Acquire(NVFlex::DebrisInstanceManager *);
 template NVFlex::DebrisInstanceManager & BSTSingletonSDM<NVFlex::DebrisInstanceManager, NVFlex::SingletonSDMOpShared>::QInstance();
 template NVFlex::DebrisInstanceManager & BSTSingletonSDMBase<BSTSDMTraits<NVFlex::DebrisInstanceManager, NVFlex::SingletonSDMOpShared<NVFlex::DebrisInstanceManager>>>::QInstance();

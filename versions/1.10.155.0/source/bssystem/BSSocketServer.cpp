@@ -15,6 +15,8 @@ void BSSocketServer::Create() {
     ServerSocket = socket(23, 1, 6);
 }
 
+void BSSocketServer::SetOptions() {}
+
 void BSSocketServer::Accept() {
     Socket = accept(ServerSocket, 0, 0);
 }

@@ -20,5 +20,8 @@ template BSContainer::ForEachResult BSTArray<hkRefPtr<hknpBSMouseSpringAction>, 
 template BSTArrayConstIterator<hkRefPtr<hknpBSMouseSpringAction>>::BSTArrayConstIterator(hkRefPtr<hknpBSMouseSpringAction> const *);
 template BSTArrayConstIterator<hkRefPtr<hknpBSMouseSpringAction>>::~BSTArrayConstIterator();
 template bool BSTArrayConstIterator<hkRefPtr<hknpBSMouseSpringAction>>::operator!=(BSTArrayConstIterator<hkRefPtr<hknpBSMouseSpringAction>> const &) const;
+template hknpBSMouseSpringAction * hkRefPtr<hknpBSMouseSpringAction>::operator->() const;
+template hkRefPtr<hknpBSMouseSpringAction> const & BSTArrayConstIterator<hkRefPtr<hknpBSMouseSpringAction>>::operator*() const;
+template BSTArrayConstIterator<hkRefPtr<hknpBSMouseSpringAction>> & BSTArrayConstIterator<hkRefPtr<hknpBSMouseSpringAction>>::operator++();
 template BSTArrayConstIterator<hkRefPtr<hknpBSMouseSpringAction>> BSTArray<hkRefPtr<hknpBSMouseSpringAction>, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayConstIterator<hkRefPtr<hknpBSMouseSpringAction>> BSTArray<hkRefPtr<hknpBSMouseSpringAction>, BSTArrayHeapAllocator>::end() const;

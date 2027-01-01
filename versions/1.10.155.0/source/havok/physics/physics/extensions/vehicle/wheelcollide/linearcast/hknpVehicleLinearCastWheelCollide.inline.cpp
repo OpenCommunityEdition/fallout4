@@ -7,6 +7,9 @@
 #include "havok/common/base/types/hktrait.h"
 #include "havok/physics/physics/extensions/vehicle/wheelcollide/linearcast/hknpvehiclelinearcastwheelcollide.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template void hkArrayUtil::construct<hknpVehicleLinearCastWheelCollide::WheelState>(hknpVehicleLinearCastWheelCollide::WheelState *, int, hkTrait::TraitBool<0>);
 template hkArray<hknpVehicleLinearCastWheelCollide::WheelState, hkContainerHeapAllocator>::hkArray();
@@ -17,3 +20,9 @@ template hkResult hkArrayBase<hknpVehicleLinearCastWheelCollide::WheelState>::_r
 template void hkArrayBase<hknpVehicleLinearCastWheelCollide::WheelState>::_setSize(hkMemoryAllocator &, int);
 template int hkArrayBase<hknpVehicleLinearCastWheelCollide::WheelState>::getSize() const;
 template void hkArray<hknpVehicleLinearCastWheelCollide::WheelState, hkContainerHeapAllocator>::setSize(int);
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+#endif

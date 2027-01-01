@@ -503,27 +503,6 @@ void* hkMemoryMeshTexture_getClassType()
 }
 }   // namespace f4m_141f5d770
 
-// @f4 0x141f5d7d0
-// hkMeshTexture::hkMeshTexture   hkmeshtexture.h:72
-namespace f4m_141f5d7e0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    unsigned int m8; // +0x8
-};
-
-extern unsigned char DAT_142e739d8[];
-
-Object* hkMeshTexture_ctor(Object* apArg1)
-{
-    apArg1->m8 = 0xffff0001;
-    apArg1->m0 = DAT_142e739d8;
-    return apArg1;
-}
-}   // namespace f4m_141f5d7e0
-
 // @f4 0x141f5d7f0
 // hkMemoryMeshTexture::Sampler::~Sampler
 namespace f4m_141f5d800 {

@@ -3706,37 +3706,6 @@ void* std_Func_impl_scalar_deleting_destructor_4(void** self, uint32_t flags) {
 }
 }   // namespace f4m_1412a6a40
 
-// @f4 0x1412a6a80
-// nsMainMenu::DLCChanged_ConfirmResetCallback::`scalar deleting destructor'
-namespace f4m_1412a6a90 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// src: RTTI (IMessageBoxCallback, vtable slot 0 is its scalar deleting destructor)
-class IMessageBoxCallback
-{
-public:
-	virtual ~IMessageBoxCallback() {}
-
-	void* nsMainMenu_DLCChanged_ConfirmResetCallback_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* IMessageBoxCallback::nsMainMenu_DLCChanged_ConfirmResetCallback_scalar_deleting_destructor(unsigned int flags)
-{
-	this->IMessageBoxCallback::~IMessageBoxCallback();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_1412a6a90
-
 // @f4 0x1412a6ad0
 // nsMainMenu::DeviceSelectCallback::`scalar deleting destructor'
 namespace f4m_1412a6ae0 {
@@ -3808,37 +3777,6 @@ void *ObjectStub::MainMenu_scalar_deleting_destructor(unsigned int flag)
     return this;
 }
 }   // namespace f4m_1412a6b30
-
-// @f4 0x1412a6b60
-// nsMainMenu::NoDurangoUserSignedInCallback::`scalar deleting destructor'
-namespace f4m_1412a6b70 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// src: RTTI (IMessageBoxCallback, vtable slot 0 is its scalar deleting destructor)
-class IMessageBoxCallback
-{
-public:
-	virtual ~IMessageBoxCallback() {}
-
-	void* nsMainMenu_NoDurangoUserSignedInCallback_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* IMessageBoxCallback::nsMainMenu_NoDurangoUserSignedInCallback_scalar_deleting_destructor(unsigned int flags)
-{
-	this->IMessageBoxCallback::~IMessageBoxCallback();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_1412a6b70
 
 // @f4 0x1412a6c70
 // BSSystemUtility::SetNoUserWarningCallback   bssystemutility.h:236

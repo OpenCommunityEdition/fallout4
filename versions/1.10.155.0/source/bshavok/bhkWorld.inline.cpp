@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for bhkWorld.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hclBSWorld;
 class __declspec(dllexport) hknpBSShapeCodec;
 class __declspec(dllexport) hclSimpleWindAction;
 class __declspec(dllexport) hclWorld;
@@ -13,12 +14,16 @@ class __declspec(dllexport) hknpBackfaceCollisionModifier;
 class __declspec(dllexport) hknpCollisionFilter;
 class __declspec(dllexport) hknpPhysicsSystem;
 class __declspec(dllexport) bhkWorld;
+class __declspec(dllexport) bhkIWorldStepListener;
 class __declspec(dllexport) bhkCollisionFilter;
+namespace BSClothUtils { class __declspec(dllexport) BSTransformSet; }
 class __declspec(dllexport) bhkMultithreadedSystem;
 class __declspec(dllexport) bhkTrapListener;
 struct __declspec(dllexport) hkTaskGraph;
+class __declspec(dllexport) hclClothData;
 class __declspec(dllexport) hclClothInstance;
 class __declspec(dllexport) hknpBodyManager;
+struct __declspec(dllexport) hknpRayCastQueryResult;
 class __declspec(dllexport) hclBSClothParameterizedWindAction;
 
 #include "bscore/bsautolock.h"
@@ -44,6 +49,7 @@ class __declspec(dllexport) hclBSClothParameterizedWindAction;
 #include "bshavok/bhknpcollisionobject.h"
 #include "bshavok/bhkworld.h"
 #include "bshavok/bhkworld.local.h"
+#include "bshavok/bsclothutils.h"
 #include "bshavok/hclbsclothparameterizedwindaction.h"
 #include "bshavok/hknpbackfacecollisionmodifier.h"
 #include "bshavok/hknpbsbroadphaseconfig.h"
@@ -59,6 +65,7 @@ class __declspec(dllexport) hclBSClothParameterizedWindAction;
 #include "havok/physics/physics/dynamics/world/commands/hknpinternalcommands.h"
 #include "havok/source/behavior/physicsbridge/hkbnpphysicsinterface.h"
 #include "havok/source/cloth/cloth/action/simplewind/hclsimplewindaction.h"
+#include "havok/source/cloth/cloth/cloth/hclclothdata.h"
 #include "havok/source/cloth/cloth/cloth/hclclothinstance.h"
 #include "havok/source/cloth/cloth/job/fullcloth/hclfullclothjob.h"
 #include "havok/source/cloth/cloth/operator/hcloperator.h"
@@ -76,6 +83,7 @@ class __declspec(dllexport) hclBSClothParameterizedWindAction;
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/physics/physics/collide/broadphase/hknpbroadphaseconfig.h"
 #include "havok/source/physics/physics/collide/filter/hknpcollisionfilter.h"
+#include "havok/source/physics/physics/collide/query/hknpcollisionresult.h"
 #include "havok/source/physics/physics/collide/shape/decorator/scaled/hknpscaledconvexshape.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodymanager.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotion.h"
@@ -84,6 +92,9 @@ class __declspec(dllexport) hclBSClothParameterizedWindAction;
 #include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
 #include "havok/source/physics/physics/extensions/charactercontrol/proxy/hknpcharacterproxy.h"
 #include "havok/source/physics/physics/extensions/physicssystem/hknpphysicssystem.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template unsigned int BSCRC32::CRC<hknpBSWorld *>(hknpBSWorld *const &, unsigned int);
 template unsigned int BSCRC32::CRC<hknpBSWorld *>(hknpBSWorld *const &, unsigned int, BSIntToType<8>);
@@ -280,6 +291,26 @@ template hkRefPtr<hclBSClothParameterizedWindAction> & BSTArray<hkRefPtr<hclBSCl
 template hclTransformSet *& hkArrayBase<hclTransformSet *>::operator[](int);
 template hclClothState const *const & hkArrayBase<hclClothState const *>::operator[](int) const;
 template hclOperator const *const & hkArrayBase<hclOperator const *>::operator[](int) const;
+template hknpBSWorld const * hkRefPtr<hknpBSWorld const>::operator->() const;
+template hclBSClothParameterizedWindAction * hkRefPtr<hclBSClothParameterizedWindAction>::operator->() const;
+template hclBSWorld * hkRefPtr<hclBSWorld>::operator->() const;
+template hknpScaledConvexShape * hkRefPtr<hknpScaledConvexShape>::operator->() const;
+template hkRefPtr<hclClothInstance> const & BSTArrayConstIterator<hkRefPtr<hclClothInstance>>::operator*() const;
+template DeferredPhysicsWorld::Command<DeferredPhysicsWorld::hknpBSScaleConvexShapeCommand> & BSTArrayIterator<DeferredPhysicsWorld::Command<DeferredPhysicsWorld::hknpBSScaleConvexShapeCommand>>::operator*() const;
+template DeferredPhysicsWorld::Command<hknpSetBodyMassCommand> & BSTArrayIterator<DeferredPhysicsWorld::Command<hknpSetBodyMassCommand>>::operator*() const;
+template DeferredPhysicsWorld::Command<hknpSetBodyPositionCommand> & BSTArrayIterator<DeferredPhysicsWorld::Command<hknpSetBodyPositionCommand>>::operator*() const;
+template DeferredPhysicsWorld::Command<hknpSetBodyTransformCommand> & BSTArrayIterator<DeferredPhysicsWorld::Command<hknpSetBodyTransformCommand>>::operator*() const;
+template DeferredPhysicsWorld::Command<hknpSetBodyVelocityCommand> & BSTArrayIterator<DeferredPhysicsWorld::Command<hknpSetBodyVelocityCommand>>::operator*() const;
+template DeferredPhysicsWorld::ThreadLocalCommands & BSTArrayIterator<DeferredPhysicsWorld::ThreadLocalCommands>::operator*() const;
+template BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator> & BSTArrayIterator<BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>>::operator*() const;
+template BSTArrayConstIterator<hkRefPtr<hclClothInstance>> & BSTArrayConstIterator<hkRefPtr<hclClothInstance>>::operator++();
+template BSTArrayIterator<DeferredPhysicsWorld::Command<DeferredPhysicsWorld::hknpBSScaleConvexShapeCommand>> & BSTArrayIterator<DeferredPhysicsWorld::Command<DeferredPhysicsWorld::hknpBSScaleConvexShapeCommand>>::operator++();
+template BSTArrayIterator<DeferredPhysicsWorld::Command<hknpSetBodyPositionCommand>> & BSTArrayIterator<DeferredPhysicsWorld::Command<hknpSetBodyPositionCommand>>::operator++();
+template BSTArrayIterator<DeferredPhysicsWorld::Command<hknpSetBodyTransformCommand>> & BSTArrayIterator<DeferredPhysicsWorld::Command<hknpSetBodyTransformCommand>>::operator++();
+template BSTArrayIterator<DeferredPhysicsWorld::Command<hknpSetBodyVelocityCommand>> & BSTArrayIterator<DeferredPhysicsWorld::Command<hknpSetBodyVelocityCommand>>::operator++();
+template BSTArrayIterator<DeferredPhysicsWorld::ThreadLocalCommands> & BSTArrayIterator<DeferredPhysicsWorld::ThreadLocalCommands>::operator++();
+template BSTArrayIterator<BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>> & BSTArrayIterator<BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>>::operator++();
+template BSTScatterTableBase<BSTScatterTableTraits<hknpBSWorld *, hknpBSWorld *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<hknpBSWorld *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hknpBSWorld *, hknpBSWorld *, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<hknpBSWorld *, hknpBSWorld *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<hknpBSWorld *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hknpBSWorld *, hknpBSWorld *, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::operator++();
 template bool ArrayEqualFunctor<bhkIWorldStepListener *, bhkIWorldStepListener *>::operator()(bhkIWorldStepListener *const &, bhkIWorldStepListener *const &) const;
 template unsigned int BSTArray<bhkIWorldStepListener *, BSTArrayHeapAllocator>::Add(bhkIWorldStepListener *&&);
 template unsigned int BSTArray<DeferredPhysicsWorld::Command<DeferredPhysicsWorld::hknpBSScaleConvexShapeCommand>, BSTAlignedHeapArrayAllocator<16>::Allocator>::Add(DeferredPhysicsWorld::Command<DeferredPhysicsWorld::hknpBSScaleConvexShapeCommand> &&);
@@ -473,6 +504,8 @@ template hclBSClothParameterizedWindAction * hkRefPtr<hclBSClothParameterizedWin
 template hclClothInstance * hkRefPtr<hclClothInstance>::val() const;
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template BSTScatterTableBase<BSTScatterTableTraits<hknpBSWorld *, hknpBSWorld *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<hknpBSWorld *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hknpBSWorld *, hknpBSWorld *, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<hknpBSWorld *, hknpBSWorld *, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<hknpBSWorld *, hknpBSWorld *, ::BSTSetKeyValuePolicy> const *, unsigned int);
 template void DeferredPhysicsWorld::Command<DeferredPhysicsWorld::hknpBSScaleConvexShapeCommand>::operator delete(void *, void *);
 template void DeferredPhysicsWorld::Command<hknpSetBodyPositionCommand>::operator delete(void *, void *);

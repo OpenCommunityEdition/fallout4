@@ -10,6 +10,9 @@ class __declspec(dllexport) hclAntiPinchConstraintInstanceData;
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template void hkArrayUtil::constructWithCopy<hkEnum<hclAntiPinchConstraintInstanceData::State, unsigned char>>(hkEnum<hclAntiPinchConstraintInstanceData::State, unsigned char> *, int, hkEnum<hclAntiPinchConstraintInstanceData::State, unsigned char> const &, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkEnum<hclAntiPinchConstraintInstanceData::State, unsigned char>>(hkEnum<hclAntiPinchConstraintInstanceData::State, unsigned char> *, int, hkTrait::TraitBool<0>);
@@ -32,3 +35,7 @@ template void hkArray<hkEnum<hclAntiPinchConstraintInstanceData::State, unsigned
 template int hkArrayBase<hkEnum<hclAntiPinchConstraintInstanceData::State, unsigned char>>::getCapacity() const;
 template int hkArrayBase<hclAntiPinchConstraintSet::PerParticle>::getSize() const;
 template void hkArray<hkEnum<hclAntiPinchConstraintInstanceData::State, unsigned char>, hkContainerHeapAllocator>::setSize(int, hkEnum<hclAntiPinchConstraintInstanceData::State, unsigned char> const &);
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+#endif

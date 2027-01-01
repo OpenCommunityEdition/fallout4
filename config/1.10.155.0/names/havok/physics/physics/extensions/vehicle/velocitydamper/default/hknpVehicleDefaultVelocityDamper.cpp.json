@@ -2,8 +2,6 @@
 "2": {
 "??0hknpVehicleDefaultVelocityDamper@f4m_141f96f20@@QEAA@XZ": "??0hknpVehicleDefaultVelocityDamper@@QEAA@XZ",
 "??_7hknpVehicleDefaultVelocityDamper@f4m_141f96f20@@6B@": "??_7hknpVehicleDefaultVelocityDamper@@6B@",
-"?DAT_142e94a78@f4m_141f96f60@@3PAEA": "??_7hknpVehicleVelocityDamper@@6B@",
-"?hknpVehicleDefaultVelocityDamper_applyVelocityDamping@f4m_141f96f50@@YAXXZ": "?applyVelocityDamping@hknpVehicleDefaultVelocityDamper@@UEAAXMAEAVhknpVehicleInstance@@@Z",
-"?hknpVehicleVelocityDamper_ctor@f4m_141f96f60@@YAPEAUObject@1@PEAU21@@Z": "??0hknpVehicleVelocityDamper@@IEAA@XZ"
+"?hknpVehicleDefaultVelocityDamper_applyVelocityDamping@f4m_141f96f50@@YAXXZ": "?applyVelocityDamping@hknpVehicleDefaultVelocityDamper@@UEAAXMAEAVhknpVehicleInstance@@@Z"
 }
 }

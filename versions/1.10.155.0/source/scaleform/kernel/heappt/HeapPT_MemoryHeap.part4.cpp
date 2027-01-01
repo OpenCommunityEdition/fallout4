@@ -42,30 +42,6 @@ void* HeapPT_HeapRoot_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_142120060
 
-// @f4 0x142120080
-// Scaleform::MemoryHeapPT::`scalar deleting destructor'
-namespace f4m_142120090 {
-extern "C" {
-    extern char DAT_142eae230[];
-    void Scaleform_Lock_dtor(void* base);
-    void op_delete(void* block);
-}
-
-struct TargetObject {
-    void* vptr;             // offset 0
-    char pad[0x90];         // offsets 8..0x97
-    char subobject;         // offset 0x98
-};
-
-extern "C" void* Scaleform_MemoryHeapPT_scalar_deleting_destructor(TargetObject* self, int flags) {
-    self->vptr = DAT_142eae230;
-    Scaleform_Lock_dtor(&self->subobject);
-    if (flags & 1)
-        op_delete(self);
-    return self;
-}
-}   // namespace f4m_142120090
-
 // @f4 0x1421200d0
 // Scaleform::MemoryHeapPT::AddRef   heappt_memoryheap.cpp:293
 namespace f4m_1421200e0 {

@@ -2305,33 +2305,6 @@ void* BGSProcedureActivateExecState_scalar_deleting_destructor(void* apArg1, int
 }
 }   // namespace f4m_1406c7c70
 
-// @f4 0x1406c7e00
-// BSPathingSolution::GetLastNode   bspathingsolution.h:583
-namespace f4m_1406c7e10 {
-struct FUN_1406c7e10_Param
-{
-    uint8_t unk00[0x90];
-    uint64_t unk90;
-    uint32_t unk98;
-    uint8_t unk9c[0x04];
-    uint32_t unk0a0;
-};
-
-extern "C" uint64_t BSPathingSolution_GetLastNode(FUN_1406c7e10_Param* self)
-{
-    uint32_t count = self->unk0a0;
-
-    if (count == 0)
-    {
-        return 0;
-    }
-
-    uint64_t index = (uint64_t)(count - 1);
-    uint64_t base = self->unk90;
-    return base + (index * 9 * 8);
-}
-}   // namespace f4m_1406c7e10
-
 // @f4 0x1406c7e50
 // ActorPackage::GetUsePrefSpeed   actorpackage.h:103
 namespace f4m_1406c7e60 {
@@ -2350,27 +2323,6 @@ unsigned char ActorPackage_GetUsePrefSpeed(const Record_1406c7e60* record)
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace f4m_1406c7e60
-
-// @f4 0x1406c7f20
-// ActorState::IsInFlyMoveState   actorstate.h:46
-namespace f4m_1406c7f30 {
-extern "C" {
-    bool ActorState_IsInFlyMoveState(void* param_rcx);
-}
-
-extern "C" bool ActorState_IsInFlyMoveState(void* param_rcx) {
-    struct UnkStruct {
-        uint64_t unk00;
-        uint32_t field_8;
-    };
-
-    UnkStruct* self = (UnkStruct*)param_rcx;
-    uint32_t val = self->field_8;
-    bool result = ((val & 0x1c000) == 0x8000);
-
-    return result;
-}
-}   // namespace f4m_1406c7f30
 
 // @f4 0x1406c7f40
 // BSPathingSolution::MakeSplineForNodes   bspathingsolution.h:737
@@ -2466,29 +2418,6 @@ void BSPathingGoal_SetHeightType(Record_1406c8180* record, unsigned char value)
     record->flags |= value;
 }
 }   // namespace f4m_1406c8180
-
-// @f4 0x1406c8190
-// BSPathingGoal::SetTargetType   bspathinggoal.h:116
-namespace f4m_1406c81a0 {
-struct Record_1406c81a0
-{
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned short unk38;
-    unsigned char unk3a;
-    unsigned char flags;
-};
-void BSPathingGoal_SetTargetType(Record_1406c81a0* record, unsigned char value)
-{
-    record->flags &= 0xf3u;
-    record->flags |= value;
-}
-}   // namespace f4m_1406c81a0
 
 // @f4 0x142a582c0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162

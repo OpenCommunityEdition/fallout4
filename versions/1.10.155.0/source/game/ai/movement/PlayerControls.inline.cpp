@@ -1,8 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for PlayerControls.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace SpellAttack { struct __declspec(dllexport) Event; }
+class __declspec(dllexport) PlayerInputHandler;
+class __declspec(dllexport) PlayerCharacter;
+class __declspec(dllexport) NiPoint2;
 class __declspec(dllexport) CompanionListener;
 class __declspec(dllexport) PlayerControls;
-class __declspec(dllexport) PlayerInputHandler;
 class __declspec(dllexport) InputEvent;
 class __declspec(dllexport) HeldStateHandler;
 class __declspec(dllexport) BSInputEventUser;
@@ -18,8 +21,10 @@ class __declspec(dllexport) BSInputEventUser;
 #include "bsresource/bsresourceentrydb.h"
 #include "game/ai/aiprocess.h"
 #include "game/ai/movement/playercontrols.h"
+#include "game/ai/playercharacter.h"
 #include "game/interface/companionlistener.h"
 #include "game/interface/hud/hudevents.h"
+#include "gamebryo/corelibs/nimain/nipoint2.h"
 #ifdef BETAVERSION
 #include "bscore/bstsmallarray.h"
 #endif
@@ -74,6 +79,14 @@ template bool BSTArrayConstIterator<PlayerInputHandler *>::operator!=(BSTArrayCo
 template BSTEventSink<SpellAttack::Event> *const & BSTArray<BSTEventSink<SpellAttack::Event> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template HeldStateHandler *const & BSTArray<HeldStateHandler *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template PlayerInputHandler *const & BSTArray<PlayerInputHandler *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<SpellAttack::Event> *& BSTArrayIterator<BSTEventSink<SpellAttack::Event> *>::operator*() const;
+template BSTEventSink<MeleeAttackJustReleasedEvent> *& BSTArrayIterator<BSTEventSink<MeleeAttackJustReleasedEvent> *>::operator*() const;
+template HeldStateHandler *& BSTArrayIterator<HeldStateHandler *>::operator*() const;
+template PlayerInputHandler *& BSTArrayIterator<PlayerInputHandler *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<SpellAttack::Event> *> & BSTArrayIterator<BSTEventSink<SpellAttack::Event> *>::operator++();
+template BSTArrayIterator<BSTEventSink<MeleeAttackJustReleasedEvent> *> & BSTArrayIterator<BSTEventSink<MeleeAttackJustReleasedEvent> *>::operator++();
+template BSTArrayIterator<HeldStateHandler *> & BSTArrayIterator<HeldStateHandler *>::operator++();
+template BSTArrayIterator<PlayerInputHandler *> & BSTArrayIterator<PlayerInputHandler *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<SpellAttack::Event> *, BSTEventSink<SpellAttack::Event> *>::operator()(BSTEventSink<SpellAttack::Event> *const &, BSTEventSink<SpellAttack::Event> *const &) const;
 template bool ArrayEqualFunctor<HeldStateHandler *, PlayerInputHandler *>::operator()(HeldStateHandler *const &, PlayerInputHandler *const &) const;
 template bool ArrayEqualFunctor<PlayerInputHandler *, PlayerInputHandler *>::operator()(PlayerInputHandler *const &, PlayerInputHandler *const &) const;
@@ -112,10 +125,14 @@ template BSTArrayIterator<PlayerInputHandler *> BSTArray<PlayerInputHandler *, B
 template BSTArray<PlayerControlsData, BSTSmallArrayHeapAllocator<76>>::BSTArray();
 template BSTSmallArray<PlayerControlsData, 1>::BSTSmallArray();
 template BSTSmallArrayHeapAllocator<76>::BSTSmallArrayHeapAllocator();
+template BSTArray<PlayerControlsData, BSTSmallArrayHeapAllocator<76>>::~BSTArray();
+template PlayerControlsData & BSTArray<PlayerControlsData, BSTSmallArrayHeapAllocator<76>>::operator[](unsigned int);
 template bool BSTSmallArrayHeapAllocator<76>::Allocate(unsigned int, unsigned int);
+template void BSTArray<PlayerControlsData, BSTSmallArrayHeapAllocator<76>>::Clear(bool);
 template void BSTSmallArrayHeapAllocator<76>::Deallocate();
 template void BSTArray<PlayerControlsData, BSTSmallArrayHeapAllocator<76>>::DestructItems(unsigned int, unsigned int);
 template unsigned int BSTSmallArrayHeapAllocator<76>::QAllocSize() const;
 template void * BSTSmallArrayHeapAllocator<76>::QBuffer();
 template bool BSTSmallArrayHeapAllocator<76>::Reallocate(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
+template bool BSTArray<PlayerControlsData, BSTSmallArrayHeapAllocator<76>>::SetSize(unsigned int);
 #endif

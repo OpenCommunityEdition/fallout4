@@ -23,6 +23,7 @@ template NiTStringPointerMap<NiPointer<NiSequence>>::~NiTStringPointerMap();
 template NiTStringTemplateMap<NiTPointerMap<char const *, NiPointer<NiSequence>>, NiPointer<NiSequence>>::~NiTStringTemplateMap();
 template NiPointer<NiSequence> & NiPointer<NiSequence>::operator=(NiPointer<NiSequence> const &);
 template NiPointer<NiSequence> & NiPointer<NiSequence>::operator=(NiSequence *);
+template NiSequence * NiPointer<NiSequence>::operator->() const;
 template NiSequence * NiPointer<NiSequence>::Acquire(NiSequence *);
 template void NiTMapBase<NiTPointerAllocator<unsigned __int64>, char const *, NiPointer<NiSequence>>::ClearValue(NiTMapItem<char const *, NiPointer<NiSequence>> *);
 template void NiTStringTemplateMap<NiTPointerMap<char const *, NiPointer<NiSequence>>, NiPointer<NiSequence>>::ClearValue(NiTMapItem<char const *, NiPointer<NiSequence>> *);

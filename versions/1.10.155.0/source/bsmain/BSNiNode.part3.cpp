@@ -136,20 +136,6 @@ Object* BSNiNode_ctor(Object* apThis)
 }
 }   // namespace f4m_141cd4710
 
-// @f4 0x141cd4a10
-// BSNiNode::~BSNiNode   bsninode.cpp:118
-namespace f4m_141cd4a20 {
-struct DispatchObject141cd4a20 { const void* dispatch; };
-extern const char DAT_142e312a8[];
-void NiNode_dtor(DispatchObject141cd4a20* self);
-
-void BSNiNode_dtor(DispatchObject141cd4a20* self)
-{
-    self->dispatch = DAT_142e312a8;
-    NiNode_dtor(self);
-}
-}   // namespace f4m_141cd4a20
-
 // @f4 0x141cd4a30
 // BSNiNode::SetNewName   bsninode.cpp:153
 namespace f4m_141cd4a40 {
@@ -188,30 +174,6 @@ void BSNiNode::SetNewName(NiNode* apNode, const char* apAppend)
     strcat_s(newName, size, apAppend);
 }
 }   // namespace f4m_141cd4a40
-
-// @f4 0x141cd4af0
-// BSNiNode::`scalar deleting destructor'
-namespace f4m_141cd4b00 {
-extern const void* const DAT_142e312a8[];
-void NiNode_dtor(void* object);
-extern unsigned char DAT_1438cc980[];
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
-
-// src: RTTI BSNiNode; REASONED; destroys the object and conditionally releases its storage.
-void* DeleteBSNiNode(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = DAT_142e312a8;
-    NiNode_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, true);
-    }
-    return object;
-}
-}   // namespace f4m_141cd4b00
 
 // @f4 0x142af4cd0
 // `dynamic initializer for 'BSNiNode::ms_RTTI''   bsninode.cpp:17

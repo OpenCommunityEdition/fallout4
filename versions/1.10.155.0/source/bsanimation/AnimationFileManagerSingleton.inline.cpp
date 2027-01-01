@@ -65,6 +65,13 @@ template bool BSTArrayConstIterator<LoadingIdleAnimData>::operator!=(BSTArrayCon
 template LoadedIdleAnimData & BSTArray<LoadedIdleAnimData, BSTArrayHeapAllocator>::operator[](unsigned int);
 template LoadingIdleAnimData & BSTArray<LoadingIdleAnimData, BSTArrayHeapAllocator>::operator[](unsigned int);
 template LoadingIdleAnimData const & BSTArray<LoadingIdleAnimData, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template hkbAnimationBindingWithTriggers * hkRefPtr<hkbAnimationBindingWithTriggers>::operator->() const;
+template LoadingIdleAnimData const & BSTArrayConstIterator<LoadingIdleAnimData>::operator*() const;
+template LoadedIdleAnimData & BSTArrayIterator<LoadedIdleAnimData>::operator*() const;
+template LoadingIdleAnimData & BSTArrayIterator<LoadingIdleAnimData>::operator*() const;
+template BSTArrayConstIterator<LoadingIdleAnimData> & BSTArrayConstIterator<LoadingIdleAnimData>::operator++();
+template BSTArrayIterator<LoadedIdleAnimData> & BSTArrayIterator<LoadedIdleAnimData>::operator++();
+template BSTArrayIterator<LoadingIdleAnimData> & BSTArrayIterator<LoadingIdleAnimData>::operator++();
 template unsigned int BSTArray<LoadedIdleAnimData, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<LoadingIdleAnimData, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<LoadedIdleAnimData, BSTArrayHeapAllocator>::Clear(bool);

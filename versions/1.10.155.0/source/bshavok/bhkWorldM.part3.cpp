@@ -69,39 +69,6 @@ bhkWorldM::bhkWorldM(hknpWorldCinfo const& arInfo, hkVector4f const& arWorldSize
 }
 }   // namespace f4m_141db5070
 
-// @f4 0x141db52b0
-// bhkWorldM::`scalar deleting destructor'
-namespace f4m_141db52c0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_142e433c8[];
-extern unsigned char DAT_1438cc980[];
-void* MemoryManager_Deallocate(void*, void*, unsigned char);
-void* MemoryManager_UpdateInitState(void*, void*);
-void* bhkWorld_dtor(Object*, int);
-
-void* bhkWorldM_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142e433c8;
-    bhkWorld_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141db52c0
-
 // @f4 0x142af83c0
 // `dynamic initializer for 'bhkWorldM::ms_RTTI''   bhkworldm.cpp:12
 namespace f4m_142af83d0 {

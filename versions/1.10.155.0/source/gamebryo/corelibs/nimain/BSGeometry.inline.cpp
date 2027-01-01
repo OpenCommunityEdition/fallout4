@@ -5,8 +5,9 @@ class __declspec(dllexport) BSGeometry;
 class __declspec(dllexport) NiAVObject;
 class __declspec(dllexport) NiBound;
 #ifdef BETAVERSION
-namespace BSSkin { class __declspec(dllexport) Instance; }
 class __declspec(dllexport) BSDynPosData;
+namespace BSSkin { class __declspec(dllexport) Instance; }
+class __declspec(dllexport) NiSkinInstance;
 #endif
 
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
@@ -21,6 +22,7 @@ class __declspec(dllexport) BSDynPosData;
 #ifdef BETAVERSION
 #include "gamebryo/corelibs/nimain/bsdynposdata.h"
 #include "gamebryo/corelibs/nimain/niskininstance.h"
+#include "gamebryo/corelibs/nimain/niskinpartition.h"
 #endif
 
 template void NiBinaryStreamLoad<unsigned __int64>(NiBinaryStream &, unsigned __int64 *, unsigned int);
@@ -30,11 +32,15 @@ template void NiStreamSaveBinary<unsigned __int64>(NiStream &, unsigned __int64 
 template NiPointer<BSSkin::Instance>::NiPointer();
 template NiPointer<NiProperty>::NiPointer();
 template NiPointer<BSSkin::Instance>::~NiPointer();
+template BSSkin::Instance * NiPointer<BSSkin::Instance>::operator->() const;
 
 #ifdef BETAVERSION
 template NiPointer<BSSkin::Instance>::NiPointer(BSSkin::Instance *);
 template NiPointer<NiSkinInstance>::NiPointer(NiSkinInstance *);
 template NiPointer<NiSkinInstance>::~NiPointer();
+template NiPointer<NiSkinPartition>::operator NiSkinPartition *() const;
+template NiSkinInstance * NiPointer<NiSkinInstance>::operator->() const;
+template NiSkinInstance & NiPointer<NiSkinInstance>::operator*() const;
 template NiSkinInstance * NiPointer<NiSkinInstance>::Acquire(NiSkinInstance *);
 template void NiPointer<NiSkinInstance>::Release(NiSkinInstance *);
 template BSSkin::Instance * NiPointer<BSSkin::Instance>::getPtr() const;

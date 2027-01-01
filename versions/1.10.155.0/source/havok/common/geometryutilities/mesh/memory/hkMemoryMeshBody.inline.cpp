@@ -1,8 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkMemoryMeshBody.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkMeshBody;
 class __declspec(dllexport) hkIndexedTransformSet;
 class __declspec(dllexport) hkMemoryMeshBody;
-class __declspec(dllexport) hkMeshBody;
 
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -42,6 +42,7 @@ template hkRefPtr<hkIndexedTransformSet>::~hkRefPtr();
 template void hkRefPtr<hkMeshShape const>::operator=(hkMeshShape const *);
 template void hkRefPtr<hkIndexedTransformSet>::operator=(hkIndexedTransformSet *);
 template hkMeshVertexBuffer *& hkArrayBase<hkMeshVertexBuffer *>::operator[](int);
+template hkIndexedTransformSet * hkRefPtr<hkIndexedTransformSet>::operator->() const;
 template void hkArrayBase<hkMeshVertexBuffer *>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkMeshVertexBuffer *>::_pushBack(hkMemoryAllocator &, hkMeshVertexBuffer *const &);
 template hkResult hkArrayBase<hkMeshVertexBuffer *>::_reserve(hkMemoryAllocator &, int);

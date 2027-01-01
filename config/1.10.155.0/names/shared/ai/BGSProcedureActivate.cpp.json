@@ -270,7 +270,6 @@
 "?BSFixedString_dtor@f4m_142bb9500@@YAXPEAX@Z": "??1BSFixedString@@QEAA@XZ",
 "?BSFixedString_dtor@f4m_142bb9510@@YAXPEAX@Z": "??1BSFixedString@@QEAA@XZ",
 "?BSPathingGoal_SetHeightType@f4m_1406c8180@@YAXPEAURecord_1406c8180@1@E@Z": "?SetHeightType@BSPathingGoal@@QEAAXW4GOAL_HEIGHT_TYPE@1@@Z",
-"?BSPathingGoal_SetTargetType@f4m_1406c81a0@@YAXPEAURecord_1406c81a0@1@E@Z": "?SetTargetType@BSPathingGoal@@QEAAXW4FACE_TARGET_TYPE@1@@Z",
 "?BSPathingRequest_SetGoalHeightFixed@FUN_1406c8150_Object@f4m_1406c8150@@QEAAX_N@Z": "?SetGoalHeightFixed@BSPathingRequest@@QEAAX_N@Z",
 "?BSPathingSolution_MakeSplineForNodes@Object_1406c7f50@f4m_1406c7f50@@QEAAXIPEAX@Z": "?MakeSplineForNodes@BSPathingSolution@@QEBAXIAEAVBSPathingSpline@@@Z",
 "?BSPathingSpline_SetKeys@f4m_1406c7f50@@YAXPEAXPEAUEntry_1406c7f50@1@010_N@Z": "?SetKeys@BSPathingSpline@@QEAAXAEBVNiPoint3@@000_N@Z",

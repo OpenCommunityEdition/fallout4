@@ -1517,42 +1517,6 @@ hkObj* target_14191c5d0(hkObj* self, uint32_t flags) {
 }
 }   // namespace f4m_14191c5d0
 
-// @f4 0x14191c620
-// hknpHBPUpdateTreeTask::`scalar deleting destructor'
-namespace f4m_14191c630 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* DAT_142c4a7c0;
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_14191c630(hkObj* self, uint32_t flags) {
-    self->vtbl = &DAT_142c4a7c0;
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0x20 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_14191c630
-
 // @f4 0x14191c6e0
 // hkArrayBase<`anonymous namespace'::TreePairState>::_clearAndDeallocate   hkarray.inl:169
 namespace f4m_14191c6f0 {

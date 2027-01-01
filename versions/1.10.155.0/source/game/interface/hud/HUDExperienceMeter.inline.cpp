@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for HUDExperienceMeter.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace GFx { class __declspec(dllexport) Value; } }
 class __declspec(dllexport) HUDComponentBase;
 
 #include "bscore/bstarray.h"
@@ -14,6 +15,7 @@ class __declspec(dllexport) HUDComponentBase;
 #include "bsresource/bsresourceentrydb.h"
 #include "game/interface/hud/hudcomponentbase.h"
 #include "game/interface/hud/hudnotificationevents.h"
+#include "scaleform/gfx/gfx_player.h"
 
 template void BSTArray<BSTEventSink<BSTValueRequestEvent<ExperienceMeterDisplayEvent>> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BSTValueRequestEvent<ExperienceMeterDisplayEvent>> *const &>(unsigned int, unsigned int, BSTEventSink<BSTValueRequestEvent<ExperienceMeterDisplayEvent>> *const &);
 template void BSTArray<BSTEventSink<ExperienceMeterDisplayEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<ExperienceMeterDisplayEvent> *const &>(unsigned int, unsigned int, BSTEventSink<ExperienceMeterDisplayEvent> *const &);
@@ -77,6 +79,8 @@ template BSTOptional<ExperienceMeterDisplayData> & BSTOptional<ExperienceMeterDi
 template bool BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<ExperienceMeterDisplayEvent>> *>::operator!=(BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<ExperienceMeterDisplayEvent>> *> const &) const;
 template BSTEventSink<BSTValueRequestEvent<ExperienceMeterDisplayEvent>> *const & BSTArray<BSTEventSink<BSTValueRequestEvent<ExperienceMeterDisplayEvent>> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<ExperienceMeterDisplayEvent> *const & BSTArray<BSTEventSink<ExperienceMeterDisplayEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<BSTValueRequestEvent<ExperienceMeterDisplayEvent>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ExperienceMeterDisplayEvent>> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ExperienceMeterDisplayEvent>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ExperienceMeterDisplayEvent>> *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<ExperienceMeterDisplayEvent>> *, BSTEventSink<BSTValueRequestEvent<ExperienceMeterDisplayEvent>> *>::operator()(BSTEventSink<BSTValueRequestEvent<ExperienceMeterDisplayEvent>> *const &, BSTEventSink<BSTValueRequestEvent<ExperienceMeterDisplayEvent>> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<ExperienceMeterDisplayEvent> *, BSTEventSink<ExperienceMeterDisplayEvent> *>::operator()(BSTEventSink<ExperienceMeterDisplayEvent> *const &, BSTEventSink<ExperienceMeterDisplayEvent> *const &) const;
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<ExperienceMeterDisplayEvent>> *, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<ExperienceMeterDisplayEvent>> *const &);

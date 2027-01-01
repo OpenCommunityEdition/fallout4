@@ -1,6 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for ImageSpaceManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) ImageSpaceTexture;
+namespace BSGraphics { class __declspec(dllexport) Renderer; }
 class __declspec(dllexport) ImageSpaceEffect;
+class __declspec(dllexport) ImageSpaceManager;
 namespace BSGraphics { class __declspec(dllexport) RenderTargetManager; }
 class __declspec(dllexport) BSShadowLight;
 class __declspec(dllexport) BSLight;
@@ -10,8 +13,10 @@ namespace BSGraphics { struct __declspec(dllexport) ShaderMacro; }
 class __declspec(dllexport) NiPoint4;
 
 #include "bscore/bstarray.h"
+#include "bsgraphics/bsgraphicsrenderer.h"
 #include "bsgraphics/bsgraphicsrendertargetmanager.h"
 #include "bsgraphics/bsgraphicstypes.h"
+#include "bsgraphics/win32/bsgraphicsrenderer_win32.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentrycache.h"
 #include "bsresource/bsresourceentrydb.h"
@@ -19,6 +24,7 @@ class __declspec(dllexport) NiPoint4;
 #include "bsshader/bsshadowfrustumlight.h"
 #include "bsshader/bsshadowlight.h"
 #include "bsshader/imagespaceeffect.h"
+#include "bsshader/imagespacemanager.h"
 #include "bsshader/imagespacetexture.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nipoint4.h"
@@ -26,6 +32,8 @@ class __declspec(dllexport) NiPoint4;
 #include "gamebryo/corelibs/nimain/nitcollection.h"
 
 template void BSTArray<char const *, BSTArrayHeapAllocator>::ConstructItems<char const *const &>(unsigned int, unsigned int, char const *const &);
+template bool BSGraphics::Renderer::IsShaderConstantUsed<BSGraphics::PixelShader>(BSGraphics::PixelShader *, unsigned int);
+template bool BSGraphics::Renderer::IsShaderConstantUsed<BSGraphics::VertexShader>(BSGraphics::VertexShader *, unsigned int);
 template NiTArray<ImageSpaceEffect *, NiTMallocInterface<ImageSpaceEffect *>>::NiTArray(unsigned int, unsigned int);
 template NiTPrimitiveArray<ImageSpaceEffect *>::NiTPrimitiveArray(unsigned int, unsigned int);
 template NiTArray<ImageSpaceEffect *, NiTMallocInterface<ImageSpaceEffect *>>::~NiTArray();

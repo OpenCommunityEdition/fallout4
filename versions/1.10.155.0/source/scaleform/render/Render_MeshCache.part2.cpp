@@ -110,17 +110,6 @@ MeshCache::MeshCache(MemoryHeap* pheap, const MeshCacheParams& params)
 } }
 }   // namespace f4m_14243bf90
 
-// @f4 0x14243c030
-// Scaleform::Render::MeshCacheConfig::MeshCacheConfig
-namespace f4m_14243c040 {
-struct Obj {
-    void* m_value;
-};
-
-extern "C" char DAT_142f1b310;
-Obj* Render_MeshCacheConfig_ctor(Obj* self) { self->m_value = &DAT_142f1b310; return self; }
-}   // namespace f4m_14243c040
-
 // @f4 0x14243c040
 // Scaleform::Render::MeshCache::MeshResult::MeshResult   render_meshcache.h:604
 namespace f4m_14243c050 {
@@ -511,21 +500,6 @@ void* Render_MeshCache_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_14243c480
-
-// @f4 0x14243c4a0
-// Scaleform::Render::MeshCacheConfig::`scalar deleting destructor'
-namespace f4m_14243c4b0 {
-extern void* DAT_142f1b310[];
-void FreeDefaultAlignedAllocation(void* apMemory);
-
-void** Render_MeshCacheConfig_scalar_deleting_destructor(void** apThis, unsigned int auiFlags)
-{
-	*apThis = DAT_142f1b310;
-	if (auiFlags & 1)
-		FreeDefaultAlignedAllocation(apThis);
-	return apThis;
-}
-}   // namespace f4m_14243c4b0
 
 // @f4 0x14243c4d0
 // Scaleform::Render::MeshVertexOutput::`scalar deleting destructor'

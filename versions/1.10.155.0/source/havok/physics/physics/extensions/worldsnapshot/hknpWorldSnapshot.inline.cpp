@@ -17,6 +17,7 @@ class __declspec(dllexport) hknpConstraintManager;
 #include "havok/source/physics/physics/dynamics/body/hknpbody.h"
 #include "havok/source/physics/physics/dynamics/constraint/hknpconstraintcinfo.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotion.h"
+#include "havok/source/physics/physics/dynamics/motion/hknpmotionid.h"
 #include "havok/source/physics/physics/extensions/worldsnapshot/hknpworldsnapshot.h"
 #ifdef BETAVERSION
 #include "havok/common/base/container/array/hkarrayutil.h"
@@ -33,7 +34,6 @@ class __declspec(dllexport) hknpConstraintManager;
 #include "havok/source/physics/physics/collide/shape/tagcodec/hknpshapetagcodec.h"
 #include "havok/source/physics/physics/dynamics/constraint/hknpconstraintmanager.h"
 #include "havok/source/physics/physics/dynamics/material/hknpmateriallibrary.h"
-#include "havok/source/physics/physics/dynamics/motion/hknpmotionid.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertieslibrary.h"
 #include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
 #include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
@@ -47,6 +47,7 @@ template hkArrayBase<hknpBody>::hkArrayBase(hkFinishLoadedObjectFlag);
 template hkArrayBase<hknpMotion>::hkArrayBase(hkFinishLoadedObjectFlag);
 template hknpBody & hkArrayBase<hknpBody>::back();
 template hkResult hkArray<hknpConstraintCinfo, hkContainerHeapAllocator>::reserve(int);
+template void hkArray<hknpMotionId, hkContainerHeapAllocator>::setSize(int);
 
 #ifdef BETAVERSION
 template void hkArrayUtil::constructWithCopy<hkReferencedObject *>(hkReferencedObject **, int, hkReferencedObject *const &, hkTrait::TraitBool<1>);

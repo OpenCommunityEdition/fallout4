@@ -1,9 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSResourceCacheDrive.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace BSResource { class __declspec(dllexport) Stream; }
+namespace BSResource { class __declspec(dllexport) AsyncStream; }
 
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
+#include "bsresource/bsresourceasyncstream.h"
 #include "bsresource/bsresourcecachedrive.h"
 #include "bsresource/bsresourcestream.h"
 #include "bssystem/bstsmartpointer.h"
@@ -33,9 +35,16 @@ template BSTSmartPointer<BSResource::CacheDrive::Impl, ::BSTSmartPointerIntrusiv
 template BSTArrayIterator<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>> const & BSTArrayIterator<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>>::operator=(BSTArrayIterator<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>> const &);
 template BSTSmartPointer<BSResource::CacheDrive::Impl, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSResource::CacheDrive::Impl, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSResource::CacheDrive::Impl *);
 template BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSResource::CacheDrive::Op *);
+template bool BSTSmartPointer<BSResource::CacheDrive::Impl, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
 template bool BSTArrayConstIterator<BSTEventSink<BSResource::CacheEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<BSResource::CacheEvent> *> const &) const;
 template bool BSTArrayConstIterator<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>>::operator!=(BSTArrayConstIterator<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>> const &) const;
 template BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount> & BSTArray<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::operator[](unsigned int);
+template BSResource::CacheDrive::Impl * BSTSmartPointer<BSResource::CacheDrive::Impl, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template BSResource::CacheDrive::Op * BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template BSTEventSink<BSResource::CacheEvent> *& BSTArrayIterator<BSTEventSink<BSResource::CacheEvent> *>::operator*() const;
+template BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount> & BSTArrayIterator<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>>::operator*() const;
+template BSTArrayIterator<BSTEventSink<BSResource::CacheEvent> *> & BSTArrayIterator<BSTEventSink<BSResource::CacheEvent> *>::operator++();
+template BSTArrayIterator<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>> & BSTArrayIterator<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>>::operator++();
 template BSResource::CacheDrive::Impl * BSTSmartPointerIntrusiveRefCount<BSResource::CacheDrive::Impl>::Acquire(BSResource::CacheDrive::Impl *);
 template unsigned int BSTArray<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Add(BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount> const &);
 template unsigned int BSTArray<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::AddUninitialized();

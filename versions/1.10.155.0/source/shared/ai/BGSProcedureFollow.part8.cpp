@@ -2589,30 +2589,6 @@ bool BSPathingRequest_GetFaceTargetAtGoal(const void* self)
 }
 }   // namespace f4m_1406e08b0
 
-// @f4 0x1406e08b0
-// BSPathingGoal::GetGoalAngleToFace   bspathinggoal.h:120
-namespace f4m_1406e08c0 {
-struct Object;
-
-struct Member10_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x10];
-	Member10_Object k10;
-};
-
-void BSPathingGoal_GetZAngle(Object*, void*, float);
-
-void BSPathingGoal_GetGoalAngleToFace(Object* apThis, float afArg1)
-{
-	BSPathingGoal_GetZAngle(apThis, &apThis->k10, afArg1);
-}
-}   // namespace f4m_1406e08c0
-
 // @f4 0x1406e08c0
 // BSPathingRequest::GetGoalAngleToFace   bspathingrequest.h:174
 namespace f4m_1406e08d0 {

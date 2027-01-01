@@ -1,3 +1,4 @@
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
@@ -7,6 +8,10 @@
 
 void NiPSysModifierActiveCtlr::GetTargetBoolValue(bool &bValue) {
     bValue = m_pkModifier->GetActive();
+}
+
+void NiPSysModifierActiveCtlr::CopyMembers(NiPSysModifierActiveCtlr *pkDest, NiCloningProcess &kCloning) {
+    NiPSysModifierBoolCtlr::CopyMembers(pkDest, kCloning);
 }
 
 namespace CreateNS_NiPSysModifierActiveCtlr {

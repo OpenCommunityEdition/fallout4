@@ -10290,40 +10290,6 @@ void* BSDismembermentExtraData_scalar_deleting_destructor(void* object, uint32_t
 }
 }   // namespace f4m_1402bd6e0
 
-// @f4 0x1402bd730
-// BSDismembermentLimbExtraData::`scalar deleting destructor'
-namespace f4m_1402bd740 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// The base class destructor, called on this object.
-void NiExtraData_dtor(void* object);
-
-// src: RTTI (BSDismembermentLimbExtraData, vtable slot 0 is its scalar deleting destructor)
-class BSDismembermentLimbExtraData
-{
-public:
-	virtual ~BSDismembermentLimbExtraData() { NiExtraData_dtor(this); }
-
-	void* BSDismembermentLimbExtraData_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* BSDismembermentLimbExtraData::BSDismembermentLimbExtraData_scalar_deleting_destructor(unsigned int flags)
-{
-	this->BSDismembermentLimbExtraData::~BSDismembermentLimbExtraData();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_1402bd740
-
 // @f4 0x1402bd790
 // BSShaderMaterialExtraData::`scalar deleting destructor'
 namespace f4m_1402bd7a0 {
@@ -11438,24 +11404,6 @@ const NiRTTI* BSDismembermentExtraData::GetRTTI() const
     return &BSDismembermentExtraData_ms_RTTI;
 }
 }   // namespace f4m_1402bf200
-
-// @f4 0x1402bf200
-// BSDismembermentLimbExtraData::GetRTTI   bsdismember.h:451
-namespace f4m_1402bf210 {
-struct NiRTTI;
-extern const NiRTTI BSDismembermentLimbExtraData_ms_RTTI;
-
-class BSDismembermentLimbExtraData {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
-
-// src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
-const NiRTTI* BSDismembermentLimbExtraData::GetRTTI() const
-{
-    return &BSDismembermentLimbExtraData_ms_RTTI;
-}
-}   // namespace f4m_1402bf210
 
 // @f4 0x1402bf210
 // BSShaderMaterialExtraData::GetRTTI   bsshadermaterial.h:116

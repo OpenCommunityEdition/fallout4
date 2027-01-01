@@ -77,6 +77,8 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<TESLeveledList const *
 template unsigned char const & BSTArray<unsigned char, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template BSTTuple<BGSKeyword *, unsigned int> & BSTArray<BSTTuple<BGSKeyword *, unsigned int>, BSScrapArrayAllocator>::operator[](unsigned int);
 template CALCED_OBJECT const & BSTArray<CALCED_OBJECT, BSScrapArrayAllocator>::operator[](unsigned int) const;
+template BSTTuple<BGSKeyword *, unsigned int> const & BSTArrayConstIterator<BSTTuple<BGSKeyword *, unsigned int>>::operator*() const;
+template BSTArrayConstIterator<BSTTuple<BGSKeyword *, unsigned int>> & BSTArrayConstIterator<BSTTuple<BGSKeyword *, unsigned int>>::operator++();
 template bool ArrayEqualFunctor<unsigned char, unsigned char>::operator()(unsigned char const &, unsigned char const &) const;
 template bool ArrayEqualFunctor<BSTTuple<BGSKeyword *, unsigned int>, BSTTuple<BGSKeyword *, unsigned int>>::operator()(BSTTuple<BGSKeyword *, unsigned int> const &, BSTTuple<BGSKeyword *, unsigned int> const &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<TESLeveledList const *, TESGlobal *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESLeveledList const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESLeveledList const *, TESGlobal *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor::operator()(TESLeveledList const *const &, TESGlobal *const &) const;

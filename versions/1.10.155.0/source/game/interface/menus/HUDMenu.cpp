@@ -1,5 +1,10 @@
+#include "bscore/bstarray.h"
 #include "bsdevices/xprefsettings.h"
 #include "bsmain/xinisetting.h"
+#include "game/interface/hud/hudcomponentbase.h"
+#include "game/interface/hud/hudmodes.h"
+#include "game/interface/menus/hudmenu.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
 #include "shared/misc/xgamesetting.h"
 
 SettingT<INISettingCollection> sPowerArmorGeometryNif("sPowerArmorGeometryNif:Interface", "Interface/Objects/PADashDials01.nif");
@@ -27,3 +32,22 @@ SettingT<GameSettingCollection> iHUDElementDisplayTimeShort("iHUDElementDisplayT
 SettingT<INISettingCollection> uLocationTextThrottleTimeMS("uLocationTextThrottleTimeMS:Interface", 30000u);
 SettingT<INISettingCollection> fShadedBackgroundDimFactor("fShadedBackgroundDimFactor:Interface", 4.5f);
 SettingT<INISettingCollection> fPowerArmorCriticalDamagePercent("fPowerArmorCriticalDamagePercent:Interface", 25.0f);
+
+namespace PowerArmorHUDUtils {
+
+void ResetModEquippedState() {}
+
+}  // namespace PowerArmorHUDUtils
+
+void PowerArmorHUDMenu::UpdateHUDMode(const BSTArray<HUDModeType, BSTArrayHeapAllocator> &arHUDModesA) {
+    spPowerArmorCompass->UpdateHUDMode(arHUDModesA);
+}
+
+void PowerArmorGeometry::UpdateHUDMode(const BSTArray<HUDModeType, BSTArrayHeapAllocator> &arModesA) {
+    ValidHUDModes.OnHUDModesChanged(arModesA);
+}
+
+void PowerArmorGeometry::SetSpotLightIndicator(bool abOn) {
+    if (pPADashLightSpot)
+        pPADashLightSpot->SetAppCulled(!abOn);
+}

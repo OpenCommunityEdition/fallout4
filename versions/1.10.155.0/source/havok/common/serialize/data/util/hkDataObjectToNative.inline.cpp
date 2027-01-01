@@ -1,7 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkDataObjectToNative.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkMatrix4f;
+class __declspec(dllexport) hkDataArray_Value;
 class __declspec(dllexport) hkDataObject_Value;
+class __declspec(dllexport) hkClassMember;
 
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -14,6 +16,7 @@ class __declspec(dllexport) hkDataObject_Value;
 #include "havok/common/base/math/quaternion/hkquaternionf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/reflection/hkclassmember.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/common/serialize/data/hkdataobject.h"

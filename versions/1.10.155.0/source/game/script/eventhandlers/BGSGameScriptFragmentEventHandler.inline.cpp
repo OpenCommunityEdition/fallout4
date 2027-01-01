@@ -23,6 +23,11 @@
 #include "game/script/eventhandlers/bgsgamescriptfragmenteventhandler.h"
 #include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/world/tesobjectrefr_events.h"
+#ifdef BETAVERSION
+#include "shared/ai/package.h"
+#include "shared/tesforms/character/bgsrefalias.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
+#endif
 
 template BSTThreadScrapFunction<void (BSFixedString &)>::BSTThreadScrapFunction(std::nullptr_t &&);
 template BSTThreadScrapFunction<bool (BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount> const &)>::BSTThreadScrapFunction(std::nullptr_t &&);
@@ -164,3 +169,12 @@ template void BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_obj<Game
 template void BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_obj<GameScript::SingleSimpleArgument<unsigned int>, 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>::destroy(std::_Func_impl<std::_Callable_obj<GameScript::SingleSimpleArgument<unsigned int>, 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> *);
 template void BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_obj<GameScript::SingleActorArgument, 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>::destroy(std::_Func_impl<std::_Callable_obj<GameScript::SingleActorArgument, 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> *);
 template void BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_obj<GameScript::SingleObjectRefrHandleArgument, 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>::destroy(std::_Func_impl<std::_Callable_obj<GameScript::SingleObjectRefrHandleArgument, 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> *);
+
+#ifdef BETAVERSION
+BSScript::Variable (*pBSScript_Internal_CreateVarFromValue_TESObjectREFR)(const TESObjectREFR *, BSScript::IVirtualMachine &) = &BSScript::Internal::CreateVarFromValue<TESObjectREFR>;
+BSScript::Variable (*pBSScript_Internal_CreateVarFromValue_TESPackage)(const TESPackage *, BSScript::IVirtualMachine &) = &BSScript::Internal::CreateVarFromValue<TESPackage>;
+BSScript::Variable (*pBSScript_Internal_CreateVarFromValue_BGSRefAlias)(const BGSRefAlias *, BSScript::IVirtualMachine &) = &BSScript::Internal::CreateVarFromValue<BGSRefAlias>;
+void (*pBSScript_Internal_BindCObject_TESObjectREFR)(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &, const TESObjectREFR *, const BSScript::IObjectHandlePolicy &, BSScript::IVirtualMachine &) = &BSScript::Internal::BindCObject<TESObjectREFR>;
+void (*pBSScript_Internal_BindCObject_TESPackage)(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &, const TESPackage *, const BSScript::IObjectHandlePolicy &, BSScript::IVirtualMachine &) = &BSScript::Internal::BindCObject<TESPackage>;
+void (*pBSScript_Internal_BindCObject_BGSRefAlias)(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &, const BGSRefAlias *, const BSScript::IObjectHandlePolicy &, BSScript::IVirtualMachine &) = &BSScript::Internal::BindCObject<BGSRefAlias>;
+#endif

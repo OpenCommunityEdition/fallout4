@@ -1,9 +1,12 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSTextureSet.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSShaderTextureSet;
+class __declspec(dllexport) BSTextureSet;
 class __declspec(dllexport) BGSTextureSet;
 
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsshader/bsshadertextureset.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/gameplay/bgstextureset.h"

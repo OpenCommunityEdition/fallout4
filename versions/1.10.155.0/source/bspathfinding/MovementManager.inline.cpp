@@ -2,16 +2,19 @@
 // Once the code there uses them itself, their lines can go.
 #include "bscore/bstsingleton.h"
 #include "bspathfinding/imovementparameters.h"
+#include "bspathfinding/imovementselectidle.h"
 #include "bspathfinding/movementarbitrationaverage.h"
 #include "bspathfinding/movementarbitrationmaxweight.h"
 #include "bspathfinding/movementarbitrationscheme.h"
 #include "bspathfinding/movementarbitrationvectoradd.h"
 #include "bspathfinding/movementmanager.h"
+#include "bspathfinding/movementmanager.local.h"
 #include "bspathfinding/movementmessageblocked.h"
 #include "bspathfinding/movementmodifiers.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 
+template BSTSmartPointer<IMovementPlayIdleResult, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(NullMovementSelectIdleResult *);
 template BSTSingletonExplicit<MovementManager>::BSTSingletonExplicit();
 template BSTSmartPointer<MovementArbitrationAverageFloat, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(MovementArbitrationAverageFloat *);
 template BSTSmartPointer<MovementArbitrationMaxWeightParameters, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(MovementArbitrationMaxWeightParameters *);
@@ -40,8 +43,18 @@ template MovementArbitrationMaxWeightParameters * BSTSmartPointerIntrusiveRefCou
 template MovementArbitrationMaxWeightPoint * BSTSmartPointerIntrusiveRefCount<MovementArbitrationMaxWeightPoint>::Acquire(MovementArbitrationMaxWeightPoint *);
 template MovementArbitrationVectorAdd * BSTSmartPointerIntrusiveRefCount<MovementArbitrationVectorAdd>::Acquire(MovementArbitrationVectorAdd *);
 template MovementMessageBlocked * BSTSmartPointerIntrusiveRefCount<MovementMessageBlocked>::Acquire(MovementMessageBlocked *);
+template NullMovementSelectIdleResult * BSTSmartPointerIntrusiveRefCount<NullMovementSelectIdleResult>::Acquire(NullMovementSelectIdleResult *);
 template void BSTSmartPointerIntrusiveRefCount<MovementArbitrationAverageFloat>::Release(MovementArbitrationAverageFloat *);
 template void BSTSmartPointerIntrusiveRefCount<MovementArbitrationMaxWeightParameters>::Release(MovementArbitrationMaxWeightParameters *);
 template void BSTSmartPointerIntrusiveRefCount<MovementArbitrationMaxWeightPoint>::Release(MovementArbitrationMaxWeightPoint *);
 template void BSTSmartPointerIntrusiveRefCount<MovementArbitrationVectorAdd>::Release(MovementArbitrationVectorAdd *);
 template void BSTSmartPointerIntrusiveRefCount<MovementMessageBlocked>::Release(MovementMessageBlocked *);
+
+#ifdef BETAVERSION
+template bool BSTSmartPointer<IMovementPlayIdleResult, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
+template bool BSTSmartPointer<MovementArbitrationAverageFloat, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
+template bool BSTSmartPointer<MovementArbitrationMaxWeightParameters, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
+template bool BSTSmartPointer<MovementArbitrationMaxWeightPoint, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
+template bool BSTSmartPointer<MovementArbitrationVectorAdd, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
+template bool BSTSmartPointer<MovementMessageBlocked, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
+#endif

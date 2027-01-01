@@ -21,13 +21,8 @@
 },
 "6": {
 "??0TweenMenuCameraState@f4m_141255cf0@@QEAA@PEAVTESCamera@1@I@Z": "??0TweenMenuCameraState@@QEAA@AEAVTESCamera@@I@Z",
-"??_7BSInputEventUser@f4m_141256290@@6B@": "??_7BSInputEventUser@@6B@",
 "??_7TweenMenuCameraState@f4m_141255cf0@@6B@": "??_7TweenMenuCameraState@@6B@",
 "?DAT_143805468@f4m_141255d60@@3MA": "?fTweenCamZoomFOVMod@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
-"?DAT_1438cc980@f4m_141256290@@3UMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141256290@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_Deallocate@f4m_141256290@@YAXPEAUMemoryManager@1@PEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_UpdateInitState@f4m_141256290@@YAXPEAUMemoryManager@1@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiPoint2_ZERO@f4m_141255cf0@@3UNiPoint2@1@A": "?ZERO@NiPoint2@@2V1@B",
 "?NiPoint2_ZERO@f4m_141255d60@@3PEADEA": "?ZERO@NiPoint2@@2V1@B",
 "?NiPoint2_ZERO@f4m_1412560f0@@3PEADEA": "?ZERO@NiPoint2@@2V1@B",
@@ -38,7 +33,6 @@
 "?TweenMenuCameraState_Begin@f4m_141255d60@@YAMPEAD@Z": "?Begin@TweenMenuCameraState@@UEAAXXZ",
 "?TweenMenuCameraState_End@TweenMenuCameraState@f4m_141255dc0@@QEAAXXZ": "?End@TweenMenuCameraState@@UEAAXXZ",
 "?TweenMenuCameraState_GetRotation@TweenMenuCameraState_141255f40@f4m_141255f40@@UEAAXPEAUQuat_141255f40@2@@Z": "?GetRotation@TweenMenuCameraState@@UEBAXAEAVNiQuaternion@@@Z",
-"?TweenMenuCameraState_ZoomInAndCloseCamera@f4m_1412560f0@@YAXPEAD@Z": "?ZoomInAndCloseCamera@TweenMenuCameraState@@QEAAXXZ",
-"?TweenMenuCameraState_scalar_deleting_destructor@BSInputEventUser@f4m_141256290@@QEAAPEAXI@Z": "??_ETweenMenuCameraState@@UEAAPEAXI@Z"
+"?TweenMenuCameraState_ZoomInAndCloseCamera@f4m_1412560f0@@YAXPEAD@Z": "?ZoomInAndCloseCamera@TweenMenuCameraState@@QEAAXXZ"
 }
 }

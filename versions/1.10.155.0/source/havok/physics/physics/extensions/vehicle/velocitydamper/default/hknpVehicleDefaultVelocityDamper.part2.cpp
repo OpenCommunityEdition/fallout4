@@ -44,24 +44,3 @@ namespace f4m_141f96f50 {
 void hknpVehicleDefaultVelocityDamper_applyVelocityDamping() {
 }
 }   // namespace f4m_141f96f50
-
-// @f4 0x141f96f50
-// hknpVehicleVelocityDamper::hknpVehicleVelocityDamper   hknpvehiclevelocitydamper.h:32
-namespace f4m_141f96f60 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    unsigned int m8; // +0x8
-};
-
-extern unsigned char DAT_142e94a78[];
-
-Object* hknpVehicleVelocityDamper_ctor(Object* apArg1)
-{
-    apArg1->m8 = 0xffff0001;
-    apArg1->m0 = DAT_142e94a78;
-    return apArg1;
-}
-}   // namespace f4m_141f96f60

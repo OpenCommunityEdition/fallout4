@@ -19,8 +19,6 @@
 "?isOk@hkMatrix4d@f4m_141a7e260@@QEBA_NXZ": "?isOk@hkMatrix4d@@QEBA_NXZ",
 "?set4x4RowMajor@f4m_141a7df10@@YAXPEAVhkMatrix4d@@PEBM@Z": "?set4x4RowMajor@hkMatrix4d@@QEAAXPEBM@Z",
 "?set4x4RowMajor@f4m_141a7dfe0@@YAXPEAVhkMatrix4d@@PEBN@Z": "?set4x4RowMajor@hkMatrix4d@@QEAAXPEBN@Z",
-"?set@hkRotationd@f4m_141a7e900@@QEAAXAEBVhkQuaterniond@2@@Z": "?set@hkRotationd@@QEAAXAEBVhkQuaterniond@@@Z",
-"?set@hkTransformd@f4m_141a7e900@@QEAAXAEBVhkQuaterniond@2@AEBVhkVector4d@2@@Z": "?set@hkTransformd@@QEAAXAEBVhkQuaterniond@@AEBVhkVector4d@@@Z",
 "?sub@hkMatrix4d@f4m_141a7e1e0@@QEAAXAEBV12@@Z": "?sub@hkMatrix4d@@QEAAXAEBV1@@Z"
 }
 }

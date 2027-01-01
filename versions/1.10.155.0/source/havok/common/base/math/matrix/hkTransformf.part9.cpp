@@ -6,16 +6,6 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 
-// @f4 0x141507870
-// hkMath::quadFabs   hkssemathfuncs.inl:691
-namespace f4m_141507880 {
-__m128i hkMath_quadFabs(const __m128i& value)
-{
-    __m128i result = _mm_slli_epi32(value, 1);
-    return _mm_srli_epi32(result, 1);
-}
-}   // namespace f4m_141507880
-
 // @f4 0x141507890
 // hkTransformf::isApproximatelyEqual   hktransformf.cpp:357
 namespace f4m_1415078a0 {

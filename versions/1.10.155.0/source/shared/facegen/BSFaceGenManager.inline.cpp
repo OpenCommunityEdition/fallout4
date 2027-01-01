@@ -22,6 +22,7 @@ class __declspec(dllexport) NiAVObject;
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourceentryqueue.h"
+#include "bsshader/bsshadertextureset.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstmessagequeue.h"
 #include "bssystem/bstsmartpointer.h"
@@ -86,8 +87,17 @@ template BSTSmartPointer<BSFaceGenDB::TRI::QueuedHandles, ::BSTSmartPointerGameb
 template NiPointer<BSFaceGenModel> & NiPointer<BSFaceGenModel>::operator=(BSFaceGenModel *);
 template NiPointer<BSFaceGenNiNode> & NiPointer<BSFaceGenNiNode>::operator=(BSFaceGenNiNode *);
 template NiPointer<BSFaceGenPendingHeadData> & NiPointer<BSFaceGenPendingHeadData>::operator=(NiPointer<BSFaceGenPendingHeadData> const &);
+template bool BSTSmartPointer<BSFaceGenModelMeshData, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
+template bool BSTSmartPointer<BSFaceGenDB::TRI::QueuedHandles, ::BSTSmartPointerGamebryoRefCount>::operator!() const;
 template bool BSTSmartPointer<BSFaceGenUtils::FaceGenData, ::BSTSmartPointerIntrusiveRefCount>::operator==(BSFaceGenUtils::FaceGenData const *) const;
 template bool BSTArrayConstIterator<TESNPC *>::operator!=(BSTArrayConstIterator<TESNPC *> const &) const;
+template BSTSmartPointer<BSFaceGenDB::TRI::QueuedHandles, ::BSTSmartPointerGamebryoRefCount> const & BSAutoQueuedResourceCollection<BSFaceGenDB::TRI::QueuedHandles>::operator->();
+template BSFaceGenDB::TRI::QueuedHandles * BSTSmartPointer<BSFaceGenDB::TRI::QueuedHandles, ::BSTSmartPointerGamebryoRefCount>::operator->() const;
+template BSFaceGenNiNode * NiPointer<BSFaceGenNiNode>::operator->() const;
+template BSTextureSet * NiPointer<BSTextureSet>::operator->() const;
+template TESNPC *const & BSTArrayConstIterator<TESNPC *>::operator*() const;
+template BSFaceGenUtils::FaceGenData & BSTSmartPointer<BSFaceGenUtils::FaceGenData, ::BSTSmartPointerIntrusiveRefCount>::operator*() const;
+template BSTArrayConstIterator<TESNPC *> & BSTArrayConstIterator<TESNPC *>::operator++();
 template BSFaceGenDB::TRI::QueuedHandles * BSTSmartPointerGamebryoRefCount<BSFaceGenDB::TRI::QueuedHandles>::Acquire(BSFaceGenDB::TRI::QueuedHandles *);
 template BSFaceGenUtils::FaceGenData * BSTSmartPointerIntrusiveRefCount<BSFaceGenUtils::FaceGenData>::Acquire(BSFaceGenUtils::FaceGenData *);
 template BSFaceGenModel * NiPointer<BSFaceGenModel>::Acquire(BSFaceGenModel *);

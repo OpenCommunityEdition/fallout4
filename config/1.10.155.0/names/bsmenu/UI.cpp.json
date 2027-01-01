@@ -418,8 +418,6 @@
 "?LockForWrite@BSReadWriteLock@f4m_142044af0@@QEAAXXZ": "?LockForWrite@BSReadWriteLock@@QEAAXXZ",
 "?MemoryManager_Deallocate@f4m_142048190@@YAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_142048190@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?MenuModeChangeEvent_ctor@f4m_142047340@@YAPEAUBSFixedString@1@PEAU21@PEAXE@Z": "??0MenuModeChangeEvent@@QEAA@AEBVBSFixedString@@_N@Z",
-"?MenuOpenCloseEvent_ctor@f4m_142047370@@YAPEAUBSFixedString@1@PEAU21@PEAXE@Z": "??0MenuOpenCloseEvent@@QEAA@AEBVBSFixedString@@_N@Z",
 "?MenuStackCompare_f@f4m_142044640@@YAHAEAUUIMenuEntry@1@AEAV?$Ptr@VIMenu@f4m_142044640@@@Scaleform@1@@Z": "?MenuStackCompare@?A0x2f53b530@@YAHAEBV?$Ptr@VIMenu@@@Scaleform@@0@Z",
 "?MenuStackCompare_f@f4m_142045150@@YAHPEAPEAUValueData@1@0@Z": "?MenuStackCompare@?A0x2f53b530@@YAHAEBV?$Ptr@VIMenu@@@Scaleform@@0@Z",
 "?OnMenuStackChanged@UI@f4m_142044640@@IEAAXXZ": "?OnMenuStackChanged@UI@@IEAAXXZ",

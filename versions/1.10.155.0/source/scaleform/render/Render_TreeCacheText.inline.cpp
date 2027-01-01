@@ -2,9 +2,11 @@
 // Once the code there uses them itself, their lines can go.
 namespace Scaleform { namespace Render { class __declspec(dllexport) TextMeshProvider; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) TreeCacheText; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) TextLayout; } }
 
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
+#include "scaleform/render/render_textlayout.h"
 #include "scaleform/render/render_textmeshprovider.h"
 #include "scaleform/render/render_treecachetext.h"
 

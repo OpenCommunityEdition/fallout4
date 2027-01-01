@@ -391,8 +391,6 @@
 "?hkbBehaviorGraph_getExternalEventId@f4m_1416fc640@@YAIPEAVObject@1@I@Z": "?getExternalEventId@hkbBehaviorGraph@@QEBAHH@Z",
 "?hkbBehaviorGraph_getInternalEventId@f4m_1416fc680@@YAIPEAUObject@1@I@Z": "?getInternalEventId@hkbBehaviorGraph@@QEBAHH@Z",
 "?hkbStateMachine_addState@f4m_1416f59b0@@YAXPEAXHPEAUInner_1416f59b0@1@_K@Z": "?addState@hkbStateMachine@@QEAAXHPEAVhkbGenerator@@PEBD@Z",
-"?hkbStateMachine_getStateInfoByIndex@f4m_1416fc780@@YAPEBUhkbStateMachine__StateInfo@1@PEAUhkbStateMachine@1@H@Z": "?getStateInfoByIndex@hkbStateMachine@@QEBAAEBVStateInfo@1@H@Z",
-"?hkbStateMachine_isInTransition@f4m_1416fc850@@YAIPEBURecord_1416fc850@1@@Z": "?isInTransition@hkbStateMachine@@QEBA_NXZ",
 "?hkbSymbolIdMap_dtor@f4m_1416f9b20@@YAXPEAVhkReferencedObject@1@@Z": "??1hkbSymbolIdMap@@UEAA@XZ",
 "?hkbSymbolIdMap_dtor@f4m_1416f9b80@@YAXPEAVhkReferencedObject@1@@Z": "??1hkbSymbolIdMap@@UEAA@XZ",
 "?hkbSymbolIdMap_dtor@f4m_1416f9be0@@YAXPEAVhkReferencedObject@1@@Z": "??1hkbSymbolIdMap@@UEAA@XZ",

@@ -2675,16 +2675,6 @@ bool AIProcess::GetEquippedWeapon(BGSEquipIndex aEquipIndex, EquippedWeapon& arW
 }
 }   // namespace f4m_140713bf0
 
-// @f4 0x140713dc0
-// ActorState::QGunLowered   actorstate.h:141
-namespace f4m_140713dd0 {
-bool ActorState_QGunLowered(uint64_t arg1)
-{
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
-    return (((value1 >> 14) & 15) - 1) <= 2;
-}
-}   // namespace f4m_140713dd0
-
 // @f4 0x142a61210
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142a61220 {

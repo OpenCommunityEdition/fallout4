@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSPathingLocation.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSNavmesh;
 class __declspec(dllexport) BSPathingLocation;
 
 #include "bscore/bsscraparray.h"
@@ -8,6 +9,7 @@ class __declspec(dllexport) BSPathingLocation;
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bststatichashmap.h"
+#include "bspathfinding/bsnavmesh.h"
 #include "bspathfinding/bsnavmeshinfo.h"
 #include "bspathfinding/bspathingcell.h"
 #include "bspathfinding/bspathinglocation.h"
@@ -32,6 +34,9 @@ template BSTArrayConstIterator<BSNavmeshInfo const *>::BSTArrayConstIterator(BSN
 template BSTArrayConstIterator<BSNavmeshInfo const *>::~BSTArrayConstIterator();
 template BSTSmartPointer<BSPathingCell, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSPathingCell, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSPathingCell *);
 template bool BSTArrayConstIterator<BSNavmeshInfo const *>::operator!=(BSTArrayConstIterator<BSNavmeshInfo const *> const &) const;
+template BSNavmeshInfo const *const & BSTArrayConstIterator<BSNavmeshInfo const *>::operator*() const;
+template BSPathingCell & BSTSmartPointer<BSPathingCell, ::BSTSmartPointerIntrusiveRefCount>::operator*() const;
+template BSTArrayConstIterator<BSNavmeshInfo const *> & BSTArrayConstIterator<BSNavmeshInfo const *>::operator++();
 template void BSTArray<BSNavmeshInfo const *, BSScrapArrayAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template BSPathingCell * BSTCreateFactoryManager<unsigned int, BSPathingCell, 64>::Create(unsigned int const &);
 template BSNavmeshInfo const *const & BSTArray<BSNavmeshInfo const *, BSTArrayHeapAllocator>::GetAt(unsigned int) const;

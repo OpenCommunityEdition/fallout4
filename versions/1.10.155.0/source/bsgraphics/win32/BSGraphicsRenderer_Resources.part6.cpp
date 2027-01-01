@@ -36,14 +36,3 @@ unsigned char BSGraphics_State_QImmediateTextureLoads(void* self, void* a2)
     return *(unsigned char*)((char*)self + 0x3b1);
 }
 }   // namespace f4m_141d37f60
-
-// @f4 0x141d37f60
-// BSD3DResourceCreator::TextureCreationRequest::Setup   bsd3dresourcecreator.h:177
-namespace f4m_141d37f70 {
-void BSD3DResourceCreator_TextureCreationRequest_Setup(uint64_t *destination, uint64_t first, uint64_t second,
-                   uint64_t third) {
-  destination[0] = first;
-  destination[1] = second;
-  destination[2] = third;
-}
-}   // namespace f4m_141d37f70

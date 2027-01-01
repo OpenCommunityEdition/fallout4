@@ -2,6 +2,24 @@
 #include "bssystem/bsfile.h"
 #include "bssystem/bssystemfile.h"
 
+bool BSFile::QHasExtraFeatures() const {
+    return bReadThroughStreamer || spPageCache != 0;
+}
+
+bool BSFile::AddAuxBuffer(unsigned int aiMinIndex, unsigned int aiMaxIndex) {
+    return true;
+}
+
+void BSFile::RemoveAuxBuffer() {}
+
+BSFile::PageCache::PhysReadType::PhysReadType() : Transferred(0) {}
+
+BSFile::PageCache::PhysReadType::~PhysReadType() {}
+
+unsigned __int64 BSFile::PageCache::PhysReadType::QTransferred() const {
+    return Transferred;
+}
+
 void BSFile::PageCache::PhysReadType::operator()(BSSystemFile::ErrorCode __formal, unsigned __int64 aTransferred) {
     Transferred = aTransferred;
 }

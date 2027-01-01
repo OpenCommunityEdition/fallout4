@@ -38,6 +38,8 @@ template BSTArrayIterator<DialogueResponse *>::~BSTArrayIterator();
 template bool BSTArrayConstIterator<DialogueResponse *>::operator!=(BSTArrayConstIterator<DialogueResponse *> const &) const;
 template DialogueResponse *& BSTArray<DialogueResponse *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template DialogueResponse *const & BSTArray<DialogueResponse *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template DialogueResponse *& BSTArrayIterator<DialogueResponse *>::operator*() const;
+template BSTArrayIterator<DialogueResponse *> & BSTArrayIterator<DialogueResponse *>::operator++();
 template BSContainer::ForEachResult BSContainer::ArrayElementDeleter<DialogueResponse>::operator()(DialogueResponse *);
 template bool ArrayEqualFunctor<DialogueResponse *, DialogueResponse *>::operator()(DialogueResponse *const &, DialogueResponse *const &) const;
 template unsigned int BSTArray<DialogueResponse *, BSTArrayHeapAllocator>::Add(DialogueResponse *const &);

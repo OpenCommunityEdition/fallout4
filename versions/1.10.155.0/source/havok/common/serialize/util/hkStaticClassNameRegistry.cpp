@@ -1,0 +1,11 @@
+#include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/common/base/reflection/hkclass.h"
+#include "havok/common/serialize/util/hkstaticclassnameregistry.h"
+#include "havok/source/common/base/reflection/registry/hkclassnameregistry.h"
+
+hkStaticClassNameRegistry::hkStaticClassNameRegistry(hkClass *const *apClassconst, int aiValue, const char *apString) {
+    m_classes = reinterpret_cast<const hkClass *const *>(apClassconst);
+    m_classVersion = aiValue;
+    m_ready = 0;
+    m_name = apString;
+}

@@ -316,35 +316,6 @@ void* Scaleform_SysAllocStatic_GetFootprint(Object* apArg1)
 }
 }   // namespace f4m_14203ad70
 
-// @f4 0x14203ad70
-// Scaleform::HeapPT::AllocLite::GetFreeBytes   heappt_alloclite.h:152
-namespace f4m_14203ad80 {
-// src: PC_PDB_2019 0x14203ad80
-//
-// Returns the number of free bytes in the allocator's block granule.
-
-namespace Scaleform {
-    namespace HeapPT {
-        class AllocLite {
-        public:
-            unsigned __int64 MinShift;     // +0x00
-            unsigned __int64 MinSize;      // +0x08
-            unsigned __int64 MinMask;      // +0x10
-            void* SizeTree;                // +0x18
-            void* AddrTree;                // +0x20
-            unsigned __int64 FreeBlocks;   // +0x28
-
-            unsigned __int64 GetFreeBytes() const;
-        };
-    }
-}
-
-unsigned __int64 Scaleform::HeapPT::AllocLite::GetFreeBytes() const
-{
-    return FreeBlocks << MinShift;
-}
-}   // namespace f4m_14203ad80
-
 // @f4 0x14203ad80
 // Scaleform::SysAllocStatic::GetInfo   heappt_sysallocstatic.cpp:76
 namespace f4m_14203ad90 {

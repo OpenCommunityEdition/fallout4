@@ -7,6 +7,13 @@
 #include "bscore/bstlist.h"
 #include "sdk/jsoncpp/include/json/json.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template BSTList<BSCompanionConnection::BSCompanionMessage, ::BSTListHeapAllocator>::BSTList();
 template BSTList<Json::Value, ::BSTListHeapAllocator>::BSTList();
 template BSTListConstIterator<BSCompanionConnection::BSCompanionMessage>::BSTListConstIterator(BSTListNode<BSCompanionConnection::BSCompanionMessage> *);
@@ -23,6 +30,8 @@ template BSTListConstIterator<BSCompanionConnection::BSCompanionMessage>::~BSTLi
 template BSTListIterator<BSCompanionConnection::BSCompanionMessage>::~BSTListIterator();
 template std::_Func_base<void, unsigned char *, unsigned __int64, unsigned __int64 &, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_base();
 template bool BSTListConstIterator<BSCompanionConnection::BSCompanionMessage>::operator!=(BSTListConstIterator<BSCompanionConnection::BSCompanionMessage> const &) const;
+template BSCompanionConnection::BSCompanionMessage * BSTListIterator<BSCompanionConnection::BSCompanionMessage>::operator->() const;
+template BSTListIterator<BSCompanionConnection::BSCompanionMessage> & BSTListIterator<BSCompanionConnection::BSCompanionMessage>::operator++();
 template void BSTList<BSCompanionConnection::BSCompanionMessage, ::BSTListHeapAllocator>::AddBack(BSTListNode<BSCompanionConnection::BSCompanionMessage> *);
 template void BSTList<Json::Value, ::BSTListHeapAllocator>::AddBack(BSTListNode<Json::Value> *);
 template BSTListNode<BSCompanionConnection::BSCompanionMessage> * BSTListHeapAllocator<BSCompanionConnection::BSCompanionMessage>::Allocate();
@@ -45,8 +54,12 @@ template void BSTListNode<Json::Value>::DestroyT();
 template BSTListIterator<BSCompanionConnection::BSCompanionMessage> BSTList<BSCompanionConnection::BSCompanionMessage, ::BSTListHeapAllocator>::End();
 template BSCompanionConnection::BSCompanionMessage const & BSTList<BSCompanionConnection::BSCompanionMessage, ::BSTListHeapAllocator>::GetFirst() const;
 template Json::Value const & BSTList<Json::Value, ::BSTListHeapAllocator>::GetFirst() const;
+template struct Emit<const unsigned char * (BSCompanionConnection::BSCompanionMessage::*)() const, &BSCompanionConnection::BSCompanionMessage::QData>;
+template struct Emit<bool (BSCompanionConnection::BSCompanionMessage::*)() const, &BSCompanionConnection::BSCompanionMessage::QDeleteOnConsume>;
 template bool BSTList<BSCompanionConnection::BSCompanionMessage, ::BSTListHeapAllocator>::QEmpty() const;
 template bool BSTList<Json::Value, ::BSTListHeapAllocator>::QEmpty() const;
+template struct Emit<unsigned __int64 (BSCompanionConnection::BSCompanionMessage::*)() const, &BSCompanionConnection::BSCompanionMessage::QLength>;
+template struct Emit<BSCompanionConnection::MESSAGE_TYPE (BSCompanionConnection::BSCompanionMessage::*)() const, &BSCompanionConnection::BSCompanionMessage::QType>;
 template void BSTList<BSCompanionConnection::BSCompanionMessage, ::BSTListHeapAllocator>::Remove(BSTListNode<BSCompanionConnection::BSCompanionMessage> *);
 template void BSTList<Json::Value, ::BSTListHeapAllocator>::Remove(BSTListNode<Json::Value> *);
 template void BSTList<BSCompanionConnection::BSCompanionMessage, ::BSTListHeapAllocator>::RemoveFirst();

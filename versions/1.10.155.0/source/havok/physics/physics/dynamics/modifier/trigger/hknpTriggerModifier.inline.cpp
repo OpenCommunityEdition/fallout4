@@ -4,7 +4,14 @@
 #include "havok/source/physics/physics/collide/narrowphase/detector/convexconvex/hknpconvexconvexcollisioncache.h"
 #include "havok/source/physics/physics/collide/narrowphase/hknpmanifold.h"
 #include "havok/source/physics/physics/dynamics/solver/hknpsolverinfo.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template void hkEnum<hknpManifoldBase::ManifoldType, unsigned char>::operator=(hknpManifoldBase::ManifoldType);
 template unsigned int hkFlags<hknpManifoldSolverInfo::FlagsEnum, unsigned char>::anyIsSet(unsigned char) const;
 template hknpSolverInfo const * hkPadSpu<hknpSolverInfo const *>::val() const;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+#endif

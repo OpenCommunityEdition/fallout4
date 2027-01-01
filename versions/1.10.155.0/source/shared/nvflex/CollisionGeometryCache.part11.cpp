@@ -1625,24 +1625,6 @@ void*& std_map_op_at(OrderedMap* map, const uint64_t& key)
 }
 }   // namespace f4m_14025aa20
 
-// @f4 0x14025b0a0
-// BSTArray<NVFlex::CollisionObjectInfo,BSTArrayHeapAllocator>::Add   bstarray.inl:616
-namespace f4m_14025b0b0 {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    uint32_t BSTArray_Add();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_Add()
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    return AddUninitialized(functor, oldCapacity, 28);
-}
-}   // namespace f4m_14025b0b0
-
 // @f4 0x14025bca0
 // NVFlex::CollisionGeometryCache::NumShapes   collisiongeometrycache.h:121
 namespace f4m_14025bcb0 {
@@ -1653,45 +1635,6 @@ struct Obj {
 
 int NVFlex_CollisionGeometryCache_NumShapes(Obj* self) { return self->m_value; }
 }   // namespace f4m_14025bcb0
-
-// @f4 0x14025ca40
-// BSTArray<NVFlex::CollisionObjectInfo,BSTArrayHeapAllocator>::SetSize   bstarray.inl:380
-namespace f4m_14025ca50 {
-struct NVFlex_CollisionObjectInfo;  // NVFlex::CollisionObjectInfo
-// BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSTArrayHeapAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<NVFlex::CollisionObjectInfo, BSTArrayHeapAllocator>
-struct NVFlex_CollisionObjectInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool NVFlex_CollisionObjectInfoArray::SetSize(uint32_t newSize)
-{
-    bool result = true;
-    if (newSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (newSize == size) {
-        result = true;
-    } else if (newSize > capacity) {
-        if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, newSize, 28  /* sizeof(NVFlex::CollisionObjectInfo) */);
-        } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, 28  /* sizeof(NVFlex::CollisionObjectInfo) */);
-        }
-    }
-    if (result) {
-        size = newSize;
-    }
-    return result;
-}
-}   // namespace f4m_14025ca50
 
 // @f4 0x14025cd70
 // std::_Tree_buy<std::pair<char const * const,double>,std::allocator<std::pair<char const * const,double> > >::_Buynode0   xtree:897

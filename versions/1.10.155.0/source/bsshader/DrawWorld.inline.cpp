@@ -1,14 +1,17 @@
 // The inline functions and templates of headers that the original's compiler wrote out for DrawWorld.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) GFSDK_SSAO_InputViewport;
+namespace BSGraphics { class __declspec(dllexport) Renderer; }
 class __declspec(dllexport) BSShadowLight;
 class __declspec(dllexport) BSShadowFrustumLight;
 class __declspec(dllexport) BSLight;
+class __declspec(dllexport) BSShaderAccumulator;
 class __declspec(dllexport) NiCullingProcess;
 
 #include "bscore/bsscraparray.h"
 #include "bscore/bstalignedheaparrayallocator.h"
 #include "bscore/bstarray.h"
+#include "bsgraphics/bsgraphicsrenderer.h"
 #include "bsmain/bscullingprocess.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
@@ -16,6 +19,7 @@ class __declspec(dllexport) NiCullingProcess;
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsshader/bslight.h"
+#include "bsshader/bsshaderaccumulator.h"
 #include "bsshader/bsshadowfrustumlight.h"
 #include "bsshader/bsshadowlight.h"
 #include "bsshader/shadowscenenode.h"
@@ -48,6 +52,11 @@ template BSDeferredDecal::BSDFDecal *& BSTArray<BSDeferredDecal::BSDFDecal *, BS
 template BSDeferredDecal::BSDFDecal *const & BSTArray<BSDeferredDecal::BSDFDecal *, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template BSShadowLight::ShadowMapData & BSTArray<BSShadowLight::ShadowMapData, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSCullingGroup & BSTArray<BSCullingGroup, BSTAlignedHeapArrayAllocator<16>::Allocator>::operator[](unsigned int);
+template BSShadowFrustumLight * NiPointer<BSShadowFrustumLight>::operator->() const;
+template NiPointer<NiAVObject> const & BSTArrayConstIterator<NiPointer<NiAVObject>>::operator*() const;
+template BSCullingGroup & BSTArrayIterator<BSCullingGroup>::operator*() const;
+template BSTArrayConstIterator<NiPointer<NiAVObject>> & BSTArrayConstIterator<NiPointer<NiAVObject>>::operator++();
+template BSTArrayIterator<BSCullingGroup> & BSTArrayIterator<BSCullingGroup>::operator++();
 template BSShadowFrustumLight * NiPointer<BSShadowFrustumLight>::Acquire(BSShadowFrustumLight *);
 template unsigned int BSTArray<BSDeferredDecal::BSDFDecal *, BSScrapArrayAllocator>::Add(BSDeferredDecal::BSDFDecal *const &);
 template unsigned int BSTArray<BSDeferredDecal::BSDFDecal *, BSScrapArrayAllocator>::AddUninitialized();

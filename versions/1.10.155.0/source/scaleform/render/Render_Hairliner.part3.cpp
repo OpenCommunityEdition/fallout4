@@ -649,17 +649,6 @@ void Render_Hairliner_GetMesh(Object* apThis, void*, Arg2* apArg2)
 }
 }   // namespace f4m_1423906d0
 
-// @f4 0x1423906e0
-// Scaleform::Render::Hairliner::GetMeshCount   render_hairliner.h:151
-namespace f4m_1423906f0 {
-struct Obj {
-    char m_pad_0x0[0xa0];
-    void* m_value;
-};
-
-bool Render_Hairliner_GetMeshCount(Obj* self) { return self->m_value != 0; }
-}   // namespace f4m_1423906f0
-
 // @f4 0x1423906f0
 // Scaleform::Render::Hairliner::GetMeshTriangleCount   render_hairliner.h:153
 namespace f4m_142390700 {

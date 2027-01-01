@@ -38,6 +38,8 @@ template bool NiPointer<ImageSpaceModifierInstance>::operator==(NiPointer<ImageS
 template bool BSTArrayConstIterator<INTERFACE_LIGHT_SCHEME>::operator!=(BSTArrayConstIterator<INTERFACE_LIGHT_SCHEME> const &) const;
 template MenuLight *& BSTArray<MenuLight *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template NiPointer<ImageSpaceModifierInstance> const & BSTArray<NiPointer<ImageSpaceModifierInstance>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template INTERFACE_LIGHT_SCHEME & BSTArrayIterator<INTERFACE_LIGHT_SCHEME>::operator*() const;
+template BSTArrayIterator<INTERFACE_LIGHT_SCHEME> & BSTArrayIterator<INTERFACE_LIGHT_SCHEME>::operator--();
 template bool ArrayEqualFunctor<NiPointer<ImageSpaceModifierInstance>, NiPointer<ImageSpaceModifierInstance>>::operator()(NiPointer<ImageSpaceModifierInstance> const &, NiPointer<ImageSpaceModifierInstance> const &) const;
 template unsigned int BSTArray<NiPointer<ImageSpaceModifierInstance>, BSTArrayHeapAllocator>::Add(NiPointer<ImageSpaceModifierInstance> const &);
 template unsigned int BSTArray<INTERFACE_LIGHT_SCHEME, BSTArrayHeapAllocator>::Add(INTERFACE_LIGHT_SCHEME const &);

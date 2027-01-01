@@ -3,59 +3,6 @@
 #include <stdint.h>
 #include <stddef.h>
 
-// @f4 0x141c2bf80
-// NiAnimationKey::LoadBinary   nianimationkey.cpp:72
-namespace f4m_141c2bf90 {
-// The object reached through the owner has a vtable; its sixth virtual method
-// accumulates a value derived from the two arguments and returns the delta.
-struct AccumTarget {
-    virtual void vf00() = 0;
-    virtual void vf01() = 0;
-    virtual void vf02() = 0;
-    virtual void vf03() = 0;
-    virtual void vf04() = 0;
-    virtual uint64_t accum(uint64_t value, uint32_t kind) = 0;
-
-    uint64_t total;
-};
-
-void NiAnimationKey_LoadBinary(uint64_t value, void* owner)
-{
-    AccumTarget* target = *(AccumTarget**)((char*)owner + 0x398);
-    uint64_t delta = target->accum(value, 4);
-    target->total += delta;
-}
-}   // namespace f4m_141c2bf90
-
-// @f4 0x141c2bfc0
-// NiAnimationKey::SaveBinary   nianimationkey.cpp:84
-namespace f4m_141c2bfd0 {
-struct VirtualObject
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual uint64_t unknown030(void* context, int count);
-    uint64_t total;
-};
-
-struct Object
-{
-    uint8_t unknown000[0x3a0];
-    VirtualObject* unknown3a0;
-};
-
-void NiAnimationKey_SaveBinary(Object* object, void* context)
-{
-    VirtualObject* vo = object->unknown3a0;
-    uint64_t value = vo->unknown030(context, 4);
-    vo->total += value;
-}
-}   // namespace f4m_141c2bfd0
-
 // @f4 0x141c2c660
 // NiEulerRotKey::NiEulerRotKey   nieulerrotkey.inl:17
 namespace f4m_141c2c670 {

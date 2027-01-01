@@ -48,6 +48,18 @@ template BGSQuestInstanceText::GlobalValueData & BSTArray<BGSQuestInstanceText::
 template BGSQuestInstanceText::GlobalValueData const & BSTArray<BGSQuestInstanceText::GlobalValueData, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BGSQuestInstanceText::StringData & BSTArray<BGSQuestInstanceText::StringData, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BGSQuestInstanceText::StringData const & BSTArray<BGSQuestInstanceText::StringData, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BGSBaseAlias *const & BSTArrayConstIterator<BGSBaseAlias *>::operator*() const;
+template BGSQuestInstanceText::GlobalValueData const & BSTArrayConstIterator<BGSQuestInstanceText::GlobalValueData>::operator*() const;
+template BGSQuestInstanceText::StringData const & BSTArrayConstIterator<BGSQuestInstanceText::StringData>::operator*() const;
+template TESGlobal *& BSTArrayIterator<TESGlobal *>::operator*() const;
+template BGSQuestInstanceText::GlobalValueData & BSTArrayIterator<BGSQuestInstanceText::GlobalValueData>::operator*() const;
+template BGSQuestInstanceText::StringData & BSTArrayIterator<BGSQuestInstanceText::StringData>::operator*() const;
+template BSTArrayConstIterator<BGSBaseAlias *> & BSTArrayConstIterator<BGSBaseAlias *>::operator++();
+template BSTArrayConstIterator<BGSQuestInstanceText::GlobalValueData> & BSTArrayConstIterator<BGSQuestInstanceText::GlobalValueData>::operator++();
+template BSTArrayConstIterator<BGSQuestInstanceText::StringData> & BSTArrayConstIterator<BGSQuestInstanceText::StringData>::operator++();
+template BSTArrayIterator<TESGlobal *> & BSTArrayIterator<TESGlobal *>::operator++();
+template BSTArrayIterator<BGSQuestInstanceText::GlobalValueData> & BSTArrayIterator<BGSQuestInstanceText::GlobalValueData>::operator++();
+template BSTArrayIterator<BGSQuestInstanceText::StringData> & BSTArrayIterator<BGSQuestInstanceText::StringData>::operator++();
 template unsigned int BSTArray<BGSQuestInstanceText::GlobalValueData, BSTArrayHeapAllocator>::Add(BGSQuestInstanceText::GlobalValueData const &);
 template unsigned int BSTArray<BGSQuestInstanceText::StringData, BSTArrayHeapAllocator>::Add(BGSQuestInstanceText::StringData const &);
 template unsigned int BSTArray<BGSQuestInstanceText::GlobalValueData, BSTArrayHeapAllocator>::AddUninitialized();

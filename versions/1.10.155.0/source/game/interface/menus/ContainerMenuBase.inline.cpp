@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) Inventory3DManager;
 class __declspec(dllexport) InventoryUserUIInterface;
+namespace Scaleform { namespace GFx { class __declspec(dllexport) Value; } }
 class __declspec(dllexport) IMenu;
 
 #include <memory>
@@ -33,6 +34,8 @@ template BSTArray<TESBoundObject const *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTEventSink<InvInterfaceStateChangeEvent>::~BSTEventSink();
 template std::unique_ptr<ContainerMenuBase::FXQuantityMenu, std::default_delete<ContainerMenuBase::FXQuantityMenu>>::~unique_ptr();
 template std::unique_ptr<ContainerMenuBase::FXQuantityMenu, std::default_delete<ContainerMenuBase::FXQuantityMenu>> & std::unique_ptr<ContainerMenuBase::FXQuantityMenu, std::default_delete<ContainerMenuBase::FXQuantityMenu>>::operator=(std::unique_ptr<ContainerMenuBase::FXQuantityMenu, std::default_delete<ContainerMenuBase::FXQuantityMenu>> &&);
+template ContainerMenuBase::FXQuantityMenu * std::unique_ptr<ContainerMenuBase::FXQuantityMenu, std::default_delete<ContainerMenuBase::FXQuantityMenu>>::operator->() const;
+template ContainerMenuBase::FXQuantityMenu & std::unique_ptr<ContainerMenuBase::FXQuantityMenu, std::default_delete<ContainerMenuBase::FXQuantityMenu>>::operator*() const;
 template void std::default_delete<ContainerMenuBase::FXQuantityMenu>::operator()(ContainerMenuBase::FXQuantityMenu *) const;
 template void BSTArray<TESBoundObject const *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<TESBoundObject const *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);

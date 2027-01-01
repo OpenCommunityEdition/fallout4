@@ -5122,50 +5122,6 @@ void CombatMathUtilities_ShapeCollection_Clear(ClearedInlineArray148* array)
 }
 }   // namespace f4m_1409b2600
 
-// @f4 0x1409b2a10
-// ActorState::IsAttackingFromCover   actorstate.h:128
-namespace f4m_1409b2a20 {
-struct Object;
-
-struct Object
-{
-	char pad00[0xc];
-	unsigned int uc;
-};
-
-
-
-unsigned char ActorState_IsAttackingFromCover(Object* apThis)
-{
-	unsigned int v0 = apThis->uc;
-	unsigned int v1 = ((v0 >> 0xb) & 7) - 2;
-	if ((v1) <= 3)
-	{
-	if (!((((v0 >> 0xe) & 0xf) - 6) & 0xfffffffd))
-	{
-	return 1;
-	}
-	}
-	return 0;
-}
-}   // namespace f4m_1409b2a20
-
-// @f4 0x1409b2a40
-// ActorState::IsInEdgeCover   actorstate.h:126
-namespace f4m_1409b2a50 {
-// src: reasoned name. The fields this function touches.
-struct Record_1409b2a50 {
-    char unk0[0xc];
-    uint32_t bits;  // c
-};
-
-// src: reasoned name. Whether the 3-bit field at bits 11-13 is 4 or 5.
-bool ActorState_IsInEdgeCover(const Record_1409b2a50* record)
-{
-    return ((record->bits >> 11) & 7) - 4 <= 1;
-}
-}   // namespace f4m_1409b2a50
-
 // @f4 0x142a72aa0
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142a72ab0 {

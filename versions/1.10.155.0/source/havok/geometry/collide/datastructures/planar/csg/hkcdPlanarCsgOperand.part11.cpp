@@ -575,35 +575,6 @@ hkcdPlanarCsgOperand::GeomSource* hkcdPlanarCsgOperand::addGeometrySource(const 
 }
 }   // namespace f4m_141eff610
 
-// @f4 0x141f001e0
-// hkBitFieldImpl::inplaceBitwiseOp<hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> >,hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> >,unsigned int (__cdecl*)(unsigned    hkbitfield.inl:209
-namespace f4m_141f001f0 {
-// src: PC_PDB_2019 0x141f001f0
-struct Storage {
-    unsigned int* volatile data;
-    int size;
-};
-
-typedef unsigned int (__cdecl *BitOp)(unsigned int, unsigned int);
-
-void hkBitFieldImpl_inplaceBitwiseOp(Storage* ret, const Storage* a, BitOp op)
-{
-    __int64 n = a->size;
-    unsigned int* base = ret->data;
-    unsigned int* src = a->data;
-    if (n == 0)
-        return;
-    unsigned int* end = base + n;
-    unsigned char* delta = (unsigned char*)((unsigned char*)src - (unsigned char*)base);
-    do {
-        unsigned int av = *(unsigned int*)(delta + (unsigned long long)end - 4);
-        unsigned int rv = end[-1];
-        --end;
-        *end = op(rv, av);
-    } while (--n);
-}
-}   // namespace f4m_141f001f0
-
 // @f4 0x141f00df0
 // hkcdPlanarSolid::ArrayMgr::ArrayMgr   hkcdplanarsolid.inl:289
 namespace f4m_141f00e00 {

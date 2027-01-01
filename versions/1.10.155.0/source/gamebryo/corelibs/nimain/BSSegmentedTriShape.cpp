@@ -10,6 +10,14 @@ BSSegmentedTriShape::BSSegmentedTriShape() {
 BSSegmentedTriShape::~BSSegmentedTriShape() {
 }
 
+namespace CreateNS_BSSegmentedTriShape {
+
+NiObject *Create() {
+    return BSSegmentedTriShape::CreateObject();
+}
+
+}  // namespace CreateNS_BSSegmentedTriShape
+
 void BSSegmentedTriShape::LinkObject(NiStream &kStream) {
     NiTriShape::LinkObject(kStream);
 }

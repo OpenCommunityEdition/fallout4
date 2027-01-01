@@ -787,45 +787,6 @@ void CreateNS_BSPSysArrayEmitter_Create(void)
 }
 }   // namespace f4m_141cc22c0
 
-// @f4 0x141cc2370
-// PArrayPoint::PArrayPoint   bspsysarrayemitter.h:50
-namespace f4m_141cc2380 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-};
-
-extern char PArrayPoint_TagS[];
-extern void* DAT_142e2fd48[];
-void NiExtraData_ctor(Object*, void*);
-
-Object* PArrayPoint_ctor(Object* apThis)
-{
-	NiExtraData_ctor(apThis, PArrayPoint_TagS);
-	apThis->pVtable = DAT_142e2fd48;
-	return apThis;
-}
-}   // namespace f4m_141cc2380
-
-// @f4 0x141cc23e0
-// BSPSysArrayEmitter::~BSPSysArrayEmitter
-namespace f4m_141cc23f0 {
-uint64_t NiFree_f(uint64_t);
-uint64_t NiPSysModifier_dtor(uint64_t);
-
-extern unsigned char DAT_142e2feb0[];
-
-uint64_t BSPSysArrayEmitter_dtor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>(arg1 + 0x80) = reinterpret_cast<uintptr_t>(DAT_142e2feb0);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x88);
-    NiFree_f(value2);
-    return NiPSysModifier_dtor(arg1);
-}
-}   // namespace f4m_141cc23f0
-
 // @f4 0x141cc2500
 // BSPSysArrayEmitter::`scalar deleting destructor'
 namespace f4m_141cc2510 {
@@ -889,66 +850,6 @@ BSPSysArrayEmitter* BSPSysArrayEmitter::BSPSysArrayEmitter_scalar_deleting_destr
     return this;
 }
 }   // namespace f4m_141cc2510
-
-// @f4 0x141cc2580
-// PArrayPoint::`scalar deleting destructor'
-namespace f4m_141cc2590 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiExtraData_dtor(void*, int);
-
-void* PArrayPoint_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiExtraData_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141cc2590
-
-// @f4 0x141cc27c0
-// BSPSysArrayEmitter::GetRTTI   bspsysarrayemitter.h:72
-namespace f4m_141cc27d0 {
-struct NiRTTI;
-extern const NiRTTI BSPSysArrayEmitter_ms_RTTI;
-
-class BSPSysArrayEmitter {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
-
-// src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
-const NiRTTI* BSPSysArrayEmitter::GetRTTI() const
-{
-    return &BSPSysArrayEmitter_ms_RTTI;
-}
-}   // namespace f4m_141cc27d0
-
-// @f4 0x141cc27d0
-// PArrayPoint::GetRTTI   bspsysarrayemitter.h:47
-namespace f4m_141cc27e0 {
-struct NiRTTI;
-extern const NiRTTI PArrayPoint_ms_RTTI;
-
-class PArrayPoint {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
-
-// src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
-const NiRTTI* PArrayPoint::GetRTTI() const
-{
-    return &PArrayPoint_ms_RTTI;
-}
-}   // namespace f4m_141cc27e0
 
 // @f4 0x142af48e0
 // `dynamic initializer for 'PArrayPoint::TagS''   bspsysarrayemitter.cpp:34

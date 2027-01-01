@@ -9,6 +9,9 @@ class __declspec(dllexport) hkbHandIkModifier;
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template void hkArrayUtil::construct<hkbHandIkModifier::InternalHandData>(hkbHandIkModifier::InternalHandData *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithArray<hkbHandIkModifier::Hand>(hkbHandIkModifier::Hand *, int, hkbHandIkModifier::Hand const *, hkTrait::TraitBool<0>);
@@ -45,3 +48,11 @@ template int hkArrayBase<hkbHandIkModifier::InternalHandData>::getCapacity() con
 template int hkArrayBase<hkbHandIkModifier::Hand>::getSize() const;
 template int hkArrayBase<hkbHandIkModifier::InternalHandData>::getSize() const;
 template void hkArray<hkbHandIkModifier::InternalHandData, hkContainerHeapAllocator>::setSize(int);
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+__m128 (*phkMath_quadAsin)(const __m128 &) = &hkMath::quadAsin;
+__m128 (*phkMath_quadAcos)(const __m128 &) = &hkMath::quadAcos;
+#endif

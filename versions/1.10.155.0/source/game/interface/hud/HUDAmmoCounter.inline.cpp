@@ -307,6 +307,14 @@ template BSTEventSink<PlayerAmmoCountEvent> *const & BSTArray<BSTEventSink<Playe
 template BSTEventSink<PlayerCrosshairModeEvent> *const & BSTArray<BSTEventSink<PlayerCrosshairModeEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<PlayerSetWeaponStateEvent> *const & BSTArray<BSTEventSink<PlayerSetWeaponStateEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<PlayerWeaponReloadEvent> *const & BSTArray<BSTEventSink<PlayerWeaponReloadEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<BSTValueRequestEvent<PlayerAmmoCountEvent>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<PlayerAmmoCountEvent>> *>::operator*() const;
+template BSTEventSink<BSTValueRequestEvent<PlayerCrosshairModeEvent>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<PlayerCrosshairModeEvent>> *>::operator*() const;
+template BSTEventSink<BSTValueRequestEvent<PlayerSetWeaponStateEvent>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<PlayerSetWeaponStateEvent>> *>::operator*() const;
+template BSTEventSink<BSTValueRequestEvent<PlayerWeaponReloadEvent>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<PlayerWeaponReloadEvent>> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<PlayerAmmoCountEvent>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<PlayerAmmoCountEvent>> *>::operator++();
+template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<PlayerCrosshairModeEvent>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<PlayerCrosshairModeEvent>> *>::operator++();
+template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<PlayerSetWeaponStateEvent>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<PlayerSetWeaponStateEvent>> *>::operator++();
+template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<PlayerWeaponReloadEvent>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<PlayerWeaponReloadEvent>> *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<HUDExplosiveAmmoCounterData> *, BSTEventSink<HUDExplosiveAmmoCounterData> *>::operator()(BSTEventSink<HUDExplosiveAmmoCounterData> *const &, BSTEventSink<HUDExplosiveAmmoCounterData> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<PlayerAmmoCountEvent>> *, BSTEventSink<BSTValueRequestEvent<PlayerAmmoCountEvent>> *>::operator()(BSTEventSink<BSTValueRequestEvent<PlayerAmmoCountEvent>> *const &, BSTEventSink<BSTValueRequestEvent<PlayerAmmoCountEvent>> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<PlayerCrosshairModeEvent>> *, BSTEventSink<BSTValueRequestEvent<PlayerCrosshairModeEvent>> *>::operator()(BSTEventSink<BSTValueRequestEvent<PlayerCrosshairModeEvent>> *const &, BSTEventSink<BSTValueRequestEvent<PlayerCrosshairModeEvent>> *const &) const;

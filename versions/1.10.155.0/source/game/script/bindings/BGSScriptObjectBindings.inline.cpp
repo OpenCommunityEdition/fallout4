@@ -6,6 +6,8 @@ namespace BSScript { class __declspec(dllexport) Variable; }
 namespace BSScript { class __declspec(dllexport) Array; }
 
 #include "bscore/bsautolock.h"
+#include "bscore/bsscraparray.h"
+#include "bscore/bstarray.h"
 #include "bscore/bstscrapfunction.h"
 #include "bscore/bstscrapstlallocator.h"
 #include "bsmain/bsmodeldb.h"
@@ -21,6 +23,7 @@ namespace BSScript { class __declspec(dllexport) Array; }
 #include "bsscript/bsscriptvariable.h"
 #include "bssystem/bstsmartpointer.h"
 
+template void BSScript::ArrayWrapper<BSScript::Variable>::GetArrayCopy<BSScrapArrayAllocator>(BSTArray<BSScript::Variable, BSScrapArrayAllocator> &, BSScript::IVirtualMachine &) const;
 template void BSScript::IVirtualMachine::PostErrorToLogger<char const[55]>(char const (&)[55], unsigned int, BSScript::ErrorLogger::Severity) const;
 template void BSScript::IVirtualMachine::PostErrorToLogger<char const[56]>(char const (&)[56], unsigned int, BSScript::ErrorLogger::Severity) const;
 template void BSScript::IVirtualMachine::PostErrorToLogger<char const[58]>(char const (&)[58], unsigned int, BSScript::ErrorLogger::Severity) const;
@@ -38,6 +41,7 @@ template BSTSmartPointer<BSScript::Array, ::BSTSmartPointerIntrusiveRefCount>::B
 template BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount> &&);
 template BSAutoLock<BSScript::Array, ::BSAutoLockDefaultPolicy>::~BSAutoLock();
 template BSAutoLockDefaultPolicy<BSScript::Array>::~BSAutoLockDefaultPolicy();
+template BSScript::Array & BSTSmartPointer<BSScript::Array, ::BSTSmartPointerIntrusiveRefCount>::operator*() const;
 template BSScript::Array * BSTSmartPointerIntrusiveRefCount<BSScript::Array>::Acquire(BSScript::Array *);
 template bool BSScript::SelfTraits<BSScript::Object>::IsValid(BSScript::Object *&);
 template void BSAutoLockDefaultPolicy<BSScript::Array>::Lock(BSScript::Array &);

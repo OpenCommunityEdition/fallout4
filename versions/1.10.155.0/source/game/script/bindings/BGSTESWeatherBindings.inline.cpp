@@ -5,6 +5,17 @@
 #include "bsresource/bsresourceentrydb.h"
 #include "bsscript/bsscripttypetraits.h"
 #include "shared/tesforms/world/tesweather.h"
+#ifdef BETAVERSION
+#include "bsscript/bsscriptivirtualmachine.h"
+#include "bsscript/bsscriptobject.h"
+#include "bsscript/bsscriptvariable.h"
+#include "bssystem/bstsmartpointer.h"
+#endif
 
 template bool BSScript::SelfTraits<TESWeather>::IsValid(TESWeather *&);
 template TESWeather * BSScript::SelfTraits<TESWeather>::TypeToPointer(TESWeather *&);
+
+#ifdef BETAVERSION
+BSScript::Variable (*pBSScript_Internal_CreateVarFromValue_TESWeather)(const TESWeather *, BSScript::IVirtualMachine &) = &BSScript::Internal::CreateVarFromValue<TESWeather>;
+void (*pBSScript_Internal_BindCObject_TESWeather)(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &, const TESWeather *, const BSScript::IObjectHandlePolicy &, BSScript::IVirtualMachine &) = &BSScript::Internal::BindCObject<TESWeather>;
+#endif

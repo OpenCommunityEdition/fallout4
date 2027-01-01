@@ -364,23 +364,6 @@ NiPSysSphericalCollider* NiPSysSphericalCollider::NiPSysSphericalCollider_scalar
 }
 }   // namespace f4m_141c7ac70
 
-// @f4 0x141c7acf0
-// NiPSysSphericalCollider::SetRadius   nipsyssphericalcollider.inl:31
-namespace f4m_141c7ad00 {
-struct Object_141c7ad00 {
-    char unk00[0x48];
-    float value;  // 48
-};
-
-// src: reasoned; stores the value unless it is negative. Name unknown.
-void NiPSysSphericalCollider_SetRadius(Object_141c7ad00* object, float value)
-{
-    if (value >= 0.0f) {
-        object->value = value;
-    }
-}
-}   // namespace f4m_141c7ad00
-
 // @f4 0x142af3d90
 // `dynamic initializer for 'NiPSysSphericalCollider::ms_RTTI''   nipsyssphericalcollider.cpp:23
 namespace f4m_142af3da0 {

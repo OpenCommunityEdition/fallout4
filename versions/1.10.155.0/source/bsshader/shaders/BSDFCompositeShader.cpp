@@ -1,4 +1,5 @@
 #include "bsmain/xinisetting.h"
+#include "bsshader/shaders/bsdfcompositeshader.h"
 
 SettingT<INISettingCollection> fSSLRIntensity("fSSLRIntensity:SSLR", 1.0f);
 SettingT<INISettingCollection> fSSLRBlendingPower("fSSLRBlendingPower:SSLR", 1.0f);
@@ -12,3 +13,7 @@ SettingT<INISettingCollection> bSSLRMipmapGeneration("bSSLRMipmapGeneration:SSLR
 SettingT<INISettingCollection> fSSSSSPower("fSSSSSPower:SSSSS", 4.0f);
 SettingT<INISettingCollection> fSSSSSDepthCorrection("fSSSSSDepthCorrection:SSSSS", 2.5f);
 SettingT<INISettingCollection> fSSSSS1stPersonDepthMultiplier("fSSSSS1stPersonDepthMultiplier:SSSSS", 9.0f);
+
+unsigned int BSDFCompositeShader::GetTechniqueCount() {
+    return 0x200000;
+}

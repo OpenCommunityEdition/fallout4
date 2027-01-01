@@ -1,4 +1,5 @@
 #include "bsmain/xinisetting.h"
+#include "bsshader/bsshaderaccumulator.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/sky/sun.h"
 
@@ -12,3 +13,13 @@ SettingT<GameSettingCollection> Sun::fSunShadowMinAngle("fSunShadowMinAngle", 30
 SettingT<GameSettingCollection> Sun::fSunShadowScale("fSunShadowScale", 0.0f);
 SettingT<INISettingCollection> Sun::fSunBaseSize("fSunBaseSize:Weather", 425.0f);
 SettingT<INISettingCollection> Sun::fSunGlareSize("fSunGlareSize:Weather", 600.0f);
+
+void Sun::StartSunOcclusion() {
+    bDoOcclusionTests = true;
+    if (spSunAccumulator)
+        spSunAccumulator->ResetSunOcclusion();
+}
+
+void Sun::StopSunOcclusion() {
+    bDoOcclusionTests = false;
+}

@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hclOptimizeConstraintsUtility.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "havok/cloth/cloth/constraint/bendlink/hclbendlinkconstraintset.h"
 #include "havok/cloth/cloth/constraint/standardlink/hclstandardlinkconstraintset.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
@@ -11,6 +12,8 @@
 #endif
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadFloor)(const __m128 &) = &hkMath::quadFloor;
+float (*phkMath_floor)(const float) = &hkMath::floor;
 template hkArray<unsigned int, hkContainerHeapAllocator> * hkMemoryAllocator::_bufAlloc<hkArray<unsigned int, hkContainerHeapAllocator>>(int &);
 template void hkArrayUtil::constructWithArray<hclBendLinkConstraintSet::Link>(hclBendLinkConstraintSet::Link *, int, hclBendLinkConstraintSet::Link const *, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithArray<hclStandardLinkConstraintSet::Link>(hclStandardLinkConstraintSet::Link *, int, hclStandardLinkConstraintSet::Link const *, hkTrait::TraitBool<0>);

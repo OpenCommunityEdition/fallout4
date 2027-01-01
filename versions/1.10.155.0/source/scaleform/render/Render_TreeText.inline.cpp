@@ -20,3 +20,4 @@ template Scaleform::Ptr<Scaleform::Render::Text::DocView> const & Scaleform::Ptr
 template Scaleform::Ptr<Scaleform::Render::TextLayout> const & Scaleform::Ptr<Scaleform::Render::TextLayout>::operator=(Scaleform::Render::TextLayout &);
 template Scaleform::Ptr<Scaleform::Render::TextLayout> const & Scaleform::Ptr<Scaleform::Render::TextLayout>::operator=(Scaleform::Ptr<Scaleform::Render::TextLayout> const &);
 template Scaleform::Ptr<Scaleform::Render::TextLayout>::operator Scaleform::Render::TextLayout *() const;
+template Scaleform::Render::TextLayout * Scaleform::Ptr<Scaleform::Render::TextLayout>::operator->() const;

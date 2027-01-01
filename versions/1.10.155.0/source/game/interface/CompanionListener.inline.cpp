@@ -46,6 +46,8 @@ template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<CompanionMenu
 template BSTGlobalEvent::EventSource<CompanionMenuEnabled>::~EventSource();
 template bool BSTArrayConstIterator<BSTEventSink<CompanionMenuEnabled> *>::operator!=(BSTArrayConstIterator<BSTEventSink<CompanionMenuEnabled> *> const &) const;
 template BSTEventSink<CompanionMenuEnabled> *const & BSTArray<BSTEventSink<CompanionMenuEnabled> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<CompanionMenuEnabled> *& BSTArrayIterator<BSTEventSink<CompanionMenuEnabled> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<CompanionMenuEnabled> *> & BSTArrayIterator<BSTEventSink<CompanionMenuEnabled> *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<CompanionMenuEnabled> *, BSTEventSink<CompanionMenuEnabled> *>::operator()(BSTEventSink<CompanionMenuEnabled> *const &, BSTEventSink<CompanionMenuEnabled> *const &) const;
 template unsigned int BSTArray<BSTEventSink<CompanionMenuEnabled> *, BSTArrayHeapAllocator>::Add(BSTEventSink<CompanionMenuEnabled> *const &);
 template unsigned int BSTArray<BSTEventSink<CompanionMenuEnabled> *, BSTArrayHeapAllocator>::AddUninitialized();

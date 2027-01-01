@@ -4,6 +4,42 @@
 #include "bssystem/bsfixedstring.local.h"
 
 extern const unsigned short usCRCTable[256];
+bool operator==(const BSFixedStringW &, const wchar_t *);
+bool operator==(const BSFixedStringWCS &, const wchar_t *);
+
+namespace {
+
+BucketTable::AlignedLock::AlignedLock() {
+    uiVal = 0;
+}
+
+BucketTable::AlignedLock::~AlignedLock() {}
+
+}  // namespace
+
+namespace BSStringPool {
+
+void IncrementMallocStringBytes(unsigned int auiSize) {}
+
+void DecrementMallocStringBytes(unsigned int auiSize) {}
+
+Entry *Entry::QLeft() {
+    return pLeft;
+}
+
+bool Entry::QIsWChar() const {
+    return ((uiFlags >> 15) & 1) != 0;
+}
+
+unsigned short Entry::QCRC() const {
+    return uiFlags >> 16;
+}
+
+bool Entry::QLengthIsPtr() const {
+    return ((uiFlags >> 14) & 1) != 0;
+}
+
+}  // namespace BSStringPool
 
 void BSStringPool::Entry::CreateAfter(BSStringPool::Entry *&apResult, BSStringPool::Entry *apPrevEntry, const void *apString,
     unsigned int auiStringLength, unsigned int auiLenInBytesWithNull, bool abIsWChar) {
@@ -30,6 +66,10 @@ void BSStringPool::Entry::CreateNoLink(BSStringPool::Entry *&apResult, const voi
 }
 
 namespace {
+
+void GetCRCTable(const unsigned short *&apCRCTable) {
+    apCRCTable = &usCRCTable[0];
+}
 
 unsigned int GenerateCaseInsensitiveCRC(unsigned short &ausCRC, const char *apString) {
     char c = *apString;
@@ -65,6 +105,8 @@ namespace BSStringPool {
 
 void InitSDM() {
 }
+
+void Clean() {}
 
 }  // namespace BSStringPool
 
@@ -108,9 +150,35 @@ bool operator!=(const char *apLhs, const BSFixedString &aRhs) {
     return !(aRhs == apLhs);
 }
 
+BSFixedStringW::~BSFixedStringW() {
+    BSStringPool::Entry::Release(pData);
+}
+
+BSFixedStringW::BSFixedStringW(BSFixedStringW &&aRhs) : pData(aRhs.pData) {
+    aRhs.pData = 0;
+}
+
+BSFixedStringW &BSFixedStringW::operator=(BSFixedStringW &&aRhs) {
+    BSStringPool::Entry *pData2 = aRhs.pData;
+    BSStringPool::Entry *pData3 = pData;
+    if (pData2 != pData3) {
+        pData = pData2;
+        aRhs.pData = pData3;
+    }
+    return *this;
+}
+
+bool BSFixedStringW::operator!() const {
+    return !pData;
+}
+
 bool operator!=(const BSFixedStringW &aLhs, const wchar_t *apRhs) {
     bool bResult = aLhs == apRhs;
     return bResult == false;
+}
+
+bool operator==(const wchar_t *apLhs, const BSFixedStringW &aRhs) {
+    return aRhs == apLhs;
 }
 
 bool operator!=(const wchar_t *apLhs, const BSFixedStringW &aRhs) {
@@ -179,6 +247,10 @@ bool BSFixedStringWCS::operator!() const {
 bool operator!=(const BSFixedStringWCS &aLhs, const wchar_t *apRhs) {
     bool bResult = aLhs == apRhs;
     return bResult == false;
+}
+
+bool operator==(const wchar_t *apLhs, const BSFixedStringWCS &aRhs) {
+    return aRhs == apLhs;
 }
 
 bool operator!=(const wchar_t *apLhs, const BSFixedStringWCS &aRhs) {

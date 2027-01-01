@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for NavMeshSearchFlee.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSPathingRequest;
 class __declspec(dllexport) PathingRequestFlee;
 class __declspec(dllexport) BSPathingSearchParameters;
 
@@ -9,6 +10,7 @@ class __declspec(dllexport) BSPathingSearchParameters;
 #include "bspathfinding/astarsearch.h"
 #include "bspathfinding/bsfastnavmeshhandles.h"
 #include "bspathfinding/bsfastnavmeshlocation.h"
+#include "bspathfinding/bspathingrequest.h"
 #include "bspathfinding/bspathingsearchparameters.h"
 #include "bssystem/bstsmartpointer.h"
 #include "shared/pathfinding/searches/pathingrequestflee.h"

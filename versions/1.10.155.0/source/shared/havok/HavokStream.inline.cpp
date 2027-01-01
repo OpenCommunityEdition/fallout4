@@ -1,10 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for HavokStream.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkStreamWriter;
 class __declspec(dllexport) hknpModifier;
 class __declspec(dllexport) RagdollFurnitureModifier;
 class __declspec(dllexport) hkError;
 class __declspec(dllexport) hkFileSystem;
-class __declspec(dllexport) hkStreamWriter;
 class __declspec(dllexport) hkStreamReader;
 struct __declspec(dllexport) hkResult;
 class __declspec(dllexport) BGSCollisionLayer;
@@ -41,6 +41,7 @@ class __declspec(dllexport) HavokError;
 #include "shared/havok/ragdollfurniturelistener.h"
 #include "shared/tesforms/gameplay/bgscollisionlayer.h"
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
@@ -106,6 +107,8 @@ template void hkSingleton<hkFileSystem>::replaceInstance(hkFileSystem *);
 template void hkMap<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64>, hkContainerHeapAllocator>::reserve(int);
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template void BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<PositionPlayerEvent> *const &>(unsigned int, unsigned int, BSTEventSink<PositionPlayerEvent> *const &);
 template unsigned int Find<BSTEventSink<PositionPlayerEvent> *, ArrayEqualFunctor<BSTEventSink<PositionPlayerEvent> *, BSTEventSink<PositionPlayerEvent> *>, BSTArrayHeapAllocator, BSTEventSink<PositionPlayerEvent> *>(BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<PositionPlayerEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<PositionPlayerEvent> *, BSTEventSink<PositionPlayerEvent> *> const &);
 template unsigned int Find<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator, BSTEventSink<PositionPlayerEvent> *>(BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<PositionPlayerEvent> *const &);

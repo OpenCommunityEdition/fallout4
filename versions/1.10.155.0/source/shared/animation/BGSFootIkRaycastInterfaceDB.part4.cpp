@@ -2330,36 +2330,6 @@ void* BGSFootIkRaycastInterfaceDB_scalar_deleting_destructor(Object* apArg1, int
 }
 }   // namespace f4m_14080a060
 
-// @f4 0x14080a0d0
-// BSIFootIkRaycastInterfaceDB::`scalar deleting destructor'
-namespace f4m_14080a0e0 {
-extern uint8_t DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(uint8_t* heap, uint32_t* state);
-void MemoryManager_Deallocate(uint8_t* heap, void* block, bool flag);
-
-class BSIFootIkRaycastInterfaceDB {
-public:
-    virtual ~BSIFootIkRaycastInterfaceDB() {}
-
-    static void operator delete(void* block) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, block, false);
-    }
-};
-
-void* BSIFootIkRaycastInterfaceDB_scalar_deleting_destructor(BSIFootIkRaycastInterfaceDB* self, uint8_t flags) {
-    self->BSIFootIkRaycastInterfaceDB::~BSIFootIkRaycastInterfaceDB();
-    if (flags & 1) {
-        BSIFootIkRaycastInterfaceDB::operator delete(self);
-    }
-    return self;
-}
-}   // namespace f4m_14080a0e0
-
 // @f4 0x14080a120
 // CachedRaycastData::`scalar deleting destructor'
 namespace f4m_14080a130 {
@@ -2381,48 +2351,6 @@ void* DeleteCachedRaycastData(void* object, uint32_t flags) {
     return object;
 }
 }   // namespace f4m_14080a130
-
-// @f4 0x14080a160
-// hkaRaycastInterface::`scalar deleting destructor'
-namespace f4m_14080a170 {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
-extern uint8_t DAT_142d056f8[];
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-
-uint64_t * hkaRaycastInterface_scalar_deleting_destructor(uint64_t *argument1,uint64_t argument2)
-{
-  int64_t value1;
-
-  *argument1 = reinterpret_cast<uint64_t>(DAT_142d056f8);
-  if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(8));
-  }
-  return argument1;
-}
-}   // namespace f4m_14080a170
-
-// @f4 0x14080a1a0
-// hkbSpatialQueryInterface::`scalar deleting destructor'
-namespace f4m_14080a1b0 {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
-extern uint8_t DAT_142d056f8[];
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-
-uint64_t * hkbSpatialQueryInterface_scalar_deleting_destructor(uint64_t *argument1,uint64_t argument2)
-{
-  int64_t value1;
-
-  *argument1 = reinterpret_cast<uint64_t>(DAT_142d056f8);
-  if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(8));
-  }
-  return argument1;
-}
-}   // namespace f4m_14080a1b0
 
 // @f4 0x14080a1e0
 // `anonymous namespace'::hknpBSFootIKCollector::`scalar deleting destructor'

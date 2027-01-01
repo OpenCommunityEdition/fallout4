@@ -36,6 +36,8 @@ template AutoRegisterFactory<BSTDerivedCreator<BGSProcedureFlightGrab, IProcedur
 template BSTDerivedCreator<BGSProcedureFlightGrab, IProcedure>::~BSTDerivedCreator();
 template BSTSmartPointer<PathingRequestFly, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
 template BSTSmartPointer<PathingRequestFlyAction, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
+template PathingRequestFly * BSTSmartPointer<PathingRequestFly, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template PathingRequestFlyAction * BSTSmartPointer<PathingRequestFlyAction, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template PathingRequestFly * BSTSmartPointerIntrusiveRefCount<PathingRequestFly>::Acquire(PathingRequestFly *);
 template PathingRequestFlyAction * BSTSmartPointerIntrusiveRefCount<PathingRequestFlyAction>::Acquire(PathingRequestFlyAction *);
 template IProcedure * BSTDerivedCreator<BGSProcedureFlightGrab, IProcedure>::Create() const;

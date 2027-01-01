@@ -1346,15 +1346,6 @@ namespace Scaleform
 }
 }   // namespace f4m_142337730
 
-// @f4 0x142337a20
-// Scaleform::Render::D3D1x::MeshCache::AreBuffersLocked   d3d1x_meshcache.h:462
-namespace f4m_142337a30 {
-// src: REASONED reads an unsigned field at a fixed offset.
-uint8_t ReadByteAt1E0(const uint8_t* fields) {
-    return fields[480];
-}
-}   // namespace f4m_142337a30
-
 // @f4 0x142337a30
 // Scaleform::Render::D3D1x::MeshCache::BeginFrame   d3d1x_meshcache.cpp:224
 namespace f4m_142337a40 {

@@ -910,20 +910,6 @@ void* BSBoneMap_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_141cde010
 
-// @f4 0x141cde0d0
-// BSBoneMap::GetRTTI   bsbonemap.h:39
-namespace f4m_141cde0e0 {
-class NiRTTI;
-class BSBoneMap;
-extern const NiRTTI BSBoneMap_ms_RTTI;
-
-// src: RTTI identifies the receiver of BSBoneMap_GetRTTI_f. The modding community identifies slot 2 as GetRTTI.
-const NiRTTI* BSBoneMap_GetRTTI(const BSBoneMap*)
-{
-    return &BSBoneMap_ms_RTTI;
-}
-}   // namespace f4m_141cde0e0
-
 // @f4 0x142af4ef0
 // `dynamic initializer for 'BSBoneMap::TagS''   bsbonemap.cpp:19
 namespace f4m_142af4f00 {

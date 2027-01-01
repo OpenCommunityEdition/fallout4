@@ -8,6 +8,13 @@
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template IMovementQueryAnimDeltas * IMovementControllerRegisterInterface::GetInterface<IMovementQueryAnimDeltas>();
 template AutoRegisterCreator<MovementTweenerAgentTargetPosAndVel, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterCreator(BSFixedString const &);
 template AutoRegisterFactory<BSTDerivedCreator<MovementTweenerAgentTargetPosAndVel, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterFactory(BSFixedString const &);
@@ -19,3 +26,4 @@ template AutoRegisterMovementAgentCreator<MovementTweenerAgentTargetPosAndVel>::
 template BSTDerivedCreator<MovementTweenerAgentTargetPosAndVel, MovementAgent>::~BSTDerivedCreator();
 template MovementAgent * BSTDerivedCreator<MovementTweenerAgentTargetPosAndVel, MovementAgent>::Create() const;
 template void BSTDerivedCreator<MovementTweenerAgentTargetPosAndVel, MovementAgent>::Destroy(MovementAgent const *) const;
+template struct Emit<void (MovementTweenerAgentTargetPosAndVel::StateData::*)(), &MovementTweenerAgentTargetPosAndVel::StateData::Init>;

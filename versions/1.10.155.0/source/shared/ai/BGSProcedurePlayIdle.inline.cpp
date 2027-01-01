@@ -6,6 +6,7 @@ class __declspec(dllexport) BSScrapArrayAllocator;
 class __declspec(dllexport) BGSActionData;
 class __declspec(dllexport) ActionInput;
 class __declspec(dllexport) NiAVObject;
+class __declspec(dllexport) Actor;
 class __declspec(dllexport) BSTArrayBase;
 
 #include "bscore/bsscraparray.h"
@@ -62,6 +63,8 @@ template BSTEventSink<TESPickNewIdleEvent>::~BSTEventSink();
 template bool NiPointer<TESObjectREFR>::operator==(NiPointer<TESObjectREFR> const &) const;
 template bool BSTArrayConstIterator<unsigned int>::operator!=(BSTArrayConstIterator<unsigned int> const &) const;
 template unsigned int & BSTArray<unsigned int, BSScrapArrayAllocator>::operator[](unsigned int);
+template unsigned int & BSTArrayIterator<unsigned int>::operator*() const;
+template BSTArrayIterator<unsigned int> & BSTArrayIterator<unsigned int>::operator++();
 template void BSTArray<unsigned int, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<unsigned int, BSScrapArrayAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template IProcedure * BSTDerivedCreator<BGSProcedurePlayIdle, IProcedure>::Create() const;

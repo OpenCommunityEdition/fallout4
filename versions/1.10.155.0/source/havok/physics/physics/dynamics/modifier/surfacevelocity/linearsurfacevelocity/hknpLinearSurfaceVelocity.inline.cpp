@@ -9,8 +9,15 @@ class __declspec(dllexport) hkSimdFloat32;
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/physics/dynamics/modifier/surfacevelocity/hknpsurfacevelocity.h"
 #include "havok/source/physics/physics/dynamics/modifier/surfacevelocity/linearsurfacevelocity/hknplinearsurfacevelocity.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template hkEnum<hknpLinearSurfaceVelocity::ProjectMethod, unsigned char>::hkEnum();
 template hkEnum<hknpSurfaceVelocity::Space, unsigned char>::hkEnum();
 template void hkEnum<hknpLinearSurfaceVelocity::ProjectMethod, unsigned char>::operator=(hknpLinearSurfaceVelocity::ProjectMethod);
 template hkBool hkEnum<hknpSurfaceVelocity::Space, unsigned char>::operator==(hknpSurfaceVelocity::Space) const;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+#endif

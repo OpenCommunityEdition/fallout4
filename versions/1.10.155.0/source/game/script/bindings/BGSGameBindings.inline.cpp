@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 namespace nsPlayBinkMenu { struct __declspec(dllexport) InitData; }
 class __declspec(dllexport) ImageSpaceEffectHDR;
+class __declspec(dllexport) BSAwardsSystemUtility;
 
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
@@ -14,6 +15,7 @@ class __declspec(dllexport) ImageSpaceEffectHDR;
 #include "bsscript/bsscriptivirtualmachine.h"
 #include "bsshader/imagespaceeffecthdr.h"
 #include "bssystem/bsstorage.h"
+#include "bssystemutilities/bsawardssystemutility.h"
 #include "game/ai/actor.h"
 #include "game/ai/aiprocess.h"
 #include "game/interface/menus/playbinkmenu.h"

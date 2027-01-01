@@ -1128,34 +1128,6 @@ Handle_1406308e0 Object_1406308e0::bhkTTNode_QBodyId()
 }
 }   // namespace f4m_1406308e0
 
-// @f4 0x1406308e0
-// TargetEntry::QNextEntry   bgszonetargetlistener.h:64
-namespace f4m_1406308f0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
-};
-
-void* TargetEntry_QNextEntry(UnkObject* self) {
-    return self->unk10;
-}
-}   // namespace f4m_1406308f0
-
-// @f4 0x1406308f0
-// ZoneEntry::QNextEntry   bgszonetargetlistener.h:135
-namespace f4m_140630900 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
-};
-
-void* ZoneEntry_QNextEntry(UnkObject* self) {
-    return self->unk10;
-}
-}   // namespace f4m_140630900
-
 // @f4 0x140630920
 // bhkTTNode<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >::RemoveFromList   bhkttnode.h:65
 namespace f4m_140630930 {
@@ -1292,42 +1264,6 @@ void bhkTTNode_SetNext(UnkObject* self, void* value) {
     self->unk10 = value;
 }
 }   // namespace f4m_140630a50
-
-// @f4 0x140630a50
-// TargetEntry::SetPositionAtHit   bgszonetargetlistener.h:86
-namespace f4m_140630a60 {
-struct Record_140630a60
-{
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    __m128 value;
-};
-void TargetEntry_SetPositionAtHit(Record_140630a60* destination, const __m128* source)
-{
-    destination->value = *source;
-}
-}   // namespace f4m_140630a60
-
-// @f4 0x140630a60
-// TargetEntry::SetVelocityAtHit   bgszonetargetlistener.h:89
-namespace f4m_140630a70 {
-struct Record_140630a70
-{
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    __m128 value;
-};
-void TargetEntry_SetVelocityAtHit(Record_140630a70* destination, const __m128* source)
-{
-    destination->value = *source;
-}
-}   // namespace f4m_140630a70
 
 // @f4 0x1429d8f60
 // bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58

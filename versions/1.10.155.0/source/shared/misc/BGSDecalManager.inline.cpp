@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSDecalManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSMultiBoundAABB;
 class __declspec(dllexport) ITempEffectFactory;
 class __declspec(dllexport) NiColor;
 namespace DirectX { struct __declspec(dllexport) XMMATRIX; }
@@ -15,11 +16,11 @@ class __declspec(dllexport) NiAVObject;
 class __declspec(dllexport) NiMatrix3;
 class __declspec(dllexport) BGSDecalEmitter;
 class __declspec(dllexport) BSTempEffectParticle;
-class __declspec(dllexport) BSMultiBoundAABB;
 class __declspec(dllexport) BSMultiBoundOBB;
 class __declspec(dllexport) BGSDecalNode;
 class __declspec(dllexport) BSTempEffectGeometryDecal;
 namespace BSResource { struct __declspec(dllexport) FileID; }
+class __declspec(dllexport) BSShaderProperty;
 class __declspec(dllexport) BSGeometry;
 class __declspec(dllexport) BSLightingShaderProperty;
 class __declspec(dllexport) BSGeometrySegmentData;
@@ -48,6 +49,7 @@ struct __declspec(dllexport) hknpRayCastQueryResult;
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourceid.h"
+#include "bsshader/bsshaderproperty.h"
 #include "bsshader/shaders/bslightingshaderproperty.h"
 #include "bsshader/shadowscenenode.h"
 #include "bssystem/bstmessagequeue.h"
@@ -167,6 +169,20 @@ template bool BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BS
 template NiPointer<BGSDecalNode> & BSTArray<NiPointer<BGSDecalNode>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template NiPointer<BSTempEffectParticle>::operator BSTempEffectParticle *() const;
 template NiPointer<BSSkin::Instance>::operator BSSkin::Instance *() const;
+template BGSDecalNode * NiPointer<BGSDecalNode>::operator->() const;
+template BSDeferredDecal::BSDFDecal * NiPointer<BSDeferredDecal::BSDFDecal>::operator->() const;
+template BSTempEffect * NiPointer<BSTempEffect>::operator->() const;
+template BSTempEffectGeometryDecal * NiPointer<BSTempEffectGeometryDecal>::operator->() const;
+template BSTempEffectParticle * NiPointer<BSTempEffectParticle>::operator->() const;
+template BSTriShape * NiPointer<BSTriShape>::operator->() const;
+template NiPointer<BSTempEffect> const & BSTArrayConstIterator<NiPointer<BSTempEffect>>::operator*() const;
+template BGSDecalEmitter *& BSTArrayIterator<BGSDecalEmitter *>::operator*() const;
+template NiPointer<BGSDecalNode> & BSTArrayIterator<NiPointer<BGSDecalNode>>::operator*() const;
+template NiPointer<BSTempEffect> & BSTArrayIterator<NiPointer<BSTempEffect>>::operator*() const;
+template BSTArrayConstIterator<NiPointer<BSTempEffect>> & BSTArrayConstIterator<NiPointer<BSTempEffect>>::operator++();
+template BSTArrayIterator<BGSDecalEmitter *> & BSTArrayIterator<BGSDecalEmitter *>::operator++();
+template BSTArrayIterator<NiPointer<BGSDecalNode>> & BSTArrayIterator<NiPointer<BGSDecalNode>>::operator++();
+template BSTArrayIterator<NiPointer<BSTempEffect>> & BSTArrayIterator<NiPointer<BSTempEffect>>::operator++();
 template BGSDecalNode * NiPointer<BGSDecalNode>::Acquire(BGSDecalNode *);
 template BSDeferredDecal::BSDFDecal * NiPointer<BSDeferredDecal::BSDFDecal>::Acquire(BSDeferredDecal::BSDFDecal *);
 template BSTempEffect * NiPointer<BSTempEffect>::Acquire(BSTempEffect *);
@@ -242,5 +258,6 @@ template BSTArrayConstIterator<NiPointer<BSTempEffect>> BSTArray<NiPointer<BSTem
 template BSTempEffect * NiPointer<BSTempEffect>::getPtr() const;
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 template void ClearArray<BGSDecalEmitter, BSTArrayHeapAllocator>(BSTArray<BGSDecalEmitter *, BSTArrayHeapAllocator> &, bool);
 #endif

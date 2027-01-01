@@ -1,10 +1,15 @@
 #include "bsmain/xinisetting.h"
+#include "game/ai/playercharacter_combat.local.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 
 SettingT<INISettingCollection> bIronSightsZoomEnable("bIronSightsZoomEnable:Combat", true);
 SettingT<INISettingCollection> fIronSightsZoomDefault("fIronSightsZoomDefault:Combat", 50.0f);
 SettingT<INISettingCollection> bShowGunTarget("bShowGunTarget:General", false);
 SettingT<INISettingCollection> fPlayerBulletAutoAimControllerOffset("fPlayerBulletAutoAimControllerOffset:General", 200.0f);
 SettingT<INISettingCollection> fTeammateAutoAimScreenMult("fTeammateAutoAimScreenMult:Combat", 4.0f);
+
+PlayerEvaluateCombatFunctor::PlayerEvaluateCombatFunctor() : uiActiveCombatantCount(0), uiTotalCombatantCount(0) {}
+
 SettingT<INISettingCollection> fMagnetismZeroInputFalloffSec("fMagnetismZeroInputFalloffSec:Combat", 0.33f);
 SettingT<INISettingCollection> fMagnetismMinActorWidth("fMagnetismMinActorWidth:Combat", 60.0f);
 SettingT<INISettingCollection> fMagnetismMaxActorDistance("fMagnetismMaxActorDistance:Combat", 6000.0f);
@@ -36,3 +41,15 @@ SettingT<INISettingCollection> fMagnetismObjHeadingMult("fMagnetismObjHeadingMul
 SettingT<INISettingCollection> fDialogueMagnetismInputMovementLimit("fDialogueMagnetismInputMovementLimit:Dialogue", 0.5f);
 SettingT<INISettingCollection> fDialogueMagnetismInputRotationLimit("fDialogueMagnetismInputRotationLimit:Dialogue", 0.5f);
 SettingT<INISettingCollection> fDialogueMagnetismFalloffBorder("fDialogueMagnetismFalloffBorder:Dialogue", 135.0f);
+
+namespace PlayerMagnetismUtil {
+
+bool ActorTargetFinder::QIsValid() const {
+    return bIsValid;
+}
+
+const NiPoint3 &ActorTargetFinder::QAimingPos() const {
+    return AimingPos;
+}
+
+}  // namespace PlayerMagnetismUtil

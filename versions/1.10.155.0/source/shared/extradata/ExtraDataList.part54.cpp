@@ -17640,23 +17640,6 @@ uint32_t ReferenceVisitor::lambda_aa2ddf94_op_call(OwnedReference& reference)
 }
 }   // namespace f4m_1400a2f10
 
-// @f4 0x1400a3010
-// <lambda_b3084ad0b1644e90a96efd216b9febf3>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1400a3010 {
-extern void* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_b3084ad0_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1400a3010
-
 // @f4 0x1400a3090
 // <lambda_7c692d47a324aec11b5393a062875165>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_1400a3090 {
@@ -17690,62 +17673,6 @@ bool lambda_31202f68_op_call(const uint32_t& key, void* const& item)
     return false;
 }
 }   // namespace f4m_1400a3110
-
-// @f4 0x1400a31c0
-// <lambda_5b3449ef26ea46004e878ac361785e68>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1400a31c0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_5b3449ef_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1400a31c0
-
-// @f4 0x1400a3210
-// <lambda_5b3449ef26ea46004e878ac361785e68>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1400a3210 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_5b3449ef(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1400a3210
 
 // @f4 0x1400a3290
 // <lambda_1ca9b53e5d33c7460880536bcd782fcb>::operator()   bsqueuedresourcecollection.h:251
@@ -21509,40 +21436,6 @@ Integer* ExtraFollower_FollowerInfo_ctor(Integer* integer)
 namespace f4m_1400aa420 {
 void* ForEachLinkedRefChildFunctor_ctor(void** self, void* value) { *self = value; return self; }
 }   // namespace f4m_1400aa420
-
-// @f4 0x1400aa430
-// TESObjectREFRDef::IAliasFunctor::IAliasFunctor
-namespace f4m_1400aa430 {
-struct DispatchObject1400aa430 { const void* dispatch; };
-extern const char DAT_142c51f78[];
-
-DispatchObject1400aa430* TESObjectREFRDef_IAliasFunctor_ctor(DispatchObject1400aa430* self)
-{
-    self->dispatch = DAT_142c51f78;
-    return self;
-}
-}   // namespace f4m_1400aa430
-
-// @f4 0x1400aa440
-// TESObjectREFRDef::ILinkedReferenceFunctor::ILinkedReferenceFunctor
-namespace f4m_1400aa440 {
-namespace TESObjectREFRDef {
-
-// Interface of the functors applied to linked references.  src: RTTI
-class ILinkedReferenceFunctor {
-public:
-    ILinkedReferenceFunctor();
-
-    virtual void Unknown0() = 0;
-};
-
-// src: RTTI (the vtable this constructor installs)
-ILinkedReferenceFunctor::ILinkedReferenceFunctor()
-{
-}
-
-}
-}   // namespace f4m_1400aa440
 
 // @f4 0x1400aa480
 // ExtraLinkedRefChildren::LinkedRefChild::LinkedRefChild
@@ -28067,74 +27960,6 @@ void* ExtraWaterLightRefs::ExtraWaterLightRefs_scalar_deleting_destructor(unsign
 }
 }   // namespace f4m_1400b0440
 
-// @f4 0x1400b04a0
-// TESObjectREFRDef::IAliasFunctor::`scalar deleting destructor'
-namespace f4m_1400b04a0 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142c51f78;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* TESObjectREFRDef_IAliasFunctor_scalar_deleting_destructor(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &DAT_142c51f78;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
-}
-}   // namespace f4m_1400b04a0
-
-// @f4 0x1400b04f0
-// TESObjectREFRDef::ILinkedReferenceFunctor::`scalar deleting destructor'
-namespace f4m_1400b04f0 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142c51f90;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* TESObjectREFRDef_ILinkedReferenceFunctor_scalar_deleting_destructor(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &DAT_142c51f90;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
-}
-}   // namespace f4m_1400b04f0
-
 // @f4 0x1400b0540
 // `anonymous namespace'::LinkedRefFinder::`scalar deleting destructor'
 namespace f4m_1400b0540 {
@@ -30800,13 +30625,6 @@ namespace f4m_1400b3050 {
 void* BSSimpleList_GetItem_5(void* self) { return self; }
 }   // namespace f4m_1400b3050
 
-// @f4 0x1400b3060
-// BSSimpleList<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >::GetItem   bssimplelist.inl:80
-namespace f4m_1400b3060 {
-// Returns the object itself.
-void* BSSimpleList_GetItem_6(void* self) { return self; }
-}   // namespace f4m_1400b3060
-
 // @f4 0x1400b3070
 // BGSLoadFormData::GetLoadingPackageFromExtraData   bgsloadformbuffer.h:89
 namespace f4m_1400b3070 {
@@ -30898,19 +30716,6 @@ void* BSSimpleList_GetNext_5(UnkObject* self) {
     return self->unk08;
 }
 }   // namespace f4m_1400b3140
-
-// @f4 0x1400b3150
-// BSSimpleList<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >::GetNext   bssimplelist.inl:86
-namespace f4m_1400b3150 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
-};
-
-void* BSSimpleList_GetNext_6(UnkObject* self) {
-    return self->unk08;
-}
-}   // namespace f4m_1400b3150
 
 // @f4 0x1400b3160
 // BSExtraData::GetNext   extradatalist.h:761
@@ -34742,38 +34547,6 @@ void init_ExtraCritSection()
 }
 }   // namespace f4m_1429a5ec0
 
-// @f4 0x1429a5ec0
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_1429a5ed0 {
-extern unsigned char DAT_1438cd038[];
-void destroy_HandleEntries();
-int atexit_f(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_HandleEntries() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_1429a5ed0
-
-// @f4 0x1429a5ef0
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_1429a5f00 {
-extern uint8_t BSPointerHandleManager_HandleManagerLock;
-void* BSReadWriteLock_ctor(void*);
-
-void* init_HandleManagerLock(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_1429a5f00
-
 // @f4 0x1429a5f00
 // `dynamic initializer for 'ExtraInteraction::Lock''   extradatalist.cpp:16246
 namespace f4m_1429a5f10 {
@@ -34784,19 +34557,6 @@ void init_Lock()
     DAT_1458d065c = 0;
 }
 }   // namespace f4m_1429a5f10
-
-// @f4 0x1429a5f20
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
-namespace f4m_1429a5f30 {
-void destroy_MaxKeyValue_2();
-int atexit_f(void (*fn)());
-
-// Registers an exit-time cleanup routine.
-int init_MaxKeyValue_2()
-{
-    return atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_1429a5f30
 
 // @f4 0x1429a5f30
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
@@ -34946,50 +34706,6 @@ void bhkConvert_init_vHk2BSScaleSC()
     DAT_1458d0668 = v;
 }
 }   // namespace f4m_1429a6100
-
-// @f4 0x142b54310
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142b54320 {
-class BSHandleRefObject142b54320 {
-public:
-    virtual ~BSHandleRefObject142b54320();
-    virtual void DeleteThis();
-
-    volatile long referenceCountAndFlags;
-};
-
-struct ObjectHandleSlot142b54320 {
-    BSHandleRefObject142b54320* object;
-    uint64_t handleState;
-};
-
-const int objectHandleSlotCount = 1 << 21;
-extern ObjectHandleSlot142b54320 DAT_1438cd038[objectHandleSlotCount];
-
-// src: reasoned name from releasing every object reference in the global handle table.
-void ReleaseObjectHandleTable_142b54320()
-{
-    const long referenceCountMask = 0x3ff;
-    int remaining = objectHandleSlotCount - 1;
-    ObjectHandleSlot142b54320* slot = DAT_1438cd038 + objectHandleSlotCount;
-    do {
-        BSHandleRefObject142b54320* object = (--slot)->object;
-        if (object && (_InterlockedDecrement(&object->referenceCountAndFlags) & referenceCountMask) == 0) {
-            object->DeleteThis();
-        }
-    } while (--remaining >= 0);
-}
-}   // namespace f4m_142b54320
-
-// @f4 0x142b54380
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc
-namespace f4m_142b54390 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_8()
-{
-}
-}   // namespace f4m_142b54390
 
 // @f4 0x142b54390
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

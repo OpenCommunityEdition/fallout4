@@ -10,7 +10,6 @@
 },
 "3": {
 "?AdjustMovingBumpedObjectImpl@bhkBipedOrientationController@f4m_141dd5e60@@EEAAXAEAVbhkCharacterController@2@AEBVhkVector4f@@MAEAV4@@Z": "?AdjustMovingBumpedObjectImpl@bhkBipedOrientationController@@EEAAXAEAVbhkCharacterController@@AEBVhkVector4f@@MAEAV3@@Z",
-"?DAT_142e42ae8@f4m_141dd6180@@3QBDB": "??_7bhkICharOrientationController@@6B@",
 "?DAT_142e45458@f4m_141dd5d80@@3PAPEAXA": "??_7bhkBipedOrientationController@@6B@",
 "?DAT_142e45458@f4m_141dd61c0@@3QBQEBXB": "??_7bhkBipedOrientationController@@6B@",
 "?DAT_1438cc980@f4m_141dd61c0@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
@@ -28,7 +27,6 @@
 "?bhkBipedOrientationController_ResetSupportImpl@f4m_141dd60f0@@YAXPEAVbhkBipedOrientationController@1@@Z": "?ResetSupportImpl@bhkBipedOrientationController@@EEAAXXZ",
 "?bhkBipedOrientationController_UpdateSupportQueryLocationsImpl@f4m_141dd5e30@@YAXPEAVbhkBipedOrientationController@1@@Z": "?UpdateSupportQueryLocationsImpl@bhkBipedOrientationController@@EEAAXAEAVbhkCharacterController@@@Z",
 "?bhkBipedOrientationController_dtor@f4m_141dd5d80@@YAXPEAUObject@1@@Z": "??1bhkBipedOrientationController@@UEAA@XZ",
-"?bhkICharOrientationController_ctor@f4m_141dd6180@@YAPEAUDispatchObject141dd6180@1@PEAU21@@Z": "??0bhkICharOrientationController@@IEAA@XZ",
 "?bhkICharOrientationController_dtor@f4m_141dd5d80@@YAXXZ": "??1bhkICharOrientationController@@UEAA@XZ",
 "?bhkICharOrientationController_dtor@f4m_141dd61c0@@YAXPEAX@Z": "??1bhkICharOrientationController@@UEAA@XZ",
 "DAT_142e42ae8": "??_7bhkICharOrientationController@@6B@",

@@ -15,8 +15,15 @@
 #include "havok/common/internal/geometryprocessing/topology/hkgptopology.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #ifdef BETAVERSION
-#include "havok/common/base/types/hkbasetypes.h"
+#include <xmmintrin.h>
 #endif
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template void hkArrayUtil::construct<hkgpCgoInternal::EdgeInfo *>(hkgpCgoInternal::EdgeInfo **, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::construct<hkgpCgoInternal::Set>(hkgpCgoInternal::Set *, int, hkTrait::TraitBool<0>);
@@ -55,14 +62,16 @@ template hkgpCgoInternal::TriangleInfo & hkArrayBase<hkgpCgoInternal::TriangleIn
 template hkgpCgoInternal::TriangleInfo const & hkArrayBase<hkgpCgoInternal::TriangleInfo>::operator[](int) const;
 template hkgpCgoInternal::VertexInfo & hkArrayBase<hkgpCgoInternal::VertexInfo>::operator[](int);
 template hkgpCgoInternal::VertexInfo const & hkArrayBase<hkgpCgoInternal::VertexInfo>::operator[](int) const;
+template struct Emit<hkgpIndexedMeshDefinitions::Triangle * (hkgpCgoInternal::HTriangle::*)() const, &hkgpCgoInternal::HTriangle::operator->>;
+template hkgpAbstractMesh<hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::Triangle, hkContainerHeapAllocator>::VertexIterator & hkgpAbstractMesh<hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::Triangle, hkContainerHeapAllocator>::VertexIterator::operator++();
 template unsigned int hkAlgorithm::less<int>::operator()(int const &, int const &);
 template unsigned int hkAlgorithm::less<float>::operator()(float const &, float const &);
 template hkgpIndexedMeshDefinitions::Vertex * hkgpAbstractMesh<hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::Triangle, hkContainerHeapAllocator>::VertexIterator::operator()() const;
 template hkgpCgoInternal::TriangleInfo & hkArrayBase<hkgpCgoInternal::TriangleInfo>::_expandOne(hkMemoryAllocator &);
 template void hkArrayBase<hkgpCgoInternal::EdgeInfo *>::_pushBack(hkMemoryAllocator &, hkgpCgoInternal::EdgeInfo *const &);
-template void hkArrayBase<hkgpCgoInternal::HTriangle>::_pushBack(hkMemoryAllocator &, hkgpCgoInternal::HTriangle const &);
 
 #ifdef BETAVERSION
-template hkResult hkArrayBase<hkgpCgoInternal::EdgeInfo *>::_reserve(hkMemoryAllocator &, int);
-template hkResult hkArrayBase<hkgpIndexedMeshDefinitions::Edge>::_reserve(hkMemoryAllocator &, int);
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
 #endif

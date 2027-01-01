@@ -37,10 +37,5 @@
 "?ppWeightComponentNamesA@f4m_1402a3690@@3QBQEBDB": "ppWeightComponentNamesA",
 "BSFixedString_ctor": "??0BSFixedString@@QEAA@AEBV0@@Z",
 "DEG_TO_RAD_f": "DEG_TO_RAD"
-},
-"5": {
-"?BSTScatterTableBase_ConstIterator_op_increment@f4m_1402a3dd0@@YAPEAUIt_1402a3dd0@1@PEAU21@@Z": "??EConstIterator@?$BSTScatterTableBase@U?$BSTScatterTableTraits@VBSFixedString@@PEAUTransformMinMax@BGSCharacterMorph@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@VBSFixedString@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@VBSFixedString@@PEAUTransformMinMax@BGSCharacterMorph@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@QEAAAEBU01@XZ",
-"BSFixedString_ctor": "??0BSFixedString@@QEAA@AEBV0@@Z",
-"DEG_TO_RAD_f": "DEG_TO_RAD"
 }
 }

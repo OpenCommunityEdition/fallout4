@@ -422,32 +422,6 @@ bool lambda_b2a7e7ab(void* entry)
 }
 }   // namespace f4m_140f9bae0
 
-// @f4 0x140f9bba0
-// BSPassByTargetTriggerModifierInterface::`scalar deleting destructor'
-namespace f4m_140f9bbb0 {
-extern void* DAT_145ad6908;
-extern const void* const DAT_142d51ad8[];
-void BSIPassByTargetTriggerModifierSingleton_dtor(void* object);
-extern unsigned char DAT_1438cc980[];
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
-
-// src: RTTI BSPassByTargetTriggerModifierInterface; REASONED; destroys the object and conditionally releases its storage.
-void* DeleteBSPassByTargetTriggerModifierInterface(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = DAT_142d51ad8;
-    DAT_145ad6908 = nullptr;
-    BSIPassByTargetTriggerModifierSingleton_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140f9bbb0
-
 // @f4 0x142ab4030
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142ab4040 {

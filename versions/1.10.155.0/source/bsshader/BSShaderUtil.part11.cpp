@@ -5681,48 +5681,6 @@ void BSTObjectArena_ClearFront(uint8_t* self, bool a1)
 }
 }   // namespace f4m_1428249d0
 
-// @f4 0x142824a60
-// BSGraphics::Renderer::DepthStencilStateSetExMode   bsgraphicsrenderer.inl:414
-namespace f4m_142824a70 {
-namespace BSGraphics {
-
-enum class DepthStencilExtraMode : uint32_t;
-
-class Renderer {
-public:
-    // src: shared symbol map (PC_PDB_2019)
-    void DepthStencilStateSetExMode(DepthStencilExtraMode mode);
-};
-
-struct DepthStencilExtraState {
-    uint32_t flags;       // +0x00
-    uint8_t  pad[0xb0 - 0x04];  // +0x04
-    uint32_t extraMode;   // +0xb0
-};
-
-// The depth-stencil state block sits 0x1b70 bytes past the current-state
-// base: a per-thread base when present, otherwise the module-wide base.
-extern "C" __declspec(thread) char* BSGraphics_pCurContext;
-extern "C" char* BSGraphics_pDefaultContext;
-
-void Renderer::DepthStencilStateSetExMode(DepthStencilExtraMode mode)
-{
-    DepthStencilExtraState* state;
-    if (BSGraphics_pCurContext)
-        state = reinterpret_cast<DepthStencilExtraState*>(BSGraphics_pCurContext + 0x1b70);
-    else
-        state = reinterpret_cast<DepthStencilExtraState*>(BSGraphics_pDefaultContext + 0x1b70);
-
-    const uint32_t value = static_cast<uint32_t>(mode);
-    if (state->extraMode != value) {
-        state->flags |= 4u;
-        state->extraMode = value;
-    }
-}
-
-} // namespace BSGraphics
-}   // namespace f4m_142824a70
-
 // @f4 0x142824ac0
 // BSTObjectArena<`BSShaderUtil::CombineObjects'::`2'::Bucket,BSTObjectArenaScrapAlloc,32>::End   bstobjectarena.h:535
 namespace f4m_142824ad0 {
@@ -5825,51 +5783,6 @@ unsigned int NiAlphaProperty_GetEnableEditorAlphaRef(const Unk142824B70* obj) {
 }
 }   // namespace f4m_142824b70
 
-// @f4 0x142824b70
-// BSBatchRenderer::GetGroupCount   bsbatchrenderer.h:479
-namespace f4m_142824b80 {
-struct Entry_142824b80 {
-    char pad00[0x1c];
-    uint32_t value;  // 1C
-};
-struct Object_142824b80 {
-    char pad00[0x358];
-    Entry_142824b80* entries[1];  // 358
-};
-
-// The value at +0x1c of entry index of the pointer array at +0x358.
-uint32_t BSBatchRenderer_GetGroupCount(Object_142824b80* object, int32_t index)
-{
-    return object->entries[index]->value;
-}
-}   // namespace f4m_142824b80
-
-// @f4 0x142824b80
-// BSCombinedTriShape::GetNiTexture   bscombinedtrishape.h:104
-namespace f4m_142824b90 {
-struct Object_142824b90 {
-    char pad00[0x198];
-    void* entries[1];  // 198
-};
-
-// Returns entry index of the pointer array at +0x198.
-void* BSCombinedTriShape_GetNiTexture(Object_142824b90* object, uint32_t index)
-{
-    return object->entries[index];
-}
-}   // namespace f4m_142824b90
-
-// @f4 0x142824b90
-// BSShaderAccumulator::GetRenderMode   bsshaderaccumulator.h:214
-namespace f4m_142824ba0 {
-struct Obj {
-    char m_pad_0x0[0x560];
-    int m_value;
-};
-
-int BSShaderAccumulator_GetRenderMode(Obj* self) { return self->m_value; }
-}   // namespace f4m_142824ba0
-
 // @f4 0x142824cc0
 // BSTObjectArena<`BSShaderUtil::CombineObjects'::`2'::Bucket,BSTObjectArenaScrapAlloc,32>::QEmpty   bstobjectarena.h:157
 namespace f4m_142824cd0 {
@@ -5887,42 +5800,6 @@ bool NiAVObject::IsHidden()
     return flags == 0;
 }
 }   // namespace f4m_142824cd0
-
-// @f4 0x142824cd0
-// BSLightingShaderMaterialGlowmap::QGlowTexture   bslightingshadermaterial.h:428
-namespace f4m_142824ce0 {
-struct Obj {
-    char m_pad_0x0[0xc0];
-    void* m_value;
-};
-
-void* BSLightingShaderMaterialGlowmap_QGlowTexture(Obj* self) { return self->m_value; }
-}   // namespace f4m_142824ce0
-
-// @f4 0x142824ce0
-// BSLightingShaderMaterialBase::QLookupTexture   bslightingshadermaterial.h:149
-namespace f4m_142824cf0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    void* unk68;
-};
-
-void* BSLightingShaderMaterialBase_QLookupTexture(UnkObject* self) {
-    return self->unk68;
-}
-}   // namespace f4m_142824cf0
 
 // @f4 0x142824d00
 // BSDFLightShader::QNonOrthoFilter   bsdflightshader.h:68

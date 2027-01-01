@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for ViewCaster.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) ViewCasterUpdateEvent;
+struct __declspec(dllexport) hknpCollisionQueryContext;
 class __declspec(dllexport) bhkPickData;
 class __declspec(dllexport) PlayerCamera;
 struct __declspec(dllexport) ViewCasterUpdateData;
@@ -7,6 +9,7 @@ class __declspec(dllexport) TESFurniture;
 class __declspec(dllexport) bhkCharacterController;
 class __declspec(dllexport) PlayerCharacter;
 class __declspec(dllexport) ThirdPersonState;
+struct __declspec(dllexport) hknpRayCastQueryResult;
 class __declspec(dllexport) hkVector4f;
 
 #include "bscore/bstarray.h"
@@ -32,8 +35,13 @@ class __declspec(dllexport) hkVector4f;
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/source/common/base/types/hkrefptr.h"
+#include "havok/source/physics/physics/collide/query/hknpcollisionquery.h"
+#include "havok/source/physics/physics/collide/query/hknpcollisionresult.h"
 #include "havok/source/physics/physics/collide/shape/convex/sphere/hknpsphereshape.h"
 #include "shared/tesforms/objects/tesfurniture.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template void BSTArray<BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>> *const &>(unsigned int, unsigned int, BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>> *const &);
 template void BSTArray<BSTEventSink<ViewCasterUpdateEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<ViewCasterUpdateEvent> *const &>(unsigned int, unsigned int, BSTEventSink<ViewCasterUpdateEvent> *const &);
@@ -110,6 +118,8 @@ template void hkRefPtr<hknpSphereShape>::operator=(hknpSphereShape *);
 template bool BSTArrayConstIterator<BSTEventSink<ViewCasterUpdateEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<ViewCasterUpdateEvent> *> const &) const;
 template BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>> *const & BSTArray<BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<ViewCasterUpdateEvent> *const & BSTArray<BSTEventSink<ViewCasterUpdateEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<ViewCasterUpdateEvent> *& BSTArrayIterator<BSTEventSink<ViewCasterUpdateEvent> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<ViewCasterUpdateEvent> *> & BSTArrayIterator<BSTEventSink<ViewCasterUpdateEvent> *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>> *, BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>> *>::operator()(BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>> *const &, BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<ViewCasterUpdateEvent> *, BSTEventSink<ViewCasterUpdateEvent> *>::operator()(BSTEventSink<ViewCasterUpdateEvent> *const &, BSTEventSink<ViewCasterUpdateEvent> *const &) const;
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>> *, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>> *const &);
@@ -188,6 +198,9 @@ template BSTArrayIterator<BSTEventSink<ViewCasterUpdateEvent> *> BSTArray<BSTEve
 template BSTArrayIterator<BSTEventSink<ViewCasterUpdateEvent> *> BSTArray<BSTEventSink<ViewCasterUpdateEvent> *, BSTArrayHeapAllocator>::end();
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template bool BSTOptional<ViewCasterUpdateData>::IsEqualValue(ViewCasterUpdateData const &) const;
 template bool BSTOptional<ViewCasterUpdateData>::SetValueIfDifferent(ViewCasterUpdateData const &);
 #endif

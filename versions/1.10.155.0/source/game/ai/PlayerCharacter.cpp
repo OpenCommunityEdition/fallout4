@@ -1,6 +1,19 @@
 #include "bsdevices/xprefsettings.h"
+#include "bsmain/queuedfiles.h"
+#include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
+#include "bsshader/imagespaceeffectvatstarget.h"
+#include "game/ai/playercharacter.local.h"
+#include "game/interface/menus/favoritesmenu.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/misc/vatseffectcontrol.h"
 #include "shared/misc/xgamesetting.h"
+#include "shared/tesforms/objects/tesobject.h"
+
+namespace PerkUtilities { extern NiPointer<QueuedFile> spGrenadeTrajectoryPreload; }
+extern SettingT<GameSettingCollection> fPerkComponentRadarVATSBurstAmount;
+extern SettingT<GameSettingCollection> fPerkComponentRadarVATSBrightness;
 
 SettingT<INISettingCollection> bInstantLevelUp("bInstantLevelUp:GamePlay", false);
 SettingT<INISettingCollection> bHealthBarShowing("bHealthBarShowing:GamePlay", false);
@@ -72,10 +85,25 @@ SettingT<INISettingCollection> fPlayerAutoReloadDelaySec("fPlayerAutoReloadDelay
 namespace {
 
 SettingT<GameSettingCollection> fFirstPersonLookAtVertOffset("fFirstPersonLookAtVertOffset", 0.0f);
+
+ResetJigglerWSModifiersFunctor::ResetJigglerWSModifiersFunctor() {}
+
+SetIsFirstPersonActiveVarFunctor::SetIsFirstPersonActiveVarFunctor(bool abActive) : bFirstPersonActive(abActive) {}
+
+}  // namespace
+
+CheckGetMatchesPCLevelVisitor::CheckGetMatchesPCLevelVisitor() {}
+
+Show1stPersonMagicCasterVisitor::Show1stPersonMagicCasterVisitor(bool abFirstPerson) : bFirstPerson(abFirstPerson) {}
+
+namespace {
+
 SettingT<INISettingCollection> bPlayerGrabThrowEnable("bPlayerGrabThrowEnable:Gameplay", true);
 SettingT<INISettingCollection> fPlayerGrabThrowImpulseBase("fPlayerGrabThrowImpulseBase:Gameplay", 250.0f);
 SettingT<INISettingCollection> fPlayerGrabThrowStrengthMult("fPlayerGrabThrowStrengthMult:Gameplay", 500.0f);
 SettingT<INISettingCollection> fPlayerGrabThrowImpulseMax("fPlayerGrabThrowImpulseMax:Gameplay", 1000.0f);
+
+CombatingAGuardFunctor::CombatingAGuardFunctor() : bCombatingAGuard(false) {}
 
 }  // namespace
 
@@ -91,10 +119,41 @@ SettingT<INISettingCollection> fLowHealthIModStrengthMax("fLowHealthIModStrength
 
 }  // namespace
 
+AdjustFirstPersonLightMagicCasterVisitor::AdjustFirstPersonLightMagicCasterVisitor(const NiPoint3 &arAdjustPos) : AdjustPos(arAdjustPos) {}
+
+FindReplacementSlotFunctor::FindReplacementSlotFunctor() : uiReplacementIndex(0xFFFFFFFF), fMaxAge(-1.0f) {}
+
 SettingT<INISettingCollection> bValidateTravelCommand("bValidateTravelCommand:Pathing", true);
 SettingT<INISettingCollection> fMaxCommandTravelShiftMult("fMaxCommandTravelShiftMult:Pathing", 1.5f);
 SettingT<INISettingCollection> fEncumberedReminderTimer("fEncumberedReminderTimer:General", 30.0f);
 SettingT<INISettingCollection> bPipboyEffectColorOnLight("bPipboyEffectColorOnLight:Pipboy", true);
 SettingT<INISettingCollection> fPipboyEffectColorSaturationOnLight("fPipboyEffectColorSaturationOnLight:Pipboy", 0.39f);
 SettingT<INISettingCollection> fPipboyEffectColorSaturationMesh("fPipboyEffectColorSaturationMesh:Pipboy", 0.65f);
+
+StatInventoryVisitor::StatInventoryVisitor() {}
+
 SettingT<INISettingCollection> iTerminalLockoutTime("iTerminalLockoutTime:Gameplay", 10);
+
+namespace PerkUtilities {
+
+bool CheckComponentRadarObject(const TESBoundObject &arObject) {
+    return FavoritesManager::QInstance().DoesItemProvideComponentForFavoritedItem(&arObject);
+}
+
+void EnableObjectHighlighting(bool abEnable) {
+    if (abEnable) {
+        ImageSpaceEffectVatsTarget::fBurstAmount = fPerkComponentRadarVATSBurstAmount.Float();
+        ImageSpaceEffectVatsTarget::fBrightness = fPerkComponentRadarVATSBrightness.Float();
+        VatsEffectControl::Enable(false, true);
+    } else {
+        ImageSpaceEffectVatsTarget::fBurstAmount = 0.0f;
+        ImageSpaceEffectVatsTarget::fBrightness = 1.0f;
+        VatsEffectControl::Disable(true);
+    }
+}
+
+void ClearGrenadeTrajectoryPreload() {
+    spGrenadeTrajectoryPreload = 0;
+}
+
+}  // namespace PerkUtilities

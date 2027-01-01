@@ -3,7 +3,7 @@
 #include "gamebryo/corelibs/nianimation/nisingleinterpcontroller.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 
-const char * NiExtraDataController::GetCtlrID() {
+const char *NiExtraDataController::GetCtlrID() {
     return m_kExtraDataName.QString();
 }
 

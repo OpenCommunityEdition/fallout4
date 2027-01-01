@@ -8,10 +8,8 @@
 "3": {
 "??0?$hknpSparseCompactMap@G@f4m_1414e3020@@QEAA@XZ": "??0?$hknpSparseCompactMap@G@@QEAA@XZ",
 "??0hkStringBuf@f4m_1414e3050@@QEAA@XZ": "??0hkStringBuf@@QEAA@XZ",
-"??1hkStringBuf@f4m_1414e31a0@@QEAA@XZ": "??1hkStringBuf@@QEAA@XZ",
 "?DAT_142dbc128@f4m_1414e2d40@@3PAEA": "??_7hknpCompositeShape@@6B@",
 "?hkArrayUtil_reserve@f4m_1414e3900@@YAXPEAX0PEAUObject@1@HH@Z": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
-"?hkContainerTempAllocator_s_alloc@f4m_1414e31a0@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerTempAllocator@@2UAllocator@1@A",
 "?hkContainerTempAllocator_s_alloc@f4m_1414e3900@@3PAEA": "?s_alloc@hkContainerTempAllocator@@2UAllocator@1@A",
 "?hkMemoryRouter_s_memoryRouter@f4m_1414e3270@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkStringBuf_setLength@f4m_1414e3900@@YAXPEAUObject@1@H@Z": "?setLength@hkStringBuf@@AEAAXH@Z",

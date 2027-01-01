@@ -1,7 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSCompoundSoundDef.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace BSAudioMonitor { class __declspec(dllexport) Request; }
+class __declspec(dllexport) BSISoundOutputModel;
+
 #include "bsaudio/bsaudio.h"
 #include "bsaudio/bsisounddescriptor.h"
+#include "bsaudio/bsisoundoutputmodel.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
@@ -55,6 +59,9 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<BGSSoundDescriptorForm
 template bool BSTArrayConstIterator<BSAudioMonitor::Request>::operator!=(BSTArrayConstIterator<BSAudioMonitor::Request> const &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<BGSSoundDescriptorForm *, BGSSoundDescriptorForm *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSSoundDescriptorForm *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSSoundDescriptorForm *, BGSSoundDescriptorForm *, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::operator!=(BSTScatterTableBase<BSTScatterTableTraits<BGSSoundDescriptorForm *, BGSSoundDescriptorForm *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSSoundDescriptorForm *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSSoundDescriptorForm *, BGSSoundDescriptorForm *, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator const &) const;
 template BSAudioMonitor::Request & BSTArray<BSAudioMonitor::Request, BSTSmallArrayHeapAllocator<24>>::operator[](unsigned int);
+template BSAudioMonitor::Request const & BSTArrayConstIterator<BSAudioMonitor::Request>::operator*() const;
+template BSTArrayConstIterator<BSAudioMonitor::Request> & BSTArrayConstIterator<BSAudioMonitor::Request>::operator++();
+template BSTScatterTableBase<BSTScatterTableTraits<BGSSoundDescriptorForm *, BGSSoundDescriptorForm *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSSoundDescriptorForm *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSSoundDescriptorForm *, BGSSoundDescriptorForm *, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<BGSSoundDescriptorForm *, BGSSoundDescriptorForm *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSSoundDescriptorForm *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSSoundDescriptorForm *, BGSSoundDescriptorForm *, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::operator++();
 template unsigned int BSTArray<BSAudioMonitor::Request, BSTSmallArrayHeapAllocator<24>>::Add(BSAudioMonitor::Request const &);
 template bool BSTSetBase<BSTSetTraits<BGSSoundDescriptorForm *, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::AddElement(BGSSoundDescriptorForm *const &);
 template unsigned int BSTArray<BSISoundDescriptor::Resolution, BSScrapArrayAllocator>::AddUninitialized();
@@ -63,6 +70,7 @@ template bool BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<24>>::Allocate
 template BSTScatterTableEntry<BGSSoundDescriptorForm *, BGSSoundDescriptorForm *, ::BSTSetKeyValuePolicy> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSSoundDescriptorForm *, BGSSoundDescriptorForm *, ::BSTSetKeyValuePolicy>>::Allocate(unsigned int) const;
 template bool BSTSmallArrayHeapAllocator<24>::Allocate(unsigned int, unsigned int);
 template BSTScatterTableBase<BSTScatterTableTraits<BGSSoundDescriptorForm *, BGSSoundDescriptorForm *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSSoundDescriptorForm *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSSoundDescriptorForm *, BGSSoundDescriptorForm *, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator BSTScatterTableBase<BSTScatterTableTraits<BGSSoundDescriptorForm *, BGSSoundDescriptorForm *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSSoundDescriptorForm *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSSoundDescriptorForm *, BGSSoundDescriptorForm *, ::BSTSetKeyValuePolicy>>, 8>>::BeginImpl() const;
+template void BSTArray<BSAudioMonitor::Request, BSTSmallArrayHeapAllocator<24>>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSSoundDescriptorForm *, BGSSoundDescriptorForm *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSSoundDescriptorForm *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSSoundDescriptorForm *, BGSSoundDescriptorForm *, ::BSTSetKeyValuePolicy>>, 8>>::ConstructEntry(BSTScatterTableEntry<BGSSoundDescriptorForm *, BGSSoundDescriptorForm *, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<BGSSoundDescriptorForm *, BGSSoundDescriptorForm *, ::BSTSetKeyValuePolicy> *, BGSSoundDescriptorForm *const &, BGSSoundDescriptorForm *const &);
 template void BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<24>>::Deallocate() const;
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSSoundDescriptorForm *, BGSSoundDescriptorForm *, ::BSTSetKeyValuePolicy>>::Deallocate(BSTScatterTableEntry<BGSSoundDescriptorForm *, BGSSoundDescriptorForm *, ::BSTSetKeyValuePolicy> *) const;

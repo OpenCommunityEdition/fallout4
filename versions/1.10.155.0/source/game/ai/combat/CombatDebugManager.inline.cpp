@@ -5,4 +5,5 @@
 #include "bsresource/bsresourceentrydb.h"
 #include "game/ai/aiprocess.h"
 #include "game/ai/combat/combatmathutilities.h"
+#include "game/ai/combat/combatpathingrequest.h"
 

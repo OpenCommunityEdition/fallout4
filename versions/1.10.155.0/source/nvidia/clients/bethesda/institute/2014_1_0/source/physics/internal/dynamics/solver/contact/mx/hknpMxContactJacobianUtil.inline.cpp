@@ -8,6 +8,9 @@
 #include "havok/common/base/math/vector/mx/hkmxsinglef.h"
 #include "havok/common/base/math/vector/mx/hkmxvectorf.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -41,3 +44,7 @@ template void hkMxRealf<4>::setBroadcast(hkVector4f const &);
 template void hkMxVectorf<2>::setZero();
 template void hkMxVectorf<4>::store(float *) const;
 template struct Emit<void (hkMxVectorf<2>::*)(hkMatrix4f &) const, &hkMxVectorf<2>::storeTransposed4>;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+#endif

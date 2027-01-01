@@ -1389,38 +1389,6 @@ bool lambda_d4a0b0e0_op_call(const RegistryKey* key, RegistryItem* const& item)
 }
 }   // namespace f4m_14083fd50
 
-// @f4 0x14083fdc0
-// <lambda_6dbd5aa8266a08331477206f0ed6b53a>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14083fdd0 {
-class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
-extern RegistryHost* DAT_1438ccfd0;  // the host singleton
-
-void BSResource_Streamer_RescheduleEntry_3(void* table, RegistryItem* item, uint32_t id);  // registers item under id
-
-// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
-// host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_6dbd5aa8_op_call(const RegistryKey* key, RegistryItem* const& item)
-{
-    RegistryItem* entry = item;
-    if (entry) {
-        BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd0->table, entry, key->id);
-    }
-    return false;
-}
-}   // namespace f4m_14083fdd0
-
 // @f4 0x14083fe50
 // <lambda_c83b68904c2eede8b36c34b74fb881bf>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_14083fe60 {
@@ -1448,66 +1416,6 @@ bool lambda_c83b6890(void* const& item)
     return true;
 }
 }   // namespace f4m_14083fe80
-
-// @f4 0x14083fec0
-// <lambda_537940fcd04444a850689074331d1c1b>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14083fed0 {
-struct ResourceQueue;
-struct ResourceManager;
-
-struct ResourceEntry
-{
-    void* resource;
-    uint32_t referenceCount;
-    volatile uint32_t flags;
-};
-
-extern ResourceManager* DAT_1438ccfd0;
-void BSResource_EntryDBBase_ForceLoadEntry_2(ResourceQueue* queue, ResourceEntry* entry);
-
-bool lambda_537940fc_op_call(void*, ResourceEntry* const* handle)
-{
-    ResourceEntry* entry = *handle;
-    ResourceManager* manager = DAT_1438ccfd0;
-    const uint32_t state = entry->flags & 0x70000000u;
-    if (state == 0x10000000u || state == 0x20000000u)
-    {
-        ResourceQueue* queue = reinterpret_cast<ResourceQueue*>(
-            reinterpret_cast<unsigned char*>(manager) + 0x100);
-        BSResource_EntryDBBase_ForceLoadEntry_2(queue, entry);
-        static_cast<void>(entry->flags);
-    }
-    return true;
-}
-}   // namespace f4m_14083fed0
-
-// @f4 0x14083ff10
-// <lambda_537940fcd04444a850689074331d1c1b>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14083ff20 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_537940fc(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14083ff20
 
 // @f4 0x1408403c0
 // BSTArray<VATSCamera::ModifierBase *,BSTArrayHeapAllocator>::ForEach<<lambda_0a09fba7e12f66b7278c5361cb642f65> >   bstarray.h:700
@@ -1883,18 +1791,6 @@ void init_MaxKeyValue_4()
     atexit_f(destroy_MaxKeyValue_4);
 }
 }   // namespace f4m_142a6f790
-
-// @f4 0x142a6f7d0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a6f7e0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a6f7e0
 
 // @f4 0x142a6f7e0
 // bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58

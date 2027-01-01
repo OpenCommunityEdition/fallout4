@@ -27,6 +27,8 @@ template Scaleform::Ptr<Scaleform::Render::TextPrimitiveBundle>::~Ptr();
 template void * Scaleform::RefCountBaseStatImpl<Scaleform::RefCountImpl, 67>::operator new(unsigned __int64, Scaleform::MemAddressStub *);
 template Scaleform::Ptr<Scaleform::Render::MaskPrimitive> const & Scaleform::Ptr<Scaleform::Render::MaskPrimitive>::operator=(Scaleform::Render::MaskPrimitive &);
 template Scaleform::Ptr<Scaleform::Render::TextLayerPrimitive> & Scaleform::Render::ArrayReserveLH_Mov<Scaleform::Ptr<Scaleform::Render::TextLayerPrimitive>, 2>::operator[](unsigned __int64);
+template Scaleform::Render::TextLayerPrimitive * Scaleform::Ptr<Scaleform::Render::TextLayerPrimitive>::operator->() const;
+template Scaleform::Render::MaskPrimitive * Scaleform::Ptr<Scaleform::Render::MaskPrimitive>::operator->() const;
 template void Scaleform::Render::ArrayReserveLH_Mov<Scaleform::Ptr<Scaleform::Render::TextLayerPrimitive>, 2>::Clear();
 template void Scaleform::Ptr<Scaleform::Render::MaskPrimitive>::Clear();
 template unsigned __int64 Scaleform::Render::ArrayReserveLH_Mov<Scaleform::Ptr<Scaleform::Render::TextLayerPrimitive>, 2>::GetAllocSize(unsigned __int64);

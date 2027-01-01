@@ -2914,37 +2914,6 @@ bool lambda_719a34a9_op_call(unsigned int* apValue, void** appObject)
 }
 }   // namespace f4m_140bb1230
 
-// @f4 0x140bb1410
-// <lambda_6352efa189c0bd29990a5a525b5b4e85>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140bb1420 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_6352efa1_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_140bb1420
-
-// @f4 0x140bb1430
-// <lambda_6352efa189c0bd29990a5a525b5b4e85>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140bb1440 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1458d0800;
-void BSResource_EntryDB_Force(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_6352efa1(EventSink* sink)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, sink);
-    return true;
-}
-}   // namespace f4m_140bb1440
-
 // @f4 0x140bb14d0
 // <lambda_b34ab00bf98f47121865231951300f66>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_140bb14e0 {
@@ -5724,24 +5693,6 @@ void SlotPool::BSTObjectArena_ClearFront(bool releaseBlock)
     --count;
 }
 }   // namespace f4m_140bb56a0
-
-// @f4 0x140bb5b20
-// ActorState::GetHeadTracking   actorstate.h:61
-namespace f4m_140bb5b30 {
-// ActorState_GetHeadTracking: whether the signed value at +0x08 is negative (its sign bit, as 0 or 1).
-// src: reasoned (name unknown)
-struct Object_140bb5b30 {
-    uint64_t unk00;  // 00
-    int32_t  value;  // 08
-
-    uint32_t ActorState_GetHeadTracking();
-};
-
-uint32_t Object_140bb5b30::ActorState_GetHeadTracking()
-{
-    return static_cast<uint32_t>(value) >> 31;
-}
-}   // namespace f4m_140bb5b30
 
 // @f4 0x140bb5ec0
 // `anonymous namespace'::BaseBotConfirmCallback::OnAccept   robotmodmenu.cpp:1127

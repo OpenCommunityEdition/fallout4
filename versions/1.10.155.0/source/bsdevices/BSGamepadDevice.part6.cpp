@@ -261,66 +261,6 @@ Obj* BSInputDevice_scalar_deleting_destructor(Obj* self, uint32_t flags) {
 }
 }   // namespace f4m_141b2eda0
 
-// @f4 0x141b2eeb0
-// BSGamepadDevice::DoEnableListeningMode   bsgamepaddevice.h:121
-namespace f4m_141b2eec0 {
-class BSGamepadDevice;
-
-void BSGamepadDevice_DoEnableListeningMode(BSGamepadDevice*)
-{
-}
-}   // namespace f4m_141b2eec0
-
-// @f4 0x141b2eec0
-// BSGamepadDevice::IsConnected   bsgamepaddevice.h:69
-namespace f4m_141b2eed0 {
-// src: reasoned layout from this function
-struct Object_141b2eed0 {
-    char unk00[0xc];
-    int id;            // 0c
-    char unk10[0x9c];
-    bool enabled;      // ac
-};
-
-// src: reasoned; true when enabled with a valid id. Name unknown.
-bool BSGamepadDevice_IsConnected(const Object_141b2eed0* object)
-{
-    return object->enabled && object->id != -1;
-}
-}   // namespace f4m_141b2eed0
-
-// @f4 0x141b2eee0
-// BSInputDevice::IsConnected   bsinputdevice.h:42
-namespace f4m_141b2eef0 {
-class BSInputDevice;
-
-bool BSInputDevice_IsConnected(const BSInputDevice*)
-{
-    return true;
-}
-}   // namespace f4m_141b2eef0
-
-// @f4 0x141b2eef0
-// BSGamepadDevice::IsRemoteController   bsgamepaddevice.h:83
-namespace f4m_141b2ef00 {
-class BSGamepadDevice;
-
-bool BSGamepadDevice_IsRemoteController(const BSGamepadDevice*)
-{
-    return false;
-}
-}   // namespace f4m_141b2ef00
-
-// @f4 0x141b2efc0
-// BSGamepadDevice::ResetDeviceLight   bsgamepaddevice.h:80
-namespace f4m_141b2efd0 {
-class BSGamepadDevice;
-
-void BSGamepadDevice_ResetDeviceLight(BSGamepadDevice*)
-{
-}
-}   // namespace f4m_141b2efd0
-
 // @f4 0x141b2efd0
 // BSGamepadDevice::SetDeviceLight   bsgamepaddevice.h:79
 namespace f4m_141b2efe0 {
@@ -330,21 +270,3 @@ void BSGamepadDevice_SetDeviceLight(BSGamepadDevice*)
 {
 }
 }   // namespace f4m_141b2efe0
-
-// @f4 0x141b2efe0
-// ThumbstickDirectionHandler::SetRepeatRates   bsgamepaddevice.h:35
-namespace f4m_141b2eff0 {
-// src: reasoned layout: two floats at +4 and +8
-struct Object_141b2eff0 {
-    unsigned int unk00;  // 00
-    float second;        // 04
-    float first;         // 08
-};
-
-// src: reasoned; stores the two values (the first at +8, the second at +4). Name unknown.
-void ThumbstickDirectionHandler_SetRepeatRates(Object_141b2eff0* object, float first, float second)
-{
-    object->first = first;
-    object->second = second;
-}
-}   // namespace f4m_141b2eff0

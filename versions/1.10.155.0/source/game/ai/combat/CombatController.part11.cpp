@@ -4650,107 +4650,6 @@ void EntryListOwner::CombatController_RemoveCombatArea_2(uint32_t index)
 }
 }   // namespace f4m_1408a2f50
 
-// @f4 0x1408a3000
-// <lambda_1fe96049b8100e39530c6a366f0899f0>::operator()   combatpathingrequest.h:70
-namespace f4m_1408a3010 {
-struct Node_1408a3010
-{
-    uint8_t unk00;
-    uint8_t unk01;
-    uint8_t type;
-    uint8_t flags;
-};
-
-typedef bool (*MatchFunc)(Node_1408a3010* a_node, Node_1408a3010* a_other);
-
-extern MatchFunc** CombatMathUtilities_pCheckIntersectionFunctionArray;
-
-struct NodeRef_1408a3010
-{
-    Node_1408a3010* node;
-};
-
-uint32_t lambda_1fe96049_op_call(NodeRef_1408a3010* a_this, Node_1408a3010* a_node)
-{
-    if ((a_node->flags & 0x80) ||
-        CombatMathUtilities_pCheckIntersectionFunctionArray[a_node->type][a_this->node->type](a_node, a_this->node) != (bool)(a_node->flags & 1))
-    {
-        return 1;
-    }
-    return 0;
-}
-}   // namespace f4m_1408a3010
-
-// @f4 0x1408a3070
-// <lambda_564fd037056137d00fcc1d677d81419e>::operator()   combatpathingrequest.h:71
-namespace f4m_1408a3080 {
-struct Node_1408a3080
-{
-    uint8_t unk00;
-    uint8_t unk01;
-    uint8_t type;
-    uint8_t flags;
-};
-
-typedef bool (*MatchFunc)(Node_1408a3080* a_node, Node_1408a3080* a_other);
-
-extern MatchFunc** CombatMathUtilities_pCheckIntersectionFunctionArray;
-
-struct NodeRef_1408a3080
-{
-    Node_1408a3080* node;
-};
-
-uint32_t lambda_564fd037_op_call(NodeRef_1408a3080* a_this, Node_1408a3080* a_node)
-{
-    if ((a_node->flags & 0x80) ||
-        CombatMathUtilities_pCheckIntersectionFunctionArray[a_node->type][a_this->node->type](a_node, a_this->node) != (bool)(a_node->flags & 1))
-    {
-        return 1;
-    }
-    return 0;
-}
-}   // namespace f4m_1408a3080
-
-// @f4 0x1408a30e0
-// <lambda_919414120ce1c5bcc36cb90a1f2e0a80>::operator()   combatpathingrequest.h:72
-namespace f4m_1408a30f0 {
-// src: reasoned name. A collision pair handler (the dispatch tables hold one per pair of shape types).
-typedef void (*CollisionPairHandler)();
-
-extern CollisionPairHandler** CombatMathUtilities_pCheckIntersectionFunctionArray;  // a collision pair dispatch table, indexed by the two shape types
-
-// src: reasoned name. The head of a collision shape: its type index at +2 and flags at +3.
-struct CollisionShapeHeader {
-    uint16_t unk00;  // 00
-    uint8_t type;    // 02
-    uint8_t flags;   // 03
-};
-
-// src: reasoned name. A query holding the shape tested against.
-struct CollisionPairQuery {
-    CollisionShapeHeader* other;  // 00
-};
-
-// Looks up the pair handler for the two shape types and asks it about the pair.
-inline bool Handle_145a5cf50(CollisionShapeHeader* shape, CollisionShapeHeader* other)
-{
-    return reinterpret_cast<bool (*)(CollisionShapeHeader*, CollisionShapeHeader*)>(
-        CombatMathUtilities_pCheckIntersectionFunctionArray[shape->type][other->type])(shape, other);
-}
-
-// src: reasoned name (one instance of a collision filter template). 1 unless the shape takes part (flag 0x80) and the pair handler disagrees with its expected answer (flag bit 0).
-uint32_t lambda_91941412_op_call(CollisionPairQuery* query, CollisionShapeHeader* shape)
-{
-    if (shape->flags & 0x80) {
-        if (Handle_145a5cf50(shape, query->other) != (shape->flags & 1)) {
-            return 0;
-        }
-    }
-    return 1;
-}
-}   // namespace f4m_1408a30f0
-
 // @f4 0x1408a3260
 // SortTargetSelectors   combatcontroller.cpp:838
 namespace f4m_1408a3270 {
@@ -6011,117 +5910,6 @@ extern "C" int BSTArray_ForEachReverse(Cls_1408a5030* self)
 }
 }   // namespace f4m_1408a5030
 
-// @f4 0x1408a58c0
-// BSTScatterTableBase<BSTScatterTableTraits<unsigned int,BSTSmallArray<CombatDelegateBase,2> *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator   bstscattertable.h:962
-namespace f4m_1408a58d0 {
-struct MemoryManager;
-struct ArrayStorageMode
-{
-    uint32_t capacityAndFlags;
-    union
-    {
-        void* heapData;
-        uint64_t inlineData[6];
-    };
-
-    void* Data()
-    {
-        if (capacityAndFlags & 0x80000000u)
-            return inlineData;
-        return heapData;
-    }
-};
-
-struct ArrayElementState
-{
-    uint32_t count;
-};
-
-struct BucketValue
-{
-    ArrayStorageMode storage;
-    ArrayElementState elements;
-};
-
-struct Bucket
-{
-    uint64_t key;
-    BucketValue* value;
-    Bucket* next;
-};
-
-struct BucketTable
-{
-    uint32_t allocationFlags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeHint;
-    Bucket* endOfChain;
-    void* allocator;
-    Bucket* buckets;
-
-    void BSTScatterTableBase_KillTable_4(void*, bool releaseBuckets);
-};
-
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
-void MemoryManager_Deallocate(MemoryManager*, void*, bool);
-void BSTSmallArrayHeapAllocatorCore_Deallocate(ArrayStorageMode*);
-void BSTArrayBase_dtor(ArrayElementState*);
-
-inline void FreeTableMemory(void* memory)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    MemoryManager_Deallocate(&DAT_1438cc980, memory, false);
-}
-
-inline void DestroyBucketValue(BucketValue* value)
-{
-    if (value->storage.Data())
-    {
-        BSTSmallArrayHeapAllocatorCore_Deallocate(&value->storage);
-        value->elements.count = 0;
-    }
-    BSTArrayBase_dtor(&value->elements);
-}
-
-void BucketTable::BSTScatterTableBase_KillTable_4(void*, bool releaseBuckets)
-{
-    Bucket* bucket = buckets;
-    if (bucket)
-    {
-        for (uint32_t remaining = capacity; remaining; ++bucket)
-        {
-            --remaining;
-            if (bucket->next)
-            {
-                BucketValue* value = bucket->value;
-                if (value)
-                {
-                    DestroyBucketValue(value);
-                    FreeTableMemory(value);
-                }
-                bucket->next = 0;
-            }
-        }
-        if (releaseBuckets)
-        {
-            FreeTableMemory(buckets);
-            capacity = 0;
-            buckets = 0;
-        }
-    }
-    else
-    {
-        capacity = 0;
-    }
-    freeCount = capacity;
-    freeHint = capacity;
-}
-}   // namespace f4m_1408a58d0
-
 // @f4 0x1408a70e0
 // CombatAreaShape::CombatAreaShape   combatarea.h:102
 namespace f4m_1408a70f0 {
@@ -6188,61 +5976,6 @@ void BSScrapArray_dtor(ScrapItemArray38* array)
 }
 }   // namespace f4m_1408a7300
 
-// @f4 0x1408a74f0
-// BSTArray<BSPathingStart,BSScrapArrayAllocator>::~BSTArray<BSPathingStart,BSScrapArrayAllocator>   bstarray.inl:155
-namespace f4m_1408a7500 {
-struct NavigationLocation
-{
-    float x;
-    float y;
-    float z;
-    const void* cell;
-    const void* mesh;
-    const void* triangle;
-    void* meshReference;
-    uint32_t triangleIndex;
-};
-
-struct ScrapHeap;
-
-struct LocationAllocator
-{
-    ScrapHeap* heap;
-    NavigationLocation* entries;
-    uint32_t capacity;
-};
-
-struct LocationArray
-{
-    LocationAllocator allocator;
-    BSTArrayBase count;
-
-    void BSTArray_dtor_6();
-};
-
-void BSPathingLocation_dtor(NavigationLocation* location);
-void BSScrapArrayAllocator_Deallocate(LocationAllocator* allocator);
-void BSTArrayBase_dtor(BSTArrayBase* count);
-
-void LocationArray::BSTArray_dtor_6()
-{
-    NavigationLocation* entry = allocator.entries;
-    if (entry) {
-        uint32_t entryCount = count.size;
-        if (entryCount) {
-            size_t remaining = entryCount;
-            do {
-                BSPathingLocation_dtor(entry);
-                ++entry;
-            } while (--remaining);
-        }
-        BSScrapArrayAllocator_Deallocate(&allocator);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace f4m_1408a7500
-
 // @f4 0x1408a7ad0
 // CombatEventSource::~CombatEventSource   combatevent.inl:41
 namespace f4m_1408a7ae0 {
@@ -6258,30 +5991,6 @@ void CombatEventSource_dtor(void* apArg1)
     BSTScatterTableBase_dtor((uint8_t*)apArg1 + 8);
 }
 }   // namespace f4m_1408a7ae0
-
-// @f4 0x1408a8220
-// BSPathingStart::`scalar deleting destructor'
-namespace f4m_1408a8230 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSPathingLocation_dtor(void*, int);
-
-void* BSPathingStart_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSPathingLocation_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1408a8230
 
 // @f4 0x1408a8280
 // CombatArea::`scalar deleting destructor'
@@ -6443,92 +6152,6 @@ CombatState *CombatState_scalar_deleting_destructor(CombatState *thisPtr, int is
 }
 }   // namespace f4m_1408a8470
 
-// @f4 0x1408a8ad0
-// BSTArray<BSPathingStart,BSScrapArrayAllocator>::Clear   bstarray.inl:1188
-namespace f4m_1408a8ae0 {
-extern "C" void BSPathingLocation_dtor(void*);
-extern "C" void BSScrapArrayAllocator_Deallocate(void*);
-struct Elem {
-    uint64_t v0;
-    uint64_t v1;
-    uint64_t v2;
-    uint64_t v3;
-    uint64_t v4;
-    uint64_t v5;
-    uint64_t v6;
-};
-struct Arr {
-    uint64_t u0;
-    Elem* data;
-    uint32_t cap;
-    uint32_t unk14;
-    uint32_t size;
-};
-void BSTArray_Clear_3(Arr* arr, bool freeMem) {
-    Elem* p = arr->data;
-    if (p) {
-        uint32_t n = arr->size;
-        if (n) {
-            uint64_t cnt = n;
-            do {
-                BSPathingLocation_dtor(p);
-                ++p;
-                --cnt;
-            } while (cnt);
-        }
-        if (freeMem) {
-            BSScrapArrayAllocator_Deallocate(arr);
-        }
-        arr->size = 0;
-    }
-}
-}   // namespace f4m_1408a8ae0
-
-// @f4 0x1408a8e50
-// BSTArray<BSPathingStart,BSScrapArrayAllocator>::DestructItems   bstarray.inl:1452
-namespace f4m_1408a8e60 {
-void BSPathingLocation_dtor(void* element);
-
-struct Element56_1408a8e60
-{
-    uint8_t unk00[0x38];
-};
-
-struct ElementOwner_1408a8e60
-{
-    void* unk00;
-    Element56_1408a8e60* elements;
-};
-
-void BSTArray_DestructItems_3(ElementOwner_1408a8e60* owner, uint32_t index, uint32_t count)
-{
-    Element56_1408a8e60* element = &owner->elements[index];
-    for (uint32_t i = 0; i < count; ++i)
-    {
-        BSPathingLocation_dtor(element);
-        ++element;
-    }
-}
-}   // namespace f4m_1408a8e60
-
-// @f4 0x1408a90a0
-// CombatAreaHoldPosition::GetClassType   combatarea.h:221
-namespace f4m_1408a90b0 {
-extern uint32_t DAT_145a5cce4;
-extern const char DAT_142d0e510[];
-extern uint32_t DAT_145a5cce0;
-uint32_t CombatObjectBase_GenerateClassType(const void* argument);
-
-uint32_t CombatAreaHoldPosition_GetClassType()
-{
-    if ((DAT_145a5cce4 & 1) == 0) {
-        DAT_145a5cce4 |= 1;
-        DAT_145a5cce0 = CombatObjectBase_GenerateClassType(DAT_142d0e510);
-    }
-    return DAT_145a5cce0;
-}
-}   // namespace f4m_1408a90b0
-
 // @f4 0x1408a93b0
 // CombatAimController::QActive   combataimcontroller.h:70
 namespace f4m_1408a93c0 {
@@ -6557,22 +6180,6 @@ bool CombatAimController_QActive(const StateHolder* holder)
     return false;
 }
 }   // namespace f4m_1408a93c0
-
-// @f4 0x1408a93e0
-// CombatTargetSelector::QActive   combattargetselector.h:58
-namespace f4m_1408a93f0 {
-unsigned CombatTargetSelector_QActive(unsigned* values) {
-    return values[8] & 1u;
-}
-}   // namespace f4m_1408a93f0
-
-// @f4 0x1408a93f0
-// CombatViewController::QActive   combatviewcontroller.h:59
-namespace f4m_1408a9400 {
-unsigned CombatViewController_QActive(unsigned* values) {
-    return values[11] & 1u;
-}
-}   // namespace f4m_1408a9400
 
 // @f4 0x1408a9420
 // CombatAimController::QAimEnabled   combataimcontroller.h:83
@@ -6612,42 +6219,6 @@ bool CombatAimController_QAimEnabled(RequestFlags34* request)
     return false;
 }
 }   // namespace f4m_1408a9430
-
-// @f4 0x1408a9490
-// CombatController::QAttackerHandle   combatcontroller.h:82
-namespace f4m_1408a94a0 {
-// CombatController_QAttackerHandle: returns the 32-bit handle at +0x68 by value (through the caller's buffer).
-// src: reasoned (name unknown)
-struct Handle_1408a94a0 {
-    Handle_1408a94a0(uint32_t a_value) : value(a_value) {}
-
-    uint32_t value;  // 00
-};
-
-struct Object_1408a94a0 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint32_t handle;  // 68
-
-    Handle_1408a94a0 CombatController_QAttackerHandle();
-};
-
-Handle_1408a94a0 Object_1408a94a0::CombatController_QAttackerHandle()
-{
-    return Handle_1408a94a0(handle);
-}
-}   // namespace f4m_1408a94a0
 
 // @f4 0x1408a9500
 // CombatViewController::QEnabled   combatviewcontroller.h:63

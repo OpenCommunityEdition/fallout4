@@ -15,6 +15,7 @@
 #endif
 
 #ifdef BETAVERSION
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
 template hknpMaterialPalette const * hkPointerMap<hknpCompositeShape const *, hknpMaterialPalette const *, hkContainerHeapAllocator>::LoadCast<hknpMaterialPalette const *>(unsigned __int64);
 template unsigned __int64 hkPointerMap<hknpCompositeShape const *, hknpMaterialPalette const *, hkContainerHeapAllocator>::StoreCast<hknpCompositeShape const *>(hknpCompositeShape const *);
 template unsigned __int64 hkPointerMap<hknpCompositeShape const *, hknpMaterialPalette const *, hkContainerHeapAllocator>::StoreCast<hknpMaterialPalette const *>(hknpMaterialPalette const *);

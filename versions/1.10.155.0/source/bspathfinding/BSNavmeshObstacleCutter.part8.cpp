@@ -3218,18 +3218,6 @@ bool __fastcall BSTScatterTableBase_SetAtImpl_2(
 }
 }   // namespace f4m_142561f50
 
-// @f4 0x142562020
-// BSNavmeshCoverEdge::SetVertexPosition   bsnavmeshcoveredge.h:99
-namespace f4m_142562030 {
-uint16_t BSNavmeshCoverEdge_GetVertexPositionIndex(float value);
-
-// Stores BSNavmeshCoverEdge_GetVertexPositionIndex's 16-bit encoding of the value into entry `index` of the object's 16-bit table.
-void BSNavmeshCoverEdge_SetVertexPosition(uint16_t* table, uint32_t index, float value)
-{
-    table[index] = BSNavmeshCoverEdge_GetVertexPositionIndex(value);
-}
-}   // namespace f4m_142562030
-
 // @f4 0x142b402a0
 // bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
 namespace f4m_142b402b0 {

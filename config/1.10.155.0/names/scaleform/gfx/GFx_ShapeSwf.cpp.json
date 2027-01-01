@@ -194,8 +194,6 @@
 "?Scaleform_Memory_pGlobalHeap@f4m_14231a110@@3PEAUObject@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?Scaleform_Memory_pGlobalHeap@f4m_14231a190@@3_KA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?Scaleform_Memory_pGlobalHeap@f4m_14231df80@@3PEAVMemoryHeap@Scaleform@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"?Scaleform_Ptr_op_arrow@f4m_142319b20@@YA_JPEB_J@Z": "??C?$Ptr@UScale9GridInfo@Render@Scaleform@@@Scaleform@@QEBAPEAUScale9GridInfo@Render@1@XZ",
-"?Scaleform_Ptr_op_times@f4m_142319b40@@YA_JPEB_J@Z": "??D?$Ptr@UComplexFill@Render@Scaleform@@@Scaleform@@QEBAAEAUComplexFill@Render@1@XZ",
 "?Scaleform_RefCountImplCore_dtor@f4m_1423198b0@@YAXPEAX@Z": "??1RefCountImplCore@Scaleform@@UEAA@XZ",
 "?Scaleform_RefCountImpl_Release@f4m_1423198b0@@YAXPEAX@Z": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
 "?Scaleform_RefCountImpl_Release@f4m_142319960@@YAXPEAX@Z": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",

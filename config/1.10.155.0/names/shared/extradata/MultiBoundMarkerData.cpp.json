@@ -51,7 +51,6 @@
 "6": {
 "?BSMultiBoundAABB_op_new@f4m_1400dfc20@@YAPEAX_K@Z": "??2BSMultiBoundAABB@@SAPEAX_K@Z",
 "?BSMultiBoundNode_SetMultiBound@RefHolder140@f4m_1400dfdc0@@QEAAXPEAVNiRefObject@2@@Z": "?SetMultiBound@BSMultiBoundNode@@QEAAXPEAVBSMultiBound@@@Z",
-"?BSMultiBound_SetShape@f4m_1400dfe00@@YAXPEAUHolder@1@PEAURefCounted@1@@Z": "?SetShape@BSMultiBound@@QEAAXPEAVBSMultiBoundShape@@@Z",
 "?BSResource_EntryDBBase_ForceLoadEntry@f4m_1400dfb00@@YAXPEAXPEAUManagedObject@1@@Z": "?ForceLoadEntry@?$EntryDBBase@U?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@BSResource@@IEAAXPEAV?$Entry@PEAVBSAnimationDBData@@UCArgs@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@2@@Z",
 "?BSResource_EntryDBBase_ForceLoadEntry@f4m_1400dfb50@@YAXPEAXPEAUManagedObject@1@@Z": "?ForceLoadEntry@?$EntryDBBase@U?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@BSResource@@IEAAXPEAV?$Entry@PEAVBSAnimationDBData@@UCArgs@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@2@@Z",
 "?BSResource_EntryDB_Force@f4m_1400dfbd0@@YAXPEAX0@Z": "?Force@?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@QEAA?AW4ErrorCode@2@AEBV?$RHandleType@V?$Entry@PEAUCpuBuffer@BSStaticTriShapeDB@@UCArgs@?$EntryDBTraits@UDBTraits@BSStaticTriShapeDB@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@2@@2@@Z",

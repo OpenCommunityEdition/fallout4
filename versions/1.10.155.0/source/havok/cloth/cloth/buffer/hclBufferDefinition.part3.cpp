@@ -220,32 +220,6 @@ unsigned char hkEnum_operator_enum_hclBufferLayout_TriangleFormat(const unsigned
 }
 }   // namespace f4m_141f80780
 
-// @f4 0x141f80780
-// hclBufferUsage::areTrianglesRead   hclbufferusage.inl:41
-namespace f4m_141f80790 {
-struct Object;
-struct Arg1;
-
-struct Object
-{
-	char pad00[0x4];
-	unsigned char u4;
-};
-
-struct Arg1
-{
-	unsigned char u0;
-};
-
-
-
-Arg1* hclBufferUsage_areTrianglesRead(Object* apThis, Arg1* apArg1)
-{
-	apArg1->u0 = (unsigned char)apThis->u4;
-	return apArg1;
-}
-}   // namespace f4m_141f80790
-
 // @f4 0x141f80790
 // hclBufferUsage::isComponentUsed   hclbufferusage.inl:36
 namespace f4m_141f807a0 {

@@ -271,55 +271,6 @@ bool IsEqual(NiSingleInterpController* controller, NiSingleInterpController* oth
 }
 }   // namespace f4m_141c1f950
 
-// @f4 0x141c1f9e0
-// NiSingleInterpController::GetInterpolatorIndexFx   nisingleinterpcontroller.cpp:207
-namespace f4m_141c1f9f0 {
-// The index of a single-interpolator controller's interpolator by name: 0 when the name is its target's, else the
-// invalid index.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-extern uint16_t NiInterpController_INVALID_INDEX;   // the invalid interpolator index
-
-// Private stand-ins until include/ has the types; fields after CommonLibF4 BSFixedString.h, NiObjectNET.h and
-// NiTimeController.h.
-class BSFixedString
-{
-public:
-    bool operator==(const BSFixedString& other) const { return _data == other._data; }
-
-    const char* _data;
-};
-
-// src: RTTI (NiObjectNET)
-class NiObjectNET
-{
-public:
-    virtual ~NiObjectNET();
-
-    unsigned char unknown008[0x8];
-    BSFixedString name;
-};
-
-// src: RTTI (NiSingleInterpController)
-class NiSingleInterpController
-{
-public:
-    virtual ~NiSingleInterpController();
-    uint16_t NiSingleInterpController_GetInterpolatorIndexFx(const BSFixedString& id) const;
-
-    unsigned char unknown008[0x30];
-    NiObjectNET* target;
-};
-
-uint16_t NiSingleInterpController::NiSingleInterpController_GetInterpolatorIndexFx(const BSFixedString& id) const
-{
-    if (target->name == id)
-        return 0;
-    return NiInterpController_INVALID_INDEX;
-}
-}   // namespace f4m_141c1f9f0
-
 // @f4 0x141c1fa10
 // NiSingleInterpController::SetInterpolator   nisingleinterpcontroller.cpp:43
 namespace f4m_141c1fa20 {

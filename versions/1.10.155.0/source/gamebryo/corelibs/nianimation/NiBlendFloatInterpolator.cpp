@@ -7,13 +7,11 @@
 
 NiBlendFloatInterpolator::NiBlendFloatInterpolator(bool bManagerControlled, float fWeightThreshold,
     unsigned char ucArraySize) : NiBlendInterpolator(bManagerControlled, fWeightThreshold, ucArraySize) {
-    float fValue = INVALID_FLOAT;
-    m_fFloatValue = fValue;
+    m_fFloatValue = INVALID_FLOAT;
 }
 
 NiBlendFloatInterpolator::NiBlendFloatInterpolator() {
-    float fValue = INVALID_FLOAT;
-    m_fFloatValue = fValue;
+    m_fFloatValue = INVALID_FLOAT;
 }
 
 bool NiBlendFloatInterpolator::IsFloatValueSupported() const {
@@ -34,7 +32,7 @@ bool NiBlendFloatInterpolator::Update(float fTime, NiObjectNET *pkInterpTarget, 
 
 namespace CreateNS_NiBlendFloatInterpolator {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiBlendFloatInterpolator::CreateObject();
 }
 

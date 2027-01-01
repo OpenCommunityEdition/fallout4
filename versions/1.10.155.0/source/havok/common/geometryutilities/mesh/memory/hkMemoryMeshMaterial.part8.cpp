@@ -431,64 +431,6 @@ void* hkMemoryMeshMaterial_getClassType()
 }
 }   // namespace f4m_141f5b020
 
-// @f4 0x141f5b020
-// hkMemoryMeshMaterial::getDisplacementAmount   hkmemorymeshmaterial.h:83
-namespace f4m_141f5b030 {
-struct hkMemoryMeshMaterial {
-    float f00, f04, f08, f0c, f10, f14, f18, f1c;
-    float f20, f24, f28, f2c, f30, f34, f38, f3c;
-    float f40, f44, f48, f4c, f50, f54, f58, f5c;
-    float f60, f64, f68, f6c, f70, f74, f78;
-    float f7c;
-};
-
-float hkMemoryMeshMaterial_getDisplacementAmount(hkMemoryMeshMaterial* p) {
-    return p->f7c;
-}
-}   // namespace f4m_141f5b030
-
-// @f4 0x141f5b050
-// hkMemoryMeshMaterial::getTesselationFactor   hkmemorymeshmaterial.h:79
-namespace f4m_141f5b060 {
-struct Record_141f5b060
-{
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    unsigned __int64 unk40;
-    unsigned __int64 unk48;
-    unsigned __int64 unk50;
-    unsigned __int64 unk58;
-    unsigned __int64 unk60;
-    unsigned __int64 unk68;
-    unsigned __int64 unk70;
-    float value;
-};
-float hkMemoryMeshMaterial_getTesselationFactor(const Record_141f5b060* record)
-{
-    return record->value;
-}
-}   // namespace f4m_141f5b060
-
-// @f4 0x141f5b070
-// hkMemoryMeshMaterial::getUserData   hkmemorymeshmaterial.h:73
-namespace f4m_141f5b080 {
-class hkMemoryMeshMaterial {
-public:
-    virtual unsigned __int64 getUserData() const;
-};
-
-unsigned __int64 hkMemoryMeshMaterial::getUserData() const
-{
-    return *reinterpret_cast<const unsigned __int64*>(reinterpret_cast<const char*>(this) + 0x70);
-}
-}   // namespace f4m_141f5b080
-
 // @f4 0x141f5b090
 // hkArray<hkRefPtr<hkMeshTexture>,hkContainerHeapAllocator>::insertAt   hkarray.h:354
 namespace f4m_141f5b0a0 {

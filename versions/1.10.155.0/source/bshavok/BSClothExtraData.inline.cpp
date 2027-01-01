@@ -3,6 +3,7 @@
 struct __declspec(dllexport) hclInstantiationOutput;
 class __declspec(dllexport) BSClothExtraData;
 class __declspec(dllexport) bhkWorld;
+namespace BSClothUtils { class __declspec(dllexport) BSTransformSet; }
 
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
@@ -31,6 +32,9 @@ class __declspec(dllexport) bhkWorld;
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/common/serialize/util/hkrootlevelcontainer.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template unsigned int BSTArray<hkRefPtr<hclClothData>, BSTArrayHeapAllocator>::Add<hclClothData *>(hclClothData *);
 template unsigned int BSTArray<hkRefPtr<hclClothInstance>, BSTArrayHeapAllocator>::Add<hclClothInstance *>(hclClothInstance *);
@@ -39,8 +43,10 @@ template unsigned int BSCRC32::CRC<hkRefPtr<hkaSkeleton>>(hkRefPtr<hkaSkeleton> 
 template void BSTArray<hkRefPtr<hclClothData>, BSTArrayHeapAllocator>::ConstructItems<hkRefPtr<hclClothData> const &>(unsigned int, unsigned int, hkRefPtr<hclClothData> const &);
 template void BSTArray<hkRefPtr<hclClothData>, BSTArrayHeapAllocator>::ConstructItems<hclClothData *>(unsigned int, unsigned int, hclClothData *);
 template void BSTArray<hkRefPtr<hclClothInstance>, BSTArrayHeapAllocator>::ConstructItems<hclClothInstance *>(unsigned int, unsigned int, hclClothInstance *);
+template void BSTSetBase<BSTSetTraits<hkRefPtr<hkaSkeleton>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::CopyTo<BSTSetTraits<hkRefPtr<hkaSkeleton>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>(BSTSetBase<BSTSetTraits<hkRefPtr<hkaSkeleton>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>> &) const;
 template void BSTSetBase<BSTSetTraits<hkRefPtr<hkaSkeleton>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::ForEach<BSTSetBase<BSTSetTraits<hkRefPtr<hkaSkeleton>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::CopyValues<BSTSetTraits<hkRefPtr<hkaSkeleton>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>>(BSTSetBase<BSTSetTraits<hkRefPtr<hkaSkeleton>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::CopyValues<BSTSetTraits<hkRefPtr<hkaSkeleton>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>> const &) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<hkRefPtr<hkaSkeleton>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, ::BSTSetKeyValuePolicy>>, 8>>::ForEachImpl<BSTSetBase<BSTSetTraits<hkRefPtr<hkaSkeleton>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::SetForEachConstShimFunctor<BSTSetBase<BSTSetTraits<hkRefPtr<hkaSkeleton>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::CopyValues<BSTSetTraits<hkRefPtr<hkaSkeleton>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>>>(BSTSetBase<BSTSetTraits<hkRefPtr<hkaSkeleton>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::SetForEachConstShimFunctor<BSTSetBase<BSTSetTraits<hkRefPtr<hkaSkeleton>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::CopyValues<BSTSetTraits<hkRefPtr<hkaSkeleton>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>> const &) const;
+template void BSTScatterTableBase<BSTScatterTableTraits<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<hkRefPtr<hkaSkeleton>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, ::BSTSetKeyValuePolicy>>, 8>>::KillTable<void (hkRefPtr<hkaSkeleton> const &, hkRefPtr<hkaSkeleton> const &)>(void (&)(hkRefPtr<hkaSkeleton> const &, hkRefPtr<hkaSkeleton> const &), bool);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<hkRefPtr<hkaSkeleton>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, ::BSTSetKeyValuePolicy>>, 8>>::SetAt<BSTScatterTableKernel<BSTScatterTableTraits<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<hkRefPtr<hkaSkeleton>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, ::BSTSetKeyValuePolicy>>, 8>>::NoOpPreviousValueFunctor>(BSTScatterTableEntry<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, ::BSTSetKeyValuePolicy> *, unsigned int, hkRefPtr<hkaSkeleton> const &, hkRefPtr<hkaSkeleton> const &, BSTScatterTableKernel<BSTScatterTableTraits<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<hkRefPtr<hkaSkeleton>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, ::BSTSetKeyValuePolicy>>, 8>>::NoOpPreviousValueFunctor &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<hkRefPtr<hkaSkeleton>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, ::BSTSetKeyValuePolicy>>, 8>>::SetAtImpl<BSTScatterTableKernel<BSTScatterTableTraits<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<hkRefPtr<hkaSkeleton>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, ::BSTSetKeyValuePolicy>>, 8>>::NoOpPreviousValueFunctor>(hkRefPtr<hkaSkeleton> const &, hkRefPtr<hkaSkeleton> const &, BSTScatterTableKernel<BSTScatterTableTraits<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<hkRefPtr<hkaSkeleton>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, ::BSTSetKeyValuePolicy>>, 8>>::NoOpPreviousValueFunctor &);
 template void hkArrayUtil::constructWithCopy<hkRootLevelContainer::NamedVariant>(hkRootLevelContainer::NamedVariant *, int, hkRootLevelContainer::NamedVariant const &, hkTrait::TraitBool<0>);
@@ -80,10 +86,13 @@ template BSTArrayConstIterator<hkRefPtr<hclClothData>>::~BSTArrayConstIterator()
 template BSTArrayIterator<hkRefPtr<hclClothData>>::~BSTArrayIterator();
 template BSTArrayIterator<hkRefPtr<hclClothInstance>>::~BSTArrayIterator();
 template BSTObjectArena<BSClothUtils::BSInstantiationUtil::Mesh, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
+template BSTScatterTable<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, ::BSTSetKeyValuePolicy, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator, 8>::~BSTScatterTable();
+template BSTScatterTableBase<BSTScatterTableTraits<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<hkRefPtr<hkaSkeleton>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, ::BSTSetKeyValuePolicy>>, 8>>::~BSTScatterTableBase();
 template BSTScatterTableDefaultHashPolicy<hkRefPtr<hkaSkeleton>>::~BSTScatterTableDefaultHashPolicy();
 template BSTScatterTableEntry<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, ::BSTSetKeyValuePolicy>::~BSTScatterTableEntry();
 template BSTScatterTableHeapAllocator<BSTScatterTableEntry<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, ::BSTSetKeyValuePolicy>>::~BSTScatterTableHeapAllocator();
 template BSTScatterTableKernel<BSTScatterTableTraits<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<hkRefPtr<hkaSkeleton>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, ::BSTSetKeyValuePolicy>>, 8>>::~BSTScatterTableKernel();
+template BSTSetBase<BSTSetTraits<hkRefPtr<hkaSkeleton>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::~BSTSetBase();
 template BSTSetKeyValuePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>>::~BSTSetKeyValuePolicy();
 template hkRefPtr<hclClothData>::~hkRefPtr();
 template hkRefPtr<hclClothInstance>::~hkRefPtr();
@@ -101,6 +110,15 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<hkRefPtr<hkaSkeleton>, h
 template bool BSTObjectArena<hkRefPtr<hclClothData>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator!=(BSTObjectArena<hkRefPtr<hclClothData>, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template hkRefPtr<hclClothData> & BSTArray<hkRefPtr<hclClothData>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template hclSimClothData const *& hkArrayBase<hclSimClothData const *>::operator[](int);
+template hkRefPtr<hclClothData> const & BSTArrayConstIterator<hkRefPtr<hclClothData>>::operator*() const;
+template hkRefPtr<hclClothData> & BSTArrayIterator<hkRefPtr<hclClothData>>::operator*() const;
+template hkRefPtr<hclClothInstance> & BSTArrayIterator<hkRefPtr<hclClothInstance>>::operator*() const;
+template hkRefPtr<hclClothData> & BSTObjectArena<hkRefPtr<hclClothData>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
+template BSTArrayConstIterator<hkRefPtr<hclClothData>> & BSTArrayConstIterator<hkRefPtr<hclClothData>>::operator++();
+template BSTArrayIterator<hkRefPtr<hclClothData>> & BSTArrayIterator<hkRefPtr<hclClothData>>::operator++();
+template BSTArrayIterator<hkRefPtr<hclClothInstance>> & BSTArrayIterator<hkRefPtr<hclClothInstance>>::operator++();
+template BSTScatterTableBase<BSTScatterTableTraits<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<hkRefPtr<hkaSkeleton>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<hkRefPtr<hkaSkeleton>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::operator++();
+template BSTObjectArena<hkRefPtr<hclClothData>, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<hkRefPtr<hclClothData>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
 template BSContainer::ForEachResult BSTSetBase<BSTSetTraits<hkRefPtr<hkaSkeleton>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::CopyValues<BSTSetTraits<hkRefPtr<hkaSkeleton>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::operator()(hkRefPtr<hkaSkeleton> const &) const;
 template BSContainer::ForEachResult BSTSetBase<BSTSetTraits<hkRefPtr<hkaSkeleton>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::SetForEachConstShimFunctor<BSTSetBase<BSTSetTraits<hkRefPtr<hkaSkeleton>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::CopyValues<BSTSetTraits<hkRefPtr<hkaSkeleton>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>>::operator()(hkRefPtr<hkaSkeleton> const &, hkRefPtr<hkaSkeleton> const &) const;
 template unsigned int BSTArray<hkRefPtr<hclClothData>, BSTArrayHeapAllocator>::Add(hkRefPtr<hclClothData> const &);
@@ -167,6 +185,8 @@ template void hkArray<hkRootLevelContainer::NamedVariant, hkContainerHeapAllocat
 template hclClothData * hkRefPtr<hclClothData>::val() const;
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 template BSTScatterTableBase<BSTScatterTableTraits<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<hkRefPtr<hkaSkeleton>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, ::BSTSetKeyValuePolicy> const *, unsigned int);
 template void hkRefPtr<hclClothData>::operator delete(void *, void *);
 template void hkRefPtr<hclClothInstance>::operator delete(void *, void *);

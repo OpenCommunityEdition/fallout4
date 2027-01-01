@@ -5394,34 +5394,6 @@ Child* child;Member member;void PathingRequest_dtor();BSPathfindingTemporary* BS
 template<> BSPathfindingTemporary<PathingRequestSafeStraightLine>* BSPathfindingTemporary<PathingRequestSafeStraightLine>::BSPathfindingTemporary_scalar_deleting_destructor_4(unsigned flags){vtable=DAT_142cff6d8;_InterlockedDecrement(&references);member.BSPathingLocation_dtor();Release(child);PathingRequest_dtor();if(flags&1){if(DAT_1438cce00!=2)DAT_1438cc980.MemoryManager_UpdateInitState(&DAT_1438cce00);DAT_1438cc980.Deallocate(this,false);}return this;}
 }   // namespace f4m_140773ff0
 
-// @f4 0x1407741c0
-// BSPathingCellManager::`scalar deleting destructor'
-namespace f4m_1407741d0 {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint8_t DAT_142cff558;
-extern "C" uint64_t DAT_145a060e0;
-extern "C" uint32_t DAT_1438cce00;
-extern "C" uint8_t DAT_1438cc980;
-
-struct BSPathingCellManager_1407741d0 {
-    void* vtable;
-};
-
-extern "C" BSPathingCellManager_1407741d0* BSPathingCellManager_scalar_deleting_destructor(BSPathingCellManager_1407741d0* self, uint8_t flags)
-{
-    self->vtable = &DAT_142cff558;
-    DAT_145a060e0 = 0;
-    if ((flags & 1) != 0) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, self, false);
-    }
-    return self;
-}
-}   // namespace f4m_1407741d0
-
 // @f4 0x140774220
 // Pathing::`scalar deleting destructor'
 namespace f4m_140774230 {

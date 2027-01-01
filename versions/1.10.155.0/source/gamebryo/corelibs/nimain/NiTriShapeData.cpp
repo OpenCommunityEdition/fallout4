@@ -17,6 +17,12 @@ NiTriShapeData::~NiTriShapeData() {
         _NiFree(ptr);
 }
 
+void NiTriShapeData::SetData(unsigned int auiTriangles, unsigned short *pusTriList) {
+    m_usTriangles = auiTriangles;
+    m_pusTriList = pusTriList;
+    m_uiTriListLength = auiTriangles * 3;
+}
+
 void NiTriShapeData::GetStripData(unsigned short &usStrips, const unsigned short *&pusStripLengths,
     const unsigned short *&pusTriList, unsigned int &uiStripLengthSum) const {
     usStrips = m_usTriangles;
@@ -47,4 +53,12 @@ bool NiTriShapeData::IsEqual(NiObject *pkObject) {
     if (m_uiTriListLength != static_cast<NiTriShapeData *>(pkObject)->m_uiTriListLength)
         return false;
     return memcmp(m_pusTriList, static_cast<NiTriShapeData *>(pkObject)->m_pusTriList, m_uiTriListLength *2) == 0;
+}
+
+unsigned short *NiTriShapeData::GetTriList() {
+    return m_pusTriList;
+}
+
+const unsigned short *NiTriShapeData::GetTriList() const {
+    return m_pusTriList;
 }

@@ -34,8 +34,6 @@
 "?etMemContextS@f4m_141bb6520@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 },
 "4": {
-"?BSDynPosData_TagS@f4m_141bb66e0@@3PADA": "?TagS@BSDynPosData@@0VBSFixedString@@B",
-"?BSDynPosData_ctor@f4m_141bb66e0@@YAPEAUObject@1@PEAU21@_K@Z": "??0BSDynPosData@@QEAA@PEAD@Z",
 "?BSGeometry_SetRendererData@f4m_141bb6840@@YAPEAXPEAUObject@1@H@Z": "?SetRendererData@BSGeometry@@QEAAXPEAX@Z",
 "?BSGeometry_dtor@f4m_141bb6840@@YAPEAXPEAUObject@1@@Z": "??1BSGeometry@@UEAA@XZ",
 "?BSGeometry_ms_RTTI@f4m_142aef2c0@@3UTypeInfo@1@A": "?ms_RTTI@BSGeometry@@2VNiRTTI@@B",
@@ -43,7 +41,6 @@
 "?BSTriShape_ms_RTTI@f4m_142aef2c0@@3UTypeRegistration@1@A": "?ms_RTTI@BSTriShape@@2VNiRTTI@@B",
 "?BSTriShape_scalar_deleting_destructor@f4m_141bb6840@@YAPEAUObject@1@PEAU21@H@Z": "??_EBSTriShape@@UEAAPEAXI@Z",
 "?DAT_142e16ae8@f4m_141bb6840@@3PAEA": "??_7BSTriShape@@6B@",
-"?DAT_142e16d08@f4m_141bb66e0@@3PAPEAXA": "??_7BSDynPosData@@6B@",
 "?DAT_1438cc980@f4m_141bb6840@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_141bb6840@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?GetTriShapeDataAccess@Utility@BSGraphics@f4m_141bb6360@@YAPEAVTriShapeDataAccess@23@PEAVBSTriShape@3@_N@Z": "?GetTriShapeDataAccess@Utility@BSGraphics@@YAPEAVTriShapeDataAccess@2@PEAVBSTriShape@@_N@Z",
@@ -52,7 +49,6 @@
 "?IRendererResourceManager_pInstance@f4m_141bb6840@@3PEAUObject2@1@EA": "?pInstance@IRendererResourceManager@@2PEAV1@EA",
 "?MemoryManager_Deallocate@f4m_141bb6840@@YAPEAXPEAXPEAUObject@1@E@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_141bb6840@@YAPEAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?NiExtraData_ctor@f4m_141bb66e0@@YAXPEAUObject@1@PEAX@Z": "??0NiExtraData@@QEAA@AEBVBSFixedString@@@Z",
 "?NiRTTI_ctor@f4m_142aef2c0@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
 "?ReleaseTriShapeDataAccess@Renderer@BSGraphics@f4m_141bb6360@@QEAAXPEAVTriShapeDataAccess@23@@Z": "?ReleaseTriShapeDataAccess@Renderer@BSGraphics@@QEAAXPEAVTriShapeDataAccess@2@@Z",
 "?SaveBinary@BSGeometry@f4m_141bb6360@@UEAAXAEAVNiStream@2@@Z": "?SaveBinary@BSGeometry@@UEAAXAEAVNiStream@@@Z",

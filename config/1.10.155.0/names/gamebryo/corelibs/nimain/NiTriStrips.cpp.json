@@ -1,10 +1,4 @@
 {
-"3": {
-"??0NiTriStrips@f4m_141bd7a60@@QEAA@GV?$TPtrAllocation@VNiPoint3@f4m_141bd7a60@@@NiGeometryData@1@V?$TPtrAllocation@VNiColorA@f4m_141bd7a60@@@31@GGPEAG2@Z": "??0NiTriStrips@@QEAA@GV?$TPtrAllocation@VNiPoint3@@@NiGeometryData@@V?$TPtrAllocation@VNiColorA@@@2@GGPEAG2@Z",
-"??0NiTriStripsData@f4m_141bd7a60@@QEAA@GV?$TPtrAllocation@VNiPoint3@f4m_141bd7a60@@@NiGeometryData@1@V?$TPtrAllocation@VNiColorA@f4m_141bd7a60@@@31@GGPEAG2@Z": "??0NiTriStripsData@@QEAA@GV?$TPtrAllocation@VNiPoint3@@@NiGeometryData@@V?$TPtrAllocation@VNiColorA@@@2@GGPEAG2@Z",
-"?DAT_142e1b088@f4m_141bd7a60@@3DA": "??_7NiTriStrips@@6B@",
-"?NiTriBasedGeom_ctor@f4m_141bd7a60@@YAXPEAX0@Z": "??0NiTriBasedGeom@@IEAA@PEAVNiTriBasedGeomData@@@Z"
-},
 "4": {
 "??0NiTriBasedGeom_NiTriBasedGeom_ctor_2@f4m_141bd7980@@QEAA@PEAVNiTriStripsData_FUN_141bd6c40@1@@Z": "??0NiTriBasedGeom@@IEAA@PEAVNiTriBasedGeomData@@@Z",
 "??0NiTriShape_Base_NiTriBasedGeom_ctor@f4m_141bd7420@@QEAA@XZ": "??0NiTriBasedGeom@@IEAA@XZ",

@@ -15,14 +15,17 @@ class __declspec(dllexport) NavMeshCoverGenerator;
 namespace Interface3D { class __declspec(dllexport) Renderer; }
 class __declspec(dllexport) Main;
 namespace BSCoreUtils { struct __declspec(dllexport) StackTrace; }
+class __declspec(dllexport) ImageSpaceManager;
 class __declspec(dllexport) BGSImpactDataSet;
 class __declspec(dllexport) NiLight;
 class __declspec(dllexport) BGSTerrainManager;
 class __declspec(dllexport) NiTexture;
+struct __declspec(dllexport) IMovementState;
 class __declspec(dllexport) NiRTTI;
 class __declspec(dllexport) TESQuestStageItem;
 class __declspec(dllexport) BSUtilities;
 class __declspec(dllexport) TESTopic;
+namespace BSGraphics { class __declspec(dllexport) Renderer; }
 class __declspec(dllexport) TESWaterSystem;
 class __declspec(dllexport) BGSActionData;
 class __declspec(dllexport) NiStream;
@@ -40,12 +43,15 @@ namespace BSScript { class __declspec(dllexport) ObjectTypeInfo; }
 class __declspec(dllexport) PlayerCamera;
 class __declspec(dllexport) BSResourceNiBinaryStream;
 class __declspec(dllexport) TESObjectTREE;
+class __declspec(dllexport) UI;
 class __declspec(dllexport) NiAVObject;
+class __declspec(dllexport) BSShaderAccumulator;
 class __declspec(dllexport) ProcessLists;
 class __declspec(dllexport) Console;
 class __declspec(dllexport) bhkCharacterController;
 namespace BSScript { class __declspec(dllexport) Object; }
 class __declspec(dllexport) ActionOutput;
+class __declspec(dllexport) BSMeshCombinerComputeShader;
 class __declspec(dllexport) BSTreeManager;
 class __declspec(dllexport) ActiveEffect;
 class __declspec(dllexport) ImageSpaceEffectScalableAmbientObscuranceCS;
@@ -59,6 +65,7 @@ class __declspec(dllexport) TESImageSpaceModifier;
 class __declspec(dllexport) NiCamera;
 class __declspec(dllexport) BSPSysMultiTargetEmitterCtlr;
 class __declspec(dllexport) BSFaceGenAnimationData;
+class __declspec(dllexport) NiPSysEmitterCtlr;
 class __declspec(dllexport) BSTaskThread;
 class __declspec(dllexport) ImageSpaceModifierInstance;
 class __declspec(dllexport) MenuTopicManager;
@@ -95,6 +102,7 @@ class __declspec(dllexport) Atmosphere;
 #include "bsdevices/bsinputenablemanager.h"
 #include "bsdevices/controlmap.h"
 #include "bsdevices/xprefsettings.h"
+#include "bsgraphics/bsgraphicsrenderer.h"
 #include "bsgraphics/bsgraphicsrendertargetmanager.h"
 #include "bshavok/bhkcharactercontroller.h"
 #include "bsmain/bsmodeldb.h"
@@ -114,10 +122,12 @@ class __declspec(dllexport) Atmosphere;
 #include "bsmain/setting.h"
 #include "bsmenu/bsmenuenums.h"
 #include "bsmenu/iuimessagedata.h"
+#include "bsmenu/ui.h"
 #include "bsmenu/uimessage.h"
 #include "bsmenu/uimessagequeue.h"
 #include "bspathfinding/imovementsetgoal.h"
 #include "bspathfinding/imovementsetstate.h"
+#include "bspathfinding/imovementstate.h"
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrycache.h"
 #include "bsresource/bsresourceentrydb.h"
@@ -131,8 +141,11 @@ class __declspec(dllexport) Atmosphere;
 #include "bsscript/bsscripttypeinfo.h"
 #include "bsscript/bsscriptvariable.h"
 #include "bsshader/bsfogproperty.h"
+#include "bsshader/bsmeshcombinercomputeshader.h"
+#include "bsshader/bsshaderaccumulator.h"
 #include "bsshader/imagespaceeffectambientocclusion.h"
 #include "bsshader/imagespaceeffectscalableambientobscurancecs.h"
+#include "bsshader/imagespacemanager.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bssystemfile.h"
 #include "bssystem/bstsmartpointer.h"
@@ -141,6 +154,7 @@ class __declspec(dllexport) Atmosphere;
 #include "game/ai/camera/playercamera.h"
 #include "game/ai/combat/combatdebugmanager.h"
 #include "game/ai/detection/actorknowledge.h"
+#include "game/ai/movement/movementcontrollernpc.h"
 #include "game/ai/movement/playercontrols.h"
 #include "game/ai/playercharacter.h"
 #include "game/ai/processlists.h"
@@ -170,6 +184,7 @@ class __declspec(dllexport) Atmosphere;
 #include "gamebryo/corelibs/nimain/nitlistbase.h"
 #include "gamebryo/corelibs/nimain/nitpointerallocator.h"
 #include "gamebryo/corelibs/nimain/nitpointerlistbase.h"
+#include "gamebryo/corelibs/niparticle/nipsysemitterctlr.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 #include "shared/camera/tescamera.h"
 #include "shared/distantterrain/bgsterrainmanager.h"
@@ -178,6 +193,7 @@ class __declspec(dllexport) Atmosphere;
 #include "shared/extradata/extradatalist.h"
 #include "shared/facegen/bsfacegenanimationdata.h"
 #include "shared/facegen/bsfacegenmanager.h"
+#include "shared/facegen/bsfacegenmodel.h"
 #include "shared/facegen/bsfacegenninode.h"
 #include "shared/fileio/tes.h"
 #include "shared/formcomponents/tescontainer.h"
@@ -221,7 +237,6 @@ class __declspec(dllexport) Atmosphere;
 #include "bsmain/bstarrayptr.h"
 #include "bsmenu/bsguioverlay.h"
 #include "bsmenu/bsoverlaymanager.h"
-#include "bsmenu/ui.h"
 #include "bspathfinding/bsfastnavmeshhandles.h"
 #include "bspathfinding/bsfastnavmeshlocation.h"
 #include "bspathfinding/bspathingavoidnode.h"
@@ -465,6 +480,7 @@ template BSTSingletonSDMOpStaticBuffer<CombatDebugManager>::~BSTSingletonSDMOpSt
 template BSTSingletonSDMOpStaticBuffer<NavMeshCoverGenerator>::~BSTSingletonSDMOpStaticBuffer();
 template BSTSmartPointer<BSScript::IFunction, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
 template BSTSmartPointer<BSScript::IStackCallbackFunctor, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
+template BSTSmartPointer<MovementControllerNPC, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
 template BSTSmartPointer<BSScript::PropertyGroupInfo, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
 template BSTThreadScrapFunction<BSContainer::ForEachResult (unsigned int, float)>::~BSTThreadScrapFunction();
 template BSTThreadScrapFunction<void ()>::~BSTThreadScrapFunction();
@@ -512,6 +528,9 @@ template SettingT<INIPrefSettingCollection> const & SettingT<INIPrefSettingColle
 template SettingT<INIPrefSettingCollection> const & SettingT<INIPrefSettingCollection>::operator=(float);
 template SettingT<INIPrefSettingCollection> const & SettingT<INIPrefSettingCollection>::operator=(bool);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSFixedString, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, ::BSTSetKeyValuePolicy>>, 8>>::NoOpPreviousValueFunctor::operator=(BSFixedString const &);
+template bool BSTSmartPointer<ActiveEffect, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
+template bool BSTSmartPointer<MovementControllerNPC, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
+template bool BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *, BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits>>::CArgs>, BSResource::EntryDB<BShkbHkxDB::DBTraits>>::operator!() const;
 template bool BSTSmartPointer<BSScript::IFunction, ::BSTSmartPointerIntrusiveRefCount>::operator==(BSScript::IFunction const *) const;
 template bool BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>::operator==(BSScript::Object const *) const;
 template bool BSTSmartPointer<BSScript::PropertyGroupInfo, ::BSTSmartPointerIntrusiveRefCount>::operator==(BSScript::PropertyGroupInfo const *) const;
@@ -536,6 +555,36 @@ template BSQueuedResourceCollection<BSResource::EntryDB<BShkbHkxDB::DBTraits>, 2
 template BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> const & BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template BSFixedString const & BSTArray<BSFixedString, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template BSScript::Variable & BSTArray<BSScript::Variable, BSScrapArrayAllocator>::operator[](unsigned int);
+template ActiveEffect * BSTSmartPointer<ActiveEffect, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template BSScript::IFunction * BSTSmartPointer<BSScript::IFunction, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template MovementControllerNPC * BSTSmartPointer<MovementControllerNPC, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template BSScript::Object * BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template BSScript::PropertyGroupInfo * BSTSmartPointer<BSScript::PropertyGroupInfo, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template ActorKnowledge * NiPointer<ActorKnowledge>::operator->() const;
+template BSFaceGenModel * NiPointer<BSFaceGenModel>::operator->() const;
+template BSFaceGenPendingHeadData * NiPointer<BSFaceGenPendingHeadData>::operator->() const;
+template BSFaceGenModelMap::Entry * NiPointer<BSFaceGenModelMap::Entry>::operator->() const;
+template BSResource::Entry<BSAnimationDBData *, BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits>>::CArgs> * BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *, BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits>>::CArgs>, BSResource::EntryDB<BShkbHkxDB::DBTraits>>::operator->() const;
+template ConsoleData * std::unique_ptr<ConsoleData, std::default_delete<ConsoleData>>::operator->() const;
+template TESQuestTarget::REF_DATA *const & BSTArrayConstIterator<TESQuestTarget::REF_DATA *>::operator*() const;
+template BSScript::Variable const & BSTArrayConstIterator<BSScript::Variable>::operator*() const;
+template BGSLocation *& BSTArrayIterator<BGSLocation *>::operator*() const;
+template TESQuestTarget *& BSTArrayIterator<TESQuestTarget *>::operator*() const;
+template BSTTuple<unsigned int, NiPointer<ActorKnowledge>> & BSTArrayIterator<BSTTuple<unsigned int, NiPointer<ActorKnowledge>>>::operator*() const;
+template BSTSmartPointer<ActiveEffect, ::BSTSmartPointerIntrusiveRefCount> & BSTArrayIterator<BSTSmartPointer<ActiveEffect, ::BSTSmartPointerIntrusiveRefCount>>::operator*() const;
+template BSTSmartPointer<BSScript::PropertyGroupInfo, ::BSTSmartPointerIntrusiveRefCount> & BSTArrayIterator<BSTSmartPointer<BSScript::PropertyGroupInfo, ::BSTSmartPointerIntrusiveRefCount>>::operator*() const;
+template ConsoleData & std::unique_ptr<ConsoleData, std::default_delete<ConsoleData>>::operator*() const;
+template BSTArrayConstIterator<TESQuestTarget::REF_DATA *> & BSTArrayConstIterator<TESQuestTarget::REF_DATA *>::operator++();
+template BSTArrayConstIterator<BSScript::Variable> & BSTArrayConstIterator<BSScript::Variable>::operator++();
+template BSTArrayIterator<BGSLocation *> & BSTArrayIterator<BGSLocation *>::operator++();
+template BSTArrayIterator<TESQuestTarget *> & BSTArrayIterator<TESQuestTarget *>::operator++();
+template BSTArrayIterator<BSTTuple<unsigned int, NiPointer<ActorKnowledge>>> & BSTArrayIterator<BSTTuple<unsigned int, NiPointer<ActorKnowledge>>>::operator++();
+template BSTArrayIterator<BSTSmartPointer<ActiveEffect, ::BSTSmartPointerIntrusiveRefCount>> & BSTArrayIterator<BSTSmartPointer<ActiveEffect, ::BSTSmartPointerIntrusiveRefCount>>::operator++();
+template BSTArrayIterator<BSTSmartPointer<BSScript::PropertyGroupInfo, ::BSTSmartPointerIntrusiveRefCount>> & BSTArrayIterator<BSTSmartPointer<BSScript::PropertyGroupInfo, ::BSTSmartPointerIntrusiveRefCount>>::operator++();
+template BSTScatterTableBase<BSTScatterTableTraits<TESQuest *, QuestTargetArray *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESQuest *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESQuest *, QuestTargetArray *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<TESQuest *, QuestTargetArray *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESQuest *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESQuest *, QuestTargetArray *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();
+template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, TESForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, TESForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, TESForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, TESForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();
+template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiPointer<BSFaceGenModelMap::Entry>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiPointer<BSFaceGenModelMap::Entry>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiPointer<BSFaceGenModelMap::Entry>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiPointer<BSFaceGenModelMap::Entry>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();
+template BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();
 template int TupleUtils::FirstObjectSortingFunctor<float, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>::operator()(BSTTuple<float, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>> const &, BSTTuple<float, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>> const &) const;
 template bool TupleUtils::SecondObjectComparisonFunctor<float, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>::operator()(BSTTuple<float, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>> const &, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &) const;
 template void std::_Func_class<void, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::operator()() const;
@@ -547,6 +596,7 @@ template BSStringT<char, 512, ::FixedLengthMemoryManagementPol> & BSStringT<char
 template BSStringT<char, 1024, ::FixedLengthMemoryManagementPol> & BSStringT<char, 1024, ::FixedLengthMemoryManagementPol>::operator+=(char const *);
 template BSScript::IFunction * BSTSmartPointerIntrusiveRefCount<BSScript::IFunction>::Acquire(BSScript::IFunction *);
 template BSScript::IStackCallbackFunctor * BSTSmartPointerIntrusiveRefCount<BSScript::IStackCallbackFunctor>::Acquire(BSScript::IStackCallbackFunctor *);
+template MovementControllerNPC * BSTSmartPointerIntrusiveRefCount<MovementControllerNPC>::Acquire(MovementControllerNPC *);
 template BSScript::Object * BSTSmartPointerIntrusiveRefCount<BSScript::Object>::Acquire(BSScript::Object *);
 template BSScript::PropertyGroupInfo * BSTSmartPointerIntrusiveRefCount<BSScript::PropertyGroupInfo>::Acquire(BSScript::PropertyGroupInfo *);
 template BSFaceGenPendingHeadData * NiPointer<BSFaceGenPendingHeadData>::Acquire(BSFaceGenPendingHeadData *);
@@ -716,6 +766,7 @@ template bool SettingCollection<Setting>::ReadSettingsFromFile(char const *);
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSFixedString, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, ::BSTSetKeyValuePolicy>>, 8>>::Rehash();
 template void BSTSmartPointerIntrusiveRefCount<BSScript::IFunction>::Release(BSScript::IFunction *);
 template void BSTSmartPointerIntrusiveRefCount<BSScript::IStackCallbackFunctor>::Release(BSScript::IStackCallbackFunctor *);
+template void BSTSmartPointerIntrusiveRefCount<MovementControllerNPC>::Release(MovementControllerNPC *);
 template void BSTSmartPointerIntrusiveRefCount<BSScript::PropertyGroupInfo>::Release(BSScript::PropertyGroupInfo *);
 template void NiPointer<BSFaceGenPendingHeadData>::Release(BSFaceGenPendingHeadData *);
 template void NiPointer<BSNodeReferences>::Release(BSNodeReferences *);
@@ -913,6 +964,8 @@ template hkArrayBase<hkQsTransformf>::~hkArrayBase();
 template hkRefPtr<hkaSkeleton const>::~hkRefPtr();
 template std::unique_ptr<char[], std::default_delete<char[]>>::~unique_ptr();
 template NiPointer<BSShaderTextureSet> & NiPointer<BSShaderTextureSet>::operator=(BSShaderTextureSet *);
+template bool BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
+template bool BSResource::RHandleType<BSResource::Entry<BGSDistantObjectBlock *, BSResource::EntryDBTraits<BGSBtoDB::DBTraits, BSResource::EntryDB<BGSBtoDB::DBTraits>>::CArgs>, BSResource::EntryDB<BGSBtoDB::DBTraits>>::operator!() const;
 template bool BSTArrayConstIterator<BSFastNavmeshEdgeHandle>::operator!=(BSTArrayConstIterator<BSFastNavmeshEdgeHandle> const &) const;
 template bool BSTArrayConstIterator<BSFastNavmeshTriLocation>::operator!=(BSTArrayConstIterator<BSFastNavmeshTriLocation> const &) const;
 template bool BSTArrayConstIterator<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager>>>::operator!=(BSTArrayConstIterator<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager>>> const &) const;
@@ -930,15 +983,37 @@ template NiColorA & BSTArray<NiColorA, BSScrapArrayAllocator>::operator[](unsign
 template unsigned __int64 & BSTArray<unsigned __int64, BSTArrayHeapAllocator>::operator[](unsigned int);
 template unsigned int & hkArrayBase<unsigned int>::operator[](int);
 template hkQsTransformf & hkArrayBase<hkQsTransformf>::operator[](int);
+template BSPlatform::BSLegalDocument * BSTArrayIterator<BSPlatform::BSLegalDocument>::operator->() const;
+template BSPlatform::BSUserContent * BSTArrayIterator<BSPlatform::BSUserContent>::operator->() const;
+template BSGUIOverlay * BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template BSPathingAvoidNodeArray * NiPointer<BSPathingAvoidNodeArray>::operator->() const;
+template BSResource::Entry<BGSDistantObjectBlock *, BSResource::EntryDBTraits<BGSBtoDB::DBTraits, BSResource::EntryDB<BGSBtoDB::DBTraits>>::CArgs> * BSResource::RHandleType<BSResource::Entry<BGSDistantObjectBlock *, BSResource::EntryDBTraits<BGSBtoDB::DBTraits, BSResource::EntryDB<BGSBtoDB::DBTraits>>::CArgs>, BSResource::EntryDB<BGSBtoDB::DBTraits>>::operator->() const;
+template BSFastNavmeshEdgeHandle const & BSTArrayConstIterator<BSFastNavmeshEdgeHandle>::operator*() const;
+template BSFastNavmeshTriLocation const & BSTArrayConstIterator<BSFastNavmeshTriLocation>::operator*() const;
+template BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount> const & BSTArrayConstIterator<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>>::operator*() const;
+template BSPathingNode const & BSTArrayConstIterator<BSPathingNode>::operator*() const;
+template BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager>> & BSTArrayIterator<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager>>>::operator*() const;
+template unsigned __int64 & BSTArrayIterator<unsigned __int64>::operator*() const;
+template BSPathingRequest & BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount>::operator*() const;
+template BSTArrayConstIterator<BSFastNavmeshEdgeHandle> & BSTArrayConstIterator<BSFastNavmeshEdgeHandle>::operator++();
+template BSTArrayConstIterator<BSFastNavmeshTriLocation> & BSTArrayConstIterator<BSFastNavmeshTriLocation>::operator++();
+template BSTArrayConstIterator<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>> & BSTArrayConstIterator<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>>::operator++();
+template BSTArrayConstIterator<BSPathingNode> & BSTArrayConstIterator<BSPathingNode>::operator++();
+template BSTArrayIterator<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager>>> & BSTArrayIterator<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager>>>::operator++();
+template BSTArrayIterator<BSPlatform::BSLegalDocument> & BSTArrayIterator<BSPlatform::BSLegalDocument>::operator++();
+template BSTArrayIterator<BSPlatform::BSUserContent> & BSTArrayIterator<BSPlatform::BSUserContent>::operator++();
+template BSTArrayIterator<unsigned __int64> & BSTArrayIterator<unsigned __int64>::operator++();
 template bool ArrayEqualFunctor<BSFastNavmeshTriHandle, BSFastNavmeshTriLocation>::operator()(BSFastNavmeshTriHandle const &, BSFastNavmeshTriLocation const &) const;
 template void std::default_delete<char[]>::operator()(char *) const;
 template BSStaticStringT<128> & BSStaticStringT<128>::operator+=(char const *);
+template BSStringT<char, 128, ::FixedLengthMemoryManagementPol> & BSStringT<char, 128, ::FixedLengthMemoryManagementPol>::operator+=(char const *);
 template BSPathingAvoidNodeArray * NiPointer<BSPathingAvoidNodeArray>::Acquire(BSPathingAvoidNodeArray *);
 template unsigned int BSTArray<BSTEventSink<MenuOpenCloseEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<MenuOpenCloseEvent> *const &);
 template unsigned int BSTArray<BSTriShape *, BSScrapArrayAllocator>::Add(BSTriShape *const &);
 template unsigned int BSTArray<BSFastNavmeshEdgeHandle, BSScrapArrayAllocator>::Add(BSFastNavmeshEdgeHandle &&);
 template unsigned int BSTArray<BSFastNavmeshEdgeHandle, BSScrapArrayAllocator>::Add(BSFastNavmeshEdgeHandle const &);
 template unsigned int BSTArray<BSFastNavmeshTriLocation, BSScrapArrayAllocator>::Add(BSFastNavmeshTriLocation const &);
+template unsigned int BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::Add(BSPathingAvoidNode &&);
 template unsigned int BSTArray<BSPathingLocation, BSScrapArrayAllocator>::Add(BSPathingLocation const &);
 template unsigned int BSTArray<BSTEventSink<MenuOpenCloseEvent> *, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSFastNavmeshEdgeHandle, BSScrapArrayAllocator>::AddUninitialized();
@@ -993,6 +1068,7 @@ template unsigned int BSTArray<BSFastNavmeshTriLocation, BSScrapArrayAllocator>:
 template struct Emit<BSResource::RHandleType<BSResource::Entry<BGSDistantObjectBlock *, BSResource::EntryDBTraits<BGSBtoDB::DBTraits, BSResource::EntryDB<BGSBtoDB::DBTraits> >::CArgs>, BSResource::EntryDB<BGSBtoDB::DBTraits> > & (BGSTerrainNode::*)(), &BGSTerrainNode::QBlock>;
 template unsigned int BSResource::EntryDBBase<BSResource::EntryDBTraits<BGSBtoDB::DBTraits, BSResource::EntryDB<BGSBtoDB::DBTraits>>>::QCachedSize() const;
 template unsigned int BSResource::EntryDBBase<BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSResource::EntryDB<BGSBttDB::DBTraits>>>::QCachedSize() const;
+template BGSDistantObjectBlock *const & BSResource::Entry<BGSDistantObjectBlock *, BSResource::EntryDBTraits<BGSBtoDB::DBTraits, BSResource::EntryDB<BGSBtoDB::DBTraits>>::CArgs>::QData() const;
 template BSResource::EntryDB<BGSBtoDB::DBTraits> & BSTSingletonSDM<BSResource::EntryDB<BGSBtoDB::DBTraits>, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template BSResource::EntryDB<BGSBttDB::DBTraits> & BSTSingletonSDM<BSResource::EntryDB<BGSBttDB::DBTraits>, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template BSPlatform::BSBethesdaPlatform & BSTSingletonSDM<BSPlatform::BSBethesdaPlatform, ::BSTSingletonSDMOpStaticBuffer>::QInstance();

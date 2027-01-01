@@ -10,10 +10,12 @@ namespace BShkbUtils { struct __declspec(dllexport) SavedManualSelectorGenerator
 namespace BShkbUtils { struct __declspec(dllexport) SavedPoseMatchingGenData; }
 class __declspec(dllexport) hkbPoseMatchingGeneratorInternalState;
 class __declspec(dllexport) hkBool;
-class __declspec(dllexport) hkbManualSelectorGenerator;
-class __declspec(dllexport) BGSGamebryoSequenceGenerator;
+class __declspec(dllexport) hkbBlendingTransitionEffect;
 class __declspec(dllexport) hkbGeneratorTransitionEffect;
+class __declspec(dllexport) hkbManualSelectorGenerator;
 class __declspec(dllexport) hkbEventDrivenModifier;
+class __declspec(dllexport) BGSGamebryoSequenceGenerator;
+class __declspec(dllexport) hkbLayerGenerator;
 class __declspec(dllexport) hkQsTransformf;
 class __declspec(dllexport) hkbTransitionEffect;
 class __declspec(dllexport) hkaAnimationControl;
@@ -29,12 +31,14 @@ class __declspec(dllexport) hkaAnimationControl;
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
+#include "havok/behavior/behavior/transitioneffect/blending/hkbblendingtransitioneffect.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
+#include "havok/source/animation/animation/playback/control/default/hkadefaultanimationcontrol.h"
 #include "havok/source/animation/animation/playback/control/hkaanimationcontrol.h"
 #include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
 #include "havok/source/behavior/behavior/generator/blender/layer/hkblayer.h"
@@ -116,6 +120,8 @@ template hkbGenerator *const & hkArrayBase<hkbGenerator *>::operator[](int) cons
 template hkbLayer *const & hkArrayBase<hkbLayer *>::operator[](int) const;
 template BSLookAtModifierBoneData & hkArrayBase<BSLookAtModifierBoneData>::operator[](int);
 template hkbLayerGenerator::LayerInternalState const & hkArrayBase<hkbLayerGenerator::LayerInternalState>::operator[](int) const;
+template hkbBehaviorGraph::GlobalTransitionData const * hkRefPtr<hkbBehaviorGraph::GlobalTransitionData const>::operator->() const;
+template hkaDefaultAnimationControl * hkRefPtr<hkaDefaultAnimationControl>::operator->() const;
 template unsigned int BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>::Add(BSTTuple<BSFixedString, float> const &);
 template unsigned int BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::ClipGeneratorSaveData>, BSTObjectArenaScrapAlloc, 32>::Add(BSTTuple<BSFixedString, BShkbUtils::ClipGeneratorSaveData> const &);
 template unsigned int BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::SavedDirectAtModifierData>, BSTObjectArenaScrapAlloc, 32>::Add(BSTTuple<BSFixedString, BShkbUtils::SavedDirectAtModifierData> const &);

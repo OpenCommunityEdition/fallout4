@@ -1,4 +1,5 @@
 #include "bsmain/xinisetting.h"
+#include "shared/ai/bgsprocedurerange.h"
 #include "shared/misc/xgamesetting.h"
 
 namespace {
@@ -25,4 +26,8 @@ SettingT<INISettingCollection> fMinDistToWalkFastC("fMinDistToWalkFast:Pathing",
 
 }  // namespace
 
+BGSProcedureRange::~BGSProcedureRange() {}
+
 SettingT<INISettingCollection> bUseNavmeshRaycastRange("bUseNavmeshRaycastRange:Pathfinding", true);
+
+void BGSProcedureRangeExecState::UpdateDebugRender() {}

@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 namespace Movement { struct __declspec(dllexport) TypeData; }
 namespace Movement { struct __declspec(dllexport) MaxSpeeds; }
+class __declspec(dllexport) BGSMovementType;
 
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"

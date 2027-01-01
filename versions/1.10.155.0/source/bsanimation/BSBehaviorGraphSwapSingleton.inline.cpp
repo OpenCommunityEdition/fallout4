@@ -48,6 +48,9 @@ class __declspec(dllexport) hkbStateMachine;
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
 #include "havok/source/common/base/types/hkrefptr.h"
+#ifdef BETAVERSION
+#include "bscore/bstarrayalg.h"
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -153,6 +156,21 @@ template hkbStateMachine::StateInfo *const & hkArrayBase<hkbStateMachine::StateI
 template hkbBehaviorGraph::StateMachineInfo & hkArrayBase<hkbBehaviorGraph::StateMachineInfo>::operator[](int);
 template hkbBehaviorGraph::StateMachineInfo const & hkArrayBase<hkbBehaviorGraph::StateMachineInfo>::operator[](int) const;
 template hkRefPtr<hkbGenerator>::operator hkbGenerator *() const;
+template BShkbGlobalTransitionData * BSTSmartPointer<BShkbGlobalTransitionData, ::BSTSmartPointerHavokRefCount>::operator->() const;
+template hkbAnimationBindingWithTriggers * BSTSmartPointer<hkbAnimationBindingWithTriggers, ::BSTSmartPointerHavokRefCount>::operator->() const;
+template hkbBehaviorGraph::GlobalTransitionData * hkRefPtr<hkbBehaviorGraph::GlobalTransitionData>::operator->() const;
+template hkaAnimation * hkRefPtr<hkaAnimation>::operator->() const;
+template hkaAnimationBinding * hkRefPtr<hkaAnimationBinding>::operator->() const;
+template hkbStateMachine * hkRefPtr<hkbStateMachine>::operator->() const;
+template hkbSymbolIdMap * hkRefPtr<hkbSymbolIdMap>::operator->() const;
+template BSTEventSink<BSSubGraphActivationUpdate> *& BSTArrayIterator<BSTEventSink<BSSubGraphActivationUpdate> *>::operator*() const;
+template unsigned int & BSTObjectArena<unsigned int, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
+template BShkbAnimationGraph *& BSTObjectArena<BShkbAnimationGraph *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
+template BSTArrayIterator<BSTEventSink<BSSubGraphActivationUpdate> *> & BSTArrayIterator<BSTEventSink<BSSubGraphActivationUpdate> *>::operator++();
+template BSTScatterTableBase<BSTScatterTableTraits<unsigned short, hkbStateMachine *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, hkbStateMachine *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<unsigned short, hkbStateMachine *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, hkbStateMachine *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();
+template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTSmartPointer<hkbAnimationBindingWithTriggers, ::BSTSmartPointerHavokRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<hkbAnimationBindingWithTriggers, ::BSTSmartPointerHavokRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTSmartPointer<hkbAnimationBindingWithTriggers, ::BSTSmartPointerHavokRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<hkbAnimationBindingWithTriggers, ::BSTSmartPointerHavokRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();
+template BSTObjectArena<unsigned int, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<unsigned int, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
+template BSTObjectArena<BShkbAnimationGraph *, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BShkbAnimationGraph *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
 template hkbAnimationBindingWithTriggers * BSTSmartPointerHavokRefCount<hkbAnimationBindingWithTriggers>::Acquire(hkbAnimationBindingWithTriggers *);
 template unsigned int BSTObjectArena<unsigned int, BSTObjectArenaScrapAlloc, 32>::Add(unsigned int const &);
 template unsigned int BSTObjectArena<hkRefPtr<hkbBehaviorGraph::GlobalTransitionData>, BSTObjectArenaHeapAlloc, 256>::Add(hkRefPtr<hkbBehaviorGraph::GlobalTransitionData> const &);
@@ -280,6 +298,7 @@ template hkbGenerator * hkRefPtr<hkbGenerator>::val() const;
 template hkbStateMachine * hkRefPtr<hkbStateMachine>::val() const;
 
 #ifdef BETAVERSION
+template bool IsInObjectArena<unsigned int, ArrayEqualFunctor<unsigned int, unsigned int>, BSTObjectArenaScrapAlloc, unsigned int, 32>(BSTObjectArena<unsigned int, BSTObjectArenaScrapAlloc, 32> const &, unsigned int const &, ArrayEqualFunctor<unsigned int, unsigned int> const &);
 template bool IsInObjectArena<unsigned int, BSTObjectArenaScrapAlloc, unsigned int, 32>(BSTObjectArena<unsigned int, BSTObjectArenaScrapAlloc, 32> const &, unsigned int const &);
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned short, hkbStateMachine *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, hkbStateMachine *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned short, hkbStateMachine *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned short, hkbStateMachine *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTSmartPointer<hkbAnimationBindingWithTriggers, ::BSTSmartPointerHavokRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<hkbAnimationBindingWithTriggers, ::BSTSmartPointerHavokRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSFixedString, BSTSmartPointer<hkbAnimationBindingWithTriggers, ::BSTSmartPointerHavokRefCount>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, BSTSmartPointer<hkbAnimationBindingWithTriggers, ::BSTSmartPointerHavokRefCount>, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);

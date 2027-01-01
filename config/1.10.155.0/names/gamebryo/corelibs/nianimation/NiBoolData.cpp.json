@@ -10,11 +10,8 @@
 "?NiRefObject_ms_uiObjects@f4m_141c33810@@3JC": "?ms_uiObjects@NiRefObject@@0IA"
 },
 "3": {
-"??0Base_FUN_141b94ee0@f4m_141c33b10@@QEAA@XZ": "??0NiObject@@IEAA@XZ",
-"??0NiBoolData@f4m_141c33b10@@QEAA@XZ": "??0NiBoolData@@QEAA@XZ",
 "??0NiObject_FUN_141b94ee0@f4m_141c33750@@QEAA@XZ": "??0NiObject@@IEAA@XZ",
 "??_7NiBoolData@f4m_141c33750@@6B@": "??_7NiBoolData@@6B@",
-"??_7NiBoolData@f4m_141c33b10@@6B@": "??_7NiBoolData@@6B@",
 "?DAT_1438cc980@f4m_141c33750@@3DA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cc980@f4m_141c33bc0@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cc980@f4m_141c33c50@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
@@ -52,8 +49,6 @@
 "?ReplaceAnim@NiBoolData@f4m_141c33500@@QEAAXPEAVNiBoolKey@2@IW4KeyType@NiAnimationKey@2@@Z": "?ReplaceAnim@NiBoolData@@QEAAXPEAVNiBoolKey@@IW4KeyType@NiAnimationKey@@@Z",
 "?etMemContextS@f4m_141c33750@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "?init_ms_RTTI@f4m_142af1570@@YAXXZ": "`dynamic initializer for 'NiBoolData::ms_RTTI''",
-"?slot0@Base_FUN_141b94ee0@f4m_141c33b10@@UEAAXXZ": "??0NiObject@@IEAA@XZ",
-"?slot1@Base_FUN_141b94ee0@f4m_141c33b10@@UEAAXXZ": "??0NiObject@@IEAA@XZ",
 "DAT_145c0b690": "?ms_saves@NiAnimationKey@@1PAP6AXAEAVNiStream@@PEAV1@I@ZA+0xf0",
 "NiAnimationKey_CopySequence": "?CopySequence@NiAnimationKey@@SAXW4KeyContent@1@W4KeyType@1@PEBV1@IMMAEAPEAV1@AEAI@Z",
 "NiBoolData_ReplaceAnim": "?ReplaceAnim@NiBoolData@@QEAAXPEAVNiBoolKey@@IW4KeyType@NiAnimationKey@@@Z",

@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for MainMenu_ModManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace BSPlatform { class __declspec(dllexport) BSBethesdaPlatform; }
 namespace BSPlatform { class __declspec(dllexport) BSUserContent; }
 namespace BSPlatform { class __declspec(dllexport) BSSearchParams; }
 
@@ -15,6 +16,7 @@ namespace BSPlatform { class __declspec(dllexport) BSSearchParams; }
 #include "bscore/bstarrayalg.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsplatform/bsbethesdaplatform.h"
 #include "bsplatform/bsplatformenums.h"
 #include "bsplatform/bsusercontent.h"
 #include "bsresource/bsresourceentrydb.h"
@@ -148,6 +150,26 @@ template ModManager::AsyncModRequest *const & BSTArray<ModManager::AsyncModReque
 template ModManager::DownloadImageRequest *const & BSTArray<ModManager::DownloadImageRequest *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSStringT<char, -1, ::DynamicMemoryManagementPol> const & BSTArray<BSStringT<char, -1, ::DynamicMemoryManagementPol>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSPlatform::BSUserContent & BSTArray<BSPlatform::BSUserContent, BSTArrayHeapAllocator>::operator[](unsigned int);
+template BSStringT<char, -1, ::DynamicMemoryManagementPol> * BSTArrayIterator<BSStringT<char, -1, ::DynamicMemoryManagementPol>>::operator->() const;
+template BSPlatform::BSUserContent * BSTArrayIterator<BSPlatform::BSUserContent>::operator->() const;
+template BSPlatform::BSUserContent const & BSTArrayConstIterator<BSPlatform::BSUserContent>::operator*() const;
+template BSPlatform::BSUserContent::ReleaseNote const & BSTArrayConstIterator<BSPlatform::BSUserContent::ReleaseNote>::operator*() const;
+template BSPlatform::BNetPlatform const & BSTArrayConstIterator<BSPlatform::BNetPlatform>::operator*() const;
+template BSPlatform::BSUserContent::DLC const & BSTArrayConstIterator<BSPlatform::BSUserContent::DLC>::operator*() const;
+template ModManager::AsyncModRequest *& BSTArrayIterator<ModManager::AsyncModRequest *>::operator*() const;
+template ModManager::DownloadImageRequest *& BSTArrayIterator<ModManager::DownloadImageRequest *>::operator*() const;
+template BSStringT<char, -1, ::DynamicMemoryManagementPol> & BSTArrayIterator<BSStringT<char, -1, ::DynamicMemoryManagementPol>>::operator*() const;
+template BSPlatform::BSUserContent & BSTArrayIterator<BSPlatform::BSUserContent>::operator*() const;
+template BSPlatform::BSUserContent::DLC & BSTArrayIterator<BSPlatform::BSUserContent::DLC>::operator*() const;
+template BSTArrayConstIterator<BSPlatform::BSUserContent> & BSTArrayConstIterator<BSPlatform::BSUserContent>::operator++();
+template BSTArrayConstIterator<BSPlatform::BSUserContent::ReleaseNote> & BSTArrayConstIterator<BSPlatform::BSUserContent::ReleaseNote>::operator++();
+template BSTArrayConstIterator<BSPlatform::BNetPlatform> & BSTArrayConstIterator<BSPlatform::BNetPlatform>::operator++();
+template BSTArrayConstIterator<BSPlatform::BSUserContent::DLC> & BSTArrayConstIterator<BSPlatform::BSUserContent::DLC>::operator++();
+template BSTArrayIterator<ModManager::AsyncModRequest *> & BSTArrayIterator<ModManager::AsyncModRequest *>::operator++();
+template BSTArrayIterator<ModManager::DownloadImageRequest *> & BSTArrayIterator<ModManager::DownloadImageRequest *>::operator++();
+template BSTArrayIterator<BSStringT<char, -1, ::DynamicMemoryManagementPol>> & BSTArrayIterator<BSStringT<char, -1, ::DynamicMemoryManagementPol>>::operator++();
+template BSTArrayIterator<BSPlatform::BSUserContent> & BSTArrayIterator<BSPlatform::BSUserContent>::operator++();
+template BSTArrayIterator<BSPlatform::BSUserContent::DLC> & BSTArrayIterator<BSPlatform::BSUserContent::DLC>::operator++();
 template BSContainer::ForEachResult BSContainer::ArrayElementDeleter<ModManager::AsyncModRequest>::operator()(ModManager::AsyncModRequest *);
 template bool ArrayEqualFunctor<ModManager::DownloadImageRequest *, ModManager::DownloadImageRequest *>::operator()(ModManager::DownloadImageRequest *const &, ModManager::DownloadImageRequest *const &) const;
 template bool ArrayEqualFunctor<BSStringT<char, -1, ::DynamicMemoryManagementPol>, BSStringT<char, -1, ::DynamicMemoryManagementPol>>::operator()(BSStringT<char, -1, ::DynamicMemoryManagementPol> const &, BSStringT<char, -1, ::DynamicMemoryManagementPol> const &) const;

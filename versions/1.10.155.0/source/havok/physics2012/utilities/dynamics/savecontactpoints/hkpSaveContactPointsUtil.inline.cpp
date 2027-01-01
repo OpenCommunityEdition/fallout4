@@ -9,6 +9,7 @@
 #endif
 
 #ifdef BETAVERSION
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
 template hkArray<hkContactPoint, hkContainerHeapAllocator>::hkArray();
 template hkArrayBase<hkContactPoint>::hkArrayBase();
 template hkArray<hkContactPoint, hkContainerHeapAllocator>::~hkArray();

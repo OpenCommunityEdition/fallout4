@@ -619,22 +619,6 @@ void* NiPSysTurbulenceFieldModifier_scalar_deleting_destructor(void* apArg1, int
 }
 }   // namespace f4m_141c7ba50
 
-// @f4 0x141c7bab0
-// NiPSysTurbulenceFieldModifier::SetFrequency   nipsysturbulencefieldmodifier.inl:21
-namespace f4m_141c7bac0 {
-void NiPSysTurbulenceFieldModifier_SetFrequency(uint64_t arg1, float arg2)
-{
-    const float value1 = 9.99999975e-05f;
-    *reinterpret_cast<float*>(arg1 + 0x50) = arg2;
-    if (!(arg2 >= value1)) {
-        *reinterpret_cast<uint32_t*>(arg1 + 0x54) = 0x461c4000;
-    } else {
-        const float value221 = 1.0f;
-        *reinterpret_cast<float*>(arg1 + 0x54) = (value221 / arg2);
-    }
-}
-}   // namespace f4m_141c7bac0
-
 // @f4 0x142af3e00
 // `dynamic initializer for 'NiPSysTurbulenceFieldModifier::ms_RTTI''   nipsysturbulencefieldmodifier.cpp:21
 namespace f4m_142af3e10 {

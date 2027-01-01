@@ -1,8 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSIdleInputWatcher.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSInputEventReceiver;
 struct __declspec(dllexport) IdleInputEvent;
 class __declspec(dllexport) BSIdleInputWatcher;
 class __declspec(dllexport) InputEvent;
+class __declspec(dllexport) MenuOpenCloseEvent;
 class __declspec(dllexport) Movie;
 
 #include "bscore/bstarray.h"
@@ -10,6 +12,7 @@ class __declspec(dllexport) Movie;
 #include "bscore/bstevent.h"
 #include "bscore/bstsingleton.h"
 #include "bsdevices/bsinputevent.h"
+#include "bsmenu/ui.h"
 #include "bsmovie/movieplayer.h"
 #include "game/interface/bsidleinputwatcher.h"
 
@@ -34,6 +37,8 @@ template BSTSingletonSDMBase<BSTSDMTraits<BSIdleInputWatcher, BSTSingletonSDMOpS
 template BSTSingletonSDMOpStaticBuffer<BSIdleInputWatcher>::~BSTSingletonSDMOpStaticBuffer();
 template bool BSTArrayConstIterator<BSTEventSink<IdleInputEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<IdleInputEvent> *> const &) const;
 template BSTEventSink<IdleInputEvent> *const & BSTArray<BSTEventSink<IdleInputEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<IdleInputEvent> *& BSTArrayIterator<BSTEventSink<IdleInputEvent> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<IdleInputEvent> *> & BSTArrayIterator<BSTEventSink<IdleInputEvent> *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<IdleInputEvent> *, BSTEventSink<IdleInputEvent> *>::operator()(BSTEventSink<IdleInputEvent> *const &, BSTEventSink<IdleInputEvent> *const &) const;
 template unsigned int BSTArray<BSTEventSink<IdleInputEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<IdleInputEvent> *const &);
 template unsigned int BSTArray<BSTEventSink<IdleInputEvent> *, BSTArrayHeapAllocator>::AddUninitialized();

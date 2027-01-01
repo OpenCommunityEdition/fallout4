@@ -1,8 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSStream.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) BSStream;
 class __declspec(dllexport) BSNodeReferences;
 class __declspec(dllexport) BSReference;
+class __declspec(dllexport) BSStream;
 #ifdef BETAVERSION
 class __declspec(dllexport) NiStream;
 #endif
@@ -39,6 +39,7 @@ template BSTSmartPointer<NiBinaryStream, ::BSTSmartPointerAutoPtr> const & BSTSm
 template NiPointer<BSNodeReferences> & NiPointer<BSNodeReferences>::operator=(BSNodeReferences *);
 template NiPointer<BSReference> & NiPointer<BSReference>::operator=(BSReference *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<char const *, NiObjectNET *, BSStreamObjectRefMap::KVSPol, BSTScatterTableDefaultHashPolicy<char const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<char const *, NiObjectNET *, BSStreamObjectRefMap::KVSPol>>, 8>>::NoOpPreviousValueFunctor::operator=(NiObjectNET *const &);
+template BSNodeReferences * NiPointer<BSNodeReferences>::operator->() const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<char const *, NiObjectNET *, BSStreamObjectRefMap::KVSPol, BSTScatterTableDefaultHashPolicy<char const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<char const *, NiObjectNET *, BSStreamObjectRefMap::KVSPol>>, 8>>::AlwaysMatchExtractValueFunctor::operator()(char const *const &, NiObjectNET *const &) const;
 template NiBinaryStream * BSTSmartPointerAutoPtr<NiBinaryStream>::Acquire(NiBinaryStream *&);
 template BSNodeReferences * NiPointer<BSNodeReferences>::Acquire(BSNodeReferences *);

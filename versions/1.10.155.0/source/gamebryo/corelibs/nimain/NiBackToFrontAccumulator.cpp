@@ -6,6 +6,14 @@
 void NiBackToFrontAccumulator::FinishAccumulating() {
 }
 
+namespace CreateNS_NiBackToFrontAccumulator {
+
+NiObject *Create() {
+    return NiBackToFrontAccumulator::CreateObject();
+}
+
+}  // namespace CreateNS_NiBackToFrontAccumulator
+
 void NiBackToFrontAccumulator::LoadBinary(NiStream &kStream) {
     NiAccumulator::LoadBinary(kStream);
 }

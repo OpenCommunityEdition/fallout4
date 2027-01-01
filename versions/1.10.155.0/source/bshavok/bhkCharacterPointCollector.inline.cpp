@@ -5,6 +5,13 @@
 #include "bscore/bstarray.h"
 #include "bshavok/bhkcharacterpointcollector.h"
 #include "bshavok/bhknpcollisionobject.h"
+#include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/physics/physics/collide/query/hknpcollisionresult.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template void BSTArray<bhkCharacterPointCollector::CollisionData, BSTAlignedHeapArrayAllocator<16>::Allocator>::ConstructItems<bhkCharacterPointCollector::CollisionData const &>(unsigned int, unsigned int, bhkCharacterPointCollector::CollisionData const &);
 template BSContainer::ForEachResult BSTArray<bhkCharacterPointCollector::CollisionData, BSTAlignedHeapArrayAllocator<16>::Allocator>::ForEach<bhkCharacterPointCollector::CollisionHandlerFunc>(bhkCharacterPointCollector::CollisionHandlerFunc &);
@@ -20,6 +27,10 @@ template BSTArrayIterator<bhkCharacterPointCollector::CollisionData> const & BST
 template bool BSTArrayConstIterator<bhkCharacterPointCollector::CollisionData>::operator!=(BSTArrayConstIterator<bhkCharacterPointCollector::CollisionData> const &) const;
 template bhkCharacterPointCollector::CollisionData & BSTArray<bhkCharacterPointCollector::CollisionData, BSTAlignedHeapArrayAllocator<16>::Allocator>::operator[](unsigned int);
 template bhkCharacterPointCollector::CollisionData const & BSTArray<bhkCharacterPointCollector::CollisionData, BSTAlignedHeapArrayAllocator<16>::Allocator>::operator[](unsigned int) const;
+template bhkCharacterPointCollector::CollisionData const & BSTArrayConstIterator<bhkCharacterPointCollector::CollisionData>::operator*() const;
+template bhkCharacterPointCollector::CollisionData & BSTArrayIterator<bhkCharacterPointCollector::CollisionData>::operator*() const;
+template BSTArrayConstIterator<bhkCharacterPointCollector::CollisionData> & BSTArrayConstIterator<bhkCharacterPointCollector::CollisionData>::operator++();
+template BSTArrayIterator<bhkCharacterPointCollector::CollisionData> & BSTArrayIterator<bhkCharacterPointCollector::CollisionData>::operator++();
 template unsigned int BSTArray<bhkCharacterPointCollector::CollisionData, BSTAlignedHeapArrayAllocator<16>::Allocator>::Add(bhkCharacterPointCollector::CollisionData const &);
 template unsigned int BSTArray<bhkCharacterPointCollector::CollisionData, BSTAlignedHeapArrayAllocator<16>::Allocator>::AddUninitialized();
 template void BSTArray<bhkCharacterPointCollector::CollisionData, BSTAlignedHeapArrayAllocator<16>::Allocator>::Clear(bool);
@@ -30,7 +41,14 @@ template void BSTArray<bhkCharacterPointCollector::CollisionData, BSTAlignedHeap
 template BSTArrayIterator<bhkCharacterPointCollector::CollisionData> BSTArray<bhkCharacterPointCollector::CollisionData, BSTAlignedHeapArrayAllocator<16>::Allocator>::RemoveAt(BSTArrayIterator<bhkCharacterPointCollector::CollisionData>);
 template BSTArrayIterator<bhkCharacterPointCollector::CollisionData> BSTArray<bhkCharacterPointCollector::CollisionData, BSTAlignedHeapArrayAllocator<16>::Allocator>::RemoveFast(BSTArrayIterator<bhkCharacterPointCollector::CollisionData>);
 template void BSTArray<bhkCharacterPointCollector::CollisionData, BSTAlignedHeapArrayAllocator<16>::Allocator>::RemoveFast(unsigned int, unsigned int);
+template hknpCollisionResult & hkArrayBase<hknpCollisionResult>::_expandOne(hkMemoryAllocator &);
 template BSTArrayIterator<bhkCharacterPointCollector::CollisionData> BSTArray<bhkCharacterPointCollector::CollisionData, BSTAlignedHeapArrayAllocator<16>::Allocator>::begin();
 template BSTArrayConstIterator<bhkCharacterPointCollector::CollisionData> BSTArray<bhkCharacterPointCollector::CollisionData, BSTAlignedHeapArrayAllocator<16>::Allocator>::begin() const;
 template BSTArrayIterator<bhkCharacterPointCollector::CollisionData> BSTArray<bhkCharacterPointCollector::CollisionData, BSTAlignedHeapArrayAllocator<16>::Allocator>::end();
 template BSTArrayConstIterator<bhkCharacterPointCollector::CollisionData> BSTArray<bhkCharacterPointCollector::CollisionData, BSTAlignedHeapArrayAllocator<16>::Allocator>::end() const;
+template hknpCollisionResult & hkArray<hknpCollisionResult, hkContainerHeapAllocator>::expandOne();
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+#endif

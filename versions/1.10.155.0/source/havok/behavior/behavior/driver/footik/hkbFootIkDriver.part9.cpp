@@ -950,25 +950,6 @@ const hkQsTransformf& hkaPose::getBoneLocalSpace(int boneIdx) const
 }
 }   // namespace f4m_141729cc0
 
-// @f4 0x141729f50
-// hkbCharacter::getCapabilities   hkbcharacter.inl:60
-namespace f4m_141729f60 {
-void hkbCharacter_clearUnsupportedBits(void* object, unsigned int* flags, void* extra);
-
-struct Object_141729f60 {
-    char unk00[0xd4];
-    unsigned int flags;  // d4
-};
-
-// src: reasoned; the flags after hkbCharacter_clearUnsupportedBits updates a copy. Name unknown.
-unsigned int hkbCharacter_getCapabilities(Object_141729f60* object)
-{
-    unsigned int flags = object->flags;
-    hkbCharacter_clearUnsupportedBits(object, &flags, 0);
-    return flags;
-}
-}   // namespace f4m_141729f60
-
 // @f4 0x14172a010
 // hkbCharacter::isCapableOf   hkbcharacter.inl:69
 namespace f4m_14172a020 {

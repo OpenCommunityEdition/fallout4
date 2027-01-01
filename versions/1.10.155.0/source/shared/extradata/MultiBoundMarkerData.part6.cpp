@@ -237,39 +237,6 @@ void RefHolder140::BSMultiBoundNode_SetMultiBound(NiRefObject* object)
 }
 }   // namespace f4m_1400dfdc0
 
-// @f4 0x1400dfe00
-// BSMultiBound::SetShape   bsmultibound.h:63
-namespace f4m_1400dfe00 {
-struct RefCounted
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    long refCount;
-};
-
-struct Holder
-{
-    uint8_t unknown000[0x18];
-    RefCounted* current;
-};
-
-void BSMultiBound_SetShape(Holder* holder, RefCounted* object)
-{
-    RefCounted* previous = holder->current;
-    if (previous != object)
-    {
-        if (object != NULL)
-            _InterlockedIncrement(&object->refCount);
-        holder->current = object;
-        if (previous != NULL)
-        {
-            if (_InterlockedDecrement(&previous->refCount) == 0)
-                previous->unknown008();
-        }
-    }
-}
-}   // namespace f4m_1400dfe00
-
 // @f4 0x1429a7700
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_1429a7710 {

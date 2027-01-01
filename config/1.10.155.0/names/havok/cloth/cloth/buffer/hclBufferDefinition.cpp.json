@@ -12,7 +12,6 @@
 "?hclBufferDefinition_checkBufferValidity@f4m_141f804a0@@YAPEAUObject2@1@PEAUObject3@1@PEIAU21@PEAUObject@1@@Z": "?checkBufferValidity@hclBufferDefinition@@UEBA?AVhkBool@@PEBVhclBuffer@@@Z",
 "?hclBufferDefinition_ctor@f4m_141f80440@@YAPEAUObject@1@PEAU21@@Z": "??0hclBufferDefinition@@QEAA@XZ",
 "?hclBufferLayout_ctor@f4m_141f80440@@YAXPEAX@Z": "??0hclBufferLayout@@QEAA@XZ",
-"?hclBufferUsage_areTrianglesRead@f4m_141f80790@@YAPEAUArg1@1@PEAUObject@1@PEAU21@@Z": "?areTrianglesRead@hclBufferUsage@@QEBA?AVhkBool@@XZ",
 "?hclBufferUsage_isComponentUsed@Flags_141f807a0@f4m_141f807a0@@QEBA?AUBool_141f807a0@2@H@Z": "?isComponentUsed@hclBufferUsage@@QEBA?AVhkBool@@W4Component@1@@Z",
 "?hkEnum_operator_enum_hclBufferLayout_TriangleFormat@f4m_141f80780@@YAEPEBE@Z": "??B?$hkEnum@W4TriangleFormat@hclBufferLayout@@E@@QEBA?AW4TriangleFormat@hclBufferLayout@@XZ",
 "?hkMath_max2@f4m_141f80770@@YAIII@Z": "hkMath::max2<unsigned int,unsigned int>",

@@ -16,7 +16,7 @@ unsigned short NiMultiTargetTransformController::GetInterpolatorCount() const {
     return m_usNumInterps;
 }
 
-const char * NiMultiTargetTransformController::GetInterpolatorID(unsigned short usIndex) {
+const char *NiMultiTargetTransformController::GetInterpolatorID(unsigned short usIndex) {
     return m_ppkTargets[usIndex]->GetName().QString();
 }
 
@@ -24,14 +24,14 @@ unsigned short NiMultiTargetTransformController::GetInterpolatorIndex(const char
     if (!pcID)
         return INVALID_INDEX;
     for (unsigned short us = 0; us < m_usNumInterps; ++us) {
-        NiAVObject * target = m_ppkTargets[us];
-        if (target && strcmp(target->GetName().QString(), pcID) == 0)
+        NiAVObject *target = m_ppkTargets[us];
+        if (target && !strcmp(target->GetName().QString(), pcID))
             return us;
     }
     return INVALID_INDEX;
 }
 
-NiInterpolator * NiMultiTargetTransformController::GetInterpolator(unsigned short usIndex) const {
+NiInterpolator *NiMultiTargetTransformController::GetInterpolator(unsigned short usIndex) const {
     return &m_pkBlendInterps[usIndex];
 }
 
@@ -41,16 +41,16 @@ void NiMultiTargetTransformController::SetInterpolator(NiInterpolator *pkInterpo
 void NiMultiTargetTransformController::SynchronizePoseInterpolator(NiInterpolator *pkMultiTransform, unsigned short usIndex) {
 }
 
-NiBlendInterpolator * NiMultiTargetTransformController::CreateBlendInterpolator(unsigned short usIndex, bool bManagerControlled,
+NiBlendInterpolator *NiMultiTargetTransformController::CreateBlendInterpolator(unsigned short usIndex, bool bManagerControlled,
     bool bAccumulateAnimations, float fWeightThreshold, unsigned char ucArraySize) const {
     return &m_pkBlendInterps[usIndex];
 }
 
 bool NiMultiTargetTransformController::TargetIsRequiredType() const {
-    NiObjectNET * child = m_pkTarget;
+    NiObjectNET *child = m_pkTarget;
     if (!child)
         return false;
-    NiRTTI * pkTmp = const_cast<NiRTTI *>(child->GetRTTI());
+    NiRTTI *pkTmp = const_cast<NiRTTI *>(child->GetRTTI());
     if (!pkTmp)
         return false;
     do {
@@ -63,7 +63,7 @@ bool NiMultiTargetTransformController::TargetIsRequiredType() const {
 
 namespace CreateNS_NiMultiTargetTransformController {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiMultiTargetTransformController::CreateObject();
 }
 
@@ -71,4 +71,13 @@ NiObject * Create() {
 
 bool NiMultiTargetTransformController::RegisterStreamables(NiStream &kStream) {
     return NiInterpController::RegisterStreamables(kStream);
+}
+
+unsigned short NiMultiTargetTransformController::GetInterpolatorIndexFx(const BSFixedString &arName) const {
+    for (unsigned short us = 0; us < m_usNumInterps; ++us) {
+        NiAVObject *target = m_ppkTargets[us];
+        if (target && operator==(target->GetName(), arName))
+            return us;
+    }
+    return INVALID_INDEX;
 }

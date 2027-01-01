@@ -1711,34 +1711,6 @@ extern "C" Cls_140f35d80* MovementControllerActiveSetDescription_Description_cto
 }
 }   // namespace f4m_140f35d80
 
-// @f4 0x140f36b60
-// MovementControllerActiveSetDescription::Description::Description   movementcontrollerdescription.h:93
-namespace f4m_140f36b70 {
-struct Part_141b41d70
-{
-    void* a;
-};
-
-Part_141b41d70* BSFixedString_ctor(Part_141b41d70* self, const Part_141b41d70* src);
-
-struct Pair_140f36b70
-{
-    Part_141b41d70 first;   // 0x00
-    Part_141b41d70 second;  // 0x08
-    void* field10;          // 0x10
-    uint32_t field18;       // 0x18
-};
-
-Pair_140f36b70* MovementControllerActiveSetDescription_Description_ctor_4(Pair_140f36b70* self, const Pair_140f36b70* src)
-{
-    BSFixedString_ctor(&self->first, &src->first);
-    BSFixedString_ctor(&self->second, &src->second);
-    self->field10 = src->field10;
-    self->field18 = src->field18;
-    return self;
-}
-}   // namespace f4m_140f36b70
-
 // @f4 0x140f36ba0
 // MovementControllerActiveSetDescription::MovementControllerActiveSetDescription
 namespace f4m_140f36bb0 {

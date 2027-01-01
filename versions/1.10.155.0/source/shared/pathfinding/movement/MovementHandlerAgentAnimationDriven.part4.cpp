@@ -688,54 +688,6 @@ Object* MovementHandlerAgentAnimationDriven_StateData_ctor(Object* apThis)
 }
 }   // namespace f4m_140281cb0
 
-// @f4 0x140282110
-// MovementHandlerAgentAnimationDriven::`scalar deleting destructor'
-namespace f4m_140282120 {
-extern "C" void MovementHandlerAgent_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" char DAT_142c68fa8[];
-extern "C" char DAT_142c69020[];
-extern "C" int DAT_1438cce00;
-extern "C" char DAT_1438cc980[];
-
-struct MovementHandlerAgentAnimationDriven_140282120 {
-    void* vtable0;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* vtable18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    void* unk58;
-};
-
-extern "C" MovementHandlerAgentAnimationDriven_140282120* MovementHandlerAgentAnimationDriven_scalar_deleting_destructor(MovementHandlerAgentAnimationDriven_140282120* self, uint32_t flags)
-{
-    void* vt0 = DAT_142c68fa8;
-    uint32_t f = flags;
-    void* vt18 = DAT_142c69020;
-    MovementHandlerAgentAnimationDriven_140282120* obj = self;
-    self->vtable0 = vt0;
-    self->vtable18 = vt18;
-    if (self->unk58 != nullptr) {
-        self->unk58 = nullptr;
-    }
-    MovementHandlerAgent_dtor(self);
-    if (f & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, DAT_1438cce00 ? (void*)&DAT_1438cce00 : (void*)&DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, obj, false);
-    }
-    return obj;
-}
-}   // namespace f4m_140282120
-
 // @f4 0x1402822d0
 // MovementVector::GetDirection   movementtypes.h:106
 namespace f4m_1402822e0 {

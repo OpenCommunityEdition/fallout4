@@ -1060,24 +1060,6 @@ void NiMatrixStoreTranspose_f(const __m128& x, const __m128& y, const __m128& z,
 }
 }   // namespace f4m_141c95a10
 
-// @f4 0x141c95a60
-// BSGraphics::Renderer::QPosAdjust   bsgraphicsrenderer.inl:1401
-namespace f4m_141c95a70 {
-extern __declspec(thread) uint64_t BSGraphics_pCurContext;
-extern uint64_t BSGraphics_pDefaultContext;
-
-uint64_t BSGraphics_Renderer_QPosAdjust()
-{
-    const uint64_t value241 = BSGraphics_pCurContext;
-    if (value241 != 0) {
-        return (value241 + 0x2220);
-    } else {
-        const uint64_t value331 = BSGraphics_pDefaultContext;
-        return (value331 + 0x2220);
-    }
-}
-}   // namespace f4m_141c95a70
-
 // @f4 0x141c95a90
 // DirectX::XMStoreFloat4x4   directxmathconvert.inl:1879
 namespace f4m_141c95aa0 {

@@ -10,6 +10,7 @@ class __declspec(dllexport) QuickContainerStateRequiresUpdate;
 class __declspec(dllexport) RolloverSuppressedEvent;
 namespace nsUIDebug { class __declspec(dllexport) UIDebugLogger_NoOp; }
 class __declspec(dllexport) MultiActivateManager;
+class __declspec(dllexport) MenuModeChangeEvent;
 class __declspec(dllexport) PlayerCharacter;
 class __declspec(dllexport) ButtonEvent;
 
@@ -429,6 +430,27 @@ template MultiActivateManager::ButtonInfo & BSTArray<MultiActivateManager::Butto
 template InventoryItemDisplayData & BSTArray<InventoryItemDisplayData, BSTSmallArrayHeapAllocator<120>>::operator[](unsigned int);
 template InventoryUserUIInterfaceEntry & BSTArray<InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator>::operator[](unsigned int);
 template InventoryUserUIInterfaceEntry const & BSTArray<InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template InventoryItemDisplayData const & BSTArrayConstIterator<InventoryItemDisplayData>::operator*() const;
+template BSTEventSink<InvInterfaceStateChangeEvent> *& BSTArrayIterator<BSTEventSink<InvInterfaceStateChangeEvent> *>::operator*() const;
+template BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent>> *>::operator*() const;
+template BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>> *>::operator*() const;
+template BSTEventSink<BlockPipboyOpeningEvent> *& BSTArrayIterator<BSTEventSink<BlockPipboyOpeningEvent> *>::operator*() const;
+template BSTEventSink<QuickContainerStateEvent> *& BSTArrayIterator<BSTEventSink<QuickContainerStateEvent> *>::operator*() const;
+template BSTEventSink<QuickContainerStateRequiresUpdate> *& BSTArrayIterator<BSTEventSink<QuickContainerStateRequiresUpdate> *>::operator*() const;
+template BSTEventSink<RolloverSuppressedEvent> *& BSTArrayIterator<BSTEventSink<RolloverSuppressedEvent> *>::operator*() const;
+template BSTTuple<BGSInventoryItem::Stack const *, BSTSmallArray<unsigned short, 4>> & BSTArrayIterator<BSTTuple<BGSInventoryItem::Stack const *, BSTSmallArray<unsigned short, 4>>>::operator*() const;
+template InventoryUserUIInterfaceEntry & BSTArrayIterator<InventoryUserUIInterfaceEntry>::operator*() const;
+template OpenContainerMenuMessage & std::unique_ptr<OpenContainerMenuMessage, std::default_delete<OpenContainerMenuMessage>>::operator*() const;
+template BSTArrayConstIterator<InventoryItemDisplayData> & BSTArrayConstIterator<InventoryItemDisplayData>::operator++();
+template BSTArrayIterator<BSTEventSink<InvInterfaceStateChangeEvent> *> & BSTArrayIterator<BSTEventSink<InvInterfaceStateChangeEvent> *>::operator++();
+template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent>> *>::operator++();
+template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>> *>::operator++();
+template BSTArrayIterator<BSTEventSink<BlockPipboyOpeningEvent> *> & BSTArrayIterator<BSTEventSink<BlockPipboyOpeningEvent> *>::operator++();
+template BSTArrayIterator<BSTEventSink<QuickContainerStateEvent> *> & BSTArrayIterator<BSTEventSink<QuickContainerStateEvent> *>::operator++();
+template BSTArrayIterator<BSTEventSink<QuickContainerStateRequiresUpdate> *> & BSTArrayIterator<BSTEventSink<QuickContainerStateRequiresUpdate> *>::operator++();
+template BSTArrayIterator<BSTEventSink<RolloverSuppressedEvent> *> & BSTArrayIterator<BSTEventSink<RolloverSuppressedEvent> *>::operator++();
+template BSTArrayIterator<BSTTuple<BGSInventoryItem::Stack const *, BSTSmallArray<unsigned short, 4>>> & BSTArrayIterator<BSTTuple<BGSInventoryItem::Stack const *, BSTSmallArray<unsigned short, 4>>>::operator++();
+template BSTArrayIterator<InventoryUserUIInterfaceEntry> & BSTArrayIterator<InventoryUserUIInterfaceEntry>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<InvInterfaceStateChangeEvent> *, BSTEventSink<InvInterfaceStateChangeEvent> *>::operator()(BSTEventSink<InvInterfaceStateChangeEvent> *const &, BSTEventSink<InvInterfaceStateChangeEvent> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<OpenContainerMenuEventData> *, BSTEventSink<OpenContainerMenuEventData> *>::operator()(BSTEventSink<OpenContainerMenuEventData> *const &, BSTEventSink<OpenContainerMenuEventData> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<BlockPipboyOpeningEvent>> *, BSTEventSink<BSTValueRequestEvent<BlockPipboyOpeningEvent>> *>::operator()(BSTEventSink<BSTValueRequestEvent<BlockPipboyOpeningEvent>> *const &, BSTEventSink<BSTValueRequestEvent<BlockPipboyOpeningEvent>> *const &) const;

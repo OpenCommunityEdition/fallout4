@@ -1710,45 +1710,6 @@ void DefaultEdgeCollapseInterface::bind(hkgpIndexedMeshDefinitions::Edge e0, hkg
 }
 }   // namespace f4m_14197c560
 
-// @f4 0x14197c560
-// hkgpTopology::Edge<hkgpIndexedMeshDefinitions::Edge,hkgpIndexedMeshDefinitions::Vertex,hkgpIndexedMeshDefinitions::Triangle,hkgpIndexedMeshDefinitions::Vertex *>::canBind   hkgptopology.h:183
-namespace f4m_14197c570 {
-struct FieldTable_14197c570
-{
-    uint64_t unk00;         
-    uint64_t unk08;         
-    uint64_t values[1];     
-};
-
-struct FieldHolder_14197c570
-{
-    FieldTable_14197c570* table;    
-    int32_t index;                  
-};
-
-bool hkgpTopology_Edge_canBind(FieldHolder_14197c570* left, FieldHolder_14197c570* right)
-{
-    FieldTable_14197c570* rightTable = right->table;
-    if (rightTable != 0)
-    {
-        int rightIndex = right->index;
-        int leftIndex = left->index;
-        FieldTable_14197c570* leftTable = left->table;
-        int64_t mask = 9;
-
-        uint32_t rightField = (uint32_t)(mask >> (2 * rightIndex)) & 3;
-        if (leftTable->values[leftIndex] == rightTable->values[rightField])
-        {
-            uint32_t leftField = (uint32_t)(mask >> (2 * leftIndex)) & 3;
-            if (leftTable->values[leftField] == rightTable->values[rightIndex])
-                return true;
-        }
-        return false;
-    }
-    return true;
-}
-}   // namespace f4m_14197c570
-
 // @f4 0x14197c5b0
 // hkGeometryProcessing::HashTable<hkgpIndexedMesh::EdgeMatch,hkContainerHeapAllocator>::clear   hkgeometryprocessing.h:107
 namespace f4m_14197c5c0 {

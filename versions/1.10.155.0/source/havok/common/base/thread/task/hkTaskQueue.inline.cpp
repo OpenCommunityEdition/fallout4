@@ -114,3 +114,8 @@ template void hkMinHeapDefaultOperations<hkTaskQueue::PrioritizedTask>::setIndex
 template struct Emit<void (hkTaskQueue::PrioritizedTask::*)(unsigned char, hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>), &hkTaskQueue::PrioritizedTask::setPriorityAndTaskId>;
 template unsigned char hkHandle<unsigned char, 255, hkTaskQueue::GraphIdDiscriminant>::value() const;
 template unsigned short hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>::value() const;
+
+#ifdef BETAVERSION
+int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
+#endif

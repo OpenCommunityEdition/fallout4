@@ -15,7 +15,7 @@ unsigned short NiTransformInterpolator::GetKeyChannelCount() const {
 }
 
 unsigned int NiTransformInterpolator::GetKeyCount(unsigned short usChannel) const {
-    if (usChannel == 0) {
+    if (!usChannel) {
         if (m_spData)
             return m_spData->GetNumPosKeys();
     } else if (usChannel == 1) {
@@ -27,7 +27,7 @@ unsigned int NiTransformInterpolator::GetKeyCount(unsigned short usChannel) cons
 }
 
 NiAnimationKey::KeyContent NiTransformInterpolator::GetKeyContent(unsigned short usChannel) const {
-    if (usChannel == 0)
+    if (!usChannel)
         return NiAnimationKey::POSKEY;
     if (usChannel == 1)
         return NiAnimationKey::ROTKEY;
@@ -41,7 +41,7 @@ void NiTransformInterpolator::GuaranteeTimeRange(float fStartTime, float fEndTim
 
 namespace CreateNS_NiTransformInterpolator {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiTransformInterpolator::CreateObject();
 }
 

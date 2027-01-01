@@ -76,19 +76,6 @@ void SaveBinary(TextKeyExtraDataSaveView* data, PairStream& stream)
 }
 }   // namespace f4m_141c46b70
 
-// @f4 0x141c46d50
-// NiTextKey::NiTextKey   nitextkey.inl:17
-namespace f4m_141c46d60 {
-void BSFixedString_ctor(void*);
-
-void* NiTextKey_ctor(void* apArg1)
-{
-    void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSFixedString_ctor(ptr);
-    return apArg1;
-}
-}   // namespace f4m_141c46d60
-
 // @f4 0x141c46d70
 // NiTextKeyExtraData::NiTextKeyExtraData   nitextkeyextradata.inl:17
 namespace f4m_141c46d80 {

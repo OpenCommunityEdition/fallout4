@@ -8586,53 +8586,6 @@ bhkTaskSchedule::bhkTaskSchedule(hkTaskGraph& arGraph)
 }
 }   // namespace f4m_141d77490
 
-// @f4 0x141d77620
-// hclBSWorld::hclBSWorld   bhkworld.h:134
-namespace f4m_141d77630 {
-struct hkBool
-{
-    char b;
-};
-
-class BSReadWriteLock
-{
-public:
-    BSReadWriteLock() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
-
-class hclWorld
-{
-public:
-    struct Options
-    {
-        hkBool m_onTheFlyNotifications;
-    };
-
-    hclWorld(const Options& options) throw();
-    virtual ~hclWorld();
-
-    char pad08[0x98];
-};
-
-class hclBSWorld : public hclWorld
-{
-public:
-    hclBSWorld(const Options& options) throw();
-    virtual ~hclBSWorld();
-
-    BSReadWriteLock WorldLock;      // 0xa0
-};
-
-// src: PC_PDB_2019 0x141d77630
-hclBSWorld::hclBSWorld(const Options& options) throw()
-    : hclWorld(options)
-{
-}
-}   // namespace f4m_141d77630
-
 // @f4 0x141d77770
 // hknpBSWorld::hknpBSWorld   bhkworld.h:161
 namespace f4m_141d77780 {
@@ -11358,29 +11311,6 @@ void* bhkWorld_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_141d7a050
 
-// @f4 0x141d7a0a0
-// hclBSWorld::`scalar deleting destructor'
-namespace f4m_141d7a0b0 {
-void hclWorld_dtor(void* object);
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-typedef void (*FreePhysicsStorage)(void*, void*, uint32_t);
-
-// src: RTTI hclBSWorld; REASONED destroys the object and conditionally releases its storage.
-void* DeletehclBSWorld(void* object, uint32_t flags) {
-    hclWorld_dtor(object);
-    if (flags & 1) {
-        uint16_t storedSize = *reinterpret_cast<uint16_t*>(static_cast<unsigned char*>(object) + 0xA);
-        const uint32_t size = storedSize == 0xFFFF ? 168 : storedSize;
-        auto context = static_cast<unsigned char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        void* allocator = *reinterpret_cast<void**>(context + 0x58);
-        auto methods = *static_cast<FreePhysicsStorage**>(allocator);
-        methods[2](allocator, object, size);
-    }
-    return object;
-}
-}   // namespace f4m_141d7a0b0
-
 // @f4 0x141d7a170
 // hknpBSWorld::`scalar deleting destructor'
 namespace f4m_141d7a180 {
@@ -12850,24 +12780,6 @@ int bhkBlockStreamAllocator<2048>::getCapacity() const
 }
 }   // namespace f4m_141d7d800
 
-// @f4 0x141d7d850
-// hclClothData::getClothState   hclclothdata.inl:87
-namespace f4m_141d7d860 {
-// Reasoned: pointer i of the array at 0x58.
-struct FUN_141d7d860_Object
-{
-    void* hclClothData_getClothState(int32_t index) const;
-
-    uint8_t unk00[0x58];
-    void**  items; // 0x58
-};
-
-void* FUN_141d7d860_Object::hclClothData_getClothState(int32_t index) const
-{
-    return items[index];
-}
-}   // namespace f4m_141d7d860
-
 // @f4 0x141d7d870
 // bhkBlockStreamAllocator<2048>::getMaxBytesUsed   bhkmemory.h:318
 namespace f4m_141d7d880 {
@@ -13211,62 +13123,6 @@ int hkSignal2_MemberSlot_matchMethod_4(void* a, void* b, int c)
     return 0;
 }
 }   // namespace f4m_141d7dbd0
-
-// @f4 0x141d7dbe0
-// bhkTrapListener::onBodyAddedSignal   bhkworld.h:872
-namespace f4m_141d7dbf0 {
-// An interface with a function in its fifth virtual slot.
-struct Interface_141d7dbf0
-{
-	virtual void Unk00();
-	virtual void Unk08();
-	virtual void Unk10();
-	virtual void Unk18();
-	virtual void Unk20();  // 20
-};
-
-// A handle passed by value whose destructor does nothing in this build; the callee owns its copy.
-struct Handle_141d7dbf0
-{
-	void* m_object;  // 00
-
-	~Handle_141d7dbf0() {}
-};
-
-// Calls the object's fifth virtual function; the handle argument is unused.
-void bhkTrapListener_onBodyAddedSignal(Interface_141d7dbf0* a_object, Handle_141d7dbf0 a_handle)
-{
-	a_object->Unk20();
-}
-}   // namespace f4m_141d7dbf0
-
-// @f4 0x141d7dbf0
-// bhkTrapListener::onBodyRemovedSignal   bhkworld.h:871
-namespace f4m_141d7dc00 {
-// An interface with a function in its fifth virtual slot.
-struct Interface_141d7dbf0
-{
-	virtual void Unk00();
-	virtual void Unk08();
-	virtual void Unk10();
-	virtual void Unk18();
-	virtual void Unk20();  // 20
-};
-
-// A handle passed by value whose destructor does nothing in this build; the callee owns its copy.
-struct Handle_141d7dbf0
-{
-	void* m_object;  // 00
-
-	~Handle_141d7dbf0() {}
-};
-
-// Calls the object's fourth virtual function; the handle argument is unused.
-void bhkTrapListener_onBodyRemovedSignal(Interface_141d7dbf0* a_object, Handle_141d7dbf0 a_handle)
-{
-	a_object->Unk18();
-}
-}   // namespace f4m_141d7dc00
 
 // @f4 0x141d7dc00
 // hkMultiMap<unsigned int,unsigned int,hkMultiMapOperations<unsigned int>,hkContainerHeapAllocator>::remove   hkmultimap.cxx:416

@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for AnimationObjects.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) TESObjectANIO;
+class __declspec(dllexport) AnimationObjects;
 
 #include "bsanimation/bsanimationstream.h"
 #include "bscore/bstarray.h"
@@ -45,6 +46,10 @@ template bool BSTArrayConstIterator<BSTSmartPointer<AnimationObject, ::BSTSmartP
 template bool BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>::operator!=(AnimationObject const *) const;
 template bool NiPointer<QueuedAnimationObject>::operator!=(QueuedAnimationObject *) const;
 template BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount> & BSTArray<BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::operator[](unsigned int);
+template AnimationObject * BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template QueuedAnimationObject * NiPointer<QueuedAnimationObject>::operator->() const;
+template BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount> & BSTArrayIterator<BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>>::operator*() const;
+template BSTArrayIterator<BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>> & BSTArrayIterator<BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>>::operator++();
 template AnimationObject * BSTSmartPointerIntrusiveRefCount<AnimationObject>::Acquire(AnimationObject *);
 template QueuedAnimationObject * NiPointer<QueuedAnimationObject>::Acquire(QueuedAnimationObject *);
 template unsigned int BSTArray<BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::AddUninitialized();

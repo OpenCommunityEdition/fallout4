@@ -10,8 +10,6 @@
 "4": {
 "?ComputePitch@DirectX@f4m_141d3c360@@YAXW4DXGI_FORMAT@2@_K1AEA_K2K@Z": "?ComputePitch@DirectX@@YAXW4DXGI_FORMAT@@_K1AEA_K2K@Z",
 "?ComputePitch@DirectX@f4m_141d3c910@@YAXW4DXGI_FORMAT@2@_K1AEA_K2K@Z": "?ComputePitch@DirectX@@YAXW4DXGI_FORMAT@@_K1AEA_K2K@Z",
-"?DirectX_Blob_Release@f4m_141d3ce00@@YAXXZ": "?Release@Blob@DirectX@@QEAAXXZ",
-"?DirectX_Blob_dtor@f4m_141d3ce00@@YAXXZ": "??1Blob@DirectX@@QEAA@XZ",
 "?DirectX_Copy24bppScanline@f4m_141d3cd90@@YAXPEAX_KPEBX1@Z": "DirectX::_Copy24bppScanline",
 "?DirectX_CopyPixels@DirectX@f4m_141d3b580@@YAJPEBX_KPEBUImage@12@K@Z": "DirectX::_CopyPixels",
 "?DirectX_CopyPixels@DirectX@f4m_141d3b710@@YAJPEBX_KPEBUImage@12@K@Z": "DirectX::_CopyPixels",

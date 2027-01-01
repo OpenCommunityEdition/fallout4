@@ -1,4 +1,6 @@
 #include "shared/misc/xgamesetting.h"
+#include "shared/tesforms/character/bgskeyword.h"
+#include "shared/tesforms/objects/bgsmod_object.h"
 
 namespace {
 
@@ -25,5 +27,14 @@ SettingT<GameSettingCollection> sRankSuffixXX("sRankSuffixXX", "X+");
 namespace BGSMod { namespace Attachment {
 
 SettingT<GameSettingCollection> iDefaultObjectModKeywordChance("iDefaultObjectModKeywordChance", 50);
+
+void Mod::Reset() {
+    bOptional = false;
+    bChildrenExclusive = false;
+    cTargetFormType = 0;
+    cMaxRank = 0;
+    cLvlsPerTierScaledOffset = 0;
+    cPriority = 0;
+}
 
 }}  // namespace BGSMod::Attachment

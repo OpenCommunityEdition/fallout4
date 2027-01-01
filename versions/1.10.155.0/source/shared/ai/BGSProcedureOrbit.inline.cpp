@@ -30,6 +30,8 @@ template AutoRegisterCreator<BGSProcedureOrbit, BSTCreateFactoryManager<BSFixedS
 template AutoRegisterFactory<BSTDerivedCreator<BGSProcedureOrbit, IProcedure>, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::~AutoRegisterFactory();
 template BSTDerivedCreator<BGSProcedureOrbit, IProcedure>::~BSTDerivedCreator();
 template BSTSmartPointer<PathingRequestFlyOrbit, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
+template PathingRequestFlyOrbit * BSTSmartPointer<PathingRequestFlyOrbit, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template PathingRequestFly & BSTSmartPointer<PathingRequestFly, ::BSTSmartPointerIntrusiveRefCount>::operator*() const;
 template PathingRequestFlyOrbit * BSTSmartPointerIntrusiveRefCount<PathingRequestFlyOrbit>::Acquire(PathingRequestFlyOrbit *);
 template IProcedure * BSTDerivedCreator<BGSProcedureOrbit, IProcedure>::Create() const;
 template void BSTDerivedCreator<BGSProcedureOrbit, IProcedure>::Destroy(IProcedure const *) const;

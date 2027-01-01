@@ -11,6 +11,9 @@
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/visualize/shape/hkdisplaygeometry.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template void hkArrayUtil::destruct<hkDisplayGeometry *>(hkDisplayGeometry **, int, hkTrait::TraitBool<1>);
 template hkMatrix4f * hkAllocateStack<hkMatrix4f>(int, char const *);
@@ -41,3 +44,7 @@ template int hkArrayBase<hkDisplayGeometry *>::getSize() const;
 template void hkArrayBase<hkDisplayGeometry *>::pushBackUnchecked(hkDisplayGeometry *const &);
 template void hkArrayBase<hkDisplayGeometry *>::removeAt(int);
 template hkMatrix4f * hkPadSpu<hkMatrix4f *>::val() const;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+#endif

@@ -233,74 +233,6 @@ void CreateNS_BSNiAlphaPropertyTestRefController_Create(void)
 }
 }   // namespace f4m_1428c6a20
 
-// @f4 0x1428c6a20
-// BSNiAlphaPropertyTestRefController::BSNiAlphaPropertyTestRefController   bsnialphapropertytestrefcontroller.h:33
-namespace f4m_1428c6a30 {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
-// Base constructor of the object.
-void NiFloatInterpController_ctor(ConstructedObject* object);
-
-extern const char DAT_14309d478;
-
-// Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* BSNiAlphaPropertyTestRefController_ctor(ConstructedObject* object)
-{
-    NiFloatInterpController_ctor(object);
-    object->vtable = &DAT_14309d478;
-    return object;
-}
-}   // namespace f4m_1428c6a30
-
-// @f4 0x1428c6a50
-// BSNiAlphaPropertyTestRefController::~BSNiAlphaPropertyTestRefController
-namespace f4m_1428c6a60 {
-struct RefCounted
-{
-	virtual ~RefCounted() {}
-	virtual void DeleteThis() {}
-	long refCount;
-
-	void DecRef()
-	{
-		if ( _InterlockedDecrement( &refCount ) == 0 )
-		{
-			DeleteThis();
-		}
-	}
-};
-
-struct Container
-{
-	uint64_t unk_field_1;
-	uint64_t unk_field_2;
-	uint64_t unk_field_3;
-	uint64_t unk_field_4;
-	uint64_t unk_field_5;
-	uint64_t unk_field_6;
-	uint64_t unk_field_7;
-	uint64_t unk_field_8;
-	uint64_t unk_field_9;
-	RefCounted* refCountedPtr;
-};
-
-extern "C" void NiTimeController_dtor(void* param);
-
-void BSNiAlphaPropertyTestRefController_dtor(Container* container)
-{
-	RefCounted* ptr = container->refCountedPtr;
-	if ( ptr )
-	{
-		ptr->DecRef();
-	}
-	NiTimeController_dtor(container);
-}
-}   // namespace f4m_1428c6a60
-
 // @f4 0x1428c6a80
 // BSNiAlphaPropertyTestRefController::`scalar deleting destructor'
 namespace f4m_1428c6a90 {
@@ -332,20 +264,6 @@ void* BSNiAlphaPropertyTestRefController_scalar_deleting_destructor(void** self,
     return self;
 }
 }   // namespace f4m_1428c6a90
-
-// @f4 0x1428c6af0
-// BSNiAlphaPropertyTestRefController::GetRTTI   bsnialphapropertytestrefcontroller.h:26
-namespace f4m_1428c6b00 {
-class NiRTTI;
-class BSNiAlphaPropertyTestRefController;
-extern const NiRTTI BSNiAlphaPropertyTestRefController_ms_RTTI;
-
-// src: RTTI identifies the receiver of BSNiAlphaPropertyTestRefController_GetRTTI_f. The modding community identifies slot 2 as GetRTTI.
-const NiRTTI* BSNiAlphaPropertyTestRefController_GetRTTI(const BSNiAlphaPropertyTestRefController*)
-{
-    return &BSNiAlphaPropertyTestRefController_ms_RTTI;
-}
-}   // namespace f4m_1428c6b00
 
 // @f4 0x142b4fc10
 // `dynamic initializer for 'BSNiAlphaPropertyTestRefController::ms_RTTI''   bsnialphapropertytestrefcontroller.cpp:20

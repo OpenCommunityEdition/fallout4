@@ -247,17 +247,5 @@
 "BSTSmartPointerPrivate_IfHelperDummy": "?IfHelperDummy@BSTSmartPointerPrivate@@YAXXZ",
 "CullingJob_SubGroup_dtor": "??1SubGroup@CullingJob@@QEAA@XZ",
 "DAT_1458cd038": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPathing@@U?$BSTSingletonSDMOpStaticBuffer@VPathing@@@@@@@@CAAEAPEAVPathing@@XZ@4PEAV3@EA"
-},
-"8": {
-"?NiPointer_op_times@f4m_14064afd0@@YA_KPEAUOwner_14064afd0@1@@Z": "??D?$NiPointer@VNiCamera@@@@QEBAAEAVNiCamera@@XZ",
-"BSCullingGroup_CullerArenaAlloc_Allocate": "?Allocate@CullerArenaAlloc@BSCullingGroup@@SAPEAXI@Z",
-"BSCullingGroup_CullerArenaAlloc_Deallocate": "?Deallocate@CullerArenaAlloc@BSCullingGroup@@SAXPEAX@Z",
-"BSCullingGroup_SetCamera": "?SetCamera@BSCullingGroup@@QEAAXPEBVNiCamera@@@Z",
-"BSTObjectArena_ClearFront": "?ClearFront@?$BSTObjectArena@USubGroup@CullingJob@@UCullerArenaAlloc@BSCullingGroup@@$0BA@@@QEAAX_N@Z",
-"BSTObjectArena_RemoveHeadPage": "?RemoveHeadPage@?$BSTObjectArena@USubGroup@CullingJob@@UCullerArenaAlloc@BSCullingGroup@@$0BA@@@AEAAX_N@Z",
-"BSTObjectArena_Reserve": "?Reserve@?$BSTObjectArena@VBSCuller@@UCullerArenaAlloc@BSCullingGroup@@$00@@AEAAPEAXXZ",
-"BSTSmartPointerPrivate_IfHelperDummy": "?IfHelperDummy@BSTSmartPointerPrivate@@YAXXZ",
-"CullingJob_SubGroup_dtor": "??1SubGroup@CullingJob@@QEAA@XZ",
-"DAT_1458cd038": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPathing@@U?$BSTSingletonSDMOpStaticBuffer@VPathing@@@@@@@@CAAEAPEAVPathing@@XZ@4PEAV3@EA"
 }
 }

@@ -49,7 +49,6 @@
 "?NiPSysSphericalCollider_CopyMembers@PhysicsObject@f4m_141c79bc0@@QEBAXPEAU12@PEAUCloneContext@2@@Z": "?CopyMembers@NiPSysSphericalCollider@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "?NiPSysSphericalCollider_LoadBinary@f4m_141c79bf0@@YAXPEAUNiPSysSphericalCollider@1@PEAUNiStream@1@@Z": "?LoadBinary@NiPSysSphericalCollider@@UEAAXAEAVNiStream@@@Z",
 "?NiPSysSphericalCollider_ProcessClone@f4m_141c7ab10@@YAXPEAUOwner_141c7ab10@1@PEAUNiCloningProcess@1@@Z": "?ProcessClone@NiPSysSphericalCollider@@UEAAXAEAVNiCloningProcess@@@Z",
-"?NiPSysSphericalCollider_SetRadius@f4m_141c7ad00@@YAXPEAUObject_141c7ad00@1@M@Z": "?SetRadius@NiPSysSphericalCollider@@QEAAXM@Z",
 "?NiPSysSphericalCollider_ms_RTTI@f4m_142af3da0@@3UTypeRegistration@1@A": "?ms_RTTI@NiPSysSphericalCollider@@2VNiRTTI@@B",
 "?NiPSysSphericalCollider_scalar_deleting_destructor@NiPSysSphericalCollider@f4m_141c7ac70@@QEAAPEAU12@I@Z": "??_ENiPSysSphericalCollider@@UEAAPEAXI@Z",
 "?NiPoint3_ZERO@f4m_141c79e50@@3UColliderPoint@1@B": "?ZERO@NiPoint3@@2V1@B",

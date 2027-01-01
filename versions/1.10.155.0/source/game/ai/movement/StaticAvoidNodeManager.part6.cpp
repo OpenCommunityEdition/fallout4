@@ -619,45 +619,6 @@ bool BSTArray<StaticAvoidNode, BSTArrayHeapAllocator>::CopyTo<StaticAvoidNode, B
 }
 }   // namespace f4m_140f4e310
 
-// @f4 0x140f4eca0
-// StaticAvoidNodeArray::StaticAvoidNodeArray   staticavoidnodemanager.h:55
-namespace f4m_140f4ecb0 {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj {
-    BSTArrayHeapAllocator alloc;
-    BSTArrayBase base;
-    uint8_t unknown14[4];
-    void* f18;
-};
-// Constructs the array and stores the associated pointer.
-Obj* StaticAvoidNodeArray_ctor(Obj* self, void* a)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    self->f18 = a;
-    return self;
-}
-}   // namespace f4m_140f4ecb0
-
-// @f4 0x140f4eea0
-// StaticAvoidNodeArray::~StaticAvoidNodeArray
-namespace f4m_140f4eeb0 {
-struct Arr : BSTArrayHeapAllocator { BSTArrayBase base; };
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(Arr* self);
-// Frees the array's block, zeroes its size, and runs the base destructors.
-void StaticAvoidNodeArray_dtor(Arr* self)
-{
-    if (self->data) {
-        self->Deallocate();
-        self->base.size = 0;
-    }
-    BSTArrayBase_dtor(&self->base);
-    BSTArrayHeapAllocator_dtor(self);
-}
-}   // namespace f4m_140f4eeb0
-
 // @f4 0x140f4f040
 // IStaticAvoidNodeManager::`scalar deleting destructor'
 namespace f4m_140f4f050 {

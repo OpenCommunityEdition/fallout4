@@ -1,9 +1,14 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkDataObjectDict.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkDataArray;
+struct __declspec(dllexport) hkDataClass_MemberInfo;
+class __declspec(dllexport) hkDataObject_Value;
+class __declspec(dllexport) hkDataRefCounted;
 class __declspec(dllexport) hkDataWorld;
 class __declspec(dllexport) hkDataWorldDict;
 class __declspec(dllexport) hkDataArrayImpl;
 class __declspec(dllexport) hkDataClass;
+class __declspec(dllexport) hkDataObject;
 
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -16,12 +21,20 @@ class __declspec(dllexport) hkDataClass;
 #include "havok/common/serialize/data/hkdataobject.h"
 #include "havok/common/serialize/data/hkdataobjectdeclarations.h"
 #include "havok/common/serialize/data/hkdataobjectimpl.h"
+#include "havok/common/serialize/typemanager/hktypemanager.h"
 #include "havok/common/serialize/util/hkserializemultimap.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template int hkPointerMap<hkDataClassDict *, int, hkContainerHeapAllocator>::LoadCast<int>(unsigned __int64);
 template hkPointerMap<hkDataArrayImpl *, int, hkContainerHeapAllocator> * hkPointerMap<hkDataClassDict *, hkPointerMap<hkDataArrayImpl *, int, hkContainerHeapAllocator> *, hkContainerHeapAllocator>::LoadCast<hkPointerMap<hkDataArrayImpl *, int, hkContainerHeapAllocator> *>(unsigned __int64);
@@ -37,6 +50,7 @@ template void hkArrayUtil::construct<float>(float *, int, hkTrait::TraitBool<1>)
 template void hkArrayUtil::construct<hkDataArrayImpl *>(hkDataArrayImpl **, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::construct<hkSerializeMultiMap<hkDataClassDict *, hkDataClassDict *, hkPointerMap<hkDataClassDict *, int, hkContainerHeapAllocator>>::Value>(hkSerializeMultiMap<hkDataClassDict *, hkDataClassDict *, hkPointerMap<hkDataClassDict *, int, hkContainerHeapAllocator>>::Value *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::construct<hkSerializeMultiMap<hkDataClassDict *, hkDataObjectDict *, hkPointerMap<hkDataClassDict *, int, hkContainerHeapAllocator>>::Value>(hkSerializeMultiMap<hkDataClassDict *, hkDataObjectDict *, hkPointerMap<hkDataClassDict *, int, hkContainerHeapAllocator>>::Value *, int, hkTrait::TraitBool<1>);
+template void hkArrayUtil::construct<hkDataClass_MemberInfo>(hkDataClass_MemberInfo *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<__int64>(__int64 *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<float>(float *, int, float const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<hkDataArrayImpl *>(hkDataArrayImpl **, int, hkDataArrayImpl *const &, hkTrait::TraitBool<1>);
@@ -71,6 +85,7 @@ template hkArray<hkDataObjectImpl *, hkContainerTempAllocator>::hkArray();
 template hkArray<hkDataClass::Cinfo::Member, hkContainerHeapAllocator>::hkArray();
 template hkArray<hkSerializeMultiMap<hkDataClassDict *, hkDataClassDict *, hkPointerMap<hkDataClassDict *, int, hkContainerHeapAllocator>>::Value, hkContainerHeapAllocator>::hkArray();
 template hkArray<hkSerializeMultiMap<hkDataClassDict *, hkDataObjectDict *, hkPointerMap<hkDataClassDict *, int, hkContainerHeapAllocator>>::Value, hkContainerHeapAllocator>::hkArray();
+template hkArray<hkDataClass_MemberInfo, hkContainerTempAllocator>::hkArray(int);
 template hkArrayBase<hkDataClassDict::Enum *>::hkArrayBase();
 template hkArrayBase<hkDataArrayImpl *>::hkArrayBase();
 template hkArrayBase<hkDataClassDict *>::hkArrayBase();
@@ -90,6 +105,8 @@ template hkLocalArray<hkDataObjectDict *>::hkLocalArray(int);
 template hkPointerMap<hkDataArrayImpl *, int, hkContainerHeapAllocator>::hkPointerMap();
 template hkPointerMap<hkDataClassDict *, int, hkContainerHeapAllocator>::hkPointerMap();
 template hkPointerMap<hkDataClassDict *, hkPointerMap<hkDataArrayImpl *, int, hkContainerHeapAllocator> *, hkContainerHeapAllocator>::hkPointerMap();
+template hkRefPtr<hkDataClassDict const>::hkRefPtr(hkDataClassDict const *);
+template hkRefPtr<hkDataClassDict>::hkRefPtr(hkDataClassDict *);
 template hkSerializeMultiMap<hkDataClassDict *, hkDataClassDict *, hkPointerMap<hkDataClassDict *, int, hkContainerHeapAllocator>>::hkSerializeMultiMap();
 template hkSerializeMultiMap<hkDataClassDict *, hkDataObjectDict *, hkPointerMap<hkDataClassDict *, int, hkContainerHeapAllocator>>::hkSerializeMultiMap();
 template hkStringMap<char *, hkContainerHeapAllocator>::hkStringMap();
@@ -121,8 +138,11 @@ template hkLocalArray<hkDataObjectDict *>::~hkLocalArray();
 template hkPointerMap<hkDataArrayImpl *, int, hkContainerHeapAllocator>::~hkPointerMap();
 template hkPointerMap<hkDataClassDict *, int, hkContainerHeapAllocator>::~hkPointerMap();
 template hkPointerMap<hkDataClassDict *, hkPointerMap<hkDataArrayImpl *, int, hkContainerHeapAllocator> *, hkContainerHeapAllocator>::~hkPointerMap();
+template hkRefPtr<hkDataClassDict const>::~hkRefPtr();
+template hkRefPtr<hkDataClassDict>::~hkRefPtr();
 template void * hkPointerMap<hkDataArrayImpl *, int, hkContainerHeapAllocator>::operator new(unsigned __int64);
 template void hkPointerMap<hkDataArrayImpl *, int, hkContainerHeapAllocator>::operator delete(void *, unsigned __int64);
+template void hkRefPtr<hkDataClassDict>::operator=(hkDataClassDict *);
 template float & hkArrayBase<float>::operator[](int);
 template char *const & hkArrayBase<char *>::operator[](int) const;
 template hkDataClassDict::Enum *& hkArrayBase<hkDataClassDict::Enum *>::operator[](int);
@@ -146,6 +166,7 @@ template hkSerializeMultiMap<hkDataClassDict *, hkDataObjectDict *, hkPointerMap
 template hkDataClass_MemberInfo & hkArrayBase<hkDataClass_MemberInfo>::operator[](int);
 template __int64 & hkArrayBase<__int64>::operator[](int);
 template __int64 const & hkArrayBase<__int64>::operator[](int) const;
+template hkDataClassDict const * hkRefPtr<hkDataClassDict const>::operator->() const;
 template hkPointerMap<hkDataArrayImpl *, int, hkContainerHeapAllocator> * hkPointerMapCast<hkPointerMap<hkDataArrayImpl *, int, hkContainerHeapAllocator> *, unsigned __int64>::LoadCast(unsigned __int64);
 template hkDataArrayImpl * hkPointerMapCast<hkDataArrayImpl *, unsigned __int64>::LoadCast(unsigned __int64);
 template unsigned __int64 hkPointerMapCast<hkPointerMap<hkDataArrayImpl *, int, hkContainerHeapAllocator> *, unsigned __int64>::StoreCast(hkPointerMap<hkDataArrayImpl *, int, hkContainerHeapAllocator> *);
@@ -281,10 +302,19 @@ template unsigned int hkSerializeMultiMap<hkDataClassDict *, hkDataClassDict *, 
 template unsigned int hkSerializeMultiMap<hkDataClassDict *, hkDataObjectDict *, hkPointerMap<hkDataClassDict *, int, hkContainerHeapAllocator>>::insert(hkDataClassDict *, hkDataObjectDict *const &);
 template void hkStringMap<char *, hkContainerHeapAllocator>::insert(char const *, char *);
 template void hkStringMap<hkDataClassDict *, hkContainerHeapAllocator>::insert(char const *, hkDataClassDict *);
+template struct Emit<hkBool (hkTypeManager::Type::*)() const, &hkTypeManager::Type::isArray>;
+template struct Emit<hkBool (hkTypeManager::Type::*)() const, &hkTypeManager::Type::isByte>;
+template struct Emit<hkBool (hkTypeManager::Type::*)() const, &hkTypeManager::Type::isClass>;
+template struct Emit<hkBool (hkTypeManager::Type::*)() const, &hkTypeManager::Type::isCstring>;
+template struct Emit<hkBool (hkTypeManager::Type::*)() const, &hkTypeManager::Type::isInt>;
+template struct Emit<hkBool (hkTypeManager::Type::*)() const, &hkTypeManager::Type::isPointer>;
+template struct Emit<hkBool (hkTypeManager::Type::*)() const, &hkTypeManager::Type::isReal>;
+template struct Emit<hkBool (hkTypeManager::Type::*)() const, &hkTypeManager::Type::isTuple>;
 template hkBool hkPointerMap<hkDataArrayImpl *, int, hkContainerHeapAllocator>::isValid(Dummy *) const;
 template hkBool hkPointerMap<hkDataClassDict *, hkPointerMap<hkDataArrayImpl *, int, hkContainerHeapAllocator> *, hkContainerHeapAllocator>::isValid(Dummy *) const;
 template hkBool hkStringMap<char *, hkContainerHeapAllocator>::isValid(Dummy *) const;
 template hkBool hkStringMap<hkDataClassDict *, hkContainerHeapAllocator>::isValid(Dummy *) const;
+template struct Emit<hkBool (hkTypeManager::Type::*)() const, &hkTypeManager::Type::isVoid>;
 template void hkArray<hkDataClassDict *, hkContainerHeapAllocator>::pushBack(hkDataClassDict *const &);
 template void hkArray<hkDataObjectDict *, hkContainerHeapAllocator>::pushBack(hkDataObjectDict *const &);
 template void hkArray<hkDataObjectImpl *, hkContainerTempAllocator>::pushBack(hkDataObjectImpl *const &);

@@ -24,6 +24,8 @@ template hkRefPtr<hkFileSystem::Iterator::Impl>::~hkRefPtr();
 template hkRefPtr<hkFileSystem>::~hkRefPtr();
 template void hkRefPtr<hkFileSystem::Iterator::Impl>::operator=(hkFileSystem::Iterator::Impl *);
 template void hkRefPtr<hkFileSystem::Iterator::Impl>::operator=(hkRefNew<hkFileSystem::Iterator::Impl>);
+template hkFileSystem::Iterator::Impl * hkRefPtr<hkFileSystem::Iterator::Impl>::operator->() const;
+template hkFileSystem * hkRefPtr<hkFileSystem>::operator->() const;
 template void hkArrayBase<hkFileSystem::Entry>::_pushBack(hkMemoryAllocator &, hkFileSystem::Entry const &);
 template void hkArrayBase<hkStringPtr>::_pushBack(hkMemoryAllocator &, hkStringPtr const &);
 template hkStringPtr & hkArrayBase<hkStringPtr>::back();

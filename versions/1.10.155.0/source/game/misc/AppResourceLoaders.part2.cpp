@@ -93,33 +93,6 @@ void AppResourceLoaders_KillSDM()
 }
 }   // namespace f4m_140d114b0
 
-// @f4 0x140d11750
-// <lambda_535005697941cb10fc9968b8e7308681>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140d11760 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_53500569_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140d11760
-
-// @f4 0x140d11770
-// <lambda_535005697941cb10fc9968b8e7308681>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140d11780 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_53500569(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1438ccfd8, apArg);
-	return true;
-}
-}   // namespace f4m_140d11780
-
 // @f4 0x140d11a90
 // AppResourceLoaders::Register<BSResource::EntryDB<BGSBtoDB::DBTraits> *>   appresourceloaders.cpp:32
 namespace f4m_140d11aa0 {

@@ -7,6 +7,7 @@ class __declspec(dllexport) hkQsTransformf;
 #endif
 
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "gamebryo/corelibs/nimain/nigeometry.h"
 #include "gamebryo/corelibs/nimain/nigeometrydata.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
@@ -28,6 +29,7 @@ template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template hkGeometry * hkMemoryAllocator::_bufAlloc<hkGeometry>(int &);
 template hkArray<hkQsTransformf, hkContainerHeapAllocator>::hkArray();
 template hkArrayBase<hkQsTransformf>::hkArrayBase();

@@ -42,3 +42,5 @@ bool BSTaskletManager::CreateTaskGroup(BSTaskletGroup &aResult) {
     aResult.SetGroupData(0);
     return false;
 }
+
+BSTaskletManagerCallback::~BSTaskletManagerCallback() {}

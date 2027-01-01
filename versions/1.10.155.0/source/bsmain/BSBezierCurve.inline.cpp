@@ -2,15 +2,24 @@
 // Once the code there uses them itself, their lines can go.
 #include "bscore/bstarray.h"
 #include "bsmain/bsbeziercurve.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 #ifdef BETAVERSION
 #include "bscore/bsscraparray.h"
-#include "gamebryo/corelibs/nimain/nipoint3.h"
 #endif
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template BSTArray<BSBezierCurve::Sample, BSTArrayHeapAllocator>::BSTArray();
 template BSBezierCurve::Sample & BSTArray<BSBezierCurve::Sample, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSBezierCurve::Sample const & BSTArray<BSBezierCurve::Sample, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template unsigned int BSTArray<BSBezierCurve::Sample, BSTArrayHeapAllocator>::AddUninitialized();
+template struct Emit<void (BSBezierCurve::Sample::*)(float), &BSBezierCurve::Sample::SetApproximateDistance>;
+template struct Emit<void (BSBezierCurve::Sample::*)(const NiPoint3 &), &BSBezierCurve::Sample::SetPosition>;
 template bool BSTArray<BSBezierCurve::Sample, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 #ifdef BETAVERSION

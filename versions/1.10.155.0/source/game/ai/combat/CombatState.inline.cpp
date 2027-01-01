@@ -52,6 +52,8 @@ template bool NiPointer<CombatThreat>::operator==(NiPointer<CombatThreat> const 
 template bool BSTArrayConstIterator<NiPointer<CombatThreat>>::operator!=(BSTArrayConstIterator<NiPointer<CombatThreat>> const &) const;
 template NiPointer<CombatThreat> & BSTArray<NiPointer<CombatThreat>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template NiPointer<CombatThreat> const & BSTArray<NiPointer<CombatThreat>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template CombatUnreachableTarget & BSTArray<CombatUnreachableTarget, BSTArrayHeapAllocator>::operator[](unsigned int);
+template CombatUnreachableTarget const & BSTArray<CombatUnreachableTarget, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 
 #ifdef BETAVERSION
 template unsigned int CombatBehaviorStack::GetObjectSize<BSTTuple<TESObjectREFR *, AITimeStamp>>();

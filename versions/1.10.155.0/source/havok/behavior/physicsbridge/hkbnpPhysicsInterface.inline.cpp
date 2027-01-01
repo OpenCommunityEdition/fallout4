@@ -57,6 +57,9 @@ class __declspec(dllexport) hkpRagdollConstraintData;
 #include "havok/source/physics/physics/dynamics/world/hknpworld.h"
 #include "havok/source/physics/physics/extensions/charactercontrol/proxy/hknpcharacterproxycinfo.h"
 #include "havok/source/physics/physics/extensions/charactercontrol/rigidbody/hknpcharacterrigidbodycinfo.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template void hkArrayUtil::constructWithCopy<hkbnpRefCountedId<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>> *>(hkbnpRefCountedId<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>> **, int, hkbnpRefCountedId<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>> *const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<hkbnpRefCountedId<hknpBodyId> *>(hkbnpRefCountedId<hknpBodyId> **, int, hkbnpRefCountedId<hknpBodyId> *const &, hkTrait::TraitBool<1>);
@@ -97,6 +100,8 @@ template hkbnpRefCountedId<hkHandle<unsigned int, 2147483647, hknpConstraintIdDi
 template hkbnpRefCountedId<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>> *const & hkArrayBase<hkbnpRefCountedId<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>> *>::operator[](int) const;
 template hkbnpRefCountedId<hknpBodyId> *& hkArrayBase<hkbnpRefCountedId<hknpBodyId> *>::operator[](int);
 template hkbnpRefCountedId<hknpBodyId> *const & hkArrayBase<hkbnpRefCountedId<hknpBodyId> *>::operator[](int) const;
+template hkTaskQueue * hkRefPtr<hkTaskQueue>::operator->() const;
+template hkThreadPool * hkRefPtr<hkThreadPool>::operator->() const;
 template void hkArrayBase<hkbnpRefCountedId<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>> *>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkbnpRefCountedId<hknpBodyId> *>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkbnpRefCountedId<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>> *>::_pushBack(hkMemoryAllocator &, hkbnpRefCountedId<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>> *const &);
@@ -121,3 +126,7 @@ template void hkRefPtr<hknpGroupCollisionFilter>::setAndDontIncrementRefCount(hk
 template hkTaskQueue * hkRefPtr<hkTaskQueue>::val() const;
 template hkThreadPool * hkRefPtr<hkThreadPool>::val() const;
 template hknpGroupCollisionFilter * hkRefPtr<hknpGroupCollisionFilter>::val() const;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+#endif

@@ -1347,16 +1347,6 @@ void* TESShout_scalar_deleting_destructor(TESShout* self, unsigned int flags)
 }
 }   // namespace f4m_140559640
 
-// @f4 0x1405597d0
-// TESShout::QSpell   tesshout.h:124
-namespace f4m_1405597e0 {
-// src: reasoned - reads a 64-bit slot from records spaced three slots apart after fourteen leading slots.
-unsigned __int64 GetStridedRecordValue(const unsigned __int64* values, int index)
-{
-    return values[static_cast<__int64>(index) * 3 + 14];
-}
-}   // namespace f4m_1405597e0
-
 // @f4 0x1429d2440
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
 namespace f4m_1429d2450 {

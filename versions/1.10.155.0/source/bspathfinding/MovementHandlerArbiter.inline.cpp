@@ -1,7 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for MovementHandlerArbiter.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) MovementHandlerAgentUpdateDataLargeDelta;
+struct __declspec(dllexport) MovementHandlerAgentUpdateDataSmallDelta;
 struct __declspec(dllexport) MovementUpdateDataLargeDelta;
 struct __declspec(dllexport) MovementUpdateDataSmallDelta;
+class __declspec(dllexport) MovementArbiter;
 
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
@@ -15,6 +18,7 @@ struct __declspec(dllexport) MovementUpdateDataSmallDelta;
 #include "bspathfinding/imovementhandleragent.h"
 #include "bspathfinding/movementagentdatatracker.h"
 #include "bspathfinding/movementarbiter.h"
+#include "bspathfinding/movementhandleragentupdatedata.h"
 #include "bspathfinding/movementhandlerarbiter.h"
 #include "bspathfinding/movementhandleroutputdata.h"
 #include "bspathfinding/movementhandlerupdatedata.h"

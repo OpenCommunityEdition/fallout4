@@ -519,34 +519,6 @@ uint64_t * hkCachedHashMap_ctor(uint64_t *argument1)
 }
 }   // namespace f4m_141ac3d80
 
-// @f4 0x141ac3dc0
-// hkMap<unsigned __int64,unsigned __int64,hkMapOperations<unsigned __int64>,hkDefaultMemoryTrackerAllocator>::hkMap<unsigned __int64,unsigned __int64,hkMapOperations<unsigned __int64>,hkDefaultMemoryTra   hkmap.h:215
-namespace f4m_141ac3dd0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    int m8; // +0x8
-    unsigned int mc; // +0xc
-};
-
-extern void* hkDefaultMemoryTrackerAllocator_s_allocator;
-void hkMapBase_reserve(Object*, void*, int);
-
-void* hkMap_ctor(Object* apArg1, int apArg2)
-{
-    apArg1->mc = 0xffffffff;
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    if (apArg2 != 0)
-    {
-        hkMapBase_reserve(apArg1, hkDefaultMemoryTrackerAllocator_s_allocator, apArg2);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141ac3dd0
-
 // @f4 0x141ac3e60
 // hkCachedHashMap<hkStringMapOperations,hkDefaultMemoryTrackerAllocator>::~hkCachedHashMap<hkStringMapOperations,hkDefaultMemoryTrackerAllocator>   hkcachedhashmap.cxx:45
 namespace f4m_141ac3e70 {
@@ -573,48 +545,6 @@ void hkCachedHashMap_dtor(Item_141ac3e70* item)
     ((void (*)(Manager_141ac3e70*, void*, uint32_t))vtable[2])(manager, item->unk00, size);
 }
 }   // namespace f4m_141ac3e70
-
-// @f4 0x141ac3e90
-// hkMap<unsigned __int64,unsigned __int64,hkMapOperations<unsigned __int64>,hkDefaultMemoryTrackerAllocator>::~hkMap<unsigned __int64,unsigned __int64,hkMapOperations<unsigned __int64>,hkDefaultMemoryTr   hkmap.h:232
-namespace f4m_141ac3ea0 {
-extern void* hkDefaultMemoryTrackerAllocator_s_allocator;
-void hkMapBase_dtor(void*);
-void hkMapBase_clearAndDeallocate(void*, void*);
-
-void hkMap_dtor(void* apArg1)
-{
-    hkMapBase_clearAndDeallocate(apArg1, hkDefaultMemoryTrackerAllocator_s_allocator);
-    hkMapBase_dtor(apArg1);
-}
-}   // namespace f4m_141ac3ea0
-
-// @f4 0x141ac3ec0
-// hkPointerMap<void *,int,hkDefaultMemoryTrackerAllocator>::~hkPointerMap<void *,int,hkDefaultMemoryTrackerAllocator>   hkpointermap.h:123
-namespace f4m_141ac3ed0 {
-extern void* hkDefaultMemoryTrackerAllocator_s_allocator;
-void hkMapBase_dtor(void*);
-void hkMapBase_clearAndDeallocate(void*, void*);
-
-void hkPointerMap_dtor(void* apArg1)
-{
-    hkMapBase_clearAndDeallocate(apArg1, hkDefaultMemoryTrackerAllocator_s_allocator);
-    hkMapBase_dtor(apArg1);
-}
-}   // namespace f4m_141ac3ed0
-
-// @f4 0x141ac3ef0
-// hkPointerMap<void *,hkDefaultMemoryTracker::ClassAlloc *,hkDefaultMemoryTrackerAllocator>::~hkPointerMap<void *,hkDefaultMemoryTracker::ClassAlloc *,hkDefaultMemoryTrackerAllocator>   hkpointermap.h:123
-namespace f4m_141ac3f00 {
-extern void* hkDefaultMemoryTrackerAllocator_s_allocator;
-void hkMapBase_dtor(void*);
-void hkMapBase_clearAndDeallocate(void*, void*);
-
-void hkPointerMap_dtor_2(void* apArg1)
-{
-    hkMapBase_clearAndDeallocate(apArg1, hkDefaultMemoryTrackerAllocator_s_allocator);
-    hkMapBase_dtor(apArg1);
-}
-}   // namespace f4m_141ac3f00
 
 // @f4 0x141ac3f30
 // hkDefaultMemoryTracker::~hkDefaultMemoryTracker

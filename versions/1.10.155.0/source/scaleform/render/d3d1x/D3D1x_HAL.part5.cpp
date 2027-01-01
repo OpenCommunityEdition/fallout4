@@ -113,17 +113,6 @@ int BGSActionData::Render_StaticShaderManager_GetShaderVersion() {
 }
 }   // namespace f4m_14214d1d0
 
-// @f4 0x14214d220
-// Scaleform::Render::RenderTarget::GetSize   render_buffer.h:188
-namespace f4m_14214d230 {
-int * Render_RenderTarget_GetSize(int64_t argument1,int *argument2)
-{
-  *argument2 = *(int *)(argument1 + 0x38) - *(int *)(argument1 + 0x30);
-  argument2[1] = *(int *)(argument1 + 0x3c) - *(int *)(argument1 + 0x34);
-  return argument2;
-}
-}   // namespace f4m_14214d230
-
 // @f4 0x14214d240
 // Scaleform::Render::PrimitiveFill::GetSolidColor   render_primitive.h:678
 namespace f4m_14214d250 {

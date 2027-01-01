@@ -9,6 +9,14 @@ NiSwitchStringExtraData::NiSwitchStringExtraData(unsigned int uiSize, const char
     SetValue(uiSize, ppcValue, iIndex);
 }
 
+namespace CreateNS_NiSwitchStringExtraData {
+
+NiObject *Create() {
+    return NiSwitchStringExtraData::CreateObject();
+}
+
+}  // namespace CreateNS_NiSwitchStringExtraData
+
 void NiSwitchStringExtraData::LinkObject(NiStream &kStream) {
     NiExtraData::LinkObject(kStream);
 }

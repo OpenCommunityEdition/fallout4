@@ -2608,22 +2608,6 @@ Object* hknpMaterial_op_assign(Object* apThis, Arg1* apArg1)
 }
 }   // namespace f4m_140303090
 
-// @f4 0x140303160
-// BGSStaticCollection::REF_COL_DATA::operator==   bgsstaticcollection.h:125
-namespace f4m_140303170 {
-extern "C" {
-    int32_t memcmp(const void* param1, const void* param2, size_t param3);
-}
-
-bool BGSStaticCollection_REF_COL_DATA_op_equals(const void* param_rdi, const void* param_rsi, const void* param_rdx)
-{
-    uint32_t compare_size = 0x1c;
-    int32_t result = memcmp(param_rdi, param_rsi, compare_size);
-
-    return (result == 0);
-}
-}   // namespace f4m_140303170
-
 // @f4 0x140303180
 // hkStringPtr::operator==   hkstringptr.inl:30
 namespace f4m_140303190 {
@@ -2694,22 +2678,6 @@ bool NamedKey::hknpMaterial_op_equals(const NamedKey& a_rhs) const
 	return Compare(name, a_rhs.name) == 0 && hkString_memCmp(data, a_rhs.data, sizeof(data)) == 0;
 }
 }   // namespace f4m_1403031e0
-
-// @f4 0x140303260
-// BGSStaticCollection::REF_COL_DATA::operator!=   bgsstaticcollection.h:126
-namespace f4m_140303270 {
-extern "C" {
-    int32_t memcmp(const void* param1, const void* param2, size_t param3);
-}
-
-extern "C" bool BGSStaticCollection_REF_COL_DATA_op_differs(const void* param_rdi, const void* param_rsi, const void* param_rdx)
-{
-    uint32_t compare_size = 0x1c;
-    int32_t result = memcmp(param_rdi, param_rsi, compare_size);
-
-    return (result != 0);
-}
-}   // namespace f4m_140303270
 
 // @f4 0x1403032c0
 // BSAutoQueuedResourceCollection<`anonymous namespace'::QueuedBGSStaticCollection>::operator->   bsqueuedresourcecollection.h:291

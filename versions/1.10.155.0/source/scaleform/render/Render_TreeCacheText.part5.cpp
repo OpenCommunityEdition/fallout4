@@ -129,22 +129,6 @@ void* FUN_142457830_Object::Render_TreeCacheText_GetMeshProvider()
 }
 }   // namespace f4m_142457830
 
-// @f4 0x142457840
-// Scaleform::Render::TreeCacheText::GetNode   render_treecachetext.h:46
-namespace f4m_142457850 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
-
-void* Render_TreeCacheText_GetNode(UnkObject* self) {
-    return self->unk20;
-}
-}   // namespace f4m_142457850
-
 // @f4 0x142457850
 // Scaleform::Render::TreeCacheText::GetNodeData   render_treecachetext.h:47
 namespace f4m_142457860 {
@@ -157,20 +141,6 @@ uintptr_t ReadPageEntryHandleAt20_142457860(const uintptr_t* fields) {
     return table[static_cast<size_t>(index) + 5] & ~uintptr_t(1);
 }
 }   // namespace f4m_142457860
-
-// @f4 0x142457890
-// Scaleform::Render::TextLayout::GetParam   render_textlayout.h:286
-namespace f4m_1424578a0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
-};
-
-void* Render_TextLayout_GetParam(UnkObject* self) {
-    return &self->unk10;
-}
-}   // namespace f4m_1424578a0
 
 // @f4 0x1424578a0
 // Scaleform::Render::TreeCacheText::HandleChanges   render_treecachetext.cpp:220

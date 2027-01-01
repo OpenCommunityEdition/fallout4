@@ -671,24 +671,6 @@ int hkArrayBase_getSize_3(const UnknownRecord* record)
 }
 }   // namespace f4m_141573100
 
-// @f4 0x141573a80
-// hkcdStaticTree::Codec3Axis6::isInternal   hkcdstatictreecodecs.h:255
-namespace f4m_141573a90 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x3];
-    unsigned char m3; // +0x3
-};
-
-
-int hkcdStaticTree_Codec3Axis6_isInternal(Object* apArg1)
-{
-    return apArg1->m3 & 0x80;
-}
-}   // namespace f4m_141573a90
-
 // @f4 0x1415777b0
 // hkArray<hkcdDynamicTree::CodecRawUlong,hkContainerHeapAllocator>::reserve   hkarray.h:346
 namespace f4m_1415777c0 {

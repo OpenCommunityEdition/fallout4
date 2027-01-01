@@ -13,6 +13,9 @@ class __declspec(dllexport) hkSimdFloat32;
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template void hkMemoryAllocator::_bufFree<hkVector4f>(void *, int);
 template hkSimdFloat32 const hkSimdFloat32::getConstant<19>();
@@ -46,3 +49,11 @@ template hkArrayBase<hkVector4f> & hkArrayBase<hkVector4f>::copyFromArray(hkMemo
 template hkVector4f * hkArray<hkVector4f, hkContainerHeapAllocator>::expandBy(int);
 template void hkArrayBase<hkVector4f>::removeAt(int);
 template hkBool hkLocalArray<hkVector4f>::wasReallocated() const;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+float (*phkMath_sqrt)(const float) = &hkMath::sqrt;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+float (*phkMath_fabs)(const float) = &hkMath::fabs;
+#endif

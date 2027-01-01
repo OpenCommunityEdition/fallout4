@@ -1439,32 +1439,6 @@ BSShaderProperty* BSShaderProperty::BSShaderProperty_scalar_deleting_destructor(
 }
 }   // namespace f4m_1427bcb60
 
-// @f4 0x1427bcc70
-// BSShaderProperty::RenderPassArray::IsEmpty   bsshaderproperty.h:197
-namespace f4m_1427bcc80 {
-struct Object_1427bcc80
-{
-    bool BSShaderProperty_RenderPassArray_IsEmpty() const;
-
-    void* value; // 0x00
-};
-
-// Compares the field with zero.
-bool Object_1427bcc80::BSShaderProperty_RenderPassArray_IsEmpty() const
-{
-    return value == NULL;
-}
-}   // namespace f4m_1427bcc80
-
-// @f4 0x1427bcc80
-// BSShaderProperty::MakePassState   bsshaderproperty.h:674
-namespace f4m_1427bcc90 {
-// src: REASONED combines the inputs with a left shift of eight bits.
-uint32_t CombineDwordsWithByteShift(uint32_t low, uint32_t high) {
-    return (high << 8) | low;
-}
-}   // namespace f4m_1427bcc90
-
 // @f4 0x1427bccc0
 // BSShaderProperty::QLightData   bsshaderproperty.h:458
 namespace f4m_1427bccd0 {
@@ -1493,52 +1467,6 @@ Member* Owner::BSShaderProperty_QLightData() const
     return part ? &part->member : 0;
 }
 }   // namespace f4m_1427bccd0
-
-// @f4 0x1427bcd00
-// BSLightingShaderMaterialBase::QRimLightingTexture   bslightingshadermaterial.h:143
-namespace f4m_1427bcd10 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    void* unk58;
-};
-
-void* BSLightingShaderMaterialBase_QRimLightingTexture(UnkObject* self) {
-    return self->unk58;
-}
-}   // namespace f4m_1427bcd10
-
-// @f4 0x1427bcd20
-// BSLightingShaderMaterialBase::QSoftLightingTexture   bslightingshadermaterial.h:145
-namespace f4m_1427bcd30 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    void* unk58;
-};
-
-void* BSLightingShaderMaterialBase_QSoftLightingTexture(UnkObject* self) {
-    return self->unk58;
-}
-}   // namespace f4m_1427bcd30
 
 // @f4 0x142b49b60
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162

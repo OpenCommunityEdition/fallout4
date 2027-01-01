@@ -2100,33 +2100,6 @@ HashItem_142052c60* HashSet_142052c60::Scaleform_HashSetBase_GetAlt_7(const Hash
 }
 }   // namespace f4m_142052c60
 
-// @f4 0x142052c80
-// Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::GFx::AS3::MultinameHash<Scaleform::GFx::AS3::ClassTraits::Traits *,329>::Key,Scaleform::GFx::AS3::ClassTraits::Traits *,Scaleform::GFx::AS3::Multi   sf_hash.h:383
-namespace f4m_142052c90 {
-// src: PC_PDB_2019 0x142052c90
-struct W4HashObj { char Pad[0x1c]; uint32_t HashFlags; };
-struct W4KeyPart { char Pad0[0x28]; int64_t Field28; char Pad1[8]; W4HashObj* p38; };
-struct W4MultiKey { W4HashObj* First; W4KeyPart* Second; };
-struct W4Node40 { int64_t Next,F8,F10,F18,F20; };
-struct W4Table40 { int64_t Pad0,SizeMask; char Pad1[0x10]; W4Node40 Nodes[1]; };
-struct W4MultiSet { W4Table40* pTable; };
-__int64 Scaleform_HashSetBase_findIndexCore_5(const W4MultiSet* self, const W4MultiKey* key, unsigned __int64 hash);
-
-W4Node40* Scaleform_HashSetBase_GetAlt_8(W4MultiSet* self, const W4MultiKey& key) {
-    W4Table40* table = self->pTable;
-    if (table) {
-        W4KeyPart* second = key.Second;
-        uint32_t h1 = (uint32_t)second->p38->HashFlags & 0xffffffu;
-        uint32_t h2 = (uint32_t)key.First->HashFlags & 0xffffffu;
-        uint64_t hs = (uint32_t)((int64_t)(second->Field28 << 60) >> 60);
-        uint64_t hash = (((uint64_t)(h1 << 2)) ^ hs ^ (uint64_t)h2) & (uint64_t)table->SizeMask;
-        int64_t index = Scaleform_HashSetBase_findIndexCore_5(self, &key, hash);
-        if (index >= 0) return &table->Nodes[index];
-    }
-    return 0;
-}
-}   // namespace f4m_142052c90
-
 // @f4 0x142052d00
 // Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::GFx::AS3::MultinameHash<bool,2>::Key,bool,Scaleform::GFx::AS3::MultinameHash<bool,2>::Key::HashFunctor>,Scaleform::HashNode<Scaleform::GFx::AS3::M   sf_hash.h:383
 namespace f4m_142052d10 {
@@ -3369,167 +3342,6 @@ void Scaleform_HashSetBase_RemoveAlt(Scaleform::DynAttrsSet* self, const Scalefo
     self->pTable->EntryCount--;
 }
 }   // namespace f4m_142053e60
-
-// @f4 0x142053f60
-// Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::GFx::AS3::MultinameHash<Scaleform::GFx::AS3::ClassTraits::Traits *,329>::Key,Scaleform::GFx::AS3::ClassTraits::Traits *,Scaleform::GFx::AS3::Multi   sf_hash.h:291
-namespace f4m_142053f70 {
-namespace Scaleform
-{
-    typedef unsigned __int64 UPInt;
-    typedef __int64 SPInt;
-    typedef unsigned long UInt32;
-
-    namespace GFx
-    {
-        struct ASStringNode
-        {
-            const char* pData;
-            void* pManager;
-            ASStringNode* pNextAlloc;
-            unsigned RefCount;
-            unsigned HashFlags;
-        };
-
-        class ASString
-        {
-        public:
-            UInt32 GetHash() const { return pNode->HashFlags & 0xFFFFFF; }
-            bool operator==(const ASString& o) const { return pNode == o.pNode; }
-
-            ASStringNode* pNode;
-        };
-
-        namespace AS3
-        {
-            namespace Instances
-            {
-                namespace fl
-                {
-                    class Namespace
-                    {
-                    public:
-                        enum NamespaceKind { NS_Public = 0 };
-
-                        NamespaceKind GetKind() const { return static_cast<NamespaceKind>(Kind); }
-                        const ASString& GetUri() const { return Uri; }
-                        bool operator==(const Namespace& o) const { return o.Uri == Uri && Kind == o.Kind; }
-                        UPInt GetHash() const { return (UInt32)GetKind() ^ (Uri.GetHash() << 2); }
-
-                        void* unk00[5];
-                        SPInt Kind : 4;
-                        void* unk30;
-                        ASString Uri;
-                    };
-                }
-            }
-
-            namespace ClassTraits
-            {
-                class Traits;
-            }
-
-            struct Key
-            {
-                bool operator==(const Key& o) const { return Name == o.Name && *o.pNs == *pNs; }
-
-                ASString Name;
-                const Instances::fl::Namespace* pNs;
-            };
-
-            struct KeyHashF
-            {
-                UPInt operator()(const Key& k) const
-                {
-                    return k.Name.GetHash() ^ k.pNs->GetHash();
-                }
-            };
-
-            struct Node
-            {
-                bool operator==(const Key& k) const { return First == k; }
-
-                Key First;
-                ClassTraits::Traits* Second;
-            };
-
-            struct Entry
-            {
-                bool IsEmpty() const { return NextInChain == -2; }
-                bool IsEndOfChain() const { return NextInChain == -1; }
-                UPInt GetCachedHash(UPInt) const { return HashValue; }
-                // Clear()
-                void Scaleform_HashsetCachedNodeEntry_Clear();
-                // HashsetCachedNodeEntry(const HashsetCachedNodeEntry&)
-                void Scaleform_HashsetCachedNodeEntry_ctor(const Entry& e);
-
-                SPInt NextInChain;
-                UPInt HashValue;
-                Node Value;
-            };
-
-            struct HashSet
-            {
-                struct TableType
-                {
-                    UPInt EntryCount;
-                    UPInt SizeMask;
-                };
-
-                Entry& E(UPInt index) { return *(((Entry*)(pTable + 1)) + index); }
-
-                void Scaleform_HashSetBase_RemoveAlt_2(const Key& key);
-
-                TableType* pTable;
-            };
-
-            // src: PC_PDB_2019 0x142053f70 (HashSetBase<...MultinameHash<Traits*,329>::Key...>::RemoveAlt<Key>)
-            void HashSet::Scaleform_HashSetBase_RemoveAlt_2(const Key& key)
-            {
-                if (pTable == 0)
-                    return;
-
-                UPInt hashValue = KeyHashF()(key);
-                SPInt index = hashValue & pTable->SizeMask;
-
-                Entry* e = &E(index);
-
-                if (e->IsEmpty() || (e->GetCachedHash(pTable->SizeMask) != (UPInt)index))
-                    return;
-
-                SPInt naturalIndex = index;
-                SPInt prevIndex = -1;
-
-                while ((e->GetCachedHash(pTable->SizeMask) != (UPInt)naturalIndex) || !(e->Value == key))
-                {
-                    prevIndex = index;
-                    index = e->NextInChain;
-                    if (index == -1)
-                        return;
-                    e = &E(index);
-                }
-
-                if (naturalIndex == index)
-                {
-                    if (!e->IsEndOfChain())
-                    {
-                        Entry* enext = &E(e->NextInChain);
-                        e->Scaleform_HashsetCachedNodeEntry_Clear();
-                        e->Scaleform_HashsetCachedNodeEntry_ctor(*enext);
-                        e = enext;
-                    }
-                }
-                else
-                {
-                    E(prevIndex).NextInChain = e->NextInChain;
-                }
-
-                e->Scaleform_HashsetCachedNodeEntry_Clear();
-                pTable->EntryCount--;
-            }
-        }
-    }
-}
-}   // namespace f4m_142053f70
 
 // @f4 0x142054080
 // Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::GFx::ASString,Scaleform::GFx::MovieImpl::StickyVarNode *,Scaleform::GFx::ASStringHashFunctor>,Scaleform::HashNode<Scaleform::GFx::ASString,Scalefo   sf_hash.h:291
@@ -8858,47 +8670,6 @@ int64_t HashSet::Scaleform_HashSetBase_findIndexAlt_3(const HashKey& key) const 
 }
 }   // namespace f4m_142058200
 
-// @f4 0x142058290
-// Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::GFx::AS3::MultinameHash<Scaleform::GFx::AS3::ClassTraits::Traits *,329>::Key,Scaleform::GFx::AS3::ClassTraits::Traits *,Scaleform::GFx::AS3::Multi   sf_hash.h:690
-namespace f4m_1420582a0 {
-struct S_1420582a0_elem {
-    uint8_t unk00[0x1c];
-    uint32_t f1c;
-};
-
-struct S_1420582a0_key {
-    S_1420582a0_elem* a;
-    struct {
-        uint8_t unk00[0x28];
-        int64_t f28;
-        uint8_t unk30[8];
-        S_1420582a0_elem* f38;
-    }* b;
-};
-
-struct S_1420582a0_tbl {
-    uint8_t unk00[8];
-    uint64_t mask;
-};
-
-struct S_1420582a0 {
-    S_1420582a0_tbl* tbl;
-};
-
-extern "C" int64_t Scaleform_HashSetBase_findIndexCore_5(S_1420582a0* self, const S_1420582a0_key* key, uint64_t hash);
-
-int64_t fn_1420582a0(S_1420582a0* self, const S_1420582a0_key* key) {
-    if (!self->tbl) {
-        return -1;
-    }
-    uint64_t h1 = (uint32_t)((key->b->f28 << 0x3c) >> 0x3c);
-    uint64_t h2 = (key->b->f38->f1c & 0xffffff) << 2;
-    uint64_t h3 = key->a->f1c & 0xffffff;
-    uint64_t hash = (h1 ^ h2 ^ h3) & self->tbl->mask;
-    return Scaleform_HashSetBase_findIndexCore_5(self, key, hash);
-}
-}   // namespace f4m_1420582a0
-
 // @f4 0x1420582e0
 // Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::GFx::AS3::MultinameHash<bool,2>::Key,bool,Scaleform::GFx::AS3::MultinameHash<bool,2>::Key::HashFunctor>,Scaleform::HashNode<Scaleform::GFx::AS3::M   sf_hash.h:690
 namespace f4m_1420582f0 {
@@ -9394,149 +9165,6 @@ int64_t HashSet::Scaleform_HashSetBase_findIndexCore_4(const uint64_t& key, uint
     return -1;
 }
 }   // namespace f4m_142058660
-
-// @f4 0x1420587e0
-// Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::GFx::AS3::MultinameHash<Scaleform::GFx::AS3::ClassTraits::Traits *,329>::Key,Scaleform::GFx::AS3::ClassTraits::Traits *,Scaleform::GFx::AS3::Multi   sf_hash.h:700
-namespace f4m_1420587f0 {
-namespace Scaleform
-{
-
-template <class T, int N>
-struct AllocatorDH
-{
-};
-
-namespace GFx
-{
-namespace AS3
-{
-
-namespace ClassTraits
-{
-class Traits
-{
-    char pad0[0x28];
-
-public:
-    bool IsSame(const Traits& other) const
-    {
-        return Type == other.Type && ((Flags ^ other.Flags) & 0x0F) == 0;
-    }
-
-public:
-    unsigned char Flags;
-
-private:
-    char pad1[0x0F];
-
-public:
-    uint64_t Type;
-};
-}
-
-template <class T, int N>
-struct MultinameHash
-{
-    struct Key
-    {
-        uint64_t Name;
-        ClassTraits::Traits* Traits;
-
-        struct HashFunctor
-        {
-            size_t operator()(const Key& key) const
-            {
-                return static_cast<size_t>(key.Name);
-            }
-        };
-
-        bool operator==(const Key& other) const
-        {
-            return Name == other.Name && Traits->IsSame(*other.Traits);
-        }
-    };
-};
-
-}
-}
-
-template <class Key, class Value, class Hash>
-struct HashNode
-{
-    struct NodeHashF
-    {
-        size_t operator()(const HashNode& node) const { return Hash()(node.First); }
-    };
-
-    struct NodeAltHashF;
-
-    Key First;
-    Value Second;
-};
-
-template <class Node, class Hash>
-class HashsetCachedNodeEntry
-{
-public:
-    enum { Empty = -2, EndOfChain = -1 };
-
-    intptr_t NextInChain;
-    size_t HashValue;
-    Node Value;
-};
-
-template <class Node, class Hash, class AltHash, class Allocator, class Entry>
-class HashSetBase
-{
-private:
-    template <class Key>
-    intptr_t findIndexCore(const Key& key, size_t hashValue) const;
-
-    struct TableType
-    {
-        size_t EntryCount;
-        size_t SizeMask;
-
-        Entry* Entries() { return reinterpret_cast<Entry*>(this + 1); }
-    };
-
-    TableType* pTable;
-};
-
-typedef GFx::AS3::MultinameHash<GFx::AS3::ClassTraits::Traits*, 329> MultinameTraitsHash;
-typedef MultinameTraitsHash::Key MultinameKey;
-typedef HashNode<MultinameKey, GFx::AS3::ClassTraits::Traits*, MultinameKey::HashFunctor> MultinameNode;
-typedef HashsetCachedNodeEntry<MultinameNode, MultinameNode::NodeHashF> MultinameEntry;
-typedef HashSetBase<MultinameNode, MultinameNode::NodeHashF, MultinameNode::NodeAltHashF,
-                    AllocatorDH<MultinameNode, 329>, MultinameEntry> MultinameHashSet;
-
-// src: PC_PDB_2019 0x1420587f0
-template <>
-template <>
-intptr_t MultinameHashSet::findIndexCore<MultinameKey>(const MultinameKey& key, size_t hashValue) const
-{
-    TableType* table = pTable;
-    intptr_t index = hashValue;
-    const MultinameEntry* entry = &table->Entries()[index];
-
-    if (entry->NextInChain != MultinameEntry::Empty && entry->HashValue == hashValue)
-    {
-        for (;;)
-        {
-            if (entry->HashValue == hashValue && entry->Value.First == key)
-                return index;
-
-            index = entry->NextInChain;
-            if (index == MultinameEntry::EndOfChain)
-                break;
-            entry = &table->Entries()[index];
-        }
-    }
-
-    return MultinameEntry::EndOfChain;
-}
-}
-}   // namespace f4m_1420587f0
 
 // @f4 0x142058870
 // Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::GFx::AS3::MultinameHash<bool,2>::Key,bool,Scaleform::GFx::AS3::MultinameHash<bool,2>::Key::HashFunctor>,Scaleform::HashNode<Scaleform::GFx::AS3::M   sf_hash.h:700
@@ -11447,42 +11075,6 @@ Target_14205b060* Scaleform_HashNode_ctor_6(Target_14205b060* out, SourcePair_14
 }
 }   // namespace f4m_14205b060
 
-// @f4 0x14205b090
-// Scaleform::HashNode<Scaleform::GFx::AS3::MultinameHash<Scaleform::GFx::AS3::ClassTraits::Traits *,329>::Key,Scaleform::GFx::AS3::ClassTraits::Traits *,Scaleform::GFx::AS3::MultinameHash<Scaleform::GFx   sf_hash.h:1147
-namespace f4m_14205b0a0 {
-struct A_14205b0a0
-{
-    char pad00[0x18];
-    uint32_t refCount;      // 0x18
-};
-
-struct B_14205b0a0
-{
-    char pad00[0x20];
-    uint32_t flags;         // 0x20
-};
-
-struct Handle_14205b0a0
-{
-    A_14205b0a0* first;     // 0x00
-    B_14205b0a0* second;    // 0x08
-    void* third;            // 0x10
-
-    Handle_14205b0a0* Scaleform_HashNode_ctor_7(const Handle_14205b0a0* other);
-};
-
-Handle_14205b0a0* Handle_14205b0a0::Scaleform_HashNode_ctor_7(const Handle_14205b0a0* other)
-{
-    first = other->first;
-    ++first->refCount;
-    second = other->second;
-    if (second)
-        second->flags = (second->flags + 1) & 0x8fbfffff;
-    third = other->third;
-    return this;
-}
-}   // namespace f4m_14205b0a0
-
 // @f4 0x14205b0d0
 // Scaleform::HashNode<Scaleform::GFx::AS3::MultinameHash<Scaleform::GFx::AS3::ClassTraits::Traits *,329>::Key,Scaleform::GFx::AS3::ClassTraits::Traits *,Scaleform::GFx::AS3::MultinameHash<Scaleform::GFx   sf_hash.h:1148
 namespace f4m_14205b0e0 {
@@ -11611,34 +11203,6 @@ CopyResult* Scaleform_HashNode_ctor_10(CopyResult* dst, CopySource* src)
     return dst;
 }
 }   // namespace f4m_14205b150
-
-// @f4 0x14205b180
-// Scaleform::HashNode<Scaleform::Ptr<Scaleform::GFx::ASStringNode>,unsigned long,Scaleform::GFx::AS3::ASStringNodePtrHashFunc>::HashNode<Scaleform::Ptr<Scaleform::GFx::ASStringNode>,unsigned long,Scalef   sf_hash.h:1147
-namespace f4m_14205b190 {
-struct FUN_14205b190_Src {
-    uint64_t unk00;
-    uint32_t unk08;
-};
-
-struct FUN_14205b190_Ref {
-    uint8_t unk00[0x18];
-    uint32_t unk18;
-};
-
-extern "C" FUN_14205b190_Src* Scaleform_HashNode_ctor_11(FUN_14205b190_Src* self, FUN_14205b190_Src* src)
-{
-    uint64_t ptr = src->unk00;
-    if (ptr != 0)
-    {
-        FUN_14205b190_Ref* ref = reinterpret_cast<FUN_14205b190_Ref*>(ptr);
-        ++ref->unk18;
-    }
-
-    self->unk00 = src->unk00;
-    self->unk08 = src->unk08;
-    return self;
-}
-}   // namespace f4m_14205b190
 
 // @f4 0x14205b1a0
 // Scaleform::HashNode<Scaleform::Ptr<Scaleform::GFx::ASStringNode>,unsigned long,Scaleform::GFx::AS3::ASStringNodePtrHashFunc>::HashNode<Scaleform::Ptr<Scaleform::GFx::ASStringNode>,unsigned long,Scalef   sf_hash.h:1148
@@ -11967,20 +11531,6 @@ Pointer* Scaleform_HashSet_ctor_4(Pointer* ptr)
 }
 }   // namespace f4m_14205b3d0
 
-// @f4 0x14205b3d0
-// Scaleform::HashSet<Scaleform::HashNode<Scaleform::GFx::ASStringNode *,__int64,Scaleform::GFx::AS3::ASStringNodeHashFunc>,Scaleform::HashNode<Scaleform::GFx::ASStringNode *,__int64,Scaleform::GFx::AS3:   sf_hash.h:914
-namespace f4m_14205b3e0 {
-struct Pointer {
-    void* ptr;
-};
-
-Pointer* Scaleform_HashSet_ctor_5(Pointer* ptr)
-{
-    ptr->ptr = nullptr;
-    return ptr;
-}
-}   // namespace f4m_14205b3e0
-
 // @f4 0x14205b3e0
 // Scaleform::HashSet<Scaleform::HashNode<Scaleform::GFx::AS3::GASRefCountBase *,Scaleform::GFx::AS3::WeakProxy *,Scaleform::FixedSizeHash<Scaleform::GFx::AS3::GASRefCountBase *> >,Scaleform::HashNode<Sc   sf_hash.h:914
 namespace f4m_14205b3f0 {
@@ -12178,20 +11728,6 @@ Pointer* Scaleform_HashSetBase_ctor_4(Pointer* ptr)
 }
 }   // namespace f4m_14205b4c0
 
-// @f4 0x14205b4c0
-// Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::GFx::ASStringNode *,__int64,Scaleform::GFx::AS3::ASStringNodeHashFunc>,Scaleform::HashNode<Scaleform::GFx::ASStringNode *,__int64,Scaleform::GFx::   sf_hash.h:196
-namespace f4m_14205b4d0 {
-struct Pointer {
-    void* ptr;
-};
-
-Pointer* Scaleform_HashSetBase_ctor_5(Pointer* ptr)
-{
-    ptr->ptr = nullptr;
-    return ptr;
-}
-}   // namespace f4m_14205b4d0
-
 // @f4 0x14205b4d0
 // Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::GFx::AS3::GASRefCountBase *,Scaleform::GFx::AS3::WeakProxy *,Scaleform::FixedSizeHash<Scaleform::GFx::AS3::GASRefCountBase *> >,Scaleform::HashNod   sf_hash.h:196
 namespace f4m_14205b4e0 {
@@ -12275,20 +11811,6 @@ Pointer* Scaleform_HashSetBase_ctor_11(Pointer* ptr)
     return ptr;
 }
 }   // namespace f4m_14205b530
-
-// @f4 0x14205b530
-// Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::Ptr<Scaleform::GFx::ASStringNode>,unsigned long,Scaleform::GFx::AS3::ASStringNodePtrHashFunc>,Scaleform::HashNode<Scaleform::Ptr<Scaleform::GFx::A   sf_hash.h:196
-namespace f4m_14205b540 {
-struct Pointer {
-    void* ptr;
-};
-
-Pointer* Scaleform_HashSetBase_ctor_12(Pointer* ptr)
-{
-    ptr->ptr = nullptr;
-    return ptr;
-}
-}   // namespace f4m_14205b540
 
 // @f4 0x14205b540
 // Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::GFx::ASString,Scaleform::GFx::MovieImpl::StickyVarNode *,Scaleform::GFx::ASStringHashFunctor>,Scaleform::HashNode<Scaleform::GFx::ASString,Scalefo   sf_hash.h:196
@@ -12534,20 +12056,6 @@ Pointer* Scaleform_HashUncachedLH_ctor(Pointer* ptr)
     return ptr;
 }
 }   // namespace f4m_14205b640
-
-// @f4 0x14205b640
-// Scaleform::HashUncachedLH<Scaleform::GFx::ASStringNode *,__int64,Scaleform::GFx::AS3::ASStringNodeHashFunc,333>::HashUncachedLH<Scaleform::GFx::ASStringNode *,__int64,Scaleform::GFx::AS3::ASStringNode   sf_hash.h:1477
-namespace f4m_14205b650 {
-struct Pointer {
-    void* ptr;
-};
-
-Pointer* Scaleform_HashUncachedLH_ctor_2(Pointer* ptr)
-{
-    ptr->ptr = nullptr;
-    return ptr;
-}
-}   // namespace f4m_14205b650
 
 // @f4 0x14205b650
 // Scaleform::HashUncachedLH<Scaleform::GFx::MovieDefImpl *,Scaleform::GFx::AS3::MovieRoot::LoadedMovieDefInfo,Scaleform::IdentityHash<Scaleform::GFx::MovieDefImpl *>,2>::HashUncachedLH<Scaleform::GFx::M   sf_hash.h:1477
@@ -13050,46 +12558,6 @@ Block* Scaleform_HashsetCachedNodeEntry_ctor_8(Block* destination, const Block* 
     return destination;
 }
 }   // namespace f4m_14205b8e0
-
-// @f4 0x14205ba40
-// Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::GFx::AS3::MultinameHash<Scaleform::GFx::AS3::ClassTraits::Traits *,329>::Key,Scaleform::GFx::AS3::ClassTraits::Traits *,Scaleform::GFx:   sf_hash.h:1232
-namespace f4m_14205ba50 {
-struct FUN_14205ba50_Src {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-};
-
-struct FUN_14205ba50_Ref {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint32_t unk18;
-    uint32_t unk1c;
-    uint32_t unk20;
-};
-
-extern "C" FUN_14205ba50_Src* Scaleform_HashsetCachedNodeEntry_ctor(FUN_14205ba50_Src* self, FUN_14205ba50_Src* src)
-{
-    self->unk00 = src->unk00;
-    self->unk08 = src->unk08;
-    self->unk10 = src->unk10;
-    FUN_14205ba50_Ref* ref = reinterpret_cast<FUN_14205ba50_Ref*>(self->unk10);
-    ++ref->unk18;
-    self->unk18 = src->unk18;
-    if (self->unk18 != 0) {
-        FUN_14205ba50_Ref* ref2 = reinterpret_cast<FUN_14205ba50_Ref*>(self->unk18);
-        ref2->unk20 = (ref2->unk20 + 1) & 0x8FBFFFFF;
-    }
-    self->unk20 = src->unk20;
-    return self;
-}
-}   // namespace f4m_14205ba50
 
 // @f4 0x14205ba90
 // Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::GFx::AS3::MultinameHash<bool,2>::Key,bool,Scaleform::GFx::AS3::MultinameHash<bool,2>::Key::HashFunctor>,Scaleform::HashNode<Scaleform::   sf_hash.h:1234
@@ -14273,35 +13741,6 @@ namespace Scaleform
 }
 }   // namespace f4m_14205dd20
 
-// @f4 0x14205de00
-// Scaleform::GFx::ASString::ASString   gfx_asstring.h:402
-namespace f4m_14205de10 {
-// A reference-counted object with its count at +0x18.
-struct Counted_14205de10
-{
-	void* unk00;
-	void* unk08;
-	void* unk10;
-	unsigned int m_refCount;  // 18
-};
-
-// A pointer that holds a reference on its object.
-struct CountedPtr_14205de10
-{
-	Counted_14205de10* m_object;  // 00
-
-	CountedPtr_14205de10& GFx_ASString_ctor(const CountedPtr_14205de10& a_other);
-};
-
-// Takes the other pointer's object and adds a reference to it.
-CountedPtr_14205de10& CountedPtr_14205de10::GFx_ASString_ctor(const CountedPtr_14205de10& a_other)
-{
-	m_object = a_other.m_object;
-	++m_object->m_refCount;
-	return *this;
-}
-}   // namespace f4m_14205de10
-
 // @f4 0x14205de10
 // Scaleform::GFx::ASString::ASString   gfx_asstring.h:390
 namespace f4m_14205de20 {
@@ -14319,12 +13758,6 @@ Object_14205de20** StoreAndRetainObject(Object_14205de20** destination, Object_1
     return destination;
 }
 }   // namespace f4m_14205de20
-
-// @f4 0x14205de20
-// Scaleform::GFx::ASStringNodeHolder::ASStringNodeHolder   gfx_asstring.h:129
-namespace f4m_14205de30 {
-void* GFx_ASStringNodeHolder_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace f4m_14205de30
 
 // @f4 0x14205de30
 // Scaleform::GFx::AS3::ASVM::ASVM   as3_movieroot.cpp:52
@@ -16842,24 +16275,6 @@ PairB220* HashSetBase_Iterator_ctor_6(PairB220* self, void* first, void* second)
 }
 }   // namespace f4m_142060480
 
-// @f4 0x142060480
-// Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::Ptr<Scaleform::GFx::ASStringNode>,unsigned long,Scaleform::GFx::AS3::ASStringNodePtrHashFunc>,Scaleform::HashNode<Scaleform::Ptr<Scaleform::GFx::A   sf_hash.h:631
-namespace f4m_142060490 {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
-    void* first;
-    void* second;
-};
-
-// Initializes the record from the two arguments and returns it.
-PairB220* HashSetBase_Iterator_ctor_7(PairB220* self, void* first, void* second)
-{
-    self->first = first;
-    self->second = second;
-    return self;
-}
-}   // namespace f4m_142060490
-
 // @f4 0x142060490
 // Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::GFx::AS3::Abc::MbiInd,Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::InstanceTraits::Traits>,Scaleform::FixedSizeHash<Scaleform::GFx::AS3::Abc::Mb   sf_hash.h:631
 namespace f4m_1420604a0 {
@@ -16949,92 +16364,6 @@ ValuePair* MakeValuePair(ValuePair* self, void* ptr, int32_t value)
     return self;
 }
 }   // namespace f4m_1420604f0
-
-// @f4 0x1420604f0
-// Scaleform::GFx::AS3::MultinameHash<Scaleform::GFx::AS3::ClassTraits::Traits *,329>::Key::Key   as3_vm.h:187
-namespace f4m_142060500 {
-struct RefCounted_142060500 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    long refCount;   
-};
-
-struct FlaggedObject_142060500 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint32_t unk18;
-    uint32_t unk1c;
-    uint32_t flags;    
-};
-
-struct Pair_142060500 {
-    RefCounted_142060500* first;  
-    FlaggedObject_142060500* second; 
-};
-
-Pair_142060500* MultinameHash_Key_ctor(Pair_142060500* dest, const Pair_142060500* src)
-{
-    RefCounted_142060500* first = src->first;
-    dest->first = first;
-    ++first->refCount;
-
-    FlaggedObject_142060500* second = src->second;
-    dest->second = second;
-    if (second != 0) {
-        uint32_t flags = second->flags + 1;
-        second->flags = flags & 0x8fbfffff;
-    }
-
-    return dest;
-}
-}   // namespace f4m_142060500
-
-// @f4 0x142060520
-// Scaleform::GFx::AS3::MultinameHash<Scaleform::GFx::AS3::ClassTraits::Traits *,329>::Key::Key   as3_vm.h:186
-namespace f4m_142060530 {
-struct RefCountedObject
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    long refCount;   
-};
-
-struct FlaggedObject_142060530
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    int flags;       
-};
-
-struct Pair_142060530
-{
-    RefCountedObject* first;
-    FlaggedObject_142060530* second;
-};
-
-Pair_142060530* MultinameHash_Key_ctor_2(Pair_142060530* result, RefCountedObject** source, FlaggedObject_142060530* flagSource)
-{
-    RefCountedObject* first = *source;
-    result->first = first;
-    ++first->refCount;
-
-    result->second = flagSource;
-    if (flagSource != 0) {
-        int flags = flagSource->flags + 1;
-        flagSource->flags = flags & 0x8fbfffff;
-    }
-
-    return result;
-}
-}   // namespace f4m_142060530
 
 // @f4 0x142060550
 // Scaleform::GFx::AS3::MultinameHash<bool,2>::Key::Key   as3_vm.h:187
@@ -23967,57 +23296,6 @@ void Items_FUN_142067350::Scaleform_ArrayDataBase_dtor()
 }
 }   // namespace f4m_142067350
 
-// @f4 0x1420673c0
-// Scaleform::ArrayDataBase<Scaleform::GFx::AS3::SlotContainerType::Pair,Scaleform::AllocatorLH<Scaleform::GFx::AS3::SlotContainerType::Pair,332>,Scaleform::ArrayDefaultPolicy>::~ArrayDataBase<Scaleform:   sf_array.h:94
-namespace f4m_1420673d0 {
-extern "C" void AS3_SlotInfo_dtor(void* self);
-extern "C" void GFx_ASStringNode_ReleaseNode(void* self);
-extern "C" void* Scaleform_Memory_pGlobalHeap;
-
-struct Element_1420673d0 {
-    void* ptr;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-};
-
-struct Array_1420673d0 {
-    Element_1420673d0* data;
-    uint64_t size;
-};
-
-extern "C" void Scaleform_ArrayDataBase_dtor_2(Array_1420673d0* self)
-{
-    uint64_t count = self->size;
-    Element_1420673d0* p = self->data;
-    p = reinterpret_cast<Element_1420673d0*>(reinterpret_cast<uint8_t*>(p) - 0x38);
-    p = reinterpret_cast<Element_1420673d0*>(reinterpret_cast<uint8_t*>(p) + count * 0x38);
-
-    if (count != 0) {
-        do {
-            AS3_SlotInfo_dtor(&p->unk10);
-            void* obj = p->ptr;
-            if (obj != nullptr) {
-                if (--*reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(obj) + 0x18) == 0) {
-                    GFx_ASStringNode_ReleaseNode(obj);
-                }
-            }
-            p = reinterpret_cast<Element_1420673d0*>(reinterpret_cast<uint8_t*>(p) - 0x38);
-        } while (--count);
-    }
-
-    void* mgr = Scaleform_Memory_pGlobalHeap;
-    void* data = self->data;
-    void** vtable = *reinterpret_cast<void***>(mgr);
-    typedef void (*FUN_VTABLE_FREE)(void*, void*);
-    FUN_VTABLE_FREE func = reinterpret_cast<FUN_VTABLE_FREE>(vtable[0x60 / 8]);
-    func(mgr, data);
-}
-}   // namespace f4m_1420673d0
-
 // @f4 0x142067440
 // Scaleform::ArrayDataBase<Scaleform::GFx::AS3::Slots::Pair,Scaleform::AllocatorLH<Scaleform::GFx::AS3::Slots::Pair,332>,Scaleform::ArrayDefaultPolicy>::~ArrayDataBase<Scaleform::GFx::AS3::Slots::Pair,S   sf_array.h:94
 namespace f4m_142067450 {
@@ -25382,56 +24660,6 @@ void ContextImpl_ContextData_ImplMixin_dtor(void* param) {
 }
 }   // namespace f4m_142068700
 
-// @f4 0x1420687c0
-// Scaleform::Hash<Scaleform::GFx::ASStringNode *,__int64,Scaleform::GFx::AS3::ASStringNodeHashFunc,Scaleform::AllocatorLH<Scaleform::GFx::ASStringNode *,333>,Scaleform::HashNode<Scaleform::GFx::ASString   sf_hash.h:1284
-namespace f4m_1420687d0 {
-struct Entry
-{
-    uint8_t unknown000[8];
-    uint64_t count;
-    int64_t unknown010;
-};
-
-struct Object
-{
-    Entry* buffer;
-};
-
-struct Allocator
-{
-    virtual void unknown000() = 0;
-    virtual void unknown008() = 0;
-    virtual void unknown010() = 0;
-    virtual void unknown018() = 0;
-    virtual void unknown020() = 0;
-    virtual void unknown028() = 0;
-    virtual void unknown030() = 0;
-    virtual void unknown038() = 0;
-    virtual void unknown040() = 0;
-    virtual void unknown048() = 0;
-    virtual void unknown050() = 0;
-    virtual void unknown058() = 0;
-    virtual void unknown060(Entry* buffer) = 0;
-};
-
-extern Allocator* Scaleform_Memory_pGlobalHeap;
-
-void Scaleform_Hash_dtor(Object* object)
-{
-    if (object->buffer != NULL)
-    {
-        uint64_t count = object->buffer->count;
-        for (uint64_t i = 0; i <= count; ++i)
-        {
-            if (object->buffer[i].unknown010 != -2)
-                object->buffer[i].unknown010 = -2;
-        }
-        Scaleform_Memory_pGlobalHeap->unknown060(object->buffer);
-        object->buffer = NULL;
-    }
-}
-}   // namespace f4m_1420687d0
-
 // @f4 0x142068820
 // Scaleform::Hash<Scaleform::GFx::AS3::GASRefCountBase *,Scaleform::GFx::AS3::WeakProxy *,Scaleform::FixedSizeHash<Scaleform::GFx::AS3::GASRefCountBase *>,Scaleform::AllocatorGH<Scaleform::GFx::AS3::GAS   sf_hash.h:1284
 namespace f4m_142068830 {
@@ -25497,66 +24725,6 @@ void Scaleform_Hash_dtor_2(WideTableOwner_142068830* owner)
     }
 }
 }   // namespace f4m_142068830
-
-// @f4 0x142068960
-// Scaleform::HashLH<Scaleform::GFx::ASStringNode *,__int64,Scaleform::GFx::AS3::ASStringNodeHashFunc,333,Scaleform::HashNode<Scaleform::GFx::ASStringNode *,__int64,Scaleform::GFx::AS3::ASStringNodeHashF   sf_hash.h:1414
-namespace f4m_142068970 {
-class HeapAllocator
-{
-public:
-    virtual void Func00();
-    virtual void Func01();
-    virtual void Func02();
-    virtual void Func03();
-    virtual void Func04();
-    virtual void Func05();
-    virtual void Func06();
-    virtual void Func07();
-    virtual void Func08();
-    virtual void Func09();
-    virtual void Func10();
-    virtual void Func11();
-    virtual void Deallocate(void* block);
-};
-
-extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
-
-struct TableEntry
-{
-    unsigned long long key;
-    void* value;
-    void* next;
-};
-
-struct TableData_142068970
-{
-    void* reserved;
-    unsigned long long lastIndex;
-    TableEntry entries[1];
-};
-
-struct TableOwner
-{
-    TableData_142068970* data;
-};
-
-void Scaleform_HashLH_dtor(TableOwner* owner)
-{
-    if (owner->data != 0)
-    {
-        unsigned long long lastIndex = owner->data->lastIndex;
-        for (unsigned long long i = 0; i <= lastIndex; ++i)
-        {
-            if (owner->data->entries[i].key != 0xfffffffffffffffeULL)
-            {
-                owner->data->entries[i].key = 0xfffffffffffffffeULL;
-            }
-        }
-        Scaleform_Memory_pGlobalHeap->Deallocate(owner->data);
-        owner->data = 0;
-    }
-}
-}   // namespace f4m_142068970
 
 // @f4 0x142068a20
 // Scaleform::HashNode<int,Scaleform::AutoPtr<Scaleform::ArrayLH<Scaleform::WeakPtr<Scaleform::GFx::DisplayObject>,2,Scaleform::ArrayDefaultPolicy> >,Scaleform::IdentityHash<int> >::~HashNode<int,Scalefo
@@ -25713,61 +24881,6 @@ Record142068ad0::~Record142068ad0()
 }}  // GFx::AS3
 }   // Scaleform
 }   // namespace f4m_142068ad0
-
-// @f4 0x142068b60
-// Scaleform::HashNode<Scaleform::GFx::AS3::MultinameHash<Scaleform::GFx::AS3::ClassTraits::Traits *,329>::Key,Scaleform::GFx::AS3::ClassTraits::Traits *,Scaleform::GFx::AS3::MultinameHash<Scaleform::GFx
-namespace f4m_142068b70 {
-// A garbage-collected object: the low 22 bits of refCount are the count.
-struct GcObject142068b70 {
-    char pad00[0x20];
-    uint32_t refCount;  // 20
-};
-// Called after a reference was dropped (collects when needed).
-void AS3_RefCountBaseGC_ReleaseInternal(GcObject142068b70* object);
-
-struct Owner142068b70 {
-    char pad00[0x18];
-    int32_t users;  // 18
-};
-// Release the owner once its last user is gone.
-void GFx_ASStringNode_ReleaseNode(Owner142068b70* owner);
-
-// A value holding an object pointer; bit 0 set marks a tagged (unowned) pointer.
-struct Value142068b70 {
-    Owner142068b70* owner;  // 00
-    uintptr_t object;       // 08
-
-    void Scaleform_HashNode_dtor_3();
-};
-
-// Release the held object and the owner.
-void Value142068b70::Scaleform_HashNode_dtor_3()
-{
-    uintptr_t held = object;
-    if (held != 0)
-    {
-        if (held & 1)
-        {
-            object = held - 1;
-        }
-        else
-        {
-            GcObject142068b70* gcObject = reinterpret_cast<GcObject142068b70*>(held);
-            uint32_t count = gcObject->refCount;
-            if (count & 0x3fffff)
-            {
-                gcObject->refCount = count - 1;
-                AS3_RefCountBaseGC_ReleaseInternal(gcObject);
-            }
-        }
-    }
-    Owner142068b70* valueOwner = owner;
-    if (--valueOwner->users == 0)
-    {
-        GFx_ASStringNode_ReleaseNode(valueOwner);
-    }
-}
-}   // namespace f4m_142068b70
 
 // @f4 0x142068bb0
 // Scaleform::HashNode<Scaleform::GFx::AS3::MultinameHash<bool,2>::Key,bool,Scaleform::GFx::AS3::MultinameHash<bool,2>::Key::HashFunctor>::~HashNode<Scaleform::GFx::AS3::MultinameHash<bool,2>::Key,bool,S
@@ -26026,66 +25139,6 @@ void Scaleform_HashSet_dtor_2(TableOwner* owner)
     }
 }
 }   // namespace f4m_142068d40
-
-// @f4 0x142068db0
-// Scaleform::HashSet<Scaleform::HashNode<Scaleform::GFx::ASStringNode *,__int64,Scaleform::GFx::AS3::ASStringNodeHashFunc>,Scaleform::HashNode<Scaleform::GFx::ASStringNode *,__int64,Scaleform::GFx::AS3:   sf_hash.h:919
-namespace f4m_142068dc0 {
-class HeapAllocator
-{
-public:
-    virtual void Func00();
-    virtual void Func01();
-    virtual void Func02();
-    virtual void Func03();
-    virtual void Func04();
-    virtual void Func05();
-    virtual void Func06();
-    virtual void Func07();
-    virtual void Func08();
-    virtual void Func09();
-    virtual void Func10();
-    virtual void Func11();
-    virtual void Deallocate(void* block);
-};
-
-extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
-
-struct TableEntry
-{
-    unsigned long long key;
-    void* value;
-    void* next;
-};
-
-struct TableData_142068dc0
-{
-    void* reserved;
-    unsigned long long lastIndex;
-    TableEntry entries[1];
-};
-
-struct TableOwner
-{
-    TableData_142068dc0* data;
-};
-
-void Scaleform_HashSet_dtor_3(TableOwner* owner)
-{
-    if (owner->data != 0)
-    {
-        unsigned long long lastIndex = owner->data->lastIndex;
-        for (unsigned long long i = 0; i <= lastIndex; ++i)
-        {
-            if (owner->data->entries[i].key != 0xfffffffffffffffeULL)
-            {
-                owner->data->entries[i].key = 0xfffffffffffffffeULL;
-            }
-        }
-        Scaleform_Memory_pGlobalHeap->Deallocate(owner->data);
-        owner->data = 0;
-    }
-}
-}   // namespace f4m_142068dc0
 
 // @f4 0x142068e10
 // Scaleform::HashSet<Scaleform::HashNode<Scaleform::GFx::AS3::GASRefCountBase *,Scaleform::GFx::AS3::WeakProxy *,Scaleform::FixedSizeHash<Scaleform::GFx::AS3::GASRefCountBase *> >,Scaleform::HashNode<Sc   sf_hash.h:919
@@ -26473,66 +25526,6 @@ void HashSet1420690a0::Scaleform_HashSetBase_dtor_5()
 }
 }   // namespace f4m_1420690a0
 
-// @f4 0x142069140
-// Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::GFx::ASStringNode *,__int64,Scaleform::GFx::AS3::ASStringNodeHashFunc>,Scaleform::HashNode<Scaleform::GFx::ASStringNode *,__int64,Scaleform::GFx::   sf_hash.h:202
-namespace f4m_142069150 {
-class HeapAllocator
-{
-public:
-    virtual void Func00();
-    virtual void Func01();
-    virtual void Func02();
-    virtual void Func03();
-    virtual void Func04();
-    virtual void Func05();
-    virtual void Func06();
-    virtual void Func07();
-    virtual void Func08();
-    virtual void Func09();
-    virtual void Func10();
-    virtual void Func11();
-    virtual void Deallocate(void* block);
-};
-
-extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
-
-struct TableEntry
-{
-    unsigned long long key;
-    void* value;
-    void* next;
-};
-
-struct TableData_142069150
-{
-    void* reserved;
-    unsigned long long lastIndex;
-    TableEntry entries[1];
-};
-
-struct TableOwner
-{
-    TableData_142069150* data;
-};
-
-void Scaleform_HashSetBase_dtor_6(TableOwner* owner)
-{
-    if (owner->data != 0)
-    {
-        unsigned long long lastIndex = owner->data->lastIndex;
-        for (unsigned long long i = 0; i <= lastIndex; ++i)
-        {
-            if (owner->data->entries[i].key != 0xfffffffffffffffeULL)
-            {
-                owner->data->entries[i].key = 0xfffffffffffffffeULL;
-            }
-        }
-        Scaleform_Memory_pGlobalHeap->Deallocate(owner->data);
-        owner->data = 0;
-    }
-}
-}   // namespace f4m_142069150
-
 // @f4 0x1420691a0
 // Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::GFx::AS3::GASRefCountBase *,Scaleform::GFx::AS3::WeakProxy *,Scaleform::FixedSizeHash<Scaleform::GFx::AS3::GASRefCountBase *> >,Scaleform::HashNod   sf_hash.h:202
 namespace f4m_1420691b0 {
@@ -26885,73 +25878,6 @@ void Scaleform_HashSetBase_dtor(Table_142069330** self)
     }
 }
 }   // namespace f4m_142069330
-
-// @f4 0x142069550
-// Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::Ptr<Scaleform::GFx::ASStringNode>,unsigned long,Scaleform::GFx::AS3::ASStringNodePtrHashFunc>,Scaleform::HashNode<Scaleform::Ptr<Scaleform::GFx::A   sf_hash.h:202
-namespace f4m_142069560 {
-class HandleManager_142068630;
-struct RefObject_1420695f0;
-
-class MemoryManager_142069560 {
-public:
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60(void* block);
-};
-
-extern HandleManager_142068630* Scaleform_Memory_pGlobalHeap;
-
-struct RefCounted_142069560 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    int refCount;   
-};
-
-struct Slot_142069560 {
-    int64_t key;                    
-    RefCounted_142069560* value;    
-    uint64_t unk10;
-};
-
-struct Table_142069560 {
-    uint64_t unk00;
-    uint64_t lastIndex;             
-    Slot_142069560 slots[1];        
-};
-void GFx_ASStringNode_ReleaseNode(RefObject_1420695f0*);
-
-void Scaleform_HashSetBase_dtor_9(Table_142069560** self)
-{
-    Table_142069560* table = *self;
-    if (table) {
-        uint64_t last = table->lastIndex;
-        for (uint64_t index = 0; index <= last; ++index) {
-            Slot_142069560& slot = (*self)->slots[index];
-            if (slot.key != -2) {
-                RefCounted_142069560* value = slot.value;
-                if (value) {
-                    if (--value->refCount == 0)
-                        GFx_ASStringNode_ReleaseNode((RefObject_1420695f0*)value);
-                }
-                slot.key = -2;
-            }
-        }
-        ((MemoryManager_142069560*)Scaleform_Memory_pGlobalHeap)->unk60(*self);
-        *self = 0;
-    }
-}
-}   // namespace f4m_142069560
 
 // @f4 0x1420695e0
 // Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::GFx::ASString,Scaleform::GFx::MovieImpl::StickyVarNode *,Scaleform::GFx::ASStringHashFunctor>,Scaleform::HashNode<Scaleform::GFx::ASString,Scalefo   sf_hash.h:202
@@ -27709,66 +26635,6 @@ void Scaleform_HashSetLH_dtor_2(TableOwner* owner)
     }
 }
 }   // namespace f4m_142069ad0
-
-// @f4 0x142069b60
-// Scaleform::HashUncachedLH<Scaleform::GFx::ASStringNode *,__int64,Scaleform::GFx::AS3::ASStringNodeHashFunc,333>::~HashUncachedLH<Scaleform::GFx::ASStringNode *,__int64,Scaleform::GFx::AS3::ASStringNod   sf_hash.h:1480
-namespace f4m_142069b70 {
-class HeapAllocator
-{
-public:
-    virtual void Func00();
-    virtual void Func01();
-    virtual void Func02();
-    virtual void Func03();
-    virtual void Func04();
-    virtual void Func05();
-    virtual void Func06();
-    virtual void Func07();
-    virtual void Func08();
-    virtual void Func09();
-    virtual void Func10();
-    virtual void Func11();
-    virtual void Deallocate(void* block);
-};
-
-extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
-
-struct TableEntry
-{
-    unsigned long long key;
-    void* value;
-    void* next;
-};
-
-struct TableData_142069b70
-{
-    void* reserved;
-    unsigned long long lastIndex;
-    TableEntry entries[1];
-};
-
-struct TableOwner
-{
-    TableData_142069b70* data;
-};
-
-void Scaleform_HashUncachedLH_dtor(TableOwner* owner)
-{
-    if (owner->data != 0)
-    {
-        unsigned long long lastIndex = owner->data->lastIndex;
-        for (unsigned long long i = 0; i <= lastIndex; ++i)
-        {
-            if (owner->data->entries[i].key != 0xfffffffffffffffeULL)
-            {
-                owner->data->entries[i].key = 0xfffffffffffffffeULL;
-            }
-        }
-        Scaleform_Memory_pGlobalHeap->Deallocate(owner->data);
-        owner->data = 0;
-    }
-}
-}   // namespace f4m_142069b70
 
 // @f4 0x142069bf0
 // Scaleform::GFx::AS3::MultinameHash<Scaleform::GFx::AS3::ClassTraits::Traits *,329>::~MultinameHash<Scaleform::GFx::AS3::ClassTraits::Traits *,329>   as3_vm.h:210
@@ -29799,61 +28665,6 @@ IntervalTimer::~IntervalTimer() throw()
 }
 }   // namespace f4m_14206c310
 
-// @f4 0x14206c3c0
-// Scaleform::GFx::AS3::MultinameHash<Scaleform::GFx::AS3::ClassTraits::Traits *,329>::Key::~Key
-namespace f4m_14206c3d0 {
-// A garbage-collected object: the low 22 bits of refCount are the count.
-struct GcObject14206c3d0 {
-    char pad00[0x20];
-    uint32_t refCount;  // 20
-};
-// Called after a reference was dropped (collects when needed).
-void AS3_RefCountBaseGC_ReleaseInternal(GcObject14206c3d0* object);
-
-struct Owner14206c3d0 {
-    char pad00[0x18];
-    int32_t users;  // 18
-};
-// Release the owner once its last user is gone.
-void GFx_ASStringNode_ReleaseNode(Owner14206c3d0* owner);
-
-// A value holding an object pointer; bit 0 set marks a tagged (unowned) pointer.
-struct Value14206c3d0 {
-    Owner14206c3d0* owner;  // 00
-    uintptr_t object;       // 08
-
-    void MultinameHash_Key_dtor();
-};
-
-// Release the held object and the owner.
-void Value14206c3d0::MultinameHash_Key_dtor()
-{
-    uintptr_t held = object;
-    if (held != 0)
-    {
-        if (held & 1)
-        {
-            object = held - 1;
-        }
-        else
-        {
-            GcObject14206c3d0* gcObject = reinterpret_cast<GcObject14206c3d0*>(held);
-            uint32_t count = gcObject->refCount;
-            if (count & 0x3fffff)
-            {
-                gcObject->refCount = count - 1;
-                AS3_RefCountBaseGC_ReleaseInternal(gcObject);
-            }
-        }
-    }
-    Owner14206c3d0* valueOwner = owner;
-    if (--valueOwner->users == 0)
-    {
-        GFx_ASStringNode_ReleaseNode(valueOwner);
-    }
-}
-}   // namespace f4m_14206c3d0
-
 // @f4 0x14206c410
 // Scaleform::GFx::AS3::MultinameHash<bool,2>::Key::~Key
 namespace f4m_14206c420 {
@@ -30887,34 +29698,6 @@ void AS3_Object_dtor(DisplayInstance* display)
     AS3_GASRefCountBase_dtor(display);
 }
 }   // namespace f4m_14206ce30
-
-// @f4 0x14206cef0
-// Scaleform::GFx::AS3::SlotContainerType::Pair::~Pair
-namespace f4m_14206cf00 {
-struct RefCounted
-{
-    uint8_t unknown000[0x18];
-    long refCount;
-};
-
-struct Object
-{
-    RefCounted* refCounted;
-    uint8_t unknown008[0x8];
-    uint8_t unknown010;
-};
-
-void AS3_SlotInfo_dtor(void* object);
-void GFx_ASStringNode_ReleaseNode(RefCounted* object);
-
-void SlotContainerType_Pair_dtor(Object* object)
-{
-    AS3_SlotInfo_dtor(&object->unknown010);
-    RefCounted* refCounted = object->refCounted;
-    if (refCounted != NULL && --refCounted->refCount == 0)
-        GFx_ASStringNode_ReleaseNode(refCounted);
-}
-}   // namespace f4m_14206cf00
 
 // @f4 0x14206cf20
 // Scaleform::GFx::AS3::Slots::Pair::~Pair
@@ -34995,44 +33778,6 @@ void Scaleform_HashNode_op_assign_14(Object* apThis, Arg1* apArg1)
 }
 }   // namespace f4m_142070100
 
-// @f4 0x142070120
-// Scaleform::HashNode<Scaleform::Ptr<Scaleform::GFx::ASStringNode>,unsigned long,Scaleform::GFx::AS3::ASStringNodePtrHashFunc>::operator=
-namespace f4m_142070130 {
-extern "C" void GFx_ASStringNode_ReleaseNode(void* self);
-
-struct RefCounted_142070130 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint32_t refCount;
-};
-
-struct Ptr_142070130 {
-    RefCounted_142070130* ptr;
-    uint32_t unk08;
-};
-
-extern "C" Ptr_142070130* Scaleform_HashNode_op_assign_15(Ptr_142070130* self, Ptr_142070130* other)
-{
-    RefCounted_142070130* incoming = other->ptr;
-    if (incoming != nullptr) {
-        ++incoming->refCount;
-    }
-    RefCounted_142070130* current = self->ptr;
-    if (current != nullptr) {
-        if (--current->refCount == 0) {
-            GFx_ASStringNode_ReleaseNode(current);
-        }
-    }
-    self->ptr = other->ptr;
-    self->unk08 = other->unk08;
-    return self;
-}
-}   // namespace f4m_142070130
-
 // @f4 0x142070170
 // Scaleform::HashNode<Scaleform::Ptr<Scaleform::GFx::ASStringNode>,unsigned long,Scaleform::GFx::AS3::ASStringNodePtrHashFunc>::operator=   sf_hash.h:1149
 namespace f4m_142070180 {
@@ -35385,38 +34130,6 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_op_assign_4(Object* other)
     return this;
 }
 }   // namespace f4m_1420705c0
-
-// @f4 0x1420705f0
-// Scaleform::Ptr<Scaleform::GFx::ASStringNode>::operator=   sf_refcount.h:447
-namespace f4m_142070600 {
-extern "C" void GFx_ASStringNode_ReleaseNode(void* self);
-
-struct RefCounted_142070600 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint32_t refCount;
-};
-
-extern "C" RefCounted_142070600** Scaleform_Ptr_op_assign_5(RefCounted_142070600** self, RefCounted_142070600** other)
-{
-    RefCounted_142070600* incoming = *other;
-    if (incoming != nullptr) {
-        ++incoming->refCount;
-    }
-    RefCounted_142070600* current = *self;
-    if (current != nullptr) {
-        if (--current->refCount == 0) {
-            GFx_ASStringNode_ReleaseNode(current);
-        }
-    }
-    *self = *other;
-    return self;
-}
-}   // namespace f4m_142070600
 
 // @f4 0x142070640
 // Scaleform::Ptr<Scaleform::GFx::ASStringNode>::operator=   sf_refcount.h:455
@@ -38900,57 +37613,6 @@ unsigned int DynAttrsKey_HashFunctor_op_call(void* a_unused, const PackedIdRef_1
 }
 }   // namespace f4m_142074e10
 
-// @f4 0x142074e10
-// Scaleform::GFx::AS3::MultinameHash<Scaleform::GFx::AS3::ClassTraits::Traits *,329>::Key::HashFunctor::operator()   as3_vm.h:195
-namespace f4m_142074e20 {
-struct Inner2 {
-    uint64_t unk00;       // 0x00
-    uint64_t unk08;       // 0x08
-    uint64_t unk10;       // 0x10
-    uint32_t unk18;       // 0x18
-    uint32_t field0x1c;   // 0x1c
-};
-
-struct Inner {
-    uint64_t unk00;       // 0x00
-    uint64_t unk08;       // 0x08
-    uint64_t unk10;       // 0x10
-    uint64_t unk18;       // 0x18
-    uint64_t unk20;       // 0x20
-    int64_t field0x28;    // 0x28
-    uint64_t unk30;       // 0x30
-    Inner2* field0x38;    // 0x38
-};
-
-struct Outer {
-    uint64_t unk00;       // 0x00
-    uint64_t unk08;       // 0x08
-    uint64_t unk10;       // 0x10
-    uint32_t unk18;       // 0x18
-    uint32_t field0x1c;   // 0x1c
-};
-
-struct ArgType {
-    Outer* field0;        // 0x00
-    Inner* field8;        // 0x08
-};
-
-struct SomeClass {
-    long long Key_HashFunctor_op_call(ArgType* arg2);
-};
-
-long long SomeClass::Key_HashFunctor_op_call(ArgType* arg2) {
-    int64_t rax = arg2->field8->field0x28;
-    rax = (rax << 60) >> 60;
-    rax = (uint32_t)rax;
-    int64_t rcx = (uint32_t)(arg2->field8->field0x38->field0x1c & 0xffffffu) << 2;
-    rax ^= rcx;
-    int64_t rdx = (uint32_t)arg2->field0->field0x1c & 0xffffffu;
-    rax ^= rdx;
-    return rax;
-}
-}   // namespace f4m_142074e20
-
 // @f4 0x142074e50
 // Scaleform::GFx::AS3::MultinameHash<bool,2>::Key::HashFunctor::operator()   as3_vm.h:195
 namespace f4m_142074e60 {
@@ -39586,44 +38248,6 @@ TaggedValueHolder* TaggedValueHolder::Scaleform_HashNode_scalar_deleting_destruc
 }
 }   // namespace f4m_142075680
 
-// @f4 0x1420756d0
-// Scaleform::HashNode<Scaleform::GFx::AS3::MultinameHash<Scaleform::GFx::AS3::ClassTraits::Traits *,329>::Key,Scaleform::GFx::AS3::ClassTraits::Traits *,Scaleform::GFx::AS3::MultinameHash<Scaleform::GFx
-namespace f4m_1420756e0 {
-extern "C" void AS3_RefCountBaseGC_ReleaseInternal(void* self);
-extern "C" void GFx_ASStringNode_ReleaseNode(void* self);
-extern "C" void op_delete(void* ptr);
-
-struct Cls_1420756e0 {
-    void* unk00;
-    void* unk08;
-};
-
-extern "C" Cls_1420756e0* Scaleform_HashNode_scalar_deleting_destructor_6(Cls_1420756e0* self, uint32_t flags)
-{
-    void* p = self->unk08;
-    if (p != nullptr) {
-        if (reinterpret_cast<uintptr_t>(p) & 1) {
-            self->unk08 = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(p) - 1);
-        } else {
-            uint32_t v = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p) + 0x20);
-            if ((v & 0x3FFFFF) != 0) {
-                v = v - 1;
-                *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p) + 0x20) = v;
-                AS3_RefCountBaseGC_ReleaseInternal(p);
-            }
-        }
-    }
-    void* q = self->unk00;
-    if (--*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(q) + 0x18) == 0) {
-        GFx_ASStringNode_ReleaseNode(q);
-    }
-    if (flags & 1) {
-        op_delete(self);
-    }
-    return self;
-}
-}   // namespace f4m_1420756e0
-
 // @f4 0x142075740
 // Scaleform::HashNode<Scaleform::GFx::AS3::MultinameHash<bool,2>::Key,bool,Scaleform::GFx::AS3::MultinameHash<bool,2>::Key::HashFunctor>::`scalar deleting destructor'
 namespace f4m_142075750 {
@@ -39661,38 +38285,6 @@ extern "C" Cls_1420756e0* Scaleform_HashNode_scalar_deleting_destructor_7(Cls_14
     return self;
 }
 }   // namespace f4m_142075750
-
-// @f4 0x1420757b0
-// Scaleform::HashNode<Scaleform::Ptr<Scaleform::GFx::ASStringNode>,unsigned long,Scaleform::GFx::AS3::ASStringNodePtrHashFunc>::`scalar deleting destructor'
-namespace f4m_1420757c0 {
-extern "C" void GFx_ASStringNode_ReleaseNode(void* self);
-extern "C" void op_delete(void* ptr);
-
-struct RefCounted_1420757c0 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint32_t refCount;
-};
-
-struct Holder_1420757c0 {
-    RefCounted_1420757c0* ptr;
-};
-
-extern "C" Holder_1420757c0* Scaleform_HashNode_scalar_deleting_destructor_8(Holder_1420757c0* self, uint32_t flags)
-{
-    RefCounted_1420757c0* obj = self->ptr;
-    if (obj != nullptr) {
-        if (--obj->refCount == 0) {
-            GFx_ASStringNode_ReleaseNode(obj);
-        }
-    }
-    if ((flags & 1) != 0) {
-        op_delete(self);
-    }
-    return self;
-}
-}   // namespace f4m_1420757c0
 
 // @f4 0x1420757f0
 // Scaleform::HashNode<Scaleform::GFx::ASString,Scaleform::GFx::MovieImpl::StickyVarNode *,Scaleform::GFx::ASStringHashFunctor>::`scalar deleting destructor'
@@ -41722,30 +40314,6 @@ void* AS3_AvmDisplayObj_scalar_deleting_destructor(void* apArg1)
 }
 }   // namespace f4m_142076690
 
-// @f4 0x1420766a0
-// Scaleform::GFx::AvmDisplayObjBase::`scalar deleting destructor'
-namespace f4m_1420766b0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142eb0180[];
-void op_delete(Object*, unsigned char);
-
-void* GFx_AvmDisplayObjBase_scalar_deleting_destructor(Object* apArg1, unsigned char apArg2)
-{
-    apArg1->m0 = DAT_142eb0180;
-    if ((apArg2 & 1) != 0)
-    {
-        op_delete(apArg1, apArg2);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1420766b0
-
 // @f4 0x1420766d0
 // Scaleform::GFx::AS3::AvmDisplayObjContainer::`scalar deleting destructor'
 namespace f4m_1420766e0 {
@@ -41820,31 +40388,6 @@ void* GFx_AvmDisplayObjContainerBase_scalar_deleting_destructor(Object* apArg1, 
 }
 }   // namespace f4m_142076720
 
-// @f4 0x142076740
-// Scaleform::GFx::AS3::AvmInteractiveObj::`scalar deleting destructor'
-namespace f4m_142076750 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x30];
-    void* m38; // +0x38
-};
-
-extern unsigned char DAT_142eb0180[];
-extern unsigned char DAT_142eb0e20[];
-void AS3_AvmDisplayObj_dtor(Object*);
-
-void* AS3_AvmInteractiveObj_scalar_deleting_destructor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142eb0e20;
-    apArg1->m38 = DAT_142eb0180;
-    AS3_AvmDisplayObj_dtor(apArg1);
-    return apArg1;
-}
-}   // namespace f4m_142076750
-
 // @f4 0x142076770
 // Scaleform::GFx::AvmInteractiveObjBase::`scalar deleting destructor'
 namespace f4m_142076780 {
@@ -41904,26 +40447,6 @@ void* AS3_AvmLoader_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_1420767b0
-
-// @f4 0x1420767e0
-// Scaleform::GFx::AS3::AvmMovieClip::`scalar deleting destructor'
-namespace f4m_1420767f0 {
-extern uint8_t DAT_142eb15d0[];
-extern uint8_t DAT_142eb16c0[];
-extern uint8_t DAT_142eb1770[];
-extern uint8_t DAT_142eb1830[];
-extern void AS3_AvmSprite_dtor(void);
-
-uint64_t * AS3_AvmMovieClip_scalar_deleting_destructor(uint64_t *argument1)
-{
-  *argument1 = reinterpret_cast<uint64_t>(DAT_142eb15d0);
-  argument1[7] = reinterpret_cast<uint64_t>(DAT_142eb16c0);
-  argument1[9] = reinterpret_cast<uint64_t>(DAT_142eb1770);
-  argument1[10] = reinterpret_cast<uint64_t>(DAT_142eb1830);
-  AS3_AvmSprite_dtor();
-  return argument1;
-}
-}   // namespace f4m_1420767f0
 
 // @f4 0x142076830
 // Scaleform::GFx::AS3::AvmSprite::`scalar deleting destructor'
@@ -42010,27 +40533,6 @@ void* AS3_AvmStage_scalar_deleting_destructor(AvmStage* self, unsigned int flags
     return self;
 }
 }   // namespace f4m_142076890
-
-// @f4 0x1420768c0
-// Scaleform::GFx::AS3::AvmStaticText::`scalar deleting destructor'
-namespace f4m_1420768d0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142eb31e0[];
-void AS3_AvmDisplayObj_dtor(Object*);
-
-void* AS3_AvmStaticText_scalar_deleting_destructor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142eb31e0;
-    AS3_AvmDisplayObj_dtor(apArg1);
-    return apArg1;
-}
-}   // namespace f4m_1420768d0
 
 // @f4 0x1420768f0
 // Scaleform::GFx::AS3::AvmTextField::`scalar deleting destructor'
@@ -43576,48 +42078,6 @@ void* Value_ObjectInterface_scalar_deleting_destructor(Object* apArg1, unsigned 
 }
 }   // namespace f4m_1420774d0
 
-// @f4 0x142077500
-// Scaleform::GFx::AS3::SlotContainerType::Pair::`scalar deleting destructor'
-namespace f4m_142077510 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    Object2* m0; // +0x0
-    uint8_t pad8[0x8];
-    unsigned char m10; // +0x10
-};
-
-struct Object2
-{
-    uint8_t pad0[0x18];
-    int m18; // +0x18
-};
-
-void op_delete(void*);
-void AS3_SlotInfo_dtor(void*, int);
-void GFx_ASStringNode_ReleaseNode(void*);
-
-void* SlotContainerType_Pair_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    AS3_SlotInfo_dtor(&apArg1->m10, apArg2);
-    if (apArg1->m0 != 0)
-    {
-        void* value2 = apArg1->m0;
-        if (--apArg1->m0->m18 == 0)
-        {
-            GFx_ASStringNode_ReleaseNode(value2);
-        }
-    }
-    if ((apArg2 & 1) != 0)
-    {
-        op_delete(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_142077510
-
 // @f4 0x142077550
 // Scaleform::GFx::AS3::Slots::Pair::`scalar deleting destructor'
 namespace f4m_142077560 {
@@ -45052,50 +43512,6 @@ Object_142078020* MovieImpl_WideStringStorage_scalar_deleting_destructor(Object_
     return object;
 }
 }   // namespace f4m_142078020
-
-// @f4 0x142078070
-// Scaleform::GFx::AS3::XMLSupport::`scalar deleting destructor'
-namespace f4m_142078080 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object2* Scaleform_Memory_pGlobalHeap;
-extern unsigned char DAT_142eafa90[];
-void AS3_GASRefCountBase_dtor(Object*, int);
-
-void* AS3_XMLSupport_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142eafa90;
-    AS3_GASRefCountBase_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_142078080
 
 // @f4 0x1420780c0
 // Scaleform::GFx::AS3::XMLSupportImpl::`scalar deleting destructor'
@@ -47919,64 +46335,6 @@ void AS3_RefCountBaseGC_AddRef_Unsafe(Flagged_14207db60* object)
 }
 }   // namespace f4m_14207db60
 
-// @f4 0x14207db60
-// Scaleform::GFx::AS3::RefCountCollector<328>::AddRoot   as3_gc.h:855
-namespace f4m_14207db70 {
-// void Scaleform::GFx::AS3::RefCountCollector<328>::AddRoot(Scaleform::GFx::AS3::RefCountBaseGC<328> const* root, bool force)
-// src: PC_PDB_2019 0x14207db70
-namespace Scaleform { namespace GFx { namespace AS3 {
-
-template <int Stat> class RefCountBaseGC
-{
-public:
-    void* vtable;
-    unsigned int GenFlags;
-    mutable RefCountBaseGC* pNext;
-    mutable RefCountBaseGC* pPrev;
-    mutable volatile unsigned int RefCount; // read and written exactly once per update in the game's code
-};
-
-template <int Stat> class RefCountCollector
-{
-public:
-    struct RootDesc
-    {
-        const RefCountBaseGC<Stat>* pFirst;
-        unsigned int Count;
-    };
-    enum { Flag_Collecting = 8 };
-
-    void* pad;
-    char pad2[8];
-    RootDesc Roots[4];
-    char pad3[0x94 - 0x50];
-    unsigned int Flags;
-
-protected:
-    void AddRoot(const RefCountBaseGC<Stat>* root, bool force);
-};
-
-// src: PC_PDB_2019 0x14207db70
-template <int Stat> void RefCountCollector<Stat>::AddRoot(const RefCountBaseGC<Stat>* root, bool force)
-{
-    if ((Flags & Flag_Collecting) && !force)
-        return;
-    RootDesc& rd = Roots[root->GenFlags & 3];
-    RefCountBaseGC<Stat>* first = const_cast<RefCountBaseGC<Stat>*>(rd.pFirst);
-    root->pPrev = 0;
-    root->pNext = first;
-    if (rd.pFirst)
-        rd.pFirst->pPrev = const_cast<RefCountBaseGC<Stat>*>(root);
-    ++rd.Count;
-    rd.pFirst = root;
-    root->RefCount = (root->RefCount & 0x0FFFFFFF) | 0xB0000000;
-}
-
-template class RefCountCollector<328>;
-
-}}}
-}   // namespace f4m_14207db70
-
 // @f4 0x14207dbc0
 // Scaleform::GFx::AS3::MovieRoot::AddScriptableMovieClip   as3_movieroot.cpp:2735
 namespace f4m_14207dbd0 {
@@ -48946,43 +47304,6 @@ void ContextImpl_Entry_AddToPropagate(ObjectState_14207f670* state)
 }
 }   // namespace f4m_14207f670
 
-// @f4 0x14207f670
-// Scaleform::GFx::AS3::RefCountCollector<328>::AddToRootList   as3_gc.h:838
-namespace f4m_14207f680 {
-// Root-list node used by the AS3 reference-count collector.
-struct RefCountBaseGC
-{
-    void* vtable;                 // 0x00
-    void* pRCC;                   // 0x08
-    RefCountBaseGC* pNext;        // 0x10
-    RefCountBaseGC* pPrev;        // 0x18
-    unsigned long RefCount;       // 0x20
-};
-
-struct RootDesc
-{
-    RefCountBaseGC* pRootHead;    // 0x00
-    unsigned int nRoots;          // 0x08
-};
-
-class RefCountCollector
-{
-public:
-    void AS3_RefCountCollector_AddToRootList(RootDesc& r, RefCountBaseGC* root);
-};
-
-void RefCountCollector::AS3_RefCountCollector_AddToRootList(RootDesc& r, RefCountBaseGC* root)
-{
-    root->pNext = r.pRootHead;
-    root->pPrev = nullptr;
-    if (r.pRootHead != nullptr)
-        r.pRootHead->pPrev = root;
-    ++r.nRoots;
-    r.pRootHead = root;
-    root->RefCount |= 0x80000000ul;
-}
-}   // namespace f4m_14207f680
-
 // @f4 0x14207f6a0
 // Scaleform::GFx::AS3::VM::AddVMAbcFileWeak   as3_vm.cpp:2083
 namespace f4m_14207f6b0 {
@@ -49678,60 +47999,6 @@ void* Alloc(const void* pheapAddr, unsigned __int64 size, const char*, unsigned 
 } // namespace AllocatorBaseLH333
 } // namespace Scaleform
 }   // namespace f4m_14207feb0
-
-// @f4 0x14207fed0
-// Scaleform::AllocatorBaseLH<333>::Alloc   sf_allocator.h:154
-namespace f4m_14207fee0 {
-// src: PC_PDB_2019 0x14207fee0
-
-namespace Scaleform
-{
-    struct MemAllocInfo
-    {
-        int Type;      // +0x00
-        int Unk04;     // +0x04
-        int Unk08;     // +0x08
-        int Unk0C;     // +0x0C
-    };
-
-    class MemAllocator
-    {
-    public:
-        virtual void* p00();
-        virtual void* p01();
-        virtual void* p02();
-        virtual void* p03();
-        virtual void* p04();
-        virtual void* p05();
-        virtual void* p06();
-        virtual void* p07();
-        virtual void* p08();
-        virtual void* p09();
-        virtual void* p10();
-        virtual void* p11();
-        virtual void* p12();
-        virtual void* p13();
-        virtual void* Alloc(void const* pheapAddr, unsigned __int64 size, MemAllocInfo* pInfo);
-    };
-
-    template <int STAT>
-    class AllocatorBaseLH
-    {
-    public:
-        static void* Alloc(void const* pheapAddr, unsigned __int64 size, char const* __formal, unsigned int);
-    };
-}
-
-extern Scaleform::MemAllocator* Scaleform_Memory_pGlobalHeap;
-
-template <>
-void* Scaleform::AllocatorBaseLH<333>::Alloc(void const* pheapAddr, unsigned __int64 size, char const*, unsigned int)
-{
-    MemAllocInfo info;
-    info.Type = 333;
-    return Scaleform_Memory_pGlobalHeap->Alloc(pheapAddr, size, &info);
-}
-}   // namespace f4m_14207fee0
 
 // @f4 0x14207ff00
 // Scaleform::AllocatorBaseLH<338>::Alloc   sf_allocator.h:154
@@ -52236,26 +50503,6 @@ void Value::AssignUnsafe(Object* v)
 }}}
 }   // namespace f4m_142081560
 
-// @f4 0x1420823e0
-// Scaleform::GFx::AS3::AvmDisplayObj::Bind   as3_avmdisplayobj.h:87
-namespace f4m_1420823f0 {
-// Object that keeps a reference-counted pointer at 0x18; the leading fields are not known yet.
-class RefPtrHandle14257bd20 {
-public:
-    void AS3_AvmDisplayObj_Bind(void* object);
-
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-};
-
-// Stores the object pointer without taking a reference.
-void RefPtrHandle14257bd20::AS3_AvmDisplayObj_Bind(void* object) {
-    unk18 = object;
-}
-}   // namespace f4m_1420823f0
-
 // @f4 0x1420823f0
 // Scaleform::GFx::AS3::SlotInfo::Bind   as3_slot.h:257
 namespace f4m_142082400 {
@@ -53135,16 +51382,6 @@ bool Scaleform::GFx::AS3::MovieRoot::CheckAvm()
 }
 }   // namespace f4m_142082ef0
 
-// @f4 0x142082fd0
-// Scaleform::GFx::AvmSpriteBase::CheckCandidateListLevel   gfx_sprite.h:65
-namespace f4m_142082fe0 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool GFx_AvmSpriteBase_CheckCandidateListLevel()
-{
-    return false;
-}
-}   // namespace f4m_142082fe0
-
 // @f4 0x142082fe0
 // Scaleform::GFx::DisplayList::CheckConsistency   gfx_displaylist.h:372
 namespace f4m_142082ff0 {
@@ -53440,38 +51677,6 @@ void Scaleform_HashSetBase_CheckExpand_7(Container* object, void* context)
     Scaleform_HashSetBase_setRawCapacity_10(object, context, capacity * 2 + 2);
 }
 }   // namespace f4m_142083280
-
-// @f4 0x1420832c0
-// Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::Ptr<Scaleform::GFx::ASStringNode>,unsigned long,Scaleform::GFx::AS3::ASStringNodePtrHashFunc>,Scaleform::HashNode<Scaleform::Ptr<Scaleform::GFx::A   sf_hash.h:414
-namespace f4m_1420832d0 {
-struct Data
-{
-    uint64_t count;
-    uint64_t capacity;
-};
-
-struct Container
-{
-    Data* data;
-};
-
-void Scaleform_HashSetBase_setRawCapacity_3(Container* object, void* context, uint64_t size);
-
-void Scaleform_HashSetBase_CheckExpand_14(Container* object, void* context)
-{
-    Data* data = object->data;
-    if (data == NULL)
-    {
-        Scaleform_HashSetBase_setRawCapacity_3(object, context, 8);
-        return;
-    }
-    uint64_t capacity = data->capacity;
-    uint64_t count = data->count;
-    if (count * 5 <= capacity * 4 + 4)
-        return;
-    Scaleform_HashSetBase_setRawCapacity_3(object, context, capacity * 2 + 2);
-}
-}   // namespace f4m_1420832d0
 
 // @f4 0x142083310
 // Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::GFx::ASString,Scaleform::GFx::MovieImpl::StickyVarNode *,Scaleform::GFx::ASStringHashFunctor>,Scaleform::HashNode<Scaleform::GFx::ASString,Scalefo   sf_hash.h:414
@@ -54915,72 +53120,6 @@ void Scaleform_HashSetBase_Clear(Table_142083f40** self)
 }
 }   // namespace f4m_142083f40
 
-// @f4 0x142084160
-// Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::Ptr<Scaleform::GFx::ASStringNode>,unsigned long,Scaleform::GFx::AS3::ASStringNodePtrHashFunc>,Scaleform::HashNode<Scaleform::Ptr<Scaleform::GFx::A   sf_hash.h:236
-namespace f4m_142084170 {
-class HandleManager_142068630;
-struct RefTarget_1420813c0;
-
-class MemoryManager_142084170 {
-public:
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60(void* block);
-};
-extern HandleManager_142068630* Scaleform_Memory_pGlobalHeap;
-
-struct RefCounted_142084170 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    int refCount;   
-};
-
-struct Slot_142084170 {
-    int64_t key;                    
-    RefCounted_142084170* value;    
-    uint64_t unk10;
-};
-
-struct Table_142084170 {
-    uint64_t unk00;
-    uint64_t lastIndex;             
-    Slot_142084170 slots[1];        
-};
-void GFx_ASStringNode_ReleaseNode(RefTarget_1420813c0*);
-
-void Scaleform_HashSetBase_Clear_7(Table_142084170** self)
-{
-    Table_142084170* table = *self;
-    if (table) {
-        uint64_t last = table->lastIndex;
-        for (uint64_t index = 0; index <= last; ++index) {
-            Slot_142084170& slot = (*self)->slots[index];
-            if (slot.key != -2) {
-                RefCounted_142084170* value = slot.value;
-                if (value) {
-                    if (--value->refCount == 0)
-                        GFx_ASStringNode_ReleaseNode((RefTarget_1420813c0*)value);
-                }
-                slot.key = -2;
-            }
-        }
-        ((MemoryManager_142084170*)Scaleform_Memory_pGlobalHeap)->unk60(*self);
-        *self = 0;
-    }
-}
-}   // namespace f4m_142084170
-
 // @f4 0x1420841f0
 // Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::GFx::ASString,Scaleform::GFx::MovieImpl::StickyVarNode *,Scaleform::GFx::ASStringHashFunctor>,Scaleform::HashNode<Scaleform::GFx::ASString,Scalefo   sf_hash.h:236
 namespace f4m_142084200 {
@@ -56317,67 +54456,6 @@ namespace Scaleform
 }
 }   // namespace f4m_1420847c0
 
-// @f4 0x142084800
-// Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::GFx::AS3::MultinameHash<Scaleform::GFx::AS3::ClassTraits::Traits *,329>::Key,Scaleform::GFx::AS3::ClassTraits::Traits *,Scaleform::GFx:   sf_hash.h:1244
-namespace f4m_142084810 {
-struct RefCounted_142084670;
-struct RefTarget_1420813c0;
-
-struct OtherObject_142084810
-{
-    uint64_t unk00;                 
-    uint64_t unk08;                 
-    uint64_t unk10;                 
-    int32_t refCount;               
-};
-
-struct TaggedObject_142084810
-{
-    uint64_t unk00;                 
-    uint64_t unk08;                 
-    uint64_t unk10;                 
-    uint64_t unk18;                 
-    uint32_t refCount;              
-};
-
-struct Context_142084810
-{
-    int64_t state;                  
-    uint64_t unk08;                 
-    OtherObject_142084810* other;   
-    uintptr_t taggedPtr;            
-};
-void AS3_RefCountBaseGC_ReleaseInternal(RefCounted_142084670*);
-void GFx_ASStringNode_ReleaseNode(RefTarget_1420813c0*);
-
-void Scaleform_HashsetCachedNodeEntry_Clear(Context_142084810* self)
-{
-    uintptr_t tagged = self->taggedPtr;
-    if (tagged != 0)
-    {
-        if ((tagged & 1) != 0)
-        {
-            self->taggedPtr = tagged - 1;
-        }
-        else
-        {
-            TaggedObject_142084810* object = reinterpret_cast<TaggedObject_142084810*>(tagged);
-            if ((object->refCount & 0x3fffff) != 0)
-            {
-                --object->refCount;
-                AS3_RefCountBaseGC_ReleaseInternal((RefCounted_142084670*)object);
-            }
-        }
-    }
-
-    OtherObject_142084810* other = self->other;
-    if (--other->refCount == 0)
-        GFx_ASStringNode_ReleaseNode((RefTarget_1420813c0*)other);
-
-    self->state = -2;
-}
-}   // namespace f4m_142084810
-
 // @f4 0x142084850
 // Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::GFx::AS3::MultinameHash<bool,2>::Key,bool,Scaleform::GFx::AS3::MultinameHash<bool,2>::Key::HashFunctor>,Scaleform::HashNode<Scaleform::   sf_hash.h:1244
 namespace f4m_142084860 {
@@ -56657,35 +54735,6 @@ void Scaleform_HashsetNodeEntry_Clear_2(Object* apArg1)
     apArg1->m0 = -2;
 }
 }   // namespace f4m_1420849b0
-
-// @f4 0x1420849d0
-// Scaleform::HashsetNodeEntry<Scaleform::HashNode<Scaleform::Ptr<Scaleform::GFx::ASStringNode>,unsigned long,Scaleform::GFx::AS3::ASStringNodePtrHashFunc>,Scaleform::HashNode<Scaleform::Ptr<Scaleform::G   sf_hash.h:1209
-namespace f4m_1420849e0 {
-struct RefTarget_1420813c0;
-void GFx_ASStringNode_ReleaseNode(RefTarget_1420813c0*);
-
-struct Handle_1420849e0
-{
-    uint64_t unk00;
-    struct Block_1420849e0* block;
-};
-
-struct Block_1420849e0
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    int32_t refCount;
-};
-
-void Scaleform_HashsetNodeEntry_Clear_3(Handle_1420849e0* handle)
-{
-    Block_1420849e0* block = handle->block;
-    if (block != 0 && --block->refCount == 0)
-        GFx_ASStringNode_ReleaseNode((RefTarget_1420813c0*)block);
-    handle->unk00 = 0xfffffffffffffffe;
-}
-}   // namespace f4m_1420849e0
 
 // @f4 0x142084a00
 // Scaleform::HashsetNodeEntry<Scaleform::HashNode<Scaleform::GFx::ASString,Scaleform::GFx::MovieImpl::StickyVarNode *,Scaleform::GFx::ASStringHashFunctor>,Scaleform::HashNode<Scaleform::GFx::ASString,Sc   sf_hash.h:1209
@@ -59951,14 +58000,6 @@ namespace f4m_142088a60 {
 void AS3_AvmInteractiveObj_CopyPhysicalProperties() {
 }
 }   // namespace f4m_142088a60
-
-// @f4 0x142088a60
-// Scaleform::GFx::AS3::AvmSprite::CopyPhysicalProperties   as3_avmsprite.h:117
-namespace f4m_142088a70 {
-// Empty stub: returns immediately without touching any state.
-void AS3_AvmSprite_CopyPhysicalProperties() {
-}
-}   // namespace f4m_142088a70
 
 // @f4 0x142088a80
 // Scaleform::GFx::AS3::AvmTextField::CopyPhysicalProperties   as3_avmtextfield.h:115
@@ -64166,16 +62207,6 @@ bool AvmButton::DetachChild(DisplayObjectBase* child)
 } // namespace Scaleform
 }   // namespace f4m_14208f920
 
-// @f4 0x14208fb00
-// Scaleform::GFx::AS3::AvmDisplayObj::DetachChild   as3_avmdisplayobj.h:216
-namespace f4m_14208fb10 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool AS3_AvmDisplayObj_DetachChild()
-{
-    return false;
-}
-}   // namespace f4m_14208fb10
-
 // @f4 0x14208fb10
 // Scaleform::GFx::AS3::AvmDisplayObjContainer::DetachChild   as3_avmdisplayobjcontainer.cpp:67
 namespace f4m_14208fb20 {
@@ -66426,14 +64457,6 @@ void AS3_AvmSprite_FillTabableArray(void)
     return;
 }
 }   // namespace f4m_142099c50
-
-// @f4 0x142099c60
-// Scaleform::GFx::AS3::RefCountBaseGC<328>::Finalize_GC   as3_gc.h:377
-namespace f4m_142099c70 {
-// Empty stub: returns immediately without touching any state.
-void AS3_RefCountBaseGC_Finalize_GC() {
-}
-}   // namespace f4m_142099c70
 
 // @f4 0x142099c70
 // Scaleform::GFx::AS3::VMAbcFile::Finalize_GC   as3_vm.cpp:630
@@ -73201,34 +71224,6 @@ void Scaleform_HashsetNodeEntry_Free(Object* apArg1)
 }
 }   // namespace f4m_14209ebb0
 
-// @f4 0x14209ebd0
-// Scaleform::HashsetNodeEntry<Scaleform::HashNode<Scaleform::Ptr<Scaleform::GFx::ASStringNode>,unsigned long,Scaleform::GFx::AS3::ASStringNodePtrHashFunc>,Scaleform::HashNode<Scaleform::Ptr<Scaleform::G   sf_hash.h:1215
-namespace f4m_14209ebe0 {
-void GFx_ASStringNode_ReleaseNode(void* ptr);
-
-struct Handle_14209ebe0
-{
-    uint64_t unk00;
-    struct Block_14209ebe0* block;
-};
-
-struct Block_14209ebe0
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    int32_t refCount;
-};
-
-void Scaleform_HashsetNodeEntry_Free_2(Handle_14209ebe0* handle)
-{
-    Block_14209ebe0* block = handle->block;
-    if (block != 0 && --block->refCount == 0)
-        GFx_ASStringNode_ReleaseNode(block);
-    handle->unk00 = 0xfffffffffffffffe;
-}
-}   // namespace f4m_14209ebe0
-
 // @f4 0x14209ec00
 // Scaleform::HashsetNodeEntry<Scaleform::HashNode<Scaleform::GFx::ASString,Scaleform::GFx::MovieImpl::StickyVarNode *,Scaleform::GFx::ASStringHashFunctor>,Scaleform::HashNode<Scaleform::GFx::ASString,Sc   sf_hash.h:1215
 namespace f4m_14209ec10 {
@@ -73281,75 +71276,6 @@ void Scaleform_HashsetNodeEntry_Free_4(Object* apArg1)
     apArg1->m0 = -2;
 }
 }   // namespace f4m_14209ec40
-
-// @f4 0x14209ec50
-// Scaleform::GFx::AS3::RefCountBaseGC<328>::FreeThis   as3_gc.h:595
-namespace f4m_14209ec60 {
-namespace Scaleform {
-
-template <int N> class NewOverrideBase { public: };
-
-namespace GFx { namespace AS3 {
-
-template <int N> class RefCountBaseGC;
-
-template <int N>
-class RefCountCollector
-{
-public:
-    void RemoveFromRoots(const RefCountBaseGC<N>* proot);
-};
-
-template <int N>
-class RefCountBaseGC : public NewOverrideBase<N>
-{
-public:
-    enum { Flag_InList = 0x01000000, Flag_Root = 0x80000000, Mask_Flags = 0x70000000 };
-
-    virtual void Dummy0();
-    virtual void DestroyThis(unsigned flags);
-
-    union {
-        RefCountCollector<N>* _pRCC;
-        unsigned long long pRCCRaw;
-    };
-    union {
-        mutable const RefCountBaseGC* pNext;
-        mutable const RefCountBaseGC* pNextRoot;
-    };
-    union {
-        mutable const RefCountBaseGC* pPrev;
-        mutable const RefCountBaseGC* pPrevRoot;
-    };
-    mutable unsigned long RefCount;
-
-private:
-    bool IsInList() const { return (RefCount >> 24) & 1; }
-    bool IsRoot() const { return (RefCount >> 31) & 1; }
-    void FreeThis(RefCountCollector<N>* prcc) const;
-};
-
-// src: PC_PDB_2019 0x14209ec60
-template <>
-void RefCountBaseGC<328>::FreeThis(RefCountCollector<328>* prcc) const
-{
-    RefCount &= ~Mask_Flags;
-    if (IsInList())
-    {
-        pPrev->pNext = pNext;
-        pNext->pPrev = pPrev;
-        RefCount &= ~Flag_InList;
-    }
-    else if (IsRoot())
-    {
-        ((RefCountCollector<328>*)(pRCCRaw & ~3ull))->RemoveFromRoots(this);
-    }
-    const_cast<RefCountBaseGC*>(this)->DestroyThis(1);
-}
-
-
-}}}
-}   // namespace f4m_14209ec60
 
 // @f4 0x14209ecc0
 // Scaleform::GFx::AS3::RefCountBaseGC<328>::Free_GC   as3_gc.h:322
@@ -74293,20 +72219,6 @@ Hash<GFx::AS3::NamespaceKey, GFx::AS3::NamespacePtr, FixedSizeHash<GFx::AS3::Nam
 } // namespace Scaleform
 }   // namespace f4m_1420a00e0
 
-// @f4 0x1420a0110
-// Scaleform::Hash<Scaleform::GFx::AS3::MultinameHash<Scaleform::GFx::AS3::ClassTraits::Traits *,329>::Key,Scaleform::GFx::AS3::ClassTraits::Traits *,Scaleform::GFx::AS3::MultinameHash<Scaleform::GFx::AS   sf_hash.h:1349
-namespace f4m_1420a0120 {
-void* Scaleform_HashSetBase_GetAlt_8(void* first, void* second, void* third, void* fourth);
-
-void* Scaleform_Hash_Get_3(void* first, void* second, void* third, void* fourth)
-{
-    void* result = Scaleform_HashSetBase_GetAlt_8(first, second, third, fourth);
-    if (result != 0)
-        return (char*)result + 0x10;
-    return 0;
-}
-}   // namespace f4m_1420a0120
-
 // @f4 0x1420a0130
 // Scaleform::Hash<Scaleform::GFx::AS3::MultinameHash<bool,2>::Key,bool,Scaleform::GFx::AS3::MultinameHash<bool,2>::Key::HashFunctor,Scaleform::AllocatorDH<Scaleform::GFx::AS3::MultinameHash<bool,2>::Key   sf_hash.h:1349
 namespace f4m_1420a0140 {
@@ -74617,161 +72529,6 @@ void* Scaleform_Hash_Get_7(Container_1420a0270* container)
     return 0;
 }
 }   // namespace f4m_1420a0270
-
-// @f4 0x1420a02a0
-// Scaleform::GFx::AS3::MultinameHash<Scaleform::GFx::AS3::ClassTraits::Traits *,329>::Get   as3_vm.h:216
-namespace f4m_1420a02b0 {
-namespace Scaleform {
-namespace GFx {
-
-struct ASStringNode {
-    const char* pData;
-    ASStringNode* pLower;
-    uint64_t unknown10;
-    uint32_t RefCount;
-    uint32_t HashFlags;
-
-    void ReleaseNode();
-};
-
-class ASString {
-public:
-    ASStringNode* pNode;
-};
-
-namespace AS3 {
-namespace ClassTraits {
-class Traits;
-}
-namespace Instances {
-namespace fl {
-class Namespace {
-public:
-    uint64_t unknown00;
-    uint64_t unknown08;
-    uint64_t unknown10;
-    uint64_t unknown18;
-    uint32_t RefCount;
-    uint32_t unknown24;
-    int64_t Kind : 4;
-    uint64_t IsInterface : 1;
-    void* VMRef;
-    ASString Uri;
-};
-}
-}
-
-template <class T>
-struct MultinameEntry {
-    ASStringNode* Name;
-    Instances::fl::Namespace* Ns;
-    T Value;
-};
-
-template <class T>
-struct MultinameSlot {
-    int64_t Next;
-    uint64_t Hash;
-    MultinameEntry<T> Entry;
-};
-
-template <class T>
-struct MultinameTable {
-    uint64_t EntryCount;
-    uint64_t Mask;
-    MultinameSlot<T> Slots[1];
-};
-
-template <class T, unsigned int Stat>
-class MultinameHash {
-public:
-    MultinameTable<T>* Table;
-    T* Get(const ASString& name, const Instances::fl::Namespace& ns);
-};
-}
-}
-}
-
-extern "C" void AS3_RefCountBaseGC_ReleaseInternal(const Scaleform::GFx::AS3::Instances::fl::Namespace* ns);
-
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-
-// src: PC_PDB_2019 0x1420a02b0
-template <>
-ClassTraits::Traits** MultinameHash<ClassTraits::Traits*, 329>::Get(
-    const ASString& name, const Instances::fl::Namespace& ns)
-{
-    ASStringNode* nameNode = name.pNode;
-    ++nameNode->RefCount;
-
-    Instances::fl::Namespace* context = const_cast<Instances::fl::Namespace*>(&ns);
-    if (context != 0) {
-        uint32_t flags = context->RefCount;
-        context->RefCount = (flags + 1) & 0x8fbfffff;
-    }
-
-    MultinameTable<ClassTraits::Traits*>* table = Table;
-    ClassTraits::Traits** result;
-    if (table == 0)
-        goto notFound;
-
-    uint32_t nameHash = nameNode->HashFlags;
-    ASStringNode* uri = context->Uri.pNode;
-    int64_t kind = context->Kind;
-    uint32_t uriHash = uri->HashFlags;
-    uint32_t nameBits = nameHash & 0xffffff;
-    uint32_t uriBits = (uriHash & 0xffffff) << 2;
-    uint32_t kindBits = static_cast<uint32_t>(kind);
-    uint64_t hash = (static_cast<uint64_t>(uriBits) ^ nameBits ^ kindBits) & table->Mask;
-
-    int64_t index = static_cast<int64_t>(hash);
-    MultinameSlot<ClassTraits::Traits*>* slot = &table->Slots[hash];
-    if (slot->Next == -2 || slot->Hash != hash)
-        goto notFound;
-
-    for (;;) {
-        if (slot->Hash == hash && slot->Entry.Name == nameNode
-            && slot->Entry.Ns->Uri.pNode == uri && slot->Entry.Ns->Kind == kind) {
-            if (index < 0)
-                goto notFound;
-
-            MultinameEntry<ClassTraits::Traits*>* found = &table->Slots[index].Entry;
-            if (found == 0)
-                goto notFound;
-
-            result = &found->Value;
-            goto release;
-        }
-
-        index = slot->Next;
-        if (index == -1)
-            goto notFound;
-        slot = &table->Slots[index];
-    }
-
-notFound:
-    result = 0;
-release:
-    if (context != 0 && (reinterpret_cast<uintptr_t>(context) & 1) == 0) {
-        uint32_t flags = context->RefCount;
-        if ((flags & 0x3fffff) != 0) {
-            context->RefCount = flags - 1;
-            AS3_RefCountBaseGC_ReleaseInternal(context);
-        }
-    }
-
-    if (--nameNode->RefCount == 0)
-        nameNode->ReleaseNode();
-
-    return result;
-}
-
-}
-}
-}
-}   // namespace f4m_1420a02b0
 
 // @f4 0x1420a04a0
 // Scaleform::GFx::AS3::MultinameHash<bool,2>::Get   as3_vm.h:216
@@ -81559,15 +79316,6 @@ const char* AS3_AvmDisplayObjContainer_GetDefaultASClassName()
 }
 }   // namespace f4m_1420a4140
 
-// @f4 0x1420a4140
-// Scaleform::GFx::AS3::AvmInteractiveObj::GetDefaultASClassName   as3_avminteractiveobj.h:119
-namespace f4m_1420a4150 {
-const char* AS3_AvmInteractiveObj_GetDefaultASClassName()
-{
-    return "flash.display.InteractiveObject";
-}
-}   // namespace f4m_1420a4150
-
 // @f4 0x1420a4150
 // Scaleform::GFx::AS3::AvmLoader::GetDefaultASClassName   as3_avmloader.h:52
 namespace f4m_1420a4160 {
@@ -81576,15 +79324,6 @@ const char* AS3_AvmLoader_GetDefaultASClassName()
     return "flash.display.Loader";
 }
 }   // namespace f4m_1420a4160
-
-// @f4 0x1420a4160
-// Scaleform::GFx::AS3::AvmMovieClip::GetDefaultASClassName   as3_avmsprite.h:274
-namespace f4m_1420a4170 {
-const char* AS3_AvmMovieClip_GetDefaultASClassName()
-{
-    return "flash.display.MovieClip";
-}
-}   // namespace f4m_1420a4170
 
 // @f4 0x1420a4170
 // Scaleform::GFx::AS3::AvmSprite::GetDefaultASClassName   as3_avmsprite.h:170
@@ -81603,15 +79342,6 @@ const char* AS3_AvmStage_GetDefaultASClassName()
     return "flash.display.Stage";
 }
 }   // namespace f4m_1420a4190
-
-// @f4 0x1420a4190
-// Scaleform::GFx::AS3::AvmStaticText::GetDefaultASClassName   as3_avmstatictext.h:40
-namespace f4m_1420a41a0 {
-const char* AS3_AvmStaticText_GetDefaultASClassName()
-{
-    return "flash.text.StaticText";
-}
-}   // namespace f4m_1420a41a0
 
 // @f4 0x1420a41a0
 // Scaleform::GFx::AS3::AvmTextField::GetDefaultASClassName   as3_avmtextfield.h:77
@@ -85367,40 +83097,6 @@ int64_t Scaleform_HashNode_GetHash_12(int64_t argument1)
 }
 }   // namespace f4m_1420a6de0
 
-// @f4 0x1420a6e00
-// Scaleform::GFx::ASConstString::GetHash   gfx_asstring.h:196
-namespace f4m_1420a6e10 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    Object2* m0; // +0x0
-};
-
-struct Object2
-{
-    uint8_t pad0[0x1c];
-    int m1c; // +0x1c
-};
-
-
-int GFx_ASConstString_GetHash(Object* apArg1)
-{
-    return apArg1->m0->m1c & 0xffffff;
-}
-}   // namespace f4m_1420a6e10
-
-// @f4 0x1420a6e10
-// Scaleform::GFx::AS3::Instances::fl::Namespace::GetHash   as3_obj_namespace.h:154
-namespace f4m_1420a6e20 {
-uint32_t fl_Namespace_GetHash(int64_t argument1)
-{
-  return ((*(uint32_t *)(*(int64_t *)(argument1 + 0x38) + 0x1c) & 0xffffff) << 2) ^
-         (uint32_t)((*(int64_t *)(argument1 + 0x28) << 0x3c) >> 0x3c);
-}
-}   // namespace f4m_1420a6e20
-
 // @f4 0x1420a6e30
 // Scaleform::HashNode<int,Scaleform::AutoPtr<Scaleform::ArrayLH<Scaleform::WeakPtr<Scaleform::GFx::DisplayObject>,2,Scaleform::ArrayDefaultPolicy> >,Scaleform::IdentityHash<int> >::NodeRef::GetHash   sf_hash.h:1141
 namespace f4m_1420a6e40 {
@@ -88325,25 +86021,6 @@ int fl_utils_ByteArray_GetLength(Obj_1420a7d20* p)
     return p->f;
 }
 }   // namespace f4m_1420a7d20
-
-// @f4 0x1420a7d20
-// Scaleform::GFx::AvmSpriteBase::GetLevel   gfx_sprite.h:60
-namespace f4m_1420a7d30 {
-// src: PC_PDB_2019 0x1420a7d30
-namespace Scaleform {
-namespace GFx {
-class AvmSpriteBase {
-public:
-    virtual int GetLevel() const;
-};
-}
-}
-
-int Scaleform::GFx::AvmSpriteBase::GetLevel() const
-{
-    return -1;
-}
-}   // namespace f4m_1420a7d30
 
 // @f4 0x1420a7d30
 // Scaleform::MemoryHeap::GetLimit   sf_memoryheap.h:387
@@ -94681,27 +92358,6 @@ int Obj_1420ad380::Render_ShapeDataFloatTempl_GetStartingPos()
 }
 }   // namespace f4m_1420ad380
 
-// @f4 0x1420ad380
-// Scaleform::GFx::AS3::RefCountBaseGC<328>::GetState   as3_gc.h:318
-namespace f4m_1420ad390 {
-struct UnkObject_1420ad390 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint32_t unk18;
-    uint32_t unk1c;
-    uint32_t unk20;
-};
-
-uint32_t AS3_RefCountBaseGC_GetState(UnkObject_1420ad390* obj)
-{
-    return (obj->unk20 >> 28) & 7;
-}
-}   // namespace f4m_1420ad390
-
 // @f4 0x1420ad390
 // Scaleform::GFx::AS3::TR::Block::GetState   as3_tracer.h:181
 namespace f4m_1420ad3a0 {
@@ -99002,16 +96658,6 @@ void InstantiateVtable_1420afb90() {
 template void InstantiateVtable_1420afb90<Scaleform::GFx::AS3::AvmButton>();
 }   // namespace f4m_1420afb90
 
-// @f4 0x1420afb90
-// Scaleform::GFx::AS3::AvmSprite::HasEventHandler   as3_avmsprite.h:111
-namespace f4m_1420afba0 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool AS3_AvmSprite_HasEventHandler()
-{
-    return false;
-}
-}   // namespace f4m_1420afba0
-
 // @f4 0x1420afb94
 // ?HasEventHandler@AvmSprite@AS3@GFx@Scaleform@@WDI@EBA_NAEBVEventId@34@@Z
 namespace f4m_1420afba4 {
@@ -99171,27 +96817,6 @@ void InstantiateVtable_1420afbe0() {
 
 template void InstantiateVtable_1420afbe0<ThunkOwner_1420afbe0>();
 }   // namespace f4m_1420afbe0
-
-// @f4 0x1420afbe0
-// Scaleform::GFx::AS3::RefCountBaseGC<328>::HasFinalize   as3_gc.h:306
-namespace f4m_1420afbf0 {
-struct UnkObject_1420afbf0 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint32_t unk18;
-    uint32_t unk1c;
-    uint32_t flags;   
-};
-
-uint32_t AS3_RefCountBaseGC_HasFinalize(UnkObject_1420afbf0* obj)
-{
-    return (obj->flags >> 0x19) & 1;
-}
-}   // namespace f4m_1420afbf0
 
 // @f4 0x1420afbf0
 // Scaleform::GFx::AS3::VMAbcFile::HasFinalize_GC   as3_vm.h:536
@@ -101797,20 +99422,6 @@ bool Scaleform::HashSetBase<Key, HashF, AltHashF, Alloc, EntryT>::IsEmpty() cons
 }
 }   // namespace f4m_1420b35c0
 
-// @f4 0x1420b35d0
-// Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::Ptr<Scaleform::GFx::ASStringNode>,unsigned long,Scaleform::GFx::AS3::ASStringNodePtrHashFunc>,Scaleform::HashNode<Scaleform::Ptr<Scaleform::GFx::A   sf_hash.h:254
-namespace f4m_1420b35e0 {
-bool Scaleform_HashSetBase_IsEmpty(int64_t *argument1)
-{
-
-  argument1 = (int64_t *)*argument1;
-  if ((argument1 == (int64_t *)0x0) || (*argument1 == 0)) {
-    return (1);
-  }
-  return 0;
-}
-}   // namespace f4m_1420b35e0
-
 // @f4 0x1420b35f0
 // Scaleform::HashsetCachedEntry<Scaleform::Render::Text::ParagraphFormat *,Scaleform::Render::Text::ParagraphFormat::HashFunctor>::IsEmpty   sf_hash.h:157
 namespace f4m_1420b3600 {
@@ -101964,23 +99575,6 @@ bool Scaleform_HashsetCachedNodeEntry_IsEmpty_4(Object* apArg1)
 }
 }   // namespace f4m_1420b3680
 
-// @f4 0x1420b3680
-// Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::GFx::AS3::MultinameHash<Scaleform::GFx::AS3::ClassTraits::Traits *,329>::Key,Scaleform::GFx::AS3::ClassTraits::Traits *,Scaleform::GFx:   sf_hash.h:1238
-namespace f4m_1420b3690 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-
-bool Scaleform_HashsetCachedNodeEntry_IsEmpty_5(Object* apArg1)
-{
-    return ((unsigned __int64)apArg1->m0 == -2);
-}
-}   // namespace f4m_1420b3690
-
 // @f4 0x1420b3690
 // Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::GFx::AS3::MultinameHash<bool,2>::Key,bool,Scaleform::GFx::AS3::MultinameHash<bool,2>::Key::HashFunctor>,Scaleform::HashNode<Scaleform::   sf_hash.h:1238
 namespace f4m_1420b36a0 {
@@ -102049,23 +99643,6 @@ bool Scaleform_HashsetNodeEntry_IsEmpty(Object* apArg1)
 }
 }   // namespace f4m_1420b36d0
 
-// @f4 0x1420b36d0
-// Scaleform::HashsetNodeEntry<Scaleform::HashNode<Scaleform::GFx::ASStringNode *,__int64,Scaleform::GFx::AS3::ASStringNodeHashFunc>,Scaleform::HashNode<Scaleform::GFx::ASStringNode *,__int64,Scaleform::   sf_hash.h:1203
-namespace f4m_1420b36e0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-
-bool Scaleform_HashsetNodeEntry_IsEmpty_2(Object* apArg1)
-{
-    return ((unsigned __int64)apArg1->m0 == -2);
-}
-}   // namespace f4m_1420b36e0
-
 // @f4 0x1420b36e0
 // Scaleform::HashsetNodeEntry<Scaleform::HashNode<Scaleform::GFx::MovieDefImpl *,Scaleform::GFx::AS3::MovieRoot::LoadedMovieDefInfo,Scaleform::IdentityHash<Scaleform::GFx::MovieDefImpl *> >,Scaleform::H   sf_hash.h:1203
 namespace f4m_1420b36f0 {
@@ -102082,23 +99659,6 @@ bool Scaleform_HashsetNodeEntry_IsEmpty_3(Object* apArg1)
     return ((unsigned __int64)apArg1->m0 == -2);
 }
 }   // namespace f4m_1420b36f0
-
-// @f4 0x1420b36f0
-// Scaleform::HashsetNodeEntry<Scaleform::HashNode<Scaleform::Ptr<Scaleform::GFx::ASStringNode>,unsigned long,Scaleform::GFx::AS3::ASStringNodePtrHashFunc>,Scaleform::HashNode<Scaleform::Ptr<Scaleform::G   sf_hash.h:1203
-namespace f4m_1420b3700 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-
-bool Scaleform_HashsetNodeEntry_IsEmpty_4(Object* apArg1)
-{
-    return ((unsigned __int64)apArg1->m0 == -2);
-}
-}   // namespace f4m_1420b3700
 
 // @f4 0x1420b3700
 // Scaleform::HashsetNodeEntry<Scaleform::HashNode<Scaleform::GFx::ASString,Scaleform::GFx::MovieImpl::StickyVarNode *,Scaleform::GFx::ASStringHashFunctor>,Scaleform::HashNode<Scaleform::GFx::ASString,Sc   sf_hash.h:1203
@@ -102515,35 +100075,6 @@ bool HashSetBase_ConstIterator_IsEnd_6(Outer* object)
 }
 }   // namespace f4m_1420b38d0
 
-// @f4 0x1420b38e0
-// Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::Ptr<Scaleform::GFx::ASStringNode>,unsigned long,Scaleform::GFx::AS3::ASStringNodePtrHashFunc>,Scaleform::HashNode<Scaleform::Ptr<Scaleform::GFx::A   sf_hash.h:505
-namespace f4m_1420b38f0 {
-struct Inner
-{
-    uint8_t unknown000[8];
-    int64_t unknown008;
-};
-
-struct Middle
-{
-    Inner* inner;
-};
-
-struct Outer
-{
-    Middle* middle;
-    int64_t unknown008;
-};
-
-bool HashSetBase_ConstIterator_IsEnd_7(Outer* object)
-{
-    Middle* middle = object->middle;
-    return middle == nullptr ||
-           middle->inner == nullptr ||
-           object->unknown008 > middle->inner->unknown008;
-}
-}   // namespace f4m_1420b38f0
-
 // @f4 0x1420b3900
 // Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::GFx::AS3::Abc::MbiInd,Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::InstanceTraits::Traits>,Scaleform::FixedSizeHash<Scaleform::GFx::AS3::Abc::Mb   sf_hash.h:505
 namespace f4m_1420b3910 {
@@ -102664,23 +100195,6 @@ bool Scaleform_HashsetCachedNodeEntry_IsEndOfChain_2(Object* apArg1)
     return ((unsigned __int64)apArg1->m0 == -1);
 }
 }   // namespace f4m_1420b3980
-
-// @f4 0x1420b3980
-// Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::GFx::AS3::MultinameHash<Scaleform::GFx::AS3::ClassTraits::Traits *,329>::Key,Scaleform::GFx::AS3::ClassTraits::Traits *,Scaleform::GFx:   sf_hash.h:1239
-namespace f4m_1420b3990 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-
-bool Scaleform_HashsetCachedNodeEntry_IsEndOfChain_3(Object* apArg1)
-{
-    return ((unsigned __int64)apArg1->m0 == -1);
-}
-}   // namespace f4m_1420b3990
 
 // @f4 0x1420b3990
 // Scaleform::HashsetNodeEntry<Scaleform::HashNode<Scaleform::GFx::MovieDefImpl *,Scaleform::GFx::AS3::MovieRoot::LoadedMovieDefInfo,Scaleform::IdentityHash<Scaleform::GFx::MovieDefImpl *> >,Scaleform::H   sf_hash.h:1204
@@ -103441,51 +100955,6 @@ bool AS3_VM_IsInInitializer(Object* apArg1)
 }
 }   // namespace f4m_1420b3ca0
 
-// @f4 0x1420b3ca0
-// Scaleform::GFx::AS3::RefCountBaseGC<328>::IsInList   as3_gc.h:284
-namespace f4m_1420b3cb0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x23];
-    unsigned char m23; // +0x23
-};
-
-
-int AS3_RefCountBaseGC_IsInList(Object* apArg1)
-{
-    return apArg1->m23 & 1;
-}
-}   // namespace f4m_1420b3cb0
-
-// @f4 0x1420b3cb0
-// Scaleform::GFx::AS3::RefCountBaseGC<328>::IsInRootList   as3_gc.h:294
-namespace f4m_1420b3cc0 {
-struct Holder {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1C;
-    int unk20;
-};
-
-unsigned int AS3_RefCountBaseGC_IsInRootList(Holder* p) { return (unsigned int)p->unk20 >> 31; }
-}   // namespace f4m_1420b3cc0
-
-// @f4 0x1420b3cc0
-// Scaleform::GFx::AS3::RefCountBaseGC<328>::IsInState   as3_gc.h:319
-namespace f4m_1420b3cd0 {
-bool AS3_RefCountBaseGC_IsInState(int64_t argument1,uint32_t argument2)
-{
-  return ((*(uint32_t *)(argument1 + 0x20) >> 0x1c) & 7) == argument2;
-}
-}   // namespace f4m_1420b3cd0
-
 // @f4 0x1420b3ce0
 // Scaleform::GFx::AS3::TR::Block::IsInitializedBlock   as3_tracer.h:108
 namespace f4m_1420b3cf0 {
@@ -104057,20 +101526,6 @@ bool GFx_LogState_IsLogNotNull()
     return true;
 }
 }   // namespace f4m_1420b3f40
-
-// @f4 0x1420b3f40
-// Scaleform::GFx::AS3::RefCountCollector<328>::IsMarkInCycle   as3_gc.h:545
-namespace f4m_1420b3f50 {
-struct UnkObject_1420b3f50 {
-    uint8_t unk00[0x94];
-    uint8_t flags;                  
-};
-
-uint32_t AS3_RefCountCollector_IsMarkInCycle(const UnkObject_1420b3f50* obj)
-{
-    return (obj->flags >> 3) & 1;
-}
-}   // namespace f4m_1420b3f50
 
 // @f4 0x1420b3f50
 // Scaleform::GFx::InteractiveObject::IsMarkedToRemoveFromOptimizedPlayList   gfx_interactiveobject.h:184
@@ -106903,64 +104358,6 @@ bool AS3_SlotInfo_IsReadonly(const void *a1)
 }
 }   // namespace f4m_1420b51c0
 
-// @f4 0x1420b51c0
-// Scaleform::GFx::AS3::RefCountBaseGC<328>::IsRefCntZero   as3_gc.h:274
-namespace f4m_1420b51d0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x20];
-    int m20; // +0x20
-};
-
-
-bool AS3_RefCountBaseGC_IsRefCntZero(Object* apArg1)
-{
-    return ((apArg1->m20 & 0x3fffff) == 0);
-}
-}   // namespace f4m_1420b51d0
-
-// @f4 0x1420b51d0
-// Scaleform::GFx::AS3::Value::IsRefCounted   as3_value.h:1421
-namespace f4m_1420b51e0 {
-// src: PC_PDB_2019 0x1420b51e0
-
-namespace Scaleform
-{
-    namespace GFx
-    {
-        namespace AS3
-        {
-            // An AS3 value; the low bits of its flags word hold the kind.
-            class Value
-            {
-            public:
-                bool IsRefCounted() const;
-
-                unsigned long Flags;
-            };
-
-            // src: PC_PDB_2019 0x1420b51e0
-            bool Value::IsRefCounted() const
-            {
-                return static_cast<int>(Flags & 0x1f) > 9;
-            }
-        }
-    }
-}
-}   // namespace f4m_1420b51e0
-
-// @f4 0x1420b51e0
-// Scaleform::GFx::AS3::Value::IsRefCounted   as3_value.h:1419
-namespace f4m_1420b51f0 {
-// src: PC_PDB_2019 0x1420b51f0
-bool AS3_Value_IsRefCounted(int k)
-{
-    return k > 9;
-}
-}   // namespace f4m_1420b51f0
-
 // @f4 0x1420b51f0
 // Scaleform::GFx::AS3::Multiname::IsRunTime   as3_object.h:166
 namespace f4m_1420b5200 {
@@ -107408,16 +104805,6 @@ namespace Scaleform
     }
 }
 }   // namespace f4m_1420b5410
-
-// @f4 0x1420b5410
-// Scaleform::GFx::AS3::AvmInteractiveObj::IsStage   as3_avminteractiveobj.h:122
-namespace f4m_1420b5420 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool AS3_AvmInteractiveObj_IsStage()
-{
-    return false;
-}
-}   // namespace f4m_1420b5420
 
 // @f4 0x1420b5420
 // Scaleform::GFx::AS3::AvmStage::IsStage   as3_avmstage.h:138
@@ -109352,32 +106739,6 @@ uint32_t GFx_DisplayObjectBase_IsVisibleFlagSet(const UnkObject_1420b5ee0* obj)
     return (obj->flags >> 14) & 1;
 }
 }   // namespace f4m_1420b5ee0
-
-// @f4 0x1420b5ee0
-// Scaleform::GFx::AS3::Value::IsWeakRef   as3_value.h:1144
-namespace f4m_1420b5ef0 {
-namespace Scaleform
-{
-    namespace GFx
-    {
-        namespace AS3
-        {
-            class Value
-            {
-            public:
-                bool IsWeakRef() const;
-
-                unsigned long m_flags;  // 0x00
-            };
-
-            bool Value::IsWeakRef() const
-            {
-                return (m_flags >> 9) & 1;
-            }
-        }
-    }
-}
-}   // namespace f4m_1420b5ef0
 
 // @f4 0x1420b5ef0
 // Scaleform::Render::Text::DocView::IsWordWrap   text_docview.h:523
@@ -117146,14 +114507,6 @@ void AS3_AvmInteractiveObj_OnGettingKeyboardFocus() {
 }
 }   // namespace f4m_1420bbc10
 
-// @f4 0x1420bbc10
-// Scaleform::GFx::AS3::AvmSprite::OnGettingKeyboardFocus   as3_avmsprite.h:133
-namespace f4m_1420bbc20 {
-// Empty stub: returns immediately without touching any state.
-void AS3_AvmSprite_OnGettingKeyboardFocus() {
-}
-}   // namespace f4m_1420bbc20
-
 // @f4 0x1420bbc30
 // Scaleform::GFx::AS3::AvmTextField::OnGettingKeyboardFocus   as3_avmtextfield.h:132
 namespace f4m_1420bbc40 {
@@ -117459,16 +114812,6 @@ bool AS3_AvmInteractiveObj_OnKeyEvent()
     return false;
 }
 }   // namespace f4m_1420bbe90
-
-// @f4 0x1420bbe90
-// Scaleform::GFx::AS3::AvmSprite::OnKeyEvent   as3_avmsprite.h:137
-namespace f4m_1420bbea0 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool AS3_AvmSprite_OnKeyEvent()
-{
-    return false;
-}
-}   // namespace f4m_1420bbea0
 
 // @f4 0x1420bbeb0
 // Scaleform::GFx::AS3::AvmTextField::OnKeyEvent   as3_avmtextfield.h:136
@@ -117838,16 +115181,6 @@ bool AS3_AvmInteractiveObj_OnLosingKeyboardFocus()
     return true;
 }
 }   // namespace f4m_1420bc370
-
-// @f4 0x1420bc370
-// Scaleform::GFx::AS3::AvmSprite::OnLosingKeyboardFocus   as3_avmsprite.h:142
-namespace f4m_1420bc380 {
-// Constant affirmative answer for the interior-cell world location query.
-bool AS3_AvmSprite_OnLosingKeyboardFocus()
-{
-    return true;
-}
-}   // namespace f4m_1420bc380
 
 // @f4 0x1420bc390
 // Scaleform::GFx::AS3::AvmTextField::OnLosingKeyboardFocus   as3_avmtextfield.h:144
@@ -129038,108 +126371,6 @@ void* Scaleform_AutoPtr_Release_8(Object* apArg1)
 }
 }   // namespace f4m_1420c5a90
 
-// @f4 0x1420c5a90
-// Scaleform::GFx::AS3::RefCountBaseGC<328>::Release   as3_gc.h:583
-namespace f4m_1420c5aa0 {
-struct RefCounted_1420c65f0;
-
-struct Counter_1420c5aa0
-{
-    uint8_t unk00[0x20];
-    uint32_t count;
-};
-void AS3_RefCountBaseGC_ReleaseInternal(RefCounted_1420c65f0*);
-
-void AS3_RefCountBaseGC_Release(Counter_1420c5aa0* self)
-{
-    uint32_t count = self->count;
-    if ((count & 0x3fffff) != 0)
-    {
-        self->count = count - 1;
-        AS3_RefCountBaseGC_ReleaseInternal((RefCounted_1420c65f0*)self);
-    }
-}
-}   // namespace f4m_1420c5aa0
-
-// @f4 0x1420c5ab0
-// Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace const >::Release   as3_abc_type.h:310
-namespace f4m_1420c5ac0 {
-// src: PC_PDB_2019 0x1420c5ac0 (Scaleform::GFx::AS3, SPtr, Instances::fl::Namespace: names in the target's decorated
-// name), 0x1420c5aa0 (RefCountBaseGC::Release), 0x1420b51d0 (IsRefCntZero), 0x14208b530 (Decrement),
-// 0x1420c6790 (ReleaseInternal)
-// src: PDB 1.10.155 (GASRefCountBase, the RefCount field and SPtr's pObject field)
-namespace Scaleform
-{
-namespace GFx
-{
-namespace AS3
-{
-
-template <class T> class SPtr;
-
-template <int>
-class RefCountBaseGC
-{
-    // SPtr is a friend: it calls RefCountBaseGC's private members (inferred from the access).
-    template <class C> friend class SPtr;
-
-private:
-    bool IsRefCntZero() const { return (RefCount & 0x3fffff) == 0; }
-    unsigned int Decrement() const { return --RefCount & 0x3fffff; }
-    void ReleaseInternal() const;
-
-    void Release() const
-    {
-        if (IsRefCntZero())
-            return;
-        Decrement();
-        ReleaseInternal();
-    }
-
-    uint8_t unknown000[0x20];
-    mutable unsigned long RefCount;
-};
-
-class GASRefCountBase : public RefCountBaseGC<328>
-{
-};
-
-namespace Instances
-{
-namespace fl
-{
-class Namespace : public GASRefCountBase
-{
-};
-}
-}
-
-template <class T>
-class SPtr
-{
-private:
-    void Release();
-
-    T* pObject;
-};
-
-template <>
-void SPtr<const Instances::fl::Namespace>::Release()
-{
-    if (pObject)
-    {
-        if ((uintptr_t)pObject & 1)
-            pObject = (const Instances::fl::Namespace*)((uintptr_t)pObject - 1);
-        else
-            pObject->Release();
-    }
-}
-
-}
-}
-}
-}   // namespace f4m_1420c5ac0
-
 // @f4 0x1420c5ae0
 // Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Traits const >::Release   as3_abc_type.h:310
 namespace f4m_1420c5af0 {
@@ -131487,24 +128718,6 @@ void target_1420c6590(const Scaleform::GFx::AS3::RefCountBaseGC<328>** self) {
 }
 }   // namespace f4m_1420c6590
 
-// @f4 0x1420c65b0
-// Scaleform::GFx::ASStringNode::Release   gfx_asstring.h:95
-namespace f4m_1420c65c0 {
-struct Counter_1420c65c0
-{
-    char pad00[0x18];
-    int count;
-};
-
-void GFx_ASStringNode_ReleaseNode(Counter_1420c65c0* self);
-
-void GFx_ASStringNode_Release(Counter_1420c65c0* self)
-{
-    if (--self->count == 0)
-        GFx_ASStringNode_ReleaseNode(self);
-}
-}   // namespace f4m_1420c65c0
-
 // @f4 0x1420c65c0
 // Scaleform::Render::ContextImpl::Entry::Release   render_context.h:330
 namespace f4m_1420c65d0 {
@@ -131729,151 +128942,6 @@ void AS3_RefCountBaseGC_ReleaseCall(uint64_t argument1,int64_t *argument2)
   return;
 }
 }   // namespace f4m_1420c6730
-
-// @f4 0x1420c6780
-// Scaleform::GFx::AS3::RefCountBaseGC<328>::ReleaseInternal   as3_gc.h:630
-namespace f4m_1420c6790 {
-namespace Scaleform
-{
-typedef unsigned __int64 UPInt;
-typedef unsigned int UInt32;
-
-template <int Stat>
-class NewOverrideBase
-{
-};
-
-namespace GFx
-{
-namespace AS3
-{
-
-template <int Stat> class RefCountBaseGC;
-
-template <int Stat>
-class RefCountCollector
-{
-public:
-    struct RootList
-    {
-        const RefCountBaseGC<Stat>* pHead;
-        UInt32 Count;
-    };
-
-    char pad00[0x10];
-    RootList Roots[4];
-    char pad50[0x94 - 0x50];
-    unsigned char Flags;
-
-    bool IsInCleanup() const { return (Flags & 8) != 0; }
-
-    void AddRoot(const RefCountBaseGC<Stat>* root, unsigned idx);
-};
-
-template <int Stat>
-class RefCountBaseGC : public NewOverrideBase<Stat>
-{
-    template <int S> friend class RefCountCollector;
-public:
-    enum
-    {
-        Mask_RefCount = 0x3FFFFF,
-        Flag_DelayedRelease = 0x800000,
-        Shift_InCollect = 24,
-        Shift_HasFinalize = 25,
-        Shift_Buffered = 31,
-        Shift_State = 28,
-        Mask_State = 0x7
-    };
-    enum
-    {
-        State_InUse = 0,
-        State_InList = 3
-    };
-
-    virtual ~RefCountBaseGC();
-    virtual void ForEachChild_GC(void* prcc, void* op) const;
-    virtual void Finalize_GC();
-
-    RefCountCollector<Stat>* GetCollector() const { return reinterpret_cast<RefCountCollector<Stat>*>(pRCCRaw & ~(UPInt)3); }
-    unsigned GetRootIndex() const { return (unsigned)(pRCCRaw & 3); }
-
-    bool IsInCollect() const { return ((RefCount >> Shift_InCollect) & 1) != 0; }
-    bool HasFinalize() const { return ((RefCount >> Shift_HasFinalize) & 1) != 0; }
-    bool IsBuffered() const { return ((RefCount >> Shift_Buffered) & 1) != 0; }
-    unsigned GetState() const { return (RefCount >> Shift_State) & Mask_State; }
-    void SetState(unsigned s) const { RefCount = (RefCount & ~(Mask_State << Shift_State)) | (s << Shift_State); }
-    void SetColor(UInt32 c) const { RefCount = (RefCount & 0x0FFFFFFF) | (c << 28); }
-    void SetDelayedRelease() const { RefCount |= Flag_DelayedRelease; }
-
-private:
-    void FreeThis(RefCountCollector<Stat>* prcc) const;
-    void ReleaseInternal() const;
-
-    union
-    {
-        RefCountCollector<Stat>* _pRCC;
-        UPInt pRCCRaw;
-    };
-    union
-    {
-        const RefCountBaseGC<Stat>* pNext;
-        const RefCountBaseGC<Stat>* pNextRoot;
-    };
-    union
-    {
-        const RefCountBaseGC<Stat>* pPrev;
-        const RefCountBaseGC<Stat>* pPrevRoot;
-    };
-    mutable UInt32 RefCount;
-};
-
-template <int Stat>
-__forceinline void RefCountCollector<Stat>::AddRoot(const RefCountBaseGC<Stat>* root, unsigned idx)
-{
-    RootList& list = Roots[idx];
-    RefCountBaseGC<Stat>* r = const_cast<RefCountBaseGC<Stat>*>(root);
-    r->pNextRoot = list.pHead;
-    r->pPrevRoot = 0;
-    if (list.pHead)
-        const_cast<RefCountBaseGC<Stat>*>(list.pHead)->pPrevRoot = root;
-    ++list.Count;
-    list.pHead = root;
-}
-
-template <int Stat>
-void RefCountBaseGC<Stat>::ReleaseInternal() const
-{
-    RefCountCollector<Stat>* prcc = GetCollector();
-    if ((RefCount & Mask_RefCount) == 0)
-    {
-        if (HasFinalize())
-            const_cast<RefCountBaseGC<Stat>*>(this)->Finalize_GC();
-        if (IsInCollect())
-            SetDelayedRelease();
-        else
-            FreeThis(prcc);
-    }
-    else if (GetState() != State_InList)
-    {
-        if (IsInCollect() || IsBuffered())
-            SetState(State_InList);
-        else if (!prcc->IsInCleanup())
-        {
-            prcc->AddRoot(this, GetRootIndex());
-            RefCount |= 0x80000000;
-            SetState(State_InList);
-        }
-    }
-}
-
-// src: PC_PDB_2019 0x1420c6790
-template void RefCountBaseGC<328>::ReleaseInternal() const;
-
-}
-}
-}
-}   // namespace f4m_1420c6790
 
 // @f4 0x1420c6880
 // Scaleform::GFx::AS3::Value::ReleaseInternal   as3_object.cpp:175
@@ -132574,65 +129642,6 @@ void Scaleform::GFx::AS3::Value::AS3_Value_ReleaseWeakRef()
     Flags &= 0xfffffde0;
 }
 }   // namespace f4m_1420c6b30
-
-// @f4 0x1420c6bd0
-// Scaleform::GFx::AS3::MultinameHash<Scaleform::GFx::AS3::ClassTraits::Traits *,329>::Remove   as3_vm.h:243
-namespace f4m_1420c6be0 {
-struct Counter_1420c65c0;
-struct RefCounted_1420c65f0;
-
-struct RefCounted_1420c6be0 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    int32_t refCount;          
-};
-
-struct Holder_1420c6be0 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t flags;            
-};
-
-struct Object_1420c6be0 {
-    RefCounted_1420c6be0* object;
-    Holder_1420c6be0* holder;
-};
-
-void Scaleform_HashSetBase_RemoveAlt_2(void* self, Object_1420c6be0* pair);
-void AS3_RefCountBaseGC_ReleaseInternal(RefCounted_1420c65f0*);
-void GFx_ASStringNode_ReleaseNode(Counter_1420c65c0*);
-
-void AS3_MultinameHash_Remove(void* self, RefCounted_1420c6be0** objectPtr, Holder_1420c6be0* holder)
-{
-    RefCounted_1420c6be0* object = *objectPtr;
-    ++object->refCount;
-
-    Object_1420c6be0 pair;
-    pair.object = object;
-    pair.holder = holder;
-
-    if (holder != 0)
-        holder->flags = (holder->flags + 1) & 0x8fbfffff;
-
-    Scaleform_HashSetBase_RemoveAlt_2(self, &pair);
-
-    if (holder != 0 && (reinterpret_cast<uintptr_t>(holder) & 1) == 0)
-    {
-        uint32_t flags = holder->flags;
-        if ((flags & 0x3fffff) != 0)
-        {
-            holder->flags = flags - 1;
-            AS3_RefCountBaseGC_ReleaseInternal((RefCounted_1420c65f0*)holder);
-        }
-    }
-
-    if (--object->refCount == 0)
-        GFx_ASStringNode_ReleaseNode((Counter_1420c65c0*)object);
-}
-}   // namespace f4m_1420c6be0
 
 // @f4 0x1420c6c50
 // Scaleform::GFx::AS3::MovieRoot::RemoveActionQueueEntriesFor   as3_movieroot.cpp:1172
@@ -133779,82 +130788,6 @@ void AS3_EventChains_RemoveFromChain(__int64 obj, int value, __int64 value2)
     }
 }
 }   // namespace f4m_1420c7590
-
-// @f4 0x1420c7740
-// Scaleform::GFx::AS3::RefCountCollector<328>::RemoveFromRoots   as3_gc.h:874
-namespace f4m_1420c7750 {
-// src: PC_PDB_2019 0x1420c7750
-
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-
-template <int Stat>
-class RefCountCollector;
-
-template <int Stat>
-class RefCountBaseGC {
-public:
-    virtual ~RefCountBaseGC() {}
-
-    union {
-        RefCountCollector<Stat>* _pRCC;
-        uint64_t pRCCRaw;
-    };
-    mutable const RefCountBaseGC* pNextRoot;
-    mutable const RefCountBaseGC* pPrevRoot;
-    mutable unsigned long RefCount;
-
-    bool IsRoot() const { return (RefCount >> 31) & 1; }
-    bool IsInList() const { return (RefCount >> 24) & 1; }
-    unsigned int GetRootIndex() const { return (unsigned int)pRCCRaw & 3; }
-};
-
-template <int Stat>
-class RefCountCollector {
-public:
-    unsigned char pad00[16];
-
-    struct RootDesc {
-        const RefCountBaseGC<Stat>* pHead;
-        unsigned int Count;
-        unsigned int pad0c;
-    };
-
-    RootDesc Roots[3];
-    RootDesc FinalizeRoots;
-
-    void RemoveFromRoots(const RefCountBaseGC<Stat>* root);
-};
-
-template <int Stat>
-void RefCountCollector<Stat>::RemoveFromRoots(const RefCountBaseGC<Stat>* root) {
-    if (!root->IsRoot() || root->IsInList())
-        return;
-
-    unsigned int gen = root->GetRootIndex();
-    RootDesc& desc = Roots[gen];
-
-    if (root->pPrevRoot)
-        root->pPrevRoot->pNextRoot = root->pNextRoot;
-    else
-        desc.pHead = root->pNextRoot;
-
-    if (root->pNextRoot)
-        root->pNextRoot->pPrevRoot = root->pPrevRoot;
-
-    root->RefCount &= 0x7fffffff;
-    root->pNextRoot = NULL;
-    root->pPrevRoot = NULL;
-    desc.Count--;
-}
-
-template void RefCountCollector<328>::RemoveFromRoots(const RefCountBaseGC<328>*);
-
-} // namespace AS3
-} // namespace GFx
-} // namespace Scaleform
-}   // namespace f4m_1420c7750
 
 // @f4 0x1420c77b0
 // Scaleform::GFx::AS3::MovieRoot::RemoveLoadedMovieDef   as3_movieroot.cpp:4259
@@ -148177,14 +145110,6 @@ void Multiname::SetFromQName(Value const& nameVal) {
 } // namespace Scaleform
 }   // namespace f4m_1420cfcc0
 
-// @f4 0x1420cfd10
-// Scaleform::GFx::AvmSpriteBase::SetHitAreaNotify   gfx_sprite.h:63
-namespace f4m_1420cfd20 {
-// Empty stub: returns immediately without touching any state.
-void GFx_AvmSpriteBase_SetHitAreaNotify() {
-}
-}   // namespace f4m_1420cfd20
-
 // @f4 0x1420cfd20
 // Scaleform::GFx::AS3::AvmButton::SetHitStateObject   as3_avmbutton.cpp:525
 namespace f4m_1420cfd30 {
@@ -149999,33 +146924,6 @@ void Value_DisplayInfo_SetProjectionMatrix3D(Object* apArg1, Object2* apArg2)
     apArg1->md4 &= 0xefff;
 }
 }   // namespace f4m_1420d1080
-
-// @f4 0x1420d14e0
-// Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace const >::SetPtr   as3_abc_type.h:250
-namespace f4m_1420d14f0 {
-void AS3_RefCountBaseGC_ReleaseInternal(void);
-
-uint64_t* AS3_SPtr_SetPtr_10(uint64_t* arg1, uint64_t arg2)
-{
-    uint64_t value1;
-    if (arg2 != *arg1) {
-        if (arg2 != 0) {
-            *(uint32_t*)(arg2 + 0x20) = *(int*)(arg2 + 0x20) + 1U & 0x8fbfffff;
-        }
-        value1 = *arg1;
-        if (value1 != 0) {
-            if ((value1 & 1) != 0) {
-                *arg1 = value1 - 1;
-            } else if ((*(uint32_t*)(value1 + 0x20) & 0x3fffff) != 0) {
-                *(uint32_t*)(value1 + 0x20) = *(uint32_t*)(value1 + 0x20) - 1;
-                AS3_RefCountBaseGC_ReleaseInternal();
-            }
-        }
-        *arg1 = arg2;
-    }
-    return arg1;
-}
-}   // namespace f4m_1420d14f0
 
 // @f4 0x1420d1560
 // Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Traits const >::SetPtr   as3_abc_type.h:250
@@ -154924,20 +151822,6 @@ void* AS3_AvmButton_ToAvmButttonBase(Object* apArg1)
 }
 }   // namespace f4m_1420d8850
 
-// @f4 0x1420d8870
-// Scaleform::GFx::AS3::AvmDisplayObj::ToAvmButttonBase   as3_avmdisplayobj.h:116
-namespace f4m_1420d8880 {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
-public:
-    virtual int AS3_AvmDisplayObj_ToAvmButttonBase();
-};
-
-int BGSActionData::AS3_AvmDisplayObj_ToAvmButttonBase() {
-    return 0;
-}
-}   // namespace f4m_1420d8880
-
 // @f4 0x1420d8880
 // Scaleform::GFx::AS3::AvmDisplayObjContainer::ToAvmButttonBase   as3_avmdisplayobjcontainer.h:56
 namespace f4m_1420d8890 {
@@ -154951,34 +151835,6 @@ int BGSActionData::AS3_AvmDisplayObjContainer_ToAvmButttonBase() {
     return 0;
 }
 }   // namespace f4m_1420d8890
-
-// @f4 0x1420d88a0
-// Scaleform::GFx::AS3::AvmInteractiveObj::ToAvmButttonBase   as3_avminteractiveobj.h:75
-namespace f4m_1420d88b0 {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
-public:
-    virtual int AS3_AvmInteractiveObj_ToAvmButttonBase();
-};
-
-int BGSActionData::AS3_AvmInteractiveObj_ToAvmButttonBase() {
-    return 0;
-}
-}   // namespace f4m_1420d88b0
-
-// @f4 0x1420d88b0
-// Scaleform::GFx::AS3::AvmSprite::ToAvmButttonBase   as3_avmsprite.h:99
-namespace f4m_1420d88c0 {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
-public:
-    virtual int AS3_AvmSprite_ToAvmButttonBase();
-};
-
-int BGSActionData::AS3_AvmSprite_ToAvmButttonBase() {
-    return 0;
-}
-}   // namespace f4m_1420d88c0
 
 // @f4 0x1420d88e0
 // Scaleform::GFx::AS3::AvmTextField::ToAvmButttonBase   as3_avmtextfield.h:83
@@ -155007,20 +151863,6 @@ int BGSActionData::AS3_AvmButton_ToAvmDispContainerBase() {
     return 0;
 }
 }   // namespace f4m_1420d8910
-
-// @f4 0x1420d8920
-// Scaleform::GFx::AS3::AvmDisplayObj::ToAvmDispContainerBase   as3_avmdisplayobj.h:118
-namespace f4m_1420d8930 {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
-public:
-    virtual int AS3_AvmDisplayObj_ToAvmDispContainerBase();
-};
-
-int BGSActionData::AS3_AvmDisplayObj_ToAvmDispContainerBase() {
-    return 0;
-}
-}   // namespace f4m_1420d8930
 
 // @f4 0x1420d8930
 // Scaleform::GFx::AS3::AvmDisplayObjContainer::ToAvmDispContainerBase   as3_avmdisplayobjcontainer.h:58
@@ -155099,20 +151941,6 @@ void InstantiateVtable_1420d895c() {
 
 template void InstantiateVtable_1420d895c<ThunkOwner_1420d895c>();
 }   // namespace f4m_1420d895c
-
-// @f4 0x1420d8960
-// Scaleform::GFx::AS3::AvmInteractiveObj::ToAvmDispContainerBase   as3_avminteractiveobj.h:77
-namespace f4m_1420d8970 {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
-public:
-    virtual int AS3_AvmInteractiveObj_ToAvmDispContainerBase();
-};
-
-int BGSActionData::AS3_AvmInteractiveObj_ToAvmDispContainerBase() {
-    return 0;
-}
-}   // namespace f4m_1420d8970
 
 // @f4 0x1420d8964
 // ?ToAvmDispContainerBase@AvmInteractiveObj@AS3@GFx@Scaleform@@WDI@EAAPEAVAvmDisplayObjContainerBase@34@XZ
@@ -155635,20 +152463,6 @@ template AvmAdapter<AvmPrimaryBase, AvmSecondaryBase>::AvmAdapter();
 }
 }   // namespace f4m_1420d8a7c
 
-// @f4 0x1420d8a80
-// Scaleform::GFx::AS3::AvmDisplayObj::ToAvmInteractiveObjBase   as3_avmdisplayobj.h:114
-namespace f4m_1420d8a90 {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
-public:
-    virtual int AS3_AvmDisplayObj_ToAvmInteractiveObjBase();
-};
-
-int BGSActionData::AS3_AvmDisplayObj_ToAvmInteractiveObjBase() {
-    return 0;
-}
-}   // namespace f4m_1420d8a90
-
 // @f4 0x1420d8a90
 // Scaleform::GFx::AS3::AvmDisplayObjContainer::ToAvmInteractiveObjBase   as3_avmdisplayobjcontainer.h:52
 namespace f4m_1420d8aa0 {
@@ -156163,20 +152977,6 @@ void InstantiateVtable_1420d8b80() {
 template void InstantiateVtable_1420d8b80<ThunkOwner_1420d8b80>();
 }   // namespace f4m_1420d8b80
 
-// @f4 0x1420d8b80
-// Scaleform::GFx::AS3::AvmDisplayObj::ToAvmSpriteBase   as3_avmdisplayobj.h:115
-namespace f4m_1420d8b90 {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
-public:
-    virtual int AS3_AvmDisplayObj_ToAvmSpriteBase();
-};
-
-int BGSActionData::AS3_AvmDisplayObj_ToAvmSpriteBase() {
-    return 0;
-}
-}   // namespace f4m_1420d8b90
-
 // @f4 0x1420d8b90
 // Scaleform::GFx::AS3::AvmDisplayObjContainer::ToAvmSpriteBase   as3_avmdisplayobjcontainer.h:55
 namespace f4m_1420d8ba0 {
@@ -156273,20 +153073,6 @@ template AvmAdapter<DisplayObjectInterface>::AvmAdapter();
 } // namespace GFx
 } // namespace Scaleform
 }   // namespace f4m_1420d8bb0
-
-// @f4 0x1420d8bb0
-// Scaleform::GFx::AS3::AvmInteractiveObj::ToAvmSpriteBase   as3_avminteractiveobj.h:74
-namespace f4m_1420d8bc0 {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
-public:
-    virtual int AS3_AvmInteractiveObj_ToAvmSpriteBase();
-};
-
-int BGSActionData::AS3_AvmInteractiveObj_ToAvmSpriteBase() {
-    return 0;
-}
-}   // namespace f4m_1420d8bc0
 
 // @f4 0x1420d8bb4
 // ?ToAvmSpriteBase@AvmInteractiveObj@AS3@GFx@Scaleform@@WDI@EAAPEAVAvmSpriteBase@34@XZ
@@ -156630,20 +153416,6 @@ template AvmObject<AvmObjectInterface>::AvmObject();
 }
 }   // namespace f4m_1420d8c40
 
-// @f4 0x1420d8c40
-// Scaleform::GFx::AS3::AvmDisplayObj::ToAvmTextFieldBase   as3_avmdisplayobj.h:117
-namespace f4m_1420d8c50 {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
-public:
-    virtual int AS3_AvmDisplayObj_ToAvmTextFieldBase();
-};
-
-int BGSActionData::AS3_AvmDisplayObj_ToAvmTextFieldBase() {
-    return 0;
-}
-}   // namespace f4m_1420d8c50
-
 // @f4 0x1420d8c50
 // Scaleform::GFx::AS3::AvmDisplayObjContainer::ToAvmTextFieldBase   as3_avmdisplayobjcontainer.h:57
 namespace f4m_1420d8c60 {
@@ -156748,20 +153520,6 @@ namespace GFx {
 }
 }   // namespace f4m_1420d8c70
 
-// @f4 0x1420d8c70
-// Scaleform::GFx::AS3::AvmInteractiveObj::ToAvmTextFieldBase   as3_avminteractiveobj.h:76
-namespace f4m_1420d8c80 {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
-public:
-    virtual int AS3_AvmInteractiveObj_ToAvmTextFieldBase();
-};
-
-int BGSActionData::AS3_AvmInteractiveObj_ToAvmTextFieldBase() {
-    return 0;
-}
-}   // namespace f4m_1420d8c80
-
 // @f4 0x1420d8c74
 // ?ToAvmTextFieldBase@AvmInteractiveObj@AS3@GFx@Scaleform@@WDI@EAAPEAVAvmTextFieldBase@34@XZ
 namespace f4m_1420d8c84 {
@@ -156805,20 +153563,6 @@ template AvmDisplayAdapter<AvmInteractiveInterface>::AvmDisplayAdapter();
 }
 }
 }   // namespace f4m_1420d8c84
-
-// @f4 0x1420d8c80
-// Scaleform::GFx::AS3::AvmSprite::ToAvmTextFieldBase   as3_avmsprite.h:100
-namespace f4m_1420d8c90 {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
-public:
-    virtual int AS3_AvmSprite_ToAvmTextFieldBase();
-};
-
-int BGSActionData::AS3_AvmSprite_ToAvmTextFieldBase() {
-    return 0;
-}
-}   // namespace f4m_1420d8c90
 
 // @f4 0x1420d8c84
 // ?ToAvmTextFieldBase@AvmSprite@AS3@GFx@Scaleform@@WDI@EAAPEAVAvmTextFieldBase@34@XZ

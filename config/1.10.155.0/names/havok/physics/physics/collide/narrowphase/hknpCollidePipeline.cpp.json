@@ -12,9 +12,7 @@
 "?reuseJacobian@hknpStreamContactSolver@f4m_1418f3560@@SA?AUhkResult@@PEBVhknpSimulationThreadContext@2@AEBUhknpSolverInfo@@PEBXPEAUhknpManifoldCollisionCache@2@AEBUhknpCdBodyBase@2@4PEAVhknpCsUint8Reader@2@PEAUhknpCsContactJacInjector@2@@Z": "?reuseJacobian@hknpStreamContactSolver@@SA?AUhkResult@@PEBVhknpSimulationThreadContext@@AEBUhknpSolverInfo@@PEBXPEAUhknpManifoldCollisionCache@@AEBUhknpCdBodyBase@@4PEAVhknpCsUint8Reader@@PEAUhknpCsContactJacInjector@@@Z"
 },
 "4": {
-"?hkBlockStreamBase_RandomAccessConsumer_consumeCurrentBlock@f4m_1418f3480@@YAXPEAUPointerHolder_1418f3480@1@@Z": "?consumeCurrentBlock@RandomAccessConsumer@hkBlockStreamBase@@IEAAXXZ",
 "?hkBlockStreamBase_RandomAccessConsumer_consumeCurrentBlock@f4m_1418f34c0@@YAXPEAUPointerHolder_1418f3480@1@@Z": "?consumeCurrentBlock@RandomAccessConsumer@hkBlockStreamBase@@IEAAXXZ",
-"?hkBlockStreamBase_RandomAccessConsumer_dtor@f4m_1418f3480@@YAXPEAUPointerHolder_1418f3480@1@@Z": "??1RandomAccessConsumer@hkBlockStreamBase@@QEAA@XZ",
 "?hkBlockStreamBase_Writer_allocateAndAccessNewBlock@f4m_1418f3d10@@YAPEAEPEAE@Z": "?allocateAndAccessNewBlock@Writer@hkBlockStreamBase@@IEAAPEAXXZ",
 "?hkMath_min2@f4m_1418f23b0@@YAHHH@Z": "hkMath::min2<int,int>",
 "?hkMath_prefetch128@f4m_1418f23a0@@YAXPEBX@Z": "hkMath::prefetch128",

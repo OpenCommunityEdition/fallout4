@@ -124,34 +124,6 @@ void cleanupLoadedObjecthkcdDynamicTreeCodecRawunsignedlong_f()
 }
 }   // namespace f4m_141a974d0
 
-// @f4 0x141a974f0
-// hkcdDynamicTree::Codec18::Codec18   hkcddynamictreecodecs.h:154
-namespace f4m_141a97500 {
-// src: PC_PDB_2019 0x141a97500  hkcdDynamicTree::CodecInt16::CodecInt16(hkFinishLoadedObjectFlag f)
-struct hkcdDynamicTree_Codec18_ctor
-{
-    hkcdDynamicTree_Codec18_ctor();
-};
-
-hkcdDynamicTree_Codec18_ctor::hkcdDynamicTree_Codec18_ctor()
-{
-}
-}   // namespace f4m_141a97500
-
-// @f4 0x141a97510
-// hkcdDynamicTree::CodecInt16::CodecInt16   hkcddynamictreecodecs.h:195
-namespace f4m_141a97520 {
-// src: PC_PDB_2019 0x141a97520  hkcdDynamicTree::CodecRawUlong::CodecRawUlong(hkFinishLoadedObjectFlag flag)
-struct hkcdDynamicTree_CodecInt16_ctor
-{
-    hkcdDynamicTree_CodecInt16_ctor();
-};
-
-hkcdDynamicTree_CodecInt16_ctor::hkcdDynamicTree_CodecInt16_ctor()
-{
-}
-}   // namespace f4m_141a97520
-
 // @f4 0x142ae94c0
 // `dynamic initializer for 'hkcdDynamicTreeCodec18Class''   internalhkcddynamictreecodecsreflection.cpp:72
 namespace f4m_142ae94d0 {

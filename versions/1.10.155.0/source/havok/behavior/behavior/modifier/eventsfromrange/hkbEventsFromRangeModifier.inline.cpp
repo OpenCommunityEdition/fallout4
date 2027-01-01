@@ -21,6 +21,7 @@ template hkRefPtr<hkbEventRangeDataArray>::hkRefPtr();
 template hkRefPtr<hkbEventRangeDataArray>::~hkRefPtr();
 template hkBool hkEnum<hkbEventRangeData::EventRangeMode, signed char>::operator==(hkbEventRangeData::EventRangeMode) const;
 template hkbEventRangeData & hkArrayBase<hkbEventRangeData>::operator[](int);
+template hkbEventRangeDataArray * hkRefPtr<hkbEventRangeDataArray>::operator->() const;
 template hkResult hkArrayBase<hkbEventRangeData>::_reserve(hkMemoryAllocator &, int);
 template hkResult hkArrayBase<hkBool>::_reserveExactly(hkMemoryAllocator &, int);
 template void hkArrayBase<hkBool>::_setSize(hkMemoryAllocator &, int);

@@ -1,4 +1,13 @@
 #include "gamebryo/corelibs/nimain/bslodtrishape.h"
+#include "gamebryo/corelibs/nimain/niobject.h"
+
+namespace CreateNS_BSLODTriShape {
+
+NiObject *Create() {
+    return BSLODTriShape::CreateObject();
+}
+
+}  // namespace CreateNS_BSLODTriShape
 
 unsigned int BSLODTriShape::GetStartIndex(unsigned int aLodLevel) const {
     int sum = 0;

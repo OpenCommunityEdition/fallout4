@@ -8569,84 +8569,6 @@ void BGSObjectInstanceExtra::ForEachModIndexData(const F& arFunctor) const
 template void BGSObjectInstanceExtra::ForEachModIndexData<BuildABotModFunctor>(const BuildABotModFunctor&) const;
 }   // namespace f4m_1409f0d20
 
-// @f4 0x1409f1110
-// BSTScatterTableBase<BSTScatterTableTraits<NiPointer<BSGeometry>,NiPointer<BSGeometry>,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<NiPointer<BSGeometry> >,BSTScatterTableHeapAllocator<BSTScat   bstscattertable.h:962
-namespace f4m_1409f1120 {
-extern int DAT_1438cce00;
-extern char DAT_1438cc980;
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long refCount;         // 0x08
-};
-
-struct Entry_1409f1120
-{
-    NiRefObject* key;               // 0x00
-    Entry_1409f1120* next;          // 0x08
-};
-
-typedef void (*Functor_1409f1120)(const Entry_1409f1120&, const Entry_1409f1120&);
-
-struct Table_1409f1120
-{
-    void BSTScatterTableBase_KillTable_4(Functor_1409f1120 aFunctor, bool abFreeMemory);
-
-    uint32_t pad00;
-    uint32_t capacity;              // 0x04
-    uint32_t freeCount;             // 0x08
-    uint32_t mask;                  // 0x0c
-    char pad10[0x10];
-    Entry_1409f1120* pTable;        // 0x20
-};
-
-void Table_1409f1120::BSTScatterTableBase_KillTable_4(Functor_1409f1120 aFunctor, bool abFreeMemory)
-{
-    if (pTable)
-    {
-        Entry_1409f1120* entry = pTable;
-        int32_t remaining = capacity;
-        if (remaining)
-        {
-            do
-            {
-                --remaining;
-                if (entry->next)
-                {
-                    aFunctor(*entry, *entry);
-                    NiRefObject* object = entry->key;
-                    entry->next = 0;
-                    if (object)
-                    {
-                        long count = _InterlockedDecrement(&object->refCount);
-                        if (count == 0)
-                            object->DeleteThis();
-                    }
-                }
-                ++entry;
-            } while (remaining);
-        }
-        if (abFreeMemory)
-        {
-            Entry_1409f1120* memory = pTable;
-            if (DAT_1438cce00 != 2)
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            ((MemoryManager*)&DAT_1438cc980)->Deallocate(memory, false);
-            capacity = 0;
-            pTable = 0;
-        }
-    }
-    else
-        capacity = 0;
-    freeCount = capacity;
-    mask = capacity;
-}
-}   // namespace f4m_1409f1120
-
 // @f4 0x1409f1950
 // BSVisit::TraverseScenegraphAVObjects<<lambda_0d46497f6be8c4887b0506352216eb60> >   bsnodevisitation.h:431
 namespace f4m_1409f1960 {
@@ -9591,18 +9513,6 @@ float bhkConvert_init_fBS2HkScaleSC()
 }
 }   // namespace f4m_142a75a40
 
-// @f4 0x142a75ac0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a75ad0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a75ad0
-
 // @f4 0x142a75ae0
 // AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
 namespace f4m_142a75af0 {
@@ -9614,30 +9524,6 @@ void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDeter
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
 }
 }   // namespace f4m_142a75af0
-
-// @f4 0x142a75b00
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a75b10 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a75b10
-
-// @f4 0x142a75b20
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a75b30 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a75b30
 
 // @f4 0x142a75b40
 // BuildABot::`dynamic initializer for 'hBuildRobot''   buildabot.cpp:546
@@ -9720,36 +9606,6 @@ void bhkConvert_init_vHk2BSScaleSC()
 	DAT_145a5f9f8 = fHk2BSScaleSC;
 }
 }   // namespace f4m_142a75bc0
-
-// @f4 0x142bc6dc0
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142bc6dd0 {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
-extern "C" extern NiPtrElem DAT_1458cd038[];
-
-// src: reasoned name (atexit NiPointer array destructor)
-void DestroyNiPtrArray_142bc6dd0() {
-    int i = 0x1fffff;
-    NiPtrElem* p = DAT_1458cd038;
-    for (; i >= 0; --i) {
-        --p;
-        NiRefObj* obj = p->ptr;
-        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
-            obj->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142bc6dd0
 
 // @f4 0x142bc6e60
 // BuildABot::`dynamic atexit destructor for 'AnimLoadFormBuffer''

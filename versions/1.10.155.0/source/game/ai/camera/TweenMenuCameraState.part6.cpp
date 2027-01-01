@@ -209,34 +209,3 @@ void TweenMenuCameraState_ZoomInAndCloseCamera(char* arg0)
     }
 }
 }   // namespace f4m_1412560f0
-
-// @f4 0x141256280
-// TweenMenuCameraState::`scalar deleting destructor'
-namespace f4m_141256290 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// src: RTTI (BSInputEventUser, vtable slot 0 is its scalar deleting destructor)
-class BSInputEventUser
-{
-public:
-	virtual ~BSInputEventUser() {}
-
-	void* TweenMenuCameraState_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* BSInputEventUser::TweenMenuCameraState_scalar_deleting_destructor(unsigned int flags)
-{
-	this->BSInputEventUser::~BSInputEventUser();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_141256290

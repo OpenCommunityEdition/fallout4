@@ -1,4 +1,5 @@
 #include "bssystem/bsfixedstring.h"
+#include "gamebryo/corelibs/nimain/niextradata.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nirtti.h"
@@ -13,6 +14,17 @@ NiObjectNET::NiObjectNET() {
 
 void NiObjectNET::SetName(const BSFixedString &strName) {
     m_kName = strName;
+}
+
+void NiObjectNET::DeleteExtraData(unsigned short usExtraDataIndex) {
+    if (pExtra)
+        pExtra->Remove(usExtraDataIndex);
+}
+
+NiExtraData *NiObjectNET::GetExtraData(const BSFixedString &kKey) const {
+    if (kKey.QLength() != 0 &&pExtra)
+        return pExtra->FindExtra(kKey);
+    return 0;
 }
 
 NiTimeController * NiObjectNET::GetController(const NiRTTI *pkRTTI) const {

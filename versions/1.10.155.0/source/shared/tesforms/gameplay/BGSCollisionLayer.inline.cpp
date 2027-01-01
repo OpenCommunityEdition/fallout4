@@ -48,6 +48,8 @@ template bool BSTArrayConstIterator<BGSCollisionLayer *>::operator!=(BSTArrayCon
 template BGSCollisionLayer *& BSTArray<BGSCollisionLayer *, BSScrapArrayAllocator>::operator[](unsigned int);
 template BGSCollisionLayer *& BSTArray<BGSCollisionLayer *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BGSCollisionLayer *const & BSTArray<BGSCollisionLayer *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BGSCollisionLayer *const & BSTArrayConstIterator<BGSCollisionLayer *>::operator*() const;
+template BSTArrayConstIterator<BGSCollisionLayer *> & BSTArrayConstIterator<BGSCollisionLayer *>::operator++();
 template unsigned int BSTArray<BGSCollisionLayer *, BSScrapArrayAllocator>::Add(BGSCollisionLayer *const &);
 template unsigned int BSTArray<BGSCollisionLayer *, BSTArrayHeapAllocator>::Add(BGSCollisionLayer *&&);
 template unsigned int BSTArray<BGSCollisionLayer *, BSScrapArrayAllocator>::AddUninitialized();

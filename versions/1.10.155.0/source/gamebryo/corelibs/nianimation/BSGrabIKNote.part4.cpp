@@ -66,50 +66,6 @@ void LoadBinary(BSGrabIKNoteStreamView* object, PairStream& stream)
 }
 }   // namespace f4m_141c483f0
 
-// @f4 0x141c484a0
-// BSGrabIKNote::SaveBinary   bsgrabiknote.cpp:127
-namespace f4m_141c484b0 {
-// Binary input/output stream the object loader reads from.  src: RTTI
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual size_t DoRead(void* buffer, size_t bytes);
-
-    uint64_t absoluteCurrentPos;
-};
-
-// The engine's object stream; only the input stream is named.  src: RTTI
-struct NiStreamInput {
-    char unknown000[0x3a0];
-    NiBinaryStream* input;
-};
-
-// An object that loads three 32-bit values after its base class data.  src: reasoned name
-struct StreamedTripleObject {
-    char base[0x18];
-    uint32_t values[3];
-};
-
-void BSAnimNote_SaveBinary(StreamedTripleObject* object, NiStreamInput* stream);
-
-// LoadBinary: reads the base class data, then three 32-bit values.  src: reasoned name
-void BSGrabIKNote_SaveBinary(StreamedTripleObject* object, NiStreamInput* stream)
-{
-    BSAnimNote_SaveBinary(object, stream);
-    NiBinaryStream* input = stream->input;
-    input->absoluteCurrentPos += input->DoRead(&object->values[0], 4);
-    input = stream->input;
-    input->absoluteCurrentPos += input->DoRead(&object->values[1], 4);
-    input = stream->input;
-    input->absoluteCurrentPos += input->DoRead(&object->values[2], 4);
-}
-}   // namespace f4m_141c484b0
-
 // @f4 0x141c48650
 // BSGrabIKNote::CreateClone   bsgrabiknote.cpp:59
 namespace f4m_141c48660 {

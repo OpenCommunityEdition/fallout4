@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSGFxShaderFXTarget.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) UIShaderColors;
+namespace Scaleform { namespace GFx { class __declspec(dllexport) Value; } }
 
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -10,6 +11,7 @@ struct __declspec(dllexport) UIShaderColors;
 #include "bscore/bstsingleton.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
 #include "bsshader/uishaderfxinfo.h"
+#include "scaleform/gfx/gfx_player.h"
 
 template void BSTArray<BSTEventSink<ApplyColorUpdateEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<ApplyColorUpdateEvent> *const &>(unsigned int, unsigned int, BSTEventSink<ApplyColorUpdateEvent> *const &);
 template BSTGlobalEvent::EventSource<ApplyColorUpdateEvent> * BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>>::Create<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
@@ -48,6 +50,10 @@ template bool BSTObjectArena<BSGFxShaderFXTarget::ShaderFXBounds, BSTObjectArena
 template bool BSTArrayConstIterator<BSTEventSink<ApplyColorUpdateEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<ApplyColorUpdateEvent> *> const &) const;
 template bool BSTObjectArena<BSGFxShaderFXTarget::ShaderFXBounds, BSTObjectArenaScrapAlloc, 32>::Iterator::operator!=(BSTObjectArena<BSGFxShaderFXTarget::ShaderFXBounds, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template BSTEventSink<ApplyColorUpdateEvent> *const & BSTArray<BSTEventSink<ApplyColorUpdateEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<ApplyColorUpdateEvent> *& BSTArrayIterator<BSTEventSink<ApplyColorUpdateEvent> *>::operator*() const;
+template BSGFxShaderFXTarget::ShaderFXBounds & BSTObjectArena<BSGFxShaderFXTarget::ShaderFXBounds, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
+template BSTArrayIterator<BSTEventSink<ApplyColorUpdateEvent> *> & BSTArrayIterator<BSTEventSink<ApplyColorUpdateEvent> *>::operator++();
+template BSTObjectArena<BSGFxShaderFXTarget::ShaderFXBounds, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BSGFxShaderFXTarget::ShaderFXBounds, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<ApplyColorUpdateEvent> *, BSTEventSink<ApplyColorUpdateEvent> *>::operator()(BSTEventSink<ApplyColorUpdateEvent> *const &, BSTEventSink<ApplyColorUpdateEvent> *const &) const;
 template unsigned int BSTArray<BSTEventSink<ApplyColorUpdateEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<ApplyColorUpdateEvent> *const &);
 template unsigned int BSTArray<BSTEventSink<ApplyColorUpdateEvent> *, BSTArrayHeapAllocator>::AddUninitialized();

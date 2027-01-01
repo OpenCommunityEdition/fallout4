@@ -3,20 +3,28 @@
 struct __declspec(dllexport) UIShaderColors;
 class __declspec(dllexport) ImageSpaceEffectScalableAmbientObscuranceCS;
 class __declspec(dllexport) BSDistantObjectInstanceRenderer;
+class __declspec(dllexport) ImageSpaceEffectHUDGlass;
 class __declspec(dllexport) ImageSpaceManager;
+namespace BSGraphics { class __declspec(dllexport) RenderTargetManager; }
 class __declspec(dllexport) OldScreenEffectControl;
 class __declspec(dllexport) VatsEffectControl;
 class __declspec(dllexport) NiPick;
 class __declspec(dllexport) NiCamera;
-class __declspec(dllexport) ImageSpaceEffectHUDGlass;
+namespace BSGraphics { class __declspec(dllexport) Renderer; }
+namespace BSGraphics { struct __declspec(dllexport) RendererShadowState; }
 
 #include <functional>
 #include <xtr1common>
 #include "bscore/bstalignedheaparrayallocator.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bsgraphics/bsgraphicsrenderer.h"
+#include "bsgraphics/bsgraphicsrendertargetmanager.h"
+#include "bsgraphics/win32/bsgraphicsrenderer_win32.h"
 #include "bsshader/bsdistantobjectinstancerenderer.h"
 #include "bsshader/bsfadenode.h"
+#include "bsshader/bsrenderpass.h"
+#include "bsshader/bsshaderproperty.h"
 #include "bsshader/debrisinstancegroup.h"
 #include "bsshader/imagespaceeffecthudglass.h"
 #include "bsshader/imagespaceeffectscalableambientobscurancecs.h"
@@ -33,6 +41,13 @@ class __declspec(dllexport) ImageSpaceEffectHUDGlass;
 #include "scaleform/gfx/gfx_asmovierootbase.h"
 #include "shared/misc/oldscreeneffectcontrol.h"
 #include "shared/misc/vatseffectcontrol.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template unsigned int AddUnique<NiPointer<BSGeometry>, BSTArrayHeapAllocator>(BSTArray<NiPointer<BSGeometry>, BSTArrayHeapAllocator> &, NiPointer<BSGeometry> const &);
 template void BSTArray<Interface3D::Renderer *, BSTArrayHeapAllocator>::ConstructItems<Interface3D::Renderer *const &>(unsigned int, unsigned int, Interface3D::Renderer *const &);
@@ -63,6 +78,9 @@ template Interface3D::Renderer *const & BSTArray<Interface3D::Renderer *, BSTArr
 template Interface3D::Renderer::LightParams & BSTArray<Interface3D::Renderer::LightParams, BSTArrayHeapAllocator>::operator[](unsigned int);
 template NiPointer<BSGeometry> & BSTArray<NiPointer<BSGeometry>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template NiPointer<BSGeometry> const & BSTArray<NiPointer<BSGeometry>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template ShadowSceneNode * NiPointer<ShadowSceneNode>::operator->() const;
+template UIShaderFXInfo const & BSTArrayConstIterator<UIShaderFXInfo>::operator*() const;
+template UIShaderFXInfo & BSTArrayIterator<UIShaderFXInfo>::operator*() const;
 template bool ArrayEqualFunctor<Interface3D::Renderer *, Interface3D::Renderer *>::operator()(Interface3D::Renderer *const &, Interface3D::Renderer *const &) const;
 template bool ArrayEqualFunctor<NiPointer<BSGeometry>, NiPointer<BSGeometry>>::operator()(NiPointer<BSGeometry> const &, NiPointer<BSGeometry> const &) const;
 template void std::_Func_class<void, Interface3D::Renderer *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::operator()(Interface3D::Renderer *) const;
@@ -82,6 +100,7 @@ template void BSTArray<Interface3D::Renderer::LightParams, BSTArrayHeapAllocator
 template void BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<NiPointer<BSGeometry>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<Interface3D::Renderer *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
+template struct Emit<BSRenderPass * (BSShaderProperty::RenderPassArray::*)() const, &BSShaderProperty::RenderPassArray::QHead>;
 template void NiPointer<ShadowSceneNode>::Release(ShadowSceneNode *);
 template void BSTArray<Interface3D::Renderer *, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 template void BSTArray<Interface3D::Renderer *, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);

@@ -52,6 +52,9 @@ template NiPointer<ReferenceEffect> & NiPointer<ReferenceEffect>::operator=(NiPo
 template NiPointer<ReferenceEffect> & NiPointer<ReferenceEffect>::operator=(ReferenceEffect *);
 template bool NiPointer<ReferenceEffect>::operator==(ReferenceEffect *) const;
 template NiPointer<NiTexture> & BSTArray<NiPointer<NiTexture>, BSTArrayHeapAllocator>::operator[](unsigned int);
+template ReferenceEffect * NiPointer<ReferenceEffect>::operator->() const;
+template TESObjectSTAT *const & BSTArrayConstIterator<TESObjectSTAT *>::operator*() const;
+template BSTArrayConstIterator<TESObjectSTAT *> & BSTArrayConstIterator<TESObjectSTAT *>::operator++();
 template ReferenceEffect * NiPointer<ReferenceEffect>::Acquire(ReferenceEffect *);
 template unsigned int BSTArray<NiPointer<NiTexture>, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<TESRegion *, BSTArrayHeapAllocator>::Clear(bool);

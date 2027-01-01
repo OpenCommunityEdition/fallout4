@@ -1,9 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Render_Context.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace Scaleform { namespace Render { class __declspec(dllexport) LinearHeap; } }
+namespace Scaleform { namespace Render { namespace ContextImpl { class __declspec(dllexport) Entry; } } }
 namespace Scaleform { namespace Render { namespace ContextImpl { class __declspec(dllexport) RenderNotify; } } }
 namespace Scaleform { namespace Render { namespace ContextImpl { class __declspec(dllexport) EntryRef; } } }
 namespace Scaleform { namespace Render { namespace ContextImpl { struct __declspec(dllexport) EntryListAccessor; } } }
+namespace Scaleform { namespace Render { namespace ContextImpl { class __declspec(dllexport) EntryChange; } } }
 namespace Scaleform { namespace Render { namespace ContextImpl { class __declspec(dllexport) ContextCaptureNotify; } } }
 namespace Scaleform { namespace Render { namespace ContextImpl { class __declspec(dllexport) Context; } } }
 
@@ -14,6 +16,13 @@ namespace Scaleform { namespace Render { namespace ContextImpl { class __declspe
 #include "scaleform/render/render_containers.h"
 #include "scaleform/render/render_context.h"
 #include "scaleform/render/render_context.local.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template Scaleform::Ptr<Scaleform::Render::ContextImpl::ContextLock>::Ptr(Scaleform::Ptr<Scaleform::Render::ContextImpl::ContextLock> &);
 template Scaleform::Render::ContextImpl::EntryChange * Scaleform::Construct<Scaleform::Render::ContextImpl::EntryChange>(void *);
@@ -43,10 +52,12 @@ template void Scaleform::RefCountBaseStatImpl<Scaleform::RefCountImpl, 69>::oper
 template Scaleform::Ptr<Scaleform::Render::ContextImpl::RTHandle::HandleData> const & Scaleform::Ptr<Scaleform::Render::ContextImpl::RTHandle::HandleData>::operator=(Scaleform::Render::ContextImpl::RTHandle::HandleData &);
 template Scaleform::Ptr<Scaleform::Render::ContextImpl::ContextLock> const & Scaleform::Ptr<Scaleform::Render::ContextImpl::ContextLock>::operator=(Scaleform::Render::ContextImpl::ContextLock &);
 template Scaleform::Ptr<Scaleform::Render::ContextImpl::ContextLock>::operator Scaleform::Render::ContextImpl::ContextLock *() const;
+template Scaleform::Render::ContextImpl::ContextLock * Scaleform::Ptr<Scaleform::Render::ContextImpl::ContextLock>::operator->() const;
 template Scaleform::Render::ContextImpl::EntryChange * Scaleform::Render::PagedItemBuffer<Scaleform::Render::ContextImpl::EntryChange, 63>::AddItem();
 template void Scaleform::List2<Scaleform::Render::ContextImpl::Entry, Scaleform::Render::ContextImpl::EntryListAccessor>::Clear();
 template void Scaleform::List<Scaleform::Render::ContextImpl::Snapshot::HeapNode, Scaleform::Render::ContextImpl::Snapshot::HeapNode>::Clear();
 template void Scaleform::List<Scaleform::Render::ContextImpl::Entry::PropagateNode, Scaleform::Render::ContextImpl::Entry::PropagateNode>::Clear();
+template struct Emit<void (Scaleform::Render::ContextImpl::Entry::PropagateNode::*)(), &Scaleform::Render::ContextImpl::Entry::PropagateNode::Clear>;
 template Scaleform::Render::ContextImpl::Entry::PropagateNode * Scaleform::Render::DepthUpdateArrayPOD<Scaleform::Render::ContextImpl::Entry::PropagateNode *>::Get(unsigned int) const;
 template unsigned int Scaleform::Render::DepthUpdateArrayPOD<Scaleform::Render::ContextImpl::Entry::PropagateNode *>::GetDepthUsed() const;
 template Scaleform::Render::ContextImpl::Entry * Scaleform::List2<Scaleform::Render::ContextImpl::Entry, Scaleform::Render::ContextImpl::EntryListAccessor>::GetFirst();

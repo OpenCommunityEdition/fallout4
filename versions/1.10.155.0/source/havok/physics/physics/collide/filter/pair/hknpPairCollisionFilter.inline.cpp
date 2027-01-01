@@ -20,6 +20,7 @@ template void * hkMapBase<hknpPairCollisionFilter::Key, unsigned int, hknpPairCo
 template void * hkMapBase<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisionFilter::MapOperations>::operator new(unsigned __int64, void *);
 template void hkMapBase<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisionFilter::MapOperations>::operator delete(void *, void *);
 template void hkMapBase<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisionFilter::MapOperations>::operator delete(void *, unsigned __int64);
+template hknpCollisionFilter const * hkRefPtr<hknpCollisionFilter const>::operator->() const;
 template void * hkMapBase<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisionFilter::MapOperations>::operator new[](unsigned __int64, void *);
 template void hkMapBase<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisionFilter::MapOperations>::operator delete[](void *, void *);
 template int hkMapBase<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisionFilter::MapOperations>::getCapacity() const;
@@ -35,3 +36,7 @@ template void hkMap<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisio
 template void hkMapBase<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisionFilter::MapOperations>::setValue(Dummy *, unsigned int);
 template hknpCollisionFilter const * hkRefPtr<hknpCollisionFilter const>::val() const;
 template hkBool hkMapBase<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisionFilter::MapOperations>::wasReallocated() const;
+
+#ifdef BETAVERSION
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
+#endif

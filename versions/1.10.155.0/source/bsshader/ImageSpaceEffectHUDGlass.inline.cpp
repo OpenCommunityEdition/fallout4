@@ -2,8 +2,10 @@
 // Once the code there uses them itself, their lines can go.
 namespace DirectX { struct __declspec(dllexport) XMFLOAT4A; }
 class __declspec(dllexport) NiColorA;
+class __declspec(dllexport) ImageSpaceManager;
 
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsshader/imagespacemanager.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 

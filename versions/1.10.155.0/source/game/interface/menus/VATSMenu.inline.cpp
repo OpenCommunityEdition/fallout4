@@ -5,7 +5,9 @@ namespace Scaleform { class __declspec(dllexport) RefCountImplCore; }
 class __declspec(dllexport) ShowingVATSCritAnim;
 class __declspec(dllexport) VATSCommandTargetEvent;
 class __declspec(dllexport) VATSForcedEnemyHealthPercentEvent;
+namespace Scaleform { namespace GFx { class __declspec(dllexport) FunctionHandler; } }
 class __declspec(dllexport) PlayerControls;
+struct __declspec(dllexport) IMovementState;
 class __declspec(dllexport) ScreenSplatter;
 class __declspec(dllexport) BGSBodyPart;
 class __declspec(dllexport) BGSProjectile;
@@ -17,6 +19,8 @@ class __declspec(dllexport) BGSEquipIndex;
 class __declspec(dllexport) PlayerCamera;
 class __declspec(dllexport) FavoritesManager;
 class __declspec(dllexport) bhkCollisionQueryRequest;
+class __declspec(dllexport) ActorState;
+class __declspec(dllexport) ImageSpaceModifierInstance;
 
 #include <memory>
 #include <xmemory0>
@@ -43,9 +47,11 @@ class __declspec(dllexport) bhkCollisionQueryRequest;
 #include "bsmenu/iuimessagedata.h"
 #include "bsmenu/uimessage.h"
 #include "bsmenu/uimessagequeue.h"
+#include "bspathfinding/imovementstate.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/ai/actorstate.h"
 #include "game/ai/aiprocess.h"
 #include "game/ai/camera/playercamera.h"
 #include "game/ai/camera/vatscamera.h"
@@ -75,8 +81,10 @@ class __declspec(dllexport) bhkCollisionQueryRequest;
 #include "shared/tesforms/gameplay/bgsdefaultobject.h"
 #include "shared/tesforms/gameplay/bgsmaterialtype.h"
 #include "shared/tesforms/objects/bgsprojectile.h"
+#include "shared/tesforms/world/imagespacemodifierinstance.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "shared/ai/actionpoints.h"
 #endif
 
@@ -268,6 +276,37 @@ template std::unique_ptr<VATSMenuPrivate::VatsMenuObj::FXPartInfo, std::default_
 template VATSMenuPrivate::PartInfo & BSTArray<VATSMenuPrivate::PartInfo, BSTSmallArrayHeapAllocator<896>>::operator[](unsigned int);
 template VATSMenuPrivate::PartInfo const & BSTArray<VATSMenuPrivate::PartInfo, BSTSmallArrayHeapAllocator<896>>::operator[](unsigned int) const;
 template bool & BSTArray<bool, BSTSmallArrayHeapAllocator<26>>::operator[](unsigned int);
+template HUDActionPointData * std::unique_ptr<HUDActionPointData, std::default_delete<HUDActionPointData>>::operator->() const;
+template VATSMenuPrivate::VatsMenuObj * std::unique_ptr<VATSMenuPrivate::VatsMenuObj, std::default_delete<VATSMenuPrivate::VatsMenuObj>>::operator->() const;
+template VATSMenuPrivate::ActionInfo const & BSTArrayConstIterator<VATSMenuPrivate::ActionInfo>::operator*() const;
+template BSTSmartPointer<VATSCommand, ::BSTSmartPointerIntrusiveRefCount> const & BSTArrayConstIterator<BSTSmartPointer<VATSCommand, ::BSTSmartPointerIntrusiveRefCount>>::operator*() const;
+template std::unique_ptr<VATSMenuPrivate::VatsMenuObj::FXPartInfo, std::default_delete<VATSMenuPrivate::VatsMenuObj::FXPartInfo>> const & BSTArrayConstIterator<std::unique_ptr<VATSMenuPrivate::VatsMenuObj::FXPartInfo, std::default_delete<VATSMenuPrivate::VatsMenuObj::FXPartInfo>>>::operator*() const;
+template BSTEventSink<ShowingVATSCritAnim> *& BSTArrayIterator<BSTEventSink<ShowingVATSCritAnim> *>::operator*() const;
+template BSTEventSink<VATSCommandTargetEvent> *& BSTArrayIterator<BSTEventSink<VATSCommandTargetEvent> *>::operator*() const;
+template BSTEventSink<VATSForcedEnemyHealthPercentEvent> *& BSTArrayIterator<BSTEventSink<VATSForcedEnemyHealthPercentEvent> *>::operator*() const;
+template BSTTuple<float, bool> & BSTArrayIterator<BSTTuple<float, bool>>::operator*() const;
+template VATSMenuPrivate::ActionInfo & BSTArrayIterator<VATSMenuPrivate::ActionInfo>::operator*() const;
+template VATSMenuPrivate::PotentialVATSTarget & BSTArrayIterator<VATSMenuPrivate::PotentialVATSTarget>::operator*() const;
+template BSTSmallArray<VATSMenuPrivate::ActionInfo, 3> & BSTArrayIterator<BSTSmallArray<VATSMenuPrivate::ActionInfo, 3>>::operator*() const;
+template std::unique_ptr<VATSMenuPrivate::VatsMenuObj::FXPartInfo, std::default_delete<VATSMenuPrivate::VatsMenuObj::FXPartInfo>> & BSTArrayIterator<std::unique_ptr<VATSMenuPrivate::VatsMenuObj::FXPartInfo, std::default_delete<VATSMenuPrivate::VatsMenuObj::FXPartInfo>>>::operator*() const;
+template VATSMenuPrivate::PartInfo & BSTArrayIterator<VATSMenuPrivate::PartInfo>::operator*() const;
+template VATSCommand & BSTSmartPointer<VATSCommand, ::BSTSmartPointerIntrusiveRefCount>::operator*() const;
+template Projectile & NiPointer<Projectile>::operator*() const;
+template VATSMenuPrivate::VatsMenuObj::FXPartInfo & std::unique_ptr<VATSMenuPrivate::VatsMenuObj::FXPartInfo, std::default_delete<VATSMenuPrivate::VatsMenuObj::FXPartInfo>>::operator*() const;
+template HUDActionPointData & std::unique_ptr<HUDActionPointData, std::default_delete<HUDActionPointData>>::operator*() const;
+template VATSMenuPrivate::VatsMenuObj & std::unique_ptr<VATSMenuPrivate::VatsMenuObj, std::default_delete<VATSMenuPrivate::VatsMenuObj>>::operator*() const;
+template BSTArrayConstIterator<VATSMenuPrivate::ActionInfo> & BSTArrayConstIterator<VATSMenuPrivate::ActionInfo>::operator++();
+template BSTArrayConstIterator<BSTSmartPointer<VATSCommand, ::BSTSmartPointerIntrusiveRefCount>> & BSTArrayConstIterator<BSTSmartPointer<VATSCommand, ::BSTSmartPointerIntrusiveRefCount>>::operator++();
+template BSTArrayConstIterator<std::unique_ptr<VATSMenuPrivate::VatsMenuObj::FXPartInfo, std::default_delete<VATSMenuPrivate::VatsMenuObj::FXPartInfo>>> & BSTArrayConstIterator<std::unique_ptr<VATSMenuPrivate::VatsMenuObj::FXPartInfo, std::default_delete<VATSMenuPrivate::VatsMenuObj::FXPartInfo>>>::operator++();
+template BSTArrayIterator<BSTEventSink<ShowingVATSCritAnim> *> & BSTArrayIterator<BSTEventSink<ShowingVATSCritAnim> *>::operator++();
+template BSTArrayIterator<BSTEventSink<VATSCommandTargetEvent> *> & BSTArrayIterator<BSTEventSink<VATSCommandTargetEvent> *>::operator++();
+template BSTArrayIterator<BSTEventSink<VATSForcedEnemyHealthPercentEvent> *> & BSTArrayIterator<BSTEventSink<VATSForcedEnemyHealthPercentEvent> *>::operator++();
+template BSTArrayIterator<BSTTuple<float, bool>> & BSTArrayIterator<BSTTuple<float, bool>>::operator++();
+template BSTArrayIterator<VATSMenuPrivate::ActionInfo> & BSTArrayIterator<VATSMenuPrivate::ActionInfo>::operator++();
+template BSTArrayIterator<VATSMenuPrivate::PotentialVATSTarget> & BSTArrayIterator<VATSMenuPrivate::PotentialVATSTarget>::operator++();
+template BSTArrayIterator<BSTSmallArray<VATSMenuPrivate::ActionInfo, 3>> & BSTArrayIterator<BSTSmallArray<VATSMenuPrivate::ActionInfo, 3>>::operator++();
+template BSTArrayIterator<std::unique_ptr<VATSMenuPrivate::VatsMenuObj::FXPartInfo, std::default_delete<VATSMenuPrivate::VatsMenuObj::FXPartInfo>>> & BSTArrayIterator<std::unique_ptr<VATSMenuPrivate::VatsMenuObj::FXPartInfo, std::default_delete<VATSMenuPrivate::VatsMenuObj::FXPartInfo>>>::operator++();
+template BSTArrayIterator<VATSMenuPrivate::PartInfo> & BSTArrayIterator<VATSMenuPrivate::PartInfo>::operator++();
 template bool ArrayEqualFunctor<TESObjectREFR *, NiPointer<TESObjectREFR>>::operator()(TESObjectREFR *const &, NiPointer<TESObjectREFR> const &) const;
 template bool ArrayEqualFunctor<BSTTuple<TESObjectREFR *, BGSBodyPart const *>, BSTTuple<TESObjectREFR *, BGSBodyPart const *>>::operator()(BSTTuple<TESObjectREFR *, BGSBodyPart const *> const &, BSTTuple<TESObjectREFR *, BGSBodyPart const *> const &) const;
 template bool ArrayEqualFunctor<NiPointer<TESObjectREFR>, NiPointer<TESObjectREFR>>::operator()(NiPointer<TESObjectREFR> const &, NiPointer<TESObjectREFR> const &) const;
@@ -403,6 +442,7 @@ template VATSMenuPrivate::VatsMenuObj * std::unique_ptr<VATSMenuPrivate::VatsMen
 template void std::unique_ptr<VATSMenuPrivate::VatsMenuObj, std::default_delete<VATSMenuPrivate::VatsMenuObj>>::reset(VATSMenuPrivate::VatsMenuObj *);
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 template unsigned int BSTArray<VATSMenuPrivate::ActionInfo, BSTSmallArrayHeapAllocator<168>>::Add<ActionPoints::Action, float, NiPointer<TESObjectREFR>>(ActionPoints::Action, float, NiPointer<TESObjectREFR>);
 template BSTArray<int, BSTSmallArrayHeapAllocator<64>>::BSTArray();
 template BSTArray<BSTSmallArray<unsigned int, 2>, BSTSmallArrayHeapAllocator<384>>::BSTArray();
@@ -410,13 +450,24 @@ template BSTArrayConstIterator<BSTSmallArray<unsigned int, 2>>::BSTArrayConstIte
 template BSTArrayIterator<BSTSmallArray<unsigned int, 2>>::BSTArrayIterator(BSTSmallArray<unsigned int, 2> *);
 template BSTSmallArray<int, 16>::BSTSmallArray();
 template BSTSmallArray<BSTSmallArray<unsigned int, 2>, 16>::BSTSmallArray();
+template BSTArray<int, BSTSmallArrayHeapAllocator<64>>::~BSTArray();
+template BSTArray<BSTSmallArray<unsigned int, 2>, BSTSmallArrayHeapAllocator<384>>::~BSTArray();
 template BSTArrayConstIterator<BSTSmallArray<unsigned int, 2>>::~BSTArrayConstIterator();
 template BSTArrayIterator<BSTSmallArray<unsigned int, 2>>::~BSTArrayIterator();
 template bool BSTArrayConstIterator<BSTSmallArray<unsigned int, 2>>::operator!=(BSTArrayConstIterator<BSTSmallArray<unsigned int, 2>> const &) const;
+template int & BSTArray<int, BSTSmallArrayHeapAllocator<64>>::operator[](unsigned int);
+template BSTSmallArray<unsigned int, 2> & BSTArray<BSTSmallArray<unsigned int, 2>, BSTSmallArrayHeapAllocator<384>>::operator[](unsigned int);
+template BSTSmallArray<unsigned int, 2> & BSTArrayIterator<BSTSmallArray<unsigned int, 2>>::operator*() const;
+template BSTArrayIterator<BSTSmallArray<unsigned int, 2>> & BSTArrayIterator<BSTSmallArray<unsigned int, 2>>::operator++();
 template unsigned int BSTArray<int, BSTSmallArrayHeapAllocator<64>>::Add(int &&);
 template unsigned int BSTArray<int, BSTSmallArrayHeapAllocator<64>>::AddUninitialized();
+template void BSTArray<int, BSTSmallArrayHeapAllocator<64>>::Clear(bool);
+template void BSTArray<BSTSmallArray<unsigned int, 2>, BSTSmallArrayHeapAllocator<384>>::Clear(bool);
 template void BSTArray<BSTSmallArray<unsigned int, 2>, BSTSmallArrayHeapAllocator<384>>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTArray<int, BSTSmallArrayHeapAllocator<64>>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<BSTSmallArray<unsigned int, 2>, BSTSmallArrayHeapAllocator<384>>::DestructItems(unsigned int, unsigned int);
+template bool const & BSTValueEventSource<ShowingVATSCritAnim>::QValue() const;
+template bool BSTArray<BSTSmallArray<unsigned int, 2>, BSTSmallArrayHeapAllocator<384>>::SetSize(unsigned int);
 template BSTArrayIterator<BSTSmallArray<unsigned int, 2>> BSTArray<BSTSmallArray<unsigned int, 2>, BSTSmallArrayHeapAllocator<384>>::begin();
 template BSTArrayIterator<BSTSmallArray<unsigned int, 2>> BSTArray<BSTSmallArray<unsigned int, 2>, BSTSmallArrayHeapAllocator<384>>::end();
 template VATSMenuPrivate::VatsMenuObj::FXPartInfo * std::unique_ptr<VATSMenuPrivate::VatsMenuObj::FXPartInfo, std::default_delete<VATSMenuPrivate::VatsMenuObj::FXPartInfo>>::get() const;

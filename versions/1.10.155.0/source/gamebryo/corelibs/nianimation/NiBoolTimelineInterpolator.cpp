@@ -1,6 +1,7 @@
 #include "gamebryo/corelibs/nianimation/nibooldata.h"
 #include "gamebryo/corelibs/nianimation/niboolinterpolator.h"
 #include "gamebryo/corelibs/nianimation/nibooltimelineinterpolator.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 
@@ -14,9 +15,13 @@ NiBoolTimelineInterpolator::NiBoolTimelineInterpolator(bool bPoseValue) : NiBool
     m_bPreviousValue = false;
 }
 
+void NiBoolTimelineInterpolator::CopyMembers(NiBoolTimelineInterpolator *pkDest, NiCloningProcess &kCloning) {
+    NiBoolInterpolator::CopyMembers(pkDest, kCloning);
+}
+
 namespace CreateNS_NiBoolTimelineInterpolator {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiBoolTimelineInterpolator::CreateObject();
 }
 

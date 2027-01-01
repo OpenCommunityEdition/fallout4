@@ -833,26 +833,6 @@ float Sky_GetSunsetEnd(ActorState* state)
 }
 }   // namespace f4m_140648b40
 
-// @f4 0x140648b80
-// TESClimate::GetTransTime   tesclimate.h:115
-namespace f4m_140648b90 {
-// Reasoned: byte i of the four at 0x80 (0 out of range).
-struct FUN_140648b90_Object
-{
-    uint8_t TESClimate_GetTransTime(int32_t index) const;
-
-    uint8_t unk00[0x80];
-    uint8_t values[4]; // 0x80
-};
-
-uint8_t FUN_140648b90_Object::TESClimate_GetTransTime(int32_t index) const
-{
-    if ((uint32_t)index <= 3)
-        return values[index];
-    return 0;
-}
-}   // namespace f4m_140648b90
-
 // @f4 0x140648c90
 // NiAlphaProperty::SetNoSorter   nialphaproperty.inl:103
 namespace f4m_140648ca0 {

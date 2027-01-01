@@ -1026,36 +1026,6 @@ void* ScalarDeletingDestructor(NiColorInterpolatorDtorView* object, unsigned int
 }
 }   // namespace f4m_141c1f680
 
-// @f4 0x141c1f750
-// NiColorInterpolator::SetColorData   nicolorinterpolator.inl:22
-namespace f4m_141c1f760 {
-struct RefObject_141c1f760 {
-    void* vtable;
-    long refCount;
-};
-
-struct RefHolder_141c1f760 {
-    uint8_t unk00[0x28];
-    RefObject_141c1f760* object;
-};
-
-void NiColorInterpolator_SetColorData(RefHolder_141c1f760* holder, RefObject_141c1f760* incoming)
-{
-    RefObject_141c1f760* previous = holder->object;
-    if (previous != incoming) {
-        if (incoming != 0)
-            _InterlockedIncrement(&incoming->refCount);
-
-        holder->object = incoming;
-
-        if (previous != 0 && _InterlockedDecrement(&previous->refCount) == 0) {
-            void* vtable = previous->vtable;
-            ((void(__fastcall*)(RefObject_141c1f760*))((*(void***)((char*)vtable + 8))))(previous);
-        }
-    }
-}
-}   // namespace f4m_141c1f760
-
 // @f4 0x142af0a70
 // `dynamic initializer for 'NiColorInterpolator::ms_RTTI''   nicolorinterpolator.cpp:20
 namespace f4m_142af0a80 {

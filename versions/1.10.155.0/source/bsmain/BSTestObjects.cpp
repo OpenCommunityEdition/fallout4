@@ -1,0 +1,52 @@
+#include "bsmain/bstestobjects.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nicolor.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
+
+extern NiColorA RED;
+extern NiColorA GREEN;
+extern NiColorA BLUE;
+
+NiAVObject *BSTestObjects::CreateSquare(float afRadius, const NiPoint3 *apCenter, const NiColorA *apColor) {
+    return 0;
+}
+
+NiAVObject *BSTestObjects::CreateTorus(float afInnerRadius, float afOuterRadius, unsigned short aiSlices, unsigned short aiStacks, const NiColorA *apColor) {
+    return 0;
+}
+
+NiAVObject *BSTestObjects::CreateCylinder(float afBaseRadius, float afTopRadius, float afHeight, unsigned short aiSlices, unsigned short aiStacks, const NiColorA *apColor) {
+    return 0;
+}
+
+NiAVObject *BSTestObjects::CreateCircle(float afRadius, unsigned short asSegments, const NiColorA *apColor) {
+    return 0;
+}
+
+NiAVObject *BSTestObjects::CreateCoordinateJack(float afScale) {
+    return 0;
+}
+
+NiAVObject *BSTestObjects::CreateArrow(float afLength, const NiColorA *apColor) {
+    return 0;
+}
+
+NiAVObject *BSTestObjects::CreateDirArrow(const NiPoint3 &arDir, const NiColorA *apColor) {
+    return 0;
+}
+
+NiAVObject *BSTestObjects::Create3DArrow(const NiPoint3 &arStart, const NiPoint3 &arFinish, float afSize, float afHeight, const NiColorA *apStartColor, const NiColorA *apEndColor) {
+    return 0;
+}
+
+const NiColorA &BSTestObjects::GetRed() {
+    return RED;
+}
+
+const NiColorA &BSTestObjects::GetGreen() {
+    return GREEN;
+}
+
+const NiColorA &BSTestObjects::GetBlue() {
+    return BLUE;
+}

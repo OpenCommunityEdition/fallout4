@@ -2,7 +2,6 @@
 "2": {
 "??_7BSAudio@f4m_141aee3d0@@6B@": "??_7BSAudio@@6B@",
 "??_7BSAudio@f4m_141aee4e0@@6B@": "??_7BSAudio@@6B@",
-"?BSAudioMonitor_Receiver_ctor@f4m_141aee4d0@@YAPEA_KPEA_K_K@Z": "??0Receiver@BSAudioMonitor@@QEAA@AEBM@Z",
 "?BSAudio_ApplyReverbType@f4m_141aee470@@YAXPEAVBSNullImplAudio@1@@Z": "?ApplyReverbType@BSAudio@@UEAAXEPEBVBSIReverbType@@_K@Z",
 "?BSAudio_GetDeviceInfo@f4m_141aee4a0@@YAXPEAVBSNullImplAudio@1@@Z": "?GetDeviceInfo@BSAudio@@UEAAXAEAV?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@@Z",
 "?BSAudio_GetListenerFront@Owner@f4m_141aee430@@QEBAPEAUMember@2@XZ": "?GetListenerFront@BSAudio@@QEBAAEBVNiPoint3@@XZ",

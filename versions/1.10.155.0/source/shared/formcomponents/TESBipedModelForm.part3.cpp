@@ -919,25 +919,6 @@ void* TESModelRDT_scalar_deleting_destructor(void* object, uint32_t flags)
 }
 }   // namespace f4m_14014e110
 
-// @f4 0x14014e170
-// BGSMessageIcon::GetMessageIconTextureNameLength   bgsmessageicon.h:50
-namespace f4m_14014e180 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
-};
-
-int BSFixedString_QLength(void*);
-
-void BGSMessageIcon_GetMessageIconTextureNameLength(Object* apArg1)
-{
-    BSFixedString_QLength(&apArg1->m10);
-}
-}   // namespace f4m_14014e180
-
 // @f4 0x1429abaf0
 // SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
 namespace f4m_1429abb00 {

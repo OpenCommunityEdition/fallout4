@@ -6,6 +6,9 @@
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template void hkArrayUtil::constructWithCopy<hkaPoseMatchingUtility::CandidatePoseInfo>(hkaPoseMatchingUtility::CandidatePoseInfo *, int, hkaPoseMatchingUtility::CandidatePoseInfo const &, hkTrait::TraitBool<0>);
 template hkaPoseMatchingUtility::CandidatePoseInfo const * hkAddByteOffsetConst<hkaPoseMatchingUtility::CandidatePoseInfo>(hkaPoseMatchingUtility::CandidatePoseInfo const *, __int64);
@@ -15,3 +18,8 @@ template hkaPoseMatchingUtility::CandidatePoseInfo const & hkArrayBase<hkaPoseMa
 template void hkArrayBase<hkaPoseMatchingUtility::CandidatePoseInfo>::_pushBack(hkMemoryAllocator &, hkaPoseMatchingUtility::CandidatePoseInfo const &);
 template int hkArrayBase<hkaPoseMatchingUtility::CandidatePoseInfo>::getSize() const;
 template void hkArray<hkaPoseMatchingUtility::CandidatePoseInfo, hkContainerHeapAllocator>::pushBack(hkaPoseMatchingUtility::CandidatePoseInfo const &);
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+#endif

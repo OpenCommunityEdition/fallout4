@@ -216,40 +216,6 @@ void Render_Renderer2D_EndScene(Object* apArg1)
 }
 }   // namespace f4m_142142260
 
-// @f4 0x142142260
-// Scaleform::Render::Renderer2DImpl::EndScene   renderer2dimpl.h:104
-namespace f4m_142142270 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x50];
-    Object2* m50; // +0x50
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-};
-
-
-void Render_Renderer2DImpl_EndScene(Object* apArg1)
-{
-    apArg1->m50->vf10();
-}
-}   // namespace f4m_142142270
-
 // @f4 0x142142270
 // Scaleform::Render::Renderer2D::FinishFrame   renderer2d.cpp:76
 namespace f4m_142142280 {
@@ -287,24 +253,6 @@ uint64_t Render_Renderer2D_GetContextNotify(FUN_14231e9c0_Object *object)
     return object->unk10;
 }
 }   // namespace f4m_142142290
-
-// @f4 0x142142290
-// Scaleform::Render::Renderer2DImpl::GetGlyphCache   renderer2dimpl.h:88
-namespace f4m_1421422a0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xdd8];
-    void* mdd8; // +0xdd8
-};
-
-
-void* Render_Renderer2DImpl_GetGlyphCache(Object* apArg1)
-{
-    return apArg1->mdd8;
-}
-}   // namespace f4m_1421422a0
 
 // @f4 0x1421422a0
 // Scaleform::Render::Renderer2D::GetGlyphCacheConfig   renderer2d.cpp:53
@@ -374,28 +322,6 @@ void* Render_Renderer2D_GetHAL(Object* apArg1)
     return apArg1->m10->m50;
 }
 }   // namespace f4m_1421422d0
-
-// @f4 0x1421422d0
-// Scaleform::Render::Renderer2DImpl::GetHAL   renderer2dimpl.h:85
-namespace f4m_1421422e0 {
-// src: PC_PDB_2019 0x1421422e0
-namespace Scaleform {
-namespace Render {
-
-class HAL;
-
-class Renderer2DImpl {
-    unsigned char reserved[80];
-public:
-    HAL* pHal;
-    HAL* GetHAL() const;
-};
-
-HAL* Renderer2DImpl::GetHAL() const { return pHal; }
-
-} // namespace Render
-} // namespace Scaleform
-}   // namespace f4m_1421422e0
 
 // @f4 0x1421422e0
 // Scaleform::Render::Renderer2D::GetMeshCacheConfig   renderer2d.cpp:49

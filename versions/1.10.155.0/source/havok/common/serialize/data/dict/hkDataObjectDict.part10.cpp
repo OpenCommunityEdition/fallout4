@@ -1882,33 +1882,6 @@ void* BasicArrayImplementation_dtor_3(Object* apArg1)
 }
 }   // namespace f4m_1417cdd10
 
-// @f4 0x1417ce350
-// hkRefPtr<hkDataClassDict const >::~hkRefPtr<hkDataClassDict const >   hkrefptr.inl:61
-namespace f4m_1417ce360 {
-struct VirtualObject
-{
-    virtual void unknown000(int value);
-    uint8_t unknown008[0x4];
-    uint32_t refCount;
-};
-
-struct ObjectHolder
-{
-    VirtualObject* object;
-};
-
-void hkRefPtr_dtor(ObjectHolder* holder)
-{
-    VirtualObject* object = holder->object;
-    if (object != NULL)
-    {
-        if (--object->refCount == 0)
-            object->unknown000(1);
-    }
-    holder->object = NULL;
-}
-}   // namespace f4m_1417ce360
-
 // @f4 0x1417ce380
 // hkRefPtr<`anonymous namespace'::InternedStringRefCounted>::~hkRefPtr<`anonymous namespace'::InternedStringRefCounted>   hkrefptr.inl:61
 namespace f4m_1417ce390 {
@@ -1941,33 +1914,6 @@ void hkRefPtr_dtor_2(SharedObject** slot)
     *slot = nullptr;
 }
 }   // namespace f4m_1417ce390
-
-// @f4 0x1417ce3e0
-// hkRefPtr<hkDataClassDict>::~hkRefPtr<hkDataClassDict>   hkrefptr.inl:61
-namespace f4m_1417ce3f0 {
-struct VirtualObject
-{
-    virtual void unknown000(int value);
-    uint8_t unknown008[0x4];
-    uint32_t refCount;
-};
-
-struct ObjectHolder
-{
-    VirtualObject* object;
-};
-
-void hkRefPtr_dtor_3(ObjectHolder* holder)
-{
-    VirtualObject* object = holder->object;
-    if (object != NULL)
-    {
-        if (--object->refCount == 0)
-            object->unknown000(1);
-    }
-    holder->object = NULL;
-}
-}   // namespace f4m_1417ce3f0
 
 // @f4 0x1417ce410
 // hkSerializeMultiMap<hkDataClassDict *,hkDataClassDict *,hkPointerMap<hkDataClassDict *,int,hkContainerHeapAllocator> >::~hkSerializeMultiMap<hkDataClassDict *,hkDataClassDict *,hkPointerMap<hkDataClas
@@ -3605,56 +3551,6 @@ void hkRefPtr_op_assign(SharedObject** slot, SharedObject* object)
     *slot = object;
 }
 }   // namespace f4m_1417cefc0
-
-// @f4 0x1417cf040
-// hkRefPtr<hkDataClassDict>::operator=   hkrefptr.inl:109
-namespace f4m_1417cf050 {
-typedef void (*StoredCallback1)(uint64_t, uint64_t);
-
-void hkRefPtr_op_assign_2(int64_t *argument1,int64_t argument2)
-
-
-
-{
-
-  int *destination1;
-
-  uint64_t *value2;
-
-  
-
-  if (argument2 != 0) {
-
-    *(int *)(argument2 + 0xc) = *(int *)(argument2 + 0xc) + 1;
-
-  }
-
-  value2 = (uint64_t *)*argument1;
-
-  if (value2 != (uint64_t *)0x0) {
-
-    destination1 = (int *)((int64_t)value2 + 0xc);
-
-    *destination1 = *destination1 + -1;
-
-    if (*destination1 == 0) {
-
-      (*reinterpret_cast<const StoredCallback1*>(*value2))((uint64_t)(value2), (uint64_t)(1));
-
-      *argument1 = argument2;
-
-      return;
-
-    }
-
-  }
-
-  *argument1 = argument2;
-
-  return;
-
-}
-}   // namespace f4m_1417cf050
 
 // @f4 0x1417cf270
 // BasicArrayImplementation<unsigned char>::`scalar deleting destructor'
@@ -7002,22 +6898,6 @@ void* ArrayOfTuplesImplementation_View_asArray(const View_1417d1da0* view, int i
 }
 }   // namespace f4m_1417d1da0
 
-// @f4 0x1417d1db0
-// hkDataArrayImpl::asArray   hkdataobjectimpl.h:140
-namespace f4m_1417d1dc0 {
-class hkDataArrayImpl
-{
-public:
-    virtual hkDataArrayImpl* asArray(int index) const;
-};
-
-// src: PC_PDB_2019 0x1417d1dc0
-hkDataArrayImpl* hkDataArrayImpl::asArray(int index) const
-{
-    return NULL;
-}
-}   // namespace f4m_1417d1dc0
-
 // @f4 0x1417d1dc0
 // hkDataObjectDict::asArray   hkdataobjectdict.cpp:1058
 namespace f4m_1417d1dd0 {
@@ -7604,25 +7484,6 @@ void* ArrayOfTuplesImplementation_View_asObject(const View_1417d20c0* view, int 
     return view->owner->target->Slot21(index + view->base);
 }
 }   // namespace f4m_1417d20c0
-
-// @f4 0x1417d20d0
-// hkDataArrayImpl::asObject   hkdataobjectimpl.h:139
-namespace f4m_1417d20e0 {
-class hkDataObjectImpl;
-
-// src: PC_PDB_2019 (hkDataArrayImpl), 16 bytes
-class hkDataArrayImpl {
-public:
-    virtual hkDataObjectImpl* asObject(int index) const;
-};
-
-// The base data array holds no objects.
-// src: PC_PDB_2019 0x1417d20e0
-hkDataObjectImpl* hkDataArrayImpl::asObject(int index) const
-{
-    return NULL;
-}
-}   // namespace f4m_1417d20e0
 
 // @f4 0x1417d20e0
 // hkDataObjectDict::asObject   hkdataobjectdict.cpp:1084
@@ -8275,23 +8136,6 @@ void ArrayOfTuplesImplementation::View::GetTuple(int index)
 }
 }   // namespace f4m_1417d2420
 
-// @f4 0x1417d2430
-// hkDataArrayImpl::asString   hkdataobjectimpl.h:135
-namespace f4m_1417d2440 {
-// src: PC_PDB_2019 (hkDataArrayImpl), 16 bytes
-class hkDataArrayImpl {
-public:
-    virtual const char* asString(int index) const;
-};
-
-// The base data array holds no strings.
-// src: PC_PDB_2019 0x1417d2440
-const char* hkDataArrayImpl::asString(int index) const
-{
-    return NULL;
-}
-}   // namespace f4m_1417d2440
-
 // @f4 0x1417d2440
 // hkDataObjectDict::asString   hkdataobjectdict.cpp:1065
 namespace f4m_1417d2450 {
@@ -8429,23 +8273,6 @@ void* ArrayOfTuplesImplementation_View_asVec(const View_1417d2510* view, int ind
     return view->owner->target->Slot11(index + view->base);
 }
 }   // namespace f4m_1417d2510
-
-// @f4 0x1417d2520
-// hkDataArrayImpl::asVec   hkdataobjectimpl.h:134
-namespace f4m_1417d2530 {
-// src: PC_PDB_2019 (hkDataArrayImpl), 16 bytes
-class hkDataArrayImpl {
-public:
-    virtual const float* asVec(int index) const;
-};
-
-// The base data array holds no vectors.
-// src: PC_PDB_2019 0x1417d2530
-const float* hkDataArrayImpl::asVec(int index) const
-{
-    return NULL;
-}
-}   // namespace f4m_1417d2530
 
 // @f4 0x1417d2530
 // hkDataObjectDict::asVec   hkdataobjectdict.cpp:1090
@@ -11702,19 +11529,6 @@ void hkDataClassDict_getDeclaredMemberInfo(int64_t argument1,int argument2,uint6
 }
 }   // namespace f4m_1417d4100
 
-// @f4 0x1417d4120
-// hkDataRefCounted::getExternalReferenceCount   hkdataobjectimpl.h:93
-namespace f4m_1417d4130 {
-struct UnkObject {
-    uint64_t unk00;
-    uint16_t unk08;
-};
-
-unsigned int hkDataRefCounted_getExternalReferenceCount(UnkObject* self) {
-    return self->unk08;
-}
-}   // namespace f4m_1417d4130
-
 // @f4 0x1417d4230
 // StructArrayImplementation::Object::getHandle   hkdataobjectdict.cpp:2441
 namespace f4m_1417d4240 {
@@ -11758,48 +11572,6 @@ Object* hkDataObjectDict_getHandle(void* apArg1, Object* apArg2)
     return apArg2;
 }
 }   // namespace f4m_1417d4250
-
-// @f4 0x1417d4250
-// hkDataArray::getImplementation   hkdataobject.h:332
-namespace f4m_1417d4260 {
-__int64 hkDataArray_getImplementation(const __int64* value)
-{
-    return *value;
-}
-}   // namespace f4m_1417d4260
-
-// @f4 0x1417d4260
-// hkDataClass::getImplementation   hkdataobject.h:418
-namespace f4m_1417d4270 {
-__int64 hkDataClass_getImplementation(const __int64* value)
-{
-    return *value;
-}
-}   // namespace f4m_1417d4270
-
-// @f4 0x1417d4270
-// hkDataClass::getImplementation   hkdataobject.h:416
-namespace f4m_1417d4280 {
-struct Object_1417d4280
-{
-    uint64_t value; // 0x00
-};
-
-// Returns the 64-bit field at offset 0x0.
-uint64_t hkDataClass_getImplementation_2(const Object_1417d4280* object)
-{
-    return object->value;
-}
-}   // namespace f4m_1417d4280
-
-// @f4 0x1417d4280
-// hkDataObject::getImplementation   hkdataobject.h:141
-namespace f4m_1417d4290 {
-__int64 hkDataObject_getImplementation(const __int64* value)
-{
-    return *value;
-}
-}   // namespace f4m_1417d4290
 
 // @f4 0x1417d4290
 // hkDataObjectDict::getInnerWorld   hkdataobjectdict.cpp:738
@@ -12312,35 +12084,6 @@ int Object::getNextMember(int it) const
 }
 }   // namespace f4m_1417d4730
 
-// @f4 0x1417d4730
-// hkDataClass::getNumDeclaredMembers   hkdataobject.inl:46
-namespace f4m_1417d4740 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    Object2* m0; // +0x0
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-};
-
-
-void hkDataClass_getNumDeclaredMembers(Object* apArg1)
-{
-    apArg1->m0->vf6();
-}
-}   // namespace f4m_1417d4740
-
 // @f4 0x1417d4740
 // hkDataClassDict::getNumDeclaredMembers   hkdataobjectdict.cpp:478
 namespace f4m_1417d4750 {
@@ -12410,38 +12153,6 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::hkTypeManager_Type_getParent()
     return form;
 }
 }   // namespace f4m_1417d4780
-
-// @f4 0x1417d4780
-// hkDataClass::getParent   hkdataobject.inl:32
-namespace f4m_1417d4790 {
-class hkDataClassImpl;
-
-class hkDataClass {
-public:
-    hkDataClass(hkDataClassImpl* impl) : m_impl(impl) {}
-
-    hkDataClass getParent() const;
-
-private:
-    hkDataClassImpl* m_impl;   // +0x00
-};
-
-class hkDataClassImpl {
-public:
-    virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-
-    virtual hkDataClassImpl* getParent() const;   // slot 4
-};
-
-// src: PC_PDB_2019 0x1417d4790
-hkDataClass hkDataClass::getParent() const
-{
-    return hkDataClass(m_impl->getParent());
-}
-}   // namespace f4m_1417d4790
 
 // @f4 0x1417d47a0
 // hkDataClassDict::getParent   hkdataobjectdict.cpp:457
@@ -13362,32 +13073,6 @@ void hkStringMap_getValue_2(void)
 }
 }   // namespace f4m_1417d4d20
 
-// @f4 0x1417d4d30
-// hkDataClass::getVersion   hkdataobject.inl:28
-namespace f4m_1417d4d40 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    Object2* m0; // +0x0
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
-
-
-void hkDataClass_getVersion(Object* apArg1)
-{
-    apArg1->m0->vf3();
-}
-}   // namespace f4m_1417d4d40
-
 // @f4 0x1417d4d40
 // hkDataClassDict::getVersion   hkdataobjectdict.cpp:452
 namespace f4m_1417d4d50 {
@@ -14280,17 +13965,6 @@ unsigned int hkDataObjectDict::isValid(int it) const
     return it < m_memberData.m_size;
 }
 }   // namespace f4m_1417d5620
-
-// @f4 0x1417d5620
-// hkTypeManager::Type::isVoid   hktypemanager.h:146
-namespace f4m_1417d5630 {
-// src: reasoned; writes whether the first 32-bit value is 1 to *result and returns result. Name unknown.
-bool* hkTypeManager_Type_isVoid(const int* value, bool* result)
-{
-    *result = *value == 1;
-    return result;
-}
-}   // namespace f4m_1417d5630
 
 // @f4 0x1417d57c0
 // hkStringMap<`anonymous namespace'::InternedStringRefCounted *,hkContainerHeapAllocator>::remove   hkstringmap.h:112
@@ -18684,20 +18358,6 @@ ArrayOfTuplesImplementation::View* ArrayOfTuplesImplementation::View::ArrayOfTup
     return (View*)memory;
 }
 }   // namespace f4m_1417d82d0
-
-// @f4 0x1417d8340
-// hkDataArrayImpl::swizzleObjectMember   hkdataobjectimpl.h:129
-namespace f4m_1417d8350 {
-struct Obj_1417d8350
-{
-    void* hkDataArrayImpl_swizzleObjectMember();
-};
-
-void* Obj_1417d8350::hkDataArrayImpl_swizzleObjectMember()
-{
-    return 0;
-}
-}   // namespace f4m_1417d8350
 
 // @f4 0x1417d8350
 // hkDataWorldDict::ObjectTracker::trackClass   hkdataobjectdict.cpp:2908

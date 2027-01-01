@@ -45,8 +45,12 @@ template BSTSingletonSDM<MessageMenuManager, ::BSTSingletonSDMOpStaticBuffer>::~
 template BSTSingletonSDMBase<BSTSDMTraits<MessageMenuManager, BSTSingletonSDMOpStaticBuffer<MessageMenuManager>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<MessageMenuManager>::~BSTSingletonSDMOpStaticBuffer();
 template BSTSmartPointer<IMessageBoxCallback, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<IMessageBoxCallback, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<IMessageBoxCallback, ::BSTSmartPointerIntrusiveRefCount> const &);
+template bool BSTSmartPointer<IMessageBoxCallback, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
 template bool BSTArrayConstIterator<MessageBoxData *>::operator!=(BSTArrayConstIterator<MessageBoxData *> const &) const;
 template MessageBoxData *const & BSTArray<MessageBoxData *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template MessageBoxData *& BSTArrayIterator<MessageBoxData *>::operator*() const;
+template IMessageBoxCallback & BSTSmartPointer<IMessageBoxCallback, ::BSTSmartPointerIntrusiveRefCount>::operator*() const;
+template BSTArrayIterator<MessageBoxData *> & BSTArrayIterator<MessageBoxData *>::operator++();
 template BSContainer::ForEachResult BSContainer::ArrayElementDeleter<MessageBoxData>::operator()(MessageBoxData *);
 template IMessageBoxCallback * BSTSmartPointerIntrusiveRefCount<IMessageBoxCallback>::Acquire(IMessageBoxCallback *);
 template void BSTArray<MessageBoxData *, BSTArrayHeapAllocator>::Clear(bool);

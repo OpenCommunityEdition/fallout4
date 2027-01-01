@@ -70,6 +70,8 @@ template bool BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterat
 template bool NiPointer<BSEyeCenterExtraData>::operator!=(BSEyeCenterExtraData *) const;
 template bool BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator!=(BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template BSSkin::BoundTransform & BSTArray<BSSkin::BoundTransform, BSTAlignedHeapArrayAllocator<16>::Allocator>::operator[](unsigned int);
+template BSTriShape *& BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
+template BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
 template BSStaticStringT<128> & BSStaticStringT<128>::operator+=(char const *);
 template BSStringT<char, 128, ::FixedLengthMemoryManagementPol> & BSStringT<char, 128, ::FixedLengthMemoryManagementPol>::operator+=(char const *);
 template BSEyeCenterExtraData * NiPointer<BSEyeCenterExtraData>::Acquire(BSEyeCenterExtraData *);

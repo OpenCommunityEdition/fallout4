@@ -520,69 +520,6 @@ void TESQuest_ForEachRefInCollection_2(Object* apThis, unsigned __int64 auiArg1,
 }
 }   // namespace f4m_1402ac750
 
-// @f4 0x1402ac8c0
-// BGSRefCollectionAlias::`scalar deleting destructor'
-namespace f4m_1402ac8d0 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// The base class destructor, called on this object.
-void BGSRefAlias_dtor(void* object);
-
-// src: RTTI (BGSRefCollectionAlias, vtable slot 0 is its scalar deleting destructor)
-class BGSRefCollectionAlias
-{
-public:
-	virtual ~BGSRefCollectionAlias() { BGSRefAlias_dtor(this); }
-
-	void* BGSRefCollectionAlias_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* BGSRefCollectionAlias::BGSRefCollectionAlias_scalar_deleting_destructor(unsigned int flags)
-{
-	this->BGSRefCollectionAlias::~BGSRefCollectionAlias();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_1402ac8d0
-
-// @f4 0x1402ac980
-// BGSRefCollectionAlias::IsRefCollectionAlias   bgsrefcollectionalias.h:36
-namespace f4m_1402ac990 {
-extern "C" void* BGSRefAlias_CollType;
-
-struct VTable_1402ac990 {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* (*getType)(void*);
-};
-
-struct Object_1402ac990 {
-    VTable_1402ac990* vtable;
-};
-
-extern "C" void* BGSRefCollectionAlias_IsRefCollectionAlias(Object_1402ac990* obj)
-{
-    void* result = nullptr;
-    if (obj != nullptr) {
-        void* type = obj->vtable->getType(obj);
-        if (*reinterpret_cast<void**>(type) == BGSRefAlias_CollType) {
-            result = obj;
-        }
-    }
-    return result;
-}
-}   // namespace f4m_1402ac990
-
 // @f4 0x1429bfa30
 // `dynamic initializer for 'BGSRefAlias::CollType''   bgsrefcollectionalias.cpp:20
 namespace f4m_1429bfa40 {

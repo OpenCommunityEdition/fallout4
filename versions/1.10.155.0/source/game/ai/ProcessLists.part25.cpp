@@ -11678,33 +11678,6 @@ int SuspendReferenceTempEffectFunctor_op_call(Closure_140f19640* c, Obj_140f1964
 }
 }   // namespace f4m_140f19640
 
-// @f4 0x140f199e0
-// IMovementFormIDManager::`scalar deleting destructor'
-namespace f4m_140f199f0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-extern char DAT_142d46848[];
-extern char* DAT_145ad27f8;
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* IMovementFormIDManager_scalar_deleting_destructor(char* arg0, uint8_t arg1)
-{
-    *reinterpret_cast<char**>(arg0) = DAT_142d46848;
-    DAT_145ad27f8 = 0;
-    if ((arg1 & 1) != 0) {
-        int value1 = DAT_1438cce00;
-        if (value1 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(arg0, false);
-    }
-    return arg0;
-}
-}   // namespace f4m_140f199f0
-
 // @f4 0x140f19a40
 // `anonymous namespace'::MovementControllerAIAdapter::`scalar deleting destructor'
 namespace f4m_140f19a50 {
@@ -12128,16 +12101,6 @@ void ProcessListMovementInterface_ForOneMovementController()
     ProcessLists_ForOneMovementController(DAT_1458cee98);
 }
 }   // namespace f4m_140f1abe0
-
-// @f4 0x140f1ac00
-// Crime::GetCrimeStamp   alarmpackage.h:90
-namespace f4m_140f1ac10 {
-uint32_t *Crime_GetCrimeStamp(const void *object, uint32_t *destination) {
-  const char *bytes = static_cast<const char *>(object);
-  *destination = *reinterpret_cast<const uint32_t *>(bytes + 0x54);
-  return destination;
-}
-}   // namespace f4m_140f1ac10
 
 // @f4 0x140f1ac20
 // BSTArray<`anonymous namespace'::PackageLocationsAwaitingPaths,BSTArrayHeapAllocator>::GetIndex   bstarray.inl:865

@@ -76,6 +76,10 @@ template BSTEventSink<BGSInventoryListEvent::Event> *const & BSTArray<BSTEventSi
 template BGSInventoryItem::Stack *& BSTArray<BGSInventoryItem::Stack *, BSScrapArrayAllocator>::operator[](unsigned int);
 template BGSInventoryItem & BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BGSInventoryItem const & BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<BGSInventoryListEvent::Event> *& BSTArrayIterator<BSTEventSink<BGSInventoryListEvent::Event> *>::operator*() const;
+template BGSInventoryItem & BSTArrayIterator<BGSInventoryItem>::operator*() const;
+template BSTArrayIterator<BSTEventSink<BGSInventoryListEvent::Event> *> & BSTArrayIterator<BSTEventSink<BGSInventoryListEvent::Event> *>::operator++();
+template BSTArrayIterator<BGSInventoryItem> & BSTArrayIterator<BGSInventoryItem>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<BGSInventoryListEvent::Event> *, BSTEventSink<BGSInventoryListEvent::Event> *>::operator()(BSTEventSink<BGSInventoryListEvent::Event> *const &, BSTEventSink<BGSInventoryListEvent::Event> *const &) const;
 template unsigned int BSTArray<BSTEventSink<BGSInventoryListEvent::Event> *, BSTArrayHeapAllocator>::Add(BSTEventSink<BGSInventoryListEvent::Event> *const &);
 template unsigned int BSTArray<BGSInventoryItem::Stack *, BSScrapArrayAllocator>::Add(BGSInventoryItem::Stack *const &);

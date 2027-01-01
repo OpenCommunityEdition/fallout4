@@ -7,6 +7,7 @@ class __declspec(dllexport) hkQsTransformf;
 #endif
 
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
@@ -18,6 +19,11 @@ class __declspec(dllexport) hkQsTransformf;
 #endif
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
+unsigned int (*phkMath_max2_unsigned_int_unsigned_int)(unsigned int, unsigned int) = &hkMath::max2<unsigned int, unsigned int>;
+int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
 template void hkArray<unsigned int, hkContainerHeapAllocator>::append<unsigned int>(hkArrayBase<unsigned int> const &);
 template void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::copyTo<hkcdDynamicTree::DefaultTree48Storage>(hkcdDynamicTree::DefaultTree48Storage &) const;
 template unsigned int hkPointerMapCast<unsigned int, unsigned __int64>::LoadCast(unsigned __int64);

@@ -2,19 +2,23 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSDeferredPathHelper;
 class __declspec(dllexport) BGSProcedureActivate;
+class __declspec(dllexport) BSPathingSolution;
 class __declspec(dllexport) TESPackage;
+class __declspec(dllexport) ActorState;
 class __declspec(dllexport) IMovementQueryPathingState;
 class __declspec(dllexport) CustomActorPackageData;
 class __declspec(dllexport) ActorPackage;
 class __declspec(dllexport) BSPathingRequest;
-class __declspec(dllexport) ActorState;
+class __declspec(dllexport) BSPathingGoal;
 
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bspathfinding/bspathinggoal.h"
 #include "bspathfinding/bspathingnode.h"
 #include "bspathfinding/bspathingrequest.h"
+#include "bspathfinding/bspathingsolution.h"
 #include "bspathfinding/imovementquerypathingstate.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"

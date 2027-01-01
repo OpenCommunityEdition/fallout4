@@ -1004,42 +1004,6 @@ bool MovementSelectIdleUtils::PathStartIdleSelector::BuildSelectionData(IdleSele
 }
 }   // namespace f4m_1424f5c60
 
-// @f4 0x1424f5de0
-// IMovementQueryPathFollowing::FindPointOnPath   imovementquerypathfollowing.h:103
-namespace f4m_1424f5df0 {
-class NiPoint3;
-class NiPoint3A;
-
-class IMovementQueryPathFollowing
-{
-public:
-    virtual ~IMovementQueryPathFollowing();
-    virtual bool IsFinished() const = 0;
-    virtual void ReservedPathQuery2() const = 0;
-    virtual void ReservedPathQuery3() const = 0;
-    virtual void ReservedPathQuery4() const = 0;
-    virtual bool IsMoving() const = 0;
-    virtual void ReservedPathQuery6() const = 0;
-    virtual void ReservedPathQuery7() const = 0;
-    virtual bool GetCurrentGoalAndRadius(NiPoint3& point, float& radius) const = 0;
-    virtual void ReservedPathQuery9() const = 0;
-    virtual bool HasCurrentGoalAngle() const;
-    virtual bool CalculateAnticipatedLocation(float distance, NiPoint3& point) const;
-    virtual bool CalculateAnticipatedLocationAndDirection(float distance, NiPoint3& point, NiPoint3& direction) const;
-    virtual void ReservedPathQuery13() const;
-    virtual bool FindPointOnPath(float distance, NiPoint3A& point, NiPoint3A& tangent, float& distanceAlongPath) const;
-
-    bool FindPointOnPath(float afDistance, NiPoint3A& arRetPoint, NiPoint3A& arRetTangent) const;
-};
-
-// src: PC_PDB_2019 0x1424f5df0
-bool IMovementQueryPathFollowing::FindPointOnPath(float afDistance, NiPoint3A& arRetPoint, NiPoint3A& arRetTangent) const
-{
-    float unusedParameter = -1.0f;
-    return FindPointOnPath(afDistance, arRetPoint, arRetTangent, unusedParameter);
-}
-}   // namespace f4m_1424f5df0
-
 // @f4 0x1424f5e30
 // MovementSelectIdleUtils::SelectClosestIdleToPath::QTweenabilityRequired   movementselectidleutils.cpp:362
 namespace f4m_1424f5e40 {

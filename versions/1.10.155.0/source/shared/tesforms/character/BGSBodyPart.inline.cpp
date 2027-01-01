@@ -26,6 +26,8 @@ template BSTList<ModelReferenceEffect *, ::BSTListScrapAllocator>::~BSTList();
 template BSTListConstIterator<ModelReferenceEffect *>::~BSTListConstIterator();
 template BSTListIterator<ModelReferenceEffect *>::~BSTListIterator();
 template bool BSTListConstIterator<ModelReferenceEffect *>::operator!=(BSTListConstIterator<ModelReferenceEffect *> const &) const;
+template ModelReferenceEffect *& BSTListIterator<ModelReferenceEffect *>::operator*() const;
+template BSTListIterator<ModelReferenceEffect *> & BSTListIterator<ModelReferenceEffect *>::operator++();
 template BSTListNode<ModelReferenceEffect *> * BSTListScrapAllocator<ModelReferenceEffect *>::Allocate();
 template BSTListIterator<ModelReferenceEffect *> BSTList<ModelReferenceEffect *, ::BSTListScrapAllocator>::Begin();
 template void BSTList<ModelReferenceEffect *, ::BSTListScrapAllocator>::Clear();

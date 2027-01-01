@@ -933,42 +933,6 @@ void* ScalarDeletingDestructor(NiFloatInterpolatorDtorView* object, unsigned int
 }
 }   // namespace f4m_141c1e3b0
 
-// @f4 0x141c1e490
-// NiFloatInterpolator::SetFloatData   nifloatinterpolator.inl:22
-namespace f4m_141c1e4a0 {
-extern "C" long _InterlockedIncrement(long* addend);
-extern "C" long _InterlockedDecrement(long* addend);
-
-struct RefCounted
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    long refCount;
-};
-
-struct Holder
-{
-    uint8_t unknown000[0x20];
-    RefCounted* object;
-};
-
-void NiFloatInterpolator_SetFloatData(Holder* holder, RefCounted* object)
-{
-    RefCounted* oldObject = holder->object;
-    if (oldObject != object)
-    {
-        if (object != NULL)
-            _InterlockedIncrement(&object->refCount);
-        holder->object = object;
-        if (oldObject != NULL)
-        {
-            if (_InterlockedDecrement(&oldObject->refCount) == 0)
-                oldObject->unknown008();
-        }
-    }
-}
-}   // namespace f4m_141c1e4a0
-
 // @f4 0x142af0a30
 // `dynamic initializer for 'NiFloatInterpolator::ms_RTTI''   nifloatinterpolator.cpp:20
 namespace f4m_142af0a40 {

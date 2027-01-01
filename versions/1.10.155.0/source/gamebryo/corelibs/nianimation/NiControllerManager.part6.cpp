@@ -2071,26 +2071,6 @@ bool NiControllerManager::NiControllerManager_StopMorph(const BSFixedString& kSo
 }
 }   // namespace f4m_141c0e530
 
-// @f4 0x141c0e680
-// NiControllerManager::StopMorph   nicontrollermanager.cpp:505
-namespace f4m_141c0e690 {
-struct Cls_141c0e690 {
-    void* vtable;
-};
-
-extern "C" bool NiControllerManager_StopMorph_2(Cls_141c0e690* self, Cls_141c0e690* a, Cls_141c0e690* b, float f)
-{
-    void** vtA = *reinterpret_cast<void***>(a);
-    typedef void (*Fn)(Cls_141c0e690*, float, bool);
-    Fn fnA = reinterpret_cast<Fn>(vtA[0x140 / 8]);
-    fnA(a, f, true);
-    void** vtB = *reinterpret_cast<void***>(b);
-    Fn fnB = reinterpret_cast<Fn>(vtB[0x140 / 8]);
-    fnB(b, f, true);
-    return true;
-}
-}   // namespace f4m_141c0e690
-
 // @f4 0x141c0e6d0
 // NiControllerManager::ClearCumulativeAnimations   nicontrollermanager.cpp:516
 namespace f4m_141c0e6e0 {
@@ -3547,41 +3527,6 @@ extern "C" void* NiControllerManager_FindControllerSequence(Cls_141c0f660* self,
     return nullptr;
 }
 }   // namespace f4m_141c0f660
-
-// @f4 0x141c0f720
-// NiControllerManager::StopTransSourceSequence   nicontrollermanager.cpp:1139
-namespace f4m_141c0f730 {
-struct Cls_141c0f730 {
-    uint8_t unk00[0x60];
-    void** items;
-    uint8_t unk68[0x4];
-    uint32_t count;
-};
-
-struct Elem_141c0f730 {
-    void* vtable;
-    uint8_t unk08[0x60];
-    uint32_t field68;
-};
-
-extern "C" bool NiControllerManager_StopTransSourceSequence(Cls_141c0f730* self, float arg)
-{
-    uint32_t i = 0;
-    if (self->count > 0) {
-        do {
-            Elem_141c0f730* elem = static_cast<Elem_141c0f730*>(self->items[i]);
-            if (elem->field68 == 4) {
-                void** vt = static_cast<void**>(elem->vtable);
-                typedef void (*Fn)(Elem_141c0f730*, float, int);
-                Fn fn = reinterpret_cast<Fn>(vt[0x140 / 8]);
-                fn(elem, arg, 0);
-            }
-            ++i;
-        } while (i < self->count);
-    }
-    return false;
-}
-}   // namespace f4m_141c0f730
 
 // @f4 0x141c0f780
 // NiControllerManager::RemoveTempBlendSequences   nicontrollermanager.cpp:1155

@@ -1,7 +1,5 @@
 {
 "2": {
-"?GetValueWithoutLowTags@f4m_14241cd00@@YA_KPEBURecord_14241cd00@1@@Z": "?GetNext@BinNodeMH@HeapMH@Scaleform@@QEBAPEAU123@XZ",
-"?HeapMH_BinNodeMH_GetPrev@f4m_14241cd10@@YAPEAXPEBQEAX@Z": "?GetPrev@BinNodeMH@HeapMH@Scaleform@@QEBAPEAU123@XZ",
 "?HeapMH_BinNodeMH_GetPrevBlocks@f4m_14241cd20@@YA_KPEAUSource@1@@Z": "?GetPrevBlocks@BinNodeMH@HeapMH@Scaleform@@QEBA_KXZ",
 "?HeapMH_BinNodeMH_GetPrevBytes@f4m_14241cd40@@YA_K_K@Z": "?GetPrevBytes@BinNodeMH@HeapMH@Scaleform@@QEBA_KXZ",
 "?HeapMH_BinNodeMH_SetNext@f4m_14241d370@@YAXPEAUObject@1@_K@Z": "?SetNext@BinNodeMH@HeapMH@Scaleform@@QEAAXPEAU123@@Z",

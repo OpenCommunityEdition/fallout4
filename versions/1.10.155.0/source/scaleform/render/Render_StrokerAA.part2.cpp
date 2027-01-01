@@ -1546,17 +1546,6 @@ void Render_StrokerAA_GetMesh(Object* apThis, void*, Arg2* apArg2)
 }
 }   // namespace f4m_14238a5e0
 
-// @f4 0x14238a5f0
-// Scaleform::Render::StrokerAA::GetMeshCount   render_strokeraa.h:106
-namespace f4m_14238a600 {
-struct Obj {
-    char m_pad_0x0[0x98];
-    void* m_value;
-};
-
-bool Render_StrokerAA_GetMeshCount(Obj* self) { return self->m_value != 0; }
-}   // namespace f4m_14238a600
-
 // @f4 0x14238a600
 // Scaleform::Render::StrokerAA::GetMeshTriangleCount   render_strokeraa.h:108
 namespace f4m_14238a610 {

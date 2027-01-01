@@ -7,12 +7,24 @@
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/physics/constraintsolver/accumulator/hkpvelocityaccumulator.h"
+#include "havok/physics/constraintsolver/vehiclefriction/hkpvehiclefriction.h"
 #include "havok/physics/physics/extensions/vehicle/hknpvehicleinstance.h"
 #include "havok/physics/physics/extensions/vehicle/wheelcollide/hknpvehiclewheelcollide.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
+template void hkArrayUtil::construct<hknpVehicleInstance::WheelInfo>(hknpVehicleInstance::WheelInfo *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hknpVehicleWheelCollide::CollisionDetectionWheelOutput>(hknpVehicleWheelCollide::CollisionDetectionWheelOutput *, int, hkTrait::TraitBool<0>);
 template hknpVehicleWheelCollide::CollisionDetectionWheelOutput * hkAllocateStack<hknpVehicleWheelCollide::CollisionDetectionWheelOutput>(int, char const *);
 template void hkDeallocateStack<hknpVehicleWheelCollide::CollisionDetectionWheelOutput>(hknpVehicleWheelCollide::CollisionDetectionWheelOutput *, int);
@@ -35,9 +47,18 @@ template void hkEnum<hkpVelocityAccumulator::hkpAccumulatorType, unsigned char>:
 template hknpVehicleInstance::WheelInfo & hkArrayBase<hknpVehicleInstance::WheelInfo>::operator[](int);
 template void hkArrayBase<hknpVehicleWheelCollide::CollisionDetectionWheelOutput>::_clearAndDeallocate(hkMemoryAllocator &);
 template hkResult hkArrayBase<hknpVehicleInstance::WheelInfo>::_reserve(hkMemoryAllocator &, int);
+template void hkArrayBase<hknpVehicleInstance::WheelInfo>::_setSize(hkMemoryAllocator &, int);
 template hknpVehicleWheelCollide::CollisionDetectionWheelOutput * hkArrayBase<hknpVehicleWheelCollide::CollisionDetectionWheelOutput>::begin();
 template void hkArrayBase<hknpVehicleWheelCollide::CollisionDetectionWheelOutput>::clear();
 template void hkArray<hknpVehicleWheelCollide::CollisionDetectionWheelOutput, hkContainerHeapAllocator>::clearAndDeallocate();
 template int hkArrayBase<hknpVehicleWheelCollide::CollisionDetectionWheelOutput>::getCapacity() const;
 template int hkArrayBase<hknpVehicleInstance::WheelInfo>::getSize() const;
+template struct Emit<void (hkpVehicleFrictionStatus::AxisStatus::*)(), &hkpVehicleFrictionStatus::AxisStatus::init>;
+template void hkArray<hknpVehicleInstance::WheelInfo, hkContainerHeapAllocator>::setSize(int);
 template hkBool hkLocalArray<hknpVehicleWheelCollide::CollisionDetectionWheelOutput>::wasReallocated() const;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+#endif

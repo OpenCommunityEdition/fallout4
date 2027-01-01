@@ -1,5 +1,6 @@
 #include <string.h>
 #include "gamebryo/corelibs/nimain/niextradata.h"
+#include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nistringsextradata.h"
 
@@ -27,6 +28,20 @@ bool NiStringsExtraData::SetValue(unsigned int uiIndex, char *pcValue) {
     }
     return false;
 }
+
+char *NiStringsExtraData::GetValue(unsigned int uiIndex) const {
+    if (uiIndex < m_uiSize)
+        return m_ppcValue[uiIndex];
+    return 0;
+}
+
+namespace CreateNS_NiStringsExtraData {
+
+NiObject *Create() {
+    return NiStringsExtraData::CreateObject();
+}
+
+}  // namespace CreateNS_NiStringsExtraData
 
 void NiStringsExtraData::LinkObject(NiStream &kStream) {
     NiExtraData::LinkObject(kStream);

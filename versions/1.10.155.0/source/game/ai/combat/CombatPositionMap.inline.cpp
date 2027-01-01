@@ -1,12 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for CombatPositionMap.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace CombatMathUtilities { class __declspec(dllexport) Capsule; }
+class __declspec(dllexport) CombatPosition;
 namespace CombatMathUtilities { class __declspec(dllexport) LineSegment; }
 class __declspec(dllexport) CombatUtilities;
 class __declspec(dllexport) CombatPositionTracker;
 class __declspec(dllexport) CombatMovementEvent;
 class __declspec(dllexport) PlayerCharacter;
-class __declspec(dllexport) CombatPosition;
+class __declspec(dllexport) CombatInventory;
 
 #include "bscore/bscoretypes.h"
 #include "bscore/bsthashmap.h"
@@ -23,12 +24,21 @@ class __declspec(dllexport) CombatPosition;
 #include "game/ai/combat/combatdelegate.h"
 #include "game/ai/combat/combatevent.h"
 #include "game/ai/combat/combatevents.h"
+#include "game/ai/combat/combatinventory.h"
 #include "game/ai/combat/combatmathutilities.h"
 #include "game/ai/combat/combatobject.h"
+#include "game/ai/combat/combatpathingrequest.h"
 #include "game/ai/combat/combatpositionmap.h"
 #include "game/ai/combat/combatptr.h"
 #include "game/ai/combat/combatutilities.h"
 #include "game/ai/playercharacter.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template bool operator==<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, CombatPositionMap::POSITION>(BSTTuple<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, CombatPositionMap::POSITION> const &, BSTTuple<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, CombatPositionMap::POSITION> const &);
 template CombatPtr::operator CombatPositionTracker *() const;
@@ -88,6 +98,7 @@ template BSTScatterTableBase<BSTScatterTableTraits<CombatPositionMap::Key, Comba
 template BSTTuple<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, CombatPositionMap::POSITION> & BSTTuple<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, CombatPositionMap::POSITION>::operator=(BSTTuple<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, CombatPositionMap::POSITION> const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<CombatPositionMap::Key>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(CombatPosition const &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<CombatPositionMap::Key>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator!=(BSTScatterTableBase<BSTScatterTableTraits<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<CombatPositionMap::Key>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &) const;
+template BSTScatterTableBase<BSTScatterTableTraits<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<CombatPositionMap::Key>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<CombatPositionMap::Key>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();
 template bool BSTScatterTableKernel<BSTScatterTableTraits<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<CombatPositionMap::Key>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor::operator()(CombatPositionMap::Key const &, CombatPosition const &) const;
 template BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 template BSTScatterTableBase<BSTScatterTableTraits<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<CombatPositionMap::Key>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator BSTHashMapBase<BSTHashMapTraits<CombatPositionMap::Key, CombatPosition, BSTDefaultScatterTable<CombatPositionMap::Key, CombatPosition>>>::Begin() const;
@@ -111,6 +122,7 @@ template BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BSTScatt
 template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<CombatPositionMap::Key>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToIndex(unsigned int) const;
 template void BSTScatterTableKernel<BSTScatterTableTraits<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<CombatPositionMap::Key>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage>>, 8>>::InitializeTable(BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage> *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<CombatPositionMap::Key>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(CombatPositionMap::Key const &, CombatPosition const &);
+template struct Emit<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > (CombatPositionMap::Key::*)() const, &CombatPositionMap::Key::QActor>;
 template bool BSTHashMapBase<BSTHashMapTraits<CombatPositionMap::Key, CombatPosition, BSTDefaultScatterTable<CombatPositionMap::Key, CombatPosition>>>::QContainsKey(CombatPositionMap::Key const &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<CombatPositionMap::Key>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage>>, 8>>::QContainsKey(BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, CombatPositionMap::Key const &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<CombatPositionMap::Key>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage>>, 8>>::QContainsKeyImpl(CombatPositionMap::Key const &) const;

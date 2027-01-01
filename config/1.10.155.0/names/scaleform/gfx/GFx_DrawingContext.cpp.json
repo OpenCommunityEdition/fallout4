@@ -144,7 +144,6 @@
 "?Render_ShapeDataPacked_UpdateFillStyle@f4m_142268460@@YAXPEAUContainer142268460_142268460@1@IPEAUElement142268460_142268460@1@@Z": "?UpdateFillStyle@?$ShapeDataPacked@V?$ArrayDH@E$01UArrayDefaultPolicy@Scaleform@@@Scaleform@@@Render@Scaleform@@QEAAXIAEBUFillStyleType@23@@Z",
 "?Render_ShapeDataPacked_dtor@f4m_142265540@@YAXPEAUObject@1@@Z": "??1?$ShapeDataPacked@V?$ArrayDH@E$01UArrayDefaultPolicy@Scaleform@@@Scaleform@@@Render@Scaleform@@UEAA@XZ",
 "?Render_ShapeDataPacked_scalar_deleting_destructor@f4m_1422657c0@@YAPEAXPEAUObject@1@H@Z": "??_E?$ShapeDataPacked@V?$ArrayDH@E$01UArrayDefaultPolicy@Scaleform@@@Scaleform@@@Render@Scaleform@@UEAAPEAXI@Z",
-"?Render_ShapeMeshProvider_GetShapeData@f4m_142266c40@@YA_KPEBURecord_142266c40@1@@Z": "?GetShapeData@ShapeMeshProvider@Render@Scaleform@@QEBAPEBVShapeDataInterface@23@XZ",
 "?Render_StrokeStyleType_ctor@f4m_1422659d0@@YAX_K0@Z": "??0StrokeStyleType@Render@Scaleform@@QEAA@AEBU012@@Z",
 "?Reserve@?$ArrayDataBase@EU?$AllocatorDH@E$01@Scaleform@f4m_142266a50@@UArrayDefaultPolicy@23@@Scaleform@f4m_142266a50@@QEAAXPEBX_K@Z": "?Reserve@?$ArrayDataBase@EU?$AllocatorDH@E$01@Scaleform@@UArrayDefaultPolicy@2@@Scaleform@@QEAAXPEBX_K@Z",
 "?Reserve@?$ArrayDataBase@EU?$AllocatorDH@E$01@Scaleform@f4m_142266ac0@@UArrayDefaultPolicy@23@@Scaleform@f4m_142266ac0@@QEAAXPEBX_K@Z": "?Reserve@?$ArrayDataBase@EU?$AllocatorDH@E$01@Scaleform@@UArrayDefaultPolicy@2@@Scaleform@@QEAAXPEBX_K@Z",

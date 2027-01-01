@@ -3180,28 +3180,6 @@ void* ScalarDeletingDestructor(Hazard* object, unsigned int flags)
 }
 }   // namespace f4m_140fbd8a0
 
-// @f4 0x140fbda50
-// BGSHazard::IsFlagSet   bgshazard.h:179
-namespace f4m_140fbda60 {
-struct FUN_140fbda60_Data
-{
-    uint8_t  unk00[0x14];
-    uint32_t flags; // 0x14
-};
-
-// Reasoned: whether any of the mask's flags are set in this object's data.
-struct FUN_140fbda60_Object
-{
-    FUN_140fbda60_Data* BGSHazard_GetData();
-    bool BGSHazard_IsFlagSet(uint32_t mask);
-};
-
-bool FUN_140fbda60_Object::BGSHazard_IsFlagSet(uint32_t mask)
-{
-    return (BGSHazard_GetData()->flags & mask) != 0;
-}
-}   // namespace f4m_140fbda60
-
 // @f4 0x142ab53d0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
 namespace f4m_142ab53e0 {
@@ -3262,42 +3240,6 @@ void bhkConvert_init_fBS2HkScaleSC()
     fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
 }
 }   // namespace f4m_142ab54d0
-
-// @f4 0x142ab54e0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142ab54f0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142ab54f0
-
-// @f4 0x142ab5500
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142ab5510 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142ab5510
-
-// @f4 0x142ab5520
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142ab5530 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142ab5530
 
 // @f4 0x142ab5540
 // bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61

@@ -12,6 +12,7 @@ class __declspec(dllexport) hknpExternMeshShape;
 #endif
 
 #ifdef BETAVERSION
+int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
 template hkGeometry::Triangle * hkArrayBase<hkGeometry::Triangle>::_expandBy(hkMemoryAllocator &, int);
 template hkGeometry::Triangle * hkArray<hkGeometry::Triangle, hkContainerHeapAllocator>::expandBy(int);
 template hkVector4f * hkArray<hkVector4f, hkContainerHeapAllocator>::expandBy(int);

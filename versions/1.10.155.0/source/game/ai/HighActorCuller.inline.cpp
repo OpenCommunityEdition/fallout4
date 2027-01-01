@@ -17,5 +17,6 @@ template NiPointer<BSMultiBoundSphere>::NiPointer();
 template NiPointer<BSMultiBoundSphere>::~NiPointer();
 template NiPointer<BSMultiBoundSphere> & NiPointer<BSMultiBoundSphere>::operator=(BSMultiBoundSphere *);
 template bool NiPointer<BSMultiBoundSphere>::operator==(BSMultiBoundSphere *) const;
+template BSMultiBoundSphere * NiPointer<BSMultiBoundSphere>::operator->() const;
 template BSMultiBoundSphere * NiPointer<BSMultiBoundSphere>::Acquire(BSMultiBoundSphere *);
 template void NiPointer<BSMultiBoundSphere>::Release(BSMultiBoundSphere *);

@@ -22,6 +22,8 @@ template BSTSingletonSDM<BSTGlobalEvent, ::BSTSingletonSDMOpStaticBuffer>::~BSTS
 template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent>::~BSTSingletonSDMOpStaticBuffer();
 template bool BSTArrayConstIterator<BSTEventSink<BSTGlobalEvent::KillSDMEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<BSTGlobalEvent::KillSDMEvent> *> const &) const;
+template BSTEventSink<BSTGlobalEvent::KillSDMEvent> *& BSTArrayIterator<BSTEventSink<BSTGlobalEvent::KillSDMEvent> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<BSTGlobalEvent::KillSDMEvent> *> & BSTArrayIterator<BSTEventSink<BSTGlobalEvent::KillSDMEvent> *>::operator++();
 template void BSTArray<BSTEventSink<BSTGlobalEvent::KillSDMEvent> *, BSTArrayHeapAllocator>::Clear(bool);
 template BSTGlobalEvent * BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent>::Create();
 template void BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent>::Destroy(BSTGlobalEvent *);

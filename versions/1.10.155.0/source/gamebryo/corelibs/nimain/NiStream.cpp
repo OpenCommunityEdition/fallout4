@@ -4,6 +4,24 @@
 #include "gamebryo/corelibs/nisystem/nimemstream.h"
 #include "gamebryo/corelibs/nisystem/nisearchpath.h"
 
+BSStreamHeader::BSStreamHeader() : uiVersion(130) {
+    pAuthor[0] = 0;
+    pProcessScript[0] = 0;
+    pExportScript[0] = 0;
+}
+
+bool NiStream::GetSaveAsLittleEndian() {
+    return m_bSaveLittleEndian;
+}
+
+void NiStream::SetSaveAsLittleEndian(bool bLittle) {
+    m_bSaveLittleEndian = bLittle;
+}
+
+bool NiStream::GetSourceIsLittleEndian() {
+    return m_bSourceIsLittleEndian;
+}
+
 void NiStream::SetLastError(unsigned int error) {
     m_uiLastError = error;
 }

@@ -32,6 +32,7 @@ template Scaleform::RefCountBase<Scaleform::Waitable, 2>::~RefCountBase();
 template void * Scaleform::NewOverrideBase<2>::operator new(unsigned __int64);
 template void Scaleform::NewOverrideBase<2>::operator delete(void *);
 template Scaleform::Waitable::HandlerStruct & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Waitable::HandlerStruct, Scaleform::AllocatorGH<Scaleform::Waitable::HandlerStruct, 2>, Scaleform::ArrayConstPolicy<0, 16, 1>>>::operator[](unsigned __int64);
+template Scaleform::Waitable::HandlerArray * Scaleform::Ptr<Scaleform::Waitable::HandlerArray>::operator->() const;
 template long Scaleform::AtomicInt<long>::operator++(int);
 template void * Scaleform::AllocatorBaseGH<2>::Alloc(void const *, unsigned __int64, char const *, unsigned int);
 template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Waitable::HandlerStruct, Scaleform::AllocatorGH<Scaleform::Waitable::HandlerStruct, 2>, Scaleform::ArrayConstPolicy<0, 16, 1>>>::Clear();

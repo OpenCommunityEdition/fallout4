@@ -37,6 +37,9 @@ class __declspec(dllexport) bhkWorld;
 #include "shared/tesforms/gameplay/tesglobal.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #include "shared/tesforms/world/tesobjectrefr_events.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(PathingRequestClosePoint *);
 template BSTSmartPointer<IValidateGoalFunctor, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(VATSUtils::ValidateStrangerLineOfSightGoalToOriginFunctor *);
@@ -101,6 +104,13 @@ template BSTEventSink<VATSCommand> *const & BSTArray<BSTEventSink<VATSCommand> *
 template BSTSmartPointer<VATSCommand, ::BSTSmartPointerIntrusiveRefCount> & BSTArray<BSTSmartPointer<VATSCommand, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSTSmartPointer<VATSCommand, ::BSTSmartPointerIntrusiveRefCount> const & BSTArray<BSTSmartPointer<VATSCommand, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template NiPointer<Projectile> const & BSTArray<NiPointer<Projectile>, BSScrapArrayAllocator>::operator[](unsigned int) const;
+template BSTEventSink<VATSEvents::ModeChange> *& BSTArrayIterator<BSTEventSink<VATSEvents::ModeChange> *>::operator*() const;
+template BSTEventSink<VATSCommand> *& BSTArrayIterator<BSTEventSink<VATSCommand> *>::operator*() const;
+template BSTSmartPointer<VATSCommand, ::BSTSmartPointerIntrusiveRefCount> & BSTArrayIterator<BSTSmartPointer<VATSCommand, ::BSTSmartPointerIntrusiveRefCount>>::operator*() const;
+template BSTArrayIterator<BSTEventSink<VATSEvents::ModeChange> *> & BSTArrayIterator<BSTEventSink<VATSEvents::ModeChange> *>::operator++();
+template BSTArrayIterator<BSTEventSink<VATSCommand> *> & BSTArrayIterator<BSTEventSink<VATSCommand> *>::operator++();
+template BSTArrayIterator<BSTSmartPointer<VATSCommand, ::BSTSmartPointerIntrusiveRefCount>> & BSTArrayIterator<BSTSmartPointer<VATSCommand, ::BSTSmartPointerIntrusiveRefCount>>::operator++();
+template BSTArrayIterator<BSTSmartPointer<VATSCommand, ::BSTSmartPointerIntrusiveRefCount>> & BSTArrayIterator<BSTSmartPointer<VATSCommand, ::BSTSmartPointerIntrusiveRefCount>>::operator--();
 template bool ArrayEqualFunctor<BSTEventSink<VATSEvents::ModeChange> *, BSTEventSink<VATSEvents::ModeChange> *>::operator()(BSTEventSink<VATSEvents::ModeChange> *const &, BSTEventSink<VATSEvents::ModeChange> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<VATSCommand> *, BSTEventSink<VATSCommand> *>::operator()(BSTEventSink<VATSCommand> *const &, BSTEventSink<VATSCommand> *const &) const;
 template bool ArrayEqualFunctor<BSTSmartPointer<VATSCommand, ::BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<VATSCommand, ::BSTSmartPointerIntrusiveRefCount>>::operator()(BSTSmartPointer<VATSCommand, ::BSTSmartPointerIntrusiveRefCount> const &, BSTSmartPointer<VATSCommand, ::BSTSmartPointerIntrusiveRefCount> const &) const;
@@ -145,6 +155,7 @@ template BSTArrayIterator<BSTEventSink<VATSCommand> *> BSTArray<BSTEventSink<VAT
 template BSTArrayIterator<BSTSmartPointer<VATSCommand, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<VATSCommand, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::end();
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 template BSTArrayIterator<BSTSmartPointer<VATSCommand, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<VATSCommand, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::RRemoveAt(BSTArrayIterator<BSTSmartPointer<VATSCommand, ::BSTSmartPointerIntrusiveRefCount>>);
 template BSTArrayIterator<BSTSmartPointer<VATSCommand, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<VATSCommand, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::RemoveAt(BSTArrayIterator<BSTSmartPointer<VATSCommand, ::BSTSmartPointerIntrusiveRefCount>>);
 #endif

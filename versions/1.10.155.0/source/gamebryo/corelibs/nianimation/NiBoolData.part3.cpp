@@ -358,34 +358,6 @@ void NiBoolData_GetSequenceData(Object2* apArg1, float apArg2, float apArg3, Obj
 }
 }   // namespace f4m_141c339b0
 
-// @f4 0x141c33b00
-// NiBoolData::NiBoolData   nibooldata.inl:18
-namespace f4m_141c33b10 {
-struct Base_FUN_141b94ee0
-{
-    virtual void slot0();
-    virtual void slot1();
-    long referenceCount;
-    Base_FUN_141b94ee0() throw();
-};
-struct NiBoolData : Base_FUN_141b94ee0
-{
-    unsigned int count;
-    void* keys;
-    int type;
-    unsigned char typeByte;
-    NiBoolData() throw();
-};
-// src: RTTI vtable.
-NiBoolData::NiBoolData() throw()
-{
-    count = 0;
-    keys = 0;
-    type = 0;
-    typeByte = 0;
-}
-}   // namespace f4m_141c33b10
-
 // @f4 0x141c33bb0
 // NiBoolKey::`vector deleting destructor'
 namespace f4m_141c33bc0 {

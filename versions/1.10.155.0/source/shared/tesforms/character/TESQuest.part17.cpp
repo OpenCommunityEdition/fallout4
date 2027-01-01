@@ -22736,35 +22736,6 @@ extern "C" void* BGSLocAlias_IsLocAlias(Object_1402ac990* obj)
 }
 }   // namespace f4m_1405f4950
 
-// @f4 0x1405f4980
-// BGSRefCollectionAlias::IsRefCollectionAlias   bgsrefcollectionalias.h:45
-namespace f4m_1405f4990 {
-extern "C" void* BGSRefAlias_CollType;
-
-struct VTable_1402ac990 {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* (*getType)(void*);
-};
-
-struct Object_1402ac990 {
-    VTable_1402ac990* vtable;
-};
-
-extern "C" void* BGSRefCollectionAlias_IsRefCollectionAlias(Object_1402ac990* obj)
-{
-    void* result = nullptr;
-    if (obj != nullptr) {
-        void* type = obj->vtable->getType(obj);
-        if (*reinterpret_cast<void**>(type) == BGSRefAlias_CollType) {
-            result = obj;
-        }
-    }
-    return result;
-}
-}   // namespace f4m_1405f4990
-
 // @f4 0x1405f4ca0
 // BSTArray<`anonymous namespace'::UNLOADED_NPC_DATA,BSTArrayHeapAllocator>::MoveItems   bstarray.inl:1478
 namespace f4m_1405f4cb0 {

@@ -3,6 +3,9 @@
 class __declspec(dllexport) CountdownTimer;
 class __declspec(dllexport) HUDModes;
 class __declspec(dllexport) HUDComponentBase;
+#ifdef BETAVERSION
+namespace Scaleform { namespace GFx { class __declspec(dllexport) Value; } }
+#endif
 
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
@@ -10,4 +13,7 @@ class __declspec(dllexport) HUDComponentBase;
 #include "game/interface/countdowntimer.h"
 #include "game/interface/hud/hudcomponentbase.h"
 #include "game/interface/hud/hudmodes.h"
+#ifdef BETAVERSION
+#include "scaleform/gfx/gfx_player.h"
+#endif
 

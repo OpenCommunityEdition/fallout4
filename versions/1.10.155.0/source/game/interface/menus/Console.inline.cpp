@@ -1,7 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Console.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) MenuCursor;
+class __declspec(dllexport) ButtonEvent;
 class __declspec(dllexport) NiPick;
+class __declspec(dllexport) DebugText;
 class __declspec(dllexport) ControlMap;
 class __declspec(dllexport) Console;
 class __declspec(dllexport) ConsoleLog;
@@ -11,10 +13,12 @@ class __declspec(dllexport) ConsoleLog;
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstsingleton.h"
+#include "bsdevices/bsinputevent.h"
 #include "bsdevices/controlmap.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmenu/debugtext.h"
 #include "bsmenu/menucursor.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "game/ai/aiprocess.h"
@@ -50,6 +54,8 @@ template BSTArrayConstIterator<ConsoleCommand>::~BSTArrayConstIterator();
 template BSTArrayIterator<ConsoleCommand>::~BSTArrayIterator();
 template bool BSTArrayConstIterator<ConsoleCommand>::operator!=(BSTArrayConstIterator<ConsoleCommand> const &) const;
 template ConsoleCommand & BSTArray<ConsoleCommand, BSTArrayHeapAllocator>::operator[](unsigned int);
+template ConsoleCommand & BSTArrayIterator<ConsoleCommand>::operator*() const;
+template BSTArrayIterator<ConsoleCommand> & BSTArrayIterator<ConsoleCommand>::operator++();
 template unsigned int BSTArray<ConsoleCommand, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<ConsoleCommand, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<ConsoleCommand, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
@@ -64,5 +70,6 @@ template BSTArrayIterator<BSStringT<char, -1, ::DynamicMemoryManagementPol>> BST
 
 #ifdef BETAVERSION
 template BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSGUIOverlay *);
+template BSGUIOverlay & BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>::operator*() const;
 template BSGUIOverlay * BSTSmartPointerIntrusiveRefCount<BSGUIOverlay>::Acquire(BSGUIOverlay *);
 #endif

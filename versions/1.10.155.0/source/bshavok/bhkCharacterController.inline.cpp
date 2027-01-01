@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for bhkCharacterController.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) bhkCharacterState;
 struct __declspec(dllexport) DamageImpactData;
 class __declspec(dllexport) bhkQuadOrientationController;
 class __declspec(dllexport) hknpBSMoveLimitModifier;
@@ -7,6 +8,7 @@ class __declspec(dllexport) hknpCharacterState;
 class __declspec(dllexport) hknpCharacterStateManager;
 class __declspec(dllexport) bhkCharacterController;
 class __declspec(dllexport) bhkCharacterControllerCinfo;
+class __declspec(dllexport) bhkICharOrientationController;
 class __declspec(dllexport) bhkWorld;
 class __declspec(dllexport) hknpCharacterContext;
 #ifdef BETAVERSION
@@ -25,6 +27,7 @@ class __declspec(dllexport) hknpConvexPolytopeShape;
 #include "bshavok/bhkcharactercontroller.h"
 #include "bshavok/bhkcharactercontroller.local.h"
 #include "bshavok/bhkcharacterstate.h"
+#include "bshavok/bhkicharorientationcontroller.h"
 #include "bshavok/bhknpcollisionobject.h"
 #include "bshavok/bhkquadorientationcontroller.h"
 #include "bshavok/bhkworld.h"
@@ -34,7 +37,6 @@ class __declspec(dllexport) hknpConvexPolytopeShape;
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
-#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/physics/physics/dynamics/body/hknpbodyqualitylibrary.h"
 #include "havok/physics/physics/dynamics/world/commands/hknpinternalcommands.h"
@@ -43,7 +45,6 @@ class __declspec(dllexport) hknpConvexPolytopeShape;
 #include "havok/source/common/base/container/relarray/hkrelarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/physics/custom/collide/shape/material/hknpbsmaterial.h"
-#include "havok/source/physics/physics/collide/shape/composite/compound/hknpshapeinstance.h"
 #include "havok/source/physics/physics/collide/shape/convex/capsule/hknpcapsuleshape.h"
 #include "havok/source/physics/physics/collide/shape/convex/hknpconvexshape.h"
 #include "havok/source/physics/physics/collide/shape/convex/polytope/hknpconvexpolytopeshape.h"
@@ -59,6 +60,7 @@ class __declspec(dllexport) hknpConvexPolytopeShape;
 #include "havok/source/physics/physics/extensions/charactercontrol/statemachine/hknpcharacterstate.h"
 #include "havok/source/physics/physics/extensions/charactercontrol/statemachine/hknpcharacterstatemanager.h"
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "havok/source/common/base/container/commandstream/hkcommandstream.h"
 #endif
 
@@ -143,10 +145,10 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<bhkNPCollisionObject *
 template hknpBody const *& BSTArray<hknpBody const *, BSScrapArrayAllocator>::operator[](unsigned int);
 template NiPointer<NiAVObject> & BSTArray<NiPointer<NiAVObject>, BSScrapArrayAllocator>::operator[](unsigned int);
 template NiPointer<bhkNPCollisionObject> & BSTArray<NiPointer<bhkNPCollisionObject>, BSScrapArrayAllocator>::operator[](unsigned int);
-template hknpShapeInstance & hkArrayBase<hknpShapeInstance>::operator[](int);
 template unsigned char & hkRelArray<unsigned char>::operator[](int);
 template hknpConvexPolytopeShape::Face & hkRelArray<hknpConvexPolytopeShape::Face>::operator[](int);
 template hkVector4f & hkRelArray<hkVector4f>::operator[](int);
+template hknpShape const * hkRefPtr<hknpShape const>::operator->() const;
 template BSContainer::ForEachResult BSContainer::HashMapDeleter<bhkNPCollisionObject *, DamageImpactData *>::operator()(bhkNPCollisionObject *const &, DamageImpactData *);
 template unsigned int BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>::Add(NiPointer<bhkNPCollisionObject> const &);
 template unsigned int BSTArray<NiPointer<bhkNPCollisionObject>, BSScrapArrayAllocator>::AddUninitialized();
@@ -208,7 +210,6 @@ template void BSTScatterTableDefaultKVStorage<bhkNPCollisionObject *, DamageImpa
 template void BSTScatterTableEntry<bhkNPCollisionObject *, DamageImpactData *, ::BSTScatterTableDefaultKVStorage>::SetValue(DamageImpactData *const &);
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, float, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, float, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetValueImpl(BSTScatterTableBase<BSTScatterTableTraits<unsigned int, float, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, float, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator const &, float const &);
 template void hkArrayBase<hknpBSMaterial>::_pushBack(hkMemoryAllocator &, hknpBSMaterial const &);
-template hkResult hkArrayBase<hknpShapeInstance>::_reserve(hkMemoryAllocator &, int);
 template bhkNPCollisionObject * NiPointer<bhkNPCollisionObject>::getPtr() const;
 template void hkArray<hknpBSMaterial, hkContainerHeapAllocator>::pushBack(hknpBSMaterial const &);
 template void hkRefPtr<bhkCharacterState>::setAndDontIncrementRefCount(bhkCharacterState *);
@@ -216,3 +217,10 @@ template bhkCharacterState * hkRefPtr<bhkCharacterState>::val() const;
 template hknpCapsuleShape * hkRefPtr<hknpCapsuleShape>::val() const;
 template hknpCharacterStateManager * hkRefPtr<hknpCharacterStateManager>::val() const;
 template hknpConvexShape * hkRefPtr<hknpConvexShape>::val() const;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+int (*phkMath_clamp_int_int_int)(int, int, int) = &hkMath::clamp<int, int, int>;
+#endif

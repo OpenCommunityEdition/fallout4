@@ -487,17 +487,6 @@ Object* NiPoint3Interpolator_ctor_2(Object* apThis, Arg1* apArg1)
 }
 }   // namespace f4m_141c42d60
 
-// @f4 0x141c42ec0
-// NiPoint3Interpolator::IsPoint3ValueSupported   nipoint3interpolator.cpp:36
-namespace f4m_141c42ed0 {
-class NiPoint3Interpolator;
-
-bool NiPoint3Interpolator_IsPoint3ValueSupported(const NiPoint3Interpolator*)
-{
-    return true;
-}
-}   // namespace f4m_141c42ed0
-
 // @f4 0x141c42ed0
 // NiPoint3Interpolator::SetPoseValue   nipoint3interpolator.cpp:159
 namespace f4m_141c42ee0 {
@@ -531,14 +520,6 @@ uint32_t NiPoint3Interpolator_SetPoseValue(uint64_t arg1, uint64_t arg2)
     return value561;
 }
 }   // namespace f4m_141c42ee0
-
-// @f4 0x141c42f30
-// NiPoint3Interpolator::GetKeyCount   nipoint3interpolator.cpp:47
-namespace f4m_141c42f40 {
-struct Inner28 { uint64_t pad[2]; uint32_t v; };
-struct Outer28 { uint64_t pad[5]; Inner28* inner; };
-uint32_t NiPoint3Interpolator_GetKeyCount(const Outer28* o) { Inner28* p = o->inner; if (!p) return 0; return p->v; }
-}   // namespace f4m_141c42f40
 
 // @f4 0x141c42f50
 // NiPoint3Interpolator::GetKeyType   nipoint3interpolator.cpp:57
@@ -621,52 +602,6 @@ bool NiPoint3Interpolator::GetPoint3Valid() const {
 }
 }   // namespace f4m_141c42fb0
 
-// @f4 0x141c43140
-// NiPoint3Interpolator::GuaranteeTimeRange   nipoint3interpolator.cpp:166
-namespace f4m_141c43150 {
-struct Record_141c43150
-{
-    unsigned __int64 field00, field08, field10, field18, field20;
-    void* data;
-};
-extern void NiPosData_GuaranteeKeysAtStartAndEnd(void* data, float first, float second);
-
-// src: reasoned - forwards two float values to the optional data object.
-void UpdateOptionalData(Record_141c43150* record, float first, float second)
-{
-    if (record->data)
-        NiPosData_GuaranteeKeysAtStartAndEnd(record->data, first, second);
-}
-}   // namespace f4m_141c43150
-
-// @f4 0x141c43230
-// NiPoint3Interpolator::~NiPoint3Interpolator
-namespace f4m_141c43240 {
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-	volatile long m_uiRefCount;
-};
-struct Object
-{
-	char pad00[0x28];
-	NiRefObject* p28;
-};
-void NiKeyBasedInterpolator_dtor(Object* apThis);
-
-void NiPoint3Interpolator_dtor(Object* apThis)
-{
-	if (NiRefObject* p28 = apThis->p28)
-	{
-		if (_InterlockedDecrement(&p28->m_uiRefCount) == 0)
-			p28->DeleteThis();
-	}
-	NiKeyBasedInterpolator_dtor(apThis);
-}
-}   // namespace f4m_141c43240
-
 // @f4 0x141c43260
 // NiPoint3Interpolator::`scalar deleting destructor'
 namespace f4m_141c43270 {
@@ -716,114 +651,6 @@ void* ScalarDeletingDestructor(NiPoint3InterpolatorDtorView* object, unsigned in
     return object;
 }
 }   // namespace f4m_141c43270
-
-// @f4 0x141c43300
-// NiPoint3Interpolator::GetRTTI   nipoint3interpolator.h:27
-namespace f4m_141c43310 {
-struct NiRTTI;
-extern const NiRTTI NiPoint3Interpolator_ms_RTTI;
-
-class NiPoint3Interpolator {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
-
-// src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
-const NiRTTI* NiPoint3Interpolator::GetRTTI() const
-{
-    return &NiPoint3Interpolator_ms_RTTI;
-}
-}   // namespace f4m_141c43310
-
-// @f4 0x141c43310
-// NiPoint3Interpolator::SetPoint3Data   nipoint3interpolator.inl:22
-namespace f4m_141c43320 {
-struct RefObject {
-    void* vtable;
-    long refCount;
-};
-
-struct RefHolder {
-    uint8_t unk00[0x28];
-    RefObject* object;
-};
-
-void NiPoint3Interpolator_SetPoint3Data(RefHolder* holder, RefObject* incoming)
-{
-    RefObject* previous = holder->object;
-    if (previous != incoming) {
-        if (incoming != 0)
-            _InterlockedIncrement(&incoming->refCount);
-
-        holder->object = incoming;
-
-        if (previous != 0 && _InterlockedDecrement(&previous->refCount) == 0) {
-            void* vtable = previous->vtable;
-            ((void(__fastcall*)(RefObject*))((*(void***)((char*)vtable + 8))))(previous);
-        }
-    }
-}
-}   // namespace f4m_141c43320
-
-// @f4 0x141c43340
-// NiPoint3Interpolator::Update   nipoint3interpolator.h:76
-namespace f4m_141c43350 {
-void NiInterpolator_Update();
-
-void NiPoint3Interpolator_Update(void)
-{
-    NiInterpolator_Update();
-    return;
-}
-}   // namespace f4m_141c43350
-
-// @f4 0x141c43350
-// NiPoint3Interpolator::Update   nipoint3interpolator.h:77
-namespace f4m_141c43360 {
-void NiInterpolator_Update_2();
-
-void NiPoint3Interpolator_Update_2(void)
-{
-    NiInterpolator_Update_2();
-    return;
-}
-}   // namespace f4m_141c43360
-
-// @f4 0x141c43360
-// NiPoint3Interpolator::Update   nipoint3interpolator.h:75
-namespace f4m_141c43370 {
-void NiInterpolator_Update_3();
-
-void NiPoint3Interpolator_Update_3(void)
-{
-    NiInterpolator_Update_3();
-    return;
-}
-}   // namespace f4m_141c43370
-
-// @f4 0x141c43370
-// NiPoint3Interpolator::Update   nipoint3interpolator.h:78
-namespace f4m_141c43380 {
-void NiInterpolator_Update_4();
-
-void NiPoint3Interpolator_Update_4(void)
-{
-    NiInterpolator_Update_4();
-    return;
-}
-}   // namespace f4m_141c43380
-
-// @f4 0x141c43380
-// NiPoint3Interpolator::Update   nipoint3interpolator.h:74
-namespace f4m_141c43390 {
-void NiInterpolator_Update_5();
-
-void NiPoint3Interpolator_Update_5(void)
-{
-    NiInterpolator_Update_5();
-    return;
-}
-}   // namespace f4m_141c43390
 
 // @f4 0x142af1b30
 // `dynamic initializer for 'NiPoint3Interpolator::ms_RTTI''   nipoint3interpolator.cpp:20

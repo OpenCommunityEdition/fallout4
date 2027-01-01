@@ -15,3 +15,11 @@ bool BSPositionData::RegisterStreamables(NiStream &arStream) {
 bool BSPositionData::IsEqual(NiObject *apObject) {
     return NiExtraData::IsEqual(apObject);
 }
+
+namespace CreateNS_BSPositionData {
+
+NiObject *Create() {
+    return BSPositionData::CreateObject();
+}
+
+}  // namespace CreateNS_BSPositionData

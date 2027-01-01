@@ -3149,37 +3149,6 @@ void* BSResource_GlobalPaths_scalar_deleting_destructor(void* apArg1, int apArg2
 }
 }   // namespace f4m_141b81130
 
-// @f4 0x141b81180
-// BSResource::LocationTraverser::`scalar deleting destructor'
-namespace f4m_141b81190 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AVLocationTraverser@BSResource@@)
-namespace BSResource {
-    class LocationTraverser {
-    public:
-        virtual ~LocationTraverser() {}
-    };
-}
-
-// src: RTTI (slot 0 of BSResource::LocationTraverser's vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(BSResource::LocationTraverser* object, unsigned int flags)
-{
-    object->BSResource::LocationTraverser::~LocationTraverser();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_141b81190
-
 // @f4 0x141b811d0
 // BSResource::`anonymous namespace'::LocationTree::`scalar deleting destructor'
 namespace f4m_141b811e0 {
@@ -4678,17 +4647,6 @@ void* BSTSingletonSDM_QInstance_2()
 }
 }   // namespace f4m_141b82f60
 
-// @f4 0x141b82f60
-// BSTSingletonSDM<BSResource::`anonymous namespace'::ExtensionToDB,BSTSingletonSDMOpStaticBuffer>::QInstance   bstsingleton.h:200
-namespace f4m_141b82f70 {
-extern void* DAT_145c07ed0;
-
-void* BSTSingletonSDM_QInstance_3()
-{
-    return DAT_145c07ed0;
-}
-}   // namespace f4m_141b82f70
-
 // @f4 0x141b82f70
 // BSTSingletonSDM<BSResource::`anonymous namespace'::GlobalLocations,BSTSingletonSDMOpStaticBuffer>::QInstance   bstsingleton.h:200
 namespace f4m_141b82f80 {
@@ -4732,17 +4690,6 @@ void* BSTSingletonSDMBase_QInstance_2()
     return DAT_145c07ed8;
 }
 }   // namespace f4m_141b82fb0
-
-// @f4 0x141b82fb0
-// BSTSingletonSDMBase<BSTSDMTraits<BSResource::`anonymous namespace'::ExtensionToDB,BSTSingletonSDMOpStaticBuffer<BSResource::`anonymous namespace'::ExtensionToDB> > >::QInstance   bstsingleton.h:138
-namespace f4m_141b82fc0 {
-extern void* DAT_145c07ed0;
-
-void* BSTSingletonSDMBase_QInstance_3()
-{
-    return DAT_145c07ed0;
-}
-}   // namespace f4m_141b82fc0
 
 // @f4 0x141b82fc0
 // BSTSingletonSDMBase<BSTSDMTraits<BSResource::`anonymous namespace'::GlobalLocations,BSTSingletonSDMOpStaticBuffer<BSResource::`anonymous namespace'::GlobalLocations> > >::QInstance   bstsingleton.h:138
@@ -4799,23 +4746,6 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_2() con
     return &DAT_145c07ed8;
 }
 }   // namespace f4m_141b83000
-
-// @f4 0x141b83000
-// BSTSingletonSDMBase<BSTSDMTraits<BSResource::`anonymous namespace'::ExtensionToDB,BSTSingletonSDMOpStaticBuffer<BSResource::`anonymous namespace'::ExtensionToDB> > >::QInstancePtr   bstsingleton.h:81
-namespace f4m_141b83010 {
-extern char DAT_145c07ed0;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTSingletonSDMBase_QInstancePtr_3() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_3() const
-{
-    return &DAT_145c07ed0;
-}
-}   // namespace f4m_141b83010
 
 // @f4 0x141b83010
 // BSTSingletonSDMBase<BSTSDMTraits<BSResource::`anonymous namespace'::GlobalLocations,BSTSingletonSDMOpStaticBuffer<BSResource::`anonymous namespace'::GlobalLocations> > >::QInstancePtr   bstsingleton.h:81

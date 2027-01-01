@@ -1,8 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for AS3_Abc_Read.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class __declspec(dllexport) HasCode; } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class __declspec(dllexport) Instance; } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class __declspec(dllexport) MethodInfo; } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class __declspec(dllexport) TraitInfo; } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class __declspec(dllexport) ValueDetail; } } } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class __declspec(dllexport) Multiname; } } } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class __declspec(dllexport) ClassInfo; } } } }
-namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class __declspec(dllexport) Instance; } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class __declspec(dllexport) MethodBodyInfo; } } } }
 
 #include "scaleform/gfx/as3/abc/as3_abc.h"
 #include "scaleform/gfx/as3/abc/as3_abc_constpool.h"
@@ -107,6 +112,7 @@ template void Scaleform::ArrayData<Scaleform::GFx::AS3::Abc::NamespaceInfo, Scal
 template void Scaleform::ArrayData<Scaleform::GFx::AS3::Abc::NamespaceSetInfo, Scaleform::AllocatorLH_POD<Scaleform::GFx::AS3::Abc::NamespaceSetInfo, 339>, Scaleform::ArrayDefaultPolicy>::PushBack(Scaleform::GFx::AS3::Abc::NamespaceSetInfo const &);
 template void Scaleform::ArrayData<Scaleform::GFx::AS3::Abc::StringView, Scaleform::AllocatorLH<Scaleform::GFx::AS3::Abc::StringView, 339>, Scaleform::ArrayDefaultPolicy>::PushBack(Scaleform::GFx::AS3::Abc::StringView const &);
 template void Scaleform::ArrayData<Scaleform::GFx::AS3::Abc::ValueDetail, Scaleform::AllocatorLH<Scaleform::GFx::AS3::Abc::ValueDetail, 338>, Scaleform::ArrayDefaultPolicy>::PushBack(Scaleform::GFx::AS3::Abc::ValueDetail const &);
+template Scaleform::GFx::AS3::Abc::MetadataInfo::Item & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::AS3::Abc::MetadataInfo::Item, Scaleform::AllocatorLH<Scaleform::GFx::AS3::Abc::MetadataInfo::Item, 338>, Scaleform::ArrayDefaultPolicy>>::PushDefault();
 template void Scaleform::ArrayBase<Scaleform::ArrayData<int, Scaleform::AllocatorLH_POD<int, 338>, Scaleform::ArrayDefaultPolicy>>::Reserve(unsigned __int64);
 template void Scaleform::ArrayBase<Scaleform::ArrayData<unsigned int, Scaleform::AllocatorLH_POD<unsigned int, 338>, Scaleform::ArrayDefaultPolicy>>::Reserve(unsigned __int64);
 template void Scaleform::ArrayBase<Scaleform::ArrayData<long, Scaleform::AllocatorLH_POD<long, 338>, Scaleform::ArrayDefaultPolicy>>::Reserve(unsigned __int64);

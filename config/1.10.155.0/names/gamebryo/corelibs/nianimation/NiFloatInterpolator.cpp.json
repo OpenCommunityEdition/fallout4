@@ -6,7 +6,6 @@
 "?NiFloatInterpolator_Collapse@f4m_141c1e160@@YAXPEAUInterpolator_141c1e160@1@@Z": "?Collapse@NiFloatInterpolator@@UEAAXXZ",
 "?NiInterpolator_INVALID_FLOAT@f4m_141c1df80@@3MB": "?INVALID_FLOAT@NiInterpolator@@2MB",
 "?NiInterpolator_INVALID_FLOAT@f4m_141c1e160@@3MA": "?INVALID_FLOAT@NiInterpolator@@2MB",
-"?NiInterpolator_TimeHasChanged@f4m_141c1e4d0@@YAE_KM@Z": "?TimeHasChanged@NiInterpolator@@IEAA_NM@Z",
 "?NiKeyBasedInterpolator_IsEqual@f4m_141c1dd90@@YA_NPEAVNiFloatInterpolator@1@0@Z": "?IsEqual@NiKeyBasedInterpolator@@UEAA_NPEAVNiObject@@@Z",
 "?Update@NiFloatInterpolator@f4m_141c1df80@@UEAA_NMPEAVNiObjectNET@2@AEAM@Z": "?Update@NiFloatInterpolator@@UEAA_NMPEAVNiObjectNET@@AEAM@Z"
 },
@@ -55,7 +54,6 @@
 "?NiFloatInterpolator_LoadBinary@f4m_141c1dc50@@YA_K_K0@Z": "?LoadBinary@NiFloatInterpolator@@UEAAXAEAVNiStream@@@Z",
 "?NiFloatInterpolator_RegisterStreamables@NiFloatInterpolator@f4m_141c1dce0@@QEAA_NAEAVNiStream@2@@Z": "?RegisterStreamables@NiFloatInterpolator@@UEAA_NAEAVNiStream@@@Z",
 "?NiFloatInterpolator_SaveBinary@NiFloatInterpolator@f4m_141c1dd30@@QEAAXPEAUInterpolatorStream_141c1dd30@2@@Z": "?SaveBinary@NiFloatInterpolator@@UEAAXAEAVNiStream@@@Z",
-"?NiFloatInterpolator_SetFloatData@f4m_141c1e4a0@@YAXPEAUHolder@1@PEAURefCounted@1@@Z": "?SetFloatData@NiFloatInterpolator@@QEAAXPEAVNiFloatData@@@Z",
 "?NiFloatInterpolator_SetPoseValue@f4m_141c1e040@@YAXPEAVFloatHolder_141c1e040@1@M@Z": "?SetPoseValue@NiFloatInterpolator@@QEAAXM@Z",
 "?NiFloatInterpolator_ctor@NiFloatInterpolator@f4m_141c1ded0@@QEAAPEAV12@PEAVNiFloatData@2@@Z": "??0NiFloatInterpolator@@QEAA@PEAVNiFloatData@@@Z",
 "?NiFloatInterpolator_ctor_2@f4m_141c1df30@@YAPEAUObject@1@PEAU21@M@Z": "??0NiFloatInterpolator@@QEAA@M@Z",

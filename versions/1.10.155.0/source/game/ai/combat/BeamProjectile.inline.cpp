@@ -24,6 +24,9 @@ class __declspec(dllexport) NiAVObject;
 #include "gamebryo/corelibs/niparticle/nipsyscylinderemitter.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "shared/tesforms/objects/bgsprojectile.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template void BSTArray<BSTEventSink<BSProceduralGeomEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BSProceduralGeomEvent> *const &>(unsigned int, unsigned int, BSTEventSink<BSProceduralGeomEvent> *const &);
 template unsigned int Find<BSTEventSink<BSProceduralGeomEvent> *, ArrayEqualFunctor<BSTEventSink<BSProceduralGeomEvent> *, BSTEventSink<BSProceduralGeomEvent> *>, BSTArrayHeapAllocator, BSTEventSink<BSProceduralGeomEvent> *>(BSTArray<BSTEventSink<BSProceduralGeomEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSProceduralGeomEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<BSProceduralGeomEvent> *, BSTEventSink<BSProceduralGeomEvent> *> const &);
@@ -42,6 +45,8 @@ template BSTEventSink<BSProceduralGeomEvent>::~BSTEventSink();
 template void hkRefPtr<hknpBSWorld const>::operator=(hknpBSWorld const *);
 template bool BSTArrayConstIterator<BSTEventSink<BeamProjectileImpactEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<BeamProjectileImpactEvent> *> const &) const;
 template BSTEventSink<BSProceduralGeomEvent> *const & BSTArray<BSTEventSink<BSProceduralGeomEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<BeamProjectileImpactEvent> *& BSTArrayIterator<BSTEventSink<BeamProjectileImpactEvent> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<BeamProjectileImpactEvent> *> & BSTArrayIterator<BSTEventSink<BeamProjectileImpactEvent> *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<BSProceduralGeomEvent> *, BSTEventSink<BSProceduralGeomEvent> *>::operator()(BSTEventSink<BSProceduralGeomEvent> *const &, BSTEventSink<BSProceduralGeomEvent> *const &) const;
 template unsigned int BSTArray<BSTEventSink<BSProceduralGeomEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<BSProceduralGeomEvent> *const &);
 template unsigned int BSTArray<BSTEventSink<BSProceduralGeomEvent> *, BSTArrayHeapAllocator>::AddUninitialized();
@@ -55,3 +60,7 @@ template void BSTArray<BSTEventSink<BSProceduralGeomEvent> *, BSTArrayHeapAlloca
 template void BSTEventSource<BSProceduralGeomEvent>::UnregisterSink(BSTEventSink<BSProceduralGeomEvent> *);
 template BSTArrayIterator<BSTEventSink<BeamProjectileImpactEvent> *> BSTArray<BSTEventSink<BeamProjectileImpactEvent> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<BeamProjectileImpactEvent> *> BSTArray<BSTEventSink<BeamProjectileImpactEvent> *, BSTArrayHeapAllocator>::end();
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+#endif

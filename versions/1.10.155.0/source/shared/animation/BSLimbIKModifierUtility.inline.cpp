@@ -13,6 +13,9 @@ class __declspec(dllexport) hkbCharacter;
 #include "havok/source/behavior/behavior/character/hkbcharacter.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "shared/animation/bslimbikmodifierutility.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template BSTSingletonSDM<BSLimbIKModifierUtility, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<BSLimbIKModifierUtility, BSTSingletonSDMOpStaticBuffer<BSLimbIKModifierUtility>>>::BSTSingletonSDMBase();
@@ -22,3 +25,8 @@ template BSTSingletonSDMBase<BSTSDMTraits<BSLimbIKModifierUtility, BSTSingletonS
 template BSTSingletonSDMOpStaticBuffer<BSLimbIKModifierUtility>::~BSTSingletonSDMOpStaticBuffer();
 template hkRefPtr<hkbBehaviorGraph>::operator hkbBehaviorGraph *() const;
 template hkbBehaviorGraph * hkRefPtr<hkbBehaviorGraph>::val() const;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+#endif

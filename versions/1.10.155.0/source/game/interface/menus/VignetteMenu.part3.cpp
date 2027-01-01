@@ -254,46 +254,6 @@ void* TMenuFactory_ctor(void* object, void* object2)
 }
 }   // namespace f4m_140be9e40
 
-// @f4 0x140be9ea0
-// VignetteMenu::`scalar deleting destructor'
-namespace f4m_140be9eb0 {
-// Scaleform memory heap: only its Free slot (vtable +0x60) is used here
-struct ScaleformMemoryHeapVtbl {
-    void* unk00[12];
-    void (*Free)(void* heap, void* memory);
-};
-struct ScaleformMemoryHeap {
-    ScaleformMemoryHeapVtbl* vtbl;
-};
-// Scaleform::Memory::pGlobalHeap
-extern ScaleformMemoryHeap* Scaleform_Memory_pGlobalHeap;
-
-// VignetteMenu: a GameMenuBase (vtable at +0) that is also a BSInputEventUser (vtable at +0x10).  src: RTTI
-struct VignetteMenu {
-    const void* const* vtable;
-    void* unk08;
-    const void* const* inputEventUserVtable;
-};
-
-// vtables of VignetteMenu and of its BSInputEventUser subobject (src: RTTI)
-extern const void* const DAT_142d282f8[];
-extern const void* const DAT_142d283a8[];
-// GameMenuBase destructor
-void GameMenuBase_dtor(VignetteMenu* menu);
-
-// src: RTTI: scalar deleting destructor of VignetteMenu (vtable slot 0)
-VignetteMenu* VignetteMenu_ScalarDeletingDestructor(VignetteMenu* menu, uint32_t flags)
-{
-    menu->vtable = DAT_142d282f8;
-    menu->inputEventUserVtable = DAT_142d283a8;
-    GameMenuBase_dtor(menu);
-    if (flags & 1) {
-        Scaleform_Memory_pGlobalHeap->vtbl->Free(Scaleform_Memory_pGlobalHeap, menu);
-    }
-    return menu;
-}
-}   // namespace f4m_140be9eb0
-
 // @f4 0x142a8d670
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   sf_array.h:61
 namespace f4m_142a8d680 {

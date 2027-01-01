@@ -851,40 +851,6 @@ bool lambda_1b02b3ce(void** handle)
 }
 }   // namespace f4m_14030fa60
 
-// @f4 0x14030fca0
-// TESCombatStyle::`scalar deleting destructor'
-namespace f4m_14030fcb0 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// The base class destructor, called on this object.
-void TESForm_dtor(void* object);
-
-// src: RTTI (TESCombatStyle, vtable slot 0 is its scalar deleting destructor)
-class TESCombatStyle
-{
-public:
-	virtual ~TESCombatStyle() { TESForm_dtor(this); }
-
-	void* TESCombatStyle_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* TESCombatStyle::TESCombatStyle_scalar_deleting_destructor(unsigned int flags)
-{
-	this->TESCombatStyle::~TESCombatStyle();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_14030fcb0
-
 // @f4 0x1429c3310
 // SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
 namespace f4m_1429c3320 {

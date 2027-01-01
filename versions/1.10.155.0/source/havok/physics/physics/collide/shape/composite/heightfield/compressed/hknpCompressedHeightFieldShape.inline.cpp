@@ -27,3 +27,7 @@ template hkArrayBase<unsigned short> & hkArrayBase<unsigned short>::copyFromArra
 template int hkArrayBase<unsigned short>::getSize() const;
 template hkBool hkArrayBase<unsigned short>::isEmpty() const;
 template void hkArray<unsigned short, hkContainerHeapAllocator>::setSize(int);
+
+#ifdef BETAVERSION
+int (*phkMath_clamp_int_int_int)(int, int, int) = &hkMath::clamp<int, int, int>;
+#endif

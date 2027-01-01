@@ -3,12 +3,14 @@
 class __declspec(dllexport) BGSProcessContext;
 class __declspec(dllexport) BGSVisitProceduresProcess;
 class __declspec(dllexport) EquippedItem;
+struct __declspec(dllexport) ObjectstoAcquire;
 class __declspec(dllexport) ActorPackage;
 class __declspec(dllexport) TESObjectWEAP;
 class __declspec(dllexport) TESPackage;
 class __declspec(dllexport) TESCustomPackageData;
 class __declspec(dllexport) BGSProcessParams;
 class __declspec(dllexport) AIProcess;
+class __declspec(dllexport) PlayerCharacter;
 class __declspec(dllexport) GuardActorPackageData;
 class __declspec(dllexport) Calendar;
 
@@ -29,6 +31,7 @@ class __declspec(dllexport) Calendar;
 #include "game/ai/aiprocess.local.h"
 #include "game/ai/aiprocesspriv.h"
 #include "game/ai/custompackages/guardpackage.h"
+#include "game/ai/playercharacter.h"
 #include "game/misc/calendar.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
@@ -62,14 +65,18 @@ template BSSimpleList<ObjectstoAcquire *>::BSSimpleList();
 template BSTArray<ObjectstoAcquire, BSScrapArrayAllocator>::BSTArray();
 template BSTSmartPointer<ExtraDataList const, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<ExtraDataList const, ::BSTSmartPointerIntrusiveRefCount> const &);
 template NiPointer<EquippedItemData>::NiPointer(EquippedItemData *);
+template BSScrapArray<ObjectstoAcquire>::~BSScrapArray();
 template BSSimpleList<ObjectstoAcquire *>::~BSSimpleList();
+template BSTArray<ObjectstoAcquire, BSScrapArrayAllocator>::~BSTArray();
 template NiPointer<EquippedItemData> & NiPointer<EquippedItemData>::operator=(EquippedItemData *);
 template TESPackage *& BSTArray<TESPackage *, BSScrapArrayAllocator>::operator[](unsigned int);
 template EquippedItem & BSTArray<EquippedItem, BSTArrayHeapAllocator>::operator[](unsigned int);
 template EquippedItem const & BSTArray<EquippedItem, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template void BSSimpleList<ObjectstoAcquire *>::AddHead(ObjectstoAcquire *const &, BSSimpleList<ObjectstoAcquire *> * (*)(ObjectstoAcquire *, void *), void *);
 template unsigned int BSTArray<ObjectstoAcquire, BSScrapArrayAllocator>::AddUninitialized();
+template void BSTArray<ObjectstoAcquire, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<EquippedItem, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<ObjectstoAcquire, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<EquippedItem, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template EquippedItem const & BSTArray<EquippedItem, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 template ObjectstoAcquire *const & BSSimpleList<ObjectstoAcquire *>::GetItem() const;
@@ -86,7 +93,3 @@ template void BSSimpleList<ObjectstoAcquire *>::SetItem(ObjectstoAcquire *const 
 template void BSTArray<TESPackage *, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
 template BSTArrayIterator<EquippedItem> BSTArray<EquippedItem, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<EquippedItem> BSTArray<EquippedItem, BSTArrayHeapAllocator>::end();
-
-#ifdef BETAVERSION
-template BSScrapArray<ObjectstoAcquire>::~BSScrapArray();
-#endif

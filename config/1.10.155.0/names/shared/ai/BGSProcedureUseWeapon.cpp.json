@@ -150,7 +150,6 @@
 "?AIProcess_GetEquippedItemArray@f4m_140712f00@@YAPEAUEquippedItemArray_140d23300@1@PEAUAIProcess_140d23300@1@@Z": "?GetEquippedItemArray@AIProcess@@AEBAPEBV?$BSTArray@VEquippedItem@@VBSTArrayHeapAllocator@@@@XZ",
 "?AIProcess_GetEquippedItemArrayLock@f4m_140712f00@@YAPEAUBSSpinLock@@PEAUAIProcess_140d23300@1@@Z": "?GetEquippedItemArrayLock@AIProcess@@AEBAPEAVBSSpinLock@@XZ",
 "?AccessLockedKeyTable_140713100@f4m_140713100@@YAXPEAVLockedKeyCollection@1@_K@Z": "??$ForEachRef@V<lambda_36a9ba64d93d9b07b73d77ce660cc4c0>@@@LoadedReferenceMap@@QEBAXAEBV<lambda_36a9ba64d93d9b07b73d77ce660cc4c0>@@@Z",
-"?ActorState_QGunLowered@f4m_140713dd0@@YA_N_K@Z": "?QGunLowered@ActorState@@QEBA_NXZ",
 "?Actor_EquipAmmo@f4m_140712330@@YAPEAXPEAXH@Z": "?EquipAmmo@Actor@@QEAA_NVBGSEquipIndex@@@Z",
 "?Actor_GetCurrentAmmo@f4m_140712330@@YAPEAXPEAXH@Z": "?GetCurrentAmmo@Actor@@QEBAPEAVTESAmmo@@VBGSEquipIndex@@@Z",
 "?Actor_GetCurrentWeapon@f4m_140712330@@YAPEAXPEAX0H@Z": "?GetCurrentWeapon@Actor@@QEBA?AV?$BGSObjectInstanceT@VTESObjectWEAP@@@@VBGSEquipIndex@@@Z",

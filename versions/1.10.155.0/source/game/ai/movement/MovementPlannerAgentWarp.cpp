@@ -1,4 +1,5 @@
 #include "bsmain/xinisetting.h"
+#include "game/ai/movement/movementplanneragentwarp.h"
 
 namespace {
 
@@ -10,3 +11,5 @@ SettingT<INISettingCollection> fWarpMaxTimeSC("fWarpMaxTime:Pathfinding", 4.0f);
 SettingT<INISettingCollection> fMinFailureDistanceSC("fMinFailureDistance:Pathfinding", 50.0f);
 
 }  // namespace
+
+IMovementSetWarp::~IMovementSetWarp() {}

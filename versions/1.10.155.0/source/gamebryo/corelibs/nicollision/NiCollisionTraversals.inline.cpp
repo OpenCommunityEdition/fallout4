@@ -8,6 +8,7 @@ class __declspec(dllexport) NiAVObject;
 #include "bscore/bstarrayalg.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nicollision/nicollisiondata.h"
+#include "gamebryo/corelibs/nicollision/nicollisiongroup.h"
 #include "gamebryo/corelibs/nicollision/nicollisiontraversals.h"
 #include "gamebryo/corelibs/nicollision/nipick.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
@@ -38,10 +39,14 @@ template BSTArrayConstIterator<BSTSmartPointer<NiCollisionTraversals::IFindInter
 template BSTArrayIterator<BSTSmartPointer<NiCollisionTraversals::IFindIntersections, ::BSTSmartPointerIntrusiveRefCount>>::~BSTArrayIterator();
 template BSTSmartPointer<NiCollisionTraversals::IFindIntersections, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
 template BSTSmartPointer<NiCollisionTraversals::IFindIntersections, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<NiCollisionTraversals::IFindIntersections, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<NiCollisionTraversals::IFindIntersections, ::BSTSmartPointerIntrusiveRefCount> const &);
+template bool BSTSmartPointer<NiCollisionTraversals::IFindIntersections, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
 template bool BSTSmartPointer<NiCollisionTraversals::IFindIntersections, ::BSTSmartPointerIntrusiveRefCount>::operator==(NiCollisionTraversals::IFindIntersections const *) const;
 template bool BSTArrayConstIterator<BSTSmartPointer<NiCollisionTraversals::IFindIntersections, ::BSTSmartPointerIntrusiveRefCount>>::operator!=(BSTArrayConstIterator<BSTSmartPointer<NiCollisionTraversals::IFindIntersections, ::BSTSmartPointerIntrusiveRefCount>> const &) const;
 template bool BSTSmartPointer<NiCollisionTraversals::IFindIntersections, ::BSTSmartPointerIntrusiveRefCount>::operator!=(NiCollisionTraversals::IFindIntersections const *) const;
 template BSTSmartPointer<NiCollisionTraversals::IFindIntersections, ::BSTSmartPointerIntrusiveRefCount> const & BSTArray<BSTSmartPointer<NiCollisionTraversals::IFindIntersections, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template NiCollisionTraversals::IFindIntersections * BSTSmartPointer<NiCollisionTraversals::IFindIntersections, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template BSTSmartPointer<NiCollisionTraversals::IFindIntersections, ::BSTSmartPointerIntrusiveRefCount> & BSTArrayIterator<BSTSmartPointer<NiCollisionTraversals::IFindIntersections, ::BSTSmartPointerIntrusiveRefCount>>::operator*() const;
+template BSTArrayIterator<BSTSmartPointer<NiCollisionTraversals::IFindIntersections, ::BSTSmartPointerIntrusiveRefCount>> & BSTArrayIterator<BSTSmartPointer<NiCollisionTraversals::IFindIntersections, ::BSTSmartPointerIntrusiveRefCount>>::operator++();
 template bool ArrayEqualFunctor<BSTSmartPointer<NiCollisionTraversals::IFindIntersections, ::BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<NiCollisionTraversals::IFindIntersections, ::BSTSmartPointerIntrusiveRefCount>>::operator()(BSTSmartPointer<NiCollisionTraversals::IFindIntersections, ::BSTSmartPointerIntrusiveRefCount> const &, BSTSmartPointer<NiCollisionTraversals::IFindIntersections, ::BSTSmartPointerIntrusiveRefCount> const &) const;
 template NiCollisionTraversals::IFindIntersections * BSTSmartPointerIntrusiveRefCount<NiCollisionTraversals::IFindIntersections>::Acquire(NiCollisionTraversals::IFindIntersections *);
 template unsigned int BSTArray<BSTSmartPointer<NiCollisionTraversals::IFindIntersections, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Add(BSTSmartPointer<NiCollisionTraversals::IFindIntersections, ::BSTSmartPointerIntrusiveRefCount> const &);
@@ -50,6 +55,10 @@ template unsigned int BSTArray<BSTSmartPointer<NiCollisionTraversals::IFindInter
 template NiPick::Record * NiTScrapHeapInterface<NiPick::Record>::Allocate(unsigned int);
 template void BSTArray<BSTSmartPointer<NiCollisionTraversals::IFindIntersections, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSTSmartPointer<NiCollisionTraversals::IFindIntersections, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template struct Emit<NiAVObject * (NiCollisionGroup::Record::*)(), &NiCollisionGroup::Record::GetAVObject>;
+template struct Emit<int (NiCollisionGroup::Record::*)(), &NiCollisionGroup::Record::GetBinSize>;
+template struct Emit<int (NiCollisionGroup::Record::*)(), &NiCollisionGroup::Record::GetMaxDepth>;
+template struct Emit<NiAVObject * (NiCollisionGroup::Record::*)(), &NiCollisionGroup::Record::GetRoot>;
 template void BSTArray<BSTSmartPointer<NiCollisionTraversals::IFindIntersections, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTSmartPointerIntrusiveRefCount<NiCollisionTraversals::IFindIntersections>::Release(NiCollisionTraversals::IFindIntersections *);
 template void BSTArray<BSTSmartPointer<NiCollisionTraversals::IFindIntersections, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);

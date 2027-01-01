@@ -7205,70 +7205,6 @@ bool lambda_ad61be8c_op_call(void* context, ManagedObject* const& object)
 }
 }   // namespace f4m_14071ee90
 
-// @f4 0x14071f120
-// DialoguePackage::DialoguePackage   dialoguepackage.h:41
-namespace f4m_14071f130 {
-// src: PC_PDB_2019 0x14071f130 (class layout from the same build; stand-in types are named after the
-// field types, their members after offsets)
-
-class TESPackage
-{
-protected:
-    TESPackage();
-    virtual ~TESPackage();
-    uint8_t pad08[0xc0];
-};
-
-struct BSPointerHandle_Actor_BSUntypedPointerHandle_21__f75d
-{
-    BSPointerHandle_Actor_BSUntypedPointerHandle_21__f75d() : unk00(0) {}
-
-    uint32_t unk00;   // 00
-};
-
-struct BSPointerHandle_TESObjectREFR_BSUntypedPointerHa_1da9
-{
-    BSPointerHandle_TESObjectREFR_BSUntypedPointerHa_1da9() : unk00(0) {}
-
-    uint32_t unk00;   // 00
-};
-
-struct BSPointerHandle_Actor_BSUntypedPointerHandle_21__f75d_D0
-{
-    BSPointerHandle_Actor_BSUntypedPointerHandle_21__f75d_D0() : unk00(0) {}
-
-    uint32_t unk00;   // 00
-};
-
-struct BSPointerHandle_Actor_BSUntypedPointerHandle_21__f75d_D4
-{
-    BSPointerHandle_Actor_BSUntypedPointerHandle_21__f75d_D4() : unk00(0) {}
-
-    uint32_t unk00;   // 00
-};
-
-class DialoguePackage : public TESPackage
-{
-public:
-    DialoguePackage();
-
-    BSPointerHandle_Actor_BSUntypedPointerHandle_21__f75d hTalkingActor;   // C8 BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >
-    BSPointerHandle_TESObjectREFR_BSUntypedPointerHa_1da9 hGenericSecondLoc;   // CC BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >
-    BSPointerHandle_Actor_BSUntypedPointerHandle_21__f75d_D0 hActor;   // D0 BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >
-    BSPointerHandle_Actor_BSUntypedPointerHandle_21__f75d_D4 hTargetActor;   // D4 BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >
-    bool bActorHeadTrack;   // D8
-    bool bCreatedPack;   // D9
-    float fEventWaitTimer;   // DC
-    float fListenTimer;   // E0
-    bool bSceneGenerated;   // E4
-};
-
-DialoguePackage::DialoguePackage()
-    : TESPackage(), hTalkingActor(), hGenericSecondLoc(), hActor(), hTargetActor(), bActorHeadTrack(true), bCreatedPack(false), fEventWaitTimer(0.0f), fListenTimer(0.0f)
-{
-}
-}   // namespace f4m_14071f130
-
 // @f4 0x14071f180
 // PackageCreator::PackageCreator   package.cpp:121
 namespace f4m_14071f190 {
@@ -7299,30 +7235,6 @@ uint64_t PackageCreator_dtor(uint64_t arg1)
     return IFormFactory_dtor(arg1);
 }
 }   // namespace f4m_14071f1c0
-
-// @f4 0x14071f1e0
-// DialoguePackage::`scalar deleting destructor'
-namespace f4m_14071f1f0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void DialoguePackage_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* DialoguePackage_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    DialoguePackage_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_14071f1f0
 
 // @f4 0x14071f240
 // PackageCreator::`scalar deleting destructor'

@@ -1702,27 +1702,6 @@ int64_t hkPointerMap_scalar_deleting_destructor(int64_t argument1,uint32_t argum
 }
 }   // namespace f4m_141f48460
 
-// @f4 0x141f48520
-// hkRemoteObjectClientSideListener::`scalar deleting destructor'
-namespace f4m_141f48530 {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
-extern uint8_t DAT_142ea2748[];
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-
-uint64_t * hkRemoteObjectClientSideListener_scalar_deleting_destructor(uint64_t *argument1,uint64_t argument2)
-{
-  int64_t value1;
-
-  *argument1 = reinterpret_cast<uint64_t>(DAT_142ea2748);
-  if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x10));
-  }
-  return argument1;
-}
-}   // namespace f4m_141f48530
-
 // @f4 0x141f48560
 // hkbBehaviorClient::`scalar deleting destructor'
 namespace f4m_141f48570 {

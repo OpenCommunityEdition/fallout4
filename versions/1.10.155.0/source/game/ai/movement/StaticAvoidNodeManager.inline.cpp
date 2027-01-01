@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for StaticAvoidNodeManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) StaticAvoidNodeArray;
+
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
@@ -57,6 +59,9 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<BSNavmeshInfo const *,
 template StaticAvoidNode & BSTArray<StaticAvoidNode, BSScrapArrayAllocator>::operator[](unsigned int);
 template StaticAvoidNode & BSTArray<StaticAvoidNode, BSTArrayHeapAllocator>::operator[](unsigned int);
 template StaticAvoidNode const & BSTArray<StaticAvoidNode, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template StaticAvoidNode const & BSTArrayConstIterator<StaticAvoidNode>::operator*() const;
+template BSTArrayConstIterator<StaticAvoidNode> & BSTArrayConstIterator<StaticAvoidNode>::operator++();
+template BSTScatterTableBase<BSTScatterTableTraits<BSNavmeshInfo const *, StaticAvoidNodeArray *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSNavmeshInfo const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSNavmeshInfo const *, StaticAvoidNodeArray *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator const & BSTScatterTableBase<BSTScatterTableTraits<BSNavmeshInfo const *, StaticAvoidNodeArray *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSNavmeshInfo const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSNavmeshInfo const *, StaticAvoidNodeArray *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::operator++();
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSNavmeshInfo const *, StaticAvoidNodeArray *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSNavmeshInfo const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSNavmeshInfo const *, StaticAvoidNodeArray *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor::operator()(BSNavmeshInfo const *const &, StaticAvoidNodeArray *const &) const;
 template unsigned int BSTArray<StaticAvoidNode, BSScrapArrayAllocator>::Add(StaticAvoidNode const &);
 template unsigned int BSTArray<StaticAvoidNode, BSTArrayHeapAllocator>::Add(StaticAvoidNode const &);

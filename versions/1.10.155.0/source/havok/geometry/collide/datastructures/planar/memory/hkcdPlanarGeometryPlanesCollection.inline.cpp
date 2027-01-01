@@ -6,6 +6,10 @@
 #include "havok/common/base/types/hktrait.h"
 #include "havok/geometry/collide/datastructures/planar/primitives/hkcdplanargeometryprimitives.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#ifdef BETAVERSION
+#include "havok/common/base/math/functions/hkmathfuncs.h"
+#include "havok/geometry/collide/datastructures/planar/memory/hkcdplanargeometryplanescollection.h"
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -20,3 +24,10 @@ template struct Emit<int (*)(unsigned __int64), &hkMath::countTrailingZeros<unsi
 template void hkArrayUtil::destruct<hkcdPlanarGeometryPrimitives::Plane>(hkcdPlanarGeometryPrimitives::Plane *, int, hkTrait::TraitBool<0>);
 template void hkIntVector::setComponent<1>(int);
 template void hkIntVector::setComponent<0>(int);
+
+#ifdef BETAVERSION
+int (*phkMath_countBitsSet)(unsigned int) = &hkMath::countBitsSet;
+int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
+__int64 (*phkMath_abs___int64)(__int64) = &hkMath::abs<__int64>;
+int (*phkMath_max2_int_hkcdPlanarGeometryPlanesCollection_Bounds)(int, hkcdPlanarGeometryPlanesCollection::Bounds) = &hkMath::max2<int, hkcdPlanarGeometryPlanesCollection::Bounds>;
+#endif

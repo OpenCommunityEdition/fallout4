@@ -1,11 +1,14 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Render_MeshCache.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace Render { class __declspec(dllexport) MeshCacheConfig; } }
+
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_hash.h"
 #include "scaleform/kernel/sf_list.h"
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/render/render_containers.h"
 #include "scaleform/render/render_meshcache.h"
+#include "scaleform/render/render_meshcacheconfig.h"
 #include "scaleform/render/render_primitive.h"
 #include "scaleform/render/render_sync.h"
 

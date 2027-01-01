@@ -1,6 +1,7 @@
 #include "gamebryo/corelibs/nianimation/nisingleinterpcontroller.h"
 #include "gamebryo/corelibs/nianimation/nitransformcontroller.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nirtti.h"
@@ -18,6 +19,10 @@ bool NiTransformController::InterpTargetIsCorrectType(NiObjectNET *pkTarget) con
 
 bool NiTransformController::IsTransformController() const {
     return true;
+}
+
+void NiTransformController::CopyMembers(NiTransformController *pkDest, NiCloningProcess &kCloning) {
+    NiSingleInterpController::CopyMembers(pkDest, kCloning);
 }
 
 namespace CreateNS_NiTransformController {

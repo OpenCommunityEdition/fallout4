@@ -15,11 +15,13 @@ class __declspec(dllexport) hkpConstraintData;
 #include "havok/source/physics/constraint/atom/hkpconstraintatom.h"
 #include "havok/source/physics/constraint/data/prismatic/hkpprismaticconstraintdata.h"
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/constraint/data/hkpconstraintdata.h"
 #endif
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 template hkEnum<hkpConstraintAtom::AtomType, unsigned short>::hkEnum(hkpConstraintAtom::AtomType);
 template hkEnum<hkpConstraintAtom::AtomType, unsigned short>::hkEnum();
 #endif

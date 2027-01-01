@@ -10,6 +10,9 @@ class __declspec(dllexport) hkVector4f;
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -41,3 +44,9 @@ template hkVector4f * hkArrayBase<hkVector4f>::end();
 template hkVector4f const * hkArrayBase<hkVector4f>::end() const;
 template int hkArrayBase<float *>::getCapacity() const;
 template void hkArray<float *, hkContainerHeapAllocator>::setSize(int);
+
+#ifdef BETAVERSION
+int (*phkMath_hkToIntFast)(const float) = &hkMath::hkToIntFast;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+float (*phkMath_fabs)(const float) = &hkMath::fabs;
+#endif

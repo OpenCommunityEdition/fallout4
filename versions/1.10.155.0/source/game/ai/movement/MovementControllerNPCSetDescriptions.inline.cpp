@@ -36,6 +36,7 @@ template bool BSPathingStreamWrite::WriteEnum<MovementAgentPathFollowerStandard:
 template bool BSPathingStreamWrite::WriteEnum<MovementAgentActorState::FACE_TARGET_PRIORITY>(MovementAgentActorState::FACE_TARGET_PRIORITY);
 template bool BSPathingStreamWrite::WriteEnum<MovementHandlerAgentSprintActionTrigger::SPRINT_AGENT_STATE>(MovementHandlerAgentSprintActionTrigger::SPRINT_AGENT_STATE);
 template bool BSPathingStreamWrite::WriteEnum<MovementAgentActorAvoider::STATE>(MovementAgentActorAvoider::STATE);
+template MovementControllerActiveSetDescription::Description && std::move<MovementControllerActiveSetDescription::Description &>(MovementControllerActiveSetDescription::Description &);
 template BSTArray<MovementControllerActiveSetDescription::Description, BSTSmallArrayHeapAllocator<256>>::BSTArray();
 template BSTArray<MovementControllerActiveSetDescription::Description, BSTSmallArrayHeapAllocator<1024>>::BSTArray();
 template BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<16>>::BSTArray();
@@ -84,6 +85,8 @@ template BSFixedString const & BSTArray<BSFixedString, BSTSmallArrayHeapAllocato
 template BSFixedString const & BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<24>>::operator[](unsigned int) const;
 template BSFixedString const & BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<32>>::operator[](unsigned int) const;
 template BSFixedString const & BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<40>>::operator[](unsigned int) const;
+template unsigned int BSTArray<MovementControllerActiveSetDescription::Description, BSTSmallArrayHeapAllocator<256>>::Add(MovementControllerActiveSetDescription::Description &&);
+template unsigned int BSTArray<MovementControllerActiveSetDescription::Description, BSTSmallArrayHeapAllocator<1024>>::Add(MovementControllerActiveSetDescription::Description &&);
 template unsigned int BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<16>>::Add(BSFixedString const &);
 template unsigned int BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<256>>::Add(BSFixedString const &);
 template unsigned int BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<24>>::Add(BSFixedString const &);

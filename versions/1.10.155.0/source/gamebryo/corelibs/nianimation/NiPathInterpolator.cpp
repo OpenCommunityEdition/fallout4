@@ -7,7 +7,7 @@ unsigned short NiPathInterpolator::GetKeyChannelCount() const {
 }
 
 NiAnimationKey::KeyContent NiPathInterpolator::GetKeyContent(unsigned short usChannel) const {
-    if (usChannel == 0)
+    if (!usChannel)
         return NiAnimationKey::POSKEY;
     return static_cast<NiAnimationKey::KeyContent>(usChannel == 1 ? 0 : 6);
 }
@@ -22,7 +22,7 @@ bool NiPathInterpolator::GetChannelPosed(unsigned short usChannel) const {
 
 namespace CreateNS_NiPathInterpolator {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiPathInterpolator::CreateObject();
 }
 

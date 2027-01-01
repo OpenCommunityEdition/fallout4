@@ -1,9 +1,14 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSGamepadDevice.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSInputDevice;
+class __declspec(dllexport) BSGamepadDevice;
+struct __declspec(dllexport) ThumbstickDirectionHandler;
+
 #include "bscore/bsthashmap.h"
 #include "bscore/bstpoint2.h"
 #include "bscore/bstpointbase.h"
 #include "bscore/bstscattertable.h"
+#include "bsdevices/bsgamepaddevice.h"
 #include "bsdevices/bsinputdevice.h"
 #include "bssystem/bsfixedstring.h"
 

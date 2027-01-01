@@ -3578,33 +3578,6 @@ void DrawWorld_SetAnyActorsVisible(char v)
 }
 }   // namespace f4m_142857c40
 
-// @f4 0x142857d60
-// <lambda_dfbd2151f6126094c5d77d44321a5299>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_142857d70 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_dfbd2151_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_142857d70
-
-// @f4 0x142857d80
-// <lambda_dfbd2151f6126094c5d77d44321a5299>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_142857d90 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_dfbd2151(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1458d0800, apArg);
-	return true;
-}
-}   // namespace f4m_142857d90
-
 // @f4 0x142857f60
 // BSTArray<NiPointer<BSDeferredDecal::BSDFDecal>,BSTArrayHeapAllocator>::ForEach<<lambda_013b46da927b473b7e31c8b1de839da0> >   bstarray.h:700
 namespace f4m_142857f70 {
@@ -5023,62 +4996,6 @@ void ComputeShaderDecalsInput::Set(const BSDeferredDecal::BSDFDecal* __restrict 
 
 }
 }   // namespace f4m_1428598a0
-
-// @f4 0x142859ad0
-// BSGraphics::Renderer::SetCSTexture   bsgraphicsrenderer.inl:1049
-namespace f4m_142859ae0 {
-// A texture: the GPU resource first, its address mode byte at +0x3c.  src: reasoned name
-struct Texture {
-    void* resource;
-    char unknown008[0x34];
-    uint8_t addressMode;
-};
-
-// The renderer's cached pipeline state (the part for one shader stage).  src: reasoned name
-struct RendererState {
-    char unknown000[0x1c];
-    uint32_t dirtyTextures;
-    uint32_t dirtyAddressModes;
-    char unknown024[0x4fc];
-    void* textures[16];
-    uint32_t addressModes[16];
-};
-
-// src: reasoned name
-struct RendererContext {
-    char unknown000[0x1b70];
-    RendererState state;
-};
-
-// The thread's renderer context, else the shared one.  src: reasoned name
-extern __declspec(thread) RendererContext* BSGraphics_pCurContext;
-extern RendererContext* BSGraphics_pDefaultContext;
-
-// src: reasoned name
-struct Renderer142859ae0 {
-    void BSGraphics_Renderer_SetCSTexture(uint32_t slot, Texture* texture);
-};
-
-// Binds a texture to a slot, marking the slot dirty when the resource or address mode changes.
-void Renderer142859ae0::BSGraphics_Renderer_SetCSTexture(uint32_t slot, Texture* texture)
-{
-    void* resource = texture ? texture->resource : nullptr;
-    RendererContext* context = BSGraphics_pCurContext;
-    RendererState* state = context ? &context->state : &BSGraphics_pDefaultContext->state;
-    if (state->textures[slot] != resource) {
-        state->textures[slot] = resource;
-        uint32_t bit = 1 << slot;
-        state->dirtyTextures |= bit;
-        if (texture) {
-            uint32_t mode = texture->addressMode;
-            if (state->addressModes[slot] != mode) {
-                state->addressModes[slot] = mode;
-                state->dirtyAddressModes |= bit;
-            }
-        }
-    }
-}
-}   // namespace f4m_142859ae0
 
 // @f4 0x142859b50
 // BSCullingGroup::SetCompoundFrustum   bscullingprocess.h:220

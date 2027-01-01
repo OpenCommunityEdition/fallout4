@@ -29,7 +29,6 @@
 "??_7hkbGenerator@f4m_14171d8e0@@6B@": "??_7hkbGenerator@@6B@",
 "?AllocAndConstruct_14171e0b0@f4m_14171e0b0@@YAPEAXPEAX@Z": "?cloneNode@BGSGamebryoSequenceGenerator@@UEBAPEAVhkbNode@@AEAVhkbBehaviorGraph@@@Z",
 "?BGSGamebryoSequenceGenerator_activate@f4m_14171dc80@@YAXPEAUState_14171dc80@1@@Z": "?activate@BGSGamebryoSequenceGenerator@@UEAAXAEBVhkbContext@@@Z",
-"?BGSGamebryoSequenceGenerator_canRecycleOutput@f4m_14171e790@@YA_NPEBVBGSGamebryoSequenceGenerator@1@@Z": "?canRecycleOutput@BGSGamebryoSequenceGenerator@@UEBA_NXZ",
 "?BGSGamebryoSequenceGenerator_deactivate@SequenceGenerator@f4m_14171df90@@QEAAXXZ": "?deactivate@BGSGamebryoSequenceGenerator@@UEAAXAEBVhkbContext@@@Z",
 "?BGSGamebryoSequenceGenerator_dtor@f4m_14171e510@@YAXPEAX@Z": "??1BGSGamebryoSequenceGenerator@@UEAA@XZ",
 "?BGSGamebryoSequenceGenerator_isValid@f4m_14171e070@@YA_NPEBUObject_14171e070@1@PEAX1@Z": "?isValid@BGSGamebryoSequenceGenerator@@UEBA_NPEBVhkbCharacter@@AEAVhkStringPtr@@@Z",

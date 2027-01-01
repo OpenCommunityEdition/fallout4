@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpCharacterProxy.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hknpCharacterProxy;
+struct __declspec(dllexport) hknpShapeCastQueryResult;
 
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
@@ -13,11 +14,16 @@ class __declspec(dllexport) hknpCharacterProxy;
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
 #include "havok/source/common/base/types/hkbasedefs.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
+#include "havok/source/physics/physics/collide/query/hknpcollisionresult.h"
 #include "havok/source/physics/physics/extensions/charactercontrol/hknpcharactersurfaceinfo.h"
 #include "havok/source/physics/physics/extensions/charactercontrol/proxy/hknpcharacterproxy.h"
 #include "havok/source/physics/physics/extensions/charactercontrol/proxy/hknpcharacterproxyinternals.h"
 #include "havok/source/physics/physics/extensions/charactercontrol/proxy/hknpcharacterproxylistener.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
+template void hkArrayUtil::construct<hknpCharacterProxy::ObjectInteraction>(hknpCharacterProxy::ObjectInteraction *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hkSurfaceConstraintInfo>(hkSurfaceConstraintInfo *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hkSurfaceConstraintInteraction>(hkSurfaceConstraintInteraction *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithCopy<hknpCharacterProxy::Contact>(hknpCharacterProxy::Contact *, int, hknpCharacterProxy::Contact const &, hkTrait::TraitBool<0>);
@@ -83,6 +89,7 @@ template void hkArrayBase<hknpCharacterProxyInternals::TriggerHit>::_clearAndDea
 template void hkArrayBase<hknpCharacterProxy::TriggerShape>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkSurfaceConstraintInfo>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkSurfaceConstraintInteraction>::_clearAndDeallocate(hkMemoryAllocator &);
+template hknpCharacterProxy::ObjectInteraction & hkArrayBase<hknpCharacterProxy::ObjectInteraction>::_expandOne(hkMemoryAllocator &);
 template void hkArrayBase<hknpCharacterProxy::Contact>::_pushBack(hkMemoryAllocator &, hknpCharacterProxy::Contact const &);
 template void hkArrayBase<hknpCharacterProxy::TriggerShape>::_pushBack(hkMemoryAllocator &, hknpCharacterProxy::TriggerShape const &);
 template hkResult hkArrayBase<hknpCharacterProxy::ObjectInteraction>::_reserve(hkMemoryAllocator &, int);
@@ -104,6 +111,7 @@ template void hkArray<hknpCharacterProxyInternals::TriggerHit, hkContainerHeapAl
 template void hkArray<hknpCharacterProxy::TriggerShape, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArray<hkSurfaceConstraintInfo, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArray<hkSurfaceConstraintInteraction, hkContainerHeapAllocator>::clearAndDeallocate();
+template hknpCharacterProxy::ObjectInteraction & hkArray<hknpCharacterProxy::ObjectInteraction, hkContainerHeapAllocator>::expandOne();
 template int hkArrayBase<hknpCharacterProxyListener *>::getCapacity() const;
 template int hkArrayBase<hknpCharacterProxy::Contact>::getCapacity() const;
 template int hkArrayBase<hknpCharacterProxy::ObjectInteraction>::getCapacity() const;
@@ -128,3 +136,9 @@ template void hkArrayBase<hkSurfaceConstraintInteraction>::setSizeUnchecked(int)
 template hkBool hkLocalArray<hknpCharacterProxy::TriggerShape>::wasReallocated() const;
 template hkBool hkLocalArray<hkSurfaceConstraintInfo>::wasReallocated() const;
 template hkBool hkLocalArray<hkSurfaceConstraintInteraction>::wasReallocated() const;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+#endif

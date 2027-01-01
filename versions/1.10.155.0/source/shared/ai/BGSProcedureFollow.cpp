@@ -1,4 +1,7 @@
 #include "bsmain/xinisetting.h"
+#include "game/ai/actor.h"
+#include "game/ai/aiprocess.h"
+#include "shared/ai/bgsprocedurefollow.local.h"
 
 SettingT<INISettingCollection> bUseTargetNotFollowingPathBehaviorS("bUseTargetNotFollowingPathBehavior:AI", true);
 
@@ -19,3 +22,9 @@ SettingT<INISettingCollection> fPercentageOfRadiusToStartPathingIntoRequestS("fP
 SettingT<INISettingCollection> uFollowingCompanionFailsBeforeWarpAttempt("uFollowingCompanionFailsBeforeWarpAttempt", 20u);
 SettingT<INISettingCollection> fFollowingCompanionFailsAtDistanceRatio("fFollowingCompanionFailsAtDistanceRatio", 2.0f);
 SettingT<INISettingCollection> fFollowingCompanionPreferredWarpDistance("fFollowingCompanionPreferredWarpDistance", 400.0f);
+
+namespace {
+
+EnterIntoCombatToProtectLeaderFunctor::EnterIntoCombatToProtectLeaderFunctor(Actor *apActor, AIProcess *apProc) : pActor(apActor), pProc(apProc), bEntered(false) {}
+
+}  // namespace

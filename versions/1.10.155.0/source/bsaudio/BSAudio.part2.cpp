@@ -219,16 +219,6 @@ Object* BSAudio_ctor(Object* apThis)
 }
 }   // namespace f4m_141aee4b0
 
-// @f4 0x141aee4c0
-// BSAudioMonitor::Receiver::Receiver   bsaudio.h:49
-namespace f4m_141aee4d0 {
-unsigned __int64* BSAudioMonitor_Receiver_ctor(unsigned __int64* destination, unsigned __int64 value)
-{
-    *destination = value;
-    return destination;
-}
-}   // namespace f4m_141aee4d0
-
 // @f4 0x141aee4d0
 // BSAudio::`scalar deleting destructor'
 namespace f4m_141aee4e0 {

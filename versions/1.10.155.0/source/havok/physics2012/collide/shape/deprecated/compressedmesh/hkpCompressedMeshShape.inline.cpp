@@ -5,6 +5,7 @@ class __declspec(dllexport) hkQsTransformf;
 #endif
 
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
 #include "havok/common/base/types/hkbasetypes.h"
@@ -12,6 +13,7 @@ class __declspec(dllexport) hkQsTransformf;
 #endif
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template hkArray<unsigned char, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
 template hkArray<hkQsTransformf, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
 template hkArrayBase<unsigned char>::hkArrayBase(hkFinishLoadedObjectFlag);

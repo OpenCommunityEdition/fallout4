@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkpSimpleContactConstraintData.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -11,6 +12,8 @@
 #endif
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
 template void hkArrayUtil::constructWithCopy<hkpConstraintAtom *>(hkpConstraintAtom **, int, hkpConstraintAtom *const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkpConstraintAtom *>(hkpConstraintAtom **, int, hkTrait::TraitBool<1>);
 template hkArray<hkpConstraintAtom *, hkContainerHeapAllocator>::hkArray(hkpConstraintAtom **, int, int);

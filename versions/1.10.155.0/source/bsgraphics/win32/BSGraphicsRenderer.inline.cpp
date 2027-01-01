@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSGraphicsRenderer.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace BSGraphics { class __declspec(dllexport) DynamicLineShape; }
+namespace BSGraphics { class __declspec(dllexport) DynamicTriShape; }
 struct __declspec(dllexport) GFSDK_SSAO_BackgroundAO;
 struct __declspec(dllexport) GFSDK_SSAO_BlurParameters;
 struct __declspec(dllexport) GFSDK_SSAO_BlurSharpnessProfile;
@@ -9,13 +11,23 @@ struct __declspec(dllexport) GFSDK_SSAO_OutputParameters;
 struct __declspec(dllexport) GFSDK_SSAO_OutputParameters_D3D11;
 struct __declspec(dllexport) GFSDK_SSAO_Parameters;
 struct __declspec(dllexport) GFSDK_SSAO_Version;
+namespace BSGraphics { class __declspec(dllexport) LineShape; }
 class __declspec(dllexport) NiPoint4;
-namespace BSGraphics { struct __declspec(dllexport) ResourceCacheAllocator; }
-class __declspec(dllexport) BSGeometrySegmentData;
+namespace BSGraphics { class __declspec(dllexport) OcclusionQuery; }
+namespace DirectX { struct __declspec(dllexport) Rect; }
+namespace BSGraphics { struct __declspec(dllexport) RenderTargetProperties; }
+namespace BSGraphics { struct __declspec(dllexport) RendererWindow; }
 namespace DirectX { class __declspec(dllexport) ScratchImage; }
+namespace BSGraphics { class __declspec(dllexport) TriShape; }
+namespace BSGraphics { struct __declspec(dllexport) ResourceCacheAllocator; }
+namespace BSGraphics { class __declspec(dllexport) Renderer; }
+namespace BSGraphics { struct __declspec(dllexport) RendererShadowState; }
+class __declspec(dllexport) BSGeometrySegmentData;
 class __declspec(dllexport) BSDynamicTriShape;
 class __declspec(dllexport) BSMergeInstancedTriShape;
 class __declspec(dllexport) BSSubIndexTriShape;
+namespace BSGraphics { class __declspec(dllexport) RenderTargetManager; }
+namespace BSGraphics { struct __declspec(dllexport) TextureHeader; }
 class __declspec(dllexport) BSCriticalSection;
 
 #include <d3d11.h>
@@ -30,7 +42,11 @@ class __declspec(dllexport) BSCriticalSection;
 #include "bscore/bstlocklessqueue.h"
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstscattertable.h"
+#include "bsgraphics/bsgraphicsrenderer.h"
+#include "bsgraphics/bsgraphicsrendertargetmanager.h"
 #include "bsgraphics/bsgraphicsresourcecache.h"
+#include "bsgraphics/bsgraphicstypes.h"
+#include "bsgraphics/win32/bsd3dresourcecreator.h"
 #include "bsgraphics/win32/bsgraphicsrenderer_win32.h"
 #include "bsgraphics/win32/directxtex/directxtex.h"
 #include "bsmain/bsiostream.h"
@@ -43,6 +59,13 @@ class __declspec(dllexport) BSCriticalSection;
 #include "gamebryo/corelibs/nimain/bsgeometrysegmentdata.h"
 #include "gamebryo/corelibs/nimain/nipoint4.h"
 #include "sdk/nvidia/include/gfsdk_ssao.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template void BSTHashMapBase<BSTHashMapTraits<unsigned __int64, ID3D11InputLayout *, BSTDefaultScatterTable<unsigned __int64, ID3D11InputLayout *>>>::ClearEach<BSContainer::HashMapDeleter<unsigned __int64, ID3D11InputLayout *>>(BSContainer::HashMapDeleter<unsigned __int64, ID3D11InputLayout *> &, bool);
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, ID3D11InputLayout *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, ID3D11InputLayout *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ClearEachImpl<BSContainer::HashMapDeleter<unsigned __int64, ID3D11InputLayout *>>(BSContainer::HashMapDeleter<unsigned __int64, ID3D11InputLayout *> &, bool);
@@ -96,6 +119,8 @@ template BSTIOStream::TIStream<BSIOStreamTraits> & BSTIOStream::TIStream<BSIOStr
 template bool BSTObjectArena<BSGraphics::StructuredBuffer *, BSTObjectArenaHeapAlloc, 128>::Iterator::operator==(BSTObjectArena<BSGraphics::StructuredBuffer *, BSTObjectArenaHeapAlloc, 128>::Iterator const &) const;
 template bool BSTObjectArena<BSGraphics::StructuredBuffer *, BSTObjectArenaHeapAlloc, 128>::Iterator::operator!=(BSTObjectArena<BSGraphics::StructuredBuffer *, BSTObjectArenaHeapAlloc, 128>::Iterator const &) const;
 template BSGraphics::TriShape *const & BSTArray<BSGraphics::TriShape *, BSScrapArrayAllocator>::operator[](unsigned int) const;
+template BSGraphics::StructuredBuffer *& BSTObjectArena<BSGraphics::StructuredBuffer *, BSTObjectArenaHeapAlloc, 128>::Iterator::operator*();
+template BSTObjectArena<BSGraphics::StructuredBuffer *, BSTObjectArenaHeapAlloc, 128>::Iterator & BSTObjectArena<BSGraphics::StructuredBuffer *, BSTObjectArenaHeapAlloc, 128>::Iterator::operator++();
 template unsigned int BSTObjectArena<BSGraphics::StructuredBuffer *, BSTObjectArenaHeapAlloc, 128>::Add(BSGraphics::StructuredBuffer *const &);
 template void BSTLocklessQueue::PtrMultiProdCons<unsigned int, 4, 0>::Add(unsigned int *);
 template void BSTLocklessQueue::PtrMultiProdCons<unsigned int, 256, 0>::Add(unsigned int *);
@@ -141,6 +166,9 @@ template void BSGraphics::ResourceCache<BSGraphics::TriShapeDataAccess>::Free(BS
 template void BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<unsigned int, 4, 0>, unsigned int, 2, 0>::FreeObject(unsigned int *);
 template void BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<unsigned int, 256, 0>, unsigned int, 128, 0>::FreeObject(unsigned int *);
 template void BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<unsigned int, 32, 0>, unsigned int, 16, 0>::FreeObject(unsigned int *);
+template BSGraphics::DynamicTriShape * BSGraphics::ResourceCache<BSGraphics::DynamicTriShape>::Get() const;
+template BSGraphics::LineShape * BSGraphics::ResourceCache<BSGraphics::LineShape>::Get() const;
+template BSGraphics::TriShape * BSGraphics::ResourceCache<BSGraphics::TriShape>::Get() const;
 template BSGraphics::TriShapeDataAccess * BSGraphics::ResourceCache<BSGraphics::TriShapeDataAccess>::Get() const;
 template bool BSTHashMapBase<BSTHashMapTraits<unsigned __int64, ID3D11InputLayout *, BSTDefaultScatterTable<unsigned __int64, ID3D11InputLayout *>>>::GetAt(unsigned __int64 const &, ID3D11InputLayout *&) const;
 template BSTScatterTableEntry<unsigned __int64, ID3D11InputLayout *, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, ID3D11InputLayout *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, ID3D11InputLayout *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt(BSTScatterTableEntry<unsigned __int64, ID3D11InputLayout *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned __int64 const &) const;
@@ -182,6 +210,7 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, ID3D11
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, ID3D11InputLayout *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, ID3D11InputLayout *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
 template void BSTScatterTableDefaultKVStorage<unsigned __int64, ID3D11InputLayout *>::SetValue(ID3D11InputLayout *const &);
 template void BSTScatterTableEntry<unsigned __int64, ID3D11InputLayout *, ::BSTScatterTableDefaultKVStorage>::SetValue(ID3D11InputLayout *const &);
+template struct Emit<void (BSD3DResourceCreator::StructuredBufferCreationRequest::*)(unsigned int, unsigned int, bool, bool, bool), &BSD3DResourceCreator::StructuredBufferCreationRequest::Setup>;
 template void BSGraphics::ResourceCache<BSGraphics::DynamicLineShape>::Shutdown();
 template void BSGraphics::ResourceCache<BSGraphics::DynamicTriShape>::Shutdown();
 template void BSGraphics::ResourceCache<BSGraphics::LineShape>::Shutdown();

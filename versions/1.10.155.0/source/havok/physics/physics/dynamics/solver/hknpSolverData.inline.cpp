@@ -10,10 +10,12 @@ class __declspec(dllexport) hknpSolverData;
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
+#include "havok/physics/physics/dynamics/simulation/deactivation/hknpcollisionpair.h"
 #include "havok/physics/physics/dynamics/solver/hknpsolverdata.h"
 #include "havok/physics/physics/dynamics/solver/mxjacobiansorter/hknpmxjacobiansorter.h"
 #include "havok/physics/physics/dynamics/world/commands/hknpinternalcommands.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/container/blockstream/hkblockstream.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkhandle.h"
 #include "havok/source/common/base/types/hkrefptr.h"
@@ -23,6 +25,8 @@ class __declspec(dllexport) hknpSolverData;
 #include "havok/source/physics/physics/dynamics/solver/hknpconstraintsolver.h"
 #include "havok/source/physics/physics/dynamics/world/grid/hknpgrid.h"
 
+template void hkArrayUtil::construct<hknpSolverData::ThreadData>(hknpSolverData::ThreadData *, int, hkTrait::TraitBool<0>);
+template void hkArrayUtil::destruct<hknpSolverData::ThreadData>(hknpSolverData::ThreadData *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hknpCsAtomJacRange>(hknpCsAtomJacRange *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hknpCsContactJacRange>(hknpCsContactJacRange *, int, hkTrait::TraitBool<0>);
 template hkArray<hknpSolverData::ThreadData, hkContainerHeapAllocator>::hkArray();
@@ -31,26 +35,39 @@ template hkArray<hknpCsContactJacRange, hkContainerHeapAllocator>::hkArray();
 template hkArrayBase<hknpSolverData::ThreadData>::hkArrayBase();
 template hkArrayBase<hknpCsAtomJacRange>::hkArrayBase();
 template hkArrayBase<hknpCsContactJacRange>::hkArrayBase();
+template hkBlockStream<unsigned char>::hkBlockStream();
+template hkBlockStream<hknpCollisionPair>::hkBlockStream();
 template hkEnum<hkpConstraintData::ConstraintType, unsigned char>::hkEnum();
 template hkFlags<hknpConstraint::FlagsEnum, unsigned char>::hkFlags();
 template hkRefPtr<hkpConstraintData>::hkRefPtr();
+template hkArray<hknpSolverData::ThreadData, hkContainerHeapAllocator>::~hkArray();
 template hkArray<hknpCsAtomJacRange, hkContainerHeapAllocator>::~hkArray();
 template hkArray<hknpCsContactJacRange, hkContainerHeapAllocator>::~hkArray();
 template hkArrayBase<hknpSolverData::ThreadData>::~hkArrayBase();
 template hkArrayBase<hknpCsAtomJacRange>::~hkArrayBase();
 template hkArrayBase<hknpCsContactJacRange>::~hkArrayBase();
+template hkBlockStream<hknpCollisionPair>::~hkBlockStream();
 template hknpGrid<hknpCsAtomJacRange>::~hknpGrid();
 template hknpGrid<hknpCsContactJacRange>::~hknpGrid();
 template bool hkHandle<unsigned short, 65535, hknpImmediateConstraintIdDiscriminant>::operator==(hkHandle<unsigned short, 65535, hknpImmediateConstraintIdDiscriminant>) const;
+template void hkArrayBase<hknpSolverData::ThreadData>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hknpCsAtomJacRange>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hknpCsContactJacRange>::_clearAndDeallocate(hkMemoryAllocator &);
 template hkResult hkArrayBase<hknpSolverData::ThreadData>::_reserve(hkMemoryAllocator &, int);
 template hkResult hkArrayBase<hknpCsAtomJacRange>::_reserve(hkMemoryAllocator &, int);
 template hkResult hkArrayBase<hknpCsContactJacRange>::_reserve(hkMemoryAllocator &, int);
+template void hkArrayBase<hknpSolverData::ThreadData>::_setSize(hkMemoryAllocator &, int);
+template void hkArrayBase<hknpSolverData::ThreadData>::clear();
 template void hkArrayBase<hknpCsAtomJacRange>::clear();
 template void hkArrayBase<hknpCsContactJacRange>::clear();
+template void hkArray<hknpSolverData::ThreadData, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArray<hknpCsAtomJacRange, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArray<hknpCsContactJacRange, hkContainerHeapAllocator>::clearAndDeallocate();
 template int hkArrayBase<hknpSolverData::ThreadData>::getCapacity() const;
 template int hkArrayBase<hknpCsAtomJacRange>::getCapacity() const;
 template int hkArrayBase<hknpCsContactJacRange>::getCapacity() const;
+template void hkArray<hknpSolverData::ThreadData, hkContainerHeapAllocator>::setSize(int);
+
+#ifdef BETAVERSION
+unsigned char (*phkMath_max2_unsigned_char_unsigned_char)(unsigned char, unsigned char) = &hkMath::max2<unsigned char, unsigned char>;
+#endif

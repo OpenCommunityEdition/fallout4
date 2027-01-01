@@ -1,5 +1,12 @@
 #include "bsmain/xinisetting.h"
+#include "game/ai/playercharacter.h"
+#include "game/interface/menus/lockpickingmenu.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/misc/xgamesetting.h"
+#include "shared/tesforms/objects/tesobjectmisc.h"
+
+extern TESObjectMISC *pLockpick;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 SettingT<INISettingCollection> fPickRotationSpeed("fPickRotationSpeed:Interface", 400.0f);
 SettingT<INISettingCollection> fPickMouseRotationSpeed("fPickMouseRotationSpeed:Interface", 15.0f);
@@ -22,3 +29,7 @@ SettingT<INISettingCollection> fLockpickMenuLightDiffuseY("fLockpickMenuLightDif
 SettingT<INISettingCollection> fLockpickMenuLightDiffuseZ("fLockpickMenuLightDiffuseZ:Interface", 0.9f);
 SettingT<INISettingCollection> fLockpickMenuLightRadius("fLockpickMenuLightRadius:Interface", 480.0f);
 SettingT<INISettingCollection> fLockpickingBrightness("fLockpickingBrightness:Interface", 2.5f);
+
+unsigned int LockpickingMenu::GetNumLockpicks() {
+    return pPlayer->GetInventoryObjectCount(pLockpick);
+}

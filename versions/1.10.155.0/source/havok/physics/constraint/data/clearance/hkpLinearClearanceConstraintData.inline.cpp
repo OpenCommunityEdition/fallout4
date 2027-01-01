@@ -5,6 +5,9 @@ class __declspec(dllexport) hkpLinearClearanceConstraintData;
 #endif
 
 #include "havok/source/physics/constraint/data/clearance/hkplinearclearanceconstraintdata.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -14,3 +17,7 @@ template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template struct Emit<int (hkpLinearClearanceConstraintData::Atoms::*)() const, &hkpLinearClearanceConstraintData::Atoms::getSizeOfAllAtoms>;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+#endif

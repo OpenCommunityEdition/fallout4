@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Render_Sync.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace Render { class __declspec(dllexport) Fence; } }
+
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_list.h"
@@ -17,11 +19,15 @@ template Scaleform::Ptr<Scaleform::Render::Fence>::Ptr(Scaleform::Ptr<Scaleform:
 template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Ptr<Scaleform::Render::Fence>, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::Render::Fence>, 2>, Scaleform::ArrayConstPolicy<128, 64, 1>>>::Iterator::Iterator(Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Ptr<Scaleform::Render::Fence>, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::Render::Fence>, 2>, Scaleform::ArrayConstPolicy<128, 64, 1>>> *, __int64);
 template bool Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Ptr<Scaleform::Render::Fence>, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::Render::Fence>, 2>, Scaleform::ArrayConstPolicy<128, 64, 1>>>::Iterator::operator!=(Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Ptr<Scaleform::Render::Fence>, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::Render::Fence>, 2>, Scaleform::ArrayConstPolicy<128, 64, 1>>>::Iterator const &) const;
 template Scaleform::Ptr<Scaleform::Render::Fence> & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Ptr<Scaleform::Render::Fence>, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::Render::Fence>, 2>, Scaleform::ArrayConstPolicy<128, 64, 1>>>::operator[](unsigned __int64);
+template Scaleform::Ptr<Scaleform::Render::Fence> & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Ptr<Scaleform::Render::Fence>, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::Render::Fence>, 2>, Scaleform::ArrayConstPolicy<128, 64, 1>>>::Iterator::operator*() const;
+template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Ptr<Scaleform::Render::Fence>, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::Render::Fence>, 2>, Scaleform::ArrayConstPolicy<128, 64, 1>>>::Iterator & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Ptr<Scaleform::Render::Fence>, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::Render::Fence>, 2>, Scaleform::ArrayConstPolicy<128, 64, 1>>>::Iterator::operator++();
+template Scaleform::Render::Fence * Scaleform::ListAllocBase<Scaleform::Render::Fence, 127, Scaleform::AllocatorLH<Scaleform::Render::Fence, 2>>::Alloc();
 template Scaleform::Render::FenceImpl * Scaleform::ListAllocBase<Scaleform::Render::FenceImpl, 127, Scaleform::AllocatorLH_POD<Scaleform::Render::FenceImpl, 2>>::Alloc();
 template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Ptr<Scaleform::Render::Fence>, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::Render::Fence>, 2>, Scaleform::ArrayConstPolicy<128, 64, 1>>>::Iterator Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Ptr<Scaleform::Render::Fence>, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::Render::Fence>, 2>, Scaleform::ArrayConstPolicy<128, 64, 1>>>::Begin();
 template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Ptr<Scaleform::Render::Fence>, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::Render::Fence>, 2>, Scaleform::ArrayConstPolicy<128, 64, 1>>>::Clear();
 template void Scaleform::ConstructorMov<Scaleform::Ptr<Scaleform::Render::Fence>>::Construct(void *);
 template void Scaleform::ConstructorMov<Scaleform::Ptr<Scaleform::Render::Fence>>::Construct(void *, Scaleform::Ptr<Scaleform::Render::Fence> const &);
+template void Scaleform::ConstructorMov<Scaleform::Render::Fence>::Construct(void *);
 template void Scaleform::ConstructorPOD<Scaleform::Render::FenceImpl>::Construct(void *);
 template void Scaleform::ConstructorMov<Scaleform::Ptr<Scaleform::Render::Fence>>::ConstructArray(void *, unsigned __int64);
 template void Scaleform::ConstructorMov<Scaleform::Ptr<Scaleform::Render::Fence>>::Destruct(Scaleform::Ptr<Scaleform::Render::Fence> *);

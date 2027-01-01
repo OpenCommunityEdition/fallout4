@@ -1914,30 +1914,6 @@ namespace Scaleform
 }
 }   // namespace f4m_142266c00
 
-// @f4 0x142266c30
-// Scaleform::Render::ShapeMeshProvider::GetShapeData   render_shapemeshprovider.h:161
-namespace f4m_142266c40 {
-struct Record_142266c40
-{
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    unsigned __int64 unk40;
-    unsigned __int64 unk48;
-    unsigned __int64 unk50;
-    unsigned __int64 value;
-};
-unsigned __int64 Render_ShapeMeshProvider_GetShapeData(const Record_142266c40* record)
-{
-    return record->value;
-}
-}   // namespace f4m_142266c40
-
 // @f4 0x142266c50
 // Scaleform::Render::ShapeDataPacked<Scaleform::ArrayDH<unsigned char,2,Scaleform::ArrayDefaultPolicy> >::GetStartingPos   render_shapedatapacked.h:457
 namespace f4m_142266c60 {

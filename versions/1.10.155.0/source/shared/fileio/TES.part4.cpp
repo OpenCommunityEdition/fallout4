@@ -5,13 +5,6 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 
-// @f4 0x14010a010
-// TESWorldSpace::GetWaterEnvMapName   tesworldspace.h:265
-namespace f4m_14010a020 {
-struct Obj { char m_pad[1]; };
-Obj* TESWorldSpace_GetWaterEnvMapName(Obj* self) { return (Obj*)((char*)self + 0x250); }
-}   // namespace f4m_14010a020
-
 // @f4 0x14010a020
 // Sky::GetWindAngle   sky.h:492
 namespace f4m_14010a030 {

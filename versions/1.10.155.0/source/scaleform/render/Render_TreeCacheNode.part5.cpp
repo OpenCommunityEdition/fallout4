@@ -1107,21 +1107,6 @@ uint64_t* CopyQword0To0And8To8(const uint64_t* src, uint64_t* dest) {
 }
 }   // namespace f4m_142360df0
 
-// @f4 0x142360e00
-// Scaleform::Render::BundleEntryRange::GetLast   render_bundle.h:456
-namespace f4m_142360e10 {
-// Node of the singly linked list this getter walks.
-struct ListNode {
-    uint64_t unk00;  // 0x00
-    void*    next;   // 0x08
-};
-
-void* Render_BundleEntryRange_GetLast(ListNode* node)
-{
-    return node->next;
-}
-}   // namespace f4m_142360e10
-
 // @f4 0x142360e10
 // Scaleform::Render::BundleEntryRange::GetLength   render_bundle.h:454
 namespace f4m_142360e20 {
@@ -1138,28 +1123,6 @@ unsigned int Render_BundleEntryRange_GetLength(Unk142360E20* obj) {
     return (unsigned int)obj->flags & 0x7FFFFFFFu;
 }
 }   // namespace f4m_142360e20
-
-// @f4 0x142360e20
-// Scaleform::Render::TreeCacheNode::GetMask   render_treecachenode.h:278
-namespace f4m_142360e30 {
-// Object holding a pointer-sized entry at 0x40.
-struct Holder40 {
-    uint64_t unk00;  // 0x00
-    uint64_t unk08;  // 0x08
-    uint64_t unk10;  // 0x10
-    uint64_t unk18;  // 0x18
-    uint64_t unk20;  // 0x20
-    uint64_t unk28;  // 0x28
-    uint64_t unk30;  // 0x30
-    uint64_t unk38;  // 0x38
-    void*    entry;  // 0x40
-};
-
-void* Render_TreeCacheNode_GetMask(Holder40* object)
-{
-    return object->entry;
-}
-}   // namespace f4m_142360e30
 
 // @f4 0x142360e30
 // Scaleform::Render::TransformArgs::GetMatrix3D   render_treecachenode.h:159
@@ -1227,22 +1190,6 @@ void* Render_TreeCacheNode_GetMatrixPool(Owner_142360fa0* self)
     return self->block + 0xd48;
 }
 }   // namespace f4m_142360fa0
-
-// @f4 0x142360fa0
-// Scaleform::Render::TreeCacheContainer::GetNode   render_treecachenode.h:447
-namespace f4m_142360fb0 {
-struct Getter142360fb0 {
-    void* f00;
-    void* f08;
-    void* f10;
-    void* f18;
-    void* value20;
-};
-
-void* Render_TreeCacheContainer_GetNode(Getter142360fb0* self) {
-    return self->value20;
-}
-}   // namespace f4m_142360fb0
 
 // @f4 0x142360fb0
 // Scaleform::Render::TreeCacheContainer::GetNodeData   render_treecachenode.h:448
@@ -2463,24 +2410,6 @@ void Render_TreeCacheNode_HandleRemoveNode(uint64_t arg1)
 }
 }   // namespace f4m_142361b40
 
-// @f4 0x142361b50
-// Scaleform::Render::TreeCacheNode::HasMask   render_treecachenode.h:277
-namespace f4m_142361b60 {
-struct Object_142361b60
-{
-    bool Render_TreeCacheNode_HasMask() const;
-
-    uint8_t unk00[0x40];
-    void* value; // 0x40
-};
-
-// Compares the field with zero.
-bool Object_142361b60::Render_TreeCacheNode_HasMask() const
-{
-    return value != NULL;
-}
-}   // namespace f4m_142361b60
-
 // @f4 0x142361ba0
 // Scaleform::Render::Rect<float>::IntersectRect   render_types2d.h:754
 namespace f4m_142361bb0 {
@@ -2709,15 +2638,6 @@ bool Render_TreeCacheContainer_IsPatternChainValid(const void* self)
     return *reinterpret_cast<const uint32_t*>(static_cast<const unsigned char*>(self) + 0x90) != 0x80000000u;
 }
 }   // namespace f4m_142361e60
-
-// @f4 0x142361e60
-// Scaleform::Render::BundleEntryRange::IsValid   render_bundle.h:452
-namespace f4m_142361e70 {
-bool Render_BundleEntryRange_IsValid(const void* self)
-{
-    return *reinterpret_cast<const uint32_t*>(static_cast<const unsigned char*>(self) + 0x10) != 0x80000000u;
-}
-}   // namespace f4m_142361e70
 
 // @f4 0x142361ee0
 // Scaleform::Render::SortKey::MatchSingleItemOverlap   render_bundle.h:289
@@ -3641,15 +3561,6 @@ void Render_TreeCacheContainer_forceUpdateImages(Object* object)
     }
 }
 }   // namespace f4m_142364920
-
-// @f4 0x142364950
-// Scaleform::Render::TreeCacheNode::forceUpdateImages   render_treecachenode.h:421
-namespace f4m_142364960 {
-// Does nothing (an empty override or callback).
-void Render_TreeCacheNode_forceUpdateImages()
-{
-}
-}   // namespace f4m_142364960
 
 // @f4 0x142364960
 // Scaleform::Render::DepthUpdateArrayPOD<Scaleform::Render::TreeCacheNode *>::grow   render_containers.h:1044

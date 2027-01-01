@@ -1,11 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSCompoundFrustum.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSOcclusionPlane;
 class __declspec(dllexport) BSOcclusionBox;
 class __declspec(dllexport) BSCompoundFrustum;
 
 #include "bscore/bstarray.h"
 #include "bsmain/bscompoundfrustum.h"
 #include "bsmain/bsocclusionbox.h"
+#include "bsmain/bsocclusionplane.h"
 #include "gamebryo/corelibs/nimain/nifrustumplanes.h"
 
 template BSTArray<BSCompoundFrustum::FunctionOp, BSTArrayHeapAllocator>::BSTArray();

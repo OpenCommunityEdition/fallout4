@@ -340,37 +340,6 @@ extern "C" NiIntegersExtraData_141bc49b0* BSWArray_scalar_deleting_destructor(Ni
 }
 }   // namespace f4m_141cfcfc0
 
-// @f4 0x141cfd030
-// BSWArray::GetRTTI   bswarray.h:43
-namespace f4m_141cfd040 {
-class NiRTTI;
-class BSWArray;
-extern const NiRTTI BSWArray_ms_RTTI;
-
-// src: RTTI identifies the receiver of BSWArray_GetRTTI_f. The modding community identifies slot 2 as GetRTTI.
-const NiRTTI* BSWArray_GetRTTI(const BSWArray*)
-{
-    return &BSWArray_ms_RTTI;
-}
-}   // namespace f4m_141cfd040
-
-// @f4 0x141cfd040
-// BSWArray::Tag   bswarray.h:55
-namespace f4m_141cfd050 {
-extern char BSWArray_TagS;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSWArray_Tag() const;
-};
-
-const void* BGSProcedureRangeExecState::BSWArray_Tag() const
-{
-    return &BSWArray_TagS;
-}
-}   // namespace f4m_141cfd050
-
 // @f4 0x142af5900
 // `dynamic initializer for 'BSWArray::TagS''   bswarray.cpp:29
 namespace f4m_142af5910 {

@@ -40,6 +40,12 @@ template bool BSTArrayConstIterator<ControlMap::LinkedMapping>::operator!=(BSTAr
 template bool BSTArrayConstIterator<UserEvents::INPUT_CONTEXT_ID>::operator!=(BSTArrayConstIterator<UserEvents::INPUT_CONTEXT_ID> const &) const;
 template ControlMap::UserEventMapping & BSTArray<ControlMap::UserEventMapping, BSTArrayHeapAllocator>::operator[](unsigned int);
 template ControlMap::UserEventMapping const & BSTArray<ControlMap::UserEventMapping, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template UserEvents::INPUT_CONTEXT_ID const & BSTArrayConstIterator<UserEvents::INPUT_CONTEXT_ID>::operator*() const;
+template ControlMap::LinkedMapping & BSTArrayIterator<ControlMap::LinkedMapping>::operator*() const;
+template UserEvents::INPUT_CONTEXT_ID & BSTArrayIterator<UserEvents::INPUT_CONTEXT_ID>::operator*() const;
+template BSTArrayIterator<ControlMap::LinkedMapping> & BSTArrayIterator<ControlMap::LinkedMapping>::operator++();
+template BSTArrayConstIterator<UserEvents::INPUT_CONTEXT_ID> & BSTArrayConstIterator<UserEvents::INPUT_CONTEXT_ID>::operator--();
+template BSTArrayIterator<UserEvents::INPUT_CONTEXT_ID> & BSTArrayIterator<UserEvents::INPUT_CONTEXT_ID>::operator--();
 template unsigned int BSTArray<ControlMap::LinkedMapping, BSTArrayHeapAllocator>::Add(ControlMap::LinkedMapping const &);
 template unsigned int BSTArray<UserEvents::INPUT_CONTEXT_ID, BSTArrayHeapAllocator>::Add(UserEvents::INPUT_CONTEXT_ID const &);
 template unsigned int BSTArray<ControlMap::LinkedMapping, BSTArrayHeapAllocator>::AddUninitialized();

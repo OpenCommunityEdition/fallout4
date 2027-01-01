@@ -186,26 +186,6 @@ void NiPSysFieldMaxDistanceCtlr::NiPSysFieldMaxDistanceCtlr_SetTargetFloatValue(
 }
 }   // namespace f4m_141c72690
 
-// @f4 0x141c72740
-// NiPSysFieldModifier::SetMaxDistance   nipsysfieldmodifier.inl:61
-namespace f4m_141c72750 {
-// Stand-in for the object whose tracked value and its square are cached.
-// src: reasoned from the accessed field offsets (0x44 / 0x48).
-struct ValueCache {
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint32_t unk40;   // +0x40
-    float value;      // +0x44: last assigned value
-    float squared;    // +0x48: square of the last value
-};
-
-// Stores the value and caches its square.  src: NiPSysFieldModifier_SetMaxDistance (address).
-void NiPSysFieldModifier_SetMaxDistance(ValueCache* self, float value)
-{
-    self->value = value;
-    self->squared = value * value;
-}
-}   // namespace f4m_141c72750
-
 // @f4 0x142af3690
 // `dynamic initializer for 'NiPSysFieldMaxDistanceCtlr::ms_RTTI''   nipsysfieldmaxdistancectlr.cpp:20
 namespace f4m_142af36a0 {

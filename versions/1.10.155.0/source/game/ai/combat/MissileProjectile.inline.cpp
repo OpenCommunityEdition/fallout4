@@ -31,6 +31,8 @@ template BSTArrayIterator<Projectile::ImpactData>::~BSTArrayIterator();
 template bool NiPointer<bhkNPCollisionObject>::operator==(bhkNPCollisionObject *) const;
 template bool BSTArrayConstIterator<Projectile::ImpactData>::operator!=(BSTArrayConstIterator<Projectile::ImpactData> const &) const;
 template Projectile::ImpactData const & BSTArray<Projectile::ImpactData, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template Projectile::ImpactData & BSTArrayIterator<Projectile::ImpactData>::operator*() const;
+template BSTArrayIterator<Projectile::ImpactData> & BSTArrayIterator<Projectile::ImpactData>::operator++();
 template Projectile::ImpactData & BSTArray<Projectile::ImpactData, BSTArrayHeapAllocator>::GetLast();
 template struct Emit<const NiPointer<NiAVObject> & (Projectile::*)() const, &Projectile::QTargetLimbObj>;
 template BSTArrayIterator<Projectile::ImpactData> BSTArray<Projectile::ImpactData, BSTArrayHeapAllocator>::begin();

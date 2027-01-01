@@ -3790,30 +3790,6 @@ void* GFx_ResourceDataNode_scalar_deleting_destructor(Object* apArg1, int apArg2
 }
 }   // namespace f4m_1421f6040
 
-// @f4 0x1421f6070
-// Scaleform::GFx::ResourceReport::`scalar deleting destructor'
-namespace f4m_1421f6080 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142eca058[];
-void op_delete(Object*, unsigned char);
-
-void* GFx_ResourceReport_scalar_deleting_destructor(Object* apArg1, unsigned char apArg2)
-{
-    apArg1->m0 = DAT_142eca058;
-    if ((apArg2 & 1) != 0)
-    {
-        op_delete(apArg1, apArg2);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1421f6080
-
 // @f4 0x1421f60a0
 // Scaleform::GFx::MovieDef::ResourceVisitor::`scalar deleting destructor'
 namespace f4m_1421f60b0 {
@@ -7864,18 +7840,6 @@ namespace Scaleform {
 
 }
 }   // namespace f4m_1421fb600
-
-// @f4 0x1421fb630
-// Scaleform::GFx::ResourceReport::GetResourceName   gfx_resource.h:489
-namespace f4m_1421fb640 {
-void Scaleform_String_ctor_2(void*, void*);
-
-void* GFx_ResourceReport_GetResourceName(void* apArg1, void* apArg2)
-{
-    Scaleform_String_ctor_2(apArg2, apArg2);
-    return apArg2;
-}
-}   // namespace f4m_1421fb640
 
 // @f4 0x1421fb650
 // Scaleform::GFx::MovieDataDef::GetResourceReport   gfx_moviedef.h:945

@@ -854,64 +854,6 @@ void SaveCachedActorValues_f(BGSSaveFormBuffer* apSaveGameBuffer, BSTArray<Cache
 }
 }   // namespace f4m_140e92750
 
-// @f4 0x140e92970
-// BSTArray<CachedValueData,BSTArrayHeapAllocator>::SetSize   bstarray.inl:380
-namespace f4m_140e92980 {
-// src: PC_PDB_2019 0x140e92980
-// BSTArray<CachedValueData, BSTArrayHeapAllocator>::SetSize
-
-struct CachedValueData {
-    float value;
-    bool dirty;
-    CachedValueData() : value(0), dirty(true) {}
-};
-
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, unsigned int auiCount, unsigned int auiItemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, unsigned int auiNewCount, unsigned int auiCopyCount,
-                   unsigned int auiGapIndex, unsigned int auiGapSize, unsigned int auiItemSize);
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool SetSize(unsigned int aiNewSize);
-
-private:
-    void DestructItems(const unsigned int& auiStart, unsigned int auiCount) {}
-    void ConstructDefaultItems(unsigned int start, unsigned int count) {
-        T* current = static_cast<T*>(data) + start;
-        for (unsigned index = 0; index < count; ++index, ++current)
-            new (current) T;
-    }
-};
-
-template <>
-bool BSTArray<CachedValueData, BSTArrayHeapAllocator>::SetSize(unsigned int aiNewSize) {
-    bool bResult = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            DestructItems(0, size);
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bResult = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0)
-            bResult = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(CachedValueData));
-        else
-            bResult = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(CachedValueData));
-        if (bResult)
-            ConstructDefaultItems(size, aiNewSize - size);
-    } else if (aiNewSize < size) {
-        DestructItems(aiNewSize, size - aiNewSize);
-    } else {
-        ConstructDefaultItems(size, aiNewSize - size);
-    }
-    if (bResult)
-        size = aiNewSize;
-    return bResult;
-}
-}   // namespace f4m_140e92980
-
 // @f4 0x142aa9660
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
 namespace f4m_142aa9670 {

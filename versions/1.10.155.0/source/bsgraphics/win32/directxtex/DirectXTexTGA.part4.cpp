@@ -1370,15 +1370,3 @@ void DirectX_Copy24bppScanline(void* pDestination, size_t outSize, const void* p
     }
 }
 }   // namespace f4m_141d3cd90
-
-// @f4 0x141d3cdf0
-// DirectX::Blob::~Blob   directxtex.h:222
-namespace f4m_141d3ce00 {
-void DirectX_Blob_Release();
-
-void DirectX_Blob_dtor(void)
-{
-    DirectX_Blob_Release();
-    return;
-}
-}   // namespace f4m_141d3ce00

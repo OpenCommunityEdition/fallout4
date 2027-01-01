@@ -219,7 +219,6 @@
 "?TESBoundObject_GetBoundMax@Object@f4m_140325130@@QEAA?AUResult@2@XZ": "?GetBoundMax@TESBoundObject@@QEBA?AVNiPoint3@@XZ",
 "?TESBoundObject_GetBoundMin@Source@f4m_1403250f0@@QEBA?AUFloat3@2@XZ": "?GetBoundMin@TESBoundObject@@QEBA?AVNiPoint3@@XZ",
 "?TESBoundObject_GetLODObjectExists@f4m_140325830@@YAPEAUMesh@1@PEAVTESForm@1@@Z": "?GetLODObjectExists@TESBoundObject@@QEAA_N_N@Z",
-"?TESBoundObject_GetPropertyBridge@f4m_140327660@@YAXPEAUFormHolder@1@@Z": "?GetPropertyBridge@TESBoundObject@@QEBAPEBVBridgeI@Property@BGSMod@@XZ",
 "?TESBoundObject_GetSoundForTag@f4m_1403252a0@@YAXPEAUObject@1@@Z": "?GetSoundForTag@TESBoundObject@@UEBAPEAVBGSSoundDescriptorForm@@AEBVBSFixedString@@@Z",
 "?TESBoundObject_GetSoundTagComponent@f4m_140325290@@YAPEAXPEAUUnkObject@1@@Z": "?GetSoundTagComponent@TESBoundObject@@UEAAPEAVBGSSoundTagComponent@@XZ",
 "?TESBoundObject_LoadObjectBound@f4m_140325220@@YAX_K0@Z": "?LoadObjectBound@TESBoundObject@@UEAAXPEAVTESFile@@@Z",

@@ -21,10 +21,12 @@ class __declspec(dllexport) BGSEncounterZone;
 #include "bscore/bstsingleton.h"
 #include "bscore/bstvalueevent.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandle.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/setting.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "game/ai/aiprocess.h"
+#include "game/ai/playercharacter.h"
 #include "game/ai/processlists.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/uimessagedata.h"
@@ -42,6 +44,14 @@ class __declspec(dllexport) BGSEncounterZone;
 #include "shared/tesforms/objects/tesobjectdoor.h"
 #include "shared/tesforms/world/bgsencounterzone.h"
 #include "shared/tesforms/world/tesobjectcell.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template void BSTArray<BSTEventSink<AutoLoadDoorRolloverEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<AutoLoadDoorRolloverEvent> *const &>(unsigned int, unsigned int, BSTEventSink<AutoLoadDoorRolloverEvent> *const &);
 template void BSTArray<BSTEventSink<ClearQuickContainerEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<ClearQuickContainerEvent> *const &>(unsigned int, unsigned int, BSTEventSink<ClearQuickContainerEvent> *const &);
@@ -129,6 +139,14 @@ template bool BSTArrayConstIterator<NiPointer<NiNode>>::operator!=(BSTArrayConst
 template BSTEventSink<AutoLoadDoorRolloverEvent> *const & BSTArray<BSTEventSink<AutoLoadDoorRolloverEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<ClearQuickContainerEvent> *const & BSTArray<BSTEventSink<ClearQuickContainerEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<DoorLockpick::Event> *const & BSTArray<BSTEventSink<DoorLockpick::Event> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<AutoLoadDoorRolloverEvent> *& BSTArrayIterator<BSTEventSink<AutoLoadDoorRolloverEvent> *>::operator*() const;
+template BSTEventSink<ClearQuickContainerEvent> *& BSTArrayIterator<BSTEventSink<ClearQuickContainerEvent> *>::operator*() const;
+template BSTEventSink<DoorLockpick::Event> *& BSTArrayIterator<BSTEventSink<DoorLockpick::Event> *>::operator*() const;
+template NiPointer<NiNode> & BSTArrayIterator<NiPointer<NiNode>>::operator*() const;
+template BSTArrayIterator<BSTEventSink<AutoLoadDoorRolloverEvent> *> & BSTArrayIterator<BSTEventSink<AutoLoadDoorRolloverEvent> *>::operator++();
+template BSTArrayIterator<BSTEventSink<ClearQuickContainerEvent> *> & BSTArrayIterator<BSTEventSink<ClearQuickContainerEvent> *>::operator++();
+template BSTArrayIterator<BSTEventSink<DoorLockpick::Event> *> & BSTArrayIterator<BSTEventSink<DoorLockpick::Event> *>::operator++();
+template BSTArrayIterator<NiPointer<NiNode>> & BSTArrayIterator<NiPointer<NiNode>>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<AutoLoadDoorRolloverEvent> *, BSTEventSink<AutoLoadDoorRolloverEvent> *>::operator()(BSTEventSink<AutoLoadDoorRolloverEvent> *const &, BSTEventSink<AutoLoadDoorRolloverEvent> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<ClearQuickContainerEvent> *, BSTEventSink<ClearQuickContainerEvent> *>::operator()(BSTEventSink<ClearQuickContainerEvent> *const &, BSTEventSink<ClearQuickContainerEvent> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<DoorLockpick::Event> *, BSTEventSink<DoorLockpick::Event> *>::operator()(BSTEventSink<DoorLockpick::Event> *const &, BSTEventSink<DoorLockpick::Event> *const &) const;
@@ -150,6 +168,7 @@ template void BSTArray<BSTEventSink<AutoLoadDoorRolloverEvent> *, BSTArrayHeapAl
 template void BSTArray<BSTEventSink<ClearQuickContainerEvent> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSTEventSink<DoorLockpick::Event> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTOptional<AutoLoadDoorRolloverData>::DestructValue();
+template struct Emit<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > (PlayerCharacter::*)() const, &PlayerCharacter::GetForceActivateRef>;
 template ENUM_FORM_ID ConcreteFormFactory<TESObjectDOOR, 32>::GetFormID() const;
 template char const * ConcreteFormFactory<TESObjectDOOR, 32>::GetFormName() const;
 template unsigned int BSTArray<TESForm *, BSTArrayHeapAllocator>::GetIndex(BSTArrayIterator<TESForm *>);

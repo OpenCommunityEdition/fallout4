@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for MoviePlayer_Win32.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace BSGraphics { class __declspec(dllexport) Renderer; }
+
 #include "bscore/bsautolock.h"
 #include "bscore/bstarray.h"
 #include "bsgraphics/bsgraphicsrenderer.h"

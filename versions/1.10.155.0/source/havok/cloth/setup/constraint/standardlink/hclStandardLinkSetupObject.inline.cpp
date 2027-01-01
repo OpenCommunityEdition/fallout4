@@ -6,6 +6,7 @@ class __declspec(dllexport) hclCompressibleLinkConstraintSetMx;
 #endif
 
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "havok/cloth/cloth/constraint/compressiblelink/hclcompressiblelinkconstraintset.h"
 #include "havok/cloth/cloth/constraint/compressiblelink/hclcompressiblelinkconstraintsetmx.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
@@ -17,6 +18,7 @@ class __declspec(dllexport) hclCompressibleLinkConstraintSetMx;
 #endif
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 template void hkArrayUtil::construct<hclCompressibleLinkConstraintSetMx::Batch>(hclCompressibleLinkConstraintSetMx::Batch *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hclCompressibleLinkConstraintSet::Link>(hclCompressibleLinkConstraintSet::Link *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hclCompressibleLinkConstraintSetMx::Single>(hclCompressibleLinkConstraintSetMx::Single *, int, hkTrait::TraitBool<0>);

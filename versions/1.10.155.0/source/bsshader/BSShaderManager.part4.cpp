@@ -1582,33 +1582,6 @@ uint32_t Unknown1427d7460Visitor::lambda_76939555_op_call(void* parameter0, Unkn
 }
 }   // namespace f4m_1427d7460
 
-// @f4 0x1427d7700
-// <lambda_641810c858c10da2179e6357064ae42b>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1427d7710 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_641810c8_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_1427d7710
-
-// @f4 0x1427d7720
-// <lambda_641810c858c10da2179e6357064ae42b>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1427d7730 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_641810c8(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1458d0800, apArg);
-	return true;
-}
-}   // namespace f4m_1427d7730
-
 // @f4 0x1427d79d0
 // BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64,BSTArray<BSGeometry *,BSTArrayHeapAllocator> *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned __int64>,BSTScatterT   bstscattertable.h:962
 namespace f4m_1427d79e0 {
@@ -1823,44 +1796,6 @@ int BSVisit_TraverseScenegraphGeometries_2(Object_1427d7e30* object, void* visit
     return result;
 }
 }   // namespace f4m_1427d7e30
-
-// @f4 0x1427d8660
-// NiPointer<BSShader>::operator=   nismartpointer.h:155
-namespace f4m_1427d8670 {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
-};
-
-struct RefCell42a {
-    RefCounted42a* held;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_op_assign_2(RefCell42a* self, RefCounted42a* next)
-{
-    RefCounted42a* prev = self->held;
-
-    if (prev != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
-        }
-        self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace f4m_1427d8670
 
 // @f4 0x1427d8710
 // DoAddToInstanceMap::operator()   bsshadermanager.cpp:1233
@@ -2291,20 +2226,6 @@ void* ImageSpaceManager_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_1427d8dd0
-
-// @f4 0x1427d98c0
-// BSEffectShaderProperty::SetExternalEmitColor   bseffectshaderproperty.h:277
-namespace f4m_1427d98d0 {
-uint64_t BSShaderProperty_SetFlag(uint64_t, uint32_t, bool);
-
-uint64_t BSEffectShaderProperty_SetExternalEmitColor(uint64_t arg1, uint64_t arg2)
-{
-    *reinterpret_cast<uint64_t*>(arg1 + 0x78) = arg2;
-    const uint64_t callResult1 = BSShaderProperty_SetFlag(arg1, 0x3e, arg2 == 0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x2c) = 0x7fffffff;
-    return callResult1;
-}
-}   // namespace f4m_1427d98d0
 
 // @f4 0x142b4ad70
 // `dynamic initializer for 'BSShaderManager::DirectionalAmbientColorsA''   bsshadermanager.cpp:305

@@ -1,6 +1,7 @@
 #include "gamebryo/corelibs/nianimation/bsfrustumfovcontroller.h"
 #include "gamebryo/corelibs/nianimation/nifloatinterpcontroller.h"
 #include "gamebryo/corelibs/nimain/nicamera.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nirtti.h"
@@ -12,7 +13,7 @@ BSFrustumFOVController::BSFrustumFOVController() {
 bool BSFrustumFOVController::InterpTargetIsCorrectType(NiObjectNET *pkTarget) const {
     if (!pkTarget)
         return false;
-    const NiRTTI * pkTmp = pkTarget->GetRTTI();
+    const NiRTTI *pkTmp = pkTarget->GetRTTI();
     while (pkTmp) {
         if (pkTmp == &NiCamera::ms_RTTI)
             return true;
@@ -21,9 +22,13 @@ bool BSFrustumFOVController::InterpTargetIsCorrectType(NiObjectNET *pkTarget) co
     return false;
 }
 
+void BSFrustumFOVController::CopyMembers(BSFrustumFOVController *pkDest, NiCloningProcess &kCloning) {
+    NiFloatInterpController::CopyMembers(pkDest, kCloning);
+}
+
 namespace CreateNS_BSFrustumFOVController {
 
-NiObject * Create() {
+NiObject *Create() {
     return BSFrustumFOVController::CreateObject();
 }
 

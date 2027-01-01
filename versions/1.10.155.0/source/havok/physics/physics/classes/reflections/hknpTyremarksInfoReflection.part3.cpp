@@ -136,20 +136,6 @@ void* getVtablehknpTyremarksWheel_f()
 }
 }   // namespace f4m_141e07230
 
-// @f4 0x141e07290
-// hknpTyremarkPoint::hknpTyremarkPoint   hknptyremarksinfo.h:36
-namespace f4m_141e072a0 {
-struct Obj_141e072a0
-{
-    void* hknpTyremarkPoint_ctor();
-};
-
-void* Obj_141e072a0::hknpTyremarkPoint_ctor()
-{
-    return this;
-}
-}   // namespace f4m_141e072a0
-
 // @f4 0x141e072a0
 // hknpTyremarksInfo::hknpTyremarksInfo   hknptyremarksinfo.h:104
 namespace f4m_141e072b0 {

@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for NavMeshObstacleCoverManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSNavmeshCoverEdge;
 class __declspec(dllexport) BSPathingStreamRead;
 class __declspec(dllexport) PathingStreamMasterFileRead;
 
@@ -10,6 +11,7 @@ class __declspec(dllexport) PathingStreamMasterFileRead;
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bstarrayptr.h"
+#include "bspathfinding/bsnavmeshcoveredge.h"
 #include "bspathfinding/bsnavmeshobstacledata.h"
 #include "bspathfinding/bspathingstream.h"
 #include "bsresource/bsresourceentrydb.h"
@@ -56,6 +58,8 @@ template NiPointer<BSNavmeshObstacleCoverDataArray>::~NiPointer();
 template NiPointer<BSNavmeshObstacleCoverDataArray> & NiPointer<BSNavmeshObstacleCoverDataArray>::operator=(NiPointer<BSNavmeshObstacleCoverDataArray> const &);
 template NiPointer<BSNavmeshObstacleCoverDataArray> & NiPointer<BSNavmeshObstacleCoverDataArray>::operator=(BSNavmeshObstacleCoverDataArray *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, NiPointer<BSNavmeshObstacleCoverDataArray>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiPointer<BSNavmeshObstacleCoverDataArray>, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(NiPointer<BSNavmeshObstacleCoverDataArray> const &);
+template BSNavmeshObstacleCoverData * NiPointer<BSNavmeshObstacleCoverData>::operator->() const;
+template BSNavmeshObstacleCoverDataArray * NiPointer<BSNavmeshObstacleCoverDataArray>::operator->() const;
 template BSNavmeshObstacleCoverData * NiPointer<BSNavmeshObstacleCoverData>::Acquire(BSNavmeshObstacleCoverData *);
 template BSNavmeshObstacleCoverDataArray * NiPointer<BSNavmeshObstacleCoverDataArray>::Acquire(BSNavmeshObstacleCoverDataArray *);
 template unsigned int BSTArray<NiPointer<BSNavmeshObstacleCoverData>, BSTArrayHeapAllocator>::AddUninitialized();
@@ -108,6 +112,11 @@ template NiPointer<BSNavmeshObstacleData>::~NiPointer();
 template NiPointer<BSNavmeshReferenceObstacleArray>::~NiPointer();
 template NiPointer<BSNavmeshObstacleCoverData> & NiPointer<BSNavmeshObstacleCoverData>::operator=(BSNavmeshObstacleCoverData *);
 template bool BSTArrayConstIterator<NiPointer<BSNavmeshObstacleData>>::operator!=(BSTArrayConstIterator<NiPointer<BSNavmeshObstacleData>> const &) const;
+template BSNavmeshObstacleData * NiPointer<BSNavmeshObstacleData>::operator->() const;
+template BSNavmeshReferenceObstacleArray * NiPointer<BSNavmeshReferenceObstacleArray>::operator->() const;
+template NiPointer<BSNavmeshObstacleData> & BSTArrayIterator<NiPointer<BSNavmeshObstacleData>>::operator*() const;
+template BSNavmeshObstacleData & NiPointer<BSNavmeshObstacleData>::operator*() const;
+template BSTArrayIterator<NiPointer<BSNavmeshObstacleData>> & BSTArrayIterator<NiPointer<BSNavmeshObstacleData>>::operator++();
 template BSNavmeshReferenceObstacleArray * NiPointer<BSNavmeshReferenceObstacleArray>::Acquire(BSNavmeshReferenceObstacleArray *);
 template unsigned int BSTArray<NiPointer<BSNavmeshObstacleCoverData>, BSTArrayHeapAllocator>::Add(NiPointer<BSNavmeshObstacleCoverData> const &);
 template void BSTArray<NiPointer<BSNavmeshObstacleData>, BSTArrayHeapAllocator>::Clear(bool);

@@ -86,7 +86,6 @@
 "?NiPathController_GetTotalPathLength@f4m_141c40680@@YAMPEBUNiPathController_141c40680@1@@Z": "?GetTotalPathLength@NiPathController@@QEBAMXZ",
 "?NiPathController_GetTotalPathLength@f4m_141c42740@@YAMPEBUPathController@1@@Z": "?GetTotalPathLength@NiPathController@@QEBAMXZ",
 "?NiPathController_LinkObject@f4m_141c40680@@YAXPEAUNiPathController_141c40680@1@PEAUNiStream_141c40680@1@@Z": "?LinkObject@NiPathController@@UEAAXAEAVNiStream@@@Z",
-"?NiPathController_LoadBinary@f4m_141c405a0@@YAXPEAUChunk@1@PEAUChunkRecord@1@@Z": "?LoadBinary@NiPathController@@UEAAXAEAVNiStream@@@Z",
 "?NiPathController_PathLength@f4m_141c41100@@YAMPEBXHHM@Z": "?PathLength@NiPathController@@IEBAMHHM@Z",
 "?NiPathController_ProcessClone@NiPathController@f4m_141c41200@@QEAAXAEAVNiCloningProcess@2@@Z": "?ProcessClone@NiPathController@@UEAAXAEAVNiCloningProcess@@@Z",
 "?NiPathController_RegisterStreamables@NiPathController@f4m_141c40770@@QEAA_NAEAVNiStream@2@@Z": "?RegisterStreamables@NiPathController@@UEAA_NAEAVNiStream@@@Z",

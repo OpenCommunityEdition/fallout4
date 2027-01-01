@@ -5,6 +5,7 @@ class __declspec(dllexport) hkQuaternionf;
 #endif
 
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/math/matrix/hkmatrix4f.h"
@@ -21,6 +22,10 @@ class __declspec(dllexport) hkQuaternionf;
 #endif
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+unsigned int (*phkMath_max2_unsigned_int_unsigned_int)(unsigned int, unsigned int) = &hkMath::max2<unsigned int, unsigned int>;
 template void hkArray<hkRefPtr<hkxMaterial>, hkContainerHeapAllocator>::append<hkRefPtr<hkxMaterial>>(hkArrayBase<hkRefPtr<hkxMaterial>> const &);
 template void hkArray<hkRefPtr<hkxMesh>, hkContainerHeapAllocator>::append<hkRefPtr<hkxMesh>>(hkArrayBase<hkRefPtr<hkxMesh>> const &);
 template void hkArrayUtil::constructWithArray<hkRefPtr<hkxMaterial>>(hkRefPtr<hkxMaterial> *, int, hkRefPtr<hkxMaterial> const *, hkTrait::TraitBool<0>);

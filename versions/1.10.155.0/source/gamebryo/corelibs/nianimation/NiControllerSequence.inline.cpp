@@ -1,11 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for NiControllerSequence.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) NiMultiTargetTransformController;
 class __declspec(dllexport) NiTextKeyMatch;
 class __declspec(dllexport) NiStringPalette;
 class __declspec(dllexport) NiControllerSequence;
 class __declspec(dllexport) NiTimeController;
 class __declspec(dllexport) NiSequence;
-class __declspec(dllexport) NiMultiTargetTransformController;
 class __declspec(dllexport) NiControllerManager;
 class __declspec(dllexport) BSTreadTransfInterpolator;
 class __declspec(dllexport) BSAnimNote;
@@ -86,6 +86,12 @@ template bool NiPointer<NiInterpolator>::operator==(NiInterpolator *) const;
 template bool NiPointer<NiMultiTargetTransformController>::operator==(NiMultiTargetTransformController *) const;
 template bool NiPointer<NiInterpController>::operator!=(NiInterpController *) const;
 template bool NiPointer<NiInterpolator>::operator!=(NiInterpolator *) const;
+template BSAnimNote * NiPointer<BSAnimNote>::operator->() const;
+template BSMultiTargetTreadTransfController * NiPointer<BSMultiTargetTreadTransfController>::operator->() const;
+template NiInterpController * NiPointer<NiInterpController>::operator->() const;
+template NiInterpolator * NiPointer<NiInterpolator>::operator->() const;
+template NiMultiTargetTransformController * NiPointer<NiMultiTargetTransformController>::operator->() const;
+template NiTextKeyExtraData * NiPointer<NiTextKeyExtraData>::operator->() const;
 template BSAnimNote * NiPointer<BSAnimNote>::Acquire(BSAnimNote *);
 template BSMultiTargetTreadTransfController * NiPointer<BSMultiTargetTreadTransfController>::Acquire(BSMultiTargetTreadTransfController *);
 template NiInterpController * NiPointer<NiInterpController>::Acquire(NiInterpController *);

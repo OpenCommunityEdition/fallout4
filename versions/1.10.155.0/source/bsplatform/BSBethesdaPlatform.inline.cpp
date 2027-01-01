@@ -1,13 +1,16 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSBethesdaPlatform.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace bnet { class __declspec(dllexport) BNetErrorResult; }
+namespace BSPlatform { class __declspec(dllexport) BSBizIntEventManager; }
 namespace bnet { class __declspec(dllexport) BaseCallback; }
 namespace bnet { class __declspec(dllexport) HttpResponseInfo; }
 namespace bnet { class __declspec(dllexport) Product; }
 namespace bnet { class __declspec(dllexport) Allocator; }
 namespace bnet { namespace _impl { class __declspec(dllexport) Memory; } }
+namespace BSPlatform { class __declspec(dllexport) BSAsyncRequestBase; }
 namespace bnet { class __declspec(dllexport) BdkMemoryLogT; }
 namespace bnet { class __declspec(dllexport) Logger; }
+namespace BSPlatform { class __declspec(dllexport) BSBethesdaPlatform; }
 namespace BSPlatform { class __declspec(dllexport) BSBNetEnvironment; }
 
 #include <chrono>
@@ -28,6 +31,7 @@ namespace BSPlatform { class __declspec(dllexport) BSBNetEnvironment; }
 #include "bsplatform/bsasyncrequest.h"
 #include "bsplatform/bsbethesdaplatform.h"
 #include "bsplatform/bsbethesdaplatform.local.h"
+#include "bsplatform/bsbizinthelpers.h"
 #include "bsplatform/bsbnetenvironment.h"
 #include "bsplatform/bsentitlement.h"
 #include "bsplatform/bslegaldocument.h"
@@ -235,7 +239,16 @@ template bnet::_impl::_detail::FixedString<char, 256, 0, 0, bnet::_impl::StdAllo
 template bnet::_impl::_detail::FixedString<char, 129, 0, 1, bnet::_impl::StdAllocator<char>> & bnet::_impl::_detail::FixedString<char, 129, 0, 1, bnet::_impl::StdAllocator<char>>::operator=(char const *);
 template bool std::_Tree_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int64 const, BSPlatform::BSAsyncRequestBase *>>>>::operator==(std::_Tree_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int64 const, BSPlatform::BSAsyncRequestBase *>>>> const &) const;
 template bool std::_Tree_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int64 const, BSPlatform::BSAsyncRequestBase *>>>>::operator!=(std::_Tree_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int64 const, BSPlatform::BSAsyncRequestBase *>>>> const &) const;
+template std::pair<unsigned __int64 const, BSPlatform::BSAsyncRequestBase *> const * std::_Tree_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int64 const, BSPlatform::BSAsyncRequestBase *>>>>::operator->() const;
+template std::pair<unsigned __int64 const, BSPlatform::BSAsyncRequestBase *> * std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int64 const, BSPlatform::BSAsyncRequestBase *>>>>::operator->() const;
+template std::pair<unsigned __int64 const, BSPlatform::BSAsyncRequestBase *> const & std::_Tree_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int64 const, BSPlatform::BSAsyncRequestBase *>>>>::operator*() const;
+template std::pair<unsigned __int64 const, BSPlatform::BSAsyncRequestBase *> & std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int64 const, BSPlatform::BSAsyncRequestBase *>>>>::operator*() const;
 template std::_Tree_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int64 const, BSPlatform::BSAsyncRequestBase *>>>> std::_Tree_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int64 const, BSPlatform::BSAsyncRequestBase *>>>>::operator++(int);
+template std::_Tree_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int64 const, BSPlatform::BSAsyncRequestBase *>>>> & std::_Tree_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int64 const, BSPlatform::BSAsyncRequestBase *>>>>::operator++();
+template std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int64 const, BSPlatform::BSAsyncRequestBase *>>>, std::_Iterator_base0> & std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int64 const, BSPlatform::BSAsyncRequestBase *>>>, std::_Iterator_base0>::operator++();
+template std::_Tree_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int64 const, BSPlatform::BSAsyncRequestBase *>>>> & std::_Tree_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int64 const, BSPlatform::BSAsyncRequestBase *>>>>::operator--();
+template std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int64 const, BSPlatform::BSAsyncRequestBase *>>>> & std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int64 const, BSPlatform::BSAsyncRequestBase *>>>>::operator--();
+template std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int64 const, BSPlatform::BSAsyncRequestBase *>>>, std::_Iterator_base0> & std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int64 const, BSPlatform::BSAsyncRequestBase *>>>, std::_Iterator_base0>::operator--();
 template void std::default_delete<BSStorage>::operator()(BSStorage *) const;
 template bool std::less<unsigned __int64>::operator()(unsigned __int64 const &, unsigned __int64 const &) const;
 template void bnet::_impl::_detail::FixedString<char, 256, 0, 1, bnet::_impl::StdAllocator<char>>::Append(char const *);

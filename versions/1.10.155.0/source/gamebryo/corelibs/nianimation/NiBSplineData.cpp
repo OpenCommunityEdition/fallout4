@@ -2,9 +2,16 @@
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 
+NiBSplineData::NiBSplineData() {
+    m_pafControlPoints = 0;
+    m_pasCompactControlPoints = 0;
+    m_uiControlPointCount = 0;
+    m_uiCompactControlPointCount = 0;
+}
+
 namespace CreateNS_NiBSplineData {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiBSplineData::CreateObject();
 }
 

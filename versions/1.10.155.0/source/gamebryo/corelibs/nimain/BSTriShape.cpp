@@ -16,6 +16,14 @@ BSTriShape::BSTriShape() {
     VertexCount = 0;
 }
 
+namespace CreateNS_BSTriShape {
+
+NiObject *Create() {
+    return BSTriShape::CreateObject();
+}
+
+}  // namespace CreateNS_BSTriShape
+
 void BSTriShape::LinkObject(NiStream &kStream) {
     BSGeometry::LinkObject(kStream);
 }

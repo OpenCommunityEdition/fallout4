@@ -19,7 +19,6 @@
 "?getShapeKeys@hknpLodShape@f4m_141f92c50@@UEBAHPEAIHIAEBUGetShapeKeysConfig@hknpShape@2@@Z": "?getShapeKeys@hknpLodShape@@UEBAHPEAIHIAEBUGetShapeKeysConfig@hknpShape@@@Z",
 "?hkAabbUtil_calcAabb@f4m_141f92bb0@@YAXPEAX0@Z": "?calcAabb@hkAabbUtil@@YAXAEBVhkTransformf@@AEBVhkAabb@@AEAV3@@Z",
 "?hkMath_countBitsSet@f4m_141f92910@@YAHI@Z": "hkMath::countBitsSet",
-"?hkMath_min2@f4m_141f92980@@YAHHH@Z": "hkMath::min2<int,int>",
 "?hkReferencedObject_removeReferences@f4m_141f92b50@@YAXPEAXHH@Z": "?removeReferences@hkReferencedObject@@SAXPEBQEBV1@HH@Z",
 "?hknpLodShape_buildSurfaceGeometry@f4m_141f931d0@@YAPEAXPEAUContainer_141f931d0@1@PEAXPEAURange_141f931d0@1@1@Z": "?buildSurfaceGeometry@hknpLodShape@@UEBA?AUhkResult@@AEBUBuildSurfaceGeometryConfig@hknpShape@@PEAUhkGeometry@@@Z",
 "?hknpLodShape_calcAabb@f4m_141f92bb0@@YAXPEAUObject@1@PEAX@Z": "?calcAabb@hknpLodShape@@UEBAXAEBVhkTransformf@@AEAVhkAabb@@@Z",

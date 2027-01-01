@@ -887,28 +887,6 @@ extern "C" void* BGSMusicTrackFormWrapper_scalar_deleting_destructor(BGSMusicTra
 }
 }   // namespace f4m_1404bae40
 
-// @f4 0x1404bb1e0
-// BSIMusicTrack::GetTrackType   bsimusictrack.h:59
-namespace f4m_1404bb1f0 {
-struct vc0 {
-    virtual void s0();
-    virtual void s1();
-    virtual void s2();
-    virtual void s3();
-    virtual void s4();
-    virtual void s5();
-    virtual void s6();
-};
-
-
-void BSIMusicTrack_GetTrackType(__int64 a0)
-{
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s6();
-    return;
-}
-}   // namespace f4m_1404bb1f0
-
 // @f4 0x1429d0620
 // `anonymous namespace'::`dynamic initializer for 'sMusicTrackFactory''   bgsmusictrackformwrapper.cpp:19
 namespace f4m_1429d0630 {

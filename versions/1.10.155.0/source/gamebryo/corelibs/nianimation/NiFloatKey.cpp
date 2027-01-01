@@ -9,10 +9,14 @@ NiFloatKeyautoloader::NiFloatKeyautoloader() {
     NiFloatKeyautoloaderresult = NiFloatKey::RegisterLoader();
 }
 
-void NiFloatKey::Interpolate(float __formal, const NiAnimationKey *__formal_, const NiAnimationKey *__formal__, void *__formal___) {
+void NiFloatKey::Interpolate(float, const NiAnimationKey *, const NiAnimationKey *, void *) {
 }
 
-NiAnimationKey * NiFloatKey::CreateFromStream(NiStream &__formal, unsigned int __formal_) {
+void NiFloatKey::SetDefault(float fDefault) {
+    ms_fDefault = fDefault;
+}
+
+NiAnimationKey *NiFloatKey::CreateFromStream(NiStream &, unsigned int) {
     return 0;
 }
 

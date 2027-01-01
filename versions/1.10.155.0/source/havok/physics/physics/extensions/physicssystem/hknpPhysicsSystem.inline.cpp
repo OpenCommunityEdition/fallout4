@@ -18,6 +18,7 @@
 #include "havok/source/physics/constraint/data/hkpconstraintdata.h"
 #include "havok/source/physics/physics/collide/shape/tagcodec/hknpshapetagcodec.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbody.h"
+#include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
 #include "havok/source/physics/physics/dynamics/constraint/hknpconstraint.h"
 #include "havok/source/physics/physics/dynamics/constraint/hknpconstraintcinfo.h"
 #include "havok/source/physics/physics/dynamics/constraint/hknpconstraintid.h"
@@ -35,7 +36,9 @@
 #include "havok/source/physics/physics/dynamics/world/hknpworld.h"
 #include "havok/source/physics/physics/extensions/physicssystem/hknpphysicssystem.h"
 
+template void hkArrayUtil::construct<hknpBodyId>(hknpBodyId *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hknpMaterialId>(hknpMaterialId *, int, hkTrait::TraitBool<1>);
+template void hkArrayUtil::construct<hknpMotionId>(hknpMotionId *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithArray<hknpMotionCinfo>(hknpMotionCinfo *, int, hknpMotionCinfo const *, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithArray<hknpMaterial>(hknpMaterial *, int, hknpMaterial const *, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithCopy<hknpMaterialId>(hknpMaterialId *, int, hknpMaterialId const &, hkTrait::TraitBool<1>);
@@ -110,3 +113,8 @@ template hknpMaterialId & hkArrayBase<hknpMaterialId>::operator[](int);
 template hknpMotionCinfo & hkArrayBase<hknpMotionCinfo>::operator[](int);
 template hknpMotionCinfo const & hkArrayBase<hknpMotionCinfo>::operator[](int) const;
 template hknpMotionId & hkArrayBase<hknpMotionId>::operator[](int);
+template hknpConstraintCinfo & hkArrayBase<hknpConstraintCinfo>::operator[](int);
+
+#ifdef BETAVERSION
+int (*phkMath_countBitsSet)(unsigned int) = &hkMath::countBitsSet;
+#endif

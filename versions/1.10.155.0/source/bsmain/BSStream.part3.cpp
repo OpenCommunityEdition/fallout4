@@ -1164,80 +1164,6 @@ Result* BSStreamObjectRefMap_KVSPol_ctor(Result* result, void* a2, Owner* a3)
 }
 }   // namespace f4m_141ce1150
 
-// @f4 0x141ce1240
-// BSNodeReferences::BSNodeReferences   bsreference.h:87
-namespace f4m_141ce1250 {
-struct NiAVObject;
-struct NodeReferences;
-
-extern const void* const DAT_142e329a8[];
-extern const void* const DAT_142e32990[];
-void NiObject_ctor(NodeReferences* references);
-
-struct NodeArray
-{
-    const void* dispatch;
-    NiAVObject** nodes;
-    uint16_t capacity;
-    uint16_t endIndex;
-    uint16_t count;
-    uint16_t growth;
-
-    void Initialize()
-    {
-        dispatch = DAT_142e32990;
-        capacity = 0;
-        endIndex = 0;
-        count = 0;
-        growth = 1;
-        nodes = 0;
-    }
-};
-
-struct NodeReferences
-{
-    const void* dispatch;
-    uint32_t referenceCount;
-    NodeArray array;
-
-    NodeReferences* BSNodeReferences_ctor();
-};
-
-NodeReferences* NodeReferences::BSNodeReferences_ctor()
-{
-    NiObject_ctor(this);
-    dispatch = DAT_142e329a8;
-    array.Initialize();
-    return this;
-}
-}   // namespace f4m_141ce1250
-
-// @f4 0x141ce1280
-// BSReference::BSReference   bsreference.h:56
-namespace f4m_141ce1290 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x8];
-	unsigned __int64 u10;
-};
-
-extern void* DAT_142e32838[];
-void NiObject_ctor();
-void BSReference_SetName(Object*, unsigned __int64);
-
-Object* BSReference_ctor(Object* apThis, unsigned __int64 auiArg1)
-{
-	NiObject_ctor();
-	apThis->pVtable = DAT_142e32838;
-	apThis->u10 = 0;
-	BSReference_SetName(apThis, auiArg1);
-	return apThis;
-}
-}   // namespace f4m_141ce1290
-
 // @f4 0x141ce1320
 // BSNodeReferences::~BSNodeReferences   bsreference.h:89
 namespace f4m_141ce1330 {
@@ -1296,30 +1222,6 @@ extern "C" void BSReference_dtor(void* self)
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
 }
 }   // namespace f4m_141ce13a0
-
-// @f4 0x141ce15d0
-// BSNodeReferences::`scalar deleting destructor'
-namespace f4m_141ce15e0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSNodeReferences_dtor(void*, int);
-
-void* BSNodeReferences_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSNodeReferences_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141ce15e0
 
 // @f4 0x141ce1630
 // BSReference::`scalar deleting destructor'

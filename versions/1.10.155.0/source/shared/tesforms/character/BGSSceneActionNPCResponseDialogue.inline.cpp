@@ -2,9 +2,9 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSScene;
 class __declspec(dllexport) DialogueItem;
+class __declspec(dllexport) BGSSceneAction;
 class __declspec(dllexport) BGSSceneActionConversationBase;
 class __declspec(dllexport) TESTopic;
-class __declspec(dllexport) BGSSceneAction;
 class __declspec(dllexport) DialogueResponse;
 class __declspec(dllexport) PlayerCharacter;
 class __declspec(dllexport) BGSSceneActionNPCResponseDialogue;

@@ -8,3 +8,7 @@
 template unsigned int hkVector4fComparison::allAreSet<15>() const;
 template void hkArrayUtil::constructWithCopy<bool>(bool *, int, bool const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkcdDynamicSimdTree::Location>(hkcdDynamicSimdTree::Location *, int, hkTrait::TraitBool<0>);
+
+#ifdef BETAVERSION
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
+#endif

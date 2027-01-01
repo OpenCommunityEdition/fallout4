@@ -1751,68 +1751,6 @@ void* ISmoothingRayValidator::GroundPathRayValidator_scalar_deleting_destructor(
 }
 }   // namespace f4m_14255a810
 
-// @f4 0x14255a850
-// IPathingNodeGenerator::`scalar deleting destructor'
-namespace f4m_14255a860 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// src: RTTI (IPathingNodeGenerator, vtable slot 0 is its scalar deleting destructor)
-class IPathingNodeGenerator
-{
-public:
-	virtual ~IPathingNodeGenerator() {}
-
-	void* IPathingNodeGenerator_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* IPathingNodeGenerator::IPathingNodeGenerator_scalar_deleting_destructor(unsigned int flags)
-{
-	this->IPathingNodeGenerator::~IPathingNodeGenerator();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_14255a860
-
-// @f4 0x14255a8a0
-// ISmoothingRayValidator::`scalar deleting destructor'
-namespace f4m_14255a8b0 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// src: RTTI (ISmoothingRayValidator, vtable slot 0 is its scalar deleting destructor)
-class ISmoothingRayValidator
-{
-public:
-	virtual ~ISmoothingRayValidator() {}
-
-	void* ISmoothingRayValidator_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* ISmoothingRayValidator::ISmoothingRayValidator_scalar_deleting_destructor(unsigned int flags)
-{
-	this->ISmoothingRayValidator::~ISmoothingRayValidator();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_14255a8b0
-
 // @f4 0x14255a8f0
 // WaterPathPathingNodeGenerator::`scalar deleting destructor'
 namespace f4m_14255a900 {

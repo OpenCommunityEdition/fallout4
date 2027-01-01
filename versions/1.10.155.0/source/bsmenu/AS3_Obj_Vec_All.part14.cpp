@@ -394,24 +394,3 @@ void* AS3_VectorBase_scalar_deleting_destructor_5(Object* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_1422bc540
-
-// @f4 0x1422bc570
-// Scaleform::GFx::AS3::ArrayBase::`scalar deleting destructor'
-namespace f4m_1422bc580 {
-void op_delete(void *object);
-
-extern void *DAT_142ee55f8;
-
-struct UnkObject {
-    void *vftable;   // 00
-};
-
-// Releases the object when the delete flag is set.
-UnkObject *AS3_ArrayBase_scalar_deleting_destructor(UnkObject *object, unsigned char flags)
-{
-    object->vftable = &DAT_142ee55f8;
-    if (flags & 1)
-        op_delete(object);
-    return object;
-}
-}   // namespace f4m_1422bc580

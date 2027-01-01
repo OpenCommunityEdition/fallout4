@@ -31,6 +31,8 @@ template BSStringT<char, 520, ::FixedLengthMemoryManagementPol>::~BSStringT();
 template BSTArrayConstIterator<GameScript::SuspendedScript>::~BSTArrayConstIterator();
 template FixedLengthMemoryManagementPol<char, 520>::~FixedLengthMemoryManagementPol();
 template bool BSTArrayConstIterator<GameScript::SuspendedScript>::operator!=(BSTArrayConstIterator<GameScript::SuspendedScript> const &) const;
+template GameScript::SuspendedScript const & BSTArrayConstIterator<GameScript::SuspendedScript>::operator*() const;
+template BSTArrayConstIterator<GameScript::SuspendedScript> & BSTArrayConstIterator<GameScript::SuspendedScript>::operator++();
 template unsigned int BSTArray<GameScript::SuspendedScript, BSTArrayHeapAllocator>::Add(GameScript::SuspendedScript const &);
 template unsigned __int64 FixedLengthMemoryManagementPol<char, 520>::Allocate(unsigned __int64, char *&);
 template void BSStringT<char, 520, ::FixedLengthMemoryManagementPol>::CopyFrom(unsigned __int64, char const *, unsigned __int64);

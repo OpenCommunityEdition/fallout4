@@ -48,48 +48,6 @@ bool lambda_62a103a0_op_call(unsigned int* apValue, void** appObject)
 }
 }   // namespace f4m_140b9b6e0
 
-// @f4 0x140b9b750
-// <lambda_877fedccc651261eaf2ab5c161138a9f>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140b9b760 {
-extern unsigned char* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_877fedcc_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140b9b760
-
-// @f4 0x140b9b7d0
-// <lambda_da8f90c36eef56b8aa0dd4a82ffbc834>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140b9b7e0 {
-extern unsigned char* DAT_1458d0800;
-void BSResource_Streamer_RescheduleEntry_4(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_da8f90c3_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_4(DAT_1458d0800 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140b9b7e0
-
-// @f4 0x140b9b850
-// <lambda_b196c1008637198e7923ede2b7748992>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140b9b860 {
-extern unsigned char* DAT_1458cf070;
-void BSResource_Streamer_RescheduleEntry_5(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_b196c100_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_5(DAT_1458cf070 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140b9b860
-
 // @f4 0x140b9b8e0
 // <lambda_534726811e615a3683c650223a782e16>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_140b9b8f0 {
@@ -176,101 +134,6 @@ bool lambda_b9cfeb5f(ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_140b9b9b0
-
-// @f4 0x140b9ba00
-// <lambda_d70823ec1e15a3099a2adae9186d27ee>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140b9ba10 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry140b9ba10 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager140b9ba10 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager140b9ba10* DAT_1458cd0a0;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, Entry140b9ba10* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_d70823ec_op_call(void* context, Entry140b9ba10** item)
-{
-    EntryManager140b9ba10* manager = DAT_1458cd0a0;
-    Entry140b9ba10* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_140b9ba10
-
-// @f4 0x140b9bab0
-// <lambda_a8f9c4c70348501828255d547a4f4d08>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140b9bac0 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force_2(void* database, void** handle);
-
-bool lambda_a8f9c4c7_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_2(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_140b9bac0
-
-// @f4 0x140b9bad0
-// <lambda_a8f9c4c70348501828255d547a4f4d08>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140b9bae0 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1458d0800;
-void BSResource_EntryDB_Force_2(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_a8f9c4c7(EventSink* sink)
-{
-    BSResource_EntryDB_Force_2(DAT_1458d0800, sink);
-    return true;
-}
-}   // namespace f4m_140b9bae0
-
-// @f4 0x140b9bb00
-// <lambda_73831e6f1e01099ad006ea56ffdf8b80>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140b9bb10 {
-// The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
-extern unsigned char* DAT_1458cf070;
-extern void BSResource_EntryDB_Force_3(void* database, void** handle);
-
-bool lambda_73831e6f_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_3(DAT_1458cf070, handle);
-    return true;
-}
-}   // namespace f4m_140b9bb10
-
-// @f4 0x140b9bb20
-// <lambda_73831e6f1e01099ad006ea56ffdf8b80>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140b9bb30 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1458cf070;
-void BSResource_EntryDB_Force_3(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_73831e6f(EventSink* sink)
-{
-    BSResource_EntryDB_Force_3(DAT_1458cf070, sink);
-    return true;
-}
-}   // namespace f4m_140b9bb30
 
 // @f4 0x140b9c010
 // PipboyRadioMenu::`scalar deleting destructor'
@@ -367,18 +230,6 @@ void InitIdentityMatrix_142a88bc0()
     Render_Matrix3x4_Identity[2][2] = 1.0f;
 }
 }   // namespace f4m_142a88bc0
-
-// @f4 0x142a88c40
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142a88c50 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_5();
-
-void init_MaxKeyValue_5()
-{
-    atexit_f(destroy_MaxKeyValue_5);
-}
-}   // namespace f4m_142a88c50
 
 // @f4 0x142a88c90
 // SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
@@ -510,26 +361,6 @@ void destroy_HandleEntries()
     }
 }
 }   // namespace f4m_142bcf4e0
-
-// @f4 0x142bcf540
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bcf550 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142bcf550
-
-// @f4 0x142bcf550
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMaterialDB::DBTraits,BSResource::EntryDB<BSMaterialDB::D
-namespace f4m_142bcf560 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142bcf560
 
 // @f4 0x142bcf560
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr

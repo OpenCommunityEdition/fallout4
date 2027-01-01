@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for MultiActivateMenu.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) ActivateChoiceListener;
 class __declspec(dllexport) CompanionListener;
 class __declspec(dllexport) IMultiActivateUser;
 class __declspec(dllexport) MultiActivateUseRolloverEvent;
@@ -73,6 +74,7 @@ template BSTEventSink<BSTValueRequestEvent<MultiActivateUseRolloverEvent>>::~BST
 template BSTSingletonSDM<MultiActivateManager, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<MultiActivateManager, BSTSingletonSDMOpStaticBuffer<MultiActivateManager>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<MultiActivateManager>::~BSTSingletonSDMOpStaticBuffer();
+template BSTSmallArray<BGSEntryPointFunctionDataActivateChoice *, 4>::~BSTSmallArray();
 template BSTValueEvent<MultiActivateRolloverMode>::~BSTValueEvent();
 template BSTValueEventSource<CompanionMenuEnabled>::~BSTValueEventSource();
 template BSTValueEventSource<MultiActivateUseRolloverEvent>::~BSTValueEventSource();
@@ -82,6 +84,15 @@ template bool BSTArrayConstIterator<MultiActivateManager::ButtonInfo>::operator!
 template bool BSTArrayConstIterator<BSTSmartPointer<IMultiActivateUser, ::BSTSmartPointerIntrusiveRefCount>>::operator!=(BSTArrayConstIterator<BSTSmartPointer<IMultiActivateUser, ::BSTSmartPointerIntrusiveRefCount>> const &) const;
 template bool BSTSmartPointer<IMultiActivateUser, ::BSTSmartPointerIntrusiveRefCount>::operator!=(IMultiActivateUser const *) const;
 template MultiActivateManager::ButtonInfo const & BSTArray<MultiActivateManager::ButtonInfo, BSTSmallArrayHeapAllocator<128>>::operator[](unsigned int) const;
+template IMultiActivateUser * BSTSmartPointer<IMultiActivateUser, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template MultiActivateManager::ButtonInfo const & BSTArrayConstIterator<MultiActivateManager::ButtonInfo>::operator*() const;
+template BSTEventSink<MultiActivateUseRolloverEvent> *& BSTArrayIterator<BSTEventSink<MultiActivateUseRolloverEvent> *>::operator*() const;
+template MultiActivateManager::ButtonInfo & BSTArrayIterator<MultiActivateManager::ButtonInfo>::operator*() const;
+template BSTSmartPointer<IMultiActivateUser, ::BSTSmartPointerIntrusiveRefCount> & BSTArrayIterator<BSTSmartPointer<IMultiActivateUser, ::BSTSmartPointerIntrusiveRefCount>>::operator*() const;
+template BSTArrayConstIterator<MultiActivateManager::ButtonInfo> & BSTArrayConstIterator<MultiActivateManager::ButtonInfo>::operator++();
+template BSTArrayIterator<BSTEventSink<MultiActivateUseRolloverEvent> *> & BSTArrayIterator<BSTEventSink<MultiActivateUseRolloverEvent> *>::operator++();
+template BSTArrayIterator<MultiActivateManager::ButtonInfo> & BSTArrayIterator<MultiActivateManager::ButtonInfo>::operator++();
+template BSTArrayIterator<BSTSmartPointer<IMultiActivateUser, ::BSTSmartPointerIntrusiveRefCount>> & BSTArrayIterator<BSTSmartPointer<IMultiActivateUser, ::BSTSmartPointerIntrusiveRefCount>>::operator++();
 template ActivateChoiceListener * BSTSmartPointerIntrusiveRefCount<ActivateChoiceListener>::Acquire(ActivateChoiceListener *);
 template CompanionListener * BSTSmartPointerIntrusiveRefCount<CompanionListener>::Acquire(CompanionListener *);
 template unsigned int BSTArray<MultiActivateManager::ButtonInfo, BSTSmallArrayHeapAllocator<128>>::Add(MultiActivateManager::ButtonInfo const &);
@@ -112,3 +123,7 @@ template BSTArrayIterator<BSTEventSink<MultiActivateUseRolloverEvent> *> BSTArra
 template BSTArrayIterator<MultiActivateManager::ButtonInfo> BSTArray<MultiActivateManager::ButtonInfo, BSTSmallArrayHeapAllocator<128>>::end();
 template BSTArrayConstIterator<MultiActivateManager::ButtonInfo> BSTArray<MultiActivateManager::ButtonInfo, BSTSmallArrayHeapAllocator<128>>::end() const;
 template BSTArrayIterator<BSTSmartPointer<IMultiActivateUser, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<IMultiActivateUser, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::end();
+
+#ifdef BETAVERSION
+template bool BSTArray<MultiActivateManager::ButtonInfo, BSTSmallArrayHeapAllocator<128>>::CopyTo<MultiActivateManager::ButtonInfo, BSTSmallArrayHeapAllocator<128>>(BSTArray<MultiActivateManager::ButtonInfo, BSTSmallArrayHeapAllocator<128>> &) const;
+#endif

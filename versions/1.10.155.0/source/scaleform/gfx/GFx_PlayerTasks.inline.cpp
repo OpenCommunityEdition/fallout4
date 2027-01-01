@@ -11,3 +11,5 @@ template Scaleform::Ptr<Scaleform::GFx::LoadBinaryTask>::~Ptr();
 template Scaleform::Ptr<Scaleform::GFx::LoadVarsTask>::~Ptr();
 template Scaleform::Ptr<Scaleform::GFx::LoadBinaryTask> const & Scaleform::Ptr<Scaleform::GFx::LoadBinaryTask>::operator=(Scaleform::GFx::LoadBinaryTask &);
 template Scaleform::Ptr<Scaleform::GFx::LoadVarsTask> const & Scaleform::Ptr<Scaleform::GFx::LoadVarsTask>::operator=(Scaleform::GFx::LoadVarsTask &);
+template Scaleform::GFx::LoadBinaryTask * Scaleform::Ptr<Scaleform::GFx::LoadBinaryTask>::operator->() const;
+template Scaleform::GFx::LoadVarsTask * Scaleform::Ptr<Scaleform::GFx::LoadVarsTask>::operator->() const;

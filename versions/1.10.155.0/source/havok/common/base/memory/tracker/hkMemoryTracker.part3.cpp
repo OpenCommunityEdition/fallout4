@@ -113,25 +113,6 @@ Object* hkDummyMemoryTrackerImpl_scalar_deleting_destructor(Object* apArg1)
 }
 }   // namespace f4m_141ac3560
 
-// @f4 0x141ac3560
-// hkMemoryTracker::`scalar deleting destructor'
-namespace f4m_141ac3570 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142e088f8[];
-
-Object* hkMemoryTracker_scalar_deleting_destructor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142e088f8;
-    return apArg1;
-}
-}   // namespace f4m_141ac3570
-
 // @f4 0x141ac3570
 // hkDummyMemoryTrackerImpl::addTypeDefinition   hkmemorytracker.cpp:24
 namespace f4m_141ac3580 {
@@ -161,20 +142,6 @@ int BGSActionData::hkDummyMemoryTrackerImpl_findTypeDefinition() {
     return 0;
 }
 }   // namespace f4m_141ac35a0
-
-// @f4 0x141ac35a0
-// hkMemoryTracker::getClassType   hkmemorytracker.h:112
-namespace f4m_141ac35b0 {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
-public:
-    virtual int hkMemoryTracker_getClassType();
-};
-
-int BGSActionData::hkMemoryTracker_getClassType() {
-    return 0;
-}
-}   // namespace f4m_141ac35b0
 
 // @f4 0x141ac35b0
 // hkDummyMemoryTrackerImpl::getTypeDefinitions   hkmemorytracker.cpp:26

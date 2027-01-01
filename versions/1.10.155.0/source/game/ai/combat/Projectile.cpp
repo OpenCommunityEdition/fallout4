@@ -16,3 +16,11 @@ namespace {
 SettingT<INISettingCollection> cImpactDecalMaxResults("cImpactDecalMaxResults:Combat", static_cast<char>(10));
 
 }  // namespace
+
+void Projectile::StopCountdownSound() {
+    hSndCountdown.Stop();
+}
+
+void Projectile::StopMainSound() {
+    hSndHandle.Stop();
+}

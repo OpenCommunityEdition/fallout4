@@ -834,27 +834,6 @@ void FUN_14059f880_Object::BGSScenePhase_Revert()
 }
 }   // namespace f4m_14059f880
 
-// @f4 0x14059f900
-// <lambda_6f7afdf1b1b6c5d7070f88528b460a4d>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14059f910 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_2(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_6f7afdf1_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_2(&DAT_1438ccfd0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_14059f910
-
 // @f4 0x14059f980
 // <lambda_ed24befc76d65b1b97d005b6485f66c6>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_14059f990 {
@@ -871,72 +850,6 @@ bool lambda_ed24befc_op_call(const uint32_t& key, void* const& item)
     return false;
 }
 }   // namespace f4m_14059f990
-
-// @f4 0x14059fa10
-// <lambda_35707c0fc2bcc7bf50d52bd0bb82d659>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14059fa20 {
-// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
-// dispatcher's sink, then reports success.
-
-struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
-extern Dispatcher* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(DispatchSink* sink, Record* record);
-
-bool lambda_35707c0f_op_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
-    Dispatcher* dispatcher = DAT_1438ccfd0;
-    uint32_t kind = record->flags & 0x70000000;
-    if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(&dispatcher->sink, record);
-        record->flags;
-    }
-    return true;
-}
-}   // namespace f4m_14059fa20
-
-// @f4 0x14059fa60
-// <lambda_35707c0fc2bcc7bf50d52bd0bb82d659>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14059fa70 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_35707c0f(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14059fa70
 
 // @f4 0x14059fae0
 // <lambda_0980ae06361d958fb34b0cc3b812f107>::operator()   bsqueuedresourcecollection.h:251
@@ -1456,17 +1369,6 @@ void* init_HandleManagerLock(void) {
 }
 }   // namespace f4m_1429d5460
 
-// @f4 0x1429d5470
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_1429d5480 {
-extern uint8_t destroy_MaxKeyValue_2;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_2(void) {
-    return atexit_f(&destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_1429d5480
-
 // @f4 0x1429d5480
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
 namespace f4m_1429d5490 {
@@ -1505,18 +1407,6 @@ void* ScenePhaseInternal_init_AllQuestStageDataMap(void) {
     return atexit_f(&ScenePhaseInternal_destroy_AllQuestStageDataMap);
 }
 }   // namespace f4m_1429d54d0
-
-// @f4 0x1429d5510
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429d5520 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429d5520
 
 // @f4 0x1429d5520
 // bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
@@ -1654,16 +1544,6 @@ void DestroyNiPtrArray_142b6e020() {
     }
 }
 }   // namespace f4m_142b6e020
-
-// @f4 0x142b6e080
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142b6e090 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_5()
-{
-}
-}   // namespace f4m_142b6e090
 
 // @f4 0x142b6e090
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr

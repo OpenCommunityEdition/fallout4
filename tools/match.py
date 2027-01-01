@@ -54,6 +54,23 @@ def family(name):
     return None
 
 
+def without_arguments(name):
+    """A name as the PDB writes it, without the arguments of templates."""
+    while (shorter := re.sub(r"<[^<>]*>", "", name)) != name:
+        name = shorter
+    return name
+
+
+def plain(name):
+    """("plain", function, outermost scope) of a function in a class or namespace: what there is to go by when the original has no public name for it, as
+    for `static` ones. None when the name is of another kind."""
+    if name.startswith("?"):
+        found = re.match(r"\?(\w+)@(?:\w+@)*?(\w+)@@", name) or re.match(r"\?\?\$(\w+)@.*?(\w+)@@[SY]", name)
+        return ("plain", found[1], found[2]) if found else None
+    found = re.fullmatch(r"(\w+)::(?:\w+::)*(\w+)", without_arguments(name.replace(" __ptr64", "")))
+    return ("plain", found[2], found[1]) if found else None
+
+
 class Original:
     """A program to compare with."""
 
@@ -109,7 +126,7 @@ class Original:
         """Functions whose names say nothing: those with the same code, and the same functions and variables in it, are the same."""
         ours, results = collections.defaultdict(list), []
         for name, definitions in obj.functions().items():
-            kind = family(name)
+            kind = family(name) or plain(name)
             if kind and not self.symbols.places(name):
                 ours[kind] += [(name, d) for d in definitions]
         if not ours:
@@ -117,7 +134,8 @@ class Original:
         names = {}
         for address in wanted:
             if address not in taken:
-                kind = family(self.names.get(address, ""))
+                name = self.names.get(address, "")
+                kind = family(name) or (None if address in self.symbols.public else plain(name))
                 if kind:
                     names.setdefault(kind, []).append(address)
         for kind, addresses in names.items():

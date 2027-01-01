@@ -35,6 +35,7 @@ class __declspec(dllexport) BSSubIndexTriShape;
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bssubindextrishape.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/bsflattenedbonetree.h"
 #include "gamebryo/corelibs/nimain/bsgeometrysegmentdata.h"
 #include "gamebryo/corelibs/nimain/bsskininstance.h"
@@ -94,12 +95,20 @@ template NiPointer<BSSubIndexTriShape>::~NiPointer();
 template std::_Func_base<BSContainer::ForEachResult, BSFlattenedBoneTree const &, int, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_base();
 template std::_Func_class<BSContainer::ForEachResult, BSFlattenedBoneTree const &, int, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_class();
 template std::function<BSContainer::ForEachResult (BSFlattenedBoneTree const &, int)>::~function();
+template bool BSTSmartPointer<BSGeometrySegmentSharedData, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
 template bool BSTArrayConstIterator<NiTransform const *>::operator!=(BSTArrayConstIterator<NiTransform const *> const &) const;
 template bool BSTArrayConstIterator<BSDismember::ConnectedTRI>::operator!=(BSTArrayConstIterator<BSDismember::ConnectedTRI> const &) const;
 template BSSkin::BoundTransform const & BSTArray<BSSkin::BoundTransform, BSTAlignedHeapArrayAllocator<16>::Allocator>::operator[](unsigned int) const;
 template BSDismember::ConnectedTRI & BSTArray<BSDismember::ConnectedTRI, BSScrapArrayAllocator>::operator[](unsigned int);
 template BSDismember::SortedBoneData & BSTArray<BSDismember::SortedBoneData, BSScrapArrayAllocator>::operator[](unsigned int);
 template BSDismember::SortedBoneData const & BSTArray<BSDismember::SortedBoneData, BSScrapArrayAllocator>::operator[](unsigned int) const;
+template BSGeometrySegmentSharedData * BSTSmartPointer<BSGeometrySegmentSharedData, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template BSSubIndexTriShape * NiPointer<BSSubIndexTriShape>::operator->() const;
+template NiTransform const *const & BSTArrayConstIterator<NiTransform const *>::operator*() const;
+template BSDismember::ConnectedTRI & BSTArrayIterator<BSDismember::ConnectedTRI>::operator*() const;
+template BSSkin::BoneData & NiPointer<BSSkin::BoneData>::operator*() const;
+template BSTArrayConstIterator<NiTransform const *> & BSTArrayConstIterator<NiTransform const *>::operator++();
+template BSTArrayIterator<BSDismember::ConnectedTRI> & BSTArrayIterator<BSDismember::ConnectedTRI>::operator++();
 template BSContainer::ForEachResult std::_Func_class<BSContainer::ForEachResult, BSFlattenedBoneTree const &, int, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::operator()(BSFlattenedBoneTree const &, int) const;
 template BSSubIndexTriShape * NiPointer<BSSubIndexTriShape>::Acquire(BSSubIndexTriShape *);
 template unsigned int BSTArray<BSDismember::ConnectedTRI, BSScrapArrayAllocator>::Add(BSDismember::ConnectedTRI const &);
@@ -153,5 +162,7 @@ template BSTArrayConstIterator<NiTransform const *> BSTArray<NiTransform const *
 template BSTArrayIterator<BSDismember::ConnectedTRI> BSTArray<BSDismember::ConnectedTRI, BSScrapArrayAllocator>::end();
 
 #ifdef BETAVERSION
+template BSTObjectArena<BSDismember::DismembermentData, BSTObjectArenaScrapAlignAlloc<16>, 1>::~BSTObjectArena();
+template void BSTObjectArena<BSDismember::DismembermentData, BSTObjectArenaScrapAlignAlloc<16>, 1>::Clear(bool);
 template void BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::ClearFront(bool);
 #endif

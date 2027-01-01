@@ -1,5 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for MovementPostUpdateArbiter.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) IMovementDeltaStore;
+class __declspec(dllexport) IMovementQueryDeltas;
+
+#include "bspathfinding/imovementquerydeltas.h"
 #include "bspathfinding/movementarbiter.h"
 #include "bspathfinding/movementpostupdatearbiter.h"
 #include "bssystem/bsfixedstring.h"

@@ -23,6 +23,9 @@ class __declspec(dllexport) hkbnpPhysicsInterface;
 #include "havok/source/physics/physics/collide/shape/hknpshape.h"
 #include "havok/source/physics/physics/dynamics/constraint/hknpconstraintid.h"
 #include "havok/source/physics/physics/extensions/physicssystem/hknpphysicssystem.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -68,6 +71,7 @@ template void hkRefPtr<hkbnpPhysicsInterface>::operator=(hkRefPtr<hkbnpPhysicsIn
 template hkReferencedObject *& hkArrayBase<hkReferencedObject *>::operator[](int);
 template hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant> const & hkArrayBase<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>>::operator[](int) const;
 template hkRefPtr<hkReferencedObject> const & hkArrayBase<hkRefPtr<hkReferencedObject>>::operator[](int) const;
+template hkbnpPhysicsInterface * hkRefPtr<hkbnpPhysicsInterface>::operator->() const;
 template hknpShape * hkPointerMapCast<hknpShape *, unsigned __int64>::LoadCast(unsigned __int64);
 template unsigned __int64 hkPointerMapCast<hknpShape *, unsigned __int64>::StoreCast(hknpShape *);
 template unsigned __int64 hkPointerMapCast<hknpShape const *, unsigned __int64>::StoreCast(hknpShape const *);
@@ -109,3 +113,7 @@ template void hkRefPtr<hknpRagdoll>::setAndDontIncrementRefCount(hknpRagdoll *);
 template void hkArray<hkReferencedObject *, hkContainerHeapAllocator>::swap(hkArray<hkReferencedObject *, hkContainerHeapAllocator> &);
 template hkLocalFrame * hkRefPtr<hkLocalFrame>::val() const;
 template hknpRagdollData * hkRefPtr<hknpRagdollData>::val() const;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+#endif

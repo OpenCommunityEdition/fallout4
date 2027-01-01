@@ -2,12 +2,9 @@
 "2": {
 "??0BSAudioListener@f4m_141af5090@@QEAA@XZ": "??0BSAudioListener@@QEAA@XZ",
 "??_7BSAudioListener@f4m_141af5090@@6B@": "??_7BSAudioListener@@6B@",
-"??_7BSAudioListener@f4m_141af5150@@6B@": "??_7BSAudioListener@@6B@",
 "??_7BSAudioListener@f4m_141af5160@@6B@": "??_7BSAudioListener@@6B@",
-"??_7BSAudioListener@f4m_141af5170@@6B@": "??_7BSAudioListener@@6B@",
 "??_7BSAudioListener@f4m_141af51c0@@6B@": "??_7BSAudioListener@@6B@",
 "?BSAudioListener_ctor@f4m_141af5010@@YAXPEAUConstructedObject@1@@Z": "??0BSAudioListener@@QEAA@XZ",
-"?BSAudioListener_dtor@BSAudioListener@f4m_141af5150@@QEAAXXZ": "??1BSAudioListener@@UEAA@XZ",
 "?BSNullImplAudioListener_SetOrientation@f4m_141af5060@@YAXPEAUNullListenerState@1@PEBUAudioVec3@1@1@Z": "?SetOrientation@BSNullImplAudioListener@@UEAAXAEBVNiPoint3@@0@Z",
 "?BSNullImplAudioListener_ctor@f4m_141af5010@@YAPEAUConstructedObject@1@PEAU21@@Z": "??0BSNullImplAudioListener@@QEAA@XZ",
 "?BSNullImplAudioListener_dtor@BSAudioListener@f4m_141af5160@@QEAAXXZ": "??1BSNullImplAudioListener@@UEAA@XZ",
@@ -17,19 +14,15 @@
 "?DAT_1438487a8@f4m_141af5090@@3MA": "?UNIT_X@NiPoint3@@2V1@B+0x8",
 "?DAT_1438487c4@f4m_141af5090@@3MA": "?UNIT_Z@NiPoint3@@2V1@B+0x4",
 "?DAT_1438487c8@f4m_141af5090@@3MA": "?UNIT_Z@NiPoint3@@2V1@B+0x8",
-"?DAT_1438cc980@f4m_141af5170@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cc980@f4m_141af51c0@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141af5170@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_1438cce00@f4m_141af51c0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_145c08da4@f4m_141af5090@@3MA": "?ZERO@NiPoint3@@2V1@B+0x4",
 "?DAT_145c08da8@f4m_141af5090@@3MA": "?ZERO@NiPoint3@@2V1@B+0x8",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_UpdateInitState@f4m_141af5170@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?MemoryManager_UpdateInitState@f4m_141af51c0@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiPoint3_UNIT_X@f4m_141af5090@@3MA": "?UNIT_X@NiPoint3@@2V1@B",
 "?NiPoint3_UNIT_Z@f4m_141af5090@@3MA": "?UNIT_Z@NiPoint3@@2V1@B",
 "?NiPoint3_ZERO@f4m_141af5090@@3MA": "?ZERO@NiPoint3@@2V1@B",
-"?ScalarDeletingDestructor@f4m_141af5170@@YAPEAXPEAVBSAudioListener@1@I@Z": "??_EBSAudioListener@@UEAAPEAXI@Z",
 "?ScalarDeletingDestructor@f4m_141af51c0@@YAPEAXPEAVBSNullImplAudioListener@1@I@Z": "??_EBSNullImplAudioListener@@UEAAPEAXI@Z"
 }
 }

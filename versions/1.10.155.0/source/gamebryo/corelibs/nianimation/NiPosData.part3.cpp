@@ -186,58 +186,6 @@ bool IsEqual(NiPosDataView* data, NiPosDataView* other)
 }
 }   // namespace f4m_141c2fd40
 
-// @f4 0x141c2fdd0
-// NiPosData::CreateObject   niposdata.cpp:104
-namespace f4m_141c2fde0 {
-struct MemoryManager {
-    void* Allocate(size_t size, uint32_t align, bool aligned) throw();
-};
-
-struct NiPosData {
-    void* vtable;
-    void* base;
-    uint32_t a;
-    uint8_t pad14[0x4];
-    uint64_t b;
-    uint32_t c;
-    uint8_t d;
-};
-
-extern int DAT_1438cce00;
-extern MemoryManager DAT_1438cc980;
-extern char DAT_142e1d818[];
-extern __declspec(thread) int etMemContextS;
-void NiObject_ctor(void*) throw();
-void MemoryManager_UpdateInitState(void*, void*) throw();
-
-struct ContextGuard {
-    int saved;
-    ContextGuard(int value) { saved = etMemContextS; etMemContextS = value; }
-    ~ContextGuard() { etMemContextS = saved; }
-};
-
-void* NiPosData_CreateObject()
-{
-    ContextGuard guard(0x74);
-    if (DAT_1438cce00 != 2)
-    {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    NiPosData* obj = (NiPosData*)DAT_1438cc980.Allocate(0x28, 0, false);
-    if (obj)
-    {
-        NiObject_ctor(obj);
-        ((void**)obj)[0] = (void*)DAT_142e1d818;
-        obj->a = 0;
-        obj->b = 0;
-        obj->c = 0;
-        obj->d = 0;
-        return obj;
-    }
-    return obj;
-}
-}   // namespace f4m_141c2fde0
-
 // @f4 0x141c2fee0
 // NiPosData::ReplaceAnim   niposdata.cpp:36
 #pragma push_macro("ms_deletes")

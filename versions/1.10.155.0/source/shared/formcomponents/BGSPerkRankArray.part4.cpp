@@ -365,50 +365,6 @@ uint32_t InitItemPerkRankDataVisitor_op_call(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_140146d10
 
-// @f4 0x140146d70
-// BGSPerkRankArray::`scalar deleting destructor'
-namespace f4m_140146d80 {
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-
-// src: RTTI
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent() throw() {}
-};
-
-// src: RTTI
-class BGSPerkRankArray : public BaseFormComponent
-{
-public:
-    static void operator delete(void* memory)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        ((MemoryManager*)&DAT_1438cc980)->Deallocate(memory, false);
-    }
-
-    virtual ~BGSPerkRankArray() throw()
-    {
-        BGSPerkRankArray_ClearPerks(0);
-    }
-
-    void BGSPerkRankArray_ClearPerks(uint32_t unused) throw();
-    void* BGSPerkRankArray_scalar_deleting_destructor(uint32_t flags);
-};
-
-void* BGSPerkRankArray::BGSPerkRankArray_scalar_deleting_destructor(uint32_t flags)
-{
-    this->BGSPerkRankArray::~BGSPerkRankArray();
-    if (flags & 1)
-        operator delete(this);
-    return this;
-}
-}   // namespace f4m_140146d80
-
 // @f4 0x1429ab240
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
 namespace f4m_1429ab250 {

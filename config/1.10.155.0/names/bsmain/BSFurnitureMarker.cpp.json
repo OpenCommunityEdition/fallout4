@@ -43,12 +43,10 @@
 "?CopyMembers@NiExtraData@f4m_141cc6860@@QEAAXPEAV12@AEAVNiCloningProcess@2@@Z": "?CopyMembers@NiExtraData@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z"
 },
 "4": {
-"??$ConstructItems@AEBVBSFurnitureMarker@f4m_141cc6dc0@@@?$BSTArray@VBSFurnitureMarker@f4m_141cc6dc0@@VBSTArrayHeapAllocator@@@f4m_141cc6dc0@@AEAAXIIAEBVBSFurnitureMarker@1@@Z": "??$ConstructItems@AEBVBSFurnitureMarker@@@?$BSTArray@VBSFurnitureMarker@@VBSTArrayHeapAllocator@@@@AEAAXIIAEBVBSFurnitureMarker@@@Z",
 "??1BSTArrayBase_FUN_141b10fc0@f4m_141cc7040@@QEAA@XZ": "??1BSTArrayBase@@IEAA@XZ",
 "??1BSTArrayHeapAllocator_FUN_141b11250@f4m_141cc7040@@QEAA@XZ": "??1BSTArrayHeapAllocator@@IEAA@XZ",
 "??1NodeBase_NiExtraData_dtor@f4m_141cc7040@@UEAA@XZ": "??1NiExtraData@@UEAA@XZ",
 "??_7BSFurnitureMarkerNode@f4m_141cc7040@@6B@": "??_7BSFurnitureMarkerNode@@6B@",
-"?Add@BSFurnitureMarkerArray@f4m_141cc70e0@@QEAAIAEBUBSFurnitureMarker@2@@Z": "?Add@?$BSTArray@VBSFurnitureMarker@@VBSTArrayHeapAllocator@@@@QEAAIAEBVBSFurnitureMarker@@@Z",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?AllocateSufficient_f@f4m_141cc6d80@@YAXPEAUArr@1@I@Z": "??$AllocateSufficient@VBSFurnitureMarker@@VBSTArrayHeapAllocator@@@@YAXAEAV?$BSTArray@VBSFurnitureMarker@@VBSTArrayHeapAllocator@@@@I@Z",
 "?BSFixedString_ctor@f4m_142af4a10@@YAPEAVBSFixedString@1@PEAV21@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
@@ -60,7 +58,6 @@
 "?BSFurnitureMarkerNode_IsEqual@f4m_141cc6be0@@YAXXZ": "?IsEqual@BSFurnitureMarkerNode@@UEAA_NPEAVNiObject@@@Z",
 "?BSFurnitureMarkerNode_LinkObject@f4m_141cc6af0@@YAXXZ": "?LinkObject@BSFurnitureMarkerNode@@UEAAXAEAVNiStream@@@Z",
 "?BSFurnitureMarkerNode_LoadBinary@f4m_141cc6980@@YAXPEAUExtraData_141cc6980@1@PEAUStream_141cc6980@1@@Z": "?LoadBinary@BSFurnitureMarkerNode@@UEAAXAEAVNiStream@@@Z",
-"?BSFurnitureMarkerNode_QNumMarkers@f4m_141cc71e0@@YAIPEBUObject_141cc71e0@1@@Z": "?QNumMarkers@BSFurnitureMarkerNode@@QEBAIXZ",
 "?BSFurnitureMarkerNode_RegisterStreamables@f4m_141cc6b00@@YAXXZ": "?RegisterStreamables@BSFurnitureMarkerNode@@UEAA_NAEAVNiStream@@@Z",
 "?BSFurnitureMarkerNode_SaveBinary@BSFurnitureMarkerNode@f4m_141cc6b10@@QEAAXPEAVNiStream@2@@Z": "?SaveBinary@BSFurnitureMarkerNode@@UEAAXAEAVNiStream@@@Z",
 "?BSFurnitureMarkerNode_TagS@f4m_141cc6d00@@3UNiFixedName@1@A": "?TagS@BSFurnitureMarkerNode@@0VBSFixedString@@B",

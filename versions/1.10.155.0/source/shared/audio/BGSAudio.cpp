@@ -1,5 +1,9 @@
 #include "bsmain/xinisetting.h"
+#include "shared/audio/bgsaudio.local.h"
 #include "shared/misc/xgamesetting.h"
+#include "shared/tesforms/gameplay/bgssoundkeywordmapping.h"
+
+namespace { extern KeywordStringSearchTree SKMSearchTree; }
 
 namespace {
 
@@ -14,3 +18,11 @@ SettingT<GameSettingCollection> fPipboyRadioMinFrequency("fPipboyRadioMinFrequen
 SettingT<GameSettingCollection> fPipboyRadioMaxFrequency("fPipboyRadioMaxFrequency", 110.0f);
 
 }  // namespace
+
+namespace BGSAudio {
+
+void RegisterKeywordSoundMapping(const BGSSoundKeywordMapping &arMapping) {
+    SKMSearchTree.Insert(arMapping);
+}
+
+}  // namespace BGSAudio

@@ -917,16 +917,6 @@ uint32_t BSTArray_ForEach(ItemArray* items, Context* context)
 }
 }   // namespace f4m_14211c260
 
-// @f4 0x14211c330
-// Scaleform::Render::Color::Color   render_color.h:163
-namespace f4m_14211c340 {
-// Render_Color_ctor: returns its first register argument unchanged.
-uint64_t Render_Color_ctor(uint64_t value)
-{
-    return value;
-}
-}   // namespace f4m_14211c340
-
 // @f4 0x14211c490
 // Scaleform::GFx::DrawTextManager::TextParams::TextParams
 namespace f4m_14211c4a0 {
@@ -1014,35 +1004,6 @@ void* DebugTextData_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_14211c780
 
-// @f4 0x14211c7d0
-// IDebugText::`scalar deleting destructor'
-namespace f4m_14211c7e0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AVIDebugText@@)
-class IDebugText {
-public:
-    virtual ~IDebugText() {}
-};
-
-// src: RTTI (slot 0 of IDebugText's vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(IDebugText* object, unsigned int flags)
-{
-    object->IDebugText::~IDebugText();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_14211c7e0
-
 // @f4 0x14211c9f0
 // NiTPointerListBase<DFALL<NiTListItem<DebugTextData *> >,DebugTextData *>::Remove   nitpointerlistbase.inl:323
 namespace f4m_14211ca00 {
@@ -1101,62 +1062,6 @@ DebugTextData* DebugTextList::Remove(DebugTextData* const& element)
     return kPos ? RemovePos(kPos) : element;
 }
 }   // namespace f4m_14211ca00
-
-// @f4 0x14211ccb0
-// DebugText::SetCurrentLine   debugtext.h:104
-namespace f4m_14211ccc0 {
-// src: reasoned - assigns an indexed 32-bit slot after seventeen leading slots.
-void SetIndexedDword(unsigned int* values, int index, unsigned int value)
-{
-    values[static_cast<__int64>(index) + 17] = value;
-}
-}   // namespace f4m_14211ccc0
-
-// @f4 0x14211ccc0
-// Scaleform::Render::Color::SetRGBAFloat   render_color.h:493
-namespace f4m_14211ccd0 {
-struct Object;
-
-struct Object
-{
-	unsigned char u0;
-	unsigned char u1;
-	unsigned char u2;
-	unsigned char u3;
-};
-
-
-
-void Render_Color_SetRGBAFloat(Object* apThis, float afArg1, float afArg2, float afArg3, float afArg4)
-{
-	apThis->u2 = (unsigned char)((__int64)(afArg1 * 255.0f));
-	apThis->u1 = (unsigned char)((__int64)(afArg2 * 255.0f));
-	apThis->u0 = (unsigned char)((__int64)(afArg3 * 255.0f));
-	apThis->u3 = (unsigned char)((__int64)(afArg4 * 255.0f));
-}
-}   // namespace f4m_14211ccd0
-
-// @f4 0x14211cd00
-// Scaleform::Render::Color::SetRGBFloat   render_color.h:499
-namespace f4m_14211cd10 {
-struct Object;
-
-struct Object
-{
-	unsigned char u0;
-	unsigned char u1;
-	unsigned char u2;
-};
-
-
-
-void Render_Color_SetRGBFloat(Object* apThis, float afArg1, float afArg2, float afArg3)
-{
-	apThis->u2 = (unsigned char)((__int64)(afArg1 * 255.0f));
-	apThis->u1 = (unsigned char)((__int64)(afArg2 * 255.0f));
-	apThis->u0 = (unsigned char)((__int64)(afArg3 * 255.0f));
-}
-}   // namespace f4m_14211cd10
 
 // @f4 0x142b15b90
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   setting.h:345

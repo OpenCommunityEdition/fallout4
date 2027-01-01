@@ -10,6 +10,9 @@ class __declspec(dllexport) hkbSenseHandleModifier;
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template void hkArrayUtil::destruct<hkbSenseHandleModifier::Range>(hkbSenseHandleModifier::Range *, int, hkTrait::TraitBool<0>);
 template hkArray<hkbSenseHandleModifier::Range, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
@@ -29,3 +32,7 @@ template void hkArrayBase<hkbSenseHandleModifier::Range>::clear();
 template void hkArray<hkbSenseHandleModifier::Range, hkContainerHeapAllocator>::clearAndDeallocate();
 template int hkArrayBase<hkbSenseHandleModifier::Range>::getCapacity() const;
 template int hkArrayBase<hkbSenseHandleModifier::Range>::getSize() const;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+#endif

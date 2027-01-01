@@ -353,18 +353,6 @@ extern "C" com_error_141d1d980* com_error_ctor(com_error_141d1d980* self, uint32
 }
 }   // namespace f4m_141d1d980
 
-// @f4 0x141d1dc40
-// DirectX::ScratchImage::~ScratchImage   directxtex.h:179
-namespace f4m_141d1dc50 {
-void DirectX_ScratchImage_Release();
-
-void DirectX_ScratchImage_dtor(void)
-{
-    DirectX_ScratchImage_Release();
-    return;
-}
-}   // namespace f4m_141d1dc50
-
 // @f4 0x141d1dc50
 // _com_error::~_com_error   comdef.h:288
 namespace f4m_141d1dc60 {
@@ -392,39 +380,6 @@ extern "C" void com_error_dtor(com_error_141d1dc60* self)
     }
 }
 }   // namespace f4m_141d1dc60
-
-// @f4 0x141d1dd50
-// BSTObjectArena<BSGraphics::StructuredBuffer *,BSTObjectArenaHeapAlloc,128>::Iterator::operator*   bstobjectarena.h:517
-namespace f4m_141d1dd60 {
-struct Object_141d1dd60
-{
-    uint64_t value; // 0x00
-};
-
-// Returns the 64-bit field at offset 0x0.
-uint64_t BSTObjectArena_Iterator_op_times(const Object_141d1dd60* object)
-{
-    return object->value;
-}
-}   // namespace f4m_141d1dd60
-
-// @f4 0x141d1dd60
-// BSTObjectArena<BSGraphics::StructuredBuffer *,BSTObjectArenaHeapAlloc,128>::Iterator::operator++   bstobjectarena.h:491
-namespace f4m_141d1dd70 {
-// src: REASONED advances the iterator and follows the next chunk when the current one ends.
-uintptr_t* AdvanceChunkIteratorBy8ToBoundary400(uintptr_t* fields) {
-    const uintptr_t chunk = fields[1];
-    fields[0] += 0x8;
-    const uintptr_t end = chunk + 0x400;
-    if (fields[0] >= end) {
-        fields[1] = *reinterpret_cast<const uintptr_t*>(end);
-        if (fields[1]) {
-            fields[0] = fields[1];
-        }
-    }
-    return fields;
-}
-}   // namespace f4m_141d1dd70
 
 // @f4 0x141d1dd90
 // BSContainer::HashMapDeleter<unsigned __int64,ID3D11InputLayout *>::operator()   bsgraphicsrenderer.cpp:118

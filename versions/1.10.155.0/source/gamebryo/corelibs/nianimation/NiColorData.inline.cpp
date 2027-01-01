@@ -6,5 +6,6 @@
 template NiPointer<NiColorData>::NiPointer(NiColorData *);
 template NiPointer<NiColorData>::~NiPointer();
 template NiPointer<NiColorData> & NiPointer<NiColorData>::operator=(NiPointer<NiColorData> const &);
+template NiColorData * NiPointer<NiColorData>::operator->() const;
 template NiColorData * NiPointer<NiColorData>::Acquire(NiColorData *);
 template void NiPointer<NiColorData>::Release(NiColorData *);

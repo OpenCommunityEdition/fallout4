@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TextureManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) IMovementState;
 class __declspec(dllexport) NiTexture;
 class __declspec(dllexport) NiAVObject;
 class __declspec(dllexport) ProcessObjectsCheck;
@@ -11,6 +12,7 @@ class __declspec(dllexport) MemoryLevelManager;
 #include "bscore/bstevent.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bspathfinding/imovementstate.h"
 #include "bsresource/bsresourcecachedrive.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsshader/bsfadenode.h"

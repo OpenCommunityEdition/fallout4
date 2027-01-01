@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkClass.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkCrc32StreamWriter;
+class __declspec(dllexport) hkClassMember;
 
 #include "havok/common/base/reflection/hkclass.h"
 #include "havok/common/base/reflection/hkclassmember.h"

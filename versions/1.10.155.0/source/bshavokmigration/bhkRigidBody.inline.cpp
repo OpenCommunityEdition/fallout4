@@ -6,6 +6,7 @@ class __declspec(dllexport) hkVector4f;
 #endif
 
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 #include "havok/common/base/math/matrix/hkmatrix3f.h"
@@ -15,6 +16,9 @@ class __declspec(dllexport) hkVector4f;
 #endif
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+float (*phkMath_fabs)(const float) = &hkMath::fabs;
 template void NiBinaryStreamSave<hkBool>(NiBinaryStream &, hkBool const *, unsigned int);
 template void NiBinaryStreamSave<hkQuaternionf>(NiBinaryStream &, hkQuaternionf const *, unsigned int);
 template void NiBinaryStreamSave<hkVector4f>(NiBinaryStream &, hkVector4f const *, unsigned int);

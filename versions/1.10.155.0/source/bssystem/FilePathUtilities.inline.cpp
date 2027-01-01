@@ -15,6 +15,8 @@ template BSTObjectArena<BSTTuple<char const *, unsigned __int64>, BSTObjectArena
 template BSTObjectArena<BSTTuple<char const *, unsigned __int64>, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
 template bool BSTObjectArena<BSTTuple<char const *, unsigned __int64>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator==(BSTObjectArena<BSTTuple<char const *, unsigned __int64>, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template bool BSTObjectArena<BSTTuple<char const *, unsigned __int64>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator!=(BSTObjectArena<BSTTuple<char const *, unsigned __int64>, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
+template BSTTuple<char const *, unsigned __int64> * BSTObjectArena<BSTTuple<char const *, unsigned __int64>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator->();
+template BSTObjectArena<BSTTuple<char const *, unsigned __int64>, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BSTTuple<char const *, unsigned __int64>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
 template BSTObjectArena<BSTTuple<char const *, unsigned __int64>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSTTuple<char const *, unsigned __int64>, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 template void BSTObjectArena<BSTTuple<char const *, unsigned __int64>, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
 template BSTObjectArena<BSTTuple<char const *, unsigned __int64>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSTTuple<char const *, unsigned __int64>, BSTObjectArenaScrapAlloc, 32>::End() const;

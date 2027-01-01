@@ -351,17 +351,6 @@ void* BSShadowDirectionalLight_scalar_deleting_destructor(void* apArg1, int apAr
 }
 }   // namespace f4m_1428cd1d0
 
-// @f4 0x1428cd240
-// BSShaderAccumulator::SetDepthPassIndex   bsshaderaccumulator.h:244
-namespace f4m_1428cd250 {
-struct Obj {
-    char m_pad_0x0[0x580];
-    int m_value;
-};
-
-void BSShaderAccumulator_SetDepthPassIndex(Obj* self, int v) { self->m_value = v; }
-}   // namespace f4m_1428cd250
-
 // @f4 0x1428cd260
 // BSCullingProcess::SetRecurseToGeometry   bscullingprocess.h:450
 namespace f4m_1428cd270 {

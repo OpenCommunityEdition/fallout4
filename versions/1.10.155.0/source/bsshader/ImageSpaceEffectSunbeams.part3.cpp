@@ -271,19 +271,3 @@ void* ImageSpaceEffectSunbeams_scalar_deleting_destructor(void* apArg1, int apAr
     return apArg1;
 }
 }   // namespace f4m_142871510
-
-// @f4 0x142871560
-// ImageSpaceEffectSunbeams::IsActive   imagespaceeffectsunbeams.h:42
-namespace f4m_142871570 {
-extern bool ImageSpaceEffectSunbeams_bEnabled;
-struct Object_142871570 {
-    char pad00[8];
-    bool enabled;  // 08
-};
-
-// True when both the object's flag and the global flag at 0x146732914 are set.
-bool ImageSpaceEffectSunbeams_IsActive(Object_142871570* object)
-{
-    return object->enabled && ImageSpaceEffectSunbeams_bEnabled;
-}
-}   // namespace f4m_142871570

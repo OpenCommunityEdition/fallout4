@@ -1,11 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TESImageSpaceModifier.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) NiAnimationKey;
+class __declspec(dllexport) NiColorData;
+class __declspec(dllexport) NiFloatData;
 class __declspec(dllexport) NiColorKey;
 class __declspec(dllexport) NiFloatKey;
 class __declspec(dllexport) NiColorA;
-class __declspec(dllexport) NiColorData;
-class __declspec(dllexport) NiFloatData;
 class __declspec(dllexport) ImageSpaceManager;
 
 #include "bsshader/imagespacemanager.h"
@@ -35,6 +35,8 @@ template NiPointer<NiColorInterpolator>::~NiPointer();
 template NiPointer<NiFloatInterpolator>::~NiPointer();
 template NiPointer<NiColorInterpolator> & NiPointer<NiColorInterpolator>::operator=(NiColorInterpolator *);
 template NiPointer<NiFloatInterpolator> & NiPointer<NiFloatInterpolator>::operator=(NiFloatInterpolator *);
+template NiColorInterpolator * NiPointer<NiColorInterpolator>::operator->() const;
+template NiFloatInterpolator * NiPointer<NiFloatInterpolator>::operator->() const;
 template NiColorInterpolator * NiPointer<NiColorInterpolator>::Acquire(NiColorInterpolator *);
 template NiFloatInterpolator * NiPointer<NiFloatInterpolator>::Acquire(NiFloatInterpolator *);
 template TESForm * ConcreteFormFactory<TESImageSpaceModifier, 93>::Create();

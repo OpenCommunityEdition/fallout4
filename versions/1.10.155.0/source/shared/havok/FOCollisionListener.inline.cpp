@@ -17,6 +17,9 @@ struct __declspec(dllexport) BGSCollisionSoundEvent;
 #include "havok/source/physics/physics/hknptypes.h"
 #include "shared/ai/actorcause.h"
 #include "shared/havok/focollisionlistener.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -41,6 +44,12 @@ template BSTSingletonSDMOpStaticBuffer<FOCollisionListener>::~BSTSingletonSDMOpS
 template NiPointer<bhkNPCollisionObject> & NiPointer<bhkNPCollisionObject>::operator=(bhkNPCollisionObject *);
 template hkBool hkEnum<hknpContactSolverType::Enum, unsigned char>::operator==(hknpContactSolverType::Enum) const;
 template bool BSTArrayConstIterator<FOCollisionListener::ObjectDamageImpactData>::operator!=(BSTArrayConstIterator<FOCollisionListener::ObjectDamageImpactData> const &) const;
+template FOCollisionListener::ObjectDamageImpactData & BSTArrayIterator<FOCollisionListener::ObjectDamageImpactData>::operator*() const;
+template BSTArrayIterator<FOCollisionListener::ObjectDamageImpactData> & BSTArrayIterator<FOCollisionListener::ObjectDamageImpactData>::operator++();
 template struct Emit<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > (ActorCause::*)(), &ActorCause::QActor>;
 template BSTArrayIterator<FOCollisionListener::ObjectDamageImpactData> BSTArray<FOCollisionListener::ObjectDamageImpactData, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<FOCollisionListener::ObjectDamageImpactData> BSTArray<FOCollisionListener::ObjectDamageImpactData, BSTArrayHeapAllocator>::end();
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+#endif

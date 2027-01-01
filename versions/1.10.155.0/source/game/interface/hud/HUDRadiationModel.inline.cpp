@@ -18,6 +18,7 @@ class __declspec(dllexport) ActiveEffect;
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bssystem/bstsmartpointer.h"
 #include "game/interface/hud/hudradiationmodel.h"
 #include "game/magic/activeeffect.h"
 #include "game/magic/magictarget.h"
@@ -145,6 +146,15 @@ template float const & BSTArray<float, BSTSmallArrayHeapAllocator<104>>::operato
 template BSTEventSink<CurrentRadiationSourceCount> *const & BSTArray<BSTEventSink<CurrentRadiationSourceCount> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>> *const & BSTArray<BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template PlayerRadiationDamageData const & BSTArray<PlayerRadiationDamageData, BSTSmallArrayHeapAllocator<128>>::operator[](unsigned int) const;
+template BSTEventSink<CurrentRadiationSourceCount> *& BSTArrayIterator<BSTEventSink<CurrentRadiationSourceCount> *>::operator*() const;
+template BSTEventSink<CurrentRadsDisplayMagnitude> *& BSTArrayIterator<BSTEventSink<CurrentRadsDisplayMagnitude> *>::operator*() const;
+template BSTEventSink<CurrentRadsPercentOfLethal> *& BSTArrayIterator<BSTEventSink<CurrentRadsPercentOfLethal> *>::operator*() const;
+template PlayerRadiationDamageData & BSTArrayIterator<PlayerRadiationDamageData>::operator*() const;
+template ActiveEffect & BSTSmartPointer<ActiveEffect, ::BSTSmartPointerIntrusiveRefCount>::operator*() const;
+template BSTArrayIterator<BSTEventSink<CurrentRadiationSourceCount> *> & BSTArrayIterator<BSTEventSink<CurrentRadiationSourceCount> *>::operator++();
+template BSTArrayIterator<BSTEventSink<CurrentRadsDisplayMagnitude> *> & BSTArrayIterator<BSTEventSink<CurrentRadsDisplayMagnitude> *>::operator++();
+template BSTArrayIterator<BSTEventSink<CurrentRadsPercentOfLethal> *> & BSTArrayIterator<BSTEventSink<CurrentRadsPercentOfLethal> *>::operator++();
+template BSTArrayIterator<PlayerRadiationDamageData> & BSTArrayIterator<PlayerRadiationDamageData>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<CurrentRadiationSourceCount> *, BSTEventSink<CurrentRadiationSourceCount> *>::operator()(BSTEventSink<CurrentRadiationSourceCount> *const &, BSTEventSink<CurrentRadiationSourceCount> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>> *, BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>> *>::operator()(BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>> *const &, BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>> *const &) const;
 template unsigned int BSTArray<float, BSTSmallArrayHeapAllocator<104>>::Add(float const &);

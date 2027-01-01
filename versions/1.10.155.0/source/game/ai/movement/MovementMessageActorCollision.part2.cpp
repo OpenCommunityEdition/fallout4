@@ -128,33 +128,6 @@ void MovementMessageActorCollision_FixupNumericID(MovementMessageActorCollision*
 }
 }   // namespace f4m_140f3b260
 
-// @f4 0x140f3b830
-// MovementMessage::`scalar deleting destructor'
-namespace f4m_140f3b840 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class MovementMessage;
-
-void MovementMessage_dtor(MovementMessage* object);  // MovementMessage's destructor
-
-// src: RTTI (slot 0 of MovementMessage's vtable, .?AVMovementMessage@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(MovementMessage* object, unsigned int flags)
-{
-    MovementMessage_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140f3b840
-
 // @f4 0x140f3b890
 // MovementMessageActorCollision::`scalar deleting destructor'
 namespace f4m_140f3b8a0 {
@@ -232,24 +205,6 @@ MovementMessageActorCollision* BSTDerivedCreator_Create() {
     return new MovementMessageActorCollision();
 }
 }   // namespace f4m_140f3b930
-
-// @f4 0x140f3b9a0
-// MovementMessage::GetMessageType   movementmessage.h:53
-namespace f4m_140f3b9b0 {
-struct vc0 {
-    virtual void s0();
-    virtual void s1();
-    virtual void s2();
-};
-
-
-void MovementMessage_GetMessageType(__int64 a0)
-{
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s2();
-    return;
-}
-}   // namespace f4m_140f3b9b0
 
 // @f4 0x142aaf650
 // `anonymous namespace'::`dynamic initializer for 'autoRegisterMovementMessageActorCollision''   movementmessageactorcollision.cpp:24

@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TESConditionItem.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) CONDITION_ITEM_DATA;
+struct __declspec(dllexport) ConditionCheckParams;
 struct __declspec(dllexport) FUNCTION_DATA;
 class __declspec(dllexport) TESConditionItem;
 
@@ -12,6 +13,7 @@ class __declspec(dllexport) TESConditionItem;
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/iaitarget.h"
 #include "shared/ai/ipackagedata.h"
+#include "shared/ai/tescondition.h"
 #include "shared/ai/tesconditionitem.h"
 #include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/world/tesobjectrefr.h"

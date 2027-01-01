@@ -525,27 +525,6 @@ void CreateNS_BSNodeReferences_Create(void)
 }
 }   // namespace f4m_141cfbc40
 
-// @f4 0x141cfbc40
-// BSReference::BSReference   bsreference.h:54
-namespace f4m_141cfbc50 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x8];
-	unsigned __int64 uiValue;
-};
-extern void* DAT_142e32838[];
-void NiObject_ctor(Object* apThis);
-
-Object* BSReference_ctor(Object* apThis)
-{
-	NiObject_ctor(apThis);
-	apThis->pVtable = DAT_142e32838;
-	apThis->uiValue = 0;
-	return apThis;
-}
-}   // namespace f4m_141cfbc50
-
 // @f4 0x142af5850
 // `dynamic initializer for 'BSNodeReferences::ms_RTTI''   bsreference.cpp:25
 namespace f4m_142af5860 {

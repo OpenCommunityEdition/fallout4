@@ -77,6 +77,7 @@ template hkgpIndexedMeshDefinitions::Edge & hkArrayBase<hkgpIndexedMeshDefinitio
 template hkgpIndexedMesh::EdgeMatch & hkArrayBase<hkgpIndexedMesh::EdgeMatch>::operator[](int);
 template hkgpIndexedMesh::SetInfos & hkArrayBase<hkgpIndexedMesh::SetInfos>::operator[](int);
 template hkArray<hkgpIndexedMesh::EdgeMatch, hkContainerHeapAllocator> & hkArrayBase<hkArray<hkgpIndexedMesh::EdgeMatch, hkContainerHeapAllocator>>::operator[](int);
+template hkgpAbstractMesh<hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::Triangle, hkContainerHeapAllocator>::TriangleIterator & hkgpAbstractMesh<hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::Triangle, hkContainerHeapAllocator>::TriangleIterator::operator++();
 template hkgpIndexedMeshDefinitions::Triangle * hkgpAbstractMesh<hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::Triangle, hkContainerHeapAllocator>::TriangleIterator::operator()() const;
 template hkgpIndexedMeshDefinitions::Vertex * hkPointerMapCast<hkgpIndexedMeshDefinitions::Vertex *, unsigned __int64>::LoadCast(unsigned __int64);
 template unsigned __int64 hkPointerMapCast<hkgpIndexedMeshDefinitions::Vertex *, unsigned __int64>::StoreCast(hkgpIndexedMeshDefinitions::Vertex *);
@@ -107,6 +108,7 @@ template hkgpIndexedMeshDefinitions::Edge & hkArrayBase<hkgpIndexedMeshDefinitio
 template hkgpIndexedMeshDefinitions::Triangle ** hkArrayBase<hkgpIndexedMeshDefinitions::Triangle *>::begin();
 template hkgpIndexedMeshDefinitions::Triangle *const * hkArrayBase<hkgpIndexedMeshDefinitions::Triangle *>::begin() const;
 template void hkgpTopology::Edge<hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::Triangle, hkgpIndexedMeshDefinitions::Vertex *>::bind(hkgpTopology::Edge<hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::Triangle, hkgpIndexedMeshDefinitions::Vertex *> const &) const;
+template bool hkgpTopology::Edge<hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::Triangle, hkgpIndexedMeshDefinitions::Vertex *>::canBind(hkgpTopology::Edge<hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::Triangle, hkgpIndexedMeshDefinitions::Vertex *> const &) const;
 template void hkArrayBase<hkgpIndexedMeshDefinitions::Triangle *>::clear();
 template void hkArrayBase<hkgpIndexedMeshDefinitions::Edge>::clear();
 template void hkPointerMap<unsigned __int64, hkgpIndexedMeshDefinitions::Vertex *, hkContainerHeapAllocator>::clear();

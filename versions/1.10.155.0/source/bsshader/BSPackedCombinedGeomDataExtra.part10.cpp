@@ -1574,36 +1574,6 @@ bool lambda_2954bf3f_op_call(unsigned int* apValue, void** appObject)
 }
 }   // namespace f4m_142847920
 
-// @f4 0x1428479a0
-// <lambda_fe896b46365c79613fb6f2a7d6fab71b>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1428479b0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_fe896b46_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1428479b0
-
-// @f4 0x1428479c0
-// <lambda_fe896b46365c79613fb6f2a7d6fab71b>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1428479d0 {
-// The engine-wide object the registration is sent to.
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* registry, void* item);
-
-// Registers the caller's object with the engine-wide registry and reports success.
-bool lambda_fe896b46(void* item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_1428479d0
-
 // @f4 0x142847a10
 // <lambda_d3d942f2e9acb7073c563715a0236c96>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_142847a20 {
@@ -2484,20 +2454,6 @@ void* BSPackedSharedGeometryBuilder_scalar_deleting_destructor(void* apArg1, int
     return apArg1;
 }
 }   // namespace f4m_142849070
-
-// @f4 0x142849890
-// BSPackedCombinedSharedGeomDataExtra::GetRTTI   bspackedcombinedgeomdataextra.h:197
-namespace f4m_1428498a0 {
-class NiRTTI;
-class BSPackedCombinedSharedGeomDataExtra;
-extern const NiRTTI BSPackedCombinedSharedGeomDataExtra_ms_RTTI;
-
-// src: RTTI identifies the receiver of BSPackedCombinedSharedGeomDataExtra_GetRTTI_f. The modding community identifies slot 2 as GetRTTI.
-const NiRTTI* BSPackedCombinedSharedGeomDataExtra_GetRTTI(const BSPackedCombinedSharedGeomDataExtra*)
-{
-    return &BSPackedCombinedSharedGeomDataExtra_ms_RTTI;
-}
-}   // namespace f4m_1428498a0
 
 // @f4 0x14284a1c0
 // BSFadeNode::SetMergedGeomBoundArrayAllocSize   bsfadenode.h:335

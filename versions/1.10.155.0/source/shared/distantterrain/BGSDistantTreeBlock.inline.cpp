@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSTerrainManager;
 class __declspec(dllexport) BGSDistantTreeBlock;
+class __declspec(dllexport) BSMultiStreamInstanceTriShape;
 
 #include "bscore/bscoretypes.h"
 #include "bscore/bssafesleep.h"
@@ -12,6 +13,7 @@ class __declspec(dllexport) BGSDistantTreeBlock;
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
+#include "bsgraphics/win32/bsgraphicsrenderer_win32.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsmultistreaminstancetrishape.h"
 #include "bsmain/bsqueuedresourcecollection.h"
@@ -149,6 +151,9 @@ template bool BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Ent
 template BGSDistantTreeBlock::TreeGroup *& BSTArray<BGSDistantTreeBlock::TreeGroup *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BGSDistantTreeBlock::InstanceData & BSTArray<BGSDistantTreeBlock::InstanceData, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BGSDistantTreeBlock::TreeType & BSTArray<BGSDistantTreeBlock::TreeType, BSTArrayHeapAllocator>::operator[](unsigned int);
+template BSMultiStreamInstanceTriShape * NiPointer<BSMultiStreamInstanceTriShape>::operator->() const;
+template BSResource::Entry<BGSDistantTreeBlock *, BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSResource::EntryDB<BGSBttDB::DBTraits>>::CArgs> *& BSTObjectArena<BSResource::Entry<BGSDistantTreeBlock *, BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSResource::EntryDB<BGSBttDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::Iterator::operator*();
+template BSTObjectArena<BSResource::Entry<BGSDistantTreeBlock *, BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSResource::EntryDB<BGSBttDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::Iterator & BSTObjectArena<BSResource::Entry<BGSDistantTreeBlock *, BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSResource::EntryDB<BGSBttDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::Iterator::operator++();
 template bool BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSDistantTreeBlock *, BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSResource::EntryDB<BGSBttDB::DBTraits>>::CArgs>, BSResource::EntryDB<BGSBttDB::DBTraits>>, 1024>::StreamRequestKey::operator<(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSDistantTreeBlock *, BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSResource::EntryDB<BGSBttDB::DBTraits>>::CArgs>, BSResource::EntryDB<BGSBttDB::DBTraits>>, 1024>::StreamRequestKey const &) const;
 template bool BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSDistantTreeBlock *, BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSResource::EntryDB<BGSBttDB::DBTraits>>::CArgs>, BSResource::EntryDB<BGSBttDB::DBTraits>>, 1024>::StreamRequestKey::operator>(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSDistantTreeBlock *, BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSResource::EntryDB<BGSBttDB::DBTraits>>::CArgs>, BSResource::EntryDB<BGSBttDB::DBTraits>>, 1024>::StreamRequestKey const &) const;
 template bool BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSDistantTreeBlock *, BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSResource::EntryDB<BGSBttDB::DBTraits>>::CArgs>, BSResource::EntryDB<BGSBttDB::DBTraits>>, 1024>::StreamRequestKey::operator>=(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSDistantTreeBlock *, BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSResource::EntryDB<BGSBttDB::DBTraits>>::CArgs>, BSResource::EntryDB<BGSBttDB::DBTraits>>, 1024>::StreamRequestKey const &) const;
@@ -329,6 +334,7 @@ template unsigned int BSResource::EntryBucketQueue<BSResource::Entry<BGSDistantT
 template unsigned int BSResource::EntryDB<BGSBttDB::DBTraits>::UserFlush(BSResource::IEntryDB::NotifyLoadDone *, unsigned int);
 
 #ifdef BETAVERSION
+template BSResource::Entry<BGSDistantTreeBlock *, BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSResource::EntryDB<BGSBttDB::DBTraits>>::CArgs> * BSResource::REntryCache<BSResource::EntryCacheTraits<BGSDistantTreeBlock *, BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSResource::EntryDB<BGSBttDB::DBTraits>>::CArgs, BSResource::DAP, 64>>::Acquire<void (BSResource::Entry<BGSDistantTreeBlock *, BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSResource::EntryDB<BGSBttDB::DBTraits>>::CArgs> const &)>(BSResource::ID const &, void (&)(BSResource::Entry<BGSDistantTreeBlock *, BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSResource::EntryDB<BGSBttDB::DBTraits>>::CArgs> const &));
 template BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<BGSDistantTreeBlock *, BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSResource::EntryDB<BGSBttDB::DBTraits>>::CArgs>, BSResource::EntryDB<BGSBttDB::DBTraits>>, 1024>::Streamer();
 template void BSTObjectArena<BSResource::Entry<BGSDistantTreeBlock *, BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSResource::EntryDB<BGSBttDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::ClearFront(bool);
 #endif

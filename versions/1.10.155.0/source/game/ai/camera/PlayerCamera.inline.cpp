@@ -1,8 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for PlayerCamera.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) FirstPersonState;
-class __declspec(dllexport) DialogueCameraState;
 class __declspec(dllexport) ThirdPersonState;
+class __declspec(dllexport) DialogueCameraState;
+class __declspec(dllexport) PlayerCharacter;
 class __declspec(dllexport) FurnitureCameraState;
 class __declspec(dllexport) PlayerCamera;
 class __declspec(dllexport) TweenMenuCameraState;
@@ -30,6 +31,7 @@ class __declspec(dllexport) FreeCameraState;
 #include "game/ai/camera/playercameratransitionstate.h"
 #include "game/ai/camera/thirdpersonstate.h"
 #include "game/ai/camera/tweenmenucamerastate.h"
+#include "game/ai/playercharacter.h"
 #include "havok/physics/physics/dynamics/body/hknpbodyqualitylibrary.h"
 #include "havok/physics/physics/dynamics/world/commands/hknpinternalcommands.h"
 #include "havok/source/common/base/container/blockstream/allocator/hkblockstreamallocator.h"
@@ -77,6 +79,8 @@ template void hkRefPtr<hknpBSWorld>::operator=(hknpBSWorld *);
 template void hkRefPtr<hknpShape>::operator=(hknpShape *);
 template bool BSTArrayConstIterator<BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>>::operator!=(BSTArrayConstIterator<BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>> const &) const;
 template bool BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>::operator!=(TESCameraState const *) const;
+template BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount> & BSTArrayIterator<BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>>::operator*() const;
+template BSTArrayIterator<BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>> & BSTArrayIterator<BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>>::operator++();
 template bool ArrayEqualFunctor<BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>, BleedoutCameraState *>::operator()(BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount> const &, BleedoutCameraState *const &) const;
 template bool ArrayEqualFunctor<BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>, FurnitureCameraState *>::operator()(BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount> const &, FurnitureCameraState *const &) const;
 template bool ArrayEqualFunctor<BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>, FurnitureCameraState const *>::operator()(BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount> const &, FurnitureCameraState const *const &) const;

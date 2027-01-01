@@ -7,4 +7,8 @@ SettingT<INISettingCollection> fMusicUnDuckingSeconds("fMusicUnDuckingSeconds:Au
 SettingT<INISettingCollection> fMusicFinaleCrossFadeTimeIn("fMusicFinaleCrossFadeTimeIn:Audio", 3.0f);
 SettingT<INISettingCollection> fMusicFinaleCrossFadeTimeOut("fMusicFinaleCrossFadeTimeOut:Audio", 6.0f);
 
+bool IsWithinTolerance(unsigned int auiTargetTime, unsigned int auiCurrentTime) {
+    return (auiCurrentTime >= auiTargetTime || auiTargetTime - auiCurrentTime < 50) ? true : false;
+}
+
 }  // namespace

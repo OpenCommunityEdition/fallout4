@@ -4,6 +4,7 @@
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
@@ -24,6 +25,8 @@ template hclStandardLinkConstraintSetMx::Batch const * hkArrayBase<hclStandardLi
 template int hkArrayBase<hclStandardLinkConstraintSetMx::Batch>::getSize() const;
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+void (*phkMath_forcePrefetch_512)(const void *) = &hkMath::forcePrefetch<512>;
 template void hkMxVectorf_Implementation::addMulSHR2<4>(hkVector4f *, hkSimdFloat32 const *, hkVector4f const *);
 template void hkArrayUtil::construct<hkMxVectorf<4>>(hkMxVectorf<4> *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkMxVectorf<4>>(hkMxVectorf<4> *, int, hkTrait::TraitBool<0>);

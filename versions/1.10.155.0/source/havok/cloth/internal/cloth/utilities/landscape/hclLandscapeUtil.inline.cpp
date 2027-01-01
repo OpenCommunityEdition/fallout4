@@ -11,6 +11,9 @@ class __declspec(dllexport) hkVector4f;
 #include "havok/common/base/math/vector/mx/hkmxvectorf.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -36,3 +39,10 @@ template int hkArrayBase<hclStandardLinkConstraintSetMx::Single>::getSize() cons
 template void hkMxVectorf<4>::setW(hkMxVectorf<4> const &);
 template void hkMxSinglef<4>::setZero();
 template unsigned short * hkPadSpu<unsigned short *>::val() const;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+void (*phkMath_prefetch128)(const void *) = &hkMath::prefetch128;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+#endif

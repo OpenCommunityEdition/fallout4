@@ -10,6 +10,9 @@ class __declspec(dllexport) bhkPickData;
 #include "bspathfinding/movementmessage.h"
 #include "bspathfinding/movementmessagejump.h"
 #include "bssystem/bstsmartpointer.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(MovementMessageJump *);
 template BSTArray<BSPathingNode, BSTSmallArrayHeapAllocator<576>>::BSTArray();
@@ -40,5 +43,6 @@ template BSTArrayConstIterator<BSPathingNode> BSTArray<BSPathingNode, BSTSmallAr
 template BSTArrayConstIterator<BSPathingNode> BSTArray<BSPathingNode, BSTSmallArrayHeapAllocator<576>>::end() const;
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 template bool BSTArray<BSPathingNode, BSTSmallArrayHeapAllocator<576>>::CopyTo<BSPathingNode, BSTArrayHeapAllocator>(BSTArray<BSPathingNode, BSTArrayHeapAllocator> &) const;
 #endif

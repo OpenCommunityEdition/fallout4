@@ -2,13 +2,15 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) NiPoint3A;
 class __declspec(dllexport) BSMultiBoundAABB;
+class __declspec(dllexport) BSMultiBound;
 #ifdef BETAVERSION
+class __declspec(dllexport) NiProperty;
 class __declspec(dllexport) MultiBoundMarkerData;
 class __declspec(dllexport) NiAlphaProperty;
-class __declspec(dllexport) NiProperty;
 #endif
 
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bsmultibound.h"
 #include "bsmain/bsmultiboundaabb.h"
 #include "bsmain/bsmultiboundshape.h"
 #include "bsmain/bsqueuedresourcecollection.h"
@@ -32,6 +34,7 @@ template NiTFlags<unsigned short, NiProperty>::NiTFlags();
 template NiPointer<NiAlphaProperty>::~NiPointer();
 template NiTFlags<unsigned short, NiProperty> & NiTFlags<unsigned short, NiProperty>::operator=(unsigned short const &);
 template NiPointer<NiAlphaProperty>::operator NiAlphaProperty *() const;
+template NiAlphaProperty * NiPointer<NiAlphaProperty>::operator->() const;
 template NiAlphaProperty * NiPointer<NiAlphaProperty>::Acquire(NiAlphaProperty *);
 template void NiPointer<NiAlphaProperty>::Release(NiAlphaProperty *);
 template void NiTFlags<unsigned short, NiProperty>::SetBit(bool, unsigned short);

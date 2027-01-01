@@ -558,6 +558,16 @@ template bool bnet::UniquePtr<bnet::ExternalAccountInfo>::operator!=(void const 
 template bool bnet::UniquePtr<bnet::User>::operator!=(void const *) const;
 template bool std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<bnet::Entitlements::Item>>>::operator!=(std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<bnet::Entitlements::Item>>> const &) const;
 template BSPlatform::BSEntitlement & BSTArray<BSPlatform::BSEntitlement, BSTArrayHeapAllocator>::operator[](unsigned int);
+template bnet::_impl::FixedVector<bnet::LegalDocument, 5, 1, bnet::_impl::StdAllocator<bnet::LegalDocument>> * bnet::UniquePtr<bnet::_impl::FixedVector<bnet::LegalDocument, 5, 1, bnet::_impl::StdAllocator<bnet::LegalDocument>>>::operator->() const;
+template bnet::_impl::Vector<bnet::Entitlements::Item> * bnet::UniquePtr<bnet::_impl::Vector<bnet::Entitlements::Item>>::operator->() const;
+template bnet::AccountLinkingResult * bnet::UniquePtr<bnet::AccountLinkingResult>::operator->() const;
+template bnet::AccountResult * bnet::UniquePtr<bnet::AccountResult>::operator->() const;
+template bnet::ExternalAccountInfo * bnet::UniquePtr<bnet::ExternalAccountInfo>::operator->() const;
+template bnet::User * bnet::UniquePtr<bnet::User>::operator->() const;
+template BSPlatform::BSEntitlement const & BSTArrayConstIterator<BSPlatform::BSEntitlement>::operator*() const;
+template bnet::Entitlements::Item const & std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<bnet::Entitlements::Item>>>::operator*() const;
+template BSTArrayConstIterator<BSPlatform::BSEntitlement> & BSTArrayConstIterator<BSPlatform::BSEntitlement>::operator++();
+template std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<bnet::Entitlements::Item>>> & std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<bnet::Entitlements::Item>>>::operator++();
 template void std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, BSTArray<BSPlatform::BSEntitlement, BSTArrayHeapAllocator> const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::operator()(BSPlatform::BNetResult, unsigned __int64, BSTArray<BSPlatform::BSEntitlement, BSTArrayHeapAllocator> const &) const;
 template void std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, BSTArray<BSPlatform::BSLegalDocument, BSTArrayHeapAllocator> const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::operator()(BSPlatform::BNetResult, unsigned __int64, BSTArray<BSPlatform::BSLegalDocument, BSTArrayHeapAllocator> const &) const;
 template void std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, char const *, char const *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::operator()(BSPlatform::BNetResult, unsigned __int64, char const *, char const *) const;

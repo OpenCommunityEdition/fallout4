@@ -7,7 +7,6 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) ButtonDef; } }
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_file.h"
 #include "scaleform/kernel/sf_refcount.h"
-#include "scaleform/render/imagefiles/jpeg_imagefile.h"
 #include "scaleform/render/render_filters.h"
 
 template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Ptr<Scaleform::GFx::ButtonActionBase>, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::GFx::ButtonActionBase>, 258>, Scaleform::ArrayDefaultPolicy>>::ArrayBase();

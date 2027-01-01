@@ -3,8 +3,15 @@
 #include "havok/cloth/cloth/constraint/compressiblelink/hclcompressiblelinkconstraintset.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template hkArray<hclCompressibleLinkConstraintSet::Link, hkContainerHeapAllocator>::hkArray();
 template hkArrayBase<hclCompressibleLinkConstraintSet::Link>::hkArrayBase();
 template hclCompressibleLinkConstraintSet::Link const * hkArrayBase<hclCompressibleLinkConstraintSet::Link>::begin() const;
 template int hkArrayBase<hclCompressibleLinkConstraintSet::Link>::getSize() const;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+#endif

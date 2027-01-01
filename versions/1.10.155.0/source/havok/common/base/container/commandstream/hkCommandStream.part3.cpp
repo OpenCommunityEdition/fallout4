@@ -358,35 +358,6 @@ void ErrorCommandDispatcher_dtor(C141769a50* self)
 }
 }   // namespace f4m_141769a50
 
-// @f4 0x141769a50
-// hkBlockStream<hkCommand>::Writer::~Writer
-namespace f4m_141769a60 {
-// Does nothing (an empty override or callback).
-void hkBlockStream_Writer_dtor()
-{
-}
-}   // namespace f4m_141769a60
-
-// @f4 0x141769a60
-// hkBlockStreamCommandWriter::~hkBlockStreamCommandWriter
-namespace f4m_141769a70 {
-// src: RTTI
-class hkBaseObject
-{
-public:
-    hkBaseObject() {}
-    virtual ~hkBaseObject();
-
-    void hkBlockStreamCommandWriter_dtor();
-};
-
-// Installs the class vtable (the body of an empty constructor or destructor).
-void hkBaseObject::hkBlockStreamCommandWriter_dtor()
-{
-    this->hkBaseObject::hkBaseObject();
-}
-}   // namespace f4m_141769a70
-
 // @f4 0x141769ae0
 // ErrorCommandDispatcher::`scalar deleting destructor'
 namespace f4m_141769af0 {
@@ -410,42 +381,6 @@ void* DeleteErrorCommandDispatcher(void* object, uint32_t flags) {
 }
 }   // namespace f4m_141769af0
 
-// @f4 0x141769b40
-// hkBlockStreamCommandWriter::`scalar deleting destructor'
-namespace f4m_141769b50 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* DAT_142c4a7c0;
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_141769b50(hkObj* self, uint32_t flags) {
-    self->vtbl = &DAT_142c4a7c0;
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0x38 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_141769b50
-
 // @f4 0x141769ba0
 // ErrorCommandDispatcher::exec   hkcommandstream.cpp:48
 namespace f4m_141769bb0 {
@@ -465,28 +400,6 @@ void ErrorCommandDispatcher_print(ErrorCommandDispatcher*)
 {
 }
 }   // namespace f4m_141769bc0
-
-// @f4 0x141769bc0
-// hkBlockStream<hkCommand>::Writer::reserve   hkblockstream.inl:96
-namespace f4m_141769bd0 {
-void* hkBlockStreamBase_Writer_allocateAndAccessNewBlock(void* buffer, int size);
-
-struct Buffer_141769bd0 {
-    void* unk00;      // 00
-    char* data;       // 08
-    int used;         // 10
-};
-
-// src: reasoned; the next free spot in the inline 0xfe0-byte block, or hkBlockStreamBase_Writer_allocateAndAccessNewBlock when it would overflow. Name unknown.
-void* hkBlockStream_Writer_reserve(Buffer_141769bd0* buffer, int size)
-{
-    long long used = buffer->used;
-    if ((int)used + size <= 0xfe0) {
-        return buffer->data + 0x20 + used;
-    }
-    return hkBlockStreamBase_Writer_allocateAndAccessNewBlock(buffer, size);
-}
-}   // namespace f4m_141769bd0
 
 // @f4 0x142ae1a30
 // `dynamic initializer for 'g_errorDispatcher''   hkcommandstream.cpp:55

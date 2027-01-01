@@ -50,7 +50,6 @@
 "?BSPathingStream_Trait_Write_3@f4m_142518350@@YA_NPEAUObject@1@PEAUItemList@1@@Z": "?Write@?$Trait@V?$BSTArray@PEAV?$BSTArray@PEBVBSNavmeshInfo@@VBSTArrayHeapAllocator@@@@VBSTArrayHeapAllocator@@@@@BSPathingStream@@SA_NAEAVBSPathingStreamWrite@@AEBV?$BSTArray@PEAV?$BSTArray@PEBVBSNavmeshInfo@@VBSTArrayHeapAllocator@@@@VBSTArrayHeapAllocator@@@@@Z",
 "?BSPathingStream_Trait_Write_4@Writer@f4m_1425183b0@@QEAA_NAEBUItemArray@2@@Z": "?Write@?$Trait@V?$BSTArray@PEBVBSNavmeshInfo@@VBSTArrayHeapAllocator@@@@@BSPathingStream@@SA_NAEAVBSPathingStreamWrite@@AEBV?$BSTArray@PEBVBSNavmeshInfo@@VBSTArrayHeapAllocator@@@@@Z",
 "?BSPrecomputedNavmeshInfoPathMap_ClearPrecomputedPaths@Manager@f4m_1425150e0@@QEAAXXZ": "?ClearPrecomputedPaths@BSPrecomputedNavmeshInfoPathMap@@QEAAXXZ",
-"?BSPrecomputedNavmeshInfoPathMap_INavmeshInfoVisitor_scalar_deleting_destructor@f4m_1425171d0@@YAPEAXPEAPEAXI@Z": "??_EINavmeshInfoVisitor@BSPrecomputedNavmeshInfoPathMap@@UEAAPEAXI@Z",
 "?BSPrecomputedNavmeshInfoPathMap_Read@f4m_1425157c0@@YA_NPEAUBSPrecomputedNavmeshInfoPathMap@1@PEAUBSPathingStreamRead@1@@Z": "?Read@BSPrecomputedNavmeshInfoPathMap@@QEAAXAEAVBSPathingStreamRead@@@Z",
 "?BSPrecomputedNavmeshInfoPathMap_ctor@f4m_142515090@@YAPEADPEAD@Z": "??0BSPrecomputedNavmeshInfoPathMap@@QEAA@XZ",
 "?BSPrecomputedNavmeshInfoPathMap_dtor@Manager@f4m_1425150e0@@QEAAXXZ": "??1BSPrecomputedNavmeshInfoPathMap@@QEAA@XZ",

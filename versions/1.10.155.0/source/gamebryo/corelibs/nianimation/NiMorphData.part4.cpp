@@ -778,15 +778,6 @@ Triple_141c40250* NiMorphData_MorphTarget_GetTargetVert(TripleArray_141c40250* a
 }
 }   // namespace f4m_141c40250
 
-// @f4 0x141c40270
-// NiMorphData::MorphTarget::GetTargetVerts   nimorphdata.inl:17
-namespace f4m_141c40280 {
-__int64 NiMorphData_MorphTarget_GetTargetVerts(const __int64* value)
-{
-    return *value;
-}
-}   // namespace f4m_141c40280
-
 // @f4 0x142af1aa0
 // `dynamic initializer for 'NiMorphData::ms_RTTI''   nimorphdata.cpp:23
 namespace f4m_142af1ab0 {

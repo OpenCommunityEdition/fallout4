@@ -4275,14 +4275,6 @@ void HandleDetail_AsKeyStorage_dtor_2()
 }
 }   // namespace f4m_14001fae0
 
-// @f4 0x14001fb20
-// BGSProcedureTyped<BGSProcedureBase,&kProcedureRangeParamTypes>::~BGSProcedureTyped<BGSProcedureBase,&kProcedureRangeParamTypes>
-namespace f4m_14001fb20 {
-extern "C" void BGSProcedureBase_dtor(void* self);
-// src: PC_PDB_2019 0x14001fb20
-void BGSProcedureTyped_dtor(void* self) { BGSProcedureBase_dtor(self); }
-}   // namespace f4m_14001fb20
-
 // @f4 0x14001fb30
 // BGSTypedItem<BGSProcedureRangeExecState,IProcedureTreeExecState>::~BGSTypedItem<BGSProcedureRangeExecState,IProcedureTreeExecState>
 namespace f4m_14001fb30 {
@@ -4836,40 +4828,6 @@ BSPointerHandleActorBSUntypedPointerHandle215RangeLeaderInfoEntry* BSPointerHand
     return this;
 }
 }   // namespace f4m_1400214c0
-
-// @f4 0x1400217b0
-// BGSProcedureRange::`scalar deleting destructor'
-namespace f4m_1400217b0 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// The base class destructor, called on this object.
-void BGSProcedureBase_dtor(void* object);
-
-// src: RTTI (BGSProcedureRange, vtable slot 0 is its scalar deleting destructor)
-class BGSProcedureRange
-{
-public:
-	virtual ~BGSProcedureRange() { BGSProcedureBase_dtor(this); }
-
-	void* BGSProcedureRange_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* BGSProcedureRange::BGSProcedureRange_scalar_deleting_destructor(unsigned int flags)
-{
-	this->BGSProcedureRange::~BGSProcedureRange();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_1400217b0
 
 // @f4 0x140021810
 // BGSProcedureRangeExecState::`scalar deleting destructor'
@@ -5672,16 +5630,6 @@ bool BSNavmeshRaycast_FindExitEdge(void* unused, S* s, void* arg3, void* arg4)
 }
 }   // namespace f4m_140022ed0
 
-// @f4 0x140022f20
-// BGSProcedureRange::GetAllowPreferredSpeed   bgsprocedurerange.h:82
-namespace f4m_140022f20 {
-// Always false (a trivial override).
-bool BGSProcedureRange_GetAllowPreferredSpeed()
-{
-    return false;
-}
-}   // namespace f4m_140022f20
-
 // @f4 0x140022f40
 // BSTHashMapBase<BSTHashMapTraits<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,RangeFollowerInfo *,BSTDefaultScatterTable<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,RangeFollowerInfo *   bsthashmap.h:388
 namespace f4m_140022f40 {
@@ -6281,30 +6229,6 @@ BSPointerHandleActorBSUntypedPointerHandle215RangeLeaderInfoEntry* BSPointerHand
 }
 }   // namespace f4m_1400235e0
 
-// @f4 0x1400236c0
-// BGSProcedureTyped<BGSProcedureBase,&kProcedureRangeParamTypes>::GetParamRequired   bgsprocedure.h:354
-namespace f4m_1400236c0 {
-// One 24-byte entry of a static table; its first byte is a flag.
-struct TableEntry1400236c0 {
-    uint8_t flag;
-    uint8_t unk01[7];
-    void* unk08;
-    void* unk10;
-};
-
-extern TableEntry1400236c0 DAT_1436cc150[];
-
-struct TableOwner1400236c0 {
-    uint8_t BGSProcedureTyped_GetParamRequired(uint32_t index);
-};
-
-// Returns the flag of a table entry.
-uint8_t TableOwner1400236c0::BGSProcedureTyped_GetParamRequired(uint32_t index)
-{
-    return DAT_1436cc150[index].flag;
-}
-}   // namespace f4m_1400236c0
-
 // @f4 0x1400236e0
 // IMovementState::GetPathingLocation   imovementstate.h:92
 namespace f4m_1400236e0 {
@@ -6847,66 +6771,6 @@ typedef BSTBTreePolicy<BSFixedString, Setting*, SettingCollectionMapEntry, BSTOb
 template class BSTBTreePolicy<BSFixedString, Setting*, SettingCollectionMapEntry, BSTObjectArenaHeapAlloc, 128, 0>;
 }   // namespace f4m_140024650
 
-// @f4 0x1400249a0
-// BGSProcedureTyped<BGSProcedureBase,&kProcedureRangeParamTypes>::QExpectedParamName   bgsprocedure.h:342
-namespace f4m_1400249a0 {
-struct BGSProcedureParamInfo
-{
-    const char* name;    // 0x00
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
-extern const BGSProcedureParamInfo kProcedureRangeParamTypes_f[];
-
-// src: RTTI on the procedure parameter table, whose first entry is named "MinDistance".
-// Looks up the parameter name stored in the table entry for the given index.
-const char* BGSProcedureTyped_QExpectedParamName(const void* object, uint32_t index)
-{
-    return kProcedureRangeParamTypes_f[index].name;
-}
-}   // namespace f4m_1400249a0
-
-// @f4 0x1400249c0
-// BGSProcedureTyped<BGSProcedureBase,&kProcedureRangeParamTypes>::QExpectedParamType   bgsprocedure.h:336
-namespace f4m_1400249c0 {
-extern void* DAT_1436cc148[1];
-
-void* BGSProcedureTyped_QExpectedParamType(void* self, uint32_t idx)
-{
-    return DAT_1436cc148[(uint64_t)idx * 3];
-}
-}   // namespace f4m_1400249c0
-
-// @f4 0x1400249e0
-// BGSProcedureTyped<BGSProcedureBase,&kProcedureRangeParamTypes>::QExpectedParamTypeName   bgsprocedure.h:348
-namespace f4m_1400249e0 {
-struct ProcedureParameterType
-{
-    virtual ~ProcedureParameterType();
-    virtual const void* GetTypeInfo() const;
-};
-
-struct ProcedureParameterInfo
-{
-    const ProcedureParameterType* type;
-    const char* name;
-    const void* defaultValue;
-};
-
-extern const ProcedureParameterInfo DAT_1436cc148[];
-
-struct RangeProcedure
-{
-    const void* BGSProcedureTyped_QExpectedParamTypeName(uint32_t parameterIndex) const;
-};
-
-const void* RangeProcedure::BGSProcedureTyped_QExpectedParamTypeName(uint32_t parameterIndex) const
-{
-    return DAT_1436cc148[parameterIndex].type->GetTypeInfo();
-}
-}   // namespace f4m_1400249e0
-
 // @f4 0x140024a00
 // TESObjectREFR::QExtra   tesobjectrefr.h:674
 namespace f4m_140024a00 {
@@ -6923,31 +6787,6 @@ void* Owner140024a00::TESObjectREFR_QExtra()
     return unk100;
 }
 }   // namespace f4m_140024a00
-
-// @f4 0x140024ce0
-// BGSProcedureTyped<BGSProcedureBase,&kProcedureRangeParamTypes>::QType   bgsprocedure.h:313
-namespace f4m_140024ce0 {
-class BSFixedString;
-extern BSFixedString BGSProcedureTyped_ProcedureTypeName;
-
-class BGSProcedureBase;
-struct BGSProcedureParamInfo;
-extern const BGSProcedureParamInfo kProcedureRangeParamTypes[];
-
-template <class Base, const BGSProcedureParamInfo* Params>
-class BGSProcedureTyped;
-
-template <>
-class BGSProcedureTyped<BGSProcedureBase, kProcedureRangeParamTypes> {
-public:
-    virtual const BSFixedString& BGSProcedureTyped_QType() const;
-};
-
-const BSFixedString& BGSProcedureTyped<BGSProcedureBase, kProcedureRangeParamTypes>::BGSProcedureTyped_QType() const
-{
-    return BGSProcedureTyped_ProcedureTypeName;
-}
-}   // namespace f4m_140024ce0
 
 // @f4 0x140024d10
 // BGSProcedureTyped<BGSProcedureBase,&kProcedureRangeParamTypes>::QTypeS   bgsprocedure.h:314

@@ -4,18 +4,21 @@ struct __declspec(dllexport) hkp2dAngConstraintAtom;
 struct __declspec(dllexport) hkpAngFrictionConstraintAtom;
 struct __declspec(dllexport) hkpAngLimitConstraintAtom;
 struct __declspec(dllexport) hkpAngMotorConstraintAtom;
+struct __declspec(dllexport) hkpBallSocketConstraintAtom;
 struct __declspec(dllexport) hkpConstraintAtom;
 struct __declspec(dllexport) hkpSetLocalTransformsConstraintAtom;
 struct __declspec(dllexport) hkpSetupStabilizationAtom;
 class __declspec(dllexport) hkpConstraintData;
 class __declspec(dllexport) hkpLimitedHingeConstraintData;
-struct __declspec(dllexport) hkpBallSocketConstraintAtom;
 
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/constraint/atom/hkpconstraintatom.h"
 #include "havok/source/physics/constraint/data/hkpconstraintdata.h"
 #include "havok/source/physics/constraint/data/limitedhinge/hkplimitedhingeconstraintdata.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template hkEnum<hkpConstraintAtom::AtomType, unsigned short>::hkEnum(hkpConstraintAtom::AtomType);
 template hkEnum<hkpConstraintAtom::AtomType, unsigned short>::hkEnum();
@@ -23,3 +26,7 @@ template hkEnum<hkpConstraintAtom::SolvingMethod, unsigned char>::hkEnum(hkpCons
 template hkEnum<hkpConstraintAtom::SolvingMethod, unsigned char>::hkEnum();
 template void hkEnum<hkpConstraintAtom::SolvingMethod, unsigned char>::operator=(hkpConstraintAtom::SolvingMethod);
 template hkBool hkEnum<hkpConstraintAtom::SolvingMethod, unsigned char>::operator==(hkpConstraintAtom::SolvingMethod) const;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+#endif

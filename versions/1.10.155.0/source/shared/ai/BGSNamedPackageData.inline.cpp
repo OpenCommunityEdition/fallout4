@@ -11,6 +11,9 @@
 #include "bssystem/bstfactory.h"
 #include "shared/ai/bgsnamedpackagedata.h"
 #include "shared/ai/ipackagedata.h"
+#ifdef BETAVERSION
+#include "bssystem/bstsmartpointer.h"
+#endif
 
 template void BSSwap<unsigned char>(unsigned char &, unsigned char &);
 template void BSTArray<IPackageData *, BSScrapArrayAllocator>::ConstructItems<IPackageData *const &>(unsigned int, unsigned int, IPackageData *const &);
@@ -49,6 +52,10 @@ template bool BSTArrayConstIterator<BGSPackageDataNameMap::NameMapData>::operato
 template IPackageData *& BSTArray<IPackageData *, BSScrapArrayAllocator>::operator[](unsigned int);
 template BGSPackageDataNameMap::NameMapData & BSTArray<BGSPackageDataNameMap::NameMapData, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BGSPackageDataNameMap::NameMapData const & BSTArray<BGSPackageDataNameMap::NameMapData, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BGSPackageDataNameMap::NameMapData const & BSTArrayConstIterator<BGSPackageDataNameMap::NameMapData>::operator*() const;
+template BGSPackageDataNameMap::NameMapData & BSTArrayIterator<BGSPackageDataNameMap::NameMapData>::operator*() const;
+template BSTArrayConstIterator<BGSPackageDataNameMap::NameMapData> & BSTArrayConstIterator<BGSPackageDataNameMap::NameMapData>::operator++();
+template BSTArrayIterator<BGSPackageDataNameMap::NameMapData> & BSTArrayIterator<BGSPackageDataNameMap::NameMapData>::operator++();
 template unsigned int BSTArray<IPackageData *, BSScrapArrayAllocator>::Add(IPackageData *const &);
 template unsigned int BSTArray<BGSPackageDataNameMap::NameMapData, BSTArrayHeapAllocator>::Add(BGSPackageDataNameMap::NameMapData const &);
 template unsigned int BSTArray<BGSPackageDataNameMap::NameMapData, BSTArrayHeapAllocator>::Add();
@@ -84,3 +91,8 @@ template BSTArrayIterator<BGSPackageDataNameMap::NameMapData> BSTArray<BGSPackag
 template BSTArrayConstIterator<BGSPackageDataNameMap::NameMapData> BSTArray<BGSPackageDataNameMap::NameMapData, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayIterator<BGSPackageDataNameMap::NameMapData> BSTArray<BGSPackageDataNameMap::NameMapData, BSTArrayHeapAllocator>::end();
 template BSTArrayConstIterator<BGSPackageDataNameMap::NameMapData> BSTArray<BGSPackageDataNameMap::NameMapData, BSTArrayHeapAllocator>::end() const;
+
+#ifdef BETAVERSION
+template bool BSTSmartPointer<BGSPackageDataNameMap, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
+template BGSPackageDataNameMap * BSTSmartPointer<BGSPackageDataNameMap, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+#endif

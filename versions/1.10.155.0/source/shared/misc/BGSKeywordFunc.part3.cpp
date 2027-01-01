@@ -646,38 +646,6 @@ namespace BSVisit
 }
 }   // namespace f4m_1401b1c00
 
-// @f4 0x1401b2020
-// BSConnectPoint::ChildOrigin::ChildOrigin   bsconnectpoint.h:299
-namespace f4m_1401b2030 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x10];
-	unsigned char u18;
-	char pad19[0x7];
-	unsigned __int64 u20;
-	unsigned int u28;
-	unsigned short u2c;
-};
-
-extern char BSConnectPoint_ChildOrigin_TagS[];
-extern void* DAT_142c5cd88[];
-void NiExtraData_ctor(Object*, void*);
-
-Object* BSConnectPoint_ChildOrigin_ctor(Object* apThis)
-{
-	NiExtraData_ctor(apThis, BSConnectPoint_ChildOrigin_TagS);
-	apThis->u18 = 1;
-	apThis->pVtable = DAT_142c5cd88;
-	apThis->u20 = 0;
-	apThis->u28 = 0;
-	apThis->u2c = 0;
-	return apThis;
-}
-}   // namespace f4m_1401b2030
-
 // @f4 0x1401b2060
 // BGSKeywordFunc::KeywordFunctionParameters::KeywordFunctionParameters   bgskeywordfunc.cpp:34
 namespace f4m_1401b2070 {

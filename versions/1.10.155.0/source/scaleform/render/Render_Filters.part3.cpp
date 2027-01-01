@@ -579,40 +579,6 @@ void Scaleform_Array_dtor(PointerArray* array)
 }
 }   // namespace f4m_142327d20
 
-// @f4 0x142327f20
-// Scaleform::Render::DisplacementMapFilter::~DisplacementMapFilter
-namespace f4m_142327f30 {
-struct Object;
-class Type1_18;
-
-struct Object
-{
-	char pad00[0x18];
-	Type1_18* p18;
-};
-
-class Type1_18
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-};
-
-void Scaleform_RefCountImplCore_dtor(Object*);
-
-void Render_DisplacementMapFilter_dtor(Object* apThis)
-{
-	Type1_18* v0 = apThis->p18;
-	if (v0)
-	{
-	v0->V2();
-	}
-	Scaleform_RefCountImplCore_dtor(apThis);
-}
-}   // namespace f4m_142327f30
-
 // @f4 0x142327f50
 // Scaleform::Render::FilterSet::~FilterSet   render_filters.cpp:180
 namespace f4m_142327f60 {
@@ -740,95 +706,6 @@ void* Object_FUN_14210ead0::Render_BevelFilter_scalar_deleting_destructor(uint32
     return this;
 }
 }   // namespace f4m_142328120
-
-// @f4 0x142328150
-// Scaleform::Render::CacheAsBitmapFilter::`scalar deleting destructor'
-namespace f4m_142328160 {
-struct FUN_142328160_Heap {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
-    virtual void Unknown09();
-    virtual void Unknown10();
-    virtual void Unknown11();
-    virtual void Deallocate(void* block);
-};
-
-struct FUN_142328160_Object;
-
-void Scaleform_RefCountImplCore_dtor(FUN_142328160_Object* object);
-
-extern FUN_142328160_Heap* Scaleform_Memory_pGlobalHeap;
-
-// Scalar deleting destructor: runs the destructor body and frees the object on request.
-FUN_142328160_Object* Render_CacheAsBitmapFilter_scalar_deleting_destructor(FUN_142328160_Object* object, uint32_t flags)
-{
-    Scaleform_RefCountImplCore_dtor(object);
-    if (flags & 1) {
-        Scaleform_Memory_pGlobalHeap->Deallocate(object);
-    }
-    return object;
-}
-}   // namespace f4m_142328160
-
-// @f4 0x142328190
-// Scaleform::Render::ColorMatrixFilter::`scalar deleting destructor'
-namespace f4m_1423281a0 {
-extern "C" void Scaleform_RefCountImplCore_dtor(void* self);
-extern "C" void* Scaleform_Memory_pGlobalHeap;
-extern "C" void* DAT_142eeafb8;
-
-struct Cls_1423281a0 {
-    void* vtable;
-};
-
-extern "C" Cls_1423281a0* Render_ColorMatrixFilter_scalar_deleting_destructor(Cls_1423281a0* self, uint32_t flags)
-{
-    self->vtable = &DAT_142eeafb8;
-    Scaleform_RefCountImplCore_dtor(self);
-    if (flags & 1) {
-        void* mgr = Scaleform_Memory_pGlobalHeap;
-        void** vt = *reinterpret_cast<void***>(mgr);
-        typedef void (*FreeFn)(void*, void*);
-        FreeFn fn = reinterpret_cast<FreeFn>(vt[0x60 / 8]);
-        fn(mgr, self);
-    }
-    return self;
-}
-}   // namespace f4m_1423281a0
-
-// @f4 0x1423281e0
-// Scaleform::Render::DisplacementMapFilter::`scalar deleting destructor'
-namespace f4m_1423281f0 {
-extern "C" void Scaleform_RefCountImplCore_dtor(void* self);
-extern "C" void* Scaleform_Memory_pGlobalHeap;
-
-struct Cls_1423281f0 {
-    uint8_t unk00[0x18];
-    void* ptr18;
-};
-
-extern "C" Cls_1423281f0* Render_DisplacementMapFilter_scalar_deleting_destructor(Cls_1423281f0* self, uint32_t flags)
-{
-    void* p = self->ptr18;
-    if (p != nullptr) {
-        void** vt = *reinterpret_cast<void***>(p);
-        reinterpret_cast<void(*)(void*)>(vt[2])(p);
-    }
-    Scaleform_RefCountImplCore_dtor(self);
-    if (flags & 1) {
-        void** vt = *reinterpret_cast<void***>(Scaleform_Memory_pGlobalHeap);
-        reinterpret_cast<void(*)(void*, void*)>(vt[12])(Scaleform_Memory_pGlobalHeap, self);
-    }
-    return self;
-}
-}   // namespace f4m_1423281f0
 
 // @f4 0x142328230
 // Scaleform::Render::FilterSet::`scalar deleting destructor'
@@ -1470,16 +1347,6 @@ unsigned char Render_BlurFilter_IsContributing(Object* apThis)
 }
 }   // namespace f4m_142328d30
 
-// @f4 0x142328d50
-// Scaleform::Render::CacheAsBitmapFilter::IsContributing   render_filters.h:315
-namespace f4m_142328d60 {
-// Always true (a trivial override).
-bool Render_CacheAsBitmapFilter_IsContributing()
-{
-    return true;
-}
-}   // namespace f4m_142328d60
-
 // @f4 0x142328d60
 // Scaleform::Render::ColorMatrixFilter::IsContributing   render_filters.cpp:118
 namespace f4m_142328d70 {
@@ -1493,16 +1360,6 @@ bool Render_ColorMatrixFilter_IsContributing(uint64_t arg1, uint64_t arg2, uint6
     return static_cast<uint32_t>(value1) != 0;
 }
 }   // namespace f4m_142328d70
-
-// @f4 0x142328d90
-// Scaleform::Render::DisplacementMapFilter::IsContributing   render_filters.h:338
-namespace f4m_142328da0 {
-// Always true (a trivial override).
-bool Render_DisplacementMapFilter_IsContributing()
-{
-    return true;
-}
-}   // namespace f4m_142328da0
 
 // @f4 0x142328da0
 // Scaleform::Render::FilterSet::IsContributing   render_filters.cpp:313

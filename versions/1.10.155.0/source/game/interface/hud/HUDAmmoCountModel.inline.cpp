@@ -35,6 +35,10 @@ template BSTArrayIterator<BSTEventSink<PlayerAmmoCountEvent> *>::~BSTArrayIterat
 template BSTValueEvent<PlayerAmmoCounts>::~BSTValueEvent();
 template bool BSTArrayConstIterator<BSTEventSink<HUDExplosiveAmmoCounterData> *>::operator!=(BSTArrayConstIterator<BSTEventSink<HUDExplosiveAmmoCounterData> *> const &) const;
 template bool BSTArrayConstIterator<BSTEventSink<PlayerAmmoCountEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<PlayerAmmoCountEvent> *> const &) const;
+template BSTEventSink<HUDExplosiveAmmoCounterData> *& BSTArrayIterator<BSTEventSink<HUDExplosiveAmmoCounterData> *>::operator*() const;
+template BSTEventSink<PlayerAmmoCountEvent> *& BSTArrayIterator<BSTEventSink<PlayerAmmoCountEvent> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<HUDExplosiveAmmoCounterData> *> & BSTArrayIterator<BSTEventSink<HUDExplosiveAmmoCounterData> *>::operator++();
+template BSTArrayIterator<BSTEventSink<PlayerAmmoCountEvent> *> & BSTArrayIterator<BSTEventSink<PlayerAmmoCountEvent> *>::operator++();
 template void BSTValueEventSource<PlayerAmmoCountEvent>::BroadcastEvent();
 template void BSTValueEventSource<PlayerAmmoCountEvent>::ClearValue();
 template bool BSTOptional<PlayerAmmoCounts>::IsEqualValue(PlayerAmmoCounts const &) const;

@@ -1485,60 +1485,6 @@ void PauseMenu::SaveSettings_Derived()
 }
 }   // namespace f4m_140b800f0
 
-// @f4 0x140b80bc0
-// UIMessageDataFactory::CreateT<BSUIMessageData>   iuimessagedata.h:32
-namespace f4m_140b80bd0 {
-extern char DAT_1438cc980[];
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-
-static inline void* HeapAllocate(uint64_t size)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    return ((MemoryManager*)DAT_1438cc980)->Allocate(size, 0, false);
-}
-
-class UIMessageBase_FUN_1420502b0 {
-public:
-    UIMessageBase_FUN_1420502b0();
-    virtual ~UIMessageBase_FUN_1420502b0();
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
-class FixedString_FUN_141b41ca0 {
-public:
-    FixedString_FUN_141b41ca0();
-    const char* data;
-};
-
-class BSUIMessageData : public UIMessageBase_FUN_1420502b0 {
-public:
-    BSUIMessageData() : unk18(0), unk28(0) {}
-    void* operator new(size_t, void* where) { return where; }
-    void operator delete(void*, void*) {}
-    virtual ~BSUIMessageData();
-    uint64_t unk18;
-    FixedString_FUN_141b41ca0 name;
-    uint32_t unk28;
-};
-
-struct MessageResult {
-    MessageResult(BSUIMessageData* d) : data(d) {}
-    BSUIMessageData* data;
-};
-
-MessageResult UIMessageDataFactory_CreateT()
-{
-    void* block = HeapAllocate(0x30);
-    BSUIMessageData* msg = 0;
-    if (block)
-        msg = new (block) BSUIMessageData();
-    return MessageResult(msg);
-}
-}   // namespace f4m_140b80bd0
-
 // @f4 0x140b819b0
 // TMenuFactory<PauseMenu,&g_pPauseMenuNameA>::CreateMenu   tmenufactory.h:49
 namespace f4m_140b819c0 {

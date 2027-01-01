@@ -9,20 +9,6 @@
 #include <stdint.h>
 #include <type_traits>
 
-// @f4 0x140c7ac00
-// <lambda_347ff46a781a1c35f6791eb6ddc06865>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140c7ac10 {
-extern unsigned char* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_347ff46a_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140c7ac10
-
 // @f4 0x140c7ac80
 // <lambda_8cb51f919bbab5651b3920c9697537a3>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140c7ac90 {
@@ -50,67 +36,6 @@ bool lambda_cc1d1b7e_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_140c7ad10
-
-// @f4 0x140c7ad90
-// <lambda_d9a4ba23f2703bed64744d79e29ed3b0>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140c7ada0 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry140c7ada0 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager140c7ada0 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager140c7ada0* DAT_1438ccfd0;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, Entry140c7ada0* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_d9a4ba23_op_call(void* context, Entry140c7ada0** item)
-{
-    EntryManager140c7ada0* manager = DAT_1438ccfd0;
-    Entry140c7ada0* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_140c7ada0
-
-// @f4 0x140c7ade0
-// <lambda_d9a4ba23f2703bed64744d79e29ed3b0>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140c7adf0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_d9a4ba23(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140c7adf0
 
 // @f4 0x140c7ae60
 // <lambda_3aaa7fdf03fa6e62987c7f784bb244de>::operator()   bsqueuedresourcecollection.h:251
@@ -710,18 +635,6 @@ bool ReanimateEffect::ReanimateEffect_ShouldDispelOnDeath() const
 }
 }   // namespace f4m_140c7b5b0
 
-// @f4 0x142a97b40
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a97b50 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a97b50
-
 // @f4 0x142a97b50
 // bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
 namespace f4m_142a97b60 {
@@ -735,18 +648,6 @@ float bhkConvert_init_fBS2HkScaleSC()
 }
 }   // namespace f4m_142a97b60
 
-// @f4 0x142a97b70
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a97b80 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a97b80
-
 // @f4 0x142a97b90
 // AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
 namespace f4m_142a97ba0 {
@@ -758,30 +659,6 @@ void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDeter
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
 }
 }   // namespace f4m_142a97ba0
-
-// @f4 0x142a97bb0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a97bc0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a97bc0
-
-// @f4 0x142a97bd0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a97be0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a97be0
 
 // @f4 0x142a97bf0
 // `anonymous namespace'::`dynamic initializer for 'permanentReanimateRegistrar''   reanimateeffect.cpp:238
@@ -844,33 +721,3 @@ void bhkConvert_init_vHk2BSScaleSC()
 	DAT_145a6ac58 = fHk2BSScaleSC;
 }
 }   // namespace f4m_142a97c90
-
-// @f4 0x142bd5c30
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142bd5c40 {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
-extern "C" extern NiPtrElem DAT_1458cd038[];
-
-// src: reasoned name (atexit NiPointer array destructor)
-void DestroyNiPtrArray_142bd5c40() {
-    int i = 0x1fffff;
-    NiPtrElem* p = DAT_1458cd038;
-    for (; i >= 0; --i) {
-        --p;
-        NiRefObj* obj = p->ptr;
-        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
-            obj->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142bd5c40

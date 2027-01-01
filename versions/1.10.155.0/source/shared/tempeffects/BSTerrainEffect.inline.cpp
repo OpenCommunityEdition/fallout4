@@ -9,6 +9,7 @@ class __declspec(dllexport) hkVector4f;
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
+#include "bshavok/bhkworld.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentrycache.h"
@@ -17,6 +18,7 @@ class __declspec(dllexport) hkVector4f;
 #include "game/ai/movement/itweenernodefollowersetup.h"
 #include "gamebryo/corelibs/nimain/bsskininstance.h"
 #include "gamebryo/corelibs/nimain/nimatrix3.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "shared/tempeffects/bstempeffect.h"
@@ -37,6 +39,9 @@ template BSTArrayIterator<BSTerrainEffect::BoneAdjustment>::~BSTArrayIterator();
 template ConcreteTempEffectFactory<BSTerrainEffect, 0>::~ConcreteTempEffectFactory();
 template bool BSTArrayConstIterator<BSTerrainEffect::BoneAdjustment>::operator!=(BSTArrayConstIterator<BSTerrainEffect::BoneAdjustment> const &) const;
 template BSTEventSink<PositionPlayerEvent> *const & BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template bhkWorld * NiPointer<bhkWorld>::operator->() const;
+template BSTerrainEffect::BoneAdjustment & BSTArrayIterator<BSTerrainEffect::BoneAdjustment>::operator*() const;
+template BSTArrayIterator<BSTerrainEffect::BoneAdjustment> & BSTArrayIterator<BSTerrainEffect::BoneAdjustment>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<PositionPlayerEvent> *, BSTEventSink<PositionPlayerEvent> *>::operator()(BSTEventSink<PositionPlayerEvent> *const &, BSTEventSink<PositionPlayerEvent> *const &) const;
 template unsigned int BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<PositionPlayerEvent> *const &);
 template unsigned int BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator>::AddUninitialized();

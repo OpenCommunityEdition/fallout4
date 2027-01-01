@@ -5,7 +5,7 @@
 
 namespace CreateNS_NiSequenceStreamHelper {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiSequenceStreamHelper::CreateObject();
 }
 

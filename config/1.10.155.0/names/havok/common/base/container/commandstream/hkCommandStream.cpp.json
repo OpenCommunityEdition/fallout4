@@ -6,7 +6,6 @@
 },
 "3": {
 "??0hkBlockStreamCommandWriter@f4m_1417696d0@@QEAA@XZ": "??0hkBlockStreamCommandWriter@@QEAA@XZ",
-"??_7hkBaseObject@f4m_141769a70@@6B@": "??_7hkBaseObject@@6B@",
 "??_7hkBlockStreamCommandWriter@f4m_1417696d0@@6B@": "??_7hkBlockStreamCommandWriter@@6B@",
 "?DAT_142c4a7c0@f4m_141769af0@@3QBQEBXB": "??_7hkBaseObject@@6B@",
 "?DAT_142c4a7c0@f4m_142bfca80@@3DA": "??_7hkBaseObject@@6B@",
@@ -24,17 +23,12 @@
 "?g_errorDispatcher_f@f4m_142bfca80@@3PEAXEA": "?g_errorDispatcher@@3VErrorCommandDispatcher@@A",
 "?hkBlockStreamBase_Writer_allocateAndAccessNewBlock@f4m_141769700@@YAPEAXPEAUObject3@1@PEAUObject@1@@Z": "?allocateAndAccessNewBlock@Writer@hkBlockStreamBase@@IEAAPEAXXZ",
 "?hkBlockStreamBase_Writer_allocateAndAccessNewBlock@f4m_141769780@@YAPEAXPEAUObject3@1@PEAUObject@1@@Z": "?allocateAndAccessNewBlock@Writer@hkBlockStreamBase@@IEAAPEAXXZ",
-"?hkBlockStreamBase_Writer_allocateAndAccessNewBlock@f4m_141769bd0@@YAPEAXPEAXH@Z": "?allocateAndAccessNewBlock@Writer@hkBlockStreamBase@@IEAAPEAXXZ",
 "?hkBlockStreamCommandWriter_append@f4m_141769780@@YAXPEAUhkBlockStreamCommandWriter@1@PEAUObject@1@@Z": "?append@hkBlockStreamCommandWriter@@QEAAXAEBVhkCommand@@@Z",
-"?hkBlockStreamCommandWriter_dtor@hkBaseObject@f4m_141769a70@@QEAAXXZ": "??1hkBlockStreamCommandWriter@@UEAA@XZ",
 "?hkBlockStreamCommandWriter_exec@f4m_141769700@@YAXPEAUhkBlockStreamCommandWriter@1@PEAUObject@1@@Z": "?exec@hkBlockStreamCommandWriter@@UEAAXAEBVhkCommand@@@Z",
 "?hkBlockStream_Writer_ctor@f4m_141769a40@@YAPEAUPointer@1@PEAU21@@Z": "??0Writer@?$hkBlockStream@VhkCommand@@@@QEAA@XZ",
-"?hkBlockStream_Writer_dtor@f4m_141769a60@@YAXXZ": "??1Writer@?$hkBlockStream@VhkCommand@@@@QEAA@XZ",
-"?hkBlockStream_Writer_reserve@f4m_141769bd0@@YAPEAXPEAUBuffer_141769bd0@1@H@Z": "?reserve@Writer@?$hkBlockStream@VhkCommand@@@@QEAAPEAVhkCommand@@H@Z",
 "?hkMemoryRouter_s_memoryRouter@f4m_141769af0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkPrimaryCommandDispatcher_exec@f4m_1417699f0@@YAPEAXPEBUDispatcher_1417699f0@1@PEBUMessage_1417699f0@1@@Z": "?exec@hkPrimaryCommandDispatcher@@QEAAXAEBVhkCommand@@@Z",
 "?hkPrimaryCommandDispatcher_print@f4m_141769a10@@YAPEAXPEBUDispatcher_141769a10@1@PEBUMessage_141769a10@1@@Z": "?print@hkPrimaryCommandDispatcher@@QEAAXAEBVhkCommand@@AEAVhkOstream@@@Z",
-"?target_141769b50@f4m_141769b50@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkBlockStreamCommandWriter@@UEAAPEAXI@Z",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
 }

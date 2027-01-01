@@ -20,6 +20,16 @@ void NiGeometryData::MarkAsChanged(unsigned short usFlags) {
         m_usDirtyFlags |= usFlags & 0xFFF;
 }
 
+void NiGeometryData::ReplaceData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, NiGeometryData::TPtrAllocation<NiPoint3> pkNormal, NiGeometryData::TPtrAllocation<NiColorA> pkColor, NiGeometryData::TPtrAllocation<NiPoint2> pkTexture, unsigned short usNumTextureSets, NiGeometryData::DataFlags eNBTMethod) {
+    m_usVertices = usVertices;
+    VertexA = pkVertex;
+    ColorA = pkColor;
+    NormalA = pkNormal;
+    TextureA = pkTexture;
+    m_usDataFlags &= ~0xF001;
+    m_usDataFlags |= (usNumTextureSets &1) | eNBTMethod;
+}
+
 void NiGeometryData::IndexQSort(unsigned short *pusIndex, int l, int r, const NiPoint3 *apVertices, const NiPoint3 *apNormals,
     const NiColorA *apColors, const NiPoint2 *apTextures) const {
     if (r > l) {

@@ -9,5 +9,10 @@ namespace BSScript { class __declspec(dllexport) BoundScript; }
 #include "bsresource/bsresourceentrydb.h"
 #ifdef BETAVERSION
 #include "bsscript/bsscriptboundscript.h"
+#include "bssystem/bstsmartpointer.h"
 #endif
 
+#ifdef BETAVERSION
+template bool BSTSmartPointer<BSScript::BoundScript, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
+template BSScript::BoundScript * BSTSmartPointer<BSScript::BoundScript, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+#endif

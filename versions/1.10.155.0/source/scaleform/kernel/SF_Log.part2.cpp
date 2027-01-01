@@ -191,23 +191,6 @@ void* Scaleform_Log_GetGlobalLog()
 }
 }   // namespace f4m_1421afab0
 
-// @f4 0x1421afab0
-// Scaleform::LogMessageId::GetMessageType   sf_log.h:117
-namespace f4m_1421afac0 {
-struct Object;
-
-struct Object
-{
-    int m0; // +0x0
-};
-
-
-int Scaleform_LogMessageId_GetMessageType(Object* apArg1)
-{
-    return apArg1->m0 & 0xf0000;
-}
-}   // namespace f4m_1421afac0
-
 // @f4 0x1421afac0
 // Scaleform::Log::LogMessageById   sf_log.cpp:56
 namespace f4m_1421afad0 {

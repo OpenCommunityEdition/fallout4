@@ -21,6 +21,8 @@ template BSTArrayConstIterator<BSTEventSink<BSThreadEvent::ThreadEvent> *>::~BST
 template BSTArrayIterator<BSTEventSink<BSThreadEvent::ThreadEvent> *>::~BSTArrayIterator();
 template bool BSTArrayConstIterator<BSTEventSink<BSThreadEvent::ThreadEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<BSThreadEvent::ThreadEvent> *> const &) const;
 template BSTEventSink<BSThreadEvent::ThreadEvent> *const & BSTArray<BSTEventSink<BSThreadEvent::ThreadEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<BSThreadEvent::ThreadEvent> *& BSTArrayIterator<BSTEventSink<BSThreadEvent::ThreadEvent> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<BSThreadEvent::ThreadEvent> *> & BSTArrayIterator<BSTEventSink<BSThreadEvent::ThreadEvent> *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<BSThreadEvent::ThreadEvent> *, BSTEventSink<BSThreadEvent::ThreadEvent> *>::operator()(BSTEventSink<BSThreadEvent::ThreadEvent> *const &, BSTEventSink<BSThreadEvent::ThreadEvent> *const &) const;
 template unsigned int BSTArray<BSTEventSink<BSThreadEvent::ThreadEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<BSThreadEvent::ThreadEvent> *const &);
 template unsigned int BSTArray<BSTEventSink<BSThreadEvent::ThreadEvent> *, BSTArrayHeapAllocator>::AddUninitialized();

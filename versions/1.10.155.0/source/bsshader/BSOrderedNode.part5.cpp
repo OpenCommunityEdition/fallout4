@@ -242,30 +242,6 @@ void CreateNS_BSOrderedNode_Create(void)
 }
 }   // namespace f4m_1428bede0
 
-// @f4 0x1428bede0
-// BSOrderedNode::`scalar deleting destructor'
-namespace f4m_1428bedf0 {
-extern const void* const DAT_14309c5c8[];
-void BSNiNode_dtor(void* object);
-extern unsigned char DAT_1438cc980[];
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
-
-// src: RTTI BSOrderedNode; REASONED; destroys the object and conditionally releases its storage.
-void* DeleteBSOrderedNode(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = DAT_14309c5c8;
-    BSNiNode_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, true);
-    }
-    return object;
-}
-}   // namespace f4m_1428bedf0
-
 // @f4 0x1428bee50
 // BSGeometryListCullingProcess::StartGroupingAlphas   bsgeometrylistcullingprocess.h:94
 namespace f4m_1428bee60 {

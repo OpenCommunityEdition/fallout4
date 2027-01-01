@@ -620,17 +620,6 @@ void* DeleteBGSGamebryoSequenceGenerator(void* object, uint32_t flags) {
 }
 }   // namespace f4m_14171e510
 
-// @f4 0x14171e780
-// BGSGamebryoSequenceGenerator::canRecycleOutput   bgsgamebryosequencegenerator.h:115
-namespace f4m_14171e790 {
-class BGSGamebryoSequenceGenerator;
-
-bool BGSGamebryoSequenceGenerator_canRecycleOutput(const BGSGamebryoSequenceGenerator*)
-{
-    return true;
-}
-}   // namespace f4m_14171e790
-
 // @f4 0x14171e910
 // hkbGeneratorOutput::clearPoseData   hkbgeneratoroutput.inl:440
 namespace f4m_14171e920 {

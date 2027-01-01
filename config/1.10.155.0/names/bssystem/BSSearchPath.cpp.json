@@ -1,9 +1,7 @@
 {
 "2": {
 "?BSSearchPath_GetBSSearchPath@f4m_141b672a0@@YAPEAUSearchPathA@1@XZ": "?GetBSSearchPath@BSSearchPath@@SAPEAVNiSearchPath@@XZ",
-"?BSSearchPath_ctor@f4m_141b67310@@YAPEAUConstructedObject@1@PEAU21@@Z": "??0BSSearchPath@@QEAA@XZ",
 "?DAT_142e105e0@f4m_141b672a0@@3PEBXEB": "??_7BSSearchPath@@6B@",
-"?DAT_142e105e0@f4m_141b67310@@3DB": "??_7BSSearchPath@@6B@",
 "?DAT_1438cc980@f4m_141b672a0@@3UMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cc980@f4m_141b67350@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_141b672a0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
@@ -13,7 +11,6 @@
 "?MemoryManager_UpdateInitState@f4m_141b672a0@@YAXPEAUMemoryManager@1@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?MemoryManager_UpdateInitState@f4m_141b67350@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiSearchPath_ctor@f4m_141b672a0@@YAPEAUSearchPathA@1@PEAU21@@Z": "??0NiSearchPath@@QEAA@XZ",
-"?NiSearchPath_ctor@f4m_141b67310@@YAXPEAUConstructedObject@1@@Z": "??0NiSearchPath@@QEAA@XZ",
 "?NiSearchPath_dtor@f4m_141b67350@@YAXPEAVBSSearchPath@1@@Z": "??1NiSearchPath@@UEAA@XZ",
 "?ScalarDeletingDestructor@f4m_141b67350@@YAPEAXPEAVBSSearchPath@1@I@Z": "??_EBSSearchPath@@UEAAPEAXI@Z"
 }

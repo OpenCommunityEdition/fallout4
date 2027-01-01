@@ -715,48 +715,6 @@ BSParticleShaderEmitter::BSParticleShaderEmitter(EMITTER_TYPE eType)
     : unk10(0), usType(static_cast<uint16_t>(eType)), unk1a(0), unk1c(1.0f), unk20(0.5f), unk24(1.0f), unk28(0) {}
 }   // namespace f4m_14038fee0
 
-// @f4 0x14038ff50
-// BSParticleShaderRainEmitter::BSParticleShaderRainEmitter   bsparticleshaderemitter.h:323
-namespace f4m_14038ff60 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-};
-
-extern void* DAT_142c84328[];
-void BSParticleShaderCubeEmitter_ctor(Object*, unsigned int);
-
-Object* BSParticleShaderRainEmitter_ctor(Object* apThis)
-{
-	BSParticleShaderCubeEmitter_ctor(apThis, 4);
-	apThis->pVtable = DAT_142c84328;
-	return apThis;
-}
-}   // namespace f4m_14038ff60
-
-// @f4 0x14038ff80
-// BSParticleShaderSnowEmitter::BSParticleShaderSnowEmitter   bsparticleshaderemitter.h:332
-namespace f4m_14038ff90 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-};
-
-extern void* DAT_142c84350[];
-void BSParticleShaderCubeEmitter_ctor(Object*, unsigned int);
-
-Object* BSParticleShaderSnowEmitter_ctor(Object* apThis)
-{
-	BSParticleShaderCubeEmitter_ctor(apThis, 3);
-	apThis->pVtable = DAT_142c84350;
-	return apThis;
-}
-}   // namespace f4m_14038ff90
-
 // @f4 0x1403901e0
 // BSShaderData::~BSShaderData
 namespace f4m_1403901f0 {
@@ -882,114 +840,6 @@ void* BGSShaderParticleGeometryData_scalar_deleting_destructor(void* object, uin
 }
 }   // namespace f4m_1403904b0
 
-// @f4 0x140390500
-// BSParticleShaderCubeEmitter::`scalar deleting destructor'
-namespace f4m_140390510 {
-struct MemoryManager;
-class BSParticleShaderCubeEmitter;
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-void BSParticleShaderEmitter_dtor(BSParticleShaderCubeEmitter* emitter);
-
-class BSParticleShaderCubeEmitter
-{
-public:
-    BSParticleShaderCubeEmitter* BSParticleShaderCubeEmitter_scalar_deleting_destructor(uint32_t destructionFlags);
-};
-
-BSParticleShaderCubeEmitter* BSParticleShaderCubeEmitter::BSParticleShaderCubeEmitter_scalar_deleting_destructor(uint32_t destructionFlags)
-{
-    BSParticleShaderEmitter_dtor(this);
-    if (destructionFlags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-    }
-    return this;
-}
-}   // namespace f4m_140390510
-
-// @f4 0x140390560
-// BSParticleShaderEmitter::`scalar deleting destructor'
-namespace f4m_140390570 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void BSParticleShaderEmitter_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* BSParticleShaderEmitter_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    BSParticleShaderEmitter_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_140390570
-
-// @f4 0x1403905c0
-// BSParticleShaderRainEmitter::`scalar deleting destructor'
-namespace f4m_1403905d0 {
-struct BSParticleShaderRainEmitter;
-struct MemoryManager;
-
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void BSParticleShaderEmitter_dtor(BSParticleShaderRainEmitter* emitter);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-BSParticleShaderRainEmitter* BSParticleShaderRainEmitter_scalar_deleting_destructor(BSParticleShaderRainEmitter* emitter, uint32_t deleteFlags)
-{
-    BSParticleShaderEmitter_dtor(emitter);
-    if (deleteFlags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, emitter, false);
-    }
-    return emitter;
-}
-}   // namespace f4m_1403905d0
-
-// @f4 0x140390620
-// BSParticleShaderSnowEmitter::`scalar deleting destructor'
-namespace f4m_140390630 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void BSParticleShaderEmitter_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* BSParticleShaderSnowEmitter_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    BSParticleShaderEmitter_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_140390630
-
 // @f4 0x1403907c0
 // ConcreteFormFactory<BGSShaderParticleGeometryData,59>::Create   tesform.h:210
 namespace f4m_1403907d0 {
@@ -1090,16 +940,6 @@ TESForm_FUN_140151e30* ConcreteFormFactory<BGSShaderParticleGeometryData, 0x3b>:
 }
 }   // namespace f4m_1403907d0
 
-// @f4 0x140390920
-// BGSShaderParticleGeometryData::IsFloatData   bgsshaderparticlegeometrydata.h:153
-namespace f4m_140390930 {
-// True for kinds 0 to 6 and for kind 11.
-bool BGSShaderParticleGeometryData_IsFloatData(uint32_t kind)
-{
-    return kind <= 6 || kind == 11;
-}
-}   // namespace f4m_140390930
-
 // @f4 0x140390930
 // BGSShaderParticleGeometryData::IsUIntData   bgsshaderparticlegeometrydata.h:176
 namespace f4m_140390940 {
@@ -1145,76 +985,6 @@ uint32_t ReadDwordInIndexedArrayAt20Stride8(const uint32_t* const* fields, uint3
     return fields[4][static_cast<size_t>(index) * 2];
 }
 }   // namespace f4m_140390970
-
-// @f4 0x140390980
-// BSParticleShaderCubeEmitter::QDensity   bsparticleshaderemitter.h:269
-namespace f4m_140390990 {
-float BSParticleShaderCubeEmitter_QDensity(const void* self)
-{
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0xf60);
-}
-}   // namespace f4m_140390990
-
-// @f4 0x1403909a0
-// BSParticleShaderCubeEmitter::QGravityVelocity   bsparticleshaderemitter.h:265
-namespace f4m_1403909b0 {
-struct Obj { char m_pad[1]; };
-Obj* BSParticleShaderCubeEmitter_QGravityVelocity(Obj* self) { return (Obj*)((char*)self + 0xf4c); }
-}   // namespace f4m_1403909b0
-
-// @f4 0x1403909b0
-// BSParticleShaderCubeEmitter::QOffsetVector   bsparticleshaderemitter.h:250
-namespace f4m_1403909c0 {
-struct Obj { char m_pad[1]; };
-Obj* BSParticleShaderCubeEmitter_QOffsetVector(Obj* self) { return (Obj*)((char*)self + 0xf1c); }
-}   // namespace f4m_1403909c0
-
-// @f4 0x1403909c0
-// BSParticleShaderCubeEmitter::QRotation   bsparticleshaderemitter.h:259
-namespace f4m_1403909d0 {
-float BSParticleShaderCubeEmitter_QRotation(const void* self)
-{
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0xf58);
-}
-}   // namespace f4m_1403909d0
-
-// @f4 0x1403909d0
-// BSParticleShaderCubeEmitter::QRotationVelocity   bsparticleshaderemitter.h:267
-namespace f4m_1403909e0 {
-float BSParticleShaderCubeEmitter_QRotationVelocity(const void* self)
-{
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0xf5c);
-}
-}   // namespace f4m_1403909e0
-
-// @f4 0x1403909e0
-// BSParticleShaderCubeEmitter::QWindVelocity   bsparticleshaderemitter.h:263
-namespace f4m_1403909f0 {
-struct Obj { char m_pad[1]; };
-Obj* BSParticleShaderCubeEmitter_QWindVelocity(Obj* self) { return (Obj*)((char*)self + 0xf40); }
-}   // namespace f4m_1403909f0
-
-// @f4 0x1403909f0
-// BSParticleShaderCubeEmitter::SetCameraOffsetVector   bsparticleshaderemitter.h:253
-namespace f4m_140390a00 {
-// src: REASONED copies the observed fields in order.
-void CopyDword0ToF10And4ToF14And8ToF18(uint32_t* dest, const uint32_t* src) {
-    dest[964] = src[0];
-    dest[965] = src[1];
-    dest[966] = src[2];
-}
-}   // namespace f4m_140390a00
-
-// @f4 0x140390a10
-// BSParticleShaderCubeEmitter::SetCompositeOffsetVector   bsparticleshaderemitter.h:255
-namespace f4m_140390a20 {
-// src: REASONED copies the observed fields in order.
-void CopyDword0ToF28And4ToF2CAnd8ToF30(uint32_t* dest, const uint32_t* src) {
-    dest[970] = src[0];
-    dest[971] = src[1];
-    dest[972] = src[2];
-}
-}   // namespace f4m_140390a20
 
 // @f4 0x140390a30
 // BGSShaderParticleGeometryData::SetData   bgsshaderparticlegeometrydata.h:85
@@ -1264,28 +1034,6 @@ void BSParticleShaderCubeEmitter_SetEnvCubeSize(void* self, float value)
 }
 }   // namespace f4m_140390a90
 
-// @f4 0x140390a90
-// BSParticleShaderCubeEmitter::SetFrameVelocityVector   bsparticleshaderemitter.h:257
-namespace f4m_140390aa0 {
-// src: REASONED copies the observed fields in order.
-void CopyDword0ToF34And4ToF38And8ToF3C(uint32_t* dest, const uint32_t* src) {
-    dest[973] = src[0];
-    dest[974] = src[1];
-    dest[975] = src[2];
-}
-}   // namespace f4m_140390aa0
-
-// @f4 0x140390ab0
-// BSParticleShaderCubeEmitter::SetGravityVelocity   bsparticleshaderemitter.h:266
-namespace f4m_140390ac0 {
-// src: REASONED copies the observed fields in order.
-void CopyDword0ToF4CAnd4ToF50And8ToF54(uint32_t* dest, const uint32_t* src) {
-    dest[979] = src[0];
-    dest[980] = src[1];
-    dest[981] = src[2];
-}
-}   // namespace f4m_140390ac0
-
 // @f4 0x140390ad0
 // BSParticleShaderCubeEmitter::SetInstanceOffset   bsparticleshaderemitter.h:272
 namespace f4m_140390ae0 {
@@ -1309,35 +1057,6 @@ void Object::BSParticleShaderCubeEmitter_SetInstanceOffset(uint32_t index, const
     slots[index] = *value;
 }
 }   // namespace f4m_140390ae0
-
-// @f4 0x140390b00
-// BSParticleShaderCubeEmitter::SetOffsetVector   bsparticleshaderemitter.h:251
-namespace f4m_140390b10 {
-// src: REASONED copies the observed fields in order.
-void CopyDword0ToF1CAnd4ToF20And8ToF24(uint32_t* dest, const uint32_t* src) {
-    dest[967] = src[0];
-    dest[968] = src[1];
-    dest[969] = src[2];
-}
-}   // namespace f4m_140390b10
-
-// @f4 0x140390b20
-// BSParticleShaderCubeEmitter::SetRotation   bsparticleshaderemitter.h:260
-namespace f4m_140390b30 {
-void BSParticleShaderCubeEmitter_SetRotation(void* self, float value)
-{
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0xf58) = value;
-}
-}   // namespace f4m_140390b30
-
-// @f4 0x140390b30
-// BSParticleShaderCubeEmitter::SetRotationVelocity   bsparticleshaderemitter.h:268
-namespace f4m_140390b40 {
-void BSParticleShaderCubeEmitter_SetRotationVelocity(void* self, float value)
-{
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0xf5c) = value;
-}
-}   // namespace f4m_140390b40
 
 // @f4 0x1429cb0c0
 // `anonymous namespace'::`dynamic initializer for 'sShaderPGFactory''   bgsshaderparticlegeometrydata.cpp:26

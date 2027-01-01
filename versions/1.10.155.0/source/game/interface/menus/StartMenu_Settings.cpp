@@ -1,5 +1,7 @@
 #include "bsdevices/xprefsettings.h"
 #include "bsmain/xinisetting.h"
+#include "game/interface/menus/startmenu_settings.local.h"
+#include "scaleform/gfx/gfx_player.h"
 
 SettingT<INIPrefSettingCollection> bShowQuestMarkers("bShowQuestMarkers:GamePlay", true);
 SettingT<INIPrefSettingCollection> bShowFloatingQuestMarkers("bShowFloatingQuestMarkers:GamePlay", true);
@@ -26,3 +28,9 @@ SettingT<INISettingCollection> fMouseHeadingSensitivityMax("fMouseHeadingSensiti
 SettingT<INISettingCollection> fGamepadHeadingSensitivityMin("fGamepadHeadingSensitivityMin:Controls", 0.4445f);
 SettingT<INISettingCollection> fGamepadHeadingSensitivityMax("fGamepadHeadingSensitivityMax:Controls", 1.5556f);
 SettingT<INISettingCollection> bInvertMovementThumbstick("bInvertMovementThumbstick:Controls", false);
+
+namespace nsStartMenu_Settings {
+
+MarkAsShownFunctor::MarkAsShownFunctor(Scaleform::GFx::Movie &arUIMovie, Scaleform::GFx::Value &arEntryList) : rUIMovie(arUIMovie), rEntryList(arEntryList) {}
+
+}  // namespace nsStartMenu_Settings

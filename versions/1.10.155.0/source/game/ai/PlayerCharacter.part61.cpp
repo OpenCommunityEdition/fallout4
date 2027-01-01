@@ -33035,33 +33035,6 @@ bool lambda_4310a0a2_op_call(void* context, ManagedObject* const& object)
 }
 }   // namespace f4m_140ec8c60
 
-// @f4 0x140ec8d00
-// <lambda_0556d7b954d76066bae0cc199e7f488f>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140ec8d10 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force_2(void* database, void** handle);
-
-bool lambda_0556d7b9_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_2(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_140ec8d10
-
-// @f4 0x140ec8d20
-// <lambda_0556d7b954d76066bae0cc199e7f488f>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140ec8d30 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force_2(void* apManager, void* apArg);
-
-bool lambda_0556d7b9(void* apArg)
-{
-	BSResource_EntryDB_Force_2(DAT_1458d0800, apArg);
-	return true;
-}
-}   // namespace f4m_140ec8d30
-
 // @f4 0x140ec8d50
 // <lambda_f598849e4556b2d02670abb23acd3a96>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_140ec8d60 {
@@ -41779,39 +41752,6 @@ extern "C" void* BSTAnimationGraphDataChannel_scalar_deleting_destructor_9(BSAni
 }
 }   // namespace f4m_140ede7c0
 
-// @f4 0x140edede0
-// BShkbUtils::GraphInspectionFunctor::`scalar deleting destructor'
-namespace f4m_140ededf0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AVGraphInspectionFunctor@BShkbUtils@@)
-namespace BShkbUtils {
-    class GraphInspectionFunctor {
-    public:
-        virtual ~GraphInspectionFunctor() {}
-
-        void* ScalarDeletingDestructor(unsigned int flags);
-    };
-}
-
-// src: RTTI (slot 0 of BShkbUtils::GraphInspectionFunctor's vtable: its scalar deleting destructor, written out). Runs the destructor chain,
-// which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* BShkbUtils::GraphInspectionFunctor::ScalarDeletingDestructor(unsigned int flags)
-{
-    this->BShkbUtils::GraphInspectionFunctor::~GraphInspectionFunctor();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(this, false);
-    }
-    return this;
-}
-}   // namespace f4m_140ededf0
-
 // @f4 0x140edee30
 // IMovementPlayerControlsFilter::`scalar deleting destructor'
 namespace f4m_140edee40 {
@@ -41952,91 +41892,6 @@ void* ViewCaster_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_140edf030
-
-// @f4 0x140ee2060
-// BSTScatterTableKernel<BSTScatterTableTraits<TESFaction const *,CrimeGoldStruct,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESFaction const *>,BSTScatterTableHeapAllocator<BSTScat   bstscattertable.h:209
-namespace f4m_140ee2070 {
-void BSTScatterTableKernel_ConstructEntry_3(uint64_t *argument1,uint64_t argument2,uint64_t *argument3,uint32_t *argument4)
-
-
-
-{
-
-  if (argument1 != (uint64_t *)0x0) {
-
-    *argument1 = *argument3;
-
-    *(uint32_t *)(argument1 + 1) = *argument4;
-
-    *(uint32_t *)((int64_t)argument1 + 0xc) = argument4[1];
-
-    *(uint32_t *)(argument1 + 2) = argument4[2];
-
-    *(uint32_t *)((int64_t)argument1 + 0x14) = argument4[3];
-
-    argument1[3] = argument2;
-
-  }
-
-  return;
-
-}
-}   // namespace f4m_140ee2070
-
-// @f4 0x140ee2090
-// BSTScatterTableKernel<BSTScatterTableTraits<TESFaction const *,FriendshipFactionsStruct,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESFaction const *>,BSTScatterTableHeapAllocato   bstscattertable.h:209
-namespace f4m_140ee20a0 {
-struct SourceData
-{
-    uint16_t values[4];
-};
-
-struct DestinationData
-{
-    uint64_t unknown000;
-    uint16_t values[4];
-    uint64_t handle;
-};
-
-void BSTScatterTableKernel_ConstructEntry_4(DestinationData* object, uint64_t handle, const uint64_t* source, const SourceData* extra)
-{
-    if (object == nullptr)
-        return;
-
-    object->unknown000 = *source;
-    object->values[0] = extra->values[0];
-    object->values[1] = extra->values[1];
-    object->values[2] = extra->values[2];
-    object->values[3] = extra->values[3];
-    object->handle = handle;
-}
-}   // namespace f4m_140ee20a0
-
-// @f4 0x140ee20d0
-// BSTScatterTableKernel<BSTScatterTableTraits<TESFaction const *,StolenItemValueStruct,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESFaction const *>,BSTScatterTableHeapAllocator<B   bstscattertable.h:209
-namespace f4m_140ee20e0 {
-struct FUN_140ee20e0_Pair
-{
-    FUN_140ee20e0_Pair(const FUN_140ee20e0_Pair& o) : a(o.a), b(o.b) {}
-    uint32_t a;
-    uint32_t b;
-};
-
-// Reasoned: an entry (key, pair, owner) constructed in place.
-struct FUN_140ee20e0_Entry
-{
-    FUN_140ee20e0_Entry(void* o, const uint64_t& k, const FUN_140ee20e0_Pair& p) : key(k), pair(p), owner(o) {}
-
-    uint64_t           key;   // 0x00
-    FUN_140ee20e0_Pair pair;  // 0x08
-    void*              owner; // 0x10
-};
-
-void BSTScatterTableKernel_ConstructEntry_5(FUN_140ee20e0_Entry* entry, void* owner, const uint64_t* key, const FUN_140ee20e0_Pair* pair)
-{
-    new (entry) FUN_140ee20e0_Entry(owner, *key, *pair);
-}
-}   // namespace f4m_140ee20e0
 
 // @f4 0x140ee2150
 // BSTSingletonSDMOpStaticBuffer<PlayerCamera>::Create   bstsingleton.h:217

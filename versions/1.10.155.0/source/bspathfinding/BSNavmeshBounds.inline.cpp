@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSNavmeshBounds.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) EditorNavMeshBoundsTriangle;
+
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -26,6 +28,8 @@ template EditorNavMeshBoundsTriangle *const & BSTArray<EditorNavMeshBoundsTriang
 template EditorNavMeshBoundsVertex *& BSTArray<EditorNavMeshBoundsVertex *, BSScrapArrayAllocator>::operator[](unsigned int);
 template EditorNavMeshBoundsVertex *const & BSTArray<EditorNavMeshBoundsVertex *, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template EditorNavMeshBounds *const & BSTArray<EditorNavMeshBounds *, BSScrapArrayAllocator>::operator[](unsigned int) const;
+template EditorNavMeshBoundsTriangle *const & BSTArrayConstIterator<EditorNavMeshBoundsTriangle *>::operator*() const;
+template BSTArrayConstIterator<EditorNavMeshBoundsTriangle *> & BSTArrayConstIterator<EditorNavMeshBoundsTriangle *>::operator++();
 template bool ArrayEqualFunctor<EditorNavMeshBoundsTriangle *, EditorNavMeshBoundsTriangle *>::operator()(EditorNavMeshBoundsTriangle *const &, EditorNavMeshBoundsTriangle *const &) const;
 template bool ArrayEqualFunctor<EditorNavMeshBoundsVertex *, EditorNavMeshBoundsVertex *>::operator()(EditorNavMeshBoundsVertex *const &, EditorNavMeshBoundsVertex *const &) const;
 template unsigned int BSTArray<EditorNavMeshBoundsTriangle *, BSScrapArrayAllocator>::Add(EditorNavMeshBoundsTriangle *const &);

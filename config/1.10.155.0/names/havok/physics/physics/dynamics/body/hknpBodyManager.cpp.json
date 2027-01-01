@@ -18,9 +18,7 @@
 "?hknpBody_s_isShapeReferenceCountingEnabled@@3_NA": "?s_isShapeReferenceCountingEnabled@hknpBody@@2_NA"
 },
 "7": {
-"?MaximumSignedInt@f4m_1416e52b0@@YAHHH@Z": "hkMath::max2<int,int>",
 "?MaximumUnsignedInt@f4m_1416e52e0@@YAIII@Z": "hkMath::max2<unsigned int,unsigned int>",
-"?MinimumSignedInt@f4m_1416e52c0@@YAHHH@Z": "hkMath::min2<int,int>",
 "?MinimumUnsignedInt@f4m_1416e52d0@@YAIII@Z": "hkMath::min2<unsigned int,unsigned int>",
 "?acquireReadAccess@hknpThreadSafetyCheck@f4m_1416e4450@@QEAAXXZ": "?acquireReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
 "?addActiveBodyGroup@hknpBodyManager@f4m_1416e4de0@@IEAAXUhknpBodyId@2@@Z": "?addActiveBodyGroup@hknpBodyManager@@IEAAXUhknpBodyId@@@Z",

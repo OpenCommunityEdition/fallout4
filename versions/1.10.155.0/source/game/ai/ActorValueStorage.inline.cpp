@@ -28,6 +28,12 @@ template BSTArrayIterator<BSTTuple<unsigned int, Modifiers>> const & BSTArrayIte
 template bool BSTArrayConstIterator<BSTTuple<unsigned int, Modifiers>>::operator!=(BSTArrayConstIterator<BSTTuple<unsigned int, Modifiers>> const &) const;
 template BSTTuple<unsigned int, Modifiers> & BSTArray<BSTTuple<unsigned int, Modifiers>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSTTuple<unsigned int, Modifiers> const & BSTArray<BSTTuple<unsigned int, Modifiers>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTTuple<unsigned int, float> const & BSTArrayConstIterator<BSTTuple<unsigned int, float>>::operator*() const;
+template BSTTuple<unsigned int, Modifiers> const & BSTArrayConstIterator<BSTTuple<unsigned int, Modifiers>>::operator*() const;
+template BSTTuple<unsigned int, Modifiers> & BSTArrayIterator<BSTTuple<unsigned int, Modifiers>>::operator*() const;
+template BSTArrayConstIterator<BSTTuple<unsigned int, float>> & BSTArrayConstIterator<BSTTuple<unsigned int, float>>::operator++();
+template BSTArrayConstIterator<BSTTuple<unsigned int, Modifiers>> & BSTArrayConstIterator<BSTTuple<unsigned int, Modifiers>>::operator++();
+template BSTArrayIterator<BSTTuple<unsigned int, Modifiers>> & BSTArrayIterator<BSTTuple<unsigned int, Modifiers>>::operator++();
 template unsigned int BSTArray<BSTTuple<unsigned int, Modifiers>, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<BSTTuple<unsigned int, Modifiers>, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSTTuple<unsigned int, float>, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);

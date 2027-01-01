@@ -1402,45 +1402,6 @@ void* ScalarDeletingDestructor(FleePackage* object, unsigned int flags)
 }
 }   // namespace f4m_140f56530
 
-// @f4 0x140f565f0
-// BSTArray<BSPathingAvoidNode,BSTArrayHeapAllocator>::SetSize   bstarray.inl:380
-namespace f4m_140f56600 {
-struct BSPathingAvoidNode;  // BSPathingAvoidNode
-// BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSTArrayHeapAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>
-struct BSPathingAvoidNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool BSPathingAvoidNodeArray::SetSize(uint32_t newSize)
-{
-    bool result = true;
-    if (newSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (newSize == size) {
-        result = true;
-    } else if (newSize > capacity) {
-        if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, newSize, 36  /* sizeof(BSPathingAvoidNode) */);
-        } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, 36  /* sizeof(BSPathingAvoidNode) */);
-        }
-    }
-    if (result) {
-        size = newSize;
-    }
-    return result;
-}
-}   // namespace f4m_140f56600
-
 // @f4 0x142ab1d00
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142ab1d10 {

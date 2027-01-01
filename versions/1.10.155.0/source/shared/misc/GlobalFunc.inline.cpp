@@ -1,15 +1,17 @@
 // The inline functions and templates of headers that the original's compiler wrote out for GlobalFunc.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) NiProperty;
 class __declspec(dllexport) NiPoint3;
 class __declspec(dllexport) NiPlane;
 class __declspec(dllexport) NiBlendInterpolator;
 class __declspec(dllexport) NiTextKeyExtraData;
 class __declspec(dllexport) BSFadeNode;
+class __declspec(dllexport) NiFrustumPlanes;
 class __declspec(dllexport) NiAlphaProperty;
-class __declspec(dllexport) NiProperty;
 class __declspec(dllexport) NiBound;
 class __declspec(dllexport) NiTextKey;
 class __declspec(dllexport) NiControllerSequence;
+class __declspec(dllexport) BSShaderProperty;
 class __declspec(dllexport) BSSystemFile;
 class __declspec(dllexport) NiParticleSystem;
 class __declspec(dllexport) NiColorA;
@@ -24,6 +26,7 @@ class __declspec(dllexport) NiTimeController;
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsshader/bsfadenode.h"
+#include "bsshader/bsshaderproperty.h"
 #include "bssystem/bssystemfile.h"
 #include "gamebryo/corelibs/nianimation/niblendinterpolator.h"
 #include "gamebryo/corelibs/nianimation/nicontrollersequence.h"
@@ -34,6 +37,7 @@ class __declspec(dllexport) NiTimeController;
 #include "gamebryo/corelibs/nimain/nibound.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/niflags.h"
+#include "gamebryo/corelibs/nimain/nifrustumplanes.h"
 #include "gamebryo/corelibs/nimain/niplane.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/niproperty.h"
@@ -141,6 +145,7 @@ template BSTArray<NiTexture *, BSScrapArrayAllocator>::BSTArray();
 template BSTArray<NiTexture *, BSScrapArrayAllocator>::~BSTArray();
 template NiTexture *const & BSTArray<NiTexture *, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template TESObjectREFR *const & BSTArray<TESObjectREFR *, BSScrapArrayAllocator>::operator[](unsigned int) const;
+template NiAVObjectPalette * NiPointer<NiAVObjectPalette>::operator->() const;
 template bool ArrayEqualFunctor<NiTexture *, NiTexture *>::operator()(NiTexture *const &, NiTexture *const &) const;
 template bool ArrayEqualFunctor<TESObjectREFR *, TESObjectREFR *>::operator()(TESObjectREFR *const &, TESObjectREFR *const &) const;
 template unsigned int BSTArray<NiTexture *, BSScrapArrayAllocator>::Add(NiTexture *const &);

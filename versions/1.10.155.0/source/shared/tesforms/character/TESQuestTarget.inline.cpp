@@ -26,6 +26,7 @@ class __declspec(dllexport) BSPathingRequest;
 #include "shared/tesforms/character/tesquesttarget.h"
 #ifdef BETAVERSION
 #include "shared/fileio/tesfile.h"
+#include "shared/formcomponents/tesform.h"
 #endif
 
 template BSTSmartPointer<BSPathingLockData, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<PathingLockData, ::BSTSmartPointerIntrusiveRefCount> const &);
@@ -50,6 +51,8 @@ template bool BSTSmartPointer<BSActorPathingMessageQueue, ::BSTSmartPointerIntru
 template bool BSTSmartPointer<BSActorPathingMessageQueue, ::BSTSmartPointerIntrusiveRefCount>::operator!=(BSActorPathingMessageQueue const *) const;
 template TESQuestTarget::REF_DATA *& BSTArray<TESQuestTarget::REF_DATA *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template TeleportLink const & BSTArray<TeleportLink, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template TESQuestTarget::REF_DATA *& BSTArrayIterator<TESQuestTarget::REF_DATA *>::operator*() const;
+template BSTArrayIterator<TESQuestTarget::REF_DATA *> & BSTArrayIterator<TESQuestTarget::REF_DATA *>::operator++();
 template BSContainer::ForEachResult BSContainer::ArrayElementDeleter<TESQuestTarget::REF_DATA>::operator()(TESQuestTarget::REF_DATA *);
 template PathingLockData * BSTSmartPointerIntrusiveRefCount<PathingLockData>::Acquire(PathingLockData *);
 template unsigned int BSTArray<TESQuestTarget::REF_DATA *, BSTArrayHeapAllocator>::Add(TESQuestTarget::REF_DATA *const &);
@@ -68,5 +71,6 @@ template BSTArrayIterator<TESQuestTarget::REF_DATA *> BSTArray<TESQuestTarget::R
 template BSTArrayIterator<TESQuestTarget::REF_DATA *> BSTArray<TESQuestTarget::REF_DATA *, BSTArrayHeapAllocator>::end();
 
 #ifdef BETAVERSION
+template TESQuest * BSBetaDyncast<TESQuest *, TESForm *>(TESForm *);
 template bool TESFile::GetChunkDataStructStream<QUEST_TARGET_FILEDATA>(QUEST_TARGET_FILEDATA &);
 #endif

@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for DebrisInstanceManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace NVFlex { class __declspec(dllexport) DebrisInstanceGroup; }
 namespace NVFlex { class __declspec(dllexport) DebrisInstanceNode; }
 
 #include "bscore/bsscraparray.h"
@@ -63,6 +64,10 @@ template NiPointer<NVFlex::DebrisInstanceGroup> & NiPointer<NVFlex::DebrisInstan
 template NiPointer<NVFlex::DebrisInstanceGroup> & NiPointer<NVFlex::DebrisInstanceGroup>::operator=(NVFlex::DebrisInstanceGroup *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, NiPointer<NVFlex::DebrisInstanceGroup>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, NiPointer<NVFlex::DebrisInstanceGroup>, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(NiPointer<NVFlex::DebrisInstanceGroup> const &);
 template bool BSTArrayConstIterator<NiPointer<BSGeometry>>::operator!=(BSTArrayConstIterator<NiPointer<BSGeometry>> const &) const;
+template NVFlex::DebrisInstanceGroup * NiPointer<NVFlex::DebrisInstanceGroup>::operator->() const;
+template NVFlex::DebrisInstanceNode * NiPointer<NVFlex::DebrisInstanceNode>::operator->() const;
+template NiPointer<BSGeometry> & BSTArrayIterator<NiPointer<BSGeometry>>::operator*() const;
+template BSTArrayIterator<NiPointer<BSGeometry>> & BSTArrayIterator<NiPointer<BSGeometry>>::operator++();
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, NiPointer<NVFlex::DebrisInstanceGroup>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, NiPointer<NVFlex::DebrisInstanceGroup>, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor::operator()(unsigned __int64 const &, NiPointer<NVFlex::DebrisInstanceGroup> const &) const;
 template BSGeometry * NiPointer<BSGeometry>::Acquire(BSGeometry *);
 template NVFlex::DebrisInstanceGroup * NiPointer<NVFlex::DebrisInstanceGroup>::Acquire(NVFlex::DebrisInstanceGroup *);

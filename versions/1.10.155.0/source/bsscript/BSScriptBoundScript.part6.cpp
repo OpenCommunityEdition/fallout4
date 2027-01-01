@@ -1415,24 +1415,6 @@ int lambda_ed52ef63_op_call(Object* apArg1, void* apArg2, void* apArg3)
 }
 }   // namespace f4m_1426ffca0
 
-// @f4 0x1426ffd50
-// BSSwap<BSFixedString>   bscoreutils.h:112
-namespace f4m_1426ffd60 {
-uint64_t BSFixedString_ctor_4(uint64_t);
-uint64_t BSFixedString_op_assign_2(uint64_t, uint64_t);
-uint64_t BSFixedString_dtor(uint64_t);
-
-uint64_t BSSwap_2(uint64_t arg1, uint64_t arg2)
-{
-    uint64_t outputValue1;
-    BSFixedString_ctor_4(reinterpret_cast<uintptr_t>(&outputValue1));
-    BSFixedString_op_assign_2(arg2, arg1);
-    BSFixedString_op_assign_2(arg1, reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint64_t callResult4 = BSFixedString_dtor(reinterpret_cast<uintptr_t>(&outputValue1));
-    return callResult4;
-}
-}   // namespace f4m_1426ffd60
-
 // @f4 0x1426ffda0
 // BSSwap<BSScript::BoundScript::SimpleValue>   bscoreutils.h:112
 namespace f4m_1426ffdb0 {

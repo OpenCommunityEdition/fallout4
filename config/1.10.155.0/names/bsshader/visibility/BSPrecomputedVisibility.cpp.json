@@ -310,7 +310,6 @@
 "?BSPrecomputedVisibility_BackgroundShadowQuery_vector_deleting_destructor@f4m_1427adbf0@@YAX_KI@Z": "??_EBackgroundShadowQuery@BSPrecomputedVisibility@@QEAAPEAXI@Z",
 "?BSPrecomputedVisibility_CellVisibilityDataRecord_op_assign@f4m_1427b42e0@@YAPEAURefHolder@1@PEAU21@0@Z": "??4CellVisibilityDataRecord@BSPrecomputedVisibility@@QEAAAEAU01@AEBU01@@Z",
 "?BSPrecomputedVisibility_CellVisibilityData_ClearData@f4m_1427ad040@@YAXPEAUObject_1427ad040@1@@Z": "?ClearData@CellVisibilityData@BSPrecomputedVisibility@@QEAAXXZ",
-"?BSPrecomputedVisibility_CellVisibilityData_GetUmbraTome@f4m_1427b5770@@YAPEAXPEAPEAX@Z": "?GetUmbraTome@CellVisibilityData@BSPrecomputedVisibility@@QEAAPEBVTome@Umbra@@XZ",
 "?BSPrecomputedVisibility_CellVisibilityData_SetUmbraTome@f4m_1427ad0a0@@YAEPEAUObject@1@_K@Z": "?SetUmbraTome@CellVisibilityData@BSPrecomputedVisibility@@QEAA_NPEAE@Z",
 "?BSPrecomputedVisibility_CellVisibilityData_ctor@f4m_1427acfa0@@YAPEAUObject_1427acfa0@1@PEAU21@@Z": "??0CellVisibilityData@BSPrecomputedVisibility@@QEAA@XZ",
 "?BSPrecomputedVisibility_CellVisibilityData_ctor_2@f4m_1427acfc0@@YAPEAUObject_1427acfc0@1@PEAU21@PEAX@Z": "??0CellVisibilityData@BSPrecomputedVisibility@@QEAA@PEBVTome@Umbra@@@Z",

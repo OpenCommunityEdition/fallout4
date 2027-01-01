@@ -4,6 +4,7 @@ class __declspec(dllexport) TESObjectWEAP;
 class __declspec(dllexport) CombatController;
 class __declspec(dllexport) PlayerCharacter;
 class __declspec(dllexport) BGSBodyPart;
+class __declspec(dllexport) ActorState;
 class __declspec(dllexport) ActorValue;
 class __declspec(dllexport) BGSAttackData;
 class __declspec(dllexport) EquippedWeaponData;
@@ -21,6 +22,7 @@ class __declspec(dllexport) CombatState;
 #include "bsmain/setting.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "game/ai/actor.h"
+#include "game/ai/actorstate.h"
 #include "game/ai/aiprocess.h"
 #include "game/ai/combat/aimmodel.h"
 #include "game/ai/combat/combatcontroller.h"
@@ -33,7 +35,6 @@ class __declspec(dllexport) CombatState;
 #include "shared/ai/bgsattackdata.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
-#include "shared/misc/bsclonepool.h"
 #include "shared/tesforms/character/bgsbodypart.h"
 #include "shared/tesforms/character/bgsbodypartdata.h"
 #include "shared/tesforms/objects/bgsaimmodel.h"

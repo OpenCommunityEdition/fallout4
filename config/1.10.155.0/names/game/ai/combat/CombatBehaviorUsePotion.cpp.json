@@ -48,7 +48,6 @@
 "?CombatBehaviorContextUsePotion_LoadGame@f4m_1411d7520@@YAXPEAUOwner@1@PEAX@Z": "?LoadGame@CombatBehaviorContextUsePotion@@QEAAXPEAVBGSLoadFormBuffer@@@Z",
 "?CombatBehaviorContextUsePotion_SaveGame@f4m_1411d74e0@@YAXPEAUObject@1@_K@Z": "?SaveGame@CombatBehaviorContextUsePotion@@QEBAXPEAVBGSSaveFormBuffer@@@Z",
 "?CombatBehaviorContextUsePotion_ctor_2@f4m_1411d8450@@YAPEAXPEAX@Z": "??0CombatBehaviorContextUsePotion@@QEAA@XZ",
-"?CombatBehaviorContext_GetClass@f4m_1411d89b0@@YAPEAEPEAUOffsetTableOwner@1@@Z": "?GetClass@?$CombatBehaviorContext@VCombatBehaviorContextUsePotion@@@@SAPEAVCombatBehaviorContextUsePotion@@PEAVCombatBehaviorThread@@@Z",
 "?CombatBehaviorController_pCurrentThread@f4m_1411d7400@@3PEAUCombatBehaviorThread@1@EA": "?pCurrentThread@CombatBehaviorController@@1PEAVCombatBehaviorThread@@EA",
 "?CombatBehaviorController_pCurrentThread@f4m_1411d7590@@3PEAUCombatBehaviorThread@1@EA": "?pCurrentThread@CombatBehaviorController@@1PEAVCombatBehaviorThread@@EA",
 "?CombatBehaviorController_pCurrentThread@f4m_1411d8010@@3PEAUThreadContext1411d8010@1@EA": "?pCurrentThread@CombatBehaviorController@@1PEAVCombatBehaviorThread@@EA",

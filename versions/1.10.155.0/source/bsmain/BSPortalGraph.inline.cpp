@@ -66,6 +66,8 @@ template bool NiPointer<BSMultiBoundRoom>::operator==(NiPointer<BSMultiBoundRoom
 template bool NiPointer<BSMultiBoundRoom>::operator==(BSMultiBoundRoom *) const;
 template bool BSTArrayConstIterator<NiPointer<BSMultiBoundRoom>>::operator!=(BSTArrayConstIterator<NiPointer<BSMultiBoundRoom>> const &) const;
 template NiPointer<NiNode> const & BSTArray<NiPointer<NiNode>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template NiPointer<BSMultiBoundRoom> const & BSTArrayConstIterator<NiPointer<BSMultiBoundRoom>>::operator*() const;
+template BSTArrayConstIterator<NiPointer<BSMultiBoundRoom>> & BSTArrayConstIterator<NiPointer<BSMultiBoundRoom>>::operator++();
 template bool ArrayEqualFunctor<NiPointer<BSMultiBoundRoom>, BSMultiBoundRoom *>::operator()(NiPointer<BSMultiBoundRoom> const &, BSMultiBoundRoom *const &) const;
 template bool ArrayEqualFunctor<NiPointer<BSMultiBoundRoom>, NiPointer<BSMultiBoundRoom>>::operator()(NiPointer<BSMultiBoundRoom> const &, NiPointer<BSMultiBoundRoom> const &) const;
 template bool ArrayEqualFunctor<NiPointer<NiNode>, NiNode *>::operator()(NiPointer<NiNode> const &, NiNode *const &) const;
@@ -114,6 +116,8 @@ template BSTArrayConstIterator<NiPointer<BSMultiBoundRoom>> BSTArray<NiPointer<B
 #ifdef BETAVERSION
 template BSTArrayIterator<NiPointer<BSMultiBoundRoom>>::BSTArrayIterator(NiPointer<BSMultiBoundRoom> *);
 template BSTArrayIterator<NiPointer<BSMultiBoundRoom>>::~BSTArrayIterator();
+template NiPointer<BSMultiBoundRoom> & BSTArrayIterator<NiPointer<BSMultiBoundRoom>>::operator*() const;
+template BSTArrayIterator<NiPointer<BSMultiBoundRoom>> & BSTArrayIterator<NiPointer<BSMultiBoundRoom>>::operator++();
 template BSTArrayIterator<NiPointer<BSMultiBoundRoom>> BSTArray<NiPointer<BSMultiBoundRoom>, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<NiPointer<BSMultiBoundRoom>> BSTArray<NiPointer<BSMultiBoundRoom>, BSTArrayHeapAllocator>::end();
 #endif

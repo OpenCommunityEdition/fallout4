@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpConstraintAtomSolverSetup.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace hknpConstraintAtomSolverSetup { struct __declspec(dllexport) ConstraintState; }
+class __declspec(dllexport) hkpVelocityAccumulator;
 
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -11,6 +12,7 @@ namespace hknpConstraintAtomSolverSetup { struct __declspec(dllexport) Constrain
 #include "havok/physics/constraintsolver/accumulator/hkpvelocityaccumulator.h"
 #include "havok/physics/constraintsolver/jacobian/hkpjacobianschema.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/container/blockstream/hkblockstream.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkhandle.h"
 #include "havok/source/physics/constraintsolver/solve/hkpsolverinfo.h"
@@ -22,6 +24,8 @@ template void hkArrayUtil::construct<hknpConstraintAtomSolverSetup::ConstraintSt
 template void hkArrayUtil::constructWithCopy<hknpConstraintAtomSolverSetup::ConstraintState>(hknpConstraintAtomSolverSetup::ConstraintState *, int, hknpConstraintAtomSolverSetup::ConstraintState const &, hkTrait::TraitBool<1>);
 template hkpJacobianSchema * hkAddByteOffset<hkpJacobianSchema>(hkpJacobianSchema *, __int64);
 template void hkVector4f::load<4, 1>(hkHalf const *);
+template int * hkBlockStream<unsigned char>::Writer::reserve<int>();
+template hkpJacobianSchema * hkBlockStream<unsigned char>::Writer::reserve<hkpJacobianSchema>(int);
 template hkArray<hknpConstraintAtomSolverSetup::ConstraintState, hkContainerHeapAllocator>::hkArray();
 template hkArray<hknpConstraintAtomSolverSetup::ConstraintState, hkContainerTempAllocator>::hkArray();
 template hkArrayBase<hknpConstraintAtomSolverSetup::ConstraintState>::hkArrayBase();
@@ -63,3 +67,8 @@ template void hkArray<hknpConstraintAtomSolverSetup::ConstraintState, hkContaine
 template hkpConstraintRuntime * hkPadSpu<hkpConstraintRuntime *>::val() const;
 template hkpJacobianSchema * hkPadSpu<hkpJacobianSchema *>::val() const;
 template unsigned short hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant>::valueUnchecked() const;
+
+#ifdef BETAVERSION
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
+int (*phkMath_max2_int_unsigned_int)(int, unsigned int) = &hkMath::max2<int, unsigned int>;
+#endif

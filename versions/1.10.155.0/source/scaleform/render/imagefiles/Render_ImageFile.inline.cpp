@@ -17,6 +17,7 @@ template Scaleform::ArrayData<Scaleform::Render::ImageFileHandler *, Scaleform::
 template Scaleform::ArrayDataBase<Scaleform::Render::ImageFileHandler *, Scaleform::AllocatorGH<Scaleform::Render::ImageFileHandler *, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase();
 template Scaleform::Render::ImageFileHandler *& Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::ImageFileHandler *, Scaleform::AllocatorGH<Scaleform::Render::ImageFileHandler *, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
 template Scaleform::Render::ImageFileHandler *const & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::ImageFileHandler *, Scaleform::AllocatorGH<Scaleform::Render::ImageFileHandler *, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64) const;
+template Scaleform::Render::ImageSource * Scaleform::Ptr<Scaleform::Render::ImageSource>::operator->() const;
 template void Scaleform::ConstructorMov<Scaleform::Render::ImageFileHandler *>::Construct(void *, Scaleform::Render::ImageFileHandler *const &);
 template void Scaleform::ConstructorMov<Scaleform::Render::ImageFileHandler *>::Destruct(Scaleform::Render::ImageFileHandler **);
 template void Scaleform::ConstructorMov<Scaleform::Render::ImageFileHandler *>::DestructArray(Scaleform::Render::ImageFileHandler **, unsigned __int64);

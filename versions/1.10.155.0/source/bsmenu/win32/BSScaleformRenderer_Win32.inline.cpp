@@ -1,8 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSScaleformRenderer_Win32.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace Render { struct __declspec(dllexport) MeshCacheParams; } }
+struct __declspec(dllexport) SFRendererInitializedEvent;
 namespace Scaleform { class __declspec(dllexport) Memory; }
 namespace Scaleform { namespace Render { class __declspec(dllexport) TextureManager; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) RenderBuffer; } }
+namespace Scaleform { namespace Render { namespace D3D1x { class __declspec(dllexport) TextureManager; } } }
 
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -11,10 +14,12 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) RenderBuffe
 #include "scaleform/kernel/sf_atomic.h"
 #include "scaleform/kernel/sf_memory.h"
 #include "scaleform/kernel/sf_refcount.h"
+#include "scaleform/render/d3d1x/d3d1x_texture.h"
 #include "scaleform/render/render_buffer.h"
 #include "scaleform/render/render_hal.h"
 #include "scaleform/render/render_image.h"
 #include "scaleform/render/render_matrix2x4.h"
+#include "scaleform/render/render_meshcacheconfig.h"
 #include "scaleform/render/renderer2d.h"
 
 template void BSTArray<BSTEventSink<SFRendererInitializedEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<SFRendererInitializedEvent> *const &>(unsigned int, unsigned int, BSTEventSink<SFRendererInitializedEvent> *const &);
@@ -57,6 +62,10 @@ template Scaleform::Ptr<Scaleform::Render::TextureManager> const & Scaleform::Pt
 template Scaleform::Ptr<Scaleform::Render::TextureManager> const & Scaleform::Ptr<Scaleform::Render::TextureManager>::operator=(Scaleform::Render::TextureManager *);
 template bool BSTArrayConstIterator<BSTEventSink<SFRendererInitializedEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<SFRendererInitializedEvent> *> const &) const;
 template BSTEventSink<SFRendererInitializedEvent> *const & BSTArray<BSTEventSink<SFRendererInitializedEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template Scaleform::Render::Renderer2D * Scaleform::Ptr<Scaleform::Render::Renderer2D>::operator->() const;
+template BSTEventSink<SFRendererInitializedEvent> *& BSTArrayIterator<BSTEventSink<SFRendererInitializedEvent> *>::operator*() const;
+template Scaleform::Render::HAL & Scaleform::Ptr<Scaleform::Render::HAL>::operator*() const;
+template BSTArrayIterator<BSTEventSink<SFRendererInitializedEvent> *> & BSTArrayIterator<BSTEventSink<SFRendererInitializedEvent> *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<SFRendererInitializedEvent> *, BSTEventSink<SFRendererInitializedEvent> *>::operator()(BSTEventSink<SFRendererInitializedEvent> *const &, BSTEventSink<SFRendererInitializedEvent> *const &) const;
 template unsigned int BSTArray<BSTEventSink<SFRendererInitializedEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<SFRendererInitializedEvent> *const &);
 template unsigned int BSTArray<BSTEventSink<SFRendererInitializedEvent> *, BSTArrayHeapAllocator>::AddUninitialized();

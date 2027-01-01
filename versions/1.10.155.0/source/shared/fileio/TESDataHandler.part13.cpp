@@ -5803,33 +5803,6 @@ bool lambda_25767eae_op_call(const uint32_t& key, void* const& item)
 }
 }   // namespace f4m_14011f0c0
 
-// @f4 0x14011f140
-// <lambda_cdeafdc8937d1b91cb88838bad1abaab>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14011f150 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_cdeafdc8_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_14011f150
-
-// @f4 0x14011f160
-// <lambda_cdeafdc8937d1b91cb88838bad1abaab>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14011f170 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_cdeafdc8(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_14011f170
-
 // @f4 0x14011f280
 // <lambda_bc92677679183938012b2d21d689c6c2>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_14011f290 {
@@ -9405,24 +9378,6 @@ extern "C" void NEW_REFR_DATA_HandlePre3D(NEW_REFR_DATA*, TESObjectREFR*)
 }
 }   // namespace f4m_140129210
 
-// @f4 0x1401297e0
-// ExtraDataList::IsExtraListEmpty   extradatalist.h:853
-namespace f4m_1401297f0 {
-struct Object_1401297f0
-{
-    bool ExtraDataList_IsExtraListEmpty() const;
-
-    uint8_t unk00[0x8];
-    void* value; // 0x08
-};
-
-// Compares the field with zero.
-bool Object_1401297f0::ExtraDataList_IsExtraListEmpty() const
-{
-    return value == NULL;
-}
-}   // namespace f4m_1401297f0
-
 // @f4 0x14012a940
 // `anonymous namespace'::ArchiveClearRegistrationListener::ProcessEvent   tesdatahandler.cpp:682
 namespace f4m_14012a950 {
@@ -9640,17 +9595,6 @@ void GameVM_QVM(SourceObject_14012b190* source, RefObject_14012b190** slot)
     }
 }
 }   // namespace f4m_14012b190
-
-// @f4 0x14012b290
-// TESQuest::QWaitingOnPromote   tesquest.h:319
-namespace f4m_14012b2a0 {
-struct Obj {
-    char m_pad_0x0[0x2d0];
-    void* m_value;
-};
-
-bool TESQuest_QWaitingOnPromote(Obj* self) { return self->m_value != 0; }
-}   // namespace f4m_14012b2a0
 
 // @f4 0x14012b2d0
 // BSResource::Stream::Read   bsresourcestream.h:88

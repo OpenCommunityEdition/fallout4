@@ -216,31 +216,6 @@ extern "C" void BSTriShape_dtor(BSTriShape_141bb6680* self)
 }
 }   // namespace f4m_141bb6680
 
-// @f4 0x141bb66d0
-// BSDynPosData::BSDynPosData   bsdynposdata.h:51
-namespace f4m_141bb66e0 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x10];
-	unsigned __int64 u18;
-};
-
-extern char BSDynPosData_TagS[];
-extern void* DAT_142e16d08[];
-void NiExtraData_ctor(Object*, void*);
-
-Object* BSDynPosData_ctor(Object* apThis, unsigned __int64 auiArg1)
-{
-	NiExtraData_ctor(apThis, BSDynPosData_TagS);
-	apThis->u18 = auiArg1;
-	apThis->pVtable = DAT_142e16d08;
-	return apThis;
-}
-}   // namespace f4m_141bb66e0
-
 // @f4 0x141bb6830
 // BSTriShape::`scalar deleting destructor'
 namespace f4m_141bb6840 {

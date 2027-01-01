@@ -24,7 +24,7 @@ bool NiBlendColorInterpolator::Update(float fTime, NiObjectNET *pkInterpTarget, 
 
 namespace CreateNS_NiBlendColorInterpolator {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiBlendColorInterpolator::CreateObject();
 }
 
@@ -48,8 +48,8 @@ bool NiBlendColorInterpolator::IsEqual(NiObject *pkObject) {
         return false;
     if (m_kColorValue.r != static_cast<NiBlendColorInterpolator *>(pkObject)->m_kColorValue.r
         || m_kColorValue.g != static_cast<NiBlendColorInterpolator *>(pkObject)->m_kColorValue.g
-            || m_kColorValue.b != static_cast<NiBlendColorInterpolator *>(pkObject)->m_kColorValue.b
-                || m_kColorValue.a != static_cast<NiBlendColorInterpolator *>(pkObject)->m_kColorValue.a)
+        || m_kColorValue.b != static_cast<NiBlendColorInterpolator *>(pkObject)->m_kColorValue.b
+        || m_kColorValue.a != static_cast<NiBlendColorInterpolator *>(pkObject)->m_kColorValue.a)
         return false;
     return true;
 }

@@ -1,9 +1,14 @@
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
 #include "gamebryo/corelibs/niparticle/nipsyspositionmodifier.h"
 
 NiPSysPositionModifier::NiPSysPositionModifier() {
+}
+
+void NiPSysPositionModifier::CopyMembers(NiPSysPositionModifier *pkDest, NiCloningProcess &kCloning) {
+    NiPSysModifier::CopyMembers(pkDest, kCloning);
 }
 
 namespace CreateNS_NiPSysPositionModifier {

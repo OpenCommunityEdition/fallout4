@@ -15,9 +15,7 @@
 "?Interpolate@NiStepColorKey@f4m_141c50b40@@KAXMPEBVNiAnimationKey@2@0PEAX@Z": "?Interpolate@NiStepColorKey@@KAXMPEBVNiAnimationKey@@0PEAX@Z"
 },
 "4": {
-"?DAT_1438cc980@f4m_141c50900@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cc980@f4m_141c50be0@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141c50900@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_1438cce00@f4m_141c50be0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_145c0ab18@f4m_141c50570@@3P6AXXZEA": "?ms_loaders@NiAnimationKey@@1PAP6APEAV1@AEAVNiStream@@I@ZA+0xb8",
 "?DAT_145c0ac38@f4m_141c50570@@3PEAXEA": "?ms_curves@NiAnimationKey@@1PAP6AMPEAV1@I@ZA+0xb8",
@@ -32,9 +30,7 @@
 "?DAT_145c0b658@f4m_141c50570@@3P6AXXZEA": "?ms_saves@NiAnimationKey@@1PAP6AXAEAVNiStream@@PEAV1@I@ZA+0xb8",
 "?DAT_145c0b778@f4m_141c50570@@3PEAXEA": "?ms_fillderived@NiAnimationKey@@1PAP6AXPEAV1@IE@ZA+0xb8",
 "?DAT_145c0b7f7@f4m_141c50570@@3EA": "?ms_keysizes@NiAnimationKey@@1PAEA+0x17",
-"?MemoryManager_Deallocate@f4m_141c50900@@YAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_Deallocate@f4m_141c50be0@@YAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_UpdateInitState@f4m_141c50900@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?MemoryManager_UpdateInitState@f4m_141c50be0@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiAnimationKey_ms_curves@f4m_141c50630@@3PA_KA": "?ms_curves@NiAnimationKey@@1PAP6AMPEAV1@I@ZA",
 "?NiAnimationKey_ms_equals@f4m_141c50630@@3PAPEAXA": "?ms_equals@NiAnimationKey@@1PAP6A_NAEBV1@0@ZA",
@@ -49,7 +45,6 @@
 "?NiStepColorKey_CreateArray@f4m_141c50570@@YAXXZ": "?CreateArray@NiStepColorKey@@KAPEAVNiAnimationKey@@I@Z",
 "?NiStepColorKey_CreateFromStream@f4m_141c50570@@YAXXZ": "?CreateFromStream@NiStepColorKey@@KAPEAVNiAnimationKey@@AEAVNiStream@@I@Z",
 "?NiStepColorKey_DeleteArray@f4m_141c50570@@YAXXZ": "?DeleteArray@NiStepColorKey@@KAXPEAVNiAnimationKey@@@Z",
-"?NiStepColorKey_DeleteArray@f4m_141c50900@@YAXPEAX@Z": "?DeleteArray@NiStepColorKey@@KAXPEAVNiAnimationKey@@@Z",
 "?NiStepColorKey_Equal@f4m_141c50570@@YAXXZ": "?Equal@NiStepColorKey@@KA_NAEBVNiAnimationKey@@0@Z",
 "?NiStepColorKey_Equal@f4m_141c50630@@3PADA": "?Equal@NiStepColorKey@@KA_NAEBVNiAnimationKey@@0@Z",
 "?NiStepColorKey_Insert@f4m_141c50570@@YAXXZ": "?Insert@NiStepColorKey@@KA_NMAEAPEAVNiAnimationKey@@AEAI@Z",

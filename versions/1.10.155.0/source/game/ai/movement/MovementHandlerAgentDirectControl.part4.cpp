@@ -641,49 +641,6 @@ void RampValueAndDecrementTimer_2(NiPoint3& arCurrent, const NiPoint3& arTarget,
 }
 }   // namespace f4m_140f386d0
 
-// @f4 0x140f38ab0
-// MovementHandlerAgentDirectControl::`scalar deleting destructor'
-namespace f4m_140f38ac0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x10];
-    void* m18; // +0x18
-    uint8_t pad20[0x28];
-    void* m48; // +0x48
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_142d47b18[];
-extern unsigned char DAT_142d47b90[];
-extern unsigned char DAT_1438cc980[];
-void* MemoryManager_Deallocate(void*, Object*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-void* MovementHandlerAgent_dtor(Object*, int);
-
-Object* MovementHandlerAgentDirectControl_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142d47b18;
-    apArg1->m18 = DAT_142d47b90;
-    if (apArg1->m48 != 0)
-    {
-        apArg1->m48 = 0;
-    }
-    MovementHandlerAgent_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140f38ac0
-
 // @f4 0x142aaead0
 // `anonymous namespace'::`dynamic initializer for 'autoRegisterMovementHandlerAgentDirectControl''   movementhandleragentdirectcontrol.cpp:28
 namespace f4m_142aaeae0 {

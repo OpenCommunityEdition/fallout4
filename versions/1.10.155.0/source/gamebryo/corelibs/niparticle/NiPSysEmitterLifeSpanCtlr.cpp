@@ -1,3 +1,4 @@
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/nipsysemitterlifespanctlr.h"
@@ -7,6 +8,10 @@ NiPSysEmitterLifeSpanCtlr::NiPSysEmitterLifeSpanCtlr(const char *pcModifierName)
 }
 
 NiPSysEmitterLifeSpanCtlr::NiPSysEmitterLifeSpanCtlr() {
+}
+
+void NiPSysEmitterLifeSpanCtlr::CopyMembers(NiPSysEmitterLifeSpanCtlr *pkDest, NiCloningProcess &kCloning) {
+    NiPSysModifierFloatCtlr::CopyMembers(pkDest, kCloning);
 }
 
 namespace CreateNS_NiPSysEmitterLifeSpanCtlr {

@@ -345,25 +345,3 @@ void BSTArray_ConstructDefaultItems(BSTArrayHeapAllocator* pArray, uint32_t aiSt
     }
 }
 }   // namespace f4m_141cf8ac0
-
-// @f4 0x141cf8b00
-// BSBezierCurve::Sample::SetApproximateDistance   bsbeziercurve.h:53
-namespace f4m_141cf8b10 {
-// movss dword ptr [rcx + 0xc], xmm1. // src: reasoned name
-
-void BSBezierCurve_Sample_SetApproximateDistance(void* self, float a1)
-{
-    *(float*)((char*)self + 0xc) = a1;
-}
-}   // namespace f4m_141cf8b10
-
-// @f4 0x141cf8b10
-// BSBezierCurve::Sample::SetPosition   bsbeziercurve.h:52
-namespace f4m_141cf8b20 {
-// src: REASONED copies the observed fields in order.
-void CopyDword0To0And4To4And8To8_141cf8b20(uint32_t* dest, const uint32_t* src) {
-    dest[0] = src[0];
-    dest[1] = src[1];
-    dest[2] = src[2];
-}
-}   // namespace f4m_141cf8b20

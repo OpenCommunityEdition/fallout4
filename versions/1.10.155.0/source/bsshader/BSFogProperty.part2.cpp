@@ -114,39 +114,6 @@ bool BSFogProperty_GetFog()
 }
 }   // namespace f4m_14289a7e0
 
-// @f4 0x14289a7e0
-// BSFogProperty::`scalar deleting destructor'
-namespace f4m_14289a7f0 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// The base class destructor, called on this object.
-void NiObjectNET_dtor(void* object);
-
-// src: RTTI (BSFogProperty, vtable slot 0 is its scalar deleting destructor)
-class BSFogProperty
-{
-public:
-	virtual ~BSFogProperty() { NiObjectNET_dtor(this); }
-
-	void* BSFogProperty_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* BSFogProperty::BSFogProperty_scalar_deleting_destructor(unsigned int flags)
-{
-	this->BSFogProperty::~BSFogProperty();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_14289a7f0
-
 // @f4 0x142b4f4f0
 // `dynamic initializer for 'BSFogProperty::ms_RTTI''   bsfogproperty.cpp:25
 namespace f4m_142b4f500 {

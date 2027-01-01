@@ -475,28 +475,6 @@ Member* Owner::AIProcess_GetReplayDelayArray() const
 }
 }   // namespace f4m_140e352b0
 
-// @f4 0x140e35d40
-// AIProcess::SetPickNewIdle   aiprocess_high.cpp:2098
-namespace f4m_140e35d50 {
-void AIProcess_SetPickNewIdle(uint64_t arg1, uint64_t arg2)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-    if (value1 == 0) {
-        return;
-    }
-    *reinterpret_cast<uint8_t*>(value1 + 0x571) = static_cast<uint8_t>(arg2);
-    if (static_cast<uint8_t>(arg2) == 0) {
-        return;
-    }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-    if (value3 == 0) {
-        return;
-    }
-    *reinterpret_cast<uint8_t*>(value3 + 0x596) = 1;
-    return;
-}
-}   // namespace f4m_140e35d50
-
 // @f4 0x140e35d70
 // AIProcess::GetPickNewIdle   aiprocess_high.cpp:2112
 namespace f4m_140e35d80 {
@@ -27305,54 +27283,6 @@ bool BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment,
 }
 }   // namespace f4m_140e65c40
 
-// @f4 0x140e65f40
-// ClearArray<QueuedDialogueType,BSTArrayHeapAllocator>   bstarrayalg.h:137
-namespace f4m_140e65f50 {
-// ClearArray_f: gives every item of an array of heap blocks back to the heap, then empties the array (its buffer goes
-// back too when asked). The array uses include/ BSTArray.h (begin and end after CommonLibF4's BSTArray: null for an
-// empty array); MemoryManager::Deallocate is bound by name; the owning struct is a private stand-in.
-
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-static inline MemoryManager& GetMemoryManager()
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    return DAT_1438cc980;
-}
-
-struct BlockArray
-{
-    void ClearArray_f(bool release);
-
-    bool empty() const { return base.size == 0; }
-    void** begin() { return empty() ? 0 : static_cast<void**>(allocator.data); }
-    void** end() { return empty() ? 0 : static_cast<void**>(allocator.data) + base.size; }
-
-    void clear(bool release)
-    {
-        if (allocator.data)
-        {
-            if (release)
-                allocator.Deallocate();
-            base.size = 0;
-        }
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-void BlockArray::ClearArray_f(bool release)
-{
-    for (void* block : *this)
-        GetMemoryManager().Deallocate(block, false);
-    clear(release);
-}
-}   // namespace f4m_140e65f50
-
 // @f4 0x140e66000
 // `anonymous namespace'::ClearUnusedSubgraph<bool __cdecl(Actor const &,BSTSmallArray<SubgraphIdentifier,2> const &)>   aiprocess_high.cpp:3446
 namespace f4m_140e66010 {
@@ -27690,44 +27620,6 @@ template unsigned int FindFirstGreaterEqualSorted(
     const BSTArray<ActorKnowledgeEntry, BSTArrayHeapAllocator>&, const unsigned int&,
     const FindSortedActorKnowledgeFunctor&, bool&);
 }   // namespace f4m_140e66b20
-
-// @f4 0x140e66f80
-// BSTArray<QueuedDialogueType *,BSTArrayHeapAllocator>::ForEach<BSContainer::ArrayElementDeleter<QueuedDialogueType> >   bstarray.h:676
-namespace f4m_140e66f90 {
-// BSTArray_ForEach: gives every item of an array of heap blocks back to the heap (the array itself is left as it is) and
-// returns 1. The array uses include/ BSTArray.h (begin and end after CommonLibF4's BSTArray: null for an
-// empty array); MemoryManager::Deallocate is bound by name; the owning struct is a private stand-in.
-
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-static inline MemoryManager& GetMemoryManager()
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    return DAT_1438cc980;
-}
-
-struct BlockArray
-{
-    uint32_t BSTArray_ForEach();
-
-    bool empty() const { return base.size == 0; }
-    void** begin() { return empty() ? 0 : static_cast<void**>(allocator.data); }
-    void** end() { return empty() ? 0 : static_cast<void**>(allocator.data) + base.size; }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-uint32_t BlockArray::BSTArray_ForEach()
-{
-    for (void* block : *this)
-        GetMemoryManager().Deallocate(block, false);
-    return 1;
-}
-}   // namespace f4m_140e66f90
 
 // @f4 0x140e67000
 // BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSTArrayHeapAllocator>::ForEach<`anonymous namespace'::RandomDialogueFunctor>   bstarray.h:688
@@ -28948,21 +28840,6 @@ Anonymous_namespace_AttractDataScrapArray* Anonymous_namespace_AttractDataScrapA
 }
 }   // namespace f4m_140e68930
 
-// @f4 0x140e68a30
-// BSTArray<QueuedDialogueType *,BSTArrayHeapAllocator>::BSTArray<QueuedDialogueType *,BSTArrayHeapAllocator>   bstarray.inl:43
-namespace f4m_140e68a40 {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace f4m_140e68a40
-
 // @f4 0x140e68a90
 // BSTArray<`anonymous namespace'::AttractData,BSScrapArrayAllocator>::BSTArray<`anonymous namespace'::AttractData,BSScrapArrayAllocator>   bstarray.inl:56
 namespace f4m_140e68aa0 {
@@ -29288,32 +29165,6 @@ void BSScrapArray_dtor_2(Object* object)
 }
 }   // namespace f4m_140e69b80
 
-// @f4 0x140e69bd0
-// BSTArray<QueuedDialogueType *,BSTArrayHeapAllocator>::~BSTArray<QueuedDialogueType *,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_140e69be0 {
-struct QueuedDialogueType;  // QueuedDialogueType
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<QueuedDialogueType*, BSTArrayHeapAllocator>
-struct QueuedDialogueTypePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void QueuedDialogueTypePtrArray::BSTArray_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace f4m_140e69be0
-
 // @f4 0x140e69d00
 // BSTArray<`anonymous namespace'::AttractData,BSScrapArrayAllocator>::~BSTArray<`anonymous namespace'::AttractData,BSScrapArrayAllocator>   bstarray.inl:155
 namespace f4m_140e69d10 {
@@ -29472,68 +29323,6 @@ __int64 NiPointer_op_convert_2(const __int64* value)
     return *value;
 }
 }   // namespace f4m_140e6ab50
-
-// @f4 0x140e6ab70
-// BSTArrayIterator<QueuedDialogueType *>::operator*   bstarray.inl:1707
-namespace f4m_140e6ab80 {
-__int64 BSTArrayIterator_op_times(const __int64* value)
-{
-    return *value;
-}
-}   // namespace f4m_140e6ab80
-
-// @f4 0x140e6ab90
-// BSTArrayIterator<AnimationSystemUtils::UtilsClipData>::operator*   bstarray.inl:1707
-namespace f4m_140e6aba0 {
-// Returns the pointer stored in the first slot of the object it is given.
-void* BSTArrayIterator_op_times_3(void** object)
-{
-    return *object;
-}
-}   // namespace f4m_140e6aba0
-
-// @f4 0x140e6abd0
-// BSTArrayIterator<QueuedDialogueType *>::operator++   bstarray.inl:1729
-namespace f4m_140e6abe0 {
-struct Self140e6abe0 { long long value; };
-
-Self140e6abe0* BSTArrayIterator_op_increment(Self140e6abe0* self)
-{
-    self->value += 8;
-    return self;
-}
-}   // namespace f4m_140e6abe0
-
-// @f4 0x140e6abf0
-// BSTArrayIterator<AnimationSystemUtils::UtilsClipData>::operator++   bstarray.inl:1729
-namespace f4m_140e6ac00 {
-struct Self140e6ac00 { long long value; };
-
-Self140e6ac00* BSTArrayIterator_op_increment_3(Self140e6ac00* self)
-{
-    self->value += 32;
-    return self;
-}
-}   // namespace f4m_140e6ac00
-
-// @f4 0x140e6ac50
-// BSContainer::ArrayElementDeleter<QueuedDialogueType>::operator()   bstarrayalg.h:114
-namespace f4m_140e6ac60 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-int BSContainer_ArrayElementDeleter_op_call(void* apArg1, void* apArg2)
-{
-    if (DAT_1438cce00 != 2)
-    {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, apArg2, 0);
-    return 1;
-}
-}   // namespace f4m_140e6ac60
 
 // @f4 0x140e6b360
 // BSPathfindingTemporary<PathingRequestCover>::`scalar deleting destructor'
@@ -29850,30 +29639,6 @@ Cls140e6b880* Cls140e6b880::StandardDetectionListener_scalar_deleting_destructor
 }
 }   // namespace f4m_140e6b880
 
-// @f4 0x140e6b910
-// BSTArray<QueuedDialogueType *,BSTArrayHeapAllocator>::Add   bstarray.inl:584
-namespace f4m_140e6b920 {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_6(PointerArray* array, void* const& item) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
-        if (slot) {
-            *slot = item;
-        }
-    }
-    return index;
-}
-}   // namespace f4m_140e6b920
-
 // @f4 0x140e6ba20
 // BSTArray<`anonymous namespace'::AttractData,BSScrapArrayAllocator>::Add   bstarray.inl:602
 namespace f4m_140e6ba30 {
@@ -29906,27 +29671,6 @@ uint32_t Anonymous_namespace_AttractDataArrayScrap::Add(Anonymous_namespace_Attr
 }
 }   // namespace f4m_140e6ba30
 
-// @f4 0x140e6bcb0
-// BSTArray<QueuedDialogueType *,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_140e6bcc0 {
-// Element type of the array; only its pointer is ever stored.
-struct BhkNPCollisionObject;
-
-// A BSTArray of bhkNPCollisionObject pointers: the heap block followed by the element count.
-struct BhkNPCollisionObjectPtrArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTArray_AddUninitialized(BhkNPCollisionObjectPtrArray* array)
-{
-    uint32_t currentCapacity = array->heap.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
-    return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
-}
-}   // namespace f4m_140e6bcc0
-
 // @f4 0x140e6bd30
 // BSTArray<`anonymous namespace'::AttractData,BSScrapArrayAllocator>::AddUninitialized   bstarray.inl:731
 namespace f4m_140e6bd40 {
@@ -29946,28 +29690,6 @@ uint32_t Anonymous_namespace_AttractDataArrayScrap::AddUninitialized()
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(`anonymous_namespace'::AttractData) */);
 }
 }   // namespace f4m_140e6bd40
-
-// @f4 0x140e6bec0
-// BSTArray<QueuedDialogueType *,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_140e6bed0 {
-struct QueuedDialogueType;  // QueuedDialogueType
-
-// BSTArray<QueuedDialogueType*, BSTArrayHeapAllocator>
-struct QueuedDialogueTypePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void QueuedDialogueTypePtrArray::Clear(bool freeMemory)
-{
-    if (data) {
-        if (freeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace f4m_140e6bed0
 
 // @f4 0x140e6bfe0
 // BSTArray<`anonymous namespace'::AttractData,BSScrapArrayAllocator>::Clear   bstarray.inl:1188
@@ -30098,23 +29820,6 @@ void AIProcess_PendingActorHeadData_DoOnTaskFinished(void* apArg1)
     TaskQueueInterface_QueueActorHeadPostLoad(TaskQueueInterface_pInstance, apArg1);
 }
 }   // namespace f4m_140e6c590
-
-// @f4 0x140e6c5f0
-// BSTArray<QueuedDialogueType *,BSTArrayHeapAllocator>::GetAt   bstarray.inl:481
-namespace f4m_140e6c600 {
-// BSTArray_GetAt: returns the address of entry a_index of the 8-byte array whose data is at +0x00.
-// src: reasoned (name unknown)
-struct Object_140e6c600 {
-    uint64_t* data;  // 00
-
-    uint64_t* BSTArray_GetAt(uint32_t a_index);
-};
-
-uint64_t* Object_140e6c600::BSTArray_GetAt(uint32_t a_index)
-{
-    return &data[a_index];
-}
-}   // namespace f4m_140e6c600
 
 // @f4 0x140e6c730
 // TESRace::GetChatterMaxValue   tesrace.h:928
@@ -30339,23 +30044,6 @@ bool Owner::BSPathingLocation_IsLoaded() const
 }
 }   // namespace f4m_140e6ccb0
 
-// @f4 0x140e6cd80
-// BSTArray<QueuedDialogueType *,BSTArrayHeapAllocator>::MoveItems   bstarray.inl:1478
-namespace f4m_140e6cd90 {
-struct QueuedDialogueType;  // QueuedDialogueType
-
-// BSTArray<QueuedDialogueType*, BSTArrayHeapAllocator>
-struct QueuedDialogueTypePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void QueuedDialogueTypePtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
-{
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(QueuedDialogueType*));
-}
-}   // namespace f4m_140e6cd90
-
 // @f4 0x140e6d260
 // `anonymous namespace'::RandomDialogueStoryEventProcessor::ProcessEvent   aiprocess_high.cpp:1505
 namespace f4m_140e6d270 {
@@ -30447,64 +30135,6 @@ void BSSimpleList_Remove(ListNode* list, void** itemPointer, NodeCallback callba
     }
 }
 }   // namespace f4m_140e6d710
-
-// @f4 0x140e6d830
-// BSTArray<QueuedDialogueType *,BSTArrayHeapAllocator>::Remove   bstarray.inl:1040
-namespace f4m_140e6d840 {
-void BSTArray_Remove_2(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
-}   // namespace f4m_140e6d840
-
-// @f4 0x140e6dfc0
-// BSTArray<QueuedDialogueType *,BSTArrayHeapAllocator>::SetSize   bstarray.inl:380
-namespace f4m_140e6dfd0 {
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// A BSTArray of 8-byte elements.
-struct PointerArray_140e6dfd0 {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Sets the element count, growing the block when needed.
-bool BSTArray_SetSize_4(PointerArray_140e6dfd0* array, uint32_t count)
-{
-    bool ok = true;
-    if (count == 0) {
-        if (array->allocator.data) {
-            array->base.size = 0;
-        }
-    } else if (count == array->base.size) {
-        ok = true;
-    } else if (count > array->allocator.capacity) {
-        if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, count, 8);
-        } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, count, array->base.size, 0, 0, 8);
-        }
-    }
-    if (ok) {
-        array->base.size = count;
-    }
-    return ok;
-}
-}   // namespace f4m_140e6dfd0
 
 // @f4 0x140e6e3c0
 // Actor::ShouldAIProcessActor   actor.h:1323

@@ -4,6 +4,7 @@ class __declspec(dllexport) FileFinder;
 class __declspec(dllexport) Setting;
 class __declspec(dllexport) CreationClubMenu;
 namespace BSPlatform { class __declspec(dllexport) BSCreation; }
+namespace Scaleform { namespace GFx { class __declspec(dllexport) Value; } }
 class __declspec(dllexport) BSSystemDir;
 namespace BSPlatform { class __declspec(dllexport) BSLegalDocument; }
 class __declspec(dllexport) BSReadWriteLock;
@@ -308,6 +309,25 @@ template BSStringT<char, -1, ::DynamicMemoryManagementPol> & BSTArray<BSStringT<
 template BSPlatform::BSCreation & BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSPlatform::BSLegalDocument & BSTArray<BSPlatform::BSLegalDocument, BSTArrayHeapAllocator>::operator[](unsigned int);
 template bool & BSTArray<bool, BSTArrayHeapAllocator>::operator[](unsigned int);
+template BSPlatform::BSCreation * BSTArrayIterator<BSPlatform::BSCreation>::operator->() const;
+template BSStringT<char, -1, ::DynamicMemoryManagementPol> const & BSTArrayConstIterator<BSStringT<char, -1, ::DynamicMemoryManagementPol>>::operator*() const;
+template BSPlatform::BNetImage const & BSTArrayConstIterator<BSPlatform::BNetImage>::operator*() const;
+template BSPlatform::BSCreation const & BSTArrayConstIterator<BSPlatform::BSCreation>::operator*() const;
+template BSPlatform::BSLegalDocument const & BSTArrayConstIterator<BSPlatform::BSLegalDocument>::operator*() const;
+template CreationClub::AsyncModRequest *& BSTArrayIterator<CreationClub::AsyncModRequest *>::operator*() const;
+template CreationClub::DownloadCreationData *& BSTArrayIterator<CreationClub::DownloadCreationData *>::operator*() const;
+template CreationClub::DownloadImageRequest *& BSTArrayIterator<CreationClub::DownloadImageRequest *>::operator*() const;
+template BSPlatform::BSCreation & BSTArrayIterator<BSPlatform::BSCreation>::operator*() const;
+template BSPlatform::BSLegalDocument & BSTArrayIterator<BSPlatform::BSLegalDocument>::operator*() const;
+template BSTArrayConstIterator<BSStringT<char, -1, ::DynamicMemoryManagementPol>> & BSTArrayConstIterator<BSStringT<char, -1, ::DynamicMemoryManagementPol>>::operator++();
+template BSTArrayConstIterator<BSPlatform::BNetImage> & BSTArrayConstIterator<BSPlatform::BNetImage>::operator++();
+template BSTArrayConstIterator<BSPlatform::BSCreation> & BSTArrayConstIterator<BSPlatform::BSCreation>::operator++();
+template BSTArrayConstIterator<BSPlatform::BSLegalDocument> & BSTArrayConstIterator<BSPlatform::BSLegalDocument>::operator++();
+template BSTArrayIterator<CreationClub::AsyncModRequest *> & BSTArrayIterator<CreationClub::AsyncModRequest *>::operator++();
+template BSTArrayIterator<CreationClub::DownloadCreationData *> & BSTArrayIterator<CreationClub::DownloadCreationData *>::operator++();
+template BSTArrayIterator<CreationClub::DownloadImageRequest *> & BSTArrayIterator<CreationClub::DownloadImageRequest *>::operator++();
+template BSTArrayIterator<BSPlatform::BSCreation> & BSTArrayIterator<BSPlatform::BSCreation>::operator++();
+template BSTArrayIterator<BSPlatform::BSLegalDocument> & BSTArrayIterator<BSPlatform::BSLegalDocument>::operator++();
 template BSContainer::ForEachResult BSContainer::ArrayElementDeleter<CreationClub::AsyncModRequest>::operator()(CreationClub::AsyncModRequest *);
 template bool ArrayEqualFunctor<CreationClub::DownloadImageRequest *, CreationClub::DownloadImageRequest *>::operator()(CreationClub::DownloadImageRequest *const &, CreationClub::DownloadImageRequest *const &) const;
 template void std::default_delete<char[]>::operator()(char *) const;

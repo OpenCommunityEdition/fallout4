@@ -33,5 +33,7 @@ template Scaleform::RefCountBaseStatImpl<Scaleform::RefCountImpl, 513>::~RefCoun
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_gfx::IMEEventEx>::~SPtr();
 template void Scaleform::RefCountBaseStatImpl<Scaleform::RefCountImpl, 513>::operator delete(void *);
 template Scaleform::Ptr<Scaleform::GFx::ASIMEManager::IMEFuncHandler>::operator Scaleform::GFx::ASIMEManager::IMEFuncHandler *() const;
+template Scaleform::GFx::AS3::IMEManager * Scaleform::Ptr<Scaleform::GFx::AS3::IMEManager>::operator->() const;
+template Scaleform::GFx::AS3::Instances::fl_gfx::IMEEventEx * Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_gfx::IMEEventEx>::operator->() const;
 template void Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_gfx::IMEEventEx>::AddRef() const;
 template void Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_gfx::IMEEventEx>::Release();

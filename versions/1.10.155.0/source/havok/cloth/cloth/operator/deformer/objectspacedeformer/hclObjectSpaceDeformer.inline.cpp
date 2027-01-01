@@ -11,3 +11,7 @@ template int hkArrayBase<hclObjectSpaceDeformer::FourBlendEntryBlock>::getSize()
 template int hkArrayBase<hclObjectSpaceDeformer::OneBlendEntryBlock>::getSize() const;
 template int hkArrayBase<hclObjectSpaceDeformer::ThreeBlendEntryBlock>::getSize() const;
 template int hkArrayBase<hclObjectSpaceDeformer::TwoBlendEntryBlock>::getSize() const;
+
+#ifdef BETAVERSION
+void (*phkMath_prefetch128)(const void *) = &hkMath::prefetch128;
+#endif

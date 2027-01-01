@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Actor_ActorValueOwner.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace DragonSoulGained { struct __declspec(dllexport) Event; }
 class __declspec(dllexport) Actor;
 class __declspec(dllexport) ActorValue;
 class __declspec(dllexport) PlayerCamera;
@@ -45,6 +46,8 @@ template BSTArrayConstIterator<BSTEventSink<DragonSoulGained::Event> *>::~BSTArr
 template BSTArrayIterator<BSTEventSink<DragonSoulGained::Event> *>::~BSTArrayIterator();
 template bool BSTArrayConstIterator<BSTEventSink<DragonSoulGained::Event> *>::operator!=(BSTArrayConstIterator<BSTEventSink<DragonSoulGained::Event> *> const &) const;
 template BSTEventSink<DragonSoulGained::Event> *const & BSTArray<BSTEventSink<DragonSoulGained::Event> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<DragonSoulGained::Event> *& BSTArrayIterator<BSTEventSink<DragonSoulGained::Event> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<DragonSoulGained::Event> *> & BSTArrayIterator<BSTEventSink<DragonSoulGained::Event> *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<DragonSoulGained::Event> *, BSTEventSink<DragonSoulGained::Event> *>::operator()(BSTEventSink<DragonSoulGained::Event> *const &, BSTEventSink<DragonSoulGained::Event> *const &) const;
 template unsigned int BSTArray<BSTEventSink<DragonSoulGained::Event> *, BSTArrayHeapAllocator>::Add(BSTEventSink<DragonSoulGained::Event> *const &);
 template unsigned int BSTArray<BSTEventSink<DragonSoulGained::Event> *, BSTArrayHeapAllocator>::AddUninitialized();

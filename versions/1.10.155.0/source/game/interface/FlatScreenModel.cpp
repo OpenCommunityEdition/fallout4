@@ -1,4 +1,6 @@
 #include "bsmain/xinisetting.h"
+#include "game/interface/flatscreenmodel.h"
+#include "game/interface/interface3drenderer.h"
 
 SettingT<INISettingCollection> sFlatModelNif("sFlatModelNif:Interface", "Interface/Objects/HUDGlassFlat.nif");
 SettingT<INISettingCollection> sFlatModelNif16x10("sFlatModelNif16x10:Interface", "Interface/Objects/HUDGlassFlat16x10.nif");
@@ -9,3 +11,7 @@ SettingT<INISettingCollection> sFlatModelMaterial_Shadow("sFlatModelMaterial_Sha
 SettingT<INISettingCollection> fUIFlatModel_TranslateX("fUIFlatModel_TranslateX:Interface", 0.0f);
 SettingT<INISettingCollection> fUIFlatModel_TranslateY("fUIFlatModel_TranslateY:Interface", 350.0f);
 SettingT<INISettingCollection> fUIFlatModel_TranslateZ("fUIFlatModel_TranslateZ:Interface", 0.0f);
+
+Interface3D::Renderer *FlatScreenModel::GetRenderer() {
+    return Interface3D::Renderer::GetByName(CustomRendererName);
+}

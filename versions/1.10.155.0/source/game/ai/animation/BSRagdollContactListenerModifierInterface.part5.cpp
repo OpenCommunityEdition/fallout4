@@ -2099,79 +2099,6 @@ int BSTBTreePolicy_IterateNode(Node* node, void** arg)
 }
 }   // namespace f4m_140f9de30
 
-// @f4 0x140f9deb0
-// BSTScatterTableBase<BSTScatterTableTraits<NiPointer<bhkPhysicsSystem>,NiPointer<bhkPhysicsSystem>,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<NiPointer<bhkPhysicsSystem> >,BSTScatterTableHea   bstscattertable.h:962
-namespace f4m_140f9dec0 {
-// Atomic decrement that keeps the new count in a named local (as the engine's DecRefCount does).
-inline long AtomicDecrement(volatile long* value)
-{
-    long count = _InterlockedDecrement(value);
-    return count;
-}
-
-
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* block, bool aligned);
-
-struct RefObj_140f9dec0 {
-    virtual void v0();
-    virtual void Destroy();
-    int refs;
-};
-
-struct Entry_140f9dec0 {
-    RefObj_140f9dec0* ref;
-    void* key;
-};
-
-struct Table_140f9dec0 {
-    char pad0[4];
-    uint32_t size;
-    uint32_t capacity;
-    uint32_t free;
-    char pad1[0x10];
-    Entry_140f9dec0* entries;
-
-    void BSTScatterTableBase_KillTable(void (*callback)(Entry_140f9dec0*, Entry_140f9dec0*), bool freeMemory);
-};
-
-void Table_140f9dec0::BSTScatterTableBase_KillTable(void (*callback)(Entry_140f9dec0*, Entry_140f9dec0*), bool freeMemory)
-{
-    Entry_140f9dec0* e = entries;
-    if (e) {
-        uint32_t n = size;
-        if (n) {
-            do {
-                --n;
-                if (e->key) {
-                    callback(e, e);
-                    RefObj_140f9dec0* r = e->ref;
-                    e->key = 0;
-                    if (r && AtomicDecrement((long*)&r->refs) == 0)
-                        r->Destroy();
-                }
-                ++e;
-            } while (n != 0);
-        }
-        if (freeMemory) {
-            Entry_140f9dec0* block = entries;
-            if (DAT_1438cce00 != 2)
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            MemoryManager_Deallocate(&DAT_1438cc980, block, false);
-            size = 0;
-            entries = 0;
-        }
-    } else {
-        size = 0;
-    }
-    capacity = size;
-    free = size;
-}
-}   // namespace f4m_140f9dec0
-
 // @f4 0x140f9e1c0
 // BSVisit::TraverseScenegraphNPCollision<<lambda_500810f20672d25f77020b33a916f83c> >   bsnodevisitation.h:241
 namespace f4m_140f9e2b0 {
@@ -2508,32 +2435,6 @@ struct Part_FUN_140f9ebf0 {char bytes[0x28];void BSTScatterTableBase_dtor();};
 struct Object_FUN_140f9ef50 {void* first;Part_FUN_140f9ebf0 part;Ref_FUN_1416a3fc0* p30;Ref_FUN_1416a3fc0* p38;Array array;void ContactListenerData_dtor();};
 void Object_FUN_140f9ef50::ContactListenerData_dtor(){array.Clear();Reset(p38);Reset(p30);part.BSTScatterTableBase_dtor();}
 }   // namespace f4m_140f9ef50
-
-// @f4 0x140f9f4b0
-// BSRagdollContactListenerModifierInterface::`scalar deleting destructor'
-namespace f4m_140f9f4c0 {
-extern void* DAT_1459d6e08;
-extern const void* const DAT_142d51c18[];
-void BSIRagdollContactListenerModifierSingleton_dtor(void* object);
-extern unsigned char DAT_1438cc980[];
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
-
-// src: RTTI BSRagdollContactListenerModifierInterface; REASONED; destroys the object and conditionally releases its storage.
-void* DeleteBSRagdollContactListenerModifierInterface(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = DAT_142d51c18;
-    DAT_1459d6e08 = nullptr;
-    BSIRagdollContactListenerModifierSingleton_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140f9f4c0
 
 // @f4 0x140f9f520
 // `anonymous namespace'::ContactListenerData::`scalar deleting destructor'

@@ -25,6 +25,7 @@ class __declspec(dllexport) hclStaticShadowBufferDefinition;
 #endif
 
 #ifdef BETAVERSION
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
 template void hkArrayUtil::constructWithCopy<hclClothState::BufferAccess>(hclClothState::BufferAccess *, int, hclClothState::BufferAccess const &, hkTrait::TraitBool<0>);
 template hclClothState::BufferAccess const * hkAddByteOffsetConst<hclClothState::BufferAccess>(hclClothState::BufferAccess const *, __int64);
 template hkBool hkEnum<hclRuntimeConversionInfo::VectorConversion, unsigned char>::operator==(hclRuntimeConversionInfo::VectorConversion) const;

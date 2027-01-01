@@ -1,6 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSPrecomputedVisibility.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BitBuffer;
 namespace Umbra { struct __declspec(dllexport) Frustum; }
+namespace BSPrecomputedVisibility { class __declspec(dllexport) TomeCollection; }
+namespace BSPrecomputedVisibility { class __declspec(dllexport) CellVisibilityData; }
 class __declspec(dllexport) IOTask;
 namespace Umbra { class __declspec(dllexport) OcclusionBuffer; }
 
@@ -92,6 +95,7 @@ template BSTSmartPointer<BSPrecomputedVisibility::TomeCollection, ::BSTSmartPoin
 template BSTSmartPointer<BSPrecomputedVisibility::TomeCollection, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSPrecomputedVisibility::TomeCollection, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSPrecomputedVisibility::TomeCollection *);
 template NiPointer<BSPrecomputedVisibility::MultiCellVisibilityData::TomeCollectionBuildTask> & NiPointer<BSPrecomputedVisibility::MultiCellVisibilityData::TomeCollectionBuildTask>::operator=(BSPrecomputedVisibility::MultiCellVisibilityData::TomeCollectionBuildTask *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, NiAVObject *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, NiAVObject *, ::BSTSetKeyValuePolicy>>, 8>>::NoOpPreviousValueFunctor::operator=(NiAVObject *const &);
+template bool BSTSmartPointer<BSPrecomputedVisibility::TomeCollection, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
 template bool BSTSmartPointer<BSPrecomputedVisibility::TomeCollection, ::BSTSmartPointerIntrusiveRefCount>::operator==(BSPrecomputedVisibility::TomeCollection const *) const;
 template bool BSTArrayConstIterator<BSPrecomputedVisibility::CellVisibilityDataRecord>::operator!=(BSTArrayConstIterator<BSPrecomputedVisibility::CellVisibilityDataRecord> const &) const;
 template bool BSTArrayConstIterator<BSPrecomputedVisibility::MultiCellVisibilityData::PendingDynamicObjectUpdate>::operator!=(BSTArrayConstIterator<BSPrecomputedVisibility::MultiCellVisibilityData::PendingDynamicObjectUpdate> const &) const;
@@ -102,6 +106,15 @@ template Umbra::Tome const *const & BSTArray<Umbra::Tome const *, BSScrapArrayAl
 template BSPrecomputedVisibility::CellVisibilityDataRecord & BSTArray<BSPrecomputedVisibility::CellVisibilityDataRecord, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSPrecomputedVisibility::CellVisibilityDataRecord const & BSTArray<BSPrecomputedVisibility::CellVisibilityDataRecord, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template Umbra::Vector3 & BSTArray<Umbra::Vector3, BSScrapArrayAllocator>::operator[](unsigned int);
+template BSPrecomputedVisibility::TomeCollection * BSTSmartPointer<BSPrecomputedVisibility::TomeCollection, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template BSPrecomputedVisibility::MultiCellVisibilityData::TomeCollectionBuildTask * NiPointer<BSPrecomputedVisibility::MultiCellVisibilityData::TomeCollectionBuildTask>::operator->() const;
+template BSPrecomputedVisibility::CellVisibilityDataRecord const & BSTArrayConstIterator<BSPrecomputedVisibility::CellVisibilityDataRecord>::operator*() const;
+template BSPrecomputedVisibility::CellVisibilityDataRecord & BSTArrayIterator<BSPrecomputedVisibility::CellVisibilityDataRecord>::operator*() const;
+template BSPrecomputedVisibility::MultiCellVisibilityData::PendingDynamicObjectUpdate & BSTArrayIterator<BSPrecomputedVisibility::MultiCellVisibilityData::PendingDynamicObjectUpdate>::operator*() const;
+template BSTArrayConstIterator<BSPrecomputedVisibility::CellVisibilityDataRecord> & BSTArrayConstIterator<BSPrecomputedVisibility::CellVisibilityDataRecord>::operator++();
+template BSTArrayIterator<BSPrecomputedVisibility::CellVisibilityDataRecord> & BSTArrayIterator<BSPrecomputedVisibility::CellVisibilityDataRecord>::operator++();
+template BSTArrayIterator<BSPrecomputedVisibility::MultiCellVisibilityData::PendingDynamicObjectUpdate> & BSTArrayIterator<BSPrecomputedVisibility::MultiCellVisibilityData::PendingDynamicObjectUpdate>::operator++();
+template BSTScatterTableBase<BSTScatterTableTraits<NiAVObject *, NiAVObject *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, NiAVObject *, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<NiAVObject *, NiAVObject *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, NiAVObject *, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::operator++();
 template bool ArrayEqualFunctor<Umbra::Tome const *, Umbra::Tome const *>::operator()(Umbra::Tome const *const &, Umbra::Tome const *const &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, NiAVObject *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, NiAVObject *, ::BSTSetKeyValuePolicy>>, 8>>::AlwaysMatchFunctor::operator()(NiAVObject *const &, NiAVObject *const &) const;
 template BSPrecomputedVisibility::TomeCollection * BSTSmartPointerIntrusiveRefCount<BSPrecomputedVisibility::TomeCollection>::Acquire(BSPrecomputedVisibility::TomeCollection *);

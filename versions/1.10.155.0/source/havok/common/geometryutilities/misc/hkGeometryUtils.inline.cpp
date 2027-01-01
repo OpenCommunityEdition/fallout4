@@ -9,7 +9,9 @@ class __declspec(dllexport) hkMatrix4f;
 #include "havok/common/base/algorithm/sort/hksort.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/math/vector/hkvector4util.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/geometry/hkgeometry.h"
 #include "havok/common/base/types/hkbasetypes.h"
@@ -20,9 +22,16 @@ class __declspec(dllexport) hkMatrix4f;
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/geometry/aabb/hkaabb.h"
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "havok/common/base/math/matrix/hkmatrix4f.h"
-#include "havok/common/base/math/vector/hksimdfloat32.h"
 #endif
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template hk1AxisSweep::AabbInt * hkMemoryAllocator::_bufAlloc<hk1AxisSweep::AabbInt>(int &);
 template hkRadixSort::SortData32 * hkMemoryAllocator::_bufAlloc<hkRadixSort::SortData32>(int &);
@@ -101,6 +110,7 @@ template void hkArrayBase<hk1AxisSweep::AabbInt>::_setDataUnchecked(hk1AxisSweep
 template void hkArrayBase<hkRadixSort::SortData32>::_setDataUnchecked(hkRadixSort::SortData32 *, int, int);
 template void hkArrayBase<weldVerticesVirtualNs::VertexRef>::_setDataUnchecked(weldVerticesVirtualNs::VertexRef *, int, int);
 template void hkArrayBase<triInfo>::_setDataUnchecked(triInfo *, int, int);
+template struct Emit<hkSimdFloat32 (*)(const hkSimdFloat32 &), &hkVector4UtilImpl<float>::aSin>;
 template hk1AxisSweep::AabbInt * hkArrayBase<hk1AxisSweep::AabbInt>::begin();
 template hkGeometry::Triangle * hkArrayBase<hkGeometry::Triangle>::begin();
 template weldVerticesVirtualNs::VertexRef * hkArrayBase<weldVerticesVirtualNs::VertexRef>::begin();
@@ -136,11 +146,17 @@ template void hkArray<hkGeometryUtils::Node, hkContainerTempAllocator>::pushBack
 template void hkArray<hkGeometryUtils::Node::Triangle, hkContainerHeapAllocator>::pushBack(hkGeometryUtils::Node::Triangle const &);
 template void hkArray<hkGeometry::Triangle, hkContainerHeapAllocator>::pushBack(hkGeometry::Triangle const &);
 template void hkArrayBase<triInfo>::removeAt(int);
+template struct Emit<void (hk1AxisSweep::AabbInt::*)(), &hk1AxisSweep::AabbInt::setEndMarker>;
 template void hkArrayBase<hk1AxisSweep::AabbInt>::setSizeUnchecked(int);
 template void hkArray<hkGeometry::Triangle, hkContainerHeapAllocator>::swap(hkArray<hkGeometry::Triangle, hkContainerHeapAllocator> &);
 template void hkArray<hkVector4f, hkContainerHeapAllocator>::swap(hkArray<hkVector4f, hkContainerHeapAllocator> &);
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+float (*phkMath_fabs)(const float) = &hkMath::fabs;
+__m128 (*phkMath_quadAsin)(const __m128 &) = &hkMath::quadAsin;
 template hkSimdFloat32 const hkSimdFloat32::getConstant<22>();
 template hkVector4f & hkArray<hkVector4f, hkContainerTempAllocator>::expandOne();
 #endif

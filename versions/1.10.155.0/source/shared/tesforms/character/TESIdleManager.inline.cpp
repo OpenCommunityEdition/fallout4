@@ -79,6 +79,10 @@ template IDLE_ANIM_ROOT *& BSTArray<IDLE_ANIM_ROOT *, BSScrapArrayAllocator>::op
 template IDLE_ANIM_ROOT *const & BSTArray<IDLE_ANIM_ROOT *, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template TESIdleForm *const & BSTArray<TESIdleForm *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template TESIdleForm const *const & BSTArray<TESIdleForm const *, BSScrapArrayAllocator>::operator[](unsigned int) const;
+template IDLE_ANIM_ROOT *& BSTArrayIterator<IDLE_ANIM_ROOT *>::operator*() const;
+template TESIdleForm *& BSTArrayIterator<TESIdleForm *>::operator*() const;
+template BSTArrayIterator<IDLE_ANIM_ROOT *> & BSTArrayIterator<IDLE_ANIM_ROOT *>::operator++();
+template BSTArrayIterator<TESIdleForm *> & BSTArrayIterator<TESIdleForm *>::operator++();
 template BSContainer::ForEachResult BSContainer::ArrayElementDeleter<TESIdleForm>::operator()(TESIdleForm *);
 template bool ArrayEqualFunctor<IDLE_ANIM_ROOT *, IDLE_ANIM_ROOT *>::operator()(IDLE_ANIM_ROOT *const &, IDLE_ANIM_ROOT *const &) const;
 template bool ArrayEqualFunctor<TESIdleForm *, TESIdleForm *>::operator()(TESIdleForm *const &, TESIdleForm *const &) const;

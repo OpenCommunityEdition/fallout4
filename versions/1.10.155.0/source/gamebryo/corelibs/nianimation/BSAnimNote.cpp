@@ -49,3 +49,12 @@ NiObject * BSAnimNotes::CreateClone(NiCloningProcess &__formal) {
 bool BSAnimNotes::IsEqual(NiObject *apObject) {
     return NiObject::IsEqual(apObject);
 }
+
+void BSAnimNotes::SetAnimNotes(BSAnimNote **apNoteA, unsigned short ausNumNotes) {
+    NoteA = apNoteA;
+    usNumNotes = ausNumNotes;
+}
+
+BSAnimNote *BSAnimNotes::GetNoteAt(unsigned short ausIdx) {
+    return NoteA[ausIdx];
+}

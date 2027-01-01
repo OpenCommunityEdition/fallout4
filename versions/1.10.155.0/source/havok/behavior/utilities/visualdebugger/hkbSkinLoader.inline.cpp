@@ -36,6 +36,7 @@ template void hkRefPtr<hkMemoryMeshMaterial>::operator delete(void *, unsigned _
 template hkArray<hkbCharacterStringData::FileNameMeshNamePair, hkContainerHeapAllocator> & hkArray<hkbCharacterStringData::FileNameMeshNamePair, hkContainerHeapAllocator>::operator=(hkArray<hkbCharacterStringData::FileNameMeshNamePair, hkContainerHeapAllocator> const &);
 template hkRefPtr<hkaBoneAttachment> & hkArrayBase<hkRefPtr<hkaBoneAttachment>>::operator[](int);
 template hkRefPtr<hkaMeshBinding> & hkArrayBase<hkRefPtr<hkaMeshBinding>>::operator[](int);
+template hkaMeshBinding * hkRefPtr<hkaMeshBinding>::operator->() const;
 template void hkArrayBase<hkRefPtr<hkMemoryMeshMaterial>>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkRefPtr<hkMemoryMeshMaterial>>::_pushBack(hkMemoryAllocator &, hkRefPtr<hkMemoryMeshMaterial> const &);
 template hkResult hkArrayBase<hkbCharacterStringData::FileNameMeshNamePair>::_reserve(hkMemoryAllocator &, int);

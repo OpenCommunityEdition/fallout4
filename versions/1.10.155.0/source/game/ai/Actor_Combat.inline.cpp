@@ -1,5 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Actor_Combat.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) AutoCacheCombatActorHandles;
+struct __declspec(dllexport) BGSCombatImpactEvent;
+namespace Bleedout { struct __declspec(dllexport) Event; }
 class __declspec(dllexport) CombatUtilities;
 class __declspec(dllexport) ActorKnowledge;
 class __declspec(dllexport) BSFlattenedBoneTree;
@@ -13,6 +16,7 @@ class __declspec(dllexport) CombatController;
 class __declspec(dllexport) HitData;
 class __declspec(dllexport) EquippedItem;
 struct __declspec(dllexport) hknpShapeCastQueryResult;
+struct __declspec(dllexport) hknpClosestPointsQueryResult;
 
 #include "bsanimation/animationstancedata.h"
 #include "bscore/bstarray.h"
@@ -27,6 +31,7 @@ struct __declspec(dllexport) hknpShapeCastQueryResult;
 #include "bsresource/bsresourceentrydb.h"
 #include "game/ai/actor.h"
 #include "game/ai/aiprocess.h"
+#include "game/ai/bgsactorevents.h"
 #include "game/ai/combat/combatcontroller.h"
 #include "game/ai/combat/combatmathutilities.h"
 #include "game/ai/combat/combatutilities.h"
@@ -55,6 +60,7 @@ struct __declspec(dllexport) hknpShapeCastQueryResult;
 #include "shared/tesforms/objects/tesobjectweap.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "game/ai/actor_combat.local.h"
 #include "game/ai/processlists.h"
 #endif
@@ -98,6 +104,10 @@ template bool BSTArrayConstIterator<BSTEventSink<Bleedout::Event> *>::operator!=
 template bool BSTArrayConstIterator<BSTEventSink<ContractedDisease::Event> *>::operator!=(BSTArrayConstIterator<BSTEventSink<ContractedDisease::Event> *> const &) const;
 template BSTEventSink<Bleedout::Event> *const & BSTArray<BSTEventSink<Bleedout::Event> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<ContractedDisease::Event> *const & BSTArray<BSTEventSink<ContractedDisease::Event> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<Bleedout::Event> *& BSTArrayIterator<BSTEventSink<Bleedout::Event> *>::operator*() const;
+template BSTEventSink<ContractedDisease::Event> *& BSTArrayIterator<BSTEventSink<ContractedDisease::Event> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<Bleedout::Event> *> & BSTArrayIterator<BSTEventSink<Bleedout::Event> *>::operator++();
+template BSTArrayIterator<BSTEventSink<ContractedDisease::Event> *> & BSTArrayIterator<BSTEventSink<ContractedDisease::Event> *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<Bleedout::Event> *, BSTEventSink<Bleedout::Event> *>::operator()(BSTEventSink<Bleedout::Event> *const &, BSTEventSink<Bleedout::Event> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<ContractedDisease::Event> *, BSTEventSink<ContractedDisease::Event> *>::operator()(BSTEventSink<ContractedDisease::Event> *const &, BSTEventSink<ContractedDisease::Event> *const &) const;
 template unsigned int BSTArray<BSTEventSink<Bleedout::Event> *, BSTArrayHeapAllocator>::Add(BSTEventSink<Bleedout::Event> *const &);
@@ -134,6 +144,7 @@ template BSTArrayIterator<BSTEventSink<Bleedout::Event> *> BSTArray<BSTEventSink
 template BSTArrayIterator<BSTEventSink<ContractedDisease::Event> *> BSTArray<BSTEventSink<ContractedDisease::Event> *, BSTArrayHeapAllocator>::end();
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 template void TESObjectREFR::ForEachEquippedItem<GetCurrentWeaponHealthPctFunctor>(GetCurrentWeaponHealthPctFunctor &) const;
 template void ProcessLists::ForHighProcessArray<SweepAttackFunctor>(SweepAttackFunctor &) const;
 #endif

@@ -10,9 +10,9 @@ class __declspec(dllexport) BGSSceneActionConversationBase;
 class __declspec(dllexport) BGSSceneAction;
 class __declspec(dllexport) MenuTopicManager;
 class __declspec(dllexport) BGSSceneActionStartScene;
+class __declspec(dllexport) PlayerCharacter;
 class __declspec(dllexport) BGSBaseAlias;
 class __declspec(dllexport) BGSSceneActionDialogue;
-class __declspec(dllexport) PlayerCharacter;
 class __declspec(dllexport) BGSSceneActionRadio;
 
 #include "bscore/bscoretypes.h"
@@ -179,6 +179,12 @@ template bool BSTArrayConstIterator<BGSScenePhase *>::operator!=(BSTArrayConstIt
 template BGSSceneAction *& BSTArray<BGSSceneAction *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BGSSceneAction *const & BSTArray<BGSSceneAction *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BGSScenePhase *& BSTArray<BGSScenePhase *, BSTArrayHeapAllocator>::operator[](unsigned int);
+template BGSSceneAction *const & BSTArrayConstIterator<BGSSceneAction *>::operator*() const;
+template BGSSceneAction *& BSTArrayIterator<BGSSceneAction *>::operator*() const;
+template BGSScenePhase *& BSTArrayIterator<BGSScenePhase *>::operator*() const;
+template BSTArrayConstIterator<BGSSceneAction *> & BSTArrayConstIterator<BGSSceneAction *>::operator++();
+template BSTArrayIterator<BGSSceneAction *> & BSTArrayIterator<BGSSceneAction *>::operator++();
+template BSTArrayIterator<BGSScenePhase *> & BSTArrayIterator<BGSScenePhase *>::operator++();
 template bool ArrayEqualFunctor<BGSSceneAction *, BGSSceneAction *>::operator()(BGSSceneAction *const &, BGSSceneAction *const &) const;
 template bool ArrayEqualFunctor<BGSScenePhase *, BGSScenePhase *>::operator()(BGSScenePhase *const &, BGSScenePhase *const &) const;
 template BGSScene * TESForm::DefaultFormIDResolver<BGSScene>::operator()(unsigned int &);

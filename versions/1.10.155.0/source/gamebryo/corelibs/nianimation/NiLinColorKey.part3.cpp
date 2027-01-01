@@ -4,56 +4,6 @@
 #include <cstdint>
 #include <new>
 
-// @f4 0x141c4e340
-// NiLinColorKey::RegisterLoader   nilincolorkey.cpp:20
-namespace f4m_141c4e350 {
-extern void (*DAT_145c0aaf8)();
-extern void* DAT_145c0ac18;
-extern void (*DAT_145c0ad38)();
-extern void* DAT_145c0ae58;
-extern void* DAT_145c0af78;
-extern void (*DAT_145c0b098)();
-extern void (*DAT_145c0b1b8)();
-extern void (*DAT_145c0b2d8)();
-extern void (*DAT_145c0b3f8)();
-extern void* DAT_145c0b758;
-extern void (*DAT_145c0b638)();
-extern void (*DAT_145c0b518)();
-extern uint8_t DAT_145c0b7f3;
-extern bool bRegistered;
-
-void NiLinColorKey_CreateFromStream();
-void NiLinColorKey_SaveToStream();
-void NiLinColorKey_Interpolate();
-void NiLinColorKey_Equal();
-void NiLinColorKey_Insert();
-void NiLinColorKey_Copy();
-void NiLinColorKey_CreateArray();
-void NiLinColorKey_DeleteArray();
-
-int NiLinColorKey_RegisterLoader()
-{
-    if (bRegistered) {
-        return 0;
-    }
-    bRegistered = true;
-    DAT_145c0aaf8 = NiLinColorKey_CreateFromStream;
-    DAT_145c0b7f3 = 20;
-    DAT_145c0b638 = NiLinColorKey_SaveToStream;
-    DAT_145c0ac18 = 0;
-    DAT_145c0b1b8 = NiLinColorKey_Copy;
-    DAT_145c0ae58 = 0;
-    DAT_145c0b2d8 = NiLinColorKey_CreateArray;
-    DAT_145c0af78 = 0;
-    DAT_145c0b3f8 = NiLinColorKey_DeleteArray;
-    DAT_145c0b758 = 0;
-    DAT_145c0ad38 = NiLinColorKey_Interpolate;
-    DAT_145c0b098 = NiLinColorKey_Equal;
-    DAT_145c0b518 = NiLinColorKey_Insert;
-    return 1;
-}
-}   // namespace f4m_141c4e350
-
 // @f4 0x141c4e400
 // NiLinColorKey::RegisterSupportedFunctions   nilincolorkey.cpp:25
 namespace f4m_141c4e410 {
@@ -103,28 +53,6 @@ void NiLinColorKey_Copy(uint32_t *argument1,uint32_t *argument2)
   return;
 }
 }   // namespace f4m_141c4e5f0
-
-// @f4 0x141c4e6d0
-// NiLinColorKey::DeleteArray   nilincolorkey.cpp:51
-namespace f4m_141c4e6e0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void NiLinColorKey_DeleteArray(void* apArg1)
-{
-    if (apArg1 != 0)
-    {
-        void* rbx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) - 4);
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, rbx, 0);
-    }
-}
-}   // namespace f4m_141c4e6e0
 
 // @f4 0x141c4e910
 // NiLinColorKey::Interpolate   nilincolorkey.cpp:58

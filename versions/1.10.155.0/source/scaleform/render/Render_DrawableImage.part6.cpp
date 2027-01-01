@@ -1945,54 +1945,6 @@ bool Render_DICommandQueue_AddCommand_NTS_21(Render::DICommandQueue* queue, cons
 }
 }   // namespace f4m_1422d1a70
 
-// @f4 0x1422d1b30
-// Scaleform::Construct<Scaleform::Render::DICommand_Clear>   sf_allocator.h:73
-namespace f4m_1422d1b40 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    void* m0; // +0x0
-    void* m8; // +0x8
-    int m10; // +0x10
-};
-
-struct Object2
-{
-    uint8_t pad0[0x8];
-    Object3* m8; // +0x8
-    int m10; // +0x10
-};
-
-struct Object3
-{
-    virtual void vf0();
-    virtual void vf1(Object2*);
-};
-
-extern unsigned char DAT_142ee6ad0[];
-extern unsigned char DAT_142ee6c10[];
-
-void* Scaleform_Construct_2(Object* apArg1, Object2* apArg2)
-{
-    if (apArg1 != 0)
-    {
-        apArg1->m0 = DAT_142ee6ad0;
-        if (apArg2->m8 != 0)
-        {
-            apArg2->m8->vf1(apArg2);
-        }
-        apArg1->m8 = apArg2->m8;
-        apArg1->m0 = DAT_142ee6c10;
-        apArg1->m10 = apArg2->m10;
-        return apArg1;
-    }
-    return 0;
-}
-}   // namespace f4m_1422d1b40
-
 // @f4 0x1422d1ba0
 // Scaleform::Construct<Scaleform::Render::DICommand_ColorTransform>   sf_allocator.h:73
 namespace f4m_1422d1bb0 {
@@ -2036,61 +1988,6 @@ void* Scaleform_Construct_3(Object* apArg1, Object2* apArg2)
     return 0;
 }
 }   // namespace f4m_1422d1bb0
-
-// @f4 0x1422d1da0
-// Scaleform::Construct<Scaleform::Render::DICommand_FloodFill>   sf_allocator.h:73
-namespace f4m_1422d1db0 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    void* m0; // +0x0
-    void* m8; // +0x8
-    int m10; // +0x10
-    int m14; // +0x14
-    int m18; // +0x18
-};
-
-struct Object2
-{
-    uint8_t pad0[0x8];
-    Object3* m8; // +0x8
-    int m10; // +0x10
-    int m14; // +0x14
-    int m18; // +0x18
-};
-
-struct Object3
-{
-    virtual void vf0();
-    virtual void vf1(Object2*);
-};
-
-extern unsigned char DAT_142ee6ad0[];
-extern unsigned char DAT_142ee7210[];
-
-void* Scaleform_Construct_8(Object* apArg1, Object2* apArg2)
-{
-    if (apArg1 != 0)
-    {
-        apArg1->m0 = DAT_142ee6ad0;
-        if (apArg2->m8 != 0)
-        {
-            apArg2->m8->vf1(apArg2);
-        }
-        apArg1->m8 = apArg2->m8;
-        apArg1->m0 = DAT_142ee7210;
-        int value = apArg2->m14;
-        apArg1->m10 = apArg2->m10;
-        apArg1->m14 = value;
-        apArg1->m18 = apArg2->m18;
-        return apArg1;
-    }
-    return 0;
-}
-}   // namespace f4m_1422d1db0
 
 // @f4 0x1422d2060
 // Scaleform::Render::DrawableImage::addCommand<Scaleform::Render::DICommand_ApplyFilter>   render_drawableimage.cpp:605
@@ -4766,50 +4663,6 @@ Object_1422d3de0* Render_DICommand_ApplyFilter_ctor_2(Object_1422d3de0* self, vo
 }
 }   // namespace f4m_1422d3de0
 
-// @f4 0x1422d3e20
-// Scaleform::Render::DICommand_Clear::DICommand_Clear
-namespace f4m_1422d3e30 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    void* m0; // +0x0
-    void* m8; // +0x8
-    int m10; // +0x10
-};
-
-struct Object2
-{
-    uint8_t pad0[0x8];
-    Object3* m8; // +0x8
-    int m10; // +0x10
-};
-
-struct Object3
-{
-    virtual void vf0();
-    virtual void vf1(Object2*);
-};
-
-extern unsigned char DAT_142ee6ad0[];
-extern unsigned char DAT_142ee6c10[];
-
-void* Render_DICommand_Clear_ctor(Object* apArg1, Object2* apArg2)
-{
-    apArg1->m0 = DAT_142ee6ad0;
-    if (apArg2->m8 != 0)
-    {
-        apArg2->m8->vf1(apArg2);
-    }
-    apArg1->m8 = apArg2->m8;
-    apArg1->m0 = DAT_142ee6c10;
-    apArg1->m10 = apArg2->m10;
-    return apArg1;
-}
-}   // namespace f4m_1422d3e30
-
 // @f4 0x1422d3e70
 // Scaleform::Render::DICommand_Clear::DICommand_Clear   render_drawableimage_queue.h:421
 namespace f4m_1422d3e80 {
@@ -5310,65 +5163,6 @@ namespace Scaleform
 }
 }   // namespace f4m_1422d4390
 
-// @f4 0x1422d4420
-// Scaleform::Render::DICommand_FillRect::DICommand_FillRect
-namespace f4m_1422d4430 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    void* m0; // +0x0
-    void* m8; // +0x8
-    int m10; // +0x10
-    int m14; // +0x14
-    int m18; // +0x18
-    int m1c; // +0x1c
-    int m20; // +0x20
-};
-
-struct Object2
-{
-    uint8_t pad0[0x8];
-    Object3* m8; // +0x8
-    int m10; // +0x10
-    int m14; // +0x14
-    int m18; // +0x18
-    int m1c; // +0x1c
-    int m20; // +0x20
-};
-
-struct Object3
-{
-    virtual void vf0();
-    virtual void vf1(Object2*);
-};
-
-extern unsigned char DAT_142ee6ad0[];
-extern unsigned char DAT_142ee7170[];
-
-void* Render_DICommand_FillRect_ctor(Object* apArg1, Object2* apArg2)
-{
-    apArg1->m0 = DAT_142ee6ad0;
-    if (apArg2->m8 != 0)
-    {
-        apArg2->m8->vf1(apArg2);
-    }
-    apArg1->m8 = apArg2->m8;
-    apArg1->m0 = DAT_142ee7170;
-    int value = apArg2->m1c;
-    int value2 = apArg2->m18;
-    int value3 = apArg2->m14;
-    apArg1->m10 = apArg2->m10;
-    apArg1->m14 = value3;
-    apArg1->m18 = value2;
-    apArg1->m1c = value;
-    apArg1->m20 = apArg2->m20;
-    return apArg1;
-}
-}   // namespace f4m_1422d4430
-
 // @f4 0x1422d4490
 // Scaleform::Render::DICommand_FillRect::DICommand_FillRect   render_drawableimage_queue.h:665
 namespace f4m_1422d44a0 {
@@ -5430,57 +5224,6 @@ void* Render_DICommand_FillRect_ctor_2(Object* apArg1, Object2* apArg2, Object3*
     return apArg1;
 }
 }   // namespace f4m_1422d44a0
-
-// @f4 0x1422d4510
-// Scaleform::Render::DICommand_FloodFill::DICommand_FloodFill
-namespace f4m_1422d4520 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    void* m0; // +0x0
-    void* m8; // +0x8
-    int m10; // +0x10
-    int m14; // +0x14
-    int m18; // +0x18
-};
-
-struct Object2
-{
-    uint8_t pad0[0x8];
-    Object3* m8; // +0x8
-    int m10; // +0x10
-    int m14; // +0x14
-    int m18; // +0x18
-};
-
-struct Object3
-{
-    virtual void vf0();
-    virtual void vf1(Object2*);
-};
-
-extern unsigned char DAT_142ee6ad0[];
-extern unsigned char DAT_142ee7210[];
-
-void* Render_DICommand_FloodFill_ctor(Object* apArg1, Object2* apArg2)
-{
-    apArg1->m0 = DAT_142ee6ad0;
-    if (apArg2->m8 != 0)
-    {
-        apArg2->m8->vf1(apArg2);
-    }
-    apArg1->m8 = apArg2->m8;
-    apArg1->m0 = DAT_142ee7210;
-    int value = apArg2->m14;
-    apArg1->m10 = apArg2->m10;
-    apArg1->m14 = value;
-    apArg1->m18 = apArg2->m18;
-    return apArg1;
-}
-}   // namespace f4m_1422d4520
 
 // @f4 0x1422d4570
 // Scaleform::Render::DICommand_FloodFill::DICommand_FloodFill   render_drawableimage_queue.h:684
@@ -6087,104 +5830,6 @@ void* Render_DICommand_PerlinNoise_ctor_2(Object* apArg1, Object2* apArg2, float
     return apArg1;
 }
 }   // namespace f4m_1422d51b0
-
-// @f4 0x1422d5280
-// Scaleform::Render::DICommand_PixelDissolve::DICommand_PixelDissolve
-namespace f4m_1422d5290 {
-typedef uint64_t vfunc_t(...);
-
-extern uint8_t DAT_142ee6ad0;
-extern uint8_t DAT_142ee7890;
-
-uint8_t * Render_DICommand_PixelDissolve_ctor(uint8_t *self,uint8_t *a1)
-{
-    uint32_t v1;
-    uint32_t v2;
-    uint32_t v3;
-
-    *(uint8_t ***)self = (uint8_t **)(&DAT_142ee6ad0);
-    if (*(int64_t **)(a1 + 8) != (int64_t *)0x0) {
-        (*(vfunc_t *)(*(vfunc_t **)(**(int64_t **)(a1 + 8) + 8)))(*(int64_t **)(a1 + 8));
-    }
-    *(uint64_t *)(self + 8) = *(uint64_t *)(a1 + 8);
-    *(uint8_t ***)self = (uint8_t **)(&DAT_142ee7890);
-    if (*(int64_t **)(a1 + 0x10) != (int64_t *)0x0) {
-        (*(vfunc_t *)(*(vfunc_t **)(**(int64_t **)(a1 + 0x10) + 8)))(*(int64_t **)(a1 + 0x10));
-    }
-    *(uint64_t *)(self + 0x10) = *(uint64_t *)(a1 + 0x10);
-    v2 = *(uint32_t *)(a1 + 0x24);
-    v1 = *(uint32_t *)(a1 + 0x1c);
-    v3 = *(uint32_t *)(a1 + 0x20);
-    *(uint32_t *)(self + 0x18) = *(uint32_t *)(a1 + 0x18);
-    *(uint32_t *)(self + 0x1c) = v1;
-    *(uint32_t *)(self + 0x20) = v3;
-    *(uint32_t *)(self + 0x24) = v2;
-    v1 = *(uint32_t *)(a1 + 0x2c);
-    *(uint32_t *)(self + 0x28) = *(uint32_t *)(a1 + 0x28);
-    *(uint32_t *)(self + 0x2c) = v1;
-    *(uint32_t *)(self + 0x30) = *(uint32_t *)(a1 + 0x30);
-    *(uint32_t *)(self + 0x34) = *(uint32_t *)(a1 + 0x34);
-    *(uint32_t *)(self + 0x38) = *(uint32_t *)(a1 + 0x38);
-    *(uint64_t *)(self + 0x40) = *(uint64_t *)(a1 + 0x40);
-    return self;
-}
-}   // namespace f4m_1422d5290
-
-// @f4 0x1422d54d0
-// Scaleform::Render::DICommand_SetPixel32::DICommand_SetPixel32
-namespace f4m_1422d54e0 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    void* m0; // +0x0
-    void* m8; // +0x8
-    int m10; // +0x10
-    int m14; // +0x14
-    int m18; // +0x18
-    unsigned char m1c; // +0x1c
-    unsigned char m1d; // +0x1d
-};
-
-struct Object2
-{
-    uint8_t pad0[0x8];
-    Object3* m8; // +0x8
-    int m10; // +0x10
-    int m14; // +0x14
-    int m18; // +0x18
-    unsigned char m1c; // +0x1c
-    unsigned char m1d; // +0x1d
-};
-
-struct Object3
-{
-    virtual void vf0();
-    virtual void vf1(Object2*);
-};
-
-extern unsigned char DAT_142ee6ad0[];
-extern unsigned char DAT_142ee7930[];
-
-void* Render_DICommand_SetPixel32_ctor(Object* apArg1, Object2* apArg2)
-{
-    apArg1->m0 = DAT_142ee6ad0;
-    if (apArg2->m8 != 0)
-    {
-        apArg2->m8->vf1(apArg2);
-    }
-    apArg1->m8 = apArg2->m8;
-    apArg1->m0 = DAT_142ee7930;
-    apArg1->m10 = apArg2->m10;
-    apArg1->m14 = apArg2->m14;
-    apArg1->m18 = apArg2->m18;
-    apArg1->m1c = apArg2->m1c;
-    apArg1->m1d = apArg2->m1d;
-    return apArg1;
-}
-}   // namespace f4m_1422d54e0
 
 // @f4 0x1422d5540
 // Scaleform::Render::DICommand_SetPixel32::DICommand_SetPixel32   render_drawableimage_queue.h:1000

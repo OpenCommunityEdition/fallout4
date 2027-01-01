@@ -149,25 +149,6 @@ void BSShadowLight::QClipPlanes(unsigned int auiMapIndex, NiFrustumPlanes& akPla
 }
 }   // namespace f4m_1428040e0
 
-// @f4 0x142804260
-// ImageSpaceManager::QScreenTriShape   imagespacemanager.h:555
-namespace f4m_142804270 {
-// Stand-in for the object whose pointer field at +0x28 is handed back.
-struct SlotRef28 {
-    void* unk00;    // +0x00
-    void* unk08;    // +0x08
-    void* unk10;    // +0x10
-    void* unk18;    // +0x18
-    void* unk20;    // +0x20
-    void* ptr28;    // +0x28
-};
-
-void* ImageSpaceManager_QScreenTriShape(SlotRef28* self)
-{
-    return self->ptr28;
-}
-}   // namespace f4m_142804270
-
 // @f4 0x1428042a0
 // BSImagespaceShaderCopyShadowMapToArray::Render   bsimagespaceshadercopy.h:465
 namespace f4m_1428042b0 {

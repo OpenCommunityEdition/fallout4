@@ -1,11 +1,16 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSXAudio2DataSrc.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSAudioDataSrcBase;
-namespace BSResource { class __declspec(dllexport) Stream; }
+struct __declspec(dllexport) BSXAudio2StreamEvent;
 namespace RiffFile { struct __declspec(dllexport) RiffMetaData; }
+namespace BSResource { class __declspec(dllexport) Stream; }
+class __declspec(dllexport) BSXAudio2DataSrc;
+class __declspec(dllexport) BSAudioManager;
 namespace BSResource { class __declspec(dllexport) AsyncStream; }
+class __declspec(dllexport) BSXAudio2StreamState;
 
 #include "bsaudio/bsaudiodatasrc.h"
+#include "bsaudio/bsaudiomanager.h"
 #include "bsaudio/xaudio2/bsxaudio2datasrc.h"
 #include "bsaudio/xaudio2/rifffileutils.h"
 #include "bscore/bscoretypes.h"
@@ -21,6 +26,13 @@ namespace BSResource { class __declspec(dllexport) AsyncStream; }
 #include "bsresource/bsresourceid.h"
 #include "bsresource/bsresourcestream.h"
 #include "bssystem/bstsmartpointer.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template unsigned int BSCRC32::CRC<BSXAudio2DataSrc const *>(BSXAudio2DataSrc const *const &, unsigned int);
 template unsigned int BSCRC32::CRC<BSXAudio2DataSrc const *>(BSXAudio2DataSrc const *const &, unsigned int, BSIntToType<8>);
@@ -87,12 +99,18 @@ template BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSXAudio2DataSrc cons
 template BSTScatterTableKernel<BSTScatterTableTraits<BSXAudio2DataSrc const *, BSResource::AsyncStream::PacketAlignedBuffer *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSXAudio2DataSrc const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSXAudio2DataSrc const *, BSResource::AsyncStream::PacketAlignedBuffer *, ::BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel();
 template BSTSmartPointer<BSResource::AsyncStream, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSResource::AsyncStream, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSResource::AsyncStream *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSXAudio2DataSrc const *, BSResource::AsyncStream::PacketAlignedBuffer *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSXAudio2DataSrc const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSXAudio2DataSrc const *, BSResource::AsyncStream::PacketAlignedBuffer *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(BSResource::AsyncStream::PacketAlignedBuffer *const &);
+template bool BSTSmartPointer<BSResource::AsyncStream, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
 template bool BSTSmartPointer<BSResource::AsyncStream, ::BSTSmartPointerIntrusiveRefCount>::operator==(BSResource::AsyncStream const *) const;
 template bool BSTArrayConstIterator<BSTEventSink<BSXAudio2StreamEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<BSXAudio2StreamEvent> *> const &) const;
 template bool BSTArrayConstIterator<BSResource::ID>::operator!=(BSTArrayConstIterator<BSResource::ID> const &) const;
 template bool BSTSmartPointer<BSResource::AsyncStream, ::BSTSmartPointerIntrusiveRefCount>::operator!=(BSResource::AsyncStream const *) const;
 template BSXAudio2DataSrc::StreamPacket *const & BSTArray<BSXAudio2DataSrc::StreamPacket *, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template BSTEventSink<BSXAudio2StreamEvent> *const & BSTArray<BSTEventSink<BSXAudio2StreamEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSResource::AsyncStream * BSTSmartPointer<BSResource::AsyncStream, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template BSResource::ID const & BSTArrayConstIterator<BSResource::ID>::operator*() const;
+template BSTEventSink<BSXAudio2StreamEvent> *& BSTArrayIterator<BSTEventSink<BSXAudio2StreamEvent> *>::operator*() const;
+template BSTArrayConstIterator<BSResource::ID> & BSTArrayConstIterator<BSResource::ID>::operator++();
+template BSTArrayIterator<BSTEventSink<BSXAudio2StreamEvent> *> & BSTArrayIterator<BSTEventSink<BSXAudio2StreamEvent> *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<BSXAudio2StreamEvent> *, BSTEventSink<BSXAudio2StreamEvent> *>::operator()(BSTEventSink<BSXAudio2StreamEvent> *const &, BSTEventSink<BSXAudio2StreamEvent> *const &) const;
 template BSContainer::ForEachResult BSAudioDataSrc<BSXAudio2DataSrc>::StreamFinder<BSAudioDataSrc<BSXAudio2DataSrc>::AsyncStreamFinder, BSTSmartPointer<BSResource::AsyncStream, ::BSTSmartPointerIntrusiveRefCount>>::operator()(BSResource::ID const &);
 template BSContainer::ForEachResult BSAudioDataSrc<BSXAudio2DataSrc>::StreamFinder<BSAudioDataSrc<BSXAudio2DataSrc>::SyncStreamFinder, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>>::operator()(BSResource::ID const &);
@@ -165,6 +183,8 @@ template bool BSTArray<BSXAudio2DataSrc::StreamPacket *, BSScrapArrayAllocator>:
 template bool BSTHashMapBase<BSTHashMapTraits<BSXAudio2DataSrc const *, BSResource::AsyncStream::PacketAlignedBuffer *, BSTDefaultScatterTable<BSXAudio2DataSrc const *, BSResource::AsyncStream::PacketAlignedBuffer *>>>::SetAt(BSXAudio2DataSrc const *const &, BSResource::AsyncStream::PacketAlignedBuffer *const &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSXAudio2DataSrc const *, BSResource::AsyncStream::PacketAlignedBuffer *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSXAudio2DataSrc const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSXAudio2DataSrc const *, BSResource::AsyncStream::PacketAlignedBuffer *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt(BSTScatterTableEntry<BSXAudio2DataSrc const *, BSResource::AsyncStream::PacketAlignedBuffer *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSTScatterTableEntry<BSXAudio2DataSrc const *, BSResource::AsyncStream::PacketAlignedBuffer *, ::BSTScatterTableDefaultKVStorage> *);
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSXAudio2DataSrc const *, BSResource::AsyncStream::PacketAlignedBuffer *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSXAudio2DataSrc const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSXAudio2DataSrc const *, BSResource::AsyncStream::PacketAlignedBuffer *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl(BSXAudio2DataSrc const *const &, BSResource::AsyncStream::PacketAlignedBuffer *const &);
+template struct Emit<void (BSXAudio2DataSrc::StreamPacket::*)(bool), &BSXAudio2DataSrc::StreamPacket::SetInFlight>;
+template struct Emit<void (BSXAudio2DataSrc::StreamPacket::*)(bool), &BSXAudio2DataSrc::StreamPacket::SetLastPacket>;
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSXAudio2DataSrc const *, BSResource::AsyncStream::PacketAlignedBuffer *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSXAudio2DataSrc const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSXAudio2DataSrc const *, BSResource::AsyncStream::PacketAlignedBuffer *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
 template void BSTScatterTableDefaultKVStorage<BSXAudio2DataSrc const *, BSResource::AsyncStream::PacketAlignedBuffer *>::SetValue(BSResource::AsyncStream::PacketAlignedBuffer *const &);
 template void BSTScatterTableEntry<BSXAudio2DataSrc const *, BSResource::AsyncStream::PacketAlignedBuffer *, ::BSTScatterTableDefaultKVStorage>::SetValue(BSResource::AsyncStream::PacketAlignedBuffer *const &);

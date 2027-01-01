@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Render_DrawableImage.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace Render { namespace ContextImpl { class __declspec(dllexport) ContextCaptureNotify; } } }
 namespace Scaleform { namespace Render { namespace ContextImpl { class __declspec(dllexport) Context; } } }
 
 #include "scaleform/kernel/sf_allocator.h"
@@ -21,12 +22,14 @@ template Scaleform::Ptr<Scaleform::Render::ImageBase>::Ptr(Scaleform::Ptr<Scalef
 template Scaleform::Render::Rect<long>::operator Scaleform::Render::Rect<int>() const;
 template Scaleform::Render::Size<unsigned long>::operator Scaleform::Render::Size<long>() const;
 template Scaleform::Render::DICommand_ApplyFilter * Scaleform::Construct<Scaleform::Render::DICommand_ApplyFilter>(void *, Scaleform::Render::DICommand_ApplyFilter const &);
+template Scaleform::Render::DICommand_Clear * Scaleform::Construct<Scaleform::Render::DICommand_Clear>(void *, Scaleform::Render::DICommand_Clear const &);
 template Scaleform::Render::DICommand_Compare * Scaleform::Construct<Scaleform::Render::DICommand_Compare>(void *, Scaleform::Render::DICommand_Compare const &);
 template Scaleform::Render::DICommand_CopyChannel * Scaleform::Construct<Scaleform::Render::DICommand_CopyChannel>(void *, Scaleform::Render::DICommand_CopyChannel const &);
 template Scaleform::Render::DICommand_CopyPixels * Scaleform::Construct<Scaleform::Render::DICommand_CopyPixels>(void *, Scaleform::Render::DICommand_CopyPixels const &);
 template Scaleform::Render::DICommand_CreateTexture * Scaleform::Construct<Scaleform::Render::DICommand_CreateTexture>(void *, Scaleform::Render::DICommand_CreateTexture const &);
 template Scaleform::Render::DICommand_Draw * Scaleform::Construct<Scaleform::Render::DICommand_Draw>(void *, Scaleform::Render::DICommand_Draw const &);
 template Scaleform::Render::DICommand_FillRect * Scaleform::Construct<Scaleform::Render::DICommand_FillRect>(void *, Scaleform::Render::DICommand_FillRect const &);
+template Scaleform::Render::DICommand_FloodFill * Scaleform::Construct<Scaleform::Render::DICommand_FloodFill>(void *, Scaleform::Render::DICommand_FloodFill const &);
 template Scaleform::Render::DICommand_GetColorBoundsRect * Scaleform::Construct<Scaleform::Render::DICommand_GetColorBoundsRect>(void *, Scaleform::Render::DICommand_GetColorBoundsRect const &);
 template Scaleform::Render::DICommand_GetPixel32 * Scaleform::Construct<Scaleform::Render::DICommand_GetPixel32>(void *, Scaleform::Render::DICommand_GetPixel32 const &);
 template Scaleform::Render::DICommand_GetPixels * Scaleform::Construct<Scaleform::Render::DICommand_GetPixels>(void *, Scaleform::Render::DICommand_GetPixels const &);
@@ -113,6 +116,10 @@ template Scaleform::Render::TreeRoot *& Scaleform::ArrayBase<Scaleform::ArrayDat
 template Scaleform::Ptr<Scaleform::Render::DICommandQueue>::operator Scaleform::Render::DICommandQueue *() const;
 template Scaleform::Ptr<Scaleform::Render::DrawableImage>::operator Scaleform::Render::DrawableImage *() const;
 template Scaleform::Ptr<Scaleform::Render::Fence>::operator Scaleform::Render::Fence *() const;
+template Scaleform::Render::DICommandQueue * Scaleform::Ptr<Scaleform::Render::DICommandQueue>::operator->() const;
+template Scaleform::Render::DrawableImage * Scaleform::Ptr<Scaleform::Render::DrawableImage>::operator->() const;
+template Scaleform::Render::Fence * Scaleform::Ptr<Scaleform::Render::Fence>::operator->() const;
+template Scaleform::Render::ShapeDataFloatMP * Scaleform::Ptr<Scaleform::Render::ShapeDataFloatMP>::operator->() const;
 template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::TreeRoot *, Scaleform::AllocatorLH<Scaleform::Render::TreeRoot *, 2>, Scaleform::ArrayDefaultPolicy>>::Clear();
 template void Scaleform::Ptr<Scaleform::Render::DICommandQueue>::Clear();
 template void Scaleform::Ptr<Scaleform::Render::ImageBase>::Clear();

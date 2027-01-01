@@ -153,7 +153,6 @@
 "?EmptyIdentifierSC_f@f4m_142a5cdf0@@3PAEA": "EmptyIdentifierSC",
 "?ExpandBuffer@BGSSaveGameBuffer@f4m_1406e6070@@IEAAXI@Z": "?ExpandBuffer@BGSSaveGameBuffer@@IEAAXI@Z",
 "?GenerateCRC@BSCRC32@f4m_1406e6140@@YAXAEAI_KI@Z": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
-"?IMovementState_IsHovering@f4m_1406e6da0@@YAXPEAUObject@1@@Z": "?IsHovering@IMovementState@@QEBA_NXZ",
 "?InitActorLocation@BGSProcedureHover@f4m_1406e5200@@UEBAXAEAVBGSProcessContext@2@AEAVBGSVisitProceduresInitActorLocation@2@@Z": "?InitActorLocation@BGSProcedureHover@@UEBAXAEAVBGSProcessContext@@AEAVBGSVisitProceduresInitActorLocation@@@Z",
 "?InitSDM_2_destroy_autoRegBGSProcedureHover_2@f4m_142bbaca0@@YAXXZ": "`BGSProcedureHover::InitSDM'::`2'::`dynamic atexit destructor for 'autoRegBGSProcedureHover''",
 "?LoadDataEndian@BGSLoadGameBuffer@f4m_1406e6140@@QEAAXPEAXII@Z": "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",

@@ -12,6 +12,8 @@ class __declspec(dllexport) BGSHeadPart;
 class __declspec(dllexport) BSFaceGenManager;
 class __declspec(dllexport) TESRace;
 namespace BGSCharacterTint { namespace Template { class __declspec(dllexport) TextureSet; } }
+class __declspec(dllexport) BSLightingShaderMaterialBase;
+class __declspec(dllexport) BGSColorForm;
 namespace BGSCharacterTint { namespace Template { class __declspec(dllexport) Mask; } }
 namespace BGSCharacterTint { namespace Template { class __declspec(dllexport) Palette; } }
 class __declspec(dllexport) BSFaceGenNiNode;
@@ -24,17 +26,20 @@ class __declspec(dllexport) BSFaceGenModel;
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bsgraphics/win32/bsgraphicsrenderer_win32.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bstexturearray.h"
 #include "bsresource/bsresourceentrycache.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourceid.h"
+#include "bsshader/shaders/bslightingshadermaterial.h"
 #include "bssystem/bstsmartpointer.h"
 #include "facegen/matrixvt.hpp"
 #include "game/ai/aiprocess.h"
 #include "gamebryo/corelibs/nicollision/nipick.h"
 #include "gamebryo/corelibs/nimain/bsskininstance.h"
+#include "gamebryo/corelibs/nimain/bstrishape.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/niextradata.h"
@@ -57,6 +62,7 @@ class __declspec(dllexport) BSFaceGenModel;
 #include "shared/tesforms/character/tesfaction.h"
 #include "shared/tesforms/character/tesnpc.h"
 #include "shared/tesforms/character/tesrace.h"
+#include "shared/tesforms/gameplay/bgscolorform.h"
 #include "shared/tesforms/gameplay/bgsdefaultobject.h"
 #ifdef BETAVERSION
 #include "shared/tesforms/character/bgscharactertintdef.h"
@@ -110,9 +116,16 @@ template FR2MatrixVTC<float>::RowConstT FR2MatrixVTC<float>::operator[](unsigned
 template float & std::vector<float, std::allocator<float>>::operator[](unsigned __int64);
 template float const & std::vector<float, std::allocator<float>>::operator[](unsigned __int64) const;
 template float const & FR2MatrixVTC<float>::RowConstT::operator[](unsigned __int64) const;
+template BSTextureArray::StaticTextureIndexed * NiPointer<BSTextureArray::StaticTextureIndexed>::operator->() const;
+template BGSCharacterMorph::Preset const & BSTArrayConstIterator<BGSCharacterMorph::Preset>::operator*() const;
 template FR2MatrixVTC<float> FR2MatrixVTC<float>::operator*(float) const;
+template float const & std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<float>>>::operator*() const;
+template float & std::_Vector_iterator<std::_Vector_val<std::_Simple_types<float>>>::operator*() const;
+template BSTArrayConstIterator<BGSCharacterMorph::Preset> & BSTArrayConstIterator<BGSCharacterMorph::Preset>::operator++();
 template std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<float>>> std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<float>>>::operator++(int);
+template std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<float>>> & std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<float>>>::operator++();
 template std::_Vector_iterator<std::_Vector_val<std::_Simple_types<float>>> std::_Vector_iterator<std::_Vector_val<std::_Simple_types<float>>>::operator++(int);
+template std::_Vector_iterator<std::_Vector_val<std::_Simple_types<float>>> & std::_Vector_iterator<std::_Vector_val<std::_Simple_types<float>>>::operator++();
 template std::_Vector_iterator<std::_Vector_val<std::_Simple_types<float>>> std::_Vector_iterator<std::_Vector_val<std::_Simple_types<float>>>::operator+(__int64) const;
 template FR2MatrixVTC<float> & FR2MatrixVTC<float>::operator*=(float);
 template std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<float>>> & std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<float>>>::operator+=(__int64);

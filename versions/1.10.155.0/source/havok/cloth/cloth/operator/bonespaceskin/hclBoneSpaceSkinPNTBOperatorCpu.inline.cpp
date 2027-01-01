@@ -11,3 +11,10 @@ template hkArrayBase<hclBoneSpaceDeformer::LocalBlockUnpackedPNTB>::hkArrayBase(
 template hclBoneSpaceDeformer::LocalBlockPNTB const * hkArrayBase<hclBoneSpaceDeformer::LocalBlockPNTB>::begin() const;
 template hclBoneSpaceDeformer::LocalBlockUnpackedPNTB const * hkArrayBase<hclBoneSpaceDeformer::LocalBlockUnpackedPNTB>::begin() const;
 template int hkArrayBase<hclBoneSpaceDeformer::LocalBlockPNTB>::getSize() const;
+
+#ifdef BETAVERSION
+void (*phkMath_prefetch128)(const void *) = &hkMath::prefetch128;
+void (*phkMath_forcePrefetch_512)(const void *) = &hkMath::forcePrefetch<512>;
+void (*phkMath_forcePrefetch_48)(const void *) = &hkMath::forcePrefetch<48>;
+void (*phkMath_forcePrefetch_64)(const void *) = &hkMath::forcePrefetch<64>;
+#endif

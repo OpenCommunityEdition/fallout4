@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TESObjectREFR_Animation.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) AnimationStreamLoadGame;
+class __declspec(dllexport) AnimationStreamSaveGame;
 struct __declspec(dllexport) BSAnimationUpdateData;
 namespace BSAnimGraphVisit { class __declspec(dllexport) BShkbVisitor; }
 class __declspec(dllexport) IAnimationStreamRead;
@@ -31,6 +33,7 @@ class __declspec(dllexport) NiTimeController;
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/ai/animation/animationstreamsaveloadgame.h"
 #include "gamebryo/corelibs/nianimation/nicontrollersequence.h"
 #include "gamebryo/corelibs/nimain/bsskininstance.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
@@ -69,6 +72,8 @@ template bool BSTArrayConstIterator<BSStaticStringT<260>>::operator!=(BSTArrayCo
 template BSTEventSink<BSActiveGraphIfInactiveEvent> *const & BSTArray<BSTEventSink<BSActiveGraphIfInactiveEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointerIntrusiveRefCount> const & BSTArray<BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointerIntrusiveRefCount>, BSTSmallArrayHeapAllocator<8>>::operator[](unsigned int) const;
 template hkEnum<hkbNodeType, unsigned char>::operator hkbNodeType() const;
+template BSStaticStringT<260> & BSTArrayIterator<BSStaticStringT<260>>::operator*() const;
+template BSTArrayIterator<BSStaticStringT<260>> & BSTArrayIterator<BSStaticStringT<260>>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<BSActiveGraphIfInactiveEvent> *, BSTEventSink<BSActiveGraphIfInactiveEvent> *>::operator()(BSTEventSink<BSActiveGraphIfInactiveEvent> *const &, BSTEventSink<BSActiveGraphIfInactiveEvent> *const &) const;
 template unsigned int BSTArray<BSTEventSink<BSActiveGraphIfInactiveEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<BSActiveGraphIfInactiveEvent> *const &);
 template unsigned int BSTArray<BSStaticStringT<260>, BSScrapArrayAllocator>::Add(BSStaticStringT<260> const &);

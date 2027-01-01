@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSXAudio2AudioEffect.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSCXAPOWrapper;
+
 #include "bsaudio/xaudio2/bsxaudio2audioeffect.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"

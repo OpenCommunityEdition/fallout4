@@ -869,95 +869,6 @@ namespace bnet {
 }
 }   // namespace f4m_142579710
 
-// @f4 0x142579900
-// BSPlatform::BSBizIntEventManager::~BSBizIntEventManager
-namespace f4m_142579910 {
-extern unsigned char DAT_1438cc980[];
-extern unsigned DAT_1438cce00;
-extern void MemoryManager_Deallocate(void*, char*, bool);
-extern void MemoryManager_UpdateInitState(void*, unsigned*);
-
-// src: PDB 1.10.155
-template <class CharT, int N>
-struct FixedLengthMemoryManagementPol
-{
-	CharT pMemberString[N];
-};
-
-// src: PDB 1.10.155
-template <class CharT, int N>
-struct DynamicMemoryManagementPol
-{
-};
-
-// src: PDB 1.10.155
-template <class CharT, int N, template <class, int> class MemoryManagementPol>
-struct BSStringT;
-
-// src: PDB 1.10.155
-template <class CharT, int N>
-struct BSStringT<CharT, N, FixedLengthMemoryManagementPol> : FixedLengthMemoryManagementPol<CharT, N>
-{
-	CharT* pString;
-	unsigned short sLen;
-	unsigned short sMaxLen;
-
-	~BSStringT()
-	{
-		if (pString != nullptr)
-			pString = nullptr;
-	}
-};
-
-// src: PDB 1.10.155
-template <class CharT, int N>
-struct BSStringT<CharT, N, DynamicMemoryManagementPol> : DynamicMemoryManagementPol<CharT, N>
-{
-	CharT* pString;
-	unsigned short sLen;
-	unsigned short sMaxLen;
-
-	~BSStringT()
-	{
-		CharT* accountId = pString;
-		if (accountId != nullptr)
-		{
-			if (DAT_1438cce00 != 2)
-				MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-			MemoryManager_Deallocate(DAT_1438cc980, accountId, false);
-			pString = nullptr;
-		}
-	}
-};
-
-// src: PDB 1.10.155
-template <int N>
-struct BSStaticStringT : BSStringT<char, N, FixedLengthMemoryManagementPol>
-{
-};
-
-namespace BSPlatform
-{
-	// src: PDB 1.10.155
-	class BSBizIntEventManager
-	{
-	public:
-		enum TrackedMenuType : int { };
-
-		BSStaticStringT<40> sSessionUuid;
-		BSStaticStringT<40> sPersistentUuid;
-		BSStringT<char, -1, DynamicMemoryManagementPol> sAccountId;
-		TrackedMenuType eMenuTypeOn;
-		bool bDidInitialDauEvent;
-
-		~BSBizIntEventManager();
-	};
-
-	// src: PC_PDB_2019 0x142579910
-	BSBizIntEventManager::~BSBizIntEventManager() {}
-}
-}   // namespace f4m_142579910
-
 // @f4 0x1425799b0
 // bnet::ServerInfo::~ServerInfo
 namespace f4m_1425799c0 {
@@ -1142,25 +1053,6 @@ void Owner::BSPlatform_BSTerminatedCallback_Call()
         part->setting = 0;
 }
 }   // namespace f4m_14257a9c0
-
-// @f4 0x14257a9d0
-// BSPlatform::BSAsyncRequestBase::CancelRequest   bsasyncrequest.h:103
-namespace f4m_14257a9e0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-void bnet_AsyncOperationProxy_Cancel(void*);
-
-void BSPlatform_BSAsyncRequestBase_CancelRequest(Object* apArg1)
-{
-    bnet_AsyncOperationProxy_Cancel(&apArg1->m8);
-}
-}   // namespace f4m_14257a9e0
 
 // @f4 0x14257aa60
 // BSPlatform::BSTerminatedCallback::Clone   bsbethesdaplatform.cpp:87

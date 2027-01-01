@@ -335,27 +335,6 @@ void Render_FenceWrapperList_Shutdown(FenceWrapperList* object)
 }
 }   // namespace f4m_142152350
 
-// @f4 0x1421523b0
-// Scaleform::Render::D3D1x::RenderEvent::ShutdownEvents   d3d1x_events.h:67
-namespace f4m_1421523c0 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-};
-
-extern Object* D3D1x_RenderEvent_pContext;
-
-void D3D1x_RenderEvent_ShutdownEvents()
-{
-    D3D1x_RenderEvent_pContext->vf2();
-    D3D1x_RenderEvent_pContext = 0;
-}
-}   // namespace f4m_1421523c0
-
 // @f4 0x1421523e0
 // Scaleform::Render::D3D1x::HAL::ShutdownHAL   d3d1x_hal.cpp:151
 namespace f4m_1421523f0 {

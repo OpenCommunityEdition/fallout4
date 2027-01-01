@@ -53,6 +53,7 @@ template std::_Func_class<bool, BSScript::Variable const &, std::_Nil, std::_Nil
 template std::function<BSScript::Variable * (BSScript::Variable &)>::~function();
 template std::function<void (BSScript::Variable &)>::~function();
 template std::function<bool (BSScript::Variable const &)>::~function();
+template BSScript::Struct & BSTSmartPointer<BSScript::Struct, ::BSTSmartPointerIntrusiveRefCount>::operator*() const;
 template BSScript::Variable * std::_Func_class<BSScript::Variable *, BSScript::Variable &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::operator()(BSScript::Variable &) const;
 template void std::_Func_class<void, BSScript::Variable &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::operator()(BSScript::Variable &) const;
 template bool std::_Func_class<bool, BSScript::Variable const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::operator()(BSScript::Variable const &) const;

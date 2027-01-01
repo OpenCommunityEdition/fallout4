@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSProcedureDialogue.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSProcedureDialogue;
+class __declspec(dllexport) PlayerCharacter;
 
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
@@ -9,6 +10,7 @@ class __declspec(dllexport) BGSProcedureDialogue;
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 #include "game/ai/aiprocess.h"
+#include "game/ai/playercharacter.h"
 #include "shared/ai/bgspackagedatatopic.h"
 #include "shared/ai/bgsproceduredialogue.h"
 #include "shared/ai/ipackagedata.h"

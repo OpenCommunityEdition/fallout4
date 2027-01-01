@@ -46,7 +46,9 @@ template void CombatBehaviorTreeNodeObject<CombatBehaviorUsePotion>::Enter(Comba
 template void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextUsePotion>::EnterContext(CombatBehaviorThread *, CombatBehaviorStack::ObjectPtr) const;
 template void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextUsePotion>::Exit(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorUsePotion>::Exit(CombatBehaviorThread *) const;
+template CombatBehaviorContextUsePotion * CombatBehaviorContext<CombatBehaviorContextUsePotion>::GetClass(CombatBehaviorThread *);
 template BSFixedString const & CombatBehaviorTreeNodeObjectBase<CombatBehaviorUsePotion>::GetClassType();
+template CombatBehaviorContextUsePotion * CombatBehaviorContext<CombatBehaviorContextUsePotion>::GetContext();
 template BSFixedString const & CombatBehaviorTreeNodeObjectBase<CombatBehaviorUsePotion>::GetType() const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorUsePotion>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorUsePotion>::SaveGame(CombatBehaviorThread *, BGSSaveFormBuffer *) const;

@@ -9,7 +9,7 @@ NiColorKeyautoloader::NiColorKeyautoloader() {
     NiColorKeyautoloaderresult = NiColorKey::RegisterLoader();
 }
 
-NiAnimationKey * NiColorKey::CreateFromStream(NiStream &__formal, unsigned int __formal_) {
+NiAnimationKey *NiColorKey::CreateFromStream(NiStream &, unsigned int) {
     return 0;
 }
 

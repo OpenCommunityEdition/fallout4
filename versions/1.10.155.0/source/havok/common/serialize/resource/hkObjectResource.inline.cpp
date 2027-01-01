@@ -11,3 +11,4 @@ class __declspec(dllexport) hkObjectResource;
 template void hkMemoryAllocator::_blockFree<void>(void *, int);
 template void hkMemHeapBlockFree<void>(void *, int);
 template hkRefPtr<hkTypeInfoRegistry const>::hkRefPtr(hkTypeInfoRegistry const *);
+template hkTypeInfoRegistry const * hkRefPtr<hkTypeInfoRegistry const>::operator->() const;

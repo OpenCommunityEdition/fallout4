@@ -1,9 +1,12 @@
 // The inline functions and templates of headers that the original's compiler wrote out for MovementAvoidBoxManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) MovementAvoidBoxQuery;
+
 #include "bscore/bstarray.h"
 #include "bscore/bstsingleton.h"
 #include "bspathfinding/movementavoidboxmanager.h"
 #include "bspathfinding/movementavoidboxmanager.local.h"
+#include "bspathfinding/movementavoidboxquery.h"
 
 template BSTArray<MovementAvoidBoxOperation, BSTArrayHeapAllocator>::BSTArray();
 template BSTSingletonSDM<MovementAvoidBoxManager, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();

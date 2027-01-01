@@ -736,21 +736,6 @@ uint32_t BSNavmeshCoverEdge_QContinuous(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_14074b440
 
-// @f4 0x14074b450
-// BSNavmeshCoverEdge::QData   bsnavmeshcoveredge.h:105
-namespace f4m_14074b460 {
-struct Self14074b460 {
-    int f00;
-    unsigned int value;
-};
-
-// src: reasoned — field ANDed with the value behind the second pointer
-unsigned int BSNavmeshCoverEdge_QData(Self14074b460* self, const unsigned int* other)
-{
-    return self->value & *other;
-}
-}   // namespace f4m_14074b460
-
 // @f4 0x14074b460
 // BSNavmeshCoverEdge::QVertexIndex   bsnavmeshcoveredge.h:73
 namespace f4m_14074b470 {

@@ -1,11 +1,15 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkDataObjectNative.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkDataWorldNative;
+class __declspec(dllexport) hkClassAccessor;
+class __declspec(dllexport) hkClassMember;
 
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/stringmap/hkstringmap.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/reflection/hkclass.h"
+#include "havok/common/base/reflection/hkclassmember.h"
+#include "havok/common/base/reflection/hkclassmemberaccessor.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/serialize/data/hkdataobjectimpl.h"
 #include "havok/common/serialize/data/native/hkdataobjectnative.h"
@@ -27,6 +31,8 @@ template hkRefPtr<hkVtableClassRegistry const>::~hkRefPtr();
 template void hkRefPtr<hkClassNameRegistry const>::operator=(hkClassNameRegistry const *);
 template void hkRefPtr<hkTypeInfoRegistry const>::operator=(hkTypeInfoRegistry const *);
 template void hkRefPtr<hkVtableClassRegistry const>::operator=(hkVtableClassRegistry const *);
+template hkClassNameRegistry const * hkRefPtr<hkClassNameRegistry const>::operator->() const;
+template hkVtableClassRegistry const * hkRefPtr<hkVtableClassRegistry const>::operator->() const;
 template void hkArrayBase<hkDataClassImpl *>::_pushBack(hkMemoryAllocator &, hkDataClassImpl *const &);
 template bool hkFlags<hkClass::FlagValues, unsigned int>::allAreSet(unsigned int) const;
 template char * hkRelArray<char>::begin();

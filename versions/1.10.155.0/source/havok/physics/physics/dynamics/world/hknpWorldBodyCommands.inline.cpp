@@ -2,21 +2,18 @@
 // Once the code there uses them itself, their lines can go.
 #include "havok/common/base/math/vector/hkvector4f.h"
 #ifdef BETAVERSION
-#include "havok/common/base/container/array/hkarrayutil.h"
-#include "havok/common/base/math/vector/hksimdfloat32.h"
-#include "havok/common/base/types/hktrait.h"
-#include "havok/source/common/base/types/hkhandle.h"
-#include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
-#include "havok/source/physics/physics/hknptypes.h"
+#include <xmmintrin.h>
 #endif
 
 template unsigned int hkVector4f::allExactlyEqualZero<3>() const;
 
 #ifdef BETAVERSION
-template void hkArrayUtil::construct<hknpBodyIdPair>(hknpBodyIdPair *, int, hkTrait::TraitBool<1>);
-template void hkArrayUtil::constructWithCopy<hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant>>(hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant> *, int, hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant> const &, hkTrait::TraitBool<1>);
-template void hkArrayUtil::constructWithCopy<hknpBodyIdPair>(hknpBodyIdPair *, int, hknpBodyIdPair const &, hkTrait::TraitBool<1>);
-template void hkArrayUtil::destruct<hknpBodyIdPair>(hknpBodyIdPair *, int, hkTrait::TraitBool<1>);
-template hkSimdFloat32 const hkSimdFloat32::getConstant<36>();
-template hkVector4f const & hkVector4f::getConstant<49>();
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+float (*phkMath_sqrt)(const float) = &hkMath::sqrt;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+__m128 (*phkMath_quadAsin)(const __m128 &) = &hkMath::quadAsin;
+float (*phkMath_asin)(const float) = &hkMath::asin;
+unsigned short (*phkMath_min2_unsigned_short_int)(unsigned short, int) = &hkMath::min2<unsigned short, int>;
+unsigned int (*phkMath_min2_unsigned_int_unsigned_int)(unsigned int, unsigned int) = &hkMath::min2<unsigned int, unsigned int>;
 #endif

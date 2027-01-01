@@ -4467,21 +4467,6 @@ void Holder::BSGeometry_SetProperty(RefObject* other)
 }
 }   // namespace f4m_1403aa920
 
-// @f4 0x1403aa960
-// NiPoint2::SqrLength   nipoint2.inl:143
-namespace f4m_1403aa970 {
-struct Vector2
-{
-    float x;
-    float y;
-};
-
-float NiPoint2_SqrLength(const Vector2* vector)
-{
-    return vector->x * vector->x + vector->y * vector->y;
-}
-}   // namespace f4m_1403aa970
-
 // @f4 0x1403aa980
 // DirectX::PackedVector::XMConvertFloatToHalf   directxpackedvector.inl:103
 namespace f4m_1403aa990 {

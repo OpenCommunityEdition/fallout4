@@ -1092,86 +1092,6 @@ bool lambda_32e2ed41_op_call(void* context, ManagedObject* const& object)
 }
 }   // namespace f4m_141189950
 
-// @f4 0x141189ad0
-// CombatBehaviorStack::Allocate<CombatBehaviorContextBow,CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext,NiPointer<CombatInventoryItem> const & (__cdecl CombatBehaviorEquipC   combatbehaviorstack.inl:86
-namespace f4m_141189ae0 {
-struct Info {
-    uint8_t pad0[0x18];
-    uint32_t size;
-};
-
-struct Entry {
-    uint64_t a;
-    uint32_t offset;
-    uint32_t pad;
-};
-
-struct Table {
-    uint8_t* base;
-    uint64_t pad8;
-    uint32_t flags;
-    uint32_t pad14;
-    Entry* ptr;
-};
-
-struct ThreadData {
-    uint8_t pad0[0x128];
-    Table* table;
-    volatile uint64_t index;
-};
-
-extern __declspec(thread) ThreadData* CombatBehaviorController_pCurrentThread;
-
-struct Ret {
-    void* buf;
-    uint32_t offset;
-};
-
-struct Callback {
-    void** (*fn)(void*);
-};
-
-struct Buffer {
-    uint8_t* data;
-    uint32_t pad8;
-    uint32_t used;
-
-    Ret CombatBehaviorStack_Allocate_3(Callback* cb);
-};
-
-Info* BSTSingletonImplicit_QInstance(Buffer* b) throw();
-void CombatBehaviorStack_CheckBuffer(Buffer* b, uint32_t size) throw();
-void CombatBehaviorContextBow_ctor_2(void* p, void* val) throw();
-
-static inline uint32_t Align4(uint32_t v)
-{
-    return (v + 3) & 0xfffffffc;
-}
-
-Ret Buffer::CombatBehaviorStack_Allocate_3(Callback* cb)
-{
-    Info* info = BSTSingletonImplicit_QInstance(this);
-    uint32_t newUsed = Align4(Align4(info->size) + 0x10) + this->used;
-    CombatBehaviorStack_CheckBuffer(this, newUsed);
-    uint32_t oldUsed = this->used;
-    this->used = newUsed;
-    Ret r;
-    r.buf = this;
-    r.offset = oldUsed;
-    uint8_t* ptr = this->data + oldUsed;
-    if (ptr) {
-        ThreadData* td = CombatBehaviorController_pCurrentThread;
-        Table* table = td->table;
-        uint32_t idx = (uint32_t)td->index;
-        Entry* entries = (table->flags & 0x80000000) ? (Entry*)&table->ptr : table->ptr;
-        void* item = table->base + entries[idx].offset;
-        void** res = cb->fn(item);
-        CombatBehaviorContextBow_ctor_2(ptr, *res);
-    }
-    return r;
-}
-}   // namespace f4m_141189ae0
-
 // @f4 0x141189ec0
 // CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextBow,CombatBehaviorContextBase> >::CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextBow,Comb   combatblackboard.inl:580
 namespace f4m_141189ed0 {
@@ -1239,43 +1159,6 @@ CombatBehaviorTreeBow* ConstructCombatBehaviorTreeBow(CombatBehaviorTreeBow* tre
     return tree;
 }
 }   // namespace f4m_141189f90
-
-// @f4 0x14118a3c0
-// CombatBehaviorContext<CombatBehaviorContextBow>::Abort   combatbehaviorcontext.inl:23
-namespace f4m_14118a3d0 {
-// Per-thread state with a pending mode and its parent's state.  src: reasoned name
-struct ThreadState {
-    char unknown000[0x148];
-    int32_t mode;
-    char unknown14c[4];
-    uint32_t flags;
-    char unknown154[0xc];
-    ThreadState* parent;
-
-    bool IsPending() const { return (flags >> 3) & 1; }
-};
-
-extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;
-
-// src: reasoned name
-struct Worker {
-    char unknown000[1];
-
-    void CombatBehaviorContext_Abort();
-    void CombatBehaviorContext_Fail();
-};
-
-// Drops the thread's pending mode unless its parent is in the same mode, then carries on.
-void Worker::CombatBehaviorContext_Abort()
-{
-    ThreadState* state = CombatBehaviorController_pCurrentThread;
-    if (state->mode == 2 && state->IsPending() && (!state->parent || state->parent->mode != 2)) {
-        state->mode = 0;
-        state->flags &= ~8u;
-    }
-    CombatBehaviorContext_Fail();
-}
-}   // namespace f4m_14118a3d0
 
 // @f4 0x14118a760
 // CombatBehaviorTreeNodeObjectBase<CombatBehaviorBowAttack>::Exit   combatbehaviortreenode.inl:25

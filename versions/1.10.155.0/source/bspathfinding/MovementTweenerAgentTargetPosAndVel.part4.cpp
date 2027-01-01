@@ -876,39 +876,6 @@ void* MovementTweenerAgentTargetPosAndVel_scalar_deleting_destructor(void* apArg
 }
 }   // namespace f4m_142550880
 
-// @f4 0x142550940
-// MovementTweenerAgentTargetPosAndVel::StateData::Init   movementtweeneragenttargetposandvel.h:121
-namespace f4m_142550950 {
-struct Object;
-
-struct Object
-{
-	float f0;
-	float f4;
-	float f8;
-	float fc;
-	float f10;
-	float f14;
-	unsigned int u18;
-};
-
-extern float NiPoint3_ZERO;
-extern float DAT_145c08da4;
-extern float DAT_145c08da8;
-
-void MovementTweenerAgentTargetPosAndVel_StateData_Init(Object* apThis)
-{
-	apThis->u18 = 0;
-	apThis->f0 = NiPoint3_ZERO;
-	apThis->f4 = DAT_145c08da4;
-	apThis->f8 = DAT_145c08da8;
-	apThis->fc = NiPoint3_ZERO;
-	float v0 = DAT_145c08da4;
-	apThis->f10 = v0;
-	apThis->f14 = DAT_145c08da8;
-}
-}   // namespace f4m_142550950
-
 // @f4 0x142b3f3f0
 // Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
 namespace f4m_142b3f400 {

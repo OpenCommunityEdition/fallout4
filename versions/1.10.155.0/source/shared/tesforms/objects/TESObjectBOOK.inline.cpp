@@ -44,6 +44,8 @@ template ConcreteFormFactory<TESObjectBOOK, 30>::~ConcreteFormFactory();
 template ConcreteObjectFormFactory<TESObjectBOOK, 30, 2, 1>::~ConcreteObjectFormFactory();
 template bool BSTArrayConstIterator<BSTEventSink<BooksRead::Event> *>::operator!=(BSTArrayConstIterator<BSTEventSink<BooksRead::Event> *> const &) const;
 template BSTEventSink<BooksRead::Event> *const & BSTArray<BSTEventSink<BooksRead::Event> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<BooksRead::Event> *& BSTArrayIterator<BSTEventSink<BooksRead::Event> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<BooksRead::Event> *> & BSTArrayIterator<BSTEventSink<BooksRead::Event> *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<BooksRead::Event> *, BSTEventSink<BooksRead::Event> *>::operator()(BSTEventSink<BooksRead::Event> *const &, BSTEventSink<BooksRead::Event> *const &) const;
 template TESObjectSTAT * TESForm::DefaultFormIDResolver<TESObjectSTAT>::operator()(unsigned int &);
 template unsigned int BSTArray<BSTEventSink<BooksRead::Event> *, BSTArrayHeapAllocator>::Add(BSTEventSink<BooksRead::Event> *const &);

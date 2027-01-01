@@ -30758,22 +30758,6 @@ extern "C" Cls_1415d9470* hkArray_scalar_deleting_destructor(Cls_1415d9470* self
 }
 }   // namespace f4m_1415d9470
 
-// @f4 0x1415d9540
-// hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int,unsigned __int64,11,21>,hknpCompressedMeshShapeTreeDataRun>::CustomGeometryConverter::`scalar deleting destructor'
-namespace f4m_1415d9550 {
-extern const void* const DAT_142dbe070[];
-void op_delete(void* storage);
-
-// src: RTTI HkcdStaticMeshTreeHkcdStaticMeshTreeCommonConfigUnsignedIntUnsignedInt641121HknpCompressedMeshShapeTreeDataRunCustomGeometryConverter; REASONED destroys the object and conditionally releases its storage.
-void* DeleteHkcdStaticMeshTreeHkcdStaticMeshTreeCommonConfigUnsignedIntUnsignedInt641121HknpCompressedMeshShapeTreeDataRunCustomGeometryConverter(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = DAT_142dbe070;
-    if (flags & 1) {
-        op_delete(object);
-    }
-    return object;
-}
-}   // namespace f4m_1415d9550
-
 // @f4 0x1415d9570
 // `anonymous namespace'::CustomGeometryConverter::`scalar deleting destructor'
 namespace f4m_1415d9580 {

@@ -6,6 +6,7 @@ class __declspec(dllexport) hkVector4fComparison;
 #endif
 
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/math/matrix/hkmatrix4f.h"
@@ -23,6 +24,10 @@ class __declspec(dllexport) hkVector4fComparison;
 #endif
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+int (*phkMath_hkToIntFast)(const float) = &hkMath::hkToIntFast;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template int * hkMemoryAllocator::_bufAlloc<int>(int &);
 template hkGeometry::Triangle * hkMemoryAllocator::_bufAlloc<hkGeometry::Triangle>(int &);
 template void hkMemoryAllocator::_bufFree<hkGeometry::Triangle>(void *, int);

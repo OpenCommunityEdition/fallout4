@@ -146,53 +146,6 @@ void CreateNS_BSDebrisNode_Create(void)
 }
 }   // namespace f4m_141cc06e0
 
-// @f4 0x141cc06e0
-// BSDebrisNode::BSDebrisNode   bsdebrisnode.h:42
-namespace f4m_141cc06f0 {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const DAT_142e2f8c8[];
-
-struct CombatInventoryItem {
-    const void* const* vftable;
-
-    CombatInventoryItem* BSDebrisNode_ctor();
-};
-// Base class constructor.
-void BSRangeNode_ctor(CombatInventoryItem* item);
-
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::BSDebrisNode_ctor()
-{
-    BSRangeNode_ctor(this);
-    vftable = DAT_142e2f8c8;
-    return this;
-}
-}   // namespace f4m_141cc06f0
-
-// @f4 0x141cc0720
-// BSDebrisNode::`scalar deleting destructor'
-namespace f4m_141cc0730 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSNiNode_dtor(void*, int);
-
-void* BSDebrisNode_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSNiNode_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141cc0730
-
 // @f4 0x142af4890
 // `dynamic initializer for 'BSDebrisNode::ms_RTTI''   bsdebrisnode.cpp:23
 namespace f4m_142af48a0 {

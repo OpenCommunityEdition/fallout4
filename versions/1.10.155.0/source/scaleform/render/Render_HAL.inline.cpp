@@ -1,7 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Render_HAL.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-namespace Scaleform { namespace Render { class __declspec(dllexport) BundleIterator; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) ProfileModifier; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) RenderEvent; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) BundleIterator; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) ProfileViews; } }
 
 #include "scaleform/kernel/sf_allocator.h"

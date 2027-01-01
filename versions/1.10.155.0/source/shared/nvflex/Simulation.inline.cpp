@@ -4,7 +4,9 @@ struct __declspec(dllexport) FlexExtSmoothTimeStepper;
 class __declspec(dllexport) NiPoint4;
 namespace NVFlex { class __declspec(dllexport) PinnedArrayAllocator; }
 namespace NVFlex { struct __declspec(dllexport) Quaternion; }
+struct __declspec(dllexport) hknpBodyId;
 class __declspec(dllexport) NiMatrix3;
+class __declspec(dllexport) PlayerCharacter;
 class __declspec(dllexport) CFilter;
 class __declspec(dllexport) hkVector4f;
 class __declspec(dllexport) hkIntVector;
@@ -16,6 +18,7 @@ class __declspec(dllexport) hkIntVector;
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "game/ai/playercharacter.h"
 #include "gamebryo/corelibs/nimain/nimatrix3.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nipoint4.h"
@@ -119,6 +122,7 @@ template NVFlex::Simulation::Instance & BSTArray<NVFlex::Simulation::Instance, B
 template NVFlex::Quaternion & BSTArray<NVFlex::Quaternion, BSTArrayHeapAllocator>::operator[](unsigned int);
 template NiPoint3 & BSTArray<NiPoint3, NVFlex::PinnedArrayAllocator>::operator[](unsigned int);
 template NiPoint4 & BSTArray<NiPoint4, BSTArrayHeapAllocator>::operator[](unsigned int);
+template NVFlex::DebrisRenderer * NiPointer<NVFlex::DebrisRenderer>::operator->() const;
 template NVFlex::DebrisRenderer * NiPointer<NVFlex::DebrisRenderer>::Acquire(NVFlex::DebrisRenderer *);
 template unsigned int BSTArray<NVFlex::Simulation::Explosion, BSTArrayHeapAllocator>::Add(NVFlex::Simulation::Explosion const &);
 template unsigned int BSTArray<FlexExtForceField, NVFlex::PinnedArrayAllocator>::Add(FlexExtForceField const &);

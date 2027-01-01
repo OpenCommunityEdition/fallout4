@@ -29,6 +29,7 @@ template hkBool hkEnum<hkbExpressionData::ExpressionEventMode, signed char>::ope
 template hkbEvaluateExpressionModifier::InternalExpressionData & hkArrayBase<hkbEvaluateExpressionModifier::InternalExpressionData>::operator[](int);
 template hkbEvaluateExpressionModifier::InternalExpressionData const & hkArrayBase<hkbEvaluateExpressionModifier::InternalExpressionData>::operator[](int) const;
 template hkbExpressionData & hkArrayBase<hkbExpressionData>::operator[](int);
+template hkbExpressionDataArray * hkRefPtr<hkbExpressionDataArray>::operator->() const;
 template hkResult hkArrayBase<hkbEvaluateExpressionModifier::InternalExpressionData>::_reserve(hkMemoryAllocator &, int);
 template hkResult hkArrayBase<hkbExpressionData>::_reserve(hkMemoryAllocator &, int);
 template void hkArrayBase<hkbEvaluateExpressionModifier::InternalExpressionData>::_setSize(hkMemoryAllocator &, int);

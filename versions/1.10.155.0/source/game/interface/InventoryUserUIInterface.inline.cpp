@@ -18,6 +18,7 @@ class __declspec(dllexport) ActorValue;
 #include "game/ai/aiprocess.h"
 #include "game/interface/inventoryuseruiinterface.h"
 #include "scaleform/gfx/gfx_player.h"
+#include "scaleform/gfx/gfx_playerimpl.h"
 #include "scaleform/kernel/sf_refcount.h"
 #include "shared/ai/actorvalue.h"
 #include "shared/formcomponents/tescontainer.h"
@@ -36,6 +37,13 @@ class __declspec(dllexport) ActorValue;
 #include "shared/tesforms/objects/tesobjectweap.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #include "shared/tesforms/world/teswaterform.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template BGSObjectInstance::operator TESAmmo const *() const;
 template unsigned int BSTArray<BSTTuple<BGSInventoryItem const *, unsigned int>, BSScrapArrayAllocator>::Add<BGSInventoryItem const *, unsigned int>(BGSInventoryItem const *, unsigned int);
@@ -90,6 +98,17 @@ template TESBoundObject const *const & BSTArray<TESBoundObject const *, BSTArray
 template BSTTuple<float, TESForm *> & BSTArray<BSTTuple<float, TESForm *>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSTTuple<float, TESForm *> const & BSTArray<BSTTuple<float, TESForm *>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTTuple<BGSInventoryItem const *, unsigned int> & BSTArray<BSTTuple<BGSInventoryItem const *, unsigned int>, BSScrapArrayAllocator>::operator[](unsigned int);
+template Scaleform::GFx::Movie * Scaleform::Ptr<Scaleform::GFx::Movie>::operator->() const;
+template TESBoundObject const *const & BSTArrayConstIterator<TESBoundObject const *>::operator*() const;
+template BSTTuple<float, TESForm *> const & BSTArrayConstIterator<BSTTuple<float, TESForm *>>::operator*() const;
+template EffectItem *& BSTArrayIterator<EffectItem *>::operator*() const;
+template BSTTuple<unsigned int, float> & BSTArrayIterator<BSTTuple<unsigned int, float>>::operator*() const;
+template BSTTuple<BGSInventoryItem const *, unsigned int> & BSTArrayIterator<BSTTuple<BGSInventoryItem const *, unsigned int>>::operator*() const;
+template BSTArrayConstIterator<TESBoundObject const *> & BSTArrayConstIterator<TESBoundObject const *>::operator++();
+template BSTArrayConstIterator<BSTTuple<float, TESForm *>> & BSTArrayConstIterator<BSTTuple<float, TESForm *>>::operator++();
+template BSTArrayIterator<BSTTuple<unsigned int, float>> & BSTArrayIterator<BSTTuple<unsigned int, float>>::operator++();
+template BSTArrayIterator<BSTTuple<BGSInventoryItem const *, unsigned int>> & BSTArrayIterator<BSTTuple<BGSInventoryItem const *, unsigned int>>::operator++();
+template BSTArrayIterator<EffectItem *> & BSTArrayIterator<EffectItem *>::operator--();
 template bool ArrayEqualFunctor<TESBoundObject const *, TESBoundObject const *>::operator()(TESBoundObject const *const &, TESBoundObject const *const &) const;
 template unsigned int BSTArray<BSTTuple<float, TESForm *>, BSTArrayHeapAllocator>::Add(BSTTuple<float, TESForm *> const &);
 template unsigned int BSTArray<BSTTuple<float, TESForm *>, BSTArrayHeapAllocator>::AddUninitialized();
@@ -105,6 +124,7 @@ template void BSTArray<BSTTuple<BGSInventoryItem const *, unsigned int>, BSScrap
 template void BSTArray<BSStringT<char, -1, ::DynamicMemoryManagementPol>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTOptional<BGSObjectInstanceT<TESObjectWEAP>>::DestructValue();
 template unsigned int BSTArray<InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator>::GetIndex(BSTArrayIterator<InventoryUserUIInterfaceEntry>);
+template struct Emit<Scaleform::GFx::MovieImpl * (Scaleform::GFx::Value::ObjectInterface::*)() const, &Scaleform::GFx::Value::ObjectInterface::GetMovieImpl>;
 template bool BSTArray<BSTTuple<float, TESForm *>, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 template void BSTArray<InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTOptional<BGSObjectInstanceT<TESObjectWEAP>>::OnCreated();

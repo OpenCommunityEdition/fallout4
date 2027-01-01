@@ -10,3 +10,4 @@ template hkRefPtr<hkaAnimatedSkeleton>::hkRefPtr(hkRefPtr<hkaAnimatedSkeleton> c
 template hkRefPtr<hkaAnimatedSkeleton>::hkRefPtr();
 template hkRefPtr<hkaAnimatedSkeleton>::~hkRefPtr();
 template void hkRefPtr<hkaAnimatedSkeleton>::operator=(hkaAnimatedSkeleton *);
+template hkaAnimatedSkeleton * hkRefPtr<hkaAnimatedSkeleton>::operator->() const;

@@ -1,5 +1,6 @@
 #include "bsdevices/xprefsettings.h"
 #include "bsmain/xinisetting.h"
+#include "shared/distantterrain/bgsterrainnode.h"
 
 SettingT<INIPrefSettingCollection> fSplitDistanceMult("fSplitDistanceMult:TerrainManager", 0.75f);
 SettingT<INIPrefSettingCollection> fBlockLevel0Distance("fBlockLevel0Distance:TerrainManager", 14336.0f);
@@ -12,3 +13,7 @@ SettingT<INISettingCollection> bEnableCrossfading("bEnableCrossfading:TerrainMan
 SettingT<INISettingCollection> fFadeSeconds("fFadeSeconds:TerrainManager", 1.0f);
 SettingT<INISettingCollection> uLockedTerrainLOD("uLockedTerrainLOD:MapMenu", 32u);
 SettingT<INISettingCollection> uLockedObjectMapLOD("uLockedObjectMapLOD:MapMenu", 16u);
+
+void BGSTerrainNode::Debug_CheckCleared(bool abMapCleared) {}
+
+void BGSTerrainNode::Debug_CheckInvariants() {}

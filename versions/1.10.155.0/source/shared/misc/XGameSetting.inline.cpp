@@ -1,11 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for XGameSetting.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) Setting;
+class __declspec(dllexport) GameSettingCollection;
 
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/setting.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
+#include "shared/misc/xgamesetting.h"
 #ifdef BETAVERSION
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"

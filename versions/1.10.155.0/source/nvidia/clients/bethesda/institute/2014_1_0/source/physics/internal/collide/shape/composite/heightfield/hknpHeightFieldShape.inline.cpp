@@ -4,9 +4,9 @@
 #include "havok/common/base/types/geometry/hkgeometry.h"
 #include "havok/common/base/types/hktrait.h"
 #ifdef BETAVERSION
+#include <xmmintrin.h>
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/math/vector/hkintvector.h"
-#include "havok/common/base/math/vector/hksimdfloat32.h"
-#include "havok/common/base/math/vector/hkvector4f.h"
 #endif
 
 template <class Function, Function pFunction>
@@ -20,12 +20,14 @@ template void hkArrayUtil::construct<hkGeometry::Triangle>(hkGeometry::Triangle 
 template void hkArrayUtil::constructWithCopy<unsigned int>(unsigned int *, int, unsigned int const &, hkTrait::TraitBool<1>);
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+int (*phkMath_countBitsSet)(unsigned int) = &hkMath::countBitsSet;
+int (*phkMath_clamp_int_int_int)(int, int, int) = &hkMath::clamp<int, int, int>;
+int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
+unsigned int (*phkMath_min2_unsigned_int_unsigned_int)(unsigned int, unsigned int) = &hkMath::min2<unsigned int, unsigned int>;
 template struct Emit<int (*)(int), &hkMath::countLeadingZeros<int>>;
 template struct Emit<int (*)(unsigned int), &hkMath::countLeadingZeros<unsigned int>>;
 template int hkIntVector::getComponent<2>() const;
-template int hkIntVector::getComponent<0>() const;
-template hkVector4f const & hkVector4f::getConstant<42>();
-template hkSimdFloat32 const hkVector4f::horizontalMax<4>() const;
-template hkSimdFloat32 const hkVector4f::horizontalMin<4>() const;
-template void hkIntVector::loadNotAligned<4>(unsigned int const *);
 #endif

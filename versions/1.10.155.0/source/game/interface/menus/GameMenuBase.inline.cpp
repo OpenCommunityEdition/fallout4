@@ -33,6 +33,8 @@ template std::unique_ptr<ButtonHintBar, std::default_delete<ButtonHintBar>>::~un
 template std::unique_ptr<ButtonHintBar, std::default_delete<ButtonHintBar>> & std::unique_ptr<ButtonHintBar, std::default_delete<ButtonHintBar>>::operator=(std::unique_ptr<ButtonHintBar, std::default_delete<ButtonHintBar>> &&);
 template bool BSTArrayConstIterator<BSGFxShaderFXTarget *>::operator!=(BSTArrayConstIterator<BSGFxShaderFXTarget *> const &) const;
 template Scaleform::Ptr<Scaleform::GFx::Movie>::operator Scaleform::GFx::Movie *() const;
+template BSGFxShaderFXTarget *const & BSTArrayConstIterator<BSGFxShaderFXTarget *>::operator*() const;
+template BSTArrayConstIterator<BSGFxShaderFXTarget *> & BSTArrayConstIterator<BSGFxShaderFXTarget *>::operator++();
 template void std::default_delete<ButtonHintBar>::operator()(ButtonHintBar *) const;
 template void BSTArray<BSGFxShaderFXTarget *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTOptional<HUDModeType>::ClearValue();

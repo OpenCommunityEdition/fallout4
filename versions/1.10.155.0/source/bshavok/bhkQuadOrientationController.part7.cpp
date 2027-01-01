@@ -482,30 +482,6 @@ void hknpBSQuadOrientationCollector_dtor(void* self)
 }
 }   // namespace f4m_141e17e20
 
-// @f4 0x141e17e60
-// bhkQuadOrientationController::`scalar deleting destructor'
-namespace f4m_141e17e70 {
-extern const void* const DAT_142e9a8c8[];
-void bhkICharOrientationController_dtor(void* object);
-extern unsigned char DAT_1438cc980[];
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
-
-// src: RTTI bhkQuadOrientationController; REASONED; destroys the object and conditionally releases its storage.
-void* DeletebhkQuadOrientationController(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = DAT_142e9a8c8;
-    bhkICharOrientationController_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, true);
-    }
-    return object;
-}
-}   // namespace f4m_141e17e70
-
 // @f4 0x141e17ec0
 // `anonymous namespace'::hknpBSQuadOrientationCollector::`scalar deleting destructor'
 namespace f4m_141e17ed0 {

@@ -79,6 +79,10 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSTArray
 template bool BSTArrayConstIterator<DynamicIdleDataSingletonHelper::FileInfo>::operator!=(BSTArrayConstIterator<DynamicIdleDataSingletonHelper::FileInfo> const &) const;
 template DynamicIdleDataSingletonHelper::FileInfo const & BSTArray<DynamicIdleDataSingletonHelper::FileInfo, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSFixedString & BSTArray<BSFixedString, BSScrapArrayAllocator>::operator[](unsigned int);
+template DynamicIdleDataSingletonHelper::FileInfo & BSTArrayIterator<DynamicIdleDataSingletonHelper::FileInfo>::operator*() const;
+template BSFixedString & BSTArrayIterator<BSFixedString>::operator*() const;
+template BSTArrayIterator<DynamicIdleDataSingletonHelper::FileInfo> & BSTArrayIterator<DynamicIdleDataSingletonHelper::FileInfo>::operator++();
+template BSTArrayIterator<BSFixedString> & BSTArrayIterator<BSFixedString>::operator++();
 template BSContainer::ForEachResult BSContainer::HashMapDeleter<unsigned int, BSTArray<DynamicIdleDataSingletonHelper::FileInfo, BSTArrayHeapAllocator> *>::operator()(unsigned int const &, BSTArray<DynamicIdleDataSingletonHelper::FileInfo, BSTArrayHeapAllocator> *);
 template BSStaticStringT<260> & BSStaticStringT<260>::operator+=(char const *);
 template BSStringT<char, 260, ::FixedLengthMemoryManagementPol> & BSStringT<char, 260, ::FixedLengthMemoryManagementPol>::operator+=(char const *);

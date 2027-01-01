@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkVdbStreamReportUtil.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkTrackerScanSnapshot;
+
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/tracker/scancalculator/hktrackerscansnapshot.h"
 #include "havok/common/base/reflection/typetree/hktrackertypetreenode.h"

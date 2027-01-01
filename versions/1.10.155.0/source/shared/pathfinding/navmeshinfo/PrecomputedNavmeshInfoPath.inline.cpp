@@ -29,6 +29,8 @@ template BSTObjectArena<TESObjectREFR const *, BSTObjectArenaScrapAlloc, 32>::~B
 template bool BSTObjectArena<TESObjectREFR const *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator==(BSTObjectArena<TESObjectREFR const *, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template bool BSTObjectArena<TESObjectREFR const *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator!=(BSTObjectArena<TESObjectREFR const *, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template BSNavmeshInfo const *const & BSTArray<BSNavmeshInfo const *, BSScrapArrayAllocator>::operator[](unsigned int) const;
+template TESObjectREFR const *& BSTObjectArena<TESObjectREFR const *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
+template BSTObjectArena<TESObjectREFR const *, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<TESObjectREFR const *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
 template bool ArrayEqualFunctor<BSNavmeshInfo const *, BSNavmeshInfo const *>::operator()(BSNavmeshInfo const *const &, BSNavmeshInfo const *const &) const;
 template bool ArrayEqualFunctor<TESObjectREFR const *, TESObjectREFR const *>::operator()(TESObjectREFR const *const &, TESObjectREFR const *const &) const;
 template unsigned int BSTArray<BSNavmeshInfo const *, BSScrapArrayAllocator>::Add(BSNavmeshInfo const *const &);

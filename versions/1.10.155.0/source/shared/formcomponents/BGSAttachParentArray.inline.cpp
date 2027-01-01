@@ -82,6 +82,8 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<BGSAttachParentArray c
 template bool BSTArrayConstIterator<BSTTuple<BGSKeyword *, unsigned int>>::operator!=(BSTArrayConstIterator<BSTTuple<BGSKeyword *, unsigned int>> const &) const;
 template BGSKeyword *const & BSTArray<BGSKeyword *, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template BSTTuple<BGSKeyword *, unsigned int> const & BSTArray<BSTTuple<BGSKeyword *, unsigned int>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTTuple<BGSKeyword *, unsigned int> & BSTArrayIterator<BSTTuple<BGSKeyword *, unsigned int>>::operator*() const;
+template BSTArrayIterator<BSTTuple<BGSKeyword *, unsigned int>> & BSTArrayIterator<BSTTuple<BGSKeyword *, unsigned int>>::operator++();
 template bool ArrayEqualFunctor<BGSKeyword *, BGSKeyword *>::operator()(BGSKeyword *const &, BGSKeyword *const &) const;
 template BGSKeyword * TESForm::DefaultFormIDResolver<BGSKeyword>::operator()(unsigned int &);
 template bool TupleUtils::FirstObjectComparisonFunctor<BGSKeyword *, unsigned int>::operator()(BSTTuple<BGSKeyword *, unsigned int> const &, BGSKeyword *const &) const;

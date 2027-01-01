@@ -1,9 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSBNetLogger.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace BSPlatform { struct __declspec(dllexport) BSErrorLogInfo; }
+namespace BSPlatform { class __declspec(dllexport) BSAsyncRequestBase; }
 namespace bnet { class __declspec(dllexport) AccountAuthenticationStatus; }
 namespace BSPlatform { class __declspec(dllexport) BSBNetEnvironment; }
 
+#include "bsplatform/bsasyncrequest.h"
 #include "bsplatform/bsbnetenvironment.h"
+#include "bsplatform/bsbnetlogger.h"
 #include "bsplatform/bsplatformenums.h"
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/account/accountauthenticationstatus.h"
 #ifdef BETAVERSION

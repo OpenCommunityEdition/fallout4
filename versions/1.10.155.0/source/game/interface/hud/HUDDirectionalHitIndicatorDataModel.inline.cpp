@@ -125,6 +125,12 @@ template BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>> 
 template BSTEventSink<DirectionalHitIndicatorResultEvent> *const & BSTArray<BSTEventSink<DirectionalHitIndicatorResultEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template HUDDirectionalHitIndicatorData & BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator>::operator[](unsigned int);
 template HUDDirectionalHitIndicatorData const & BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template HUDDirectionalHitIndicatorData const & BSTArrayConstIterator<HUDDirectionalHitIndicatorData>::operator*() const;
+template BSTEventSink<DirectionalHitIndicatorResultEvent> *& BSTArrayIterator<BSTEventSink<DirectionalHitIndicatorResultEvent> *>::operator*() const;
+template BSTTuple<unsigned __int64, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>> & BSTArrayIterator<BSTTuple<unsigned __int64, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>>::operator*() const;
+template BSTArrayConstIterator<HUDDirectionalHitIndicatorData> & BSTArrayConstIterator<HUDDirectionalHitIndicatorData>::operator++();
+template BSTArrayIterator<BSTEventSink<DirectionalHitIndicatorResultEvent> *> & BSTArrayIterator<BSTEventSink<DirectionalHitIndicatorResultEvent> *>::operator++();
+template BSTArrayIterator<BSTTuple<unsigned __int64, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>> & BSTArrayIterator<BSTTuple<unsigned __int64, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<HUDModeEvent> *, BSTEventSink<HUDModeEvent> *>::operator()(BSTEventSink<HUDModeEvent> *const &, BSTEventSink<HUDModeEvent> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>> *, BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>> *>::operator()(BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>> *const &, BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<DirectionalHitIndicatorResultEvent> *, BSTEventSink<DirectionalHitIndicatorResultEvent> *>::operator()(BSTEventSink<DirectionalHitIndicatorResultEvent> *const &, BSTEventSink<DirectionalHitIndicatorResultEvent> *const &) const;

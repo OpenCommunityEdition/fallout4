@@ -1500,36 +1500,6 @@ float TESObjectWEAP_GetFireTime(Self* self, Some* a2)
 }
 }   // namespace f4m_140663400
 
-// @f4 0x140663500
-// ActorState::IsCrouching   actorstate.h:121
-namespace f4m_140663510 {
-bool ActorState_IsCrouching(uint64_t arg1)
-{
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
-    return (((value1 >> 11) & 7) - 1) <= 3;
-}
-}   // namespace f4m_140663510
-
-// @f4 0x140663520
-// TESObjectWEAP::IsVariablePowerWeapon   tesobjectweap.h:848
-namespace f4m_140663530 {
-struct UnknownData
-{
-    uint8_t unknown000[0xf8];
-    float unknown0f8;
-    uint8_t unknown0fc[0x194];
-    float unknown290;
-    uint8_t unknown294[0x3b];
-    uint8_t unknown2cf;
-};
-
-bool TESObjectWEAP_IsVariablePowerWeapon(UnknownData* object, UnknownData* other)
-{
-    return object->unknown2cf == 7 ||
-           (other != nullptr ? other->unknown0f8 : object->unknown290) > 0.0f;
-}
-}   // namespace f4m_140663530
-
 // @f4 0x140663550
 // NiMax   nimath.inl:142
 namespace f4m_140663560 {

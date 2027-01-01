@@ -2444,56 +2444,6 @@ uint8_t SaveBipedObjectsFunctor_op_call(uint64_t arg1, uint64_t arg2, uint64_t a
 }
 }   // namespace f4m_140433270
 
-// @f4 0x1404332c0
-// AnimationStreamLoadGame::`scalar deleting destructor'
-namespace f4m_1404332d0 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void AnimationStreamLoadGame_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* AnimationStreamLoadGame_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    AnimationStreamLoadGame_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_1404332d0
-
-// @f4 0x140433320
-// AnimationStreamSaveGame::`scalar deleting destructor'
-namespace f4m_140433330 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void AnimationStreamSaveGame_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* AnimationStreamSaveGame_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    AnimationStreamSaveGame_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_140433330
-
 // @f4 0x140433480
 // `anonymous namespace'::InactiveGraphCheckVisitor::`scalar deleting destructor'
 namespace f4m_140433490 {
@@ -2581,24 +2531,6 @@ BSAnimGraphVisit::BSVisitControl InactiveGraphCheckVisitor_Visit(InactiveGraphCh
     return self->m_bInactive ? BSAnimGraphVisit::kContinue : BSAnimGraphVisit::kSkip;
 }
 }   // namespace f4m_140433ed0
-
-// @f4 0x140433f70
-// hkbNode::isTransitionEffect   hkbnode.inl:51
-namespace f4m_140433f80 {
-// Reasoned: whether the type byte at 0x43 is in 0x30..0x3F.
-struct FUN_140433f80_Object
-{
-    bool hkbNode_isTransitionEffect() const;
-
-    uint8_t unk00[0x43];
-    uint8_t type; // 0x43
-};
-
-bool FUN_140433f80_Object::hkbNode_isTransitionEffect() const
-{
-    return type >= 0x30 && type <= 0x3F;
-}
-}   // namespace f4m_140433f80
 
 // @f4 0x1429ce0b0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162

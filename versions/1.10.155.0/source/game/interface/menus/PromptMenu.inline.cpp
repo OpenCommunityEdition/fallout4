@@ -33,6 +33,8 @@ template BSTSmartPointer<IPromptMenuRequest, ::BSTSmartPointerIntrusiveRefCount>
 template BSTSmartPointer<IPromptMenuRequest, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<IPromptMenuRequest, ::BSTSmartPointerIntrusiveRefCount>::operator=(IPromptMenuRequest *);
 template bool BSTSmartPointer<IPromptMenuRequest, ::BSTSmartPointerIntrusiveRefCount>::operator==(IPromptMenuRequest const *) const;
 template bool BSTSmartPointer<IPromptMenuRequest, ::BSTSmartPointerIntrusiveRefCount>::operator!=(IPromptMenuRequest const *) const;
+template IPromptMenuRequest * BSTSmartPointer<IPromptMenuRequest, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template UIMessage & std::unique_ptr<UIMessage, std::default_delete<UIMessage>>::operator*() const;
 template IPromptMenuRequest * BSTSmartPointerIntrusiveRefCount<IPromptMenuRequest>::Acquire(IPromptMenuRequest *);
 template BSTValueEventSink<SaveLoadMessageStringEvent>::BSTEventValueData BSTValueEventSink<SaveLoadMessageStringEvent>::CopyEventData() const;
 template bool BSTValueEventSink<SaveLoadMessageStringEvent>::GetEventReceived(GetEventReceivedAction);

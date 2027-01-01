@@ -10,6 +10,7 @@ class __declspec(dllexport) TESGrass;
 class __declspec(dllexport) TESObjectCELL;
 class __declspec(dllexport) BSMultiBoundAABB;
 class __declspec(dllexport) NiBound;
+class __declspec(dllexport) NiPoint2;
 
 #include "bscore/bsscraparray.h"
 #include "bscore/bssimplelist.h"
@@ -24,6 +25,7 @@ class __declspec(dllexport) NiBound;
 #include "gamebryo/corelibs/nimain/nialphaproperty.h"
 #include "gamebryo/corelibs/nimain/nibound.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
+#include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitexture.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
@@ -80,6 +82,8 @@ template bool NiPointer<NiTexture>::operator==(NiPointer<NiTexture> const &) con
 template BGSTextureSet *const & BSTArray<BGSTextureSet *, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template TESGrass *& BSTArray<TESGrass *, BSScrapArrayAllocator>::operator[](unsigned int);
 template TESGrass *const & BSTArray<TESGrass *, BSScrapArrayAllocator>::operator[](unsigned int) const;
+template BGSQueuedGrassModelHandles * NiPointer<BGSQueuedGrassModelHandles>::operator->() const;
+template NiAlphaProperty * NiPointer<NiAlphaProperty>::operator->() const;
 template bool ArrayEqualFunctor<BGSTextureSet *, BGSTextureSet *>::operator()(BGSTextureSet *const &, BGSTextureSet *const &) const;
 template bool ArrayEqualFunctor<TESGrass *, TESGrass *>::operator()(TESGrass *const &, TESGrass *const &) const;
 template BGSQueuedGrassModelHandles * NiPointer<BGSQueuedGrassModelHandles>::Acquire(BGSQueuedGrassModelHandles *);

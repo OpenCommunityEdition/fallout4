@@ -880,42 +880,6 @@ float BGSReverbParameters::DoGetHFReference() const
 }
 }   // namespace f4m_1404bcc70
 
-// @f4 0x1404bce40
-// BGSReverbParameters::`scalar deleting destructor'
-namespace f4m_1404bce50 {
-extern int DAT_1438cce00;
-extern char DAT_1438cc980[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-// BGSReverbParameters (src: RTTI)
-struct BGSReverbParameters {
-    const void* const* vtable;
-    char unknown08[0x18];
-    const void* const* vtableBSIReverbType;
-};
-
-// src: RTTI vtable ??_7BGSReverbParameters@@6B@
-extern const void* const DAT_142c91948[];
-// src: RTTI vtable ??_7BGSReverbParameters@@6BBSIReverbType@@@
-extern const void* const DAT_142c91ba8[];
-void TESForm_dtor(void* object);
-
-// src: RTTI (scalar deleting destructor, slot 0 of the BGSReverbParameters vtable)
-BGSReverbParameters* BGSReverbParameters_ScalarDeletingDestructor(BGSReverbParameters* object, uint32_t flags)
-{
-    object->vtable = DAT_142c91948;
-    object->vtableBSIReverbType = DAT_142c91ba8;
-    TESForm_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_1404bce50
-
 // @f4 0x1404bceb0
 // ConcreteFormFactory<BGSReverbParameters,138>::Create   tesform.h:210
 namespace f4m_1404bcec0 {

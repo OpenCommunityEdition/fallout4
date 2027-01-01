@@ -23,6 +23,8 @@ template BSTThreadScrapFunction<bool (BSScript::Object const &)>::~BSTThreadScra
 template std::_Func_base<bool, BSScript::Object const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_base();
 template std::_Func_class<bool, BSScript::Object const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_class();
 template std::function<bool (BSScript::Object const &)>::~function();
+template bool BSTSmartPointer<BSScript::Stack, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
+template BSScript::Stack * BSTSmartPointer<BSScript::Stack, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template BSScript::Stack * BSTSmartPointer<BSScript::Stack, ::BSTSmartPointerIntrusiveRefCount>::GetPtr() const;
 template void BSTSmartPointerIntrusiveRefCount<BSScript::Stack>::Release(BSScript::Stack *);
 template bool std::_Func_class<bool, BSScript::Object const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Local() const;

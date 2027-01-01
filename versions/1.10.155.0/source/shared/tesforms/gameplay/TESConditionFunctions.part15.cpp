@@ -25732,33 +25732,6 @@ bool lambda_569aee97(void* const& item)
 }
 }   // namespace f4m_1404db4f0
 
-// @f4 0x1404db6f0
-// <lambda_15608b031da7b78bacdb39845fc94771>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1404db700 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force_2(void* database, void** handle);
-
-bool lambda_15608b03_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_2(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_1404db700
-
-// @f4 0x1404db710
-// <lambda_15608b031da7b78bacdb39845fc94771>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1404db720 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force_2(void* manager, void* object);
-
-// Hands the object to the global manager and reports success.
-bool lambda_15608b03(void* object) {
-    BSResource_EntryDB_Force_2(DAT_1458d0800, object);
-    return true;
-}
-}   // namespace f4m_1404db720
-
 // @f4 0x1404db880
 // <lambda_e89c6a3b542751cd6d13f168c3db80b0>::operator()   tesobjectrefr.h:1015
 namespace f4m_1404db890 {
@@ -27412,46 +27385,6 @@ bool TypeTraits<bool>::ExtractFromVariable(Variable& var, IVirtualMachine& vm)
 }
 }   // namespace f4m_1404dde50
 
-// @f4 0x1404ddf80
-// ActorState::GetFlyState   actorstate.h:44
-namespace f4m_1404ddf90 {
-struct Record_1404ddf90
-{
-    unsigned char unknown[8];
-    unsigned value;
-};
-
-unsigned ActorState_GetFlyState(const Record_1404ddf90* self)
-{
-    return (self->value >> 0xe) & 7;
-}
-}   // namespace f4m_1404ddf90
-
-// @f4 0x1404ddf90
-// ActorState::GetFlying   actorstate.h:45
-namespace f4m_1404ddfa0 {
-// Same code as 0x140dc3af0 (matched). Original name unknown.
-
-struct TargetStruct
-{
-    uint8_t unk00[8];
-    uint32_t unk08;
-};
-
-extern "C" bool ActorState_GetFlying(TargetStruct* self)
-{
-    uint32_t val = self->unk08;
-    uint32_t extracted = (val >> 14) & 7;
-
-    if (extracted != 0 && extracted != 5)
-    {
-        return true;
-    }
-
-    return false;
-}
-}   // namespace f4m_1404ddfa0
-
 // @f4 0x1404de260
 // PlayerCharacter::GetTotalPlayingTime   playercharacter.h:964
 namespace f4m_1404de270 {
@@ -27523,15 +27456,6 @@ unsigned char PlayerCamera_GetVATSReturnsTo1stPerson(void* self)
 }
 }   // namespace f4m_1404de2c0
 
-// @f4 0x1404de5c0
-// ActorState::IsRecoiling   actorstate.h:77
-namespace f4m_1404de5d0 {
-// src: REASONED tests whether any selected bits of the field are set.
-bool ByteAtCHasMaskBitsWithC0(const uint8_t* fields) {
-    return (fields[12] & 0xc0) != 0;
-}
-}   // namespace f4m_1404de5d0
-
 // @f4 0x1404de5d0
 // Actor::IsSeatedOnMount   actor.h:2413
 namespace f4m_1404de5e0 {
@@ -27581,25 +27505,6 @@ bool Actor_IsSeatedOnMount(Owner* self)
 }
 }   // namespace f4m_1404de5e0
 
-// @f4 0x1404de6e0
-// ActorState::IsStaggered   actorstate.h:73
-namespace f4m_1404de6f0 {
-struct Object_1404de6f0
-{
-    uint32_t ActorState_IsStaggered() const;
-
-    uint8_t unk00[0xC];
-    uint32_t unkBits : 9; // 0x0C
-    uint32_t flag : 1;    // bit 9
-};
-
-// Returns flag bit 9.
-uint32_t Object_1404de6f0::ActorState_IsStaggered() const
-{
-    return flag;
-}
-}   // namespace f4m_1404de6f0
-
 // @f4 0x1404de6f0
 // TESObjectWEAP::IsTwoHandedWeapon   tesobjectweap.h:764
 namespace f4m_1404de700 {
@@ -27637,24 +27542,6 @@ bool TESObjectWEAP_IsTwoHandedWeapon_2(int32_t value)
     return result;
 }
 }   // namespace f4m_1404de720
-
-// @f4 0x1404de780
-// BGSRelationship::QAssociationType   bgsrelationship.h:91
-namespace f4m_1404de790 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* unk30;
-};
-
-void* BGSRelationship_QAssociationType(UnkObject* self) {
-    return self->unk30;
-}
-}   // namespace f4m_1404de790
 
 // @f4 0x1404de7a0
 // FixedStrings::QBip01Spine   globalfunc.h:523
@@ -27819,246 +27706,6 @@ unsigned char Actor_QCheckAddEffectDualCast(const Record_1404de7e0* record)
 }
 }   // namespace f4m_1404de7e0
 
-// @f4 0x1404de7e0
-// PlayerCharacter::QCommandWaitMarker   playercharacter.h:1195
-namespace f4m_1404de7f0 {
-// PlayerCharacter_QCommandWaitMarker: returns the 32-bit handle at +0x6C4 by value (through the caller's buffer).
-// src: reasoned (name unknown)
-struct Handle_1404de7f0 {
-    Handle_1404de7f0(uint32_t a_value) : value(a_value) {}
-
-    uint32_t value;  // 00
-};
-
-struct Object_1404de7f0 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
-    uint64_t unk120;  // 120
-    uint64_t unk128;  // 128
-    uint64_t unk130;  // 130
-    uint64_t unk138;  // 138
-    uint64_t unk140;  // 140
-    uint64_t unk148;  // 148
-    uint64_t unk150;  // 150
-    uint64_t unk158;  // 158
-    uint64_t unk160;  // 160
-    uint64_t unk168;  // 168
-    uint64_t unk170;  // 170
-    uint64_t unk178;  // 178
-    uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
-    uint64_t unk190;  // 190
-    uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
-    uint64_t unk1A8;  // 1A8
-    uint64_t unk1B0;  // 1B0
-    uint64_t unk1B8;  // 1B8
-    uint64_t unk1C0;  // 1C0
-    uint64_t unk1C8;  // 1C8
-    uint64_t unk1D0;  // 1D0
-    uint64_t unk1D8;  // 1D8
-    uint64_t unk1E0;  // 1E0
-    uint64_t unk1E8;  // 1E8
-    uint64_t unk1F0;  // 1F0
-    uint64_t unk1F8;  // 1F8
-    uint64_t unk200;  // 200
-    uint64_t unk208;  // 208
-    uint64_t unk210;  // 210
-    uint64_t unk218;  // 218
-    uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
-    uint64_t unk230;  // 230
-    uint64_t unk238;  // 238
-    uint64_t unk240;  // 240
-    uint64_t unk248;  // 248
-    uint64_t unk250;  // 250
-    uint64_t unk258;  // 258
-    uint64_t unk260;  // 260
-    uint64_t unk268;  // 268
-    uint64_t unk270;  // 270
-    uint64_t unk278;  // 278
-    uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
-    uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    uint64_t unk2B0;  // 2B0
-    uint64_t unk2B8;  // 2B8
-    uint64_t unk2C0;  // 2C0
-    uint64_t unk2C8;  // 2C8
-    uint64_t unk2D0;  // 2D0
-    uint64_t unk2D8;  // 2D8
-    uint64_t unk2E0;  // 2E0
-    uint64_t unk2E8;  // 2E8
-    uint64_t unk2F0;  // 2F0
-    uint64_t unk2F8;  // 2F8
-    uint64_t unk300;  // 300
-    uint64_t unk308;  // 308
-    uint64_t unk310;  // 310
-    uint64_t unk318;  // 318
-    uint64_t unk320;  // 320
-    uint64_t unk328;  // 328
-    uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
-    uint64_t unk340;  // 340
-    uint64_t unk348;  // 348
-    uint64_t unk350;  // 350
-    uint64_t unk358;  // 358
-    uint64_t unk360;  // 360
-    uint64_t unk368;  // 368
-    uint64_t unk370;  // 370
-    uint64_t unk378;  // 378
-    uint64_t unk380;  // 380
-    uint64_t unk388;  // 388
-    uint64_t unk390;  // 390
-    uint64_t unk398;  // 398
-    uint64_t unk3A0;  // 3A0
-    uint64_t unk3A8;  // 3A8
-    uint64_t unk3B0;  // 3B0
-    uint64_t unk3B8;  // 3B8
-    uint64_t unk3C0;  // 3C0
-    uint64_t unk3C8;  // 3C8
-    uint64_t unk3D0;  // 3D0
-    uint64_t unk3D8;  // 3D8
-    uint64_t unk3E0;  // 3E0
-    uint64_t unk3E8;  // 3E8
-    uint64_t unk3F0;  // 3F0
-    uint64_t unk3F8;  // 3F8
-    uint64_t unk400;  // 400
-    uint64_t unk408;  // 408
-    uint64_t unk410;  // 410
-    uint64_t unk418;  // 418
-    uint64_t unk420;  // 420
-    uint64_t unk428;  // 428
-    uint64_t unk430;  // 430
-    uint64_t unk438;  // 438
-    uint64_t unk440;  // 440
-    uint64_t unk448;  // 448
-    uint64_t unk450;  // 450
-    uint64_t unk458;  // 458
-    uint64_t unk460;  // 460
-    uint64_t unk468;  // 468
-    uint64_t unk470;  // 470
-    uint64_t unk478;  // 478
-    uint64_t unk480;  // 480
-    uint64_t unk488;  // 488
-    uint64_t unk490;  // 490
-    uint64_t unk498;  // 498
-    uint64_t unk4A0;  // 4A0
-    uint64_t unk4A8;  // 4A8
-    uint64_t unk4B0;  // 4B0
-    uint64_t unk4B8;  // 4B8
-    uint64_t unk4C0;  // 4C0
-    uint64_t unk4C8;  // 4C8
-    uint64_t unk4D0;  // 4D0
-    uint64_t unk4D8;  // 4D8
-    uint64_t unk4E0;  // 4E0
-    uint64_t unk4E8;  // 4E8
-    uint64_t unk4F0;  // 4F0
-    uint64_t unk4F8;  // 4F8
-    uint64_t unk500;  // 500
-    uint64_t unk508;  // 508
-    uint64_t unk510;  // 510
-    uint64_t unk518;  // 518
-    uint64_t unk520;  // 520
-    uint64_t unk528;  // 528
-    uint64_t unk530;  // 530
-    uint64_t unk538;  // 538
-    uint64_t unk540;  // 540
-    uint64_t unk548;  // 548
-    uint64_t unk550;  // 550
-    uint64_t unk558;  // 558
-    uint64_t unk560;  // 560
-    uint64_t unk568;  // 568
-    uint64_t unk570;  // 570
-    uint64_t unk578;  // 578
-    uint64_t unk580;  // 580
-    uint64_t unk588;  // 588
-    uint64_t unk590;  // 590
-    uint64_t unk598;  // 598
-    uint64_t unk5A0;  // 5A0
-    uint64_t unk5A8;  // 5A8
-    uint64_t unk5B0;  // 5B0
-    uint64_t unk5B8;  // 5B8
-    uint64_t unk5C0;  // 5C0
-    uint64_t unk5C8;  // 5C8
-    uint64_t unk5D0;  // 5D0
-    uint64_t unk5D8;  // 5D8
-    uint64_t unk5E0;  // 5E0
-    uint64_t unk5E8;  // 5E8
-    uint64_t unk5F0;  // 5F0
-    uint64_t unk5F8;  // 5F8
-    uint64_t unk600;  // 600
-    uint64_t unk608;  // 608
-    uint64_t unk610;  // 610
-    uint64_t unk618;  // 618
-    uint64_t unk620;  // 620
-    uint64_t unk628;  // 628
-    uint64_t unk630;  // 630
-    uint64_t unk638;  // 638
-    uint64_t unk640;  // 640
-    uint64_t unk648;  // 648
-    uint64_t unk650;  // 650
-    uint64_t unk658;  // 658
-    uint64_t unk660;  // 660
-    uint64_t unk668;  // 668
-    uint64_t unk670;  // 670
-    uint64_t unk678;  // 678
-    uint64_t unk680;  // 680
-    uint64_t unk688;  // 688
-    uint64_t unk690;  // 690
-    uint64_t unk698;  // 698
-    uint64_t unk6A0;  // 6A0
-    uint64_t unk6A8;  // 6A8
-    uint64_t unk6B0;  // 6B0
-    uint64_t unk6B8;  // 6B8
-    uint32_t unk6C0;  // 6C0
-    uint32_t handle;  // 6C4
-
-    Handle_1404de7f0 PlayerCharacter_QCommandWaitMarker();
-};
-
-Handle_1404de7f0 Object_1404de7f0::PlayerCharacter_QCommandWaitMarker()
-{
-    return Handle_1404de7f0(handle);
-}
-}   // namespace f4m_1404de7f0
-
 // @f4 0x1404de820
 // `anonymous namespace'::GetItemCountFunctor::QCount   tesconditionfunctions.cpp:1459
 namespace f4m_1404de830 {
@@ -28085,60 +27732,6 @@ void* TESIdleManager_QCurrentActionData()
     return TESIdleManager_pCurrentActionData;
 }
 }   // namespace f4m_1404de840
-
-// @f4 0x1404de860
-// PlayerCharacter::QCurrentAlchemyIsPoison   playercharacter.h:634
-namespace f4m_1404de870 {
-struct Flags
-{
-	char pad00[0xdff];
-	unsigned char ucLow : 3;
-	unsigned char ucField : 1;
-};
-
-bool PlayerCharacter_QCurrentAlchemyIsPoison(const Flags* apThis)
-{
-	return apThis->ucField;
-}
-}   // namespace f4m_1404de870
-
-// @f4 0x1404de880
-// ActorState::QGunSighted   actorstate.h:139
-namespace f4m_1404de890 {
-// Reasoned: whether the 4-bit mode in bits 14-17 of the flags at 0x0c is 6 or 8.
-struct FUN_1404de890_Object
-{
-    bool ActorState_QGunSighted() const;
-
-    uint8_t  unk00[0xc];
-    uint32_t unkLow : 14; // 0x0c
-    uint32_t mode : 4;    // bits 14-17
-    uint32_t unkHigh : 14;
-};
-
-bool FUN_1404de890_Object::ActorState_QGunSighted() const
-{
-    return mode == 6 || mode == 8;
-}
-}   // namespace f4m_1404de890
-
-// @f4 0x1404de8a0
-// ActorState::QGunState   actorstate.h:134
-namespace f4m_1404de8b0 {
-// An object with packed flags at +0xc.  src: reasoned name
-struct Flags {
-    char unknown000[0xc];
-    uint32_t bits;
-
-    uint32_t ActorState_QGunState() const;
-};
-
-// The 4-bit field at bit 14.
-uint32_t Flags::ActorState_QGunState() const
-{
-    return (bits >> 14) & 15;
-}
-}   // namespace f4m_1404de8b0
 
 // @f4 0x1404de9a0
 // Actor::QNoBleedoutRecovery   actor.h:738

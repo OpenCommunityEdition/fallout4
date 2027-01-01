@@ -29,3 +29,8 @@ template BSTArray<BSScript::Internal::ReadableStringTable::StringEntry, BSScrapA
 template BSTDefaultScrapScatterTable<BSFixedString, BSTSmartPointer<BSScript::ObjectTypeInfo, ::BSTSmartPointerIntrusiveRefCount>>::BSTDefaultScrapScatterTable();
 template BSTDefaultScrapScatterTable<BSFixedString, BSTSmartPointer<BSScript::Internal::ReadableTypeTable::SaveTypeInfo, ::BSTSmartPointerIntrusiveRefCount>>::BSTDefaultScrapScatterTable();
 template BSTDefaultScrapScatterTable<BSFixedString, BSTSmartPointer<BSScript::StructTypeInfo, ::BSTSmartPointerIntrusiveRefCount>>::BSTDefaultScrapScatterTable();
+template BSTObjectArena<BSScript::Internal::ReadableStringTable::StringTableScrapPage, BSTObjectArenaScrapAlloc, 1>::BSTObjectArena();
+
+#ifdef BETAVERSION
+template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTSmartPointer<BSScript::Internal::ReadableTypeTable::SaveTypeInfo, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSScript::Internal::ReadableTypeTable::SaveTypeInfo, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BSFixedString const &, BSTSmartPointer<BSScript::Internal::ReadableTypeTable::SaveTypeInfo, ::BSTSmartPointerIntrusiveRefCount> const &)>(void (&)(BSFixedString const &, BSTSmartPointer<BSScript::Internal::ReadableTypeTable::SaveTypeInfo, ::BSTSmartPointerIntrusiveRefCount> const &), bool);
+#endif

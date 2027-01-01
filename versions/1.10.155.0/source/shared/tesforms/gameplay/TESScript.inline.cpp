@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TESScript.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) SCRIPT_REFERENCED_OBJECT;
 class __declspec(dllexport) BSCriticalSection;
 class __declspec(dllexport) TESQuest;
 

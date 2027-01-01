@@ -57,6 +57,8 @@ template void hkEnum<hkbProjectAssetManager::AssetManagementMode, signed char>::
 template void hkRefPtr<hkbAssetLoader>::operator=(hkbAssetLoader *);
 template void hkRefPtr<hkbScriptAssetLoader>::operator=(hkbScriptAssetLoader *);
 template hkBool hkEnum<hkbProjectAssetManager::AssetManagementMode, signed char>::operator==(hkbProjectAssetManager::AssetManagementMode) const;
+template hkbAssetLoader * hkRefPtr<hkbAssetLoader>::operator->() const;
+template hkbScriptAssetLoader * hkRefPtr<hkbScriptAssetLoader>::operator->() const;
 template hkbProjectAssetManager::AnimationBindingSetInfo * hkPointerMapCast<hkbProjectAssetManager::AnimationBindingSetInfo *, unsigned __int64>::LoadCast(unsigned __int64);
 template hkbAnimationBindingSet const * hkPointerMapCast<hkbAnimationBindingSet const *, unsigned __int64>::LoadCast(unsigned __int64);
 template unsigned __int64 hkPointerMapCast<hkbProjectAssetManager::AnimationBindingSetInfo *, unsigned __int64>::StoreCast(hkbProjectAssetManager::AnimationBindingSetInfo *);
@@ -123,6 +125,7 @@ template hkbAssetLoader * hkRefPtr<hkbAssetLoader>::val() const;
 template hkbScriptAssetLoader * hkRefPtr<hkbScriptAssetLoader>::val() const;
 
 #ifdef BETAVERSION
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
 template hkArray<hkbUtils::NodeBehaviorPair, hkContainerHeapAllocator>::hkArray();
 template hkPointerMap<void *, int, hkContainerHeapAllocator>::hkPointerMap();
 template hkArray<hkbUtils::NodeBehaviorPair, hkContainerHeapAllocator>::~hkArray();

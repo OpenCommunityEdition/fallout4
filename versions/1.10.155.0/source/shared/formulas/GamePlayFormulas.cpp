@@ -1,4 +1,14 @@
+#include <math.h>
+#include <stdlib.h>
+#include <string.h>
+#include "bsmain/setting.h"
 #include "shared/misc/xgamesetting.h"
+
+extern SettingT<GameSettingCollection> fRechargeGoldMult;
+extern SettingT<GameSettingCollection> fPotionMortPestleMult;
+extern SettingT<GameSettingCollection> fPickpocketSkillUsesCurve;
+extern SettingT<GameSettingCollection> fAlchemySkillFactor;
+extern SettingT<GameSettingCollection> fAlchemyIngredientInitMult;
 
 SettingT<GameSettingCollection> fBSUnitsPerFoot("fBSUnitsPerFoot", 22.0f);
 SettingT<GameSettingCollection> iActorLuckSkillBase("iActorLuckSkillBase", -20);
@@ -423,6 +433,19 @@ SettingT<GameSettingCollection> fMoveFlyRunMult("fMoveFlyRunMult", 20.0f);
 SettingT<GameSettingCollection> fMoveCharRunBase("fMoveCharRunBase", 370.0f);
 SettingT<GameSettingCollection> fMoveSprintMult("fMoveSprintMult", 1.3f);
 SettingT<GameSettingCollection> fSprintEncumbranceMult("fSprintEncumbranceMult", 1.0f);
+
+namespace GamePlayFormulas {
+
+int BuyRecharge(float afMaxCharge, float afCurrentCharge) {
+    return static_cast<int>((afMaxCharge - afCurrentCharge) * fRechargeGoldMult.Float());
+}
+
+float CalculatePotionStrength(float afMortorQuality, float afChance) {
+    return fPotionMortPestleMult.Float() * afMortorQuality + afChance;
+}
+
+}  // namespace GamePlayFormulas
+
 SettingT<GameSettingCollection> fImpactShaderMaxDistance("fImpactShaderMaxDistance", 5000.0f);
 SettingT<GameSettingCollection> fImpactShaderMinMagnitude("fImpactShaderMinMagnitude", 0.1f);
 SettingT<GameSettingCollection> fImpactShaderMaxMagnitude("fImpactShaderMaxMagnitude", 5.0f);
@@ -525,6 +548,15 @@ SettingT<GameSettingCollection> fEnchantingSkillCostScale("fEnchantingSkillCostS
 SettingT<GameSettingCollection> fEnchantingCostExponent("fEnchantingCostExponent", 1.1f);
 SettingT<GameSettingCollection> fAlchemyIngredientInitMult("fAlchemyIngredientInitMult", 4.0f);
 SettingT<GameSettingCollection> fAlchemySkillFactor("fAlchemySkillFactor", 2.0f);
+
+namespace GamePlayFormulas {
+
+float CalculateAlchemyPower(float afAlchemySkill) {
+    return fAlchemyIngredientInitMult.Float() * (1.0f + (fAlchemySkillFactor.Float() - 1.0f) * (0.01f *afAlchemySkill));
+}
+
+}  // namespace GamePlayFormulas
+
 SettingT<GameSettingCollection> fSmithingWeaponMax("fSmithingWeaponMax", 10.0f);
 SettingT<GameSettingCollection> fSmithingArmorMax("fSmithingArmorMax", 10.0f);
 SettingT<GameSettingCollection> fSprintActionPointsWeightBase("fSprintActionPointsWeightBase", 1.0f);
@@ -532,6 +564,15 @@ SettingT<GameSettingCollection> fSprintActionPointsWeightMult("fSprintActionPoin
 SettingT<GameSettingCollection> fSprintActionPointsEndBase("fSprintActionPointsEndBase", 1.0f);
 SettingT<GameSettingCollection> fSprintActionPointsEndMult("fSprintActionPointsEndMult", 0.0f);
 SettingT<GameSettingCollection> fPickpocketSkillUsesCurve("fPickpocketSkillUsesCurve", 1.0f);
+
+namespace GamePlayFormulas {
+
+float CalcPickpocketSkillUse(float afItemValue) {
+    return powf(afItemValue, fPickpocketSkillUsesCurve.Float());
+}
+
+}  // namespace GamePlayFormulas
+
 SettingT<GameSettingCollection> fVATSCriticalChargeMult("fVATSCriticalChargeMult", 1.5f);
 SettingT<GameSettingCollection> fVATSCriticalChargeBase("fVATSCriticalChargeBase", 5.0f);
 SettingT<GameSettingCollection> fVATSCriticalChargeBonusMult("fVATSCriticalChargeBonusMult", 1.0f);

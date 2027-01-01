@@ -28,7 +28,9 @@ template Scaleform::ArrayData<Scaleform::GFx::TextKeyMap::KeyMapEntry, Scaleform
 template Scaleform::ArrayDataBase<Scaleform::GFx::TextKeyMap::KeyMapEntry, Scaleform::AllocatorGH<Scaleform::GFx::TextKeyMap::KeyMapEntry, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase();
 template Scaleform::GFx::ResourcePtr<Scaleform::GFx::FontResource>::~ResourcePtr();
 template Scaleform::GFx::TextKeyMap::KeyMapEntry const & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::TextKeyMap::KeyMapEntry, Scaleform::AllocatorGH<Scaleform::GFx::TextKeyMap::KeyMapEntry, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64) const;
+template void Scaleform::ConstructorMov<Scaleform::GFx::TextKeyMap::KeyMapEntry>::Construct(void *);
 template void Scaleform::ConstructorMov<Scaleform::GFx::TextKeyMap::KeyMapEntry>::Construct(void *, Scaleform::GFx::TextKeyMap::KeyMapEntry const &);
+template void Scaleform::ConstructorMov<Scaleform::GFx::TextKeyMap::KeyMapEntry>::ConstructArray(void *, unsigned __int64);
 template void Scaleform::ConstructorMov<Scaleform::GFx::TextKeyMap::KeyMapEntry>::CopyArrayBackward(Scaleform::GFx::TextKeyMap::KeyMapEntry *, Scaleform::GFx::TextKeyMap::KeyMapEntry const *, unsigned __int64);
 template void Scaleform::ConstructorMov<Scaleform::GFx::TextKeyMap::KeyMapEntry>::Destruct(Scaleform::GFx::TextKeyMap::KeyMapEntry *);
 template void Scaleform::ConstructorMov<Scaleform::GFx::TextKeyMap::KeyMapEntry>::DestructArray(Scaleform::GFx::TextKeyMap::KeyMapEntry *, unsigned __int64);
@@ -37,5 +39,6 @@ template unsigned __int64 Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::G
 template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::TextKeyMap::KeyMapEntry, Scaleform::AllocatorGH<Scaleform::GFx::TextKeyMap::KeyMapEntry, 2>, Scaleform::ArrayDefaultPolicy>>::InsertAt(unsigned __int64, Scaleform::GFx::TextKeyMap::KeyMapEntry const &);
 template bool Scaleform::ConstructorMov<Scaleform::GFx::TextKeyMap::KeyMapEntry>::IsMovable();
 template void Scaleform::ArrayDataBase<Scaleform::GFx::TextKeyMap::KeyMapEntry, Scaleform::AllocatorGH<Scaleform::GFx::TextKeyMap::KeyMapEntry, 2>, Scaleform::ArrayDefaultPolicy>::Reserve(void const *, unsigned __int64);
+template void Scaleform::ArrayData<Scaleform::GFx::TextKeyMap::KeyMapEntry, Scaleform::AllocatorGH<Scaleform::GFx::TextKeyMap::KeyMapEntry, 2>, Scaleform::ArrayDefaultPolicy>::Resize(unsigned __int64);
 template void Scaleform::ArrayDataBase<Scaleform::GFx::TextKeyMap::KeyMapEntry, Scaleform::AllocatorGH<Scaleform::GFx::TextKeyMap::KeyMapEntry, 2>, Scaleform::ArrayDefaultPolicy>::ResizeNoConstruct(void const *, unsigned __int64);
 template void Scaleform::GFx::ResourcePtr<Scaleform::GFx::FontResource>::SetFromHandle(Scaleform::GFx::ResourceHandle const &);

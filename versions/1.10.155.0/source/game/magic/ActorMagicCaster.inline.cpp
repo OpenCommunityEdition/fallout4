@@ -65,6 +65,7 @@ template BSTArray<MagicSystem::CastingSource, BSTSmallArrayHeapAllocator<4>>::~B
 template NiPointer<BGSArtObjectCloneTask>::~NiPointer();
 template MagicSystem::CastingSource & BSTArray<MagicSystem::CastingSource, BSTSmallArrayHeapAllocator<4>>::operator[](unsigned int);
 template MagicSystem::CastingSource const & BSTArray<MagicSystem::CastingSource, BSTSmallArrayHeapAllocator<4>>::operator[](unsigned int) const;
+template BSLight * NiPointer<BSLight>::operator->() const;
 template bool ArrayEqualFunctor<MagicSystem::CastingSource, MagicSystem::CastingSource>::operator()(MagicSystem::CastingSource const &, MagicSystem::CastingSource const &) const;
 template BSTAnimationGraphDataChannel<Actor, float, ::ActorWardHealthChannel> * BSTSmartPointerIntrusiveRefCount<BSTAnimationGraphDataChannel<Actor, float, ::ActorWardHealthChannel>>::Acquire(BSTAnimationGraphDataChannel<Actor, float, ::ActorWardHealthChannel> *);
 template unsigned int BSTArray<MagicSystem::CastingSource, BSTSmallArrayHeapAllocator<4>>::Add(MagicSystem::CastingSource const &);

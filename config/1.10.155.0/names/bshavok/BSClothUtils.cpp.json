@@ -1,6 +1,5 @@
 {
 "2": {
-"??0?$hkBitFieldBase@U?$hkBitFieldStorage@V?$hkArray@IUhkContainerHeapAllocator@@@@@f4m_141db1540@@@f4m_141db1540@@QEAA@AEBV01@@Z": "??0?$hkBitFieldBase@U?$hkBitFieldStorage@V?$hkArray@IUhkContainerHeapAllocator@@@@@@@@QEAA@AEBV0@@Z",
 "??0BSFixedString@f4m_141db0420@@QEAA@AEBV01@@Z": "??0BSFixedString@@QEAA@AEBV0@@Z",
 "??0BSTransformSet@BSClothUtils@f4m_141dab3f0@@QEAA@AEAVNiAVObject@2@AEBVhkaSkeleton@2@AEBV?$hkArray@GUhkContainerHeapAllocator@@@@PEBDPEAVhclClothInstance@2@AEBVNiTransform@@AEBVBSFixedString@@@Z": "??0BSTransformSet@BSClothUtils@@QEAA@AEAVNiAVObject@@AEBVhkaSkeleton@@AEBV?$hkArray@GUhkContainerHeapAllocator@@@@PEBDPEAVhclClothInstance@@AEBVNiTransform@@AEBVBSFixedString@@@Z",
 "??0TransformTracker@hclTransformSetUsage@f4m_141db1870@@QEAA@AEBU012@@Z": "??0TransformTracker@hclTransformSetUsage@@QEAA@AEBU01@@Z",
@@ -103,7 +102,6 @@
 "10": {
 "??0BSInstantiationUtil@BSClothUtils@f4m_141dab330@@QEAA@PEAVNiAVObject@2@AEAUBSInstantiationInput@12@AEAUhclInstantiationOutput@2@@Z": "??0BSInstantiationUtil@BSClothUtils@@QEAA@PEAVNiAVObject@@AEAUBSInstantiationInput@1@AEAUhclInstantiationOutput@@@Z",
 "??0hclTransformSetUsage@f4m_141db1bd0@@QEAA@XZ": "??0hclTransformSetUsage@@QEAA@XZ",
-"??0hkBitField@f4m_141db1d50@@QEAA@AEBV01@@Z": "??0hkBitField@@QEAA@AEBV0@@Z",
 "??1TransformTracker@hclTransformSetUsage@f4m_141db1bd0@@QEAA@XZ": "??1TransformTracker@hclTransformSetUsage@@QEAA@XZ",
 "??1TransformTracker@hclTransformSetUsage@f4m_141db22b0@@QEAA@XZ": "??1TransformTracker@hclTransformSetUsage@@QEAA@XZ",
 "??1hclTransformSetUsage@f4m_141db22b0@@QEAA@XZ": "??1hclTransformSetUsage@@QEAA@XZ",
@@ -244,7 +242,6 @@
 "?ScrapHeap_Deallocate@f4m_141daf630@@YAXPEAVScrapHeap@1@PEAX@Z": "?Deallocate@ScrapHeap@@QEAAXPEAX@Z",
 "?SetFlag@BSShaderProperty@f4m_141daf630@@QEAAXI_N@Z": "?SetFlag@BSShaderProperty@@QEAAXI_N@Z",
 "?Teleport@BSTransformSet@BSClothUtils@f4m_141dad380@@QEAAXAEBVhkQsTransformf@@PEBVhkBitField@3@@Z": "?Teleport@BSTransformSet@BSClothUtils@@QEAAXAEBVhkQsTransformf@@PEBVhkBitField@@@Z",
-"?_reserve@hkArrayUtil@f4m_141db1d50@@SA?AUhkResult@2@AEAVhkMemoryAllocator@2@PEAXHH@Z": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
 "?atexit_f@f4m_142af7f70@@YAHP6AXXZ@Z": "atexit",
 "?bhkConvert_init_fBS2HkScaleSC@f4m_142af81e0@@YAXXZ": "bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''",
 "?bhkConvert_init_vBS2HkScaleSC@f4m_142af8350@@YAXXZ": "bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''",
@@ -258,15 +255,11 @@
 "?fillInitialBuffers@BSTriShapeBuffer@BSClothUtils@f4m_141db3910@@IEAAXXZ": "?fillInitialBuffers@BSTriShapeBuffer@BSClothUtils@@IEAAXXZ",
 "?getSimulationInfo@hclSimClothInstance@f4m_141dad380@@QEBAAEBUOverridableSimulationInfo@hclSimClothData@2@XZ": "?getSimulationInfo@hclSimClothInstance@@QEBAAEBUOverridableSimulationInfo@hclSimClothData@@XZ",
 "?hclBuffer_ctor@f4m_141db1640@@YAXPEAUObject@1@@Z": "??0hclBuffer@@QEAA@XZ",
-"?hclBuffer_notifyActive@f4m_141db3e50@@YAPEAUArg1@1@PEAXPEAU21@@Z": "?notifyActive@hclBuffer@@UEAA?AUhkResult@@XZ",
-"?hclBuffer_notifyInactive@f4m_141db4510@@YAPEAUArg1@1@PEAXPEAU21@@Z": "?notifyInactive@hclBuffer@@UEAA?AUhkResult@@XZ",
 "?hclCharacterUtils_teleport@f4m_141daafc0@@YAXPEAUNode@1@PEAX1PEAUBounds@1@E@Z": "?teleport@hclCharacterUtils@@SAXPEAVhclClothInstance@@AEBVhkQsTransformf@@1AEAV3@VhkBool@@@Z",
 "?hclInstantiationUtil_instantiateBuffers@f4m_141dab3c0@@YAXPEAX@Z": "?instantiateBuffers@hclInstantiationUtil@@QEAAXXZ",
 "?hclTransformSetUsage_clear@StatisticsTable@f4m_141db3560@@QEAAXXZ": "?clear@hclTransformSetUsage@@QEAAXXZ",
 "?hclTransformSet_getDebugDisplayTransform@f4m_141db3d90@@YAXPEAVhclTransformSet@1@PEAT__m128@@@Z": "?getDebugDisplayTransform@hclTransformSet@@UEBAXAEAVhkQsTransformf@@@Z",
-"?hclTransformSet_notifyEndAccess@f4m_141db4500@@YAPEAUArg1@1@PEAXPEAU21@@Z": "?notifyEndAccess@hclTransformSet@@UEAA?AUhkResult@@XZ",
 "?hkBitFieldImpl_inplaceBitwiseOp@f4m_141db0590@@YAXAEAUhkBitFieldStorage@1@AEBU21@P6AIII@Z@Z": "hkBitFieldImpl::inplaceBitwiseOp<hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> >,hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> >,unsigned int (__cdecl*)(unsigned int,unsigned int)>",
-"?hkContainerHeapAllocator_s_alloc@f4m_141db1d50@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkContainerHeapAllocator_s_alloc@f4m_141db22b0@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkMatrix4UtilAlgo_invert@f4m_141db3e20@@YAXPEAX@Z": "?invert@__hkMatrix4UtilAlgo@@YA?AUhkResult@@AEAVhkMatrix4f@@AEBVhkSimdFloat32@@@Z",
 "?hkMatrix4UtilImpl_invert@f4m_141db3e20@@YAPEAXPEAX@Z": "?invert@?$hkMatrix4UtilImpl@M@@SA?AUhkResult@@AEAVhkMatrix4f@@AEBVhkSimdFloat32@@@Z",

@@ -47,7 +47,6 @@
 "?MemoryManager_Deallocate@f4m_1402650e0@@YAXPEAUMemoryManager@1@PEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_140263af0@@YAX_J0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?MemoryManager_UpdateInitState@f4m_1402650e0@@YAXPEAUMemoryManager@1@PEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?NVFlex_DebrisInstanceGroup_QEmpty@Object_1402655d0@f4m_1402655d0@@QEAA_NXZ": "?QEmpty@DebrisInstanceGroup@NVFlex@@QEBA_NXZ",
 "?NVFlex_DebrisInstanceManager_RemoveDebrisInstance@f4m_140264050@@YAX_K0@Z": "?RemoveDebrisInstance@DebrisInstanceManager@NVFlex@@QEAAXPEAVNiAVObject@@@Z",
 "?NVFlex_DebrisInstanceManager_Reset@DebrisInstanceManager@f4m_140263c60@@QEAAXXZ": "?Reset@DebrisInstanceManager@NVFlex@@QEAAXXZ",
 "?NVFlex_DebrisInstanceManager_ctor@f4m_140263af0@@YA_J_J00E@Z": "??0DebrisInstanceManager@NVFlex@@QEAA@XZ",

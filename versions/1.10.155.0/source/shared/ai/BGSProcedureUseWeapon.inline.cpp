@@ -3,6 +3,7 @@
 class __declspec(dllexport) BGSProcedureUseWeapon;
 class __declspec(dllexport) EquippedItem;
 class __declspec(dllexport) BGSEquipIndex;
+class __declspec(dllexport) ActorState;
 
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
@@ -17,6 +18,7 @@ class __declspec(dllexport) BGSEquipIndex;
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
+#include "game/ai/actorstate.h"
 #include "game/ai/aiprocess.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/bgsattackdata.h"

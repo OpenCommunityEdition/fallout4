@@ -414,24 +414,6 @@ uint32_t BSTArray_Add(Item34Array* array, const Item34& item)
 }
 }   // namespace f4m_14256b6b0
 
-// @f4 0x14256b750
-// BSTArray<MovementErrorFrame,BSTArrayHeapAllocator>::Add   bstarray.inl:584
-namespace f4m_14256b760 {
-extern void BSTArray_ConstructItems(uint8_t*, uint32_t, uint32_t, const void*);
-
-// src: REASONED adds a slot, copies one entry into it on success, and returns the index.
-uint32_t InsertHeapArrayValueOfSize34(uint8_t* fields, const void* value) {
-    BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> callback(heap);
-    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
-    uint32_t index = entries->AddUninitialized(callback, heap->capacity, 0x34);
-    if (index != UINT32_MAX) {
-        BSTArray_ConstructItems(fields, index, 1, value);
-    }
-    return index;
-}
-}   // namespace f4m_14256b760
-
 // @f4 0x14256b830
 // BSTArray<MovementErrorFrame,BSTArrayHeapAllocator>::ConstructDefaultItems   bstarray.inl:1313
 namespace f4m_14256b840 {
@@ -465,28 +447,3 @@ void BSTArray<MovementErrorFrame, BSTArrayHeapAllocator>::ConstructDefaultItems(
         new (next) MovementErrorFrame;
 }
 }   // namespace f4m_14256b840
-
-// @f4 0x14256b990
-// MovementErrorFrame::GetErrorDelta   movementerror.h:173
-namespace f4m_14256b9a0 {
-struct Vec3_14256b9a0 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Src_14256b9a0 {
-    Vec3_14256b9a0 pos;
-    Vec3_14256b9a0 offset;
-};
-
-extern "C" void MovementErrorFrame_GetErrorDelta(Src_14256b9a0* self, Vec3_14256b9a0* out)
-{
-    out->x = self->pos.x;
-    out->y = self->pos.y;
-    out->z = self->pos.z;
-    out->x -= self->offset.x;
-    out->y -= self->offset.y;
-    out->z -= self->offset.z;
-}
-}   // namespace f4m_14256b9a0

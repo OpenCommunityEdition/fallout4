@@ -58,6 +58,7 @@ template BSTSingletonSDMOpStaticBuffer<GameScript::TimerEventHandler>::~BSTSingl
 template BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
 template BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount> const &);
 template BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount>::operator=(GameScript::Internal::ScriptTimer *);
+template bool BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
 template bool BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount>::operator==(GameScript::Internal::ScriptTimer const *) const;
 template bool BSTArrayConstIterator<GameScript::TimerEventHandler::WaitingTimer>::operator!=(BSTArrayConstIterator<GameScript::TimerEventHandler::WaitingTimer> const &) const;
 template bool BSTArrayConstIterator<BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount>>::operator!=(BSTArrayConstIterator<BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount>> const &) const;
@@ -65,6 +66,11 @@ template bool BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPoint
 template GameScript::TimerEventHandler::WaitingTimer & BSTArray<GameScript::TimerEventHandler::WaitingTimer, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount> & BSTArray<BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount> const & BSTArray<BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template GameScript::Internal::ScriptTimer * BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template GameScript::TimerEventHandler::WaitingTimer const & BSTArrayConstIterator<GameScript::TimerEventHandler::WaitingTimer>::operator*() const;
+template BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount> const & BSTArrayConstIterator<BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount>>::operator*() const;
+template BSTArrayConstIterator<GameScript::TimerEventHandler::WaitingTimer> & BSTArrayConstIterator<GameScript::TimerEventHandler::WaitingTimer>::operator++();
+template BSTArrayConstIterator<BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount>> & BSTArrayConstIterator<BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount>>::operator++();
 template bool ArrayEqualFunctor<BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount>>::operator()(BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount> const &, BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount> const &) const;
 template BSContainer::ForEachResult std::_Func_class<BSContainer::ForEachResult, unsigned int, float, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::operator()(unsigned int, float) const;
 template GameScript::Internal::ScriptTimer * BSTSmartPointerIntrusiveRefCount<GameScript::Internal::ScriptTimer>::Acquire(GameScript::Internal::ScriptTimer *);

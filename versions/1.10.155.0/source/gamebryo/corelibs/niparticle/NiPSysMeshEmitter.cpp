@@ -72,6 +72,18 @@ float NiPSysMeshEmitter::QRadiusMultiplier() {
     return 1.0f;
 }
 
+bool NiPSysMeshEmitter::EmitFromVertex(BSTriShape *apTriShape, NiPoint3 &arPoint3, NiPoint3 &arPoint32) {
+    return true;
+}
+
+bool NiPSysMeshEmitter::EmitFromEdge(BSTriShape *apTriShape, NiPoint3 &arPoint3, NiPoint3 &arPoint32) {
+    return true;
+}
+
+bool NiPSysMeshEmitter::EmitFromSkinnedEdge(BSTriShape *apTriShape, NiPoint3 &arPoint3, NiPoint3 &arPoint32) {
+    return true;
+}
+
 namespace CreateNS_NiPSysMeshEmitter {
 
 NiObject * Create() {

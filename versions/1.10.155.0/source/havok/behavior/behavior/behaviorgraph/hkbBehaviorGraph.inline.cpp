@@ -3,6 +3,7 @@
 class __declspec(dllexport) hkbEvent;
 class __declspec(dllexport) hkbNodeInternalStateInfo;
 class __declspec(dllexport) hkbVariableValueSet;
+class __declspec(dllexport) hkDisableError;
 class __declspec(dllexport) hkPseudoRandomGenerator;
 class __declspec(dllexport) hkaDefaultAnimationControl;
 class __declspec(dllexport) hkbBehaviorGraph;
@@ -19,6 +20,7 @@ class __declspec(dllexport) hkbStateMachine;
 #ifdef BETAVERSION
 class __declspec(dllexport) hkbEventBase;
 struct __declspec(dllexport) hkbNodeChildInfo;
+class __declspec(dllexport) hkbGeneratorSyncInfo;
 class __declspec(dllexport) hkaAnimationControl;
 class __declspec(dllexport) hkbBehaviorReferenceGenerator;
 #endif
@@ -33,6 +35,7 @@ class __declspec(dllexport) hkbBehaviorReferenceGenerator;
 #include "havok/common/base/container/pointermap/hklocalpointermap.h"
 #include "havok/common/base/container/stringmap/hkstringmap.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/system/error/hkerror.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hkrefvariant.h"
 #include "havok/common/base/types/hktrait.h"
@@ -62,6 +65,7 @@ class __declspec(dllexport) hkbBehaviorReferenceGenerator;
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "havok/common/base/container/pointermap/hkmap.h"
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
 #include "havok/common/base/object/hkreferencedobject.h"
@@ -247,6 +251,8 @@ template hkbNodeChildInfo const & hkArrayBase<hkbNodeChildInfo>::operator[](int)
 template hkRefPtr<hkbNodeInternalStateInfo> const & hkArrayBase<hkRefPtr<hkbNodeInternalStateInfo>>::operator[](int) const;
 template hkbGeneratorOutput const *& hkFixedArray<hkbGeneratorOutput const *>::operator[](int);
 template hkPadSpu<hkbGeneratorOutput const **>::operator hkbGeneratorOutput const **() const;
+template hkbBehaviorGraphData * hkRefPtr<hkbBehaviorGraphData>::operator->() const;
+template hkbReferencedGeneratorSyncInfo * hkRefPtr<hkbReferencedGeneratorSyncInfo>::operator->() const;
 template hkbBehaviorGraph * hkPointerMapCast<hkbBehaviorGraph *, unsigned __int64>::LoadCast(unsigned __int64);
 template hkbGeneratorOutput * hkPointerMapCast<hkbGeneratorOutput *, unsigned __int64>::LoadCast(unsigned __int64);
 template hkbNode * hkPointerMapCast<hkbNode *, unsigned __int64>::LoadCast(unsigned __int64);
@@ -392,6 +398,9 @@ template hkBool hkLocalArray<hkbNode *>::wasReallocated() const;
 template hkBool hkLocalArray<hkbStateListener *>::wasReallocated() const;
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+int (*phkMath_countBitsSet)(unsigned int) = &hkMath::countBitsSet;
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
 template unsigned __int64 hkPointerMap<unsigned short, hkbStateMachine *, hkContainerHeapAllocator>::StoreCast<unsigned short>(unsigned short);
 template unsigned __int64 hkPointerMap<int, hkArray<int, hkContainerHeapAllocator> *, hkContainerHeapAllocator>::StoreCast<int>(int);
 template unsigned __int64 hkPointerMap<int, hkArray<int, hkContainerHeapAllocator> *, hkContainerHeapAllocator>::StoreCast<hkArray<int, hkContainerHeapAllocator> *>(hkArray<int, hkContainerHeapAllocator> *);
@@ -435,6 +444,7 @@ template hkbBehaviorGraph::StateMachineInfo & hkArrayBase<hkbBehaviorGraph::Stat
 template float & hkFixedArray<float>::operator[](int);
 template hkPadSpu<float *>::operator float *() const;
 template hkRefPtr<hkaAnimationBinding const>::operator hkaAnimationBinding const *() const;
+template hkbBehaviorGraph::GlobalTransitionData * hkRefPtr<hkbBehaviorGraph::GlobalTransitionData>::operator->() const;
 template unsigned __int64 hkPointerMapCast<unsigned short, unsigned __int64>::StoreCast(unsigned short);
 template unsigned __int64 hkPointerMapCast<hkArray<int, hkContainerHeapAllocator> *, unsigned __int64>::StoreCast(hkArray<int, hkContainerHeapAllocator> *);
 template unsigned __int64 hkPointerMapCast<hkbGeneratorOutput *, unsigned __int64>::StoreCast(hkbGeneratorOutput *);

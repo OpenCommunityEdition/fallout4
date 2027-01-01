@@ -2869,68 +2869,6 @@ bool lambda_108f7b0b(ManagedObject* const& object)
 }
 }   // namespace f4m_140329cb0
 
-// @f4 0x14032a5f0
-// BSTScatterTableBase<BSTScatterTableTraits<unsigned int,BGSLocalizedString,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEnt   bstscattertable.h:962
-namespace f4m_14032a600 {
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-struct HashMapValue_14032a600 {
-    uint64_t data;
-};
-
-void BSFixedStringCS_dtor(HashMapValue_14032a600* value);
-
-struct HashMapEntry_14032a600 {
-    uint64_t key;
-    HashMapValue_14032a600 value;
-    HashMapEntry_14032a600* next;
-};
-
-struct HashMap_14032a600 {
-    uint32_t unk00;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-    uint64_t unk10;
-    HashMapEntry_14032a600* sentinel;
-    HashMapEntry_14032a600* entries;
-};
-
-typedef void (*HashMapEntryVisitor)(HashMapEntry_14032a600* entry, HashMapValue_14032a600* value);
-
-void BSTScatterTableBase_KillTable_4(HashMap_14032a600* map, HashMapEntryVisitor visitor, bool freeEntries)
-{
-    HashMapEntry_14032a600* entries = map->entries;
-    if (entries) {
-        uint32_t count = map->capacity;
-        while (count != 0) {
-            --count;
-            if (entries->next) {
-                visitor(entries, &entries->value);
-                entries->next = 0;
-                BSFixedStringCS_dtor(&entries->value);
-            }
-            ++entries;
-        }
-        if (freeEntries) {
-            HashMapEntry_14032a600* block = map->entries;
-            if (DAT_1438cce00 != 2) {
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            }
-            DAT_1438cc980.Deallocate(block, false);
-            map->capacity = 0;
-            map->entries = 0;
-        }
-    } else {
-        map->capacity = 0;
-    }
-    map->freeCount = map->capacity;
-    map->freeOffset = map->capacity;
-}
-}   // namespace f4m_14032a600
-
 // @f4 0x14032bd10
 // TESObjectACTI::`scalar deleting destructor'
 namespace f4m_14032bd20 {

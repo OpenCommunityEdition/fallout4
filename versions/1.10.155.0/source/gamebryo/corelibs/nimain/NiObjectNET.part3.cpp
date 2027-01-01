@@ -538,28 +538,6 @@ bool NiObjectNET::AddExtraData(NiExtraData* pkExtra)
 }
 }   // namespace f4m_141b978c0
 
-// @f4 0x141b97a00
-// NiObjectNET::GetExtraData   niobjectnet.cpp:223
-namespace f4m_141b97a10 {
-int BSFixedString_QLength(const char* s);
-int NiExtraDataContainer_FindExtra(void* target, const char* s);
-
-struct Owner_FUN_141b97a10
-{
-    char pad0[0x20];
-    void* target;   // 0x20
-
-    int NiObjectNET_GetExtraData(const char* name);
-};
-
-int Owner_FUN_141b97a10::NiObjectNET_GetExtraData(const char* name)
-{
-    if (BSFixedString_QLength(name) && target)
-        return NiExtraDataContainer_FindExtra(target, name);
-    return 0;
-}
-}   // namespace f4m_141b97a10
-
 // @f4 0x141b97a50
 // NiObjectNET::RemoveExtraData   niobjectnet.cpp:235
 namespace f4m_141b97a60 {

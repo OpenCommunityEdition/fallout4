@@ -7,6 +7,7 @@ class __declspec(dllexport) BGSProcedureTreeBranch;
 class __declspec(dllexport) BGSProcedureTreeConditionalItem;
 class __declspec(dllexport) BGSProcessContext;
 class __declspec(dllexport) BGSProcessParams;
+class __declspec(dllexport) ActorPackage;
 class __declspec(dllexport) BGSProcedureTreeSequenceExecState;
 class __declspec(dllexport) BGSProcedureTreeStackedExecState;
 
@@ -21,6 +22,7 @@ class __declspec(dllexport) BGSProcedureTreeStackedExecState;
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
+#include "game/ai/actorpackage.h"
 #include "game/ai/aiprocess.h"
 #include "shared/ai/bgsproceduretree.h"
 #include "shared/ai/bgsprocesscontext.h"
@@ -56,6 +58,8 @@ template IProcedureTreeItem *& BSTArray<IProcedureTreeItem *, BSTArrayHeapAlloca
 template IProcedureTreeItem *const & BSTArray<IProcedureTreeItem *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BGSProcedureTreeSimultaneousExecState::ChildInfo & BSTArray<BGSProcedureTreeSimultaneousExecState::ChildInfo, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BGSProcedureTreeSimultaneousExecState::ChildInfo const & BSTArray<BGSProcedureTreeSimultaneousExecState::ChildInfo, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template IProcedureTreeItem *& BSTArrayIterator<IProcedureTreeItem *>::operator*() const;
+template BSTArrayIterator<IProcedureTreeItem *> & BSTArrayIterator<IProcedureTreeItem *>::operator++();
 template unsigned int BSTArray<IProcedureTreeItem *, BSTArrayHeapAllocator>::Add(IProcedureTreeItem *&&);
 template void BSTArray<BGSProcedureTreeSimultaneousExecState::ChildInfo, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template IProcedureTreeItem * BSTCreateFactoryManager<BSFixedString, IProcedureTreeItem, 32>::Create(BSFixedString const &);
@@ -74,3 +78,7 @@ template bool BSTArray<IProcedureTreeItem *, BSTArrayHeapAllocator>::SetAllocSiz
 template bool BSTArray<BGSProcedureTreeSimultaneousExecState::ChildInfo, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template BSTArrayIterator<IProcedureTreeItem *> BSTArray<IProcedureTreeItem *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<IProcedureTreeItem *> BSTArray<IProcedureTreeItem *, BSTArrayHeapAllocator>::end();
+
+#ifdef BETAVERSION
+template BGSProcedureTreeOneChildExecState * BSBetaDyncast<BGSProcedureTreeOneChildExecState *, IProcedureTreeExecState *>(IProcedureTreeExecState *);
+#endif

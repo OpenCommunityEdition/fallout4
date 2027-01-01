@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkpConvexVerticesConnectivityUtil.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -14,6 +15,9 @@
 #endif
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template unsigned int hkPointerMap<unsigned int, unsigned int, hkContainerHeapAllocator>::LoadCast<unsigned int>(unsigned __int64);
 template unsigned __int64 hkPointerMap<unsigned int, unsigned int, hkContainerHeapAllocator>::StoreCast<unsigned int>(unsigned int);
 template void hkArrayUtil::construct<hkBool>(hkBool *, int, hkTrait::TraitBool<1>);

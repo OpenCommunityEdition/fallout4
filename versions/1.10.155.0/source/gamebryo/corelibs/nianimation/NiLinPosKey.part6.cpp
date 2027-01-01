@@ -4,62 +4,6 @@
 #include <cstdint>
 #include <new>
 
-// @f4 0x141c4efe0
-// NiLinPosKey::RegisterLoader   nilinposkey.cpp:20
-namespace f4m_141c4eff0 {
-// Forward declarations for callee functions // src: PDB 1.10.155
-__int64 NiLinPosKey_CreateFromStream(void); // NiLinPosKey::CreateFromStream
-__int64 NiLinPosKey_SaveToStream(void); // NiLinPosKey::SaveToStream
-__int64 NiLinPosKey_Copy(void); // NiLinPosKey::Copy
-__int64 NiLinPosKey_CreateArray(void); // NiLinPosKey::CreateArray
-__int64 NiLinPosKey_DeleteArray(void); // NiLinPosKey::DeleteArray
-__int64 NiLinPosKey_ComputeMaxCurvature(void); // NiLinPosKey::ComputeMaxCurvature
-__int64 NiLinPosKey_Interpolate(void); // NiLinPosKey::Interpolate
-__int64 NiLinPosKey_InterpolateD1(void); // NiLinPosKey::InterpolateD1
-__int64 NiLinPosKey_InterpolateD2(void); // NiLinPosKey::InterpolateD2
-__int64 NiLinPosKey_Equal(void); // NiLinPosKey::Equal
-__int64 NiLinPosKey_FillDerivedVals(void); // NiLinPosKey::FillDerivedVals
-__int64 NiLinPosKey_Insert(void); // NiLinPosKey::Insert
-
-// Globals from DECLS.txt
-extern unsigned __int64 DAT_145c0aa98;
-extern unsigned __int64 DAT_145c0abb8;
-extern unsigned __int64 DAT_145c0acd8;
-extern unsigned __int64 DAT_145c0adf8;
-extern unsigned __int64 DAT_145c0af18;
-extern unsigned __int64 DAT_145c0b038;
-extern unsigned __int64 DAT_145c0b158;
-extern unsigned __int64 DAT_145c0b278;
-extern unsigned __int64 DAT_145c0b398;
-extern unsigned __int64 DAT_145c0b4b8;
-extern unsigned __int64 DAT_145c0b5d8;
-extern unsigned __int64 DAT_145c0b6f8;
-extern unsigned char DAT_145c0b7e7;
-extern unsigned char bRegistered;
-
-// NiLinPosKey::RegisterLoader // src: PDB 1.10.155
-__int64 NiLinPosKey_RegisterLoader(void)
-{
-    if (bRegistered)
-        return 0;
-    bRegistered = 1;
-    DAT_145c0b7e7 = 16;
-    DAT_145c0aa98 = (__int64)NiLinPosKey_CreateFromStream;
-    DAT_145c0b5d8 = (__int64)NiLinPosKey_SaveToStream;
-    DAT_145c0b158 = (__int64)NiLinPosKey_Copy;
-    DAT_145c0b278 = (__int64)NiLinPosKey_CreateArray;
-    DAT_145c0b398 = (__int64)NiLinPosKey_DeleteArray;
-    DAT_145c0abb8 = (__int64)NiLinPosKey_ComputeMaxCurvature;
-    DAT_145c0acd8 = (__int64)NiLinPosKey_Interpolate;
-    DAT_145c0adf8 = (__int64)NiLinPosKey_InterpolateD1;
-    DAT_145c0af18 = (__int64)NiLinPosKey_InterpolateD2;
-    DAT_145c0b038 = (__int64)NiLinPosKey_Equal;
-    DAT_145c0b6f8 = (__int64)NiLinPosKey_FillDerivedVals;
-    DAT_145c0b4b8 = (__int64)NiLinPosKey_Insert;
-    return 1;
-}
-}   // namespace f4m_141c4eff0
-
 // @f4 0x141c4f0b0
 // NiLinPosKey::RegisterSupportedFunctions   nilinposkey.cpp:25
 namespace f4m_141c4f0c0 {
@@ -135,28 +79,6 @@ void NiLinPosKey_Copy(FourU32* dst, const FourU32* src) {
     dst->d = src->d;
 }
 }   // namespace f4m_141c4f2b0
-
-// @f4 0x141c4f360
-// NiLinPosKey::DeleteArray   nilinposkey.cpp:57
-namespace f4m_141c4f370 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void NiLinPosKey_DeleteArray(void* apArg1)
-{
-    if (apArg1 != 0)
-    {
-        void* rbx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) - 4);
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, rbx, 0);
-    }
-}
-}   // namespace f4m_141c4f370
 
 // @f4 0x141c4f6b0
 // NiLinPosKey::`vector deleting destructor'

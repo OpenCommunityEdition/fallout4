@@ -112,6 +112,12 @@ template bool BSTArrayConstIterator<BSScript::UnlinkedTypes::PropertyGroupInfo *
 template bool BSTArrayConstIterator<BSScript::UnlinkedTypes::StructOrderInfo *>::operator!=(BSTArrayConstIterator<BSScript::UnlinkedTypes::StructOrderInfo *> const &) const;
 template BSScript::ByteCode::PackedInstructionStream::InstructionInfo const & BSTArray<BSScript::ByteCode::PackedInstructionStream::InstructionInfo, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSScript::ByteCode::Argument const & BSTArray<BSScript::ByteCode::Argument, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSScript::UnlinkedTypes::FunctionDebugInfo *& BSTArrayIterator<BSScript::UnlinkedTypes::FunctionDebugInfo *>::operator*() const;
+template BSScript::UnlinkedTypes::PropertyGroupInfo *& BSTArrayIterator<BSScript::UnlinkedTypes::PropertyGroupInfo *>::operator*() const;
+template BSScript::UnlinkedTypes::StructOrderInfo *& BSTArrayIterator<BSScript::UnlinkedTypes::StructOrderInfo *>::operator*() const;
+template BSTArrayIterator<BSScript::UnlinkedTypes::FunctionDebugInfo *> & BSTArrayIterator<BSScript::UnlinkedTypes::FunctionDebugInfo *>::operator++();
+template BSTArrayIterator<BSScript::UnlinkedTypes::PropertyGroupInfo *> & BSTArrayIterator<BSScript::UnlinkedTypes::PropertyGroupInfo *>::operator++();
+template BSTArrayIterator<BSScript::UnlinkedTypes::StructOrderInfo *> & BSTArrayIterator<BSScript::UnlinkedTypes::StructOrderInfo *>::operator++();
 template BSContainer::ForEachResult BSContainer::ArrayElementDeleter<BSScript::UnlinkedTypes::FunctionDebugInfo>::operator()(BSScript::UnlinkedTypes::FunctionDebugInfo *);
 template BSContainer::ForEachResult BSContainer::ArrayElementDeleter<BSScript::UnlinkedTypes::PropertyGroupInfo>::operator()(BSScript::UnlinkedTypes::PropertyGroupInfo *);
 template BSContainer::ForEachResult BSContainer::ArrayElementDeleter<BSScript::UnlinkedTypes::StructOrderInfo>::operator()(BSScript::UnlinkedTypes::StructOrderInfo *);

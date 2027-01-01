@@ -65,6 +65,8 @@ template BSTStaticHashMapBase<unsigned int, IBSTCreator<InitActionI> const *, 16
 template std::unique_ptr<InitActionI, std::default_delete<InitActionI>>::~unique_ptr();
 template std::unique_ptr<InitActionI, std::default_delete<InitActionI>> & std::unique_ptr<InitActionI, std::default_delete<InitActionI>>::operator=(std::unique_ptr<InitActionI, std::default_delete<InitActionI>> &&);
 template std::unique_ptr<InitActionI, std::default_delete<InitActionI>> & std::unique_ptr<InitActionI, std::default_delete<InitActionI>>::operator=(std::nullptr_t);
+template InitActionI * std::unique_ptr<InitActionI, std::default_delete<InitActionI>>::operator->() const;
+template InitActionI & std::unique_ptr<InitActionI, std::default_delete<InitActionI>>::operator*() const;
 template void std::default_delete<InitActionI>::operator()(InitActionI *) const;
 template InitActionI * BSTCreateFactoryManager<unsigned int, InitActionI, 16>::Create(unsigned int const &);
 template void StaticAllocator<BSTScatterTableEntry<unsigned int, IBSTCreator<InitActionI> const *, ::BSTScatterTableDefaultKVStorage>, 16>::Deallocate(BSTScatterTableEntry<unsigned int, IBSTCreator<InitActionI> const *, ::BSTScatterTableDefaultKVStorage> *) const;

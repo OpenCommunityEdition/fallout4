@@ -190,25 +190,6 @@ Object* Scaleform_DoubleFormatter_ctor(Object* apArg1, double apArg2)
 }
 }   // namespace f4m_1421b5420
 
-// @f4 0x1421b5480
-// Scaleform::FmtResource::FmtResource
-namespace f4m_1421b5490 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142ec3f78[];
-
-Object* Scaleform_FmtResource_ctor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142ec3f78;
-    return apArg1;
-}
-}   // namespace f4m_1421b5490
-
 // @f4 0x1421b5490
 // Scaleform::Formatter::Formatter   sf_msgformat.h:117
 namespace f4m_1421b54a0 {
@@ -231,29 +212,6 @@ Object* Scaleform_Formatter_ctor(Object* apArg1, void* apArg2)
     return apArg1;
 }
 }   // namespace f4m_1421b54a0
-
-// @f4 0x1421b54b0
-// Scaleform::Formatter::Formatter   sf_msgformat.h:112
-namespace f4m_1421b54c0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    void* m8; // +0x8
-    unsigned char m10; // +0x10
-};
-
-extern unsigned char DAT_142ec3f90[];
-
-Object* Scaleform_Formatter_ctor_2(Object* apArg1)
-{
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
-    apArg1->m0 = DAT_142ec3f90;
-    return apArg1;
-}
-}   // namespace f4m_1421b54c0
 
 // @f4 0x1421b54d0
 // Scaleform::String::InitStruct::InitStruct
@@ -2171,30 +2129,6 @@ void* Scaleform_DoubleFormatter_scalar_deleting_destructor(Object* apArg1, unsig
 }
 }   // namespace f4m_1421b63f0
 
-// @f4 0x1421b6420
-// Scaleform::FmtResource::`scalar deleting destructor'
-namespace f4m_1421b6430 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142ec3f78[];
-void op_delete(Object*, unsigned char);
-
-void* Scaleform_FmtResource_scalar_deleting_destructor(Object* apArg1, unsigned char apArg2)
-{
-    apArg1->m0 = DAT_142ec3f78;
-    if ((apArg2 & 1) != 0)
-    {
-        op_delete(apArg1, apArg2);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1421b6430
-
 // @f4 0x1421b6450
 // Scaleform::Formatter::`scalar deleting destructor'
 namespace f4m_1421b6460 {
@@ -3788,30 +3722,6 @@ Object* Scaleform_Formatter_GetNextStr(void* apArg1, Object* apArg2)
 }
 }   // namespace f4m_1421b8590
 
-// @f4 0x1421b8590
-// Scaleform::Formatter::GetParent   sf_msgformat.h:159
-namespace f4m_1421b85a0 {
-class EnchantmentItem;
-
-// src: RTTI ?$ConcreteFormFactory@VEnchantmentItem@@$0BI@ ($0BI@ = 0x18 = 24).
-// The factory is polymorphic, so the vtable pointer occupies offset 0 and the
-// form it hands out lives in the pointer at offset 8.
-template <class T, int FormType>
-class ConcreteFormFactory
-{
-public:
-    virtual ~ConcreteFormFactory();
-    virtual void *Scaleform_Formatter_GetParent();
-
-    void *form;
-};
-
-void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_Formatter_GetParent()
-{
-    return form;
-}
-}   // namespace f4m_1421b85a0
-
 // @f4 0x1421b85a0
 // Scaleform::Formatter::GetParentPos   sf_msgformat.cpp:208
 namespace f4m_1421b85b0 {
@@ -3865,25 +3775,6 @@ bool Scaleform_Formatter_GetRequirements()
     return false;
 }
 }   // namespace f4m_1421b85f0
-
-// @f4 0x1421b85f0
-// Scaleform::ResourceFormatter::ValueType::GetResouceProvider   sf_msgformat.h:783
-namespace f4m_1421b8600 {
-// ResourceFormatter_ValueType_GetResouceProvider: returns the 64-bit value stored at offset 0x10 of its object.
-struct FUN_14231e9c0_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
-uint64_t ResourceFormatter_ValueType_GetResouceProvider(FUN_14231e9c0_Object *object)
-{
-    return object->unk10;
-}
-}   // namespace f4m_1421b8600
 
 // @f4 0x1421b8600
 // Scaleform::BoolFormatter::GetResult   sf_msgformat.cpp:386
@@ -4195,17 +4086,6 @@ unsigned __int64 ScaleformLongFormatter::Scaleform_LongFormatter_GetSizeInternal
 }
 }   // namespace f4m_1421b8760
 
-// @f4 0x1421b8760
-// Scaleform::MsgFormat::fmt_record::GetType   sf_msgformat.h:1084
-namespace f4m_1421b8770 {
-// MsgFormat_fmt_record_GetType: reads a 32-bit value at the object's first field and
-// returns it.
-int MsgFormat_fmt_record_GetType(int* self)
-{
-    return *self;
-}
-}   // namespace f4m_1421b8770
-
 // @f4 0x1421b8770
 // Scaleform::SwitchFormatter::ValueType::GetValue   sf_msgformat.cpp:59
 namespace f4m_1421b8780 {
@@ -4216,41 +4096,6 @@ int SwitchFormatter_ValueType_GetValue(int* self)
     return *self;
 }
 }   // namespace f4m_1421b8780
-
-// @f4 0x1421b8780
-// Scaleform::MsgFormat::fmt_record::GetValue   sf_msgformat.h:1088
-namespace f4m_1421b8790 {
-// An object whose second word is handed out by address.
-struct Object
-{
-    uint64_t unk00; // 000
-    uint64_t unk08; // 008
-};
-
-// Returns the address of the object's field at 0x08.
-uint64_t* MsgFormat_fmt_record_GetValue(Object* object)
-{
-    return &object->unk08;
-}
-}   // namespace f4m_1421b8790
-
-// @f4 0x1421b8790
-// Scaleform::Formatter::HasParent   sf_msgformat.h:154
-namespace f4m_1421b87a0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* m8; // +0x8
-};
-
-
-bool Scaleform_Formatter_HasParent(Object* apArg1)
-{
-    return (apArg1->m8 != 0);
-}
-}   // namespace f4m_1421b87a0
 
 // @f4 0x1421b87a0
 // Scaleform::DoubleFormatter::InitString   sf_msgformat.cpp:1374

@@ -226,34 +226,3 @@ extern "C" void hk1dLinearVelocityMotorCommitJacobian(
     out->jacobianSchemas = schema + 1;
 }
 }   // namespace f4m_141a7b000
-
-// @f4 0x141a7b070
-// hkpJacobian1dLinearMotorSchema::init1dLinearMotor   hkpjacobian1dlinearmotorschema.h:23
-namespace f4m_141a7b080 {
-struct hkp1dMotorSolverInfo;
-
-struct hkp1Lin2AngJacobian
-{
-    union
-    {
-        float m_invMass;
-        uint8_t m_type;
-    };
-};
-
-struct hkpJacobian1dLinearMotorSchema
-{
-    hkp1Lin2AngJacobian m_jac;
-
-    hkp1dMotorSolverInfo& hkpJacobian1dLinearMotorSchema_init1dLinearMotor();
-};
-
-hkp1dMotorSolverInfo& hkpJacobian1dLinearMotorSchema::hkpJacobian1dLinearMotorSchema_init1dLinearMotor()
-{
-    float invMass = m_jac.m_invMass;
-    hkp1dMotorSolverInfo* motorSolverInfo = (hkp1dMotorSolverInfo*)((uint8_t*)this + 0x30);
-    m_jac.m_invMass = invMass + 1.1920929e-07f;
-    m_jac.m_type = (uint8_t)0xa;
-    return *motorSolverInfo;
-}
-}   // namespace f4m_141a7b080

@@ -81,6 +81,8 @@ template BSTValueEventSink<HUDRolloverIsCrime>::BSTEventValueData::~BSTEventValu
 template bool BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<HUDRolloverIsCrime>> *>::operator!=(BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<HUDRolloverIsCrime>> *> const &) const;
 template BSTEventSink<HUDRolloverIsCrime> *const & BSTArray<BSTEventSink<HUDRolloverIsCrime> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<BSTValueRequestEvent<HUDRolloverIsCrime>> *const & BSTArray<BSTEventSink<BSTValueRequestEvent<HUDRolloverIsCrime>> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<BSTValueRequestEvent<HUDRolloverIsCrime>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<HUDRolloverIsCrime>> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<HUDRolloverIsCrime>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<HUDRolloverIsCrime>> *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<HUDRolloverIsCrime> *, BSTEventSink<HUDRolloverIsCrime> *>::operator()(BSTEventSink<HUDRolloverIsCrime> *const &, BSTEventSink<HUDRolloverIsCrime> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<HUDRolloverIsCrime>> *, BSTEventSink<BSTValueRequestEvent<HUDRolloverIsCrime>> *>::operator()(BSTEventSink<BSTValueRequestEvent<HUDRolloverIsCrime>> *const &, BSTEventSink<BSTValueRequestEvent<HUDRolloverIsCrime>> *const &) const;
 template unsigned int BSTArray<BSTEventSink<HUDRolloverIsCrime> *, BSTArrayHeapAllocator>::Add(BSTEventSink<HUDRolloverIsCrime> *const &);

@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TaskQueueInterface.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace RagdollSystemUtils { struct __declspec(dllexport) AddRagdollToWorldFunctor; }
+namespace RagdollSystemUtils { struct __declspec(dllexport) SetPhysicsWorldFunctor; }
 class __declspec(dllexport) bhkCharacterController;
 class __declspec(dllexport) BSPackedTaskQueue;
 class __declspec(dllexport) TaskQueueInterface;

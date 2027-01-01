@@ -38,6 +38,14 @@ void NiTriStripsData::GetStripData(unsigned short &usStrips, const unsigned shor
     uiStripLengthSum = static_cast<unsigned short>(a + b + b);
 }
 
+namespace CreateNS_NiTriStripsData {
+
+NiObject *Create() {
+    return NiTriStripsData::CreateObject();
+}
+
+}  // namespace CreateNS_NiTriStripsData
+
 void NiTriStripsData::LinkObject(NiStream &kStream) {
     NiTriBasedGeomData::LinkObject(kStream);
 }
@@ -71,4 +79,8 @@ void NiTriStripsData::SetData(unsigned short usStrips, unsigned short *pusStripL
     m_usStrips = usStrips;
     m_pusStripLengths = pusStripLengths;
     m_pusStripLists = pusStripLists;
+}
+
+unsigned short *NiTriStripsData::GetStripLists() const {
+    return m_pusStripLists;
 }

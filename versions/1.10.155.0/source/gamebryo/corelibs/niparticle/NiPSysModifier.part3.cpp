@@ -540,25 +540,6 @@ void* NiPSysModifier_scalar_deleting_destructor(Object* apArg1, int apArg2)
 }
 }   // namespace f4m_141c65290
 
-// @f4 0x141c65310
-// NiPSysModifier::SetName   nipsysmodifier.inl:26
-namespace f4m_141c65320 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
-};
-
-void BSFixedString_op_assign(void*);
-
-void NiPSysModifier_SetName(Object* apArg1)
-{
-    BSFixedString_op_assign(&apArg1->m10);
-}
-}   // namespace f4m_141c65320
-
 // @f4 0x142af2b80
 // `dynamic initializer for 'NiPSysModifier::ms_RTTI''   nipsysmodifier.cpp:22
 namespace f4m_142af2b90 {

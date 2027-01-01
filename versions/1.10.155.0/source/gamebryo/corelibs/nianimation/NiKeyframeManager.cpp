@@ -7,10 +7,10 @@
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
 
 bool NiKeyframeManager::TargetIsRequiredType() const {
-    NiObjectNET * child = m_pkTarget;
+    NiObjectNET *child = m_pkTarget;
     if (!child)
         return false;
-    NiRTTI * pkTmp = const_cast<NiRTTI *>(child->GetRTTI());
+    NiRTTI *pkTmp = const_cast<NiRTTI *>(child->GetRTTI());
     if (!pkTmp)
         return false;
     do {
@@ -23,7 +23,7 @@ bool NiKeyframeManager::TargetIsRequiredType() const {
 
 namespace CreateNS_NiKeyframeManager {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiKeyframeManager::CreateObject();
 }
 

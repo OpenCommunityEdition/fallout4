@@ -1,4 +1,20 @@
+#include "bsmain/setting.h"
+#include "game/ai/actor.h"
+#include "game/ai/combat/hitdata.h"
+#include "shared/formcomponents/tesform.h"
+#include "shared/formulas/combatformulas.h"
+#include "shared/formulas/combatformulas.local.h"
 #include "shared/misc/xgamesetting.h"
+#include "shared/tesforms/objects/bgsobjectinstance.h"
+#include "shared/tesforms/objects/tesammo.h"
+#include "shared/tesforms/objects/tesobjectweap.h"
+
+extern SettingT<GameSettingCollection> fAIMeleeHandMult;
+extern SettingT<GameSettingCollection> fAIMeleeWeaponMult;
+extern SettingT<GameSettingCollection> fAIRangedWeaponMult;
+extern SettingT<GameSettingCollection> fAIExplosiveWeaponDamageMult;
+extern SettingT<GameSettingCollection> fAIExplosiveWeaponRangeMult;
+extern SettingT<GameSettingCollection> fAIMagicSpellMult;
 
 SettingT<GameSettingCollection> fAIMeleeWeaponMult("fAIMeleeWeaponMult", 2.0f);
 SettingT<GameSettingCollection> fAIMeleeArmorMult("fAIMeleeArmorMult", 1.0f);
@@ -637,10 +653,39 @@ SettingT<GameSettingCollection> fDispMeleeRoFHitsPerFile("fDispMeleeRoFHitsPerFi
 SettingT<GameSettingCollection> fDispRoFShotsPerFile("fDispRoFShotsPerFile", 20.0f);
 SettingT<GameSettingCollection> fDispRoFMult("fDispRoFMult", 10.0f);
 SettingT<GameSettingCollection> fDispRoFMaxShotsPerSecond("fDispRoFMaxShotsPerSecond", 10.0f);
+
+float CombatFormulas::ChooseMeleeWeapon(float afValue, int aiValue, bool abValue) {
+    if (abValue)
+        return fAIMeleeHandMult.Float() * afValue;
+    return fAIMeleeWeaponMult.Float() * afValue;
+}
+
+float CombatFormulas::ChooseRangedWeapon(float afWeaponDamage) {
+    return fAIRangedWeaponMult.Float() * afWeaponDamage;
+}
+
 SettingT<GameSettingCollection> fAIExplosiveWeaponDamageMult("fAIExplosiveWeaponDamageMult", 1.0f);
 SettingT<GameSettingCollection> fAIExplosiveWeaponRangeMult("fAIExplosiveWeaponRangeMult", 1.0f);
+
+float CombatFormulas::ChooseExplosiveWeapon(float afExplosionDamage, float afExplosionRadius) {
+    return fAIExplosiveWeaponDamageMult.Float() * afExplosionDamage + fAIExplosiveWeaponRangeMult.Float() * afExplosionRadius;
+}
+
+float CombatFormulas::ChooseMeleeMagic(float afSpellCost) {
+    return fAIMagicSpellMult.Float() * afSpellCost;
+}
+
+float CombatFormulas::ChooseRangedMagic(float afSpellCost) {
+    return fAIMagicSpellMult.Float() * afSpellCost;
+}
+
 SettingT<GameSettingCollection> fCombatGrenadeBounceTimeMin("fCombatGrenadeBounceTimeMin", 0.5f);
 SettingT<GameSettingCollection> fCombatGrenadeBounceTimeMax("fCombatGrenadeBounceTimeMax", 5.0f);
+
+float CombatFormulas::CalcWeaponDamage(TESForm *apActorForm, TESForm *apWeapon, const BGSObjectInstanceT<TESObjectWEAP> &afCondition, const TESAmmo *afDamageMultiplier) {
+    return HitData::PredictBaseDamage(static_cast<Actor *>(apActorForm), static_cast<Actor *>(apWeapon), afCondition, afDamageMultiplier);
+}
+
 SettingT<GameSettingCollection> fWeaponAccuracyConeOfFireNormalizationMin("fWeaponAccuracyConeOfFireNormalizationMin", 0.0f);
 SettingT<GameSettingCollection> fWeaponAccuracyConeOfFireNormalizationMax("fWeaponAccuracyConeOfFireNormalizationMax", 20.0f);
 SettingT<GameSettingCollection> fWeaponAccuracyRecoilNormalizationMin("fWeaponAccuracyRecoilNormalizationMin", 0.0f);
@@ -699,6 +744,21 @@ SettingT<GameSettingCollection> fPoisonArmorBase("fPoisonArmorBase", 0.0f);
 SettingT<GameSettingCollection> fPoisonArmorDmgReductionExp("fPoisonArmorDmgReductionExp", 0.5f);
 SettingT<GameSettingCollection> fPoisonMaxDamageReduction("fPoisonMaxDamageReduction", 0.85f);
 SettingT<GameSettingCollection> fPoisonMinDamageReduction("fPoisonMinDamageReduction", 0.01f);
+
+namespace {
+
+ResistanceFactors::ResistanceFactors() {
+    fDamageFactor = 0.0f;
+    fDamageBase = 0.0f;
+    fResistanceFactor = 0.0f;
+    fResistanceBase = 0.0f;
+    fReductionExp = 0.0f;
+    fMinDamageReduction = 0.0f;
+    fMaxDamageReduction = 0.0f;
+}
+
+}  // namespace
+
 SettingT<GameSettingCollection> fShieldBashSkillUseBase("fShieldBashSkillUseBase", 5.0f);
 SettingT<GameSettingCollection> fShieldBashSkillUseMult("fShieldBashSkillUseMult", 0.0f);
 SettingT<GameSettingCollection> fWeaponBashSkillUseBase("fWeaponBashSkillUseBase", 1.0f);

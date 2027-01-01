@@ -1,7 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for MovementAgentActorState.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) IMovementSetState;
+
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/imovementparameters.h"
+#include "bspathfinding/imovementsetstate.h"
 #include "bspathfinding/movementagent.h"
 #include "bspathfinding/movementagentactorstate.h"
 #include "bspathfinding/movementmodifiers.h"

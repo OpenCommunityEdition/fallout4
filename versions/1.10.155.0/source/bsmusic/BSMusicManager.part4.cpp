@@ -726,25 +726,6 @@ void NoMusic_DoUpdate()
 }
 }   // namespace f4m_1424881c0
 
-// @f4 0x1424881c0
-// BSIMusicType::Finish   bsimusictype.h:102
-namespace f4m_1424881d0 {
-struct vc0 {
-    virtual void s0();
-    virtual void s1();
-    virtual void s2();
-    virtual void s3();
-};
-
-
-void BSIMusicType_Finish(__int64 a0)
-{
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s3();
-    return;
-}
-}   // namespace f4m_1424881d0
-
 // @f4 0x142488220
 // BSTBinaryHeap<BSIMusicType *,`anonymous namespace'::TrackPriorityCompareFunctor,BSTArrayHeapAllocator>::MoveDown   bstbinaryheap.inl:353
 namespace f4m_142488230 {

@@ -142,24 +142,3 @@ struct Obj {
 
 void BSScaleformRenderer_GetTextureManager(Obj* self) { self->m_obj->target(); }
 }   // namespace f4m_1422e7290
-
-// @f4 0x1422e7290
-// SFRenderBufferManager::`scalar deleting destructor'
-namespace f4m_1422e72a0 {
-extern const void* const DAT_142ee8468[];
-void RBGenericImpl_RenderBufferManager_dtor(void* object);
-typedef void (*FreeObjectStorage)(void*, void*);
-extern void* Scaleform_Memory_pGlobalHeap;
-
-// src: RTTI SFRenderBufferManager; REASONED; destroys the object and conditionally releases its storage.
-void* DeleteSFRenderBufferManager(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = DAT_142ee8468;
-    RBGenericImpl_RenderBufferManager_dtor(object);
-    if (flags & 1) {
-        void* allocator = Scaleform_Memory_pGlobalHeap;
-        auto methods = *static_cast<FreeObjectStorage**>(allocator);
-        methods[12](allocator, object);
-    }
-    return object;
-}
-}   // namespace f4m_1422e72a0

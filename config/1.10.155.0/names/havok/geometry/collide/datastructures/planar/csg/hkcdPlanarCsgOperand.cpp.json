@@ -135,7 +135,6 @@
 "?getUnusedCollection@?$CollectionManager@VhkcdPlanarGeometryPolygonCollection@f4m_141f04b10@@@hkcdPlanarGeometryPrimitives@f4m_141f04b10@@QEAAXAEAV?$hkRefPtr@VhkcdPlanarGeometryPolygonCollection@f4m_141f04b10@@@@@Z": "?getUnusedCollection@?$CollectionManager@VhkcdPlanarGeometryPolygonCollection@@@hkcdPlanarGeometryPrimitives@@QEAAXAEAV?$hkRefPtr@VhkcdPlanarGeometryPolygonCollection@@@@@Z",
 "?hkArrayBase_reserve_2@f4m_141f02f90@@YAPEAUHashSlot_141f02f90@1@PEAUHashTable_141f02f90@1@PEAU21@PEAXH@Z": "?_reserve@?$hkArrayBase@U?$hkHandle@I$0PPPPPPP@UPlaneIdDiscriminant@hkcdPlanarGeometryPrimitives@@@@@@QEAA?AUhkResult@@AEAVhkMemoryAllocator@@H@Z",
 "?hkArrayUtil_reserve@f4m_141f02f90@@YAXPEAUHashSlot_141f02f40@1@PEAXPEAUHashTable_141f02f40@1@HH@Z": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
-"?hkBitFieldImpl_inplaceBitwiseOp@f4m_141f001f0@@YAXPEAUStorage@1@PEBU21@P6AIII@Z@Z": "hkBitFieldImpl::inplaceBitwiseOp<hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> >,hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> >,unsigned int (__cdecl*)(unsigned int,unsigned int)>",
 "?hkContainerHeapAllocator_s_alloc@f4m_141efde50@@3PAEA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkContainerHeapAllocator_s_alloc@f4m_141eff610@@3UAllocator@hkContainerHeapAllocator@@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkContainerHeapAllocator_s_alloc@f4m_141f024e0@@3UhkContainerHeapAllocatorStub@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",

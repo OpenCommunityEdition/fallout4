@@ -4,6 +4,14 @@
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 
+namespace CreateNS_BSGeometrySegmentData {
+
+NiObject *Create() {
+    return BSGeometrySegmentData::CreateObject();
+}
+
+}  // namespace CreateNS_BSGeometrySegmentData
+
 bool BSGeometrySegmentData::IsSubSegmentCuttable(unsigned int auiSegmentIndex, unsigned int auiSubSegmentIndex) const {
     BSGeometrySegmentSharedData * pGeometrySegmentSharedData = spSharedData.GetPtr();
     if (pGeometrySegmentSharedData) {

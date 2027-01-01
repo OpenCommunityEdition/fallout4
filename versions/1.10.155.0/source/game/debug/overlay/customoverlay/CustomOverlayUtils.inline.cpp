@@ -17,6 +17,8 @@ template BSTArrayIterator<BSFixedStringCS>::BSTArrayIterator(BSFixedStringCS *);
 template BSTArrayConstIterator<BSFixedStringCS>::~BSTArrayConstIterator();
 template BSTArrayIterator<BSFixedStringCS>::~BSTArrayIterator();
 template bool BSTArrayConstIterator<BSFixedStringCS>::operator!=(BSTArrayConstIterator<BSFixedStringCS> const &) const;
+template BSFixedStringCS & BSTArrayIterator<BSFixedStringCS>::operator*() const;
+template BSTArrayIterator<BSFixedStringCS> & BSTArrayIterator<BSFixedStringCS>::operator++();
 template bool std::_Func_class<bool, BSFixedString const &, BSFixedStringCS &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::operator()(BSFixedString const &, BSFixedStringCS &) const;
 template unsigned int BSTArray<BSFixedStringCS, BSScrapArrayAllocator>::Add(BSFixedStringCS const &);
 template BSTArrayIterator<BSFixedStringCS> BSTArray<BSFixedStringCS, BSScrapArrayAllocator>::begin();

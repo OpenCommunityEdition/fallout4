@@ -84,6 +84,12 @@ template BSTEventSink<PerkAdded::Event> *const & BSTArray<BSTEventSink<PerkAdded
 template BSTEventSink<PerkValueEvents::PerkEntryUpdatedEvent> *const & BSTArray<BSTEventSink<PerkValueEvents::PerkEntryUpdatedEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BGSPerkEntry *const & BSTArray<BGSPerkEntry *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template ExtraInstanceData & BSTArray<ExtraInstanceData, BSScrapArrayAllocator>::operator[](unsigned int);
+template BSTEventSink<PerkAdded::Event> *& BSTArrayIterator<BSTEventSink<PerkAdded::Event> *>::operator*() const;
+template BSTEventSink<PerkValueEvents::PerkEntryUpdatedEvent> *& BSTArrayIterator<BSTEventSink<PerkValueEvents::PerkEntryUpdatedEvent> *>::operator*() const;
+template BGSPerkEntry *& BSTArrayIterator<BGSPerkEntry *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<PerkAdded::Event> *> & BSTArrayIterator<BSTEventSink<PerkAdded::Event> *>::operator++();
+template BSTArrayIterator<BSTEventSink<PerkValueEvents::PerkEntryUpdatedEvent> *> & BSTArrayIterator<BSTEventSink<PerkValueEvents::PerkEntryUpdatedEvent> *>::operator++();
+template BSTArrayIterator<BGSPerkEntry *> & BSTArrayIterator<BGSPerkEntry *>::operator++();
 template BSContainer::ForEachResult BSContainer::ArrayElementDeleter<BGSPerkEntry>::operator()(BGSPerkEntry *);
 template bool ArrayEqualFunctor<BSTEventSink<PerkAdded::Event> *, BSTEventSink<PerkAdded::Event> *>::operator()(BSTEventSink<PerkAdded::Event> *const &, BSTEventSink<PerkAdded::Event> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<PerkValueEvents::PerkEntryUpdatedEvent> *, BSTEventSink<PerkValueEvents::PerkEntryUpdatedEvent> *>::operator()(BSTEventSink<PerkValueEvents::PerkEntryUpdatedEvent> *const &, BSTEventSink<PerkValueEvents::PerkEntryUpdatedEvent> *const &) const;

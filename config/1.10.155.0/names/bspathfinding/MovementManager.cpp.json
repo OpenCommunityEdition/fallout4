@@ -16,8 +16,6 @@
 "?BSFixedString_dtor@f4m_142c02aa0@@YAXPEAX@Z": "??1BSFixedString@@QEAA@XZ",
 "?BSPathingSolution_ctor@f4m_142518550@@YAPEAUMovementState@1@PEAX@Z": "??0BSPathingSolution@@QEAA@XZ",
 "?BSPathingSolution_dtor@f4m_1425187d0@@YAXPEAUType1_30@1@@Z": "??1BSPathingSolution@@QEAA@XZ",
-"?BSTSmartPointerIntrusiveRefCount_Acquire@f4m_142518ff0@@YAPEAUSelf_142518ff0@1@PEAU21@@Z": "?Acquire@?$BSTSmartPointerIntrusiveRefCount@VNullMovementSelectIdleResult@@@@SAPEAVNullMovementSelectIdleResult@@PEAV2@@Z",
-"?BSTSmartPointer_ctor@f4m_1425188e0@@YAPEAUTargetObject@1@PEAU21@PEAX@Z": "??$?0VNullMovementSelectIdleResult@@@?$BSTSmartPointer@VIMovementPlayIdleResult@@UBSTSmartPointerIntrusiveRefCount@@@@QEAA@PEAVNullMovementSelectIdleResult@@@Z",
 "?DAT_143030e80@f4m_142518ea0@@3PAPEAXA": "??_7?$MovementArbitrationScheme@V?$BSTSmartPointer@VIMovementParameters@@UBSTSmartPointerIntrusiveRefCount@@@@@@6B@",
 "?DAT_1438cc980@f4m_142518550@@3UEngineHeap@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cc980@f4m_1425187d0@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",

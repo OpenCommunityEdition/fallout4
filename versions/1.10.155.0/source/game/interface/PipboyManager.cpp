@@ -1,4 +1,8 @@
+#include "bsanimation/bsanimationgraphevent.h"
+#include "bscore/bstevent.h"
 #include "bsmain/xinisetting.h"
+#include "game/interface/pipboymanager.h"
+#include "game/interface/pipboymanager.local.h"
 
 SettingT<INISettingCollection> fPipboyLoopFadeTimeSeconds("fPipboyLoopFadeTimeSeconds:Pipboy", 0.5f);
 SettingT<INISettingCollection> fPipboyScanlineFrequency("fScanlineFrequency:Pipboy", 200.0f);
@@ -44,3 +48,14 @@ SettingT<INISettingCollection> uPipboyConstraintWidth_PowerArmor("uPipboyConstra
 SettingT<INISettingCollection> uPipboyConstraintHeight_PowerArmor("uPipboyConstraintHeight_PowerArmor:Pipboy", 380u);
 SettingT<INISettingCollection> fPipboyMouseRotateSpeed("fPipboyMouseRotateSpeed:Pipboy", 0.000125f);
 SettingT<INISettingCollection> fPipboyMouseAdjust("fPipboyMouseAdjust:Pipboy", 0.1f);
+
+namespace {
+
+PipboyListeningFunctor::PipboyListeningFunctor(BSTEventSink<BSAnimationGraphEvent> &arPipboySink, bool abListen) : rPipboySink(arPipboySink), bListen(abListen), bThird(true) {}
+
+}  // namespace
+
+void PipboyManager::ProcessRaise() {
+    eLoweringReason = LR_NONE;
+    _PipboyRaising = false;
+}

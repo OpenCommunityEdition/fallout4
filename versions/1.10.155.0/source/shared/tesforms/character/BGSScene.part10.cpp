@@ -7633,35 +7633,6 @@ uint32_t ShiftRightWordAtF4ByF(const uint16_t* fields) {
 }
 }   // namespace f4m_140595cb0
 
-// @f4 0x140595cb0
-// BGSSceneAction::QID   bgssceneaction.h:134
-namespace f4m_140595cc0 {
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskDwordAt18By3FFFFFFF(const uint32_t* fields) {
-    return static_cast<uint32_t>(fields[6]) & 0x3fffffff;
-}
-}   // namespace f4m_140595cc0
-
-// @f4 0x140595dd0
-// PlayerCharacter::QSceneAllowsDialogueCamera   playercharacter.h:1382
-namespace f4m_140595de0 {
-struct FUN_140595de0_Struct {
-    uint64_t unk00;
-    uint8_t unk08[0xd68];
-    uint64_t unkD70;
-};
-
-extern "C" uint64_t PlayerCharacter_QSceneAllowsDialogueCamera(FUN_140595de0_Struct* self)
-{
-    typedef uint64_t (*VFunc)(FUN_140595de0_Struct*);
-    uint64_t result = reinterpret_cast<VFunc>(reinterpret_cast<uint64_t*>(self->unk00)[0x5c])(self);
-    if (result != 0) {
-        return reinterpret_cast<VFunc>(reinterpret_cast<uint64_t*>(self->unk00)[0x5c])(self);
-    }
-    return self->unkD70;
-}
-}   // namespace f4m_140595de0
-
 // @f4 0x140596570
 // `anonymous namespace'::SceneResultsCallBack::Save   bgsscene.cpp:110
 namespace f4m_140596580 {

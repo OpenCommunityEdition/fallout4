@@ -21,6 +21,7 @@ template ConcreteTempEffectFactory<SummonPlacementEffect, 11>::~ConcreteTempEffe
 template NiPointer<SummonPlacementEffect>::~NiPointer();
 template NiPointer<SummonPlacementEffect> & NiPointer<SummonPlacementEffect>::operator=(SummonPlacementEffect *);
 template bool NiPointer<SummonPlacementEffect>::operator!=(SummonPlacementEffect *) const;
+template SummonPlacementEffect * NiPointer<SummonPlacementEffect>::operator->() const;
 template SummonPlacementEffect * NiPointer<SummonPlacementEffect>::Acquire(SummonPlacementEffect *);
 template BSTempEffect * ConcreteTempEffectFactory<SummonPlacementEffect, 11>::Create();
 template void NiPointer<SummonPlacementEffect>::Release(SummonPlacementEffect *);

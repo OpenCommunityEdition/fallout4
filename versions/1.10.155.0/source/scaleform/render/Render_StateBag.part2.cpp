@@ -98,30 +98,6 @@ const Scaleform::Render::State& Scaleform::Render::StateBag::GetAt(unsigned long
 }
 }   // namespace f4m_1421cb850
 
-// @f4 0x1421cb860
-// Scaleform::Render::State::GetData   render_statebag.h:193
-namespace f4m_1421cb870 {
-class EnchantmentItem;
-
-// src: RTTI ?$ConcreteFormFactory@VEnchantmentItem@@$0BI@ ($0BI@ = 0x18 = 24).
-// The factory is polymorphic, so the vtable pointer occupies offset 0 and the
-// form it hands out lives in the pointer at offset 8.
-template <class T, int FormType>
-class ConcreteFormFactory
-{
-public:
-    virtual ~ConcreteFormFactory();
-    virtual void *Render_State_GetData();
-
-    void *form;
-};
-
-void *ConcreteFormFactory<EnchantmentItem, 24>::Render_State_GetData()
-{
-    return form;
-}
-}   // namespace f4m_1421cb870
-
 // @f4 0x1421cb870
 // Scaleform::Render::StateBag::GetState   render_statebag.cpp:113
 namespace f4m_1421cb880 {

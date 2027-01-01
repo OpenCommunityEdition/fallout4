@@ -4,6 +4,7 @@ namespace hkbInternal { namespace hks { class __declspec(dllexport) ChunkVisitor
 namespace hkbInternal { namespace hks { class __declspec(dllexport) CompilerToken; } }
 namespace hkbInternal { namespace hks { struct __declspec(dllexport) HksOpcodeDesc; } }
 namespace hkbInternal { namespace hks { class __declspec(dllexport) InternString; } }
+namespace hkbInternal { namespace LuaPlus { class __declspec(dllexport) LuaStackObject; } }
 namespace hkbInternal { namespace hks { class __declspec(dllexport) MemoryAllocationsByType; } }
 namespace hkbInternal { namespace hks { class __declspec(dllexport) SimpleCompilerState; } }
 namespace hkbInternal { namespace hks { class __declspec(dllexport) StringPinner; } }
@@ -11,16 +12,21 @@ namespace hkbInternal { namespace hks { class __declspec(dllexport) StructInst; 
 namespace hkbInternal { namespace hks { class __declspec(dllexport) StructProto; } }
 namespace hkbInternal { namespace hks { class __declspec(dllexport) StructSlot; } }
 namespace hkbInternal { namespace hks { class __declspec(dllexport) Visitor; } }
+namespace hkbInternal { namespace hks { class __declspec(dllexport) CompilerParseAcceptor; } }
 namespace hkbInternal { namespace hks { class __declspec(dllexport) CompilerStateInterface; } }
+namespace hkbInternal { namespace hks { class __declspec(dllexport) DebugInstance_restorePC; } }
+namespace hkbInternal { namespace LuaPlus { class __declspec(dllexport) LuaPluaApiStackCheck; } }
 namespace hkbInternal { namespace LuaPlus { class __declspec(dllexport) LuaTableIterator; } }
 namespace hkbInternal { namespace LuaPlus { class __declspec(dllexport) LuaObject; } }
+namespace hkbInternal { namespace hks { class __declspec(dllexport) DebugInstance; } }
 namespace hkbInternal { struct __declspec(dllexport) HksCompilerSettings; }
+namespace hkbInternal { namespace hks { class __declspec(dllexport) Breakpoint; } }
 namespace hkbInternal { namespace hks { class __declspec(dllexport) ChunkList; } }
 namespace hkbInternal { namespace hks { class __declspec(dllexport) MemoryManager; } }
 namespace hkbInternal { namespace hks { struct __declspec(dllexport) ApiStack; } }
+namespace hkbInternal { namespace hks { class __declspec(dllexport) CallStack; } }
 namespace hkbInternal { namespace hks { struct __declspec(dllexport) Method; } }
 namespace hkbInternal { namespace hks { class __declspec(dllexport) StringTable; } }
-namespace hkbInternal { namespace hks { class __declspec(dllexport) CallStack; } }
 namespace hkbInternal { namespace hks { struct __declspec(dllexport) HashTable; } }
 namespace hkbInternal { namespace hks { class __declspec(dllexport) CodeGenerator; } }
 namespace hkbInternal { namespace hks { struct __declspec(dllexport) UserData; } }
@@ -30,13 +36,20 @@ namespace hkbInternal { namespace hks { class __declspec(dllexport) ChunkHeader;
 namespace hkbInternal { namespace hks { class __declspec(dllexport) GenericChunkHeader; } }
 namespace hkbInternal { namespace hks { class __declspec(dllexport) GarbageCollector; } }
 namespace hkbInternal { namespace hks { class __declspec(dllexport) Preprocessor; } }
+namespace hkbInternal { namespace hks { class __declspec(dllexport) netTransport; } }
 namespace hkbInternal { namespace hks { class __declspec(dllexport) ReachableChunksAreValid; } }
 
 #include "havok/havokenums.h"
+#include "havok/script/vm/debugger/breakpoint.h"
+#include "havok/script/vm/debugger/debuginstance.h"
+#include "havok/script/vm/debugger/nettransport.h"
+#include "havok/script/vm/luaplus/luaautoblock.h"
 #include "havok/script/vm/luaplus/luaobject.h"
+#include "havok/script/vm/luaplus/luastackobject.h"
 #include "havok/script/vm/luaplus/luatableiterator.h"
 #include "havok/script/vm/virtualmachine/compiler/bytecodereader.h"
 #include "havok/script/vm/virtualmachine/compiler/compilerlexer.h"
+#include "havok/script/vm/virtualmachine/compiler/compilerparseacceptor.h"
 #include "havok/script/vm/virtualmachine/compiler/compilersdcodegenerator.h"
 #include "havok/script/vm/virtualmachine/compiler/compilerstateinterface.h"
 #include "havok/script/vm/virtualmachine/compiler/hksbuffer.h"
@@ -240,6 +253,7 @@ template void hkbInternal::hks::HksDynamicVector<hkbInternal::hks::Preprocessor:
 template void hkbInternal::hks::HksDynamicVector<hkbInternal::hks::CodeGenerator::ExpDescription, 4, 2>::destructDecrement();
 template void hkbInternal::hks::HksDynamicVector<hkbInternal::hks::CodeGenerator::ExpDescription, 8, 2>::destructDecrement();
 template void hkbInternal::hks::HksDynamicVector<hkbInternal::hks::CodeGenerator::LoopState, 4, 2>::destructDecrement();
+template struct Emit<int (hkbInternal::hks::CodeGenerator::ExpDescription::*)() const, &hkbInternal::hks::CodeGenerator::ExpDescription::getAux>;
 template hkbInternal::hks::HksDynamicVector<hkbInternal::hks::CodeGenerator::BlockState, 16, 2>::iterator hkbInternal::hks::HksDynamicVector<hkbInternal::hks::CodeGenerator::BlockState, 16, 2>::getEndIterator();
 template hkbInternal::hks::HksDynamicVector<hkbInternal::hks::CodeGenerator::ExpDescription, 4, 2>::iterator hkbInternal::hks::HksDynamicVector<hkbInternal::hks::CodeGenerator::ExpDescription, 4, 2>::getEndIterator();
 template hkbInternal::hks::HksDynamicVector<hkbInternal::hks::CodeGenerator::FunctionGenerationState, 4, 4>::iterator hkbInternal::hks::HksDynamicVector<hkbInternal::hks::CodeGenerator::FunctionGenerationState, 4, 4>::getEndIterator();
@@ -251,10 +265,14 @@ template struct Emit<float (hkbInternal::hks::HashTable::Node::*)() const, &hkbI
 template struct Emit<hkbInternal::HksObject (hkbInternal::hks::HashTable::Node::*)() const, &hkbInternal::hks::HashTable::Node::getKeyOfValidNode>;
 template struct Emit<hkbInternal::HksObjectType (hkbInternal::hks::HashTable::Node::*)() const, &hkbInternal::hks::HashTable::Node::getKeyType>;
 template struct Emit<hkbInternal::HksObjectType (hkbInternal::hks::HashTable::Node::*)() const, &hkbInternal::hks::HashTable::Node::getKeyTypeOfValidNode>;
+template struct Emit<hkbInternal::hks::HksDynamicDestructVector<hkbInternal::hks::CodeGenerator::ExpDescription, 4, 2> & (hkbInternal::hks::CodeGenerator::*)() const, &hkbInternal::hks::CodeGenerator::getLHS>;
+template struct Emit<hkbInternal::hks::HksDynamicDestructVector<hkbInternal::hks::CodeGenerator::LoopState, 4, 2> & (hkbInternal::hks::CodeGenerator::*)() const, &hkbInternal::hks::CodeGenerator::getLoopStack>;
 template hkbInternal::hks::Method::LocalInfo * hkbInternal::hks::HksDynamicVector<hkbInternal::hks::Method::LocalInfo, 16, 2>::getNextPlace() const;
 template hkbInternal::hksInstruction * hkbInternal::hks::HksDynamicVector<hkbInternal::hksInstruction, 256, 2>::getNextPlace() const;
 template hkbInternal::hks::CodeGenerator::FunctionGenerationState * hkbInternal::hks::HksDynamicVector<hkbInternal::hks::CodeGenerator::FunctionGenerationState, 4, 4>::getNextPlace() const;
 template hkbInternal::hks::CodeGenerator::UpvalueDescription * hkbInternal::hks::HksDynamicVector<hkbInternal::hks::CodeGenerator::UpvalueDescription, 8, 2>::getNextPlace() const;
+template struct Emit<float (hkbInternal::hks::CodeGenerator::ExpDescription::*)() const, &hkbInternal::hks::CodeGenerator::ExpDescription::getNumericValue>;
+template struct Emit<const hkbInternal::hks::StructProto * (hkbInternal::hks::CodeGenerator::ExpDescription::*)() const, &hkbInternal::hks::CodeGenerator::ExpDescription::getProto>;
 template unsigned int hkbInternal::hks::HksDynamicVector<unsigned short, 16, 2>::getSize() const;
 template unsigned int hkbInternal::hks::HksDynamicVector<unsigned int, 256, 2>::getSize() const;
 template unsigned int hkbInternal::hks::HksDynamicVector<hkbInternal::hks::Method *, 8, 2>::getSize() const;
@@ -387,3 +405,10 @@ template hkbInternal::hksInstruction & hkbInternal::hks::HksDynamicVector<hkbInt
 template hkbInternal::hks::CodeGenerator::FunctionGenerationState & hkbInternal::hks::HksDynamicVector<hkbInternal::hks::CodeGenerator::FunctionGenerationState, 4, 4>::unsafeIndex(unsigned int) const;
 template hkbInternal::hks::CodeGenerator::FunctionGenerationState::TypeInfo & hkbInternal::hks::HksDynamicVector<hkbInternal::hks::CodeGenerator::FunctionGenerationState::TypeInfo, 16, 2>::unsafeIndex(unsigned int) const;
 template hkbInternal::hks::CodeGenerator::StructResolutionChain::Entry const & hkbInternal::hks::HksStaticVector<hkbInternal::hks::CodeGenerator::StructResolutionChain::Entry, 15>::unsafeIndex(unsigned int) const;
+
+#ifdef BETAVERSION
+unsigned int (*phkbInternal_hks_GET_OPERAND_B)(unsigned int) = &hkbInternal::hks::GET_OPERAND_B;
+unsigned int (*phkbInternal_hks_GET_OPERAND_BK)(unsigned int) = &hkbInternal::hks::GET_OPERAND_BK;
+unsigned int (*phkbInternal_hks_GET_OPERAND_C)(unsigned int) = &hkbInternal::hks::GET_OPERAND_C;
+unsigned int (*phkbInternal_hks_GET_OPERAND_CK)(unsigned int) = &hkbInternal::hks::GET_OPERAND_CK;
+#endif

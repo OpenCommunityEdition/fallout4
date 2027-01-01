@@ -19,6 +19,8 @@ struct __declspec(dllexport) hkpBridgeAtoms;
 class __declspec(dllexport) hkSimdFloat32;
 #endif
 
+#include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/math/vector/hkvector4util.h"
 #include "havok/physics/constraint/data/deformablefixed/hkpdeformablefixedconstraintdata.h"
 #include "havok/physics/constraint/data/fixed/hkpfixedconstraintdata.h"
 #include "havok/physics/constraint/data/pointtoplane/hkppointtoplaneconstraintdata.h"
@@ -35,6 +37,7 @@ class __declspec(dllexport) hkSimdFloat32;
 #include "havok/source/physics/constraint/data/stiffspring/hkpstiffspringconstraintdata.h"
 #include "havok/source/physics/constraint/data/wheel/hkpwheelconstraintdata.h"
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #endif
 
@@ -45,6 +48,7 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+template struct Emit<void (*)(const hkVector4f &, hkVector4f &), &hkVector4UtilImpl<float>::aCos>;
 template struct Emit<int (hkpBallAndSocketConstraintData::Atoms::*)() const, &hkpBallAndSocketConstraintData::Atoms::getSizeOfAllAtoms>;
 template struct Emit<int (hkpDeformableFixedConstraintData::Atoms::*)() const, &hkpDeformableFixedConstraintData::Atoms::getSizeOfAllAtoms>;
 template struct Emit<int (hkpFixedConstraintData::Atoms::*)() const, &hkpFixedConstraintData::Atoms::getSizeOfAllAtoms>;
@@ -58,3 +62,8 @@ template struct Emit<int (hkpRagdollConstraintData::Atoms::*)() const, &hkpRagdo
 template struct Emit<int (hkpRagdollLimitsData::Atoms::*)() const, &hkpRagdollLimitsData::Atoms::getSizeOfAllAtoms>;
 template struct Emit<int (hkpStiffSpringConstraintData::Atoms::*)() const, &hkpStiffSpringConstraintData::Atoms::getSizeOfAllAtoms>;
 template struct Emit<int (hkpWheelConstraintData::Atoms::*)() const, &hkpWheelConstraintData::Atoms::getSizeOfAllAtoms>;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadAsin)(const __m128 &) = &hkMath::quadAsin;
+__m128 (*phkMath_quadAcos)(const __m128 &) = &hkMath::quadAcos;
+#endif

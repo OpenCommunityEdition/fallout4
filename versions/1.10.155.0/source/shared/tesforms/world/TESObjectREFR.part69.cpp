@@ -34906,33 +34906,6 @@ bool lambda_705518d7_op_call(void* unused, Record** recordSlot) {
 }
 }   // namespace f4m_140418b70
 
-// @f4 0x140418c10
-// <lambda_93352f543b870761c91f640ee3bcace6>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140418c20 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force_2(void* database, void** handle);
-
-bool lambda_93352f54_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_2(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_140418c20
-
-// @f4 0x140418c30
-// <lambda_93352f543b870761c91f640ee3bcace6>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140418c40 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force_2(void* manager, void* object);
-
-// Hands the object to the global manager and reports success.
-bool lambda_93352f54(void* object) {
-    BSResource_EntryDB_Force_2(DAT_1458d0800, object);
-    return true;
-}
-}   // namespace f4m_140418c40
-
 // @f4 0x140418c60
 // <lambda_670e81307b148cabd66b03b39c273e82>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_140418c70 {
@@ -51647,22 +51620,6 @@ void TESObjectREFR_GetCurrent3D(Object* apArg1)
 }
 }   // namespace f4m_14042b0a0
 
-// @f4 0x14042b0c0
-// AIProcess::GetCurrentPackage   aiprocess.h:747
-namespace f4m_14042b0d0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
-
-void* AIProcess_GetCurrentPackage(UnkObject* self) {
-    return self->unk20;
-}
-}   // namespace f4m_14042b0d0
-
 // @f4 0x14042b0d0
 // PlayerCharacter::GetCurrentWeapon   playercharacter.h:538
 namespace f4m_14042b0e0 {
@@ -51832,15 +51789,6 @@ int TESObjectREFR_GetFaceNodeSkinned(const TESObjectREFR*)
     return 0;
 }
 }   // namespace f4m_14042b280
-
-// @f4 0x14042b280
-// BSAudioManager::GetFlag   bsaudiomanager.h:383
-namespace f4m_14042b290 {
-// src: REASONED tests whether any selected bits of the field are set.
-bool DwordAt20CHasMaskBits(const uint32_t* fields, uint32_t mask) {
-    return (fields[131] & mask) != 0;
-}
-}   // namespace f4m_14042b290
 
 // @f4 0x14042b290
 // `anonymous namespace'::TESObjectREFRFactory::GetFormID   tesobjectrefr.cpp:341
@@ -52717,19 +52665,6 @@ void UpdateByteBitsAt140(uint8_t* fields, bool enabled, uint8_t mask) {
 }
 }   // namespace f4m_14042ed80
 
-// @f4 0x14042ede0
-// Actor::SetDisableQueued   actor.h:1864
-namespace f4m_14042edf0 {
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt440Mask400(uint32_t* fields, bool enabled) {
-    if (enabled) {
-        fields[272] |= 0x400;
-    } else {
-        fields[272] &= ~0x400;
-    }
-}
-}   // namespace f4m_14042edf0
-
 // @f4 0x14042ee00
 // TESObjectREFR::SetDisplayGeometry   tesobjectrefr.h:1946
 namespace f4m_14042ee10 {
@@ -52740,30 +52675,6 @@ extern "C" void TESObjectREFR_SetDisplayGeometry(TESObjectREFR*, bool)
 {
 }
 }   // namespace f4m_14042ee10
-
-// @f4 0x14042ee10
-// Actor::SetFlag   actor.h:2962
-namespace f4m_14042ee20 {
-extern "C" void Actor_SetFlag(void* rcx, uint32_t edx, uint8_t r8b)
-{
-    struct TargetStruct {
-        uint8_t unk00[0x43c];
-        uint32_t value;
-    };
-
-    TargetStruct* target = (TargetStruct*)rcx;
-    uint32_t mask = 1 << edx;
-
-    if (r8b != 0)
-    {
-        target->value |= mask;
-    }
-    else
-    {
-        target->value &= ~mask;
-    }
-}
-}   // namespace f4m_14042ee20
 
 // @f4 0x14042ee40
 // bhkCharacterController::SetGravFrictDampSpeed   bhkcharactercontroller.h:894
@@ -52827,58 +52738,6 @@ void bhkNPCollisionObjectBase_SetSetLocal(S* self, bool set) {
     else self->flags = (uint16_t)(self->flags & (uint16_t)~8);
 }
 }   // namespace f4m_14042f010
-
-// @f4 0x14042f020
-// ActorState::SetSitSleepState   actorstate.h:39
-namespace f4m_14042f030 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-};
-
-
-void ActorState_SetSitSleepState(Object* apArg1)
-{
-    apArg1->vf35();
-}
-}   // namespace f4m_14042f030
 
 // @f4 0x14042f120
 // TESObjectREFR::SetTemplateActorBase   tesobjectrefr.h:1455
@@ -53038,45 +52897,6 @@ int MatchesTypedPointerPayload(void* object, void* const* value, unsigned int ty
     return 0;
 }
 }   // namespace f4m_14042fca0
-
-// @f4 0x14042fce0
-// hkcdRay::setOriginDirection   hkcdray.inl:33
-#pragma push_macro("g_vectorfConstants")
-#pragma push_macro("hkSse_floatTwo")
-namespace f4m_14042fcf0 {
-#define hkSse_floatTwo hkMath_hkSse_floatTwo
-#define g_vectorfConstants g_vectorfConstants_f
-
-// src: reasoned name (hkcdRay from the SDK's hkcdRay.h/.inl, members under their real names)
-struct hkcdRay
-{
-    void setEndPoints(hkVector4fParameter start, hkVector4fParameter end, hkSimdFloat32Parameter fraction);
-    void setOriginDirection(hkVector4fParameter origin, hkVector4fParameter direction, hkSimdFloat32Parameter fraction);
-    hkVector4f m_origin;
-    hkVector4f m_direction;
-    hkVector4f m_invDirection;
-};
-
-static __forceinline void hkcdRay_setDirection(hkVector4fParameter direction, hkSimdFloat32Parameter fraction, hkcdRay* ray)
-{
-    hkVector4f directionV;
-    directionV.setXYZ_W(direction, fraction);
-    directionV.zeroIfTrue(directionV.equalZero());
-
-    hkVector4f invDirection; invDirection.setReciprocal<HK_ACC_MID, HK_DIV_SET_MAX>(directionV);
-    invDirection.setInt24W(int(directionV.greaterEqualZero().getMask<hkVector4ComparisonMask::MASK_XYZ>()));
-    ray->m_direction = directionV;
-    ray->m_invDirection = invDirection;
-}
-
-void hkcdRay::setOriginDirection(hkVector4fParameter origin, hkVector4fParameter direction, hkSimdFloat32Parameter fraction)
-{
-    hkcdRay_setDirection(direction, fraction, this);
-    m_origin = origin;
-}
-}   // namespace f4m_14042fcf0
-#pragma pop_macro("g_vectorfConstants")
-#pragma pop_macro("hkSse_floatTwo")
 
 // @f4 0x1429cce00
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bstsingleton.h:138

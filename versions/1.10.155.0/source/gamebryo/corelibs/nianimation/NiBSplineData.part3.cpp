@@ -111,31 +111,6 @@ void NiBSplineData::SaveBinary(NiStream& kStream)
 }
 }   // namespace f4m_141c35340
 
-// @f4 0x141c35510
-// NiBSplineData::NiBSplineData   nibsplinedata.cpp:27
-namespace f4m_141c35520 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x8];
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned __int64 u20;
-};
-extern void* DAT_142e208b8[];
-void NiObject_ctor(Object* apThis);
-
-Object* NiBSplineData_ctor(Object* apThis)
-{
-	NiObject_ctor(apThis);
-	apThis->pVtable = DAT_142e208b8;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	return apThis;
-}
-}   // namespace f4m_141c35520
-
 // @f4 0x141c35550
 // NiBSplineData::~NiBSplineData   nibsplinedata.cpp:31
 namespace f4m_141c35560 {

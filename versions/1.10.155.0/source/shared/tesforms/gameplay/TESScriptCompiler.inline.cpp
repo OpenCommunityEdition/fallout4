@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TESScriptCompiler.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) SCRIPT_LINE;
 class __declspec(dllexport) CExpression;
 
 #include "bscore/bssimplelist.h"

@@ -1444,30 +1444,6 @@ void* Render_MorphShapeData_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_1421d61f0
 
-// @f4 0x1421d6260
-// Scaleform::Render::TransformerBase::`scalar deleting destructor'
-namespace f4m_1421d6270 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142ec9760[];
-void op_delete(Object*, unsigned char);
-
-void* Render_TransformerBase_scalar_deleting_destructor(Object* apArg1, unsigned char apArg2)
-{
-    apArg1->m0 = DAT_142ec9760;
-    if ((apArg2 & 1) != 0)
-    {
-        op_delete(apArg1, apArg2);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1421d6270
-
 // @f4 0x1421d6290
 // Scaleform::Render::MeshProvider::AddRef   render_primitive.h:177
 namespace f4m_1421d62a0 {
@@ -2447,32 +2423,6 @@ void Render_MorphInterpolator_GetFillStyleCount(Object* apArg1)
 }
 }   // namespace f4m_1421d7ae0
 
-// @f4 0x1421d7ae0
-// Scaleform::Render::ShapeMeshProvider::GetFillStyleCount   render_shapemeshprovider.h:145
-namespace f4m_1421d7af0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x58];
-    Object2* m58; // +0x58
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-};
-
-
-void Render_ShapeMeshProvider_GetFillStyleCount(Object* apArg1)
-{
-    apArg1->m58->vf2();
-}
-}   // namespace f4m_1421d7af0
-
 // @f4 0x1421d7af0
 // Scaleform::Render::MeshProvider::GetIdentityBounds   render_primitive.h:189
 namespace f4m_1421d7b00 {
@@ -2660,25 +2610,6 @@ float Render_MeshBase_GetMorphRatio(Object* apArg1)
     return apArg1->m90;
 }
 }   // namespace f4m_1421d7c10
-
-// @f4 0x1421d7c10
-// Scaleform::Render::VertexPath::GetNumVertices   render_tessdefs.h:142
-namespace f4m_1421d7c20 {
-// Render_VertexPath_GetNumVertices: returns the 64-bit value stored at offset 0x10 of its object.
-struct FUN_14231e9c0_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
-uint64_t Render_VertexPath_GetNumVertices(FUN_14231e9c0_Object *object)
-{
-    return object->unk10;
-}
-}   // namespace f4m_1421d7c20
 
 // @f4 0x1421d7c20
 // Scaleform::Render::StrokeSorter::GetPathCount   render_stroker.h:385
@@ -2956,33 +2887,6 @@ void Render_MorphInterpolator_GetStrokeStyleCount(Object* apArg1)
     apArg1->m10->vf3();
 }
 }   // namespace f4m_1421d80b0
-
-// @f4 0x1421d80b0
-// Scaleform::Render::ShapeMeshProvider::GetStrokeStyleCount   render_shapemeshprovider.h:146
-namespace f4m_1421d80c0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x58];
-    Object2* m58; // +0x58
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
-
-
-void Render_ShapeMeshProvider_GetStrokeStyleCount(Object* apArg1)
-{
-    apArg1->m58->vf3();
-}
-}   // namespace f4m_1421d80c0
 
 // @f4 0x1421d80c0
 // Scaleform::Render::ShapeMeshProvider::GetStyleByFillIdx   render_shapemeshprovider.h:154

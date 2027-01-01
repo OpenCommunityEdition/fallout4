@@ -1120,26 +1120,6 @@ unsigned int BSWaterShaderUniqueFeatures_GetUniqueFeatureMask(unsigned int value
 }
 }   // namespace f4m_142832590
 
-// @f4 0x142832590
-// BSWaterShaderMaterial::QNormalTexture01   bswatershadermaterial.h:66
-namespace f4m_1428325a0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    void* unk40;
-};
-
-void* BSWaterShaderMaterial_QNormalTexture01(UnkObject* self) {
-    return self->unk40;
-}
-}   // namespace f4m_1428325a0
-
 // @f4 0x1428325a0
 // BSWaterShaderProperty::QSSREnabled   bswatershaderproperty.h:131
 namespace f4m_1428325b0 {

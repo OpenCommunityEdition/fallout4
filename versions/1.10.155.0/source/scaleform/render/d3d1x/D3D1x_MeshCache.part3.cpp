@@ -37,16 +37,6 @@ void* Render_PrimitiveBatch_GetPrimitive(Getter142338700* self) {
 }
 }   // namespace f4m_142338700
 
-// @f4 0x142338700
-// Scaleform::Render::D3D1x::MeshCache::GetQueueMode   d3d1x_meshcache.h:447
-namespace f4m_142338710 {
-// Returns the fixed value 0x1; what the value means is not known yet.
-int D3D1x_MeshCache_GetQueueMode()
-{
-    return 0x1;
-}
-}   // namespace f4m_142338710
-
 // @f4 0x142338740
 // Scaleform::Render::MeshBuffer::GetSize   render_meshcache.h:425
 namespace f4m_142338750 {

@@ -25,7 +25,6 @@
 "?hkMemoryMeshShape_getClassType@f4m_141f5ccc0@@YAPEAXXZ": "?getClassType@hkMemoryMeshShape@@UEBAPEBVhkClass@@XZ",
 "?hkMemoryMeshShape_setName@f4m_141f5cd00@@YAXPEAUObject@1@@Z": "?setName@hkMemoryMeshShape@@UEAAXPEBD@Z",
 "?hkMemoryMeshShape_unlockSection@f4m_141f5c3e0@@YAXPEAUObject2@1@PEAUObject@1@@Z": "?unlockSection@hkMemoryMeshShape@@UEBAXAEBUhkMeshSection@@@Z",
-"?hkMeshShape_getName@BGSActionData@f4m_141f5cce0@@UEAAHXZ": "?getName@hkMeshShape@@UEBAPEBDXZ",
 "?hkStringPtr_ctor@f4m_141f5c0c0@@YAXPEAX@Z": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hkStringPtr_op_assign@f4m_141f5cd00@@YAXPEAX@Z": "??4hkStringPtr@@QEAAAEAV0@PEBD@Z",
 "?target_141f5c960@f4m_141f5c960@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkMemoryMeshShape@@UEAAPEAXI@Z",

@@ -593,33 +593,3 @@ void* BSSteamSystemUtility_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_141481e20
-
-// @f4 0x141481ea0
-// BSSystemUtility::DoDisplaySelectUserDialogAsync   bssystemutility.h:295
-namespace f4m_141481eb0 {
-// src: reasoned layout: a one-shot flag at +0xe4
-struct OnceView_141481eb0 {
-    char unk000[0xe4];
-    bool done;  // e4
-};
-
-// src: reasoned; marks the flag set and calls the callback with its previous value. Name unknown.
-void BSSystemUtility_DoDisplaySelectUserDialogAsync(OnceView_141481eb0* object, void (*callback)(bool wasDone))
-{
-    bool wasDone = object->done;
-    object->done = true;
-    callback(wasDone);
-}
-}   // namespace f4m_141481eb0
-
-// @f4 0x141481ee0
-// BSSystemUtility::DoGetUserName   bssystemutility.h:287
-namespace f4m_141481ef0 {
-// src: reasoned; clears *result when both pointers are given. Name unknown.
-void BSSystemUtility_DoGetUserName(void* unused, bool* result, void* other)
-{
-    if (result && other) {
-        *result = false;
-    }
-}
-}   // namespace f4m_141481ef0

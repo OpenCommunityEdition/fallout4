@@ -1,13 +1,17 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSXAudio2Audio.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) CXAPOBase;
+class __declspec(dllexport) BSIReverbType;
 class __declspec(dllexport) BSXAudio2AudioListener;
 namespace BSAudioMonitor { class __declspec(dllexport) Request; }
 class __declspec(dllexport) BSAudio;
+class __declspec(dllexport) BSXAudio2GameSound;
 
 #include "bsaudio/bsaudio.h"
+#include "bsaudio/bsireverbtype.h"
 #include "bsaudio/xaudio2/bsxaudio2audio.h"
 #include "bsaudio/xaudio2/bsxaudio2audiolistener.h"
+#include "bsaudio/xaudio2/bsxaudio2gamesound.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"

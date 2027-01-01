@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkServerProcessHandler.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkProcessHandler;
 class __declspec(dllexport) hkDisplaySerializeIStream;
 class __declspec(dllexport) hkDisplaySerializeOStream;
 class __declspec(dllexport) hkServerDebugDisplayHandler;
@@ -16,6 +17,7 @@ class __declspec(dllexport) hkServerProcessHandler;
 #include "havok/common/visualize/hkprocess.h"
 #include "havok/common/visualize/hkprocesscontext.h"
 #include "havok/common/visualize/hkprocessfactory.h"
+#include "havok/common/visualize/hkprocesshandler.h"
 #include "havok/common/visualize/hkserverdebugdisplayhandler.h"
 #include "havok/common/visualize/hkserverprocesshandler.h"
 #include "havok/common/visualize/serialize/hkdisplayserializeistream.h"

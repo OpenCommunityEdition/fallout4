@@ -380,68 +380,6 @@ void TESFullName_SetSparseFullName(RequestSlot request, void* argument)
 }
 }   // namespace f4m_140159b90
 
-// @f4 0x140159e20
-// BSTScatterTableBase<BSTScatterTableTraits<TESForm const *,BGSLocalizedString,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESForm const *>,BSTScatterTableHeapAllocator<BSTScatterTa   bstscattertable.h:962
-namespace f4m_140159e30 {
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-struct HashMapValue {
-    uint64_t data;
-};
-
-void BSFixedStringCS_dtor(HashMapValue* value);
-
-struct HashMapEntry {
-    uint64_t key;
-    HashMapValue value;
-    HashMapEntry* next;
-};
-
-struct HashMap {
-    uint32_t unk00;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-    uint64_t unk10;
-    HashMapEntry* sentinel;
-    HashMapEntry* entries;
-};
-
-typedef void (*HashMapEntryVisitor)(HashMapEntry* entry, HashMapValue* value);
-
-void BSTScatterTableBase_KillTable(HashMap* map, HashMapEntryVisitor visitor, bool freeEntries)
-{
-    HashMapEntry* entries = map->entries;
-    if (entries) {
-        uint32_t count = map->capacity;
-        while (count != 0) {
-            --count;
-            if (entries->next) {
-                visitor(entries, &entries->value);
-                entries->next = 0;
-                BSFixedStringCS_dtor(&entries->value);
-            }
-            ++entries;
-        }
-        if (freeEntries) {
-            HashMapEntry* block = map->entries;
-            if (DAT_1438cce00 != 2) {
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            }
-            DAT_1438cc980.Deallocate(block, false);
-            map->capacity = 0;
-            map->entries = 0;
-        }
-    } else {
-        map->capacity = 0;
-    }
-    map->freeCount = map->capacity;
-    map->freeOffset = map->capacity;
-}
-}   // namespace f4m_140159e30
-
 // @f4 0x1429ac140
 // `anonymous namespace'::`dynamic initializer for 'SparseFullNameMap''   tesfullname.cpp:36
 namespace f4m_1429ac150 {

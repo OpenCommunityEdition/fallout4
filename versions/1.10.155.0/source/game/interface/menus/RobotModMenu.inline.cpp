@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) ActorValueInfo;
 class __declspec(dllexport) RobotModMenu;
+class __declspec(dllexport) ActorState;
 namespace BuildABot { class __declspec(dllexport) ModTreeNode; }
 
 #include "bscore/bsscraparray.h"
@@ -18,6 +19,7 @@ namespace BuildABot { class __declspec(dllexport) ModTreeNode; }
 #include "bsmenu/iuimessagedata.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "game/ai/actor.h"
+#include "game/ai/actorstate.h"
 #include "game/ai/aiprocess.h"
 #include "game/interface/buildabot.h"
 #include "game/interface/menus/robotmodmenu.h"
@@ -136,6 +138,8 @@ template BSTTuple<unsigned int, float> & BSTArray<BSTTuple<unsigned int, float>,
 template BSTTuple<unsigned int, float> const & BSTArray<BSTTuple<unsigned int, float>, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template BSTTuple<unsigned int, float> const & BSTArray<BSTTuple<unsigned int, float>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTTuple<TESObjectWEAP *, unsigned int> & BSTArray<BSTTuple<TESObjectWEAP *, unsigned int>, BSTArrayHeapAllocator>::operator[](unsigned int);
+template BuildABot::ModTreeNode *& BSTObjectArena<BuildABot::ModTreeNode *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
+template BSTObjectArena<BuildABot::ModTreeNode *, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BuildABot::ModTreeNode *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<ActorCPMEvent> *, BSTEventSink<ActorCPMEvent> *>::operator()(BSTEventSink<ActorCPMEvent> *const &, BSTEventSink<ActorCPMEvent> *const &) const;
 template bool ArrayEqualFunctor<BuildABot::ModTreeNode *, BuildABot::ModTreeNode *>::operator()(BuildABot::ModTreeNode *const &, BuildABot::ModTreeNode *const &) const;
 template bool TupleUtils::FirstObjectComparisonFunctor<unsigned int, float>::operator()(BSTTuple<unsigned int, float> const &, unsigned int const &) const;

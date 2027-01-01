@@ -3,12 +3,16 @@
 class __declspec(dllexport) hkBlockStreamCommandWriter;
 class __declspec(dllexport) hkThreadLocalBlockStreamAllocator;
 class __declspec(dllexport) hkCommand;
+#ifdef BETAVERSION
+namespace hkBlockStreamBase { class __declspec(dllexport) Stream; }
+#endif
 
 #include "havok/common/base/container/blockstream/allocator/hkthreadlocalblockstreamallocator.h"
 #include "havok/physics/physics/dynamics/simulation/spacesplitter/hknpspacesplitter.h"
 #include "havok/physics/physics/dynamics/solver/hknpsolverstepinfo.h"
 #include "havok/physics/physics/dynamics/world/commands/hknpinternalcommands.h"
 #include "havok/source/common/base/container/blockstream/allocator/hkblockstreamallocator.h"
+#include "havok/source/common/base/container/blockstream/hkblockstream.h"
 #include "havok/source/common/base/container/commandstream/hkcommandstream.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/physics/collide/shape/convex/triangle/hknptriangleshape.h"
@@ -26,6 +30,9 @@ class __declspec(dllexport) hkCommand;
 #include "havok/source/physics/physics/dynamics/world/grid/hknpgrid.h"
 #include "havok/source/physics/physics/dynamics/world/hknpworld.h"
 #include "havok/source/physics/physics/dynamics/world/modifiermanager/hknpmodifiermanager.h"
+#ifdef BETAVERSION
+#include "havok/source/common/base/container/blockstream/hkblockstreambasestream.h"
+#endif
 
 template hkPadSpu<hknpDeactivationThreadData *>::hkPadSpu();
 template hkPadSpu<hknpSpaceSplitterData *>::hkPadSpu();
@@ -56,3 +63,7 @@ template void hkPadSpu<hknpMaterial const *>::operator=(hknpMaterial const *);
 template void hkPadSpu<hknpMotionProperties const *>::operator=(hknpMotionProperties const *);
 template void hkPadSpu<hknpShapeTagCodec const *>::operator=(hknpShapeTagCodec const *);
 template void hkPadSpu<bool>::operator=(bool);
+template hkThreadLocalBlockStreamAllocator * hkPadSpu<hkThreadLocalBlockStreamAllocator *>::operator->() const;
+template hkCommand const * hkBlockStream<hkCommand>::Reader::access();
+template hkCommand const * hkBlockStream<hkCommand>::Reader::advanceAndAccessNext(int);
+template hkCommand const * hkBlockStream<hkCommand>::Reader::advanceAndAccessNext(hkCommand const *__restrict);

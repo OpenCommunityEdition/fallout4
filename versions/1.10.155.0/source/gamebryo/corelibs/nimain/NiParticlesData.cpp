@@ -31,6 +31,14 @@ void NiParticlesData::ReplaceSubTextureOffsets(NiColorA *pkSubTextureOffsets, un
     m_uiSubTextureOffsetCount = auiSubTextureOffsetCount < 256 ? auiSubTextureOffsetCount : 256;
 }
 
+namespace CreateNS_NiParticlesData {
+
+NiObject *Create() {
+    return NiParticlesData::CreateObject();
+}
+
+}  // namespace CreateNS_NiParticlesData
+
 void NiParticlesData::LinkObject(NiStream &kStream) {
     kStream.GetObjectFromLinkID();
 }
@@ -41,4 +49,8 @@ bool NiParticlesData::RegisterStreamables(NiStream &kStream) {
 
 bool NiParticlesData::IsEqual(NiObject *pkObject) {
     return false;
+}
+
+void NiParticlesData::SortParticles(NiParticlesData::SortData &arData) const {
+    arData.Sort(m_usActive, pPositions);
 }

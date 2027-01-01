@@ -55,37 +55,6 @@ uint32_t NiLinRotKey_RegisterLoader()
 }
 }   // namespace f4m_141c4f770
 
-// @f4 0x141c4f820
-// NiLinRotKey::RegisterSupportedFunctions   nilinrotkey.cpp:25
-namespace f4m_141c4f830 {
-extern "C" {
-void NiLinRotKey_Interpolate(void);
-void NiLinRotKey_Equal(void);
-void NiLinRotKey_FillDerivedVals(void);
-void NiLinRotKey_Insert(void);
-extern void* NiAnimationKey_ms_interps[];
-extern void* NiAnimationKey_ms_curves[];
-extern void* NiAnimationKey_ms_equals[];
-extern void* NiAnimationKey_ms_interpd1s[];
-extern void* NiAnimationKey_ms_fillderived[];
-extern void* NiAnimationKey_ms_interpd2s[];
-extern void* NiAnimationKey_ms_inserts[];
-}
-
-// Registers handler slot callbacks in global dispatch tables.
-// src: reasoned name
-void RegisterHandlerSlot_141c4f830(int a, int b) {
-    intptr_t idx = (intptr_t)a * 6 + b;
-    NiAnimationKey_ms_interps[idx] = (void*)&NiLinRotKey_Interpolate;
-    NiAnimationKey_ms_curves[idx] = 0;
-    NiAnimationKey_ms_equals[idx] = (void*)&NiLinRotKey_Equal;
-    NiAnimationKey_ms_interpd1s[idx] = 0;
-    NiAnimationKey_ms_fillderived[idx] = (void*)&NiLinRotKey_FillDerivedVals;
-    NiAnimationKey_ms_interpd2s[idx] = 0;
-    NiAnimationKey_ms_inserts[idx] = (void*)&NiLinRotKey_Insert;
-}
-}   // namespace f4m_141c4f830
-
 // @f4 0x141c4f9b0
 // NiLinRotKey::SaveToStream   nilinrotkey.cpp:133
 namespace f4m_141c4f9c0 {
@@ -109,28 +78,6 @@ void NiLinRotKey_Copy(uint32_t *argument1,uint32_t *argument2)
   return;
 }
 }   // namespace f4m_141c4fa20
-
-// @f4 0x141c4fb10
-// NiLinRotKey::DeleteArray   nilinrotkey.cpp:57
-namespace f4m_141c4fb20 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void NiLinRotKey_DeleteArray(void* apArg1)
-{
-    if (apArg1 != 0)
-    {
-        void* rbx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) - 4);
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, rbx, 0);
-    }
-}
-}   // namespace f4m_141c4fb20
 
 // @f4 0x141c4fdd0
 // NiLinRotKey::FillDerivedVals   nilinrotkey.cpp:37

@@ -20,9 +20,12 @@ class __declspec(dllexport) NiAVObject;
 #include "bsresource/bsresourceentryqueue.h"
 #include "bsshader/bsshaderdata.h"
 #include "bsshader/bsshaderproperty.h"
+#include "bsshader/bsshadertextureset.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/niproperty.h"
 #include "gamebryo/corelibs/nimain/nirtti.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/fileio/tesdatahandler.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/bgsmodelmaterialswap.h"
@@ -47,6 +50,11 @@ template BSTArrayConstIterator<BGSMaterialSwap *>::~BSTArrayConstIterator();
 template BSTArrayIterator<BGSMaterialSwap *>::~BSTArrayIterator();
 template BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>::~RHandleType();
 template bool BSTArrayConstIterator<BGSMaterialSwap *>::operator!=(BSTArrayConstIterator<BGSMaterialSwap *> const &) const;
+template NiPointer<NiProperty>::operator NiProperty *() const;
+template BSShaderTextureSet * NiPointer<BSShaderTextureSet>::operator->() const;
+template BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> * BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>::operator->() const;
+template BGSMaterialSwap *& BSTArrayIterator<BGSMaterialSwap *>::operator*() const;
+template BSTArrayIterator<BGSMaterialSwap *> & BSTArrayIterator<BGSMaterialSwap *>::operator++();
 template BGSMaterialSwap * TESForm::DefaultFormIDResolver<BGSMaterialSwap>::operator()(unsigned int &);
 template struct Emit<bool (TESDataHandler::*)(), &TESDataHandler::GetSaveLoad>;
 template void BSResource::EntryBucketQueue<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, 32>::Push(BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> *, unsigned int);

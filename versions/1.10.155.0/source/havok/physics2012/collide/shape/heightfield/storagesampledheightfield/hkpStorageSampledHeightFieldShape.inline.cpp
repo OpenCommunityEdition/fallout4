@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkpStorageSampledHeightFieldShape.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hktrait.h"
@@ -8,6 +9,7 @@
 #endif
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 template float * hkMemoryAllocator::_bufAlloc<float>(int &);
 template void hkMemoryAllocator::_bufFree<float>(void *, int);
 template hkArray<float, hkContainerHeapAllocator> & hkArray<float, hkContainerHeapAllocator>::operator=(hkArray<float, hkContainerHeapAllocator> const &);

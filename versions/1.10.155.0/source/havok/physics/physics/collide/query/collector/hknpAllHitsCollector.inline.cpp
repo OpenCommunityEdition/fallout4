@@ -12,6 +12,7 @@ template void hkArrayUtil::constructWithCopy<hknpCollisionResult>(hknpCollisionR
 template hknpCollisionResult const * hkAddByteOffsetConst<hknpCollisionResult>(hknpCollisionResult const *, __int64);
 template void hkAlgorithm::quickSort<hknpCollisionResult>(hknpCollisionResult *, int);
 template void hkAlgorithm::quickSort<hknpCollisionResult, hkAlgorithm::less<hknpCollisionResult>>(hknpCollisionResult *, int, hkAlgorithm::less<hknpCollisionResult>);
+template unsigned int hkAlgorithm::less<hknpCollisionResult>::operator()(hknpCollisionResult const &, hknpCollisionResult const &);
 template void hkArrayBase<hknpCollisionResult>::_pushBack(hkMemoryAllocator &, hknpCollisionResult const &);
 template hknpCollisionResult * hkArrayBase<hknpCollisionResult>::begin();
 template void hkArray<hknpCollisionResult, hkContainerHeapAllocator>::pushBack(hknpCollisionResult const &);

@@ -69,7 +69,6 @@
 "?ContextImpl_Context_shutdownRendering_NoLock@f4m_142140a80@@YAXPEAX@Z": "?shutdownRendering_NoLock@Context@ContextImpl@Render@Scaleform@@AEAAXXZ",
 "?ContextImpl_Context_shutdownRendering_NoLock@f4m_142141100@@YAX_K@Z": "?shutdownRendering_NoLock@Context@ContextImpl@Render@Scaleform@@AEAAXXZ",
 "?ContextImpl_Context_shutdownRendering_NoLock@f4m_142141e60@@YAXPEAUObject@1@@Z": "?shutdownRendering_NoLock@Context@ContextImpl@Render@Scaleform@@AEAAXXZ",
-"?ContextImpl_EntryChange_IsNewNode@f4m_14213fc50@@YA_NPEAVFlaggedObject@1@@Z": "?IsNewNode@EntryChange@ContextImpl@Render@Scaleform@@QEBA_NXZ",
 "?ContextImpl_EntryData_dtor@f4m_14213e730@@YAPEAXPEAUObject@1@@Z": "??1EntryData@ContextImpl@Render@Scaleform@@UEAA@XZ",
 "?ContextImpl_EntryPage_AddEntriesToList@f4m_14213ee00@@YAXPEAUObject_14213ee00@1@PEAUListNode_14213ee00@1@@Z": "?AddEntriesToList@EntryPage@ContextImpl@Render@Scaleform@@QEAAXPEAV?$List2@VEntry@ContextImpl@Render@Scaleform@@UEntryListAccessor@234@@4@@Z",
 "?ContextImpl_EntryRef_GetDataRef@EntryRef@ContextImpl@Render@Scaleform@f4m_14213f910@@QEBAAEAPEAVEntryData@2345@XZ": "?GetDataRef@EntryRef@ContextImpl@Render@Scaleform@@QEBAAEAPEAVEntryData@234@XZ",

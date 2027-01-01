@@ -17,3 +17,8 @@ template unsigned int & hkFixedInplaceArray<unsigned int, 10>::expandOne();
 template int hkArrayBase<hknpShape *>::getSize() const;
 template void hkFixedInplaceArray<unsigned int, 10>::pushBack(unsigned int const &);
 template void hkFixedInplaceArray<unsigned int, 10>::pushBackUnchecked(unsigned int const &);
+
+#ifdef BETAVERSION
+int (*phkMath_countBitsSet)(unsigned int) = &hkMath::countBitsSet;
+int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
+#endif

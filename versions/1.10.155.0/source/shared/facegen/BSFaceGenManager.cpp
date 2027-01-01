@@ -1,5 +1,9 @@
 #include "bsmain/xinisetting.h"
+#include "bssystem/bsfixedstring.h"
 #include "shared/facegen/bsfacegenmanager.h"
+#include "shared/facegen/bsfacegenmanager.local.h"
+#include "shared/facegen/bsfacegenninode.h"
+#include "shared/tesforms/character/tesnpc.h"
 
 SettingT<INISettingCollection> BSFaceGenManager::bUseFaceGenPreprocessedHeads("bUseFaceGenPreprocessedHeads:General", true);
 SettingT<INISettingCollection> BSFaceGenManager::bDisableCustomFaceGeneration("bDisableCustomFaceGeneration:General", false);
@@ -12,3 +16,9 @@ SettingT<INISettingCollection> BSFaceGenManager::bUseCustomizationMorphs("bUseCu
 SettingT<INISettingCollection> BSFaceGenManager::bApplyWrinkles("bApplyWrinkles:FaceGen", true);
 SettingT<INISettingCollection> BSFaceGenManager::uiNumActorsAllowedToMorph("uiNumActorsAllowedToMorph:FaceGen", 10u);
 SettingT<INISettingCollection> BSFaceGenManager::bLoadBackgroundFaceGen("bLoadBackgroundFaceGen:BackgroundLoad", false);
+
+namespace {
+
+ApplyCharGenMorphFunctor::ApplyCharGenMorphFunctor(BSFaceGenNiNode *apHeadNode, const TESNPC *apNPC, const BSFixedString &arsMorphName, float afModifierValue) : pHeadNode(apHeadNode), pNPC(apNPC), sMorphName(arsMorphName), fModifierValue(afModifierValue) {}
+
+}  // namespace

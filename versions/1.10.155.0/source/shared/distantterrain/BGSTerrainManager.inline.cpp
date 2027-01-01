@@ -43,6 +43,8 @@ template BSTArrayIterator<BGSTerrainNode *> const & BSTArrayIterator<BGSTerrainN
 template bool BSTArrayConstIterator<BGSTerrainNode *>::operator!=(BSTArrayConstIterator<BGSTerrainNode *> const &) const;
 template BGSTerrainNode *& BSTArray<BGSTerrainNode *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BGSTerrainNode *const & BSTArray<BGSTerrainNode *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BGSTerrainNode *& BSTArrayIterator<BGSTerrainNode *>::operator*() const;
+template BSTArrayIterator<BGSTerrainNode *> & BSTArrayIterator<BGSTerrainNode *>::operator++();
 template bool ArrayEqualFunctor<BGSTerrainNode *, BGSTerrainNode *>::operator()(BGSTerrainNode *const &, BGSTerrainNode *const &) const;
 template unsigned int BSTArray<BGSTerrainNode *, BSTArrayHeapAllocator>::Add(BGSTerrainNode *const &);
 template unsigned int BSTArray<BGSTerrainNode *, BSTArrayHeapAllocator>::AddUninitialized();

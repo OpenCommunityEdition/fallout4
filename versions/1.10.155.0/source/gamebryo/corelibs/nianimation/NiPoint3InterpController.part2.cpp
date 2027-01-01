@@ -400,24 +400,6 @@ void Object_141c56380::NiPoint3InterpController_InterpolatorIsCorrectType(Inner_
 }
 }   // namespace f4m_141c56380
 
-// @f4 0x141c563f0
-// NiPoint3InterpController::GetRTTI   nipoint3interpcontroller.h:24
-namespace f4m_141c56400 {
-struct NiRTTI;
-extern const NiRTTI NiPoint3InterpController_ms_RTTI;
-
-class NiPoint3InterpController {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
-
-// src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
-const NiRTTI* NiPoint3InterpController::GetRTTI() const
-{
-    return &NiPoint3InterpController_ms_RTTI;
-}
-}   // namespace f4m_141c56400
-
 // @f4 0x142af2320
 // `dynamic initializer for 'NiPoint3InterpController::ms_RTTI''   nipoint3interpcontroller.cpp:23
 namespace f4m_142af2330 {

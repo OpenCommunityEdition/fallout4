@@ -14,6 +14,7 @@ template NiPointer<SimpleAnimationGraphManagerLoadingTask>::NiPointer();
 template NiPointer<SimpleAnimationGraphManagerLoadingTask>::~NiPointer();
 template NiPointer<SimpleAnimationGraphManagerLoadingTask> & NiPointer<SimpleAnimationGraphManagerLoadingTask>::operator=(SimpleAnimationGraphManagerLoadingTask *);
 template bool NiPointer<SimpleAnimationGraphManagerLoadingTask>::operator!=(SimpleAnimationGraphManagerLoadingTask *) const;
+template SimpleAnimationGraphManagerLoadingTask * NiPointer<SimpleAnimationGraphManagerLoadingTask>::operator->() const;
 template SimpleAnimationGraphManagerLoadingTask * NiPointer<SimpleAnimationGraphManagerLoadingTask>::Acquire(SimpleAnimationGraphManagerLoadingTask *);
 template void NiPointer<SimpleAnimationGraphManagerLoadingTask>::Release(SimpleAnimationGraphManagerLoadingTask *);
 

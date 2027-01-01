@@ -50,7 +50,6 @@
 "?GetFile@TESForm@f4m_140558850@@QEAAPEAVTESFile@2@H@Z": "?GetFile@TESForm@@QEBAPEAVTESFile@@H@Z",
 "?GetFormByNumericID@TESForm@f4m_140558850@@SAPEAV12@I@Z": "?GetFormByNumericID@TESForm@@SAPEAV1@I@Z",
 "?GetKnown@f4m_140558a50@@YA_NPEAUTESShoutView@1@@Z": "?GetKnown@TESShout@@UEBA_NXZ",
-"?GetStridedRecordValue@f4m_1405597e0@@YA_KPEB_KH@Z": "?QSpell@TESShout@@QEBAPEAVSpellItem@@W4VariationID@1@@Z",
 "?GetWordText@TESShout@f4m_140558d90@@QEBAPEBDW4VariationID@12@PEAI@Z": "?GetWordText@TESShout@@QEBAPEBDW4VariationID@1@PEAI@Z",
 "?IFormFactory_RegisterFormFactory@f4m_1429d29b0@@YAXEPEAX@Z": "?RegisterFormFactory@IFormFactory@@SAXEPEAV1@@Z",
 "?InitItemImpl@TESShout@f4m_140558850@@UEAAXXZ": "?InitItemImpl@TESShout@@UEAAXXZ",

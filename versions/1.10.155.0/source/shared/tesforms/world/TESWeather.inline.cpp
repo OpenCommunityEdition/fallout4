@@ -57,6 +57,8 @@ template ConcreteFormFactory<TESWeather, 57>::~ConcreteFormFactory();
 template ConcreteObjectFormFactory<TESWeather, 57, 55, 7>::~ConcreteObjectFormFactory();
 template BSTArrayIterator<TESObjectSTAT *> const & BSTArrayIterator<TESObjectSTAT *>::operator=(BSTArrayIterator<TESObjectSTAT *> const &);
 template bool BSTArrayConstIterator<TESObjectSTAT *>::operator!=(BSTArrayConstIterator<TESObjectSTAT *> const &) const;
+template TESObjectSTAT *& BSTArrayIterator<TESObjectSTAT *>::operator*() const;
+template BSTArrayIterator<TESObjectSTAT *> & BSTArrayIterator<TESObjectSTAT *>::operator++();
 template bool ArrayEqualFunctor<TESObjectSTAT *, TESObjectSTAT const *>::operator()(TESObjectSTAT *const &, TESObjectSTAT const *const &) const;
 template unsigned int BSTArray<TESObjectSTAT *, BSTArrayHeapAllocator>::Add(TESObjectSTAT *&&);
 template void BSSimpleList<TESWeather::WeatherSound *>::AddTail(TESWeather::WeatherSound *const &, BSSimpleList<TESWeather::WeatherSound *> * (*)(TESWeather::WeatherSound *, void *), void *);

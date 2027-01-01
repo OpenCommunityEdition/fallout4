@@ -1,6 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSShaderParticleGeometryData.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSParticleShaderRainEmitter;
+class __declspec(dllexport) BSParticleShaderSnowEmitter;
+class __declspec(dllexport) NiPoint2;
 class __declspec(dllexport) BGSShaderParticleGeometryData;
+class __declspec(dllexport) BSParticleShaderCubeEmitter;
 class __declspec(dllexport) BSEffectShaderProperty;
 
 #include "bscore/bstarray.h"
@@ -11,7 +15,9 @@ class __declspec(dllexport) BSEffectShaderProperty;
 #include "bsshader/bslightingshaderpropertyfloatcontroller.h"
 #include "bsshader/bslightingshaderpropertyushortcontroller.h"
 #include "bsshader/shaders/bseffectshaderproperty.h"
+#include "bsshader/shaders/bsparticleshaderemitter.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
+#include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"

@@ -14,5 +14,8 @@ template BSTArrayConstIterator<BSAnimationGraphManager::DependentManagerSmartPtr
 template BSTArrayIterator<BSAnimationGraphManager::DependentManagerSmartPtr>::~BSTArrayIterator();
 template BSTPointerAndFlags<BSTSmartPointer<BSAnimationGraphManager, ::BSTSmartPointerIntrusiveRefCount>, 1>::~BSTPointerAndFlags();
 template bool BSTArrayConstIterator<BSAnimationGraphManager::DependentManagerSmartPtr>::operator!=(BSTArrayConstIterator<BSAnimationGraphManager::DependentManagerSmartPtr> const &) const;
+template BSAnimationGraphManager::DependentManagerSmartPtr & BSTArrayIterator<BSAnimationGraphManager::DependentManagerSmartPtr>::operator*() const;
+template BSAnimationGraphManager & BSTPointerAndFlags<BSTSmartPointer<BSAnimationGraphManager, ::BSTSmartPointerIntrusiveRefCount>, 1>::operator*() const;
+template BSTArrayIterator<BSAnimationGraphManager::DependentManagerSmartPtr> & BSTArrayIterator<BSAnimationGraphManager::DependentManagerSmartPtr>::operator++();
 template BSTArrayIterator<BSAnimationGraphManager::DependentManagerSmartPtr> BSTArray<BSAnimationGraphManager::DependentManagerSmartPtr, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSAnimationGraphManager::DependentManagerSmartPtr> BSTArray<BSAnimationGraphManager::DependentManagerSmartPtr, BSTArrayHeapAllocator>::end();

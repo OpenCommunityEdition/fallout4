@@ -2755,86 +2755,6 @@ int BSTArray_ForEach_5(ElementList* list, void* context)
 }
 }   // namespace f4m_1401eb760
 
-// @f4 0x1401eb7c0
-// BSTScatterTableBase<BSTScatterTableTraits<unsigned int,BSFixedString,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<un   bstscattertable.h:962
-namespace f4m_1401eb7d0 {
-struct FixedString
-{
-    const char* text;
-};
-
-struct TableValue
-{
-    void* object;
-};
-
-struct TableEntry
-{
-    TableValue value;
-    FixedString key;
-    TableEntry* next;
-};
-
-struct StringTable
-{
-    uint32_t allocationFlags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeHint;
-    TableEntry* chainEnd;
-    void* allocator;
-    TableEntry* entries;
-};
-
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void BSFixedString_dtor(FixedString* string);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-typedef void (*EntryCleanup)(TableValue* value, FixedString* key);
-
-void BSTScatterTableBase_KillTable(StringTable* table, EntryCleanup cleanup, bool releaseStorage)
-{
-    TableEntry* entry = table->entries;
-    if (entry)
-    {
-        uint32_t remaining = table->capacity;
-        if (remaining)
-        {
-            do
-            {
-                --remaining;
-                if (entry->next)
-                {
-                    cleanup(&entry->value, &entry->key);
-                    entry->next = 0;
-                    BSFixedString_dtor(&entry->key);
-                }
-                ++entry;
-            } while (remaining);
-        }
-        if (releaseStorage)
-        {
-            TableEntry* entries = table->entries;
-            if (DAT_1438cce00 != 2)
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            MemoryManager_Deallocate(&DAT_1438cc980, entries, false);
-            table->capacity = 0;
-            table->entries = 0;
-        }
-    }
-    else
-    {
-        table->capacity = 0;
-    }
-    table->freeCount = table->capacity;
-    table->freeHint = table->capacity;
-}
-}   // namespace f4m_1401eb7d0
-
 // @f4 0x1401eb980
 // BSVisit::TraverseScenegraphGeometries<<lambda_5eba1d33bcddd9fb4e093bd519b996a7> >   bsnodevisitation.h:165
 namespace f4m_1401eba60 {
@@ -3269,13 +3189,6 @@ void VatsEffectTarget_HighlightPart(Object* apThis, unsigned int auiArg1, unsign
 	apThis->ua0 = 1;
 }
 }   // namespace f4m_1401ed300
-
-// @f4 0x1401ed400
-// BSShaderAccumulator::QBatchRenderer   bsshaderaccumulator.h:238
-namespace f4m_1401ed410 {
-struct Obj { char m_pad[1]; };
-Obj* BSShaderAccumulator_QBatchRenderer(Obj* self) { return (Obj*)((char*)self + 0xc8); }
-}   // namespace f4m_1401ed410
 
 // @f4 0x1401ed4e0
 // VatsEffectTarget::QPartLit   vatseffectcontrol.h:74

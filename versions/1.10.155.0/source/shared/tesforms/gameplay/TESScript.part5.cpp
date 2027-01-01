@@ -4555,29 +4555,6 @@ NamedEntry* NamedEntry::SCRIPT_REFERENCED_OBJECT_ctor(const NamedEntry& other)
 }
 }   // namespace f4m_1404e5b40
 
-// @f4 0x1404e5e80
-// SCRIPT_REFERENCED_OBJECT::~SCRIPT_REFERENCED_OBJECT
-namespace f4m_1404e5e90 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void SCRIPT_REFERENCED_OBJECT_dtor(void* apArg1)
-{
-    void* obj = *(void**)apArg1;
-    if (obj != nullptr)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, obj, 0);
-        *(void**)apArg1 = nullptr;
-    }
-}
-}   // namespace f4m_1404e5e90
-
 // @f4 0x1404e5ee0
 // ScriptVariable::~ScriptVariable
 namespace f4m_1404e5ef0 {

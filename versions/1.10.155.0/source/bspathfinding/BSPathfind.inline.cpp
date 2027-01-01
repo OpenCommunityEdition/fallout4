@@ -3,6 +3,10 @@
 struct __declspec(dllexport) AngleSinCos;
 struct __declspec(dllexport) AngleSinCosArc;
 struct __declspec(dllexport) BSFastNavmeshEdgeLocation;
+class __declspec(dllexport) FindMatchingEdgeFunctorKeepSmartPointers;
+struct __declspec(dllexport) IPathSmootherRayCast;
+struct __declspec(dllexport) ITrianglePathSplitter;
+class __declspec(dllexport) BSPathingLOSGridMap;
 class __declspec(dllexport) BSTAlignedScrapArrayAllocatorBase;
 
 #include "bscore/bsscraparray.h"
@@ -19,16 +23,19 @@ class __declspec(dllexport) BSTAlignedScrapArrayAllocatorBase;
 #include "bspathfinding/bsnavmeshhandles.h"
 #include "bspathfinding/bsnavmeshinfo.h"
 #include "bspathfinding/bsnavmeshinfopath.h"
+#include "bspathfinding/bsnavmeshraycast.h"
 #include "bspathfinding/bspathfind.h"
 #include "bspathfinding/bspathfind.local.h"
 #include "bspathfinding/bspathingdoor.h"
 #include "bspathfinding/bspathinglocation.h"
 #include "bspathfinding/bspathinglockdata.h"
+#include "bspathfinding/bspathinglosgridmap.h"
 #include "bspathfinding/bspathingnode.h"
 #include "bspathfinding/bspathingnodegenerator.h"
 #include "bspathfinding/bspathingrequest.h"
 #include "bspathfinding/bspathingstart.h"
 #include "bspathfinding/bsprecomputednavmeshinfopath.h"
+#include "bspathfinding/ipathsmootherraycast.h"
 #include "bspathfinding/itrianglepathsplitter.h"
 #include "bspathfinding/movementmessage.h"
 #include "bssystem/bstfactory.h"
@@ -55,6 +62,8 @@ template void BSTArray<BSFastNavmeshEdgeLocation, BSScrapArrayAllocator>::Constr
 template bool BSTArray<BSNavmeshInfo const *, BSScrapArrayAllocator>::CopyTo<BSNavmeshInfo const *, BSScrapArrayAllocator>(BSTArray<BSNavmeshInfo const *, BSScrapArrayAllocator> &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IPathBuilderFactoryBase const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IPathBuilderFactoryBase const *, 48, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IPathBuilderFactoryBase const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::GetAt<IPathBuilderFactoryBase const *>(BSTScatterTableEntry<unsigned int, IPathBuilderFactoryBase const *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &, IPathBuilderFactoryBase const *&) const;
 template bool BSTArray<BSFastNavmeshEdgeLocation, BSScrapArrayAllocator>::Insert<BSNavmesh *, unsigned short, int, NiPoint3>(unsigned int, BSNavmesh *, unsigned short, int, NiPoint3);
+template BSNavmeshEdgeLocation && std::move<BSNavmeshEdgeLocation &>(BSNavmeshEdgeLocation &);
+template CrossedTriangle && std::move<CrossedTriangle &>(CrossedTriangle &);
 template BSNavmeshInfoPathBase<BSScrapArrayAllocator>::BSNavmeshInfoPathBase();
 template BSScrapArray<IPathingNodeGenerator *>::BSScrapArray();
 template BSScrapArray<ISmoothingRayValidator *>::BSScrapArray();
@@ -98,6 +107,13 @@ template FastNavMeshEdgeLocationProxy & BSTArray<FastNavMeshEdgeLocationProxy, B
 template TrianglePathSegment & BSTArray<TrianglePathSegment, BSScrapArrayAllocator>::operator[](unsigned int);
 template BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount> & BSTArray<BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSPathingStart const & BSTArray<BSPathingStart, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSPathingLockData * BSTSmartPointer<BSPathingLockData, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount> const & BSTArrayConstIterator<BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>>::operator*() const;
+template BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount> const & BSTArrayConstIterator<BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>>::operator*() const;
+template CrossedTriangle & BSTArrayIterator<CrossedTriangle>::operator*() const;
+template BSTArrayConstIterator<BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>> & BSTArrayConstIterator<BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>>::operator++();
+template BSTArrayConstIterator<BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>> & BSTArrayConstIterator<BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>>::operator++();
+template BSTArrayIterator<CrossedTriangle> & BSTArrayIterator<CrossedTriangle>::operator++();
 template unsigned int BSTArray<IPathingNodeGenerator *, BSScrapArrayAllocator>::Add(IPathingNodeGenerator *const &);
 template unsigned int BSTArray<ISmoothingRayValidator *, BSScrapArrayAllocator>::Add(ISmoothingRayValidator *const &);
 template unsigned int BSTArray<BSNavmeshEdgeLocation, BSScrapArrayAllocator>::Add(BSNavmeshEdgeLocation &&);

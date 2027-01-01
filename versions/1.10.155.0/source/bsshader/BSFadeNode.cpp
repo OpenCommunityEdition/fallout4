@@ -16,3 +16,10 @@ SettingT<INISettingCollection> fMeshLODFadeTimeDefault("fMeshLODFadeTime:Display
 SettingT<INIPrefSettingCollection> fSkyCellRefFadeDistance("fSkyCellRefFadeDistance", 150000.0f);
 SettingT<INISettingCollection> bMeshLODRenderAllLevels("bMeshLODRenderAllLevels:LOD", false);
 SettingT<INISettingCollection> BSFadeNode::fLODMultTrees("fLODMultTrees:LOD", 0.5f);
+
+void BSFadeNode::SetFadeDistanceOverride(float afDistance) {
+    if (afDistance == -1.0f)
+        fFadeDistanceOverride = -1.0f;
+    else
+        fFadeDistanceOverride = afDistance;
+}

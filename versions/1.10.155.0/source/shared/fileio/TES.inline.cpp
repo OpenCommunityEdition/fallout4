@@ -1,6 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TES.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSPerformanceTimer;
 namespace LoadingStatusChanged { struct __declspec(dllexport) Event; }
+class __declspec(dllexport) NiPoint2;
 class __declspec(dllexport) LoadedAreaBound;
 class __declspec(dllexport) Setting;
 class __declspec(dllexport) TES;
@@ -23,7 +25,10 @@ class __declspec(dllexport) PlayerCharacter;
 class __declspec(dllexport) BGSGrassManager;
 class __declspec(dllexport) MainMenu;
 class __declspec(dllexport) BSSystemUtility;
+namespace BSPrecomputedVisibility { class __declspec(dllexport) MultiCellVisibilityData; }
 class __declspec(dllexport) bhkPickData;
+class __declspec(dllexport) BSMultiBound;
+class __declspec(dllexport) BSPortal;
 class __declspec(dllexport) BSShaderManager;
 struct __declspec(dllexport) PositionPlayerEvent;
 class __declspec(dllexport) BSMultiBoundShape;
@@ -33,9 +38,10 @@ class __declspec(dllexport) NiObjectNET;
 class __declspec(dllexport) BSFadeNode;
 class __declspec(dllexport) bhkCharacterController;
 class __declspec(dllexport) BSTaskThread;
+class __declspec(dllexport) BSRangeNode;
 class __declspec(dllexport) NiAVObject;
-class __declspec(dllexport) BSPerformanceTimer;
 class __declspec(dllexport) NiPoint3;
+struct __declspec(dllexport) hknpRayCastQueryResult;
 
 #include "bscore/bscoretypes.h"
 #include "bscore/bsperformancetimer.h"
@@ -59,6 +65,7 @@ class __declspec(dllexport) NiPoint3;
 #include "bsmain/bsocclusionshape.h"
 #include "bsmain/bsportal.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsrangenode.h"
 #include "bsmain/bstexturedb.h"
 #include "bsmain/iomanager.h"
 #include "bsmain/iomanagerdef.h"
@@ -67,6 +74,7 @@ class __declspec(dllexport) NiPoint3;
 #include "bsmain/xinisetting.h"
 #include "bsmenu/uimessagequeue.h"
 #include "bsresource/bsresourcearchive2.h"
+#include "bsresource/bsresourceconstants.h"
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrycache.h"
 #include "bsresource/bsresourceentrydb.h"
@@ -99,6 +107,7 @@ class __declspec(dllexport) NiPoint3;
 #include "gamebryo/corelibs/nimain/nidirectionallight.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
+#include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitarray.h"
@@ -106,7 +115,9 @@ class __declspec(dllexport) NiPoint3;
 #include "gamebryo/corelibs/nimain/nitexture.h"
 #include "gamebryo/corelibs/nimain/nitlistbase.h"
 #include "gamebryo/corelibs/nimain/nitpointerallocator.h"
+#include "gamebryo/corelibs/nimain/nitpointerlist.h"
 #include "gamebryo/corelibs/nimain/nitpointerlistbase.h"
+#include "havok/source/physics/physics/collide/query/hknpcollisionresult.h"
 #include "shared/animation/animationsystemfileloadutils.h"
 #include "shared/distantterrain/bgsdistantobjectblock.h"
 #include "shared/distantterrain/bgsdistanttreeblock.h"
@@ -142,11 +153,11 @@ class __declspec(dllexport) NiPoint3;
 #include "shared/water/bgsautowater.h"
 #include "shared/water/teswater.h"
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstscraphashmap.h"
 #include "bsmain/bspointerhandle.h"
-#include "bsresource/bsresourceconstants.h"
 #include "bsshader/bstreenode.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystemmonitor/bssystemmonitor.h"
@@ -247,6 +258,7 @@ template BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::E
 template SettingT<INIPrefSettingCollection>::SettingT(char const *, float);
 template SettingT<INISettingCollection>::SettingT(char const *, int);
 template SettingT<INISettingCollection>::SettingT(char const *, unsigned int);
+template BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs::CArgs();
 template BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSDistantObjectBlock *, BSResource::EntryDBTraits<BGSBtoDB::DBTraits, BSResource::EntryDB<BGSBtoDB::DBTraits>>::CArgs>, BSResource::EntryDB<BGSBtoDB::DBTraits>>, 512>::StreamRequest::StreamRequest();
 template BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSDistantTreeBlock *, BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSResource::EntryDB<BGSBttDB::DBTraits>>::CArgs>, BSResource::EntryDB<BGSBttDB::DBTraits>>, 1024>::StreamRequest::StreamRequest();
 template BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits>>::CArgs>, BSResource::EntryDB<BGSBtrDB::DBTraits>>, 512>::StreamRequest::StreamRequest();
@@ -301,6 +313,7 @@ template NiPointer<NiAVObject> & NiPointer<NiAVObject>::operator=(NiPointer<NiAV
 template NiPointer<NiTexture> & NiPointer<NiTexture>::operator=(NiTexture *);
 template SettingT<INIPrefSettingCollection> const & SettingT<INIPrefSettingCollection>::operator=(unsigned int);
 template BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs const & BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs::operator=(BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs const &);
+template bool BSTSmartPointer<TESModelDB::TESQueuedHandles, ::BSTSmartPointerGamebryoRefCount>::operator!() const;
 template bool NiPointer<NiAVObject>::operator==(NiAVObject *) const;
 template bool BSTArrayConstIterator<BSTEventSink<CellAttachDetachEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<CellAttachDetachEvent> *> const &) const;
 template bool BSTArrayConstIterator<BSTEventSink<LoadingStatusChanged::Event> *>::operator!=(BSTArrayConstIterator<BSTEventSink<LoadingStatusChanged::Event> *> const &) const;
@@ -319,6 +332,25 @@ template BSTTuple<TESActorBase *, unsigned short> & BSTArray<BSTTuple<TESActorBa
 template NiPointer<BSMultiBoundRoom> const & BSTArray<NiPointer<BSMultiBoundRoom>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template NiPointer<TESObjectREFR> & BSTArray<NiPointer<TESObjectREFR>, BSScrapArrayAllocator>::operator[](unsigned int);
 template NiPointer<TESObjectREFR> & BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator>::operator[](unsigned int);
+template NiPointer<BSMultiBoundShape>::operator BSMultiBoundShape *() const;
+template NiPointer<BSPortalSharedNode>::operator BSPortalSharedNode *() const;
+template BSTSmartPointer<TESModelDB::TESQueuedHandles, ::BSTSmartPointerGamebryoRefCount> const & BSAutoQueuedResourceCollection<TESModelDB::TESQueuedHandles>::operator->();
+template TESModelDB::TESQueuedHandles * BSTSmartPointer<TESModelDB::TESQueuedHandles, ::BSTSmartPointerGamebryoRefCount>::operator->() const;
+template BSFadeNode * NiPointer<BSFadeNode>::operator->() const;
+template BSMultiBoundRoom * NiPointer<BSMultiBoundRoom>::operator->() const;
+template LoadedAreaBound * NiPointer<LoadedAreaBound>::operator->() const;
+template TESObjectCELL *const & BSTArrayConstIterator<TESObjectCELL *>::operator*() const;
+template BSTEventSink<CellAttachDetachEvent> *& BSTArrayIterator<BSTEventSink<CellAttachDetachEvent> *>::operator*() const;
+template BSTEventSink<LoadingStatusChanged::Event> *& BSTArrayIterator<BSTEventSink<LoadingStatusChanged::Event> *>::operator*() const;
+template TESObjectCELL *& BSTArrayIterator<TESObjectCELL *>::operator*() const;
+template BSTTuple<TESActorBase *, unsigned short> & BSTArrayIterator<BSTTuple<TESActorBase *, unsigned short>>::operator*() const;
+template NiPointer<BSDeferredDecal::BSDFDecal> & BSTArrayIterator<NiPointer<BSDeferredDecal::BSDFDecal>>::operator*() const;
+template BSTArrayConstIterator<TESObjectCELL *> & BSTArrayConstIterator<TESObjectCELL *>::operator++();
+template BSTArrayIterator<BSTEventSink<CellAttachDetachEvent> *> & BSTArrayIterator<BSTEventSink<CellAttachDetachEvent> *>::operator++();
+template BSTArrayIterator<BSTEventSink<LoadingStatusChanged::Event> *> & BSTArrayIterator<BSTEventSink<LoadingStatusChanged::Event> *>::operator++();
+template BSTArrayIterator<TESObjectCELL *> & BSTArrayIterator<TESObjectCELL *>::operator++();
+template BSTArrayIterator<BSTTuple<TESActorBase *, unsigned short>> & BSTArrayIterator<BSTTuple<TESActorBase *, unsigned short>>::operator++();
+template BSTArrayIterator<NiPointer<BSDeferredDecal::BSDFDecal>> & BSTArrayIterator<NiPointer<BSDeferredDecal::BSDFDecal>>::operator++();
 template bool BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequestKey::operator<(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequestKey const &) const;
 template bool BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequestKey::operator>(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequestKey const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<CellAttachDetachEvent> *, BSTEventSink<CellAttachDetachEvent> *>::operator()(BSTEventSink<CellAttachDetachEvent> *const &, BSTEventSink<CellAttachDetachEvent> *const &) const;
@@ -379,6 +411,8 @@ template void BSTArray<TESObjectREFR *, BSTArrayHeapAllocator>::DestructItems(un
 template void BSTArray<BSTTuple<TESActorBase *, unsigned short>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<NiPointer<TESObjectREFR>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template unsigned int BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::EntryToTableIndex(BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> const *);
+template BSResource::ErrorCode BSResource::EntryDB<BSMaterialDB::DBTraits>::Force(BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>> const &);
+template void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>>::ForceLoadEntry(BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> *);
 template void BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest, 16384, 0>, BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest, 8192, 0>::FreeObject(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest *);
 template unsigned int NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject>>>::GetEffectiveSize() const;
 template void * NiTListBase<NiTPointerAllocator<unsigned __int64>, BSOcclusionShape *>::GetHeadPos() const;
@@ -388,6 +422,7 @@ template unsigned int BSTArray<BSTTuple<TESActorBase *, unsigned short>, BSTArra
 template BSOcclusionShape *const & NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, BSOcclusionShape *>::GetNext(void *&) const;
 template BSPortal *const & NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, BSPortal *>::GetNext(void *&) const;
 template NiPointer<BSMultiBound> const & NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<BSMultiBound>>::GetNext(void *&) const;
+template struct Emit<const NiTPointerList<BSOcclusionShape *> & (BSMultiBoundRoom::*)(), &BSMultiBoundRoom::GetOccluders>;
 template struct Emit<bool (BGSSaveLoadGame::*)() const, &BGSSaveLoadGame::GetPositioningPlayerCharacter>;
 template struct Emit<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits> >::CArgs> * (*)(const BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits> > &), &BSResource::GetPtr>;
 template unsigned int NiTArray<BGSAddonNode *, NiTMallocInterface<BGSAddonNode *>>::GetSize() const;
@@ -488,6 +523,7 @@ template SubtitleManager *& BSTSingletonSDMBase<BSTSDMTraits<SubtitleManager, BS
 template TESIdleManager *& BSTSingletonSDMBase<BSTSDMTraits<TESIdleManager, BSTSingletonSDMOpStaticBuffer<TESIdleManager>>>::QInstancePtr();
 template TESWaterSystem *& BSTSingletonSDMBase<BSTSDMTraits<TESWaterSystem, BSTSingletonSDMOpStaticBuffer<TESWaterSystem>>>::QInstancePtr();
 template UIMessageQueue *& BSTSingletonSDMBase<BSTSDMTraits<UIMessageQueue, BSTSingletonSDMOpStaticBuffer<UIMessageQueue>>>::QInstancePtr();
+template struct Emit<NiTPointerList<NiPointer<BSMultiBound> > & (BSMultiBoundRoom::*)(), &BSMultiBoundRoom::QJoinedMultiBoundList>;
 template BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequestKey const BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::RBTNodeAccess::QKey(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest const *);
 template BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest * BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::RBTNodeAccess::QLeftChild(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest const *);
 template BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequestKey BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::RBTNodeAccess::QMaxKeyValue();
@@ -496,6 +532,7 @@ template unsigned int BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiP
 template BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest * BSTIntrusiveRBTree<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest, BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequestKey, BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::RBTNodeAccess>::LeftRight::QOtherSide(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest const *);
 template BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest * BSTIntrusiveRBTree<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest, BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequestKey, BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::RBTNodeAccess>::RightLeft::QOtherSide(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest const *);
 template BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest * BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::RBTNodeAccess::QParent(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest const *);
+template struct Emit<NiTPointerList<BSPortal *> & (BSMultiBoundRoom::*)(), &BSMultiBoundRoom::QPortalList>;
 template unsigned int BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest::QPriority() const;
 template unsigned int BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits>>, 1024>::StreamRequest::QPriority() const;
 template bool BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::QProcessed(BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> const *);
@@ -579,6 +616,7 @@ template BSTArrayIterator<NiPointer<BSDeferredDecal::BSDFDecal>> BSTArray<NiPoin
 template NiTexture * NiPointer<NiTexture>::getPtr() const;
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<unsigned int>(BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &, unsigned int &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BSFixedString>(BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &, BSFixedString &) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (unsigned int const &, BSFixedString const &)>(void (&)(unsigned int const &, BSFixedString const &), bool);
@@ -624,8 +662,11 @@ template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, unsigned int, 
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::~Iterator();
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(BSFixedString const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(unsigned int const &);
+template bool BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator!=(BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &) const;
 template NiPointer<TESWaterObject> & BSTArray<NiPointer<TESWaterObject>, BSTArrayHeapAllocator>::operator[](unsigned int);
+template TESWaterObject * NiPointer<TESWaterObject>::operator->() const;
+template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();
 template BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 template BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator BSTHashMapBase<BSTHashMapTraits<BSFixedString, unsigned int, BSTDefaultScrapScatterTable<BSFixedString, unsigned int>>>::Begin();
@@ -638,7 +679,6 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSFixedS
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::DestructEntry(BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> *);
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator BSTHashMapBase<BSTHashMapTraits<BSFixedString, unsigned int, BSTDefaultScrapScatterTable<BSFixedString, unsigned int>>>::End();
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::EndImpl();
-template BSResource::ErrorCode BSResource::EntryDB<BSMaterialDB::DBTraits>::Force(BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>> const &);
 template BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> const & BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 template NiPointer<BSTreeNode> const & BSTArray<NiPointer<BSTreeNode>, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 template BSFixedString const & BSTArray<BSFixedString, BSTArrayHeapAllocator>::GetAt(unsigned int) const;

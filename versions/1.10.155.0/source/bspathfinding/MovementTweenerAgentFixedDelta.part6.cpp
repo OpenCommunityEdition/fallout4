@@ -681,16 +681,6 @@ void* MovementTweenerAgentFixedDelta_scalar_deleting_destructor(void* apArg1, in
 }
 }   // namespace f4m_1424f9220
 
-// @f4 0x1424f92e0
-// MovementTweenerAgentFixedDelta::StateData::Init   movementtweeneragentfixeddelta.h:113
-namespace f4m_1424f92f0 {
-struct Obj {
-    int m_value;
-};
-
-void MovementTweenerAgentFixedDelta_StateData_Init(Obj* self) { self->m_value = 0; }
-}   // namespace f4m_1424f92f0
-
 // @f4 0x142b3a2d0
 // `dynamic initializer for 'IMovementQueryTweenerState::TypeString''   movementtweeneragentfixeddelta.cpp:48
 namespace f4m_142b3a2e0 {

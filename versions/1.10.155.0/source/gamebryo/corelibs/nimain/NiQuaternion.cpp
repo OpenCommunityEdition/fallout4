@@ -66,3 +66,11 @@ void NiQuaternion::FromEulerAnglesXYZ(float afXAngle, float afYAngle, float afZA
     m_fY = cycz * sy * cz + sx * sysz * sz;
     m_fZ = cycz * sysz * sz - sx * sy * cz;
 }
+
+float NiQuaternion::Lerp(float v0, float v1, float fPerc) {
+    return (v1 - v0) * fPerc + v0;
+}
+
+float NiQuaternion::CounterWarp(float t, float fCos) {
+    return t * (0.5854922f * ((1.0f - 0.8227969f *fCos) * (1.0f - 0.8227969f *fCos)) + (1.0f + t * (0.5854922f * ((1.0f - 0.8227969f *fCos) * (1.0f - 0.8227969f *fCos))) * (2.0f * t - 3.0f)));
+}

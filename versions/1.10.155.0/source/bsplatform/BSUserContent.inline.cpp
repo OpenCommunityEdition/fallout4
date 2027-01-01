@@ -53,6 +53,8 @@ template BSPlatform::BSUserContent::ReleaseNote & BSTArray<BSPlatform::BSUserCon
 template BSPlatform::BSUserContent::ReleaseNote const & BSTArray<BSPlatform::BSUserContent::ReleaseNote, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSPlatform::BNetPlatform & BSTArray<BSPlatform::BNetPlatform, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSPlatform::BSUserContent::DLC & BSTArray<BSPlatform::BSUserContent::DLC, BSTArrayHeapAllocator>::operator[](unsigned int);
+template BSPlatform::BNetPlatform & BSTArrayIterator<BSPlatform::BNetPlatform>::operator*() const;
+template BSTArrayIterator<BSPlatform::BNetPlatform> & BSTArrayIterator<BSPlatform::BNetPlatform>::operator++();
 template unsigned int BSTArray<BSPlatform::BNetImage, BSTArrayHeapAllocator>::Add(BSPlatform::BNetImage &&);
 template unsigned int BSTArray<BSPlatform::BNetPlatform, BSTArrayHeapAllocator>::Add(BSPlatform::BNetPlatform &&);
 template void BSTArray<BSStringT<char, -1, ::DynamicMemoryManagementPol>, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);

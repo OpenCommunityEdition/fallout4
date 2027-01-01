@@ -3,4 +3,13 @@
 class __declspec(dllexport) NiMorphData;
 
 #include "gamebryo/corelibs/nianimation/nimorphdata.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
+template struct Emit<NiPoint3 * (NiMorphData::MorphTarget::*)() const, &NiMorphData::MorphTarget::GetTargetVerts>;

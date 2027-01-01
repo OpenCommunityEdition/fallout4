@@ -82,49 +82,6 @@ void NiLookAtController::CopyMembers(NiLookAtController* pkDest, NiCloningProces
 }
 }   // namespace f4m_141c3d2f0
 
-// @f4 0x141c3d340
-// NiLookAtController::LoadBinary   nilookatcontroller.cpp:170
-namespace f4m_141c3d350 {
-// A stream of bytes the engine loads from.  src: modding community (NiBinaryStream)
-class NiBinaryStream {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual size_t DoRead(void* buffer, size_t bytes);
-
-    void Read(void* buffer, size_t bytes) { position += DoRead(buffer, bytes); }
-
-    uint64_t position;
-};
-
-struct NiStream;
-
-// Returns the binary stream a NiStream reads from.
-inline NiBinaryStream* GetInput(NiStream* stream) {
-    return *reinterpret_cast<NiBinaryStream**>(reinterpret_cast<char*>(stream) + 0x398);
-}
-
-class NiLookAtController;
-void NiTimeController_LoadBinary(NiLookAtController* controller, NiStream* stream);
-void NiStream_ReadLinkID(NiStream* stream);
-
-// A controller that turns its target toward another object.  src: RTTI
-class NiLookAtController {
-public:
-    void LoadBinary(NiStream* stream);
-};
-
-// Loads the time controller part, the 16-bit flags, then the link to the look-at target.  src: modding community (NiObject::LoadBinary)
-void NiLookAtController::LoadBinary(NiStream* stream) {
-    NiTimeController_LoadBinary(this, stream);
-    GetInput(stream)->Read(reinterpret_cast<char*>(this) + 0x48, 2);
-    NiStream_ReadLinkID(stream);
-}
-}   // namespace f4m_141c3d350
-
 // @f4 0x141c3d3a0
 // NiLookAtController::LinkObject   nilookatcontroller.cpp:179
 namespace f4m_141c3d3b0 {
@@ -420,36 +377,6 @@ bool NiLookAtController::NiLookAtController_RegisterStreamables(NiStream& stream
 }
 }   // namespace f4m_141c3d3f0
 
-// @f4 0x141c3d430
-// NiLookAtController::SaveBinary   nilookatcontroller.cpp:197
-namespace f4m_141c3d440 {
-extern "C" void NiTimeController_SaveBinary(void* self);
-
-struct Cls_141c3d440 {
-    uint8_t unk00[0x48];
-    uint64_t unk48;
-    uint64_t unk50;
-};
-
-struct Cls_141c3d440_arg2 {
-    uint8_t unk00[0x3a0];
-    void* ptr3a0;
-};
-
-extern "C" void NiLookAtController_SaveBinary(Cls_141c3d440* self, Cls_141c3d440_arg2* arg)
-{
-    NiTimeController_SaveBinary(self);
-    void* rbx = arg->ptr3a0;
-    void** vtable = *reinterpret_cast<void***>(rbx);
-    typedef uint64_t (*Fn30)(void*, uint64_t*, uint32_t);
-    uint64_t result = reinterpret_cast<Fn30>(vtable[6])(rbx, &self->unk48, 2);
-    *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(rbx) + 8) += result;
-    void** argVtable = *reinterpret_cast<void***>(arg);
-    typedef void (*Fn58)(void*, uint64_t);
-    reinterpret_cast<Fn58>(argVtable[11])(arg, self->unk50);
-}
-}   // namespace f4m_141c3d440
-
 // @f4 0x141c3d490
 // NiLookAtController::IsEqual   nilookatcontroller.cpp:205
 namespace f4m_141c3d4a0 {
@@ -709,19 +636,6 @@ void NiLookAtController_ProcessClone(NiLookAtController* self, NiCloningProcess*
     }
 }
 }   // namespace f4m_141c3dc20
-
-// @f4 0x141c3dd20
-// CreateNS_NiLookAtController::Create   nilookatcontroller.cpp:167
-namespace f4m_141c3dd30 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiLookAtController_CreateObject();
-
-void CreateNS_NiLookAtController_Create(void)
-{
-    NiLookAtController_CreateObject();
-    return;
-}
-}   // namespace f4m_141c3dd30
 
 // @f4 0x141c3dde0
 // NiLookAtController::NiLookAtController   nilookatcontroller.inl:17

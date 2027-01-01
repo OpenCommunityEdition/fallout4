@@ -29,18 +29,68 @@ class __declspec(dllexport) PlayerCharacter;
 #include "bsresource/bsresourceentrydb.h"
 #include "game/ai/aiprocess.h"
 #include "game/ai/playercharacter.h"
+#include "game/interface/hud/hudactionpointmeter.h"
+#include "game/interface/hud/hudactiveeffectsdisplay.h"
+#include "game/interface/hud/hudammocounter.h"
+#include "game/interface/hud/hudcompass.h"
 #include "game/interface/hud/hudcomponentbase.h"
+#include "game/interface/hud/hudcriticalmeter.h"
+#include "game/interface/hud/hudcrosshair.h"
+#include "game/interface/hud/hudenemyhealthmeter.h"
 #include "game/interface/hud/hudevents.h"
+#include "game/interface/hud/hudexperiencemeter.h"
+#include "game/interface/hud/hudfatiguewarning.h"
+#include "game/interface/hud/hudfloatingquestmarkers.h"
+#include "game/interface/hud/hudmessages.h"
 #include "game/interface/hud/hudmodes.h"
+#include "game/interface/hud/hudperkvaultboy.h"
+#include "game/interface/hud/hudplayerhealthmeter.h"
+#include "game/interface/hud/hudquestnotifications.h"
+#include "game/interface/hud/hudquickcontainer.h"
+#include "game/interface/hud/hudradiationmeter.h"
 #include "game/interface/hud/hudradiationmodel.h"
+#include "game/interface/hud/hudrollover.h"
+#include "game/interface/hud/hudsubtitletext.h"
+#include "game/interface/hud/hudtutorialtext.h"
 #include "game/interface/hudscreenmodel.h"
 #include "game/interface/interface3drenderer.h"
+#include "game/interface/menus/hudflashobjects.h"
 #include "game/interface/menus/hudmenu.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
 template unsigned int BSTArray<BSGFxShaderFXTarget *, BSTArrayHeapAllocator>::Add<HUDComponentBase *>(HUDComponentBase *);
+template void HUDMenu::AddHUDObject<DirectionalHitIndicators>(char const *);
+template void HUDMenu::AddHUDObject<ExplosiveIndicators>(char const *);
+template void HUDMenu::AddHUDObject<FlashHitIndicator>(char const *);
+template void HUDMenu::AddHUDObject<FlashVaultBoyCondition>(char const *);
+template void HUDMenu::AddHUDObject<HUDActionPointMeter>(char const *);
+template void HUDMenu::AddHUDObject<HUDActiveEffectsDisplay>(char const *);
+template void HUDMenu::AddHUDObject<HUDAmmoCounter>(char const *);
+template void HUDMenu::AddHUDObject<HUDCompass>(char const *);
+template void HUDMenu::AddHUDObject<HUDCriticalMeter>(char const *);
+template void HUDMenu::AddHUDObject<HUDCrosshair>(char const *);
+template void HUDMenu::AddHUDObject<HUDEnemyHealthMeter>(char const *);
+template void HUDMenu::AddHUDObject<HUDExperienceMeter>(char const *);
+template void HUDMenu::AddHUDObject<HUDExplosiveAmmoCounter>(char const *);
+template void HUDMenu::AddHUDObject<HUDFatigueWarning>(char const *);
+template void HUDMenu::AddHUDObject<HUDFlashLightWidget>(char const *);
+template void HUDMenu::AddHUDObject<HUDFloatingQuestMarkers>(char const *);
+template void HUDMenu::AddHUDObject<HUDLocationText>(char const *);
+template void HUDMenu::AddHUDObject<HUDMessages>(char const *);
+template void HUDMenu::AddHUDObject<HUDObjectiveUpdates>(char const *);
+template void HUDMenu::AddHUDObject<HUDPerkVaultBoy>(char const *);
+template void HUDMenu::AddHUDObject<HUDPlayerHealthMeter>(char const *);
+template void HUDMenu::AddHUDObject<HUDPowerArmorLowBatterWarningText>(char const *);
+template void HUDMenu::AddHUDObject<HUDQuestUpdates>(char const *);
+template void HUDMenu::AddHUDObject<HUDQuestVaultBoy>(char const *);
+template void HUDMenu::AddHUDObject<HUDQuickContainer>(char const *);
+template void HUDMenu::AddHUDObject<HUDRadiationMeter>(char const *);
+template void HUDMenu::AddHUDObject<HUDRollover>(char const *);
+template void HUDMenu::AddHUDObject<HUDStealthMeter>(char const *);
+template void HUDMenu::AddHUDObject<HUDSubtitleText>(char const *);
+template void HUDMenu::AddHUDObject<HUDTutorialText>(char const *);
 template void BSTArray<BSTEventSink<ExitPowerArmor::Event> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<ExitPowerArmor::Event> *const &>(unsigned int, unsigned int, BSTEventSink<ExitPowerArmor::Event> *const &);
 template void BSTArray<BSTEventSink<PreloadPowerArmor::Event> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<PreloadPowerArmor::Event> *const &>(unsigned int, unsigned int, BSTEventSink<PreloadPowerArmor::Event> *const &);
 template void BSTArray<BSTEventSink<PowerArmorLightData> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<PowerArmorLightData> *const &>(unsigned int, unsigned int, BSTEventSink<PowerArmorLightData> *const &);
@@ -272,6 +322,32 @@ template BSTEventSink<PowerArmorLightData> *const & BSTArray<BSTEventSink<PowerA
 template BSTEventSink<RequestHUDModesEvent> *const & BSTArray<BSTEventSink<RequestHUDModesEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>> *const & BSTArray<BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>> & BSTArray<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>>, BSTArrayHeapAllocator>::operator[](unsigned int);
+template HUDComponentBase * std::unique_ptr<HUDComponentBase, std::default_delete<HUDComponentBase>>::operator->() const;
+template BSTEventSink<ExitPowerArmor::Event> *& BSTArrayIterator<BSTEventSink<ExitPowerArmor::Event> *>::operator*() const;
+template BSTEventSink<PreloadPowerArmor::Event> *& BSTArrayIterator<BSTEventSink<PreloadPowerArmor::Event> *>::operator*() const;
+template BSTEventSink<HUDModeEvent> *& BSTArrayIterator<BSTEventSink<HUDModeEvent> *>::operator*() const;
+template BSTEventSink<HUDReinitializedEvent> *& BSTArrayIterator<BSTEventSink<HUDReinitializedEvent> *>::operator*() const;
+template BSTEventSink<PowerArmorLightData> *& BSTArrayIterator<BSTEventSink<PowerArmorLightData> *>::operator*() const;
+template BSTEventSink<RequestHUDModesEvent> *& BSTArrayIterator<BSTEventSink<RequestHUDModesEvent> *>::operator*() const;
+template BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>> *>::operator*() const;
+template BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>> *>::operator*() const;
+template BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>> *>::operator*() const;
+template BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>> *>::operator*() const;
+template std::unique_ptr<HUDComponentBase, std::default_delete<HUDComponentBase>> & BSTArrayIterator<std::unique_ptr<HUDComponentBase, std::default_delete<HUDComponentBase>>>::operator*() const;
+template HUDModeType & BSTArrayIterator<HUDModeType>::operator*() const;
+template HUDComponentBase & std::unique_ptr<HUDComponentBase, std::default_delete<HUDComponentBase>>::operator*() const;
+template BSTArrayIterator<BSTEventSink<ExitPowerArmor::Event> *> & BSTArrayIterator<BSTEventSink<ExitPowerArmor::Event> *>::operator++();
+template BSTArrayIterator<BSTEventSink<PreloadPowerArmor::Event> *> & BSTArrayIterator<BSTEventSink<PreloadPowerArmor::Event> *>::operator++();
+template BSTArrayIterator<BSTEventSink<HUDModeEvent> *> & BSTArrayIterator<BSTEventSink<HUDModeEvent> *>::operator++();
+template BSTArrayIterator<BSTEventSink<HUDReinitializedEvent> *> & BSTArrayIterator<BSTEventSink<HUDReinitializedEvent> *>::operator++();
+template BSTArrayIterator<BSTEventSink<PowerArmorLightData> *> & BSTArrayIterator<BSTEventSink<PowerArmorLightData> *>::operator++();
+template BSTArrayIterator<BSTEventSink<RequestHUDModesEvent> *> & BSTArrayIterator<BSTEventSink<RequestHUDModesEvent> *>::operator++();
+template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>> *>::operator++();
+template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>> *>::operator++();
+template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>> *>::operator++();
+template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>> *>::operator++();
+template BSTArrayIterator<std::unique_ptr<HUDComponentBase, std::default_delete<HUDComponentBase>>> & BSTArrayIterator<std::unique_ptr<HUDComponentBase, std::default_delete<HUDComponentBase>>>::operator++();
+template BSTArrayIterator<HUDModeType> & BSTArrayIterator<HUDModeType>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<ExitPowerArmor::Event> *, BSTEventSink<ExitPowerArmor::Event> *>::operator()(BSTEventSink<ExitPowerArmor::Event> *const &, BSTEventSink<ExitPowerArmor::Event> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<PreloadPowerArmor::Event> *, BSTEventSink<PreloadPowerArmor::Event> *>::operator()(BSTEventSink<PreloadPowerArmor::Event> *const &, BSTEventSink<PreloadPowerArmor::Event> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<PowerArmorLightData> *, BSTEventSink<PowerArmorLightData> *>::operator()(BSTEventSink<PowerArmorLightData> *const &, BSTEventSink<PowerArmorLightData> *const &) const;

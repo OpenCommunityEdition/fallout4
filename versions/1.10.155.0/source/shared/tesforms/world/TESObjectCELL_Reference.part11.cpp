@@ -5683,38 +5683,6 @@ void Holder_1403eabe0::BSOcclusionShape_SetRotation(const Transform34_1403eabe0&
 }
 }   // namespace f4m_1403eabe0
 
-// @f4 0x1403eac40
-// BSPortal::SetSharedGeometryNode   bsportal.h:146
-namespace f4m_1403eac50 {
-// A reference-counted object that frees itself.  src: reasoned name
-struct RefObject {
-    virtual void Unknown00();
-    virtual void DeleteThis() = 0;  // vtable +0x8
-    volatile long refCount;
-};
-
-// An object holding a counted pointer at +0x140.  src: reasoned name
-struct Holder {
-    char unknown000[0x140];
-    RefObject* object;
-
-    void BSPortal_SetSharedGeometryNode(RefObject* other);
-};
-
-// Takes a reference to the new object and releases the old one.
-void Holder::BSPortal_SetSharedGeometryNode(RefObject* other)
-{
-    RefObject* old = object;
-    if (old != other) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        object = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
-            old->DeleteThis();
-    }
-}
-}   // namespace f4m_1403eac50
-
 // @f4 0x1403eade0
 // BSTArray<std::unique_ptr<`anonymous namespace'::QueuedNodeAttaches,std::default_delete<`anonymous namespace'::QueuedNodeAttaches> >,BSTArrayHeapAllocator>::Swap   bstarray.h:346
 namespace f4m_1403eadf0 {

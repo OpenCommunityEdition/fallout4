@@ -15,7 +15,7 @@ BSBlendTreadTransfInterpolator::~BSBlendTreadTransfInterpolator() {
 
 namespace CreateNS_BSBlendTreadTransfInterpolator {
 
-NiObject * Create() {
+NiObject *Create() {
     return BSBlendTreadTransfInterpolator::CreateObject();
 }
 

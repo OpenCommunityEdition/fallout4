@@ -8130,37 +8130,6 @@ void* CreationClub_DownloadedTextureData_vector_deleting_destructor(void* ptr, u
 }
 }   // namespace f4m_140b5bd50
 
-// @f4 0x140b5c280
-// CreationClub::AsyncModRequest::`scalar deleting destructor'
-namespace f4m_140b5c290 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AUAsyncModRequest@CreationClub@@)
-namespace CreationClub {
-    struct AsyncModRequest {
-    public:
-        virtual ~AsyncModRequest() {}
-    };
-}
-
-// src: RTTI (slot 0 of CreationClub::AsyncModRequest's vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(CreationClub::AsyncModRequest* object, unsigned int flags)
-{
-    object->CreationClub::AsyncModRequest::~AsyncModRequest();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140b5c290
-
 // @f4 0x140b5c430
 // CreationClub::BundleChildrenRequest::`scalar deleting destructor'
 namespace f4m_140b5c440 {
@@ -8244,49 +8213,6 @@ Object* CreationClub_CategorySearchRequest_scalar_deleting_destructor(Object* ap
 	return apThis;
 }
 }   // namespace f4m_140b5c4d0
-
-// @f4 0x140b5c530
-// CreationClub::CreationChanged_ConfirmResetCallback::`scalar deleting destructor'
-namespace f4m_140b5c540 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
-
-// src: RTTI (.?AVIMessageBoxCallback@@)
-class IMessageBoxCallback : public BSIntrusiveRefCounted {
-public:
-    virtual ~IMessageBoxCallback() {}
-};
-
-// src: RTTI (.?AUCreationChanged_ConfirmResetCallback@CreationClub@@)
-namespace CreationClub {
-    struct CreationChanged_ConfirmResetCallback : public IMessageBoxCallback {
-    public:
-        virtual ~CreationChanged_ConfirmResetCallback() {}
-    };
-}
-
-// src: RTTI (slot 0 of CreationClub::CreationChanged_ConfirmResetCallback's vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(CreationClub::CreationChanged_ConfirmResetCallback* object, unsigned int flags)
-{
-    object->CreationClub::CreationChanged_ConfirmResetCallback::~CreationChanged_ConfirmResetCallback();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140b5c540
 
 // @f4 0x140b5c580
 // CreationClubMenu::`scalar deleting destructor'

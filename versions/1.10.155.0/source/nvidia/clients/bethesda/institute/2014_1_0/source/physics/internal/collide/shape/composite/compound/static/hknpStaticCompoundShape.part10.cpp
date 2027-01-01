@@ -5715,71 +5715,6 @@ void hknpCompoundShapeInternals_castRayImpl_2(Context* context, Source* source, 
 
 }   // namespace f4m_14154a8b0
 
-// @f4 0x14154b3c0
-// hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::collectLeavesWithCollector<hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::LeafIndexCollector>   hkcdstatictree.inl:169
-namespace f4m_14154b3d0 {
-// Node in the tree's packed six-byte storage. // src: PDB 1.10.155
-struct hkcdStaticTreeNode
-{
-    unsigned char unused[3];
-    signed char m_hiData;
-    unsigned short m_loData;
-};
-
-// Array of leaf indices gathered by the collector. // src: PDB 1.10.155
-struct hkIntArray
-{
-    int* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// Collects leaf indices while walking the tree. // src: PDB 1.10.155
-struct LeafIndexCollector
-{
-    hkIntArray* m_indicesArray;
-};
-
-// Static collision tree with dynamically stored nodes. // src: PDB 1.10.155
-struct hkcdStaticTree
-{
-    hkcdStaticTreeNode* m_nodeData;
-};
-
-extern "C" unsigned char hkContainerHeapAllocator_s_alloc[];
-extern "C" void hkArrayUtil_reserveMore(void* allocator, void** data, int itemSize);
-
-// hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::collectLeavesWithCollector
-// // src: PDB 1.10.155
-void collectLeavesWithCollector(hkcdStaticTree* tree, int node, LeafIndexCollector* collector)
-{
-    int currentNode = node;
-    int lastNode = node;
-    int cursor = node;
-    do
-    {
-        uintptr_t nodeAddr = (uintptr_t)(cursor * 6) + (uintptr_t)tree->m_nodeData;
-        signed char hiData = *(signed char*)(nodeAddr + 3);
-        if (hiData < 0)
-        {
-            int childIndex = currentNode + 2 * (*(unsigned short*)(nodeAddr + 4) | (((unsigned char)hiData & 0x7F) << 16));
-            if (lastNode > childIndex)
-                childIndex = lastNode;
-            lastNode = childIndex;
-        }
-        else
-        {
-            hkIntArray* indices = collector->m_indicesArray;
-            if (indices->m_size == (indices->m_capacityAndFlags & 0x3FFFFFFF))
-                hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, (void**)&indices->m_data, 4);
-            indices->m_data[indices->m_size++] = currentNode;
-        }
-        ++currentNode;
-        ++cursor;
-    } while (currentNode <= lastNode);
-}
-}   // namespace f4m_14154b3d0
-
 // @f4 0x14154b650
 // hkcdStaticTree::Filtering<1>::computeFilter<hknpStaticCompoundShapeTree>   hkcdstatictree.inl:336
 namespace f4m_14154b660 {
@@ -16951,34 +16886,6 @@ int64_t hkcdDynamicTree_DynamicStorage_allocateNode(EntryPool* pool) {
 }
 }   // namespace f4m_141571e40
 
-// @f4 0x141571e90
-// hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::LeafIndexCollector::append   hkcdstatictree.h:129
-namespace f4m_141571ea0 {
-struct Array
-{
-    uint32_t* entries;
-    int32_t count;
-    int32_t capacityAndFlags;
-};
-
-struct Container
-{
-    Array* array;
-};
-
-extern unsigned char hkContainerHeapAllocator_s_alloc[];
-
-void hkArrayUtil_reserveMore(void* allocator, Array* array, int entrySize);
-
-void Tree_LeafIndexCollector_append(Container* object, void* owner, uint32_t value)
-{
-    Array* array = object->array;
-    if (array->count == (array->capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, sizeof(uint32_t));
-    array->entries[array->count++] = value;
-}
-}   // namespace f4m_141571ea0
-
 // @f4 0x141571f60
 // hknpCompoundShapeInternalsKeyMask::calcSize   hknpcompoundshapeinternals.h:326
 namespace f4m_141571f70 {
@@ -18352,27 +18259,6 @@ Entry6* hkcdStaticTree_DynamicStorage_getNode(Holder* holder, int index) {
     return holder->entries + index;
 }
 }   // namespace f4m_141572f40
-
-// @f4 0x141572f40
-// hkcdStaticTree::DynamicStorage<hkcdStaticTree::Codec3Axis6>::getNode   hkcdstatictreestorages.h:51
-namespace f4m_141572f50 {
-// src: reasoned; a 6-byte entry of three 16-bit values
-struct Entry_141572f50 {
-    unsigned short a;
-    unsigned short b;
-    unsigned short c;
-};
-
-struct Table_141572f50 {
-    Entry_141572f50* entries;  // 00
-};
-
-// src: reasoned; address of entry i. Name unknown.
-Entry_141572f50* hkcdStaticTree_DynamicStorage_getNode_2(const Table_141572f50* table, int i)
-{
-    return &table->entries[i];
-}
-}   // namespace f4m_141572f50
 
 // @f4 0x141572f50
 // hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::getNode   hkcddynamictree.h:264

@@ -68,6 +68,8 @@ template void hkRefPtr<hkbCharacterStringData>::operator=(hkbCharacterStringData
 template void hkRefPtr<hkbMirroredSkeletonInfo>::operator=(hkbMirroredSkeletonInfo *);
 template hkbCharacterStringData::FileNameMeshNamePair & hkArrayBase<hkbCharacterStringData::FileNameMeshNamePair>::operator[](int);
 template hkMatrix4f const & hkArrayBase<hkMatrix4f>::operator[](int) const;
+template hkbCharacterStringData * hkRefPtr<hkbCharacterStringData>::operator->() const;
+template hkbVariableValueSet * hkRefPtr<hkbVariableValueSet>::operator->() const;
 template void hkArrayBase<hkMatrix4f>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkbVariableInfo>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkMatrix4f>::clear();
@@ -78,6 +80,7 @@ template int hkArrayBase<hkMatrix4f>::getCapacity() const;
 template int hkArrayBase<hkbCharacterStringData::FileNameMeshNamePair>::getSize() const;
 
 #ifdef BETAVERSION
+int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
 template void hkArrayUtil::constructWithCopy<hkbVariableInfo>(hkbVariableInfo *, int, hkbVariableInfo const &, hkTrait::TraitBool<0>);
 template hkbVariableInfo const * hkAddByteOffsetConst<hkbVariableInfo>(hkbVariableInfo const *, __int64);
 template hkArray<short, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);

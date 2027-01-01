@@ -1,9 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for ButtonBarMenu.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) ButtonBarMenuUpdateEvent;
+namespace Scaleform { namespace GFx { class __declspec(dllexport) Value; } }
 class __declspec(dllexport) BSGFxObject;
 class __declspec(dllexport) IMenu;
 class __declspec(dllexport) ButtonHintDataWithClone;
+class __declspec(dllexport) BSGFxShaderFXTarget;
 class __declspec(dllexport) ButtonHintBar;
 
 #include <memory>
@@ -94,6 +96,13 @@ template bool BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<SaveLoadMe
 template bool BSTArrayConstIterator<BSTEventSink<ButtonBarMenuUpdateEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<ButtonBarMenuUpdateEvent> *> const &) const;
 template BSTEventSink<ButtonBarMenuUpdateEvent> *const & BSTArray<BSTEventSink<ButtonBarMenuUpdateEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template std::unique_ptr<ButtonHintDataWithClone, std::default_delete<ButtonHintDataWithClone>> & BSTArray<std::unique_ptr<ButtonHintDataWithClone, std::default_delete<ButtonHintDataWithClone>>, BSTArrayHeapAllocator>::operator[](unsigned int);
+template BSTEventSink<BSTValueRequestEvent<SaveLoadMessageStringEvent>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<SaveLoadMessageStringEvent>> *>::operator*() const;
+template BSTEventSink<ButtonBarMenuUpdateEvent> *& BSTArrayIterator<BSTEventSink<ButtonBarMenuUpdateEvent> *>::operator*() const;
+template ButtonHintBar & std::unique_ptr<ButtonHintBar, std::default_delete<ButtonHintBar>>::operator*() const;
+template ButtonHintDataVector & std::unique_ptr<ButtonHintDataVector, std::default_delete<ButtonHintDataVector>>::operator*() const;
+template ButtonHintDataWithClone & std::unique_ptr<ButtonHintDataWithClone, std::default_delete<ButtonHintDataWithClone>>::operator*() const;
+template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<SaveLoadMessageStringEvent>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<SaveLoadMessageStringEvent>> *>::operator++();
+template BSTArrayIterator<BSTEventSink<ButtonBarMenuUpdateEvent> *> & BSTArrayIterator<BSTEventSink<ButtonBarMenuUpdateEvent> *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<ButtonBarMenuUpdateEvent> *, BSTEventSink<ButtonBarMenuUpdateEvent> *>::operator()(BSTEventSink<ButtonBarMenuUpdateEvent> *const &, BSTEventSink<ButtonBarMenuUpdateEvent> *const &) const;
 template void std::default_delete<ButtonHintDataWithClone>::operator()(ButtonHintDataWithClone *) const;
 template unsigned int BSTArray<BSTEventSink<ButtonBarMenuUpdateEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<ButtonBarMenuUpdateEvent> *const &);

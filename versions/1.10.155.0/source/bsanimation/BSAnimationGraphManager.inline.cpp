@@ -3,12 +3,15 @@
 struct __declspec(dllexport) BSActiveGraphIfInactiveEvent;
 class __declspec(dllexport) BShkbAnimationGraph;
 class __declspec(dllexport) BSAnimationGraphChannel;
+class __declspec(dllexport) IPostAnimationChannelUpdateFunctor;
+class __declspec(dllexport) BSAnimationGraphLoadScrapper;
 
 #include "bsanimation/bsanimationgraph.h"
 #include "bsanimation/bsanimationgraphchannel.h"
 #include "bsanimation/bsanimationgraphevent.h"
 #include "bsanimation/bsanimationgraphmanager.h"
 #include "bsanimation/bsanimationstream.h"
+#include "bsanimation/bsanimationupdatedata.h"
 #include "bsanimation/bshkbanimationgraph.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
@@ -99,6 +102,7 @@ template BSTSingletonImplicit<BSTFactoryManager<BSFixedString, BSAnimationGraphL
 template BSTStaticHashMap<BSFixedString, BSAnimationGraphLoadScrapper const *, 2, ::BSTScatterTableDefaultHashPolicy>::~BSTStaticHashMap();
 template BSTStaticHashMapBase<BSFixedString, BSAnimationGraphLoadScrapper const *, 2, ::BSTScatterTableDefaultHashPolicy>::ScatterTableType<BSFixedString, BSAnimationGraphLoadScrapper const *>::~ScatterTableType();
 template BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointerIntrusiveRefCount> const &);
+template bool BSTSmartPointer<BSAnimationGraphChannel, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
 template bool BSTObjectArena<BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator==(BSTObjectArena<BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template bool BSTArrayConstIterator<BSTEventSink<BSActiveGraphIfInactiveEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<BSActiveGraphIfInactiveEvent> *> const &) const;
 template bool BSTArrayConstIterator<BSTSmartPointer<BSAnimationGraphChannel, ::BSTSmartPointerIntrusiveRefCount>>::operator!=(BSTArrayConstIterator<BSTSmartPointer<BSAnimationGraphChannel, ::BSTSmartPointerIntrusiveRefCount>> const &) const;
@@ -109,6 +113,16 @@ template BSTSmartPointer<BSAnimationGraphChannel, ::BSTSmartPointerIntrusiveRefC
 template BSTSmartPointer<BSAnimationGraphChannel, ::BSTSmartPointerIntrusiveRefCount> const & BSTArray<BSTSmartPointer<BSAnimationGraphChannel, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSAnimationGraphManager::DependentManagerSmartPtr & BSTArray<BSAnimationGraphManager::DependentManagerSmartPtr, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSAnimationGraphManager::DependentManagerSmartPtr const & BSTArray<BSAnimationGraphManager::DependentManagerSmartPtr, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSAnimationGraphManager * BSTPointerAndFlags<BSTSmartPointer<BSAnimationGraphManager, ::BSTSmartPointerIntrusiveRefCount>, 1>::operator->() const;
+template BSAnimationGraphChannel * BSTSmartPointer<BSAnimationGraphChannel, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template BSTSmartPointer<BSAnimationGraphChannel, ::BSTSmartPointerIntrusiveRefCount> const & BSTArrayConstIterator<BSTSmartPointer<BSAnimationGraphChannel, ::BSTSmartPointerIntrusiveRefCount>>::operator*() const;
+template BSTEventSink<BSActiveGraphIfInactiveEvent> *& BSTArrayIterator<BSTEventSink<BSActiveGraphIfInactiveEvent> *>::operator*() const;
+template BSTSmartPointer<BSAnimationGraphChannel, ::BSTSmartPointerIntrusiveRefCount> & BSTArrayIterator<BSTSmartPointer<BSAnimationGraphChannel, ::BSTSmartPointerIntrusiveRefCount>>::operator*() const;
+template BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointerIntrusiveRefCount> & BSTObjectArena<BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
+template BSTArrayConstIterator<BSTSmartPointer<BSAnimationGraphChannel, ::BSTSmartPointerIntrusiveRefCount>> & BSTArrayConstIterator<BSTSmartPointer<BSAnimationGraphChannel, ::BSTSmartPointerIntrusiveRefCount>>::operator++();
+template BSTArrayIterator<BSTEventSink<BSActiveGraphIfInactiveEvent> *> & BSTArrayIterator<BSTEventSink<BSActiveGraphIfInactiveEvent> *>::operator++();
+template BSTArrayIterator<BSTSmartPointer<BSAnimationGraphChannel, ::BSTSmartPointerIntrusiveRefCount>> & BSTArrayIterator<BSTSmartPointer<BSAnimationGraphChannel, ::BSTSmartPointerIntrusiveRefCount>>::operator++();
+template BSTObjectArena<BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
 template bool ArrayEqualFunctor<BSAnimationGraphManager::DependentManagerSmartPtr, BSTSmartPointer<BSAnimationGraphManager, ::BSTSmartPointerIntrusiveRefCount>>::operator()(BSAnimationGraphManager::DependentManagerSmartPtr const &, BSTSmartPointer<BSAnimationGraphManager, ::BSTSmartPointerIntrusiveRefCount> const &) const;
 template BSAnimationGraphChannel * BSTSmartPointerIntrusiveRefCount<BSAnimationGraphChannel>::Acquire(BSAnimationGraphChannel *);
 template unsigned int BSTArray<BSTTuple<BSFixedString, BSFixedString>, BSScrapArrayAllocator>::Add(BSTTuple<BSFixedString, BSFixedString> const &);
@@ -189,6 +203,8 @@ template BSTArrayIterator<BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointer
 template bool BSTSmartPointer<BSAnimationGraphChannel, ::BSTSmartPointerIntrusiveRefCount>::operator==(BSAnimationGraphChannel const *) const;
 template bool BSTArrayConstIterator<BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointerIntrusiveRefCount>>::operator!=(BSTArrayConstIterator<BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointerIntrusiveRefCount>> const &) const;
 template bool BSTSmartPointer<BSAnimationGraphChannel, ::BSTSmartPointerIntrusiveRefCount>::operator!=(BSAnimationGraphChannel const *) const;
+template BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointerIntrusiveRefCount> & BSTArrayIterator<BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointerIntrusiveRefCount>>::operator*() const;
+template BSTArrayIterator<BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointerIntrusiveRefCount>> & BSTArrayIterator<BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointerIntrusiveRefCount>>::operator++();
 template BSTArrayIterator<BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointerIntrusiveRefCount>, BSTSmallArrayHeapAllocator<8>>::begin();
 template BSTArrayIterator<BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointerIntrusiveRefCount>, BSTSmallArrayHeapAllocator<8>>::end();
 #endif

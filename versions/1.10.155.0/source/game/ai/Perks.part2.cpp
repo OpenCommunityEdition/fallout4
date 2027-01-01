@@ -1235,45 +1235,6 @@ bool lambda_57839150(ManagedObject* const& object)
 }
 }   // namespace f4m_1409c9ab0
 
-// @f4 0x1409c9b00
-// BSTArray<ReferenceCountedPerk,BSTArrayHeapAllocator>::Add<BGSPerk *>   bstarray.inl:629
-namespace f4m_1409c9b10 {
-struct Object;
-struct Elem1_0;
-
-struct Object
-{
-	BSTArrayHeapAllocator k0;
-	BSTArrayBase k10;
-};
-
-struct Elem1_0
-{
-	unsigned __int64 u0;
-	unsigned int u8;
-	char pad0c[0x4];
-};
-
-
-
-unsigned int BSTArray_Add(Object* apThis, unsigned __int64 auiArg1)
-{
-	unsigned int v0 = apThis->k0.capacity;
-	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, v0, 0x10);
-	if ((unsigned int)r0 != 0xffffffff)
-	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
-	if (v1)
-	{
-	v1->u0 = auiArg1;
-	v1->u8 = 1;
-	}
-	}
-	return r0;
-}
-}   // namespace f4m_1409c9b10
-
 // @f4 0x1409c9b60
 // `anonymous namespace'::CheckAllocArray<PerkRankData *>   perks.cpp:63
 namespace f4m_1409c9b70 {
@@ -1469,92 +1430,6 @@ void* BSTArray_scalar_deleting_destructor_3(ArrayObject* object, uint32_t flags)
     return object;
 }
 }   // namespace f4m_1409ca780
-
-// @f4 0x1409cae90
-// BSTArray<ReferenceCountedPerk,BSTArrayHeapAllocator>::SetSize   bstarray.inl:380
-namespace f4m_1409caea0 {
-class BGSPerk;
-
-// The element type named by the PDB declaration of SetSize (a struct). Its layout is inferred, not a
-// PDB fact: 16 bytes, a perk pointer then a 32-bit reference count, both zeroed by the default
-// constructor; the field names and the count's type are guesses.
-struct ReferenceCountedPerk {
-	ReferenceCountedPerk() : pPerk(NULL), uiRefCount(0) {}
-
-	BGSPerk* pPerk;
-	uint32_t uiRefCount;
-};
-
-// The heap allocator's grow functions (BSTArrayHeapAllocator::Allocate and ::Reallocate); the shared
-// header does not declare them yet, so they are called as free functions taking the allocator.
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* apAllocator, uint32_t auiCount, uint32_t auiItemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* apAllocator, uint32_t auiMinCount, uint32_t auiFrontCount,
-	uint32_t auiShiftCount, uint32_t auiBackCount, uint32_t auiItemSize);
-
-// A growable array: the allocator at offset 0, the shared element count after it.
-// src: PC_PDB_2019 0x1409caea0
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-	bool SetSize(uint32_t aiNewSize);
-
-private:
-	// Default-constructs aiCount elements in place, starting at aiStartIndex.
-	void ConstructDefaultItems(uint32_t aiStartIndex, uint32_t aiCount)
-	{
-		T* pItem = static_cast<T*>(this->data) + aiStartIndex;
-		for (uint32_t i = 0; i < aiCount; ++i, ++pItem) {
-			new (pItem) T();
-		}
-	}
-
-	// Runs the destructor of aiCount elements, starting at aiStartIndex.
-	void DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
-	{
-		T* pItem = static_cast<T*>(this->data) + aiStartIndex;
-		for (uint32_t i = 0; i < aiCount; ++i, ++pItem) {
-			pItem->~T();
-		}
-	}
-};
-
-typedef BSTArray<ReferenceCountedPerk, BSTArrayHeapAllocator> ReferenceCountedPerkArray;
-
-// Resizes the array to aiNewSize elements: growing allocates or reallocates the block and
-// default-constructs the new elements, shrinking destroys the extra ones. Returns false
-// only when the block could not grow.
-// src: PC_PDB_2019 0x1409caea0
-template <>
-bool ReferenceCountedPerkArray::SetSize(uint32_t aiNewSize)
-{
-	bool bResult = true;
-	if (aiNewSize == 0) {
-		if (data) {
-			DestructItems(0, size);
-			size = 0;
-		}
-	} else if (aiNewSize == size) {
-		bResult = true;
-	} else if (aiNewSize > capacity) {
-		if (capacity == 0) {
-			bResult = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(ReferenceCountedPerk));
-		} else {
-			bResult = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(ReferenceCountedPerk));
-		}
-		if (bResult) {
-			ConstructDefaultItems(size, aiNewSize - size);
-		}
-	} else if (aiNewSize < size) {
-		DestructItems(aiNewSize, size - aiNewSize);
-	} else {
-		ConstructDefaultItems(size, aiNewSize - size);
-	}
-	if (bResult) {
-		size = aiNewSize;
-	}
-	return bResult;
-}
-}   // namespace f4m_1409caea0
 
 // @f4 0x142a74090
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615

@@ -124,27 +124,6 @@ void hknpNarrowPhaseTask_getName(Object_1418fb1d0* self, void* target)
 }
 }   // namespace f4m_1418fb1d0
 
-// @f4 0x1418fb1f0
-// hkArrayUtil::construct<hknpNarrowPhaseTask::ExistingPairsSubTask>   hkarrayutil.inl:15
-namespace f4m_1418fb200 {
-void hkArrayUtil_construct(int64_t argument1,int argument2)
-{
-  int64_t value1;
-
-  value1 = (int64_t)argument2;
-  if (0 < argument2) {
-    do {
-      if (argument1 != 0) {
-        *(uint32_t *)(argument1 + 0xc) = 0;
-      }
-      argument1 = argument1 + 0x20;
-      value1 = value1 + -1;
-    } while (value1 != 0);
-  }
-  return;
-}
-}   // namespace f4m_1418fb200
-
 // @f4 0x1418fb220
 // hkArrayUtil::construct<hknpNarrowPhaseTask::ThreadOutput>   hkarrayutil.inl:15
 namespace f4m_1418fb230 {
@@ -424,60 +403,6 @@ hknpNarrowPhaseWriters::~hknpNarrowPhaseWriters() // src: PC_PDB_2019 0x1418fb64
     m_activePairWriter.finalize();
 }
 }   // namespace f4m_1418fb640
-
-// @f4 0x1418fb820
-// hkArrayBase<hknpNarrowPhaseTask::ThreadOutput>::_setSize   hkarray.inl:310
-namespace f4m_1418fb830 {
-extern "C" void hknpNarrowPhaseTask_ThreadOutput_dtor(void*);
-extern "C" void hknpNarrowPhaseTask_ThreadOutput_ctor(void*);
-hkResult hkArrayUtil_reserve(hkMemoryAllocator& a, void* arr, int reqElem, int sizeElem);
-
-struct ThreadOutput
-{
-    uint8_t data[0x710];
-    ThreadOutput() { hknpNarrowPhaseTask_ThreadOutput_ctor(this); }
-    ~ThreadOutput() { hknpNarrowPhaseTask_ThreadOutput_dtor(this); }
-};
-
-struct ArrayBase
-{
-    ThreadOutput* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void hkArrayBase_setSize(hkMemoryAllocator& alloc, int n);
-};
-
-static inline void destruct(ThreadOutput* t, int n)
-{
-    for (int i = n - 1; i >= 0; --i)
-    {
-        t[i].~ThreadOutput();
-    }
-}
-
-static inline void construct(ThreadOutput* t, int n)
-{
-    for (int i = 0; i < n; ++i)
-    {
-        new (&t[i]) ThreadOutput();
-    }
-}
-
-void ArrayBase::hkArrayBase_setSize(hkMemoryAllocator& alloc, int n)
-{
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n)
-    {
-        int cap2 = cap * 2;
-        int newCap = (n < cap2) ? cap2 : n;
-        hkArrayUtil_reserve(alloc, this, newCap, sizeof(ThreadOutput));
-    }
-    destruct(m_data + n, m_size - n);
-    construct(m_data + m_size, n - m_size);
-    m_size = n;
-}
-}   // namespace f4m_1418fb830
 
 // @f4 0x1418fb960
 // hknpNarrowPhaseTask::createSubTasksForExistingPairs   hknpnarrowphasetask.cpp:150

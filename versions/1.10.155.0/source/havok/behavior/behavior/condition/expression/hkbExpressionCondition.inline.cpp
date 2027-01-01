@@ -11,5 +11,6 @@ class __declspec(dllexport) hkbExpressionCondition;
 
 template hkRefPtr<hkbCompiledExpressionSet>::hkRefPtr();
 template hkRefPtr<hkbCompiledExpressionSet>::~hkRefPtr();
+template hkbCompiledExpressionSet * hkRefPtr<hkbCompiledExpressionSet>::operator->() const;
 template void hkRefPtr<hkbCompiledExpressionSet>::setAndDontIncrementRefCount(hkbCompiledExpressionSet *);
 template hkbCompiledExpressionSet * hkRefPtr<hkbCompiledExpressionSet>::val() const;

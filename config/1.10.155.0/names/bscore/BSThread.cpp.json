@@ -2,12 +2,9 @@
 "2": {
 "??0Source@?A0x@BSThreadEvent@f4m_141b1d380@@QEAA@XZ": "??0Source@?A0x0cedbb01@BSThreadEvent@@QEAA@XZ",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
-"?BSTArrayBase_dtor@f4m_141b1d490@@YAXPEAUBSTArrayBase@@@Z": "??1BSTArrayBase@@IEAA@XZ",
-"?BSTArrayHeapAllocator_dtor@f4m_141b1d490@@YAXPEAVBSTArrayHeapAllocator@@@Z": "??1BSTArrayHeapAllocator@@IEAA@XZ",
 "?BSTEventSource_Notify@OperationEventSource@f4m_141b1cfb0@@QEAAXAEBUOperationEvent@2@@Z": "?Notify@?$BSTEventSource@UThreadEvent@BSThreadEvent@@@@QEAAXAEBUThreadEvent@BSThreadEvent@@@Z",
 "?BSTEventSource_RegisterSink@f4m_141b1d060@@YAXPEAX0@Z": "?RegisterSink@?$BSTEventSource@UThreadEvent@BSThreadEvent@@@@QEAAXPEAV?$BSTEventSink@UThreadEvent@BSThreadEvent@@@@@Z",
 "?BSTEventSource_UnregisterSink@f4m_141b1d080@@YAXPEAX0@Z": "?UnregisterSink@?$BSTEventSource@UThreadEvent@BSThreadEvent@@@@QEAAXPEAV?$BSTEventSink@UThreadEvent@BSThreadEvent@@@@@Z",
-"?BSTEventSource_dtor@f4m_141b1d490@@YAXPEAUObject@1@@Z": "??1?$BSTEventSource@UThreadEvent@BSThreadEvent@@@@QEAA@XZ",
 "?BSTEventSource_dtor@f4m_141b1d5d0@@YAPEAXPEAXH@Z": "??1?$BSTEventSource@UThreadEvent@BSThreadEvent@@@@QEAA@XZ",
 "?BSTSingletonSDMBase_InitSDM@f4m_141b1d770@@YAXXZ": "?InitSDM@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VSource@?A0x0cedbb01@BSThreadEvent@@U?$BSTSingletonSDMOpStaticBuffer@VSource@?A0x0cedbb01@BSThreadEvent@@@@@@@@SAXXZ",
 "?BSTSingletonSDM_InitSDM@f4m_141b1d740@@YAXXZ": "?InitSDM@?$BSTSingletonSDM@VSource@?A0x0cedbb01@BSThreadEvent@@UBSTSingletonSDMOpStaticBuffer@@@@SAXXZ",

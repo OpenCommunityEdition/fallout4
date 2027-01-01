@@ -11,6 +11,10 @@ SettingT<INISettingCollection> bAllowCharacterBumper("bAllowCharacterBumper:HAVO
 
 SettingT<INISettingCollection> bhkCharacterController::bUseCharacterRBS("bUseCharacterRB:HAVOK", true);
 
+void bhkCharacterController::SetRadius(float afValue) {}
+
+void bhkCharacterController::ChangeSize(float afValue) {}
+
 namespace {
 
 SettingT<INISettingCollection> fGoodPosCheckDepthS("fGoodPosCheckDepth:HAVOK", 0.1f);
@@ -18,3 +22,7 @@ SettingT<INISettingCollection> fGoodPosCastCheckDepthS("fGoodPosCastCheckDepth:H
 SettingT<INISettingCollection> fStepHeightModifier("fStepHeightModifier:HAVOK", 0.5f);
 
 }  // namespace
+
+void bhkCharacterController::ClearCollectorData() {
+    ClearCollectorDataImpl();
+}

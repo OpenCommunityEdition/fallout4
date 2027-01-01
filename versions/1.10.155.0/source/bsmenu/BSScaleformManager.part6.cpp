@@ -508,31 +508,6 @@ BSStreamParser<wchar_t>* BSStreamParser<wchar_t>::BSStreamParser_ctor(BSStreamPa
 }
 }   // namespace f4m_142111db0
 
-// @f4 0x142112070
-// BSResourceStreamParser::BSResourceStreamParser   bsresourcestreamparser.h:29
-namespace f4m_142112080 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x28];
-	void** pVtable30;
-};
-
-extern void* DAT_142eb9108[];
-extern void* DAT_142eb9148[];
-void BSResourceNiBinaryStream_ctor(Object*, unsigned __int64, unsigned int, unsigned int, unsigned char);
-
-Object* BSResourceStreamParser_ctor(Object* apThis, unsigned __int64 auiArg1)
-{
-	BSResourceNiBinaryStream_ctor(apThis, auiArg1, 0, 0, 0);
-	apThis->pVtable = DAT_142eb9108;
-	apThis->pVtable30 = DAT_142eb9148;
-	return apThis;
-}
-}   // namespace f4m_142112080
-
 // @f4 0x1421120b0
 // `anonymous namespace'::BSScaleformAllocatorPaged::BSScaleformAllocatorPaged   bsscaleformmanager.cpp:158
 namespace f4m_1421120c0 {
@@ -677,33 +652,6 @@ extern "C" void BSScaleformAllocatorPaged_dtor(Cls_142112570* self)
     self->vtable = &DAT_142c54c78;
 }
 }   // namespace f4m_142112570
-
-// @f4 0x142112a70
-// BSResourceStreamParser::`scalar deleting destructor'
-namespace f4m_142112a80 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class BSResourceStreamParser;
-
-void BSResourceStreamParser_dtor(BSResourceStreamParser* object);  // BSResourceStreamParser's destructor
-
-// src: RTTI (slot 0 of BSResourceStreamParser's vtable, .?AVBSResourceStreamParser@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(BSResourceStreamParser* object, unsigned int flags)
-{
-    BSResourceStreamParser_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_142112a80
 
 // @f4 0x142112ad0
 // `anonymous namespace'::BSScaleformAllocatorPaged::`scalar deleting destructor'
@@ -871,33 +819,6 @@ void* BSScaleformTranslator_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_142112c90
 
-// @f4 0x142112cc0
-// BSStreamParserData::`scalar deleting destructor'
-namespace f4m_142112cd0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class BSStreamParserData;
-
-void BSStreamParserData_dtor(BSStreamParserData* object);  // BSStreamParserData's destructor
-
-// src: RTTI (slot 0 of BSStreamParserData's vtable, .?AVBSStreamParserData@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(BSStreamParserData* object, unsigned int flags)
-{
-    BSStreamParserData_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_142112cd0
-
 // @f4 0x142112d20
 // Scaleform::Log::`scalar deleting destructor'
 namespace f4m_142112d30 {
@@ -974,50 +895,6 @@ void *ObjectStub::LoggingDisabler_scalar_deleting_destructor(unsigned int flag)
     return this;
 }
 }   // namespace f4m_142112d70
-
-// @f4 0x142112df0
-// Scaleform::GFx::Translator::`scalar deleting destructor'
-namespace f4m_142112e00 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object2* Scaleform_Memory_pGlobalHeap;
-extern unsigned char DAT_142eb8ff8[];
-void Scaleform_RefCountImplCore_dtor(Object*, int);
-
-void* GFx_Translator_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142eb8ff8;
-    Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_142112e00
 
 // @f4 0x142112e40
 // Scaleform::GFx::ZlibSupport::`scalar deleting destructor'
@@ -1780,25 +1657,6 @@ void* BSScaleformSysMemMapper_ReserveAddrSpace(void* object, uint64_t size)
 }
 }   // namespace f4m_142113850
 
-// @f4 0x142113860
-// Scaleform::GFx::StateBag::SetAS3Support   gfx_loader.h:1440
-namespace f4m_142113870 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(int, void*);
-};
-
-
-void GFx_StateBag_SetAS3Support(Object* apArg1, void* apArg2)
-{
-    apArg1->vf2(0x27, apArg2);
-}
-}   // namespace f4m_142113870
-
 // @f4 0x142113870
 // Scaleform::Render::Color::SetColorRGB   render_color.h:209
 namespace f4m_142113880 {
@@ -1873,25 +1731,6 @@ void GFx_StateBag_SetFontLib(Object* apArg1, void* apArg2)
 }
 }   // namespace f4m_1421138d0
 
-// @f4 0x1421138d0
-// Scaleform::GFx::StateBag::SetFontMap   gfx_loader.h:1392
-namespace f4m_1421138e0 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(int, void*);
-};
-
-
-void GFx_StateBag_SetFontMap(Object* apArg1, void* apArg2)
-{
-    apArg1->vf2(0x17, apArg2);
-}
-}   // namespace f4m_1421138e0
-
 // @f4 0x1421138e0
 // Scaleform::GFx::StateBag::SetImageCreator   gfx_imagecreator.h:192
 namespace f4m_1421138f0 {
@@ -1910,25 +1749,6 @@ void GFx_StateBag_SetImageCreator(Object* apArg1, void* apArg2)
     apArg1->vf2(0xe, apArg2);
 }
 }   // namespace f4m_1421138f0
-
-// @f4 0x1421138f0
-// Scaleform::GFx::StateBag::SetTranslator   gfx_loader.h:1299
-namespace f4m_142113900 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(int, void*);
-};
-
-
-void GFx_StateBag_SetTranslator(Object* apArg1, void* apArg2)
-{
-    apArg1->vf2(1, apArg2);
-}
-}   // namespace f4m_142113900
 
 // @f4 0x142113910
 // `anonymous namespace'::BSScaleformSysMemMapper::UnmapPages   bsscaleformmanager.cpp:143

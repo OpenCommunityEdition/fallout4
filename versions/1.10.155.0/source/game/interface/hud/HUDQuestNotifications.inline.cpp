@@ -143,6 +143,16 @@ template bool BSTArrayConstIterator<BSTEventSink<CanDisplayNextHUDObjective> *>:
 template bool BSTArrayConstIterator<BSTEventSink<ObjectivesInWayOfXP> *>::operator!=(BSTArrayConstIterator<BSTEventSink<ObjectivesInWayOfXP> *> const &) const;
 template BSTEventSink<BSTValueRequestEvent<ObjectivesInWayOfXP>> *const & BSTArray<BSTEventSink<BSTValueRequestEvent<ObjectivesInWayOfXP>> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<ObjectivesInWayOfXP> *const & BSTArray<BSTEventSink<ObjectivesInWayOfXP> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<BSTValueRequestEvent<HUDNotificationDisplayEvent>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<HUDNotificationDisplayEvent>> *>::operator*() const;
+template BSTEventSink<BSTValueRequestEvent<HUDObjectiveDisplayEvent>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<HUDObjectiveDisplayEvent>> *>::operator*() const;
+template BSTEventSink<BSTValueRequestEvent<ShowingExperienceEvent>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ShowingExperienceEvent>> *>::operator*() const;
+template BSTEventSink<CanDisplayNextHUDObjective> *& BSTArrayIterator<BSTEventSink<CanDisplayNextHUDObjective> *>::operator*() const;
+template BSTEventSink<ObjectivesInWayOfXP> *& BSTArrayIterator<BSTEventSink<ObjectivesInWayOfXP> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<HUDNotificationDisplayEvent>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<HUDNotificationDisplayEvent>> *>::operator++();
+template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<HUDObjectiveDisplayEvent>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<HUDObjectiveDisplayEvent>> *>::operator++();
+template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ShowingExperienceEvent>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ShowingExperienceEvent>> *>::operator++();
+template BSTArrayIterator<BSTEventSink<CanDisplayNextHUDObjective> *> & BSTArrayIterator<BSTEventSink<CanDisplayNextHUDObjective> *>::operator++();
+template BSTArrayIterator<BSTEventSink<ObjectivesInWayOfXP> *> & BSTArrayIterator<BSTEventSink<ObjectivesInWayOfXP> *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<ObjectivesInWayOfXP>> *, BSTEventSink<BSTValueRequestEvent<ObjectivesInWayOfXP>> *>::operator()(BSTEventSink<BSTValueRequestEvent<ObjectivesInWayOfXP>> *const &, BSTEventSink<BSTValueRequestEvent<ObjectivesInWayOfXP>> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<ObjectivesInWayOfXP> *, BSTEventSink<ObjectivesInWayOfXP> *>::operator()(BSTEventSink<ObjectivesInWayOfXP> *const &, BSTEventSink<ObjectivesInWayOfXP> *const &) const;
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<ObjectivesInWayOfXP>> *, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<ObjectivesInWayOfXP>> *const &);

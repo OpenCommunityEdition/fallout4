@@ -29,17 +29,22 @@ namespace BGSCharacterMorph { struct __declspec(dllexport) Preset; }
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourceid.h"
 #include "bssystem/bsfixedstring.h"
+#include "bssystem/bstsmartpointer.h"
 #include "game/ai/aiprocess.h"
 #include "game/misc/chargenutils.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitexture.h"
 #include "shared/facegen/bsfacegenmanager.h"
+#include "shared/facegen/bsfacegenutils.h"
 #include "shared/fileio/tesdatahandler.h"
 #include "shared/tesforms/character/bgscharactermorph.h"
 #include "shared/tesforms/character/bgscharactertint.h"
 #include "shared/tesforms/character/bgsheadpart.h"
+#include "shared/tesforms/character/tesnpc.h"
+#include "shared/tesforms/character/tesnpcdef.h"
 #include "shared/tesforms/character/tesrace.h"
 #include "shared/tesforms/gameplay/bgscolorform.h"
+#include "shared/tesforms/gameplay/bgstextureset.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -290,6 +295,20 @@ template BGSCharacterTint::Template::Group *const & BSTArray<BGSCharacterTint::T
 template BGSCharacterMorph::Group const *& BSTArray<BGSCharacterMorph::Group const *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BGSCharacterTint::Template::Group const *& BSTArray<BGSCharacterTint::Template::Group const *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BGSCharacterTint::Template::Group const *const & BSTArray<BGSCharacterTint::Template::Group const *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSFaceGenUtils::FaceGenData * BSTSmartPointer<BSFaceGenUtils::FaceGenData, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template BSTArray<BGSCharacterTint::Template::Entry const *, BSTArrayHeapAllocator> *const & BSTArrayConstIterator<BSTArray<BGSCharacterTint::Template::Entry const *, BSTArrayHeapAllocator> *>::operator*() const;
+template BSTArray<BGSCharacterTint::Template::Entry const *, BSTArrayHeapAllocator> *& BSTArrayIterator<BSTArray<BGSCharacterTint::Template::Entry const *, BSTArrayHeapAllocator> *>::operator*() const;
+template BGSColorForm *& BSTArrayIterator<BGSColorForm *>::operator*() const;
+template BGSCharacterMorph::Group const *& BSTArrayIterator<BGSCharacterMorph::Group const *>::operator*() const;
+template BGSCharacterTint::Template::Entry const *& BSTArrayIterator<BGSCharacterTint::Template::Entry const *>::operator*() const;
+template BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs> *& BSTObjectArena<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::Iterator::operator*();
+template BSTArrayConstIterator<BSTArray<BGSCharacterTint::Template::Entry const *, BSTArrayHeapAllocator> *> & BSTArrayConstIterator<BSTArray<BGSCharacterTint::Template::Entry const *, BSTArrayHeapAllocator> *>::operator++();
+template BSTArrayIterator<BSTArray<BGSCharacterTint::Template::Entry const *, BSTArrayHeapAllocator> *> & BSTArrayIterator<BSTArray<BGSCharacterTint::Template::Entry const *, BSTArrayHeapAllocator> *>::operator++();
+template BSTArrayIterator<BGSColorForm *> & BSTArrayIterator<BGSColorForm *>::operator++();
+template BSTArrayIterator<BGSCharacterMorph::Group const *> & BSTArrayIterator<BGSCharacterMorph::Group const *>::operator++();
+template BSTArrayIterator<BGSCharacterTint::Template::Entry const *> & BSTArrayIterator<BGSCharacterTint::Template::Entry const *>::operator++();
+template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString const &, float, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString const &>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString const &, float, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<BSFixedString const &, float, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString const &>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString const &, float, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();
+template BSTObjectArena<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::Iterator & BSTObjectArena<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::Iterator::operator++();
 template BSContainer::ForEachResult BSContainer::ArrayElementDeleter<BGSCharacterTint::Template::Entry const>::operator()(BGSCharacterTint::Template::Entry const *);
 template BSContainer::ForEachResult BSContainer::ArrayElementDeleter<BSTArray<BGSCharacterTint::Template::Entry const *, BSTArrayHeapAllocator>>::operator()(BSTArray<BGSCharacterTint::Template::Entry const *, BSTArrayHeapAllocator> *);
 template bool ArrayEqualFunctor<BGSColorForm *, BGSColorForm *>::operator()(BGSColorForm *const &, BGSColorForm *const &) const;
@@ -434,7 +453,10 @@ template void BSResource::REntryCache<BSResource::EntryCacheTraits<NiPointer<NiT
 template char const * BSTObjectArena<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::PageEnd(BSTObjectArena<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::Page const *);
 template BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs> *const * BSTObjectArena<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::PageEndT(BSTObjectArena<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::Page const *);
 template struct Emit<const BSTArray<unsigned int, BSTArrayHeapAllocator> & (BGSCharacterMorph::FacialBoneRegion::*)() const, &BGSCharacterMorph::FacialBoneRegion::QAssociatedMorphSliders>;
+template struct Emit<BSTArray<BGSColorForm *, BSTArrayHeapAllocator> * (TESRace::*)(SEX) const, &TESRace::QAvailableHairColors>;
+template struct Emit<BSTArray<TESNPC *, BSTArrayHeapAllocator> * (TESRace::*)(SEX) const, &TESRace::QAvailableHeadPresets>;
 template bool BSTObjectArena<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::QEmpty() const;
+template struct Emit<BSTArray<BGSTextureSet *, BSTArrayHeapAllocator> * (TESRace::*)(SEX) const, &TESRace::QFaceDetailsTextureSets>;
 template BSFixedString const & BSTScatterTableDefaultKVStorage<BSFixedString const &, float>::QKey() const;
 template unsigned int const & BSTScatterTableDefaultKVStorage<unsigned int, BGSCharacterMorph::Group const *>::QKey() const;
 template unsigned int const & BSTScatterTableDefaultKVStorage<unsigned int, BGSCharacterTint::Template::Group const *>::QKey() const;
@@ -544,6 +566,7 @@ template BSTArrayIterator<BGSCharacterMorph::Group const *> BSTArray<BGSCharacte
 template BSTArrayIterator<BGSCharacterTint::Template::Entry const *> BSTArray<BGSCharacterTint::Template::Entry const *, BSTArrayHeapAllocator>::end();
 
 #ifdef BETAVERSION
+template BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs> * BSResource::REntryCache<BSResource::EntryCacheTraits<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs, BSResource::DAP, 64>>::Acquire<void (BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs> const &)>(BSResource::ID const &, void (&)(BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs> const &));
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString const &, float, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString const &>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString const &, float, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSFixedString const &, float, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString const &, float, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
 template void BSTObjectArena<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::ClearFront(bool);
 #endif

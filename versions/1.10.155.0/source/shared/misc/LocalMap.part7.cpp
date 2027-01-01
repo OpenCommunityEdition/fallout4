@@ -1337,30 +1337,6 @@ void *NiPointer_op_convert(void **self)
 }
 }   // namespace f4m_1401df900
 
-// @f4 0x1401df900
-// BSTSmartPointer<LocalMapCamera::DefaultState,BSTSmartPointerIntrusiveRefCount>::operator->   bstsmartpointer.h:255
-namespace f4m_1401df910 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_1401df910 {
-    uint64_t value;
-};
-
-// Reads the value through argument 1.
-uint64_t BSTSmartPointer_op_arrow(Owner_1401df910* p) { return p->value; }
-}   // namespace f4m_1401df910
-
-// @f4 0x1401df920
-// NiPointer<BSShaderAccumulator>::operator->   nismartpointer.h:137
-namespace f4m_1401df930 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_1401df930 {
-    uint64_t value;
-};
-
-// Reads the value through argument 1.
-uint64_t NiPointer_op_arrow(Owner_1401df930* p) { return p->value; }
-}   // namespace f4m_1401df930
-
 // @f4 0x1401df930
 // `anonymous namespace'::AccumulateSceneFunctor::operator()   localmap.cpp:337
 namespace f4m_1401df940 {

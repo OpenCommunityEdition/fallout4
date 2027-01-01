@@ -1,19 +1,18 @@
 // The inline functions and templates of headers that the original's compiler wrote out for GFx_FontResource.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace Scaleform { namespace Render { class __declspec(dllexport) Font; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) FontCacheHandleRef; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) FontCompactorParams; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) TextureGlyphData; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) FontDataCompactedGfx; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) FontDataCompactedSwf; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) FontResource; } }
-namespace Scaleform { namespace GFx { class __declspec(dllexport) LoadProcess; } }
 
 #include "scaleform/gfx/gfx_fontcompactor.h"
 #include "scaleform/gfx/gfx_fontresource.h"
 #include "scaleform/gfx/gfx_fontresource.local.h"
 #include "scaleform/gfx/gfx_imageresource.h"
 #include "scaleform/gfx/gfx_loader.h"
-#include "scaleform/gfx/gfx_loadprocess.h"
 #include "scaleform/gfx/gfx_pathdatastorage.h"
 #include "scaleform/gfx/gfx_resource.h"
 #include "scaleform/gfx/gfx_resourcehandle.h"
@@ -28,7 +27,6 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) LoadProcess; }
 #include "scaleform/kernel/sf_memory.h"
 #include "scaleform/kernel/sf_msgformat.h"
 #include "scaleform/kernel/sf_refcount.h"
-#include "scaleform/render/imagefiles/jpeg_imagefile.h"
 #include "scaleform/render/render_font.h"
 #include "scaleform/render/render_fontcachehandle.h"
 #include "scaleform/render/render_glyphparam.h"
@@ -189,6 +187,11 @@ template char const & Scaleform::ArrayUnsafeBase<char, Scaleform::AllocatorGH_PO
 template unsigned char & Scaleform::ArrayUnsafeBase<unsigned char, Scaleform::AllocatorGH_POD<unsigned char, 2>>::operator[](unsigned __int64);
 template Scaleform::Ptr<Scaleform::GFx::ShapeDataBase>::operator Scaleform::GFx::ShapeDataBase *() const;
 template Scaleform::HashNode<Scaleform::GFx::ResourceId, Scaleform::GFx::ResourcePtr<Scaleform::GFx::ImageResource>, Scaleform::FixedSizeHash<Scaleform::GFx::ResourceId>>::NodeRef::operator Scaleform::GFx::ResourceId const &() const;
+template Scaleform::GFx::ConstShapeNoStyles * Scaleform::Ptr<Scaleform::GFx::ConstShapeNoStyles>::operator->() const;
+template Scaleform::HashNode<unsigned short, unsigned short, Scaleform::IdentityHash<unsigned short>> const * Scaleform::HashSetBase<Scaleform::HashNode<unsigned short, unsigned short, Scaleform::IdentityHash<unsigned short>>, Scaleform::HashNode<unsigned short, unsigned short, Scaleform::IdentityHash<unsigned short>>::NodeHashF, Scaleform::HashNode<unsigned short, unsigned short, Scaleform::IdentityHash<unsigned short>>::NodeAltHashF, Scaleform::AllocatorLH<unsigned short, 261>, Scaleform::HashsetNodeEntry<Scaleform::HashNode<unsigned short, unsigned short, Scaleform::IdentityHash<unsigned short>>, Scaleform::HashNode<unsigned short, unsigned short, Scaleform::IdentityHash<unsigned short>>::NodeHashF>>::ConstIterator::operator->() const;
+template Scaleform::HashNode<Scaleform::GFx::ResourceId, Scaleform::GFx::ResourcePtr<Scaleform::GFx::ImageResource>, Scaleform::FixedSizeHash<Scaleform::GFx::ResourceId>> const * Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::GFx::ResourceId, Scaleform::GFx::ResourcePtr<Scaleform::GFx::ImageResource>, Scaleform::FixedSizeHash<Scaleform::GFx::ResourceId>>, Scaleform::HashNode<Scaleform::GFx::ResourceId, Scaleform::GFx::ResourcePtr<Scaleform::GFx::ImageResource>, Scaleform::FixedSizeHash<Scaleform::GFx::ResourceId>>::NodeHashF, Scaleform::HashNode<Scaleform::GFx::ResourceId, Scaleform::GFx::ResourcePtr<Scaleform::GFx::ImageResource>, Scaleform::FixedSizeHash<Scaleform::GFx::ResourceId>>::NodeAltHashF, Scaleform::AllocatorLH<Scaleform::GFx::ResourceId, 261>, Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::GFx::ResourceId, Scaleform::GFx::ResourcePtr<Scaleform::GFx::ImageResource>, Scaleform::FixedSizeHash<Scaleform::GFx::ResourceId>>, Scaleform::HashNode<Scaleform::GFx::ResourceId, Scaleform::GFx::ResourcePtr<Scaleform::GFx::ImageResource>, Scaleform::FixedSizeHash<Scaleform::GFx::ResourceId>>::NodeHashF>>::ConstIterator::operator->() const;
+template void Scaleform::HashSetBase<Scaleform::HashNode<unsigned short, unsigned short, Scaleform::IdentityHash<unsigned short>>, Scaleform::HashNode<unsigned short, unsigned short, Scaleform::IdentityHash<unsigned short>>::NodeHashF, Scaleform::HashNode<unsigned short, unsigned short, Scaleform::IdentityHash<unsigned short>>::NodeAltHashF, Scaleform::AllocatorLH<unsigned short, 261>, Scaleform::HashsetNodeEntry<Scaleform::HashNode<unsigned short, unsigned short, Scaleform::IdentityHash<unsigned short>>, Scaleform::HashNode<unsigned short, unsigned short, Scaleform::IdentityHash<unsigned short>>::NodeHashF>>::ConstIterator::operator++();
+template void Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::GFx::ResourceId, Scaleform::GFx::ResourcePtr<Scaleform::GFx::ImageResource>, Scaleform::FixedSizeHash<Scaleform::GFx::ResourceId>>, Scaleform::HashNode<Scaleform::GFx::ResourceId, Scaleform::GFx::ResourcePtr<Scaleform::GFx::ImageResource>, Scaleform::FixedSizeHash<Scaleform::GFx::ResourceId>>::NodeHashF, Scaleform::HashNode<Scaleform::GFx::ResourceId, Scaleform::GFx::ResourcePtr<Scaleform::GFx::ImageResource>, Scaleform::FixedSizeHash<Scaleform::GFx::ResourceId>>::NodeAltHashF, Scaleform::AllocatorLH<Scaleform::GFx::ResourceId, 261>, Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::GFx::ResourceId, Scaleform::GFx::ResourcePtr<Scaleform::GFx::ImageResource>, Scaleform::FixedSizeHash<Scaleform::GFx::ResourceId>>, Scaleform::HashNode<Scaleform::GFx::ResourceId, Scaleform::GFx::ResourcePtr<Scaleform::GFx::ImageResource>, Scaleform::FixedSizeHash<Scaleform::GFx::ResourceId>>::NodeHashF>>::ConstIterator::operator++();
 template unsigned __int64 Scaleform::FixedSizeHash<Scaleform::GFx::FontData::KerningPair>::operator()(Scaleform::GFx::FontData::KerningPair const &) const;
 template unsigned __int64 Scaleform::IdentityHash<unsigned short>::operator()(unsigned short const &) const;
 template void Scaleform::Hash<unsigned short, unsigned short, Scaleform::IdentityHash<unsigned short>, Scaleform::AllocatorLH<unsigned short, 261>, Scaleform::HashNode<unsigned short, unsigned short, Scaleform::IdentityHash<unsigned short>>, Scaleform::HashsetNodeEntry<Scaleform::HashNode<unsigned short, unsigned short, Scaleform::IdentityHash<unsigned short>>, Scaleform::HashNode<unsigned short, unsigned short, Scaleform::IdentityHash<unsigned short>>::NodeHashF>, Scaleform::HashSet<Scaleform::HashNode<unsigned short, unsigned short, Scaleform::IdentityHash<unsigned short>>, Scaleform::HashNode<unsigned short, unsigned short, Scaleform::IdentityHash<unsigned short>>::NodeHashF, Scaleform::HashNode<unsigned short, unsigned short, Scaleform::IdentityHash<unsigned short>>::NodeAltHashF, Scaleform::AllocatorLH<unsigned short, 261>, Scaleform::HashsetNodeEntry<Scaleform::HashNode<unsigned short, unsigned short, Scaleform::IdentityHash<unsigned short>>, Scaleform::HashNode<unsigned short, unsigned short, Scaleform::IdentityHash<unsigned short>>::NodeHashF>>>::Add(unsigned short const &, unsigned short const &);

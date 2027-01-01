@@ -2728,63 +2728,6 @@ void NiControllerSequence_InterpArrayItem_RegisterStreamables(Object* apThis, un
 }
 }   // namespace f4m_141c17490
 
-// @f4 0x141c174d0
-// NiControllerSequence::InterpArrayItem::SaveBinary   nicontrollersequence.cpp:2249
-namespace f4m_141c174e0 {
-class DispatchInterface141c174e0_19 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual void ReservedSlot6() = 0;
-    virtual void ReservedSlot7() = 0;
-    virtual void ReservedSlot8() = 0;
-    virtual void ReservedSlot9() = 0;
-    virtual void ReservedSlot10() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
-};
-class DispatchInterface141c174e0_26 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual void ReservedSlot6() = 0;
-    virtual void ReservedSlot7() = 0;
-    virtual void ReservedSlot8() = 0;
-    virtual void ReservedSlot9() = 0;
-    virtual void ReservedSlot10() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
-};
-class DispatchInterface141c174e0_40 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-
-uint64_t NiControllerSequence_InterpArrayItem_SaveBinary(uint64_t arg1, uint64_t arg2)
-{
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
-    reinterpret_cast<DispatchInterface141c174e0_19*>(arg2)->Invoke(value2);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    reinterpret_cast<DispatchInterface141c174e0_26*>(arg2)->Invoke(value5);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg2 + 0x3a0);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface141c174e0_40*>(value7)->Invoke(arg1 + 0x19, 1);
-    *reinterpret_cast<uint64_t*>(value7 + 0x8) = (*reinterpret_cast<const uint64_t*>(value7 + 0x8) + callResult3);
-    return callResult3;
-}
-}   // namespace f4m_141c174e0
-
 // @f4 0x141c17530
 // NiControllerSequence::InterpArrayItem::LoadBinary   nicontrollersequence.cpp:2264
 namespace f4m_141c17540 {
@@ -3437,36 +3380,6 @@ Object_141c18d00* NiControllerSequence_IDTag_ctor_2(Object_141c18d00* object, vo
 }
 }   // namespace f4m_141c18d00
 
-// @f4 0x141c18e20
-// NiMultiTargetTransformController::NiMultiTargetTransformController   nimultitargettransformcontroller.inl:24
-namespace f4m_141c18e30 {
-struct Object2_141c18e30;
-
-void NiInterpController_ctor(Object2_141c18e30* controller);
-void NiMultiTargetTransformController_AllocateStorage(Object2_141c18e30* controller, uint16_t value);
-
-extern const char DAT_142e1c758;
-
-struct Object2_141c18e30 {
-    const void* vtable;
-    uint8_t unk08[0x48 - 0x08];
-    uint64_t unk48;
-    uint64_t unk50;
-    uint16_t unk58;
-};
-
-Object2_141c18e30* NiMultiTargetTransformController_ctor(Object2_141c18e30* controller, uint16_t value)
-{
-    NiInterpController_ctor(controller);
-    controller->vtable = &DAT_142e1c758;
-    controller->unk48 = 0;
-    controller->unk50 = 0;
-    controller->unk58 = 0;
-    NiMultiTargetTransformController_AllocateStorage(controller, value);
-    return controller;
-}
-}   // namespace f4m_141c18e30
-
 // @f4 0x141c18e70
 // NiTextKeyMatch::NiTextKeyMatch   nitextkeymatch.inl:17
 namespace f4m_141c18e80 {
@@ -3777,30 +3690,6 @@ void* NiControllerSequence_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_141c19ac0
-
-// @f4 0x141c19b10
-// NiMultiTargetTransformController::`scalar deleting destructor'
-namespace f4m_141c19b20 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiMultiTargetTransformController_dtor(void*, int);
-
-void* NiMultiTargetTransformController_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiMultiTargetTransformController_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c19b20
 
 // @f4 0x141c1a190
 // NiTextKeyMatch::IsKeyMatch   nitextkeymatch.inl:28

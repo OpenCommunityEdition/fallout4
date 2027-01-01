@@ -19,5 +19,6 @@ template void hkEnum<hkbRigidBodySetup::Type, unsigned char>::operator=(hkbRigid
 template void hkRefPtr<hkbAttachmentSetup>::operator=(hkbAttachmentSetup *);
 template hkBool hkEnum<hkbAttachmentSetup::AttachmentType, signed char>::operator==(hkbAttachmentSetup::AttachmentType) const;
 template hkBool hkEnum<hkbRigidBodySetup::Type, unsigned char>::operator!=(hkbRigidBodySetup::Type) const;
+template hkbAttachmentSetup * hkRefPtr<hkbAttachmentSetup>::operator->() const;
 template void hkRefPtr<hkbAttachmentSetup>::setAndDontIncrementRefCount(hkbAttachmentSetup *);
 template hkbAttachmentSetup * hkRefPtr<hkbAttachmentSetup>::val() const;

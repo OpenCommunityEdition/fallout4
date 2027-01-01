@@ -2286,21 +2286,3 @@ hkObj* target_141a94b10(hkObj* self, uint32_t flags) {
     return self;
 }
 }   // namespace f4m_141a94b10
-
-// @f4 0x141a94e00
-// hkServerDebugDisplayHandler::setGeometryVisibility   hkserverdebugdisplayhandler.h:36
-namespace f4m_141a94e10 {
-struct Object;
-
-struct Object
-{
-    int m0; // +0x0
-};
-
-
-Object* hkServerDebugDisplayHandler_setGeometryVisibility(void* apArg1, Object* apArg2)
-{
-    apArg2->m0 = 1;
-    return apArg2;
-}
-}   // namespace f4m_141a94e10

@@ -48,12 +48,3 @@ bool NiMemManager_VerifyAddress(const void* pvMemory)  // NiMemManager::VerifyAd
     return NiMemManager_ms_pkMemManager->m_pkAllocator->VerifyAddress(pvMemory);
 }
 }   // namespace f4m_141b3f3f0
-
-// @f4 0x141b3f400
-// NiMemManager::NiMemManager   nimemmanager.h:106
-namespace f4m_141b3f410 {
-void *NiMemManager_ctor(void *object) {
-  *reinterpret_cast<uint64_t *>(object) = 0;
-  return object;
-}
-}   // namespace f4m_141b3f410

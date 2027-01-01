@@ -3,4 +3,10 @@
 class __declspec(dllexport) hkpHingeLimitsData;
 
 #include "havok/source/physics/constraint/data/hingelimits/hkphingelimitsdata.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+#endif

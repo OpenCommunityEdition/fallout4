@@ -41,6 +41,7 @@ template hkRefPtr<hknpAction>::~hkRefPtr();
 template void hkRefPtr<hknpAction>::operator delete(void *, unsigned __int64);
 template hkRefPtr<hknpAction> & hkArrayBase<hkRefPtr<hknpAction>>::operator[](int);
 template hkRefPtr<hknpAction>::operator hknpAction *() const;
+template hknpAction * hkRefPtr<hknpAction>::operator->() const;
 template unsigned int hkAlgorithm::less<unsigned int>::operator()(unsigned int const &, unsigned int const &);
 template void hkArrayBase<hkRefPtr<hknpAction>>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkRefPtr<hknpAction>>::_pushBack(hkMemoryAllocator &, hkRefPtr<hknpAction> const &);

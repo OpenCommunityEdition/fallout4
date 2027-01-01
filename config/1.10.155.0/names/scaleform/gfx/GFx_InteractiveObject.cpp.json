@@ -80,5 +80,9 @@
 "?SetGeomData@DisplayObjectBase@GFx@Scaleform@f4m_142204150@@QEAAXAEBUGeomDataType@1234@@Z": "?SetGeomData@DisplayObjectBase@GFx@Scaleform@@QEAAXAEBUGeomDataType@123@@Z",
 "?TreeNode_NodeData_ctor@f4m_142204260@@YAX_K0@Z": "??0NodeData@TreeNode@Render@Scaleform@@QEAA@W4EntryType@EntryData@ContextImpl@23@@Z",
 "?init_Identity@f4m_142b1b040@@YAXXZ": "`dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''"
+},
+"4": {
+"?GFx_InteractiveObject_ClearMarkToRemoveFromOptimizedPlayListFlag@f4m_1422040f0@@YAXPEAX@Z": "?ClearMarkToRemoveFromOptimizedPlayListFlag@InteractiveObject@GFx@Scaleform@@QEAAXXZ",
+"?SetInteractiveObjectFlag@DisplayObjectBase@GFx@Scaleform@f4m_142204ca0@@IEAAXXZ": "?SetInteractiveObjectFlag@DisplayObjectBase@GFx@Scaleform@@IEAAXXZ"
 }
 }

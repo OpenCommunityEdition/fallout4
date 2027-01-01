@@ -2189,24 +2189,6 @@ void hknpBodyManager_clearAllScheduledBodyChanges(Node_1416e5250* node)
 }
 }   // namespace f4m_1416e5250
 
-// @f4 0x1416e52a0
-// hkMath::max2<int,int>   hkssemathfuncs.inl:823
-namespace f4m_1416e52b0 {
-// src: REASONED returns the larger of two signed integers.
-int MaximumSignedInt(int a, int b) {
-    return a > b ? a : b;
-}
-}   // namespace f4m_1416e52b0
-
-// @f4 0x1416e52b0
-// hkMath::min2<int,int>   hkssemathfuncs.inl:856
-namespace f4m_1416e52c0 {
-// src: REASONED returns the smaller of two signed integers.
-int MinimumSignedInt(int a, int b) {
-    return a < b ? a : b;
-}
-}   // namespace f4m_1416e52c0
-
 // @f4 0x1416e52c0
 // hkMath::min2<unsigned int,unsigned int>   hkssemathfuncs.inl:856
 namespace f4m_1416e52d0 {

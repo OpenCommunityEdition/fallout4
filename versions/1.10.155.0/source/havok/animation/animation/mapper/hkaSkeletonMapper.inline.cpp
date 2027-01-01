@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkaSkeletonMapper;
 
+#include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/localarray/hklocalbuffer.h"
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
@@ -15,6 +16,9 @@ class __declspec(dllexport) hkaSkeletonMapper;
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template hkaSkeletonMapperData::ChainMapping * hkMemoryAllocator::_bufAlloc<hkaSkeletonMapperData::ChainMapping>(int &);
 template hkaSkeletonMapperData::PartitionMappingRange * hkMemoryAllocator::_bufAlloc<hkaSkeletonMapperData::PartitionMappingRange>(int &);
@@ -22,6 +26,7 @@ template hkaSkeletonMapperData::SimpleMapping * hkMemoryAllocator::_bufAlloc<hka
 template void hkMemoryAllocator::_bufFree<hkaSkeletonMapperData::ChainMapping>(void *, int);
 template void hkMemoryAllocator::_bufFree<hkaSkeletonMapperData::PartitionMappingRange>(void *, int);
 template void hkMemoryAllocator::_bufFree<hkaSkeletonMapperData::SimpleMapping>(void *, int);
+template void hkArrayUtil::constructWithCopy<hkaSkeleton::Partition>(hkaSkeleton::Partition *, int, hkaSkeleton::Partition const &, hkTrait::TraitBool<0>);
 template hkaSkeleton::Partition const * hkAddByteOffsetConst<hkaSkeleton::Partition>(hkaSkeleton::Partition const *, __int64);
 template hkaSkeletonMapperData::SimpleMapping const * hkAddByteOffsetConst<hkaSkeletonMapperData::SimpleMapping>(hkaSkeletonMapperData::SimpleMapping const *, __int64);
 template hkQsTransformf const * hkAddByteOffsetConst<hkQsTransformf>(hkQsTransformf const *, __int64);
@@ -36,6 +41,7 @@ template void hkRefPtr<hkaSkeleton const>::operator=(hkRefPtr<hkaSkeleton const>
 template hkBool hkEnum<hkaSkeletonMapperData::MappingType, int>::operator==(hkaSkeletonMapperData::MappingType) const;
 template hkaSkeletonMapperData::ChainMapping const & hkArrayBase<hkaSkeletonMapperData::ChainMapping>::operator[](int) const;
 template hkaSkeletonMapperData::PartitionMappingRange const & hkArrayBase<hkaSkeletonMapperData::PartitionMappingRange>::operator[](int) const;
+template void hkArrayBase<hkaSkeleton::Partition>::_pushBack(hkMemoryAllocator &, hkaSkeleton::Partition const &);
 template void hkArrayBase<short>::_setSize(hkMemoryAllocator &, int, short const &);
 template void hkArrayBase<hkaSkeletonMapperData::ChainMapping>::copy(hkaSkeletonMapperData::ChainMapping *, hkaSkeletonMapperData::ChainMapping const *, int);
 template void hkArrayBase<hkaSkeletonMapperData::PartitionMappingRange>::copy(hkaSkeletonMapperData::PartitionMappingRange *, hkaSkeletonMapperData::PartitionMappingRange const *, int);
@@ -49,6 +55,14 @@ template int hkArrayBase<hkaSkeletonMapperData::SimpleMapping>::getCapacity() co
 template int hkArrayBase<hkaSkeletonMapperData::ChainMapping>::getSize() const;
 template int hkArrayBase<hkaSkeletonMapperData::PartitionMappingRange>::getSize() const;
 template int hkLocalBuffer<short>::getSize() const;
+template void hkArray<hkaSkeleton::Partition, hkContainerHeapAllocator>::pushBack(hkaSkeleton::Partition const &);
 template void hkArray<short, hkContainerHeapAllocator>::setSize(int, short const &);
 template void hkArrayBase<int>::setSizeUnchecked(int);
 template hkBool hkLocalArray<hkaSkeleton::Partition>::wasReallocated() const;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+void (*phkMath_prefetch128)(const void *) = &hkMath::prefetch128;
+short (*phkMath_max2_short_short)(short, short) = &hkMath::max2<short, short>;
+#endif

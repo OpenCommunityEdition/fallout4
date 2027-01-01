@@ -21,6 +21,26 @@ unsigned int BSBTreeFile::PageInfoTable::QRequiredTableSize(unsigned int auiPage
 BSBTreeFile::PageInfoTable::~PageInfoTable() {
 }
 
+namespace BSBTreeFile {
+
+void PageInfoTable::RemoveFromLRU(PageInfo *apPage) {
+    PageInfo *pRight = apPage->pRight;
+    if (pRight == apPage) {
+        pLRU = 0;
+    } else {
+        if (pLRU == apPage)
+            pLRU = pRight;
+        pRight->pLeft = apPage->pLeft;
+        apPage->pLeft->pRight = pRight;
+    }
+    apPage->uiFlags &= ~0x40000000;
+    apPage->pRight = 0;
+    apPage->pLeft = 0;
+    uiDirtyOnLRU -= apPage->uiFlags >> 31;
+}
+
+}  // namespace BSBTreeFile
+
 BSBTreeFile::PageInfo * BSBTreeFile::PageInfoTable::AllocatePage(unsigned __int64 &aruiDirtyIndex) {
     BSBTreeFile::PageInfo * presult = pAvail;
     if (presult) {

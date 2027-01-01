@@ -43,6 +43,10 @@ template bool BSTArrayConstIterator<BSTEventSink<DaysPassed::Event> *>::operator
 template bool BSTArrayConstIterator<BSTEventSink<HourPassed::Event> *>::operator!=(BSTArrayConstIterator<BSTEventSink<HourPassed::Event> *> const &) const;
 template BSTEventSink<DaysPassed::Event> *const & BSTArray<BSTEventSink<DaysPassed::Event> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<HourPassed::Event> *const & BSTArray<BSTEventSink<HourPassed::Event> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<DaysPassed::Event> *& BSTArrayIterator<BSTEventSink<DaysPassed::Event> *>::operator*() const;
+template BSTEventSink<HourPassed::Event> *& BSTArrayIterator<BSTEventSink<HourPassed::Event> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<DaysPassed::Event> *> & BSTArrayIterator<BSTEventSink<DaysPassed::Event> *>::operator++();
+template BSTArrayIterator<BSTEventSink<HourPassed::Event> *> & BSTArrayIterator<BSTEventSink<HourPassed::Event> *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<DaysPassed::Event> *, BSTEventSink<DaysPassed::Event> *>::operator()(BSTEventSink<DaysPassed::Event> *const &, BSTEventSink<DaysPassed::Event> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<HourPassed::Event> *, BSTEventSink<HourPassed::Event> *>::operator()(BSTEventSink<HourPassed::Event> *const &, BSTEventSink<HourPassed::Event> *const &) const;
 template unsigned int BSTArray<BSTEventSink<DaysPassed::Event> *, BSTArrayHeapAllocator>::Add(BSTEventSink<DaysPassed::Event> *const &);

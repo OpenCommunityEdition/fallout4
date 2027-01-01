@@ -1038,62 +1038,6 @@ bool ActorTargetCheck::IsValid(Actor* apActor)
 }
 }   // namespace f4m_140c69cd0
 
-// @f4 0x140c69ec0
-// BSTArray<BSSoundHandle,BSTArrayHeapAllocator>::SetSize   bstarray.inl:380
-namespace f4m_140c69ed0 {
-extern "C" {
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* alloc, uint32_t count, uint32_t itemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* alloc, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-void op_delete_array(void* ptr);
-}
-
-struct SoundHandle_140c69ed0 {
-    SoundHandle_140c69ed0() : soundID(0xffffffffu), assumeSuccess(false), state(0) {}
-    uint32_t soundID;
-    bool assumeSuccess;
-    uint8_t state;
-};
-
-struct Arr_140c69ed0 : BSTArrayHeapAllocator, BSTArrayBase {
-    void ConstructDefaultItems(uint32_t startIndex, uint32_t count) {
-        SoundHandle_140c69ed0* p = static_cast<SoundHandle_140c69ed0*>(data) + startIndex;
-        for (uint32_t i = 0; i < count; ++i) {
-            new (p) SoundHandle_140c69ed0();
-            ++p;
-        }
-    }
-    bool SetSize(uint32_t newSize);
-};
-
-// src: PC_PDB_2019 0x140c69ed0
-bool Arr_140c69ed0::SetSize(uint32_t newSize) {
-    bool ok = true;
-    if (newSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (newSize == size) {
-        ok = true;
-    } else if (newSize > capacity) {
-        if (capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(this, newSize, sizeof(SoundHandle_140c69ed0));
-        } else {
-            ok = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, sizeof(SoundHandle_140c69ed0));
-        }
-        if (ok) {
-            ConstructDefaultItems(size, newSize - size);
-        }
-    } else if (newSize < size) {
-    } else {
-        ConstructDefaultItems(size, newSize - size);
-    }
-    if (ok) {
-        size = newSize;
-    }
-    return ok;
-}
-}   // namespace f4m_140c69ed0
-
 // @f4 0x142a96af0
 // bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
 namespace f4m_142a96b00 {

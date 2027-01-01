@@ -1480,20 +1480,6 @@ bool lambda_5bd19d54_op_call(HandleOwner* owner, void** handle)
 }
 }   // namespace f4m_140f51750
 
-// @f4 0x140f517c0
-// <lambda_f73ad0f88c385d20e24ec4e5c02620fe>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140f517d0 {
-extern unsigned char* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_3(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_f73ad0f8_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140f517d0
-
 // @f4 0x140f51870
 // <lambda_45567118bcecfd276bf58669b29ac4ec>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_140f51880 {
@@ -1520,62 +1506,6 @@ bool lambda_45567118(void* entry)
     return true;
 }
 }   // namespace f4m_140f518a0
-
-// @f4 0x140f518e0
-// <lambda_470832f24cfd39ebf155f632c6127419>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140f518f0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_470832f2_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140f518f0
-
-// @f4 0x140f51930
-// <lambda_470832f24cfd39ebf155f632c6127419>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140f51940 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_470832f2(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140f51940
 
 // @f4 0x140f51a70
 // ProcessLists::ForAllProcessArrays<StopActorsRespondingToCrimeVisitor>   processlists.h:397
@@ -1797,18 +1727,6 @@ void* ScalarDeletingDestructor(AlarmPackage* object, unsigned int flags)
     return object;
 }
 }   // namespace f4m_140f51d40
-
-// @f4 0x142ab1800
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142ab1810 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142ab1810
 
 // @f4 0x142ab1810
 // bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58

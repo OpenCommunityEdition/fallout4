@@ -31,6 +31,8 @@ template BSTArrayIterator<BSTEventSink<HoursPassed::Event> *>::~BSTArrayIterator
 template BSTEventSink<BGSAppPausedEvent>::~BSTEventSink();
 template bool BSTArrayConstIterator<BSTEventSink<HoursPassed::Event> *>::operator!=(BSTArrayConstIterator<BSTEventSink<HoursPassed::Event> *> const &) const;
 template BSTEventSink<HoursPassed::Event> *const & BSTArray<BSTEventSink<HoursPassed::Event> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<HoursPassed::Event> *& BSTArrayIterator<BSTEventSink<HoursPassed::Event> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<HoursPassed::Event> *> & BSTArrayIterator<BSTEventSink<HoursPassed::Event> *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<HoursPassed::Event> *, BSTEventSink<HoursPassed::Event> *>::operator()(BSTEventSink<HoursPassed::Event> *const &, BSTEventSink<HoursPassed::Event> *const &) const;
 template unsigned int BSTArray<BSTEventSink<HoursPassed::Event> *, BSTArrayHeapAllocator>::Add(BSTEventSink<HoursPassed::Event> *const &);
 template unsigned int BSTArray<BSTEventSink<HoursPassed::Event> *, BSTArrayHeapAllocator>::AddUninitialized();

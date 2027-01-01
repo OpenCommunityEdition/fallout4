@@ -16,7 +16,6 @@
 "??_7BSDynamicTriShape@f4m_141bc3230@@6B@": "??_7BSDynamicTriShape@@6B@",
 "??_7BSDynamicTriShape@f4m_141bc3320@@6B@": "??_7BSDynamicTriShape@@6B@",
 "?BSDynamicTriShape_SaveBinary@Record@f4m_141bc3140@@QEAAXPEAUFile@2@@Z": "?SaveBinary@BSDynamicTriShape@@UEAAXAEAVNiStream@@@Z",
-"?BSDynamicTriShape_SetSegmentData@Holder@f4m_141bc4080@@QEAAXPEAURefObject@2@@Z": "?SetSegmentData@BSDynamicTriShape@@UEAAXPEAVBSGeometrySegmentData@@@Z",
 "?BSDynamicTriShape_UnlockDynamicData@f4m_141bc3490@@YAXPEAURefCounted@1@@Z": "?UnlockDynamicData@BSDynamicTriShape@@QEAAXXZ",
 "?BSDynamicTriShape_UpdateDynamicLandPositionsNormalsColors@f4m_141bc3820@@YAXPEAUShape_141bc3820@1@PEAUObject_141bc3820@1@111PEAUColorA_141bc3820@1@_N@Z": "?UpdateDynamicLandPositionsNormalsColors@BSDynamicTriShape@@QEAAXPEAVNiPoint3@@000PEAVNiColorA@@_N@Z",
 "?BSDynamicTriShape_UpdateDynamicLandTextureWeights@f4m_141bc3ca0@@YAXPEAUVertexChannels@1@PEBUColor4@1@1@Z": "?UpdateDynamicLandTextureWeights@BSDynamicTriShape@@QEAAXPEAVNiColorA@@0@Z",

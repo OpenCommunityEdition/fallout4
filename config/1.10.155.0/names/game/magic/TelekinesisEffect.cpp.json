@@ -103,7 +103,6 @@
 "?MemoryManager_UpdateInitState@f4m_140c89a20@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?PlayASound@Actor@f4m_140c897b0@@QEAA?AVBSSoundHandle@2@AEBVBGSSoundDescriptorForm@2@_N@Z": "?PlayASound@Actor@@QEAA?AVBSSoundHandle@@AEBVBGSSoundDescriptorForm@@_N@Z",
 "?PlayerCharacter_DestroyMouseSprings@f4m_140c8a370@@YAXPEAX@Z": "?DestroyMouseSprings@PlayerCharacter@@QEAAXXZ",
-"?PlayerCharacter_HasMouseSprings@Object_140c8a260@f4m_140c8a260@@QEAA_NXZ": "?HasMouseSprings@PlayerCharacter@@QEBA_NXZ",
 "?PushTemporaryMass@TESHavokUtilities@f4m_140c897b0@@YAXPEAVbhkNPCollisionObject@2@M@Z": "?PushTemporaryMass@TESHavokUtilities@@YAXPEAVbhkNPCollisionObject@@M@Z",
 "?QInstance@?$BSTSingletonImplicit@VBGSDefaultObjectManager@f4m_140c897b0@@@f4m_140c897b0@@SAAEAVBGSDefaultObjectManager@2@XZ": "?QInstance@?$BSTSingletonImplicit@VBGSDefaultObjectManager@@@@SAAEAVBGSDefaultObjectManager@@XZ",
 "?ScalarDeletingDestructor@f4m_140c89a20@@YAPEAXPEAVTelekinesisEffect@1@I@Z": "??_ETelekinesisEffect@@UEAAPEAXI@Z",

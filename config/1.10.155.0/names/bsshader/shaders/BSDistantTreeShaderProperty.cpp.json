@@ -15,10 +15,8 @@
 },
 "4": {
 "?BSDistantTreeShaderProperty_ForEachTexture@f4m_142889250@@YAXPEAUBSDistantTreeShaderProperty@1@PEAVTextureVisitor@1@@Z": "?ForEachTexture@BSDistantTreeShaderProperty@@UEAAHAEAVForEachVisitor@BSShaderProperty@@@Z",
-"?BSDistantTreeShaderProperty_GetBaseTexture@f4m_142889340@@YAPEAXPEBVBSDistantTreeShaderProperty@1@@Z": "?GetBaseTexture@BSDistantTreeShaderProperty@@UEBAPEAVNiTexture@@XZ",
 "?BSDistantTreeShaderProperty_GetRenderDepthPass@BSDistantTreeShaderProperty@f4m_1428891c0@@QEAAPEAXPEAX@Z": "?GetRenderDepthPass@BSDistantTreeShaderProperty@@UEAAPEAVBSRenderPass@@PEAVBSGeometry@@@Z",
 "?BSDistantTreeShaderProperty_GetRenderPasses@BSDistantTreeShaderProperty@f4m_142889140@@QEAAPEAURenderPassList@2@PEAXI@Z": "?GetRenderPasses@BSDistantTreeShaderProperty@@UEAAPEAVRenderPassArray@BSShaderProperty@@PEAVBSGeometry@@IPEAVBSShaderAccumulator@@@Z",
-"?BSDistantTreeShaderProperty_GetTexture@Object_142889360@f4m_142889360@@QEBAPEAXI@Z": "?GetTexture@BSDistantTreeShaderProperty@@QEBAPEAVNiTexture@@I@Z",
 "?BSDistantTreeShaderProperty_QShader@f4m_142889120@@YAIPEBVBSDistantTreeShaderProperty@1@@Z": "?QShader@BSDistantTreeShaderProperty@@UEBAHXZ",
 "?BSDistantTreeShaderProperty_SetupGeometry@f4m_142889130@@YA_NPEBVBSDistantTreeShaderProperty@1@@Z": "?SetupGeometry@BSDistantTreeShaderProperty@@UEAA_NPEAVBSGeometry@@@Z",
 "?BSDistantTreeShaderProperty_dtor@BSDistantTreeShaderProperty@f4m_1428890b0@@QEAAPEAXXZ": "??1BSDistantTreeShaderProperty@@UEAA@XZ",

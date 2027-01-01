@@ -32,6 +32,7 @@ template bool NiPointer<Hazard>::operator!=(Hazard *) const;
 template BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>> & BSTArray<BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>> const & BSTArray<BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template NiPointer<Hazard>::operator Hazard *() const;
+template Hazard * NiPointer<Hazard>::operator->() const;
 template Hazard * NiPointer<Hazard>::Acquire(Hazard *);
 template unsigned int BSTArray<BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::Add(BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>> &&);
 template unsigned int BSTArray<BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::AddUninitialized();

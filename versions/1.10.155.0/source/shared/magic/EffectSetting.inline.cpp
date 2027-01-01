@@ -8,6 +8,7 @@ class __declspec(dllexport) BGSProjectile;
 class __declspec(dllexport) EffectSetting;
 class __declspec(dllexport) BGSDualCastData;
 class __declspec(dllexport) BGSReferenceEffect;
+class __declspec(dllexport) BGSDamageType;
 
 #include "bscore/bssimplelist.h"
 #include "bscore/bstarray.h"
@@ -25,6 +26,7 @@ class __declspec(dllexport) BGSReferenceEffect;
 #include "shared/magic/magicsystemdefs.h"
 #include "shared/magic/spellitem.h"
 #include "shared/tesforms/character/bgsperk.h"
+#include "shared/tesforms/gameplay/bgsdamagetype.h"
 #include "shared/tesforms/gameplay/bgsimpactdataset.h"
 #include "shared/tesforms/gameplay/bgssounddescriptorform.h"
 #include "shared/tesforms/objects/bgsartobject.h"

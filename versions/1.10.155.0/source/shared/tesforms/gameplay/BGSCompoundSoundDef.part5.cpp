@@ -2527,49 +2527,6 @@ extern "C" uint32_t BSTArray_Add(FUN_1402d0230_Array* self)
 }
 }   // namespace f4m_1402d0230
 
-// @f4 0x1402d0440
-// BSTArray<BSAudioMonitor::Request,BSTSmallArrayHeapAllocator<24> >::ConstructDefaultItems   bstarray.inl:1313
-namespace f4m_1402d0450 {
-template <int N>
-class BSTSmallArrayHeapAllocator {
-    unsigned capacity : 31;
-    unsigned local : 1;
-    union {
-        void* heap;
-        unsigned char storage[N];
-    };
-
-protected:
-    void* GetData() { return local ? storage : heap; }
-};
-
-class BSAudioMonitor {
-public:
-    class Request {
-        float value;
-        unsigned short type;
-
-    public:
-        Request() : value(0.0f), type(0) {}
-    };
-};
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void ConstructDefaultItems(unsigned int aiStartIndex, unsigned int aiCount);
-};
-
-template <>
-// src: PC_PDB_2019 0x1402d0450
-void BSTArray<BSAudioMonitor::Request, BSTSmallArrayHeapAllocator<24>>::ConstructDefaultItems(
-    unsigned int aiStartIndex, unsigned int aiCount)
-{
-    BSAudioMonitor::Request* next = static_cast<BSAudioMonitor::Request*>(GetData()) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) BSAudioMonitor::Request;
-}
-}   // namespace f4m_1402d0450
-
 // @f4 0x1402d04a0
 // BSISoundDescriptor::Resolution::CopyTo   bsisounddescriptor.h:77
 namespace f4m_1402d04b0 {
@@ -2699,31 +2656,6 @@ Base* BSTDerivedCreator<Derived, Base>::Create() const
 
 template BGSSoundDescriptor* BSTDerivedCreator<BGSCompoundSoundDef, BGSSoundDescriptor>::Create() const;
 }   // namespace f4m_1402d0510
-
-// @f4 0x1402d0630
-// BSISoundOutputModel::GetAttenuation   bsisoundoutputmodel.h:68
-namespace f4m_1402d0640 {
-struct vc0 {
-    virtual void s0();
-    virtual void s1();
-    virtual void s2();
-    virtual void s3();
-    virtual void s4();
-    virtual void s5();
-    virtual void s6();
-    virtual void s7();
-    virtual void s8();
-    virtual void s9();
-};
-
-
-void BSISoundOutputModel_GetAttenuation(__int64 a0)
-{
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s9();
-    return;
-}
-}   // namespace f4m_1402d0640
 
 // @f4 0x1402d0750
 // `anonymous namespace'::AudibilityTestFunctor::QAudible   bgscompoundsounddef.cpp:94

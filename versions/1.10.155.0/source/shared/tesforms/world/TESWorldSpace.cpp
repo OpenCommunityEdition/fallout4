@@ -1,5 +1,14 @@
+#include <float.h>
+#include "bscore/bsscraparray.h"
+#include "bscore/bstarray.h"
+#include "bsmain/bspointerhandle.h"
 #include "bsmain/xinisetting.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "shared/misc/xgamesetting.h"
+#include "shared/tesforms/world/bgslargerefdata.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
+#include "shared/tesforms/world/tesworldspace.h"
+#include "shared/tesforms/world/tesworldspace.local.h"
 
 SettingT<INISettingCollection> iPrefetchCellBufferSize("iPrefetchCellBufferSize:General", 65536);
 
@@ -14,6 +23,26 @@ SettingT<GameSettingCollection> fDragonLandingZoneClearRadius("fDragonLandingZon
 SettingT<INISettingCollection> bCheckCellOffsetsOnInit("bCheckCellOffsetsOnInit:General", false);
 
 namespace {
+
+FlightAvoidAreaCheckFunctor::FlightAvoidAreaCheckFunctor(const NiPoint3 &arPos, float aRadius, float &arMaxHeight) : rPos(arPos), Radius(aRadius), rMaxHeight(arMaxHeight) {}
+
+WorldSkyCellSaveData::WorldSkyCellSaveData() : pWorld(0), uiSkyCellID(0) {}
+
+AddSkyCellDataToArrayFunctor::AddSkyCellDataToArrayFunctor(BSScrapArray<WorldSkyCellSaveData> &arSaveDataA) : rSaveDataA(arSaveDataA) {}
+
+}  // namespace
+
+LargeRefDataUpdateFunc::LargeRefDataUpdateFunc(BGSLargeRefData *apData) : pData(apData) {}
+
+FindClosestLandingZoneFunctor::FindClosestLandingZoneFunctor(const NiPoint3 &arStartLocation) : StartLocation(arStartLocation), fClosestLandMarkerDistanceSquared(FLT_MAX), pClosestLandMarker(0), fClosestCrashMarkerDistanceSquared(FLT_MAX), pClosestCrashMarker(0) {}
+
+FindClosestPerchFunctor::FindClosestPerchFunctor(const NiPoint3 &arStartLocation) : StartLocation(arStartLocation), fClosestPerchDistanceSquared(FLT_MAX), pClosestPerch(0) {}
+
+namespace {
+
+AddMapMarkersFunctor::AddMapMarkersFunctor(TESWorldSpace *apParent, BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> &arBuiltList) : pParent(apParent), rBuiltList(arBuiltList) {}
+
+AddMapMarkersScrapFunctor::AddMapMarkersScrapFunctor(TESWorldSpace *apParent, BSScrapArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > &arBuiltList) : pParent(apParent), rBuiltList(arBuiltList) {}
 
 SettingT<GameSettingCollection> uDefaultLevelZone01min("uDefaultLevelZone01min", 1u);
 SettingT<GameSettingCollection> uDefaultLevelZone01max("uDefaultLevelZone01max", 9u);

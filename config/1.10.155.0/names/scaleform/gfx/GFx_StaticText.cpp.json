@@ -117,7 +117,6 @@
 "?ClosestPointOnRectangle@GFx@Scaleform@f4m_1422ff0a0@@YA?AV?$Point@M@Render@23@AEBV?$Rect@M@523@AEBV4523@@Z": "Scaleform::GFx::ClosestPointOnRectangle",
 "?ContextImpl_Context_createEntryHelper@f4m_1422ff380@@YA_K_K0@Z": "?createEntryHelper@Context@ContextImpl@Render@Scaleform@@AEAAPEAVEntry@234@PEAVEntryData@234@@Z",
 "?ContextImpl_Entry_destroyHelper@f4m_1422ff380@@YAX_K@Z": "?destroyHelper@Entry@ContextImpl@Render@Scaleform@@IEAAXXZ",
-"?CopyDword20To0And24To4And28To8And2CToC@f4m_1422ff890@@YAPEAIPEBIPEAI@Z": "?GetBoundsLocal@StaticTextDef@GFx@Scaleform@@UEBA?AV?$Rect@M@Render@3@M@Z",
 "?DecodeNextChar_Advance0@UTF8Util@Scaleform@f4m_1422ff560@@YAKPEAPEBD@Z": "?DecodeNextChar_Advance0@UTF8Util@Scaleform@@YAKPEAPEBD@Z",
 "?DecodeNextChar_Advance0@UTF8Util@Scaleform@f4m_1422ffa50@@YAKPEAPEBD@Z": "?DecodeNextChar_Advance0@UTF8Util@Scaleform@@YAKPEAPEBD@Z",
 "?FindTextA@StaticTextSnapshotData@GFx@Scaleform@f4m_1422ff560@@QEBAH_KPEBD_N@Z": "?FindTextA@StaticTextSnapshotData@GFx@Scaleform@@QEBAH_KPEBD_N@Z",

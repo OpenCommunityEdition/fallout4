@@ -1,8 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpDeactivationManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace hkBlockStreamBase { class __declspec(dllexport) Writer; }
 class __declspec(dllexport) hkUnionFind;
 class __declspec(dllexport) hknpDeactivatedIsland;
+namespace hkBlockStreamBase { class __declspec(dllexport) Range; }
 struct __declspec(dllexport) hknpCollisionCache;
+namespace hkBlockStreamBase { class __declspec(dllexport) Stream; }
 struct __declspec(dllexport) hknpGskCollisionCache;
 struct __declspec(dllexport) hknpDeactivationState;
 class __declspec(dllexport) hknpGridSpaceSplitter;
@@ -18,11 +21,15 @@ class __declspec(dllexport) hknpSingleCellSpaceSplitter;
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/physics/physics/dynamics/body/hknpbodyqualitylibrary.h"
+#include "havok/physics/physics/dynamics/simulation/deactivation/hknpcollisionpair.h"
 #include "havok/physics/physics/dynamics/simulation/spacesplitter/hknpspacesplitter.h"
 #include "havok/physics/physics/dynamics/world/commands/hknpinternalcommands.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/blockstream/allocator/hkblockstreamallocator.h"
 #include "havok/source/common/base/container/blockstream/hkblockstream.h"
+#include "havok/source/common/base/container/blockstream/hkblockstreambaseiterators.h"
+#include "havok/source/common/base/container/blockstream/hkblockstreambaserange.h"
+#include "havok/source/common/base/container/blockstream/hkblockstreambasestream.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkhandle.h"
@@ -46,7 +53,10 @@ class __declspec(dllexport) hknpSingleCellSpaceSplitter;
 #include "havok/source/physics/physics/hknptypes.h"
 
 template unsigned __int64 hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>::LoadCast<unsigned __int64>(unsigned __int64);
+template hknpBodyIdPair const * hkBlockStream<hknpBodyIdPair>::Reader::access<hknpBodyIdPair>();
+template hknpBodyIdPair const * hkBlockStream<hknpBodyIdPair>::Reader::advanceAndAccessNext<hknpBodyIdPair>();
 template void hkArray<hknpBodyIdPair, hkContainerHeapAllocator>::append<hknpBodyIdPair>(hkArrayBase<hknpBodyIdPair> const &);
+template void hkArrayUtil::construct<hknpCollisionCacheRange>(hknpCollisionCacheRange *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithArray<hknpBodyIdPair>(hknpBodyIdPair *, int, hknpBodyIdPair const *, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<hknpDeactivatedIsland *>(hknpDeactivatedIsland **, int, hknpDeactivatedIsland *const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<hknpCollisionCacheRange>(hknpCollisionCacheRange *, int, hknpCollisionCacheRange const &, hkTrait::TraitBool<0>);
@@ -119,8 +129,13 @@ template void hkArrayBase<hknpDeactivatedIsland::ActivationInfo>::_clearAndDeall
 template void hkArrayBase<hknpDeactivationState>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hknpCollisionCacheRange>::_clearAndDeallocate(hkMemoryAllocator &);
 template hknpBodyIdPair & hkArrayBase<hknpBodyIdPair>::_expandOne(hkMemoryAllocator &);
+template hknpCollisionCacheRange & hkArrayBase<hknpCollisionCacheRange>::_expandOne(hkMemoryAllocator &);
 template void hkArrayBase<hknpDeactivatedIsland *>::_pushBack(hkMemoryAllocator &, hknpDeactivatedIsland *const &);
 template void hkArrayBase<hknpCollisionCacheRange>::_pushBack(hkMemoryAllocator &, hknpCollisionCacheRange const &);
+template hknpCollisionCache const * hkBlockStream<hknpCollisionCache>::Reader::access();
+template hknpCollisionPair const * hkBlockStream<hknpCollisionPair>::Reader::access();
+template hknpCollisionCache const * hkBlockStream<hknpCollisionCache>::Reader::advanceAndAccessNext(int);
+template hknpCollisionPair const * hkBlockStream<hknpCollisionPair>::Reader::advanceAndAccessNext(int);
 template void hkArray<hknpBodyIdPair, hkContainerHeapAllocator>::append(hknpBodyIdPair const *, int);
 template hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant> & hkArrayBase<hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant>>::back();
 template hknpDeactivatedIsland ** hkArrayBase<hknpDeactivatedIsland *>::begin();
@@ -138,6 +153,7 @@ template void hkArray<hknpDeactivatedIsland::ActivationInfo, hkContainerHeapAllo
 template void hkArray<hknpDeactivationState, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArray<hknpCollisionCacheRange, hkContainerHeapAllocator>::clearAndDeallocate();
 template hknpBodyIdPair & hkArray<hknpBodyIdPair, hkContainerHeapAllocator>::expandOne();
+template hknpCollisionCacheRange & hkArray<hknpCollisionCacheRange, hkContainerHeapAllocator>::expandOne();
 template int hkArrayBase<hknpDeactivatedIsland *>::getCapacity() const;
 template int hkArrayBase<hknpDeactivatedIsland::ActivationInfo>::getCapacity() const;
 template int hkArrayBase<hknpCollisionCacheRange>::getCapacity() const;
@@ -158,8 +174,10 @@ template void hkArrayBase<hkHandle<unsigned short, 65535, hknpIslandIdDiscrimina
 template void hkArray<hknpDeactivatedIsland *, hkContainerHeapAllocator>::pushBack(hknpDeactivatedIsland *const &);
 template void hkArray<hknpCollisionCacheRange, hkContainerHeapAllocator>::pushBack(hknpCollisionCacheRange const &);
 template hkResult hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>::remove(unsigned __int64);
+template hknpCollisionCache * hkBlockStream<hknpCollisionCache>::Writer::reserve(int);
 
 #ifdef BETAVERSION
+void (*phkMath_prefetch128)(const void *) = &hkMath::prefetch128;
 template int hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>::LoadCast<int>(unsigned __int64);
 template unsigned __int64 hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>::StoreCast<int>(int);
 template unsigned __int64 hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>::StoreCast<unsigned __int64>(unsigned __int64);

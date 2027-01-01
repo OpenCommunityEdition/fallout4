@@ -19,6 +19,8 @@ template std::unique_ptr<unsigned char[], std::default_delete<unsigned char[]>>:
 template BSTArrayConstIterator<BTar::SourceFile>::~BSTArrayConstIterator();
 template std::unique_ptr<unsigned char[], std::default_delete<unsigned char[]>>::~unique_ptr();
 template bool BSTArrayConstIterator<BTar::SourceFile>::operator!=(BSTArrayConstIterator<BTar::SourceFile> const &) const;
+template BTar::SourceFile const & BSTArrayConstIterator<BTar::SourceFile>::operator*() const;
+template BSTArrayConstIterator<BTar::SourceFile> & BSTArrayConstIterator<BTar::SourceFile>::operator++();
 template void std::default_delete<unsigned char[]>::operator()(unsigned char *) const;
 template unsigned int BSTArray<BTar::ArchiveInfo::FileInfo, BSTArrayHeapAllocator>::Add(BTar::ArchiveInfo::FileInfo &&);
 template unsigned int BSTArray<BTar::ArchiveInfo::FileInfo, BSTArrayHeapAllocator>::AddUninitialized();

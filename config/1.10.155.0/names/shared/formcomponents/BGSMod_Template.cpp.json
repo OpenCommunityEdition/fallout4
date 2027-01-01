@@ -185,7 +185,6 @@
 "?Template_Item_HasNameKeyword@f4m_140051db0@@YAEPEAX@Z": "?HasNameKeyword@Item@Template@BGSMod@@QEBA_NPEBVBGSKeyword@@@Z",
 "?Template_Item_Init@f4m_140051370@@YAXPEAUBGSMod_Template_Item@1@PEAUTESForm@1@@Z": "?Init@Item@Template@BGSMod@@IEAAXPEAVTESForm@@@Z",
 "?Template_Item_IsDescendantOf@f4m_140050c00@@YA_NPEBUNode@1@0@Z": "?IsDescendantOf@Item@Template@BGSMod@@QEBA_NAEBV123@@Z",
-"?Template_Item_QDefault@f4m_140052a50@@YA_NPEAUSelf140052a50@1@@Z": "?QDefault@Item@Template@BGSMod@@QEBA_NXZ",
 "?Template_Item_Set@Dst_140050c80@f4m_140050c80@@QEAAXPEAUSrc_140050c80@2@@Z": "?Set@Item@Template@BGSMod@@QEAAXAEAUData@123@@Z",
 "?Template_Item_Set@Item@Template@BGSMod@f4m_140051600@@QEAAXPEAX@Z": "?Set@Item@Template@BGSMod@@QEAAXAEAUData@123@@Z",
 "?Template_Item_SetName@f4m_140050950@@YAXPEAUObject@1@PEAUArg1@1@@Z": "?SetName@Item@Template@BGSMod@@QEAAXAEAUData@123@@Z",

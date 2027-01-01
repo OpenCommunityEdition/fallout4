@@ -245,14 +245,3 @@ void* BSCompanionDirectConnection::BSCompanionDirectConnection_scalar_deleting_d
     return this;
 }
 }   // namespace f4m_141b0ced0
-
-// @f4 0x141b0cf40
-// BSCompanionDirectConnection::IsConnected   bscompaniondirectconnection.h:34
-namespace f4m_141b0cf50 {
-// movzx eax, byte ptr [rcx + 0x100]. // src: reasoned name
-
-unsigned char BSCompanionDirectConnection_IsConnected(void* self, void* a2)
-{
-    return *(unsigned char*)((char*)self + 0x100);
-}
-}   // namespace f4m_141b0cf50

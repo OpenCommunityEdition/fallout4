@@ -13,6 +13,9 @@
 #include "havok/geometry/internal/datastructures/statictree/hkcdstatictree.h"
 #include "havok/geometry/internal/datastructures/statictree/hkcdstatictreestorages.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template void hkMemoryAllocator::_bufFree<unsigned int>(void *, int);
 template void hkArray<hkcdSimdTree::Node, hkContainerHeapAllocator>::append<hkcdSimdTree::Node>(hkArrayBase<hkcdSimdTree::Node> const &);
@@ -32,6 +35,10 @@ template unsigned int hkIntVector::getU32<1>() const;
 template unsigned int hkIntVector::getU32<2>() const;
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
 template unsigned int hkIntVector::getU32<3>() const;
 template unsigned int hkIntVector::getU32<0>() const;
 #endif

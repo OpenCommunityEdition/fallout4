@@ -1,4 +1,5 @@
 #include "bsmain/xinisetting.h"
+#include "bspathfinding/imovementstaticavoider.h"
 
 namespace {
 
@@ -11,3 +12,7 @@ SettingT<INISettingCollection> fDefaultAvoidNodeCostC("fDefaultAvoidNodeCost:Pat
 SettingT<INISettingCollection> fDefaultStaticAvoidNodeRadiusSC("fDefaultStaticAvoidNodeRadius:Pathfinding", 32.0f);
 
 }  // namespace
+
+IMovementSetStaticAvoider::~IMovementSetStaticAvoider() {}
+
+IMovementQueryStaticAvoider::~IMovementQueryStaticAvoider() {}

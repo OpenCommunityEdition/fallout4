@@ -3,6 +3,7 @@
 namespace Scaleform { namespace Render { struct __declspec(dllexport) SortKeyInterface; } }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) SortKeyInterface_RefCountImpl; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) RenderQueueProcessor; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) SortKey; } }
 
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
@@ -49,6 +50,7 @@ template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::ComplexPri
 template Scaleform::ArrayData<Scaleform::Render::BundleEntry *, Scaleform::AllocatorLH<Scaleform::Render::BundleEntry *, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayData();
 template Scaleform::ArrayData<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, Scaleform::AllocatorLH<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayData();
 template Scaleform::ArrayDataBase<Scaleform::Render::BundleEntry *, Scaleform::AllocatorLH<Scaleform::Render::BundleEntry *, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase();
+template Scaleform::ArrayDataBase<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, Scaleform::AllocatorLH<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase();
 template Scaleform::ArrayLH<Scaleform::Render::BundleEntry *, 2, Scaleform::ArrayDefaultPolicy>::~ArrayLH();
 template Scaleform::ArrayLH<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, 2, Scaleform::ArrayDefaultPolicy>::~ArrayLH();
 template Scaleform::Ptr<Scaleform::Render::BlendModeBundle>::~Ptr();
@@ -77,10 +79,17 @@ template Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry & Scaleform::A
 template Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry const & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, Scaleform::AllocatorLH<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64) const;
 template Scaleform::Ptr<Scaleform::Render::ComplexMesh>::operator Scaleform::Render::ComplexMesh *() const;
 template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, Scaleform::AllocatorLH<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, 2>, Scaleform::ArrayDefaultPolicy>>::Clear();
+template void Scaleform::ConstructorMov<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry>::Construct(void *);
+template void Scaleform::ConstructorMov<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry>::ConstructArray(void *, unsigned __int64);
 template void Scaleform::ConstructorMov<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry>::CopyArrayBackward(Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry *, Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry const *, unsigned __int64);
 template void Scaleform::ConstructorMov<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry>::CopyArrayForward(Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry *, Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry const *, unsigned __int64);
+template void Scaleform::ConstructorMov<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry>::Destruct(Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry *);
 template void Scaleform::ConstructorMov<Scaleform::Render::BundleEntry *>::DestructArray(Scaleform::Render::BundleEntry **, unsigned __int64);
+template void Scaleform::ConstructorMov<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry>::DestructArray(Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry *, unsigned __int64);
 template unsigned __int64 Scaleform::ArrayDataBase<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, Scaleform::AllocatorLH<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, 2>, Scaleform::ArrayDefaultPolicy>::GetCapacity() const;
 template unsigned __int64 Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, Scaleform::AllocatorLH<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, 2>, Scaleform::ArrayDefaultPolicy>>::GetSize() const;
 template bool Scaleform::ConstructorMov<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry>::IsMovable();
+template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, Scaleform::AllocatorLH<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, 2>, Scaleform::ArrayDefaultPolicy>>::RemoveMultipleAt(unsigned __int64, unsigned __int64);
 template void Scaleform::ArrayDataBase<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, Scaleform::AllocatorLH<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, 2>, Scaleform::ArrayDefaultPolicy>::Reserve(void const *, unsigned __int64);
+template void Scaleform::ArrayData<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, Scaleform::AllocatorLH<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, 2>, Scaleform::ArrayDefaultPolicy>::Resize(unsigned __int64);
+template void Scaleform::ArrayDataBase<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, Scaleform::AllocatorLH<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, 2>, Scaleform::ArrayDefaultPolicy>::ResizeNoConstruct(void const *, unsigned __int64);

@@ -3,8 +3,6 @@
 "?advanceToNewBlock@Reader@hkBlockStreamBase@f4m_141775220@@IEAAPEBXXZ": "?advanceToNewBlock@Reader@hkBlockStreamBase@@IEAAPEBXXZ",
 "?advanceToNewBlock@Reader@hkBlockStreamBase@f4m_141775310@@IEAAPEBXXZ": "?advanceToNewBlock@Reader@hkBlockStreamBase@@IEAAPEBXXZ",
 "?allocateAndAccessNewBlock@Writer@hkBlockStreamBase@f4m_141775310@@IEAAPEAXXZ": "?allocateAndAccessNewBlock@Writer@hkBlockStreamBase@@IEAAPEAXXZ",
-"?allocateAndAccessNewBlock@Writer@hkBlockStreamBase@f4m_141775610@@IEAAPEAXXZ": "?allocateAndAccessNewBlock@Writer@hkBlockStreamBase@@IEAAPEAXXZ",
-"?allocateAndAccessNewBlock@Writer@hkBlockStreamBase@f4m_141775690@@IEAAPEAXXZ": "?allocateAndAccessNewBlock@Writer@hkBlockStreamBase@@IEAAPEAXXZ",
 "?clear@Stream@hkBlockStreamBase@f4m_1417750d0@@QEAAXPEIAVhkThreadLocalBlockStreamAllocator@3@@Z": "?clear@Stream@hkBlockStreamBase@@QEAAXPEIAVhkThreadLocalBlockStreamAllocator@@@Z",
 "?clear@hkThreadLocalBlockStreamAllocator@f4m_1417750d0@@QEAAXXZ": "?clear@hkThreadLocalBlockStreamAllocator@@QEAAXXZ",
 "?clear@hknpSimulationContext@f4m_1417750d0@@QEAAXXZ": "?clear@hknpSimulationContext@@QEAAXXZ",
@@ -31,8 +29,6 @@
 "?setToRange@Reader@hkBlockStreamBase@f4m_141775310@@QEAAXPEBVRange@23@@Z": "?setToRange@Reader@hkBlockStreamBase@@QEAAXPEBVRange@2@@Z",
 "?setToStartOfStream@Reader@hkBlockStreamBase@f4m_141775220@@QEAAXPEBVStream@23@@Z": "?setToStartOfStream@Reader@hkBlockStreamBase@@QEAAXPEBVStream@2@@Z",
 "?shutdownThreadContext@hknpSimulationThreadContext@f4m_1417750d0@@QEAAXPEAVhkThreadLocalBlockStreamAllocator@2@0@Z": "?shutdownThreadContext@hknpSimulationThreadContext@@QEAAXPEAVhkThreadLocalBlockStreamAllocator@@0@Z",
-"?write16@Writer@?$hkBlockStream@VhkCommand@f4m_141775610@@@f4m_141775610@@QEAAPEAVhkCommand@3@PEBV43@@Z": "?write16@Writer@?$hkBlockStream@VhkCommand@@@@QEAAPEAVhkCommand@@PEIBV3@@Z",
-"?write16@Writer@?$hkBlockStream@VhkCommand@f4m_141775690@@@f4m_141775690@@QEAAPEAVhkCommand@3@PEIBV43@H@Z": "?write16@Writer@?$hkBlockStream@VhkCommand@@@@QEAAPEAVhkCommand@@PEIBV3@H@Z",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
 }
 }

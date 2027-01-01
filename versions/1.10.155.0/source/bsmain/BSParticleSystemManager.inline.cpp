@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSMasterParticleSystem;
 class __declspec(dllexport) BSPSysMultiTargetEmitterCtlr;
+class __declspec(dllexport) BSParticleSystemManager;
 class __declspec(dllexport) NiParticleSystem;
 
 #include "bscore/bscoretypes.h"
@@ -35,6 +36,9 @@ template NiPointer<BSParticleSystemManager>::~NiPointer();
 template NiPointer<BSValueNode>::~NiPointer();
 template bool BSTArrayConstIterator<BSParticleSystemManager::QueuedMPS *>::operator!=(BSTArrayConstIterator<BSParticleSystemManager::QueuedMPS *> const &) const;
 template BSParticleSystemManager::QueuedMPS *& BSTArray<BSParticleSystemManager::QueuedMPS *, BSTArrayHeapAllocator>::operator[](unsigned int);
+template BSValueNode * NiPointer<BSValueNode>::operator->() const;
+template BSParticleSystemManager::QueuedMPS *& BSTArrayIterator<BSParticleSystemManager::QueuedMPS *>::operator*() const;
+template BSTArrayIterator<BSParticleSystemManager::QueuedMPS *> & BSTArrayIterator<BSParticleSystemManager::QueuedMPS *>::operator++();
 template BSContainer::ForEachResult BSContainer::ArrayElementDeleter<BSParticleSystemManager::QueuedMPS>::operator()(BSParticleSystemManager::QueuedMPS *);
 template BSValueNode * NiPointer<BSValueNode>::Acquire(BSValueNode *);
 template unsigned int BSTArray<BSParticleSystemManager::QueuedMPS *, BSTArrayHeapAllocator>::Add(BSParticleSystemManager::QueuedMPS *const &);

@@ -15,6 +15,7 @@ class __declspec(dllexport) hkIntVector;
 #include "havok/common/internal/geometryprocessing/indexedmesh/hkgpindexedmesh.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "havok/common/base/math/vector/hkintvector.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
@@ -47,6 +48,15 @@ template void hkArrayUtil::destruct<hkSortedTree<hkGeometryProcessingInternals::
 template void hkArrayUtil::destruct<hkgpIndexedMesh::SetInfos>(hkgpIndexedMesh::SetInfos *, int, hkTrait::TraitBool<0>);
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+__m128 (*phkMath_quadAsin)(const __m128 &) = &hkMath::quadAsin;
+__m128 (*phkMath_quadAcos)(const __m128 &) = &hkMath::quadAcos;
+int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
+float (*phkMath_clamp_float_int_int)(float, int, int) = &hkMath::clamp<float, int, int>;
+int (*phkMath_clamp_int_int_int)(int, int, int) = &hkMath::clamp<int, int, int>;
 template void hkArrayUtil::destruct<hkArray<hkGeometryProcessingInternals::HashedEdgeValue, hkContainerHeapAllocator>>(hkArray<hkGeometryProcessingInternals::HashedEdgeValue, hkContainerHeapAllocator> *, int, hkTrait::TraitBool<0>);
 template hkIntVector const & hkIntVector::getConstant<1>();
 template unsigned __int64 * hkAllocateStack<unsigned __int64>(int, char const *);
@@ -86,6 +96,7 @@ template hkSortedTree<hkGeometryProcessingInternals::ClusterQueueNode, hkSortedT
 template hkArray<hkGeometryProcessingInternals::HashedEdgeValue, hkContainerHeapAllocator> & hkArrayBase<hkArray<hkGeometryProcessingInternals::HashedEdgeValue, hkContainerHeapAllocator>>::operator[](int);
 template hkSimdFloat32 const & hkArrayBase<hkSimdFloat32>::operator[](int) const;
 template hkgpAbstractMesh<hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::Triangle, hkContainerHeapAllocator>::EdgeIterator hkgpAbstractMesh<hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::Triangle, hkContainerHeapAllocator>::EdgeIterator::operator++(int);
+template hkgpAbstractMesh<hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::Triangle, hkContainerHeapAllocator>::EdgeIterator & hkgpAbstractMesh<hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::Triangle, hkContainerHeapAllocator>::EdgeIterator::operator++();
 template hkgpIndexedMeshDefinitions::Edge hkgpAbstractMesh<hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::Triangle, hkContainerHeapAllocator>::EdgeIterator::operator()() const;
 template void hkArrayBase<hkGeometryProcessingInternals::HashedEdgeValue>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkSortedTree<hkGeometryProcessingInternals::ClusterQueueNode, hkSortedTreeBase::CompareValues, int, 16>::Node>::_clearAndDeallocate(hkMemoryAllocator &);

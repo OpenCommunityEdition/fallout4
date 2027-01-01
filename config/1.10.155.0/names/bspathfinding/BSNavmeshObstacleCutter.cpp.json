@@ -74,8 +74,6 @@
 "?AddTriangle@BSNavmesh@f4m_14255e040@@QEAAGAEBUBSNavmeshTriangle@2@@Z": "?AddTriangle@BSNavmesh@@QEAAGAEBUBSNavmeshTriangle@@@Z",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?BSCRC32_GenerateCRC@f4m_14255ffd0@@YAXPEAXHH@Z": "?GenerateCRC@BSCRC32@@YAXAEAIII@Z",
-"?BSNavmeshCoverEdge_GetVertexPositionIndex@f4m_142562030@@YAGM@Z": "?GetVertexPositionIndex@BSNavmeshCoverEdge@@SAGM@Z",
-"?BSNavmeshCoverEdge_SetVertexPosition@f4m_142562030@@YAXPEAGIM@Z": "?SetVertexPosition@BSNavmeshCoverEdge@@IEAAXIM@Z",
 "?BSNavmeshObstacleCutter_BreakTriangleAlongEdge@f4m_14255d620@@YAXPEAVBSNavmeshObstacleCutter@1@AEAVBSNavmesh@1@GHGAEAG2@Z": "?BreakTriangleAlongEdge@BSNavmeshObstacleCutter@@AEAAXAEAVBSNavmesh@@GHGAEAG1@Z",
 "?BSNavmeshObstacleCutter_EnumerateBoundingTriangles@Unknown14255e820Cutter@f4m_14255e820@@AEAAXAEAVUnknown14255e820Navmesh@2@AEBVUnknown14255e820IndexArray@2@AEAV42@@Z": "?EnumerateBoundingTriangles@BSNavmeshObstacleCutter@@AEAAXAEAVBSNavmesh@@AEBV?$BSTArray@GVBSTArrayHeapAllocator@@@@AEAV3@@Z",
 "?BSNavmeshObstacleCutter_Plane_GetIntersection@f4m_14255ced0@@YA_NPEBUPlane_14255ced0@1@PEBUSegment_14255ced0@1@AEAUObject_14255ced0@1@@Z": "?GetIntersection@Plane@BSNavmeshObstacleCutter@@QEBA_NAEBUSegment@2@AEAVNiPoint3@@@Z",

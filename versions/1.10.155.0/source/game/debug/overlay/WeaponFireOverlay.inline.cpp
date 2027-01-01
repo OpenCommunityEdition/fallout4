@@ -43,12 +43,16 @@ template BSTObjectArena<BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5
 template BSTObjectArena<BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTObjectArena<BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Iterator const &);
 template BSTObjectArena<BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Page::Page(BSTObjectArena<BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Page **&);
 template BSTEventSink<ProjectileBeginUpdateEvent>::~BSTEventSink();
+template BSTObjectArena<BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
 template BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>> const & BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>::operator=(BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>> const &);
 template bool BSTObjectArena<BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator==(BSTObjectArena<BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template bool BSTObjectArena<BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator!=(BSTObjectArena<BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template BSTTuple<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, float> & BSTArray<BSTTuple<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, float>, BSScrapArrayAllocator>::operator[](unsigned int);
+template BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>> & BSTObjectArena<BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
+template BSTObjectArena<BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
 template unsigned int BSTObjectArena<BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Add(BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>> &&);
 template BSTObjectArena<BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Begin() const;
+template void BSTObjectArena<BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
 template void BSTObjectArena<BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
 template void BSTArray<BSTPoint2<float, BSTPointDefaultOps<float>>, BSScrapArrayAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>> BSPointerHandleManagerInterface<Projectile, HandleManager>::CreateHandle(Projectile *);
@@ -61,6 +65,8 @@ template char const * BSTObjectArena<BSPointerHandle<Projectile, BSUntypedPointe
 template BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>> const * BSTObjectArena<BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::PageEndT(BSTObjectArena<BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Page const *);
 template bool BSTObjectArena<BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::QEmpty() const;
 template unsigned int BSTObjectArena<BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::QSize() const;
+template void BSTObjectArena<BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
+template void * BSTObjectArena<BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Reserve();
 template void BSTArray<BSTTuple<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, float>, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
 template BSTObjectArena<BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::begin() const;
 template BSTObjectArena<BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::end() const;

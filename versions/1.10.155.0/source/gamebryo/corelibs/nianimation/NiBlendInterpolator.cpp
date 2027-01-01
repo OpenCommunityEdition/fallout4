@@ -19,6 +19,11 @@ unsigned char NiBlendInterpolator::GetHighestWeightedIndex() const {
     return ucHighIndex;
 }
 
+void NiBlendInterpolator::InterpArrayItem::RegisterStreamables(NiStream &kStream) {
+    if (m_spInterpolator)
+        m_spInterpolator->RegisterStreamables(kStream);
+}
+
 void NiBlendInterpolator::LinkObject(NiStream &kStream) {
     NiInterpolator::LinkObject(kStream);
 }

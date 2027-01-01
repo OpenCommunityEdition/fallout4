@@ -57,37 +57,6 @@ uint32_t NiTCBRotKey_RegisterLoader()
 }
 }   // namespace f4m_141c53fc0
 
-// @f4 0x141c54070
-// NiTCBRotKey::RegisterSupportedFunctions   nitcbrotkey.cpp:25
-namespace f4m_141c54080 {
-extern "C" {
-void NiTCBRotKey_Interpolate_2(void);
-void NiTCBRotKey_Equal_2(void);
-void NiTCBRotKey_FillDerivedVals_2(void);
-void NiTCBRotKey_Insert_2(void);
-extern void* NiAnimationKey_ms_interps[];
-extern void* NiAnimationKey_ms_curves[];
-extern void* NiAnimationKey_ms_equals[];
-extern void* NiAnimationKey_ms_interpd1s[];
-extern void* NiAnimationKey_ms_fillderived[];
-extern void* NiAnimationKey_ms_interpd2s[];
-extern void* NiAnimationKey_ms_inserts[];
-}
-
-// Registers handler slot callbacks in global dispatch tables.
-// src: reasoned name
-void RegisterHandlerSlot_141c54080(int a, int b) {
-    intptr_t idx = (intptr_t)a * 6 + b;
-    NiAnimationKey_ms_interps[idx] = (void*)&NiTCBRotKey_Interpolate_2;
-    NiAnimationKey_ms_curves[idx] = 0;
-    NiAnimationKey_ms_equals[idx] = (void*)&NiTCBRotKey_Equal_2;
-    NiAnimationKey_ms_interpd1s[idx] = 0;
-    NiAnimationKey_ms_fillderived[idx] = (void*)&NiTCBRotKey_FillDerivedVals_2;
-    NiAnimationKey_ms_interpd2s[idx] = 0;
-    NiAnimationKey_ms_inserts[idx] = (void*)&NiTCBRotKey_Insert_2;
-}
-}   // namespace f4m_141c54080
-
 // @f4 0x141c54250
 // NiTCBRotKey::LoadBinary   nitcbrotkey.cpp:209
 namespace f4m_141c54260 {
@@ -231,58 +200,6 @@ uint64_t NiTCBRotKey_SaveBinary(uint64_t arg1, uint64_t arg2)
     return callResult4;
 }
 }   // namespace f4m_141c543b0
-
-// @f4 0x141c54430
-// NiTCBRotKey::Copy   nitcbrotkey.cpp:53
-namespace f4m_141c54440 {
-class NiAnimationKey;
-struct TCBRotationKeyData
-{
-    TCBRotationKeyData& operator=(const TCBRotationKeyData& other)
-    {
-        time = other.time;
-        rotationW = other.rotationW;
-        rotationX = other.rotationX;
-        rotationY = other.rotationY;
-        rotationZ = other.rotationZ;
-        tension = other.tension;
-        continuity = other.continuity;
-        bias = other.bias;
-        unk20 = other.unk20;
-        unk24 = other.unk24;
-        unk28 = other.unk28;
-        unk2c = other.unk2c;
-        unk30 = other.unk30;
-        unk34 = other.unk34;
-        unk38 = other.unk38;
-        unk3c = other.unk3c;
-        return *this;
-    }
-
-    float time;     // 0x00
-    float rotationW;     // 0x04
-    float rotationX;     // 0x08
-    float rotationY;     // 0x0c
-    float rotationZ;     // 0x10
-    float tension;     // 0x14
-    float continuity;     // 0x18
-    float bias;     // 0x1c
-    float unk20;     // 0x20
-    float unk24;     // 0x24
-    float unk28;     // 0x28
-    float unk2c;     // 0x2c
-    float unk30;     // 0x30
-    float unk34;     // 0x34
-    float unk38;     // 0x38
-    float unk3c;     // 0x3c
-};
-
-// Copy function in the table of the animation keys: assigns one rotation key with tension, continuity and bias to another.
-void NiTCBRotKey_Copy_2(NiAnimationKey* target, const NiAnimationKey* source)
-{
-    *reinterpret_cast<TCBRotationKeyData*>(target) = *reinterpret_cast<const TCBRotationKeyData*>(source);
-}
-}   // namespace f4m_141c54440
 
 // @f4 0x141c54570
 // NiTCBRotKey::DeleteArray   nitcbrotkey.cpp:72

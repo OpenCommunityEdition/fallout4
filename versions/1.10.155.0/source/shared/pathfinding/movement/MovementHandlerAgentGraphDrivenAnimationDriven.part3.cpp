@@ -549,41 +549,6 @@ bool lambda_5edcf983(void** handle)
 }
 }   // namespace f4m_140283140
 
-// @f4 0x140283450
-// MovementHandlerAgentGraphDrivenAnimationDriven::`scalar deleting destructor'
-namespace f4m_140283460 {
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x10];
-	void** pVtable18;
-	char pad20[0x8];
-	unsigned __int64 u28;
-};
-extern void* DAT_142c69118[];
-extern void* DAT_142c69190[];
-void MovementHandlerAgent_dtor(Object* apThis);
-
-Object* MovementHandlerAgentGraphDrivenAnimationDriven_scalar_deleting_destructor(Object* apThis, unsigned int auiFlags)
-{
-	apThis->pVtable = DAT_142c69118;
-	apThis->u28 = 0;
-	apThis->pVtable18 = DAT_142c69190;
-	MovementHandlerAgent_dtor(apThis);
-	if (auiFlags & 1)
-	{
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		DAT_1438cc980.Deallocate(apThis, false);
-	}
-	return apThis;
-}
-}   // namespace f4m_140283460
-
 // @f4 0x1402834d0
 // BSTDerivedCreator<MovementHandlerAgentGraphDrivenAnimationDriven,MovementAgent>::Create   bstcreatefactory.h:110
 namespace f4m_1402834e0 {
@@ -631,55 +596,6 @@ MovementHandlerAgentGraphDrivenAnimationDriven* CreateMovementHandlerAgentGraphD
     return 0;
 }
 }   // namespace f4m_1402834e0
-
-// @f4 0x140283570
-// IMovementState::GetMovementRotation   imovementstate.h:99
-namespace f4m_140283580 {
-struct vc0 {
-    virtual void s0();
-    virtual void s1();
-    virtual void s2();
-    virtual void s3();
-    virtual void s4();
-    virtual void s5();
-    virtual void s6();
-    virtual void s7();
-    virtual void s8();
-    virtual void s9();
-};
-
-
-void IMovementState_GetMovementRotation(__int64 a0)
-{
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s9();
-    return;
-}
-}   // namespace f4m_140283580
-
-// @f4 0x140283580
-// IMovementState::GetRotationSpeed   imovementstate.h:98
-namespace f4m_140283590 {
-struct vc0 {
-    virtual void s0();
-    virtual void s1();
-    virtual void s2();
-    virtual void s3();
-    virtual void s4();
-    virtual void s5();
-    virtual void s6();
-    virtual void s7();
-    virtual void s8();
-};
-
-
-void IMovementState_GetRotationSpeed(__int64 a0)
-{
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s8();
-    return;
-}
-}   // namespace f4m_140283590
 
 // @f4 0x1429be970
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615

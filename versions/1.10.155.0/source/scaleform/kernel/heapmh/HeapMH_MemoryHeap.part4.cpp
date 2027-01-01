@@ -54,38 +54,6 @@ void* Scaleform_MemoryHeapMH_ctor(Object* apArg1)
 }
 }   // namespace f4m_142039120
 
-// @f4 0x142039200
-// Scaleform::MemoryHeapMH::`scalar deleting destructor'
-namespace f4m_142039210 {
-struct ResourceState;
-struct ResourceDispatch;
-extern const ResourceDispatch DAT_142eae230;
-
-struct Resource
-{
-    const ResourceDispatch* dispatch;
-
-    ResourceState* State()
-    {
-        return reinterpret_cast<ResourceState*>(reinterpret_cast<uint8_t*>(this) + 0x98);
-    }
-
-    Resource* Scaleform_MemoryHeapMH_scalar_deleting_destructor(uint32_t deleteFlags);
-};
-
-void Scaleform_Lock_dtor(ResourceState* state);
-void op_delete(void* allocation);
-
-Resource* Resource::Scaleform_MemoryHeapMH_scalar_deleting_destructor(uint32_t deleteFlags)
-{
-    dispatch = &DAT_142eae230;
-    Scaleform_Lock_dtor(State());
-    if (deleteFlags & 1)
-        op_delete(this);
-    return this;
-}
-}   // namespace f4m_142039210
-
 // @f4 0x142039250
 // Scaleform::HeapMH::RootMH::`scalar deleting destructor'
 namespace f4m_142039260 {

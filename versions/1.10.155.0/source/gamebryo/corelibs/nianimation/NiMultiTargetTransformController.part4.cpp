@@ -403,66 +403,6 @@ void NiMultiTargetTransformController_dtor(NiMultiTargetTransformController* sel
 }
 }   // namespace f4m_141c1c560
 
-// @f4 0x141c1c8a0
-// NiMultiTargetTransformController::GetInterpolatorIndexFx   nimultitargettransformcontroller.cpp:446
-namespace f4m_141c1c8b0 {
-// The index of the interpolator with an ID: the first extra target with that name, or the invalid index.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-
-// src: CommonLibF4 BSFixedString.h (RTTI names it as a template argument); compared by its data pointer
-class BSFixedString
-{
-public:
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
-
-    const char* data;
-};
-
-extern uint16_t NiInterpController_INVALID_INDEX;   // the invalid interpolator index
-
-// src: RTTI (NiObject)
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
-
-// src: RTTI (NiAVObject; base NiObjectNET); name after CommonLibF4 NiObjectNET.h
-class NiAVObject : public NiObject
-{
-public:
-    BSFixedString name;   // 010
-};
-
-// src: RTTI (NiMultiTargetTransformController); the targets as the NIF format names them (src: nif.xml (NifTools),
-// Num Extra Targets, Extra Targets).
-class NiMultiTargetTransformController : public NiObject
-{
-public:
-    uint16_t NiMultiTargetTransformController_GetInterpolatorIndexFx(const BSFixedString& id) const;
-
-    unsigned char unknown010[0x40];
-    NiAVObject** extraTargets;   // 050
-    uint16_t numExtraTargets;    // 058
-};
-
-uint16_t NiMultiTargetTransformController::NiMultiTargetTransformController_GetInterpolatorIndexFx(const BSFixedString& id) const
-{
-    for (uint16_t i = 0; i < numExtraTargets; ++i)
-    {
-        NiAVObject* target = extraTargets[i];
-        if (target && target->name == id)
-            return i;
-    }
-    return NiInterpController_INVALID_INDEX;
-}
-}   // namespace f4m_141c1c8b0
-
 // @f4 0x141c1cb20
 // NiMultiTargetTransformController::CreatePoseInterpolator   nimultitargettransformcontroller.cpp:218
 namespace f4m_141c1cb30 {
@@ -959,31 +899,6 @@ bool NiMultiTargetTransformController::NiMultiTargetTransformController_Interpol
     return interpolator->unknown198();
 }
 }   // namespace f4m_141c1cf80
-
-// @f4 0x141c1d0e0
-// NiMultiTargetTransformController::NiMultiTargetTransformController   nimultitargettransformcontroller.inl:18
-namespace f4m_141c1d0f0 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x40];
-	unsigned __int64 u48;
-	unsigned __int64 u50;
-	unsigned short u58;
-};
-extern void* DAT_142e1c758[];
-void NiInterpController_ctor(Object* apThis);
-
-Object* NiMultiTargetTransformController_ctor(Object* apThis)
-{
-	NiInterpController_ctor(apThis);
-	apThis->pVtable = DAT_142e1c758;
-	apThis->u48 = 0;
-	apThis->u50 = 0;
-	apThis->u58 = 0;
-	return apThis;
-}
-}   // namespace f4m_141c1d0f0
 
 // @f4 0x141c1d160
 // NiBlendTransformInterpolator::`vector deleting destructor'

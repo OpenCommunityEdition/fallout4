@@ -33,7 +33,6 @@
 "4": {
 "??_7?$BSTEventSink@UBSMusicEvent@f4m_142487ea0@@@f4m_142487ea0@@6B@": "??_7?$BSTEventSink@UBSMusicEvent@@@@6B@",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
-"?BSIMusicType_Finish@f4m_1424881d0@@YAX_J@Z": "?Finish@BSIMusicType@@QEAAX_N@Z",
 "?BSIMusicType_ctor@f4m_142487b70@@YAXPEAUObject@1@@Z": "??0BSIMusicType@@QEAA@XZ",
 "?BSIMusicType_dtor@f4m_142487ef0@@YAXPEAXH@Z": "??1BSIMusicType@@UEAA@XZ",
 "?BSMusicEvent_ProcessEvent@f4m_142486d40@@YAPEAXPEAD@Z": "?ProcessEvent@BSMusicEvent@@SAXAEBU1@@Z",

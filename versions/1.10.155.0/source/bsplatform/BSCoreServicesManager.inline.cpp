@@ -1,7 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSCoreServicesManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-namespace bnet { namespace CMS { class __declspec(dllexport) Message; } }
 namespace BSPlatform { struct __declspec(dllexport) BSExternalServerStatusInfo; }
+namespace bnet { namespace CMS { class __declspec(dllexport) Message; } }
 #ifdef BETAVERSION
 namespace bnet { namespace CustomData { class __declspec(dllexport) Value; } }
 namespace bnet { namespace CustomData { class __declspec(dllexport) ObjectValue; } }
@@ -134,6 +134,8 @@ template bnet::UniquePtr<bnet::_impl::FixedVector<bnet::CMS::Message, 5, 1, bnet
 template bnet::UniquePtr<bnet::Status::ExtServerStatusResult> & bnet::UniquePtr<bnet::Status::ExtServerStatusResult>::operator=(bnet::UniquePtr<bnet::Status::ExtServerStatusResult> &&);
 template bool bnet::UniquePtr<bnet::_impl::FixedVector<bnet::CMS::Message, 5, 1, bnet::_impl::StdAllocator<bnet::CMS::Message>>>::operator!=(void const *) const;
 template bool bnet::UniquePtr<bnet::Status::ExtServerStatusResult>::operator!=(void const *) const;
+template bnet::_impl::FixedVector<bnet::CMS::Message, 5, 1, bnet::_impl::StdAllocator<bnet::CMS::Message>> * bnet::UniquePtr<bnet::_impl::FixedVector<bnet::CMS::Message, 5, 1, bnet::_impl::StdAllocator<bnet::CMS::Message>>>::operator->() const;
+template bnet::Status::ExtServerStatusResult * bnet::UniquePtr<bnet::Status::ExtServerStatusResult>::operator->() const;
 template void std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSExternalServerStatusInfo const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::operator()(BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSExternalServerStatusInfo const &) const;
 template bnet::UniquePtr<bnet::BaseCallback> bnet::Callback<bnet::UniquePtr<bnet::_impl::FixedVector<bnet::CMS::Message, 5, 1, bnet::_impl::StdAllocator<bnet::CMS::Message>>>, bnet::HttpResponseInfo>::BaseClone() const;
 template bnet::UniquePtr<bnet::BaseCallback> bnet::Callback<bnet::UniquePtr<bnet::Status::ExtServerStatusResult>, bnet::HttpResponseInfo>::BaseClone() const;
@@ -337,6 +339,12 @@ template bnet::UniquePtr<bnet::CustomData::Value> & bnet::UniquePtr<bnet::Custom
 template bool bnet::_impl::StdAllocator<wchar_t>::operator==(bnet::_impl::StdAllocator<wchar_t> const &) const;
 template bool std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<wchar_t>>>::operator==(std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<wchar_t>>> const &) const;
 template bool std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<wchar_t>>>::operator!=(std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<wchar_t>>> const &) const;
+template wchar_t const & std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<wchar_t>>>::operator*() const;
+template wchar_t & std::_Vector_iterator<std::_Vector_val<std::_Simple_types<wchar_t>>>::operator*() const;
+template wchar_t && std::move_iterator<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<wchar_t>>>>::operator*() const;
+template std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<wchar_t>>> & std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<wchar_t>>>::operator++();
+template std::_Vector_iterator<std::_Vector_val<std::_Simple_types<wchar_t>>> & std::_Vector_iterator<std::_Vector_val<std::_Simple_types<wchar_t>>>::operator++();
+template std::move_iterator<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<wchar_t>>>> & std::move_iterator<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<wchar_t>>>>::operator++();
 template __int64 std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<wchar_t>>>::operator-(std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<wchar_t>>> const &) const;
 template __int64 std::_Vector_iterator<std::_Vector_val<std::_Simple_types<wchar_t>>>::operator-(std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<wchar_t>>> const &) const;
 template std::_Vector_iterator<std::_Vector_val<std::_Simple_types<wchar_t>>> std::_Vector_iterator<std::_Vector_val<std::_Simple_types<wchar_t>>>::operator+(__int64) const;

@@ -7,6 +7,7 @@ struct __declspec(dllexport) HUDPerkVaultBoyData;
 class __declspec(dllexport) PlayerSetWeaponStateEvent;
 class __declspec(dllexport) PlayerWeaponReloadEvent;
 class __declspec(dllexport) HUDModeType;
+class __declspec(dllexport) NiCamera;
 class __declspec(dllexport) PlayerCharacter;
 
 #include <memory>
@@ -98,6 +99,22 @@ template bool BSTArrayConstIterator<BSTEventSink<ShowHUDMessageEvent> *>::operat
 template bool BSTArrayConstIterator<BSTEventSink<DisplayFatigueWarningEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<DisplayFatigueWarningEvent> *> const &) const;
 template bool BSTArrayConstIterator<BSTEventSink<PlayerSetWeaponStateEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<PlayerSetWeaponStateEvent> *> const &) const;
 template bool BSTArrayConstIterator<BSTEventSink<PlayerWeaponReloadEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<PlayerWeaponReloadEvent> *> const &) const;
+template HUDData * std::unique_ptr<HUDData, std::default_delete<HUDData>>::operator->() const;
+template BSTEventSink<ClearHUDMessagesEvent> *& BSTArrayIterator<BSTEventSink<ClearHUDMessagesEvent> *>::operator*() const;
+template BSTEventSink<HUDNotificationEvent> *& BSTArrayIterator<BSTEventSink<HUDNotificationEvent> *>::operator*() const;
+template BSTEventSink<HUDPerkVaultBoyData> *& BSTArrayIterator<BSTEventSink<HUDPerkVaultBoyData> *>::operator*() const;
+template BSTEventSink<ShowHUDMessageEvent> *& BSTArrayIterator<BSTEventSink<ShowHUDMessageEvent> *>::operator*() const;
+template BSTEventSink<DisplayFatigueWarningEvent> *& BSTArrayIterator<BSTEventSink<DisplayFatigueWarningEvent> *>::operator*() const;
+template BSTEventSink<PlayerSetWeaponStateEvent> *& BSTArrayIterator<BSTEventSink<PlayerSetWeaponStateEvent> *>::operator*() const;
+template BSTEventSink<PlayerWeaponReloadEvent> *& BSTArrayIterator<BSTEventSink<PlayerWeaponReloadEvent> *>::operator*() const;
+template HUDData & std::unique_ptr<HUDData, std::default_delete<HUDData>>::operator*() const;
+template BSTArrayIterator<BSTEventSink<ClearHUDMessagesEvent> *> & BSTArrayIterator<BSTEventSink<ClearHUDMessagesEvent> *>::operator++();
+template BSTArrayIterator<BSTEventSink<HUDNotificationEvent> *> & BSTArrayIterator<BSTEventSink<HUDNotificationEvent> *>::operator++();
+template BSTArrayIterator<BSTEventSink<HUDPerkVaultBoyData> *> & BSTArrayIterator<BSTEventSink<HUDPerkVaultBoyData> *>::operator++();
+template BSTArrayIterator<BSTEventSink<ShowHUDMessageEvent> *> & BSTArrayIterator<BSTEventSink<ShowHUDMessageEvent> *>::operator++();
+template BSTArrayIterator<BSTEventSink<DisplayFatigueWarningEvent> *> & BSTArrayIterator<BSTEventSink<DisplayFatigueWarningEvent> *>::operator++();
+template BSTArrayIterator<BSTEventSink<PlayerSetWeaponStateEvent> *> & BSTArrayIterator<BSTEventSink<PlayerSetWeaponStateEvent> *>::operator++();
+template BSTArrayIterator<BSTEventSink<PlayerWeaponReloadEvent> *> & BSTArrayIterator<BSTEventSink<PlayerWeaponReloadEvent> *>::operator++();
 template void std::default_delete<HUDData>::operator()(HUDData *) const;
 template struct Emit<const NiRect<float> & (NiCamera::*)() const, &NiCamera::GetViewPort>;
 template void BSTEventSource<ClearHUDMessagesEvent>::Notify(ClearHUDMessagesEvent const &);

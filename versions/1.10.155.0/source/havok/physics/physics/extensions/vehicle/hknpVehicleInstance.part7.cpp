@@ -2736,42 +2736,6 @@ WheelBreakingOutput::~WheelBreakingOutput()
 }
 }   // namespace f4m_141f9b7b0
 
-// @f4 0x141f9b980
-// hkArrayBase<hknpVehicleInstance::WheelInfo>::_setSize   hkarray.inl:310
-namespace f4m_141f9b990 {
-class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-struct Elem_141f9b990 {
-    uint8_t unk00[192];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void _setSize(hkMemoryAllocator& alloc, int n);
-};
-
-// src: PC_PDB_2019 0x141f9b990
-template <>
-void hkArrayBase<Elem_141f9b990>::_setSize(hkMemoryAllocator& alloc, int n) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
-        hkArrayUtil::_reserve(alloc, this, newCap, static_cast<int>(sizeof(Elem_141f9b990)));
-    }
-    m_size = n;
-}
-}   // namespace f4m_141f9b990
-
 // @f4 0x141f9b9e0
 // hknpVehicleInstance::accessChassisMotion   hknpvehicleinstance.inl:21
 #pragma push_macro("g_vectorfConstants")
@@ -2834,47 +2798,3 @@ struct hknpVehicleInstance:hkReferencedObject {unsigned __int64 field10;hknpBody
 hknpMotion& hknpVehicleInstance::accessChassisMotion() {return world->accessMotion(world->getBody(chassisId).motionId);}
 }   // namespace f4m_141f9b9f0
 #pragma pop_macro("g_vectorfConstants")
-
-// @f4 0x141f9bc20
-// hkArray<hknpVehicleInstance::WheelInfo,hkContainerHeapAllocator>::setSize   hkarray.h:348
-namespace f4m_141f9bc30 {
-class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct Alloc_141f9bc30 {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-struct Elem_141f9bc30 {
-    uint8_t unk00[192];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-template <typename T, typename Alloc>
-class hkArray : public hkArrayBase<T> {
-public:
-    void setSize(int n);
-};
-
-// src: PC_PDB_2019 0x141f9bc30
-template <>
-void hkArray<Elem_141f9bc30, Alloc_141f9bc30>::setSize(int n) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
-        hkArrayUtil::_reserve(Alloc_141f9bc30::get(), this, newCap, static_cast<int>(sizeof(Elem_141f9bc30)));
-    }
-    m_size = n;
-}
-}   // namespace f4m_141f9bc30

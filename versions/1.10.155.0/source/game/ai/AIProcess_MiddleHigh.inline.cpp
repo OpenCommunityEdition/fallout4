@@ -2,6 +2,9 @@
 // Once the code there uses them itself, their lines can go.
 namespace RagdollSystemUtils { struct __declspec(dllexport) ResetRagdollFunctor; }
 namespace RagdollSystemUtils { struct __declspec(dllexport) RestoreOriginalMassInRagdollFunctor; }
+struct __declspec(dllexport) SubGraphIdleRootData;
+struct __declspec(dllexport) hknpMotionId;
+struct __declspec(dllexport) hknpShapeCastQuery;
 class __declspec(dllexport) EquippedWeaponData;
 class __declspec(dllexport) TrespassPackage;
 class __declspec(dllexport) TESRace;
@@ -17,6 +20,7 @@ class __declspec(dllexport) PlayerCamera;
 class __declspec(dllexport) BSAnimationGraphManager;
 class __declspec(dllexport) BGSSaveGameBuffer;
 namespace InventoryUserUIUtils { struct __declspec(dllexport) ItemChangeComparator; }
+class __declspec(dllexport) Actor;
 class __declspec(dllexport) DialoguePackage;
 
 #include "bsanimation/animationstancedata.h"
@@ -65,8 +69,11 @@ class __declspec(dllexport) DialoguePackage;
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
+#include "havok/source/physics/physics/collide/query/hknpcollisionquery.h"
 #include "havok/source/physics/physics/collide/shape/convex/hknpconvexshape.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotioncinfo.h"
+#include "havok/source/physics/physics/dynamics/motion/hknpmotionid.h"
+#include "shared/animation/animationsystemfileloadutils.h"
 #include "shared/animation/bgsanimationsubgraphdatasingleton.h"
 #include "shared/animation/bgsbehaviorrootdata.h"
 #include "shared/animation/ianimationgraphmanagerholder.h"
@@ -86,6 +93,9 @@ class __declspec(dllexport) DialoguePackage;
 #include "shared/tesforms/objects/tesammo.h"
 #include "shared/tesforms/objects/tesfurniture.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -96,12 +106,14 @@ Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template bool BSTSmartPointer<IAnimationStanceData, ::BSTSmartPointerIntrusiveRefCount>::operator==<IAnimationStanceData, ::BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<IAnimationStanceData, ::BSTSmartPointerIntrusiveRefCount> const &) const;
 template bool BSTSmartPointer<IAnimationStanceData, ::BSTSmartPointerIntrusiveRefCount>::operator!=<IAnimationStanceData, ::BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<IAnimationStanceData, ::BSTSmartPointerIntrusiveRefCount> const &) const;
+template unsigned int BSTArray<SubGraphIdleRootData, BSTArrayHeapAllocator>::Add<SubgraphIdentifier const &, BSFixedString const &, bool>(SubgraphIdentifier const &, BSFixedString const &, bool);
 template unsigned int BSTArray<BSFixedString, BSScrapArrayAllocator>::Add<BSFixedString const &>(BSFixedString const &);
 template unsigned int BSTObjectArena<BGSBehaviorRootData, BSTObjectArenaScrapAlloc, 32>::Add<BSFixedString const &, BSFixedString const &, SubgraphIdentifier const &, bool const>(BSFixedString const &, BSFixedString const &, SubgraphIdentifier const &, bool);
 template unsigned int BGSStoryEventManager::AddEvent<BGSArrestEvent>(BGSArrestEvent const &);
 template void AllocateSufficient<IKeywordFormBase const *, BSScrapArrayAllocator>(BSTArray<IKeywordFormBase const *, BSScrapArrayAllocator> &, unsigned int);
 template void BSTArray<BSTEventSink<ActorInventoryEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<ActorInventoryEvent> *const &>(unsigned int, unsigned int, BSTEventSink<ActorInventoryEvent> *const &);
 template void BSTArray<BSClothExtraData *, BSTArrayHeapAllocator>::ConstructItems<BSClothExtraData *const &>(unsigned int, unsigned int, BSClothExtraData *const &);
+template void BSTArray<SubGraphIdleRootData, BSTArrayHeapAllocator>::ConstructItems<SubgraphIdentifier const &, BSFixedString const &, bool>(unsigned int, unsigned int, SubgraphIdentifier const &, BSFixedString const &, bool);
 template void BSTArray<NiPointer<Actor>, BSScrapArrayAllocator>::ConstructItems<NiPointer<Actor> const &>(unsigned int, unsigned int, NiPointer<Actor> const &);
 template unsigned int Find<BSTEventSink<ActorInventoryEvent> *, ArrayEqualFunctor<BSTEventSink<ActorInventoryEvent> *, BSTEventSink<ActorInventoryEvent> *>, BSTArrayHeapAllocator, BSTEventSink<ActorInventoryEvent> *>(BSTArray<BSTEventSink<ActorInventoryEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<ActorInventoryEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<ActorInventoryEvent> *, BSTEventSink<ActorInventoryEvent> *> const &);
 template unsigned int Find<BSTEventSink<ActorInventoryEvent> *, BSTArrayHeapAllocator, BSTEventSink<ActorInventoryEvent> *>(BSTArray<BSTEventSink<ActorInventoryEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<ActorInventoryEvent> *const &);
@@ -188,6 +200,8 @@ template NiPointer<BSCloneReserver> & NiPointer<BSCloneReserver>::operator=(BSCl
 template NiPointer<EquippedWeaponData> & NiPointer<EquippedWeaponData>::operator=(EquippedWeaponData *);
 template NiPointer<bhkCharacterController> & NiPointer<bhkCharacterController>::operator=(NiPointer<bhkCharacterController> const &);
 template NiPointer<bhkCharacterController> & NiPointer<bhkCharacterController>::operator=(bhkCharacterController *);
+template bool BSTSmartPointer<IAnimationStanceData, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
+template bool BSTSmartPointer<bhkRagdollPenetrationUtil, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
 template bool BSTSmartPointer<BSResponse<BSFixedString, Actor, BSFixedString, ::DoNothingUnhandledPolicy>, ::BSTSmartPointerIntrusiveRefCount>::operator==(BSResponse<BSFixedString, Actor, BSFixedString, ::DoNothingUnhandledPolicy> const *) const;
 template bool BSTSmartPointer<IAnimationStanceData, ::BSTSmartPointerIntrusiveRefCount>::operator==(IAnimationStanceData const *) const;
 template bool BSTSmartPointer<bhkRagdollPenetrationUtil, ::BSTSmartPointerIntrusiveRefCount>::operator==(bhkRagdollPenetrationUtil const *) const;
@@ -210,6 +224,23 @@ template BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>> & BST
 template CommandedActorData const & BSTArray<CommandedActorData, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template SubGraphIdleRootData & BSTArray<SubGraphIdleRootData, BSTArrayHeapAllocator>::operator[](unsigned int);
 template SubGraphIdleRootData const & BSTArray<SubGraphIdleRootData, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template EquippedItemData * NiPointer<EquippedItemData>::operator->() const;
+template EquippedWeaponData * NiPointer<EquippedWeaponData>::operator->() const;
+template bhkCharacterController * NiPointer<bhkCharacterController>::operator->() const;
+template AnimationSystemUtils::TESModelAndAnimationHandles & BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles>::operator*();
+template BSTEventSink<ActorInventoryEvent> *& BSTArrayIterator<BSTEventSink<ActorInventoryEvent> *>::operator*() const;
+template CommandedActorData & BSTArrayIterator<CommandedActorData>::operator*() const;
+template SubGraphIdleRootData & BSTArrayIterator<SubGraphIdleRootData>::operator*() const;
+template NiPointer<Actor> & BSTArrayIterator<NiPointer<Actor>>::operator*() const;
+template AnimationSystemUtils::TESModelAndAnimationHandles & BSTSmartPointer<AnimationSystemUtils::TESModelAndAnimationHandles, ::BSTSmartPointerGamebryoRefCount>::operator*() const;
+template BSClothExtraData *& BSTObjectArena<BSClothExtraData *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
+template SubgraphIdentifier & BSTObjectArena<SubgraphIdentifier, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
+template BSTArrayIterator<BSTEventSink<ActorInventoryEvent> *> & BSTArrayIterator<BSTEventSink<ActorInventoryEvent> *>::operator++();
+template BSTArrayIterator<CommandedActorData> & BSTArrayIterator<CommandedActorData>::operator++();
+template BSTArrayIterator<SubGraphIdleRootData> & BSTArrayIterator<SubGraphIdleRootData>::operator++();
+template BSTArrayIterator<NiPointer<Actor>> & BSTArrayIterator<NiPointer<Actor>>::operator++();
+template BSTObjectArena<BSClothExtraData *, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BSClothExtraData *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
+template BSTObjectArena<SubgraphIdentifier, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<SubgraphIdentifier, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<ActorInventoryEvent> *, BSTEventSink<ActorInventoryEvent> *>::operator()(BSTEventSink<ActorInventoryEvent> *const &, BSTEventSink<ActorInventoryEvent> *const &) const;
 template bool ArrayEqualFunctor<BSClothExtraData *, BSClothExtraData *>::operator()(BSClothExtraData *const &, BSClothExtraData *const &) const;
 template bool TupleUtils::FirstObjectComparisonFunctor<unsigned int, AnimationStanceFireLocationData<NiPoint3>>::operator()(BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>> const &, unsigned int const &) const;
@@ -299,6 +330,7 @@ template hknpMotionCinfo & hkArray<hknpMotionCinfo, hkContainerHeapAllocator>::e
 template int hkArrayBase<hknpMotionCinfo>::getSize() const;
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 template void BSTObjectArena<BSClothExtraData *, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
 template void BSTObjectArena<SubgraphIdentifier, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
 #endif

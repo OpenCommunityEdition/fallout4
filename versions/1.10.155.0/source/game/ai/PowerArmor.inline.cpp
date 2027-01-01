@@ -11,6 +11,8 @@
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/queuedfiles.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/ai/combat/explosion.h"
+#include "game/ai/playercharacter.h"
 #include "game/ai/powerarmor.local.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
@@ -56,6 +58,7 @@ template BSTArray<BSTTuple<TESObjectARMO *, unsigned int>, BSScrapArrayAllocator
 template BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::BSTArray(unsigned int);
 template BSTArrayConstIterator<TESObjectARMO *>::BSTArrayConstIterator(TESObjectARMO *const *);
 template BSTArrayConstIterator<BSTTuple<TESObjectARMO *, unsigned int>>::BSTArrayConstIterator(BSTTuple<TESObjectARMO *, unsigned int> const *);
+template BSTArrayConstIterator<Explosion::ExplodedLimb>::BSTArrayConstIterator(Explosion::ExplodedLimb const *);
 template BSTArrayIterator<TESObjectARMO *>::BSTArrayIterator(TESObjectARMO **);
 template BSTArrayIterator<BSTTuple<TESObjectARMO *, unsigned int>>::BSTArrayIterator(BSTTuple<TESObjectARMO *, unsigned int> *);
 template BSTTuple<TESObjectARMO *, unsigned int>::BSTTuple(TESObjectARMO *const &, unsigned int const &);
@@ -63,17 +66,28 @@ template BSTArray<TESObjectARMO *, BSScrapArrayAllocator>::~BSTArray();
 template BSTArray<BSTTuple<TESObjectARMO *, unsigned int>, BSScrapArrayAllocator>::~BSTArray();
 template BSTArrayConstIterator<TESObjectARMO *>::~BSTArrayConstIterator();
 template BSTArrayConstIterator<BSTTuple<TESObjectARMO *, unsigned int>>::~BSTArrayConstIterator();
+template BSTArrayConstIterator<Explosion::ExplodedLimb>::~BSTArrayConstIterator();
 template BSTArrayIterator<TESObjectARMO *>::~BSTArrayIterator();
 template BSTArrayIterator<BSTTuple<TESObjectARMO *, unsigned int>>::~BSTArrayIterator();
 template BSTEventSink<TESTriggerEnterEvent>::~BSTEventSink();
 template BSTEventSink<TESTriggerLeaveEvent>::~BSTEventSink();
 template BSTEventSink<TESHitEvent>::~BSTEventSink();
+template bool BSTSmartPointer<ExtraDataList const, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
 template bool BSTSmartPointer<ExtraDataList const, ::BSTSmartPointerIntrusiveRefCount>::operator==(ExtraDataList const *) const;
 template bool BSTArrayConstIterator<TESObjectARMO *>::operator!=(BSTArrayConstIterator<TESObjectARMO *> const &) const;
 template bool BSTArrayConstIterator<BSTTuple<TESObjectARMO *, unsigned int>>::operator!=(BSTArrayConstIterator<BSTTuple<TESObjectARMO *, unsigned int>> const &) const;
+template bool BSTArrayConstIterator<Explosion::ExplodedLimb>::operator!=(BSTArrayConstIterator<Explosion::ExplodedLimb> const &) const;
 template bool BSTSmartPointer<ExtraDataList const, ::BSTSmartPointerIntrusiveRefCount>::operator!=(ExtraDataList const *) const;
 template bool NiPointer<QueuedFile>::operator!=(QueuedFile *) const;
 template NiAVObject *const & BSTArray<NiAVObject *, BSScrapArrayAllocator>::operator[](unsigned int) const;
+template ExtraDataList const * BSTSmartPointer<ExtraDataList const, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template Explosion::ExplodedLimb const & BSTArrayConstIterator<Explosion::ExplodedLimb>::operator*() const;
+template TESObjectARMO *& BSTArrayIterator<TESObjectARMO *>::operator*() const;
+template BSTTuple<TESObjectARMO *, unsigned int> & BSTArrayIterator<BSTTuple<TESObjectARMO *, unsigned int>>::operator*() const;
+template QueuedFile & NiPointer<QueuedFile>::operator*() const;
+template BSTArrayConstIterator<Explosion::ExplodedLimb> & BSTArrayConstIterator<Explosion::ExplodedLimb>::operator++();
+template BSTArrayIterator<TESObjectARMO *> & BSTArrayIterator<TESObjectARMO *>::operator++();
+template BSTArrayIterator<BSTTuple<TESObjectARMO *, unsigned int>> & BSTArrayIterator<BSTTuple<TESObjectARMO *, unsigned int>>::operator++();
 template bool ArrayEqualFunctor<NiAVObject *, NiAVObject *>::operator()(NiAVObject *const &, NiAVObject *const &) const;
 template unsigned int BSTArray<TESObjectARMO *, BSScrapArrayAllocator>::Add(TESObjectARMO *const &);
 template unsigned int BSTArray<BGSMod::Attachment::Mod const *, BSScrapArrayAllocator>::Add(BGSMod::Attachment::Mod const *&&);
@@ -88,12 +102,15 @@ template bool BSTArray<TESForm *, BSScrapArrayAllocator>::InitialReserve(unsigne
 template bool BSTArray<TESObjectARMO *, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 template bool BSTArray<BSTTuple<TESObjectARMO *, unsigned int>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 template bool BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
+template struct Emit<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > (PlayerCharacter::*)(), &PlayerCharacter::QLastUsedPowerArmor>;
 template unsigned int BSTHashMapBase<BSTHashMapTraits<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTDefaultScatterTable<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>>>::QSize() const;
 template unsigned int BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage>>, 8>>::QSizeImpl() const;
 template void BSTArray<float, BSScrapArrayAllocator>::SetAt(unsigned int, float const &);
 template bool BSTArray<float, BSScrapArrayAllocator>::SetSize(unsigned int);
 template BSTArrayIterator<TESObjectARMO *> BSTArray<TESObjectARMO *, BSScrapArrayAllocator>::begin();
 template BSTArrayIterator<BSTTuple<TESObjectARMO *, unsigned int>> BSTArray<BSTTuple<TESObjectARMO *, unsigned int>, BSScrapArrayAllocator>::begin();
+template BSTArrayConstIterator<Explosion::ExplodedLimb> BSTArray<Explosion::ExplodedLimb, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayIterator<TESObjectARMO *> BSTArray<TESObjectARMO *, BSScrapArrayAllocator>::end();
 template BSTArrayIterator<BSTTuple<TESObjectARMO *, unsigned int>> BSTArray<BSTTuple<TESObjectARMO *, unsigned int>, BSScrapArrayAllocator>::end();
+template BSTArrayConstIterator<Explosion::ExplodedLimb> BSTArray<Explosion::ExplodedLimb, BSTArrayHeapAllocator>::end() const;
 template struct Emit<unsigned char (*)(), &std::numeric_limits<unsigned char>::max>;

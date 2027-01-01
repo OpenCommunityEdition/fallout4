@@ -6,5 +6,6 @@ class __declspec(dllexport) PlayerCharacter;
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "game/ai/combat/combatmathutilities.h"
+#include "game/ai/combat/combatpathingrequest.h"
 #include "game/ai/playercharacter.h"
 

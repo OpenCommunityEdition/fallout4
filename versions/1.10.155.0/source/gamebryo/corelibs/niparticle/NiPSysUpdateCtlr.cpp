@@ -1,3 +1,4 @@
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nirtti.h"
@@ -24,6 +25,10 @@ bool NiPSysUpdateCtlr::TargetIsRequiredType() const {
         pkTmp = const_cast<NiRTTI *>(pkTmp->GetBaseRTTI());
     } while (pkTmp);
     return false;
+}
+
+void NiPSysUpdateCtlr::CopyMembers(NiPSysUpdateCtlr *pkDest, NiCloningProcess &kCloning) {
+    NiTimeController::CopyMembers(pkDest, kCloning);
 }
 
 namespace CreateNS_NiPSysUpdateCtlr {

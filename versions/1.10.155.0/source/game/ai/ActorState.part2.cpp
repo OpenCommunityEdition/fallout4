@@ -717,37 +717,3 @@ DispatchObject140e23870* IMovementState_ctor(DispatchObject140e23870* self)
     return self;
 }
 }   // namespace f4m_140e23870
-
-// @f4 0x140e23870
-// ActorState::`scalar deleting destructor'
-namespace f4m_140e23880 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// The base class destructor, called on this object.
-void IMovementInterface_dtor(void* object);
-
-// src: RTTI (IMovementState, vtable slot 0 is its scalar deleting destructor)
-class IMovementState
-{
-public:
-	virtual ~IMovementState() { IMovementInterface_dtor(this); }
-
-	void* ActorState_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* IMovementState::ActorState_scalar_deleting_destructor(unsigned int flags)
-{
-	this->IMovementState::~IMovementState();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_140e23880

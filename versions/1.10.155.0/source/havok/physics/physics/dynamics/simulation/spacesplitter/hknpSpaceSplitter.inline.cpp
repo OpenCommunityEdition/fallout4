@@ -16,6 +16,9 @@ class __declspec(dllexport) hknpSingleCellSpaceSplitter;
 #include "havok/physics/physics/dynamics/simulation/spacesplitter/hknpspacesplitter.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotion.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -49,3 +52,10 @@ template int hkArrayBase<hknpSpaceSplitter::Link>::getSize() const;
 template void hkArray<unsigned char, hkContainerHeapAllocator>::pushBack(unsigned char const &);
 template void hkArray<hknpSpaceSplitter::Link, hkContainerHeapAllocator>::pushBack(hknpSpaceSplitter::Link const &);
 template struct Emit<void (hknpSpaceSplitterData::Int64Vector4::*)(), &hknpSpaceSplitterData::Int64Vector4::setZero>;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+float (*phkMath_sqrt)(const float) = &hkMath::sqrt;
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
+int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
+#endif

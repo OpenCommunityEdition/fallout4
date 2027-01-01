@@ -5,6 +5,8 @@
 #include "gamebryo/corelibs/niparticle/bspsysinheritvelocitymodifier.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
 
+BSPSysInheritVelocityModifier::~BSPSysInheritVelocityModifier() {}
+
 void BSPSysInheritVelocityModifier::SetEmitter(NiAVObject *apEmitter) {
     pEmitter = apEmitter;
 }

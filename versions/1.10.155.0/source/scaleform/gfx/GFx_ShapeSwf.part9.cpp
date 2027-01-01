@@ -686,24 +686,6 @@ void GFx_ShapeSwfReader_dtor(Object* apThis)
 }
 }   // namespace f4m_1423199f0
 
-// @f4 0x142319b10
-// Scaleform::Ptr<Scaleform::Render::Scale9GridInfo>::operator->   sf_refcount.h:532
-namespace f4m_142319b20 {
-__int64 Scaleform_Ptr_op_arrow(const __int64* value)
-{
-    return *value;
-}
-}   // namespace f4m_142319b20
-
-// @f4 0x142319b30
-// Scaleform::Ptr<Scaleform::Render::ComplexFill>::operator*   sf_refcount.h:531
-namespace f4m_142319b40 {
-__int64 Scaleform_Ptr_op_times(const __int64* value)
-{
-    return *value;
-}
-}   // namespace f4m_142319b40
-
 // @f4 0x142319b40
 // Scaleform::GFx::ImageShapeCharacterDef::`scalar deleting destructor'
 namespace f4m_142319b50 {

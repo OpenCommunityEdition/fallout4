@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Render_Primitive.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace Render { namespace MatrixPoolImpl { class __declspec(dllexport) HMatrix; } } }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) ImageFillMode; } }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) VertexElement; } }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) VertexFormat; } }
@@ -7,6 +8,7 @@ namespace Scaleform { namespace Render { namespace MatrixPoolImpl { class __decl
 namespace Scaleform { namespace Render { namespace MatrixPoolImpl { struct __declspec(dllexport) EntryHandle; } } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) RenderQueueProcessor; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) GradientImage; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) GradientData; } }
 
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
@@ -78,16 +80,21 @@ template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::ComplexMes
 template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Primitive::MeshEntry, Scaleform::AllocatorLH<Scaleform::Render::Primitive::MeshEntry, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase();
 template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Matrix2x4<float>, Scaleform::AllocatorLH<Scaleform::Render::Matrix2x4<float>, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase();
 template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Ptr<Scaleform::Render::Image>, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::Render::Image>, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase();
+template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::MatrixPoolImpl::HMatrix, Scaleform::AllocatorLH<Scaleform::Render::MatrixPoolImpl::HMatrix, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase();
 template Scaleform::ArrayData<Scaleform::Render::ComplexMesh::FillRecord, Scaleform::AllocatorLH<Scaleform::Render::ComplexMesh::FillRecord, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayData();
 template Scaleform::ArrayData<Scaleform::Render::Primitive::MeshEntry, Scaleform::AllocatorLH<Scaleform::Render::Primitive::MeshEntry, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayData();
 template Scaleform::ArrayData<Scaleform::Render::Matrix2x4<float>, Scaleform::AllocatorLH<Scaleform::Render::Matrix2x4<float>, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayData();
 template Scaleform::ArrayData<Scaleform::Ptr<Scaleform::Render::Image>, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::Render::Image>, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayData();
+template Scaleform::ArrayData<Scaleform::Render::MatrixPoolImpl::HMatrix, Scaleform::AllocatorLH<Scaleform::Render::MatrixPoolImpl::HMatrix, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayData();
 template Scaleform::ArrayDataBase<Scaleform::Render::ComplexMesh::FillRecord, Scaleform::AllocatorLH<Scaleform::Render::ComplexMesh::FillRecord, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase();
+template Scaleform::ArrayDataBase<Scaleform::Render::Primitive::MeshEntry, Scaleform::AllocatorLH<Scaleform::Render::Primitive::MeshEntry, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase();
 template Scaleform::ArrayDataBase<Scaleform::Render::Matrix2x4<float>, Scaleform::AllocatorLH<Scaleform::Render::Matrix2x4<float>, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase();
 template Scaleform::ArrayDataBase<Scaleform::Ptr<Scaleform::Render::Image>, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::Render::Image>, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase();
+template Scaleform::ArrayDataBase<Scaleform::Render::MatrixPoolImpl::HMatrix, Scaleform::AllocatorLH<Scaleform::Render::MatrixPoolImpl::HMatrix, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase();
 template Scaleform::ArrayLH<Scaleform::Render::ComplexMesh::FillRecord, 2, Scaleform::ArrayDefaultPolicy>::~ArrayLH();
 template Scaleform::ArrayLH<Scaleform::Render::Matrix2x4<float>, 2, Scaleform::ArrayDefaultPolicy>::~ArrayLH();
 template Scaleform::ArrayLH<Scaleform::Ptr<Scaleform::Render::Image>, 2, Scaleform::ArrayDefaultPolicy>::~ArrayLH();
+template Scaleform::ArrayLH<Scaleform::Render::MatrixPoolImpl::HMatrix, 2, Scaleform::ArrayDefaultPolicy>::~ArrayLH();
 template Scaleform::Render::ArrayReserveLH_Mov<Scaleform::Render::MeshCacheItem *, 2>::~ArrayReserveLH_Mov();
 template Scaleform::Ptr<Scaleform::Render::Mesh>::~Ptr();
 template Scaleform::Ptr<Scaleform::Render::MeshProvider>::~Ptr();
@@ -111,6 +118,7 @@ template Scaleform::Render::ComplexMesh::FillRecord & Scaleform::ArrayBase<Scale
 template Scaleform::Render::Matrix2x4<float> & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Matrix2x4<float>, Scaleform::AllocatorLH<Scaleform::Render::Matrix2x4<float>, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
 template Scaleform::Render::MatrixPoolImpl::HMatrix & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::MatrixPoolImpl::HMatrix, Scaleform::AllocatorLH<Scaleform::Render::MatrixPoolImpl::HMatrix, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
 template Scaleform::Ptr<Scaleform::Render::MeshProvider>::operator Scaleform::Render::MeshProvider *() const;
+template Scaleform::Render::MeshProvider * Scaleform::Ptr<Scaleform::Render::MeshProvider>::operator->() const;
 template void Scaleform::HashSetBase<Scaleform::Render::GradientImage *, Scaleform::Render::GradientImage::PtrHashFunctor, Scaleform::Render::GradientImage::PtrHashFunctor, Scaleform::AllocatorLH<Scaleform::Render::GradientImage *, 2>, Scaleform::HashsetCachedEntry<Scaleform::Render::GradientImage *, Scaleform::Render::GradientImage::PtrHashFunctor>>::CheckExpand(void *);
 template void Scaleform::HashSetBase<Scaleform::Render::PrimitiveFill *, Scaleform::Render::PrimitiveFill::PtrHashFunctor, Scaleform::Render::PrimitiveFill::PtrHashFunctor, Scaleform::AllocatorLH<Scaleform::Render::PrimitiveFill *, 2>, Scaleform::HashsetCachedEntry<Scaleform::Render::PrimitiveFill *, Scaleform::Render::PrimitiveFill::PtrHashFunctor>>::CheckExpand(void *);
 template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Primitive::MeshEntry, Scaleform::AllocatorLH<Scaleform::Render::Primitive::MeshEntry, 2>, Scaleform::ArrayDefaultPolicy>>::Clear();
@@ -119,21 +127,29 @@ template void Scaleform::HashSetBase<Scaleform::Render::GradientImage *, Scalefo
 template void Scaleform::HashSetBase<Scaleform::Render::PrimitiveFill *, Scaleform::Render::PrimitiveFill::PtrHashFunctor, Scaleform::Render::PrimitiveFill::PtrHashFunctor, Scaleform::AllocatorLH<Scaleform::Render::PrimitiveFill *, 2>, Scaleform::HashsetCachedEntry<Scaleform::Render::PrimitiveFill *, Scaleform::Render::PrimitiveFill::PtrHashFunctor>>::Clear();
 template void Scaleform::ConstructorMov<Scaleform::Render::ComplexMesh::FillRecord>::Construct(void *);
 template void Scaleform::ConstructorMov<Scaleform::Render::ComplexMesh::FillRecord>::Construct(void *, Scaleform::Render::ComplexMesh::FillRecord const &);
+template void Scaleform::ConstructorMov<Scaleform::Render::Primitive::MeshEntry>::Construct(void *);
 template void Scaleform::ConstructorMov<Scaleform::Render::Matrix2x4<float>>::Construct(void *);
 template void Scaleform::ConstructorMov<Scaleform::Render::Matrix2x4<float>>::Construct(void *, Scaleform::Render::Matrix2x4<float> const &);
 template void Scaleform::ConstructorMov<Scaleform::Ptr<Scaleform::Render::Image>>::Construct(void *, Scaleform::Ptr<Scaleform::Render::Image> const &);
+template void Scaleform::ConstructorMov<Scaleform::Render::MatrixPoolImpl::HMatrix>::Construct(void *);
 template void Scaleform::ConstructorMov<Scaleform::Render::ComplexMesh::FillRecord>::ConstructArray(void *, unsigned __int64);
+template void Scaleform::ConstructorMov<Scaleform::Render::Primitive::MeshEntry>::ConstructArray(void *, unsigned __int64);
 template void Scaleform::ConstructorMov<Scaleform::Render::Matrix2x4<float>>::ConstructArray(void *, unsigned __int64);
+template void Scaleform::ConstructorMov<Scaleform::Render::MatrixPoolImpl::HMatrix>::ConstructArray(void *, unsigned __int64);
 template void Scaleform::ConstructorMov<Scaleform::Render::Primitive::MeshEntry>::CopyArrayBackward(Scaleform::Render::Primitive::MeshEntry *, Scaleform::Render::Primitive::MeshEntry const *, unsigned __int64);
 template void Scaleform::ConstructorMov<Scaleform::Render::MatrixPoolImpl::HMatrix>::CopyArrayBackward(Scaleform::Render::MatrixPoolImpl::HMatrix *, Scaleform::Render::MatrixPoolImpl::HMatrix const *, unsigned __int64);
 template void Scaleform::ConstructorMov<Scaleform::Render::Primitive::MeshEntry>::CopyArrayForward(Scaleform::Render::Primitive::MeshEntry *, Scaleform::Render::Primitive::MeshEntry const *, unsigned __int64);
 template void Scaleform::ConstructorMov<Scaleform::Render::MatrixPoolImpl::HMatrix>::CopyArrayForward(Scaleform::Render::MatrixPoolImpl::HMatrix *, Scaleform::Render::MatrixPoolImpl::HMatrix const *, unsigned __int64);
 template void Scaleform::ConstructorMov<Scaleform::Render::ComplexMesh::FillRecord>::Destruct(Scaleform::Render::ComplexMesh::FillRecord *);
+template void Scaleform::ConstructorMov<Scaleform::Render::Primitive::MeshEntry>::Destruct(Scaleform::Render::Primitive::MeshEntry *);
 template void Scaleform::ConstructorMov<Scaleform::Render::Matrix2x4<float>>::Destruct(Scaleform::Render::Matrix2x4<float> *);
 template void Scaleform::ConstructorMov<Scaleform::Ptr<Scaleform::Render::Image>>::Destruct(Scaleform::Ptr<Scaleform::Render::Image> *);
+template void Scaleform::ConstructorMov<Scaleform::Render::MatrixPoolImpl::HMatrix>::Destruct(Scaleform::Render::MatrixPoolImpl::HMatrix *);
 template void Scaleform::ConstructorMov<Scaleform::Render::ComplexMesh::FillRecord>::DestructArray(Scaleform::Render::ComplexMesh::FillRecord *, unsigned __int64);
+template void Scaleform::ConstructorMov<Scaleform::Render::Primitive::MeshEntry>::DestructArray(Scaleform::Render::Primitive::MeshEntry *, unsigned __int64);
 template void Scaleform::ConstructorMov<Scaleform::Render::Matrix2x4<float>>::DestructArray(Scaleform::Render::Matrix2x4<float> *, unsigned __int64);
 template void Scaleform::ConstructorMov<Scaleform::Ptr<Scaleform::Render::Image>>::DestructArray(Scaleform::Ptr<Scaleform::Render::Image> *, unsigned __int64);
+template void Scaleform::ConstructorMov<Scaleform::Render::MatrixPoolImpl::HMatrix>::DestructArray(Scaleform::Render::MatrixPoolImpl::HMatrix *, unsigned __int64);
 template Scaleform::HashsetCachedEntry<Scaleform::Render::GradientImage *, Scaleform::Render::GradientImage::PtrHashFunctor> const & Scaleform::HashSetBase<Scaleform::Render::GradientImage *, Scaleform::Render::GradientImage::PtrHashFunctor, Scaleform::Render::GradientImage::PtrHashFunctor, Scaleform::AllocatorLH<Scaleform::Render::GradientImage *, 2>, Scaleform::HashsetCachedEntry<Scaleform::Render::GradientImage *, Scaleform::Render::GradientImage::PtrHashFunctor>>::E(unsigned __int64) const;
 template Scaleform::HashsetCachedEntry<Scaleform::Render::PrimitiveFill *, Scaleform::Render::PrimitiveFill::PtrHashFunctor> const & Scaleform::HashSetBase<Scaleform::Render::PrimitiveFill *, Scaleform::Render::PrimitiveFill::PtrHashFunctor, Scaleform::Render::PrimitiveFill::PtrHashFunctor, Scaleform::AllocatorLH<Scaleform::Render::PrimitiveFill *, 2>, Scaleform::HashsetCachedEntry<Scaleform::Render::PrimitiveFill *, Scaleform::Render::PrimitiveFill::PtrHashFunctor>>::E(unsigned __int64) const;
 template Scaleform::Render::MeshCacheItem ** Scaleform::Render::ArrayReserveLH_Mov<Scaleform::Render::MeshCacheItem *, 2>::GetBuffer();
@@ -161,6 +177,8 @@ template bool Scaleform::ConstructorMov<Scaleform::Render::MatrixPoolImpl::HMatr
 template bool Scaleform::List<Scaleform::Render::PrimitiveBatch, Scaleform::Render::PrimitiveBatch>::IsNull(Scaleform::Render::PrimitiveBatch const *) const;
 template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Ptr<Scaleform::Render::Image>, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::Render::Image>, 2>, Scaleform::ArrayDefaultPolicy>>::PushBack(Scaleform::Ptr<Scaleform::Render::Image> const &);
 template void Scaleform::ArrayData<Scaleform::Ptr<Scaleform::Render::Image>, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::Render::Image>, 2>, Scaleform::ArrayDefaultPolicy>::PushBack(Scaleform::Ptr<Scaleform::Render::Image> const &);
+template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Primitive::MeshEntry, Scaleform::AllocatorLH<Scaleform::Render::Primitive::MeshEntry, 2>, Scaleform::ArrayDefaultPolicy>>::RemoveMultipleAt(unsigned __int64, unsigned __int64);
+template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::MatrixPoolImpl::HMatrix, Scaleform::AllocatorLH<Scaleform::Render::MatrixPoolImpl::HMatrix, 2>, Scaleform::ArrayDefaultPolicy>>::RemoveMultipleAt(unsigned __int64, unsigned __int64);
 template void Scaleform::ListNode<Scaleform::Render::MeshCacheItemUseNode>::RemoveNode();
 template void Scaleform::ListNode<Scaleform::Render::MeshStagingNode>::RemoveNode();
 template void Scaleform::ListNode<Scaleform::Render::ComplexMesh::UpdateNode>::RemoveNode();
@@ -173,10 +191,14 @@ template void Scaleform::ArrayDataBase<Scaleform::Render::MatrixPoolImpl::HMatri
 template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::ComplexMesh::FillRecord, Scaleform::AllocatorLH<Scaleform::Render::ComplexMesh::FillRecord, 2>, Scaleform::ArrayDefaultPolicy>>::Resize(unsigned __int64);
 template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Matrix2x4<float>, Scaleform::AllocatorLH<Scaleform::Render::Matrix2x4<float>, 2>, Scaleform::ArrayDefaultPolicy>>::Resize(unsigned __int64);
 template void Scaleform::ArrayData<Scaleform::Render::ComplexMesh::FillRecord, Scaleform::AllocatorLH<Scaleform::Render::ComplexMesh::FillRecord, 2>, Scaleform::ArrayDefaultPolicy>::Resize(unsigned __int64);
+template void Scaleform::ArrayData<Scaleform::Render::Primitive::MeshEntry, Scaleform::AllocatorLH<Scaleform::Render::Primitive::MeshEntry, 2>, Scaleform::ArrayDefaultPolicy>::Resize(unsigned __int64);
 template void Scaleform::ArrayData<Scaleform::Render::Matrix2x4<float>, Scaleform::AllocatorLH<Scaleform::Render::Matrix2x4<float>, 2>, Scaleform::ArrayDefaultPolicy>::Resize(unsigned __int64);
+template void Scaleform::ArrayData<Scaleform::Render::MatrixPoolImpl::HMatrix, Scaleform::AllocatorLH<Scaleform::Render::MatrixPoolImpl::HMatrix, 2>, Scaleform::ArrayDefaultPolicy>::Resize(unsigned __int64);
 template void Scaleform::ArrayDataBase<Scaleform::Render::ComplexMesh::FillRecord, Scaleform::AllocatorLH<Scaleform::Render::ComplexMesh::FillRecord, 2>, Scaleform::ArrayDefaultPolicy>::ResizeNoConstruct(void const *, unsigned __int64);
+template void Scaleform::ArrayDataBase<Scaleform::Render::Primitive::MeshEntry, Scaleform::AllocatorLH<Scaleform::Render::Primitive::MeshEntry, 2>, Scaleform::ArrayDefaultPolicy>::ResizeNoConstruct(void const *, unsigned __int64);
 template void Scaleform::ArrayDataBase<Scaleform::Render::Matrix2x4<float>, Scaleform::AllocatorLH<Scaleform::Render::Matrix2x4<float>, 2>, Scaleform::ArrayDefaultPolicy>::ResizeNoConstruct(void const *, unsigned __int64);
 template void Scaleform::ArrayDataBase<Scaleform::Ptr<Scaleform::Render::Image>, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::Render::Image>, 2>, Scaleform::ArrayDefaultPolicy>::ResizeNoConstruct(void const *, unsigned __int64);
+template void Scaleform::ArrayDataBase<Scaleform::Render::MatrixPoolImpl::HMatrix, Scaleform::AllocatorLH<Scaleform::Render::MatrixPoolImpl::HMatrix, 2>, Scaleform::ArrayDefaultPolicy>::ResizeNoConstruct(void const *, unsigned __int64);
 template void Scaleform::HashsetCachedEntry<Scaleform::Render::GradientImage *, Scaleform::Render::GradientImage::PtrHashFunctor>::SetCachedHash(unsigned __int64);
 template void Scaleform::HashsetCachedEntry<Scaleform::Render::PrimitiveFill *, Scaleform::Render::PrimitiveFill::PtrHashFunctor>::SetCachedHash(unsigned __int64);
 template void Scaleform::Render::Matrix2x4<float>::SetZero();

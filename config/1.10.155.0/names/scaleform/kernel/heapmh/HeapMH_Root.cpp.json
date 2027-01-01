@@ -6,7 +6,6 @@
 "?CreateHeap@RootMH@HeapMH@Scaleform@f4m_14211e560@@QEAAPEAVMemoryHeapMH@34@PEBDPEAV534@AEBUHeapDesc@MemoryHeap@34@@Z": "?CreateHeap@RootMH@HeapMH@Scaleform@@QEAAPEAVMemoryHeapMH@3@PEBDPEAV43@AEBUHeapDesc@MemoryHeap@3@@Z",
 "?FreePage@RootMH@HeapMH@Scaleform@f4m_14211e720@@QEAAXPEAUPageMH@234@@Z": "?FreePage@RootMH@HeapMH@Scaleform@@QEAAXPEAUPageMH@23@@Z",
 "?HeapMH_AllocEngineMH_FreeAll@f4m_14211e6c0@@YAX_K@Z": "?FreeAll@AllocEngineMH@HeapMH@Scaleform@@QEAAXXZ",
-"?HeapMH_AllocEngineMH_IsValid@f4m_14211e970@@YA_NXZ": "?IsValid@AllocEngineMH@HeapMH@Scaleform@@QEBA_NXZ",
 "?HeapMH_RootMH_DestroyHeap@f4m_14211e6c0@@YAXPEAUObject@1@PEAVArg1@1@@Z": "?DestroyHeap@RootMH@HeapMH@Scaleform@@QEAAXPEAVMemoryHeapMH@3@@Z",
 "?HeapMH_RootMH_FreeTables@f4m_14211e430@@YAXXZ": "?FreeTables@RootMH@HeapMH@Scaleform@@QEAAXXZ",
 "?HeapMH_RootMH_GetPageIndex@BlockPoolManager@f4m_14211e910@@QEBAIPEBUPoolBlock@2@@Z": "?GetPageIndex@RootMH@HeapMH@Scaleform@@QEBAKPEBUPageMH@23@@Z",

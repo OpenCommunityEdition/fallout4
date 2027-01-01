@@ -161,24 +161,6 @@ void Value_CZString_dtor(Buffer_14148a470* buffer)
 }
 }   // namespace f4m_14148a470
 
-// @f4 0x14148a480
-// Json::CharReader::~CharReader   json.h:1442
-namespace f4m_14148a490 {
-// The destructor of Json::CharReader: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
-
-namespace Json {
-// src: RTTI
-class CharReader {
-public:
-    virtual ~CharReader();
-};
-}
-
-Json::CharReader::~CharReader()
-{
-}
-}   // namespace f4m_14148a490
-
 // @f4 0x14148a490
 // Json::CharReaderBuilder::~CharReaderBuilder   jsoncpp.cpp:2079
 namespace f4m_14148a4a0 {

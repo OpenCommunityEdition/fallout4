@@ -1,13 +1,17 @@
 // The inline functions and templates of headers that the original's compiler wrote out for HeapMH_MemoryHeap.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { class __declspec(dllexport) CounterStat; }
 namespace Scaleform { class __declspec(dllexport) MemoryHeap; }
+namespace Scaleform { class __declspec(dllexport) MemoryHeapMH; }
 namespace Scaleform { class __declspec(dllexport) StatBag; }
 namespace Scaleform { class __declspec(dllexport) Lock; }
 namespace Scaleform { class __declspec(dllexport) LockSafe; }
 namespace Scaleform { namespace HeapMH { class __declspec(dllexport) AllocEngineMH; } }
+namespace Scaleform { namespace HeapMH { struct __declspec(dllexport) NodeMH; } }
 namespace Scaleform { namespace HeapMH { class __declspec(dllexport) RootMH; } }
 
 #include "scaleform/kernel/heapmh/heapmh_allocengine.h"
+#include "scaleform/kernel/heapmh/heapmh_memoryheap.h"
 #include "scaleform/kernel/heapmh/heapmh_root.h"
 #include "scaleform/kernel/sf_atomic.h"
 #include "scaleform/kernel/sf_list.h"

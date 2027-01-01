@@ -175,7 +175,6 @@
 "?Render_SortKey_ctor_2@f4m_14244ec50@@YA_KPEAEI0@Z": "??0SortKey@Render@Scaleform@@QEAA@W4SortKeyType@12@PEBV?$Matrix4x4Ref@M@12@@Z",
 "?Render_SortKey_ctor_3@f4m_14244ed30@@YAPEAUObject2@1@PEAXH0@Z": "??0SortKey@Render@Scaleform@@QEAA@W4SortKeyType@12@PEAUData@UserDataState@12@@Z",
 "?Render_SortKey_ctor_3@f4m_142450b20@@YAPEAUPair_142450b20@1@PEAXI0@Z": "??0SortKey@Render@Scaleform@@QEAA@W4SortKeyType@12@PEAUData@UserDataState@12@@Z",
-"?Render_StateBag_IsEmpty@Object_14244fbb0@f4m_14244fbb0@@QEBA_NXZ": "?IsEmpty@StateBag@Render@Scaleform@@QEBA_NXZ",
 "?Render_UserDataEffect_ChainNext@BracketedList@f4m_14244f8a0@@QEAAXPEAULinkList@2@@Z": "?ChainNext@UserDataEffect@Render@Scaleform@@UEAAXPEAVBundleEntryRange@23@0@Z",
 "?Render_UserDataEffect_ctor@f4m_14244ed30@@YAPEAUObject@1@PEAU21@PEAXPEAUObject5@1@1@Z": "??0UserDataEffect@Render@Scaleform@@QEAA@PEAVTreeCacheNode@12@AEBVUserDataState@12@PEAVCacheEffect@12@@Z",
 "?Render_UserDataEffect_dtor@f4m_14244f600@@YAXPEAX@Z": "??1UserDataEffect@Render@Scaleform@@UEAA@XZ",

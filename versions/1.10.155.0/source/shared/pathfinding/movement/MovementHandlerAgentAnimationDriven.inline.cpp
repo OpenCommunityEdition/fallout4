@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) MovementVector;
 class __declspec(dllexport) NiPoint3A;
+struct __declspec(dllexport) IMovementState;
 class __declspec(dllexport) IMovementMotionDrivenControl;
 class __declspec(dllexport) MovementAgent;
 
@@ -15,6 +16,7 @@ class __declspec(dllexport) MovementAgent;
 #include "bspathfinding/bspathingstreamhelper.h"
 #include "bspathfinding/imovementmotiondrivencontrol.h"
 #include "bspathfinding/imovementregisteragent.h"
+#include "bspathfinding/imovementstate.h"
 #include "bspathfinding/movementagent.h"
 #include "bspathfinding/movementtypes.h"
 #include "bsresource/bsresourceentrydb.h"

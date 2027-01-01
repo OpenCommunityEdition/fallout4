@@ -20,6 +20,7 @@ class __declspec(dllexport) NiPointLight;
 #include "gamebryo/corelibs/nimain/nilight.h"
 #include "gamebryo/corelibs/nimain/nipointlight.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/nimain/nitexture.h"
 #include "shared/formcomponents/bgsopencloseform.h"
 #include "shared/formcomponents/bgspropertysheet.h"
 #include "shared/formcomponents/tesform.h"
@@ -45,6 +46,8 @@ template NiPointer<BSLight> & NiPointer<BSLight>::operator=(BSLight *);
 template SettingT<INISettingCollection> const & SettingT<INISettingCollection>::operator=(int);
 template SettingT<INISettingCollection> const & SettingT<INISettingCollection>::operator=(float);
 template bool SettingT<INISettingCollection>::operator==(bool) const;
+template NiLight * NiPointer<NiLight>::operator->() const;
+template NiTexture * NiPointer<NiTexture>::operator->() const;
 template TESForm * ConcreteFormFactory<TESObjectLIGH, 34>::Create();
 template ENUM_FORM_ID ConcreteFormFactory<TESObjectLIGH, 34>::GetFormID() const;
 template char const * ConcreteFormFactory<TESObjectLIGH, 34>::GetFormName() const;

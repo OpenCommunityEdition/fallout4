@@ -6,6 +6,10 @@
 #include "gamebryo/corelibs/niparticle/bspsysrecycleboundmodifier.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
 
+void BSPSysRecycleBoundModifier::SetBoundObject(NiAVObject *apBound) {
+    spBound = apBound;
+}
+
 namespace CreateNS_BSPSysRecycleBoundModifier {
 
 NiObject * Create() {

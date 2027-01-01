@@ -2,15 +2,19 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSShaderProperty;
 class __declspec(dllexport) BSEffectShaderProperty;
+class __declspec(dllexport) BSShaderAccumulator;
 class __declspec(dllexport) BSShaderManager;
+class __declspec(dllexport) BSParticleShaderEmitter;
 #ifdef BETAVERSION
 class __declspec(dllexport) BSEffectShaderMaterial;
 #endif
 
+#include "bsshader/bsshaderaccumulator.h"
 #include "bsshader/bsshadermanager.h"
 #include "bsshader/bsshaderproperty.h"
 #include "bsshader/debrisinstancegroup.h"
 #include "bsshader/shaders/bseffectshaderproperty.h"
+#include "bsshader/shaders/bsparticleshaderemitter.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"

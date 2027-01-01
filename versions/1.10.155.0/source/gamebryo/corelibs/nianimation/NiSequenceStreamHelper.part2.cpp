@@ -52,53 +52,6 @@ void* Create_NiSequenceStreamHelper_141c46280()
 }
 }   // namespace f4m_141c46280
 
-// @f4 0x141c46330
-// NiSequenceStreamHelper::NiSequenceStreamHelper   nisequencestreamhelper.h:30
-namespace f4m_141c46340 {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
-// Base constructor of the object.
-void NiObjectNET_ctor(ConstructedObject* object);
-
-extern const char DAT_142e23d78;
-
-// Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* NiSequenceStreamHelper_ctor(ConstructedObject* object)
-{
-    NiObjectNET_ctor(object);
-    object->vtable = &DAT_142e23d78;
-    return object;
-}
-}   // namespace f4m_141c46340
-
-// @f4 0x141c46370
-// NiSequenceStreamHelper::`scalar deleting destructor'
-namespace f4m_141c46380 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiObjectNET_dtor(void*, int);
-
-void* NiSequenceStreamHelper_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiObjectNET_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c46380
-
 // @f4 0x142af1cc0
 // `dynamic initializer for 'NiSequenceStreamHelper::ms_RTTI''   nisequencestreamhelper.cpp:20
 namespace f4m_142af1cd0 {

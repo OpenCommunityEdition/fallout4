@@ -1389,25 +1389,6 @@ Registration* TMenuFactory_ctor(Registration* registration, Argument* argument)
 }
 }   // namespace f4m_140b81180
 
-// @f4 0x140b81200
-// BSUIMessageData::BSUIMessageData   bsuimessagedata.h:38
-namespace f4m_140b81210 {
-void BSFixedString_ctor_2(char*);
-void UIMessage_ctor(char*);
-extern char DAT_142d213b8[];
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* BSUIMessageData_ctor(char* arg0)
-{
-    UIMessage_ctor(arg0);
-    *reinterpret_cast<char**>((arg0 + 0x18)) = 0;
-    *reinterpret_cast<char**>(arg0) = DAT_142d213b8;
-    BSFixedString_ctor_2((arg0 + 0x20));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x28)) = 0x0;
-    return arg0;
-}
-}   // namespace f4m_140b81210
-
 // @f4 0x140b81300
 // BSUIMessageData::~BSUIMessageData   bsuimessagedata.h:39
 namespace f4m_140b81310 {
@@ -2031,33 +2012,6 @@ void nsPauseMenu_UserDisengagedCallback_op_call()
 }
 }   // namespace f4m_140b81770
 
-// @f4 0x140b817c0
-// BSUIMessageData::`scalar deleting destructor'
-namespace f4m_140b817d0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class BSUIMessageData;
-
-void BSUIMessageData_dtor(BSUIMessageData* object);  // BSUIMessageData's destructor
-
-// src: RTTI (slot 0 of BSUIMessageData's vtable, .?AVBSUIMessageData@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(BSUIMessageData* object, unsigned int flags)
-{
-    BSUIMessageData_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140b817d0
-
 // @f4 0x140b81820
 // `anonymous namespace'::ExitSurvivalModeCallback::`scalar deleting destructor'
 namespace f4m_140b81830 {
@@ -2221,49 +2175,6 @@ void *ObjectStub::PauseMenu_scalar_deleting_destructor(unsigned int flag)
     return this;
 }
 }   // namespace f4m_140b81920
-
-// @f4 0x140b81950
-// nsPauseMenu::UserDisengagedCallback::`scalar deleting destructor'
-namespace f4m_140b81960 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
-
-// src: RTTI (.?AVIMessageBoxCallback@@)
-class IMessageBoxCallback : public BSIntrusiveRefCounted {
-public:
-    virtual ~IMessageBoxCallback() {}
-};
-
-// src: RTTI (.?AVUserDisengagedCallback@nsPauseMenu@@)
-namespace nsPauseMenu {
-    class UserDisengagedCallback : public IMessageBoxCallback {
-    public:
-        virtual ~UserDisengagedCallback() {}
-    };
-}
-
-// src: RTTI (slot 0 of nsPauseMenu::UserDisengagedCallback's vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(nsPauseMenu::UserDisengagedCallback* object, unsigned int flags)
-{
-    object->nsPauseMenu::UserDisengagedCallback::~UserDisengagedCallback();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140b81960
 
 // @f4 0x140b81b00
 // QQuitToDesktop   pausemenu.cpp:76

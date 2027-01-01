@@ -1,8 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for bhkRagdollPenetrationUtil.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkaNpRagdollRaycastInterface;
 class __declspec(dllexport) hkaNpRagdollPenetrationDetector;
 class __declspec(dllexport) bhkRagdollPenetrationUtil;
-class __declspec(dllexport) hkaNpRagdollRaycastInterface;
 
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -17,6 +17,9 @@ class __declspec(dllexport) hkaNpRagdollRaycastInterface;
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/animation/physicsbridge/penetration/hkanpragdollpenetrationdetector.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -58,6 +61,11 @@ template bool BSTObjectArena<bhkRagdollSystem *, BSTObjectArenaScrapAlloc, 32>::
 template bhkRagdollPenetrationUtil::ConstrainedSystem *& BSTArray<bhkRagdollPenetrationUtil::ConstrainedSystem *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template hkaNpRagdollPenetrationDetector::BonePenetration & hkArrayBase<hkaNpRagdollPenetrationDetector::BonePenetration>::operator[](int);
 template hkaNpRagdollPenetrationDetector::BonePenetrationStatus const & hkArrayBase<hkaNpRagdollPenetrationDetector::BonePenetrationStatus>::operator[](int) const;
+template bhkRagdollSystem * NiPointer<bhkRagdollSystem>::operator->() const;
+template bhkRagdollPenetrationUtil::ConstrainedSystem *& BSTObjectArena<bhkRagdollPenetrationUtil::ConstrainedSystem *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
+template bhkRagdollSystem *& BSTObjectArena<bhkRagdollSystem *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
+template BSTObjectArena<bhkRagdollPenetrationUtil::ConstrainedSystem *, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<bhkRagdollPenetrationUtil::ConstrainedSystem *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
+template BSTObjectArena<bhkRagdollSystem *, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<bhkRagdollSystem *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
 template bool ArrayEqualFunctor<bhkRagdollPenetrationUtil::ConstrainedSystem *, bhkRagdollPenetrationUtil::ConstrainedSystem *>::operator()(bhkRagdollPenetrationUtil::ConstrainedSystem *const &, bhkRagdollPenetrationUtil::ConstrainedSystem *const &) const;
 template bool ArrayEqualFunctor<bhkRagdollSystem *, bhkPhysicsSystem *>::operator()(bhkRagdollSystem *const &, bhkPhysicsSystem *const &) const;
 template bhkRagdollSystem * NiPointer<bhkRagdollSystem>::Acquire(bhkRagdollSystem *);
@@ -101,3 +109,8 @@ template BSTObjectArena<bhkRagdollSystem *, BSTObjectArenaScrapAlloc, 32>::Itera
 template struct Emit<const hkArray<hkaNpRagdollPenetrationDetector::BonePenetrationStatus, hkContainerHeapAllocator> & (hkaNpRagdollPenetrationDetector::*)(), &hkaNpRagdollPenetrationDetector::getBoneStatusArray>;
 template int hkArrayBase<hkaNpRagdollPenetrationDetector::BonePenetration>::getCapacity() const;
 template int hkArrayBase<hkaNpRagdollPenetrationDetector::BonePenetration>::getSize() const;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+#endif

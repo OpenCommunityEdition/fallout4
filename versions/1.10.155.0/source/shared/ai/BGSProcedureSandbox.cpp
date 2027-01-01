@@ -1,6 +1,61 @@
+#include "bsmain/bspointerhandle.h"
 #include "bsmain/xinisetting.h"
+#include "bspathfinding/bspathinglocation.h"
+#include "bspathfinding/bspathingrequest.h"
+#include "bssystem/bstsmartpointer.h"
+#include "game/ai/actor.h"
+#include "game/savegame/buffers/bgsloadformbuffer.h"
+#include "shared/ai/bgsproceduresandbox.h"
+#include "shared/ai/bgsproceduresandbox.local.h"
+#include "shared/ai/iaiworldlocation.h"
+#include "shared/ai/packagetarget.h"
+#include "shared/tesforms/character/tesquest.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 SettingT<INISettingCollection> fStandingEnterOnlyWeightMultiplier("fStandingEnterOnlyWeightMultiplier:AI", 0.5f);
 SettingT<INISettingCollection> bSandboxSmoothPathDebug("bSandboxSmoothPathDebug:AI", false);
 SettingT<INISettingCollection> bSandboxStandingEnterDebug("bSandboxStandingEnterDebug:AI", false);
 SettingT<INISettingCollection> bSandboxPathFailedDebug("bSandboxPathFailedDebug:AI", false);
+
+SandBoxTarget::SandBoxTarget() {
+    hTarget = 0;
+    iBaseScore = 0;
+    iCachedScore = 0;
+    eProcedure = BGSSandbox::PROCEDURE_NONE;
+    iFurnitureIndex = 0xFFFFFFFF;
+}
+
+void SandboxFurnitureInfo::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    apLoadGameBuffer->LoadDataEndian(this, 4, 4);
+}
+
+void SandboxFurnitureInfo::SetPathRequest(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> &aspNewPathRequest) {
+    spPathToRequest = aspNewPathRequest;
+}
+
+void BGSProcedureSandboxExecState::SetCannotPerformActivity() {
+    if (eActivity != BGSSandbox::ACTIVITY_SLEEP) {
+        if (static_cast<unsigned int>(eActivity - 1) <= 2)
+            bChair = false;
+    } else {
+        bBed = false;
+    }
+}
+
+bool BGSProcedureSandboxExecState::IsValidProcedure(BGSSandbox::PROCEDURE aeIdeal) const {
+    return eProcedure == aeIdeal || (eProcedure == BGSSandbox::PROCEDURE_EAT && aeIdeal == BGSSandbox::PROCEDURE_EAT_SITTING);
+}
+
+BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > BGSProcedureSandboxExecState::GetCurrentTargetObject() {
+    return BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >(hCurrentTargetObject);
+}
+
+SandBoxRefEvalFilter::SandBoxRefEvalFilter(Actor &arActor, TESQuest *apQuest, BGSProcedureSandboxExecState *apPackData, const PackageTarget *apAllowedTargets, float afRadius, BSPathingLocation *apCenter, const IAIWorldLocation *apLoc) : rActor(arActor), pQuest(apQuest), pPackData(apPackData), pAllowedTargets(apAllowedTargets), fRadius(afRadius), pCenter(apCenter), pLoc(apLoc) {}
+
+const IAIWorldLocation *SandBoxRefEvalFilter::GetLocation() const {
+    return pLoc;
+}
+
+const PackageTarget *SandBoxRefEvalFilter::GetAllowedTargets() const {
+    return pAllowedTargets;
+}

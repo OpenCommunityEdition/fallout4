@@ -10,82 +10,6 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 
-// @f4 0x140b3bac0
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::operator()   bsmodeldb.h:365
-namespace f4m_140b3bad0 {
-extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
-
-struct HolderStub
-{
-    void **current;
-    void **slot;
-
-    // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
-    // entry into the slot when the two picks agree.
-    bool lambda_3763db3e_op_call(void **item);
-};
-
-bool HolderStub::lambda_3763db3e_op_call(void **item)
-{
-    void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-
-    if (incoming == existing)
-        *this->slot = item;
-
-    return *this->slot == 0;
-}
-}   // namespace f4m_140b3bad0
-
-// @f4 0x140b3bb10
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140b3bb20 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry(&DAT_1458cd0a0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140b3bb20
-
-// @f4 0x140b3bb80
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140b3bb90 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140b3bb90
-
 // @f4 0x140b3bc90
 // LooksMenuUtils::ResetLooksMenuUtilsOnModGameReset   looksmenu.cpp:162
 namespace f4m_140b3bca0 {
@@ -1215,27 +1139,6 @@ bool lambda_67582782da85b69052941a80ca4e0643::operator()(char const* apText, uns
 }
 }   // namespace f4m_140b42e70
 
-// @f4 0x140b42fa0
-// <lambda_0f156e64efcacbd469ffb786ef7dd483>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140b42fb0 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_2(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_0f156e64_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_2(&DAT_1438ccfd0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140b42fb0
-
 // @f4 0x140b43020
 // <lambda_d276795fe4317d82a8e7d61e28cf881c>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140b43030 {
@@ -1256,67 +1159,6 @@ bool lambda_d276795f_op_call(uint32_t* key, uint64_t* value) {
     return false;
 }
 }   // namespace f4m_140b43030
-
-// @f4 0x140b430d0
-// <lambda_6932865c1ca89b95a5afb01e736b0865>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140b430e0 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry140b430e0 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager140b430e0 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager140b430e0* DAT_1438ccfd0;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, Entry140b430e0* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_6932865c_op_call(void* context, Entry140b430e0** item)
-{
-    EntryManager140b430e0* manager = DAT_1438ccfd0;
-    Entry140b430e0* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_140b430e0
-
-// @f4 0x140b43120
-// <lambda_6932865c1ca89b95a5afb01e736b0865>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140b43130 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_6932865c(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140b43130
 
 // @f4 0x140b431a0
 // <lambda_3e5461beec11569490c025c487535ce9>::operator()   bsqueuedresourcecollection.h:251
@@ -1692,23 +1534,6 @@ Registration* TMenuFactory_ctor(Registration* registration, Argument* argument)
 }
 }   // namespace f4m_140b43ef0
 
-// @f4 0x140b43f40
-// ButtonEvent::ButtonEvent   bsinputevent.h:120
-namespace f4m_140b43f50 {
-void IDEvent_ctor(char*);
-extern char DAT_142d1e238[];
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* ButtonEvent_ctor(char* p0)
-{
-    IDEvent_ctor(p0);
-    *reinterpret_cast<char**>(p0) = DAT_142d1e238;
-    *reinterpret_cast<char**>((p0 + 0x38)) = 0;
-    *reinterpret_cast<uint32_t*>((p0 + 0x10)) = 0;
-    return p0;
-}
-}   // namespace f4m_140b43f50
-
 // @f4 0x140b43fc0
 // IDEvent::IDEvent   bsinputevent.h:93
 namespace f4m_140b43fd0 {
@@ -1882,92 +1707,6 @@ void* ButtonEvent::ButtonEvent_scalar_deleting_destructor(uint32_t flags)
     return this;
 }
 }   // namespace f4m_140b44640
-
-// @f4 0x140b446a0
-// LooksMenuUtils::ChangePresetConfirmCallback::`scalar deleting destructor'
-namespace f4m_140b446b0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
-
-// src: RTTI (.?AVIMessageBoxCallback@@)
-class IMessageBoxCallback : public BSIntrusiveRefCounted {
-public:
-    virtual ~IMessageBoxCallback() {}
-};
-
-// src: RTTI (.?AVChangePresetConfirmCallback@LooksMenuUtils@@)
-namespace LooksMenuUtils {
-    class ChangePresetConfirmCallback : public IMessageBoxCallback {
-    public:
-        virtual ~ChangePresetConfirmCallback() {}
-    };
-}
-
-// src: RTTI (slot 0 of LooksMenuUtils::ChangePresetConfirmCallback's vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(LooksMenuUtils::ChangePresetConfirmCallback* object, unsigned int flags)
-{
-    object->LooksMenuUtils::ChangePresetConfirmCallback::~ChangePresetConfirmCallback();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140b446b0
-
-// @f4 0x140b446f0
-// LooksMenuUtils::ExitConfirmCallback::`scalar deleting destructor'
-namespace f4m_140b44700 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
-
-// src: RTTI (.?AVIMessageBoxCallback@@)
-class IMessageBoxCallback : public BSIntrusiveRefCounted {
-public:
-    virtual ~IMessageBoxCallback() {}
-};
-
-// src: RTTI (.?AVExitConfirmCallback@LooksMenuUtils@@)
-namespace LooksMenuUtils {
-    class ExitConfirmCallback : public IMessageBoxCallback {
-    public:
-        virtual ~ExitConfirmCallback() {}
-    };
-}
-
-// src: RTTI (slot 0 of LooksMenuUtils::ExitConfirmCallback's vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(LooksMenuUtils::ExitConfirmCallback* object, unsigned int flags)
-{
-    object->LooksMenuUtils::ExitConfirmCallback::~ExitConfirmCallback();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140b44700
 
 // @f4 0x140b44740
 // IDEvent::`scalar deleting destructor'
@@ -2367,30 +2106,6 @@ void InitIdentityMatrix_142a84b90()
 }
 }   // namespace f4m_142a84b90
 
-// @f4 0x142a84be0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
-namespace f4m_142a84bf0 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_2();
-
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142a84bf0
-
-// @f4 0x142a84bf0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142a84c00 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_3();
-
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142a84c00
-
 // @f4 0x142a84c00
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
 namespace f4m_142a84c10 {
@@ -2462,18 +2177,6 @@ void InitializeBDoNotInterruptFixedString()
     atexit_f(destroy_DoNotInterruptSC);
 }
 }   // namespace f4m_142a84cd0
-
-// @f4 0x142a84cf0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a84d00 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a84d00
 
 // @f4 0x142a84d00
 // LooksMenuUtils::`dynamic initializer for 'FaceRegionPickMask''   looksmenu.cpp:132
@@ -2760,26 +2463,6 @@ void DestroyNiPtrArray_142bcc960() {
     }
 }
 }   // namespace f4m_142bcc960
-
-// @f4 0x142bcc9c0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc
-namespace f4m_142bcc9d0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142bcc9d0
-
-// @f4 0x142bcc9d0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bcc9e0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142bcc9e0
 
 // @f4 0x142bcc9e0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD

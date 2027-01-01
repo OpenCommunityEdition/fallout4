@@ -5,6 +5,7 @@ class __declspec(dllexport) hkbCharacterDebugData;
 #endif
 
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
@@ -19,6 +20,7 @@ class __declspec(dllexport) hkbCharacterDebugData;
 #endif
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 template void hkArrayUtil::construct<hkbCharacterDebugData::AttachmentIdPair>(hkbCharacterDebugData::AttachmentIdPair *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hkbCharacterDebugData::MeshBodyIdPair>(hkbCharacterDebugData::MeshBodyIdPair *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithCopy<hkbCharacterDebugData::AttachmentIdPair>(hkbCharacterDebugData::AttachmentIdPair *, int, hkbCharacterDebugData::AttachmentIdPair const &, hkTrait::TraitBool<0>);
@@ -46,6 +48,7 @@ template void hkRefPtr<hkaBoneAttachment>::operator=(hkaBoneAttachment *);
 template hkbCharacterDebugData::AttachmentIdPair & hkArrayBase<hkbCharacterDebugData::AttachmentIdPair>::operator[](int);
 template hkbCharacterStringData::FileNameMeshNamePair const & hkArrayBase<hkbCharacterStringData::FileNameMeshNamePair>::operator[](int) const;
 template hkbCharacterDebugData::MeshBodyIdPair & hkArrayBase<hkbCharacterDebugData::MeshBodyIdPair>::operator[](int);
+template hkbCharacter * hkRefPtr<hkbCharacter>::operator->() const;
 template void hkArrayBase<hkbCharacterDebugData::AttachmentIdPair>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkbCharacterDebugData::MeshBodyIdPair>::_clearAndDeallocate(hkMemoryAllocator &);
 template hkbCharacterDebugData::AttachmentIdPair & hkArrayBase<hkbCharacterDebugData::AttachmentIdPair>::_expandOne(hkMemoryAllocator &);

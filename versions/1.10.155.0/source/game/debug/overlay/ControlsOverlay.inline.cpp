@@ -24,6 +24,8 @@ template BSTArrayIterator<BSTPoint2<float, BSTPointDefaultOps<float>>>::~BSTArra
 template BSTArrayIterator<BSTPoint2<float, BSTPointDefaultOps<float>>> const & BSTArrayIterator<BSTPoint2<float, BSTPointDefaultOps<float>>>::operator=(BSTArrayIterator<BSTPoint2<float, BSTPointDefaultOps<float>>> const &);
 template bool BSTArrayConstIterator<BSTPoint2<float, BSTPointDefaultOps<float>>>::operator!=(BSTArrayConstIterator<BSTPoint2<float, BSTPointDefaultOps<float>>> const &) const;
 template BSTPoint2<float, BSTPointDefaultOps<float>> & BSTArray<BSTPoint2<float, BSTPointDefaultOps<float>>, BSScrapArrayAllocator>::operator[](unsigned int);
+template BSTPoint2<float, BSTPointDefaultOps<float>> & BSTArrayIterator<BSTPoint2<float, BSTPointDefaultOps<float>>>::operator*() const;
+template BSTArrayIterator<BSTPoint2<float, BSTPointDefaultOps<float>>> & BSTArrayIterator<BSTPoint2<float, BSTPointDefaultOps<float>>>::operator++();
 template unsigned int BSTArray<BSTPoint2<float, BSTPointDefaultOps<float>>, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<BSTPoint2<float, BSTPointDefaultOps<float>>, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSTPoint2<float, BSTPointDefaultOps<float>>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);

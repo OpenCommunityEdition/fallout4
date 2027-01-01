@@ -49,6 +49,12 @@ template bool BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCou
 template bool BSTSmartPointer<BSScript::Struct, ::BSTSmartPointerIntrusiveRefCount>::operator!=(BSScript::Struct const *) const;
 template bool BSTSmartPointer<BSScript::StructTypeInfo, ::BSTSmartPointerIntrusiveRefCount>::operator!=(BSScript::StructTypeInfo const *) const;
 template BSScript::Variable & BSTArray<BSScript::Variable, BSTArrayHeapAllocator>::operator[](unsigned int);
+template BSScript::Array * BSTSmartPointer<BSScript::Array, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template BSScript::Struct * BSTSmartPointer<BSScript::Struct, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template BSScript::StructTypeInfo * BSTSmartPointer<BSScript::StructTypeInfo, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template BSScript::Array & BSTSmartPointer<BSScript::Array, ::BSTSmartPointerIntrusiveRefCount>::operator*() const;
+template BSScript::Object & BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>::operator*() const;
+template BSScript::Struct & BSTSmartPointer<BSScript::Struct, ::BSTSmartPointerIntrusiveRefCount>::operator*() const;
 template BSScript::Array * BSTSmartPointerIntrusiveRefCount<BSScript::Array>::Acquire(BSScript::Array *);
 template BSScript::Struct * BSTSmartPointerIntrusiveRefCount<BSScript::Struct>::Acquire(BSScript::Struct *);
 template BSScript::StructTypeInfo * BSTSmartPointerIntrusiveRefCount<BSScript::StructTypeInfo>::Acquire(BSScript::StructTypeInfo *);

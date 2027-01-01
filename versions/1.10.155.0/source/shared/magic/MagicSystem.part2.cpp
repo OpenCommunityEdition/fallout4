@@ -638,57 +638,6 @@ int32_t GetMagicItemDescriptionFunctor_op_call(uint8_t* self, uint8_t* a1)
 }
 }   // namespace f4m_14007c480
 
-// @f4 0x14007c590
-// GetMagicItemDescriptionFunctor::`scalar deleting destructor'
-#pragma push_macro("MagicItemTraversalFunctor_DESTRUCTOR_DECLARED")
-namespace f4m_14007c590 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
-#ifndef MagicItemTraversalFunctor_DESTRUCTOR_DECLARED
-#define MagicItemTraversalFunctor_DESTRUCTOR_DECLARED
-class MagicItemTraversalFunctor {
-public:
-    virtual ~MagicItemTraversalFunctor() {}
-};
-#endif
-
-MagicItemTraversalFunctor* GetMagicItemDescriptionFunctor_scalar_deleting_destructor(MagicItemTraversalFunctor* object, unsigned int flags)
-{
-    object->MagicItemTraversalFunctor::~MagicItemTraversalFunctor();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_14007c590
-#pragma pop_macro("MagicItemTraversalFunctor_DESTRUCTOR_DECLARED")
-
-// @f4 0x14007c6c0
-// BGSEquipSlot::QConditionActorValue   bgsequipslot.h:60
-namespace f4m_14007c6c0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    void* unk40;
-};
-
-void* BGSEquipSlot_QConditionActorValue(UnkObject* self) {
-    return self->unk40;
-}
-}   // namespace f4m_14007c6c0
-
 // @f4 0x14007c6d0
 // FixedStrings::QHeadMagicNode   globalfunc.h:570
 namespace f4m_14007c6d0 {

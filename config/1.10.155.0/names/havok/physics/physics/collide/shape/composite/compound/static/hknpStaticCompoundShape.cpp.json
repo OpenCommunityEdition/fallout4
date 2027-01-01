@@ -25,5 +25,9 @@
 "?hknpStaticCompoundShape_dtor@f4m_141e141c0@@YAXPEAUObject@1@@Z": "??1hknpStaticCompoundShape@@UEAA@XZ",
 "?hknpStaticCompoundShape_getClassType@f4m_141e14240@@YAPEAXXZ": "?getClassType@hknpStaticCompoundShape@@UEBAPEBVhkClass@@XZ",
 "?hknpStaticCompoundShape_scalar_deleting_destructor@f4m_141e142b0@@YAPEAXPEAVhknpStaticCompoundShape@1@I@Z": "??_EhknpStaticCompoundShape@@UEAAPEAXI@Z"
+},
+"4": {
+"?hkMemoryRouter_s_memoryRouter@f4m_141e14260@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hknpStaticCompoundShape_op_delete@f4m_141e14260@@YAXPEAUGameObject@1@_K@Z": "??3hknpStaticCompoundShape@@SAXPEAX_K@Z"
 }
 }

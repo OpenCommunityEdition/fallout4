@@ -3070,33 +3070,6 @@ void BSTArrayRefCounted_DecRefCount(BSTArrayRefCounted1406d84d0* obj)
 }
 }   // namespace f4m_1406d84d0
 
-// @f4 0x1406d8580
-// IMovementState::GetMovementRadius   imovementstate.h:81
-namespace f4m_1406d8590 {
-struct vc0 {
-    virtual void s0();
-    virtual void s1();
-    virtual void s2();
-    virtual void s3();
-    virtual void s4();
-    virtual void s5();
-    virtual void s6();
-    virtual void s7();
-    virtual void s8();
-    virtual void s9();
-    virtual void s10();
-    virtual void s11();
-};
-
-
-void IMovementState_GetMovementRadius(__int64 a0)
-{
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s11();
-    return;
-}
-}   // namespace f4m_1406d8590
-
 // @f4 0x1406d86b0
 // BSPathingRequest::SetAvoidNodeArray   bspathingrequest.h:185
 namespace f4m_1406d86c0 {

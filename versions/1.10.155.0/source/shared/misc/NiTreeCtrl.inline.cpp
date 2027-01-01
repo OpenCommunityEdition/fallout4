@@ -4,6 +4,7 @@
 class __declspec(dllexport) NiControllerSequence;
 class __declspec(dllexport) NiObjectNET;
 class __declspec(dllexport) NiExtraDataContainer;
+class __declspec(dllexport) BSGeometry;
 #endif
 
 #ifdef BETAVERSION
@@ -12,6 +13,7 @@ class __declspec(dllexport) NiExtraDataContainer;
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "gamebryo/corelibs/nianimation/nicontrollersequence.h"
+#include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/niextradata.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
@@ -57,6 +59,8 @@ template NiTArray<char const *, NiTMallocInterface<char const *>>::~NiTArray();
 template NiTPrimitiveArray<char const *>::~NiTPrimitiveArray();
 template hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant> const & hkArrayBase<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>>::operator[](int) const;
 template hkcdVertex const & hkRelArray<hkcdVertex>::operator[](int) const;
+template hknpPhysicsSystem * hkRefPtr<hknpPhysicsSystem>::operator->() const;
+template hkpConstraintData * hkRefPtr<hkpConstraintData>::operator->() const;
 template char const *const & NiTArray<char const *, NiTMallocInterface<char const *>>::GetAt(unsigned int) const;
 template unsigned int NiTArray<char const *, NiTMallocInterface<char const *>>::GetSize() const;
 template unsigned int NiTListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<NiPSysModifier>>::GetSize() const;

@@ -7,6 +7,7 @@ struct __declspec(dllexport) SaveLoadMessageStringData;
 class __declspec(dllexport) SaveLoadMessageStringEvent;
 class __declspec(dllexport) Main;
 class __declspec(dllexport) PlayerCharacter;
+class __declspec(dllexport) UI;
 
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -20,11 +21,13 @@ class __declspec(dllexport) PlayerCharacter;
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmenu/ui.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsshader/uishaderfxinfo.h"
 #include "game/ai/actor.h"
 #include "game/ai/playercharacter.h"
 #include "game/gameenums.h"
+#include "game/interface/hud/huddatamodel.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/hud/hudmarkerutils.h"
 #include "game/interface/hud/hudtargethealthmodel.h"
@@ -35,6 +38,13 @@ class __declspec(dllexport) PlayerCharacter;
 #include "shared/tesforms/character/bgsquestobjective.h"
 #include "shared/tesforms/character/tesquest.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template bool ConditionalSetValue<BSTValueEventSource<ConditionBoyEvent>>(BSTValueEventSource<ConditionBoyEvent> &, nsStatsMenuUtils::ConditionBoyFunctor const &, SetValueCondition);
 template void BSTArray<BSTEventSink<ColorUpdateEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<ColorUpdateEvent> *const &>(unsigned int, unsigned int, BSTEventSink<ColorUpdateEvent> *const &);
@@ -320,6 +330,8 @@ template BSTSingletonSDM<BSTGlobalEvent::EventSource<SaveLoadMessageStringEvent>
 template BSTSingletonSDM<BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent>, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDM<BSTGlobalEvent::EventSource<VATSCommandTargetEvent>, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDM<BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent>, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDM<GameUIModel, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDM<HUDDataModel, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<ColorUpdateEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ColorUpdateEvent>>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<DoBeforeNewOrLoadCompletedEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<DoBeforeNewOrLoadCompletedEvent>>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<QueueSurvivalBumpDownMessage>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<QueueSurvivalBumpDownMessage>>>>::BSTSingletonSDMBase();
@@ -339,6 +351,8 @@ template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<SaveLoadMe
 template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent>>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<VATSCommandTargetEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<VATSCommandTargetEvent>>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent>>>>::BSTSingletonSDMBase();
+template BSTSingletonSDMBase<BSTSDMTraits<GameUIModel, BSTSingletonSDMOpStaticBuffer<GameUIModel>>>::BSTSingletonSDMBase();
+template BSTSingletonSDMBase<BSTSDMTraits<HUDDataModel, BSTSingletonSDMOpStaticBuffer<HUDDataModel>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ColorUpdateEvent>>::BSTSingletonSDMOpStaticBuffer();
 template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<DoBeforeNewOrLoadCompletedEvent>>::BSTSingletonSDMOpStaticBuffer();
 template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<QueueSurvivalBumpDownMessage>>::BSTSingletonSDMOpStaticBuffer();
@@ -358,6 +372,8 @@ template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<SaveLoadMessa
 template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent>>::BSTSingletonSDMOpStaticBuffer();
 template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<VATSCommandTargetEvent>>::BSTSingletonSDMOpStaticBuffer();
 template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent>>::BSTSingletonSDMOpStaticBuffer();
+template BSTSingletonSDMOpStaticBuffer<GameUIModel>::BSTSingletonSDMOpStaticBuffer();
+template BSTSingletonSDMOpStaticBuffer<HUDDataModel>::BSTSingletonSDMOpStaticBuffer();
 template BSTValueEvent<HUDEnemyHealthDisplayData>::BSTValueEvent(HUDEnemyHealthDisplayData const &);
 template BSTValueEvent<HUDEnemyHealthDisplayData>::BSTValueEvent();
 template BSTValueEvent<SaveLoadMessageStringData>::BSTValueEvent(SaveLoadMessageStringData const &);
@@ -497,6 +513,8 @@ template BSTSingletonSDM<BSTGlobalEvent::EventSource<SaveLoadMessageStringEvent>
 template BSTSingletonSDM<BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent>, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
 template BSTSingletonSDM<BSTGlobalEvent::EventSource<VATSCommandTargetEvent>, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
 template BSTSingletonSDM<BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent>, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDM<GameUIModel, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDM<HUDDataModel, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<ColorUpdateEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ColorUpdateEvent>>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<DoBeforeNewOrLoadCompletedEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<DoBeforeNewOrLoadCompletedEvent>>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<QueueSurvivalBumpDownMessage>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<QueueSurvivalBumpDownMessage>>>>::~BSTSingletonSDMBase();
@@ -516,6 +534,8 @@ template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<SaveLoadMe
 template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent>>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<VATSCommandTargetEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<VATSCommandTargetEvent>>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent>>>>::~BSTSingletonSDMBase();
+template BSTSingletonSDMBase<BSTSDMTraits<GameUIModel, BSTSingletonSDMOpStaticBuffer<GameUIModel>>>::~BSTSingletonSDMBase();
+template BSTSingletonSDMBase<BSTSDMTraits<HUDDataModel, BSTSingletonSDMOpStaticBuffer<HUDDataModel>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ColorUpdateEvent>>::~BSTSingletonSDMOpStaticBuffer();
 template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<DoBeforeNewOrLoadCompletedEvent>>::~BSTSingletonSDMOpStaticBuffer();
 template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<QueueSurvivalBumpDownMessage>>::~BSTSingletonSDMOpStaticBuffer();
@@ -535,6 +555,8 @@ template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<SaveLoadMessa
 template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent>>::~BSTSingletonSDMOpStaticBuffer();
 template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<VATSCommandTargetEvent>>::~BSTSingletonSDMOpStaticBuffer();
 template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent>>::~BSTSingletonSDMOpStaticBuffer();
+template BSTSingletonSDMOpStaticBuffer<GameUIModel>::~BSTSingletonSDMOpStaticBuffer();
+template BSTSingletonSDMOpStaticBuffer<HUDDataModel>::~BSTSingletonSDMOpStaticBuffer();
 template BSTValueEvent<HUDEnemyHealthDisplayData>::~BSTValueEvent();
 template BSTValueEvent<SaveLoadMessageStringData>::~BSTValueEvent();
 template BSTValueEvent<nsStatsMenuUtils::ConditionBoyFunctor>::~BSTValueEvent();
@@ -602,6 +624,22 @@ template BSTEventSink<SaveLoadMessageStringEvent> *const & BSTArray<BSTEventSink
 template BSTEventSink<SaveLoadMessageTypeEvent> *const & BSTArray<BSTEventSink<SaveLoadMessageTypeEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<VATSCommandTargetEvent> *const & BSTArray<BSTEventSink<VATSCommandTargetEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<VATSForcedEnemyHealthPercentEvent> *const & BSTArray<BSTEventSink<VATSForcedEnemyHealthPercentEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<BSTValueRequestEvent<FaderMenuDisplayState>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<FaderMenuDisplayState>> *>::operator*() const;
+template BSTEventSink<BSTValueRequestEvent<PlayerActivatePickRefEvent>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<PlayerActivatePickRefEvent>> *>::operator*() const;
+template BSTEventSink<BSTValueRequestEvent<PlayerAutoAimActorEvent>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<PlayerAutoAimActorEvent>> *>::operator*() const;
+template BSTEventSink<BSTValueRequestEvent<VATSCommandTargetEvent>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<VATSCommandTargetEvent>> *>::operator*() const;
+template BSTEventSink<BSTValueRequestEvent<VATSForcedEnemyHealthPercentEvent>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<VATSForcedEnemyHealthPercentEvent>> *>::operator*() const;
+template BSTEventSink<ConditionBoyEvent> *& BSTArrayIterator<BSTEventSink<ConditionBoyEvent> *>::operator*() const;
+template BSTEventSink<HUDEnemyHealthDisplayEvent> *& BSTArrayIterator<BSTEventSink<HUDEnemyHealthDisplayEvent> *>::operator*() const;
+template BSTEventSink<SaveLoadMessageStringEvent> *& BSTArrayIterator<BSTEventSink<SaveLoadMessageStringEvent> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<FaderMenuDisplayState>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<FaderMenuDisplayState>> *>::operator++();
+template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<PlayerActivatePickRefEvent>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<PlayerActivatePickRefEvent>> *>::operator++();
+template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<PlayerAutoAimActorEvent>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<PlayerAutoAimActorEvent>> *>::operator++();
+template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<VATSCommandTargetEvent>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<VATSCommandTargetEvent>> *>::operator++();
+template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<VATSForcedEnemyHealthPercentEvent>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<VATSForcedEnemyHealthPercentEvent>> *>::operator++();
+template BSTArrayIterator<BSTEventSink<ConditionBoyEvent> *> & BSTArrayIterator<BSTEventSink<ConditionBoyEvent> *>::operator++();
+template BSTArrayIterator<BSTEventSink<HUDEnemyHealthDisplayEvent> *> & BSTArrayIterator<BSTEventSink<HUDEnemyHealthDisplayEvent> *>::operator++();
+template BSTArrayIterator<BSTEventSink<SaveLoadMessageStringEvent> *> & BSTArrayIterator<BSTEventSink<SaveLoadMessageStringEvent> *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<ColorUpdateEvent> *, BSTEventSink<ColorUpdateEvent> *>::operator()(BSTEventSink<ColorUpdateEvent> *const &, BSTEventSink<ColorUpdateEvent> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<DoBeforeNewOrLoadCompletedEvent> *, BSTEventSink<DoBeforeNewOrLoadCompletedEvent> *>::operator()(BSTEventSink<DoBeforeNewOrLoadCompletedEvent> *const &, BSTEventSink<DoBeforeNewOrLoadCompletedEvent> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<QueueSurvivalBumpDownMessage> *, BSTEventSink<QueueSurvivalBumpDownMessage> *>::operator()(BSTEventSink<QueueSurvivalBumpDownMessage> *const &, BSTEventSink<QueueSurvivalBumpDownMessage> *const &) const;
@@ -699,6 +737,7 @@ template void BSTOptional<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<
 template void BSTOptional<nsStatsMenuUtils::ConditionBoyFunctor>::Create(nsStatsMenuUtils::ConditionBoyFunctor const &);
 template void BSTOptional<NiColorA>::Create(NiColorA const &);
 template void BSTOptional<SaveLoadMessageType>::Create(SaveLoadMessageType const &);
+template HUDDataModel * BSTSingletonSDMOpStaticBuffer<HUDDataModel>::Create();
 template void BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ColorUpdateEvent>>::Destroy(BSTGlobalEvent::EventSource<ColorUpdateEvent> *);
 template void BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<DoBeforeNewOrLoadCompletedEvent>>::Destroy(BSTGlobalEvent::EventSource<DoBeforeNewOrLoadCompletedEvent> *);
 template void BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<QueueSurvivalBumpDownMessage>>::Destroy(BSTGlobalEvent::EventSource<QueueSurvivalBumpDownMessage> *);
@@ -718,6 +757,7 @@ template void BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<SaveLoad
 template void BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent>>::Destroy(BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent> *);
 template void BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<VATSCommandTargetEvent>>::Destroy(BSTGlobalEvent::EventSource<VATSCommandTargetEvent> *);
 template void BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent>>::Destroy(BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent> *);
+template void BSTSingletonSDMOpStaticBuffer<HUDDataModel>::Destroy(HUDDataModel *);
 template void BSTArray<BSTEventSink<ColorUpdateEvent> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSTEventSink<DoBeforeNewOrLoadCompletedEvent> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSTEventSink<QueueSurvivalBumpDownMessage> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
@@ -744,6 +784,8 @@ template void BSTOptional<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<
 template void BSTOptional<nsStatsMenuUtils::ConditionBoyFunctor>::DestructValue();
 template void BSTOptional<NiColorA>::DestructValue();
 template void BSTOptional<SaveLoadMessageType>::DestructValue();
+template void BSTSingletonSDM<HUDDataModel, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
+template void BSTSingletonSDMBase<BSTSDMTraits<HUDDataModel, BSTSingletonSDMOpStaticBuffer<HUDDataModel>>>::InitSDM();
 template bool BSTOptional<nsStatsMenuUtils::ConditionBoyFunctor>::IsEqualValue(nsStatsMenuUtils::ConditionBoyFunctor const &) const;
 template void BSTSingletonSDM<BSTGlobalEvent::EventSource<ColorUpdateEvent>, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDM<BSTGlobalEvent::EventSource<DoBeforeNewOrLoadCompletedEvent>, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
@@ -764,6 +806,7 @@ template void BSTSingletonSDM<BSTGlobalEvent::EventSource<SaveLoadMessageStringE
 template void BSTSingletonSDM<BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent>, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDM<BSTGlobalEvent::EventSource<VATSCommandTargetEvent>, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDM<BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent>, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
+template void BSTSingletonSDM<HUDDataModel, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<ColorUpdateEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ColorUpdateEvent>>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<DoBeforeNewOrLoadCompletedEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<DoBeforeNewOrLoadCompletedEvent>>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<QueueSurvivalBumpDownMessage>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<QueueSurvivalBumpDownMessage>>>>::KillSDM();
@@ -783,6 +826,7 @@ template void BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<SaveL
 template void BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent>>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<VATSCommandTargetEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<VATSCommandTargetEvent>>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent>>>>::KillSDM();
+template void BSTSingletonSDMBase<BSTSDMTraits<HUDDataModel, BSTSingletonSDMOpStaticBuffer<HUDDataModel>>>::KillSDM();
 template void BSTArray<BSTEventSink<ColorUpdateEvent> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTArray<BSTEventSink<DoBeforeNewOrLoadCompletedEvent> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTArray<BSTEventSink<QueueSurvivalBumpDownMessage> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
@@ -889,6 +933,7 @@ template void * BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<SaveLo
 template void * BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent>>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<VATSCommandTargetEvent>>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent>>::QBuffer();
+template void * BSTSingletonSDMOpStaticBuffer<HUDDataModel>::QBuffer();
 template BSTOptional<float> const & BSTValueEvent<float>::QEventValue() const;
 template BSTOptional<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>> const & BSTValueEvent<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::QEventValue() const;
 template BSTOptional<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>> const & BSTValueEvent<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>::QEventValue() const;
@@ -921,6 +966,7 @@ template bool BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<SaveL
 template bool BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent>>>>::QInitialized();
 template bool BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<VATSCommandTargetEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<VATSCommandTargetEvent>>>>::QInitialized();
 template bool BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent>>>>::QInitialized();
+template bool BSTSingletonSDMBase<BSTSDMTraits<HUDDataModel, BSTSingletonSDMOpStaticBuffer<HUDDataModel>>>::QInitialized();
 template BSTGlobalEvent::EventSource<ColorUpdateEvent> & BSTSingletonSDM<BSTGlobalEvent::EventSource<ColorUpdateEvent>, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template BSTGlobalEvent::EventSource<DoBeforeNewOrLoadCompletedEvent> & BSTSingletonSDM<BSTGlobalEvent::EventSource<DoBeforeNewOrLoadCompletedEvent>, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template BSTGlobalEvent::EventSource<QueueSurvivalBumpDownMessage> & BSTSingletonSDM<BSTGlobalEvent::EventSource<QueueSurvivalBumpDownMessage>, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
@@ -978,6 +1024,8 @@ template BSTGlobalEvent::EventSource<SaveLoadMessageStringEvent> *& BSTSingleton
 template BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent> *& BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent>>>>::QInstancePtr();
 template BSTGlobalEvent::EventSource<VATSCommandTargetEvent> *& BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<VATSCommandTargetEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<VATSCommandTargetEvent>>>>::QInstancePtr();
 template BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent> *& BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent>>>>::QInstancePtr();
+template GameUIModel *& BSTSingletonSDMBase<BSTSDMTraits<GameUIModel, BSTSingletonSDMOpStaticBuffer<GameUIModel>>>::QInstancePtr();
+template struct Emit<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > (PlayerCharacter::*)(), &PlayerCharacter::QPlayerMapMarker>;
 template float & BSTOptional<float>::QValue();
 template float const & BSTOptional<float>::QValue() const;
 template SaveLoadMessageStringData & BSTOptional<SaveLoadMessageStringData>::QValue();

@@ -11,6 +11,9 @@ class __declspec(dllexport) hkIndexedTransformSet;
 #include "havok/common/base/types/hktrait.h"
 #include "havok/common/geometryutilities/mesh/indexedtransformset/hkindexedtransformset.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template void hkArrayUtil::construct<hkMatrix4f>(hkMatrix4f *, int, hkTrait::TraitBool<1>);
 template hkMatrix4f & hkArrayBase<hkMatrix4f>::operator[](int);
@@ -29,3 +32,7 @@ template void hkArray<hkMatrix4f, hkContainerHeapAllocator>::setSize(int);
 template void hkArrayBase<short>::setSizeUnchecked(int);
 template void hkArrayBase<hkMatrix4f>::setSizeUnchecked(int);
 template void hkArrayBase<hkStringPtr>::setSizeUnchecked(int);
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+#endif

@@ -60,54 +60,6 @@ extern "C" void* getVtablehclSimClothPose_f()
 }
 }   // namespace f4m_141e00b70
 
-// @f4 0x141e00bc0
-// hclSimClothPose::~hclSimClothPose   hclsimclothpose.h:29
-namespace f4m_141e00bd0 {
-extern const unsigned char DAT_142e8bc48[];
-extern const unsigned char DAT_142c4a7c0[];
-extern unsigned __int64 hkContainerHeapAllocator_s_alloc;
-extern "C" void hkStringPtr_dtor(void* name);
-
-// Havok memory allocator: bufFree is the fifth virtual, at offset 0x20.  // src: PDB 1.10.155
-struct hkMemoryAllocator
-{
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
-
-// hclSimClothPose  // src: PDB 1.10.155
-struct hclSimClothPose
-{
-    const unsigned char* __vftable;   // 0x00
-    unsigned __int64 reserved;        // 0x08
-    char* m_name;                     // 0x10
-    void* m_positionsData;            // 0x18
-    int m_positionsSize;              // 0x20
-    int m_capacityAndFlags;           // 0x24
-};
-
-// hclSimClothPose::~hclSimClothPose  // src: PDB 1.10.155
-void hclSimClothPose_dtor(hclSimClothPose* self)
-{
-    self->__vftable = DAT_142e8bc48;
-    std::atomic_signal_fence(std::memory_order_seq_cst);
-    int capacity = self->m_capacityAndFlags;
-    self->m_positionsSize = 0;
-    if (capacity >= 0)
-    {
-        hkMemoryAllocator& allocator = *(hkMemoryAllocator*)&hkContainerHeapAllocator_s_alloc;
-        allocator.bufFree(self->m_positionsData, (capacity & 0x3FFFFFFF) * 16);
-    }
-    self->m_positionsData = nullptr;
-    self->m_capacityAndFlags = 0x80000000;
-    hkStringPtr_dtor(&self->m_name);
-    self->__vftable = DAT_142c4a7c0;
-}
-}   // namespace f4m_141e00bd0
-
 // @f4 0x142b0e1f0
 // `dynamic initializer for 'hclSimClothPoseClass''   hclsimclothposereflection.cpp:61
 namespace f4m_142b0e200 {

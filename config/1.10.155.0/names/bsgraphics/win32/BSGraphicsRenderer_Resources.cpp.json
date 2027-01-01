@@ -92,7 +92,6 @@
 "DAT_146542018": "?gState@BSGraphics@@3VState@1@A+0x128"
 },
 "6": {
-"?BSD3DResourceCreator_TextureCreationRequest_Setup@f4m_141d37f70@@YAXPEA_K_K11@Z": "?Setup@TextureCreationRequest@BSD3DResourceCreator@@QEAAXPEAVTexture@BSGraphics@@PEAUD3D11_SUBRESOURCE_DATA@@PEAUD3D11_TEXTURE2D_DESC@@@Z",
 "?BSGraphics_State_QImmediateTextureLoads@f4m_141d37f60@@YAEPEAX0@Z": "?QImmediateTextureLoads@State@BSGraphics@@QEBA_NXZ",
 "?DirectX_IsSRGB@f4m_141d37ee0@@YA_NH@Z": "?IsSRGB@DirectX@@YA_NW4DXGI_FORMAT@@@Z",
 "__ImageBase": "_sub_140000000"

@@ -1238,72 +1238,6 @@ uint64_t LOCALNAMESPACE_hkNativeResource_getContentsTypeName(Word28Holder* objec
 }
 }   // namespace f4m_14174c360
 
-// @f4 0x14174c360
-// hkPackfileSectionHeader::getExportsSize   hkpackfilesectionheader.h:66
-namespace f4m_14174c370 {
-struct Record_14174c370
-{
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
-    unsigned int unk0c;
-    unsigned int unk10;
-    unsigned int unk14;
-    unsigned int unk18;
-    unsigned int unk1c;
-    unsigned int unk20;
-    unsigned int unk24;
-    unsigned int unk28;
-};
-unsigned int hkPackfileSectionHeader_getExportsSize(const Record_14174c370* record)
-{
-    return record->unk28 - record->unk24;
-}
-}   // namespace f4m_14174c370
-
-// @f4 0x14174c370
-// hkPackfileSectionHeader::getFinishSize   hkpackfilesectionheader.h:61
-namespace f4m_14174c380 {
-struct Record_14174c380
-{
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
-    unsigned int unk0c;
-    unsigned int unk10;
-    unsigned int unk14;
-    unsigned int unk18;
-    unsigned int unk1c;
-    unsigned int unk20;
-    unsigned int unk24;
-};
-unsigned int hkPackfileSectionHeader_getFinishSize(const Record_14174c380* record)
-{
-    return record->unk24 - record->unk20;
-}
-}   // namespace f4m_14174c380
-
-// @f4 0x14174c380
-// hkPackfileSectionHeader::getGlobalSize   hkpackfilesectionheader.h:56
-namespace f4m_14174c390 {
-struct Record_14174c390
-{
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
-    unsigned int unk0c;
-    unsigned int unk10;
-    unsigned int unk14;
-    unsigned int unk18;
-    unsigned int unk1c;
-    unsigned int unk20;
-};
-unsigned int hkPackfileSectionHeader_getGlobalSize(const Record_14174c390* record)
-{
-    return record->unk20 - record->unk1c;
-}
-}   // namespace f4m_14174c390
-
 // @f4 0x14174c390
 // LOCALNAMESPACE::hkNativeResource::getImportsExports   hknativepackfileutils.cpp:111
 namespace f4m_14174c3a0 {
@@ -1322,54 +1256,6 @@ void LOCALNAMESPACE_hkNativeResource_getImportsExports(Object* apArg1, void* apA
     hkNativePackfileUtils_getImportsExports(apArg1->m10, apArg3, apArg2);
 }
 }   // namespace f4m_14174c3a0
-
-// @f4 0x14174c3b0
-// hkPackfileSectionHeader::getImportsSize   hkpackfilesectionheader.h:71
-namespace f4m_14174c3c0 {
-struct Record_14174c3c0
-{
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
-    unsigned int unk0c;
-    unsigned int unk10;
-    unsigned int unk14;
-    unsigned int unk18;
-    unsigned int unk1c;
-    unsigned int unk20;
-    unsigned int unk24;
-    unsigned int unk28;
-    unsigned int unk2c;
-};
-unsigned int hkPackfileSectionHeader_getImportsSize(const Record_14174c3c0* record)
-{
-    return record->unk2c - record->unk28;
-}
-}   // namespace f4m_14174c3c0
-
-// @f4 0x14174c3c0
-// hkPackfileSectionHeader::getLocalSize   hkpackfilesectionheader.h:51
-namespace f4m_14174c3d0 {
-// src: PC_PDB_2019 0x14174c3d0
-struct hkPackfileSectionHeader
-{
-    char m_sectionTag[19];
-    char m_nullByte;
-    int m_absoluteDataStart;
-    int m_localFixupsOffset;
-    int m_globalFixupsOffset;
-    int m_virtualFixupsOffset;
-    int m_exportsOffset;
-    int m_importsOffset;
-    int m_endOffset;
-    char m_pad[16];
-};
-
-int hkPackfileSectionHeader_getLocalSize(const hkPackfileSectionHeader* header)
-{
-    return header->m_globalFixupsOffset - header->m_localFixupsOffset;
-}
-}   // namespace f4m_14174c3d0
 
 // @f4 0x14174c3d0
 // LOCALNAMESPACE::hkNativeResource::getName   hknativepackfileutils.cpp:87

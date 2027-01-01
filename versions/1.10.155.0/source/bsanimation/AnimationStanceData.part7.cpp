@@ -1137,37 +1137,6 @@ void* BSTTuple_scalar_deleting_destructor_2(void* apArg1, unsigned char apArg2)
 }
 }   // namespace f4m_1416b04a0
 
-// @f4 0x1416b0530
-// IAnimationStanceData::`scalar deleting destructor'
-namespace f4m_1416b0540 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// src: RTTI (IAnimationStanceData, vtable slot 0 is its scalar deleting destructor)
-class IAnimationStanceData
-{
-public:
-	virtual ~IAnimationStanceData() {}
-
-	void* IAnimationStanceData_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* IAnimationStanceData::IAnimationStanceData_scalar_deleting_destructor(unsigned int flags)
-{
-	this->IAnimationStanceData::~IAnimationStanceData();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_1416b0540
-
 // @f4 0x1416b0580
 // AnimationStanceData<AnimationBoneTransform>::AddFireLocationData   animationstancedata.cpp:365
 namespace f4m_1416b0590 {

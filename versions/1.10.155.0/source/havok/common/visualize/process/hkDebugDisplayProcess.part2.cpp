@@ -1351,125 +1351,6 @@ hkDebugDisplayProcess::~hkDebugDisplayProcess()
 }
 }   // namespace f4m_1418ea790
 
-// @f4 0x1418ea790
-// hkDebugDisplayHandler::`scalar deleting destructor'
-namespace f4m_1418ea7a0 {
-void op_delete(void *object);
-
-extern void *DAT_142dd3f18;
-
-struct UnkObject {
-    void *vftable;   // 00
-};
-
-// Releases the object when the delete flag is set.
-UnkObject *hkDebugDisplayHandler_scalar_deleting_destructor(UnkObject *object, unsigned char flags)
-{
-    object->vftable = &DAT_142dd3f18;
-    if (flags & 1)
-        op_delete(object);
-    return object;
-}
-}   // namespace f4m_1418ea7a0
-
-// @f4 0x1418ea820
-// hkProcess::`scalar deleting destructor'
-namespace f4m_1418ea830 {
-// addr: 0x1400663b0
-// src: RTTI
-
-
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
-
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern void* DAT_142dd4048[];
-
-struct MemoryAllocator_1400663b0
-{
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void BlockFree(void* p, int numBytes);
-};
-
-struct MemoryRouter_1400663b0
-{
-    uint8_t unk00[0x58];
-    MemoryAllocator_1400663b0* heap;
-};
-
-struct BaseObject_1400663b0
-{
-    void* vftable;
-};
-
-BaseObject_1400663b0* hkProcess_scalar_deleting_destructor(BaseObject_1400663b0* object, uint32_t flags)
-{
-    object->vftable = DAT_142dd4048;
-
-    if (flags & 1)
-    {
-        MemoryRouter_1400663b0* router = (MemoryRouter_1400663b0*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        router->heap->BlockFree(object, 0x30);
-    }
-
-    return object;
-}
-}   // namespace f4m_1418ea830
-
-// @f4 0x1418ea860
-// hkDebugDisplayHandler::addGeometryHash   hkdebugdisplayhandler.h:214
-namespace f4m_1418ea870 {
-struct Object;
-
-struct Object
-{
-    int m0; // +0x0
-};
-
-
-Object* hkDebugDisplayHandler_addGeometryHash(void* apArg1, Object* apArg2)
-{
-    apArg2->m0 = 1;
-    return apArg2;
-}
-}   // namespace f4m_1418ea870
-
-// @f4 0x1418ea8a0
-// hkDebugDisplayHandler::displayAnnotation   hkdebugdisplayhandler.h:153
-namespace f4m_1418ea8b0 {
-struct Object;
-
-struct Object
-{
-    int m0; // +0x0
-};
-
-
-Object* hkDebugDisplayHandler_displayAnnotation(void* apArg1, Object* apArg2)
-{
-    apArg2->m0 = 0;
-    return apArg2;
-}
-}   // namespace f4m_1418ea8b0
-
-// @f4 0x1418ea8b0
-// hkDebugDisplayHandler::displayBone   hkdebugdisplayhandler.h:156
-namespace f4m_1418ea8c0 {
-struct Object;
-
-struct Object
-{
-    int m0; // +0x0
-};
-
-
-Object* hkDebugDisplayHandler_displayBone(void* apArg1, Object* apArg2)
-{
-    apArg2->m0 = 0;
-    return apArg2;
-}
-}   // namespace f4m_1418ea8c0
-
 // @f4 0x1418ea8c0
 // hkDebugDisplayHandler::doesSupportHashes   hkdebugdisplayhandler.h:205
 namespace f4m_1418ea8d0 {
@@ -1504,15 +1385,6 @@ int hkProcess_getConsumableCommands(void* apArg1, Object* apArg2, Object2* apArg
     return 0;
 }
 }   // namespace f4m_1418ea8e0
-
-// @f4 0x1418ea8f0
-// hkDebugDisplayProcess::getName   hkdebugdisplayprocess.h:44
-namespace f4m_1418ea900 {
-const char* hkDebugDisplayProcess_getName()
-{
-    return "Debug Display";
-}
-}   // namespace f4m_1418ea900
 
 // @f4 0x1418ea910
 // hkProcess::getType   hkprocess.h:44
@@ -1569,21 +1441,3 @@ bool hkProcess::isOk()
     return m_outStream && m_outStream->isOk();
 }
 }   // namespace f4m_1418ea940
-
-// @f4 0x1418ea990
-// hkDebugDisplayHandler::updateGeometryVerts   hkdebugdisplayhandler.h:220
-namespace f4m_1418ea9a0 {
-struct Object;
-
-struct Object
-{
-    int m0; // +0x0
-};
-
-
-Object* hkDebugDisplayHandler_updateGeometryVerts(void* apArg1, Object* apArg2)
-{
-    apArg2->m0 = 0;
-    return apArg2;
-}
-}   // namespace f4m_1418ea9a0

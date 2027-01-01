@@ -42,6 +42,9 @@ class __declspec(dllexport) hkVector4f;
 #include "shared/tesforms/world/teswaterform.h"
 #include "shared/water/bgswatercollisionmanager.h"
 #include "shared/water/bgswatercollisionmanager.local.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -68,6 +71,8 @@ template BGSWaterCollisionManager::RefInWater *& BSTArray<BGSWaterCollisionManag
 template BGSWaterCollisionManager::RefInWater *const & BSTArray<BGSWaterCollisionManager::RefInWater *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template hkFreeListArrayElement<hknpMotionProperties> const & hkArrayBase<hkFreeListArrayElement<hknpMotionProperties>>::operator[](int) const;
 template hknpMotionProperties const & hkFreeListArray<hknpMotionProperties, hknpMotionPropertiesId, 8, hknpMotionProperties::FreeListArrayOperations>::operator[](hknpMotionPropertiesId) const;
+template BGSWaterCollisionManager::RefInWater *& BSTArrayIterator<BGSWaterCollisionManager::RefInWater *>::operator*() const;
+template BSTArrayIterator<BGSWaterCollisionManager::RefInWater *> & BSTArrayIterator<BGSWaterCollisionManager::RefInWater *>::operator++();
 template bool BSTScatterTableKernel<BSTScatterTableTraits<hknpBodyId, hknpBodyId, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<hknpBodyId>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hknpBodyId, hknpBodyId, ::BSTSetKeyValuePolicy>>, 8>>::AlwaysMatchFunctor::operator()(hknpBodyId const &, hknpBodyId const &) const;
 template unsigned int BSTArray<BGSWaterCollisionManager::RefInWater *, BSTArrayHeapAllocator>::Add(BGSWaterCollisionManager::RefInWater *const &);
 template unsigned int BSTArray<BGSWaterCollisionManager::RefInWater *, BSTArrayHeapAllocator>::AddUninitialized();
@@ -75,6 +80,7 @@ template void BSTArray<BGSWaterCollisionManager::RefInWater *, BSTArrayHeapAlloc
 template void BSTArray<BGSWaterCollisionManager::RefInWater *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template BSTScatterTableEntry<hknpBodyId, hknpBodyId, ::BSTSetKeyValuePolicy> const * BSTScatterTableKernel<BSTScatterTableTraits<hknpBodyId, hknpBodyId, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<hknpBodyId>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hknpBodyId, hknpBodyId, ::BSTSetKeyValuePolicy>>, 8>>::GetAt(BSTScatterTableEntry<hknpBodyId, hknpBodyId, ::BSTSetKeyValuePolicy> const *, unsigned int, hknpBodyId const &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<hknpBodyId, hknpBodyId, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<hknpBodyId>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hknpBodyId, hknpBodyId, ::BSTSetKeyValuePolicy>>, 8>>::GetAtImpl(hknpBodyId const &, hknpBodyId &) const;
+template bool BSTSetBase<BSTSetTraits<hknpBodyId, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::GetIsElement(hknpBodyId const &) const;
 template BSTScatterTableEntry<hknpBodyId, hknpBodyId, ::BSTSetKeyValuePolicy> const * BSTScatterTableKernel<BSTScatterTableTraits<hknpBodyId, hknpBodyId, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<hknpBodyId>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hknpBodyId, hknpBodyId, ::BSTSetKeyValuePolicy>>, 8>>::HashToEntry(BSTScatterTableEntry<hknpBodyId, hknpBodyId, ::BSTSetKeyValuePolicy> const *, unsigned int) const;
 template void BSTArray<BGSWaterCollisionManager::RefInWater *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<hknpBodyId, hknpBodyId, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<hknpBodyId>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hknpBodyId, hknpBodyId, ::BSTSetKeyValuePolicy>>, 8>>::Remove(BSTScatterTableEntry<hknpBodyId, hknpBodyId, ::BSTSetKeyValuePolicy> *, unsigned int, hknpBodyId const &);
@@ -87,3 +93,8 @@ template BSTArrayIterator<BGSWaterCollisionManager::RefInWater *> BSTArray<BGSWa
 template BSTArrayIterator<BGSWaterCollisionManager::RefInWater *> BSTArray<BGSWaterCollisionManager::RefInWater *, BSTArrayHeapAllocator>::end();
 template hknpMotionPropertiesLibrary * hkRefPtr<hknpMotionPropertiesLibrary>::val() const;
 template unsigned short hkHandle<unsigned short, 65535, hknpMotionPropertiesIdBaseDiscriminant>::value() const;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+#endif

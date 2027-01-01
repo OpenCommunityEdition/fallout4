@@ -104,27 +104,6 @@ void* HeapPT_HeapRoot_dtor(Object* apArg1)
 }
 }   // namespace f4m_1422f38e0
 
-// @f4 0x1422f3920
-// Scaleform::HeapPT::SysAllocGranulator::`scalar deleting destructor'
-namespace f4m_1422f3930 {
-void op_delete(void *object);
-
-extern void *DAT_142c54c78;
-
-struct UnkObject {
-    void *vftable;   // 00
-};
-
-// Releases the object when the delete flag is set.
-UnkObject *HeapPT_SysAllocGranulator_scalar_deleting_destructor(UnkObject *object, unsigned char flags)
-{
-    object->vftable = &DAT_142c54c78;
-    if (flags & 1)
-        op_delete(object);
-    return object;
-}
-}   // namespace f4m_1422f3930
-
 // @f4 0x1422f3950
 // Scaleform::HeapPT::SysAllocWrapper::`scalar deleting destructor'
 namespace f4m_1422f3960 {
@@ -584,24 +563,6 @@ void HeapPT_SysAllocGranulator_GetBase(Object* apArg1)
     apArg1->m8->m0->vf9();
 }
 }   // namespace f4m_1422f4230
-
-// @f4 0x1422f4250
-// Scaleform::HeapPT::Starter::GetFootprint   heappt_starter.h:73
-namespace f4m_1422f4260 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x90];
-    void* m90; // +0x90
-};
-
-
-void* HeapPT_Starter_GetFootprint(Object* apArg1)
-{
-    return apArg1->m90;
-}
-}   // namespace f4m_1422f4260
 
 // @f4 0x1422f4260
 // Scaleform::HeapPT::SysAllocGranulator::GetFootprint   heappt_root.cpp:171

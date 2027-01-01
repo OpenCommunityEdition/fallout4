@@ -72,6 +72,9 @@ class __declspec(dllexport) hkVector4f;
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "shared/animation/animationsystemutils_visitor.h"
 #include "shared/animation/bgsbehaviorrootdata.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -142,6 +145,9 @@ template BSFixedString & BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<8>>:
 template hkRefPtr<hkReferencedObject const> const & hkArrayBase<hkRefPtr<hkReferencedObject const>>::operator[](int) const;
 template hkRefPtr<hkbRagdollInterface>::operator hkbRagdollInterface *() const;
 template hkRefPtr<hknpRagdoll>::operator hknpRagdoll *() const;
+template hkReferencedObject const * hkRefPtr<hkReferencedObject const>::operator->() const;
+template BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier> & BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
+template BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
 template BSStaticStringT<260> & BSStaticStringT<260>::operator+=(BSStaticStringT<260> const &);
 template unsigned int BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaHeapAlloc, 32>::Add(BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier> const &);
 template unsigned int BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaScrapAlloc, 32>::Add(BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier> &&);
@@ -259,6 +265,8 @@ template hkbRagdollInterface * hkRefPtr<hkbRagdollInterface>::val() const;
 template hknpRagdoll * hkRefPtr<hknpRagdoll>::val() const;
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 template BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResponse<BSFixedString, Actor, BSFixedString, ::DoNothingUnhandledPolicy>, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>::~BSTScatterTableEntry();
 template void BSTObjectArena<SubgraphHandle, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
 template BSTObjectDictionary<BSTSmartPointer<IHandlerFunctor<Actor, BSFixedString>, ::BSTSmartPointerIntrusiveRefCount>, BSFixedString, ::HandlerCreationMissPolicy, ::NoInitializationPolicy> * BSTSingletonSDMOpStaticBuffer<BSTObjectDictionary<BSTSmartPointer<IHandlerFunctor<Actor, BSFixedString>, ::BSTSmartPointerIntrusiveRefCount>, BSFixedString, ::HandlerCreationMissPolicy, ::NoInitializationPolicy>>::Create();

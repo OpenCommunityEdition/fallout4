@@ -2699,18 +2699,6 @@ extern "C" Cls_140c296a0* std_function_op_assign_4(Cls_140c296a0* self)
 }
 }   // namespace f4m_140c296a0
 
-// @f4 0x140c29880
-// PipboyObject::CreateMember<unsigned char>   pipboyobject.h:178
-namespace f4m_140c29890 {
-extern int DAT_1438cce00;struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Allocator DAT_1438cc980;struct Owner;struct Object{Object* PipboyPrimitiveThrottledValue_ctor_2(void*,unsigned char,Owner*,void*);};struct Owner{void PipboyObject_AddMember(void*,Object*);Object* PipboyObject_CreateMember_2(void*,const unsigned char&,void*,void*);};Object* Owner::PipboyObject_CreateMember_2(void* key,const unsigned char& kind,void* arg,void* last){if(DAT_1438cce00!=2)DAT_1438cc980.MemoryManager_UpdateInitState(&DAT_1438cce00);Object* memory=(Object*)DAT_1438cc980.MemoryManager_Allocate(0x70,0,false);Object* result;if(memory)result=memory->PipboyPrimitiveThrottledValue_ctor_2(arg,kind,this,last);else result=0;PipboyObject_AddMember(key,result);return result;}
-}   // namespace f4m_140c29890
-
-// @f4 0x140c29b70
-// PipboyObject::CreateMember<bool>   pipboyobject.h:178
-namespace f4m_140c29b80 {
-extern int DAT_1438cce00;struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Allocator DAT_1438cc980;struct Owner;struct Object{Object* PipboyPrimitiveThrottledValue_ctor_3(void*,unsigned char,Owner*,void*);};struct Owner{void PipboyObject_AddMember(void*,Object*);Object* PipboyObject_CreateMember_4(void*,const unsigned char&,void*,void*);};Object* Owner::PipboyObject_CreateMember_4(void* key,const unsigned char& kind,void* arg,void* last){if(DAT_1438cce00!=2)DAT_1438cc980.MemoryManager_UpdateInitState(&DAT_1438cce00);Object* memory=(Object*)DAT_1438cc980.MemoryManager_Allocate(0x70,0,false);Object* result;if(memory)result=memory->PipboyPrimitiveThrottledValue_ctor_3(arg,kind,this,last);else result=0;PipboyObject_AddMember(key,result);return result;}
-}   // namespace f4m_140c29b80
-
 // @f4 0x140c29dc0
 // BSTArray<BSTTuple<BGSLocationRefType *,unsigned int>,BSTArrayHeapAllocator>::ForEach<<lambda_1bc76ee0e9cb48c948dd7d0e600d9b56> >   bstarray.h:712
 namespace f4m_140c29dd0 {
@@ -3594,29 +3582,6 @@ Item_140c2b540* std_Allocate_5(size_t a_count)
     return static_cast<Item_140c2b540*>(block);
 }
 }   // namespace f4m_140c2b540
-
-// @f4 0x140c2c420
-// PipboyThrottleSettings<float>::PipboyThrottleSettings<float>   pipboyprimitivethrottledvalue.h:44
-namespace f4m_140c2c430 {
-// src: PC_PDB_2019 0x140c2c430
-// Game/Interface/PipboyMapData.cpp
-
-template <class T>
-struct PipboyThrottleSettings
-{
-	PipboyThrottleSettings() throw();
-
-	float DelayMs;
-	std::function<bool (T, T)> Predicate;
-};
-
-template <>
-PipboyThrottleSettings<float>::PipboyThrottleSettings() throw()
-{
-	DelayMs = -1.0f;
-	Predicate = nullptr;
-}
-}   // namespace f4m_140c2c430
 
 // @f4 0x140c2c800
 // BSScrapList<NiPointer<TESObjectREFR> >::~BSScrapList<NiPointer<TESObjectREFR> >

@@ -27,7 +27,7 @@ unsigned short NiBSplineFloatInterpolator::GetChannelCount() const {
     return 1;
 }
 
-bool NiBSplineFloatInterpolator::Update(float fTime, NiObjectNET *__formal, float &fValue) {
+bool NiBSplineFloatInterpolator::Update(float fTime, NiObjectNET *, float &fValue) {
     if (m_fLastTime == fTime) {
         fValue = m_fFloatValue;
         return true;
@@ -46,19 +46,19 @@ unsigned int NiBSplineFloatInterpolator::GetDimension(unsigned short usChannel) 
 }
 
 unsigned int NiBSplineFloatInterpolator::GetControlHandle(unsigned short usChannel) const {
-    if (usChannel != 0)
+    if (usChannel)
         return 65535;
     return m_kFloatCPHandle;
 }
 
 void NiBSplineFloatInterpolator::SetControlHandle(unsigned int kControlHandle, unsigned short usChannel) {
-    if (usChannel == 0)
+    if (!usChannel)
         m_kFloatCPHandle = kControlHandle;
 }
 
 namespace CreateNS_NiBSplineFloatInterpolator {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiBSplineFloatInterpolator::CreateObject();
 }
 

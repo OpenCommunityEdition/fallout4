@@ -4,6 +4,7 @@ class __declspec(dllexport) hkbBehaviorGraphStringData;
 class __declspec(dllexport) hkbBehaviorGraphData;
 class __declspec(dllexport) hkbVariableValueSet;
 class __declspec(dllexport) hkbSequence;
+class __declspec(dllexport) hkbClipGenerator;
 class __declspec(dllexport) hkbBehaviorGraph;
 
 #include "havok/behavior/behavior/sequence/hkbsequence.h"
@@ -22,6 +23,7 @@ class __declspec(dllexport) hkbBehaviorGraph;
 #include "havok/source/behavior/behavior/character/hkbanimationbindingset.h"
 #include "havok/source/behavior/behavior/character/hkbcharacter.h"
 #include "havok/source/behavior/behavior/event/hkbeventinfo.h"
+#include "havok/source/behavior/behavior/generator/clip/hkbclipgenerator.h"
 #include "havok/source/behavior/behavior/node/hkbnode.h"
 #include "havok/source/behavior/behavior/utils/hkbutils.h"
 #include "havok/source/behavior/behavior/variables/hkbvariableinfo.h"

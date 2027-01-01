@@ -7,6 +7,7 @@
 #include "game/magic/modelreferenceeffect.h"
 #include "game/magic/referenceeffect.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "shared/events/bgsmiscevents.h"
 #include "shared/events/bgsstoryeventmanager.h"
 #include "shared/formcomponents/tescontainer.h"
@@ -18,6 +19,7 @@
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "bspathfinding/bspathingrequest.h"
 #include "bssystem/bstsmartpointer.h"
 #include "shared/pathfinding/pathing/pathingrequest.h"
@@ -35,7 +37,9 @@ template void TESObjectREFR::ForEachInventoryItem<GatherDataFunctor>(GatherDataF
 template ModelReferenceEffect * ReferenceEffect::InstantiateTransientHitEffect<BGSArtObject, ModelReferenceEffect>(TESObjectREFR *, BGSArtObject *, float, TESObjectREFR *, bool, bool, NiAVObject *, bool);
 template bool BShkbAnimationGraph::SetVariable<int>(BSFixedString const &, int const &);
 template bool BShkbAnimationGraph::SetVariable<float>(BSFixedString const &, float const &);
+template bool BShkbAnimationGraph::SetVariable<NiPoint3>(BSFixedString const &, NiPoint3 const &);
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 template BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(PathingRequest *);
 #endif

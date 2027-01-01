@@ -13,4 +13,5 @@ class __declspec(dllexport) hkbnpCharacterRigidBodyController;
 template hkRefPtr<hknpCharacterRigidBody>::hkRefPtr();
 template hkRefPtr<hknpCharacterRigidBody>::~hkRefPtr();
 template void hkEnum<hknpWorld::AdditionMode, unsigned char>::operator=(hknpWorld::AdditionMode);
+template hknpCharacterRigidBody * hkRefPtr<hknpCharacterRigidBody>::operator->() const;
 template void hkRefPtr<hknpCharacterRigidBody>::setAndDontIncrementRefCount(hknpCharacterRigidBody *);

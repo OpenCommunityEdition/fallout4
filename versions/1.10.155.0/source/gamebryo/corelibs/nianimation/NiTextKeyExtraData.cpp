@@ -1,3 +1,4 @@
+#include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nianimation/nitextkey.h"
 #include "gamebryo/corelibs/nianimation/nitextkeyextradata.h"
 #include "gamebryo/corelibs/nimain/niextradata.h"
@@ -6,7 +7,7 @@
 
 namespace CreateNS_NiTextKeyExtraData {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiTextKeyExtraData::CreateObject();
 }
 
@@ -21,5 +22,20 @@ bool NiTextKeyExtraData::RegisterStreamables(NiStream &stream) {
         return false;
     for (unsigned int uiI = 0; uiI < m_uiNumKeys; ++uiI)
         m_pKeys[uiI].RegisterStreamables(stream);
+    return true;
+}
+
+bool NiTextKeyExtraData::IsEqual(NiObject *pObject) {
+    if (!pObject)
+        return false;
+    if (!NiObject::IsEqual(pObject))
+        return false;
+    if (m_uiNumKeys != static_cast<NiTextKeyExtraData *>(pObject)->m_uiNumKeys)
+        return false;
+    for (unsigned int uiI = 0; uiI < m_uiNumKeys; ++uiI) {
+        if (m_pKeys[uiI].GetTime() != static_cast<NiTextKeyExtraData *>(pObject)->m_pKeys[uiI].GetTime()
+            || operator!=(m_pKeys[uiI].GetText(), static_cast<NiTextKeyExtraData *>(pObject)->m_pKeys[uiI].GetText()))
+            return false;
+    }
     return true;
 }

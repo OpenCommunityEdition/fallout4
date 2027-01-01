@@ -4541,37 +4541,6 @@ bool lambda_838c55f0_op_call(void* context, Entry140bdfb40** item)
 }
 }   // namespace f4m_140bdfb40
 
-// @f4 0x140bdfbe0
-// <lambda_c54b6e5a021babe23ca6eb1f9535691b>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140bdfbf0 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force_2(void* database, void** handle);
-
-bool lambda_c54b6e5a_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_2(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_140bdfbf0
-
-// @f4 0x140bdfc00
-// <lambda_c54b6e5a021babe23ca6eb1f9535691b>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140bdfc10 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1458d0800;
-void BSResource_EntryDB_Force_2(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_c54b6e5a(EventSink* sink)
-{
-    BSResource_EntryDB_Force_2(DAT_1458d0800, sink);
-    return true;
-}
-}   // namespace f4m_140bdfc10
-
 // @f4 0x140bdfc30
 // <lambda_644549926c2448bc8f295a3daf9de066>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_140bdfc40 {
@@ -7721,50 +7690,6 @@ Object* VatsMenuObj_FXPartInfo_scalar_deleting_destructor(Object* apThis, unsign
 	return apThis;
 }
 }   // namespace f4m_140be5400
-
-// @f4 0x140be5460
-// Scaleform::GFx::FunctionHandler::`scalar deleting destructor'
-namespace f4m_140be5470 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object2* Scaleform_Memory_pGlobalHeap;
-extern unsigned char DAT_142d274e0[];
-void Scaleform_RefCountImplCore_dtor(Object*, int);
-
-void* GFx_FunctionHandler_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142d274e0;
-    Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140be5470
 
 // @f4 0x140be56c0
 // SWFToCodeFunctionHandler::`scalar deleting destructor'

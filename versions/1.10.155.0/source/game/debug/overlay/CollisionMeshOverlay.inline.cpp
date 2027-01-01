@@ -13,6 +13,7 @@ template BSStringT<char, 1216, ::FixedLengthMemoryManagementPol>::BSStringT();
 template FixedLengthMemoryManagementPol<char, 1216>::FixedLengthMemoryManagementPol();
 template BSStringT<char, 1216, ::FixedLengthMemoryManagementPol>::~BSStringT();
 template FixedLengthMemoryManagementPol<char, 1216>::~FixedLengthMemoryManagementPol();
+template BSStringT<char, 1216, ::FixedLengthMemoryManagementPol> & BSStringT<char, 1216, ::FixedLengthMemoryManagementPol>::operator+=(char const *);
 template unsigned __int64 FixedLengthMemoryManagementPol<char, 1216>::Allocate(unsigned __int64, char *&);
 template void BSStringT<char, 1216, ::FixedLengthMemoryManagementPol>::CopyFrom(unsigned __int64, char const *, unsigned __int64);
 template void FixedLengthMemoryManagementPol<char, 1216>::Deallocate(char *&);

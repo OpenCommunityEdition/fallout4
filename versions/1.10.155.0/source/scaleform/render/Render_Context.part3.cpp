@@ -2315,26 +2315,6 @@ bool SnapshotPage::IsDestroyed(unsigned index) const
 }
 }   // namespace f4m_14213fba0
 
-// @f4 0x14213fc40
-// Scaleform::Render::ContextImpl::EntryChange::IsNewNode   render_context.h:466
-namespace f4m_14213fc50 {
-// One flag of the object state word at 0x08: this accessor reads only the
-// highest bit of the word.
-class FlaggedObject
-{
-public:
-    void* pUnknown;               // 0x00
-    unsigned int Settings : 31;   // 0x08
-    unsigned int HighBit : 1;     // bit 31 of the word at 0x08
-};
-
-// src: unknown (this address has no name in the shared symbol map)
-bool ContextImpl_EntryChange_IsNewNode(FlaggedObject* pObject)
-{
-    return pObject->HighBit;
-}
-}   // namespace f4m_14213fc50
-
 // @f4 0x14213fce0
 // Scaleform::Render::ContextImpl::Context::IsShutdownComplete   render_context.cpp:1280
 namespace f4m_14213fcf0 {

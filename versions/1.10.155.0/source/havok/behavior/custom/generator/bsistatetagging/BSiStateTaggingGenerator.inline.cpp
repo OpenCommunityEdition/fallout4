@@ -4,6 +4,7 @@ class __declspec(dllexport) hkbGenerator;
 struct __declspec(dllexport) hkbNodeChildInfo;
 class __declspec(dllexport) hkbStateListener;
 class __declspec(dllexport) BSiStateTaggingGenerator;
+class __declspec(dllexport) hkbGeneratorSyncInfo;
 class __declspec(dllexport) BSiStateTaggingStateListener;
 class __declspec(dllexport) hkbNode;
 struct __declspec(dllexport) hkbNodeInfo;
@@ -16,6 +17,7 @@ class __declspec(dllexport) IiStateTaggingListenerSingleton;
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/behavior/behavior/generator/hkbgenerator.h"
+#include "havok/source/behavior/behavior/generator/hkbgeneratorsyncinfo.h"
 #include "havok/source/behavior/behavior/node/hkbnode.h"
 #include "havok/source/behavior/behavior/node/hkbnodeinfo.h"
 #include "havok/source/behavior/custom/generator/bsistatetagging/bsistatetagginggenerator.h"

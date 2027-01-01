@@ -90,24 +90,7 @@
 "?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 },
 "10": {
-"?BSUIScaleformData_ctor@f4m_1420500c0@@YAPEAXPEAUObject@1@@Z": "??0BSUIScaleformData@@QEAA@XZ",
-"?BSUIScaleformData_scalar_deleting_destructor@f4m_142050170@@YAPEAXPEAUObject@1@H@Z": "??_EBSUIScaleformData@@UEAAPEAXI@Z",
-"?DAT_142c9c110@f4m_142050170@@3PAEA": "??_7IUIMessageData@@6B@",
-"?DAT_142eaee80@f4m_14204ffd0@@3PAEA": "??_7BSUIScaleformData@@6B@",
-"?DAT_142eaee80@f4m_1420500c0@@3PAEA": "??_7BSUIScaleformData@@6B@",
-"?DAT_1438cc980@f4m_14204ffd0@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cc980@f4m_142050170@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_14204ffd0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?DAT_1438cce00@f4m_142050170@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?InitIdentityMatrix_142b15000@f4m_142b15000@@YAXXZ": "`dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''",
-"?MemoryManager_Allocate@f4m_14204ffd0@@YAPEAUObject_14204ffd0@1@PEAXHHH@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?MemoryManager_Deallocate@f4m_142050170@@YAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_UpdateInitState@f4m_14204ffd0@@YAPEAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?MemoryManager_UpdateInitState@f4m_142050170@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?Render_Matrix3x4_Identity@f4m_142b15000@@3PAY03MA": "?Identity@?$Matrix3x4@M@Render@Scaleform@@2V123@A",
-"?UIMessageDataFactory_CreateT@f4m_14204ffd0@@YAPEAXPEAUObject2_14204ffd0@1@@Z": "??$CreateT@VBSUIScaleformData@@@UIMessageDataFactory@@SA?AV?$unique_ptr@VBSUIScaleformData@@U?$default_delete@VBSUIScaleformData@@@std@@@std@@XZ",
-"?UIMessage_ctor@f4m_14204ffd0@@YAPEAXPEAUObject_14204ffd0@1@@Z": "??0UIMessage@@IEAA@XZ",
-"?UIMessage_ctor@f4m_1420500c0@@YAXPEAX@Z": "??0UIMessage@@IEAA@XZ",
-"?UIMessage_dtor@f4m_142050170@@YAXPEAUObject@1@H@Z": "??1UIMessage@@UEAA@XZ"
+"?Render_Matrix3x4_Identity@f4m_142b15000@@3PAY03MA": "?Identity@?$Matrix3x4@M@Render@Scaleform@@2V123@A"
 }
 }

@@ -19,6 +19,9 @@ class __declspec(dllexport) hclSimClothData;
 #include "havok/source/cloth/cloth/simcloth/hclsimclothdata.h"
 #include "havok/source/cloth/cloth/simcloth/hclsimclothinstance.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#ifdef BETAVERSION
+#include "havok/common/base/math/functions/hkmathfuncs.h"
+#endif
 
 template void hkArrayUtil::construct<hclSimClothInstance::ConstraintInstanceData>(hclSimClothInstance::ConstraintInstanceData *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithCopy<hclCollidable *>(hclCollidable **, int, hclCollidable *const &, hkTrait::TraitBool<1>);
@@ -65,3 +68,7 @@ template int hkArrayBase<hclSimClothData::ParticleData>::getSize() const;
 template hkBool hkArrayBase<hclCollisionConvexes::Convex>::isEmpty() const;
 template hkBool hkArrayBase<hclCollisionTriangles::Triangle>::isEmpty() const;
 template void hkArray<hclCollidable *, hkContainerHeapAllocator>::pushBack(hclCollidable *const &);
+
+#ifdef BETAVERSION
+float (*phkMath_pow)(const float, const float) = &hkMath::pow;
+#endif

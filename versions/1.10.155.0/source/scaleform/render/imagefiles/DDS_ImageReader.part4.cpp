@@ -88,68 +88,6 @@ State_142420550* DDS_DDSFileImageSource_ctor(State_142420550* object, void* arg1
 }
 }   // namespace f4m_142420550
 
-// @f4 0x142420640
-// Scaleform::Render::ImageFileReader_Mixin<Scaleform::Render::DDS::FileReader,Scaleform::Render::ImageFileReader>::`scalar deleting destructor'
-namespace f4m_142420650 {
-void op_delete(void *object);
-
-extern void *DAT_142f1a740;
-
-struct UnkObject {
-    void *vftable;   // 00
-};
-
-// Releases the object when the delete flag is set.
-UnkObject *Render_ImageFileReader_Mixin_scalar_deleting_destructor(UnkObject *object, unsigned char flags)
-{
-    object->vftable = &DAT_142f1a740;
-    if (flags & 1)
-        op_delete(object);
-    return object;
-}
-}   // namespace f4m_142420650
-
-// @f4 0x142420670
-// Scaleform::Render::DDS::DDSFileImageSource::`scalar deleting destructor'
-namespace f4m_142420680 {
-extern "C" void Render_FileImageSource_dtor(void* self);
-extern "C" void* Scaleform_Memory_pGlobalHeap;
-extern "C" void* DAT_142f1a8f0;
-
-struct Cls_1423281a0 {
-    void* vtable;
-};
-
-extern "C" Cls_1423281a0* DDS_DDSFileImageSource_scalar_deleting_destructor(Cls_1423281a0* self, uint32_t flags)
-{
-    self->vtable = &DAT_142f1a8f0;
-    Render_FileImageSource_dtor(self);
-    if (flags & 1) {
-        void* mgr = Scaleform_Memory_pGlobalHeap;
-        void** vt = *reinterpret_cast<void***>(mgr);
-        typedef void (*FreeFn)(void*, void*);
-        FreeFn fn = reinterpret_cast<FreeFn>(vt[0x60 / 8]);
-        fn(mgr, self);
-    }
-    return self;
-}
-}   // namespace f4m_142420680
-
-// @f4 0x1424206c0
-// Scaleform::Render::DDS::FileReader::`scalar deleting destructor'
-namespace f4m_1424206d0 {
-extern void* DAT_142f1a740[];
-void FreeDefaultAlignedAllocation(void* apMemory);
-
-void** DDS_FileReader_scalar_deleting_destructor(void** apThis, unsigned int auiFlags)
-{
-	*apThis = DAT_142f1a740;
-	if (auiFlags & 1)
-		FreeDefaultAlignedAllocation(apThis);
-	return apThis;
-}
-}   // namespace f4m_1424206d0
-
 // @f4 0x142420740
 // Scaleform::Render::DDS::DDSDescr::CalcShifts   dds_imagereader.cpp:121
 namespace f4m_142420750 {

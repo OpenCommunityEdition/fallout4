@@ -3,62 +3,6 @@
 #include <stdint.h>
 #include <new>
 
-// @f4 0x141c52d40
-// NiTCBPosKey::RegisterLoader   nitcbposkey.cpp:20
-namespace f4m_141c52d50 {
-typedef void (*Handler)();
-
-extern char bRegistered;
-extern char DAT_145c0b7e9;
-extern Handler DAT_145c0aaa8;
-extern Handler DAT_145c0b5e8;
-extern Handler DAT_145c0b168;
-extern Handler DAT_145c0b288;
-extern Handler DAT_145c0b3a8;
-extern Handler DAT_145c0abc8;
-extern Handler DAT_145c0ace8;
-extern Handler DAT_145c0ae08;
-extern Handler DAT_145c0af28;
-extern Handler DAT_145c0b048;
-extern Handler DAT_145c0b708;
-extern Handler DAT_145c0b4c8;
-
-void NiTCBPosKey_CreateFromStream();
-void NiTCBPosKey_SaveToStream();
-void NiTCBPosKey_Copy();
-void NiTCBPosKey_CreateArray();
-void NiTCBPosKey_DeleteArray();
-void NiTCBPosKey_ComputeMaxCurvature();
-void NiTCBPosKey_Interpolate();
-void NiTCBPosKey_InterpolateD1();
-void NiTCBPosKey_InterpolateD2();
-void NiTCBPosKey_Equal();
-void NiTCBPosKey_FillDerivedVals();
-void NiTCBPosKey_Insert();
-
-int NiTCBPosKey_RegisterLoader()
-{
-    if (bRegistered) {
-        return 0;
-    }
-    bRegistered = 1;
-    DAT_145c0b7e9 = 0x4c;
-    DAT_145c0aaa8 = NiTCBPosKey_CreateFromStream;
-    DAT_145c0b5e8 = NiTCBPosKey_SaveToStream;
-    DAT_145c0b168 = NiTCBPosKey_Copy;
-    DAT_145c0b288 = NiTCBPosKey_CreateArray;
-    DAT_145c0b3a8 = NiTCBPosKey_DeleteArray;
-    DAT_145c0abc8 = NiTCBPosKey_ComputeMaxCurvature;
-    DAT_145c0ace8 = NiTCBPosKey_Interpolate;
-    DAT_145c0ae08 = NiTCBPosKey_InterpolateD1;
-    DAT_145c0af28 = NiTCBPosKey_InterpolateD2;
-    DAT_145c0b048 = NiTCBPosKey_Equal;
-    DAT_145c0b708 = NiTCBPosKey_FillDerivedVals;
-    DAT_145c0b4c8 = NiTCBPosKey_Insert;
-    return 1;
-}
-}   // namespace f4m_141c52d50
-
 // @f4 0x141c52e10
 // NiTCBPosKey::RegisterSupportedFunctions   nitcbposkey.cpp:25
 namespace f4m_141c52e20 {
@@ -209,64 +153,6 @@ uint64_t NiTCBPosKey_SaveBinary(uint64_t arg1, uint64_t arg2)
     return callResult4;
 }
 }   // namespace f4m_141c53150
-
-// @f4 0x141c531d0
-// NiTCBPosKey::Copy   nitcbposkey.cpp:55
-namespace f4m_141c531e0 {
-class NiAnimationKey;
-struct TCBPositionKeyData
-{
-    TCBPositionKeyData& operator=(const TCBPositionKeyData& other)
-    {
-        time = other.time;
-        positionX = other.positionX;
-        positionY = other.positionY;
-        positionZ = other.positionZ;
-        tension = other.tension;
-        continuity = other.continuity;
-        bias = other.bias;
-        unk1c = other.unk1c;
-        unk20 = other.unk20;
-        unk24 = other.unk24;
-        firstCoefficientX = other.firstCoefficientX;
-        firstCoefficientY = other.firstCoefficientY;
-        firstCoefficientZ = other.firstCoefficientZ;
-        secondCoefficientX = other.secondCoefficientX;
-        secondCoefficientY = other.secondCoefficientY;
-        secondCoefficientZ = other.secondCoefficientZ;
-        thirdCoefficientX = other.thirdCoefficientX;
-        thirdCoefficientY = other.thirdCoefficientY;
-        thirdCoefficientZ = other.thirdCoefficientZ;
-        return *this;
-    }
-
-    float time;     // 0x00
-    float positionX;     // 0x04
-    float positionY;     // 0x08
-    float positionZ;     // 0x0c
-    float tension;     // 0x10
-    float continuity;     // 0x14
-    float bias;     // 0x18
-    float unk1c;     // 0x1c
-    float unk20;     // 0x20
-    float unk24;     // 0x24
-    float firstCoefficientX;     // 0x28
-    float firstCoefficientY;     // 0x2c
-    float firstCoefficientZ;     // 0x30
-    float secondCoefficientX;     // 0x34
-    float secondCoefficientY;     // 0x38
-    float secondCoefficientZ;     // 0x3c
-    float thirdCoefficientX;     // 0x40
-    float thirdCoefficientY;     // 0x44
-    float thirdCoefficientZ;     // 0x48
-};
-
-// Copy function in the table of the animation keys: assigns one position key with tension, continuity and bias to another.
-void NiTCBPosKey_Copy_2(NiAnimationKey* target, const NiAnimationKey* source)
-{
-    *reinterpret_cast<TCBPositionKeyData*>(target) = *reinterpret_cast<const TCBPositionKeyData*>(source);
-}
-}   // namespace f4m_141c531e0
 
 // @f4 0x141c532f0
 // NiTCBPosKey::DeleteArray   nitcbposkey.cpp:76

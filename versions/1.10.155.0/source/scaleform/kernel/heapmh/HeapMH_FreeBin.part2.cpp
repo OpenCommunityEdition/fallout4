@@ -33,33 +33,6 @@ unsigned __int64 RoundUpByMask(unsigned __int64 value, unsigned __int64 mask)
 }
 }   // namespace f4m_14241ccf0
 
-// @f4 0x14241ccf0
-// Scaleform::HeapMH::BinNodeMH::GetNext   heapmh_freebin.h:93
-namespace f4m_14241cd00 {
-struct Record_14241cd00
-{
-    unsigned __int64 field00;
-    unsigned __int64 taggedValue;
-};
-
-// src: reasoned - removes the low four tag bits from the stored value.
-unsigned __int64 GetValueWithoutLowTags(const Record_14241cd00* record)
-{
-    return record->taggedValue & ~15ULL;
-}
-}   // namespace f4m_14241cd00
-
-// @f4 0x14241cd00
-// Scaleform::HeapMH::BinNodeMH::GetPrev   heapmh_freebin.h:92
-namespace f4m_14241cd10 {
-// Returns the stored pointer with its low tag bits cleared, i.e. rounded down
-// to a 16-byte boundary.
-void* HeapMH_BinNodeMH_GetPrev(void* const* p)
-{
-    return (void*)((uintptr_t)*p & ~(uintptr_t)0xF);
-}
-}   // namespace f4m_14241cd10
-
 // @f4 0x14241cd10
 // Scaleform::HeapMH::BinNodeMH::GetPrevBlocks   heapmh_freebin.h:55
 namespace f4m_14241cd20 {

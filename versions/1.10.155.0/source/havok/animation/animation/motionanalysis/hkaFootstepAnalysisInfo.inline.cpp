@@ -21,6 +21,7 @@ template hkArrayBase<hkRefPtr<hkaFootstepAnalysisInfo>>::hkArrayBase();
 template hkRefPtr<hkaFootstepAnalysisInfo>::hkRefPtr(hkRefPtr<hkaFootstepAnalysisInfo> const &);
 template hkRefPtr<hkaFootstepAnalysisInfo>::hkRefPtr(hkaFootstepAnalysisInfo *);
 template hkRefPtr<hkaFootstepAnalysisInfo> & hkArrayBase<hkRefPtr<hkaFootstepAnalysisInfo>>::operator[](int);
+template hkaFootstepAnalysisInfo * hkRefPtr<hkaFootstepAnalysisInfo>::operator->() const;
 template void hkArrayBase<hkRefPtr<hkaFootstepAnalysisInfo>>::_pushBack(hkMemoryAllocator &, hkRefPtr<hkaFootstepAnalysisInfo> const &);
 template int hkArrayBase<hkRefPtr<hkaFootstepAnalysisInfo>>::getSize() const;
 template void hkArray<hkRefPtr<hkaFootstepAnalysisInfo>, hkContainerHeapAllocator>::pushBack(hkRefPtr<hkaFootstepAnalysisInfo> const &);

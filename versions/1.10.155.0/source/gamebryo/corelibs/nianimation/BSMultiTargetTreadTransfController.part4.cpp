@@ -463,45 +463,6 @@ uint16_t NamedObjectTable::BSMultiTargetTreadTransfController_GetInterpolatorInd
 }
 }   // namespace f4m_141c1af60
 
-// @f4 0x141c1b010
-// BSMultiTargetTreadTransfController::GetInterpolatorIndexFx   bsmultitargettreadtransfcontroller.cpp:273
-namespace f4m_141c1b020 {
-struct Target_141c1b020
-{
-	char pad00[0x10];
-	uint64_t key;              // 0x10
-};
-
-struct Entry_141c1b020
-{
-	char pad00[8];
-	Target_141c1b020* target;  // 0x08
-};
-
-struct Controller_141c1b020
-{
-	char pad00[0x50];
-	uint16_t count;            // 0x50
-	char pad52[6];
-	Entry_141c1b020** entries; // 0x58
-
-	uint16_t BSMultiTargetTreadTransfController_GetInterpolatorIndexFx(const uint64_t* key);
-};
-
-extern uint16_t NiInterpController_INVALID_INDEX;   // invalid index
-
-uint16_t Controller_141c1b020::BSMultiTargetTreadTransfController_GetInterpolatorIndexFx(const uint64_t* key)
-{
-	for (uint16_t i = 0; (int)i < (int)count; ++i)
-	{
-		Target_141c1b020* t = entries[i]->target;
-		if (t && t->key == *key)
-			return i;
-	}
-	return NiInterpController_INVALID_INDEX;
-}
-}   // namespace f4m_141c1b020
-
 // @f4 0x141c1b070
 // BSMultiTargetTreadTransfController::GetInterpolator   bsmultitargettreadtransfcontroller.cpp:291
 namespace f4m_141c1b080 {

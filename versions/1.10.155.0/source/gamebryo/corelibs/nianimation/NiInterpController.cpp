@@ -3,7 +3,7 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
 
-const char * NiInterpController::GetCtlrID() {
+const char *NiInterpController::GetCtlrID() {
     return 0;
 }
 

@@ -257,35 +257,6 @@ void* BSDistantTreeShaderProperty_scalar_deleting_destructor(PropertyObject_1428
 }
 }   // namespace f4m_1428892a0
 
-// @f4 0x142889330
-// BSDistantTreeShaderProperty::GetBaseTexture   bsdistanttreeshaderproperty.h:49
-namespace f4m_142889340 {
-class BSDistantTreeShaderProperty;
-
-void *BSDistantTreeShaderProperty_GetBaseTexture(const BSDistantTreeShaderProperty *property)
-{
-    return *reinterpret_cast<void *const *>(reinterpret_cast<const char *>(property) + 0x78);
-}
-}   // namespace f4m_142889340
-
-// @f4 0x142889350
-// BSDistantTreeShaderProperty::GetTexture   bsdistanttreeshaderproperty.h:52
-namespace f4m_142889360 {
-struct Object_142889360
-{
-    void* BSDistantTreeShaderProperty_GetTexture(uint32_t index) const;
-
-    uint8_t unk00[0x78];
-    void* items[1]; // 0x78
-};
-
-// Returns the item at the index.
-void* Object_142889360::BSDistantTreeShaderProperty_GetTexture(uint32_t index) const
-{
-    return items[index];
-}
-}   // namespace f4m_142889360
-
 // @f4 0x142b4e320
 // `dynamic initializer for 'BSDistantTreeShaderProperty::ms_RTTI''   bsdistanttreeshaderproperty.cpp:22
 namespace f4m_142b4e330 {

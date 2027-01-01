@@ -30,6 +30,14 @@ RegisterComponentAccessFunction::RegisterComponentAccessFunction(unsigned char a
     pComponentAccessFuncA[aeFormType] = apfnFunc;
 }
 
+namespace {
+
+ObjectFactoryVisitor::ObjectFactoryVisitor(IFormFactory::IFactoryVisitor &arVisitor) : rVisitor(arVisitor) {}
+
+ObjectTypeFinder::ObjectTypeFinder(OBJECT_TYPE aeType) : eType(aeType), pFactory(0) {}
+
+}  // namespace
+
 IFormFactory::~IFormFactory() {}
 
 IFormFactory::IFactoryVisitor::~IFactoryVisitor() {}

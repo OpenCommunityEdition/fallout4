@@ -1,10 +1,14 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Renderer2DImpl.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace Render { struct __declspec(dllexport) ToleranceParams; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) MeshKeyManager; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) TessBase; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) VertexPath; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) TreeCacheRoot; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) TreeCacheNode; } }
-namespace Scaleform { namespace Render { class __declspec(dllexport) MeshKeyManager; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) Viewport; } }
 namespace Scaleform { namespace Render { namespace ContextImpl { class __declspec(dllexport) RenderNotify; } } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) Renderer2DImpl; } }
 
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_hash.h"
@@ -20,8 +24,19 @@ namespace Scaleform { namespace Render { namespace ContextImpl { class __declspe
 #include "scaleform/render/render_meshkey.h"
 #include "scaleform/render/render_primitive.h"
 #include "scaleform/render/render_tessdefs.h"
+#include "scaleform/render/render_toleranceparams.h"
 #include "scaleform/render/render_treecachenode.h"
+#include "scaleform/render/render_treenode.h"
 #include "scaleform/render/render_types2d.h"
+#include "scaleform/render/render_viewport.h"
+#include "scaleform/render/renderer2dimpl.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template Scaleform::Render::ArrayPaged<Scaleform::Render::PathBasic, 2, 4>::ArrayPaged(Scaleform::Render::LinearHeap *);
 template Scaleform::Render::ArrayPaged<Scaleform::Render::VertexBasic, 4, 16>::ArrayPaged(Scaleform::Render::LinearHeap *);
@@ -54,6 +69,8 @@ template Scaleform::RefCountBase<Scaleform::Render::MeshKeyManager, 65>::~RefCou
 template Scaleform::RefCountBase<Scaleform::Render::PrimitiveFillManager, 71>::~RefCountBase();
 template Scaleform::Ptr<Scaleform::Render::GlyphCache> const & Scaleform::Ptr<Scaleform::Render::GlyphCache>::operator=(Scaleform::Render::GlyphCache &);
 template Scaleform::Ptr<Scaleform::Render::MeshKeyManager> const & Scaleform::Ptr<Scaleform::Render::MeshKeyManager>::operator=(Scaleform::Render::MeshKeyManager &);
+template Scaleform::Render::GlyphCache * Scaleform::Ptr<Scaleform::Render::GlyphCache>::operator->() const;
+template Scaleform::Render::MeshKeyManager * Scaleform::Ptr<Scaleform::Render::MeshKeyManager>::operator->() const;
 template Scaleform::Render::VertexBasic const & Scaleform::Render::ArrayPaged<Scaleform::Render::VertexBasic, 4, 16>::Back() const;
 template void Scaleform::HashsetCachedEntry<Scaleform::Render::GradientImage *, Scaleform::Render::GradientImage::PtrHashFunctor>::Clear();
 template void Scaleform::HashsetCachedEntry<Scaleform::Render::PrimitiveFill *, Scaleform::Render::PrimitiveFill::PtrHashFunctor>::Clear();
@@ -63,6 +80,7 @@ template Scaleform::HashsetCachedEntry<Scaleform::Render::PrimitiveFill *, Scale
 template void Scaleform::HashsetCachedEntry<Scaleform::Render::GradientImage *, Scaleform::Render::GradientImage::PtrHashFunctor>::Free();
 template void Scaleform::HashsetCachedEntry<Scaleform::Render::PrimitiveFill *, Scaleform::Render::PrimitiveFill::PtrHashFunctor>::Free();
 template Scaleform::Render::ComplexMesh::UpdateNode * Scaleform::List<Scaleform::Render::ComplexMesh::UpdateNode, Scaleform::Render::ComplexMesh::UpdateNode>::GetFirst();
+template struct Emit<bool (Scaleform::Render::TreeRoot::NodeData::*)() const, &Scaleform::Render::TreeRoot::NodeData::HasViewport>;
 template bool Scaleform::Render::Rect<int>::Intersects(Scaleform::Render::Rect<int> const &) const;
 template bool Scaleform::HashsetCachedEntry<Scaleform::Render::GradientImage *, Scaleform::Render::GradientImage::PtrHashFunctor>::IsEmpty() const;
 template bool Scaleform::HashsetCachedEntry<Scaleform::Render::PrimitiveFill *, Scaleform::Render::PrimitiveFill::PtrHashFunctor>::IsEmpty() const;

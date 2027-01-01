@@ -3,4 +3,5 @@
 #include "havok/source/behavior/behavior/driver/docking/target/hkbdockingtarget.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
+template hkbDockingTarget * hkRefPtr<hkbDockingTarget>::operator->() const;
 template hkbDockingTarget * hkRefPtr<hkbDockingTarget>::val() const;

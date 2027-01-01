@@ -3347,49 +3347,6 @@ void Scaleform_ArrayLH_dtor(int64_t *argument1)
 }
 }   // namespace f4m_142134630
 
-// @f4 0x142134880
-// Scaleform::Render::JPEG::ExtraData::~ExtraData   jpeg_imagefile.h:100
-namespace f4m_142134890 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x8];
-    void* m10; // +0x10
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object2* Scaleform_Memory_pGlobalHeap;
-extern unsigned char DAT_142eba320[];
-void Scaleform_RefCountImplCore_dtor(void*);
-
-void JPEG_ExtraData_dtor(Object* apArg1)
-{
-    void* value = apArg1->m10;
-    apArg1->m0 = DAT_142eba320;
-    Scaleform_Memory_pGlobalHeap->vf12(value);
-    Scaleform_RefCountImplCore_dtor(apArg1);
-}
-}   // namespace f4m_142134890
-
 // @f4 0x142134900
 // Scaleform::GFx::ImageFileInfo::~ImageFileInfo
 namespace f4m_142134910 {
@@ -3467,49 +3424,6 @@ void GFx_SubImageResourceInfo_dtor(Object* apArg1)
     Scaleform_RefCountNTSImplCore_dtor(apArg1);
 }
 }   // namespace f4m_142134a00
-
-// @f4 0x142134a40
-// Scaleform::Render::JPEG::TablesHeader::~TablesHeader
-namespace f4m_142134a50 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x8];
-    void* m10; // +0x10
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object2* Scaleform_Memory_pGlobalHeap;
-extern unsigned char DAT_142eba320[];
-void Scaleform_RefCountImplCore_dtor(void*);
-
-void JPEG_TablesHeader_dtor(Object* apArg1)
-{
-    void* value = apArg1->m10;
-    apArg1->m0 = DAT_142eba320;
-    Scaleform_Memory_pGlobalHeap->vf12(value);
-    Scaleform_RefCountImplCore_dtor(apArg1);
-}
-}   // namespace f4m_142134a50
 
 // @f4 0x142134ab0
 // Scaleform::GFx::TextureGlyphData::~TextureGlyphData
@@ -3593,54 +3507,6 @@ UnkObject *GFx_ExecuteTag_scalar_deleting_destructor(UnkObject *object, unsigned
     return object;
 }
 }   // namespace f4m_1421350b0
-
-// @f4 0x1421350d0
-// Scaleform::Render::JPEG::ExtraData::`scalar deleting destructor'
-namespace f4m_1421350e0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x8];
-    void* m10; // +0x10
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object2* Scaleform_Memory_pGlobalHeap;
-extern unsigned char DAT_142eba320[];
-void Scaleform_RefCountImplCore_dtor(void*);
-
-void* JPEG_ExtraData_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    void* value = apArg1->m10;
-    apArg1->m0 = DAT_142eba320;
-    Scaleform_Memory_pGlobalHeap->vf12(value);
-    Scaleform_RefCountImplCore_dtor(apArg1);
-    if ((apArg2 & 1) != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1421350e0
 
 // @f4 0x142135180
 // Scaleform::GFx::GFxInitImportActions::`scalar deleting destructor'
@@ -4075,54 +3941,6 @@ void* GFx_SubImageResourceInfo_scalar_deleting_destructor(Object* apArg1, int ap
     return apArg1;
 }
 }   // namespace f4m_1421353d0
-
-// @f4 0x142135460
-// Scaleform::Render::JPEG::TablesHeader::`scalar deleting destructor'
-namespace f4m_142135470 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x8];
-    void* m10; // +0x10
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object2* Scaleform_Memory_pGlobalHeap;
-extern unsigned char DAT_142eba320[];
-void Scaleform_RefCountImplCore_dtor(void*);
-
-void* JPEG_TablesHeader_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    void* value = apArg1->m10;
-    apArg1->m0 = DAT_142eba320;
-    Scaleform_Memory_pGlobalHeap->vf12(value);
-    Scaleform_RefCountImplCore_dtor(apArg1);
-    if ((apArg2 & 1) != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_142135470
 
 // @f4 0x142135510
 // Scaleform::GFx::TextureGlyphData::`scalar deleting destructor'

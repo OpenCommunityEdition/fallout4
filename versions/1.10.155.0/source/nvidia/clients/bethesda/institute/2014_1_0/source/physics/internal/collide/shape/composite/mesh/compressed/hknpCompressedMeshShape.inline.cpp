@@ -16,7 +16,8 @@
 #include "havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternals.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
 #ifdef BETAVERSION
-#include "havok/common/base/math/header/hkmathheaderenums.h"
+#include <xmmintrin.h>
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/geometry/internal/datastructures/simdtree/hkcdsimdtree.h"
 #include "havok/source/common/base/container/array/hkarray.h"
@@ -51,6 +52,12 @@ template void hkArrayUtil::constructWithCopy<hkcdDynamicTree::Tree<hkcdDynamicTr
 template void hkArrayUtil::constructWithCopy<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::SubTree>(hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::SubTree *, int, hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::SubTree const &, hkTrait::TraitBool<0>);
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
+int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
+unsigned int (*phkMath_max2_unsigned_int_unsigned_int)(unsigned int, unsigned int) = &hkMath::max2<unsigned int, unsigned int>;
 template void hkArrayUtil::constructWithCopy<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::VertexMap>(hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::VertexMap *, int, hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::VertexMap const &, hkTrait::TraitBool<0>);
 template void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::copyTo<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::DynamicTree>(hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::DynamicTree &) const;
 template void hkArrayUtil::destruct<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::DynamicTree *>(hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::DynamicTree **, int, hkTrait::TraitBool<1>);
@@ -74,5 +81,4 @@ template hkSimdFloat32 const hkSimdFloat32::getConstant<6>();
 template hkSimdFloat32 const hkSimdFloat32::getConstant<10>();
 template hkSimdFloat32 const hkSimdFloat32::getConstant<20>();
 template hkVector4f const & hkVector4f::getConstant<33>();
-template hkVector4ComparisonMask::Mask hkVector4fComparison::getMask<1>() const;
 #endif

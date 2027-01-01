@@ -111,28 +111,6 @@ void NiStepRotKey_Copy(uint32_t *argument1,uint32_t *argument2)
 }
 }   // namespace f4m_141c51d00
 
-// @f4 0x141c51df0
-// NiStepRotKey::DeleteArray   nisteprotkey.cpp:57
-namespace f4m_141c51e00 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void NiStepRotKey_DeleteArray(void* apArg1)
-{
-    if (apArg1 != 0)
-    {
-        void* rbx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) - 4);
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, rbx, 0);
-    }
-}
-}   // namespace f4m_141c51e00
-
 // @f4 0x141c520e0
 // NiStepRotKey::FillDerivedVals   nisteprotkey.cpp:37
 namespace f4m_141c520f0 {

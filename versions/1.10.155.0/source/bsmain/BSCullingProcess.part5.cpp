@@ -3333,68 +3333,6 @@ void* BSCullingProcess_scalar_deleting_destructor(BSCullingProcess* object, uint
 }
 }   // namespace f4m_141cd0550
 
-// @f4 0x141cd05e0
-// CullingJob::BatchCull::`scalar deleting destructor'
-namespace f4m_141cd05f0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void CullingJob_BatchCull_dtor(void*, int);
-
-void* CullingJob_BatchCull_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    CullingJob_BatchCull_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141cd05f0
-
-// @f4 0x141cd0640
-// CullingJob::BatchCull::BatchParam::`scalar deleting destructor'
-namespace f4m_141cd0650 {
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-	volatile long m_uiRefCount;
-};
-
-struct Object
-{
-	char pad00[0x18];
-	NiRefObject* p18;
-};
-
-
-Object* BatchCull_BatchParam_scalar_deleting_destructor(Object* apThis, unsigned int auiFlags)
-{
-	if (NiRefObject* p18 = apThis->p18)
-	{
-		if (_InterlockedDecrement(&p18->m_uiRefCount) == 0)
-			p18->DeleteThis();
-	}
-	if (auiFlags & 1)
-	{
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		DAT_1438cc980.Deallocate(apThis, false);
-	}
-	return apThis;
-}
-}   // namespace f4m_141cd0650
-
 // @f4 0x141cd06b0
 // `anonymous namespace'::CullerArenaScrapHeap::`scalar deleting destructor'
 namespace f4m_141cd06c0 {

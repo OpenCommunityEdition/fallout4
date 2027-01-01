@@ -14,8 +14,6 @@
 "?getBoneIndexFromTrackIdx@hkbGeneratorPartitionInfo@f4m_141872a00@@QEBAFAEBVhkaSkeleton@2@F@Z": "?getBoneIndexFromTrackIdx@hkbGeneratorPartitionInfo@@QEBAFAEBVhkaSkeleton@@F@Z",
 "?getPartitionPair@hkaMirroredSkeleton@f4m_141872770@@QEBAFF@Z": "?getPartitionPair@hkaMirroredSkeleton@@QEBAFF@Z",
 "?hkBitFieldBase_countOnes@f4m_1418728c0@@YA_K_KI@Z": "?countOnes@?$hkBitFieldBase@U?$hkBitFieldStorage@V?$hkArray@IUhkContainerHeapAllocator@@@@@@@@SAHPEBIH@Z",
-"?hkBitFieldImpl_inplaceBitwiseOp@f4m_141872e30@@YAXPEAUBitFieldWords@1@PEBU21@P6AIII@Z@Z": "hkBitFieldImpl::inplaceBitwiseOp<hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> >,hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> >,unsigned int (__cdecl*)(unsigned int,unsigned int)>",
-"?hkBitFieldImpl_inplaceBitwiseOp_2@f4m_141872e90@@YAXPEAUBitFieldWords@1@PEBU21@P6AIII@Z@Z": "hkBitFieldImpl::inplaceBitwiseOp<hkBitFieldStorage<hkLocalArray<unsigned int> >,hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> >,unsigned int (__cdecl*)(unsigned int,unsigned int)>",
 "?hkString_memCpy@f4m_1418724d0@@YAX_K00@Z": "?memCpy@hkString@@YAXPEAXPEBXH@Z",
 "?hkString_memSet@f4m_141872490@@YAXPEAXHH@Z": "?memSet@hkString@@YAXPEAXHH@Z",
 "?hkbGeneratorPartitionInfo_ctor@f4m_1418724d0@@YA_J_J0@Z": "??0hkbGeneratorPartitionInfo@@AEAA@AEBV0@@Z",

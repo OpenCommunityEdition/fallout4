@@ -22,6 +22,8 @@ template BSTArrayConstIterator<BSTEventSink<OnCompanionDisconnected::Event> *>::
 template BSTArrayIterator<BSTEventSink<OnCompanionDisconnected::Event> *>::~BSTArrayIterator();
 template bool BSTArrayConstIterator<BSTEventSink<OnCompanionDisconnected::Event> *>::operator!=(BSTArrayConstIterator<BSTEventSink<OnCompanionDisconnected::Event> *> const &) const;
 template BSTEventSink<OnCompanionDisconnected::Event> *const & BSTArray<BSTEventSink<OnCompanionDisconnected::Event> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<OnCompanionDisconnected::Event> *& BSTArrayIterator<BSTEventSink<OnCompanionDisconnected::Event> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<OnCompanionDisconnected::Event> *> & BSTArrayIterator<BSTEventSink<OnCompanionDisconnected::Event> *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<OnCompanionDisconnected::Event> *, BSTEventSink<OnCompanionDisconnected::Event> *>::operator()(BSTEventSink<OnCompanionDisconnected::Event> *const &, BSTEventSink<OnCompanionDisconnected::Event> *const &) const;
 template unsigned int BSTArray<BSTEventSink<OnCompanionDisconnected::Event> *, BSTArrayHeapAllocator>::Add(BSTEventSink<OnCompanionDisconnected::Event> *const &);
 template unsigned int BSTArray<BSTEventSink<OnCompanionDisconnected::Event> *, BSTArrayHeapAllocator>::AddUninitialized();

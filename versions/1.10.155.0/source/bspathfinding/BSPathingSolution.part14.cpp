@@ -1754,28 +1754,6 @@ void NiCamera::BSTArray_Clear_2(bool enable)
 }
 }   // namespace f4m_1424a3440
 
-// @f4 0x1424a36f0
-// BSPathingSolution::GetFirstNode   bspathingsolution.h:600
-namespace f4m_1424a3700 {
-struct FUN_1424a3700_Struct
-{
-    uint8_t unk00[0x90];
-    uint64_t unk90;
-    uint8_t unk98[0x08];
-    uint32_t unka0;
-};
-
-extern "C" uint64_t BSPathingSolution_GetFirstNode(FUN_1424a3700_Struct* self)
-{
-    if (self->unka0 == 0)
-    {
-        return 0;
-    }
-
-    return self->unk90;
-}
-}   // namespace f4m_1424a3700
-
 // @f4 0x1424a3730
 // BSPathingSolution::GetLastNode   bspathingsolution.h:609
 namespace f4m_1424a3740 {

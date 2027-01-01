@@ -1,4 +1,12 @@
+#include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
+#include "game/ai/camera/worldcameramode.h"
+#include "game/ai/camera/worldcameramode.local.h"
+#include "gamebryo/corelibs/nimain/ninode.h"
+#include "shared/formcomponents/tesform.h"
+#include "shared/tesforms/world/tesworldspace.h"
+
+extern SettingT<INISettingCollection> sWorldDefaultWorldSpace_G;
 
 SettingT<INISettingCollection> sWorldDefaultWorldSpace_G("sWorldDefaultWorldSpace:Camera", "Commonwealth");
 SettingT<INISettingCollection> sMapCloudNIF("sMapCloudNIF:Camera", "Meshes\\Sky\\SkyrimWorldMapCloudBank.nif");
@@ -18,3 +26,17 @@ SettingT<INISettingCollection> fWorldCameraFocalDepth("fWorldCameraFocalDepth:Ca
 SettingT<INISettingCollection> fWorldCameraMaximumDepthBlur("fWorldCameraMaximumDepthBlur:Camera", 0.45f);
 SettingT<INISettingCollection> fWorldCameraDepthBlurScale("fWorldCameraDepthBlurScale:Camera", 0.3f);
 SettingT<INISettingCollection> fWorldCameraNearDepthBlurScale("fWorldCameraNearDepthBlurScale:Camera", 4.0f);
+
+namespace {
+
+MoveMapRefFunctor::MoveMapRefFunctor(NiNode *apDestination) : pDest(apDestination) {}
+
+CullCellNodeFunctor::CullCellNodeFunctor(bool abCull) {
+    bCull = abCull;
+}
+
+}  // namespace
+
+TESWorldSpace *WorldCameraMode::GetDefaultWorld() {
+    return static_cast<TESWorldSpace *>(TESForm::GetFormByEditorID(sWorldDefaultWorldSpace_G.String()));
+}

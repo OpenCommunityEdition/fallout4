@@ -55,37 +55,6 @@ uint32_t NiStepBoolKey_RegisterLoader()
 }
 }   // namespace f4m_141c4fef0
 
-// @f4 0x141c4ffa0
-// NiStepBoolKey::RegisterSupportedFunctions   nistepboolkey.cpp:28
-namespace f4m_141c4ffb0 {
-extern "C" {
-void NiStepBoolKey_Interpolate_2(void);
-void NiStepBoolKey_Equal(void);
-void NiStepBoolKey_FillDerivedVals(void);
-void NiStepBoolKey_Insert(void);
-extern void* NiAnimationKey_ms_interps[];
-extern void* NiAnimationKey_ms_curves[];
-extern void* NiAnimationKey_ms_equals[];
-extern void* NiAnimationKey_ms_interpd1s[];
-extern void* NiAnimationKey_ms_fillderived[];
-extern void* NiAnimationKey_ms_interpd2s[];
-extern void* NiAnimationKey_ms_inserts[];
-}
-
-// Registers handler slot callbacks in global dispatch tables.
-// src: reasoned name
-void RegisterHandlerSlot_141c4ffb0(int a, int b) {
-    intptr_t idx = (intptr_t)a * 6 + b;
-    NiAnimationKey_ms_interps[idx] = (void*)&NiStepBoolKey_Interpolate_2;
-    NiAnimationKey_ms_curves[idx] = 0;
-    NiAnimationKey_ms_equals[idx] = (void*)&NiStepBoolKey_Equal;
-    NiAnimationKey_ms_interpd1s[idx] = 0;
-    NiAnimationKey_ms_fillderived[idx] = (void*)&NiStepBoolKey_FillDerivedVals;
-    NiAnimationKey_ms_interpd2s[idx] = 0;
-    NiAnimationKey_ms_inserts[idx] = (void*)&NiStepBoolKey_Insert;
-}
-}   // namespace f4m_141c4ffb0
-
 // @f4 0x141c50120
 // NiStepBoolKey::SaveToStream   nistepboolkey.cpp:132
 namespace f4m_141c50130 {

@@ -1,15 +1,29 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSShader.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace BSGraphics { class __declspec(dllexport) Renderer; }
+
+#include "bscore/bsthashmap.h"
 #include "bscore/bsthashmaputils.h"
 #include "bscore/bstscattertable.h"
+#include "bsgraphics/bsgraphicsrenderer.h"
 #include "bsgraphics/win32/bsgraphicsrenderer_win32.h"
 #include "bsshader/bsshadertechniqueidmap.h"
 
+template void BSTHashMapBase<BSTHashMapTraits<unsigned int, BSGraphics::ComputeShader *, BSShaderTechniqueIDMap::MapPolicy<unsigned int, BSGraphics::ComputeShader *>>>::ClearEach<BSContainer::HashMapDeleter<unsigned int, BSGraphics::ComputeShader *>>(BSContainer::HashMapDeleter<unsigned int, BSGraphics::ComputeShader *> &, bool);
+template void BSTHashMapBase<BSTHashMapTraits<unsigned int, BSGraphics::DomainShader *, BSShaderTechniqueIDMap::MapPolicy<unsigned int, BSGraphics::DomainShader *>>>::ClearEach<BSContainer::HashMapDeleter<unsigned int, BSGraphics::DomainShader *>>(BSContainer::HashMapDeleter<unsigned int, BSGraphics::DomainShader *> &, bool);
+template void BSTHashMapBase<BSTHashMapTraits<unsigned int, BSGraphics::HullShader *, BSShaderTechniqueIDMap::MapPolicy<unsigned int, BSGraphics::HullShader *>>>::ClearEach<BSContainer::HashMapDeleter<unsigned int, BSGraphics::HullShader *>>(BSContainer::HashMapDeleter<unsigned int, BSGraphics::HullShader *> &, bool);
+template void BSTHashMapBase<BSTHashMapTraits<unsigned int, BSGraphics::PixelShader *, BSShaderTechniqueIDMap::MapPolicy<unsigned int, BSGraphics::PixelShader *>>>::ClearEach<BSContainer::HashMapDeleter<unsigned int, BSGraphics::PixelShader *>>(BSContainer::HashMapDeleter<unsigned int, BSGraphics::PixelShader *> &, bool);
+template void BSTHashMapBase<BSTHashMapTraits<unsigned int, BSGraphics::VertexShader *, BSShaderTechniqueIDMap::MapPolicy<unsigned int, BSGraphics::VertexShader *>>>::ClearEach<BSContainer::HashMapDeleter<unsigned int, BSGraphics::VertexShader *>>(BSContainer::HashMapDeleter<unsigned int, BSGraphics::VertexShader *> &, bool);
 template void BSTScatterTableBase<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::ComputeShader *>>::ClearEachImpl<BSContainer::HashMapDeleter<unsigned int, BSGraphics::ComputeShader *>>(BSContainer::HashMapDeleter<unsigned int, BSGraphics::ComputeShader *> &, bool);
 template void BSTScatterTableBase<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::DomainShader *>>::ClearEachImpl<BSContainer::HashMapDeleter<unsigned int, BSGraphics::DomainShader *>>(BSContainer::HashMapDeleter<unsigned int, BSGraphics::DomainShader *> &, bool);
 template void BSTScatterTableBase<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::HullShader *>>::ClearEachImpl<BSContainer::HashMapDeleter<unsigned int, BSGraphics::HullShader *>>(BSContainer::HashMapDeleter<unsigned int, BSGraphics::HullShader *> &, bool);
 template void BSTScatterTableBase<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::PixelShader *>>::ClearEachImpl<BSContainer::HashMapDeleter<unsigned int, BSGraphics::PixelShader *>>(BSContainer::HashMapDeleter<unsigned int, BSGraphics::PixelShader *> &, bool);
 template void BSTScatterTableBase<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::VertexShader *>>::ClearEachImpl<BSContainer::HashMapDeleter<unsigned int, BSGraphics::VertexShader *>>(BSContainer::HashMapDeleter<unsigned int, BSGraphics::VertexShader *> &, bool);
+template void BSContainer::ClearHashMap<BSTHashMapTraits<unsigned int, BSGraphics::ComputeShader *, BSShaderTechniqueIDMap::MapPolicy<unsigned int, BSGraphics::ComputeShader *>>>(BSTHashMapBase<BSTHashMapTraits<unsigned int, BSGraphics::ComputeShader *, BSShaderTechniqueIDMap::MapPolicy<unsigned int, BSGraphics::ComputeShader *>>> &, bool);
+template void BSContainer::ClearHashMap<BSTHashMapTraits<unsigned int, BSGraphics::DomainShader *, BSShaderTechniqueIDMap::MapPolicy<unsigned int, BSGraphics::DomainShader *>>>(BSTHashMapBase<BSTHashMapTraits<unsigned int, BSGraphics::DomainShader *, BSShaderTechniqueIDMap::MapPolicy<unsigned int, BSGraphics::DomainShader *>>> &, bool);
+template void BSContainer::ClearHashMap<BSTHashMapTraits<unsigned int, BSGraphics::HullShader *, BSShaderTechniqueIDMap::MapPolicy<unsigned int, BSGraphics::HullShader *>>>(BSTHashMapBase<BSTHashMapTraits<unsigned int, BSGraphics::HullShader *, BSShaderTechniqueIDMap::MapPolicy<unsigned int, BSGraphics::HullShader *>>> &, bool);
+template void BSContainer::ClearHashMap<BSTHashMapTraits<unsigned int, BSGraphics::PixelShader *, BSShaderTechniqueIDMap::MapPolicy<unsigned int, BSGraphics::PixelShader *>>>(BSTHashMapBase<BSTHashMapTraits<unsigned int, BSGraphics::PixelShader *, BSShaderTechniqueIDMap::MapPolicy<unsigned int, BSGraphics::PixelShader *>>> &, bool);
+template void BSContainer::ClearHashMap<BSTHashMapTraits<unsigned int, BSGraphics::VertexShader *, BSShaderTechniqueIDMap::MapPolicy<unsigned int, BSGraphics::VertexShader *>>>(BSTHashMapBase<BSTHashMapTraits<unsigned int, BSGraphics::VertexShader *, BSShaderTechniqueIDMap::MapPolicy<unsigned int, BSGraphics::VertexShader *>>> &, bool);
 template bool BSTScatterTableKernel<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::ComputeShader *>>::GetAt<BSGraphics::ComputeShader *>(BSTScatterTableEntry<unsigned int, BSGraphics::ComputeShader *, BSShaderTechniqueIDMap::StoragePolicy> const *, unsigned int, unsigned int const &, BSGraphics::ComputeShader *&) const;
 template void BSTScatterTableBase<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::ComputeShader *>>::KillTable<void (unsigned int const &, BSGraphics::ComputeShader *const &)>(void (&)(unsigned int const &, BSGraphics::ComputeShader *const &), bool);
 template void BSTScatterTableBase<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::PixelShader *>>::KillTable<void (unsigned int const &, BSGraphics::PixelShader *const &)>(void (&)(unsigned int const &, BSGraphics::PixelShader *const &), bool);
@@ -22,6 +36,16 @@ template bool BSTScatterTableBase<BSShaderTechniqueIDMap::Traits<unsigned int, B
 template bool BSTScatterTableBase<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::HullShader *>>::SetAtImpl<BSTScatterTableKernel<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::HullShader *>>::NoOpPreviousValueFunctor>(unsigned int const &, BSGraphics::HullShader *const &, BSTScatterTableKernel<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::HullShader *>>::NoOpPreviousValueFunctor &);
 template bool BSTScatterTableBase<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::PixelShader *>>::SetAtImpl<BSTScatterTableKernel<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::PixelShader *>>::NoOpPreviousValueFunctor>(unsigned int const &, BSGraphics::PixelShader *const &, BSTScatterTableKernel<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::PixelShader *>>::NoOpPreviousValueFunctor &);
 template bool BSTScatterTableBase<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::VertexShader *>>::SetAtImpl<BSTScatterTableKernel<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::VertexShader *>>::NoOpPreviousValueFunctor>(unsigned int const &, BSGraphics::VertexShader *const &, BSTScatterTableKernel<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::VertexShader *>>::NoOpPreviousValueFunctor &);
+template BSTHashMap<unsigned int, BSGraphics::ComputeShader *, BSShaderTechniqueIDMap::MapPolicy>::BSTHashMap();
+template BSTHashMap<unsigned int, BSGraphics::DomainShader *, BSShaderTechniqueIDMap::MapPolicy>::BSTHashMap();
+template BSTHashMap<unsigned int, BSGraphics::HullShader *, BSShaderTechniqueIDMap::MapPolicy>::BSTHashMap();
+template BSTHashMap<unsigned int, BSGraphics::PixelShader *, BSShaderTechniqueIDMap::MapPolicy>::BSTHashMap();
+template BSTHashMap<unsigned int, BSGraphics::VertexShader *, BSShaderTechniqueIDMap::MapPolicy>::BSTHashMap();
+template BSTHashMapBase<BSTHashMapTraits<unsigned int, BSGraphics::ComputeShader *, BSShaderTechniqueIDMap::MapPolicy<unsigned int, BSGraphics::ComputeShader *>>>::BSTHashMapBase();
+template BSTHashMapBase<BSTHashMapTraits<unsigned int, BSGraphics::DomainShader *, BSShaderTechniqueIDMap::MapPolicy<unsigned int, BSGraphics::DomainShader *>>>::BSTHashMapBase();
+template BSTHashMapBase<BSTHashMapTraits<unsigned int, BSGraphics::HullShader *, BSShaderTechniqueIDMap::MapPolicy<unsigned int, BSGraphics::HullShader *>>>::BSTHashMapBase();
+template BSTHashMapBase<BSTHashMapTraits<unsigned int, BSGraphics::PixelShader *, BSShaderTechniqueIDMap::MapPolicy<unsigned int, BSGraphics::PixelShader *>>>::BSTHashMapBase();
+template BSTHashMapBase<BSTHashMapTraits<unsigned int, BSGraphics::VertexShader *, BSShaderTechniqueIDMap::MapPolicy<unsigned int, BSGraphics::VertexShader *>>>::BSTHashMapBase();
 template BSTScatterTableBase<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::ComputeShader *>>::BSTScatterTableBase();
 template BSTScatterTableBase<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::DomainShader *>>::BSTScatterTableBase();
 template BSTScatterTableBase<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::HullShader *>>::BSTScatterTableBase();
@@ -52,6 +76,16 @@ template BSShaderTechniqueIDMap::MapPolicy<unsigned int, BSGraphics::VertexShade
 template BSShaderTechniqueIDMap::StoragePolicy<unsigned int, BSGraphics::ComputeShader *>::StoragePolicy(unsigned int, BSGraphics::ComputeShader *);
 template BSShaderTechniqueIDMap::StoragePolicy<unsigned int, BSGraphics::PixelShader *>::StoragePolicy(unsigned int, BSGraphics::PixelShader *);
 template BSShaderTechniqueIDMap::StoragePolicy<unsigned int, BSGraphics::VertexShader *>::StoragePolicy(unsigned int, BSGraphics::VertexShader *);
+template BSTHashMap<unsigned int, BSGraphics::ComputeShader *, BSShaderTechniqueIDMap::MapPolicy>::~BSTHashMap();
+template BSTHashMap<unsigned int, BSGraphics::DomainShader *, BSShaderTechniqueIDMap::MapPolicy>::~BSTHashMap();
+template BSTHashMap<unsigned int, BSGraphics::HullShader *, BSShaderTechniqueIDMap::MapPolicy>::~BSTHashMap();
+template BSTHashMap<unsigned int, BSGraphics::PixelShader *, BSShaderTechniqueIDMap::MapPolicy>::~BSTHashMap();
+template BSTHashMap<unsigned int, BSGraphics::VertexShader *, BSShaderTechniqueIDMap::MapPolicy>::~BSTHashMap();
+template BSTHashMapBase<BSTHashMapTraits<unsigned int, BSGraphics::ComputeShader *, BSShaderTechniqueIDMap::MapPolicy<unsigned int, BSGraphics::ComputeShader *>>>::~BSTHashMapBase();
+template BSTHashMapBase<BSTHashMapTraits<unsigned int, BSGraphics::DomainShader *, BSShaderTechniqueIDMap::MapPolicy<unsigned int, BSGraphics::DomainShader *>>>::~BSTHashMapBase();
+template BSTHashMapBase<BSTHashMapTraits<unsigned int, BSGraphics::HullShader *, BSShaderTechniqueIDMap::MapPolicy<unsigned int, BSGraphics::HullShader *>>>::~BSTHashMapBase();
+template BSTHashMapBase<BSTHashMapTraits<unsigned int, BSGraphics::PixelShader *, BSShaderTechniqueIDMap::MapPolicy<unsigned int, BSGraphics::PixelShader *>>>::~BSTHashMapBase();
+template BSTHashMapBase<BSTHashMapTraits<unsigned int, BSGraphics::VertexShader *, BSShaderTechniqueIDMap::MapPolicy<unsigned int, BSGraphics::VertexShader *>>>::~BSTHashMapBase();
 template BSTScatterTableBase<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::ComputeShader *>>::~BSTScatterTableBase();
 template BSTScatterTableBase<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::PixelShader *>>::~BSTScatterTableBase();
 template BSTScatterTableBase<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::VertexShader *>>::~BSTScatterTableBase();
@@ -70,6 +104,16 @@ template BSTScatterTableKernel<BSShaderTechniqueIDMap::Traits<unsigned int, BSGr
 template BSTScatterTableKernel<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::HullShader *>>::~BSTScatterTableKernel();
 template BSTScatterTableKernel<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::PixelShader *>>::~BSTScatterTableKernel();
 template BSTScatterTableKernel<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::VertexShader *>>::~BSTScatterTableKernel();
+template BSShaderTechniqueIDMap::MapPolicy<unsigned int, BSGraphics::ComputeShader *>::~MapPolicy();
+template BSShaderTechniqueIDMap::MapPolicy<unsigned int, BSGraphics::DomainShader *>::~MapPolicy();
+template BSShaderTechniqueIDMap::MapPolicy<unsigned int, BSGraphics::HullShader *>::~MapPolicy();
+template BSShaderTechniqueIDMap::MapPolicy<unsigned int, BSGraphics::PixelShader *>::~MapPolicy();
+template BSShaderTechniqueIDMap::MapPolicy<unsigned int, BSGraphics::VertexShader *>::~MapPolicy();
+template BSShaderTechniqueIDMap::MapType<BSGraphics::ComputeShader *>::~MapType();
+template BSShaderTechniqueIDMap::MapType<BSGraphics::DomainShader *>::~MapType();
+template BSShaderTechniqueIDMap::MapType<BSGraphics::HullShader *>::~MapType();
+template BSShaderTechniqueIDMap::MapType<BSGraphics::PixelShader *>::~MapType();
+template BSShaderTechniqueIDMap::MapType<BSGraphics::VertexShader *>::~MapType();
 template void BSTScatterTableKernel<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::ComputeShader *>>::NoOpPreviousValueFunctor::operator=(BSGraphics::ComputeShader *const &);
 template void BSTScatterTableKernel<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::DomainShader *>>::NoOpPreviousValueFunctor::operator=(BSGraphics::DomainShader *const &);
 template void BSTScatterTableKernel<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::HullShader *>>::NoOpPreviousValueFunctor::operator=(BSGraphics::HullShader *const &);
@@ -91,6 +135,7 @@ template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BS
 template void BSTScatterTableKernel<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::ComputeShader *>>::DestructEntry(BSTScatterTableEntry<unsigned int, BSGraphics::ComputeShader *, BSShaderTechniqueIDMap::StoragePolicy> *);
 template void BSTScatterTableKernel<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::PixelShader *>>::DestructEntry(BSTScatterTableEntry<unsigned int, BSGraphics::PixelShader *, BSShaderTechniqueIDMap::StoragePolicy> *);
 template void BSTScatterTableKernel<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::VertexShader *>>::DestructEntry(BSTScatterTableEntry<unsigned int, BSGraphics::VertexShader *, BSShaderTechniqueIDMap::StoragePolicy> *);
+template bool BSTHashMapBase<BSTHashMapTraits<unsigned int, BSGraphics::ComputeShader *, BSShaderTechniqueIDMap::MapPolicy<unsigned int, BSGraphics::ComputeShader *>>>::GetAt(unsigned int const &, BSGraphics::ComputeShader *&) const;
 template BSTScatterTableEntry<unsigned int, BSGraphics::ComputeShader *, BSShaderTechniqueIDMap::StoragePolicy> const * BSTScatterTableKernel<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::ComputeShader *>>::GetAt(BSTScatterTableEntry<unsigned int, BSGraphics::ComputeShader *, BSShaderTechniqueIDMap::StoragePolicy> const *, unsigned int, unsigned int const &) const;
 template bool BSTScatterTableBase<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::ComputeShader *>>::GetAtImpl(unsigned int const &, BSGraphics::ComputeShader *&) const;
 template BSTScatterTableEntry<unsigned int, BSGraphics::ComputeShader *, BSShaderTechniqueIDMap::StoragePolicy> * BSTScatterTableKernel<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::ComputeShader *>>::GetNewEntry(BSTScatterTableEntry<unsigned int, BSGraphics::ComputeShader *, BSShaderTechniqueIDMap::StoragePolicy> *);
@@ -129,6 +174,11 @@ template BSGraphics::ComputeShader * BSShaderTechniqueIDMap::StoragePolicy<unsig
 template void BSTScatterTableBase<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::ComputeShader *>>::Rehash();
 template void BSTScatterTableBase<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::PixelShader *>>::Rehash();
 template void BSTScatterTableBase<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::VertexShader *>>::Rehash();
+template bool BSTHashMapBase<BSTHashMapTraits<unsigned int, BSGraphics::ComputeShader *, BSShaderTechniqueIDMap::MapPolicy<unsigned int, BSGraphics::ComputeShader *>>>::SetAt(unsigned int const &, BSGraphics::ComputeShader *const &);
+template bool BSTHashMapBase<BSTHashMapTraits<unsigned int, BSGraphics::DomainShader *, BSShaderTechniqueIDMap::MapPolicy<unsigned int, BSGraphics::DomainShader *>>>::SetAt(unsigned int const &, BSGraphics::DomainShader *const &);
+template bool BSTHashMapBase<BSTHashMapTraits<unsigned int, BSGraphics::HullShader *, BSShaderTechniqueIDMap::MapPolicy<unsigned int, BSGraphics::HullShader *>>>::SetAt(unsigned int const &, BSGraphics::HullShader *const &);
+template bool BSTHashMapBase<BSTHashMapTraits<unsigned int, BSGraphics::PixelShader *, BSShaderTechniqueIDMap::MapPolicy<unsigned int, BSGraphics::PixelShader *>>>::SetAt(unsigned int const &, BSGraphics::PixelShader *const &);
+template bool BSTHashMapBase<BSTHashMapTraits<unsigned int, BSGraphics::VertexShader *, BSShaderTechniqueIDMap::MapPolicy<unsigned int, BSGraphics::VertexShader *>>>::SetAt(unsigned int const &, BSGraphics::VertexShader *const &);
 template bool BSTScatterTableKernel<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::ComputeShader *>>::SetAt(BSTScatterTableEntry<unsigned int, BSGraphics::ComputeShader *, BSShaderTechniqueIDMap::StoragePolicy> *, unsigned int, BSTScatterTableEntry<unsigned int, BSGraphics::ComputeShader *, BSShaderTechniqueIDMap::StoragePolicy> *);
 template bool BSTScatterTableKernel<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::PixelShader *>>::SetAt(BSTScatterTableEntry<unsigned int, BSGraphics::PixelShader *, BSShaderTechniqueIDMap::StoragePolicy> *, unsigned int, BSTScatterTableEntry<unsigned int, BSGraphics::PixelShader *, BSShaderTechniqueIDMap::StoragePolicy> *);
 template bool BSTScatterTableKernel<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::VertexShader *>>::SetAt(BSTScatterTableEntry<unsigned int, BSGraphics::VertexShader *, BSShaderTechniqueIDMap::StoragePolicy> *, unsigned int, BSTScatterTableEntry<unsigned int, BSGraphics::VertexShader *, BSShaderTechniqueIDMap::StoragePolicy> *);

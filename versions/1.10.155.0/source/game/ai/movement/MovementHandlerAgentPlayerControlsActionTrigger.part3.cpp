@@ -319,42 +319,6 @@ bool lambda_cc362898(ManagedObject* const& object)
 }
 }   // namespace f4m_140f390e0
 
-// @f4 0x140f393e0
-// MovementHandlerAgentPlayerControlsActionTrigger::`scalar deleting destructor'
-namespace f4m_140f393f0 {
-extern int DAT_1438cce00;
-extern char DAT_1438cc980[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-// MovementHandlerAgentPlayerControlsActionTrigger (src: RTTI)
-struct MovementHandlerAgentPlayerControlsActionTrigger {
-    const void* const* vtable;
-    char unknown08[0x10];
-    const void* const* vtableIMovementHandlerAgent;
-};
-
-// src: RTTI vtable ??_7MovementHandlerAgentPlayerControlsActionTrigger@@6B@
-extern const void* const DAT_142d47d68[];
-// src: RTTI vtable ??_7MovementHandlerAgentPlayerControlsActionTrigger@@6BIMovementHandlerAgent@@@
-extern const void* const DAT_142d47de0[];
-void MovementHandlerAgent_dtor(void* object);
-
-// src: RTTI (scalar deleting destructor, slot 0 of the MovementHandlerAgentPlayerControlsActionTrigger vtable)
-MovementHandlerAgentPlayerControlsActionTrigger* MovementHandlerAgentPlayerControlsActionTrigger_ScalarDeletingDestructor(MovementHandlerAgentPlayerControlsActionTrigger* object, uint32_t flags)
-{
-    object->vtable = DAT_142d47d68;
-    object->vtableIMovementHandlerAgent = DAT_142d47de0;
-    MovementHandlerAgent_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_140f393f0
-
 // @f4 0x140f39450
 // BSTDerivedCreator<MovementHandlerAgentPlayerControlsActionTrigger,MovementAgent>::Create   bstcreatefactory.h:110
 namespace f4m_140f39460 {

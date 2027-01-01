@@ -10,6 +10,8 @@
 #ifdef BETAVERSION
 template hkRefPtr<hkaBoneAttachment> const & hkArrayBase<hkRefPtr<hkaBoneAttachment>>::operator[](int) const;
 template hkRefPtr<hkaSkeleton> const & hkArrayBase<hkRefPtr<hkaSkeleton>>::operator[](int) const;
+template hkaBoneAttachment * hkRefPtr<hkaBoneAttachment>::operator->() const;
+template hkaSkeleton * hkRefPtr<hkaSkeleton>::operator->() const;
 template int hkArrayBase<hkRefPtr<hkaBoneAttachment>>::getSize() const;
 template hkaBoneAttachment * hkRefPtr<hkaBoneAttachment>::val() const;
 #endif

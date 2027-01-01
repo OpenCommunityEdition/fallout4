@@ -3,6 +3,14 @@
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 
+namespace CreateNS_NiDirectionalLight {
+
+NiObject *Create() {
+    return NiDirectionalLight::CreateObject();
+}
+
+}  // namespace CreateNS_NiDirectionalLight
+
 void NiDirectionalLight::LoadBinary(NiStream &stream) {
     NiLight::LoadBinary(stream);
 }

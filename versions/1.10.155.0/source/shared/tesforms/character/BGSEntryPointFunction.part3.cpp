@@ -2145,21 +2145,6 @@ uint32_t ApplyOnAddAnimationGraphVisitor_op_call(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_140563400
 
-// @f4 0x140563910
-// BGSEntryPointFunctionDataAVAndValue::QActorValue   bgsentrypointfunction.h:296
-namespace f4m_140563920 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
-};
-
-void* BGSEntryPointFunctionDataAVAndValue_QActorValue(UnkObject* self) {
-    return self->unk18;
-}
-}   // namespace f4m_140563920
-
 // @f4 0x1429d38f0
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_1429d3900 {

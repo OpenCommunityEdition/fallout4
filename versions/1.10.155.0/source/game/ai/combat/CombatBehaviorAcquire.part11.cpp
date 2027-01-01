@@ -133,31 +133,6 @@ void* BSTArray_GetFirst_2(UnkObject* self) {
 }
 }   // namespace f4m_1410d8450
 
-// @f4 0x142abc680
-// `dynamic initializer for 'DEG_15''   bscoremath.h:47
-namespace f4m_142abc690 {
-extern float DEG_1_f;
-extern float DEG_15_f;
-
-// Derives one global setting from another at startup.
-void init_DEG_15()
-{
-    DEG_15_f = DEG_1_f * 15.0f;
-}
-}   // namespace f4m_142abc690
-
-// @f4 0x142abc6a0
-// `dynamic initializer for 'DEG_1''   bscoremath.h:44
-namespace f4m_142abc6b0 {
-extern float DEG_TO_RAD;
-extern float DEG_1_f;
-
-void init_DEG_1()
-{
-    DEG_1_f = DEG_TO_RAD;
-}
-}   // namespace f4m_142abc6b0
-
 // @f4 0x142abc6c0
 // SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
 namespace f4m_142abc6d0 {

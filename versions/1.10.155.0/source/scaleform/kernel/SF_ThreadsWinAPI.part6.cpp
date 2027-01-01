@@ -775,30 +775,6 @@ HandleOwner_14203f1e0* Scaleform_MutexImpl_scalar_deleting_destructor(HandleOwne
 }
 }   // namespace f4m_14203f1e0
 
-// @f4 0x14203f220
-// Scaleform::Mutex_AreadyLockedAcquireInterface::`scalar deleting destructor'
-namespace f4m_14203f230 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142c54d40[];
-void op_delete(Object*, unsigned char);
-
-void* Scaleform_Mutex_AreadyLockedAcquireInterface_scalar_deleting_destructor(Object* apArg1, unsigned char apArg2)
-{
-    apArg1->m0 = DAT_142c54d40;
-    if ((apArg2 & 1) != 0)
-    {
-        op_delete(apArg1, apArg2);
-    }
-    return apArg1;
-}
-}   // namespace f4m_14203f230
-
 // @f4 0x14203f250
 // Scaleform::Thread::`scalar deleting destructor'
 namespace f4m_14203f260 {
@@ -1276,28 +1252,6 @@ AcquireInterface* MutexImpl::GetAcquireInterface(Mutex* pmutex)
 
 }
 }   // namespace f4m_14203f820
-
-// @f4 0x14203f880
-// Scaleform::Thread::GetAcquireInterface   sf_threads.h:868
-namespace f4m_14203f890 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    unsigned char m18; // +0x18
-};
-
-
-void* Scaleform_Thread_GetAcquireInterface(Object* apArg1)
-{
-    if (apArg1 != 0)
-    {
-        return &apArg1->m18;
-    }
-    return 0;
-}
-}   // namespace f4m_14203f890
 
 // @f4 0x14203f890
 // Scaleform::Thread::GetCPUCount   sf_threadswinapi.cpp:1084

@@ -1,9 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSGrassManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace BSResource { class __declspec(dllexport) Location; }
 class __declspec(dllexport) NiMatrix3;
 class __declspec(dllexport) NiCloningProcess;
 namespace BSResource { struct __declspec(dllexport) ID; }
-namespace BSResource { class __declspec(dllexport) Location; }
 class __declspec(dllexport) NiObjectNET;
 class __declspec(dllexport) TESObjectLAND;
 namespace BSResource { class __declspec(dllexport) StreamBase; }
@@ -166,6 +166,7 @@ template BSTIOStream::TIStream<BSIOStreamTraits> & BSTIOStream::TIStream<BSIOStr
 template BSTIOStream::TOStream<BSIOStreamTraits> & BSTIOStream::TOStream<BSIOStreamTraits>::operator<<(unsigned char const &);
 template BSTIOStream::TOStream<BSIOStreamTraits> & BSTIOStream::TOStream<BSIOStreamTraits>::operator<<(unsigned int const &);
 template BSTIOStream::TOStream<BSIOStreamTraits> & BSTIOStream::TOStream<BSIOStreamTraits>::operator<<(float const &);
+template bool BSTSmartPointer<BSMultiStreamInstanceTriShape, ::BSTSmartPointerGamebryoRefCount>::operator!() const;
 template bool NiPointer<BSInstanceTriShape>::operator==(BSInstanceTriShape *) const;
 template bool BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>>::operator==(BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs> const *);
 template bool BSTObjectArena<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::Iterator::operator==(BSTObjectArena<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::Iterator const &) const;
@@ -173,6 +174,10 @@ template bool BSTObjectArena<BSResource::Entry<NiPointer<NiNode>, BSResource::En
 template CellGrassData *& BSTArray<CellGrassData *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSMultiStreamInstanceTriShape::InstanceGroup *const & BSTArray<BSMultiStreamInstanceTriShape::InstanceGroup *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template NiPointer<BSInstanceTriShape> & BSTArray<NiPointer<BSInstanceTriShape>, BSTArrayHeapAllocator>::operator[](unsigned int);
+template BSMultiStreamInstanceTriShape * BSTSmartPointer<BSMultiStreamInstanceTriShape, ::BSTSmartPointerGamebryoRefCount>::operator->() const;
+template BSInstanceTriShape * NiPointer<BSInstanceTriShape>::operator->() const;
+template BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs> *& BSTObjectArena<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::Iterator::operator*();
+template BSTObjectArena<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::Iterator & BSTObjectArena<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::Iterator::operator++();
 template BSContainer::ForEachResult BSContainer::HashMapDeleter<unsigned __int64, GrassType *>::operator()(unsigned __int64 const &, GrassType *);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, GrassType *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, GrassType *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor::operator()(unsigned __int64 const &, GrassType *const &) const;
 template BSMultiStreamInstanceTriShape * BSTSmartPointerGamebryoRefCount<BSMultiStreamInstanceTriShape>::Acquire(BSMultiStreamInstanceTriShape *);
@@ -298,5 +303,6 @@ template BSResource::ErrorCode BSResource::EntryDB<BSModelDB::DBTraits>::WaitFor
 template unsigned int BSTIOStream::TOStream<BSIOStreamTraits>::Write(void const *, unsigned int);
 
 #ifdef BETAVERSION
+template BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs> * BSResource::REntryCache<BSResource::EntryCacheTraits<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs, BSResource::DAP, 64>>::Acquire<void (BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs> const &)>(BSResource::ID const &, void (&)(BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs> const &));
 template void BSTObjectArena<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::ClearFront(bool);
 #endif

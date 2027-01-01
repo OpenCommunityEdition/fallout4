@@ -130,7 +130,6 @@
 "?hkMath_quadAcos@f4m_141699c80@@YA?AT__m128@@T2@@Z": "hkMath::quadAcos",
 "?hkMath_quadAsin@f4m_141699b80@@YA?AT__m128@@PEAT2@@Z": "hkMath::quadAsin",
 "?hkMath_quadCos@f4m_1416998d0@@YA?AT__m128@@T2@@Z": "hkMath::quadCos",
-"?hkMath_quadFabs@f4m_1416996a0@@YA?AT__m128@@PEBT__m128i@@@Z": "hkMath::quadFabs",
 "?hkMath_quadReciprocal@f4m_141699630@@YA?AT__m128@@PEBT2@@Z": "hkMath::quadReciprocal",
 "?hkMath_quadReciprocalSquareRoot@f4m_141699650@@YA?AT__m128@@PEBUVector4@1@@Z": "hkMath::quadReciprocalSquareRoot",
 "?hkMath_quadSin@f4m_141699780@@YA?AT__m128@@PEBT2@@Z": "hkMath::quadSin",

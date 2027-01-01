@@ -90,22 +90,3 @@ void* ScalarDeletingDestructor(BSCompanionThread* object, unsigned int flags)
     return object;
 }
 }   // namespace f4m_141b09cd0
-
-// @f4 0x141b09d20
-// BSCompanionThread::ThreadProc   bscompanionthread.h:39
-namespace f4m_141b09d30 {
-struct Object_141b09d30
-{
-    void BSCompanionThread_ThreadProc();
-
-    uint8_t unk00[0x50];
-    void (*callback)(void* context); // 0x50
-    void* context; // 0x58
-};
-
-// Calls the callback with the context.
-void Object_141b09d30::BSCompanionThread_ThreadProc()
-{
-    callback(context);
-}
-}   // namespace f4m_141b09d30

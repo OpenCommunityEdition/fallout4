@@ -1373,55 +1373,6 @@ uint32_t EntryTypeQuery::BSResource_EntryDBBase_DirectoryForEachStream(uint32_t 
 }
 }   // namespace f4m_14002c110
 
-// @f4 0x14002c4c0
-// BSTArray<ImportantEventData,BSTArrayHeapAllocator>::ForEach<IAnimationEventDataForEachFunctor>   bstarray.h:676
-namespace f4m_14002c4c0 {
-struct ProcedureEntry;
-
-enum ProcedureVisitResult : uint32_t
-{
-    ContinueTraversal = 1
-};
-
-struct ProcedureVisitor
-{
-    virtual ~ProcedureVisitor();
-    virtual ProcedureVisitResult Visit(ProcedureEntry* entry) = 0;
-};
-
-struct ProcedureEntries
-{
-    unsigned char* entries;
-    uint32_t capacity;
-    uint32_t allocatorFlags;
-    uint32_t count;
-
-    static const size_t entrySize = 0x28;
-
-    unsigned char* At(uint32_t index) const
-    {
-        unsigned char* entry = 0;
-        if (count)
-            entry = entries + static_cast<size_t>(index) * entrySize;
-        return entry;
-    }
-};
-
-ProcedureVisitResult BSTArray_ForEach(const ProcedureEntries* procedures, ProcedureVisitor* visitor)
-{
-    unsigned char* current = procedures->At(0);
-    unsigned char* end = procedures->At(procedures->count);
-    ProcedureVisitResult result = ContinueTraversal;
-    for (; current != end; current += ProcedureEntries::entrySize)
-    {
-        result = visitor->Visit(reinterpret_cast<ProcedureEntry*>(current));
-        if (result != ContinueTraversal)
-            break;
-    }
-    return result;
-}
-}   // namespace f4m_14002c4c0
-
 // @f4 0x14002c540
 // BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,`anonymous namespace'::BehaviorGraphSpecificData *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTScatterT   bstscattertable.h:342
 namespace f4m_14002c540 {

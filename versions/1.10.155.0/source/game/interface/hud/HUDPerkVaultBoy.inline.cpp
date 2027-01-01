@@ -142,6 +142,10 @@ template BSTEventSink<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent>> *con
 template BSTEventSink<BSTValueRequestEvent<ShowingPerkVaultBoyState>> *const & BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingPerkVaultBoyState>> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<HUDPerkVaultBoySwfDisplayEvent> *const & BSTArray<BSTEventSink<HUDPerkVaultBoySwfDisplayEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<ShowingPerkVaultBoyState> *const & BSTArray<BSTEventSink<ShowingPerkVaultBoyState> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent>> *>::operator*() const;
+template BSTEventSink<ShowingPerkVaultBoyState> *& BSTArrayIterator<BSTEventSink<ShowingPerkVaultBoyState> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent>> *>::operator++();
+template BSTArrayIterator<BSTEventSink<ShowingPerkVaultBoyState> *> & BSTArrayIterator<BSTEventSink<ShowingPerkVaultBoyState> *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent>> *, BSTEventSink<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent>> *>::operator()(BSTEventSink<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent>> *const &, BSTEventSink<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent>> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<ShowingPerkVaultBoyState>> *, BSTEventSink<BSTValueRequestEvent<ShowingPerkVaultBoyState>> *>::operator()(BSTEventSink<BSTValueRequestEvent<ShowingPerkVaultBoyState>> *const &, BSTEventSink<BSTValueRequestEvent<ShowingPerkVaultBoyState>> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<HUDPerkVaultBoySwfDisplayEvent> *, BSTEventSink<HUDPerkVaultBoySwfDisplayEvent> *>::operator()(BSTEventSink<HUDPerkVaultBoySwfDisplayEvent> *const &, BSTEventSink<HUDPerkVaultBoySwfDisplayEvent> *const &) const;
@@ -239,3 +243,7 @@ template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<HUDPerkVaultBoySwfDi
 template BSTArrayIterator<BSTEventSink<ShowingPerkVaultBoyState> *> BSTArray<BSTEventSink<ShowingPerkVaultBoyState> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent>> *> BSTArray<BSTEventSink<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent>> *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<BSTEventSink<ShowingPerkVaultBoyState> *> BSTArray<BSTEventSink<ShowingPerkVaultBoyState> *, BSTArrayHeapAllocator>::end();
+
+#ifdef BETAVERSION
+template bool const & BSTValueEventSource<ShowingPerkVaultBoyState>::QValue() const;
+#endif

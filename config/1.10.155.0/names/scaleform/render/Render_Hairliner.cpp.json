@@ -29,7 +29,6 @@
 "?Render_Hairliner_GetLastX@FUN_142390670_Deque@f4m_142390670@@QEBAMXZ": "?GetLastX@Hairliner@Render@Scaleform@@UEBAMXZ",
 "?Render_Hairliner_GetLastY@FUN_1423906a0_Deque@f4m_1423906a0@@QEBAMXZ": "?GetLastY@Hairliner@Render@Scaleform@@UEBAMXZ",
 "?Render_Hairliner_GetMesh@f4m_1423906d0@@YAXPEAUObject@1@PEAXPEAUArg2@1@@Z": "?GetMesh@Hairliner@Render@Scaleform@@UEBAXIPEAUTessMesh@23@@Z",
-"?Render_Hairliner_GetMeshCount@f4m_1423906f0@@YA_NPEAUObj@1@@Z": "?GetMeshCount@Hairliner@Render@Scaleform@@UEBAIXZ",
 "?Render_Hairliner_GetMeshTriangleCount@f4m_142390700@@YAHPEAUObj@1@@Z": "?GetMeshTriangleCount@Hairliner@Render@Scaleform@@UEBAII@Z",
 "?Render_Hairliner_GetMeshVertexCount@f4m_142390710@@YAHPEBURecord_142390710@1@@Z": "?GetMeshVertexCount@Hairliner@Render@Scaleform@@UEBAII@Z",
 "?Render_Hairliner_GetTrianglesI16@f4m_1423907c0@@YAXPEAUObject_1423907c0@1@PEAXPEAGII@Z": "?GetTrianglesI16@Hairliner@Render@Scaleform@@UEBAXIPEAGII@Z",

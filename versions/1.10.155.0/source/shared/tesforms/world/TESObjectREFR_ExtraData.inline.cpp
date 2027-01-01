@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TESObjectREFR_ExtraData.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) ExtraActorCause;
 class __declspec(dllexport) MultiBoundMarkerData;
 class __declspec(dllexport) TESObjectLIGH;
 class __declspec(dllexport) BGSProjectile;
@@ -85,6 +86,7 @@ template NiPointer<BSXFlags>::~NiPointer();
 template NiPointer<BSXFlags> & NiPointer<BSXFlags>::operator=(BSXFlags *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(bool const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<TESObjectREFR *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESObjectREFR *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<TESObjectREFR *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(bool const &);
+template BSXFlags * NiPointer<BSXFlags>::operator->() const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSTSmartPointer<ExtraAnimSounds::SoundData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<ExtraAnimSounds::SoundData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor::operator()(BSFixedString const &, BSTSmartPointer<ExtraAnimSounds::SoundData, ::BSTSmartPointerIntrusiveRefCount> const &) const;
 template BSXFlags * NiPointer<BSXFlags>::Acquire(BSXFlags *);
 template BSTScatterTableEntry<unsigned int, bool, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, bool, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;

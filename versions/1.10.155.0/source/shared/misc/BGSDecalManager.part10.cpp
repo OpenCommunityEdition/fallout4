@@ -3425,50 +3425,6 @@ ObjQueueBase<PointerQueue, BGSDecalManager::PendingSkinnedDecal, 128, 0>::ObjQue
 }
 }   // namespace f4m_140185520
 
-// @f4 0x140185850
-// BSMultiBoundAABB::BSMultiBoundAABB   bsmultiboundaabb.h:53
-namespace f4m_140185860 {
-struct BoundsVTable;
-
-struct Point3
-{
-    float x;
-    float y;
-    float z;
-};
-
-struct __declspec(align(16)) AlignedPoint3
-{
-    Point3 position;
-};
-
-struct __declspec(align(16)) MultiBoundShape
-{
-    const BoundsVTable* vtable;
-    uint32_t referenceCount;
-    uint64_t boundFlags;
-    uint32_t updateCount;
-};
-
-struct MultiBoundBox : MultiBoundShape
-{
-    AlignedPoint3 center;
-    AlignedPoint3 extent;
-};
-
-extern const BoundsVTable DAT_142c5b038;
-void BSMultiBoundShape_ctor(MultiBoundShape* bounds);
-
-MultiBoundBox* BSMultiBoundAABB_ctor(MultiBoundBox* box, const Point3& center, const Point3& extent)
-{
-    BSMultiBoundShape_ctor(box);
-    box->vtable = &DAT_142c5b038;
-    box->center.position = center;
-    box->extent.position = extent;
-    return box;
-}
-}   // namespace f4m_140185860
-
 // @f4 0x1401858b0
 // BSMultiBoundOBB::BSMultiBoundOBB   bsmultiboundobb.h:53
 namespace f4m_1401858c0 {
@@ -4726,27 +4682,6 @@ void *BSTempEffectScreenSpaceDecal_QDynamicObject(const void *object) {
 }
 }   // namespace f4m_1401881f0
 
-// @f4 0x140188210
-// BSShaderProperty::QFadeNode   bsshaderproperty.h:403
-namespace f4m_140188220 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    void* unk48;
-};
-
-void* BSShaderProperty_QFadeNode(UnkObject* self) {
-    return self->unk48;
-}
-}   // namespace f4m_140188220
-
 // @f4 0x140188260
 // NiTexture::QIsSRGB   nitexture.h:144
 namespace f4m_140188270 {
@@ -5532,37 +5467,6 @@ namespace f4m_14018a440 {
 // Returns the object itself.
 void* hknpCollisionResult_asRayCast(void* self) { return self; }
 }   // namespace f4m_14018a440
-
-// @f4 0x14018a580
-// hknpRayCastQueryResult::getBodyId   hknpcollisionresult.inl:105
-namespace f4m_14018a590 {
-// hknpRayCastQueryResult_getBodyId: returns the 32-bit handle at +0x40 by value (through the caller's buffer).
-// src: reasoned (name unknown)
-struct Handle_14018a590 {
-    Handle_14018a590(uint32_t a_value) : value(a_value) {}
-
-    uint32_t value;  // 00
-};
-
-struct Object_14018a590 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint32_t handle;  // 40
-
-    Handle_14018a590 hknpRayCastQueryResult_getBodyId();
-};
-
-Handle_14018a590 Object_14018a590::hknpRayCastQueryResult_getBodyId()
-{
-    return Handle_14018a590(handle);
-}
-}   // namespace f4m_14018a590
 
 // @f4 0x1429ad880
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bstsingleton.h:138

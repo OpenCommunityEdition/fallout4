@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Actor_Magic.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace SoulsTrapped { struct __declspec(dllexport) Event; }
+namespace SpellsLearned { struct __declspec(dllexport) Event; }
 class __declspec(dllexport) TESSpellList;
 class __declspec(dllexport) SpellItem;
 class __declspec(dllexport) ActorValue;
@@ -103,6 +105,16 @@ template bool BSTArrayConstIterator<SpellItem *>::operator!=(BSTArrayConstIterat
 template BSTEventSink<SoulsTrapped::Event> *const & BSTArray<BSTEventSink<SoulsTrapped::Event> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<SpellsLearned::Event> *const & BSTArray<BSTEventSink<SpellsLearned::Event> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template SpellItem *const & BSTArray<SpellItem *, BSTSmallArrayHeapAllocator<8>>::operator[](unsigned int) const;
+template SpellItem *const & BSTArrayConstIterator<SpellItem *>::operator*() const;
+template BSTEventSink<ActorCPMEvent> *& BSTArrayIterator<BSTEventSink<ActorCPMEvent> *>::operator*() const;
+template BSTEventSink<SoulsTrapped::Event> *& BSTArrayIterator<BSTEventSink<SoulsTrapped::Event> *>::operator*() const;
+template BSTEventSink<SpellsLearned::Event> *& BSTArrayIterator<BSTEventSink<SpellsLearned::Event> *>::operator*() const;
+template SpellItem *& BSTArrayIterator<SpellItem *>::operator*() const;
+template BSTArrayConstIterator<SpellItem *> & BSTArrayConstIterator<SpellItem *>::operator++();
+template BSTArrayIterator<BSTEventSink<ActorCPMEvent> *> & BSTArrayIterator<BSTEventSink<ActorCPMEvent> *>::operator++();
+template BSTArrayIterator<BSTEventSink<SoulsTrapped::Event> *> & BSTArrayIterator<BSTEventSink<SoulsTrapped::Event> *>::operator++();
+template BSTArrayIterator<BSTEventSink<SpellsLearned::Event> *> & BSTArrayIterator<BSTEventSink<SpellsLearned::Event> *>::operator++();
+template BSTArrayIterator<SpellItem *> & BSTArrayIterator<SpellItem *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<SoulsTrapped::Event> *, BSTEventSink<SoulsTrapped::Event> *>::operator()(BSTEventSink<SoulsTrapped::Event> *const &, BSTEventSink<SoulsTrapped::Event> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<SpellsLearned::Event> *, BSTEventSink<SpellsLearned::Event> *>::operator()(BSTEventSink<SpellsLearned::Event> *const &, BSTEventSink<SpellsLearned::Event> *const &) const;
 template bool ArrayEqualFunctor<SpellItem *, SpellItem *>::operator()(SpellItem *const &, SpellItem *const &) const;

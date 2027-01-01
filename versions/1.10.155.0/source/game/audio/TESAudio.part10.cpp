@@ -21,48 +21,6 @@
 #include "TESObjectREFR.h"
 #include <atomic>
 
-// @f4 0x140c8bde0
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140c8bdf0 {
-extern unsigned char* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_3917b636_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140c8bdf0
-
-// @f4 0x140c8be30
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140c8be40 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140c8be40
-
 // @f4 0x140c8c180
 // TESAudio::CategorizeVoice   tesaudio.cpp:2216
 namespace f4m_140c8c190 {
@@ -5661,35 +5619,6 @@ bool lambda_9f9cf601_op_call(const RequestPriority& priority, Resource* const& r
 }
 }   // namespace f4m_140c92c10
 
-// @f4 0x140c92c80
-// <lambda_a0d07c4f00f771d5101fd9f85ee4b672>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140c92c90 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry_3(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_a0d07c4f_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry_3((char*)DAT_1438ccfd0 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_140c92c90
-
 // @f4 0x140c92d10
 // <lambda_8861b397b26dff5f2fc2c5caaec7867c>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_140c92d20 {
@@ -5720,67 +5649,6 @@ bool lambda_8861b397(void* sink)
     return true;
 }
 }   // namespace f4m_140c92d40
-
-// @f4 0x140c92d80
-// <lambda_9ded3bbf5bec471c80544df107273887>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140c92d90 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry140c92d90 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager140c92d90 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager140c92d90* DAT_1438ccfd0;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, Entry140c92d90* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_9ded3bbf_op_call(void* context, Entry140c92d90** item)
-{
-    EntryManager140c92d90* manager = DAT_1438ccfd0;
-    Entry140c92d90* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_140c92d90
-
-// @f4 0x140c92dd0
-// <lambda_9ded3bbf5bec471c80544df107273887>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140c92de0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_9ded3bbf(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140c92de0
 
 // @f4 0x140c93460
 // BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTSmartPointer<`anonymous namespace'::ChildMarkerSet,BSTSmartPointerIntrusiveRefCount>,BSTScat   bstscattertable.h:606
@@ -8262,25 +8130,6 @@ uint64_t DuckingMgmt_InstancedIni_ctor(uint64_t arg1, uint64_t arg2, uint64_t ar
 }
 }   // namespace f4m_140c979b0
 
-// @f4 0x140c97a00
-// MenuModeCounterChangedEvent::MenuModeCounterChangedEvent   ui.h:131
-namespace f4m_140c97a10 {
-extern "C" {
-    void BSFixedString_ctor(void* this_ptr);
-}
-
-struct BSFixedString {
-    uint64_t unk_field_0;
-    uint8_t unk_field_8;
-};
-
-BSFixedString* MenuModeCounterChangedEvent_ctor(BSFixedString* self, void* arg_rdx, uint8_t arg_r8b) {
-    BSFixedString_ctor(self);
-    self->unk_field_8 = arg_r8b;
-    return self;
-}
-}   // namespace f4m_140c97a10
-
 // @f4 0x140c97a70
 // `anonymous namespace'::NotInRegionFinder::NotInRegionFinder   tesaudio.cpp:188
 namespace f4m_140c97a80 {
@@ -9052,15 +8901,6 @@ void AllocatorArray::NotInRegionFinder_dtor()
 }
 }   // namespace f4m_140c98de0
 
-// @f4 0x140c98e20
-// TESAudio::VoiceCategoryMgmt::SpeechEntry::~SpeechEntry
-namespace f4m_140c98e30 {
-// Does nothing (an empty override or callback).
-void VoiceCategoryMgmt_SpeechEntry_dtor()
-{
-}
-}   // namespace f4m_140c98e30
-
 // @f4 0x140c98e30
 // `anonymous namespace'::TESAudioInitialLoadListener::~TESAudioInitialLoadListener
 namespace f4m_140c98e40 {
@@ -9371,234 +9211,6 @@ BSContainer::ForEachResult NotInRegionFinder_140c99620::NotInRegionFinder_op_cal
 }
 }   // namespace f4m_140c99620
 
-// @f4 0x140c99740
-// BSTEventSink<BGSActorDeathEvent>::`scalar deleting destructor'
-namespace f4m_140c99750 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-struct BGSActorDeathEvent;
-
-template <class TEvent> class BSTEventSink;
-
-// src: RTTI (.?AV?$BSTEventSink@UBGSActorDeathEvent@@@@)
-template <>
-class BSTEventSink<BGSActorDeathEvent> {
-public:
-    virtual ~BSTEventSink() {}
-};
-
-// src: RTTI (slot 0 of BSTEventSink<BGSActorDeathEvent>'s vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(BSTEventSink<BGSActorDeathEvent>* object, unsigned int flags)
-{
-    object->BSTEventSink<BGSActorDeathEvent>::~BSTEventSink();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140c99750
-
-// @f4 0x140c99790
-// BSTEventSink<BGSHotloadCompletedEvent>::`scalar deleting destructor'
-namespace f4m_140c997a0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-struct BGSHotloadCompletedEvent;
-
-template <class TEvent> class BSTEventSink;
-
-// src: RTTI (.?AV?$BSTEventSink@UBGSHotloadCompletedEvent@@@@)
-template <>
-class BSTEventSink<BGSHotloadCompletedEvent> {
-public:
-    virtual ~BSTEventSink() {}
-};
-
-// src: RTTI (slot 0 of BSTEventSink<BGSHotloadCompletedEvent>'s vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(BSTEventSink<BGSHotloadCompletedEvent>* object, unsigned int flags)
-{
-    object->BSTEventSink<BGSHotloadCompletedEvent>::~BSTEventSink();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140c997a0
-
-// @f4 0x140c997e0
-// BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>::`scalar deleting destructor'
-namespace f4m_140c997f0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-namespace BGSSoundCategoryUtils {
-    struct MenuCategoryVolumeChangedEvent;
-}
-
-template <class TEvent> class BSTEventSink;
-
-// src: RTTI (.?AV?$BSTEventSink@UMenuCategoryVolumeChangedEvent@BGSSoundCategoryUtils@@@@)
-template <>
-class BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent> {
-public:
-    virtual ~BSTEventSink() {}
-};
-
-// src: RTTI (slot 0 of BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>'s vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>* object, unsigned int flags)
-{
-    object->BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>::~BSTEventSink();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140c997f0
-
-// @f4 0x140c99830
-// BSTEventSink<TESLoadGameEvent>::`scalar deleting destructor'
-namespace f4m_140c99840 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-struct TESLoadGameEvent;
-
-template <class TEvent> class BSTEventSink;
-
-// src: RTTI (.?AV?$BSTEventSink@UTESLoadGameEvent@@@@)
-template <>
-class BSTEventSink<TESLoadGameEvent> {
-public:
-    virtual ~BSTEventSink() {}
-};
-
-// src: RTTI (slot 0 of BSTEventSink<TESLoadGameEvent>'s vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(BSTEventSink<TESLoadGameEvent>* object, unsigned int flags)
-{
-    object->BSTEventSink<TESLoadGameEvent>::~BSTEventSink();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140c99840
-
-// @f4 0x140c99880
-// BSTEventSink<MenuModeCounterChangedEvent>::`scalar deleting destructor'
-namespace f4m_140c99890 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class MenuModeCounterChangedEvent;
-
-template <class TEvent> class BSTEventSink;
-
-// src: RTTI (.?AV?$BSTEventSink@VMenuModeCounterChangedEvent@@@@)
-template <>
-class BSTEventSink<MenuModeCounterChangedEvent> {
-public:
-    virtual ~BSTEventSink() {}
-};
-
-// src: RTTI (slot 0 of BSTEventSink<MenuModeCounterChangedEvent>'s vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(BSTEventSink<MenuModeCounterChangedEvent>* object, unsigned int flags)
-{
-    object->BSTEventSink<MenuModeCounterChangedEvent>::~BSTEventSink();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140c99890
-
-// @f4 0x140c998d0
-// BSTScatterTableEntry<unsigned int,BSSoundHandle *,BSTScatterTableDefaultKVStorage>::`scalar deleting destructor'
-namespace f4m_140c998e0 {
-extern int DAT_1438cce00;
-extern uint64_t DAT_1438cc980;
-
-struct OwnedObject
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    void* payload;             // 0x10
-};
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
-
-void* BSTScatterTableEntry_scalar_deleting_destructor_2(OwnedObject* object, uint32_t flags)
-{
-    object->payload = 0;
-
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_140c998e0
-
-// @f4 0x140c99920
-// BSTScatterTableEntry<BGSSoundCategory *,BGSSoundCategory *,BSTSetKeyValuePolicy>::`scalar deleting destructor'
-namespace f4m_140c99930 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* BSTScatterTableEntry_scalar_deleting_destructor_3(void** self, uint32_t flags) {
-    self[1] = nullptr;
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_140c99930
-
 // @f4 0x140c99970
 // BSTScatterTableEntry<BGSSoundCategory *,TESAudio::`anonymous namespace'::SnapTransitionData,BSTScatterTableDefaultKVStorage>::`scalar deleting destructor'
 namespace f4m_140c99980 {
@@ -9631,58 +9243,6 @@ Object140c99980* Object140c99980::BSTScatterTableEntry_scalar_deleting_destructo
     return this;
 }
 }   // namespace f4m_140c99980
-
-// @f4 0x140c999c0
-// BSTScatterTableEntry<BGSScene const *,float,BSTScatterTableDefaultKVStorage>::`scalar deleting destructor'
-namespace f4m_140c999d0 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* BSTScatterTableEntry_scalar_deleting_destructor_5(void** self, uint32_t flags) {
-    self[2] = nullptr;
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_140c999d0
-
-// @f4 0x140c99a10
-// BSTScatterTableEntry<Setting const *,TESAudio::DuckingMgmt::InstancedIni *,BSTScatterTableDefaultKVStorage>::`scalar deleting destructor'
-namespace f4m_140c99a20 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* BSTScatterTableEntry_scalar_deleting_destructor_6(void** self, uint32_t flags) {
-    self[2] = nullptr;
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_140c99a20
 
 // @f4 0x140c99a60
 // BSTScatterTableEntry<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTSmartPointer<`anonymous namespace'::ChildMarkerSet,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaultKVStorag
@@ -9762,111 +9322,6 @@ void* BSTScatterTableEntry_scalar_deleting_destructor_7(void* apArg1, int apArg2
     return apArg1;
 }
 }   // namespace f4m_140c99b20
-
-// @f4 0x140c99b70
-// BSTScatterTableEntry<enum TESAudio::CategoryDuckingType,enum TESAudio::CategoryDuckingType,BSTSetKeyValuePolicy>::`scalar deleting destructor'
-namespace f4m_140c99b80 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* BSTScatterTableEntry_scalar_deleting_destructor_8(void** self, uint32_t flags) {
-    self[1] = nullptr;
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_140c99b80
-
-// @f4 0x140c99bc0
-// BSTSmartPointer<TESAudio::VoiceCategoryMgmt::SpeechEntry,BSTSmartPointerIntrusiveRefCount>::`scalar deleting destructor'
-namespace f4m_140c99bd0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    Object2* m0; // +0x0
-};
-
-struct Object2
-{
-    int m0; // +0x0
-};
-
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-Object* BSTSmartPointer_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    void* value2 = apArg1->m0;
-    if (apArg1->m0 != 0)
-    {
-        void* value = apArg1->m0;
-        if (_InterlockedDecrement((long*)&apArg1->m0->m0) == 0)
-        {
-            if (DAT_1438cce00 != 2)
-            {
-                MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-            }
-            MemoryManager_Deallocate(DAT_1438cc980, value, 0);
-        }
-        value2 = value;
-    }
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140c99bd0
-
-// @f4 0x140c99c60
-// BGSPlayerMusicChanger::`scalar deleting destructor'
-namespace f4m_140c99c70 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-extern uint8_t DAT_142d2a2a8[];
-extern uint8_t DAT_142d33ed0[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* BGSPlayerMusicChanger_scalar_deleting_destructor(void** self, uint32_t flags) {
-    self[1] = DAT_142d33ed0;
-    self[0] = DAT_142d2a2a8;
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_140c99c70
 
 // @f4 0x140c99cc0
 // `anonymous namespace'::CategoryPrefSettingApplier::`scalar deleting destructor'
@@ -10149,28 +9604,6 @@ void* ScalarDeletingDestructor(TESAudio::ScriptedMusicState* object, unsigned in
     return object;
 }
 }   // namespace f4m_140c99f30
-
-// @f4 0x140c99f80
-// TESAudio::VoiceCategoryMgmt::SpeechEntry::`scalar deleting destructor'
-namespace f4m_140c99f90 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* VoiceCategoryMgmt_SpeechEntry_scalar_deleting_destructor(void* apArg1, unsigned char apArg2)
-{
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140c99f90
 
 // @f4 0x140c99fd0
 // `anonymous namespace'::TESAudioInitialLoadListener::`scalar deleting destructor'
@@ -11676,108 +11109,6 @@ bool BSTBinaryHeap_PushImpl(PairEntryArray_140c9cd30* array, const PairEntry_140
 }
 }   // namespace f4m_140c9cd30
 
-// @f4 0x140c9ce50
-// BSTSingletonImplicit<BGSPlayerMusicChanger>::QInstance   bstsingleton.h:412
-namespace f4m_140c9ce60 {
-// What an event sink decides after it has handled an event.
-enum BSEventNotifyControl : int;
-
-// A sink for one kind of game event; an event source hands the events to its sinks.
-template <class Event>
-class BSTEventSource;
-
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual BSEventNotifyControl ProcessEvent(const Event& a_event, BSTEventSource<Event>* a_source) = 0;
-};
-
-struct BGSActorCellEvent;
-struct BGSActorDeathEvent;
-
-class Actor;
-class BGSMusicType;
-
-// Something only one of exists: the first caller constructs it, other threads wait for it.
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
-
-// Changes the music that follows the player.
-class BGSPlayerMusicChanger : public BSTEventSink<BGSActorCellEvent>, public BSTEventSink<BGSActorDeathEvent>, public BSTSingletonImplicit<BGSPlayerMusicChanger>
-{
-public:
-    BGSPlayerMusicChanger()
-        : pPlayer(0), pLastCellMusic(0)
-    {
-    }
-
-    virtual BSEventNotifyControl ProcessEvent(const BGSActorCellEvent& a_event, BSTEventSource<BGSActorCellEvent>* a_source) override;
-    virtual BSEventNotifyControl ProcessEvent(const BGSActorDeathEvent& a_event, BSTEventSource<BGSActorDeathEvent>* a_source) override;
-
-private:
-    Actor* pPlayer;                 // 0x10
-    BGSMusicType* pLastCellMusic;   // 0x18
-};
-
-extern long DAT_145a6bac8;                         // initBarrier: 0 not built, 1 being built, 2 built
-extern BGSPlayerMusicChanger DAT_145a6bad0;        // instance
-extern unsigned int DAT_145a6baf0;                 // instance's constructed flag
-extern void QInstance_10_destroy_instance();                       // destroys the instance at exit
-
-// src: PC_PDB_2019 0x140c9ce60
-template <class T>
-T& BSTSingletonImplicit<T>::QInstance()
-{
-    long state = DAT_145a6bac8;
-    if (state != 2)
-    {
-        state = _InterlockedCompareExchange(&DAT_145a6bac8, 1, 0);
-        if (state == 1)
-        {
-            // Another thread is still constructing the instance: let it run.
-            unsigned int spin = 0;
-            for (;;)
-            {
-                if (spin < 10000)
-                {
-                    ++spin;
-                    Sleep(0);
-                }
-                else
-                    Sleep(1);
-                const long newState = DAT_145a6bac8;
-                state = newState;
-                if (newState != 1)
-                    break;
-            }
-        }
-    }
-
-    unsigned int flags = DAT_145a6baf0;
-    if ((flags & 1) == 0)
-    {
-        flags |= 1;
-        DAT_145a6baf0 = flags;
-        new (&DAT_145a6bad0) BGSPlayerMusicChanger();
-        atexit(QInstance_10_destroy_instance);
-    }
-
-    if (state == 0)
-    {
-        _mm_mfence();
-        DAT_145a6bac8 = 2;
-    }
-    return DAT_145a6bad0;
-}
-
-template class BSTSingletonImplicit<BGSPlayerMusicChanger>;
-}   // namespace f4m_140c9ce60
-
 // @f4 0x140c9da00
 // BSTScatterTableBase<BSTScatterTableTraits<BGSSoundCategory *,TESAudio::`anonymous namespace'::SnapTransitionData,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BGSSoundCategory *>,BS   bstscattertable.h:916
 namespace f4m_140c9da10 {
@@ -13112,19 +12443,6 @@ void init_IILookupLock()
 }
 }   // namespace f4m_142a99640
 
-// @f4 0x142a99640
-// `dynamic initializer for 'TESAudio::DuckingMgmt::InstancedIni::IILookupMap''   tesaudio.cpp:2450
-namespace f4m_142a99650 {
-void destroy_IILookupMap();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_IILookupMap()
-{
-    atexit_f(destroy_IILookupMap);
-}
-}   // namespace f4m_142a99650
-
 // @f4 0x142a99650
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bstsingleton.h:138
 namespace f4m_142a99660 {
@@ -13141,19 +12459,6 @@ void InitIdentityMatrix_142a99660()
     Render_Matrix3x4_Identity[2][2] = 1.0f;
 }
 }   // namespace f4m_142a99660
-
-// @f4 0x142a996a0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142a996b0 {
-void destroy_MaxKeyValue();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142a996b0
 
 // @f4 0x142a996b0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
@@ -13370,18 +12675,6 @@ void TESAudio_DuckingMgmt_init_DuckingLock()
     BSReadWriteLock_ctor(TESAudio_DuckingMgmt_DuckingLock);
 }
 }   // namespace f4m_142a99850
-
-// @f4 0x142a99850
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a99860 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a99860
 
 // @f4 0x142a99860
 // TESAudio::DuckingMgmt::`dynamic initializer for 'HighlightAttenSettings''   tesaudio.cpp:2555
@@ -13830,26 +13123,6 @@ void BSTScatterTableBase_dtor_6(void *object);
 
 void destroy_IILookupMap() { BSTScatterTableBase_dtor_6(&DAT_143788168); }
 }   // namespace f4m_142bd6580
-
-// @f4 0x142bd6580
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bd6590 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bd6590
-
-// @f4 0x142bd6590
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc
-namespace f4m_142bd65a0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142bd65a0
 
 // @f4 0x142bd65a0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
@@ -14342,21 +13615,3 @@ void PlayerOPMMgr_destroy_TheHotloadRefresher_2()
     DAT_143787f70 = &DAT_142d33f18;
 }
 }   // namespace f4m_142bd6a60
-
-// @f4 0x142bd7060
-// `BSTSingletonImplicit<BGSPlayerMusicChanger>::QInstance'::`10'::`dynamic atexit destructor for 'instance''
-namespace f4m_142bd7070 {
-// generated by the f4d team's rule-based decompiler (v53), checked and named by kylechoidev
-
-extern unsigned char DAT_142d2a2a8[];
-extern unsigned char DAT_142d33ed0[];
-extern void* DAT_145a6bad0;
-extern void* DAT_145a6bad8;
-
-void* QInstance_10_destroy_instance()
-{
-    DAT_145a6bad8 = DAT_142d33ed0;
-    DAT_145a6bad0 = DAT_142d2a2a8;
-    return DAT_142d2a2a8;
-}
-}   // namespace f4m_142bd7070

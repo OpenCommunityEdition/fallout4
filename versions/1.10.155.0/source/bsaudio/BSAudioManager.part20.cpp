@@ -14409,24 +14409,6 @@ bool BSTScatterTableBase_GetAtImpl_14(HashTable* table, const uint32_t* key, voi
 }
 }   // namespace f4m_141ae4130
 
-// @f4 0x141ae4250
-// BSGameSound::GetBeamEnd   bsgamesound.h:306
-namespace f4m_141ae4260 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint8_t unk30;
-};
-
-void* BSGameSound_GetBeamEnd(UnkObject* self) {
-    return &self->unk30;
-}
-}   // namespace f4m_141ae4260
-
 // @f4 0x141ae4260
 // `anonymous namespace'::CategoryChangeCrossfade::GetCurrentAttenuation   bsaudiomanager.cpp:548
 namespace f4m_141ae4270 {
@@ -14746,19 +14728,6 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntry
 }
 }   // namespace f4m_141ae4970
 
-// @f4 0x141ae4b00
-// BSAudio::GetReceiver   bsaudio.h:120
-namespace f4m_141ae4b10 {
-extern void* BSAudioMonitor_Receiver_NoMonitor;
-
-// src: reasoned; copies the global default handle into *result and returns result. Name unknown.
-void** BSAudio_GetReceiver(void* unused, void** result)
-{
-    *result = BSAudioMonitor_Receiver_NoMonitor;
-    return result;
-}
-}   // namespace f4m_141ae4b10
-
 // @f4 0x141ae4b10
 // BSGameSound::GetSize   bsgamesound.h:223
 namespace f4m_141ae4b20 {
@@ -14820,97 +14789,6 @@ unsigned long long BSGameSound_GetSoundHash(const Object_141ae4b50* object)
 }
 }   // namespace f4m_141ae4b50
 
-// @f4 0x141ae4b50
-// BSGameSound::GetSoundType   bsgamesound.h:253
-namespace f4m_141ae4b60 {
-struct Obj {
-    char m_pad[0x94];
-    int m_value;
-};
-
-int BSGameSound_GetSoundType(Obj* self) { return self->m_value; }
-}   // namespace f4m_141ae4b60
-
-// @f4 0x141ae4b60
-// BSGameSound::GetStaticAttenuation   bsgamesound.h:277
-namespace f4m_141ae4b70 {
-// BSGameSound_GetStaticAttenuation: returns the 16-bit value at +0xB4.
-// src: reasoned (name unknown)
-struct Object_141ae4b70 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint32_t unkB0;  // B0
-    uint16_t value;  // B4
-
-    uint16_t BSGameSound_GetStaticAttenuation();
-};
-
-uint16_t Object_141ae4b70::BSGameSound_GetStaticAttenuation()
-{
-    return value;
-}
-}   // namespace f4m_141ae4b70
-
-// @f4 0x141ae4b70
-// BSGameSound::GetSystemAttenuation   bsgamesound.h:287
-namespace f4m_141ae4b80 {
-struct Object_141ae4b80
-{
-    uint16_t BSGameSound_GetSystemAttenuation() const;
-
-    uint8_t unk00[0xB6];
-    uint16_t value; // 0xB6
-};
-
-// Returns the field at 0xB6.
-uint16_t Object_141ae4b80::BSGameSound_GetSystemAttenuation() const
-{
-    return value;
-}
-}   // namespace f4m_141ae4b80
-
-// @f4 0x141ae4ba0
-// BSISoundOutputModel::GetUseSoSDelay   bsisoundoutputmodel.h:65
-namespace f4m_141ae4bb0 {
-struct vc0 {
-    virtual void s0();
-    virtual void s1();
-    virtual void s2();
-    virtual void s3();
-    virtual void s4();
-    virtual void s5();
-    virtual void s6();
-};
-
-
-void BSISoundOutputModel_GetUseSoSDelay(__int64 a0)
-{
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s6();
-    return;
-}
-}   // namespace f4m_141ae4bb0
-
 // @f4 0x141ae4bb0
 // BSSoundMessage::GetVector3   bssoundmessage.h:73
 namespace f4m_141ae4bc0 {
@@ -14922,15 +14800,6 @@ uint32_t* CopyDword0To0And4To4And8To8(const uint32_t* src, uint32_t* dest) {
     return dest;
 }
 }   // namespace f4m_141ae4bc0
-
-// @f4 0x141ae4bd0
-// BSGameSound::GetVolume   bsgamesound.h:190
-namespace f4m_141ae4be0 {
-float BSGameSound_GetVolume(const void* self)
-{
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0xa4);
-}
-}   // namespace f4m_141ae4be0
 
 // @f4 0x141ae4bf0
 // BSGameSound::HasBeenOpened   bsgamesound.h:153
@@ -15038,22 +14907,6 @@ void Array::BSTArray_InitialReserve_2(uint32_t count)
 }
 }   // namespace f4m_141ae51c0
 
-// @f4 0x141ae5470
-// SoundMessageList::IsEmpty   bssoundmessagecontainers.h:55
-namespace f4m_141ae5480 {
-// src: reasoned; two pointers
-struct Pair_141ae5480 {
-    void* first;   // 00
-    void* second;  // 08
-};
-
-// src: reasoned; true when both pointers are null. Name unknown.
-bool SoundMessageList_IsEmpty(const Pair_141ae5480* pair)
-{
-    return pair->first == 0 && pair->second == 0;
-}
-}   // namespace f4m_141ae5480
-
 // @f4 0x141ae5490
 // BSGameSound::IsFinishedOneShot   bsgamesound.h:319
 namespace f4m_141ae54a0 {
@@ -15129,15 +14982,6 @@ uint32_t Flags::BSGameSound_IsOneShot() const
     return (bits >> 4) & 1;
 }
 }   // namespace f4m_141ae5500
-
-// @f4 0x141ae5500
-// BSGameSound::IsOpening   bsgamesound.h:156
-namespace f4m_141ae5510 {
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskDwordAt98By1(const uint32_t* fields) {
-    return static_cast<uint32_t>(fields[38]) & 0x1;
-}
-}   // namespace f4m_141ae5510
 
 // @f4 0x141ae5510
 // BSGameSound::IsPaused   bsgamesound.h:186
@@ -15264,15 +15108,6 @@ uint32_t Flags::BSGameSound_IsValidBeam() const
     return (bits >> 6) & 1;
 }
 }   // namespace f4m_141ae55a0
-
-// @f4 0x141ae55a0
-// BSGameSound::MakeOneShot   bsgamesound.h:235
-namespace f4m_141ae55b0 {
-void BSGameSound_MakeOneShot(void *object) {
-  char *bytes = static_cast<char *>(object);
-  *reinterpret_cast<uint32_t *>(bytes + 0x94) |= 0x10;
-}
-}   // namespace f4m_141ae55b0
 
 // @f4 0x141ae55b0
 // BSGameSound::MatchesSoundHash   bsgamesound.h:421

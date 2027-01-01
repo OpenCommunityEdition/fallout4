@@ -882,7 +882,6 @@
 "?CombatObjectT_SaveGame@f4m_1410590c0@@YAXPEAUReanimateSaveView@1@PEAVReanimateSaveBuffer@1@@Z": "?SaveGame@?$CombatObjectT@VCombatFormObject@@VCombatObjectSaveLoadManager@@VBGSSaveFormBuffer@@VBGSLoadFormBuffer@@@@UEBAXPEAVBGSSaveFormBuffer@@@Z",
 "?CombatObjectT_Save_2@f4m_1410590c0@@YAXPEAVReanimateSaveBuffer@1@PEAX@Z": "?Save@?$CombatObjectT@VCombatObject@@VCombatObjectSaveLoadManager@@VBGSSaveGameBuffer@@VBGSLoadGameBuffer@@@@SAXPEAVBGSSaveGameBuffer@@PEAVCombatObject@@@Z",
 "?CombatState_CheckTargetEngaged@f4m_1410556a0@@YA_NPEAUWardTargetData@1@@Z": "?CheckTargetEngaged@CombatState@@QEBA_NXZ",
-"?CombatThreat_QThreatRef@f4m_141083710@@YAPEAHPEAUSelf141083710@1@PEAH@Z": "?QThreatRef@CombatThreat@@QEBA?AV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@XZ",
 "?CombatUtilities_CalculateDistanceSquared_2@f4m_14105a800@@YAMPEAUActor@1@PEBUPosition@1@@Z": "?CalculateDistanceSquared@CombatUtilities@@SAMPEBVTESObjectREFR@@AEBVNiPoint3@@@Z",
 "?CombatUtilities_CalculateItemAttackRange@f4m_141056f10@@YAMPEAVActor@1@PEAVTESObjectREFR@1@@Z": "?CalculateItemAttackRange@CombatUtilities@@SAMPEAVActor@@PEAVTESObjectREFR@@@Z",
 "?CombatUtilities_CalculatePhysicalAttackRange@f4m_1410583c0@@YAMPEAVActor@1@PEAVTESObjectREFR@1@@Z": "?CalculatePhysicalAttackRange@CombatUtilities@@SAMPEAVActor@@PEAVTESObjectREFR@@@Z",

@@ -1,9 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkVariantDataUtil.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkStringPtr;
+class __declspec(dllexport) hkTypeInfo;
 
 #include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/common/base/math/vector/hkintvector.h"
+#include "havok/common/base/reflection/hktypeinfo.h"
 
 template unsigned char * hkAddByteOffset<unsigned char>(unsigned char *, __int64);
 template unsigned short * hkAddByteOffset<unsigned short>(unsigned short *, __int64);

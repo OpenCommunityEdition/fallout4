@@ -43,6 +43,8 @@ template void hkRefPtr<hkaMirroredSkeleton>::operator=(hkaMirroredSkeleton *);
 template void hkRefPtr<hkbCharacterData>::operator=(hkbCharacterData *);
 template hkRefPtr<hkaSkeletonMapper const> const & hkArrayBase<hkRefPtr<hkaSkeletonMapper const>>::operator[](int) const;
 template hkRefPtr<hkbMirroredSkeletonInfo>::operator hkbMirroredSkeletonInfo *() const;
+template hkaMirroredSkeleton * hkRefPtr<hkaMirroredSkeleton>::operator->() const;
+template hkbCharacterData * hkRefPtr<hkbCharacterData>::operator->() const;
 template void hkArrayBase<hkRefPtr<hkaSkeletonMapper const>>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkRefPtr<hkaSkeletonMapper const>>::clear();
 template void hkArray<hkRefPtr<hkaSkeletonMapper const>, hkContainerHeapAllocator>::clearAndDeallocate();

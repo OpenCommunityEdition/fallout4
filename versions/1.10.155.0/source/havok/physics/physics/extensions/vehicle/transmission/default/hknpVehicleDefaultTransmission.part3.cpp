@@ -293,24 +293,3 @@ float hknpVehicleDefaultTransmission_getCurrentRatio(Data_141f96ed0* data, void*
     return data->table[index] * data->scale;
 }
 }   // namespace f4m_141f96ed0
-
-// @f4 0x141f96ef0
-// hknpVehicleTransmission::hknpVehicleTransmission   hknpvehicletransmission.h:69
-namespace f4m_141f96f00 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    unsigned int m8; // +0x8
-};
-
-extern unsigned char DAT_142e948e0[];
-
-Object* hknpVehicleTransmission_ctor(Object* apArg1)
-{
-    apArg1->m8 = 0xffff0001;
-    apArg1->m0 = DAT_142e948e0;
-    return apArg1;
-}
-}   // namespace f4m_141f96f00

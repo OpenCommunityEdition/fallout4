@@ -8,6 +8,7 @@ template BSTObjectArena<NiPointer<NiRefObject>, BSTObjectArenaHeapAlloc, 256>::B
 template NiPointer<NiRefObject>::NiPointer(NiPointer<NiRefObject> const &);
 template BSTObjectArena<NiPointer<NiRefObject>, BSTObjectArenaHeapAlloc, 256>::Page::Page(BSTObjectArena<NiPointer<NiRefObject>, BSTObjectArenaHeapAlloc, 256>::Page **&);
 template BSTObjectArena<NiPointer<NiRefObject>, BSTObjectArenaHeapAlloc, 256>::~BSTObjectArena();
+template NiRefObject * NiPointer<NiRefObject>::operator->() const;
 template unsigned int BSTObjectArena<NiPointer<NiRefObject>, BSTObjectArenaHeapAlloc, 256>::Add(NiPointer<NiRefObject> const &);
 template void BSTObjectArena<NiPointer<NiRefObject>, BSTObjectArenaHeapAlloc, 256>::Clear(bool);
 template void BSTObjectArena<NiPointer<NiRefObject>, BSTObjectArenaHeapAlloc, 256>::ClearFront(bool);

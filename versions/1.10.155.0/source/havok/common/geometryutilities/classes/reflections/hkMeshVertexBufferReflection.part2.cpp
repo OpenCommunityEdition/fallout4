@@ -32,42 +32,6 @@ void cleanupLoadedObjecthkVertexFormat_f() {
 }
 }   // namespace f4m_141ac1b30
 
-// @f4 0x141ac1b60
-// hkVertexFormat::Element::Element
-namespace f4m_141ac1b70 {
-// src: PC_PDB_2019 0x141ac1b70  hkVertexFormat::Element::Element()
-struct hkVertexFormat_Element_ctor
-{
-    hkVertexFormat_Element_ctor();
-};
-
-hkVertexFormat_Element_ctor::hkVertexFormat_Element_ctor()
-{
-}
-}   // namespace f4m_141ac1b70
-
-// @f4 0x141ac1b70
-// hkVertexFormat::hkVertexFormat   hkmeshvertexbuffer.h:49
-namespace f4m_141ac1b80 {
-// src: PC_PDB_2019 0x141ac1b80  
-struct hkVertexFormat_ctor
-{
-    hkVertexFormat_ctor();
-};
-
-hkVertexFormat_ctor::hkVertexFormat_ctor()
-{
-}
-}   // namespace f4m_141ac1b80
-
-// @f4 0x141ac1b80
-// hkVertexFormat::~hkVertexFormat   hkmeshvertexbuffer.h:150
-namespace f4m_141ac1b90 {
-// Empty stub: returns immediately without touching any state.
-void hkVertexFormat_dtor() {
-}
-}   // namespace f4m_141ac1b90
-
 // @f4 0x141ac1be0
 // hkVertexFormat::`scalar deleting destructor'
 namespace f4m_141ac1bf0 {

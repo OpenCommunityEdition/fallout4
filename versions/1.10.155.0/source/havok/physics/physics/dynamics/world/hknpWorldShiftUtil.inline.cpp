@@ -13,3 +13,7 @@ template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template struct Emit<hkArray<hkAabb16, hkContainerHeapAllocator> & (hknpBodyManager::*)(), &hknpBodyManager::accessPreviousAabbs>;
+
+#ifdef BETAVERSION
+int (*phkMath_clamp_int_int_int)(int, int, int) = &hkMath::clamp<int, int, int>;
+#endif

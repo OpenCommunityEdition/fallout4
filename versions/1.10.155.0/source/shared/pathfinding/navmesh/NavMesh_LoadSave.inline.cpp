@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for NavMesh_LoadSave.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSNavmeshCoverEdge;
+
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -7,6 +9,7 @@
 #include "bscore/bstscattertable.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bspathfinding/bsnavmeshcoveredge.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "shared/pathfinding/navmesh/navmesh.h"
 

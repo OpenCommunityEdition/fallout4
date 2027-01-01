@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for VelocityObstacle.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) Sphere;
 namespace VelocityObstacle { struct __declspec(dllexport) MovingSphere; }
 namespace VelocityObstacle { class __declspec(dllexport) Polygon; }
 
@@ -9,6 +10,7 @@ namespace VelocityObstacle { class __declspec(dllexport) Polygon; }
 #include "bscore/bstsmallarray.h"
 #include "bspathfinding/bsfastnavmeshhandles.h"
 #include "bspathfinding/bsnavmesh.h"
+#include "bspathfinding/bsnavmeshprimitives.h"
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/velocityobstacle.h"
 #include "bssystem/bstsmartpointer.h"
@@ -43,6 +45,8 @@ template BSFastNavmeshVertHandle const & BSTArray<BSFastNavmeshVertHandle, BSScr
 template NiPoint3 & BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<120>>::operator[](unsigned int);
 template VelocityObstacle::ObstaclePolygon & BSTArray<VelocityObstacle::ObstaclePolygon, BSScrapArrayAllocator>::operator[](unsigned int);
 template VelocityObstacle::ObstaclePolygon & BSTArray<VelocityObstacle::ObstaclePolygon, BSTArrayHeapAllocator>::operator[](unsigned int);
+template BSFastNavmeshVertHandle const & BSTArrayConstIterator<BSFastNavmeshVertHandle>::operator*() const;
+template BSTArrayConstIterator<BSFastNavmeshVertHandle> & BSTArrayConstIterator<BSFastNavmeshVertHandle>::operator++();
 template unsigned int BSTArray<BSScrapArray<BSFastNavmeshVertHandle> *, BSScrapArrayAllocator>::Add(BSScrapArray<BSFastNavmeshVertHandle> *const &);
 template unsigned int BSTArray<BSFastNavmeshVertHandle, BSScrapArrayAllocator>::Add(BSFastNavmeshVertHandle const &);
 template unsigned int BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<120>>::Add(NiPoint3 const &);

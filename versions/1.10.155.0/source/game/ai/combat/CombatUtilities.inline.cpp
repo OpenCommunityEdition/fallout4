@@ -4,6 +4,8 @@ namespace CombatMathUtilities { class __declspec(dllexport) Line; }
 namespace CombatMathUtilities { class __declspec(dllexport) Plane; }
 class __declspec(dllexport) hkReferencedObject;
 class __declspec(dllexport) CombatRange;
+class __declspec(dllexport) TESShout;
+class __declspec(dllexport) ActorState;
 class __declspec(dllexport) BGSAttackData;
 class __declspec(dllexport) bhkPickData;
 class __declspec(dllexport) BGSEncounterZone;
@@ -11,6 +13,7 @@ struct __declspec(dllexport) FindTriangleForLocationFilterCheckDeltaZ;
 class __declspec(dllexport) CombatInventory;
 class __declspec(dllexport) TESObjectWEAP;
 
+#include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -23,10 +26,13 @@ class __declspec(dllexport) TESObjectWEAP;
 #include "bspathfinding/bsfastnavmeshhandles.h"
 #include "bspathfinding/bspathfind.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "game/ai/actorstate.h"
 #include "game/ai/aiprocess.h"
 #include "game/ai/combat/combatdefs.h"
 #include "game/ai/combat/combatinventory.h"
 #include "game/ai/combat/combatmathutilities.h"
+#include "game/ai/combat/combatpathingrequest.h"
+#include "game/ai/combat/combatutilities.local.h"
 #include "game/ai/detection/detectionstate.h"
 #include "game/ai/movement/staticavoidnodemanager.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
@@ -38,6 +44,9 @@ class __declspec(dllexport) TESObjectWEAP;
 #include "shared/tesforms/objects/bgsobjectinstance.h"
 #include "shared/tesforms/objects/tesobjectweap.h"
 #include "shared/tesforms/world/bgsencounterzone.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template BGSObjectInstance::operator TESShout *() const;
 template unsigned int BSTArray<BSTTuple<BSFastNavmeshEdgeHandle, float>, BSScrapArrayAllocator>::Add<BSFastNavmeshEdgeHandle, float>(BSFastNavmeshEdgeHandle, float);
@@ -45,6 +54,8 @@ template unsigned int BSTArray<BSTTuple<CombatMathUtilities::LineSegment, float>
 template void BSTArray<BSTTuple<BSFastNavmeshEdgeHandle, float>, BSScrapArrayAllocator>::ConstructItems<BSFastNavmeshEdgeHandle, float>(unsigned int, unsigned int, BSFastNavmeshEdgeHandle, float);
 template void BSTArray<BSTTuple<CombatMathUtilities::LineSegment, float>, BSScrapArrayAllocator>::ConstructItems<CombatMathUtilities::LineSegment, float>(unsigned int, unsigned int, CombatMathUtilities::LineSegment, float);
 template CombatMathUtilities::SweptShape<CombatMathUtilities::Sphere> CombatMathUtilities::CreateMovingShape<CombatMathUtilities::Sphere>(CombatMathUtilities::Sphere const &, NiPoint3 const &);
+template BSContainer::ForEachResult BSTArray<EquippedItem, BSTArrayHeapAllocator>::ForEach<CheckMagicFunctor>(CheckMagicFunctor &) const;
+template BSContainer::ForEachResult AIProcess::ForEachEquippedItem<CheckMagicFunctor>(CheckMagicFunctor &) const;
 template BSScrapArray<BSTTuple<BSFastNavmeshEdgeHandle, float>>::BSScrapArray(unsigned int);
 template BSScrapArray<BSTTuple<CombatMathUtilities::LineSegment, float>>::BSScrapArray(unsigned int);
 template BSTArray<BSTTuple<BSFastNavmeshEdgeHandle, float>, BSScrapArrayAllocator>::BSTArray(unsigned int);
@@ -66,6 +77,10 @@ template bool BSTArrayConstIterator<BSTTuple<BSFastNavmeshEdgeHandle, float>>::o
 template bool BSTArrayConstIterator<BSTTuple<CombatMathUtilities::LineSegment, float>>::operator!=(BSTArrayConstIterator<BSTTuple<CombatMathUtilities::LineSegment, float>> const &) const;
 template BSTTuple<CombatMathUtilities::LineSegment, float> & BSTArray<BSTTuple<CombatMathUtilities::LineSegment, float>, BSScrapArrayAllocator>::operator[](unsigned int);
 template BSFastNavmeshEdgeHandle const & BSTArray<BSFastNavmeshEdgeHandle, BSScrapArrayAllocator>::operator[](unsigned int) const;
+template BSTTuple<BSFastNavmeshEdgeHandle, float> & BSTArrayIterator<BSTTuple<BSFastNavmeshEdgeHandle, float>>::operator*() const;
+template BSTTuple<CombatMathUtilities::LineSegment, float> & BSTArrayIterator<BSTTuple<CombatMathUtilities::LineSegment, float>>::operator*() const;
+template BSTArrayIterator<BSTTuple<BSFastNavmeshEdgeHandle, float>> & BSTArrayIterator<BSTTuple<BSFastNavmeshEdgeHandle, float>>::operator++();
+template BSTArrayIterator<BSTTuple<CombatMathUtilities::LineSegment, float>> & BSTArrayIterator<BSTTuple<CombatMathUtilities::LineSegment, float>>::operator++();
 template unsigned int BSTArray<BSFastNavmeshEdgeHandle, BSScrapArrayAllocator>::Add(BSFastNavmeshEdgeHandle &&);
 template unsigned int BSTArray<BSTTuple<BSFastNavmeshEdgeHandle, float>, BSScrapArrayAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSTTuple<CombatMathUtilities::LineSegment, float>, BSScrapArrayAllocator>::AddUninitialized();
@@ -82,3 +97,7 @@ template BSTArrayIterator<BSTTuple<BSFastNavmeshEdgeHandle, float>> BSTArray<BST
 template BSTArrayIterator<BSTTuple<CombatMathUtilities::LineSegment, float>> BSTArray<BSTTuple<CombatMathUtilities::LineSegment, float>, BSScrapArrayAllocator>::begin();
 template BSTArrayIterator<BSTTuple<BSFastNavmeshEdgeHandle, float>> BSTArray<BSTTuple<BSFastNavmeshEdgeHandle, float>, BSScrapArrayAllocator>::end();
 template BSTArrayIterator<BSTTuple<CombatMathUtilities::LineSegment, float>> BSTArray<BSTTuple<CombatMathUtilities::LineSegment, float>, BSScrapArrayAllocator>::end();
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+#endif

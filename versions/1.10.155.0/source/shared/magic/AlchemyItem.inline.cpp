@@ -6,10 +6,10 @@ class __declspec(dllexport) TESObject;
 class __declspec(dllexport) AlchemyItem;
 class __declspec(dllexport) MagicItem;
 class __declspec(dllexport) TESForm;
+class __declspec(dllexport) BGSDefaultObjectManager;
 class __declspec(dllexport) BGSEquipType;
 class __declspec(dllexport) TESTexture;
 class __declspec(dllexport) ActorValue;
-class __declspec(dllexport) BGSDefaultObjectManager;
 class __declspec(dllexport) BGSModelMaterialSwap;
 class __declspec(dllexport) BGSPickupPutdownSounds;
 

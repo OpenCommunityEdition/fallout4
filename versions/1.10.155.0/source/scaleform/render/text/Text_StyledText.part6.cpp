@@ -829,24 +829,6 @@ StyledText::ParagraphPtrWrapper::ParagraphPtrWrapper(Paragraph *ptr)
 }   // namespace Scaleform
 }   // namespace f4m_142276830
 
-// @f4 0x142276830
-// Scaleform::Render::Text::StyledText::ParagraphPtrWrapper::ParagraphPtrWrapper   text_styledtext.h:324
-namespace f4m_142276840 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-
-Object* StyledText_ParagraphPtrWrapper_ctor_2(Object* apArg1)
-{
-    apArg1->m0 = 0;
-    return apArg1;
-}
-}   // namespace f4m_142276840
-
 // @f4 0x142276ae0
 // Scaleform::Render::Text::Paragraph::TextBuffer::TextBuffer   text_styledtext.cpp:41
 namespace f4m_142276af0 {
@@ -2293,45 +2275,6 @@ void Paragraph::FormatRunIterator::operator++()
 }
 }}}
 }   // namespace f4m_142277cb0
-
-// @f4 0x142277d10
-// Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper,Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper,2>,Scaleform::ArrayDe   sf_array.h:653
-namespace f4m_142277d20 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    Object2* m0; // +0x0
-    Object3* m8; // +0x8
-};
-
-struct Object2
-{
-    uint8_t pad0[0x8];
-    void* m8; // +0x8
-};
-
-struct Object3
-{
-    uint8_t pad0[0x1];
-    unsigned char m1; // +0x1
-};
-
-
-Object* ArrayBase_Iterator_op_increment(Object* apArg1)
-{
-    if (apArg1->m0 != 0)
-    {
-        if ((__int64)apArg1->m8 < (__int64)apArg1->m0->m8)
-        {
-            apArg1->m8 = (Object3*)&apArg1->m8->m1;
-        }
-    }
-    return apArg1;
-}
-}   // namespace f4m_142277d20
 
 // @f4 0x142277e30
 // Scaleform::Render::Text::Paragraph::CharactersIterator::operator+=   text_styledtext.cpp:855
@@ -6529,46 +6472,6 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Paragraph_TextBuffer_GetSize()
 }
 }   // namespace f4m_14227cc60
 
-// @f4 0x14227cc70
-// Scaleform::Render::Text::Paragraph::GetText   text_styledtext.h:258
-namespace f4m_14227cc80 {
-__int64 Text_Paragraph_GetText(const __int64* value)
-{
-    return *value;
-}
-}   // namespace f4m_14227cc80
-
-// @f4 0x14227cc80
-// Scaleform::Render::Text::Paragraph::GetText   text_styledtext.h:257
-namespace f4m_14227cc90 {
-// Scaleform::Render::Text::Paragraph layout from the development-build symbols.
-namespace Scaleform {
-namespace Render {
-namespace Text {
-
-class Paragraph {
-public:
-    // TextBuffer holds the paragraph's wide-character text; its first member is
-    // the pointer returned by GetText().
-    struct TextBuffer {
-        wchar_t const* pData;
-    };
-
-    TextBuffer Text;
-
-    wchar_t const* GetText() const;
-};
-
-// src: PC_PDB_2019 0x14227cc90
-wchar_t const* Paragraph::GetText() const {
-    return Text.pData;
-}
-
-} // namespace Text
-} // namespace Render
-} // namespace Scaleform
-}   // namespace f4m_14227cc90
-
 // @f4 0x14227cc90
 // Scaleform::Render::Text::StyledText::GetText   text_styledtext.cpp:1700
 namespace f4m_14227cca0 {
@@ -8294,24 +8197,6 @@ int StyledText_ParagraphComparator_Less(const Scaleform::Render::Text::Paragraph
 }
 }   // namespace f4m_14227ed30
 
-// @f4 0x14227ed90
-// Scaleform::Render::Text::StyledText::NewLineChar   text_styledtext.h:546
-namespace f4m_14227eda0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x40];
-    unsigned char m40; // +0x40
-};
-
-
-int Text_StyledText_NewLineChar(Object* apArg1)
-{
-    return ((apArg1->m40 & 2) != 0 ? 0xd : 0xa);
-}
-}   // namespace f4m_14227eda0
-
 // @f4 0x14227edd0
 // Scaleform::Render::Text::StyledText::OnParagraphRemoving   text_styledtext.cpp:2285
 namespace f4m_14227ede0 {
@@ -8700,64 +8585,6 @@ void Text_Style_Reset(Object_14227fb50* apArg1)
     Text_ParagraphFormat_dtor((RefCountedBlock_142276d00*)&tmp);
 }
 }   // namespace f4m_14227fb50
-
-// @f4 0x14227fc20
-// Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper,Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper,2>,Scaleform::ArrayDe   sf_array.h:458
-namespace f4m_14227fc30 {
-struct Object
-{
-    void** elements;
-    uint64_t count;
-};
-
-void Scaleform_ArrayDataBase_ResizeNoConstruct(Object* object, Object* other, uint64_t count);
-
-void Scaleform_ArrayBase_Resize(Object* object, uint64_t count)
-{
-    uint64_t oldCount = object->count;
-    Scaleform_ArrayDataBase_ResizeNoConstruct(object, object, count);
-    if (count > oldCount)
-    {
-        void** element = object->elements + oldCount;
-        uint64_t remaining = count - oldCount;
-        for (; remaining != 0; --remaining)
-        {
-            if (element)
-                *element = nullptr;
-            ++element;
-        }
-    }
-}
-}   // namespace f4m_14227fc30
-
-// @f4 0x14227fcf0
-// Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper,Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper,2>,Scaleform::ArrayDefaultPolicy>::Resize   sf_array.h:234
-namespace f4m_14227fd00 {
-struct Object
-{
-    void** elements;
-    uint64_t count;
-};
-
-void Scaleform_ArrayDataBase_ResizeNoConstruct(Object* object, Object* other, uint64_t count);
-
-void Scaleform_ArrayData_Resize(Object* object, uint64_t count)
-{
-    uint64_t oldCount = object->count;
-    Scaleform_ArrayDataBase_ResizeNoConstruct(object, object, count);
-    if (count > oldCount)
-    {
-        void** element = object->elements + oldCount;
-        uint64_t remaining = count - oldCount;
-        for (; remaining != 0; --remaining)
-        {
-            if (element)
-                *element = nullptr;
-            ++element;
-        }
-    }
-}
-}   // namespace f4m_14227fd00
 
 // @f4 0x14227fdf0
 // Scaleform::ArrayDataBase<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper,Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper,2>,Scaleform::ArrayDefaultPolicy>::Res   sf_array.h:176

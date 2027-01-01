@@ -1,13 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TESTrapListener.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) bhkTrapListener;
 class __declspec(dllexport) BSPrecisionTimeStamp;
+class __declspec(dllexport) bhkCollisionFilter;
 class __declspec(dllexport) BSPrecisionTimer;
 class __declspec(dllexport) BGSDestructibleObjectForm;
 class __declspec(dllexport) TargetEntry;
-class __declspec(dllexport) bhkCollisionFilter;
 class __declspec(dllexport) TESRace;
 class __declspec(dllexport) bhkWorld;
-class __declspec(dllexport) bhkTrapListener;
 
 #include "bscore/bsprecisiontimer.h"
 #include "bscore/bstarray.h"
@@ -60,6 +60,11 @@ template bool BSTObjectArena<hknpBody const *, BSTObjectArenaScrapAlloc, 32>::It
 template ActiveTriggers::TrapTriggerInfo & BSTArray<ActiveTriggers::TrapTriggerInfo, BSTArrayHeapAllocator>::operator[](unsigned int);
 template ActiveTriggers::TrapTriggerInfo const & BSTArray<ActiveTriggers::TrapTriggerInfo, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template hknpBodyId const & BSTArray<hknpBodyId, BSTSmallArrayHeapAllocator<4>>::operator[](unsigned int) const;
+template ActiveTriggers::TrapTriggerInfo * BSTArrayIterator<ActiveTriggers::TrapTriggerInfo>::operator->() const;
+template ActiveTriggers::TrapTriggerInfo & BSTArrayIterator<ActiveTriggers::TrapTriggerInfo>::operator*() const;
+template hknpBody const *& BSTObjectArena<hknpBody const *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
+template BSTArrayIterator<ActiveTriggers::TrapTriggerInfo> & BSTArrayIterator<ActiveTriggers::TrapTriggerInfo>::operator++();
+template BSTObjectArena<hknpBody const *, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<hknpBody const *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
 template unsigned int BSTArray<ActiveTriggers::TrapTriggerInfo, BSTArrayHeapAllocator>::Add(ActiveTriggers::TrapTriggerInfo const &);
 template unsigned int BSTArray<hknpBodyId, BSTSmallArrayHeapAllocator<4>>::Add(hknpBodyId const &);
 template unsigned int BSTArray<ActiveTriggers::TrapTriggerInfo, BSTArrayHeapAllocator>::AddUninitialized();

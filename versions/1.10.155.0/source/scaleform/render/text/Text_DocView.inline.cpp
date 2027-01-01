@@ -4,6 +4,7 @@ namespace Scaleform { namespace Render { namespace Text { class __declspec(dllex
 namespace Scaleform { namespace Render { class __declspec(dllexport) Font; } }
 namespace Scaleform { namespace Render { namespace Text { class __declspec(dllexport) Paragraph; } } }
 namespace Scaleform { namespace Render { namespace Text { class __declspec(dllexport) Highlighter; } } }
+namespace Scaleform { namespace Render { namespace Text { struct __declspec(dllexport) HighlightInfo; } } }
 
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
@@ -21,6 +22,13 @@ namespace Scaleform { namespace Render { namespace Text { class __declspec(dllex
 #include "scaleform/render/text/text_highlight.h"
 #include "scaleform/render/text/text_linebuffer.h"
 #include "scaleform/render/text/text_styledtext.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template bool Scaleform::HashNode<Scaleform::Render::Text::TextFormat const *, Scaleform::Ptr<Scaleform::Render::Text::FontHandle>, Scaleform::IdentityHash<Scaleform::Render::Text::TextFormat const *>>::operator==<Scaleform::Render::Text::TextFormat const *>(Scaleform::Render::Text::TextFormat const *const &) const;
 template bool Scaleform::HashNode<Scaleform::Render::Text::TextFormat const *, Scaleform::Ptr<Scaleform::Render::Text::FontHandle>, Scaleform::IdentityHash<Scaleform::Render::Text::TextFormat const *>>::operator==<Scaleform::HashNode<Scaleform::Render::Text::TextFormat const *, Scaleform::Ptr<Scaleform::Render::Text::FontHandle>, Scaleform::IdentityHash<Scaleform::Render::Text::TextFormat const *>>::NodeRef>(Scaleform::HashNode<Scaleform::Render::Text::TextFormat const *, Scaleform::Ptr<Scaleform::Render::Text::FontHandle>, Scaleform::IdentityHash<Scaleform::Render::Text::TextFormat const *>>::NodeRef const &) const;
@@ -102,6 +110,11 @@ template Scaleform::Ptr<Scaleform::Render::Text::DocView::DocumentText>::operato
 template Scaleform::Ptr<Scaleform::Render::Text::EditorKitBase>::operator Scaleform::Render::Text::EditorKitBase *() const;
 template Scaleform::Ptr<Scaleform::Render::Text::FontManagerBase>::operator Scaleform::Render::Text::FontManagerBase *() const;
 template Scaleform::HashNode<Scaleform::Render::Text::TextFormat const *, Scaleform::Ptr<Scaleform::Render::Text::FontHandle>, Scaleform::IdentityHash<Scaleform::Render::Text::TextFormat const *>>::NodeRef::operator Scaleform::Render::Text::TextFormat const *const &() const;
+template Scaleform::Render::Text::CompositionStringBase * Scaleform::Ptr<Scaleform::Render::Text::CompositionStringBase>::operator->() const;
+template Scaleform::Render::Text::DocView::DocumentListener * Scaleform::Ptr<Scaleform::Render::Text::DocView::DocumentListener>::operator->() const;
+template Scaleform::Render::Text::EditorKitBase * Scaleform::Ptr<Scaleform::Render::Text::EditorKitBase>::operator->() const;
+template struct Emit<Scaleform::Render::Text::Paragraph::CharacterInfo * (Scaleform::Render::Text::Paragraph::CharactersIterator::*)(), &Scaleform::Render::Text::Paragraph::CharactersIterator::operator->>;
+template struct Emit<const Scaleform::Render::Text::Paragraph::StyledTextRun * (Scaleform::Render::Text::Paragraph::FormatRunIterator::*)(), &Scaleform::Render::Text::Paragraph::FormatRunIterator::operator->>;
 template unsigned __int64 Scaleform::IdentityHash<Scaleform::Render::Text::TextFormat const *>::operator()(Scaleform::Render::Text::TextFormat const *const &) const;
 template Scaleform::Render::Rect<float> const & Scaleform::Render::Rect<float>::operator+=(Scaleform::Render::Point<float> const &);
 template void * Scaleform::AllocatorBaseDH<74>::Alloc(void const *, unsigned __int64, char const *, unsigned int);
@@ -123,6 +136,7 @@ template void Scaleform::HashsetNodeEntry<Scaleform::HashNode<Scaleform::Render:
 template Scaleform::Ptr<Scaleform::Render::Text::FontHandle> * Scaleform::Hash<Scaleform::Render::Text::TextFormat const *, Scaleform::Ptr<Scaleform::Render::Text::FontHandle>, Scaleform::IdentityHash<Scaleform::Render::Text::TextFormat const *>, Scaleform::AllocatorDH<Scaleform::Render::Text::TextFormat const *, 74>, Scaleform::HashNode<Scaleform::Render::Text::TextFormat const *, Scaleform::Ptr<Scaleform::Render::Text::FontHandle>, Scaleform::IdentityHash<Scaleform::Render::Text::TextFormat const *>>, Scaleform::HashsetNodeEntry<Scaleform::HashNode<Scaleform::Render::Text::TextFormat const *, Scaleform::Ptr<Scaleform::Render::Text::FontHandle>, Scaleform::IdentityHash<Scaleform::Render::Text::TextFormat const *>>, Scaleform::HashNode<Scaleform::Render::Text::TextFormat const *, Scaleform::Ptr<Scaleform::Render::Text::FontHandle>, Scaleform::IdentityHash<Scaleform::Render::Text::TextFormat const *>>::NodeHashF>, Scaleform::HashSetDH<Scaleform::HashNode<Scaleform::Render::Text::TextFormat const *, Scaleform::Ptr<Scaleform::Render::Text::FontHandle>, Scaleform::IdentityHash<Scaleform::Render::Text::TextFormat const *>>, Scaleform::HashNode<Scaleform::Render::Text::TextFormat const *, Scaleform::Ptr<Scaleform::Render::Text::FontHandle>, Scaleform::IdentityHash<Scaleform::Render::Text::TextFormat const *>>::NodeHashF, Scaleform::HashNode<Scaleform::Render::Text::TextFormat const *, Scaleform::Ptr<Scaleform::Render::Text::FontHandle>, Scaleform::IdentityHash<Scaleform::Render::Text::TextFormat const *>>::NodeAltHashF, 74, Scaleform::HashsetNodeEntry<Scaleform::HashNode<Scaleform::Render::Text::TextFormat const *, Scaleform::Ptr<Scaleform::Render::Text::FontHandle>, Scaleform::IdentityHash<Scaleform::Render::Text::TextFormat const *>>, Scaleform::HashNode<Scaleform::Render::Text::TextFormat const *, Scaleform::Ptr<Scaleform::Render::Text::FontHandle>, Scaleform::IdentityHash<Scaleform::Render::Text::TextFormat const *>>::NodeHashF>>>::Get(Scaleform::Render::Text::TextFormat const *const &);
 template unsigned __int64 Scaleform::HashsetNodeEntry<Scaleform::HashNode<Scaleform::Render::Text::TextFormat const *, Scaleform::Ptr<Scaleform::Render::Text::FontHandle>, Scaleform::IdentityHash<Scaleform::Render::Text::TextFormat const *>>, Scaleform::HashNode<Scaleform::Render::Text::TextFormat const *, Scaleform::Ptr<Scaleform::Render::Text::FontHandle>, Scaleform::IdentityHash<Scaleform::Render::Text::TextFormat const *>>::NodeHashF>::GetCachedHash(unsigned __int64) const;
 template unsigned __int64 Scaleform::ArrayDataBase<Scaleform::Render::Text::DocView::ImageSubstitutor::Element, Scaleform::AllocatorLH<Scaleform::Render::Text::DocView::ImageSubstitutor::Element, 2>, Scaleform::ArrayDefaultPolicy>::GetCapacity() const;
+template struct Emit<unsigned __int64 (Scaleform::Render::Text::Paragraph::CharactersIterator::*)() const, &Scaleform::Render::Text::Paragraph::CharactersIterator::GetCurTextIndex>;
 template unsigned __int64 Scaleform::HashNode<Scaleform::Render::Text::TextFormat const *, Scaleform::Ptr<Scaleform::Render::Text::FontHandle>, Scaleform::IdentityHash<Scaleform::Render::Text::TextFormat const *>>::GetHash() const;
 template unsigned __int64 Scaleform::HashNode<Scaleform::Render::Text::TextFormat const *, Scaleform::Ptr<Scaleform::Render::Text::FontHandle>, Scaleform::IdentityHash<Scaleform::Render::Text::TextFormat const *>>::NodeRef::GetHash() const;
 template Scaleform::Render::Text::EditorKitBase * Scaleform::Ptr<Scaleform::Render::Text::EditorKitBase>::GetPtr() const;

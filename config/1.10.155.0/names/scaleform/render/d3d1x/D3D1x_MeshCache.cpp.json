@@ -24,17 +24,12 @@
 "Scaleform_AllocAddr_Free": "?Free@AllocAddr@Scaleform@@QEAA_K_K0@Z"
 },
 "3": {
-"?D3D1x_MeshCache_GetQueueMode@f4m_142338710@@YAHXZ": "?GetQueueMode@MeshCache@D3D1x@Render@Scaleform@@UEBA?AW4QueueMode@134@XZ",
 "?Render_MeshBuffer_GetSize@f4m_142338750@@YAPEAXPEAUGetter142338750@1@@Z": "?GetSize@MeshBuffer@Render@Scaleform@@QEBA_KXZ",
 "?Render_MeshCacheListSet_GetSlot@f4m_142338760@@YAPEAPEAXPEAURecord24_142338770@1@H@Z": "?GetSlot@MeshCacheListSet@Render@Scaleform@@QEAAAEAUListSlot@123@W4MeshCacheListType@23@@Z",
 "?Render_MeshCache_GetParams@f4m_1423386f0@@YAPEAXPEAUSelf1423386f0@1@@Z": "?GetParams@MeshCache@Render@Scaleform@@UEBAAEBUMeshCacheParams@23@XZ",
 "?Render_PrimitiveBatch_GetPrimitive@f4m_142338700@@YAPEAXPEAUGetter142338700@1@@Z": "?GetPrimitive@PrimitiveBatch@Render@Scaleform@@QEBAPEAVPrimitive@23@XZ"
 },
 "4": {
-"?D3D1x_IndexBuffer_GetBufferType@f4m_142338650@@YAHXZ": "?GetBufferType@IndexBuffer@D3D1x@Render@Scaleform@@UEBA?AW4BufferType@MeshBuffer@234@XZ",
-"?D3D1x_MeshBufferSet_GetGranularity@f4m_1423386a0@@YAPEAXPEAUGetter1423386a0@1@@Z": "?GetGranularity@MeshBufferSet@D3D1x@Render@Scaleform@@QEBA_KXZ",
-"?D3D1x_MeshBuffer_GetIndex@f4m_1423386b0@@YAPEAXPEAUGetter1423386b0@1@@Z": "?GetIndex@MeshBuffer@D3D1x@Render@Scaleform@@QEBA_KXZ",
-"?D3D1x_VertexBuffer_GetBufferType@f4m_142338660@@YAHXZ": "?GetBufferType@VertexBuffer@D3D1x@Render@Scaleform@@UEBA?AW4BufferType@MeshBuffer@234@XZ",
 "?MeshCacheItem_MeshBaseContent_GetMeshCount@f4m_1423386d0@@YAHPEBURecord_1423386d0@1@@Z": "?GetMeshCount@MeshBaseContent@MeshCacheItem@Render@Scaleform@@QEBAIXZ"
 },
 "5": {
@@ -143,7 +138,6 @@
 "?IsPending@FenceImpl@Render@Scaleform@f4m_142339be0@@QEBA_NW4FenceType@234@@Z": "?IsPending@FenceImpl@Render@Scaleform@@QEBA_NW4FenceType@23@@Z",
 "?MeshBuffer_LockList_UnlockAll@f4m_142339430@@YAXPEA_J_K@Z": "?UnlockAll@LockList@MeshBuffer@D3D1x@Render@Scaleform@@QEAAXPEAUID3D11DeviceContext@@@Z",
 "?Normalise@Owner142339510@f4m_142339510@@QEAAXPEAUParams142339510@2@@Z": "?adjustMeshCacheParams@MeshCache@D3D1x@Render@Scaleform@@AEAAXPEAUMeshCacheParams@34@@Z",
-"?ReadByteAt1E0@f4m_142337a30@@YAEPEBE@Z": "?AreBuffersLocked@MeshCache@D3D1x@Render@Scaleform@@UEBA_NXZ",
 "?RemoveSegment@AllocAddr@Scaleform@f4m_142337b00@@QEAAX_K0@Z": "?RemoveSegment@AllocAddr@Scaleform@@QEAAX_K0@Z",
 "?RemoveSegment@AllocAddr@Scaleform@f4m_1423398c0@@QEAAX_K0@Z": "?RemoveSegment@AllocAddr@Scaleform@@QEAAX_K0@Z",
 "?Render_MeshCacheItem_Create@f4m_142337f70@@YAPEAUCompositeShape@1@IPEAUContext@1@_KPEBUChildList@1@1II@Z": "?Create@MeshCacheItem@Render@Scaleform@@SAPEAV123@W4MeshType@123@PEAVMeshCacheListSet@23@_KAEAUMeshBaseContent@123@2II@Z",

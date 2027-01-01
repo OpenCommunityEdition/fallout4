@@ -1,3 +1,4 @@
+#include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "shared/misc/xgamesetting.h"
 
@@ -53,6 +54,14 @@ SettingT<GameSettingCollection> sNeutralEmotionalState("sDefaultEmotionalState",
 SettingT<GameSettingCollection> fVATSEmotionTransitionTime("fVATSEmotionTransitionTime", 0.05f);
 SettingT<GameSettingCollection> fDefaultEmotionTransitionTime("fDefaultEmotionTransitionTime", 0.1f);
 SettingT<GameSettingCollection> fDefaultDialogueEmotionTransitionTime("fDefaultDialogueEmotionTransitionTime", 0.5f);
+
+void UpdateToRecip(const Setting &arSetting, float *apValue) {
+    if (arSetting.Float() > 0.001f)
+        *apValue = 1.0f / arSetting.Float();
+    else
+        *apValue = 0.0f;
+}
+
 SettingT<GameSettingCollection> fAllowedBlendLipMorphOutSpeedPerSecond("fAllowedBlendLipMorphOutSpeedPerSecond", 5.0f);
 SettingT<GameSettingCollection> fBlendOutTimeAtEndOfLine("fBlendOutTimeAtEndOfLine", 0.5f);
 

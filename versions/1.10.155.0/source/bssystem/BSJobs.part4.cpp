@@ -1170,38 +1170,6 @@ void BSJobs_JobThread_ForEachThread(SetupBlock_141b51cb0* block)
 }
 }   // namespace f4m_141b51cb0
 
-// @f4 0x141b51e50
-// BSTArray<BSTAtomicValue<unsigned int>,BSTArrayHeapAllocator>::BSTArray<BSTAtomicValue<unsigned int>,BSTArrayHeapAllocator>   bstarray.inl:56
-namespace f4m_141b51e60 {
-extern "C" void BSTArrayHeapAllocator_ctor(void* self);
-extern "C" void BSTArrayBase_ctor(void* self);
-extern "C" void BSTArrayBase_InitialReserve(void* self, void* functor, uint32_t count, uint32_t itemSize);
-extern "C" void* DAT_142c4a948;
-
-struct BSTArray_1400a7ca0 {
-    void* data;
-    uint32_t capacity;
-    uint32_t pad0c;
-    uint32_t size;
-    uint32_t pad14;
-    void* allocator;
-};
-
-extern "C" BSTArray_1400a7ca0* BSTArray_ctor_2(BSTArray_1400a7ca0* self, uint32_t count)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->size);
-    struct {
-        void* vtable;
-        void* allocator;
-    } functor;
-    functor.vtable = &DAT_142c4a948;
-    functor.allocator = self;
-    BSTArrayBase_InitialReserve(&self->size, &functor, count, 4);
-    return self;
-}
-}   // namespace f4m_141b51e60
-
 // @f4 0x141b51eb0
 // BSTArray<BSTAtomicValue<__int64>,BSTArrayHeapAllocator>::BSTArray<BSTAtomicValue<__int64>,BSTArrayHeapAllocator>   bstarray.inl:56
 namespace f4m_141b51ec0 {
@@ -2229,27 +2197,6 @@ void BSJobs_JobThread_InitThreads(Triple* entries, uint32_t count, uint32_t tota
     }
 }
 }   // namespace f4m_141b53120
-
-// @f4 0x141b53230
-// BSTArray<BSTAtomicValue<unsigned int>,BSTArrayHeapAllocator>::InitialReserve   bstarray.inl:1486
-namespace f4m_141b53240 {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_InitialReserve_3(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_3(uint32_t count)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 4);
-}
-}   // namespace f4m_141b53240
 
 // @f4 0x141b53270
 // BSTArray<BSTAtomicValue<__int64>,BSTArrayHeapAllocator>::InitialReserve   bstarray.inl:1486

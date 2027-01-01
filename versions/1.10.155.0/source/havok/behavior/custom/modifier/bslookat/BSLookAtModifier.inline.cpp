@@ -13,6 +13,9 @@ class __declspec(dllexport) BSILookAtModifierSingleton;
 #include "havok/source/behavior/custom/modifier/bslookat/bslookatmodifierbonedata.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template void hkArrayUtil::constructWithArray<BSLookAtModifierBoneData>(BSLookAtModifierBoneData *, int, BSLookAtModifierBoneData const *, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<BSLookAtModifierBoneData>(BSLookAtModifierBoneData *, int, hkTrait::TraitBool<0>);
@@ -35,3 +38,8 @@ template void hkArray<BSLookAtModifierBoneData, hkContainerHeapAllocator>::clear
 template void hkArrayBase<BSLookAtModifierBoneData>::copy(BSLookAtModifierBoneData *, BSLookAtModifierBoneData const *, int);
 template hkArrayBase<BSLookAtModifierBoneData> & hkArrayBase<BSLookAtModifierBoneData>::copyFromArray(hkMemoryAllocator &, hkArrayBase<BSLookAtModifierBoneData> const &, hkTrait::TraitBool<0>);
 template int hkArrayBase<BSLookAtModifierBoneData>::getCapacity() const;
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+#endif

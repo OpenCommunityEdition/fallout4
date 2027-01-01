@@ -34,6 +34,14 @@ void BSDynamicLines::SetDynamicDataSize(unsigned int auiDynamicDataSize) {
     uiDynamicDataSize = auiDynamicDataSize;
 }
 
+namespace CreateNS_BSDynamicLines {
+
+NiObject *Create() {
+    return BSDynamicLines::CreateObject();
+}
+
+}  // namespace CreateNS_BSDynamicLines
+
 void BSDynamicLines::LinkObject(NiStream &kStream) {
     BSGeometry::LinkObject(kStream);
 }

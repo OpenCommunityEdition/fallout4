@@ -648,45 +648,6 @@ BehaviorGraphSwapSetupFunctor* BehaviorGraphSwapSetupFunctor_scalar_deleting_des
 }
 }   // namespace f4m_1416fd250
 
-// @f4 0x1416fd290
-// BShkbUtils::SearchAllStateMachineChildrenFunctor::`scalar deleting destructor'
-namespace f4m_1416fd2a0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AVGraphInspectionFunctor@BShkbUtils@@)
-namespace BShkbUtils {
-    class GraphInspectionFunctor {
-    public:
-        virtual ~GraphInspectionFunctor() {}
-    };
-}
-
-// src: RTTI (.?AVSearchAllStateMachineChildrenFunctor@BShkbUtils@@)
-namespace BShkbUtils {
-    class SearchAllStateMachineChildrenFunctor : public BShkbUtils::GraphInspectionFunctor {
-    public:
-        virtual ~SearchAllStateMachineChildrenFunctor() {}
-    };
-}
-
-// src: RTTI (slot 0 of BShkbUtils::SearchAllStateMachineChildrenFunctor's vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(BShkbUtils::SearchAllStateMachineChildrenFunctor* object, unsigned int flags)
-{
-    object->BShkbUtils::SearchAllStateMachineChildrenFunctor::~SearchAllStateMachineChildrenFunctor();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_1416fd2a0
-
 // @f4 0x1416fd2e0
 // `anonymous namespace'::StateMachineDefaultConstruction::`scalar deleting destructor'
 namespace f4m_1416fd2f0 {

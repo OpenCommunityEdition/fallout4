@@ -29,8 +29,10 @@ template hkArray<hkFreeListArrayElement<hknpMaterial>, hkContainerHeapAllocator>
 template hkArrayBase<hkFreeListArrayElement<hknpMaterial>>::~hkArrayBase();
 template hkFreeListArrayElement<hknpMaterial> & hkArrayBase<hkFreeListArrayElement<hknpMaterial>>::operator[](int);
 template hknpMaterial & hkFreeListArray<hknpMaterial, hknpMaterialId, 8, hknpMaterial::FreeListArrayOperations>::operator[](hknpMaterialId);
+template hknpRefMaterial * hkRefPtr<hknpRefMaterial>::operator->() const;
 template void hkArrayBase<hkFreeListArrayElement<hknpMaterial>>::_clearAndDeallocate(hkMemoryAllocator &);
 template hkResult hkArrayBase<hkFreeListArrayElement<hknpMaterial>>::_reserveExactly(hkMemoryAllocator &, int);
+template hknpMaterialId hkFreeListArray<hknpMaterial, hknpMaterialId, 8, hknpMaterial::FreeListArrayOperations>::allocate(hknpMaterial const &);
 template void hkArrayBase<hkFreeListArrayElement<hknpMaterial>>::clear();
 template void hkArray<hkFreeListArrayElement<hknpMaterial>, hkContainerHeapAllocator>::clearAndDeallocate();
 template hkFreeListArrayElement<hknpMaterial> * hkArrayBase<hkFreeListArrayElement<hknpMaterial>>::expandByUnchecked(int);
@@ -42,3 +44,7 @@ template bool hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant>::i
 template hkResult hkArray<hkFreeListArrayElement<hknpMaterial>, hkContainerHeapAllocator>::reserveExactly(int);
 template void hkPtrAndInt<hkSlot, unsigned int, 3>::setInt(unsigned int);
 template hknpRefMaterial * hkRefPtr<hknpRefMaterial>::val() const;
+
+#ifdef BETAVERSION
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
+#endif

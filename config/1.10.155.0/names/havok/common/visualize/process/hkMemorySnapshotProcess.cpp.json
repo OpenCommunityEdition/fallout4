@@ -9,22 +9,15 @@
 "?step@hkMemorySnapshotProcess@f4m_141a8eda0@@UEAAXM@Z": "?step@hkMemorySnapshotProcess@@UEAAXM@Z"
 },
 "3": {
-"?DAT_142c4a7c0@f4m_141a8eeb0@@3PAEA": "??_7hkBaseObject@@6B@",
-"?DAT_142c4a7c0@f4m_141a8ef60@@3PEAXEA": "??_7hkBaseObject@@6B@",
-"?DAT_142dd4048@f4m_141a8eeb0@@3PAEA": "??_7hkProcess@@6B@",
-"?DAT_142dd4048@f4m_141a8ef60@@3PEAXEA": "??_7hkProcess@@6B@",
 "?DAT_142e02868@f4m_141a8ee80@@3PAEA": "??_7hkMemorySnapshotProcess@@6BhkReferencedObject@@@",
 "?DAT_142e02898@f4m_141a8ee80@@3PAEA": "??_7hkMemorySnapshotProcess@@6BhkProcess@@@",
 "?hkMemoryRouter_s_memoryRouter@f4m_141a8ed10@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141a8ef60@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkMemorySnapshotProcess_create@f4m_141a8ed10@@YA_J_K@Z": "?create@hkMemorySnapshotProcess@@SAPEAVhkProcess@@AEBV?$hkArray@PEAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
 "?hkMemorySnapshotProcess_create@f4m_141a8ed70@@YAXXZ": "?create@hkMemorySnapshotProcess@@SAPEAVhkProcess@@AEBV?$hkArray@PEAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
 "?hkMemorySnapshotProcess_ctor@f4m_141a8ed10@@YA_K_K0@Z": "??0hkMemorySnapshotProcess@@IEAA@AEBV?$hkArray@PEAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
 "?hkMemorySnapshotProcess_ctor@f4m_141a8ee80@@YAPEAUObject@1@PEAU21@@Z": "??0hkMemorySnapshotProcess@@IEAA@AEBV?$hkArray@PEAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
-"?hkMemorySnapshotProcess_dtor@f4m_141a8eeb0@@YAPEAXPEAUObject@1@@Z": "??1hkMemorySnapshotProcess@@UEAA@XZ",
 "?hkMemorySnapshotProcess_m_tag@f4m_141a8ed70@@3HA": "?m_tag@hkMemorySnapshotProcess@@1HA",
 "?hkMemorySnapshotProcess_registerProcess@f4m_141a8ed70@@YAXXZ": "?registerProcess@hkMemorySnapshotProcess@@SAXXZ",
-"?hkMemorySnapshotProcess_scalar_deleting_destructor@f4m_141a8ef60@@YAPEAXPEAUObject_141a8ef60@1@E@Z": "??_EhkMemorySnapshotProcess@@UEAAPEAXI@Z",
 "?hkProcessFactory_registerProcess@f4m_141a8ed70@@YAHPEAXPEBDP6AXXZ@Z": "?registerProcess@hkProcessFactory@@QEAAHPEBDP6APEAVhkProcess@@AEBV?$hkArray@PEAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z@Z",
 "?hkSingleton_s_instance@f4m_141a8ed70@@3PEAXEA": "?s_instance@?$hkSingleton@VhkProcessFactory@@@@2PEAVhkProcessFactory@@EA"
 }

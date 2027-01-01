@@ -2224,136 +2224,6 @@ hclTransformSetUsage::hclTransformSetUsage() throw()
 }   // namespace f4m_141db1bd0
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141db1d40
-// hkBitField::hkBitField   hkbitfield.h:471
-#pragma push_macro("HK_FORCE_INLINE")
-namespace f4m_141db1d50 {
-// Havok's forced inlining.  src: modding community (Havok headers)
-#define HK_FORCE_INLINE __forceinline
-
-// Havok's allocator interface.  src: modding community (Buffout 4 PDB)
-class hkMemoryAllocator {
-public:
-    // Slot order: src: reasoned (bufAlloc is slot 3)
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* block, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-};
-// hkContainerHeapAllocator::s_alloc  // src: reasoned (the allocator hkArray grows through)
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-// The allocator Havok containers use.  src: modding community (Buffout 4 PDB)
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-// The result of a Havok operation.  src: modding community (Buffout 4 PDB)
-enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
-struct hkResult {
-    hkResult(hkResultEnum b) : m_enum(b) {}
-    hkResultEnum m_enum;
-};
-// Havok's untyped array helpers.  src: modding community (Buffout 4 PDB)
-struct hkArrayUtil {
-    // src: PC_PDB_2019 (bound name)
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-};
-
-// The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    HK_FORCE_INLINE hkArrayBase() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    int getSize() const { return m_size; }
-    T& operator[](int i) { return m_data[i]; }
-    const T& operator[](int i) const { return m_data[i]; }
-    // Takes a buffer without checks.  src: reasoned
-    HK_FORCE_INLINE void _setDataUnchecked(T* ptr, int size, int capacityAndFlags)
-    {
-        m_data = ptr;
-        m_size = size;
-        m_capacityAndFlags = capacityAndFlags;
-    }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-// Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-template <class T, class Allocator = hkContainerHeapAllocator>
-class hkArray : public hkArrayBase<T> {
-public:
-    // Makes an array of n elements.  src: reasoned
-    HK_FORCE_INLINE explicit hkArray(int capacity)
-    {
-        const int n = capacity;
-        T* p = 0;
-        if (n) {
-            int numBytes = n * (int)sizeof(T);
-            p = static_cast<T*>(Allocator::get().bufAlloc(numBytes));
-            capacity = numBytes / (int)sizeof(T);
-        }
-        this->_setDataUnchecked(p, n, capacity ? capacity : hkArrayBase<T>::DONT_DEALLOCATE_FLAG);
-    }
-    // Copies n elements.  src: reasoned
-    static HK_FORCE_INLINE void copy(T* dst, const T* src, int n)
-    {
-        for (int i = 0; i < n; ++i)
-            *dst++ = *src++;
-    }
-    // Resizes the array.  src: reasoned
-    HK_FORCE_INLINE void setSize(int n)
-    {
-        if (this->getCapacity() < n) {
-            int capacity = 2 * this->getCapacity();
-            hkArrayUtil::_reserve(Allocator::get(), &this->m_data, n < capacity ? capacity : n, sizeof(T));
-        }
-        this->m_size = n;
-    }
-};
-
-// The words of a bit field and its bit count.  src: PC_PDB_2019 (class name)
-template <class ArrayType>
-class hkBitFieldStorage {
-public:
-    static HK_FORCE_INLINE int getNumWords(int numBits) { return (numBits + 31) >> 5; }
-
-    HK_FORCE_INLINE explicit hkBitFieldStorage(int numBits)
-        : m_words(getNumWords(numBits)), m_numBits(numBits)
-    {
-        m_words.setSize(getNumWords(numBits));
-    }
-
-    ArrayType m_words;
-    int m_numBits;
-};
-
-// The operations of a bit field over its storage.  src: PC_PDB_2019 (class name)
-template <class Storage>
-class hkBitFieldBase {
-public:
-    HK_FORCE_INLINE explicit hkBitFieldBase(int numBits) : m_storage(numBits) {}
-
-    Storage m_storage;
-};
-
-// A resizable set of bits stored in 32-bit words.  src: PC_PDB_2019 (class name and base of 0x141db1d50)
-class hkBitField : public hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator> > > {
-public:
-    hkBitField(const hkBitField& other);
-};
-
-// src: PC_PDB_2019 0x141db1d50
-hkBitField::hkBitField(const hkBitField& other)
-    : hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator> > >(other.m_storage.m_numBits)
-{
-    const int n = m_storage.m_words.getSize() < other.m_storage.m_words.getSize() ? m_storage.m_words.getSize()
-                                                                                    : other.m_storage.m_words.getSize();
-    hkArray<unsigned int, hkContainerHeapAllocator>::copy(m_storage.m_words.m_data, other.m_storage.m_words.m_data, n);
-}
-}   // namespace f4m_141db1d50
-#pragma pop_macro("HK_FORCE_INLINE")
-
 // @f4 0x141db22a0
 // hclTransformSetUsage::~hclTransformSetUsage
 namespace f4m_141db22b0 {
@@ -2952,25 +2822,6 @@ void* hkMatrix4UtilImpl_invert(void* apThis)
 }
 }   // namespace f4m_141db3e20
 
-// @f4 0x141db3e40
-// hclBuffer::notifyActive   hclbuffer.h:48
-namespace f4m_141db3e50 {
-struct Arg1;
-
-struct Arg1
-{
-	unsigned int u0;
-};
-
-
-
-Arg1* hclBuffer_notifyActive(void*, Arg1* apArg1)
-{
-	apArg1->u0 = 0;
-	return apArg1;
-}
-}   // namespace f4m_141db3e50
-
 // @f4 0x141db3e50
 // BSClothUtils::BSTriShapeBuffer::notifyBeginAccess   bsclothutils.cpp:1249
 namespace f4m_141db3e60 {
@@ -3076,44 +2927,6 @@ hkResult BSTriShapeBuffer::notifyBeginAccess(const hclBufferUsage&)
 
 }
 }   // namespace f4m_141db3e60
-
-// @f4 0x141db44f0
-// hclTransformSet::notifyEndAccess   hcltransformset.h:51
-namespace f4m_141db4500 {
-struct Arg1;
-
-struct Arg1
-{
-	unsigned int u0;
-};
-
-
-
-Arg1* hclTransformSet_notifyEndAccess(void*, Arg1* apArg1)
-{
-	apArg1->u0 = 0;
-	return apArg1;
-}
-}   // namespace f4m_141db4500
-
-// @f4 0x141db4500
-// hclBuffer::notifyInactive   hclbuffer.h:52
-namespace f4m_141db4510 {
-struct Arg1;
-
-struct Arg1
-{
-	unsigned int u0;
-};
-
-
-
-Arg1* hclBuffer_notifyInactive(void*, Arg1* apArg1)
-{
-	apArg1->u0 = 0;
-	return apArg1;
-}
-}   // namespace f4m_141db4510
 
 // @f4 0x141db4860
 // BSClothUtils::BSTriShapeBuffer::setupTempBuffer   bsclothutils.cpp:1377

@@ -533,38 +533,6 @@ NiBoxBV::NiBoxBV(const NiBoxBV& arOther)
 }
 }   // namespace f4m_141bec4e0
 
-// @f4 0x141bec580
-// NiSegment::NiSegment   nisegment.h:29
-namespace f4m_141bec590 {
-struct Object;
-
-struct Object
-{
-	float f0;
-	float f4;
-	float f8;
-	float fc;
-	float f10;
-	float f14;
-};
-
-extern float NiPoint3_ZERO;
-extern float DAT_145c08da4;
-extern float DAT_145c08da8;
-
-Object* NiSegment_ctor(Object* apThis)
-{
-	apThis->f0 = NiPoint3_ZERO;
-	apThis->f4 = DAT_145c08da4;
-	apThis->f8 = DAT_145c08da8;
-	apThis->fc = NiPoint3_ZERO;
-	float v0 = DAT_145c08da4;
-	apThis->f10 = v0;
-	apThis->f14 = DAT_145c08da8;
-	return apThis;
-}
-}   // namespace f4m_141bec590
-
 // @f4 0x141bec600
 // NiBoxCapsuleIntersector::~NiBoxCapsuleIntersector
 namespace f4m_141bec610 {

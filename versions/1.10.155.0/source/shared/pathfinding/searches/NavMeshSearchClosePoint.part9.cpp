@@ -249,31 +249,6 @@ bool BSTBTreePolicy_InsertEntry(Tree *tree, TreePage *page, unsigned &split,
 }
 }   // namespace f4m_1407822d0
 
-// @f4 0x140782f20
-// BSNavmeshFlagFilters::BSNavmeshFlagFilters   bsnavmeshflagfilters.h:34
-namespace f4m_140782f30 {
-// Constructs the array base.  src: reasoned name
-extern "C" void* BSTArrayBase_ctor(void* aBase);
-
-// The object being constructed.  src: reasoned name
-struct Owner
-{
-    unsigned int m_uFlags;          // 0x00
-    char pad004[0x44];
-    BSTArrayBase m_base;            // 0x48
-    void* m_p50;                    // 0x50
-};
-
-// Constructs the object.  src: reasoned name
-Owner* BSNavmeshFlagFilters_ctor(Owner* self)
-{
-    self->m_uFlags = 0x80000000;
-    BSTArrayBase_ctor(&self->m_base);
-    memset(&self->m_p50, 0, sizeof(self->m_p50));
-    return self;
-}
-}   // namespace f4m_140782f30
-
 // @f4 0x140782fa0
 // NavmeshSearchClosePointFilters::NavmeshSearchClosePointFilters   navmeshsearchclosepoint.cpp:54
 namespace f4m_140782fb0 {
@@ -1237,24 +1212,6 @@ bool BSNavmeshFlagFilters::CanTraverse(unsigned auiFromTriFlags, unsigned auiToT
     return allowed;
 }
 }   // namespace f4m_1407847b0
-
-// @f4 0x140784e80
-// BSNavmesh::GetKey   bsnavmesh.inl:209
-namespace f4m_140784e90 {
-class DispatchInterface140784e90_f {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-
-uint32_t BSNavmesh_GetKey(uint64_t arg1)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface140784e90_f*>(value1)->Invoke();
-    const uint16_t value4 = *reinterpret_cast<const uint16_t*>(arg1 + 0x8);
-    return ((static_cast<uint32_t>(callResult1) << 16) | static_cast<uint32_t>(value4));
-}
-}   // namespace f4m_140784e90
 
 // @f4 0x1407854c0
 // BSTBTreePolicy<unsigned __int64,AStarNode<BSFastNavmeshTriLocation,BSFastNavmeshEdgeHandle> *,AStarSearch<BSFastNavmeshTriLocation,BSFastNavmeshEdgeHandle,3>::MapEntry,BSTObjectArenaHeapAlloc,2048,0>:   bstbtree.h:259

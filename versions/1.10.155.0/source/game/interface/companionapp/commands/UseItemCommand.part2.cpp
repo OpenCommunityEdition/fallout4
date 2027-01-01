@@ -375,33 +375,6 @@ bool lambda_a6f973bc(ManagedObject* const& object)
 }
 }   // namespace f4m_1409fcd60
 
-// @f4 0x1409fce60
-// <lambda_59f19ae64f88e61c419f8ecfff122c8e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1409fce70 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force_2(void* database, void** handle);
-
-bool lambda_59f19ae6_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_2(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_1409fce70
-
-// @f4 0x1409fce80
-// <lambda_59f19ae64f88e61c419f8ecfff122c8e>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1409fce90 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force_2(void* manager, void* object);
-
-// Hands the object to the global manager and reports success.
-bool lambda_59f19ae6(void* object) {
-    BSResource_EntryDB_Force_2(DAT_1458d0800, object);
-    return true;
-}
-}   // namespace f4m_1409fce90
-
 // @f4 0x1409fcf10
 // UseItemCommand::`scalar deleting destructor'
 namespace f4m_1409fcf20 {

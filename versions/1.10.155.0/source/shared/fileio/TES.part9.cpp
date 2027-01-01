@@ -26,20 +26,6 @@ Object* GridCellArray_AutoDisableQueuedCellAttachDetach_ctor(Object* apThis, uns
 }
 }   // namespace f4m_140105c60
 
-// @f4 0x140105c90
-// BSResource::EntryDBTraits<BSMaterialDB::DBTraits,BSResource::EntryDB<BSMaterialDB::DBTraits> >::CArgs::CArgs   bsresourceentrydb.h:432
-namespace f4m_140105ca0 {
-extern "C" {
-    void BSFixedString_ctor(void* param);
-}
-
-void* EntryDBTraits_CArgs_ctor(void* self) {
-    ((uint8_t*)self)[0] = 0;
-    BSFixedString_ctor((uint8_t*)self + 8);
-    return self;
-}
-}   // namespace f4m_140105ca0
-
 // @f4 0x140105d60
 // `anonymous namespace'::GatherQueuedRefFunctor::GatherQueuedRefFunctor
 namespace f4m_140105d70 {

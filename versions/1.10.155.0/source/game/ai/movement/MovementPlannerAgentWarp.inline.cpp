@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for MovementPlannerAgentWarp.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) IMovementSetWarp;
 class __declspec(dllexport) BSPathingActorAttributes;
 
 #include "bscore/bstarray.h"
@@ -34,5 +35,6 @@ template AutoRegisterMovementAgentCreator<MovementPlannerAgentWarp>::~AutoRegist
 template BSTDerivedCreator<MovementPlannerAgentWarp, MovementAgent>::~BSTDerivedCreator();
 template BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount> &&);
 template BSVirtualPathingNode const & BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112>>::operator[](unsigned int) const;
+template BSPathingRequest & BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount>::operator*() const;
 template MovementAgent * BSTDerivedCreator<MovementPlannerAgentWarp, MovementAgent>::Create() const;
 template void BSTDerivedCreator<MovementPlannerAgentWarp, MovementAgent>::Destroy(MovementAgent const *) const;

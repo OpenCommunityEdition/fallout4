@@ -10,14 +10,17 @@ struct __declspec(dllexport) BSNavmeshTriangle;
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstscraphashmap.h"
+#include "bscore/bstset.h"
 #include "bscore/bstsingleton.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/setting.h"
 #include "bspathfinding/bsdynamicnavmesh.h"
 #include "bspathfinding/bsfastnavmeshhandles.h"
+#include "bspathfinding/bsnavmesh.h"
 #include "bspathfinding/bsnavmeshobstacledata.h"
 #include "bspathfinding/bsnavmeshtriangle.h"
+#include "bspathfinding/bsnavmeshvertex.h"
 #include "bspathfinding/bspathingcell.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bstsmartpointer.h"
@@ -27,6 +30,13 @@ struct __declspec(dllexport) BSNavmeshTriangle;
 #include "shared/pathfinding/navmesh/navmesh.h"
 #include "shared/pathfinding/navmeshinfo/navmeshinfo.h"
 #include "shared/pathfinding/obstacle/navmeshobstaclemanager.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template bool BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>::operator!=<NavMesh, ::BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount> const &) const;
 template unsigned int AddUnique<BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>(BSTArray<BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator> &, BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount> const &);
@@ -116,6 +126,7 @@ template BSTArrayIterator<DynamicNavmesh::OperationRecord> const & BSTArrayItera
 template BSTSmartPointer<DynamicNavmesh::BuildTask, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<DynamicNavmesh::BuildTask, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<DynamicNavmesh::BuildTask, ::BSTSmartPointerIntrusiveRefCount> const &);
 template BSTSmartPointer<DynamicNavmesh::BuildTask, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<DynamicNavmesh::BuildTask, ::BSTSmartPointerIntrusiveRefCount>::operator=(DynamicNavmesh::BuildTask *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(unsigned short const &);
+template bool BSTSmartPointer<DynamicNavmesh::BuildTask, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
 template bool BSTObjectArena<BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator==(BSTObjectArena<BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template bool BSTArrayConstIterator<NavMeshInfo *>::operator!=(BSTArrayConstIterator<NavMeshInfo *> const &) const;
 template bool BSTArrayConstIterator<DynamicNavmesh::BuildThread::InjectedNavmeshRecord>::operator!=(BSTArrayConstIterator<DynamicNavmesh::BuildThread::InjectedNavmeshRecord> const &) const;
@@ -130,6 +141,27 @@ template DynamicNavmesh::OperationRecord & BSTArray<DynamicNavmesh::OperationRec
 template DynamicNavmesh::PrecutActivationRecord & BSTArray<DynamicNavmesh::PrecutActivationRecord, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount> & BSTArray<BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::operator[](unsigned int);
 template BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount> const & BSTArray<BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::operator[](unsigned int) const;
+template DynamicNavmesh::BuildTask * BSTSmartPointer<DynamicNavmesh::BuildTask, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template DynamicNavmesh::OperationRecord const & BSTArrayConstIterator<DynamicNavmesh::OperationRecord>::operator*() const;
+template NiPointer<BSNavmeshObstacleData> const & BSTArrayConstIterator<NiPointer<BSNavmeshObstacleData>>::operator*() const;
+template NavMeshInfo *& BSTArrayIterator<NavMeshInfo *>::operator*() const;
+template BSFastNavmeshEdgeHandle & BSTArrayIterator<BSFastNavmeshEdgeHandle>::operator*() const;
+template DynamicNavmesh::BuildThread::InjectedNavmeshRecord & BSTArrayIterator<DynamicNavmesh::BuildThread::InjectedNavmeshRecord>::operator*() const;
+template DynamicNavmesh::NavmeshPartition & BSTArrayIterator<DynamicNavmesh::NavmeshPartition>::operator*() const;
+template DynamicNavmesh::BuildThread::NavmeshReplacementRecord & BSTArrayIterator<DynamicNavmesh::BuildThread::NavmeshReplacementRecord>::operator*() const;
+template DynamicNavmesh::OperationRecord & BSTArrayIterator<DynamicNavmesh::OperationRecord>::operator*() const;
+template DynamicNavmesh::PrecutActivationRecord & BSTArrayIterator<DynamicNavmesh::PrecutActivationRecord>::operator*() const;
+template BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount> & BSTObjectArena<BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
+template BSTArrayConstIterator<DynamicNavmesh::OperationRecord> & BSTArrayConstIterator<DynamicNavmesh::OperationRecord>::operator++();
+template BSTArrayConstIterator<NiPointer<BSNavmeshObstacleData>> & BSTArrayConstIterator<NiPointer<BSNavmeshObstacleData>>::operator++();
+template BSTArrayIterator<NavMeshInfo *> & BSTArrayIterator<NavMeshInfo *>::operator++();
+template BSTArrayIterator<BSFastNavmeshEdgeHandle> & BSTArrayIterator<BSFastNavmeshEdgeHandle>::operator++();
+template BSTArrayIterator<DynamicNavmesh::BuildThread::InjectedNavmeshRecord> & BSTArrayIterator<DynamicNavmesh::BuildThread::InjectedNavmeshRecord>::operator++();
+template BSTArrayIterator<DynamicNavmesh::NavmeshPartition> & BSTArrayIterator<DynamicNavmesh::NavmeshPartition>::operator++();
+template BSTArrayIterator<DynamicNavmesh::BuildThread::NavmeshReplacementRecord> & BSTArrayIterator<DynamicNavmesh::BuildThread::NavmeshReplacementRecord>::operator++();
+template BSTArrayIterator<DynamicNavmesh::OperationRecord> & BSTArrayIterator<DynamicNavmesh::OperationRecord>::operator++();
+template BSTArrayIterator<DynamicNavmesh::PrecutActivationRecord> & BSTArrayIterator<DynamicNavmesh::PrecutActivationRecord>::operator++();
+template BSTObjectArena<BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
 template DynamicNavmesh::BuildTask * BSTSmartPointerIntrusiveRefCount<DynamicNavmesh::BuildTask>::Acquire(DynamicNavmesh::BuildTask *);
 template unsigned int BSTArray<NavMeshInfo *, BSTArrayHeapAllocator>::Add(NavMeshInfo *const &);
 template unsigned int BSTArray<DynamicNavmesh::BuildThread::InjectedNavmeshRecord, BSTArrayHeapAllocator>::Add(DynamicNavmesh::BuildThread::InjectedNavmeshRecord const &);
@@ -177,6 +209,7 @@ template NiPointer<BSNavmeshObstacleData> & BSTArray<NiPointer<BSNavmeshObstacle
 template BSTScatterTableEntry<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage> *);
 template DynamicNavmesh::BuildTask * BSTSmartPointer<DynamicNavmesh::BuildTask, ::BSTSmartPointerIntrusiveRefCount>::GetPtr() const;
 template NavMesh * BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>::GetPtr() const;
+template struct Emit<const BSTArray<BSNavmeshVertex, BSTArrayHeapAllocator> & (BSNavmesh::*)() const, &BSNavmesh::GetVertexArray>;
 template BSTScatterTableEntry<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage> *, unsigned int);
 template BSTScatterTableEntry<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
 template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToIndex(unsigned int) const;
@@ -186,6 +219,7 @@ template void BSTArray<DynamicNavmesh::BuildThread::NavmeshReplacementRecord, BS
 template void BSTArray<DynamicNavmesh::OperationRecord, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(unsigned short const &, unsigned short const &);
 template BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount> const * BSTObjectArena<BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::PageEndT(BSTObjectArena<BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Page const *);
+template struct Emit<const BSTSet<unsigned int, BSTScatterTableDefaultHashPolicy> & (DynamicNavmesh::*)() const, &DynamicNavmesh::QActivePrecuts>;
 template unsigned int BSTArray<DynamicNavmesh::OperationRecord, BSTArrayHeapAllocator>::QAllocSize() const;
 template unsigned int BSTArray<NiPointer<BSNavmeshObstacleData>, BSTArrayHeapAllocator>::QAllocSize() const;
 template bool BSTObjectArena<BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::QEmpty() const;

@@ -780,33 +780,6 @@ bool lambda_c85c8912(void* object)
 }
 }   // namespace f4m_1412a8cf0
 
-// @f4 0x1412a8dc0
-// <lambda_22811c615c4b6a718a22e47a6ed01f13>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1412a8dd0 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force_2(void* database, void** handle);
-
-bool lambda_22811c61_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_2(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_1412a8dd0
-
-// @f4 0x1412a8de0
-// <lambda_22811c615c4b6a718a22e47a6ed01f13>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1412a8df0 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force_2(void* owner, void* entry);
-
-bool lambda_22811c61(void* entry)
-{
-    BSResource_EntryDB_Force_2(DAT_1458d0800, entry);
-    return true;
-}
-}   // namespace f4m_1412a8df0
-
 // @f4 0x1412a8fc0
 // `anonymous namespace'::DeleteAndClear<CameraZoomHandler>   menucontrols.cpp:716
 namespace f4m_1412a8fd0 {
@@ -1373,37 +1346,6 @@ void* BSInputEventUser::QuickSaveLoadHandler_scalar_deleting_destructor(unsigned
 	return this;
 }
 }   // namespace f4m_1412aa1a0
-
-// @f4 0x1412aa1e0
-// ScreenshotHandler::`scalar deleting destructor'
-namespace f4m_1412aa1f0 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// src: RTTI (BSInputEventUser, vtable slot 0 is its scalar deleting destructor)
-class BSInputEventUser
-{
-public:
-	virtual ~BSInputEventUser() {}
-
-	void* ScreenshotHandler_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* BSInputEventUser::ScreenshotHandler_scalar_deleting_destructor(unsigned int flags)
-{
-	this->BSInputEventUser::~BSInputEventUser();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_1412aa1f0
 
 // @f4 0x1412aa9a0
 // DisconnectHandler::HandleEvent   menucontrols.cpp:318

@@ -28,18 +28,6 @@
 #include <stdio.h>
 #include <limits.h>
 
-// @f4 0x14001e7b0
-// BSPathingStreamWrite::Write<BSPathingLocation>   bspathingstream.h:215
-namespace f4m_14001e7b0 {
-extern "C" void BSPathingLocation_Write(void*, void*);
-
-bool BSPathingStreamWrite_Write(void* a, void* b)
-{
-    BSPathingLocation_Write(b, a);
-    return true;
-}
-}   // namespace f4m_14001e7b0
-
 // @f4 0x14001e880
 // AutoRegisterCreator<BGSProcedureRange,BSTCreateFactoryManager<BSFixedString,IProcedure,256> >::AutoRegisterCreator<BGSProcedureRange,BSTCreateFactoryManager<BSFixedString,IProcedure,256> >   bstcreatefactory.h:124
 namespace f4m_14001e880 {
@@ -2539,18 +2527,6 @@ void BSTEventSource::BSTEventSource_UnregisterSink(BSTEventSink* sink) {
     UnlockSpinLock(lock);
 }
 }   // namespace f4m_140026ac0
-
-// @f4 0x140026c80
-// BSPathingStream::Trait<BSPathingLocation>::Write   bspathingstream.h:64
-namespace f4m_140026c80 {
-bool BSPathingLocation_Write(void*, void*);
-
-bool BSPathingStream_Trait_Write(void* a, void* b)
-{
-    BSPathingLocation_Write(b, a);
-    return true;
-}
-}   // namespace f4m_140026c80
 
 // @f4 0x140026da0
 // SettingCollectionMap<Setting>::WriteSettings   setting.h:697

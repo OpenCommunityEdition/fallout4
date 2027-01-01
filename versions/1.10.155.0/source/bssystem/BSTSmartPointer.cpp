@@ -10,3 +10,5 @@ void IfHelperDummy() {
 }
 
 }  // namespace BSTSmartPointerPrivate
+
+void UnitTestBSTSmartPointer() {}

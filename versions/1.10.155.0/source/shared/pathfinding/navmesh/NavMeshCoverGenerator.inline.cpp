@@ -3,13 +3,18 @@
 #ifdef BETAVERSION
 class __declspec(dllexport) NiPoint3;
 struct __declspec(dllexport) BSNavmeshTriangle;
+class __declspec(dllexport) bhkCollisionFilter;
 class __declspec(dllexport) NavMeshArray;
+class __declspec(dllexport) BSNavmesh;
+class __declspec(dllexport) BSNavmeshCoverEdge;
+struct __declspec(dllexport) hknpRayCastQueryResult;
 #endif
 
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentrydb.h"
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
@@ -18,11 +23,17 @@ class __declspec(dllexport) NavMeshArray;
 #include "bscore/bstscraphashmap.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstsmallarray.h"
+#include "bshavok/bhkcollisionfilter.h"
+#include "bspathfinding/bsnavmesh.h"
+#include "bspathfinding/bsnavmeshcoveredge.h"
+#include "bspathfinding/bsnavmeshobstacledata.h"
 #include "bspathfinding/bsnavmeshtriangle.h"
 #include "bspathfinding/bsnavmeshvertex.h"
 #include "bspathfinding/bspathingcell.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "havok/source/physics/physics/collide/query/hknpcollisionresult.h"
 #include "shared/fileio/tes.h"
 #include "shared/misc/gridcell.h"
 #include "shared/pathfinding/navmesh/navmesh.h"
@@ -40,6 +51,7 @@ template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 template void BSTHashMapBase<BSTHashMapTraits<unsigned int, unsigned int, BSTDefaultScrapScatterTable<unsigned int, unsigned int>>>::ConditionalRemove<BSContainer::ForEachResult (unsigned int, unsigned int, bool &)>(BSContainer::ForEachResult (&)(unsigned int, unsigned int, bool &));
 template void BSTArray<unsigned int, BSTSmallArrayHeapAllocator<64>>::ConstructItems<unsigned int const &>(unsigned int, unsigned int, unsigned int const &);
 template void BSTArray<NiPoint3, BSScrapArrayAllocator>::ConstructItems<NiPoint3 const &>(unsigned int, unsigned int, NiPoint3 const &);
@@ -64,6 +76,7 @@ template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int,
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
 template BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>::BSTScatterTableScrapAllocator();
 template BSTScrapHashMap<unsigned int, unsigned int>::BSTScrapHashMap();
+template BSTSingletonSDM<NavMeshCoverGenerator, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<NavMeshCoverGenerator, BSTSingletonSDMOpStaticBuffer<NavMeshCoverGenerator>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<NavMeshCoverGenerator>::BSTSingletonSDMOpStaticBuffer();
 template BSTSmallArray<unsigned int, 16>::BSTSmallArray(BSTSmallArray<unsigned int, 16> const &);
@@ -74,6 +87,7 @@ template BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartP
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableBase<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &);
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
+template BSTArray<unsigned int, BSTSmallArrayHeapAllocator<64>>::~BSTArray();
 template BSTArray<NiPoint3, BSScrapArrayAllocator>::~BSTArray();
 template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<64>>::~BSTArrayAllocatorFunctor();
 template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<96>>::~BSTArrayAllocatorFunctor();
@@ -101,14 +115,18 @@ template BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount> const & BS
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator const & BSTScatterTableBase<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::operator=(BSTScatterTableBase<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(unsigned int const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(unsigned int const &);
+template bool BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
 template bool BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>::operator==(NavMesh const *) const;
 template bool BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>::operator!=(NavMesh const *) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator!=(BSTScatterTableBase<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &) const;
 template unsigned short & BSTArray<unsigned short, BSScrapArrayAllocator>::operator[](unsigned int);
+template unsigned int const & BSTArray<unsigned int, BSTSmallArrayHeapAllocator<64>>::operator[](unsigned int) const;
 template BSNavmeshTriangle & BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSNavmeshVertex & BSTArray<BSNavmeshVertex, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount> & BSTArray<BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template NiPoint3 const & BSTArray<NiPoint3, BSScrapArrayAllocator>::operator[](unsigned int) const;
+template BSNavmeshObstacleCoverData * NiPointer<BSNavmeshObstacleCoverData>::operator->() const;
+template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator const & BSTScatterTableBase<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::operator++();
 template unsigned int BSTArray<unsigned short, BSScrapArrayAllocator>::Add(unsigned short &&);
 template unsigned int BSTArray<unsigned int, BSTSmallArrayHeapAllocator<64>>::Add(unsigned int const &);
 template unsigned int BSTArray<NiPoint3, BSScrapArrayAllocator>::Add(NiPoint3 const &);
@@ -121,6 +139,7 @@ template BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefau
 template bool BSTSmallArrayHeapAllocator<64>::Allocate(unsigned int, unsigned int);
 template bool BSTSmallArrayHeapAllocator<96>::Allocate(unsigned int, unsigned int);
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator BSTScatterTableBase<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::BeginImpl();
+template void BSTArray<unsigned int, BSTSmallArrayHeapAllocator<64>>::Clear(bool);
 template void BSTArray<NiPoint3, BSScrapArrayAllocator>::Clear(bool);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage> *, unsigned int const &, unsigned int const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<unsigned __int64, unsigned int, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned __int64, unsigned int, ::BSTScatterTableDefaultKVStorage> *, unsigned __int64 const &, unsigned int const &);
@@ -181,6 +200,7 @@ template bool BSTSmallArrayHeapAllocator<64>::Reallocate(unsigned int, unsigned 
 template bool BSTSmallArrayHeapAllocator<96>::Reallocate(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::Rehash();
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::Rehash();
+template void BSTArray<unsigned int, BSTSmallArrayHeapAllocator<64>>::Remove(unsigned int, unsigned int);
 template void BSTHashMapBase<BSTHashMapTraits<unsigned int, unsigned int, BSTDefaultScrapScatterTable<unsigned int, unsigned int>>>::Reserve(unsigned int);
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ReserveImpl(unsigned int);
 template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::RoundUp(unsigned int);

@@ -43,6 +43,13 @@ template std::unique_ptr<HUDFloatingQuestMarkers::QuestMarker, std::default_dele
 template bool BSTArrayConstIterator<HUDMarkerData *>::operator!=(BSTArrayConstIterator<HUDMarkerData *> const &) const;
 template bool BSTArrayConstIterator<HUDFloatingQuestMarkers::QuestMarker *>::operator!=(BSTArrayConstIterator<HUDFloatingQuestMarkers::QuestMarker *> const &) const;
 template bool BSTArrayConstIterator<std::unique_ptr<HUDFloatingQuestMarkers::QuestMarker, std::default_delete<HUDFloatingQuestMarkers::QuestMarker>>>::operator!=(BSTArrayConstIterator<std::unique_ptr<HUDFloatingQuestMarkers::QuestMarker, std::default_delete<HUDFloatingQuestMarkers::QuestMarker>>> const &) const;
+template HUDMarkerData *& BSTArrayIterator<HUDMarkerData *>::operator*() const;
+template HUDFloatingQuestMarkers::QuestMarker *& BSTArrayIterator<HUDFloatingQuestMarkers::QuestMarker *>::operator*() const;
+template std::unique_ptr<HUDFloatingQuestMarkers::QuestMarker, std::default_delete<HUDFloatingQuestMarkers::QuestMarker>> & BSTArrayIterator<std::unique_ptr<HUDFloatingQuestMarkers::QuestMarker, std::default_delete<HUDFloatingQuestMarkers::QuestMarker>>>::operator*() const;
+template HUDFloatingQuestMarkers::QuestMarker & std::unique_ptr<HUDFloatingQuestMarkers::QuestMarker, std::default_delete<HUDFloatingQuestMarkers::QuestMarker>>::operator*() const;
+template BSTArrayIterator<HUDMarkerData *> & BSTArrayIterator<HUDMarkerData *>::operator++();
+template BSTArrayIterator<HUDFloatingQuestMarkers::QuestMarker *> & BSTArrayIterator<HUDFloatingQuestMarkers::QuestMarker *>::operator++();
+template BSTArrayIterator<std::unique_ptr<HUDFloatingQuestMarkers::QuestMarker, std::default_delete<HUDFloatingQuestMarkers::QuestMarker>>> & BSTArrayIterator<std::unique_ptr<HUDFloatingQuestMarkers::QuestMarker, std::default_delete<HUDFloatingQuestMarkers::QuestMarker>>>::operator++();
 template void std::default_delete<HUDFloatingQuestMarkers::QuestMarker>::operator()(HUDFloatingQuestMarkers::QuestMarker *) const;
 template unsigned int BSTArray<HUDMarkerData *, BSScrapArrayAllocator>::Add(HUDMarkerData *&&);
 template unsigned int BSTArray<HUDFloatingQuestMarkers::QuestMarker *, BSScrapArrayAllocator>::Add(HUDFloatingQuestMarkers::QuestMarker *&&);

@@ -1,3 +1,4 @@
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nirtti.h"
@@ -19,6 +20,10 @@ bool NiPSysResetOnLoopCtlr::TargetIsRequiredType() const {
         pkTmp = const_cast<NiRTTI *>(pkTmp->GetBaseRTTI());
     } while (pkTmp);
     return false;
+}
+
+void NiPSysResetOnLoopCtlr::CopyMembers(NiPSysResetOnLoopCtlr *pkDest, NiCloningProcess &kCloning) {
+    NiTimeController::CopyMembers(pkDest, kCloning);
 }
 
 namespace CreateNS_NiPSysResetOnLoopCtlr {

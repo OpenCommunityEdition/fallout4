@@ -25808,27 +25808,6 @@ bool lambda_c0b1684f_op_call(const uint32_t& key, void* const& item)
 }
 }   // namespace f4m_140536b50
 
-// @f4 0x140536c40
-// <lambda_39b1be266e67ec6918f457d7e9848853>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140536c50 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1458d08a0;
-void BSResource_Streamer_RescheduleEntry_4(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_39b1be26_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_4(&DAT_1458d08a0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140536c50
-
 // @f4 0x140536cc0
 // <lambda_7c0a8a3c4fdf5694274bd1ec0fc2df69>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140536cd0 {
@@ -25919,72 +25898,6 @@ bool lambda_648a37a2(void* const& item)
     return true;
 }
 }   // namespace f4m_140536f00
-
-// @f4 0x140537090
-// <lambda_62df53e72043058c1ea8a4fda8671990>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1405370a0 {
-// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
-// dispatcher's sink, then reports success.
-
-struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
-extern Dispatcher* DAT_1458d08a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_3(DispatchSink* sink, Record* record);
-
-bool lambda_62df53e7_op_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
-    Dispatcher* dispatcher = DAT_1458d08a0;
-    uint32_t kind = record->flags & 0x70000000;
-    if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_3(&dispatcher->sink, record);
-        record->flags;
-    }
-    return true;
-}
-}   // namespace f4m_1405370a0
-
-// @f4 0x1405370e0
-// <lambda_62df53e72043058c1ea8a4fda8671990>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1405370f0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458d08a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_3(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_62df53e7(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458d08a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_3(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1405370f0
 
 // @f4 0x140537160
 // <lambda_67fe2ef57fd0da6062f4aa60ba405319>::operator()   bsqueuedresourcecollection.h:251
@@ -26089,33 +26002,6 @@ bool lambda_a428b3aa(ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_1405372d0
-
-// @f4 0x140537340
-// <lambda_125f712a447c7eba8e35b7fc388103e3>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140537350 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force_2(void* database, void** handle);
-
-bool lambda_125f712a_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_2(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_140537350
-
-// @f4 0x140537360
-// <lambda_125f712a447c7eba8e35b7fc388103e3>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140537370 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force_2(void* manager, void* object);
-
-// Hands the object to the global manager and reports success.
-bool lambda_125f712a(void* object) {
-    BSResource_EntryDB_Force_2(DAT_1458d0800, object);
-    return true;
-}
-}   // namespace f4m_140537370
 
 // @f4 0x140537390
 // <lambda_4cfabd10991fc3fc2874b99f77ca7c9b>::operator()   bsqueuedresourcecollection.h:251
@@ -34714,102 +34600,6 @@ int32_t FUN_14054b6e0_Object::operator_int_std_Bool_struct() const
 }
 }   // namespace f4m_14054b6e0
 
-// @f4 0x14054b6e0
-// BSTSmartPointer<ActiveEffect,BSTSmartPointerIntrusiveRefCount>::operator->   bstsmartpointer.h:255
-namespace f4m_14054b6f0 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_14054b6f0 {
-    uint64_t value;
-};
-
-// Reads the value through argument 1.
-uint64_t BSTSmartPointer_op_arrow(Owner_14054b6f0* p) { return p->value; }
-}   // namespace f4m_14054b6f0
-
-// @f4 0x14054b700
-// BSTSmartPointer<MovementControllerNPC,BSTSmartPointerIntrusiveRefCount>::operator->   bstsmartpointer.h:255
-namespace f4m_14054b710 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_14054b710 {
-    uint64_t value;
-};
-
-// Reads the value through argument 1.
-uint64_t BSTSmartPointer_op_arrow_3(Owner_14054b710* p) { return p->value; }
-}   // namespace f4m_14054b710
-
-// @f4 0x14054b730
-// NiPointer<ActorKnowledge>::operator->   nismartpointer.h:137
-namespace f4m_14054b740 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_14054b740 {
-    uint64_t value;
-};
-
-// Reads the value through argument 1.
-uint64_t NiPointer_op_arrow(Owner_14054b740* p) { return p->value; }
-}   // namespace f4m_14054b740
-
-// @f4 0x14054b740
-// NiPointer<BSFaceGenModel>::operator->   nismartpointer.h:137
-namespace f4m_14054b750 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_14054b750 {
-    uint64_t value;
-};
-
-// Reads the value through argument 1.
-uint64_t NiPointer_op_arrow_2(Owner_14054b750* p) { return p->value; }
-}   // namespace f4m_14054b750
-
-// @f4 0x14054b750
-// NiPointer<BSFaceGenPendingHeadData>::operator->   nismartpointer.h:137
-namespace f4m_14054b760 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_14054b760 {
-    uint64_t value;
-};
-
-// Reads the value through argument 1.
-uint64_t NiPointer_op_arrow_3(Owner_14054b760* p) { return p->value; }
-}   // namespace f4m_14054b760
-
-// @f4 0x14054b760
-// NiPointer<BSFaceGenModelMap::Entry>::operator->   nismartpointer.h:137
-namespace f4m_14054b770 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_14054b770 {
-    uint64_t value;
-};
-
-// Reads the value through argument 1.
-uint64_t NiPointer_op_arrow_4(Owner_14054b770* p) { return p->value; }
-}   // namespace f4m_14054b770
-
-// @f4 0x14054b7d0
-// BSTArrayIterator<BSTTuple<unsigned int,NiPointer<ActorKnowledge> > >::operator*   bstarray.inl:1707
-namespace f4m_14054b7e0 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_14054b7e0 {
-    uint64_t value;
-};
-
-// Reads the value through argument 1.
-uint64_t BSTArrayIterator_op_times_3(Owner_14054b7e0* p) { return p->value; }
-}   // namespace f4m_14054b7e0
-
-// @f4 0x14054b7e0
-// BSTArrayIterator<BSTSmartPointer<ActiveEffect,BSTSmartPointerIntrusiveRefCount> >::operator*   bstarray.inl:1707
-namespace f4m_14054b7f0 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_14054b7f0 {
-    uint64_t value;
-};
-
-// Reads the value through argument 1.
-uint64_t BSTArrayIterator_op_times_4(Owner_14054b7f0* p) { return p->value; }
-}   // namespace f4m_14054b7f0
-
 // @f4 0x14054b810
 // operator*   nicolor.inl:97
 namespace f4m_14054b820 {
@@ -34829,81 +34619,6 @@ Vector3* op_times(Vector3* object, float scale, const Vector3* source)
     return object;
 }
 }   // namespace f4m_14054b820
-
-// @f4 0x14054b8d0
-// BSTArrayIterator<BSTTuple<unsigned int,NiPointer<ActorKnowledge> > >::operator++   bstarray.inl:1729
-namespace f4m_14054b8e0 {
-struct Obj {
-    unsigned __int64 m_value;
-};
-Obj* BSTArrayIterator_op_increment_3(Obj* self) { self->m_value += 0x10; return self; }
-}   // namespace f4m_14054b8e0
-
-// @f4 0x14054b8e0
-// BSTArrayIterator<BSTSmartPointer<ActiveEffect,BSTSmartPointerIntrusiveRefCount> >::operator++   bstarray.inl:1729
-namespace f4m_14054b8f0 {
-struct Object {
-    uintptr_t value;
-};
-
-uintptr_t BSTArrayIterator_op_increment_4(Object* obj)
-{
-    obj->value += 8;
-    return reinterpret_cast<uintptr_t>(obj);
-}
-}   // namespace f4m_14054b8f0
-
-// @f4 0x14054b900
-// BSTScatterTableBase<BSTScatterTableTraits<TESQuest *,QuestTargetArray *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESQuest *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<T   bstscattertable.h:829
-namespace f4m_14054b910 {
-struct Entry
-{
-    uint8_t unknown000[0x10];
-    uint64_t unknown010;
-};
-
-struct Iterator
-{
-    uint8_t* current;
-    uint8_t* end;
-};
-
-Iterator* BSTScatterTableBase_ConstIterator_op_increment(Iterator* object)
-{
-    uint8_t* end = object->end;
-    do
-    {
-        object->current += 0x18;
-    } while (object->current < end && ((Entry*)object->current)->unknown010 == 0);
-    return object;
-}
-}   // namespace f4m_14054b910
-
-// @f4 0x14054b940
-// BSTScatterTableBase<BSTScatterTableTraits<BSFixedString,NiPointer<BSFaceGenModelMap::Entry>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTScatterTableHeapAllocator   bstscattertable.h:829
-namespace f4m_14054b950 {
-// One entry in the stride-0x18 table walked by this iterator.
-struct FUN_14054b950_Entry {
-    char reserved[0x10];
-    void* target;
-};
-
-// Iterator holding a cursor and the end of the table.
-struct FUN_14054b950_Iter {
-    FUN_14054b950_Entry* current;
-    FUN_14054b950_Entry* end;
-};
-
-// Advances the cursor one entry at a time, skipping entries whose target
-// pointer is null, and returns the iterator.
-FUN_14054b950_Iter* BSTScatterTableBase_ConstIterator_op_increment_3(FUN_14054b950_Iter* self) {
-    FUN_14054b950_Entry* end = self->end;
-    do {
-        ++self->current;
-    } while (self->current < end && self->current->target == nullptr);
-    return self;
-}
-}   // namespace f4m_14054b950
 
 // @f4 0x14054ba60
 // `anonymous namespace'::AddSpellFunctor::operator()   tesscriptfunctions_console.cpp:11083
@@ -36653,39 +36368,6 @@ uint8_t BSShaderManager_GetLiteBrite()
 }
 }   // namespace f4m_14054f070
 
-// @f4 0x14054f070
-// IMovementState::GetLookingHeight   imovementstate.h:86
-namespace f4m_14054f080 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-};
-
-
-void IMovementState_GetLookingHeight(Object* apArg1)
-{
-    apArg1->vf16();
-}
-}   // namespace f4m_14054f080
-
 // @f4 0x14054f1b0
 // TESQuestTarget::GetRefData   tesquesttarget.h:110
 namespace f4m_14054f1c0 {
@@ -36741,17 +36423,6 @@ Object_14054f210* Object_14054f210::Console_GetTargetREFR()
     return this;
 }
 }   // namespace f4m_14054f210
-
-// @f4 0x14054f210
-// BSGraphics::Renderer::GetTextureDegradeLevel   bsgraphicsrenderer.inl:1499
-namespace f4m_14054f220 {
-// Reads a byte field from an object. // src: reasoned name
-
-unsigned char BSGraphics_Renderer_GetTextureDegradeLevel(void* unused, void* self)
-{
-    return *(unsigned char*)((char*)self + 0x3d);
-}
-}   // namespace f4m_14054f220
 
 // @f4 0x14054f270
 // VatsEffectTarget::HighlightPart   vatseffectcontrol.h:59
@@ -36819,16 +36490,6 @@ struct Obj {
 void* ForceReloadLoadingTask_QHeldActor(Obj* self) { return self->m_value; }
 }   // namespace f4m_14054fa60
 
-// @f4 0x14054fe10
-// UI::QMenuSystemVisible   ui.h:209
-namespace f4m_14054fe20 {
-// src: reasoned name (a small helper whose real name is not known yet). Returns the byte member at offset 0x248.
-uint8_t UI_QMenuSystemVisible(void* object)
-{
-    return *reinterpret_cast<uint8_t*>(static_cast<char*>(object) + 0x248);
-}
-}   // namespace f4m_14054fe20
-
 // @f4 0x14054fed0
 // ShadowSceneNode::QOpaqueWireframe   shadowscenenode.h:417
 namespace f4m_14054fee0 {
@@ -36838,16 +36499,6 @@ uint8_t ShadowSceneNode_QOpaqueWireframe(void* object)
     return *reinterpret_cast<uint8_t*>(static_cast<char*>(object) + 0x227);
 }
 }   // namespace f4m_14054fee0
-
-// @f4 0x14054ff30
-// BSShaderAccumulator::QRenderDecals   bsshaderaccumulator.h:147
-namespace f4m_14054ff40 {
-// src: reasoned name (a small helper whose real name is not known yet). Returns the byte member at offset 0xC4.
-uint8_t BSShaderAccumulator_QRenderDecals(void* object)
-{
-    return *reinterpret_cast<uint8_t*>(static_cast<char*>(object) + 0xC4);
-}
-}   // namespace f4m_14054ff40
 
 // @f4 0x14054ff90
 // Script::QScopeRef   tesscript.h:2518
@@ -36886,18 +36537,6 @@ void* FixedStrings_QSpecialIdle_AreaEffect()
     return &FixedStrings_strSpecialIdle_AreaEffect;
 }
 }   // namespace f4m_14054fff0
-
-// @f4 0x1405500b0
-// BSMeshCombinerComputeShader::QThreadsPerGroup   bsmeshcombinercomputeshader.h:62
-namespace f4m_1405500c0 {
-extern unsigned int BSMeshCombinerComputeShader_Threads2ExponentS;
-
-// src: reasoned - produces a one-bit mask using the global shift count.
-unsigned int GetGlobalBitMask()
-{
-    return 1u << BSMeshCombinerComputeShader_Threads2ExponentS;
-}
-}   // namespace f4m_1405500c0
 
 // @f4 0x1405500f0
 // BSScript::TypeTraits<BSFixedString const &>::QTypeInfo   bsscripttypetraitsstring.inl:101
@@ -37237,28 +36876,6 @@ bool CombatController_ToggleCombatAI()
     return result;
 }
 }   // namespace f4m_140551720
-
-// @f4 0x140551740
-// UI::ToggleMenuSystemVisible   ui.h:207
-namespace f4m_140551750 {
-void UI_ToggleMenuSystemVisible(uint64_t arg1)
-{
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x248);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x248) = static_cast<uint8_t>(value1 == 0);
-}
-}   // namespace f4m_140551750
-
-// @f4 0x140551760
-// BSShaderAccumulator::ToggleRefractionDebugTexture   bsshaderaccumulator.h:177
-namespace f4m_140551770 {
-extern bool BSShaderAccumulator_bShowRefractionDebugTexture;
-
-// src: reasoned - toggles the global Boolean setting.
-void ToggleGlobalSetting()
-{
-    BSShaderAccumulator_bShowRefractionDebugTexture = !BSShaderAccumulator_bShowRefractionDebugTexture;
-}
-}   // namespace f4m_140551770
 
 // @f4 0x140551770
 // ShadowSceneNode::ToggleWireframe   shadowscenenode.h:422
@@ -41180,19 +40797,6 @@ void InitIdentityMatrix_1429d1de0()
 }
 }   // namespace f4m_1429d1de0
 
-// @f4 0x1429d1e80
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMaterialDB::DBTraits,BSResource::EntryDB<BSMaterialDB::DBTrait   bsresourcestreamer.h:162
-namespace f4m_1429d1e90 {
-void destroy_MaxKeyValue_7();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_7()
-{
-    atexit_f(destroy_MaxKeyValue_7);
-}
-}   // namespace f4m_1429d1e90
-
 // @f4 0x1429d1e90
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::Data *,BSResource::EntryDBTraits<BGSCombinedCellGeometryDB::DBTraits,BSResourc   bsresourcestreamer.h:162
 namespace f4m_1429d1ea0 {
@@ -41610,16 +41214,6 @@ void bhkConvert_init_vHk2BSScaleSC()
 	DAT_1459da1a8 = fHk2BSScaleSC;
 }
 }   // namespace f4m_1429d2350
-
-// @f4 0x142b6c920
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainChunk *,BSResource::EntryDBTraits<BGSBtrDB::DBTraits,BSResource::EntryDB<BGSBtrDB::DBTrai
-namespace f4m_142b6c930 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142b6c930
 
 // @f4 0x142b6c930
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc

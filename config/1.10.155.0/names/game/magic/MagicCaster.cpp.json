@@ -426,7 +426,6 @@
 "?RunExplosionLOSPick@MagicCaster@f4m_140c69cd0@@SA_NAEBVNiPoint3@2@PEAVActor@2@@Z": "?RunExplosionLOSPick@MagicCaster@@SA_NAEBVNiPoint3@@PEAVActor@@@Z",
 "?ScalarDeletingDestructor@f4m_140c69960@@YAPEAXPEAVActorTargetCheck@1@I@Z": "??_EActorTargetCheck@@UEAAPEAXI@Z",
 "?ScalarDeletingDestructor@f4m_140c699b0@@YAPEAXPEAVGetActorsFilter@ProcessLists@1@I@Z": "??_EGetActorsFilter@ProcessLists@@UEAAPEAXI@Z",
-"?SetSize@Arr_140c69ed0@f4m_140c69ed0@@QEAA_NI@Z": "?SetSize@?$BSTArray@VBSSoundHandle@@VBSTArrayHeapAllocator@@@@QEAA_NI@Z",
 "?ShouldCast@CastPermanentMagicFunctor@f4m_140c68c20@@QEBA_NPEAVMagicItem@2@@Z": "?ShouldCast@CastPermanentMagicFunctor@@QEBA_NPEAVMagicItem@@@Z",
 "?Stop@BSSoundHandle@f4m_140c69930@@QEAA_NXZ": "?Stop@BSSoundHandle@@QEAA_NXZ",
 "?bhkConvert_init_fBS2HkScaleSC@f4m_142a96b00@@YAMXZ": "bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''",

@@ -503,23 +503,6 @@ int fn_14220b0f0(const EventId_14220b0f0* ev) {
 }
 }   // namespace f4m_14220b0f0
 
-// @f4 0x14220b230
-// Scaleform::GFx::InputEventsQueueEntry::GetAccelerometerEntry   gfx_input.h:225
-namespace f4m_14220b240 {
-// An object whose second word is handed out by address.
-struct Object
-{
-    uint64_t unk00; // 000
-    uint64_t unk08; // 008
-};
-
-// Returns the address of the object's field at 0x08.
-uint64_t* GFx_InputEventsQueueEntry_GetAccelerometerEntry(Object* object)
-{
-    return &object->unk08;
-}
-}   // namespace f4m_14220b240
-
 // @f4 0x14220b250
 // Scaleform::GFx::InputEventsQueue::GetEntry   gfx_input.cpp:312
 namespace f4m_14220b260 {
@@ -615,57 +598,6 @@ namespace Scaleform
     }
 }
 }   // namespace f4m_14220b260
-
-// @f4 0x14220b300
-// Scaleform::GFx::InputEventsQueueEntry::GetGamePadAnalogEntry   gfx_input.h:222
-namespace f4m_14220b310 {
-// An object whose second word is handed out by address.
-struct Object
-{
-    uint64_t unk00; // 000
-    uint64_t unk08; // 008
-};
-
-// Returns the address of the object's field at 0x08.
-uint64_t* GFx_InputEventsQueueEntry_GetGamePadAnalogEntry(Object* object)
-{
-    return &object->unk08;
-}
-}   // namespace f4m_14220b310
-
-// @f4 0x14220b310
-// Scaleform::GFx::InputEventsQueueEntry::GetGeolocationEntry   gfx_input.h:228
-namespace f4m_14220b320 {
-// An object whose second word is handed out by address.
-struct Object
-{
-    uint64_t unk00; // 000
-    uint64_t unk08; // 008
-};
-
-// Returns the address of the object's field at 0x08.
-uint64_t* GFx_InputEventsQueueEntry_GetGeolocationEntry(Object* object)
-{
-    return &object->unk08;
-}
-}   // namespace f4m_14220b320
-
-// @f4 0x14220b320
-// Scaleform::GFx::InputEventsQueueEntry::GetKeyEntry   gfx_input.h:213
-namespace f4m_14220b330 {
-// An object whose second word is handed out by address.
-struct Object
-{
-    uint64_t unk00; // 000
-    uint64_t unk08; // 008
-};
-
-// Returns the address of the object's field at 0x08.
-uint64_t* GFx_InputEventsQueueEntry_GetKeyEntry(Object* object)
-{
-    return &object->unk08;
-}
-}   // namespace f4m_14220b330
 
 // @f4 0x14220b510
 // Scaleform::GFx::MouseState::ResetState   gfx_input.cpp:33

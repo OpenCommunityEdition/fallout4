@@ -1895,25 +1895,6 @@ void* BGSProcedureEscortExecState_scalar_deleting_destructor(void* apArg1, int a
 }
 }   // namespace f4m_1406d1650
 
-// @f4 0x1406d18b0
-// BSPathingRequest::QNormalizedSpeedAtGoal   bspathingrequest.h:178
-namespace f4m_1406d18c0 {
-// src: reasoned name (a small helper whose real name is not known yet). Returns the float member at offset 0x90.
-float BSPathingRequest_QNormalizedSpeedAtGoal(void* object)
-{
-    return *reinterpret_cast<float*>(static_cast<char*>(object) + 0x90);
-}
-}   // namespace f4m_1406d18c0
-
-// @f4 0x1406d1910
-// BSPathingRequest::SetActorRadius   bspathingrequest.h:144
-namespace f4m_1406d1920 {
-void BSPathingRequest_SetActorRadius(void* self, float value)
-{
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0xc0) = value;
-}
-}   // namespace f4m_1406d1920
-
 // @f4 0x1406d1950
 // BSPathingRequest::SetIgnoreSmoothingIfFails   bspathingrequest.h:242
 namespace f4m_1406d1960 {

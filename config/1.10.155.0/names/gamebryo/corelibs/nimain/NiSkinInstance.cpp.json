@@ -63,8 +63,6 @@
 "?NiSkinInstance_CopyMembers@f4m_141bcdab0@@YAX_K00@Z": "?CopyMembers@NiSkinInstance@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "?NiSkinInstance_CreateClone@f4m_141bcdab0@@YA_K_K0@Z": "?CreateClone@NiSkinInstance@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
 "?NiSkinInstance_GetBoneToRPHelper@f4m_141bce670@@YAXPEAXPEAUBoneNode@1@1PEAUMatrix44@1@@Z": "?GetBoneToRPHelper@NiSkinInstance@@QEBAXPEAVNiAVObject@@0AEAVNiTransform@@@Z",
-"?NiSkinInstance_GetRootParent@f4m_141bcf1e0@@YAPEAXPEAUUnkObject@1@@Z": "?GetRootParent@NiSkinInstance@@QEBAPEAVNiAVObject@@XZ",
-"?NiSkinInstance_GetSkinPartition@f4m_141bcf200@@YAPEAXPEAUUnkObject@1@@Z": "?GetSkinPartition@NiSkinInstance@@QEBAPEAVNiSkinPartition@@XZ",
 "?NiSkinInstance_IsEqual@NiSkinInstance@f4m_141bcdec0@@QEAA_NPEAVNiObject@2@@Z": "?IsEqual@NiSkinInstance@@UEAA_NPEAVNiObject@@@Z",
 "?NiSkinInstance_LinkObject@f4m_141bcdc30@@YAXPEAE0@Z": "?LinkObject@NiSkinInstance@@UEAAXAEAVNiStream@@@Z",
 "?NiSkinInstance_NeedClone@f4m_141bcdab0@@YAEXZ": "?NeedClone@NiSkinInstance@@IEBA_NAEAVNiCloningProcess@@@Z",

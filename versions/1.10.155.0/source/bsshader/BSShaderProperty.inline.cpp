@@ -4,6 +4,7 @@ class __declspec(dllexport) BSShaderProperty;
 class __declspec(dllexport) BSLight;
 class __declspec(dllexport) BSFadeNode;
 class __declspec(dllexport) BSShaderPropertyLightData;
+class __declspec(dllexport) BSLightingShaderMaterialBase;
 
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentrydb.h"
@@ -11,4 +12,13 @@ class __declspec(dllexport) BSShaderPropertyLightData;
 #include "bsshader/bslight.h"
 #include "bsshader/bsshaderproperty.h"
 #include "bsshader/bsshaderpropertylightdata.h"
+#include "bsshader/shaders/bslightingshadermaterial.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
+template struct Emit<bool (BSShaderProperty::RenderPassArray::*)() const, &BSShaderProperty::RenderPassArray::IsEmpty>;

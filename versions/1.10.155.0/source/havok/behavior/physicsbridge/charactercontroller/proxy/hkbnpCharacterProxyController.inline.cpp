@@ -13,4 +13,5 @@ class __declspec(dllexport) hkbnpCharacterProxyController;
 template hkRefPtr<hknpCharacterProxy>::hkRefPtr();
 template hkRefPtr<hknpCharacterProxy>::~hkRefPtr();
 template hkBool hkEnum<hknpCharacterSurfaceInfo::SupportedState, unsigned char>::operator!=(hknpCharacterSurfaceInfo::SupportedState) const;
+template hknpCharacterProxy * hkRefPtr<hknpCharacterProxy>::operator->() const;
 template void hkRefPtr<hknpCharacterProxy>::setAndDontIncrementRefCount(hknpCharacterProxy *);

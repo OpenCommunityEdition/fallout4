@@ -1,7 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSCompanionAutodiscover.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSSocketError;
+class __declspec(dllexport) BSCompanionAutodiscover;
+
 #include "bscompanion/bscompanionautodiscover.h"
 #include "bscore/bstsingleton.h"
+#include "bssystem/bssocketerror.h"
 
 template BSTSingletonSDM<BSCompanionAutodiscover, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<BSCompanionAutodiscover, BSTSingletonSDMOpStaticBuffer<BSCompanionAutodiscover>>>::BSTSingletonSDMBase();

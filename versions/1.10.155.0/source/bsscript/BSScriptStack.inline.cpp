@@ -65,6 +65,7 @@ template std::_Func_base<bool, BSFixedString const &, BSScript::TypeInfo &, std:
 template std::_Func_class<bool, BSFixedString const &, BSScript::TypeInfo &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_class();
 template std::function<bool (BSFixedString const &, BSScript::TypeInfo &)>::~function();
 template BSTSmartPointer<BSScript::Stack, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSScript::Stack, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<BSScript::Stack, ::BSTSmartPointerIntrusiveRefCount> &&);
+template bool BSTSmartPointer<BSScript::Internal::CodeTasklet, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
 template bool BSTSmartPointer<BSScript::Internal::CodeTasklet, ::BSTSmartPointerIntrusiveRefCount>::operator==(BSScript::Internal::CodeTasklet const *) const;
 template bool BSTSmartPointer<BSScript::Stack, ::BSTSmartPointerIntrusiveRefCount>::operator==(BSScript::Stack const *) const;
 template bool BSTSmartPointer<BSScript::Internal::CodeTasklet, ::BSTSmartPointerIntrusiveRefCount>::operator!=(BSScript::Internal::CodeTasklet const *) const;
@@ -72,6 +73,8 @@ template bool BSTSmartPointer<BSScript::Stack, ::BSTSmartPointerIntrusiveRefCoun
 template BSScript::StackFrame const *& BSTArray<BSScript::StackFrame const *, BSScrapArrayAllocator>::operator[](unsigned int);
 template BSScript::Stack::MemoryPageData & BSTArray<BSScript::Stack::MemoryPageData, BSTSmallArrayHeapAllocator<48>>::operator[](unsigned int);
 template BSScript::Stack::MemoryPageData const & BSTArray<BSScript::Stack::MemoryPageData, BSTSmallArrayHeapAllocator<48>>::operator[](unsigned int) const;
+template BSScript::Internal::CodeTasklet * BSTSmartPointer<BSScript::Internal::CodeTasklet, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template BSScript::MemoryPage * BSTSmartPointer<BSScript::MemoryPage, ::BSTSmartPointerAutoPtr>::operator->() const;
 template BSScript::Internal::CodeTasklet * BSTSmartPointerIntrusiveRefCount<BSScript::Internal::CodeTasklet>::Acquire(BSScript::Internal::CodeTasklet *);
 template BSScript::Stack * BSTSmartPointerIntrusiveRefCount<BSScript::Stack>::Acquire(BSScript::Stack *);
 template unsigned int BSTArray<BSScript::Stack::MemoryPageData, BSTSmallArrayHeapAllocator<48>>::AddUninitialized();

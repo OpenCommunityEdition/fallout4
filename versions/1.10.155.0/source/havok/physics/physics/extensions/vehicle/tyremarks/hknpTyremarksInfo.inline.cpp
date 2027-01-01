@@ -11,6 +11,9 @@ class __declspec(dllexport) hknpTyremarksWheel;
 #include "havok/physics/physics/extensions/vehicle/hknpvehicleinstance.h"
 #include "havok/physics/physics/extensions/vehicle/tyremarks/hknptyremarksinfo.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#ifdef BETAVERSION
+#include <xmmintrin.h>
+#endif
 
 template void hkArrayUtil::construct<hknpTyremarksWheel *>(hknpTyremarksWheel **, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<hknpTyremarkPoint>(hknpTyremarkPoint *, int, hknpTyremarkPoint const &, hkTrait::TraitBool<0>);
@@ -31,3 +34,7 @@ template void hkArrayBase<hknpTyremarksWheel *>::_setSize(hkMemoryAllocator &, i
 template int hkArrayBase<hknpTyremarksWheel *>::getSize() const;
 template void hkArray<hknpTyremarkPoint, hkContainerHeapAllocator>::pushBack(hknpTyremarkPoint const &);
 template void hkArray<hknpTyremarksWheel *, hkContainerHeapAllocator>::setSize(int);
+
+#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+#endif

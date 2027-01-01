@@ -1,5 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for D3D1x_Texture.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace Render { namespace D3D1x { struct __declspec(dllexport) TextureFormat; } } }
+namespace Scaleform { namespace Render { namespace D3D1x { class __declspec(dllexport) TextureManager; } } }
+namespace Scaleform { namespace Render { namespace D3D1x { class __declspec(dllexport) Texture; } } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) Texture; } }
 
 #include <d3d11.h>
@@ -7,6 +10,7 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) Texture; } 
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_list.h"
 #include "scaleform/kernel/sf_refcount.h"
+#include "scaleform/render/d3d1x/d3d1x_texture.h"
 #include "scaleform/render/render_image.h"
 #include "scaleform/render/render_types2d.h"
 
@@ -37,6 +41,8 @@ template Scaleform::RefCountBase<Scaleform::Render::Texture, 72>::~RefCountBase(
 template bool Scaleform::Render::Size<unsigned long>::operator==(Scaleform::Render::Size<unsigned long> const &) const;
 template ID3D11Resource *& Scaleform::ArrayBase<Scaleform::ArrayData<ID3D11Resource *, Scaleform::AllocatorLH<ID3D11Resource *, 72>, Scaleform::ArrayConstPolicy<8, 8, 0>>>::operator[](unsigned __int64);
 template ID3D11View *& Scaleform::ArrayBase<Scaleform::ArrayData<ID3D11View *, Scaleform::AllocatorLH<ID3D11View *, 72>, Scaleform::ArrayConstPolicy<8, 8, 0>>>::operator[](unsigned __int64);
+template ID3D11Device * Scaleform::Ptr<ID3D11Device>::operator->() const;
+template ID3D11DeviceContext * Scaleform::Ptr<ID3D11DeviceContext>::operator->() const;
 template void Scaleform::ArrayBase<Scaleform::ArrayData<ID3D11Resource *, Scaleform::AllocatorLH<ID3D11Resource *, 72>, Scaleform::ArrayConstPolicy<8, 8, 0>>>::Clear();
 template void Scaleform::ArrayBase<Scaleform::ArrayData<ID3D11View *, Scaleform::AllocatorLH<ID3D11View *, 72>, Scaleform::ArrayConstPolicy<8, 8, 0>>>::Clear();
 template void Scaleform::ConstructorMov<ID3D11Resource *>::Construct(void *);
