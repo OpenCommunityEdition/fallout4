@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "??0FormStreamer_14030bb20@f4m_14030bb20@@QEAA@I@Z": "??0BGSFormStreamer@BSStreamer@@QEAA@I_N@Z",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?AdjustFormIDFileIndex@TESFile@f4m_14030c030@@QEBAXAEAI@Z": "?AdjustFormIDFileIndex@TESFile@@QEBAXAEAI@Z",
@@ -7,7 +7,6 @@
 "?BSResource_EntryDB_Force@f4m_14030c250@@YAXPEAXPEAPEAX@Z": "?Force@?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@QEAA?AW4ErrorCode@2@AEBV?$RHandleType@V?$Entry@PEAUCpuBuffer@BSStaticTriShapeDB@@UCArgs@?$EntryDBTraits@UDBTraits@BSStaticTriShapeDB@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@2@@2@@Z",
 "?BSResource_Streamer_RescheduleEntry@f4m_14030c1a0@@YAXPEAX0I@Z": "?RescheduleEntry@?$Streamer@V?$RHandleType@V?$Entry@PEAUCpuBuffer@BSStaticTriShapeDB@@UCArgs@?$EntryDBTraits@UDBTraits@BSStaticTriShapeDB@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@2@@BSResource@@$0EAAA@@BSResource@@QEAAXPEAV?$Entry@PEAUCpuBuffer@BSStaticTriShapeDB@@UCArgs@?$EntryDBTraits@UDBTraits@BSStaticTriShapeDB@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@BSResource@@@2@I@Z",
 "?BSStreamer_BGSFormStreamer_WriteHeader@f4m_14030bb80@@YAXPEAUSaveBuffer@1@@Z": "?WriteHeader@BGSFormStreamer@BSStreamer@@QEAAXXZ",
-"?BSStreamer_BaseT_op_shift_left@f4m_14030c4e0@@YAAEAUBaseT_14030c4e0@1@PEAU21@PEBD@Z": "??6?$BaseT@VScrapAllocator@BSStreamer@@@BSStreamer@@QEAAAEAV01@PEBD@Z",
 "?BSTArray_ForEach@FileArray_14030c360@f4m_14030c280@@QEBAHAEBUWriteFileNameFunctor_14030c360@2@@Z": "??$ForEach@V<lambda_401be4320221c121cc874bec0f7a8ef2>@@@?$BSTArray@PEAVTESFile@@VBSTArrayHeapAllocator@@@@QEBA?AW4ForEachResult@BSContainer@@AEBV<lambda_401be4320221c121cc874bec0f7a8ef2>@@@Z",
 "?BSTArray_ForEach@f4m_14030bb80@@YAXPEAUPointerArray@1@AEBUSaveFileEntryWriter@1@@Z": "??$ForEach@V<lambda_401be4320221c121cc874bec0f7a8ef2>@@@?$BSTArray@PEAVTESFile@@VBSTArrayHeapAllocator@@@@QEBA?AW4ForEachResult@BSContainer@@AEBV<lambda_401be4320221c121cc874bec0f7a8ef2>@@@Z",
 "?BSTArray_ForEach_2@FileArray_14030c360@f4m_14030c360@@QEBAHAEBUWriteFileNameFunctor_14030c360@2@@Z": "??$ForEach@V<lambda_c2f858c9ee0fc38cf651a37b48991cef>@@@?$BSTArray@PEAVTESFile@@VBSTArrayHeapAllocator@@@@QEBA?AW4ForEachResult@BSContainer@@AEBV<lambda_c2f858c9ee0fc38cf651a37b48991cef>@@@Z",

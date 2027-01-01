@@ -1,5 +1,12 @@
 {
-"1": {
+"2": {
+"?BSEffectShaderMaterial_DoIsCopy@f4m_142885060@@YA_NPEBUBSEffectShaderMaterial@1@0@Z": "?DoIsCopy@BSEffectShaderMaterial@@EEBA_NPEBVBSShaderMaterial@@@Z"
+},
+"3": {
+"?BSShaderManager_GetTexture@@YAXPEBD_NAEAV?$NiPointer@VNiTexture@@@@111@Z": "?GetTexture@BSShaderManager@@SAXPEBD_NAEAV?$NiPointer@VNiTexture@@@@111@Z",
+"?DAT_146541fb0@@3PEAVNiTexture@@EA": "?gState@BSGraphics@@3VState@1@A+0xc0"
+},
+"4": {
 "?BSCRC32_CRC@f4m_1428852f0@@YAIPEAUObject@1@I@Z": "??$CRC@UDatabuffer@?1??ComputeCRC32@BSEffectShaderMaterial@@UEBAII_N@Z@@BSCRC32@@YAIAEBUDatabuffer@?1??ComputeCRC32@BSEffectShaderMaterial@@UEBAII_N@Z@I@Z",
 "?BSCRC32_CRC_2@f4m_142885320@@YAIPEBXIPEAX@Z": "??$CRC@UDatabuffer@?1??ComputeCRC32@BSEffectShaderMaterial@@UEBAII_N@Z@U?$BSIntToType@$0DA@@@@BSCRC32@@YAIAEBUDatabuffer@?1??ComputeCRC32@BSEffectShaderMaterial@@UEBAII_N@Z@IU?$BSIntToType@$0DA@@@@Z",
 "?BSCRC32_GenerateCRC@f4m_142884b10@@YAXPEAXPEBDHH@Z": "?GenerateCRC@BSCRC32@@YAIAEAIPEIBDW4ForceCaseMode@1@I@Z",
@@ -66,12 +73,5 @@
 "DAT_146541ff8": "?gState@BSGraphics@@3VState@1@A+0x108",
 "DAT_146542000": "?gState@BSGraphics@@3VState@1@A+0x110",
 "NiColorA_WHITE": "?WHITE@NiColorA@@2V1@B"
-},
-"2": {
-"?BSEffectShaderMaterial_DoIsCopy@f4m_142885060@@YA_NPEBUBSEffectShaderMaterial@1@0@Z": "?DoIsCopy@BSEffectShaderMaterial@@EEBA_NPEBVBSShaderMaterial@@@Z"
-},
-"3": {
-"?BSShaderManager_GetTexture@@YAXPEBD_NAEAV?$NiPointer@VNiTexture@@@@111@Z": "?GetTexture@BSShaderManager@@SAXPEBD_NAEAV?$NiPointer@VNiTexture@@@@111@Z",
-"?DAT_146541fb0@@3PEAVNiTexture@@EA": "?gState@BSGraphics@@3VState@1@A+0xc0"
 }
 }

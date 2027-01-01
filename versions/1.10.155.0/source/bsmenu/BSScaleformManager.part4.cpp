@@ -113,45 +113,6 @@ void BSScaleformManager::InitMovieViewport(Scaleform::GFx::Movie &arMovie,
 }
 }   // namespace f4m_142111210
 
-// @f4 0x142113470
-// Scaleform::Render::Matrix2x4<float>::GetXScale   render_matrix2x4.h:984
-namespace f4m_142113480 {
-// Reasoned: the length of the (x, z) part of a vector (x at 0x00, z at 0x10).
-struct FUN_142113480_Vector
-{
-    float Render_Matrix2x4_GetXScale() const;
-
-    float x;        // 0x00
-    float unk04[3];
-    float z;        // 0x10
-};
-
-float FUN_142113480_Vector::Render_Matrix2x4_GetXScale() const
-{
-    return sqrtf(x * x + z * z);
-}
-}   // namespace f4m_142113480
-
-// @f4 0x142113490
-// Scaleform::Render::Matrix2x4<float>::GetYScale   render_matrix2x4.h:990
-namespace f4m_1421134a0 {
-struct FUN_1421134a0_Struct {
-    float val0;
-    float val1;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
-    float val2;
-};
-
-float Render_Matrix2x4_GetYScale(FUN_1421134a0_Struct* self)
-{
-    float a = self->val1 * self->val1;
-    float b = self->val2 * self->val2;
-    return sqrtf(a + b);
-}
-}   // namespace f4m_1421134a0
-
 // @f4 0x142b154e0
 // `dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''   niquaternion.inl:220
 namespace f4m_142b154f0 {

@@ -1,5 +1,11 @@
 {
-"1": {
+"2": {
+"?CosineInterpolate@TESRegionNoiseFunction@f4m_140293340@@CAMMMM@Z": "?CosineInterpolate@TESRegionNoiseFunction@@CAMMMM@Z",
+"?DAT_142c48d60@f4m_1402937a0@@3MB": "__real@3f800000",
+"?ForwardNormalizedPoint@f4m_1402937a0@@YAXPEAXPEBUHomogeneousPoint@1@_N2@Z": "?GetValue@TESRegionNoiseFunction@@QEAAMAEBVNiPoint3@@_N1@Z",
+"?TESRegionNoiseFunction_GetValue@f4m_1402937a0@@YAXPEAXMM_N1@Z": "?GetValue@TESRegionNoiseFunction@@QEAAMMM_N0@Z"
+},
+"3": {
 "?CosineInterpolate@TESRegionNoiseFunction@f4m_1402934f0@@CAMMMM@Z": "?CosineInterpolate@TESRegionNoiseFunction@@CAMMMM@Z",
 "?DAT_142c6a440@f4m_140294430@@3DA": "??_7TESRegionNoiseFunction@@6B@",
 "?DAT_1438cc980@f4m_140294430@@3EA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
@@ -24,11 +30,5 @@
 "TESRegionNoiseFunction_GetBasicNoise2": "?GetBasicNoise2@TESRegionNoiseFunction@@SAMHH@Z",
 "TESRegionNoiseFunction_GetBasicNoise3": "?GetBasicNoise3@TESRegionNoiseFunction@@SAMHH@Z",
 "TESRegionNoiseFunction_GetBasicNoise4": "?GetBasicNoise4@TESRegionNoiseFunction@@SAMHH@Z"
-},
-"2": {
-"?CosineInterpolate@TESRegionNoiseFunction@f4m_140293340@@CAMMMM@Z": "?CosineInterpolate@TESRegionNoiseFunction@@CAMMMM@Z",
-"?DAT_142c48d60@f4m_1402937a0@@3MB": "__real@3f800000",
-"?ForwardNormalizedPoint@f4m_1402937a0@@YAXPEAXPEBUHomogeneousPoint@1@_N2@Z": "?GetValue@TESRegionNoiseFunction@@QEAAMAEBVNiPoint3@@_N1@Z",
-"?TESRegionNoiseFunction_GetValue@f4m_1402937a0@@YAXPEAXMM_N1@Z": "?GetValue@TESRegionNoiseFunction@@QEAAMMM_N0@Z"
 }
 }

@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?DAT_142e882f8@f4m_141dfb230@@3PAPEAXA": "??_7hclConvexPlanesShape@@6B@",
 "?DAT_142e882f8@f4m_141dfb260@@3PAEA": "??_7hclConvexPlanesShape@@6B@",
 "?DAT_142e88330@f4m_142b0c500@@3PADA": "??_C@_0BF@KGELLAEC@hclConvexPlanesShape?$AA@",
@@ -30,15 +30,18 @@
 "?hclConvexPlanesShape_getClosestPoint@f4m_141dfb4d0@@YAXPEAXPEBUhkVector4f@1@PEBUhkSimdFloat32@1@GPEAU21@3PEAU31@@Z": "?getClosestPoint@hclConvexPlanesShape@@QEBAXAEBVhkVector4f@@AEBVhkSimdFloat32@@GAEAV2@2AEAV3@@Z",
 "?hclConvexPlanesShape_getClosestPoint@f4m_141dfb640@@YAXXZ": "?getClosestPoint@hclConvexPlanesShape@@QEBAXAEBVhkVector4f@@AEBVhkSimdFloat32@@GAEAV2@2AEAV3@@Z",
 "?hclConvexPlanesShape_getClosestPointVirtual@f4m_141dfb640@@YAXXZ": "?getClosestPointVirtual@hclConvexPlanesShape@@UEBAXAEBVhkVector4f@@AEBVhkSimdFloat32@@GAEAV2@2AEAV3@@Z",
-"?hclConvexPlanesShape_op_delete@f4m_141dfb2a0@@YAXPEAX_K@Z": "??3hclConvexPlanesShape@@SAXPEAX_K@Z",
-"?hclConvexPlanesShape_op_new@f4m_141dfb290@@YAPEAXPEBXPEAX@Z": "??2hclConvexPlanesShape@@SAPEAX_KPEAX@Z",
 "?hclConvexPlanesShape_staticClass@BGSProcedureRangeExecState@f4m_141dfb220@@QEBAPEBXXZ": "?staticClass@hclConvexPlanesShape@@SAAEBVhkClass@@XZ",
 "?hclShapeClass@f4m_142b0c490@@3PAEA": "?hclShapeClass@@3VhkClass@@B",
 "?hkClass_ctor@f4m_142b0c490@@YAXPEAXPEBD0I_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141dfb2a0@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_141dfb2a0@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkMemoryRouter_s_memoryRouter@f4m_141dfb2f0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?init_hclConvexPlanesShapeClass@f4m_142b0c490@@YAXXZ": "`dynamic initializer for 'hclConvexPlanesShapeClass''",
 "?init_hclConvexPlanesShapeTypeInfo@f4m_142b0c500@@YAXXZ": "`dynamic initializer for 'hclConvexPlanesShapeTypeInfo''",
+"DAT_142e882f8": "??_7hclConvexPlanesShape@@6B@"
+},
+"3": {
+"?hclConvexPlanesShape_op_delete@f4m_141dfb2a0@@YAXPEAX_K@Z": "??3hclConvexPlanesShape@@SAXPEAX_K@Z",
+"?hclConvexPlanesShape_op_new@f4m_141dfb290@@YAPEAXPEBXPEAX@Z": "??2hclConvexPlanesShape@@SAPEAX_KPEAX@Z",
+"?hkMemoryRouter_s_memoryRouter@f4m_141dfb2a0@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_141dfb2a0@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "DAT_142e882f8": "??_7hclConvexPlanesShape@@6B@"
 }
 }

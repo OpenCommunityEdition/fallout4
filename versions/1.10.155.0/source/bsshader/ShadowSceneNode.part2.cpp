@@ -2362,19 +2362,3 @@ struct lambda_21473b4cc14076b4d48a864bb88c417f
 template void BSTArray<NiPointer<BSLight>, BSTArrayHeapAllocator>::ConditionalRemove<const lambda_21473b4cc14076b4d48a864bb88c417f>(
     const lambda_21473b4cc14076b4d48a864bb88c417f& aFunctor, bool abRemoveFast);
 }   // namespace f4m_142814790
-
-// @f4 0x142b4b5b0
-// `dynamic initializer for 'bEnableWetnessMaterials''   shadowscenenode.cpp:85
-namespace f4m_142b4b5c0 {
-// src: PC_PDB_2019 0x142b4b5c0: bEnableWetnessMaterials. One definition, two functions: its dynamic initializer 0x142b4b5c0 and its atexit
-// destructor 0x142c08fb0.
-SettingT<INIPrefSettingCollection> bEnableWetnessMaterials("bEnableWetnessMaterials:Display", true);
-}   // namespace f4m_142b4b5c0
-
-// @f4 0x142c08fa0
-// `dynamic atexit destructor for 'bEnableWetnessMaterials''
-namespace f4m_142c08fb0 {
-// src: PC_PDB_2019 0x142b4b5c0: bEnableWetnessMaterials. One definition, two functions: its dynamic initializer 0x142b4b5c0 and its atexit
-// destructor 0x142c08fb0.
-SettingT<INIPrefSettingCollection> bEnableWetnessMaterials("bEnableWetnessMaterials:Display", true);
-}   // namespace f4m_142c08fb0

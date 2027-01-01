@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?hkClassInit_hkMeshBody@f4m_142aeaee0@@YAXXZ": "`dynamic initializer for 'hkMeshBodyClass''",
 "?hkClass_ctor@f4m_142aeaee0@@YAXPEAVhkClass@1@PEBDPEBV21@HPEBQEBV21@HPEBVhkClassEnum@1@HPEBVhkClassMember@1@HPEBXPEBVhkCustomAttributes@1@II@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkMeshBodyClass_f@f4m_142aeaee0@@3VhkClass@1@A": "?hkMeshBodyClass@@3VhkClass@@B",

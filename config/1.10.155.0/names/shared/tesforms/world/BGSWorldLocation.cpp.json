@@ -1,5 +1,11 @@
 {
-"1": {
+"2": {
+"?BGSWorldLocation_GetDistance@f4m_140390df0@@YAMPEAUPositionedPoint@1@0@Z": "?GetDistance@BGSWorldLocation@@QEBAMAEBV1@@Z",
+"?BGSWorldLocation_GetModifiedDistance@f4m_140390ea0@@YAMPEAUBGSWorldLocation@1@PEBU21@PEBVNiPoint3@@@Z": "?GetModifiedDistance@BGSWorldLocation@@QEBAMAEBV1@AEBVNiPoint3@@@Z",
+"?DAT_142c48d68@f4m_140390ea0@@3MB": "__real@7f7fffff",
+"DAT_142c48d68": "__real@7f7fffff"
+},
+"3": {
 "?BGSLoadGameBuffer_LoadDataEndian@SaveBuffer@f4m_140390fa0@@QEAAXPEAXII@Z": "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
 "?BGSLoadGameBuffer_LoadFormID@SaveBuffer@f4m_140390fa0@@QEAAXPEAI@Z": "?LoadFormID@BGSLoadGameBuffer@@QEAA_NAEAI@Z",
 "?BGSSaveGameBuffer_ExpandBuffer@f4m_140390f00@@YAXPEAUBuffer@1@I@Z": "?ExpandBuffer@BGSSaveGameBuffer@@IEAAXI@Z",
@@ -52,11 +58,5 @@
 "?tes_f@f4m_140390d40@@3_KA": "?tes@@3PEAVTES@@EA",
 "?tes_f@f4m_140390d70@@3_KA": "?tes@@3PEAVTES@@EA",
 "BGSWorldLocation_GetCellOrWorld": "?GetCellOrWorld@BGSWorldLocation@@QEBA_NAEAPEAVTESObjectCELL@@AEAPEAVTESWorldSpace@@@Z"
-},
-"2": {
-"?BGSWorldLocation_GetDistance@f4m_140390df0@@YAMPEAUPositionedPoint@1@0@Z": "?GetDistance@BGSWorldLocation@@QEBAMAEBV1@@Z",
-"?BGSWorldLocation_GetModifiedDistance@f4m_140390ea0@@YAMPEAUBGSWorldLocation@1@PEBU21@PEBVNiPoint3@@@Z": "?GetModifiedDistance@BGSWorldLocation@@QEBAMAEBV1@AEBVNiPoint3@@@Z",
-"?DAT_142c48d68@f4m_140390ea0@@3MB": "__real@7f7fffff",
-"DAT_142c48d68": "__real@7f7fffff"
 }
 }

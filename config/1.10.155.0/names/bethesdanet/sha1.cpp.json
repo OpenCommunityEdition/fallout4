@@ -1,5 +1,11 @@
 {
-"1": {
+"2": {
+"?DAT_143057920@f4m_142642140@@3PAUSha1Vec@1@A": "sha1_desc+0x80",
+"?sha1_done@f4m_142642140@@YAXPEAUSha1Ctx@1@PEAE@Z": "sha1_done",
+"?sha1_process@f4m_142642140@@YAXPEAUSha1Ctx@1@PEBD_K@Z": "sha1_process",
+"?sha1_test_f@f4m_142642140@@YAHXZ": "sha1_test"
+},
+"3": {
 "?DAT_143057768@f4m_142641f90@@3PAEA": "??_C@_0L@JAFNHNPM@md?5?$CB?$DN?5NULL?$AA@",
 "?DAT_143057788@f4m_142641f90@@3PAEA": "??_C@_0M@OJFCFNGA@out?5?$CB?$DN?5NULL?$AA@",
 "?DAT_143057960@f4m_142641f90@@3PAEA": "??_C@_0BC@FAMNOGKJ@src?2hashes?2sha1?4c?$AA@",
@@ -12,11 +18,5 @@
 "DAT_143057768": "??_C@_0L@JAFNHNPM@md?5?$CB?$DN?5NULL?$AA@",
 "DAT_143057960": "??_C@_0BC@FAMNOGKJ@src?2hashes?2sha1?4c?$AA@",
 "sha1_init_f": "sha1_init"
-},
-"2": {
-"?DAT_143057920@f4m_142642140@@3PAUSha1Vec@1@A": "sha1_desc+0x80",
-"?sha1_done@f4m_142642140@@YAXPEAUSha1Ctx@1@PEAE@Z": "sha1_done",
-"?sha1_process@f4m_142642140@@YAXPEAUSha1Ctx@1@PEBD_K@Z": "sha1_process",
-"?sha1_test_f@f4m_142642140@@YAHXZ": "sha1_test"
 }
 }

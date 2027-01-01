@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?BSTSmallIndexScatterTableUtil_InitializeToUnoccupied@f4m_141b16980@@YAXPEAII@Z": "?InitializeToUnoccupied@BSTSmallIndexScatterTableUtil@@SAXPEAII@Z",
 "?BSTSmallIndexScatterTableUtil_NewTable@f4m_141b16ab0@@YAPEAII@Z": "?NewTable@BSTSmallIndexScatterTableUtil@@SAPEAII@Z",

@@ -1,22 +1,4 @@
 {
-"1": {
-"?calcNumHardwareThreads@hkHardwareInfo@f4m_141891a10@@SAHXZ": "?calcNumHardwareThreads@hkHardwareInfo@@SAHXZ",
-"?get_cpuid@f4m_141891b40@@YAHHPEAI000@Z": "?__get_cpuid@@YAHHPEAI000@Z",
-"?hkHardwareInfo_ctor@f4m_141891b00@@YAPEAXPEAX@Z": "??0hkHardwareInfo@@QEAA@XZ",
-"?hkHardwareInfo_op_delete@f4m_141891be0@@YAXPEAUGameObject@1@_K@Z": "??3hkHardwareInfo@@SAXPEAX_K@Z",
-"?hkHardwareInfo_op_new@f4m_141891bb0@@YAX_K@Z": "??2hkHardwareInfo@@SAPEAX_K@Z",
-"?hkHardwareInfocreate_f@f4m_141891b00@@YAPEAXXZ": "hkHardwareInfocreate",
-"?hkMemoryRouter_s_memoryRouter@f4m_141891b00@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141891bb0@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141891be0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?init_hkSingletonRegisterhkHardwareInfo@f4m_142ae2190@@YAXXZ": "`dynamic initializer for 'hkSingletonRegisterhkHardwareInfo''",
-"?target_141891c30@f4m_141891c30@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkHardwareInfo@@UEAAPEAXI@Z",
-"DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
-"DAT_143831bc0": "hkSingletonRegisterhkHardwareInfo+0x10",
-"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"hkSingletonInitList_f": "?hkSingletonInitList@@3PEAUhkSingletonInitNode@@EA",
-"hkSingletonRegisterhkHardwareInfo_f": "hkSingletonRegisterhkHardwareInfo"
-},
 "2": {
 "??0hkHardwareInfo@f4m_141891710@@QEAA@XZ": "??0hkHardwareInfo@@QEAA@XZ",
 "??_7hkHardwareInfo@f4m_141891710@@6B@": "??_7hkHardwareInfo@@6B@",
@@ -24,5 +6,18 @@
 "?hkError_messageWarning@f4m_141891710@@YAHHPEBD0H@Z": "?messageWarning@hkError@@SAHHPEBD0H@Z",
 "?hkHardwareInfo_calcNumHardwareThreads@f4m_141891710@@YAHXZ": "?calcNumHardwareThreads@hkHardwareInfo@@SAHXZ",
 "?hkString_strCmp@f4m_141891710@@YAHPEBD0@Z": "?strCmp@hkString@@YAHPEBD0@Z"
+},
+"3": {
+"?calcNumHardwareThreads@hkHardwareInfo@f4m_141891a10@@SAHXZ": "?calcNumHardwareThreads@hkHardwareInfo@@SAHXZ",
+"?get_cpuid@f4m_141891b40@@YAHHPEAI000@Z": "?__get_cpuid@@YAHHPEAI000@Z",
+"?hkHardwareInfo_ctor@f4m_141891b00@@YAPEAXPEAX@Z": "??0hkHardwareInfo@@QEAA@XZ",
+"?hkHardwareInfocreate_f@f4m_141891b00@@YAPEAXXZ": "hkHardwareInfocreate",
+"?hkMemoryRouter_s_memoryRouter@f4m_141891b00@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?init_hkSingletonRegisterhkHardwareInfo@f4m_142ae2190@@YAXXZ": "`dynamic initializer for 'hkSingletonRegisterhkHardwareInfo''",
+"DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
+"DAT_143831bc0": "hkSingletonRegisterhkHardwareInfo+0x10",
+"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"hkSingletonInitList_f": "?hkSingletonInitList@@3PEAUhkSingletonInitNode@@EA",
+"hkSingletonRegisterhkHardwareInfo_f": "hkSingletonRegisterhkHardwareInfo"
 }
 }

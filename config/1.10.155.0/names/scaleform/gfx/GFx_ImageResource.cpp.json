@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?DAT_142d274a0@f4m_1423a1a40@@3PAEA": "??_7RefCountImplCore@Scaleform@@6B@",
 "?DAT_142eca020@f4m_1423a1cf0@@3PEAXEA": "??_7KeyInterface@ResourceKey@GFx@Scaleform@@6B@",
 "?DAT_142eca020@f4m_142c01b80@@3DA": "??_7KeyInterface@ResourceKey@GFx@Scaleform@@6B@",
@@ -25,14 +25,9 @@
 "?Scaleform_GFx_destroy_ImageFileKeyInterface_Instance@f4m_142b31ac0@@YAXXZ": "Scaleform::GFx::`dynamic atexit destructor for 'ImageFileKeyInterface_Instance''",
 "?Scaleform_GFx_destroy_ImageFileKeyInterface_Instance@f4m_142c01b80@@YAXXZ": "Scaleform::GFx::`dynamic atexit destructor for 'ImageFileKeyInterface_Instance''",
 "?Scaleform_GFx_init_ImageFileKeyInterface_Instance@f4m_142b31ac0@@YAXXZ": "Scaleform::GFx::`dynamic initializer for 'ImageFileKeyInterface_Instance''",
-"?Scaleform_Memory_pGlobalHeap@f4m_1423a1c40@@3PEAVMemoryHeap@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?Scaleform_Memory_pGlobalHeap@f4m_1423a1c80@@3PEAVType_146577eb0@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?Scaleform_Memory_pGlobalHeap@f4m_1423a1d30@@3PEAVMemoryHeap@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"?Scaleform_Ptr_GetPtr@f4m_1423a1eb0@@YA_KPEBUObject_1423a1eb0@1@@Z": "?GetPtr@?$Ptr@VImageFileInfoKeyData@GFx@Scaleform@@@Scaleform@@QEBAPEAVImageFileInfoKeyData@GFx@2@XZ",
-"?Scaleform_Ptr_op_assign@f4m_1423a1b90@@YAPEAUHolder@1@PEAU21@PEAURefCounted@1@@Z": "??4?$Ptr@UImageFileInfo@GFx@Scaleform@@@Scaleform@@QEAAAEBV01@PEAUImageFileInfo@GFx@1@@Z",
-"?Scaleform_RefCountBase_scalar_deleting_destructor@f4m_1423a1c40@@YAPEAXPEAXI@Z": "??_E?$RefCountBase@VImageFileInfoKeyData@GFx@Scaleform@@$01@Scaleform@@UEAAPEAXI@Z",
 "?Scaleform_RefCountImplCore_dtor@f4m_1423a1b40@@YAXPEAUObject@1@@Z": "??1RefCountImplCore@Scaleform@@UEAA@XZ",
-"?Scaleform_RefCountImplCore_dtor@f4m_1423a1c40@@YAXPEAX@Z": "??1RefCountImplCore@Scaleform@@UEAA@XZ",
 "?Scaleform_RefCountImplCore_dtor@f4m_1423a1c80@@YAXPEAUObject@1@@Z": "??1RefCountImplCore@Scaleform@@UEAA@XZ",
 "?Scaleform_RefCountImpl_AddRef@f4m_1423a1a40@@YAXPEAX@Z": "?AddRef@RefCountImpl@Scaleform@@QEAAXXZ",
 "?Scaleform_RefCountImpl_AddRef@f4m_1423a1d20@@YAXPEAX@Z": "?AddRef@RefCountImpl@Scaleform@@QEAAXXZ",
@@ -43,7 +38,6 @@
 "?Scaleform_RefCountImpl_Release@f4m_1423a1f30@@YAXPEAX@Z": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
 "?Scaleform_RefCountNTSImpl_Release@f4m_1423a1a40@@YAPEAXPEAX@Z": "?Release@RefCountNTSImpl@Scaleform@@QEBAXXZ",
 "?Scaleform_RefCountNTSImpl_Release@f4m_1423a1b40@@YAX_K@Z": "?Release@RefCountNTSImpl@Scaleform@@QEBAXXZ",
-"?Scaleform_RefCountNTSImpl_Release@f4m_1423a1b90@@YAXPEAURefCounted@1@@Z": "?Release@RefCountNTSImpl@Scaleform@@QEBAXXZ",
 "?Scaleform_RefCountNTSImpl_Release@f4m_1423a1c80@@YAX_K@Z": "?Release@RefCountNTSImpl@Scaleform@@QEBAXXZ",
 "?atexit_f@f4m_142b31ac0@@YAXP6AXXZ@Z": "atexit",
 "?op_delete@f4m_1423a1cf0@@YAXPEAX@Z": "??3@YAXPEAX@Z"

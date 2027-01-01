@@ -1,5 +1,10 @@
 {
-"1": {
+"2": {
+"?CombatAIFormulas_Interpolate@f4m_14123bad0@@YAMMMMMMMM@Z": "?Interpolate@CombatAIFormulas@@SAMMMMMMMM@Z",
+"?DAT_142c48d60@f4m_14123bad0@@3MA": "__real@3f800000",
+"?MapRangeClamped@f4m_14123ba50@@YAMMMMMM@Z": "?Interpolate@CombatAIFormulas@@SAMMMMMM@Z"
+},
+"3": {
 "?Actor_GetCombatStyle@f4m_14123b710@@YAPEADPEAX@Z": "?GetCombatStyle@Actor@@QEBAPEAVTESCombatStyle@@XZ",
 "?Actor_GetCombatStyle@f4m_14123b800@@YAPEBUMovementTuning@1@PEBUActor@1@@Z": "?GetCombatStyle@Actor@@QEBAPEAVTESCombatStyle@@XZ",
 "?Actor_GetCombatStyle@f4m_14123b8e0@@YAPEAVTESCombatStyle@1@PEBVActor@1@@Z": "?GetCombatStyle@Actor@@QEBAPEAVTESCombatStyle@@XZ",
@@ -122,10 +127,5 @@
 "CombatAIFormulas_CalcModifiedOffensiveMult": "?CalcModifiedOffensiveMult@CombatAIFormulas@@SAMPEAVActor@@@Z",
 "CombatAIFormulas_CalcOffensiveMultOffset": "?CalcOffensiveMultOffset@CombatAIFormulas@@SAMPEAVActor@@@Z",
 "DAT_14371cbe0": "?fCombatGroupOffensiveMultMin@@3V?$SettingT@VGameSettingCollection@@@@A+0x8"
-},
-"2": {
-"?CombatAIFormulas_Interpolate@f4m_14123bad0@@YAMMMMMMMM@Z": "?Interpolate@CombatAIFormulas@@SAMMMMMMMM@Z",
-"?DAT_142c48d60@f4m_14123bad0@@3MA": "__real@3f800000",
-"?MapRangeClamped@f4m_14123ba50@@YAMMMMMM@Z": "?Interpolate@CombatAIFormulas@@SAMMMMMM@Z"
 }
 }

@@ -558,35 +558,3 @@ bool CombatDialogueManager::StartPlayerDialogue(
     return bStarted;
 }
 }   // namespace f4m_1410235c0
-
-// @f4 0x142ab8b30
-// `dynamic initializer for 'bDebugCombatDialogue''   combatdialoguemanager.cpp:63
-namespace f4m_142ab8b40 {
-// src: PC_PDB_2019 0x142ab8b40: bDebugCombatDialogue. One definition, two functions: its dynamic initializer 0x142ab8b40 and its atexit
-// destructor 0x142bea3d0.
-SettingT<INISettingCollection> bDebugCombatDialogue("bDebugCombatDialogue:Combat", false);
-}   // namespace f4m_142ab8b40
-
-// @f4 0x142ab8b90
-// `dynamic initializer for 'bDisableCombatDialogue''   combatdialoguemanager.cpp:62
-namespace f4m_142ab8ba0 {
-// src: PC_PDB_2019 0x142ab8ba0: bDisableCombatDialogue. One definition, two functions: its dynamic initializer 0x142ab8ba0 and its atexit
-// destructor 0x142bea410.
-SettingT<INISettingCollection> bDisableCombatDialogue("bDisableCombatDialogue:Combat", false);
-}   // namespace f4m_142ab8ba0
-
-// @f4 0x142bea3c0
-// `dynamic atexit destructor for 'bDebugCombatDialogue''
-namespace f4m_142bea3d0 {
-// src: PC_PDB_2019 0x142ab8b40: bDebugCombatDialogue. One definition, two functions: its dynamic initializer 0x142ab8b40 and its atexit
-// destructor 0x142bea3d0.
-SettingT<INISettingCollection> bDebugCombatDialogue("bDebugCombatDialogue:Combat", false);
-}   // namespace f4m_142bea3d0
-
-// @f4 0x142bea400
-// `dynamic atexit destructor for 'bDisableCombatDialogue''
-namespace f4m_142bea410 {
-// src: PC_PDB_2019 0x142ab8ba0: bDisableCombatDialogue. One definition, two functions: its dynamic initializer 0x142ab8ba0 and its atexit
-// destructor 0x142bea410.
-SettingT<INISettingCollection> bDisableCombatDialogue("bDisableCombatDialogue:Combat", false);
-}   // namespace f4m_142bea410

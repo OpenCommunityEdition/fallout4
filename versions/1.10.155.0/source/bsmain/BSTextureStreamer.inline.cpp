@@ -1,0 +1,33 @@
+// The inline functions and templates of headers that the original's compiler wrote out for BSTextureStreamer.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+namespace BSTextureStreamer { struct __declspec(dllexport) TextureModifyBatch; }
+
+#include "bscore/bscoremath.h"
+#include "bscore/bstarray.h"
+#include "bscore/bstscattertable.h"
+#include "bscore/bstset.h"
+#include "bsmain/bstexturestreamer.h"
+#include "bsresource/bsresourceid.h"
+#include "bsresource/bsresourcestream.h"
+#include "bssystem/bstsmartpointer.h"
+
+template void BSTArray<BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::ConstructItems<BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> const &>(unsigned int, unsigned int, BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> const &);
+template BSTArray<BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::BSTArray<BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>();
+template BSTScatterTableBase<BSTScatterTableTraits<BSResource::ID, BSResource::ID, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSResource::ID>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSResource::ID, BSResource::ID, BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSResource::ID, BSResource::ID, BSTSetKeyValuePolicy> *, BSTScatterTableEntry<BSResource::ID, BSResource::ID, BSTSetKeyValuePolicy> const *);
+template BSTArray<BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::~BSTArray<BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>();
+template BSTScatterTableBase<BSTScatterTableTraits<BSResource::ID, BSResource::ID, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSResource::ID>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSResource::ID, BSResource::ID, BSTSetKeyValuePolicy>>, 8>>::ConstIterator::~ConstIterator();
+template bool BSTScatterTableBase<BSTScatterTableTraits<BSResource::ID, BSResource::ID, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSResource::ID>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSResource::ID, BSResource::ID, BSTSetKeyValuePolicy>>, 8>>::ConstIterator::operator!=(BSTScatterTableBase<BSTScatterTableTraits<BSResource::ID, BSResource::ID, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSResource::ID>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSResource::ID, BSResource::ID, BSTSetKeyValuePolicy>>, 8>>::ConstIterator const &) const;
+template BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> & BSTArray<BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::operator[](unsigned int);
+template unsigned int BSTAtomicValue<unsigned int>::operator++(int);
+template BSTScatterTableBase<BSTScatterTableTraits<BSResource::ID, BSResource::ID, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSResource::ID>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSResource::ID, BSResource::ID, BSTSetKeyValuePolicy>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<BSResource::ID, BSResource::ID, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSResource::ID>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSResource::ID, BSResource::ID, BSTSetKeyValuePolicy>>, 8>>::ConstIterator::operator++();
+template unsigned int BSTArray<BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Add(BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> const &);
+template bool BSTSetBase<BSTSetTraits<BSResource::ID, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator>>::AddElementUnique(BSResource::ID const &);
+template unsigned int BSTArray<BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::AddUninitialized();
+template BSTScatterTableBase<BSTScatterTableTraits<BSResource::ID, BSResource::ID, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSResource::ID>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSResource::ID, BSResource::ID, BSTSetKeyValuePolicy>>, 8>>::ConstIterator BSTScatterTableBase<BSTScatterTableTraits<BSResource::ID, BSResource::ID, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSResource::ID>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSResource::ID, BSResource::ID, BSTSetKeyValuePolicy>>, 8>>::BeginImpl() const;
+template void BSTArray<BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTSetBase<BSTSetTraits<BSResource::ID, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator>>::Clear(bool);
+template void BSTScatterTableBase<BSTScatterTableTraits<BSResource::ID, BSResource::ID, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSResource::ID>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSResource::ID, BSResource::ID, BSTSetKeyValuePolicy>>, 8>>::ClearImpl(bool);
+template void BSTArray<BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template BSTScatterTableBase<BSTScatterTableTraits<BSResource::ID, BSResource::ID, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSResource::ID>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSResource::ID, BSResource::ID, BSTSetKeyValuePolicy>>, 8>>::ConstIterator BSTScatterTableBase<BSTScatterTableTraits<BSResource::ID, BSResource::ID, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSResource::ID>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSResource::ID, BSResource::ID, BSTSetKeyValuePolicy>>, 8>>::EndImpl() const;
+template BSTScatterTableEntry<BSResource::ID, BSResource::ID, BSTSetKeyValuePolicy> * BSTScatterTableKernel<BSTScatterTableTraits<BSResource::ID, BSResource::ID, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSResource::ID>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSResource::ID, BSResource::ID, BSTSetKeyValuePolicy>>, 8>>::GetOccupied(BSTScatterTableEntry<BSResource::ID, BSResource::ID, BSTSetKeyValuePolicy> *, BSTScatterTableEntry<BSResource::ID, BSResource::ID, BSTSetKeyValuePolicy> const *);
+template bool BSTScatterTableBase<BSTScatterTableTraits<BSResource::ID, BSResource::ID, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSResource::ID>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSResource::ID, BSResource::ID, BSTSetKeyValuePolicy>>, 8>>::SetAtIfNotPresentImpl(BSResource::ID const &, BSResource::ID const &);

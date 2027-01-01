@@ -202,35 +202,3 @@ BSTempEffectWeaponBlood *BSTempEffectWeaponBlood::GetEffectForWeapon(NiAVObject 
   return peffect;
 }
 }   // namespace f4m_140738ec0
-
-// @f4 0x142bbd5e0
-// `dynamic atexit destructor for 'fWeaponBloodAlphaToRGBScale''
-namespace f4m_142bbd5f0 {
-// src: PC_PDB_2019 0x142a642d0: fWeaponBloodAlphaToRGBScale. One definition, two functions: its dynamic initializer 0x142a642d0 and its atexit
-// destructor 0x142bbd5f0.
-SettingT<GameSettingCollection> fWeaponBloodAlphaToRGBScale("fWeaponBloodAlphaToRGBScale", 0.85f);
-}   // namespace f4m_142bbd5f0
-
-// @f4 0x142bbd620
-// `dynamic atexit destructor for 'fWeaponBloodFadeDuration''
-namespace f4m_142bbd630 {
-// src: PC_PDB_2019 0x142a64340: fWeaponBloodFadeDuration. One definition, two functions: its dynamic initializer 0x142a64340 and its atexit
-// destructor 0x142bbd630.
-SettingT<GameSettingCollection> fWeaponBloodFadeDuration("fWeaponBloodFadeDuration", 2.0f);
-}   // namespace f4m_142bbd630
-
-// @f4 0x142bbd660
-// `dynamic atexit destructor for 'fWeaponBloodFalloffThreshold''
-namespace f4m_142bbd670 {
-// src: PC_PDB_2019 0x142a643b0: fWeaponBloodFalloffThreshold. One definition, two functions: its dynamic initializer 0x142a643b0 and its atexit
-// destructor 0x142bbd670.
-SettingT<GameSettingCollection> fWeaponBloodFalloffThreshold("fWeaponBloodFalloffThreshold", 0.3f);
-}   // namespace f4m_142bbd670
-
-// @f4 0x142bbd6a0
-// `dynamic atexit destructor for 'fWeaponBloodLifetime''
-namespace f4m_142bbd6b0 {
-// src: PC_PDB_2019 0x142a64420: fWeaponBloodLifetime. One definition, two functions: its dynamic initializer 0x142a64420 and its atexit
-// destructor 0x142bbd6b0.
-SettingT<GameSettingCollection> fWeaponBloodLifetime("fWeaponBloodLifetime", 10.0f);
-}   // namespace f4m_142bbd6b0

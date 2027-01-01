@@ -1,6 +1,5 @@
 {
-"1": {
-"??2hknpGroupCollisionFilter@f4m_141e06390@@SAPEAX_KPEAX@Z": "??2?$hknpGroupCollisionFilterBase@U?$Config@$04$04$04$0BA@@hknpGroupCollisionFilterTypes@@@@SAPEAX_KPEAX@Z",
+"2": {
 "?DAT_142dd1a78@f4m_141e06330@@3EA": "??_7?$hknpGroupCollisionFilterBase@U?$Config@$04$04$04$0BA@@hknpGroupCollisionFilterTypes@@@@6B@",
 "?DAT_142dd1a78@f4m_141e06360@@3PAEA": "??_7?$hknpGroupCollisionFilterBase@U?$Config@$04$04$04$0BA@@hknpGroupCollisionFilterTypes@@@@6B@",
 "?DAT_142dd1a78@f4m_141e06370@@3PAEA": "??_7?$hknpGroupCollisionFilterBase@U?$Config@$04$04$04$0BA@@hknpGroupCollisionFilterTypes@@@@6B@",
@@ -44,10 +43,13 @@
 "?hknpGroupCollisionFilterClass_f@f4m_142b10e10@@3PAEA": "?hknpGroupCollisionFilterClass@@3VhkClass@@B",
 "?hknpGroupCollisionFilterTypeInfo_f@f4m_142b10e70@@3PEBXEB": "?hknpGroupCollisionFilterTypeInfo@@3VhkTypeInfo@@B",
 "?hknpGroupCollisionFilter_ctor@f4m_141e06380@@YAPEAUObject@1@PEAU21@@Z": "??0hknpGroupCollisionFilter@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hknpGroupCollisionFilter_op_new@f4m_141e063a0@@YAPEAX_JPEAX@Z": "??2hknpGroupCollisionFilter@@SAPEAX_KPEAX@Z",
 "?init_hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516Class@f4m_142b10d40@@YAXXZ": "`dynamic initializer for 'hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516Class''",
 "?init_hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516TypeInfo@f4m_142b10db0@@YAXXZ": "`dynamic initializer for 'hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516TypeInfo''",
 "?init_hknpGroupCollisionFilterClass@f4m_142b10e10@@YAXXZ": "`dynamic initializer for 'hknpGroupCollisionFilterClass''",
 "?init_hknpGroupCollisionFilterTypeInfo@f4m_142b10e70@@YAXXZ": "`dynamic initializer for 'hknpGroupCollisionFilterTypeInfo''"
+},
+"3": {
+"??2hknpGroupCollisionFilter@f4m_141e06390@@SAPEAX_KPEAX@Z": "??2?$hknpGroupCollisionFilterBase@U?$Config@$04$04$04$0BA@@hknpGroupCollisionFilterTypes@@@@SAPEAX_KPEAX@Z",
+"?hknpGroupCollisionFilter_op_new@f4m_141e063a0@@YAPEAX_JPEAX@Z": "??2hknpGroupCollisionFilter@@SAPEAX_KPEAX@Z"
 }
 }

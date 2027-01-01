@@ -382,19 +382,3 @@ BSPortal* BGSPrimitivePlane::MakePortal() const
     return new BSPortal(NiPoint3_ZERO, NiPoint2(kHalfExtent.x, kHalfExtent.z), NiMatrix3_IDENTITY);
 }
 }   // namespace f4m_1401bc4f0
-
-// @f4 0x1429af480
-// `dynamic initializer for 'fLinePrimitiveWidth''   bgsprimitive.cpp:34
-namespace f4m_1429af490 {
-// src: PC_PDB_2019 0x1429af490: fLinePrimitiveWidth. One definition, two functions: its dynamic initializer 0x1429af490 and its atexit
-// destructor 0x142b59950.
-SettingT<INISettingCollection> fLinePrimitiveWidth("fLinePrimitiveWidth:Display", 8.0f);
-}   // namespace f4m_1429af490
-
-// @f4 0x142b59940
-// `dynamic atexit destructor for 'fLinePrimitiveWidth''
-namespace f4m_142b59950 {
-// src: PC_PDB_2019 0x1429af490: fLinePrimitiveWidth. One definition, two functions: its dynamic initializer 0x1429af490 and its atexit
-// destructor 0x142b59950.
-SettingT<INISettingCollection> fLinePrimitiveWidth("fLinePrimitiveWidth:Display", 8.0f);
-}   // namespace f4m_142b59950

@@ -1,5 +1,12 @@
 {
-"1": {
+"2": {
+"??0FastTravelCommandResult@f4m_1409f8d30@@QEAA@I_N0AEBV?$BSStringT@D$0?0VDynamicMemoryManagementPol@f4m_1409f8d30@@@1@@Z": "??0FastTravelCommandResult@@QEAA@I_N0AEBV?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@@Z",
+"??0PipboyCommandResult@f4m_1409f8d30@@QEAA@I_N0@Z": "??0PipboyCommandResult@@QEAA@I_N0@Z",
+"??_7FastTravelCommandResult@f4m_1409f8d30@@6B@": "??_7FastTravelCommandResult@@6B@",
+"?DAT_142c4bb83@f4m_1409f8d30@@3QBDB": "??_C@_00CNPNBAHC@?$AA@",
+"?Set@?$BSStringT@D$0?0VDynamicMemoryManagementPol@f4m_1409f8d30@@@f4m_1409f8d30@@QEAA_NPEBD_K@Z": "?Set@?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@QEAA_NPEBD_K@Z"
+},
+"3": {
 "??_7PipboyCommandResult@f4m_1409f8f50@@6B@": "??_7PipboyCommandResult@@6B@",
 "?BSFixedStringCS_QString@f4m_1409f8da0@@YA_K_K@Z": "?QString@BSFixedStringCS@@QEBAPEBDXZ",
 "?BSFixedStringCS_ctor@f4m_142a76120@@YAXPEAVBSFixedString@1@PEBD@Z": "??0BSFixedStringCS@@QEAA@PEBD@Z",
@@ -44,12 +51,5 @@
 "?destroy_FastTravelAllowedKeySC@f4m_142bc73b0@@YAXXZ": "`dynamic atexit destructor for 'FastTravelCommandResult::FastTravelAllowedKeySC''",
 "?init_FailureMessageKeySC@f4m_142a76120@@YAXXZ": "`dynamic initializer for 'FastTravelCommandResult::FailureMessageKeySC''",
 "?init_FastTravelAllowedKeySC@f4m_142a76150@@YAXXZ": "`dynamic initializer for 'FastTravelCommandResult::FastTravelAllowedKeySC''"
-},
-"2": {
-"??0FastTravelCommandResult@f4m_1409f8d30@@QEAA@I_N0AEBV?$BSStringT@D$0?0VDynamicMemoryManagementPol@f4m_1409f8d30@@@1@@Z": "??0FastTravelCommandResult@@QEAA@I_N0AEBV?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@@Z",
-"??0PipboyCommandResult@f4m_1409f8d30@@QEAA@I_N0@Z": "??0PipboyCommandResult@@QEAA@I_N0@Z",
-"??_7FastTravelCommandResult@f4m_1409f8d30@@6B@": "??_7FastTravelCommandResult@@6B@",
-"?DAT_142c4bb83@f4m_1409f8d30@@3QBDB": "??_C@_00CNPNBAHC@?$AA@",
-"?Set@?$BSStringT@D$0?0VDynamicMemoryManagementPol@f4m_1409f8d30@@@f4m_1409f8d30@@QEAA_NPEBD_K@Z": "?Set@?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@QEAA_NPEBD_K@Z"
 }
 }

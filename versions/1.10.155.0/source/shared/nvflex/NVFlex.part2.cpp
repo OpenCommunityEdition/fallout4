@@ -725,19 +725,3 @@ void ProcessCreatureEvents() {
 }
 } // namespace NVFlex
 }   // namespace f4m_1402692f0
-
-// @f4 0x1429bd900
-// `dynamic initializer for 'bNVFlexEnable''   nvflex.cpp:156
-namespace f4m_1429bd910 {
-// src: PC_PDB_2019 0x1429bd910: bNVFlexEnable. One definition, two functions: its dynamic initializer 0x1429bd910 and its atexit
-// destructor 0x142b60e80.
-SettingT<INIPrefSettingCollection> bNVFlexEnable("bNVFlexEnable:NVFlex", false);
-}   // namespace f4m_1429bd910
-
-// @f4 0x142b60e70
-// `dynamic atexit destructor for 'bNVFlexEnable''
-namespace f4m_142b60e80 {
-// src: PC_PDB_2019 0x1429bd910: bNVFlexEnable. One definition, two functions: its dynamic initializer 0x1429bd910 and its atexit
-// destructor 0x142b60e80.
-SettingT<INIPrefSettingCollection> bNVFlexEnable("bNVFlexEnable:NVFlex", false);
-}   // namespace f4m_142b60e80

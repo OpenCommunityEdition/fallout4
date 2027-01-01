@@ -1,0 +1,20 @@
+// The inline functions and templates of headers that the original's compiler wrote out for hkaDefaultAnimationControl.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#include "havok/animation/animation/playback/control/default/hkadefaultanimationcontrollistener.h"
+#include "havok/common/base/container/array/hkarrayutil.h"
+#include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/types/hktrait.h"
+#include "havok/source/common/base/container/array/hkarray.h"
+
+template void hkArrayUtil::destruct<hkaDefaultAnimationControlListener *>(hkaDefaultAnimationControlListener **, int, hkTrait::TraitBool<1>);
+template hkArray<hkaDefaultAnimationControlListener *, hkContainerHeapAllocator>::hkArray<hkaDefaultAnimationControlListener *, hkContainerHeapAllocator>();
+template hkArrayBase<hkaDefaultAnimationControlListener *>::hkArrayBase<hkaDefaultAnimationControlListener *>();
+template hkArray<hkaDefaultAnimationControlListener *, hkContainerHeapAllocator>::~hkArray<hkaDefaultAnimationControlListener *, hkContainerHeapAllocator>();
+template hkArrayBase<hkaDefaultAnimationControlListener *>::~hkArrayBase<hkaDefaultAnimationControlListener *>();
+template hkaDefaultAnimationControlListener *& hkArrayBase<hkaDefaultAnimationControlListener *>::operator[](int);
+template void hkArrayBase<hkaDefaultAnimationControlListener *>::_clearAndDeallocate(hkMemoryAllocator &);
+template void hkArrayBase<hkaDefaultAnimationControlListener *>::clear();
+template void hkArray<hkaDefaultAnimationControlListener *, hkContainerHeapAllocator>::clearAndDeallocate();
+template int hkArrayBase<hkaDefaultAnimationControlListener *>::getCapacity() const;
+template int hkArrayBase<hkaDefaultAnimationControlListener *>::getSize() const;

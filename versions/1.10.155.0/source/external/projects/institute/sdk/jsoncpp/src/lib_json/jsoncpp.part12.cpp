@@ -548,19 +548,6 @@ void** std_Tree_lower_bound(void* object, void** result, void* key)
 }
 }   // namespace f4m_141498a40
 
-// @f4 0x141498a50
-// std::_Tree<std::_Tset_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::b   xtree:1571
-namespace f4m_141498a60 {
-void* std_Tree_Lbound_2(void* object, void* key);
-
-// src: reasoned; stores std_Tree_Lbound_2's result in *result and returns result. Name unknown.
-void** std_Tree_lower_bound_2(void* object, void** result, void* key)
-{
-    *result = std_Tree_Lbound_2(object, key);
-    return result;
-}
-}   // namespace f4m_141498a60
-
 // @f4 0x141498a70
 // Json::Path::make   jsoncpp.cpp:3911
 namespace f4m_141498a80 {

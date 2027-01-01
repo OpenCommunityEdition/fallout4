@@ -1,13 +1,15 @@
 {
-"1": {
+"2": {
 "??_7hkbGetWorldFromModelModifierInternalState@f4m_141fcbf50@@6B@": "??_7hkbGetWorldFromModelModifierInternalState@@6B@",
 "?DAT_142e54968@f4m_141fcbfe0@@3PAEA": "??_7hkbGetWorldFromModelModifierInternalState@@6B@",
 "?hkMemoryRouter_s_memoryRouter@f4m_141fcbf50@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141fcc000@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkbGetWorldFromModelModifierInternalState_ctor@f4m_141fcbfe0@@YAPEAUObject@1@PEAU21@@Z": "??0hkbGetWorldFromModelModifierInternalState@@QEAA@XZ",
-"?hkbGetWorldFromModelModifierInternalState_op_new@f4m_141fcc000@@YAX_K@Z": "??2hkbGetWorldFromModelModifierInternalState@@SAPEAX_K@Z",
 "?hkbGetWorldFromModelModifier_createInternalState@f4m_141fcbf50@@YAPEAVhkbGetWorldFromModelModifierInternalState@1@XZ": "?createInternalState@hkbGetWorldFromModelModifier@@UEAAPEAVhkReferencedObject@@XZ",
 "?hkbGetWorldFromModelModifier_getInternalState@f4m_141fcbfa0@@YAXPEBVCopySource@1@PEAVCopyTarget@1@@Z": "?getInternalState@hkbGetWorldFromModelModifier@@UEBAXAEAVhkReferencedObject@@@Z",
 "?setInternalState@hkbGetWorldFromModelModifier@f4m_141fcbfc0@@UEAAXAEBVhkReferencedObject@2@@Z": "?setInternalState@hkbGetWorldFromModelModifier@@UEAAXAEBVhkReferencedObject@@@Z"
+},
+"3": {
+"?hkMemoryRouter_s_memoryRouter@f4m_141fcc000@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkbGetWorldFromModelModifierInternalState_op_new@f4m_141fcc000@@YAX_K@Z": "??2hkbGetWorldFromModelModifierInternalState@@SAPEAX_K@Z"
 }
 }

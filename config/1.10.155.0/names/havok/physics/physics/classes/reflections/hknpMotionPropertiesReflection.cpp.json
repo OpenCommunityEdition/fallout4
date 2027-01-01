@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?DAT_14383dba8@f4m_142ae7670@@3_KA": "hknpMotionPropertiesClass_Members+0x38",
 "?cleanupLoadedObjecthknpMotionProperties_f@f4m_141a5e720@@YAXXZ": "cleanupLoadedObjecthknpMotionProperties",
 "?finishLoadedObjecthknpMotionProperties_f@f4m_141a5e700@@YAXPEAX@Z": "finishLoadedObjecthknpMotionProperties",
@@ -10,7 +10,6 @@
 "?hknpMotionPropertiesFlagsEnumEnum@f4m_142ae7670@@3_KA": "?hknpMotionPropertiesFlagsEnumEnum@@3PEBVhkClassEnum@@EB",
 "?hknpMotionProperties_Default@f4m_142ae75f0@@3PAEA": "hknpMotionProperties_Default",
 "?hknpMotionProperties_ctor@f4m_141a5e700@@YAXPEAX@Z": "??0hknpMotionProperties@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hknpMotionProperties_op_new@f4m_141a5e730@@YAPEAX_KPEAX@Z": "??2hknpMotionProperties@@SAPEAX_KPEAX@Z",
 "?init_hknpMotionPropertiesClass@f4m_142ae75f0@@YAXXZ": "`dynamic initializer for 'hknpMotionPropertiesClass''",
 "?init_hknpMotionPropertiesClass_Members@f4m_142ae7670@@YAXXZ": "`dynamic initializer for 'hknpMotionPropertiesClass_Members''"
 }

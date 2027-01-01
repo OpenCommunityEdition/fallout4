@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?BSGameStreamUtility_IsChunkInstalled@f4m_14292d750@@YA_NPEBVBSGameStreamUtility@1@@Z": "?IsChunkInstalled@BSGameStreamUtility@@UEAA_NI@Z",
 "?BSGameStreamUtility_doDestroy@f4m_14292d790@@YAXPEAVBSGameStreamUtility@1@@Z": "?doDestroy@BSGameStreamUtility@@MEAAXXZ",
 "?BSGameStreamUtility_doGetAllGameDataAvailable@f4m_14292d7b0@@YAEPEAUObject@1@@Z": "?doGetAllGameDataAvailable@BSGameStreamUtility@@MEAA_NXZ",

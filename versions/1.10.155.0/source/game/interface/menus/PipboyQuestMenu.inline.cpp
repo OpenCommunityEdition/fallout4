@@ -1,0 +1,7 @@
+// The inline functions and templates of headers that the original's compiler wrote out for PipboyQuestMenu.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#include "bssystem/bsfixedstring.h"
+#include "game/interface/pipboyprimitivevalue.h"
+#include "game/interface/pipboyvalue.h"
+
+template PipboyPrimitiveValue<BSFixedString> * BSBetaDyncast<PipboyPrimitiveValue<BSFixedString> *, PipboyValue *>(PipboyValue *);

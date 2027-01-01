@@ -1,5 +1,13 @@
 {
-"1": {
+"2": {
+"?DAT_142d26914@f4m_1419387c0@@3QBDB": "??_C@_01ICJEACDI@?$DL?$AA@",
+"?DAT_142dbf4ac@f4m_1419387c0@@3QBDB": "??_C@_01GFHCPBMG@C?$AA@",
+"?addClassMemberTypeExpression@hkDataWorld@f4m_1419387c0@@QEAAXAEAVhkDataClass@2@PEBD11PEBX@Z": "?addClassMemberTypeExpression@hkDataWorld@@QEAAXAEAVhkDataClass@@PEBD11PEBX@Z",
+"?append@hkStringBuf@f4m_1419387c0@@QEAAXPEBDH@Z": "?append@hkStringBuf@@QEAAXPEBDH@Z",
+"?hkContainerTempAllocator_s_alloc@f4m_1419387c0@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerTempAllocator@@2UAllocator@1@A",
+"?parseTypeExpression@hkTypeManager@f4m_1419387c0@@QEAAPEAUType@12@PEBD@Z": "?parseTypeExpression@hkTypeManager@@QEAAPEAUType@1@PEBD@Z"
+},
+"3": {
 "?addClassMember@hkDataWorld@f4m_141938720@@UEAAXAEAVhkDataClass@2@PEBDPEAUType@hkTypeManager@2@PEBX@Z": "?setClassVersion@hkDataWorld@@UEAAXAEAVhkDataClass@@H@Z",
 "?castObject@hkDataWorld@f4m_141938780@@UEAAXAEAVhkDataObject@2@AEBVhkDataClass@2@@Z": "?findObjectsByBaseClass@hkDataWorld@@UEBAXPEBDAEAV?$hkArray@PEAVhkDataObjectImpl@@UhkContainerTempAllocator@@@@@Z",
 "?findObjectsByBaseClass@hkDataWorld@f4m_141938760@@UEBAXPEBDAEAV?$hkArray@PEAVhkDataObjectImpl@f4m_141938760@@UhkContainerTempAllocator@2@@2@@Z": "?renameClassMember@hkDataWorld@@UEAAXAEAVhkDataClass@@PEBD1@Z",
@@ -16,13 +24,5 @@
 "?renameClassMember@hkDataWorld@f4m_141938740@@UEAAXAEAVhkDataClass@2@PEBD1@Z": "?addClassMember@hkDataWorld@@UEAAXAEAVhkDataClass@@PEBDPEAUType@hkTypeManager@@PEBX@Z",
 "?setClassMemberDefault@hkDataWorld@f4m_141938750@@UEAAXAEAVhkDataClass@2@PEBDPEBX@Z": "?setClassMemberDefault@hkDataWorld@@UEAAXAEAVhkDataClass@@PEBDPEBX@Z",
 "?setClassVersion@hkDataWorld@f4m_141938700@@UEAAXAEAVhkDataClass@2@H@Z": "?renameClass@hkDataWorld@@UEAAXAEAVhkDataClass@@PEBD@Z"
-},
-"2": {
-"?DAT_142d26914@f4m_1419387c0@@3QBDB": "??_C@_01ICJEACDI@?$DL?$AA@",
-"?DAT_142dbf4ac@f4m_1419387c0@@3QBDB": "??_C@_01GFHCPBMG@C?$AA@",
-"?addClassMemberTypeExpression@hkDataWorld@f4m_1419387c0@@QEAAXAEAVhkDataClass@2@PEBD11PEBX@Z": "?addClassMemberTypeExpression@hkDataWorld@@QEAAXAEAVhkDataClass@@PEBD11PEBX@Z",
-"?append@hkStringBuf@f4m_1419387c0@@QEAAXPEBDH@Z": "?append@hkStringBuf@@QEAAXPEBDH@Z",
-"?hkContainerTempAllocator_s_alloc@f4m_1419387c0@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerTempAllocator@@2UAllocator@1@A",
-"?parseTypeExpression@hkTypeManager@f4m_1419387c0@@QEAAPEAUType@12@PEBD@Z": "?parseTypeExpression@hkTypeManager@@QEAAPEAUType@1@PEBD@Z"
 }
 }

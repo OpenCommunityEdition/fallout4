@@ -54,17 +54,6 @@ void DestroyINISetting_uExterior_Cell_Buffer_General()
 }
 }   // namespace f4m_142b56070
 
-// @f4 0x142b56160
-// `BSTSingletonImplicit<CellAttachDetachEventSource::CellAttachDetachEventSourceSingleton>::QInstance'::`10'::`dynamic atexit destructor for 'instance''
-namespace f4m_142b56170 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_1458d0a30;
-void BSTEventSource_dtor(void *object);
-
-void QInstance_10_destroy_instance() { BSTEventSource_dtor(&DAT_1458d0a30); }
-}   // namespace f4m_142b56170
-
 // @f4 0x142b566b0
 // `LoadingStatusChanged::QEventSource'::`2'::`dynamic atexit destructor for 'src''
 namespace f4m_142b566c0 {

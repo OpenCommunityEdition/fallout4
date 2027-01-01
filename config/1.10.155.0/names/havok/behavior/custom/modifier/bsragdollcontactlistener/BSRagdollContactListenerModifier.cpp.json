@@ -1,5 +1,14 @@
 {
-"1": {
+"2": {
+"??0BSRagdollContactListenerModifier@f4m_141f723a0@@IEAA@AEBV01@@Z": "??0BSRagdollContactListenerModifier@@IEAA@AEBV0@@Z",
+"??0hkbBoneIndexArray@f4m_141f723a0@@QEAA@AEBV01@@Z": "??0hkbBoneIndexArray@@QEAA@AEBV0@@Z",
+"??0hkbNode@f4m_141f723a0@@IEAA@AEBV01@@Z": "??0hkbNode@@IEAA@AEBV0@@Z",
+"??_7BSRagdollContactListenerModifier@f4m_141f723a0@@6B@": "??_7BSRagdollContactListenerModifier@@6B@",
+"??_7hkbModifier@f4m_141f723a0@@6B@": "??_7hkbModifier@@6B@",
+"?hkMemoryRouter_s_memoryRouter@f4m_141f723a0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?isValid@BSRagdollContactListenerModifier@f4m_141f71f80@@UEBA_NPEBVhkbCharacter@2@AEAVhkStringPtr@@@Z": "?isValid@BSRagdollContactListenerModifier@@UEBA_NPEBVhkbCharacter@@AEAVhkStringPtr@@@Z"
+},
+"3": {
 "??1BSRagdollContactListenerModifier@f4m_141f71de0@@UEAA@XZ": "??1BSRagdollContactListenerModifier@@UEAA@XZ",
 "??1hkBase_FUN_14171ccb0@f4m_141f71de0@@UEAA@XZ": "??1hkbNode@@UEAA@XZ",
 "??_7BSRagdollContactListenerModifier@f4m_141f71d50@@6B@": "??_7BSRagdollContactListenerModifier@@6B@",
@@ -26,14 +35,5 @@
 "DAT_142ea61e8": "??_7BSRagdollContactListenerModifier@@6B@",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hkbNode_ctor_2": "??0hkbNode@@QEAA@VhkFinishLoadedObjectFlag@@@Z"
-},
-"2": {
-"??0BSRagdollContactListenerModifier@f4m_141f723a0@@IEAA@AEBV01@@Z": "??0BSRagdollContactListenerModifier@@IEAA@AEBV0@@Z",
-"??0hkbBoneIndexArray@f4m_141f723a0@@QEAA@AEBV01@@Z": "??0hkbBoneIndexArray@@QEAA@AEBV0@@Z",
-"??0hkbNode@f4m_141f723a0@@IEAA@AEBV01@@Z": "??0hkbNode@@IEAA@AEBV0@@Z",
-"??_7BSRagdollContactListenerModifier@f4m_141f723a0@@6B@": "??_7BSRagdollContactListenerModifier@@6B@",
-"??_7hkbModifier@f4m_141f723a0@@6B@": "??_7hkbModifier@@6B@",
-"?hkMemoryRouter_s_memoryRouter@f4m_141f723a0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?isValid@BSRagdollContactListenerModifier@f4m_141f71f80@@UEBA_NPEBVhkbCharacter@2@AEAVhkStringPtr@@@Z": "?isValid@BSRagdollContactListenerModifier@@UEBA_NPEBVhkbCharacter@@AEAVhkStringPtr@@@Z"
 }
 }

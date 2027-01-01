@@ -1,5 +1,16 @@
 {
-"1": {
+"3": {
+"??0BSGeometry@f4m_142976510@@QEAA@XZ": "??0BSGeometry@@QEAA@XZ",
+"??_7BSLines@f4m_142976510@@6B@": "??_7BSLines@@6B@",
+"?Allocate@MemoryManager@f4m_142976510@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?CopyMembers@BSLines@f4m_142976510@@QEAAXPEAV12@AEAVNiCloningProcess@2@@Z": "?CopyMembers@BSLines@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
+"?CreateClone@BSLines@f4m_142976510@@UEAAPEAVNiObject@2@AEAVNiCloningProcess@2@@Z": "?CreateClone@BSLines@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
+"?DAT_1438cc980@f4m_142976510@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_142976510@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?UpdateInitState@MemoryManager@f4m_142976510@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?etMemContextS@f4m_142976510@@3W4MEM_CONTEXT@1@A": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+},
+"4": {
 "??0BSGeometry@f4m_142976680@@IEAA@PEAX_K@Z": "??0BSGeometry@@IEAA@PEAX_K@Z",
 "??0BSLines@f4m_142976680@@QEAA@PEAX_KII@Z": "??0BSLines@@QEAA@PEAX_KII@Z",
 "??0BSLines@f4m_1429766d0@@QEAA@XZ": "??0BSLines@@QEAA@XZ",
@@ -11,14 +22,11 @@
 "?BSGeometry_dtor@f4m_142976760@@YAPEAXPEAUObject@1@@Z": "??1BSGeometry@@UEAA@XZ",
 "?BSGeometry_ms_RTTI@f4m_142b51470@@3UTypeInfo@1@A": "?ms_RTTI@BSGeometry@@2VNiRTTI@@B",
 "?BSLines_CopyMembers@f4m_1429765f0@@YAI_K0@Z": "?CopyMembers@BSLines@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
-"?BSLines_IsLinesGeom@f4m_142976800@@YAPEAVBSLines@1@PEAV21@@Z": "?IsLinesGeom@BSLines@@UEAAPEAV1@XZ",
-"?BSLines_ms_RTTI@f4m_1429767f0@@3UNiRTTI@1@B": "?ms_RTTI@BSLines@@2VNiRTTI@@B",
 "?BSLines_ms_RTTI@f4m_142b51470@@3UTypeRegistration@1@A": "?ms_RTTI@BSLines@@2VNiRTTI@@B",
 "?BSLines_scalar_deleting_destructor@f4m_142976760@@YAPEAUObject@1@PEAU21@H@Z": "??_EBSLines@@UEAAPEAXI@Z",
 "?DAT_1430a30f8@f4m_142976760@@3PAEA": "??_7BSLines@@6B@",
 "?DAT_1438cc980@f4m_142976760@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_142976760@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?GetRTTI@BSLines@f4m_1429767f0@@UEBAPEBUNiRTTI@2@XZ": "?GetRTTI@BSLines@@UEBAPEBVNiRTTI@@XZ",
 "?IRendererResourceManager_pInstance@f4m_1429765f0@@3_KA": "?pInstance@IRendererResourceManager@@2PEAV1@EA",
 "?IRendererResourceManager_pInstance@f4m_142976760@@3PEAUObject2@1@EA": "?pInstance@IRendererResourceManager@@2PEAV1@EA",
 "?MemoryManager_Deallocate@f4m_142976760@@YAPEAXPEAXPEAUObject@1@E@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
@@ -31,25 +39,5 @@
 "BSLines_dtor": "??1BSLines@@UEAA@XZ",
 "DAT_1430a30f8": "??_7BSLines@@6B@",
 "IRendererResourceManager_pInstance": "?pInstance@IRendererResourceManager@@2PEAV1@EA"
-},
-"2": {
-"?ISQRT_ADDITIVE_CONSTANT_f@f4m_142b51490@@3MA": "ISQRT_ADDITIVE_CONSTANT",
-"?init_ISQRT_ADDITIVE_CONSTANT@f4m_142b51490@@YAXXZ": "`dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''",
-"?init_ISQRT_FACTOR@f4m_142b514b0@@YAXXZ": "`dynamic initializer for 'ISQRT_FACTOR''",
-"DAT_142c5d278": "__real@bf000000",
-"DAT_142d055b0": "__real@3f758559",
-"DAT_142d055b4": "__real@3f800a31",
-"ISQRT_FACTOR_f": "ISQRT_FACTOR"
-},
-"3": {
-"??0BSGeometry@f4m_142976510@@QEAA@XZ": "??0BSGeometry@@QEAA@XZ",
-"??_7BSLines@f4m_142976510@@6B@": "??_7BSLines@@6B@",
-"?Allocate@MemoryManager@f4m_142976510@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?CopyMembers@BSLines@f4m_142976510@@QEAAXPEAV12@AEAVNiCloningProcess@2@@Z": "?CopyMembers@BSLines@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
-"?CreateClone@BSLines@f4m_142976510@@UEAAPEAVNiObject@2@AEAVNiCloningProcess@2@@Z": "?CreateClone@BSLines@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
-"?DAT_1438cc980@f4m_142976510@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_142976510@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?UpdateInitState@MemoryManager@f4m_142976510@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?etMemContextS@f4m_142976510@@3W4MEM_CONTEXT@1@A": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 }
 }

@@ -1,5 +1,25 @@
 {
-"1": {
+"2": {
+"??0CellGraphTraversal@Umbra@f4m_142908ca0@@QEAA@PEAVQueryContext@12@AEBVVector3@12@PEAI@Z": "??0CellGraphTraversal@Umbra@@QEAA@PEAVQueryContext@1@AEBVVector3@1@PEAI@Z",
+"??0WriteBackElemBase@_FUN_1428fe4b0@Umbra@f4m_142907ea0@@QEAA@XZ": "??0CachedBlockRow@DepthBuffer@Umbra@@QEAA@XZ",
+"??1ArrayMapper@Umbra@f4m_142908ca0@@QEAA@XZ": "??1ArrayMapper@Umbra@@QEAA@XZ",
+"??1WriteBackElem_142907ea0@_FUN_1428fea10@Umbra@f4m_142907ea0@@QEAA@XZ": "??1CachedBlockRow@DepthBuffer@Umbra@@QEAA@XZ",
+"?Umbra_PortalRayTracer_intersectAABB@PortalRayTracer@Umbra@f4m_142908ca0@@AEAA_NVVector3@23@0AEAM1AEBV423@@Z": "?intersectAABB@PortalRayTracer@Umbra@@AEAA_NVVector3@2@0AEAM1AEBV32@@Z",
+"?Umbra_PortalRayTracer_trace@PortalRayTracer@Umbra@f4m_142908ca0@@AEAAXXZ": "?trace@PortalRayTracer@Umbra@@AEAAXXZ",
+"?Umbra_QueryContext_mapTile@f4m_142907ea0@@YAXPEAVQueryContext@Umbra@1@PEAVMappedTile@31@H@Z": "?mapTile@QueryContext@Umbra@@QEAAXAEAVMappedTile@2@H@Z",
+"?Umbra_Transformer_frustumTestBounds@Transformer@Umbra@f4m_142908ca0@@QEBA_NT__m128@@0@Z": "?frustumTestBounds@Transformer@Umbra@@QEBA_NT__m128@@0@Z",
+"?dtor$0@?0??Umbra_PortalRayTracer_trace@PortalRayTracer@Umbra@f4m_142908ca0@@AEAAXXZ@4HA": "?trace@PortalRayTracer@Umbra@@AEAAXXZ",
+"?dtor$1@?0??Umbra_PortalRayTracer_trace@PortalRayTracer@Umbra@f4m_142908ca0@@AEAAXXZ@4HA": "?trace@PortalRayTracer@Umbra@@AEAAXXZ",
+"?dtor$2@?0??Umbra_PortalRayTracer_trace@PortalRayTracer@Umbra@f4m_142908ca0@@AEAAXXZ@4HA": "?trace@PortalRayTracer@Umbra@@AEAAXXZ",
+"?enterNode@CellGraphTraversal@Umbra@f4m_142908ca0@@QEAA_NAEBUPortalNode@23@@Z": "?enterNode@CellGraphTraversal@Umbra@@QEAA_NAEBUPortalNode@2@@Z",
+"?findCell@QueryContext@Umbra@f4m_142907ea0@@QEAA?AUCellLocation@23@AEBUVector3@23@@Z": "?findCell@QueryContext@Umbra@@QEAA?AVCell@2@AEBVVector3@2@@Z",
+"?initStartCell@PortalRayTracer@Umbra@f4m_142907ea0@@QEAAHPEAUStartCell_142907ea0@23@@Z": "?init@PortalRayTracer@Umbra@@AEAA?AW4ErrorCode@Query@2@AEAUPortalNode@2@@Z",
+"?isGateOpen@QueryContext@Umbra@f4m_142908ca0@@QEAA_NAEBVMappedTile@23@AEBVPortal@23@@Z": "?isGateOpen@QueryContext@Umbra@@QEAA_NAEBVMappedTile@2@AEBVPortal@2@@Z",
+"?prefetchNode@CellGraphTraversal@Umbra@f4m_142908ca0@@QEAAXAEBUPortalNode@23@@Z": "?prefetchNode@CellGraphTraversal@Umbra@@QEAAXAEBUPortalNode@2@@Z",
+"DAT_14309b9c0": "__xmm@00000000ffffffffffffffffffffffff",
+"Umbra_g_intScale": "?g_intScale@Umbra@@3T__m128@@B"
+},
+"3": {
 "??0CellGraphTraversal@Umbra@f4m_142906090@@QEAA@PEAVQueryContext@12@AEBVVector3@12@PEAI@Z": "??0CellGraphTraversal@Umbra@@QEAA@PEAVQueryContext@1@AEBVVector3@1@PEAI@Z",
 "??0PortalRayTracer@Umbra@f4m_142906250@@QEAA@PEAVQueryContext@12@AEBVVector3@12@PEBVImpObjectDistanceParams@12@PEAVTransformer@12@@Z": "??0PortalRayTracer@Umbra@@QEAA@PEAVQueryContext@1@AEBVVector3@1@PEBVImpObjectDistanceParams@1@PEAVTransformer@1@@Z",
 "??1ArrayMapper@Umbra@f4m_142906b40@@QEAA@XZ": "??1ArrayMapper@Umbra@@QEAA@XZ",
@@ -25,25 +45,5 @@
 "?deallocate@StackAlloc@Umbra@f4m_142906b90@@QEAAXPEAX@Z": "?deallocate@StackAlloc@Umbra@@QEAAXPEAX@Z",
 "DAT_1430a0900": "__xmm@37800080378000803780008037800080",
 "Umbra_DepthBuffer_clear": "?clear@DepthBuffer@Umbra@@QEAAXXZ"
-},
-"2": {
-"??0CellGraphTraversal@Umbra@f4m_142908ca0@@QEAA@PEAVQueryContext@12@AEBVVector3@12@PEAI@Z": "??0CellGraphTraversal@Umbra@@QEAA@PEAVQueryContext@1@AEBVVector3@1@PEAI@Z",
-"??0WriteBackElemBase@_FUN_1428fe4b0@Umbra@f4m_142907ea0@@QEAA@XZ": "??0CachedBlockRow@DepthBuffer@Umbra@@QEAA@XZ",
-"??1ArrayMapper@Umbra@f4m_142908ca0@@QEAA@XZ": "??1ArrayMapper@Umbra@@QEAA@XZ",
-"??1WriteBackElem_142907ea0@_FUN_1428fea10@Umbra@f4m_142907ea0@@QEAA@XZ": "??1CachedBlockRow@DepthBuffer@Umbra@@QEAA@XZ",
-"?Umbra_PortalRayTracer_intersectAABB@PortalRayTracer@Umbra@f4m_142908ca0@@AEAA_NVVector3@23@0AEAM1AEBV423@@Z": "?intersectAABB@PortalRayTracer@Umbra@@AEAA_NVVector3@2@0AEAM1AEBV32@@Z",
-"?Umbra_PortalRayTracer_trace@PortalRayTracer@Umbra@f4m_142908ca0@@AEAAXXZ": "?trace@PortalRayTracer@Umbra@@AEAAXXZ",
-"?Umbra_QueryContext_mapTile@f4m_142907ea0@@YAXPEAVQueryContext@Umbra@1@PEAVMappedTile@31@H@Z": "?mapTile@QueryContext@Umbra@@QEAAXAEAVMappedTile@2@H@Z",
-"?Umbra_Transformer_frustumTestBounds@Transformer@Umbra@f4m_142908ca0@@QEBA_NT__m128@@0@Z": "?frustumTestBounds@Transformer@Umbra@@QEBA_NT__m128@@0@Z",
-"?dtor$0@?0??Umbra_PortalRayTracer_trace@PortalRayTracer@Umbra@f4m_142908ca0@@AEAAXXZ@4HA": "?trace@PortalRayTracer@Umbra@@AEAAXXZ",
-"?dtor$1@?0??Umbra_PortalRayTracer_trace@PortalRayTracer@Umbra@f4m_142908ca0@@AEAAXXZ@4HA": "?trace@PortalRayTracer@Umbra@@AEAAXXZ",
-"?dtor$2@?0??Umbra_PortalRayTracer_trace@PortalRayTracer@Umbra@f4m_142908ca0@@AEAAXXZ@4HA": "?trace@PortalRayTracer@Umbra@@AEAAXXZ",
-"?enterNode@CellGraphTraversal@Umbra@f4m_142908ca0@@QEAA_NAEBUPortalNode@23@@Z": "?enterNode@CellGraphTraversal@Umbra@@QEAA_NAEBUPortalNode@2@@Z",
-"?findCell@QueryContext@Umbra@f4m_142907ea0@@QEAA?AUCellLocation@23@AEBUVector3@23@@Z": "?findCell@QueryContext@Umbra@@QEAA?AVCell@2@AEBVVector3@2@@Z",
-"?initStartCell@PortalRayTracer@Umbra@f4m_142907ea0@@QEAAHPEAUStartCell_142907ea0@23@@Z": "?init@PortalRayTracer@Umbra@@AEAA?AW4ErrorCode@Query@2@AEAUPortalNode@2@@Z",
-"?isGateOpen@QueryContext@Umbra@f4m_142908ca0@@QEAA_NAEBVMappedTile@23@AEBVPortal@23@@Z": "?isGateOpen@QueryContext@Umbra@@QEAA_NAEBVMappedTile@2@AEBVPortal@2@@Z",
-"?prefetchNode@CellGraphTraversal@Umbra@f4m_142908ca0@@QEAAXAEBUPortalNode@23@@Z": "?prefetchNode@CellGraphTraversal@Umbra@@QEAAXAEBUPortalNode@2@@Z",
-"DAT_14309b9c0": "__xmm@00000000ffffffffffffffffffffffff",
-"Umbra_g_intScale": "?g_intScale@Umbra@@3T__m128@@B"
 }
 }

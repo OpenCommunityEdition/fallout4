@@ -1,0 +1,15 @@
+// The inline functions and templates of headers that the original's compiler wrote out for CachedValues.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) CachedValueData;
+class __declspec(dllexport) ActorValue;
+
+#include "bscore/bstarray.h"
+#include "game/ai/cachedvalues.h"
+#include "shared/ai/actorvalue.h"
+
+template BSTArray<CachedValueData, BSTArrayHeapAllocator>::BSTArray<CachedValueData, BSTArrayHeapAllocator>();
+template BSTArray<CachedValueData, BSTArrayHeapAllocator>::~BSTArray<CachedValueData, BSTArrayHeapAllocator>();
+template CachedValueData & BSTArray<CachedValueData, BSTArrayHeapAllocator>::operator[](unsigned int);
+template CachedValueData const & BSTArray<CachedValueData, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template void BSTArray<CachedValueData, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<CachedValueData, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);

@@ -497,19 +497,3 @@ void BSFaceGenNiNode::UpdateMorphing(NiUpdateData& UpdateData)
     }
 }
 }   // namespace f4m_140686040
-
-// @f4 0x142a541f0
-// `dynamic initializer for 'bFacegenDisableMorphs''   bsfacegenninode.cpp:44
-namespace f4m_142a54200 {
-// src: PC_PDB_2019 0x142a54200: bFacegenDisableMorphs. One definition, two functions: its dynamic initializer 0x142a54200 and its atexit
-// destructor 0x142bb7520.
-SettingT<INISettingCollection> bFacegenDisableMorphs("bFacegenDisableMorphs:General", false);
-}   // namespace f4m_142a54200
-
-// @f4 0x142bb7510
-// `dynamic atexit destructor for 'bFacegenDisableMorphs''
-namespace f4m_142bb7520 {
-// src: PC_PDB_2019 0x142a54200: bFacegenDisableMorphs. One definition, two functions: its dynamic initializer 0x142a54200 and its atexit
-// destructor 0x142bb7520.
-SettingT<INISettingCollection> bFacegenDisableMorphs("bFacegenDisableMorphs:General", false);
-}   // namespace f4m_142bb7520

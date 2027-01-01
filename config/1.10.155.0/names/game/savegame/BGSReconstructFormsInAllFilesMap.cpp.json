@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?BGSConstructFormsInAllFilesMap_ConstructForms@f4m_140cd7bb0@@YAXPEAUOwner_140cd7bb0@1@PEAX@Z": "?ConstructForms@BGSConstructFormsInAllFilesMap@@QEAAX_N@Z",
 "?BGSConstructFormsInAllFilesMap_ctor@f4m_140cd7b80@@YAXPEAX@Z": "??0BGSConstructFormsInAllFilesMap@@QEAA@XZ",
 "?BGSConstructFormsInAllFilesMap_dtor@f4m_140cd7ba0@@YAXXZ": "??1BGSConstructFormsInAllFilesMap@@QEAA@XZ",
@@ -19,7 +19,6 @@
 "?BSResource_Streamer_RescheduleEntry@f4m_140cd7ae0@@YAXPEAX0I@Z": "?RescheduleEntry@?$Streamer@V?$RHandleType@V?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSModelDB@@@2@@BSResource@@$0BAAA@@BSResource@@QEAAXPEAV?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@2@I@Z",
 "?BSResource_Streamer_RescheduleEntry_2@f4m_140cd7cb0@@YAXPEAX0I@Z": "?RescheduleEntry@?$Streamer@V?$RHandleType@V?$Entry@PEAUCpuBuffer@BSStaticTriShapeDB@@UCArgs@?$EntryDBTraits@UDBTraits@BSStaticTriShapeDB@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@2@@BSResource@@$0EAAA@@BSResource@@QEAAXPEAV?$Entry@PEAUCpuBuffer@BSStaticTriShapeDB@@UCArgs@?$EntryDBTraits@UDBTraits@BSStaticTriShapeDB@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@BSResource@@@2@I@Z",
 "?BSResource_Streamer_RescheduleEntry_3@f4m_140cd7d30@@YAXPEAX0I@Z": "?RescheduleEntry@?$Streamer@V?$RHandleType@V?$Entry@PEAVBSAnimationDBData@@UCArgs@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@2@@BSResource@@$0EAA@@BSResource@@QEAAXPEAV?$Entry@PEAVBSAnimationDBData@@UCArgs@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@2@I@Z",
-"?DAT_142c494e8@f4m_142a9c1e0@@3MA": "__real@41700000",
 "?DAT_1438ccfd0@f4m_140cd7d30@@3PEAEEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@XZ@4PEAV34@EA",
 "?DAT_1438ccfd0@f4m_140cd7e30@@3PEAUEntryManager140cd7e30@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@XZ@4PEAV34@EA",
 "?DAT_1438ccfd0@f4m_140cd7e80@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@XZ@4PEAV34@EA",
@@ -33,13 +32,9 @@
 "?DAT_145a73348@f4m_142a9c2e0@@3MA": "vHk2BSScaleSC+0x8",
 "?DAT_145a73354@f4m_142a9c2b0@@3MA": "vBS2HkScaleSC+0x4",
 "?DAT_145a73358@f4m_142a9c2b0@@3MA": "vBS2HkScaleSC+0x8",
-"?DEG_15_f@f4m_142a9c1e0@@3MA": "DEG_15",
 "?DEG_15_f@f4m_142a9c250@@3MA": "DEG_15",
-"?DEG_1_f@f4m_142a9c1e0@@3MA": "DEG_1",
-"?DEG_1_f@f4m_142a9c200@@3MA": "DEG_1",
 "?DEG_1_f@f4m_142a9c270@@3MA": "DEG_1",
 "?DEG_1_f@f4m_142a9c290@@3MA": "DEG_1",
-"?DEG_TO_RAD@f4m_142a9c200@@3MA": "DEG_TO_RAD",
 "?DestroyNiPtrArray_142bd7e10@f4m_142bd7e10@@YAXXZ": "`dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
 "?EmptyIdentifierSC_f@f4m_142a9c220@@3PAEA": "EmptyIdentifierSC",
 "?InitDefaultWorn@TESObjectREFR@f4m_140cd7c10@@QEAAX_N0@Z": "?InitDefaultWorn@TESObjectREFR@@QEAAX_N0@Z",
@@ -77,8 +72,6 @@
 "?fMaxAngleToConsiderForwardC_f@f4m_142a9c250@@3MA": "fMaxAngleToConsiderForwardC",
 "?fSmallAngleS_f@f4m_142a9c270@@3MA": "fSmallAngleS",
 "?fSmallAngleSpeedS_f@f4m_142a9c290@@3MA": "fSmallAngleSpeedS",
-"?init_DEG_15@f4m_142a9c1e0@@YAXXZ": "`dynamic initializer for 'DEG_15''",
-"?init_DEG_1@f4m_142a9c200@@YAXXZ": "`dynamic initializer for 'DEG_1''",
 "?init_HandleEntries@f4m_142a9c150@@YAHXZ": "`dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
 "?init_HandleManagerLock@f4m_142a9c180@@YAXXZ": "`dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''",
 "?init_MaxKeyValue@f4m_142a9c190@@YAXXZ": "`dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer * __ptr64,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >,16384>::MaxKeyValue''",

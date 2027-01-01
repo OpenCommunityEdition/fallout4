@@ -1,5 +1,25 @@
 {
-"1": {
+"2": {
+"??0AuthCallbackBind_FUN_142668850@bnet@f4m_142668cb0@@QEAA@PEAVGameAccountLinkFlow@12@P8312@EAAXXZ@Z": "??$MakeCallback@V?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@bnet@@VGameAccountLinkFlow@2@@bnet@@YA?AV?$CallbackBind@V?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@bnet@@VGameAccountLinkFlow@2@@0@AEAVGameAccountLinkFlow@0@P820@EAAX_K$$QEAVSessionAuthResult@0@W4BNetError@0@AEBVHttpResponseInfo@0@@Z@Z",
+"??0AuthenticationFlow_FUN_1426be9a0@bnet@f4m_142668cb0@@QEAA@PEAVGlobalInfo@12@PEAUCredentials@12@IPEAX22@Z": "??0AuthenticationFlow@bnet@@IEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@W4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
+"??0GameAccountLinkFlow@bnet@f4m_142668cb0@@QEAA@PEAVGlobalInfo@12@PEAUCredentials@12@AEBVUser@12@AEBW4AuthScheme@12@PEBDIPEAX55@Z": "??0GameAccountLinkFlow@bnet@@QEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@AEBVUser@1@AEBW4AuthScheme@1@PEBDW4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
+"??0GameAccountLinkRequest@bnet@f4m_142668cb0@@QEAA@AEBVGlobalInfo@12@AEBVUser@12@AEBW4AuthScheme@12@PEBDAEBV?$Callback@VSessionAuthResult@bnet@f4m_142668cb0@@VHttpResponseInfo@23@@12@@Z": "??0GameAccountLinkRequest@bnet@@QEAA@AEBVGlobalInfo@1@AEBVUser@1@AEBW4AuthScheme@1@PEBDAEBV?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@1@@Z",
+"??0JobHandle_FUN_1425eede0@bnet@f4m_142668cb0@@QEAA@$$QEAUOwnedJob@12@@Z": "??$StaticCast@VJob@bnet@@VHttpTransport@2@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@$$QEAV?$UniquePtr@VHttpTransport@bnet@@@2@@Z",
+"??1AuthCallbackBind_FUN_142668850@bnet@f4m_142668cb0@@UEAA@XZ": "??$MakeCallback@V?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@bnet@@VGameAccountLinkFlow@2@@bnet@@YA?AV?$CallbackBind@V?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@bnet@@VGameAccountLinkFlow@2@@0@AEAVGameAccountLinkFlow@0@P820@EAAX_K$$QEAVSessionAuthResult@0@W4BNetError@0@AEBVHttpResponseInfo@0@@Z@Z",
+"??1AuthenticationFlow_FUN_1426be9a0@bnet@f4m_142668cb0@@UEAA@XZ": "??0AuthenticationFlow@bnet@@IEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@W4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
+"??_7?$Callback@VSessionAuthResult@bnet@f4m_142668cb0@@VHttpResponseInfo@23@@bnet@f4m_142668cb0@@6B@": "??_7?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@bnet@@6B@",
+"??_7GameAccountLinkFlow@bnet@f4m_142668cb0@@6BIJobCollection@12@@": "??_7GameAccountLinkFlow@bnet@@6BIJobCollection@1@@",
+"??_7GameAccountLinkFlow@bnet@f4m_142668cb0@@6BJob@12@@": "??_7GameAccountLinkFlow@bnet@@6BJob@1@@",
+"?DAT_14305e4b8@f4m_142668cb0@@3PADA": "??_7GameAccountLinkFlow@bnet@@6B@",
+"?bnet_AuthenticationFlow_OnSessionAuthenticated@GameAccountLinkFlow@bnet@f4m_142668cb0@@QEAAXXZ": "?OnSessionAuthenticated@AuthenticationFlow@bnet@@IEAAX_K$$QEAVSessionAuthResult@2@W4BNetError@2@AEBVHttpResponseInfo@2@@Z",
+"?bnet_SessionAuthResult_dtor@bnet@f4m_142668cb0@@YAXPEAVSessionAuthResult@12@@Z": "??1SessionAuthResult@bnet@@QEAA@XZ",
+"?bnet_TransportFactory_Create@bnet@f4m_142668cb0@@YA?AUOwnedJob@12@$$QEAUOwnedRequest@12@UJobOptions@12@@Z": "?Create@TransportFactory@bnet@@SA?AV?$UniquePtr@VHttpTransport@bnet@@@2@$$QEAV?$UniquePtr@VBaseHttpRequest@bnet@@@2@VOnOperationCompleted@2@@Z",
+"?detail_Composite_Push@bnet@f4m_142668cb0@@YAXPEAUIJobCollection@12@AEBUJobHandle_FUN_1425eede0@12@@Z": "?Push@Composite@_detail@bnet@@MEAAXV?$UniquePtr@VJob@bnet@@@3@@Z",
+"?dtor$1@?0???1AuthCallbackBind_FUN_142668850@bnet@f4m_142668cb0@@UEAA@XZ@4HA": "??$MakeCallback@V?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@bnet@@VGameAccountLinkFlow@2@@bnet@@YA?AV?$CallbackBind@V?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@bnet@@VGameAccountLinkFlow@2@@0@AEAVGameAccountLinkFlow@0@P820@EAAX_K$$QEAVSessionAuthResult@0@W4BNetError@0@AEBVHttpResponseInfo@0@@Z@Z",
+"?impl_Memory_s_allocator@f4m_142668cb0@@3P6APEAX_K@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A",
+"?impl_UniquePtrFactory_Create@bnet@f4m_142668cb0@@YA?AUOwnedRequest@12@PEAVGameAccountLinkRequest@12@@Z": "??$Create@VBaseHttpRequest@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VBaseHttpRequest@bnet@@@2@PEAVBaseHttpRequest@2@@Z"
+},
+"3": {
 "??0_142668b50_CallbackBind@f4m_142668b50@@QEAA@PEAXPEBU_142668b50_Pair@1@@Z": "??0?$CallbackBind@V?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@bnet@@VGameAccountLinkFlow@2@@bnet@@QEAA@AEAVGameAccountLinkFlow@1@P821@EAAX_K$$QEAVSessionAuthResult@1@W4BNetError@1@AEBVHttpResponseInfo@1@@Z@Z",
 "??0_142668bf0_CallbackWrapper@f4m_142668bf0@@QEAA@AEBU01@@Z": "??0?$CallbackBind@V?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@bnet@@VGameAccountLinkFlow@2@@bnet@@QEAA@AEBV01@@Z",
 "??0_FUN_1426c74f0@f4m_1426689c0@@QEAA@PEAX0000@Z": "??0GameAccountLinkRequest@bnet@@QEAA@AEBVGlobalInfo@1@AEBVUser@1@AEBW4AuthScheme@1@PEBDAEBV?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@1@@Z",
@@ -68,25 +88,5 @@
 "bnet_Callback_DefaultData": "??$DefaultData@VSessionAuthResult@bnet@@@?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@bnet@@AEAAXXZ",
 "bnet_SessionAuthResult_ctor": "??0SessionAuthResult@bnet@@QEAA@XZ",
 "impl_Memory_s_allocator": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A"
-},
-"2": {
-"??0AuthCallbackBind_FUN_142668850@bnet@f4m_142668cb0@@QEAA@PEAVGameAccountLinkFlow@12@P8312@EAAXXZ@Z": "??$MakeCallback@V?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@bnet@@VGameAccountLinkFlow@2@@bnet@@YA?AV?$CallbackBind@V?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@bnet@@VGameAccountLinkFlow@2@@0@AEAVGameAccountLinkFlow@0@P820@EAAX_K$$QEAVSessionAuthResult@0@W4BNetError@0@AEBVHttpResponseInfo@0@@Z@Z",
-"??0AuthenticationFlow_FUN_1426be9a0@bnet@f4m_142668cb0@@QEAA@PEAVGlobalInfo@12@PEAUCredentials@12@IPEAX22@Z": "??0AuthenticationFlow@bnet@@IEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@W4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
-"??0GameAccountLinkFlow@bnet@f4m_142668cb0@@QEAA@PEAVGlobalInfo@12@PEAUCredentials@12@AEBVUser@12@AEBW4AuthScheme@12@PEBDIPEAX55@Z": "??0GameAccountLinkFlow@bnet@@QEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@AEBVUser@1@AEBW4AuthScheme@1@PEBDW4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
-"??0GameAccountLinkRequest@bnet@f4m_142668cb0@@QEAA@AEBVGlobalInfo@12@AEBVUser@12@AEBW4AuthScheme@12@PEBDAEBV?$Callback@VSessionAuthResult@bnet@f4m_142668cb0@@VHttpResponseInfo@23@@12@@Z": "??0GameAccountLinkRequest@bnet@@QEAA@AEBVGlobalInfo@1@AEBVUser@1@AEBW4AuthScheme@1@PEBDAEBV?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@1@@Z",
-"??0JobHandle_FUN_1425eede0@bnet@f4m_142668cb0@@QEAA@$$QEAUOwnedJob@12@@Z": "??$StaticCast@VJob@bnet@@VHttpTransport@2@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@$$QEAV?$UniquePtr@VHttpTransport@bnet@@@2@@Z",
-"??1AuthCallbackBind_FUN_142668850@bnet@f4m_142668cb0@@UEAA@XZ": "??$MakeCallback@V?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@bnet@@VGameAccountLinkFlow@2@@bnet@@YA?AV?$CallbackBind@V?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@bnet@@VGameAccountLinkFlow@2@@0@AEAVGameAccountLinkFlow@0@P820@EAAX_K$$QEAVSessionAuthResult@0@W4BNetError@0@AEBVHttpResponseInfo@0@@Z@Z",
-"??1AuthenticationFlow_FUN_1426be9a0@bnet@f4m_142668cb0@@UEAA@XZ": "??0AuthenticationFlow@bnet@@IEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@W4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
-"??_7?$Callback@VSessionAuthResult@bnet@f4m_142668cb0@@VHttpResponseInfo@23@@bnet@f4m_142668cb0@@6B@": "??_7?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@bnet@@6B@",
-"??_7GameAccountLinkFlow@bnet@f4m_142668cb0@@6BIJobCollection@12@@": "??_7GameAccountLinkFlow@bnet@@6BIJobCollection@1@@",
-"??_7GameAccountLinkFlow@bnet@f4m_142668cb0@@6BJob@12@@": "??_7GameAccountLinkFlow@bnet@@6BJob@1@@",
-"?DAT_14305e4b8@f4m_142668cb0@@3PADA": "??_7GameAccountLinkFlow@bnet@@6B@",
-"?bnet_AuthenticationFlow_OnSessionAuthenticated@GameAccountLinkFlow@bnet@f4m_142668cb0@@QEAAXXZ": "?OnSessionAuthenticated@AuthenticationFlow@bnet@@IEAAX_K$$QEAVSessionAuthResult@2@W4BNetError@2@AEBVHttpResponseInfo@2@@Z",
-"?bnet_SessionAuthResult_dtor@bnet@f4m_142668cb0@@YAXPEAVSessionAuthResult@12@@Z": "??1SessionAuthResult@bnet@@QEAA@XZ",
-"?bnet_TransportFactory_Create@bnet@f4m_142668cb0@@YA?AUOwnedJob@12@$$QEAUOwnedRequest@12@UJobOptions@12@@Z": "?Create@TransportFactory@bnet@@SA?AV?$UniquePtr@VHttpTransport@bnet@@@2@$$QEAV?$UniquePtr@VBaseHttpRequest@bnet@@@2@VOnOperationCompleted@2@@Z",
-"?detail_Composite_Push@bnet@f4m_142668cb0@@YAXPEAUIJobCollection@12@AEBUJobHandle_FUN_1425eede0@12@@Z": "?Push@Composite@_detail@bnet@@MEAAXV?$UniquePtr@VJob@bnet@@@3@@Z",
-"?dtor$1@?0???1AuthCallbackBind_FUN_142668850@bnet@f4m_142668cb0@@UEAA@XZ@4HA": "??$MakeCallback@V?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@bnet@@VGameAccountLinkFlow@2@@bnet@@YA?AV?$CallbackBind@V?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@bnet@@VGameAccountLinkFlow@2@@0@AEAVGameAccountLinkFlow@0@P820@EAAX_K$$QEAVSessionAuthResult@0@W4BNetError@0@AEBVHttpResponseInfo@0@@Z@Z",
-"?impl_Memory_s_allocator@f4m_142668cb0@@3P6APEAX_K@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A",
-"?impl_UniquePtrFactory_Create@bnet@f4m_142668cb0@@YA?AUOwnedRequest@12@PEAVGameAccountLinkRequest@12@@Z": "??$Create@VBaseHttpRequest@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VBaseHttpRequest@bnet@@@2@PEAVBaseHttpRequest@2@@Z"
 }
 }

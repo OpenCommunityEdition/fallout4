@@ -1,5 +1,16 @@
 {
-"1": {
+"2": {
+"?Dispel@ActiveEffect@f4m_140c84f70@@QEAAX_N@Z": "?Dispel@ActiveEffect@@QEAAX_N@Z",
+"?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@f4m_140c84f70@@VHandleManager@2@@f4m_140c84f70@@SA_NAEBV?$BSPointerHandle@VActor@f4m_140c84f70@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@AEAV?$NiPointer@VActor@f4m_140c84f70@@@2@@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@VHandleManager@@@@SA_NAEBV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VActor@@@@@Z",
+"?GetTarget@ValueModifierEffect@f4m_140c84f70@@IEAAPEAVActor@2@XZ": "?GetTarget@ValueModifierEffect@@IEAAPEAVActor@@XZ",
+"?QInstance@?$BSTSingletonImplicit@VActorValue@f4m_140c84f70@@@f4m_140c84f70@@SAAEAVActorValue@2@XZ": "?QInstance@?$BSTSingletonImplicit@VActorValue@@@@SAAEAVActorValue@@XZ",
+"?RestoreFullHealthAndConditions@Actor@f4m_140c84f70@@QEAAXXZ": "?RestoreFullHealthAndConditions@Actor@@QEAAXXZ",
+"?SetEssentialDown@Actor@f4m_140c84f70@@QEAAX_N@Z": "?SetEssentialDown@Actor@@QEAAX_N@Z",
+"?Start@StimpakEffect@f4m_140c84f70@@MEAAXXZ": "?Start@StimpakEffect@@MEAAXXZ",
+"?Start@ValueModifierEffect@f4m_140c84f70@@MEAAXXZ": "?Start@ValueModifierEffect@@MEAAXXZ",
+"DAT_14372df40": "?fMagicVACNoPartTargetedMult@@3V?$SettingT@VGameSettingCollection@@@@A+0x8"
+},
+"3": {
 "??0ActiveEffect_DualValueModifierEffect_ctor@f4m_140c84cf0@@QEAA@PEAX00@Z": "??0DualValueModifierEffect@@QEAA@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z",
 "??_7StimpakEffect@f4m_140c84cf0@@6B@": "??_7StimpakEffect@@6B@",
 "?ActiveEffectFactory_AutoAERegistrar_ctor@f4m_142a98b10@@YAXPEAXIP6AXXZH1@Z": "??0AutoAERegistrar@ActiveEffectFactory@@QEAA@W4ArchetypeID@EffectArchetypes@@P6APEAVActiveEffect@@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@ZP6A_NPEAVMagicCaster@@23AEAI@ZP6A_NAEAUCheckTargetArgs@1@@Z@Z",
@@ -125,16 +136,5 @@
 "DAT_1458cd038": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPathing@@U?$BSTSingletonSDMOpStaticBuffer@VPathing@@@@@@@@CAAEAPEAVPathing@@XZ@4PEAV3@EA",
 "DualValueModifierEffect_SaveGame": "?SaveGame@DualValueModifierEffect@@UEBAXPEAVBGSSaveFormBuffer@@@Z",
 "StimpakEffect_SaveGame": "?SaveGame@StimpakEffect@@UEBAXPEAVBGSSaveFormBuffer@@@Z"
-},
-"2": {
-"?Dispel@ActiveEffect@f4m_140c84f70@@QEAAX_N@Z": "?Dispel@ActiveEffect@@QEAAX_N@Z",
-"?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@f4m_140c84f70@@VHandleManager@2@@f4m_140c84f70@@SA_NAEBV?$BSPointerHandle@VActor@f4m_140c84f70@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@AEAV?$NiPointer@VActor@f4m_140c84f70@@@2@@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@VHandleManager@@@@SA_NAEBV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VActor@@@@@Z",
-"?GetTarget@ValueModifierEffect@f4m_140c84f70@@IEAAPEAVActor@2@XZ": "?GetTarget@ValueModifierEffect@@IEAAPEAVActor@@XZ",
-"?QInstance@?$BSTSingletonImplicit@VActorValue@f4m_140c84f70@@@f4m_140c84f70@@SAAEAVActorValue@2@XZ": "?QInstance@?$BSTSingletonImplicit@VActorValue@@@@SAAEAVActorValue@@XZ",
-"?RestoreFullHealthAndConditions@Actor@f4m_140c84f70@@QEAAXXZ": "?RestoreFullHealthAndConditions@Actor@@QEAAXXZ",
-"?SetEssentialDown@Actor@f4m_140c84f70@@QEAAX_N@Z": "?SetEssentialDown@Actor@@QEAAX_N@Z",
-"?Start@StimpakEffect@f4m_140c84f70@@MEAAXXZ": "?Start@StimpakEffect@@MEAAXXZ",
-"?Start@ValueModifierEffect@f4m_140c84f70@@MEAAXXZ": "?Start@ValueModifierEffect@@MEAAXXZ",
-"DAT_14372df40": "?fMagicVACNoPartTargetedMult@@3V?$SettingT@VGameSettingCollection@@@@A+0x8"
 }
 }

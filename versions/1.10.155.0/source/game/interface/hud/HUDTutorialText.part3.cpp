@@ -1,106 +1,33 @@
-// @f4 0x140ae04b0
-// BSTGlobalEvent::RegisterSink<HUDTutorialTextEvent>   bstglobalevent.h:58
 #include "f4_common.h"
-#include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSTArray.h"
+#include <intrin.h>
+#include <new>
+#include <stdint.h>
 
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+// @f4 0x140ae0610
+// BSTValueEventSink<HUDTutorialTextEvent>::BSTEventValueData::BSTEventValueData
+namespace f4m_140ae0620 {
+// src: reasoned name. An optional 0x8-byte value (flag at +0x8) followed by a byte at +0x10.
+struct OptionalWithByte_8_10 {
+    char value[0x8];      // 00
+    bool present;           // 8
+    char unk9[0x7];  // 9
+    uint8_t trailing;       // 10
 };
 
-template <class Event>
-class BSTEventSource;
+void BSFixedString_ctor(OptionalWithByte_8_10* optional, const OptionalWithByte_8_10* other);  // copy-constructs the value
 
-// Receives events of one type.  src: RTTI
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(Event& event, BSTEventSource<Event>* source) = 0;
-};
-
-// BSTArray<BSTEventSink<Event>*>
-template <class Event>
-struct BSTEventSinkArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// The sinks of one event type, and those waiting to be added or removed while it sends.  src: RTTI
-template <class Event>
-class BSTEventSource {
-public:
-    // BSTEventSource<HUDTutorialTextEvent >::RegisterSink  // src: modding community (Buffout 4 PDB)
-    void BSTEventSource_RegisterSink(BSTEventSink<Event>* sink);
-
-    BSSpinLock lock;
-    BSTEventSinkArray<Event> sinks;
-    BSTEventSinkArray<Event> pendingRegisters;
-    BSTEventSinkArray<Event> pendingUnregisters;
-    bool notifying;
-};
-
-// The singleton bases: empty classes (BSTSingletonSDMBase has two bases, so it takes 8 bytes).  src: RTTI
-template <class T>
-struct BSTSingletonSDMOpStaticBuffer {
-};
-
-template <class T, class Buffer>
-struct BSTSDMTraits {
-};
-
-template <class Traits>
-struct BSTSingletonSDMBase;
-
-template <class T, class Buffer>
-struct BSTSingletonSDMBase<BSTSDMTraits<T, Buffer> > : BSTSDMTraits<T, Buffer>, Buffer {
-};
-
-template <class T, template <class> class Buffer>
-struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Buffer<T> > > {
-};
-
-// Global events: one source for each event type, all torn down together.  src: RTTI
-class BSTGlobalEvent : public BSTSingletonSDM<BSTGlobalEvent, BSTSingletonSDMOpStaticBuffer> {
-public:
-    struct KillSDMEvent;
-    template <class Event>
-    class EventSource;
-
-    // The source of KillSDM events.  src: modding community (Buffout 4 PDB)
-    class KillSDMEventSource : public BSTEventSource<KillSDMEvent> {
-    };
-
-    template <class Event>
-    static void RegisterSink(BSTEventSink<Event>* sink);
-
-    virtual ~BSTGlobalEvent();
-
-    KillSDMEventSource killSDMSource;
-};
-
-class HUDTutorialTextEvent;
-
-template <class Event>
-class BSTGlobalEvent::EventSource : public BSTSingletonSDM<EventSource<Event>, ::BSTSingletonSDMOpStaticBuffer>,
-                                    public BSTEventSink<KillSDMEvent>,
-                                    public BSTEventSource<Event> {
-};
-
-// BSTGlobalEvent::EventSource<HUDTutorialTextEvent >::EventSource  // src: modding community (Buffout 4 PDB)
-BSTGlobalEvent::EventSource<HUDTutorialTextEvent >* BSTGlobalEvent_EventSource_ctor(void* storage,
-                                                                    BSTGlobalEvent::KillSDMEventSource* killSDMSource);
-
-extern BSTGlobalEvent* g_1458cec18;  // the singleton
-extern BSTGlobalEvent::EventSource<HUDTutorialTextEvent >* g_145a64c28;  // the singleton of this event's source
-extern uint64_t g_145a64fd0[13];  // its static buffer
-
-// src: modding community (Buffout 4 PDB)
-template <>
-void BSTGlobalEvent::RegisterSink<HUDTutorialTextEvent >(BSTEventSink<HUDTutorialTextEvent >* sink)
+// src: reasoned name (one instance of a copy constructor, written out as a free function). Copies the optional
+// value when the other has one, then the trailing byte; returns the copy.
+OptionalWithByte_8_10* BSTValueEventSink_BSTEventValueData_ctor(OptionalWithByte_8_10* optional, const OptionalWithByte_8_10* other)
 {
-    if (!g_145a64c28) {
-        g_145a64c28 = BSTGlobalEvent_EventSource_ctor(g_145a64fd0, &g_1458cec18->killSDMSource);
+    optional->present = false;
+    if (other->present) {
+        BSFixedString_ctor(optional, other);
+        optional->present = true;
     }
-    g_145a64c28->BSTEventSource_RegisterSink(sink);
+    optional->trailing = other->trailing;
+    return optional;
 }
+}   // namespace f4m_140ae0620

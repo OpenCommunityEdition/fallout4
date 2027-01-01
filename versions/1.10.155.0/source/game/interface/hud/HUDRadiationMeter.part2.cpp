@@ -390,35 +390,3 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadsDisplayMagnitude> >:
     BSTEventSource_RegisterSink(manager, this);
 }
 }   // namespace f4m_140aa8400
-
-// @f4 0x142a80ed0
-// `dynamic initializer for 'uRadCounterFadeInDurationMS''   hudradiationmeter.cpp:27
-namespace f4m_142a80ee0 {
-// src: PC_PDB_2019 0x142a80ee0: uRadCounterFadeInDurationMS. One definition, two functions: its dynamic initializer 0x142a80ee0 and its atexit
-// destructor 0x142bcacc0.
-SettingT<INISettingCollection> uRadCounterFadeInDurationMS("uRadCounterFadeInDurationMS:Interface", 100u);
-}   // namespace f4m_142a80ee0
-
-// @f4 0x142a80f30
-// `dynamic initializer for 'uRadCounterFadeOutDurationMS''   hudradiationmeter.cpp:28
-namespace f4m_142a80f40 {
-// src: PC_PDB_2019 0x142a80f40: uRadCounterFadeOutDurationMS. One definition, two functions: its dynamic initializer 0x142a80f40 and its atexit
-// destructor 0x142bcad00.
-SettingT<INISettingCollection> uRadCounterFadeOutDurationMS("uRadCounterFadeOutDurationMS:Interface", 250u);
-}   // namespace f4m_142a80f40
-
-// @f4 0x142bcacb0
-// `dynamic atexit destructor for 'uRadCounterFadeInDurationMS''
-namespace f4m_142bcacc0 {
-// src: PC_PDB_2019 0x142a80ee0: uRadCounterFadeInDurationMS. One definition, two functions: its dynamic initializer 0x142a80ee0 and its atexit
-// destructor 0x142bcacc0.
-SettingT<INISettingCollection> uRadCounterFadeInDurationMS("uRadCounterFadeInDurationMS:Interface", 100u);
-}   // namespace f4m_142bcacc0
-
-// @f4 0x142bcacf0
-// `dynamic atexit destructor for 'uRadCounterFadeOutDurationMS''
-namespace f4m_142bcad00 {
-// src: PC_PDB_2019 0x142a80f40: uRadCounterFadeOutDurationMS. One definition, two functions: its dynamic initializer 0x142a80f40 and its atexit
-// destructor 0x142bcad00.
-SettingT<INISettingCollection> uRadCounterFadeOutDurationMS("uRadCounterFadeOutDurationMS:Interface", 250u);
-}   // namespace f4m_142bcad00

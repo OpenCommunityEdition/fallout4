@@ -1375,19 +1375,3 @@ bool Table::SetAt(Entry* entries, uint32_t hash, const Key& key, const Value& va
     return result;
 }
 }   // namespace f4m_1408c2b90
-
-// @f4 0x142a72940
-// `dynamic initializer for 'bDebugCombatPositionReservations''   combatpositionmap.cpp:30
-namespace f4m_142a72950 {
-// src: PC_PDB_2019 0x142a72950: bDebugCombatPositionReservations. One definition, two functions: its dynamic initializer 0x142a72950 and its atexit
-// destructor 0x142bc5bc0.
-SettingT<INISettingCollection> bDebugCombatPositionReservations("bDebugCombatPositionReservations:Combat", false);
-}   // namespace f4m_142a72950
-
-// @f4 0x142bc5bb0
-// `dynamic atexit destructor for 'bDebugCombatPositionReservations''
-namespace f4m_142bc5bc0 {
-// src: PC_PDB_2019 0x142a72950: bDebugCombatPositionReservations. One definition, two functions: its dynamic initializer 0x142a72950 and its atexit
-// destructor 0x142bc5bc0.
-SettingT<INISettingCollection> bDebugCombatPositionReservations("bDebugCombatPositionReservations:Combat", false);
-}   // namespace f4m_142bc5bc0

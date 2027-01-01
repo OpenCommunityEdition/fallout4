@@ -1,5 +1,33 @@
 {
-"1": {
+"2": {
+"??0FILEFile@Scaleform@f4m_14241bf70@@QEAA@AEBVString@12@HH@Z": "??0FILEFile@Scaleform@@QEAA@AEBVString@1@HH@Z",
+"??0FILEFile@Scaleform@f4m_14241c060@@QEAA@PEBDHH@Z": "??0FILEFile@Scaleform@@QEAA@PEBDHH@Z",
+"??0String@Scaleform@f4m_14241bf70@@QEAA@AEBV012@@Z": "??0String@Scaleform@@QEAA@AEBV01@@Z",
+"??0String@Scaleform@f4m_14241c060@@QEAA@PEBD@Z": "??0String@Scaleform@@QEAA@PEBD@Z",
+"?DAT_142d274a0@f4m_14241bf70@@3PAPEBXA": "??_7RefCountImplCore@Scaleform@@6B@",
+"?DAT_142f1a690@f4m_14241bf70@@3PAPEBXA": "??_7FILEFile@Scaleform@@6B@",
+"?init@FILEFile@Scaleform@f4m_14241bf70@@AEAAXXZ": "?init@FILEFile@Scaleform@@AEAAXXZ",
+"?init@FILEFile@Scaleform@f4m_14241c060@@AEAAXXZ": "?init@FILEFile@Scaleform@@AEAAXXZ",
+"DAT_142d274a0": "??_7RefCountImplCore@Scaleform@@6B@",
+"DAT_142f1a690": "??_7FILEFile@Scaleform@@6B@"
+},
+"3": {
+"?CopyFromStream@FILEFile@Scaleform@f4m_14241c330@@UEAAHPEAVFile@23@H@Z": "?CopyFromStream@FILEFile@Scaleform@@UEAAHPEAVFile@2@H@Z",
+"?DecodeString@UTF8Util@Scaleform@f4m_14241c540@@YA_KPEA_WPEBD_J@Z": "?DecodeString@UTF8Util@Scaleform@@YA_KPEA_WPEBD_J@Z",
+"?GetFileStat@SysFile@Scaleform@f4m_14241c540@@SA_NPEAUFileStat@23@AEBVString@23@@Z": "?GetFileStat@SysFile@Scaleform@@SA_NPEAUFileStat@2@AEBVString@2@@Z",
+"?GetLength@UTF8Util@Scaleform@f4m_14241c540@@YA_JPEBD_J@Z": "?GetLength@UTF8Util@Scaleform@@YA_JPEBD_J@Z",
+"Scaleform_Memory_pGlobalHeap": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA"
+},
+"4": {
+"?DAT_142df65c4@@3QBDB": "??_C@_02GMLFBBN@wb?$AA@",
+"?DAT_142dfbeec@@3QBDB": "??_C@_02JDPG@rb?$AA@",
+"?DAT_142f1a730@@3QBDB": "??_C@_03ELIABIOC@w?$CLb?$AA@",
+"?DAT_142f1a734@@3QBDB": "??_C@_03DOPCBAKB@a?$CLb?$AA@",
+"?DAT_142f1a738@@3QBDB": "??_C@_02BOGAIONP@ab?$AA@",
+"?DAT_142f1a73c@@3QBDB": "??_C@_03HMFOOINA@r?$CLb?$AA@",
+"?Scaleform_Memory_pGlobalHeap@@3PEAVMemoryHeap@Scaleform@@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA"
+},
+"5": {
 "?DAT_142d274a0@f4m_14241bfc0@@3PAEA": "??_7RefCountImplCore@Scaleform@@6B@",
 "?DAT_142d274a0@f4m_14241c400@@3PAEA": "??_7RefCountImplCore@Scaleform@@6B@",
 "?DAT_142f1a690@f4m_14241bfc0@@3PAEA": "??_7FILEFile@Scaleform@@6B@",
@@ -58,33 +86,5 @@
 "Scaleform_Memory_pGlobalHeap": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "Scaleform_RefCountImplCore_dtor": "??1RefCountImplCore@Scaleform@@UEAA@XZ",
 "errno_f": "_errno"
-},
-"2": {
-"??0FILEFile@Scaleform@f4m_14241bf70@@QEAA@AEBVString@12@HH@Z": "??0FILEFile@Scaleform@@QEAA@AEBVString@1@HH@Z",
-"??0FILEFile@Scaleform@f4m_14241c060@@QEAA@PEBDHH@Z": "??0FILEFile@Scaleform@@QEAA@PEBDHH@Z",
-"??0String@Scaleform@f4m_14241bf70@@QEAA@AEBV012@@Z": "??0String@Scaleform@@QEAA@AEBV01@@Z",
-"??0String@Scaleform@f4m_14241c060@@QEAA@PEBD@Z": "??0String@Scaleform@@QEAA@PEBD@Z",
-"?DAT_142d274a0@f4m_14241bf70@@3PAPEBXA": "??_7RefCountImplCore@Scaleform@@6B@",
-"?DAT_142f1a690@f4m_14241bf70@@3PAPEBXA": "??_7FILEFile@Scaleform@@6B@",
-"?init@FILEFile@Scaleform@f4m_14241bf70@@AEAAXXZ": "?init@FILEFile@Scaleform@@AEAAXXZ",
-"?init@FILEFile@Scaleform@f4m_14241c060@@AEAAXXZ": "?init@FILEFile@Scaleform@@AEAAXXZ",
-"DAT_142d274a0": "??_7RefCountImplCore@Scaleform@@6B@",
-"DAT_142f1a690": "??_7FILEFile@Scaleform@@6B@"
-},
-"3": {
-"?CopyFromStream@FILEFile@Scaleform@f4m_14241c330@@UEAAHPEAVFile@23@H@Z": "?CopyFromStream@FILEFile@Scaleform@@UEAAHPEAVFile@2@H@Z",
-"?DecodeString@UTF8Util@Scaleform@f4m_14241c540@@YA_KPEA_WPEBD_J@Z": "?DecodeString@UTF8Util@Scaleform@@YA_KPEA_WPEBD_J@Z",
-"?GetFileStat@SysFile@Scaleform@f4m_14241c540@@SA_NPEAUFileStat@23@AEBVString@23@@Z": "?GetFileStat@SysFile@Scaleform@@SA_NPEAUFileStat@2@AEBVString@2@@Z",
-"?GetLength@UTF8Util@Scaleform@f4m_14241c540@@YA_JPEBD_J@Z": "?GetLength@UTF8Util@Scaleform@@YA_JPEBD_J@Z",
-"Scaleform_Memory_pGlobalHeap": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA"
-},
-"4": {
-"?DAT_142df65c4@@3QBDB": "??_C@_02GMLFBBN@wb?$AA@",
-"?DAT_142dfbeec@@3QBDB": "??_C@_02JDPG@rb?$AA@",
-"?DAT_142f1a730@@3QBDB": "??_C@_03ELIABIOC@w?$CLb?$AA@",
-"?DAT_142f1a734@@3QBDB": "??_C@_03DOPCBAKB@a?$CLb?$AA@",
-"?DAT_142f1a738@@3QBDB": "??_C@_02BOGAIONP@ab?$AA@",
-"?DAT_142f1a73c@@3QBDB": "??_C@_03HMFOOINA@r?$CLb?$AA@",
-"?Scaleform_Memory_pGlobalHeap@@3PEAVMemoryHeap@Scaleform@@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA"
 }
 }

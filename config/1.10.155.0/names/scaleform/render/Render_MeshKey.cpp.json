@@ -1,5 +1,25 @@
 {
-"1": {
+"2": {
+"?AddRef@RefCountVImpl@Scaleform@f4m_14236df70@@QEAAXXZ": "?AddRef@RefCountImpl@Scaleform@@QEAAXXZ",
+"?CreateKey@MeshKeySet@Render@Scaleform@f4m_14236df70@@QEAAPEAVMeshKey@234@PEBMI@Z": "?CreateKey@MeshKeySet@Render@Scaleform@@QEAAPEAVMeshKey@23@PEBMI@Z",
+"?CreateMatchingKey@MeshKeyManager@Render@Scaleform@f4m_14236df70@@QEAAPEAVMeshKey@234@PEAVMeshProvider_KeySupport@234@IIPEBMAEBUToleranceParams@234@@Z": "?CreateMatchingKey@MeshKeyManager@Render@Scaleform@@QEAAPEAVMeshKey@23@PEAVMeshProvider_KeySupport@23@IIPEBMAEBUToleranceParams@23@@Z",
+"?DAT_142f00450@f4m_14236df70@@3QBQEBXB": "??_7MeshKeySet@Render@Scaleform@@6B@",
+"?DestroyAllKeys@MeshKeyManager@Render@Scaleform@f4m_14236e0a0@@QEAAXXZ": "?DestroyAllKeys@MeshKeyManager@Render@Scaleform@@QEAAXXZ",
+"?ProcessKillList@MeshKeyManager@Render@Scaleform@f4m_14236e7e0@@QEAAXXZ": "?ProcessKillList@MeshKeyManager@Render@Scaleform@@QEAAXXZ",
+"?Scaleform_List_IsEmpty@Scaleform@f4m_14236e7e0@@YA_NPEBV?$List@VMeshKeySet@Render@Scaleform@f4m_14236e7e0@@V1234@@12@@Z": "?IsEmpty@?$List@VMeshKeySet@Render@Scaleform@@V123@@Scaleform@@QEBA_NXZ",
+"?Scaleform_List_IsEmpty@f4m_14236eaa0@@YA_NPEBX@Z": "?IsEmpty@?$List@VMeshKeySet@Render@Scaleform@@V123@@Scaleform@@QEBA_NXZ",
+"?Scaleform_RefCountImpl_Release@f4m_14236eaa0@@YAXPEAX@Z": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
+"?destroyKeySet@MeshKeyManager@Render@Scaleform@f4m_14236eaa0@@QEAAXPEAVMeshKeySet@234@@Z": "?destroyKeySet@MeshKeyManager@Render@Scaleform@@AEAAXPEAVMeshKeySet@23@@Z",
+"?destroyKeySetList_NTS@MeshKeyManager@Render@Scaleform@f4m_14236e0a0@@AEAAXW4KeySetListType@1234@@Z": "?destroyKeySetList_NTS@MeshKeyManager@Render@Scaleform@@AEAAXW4KeySetListType@123@@Z",
+"?findMatchingKey@MeshKeySet@Render@Scaleform@f4m_14236df70@@AEAAPEAVMeshKey@234@IIPEBMAEBUToleranceParams@234@@Z": "?findMatchingKey@MeshKeySet@Render@Scaleform@@AEAAPEAVMeshKey@23@IIPEBMAEBUToleranceParams@23@@Z",
+"Scaleform_List_IsEmpty": "?IsEmpty@?$List@VMeshKeySet@Render@Scaleform@@V123@@Scaleform@@QEBA_NXZ"
+},
+"3": {
+"?AppendRotation@?$Matrix2x4@M@Render@Scaleform@f4m_14236da60@@QEAAAEAV1234@M@Z": "?AppendRotation@?$Matrix2x4@M@Render@Scaleform@@QEAAAEAV123@M@Z",
+"?CalcMatrixKey_NonOpt@MeshKey@Render@Scaleform@f4m_14236da60@@SA_NAEBV?$Matrix2x4@M@234@PEAMPEAV5234@@Z": "?CalcMatrixKey_NonOpt@MeshKey@Render@Scaleform@@SA_NAEBV?$Matrix2x4@M@23@PEAMPEAV423@@Z",
+"?SetParlToParl@?$Matrix2x4@M@Render@Scaleform@f4m_14236da60@@QEAAAEAV1234@PEBM0@Z": "?SetParlToParl@?$Matrix2x4@M@Render@Scaleform@@QEAAAEAV123@PEBM0@Z"
+},
+"4": {
 "?CalcMatrixKey@MeshKey@Render@Scaleform@f4m_14236d970@@SA_NAEBV?$Matrix2x4@M@234@PEAMPEAV5234@@Z": "?CalcMatrixKey@MeshKey@Render@Scaleform@@SA_NAEBV?$Matrix2x4@M@23@PEAMPEAV423@@Z",
 "?CalcMatrixKey_NonOpt@MeshKey@Render@Scaleform@f4m_14236d970@@SA_NAEBV?$Matrix2x4@M@234@PEAMPEAV5234@@Z": "?CalcMatrixKey_NonOpt@MeshKey@Render@Scaleform@@SA_NAEBV?$Matrix2x4@M@23@PEAMPEAV423@@Z",
 "?CreateKey@MeshKeySet@Render@Scaleform@f4m_14236de40@@QEAAPEAUMeshKey@234@PEBMI@Z": "?CreateKey@MeshKeySet@Render@Scaleform@@QEAAPEAVMeshKey@23@PEBMI@Z",
@@ -34,7 +54,6 @@
 "?Render_MeshKeySet_GetFillMatrix@Owner_14236e3b0@f4m_14236e3b0@@QEAAXPEAX000@Z": "?GetFillMatrix@MeshKeySet@Render@Scaleform@@UEAAXPEAVMeshBase@23@PEAV?$Matrix2x4@M@23@III@Z",
 "?Render_MeshKeySet_GetIdentityBounds@f4m_14236e3e0@@YAPEAUObject@1@PEAU21@0@Z": "?GetIdentityBounds@MeshKeySet@Render@Scaleform@@UEBA?AV?$Rect@M@23@XZ",
 "?Render_MeshKeySet_GetLayerCount@Owner_14236e440@f4m_14236e440@@QEAAXXZ": "?GetLayerCount@MeshKeySet@Render@Scaleform@@UEBAIXZ",
-"?Render_MeshKeySet_IsValid@Object_14236e4a0@f4m_14236e4a0@@QEBA_NXZ": "?IsValid@MeshKeySet@Render@Scaleform@@UEBA_NXZ",
 "?Render_MeshKeySet_OnEvict@Owner14236e7b0@f4m_14236e7b0@@QEAAXPEAX@Z": "?OnEvict@MeshKeySet@Render@Scaleform@@UEAAXPEAVMeshBase@23@@Z",
 "?Render_MeshKeySet_ctor@f4m_14236d820@@YAPEAXPEAUObject@1@PEAX1@Z": "??0MeshKeySet@Render@Scaleform@@QEAA@PEAVMeshKeyManager@12@PEAVMeshProvider_KeySupport@12@@Z",
 "?Render_MeshKeySet_dtor@f4m_14236d880@@YA_K_K@Z": "??1MeshKeySet@Render@Scaleform@@UEAA@XZ",
@@ -49,24 +68,11 @@
 "?SSE_InstructionSet_Shuffle_2@f4m_14236d780@@YA?AT__m128@@PEBM0@Z": "??$Shuffle@$01$01$0A@$0A@@InstructionSet@SSE@SIMD@Scaleform@@SA?AT__m128@@T4@0@Z",
 "?SSE_InstructionSet_Shuffle_3@f4m_14236d790@@YA?AT__m128@@PEBM0@Z": "??$Shuffle@$02$02$0A@$02@InstructionSet@SSE@SIMD@Scaleform@@SA?AT__m128@@T4@0@Z",
 "?SSE_InstructionSet_Shuffle_4@f4m_14236d7a0@@YA?AT__m128@@PEBM0@Z": "??$Shuffle@$0A@$01$0A@$00@InstructionSet@SSE@SIMD@Scaleform@@SA?AT__m128@@T4@0@Z",
-"?Scaleform_AtomicOps_Load_Acquire@f4m_14236e4b0@@YA_JPEB_J@Z": "?Load_Acquire@?$AtomicOps@PEAVMeshKeyManager@Render@Scaleform@@@Scaleform@@SAPEAVMeshKeyManager@Render@2@PEDSEAV342@@Z",
-"?Scaleform_AtomicValueBase_Load_Acquire@f4m_14236e4c0@@YA_JPEB_J@Z": "?Load_Acquire@?$AtomicValueBase@PEAVMeshKeyManager@Render@Scaleform@@@Scaleform@@QEBAPEAVMeshKeyManager@Render@2@XZ",
 "?Scaleform_Construct@f4m_14236d720@@YAPEAUCountedRecord@1@PEAX@Z": "??$Construct@VMeshKey@Render@Scaleform@@@Scaleform@@YAPEAVMeshKey@Render@0@PEAX@Z",
-"?Scaleform_List_GetFirst@f4m_14236e3c0@@YAPEAXPEBUFUN_14236e3c0_Object@1@@Z": "?GetFirst@?$List@VMeshKey@Render@Scaleform@@V123@@Scaleform@@QEAAPEAVMeshKey@Render@2@XZ",
-"?Scaleform_List_GetFirst_2@f4m_14236e3d0@@YAPEAXPEAUGetter14236e3d0@1@@Z": "?GetFirst@?$List@VMeshKeySet@Render@Scaleform@@V123@@Scaleform@@QEAAPEAVMeshKeySet@Render@2@XZ",
-"?Scaleform_List_GetLast@f4m_14236e430@@YA_KPEBUObject_14236e430@1@@Z": "?GetLast@?$List@VMeshKeySet@Render@Scaleform@@V123@@Scaleform@@QEAAPEAVMeshKeySet@Render@2@XZ",
-"?Scaleform_List_IsEmpty@f4m_14236e460@@YA_NPEBUFUN_14236e460_Node@1@@Z": "?IsEmpty@?$List@VMeshKey@Render@Scaleform@@V123@@Scaleform@@QEBA_NXZ",
 "?Scaleform_List_IsEmpty_2@Render@Scaleform@f4m_14236ec10@@YA_NPEBUMeshKeySetList@123@@Z": "?IsEmpty@?$List@VMeshKeySet@Render@Scaleform@@V123@@Scaleform@@QEBA_NXZ",
-"?Scaleform_List_IsEmpty_2@f4m_14236e470@@YA_NPEAX@Z": "?IsEmpty@?$List@VMeshKeySet@Render@Scaleform@@V123@@Scaleform@@QEBA_NXZ",
-"?Scaleform_List_IsNull@f4m_14236e490@@YA_NPEBX0@Z": "?IsNull@?$List@VMeshKey@Render@Scaleform@@V123@@Scaleform@@QEBA_NPEBVMeshKey@Render@2@@Z",
-"?Scaleform_List_ctor@Object_14236d7b0@f4m_14236d7b0@@QEAAPEAU12@XZ": "??0?$List@VMeshKey@Render@Scaleform@@V123@@Scaleform@@QEAA@XZ",
 "?Scaleform_Memory_pGlobalHeap@Memory@Scaleform@f4m_14236e190@@2PEAVMemoryHeap@23@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?Scaleform_Memory_pGlobalHeap@f4m_14236d900@@3PEAVType_146577eb0@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?Scaleform_Memory_pGlobalHeap@f4m_14236e240@@3PEAVHeap_14236e240@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"?Scaleform_Ptr_Clear@f4m_14236dd90@@YAXPEAPEAX@Z": "?Clear@?$Ptr@VMeshBase@Render@Scaleform@@@Scaleform@@QEAAXXZ",
-"?Scaleform_Ptr_Clear_2@Object_14236ddc0@f4m_14236ddc0@@QEAAXXZ": "?Clear@?$Ptr@VMeshProvider@Render@Scaleform@@@Scaleform@@QEAAXXZ",
-"?Scaleform_Ptr_ctor@ObjectPtr@f4m_14236d7c0@@QEAAPEAU12@PEAUObject@2@@Z": "??0?$Ptr@VMeshKeyManager@Render@Scaleform@@@Scaleform@@QEAA@PEAVMeshKeyManager@Render@1@@Z",
-"?Scaleform_RefCountImpl_AddRef@f4m_14236d7c0@@YAXPEAUObject@1@@Z": "?AddRef@RefCountImpl@Scaleform@@QEAAXXZ",
 "?Scaleform_RefCountImpl_AddRef@f4m_14236d820@@YAXPEAX00@Z": "?AddRef@RefCountImpl@Scaleform@@QEAAXXZ",
 "?Scaleform_RefCountImpl_Release@RefCountImpl@Scaleform@f4m_14236e190@@QEAAXXZ": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
 "?Scaleform_RefCountImpl_Release@RefCountVImpl@Scaleform@f4m_14236e240@@QEAAXXZ": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
@@ -87,25 +93,5 @@
 "Scaleform_RefCountImpl_Release": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
 "c0100_f": "c0100",
 "memcpy_f": "memcpy"
-},
-"2": {
-"?AddRef@RefCountVImpl@Scaleform@f4m_14236df70@@QEAAXXZ": "?AddRef@RefCountImpl@Scaleform@@QEAAXXZ",
-"?CreateKey@MeshKeySet@Render@Scaleform@f4m_14236df70@@QEAAPEAVMeshKey@234@PEBMI@Z": "?CreateKey@MeshKeySet@Render@Scaleform@@QEAAPEAVMeshKey@23@PEBMI@Z",
-"?CreateMatchingKey@MeshKeyManager@Render@Scaleform@f4m_14236df70@@QEAAPEAVMeshKey@234@PEAVMeshProvider_KeySupport@234@IIPEBMAEBUToleranceParams@234@@Z": "?CreateMatchingKey@MeshKeyManager@Render@Scaleform@@QEAAPEAVMeshKey@23@PEAVMeshProvider_KeySupport@23@IIPEBMAEBUToleranceParams@23@@Z",
-"?DAT_142f00450@f4m_14236df70@@3QBQEBXB": "??_7MeshKeySet@Render@Scaleform@@6B@",
-"?DestroyAllKeys@MeshKeyManager@Render@Scaleform@f4m_14236e0a0@@QEAAXXZ": "?DestroyAllKeys@MeshKeyManager@Render@Scaleform@@QEAAXXZ",
-"?ProcessKillList@MeshKeyManager@Render@Scaleform@f4m_14236e7e0@@QEAAXXZ": "?ProcessKillList@MeshKeyManager@Render@Scaleform@@QEAAXXZ",
-"?Scaleform_List_IsEmpty@Scaleform@f4m_14236e7e0@@YA_NPEBV?$List@VMeshKeySet@Render@Scaleform@f4m_14236e7e0@@V1234@@12@@Z": "?IsEmpty@?$List@VMeshKeySet@Render@Scaleform@@V123@@Scaleform@@QEBA_NXZ",
-"?Scaleform_List_IsEmpty@f4m_14236eaa0@@YA_NPEBX@Z": "?IsEmpty@?$List@VMeshKeySet@Render@Scaleform@@V123@@Scaleform@@QEBA_NXZ",
-"?Scaleform_RefCountImpl_Release@f4m_14236eaa0@@YAXPEAX@Z": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
-"?destroyKeySet@MeshKeyManager@Render@Scaleform@f4m_14236eaa0@@QEAAXPEAVMeshKeySet@234@@Z": "?destroyKeySet@MeshKeyManager@Render@Scaleform@@AEAAXPEAVMeshKeySet@23@@Z",
-"?destroyKeySetList_NTS@MeshKeyManager@Render@Scaleform@f4m_14236e0a0@@AEAAXW4KeySetListType@1234@@Z": "?destroyKeySetList_NTS@MeshKeyManager@Render@Scaleform@@AEAAXW4KeySetListType@123@@Z",
-"?findMatchingKey@MeshKeySet@Render@Scaleform@f4m_14236df70@@AEAAPEAVMeshKey@234@IIPEBMAEBUToleranceParams@234@@Z": "?findMatchingKey@MeshKeySet@Render@Scaleform@@AEAAPEAVMeshKey@23@IIPEBMAEBUToleranceParams@23@@Z",
-"Scaleform_List_IsEmpty": "?IsEmpty@?$List@VMeshKeySet@Render@Scaleform@@V123@@Scaleform@@QEBA_NXZ"
-},
-"3": {
-"?AppendRotation@?$Matrix2x4@M@Render@Scaleform@f4m_14236da60@@QEAAAEAV1234@M@Z": "?AppendRotation@?$Matrix2x4@M@Render@Scaleform@@QEAAAEAV123@M@Z",
-"?CalcMatrixKey_NonOpt@MeshKey@Render@Scaleform@f4m_14236da60@@SA_NAEBV?$Matrix2x4@M@234@PEAMPEAV5234@@Z": "?CalcMatrixKey_NonOpt@MeshKey@Render@Scaleform@@SA_NAEBV?$Matrix2x4@M@23@PEAMPEAV423@@Z",
-"?SetParlToParl@?$Matrix2x4@M@Render@Scaleform@f4m_14236da60@@QEAAAEAV1234@PEBM0@Z": "?SetParlToParl@?$Matrix2x4@M@Render@Scaleform@@QEAAAEAV123@PEBM0@Z"
 }
 }

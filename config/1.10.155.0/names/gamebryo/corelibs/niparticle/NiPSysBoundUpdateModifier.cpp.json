@@ -1,5 +1,32 @@
 {
-"1": {
+"2": {
+"?BSStripPSysData_GetPointRadii@BSStripPSysData@f4m_141c6c0e0@@QEBAMGG@Z": "?GetPointRadii@BSStripPSysData@@QEBAMGG@Z",
+"?BSStripPSysData_GetPointSize@BSStripPSysData@f4m_141c6c0e0@@QEBAMGG@Z": "?GetPointSize@BSStripPSysData@@QEBAMGG@Z",
+"?BSStripPSysData_GetPointVerts@BSStripPSysData@f4m_141c6c0e0@@QEBAPEBVNiPoint3@2@GG@Z": "?GetPointVerts@BSStripPSysData@@QEBAPEBVNiPoint3@@GG@Z",
+"?GetPointCount@BSStripPSysData@f4m_141c6c0e0@@QEBAGG@Z": "?GetPointCount@BSStripPSysData@@QEBAGG@Z",
+"?Merge@NiBound@f4m_141c6c0e0@@QEAAXPEBV12@@Z": "?Merge@NiBound@@QEAAXPEBV1@@Z",
+"?NiBound_Merge@NiBound@f4m_141c6be50@@QEAAXAEBU12@@Z": "?Merge@NiBound@@QEAAXPEBV1@@Z",
+"?NiPSysBoundUpdateModifier_SetUpdateSkip@NiPSysBoundUpdateModifier@f4m_141c6be50@@QEAAXF@Z": "?SetUpdateSkip@NiPSysBoundUpdateModifier@@QEAAXF@Z",
+"?NiPSysBoundUpdateModifier_UpdateMeshBounds@NiPSysBoundUpdateModifier@f4m_141c6be50@@QEAAXMAEBUMeshParticleData@2@@Z": "?UpdateMeshBounds@NiPSysBoundUpdateModifier@@IEAAXMPEAVNiMeshPSysData@@@Z",
+"?NiPoint3_ZERO@f4m_141c6be50@@3UNiPoint3@1@B": "?ZERO@NiPoint3@@2V1@B",
+"?NiPoint3_ZERO@f4m_141c6c0e0@@3VNiPoint3@1@B": "?ZERO@NiPoint3@@2V1@B",
+"?SetUpdateSkip@NiPSysBoundUpdateModifier@f4m_141c6c0e0@@QEAAXF@Z": "?SetUpdateSkip@NiPSysBoundUpdateModifier@@QEAAXF@Z",
+"?UpdateStripBounds@NiPSysBoundUpdateModifier@f4m_141c6c0e0@@IEAAXMPEAVBSStripPSysData@2@PEAVNiPoint3@2@@Z": "?UpdateStripBounds@NiPSysBoundUpdateModifier@@IEAAXMPEAVBSStripPSysData@@PEAVNiPoint3@@@Z",
+"DAT_142d055b0": "__real@3f758559",
+"DAT_142d055b4": "__real@3f800a31",
+"ISQRT_ADDITIVE_CONSTANT_f": "ISQRT_ADDITIVE_CONSTANT"
+},
+"3": {
+"?BSStripPSysData_ms_RTTI@f4m_141c6b950@@3UNiRTTI@1@B": "?ms_RTTI@BSStripPSysData@@2VNiRTTI@@B",
+"?DirectX_g_XMInfinity@f4m_141c6b950@@3T__m128@@B": "?g_XMInfinity@DirectX@@3UXMVECTORI32@1@B",
+"?Merge@NiBound@f4m_141c6b950@@QEAAXPEBV12@@Z": "?Merge@NiBound@@QEAAXPEBV1@@Z",
+"?NiMeshPSysData_ms_RTTI@f4m_141c6b950@@3UNiRTTI@1@B": "?ms_RTTI@NiMeshPSysData@@2VNiRTTI@@B",
+"?SetUpdateSkip@NiPSysBoundUpdateModifier@f4m_141c6b950@@QEAAXF@Z": "?SetUpdateSkip@NiPSysBoundUpdateModifier@@QEAAXF@Z",
+"?Update@NiPSysBoundUpdateModifier@f4m_141c6b950@@UEAA_NMPEAVNiPSysData@2@PEAVNiPoint3@@1PEAVNiColorA@2@@Z": "?Update@NiPSysBoundUpdateModifier@@UEAA_NMPEAVNiPSysData@@PEAVNiPoint3@@1PEAVNiColorA@@@Z",
+"?UpdateMeshBounds@NiPSysBoundUpdateModifier@f4m_141c6b950@@IEAAXMPEAVNiMeshPSysData@2@@Z": "?UpdateMeshBounds@NiPSysBoundUpdateModifier@@IEAAXMPEAVNiMeshPSysData@@@Z",
+"?UpdateStripBounds@NiPSysBoundUpdateModifier@f4m_141c6b950@@IEAAXMPEAVBSStripPSysData@2@PEAVNiPoint3@@@Z": "?UpdateStripBounds@NiPSysBoundUpdateModifier@@IEAAXMPEAVBSStripPSysData@@PEAVNiPoint3@@@Z"
+},
+"4": {
 "??0BSFixedString@f4m_141c6b870@@QEAA@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
 "??0ContextSave_NiPSysBoundUpdateModifier_CreateClone@f4m_141c6b550@@QEAA@I@Z": "?CreateClone@NiPSysBoundUpdateModifier@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
 "??0NiPSysBoundUpdateModifier@f4m_141c6b870@@QEAA@PEBDG@Z": "??0NiPSysBoundUpdateModifier@@QEAA@PEBDF@Z",
@@ -23,7 +50,6 @@
 "?DAT_1438cce00@f4m_141c6c5d0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_1438cce00@f4m_141c6c740@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DestroyNiPSysBoundUpdateModifier@f4m_141c6b8e0@@YAXPEAUNiPSysBoundUpdateModifier@1@@Z": "??1NiPSysBoundUpdateModifier@@UEAA@XZ",
-"?GetRTTI@NiPSysBoundUpdateModifier@f4m_141c6c6c0@@UEBAPEBUNiRTTI@2@XZ": "?GetRTTI@NiPSysBoundUpdateModifier@@UEBAPEBVNiRTTI@@XZ",
 "?MemoryManager_Allocate@f4m_141c6b550@@YAPEAXPEAXII_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?MemoryManager_Allocate@f4m_141c6b7b0@@YAPEAXPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?MemoryManager_Allocate@f4m_141c6c740@@YAPEAXPEAUHeapManager@1@_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
@@ -48,7 +74,6 @@
 "?NiPSysBoundUpdateModifier_SetUpdateSkip@f4m_141c6b870@@YAXPEAVNiPSysBoundUpdateModifier@1@G@Z": "?SetUpdateSkip@NiPSysBoundUpdateModifier@@QEAAXF@Z",
 "?NiPSysBoundUpdateModifier_SetUpdateSkip@f4m_141c6c740@@YAXPEAUNiPSysBoundUpdateModifier@1@F@Z": "?SetUpdateSkip@NiPSysBoundUpdateModifier@@QEAAXF@Z",
 "?NiPSysBoundUpdateModifier_ctor@f4m_141c6be20@@YAPEAUObject@1@PEAU21@@Z": "??0NiPSysBoundUpdateModifier@@IEAA@XZ",
-"?NiPSysBoundUpdateModifier_ms_RTTI@f4m_141c6c6c0@@3UNiRTTI@1@B": "?ms_RTTI@NiPSysBoundUpdateModifier@@2VNiRTTI@@B",
 "?NiPSysBoundUpdateModifier_ms_RTTI@f4m_142af2ff0@@3UTypeRegistration@1@A": "?ms_RTTI@NiPSysBoundUpdateModifier@@2VNiRTTI@@B",
 "?NiPSysBoundUpdateModifier_scalar_deleting_destructor@f4m_141c6c5d0@@YAPEAXPEAVNiPSysBoundUpdateModifier@1@I@Z": "??_ENiPSysBoundUpdateModifier@@UEAAPEAXI@Z",
 "?NiPSysModifier_CopyMembers@f4m_141c6b550@@YAXPEAX00@Z": "?CopyMembers@NiPSysModifier@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
@@ -62,8 +87,6 @@
 "?NiPSysModifier_ctor@f4m_141c6be20@@YAXPEAUObject@1@@Z": "??0NiPSysModifier@@IEAA@XZ",
 "?NiPSysModifier_dtor@f4m_141c6c5d0@@YAXPEAX@Z": "??1NiPSysModifier@@MEAA@XZ",
 "?NiPSysModifier_ms_RTTI@f4m_142af2ff0@@3UTypeInfo@1@A": "?ms_RTTI@NiPSysModifier@@2VNiRTTI@@B",
-"?NiParticleSystem_SetDynamicBounds@f4m_141c6c730@@YAXPEAUObj@1@E@Z": "?SetDynamicBounds@NiParticleSystem@@QEAAX_N@Z",
-"?NiParticlesData_QBound@f4m_141c6c720@@YAPEAXPEAUC@1@@Z": "?QBound@NiParticlesData@@QEAAAEAVNiBound@@XZ",
 "?NiPoint3_ZERO@f4m_141c6c740@@3UNiPoint3@1@B": "?ZERO@NiPoint3@@2V1@B",
 "?NiRTTI_ctor@f4m_142af2ff0@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
 "?RegisterStreamables@NiPSysBoundUpdateModifier@f4m_141c6b710@@UEAA_NAEAVNiStream@2@@Z": "?RegisterStreamables@NiPSysBoundUpdateModifier@@UEAA_NAEAVNiStream@@@Z",
@@ -80,38 +103,5 @@
 "MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "NiPSysModifier_dtor": "??1NiPSysModifier@@MEAA@XZ"
-},
-"2": {
-"?BSStripPSysData_GetPointRadii@BSStripPSysData@f4m_141c6c0e0@@QEBAMGG@Z": "?GetPointRadii@BSStripPSysData@@QEBAMGG@Z",
-"?BSStripPSysData_GetPointSize@BSStripPSysData@f4m_141c6c0e0@@QEBAMGG@Z": "?GetPointSize@BSStripPSysData@@QEBAMGG@Z",
-"?BSStripPSysData_GetPointVerts@BSStripPSysData@f4m_141c6c0e0@@QEBAPEBVNiPoint3@2@GG@Z": "?GetPointVerts@BSStripPSysData@@QEBAPEBVNiPoint3@@GG@Z",
-"?DAT_142c5d278@f4m_142af3030@@3MB": "__real@bf000000",
-"?DAT_142d055b0@f4m_142af3030@@3MB": "__real@3f758559",
-"?DAT_142d055b4@f4m_142af3030@@3MB": "__real@3f800a31",
-"?GetPointCount@BSStripPSysData@f4m_141c6c0e0@@QEBAGG@Z": "?GetPointCount@BSStripPSysData@@QEBAGG@Z",
-"?ISQRT_FACTOR_f@f4m_142af3030@@3MA": "ISQRT_FACTOR",
-"?Merge@NiBound@f4m_141c6c0e0@@QEAAXPEBV12@@Z": "?Merge@NiBound@@QEAAXPEBV1@@Z",
-"?NiBound_Merge@NiBound@f4m_141c6be50@@QEAAXAEBU12@@Z": "?Merge@NiBound@@QEAAXPEBV1@@Z",
-"?NiPSysBoundUpdateModifier_SetUpdateSkip@NiPSysBoundUpdateModifier@f4m_141c6be50@@QEAAXF@Z": "?SetUpdateSkip@NiPSysBoundUpdateModifier@@QEAAXF@Z",
-"?NiPSysBoundUpdateModifier_UpdateMeshBounds@NiPSysBoundUpdateModifier@f4m_141c6be50@@QEAAXMAEBUMeshParticleData@2@@Z": "?UpdateMeshBounds@NiPSysBoundUpdateModifier@@IEAAXMPEAVNiMeshPSysData@@@Z",
-"?NiPoint3_ZERO@f4m_141c6be50@@3UNiPoint3@1@B": "?ZERO@NiPoint3@@2V1@B",
-"?NiPoint3_ZERO@f4m_141c6c0e0@@3VNiPoint3@1@B": "?ZERO@NiPoint3@@2V1@B",
-"?SetUpdateSkip@NiPSysBoundUpdateModifier@f4m_141c6c0e0@@QEAAXF@Z": "?SetUpdateSkip@NiPSysBoundUpdateModifier@@QEAAXF@Z",
-"?UpdateStripBounds@NiPSysBoundUpdateModifier@f4m_141c6c0e0@@IEAAXMPEAVBSStripPSysData@2@PEAVNiPoint3@2@@Z": "?UpdateStripBounds@NiPSysBoundUpdateModifier@@IEAAXMPEAVBSStripPSysData@@PEAVNiPoint3@@@Z",
-"?init_ISQRT_ADDITIVE_CONSTANT@f4m_142af3010@@YAXXZ": "`dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''",
-"?init_ISQRT_FACTOR@f4m_142af3030@@YAXXZ": "`dynamic initializer for 'ISQRT_FACTOR''",
-"DAT_142d055b0": "__real@3f758559",
-"DAT_142d055b4": "__real@3f800a31",
-"ISQRT_ADDITIVE_CONSTANT_f": "ISQRT_ADDITIVE_CONSTANT"
-},
-"3": {
-"?BSStripPSysData_ms_RTTI@f4m_141c6b950@@3UNiRTTI@1@B": "?ms_RTTI@BSStripPSysData@@2VNiRTTI@@B",
-"?DirectX_g_XMInfinity@f4m_141c6b950@@3T__m128@@B": "?g_XMInfinity@DirectX@@3UXMVECTORI32@1@B",
-"?Merge@NiBound@f4m_141c6b950@@QEAAXPEBV12@@Z": "?Merge@NiBound@@QEAAXPEBV1@@Z",
-"?NiMeshPSysData_ms_RTTI@f4m_141c6b950@@3UNiRTTI@1@B": "?ms_RTTI@NiMeshPSysData@@2VNiRTTI@@B",
-"?SetUpdateSkip@NiPSysBoundUpdateModifier@f4m_141c6b950@@QEAAXF@Z": "?SetUpdateSkip@NiPSysBoundUpdateModifier@@QEAAXF@Z",
-"?Update@NiPSysBoundUpdateModifier@f4m_141c6b950@@UEAA_NMPEAVNiPSysData@2@PEAVNiPoint3@@1PEAVNiColorA@2@@Z": "?Update@NiPSysBoundUpdateModifier@@UEAA_NMPEAVNiPSysData@@PEAVNiPoint3@@1PEAVNiColorA@@@Z",
-"?UpdateMeshBounds@NiPSysBoundUpdateModifier@f4m_141c6b950@@IEAAXMPEAVNiMeshPSysData@2@@Z": "?UpdateMeshBounds@NiPSysBoundUpdateModifier@@IEAAXMPEAVNiMeshPSysData@@@Z",
-"?UpdateStripBounds@NiPSysBoundUpdateModifier@f4m_141c6b950@@IEAAXMPEAVBSStripPSysData@2@PEAVNiPoint3@@@Z": "?UpdateStripBounds@NiPSysBoundUpdateModifier@@IEAAXMPEAVBSStripPSysData@@PEAVNiPoint3@@@Z"
 }
 }

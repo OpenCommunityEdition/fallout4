@@ -1,0 +1,41 @@
+// The inline functions and templates of headers that the original's compiler wrote out for hkxMeshSection.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#include "havok/common/base/container/array/hkarrayutil.h"
+#include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hktrait.h"
+#include "havok/common/geometryutilities/mesh/indexedtransformset/hkindexedtransformset.h"
+#include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/types/hkbasetypes.h"
+#include "havok/source/common/base/types/hkrefptr.h"
+#include "havok/source/common/scenedata/mesh/hkxindexbuffer.h"
+#include "havok/source/common/scenedata/mesh/hkxvertexanimation.h"
+#include "havok/source/common/scenedata/mesh/hkxvertexbuffer.h"
+#include "havok/source/common/scenedata/mesh/hkxvertexdescription.h"
+
+template void hkArrayUtil::constructWithCopy<hkRefPtr<hkxIndexBuffer>>(hkRefPtr<hkxIndexBuffer> *, int, hkRefPtr<hkxIndexBuffer> const &, hkTrait::TraitBool<0>);
+template hkRefPtr<hkxIndexBuffer> const * hkAddByteOffsetConst<hkRefPtr<hkxIndexBuffer>>(hkRefPtr<hkxIndexBuffer> const *, __int64);
+template hkArray<hkMeshBoneIndexMapping, hkContainerHeapAllocator>::hkArray<hkMeshBoneIndexMapping, hkContainerHeapAllocator>();
+template hkArray<hkRefPtr<hkxIndexBuffer>, hkContainerHeapAllocator>::hkArray<hkRefPtr<hkxIndexBuffer>, hkContainerHeapAllocator>();
+template hkArray<hkRefPtr<hkxVertexAnimation>, hkContainerHeapAllocator>::hkArray<hkRefPtr<hkxVertexAnimation>, hkContainerHeapAllocator>();
+template hkArrayBase<hkMeshBoneIndexMapping>::hkArrayBase<hkMeshBoneIndexMapping>();
+template hkArrayBase<hkRefPtr<hkxIndexBuffer>>::hkArrayBase<hkRefPtr<hkxIndexBuffer>>();
+template hkArrayBase<hkRefPtr<hkxVertexAnimation>>::hkArrayBase<hkRefPtr<hkxVertexAnimation>>();
+template hkRefPtr<hkxIndexBuffer>::hkRefPtr(hkRefPtr<hkxIndexBuffer> const &);
+template hkRefPtr<hkxVertexBuffer>::hkRefPtr<hkxVertexBuffer>();
+template void hkRefPtr<hkxVertexBuffer>::operator=(hkRefPtr<hkxVertexBuffer> const &);
+template hkBool hkEnum<hkxVertexDescription::DataUsage, unsigned short>::operator==(hkxVertexDescription::DataUsage) const;
+template hkxVertexDescription::ElementDecl & hkArrayBase<hkxVertexDescription::ElementDecl>::operator[](int);
+template hkMeshBoneIndexMapping & hkArrayBase<hkMeshBoneIndexMapping>::operator[](int);
+template hkMeshBoneIndexMapping const & hkArrayBase<hkMeshBoneIndexMapping>::operator[](int) const;
+template hkRefPtr<hkxIndexBuffer> & hkArrayBase<hkRefPtr<hkxIndexBuffer>>::operator[](int);
+template hkRefPtr<hkxIndexBuffer> const & hkArrayBase<hkRefPtr<hkxIndexBuffer>>::operator[](int) const;
+template void hkArrayBase<hkRefPtr<hkxIndexBuffer>>::_pushBack(hkMemoryAllocator &, hkRefPtr<hkxIndexBuffer> const &);
+template hkResult hkArrayBase<hkMeshBoneIndexMapping>::_reserve(hkMemoryAllocator &, int);
+template int hkArrayBase<hkxVertexDescription::ElementDecl>::getSize() const;
+template int hkArrayBase<hkMeshBoneIndexMapping>::getSize() const;
+template int hkArrayBase<hkRefPtr<hkxIndexBuffer>>::getSize() const;
+template void hkArray<hkRefPtr<hkxIndexBuffer>, hkContainerHeapAllocator>::pushBack(hkRefPtr<hkxIndexBuffer> const &);
+template hkxIndexBuffer * hkRefPtr<hkxIndexBuffer>::val() const;
+template hkxVertexBuffer * hkRefPtr<hkxVertexBuffer>::val() const;

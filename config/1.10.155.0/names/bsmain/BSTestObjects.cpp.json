@@ -1,11 +1,4 @@
 {
-"1": {
-"?CreateBox@BSTestObjects@f4m_141cdee90@@SAPEAVNiAVObject@2@AEBVNiPoint3@2@MPEBVNiColorA@2@@Z": "?CreateBox@BSTestObjects@@SAPEAVNiAVObject@@AEBVNiPoint3@@MPEBVNiColorA@@@Z",
-"?CreateSphere@BSTestObjects@f4m_141cdf890@@SAPEAVNiAVObject@2@MGGPEBVNiColorA@2@@Z": "?CreateSphere@BSTestObjects@@SAPEAVNiAVObject@@MGGPEBVNiColorA@@@Z",
-"?GenerateSphere@BSShaderUtil@f4m_141cdf890@@SAPEAVNiNode@2@MVNiColorA@2@0HH@Z": "?GenerateSphere@BSShaderUtil@@SAPEAVNiNode@@MVNiColorA@@0HH@Z",
-"?NiColorA_WHITE@f4m_141cdf890@@3VNiColorA@1@B": "?WHITE@NiColorA@@2V1@B",
-"BSTestObjects_CreateBox": "?CreateBox@BSTestObjects@@SAPEAVNiAVObject@@AEBVNiPoint3@@0MMMMPEBVNiColorA@@1@Z"
-},
 "2": {
 "?BoxPoints@f4m_141cdea80@@3PAVNiPoint3@@A": "BoxPoints",
 "?Box_f@f4m_141cdea80@@3QBGB": "Box",
@@ -38,5 +31,12 @@
 "?DirectX_g_XMNegateY@f4m_141cdf900@@3T__m128@@B": "?g_XMNegateY@DirectX@@3UXMVECTORF32@1@B",
 "?MemoryManager_Allocate@f4m_141cdf900@@YAPEAXPEAVMemoryManager@1@_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?MemoryManager_UpdateInitState@f4m_141cdf900@@YAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
+},
+"6": {
+"?CreateBox@BSTestObjects@f4m_141cdee90@@SAPEAVNiAVObject@2@AEBVNiPoint3@2@MPEBVNiColorA@2@@Z": "?CreateBox@BSTestObjects@@SAPEAVNiAVObject@@AEBVNiPoint3@@MPEBVNiColorA@@@Z",
+"?CreateSphere@BSTestObjects@f4m_141cdf890@@SAPEAVNiAVObject@2@MGGPEBVNiColorA@2@@Z": "?CreateSphere@BSTestObjects@@SAPEAVNiAVObject@@MGGPEBVNiColorA@@@Z",
+"?GenerateSphere@BSShaderUtil@f4m_141cdf890@@SAPEAVNiNode@2@MVNiColorA@2@0HH@Z": "?GenerateSphere@BSShaderUtil@@SAPEAVNiNode@@MVNiColorA@@0HH@Z",
+"?NiColorA_WHITE@f4m_141cdf890@@3VNiColorA@1@B": "?WHITE@NiColorA@@2V1@B",
+"BSTestObjects_CreateBox": "?CreateBox@BSTestObjects@@SAPEAVNiAVObject@@AEBVNiPoint3@@0MMMMPEBVNiColorA@@1@Z"
 }
 }

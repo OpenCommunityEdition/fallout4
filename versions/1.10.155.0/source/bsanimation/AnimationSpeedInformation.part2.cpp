@@ -422,36 +422,6 @@ bool AnimationSpeedInformation::LoadBinary(NiBinaryStream& arStream)
 }
 }   // namespace f4m_1416ebb00
 
-// @f4 0x1416ec6c0
-// BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment,BSTObjectArenaScrapAlloc,16>::Add<BSFixedString const &>   bstobjectarena.h:195
-namespace f4m_1416ec6d0 {
-class BSFixedString {
-public:
-  BSFixedString(const BSFixedString &other);
-  const char *data;
-};
-
-struct NamedStateEntry {
-  explicit NamedStateEntry(const BSFixedString &value)
-      : name(value), state(0), enabled(false), pending(false) {}
-  BSFixedString name;
-  uint32_t state;
-  bool enabled;
-  bool pending;
-};
-extern void *BSTObjectArena_Reserve(void *owner);
-
-// src: reasoned append of a named state entry, returning its new index.
-uint32_t AppendNamedStateEntry(void *owner, const BSFixedString &name) {
-  void *storage = BSTObjectArena_Reserve(owner);
-  if (storage)
-    new (storage) NamedStateEntry(name);
-  return *reinterpret_cast<const uint32_t *>(
-             static_cast<const uint8_t *>(owner) + 0x38) -
-         1;
-}
-}   // namespace f4m_1416ec6d0
-
 // @f4 0x1416ecec0
 // `anonymous namespace'::LoadStringHelper<BSFixedString>   animationspeedinformation.cpp:410
 namespace f4m_1416eced0 {

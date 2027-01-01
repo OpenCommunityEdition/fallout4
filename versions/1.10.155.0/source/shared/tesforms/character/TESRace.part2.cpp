@@ -1745,40 +1745,6 @@ TESRace::FaceRelatedData::~FaceRelatedData() {
 }
 }   // namespace f4m_140607030
 
-// @f4 0x140609110
-// BSTObjectArena<BSFixedString,BSTObjectArenaScrapAlloc,32>::Add<char const *>   bstobjectarena.h:195
-namespace f4m_140609120 {
-// Appends a BSFixedString built from a C string to an owner's string array and returns the new element's index.
-
-class BSFixedString
-{
-public:
-    BSFixedString(const char* a_string);
-
-    void* data;
-};
-
-struct FixedStringArrayOwner_140609120
-{
-    void* vtable;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    BSTArrayHeapAllocator stringsAllocator;
-    BSTArrayBase strings;
-};
-
-void* BSTObjectArena_Reserve(FixedStringArrayOwner_140609120* a_owner);
-
-int BSTObjectArena_Add(FixedStringArrayOwner_140609120* a_owner, const char* a_string)
-{
-    void* slot = BSTObjectArena_Reserve(a_owner);
-    new (slot) BSFixedString(a_string);
-    return a_owner->strings.size - 1;
-}
-}   // namespace f4m_140609120
-
 // @f4 0x1406092e0
 // BSTArray<unsigned int,BSTArrayHeapAllocator>::AppendTo<unsigned int,BSScrapArrayAllocator>   bstarray.inl:219
 namespace f4m_1406092f0 {
@@ -1928,70 +1894,6 @@ void ConcreteFormFactory<T, FORM_TYPE>::ConcreteObjectFormFactory_dtor()
 
 template void ConcreteFormFactory<TESRace, 17>::ConcreteObjectFormFactory_dtor();
 }   // namespace f4m_14060d390
-
-// @f4 0x1429d7c70
-// `dynamic initializer for 'fDefaultActionPoints''   tesrace.cpp:142
-namespace f4m_1429d7c80 {
-// src: PC_PDB_2019 0x1429d7c80: fDefaultActionPoints. One definition, two functions: its dynamic initializer 0x1429d7c80 and its atexit
-// destructor 0x142b6f5b0.
-SettingT<GameSettingCollection> fDefaultActionPoints("fDefaultActionPoints", 50.0f);
-}   // namespace f4m_1429d7c80
-
-// @f4 0x1429d7ce0
-// `dynamic initializer for 'fDefaultHealth''   tesrace.cpp:141
-namespace f4m_1429d7cf0 {
-// src: PC_PDB_2019 0x1429d7cf0: fDefaultHealth. One definition, two functions: its dynamic initializer 0x1429d7cf0 and its atexit
-// destructor 0x142b6f5f0.
-SettingT<GameSettingCollection> fDefaultHealth("fDefaultHealth", 50.0f);
-}   // namespace f4m_1429d7cf0
-
-// @f4 0x1429d7d50
-// `dynamic initializer for 'fDefaultMass''   tesrace.cpp:144
-namespace f4m_1429d7d60 {
-// src: PC_PDB_2019 0x1429d7d60: fDefaultMass. One definition, two functions: its dynamic initializer 0x1429d7d60 and its atexit
-// destructor 0x142b6f630.
-SettingT<GameSettingCollection> fDefaultMass("fDefaultMass", 1.0f);
-}   // namespace f4m_1429d7d60
-
-// @f4 0x1429d7dc0
-// `dynamic initializer for 'fDefaultStamina''   tesrace.cpp:143
-namespace f4m_1429d7dd0 {
-// src: PC_PDB_2019 0x1429d7dd0: fDefaultStamina. One definition, two functions: its dynamic initializer 0x1429d7dd0 and its atexit
-// destructor 0x142b6f670.
-SettingT<GameSettingCollection> fDefaultStamina("fDefaultStamina", 50.0f);
-}   // namespace f4m_1429d7dd0
-
-// @f4 0x142b6f5a0
-// `dynamic atexit destructor for 'fDefaultActionPoints''
-namespace f4m_142b6f5b0 {
-// src: PC_PDB_2019 0x1429d7c80: fDefaultActionPoints. One definition, two functions: its dynamic initializer 0x1429d7c80 and its atexit
-// destructor 0x142b6f5b0.
-SettingT<GameSettingCollection> fDefaultActionPoints("fDefaultActionPoints", 50.0f);
-}   // namespace f4m_142b6f5b0
-
-// @f4 0x142b6f5e0
-// `dynamic atexit destructor for 'fDefaultHealth''
-namespace f4m_142b6f5f0 {
-// src: PC_PDB_2019 0x1429d7cf0: fDefaultHealth. One definition, two functions: its dynamic initializer 0x1429d7cf0 and its atexit
-// destructor 0x142b6f5f0.
-SettingT<GameSettingCollection> fDefaultHealth("fDefaultHealth", 50.0f);
-}   // namespace f4m_142b6f5f0
-
-// @f4 0x142b6f620
-// `dynamic atexit destructor for 'fDefaultMass''
-namespace f4m_142b6f630 {
-// src: PC_PDB_2019 0x1429d7d60: fDefaultMass. One definition, two functions: its dynamic initializer 0x1429d7d60 and its atexit
-// destructor 0x142b6f630.
-SettingT<GameSettingCollection> fDefaultMass("fDefaultMass", 1.0f);
-}   // namespace f4m_142b6f630
-
-// @f4 0x142b6f660
-// `dynamic atexit destructor for 'fDefaultStamina''
-namespace f4m_142b6f670 {
-// src: PC_PDB_2019 0x1429d7dd0: fDefaultStamina. One definition, two functions: its dynamic initializer 0x1429d7dd0 and its atexit
-// destructor 0x142b6f670.
-SettingT<GameSettingCollection> fDefaultStamina("fDefaultStamina", 50.0f);
-}   // namespace f4m_142b6f670
 
 // @f4 0x142b6f6a0
 // `anonymous namespace'::`dynamic atexit destructor for 'sRaceFactory''

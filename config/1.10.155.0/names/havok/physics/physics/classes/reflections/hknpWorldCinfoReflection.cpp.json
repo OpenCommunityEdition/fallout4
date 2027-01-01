@@ -1,11 +1,10 @@
 {
-"1": {
+"2": {
 "?DAT_143862dc0@f4m_142b133d0@@3_KA": "hknpWorldCinfoClass_Members+0x1a0",
 "?DAT_143862e88@f4m_142b133d0@@3_KA": "hknpWorldCinfoClass_Members+0x268",
 "?cleanupLoadedObjecthknpWorldCinfo_f@f4m_141e0a4b0@@YAXXZ": "cleanupLoadedObjecthknpWorldCinfo",
 "?finishLoadedObjecthknpWorldCinfo_f@f4m_141e0a490@@YAXPEAX@Z": "finishLoadedObjecthknpWorldCinfo",
 "?hkClass_ctor@f4m_142b13350@@YAPEAVhkClass@1@PEAV21@PEBDPEBV21@HPEBUhkClassInterface@1@HPEBVhkClassEnum@1@HPEBVhkClassMember@1@HPEBXPEBVhkCustomAttributes@1@IH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141e0a4c0@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hknpWorldCinfoClass_Members_f@f4m_142b13350@@3VhkClassMember@1@B": "hknpWorldCinfoClass_Members",
 "?hknpWorldCinfoClass_f@f4m_142b13350@@3VhkClass@1@A": "?hknpWorldCinfoClass@@3VhkClass@@B",
 "?hknpWorldCinfoEnums@f4m_142b13350@@3VhkClassEnum@1@B": "hknpWorldCinfoEnums",
@@ -14,11 +13,16 @@
 "?hknpWorldCinfo_Default@f4m_142b13350@@3UWorldDefaults@1@B": "hknpWorldCinfo_Default",
 "?hknpWorldCinfo_ctor@f4m_141e0a490@@YAXPEAX@Z": "??0hknpWorldCinfo@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hknpWorldCinfo_dtor@f4m_141e0a4b0@@YAXXZ": "??1hknpWorldCinfo@@QEAA@XZ",
-"?hknpWorldCinfo_op_delete@f4m_141e0a4c0@@YAXPEAX@Z": "??3hknpWorldCinfo@@SAXPEAX_K@Z",
-"?imp_TlsGetValue@f4m_141e0a4c0@@3PEAXEA": "__imp_TlsGetValue",
 "?init_hknpWorldCinfoClass@f4m_142b13350@@YAXXZ": "`dynamic initializer for 'hknpWorldCinfoClass''",
 "?init_hknpWorldCinfoClass_Members@f4m_142b133d0@@YAXXZ": "`dynamic initializer for 'hknpWorldCinfoClass_Members''",
 "?target_141e0a500@f4m_141e0a500@@YAPEAXPEAXI@Z": "??_GhknpWorldCinfo@@QEAAPEAXI@Z",
+"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"hknpWorldCinfo_dtor": "??1hknpWorldCinfo@@QEAA@XZ"
+},
+"3": {
+"?hkMemoryRouter_s_memoryRouter@f4m_141e0a4c0@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hknpWorldCinfo_op_delete@f4m_141e0a4c0@@YAXPEAX@Z": "??3hknpWorldCinfo@@SAXPEAX_K@Z",
+"?imp_TlsGetValue@f4m_141e0a4c0@@3PEAXEA": "__imp_TlsGetValue",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hknpWorldCinfo_dtor": "??1hknpWorldCinfo@@QEAA@XZ"
 }

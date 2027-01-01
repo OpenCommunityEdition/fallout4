@@ -1,5 +1,17 @@
 {
-"1": {
+"2": {
+"??0NonActorMagicTarget@f4m_140c782e0@@QEAA@XZ": "??0NonActorMagicTarget@@QEAA@XZ",
+"??0NonActorMagicTarget@f4m_140c78350@@QEAA@PEAVTESObjectREFR@1@@Z": "??0NonActorMagicTarget@@QEAA@PEAVTESObjectREFR@@@Z",
+"??_7NonActorMagicTarget@f4m_140c782e0@@6BBSExtraData@1@@": "??_7NonActorMagicTarget@@6BBSExtraData@@@",
+"??_7NonActorMagicTarget@f4m_140c782e0@@6BMagicTarget@1@@": "??_7NonActorMagicTarget@@6BMagicTarget@@@",
+"??_7NonActorMagicTarget@f4m_140c78350@@6BBSExtraData@1@@": "??_7NonActorMagicTarget@@6BBSExtraData@@@",
+"??_7NonActorMagicTarget@f4m_140c78350@@6BMagicTarget@1@@": "??_7NonActorMagicTarget@@6BMagicTarget@@@",
+"?BSTArrayBase_ctor@f4m_140c782e0@@YAXPEAX@Z": "??0BSTArrayBase@@QEAA@XZ",
+"?BSTArrayBase_ctor@f4m_140c78350@@YAXPEAX@Z": "??0BSTArrayBase@@QEAA@XZ",
+"?BSTArrayHeapAllocator_ctor@f4m_140c782e0@@YAXPEAX@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ",
+"?BSTArrayHeapAllocator_ctor@f4m_140c78350@@YAXPEAX@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ"
+},
+"3": {
 "??1MemberA_MagicTarget_dtor@f4m_140c78750@@QEAA@XZ": "??1MagicTarget@@UEAA@XZ",
 "??1MemberB_BSTArray_dtor@f4m_140c78750@@QEAA@XZ": "??1?$BSTArray@V?$BSTSmartPointer@VActiveEffect@@UBSTSmartPointerIntrusiveRefCount@@@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
 "??_7BSExtraData@f4m_140c78750@@6B@": "??_7BSExtraData@@6B@",
@@ -66,17 +78,5 @@
 "?lambda_7a0c5f31_op_call@f4m_140c784e0@@YA_NPEAIPEAPEAX@Z": "<lambda_7a0c5f31ee24a4e51898ac2c6035fbcf>::operator()",
 "?lambda_de97b4e3_ctor@f4m_140c78450@@YAPEAIPEAIPEBI@Z": "<lambda_de97b4e3f2fde4c672f0a40127108c5e>::<lambda_de97b4e3f2fde4c672f0a40127108c5e>",
 "?lambda_de97b4e3_op_call@f4m_140c78460@@YA_NPEAIPEAPEAX@Z": "<lambda_de97b4e3f2fde4c672f0a40127108c5e>::operator()"
-},
-"2": {
-"??0NonActorMagicTarget@f4m_140c782e0@@QEAA@XZ": "??0NonActorMagicTarget@@QEAA@XZ",
-"??0NonActorMagicTarget@f4m_140c78350@@QEAA@PEAVTESObjectREFR@1@@Z": "??0NonActorMagicTarget@@QEAA@PEAVTESObjectREFR@@@Z",
-"??_7NonActorMagicTarget@f4m_140c782e0@@6BBSExtraData@1@@": "??_7NonActorMagicTarget@@6BBSExtraData@@@",
-"??_7NonActorMagicTarget@f4m_140c782e0@@6BMagicTarget@1@@": "??_7NonActorMagicTarget@@6BMagicTarget@@@",
-"??_7NonActorMagicTarget@f4m_140c78350@@6BBSExtraData@1@@": "??_7NonActorMagicTarget@@6BBSExtraData@@@",
-"??_7NonActorMagicTarget@f4m_140c78350@@6BMagicTarget@1@@": "??_7NonActorMagicTarget@@6BMagicTarget@@@",
-"?BSTArrayBase_ctor@f4m_140c782e0@@YAXPEAX@Z": "??0BSTArrayBase@@QEAA@XZ",
-"?BSTArrayBase_ctor@f4m_140c78350@@YAXPEAX@Z": "??0BSTArrayBase@@QEAA@XZ",
-"?BSTArrayHeapAllocator_ctor@f4m_140c782e0@@YAXPEAX@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ",
-"?BSTArrayHeapAllocator_ctor@f4m_140c78350@@YAXPEAX@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ"
 }
 }

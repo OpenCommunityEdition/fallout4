@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?BSLightingShaderVertexConstants_GetString@f4m_14291bb00@@YAPEBDI@Z": "?GetString@BSParticleShaderVertexConstants@@YAPEBDI@Z",
 "?BSParticleShaderMacros_Get@f4m_14291bca0@@YAPEAUShaderMacro@1@IPEAU21@@Z": "?Get@BSParticleShaderMacros@@YAPEAUShaderMacro@BSGraphics@@IPEAU23@@Z",
 "?BSParticleShaderMacros_GetPixelShaderID@f4m_14291bdd0@@YAHH@Z": "?GetPixelShaderID@BSParticleShaderMacros@@YAII@Z",

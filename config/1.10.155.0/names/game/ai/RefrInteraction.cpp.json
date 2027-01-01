@@ -1,5 +1,44 @@
 {
-"1": {
+"2": {
+"??Rlambda_e333792d86dc21fcea4eec1ed8ab9cd5@f4m_140f1dc80@@QEBA?AW4ForEachResult@BSContainer@1@V?$BSTSmartPointer@VRefrInteraction@f4m_140f1dc80@@@1@@Z": "<lambda_e333792d86dc21fcea4eec1ed8ab9cd5>::operator()",
+"?BSPointerHandleManager_HandleEntries@f4m_140f1c740@@3PAUEntry@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@f4m_140f1c740@@@1@A": "?HandleEntries@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1PAVEntry@1@A",
+"?BSPointerHandleManager_HandleEntries@f4m_140f1d730@@3PAUEntry@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@f4m_140f1d730@@@1@A": "?HandleEntries@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1PAVEntry@1@A",
+"?BSPointerHandleManager_HandleEntries@f4m_140f1dc80@@3PAVBSPointerHandleManagerEntry@1@A": "?HandleEntries@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1PAVEntry@1@A",
+"?BSReadWriteLock_LockForRead@f4m_140f1d170@@YAXPEAUBSReadLock@1@@Z": "?LockForRead@BSReadWriteLock@@QEAAXXZ",
+"?BSReadWriteLock_UnlockRead@f4m_140f1d170@@YAXPEAUBSReadLock@1@@Z": "?UnlockRead@BSReadWriteLock@@QEAAXXZ",
+"?BSUntypedPointerHandle_hNull@f4m_140f1d7b0@@3V?$BSUntypedPointerHandle@$0BF@$04@1@A": "?hNull@?$BSUntypedPointerHandle@$0BF@$04@@2V1@B",
+"?BaseExtraList_HasExtra@KeywordList@f4m_140f1d170@@QEAA_NE@Z": "?HasExtra@BaseExtraList@@QEBA_NE@Z",
+"?ClearHelper@RefrInteraction@f4m_140f1d7b0@@AEAAX_N@Z": "?ClearHelper@RefrInteraction@@AEAAX_N@Z",
+"?ClearHelper@RefrInteraction@f4m_140f1dc80@@AEAAX_N@Z": "?ClearHelper@RefrInteraction@@AEAAX_N@Z",
+"?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@f4m_140f1d7b0@@VHandleManager@2@@f4m_140f1d7b0@@SA_NAEBV?$BSPointerHandle@VActor@f4m_140f1d7b0@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@AEAV?$NiPointer@VActor@f4m_140f1d7b0@@@2@@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@VHandleManager@@@@SA_NAEBV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VActor@@@@@Z",
+"?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@f4m_140f1dc80@@VHandleManager@2@@f4m_140f1dc80@@SA_NAEBV?$BSPointerHandle@VActor@f4m_140f1dc80@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@AEAV?$NiPointer@VActor@f4m_140f1dc80@@@2@@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@VHandleManager@@@@SA_NAEBV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VActor@@@@@Z",
+"?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@f4m_140f1c740@@@f4m_140f1c740@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@f4m_140f1c740@@@2@AEAV?$NiPointer@VTESObjectREFR@@@2@@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+"?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@f4m_140f1c960@@VHandleManager@2@@f4m_140f1c960@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@f4m_140f1c960@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@AEAV?$NiPointer@VTESObjectREFR@f4m_140f1c960@@@2@@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+"?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@f4m_140f1d730@@VHandleManager@2@@f4m_140f1d730@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@f4m_140f1d730@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@AEAV?$NiPointer@VTESObjectREFR@f4m_140f1d730@@@2@@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+"?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@f4m_140f1dc80@@VHandleManager@2@@f4m_140f1dc80@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@f4m_140f1dc80@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@AEAV?$NiPointer@VTESObjectREFR@f4m_140f1dc80@@@2@@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+"?GetTargetAsActor@RefrInteraction@f4m_140f1c960@@QEBA_NAEAV?$NiPointer@VActor@f4m_140f1c960@@@2@@Z": "?GetTargetAsActor@RefrInteraction@@QEBA_NAEAV?$NiPointer@VActor@@@@@Z",
+"?GetTargetHas3D@RefrInteraction@f4m_140f1d730@@IEBA_NXZ": "?GetTargetHas3D@RefrInteraction@@IEBA_NXZ",
+"?GetWorldSpace@TESObjectREFR@f4m_140f1dc80@@QEBAPEAVTESWorldSpace@2@XZ": "?GetWorldSpace@TESObjectREFR@@QEBAPEAVTESWorldSpace@@XZ",
+"?IsInteractionTarget@RefrInteraction@f4m_140f1c740@@QEBA_NPEBVTESObjectREFR@@@Z": "?IsInteractionTarget@RefrInteraction@@QEBA_NPEBVTESObjectREFR@@@Z",
+"?QueueRemoveFromSkyCell@TaskQueueInterface@f4m_140f1dc80@@QEAAXV?$BSPointerHandle@VTESObjectREFR@f4m_140f1dc80@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@@Z": "?QueueRemoveFromSkyCell@TaskQueueInterface@@QEAAXV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@@Z",
+"?RefrInteraction_EndInteractionFinalize@KeywordActor@f4m_140f1d170@@QEAAXXZ": "?EndInteractionFinalize@RefrInteraction@@SAXAEAVTESObjectREFR@@@Z",
+"?SetInteraction@ExtraDataList@f4m_140f1d7b0@@QEAAXAEBV?$BSTSmartPointer@VRefrInteraction@f4m_140f1d7b0@@UBSTSmartPointerIntrusiveRefCount@2@@2@@Z": "?SetInteraction@ExtraDataList@@QEAAXAEBV?$BSTSmartPointer@VRefrInteraction@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+"?TESObjectREFR_GetInteraction@KeywordActor@f4m_140f1d170@@QEAA_NPEAUNiPointer@2@@Z": "?GetInteraction@TESObjectREFR@@QEBA_NAEAV?$BSTSmartPointer@VRefrInteraction@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+"?TESObjectREFR_pPlayerRefr@f4m_140f1dc80@@3PEAVTESObjectREFR@1@EA": "?pPlayerRefr@TESObjectREFR@@0PEAV1@EA",
+"?TaskQueueInterface_pInstance@f4m_140f1dc80@@3PEAVTaskQueueInterface@1@EA": "?pInstance@TaskQueueInterface@@0PEAV1@EA"
+},
+"3": {
+"?AIProcess_GetOccupiedFurniture@AIProcess@@QEBA?AV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@XZ": "?GetOccupiedFurniture@AIProcess@@QEBA?AV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@XZ",
+"?BSPointerHandleManager_HandleEntries@@3PAUHandleEntry@@A": "?HandleEntries@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1PAVEntry@1@A"
+},
+"4": {
+"?BeginInteractionFinalize@RefrInteraction@f4m_140f1d0d0@@SAXAEAVTESObjectREFR@2@@Z": "?BeginInteractionFinalize@RefrInteraction@@SAXAEAVTESObjectREFR@@@Z",
+"?GetInteraction@TESObjectREFR@f4m_140f1d0d0@@QEBA_NAEAV?$BSTSmartPointer@VRefrInteraction@f4m_140f1d0d0@@UBSTSmartPointerIntrusiveRefCount@2@@2@@Z": "?GetInteraction@TESObjectREFR@@QEBA_NAEAV?$BSTSmartPointer@VRefrInteraction@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+"?HasExtra@BaseExtraList@f4m_140f1d0d0@@QEBA_NE@Z": "?HasExtra@BaseExtraList@@QEBA_NE@Z",
+"?LockForRead@BSReadWriteLock@f4m_140f1d0d0@@QEAAXXZ": "?LockForRead@BSReadWriteLock@@QEAAXXZ",
+"?UnlockRead@BSReadWriteLock@f4m_140f1d0d0@@QEAAXXZ": "?UnlockRead@BSReadWriteLock@@QEAAXXZ"
+},
+"5": {
 "??0ActionInput@f4m_140f1cb30@@IEAA@W4ACTIONPRIORITY@01@PEAVTESObjectREFR@1@PEAVBGSAction@1@1UData@01@@Z": "??0ActionInput@@IEAA@W4ACTIONPRIORITY@0@PEAVTESObjectREFR@@PEAVBGSAction@@1UData@0@@Z",
 "??0ActionInput@f4m_140f1ce20@@IEAA@W4ACTIONPRIORITY@01@PEAVTESObjectREFR@1@PEAVBGSAction@1@1UData@01@@Z": "??0ActionInput@@IEAA@W4ACTIONPRIORITY@0@PEAVTESObjectREFR@@PEAVBGSAction@@1UData@0@@Z",
 "??0RefrInteraction@f4m_140f1c610@@QEAA@XZ": "??0RefrInteraction@@QEAA@XZ",
@@ -21,7 +60,6 @@
 "?AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC@f4m_142aadd90@@YAXXZ": "AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''",
 "?AnimationSystemUtils_GetDefaultObjectForActionInstantInitializeToBaseState@f4m_140f1ce20@@YAPEAVBGSAction@1@XZ": "?GetDefaultObjectForActionInstantInitializeToBaseState@AnimationSystemUtils@@YAPEAVBGSAction@@XZ",
 "?AssignHelper@RefrInteraction@f4m_140f1cb30@@AEAAX_N@Z": "?AssignHelper@RefrInteraction@@AEAAX_N@Z",
-"?BSCRC32_GenerateCRC@f4m_140f1e500@@YAXPEAIII@Z": "?GenerateCRC@BSCRC32@@YAXAEAIII@Z",
 "?BSFixedString_ctor@f4m_140f1cb30@@YAXPEAVBSFixedString@@@Z": "??0BSFixedString@@QEAA@XZ",
 "?BSFixedString_ctor@f4m_140f1ce20@@YAXPEAVBSFixedString@@@Z": "??0BSFixedString@@QEAA@XZ",
 "?BSFixedString_dtor@f4m_140f1cb30@@YAXPEAVBSFixedString@@@Z": "??1BSFixedString@@QEAA@XZ",
@@ -55,9 +93,6 @@
 "?BSTArray_ForEach@f4m_140f1e220@@YAXPEAX0@Z": "??$ForEach@V<lambda_e333792d86dc21fcea4eec1ed8ab9cd5>@@@?$BSTArray@V?$BSTSmartPointer@VRefrInteraction@@UBSTSmartPointerIntrusiveRefCount@@@@VBSTArrayHeapAllocator@@@@QEAA?AW4ForEachResult@BSContainer@@AEBV<lambda_e333792d86dc21fcea4eec1ed8ab9cd5>@@@Z",
 "?BSTArray_ForEach@f4m_140f1e290@@YAXPEAXPEAPEAX@Z": "??$ForEach@V<lambda_e333792d86dc21fcea4eec1ed8ab9cd5>@@@?$BSTArray@V?$BSTSmartPointer@VRefrInteraction@@UBSTSmartPointerIntrusiveRefCount@@@@VBSTArrayHeapAllocator@@@@QEAA?AW4ForEachResult@BSContainer@@AEBV<lambda_e333792d86dc21fcea4eec1ed8ab9cd5>@@@Z",
 "?BSTFactoryManager_GetFactory@f4m_140f1e450@@YAPEAVFactoryCreator_140f1e450@1@PEAVFactoryManager_140f1e450@1@AEBVBSFixedString@1@@Z": "?GetFactory@?$BSTFactoryManager@W4INTERACT_METHOD@RefrInteraction@@U?$IBSTCreator@VRefrInteraction@@@@$01VBSTSingletonImplicit@@@@QEAAPEBU?$IBSTCreator@VRefrInteraction@@@@AEBW4INTERACT_METHOD@RefrInteraction@@@Z",
-"?BSTScatterTableBase_GetAtImpl@f4m_140f1e500@@YA_NPEBXPEBIPEA_K@Z": "?GetAtImpl@?$BSTScatterTableBase@U?$BSTScatterTableTraits@W4INTERACT_METHOD@RefrInteraction@@PEBU?$IBSTCreator@VRefrInteraction@@@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@W4INTERACT_METHOD@RefrInteraction@@@@U?$Allocator@U?$BSTScatterTableEntry@W4INTERACT_METHOD@RefrInteraction@@PEBU?$IBSTCreator@VRefrInteraction@@@@UBSTScatterTableDefaultKVStorage@@@@@?$BSTStaticHashMapBase@W4INTERACT_METHOD@RefrInteraction@@PEBU?$IBSTCreator@VRefrInteraction@@@@$01UBSTScatterTableDefaultHashPolicy@@@@$07@@@@IEBA_NAEBW4INTERACT_METHOD@RefrInteraction@@AEAPEBU?$IBSTCreator@VRefrInteraction@@@@@Z",
-"?BSTScatterTableKernel_GetAt@f4m_140f1e300@@YA_NPEAUTableHeader@1@PEAUTableEntry@1@IPEBIPEAPEAX@Z": "??$GetAt@PEBU?$IBSTCreator@VRefrInteraction@@@@@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@W4INTERACT_METHOD@RefrInteraction@@PEBU?$IBSTCreator@VRefrInteraction@@@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@W4INTERACT_METHOD@RefrInteraction@@@@U?$Allocator@U?$BSTScatterTableEntry@W4INTERACT_METHOD@RefrInteraction@@PEBU?$IBSTCreator@VRefrInteraction@@@@UBSTScatterTableDefaultKVStorage@@@@@?$BSTStaticHashMapBase@W4INTERACT_METHOD@RefrInteraction@@PEBU?$IBSTCreator@VRefrInteraction@@@@$01UBSTScatterTableDefaultHashPolicy@@@@$07@@@@QEBA_NPEBU?$BSTScatterTableEntry@W4INTERACT_METHOD@RefrInteraction@@PEBU?$IBSTCreator@VRefrInteraction@@@@UBSTScatterTableDefaultKVStorage@@@@IAEBW4INTERACT_METHOD@RefrInteraction@@AEAPEBU?$IBSTCreator@VRefrInteraction@@@@@Z",
-"?BSTScatterTableKernel_GetAt_2@HashTable@f4m_140f1e4a0@@QEBAPEAUTableEntry@2@PEAU32@IAEBI@Z": "?GetAt@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@W4INTERACT_METHOD@RefrInteraction@@PEBU?$IBSTCreator@VRefrInteraction@@@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@W4INTERACT_METHOD@RefrInteraction@@@@U?$Allocator@U?$BSTScatterTableEntry@W4INTERACT_METHOD@RefrInteraction@@PEBU?$IBSTCreator@VRefrInteraction@@@@UBSTScatterTableDefaultKVStorage@@@@@?$BSTStaticHashMapBase@W4INTERACT_METHOD@RefrInteraction@@PEBU?$IBSTCreator@VRefrInteraction@@@@$01UBSTScatterTableDefaultHashPolicy@@@@$07@@@@QEBAPEBU?$BSTScatterTableEntry@W4INTERACT_METHOD@RefrInteraction@@PEBU?$IBSTCreator@VRefrInteraction@@@@UBSTScatterTableDefaultKVStorage@@@@PEBU2@IAEBW4INTERACT_METHOD@RefrInteraction@@@Z",
 "?BSTSingletonImplicit_QInstance@f4m_140f1cb30@@YAAEAVBGSDefaultObjectManager@1@XZ": "?QInstance@?$BSTSingletonImplicit@VBGSDefaultObjectManager@@@@SAAEAVBGSDefaultObjectManager@@XZ",
 "?BSTSingletonImplicit_QInstance@f4m_140f1ce20@@YAAEAVBGSDefaultObjectManager@1@XZ": "?QInstance@?$BSTSingletonImplicit@VBGSDefaultObjectManager@@@@SAAEAVBGSDefaultObjectManager@@XZ",
 "?BSTSingletonImplicit_QInstance_2@f4m_140f1e450@@YAPEAVFactoryManager_140f1e450@1@XZ": "?QInstance@?$BSTSingletonImplicit@V?$BSTFactoryManager@W4INTERACT_METHOD@RefrInteraction@@U?$IBSTCreator@VRefrInteraction@@@@$01VBSTSingletonImplicit@@@@@@SAAEAV?$BSTFactoryManager@W4INTERACT_METHOD@RefrInteraction@@U?$IBSTCreator@VRefrInteraction@@@@$01VBSTSingletonImplicit@@@@XZ",
@@ -161,7 +196,6 @@
 "?SaveGame@RefrInteraction@f4m_140f1c7f0@@QEBAXPEAVBGSSaveFormBuffer@2@@Z": "?SaveGame@RefrInteraction@@QEBAXPEAVBGSSaveFormBuffer@@@Z",
 "?ScalarDeletingDestructor@f4m_140f1e3b0@@YAPEAXPEAVRefrInteraction@1@I@Z": "??_ERefrInteraction@@UEAAPEAXI@Z",
 "?ScalarDeletingDestructor@f4m_140f1e400@@YAPEAXPEAVSyncQueueObj@1@I@Z": "??_ESyncQueueObj@@UEAAPEAXI@Z",
-"?ScatterTableFindValue_140f1e5a0@f4m_140f1e5a0@@YAPEAXPEAUOwner_140f1e5a0@1@AEBI@Z": "?GetFactory@?$BSTFactoryManager@W4INTERACT_METHOD@RefrInteraction@@U?$IBSTCreator@VRefrInteraction@@@@$01VBSTSingletonImplicit@@@@QEAAPEBU?$IBSTCreator@VRefrInteraction@@@@AEBW4INTERACT_METHOD@RefrInteraction@@@Z",
 "?SetCurrentFurnitureToOccupied@AIProcess@f4m_140f1cb30@@QEAAXXZ": "?SetCurrentFurnitureToOccupied@AIProcess@@QEAAXXZ",
 "?SetFurniture@AIProcess@f4m_140f1cb30@@QEAAXAEAVActor@2@V?$BSPointerHandle@VTESObjectREFR@f4m_140f1cb30@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@@Z": "?SetFurniture@AIProcess@@QEAAXAEAVActor@@V?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@@Z",
 "?SetFurnitureMarkerID@AIProcess@f4m_140f1cb30@@QEAAXI@Z": "?SetFurnitureMarkerID@AIProcess@@QEAAXI@Z",
@@ -243,44 +277,5 @@
 "RefrInteraction_BeginInteractionHelper": "?BeginInteractionHelper@RefrInteraction@@AEAA_NAEAVTESActionData@@_N@Z",
 "TESObjectREFR_GetHandle": "?GetHandle@TESObjectREFR@@QEAA?AV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@XZ",
 "TESObjectREFR_GetInteractionExtra": "?GetInteractionExtra@TESObjectREFR@@QEBAPEAVExtraInteraction@@XZ"
-},
-"2": {
-"??Rlambda_e333792d86dc21fcea4eec1ed8ab9cd5@f4m_140f1dc80@@QEBA?AW4ForEachResult@BSContainer@1@V?$BSTSmartPointer@VRefrInteraction@f4m_140f1dc80@@@1@@Z": "<lambda_e333792d86dc21fcea4eec1ed8ab9cd5>::operator()",
-"?BSPointerHandleManager_HandleEntries@f4m_140f1c740@@3PAUEntry@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@f4m_140f1c740@@@1@A": "?HandleEntries@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1PAVEntry@1@A",
-"?BSPointerHandleManager_HandleEntries@f4m_140f1d730@@3PAUEntry@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@f4m_140f1d730@@@1@A": "?HandleEntries@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1PAVEntry@1@A",
-"?BSPointerHandleManager_HandleEntries@f4m_140f1dc80@@3PAVBSPointerHandleManagerEntry@1@A": "?HandleEntries@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1PAVEntry@1@A",
-"?BSReadWriteLock_LockForRead@f4m_140f1d170@@YAXPEAUBSReadLock@1@@Z": "?LockForRead@BSReadWriteLock@@QEAAXXZ",
-"?BSReadWriteLock_UnlockRead@f4m_140f1d170@@YAXPEAUBSReadLock@1@@Z": "?UnlockRead@BSReadWriteLock@@QEAAXXZ",
-"?BSUntypedPointerHandle_hNull@f4m_140f1d7b0@@3V?$BSUntypedPointerHandle@$0BF@$04@1@A": "?hNull@?$BSUntypedPointerHandle@$0BF@$04@@2V1@B",
-"?BaseExtraList_HasExtra@KeywordList@f4m_140f1d170@@QEAA_NE@Z": "?HasExtra@BaseExtraList@@QEBA_NE@Z",
-"?ClearHelper@RefrInteraction@f4m_140f1d7b0@@AEAAX_N@Z": "?ClearHelper@RefrInteraction@@AEAAX_N@Z",
-"?ClearHelper@RefrInteraction@f4m_140f1dc80@@AEAAX_N@Z": "?ClearHelper@RefrInteraction@@AEAAX_N@Z",
-"?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@f4m_140f1d7b0@@VHandleManager@2@@f4m_140f1d7b0@@SA_NAEBV?$BSPointerHandle@VActor@f4m_140f1d7b0@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@AEAV?$NiPointer@VActor@f4m_140f1d7b0@@@2@@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@VHandleManager@@@@SA_NAEBV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VActor@@@@@Z",
-"?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@f4m_140f1dc80@@VHandleManager@2@@f4m_140f1dc80@@SA_NAEBV?$BSPointerHandle@VActor@f4m_140f1dc80@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@AEAV?$NiPointer@VActor@f4m_140f1dc80@@@2@@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@VHandleManager@@@@SA_NAEBV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VActor@@@@@Z",
-"?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@f4m_140f1c740@@@f4m_140f1c740@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@f4m_140f1c740@@@2@AEAV?$NiPointer@VTESObjectREFR@@@2@@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
-"?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@f4m_140f1c960@@VHandleManager@2@@f4m_140f1c960@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@f4m_140f1c960@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@AEAV?$NiPointer@VTESObjectREFR@f4m_140f1c960@@@2@@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
-"?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@f4m_140f1d730@@VHandleManager@2@@f4m_140f1d730@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@f4m_140f1d730@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@AEAV?$NiPointer@VTESObjectREFR@f4m_140f1d730@@@2@@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
-"?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@f4m_140f1dc80@@VHandleManager@2@@f4m_140f1dc80@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@f4m_140f1dc80@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@AEAV?$NiPointer@VTESObjectREFR@f4m_140f1dc80@@@2@@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
-"?GetTargetAsActor@RefrInteraction@f4m_140f1c960@@QEBA_NAEAV?$NiPointer@VActor@f4m_140f1c960@@@2@@Z": "?GetTargetAsActor@RefrInteraction@@QEBA_NAEAV?$NiPointer@VActor@@@@@Z",
-"?GetTargetHas3D@RefrInteraction@f4m_140f1d730@@IEBA_NXZ": "?GetTargetHas3D@RefrInteraction@@IEBA_NXZ",
-"?GetWorldSpace@TESObjectREFR@f4m_140f1dc80@@QEBAPEAVTESWorldSpace@2@XZ": "?GetWorldSpace@TESObjectREFR@@QEBAPEAVTESWorldSpace@@XZ",
-"?IsInteractionTarget@RefrInteraction@f4m_140f1c740@@QEBA_NPEBVTESObjectREFR@@@Z": "?IsInteractionTarget@RefrInteraction@@QEBA_NPEBVTESObjectREFR@@@Z",
-"?QueueRemoveFromSkyCell@TaskQueueInterface@f4m_140f1dc80@@QEAAXV?$BSPointerHandle@VTESObjectREFR@f4m_140f1dc80@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@@Z": "?QueueRemoveFromSkyCell@TaskQueueInterface@@QEAAXV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@@Z",
-"?RefrInteraction_EndInteractionFinalize@KeywordActor@f4m_140f1d170@@QEAAXXZ": "?EndInteractionFinalize@RefrInteraction@@SAXAEAVTESObjectREFR@@@Z",
-"?SetInteraction@ExtraDataList@f4m_140f1d7b0@@QEAAXAEBV?$BSTSmartPointer@VRefrInteraction@f4m_140f1d7b0@@UBSTSmartPointerIntrusiveRefCount@2@@2@@Z": "?SetInteraction@ExtraDataList@@QEAAXAEBV?$BSTSmartPointer@VRefrInteraction@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
-"?TESObjectREFR_GetInteraction@KeywordActor@f4m_140f1d170@@QEAA_NPEAUNiPointer@2@@Z": "?GetInteraction@TESObjectREFR@@QEBA_NAEAV?$BSTSmartPointer@VRefrInteraction@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
-"?TESObjectREFR_pPlayerRefr@f4m_140f1dc80@@3PEAVTESObjectREFR@1@EA": "?pPlayerRefr@TESObjectREFR@@0PEAV1@EA",
-"?TaskQueueInterface_pInstance@f4m_140f1dc80@@3PEAVTaskQueueInterface@1@EA": "?pInstance@TaskQueueInterface@@0PEAV1@EA"
-},
-"3": {
-"?AIProcess_GetOccupiedFurniture@AIProcess@@QEBA?AV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@XZ": "?GetOccupiedFurniture@AIProcess@@QEBA?AV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@XZ",
-"?BSPointerHandleManager_HandleEntries@@3PAUHandleEntry@@A": "?HandleEntries@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1PAVEntry@1@A"
-},
-"4": {
-"?BeginInteractionFinalize@RefrInteraction@f4m_140f1d0d0@@SAXAEAVTESObjectREFR@2@@Z": "?BeginInteractionFinalize@RefrInteraction@@SAXAEAVTESObjectREFR@@@Z",
-"?GetInteraction@TESObjectREFR@f4m_140f1d0d0@@QEBA_NAEAV?$BSTSmartPointer@VRefrInteraction@f4m_140f1d0d0@@UBSTSmartPointerIntrusiveRefCount@2@@2@@Z": "?GetInteraction@TESObjectREFR@@QEBA_NAEAV?$BSTSmartPointer@VRefrInteraction@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
-"?HasExtra@BaseExtraList@f4m_140f1d0d0@@QEBA_NE@Z": "?HasExtra@BaseExtraList@@QEBA_NE@Z",
-"?LockForRead@BSReadWriteLock@f4m_140f1d0d0@@QEAAXXZ": "?LockForRead@BSReadWriteLock@@QEAAXXZ",
-"?UnlockRead@BSReadWriteLock@f4m_140f1d0d0@@QEAAXXZ": "?UnlockRead@BSReadWriteLock@@QEAAXXZ"
 }
 }

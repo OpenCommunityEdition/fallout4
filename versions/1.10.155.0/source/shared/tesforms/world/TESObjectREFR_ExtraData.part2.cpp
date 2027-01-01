@@ -5477,35 +5477,3 @@ Entry_1401cd540* Map_1401cd540_1404851a0::NiExtraDataContainer_GetOrCreate(const
     return result;
 }
 }   // namespace f4m_1404851a0
-
-// @f4 0x1429ce540
-// `dynamic initializer for 'iCalcLevelAdjustDown''   tesobjectrefr_extradata.cpp:131
-namespace f4m_1429ce550 {
-// src: PC_PDB_2019 0x1429ce550: iCalcLevelAdjustDown. One definition, two functions: its dynamic initializer 0x1429ce550 and its atexit
-// destructor 0x142b6aae0.
-SettingT<GameSettingCollection> iCalcLevelAdjustDown("iCalcLevelAdjustDown", 1);
-}   // namespace f4m_1429ce550
-
-// @f4 0x1429ce5a0
-// `dynamic initializer for 'iCalcLevelAdjustUp''   tesobjectrefr_extradata.cpp:132
-namespace f4m_1429ce5b0 {
-// src: PC_PDB_2019 0x1429ce5b0: iCalcLevelAdjustUp. One definition, two functions: its dynamic initializer 0x1429ce5b0 and its atexit
-// destructor 0x142b6ab20.
-SettingT<GameSettingCollection> iCalcLevelAdjustUp("iCalcLevelAdjustUp", 1);
-}   // namespace f4m_1429ce5b0
-
-// @f4 0x142b6aad0
-// `dynamic atexit destructor for 'iCalcLevelAdjustDown''
-namespace f4m_142b6aae0 {
-// src: PC_PDB_2019 0x1429ce550: iCalcLevelAdjustDown. One definition, two functions: its dynamic initializer 0x1429ce550 and its atexit
-// destructor 0x142b6aae0.
-SettingT<GameSettingCollection> iCalcLevelAdjustDown("iCalcLevelAdjustDown", 1);
-}   // namespace f4m_142b6aae0
-
-// @f4 0x142b6ab10
-// `dynamic atexit destructor for 'iCalcLevelAdjustUp''
-namespace f4m_142b6ab20 {
-// src: PC_PDB_2019 0x1429ce5b0: iCalcLevelAdjustUp. One definition, two functions: its dynamic initializer 0x1429ce5b0 and its atexit
-// destructor 0x142b6ab20.
-SettingT<GameSettingCollection> iCalcLevelAdjustUp("iCalcLevelAdjustUp", 1);
-}   // namespace f4m_142b6ab20

@@ -1,25 +1,23 @@
 {
-"1": {
+"2": {
+"?ComputeTargetAngle@BSPathingFaceTarget@f4m_14256a000@@QEBAXAEBUIMovementState@@AEAVNiPoint3@@@Z": "?ComputeTargetAngle@BSPathingFaceTarget@@QEBAXAEBUIMovementState@@AEAVNiPoint3@@@Z",
+"?IMovementQueryState_TypeString@f4m_14256a000@@3VBSFixedString@@B": "?TypeString@IMovementQueryState@@2VBSFixedString@@B",
+"?IMovementState_DenormalizeSpeed@f4m_14256a000@@YAMPEBUIMovementState@@M@Z": "?DenormalizeSpeed@IMovementState@@QEBAMM@Z",
+"?IMovementState_RequestedMoving@f4m_14256a000@@YA_NPEBUIMovementState@@@Z": "?RequestedMoving@IMovementState@@QEBA_NXZ",
+"?IsWithinTolerance@BSPathingFaceTarget@f4m_14256a000@@QEBA_NAEBUIMovementState@@@Z": "?IsWithinTolerance@BSPathingFaceTarget@@QEBA_NAEBUIMovementState@@@Z",
+"?Update@PathFollowerStateTurnToAngle@f4m_14256a000@@UEAA?AW4PATH_FOLLOWER_STATE_RESULT@IPathFollowerState@2@AEBUPathFollowerStateUpdateData@2@AEAVMovementPlannerAgentReturnDataSmallDelta@2@AEAUMovementTweenerAgentOutputData@2@@Z": "?Update@PathFollowerStateTurnToAngle@@UEAA?AW4PATH_FOLLOWER_STATE_RESULT@IPathFollowerState@@AEBUPathFollowerStateUpdateData@@AEAVMovementPlannerAgentReturnDataSmallDelta@@AEAUMovementTweenerAgentOutputData@@@Z"
+},
+"3": {
 "??0IPathFollowerState@f4m_142569f40@@QEAA@XZ": "??0IPathFollowerState@@QEAA@XZ",
 "??0PathFollowerStateTurnToAngle@f4m_142569f40@@QEAA@XZ": "??0PathFollowerStateTurnToAngle@@QEAA@XZ",
 "??_7PathFollowerStateTurnToAngle@f4m_142569f40@@6B@": "??_7PathFollowerStateTurnToAngle@@6B@",
 "??_7PathFollowerStateTurnToAngle@f4m_14256a240@@6B@": "??_7PathFollowerStateTurnToAngle@@6B@",
 "?BSPathingFaceTarget_Read@f4m_14256a1f0@@YAXPEAX@Z": "?Read@BSPathingFaceTarget@@QEAAXAEAVBSPathingStreamRead@@@Z",
-"?BSPathingFaceTarget_Read@f4m_14256a200@@YAXPEAX0@Z": "?Read@BSPathingFaceTarget@@QEAAXAEAVBSPathingStreamRead@@@Z",
-"?BSPathingFaceTarget_Read@f4m_14256a2a0@@YAXPEAX0@Z": "?Read@BSPathingFaceTarget@@QEAAXAEAVBSPathingStreamRead@@@Z",
 "?BSPathingFaceTarget_Write@f4m_14256a1e0@@YAXPEAX@Z": "?Write@BSPathingFaceTarget@@QEBAXAEAVBSPathingStreamWrite@@@Z",
-"?BSPathingFaceTarget_Write@f4m_14256a220@@YAXPEAX0@Z": "?Write@BSPathingFaceTarget@@QEBAXAEAVBSPathingStreamWrite@@@Z",
-"?BSPathingFaceTarget_Write@f4m_14256a2c0@@YAXPEAX0@Z": "?Write@BSPathingFaceTarget@@QEBAXAEAVBSPathingStreamWrite@@@Z",
-"?BSPathingStreamRead_Read@f4m_14256a200@@YA_NPEAD0@Z": "??$Read@UBSPathingFaceTarget@@@BSPathingStreamRead@@QEAA_NAEAUBSPathingFaceTarget@@@Z",
-"?BSPathingStreamWrite_Write@f4m_14256a220@@YA_NPEAD0@Z": "??$Write@UBSPathingFaceTarget@@@BSPathingStreamWrite@@QEAA_NAEBUBSPathingFaceTarget@@@Z",
-"?BSPathingStream_Trait_Read@f4m_14256a2a0@@YA_NPEAD0@Z": "?Read@?$Trait@UBSPathingFaceTarget@@@BSPathingStream@@SA_NAEAVBSPathingStreamRead@@AEAUBSPathingFaceTarget@@@Z",
-"?BSPathingStream_Trait_Write@f4m_14256a2c0@@YA_NPEAD0@Z": "?Write@?$Trait@UBSPathingFaceTarget@@@BSPathingStream@@SA_NAEAVBSPathingStreamWrite@@AEBUBSPathingFaceTarget@@@Z",
 "?DAT_1430369a8@f4m_142569fb0@@3QBDB": "??_7PathFollowerStateTurnToAngle@@6B@",
 "?DAT_1438cc980@f4m_14256a240@@3UMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_14256a240@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?DEG_15_f@f4m_142b40aa0@@3MA": "DEG_15",
 "?DEG_15_f@f4m_142b40ae0@@3MA": "DEG_15",
-"?DEG_1_f@f4m_142b40aa0@@3MA": "DEG_1",
 "?DEG_1_f@f4m_142b40b20@@3MA": "DEG_1",
 "?IPathFollowerState_dtor@f4m_142569fb0@@YAXPEAUDispatchObject142569fb0@1@@Z": "??1IPathFollowerState@@UEAA@XZ",
 "?IPathFollowerState_dtor@f4m_14256a240@@YAXPEAX@Z": "??1IPathFollowerState@@UEAA@XZ",
@@ -36,17 +34,7 @@
 "?PathFollowerStateTurnToAngle_scalar_deleting_destructor@PathFollowerStateTurnToAngle@f4m_14256a240@@QEAAPEAXI@Z": "??_EPathFollowerStateTurnToAngle@@UEAAPEAXI@Z",
 "?fMaxAngleToConsiderForwardC_f@f4m_142b40ae0@@3MA": "fMaxAngleToConsiderForwardC",
 "?fSmallAngleSpeedS_f@f4m_142b40b20@@3MA": "fSmallAngleSpeedS",
-"?init_DEG_15@f4m_142b40aa0@@YAXXZ": "`dynamic initializer for 'DEG_15''",
-"?init_DEG_1@f4m_142b40ac0@@YAXXZ": "`dynamic initializer for 'DEG_1''",
 "DEG_1_f": "DEG_1",
 "fSmallAngleS_f": "fSmallAngleS"
-},
-"2": {
-"?ComputeTargetAngle@BSPathingFaceTarget@f4m_14256a000@@QEBAXAEBUIMovementState@@AEAVNiPoint3@@@Z": "?ComputeTargetAngle@BSPathingFaceTarget@@QEBAXAEBUIMovementState@@AEAVNiPoint3@@@Z",
-"?IMovementQueryState_TypeString@f4m_14256a000@@3VBSFixedString@@B": "?TypeString@IMovementQueryState@@2VBSFixedString@@B",
-"?IMovementState_DenormalizeSpeed@f4m_14256a000@@YAMPEBUIMovementState@@M@Z": "?DenormalizeSpeed@IMovementState@@QEBAMM@Z",
-"?IMovementState_RequestedMoving@f4m_14256a000@@YA_NPEBUIMovementState@@@Z": "?RequestedMoving@IMovementState@@QEBA_NXZ",
-"?IsWithinTolerance@BSPathingFaceTarget@f4m_14256a000@@QEBA_NAEBUIMovementState@@@Z": "?IsWithinTolerance@BSPathingFaceTarget@@QEBA_NAEBUIMovementState@@@Z",
-"?Update@PathFollowerStateTurnToAngle@f4m_14256a000@@UEAA?AW4PATH_FOLLOWER_STATE_RESULT@IPathFollowerState@2@AEBUPathFollowerStateUpdateData@2@AEAVMovementPlannerAgentReturnDataSmallDelta@2@AEAUMovementTweenerAgentOutputData@2@@Z": "?Update@PathFollowerStateTurnToAngle@@UEAA?AW4PATH_FOLLOWER_STATE_RESULT@IPathFollowerState@@AEBUPathFollowerStateUpdateData@@AEAVMovementPlannerAgentReturnDataSmallDelta@@AEAUMovementTweenerAgentOutputData@@@Z"
 }
 }

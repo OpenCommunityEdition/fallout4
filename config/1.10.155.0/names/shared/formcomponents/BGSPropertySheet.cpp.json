@@ -1,11 +1,9 @@
 {
-"1": {
+"2": {
 "??_7BGSPropertySheet@f4m_140054f70@@6B@": "??_7BGSPropertySheet@@6B@",
 "??_7BaseFormComponent@f4m_140054f70@@6B@": "??_7BaseFormComponent@@6B@",
 "?BGSPropertySheet_ClearDataComponent@f4m_140054db0@@YAXPEAUObject@1@@Z": "?ClearDataComponent@BGSPropertySheet@@UEAAXXZ",
 "?BGSPropertySheet_CopyComponent@f4m_140054dc0@@YAXPEAUObj@1@0@Z": "?CopyComponent@BGSPropertySheet@@UEAAXPEAVBaseFormComponent@@PEAVTESForm@@@Z",
-"?BGSPropertySheet_CopyComponent_2@f4m_140054fe0@@YAXXZ": "?CopyComponent@BGSPropertySheet@@UEAAXPEAVBaseFormComponent@@@Z",
-"?BGSPropertySheet_GetFormComponentType@f4m_140054ff0@@YAIPEBVBGSPropertySheet@1@@Z": "?GetFormComponentType@BGSPropertySheet@@UEBAIXZ",
 "?BGSPropertySheet_GetPropertyValue@f4m_140054d70@@YAMPEAD@Z": "?GetPropertyValue@BGSPropertySheet@@QEBAMAEBVActorValueInfo@@@Z",
 "?BGSPropertySheet_InitComponent@f4m_140054e70@@YAXPEAUObject@1@@Z": "?InitComponent@BGSPropertySheet@@UEAAXPEAVTESForm@@@Z",
 "?BGSPropertySheet_InitializeDataComponent@f4m_140054da0@@YAXXZ": "?InitializeDataComponent@BGSPropertySheet@@UEAAXXZ",

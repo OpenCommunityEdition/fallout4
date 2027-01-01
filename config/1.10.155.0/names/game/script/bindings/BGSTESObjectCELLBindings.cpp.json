@@ -1,5 +1,58 @@
 {
-"1": {
+"2": {
+"??0?$NativeFunction1@VTESObjectCELL@f4m_1413f90a0@@XPEAVTESFaction@2@@BSScript@f4m_1413f90a0@@QEAA@PEBD0P6AXPEAVIVirtualMachine@12@IPEAVTESObjectCELL@2@PEAVTESFaction@2@@ZAEBV?$BSTSmartPointer@VIVirtualMachine@BSScript@f4m_1413f90a0@@UBSTSmartPointerIntrusiveRefCount@3@@2@@Z": "??0?$NativeFunction1@VTESObjectCELL@@XPEAVTESFaction@@@BSScript@@QEAA@PEBD0P6AXPEAVIVirtualMachine@1@IPEAVTESObjectCELL@@PEAVTESFaction@@@ZAEBV?$BSTSmartPointer@VIVirtualMachine@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+"??0NativeFunctionBase@NF_util@BSScript@f4m_1413f90a0@@IEAA@PEBD0_NI@Z": "??0NativeFunctionBase@NF_util@BSScript@@IEAA@PEBD0_NI@Z",
+"??0TypeInfo@BSScript@f4m_1413f90a0@@QEAA@AEBV?$BSTSmartPointer@VObjectTypeInfo@BSScript@f4m_1413f90a0@@UBSTSmartPointerIntrusiveRefCount@3@@2@_N@Z": "??0TypeInfo@BSScript@@QEAA@AEBV?$BSTSmartPointer@VObjectTypeInfo@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@_N@Z",
+"??_7?$NativeFunction1@VTESObjectCELL@f4m_1413f90a0@@XPEAVTESFaction@2@@BSScript@f4m_1413f90a0@@6B@": "??_7?$NativeFunction1@VTESObjectCELL@@XPEAVTESFaction@@@BSScript@@6B@",
+"?BSScript_Internal_CreateVarFromValue@f4m_1413f9970@@YAPEAXPEAX00@Z": "BSScript::Internal::CreateVarFromValue<TESFaction>",
+"?BSScript_Internal_CreateVarFromValue_2@f4m_1413f9a10@@YAPEAXPEAX00@Z": "BSScript::Internal::CreateVarFromValue<TESNPC>",
+"?BSScript_NativeFunction1_ctor@ScriptNativeFunction1_1413f91a0@f4m_1413f91a0@@QEAAPEAU12@PEBD0PEAXPEAPEAUScriptVirtualMachine_1413f91a0@2@@Z": "??0?$NativeFunction1@VTESObjectCELL@@XPEAVTESNPC@@@BSScript@@QEAA@PEBD0P6AXPEAVIVirtualMachine@1@IPEAVTESObjectCELL@@PEAVTESNPC@@@ZAEBV?$BSTSmartPointer@VIVirtualMachine@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+"?BSScript_TypeInfo_ctor@f4m_1413f91a0@@YA?AUScriptTypeInfo_1413f91a0@1@PEAX_N@Z": "??0TypeInfo@BSScript@@QEAA@AEBV?$BSTSmartPointer@VObjectTypeInfo@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@_N@Z",
+"?BSScript_TypeTraits_ExtractFromVariable@f4m_1413f9970@@YAPEAVActor@1@AEBUVariable_14139e0e0@1@AEAUIVirtualMachine_14139e0e0@1@@Z": "?ExtractFromVariable@?$TypeTraits@PEAVTESObjectCELL@@@BSScript@@SAPEAVTESObjectCELL@@AEBVVariable@2@AEAVIVirtualMachine@2@@Z",
+"?BSScript_TypeTraits_ExtractFromVariable@f4m_1413f9a10@@YAPEAVActor@1@AEBUVariable_14139e0e0@1@AEAUIVirtualMachine_14139e0e0@1@@Z": "?ExtractFromVariable@?$TypeTraits@PEAVTESObjectCELL@@@BSScript@@SAPEAVTESObjectCELL@@AEBVVariable@2@AEAVIVirtualMachine@2@@Z",
+"?BSScript_Variable_Cleanup@f4m_1413f9970@@YAXPEAUVariable@1@@Z": "?Cleanup@Variable@BSScript@@AEAAXXZ",
+"?BSScript_Variable_Cleanup@f4m_1413f9a10@@YAXPEAUVariable@1@@Z": "?Cleanup@Variable@BSScript@@AEAAXXZ",
+"?BindScriptObject_1413f8740@f4m_1413f8740@@YAPEAU_1413f8740_Variable@1@PEAU21@PEAXPEAU_1413f8740_VM@1@@Z": "BSScript::Internal::CreateVarFromValue<TESNPC>",
+"?BindScriptObject_1413f8970@f4m_1413f8970@@YAPEAU_1413f8970_Variable@1@PEAU21@PEAXPEAU_1413f8970_VM@1@@Z": "BSScript::Internal::CreateVarFromValue<TESFaction>",
+"?DAT_142da66c8@f4m_1413f91a0@@3PEBXEB": "??_7?$NativeFunction1@VTESObjectCELL@@XPEAVTESNPC@@@BSScript@@6B@",
+"?NF_util_NativeFunctionBase_ctor@ScriptNativeFunctionBase_1413f91a0@f4m_1413f91a0@@QEAAPEAU12@PEBD0_NI@Z": "??0NativeFunctionBase@NF_util@BSScript@@IEAA@PEBD0_NI@Z",
+"?NativeFunction0_StubHandler_CallStub@f4m_1413f9970@@YA_NAEAUVariable_1413f9970@1@P6APEAUReturn_1413f9970@1@PEAUIVirtualMachine_1413f9970@1@IPEAUSelf_1413f9970@1@@ZPEAUVirtualMachine_1413f9970@1@I0@Z": "?CallStub@?$StubHandler@PEAVTESFaction@@$0A@UDummyStruct@?$NativeFunction0@VTESObjectCELL@@PEAVTESFaction@@@BSScript@@@?$NativeFunction0@VTESObjectCELL@@PEAVTESFaction@@@BSScript@@SA_NAEAVVariable@3@P6APEAVTESFaction@@PEAVIVirtualMachine@3@IPEAVTESObjectCELL@@@ZPEAVVirtualMachine@Internal@3@I0@Z",
+"?NativeFunction0_StubHandler_CallStub_2@f4m_1413f9a10@@YA_NAEAUVariable_1413f9a10@1@P6APEAUReturn_1413f9a10@1@PEAUIVirtualMachine_1413f9a10@1@IPEAUSelf_1413f9a10@1@@ZPEAUVirtualMachine_1413f9a10@1@I0@Z": "?CallStub@?$StubHandler@PEAVTESNPC@@$0A@UDummyStruct@?$NativeFunction0@VTESObjectCELL@@PEAVTESNPC@@@BSScript@@@?$NativeFunction0@VTESObjectCELL@@PEAVTESNPC@@@BSScript@@SA_NAEAVVariable@3@P6APEAVTESNPC@@PEAVIVirtualMachine@3@IPEAVTESObjectCELL@@@ZPEAVVirtualMachine@Internal@3@I0@Z",
+"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
+"?etMemContextS@f4m_1413f91a0@@3HA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
+"BSFixedString_QString": "?QString@BSFixedString@@QEBAPEBDXZ",
+"BSScript_Internal_BindCObject": "BSScript::Internal::BindCObject<TESNPC>",
+"BSScript_Internal_BindCObject_2": "BSScript::Internal::BindCObject<TESFaction>",
+"BSScript_Object_DecRef": "?DecRef@Object@BSScript@@QEAAIXZ",
+"BSScript_Object_dtor": "??1Object@BSScript@@QEAA@XZ",
+"BSScript_TypeInfo_GetObjectTypeInfo": "?GetObjectTypeInfo@TypeInfo@BSScript@@QEBAPEAVObjectTypeInfo@2@XZ",
+"BSScript_TypeInfo_ctor": "??0TypeInfo@BSScript@@QEAA@AEBV?$BSTSmartPointer@VObjectTypeInfo@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@_N@Z",
+"BSScript_TypeInfo_ctor_2": "??0TypeInfo@BSScript@@QEAA@PEAVObjectTypeInfo@1@_N@Z",
+"BSScript_Variable_Cleanup": "?Cleanup@Variable@BSScript@@AEAAXXZ",
+"BSScript_Variable_FromObject": "?FromObject@Variable@BSScript@@QEAAXAEBV?$BSTSmartPointer@VObject@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
+},
+"3": {
+"?GameScript_mem_Cell_SetFogPlanes@f4m_1413f7d20@@YAXPEAXM0MM@Z": "?mem_Cell_SetFogPlanes@?A0x14a9e900@GameScript@@YAXPEAVIVirtualMachine@BSScript@@IPEAVTESObjectCELL@@MM@Z",
+"TESObjectCELL_SetDataFogFarPlane": "?SetDataFogFarPlane@TESObjectCELL@@QEAAXM@Z",
+"TESObjectCELL_SetDataFogNearPlane": "?SetDataFogNearPlane@TESObjectCELL@@QEAAXM@Z"
+},
+"4": {
+"??0?$NativeFunction0@VTESObjectCELL@@PEAVTESFaction@@@BSScript@@QEAA@AEBVBSFixedString@@0P6APEAVTESFaction@@PEAVTESObjectCELL@@@ZAEAPEAVIVirtualMachine@1@@Z": "??0?$NativeFunction0@VTESObjectCELL@@PEAVTESFaction@@@BSScript@@QEAA@PEBD0P6APEAVTESFaction@@PEAVIVirtualMachine@1@IPEAVTESObjectCELL@@@ZAEBV?$BSTSmartPointer@VIVirtualMachine@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+"?BSScript_TypeInfo_ctor@BSScript@@YAPEAVTypeInfo@1@PEAV21@AEBV?$BSTSmartPointer@VObjectTypeInfo@BSScript@@@1@_N@Z": "??0TypeInfo@BSScript@@QEAA@AEBV?$BSTSmartPointer@VObjectTypeInfo@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@_N@Z",
+"?NF_util_NativeFunctionBase_ctor@NF_util@BSScript@@YAXPEAXAEBVBSFixedString@@1_NI@Z": "??0NativeFunctionBase@NF_util@BSScript@@IEAA@PEBD0_NI@Z",
+"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+},
+"5": {
+"??0?$NativeFunction0@VTESObjectCELL@@PEAVTESNPC@@@BSScript@@QEAA@AEBVBSFixedString@@0P6APEAVTESNPC@@PEAVTESObjectCELL@@@ZAEAPEAVIVirtualMachine@1@@Z": "??0?$NativeFunction0@VTESObjectCELL@@PEAVTESNPC@@@BSScript@@QEAA@PEBD0P6APEAVTESNPC@@PEAVIVirtualMachine@1@IPEAVTESObjectCELL@@@ZAEBV?$BSTSmartPointer@VIVirtualMachine@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+"?BSScript_TypeInfo_ctor@BSScript@@YAPEAVTypeInfo@1@PEAV21@AEBV?$BSTSmartPointer@VObjectTypeInfo@BSScript@@@1@_N@Z": "??0TypeInfo@BSScript@@QEAA@AEBV?$BSTSmartPointer@VObjectTypeInfo@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@_N@Z",
+"?NF_util_NativeFunctionBase_ctor@NF_util@BSScript@@YAXPEAXAEBVBSFixedString@@1_NI@Z": "??0NativeFunctionBase@NF_util@BSScript@@IEAA@PEBD0_NI@Z",
+"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+},
+"6": {
 "?BSFixedString_ctor@f4m_142adb700@@YAXPEAVBSFixedString@1@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
 "?BSFixedString_ctor@f4m_142adb730@@YAXPEAX0@Z": "??0BSFixedString@@QEAA@PEBD@Z",
 "?BSFixedString_ctor@f4m_142adb760@@YAXPEAVBSFixedString@1@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
@@ -326,58 +379,5 @@
 "TESObjectCELL_SetDataFogFar": "?SetDataFogFar@TESObjectCELL@@QEAAXI@Z",
 "TESObjectCELL_SetDataFogNear": "?SetDataFogNear@TESObjectCELL@@QEAAXI@Z",
 "atexit_f": "atexit"
-},
-"2": {
-"??0?$NativeFunction1@VTESObjectCELL@f4m_1413f90a0@@XPEAVTESFaction@2@@BSScript@f4m_1413f90a0@@QEAA@PEBD0P6AXPEAVIVirtualMachine@12@IPEAVTESObjectCELL@2@PEAVTESFaction@2@@ZAEBV?$BSTSmartPointer@VIVirtualMachine@BSScript@f4m_1413f90a0@@UBSTSmartPointerIntrusiveRefCount@3@@2@@Z": "??0?$NativeFunction1@VTESObjectCELL@@XPEAVTESFaction@@@BSScript@@QEAA@PEBD0P6AXPEAVIVirtualMachine@1@IPEAVTESObjectCELL@@PEAVTESFaction@@@ZAEBV?$BSTSmartPointer@VIVirtualMachine@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
-"??0NativeFunctionBase@NF_util@BSScript@f4m_1413f90a0@@IEAA@PEBD0_NI@Z": "??0NativeFunctionBase@NF_util@BSScript@@IEAA@PEBD0_NI@Z",
-"??0TypeInfo@BSScript@f4m_1413f90a0@@QEAA@AEBV?$BSTSmartPointer@VObjectTypeInfo@BSScript@f4m_1413f90a0@@UBSTSmartPointerIntrusiveRefCount@3@@2@_N@Z": "??0TypeInfo@BSScript@@QEAA@AEBV?$BSTSmartPointer@VObjectTypeInfo@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@_N@Z",
-"??_7?$NativeFunction1@VTESObjectCELL@f4m_1413f90a0@@XPEAVTESFaction@2@@BSScript@f4m_1413f90a0@@6B@": "??_7?$NativeFunction1@VTESObjectCELL@@XPEAVTESFaction@@@BSScript@@6B@",
-"?BSScript_Internal_CreateVarFromValue@f4m_1413f9970@@YAPEAXPEAX00@Z": "BSScript::Internal::CreateVarFromValue<TESFaction>",
-"?BSScript_Internal_CreateVarFromValue_2@f4m_1413f9a10@@YAPEAXPEAX00@Z": "BSScript::Internal::CreateVarFromValue<TESNPC>",
-"?BSScript_NativeFunction1_ctor@ScriptNativeFunction1_1413f91a0@f4m_1413f91a0@@QEAAPEAU12@PEBD0PEAXPEAPEAUScriptVirtualMachine_1413f91a0@2@@Z": "??0?$NativeFunction1@VTESObjectCELL@@XPEAVTESNPC@@@BSScript@@QEAA@PEBD0P6AXPEAVIVirtualMachine@1@IPEAVTESObjectCELL@@PEAVTESNPC@@@ZAEBV?$BSTSmartPointer@VIVirtualMachine@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
-"?BSScript_TypeInfo_ctor@f4m_1413f91a0@@YA?AUScriptTypeInfo_1413f91a0@1@PEAX_N@Z": "??0TypeInfo@BSScript@@QEAA@AEBV?$BSTSmartPointer@VObjectTypeInfo@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@_N@Z",
-"?BSScript_TypeTraits_ExtractFromVariable@f4m_1413f9970@@YAPEAVActor@1@AEBUVariable_14139e0e0@1@AEAUIVirtualMachine_14139e0e0@1@@Z": "?ExtractFromVariable@?$TypeTraits@PEAVTESObjectCELL@@@BSScript@@SAPEAVTESObjectCELL@@AEBVVariable@2@AEAVIVirtualMachine@2@@Z",
-"?BSScript_TypeTraits_ExtractFromVariable@f4m_1413f9a10@@YAPEAVActor@1@AEBUVariable_14139e0e0@1@AEAUIVirtualMachine_14139e0e0@1@@Z": "?ExtractFromVariable@?$TypeTraits@PEAVTESObjectCELL@@@BSScript@@SAPEAVTESObjectCELL@@AEBVVariable@2@AEAVIVirtualMachine@2@@Z",
-"?BSScript_Variable_Cleanup@f4m_1413f9970@@YAXPEAUVariable@1@@Z": "?Cleanup@Variable@BSScript@@AEAAXXZ",
-"?BSScript_Variable_Cleanup@f4m_1413f9a10@@YAXPEAUVariable@1@@Z": "?Cleanup@Variable@BSScript@@AEAAXXZ",
-"?BindScriptObject_1413f8740@f4m_1413f8740@@YAPEAU_1413f8740_Variable@1@PEAU21@PEAXPEAU_1413f8740_VM@1@@Z": "BSScript::Internal::CreateVarFromValue<TESNPC>",
-"?BindScriptObject_1413f8970@f4m_1413f8970@@YAPEAU_1413f8970_Variable@1@PEAU21@PEAXPEAU_1413f8970_VM@1@@Z": "BSScript::Internal::CreateVarFromValue<TESFaction>",
-"?DAT_142da66c8@f4m_1413f91a0@@3PEBXEB": "??_7?$NativeFunction1@VTESObjectCELL@@XPEAVTESNPC@@@BSScript@@6B@",
-"?NF_util_NativeFunctionBase_ctor@ScriptNativeFunctionBase_1413f91a0@f4m_1413f91a0@@QEAAPEAU12@PEBD0_NI@Z": "??0NativeFunctionBase@NF_util@BSScript@@IEAA@PEBD0_NI@Z",
-"?NativeFunction0_StubHandler_CallStub@f4m_1413f9970@@YA_NAEAUVariable_1413f9970@1@P6APEAUReturn_1413f9970@1@PEAUIVirtualMachine_1413f9970@1@IPEAUSelf_1413f9970@1@@ZPEAUVirtualMachine_1413f9970@1@I0@Z": "?CallStub@?$StubHandler@PEAVTESFaction@@$0A@UDummyStruct@?$NativeFunction0@VTESObjectCELL@@PEAVTESFaction@@@BSScript@@@?$NativeFunction0@VTESObjectCELL@@PEAVTESFaction@@@BSScript@@SA_NAEAVVariable@3@P6APEAVTESFaction@@PEAVIVirtualMachine@3@IPEAVTESObjectCELL@@@ZPEAVVirtualMachine@Internal@3@I0@Z",
-"?NativeFunction0_StubHandler_CallStub_2@f4m_1413f9a10@@YA_NAEAUVariable_1413f9a10@1@P6APEAUReturn_1413f9a10@1@PEAUIVirtualMachine_1413f9a10@1@IPEAUSelf_1413f9a10@1@@ZPEAUVirtualMachine_1413f9a10@1@I0@Z": "?CallStub@?$StubHandler@PEAVTESNPC@@$0A@UDummyStruct@?$NativeFunction0@VTESObjectCELL@@PEAVTESNPC@@@BSScript@@@?$NativeFunction0@VTESObjectCELL@@PEAVTESNPC@@@BSScript@@SA_NAEAVVariable@3@P6APEAVTESNPC@@PEAVIVirtualMachine@3@IPEAVTESObjectCELL@@@ZPEAVVirtualMachine@Internal@3@I0@Z",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?etMemContextS@f4m_1413f91a0@@3HA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"BSFixedString_QString": "?QString@BSFixedString@@QEBAPEBDXZ",
-"BSScript_Internal_BindCObject": "BSScript::Internal::BindCObject<TESNPC>",
-"BSScript_Internal_BindCObject_2": "BSScript::Internal::BindCObject<TESFaction>",
-"BSScript_Object_DecRef": "?DecRef@Object@BSScript@@QEAAIXZ",
-"BSScript_Object_dtor": "??1Object@BSScript@@QEAA@XZ",
-"BSScript_TypeInfo_GetObjectTypeInfo": "?GetObjectTypeInfo@TypeInfo@BSScript@@QEBAPEAVObjectTypeInfo@2@XZ",
-"BSScript_TypeInfo_ctor": "??0TypeInfo@BSScript@@QEAA@AEBV?$BSTSmartPointer@VObjectTypeInfo@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@_N@Z",
-"BSScript_TypeInfo_ctor_2": "??0TypeInfo@BSScript@@QEAA@PEAVObjectTypeInfo@1@_N@Z",
-"BSScript_Variable_Cleanup": "?Cleanup@Variable@BSScript@@AEAAXXZ",
-"BSScript_Variable_FromObject": "?FromObject@Variable@BSScript@@QEAAXAEBV?$BSTSmartPointer@VObject@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
-"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
-},
-"3": {
-"?GameScript_mem_Cell_SetFogPlanes@f4m_1413f7d20@@YAXPEAXM0MM@Z": "?mem_Cell_SetFogPlanes@?A0x14a9e900@GameScript@@YAXPEAVIVirtualMachine@BSScript@@IPEAVTESObjectCELL@@MM@Z",
-"TESObjectCELL_SetDataFogFarPlane": "?SetDataFogFarPlane@TESObjectCELL@@QEAAXM@Z",
-"TESObjectCELL_SetDataFogNearPlane": "?SetDataFogNearPlane@TESObjectCELL@@QEAAXM@Z"
-},
-"4": {
-"??0?$NativeFunction0@VTESObjectCELL@@PEAVTESFaction@@@BSScript@@QEAA@AEBVBSFixedString@@0P6APEAVTESFaction@@PEAVTESObjectCELL@@@ZAEAPEAVIVirtualMachine@1@@Z": "??0?$NativeFunction0@VTESObjectCELL@@PEAVTESFaction@@@BSScript@@QEAA@PEBD0P6APEAVTESFaction@@PEAVIVirtualMachine@1@IPEAVTESObjectCELL@@@ZAEBV?$BSTSmartPointer@VIVirtualMachine@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
-"?BSScript_TypeInfo_ctor@BSScript@@YAPEAVTypeInfo@1@PEAV21@AEBV?$BSTSmartPointer@VObjectTypeInfo@BSScript@@@1@_N@Z": "??0TypeInfo@BSScript@@QEAA@AEBV?$BSTSmartPointer@VObjectTypeInfo@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@_N@Z",
-"?NF_util_NativeFunctionBase_ctor@NF_util@BSScript@@YAXPEAXAEBVBSFixedString@@1_NI@Z": "??0NativeFunctionBase@NF_util@BSScript@@IEAA@PEBD0_NI@Z",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
-"5": {
-"??0?$NativeFunction0@VTESObjectCELL@@PEAVTESNPC@@@BSScript@@QEAA@AEBVBSFixedString@@0P6APEAVTESNPC@@PEAVTESObjectCELL@@@ZAEAPEAVIVirtualMachine@1@@Z": "??0?$NativeFunction0@VTESObjectCELL@@PEAVTESNPC@@@BSScript@@QEAA@PEBD0P6APEAVTESNPC@@PEAVIVirtualMachine@1@IPEAVTESObjectCELL@@@ZAEBV?$BSTSmartPointer@VIVirtualMachine@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
-"?BSScript_TypeInfo_ctor@BSScript@@YAPEAVTypeInfo@1@PEAV21@AEBV?$BSTSmartPointer@VObjectTypeInfo@BSScript@@@1@_N@Z": "??0TypeInfo@BSScript@@QEAA@AEBV?$BSTSmartPointer@VObjectTypeInfo@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@_N@Z",
-"?NF_util_NativeFunctionBase_ctor@NF_util@BSScript@@YAXPEAXAEBVBSFixedString@@1_NI@Z": "??0NativeFunctionBase@NF_util@BSScript@@IEAA@PEBD0_NI@Z",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 }
 }

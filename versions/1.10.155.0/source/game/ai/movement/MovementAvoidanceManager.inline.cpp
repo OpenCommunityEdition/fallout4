@@ -1,0 +1,48 @@
+// The inline functions and templates of headers that the original's compiler wrote out for MovementAvoidanceManager.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) MovementAvoidancePriority;
+
+#include "bscore/bsscraparray.h"
+#include "bscore/bstarray.h"
+#include "bscore/bstsingleton.h"
+#include "bscore/bsttuple.h"
+#include "bspathfinding/imovementavoidancemanager.h"
+#include "bspathfinding/movementavoidancepriority.h"
+#include "game/ai/movement/movementavoidancemanager.h"
+
+template BSScrapArray<BSTTuple<IMovementAvoidanceManager::AvoidanceData, float>>::BSScrapArray<BSTTuple<IMovementAvoidanceManager::AvoidanceData, float>>();
+template BSScrapArray<IMovementAvoidanceManager::AvoidanceData>::BSScrapArray(unsigned int);
+template BSTArray<BSTTuple<IMovementAvoidanceManager::AvoidanceData, float>, BSScrapArrayAllocator>::BSTArray<BSTTuple<IMovementAvoidanceManager::AvoidanceData, float>, BSScrapArrayAllocator>();
+template BSTArray<IMovementAvoidanceManager::AvoidanceData, BSScrapArrayAllocator>::BSTArray(unsigned int);
+template BSTArray<IMovementAvoidanceManager::AvoidanceData, BSTArrayHeapAllocator>::BSTArray<IMovementAvoidanceManager::AvoidanceData, BSTArrayHeapAllocator>();
+template BSTArrayConstIterator<IMovementAvoidanceManager::AvoidanceData>::BSTArrayConstIterator(IMovementAvoidanceManager::AvoidanceData const *);
+template BSTSingletonExplicit<IMovementAvoidanceManager>::BSTSingletonExplicit<IMovementAvoidanceManager>();
+template BSTSingletonSDM<MovementAvoidanceManager, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM<MovementAvoidanceManager, BSTSingletonSDMOpStaticBuffer>();
+template BSTSingletonSDMBase<BSTSDMTraits<MovementAvoidanceManager, BSTSingletonSDMOpStaticBuffer<MovementAvoidanceManager>>>::BSTSingletonSDMBase<BSTSDMTraits<MovementAvoidanceManager, BSTSingletonSDMOpStaticBuffer<MovementAvoidanceManager>>>();
+template BSTSingletonSDMOpStaticBuffer<MovementAvoidanceManager>::BSTSingletonSDMOpStaticBuffer<MovementAvoidanceManager>();
+template TupleUtils::SecondObjectSortingFunctor<IMovementAvoidanceManager::AvoidanceData, float>::SecondObjectSortingFunctor<IMovementAvoidanceManager::AvoidanceData, float>();
+template BSTArrayConstIterator<IMovementAvoidanceManager::AvoidanceData>::~BSTArrayConstIterator<IMovementAvoidanceManager::AvoidanceData>();
+template BSTSingletonExplicit<IMovementAvoidanceManager>::~BSTSingletonExplicit<IMovementAvoidanceManager>();
+template BSTSingletonSDM<MovementAvoidanceManager, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM<MovementAvoidanceManager, BSTSingletonSDMOpStaticBuffer>();
+template BSTSingletonSDMBase<BSTSDMTraits<MovementAvoidanceManager, BSTSingletonSDMOpStaticBuffer<MovementAvoidanceManager>>>::~BSTSingletonSDMBase<BSTSDMTraits<MovementAvoidanceManager, BSTSingletonSDMOpStaticBuffer<MovementAvoidanceManager>>>();
+template BSTSingletonSDMOpStaticBuffer<MovementAvoidanceManager>::~BSTSingletonSDMOpStaticBuffer<MovementAvoidanceManager>();
+template bool BSTArrayConstIterator<IMovementAvoidanceManager::AvoidanceData>::operator!=(BSTArrayConstIterator<IMovementAvoidanceManager::AvoidanceData> const &) const;
+template BSTTuple<IMovementAvoidanceManager::AvoidanceData, float> & BSTArray<BSTTuple<IMovementAvoidanceManager::AvoidanceData, float>, BSScrapArrayAllocator>::operator[](unsigned int);
+template IMovementAvoidanceManager::AvoidanceData & BSTArray<IMovementAvoidanceManager::AvoidanceData, BSScrapArrayAllocator>::operator[](unsigned int);
+template IMovementAvoidanceManager::AvoidanceData & BSTArray<IMovementAvoidanceManager::AvoidanceData, BSTArrayHeapAllocator>::operator[](unsigned int);
+template IMovementAvoidanceManager::AvoidanceData const & BSTArray<IMovementAvoidanceManager::AvoidanceData, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template IMovementAvoidanceManager::AvoidanceData const & BSTArrayConstIterator<IMovementAvoidanceManager::AvoidanceData>::operator*() const;
+template BSTArrayConstIterator<IMovementAvoidanceManager::AvoidanceData> & BSTArrayConstIterator<IMovementAvoidanceManager::AvoidanceData>::operator++();
+template int TupleUtils::SecondObjectSortingFunctor<IMovementAvoidanceManager::AvoidanceData, float>::operator()(BSTTuple<IMovementAvoidanceManager::AvoidanceData, float> const &, BSTTuple<IMovementAvoidanceManager::AvoidanceData, float> const &) const;
+template unsigned int BSTArray<BSTTuple<IMovementAvoidanceManager::AvoidanceData, float>, BSScrapArrayAllocator>::AddUninitialized();
+template unsigned int BSTArray<IMovementAvoidanceManager::AvoidanceData, BSScrapArrayAllocator>::AddUninitialized();
+template unsigned int BSTArray<IMovementAvoidanceManager::AvoidanceData, BSTArrayHeapAllocator>::AddUninitialized();
+template bool BSTArray<IMovementAvoidanceManager::AvoidanceData, BSScrapArrayAllocator>::InitialReserve(unsigned int);
+template unsigned int BSTArray<IMovementAvoidanceManager::AvoidanceData, BSTArrayHeapAllocator>::QAllocSize() const;
+template IMovementAvoidanceManager & BSTSingletonExplicit<IMovementAvoidanceManager>::QInstance();
+template IMovementAvoidanceManager *& BSTSingletonExplicit<IMovementAvoidanceManager>::QinstancePtr();
+template bool BSTArray<BSTTuple<IMovementAvoidanceManager::AvoidanceData, float>, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
+template bool BSTArray<IMovementAvoidanceManager::AvoidanceData, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
+template void BSTArray<BSTTuple<IMovementAvoidanceManager::AvoidanceData, float>, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
+template BSTArrayConstIterator<IMovementAvoidanceManager::AvoidanceData> BSTArray<IMovementAvoidanceManager::AvoidanceData, BSScrapArrayAllocator>::begin() const;
+template BSTArrayConstIterator<IMovementAvoidanceManager::AvoidanceData> BSTArray<IMovementAvoidanceManager::AvoidanceData, BSScrapArrayAllocator>::end() const;

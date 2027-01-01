@@ -1,14 +1,12 @@
 {
-"1": {
+"2": {
 "?cleanupLoadedObjecthkaBone_f@f4m_141a6a460@@YAXXZ": "cleanupLoadedObjecthkaBone",
 "?finishLoadedObjecthkaBone_f@f4m_141a6a440@@YAXPEAX@Z": "finishLoadedObjecthkaBone",
 "?hkClassInit_hkaBone@f4m_142ae80a0@@YAXXZ": "`dynamic initializer for 'hkaBoneClass''",
 "?hkClass_ctor@f4m_142ae80a0@@YAXPEAVhkClass@1@PEBDPEBV21@HPEBQEBV21@HPEBVhkClassEnum@1@HPEBVhkClassMember@1@HPEBXPEBVhkCustomAttributes@1@II@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkStringPtr_ctor@f4m_141a6a440@@YAXPEAX@Z": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hkStringPtr_ctor@f4m_141a6a470@@YAXPEAX@Z": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hkStringPtr_dtor@f4m_141a6a460@@YAXXZ": "??1hkStringPtr@@QEAA@XZ",
 "?hkaBoneClass_Members@f4m_142ae80a0@@3QBVhkClassMember@1@B": "hkaBoneClass_Members",
-"?hkaBoneClass_f@f4m_142ae80a0@@3VhkClass@1@A": "?hkaBoneClass@@3VhkClass@@B",
-"?hkaBone_ctor@f4m_141a6a470@@YAPEAXPEAX@Z": "??0hkaBone@@QEAA@VhkFinishLoadedObjectFlag@@@Z"
+"?hkaBoneClass_f@f4m_142ae80a0@@3VhkClass@1@A": "?hkaBoneClass@@3VhkClass@@B"
 }
 }

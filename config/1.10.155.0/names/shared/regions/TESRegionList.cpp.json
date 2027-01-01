@@ -1,5 +1,13 @@
 {
-"1": {
+"2": {
+"??1List_FUN_140292ec0@f4m_140292230@@QEAA@XZ": "??1?$BSSimpleList@PEAVTESRegion@@@@QEAA@XZ",
+"??1TESRegionList@f4m_140292230@@UEAA@XZ": "??1TESRegionList@@UEAA@XZ",
+"??_7TESRegionList@f4m_140292230@@6B@": "??_7TESRegionList@@6B@",
+"?TESRegionList_Clear@TESRegionList@f4m_140292230@@QEAAXXZ": "?Clear@TESRegionList@@QEAAXXZ",
+"?TESRegionList_iOwnLists@f4m_140292230@@3IA": "?iOwnLists@TESRegionList@@0IA",
+"?TESRegionList_pCachedData@f4m_140292230@@3PAUCachePair@1@A": "?pCachedData@TESRegionList@@0PAUCachedData@1@A"
+},
+"3": {
 "??0TESRegionList@f4m_140292180@@QEAA@_N@Z": "??0TESRegionList@@QEAA@_N@Z",
 "??_7TESRegionList@f4m_140292180@@6B@": "??_7TESRegionList@@6B@",
 "??_7TESRegionList@f4m_140292930@@6B@": "??_7TESRegionList@@6B@",
@@ -84,13 +92,5 @@
 "MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "TESRegionList_Find_2": "?Find@TESRegionList@@QEAAPEAVTESRegion@@PEBD@Z"
-},
-"2": {
-"??1List_FUN_140292ec0@f4m_140292230@@QEAA@XZ": "??1?$BSSimpleList@PEAVTESRegion@@@@QEAA@XZ",
-"??1TESRegionList@f4m_140292230@@UEAA@XZ": "??1TESRegionList@@UEAA@XZ",
-"??_7TESRegionList@f4m_140292230@@6B@": "??_7TESRegionList@@6B@",
-"?TESRegionList_Clear@TESRegionList@f4m_140292230@@QEAAXXZ": "?Clear@TESRegionList@@QEAAXXZ",
-"?TESRegionList_iOwnLists@f4m_140292230@@3IA": "?iOwnLists@TESRegionList@@0IA",
-"?TESRegionList_pCachedData@f4m_140292230@@3PAUCachePair@1@A": "?pCachedData@TESRegionList@@0PAUCachedData@1@A"
 }
 }

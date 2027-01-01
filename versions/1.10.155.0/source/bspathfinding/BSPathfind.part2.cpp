@@ -1554,11 +1554,3 @@ bool GatherOpenEdges_f(BSNavmesh* apNavmesh, unsigned short ausTri, int aiEdge, 
 	return bOpen;
 }
 }   // namespace f4m_14249b410
-
-// @f4 0x142c01fc0
-// `dynamic atexit destructor for 'fTangentMagnitudeForPathEndpoints''
-namespace f4m_142c01fd0 {
-// src: PC_PDB_2019 0x142b38b10: fTangentMagnitudeForPathEndpoints. One definition, two functions: its dynamic initializer 0x142b38b10 and its atexit
-// destructor 0x142c01fd0.
-SettingT<INISettingCollection> fTangentMagnitudeForPathEndpoints("fTangentMagnitudeForPathEndpoints:Pathfinding", 1.0f);
-}   // namespace f4m_142c01fd0

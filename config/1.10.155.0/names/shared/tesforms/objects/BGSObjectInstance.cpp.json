@@ -1,5 +1,11 @@
 {
-"1": {
+"2": {
+"?BSPointerHandleManager_HandleEntries@f4m_1402f7c70@@3PAUEntry@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@f4m_1402f7c70@@@1@A": "?HandleEntries@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1PAVEntry@1@A",
+"?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@f4m_1402f7c70@@VHandleManager@2@@f4m_1402f7c70@@SA_NAEAV?$BSPointerHandle@VTESObjectREFR@f4m_1402f7c70@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@AEAV?$NiPointer@VTESObjectREFR@f4m_1402f7c70@@@2@@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@@@@SA_NAEAV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+"?SaveGame@BGSObjectInstance@f4m_1402f7c70@@QEBAXPEAVBGSSaveGameBuffer@2@PEAVTESObjectREFR@2@_N@Z": "?SaveGame@BGSObjectInstance@@QEBAXPEAVBGSSaveGameBuffer@@PEAVTESObjectREFR@@_N@Z",
+"?SaveGame@BGSObjectInstance@f4m_1402f7c70@@QEBAXPEAVBGSSaveGameBuffer@2@V?$BSPointerHandle@VTESObjectREFR@f4m_1402f7c70@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@@Z": "?SaveGame@BGSObjectInstance@@QEBAXPEAVBGSSaveGameBuffer@@V?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@@Z"
+},
+"4": {
 "??0FUN_1402f7bf0_Ref@f4m_1402f7bf0@@QEAA@AEBU01@@Z": "??0BGSObjectInstance@@QEAA@AEBV0@@Z",
 "?BGSLoadFormData_GetReference@f4m_1402f8100@@YA_KPEAX@Z": "?GetReference@BGSLoadFormData@@QEAAPEAVTESObjectREFR@@XZ",
 "?BGSObjectInstance_LoadGame@HandleUser@f4m_1402f7cf0@@QEAAXPEAXPEBURefHandle@2@@Z": "?LoadGame@BGSObjectInstance@@QEAAXPEAVBGSLoadGameBuffer@@V?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@@Z",
@@ -41,11 +47,5 @@
 "?lambda_56461a60_op_call@f4m_1402f8330@@YA_NPEAX0@Z": "<lambda_56461a606ca0827db1d763b41dfac8e7>::operator()",
 "?lambda_9ed78441_op_call@f4m_1402f8150@@YA_NAEBIAEBQEAX@Z": "<lambda_9ed7844123936958b109346d33be5498>::operator()",
 "DAT_1458cd038": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPathing@@U?$BSTSingletonSDMOpStaticBuffer@VPathing@@@@@@@@CAAEAPEAVPathing@@XZ@4PEAV3@EA"
-},
-"2": {
-"?BSPointerHandleManager_HandleEntries@f4m_1402f7c70@@3PAUEntry@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@f4m_1402f7c70@@@1@A": "?HandleEntries@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1PAVEntry@1@A",
-"?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@f4m_1402f7c70@@VHandleManager@2@@f4m_1402f7c70@@SA_NAEAV?$BSPointerHandle@VTESObjectREFR@f4m_1402f7c70@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@AEAV?$NiPointer@VTESObjectREFR@f4m_1402f7c70@@@2@@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@@@@SA_NAEAV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
-"?SaveGame@BGSObjectInstance@f4m_1402f7c70@@QEBAXPEAVBGSSaveGameBuffer@2@PEAVTESObjectREFR@2@_N@Z": "?SaveGame@BGSObjectInstance@@QEBAXPEAVBGSSaveGameBuffer@@PEAVTESObjectREFR@@_N@Z",
-"?SaveGame@BGSObjectInstance@f4m_1402f7c70@@QEBAXPEAVBGSSaveGameBuffer@2@V?$BSPointerHandle@VTESObjectREFR@f4m_1402f7c70@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@@Z": "?SaveGame@BGSObjectInstance@@QEBAXPEAVBGSSaveGameBuffer@@V?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@@Z"
 }
 }

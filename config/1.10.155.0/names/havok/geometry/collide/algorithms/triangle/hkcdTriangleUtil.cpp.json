@@ -1,17 +1,17 @@
 {
-"1": {
-"?DAT_143828480@f4m_1416a2c50@@3VhkVector4f@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x30",
-"?DAT_143828680@f4m_1416a2c50@@3VhkVector4f@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x230",
-"?calcBarycentricCoordinates@hkcdTriangleUtil@f4m_1416a2c50@@YAXAEBVhkVector4f@@000AEAV3@@Z": "?calcBarycentricCoordinates@hkcdTriangleUtil@@YAXAEBVhkVector4f@@000AEAV2@@Z",
-"?clipWithPlane@hkcdTriangleUtil@f4m_1416a31f0@@YAHAEBVhkVector4f@@000AEBVhkSimdFloat32@@QEAV3@@Z": "?clipWithPlane@hkcdTriangleUtil@@YAHAEBVhkVector4f@@000AEBVhkSimdFloat32@@QEAV2@@Z",
-"?hkMath_hkSse_floatTwo@f4m_1416a2c50@@3T__m128@@B": "?hkSse_floatTwo@hkMath@@3QBHB",
-"?hkVector4Comparison_maskToFirstIndex_f@f4m_1416a2c50@@3QBEB": "?hkVector4Comparison_maskToFirstIndex@@3QBEB"
-},
 "2": {
 "?calcBarycentricCoordinatesDeprecated@hkcdTriangleUtil@f4m_1416a2f20@@YAXAEBVhkVector4f@@000AEAV3@@Z": "?calcBarycentricCoordinatesDeprecated@hkcdTriangleUtil@@YAXAEBVhkVector4f@@000AEAV2@@Z",
 "?checkForFlatConvexQuad@hkcdTriangleUtil@f4m_1416a3450@@YAIAEBVhkVector4f@@000M@Z": "?checkForFlatConvexQuad@hkcdTriangleUtil@@YAIAEBVhkVector4f@@000M@Z"
 },
 "3": {
 "?isDegenerate@hkcdTriangleUtil@f4m_1416a2a20@@YAIAEBVhkVector4f@@00AEBVhkSimdFloat32@@@Z": "?isDegenerate@hkcdTriangleUtil@@YAIAEBVhkVector4f@@00AEBVhkSimdFloat32@@@Z"
+},
+"4": {
+"?DAT_143828480@f4m_1416a2c50@@3VhkVector4f@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x30",
+"?DAT_143828680@f4m_1416a2c50@@3VhkVector4f@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x230",
+"?calcBarycentricCoordinates@hkcdTriangleUtil@f4m_1416a2c50@@YAXAEBVhkVector4f@@000AEAV3@@Z": "?calcBarycentricCoordinates@hkcdTriangleUtil@@YAXAEBVhkVector4f@@000AEAV2@@Z",
+"?clipWithPlane@hkcdTriangleUtil@f4m_1416a31f0@@YAHAEBVhkVector4f@@000AEBVhkSimdFloat32@@QEAV3@@Z": "?clipWithPlane@hkcdTriangleUtil@@YAHAEBVhkVector4f@@000AEBVhkSimdFloat32@@QEAV2@@Z",
+"?hkMath_hkSse_floatTwo@f4m_1416a2c50@@3T__m128@@B": "?hkSse_floatTwo@hkMath@@3QBHB",
+"?hkVector4Comparison_maskToFirstIndex_f@f4m_1416a2c50@@3QBEB": "?hkVector4Comparison_maskToFirstIndex@@3QBEB"
 }
 }

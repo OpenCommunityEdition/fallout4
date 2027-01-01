@@ -991,19 +991,3 @@ void ChainExplosion::LaunchProjectile() {
   }
 }
 }   // namespace f4m_140d20ef0
-
-// @f4 0x142a9ec50
-// `dynamic initializer for 'bChainExplosionDebug''   chainexplosion.cpp:151
-namespace f4m_142a9ec60 {
-// src: PC_PDB_2019 0x142a9ec60: bChainExplosionDebug. One definition, two functions: its dynamic initializer 0x142a9ec60 and its atexit
-// destructor 0x142bd94a0.
-SettingT<INISettingCollection> bChainExplosionDebug("bChainExplosionDebug:Combat", false);
-}   // namespace f4m_142a9ec60
-
-// @f4 0x142bd9490
-// `dynamic atexit destructor for 'bChainExplosionDebug''
-namespace f4m_142bd94a0 {
-// src: PC_PDB_2019 0x142a9ec60: bChainExplosionDebug. One definition, two functions: its dynamic initializer 0x142a9ec60 and its atexit
-// destructor 0x142bd94a0.
-SettingT<INISettingCollection> bChainExplosionDebug("bChainExplosionDebug:Combat", false);
-}   // namespace f4m_142bd94a0

@@ -1,5 +1,12 @@
 {
-"1": {
+"2": {
+"??0TESRegionObjectList@f4m_14028f280@@QEAA@_N@Z": "??0TESRegionObjectList@@QEAA@_N@Z",
+"?BlendInto@TESRegionDataObjects@f4m_14028f280@@UEAAXPEBVTESRegionData@2@I@Z": "?BlendInto@TESRegionDataObjects@@UEAAXPEBVTESRegionData@@I@Z",
+"?Clear@TESRegionObjectList@f4m_14028f280@@QEAAXXZ": "?Clear@TESRegionObjectList@@QEAAXXZ",
+"?Copy@TESRegionObjectList@f4m_14028f280@@QEAAPEAV12@PEAV12@@Z": "?Copy@TESRegionObjectList@@QEAAPEAV1@PEAV1@@Z",
+"?TESRegionData_SetPriority@f4m_14028f280@@YA_NPEAVTESRegionData@1@E@Z": "?SetPriority@TESRegionData@@QEAA_NE@Z"
+},
+"3": {
 "??0TESRegionDataObjects@f4m_14028eaa0@@QEAA@XZ": "??0TESRegionDataObjects@@QEAA@XZ",
 "??0TESRegionData_TESRegionData_ctor_2@f4m_14028f1a0@@QEAA@AEBV01@@Z": "??0TESRegionData@@QEAA@AEBV0@@Z",
 "??2TESRegionData_TESRegionData_ctor_2@f4m_14028f1a0@@SAPEAX_K@Z": "??0TESRegionData@@QEAA@AEBV0@@Z",
@@ -51,10 +58,6 @@
 "?TESFile_GetTESChunk@TESFile@f4m_14028ec70@@QEAA?AW4ChunkID@2@XZ": "?GetTESChunk@TESFile@@QEAA?AW4CHUNK_ID@@XZ",
 "?TESFile_GetTESChunk@TESFile@f4m_14028ef10@@QEAA?AW4ChunkID@2@XZ": "?GetTESChunk@TESFile@@QEAA?AW4CHUNK_ID@@XZ",
 "?TESRegionDataObjects_Copy@TESRegionDataObjects@f4m_14028f1a0@@QEBAPEAVTESRegionData_TESRegionData_ctor_2@2@XZ": "?Copy@TESRegionDataObjects@@UEBAPEAVTESRegionData@@XZ",
-"?TESRegionDataObjects_GetGeneratedObjects@f4m_14028f670@@YAIPEAUUnkObject@1@@Z": "?GetGeneratedObjects@TESRegionDataObjects@@UEAA_NXZ",
-"?TESRegionDataObjects_GetID@f4m_14028f680@@YAIPEBVTESRegionDataObjects@1@@Z": "?GetID@TESRegionDataObjects@@UEBA?AW4REGION_DATA_ID@@XZ",
-"?TESRegionDataObjects_GetObjectList@f4m_14028f690@@YA_KPEBUObject_14028f690@1@@Z": "?GetObjectList@TESRegionDataObjects@@UEAAPEAVTESRegionObjectList@@XZ",
-"?TESRegionDataObjects_SetGeneratedObjects@f4m_14028f6a0@@YAXPEAUOwner_14028f6a0@1@_N@Z": "?SetGeneratedObjects@TESRegionDataObjects@@UEAAX_N@Z",
 "?TESRegionDataObjects_Validate@f4m_14028f4e0@@YA_NPEBVTESRegionDataObjects@1@@Z": "?Validate@TESRegionDataObjects@@UEBA_NXZ",
 "?TESRegionDataObjects_ctor_2@f4m_14028eb80@@YAPEAVTESRegionDataObjects@1@PEAV21@PEAUSource@1@@Z": "??0TESRegionDataObjects@@QEAA@AEBVTESRegionData@@@Z",
 "?TESRegionDataObjects_dtor@f4m_14028ec30@@YAXPEAUObject@1@@Z": "??1TESRegionDataObjects@@UEAA@XZ",
@@ -77,12 +80,5 @@
 "TESRegionDataObjects_ctor": "??0TESRegionDataObjects@@QEAA@AEBV0@@Z",
 "TESRegionData_ctor_2": "??0TESRegionData@@QEAA@AEBV0@@Z",
 "TESRegionObjectList_Copy": "?Copy@TESRegionObjectList@@QEAAPEAV1@PEAV1@@Z"
-},
-"2": {
-"??0TESRegionObjectList@f4m_14028f280@@QEAA@_N@Z": "??0TESRegionObjectList@@QEAA@_N@Z",
-"?BlendInto@TESRegionDataObjects@f4m_14028f280@@UEAAXPEBVTESRegionData@2@I@Z": "?BlendInto@TESRegionDataObjects@@UEAAXPEBVTESRegionData@@I@Z",
-"?Clear@TESRegionObjectList@f4m_14028f280@@QEAAXXZ": "?Clear@TESRegionObjectList@@QEAAXXZ",
-"?Copy@TESRegionObjectList@f4m_14028f280@@QEAAPEAV12@PEAV12@@Z": "?Copy@TESRegionObjectList@@QEAAPEAV1@PEAV1@@Z",
-"?TESRegionData_SetPriority@f4m_14028f280@@YA_NPEAVTESRegionData@1@E@Z": "?SetPriority@TESRegionData@@QEAA_NE@Z"
 }
 }

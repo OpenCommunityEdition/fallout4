@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?BSCompanionThread_Close@f4m_141b09ca0@@YAXPEAUS@1@@Z": "?Close@BSCompanionThread@@QEAAXXZ",
 "?BSCompanionThread_Start@f4m_141b09c80@@YAPEAXPEAX00PEBD@Z": "?Start@BSCompanionThread@@QEAAXP6AIPEAX@Z0PEBD@Z",
 "?BSCompanionThread_ThreadProc@Object_141b09d30@f4m_141b09d30@@QEAAXXZ": "?ThreadProc@BSCompanionThread@@EEAAIXZ",

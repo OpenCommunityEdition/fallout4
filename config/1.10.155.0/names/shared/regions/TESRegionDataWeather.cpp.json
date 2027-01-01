@@ -1,18 +1,18 @@
 {
-"1": {
+"2": {
+"?BlendInto@TESRegionDataWeather@f4m_140290b10@@UEAAXPEBVTESRegionData@2@I@Z": "?BlendInto@TESRegionDataWeather@@UEAAXPEBVTESRegionData@@I@Z",
+"?CopyComponent@TESWeatherList@f4m_140290b10@@QEAAXPEBV12@_N@Z": "?CopyComponent@TESWeatherList@@QEAAXPEBV1@_N@Z",
+"?TESRegionData_SetPriority@f4m_140290b10@@YA_NPEAVTESRegionData@1@E@Z": "?SetPriority@TESRegionData@@QEAA_NE@Z"
+},
+"3": {
 "??_7TESRegionDataWeather@f4m_140290930@@6B@": "??_7TESRegionDataWeather@@6B@",
-"??_7TESRegionDataWeather@f4m_140290cc0@@6B@": "??_7TESRegionDataWeather@@6B@",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?DAT_142c6a358@f4m_140290900@@3PAPEAXA": "??_7TESRegionDataWeather@@6B@",
 "?DAT_142c6a358@f4m_140290990@@3PAEA": "??_7TESRegionDataWeather@@6B@",
 "?DAT_142c6a358@f4m_140290a30@@3PAPEAXA": "??_7TESRegionDataWeather@@6B@",
 "?DAT_1438cc980@f4m_140290a30@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cc980@f4m_140290cc0@@3UMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_140290a30@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?DAT_1438cce00@f4m_140290cc0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_Deallocate@f4m_140290cc0@@YAXPEAUMemoryManager@1@PEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_140290a30@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?MemoryManager_UpdateInitState@f4m_140290cc0@@YAXPEAUMemoryManager@1@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?TESRegionDataWeather_Copy@f4m_140290a30@@YAPEAUResult1@1@PEAUObject@1@@Z": "?Copy@TESRegionDataWeather@@UEBAPEAVTESRegionData@@XZ",
 "?TESRegionDataWeather_GetID@f4m_140290a20@@YAIPEBVTESRegionDataWeather@1@@Z": "?GetID@TESRegionDataWeather@@UEBA?AW4REGION_DATA_ID@@XZ",
 "?TESRegionDataWeather_LoadRegionDataWeather@f4m_140290a10@@YAXPEAUObject@1@@Z": "?LoadRegionDataWeather@TESRegionDataWeather@@UEAAXPEAVTESFile@@PEAVTESRegion@@@Z",
@@ -20,13 +20,10 @@
 "?TESRegionDataWeather_ctor@f4m_140290900@@YAPEAUObject@1@PEAU21@@Z": "??0TESRegionDataWeather@@QEAA@XZ",
 "?TESRegionDataWeather_ctor_2@TESRegionDataWeather@f4m_140290930@@QEAAPEAV12@AEBV12@@Z": "??0TESRegionDataWeather@@QEAA@AEBV0@@Z",
 "?TESRegionDataWeather_ctor_3@f4m_140290990@@YA_K_K0@Z": "??0TESRegionDataWeather@@QEAA@AEBVTESRegionData@@@Z",
-"?TESRegionDataWeather_dtor@f4m_140290c90@@YAXPEAX@Z": "??1TESRegionDataWeather@@UEAA@XZ",
-"?TESRegionDataWeather_scalar_deleting_destructor@f4m_140290cc0@@YAPEAVTESRegionDataWeather@1@PEAV21@I@Z": "??_ETESRegionDataWeather@@UEAAPEAXI@Z",
 "?TESRegionData_ctor@f4m_140290900@@YAXPEAUObject@1@@Z": "??0TESRegionData@@QEAA@XZ",
 "?TESRegionData_ctor_2@f4m_140290930@@YAXPEAVRegionData@1@AEBV21@@Z": "??0TESRegionData@@QEAA@AEBV0@@Z",
 "?TESRegionData_ctor_2@f4m_140290990@@YA_KXZ": "??0TESRegionData@@QEAA@AEBV0@@Z",
 "?TESRegionData_ctor_2@f4m_140290a30@@YAXPEAUResult1@1@PEAUObject@1@@Z": "??0TESRegionData@@QEAA@AEBV0@@Z",
-"?TESRegionData_dtor@f4m_140290cc0@@YAXPEAVTESRegionDataWeather@1@@Z": "??1TESRegionData@@UEAA@XZ",
 "?TESWeatherList_CopyComponent@f4m_140290930@@YAXPEAUWeatherList@1@AEBU21@I@Z": "?CopyComponent@TESWeatherList@@QEAAXPEBV1@_N@Z",
 "?TESWeatherList_CopyComponent@f4m_140290990@@YA_K_K0I@Z": "?CopyComponent@TESWeatherList@@QEAAXPEBV1@_N@Z",
 "?TESWeatherList_CopyComponent@f4m_140290a30@@YAXPEAX0I@Z": "?CopyComponent@TESWeatherList@@QEAAXPEBV1@_N@Z",
@@ -35,15 +32,9 @@
 "?TESWeatherList_ctor@f4m_140290930@@YAXPEAUWeatherList@1@@Z": "??0TESWeatherList@@QEAA@XZ",
 "?TESWeatherList_ctor@f4m_140290990@@YA_K_K@Z": "??0TESWeatherList@@QEAA@XZ",
 "?TESWeatherList_ctor@f4m_140290a30@@YAXPEAX@Z": "??0TESWeatherList@@QEAA@XZ",
-"?TESWeatherList_dtor@f4m_140290cc0@@YAXPEAURegionWeatherList@1@@Z": "??1TESWeatherList@@QEAA@XZ",
 "DAT_142c6a358": "??_7TESRegionDataWeather@@6B@",
 "TESRegionDataWeather_Blend": "?Blend@TESRegionDataWeather@@UEBAPEAVTESRegionData@@PEBV2@@Z",
 "TESRegionData_dtor": "??1TESRegionData@@UEAA@XZ",
 "TESWeatherList_dtor": "??1TESWeatherList@@QEAA@XZ"
-},
-"2": {
-"?BlendInto@TESRegionDataWeather@f4m_140290b10@@UEAAXPEBVTESRegionData@2@I@Z": "?BlendInto@TESRegionDataWeather@@UEAAXPEBVTESRegionData@@I@Z",
-"?CopyComponent@TESWeatherList@f4m_140290b10@@QEAAXPEBV12@_N@Z": "?CopyComponent@TESWeatherList@@QEAAXPEBV1@_N@Z",
-"?TESRegionData_SetPriority@f4m_140290b10@@YA_NPEAVTESRegionData@1@E@Z": "?SetPriority@TESRegionData@@QEAA_NE@Z"
 }
 }

@@ -749,19 +749,3 @@ bool CombatEventSource_NotifyInternal(CallbackTable* table, void* argument)
     return called;
 }
 }   // namespace f4m_1411e9e30
-
-// @f4 0x142ac0430
-// `dynamic initializer for 'bCombatPathSmoothing''   combatpathbuilder.cpp:42
-namespace f4m_142ac0440 {
-// src: PC_PDB_2019 0x142ac0440: bCombatPathSmoothing. One definition, two functions: its dynamic initializer 0x142ac0440 and its atexit
-// destructor 0x142bed8d0.
-SettingT<INISettingCollection> bCombatPathSmoothing("bCombatPathSmoothing:Combat", true);
-}   // namespace f4m_142ac0440
-
-// @f4 0x142bed8c0
-// `dynamic atexit destructor for 'bCombatPathSmoothing''
-namespace f4m_142bed8d0 {
-// src: PC_PDB_2019 0x142ac0440: bCombatPathSmoothing. One definition, two functions: its dynamic initializer 0x142ac0440 and its atexit
-// destructor 0x142bed8d0.
-SettingT<INISettingCollection> bCombatPathSmoothing("bCombatPathSmoothing:Combat", true);
-}   // namespace f4m_142bed8d0

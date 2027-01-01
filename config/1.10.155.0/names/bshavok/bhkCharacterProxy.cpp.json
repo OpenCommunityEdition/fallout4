@@ -1,5 +1,11 @@
 {
-"1": {
+"2": {
+"??0hknpCharacterProxy@f4m_141e1cf30@@QEAA@AEBUhknpCharacterProxyCinfo@1@@Z": "??0hknpCharacterProxy@@QEAA@AEBUhknpCharacterProxyCinfo@@@Z",
+"??_7hknpBSCharacterProxy@f4m_141e1cf30@@6B@": "??_7hknpBSCharacterProxy@@6B@",
+"?Init@bhkCharacterProxy@f4m_141e1cf30@@QEAAXAEBUhknpCharacterProxyCinfo@2@@Z": "?Init@bhkCharacterProxy@@QEAAXAEBUhknpCharacterProxyCinfo@@@Z",
+"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+},
+"3": {
 "??1bhkCharacterProxy@f4m_141e1ce60@@UEAA@XZ": "??1bhkCharacterProxy@@UEAA@XZ",
 "??_7NiRefObject@f4m_141e1ce60@@6B@": "??_7NiRefObject@@6B@",
 "??_7bhkCharacterProxy@f4m_141e1ce60@@6B@": "??_7bhkCharacterProxy@@6B@",
@@ -41,11 +47,5 @@
 "?vBS2HkScaleSC_f@f4m_142b14d20@@3MA": "vBS2HkScaleSC",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hknpBSCharacterProxy_dtor": "??1hknpBSCharacterProxy@@UEAA@XZ"
-},
-"2": {
-"??0hknpCharacterProxy@f4m_141e1cf30@@QEAA@AEBUhknpCharacterProxyCinfo@1@@Z": "??0hknpCharacterProxy@@QEAA@AEBUhknpCharacterProxyCinfo@@@Z",
-"??_7hknpBSCharacterProxy@f4m_141e1cf30@@6B@": "??_7hknpBSCharacterProxy@@6B@",
-"?Init@bhkCharacterProxy@f4m_141e1cf30@@QEAAXAEBUhknpCharacterProxyCinfo@2@@Z": "?Init@bhkCharacterProxy@@QEAAXAEBUhknpCharacterProxyCinfo@@@Z",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 }
 }

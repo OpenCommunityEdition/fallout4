@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?Scaleform_System_Destroy@f4m_142040910@@YAXXZ": "?Destroy@System@Scaleform@@SAXXZ",
 "?Scaleform_System_HasMemoryLeaks@f4m_142040910@@3_NA": "?HasMemoryLeaks@System@Scaleform@@2_NA",
 "?Scaleform_System_Init@f4m_142040960@@YAXPEAXPEAUObject@1@@Z": "?Init@System@Scaleform@@SAXAEBUHeapDesc@MemoryHeap@2@PEAVSysAllocBase@2@@Z",

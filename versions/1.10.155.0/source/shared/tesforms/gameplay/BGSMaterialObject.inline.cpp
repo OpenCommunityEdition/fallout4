@@ -1,0 +1,53 @@
+// The inline functions and templates of headers that the original's compiler wrote out for BGSMaterialObject.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) NiStream;
+
+#include "bscore/bstarray.h"
+#include "bsmain/bsmaterialobject.h"
+#include "gamebryo/corelibs/nimain/nialphaproperty.h"
+#include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/niproperty.h"
+#include "gamebryo/corelibs/nimain/nishadeproperty.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nimain/nitcollection.h"
+#include "gamebryo/corelibs/nimain/nitlargearray.h"
+#include "shared/fileio/tesdatahandler.h"
+#include "shared/fileio/tesfile.h"
+#include "shared/formcomponents/tesform.h"
+#include "shared/formcomponents/tesformdef.h"
+#include "shared/tesforms/gameplay/bgsmaterialobject.h"
+#include "shared/tesforms/objects/tesobjectdef.h"
+
+template unsigned int BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>::Add<NiAlphaProperty *>(NiAlphaProperty *);
+template unsigned int BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>::Add<NiShadeProperty *>(NiShadeProperty *);
+template void BSTArray<BGSMaterialObject::FILE_DATA, BSTArrayHeapAllocator>::ConstructItems<BGSMaterialObject::FILE_DATA const &>(unsigned int, unsigned int, BGSMaterialObject::FILE_DATA const &);
+template void BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>::ConstructItems<NiPointer<NiProperty> const &>(unsigned int, unsigned int, NiPointer<NiProperty> const &);
+template void BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>::ConstructItems<NiAlphaProperty *>(unsigned int, unsigned int, NiAlphaProperty *);
+template void BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>::ConstructItems<NiShadeProperty *>(unsigned int, unsigned int, NiShadeProperty *);
+template void TESDataHandler::ForEachFormOfType<BGSMaterialObject::PropertyFreeFunc>(ENUM_FORM_ID, BGSMaterialObject::PropertyFreeFunc &);
+template bool TESFile::GetChunkDataStruct<BSMaterialObject::DIRECTIONAL_DATA>(BSMaterialObject::DIRECTIONAL_DATA &);
+template BSTArray<BGSMaterialObject::FILE_DATA, BSTArrayHeapAllocator>::BSTArray<BGSMaterialObject::FILE_DATA, BSTArrayHeapAllocator>();
+template BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>::BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>();
+template ConcreteFormFactory<BGSMaterialObject, 130>::ConcreteFormFactory(char const *);
+template ConcreteObjectFormFactory<BGSMaterialObject, 130, 85, 4>::ConcreteObjectFormFactory(char const *);
+template NiPointer<NiProperty>::NiPointer(NiPointer<NiProperty> const &);
+template NiPointer<NiProperty>::NiPointer(NiProperty *);
+template BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>::~BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>();
+template ConcreteFormFactory<BGSMaterialObject, 130>::~ConcreteFormFactory<BGSMaterialObject, 130>();
+template ConcreteObjectFormFactory<BGSMaterialObject, 130, 85, 4>::~ConcreteObjectFormFactory<BGSMaterialObject, 130, 85, 4>();
+template NiPointer<NiProperty>::~NiPointer<NiProperty>();
+template BGSMaterialObject::FILE_DATA & BSTArray<BGSMaterialObject::FILE_DATA, BSTArrayHeapAllocator>::operator[](unsigned int);
+template unsigned int BSTArray<BGSMaterialObject::FILE_DATA, BSTArrayHeapAllocator>::Add(BGSMaterialObject::FILE_DATA const &);
+template unsigned int BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>::Add(NiPointer<NiProperty> const &);
+template unsigned int BSTArray<BGSMaterialObject::FILE_DATA, BSTArrayHeapAllocator>::AddUninitialized();
+template unsigned int BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>::AddUninitialized();
+template void BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>::Clear(bool);
+template TESForm * ConcreteFormFactory<BGSMaterialObject, 130>::Create();
+template void BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template NiPointer<NiObject> const & NiTLargeArray<NiPointer<NiObject>, NiTNewInterface<NiPointer<NiObject>>>::GetAt(unsigned int) const;
+template ENUM_FORM_ID ConcreteFormFactory<BGSMaterialObject, 130>::GetFormID() const;
+template char const * ConcreteFormFactory<BGSMaterialObject, 130>::GetFormName() const;
+template OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory<BGSMaterialObject, 130, 85, 4>::GetObjectCategory() const;
+template char const * ConcreteObjectFormFactory<BGSMaterialObject, 130, 85, 4>::GetObjectName() const;
+template OBJECT_TYPE ConcreteObjectFormFactory<BGSMaterialObject, 130, 85, 4>::GetObjectType() const;

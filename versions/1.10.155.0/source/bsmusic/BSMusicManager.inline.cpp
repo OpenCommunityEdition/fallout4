@@ -1,0 +1,52 @@
+// The inline functions and templates of headers that the original's compiler wrote out for BSMusicManager.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSIMusicType;
+
+#include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
+#include "bscore/bstevent.h"
+#include "bsmusic/bsimusictype.h"
+#include "bsmusic/bsmusicevent.h"
+
+template void BSTArray<BSTEventSink<BSMusicEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BSMusicEvent> *const &>(unsigned int, unsigned int, BSTEventSink<BSMusicEvent> *const &);
+template void BSTArray<BSIMusicType *, BSTArrayHeapAllocator>::ConstructItems<BSIMusicType *const &>(unsigned int, unsigned int, BSIMusicType *const &);
+template unsigned int Find<BSTEventSink<BSMusicEvent> *, ArrayEqualFunctor<BSTEventSink<BSMusicEvent> *, BSTEventSink<BSMusicEvent> *>, BSTArrayHeapAllocator, BSTEventSink<BSMusicEvent> *>(BSTArray<BSTEventSink<BSMusicEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSMusicEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<BSMusicEvent> *, BSTEventSink<BSMusicEvent> *> const &);
+template unsigned int Find<BSTEventSink<BSMusicEvent> *, BSTArrayHeapAllocator, BSTEventSink<BSMusicEvent> *>(BSTArray<BSTEventSink<BSMusicEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSMusicEvent> *const &);
+template bool IsInArray<BSTEventSink<BSMusicEvent> *, ArrayEqualFunctor<BSTEventSink<BSMusicEvent> *, BSTEventSink<BSMusicEvent> *>, BSTArrayHeapAllocator, BSTEventSink<BSMusicEvent> *>(BSTArray<BSTEventSink<BSMusicEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSMusicEvent> *const &, ArrayEqualFunctor<BSTEventSink<BSMusicEvent> *, BSTEventSink<BSMusicEvent> *> const &);
+template bool IsInArray<BSTEventSink<BSMusicEvent> *, BSTArrayHeapAllocator, BSTEventSink<BSMusicEvent> *>(BSTArray<BSTEventSink<BSMusicEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSMusicEvent> *const &);
+template BSTArray<BSTEventSink<BSMusicEvent> *, BSTArrayHeapAllocator>::BSTArray<BSTEventSink<BSMusicEvent> *, BSTArrayHeapAllocator>();
+template BSTArray<BSIMusicType *, BSTArrayHeapAllocator>::BSTArray(unsigned int);
+template BSTArrayConstIterator<BSTEventSink<BSMusicEvent> *>::BSTArrayConstIterator(BSTEventSink<BSMusicEvent> *const *);
+template BSTArrayIterator<BSTEventSink<BSMusicEvent> *>::BSTArrayIterator(BSTEventSink<BSMusicEvent> **);
+template BSTEventSource<BSMusicEvent>::BSTEventSource<BSMusicEvent>();
+template BSTArray<BSTEventSink<BSMusicEvent> *, BSTArrayHeapAllocator>::~BSTArray<BSTEventSink<BSMusicEvent> *, BSTArrayHeapAllocator>();
+template BSTArray<BSIMusicType *, BSTArrayHeapAllocator>::~BSTArray<BSIMusicType *, BSTArrayHeapAllocator>();
+template BSTArrayConstIterator<BSTEventSink<BSMusicEvent> *>::~BSTArrayConstIterator<BSTEventSink<BSMusicEvent> *>();
+template BSTArrayIterator<BSTEventSink<BSMusicEvent> *>::~BSTArrayIterator<BSTEventSink<BSMusicEvent> *>();
+template BSTEventSink<BSMusicEvent>::~BSTEventSink<BSMusicEvent>();
+template bool BSTArrayConstIterator<BSTEventSink<BSMusicEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<BSMusicEvent> *> const &) const;
+template BSTEventSink<BSMusicEvent> *const & BSTArray<BSTEventSink<BSMusicEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSIMusicType *& BSTArray<BSIMusicType *, BSTArrayHeapAllocator>::operator[](unsigned int);
+template BSIMusicType *const & BSTArray<BSIMusicType *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<BSMusicEvent> *& BSTArrayIterator<BSTEventSink<BSMusicEvent> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<BSMusicEvent> *> & BSTArrayIterator<BSTEventSink<BSMusicEvent> *>::operator++();
+template bool ArrayEqualFunctor<BSTEventSink<BSMusicEvent> *, BSTEventSink<BSMusicEvent> *>::operator()(BSTEventSink<BSMusicEvent> *const &, BSTEventSink<BSMusicEvent> *const &) const;
+template unsigned int BSTArray<BSTEventSink<BSMusicEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<BSMusicEvent> *const &);
+template unsigned int BSTArray<BSIMusicType *, BSTArrayHeapAllocator>::Add(BSIMusicType *const &);
+template unsigned int BSTArray<BSTEventSink<BSMusicEvent> *, BSTArrayHeapAllocator>::AddUninitialized();
+template unsigned int BSTArray<BSIMusicType *, BSTArrayHeapAllocator>::AddUninitialized();
+template void BSTArray<BSTEventSink<BSMusicEvent> *, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<BSIMusicType *, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<BSTEventSink<BSMusicEvent> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<BSIMusicType *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template BSIMusicType *const & BSTArray<BSIMusicType *, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
+template bool BSTArray<BSIMusicType *, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
+template void BSTArray<BSTEventSink<BSMusicEvent> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
+template void BSTEventSource<BSMusicEvent>::Notify(BSMusicEvent const &);
+template void BSTEventSource<BSMusicEvent>::RegisterSink(BSTEventSink<BSMusicEvent> *);
+template void BSTArray<BSTEventSink<BSMusicEvent> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
+template void BSTArray<BSIMusicType *, BSTArrayHeapAllocator>::RemoveLast();
+template void BSTArray<BSIMusicType *, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
+template void BSTEventSource<BSMusicEvent>::UnregisterSink(BSTEventSink<BSMusicEvent> *);
+template BSTArrayIterator<BSTEventSink<BSMusicEvent> *> BSTArray<BSTEventSink<BSMusicEvent> *, BSTArrayHeapAllocator>::begin();
+template BSTArrayIterator<BSTEventSink<BSMusicEvent> *> BSTArray<BSTEventSink<BSMusicEvent> *, BSTArrayHeapAllocator>::end();

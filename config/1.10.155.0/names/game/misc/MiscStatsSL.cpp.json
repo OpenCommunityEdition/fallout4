@@ -1,5 +1,16 @@
 {
-"1": {
+"2": {
+"??0BSFixedString@f4m_140d558e0@@QEAA@XZ": "??0BSFixedString@@QEAA@XZ",
+"??1BSFixedString@f4m_140d558e0@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
+"?BGSLoadGameBuffer_LoadStringA@f4m_140d558e0@@YAXPEAVBGSLoadGameBuffer@1@AEAVBSFixedString@1@@Z": "?LoadStringA@BGSLoadGameBuffer@@QEAAXAEAVBSFixedString@@@Z",
+"?LoadDataEndian@BGSLoadGameBuffer@f4m_140d558e0@@QEAAXPEAXII@Z": "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
+"?LoadGame@MiscStatManager@f4m_140d558e0@@YAXAEAVBGSLoadGameBuffer@2@@Z": "?LoadGame@MiscStatManager@@YAXAEAVBGSLoadGameBuffer@@@Z",
+"?PlayerCharacter_OnMiscStatsLoaded@f4m_140d558e0@@YAXPEAVPlayerCharacter@1@@Z": "?OnMiscStatsLoaded@PlayerCharacter@@QEAAXXZ",
+"?QueryStat@MiscStatManager@f4m_140d558e0@@YA_NAEBVBSFixedString@2@AEAH@Z": "?QueryStat@MiscStatManager@@YA_NAEBVBSFixedString@@AEAH@Z",
+"?SetVal@MiscStatManager@f4m_140d558e0@@YAHAEBVBSFixedString@2@H@Z": "?SetVal@MiscStatManager@@YAHAEBVBSFixedString@@H@Z",
+"?pPlayer@f4m_140d558e0@@3PEAVPlayerCharacter@1@EA": "?pPlayer@@3V?$NiPointer@VPlayerCharacter@@@@A"
+},
+"3": {
 "?BGSSaveGameBuffer_ExpandBuffer@f4m_140d55870@@YAPEAXPEAXH@Z": "?ExpandBuffer@BGSSaveGameBuffer@@IEAAXI@Z",
 "?BSFixedString_QString@f4m_140d55c20@@YAPEADPEAD@Z": "?QString@BSFixedString@@QEBAPEBDXZ",
 "?BSPointerHandleManager_HandleManagerLock@f4m_142aa3760@@3PAEA": "?HandleManagerLock@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1VBSReadWriteLock@@A",
@@ -91,16 +102,5 @@
 "?lambda_e694686e_op_call@f4m_140d559c0@@YA_NPEAIPEAPEAX@Z": "<lambda_e694686ed37078725d8c9507c4a806b2>::operator()",
 "?vBS2HkScaleSC_f@f4m_142aa3870@@3MA": "vBS2HkScaleSC",
 "?vHk2BSScaleSC_f@f4m_142aa38a0@@3MA": "vHk2BSScaleSC"
-},
-"2": {
-"??0BSFixedString@f4m_140d558e0@@QEAA@XZ": "??0BSFixedString@@QEAA@XZ",
-"??1BSFixedString@f4m_140d558e0@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
-"?BGSLoadGameBuffer_LoadStringA@f4m_140d558e0@@YAXPEAVBGSLoadGameBuffer@1@AEAVBSFixedString@1@@Z": "?LoadStringA@BGSLoadGameBuffer@@QEAAXAEAVBSFixedString@@@Z",
-"?LoadDataEndian@BGSLoadGameBuffer@f4m_140d558e0@@QEAAXPEAXII@Z": "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
-"?LoadGame@MiscStatManager@f4m_140d558e0@@YAXAEAVBGSLoadGameBuffer@2@@Z": "?LoadGame@MiscStatManager@@YAXAEAVBGSLoadGameBuffer@@@Z",
-"?PlayerCharacter_OnMiscStatsLoaded@f4m_140d558e0@@YAXPEAVPlayerCharacter@1@@Z": "?OnMiscStatsLoaded@PlayerCharacter@@QEAAXXZ",
-"?QueryStat@MiscStatManager@f4m_140d558e0@@YA_NAEBVBSFixedString@2@AEAH@Z": "?QueryStat@MiscStatManager@@YA_NAEBVBSFixedString@@AEAH@Z",
-"?SetVal@MiscStatManager@f4m_140d558e0@@YAHAEBVBSFixedString@2@H@Z": "?SetVal@MiscStatManager@@YAHAEBVBSFixedString@@H@Z",
-"?pPlayer@f4m_140d558e0@@3PEAVPlayerCharacter@1@EA": "?pPlayer@@3V?$NiPointer@VPlayerCharacter@@@@A"
 }
 }

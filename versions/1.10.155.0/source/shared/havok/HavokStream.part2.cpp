@@ -258,19 +258,3 @@ HavokError::~HavokError()
     m_map.clearAndDeallocate(hkContainerHeapAllocator_s_alloc);
 }
 }   // namespace f4m_140634720
-
-// @f4 0x1429d94d0
-// `dynamic initializer for 'bDisableHavokAsserts''   havokstream.cpp:83
-namespace f4m_1429d94e0 {
-// src: PC_PDB_2019 0x1429d94e0: bDisableHavokAsserts. One definition, two functions: its dynamic initializer 0x1429d94e0 and its atexit
-// destructor 0x142b70310.
-SettingT<INISettingCollection> bDisableHavokAsserts("bDisableHavokAsserts:HAVOK", false);
-}   // namespace f4m_1429d94e0
-
-// @f4 0x142b70300
-// `dynamic atexit destructor for 'bDisableHavokAsserts''
-namespace f4m_142b70310 {
-// src: PC_PDB_2019 0x1429d94e0: bDisableHavokAsserts. One definition, two functions: its dynamic initializer 0x1429d94e0 and its atexit
-// destructor 0x142b70310.
-SettingT<INISettingCollection> bDisableHavokAsserts("bDisableHavokAsserts:HAVOK", false);
-}   // namespace f4m_142b70310

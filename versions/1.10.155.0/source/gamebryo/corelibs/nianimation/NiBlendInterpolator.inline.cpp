@@ -1,0 +1,16 @@
+// The inline functions and templates of headers that the original's compiler wrote out for NiBlendInterpolator.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) NiBlendInterpolator;
+
+#include "gamebryo/corelibs/nianimation/niblendinterpolator.h"
+#include "gamebryo/corelibs/nimain/niflags.h"
+#include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
+
+template void NiBinaryStreamLoad<NiTFlags<unsigned char, NiBlendInterpolator>>(NiBinaryStream &, NiTFlags<unsigned char, NiBlendInterpolator> *, unsigned int);
+template void NiBinaryStreamSave<NiTFlags<unsigned char, NiBlendInterpolator>>(NiBinaryStream &, NiTFlags<unsigned char, NiBlendInterpolator> const *, unsigned int);
+template void NiStreamLoadBinary<char>(NiStream &, char &);
+template void NiStreamLoadBinary<NiTFlags<unsigned char, NiBlendInterpolator>>(NiStream &, NiTFlags<unsigned char, NiBlendInterpolator> &);
+template void NiStreamSaveBinary<char>(NiStream &, char const &);
+template void NiStreamSaveBinary<NiTFlags<unsigned char, NiBlendInterpolator>>(NiStream &, NiTFlags<unsigned char, NiBlendInterpolator> const &);
+template NiTFlags<unsigned char, NiBlendInterpolator>::NiTFlags(unsigned char const &);

@@ -1,71 +1,126 @@
 #include "f4_common.h"
+#include "BSScrapArray.h"
+#include "BSTArray.h"
+#include <stdint.h>
+#include <intrin.h>
 #include "Setting.h"
+#include <new>
+#include "BSSpinLock.h"
+#include "TESForm.h"
+#include "NiRefObject.h"
+#include <string.h>
+#include <xmmintrin.h>
+#include "NiPoint3.h"
+#include <float.h>
+#include "MemoryManager.h"
+#include <stddef.h>
+#include <cstdint>
 
-// @f4 0x142a64f30
-// `anonymous namespace'::`dynamic initializer for 'fObstacleManagerMinHeightS''   navmeshobstaclemanager.cpp:116
-namespace f4m_142a64f40 {
-extern __declspec(thread) int32_t etMemContextS;  // allocation context
-
-class SettingCollection
+// @f4 0x140760d30
+// BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,ObstacleTaskData *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableE   bstscattertable.h:438
+namespace f4m_140760d40 {
+struct HashEntry
 {
-public:
-	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+    uint32_t key;
+    uintptr_t value;
+    HashEntry* next;
 };
 
-extern SettingCollection* SettingT_pCollection;
-extern uint8_t DAT_1437442f0;
-
-void SettingT_InitCollection();
-void DestroyINISetting_fObstacleManagerMinHeight_Pathfinding();  // src: symbol name
-int atexit_f(void (*a_func)());
-
-// src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fObstacleManagerMinHeightS()
+struct HashTable
 {
-	int32_t saved = etMemContextS;
-	etMemContextS = 99;
-	SettingT_InitCollection();
-	SettingT_pCollection->Register(&DAT_1437442f0);
-	etMemContextS = saved;
-	return atexit_f(DestroyINISetting_fObstacleManagerMinHeight_Pathfinding);
+    uint32_t unknown;
+    uint32_t capacity;
+    uint32_t freeCount;
+    uint32_t freeCursor;
+    HashEntry* chainEnd;
+};
+
+extern HashEntry* BSTScatterTableKernel_GetNewEntry_2(HashTable* table, HashEntry* entries);
+extern void BSCRC32_GenerateCRC(uint32_t* result, uint32_t key, uint32_t seed);
+
+inline void Fill(HashEntry* entry, HashEntry* next, const uint32_t* key, const uintptr_t* value)
+{
+    entry->key = *key;
+    entry->value = *value;
+    entry->next = next;
 }
-}   // namespace f4m_142a64f40
 
-// @f4 0x142a64fa0
-// `anonymous namespace'::`dynamic initializer for 'fObstacleManagerMinWidthS''   navmeshobstaclemanager.cpp:117
-namespace f4m_142a64fb0 {
-extern "C" __declspec(thread) uint32_t etMemContextS;
-extern "C" void SettingT_InitCollection();
-extern "C" int atexit_f(void (*fn)());
-extern "C" void __cdecl destroy_fObstacleManagerMinWidthS();
-extern "C" uint8_t DAT_143744308[];
-extern "C" void** SettingT_pCollection;
-
-// Initializes and registers the static INISetting entry.
-// src: reasoned name
-void RegisterINISetting_142a64fb0() {
-    uint32_t prev = etMemContextS;
-    etMemContextS = 0x63;
-    SettingT_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_pCollection[0])[1])(SettingT_pCollection, &DAT_143744308);
-    etMemContextS = prev;
-    atexit_f(destroy_fObstacleManagerMinWidthS);
+inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
+{
+    HashEntry* entry = start;
+    do {
+        if (entry->key == *key) {
+            return entry;
+        }
+        entry = entry->next;
+    } while (entry != table->chainEnd);
+    return 0;
 }
-}   // namespace f4m_142a64fb0
 
-// @f4 0x142a65010
-// `dynamic initializer for 'fObstacleUpdateDeltaWhenMoving''   navmeshobstaclemanager.cpp:101
-namespace f4m_142a65020 {
-// src: PC_PDB_2019 0x142a65020: fObstacleUpdateDeltaWhenMoving. One definition, two functions: its dynamic initializer 0x142a65020 and its atexit
-// destructor 0x142bbde30.
-SettingT<INISettingCollection> fObstacleUpdateDeltaWhenMoving("fObstacleUpdateDeltaWhenMoving:Pathfinding", 1.0f);
-}   // namespace f4m_142a65020
+// Inserts a key and value into a chained scatter table, or updates the value of an existing key.
+bool BSTScatterTableKernel_SetAt(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, const uintptr_t* value)
+{
+    bool inserted = false;
+    if (entries) {
+        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        if (!bucket->next) {
+            Fill(bucket, table->chainEnd, key, value);
+            --table->freeCount;
+            inserted = true;
+        } else {
+            HashEntry* found = Find(table, bucket, key);
+            if (found) {
+                found->value = *value;
+                inserted = true;
+            } else {
+                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_2(table, entries);
+                if (freeEntry) {
+                    uint32_t residentHash;
+                    BSCRC32_GenerateCRC(&residentHash, bucket->key, 0);
+                    HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
+                    if (bucket == home) {
+                        Fill(freeEntry, bucket->next, key, value);
+                        bucket->next = freeEntry;
+                    } else {
+                        while (home->next != bucket) {
+                            home = home->next;
+                        }
+                        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
+                        home->next = freeEntry;
+                        Fill(bucket, table->chainEnd, key, value);
+                    }
+                    inserted = true;
+                }
+            }
+        }
+    }
+    return inserted;
+}
+}   // namespace f4m_140760d40
 
-// @f4 0x142a65080
-// `dynamic initializer for 'fObstacleUpdateDeltaWhenUnknown''   navmeshobstaclemanager.cpp:102
-namespace f4m_142a65090 {
-// src: PC_PDB_2019 0x142a65090: fObstacleUpdateDeltaWhenUnknown. One definition, two functions: its dynamic initializer 0x142a65090 and its atexit
-// destructor 0x142bbde70.
-SettingT<INISettingCollection> fObstacleUpdateDeltaWhenUnknown("fObstacleUpdateDeltaWhenUnknown:Pathfinding", 5.0f);
-}   // namespace f4m_142a65090
+// @f4 0x140761370
+// BSTScatterTableBase<BSTScatterTableTraits<unsigned int,ObstacleTaskData *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEnt   bstscattertable.h:1058
+namespace f4m_140761380 {
+struct Key {
+    uint32_t value;
+};
+
+struct Object {
+    char field_00[0x20];
+    void* field_20;
+};
+
+void BSCRC32_GenerateCRC(Key* key, uint32_t id, uint32_t flag);
+bool BSTScatterTableKernel_SetAt(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+void BSTScatterTableBase_Rehash_2(Object* object);
+
+// Retries an operation until it succeeds.
+void BSTScatterTableBase_SetAtImpl(Object* object, uint32_t* id, void* arg, void* extra)
+{
+    Key key;
+    BSCRC32_GenerateCRC(&key, *id, 0);
+    uint32_t value = key.value;
+    while (!BSTScatterTableKernel_SetAt(object, object->field_20, value, id, arg, extra))
+        BSTScatterTableBase_Rehash_2(object);
+}
+}   // namespace f4m_140761380

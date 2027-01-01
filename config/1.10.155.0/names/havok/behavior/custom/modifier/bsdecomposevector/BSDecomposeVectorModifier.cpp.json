@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?AllocAndConstruct_141f65030@f4m_141f65030@@YAPEAXPEAX@Z": "?cloneNode@BSDecomposeVectorModifier@@UEBAPEAVhkbNode@@AEAVhkbBehaviorGraph@@@Z",
 "?BSDecomposeVectorModifier_ctor@f4m_141f64fa0@@YAPEAXPEAUObject@1@@Z": "??0BSDecomposeVectorModifier@@QEAA@XZ",
 "?BSDecomposeVectorModifier_ctor_2@DecomposeVectorModifier_141f64ff0@f4m_141f64ff0@@QEAAPEAU12@UHavokFinishLoadingFlag@2@@Z": "??0BSDecomposeVectorModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",

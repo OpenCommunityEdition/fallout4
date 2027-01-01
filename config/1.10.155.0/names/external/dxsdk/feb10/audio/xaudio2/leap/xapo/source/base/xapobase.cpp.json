@@ -1,14 +1,14 @@
 {
-"1": {
+"2": {
+"?CXAPOBase_dtor@f4m_141b00fbc@@YAXPEAUCXAPOBase_@1@@Z": "??1CXAPOBase@@UEAA@XZ",
+"imp_CoTaskMemFree": "__imp_CoTaskMemFree"
+},
+"5": {
 "?CXAPOBase_GetRegistrationProperties@f4m_141b00f54@@YAHPEAUObject_141b00f54@1@PEAPEAURegistrationProperties_141b00f54@1@@Z": "?GetRegistrationProperties@CXAPOBase@@UEAAJPEAPEAUXAPO_REGISTRATION_PROPERTIES@@@Z",
 "?CXAPOParametersBase_dtor@f4m_141b01690@@YAXPEAUTaskBuffer@1@@Z": "??1CXAPOParametersBase@@UEAA@XZ",
 "?NORMANG_f@f4m_141b00fe8@@YAMM@Z": "NORMANG",
 "imp_CoTaskMemAlloc": "__imp_CoTaskMemAlloc",
 "imp_floorf": "__imp_floorf",
 "memcpy_f": "memcpy"
-},
-"2": {
-"?CXAPOBase_dtor@f4m_141b00fbc@@YAXPEAUCXAPOBase_@1@@Z": "??1CXAPOBase@@UEAA@XZ",
-"imp_CoTaskMemFree": "__imp_CoTaskMemFree"
 }
 }

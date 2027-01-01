@@ -1,5 +1,9 @@
 {
-"1": {
+"2": {
+"??0EtherealizationEffect@@QEAA@XZ": "??0EtherealizationEffect@@QEAA@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z",
+"?ActiveEffect_ctor@Base_140c5d4d0@@QEAAXXZ": "??0ActiveEffect@@QEAA@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z"
+},
+"3": {
 "?ActiveEffectFactory_AutoAERegistrar_ctor@f4m_142a95e60@@YAXPEAXIP6AXXZH1@Z": "??0AutoAERegistrar@ActiveEffectFactory@@QEAA@W4ArchetypeID@EffectArchetypes@@P6APEAVActiveEffect@@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@ZP6A_NPEAVMagicCaster@@23AEAI@ZP6A_NAEAUCheckTargetArgs@1@@Z@Z",
 "?ActiveEffect_CheckTargetActorsOnly@f4m_142a95e60@@YAXXZ": "?CheckTargetActorsOnly@ActiveEffect@@SA_NAEAUCheckTargetArgs@ActiveEffectFactory@@@Z",
 "?ActiveEffect_dtor@f4m_140c5d880@@YAXPEAVEtherealizationEffect@1@@Z": "??1ActiveEffect@@UEAA@XZ",
@@ -103,9 +107,5 @@
 "MemoryManager_Allocate": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "etMemContextS": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
-"2": {
-"??0EtherealizationEffect@@QEAA@XZ": "??0EtherealizationEffect@@QEAA@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z",
-"?ActiveEffect_ctor@Base_140c5d4d0@@QEAAXXZ": "??0ActiveEffect@@QEAA@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z"
 }
 }

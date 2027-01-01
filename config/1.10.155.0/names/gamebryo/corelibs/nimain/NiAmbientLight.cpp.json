@@ -1,5 +1,5 @@
 {
-"1": {
+"3": {
 "?DAT_142e19628@f4m_141bcfae0@@3PAPEAXA": "??_7NiAmbientLight@@6B@",
 "?DAT_142e19628@f4m_141bcfc10@@3PAPEAXA": "??_7NiAmbientLight@@6B@",
 "?DAT_142e19628@f4m_141bcfcc0@@3QBQEBXB": "??_7NiAmbientLight@@6B@",
@@ -9,7 +9,6 @@
 "?DAT_1438cce00@f4m_141bcfae0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_1438cce00@f4m_141bcfc10@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_1438cce00@f4m_141bcfd10@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?GetRTTI@NiAmbientLight@f4m_141bcfd70@@UEBAPEBUNiRTTI@2@XZ": "?GetRTTI@NiAmbientLight@@UEBAPEBVNiRTTI@@XZ",
 "?MemoryManager_Allocate@f4m_141bcfae0@@YAPEAXPEAVMemoryManager@@_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?MemoryManager_Allocate@f4m_141bcfc10@@YAPEAXPEAVMemoryManager@@_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?MemoryManager_Deallocate@f4m_141bcfd10@@YAXPEAX0E@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
@@ -24,7 +23,6 @@
 "?NiAmbientLight_RegisterStreamables@f4m_141bcfbe0@@YAXXZ": "?RegisterStreamables@NiAmbientLight@@UEAA_NAEAVNiStream@@@Z",
 "?NiAmbientLight_SaveBinary@f4m_141bcfbf0@@YAXXZ": "?SaveBinary@NiAmbientLight@@UEAAXAEAVNiStream@@@Z",
 "?NiAmbientLight_ctor@CombatInventoryItem@f4m_141bcfcc0@@QEAAPEAU12@XZ": "??0NiAmbientLight@@QEAA@XZ",
-"?NiAmbientLight_ms_RTTI@f4m_141bcfd70@@3UNiRTTI@1@B": "?ms_RTTI@NiAmbientLight@@2VNiRTTI@@B",
 "?NiAmbientLight_ms_RTTI@f4m_142aefdc0@@3UTypeRegistration@1@A": "?ms_RTTI@NiAmbientLight@@2VNiRTTI@@B",
 "?NiAmbientLight_scalar_deleting_destructor@f4m_141bcfd10@@YAPEAXPEAXH@Z": "??_ENiAmbientLight@@UEAAPEAXI@Z",
 "?NiLight_CopyMembers@f4m_141bcfae0@@YAXPEAUObjectStream@1@PEAUNiAmbientLight@1@PEAX@Z": "?CopyMembers@NiLight@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
@@ -42,14 +40,5 @@
 "?etMemContextS@f4m_141bcfae0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "?etMemContextS@f4m_141bcfc10@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "?init_ms_RTTI@f4m_142aefdc0@@YAXXZ": "`dynamic initializer for 'NiAmbientLight::ms_RTTI''"
-},
-"2": {
-"?init_ISQRT_ADDITIVE_CONSTANT@f4m_142aefde0@@YAXXZ": "`dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''",
-"?init_ISQRT_FACTOR@f4m_142aefe00@@YAXXZ": "`dynamic initializer for 'ISQRT_FACTOR''",
-"DAT_142c5d278": "__real@bf000000",
-"DAT_142d055b0": "__real@3f758559",
-"DAT_142d055b4": "__real@3f800a31",
-"ISQRT_ADDITIVE_CONSTANT_f": "ISQRT_ADDITIVE_CONSTANT",
-"ISQRT_FACTOR_f": "ISQRT_FACTOR"
 }
 }

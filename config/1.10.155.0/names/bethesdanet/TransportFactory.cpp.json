@@ -1,5 +1,13 @@
 {
-"1": {
+"2": {
+"?bnet_Network_GetHttpRequestTimeout@GlobalContext@f4m_142647d80@@QEAA?AUOptionalStorage@2@XZ": "?GetHttpRequestTimeout@Network@bnet@@QEBA?BV?$Optional@V?$duration@_JU?$ratio@$00$0DOI@@std@@@chrono@std@@$00@2@XZ",
+"?bnet_TransportFactory_Create@f4m_142647d80@@YA?AUOwnedResult@1@PEAXUValueArg@1@AEBUOptionalStorage@1@@Z": "?Create@TransportFactory@bnet@@SA?AV?$UniquePtr@VHttpTransport@bnet@@@2@$$QEAV?$UniquePtr@VBaseHttpRequest@bnet@@@2@VOnOperationCompleted@2@AEBV?$Optional@V?$duration@_JU?$ratio@$00$0DOI@@std@@@chrono@std@@$00@2@@Z",
+"?bnet_TransportFactory_Create_2@f4m_142647d80@@YA?AUOwnedResult@1@PEAXUValueArg@1@@Z": "?Create@TransportFactory@bnet@@SA?AV?$UniquePtr@VHttpTransport@bnet@@@2@$$QEAV?$UniquePtr@VBaseHttpRequest@bnet@@@2@VOnOperationCompleted@2@@Z",
+"?bnet_g_bnet@f4m_142647d80@@3PEAUGlobalContext@1@EA": "?g_bnet@bnet@@3PEAVInternalBNet@1@EA",
+"?dtor$0@?0??bnet_TransportFactory_Create_2@f4m_142647d80@@YA?AUOwnedResult@1@PEAXUValueArg@1@@Z@4HA": "?Create@TransportFactory@bnet@@SA?AV?$UniquePtr@VHttpTransport@bnet@@@2@$$QEAV?$UniquePtr@VBaseHttpRequest@bnet@@@2@VOnOperationCompleted@2@@Z",
+"?dtor$1@?0??bnet_TransportFactory_Create_2@f4m_142647d80@@YA?AUOwnedResult@1@PEAXUValueArg@1@@Z@4HA": "?Create@TransportFactory@bnet@@SA?AV?$UniquePtr@VHttpTransport@bnet@@@2@$$QEAV?$UniquePtr@VBaseHttpRequest@bnet@@@2@VOnOperationCompleted@2@@Z"
+},
+"3": {
 "??$?0VObj_bnet_WinHttpTransport_ctor@f4m_142647e00@@@bnet_UniquePtr_dtor_2@f4m_142647e00@@QEAA@$$QEAV?$Handle@VObj_bnet_WinHttpTransport_ctor@f4m_142647e00@@@1@@Z": "??0WinHttpTransport@bnet@@QEAA@$$QEAV?$UniquePtr@VBaseHttpRequest@bnet@@@1@AEBVOnOperationCompleted@1@V?$Optional@V?$duration@_JU?$ratio@$00$0DOI@@std@@@chrono@std@@$00@1@@Z",
 "??0Obj@bnet_WinHttpTransport_ctor@f4m_142647c80@@QEAA@PEAX00@Z": "??0WinHttpTransport@bnet@@QEAA@$$QEAV?$UniquePtr@VBaseHttpRequest@bnet@@@1@AEBVOnOperationCompleted@1@V?$Optional@V?$duration@_JU?$ratio@$00$0DOI@@std@@@chrono@std@@$00@1@@Z",
 "??0Obj_bnet_WinHttpTransport_ctor@f4m_142647e00@@QEAA@PEAXAEB_KU?$Optional@_K@1@@Z": "??0WinHttpTransport@bnet@@QEAA@$$QEAV?$UniquePtr@VBaseHttpRequest@bnet@@@1@AEBVOnOperationCompleted@1@V?$Optional@V?$duration@_JU?$ratio@$00$0DOI@@std@@@chrono@std@@$00@1@@Z",
@@ -22,13 +30,5 @@
 "?impl_UniquePtrFactory_Create@f4m_142647be0@@YA?AV?$unique_ptr@UObject@f4m_142647be0@@P6AXPEAU12@@Z@std@@PEAUObject@1@@Z": "??$Create@VWinHttpTransport@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VWinHttpTransport@bnet@@@2@PEAVWinHttpTransport@2@@Z",
 "?impl_UniquePtrFactory_Create@f4m_142647e00@@YA?AV?$Handle@VObj_bnet_WinHttpTransport_ctor@f4m_142647e00@@@1@PEAVObj_bnet_WinHttpTransport_ctor@1@@Z": "??$Create@VWinHttpTransport@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VWinHttpTransport@bnet@@@2@PEAVWinHttpTransport@2@@Z",
 "impl_Memory_s_allocator": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A"
-},
-"2": {
-"?bnet_Network_GetHttpRequestTimeout@GlobalContext@f4m_142647d80@@QEAA?AUOptionalStorage@2@XZ": "?GetHttpRequestTimeout@Network@bnet@@QEBA?BV?$Optional@V?$duration@_JU?$ratio@$00$0DOI@@std@@@chrono@std@@$00@2@XZ",
-"?bnet_TransportFactory_Create@f4m_142647d80@@YA?AUOwnedResult@1@PEAXUValueArg@1@AEBUOptionalStorage@1@@Z": "?Create@TransportFactory@bnet@@SA?AV?$UniquePtr@VHttpTransport@bnet@@@2@$$QEAV?$UniquePtr@VBaseHttpRequest@bnet@@@2@VOnOperationCompleted@2@AEBV?$Optional@V?$duration@_JU?$ratio@$00$0DOI@@std@@@chrono@std@@$00@2@@Z",
-"?bnet_TransportFactory_Create_2@f4m_142647d80@@YA?AUOwnedResult@1@PEAXUValueArg@1@@Z": "?Create@TransportFactory@bnet@@SA?AV?$UniquePtr@VHttpTransport@bnet@@@2@$$QEAV?$UniquePtr@VBaseHttpRequest@bnet@@@2@VOnOperationCompleted@2@@Z",
-"?bnet_g_bnet@f4m_142647d80@@3PEAUGlobalContext@1@EA": "?g_bnet@bnet@@3PEAVInternalBNet@1@EA",
-"?dtor$0@?0??bnet_TransportFactory_Create_2@f4m_142647d80@@YA?AUOwnedResult@1@PEAXUValueArg@1@@Z@4HA": "?Create@TransportFactory@bnet@@SA?AV?$UniquePtr@VHttpTransport@bnet@@@2@$$QEAV?$UniquePtr@VBaseHttpRequest@bnet@@@2@VOnOperationCompleted@2@@Z",
-"?dtor$1@?0??bnet_TransportFactory_Create_2@f4m_142647d80@@YA?AUOwnedResult@1@PEAXUValueArg@1@@Z@4HA": "?Create@TransportFactory@bnet@@SA?AV?$UniquePtr@VHttpTransport@bnet@@@2@$$QEAV?$UniquePtr@VBaseHttpRequest@bnet@@@2@VOnOperationCompleted@2@@Z"
 }
 }

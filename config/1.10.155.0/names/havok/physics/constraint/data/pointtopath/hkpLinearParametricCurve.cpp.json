@@ -1,22 +1,4 @@
 {
-"1": {
-"??0hkpLinearParametricCurve@f4m_141f745a0@@QEAA@XZ": "??0hkpLinearParametricCurve@@QEAA@XZ",
-"??_7hkpLinearParametricCurve@f4m_141f745a0@@6B@": "??_7hkpLinearParametricCurve@@6B@",
-"?DAT_142ea6a10@f4m_141f74e00@@3MA": "__real@3f7ae148",
-"?DAT_143828630@f4m_141f745a0@@3T__m128@@A": "?g_vectorfConstants@@3QBT__m128@@B+0x1e0",
-"?DAT_143828630@f4m_141f74e00@@3T__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x1e0",
-"?getBinormal@hkpLinearParametricCurve@f4m_141f74e00@@UEBAXMAEAVhkVector4f@@@Z": "?getBinormal@hkpLinearParametricCurve@@UEBAXMAEAVhkVector4f@@@Z",
-"?getLengthFromStart@hkpLinearParametricCurve@f4m_141f74d80@@UEBAMM@Z": "?getLengthFromStart@hkpLinearParametricCurve@@UEBAMM@Z",
-"?getPoint@hkpLinearParametricCurve@f4m_141f745f0@@UEBAXMAEAVhkVector4f@@@Z": "?getPoint@hkpLinearParametricCurve@@UEBAXMAEAVhkVector4f@@@Z",
-"?getPointsToDraw@hkpLinearParametricCurve@f4m_141f750d0@@UEBAXAEAUhkArrayVector4f@2@@Z": "?getPointsToDraw@hkpLinearParametricCurve@@UEBAXAEAV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@@Z",
-"?getStart@hkpLinearParametricCurve@f4m_141f74d50@@UEBAMXZ": "?getStart@hkpLinearParametricCurve@@UEBAMXZ",
-"?getTangent@hkpLinearParametricCurve@f4m_141f74a20@@UEBAXMAEAVhkVector4f@@@Z": "?getTangent@hkpLinearParametricCurve@@UEBAXMAEAVhkVector4f@@@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141f753d0@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_141f753d0@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkpLinearParametricCurve_getEnd@f4m_141f74d60@@YAMPEAUCountHolder_141f74d60@1@@Z": "?getEnd@hkpLinearParametricCurve@@UEBAMXZ",
-"?hkpLinearParametricCurve_isClosedLoop@f4m_141f74f40@@YAPEAUObject2@1@PEAUObject@1@PEAU21@@Z": "?isClosedLoop@hkpLinearParametricCurve@@UEBA?AVhkBool@@XZ",
-"?hkpLinearParametricCurve_op_new@f4m_141f753d0@@YAPEAX_K@Z": "??2hkpLinearParametricCurve@@SAPEAX_K@Z",
-"hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
-},
 "2": {
 "?getNearestPoint@hkpLinearParametricCurve@f4m_141f74670@@UEBAMMAEBVhkVector4f@@AEAV3@@Z": "?getNearestPoint@hkpLinearParametricCurve@@UEBAMMAEBVhkVector4f@@AEAV2@@Z"
 },
@@ -30,5 +12,26 @@
 },
 "5": {
 "?transformPoints@hkpLinearParametricCurve@f4m_141f751a0@@UEAAXAEBVhkTransformf@2@@Z": "?transformPoints@hkpLinearParametricCurve@@UEAAXAEBVhkTransformf@@@Z"
+},
+"6": {
+"??0hkpLinearParametricCurve@f4m_141f745a0@@QEAA@XZ": "??0hkpLinearParametricCurve@@QEAA@XZ",
+"??_7hkpLinearParametricCurve@f4m_141f745a0@@6B@": "??_7hkpLinearParametricCurve@@6B@",
+"?DAT_142ea6a10@f4m_141f74e00@@3MA": "__real@3f7ae148",
+"?DAT_143828630@f4m_141f745a0@@3T__m128@@A": "?g_vectorfConstants@@3QBT__m128@@B+0x1e0",
+"?DAT_143828630@f4m_141f74e00@@3T__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x1e0",
+"?getBinormal@hkpLinearParametricCurve@f4m_141f74e00@@UEBAXMAEAVhkVector4f@@@Z": "?getBinormal@hkpLinearParametricCurve@@UEBAXMAEAVhkVector4f@@@Z",
+"?getLengthFromStart@hkpLinearParametricCurve@f4m_141f74d80@@UEBAMM@Z": "?getLengthFromStart@hkpLinearParametricCurve@@UEBAMM@Z",
+"?getPoint@hkpLinearParametricCurve@f4m_141f745f0@@UEBAXMAEAVhkVector4f@@@Z": "?getPoint@hkpLinearParametricCurve@@UEBAXMAEAVhkVector4f@@@Z",
+"?getPointsToDraw@hkpLinearParametricCurve@f4m_141f750d0@@UEBAXAEAUhkArrayVector4f@2@@Z": "?getPointsToDraw@hkpLinearParametricCurve@@UEBAXAEAV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@@Z",
+"?getStart@hkpLinearParametricCurve@f4m_141f74d50@@UEBAMXZ": "?getStart@hkpLinearParametricCurve@@UEBAMXZ",
+"?getTangent@hkpLinearParametricCurve@f4m_141f74a20@@UEBAXMAEAVhkVector4f@@@Z": "?getTangent@hkpLinearParametricCurve@@UEBAXMAEAVhkVector4f@@@Z",
+"?hkpLinearParametricCurve_getEnd@f4m_141f74d60@@YAMPEAUCountHolder_141f74d60@1@@Z": "?getEnd@hkpLinearParametricCurve@@UEBAMXZ",
+"?hkpLinearParametricCurve_isClosedLoop@f4m_141f74f40@@YAPEAUObject2@1@PEAUObject@1@PEAU21@@Z": "?isClosedLoop@hkpLinearParametricCurve@@UEBA?AVhkBool@@XZ",
+"hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
+},
+"7": {
+"?hkMemoryRouter_s_memoryRouter@f4m_141f753d0@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_141f753d0@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkpLinearParametricCurve_op_new@f4m_141f753d0@@YAPEAX_K@Z": "??2hkpLinearParametricCurve@@SAPEAX_K@Z",
+"hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
 }
 }

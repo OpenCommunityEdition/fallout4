@@ -1,5 +1,13 @@
 {
-"1": {
+"2": {
+"?AddCircle@BSGeometryConstructor@f4m_14251ff30@@QEAAXMAEBVNiPoint3@@AEBVNiColorA@2@AEBVNiMatrix3@@@Z": "?AddCircle@BSGeometryConstructor@@QEAAXMAEBVNiPoint3@@AEBVNiColorA@@AEBVNiMatrix3@@@Z",
+"?AddCylinder@BSGeometryConstructor@f4m_14251ff30@@QEAAXMMAEBVNiPoint3@@AEBVNiColorA@2@AEBVNiMatrix3@@@Z": "?AddCylinder@BSGeometryConstructor@@QEAAXMMAEBVNiPoint3@@AEBVNiColorA@@AEBVNiMatrix3@@@Z",
+"?AddTriangle@BSGeometryConstructor@f4m_14251ff30@@QEAAXPEBVNiPoint3@@AEBVNiColorA@2@@Z": "?AddTriangle@BSGeometryConstructor@@QEAAXPEBVNiPoint3@@AEBVNiColorA@@@Z",
+"?CreateDebugGeometry@BSPathingLOSMap@f4m_14251ff30@@QEAAXAEAVBSGeometryConstructor@2@@Z": "?CreateDebugGeometry@BSPathingLOSMap@@QEAAXAEAVBSGeometryConstructor@@@Z",
+"?GenerateCRC@BSCRC32@f4m_14251ff30@@YAXAEAIII@Z": "?GenerateCRC@BSCRC32@@YAXAEAIII@Z",
+"?NiMatrix3_IDENTITY@f4m_14251ff30@@3VNiMatrix3@@B": "?IDENTITY@NiMatrix3@@2V1@B"
+},
+"3": {
 "??0BSPathingLOSMap@f4m_14251f740@@QEAA@UNiPoint3@1@M@Z": "??0BSPathingLOSMap@@QEAA@VNiPoint3@@M@Z",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?BSCRC32_GenerateCRC@f4m_14251f850@@YAXAEAIII@Z": "?GenerateCRC@BSCRC32@@YAXAEAIII@Z",
@@ -34,13 +42,5 @@
 "?ScatterSetContains_142520350@f4m_142520350@@YA_NPEAUOwner_142520350@1@I@Z": "?IsNavMeshInMap@BSPathingLOSMap@@QEBA_NI@Z",
 "?Setup@BSPathingLOSMap@f4m_14251f850@@QEAA_NAEBV?$BSTObjectArena@V?$BSTSmartPointer@VBSNavmesh@f4m_14251f850@@UBSTSmartPointerIntrusiveRefCount@2@@f4m_14251f850@@UBSTObjectArenaScrapAlloc@2@$0CA@@2@@Z": "?Setup@BSPathingLOSMap@@QEAA_NAEBV?$BSTObjectArena@V?$BSTSmartPointer@VBSNavmesh@@UBSTSmartPointerIntrusiveRefCount@@@@UBSTObjectArenaScrapAlloc@@$0CA@@@@Z",
 "BSCRC32_GenerateCRC": "?GenerateCRC@BSCRC32@@YAXAEAIII@Z"
-},
-"2": {
-"?AddCircle@BSGeometryConstructor@f4m_14251ff30@@QEAAXMAEBVNiPoint3@@AEBVNiColorA@2@AEBVNiMatrix3@@@Z": "?AddCircle@BSGeometryConstructor@@QEAAXMAEBVNiPoint3@@AEBVNiColorA@@AEBVNiMatrix3@@@Z",
-"?AddCylinder@BSGeometryConstructor@f4m_14251ff30@@QEAAXMMAEBVNiPoint3@@AEBVNiColorA@2@AEBVNiMatrix3@@@Z": "?AddCylinder@BSGeometryConstructor@@QEAAXMMAEBVNiPoint3@@AEBVNiColorA@@AEBVNiMatrix3@@@Z",
-"?AddTriangle@BSGeometryConstructor@f4m_14251ff30@@QEAAXPEBVNiPoint3@@AEBVNiColorA@2@@Z": "?AddTriangle@BSGeometryConstructor@@QEAAXPEBVNiPoint3@@AEBVNiColorA@@@Z",
-"?CreateDebugGeometry@BSPathingLOSMap@f4m_14251ff30@@QEAAXAEAVBSGeometryConstructor@2@@Z": "?CreateDebugGeometry@BSPathingLOSMap@@QEAAXAEAVBSGeometryConstructor@@@Z",
-"?GenerateCRC@BSCRC32@f4m_14251ff30@@YAXAEAIII@Z": "?GenerateCRC@BSCRC32@@YAXAEAIII@Z",
-"?NiMatrix3_IDENTITY@f4m_14251ff30@@3VNiMatrix3@@B": "?IDENTITY@NiMatrix3@@2V1@B"
 }
 }

@@ -1,5 +1,20 @@
 {
-"1": {
+"2": {
+"??0BSFixedString@f4m_1401e6f70@@QEAA@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
+"??1BSFixedString@f4m_1401e6b20@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
+"?ActorUtils_GetBodyPart3D@f4m_1401e6b20@@YAPEAXPEAUNameTable@1@PEAUSceneRoot@1@PEBH_N@Z": "?GetBodyPart3D@ActorUtils@@YAPEAVNiAVObject@@PEBVBGSBodyPartData@@AEAV2@AEBW4LIMB_ENUM@BGSBodyPartDefs@@_N@Z",
+"?BGSBodyPartData_GetBodyPart@NameTable@f4m_1401e6b20@@QEAAPEAUNameEntry@2@H@Z": "?GetBodyPart@BGSBodyPartData@@QEBAPEAVBGSBodyPart@@W4LIMB_ENUM@BGSBodyPartDefs@@@Z",
+"?BSFixedString_QLength@BSFixedString@f4m_1401e6b20@@QEBAIXZ": "?QLength@BSFixedString@@QEBAIXZ",
+"?BSFixedString_ctor@BSFixedString@f4m_1401e6b20@@QEAAPEAV12@XZ": "??0BSFixedString@@QEAA@XZ",
+"?BSFixedString_op_assign@BSFixedString@f4m_1401e6b20@@QEAAAEAV12@AEBV12@@Z": "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z",
+"?BSUtilities_GetObjectByName@SceneRoot@f4m_1401e6b20@@QEAAPEAXAEBVBSFixedString@2@_N1@Z": "?GetObjectByName@BSUtilities@@SAPEAVNiAVObject@@PEAV2@AEBVBSFixedString@@_N2@Z",
+"?DAT_142c4bb83@f4m_1401e6f70@@3QBDB": "??_C@_00CNPNBAHC@?$AA@",
+"?DAT_1458d4170@f4m_1401e6f70@@3VBSFixedString@1@A": "?empty@?1??QEmptyString@BSFixedString@@SAAEBV2@XZ@4V2@A",
+"?DAT_1458d4178@f4m_1401e6f70@@3IA": "??_B?1??QEmptyString@BSFixedString@@SAAEBV1@XZ@51",
+"?GetEquipSlotNode@TESRace@f4m_1401e6f70@@QEBAAEBVBSFixedString@2@VBGSEquipIndex@2@@Z": "?GetEquipSlotNode@TESRace@@QEBAAEBVBSFixedString@@VBGSEquipIndex@@@Z",
+"QEmptyString_2_destroy_empty": "??__Fempty@?1??QEmptyString@BSFixedString@@SAAEBV1@XZ@YAXXZ"
+},
+"3": {
 "?ActorUtils_GetBodyPart3D@f4m_1401e6bd0@@YA_K_K00I@Z": "?GetBodyPart3D@ActorUtils@@YAPEAVNiAVObject@@PEBVBGSBodyPartData@@AEAV2@AEBW4LIMB_ENUM@BGSBodyPartDefs@@_N@Z",
 "?ActorUtils_GetBodyPart3D_2@f4m_1401e6bd0@@YA_KPEAUObject@1@_K1E@Z": "?GetBodyPart3D@ActorUtils@@YAPEAVNiAVObject@@AEBVTESObject@@AEAV2@AEBW4LIMB_ENUM@BGSBodyPartDefs@@_N@Z",
 "?BGSDefaultObject_ctor@f4m_1429b39a0@@YAXPEAXPEBDE1@Z": "??0BGSDefaultObject@@QEAA@PEBDE0@Z",
@@ -37,7 +52,6 @@
 "?CompanionDisableMenuDismissDO_SC_f@f4m_142b5b460@@3DA": "?CompanionDisableMenuDismissDO_SC@@3VBGSDefaultObject@@A",
 "?CompanionDisableMenuTradeDO_SC_f@f4m_1429b3aa0@@3PAEA": "?CompanionDisableMenuTradeDO_SC@@3VBGSDefaultObject@@A",
 "?CompanionDisableMenuTradeDO_SC_f@f4m_142b5b470@@3DA": "?CompanionDisableMenuTradeDO_SC@@3VBGSDefaultObject@@A",
-"?DAT_142c494e8@f4m_1429b3ae0@@3MA": "__real@41700000",
 "?DAT_142c4bb83@f4m_1401e6c30@@3DB": "??_C@_00CNPNBAHC@?$AA@",
 "?DAT_1438ccfd0@f4m_1401e6da0@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@XZ@4PEAV34@EA",
 "?DAT_1438ccfd0@f4m_1401e6ea0@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@XZ@4PEAV34@EA",
@@ -49,13 +63,9 @@
 "?DAT_1458cd0a0@f4m_1401e6ad0@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@XZ@4PEAV34@EA",
 "?DAT_1458d4170@f4m_1401e6c30@@3PAEA": "?empty@?1??QEmptyString@BSFixedString@@SAAEBV2@XZ@4V2@A",
 "?DAT_1458d4178@f4m_1401e6c30@@3IA": "??_B?1??QEmptyString@BSFixedString@@SAAEBV1@XZ@51",
-"?DEG_15_f@f4m_1429b3ae0@@3MA": "DEG_15",
 "?DEG_15_f@f4m_1429b3bb0@@3MA": "DEG_15",
-"?DEG_1_f@f4m_1429b3ae0@@3MA": "DEG_1",
-"?DEG_1_f@f4m_1429b3b00@@3MA": "DEG_1",
 "?DEG_1_f@f4m_1429b3bd0@@3MA": "DEG_1",
 "?DEG_1_f@f4m_1429b3bf0@@3MA": "DEG_1",
-"?DEG_TO_RAD@f4m_1429b3b00@@3MA": "DEG_TO_RAD",
 "?EmptyIdentifierSC_f@f4m_1429b3b20@@3PAEA": "EmptyIdentifierSC",
 "?FastTravelFlightLandingLinkedRefKeyword_DO_f@f4m_1429b3b30@@3PAEA": "?FastTravelFlightLandingLinkedRefKeyword_DO@@3VBGSDefaultObject@@A",
 "?FastTravelFlightLandingLinkedRefKeyword_DO_f@f4m_142b5b480@@3DA": "?FastTravelFlightLandingLinkedRefKeyword_DO@@3VBGSDefaultObject@@A",
@@ -102,8 +112,6 @@
 "?init_CompanionDisableMenuDialogueDO_SC@f4m_1429b3a20@@YAXXZ": "`dynamic initializer for 'CompanionDisableMenuDialogueDO_SC''",
 "?init_CompanionDisableMenuDismissDO_SC@f4m_1429b3a60@@YAXXZ": "`dynamic initializer for 'CompanionDisableMenuDismissDO_SC''",
 "?init_CompanionDisableMenuTradeDO_SC@f4m_1429b3aa0@@YAXXZ": "`dynamic initializer for 'CompanionDisableMenuTradeDO_SC''",
-"?init_DEG_15@f4m_1429b3ae0@@YAXXZ": "`dynamic initializer for 'DEG_15''",
-"?init_DEG_1@f4m_1429b3b00@@YAXXZ": "`dynamic initializer for 'DEG_1''",
 "?init_FastTravelFlightLandingLinkedRefKeyword_DO@f4m_1429b3b30@@YAXXZ": "`dynamic initializer for 'FastTravelFlightLandingLinkedRefKeyword_DO''",
 "?init_PassengerMountCanFastTravel_DO@f4m_1429b3b70@@YAXXZ": "`dynamic initializer for 'PassengerMountCanFastTravel_DO''",
 "?lambda_257183ab@f4m_1401e6ef0@@YA_NAEBQEAUManagedObject@1@@Z": "<lambda_257183ab9ffc8f0302e731e226e6701b>::<helper_func_cdecl>",
@@ -115,20 +123,5 @@
 "?lambda_59c32d61_op_call@f4m_1401e6e30@@YA_NPEAX0@Z": "<lambda_59c32d61d204fa38a19b122cf17802b0>::operator()",
 "?lambda_f6d2f8fe_ctor@f4m_1401e6d10@@YAPEAIPEAIPEBI@Z": "<lambda_f6d2f8fef4392794fabe984054eadf92>::<lambda_f6d2f8fef4392794fabe984054eadf92>",
 "?lambda_f6d2f8fe_op_call@f4m_1401e6d20@@YA_NAEBIAEBQEAX@Z": "<lambda_f6d2f8fef4392794fabe984054eadf92>::operator()"
-},
-"2": {
-"??0BSFixedString@f4m_1401e6f70@@QEAA@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
-"??1BSFixedString@f4m_1401e6b20@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
-"?ActorUtils_GetBodyPart3D@f4m_1401e6b20@@YAPEAXPEAUNameTable@1@PEAUSceneRoot@1@PEBH_N@Z": "?GetBodyPart3D@ActorUtils@@YAPEAVNiAVObject@@PEBVBGSBodyPartData@@AEAV2@AEBW4LIMB_ENUM@BGSBodyPartDefs@@_N@Z",
-"?BGSBodyPartData_GetBodyPart@NameTable@f4m_1401e6b20@@QEAAPEAUNameEntry@2@H@Z": "?GetBodyPart@BGSBodyPartData@@QEBAPEAVBGSBodyPart@@W4LIMB_ENUM@BGSBodyPartDefs@@@Z",
-"?BSFixedString_QLength@BSFixedString@f4m_1401e6b20@@QEBAIXZ": "?QLength@BSFixedString@@QEBAIXZ",
-"?BSFixedString_ctor@BSFixedString@f4m_1401e6b20@@QEAAPEAV12@XZ": "??0BSFixedString@@QEAA@XZ",
-"?BSFixedString_op_assign@BSFixedString@f4m_1401e6b20@@QEAAAEAV12@AEBV12@@Z": "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z",
-"?BSUtilities_GetObjectByName@SceneRoot@f4m_1401e6b20@@QEAAPEAXAEBVBSFixedString@2@_N1@Z": "?GetObjectByName@BSUtilities@@SAPEAVNiAVObject@@PEAV2@AEBVBSFixedString@@_N2@Z",
-"?DAT_142c4bb83@f4m_1401e6f70@@3QBDB": "??_C@_00CNPNBAHC@?$AA@",
-"?DAT_1458d4170@f4m_1401e6f70@@3VBSFixedString@1@A": "?empty@?1??QEmptyString@BSFixedString@@SAAEBV2@XZ@4V2@A",
-"?DAT_1458d4178@f4m_1401e6f70@@3IA": "??_B?1??QEmptyString@BSFixedString@@SAAEBV1@XZ@51",
-"?GetEquipSlotNode@TESRace@f4m_1401e6f70@@QEBAAEBVBSFixedString@2@VBGSEquipIndex@2@@Z": "?GetEquipSlotNode@TESRace@@QEBAAEBVBSFixedString@@VBGSEquipIndex@@@Z",
-"QEmptyString_2_destroy_empty": "??__Fempty@?1??QEmptyString@BSFixedString@@SAAEBV1@XZ@YAXXZ"
 }
 }

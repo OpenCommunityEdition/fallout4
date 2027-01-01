@@ -1,0 +1,20 @@
+// The inline functions and templates of headers that the original's compiler wrote out for BGSPrimitive.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) NiPoint3;
+class __declspec(dllexport) BSMultiBoundSphere;
+class __declspec(dllexport) BSPortal;
+class __declspec(dllexport) BGSPrimitive;
+
+#include "bsmain/bsmultiboundsphere.h"
+#include "bsmain/bsportal.h"
+#include "bsshader/bsfadenode.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/misc/bgsprimitive.h"
+
+template NiPointer<BSFadeNode>::NiPointer<BSFadeNode>();
+template NiPointer<BSPortalSharedNode>::NiPointer<BSPortalSharedNode>();
+template NiPointer<BSPortalSharedNode>::~NiPointer<BSPortalSharedNode>();
+template NiPointer<BSPortalSharedNode> & NiPointer<BSPortalSharedNode>::operator=(BSPortalSharedNode *);
+template BSPortalSharedNode * NiPointer<BSPortalSharedNode>::Acquire(BSPortalSharedNode *);
+template void NiPointer<BSPortalSharedNode>::Release(BSPortalSharedNode *);

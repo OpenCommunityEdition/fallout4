@@ -1,5 +1,9 @@
 {
-"1": {
+"2": {
+"?TESCondition_CheckValue@f4m_14072b050@@YA_NHMM@Z": "?CheckValue@TESCondition@@SA_NW4ENUM_COMPARISON_CONDITION@@MM@Z",
+"__ImageBase": "_sub_140000000"
+},
+"3": {
 "??$IsTrue@UConditionItemIsTrue@f4m_14072afe0@@@TESCondition@f4m_14072afe0@@QEBA_NAEAUConditionCheckParams@1@AEBUConditionItemIsTrue@1@@Z": "??$IsTrue@UConditionItemIsTrue@@@TESCondition@@QEBA_NAEAUConditionCheckParams@@AEBUConditionItemIsTrue@@@Z",
 "??$IsTrue@UConditionItemIsTrue@f4m_14072b6b0@@@TESCondition@f4m_14072b6b0@@QEBA_NAEAUConditionCheckParams@1@AEBUConditionItemIsTrue@1@@Z": "??$IsTrue@UConditionItemIsTrue@@@TESCondition@@QEBA_NAEAUConditionCheckParams@@AEBUConditionItemIsTrue@@@Z",
 "?AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC@f4m_142a63770@@YAXXZ": "AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''",
@@ -49,14 +53,10 @@
 "?DAT_145a05d28@f4m_142a63800@@3MA": "vHk2BSScaleSC+0x8",
 "?DAT_145a05d34@f4m_142a637d0@@3MA": "vBS2HkScaleSC+0x4",
 "?DAT_145a05d38@f4m_142a637d0@@3MA": "vBS2HkScaleSC+0x8",
-"?DEG_15_f@f4m_142a636e0@@3MA": "DEG_15",
 "?DEG_15_f@f4m_142a63750@@3MA": "DEG_15",
 "?DEG_15_f@f4m_142a63770@@3MA": "DEG_15",
-"?DEG_1_f@f4m_142a636e0@@3MA": "DEG_1",
-"?DEG_1_f@f4m_142a63700@@3MA": "DEG_1",
 "?DEG_1_f@f4m_142a63790@@3MA": "DEG_1",
 "?DEG_1_f@f4m_142a637b0@@3MA": "DEG_1",
-"?DEG_TO_RAD@f4m_142a63700@@3MA": "DEG_TO_RAD",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?DestroyNiPtrArray_142bbcf30@f4m_142bbcf30@@YAXXZ": "`dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
 "?EmptyIdentifierSC_f@f4m_142a63720@@3PAEA": "EmptyIdentifierSC",
@@ -168,8 +168,6 @@
 "?fMaxDirectionAngleDifferenceToDetermineAlignedSC_f@f4m_142a63770@@3MA": "fMaxDirectionAngleDifferenceToDetermineAlignedSC",
 "?fSmallAngleS_f@f4m_142a63790@@3MA": "fSmallAngleS",
 "?fSmallAngleSpeedS_f@f4m_142a637b0@@3MA": "fSmallAngleSpeedS",
-"?init_DEG_15@f4m_142a636e0@@YAXXZ": "`dynamic initializer for 'DEG_15''",
-"?init_DEG_1@f4m_142a63700@@YAXXZ": "`dynamic initializer for 'DEG_1''",
 "?init_HandleEntries@f4m_142a63640@@YAHXZ": "`dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
 "?init_HandleManagerLock@f4m_142a63670@@YAXXZ": "`dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''",
 "?init_MaxKeyValue@f4m_142a63680@@YAXXZ": "`dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer * __ptr64,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >,16384>::MaxKeyValue''",
@@ -202,9 +200,5 @@
 "TESConditionItem_InitItem": "?InitItem@TESConditionItem@@QEAAXPEAVTESForm@@@Z",
 "TESConditionItem_IsTrue": "?IsTrue@TESConditionItem@@QEBA_NAEAUConditionCheckParams@@@Z",
 "TESCondition_InitItem": "?InitItem@TESCondition@@QEAAXPEAVTESForm@@@Z"
-},
-"2": {
-"?TESCondition_CheckValue@f4m_14072b050@@YA_NHMM@Z": "?CheckValue@TESCondition@@SA_NW4ENUM_COMPARISON_CONDITION@@MM@Z",
-"__ImageBase": "_sub_140000000"
 }
 }

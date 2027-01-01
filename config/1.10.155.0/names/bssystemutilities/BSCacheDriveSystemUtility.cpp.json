@@ -1,10 +1,7 @@
 {
-"1": {
+"2": {
 "??_7BSCacheDriveSystemUtility@f4m_14292d3f0@@6B@": "??_7BSCacheDriveSystemUtility@@6B@",
 "?BSCacheDriveSystemUtility_Destroy@f4m_14292d3a0@@YAX_J@Z": "?Destroy@BSCacheDriveSystemUtility@@QEAAXXZ",
-"?BSCacheDriveSystemUtility_DoDestroy@f4m_14292d440@@YAXPEAVBSCacheDriveSystemUtility@1@@Z": "?DoDestroy@BSCacheDriveSystemUtility@@EEAAXXZ",
-"?BSCacheDriveSystemUtility_DoFlush@f4m_14292d450@@YAXPEAVBSCacheDriveSystemUtility@1@@Z": "?DoFlush@BSCacheDriveSystemUtility@@EEAAXXZ",
-"?BSCacheDriveSystemUtility_DoInitialize@f4m_14292d460@@YAXPEAVBSCacheDriveSystemUtility@1@@Z": "?DoInitialize@BSCacheDriveSystemUtility@@EEAAXXZ",
 "?BSCacheDriveSystemUtility_Initialize@f4m_14292d340@@YAXPEAVTaskState@1@_N@Z": "?Initialize@BSCacheDriveSystemUtility@@QEAAX_N@Z",
 "?BSCacheDriveSystemUtility_QPartitionPrefix@f4m_14292d3b0@@YAPEAXPEBXI@Z": "?QPartitionPrefix@BSCacheDriveSystemUtility@@QEBAPEBDI@Z",
 "?BSCacheDriveSystemUtility_ctor@f4m_14292d3d0@@YAPEAUObject@1@PEAU21@@Z": "??0BSCacheDriveSystemUtility@@IEAA@XZ",

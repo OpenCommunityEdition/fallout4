@@ -1,32 +1,21 @@
 {
-"1": {
-"?_expandOne@?$hkArrayBase@UEntry@hkFindUniquePositionsUtil@f4m_141ffc9e0@@@f4m_141ffc9e0@@QEAAAEAUEntry@hkFindUniquePositionsUtil@2@AEAVhkMemoryAllocator@2@@Z": "?_expandOne@?$hkArrayBase@UEntry@hkFindUniquePositionsUtil@@@@QEAAAEAUEntry@hkFindUniquePositionsUtil@@AEAVhkMemoryAllocator@@@Z",
+"2": {
+"?hkMapBase_ctor@f4m_141ffc8a0@@YAXPEAX0H@Z": "??0?$hkMapBase@_K_KU?$hkMapOperations@_K@@@@QEAA@PEAXH@Z",
+"?setBuffer@hkFindUniquePositionsUtil@f4m_141ffc8a0@@QEAAXPEAXH@Z": "?setBuffer@hkFindUniquePositionsUtil@@QEAAXPEAXH@Z"
+},
+"3": {
 "?_reserve@hkArrayUtil@f4m_141ffc450@@SA?AUhkResult@2@AEAVhkMemoryAllocator@2@PEAXHH@Z": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
-"?_reserve@hkArrayUtil@f4m_141ffcba0@@SA?AUhkResult@2@AEAVhkMemoryAllocator@2@PEAXHH@Z": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
-"?_reserveMore@hkArrayUtil@f4m_141ffc9e0@@SAXAEAVhkMemoryAllocator@2@PEAXH@Z": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
 "?addPosition@hkFindUniquePositionsUtil@f4m_141ffc510@@QEAAHAEBVhkVector4f@@@Z": "?addPosition@hkFindUniquePositionsUtil@@QEAAHAEBVhkVector4f@@@Z",
 "?clear@?$hkMapBase@_K_KU?$hkMapOperations@_K@f4m_141ffc450@@@f4m_141ffc450@@QEAAXXZ": "?clear@?$hkMapBase@_K_KU?$hkMapOperations@_K@@@@QEAAXXZ",
 "?findKey@?$hkMapBase@_K_KU?$hkMapOperations@_K@f4m_141ffc770@@@f4m_141ffc770@@QEBAPEAVDummy@2@_K@Z": "?findKey@?$hkMapBase@_K_KU?$hkMapOperations@_K@@@@QEBAPEAVDummy@@_K@Z",
 "?findPosition@hkFindUniquePositionsUtil@f4m_141ffc770@@QEBAHAEBVhkVector4f@2@@Z": "?findPosition@hkFindUniquePositionsUtil@@QEBAHAEBVhkVector4f@@@Z",
-"?hkArrayBase_reserve@f4m_141ffca30@@YAPEAUHashSlot_141ffca30@1@PEAUHashTable_141ffca30@1@PEAU21@PEAXH@Z": "?_reserve@?$hkArrayBase@UEntry@hkFindUniquePositionsUtil@@@@QEAA?AUhkResult@@AEAVhkMemoryAllocator@@H@Z",
-"?hkArrayUtil_reserve@f4m_141ffca30@@YAXPEAUHashSlot_141ff0bf0@1@PEAXPEAUHashTable_141ff0bf0@1@HH@Z": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
-"?hkArrayUtil_reserveMore@f4m_141ffcab0@@YAXPEAXPEAUQwordArray_141ff0e30@1@I@Z": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
-"?hkArray_expandOne@f4m_141ffcab0@@YAPEA_KPEAUQwordArray_141ffcab0@1@@Z": "?expandOne@?$hkArray@UEntry@hkFindUniquePositionsUtil@@UhkContainerHeapAllocator@@@@QEAAAEAUEntry@hkFindUniquePositionsUtil@@XZ",
 "?hkContainerHeapAllocator_s_alloc@f4m_141ffc450@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkContainerHeapAllocator_s_alloc@f4m_141ffcab0@@3IA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkFindUniquePositionsUtil_addPosition@f4m_141ffc720@@YAX_K0@Z": "?addPosition@hkFindUniquePositionsUtil@@QEAAHAEBVhkVector4f@@@Z",
 "?hkFindUniquePositionsUtil_addPositions@f4m_141ffc720@@YAX_K_JH@Z": "?addPositions@hkFindUniquePositionsUtil@@QEAAXPEBVhkVector4f@@H@Z",
 "?hkFindUniquePositionsUtil_getSizeInBytesFor@f4m_141ffc860@@YA_KH@Z": "?getSizeInBytesFor@hkFindUniquePositionsUtil@@SAHH@Z",
-"?hkMapBase_ctor@f4m_141ffc990@@YAXPEAX@Z": "??0?$hkMapBase@_K_KU?$hkMapOperations@_K@@@@QEAA@PEAXH@Z",
 "?hkMapBase_getSizeInBytesFor@f4m_141ffc860@@YAIXZ": "?getSizeInBytesFor@?$hkMapBase@_K_KU?$hkMapOperations@_K@@@@SAHH@Z",
-"?hkPointerMap_ctor@f4m_141ffc990@@YAPEAXPEAX@Z": "??0?$hkPointerMap@IHUhkContainerHeapAllocator@@@@QEAA@PEAXH@Z",
-"?reserve@?$hkArray@UElem_141ffcba0@f4m_141ffcba0@@UAlloc_141ffcba0@2@@f4m_141ffcba0@@QEAA?AUhkResult@2@H@Z": "?reserve@?$hkArray@UEntry@hkFindUniquePositionsUtil@@UhkContainerHeapAllocator@@@@QEAA?AUhkResult@@H@Z",
 "?reserve@?$hkMapBase@_K_KU?$hkMapOperations@_K@f4m_141ffc450@@@f4m_141ffc450@@QEAAXAEAVhkMemoryAllocator@2@H@Z": "?reserve@?$hkMapBase@_K_KU?$hkMapOperations@_K@@@@QEAAXAEAVhkMemoryAllocator@@H@Z",
 "?reset@hkFindUniquePositionsUtil@f4m_141ffc450@@QEAAXH@Z": "?reset@hkFindUniquePositionsUtil@@QEAAXH@Z",
 "hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
-},
-"2": {
-"?hkMapBase_ctor@f4m_141ffc8a0@@YAXPEAX0H@Z": "??0?$hkMapBase@_K_KU?$hkMapOperations@_K@@@@QEAA@PEAXH@Z",
-"?setBuffer@hkFindUniquePositionsUtil@f4m_141ffc8a0@@QEAAXPEAXH@Z": "?setBuffer@hkFindUniquePositionsUtil@@QEAAXPEAXH@Z"
 }
 }

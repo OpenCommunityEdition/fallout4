@@ -2,19 +2,6 @@
 #include <stdint.h>
 #include <d3d11.h>
 
-// @f4 0x1423386d0
-// Scaleform::List<Scaleform::Render::MeshCacheItem,Scaleform::Render::MeshCacheItem>::GetNext   sf_list.h:159
-namespace f4m_1423386e0 {
-struct Getter1423386e0 {
-    void* f00;
-    void* value08;
-};
-
-void* Scaleform_List_GetNext(Getter1423386e0* self) {
-    return self->value08;
-}
-}   // namespace f4m_1423386e0
-
 // @f4 0x1423386e0
 // Scaleform::Render::MeshCache::GetParams   render_meshcache.h:532
 namespace f4m_1423386f0 {
@@ -68,34 +55,6 @@ void* Scaleform_Ptr_GetRawRef(void* value)
     return value;
 }
 }   // namespace f4m_142338720
-
-// @f4 0x142338720
-// Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::D3D1x::MeshBuffer *,Scaleform::AllocatorLH<Scaleform::Render::D3D1x::MeshBuffer *,2>,Scaleform::ArrayDefaultPolicy> >::GetSize   sf_array.h:451
-namespace f4m_142338730 {
-struct Getter142338730 {
-    void* f00;
-    void* value08;
-};
-
-void* Scaleform_ArrayBase_GetSize(Getter142338730* self) {
-    return self->value08;
-}
-}   // namespace f4m_142338730
-
-// @f4 0x142338730
-// Scaleform::Render::StrideArray<Scaleform::Render::MeshBase *>::GetSize   render_containers.h:1490
-namespace f4m_142338740 {
-// Object layout used by this accessor; only the field it reads is known.
-struct UnkObj_142338740 {
-    void* unk00;
-    void* unk08;
-};
-
-// Returns the pointer stored at offset 8 of the object.
-void* Render_StrideArray_GetSize(UnkObj_142338740* obj) {
-    return obj->unk08;
-}
-}   // namespace f4m_142338740
 
 // @f4 0x142338740
 // Scaleform::Render::MeshBuffer::GetSize   render_meshcache.h:425

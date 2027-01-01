@@ -1,10 +1,7 @@
 {
-"1": {
-"??2hkbCameraShakeEventPayload@f4m_141dedd10@@SAPEAX_KPEAX@Z": "??2hkbCameraShakeEventPayload@@SAPEAX_KPEAX@Z",
-"?DAT_142c4a7c0@f4m_141dedd00@@3PAEA": "??_7hkBaseObject@@6B@",
+"2": {
 "?DAT_142e67a48@f4m_141dedcb0@@3EA": "??_7hkbCameraShakeEventPayload@@6B@",
 "?DAT_142e67a48@f4m_141dedce0@@3PAEA": "??_7hkbCameraShakeEventPayload@@6B@",
-"?DAT_142e67a48@f4m_141dedcf0@@3PAEA": "??_7hkbCameraShakeEventPayload@@6B@",
 "?cleanupLoadedObjecthkbCameraShakeEventPayload_2@f4m_142b03ce0@@YAXPEAX@Z": "cleanupLoadedObjecthkbCameraShakeEventPayload",
 "?cleanupLoadedObjecthkbCameraShakeEventPayload_f@f4m_141dedcd0@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthkbCameraShakeEventPayload",
 "?finishLoadedObjecthkbCameraShakeEventPayload_2@f4m_142b03ce0@@YAXPEAXH@Z": "finishLoadedObjecthkbCameraShakeEventPayload",
@@ -12,18 +9,13 @@
 "?getVtablehkbCameraShakeEventPayload_f@f4m_141dedce0@@YAPEAXXZ": "getVtablehkbCameraShakeEventPayload",
 "?getVtablehkbCameraShakeEventPayload_f@f4m_142b03ce0@@YAPEBXXZ": "getVtablehkbCameraShakeEventPayload",
 "?hkClass_ctor@f4m_142b03c70@@YAXPEADPEBD0HPEAXH2H2H22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141dedd20@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkbCameraShakeEventPayloadClass_Members@f4m_142b03c70@@3DA": "hkbCameraShakeEventPayloadClass_Members",
 "?hkbCameraShakeEventPayloadClass_f@f4m_142b03c70@@3DA": "?hkbCameraShakeEventPayloadClass@@3VhkClass@@B",
 "?hkbCameraShakeEventPayloadTypeInfo_f@f4m_142b03ce0@@3UHavokTypeInfo@1@A": "?hkbCameraShakeEventPayloadTypeInfo@@3VhkTypeInfo@@B",
 "?hkbCameraShakeEventPayload_Default@f4m_142b03c70@@3DA": "hkbCameraShakeEventPayload_Default",
-"?hkbCameraShakeEventPayload_ctor@f4m_141dedcf0@@YAPEAUObject@1@PEAU21@@Z": "??0hkbCameraShakeEventPayload@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hkbCameraShakeEventPayload_dtor@f4m_141dedd00@@YAPEAXPEAUObject@1@@Z": "??1hkbCameraShakeEventPayload@@UEAA@XZ",
-"?hkbCameraShakeEventPayload_op_delete@f4m_141dedd20@@YAXPEAUGameObject@1@_K@Z": "??3hkbCameraShakeEventPayload@@SAXPEAX_K@Z",
 "?hkbEventPayloadClass@f4m_142b03c70@@3DA": "?hkbEventPayloadClass@@3VhkClass@@B",
 "?init_hkbCameraShakeEventPayloadClass@f4m_142b03c70@@YAXXZ": "`dynamic initializer for 'hkbCameraShakeEventPayloadClass''",
 "?init_hkbCameraShakeEventPayloadTypeInfo@f4m_142b03ce0@@YAXXZ": "`dynamic initializer for 'hkbCameraShakeEventPayloadTypeInfo''",
-"?target_141dedd70@f4m_141dedd70@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkbCameraShakeEventPayload@@UEAAPEAXI@Z",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
 }

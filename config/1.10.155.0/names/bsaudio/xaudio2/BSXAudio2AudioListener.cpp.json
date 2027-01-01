@@ -1,5 +1,9 @@
 {
-"1": {
+"2": {
+"?SetPosition@BSXAudio2AudioListener@f4m_141af55f0@@UEAAXAEBVNiPoint3@@@Z": "?SetPosition@BSXAudio2AudioListener@@UEAAXAEBVNiPoint3@@@Z",
+"?fSecondsPerMillisecondC_f@f4m_141af55f0@@3MB": "fSecondsPerMillisecondC"
+},
+"3": {
 "??_7BSAudioListener@f4m_141af57c0@@6B@": "??_7BSAudioListener@@6B@",
 "?BSXAudio2AudioListener_SetOrientation@f4m_141af56e0@@YAXPEAUObject@1@PEAUArg1@1@PEAUArg2@1@@Z": "?SetOrientation@BSXAudio2AudioListener@@UEAAXAEBVNiPoint3@@0@Z",
 "?D3DXVECTOR3_ctor@f4m_141af5730@@YAPEAUPoint_141af5730@1@PEAU21@MMM@Z": "??0D3DXVECTOR3@@QEAA@MMM@Z",
@@ -13,9 +17,5 @@
 "BSAudioListener_ctor": "??0BSAudioListener@@QEAA@XZ",
 "BSXAudio2AudioListener_ctor": "??0BSXAudio2AudioListener@@QEAA@XZ",
 "DAT_142e09d60": "??_7BSXAudio2AudioListener@@6B@"
-},
-"2": {
-"?SetPosition@BSXAudio2AudioListener@f4m_141af55f0@@UEAAXAEBVNiPoint3@@@Z": "?SetPosition@BSXAudio2AudioListener@@UEAAXAEBVNiPoint3@@@Z",
-"?fSecondsPerMillisecondC_f@f4m_141af55f0@@3MB": "fSecondsPerMillisecondC"
 }
 }

@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "??1Base_BSCompanionConnection_dtor@f4m_141b0ced0@@UEAA@XZ": "??1BSCompanionConnection@@UEAA@XZ",
 "??1Member_BSCompanionSocket_dtor@f4m_141b0ced0@@QEAA@XZ": "??1BSCompanionSocket@@UEAA@XZ",
 "??_7BSCompanionDirectConnection@f4m_141b0ced0@@6B@": "??_7BSCompanionDirectConnection@@6B@",
@@ -9,13 +9,11 @@
 "?BSCompanionDirectConnection_IsConnected@f4m_141b0cf50@@YAEPEAX0@Z": "?IsConnected@BSCompanionDirectConnection@@UEBA_NXZ",
 "?BSCompanionDirectConnection_ReceiveCore@f4m_141b0ce50@@YA_K_K000@Z": "?ReceiveCore@BSCompanionDirectConnection@@MEAAXPEAE_KAEA_K@Z",
 "?BSCompanionDirectConnection_RegisterOnDisconnect@f4m_141b0cdc0@@YAXPEAUObject@1@@Z": "?RegisterOnDisconnect@BSCompanionDirectConnection@@UEAAXPEAV?$BSTEventSink@UEvent@OnCompanionDisconnected@@@@@Z",
-"?BSCompanionDirectConnection_RequiresKeepAlive@f4m_141b0cf70@@YA_NPEBVBSCompanionDirectConnection@1@@Z": "?RequiresKeepAlive@BSCompanionDirectConnection@@MEBA_NXZ",
 "?BSCompanionDirectConnection_SendCore@f4m_141b0ce00@@YAX_K00@Z": "?SendCore@BSCompanionDirectConnection@@MEAAXPEBE_K@Z",
 "?BSCompanionDirectConnection_UnregisterOnDisconnect@f4m_141b0cde0@@YAXPEAUObject@1@@Z": "?UnregisterOnDisconnect@BSCompanionDirectConnection@@UEAAXPEAV?$BSTEventSink@UEvent@OnCompanionDisconnected@@@@@Z",
 "?BSCompanionDirectConnection_ctor@f4m_141b0cd30@@YAPEAUObject@1@PEAU21@_K@Z": "??0BSCompanionDirectConnection@@QEAA@_K@Z",
 "?BSCompanionDirectConnection_dtor@f4m_141b0cd80@@YAXPEAUObject@1@@Z": "??1BSCompanionDirectConnection@@UEAA@XZ",
 "?BSCompanionDirectConnection_scalar_deleting_destructor@BSCompanionDirectConnection@f4m_141b0ced0@@QEAAPEAXI@Z": "??_EBSCompanionDirectConnection@@UEAAPEAXI@Z",
-"?BSCompanionSocket_QConnected@f4m_141b0cf60@@YAIPEAUUnkObject@1@@Z": "?QConnected@BSCompanionSocket@@QEBA_NXZ",
 "?BSCompanionSocket_RegisterOnDisconnect@f4m_141b0cdc0@@YAXPEAX@Z": "?RegisterOnDisconnect@BSCompanionSocket@@QEAAXPEAV?$BSTEventSink@UEvent@OnCompanionDisconnected@@@@@Z",
 "?BSCompanionSocket_UnregisterOnDisconnect@f4m_141b0cde0@@YAXPEAX@Z": "?UnregisterOnDisconnect@BSCompanionSocket@@QEAAXPEAV?$BSTEventSink@UEvent@OnCompanionDisconnected@@@@@Z",
 "?BSCompanionSocket_ctor@f4m_141b0cd30@@YAXPEAX_K@Z": "??0BSCompanionSocket@@QEAA@_K@Z",

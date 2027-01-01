@@ -1,0 +1,15 @@
+// The inline functions and templates of headers that the original's compiler wrote out for HUDModes.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) HUDModeInitParams;
+class __declspec(dllexport) HUDModeType;
+
+#include "bscore/bstarray.h"
+#include "game/interface/hud/hudmodes.h"
+
+template BSTArray<HUDModeType, BSTArrayHeapAllocator>::BSTArray(unsigned int);
+template BSTArray<HUDModeType, BSTArrayHeapAllocator>::BSTArray<HUDModeType, BSTArrayHeapAllocator>();
+template unsigned int BSTArray<HUDModeType, BSTArrayHeapAllocator>::Add(HUDModeType &&);
+template unsigned int BSTArray<HUDModeType, BSTArrayHeapAllocator>::AddUninitialized();
+template HUDModeType const & BSTArray<HUDModeType, BSTArrayHeapAllocator>::GetLast() const;
+template bool BSTArray<HUDModeType, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
+template bool BSTArray<HUDModeType, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);

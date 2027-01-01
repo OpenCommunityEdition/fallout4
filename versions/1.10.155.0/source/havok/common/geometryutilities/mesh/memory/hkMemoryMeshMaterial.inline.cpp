@@ -1,0 +1,51 @@
+// The inline functions and templates of headers that the original's compiler wrote out for hkMemoryMeshMaterial.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkMeshMaterial;
+
+#include "havok/common/base/container/array/hkarrayutil.h"
+#include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hktrait.h"
+#include "havok/common/geometryutilities/mesh/hkmeshshape.h"
+#include "havok/common/geometryutilities/mesh/hkmeshtexture.h"
+#include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/types/hkrefptr.h"
+
+template void hkArray<hkRefPtr<hkMeshTexture>, hkContainerHeapAllocator>::append<hkRefPtr<hkMeshTexture>>(hkArrayBase<hkRefPtr<hkMeshTexture>> const &);
+template void hkArrayUtil::construct<hkRefPtr<hkMeshTexture>>(hkRefPtr<hkMeshTexture> *, int, hkTrait::TraitBool<0>);
+template void hkArrayUtil::constructWithArray<hkRefPtr<hkMeshTexture>>(hkRefPtr<hkMeshTexture> *, int, hkRefPtr<hkMeshTexture> const *, hkTrait::TraitBool<0>);
+template void hkArrayUtil::constructWithCopy<hkRefPtr<hkMeshTexture>>(hkRefPtr<hkMeshTexture> *, int, hkRefPtr<hkMeshTexture> const &, hkTrait::TraitBool<0>);
+template void hkArrayUtil::destruct<hkRefPtr<hkMeshTexture>>(hkRefPtr<hkMeshTexture> *, int, hkTrait::TraitBool<0>);
+template hkRefPtr<hkMeshTexture> const * hkAddByteOffsetConst<hkRefPtr<hkMeshTexture>>(hkRefPtr<hkMeshTexture> const *, __int64);
+template hkArray<hkRefPtr<hkMeshTexture>, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
+template hkArray<hkRefPtr<hkMeshTexture>, hkContainerHeapAllocator>::hkArray<hkRefPtr<hkMeshTexture>, hkContainerHeapAllocator>();
+template hkArrayBase<hkRefPtr<hkMeshTexture>>::hkArrayBase(hkFinishLoadedObjectFlag);
+template hkArrayBase<hkRefPtr<hkMeshTexture>>::hkArrayBase<hkRefPtr<hkMeshTexture>>();
+template hkRefPtr<hkMeshTexture>::hkRefPtr(hkRefPtr<hkMeshTexture> const &);
+template hkRefPtr<hkMeshTexture>::hkRefPtr(hkMeshTexture *);
+template hkRefPtr<hkMeshTexture>::hkRefPtr<hkMeshTexture>();
+template hkArray<hkRefPtr<hkMeshTexture>, hkContainerHeapAllocator>::~hkArray<hkRefPtr<hkMeshTexture>, hkContainerHeapAllocator>();
+template hkArrayBase<hkRefPtr<hkMeshTexture>>::~hkArrayBase<hkRefPtr<hkMeshTexture>>();
+template hkRefPtr<hkMeshTexture>::~hkRefPtr<hkMeshTexture>();
+template void hkRefPtr<hkMeshTexture>::operator delete(void *, unsigned __int64);
+template void hkRefPtr<hkMeshTexture>::operator=(hkMeshTexture *);
+template hkRefPtr<hkMeshTexture> & hkArrayBase<hkRefPtr<hkMeshTexture>>::operator[](int);
+template hkRefPtr<hkMeshTexture> const & hkArrayBase<hkRefPtr<hkMeshTexture>>::operator[](int) const;
+template hkMeshTexture * hkRefPtr<hkMeshTexture>::operator->() const;
+template void hkArrayBase<hkRefPtr<hkMeshTexture>>::_append(hkMemoryAllocator &, hkRefPtr<hkMeshTexture> const *, int);
+template void hkArrayBase<hkRefPtr<hkMeshTexture>>::_clearAndDeallocate(hkMemoryAllocator &);
+template void hkArrayBase<hkRefPtr<hkMeshTexture>>::_insertAt(hkMemoryAllocator &, int, hkRefPtr<hkMeshTexture> const *, int);
+template hkResult hkArrayBase<hkRefPtr<hkMeshTexture>>::_reserve(hkMemoryAllocator &, int);
+template void hkArrayBase<hkRefPtr<hkMeshTexture>>::_setSize(hkMemoryAllocator &, int);
+template void hkArrayBase<hkRefPtr<hkMeshTexture>>::_setSize(hkMemoryAllocator &, int, hkRefPtr<hkMeshTexture> const &);
+template void hkArrayBase<hkRefPtr<hkMeshTexture>>::_spliceInto(hkMemoryAllocator &, int, int, hkRefPtr<hkMeshTexture> const *, int);
+template void hkArray<hkRefPtr<hkMeshTexture>, hkContainerHeapAllocator>::append(hkRefPtr<hkMeshTexture> const *, int);
+template hkRefPtr<hkMeshTexture> const * hkArrayBase<hkRefPtr<hkMeshTexture>>::begin() const;
+template void hkArrayBase<hkRefPtr<hkMeshTexture>>::clear();
+template void hkArray<hkRefPtr<hkMeshTexture>, hkContainerHeapAllocator>::clearAndDeallocate();
+template int hkArrayBase<hkRefPtr<hkMeshTexture>>::getCapacity() const;
+template int hkArrayBase<hkRefPtr<hkMeshTexture>>::getSize() const;
+template void hkArray<hkRefPtr<hkMeshTexture>, hkContainerHeapAllocator>::setSize(int);
+template void hkArray<hkRefPtr<hkMeshTexture>, hkContainerHeapAllocator>::setSize(int, hkRefPtr<hkMeshTexture> const &);
+template hkMeshTexture * hkRefPtr<hkMeshTexture>::val() const;

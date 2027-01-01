@@ -1,5 +1,20 @@
 {
-"1": {
+"2": {
+"??0BSFixedString@f4m_142834550@@QEAA@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
+"??0DebrisInstanceNode@NVFlex@f4m_142834610@@AEAA@_KPEAVBSGeometry@2@@Z": "??0DebrisInstanceNode@NVFlex@@AEAA@_KPEAVBSGeometry@@@Z",
+"??1BSFixedString@f4m_142834550@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
+"?BSCRC32_GenerateCRC@f4m_142834610@@YAIAEAIPEIBDHI@Z": "?GenerateCRC@BSCRC32@@YAIAEAIPEIBDW4ForceCaseMode@1@I@Z",
+"?BSCRC32_GenerateCRC_2@f4m_142834610@@YAXAEAIPEIBXII@Z": "?GenerateCRC@BSCRC32@@YAXAEAIPEIBXII@Z",
+"?BSLightingShaderProperty_ms_RTTI@f4m_142834610@@3VNiRTTI@1@A": "?ms_RTTI@BSLightingShaderProperty@@2VNiRTTI@@B",
+"?BSNiNode_ctor@f4m_142834550@@YAXPEAUObject@1@_KE@Z": "??0BSNiNode@@QEAA@PEAVNiNode@@_N@Z",
+"?DAT_142c677cc@f4m_142834550@@3PADA": "??_C@_04DLJPNKPJ@FLEX?$AA@",
+"?DAT_1430970e8@f4m_142834550@@3PAPEAXA": "??_7DebrisInstanceNode@NVFlex@@6B@",
+"?Interpose@DebrisInstanceNode@NVFlex@f4m_142834610@@SA?AV?$NiPointer@VDebrisInstanceNode@NVFlex@f4m_142834610@@@3@PEAVBSGeometry@3@@Z": "?Interpose@DebrisInstanceNode@NVFlex@@SA?AV?$NiPointer@VDebrisInstanceNode@NVFlex@@@@PEAVBSGeometry@@@Z",
+"?NVFlex_DebrisInstanceNode_ctor@f4m_142834550@@YAPEAUObject@1@PEAU21@_K@Z": "??0DebrisInstanceNode@NVFlex@@QEAA@PEAVNiNode@@@Z",
+"?NiAVObject_op_new@f4m_142834610@@YAPEAX_K@Z": "??2NiAVObject@@SAPEAX_K@Z",
+"?NiObjectNET_SetName@f4m_142834550@@YAXPEAUObject@1@AEBVBSFixedString@1@@Z": "?SetName@NiObjectNET@@QEAAX$$QEAVBSFixedString@@@Z"
+},
+"3": {
 "?BSFixedString_ctor@f4m_1428349f0@@YAPEAXPEAXPEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
 "?BSFixedString_ctor@f4m_142834a70@@YA_K_K0@Z": "??0BSFixedString@@QEAA@PEBD@Z",
 "?BSFixedString_dtor@f4m_1428349f0@@YAXPEAX@Z": "??1BSFixedString@@QEAA@XZ",
@@ -46,14 +61,12 @@
 "?NVFlex_DebrisInstanceNode_CacheWorldTransform@f4m_142834a70@@YAX_K@Z": "?CacheWorldTransform@DebrisInstanceNode@NVFlex@@AEAAXXZ",
 "?NVFlex_DebrisInstanceNode_CopyMembers@DebrisInstanceNode@f4m_1428343c0@@QEAAXPEAV12@PEAUNodeSource@2@@Z": "?CopyMembers@DebrisInstanceNode@NVFlex@@QEAAXPEAV12@AEAVNiCloningProcess@@@Z",
 "?NVFlex_DebrisInstanceNode_CreateClone@DebrisInstanceNode@f4m_1428343c0@@QEAAPEAV12@PEAUNodeSource@2@@Z": "?CreateClone@DebrisInstanceNode@NVFlex@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
-"?NVFlex_DebrisInstanceNode_GetRTTI@BGSProcedureRangeExecState@f4m_142835080@@QEBAPEBXXZ": "?GetRTTI@DebrisInstanceNode@NVFlex@@UEBAPEBVNiRTTI@@XZ",
 "?NVFlex_DebrisInstanceNode_UpdateDownwardPass@RenderObject@f4m_142834880@@QEAAXPEAURenderUpdate@2@I@Z": "?UpdateDownwardPass@DebrisInstanceNode@NVFlex@@UEAAXAEAVNiUpdateData@@I@Z",
 "?NVFlex_DebrisInstanceNode_UpdateWorldData@TransformTracker@f4m_142834970@@QEAAXXZ": "?UpdateWorldData@DebrisInstanceNode@NVFlex@@UEAAXPEAVNiUpdateData@@@Z",
 "?NVFlex_DebrisInstanceNode_ctor@f4m_1428343c0@@YAPEAVDebrisInstanceNode@1@PEAX@Z": "??0DebrisInstanceNode@NVFlex@@AEAA@XZ",
 "?NVFlex_DebrisInstanceNode_ctor@f4m_1428349f0@@YAPEAXPEAUObject@1@@Z": "??0DebrisInstanceNode@NVFlex@@AEAA@XZ",
 "?NVFlex_DebrisInstanceNode_ctor_2@f4m_142834a70@@YAPEA_KPEA_K_K_J@Z": "??0DebrisInstanceNode@NVFlex@@AEAA@_KPEAVBSGeometry@@@Z",
 "?NVFlex_DebrisInstanceNode_dtor@f4m_1428345d0@@YAXPEAUObject@1@@Z": "??1DebrisInstanceNode@NVFlex@@UEAA@XZ",
-"?NVFlex_DebrisInstanceNode_ms_RTTI@f4m_142835080@@3DA": "?ms_RTTI@DebrisInstanceNode@NVFlex@@2VNiRTTI@@B",
 "?NVFlex_DebrisInstanceNode_ms_RTTI@f4m_142b4bd70@@3UTypeRegistration@1@A": "?ms_RTTI@DebrisInstanceNode@NVFlex@@2VNiRTTI@@B",
 "?NVFlex_DebrisInstanceNode_scalar_deleting_destructor@f4m_142834e50@@YAPEAUDebrisInstanceNode@NVFlex@1@PEAU231@I@Z": "??_EDebrisInstanceNode@NVFlex@@UEAAPEAXI@Z",
 "?NiAVObject_UpdateWorldData@f4m_142834970@@YAXPEAUTransformTracker@1@@Z": "?UpdateWorldData@NiAVObject@@UEAAXPEAVNiUpdateData@@@Z",
@@ -73,20 +86,5 @@
 "BSNiNode_CopyMembers": "?CopyMembers@BSNiNode@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "DirectX_g_XMIdentityR3": "?g_XMIdentityR3@DirectX@@3UXMVECTORF32@1@B",
 "DirectX_g_XMMask3": "?g_XMMask3@DirectX@@3UXMVECTORI32@1@B"
-},
-"2": {
-"??0BSFixedString@f4m_142834550@@QEAA@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
-"??0DebrisInstanceNode@NVFlex@f4m_142834610@@AEAA@_KPEAVBSGeometry@2@@Z": "??0DebrisInstanceNode@NVFlex@@AEAA@_KPEAVBSGeometry@@@Z",
-"??1BSFixedString@f4m_142834550@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
-"?BSCRC32_GenerateCRC@f4m_142834610@@YAIAEAIPEIBDHI@Z": "?GenerateCRC@BSCRC32@@YAIAEAIPEIBDW4ForceCaseMode@1@I@Z",
-"?BSCRC32_GenerateCRC_2@f4m_142834610@@YAXAEAIPEIBXII@Z": "?GenerateCRC@BSCRC32@@YAXAEAIPEIBXII@Z",
-"?BSLightingShaderProperty_ms_RTTI@f4m_142834610@@3VNiRTTI@1@A": "?ms_RTTI@BSLightingShaderProperty@@2VNiRTTI@@B",
-"?BSNiNode_ctor@f4m_142834550@@YAXPEAUObject@1@_KE@Z": "??0BSNiNode@@QEAA@PEAVNiNode@@_N@Z",
-"?DAT_142c677cc@f4m_142834550@@3PADA": "??_C@_04DLJPNKPJ@FLEX?$AA@",
-"?DAT_1430970e8@f4m_142834550@@3PAPEAXA": "??_7DebrisInstanceNode@NVFlex@@6B@",
-"?Interpose@DebrisInstanceNode@NVFlex@f4m_142834610@@SA?AV?$NiPointer@VDebrisInstanceNode@NVFlex@f4m_142834610@@@3@PEAVBSGeometry@3@@Z": "?Interpose@DebrisInstanceNode@NVFlex@@SA?AV?$NiPointer@VDebrisInstanceNode@NVFlex@@@@PEAVBSGeometry@@@Z",
-"?NVFlex_DebrisInstanceNode_ctor@f4m_142834550@@YAPEAUObject@1@PEAU21@_K@Z": "??0DebrisInstanceNode@NVFlex@@QEAA@PEAVNiNode@@@Z",
-"?NiAVObject_op_new@f4m_142834610@@YAPEAX_K@Z": "??2NiAVObject@@SAPEAX_K@Z",
-"?NiObjectNET_SetName@f4m_142834550@@YAXPEAUObject@1@AEBVBSFixedString@1@@Z": "?SetName@NiObjectNET@@QEAAX$$QEAVBSFixedString@@@Z"
 }
 }

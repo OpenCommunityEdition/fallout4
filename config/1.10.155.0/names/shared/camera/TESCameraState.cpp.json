@@ -1,13 +1,4 @@
 {
-"1": {
-"?Begin@TransitionState@f4m_14082ef50@@MEAAXXZ": "?Begin@TransitionState@@MEAAXXZ",
-"?CorrectQuaternion@TransitionState@f4m_14082ef50@@SAXAEAVNiQuaternion@2@AEBV32@@Z": "?CorrectQuaternion@TransitionState@@SAXAEAVNiQuaternion@@AEBV2@@Z",
-"?DAT_145b5b6d8@f4m_14082ef50@@3_KA": "?appTimer@@3VBSTimer@@A+0x18",
-"?FromRotation@NiQuaternion@f4m_14082ef50@@QEAAXAEBVNiMatrix3@2@@Z": "?FromRotation@NiQuaternion@@QEAAXAEBVNiMatrix3@@@Z",
-"?TESCamera_GetCameraRoot@f4m_14082ef50@@YA_NPEAE0@Z": "?GetCameraRoot@TESCamera@@QEAA_NAEAV?$NiPointer@VNiNode@@@@@Z",
-"?TransitionState_SetTarget@TransformFollower@f4m_14082eba0@@QEAAXAEBUTransformSourcePtr@2@M@Z": "?SetTarget@TransitionState@@QEAAXAEAV?$BSTSmartPointer@VTESCameraState@@UBSTSmartPointerIntrusiveRefCount@@@@M@Z",
-"BSTSmartPointer_op_assign": "??4?$BSTSmartPointer@VTESCameraState@@UBSTSmartPointerIntrusiveRefCount@@@@QEAAAEBV0@AEBV0@@Z"
-},
 "2": {
 "??GNiQuaternion@f4m_14082ec30@@QEBA?AV01@XZ": "??GNiQuaternion@@QEBA?AV0@XZ",
 "?CorrectQuaternion@TransitionState@f4m_14082ec30@@SAXAEAVNiQuaternion@2@AEBV32@@Z": "?CorrectQuaternion@TransitionState@@SAXAEAVNiQuaternion@@AEBV2@@Z"
@@ -19,5 +10,14 @@
 "?ProcessForwardableRequest@f4m_14082eca0@@YAXPEAX0@Z": "?Update@NiAVObject@@QEAAXAEAVNiUpdateData@@@Z",
 "?TESCamera_GetCameraRoot@f4m_14082eca0@@YA_NPEAXAEAUCameraRoot@1@@Z": "?GetCameraRoot@TESCamera@@QEAA_NAEAV?$NiPointer@VNiNode@@@@@Z",
 "?Update@TransitionState@f4m_14082eca0@@MEAAXAEAV?$BSTSmartPointer@VTESCameraState@f4m_14082eca0@@UBSTSmartPointerIntrusiveRefCount@2@@2@@Z": "?Update@TransitionState@@MEAAXAEAV?$BSTSmartPointer@VTESCameraState@@UBSTSmartPointerIntrusiveRefCount@@@@@Z"
+},
+"4": {
+"?Begin@TransitionState@f4m_14082ef50@@MEAAXXZ": "?Begin@TransitionState@@MEAAXXZ",
+"?CorrectQuaternion@TransitionState@f4m_14082ef50@@SAXAEAVNiQuaternion@2@AEBV32@@Z": "?CorrectQuaternion@TransitionState@@SAXAEAVNiQuaternion@@AEBV2@@Z",
+"?DAT_145b5b6d8@f4m_14082ef50@@3_KA": "?appTimer@@3VBSTimer@@A+0x18",
+"?FromRotation@NiQuaternion@f4m_14082ef50@@QEAAXAEBVNiMatrix3@2@@Z": "?FromRotation@NiQuaternion@@QEAAXAEBVNiMatrix3@@@Z",
+"?TESCamera_GetCameraRoot@f4m_14082ef50@@YA_NPEAE0@Z": "?GetCameraRoot@TESCamera@@QEAA_NAEAV?$NiPointer@VNiNode@@@@@Z",
+"?TransitionState_SetTarget@TransformFollower@f4m_14082eba0@@QEAAXAEBUTransformSourcePtr@2@M@Z": "?SetTarget@TransitionState@@QEAAXAEAV?$BSTSmartPointer@VTESCameraState@@UBSTSmartPointerIntrusiveRefCount@@@@M@Z",
+"BSTSmartPointer_op_assign": "??4?$BSTSmartPointer@VTESCameraState@@UBSTSmartPointerIntrusiveRefCount@@@@QEAAAEBV0@AEBV0@@Z"
 }
 }

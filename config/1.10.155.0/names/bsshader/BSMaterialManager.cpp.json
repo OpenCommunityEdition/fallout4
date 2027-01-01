@@ -1,5 +1,5 @@
 {
-"1": {
+"3": {
 "??0BSMaterialManager@f4m_14285fa50@@QEAA@XZ": "??0BSMaterialManager@@QEAA@XZ",
 "?AcquireRead_f@f4m_1428600e0@@YAXPECJPEAI@Z": "?AcquireRead@?A0xc4240a28@@YAXAEAV?$BSTAtomicValue@$$CCI@@AEAVBSSafeSleep@@@Z",
 "?AcquireWrite_f@?A0x@f4m_142860190@@YAXAEAU?$BSTAtomicValue_142860190@$$CCJ@2@AEAVBSSafeSleep@2@@Z": "?AcquireWrite@?A0xc4240a28@@YAXAEAV?$BSTAtomicValue@$$CCI@@AEAVBSSafeSleep@@@Z",
@@ -24,12 +24,5 @@
 "?TryPromoteToWriteOrReleaseRead_f@f4m_142860210@@YA_NAEAU?$BSTAtomicValue@$$CCI@1@AEAUBSSafeSleep@1@@Z": "?TryPromoteToWriteOrReleaseRead@?A0xc4240a28@@YA_NAEAV?$BSTAtomicValue@$$CCI@@AEAVBSSafeSleep@@@Z",
 "?UnregisterMaterial@BSMaterialManager@f4m_14285ffa0@@QEAAXPEAVBSShaderMaterial@2@@Z": "?UnregisterMaterial@BSMaterialManager@@QEAAXPEAVBSShaderMaterial@@@Z",
 "?UpdateInitState@MemoryManager@f4m_14285fa50@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
-},
-"2": {
-"??__EbWarnOnMaterialCollisions@f4m_142b4caa0@@YAXXZ": "`dynamic initializer for 'bWarnOnMaterialCollisions''",
-"??__FbWarnOnMaterialCollisions@f4m_142c09dc0@@YAXXZ": "`dynamic atexit destructor for 'bWarnOnMaterialCollisions''",
-"?bWarnOnMaterialCollisions@f4m_142b4caa0@@3V?$SettingT@VINISettingCollection@@@@A": "?bWarnOnMaterialCollisions@@3V?$SettingT@VINISettingCollection@@@@A",
-"?bWarnOnMaterialCollisions@f4m_142c09dc0@@3V?$SettingT@VINISettingCollection@@@@A": "?bWarnOnMaterialCollisions@@3V?$SettingT@VINISettingCollection@@@@A",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 }
 }

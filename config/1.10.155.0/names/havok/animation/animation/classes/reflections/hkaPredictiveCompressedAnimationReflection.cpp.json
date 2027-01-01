@@ -1,5 +1,9 @@
 {
-"1": {
+"2": {
+"??0hkaPredictiveCompressedAnimation@f4m_141e13970@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkaPredictiveCompressedAnimation@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?finishLoadedObjecthkaPredictiveCompressedAnimation@f4m_141e13970@@YAXPEAX_N@Z": "finishLoadedObjecthkaPredictiveCompressedAnimation"
+},
+"3": {
 "?cleanupLoadedObjecthkaPredictiveCompressedAnimationTrackCompressionParams_f@f4m_141e13960@@YAXXZ": "cleanupLoadedObjecthkaPredictiveCompressedAnimationTrackCompressionParams",
 "?cleanupLoadedObjecthkaPredictiveCompressedAnimation_f@f4m_141e13990@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthkaPredictiveCompressedAnimation",
 "?cleanupLoadedObjecthkaPredictiveCompressedAnimation_f@f4m_142b14470@@YAXPEAX@Z": "cleanupLoadedObjecthkaPredictiveCompressedAnimation",
@@ -19,9 +23,5 @@
 "?init_hkaPredictiveCompressedAnimationClass@f4m_142b14390@@YAXXZ": "`dynamic initializer for 'hkaPredictiveCompressedAnimationClass''",
 "?init_hkaPredictiveCompressedAnimationTrackCompressionParamsClass@f4m_142b14410@@YAXXZ": "`dynamic initializer for 'hkaPredictiveCompressedAnimationTrackCompressionParamsClass''",
 "?init_hkaPredictiveCompressedAnimationTypeInfo@f4m_142b14470@@YAXXZ": "`dynamic initializer for 'hkaPredictiveCompressedAnimationTypeInfo''"
-},
-"2": {
-"??0hkaPredictiveCompressedAnimation@f4m_141e13970@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkaPredictiveCompressedAnimation@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?finishLoadedObjecthkaPredictiveCompressedAnimation@f4m_141e13970@@YAXPEAX_N@Z": "finishLoadedObjecthkaPredictiveCompressedAnimation"
 }
 }

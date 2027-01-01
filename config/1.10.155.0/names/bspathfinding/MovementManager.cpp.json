@@ -1,5 +1,11 @@
 {
-"1": {
+"2": {
+"?MovementArbitrationAverage_Arbitrate@f4m_142519010@@YA_NPEAXAEAUWeightedModifierVisitor@1@AEAM@Z": "?Arbitrate@?$MovementArbitrationAverage@M@@UEAA_NAEAV?$WeightedModifierVisitor@M@@AEAM@Z"
+},
+"3": {
+"?DoArbitrate@?$MovementArbitrationMaxWeight@V?$BSTSmartPointer@VIMovementParameters@f4m_142519130@@UBSTSmartPointerIntrusiveRefCount@2@@f4m_142519130@@@f4m_142519130@@SA_NAEAV?$WeightedModifierVisitor@V?$BSTSmartPointer@VIMovementParameters@f4m_142519130@@UBSTSmartPointerIntrusiveRefCount@2@@f4m_142519130@@@2@AEAV?$BSTSmartPointer@VIMovementParameters@f4m_142519130@@UBSTSmartPointerIntrusiveRefCount@2@@2@@Z": "?DoArbitrate@?$MovementArbitrationMaxWeight@V?$BSTSmartPointer@VIMovementParameters@@UBSTSmartPointerIntrusiveRefCount@@@@@@SA_NAEAV?$WeightedModifierVisitor@V?$BSTSmartPointer@VIMovementParameters@@UBSTSmartPointerIntrusiveRefCount@@@@@@AEAV?$BSTSmartPointer@VIMovementParameters@@UBSTSmartPointerIntrusiveRefCount@@@@@Z"
+},
+"4": {
 "??_7?$MovementArbitrationScheme@VNiPoint3@f4m_142518d10@@@f4m_142518d10@@6B@": "??_7?$MovementArbitrationScheme@VNiPoint3@@@@6B@",
 "??_7?$MovementArbitrationScheme@VNiPoint3@f4m_142518e00@@@f4m_142518e00@@6B@": "??_7?$MovementArbitrationScheme@VNiPoint3@@@@6B@",
 "??_7?$MovementArbitrationScheme@VNiPoint3@f4m_142518ef0@@@f4m_142518ef0@@6B@": "??_7?$MovementArbitrationScheme@VNiPoint3@@@@6B@",
@@ -12,11 +18,6 @@
 "?BSPathingSolution_ctor@f4m_142518550@@YAPEAUMovementState@1@PEAX@Z": "??0BSPathingSolution@@QEAA@XZ",
 "?BSPathingSolution_dtor@f4m_1425187d0@@YAXPEAUType1_30@1@@Z": "??1BSPathingSolution@@QEAA@XZ",
 "?BSTSmartPointerIntrusiveRefCount_Acquire@f4m_142518ff0@@YAPEAUSelf_142518ff0@1@PEAU21@@Z": "?Acquire@?$BSTSmartPointerIntrusiveRefCount@VNullMovementSelectIdleResult@@@@SAPEAVNullMovementSelectIdleResult@@PEAV2@@Z",
-"?BSTSmartPointerIntrusiveRefCount_Release@f4m_142519350@@YAXPEAURefCounted@1@@Z": "?Release@?$BSTSmartPointerIntrusiveRefCount@VMovementArbitrationAverageFloat@@@@SAXPEAVMovementArbitrationAverageFloat@@@Z",
-"?BSTSmartPointerIntrusiveRefCount_Release_2@f4m_142519370@@YAXPEAURefCounted@1@@Z": "?Release@?$BSTSmartPointerIntrusiveRefCount@VMovementArbitrationMaxWeightParameters@@@@SAXPEAVMovementArbitrationMaxWeightParameters@@@Z",
-"?BSTSmartPointerIntrusiveRefCount_Release_3@f4m_142519390@@YAXPEAURefCounted@1@@Z": "?Release@?$BSTSmartPointerIntrusiveRefCount@VMovementArbitrationMaxWeightPoint@@@@SAXPEAVMovementArbitrationMaxWeightPoint@@@Z",
-"?BSTSmartPointerIntrusiveRefCount_Release_4@f4m_1425193b0@@YAXPEAURefCounted@1@@Z": "?Release@?$BSTSmartPointerIntrusiveRefCount@VMovementArbitrationVectorAdd@@@@SAXPEAVMovementArbitrationVectorAdd@@@Z",
-"?BSTSmartPointerIntrusiveRefCount_Release_5@f4m_1425193d0@@YAXPEAURefCounted@1@@Z": "?Release@?$BSTSmartPointerIntrusiveRefCount@VMovementMessageBlocked@@@@SAXPEAVMovementMessageBlocked@@@Z",
 "?BSTSmartPointer_ctor@f4m_1425188e0@@YAPEAUTargetObject@1@PEAU21@PEAX@Z": "??$?0VNullMovementSelectIdleResult@@@?$BSTSmartPointer@VIMovementPlayIdleResult@@UBSTSmartPointerIntrusiveRefCount@@@@QEAA@PEAVNullMovementSelectIdleResult@@@Z",
 "?DAT_142c494e8@f4m_142b3b3b0@@3MA": "__real@41700000",
 "?DAT_143030e38@f4m_142518d60@@3QBQEBXB": "??_7?$MovementArbitrationScheme@M@@6B@",
@@ -103,11 +104,5 @@
 "DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
-},
-"2": {
-"?MovementArbitrationAverage_Arbitrate@f4m_142519010@@YA_NPEAXAEAUWeightedModifierVisitor@1@AEAM@Z": "?Arbitrate@?$MovementArbitrationAverage@M@@UEAA_NAEAV?$WeightedModifierVisitor@M@@AEAM@Z"
-},
-"3": {
-"?DoArbitrate@?$MovementArbitrationMaxWeight@V?$BSTSmartPointer@VIMovementParameters@f4m_142519130@@UBSTSmartPointerIntrusiveRefCount@2@@f4m_142519130@@@f4m_142519130@@SA_NAEAV?$WeightedModifierVisitor@V?$BSTSmartPointer@VIMovementParameters@f4m_142519130@@UBSTSmartPointerIntrusiveRefCount@2@@f4m_142519130@@@2@AEAV?$BSTSmartPointer@VIMovementParameters@f4m_142519130@@UBSTSmartPointerIntrusiveRefCount@2@@2@@Z": "?DoArbitrate@?$MovementArbitrationMaxWeight@V?$BSTSmartPointer@VIMovementParameters@@UBSTSmartPointerIntrusiveRefCount@@@@@@SA_NAEAV?$WeightedModifierVisitor@V?$BSTSmartPointer@VIMovementParameters@@UBSTSmartPointerIntrusiveRefCount@@@@@@AEAV?$BSTSmartPointer@VIMovementParameters@@UBSTSmartPointerIntrusiveRefCount@@@@@Z"
 }
 }

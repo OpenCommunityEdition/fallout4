@@ -1,5 +1,10 @@
 {
-"1": {
+"2": {
+"?BGSMod_Property_CompareEQ@f4m_1402f08e0@@YA_NPEAUFloatHolder@1@0@Z": "??$CompareEQ@M@Property@BGSMod@@YA_NVValue@Filter@1@PEBV231@@Z",
+"?BGSMod_Property_CompareNE@f4m_1402f0900@@YA_NPEAUFloatHolder@1@0@Z": "??$CompareNE@M@Property@BGSMod@@YA_NVValue@Filter@1@PEBV231@@Z",
+"?IsPointHeightInRange@f4m_1402f0960@@YA_NPEBMPEBX@Z": "??$CompareWithin@M@Property@BGSMod@@YA_NVValue@Filter@1@PEBV231@@Z"
+},
+"3": {
 "?BGSMod_Property_CompareEQ@f4m_1402f0980@@YA_NPEBUS1402f0980@1@0@Z": "??$CompareEQ@H@Property@BGSMod@@YA_NVValue@Filter@1@PEBV231@@Z",
 "?BGSMod_Property_CompareGE@f4m_1402f09d0@@YA_NPEAUSortRecord@1@0@Z": "??$CompareGE@H@Property@BGSMod@@YA_NVValue@Filter@1@PEBV231@@Z",
 "?BGSMod_Property_CompareGT@f4m_1402f0940@@YA_NAEBUValue@1@0@Z": "??$CompareGT@M@Property@BGSMod@@YA_NVValue@Filter@1@PEBV231@@Z",
@@ -24,10 +29,5 @@
 "?lambda_3917b636_ctor@f4m_1402f0a20@@YAPEAIPEAIPEBI@Z": "<lambda_3917b636d00e7b1a4c4f23c1c804481b>::<lambda_3917b636d00e7b1a4c4f23c1c804481b>",
 "?lambda_3917b636_op_call@f4m_1402f0a30@@YA_NAEBIAEBQEAX@Z": "<lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()",
 "?lambda_4b841932_op_call@f4m_1402f0a80@@YA_NPEAXAEBQEAUManagedObject@1@@Z": "<lambda_4b8419320259b2f2cc53891aa22d910e>::operator()"
-},
-"2": {
-"?BGSMod_Property_CompareEQ@f4m_1402f08e0@@YA_NPEAUFloatHolder@1@0@Z": "??$CompareEQ@M@Property@BGSMod@@YA_NVValue@Filter@1@PEBV231@@Z",
-"?BGSMod_Property_CompareNE@f4m_1402f0900@@YA_NPEAUFloatHolder@1@0@Z": "??$CompareNE@M@Property@BGSMod@@YA_NVValue@Filter@1@PEBV231@@Z",
-"?IsPointHeightInRange@f4m_1402f0960@@YA_NPEBMPEBX@Z": "??$CompareWithin@M@Property@BGSMod@@YA_NVValue@Filter@1@PEBV231@@Z"
 }
 }

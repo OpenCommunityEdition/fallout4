@@ -1,5 +1,8 @@
 {
-"1": {
+"2": {
+"?SFstrtod@Scaleform@f4m_14210fdc0@@YANPEBDPEAPEAD@Z": "?SFstrtod@Scaleform@@YANPEBDPEAPEAD@Z"
+},
+"3": {
 "?SFstrnicmp@Scaleform@f4m_14210fdb0@@YAHPEBD0_K@Z": "?SFstrnicmp@Scaleform@@YAHPEBD0_K@Z",
 "?SFtowlower@Scaleform@f4m_14210fe70@@YAH_W@Z": "?SFtowlower@Scaleform@@YAH_W@Z",
 "?SFtowupper@Scaleform@f4m_14210ff10@@YAH_W@Z": "?SFtowupper@Scaleform@@YAH_W@Z",
@@ -20,8 +23,5 @@
 "Scaleform_Alg_LowerBoundSliced": "??$LowerBoundSliced@$$BY0CIB@$$CBUGUnicodePairType@Scaleform@@GP6A_NAEBU12@G@Z@Alg@Scaleform@@YA_KAEAY0CIB@$$CBUGUnicodePairType@1@_K1AEBGP6A_NAEBU21@G@Z@Z",
 "Scaleform_Alg_LowerBoundSliced_2": "??$LowerBoundSliced@$$BY0CKF@$$CBUGUnicodePairType@Scaleform@@GP6A_NAEBU12@G@Z@Alg@Scaleform@@YA_KAEAY0CKF@$$CBUGUnicodePairType@1@_K1AEBGP6A_NAEBU21@G@Z@Z",
 "__ImageBase": "_sub_140000000"
-},
-"2": {
-"?SFstrtod@Scaleform@f4m_14210fdc0@@YANPEBDPEAPEAD@Z": "?SFstrtod@Scaleform@@YANPEBDPEAPEAD@Z"
 }
 }

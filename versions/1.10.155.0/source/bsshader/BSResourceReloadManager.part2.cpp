@@ -613,19 +613,3 @@ template<> bool BSTList<BSFixedString, BSTListHeapAllocator>::AddBack(const BSFi
     return added;
 }
 }   // namespace f4m_14289b830
-
-// @f4 0x142b4f530
-// `dynamic initializer for 'bAllowResourceReloading''   bsresourcereloadmanager.cpp:30
-namespace f4m_142b4f540 {
-// src: PC_PDB_2019 0x142b4f540: bAllowResourceReloading. One definition, two functions: its dynamic initializer 0x142b4f540 and its atexit
-// destructor 0x142c0b610.
-SettingT<INISettingCollection> bAllowResourceReloading("bAllowResourceReloading:General", true);
-}   // namespace f4m_142b4f540
-
-// @f4 0x142c0b600
-// `dynamic atexit destructor for 'bAllowResourceReloading''
-namespace f4m_142c0b610 {
-// src: PC_PDB_2019 0x142b4f540: bAllowResourceReloading. One definition, two functions: its dynamic initializer 0x142b4f540 and its atexit
-// destructor 0x142c0b610.
-SettingT<INISettingCollection> bAllowResourceReloading("bAllowResourceReloading:General", true);
-}   // namespace f4m_142c0b610

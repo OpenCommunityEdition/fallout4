@@ -1,5 +1,5 @@
 {
-"1": {
+"3": {
 "?BSFixedString_ctor_2@f4m_140a2df60@@YAXPEAUPooledStringHandle@1@PEBD@Z": "??0BSFixedString@@QEAA@AEBV0@@Z",
 "?BSFixedString_ctor_2@f4m_140a2dfb0@@YAXPEAXPEBX@Z": "??0BSFixedString@@QEAA@AEBV0@@Z",
 "?BSResource_EntryDBBase_ForceLoadEntry@ResourceLoader@f4m_140a2e120@@QEAAXPEAUResourceEntry@2@@Z": "?ForceLoadEntry@?$EntryDBBase@U?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@BSResource@@IEAAXPEAV?$Entry@PEAVBSAnimationDBData@@UCArgs@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@2@@Z",
@@ -31,12 +31,5 @@
 "?lambda_a23e9f01_op_call@f4m_140a2e010@@YA_NPEBURegistryKey@1@AEBQEAVRegistryItem@1@@Z": "<lambda_a23e9f018ae3a3a57dfcb1deaeb18dfc>::operator()",
 "BSFixedString_ctor": "??0BSFixedString@@QEAA@PEBD@Z",
 "ShowHUDMessageEvent_ctor": "??0ShowHUDMessageEvent@@QEAA@PEBD0_N11@Z"
-},
-"2": {
-"??__EuHUDMessageThrottleTimeMS@f4m_142a79cc0@@YAXXZ": "`dynamic initializer for 'uHUDMessageThrottleTimeMS''",
-"??__FuHUDMessageThrottleTimeMS@f4m_142bc89b0@@YAXXZ": "`dynamic atexit destructor for 'uHUDMessageThrottleTimeMS''",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?uHUDMessageThrottleTimeMS@f4m_142a79cc0@@3V?$SettingT@VINISettingCollection@@@@A": "?uHUDMessageThrottleTimeMS@@3V?$SettingT@VINISettingCollection@@@@A",
-"?uHUDMessageThrottleTimeMS@f4m_142bc89b0@@3V?$SettingT@VINISettingCollection@@@@A": "?uHUDMessageThrottleTimeMS@@3V?$SettingT@VINISettingCollection@@@@A"
 }
 }

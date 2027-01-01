@@ -1,5 +1,53 @@
 {
-"1": {
+"2": {
+"?AllocNameC@f4m_141e230e0@@3VBSFixedString@@A": "AllocNameC",
+"?ExtendUsedSpace@bhkThreadMemorySource@f4m_141e230e0@@AEAAPEAVHeapBlock@2@_K@Z": "?ExtendUsedSpace@bhkThreadMemorySource@@AEAAPEAVHeapBlock@@_K@Z",
+"?HeapBlockFreeHead_TreeInsert@f4m_141e23a60@@YAXPEAUFreeBucket_141e23a60@1@PEAUFreeNode_141e23a60@1@@Z": "?TreeInsert@HeapBlockFreeHead@@SAXAEAPEAV1@PEAVHeapBlock@@@Z",
+"?Init@HeapBlock@f4m_141e230e0@@QEAAX_K@Z": "?Init@HeapBlock@@QEAAX_K@Z",
+"?RemoveFreeBlock@bhkThreadMemorySource@f4m_141e230e0@@AEAAXPEAVHeapBlock@2@_K@Z": "?RemoveFreeBlock@bhkThreadMemorySource@@AEAAXPEAVHeapBlock@@_K@Z",
+"?TryCommitPages@bhkThreadMemorySource@f4m_141e230e0@@AEAA_NPEAVHeapBlock@2@@Z": "?TryCommitPages@bhkThreadMemorySource@@AEAA_NPEAVHeapBlock@@@Z",
+"?bhkThreadMemorySource_AddFreeBlock@FreeLists_141e23a60@f4m_141e23a60@@QEAAXPEAUFreeNode_141e23a60@2@_K@Z": "?AddFreeBlock@bhkThreadMemorySource@@AEAAXPEAVHeapBlock@@_K@Z"
+},
+"3": {
+"?Allocate@MemoryManager@f4m_141e22090@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?BaseBlockAllocate@bhkThreadMemorySource@f4m_141e22090@@AEAAPEAX_KAEAH@Z": "?BaseBlockAllocate@bhkThreadMemorySource@@AEAAPEAX_KAEAH@Z",
+"?BaseRowBlockAllocate@bhkThreadMemorySource@f4m_141e22090@@AEAAPEAXAEAURow@12@AEAH_N@Z": "?BaseRowBlockAllocate@bhkThreadMemorySource@@AEAAPEAXAEAURow@1@AEAH_N@Z",
+"?DAT_1438cc980@f4m_141e22090@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_141e22090@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?EnableFailedAlloc@MemoryManager@f4m_141e22090@@SA_N_N@Z": "?EnableFailedAlloc@MemoryManager@@SA_N_N@Z",
+"?ExtendUsedSpace@bhkThreadMemorySource@f4m_141e22090@@AEAAPEAVHeapBlock@2@_K@Z": "?ExtendUsedSpace@bhkThreadMemorySource@@AEAAPEAVHeapBlock@@_K@Z",
+"?IsSize1KTo8K@f4m_141e22090@@YA_NH@Z": "?IsLargeRowBlockSize@?A0xe443f7a2@@YA_NH@Z",
+"?ProcessMemoryProblem@MemoryManager@f4m_141e22090@@QEAAIPEAVIMemoryHeap@2@HPEA_N_K@Z": "?ProcessMemoryProblem@MemoryManager@@QEAAIPEAVIMemoryHeap@@HPEA_N_K@Z",
+"?RequestHeapBlock@bhkThreadMemorySource@f4m_141e22090@@AEAAPEAVHeapBlock@2@H@Z": "?RequestHeapBlock@bhkThreadMemorySource@@AEAAPEAVHeapBlock@@H@Z",
+"?TryUseBlockForAllocation@bhkThreadMemorySource@f4m_141e22090@@AEAA_NPEAVHeapBlock@2@_KH@Z": "?TryUseBlockForAllocation@bhkThreadMemorySource@@AEAA_NPEAVHeapBlock@@_KH@Z",
+"?UpdateInitState@MemoryManager@f4m_141e22090@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?blockAllocBatch@bhkThreadMemorySource@f4m_141e22090@@UEAAXPEAPEAXHH@Z": "?blockAllocBatch@bhkThreadMemorySource@@UEAAXPEAPEAXHH@Z"
+},
+"4": {
+"??0bhkThreadMemorySource@f4m_141e21b10@@QEAA@H@Z": "??0bhkThreadMemorySource@@QEAA@H@Z",
+"??_7bhkThreadMemorySource@f4m_141e21b10@@6BIMemoryHeap@1@@": "??_7bhkThreadMemorySource@@6BIMemoryHeap@@@",
+"??_7bhkThreadMemorySource@f4m_141e21b10@@6BhkMemoryAllocator@@@": "??_7bhkThreadMemorySource@@6BhkMemoryAllocator@@@",
+"?AllocNameC@f4m_141e21b10@@3VBSFixedString@@A": "AllocNameC",
+"?ConstructTables@bhkThreadMemorySource@f4m_141e21b10@@AEAAXXZ": "?ConstructTables@bhkThreadMemorySource@@AEAAXXZ",
+"?DAT_1438cc980@f4m_141e21b10@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_141e21b10@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?IMemoryStore_ctor@f4m_141e21b10@@YAXPEAUIMemoryStore@1@@Z": "??0IMemoryStore@@QEAA@XZ",
+"?MemoryManager_SetExternalHavokAllocator@f4m_141e21b10@@YAXPEAVMemoryManager@1@PEAUIMemoryHeap@1@@Z": "?SetExternalHavokAllocator@MemoryManager@@QEAAXPEAVIMemoryHeap@@@Z",
+"?MemoryManager_UpdateInitState@f4m_141e21b10@@YAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
+},
+"5": {
+"?BaseBlockAllocate@bhkThreadMemorySource@f4m_141e21e10@@AEAAPEAX_KAEAH@Z": "?BaseBlockAllocate@bhkThreadMemorySource@@AEAAPEAX_KAEAH@Z",
+"?MemoryManager_EnableFailedAlloc@f4m_141e21e10@@YA_N_N@Z": "?EnableFailedAlloc@MemoryManager@@SA_N_N@Z",
+"?MemoryManager_ProcessMemoryProblem@f4m_141e21e10@@YAIPEAVMemoryManager@@PEAVIMemoryHeap@1@HPEA_N_K@Z": "?ProcessMemoryProblem@MemoryManager@@QEAAIPEAVIMemoryHeap@@HPEA_N_K@Z",
+"?MemoryManager_Size@f4m_141e21e10@@YA_KPEBVMemoryManager@@PEBX@Z": "?Size@MemoryManager@@QEBA_KPEBX@Z",
+"?bufAlloc@bhkThreadMemorySource@f4m_141e21e10@@UEAAPEAXAEAH@Z": "?bufAlloc@bhkThreadMemorySource@@UEAAPEAXAEAH@Z"
+},
+"6": {
+"?BaseNonRowBlockFree@bhkThreadMemorySource@f4m_141e22330@@AEAAXPEAX@Z": "?BaseNonRowBlockFree@bhkThreadMemorySource@@AEAAXPEAX@Z",
+"?BaseRowBlockFree@bhkThreadMemorySource@f4m_141e22330@@AEAAXAEAURow@12@PEAX@Z": "?BaseRowBlockFree@bhkThreadMemorySource@@AEAAXAEAURow@1@PEAX@Z",
+"?blockFreeBatch@bhkThreadMemorySource@f4m_141e22330@@UEAAXPEAPEAXHH@Z": "?blockFreeBatch@bhkThreadMemorySource@@UEAAXPEAPEAXHH@Z"
+},
+"7": {
 "?AddFreeBlock@bhkThreadMemorySource@f4m_141e22f10@@AEAAXPEAVHeapBlock@2@_K@Z": "?AddFreeBlock@bhkThreadMemorySource@@AEAAXPEAVHeapBlock@@_K@Z",
 "?AddFreeBlock@bhkThreadMemorySource@f4m_141e23e30@@AEAAXPEAVHeapBlock@2@_K@Z": "?AddFreeBlock@bhkThreadMemorySource@@AEAAXPEAVHeapBlock@@_K@Z",
 "?AllocBlockPage@bhkThreadMemorySource@f4m_141e23330@@AEAAPEAUBlockPage@12@AEAPEAD_N@Z": "?AllocBlockPage@bhkThreadMemorySource@@AEAAPEAUBlockPage@1@AEAPEAD_N@Z",
@@ -125,53 +173,5 @@
 "hkMemoryAllocator_dtor": "??1hkMemoryAllocator@@UEAA@XZ",
 "imp_DeleteCriticalSection": "__imp_DeleteCriticalSection",
 "imp_VirtualFree": "__imp_VirtualFree"
-},
-"2": {
-"?AllocNameC@f4m_141e230e0@@3VBSFixedString@@A": "AllocNameC",
-"?ExtendUsedSpace@bhkThreadMemorySource@f4m_141e230e0@@AEAAPEAVHeapBlock@2@_K@Z": "?ExtendUsedSpace@bhkThreadMemorySource@@AEAAPEAVHeapBlock@@_K@Z",
-"?HeapBlockFreeHead_TreeInsert@f4m_141e23a60@@YAXPEAUFreeBucket_141e23a60@1@PEAUFreeNode_141e23a60@1@@Z": "?TreeInsert@HeapBlockFreeHead@@SAXAEAPEAV1@PEAVHeapBlock@@@Z",
-"?Init@HeapBlock@f4m_141e230e0@@QEAAX_K@Z": "?Init@HeapBlock@@QEAAX_K@Z",
-"?RemoveFreeBlock@bhkThreadMemorySource@f4m_141e230e0@@AEAAXPEAVHeapBlock@2@_K@Z": "?RemoveFreeBlock@bhkThreadMemorySource@@AEAAXPEAVHeapBlock@@_K@Z",
-"?TryCommitPages@bhkThreadMemorySource@f4m_141e230e0@@AEAA_NPEAVHeapBlock@2@@Z": "?TryCommitPages@bhkThreadMemorySource@@AEAA_NPEAVHeapBlock@@@Z",
-"?bhkThreadMemorySource_AddFreeBlock@FreeLists_141e23a60@f4m_141e23a60@@QEAAXPEAUFreeNode_141e23a60@2@_K@Z": "?AddFreeBlock@bhkThreadMemorySource@@AEAAXPEAVHeapBlock@@_K@Z"
-},
-"3": {
-"?Allocate@MemoryManager@f4m_141e22090@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?BaseBlockAllocate@bhkThreadMemorySource@f4m_141e22090@@AEAAPEAX_KAEAH@Z": "?BaseBlockAllocate@bhkThreadMemorySource@@AEAAPEAX_KAEAH@Z",
-"?BaseRowBlockAllocate@bhkThreadMemorySource@f4m_141e22090@@AEAAPEAXAEAURow@12@AEAH_N@Z": "?BaseRowBlockAllocate@bhkThreadMemorySource@@AEAAPEAXAEAURow@1@AEAH_N@Z",
-"?DAT_1438cc980@f4m_141e22090@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141e22090@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?EnableFailedAlloc@MemoryManager@f4m_141e22090@@SA_N_N@Z": "?EnableFailedAlloc@MemoryManager@@SA_N_N@Z",
-"?ExtendUsedSpace@bhkThreadMemorySource@f4m_141e22090@@AEAAPEAVHeapBlock@2@_K@Z": "?ExtendUsedSpace@bhkThreadMemorySource@@AEAAPEAVHeapBlock@@_K@Z",
-"?IsSize1KTo8K@f4m_141e22090@@YA_NH@Z": "?IsLargeRowBlockSize@?A0xe443f7a2@@YA_NH@Z",
-"?ProcessMemoryProblem@MemoryManager@f4m_141e22090@@QEAAIPEAVIMemoryHeap@2@HPEA_N_K@Z": "?ProcessMemoryProblem@MemoryManager@@QEAAIPEAVIMemoryHeap@@HPEA_N_K@Z",
-"?RequestHeapBlock@bhkThreadMemorySource@f4m_141e22090@@AEAAPEAVHeapBlock@2@H@Z": "?RequestHeapBlock@bhkThreadMemorySource@@AEAAPEAVHeapBlock@@H@Z",
-"?TryUseBlockForAllocation@bhkThreadMemorySource@f4m_141e22090@@AEAA_NPEAVHeapBlock@2@_KH@Z": "?TryUseBlockForAllocation@bhkThreadMemorySource@@AEAA_NPEAVHeapBlock@@_KH@Z",
-"?UpdateInitState@MemoryManager@f4m_141e22090@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?blockAllocBatch@bhkThreadMemorySource@f4m_141e22090@@UEAAXPEAPEAXHH@Z": "?blockAllocBatch@bhkThreadMemorySource@@UEAAXPEAPEAXHH@Z"
-},
-"4": {
-"??0bhkThreadMemorySource@f4m_141e21b10@@QEAA@H@Z": "??0bhkThreadMemorySource@@QEAA@H@Z",
-"??_7bhkThreadMemorySource@f4m_141e21b10@@6BIMemoryHeap@1@@": "??_7bhkThreadMemorySource@@6BIMemoryHeap@@@",
-"??_7bhkThreadMemorySource@f4m_141e21b10@@6BhkMemoryAllocator@@@": "??_7bhkThreadMemorySource@@6BhkMemoryAllocator@@@",
-"?AllocNameC@f4m_141e21b10@@3VBSFixedString@@A": "AllocNameC",
-"?ConstructTables@bhkThreadMemorySource@f4m_141e21b10@@AEAAXXZ": "?ConstructTables@bhkThreadMemorySource@@AEAAXXZ",
-"?DAT_1438cc980@f4m_141e21b10@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141e21b10@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?IMemoryStore_ctor@f4m_141e21b10@@YAXPEAUIMemoryStore@1@@Z": "??0IMemoryStore@@QEAA@XZ",
-"?MemoryManager_SetExternalHavokAllocator@f4m_141e21b10@@YAXPEAVMemoryManager@1@PEAUIMemoryHeap@1@@Z": "?SetExternalHavokAllocator@MemoryManager@@QEAAXPEAVIMemoryHeap@@@Z",
-"?MemoryManager_UpdateInitState@f4m_141e21b10@@YAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
-},
-"5": {
-"?BaseBlockAllocate@bhkThreadMemorySource@f4m_141e21e10@@AEAAPEAX_KAEAH@Z": "?BaseBlockAllocate@bhkThreadMemorySource@@AEAAPEAX_KAEAH@Z",
-"?MemoryManager_EnableFailedAlloc@f4m_141e21e10@@YA_N_N@Z": "?EnableFailedAlloc@MemoryManager@@SA_N_N@Z",
-"?MemoryManager_ProcessMemoryProblem@f4m_141e21e10@@YAIPEAVMemoryManager@@PEAVIMemoryHeap@1@HPEA_N_K@Z": "?ProcessMemoryProblem@MemoryManager@@QEAAIPEAVIMemoryHeap@@HPEA_N_K@Z",
-"?MemoryManager_Size@f4m_141e21e10@@YA_KPEBVMemoryManager@@PEBX@Z": "?Size@MemoryManager@@QEBA_KPEBX@Z",
-"?bufAlloc@bhkThreadMemorySource@f4m_141e21e10@@UEAAPEAXAEAH@Z": "?bufAlloc@bhkThreadMemorySource@@UEAAPEAXAEAH@Z"
-},
-"6": {
-"?BaseNonRowBlockFree@bhkThreadMemorySource@f4m_141e22330@@AEAAXPEAX@Z": "?BaseNonRowBlockFree@bhkThreadMemorySource@@AEAAXPEAX@Z",
-"?BaseRowBlockFree@bhkThreadMemorySource@f4m_141e22330@@AEAAXAEAURow@12@PEAX@Z": "?BaseRowBlockFree@bhkThreadMemorySource@@AEAAXAEAURow@1@PEAX@Z",
-"?blockFreeBatch@bhkThreadMemorySource@f4m_141e22330@@UEAAXPEAPEAXHH@Z": "?blockFreeBatch@bhkThreadMemorySource@@UEAAXPEAPEAXHH@Z"
 }
 }

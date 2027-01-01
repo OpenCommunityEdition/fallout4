@@ -1,5 +1,13 @@
 {
-"1": {
+"2": {
+"?AllocatePage@SimpleAllocMemoryPagePolicy@BSScript@f4m_14271d350@@UEAA?AW4AllocationStatus@IMemoryPagePolicy@23@IW4NewPageStrategy@523@AEAV?$BSTSmartPointer@VMemoryPage@BSScript@f4m_14271d350@@UBSTSmartPointerAutoPtr@3@@23@@Z": "?AllocatePage@SimpleAllocMemoryPagePolicy@BSScript@@UEAA?AW4AllocationStatus@IMemoryPagePolicy@2@IW4NewPageStrategy@42@AEAV?$BSTSmartPointer@VMemoryPage@BSScript@@UBSTSmartPointerAutoPtr@@@@@Z",
+"?CreatePage@IMemoryPagePolicy@BSScript@f4m_14271d4b0@@KA_NIAEAV?$BSTSmartPointer@VMemoryPage@BSScript@f4m_14271d4b0@@UBSTSmartPointerAutoPtr@3@@3@@Z": "?CreatePage@IMemoryPagePolicy@BSScript@@KA_NIAEAV?$BSTSmartPointer@VMemoryPage@BSScript@@UBSTSmartPointerAutoPtr@@@@@Z",
+"?GetLargestAvailablePage@SimpleAllocMemoryPagePolicy@BSScript@f4m_14271d4b0@@UEAA?AW4AllocationStatus@IMemoryPagePolicy@23@AEAV?$BSTSmartPointer@VMemoryPage@BSScript@f4m_14271d4b0@@UBSTSmartPointerAutoPtr@3@@3@@Z": "?GetLargestAvailablePage@SimpleAllocMemoryPagePolicy@BSScript@@UEAA?AW4AllocationStatus@IMemoryPagePolicy@2@AEAV?$BSTSmartPointer@VMemoryPage@BSScript@@UBSTSmartPointerAutoPtr@@@@@Z",
+"?etMemContextS@f4m_14271d4b0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
+"BSScript_IMemoryPagePolicy_CreatePage": "?CreatePage@IMemoryPagePolicy@BSScript@@KA_NIAEAV?$BSTSmartPointer@VMemoryPage@BSScript@@UBSTSmartPointerAutoPtr@@@@@Z",
+"etMemContextS": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+},
+"3": {
 "??0SimpleAllocMemoryPagePolicy@BSScript@f4m_14271d270@@QEAA@IIII@Z": "??0SimpleAllocMemoryPagePolicy@BSScript@@QEAA@IIII@Z",
 "??_7IMemoryPagePolicy@BSScript@f4m_14271d7d0@@6B@": "??_7IMemoryPagePolicy@BSScript@@6B@",
 "??_7SimpleAllocMemoryPagePolicy@BSScript@f4m_14271d270@@6B@": "??_7SimpleAllocMemoryPagePolicy@BSScript@@6B@",
@@ -85,13 +93,5 @@
 "DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
-},
-"2": {
-"?AllocatePage@SimpleAllocMemoryPagePolicy@BSScript@f4m_14271d350@@UEAA?AW4AllocationStatus@IMemoryPagePolicy@23@IW4NewPageStrategy@523@AEAV?$BSTSmartPointer@VMemoryPage@BSScript@f4m_14271d350@@UBSTSmartPointerAutoPtr@3@@23@@Z": "?AllocatePage@SimpleAllocMemoryPagePolicy@BSScript@@UEAA?AW4AllocationStatus@IMemoryPagePolicy@2@IW4NewPageStrategy@42@AEAV?$BSTSmartPointer@VMemoryPage@BSScript@@UBSTSmartPointerAutoPtr@@@@@Z",
-"?CreatePage@IMemoryPagePolicy@BSScript@f4m_14271d4b0@@KA_NIAEAV?$BSTSmartPointer@VMemoryPage@BSScript@f4m_14271d4b0@@UBSTSmartPointerAutoPtr@3@@3@@Z": "?CreatePage@IMemoryPagePolicy@BSScript@@KA_NIAEAV?$BSTSmartPointer@VMemoryPage@BSScript@@UBSTSmartPointerAutoPtr@@@@@Z",
-"?GetLargestAvailablePage@SimpleAllocMemoryPagePolicy@BSScript@f4m_14271d4b0@@UEAA?AW4AllocationStatus@IMemoryPagePolicy@23@AEAV?$BSTSmartPointer@VMemoryPage@BSScript@f4m_14271d4b0@@UBSTSmartPointerAutoPtr@3@@3@@Z": "?GetLargestAvailablePage@SimpleAllocMemoryPagePolicy@BSScript@@UEAA?AW4AllocationStatus@IMemoryPagePolicy@2@AEAV?$BSTSmartPointer@VMemoryPage@BSScript@@UBSTSmartPointerAutoPtr@@@@@Z",
-"?etMemContextS@f4m_14271d4b0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"BSScript_IMemoryPagePolicy_CreatePage": "?CreatePage@IMemoryPagePolicy@BSScript@@KA_NIAEAV?$BSTSmartPointer@VMemoryPage@BSScript@@UBSTSmartPointerAutoPtr@@@@@Z",
-"etMemContextS": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 }
 }

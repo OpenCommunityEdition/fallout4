@@ -1,0 +1,19 @@
+// The inline functions and templates of headers that the original's compiler wrote out for BGSHazard.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BGSHazard;
+
+#include "shared/formcomponents/tesform.h"
+#include "shared/formcomponents/tesformdef.h"
+#include "shared/tesforms/objects/bgshazard.h"
+#include "shared/tesforms/objects/tesobjectdef.h"
+
+template ConcreteFormFactory<BGSHazard, 52>::ConcreteFormFactory(char const *);
+template ConcreteObjectFormFactory<BGSHazard, 52, 92, 6>::ConcreteObjectFormFactory(char const *);
+template ConcreteFormFactory<BGSHazard, 52>::~ConcreteFormFactory<BGSHazard, 52>();
+template ConcreteObjectFormFactory<BGSHazard, 52, 92, 6>::~ConcreteObjectFormFactory<BGSHazard, 52, 92, 6>();
+template TESForm * ConcreteFormFactory<BGSHazard, 52>::Create();
+template ENUM_FORM_ID ConcreteFormFactory<BGSHazard, 52>::GetFormID() const;
+template char const * ConcreteFormFactory<BGSHazard, 52>::GetFormName() const;
+template OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory<BGSHazard, 52, 92, 6>::GetObjectCategory() const;
+template char const * ConcreteObjectFormFactory<BGSHazard, 52, 92, 6>::GetObjectName() const;
+template OBJECT_TYPE ConcreteObjectFormFactory<BGSHazard, 52, 92, 6>::GetObjectType() const;

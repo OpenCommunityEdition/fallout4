@@ -1,0 +1,43 @@
+// The inline functions and templates of headers that the original's compiler wrote out for hknpActionManager.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hknpActionManager;
+
+#include "havok/common/base/algorithm/sort/hksort.h"
+#include "havok/common/base/container/array/hkarrayutil.h"
+#include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/types/hktrait.h"
+#include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/types/hkrefptr.h"
+#include "havok/source/physics/physics/extensions/actions/hknpaction.h"
+#include "havok/source/physics/physics/extensions/actions/hknpactionmanager.h"
+
+template void hkArrayUtil::constructWithCopy<hkRefPtr<hknpAction>>(hkRefPtr<hknpAction> *, int, hkRefPtr<hknpAction> const &, hkTrait::TraitBool<0>);
+template void hkArrayUtil::destruct<hkRefPtr<hknpAction>>(hkRefPtr<hknpAction> *, int, hkTrait::TraitBool<0>);
+template hkRefPtr<hknpAction> const * hkAddByteOffsetConst<hkRefPtr<hknpAction>>(hkRefPtr<hknpAction> const *, __int64);
+template void hkMemUtil::memCpy<8>(void *, void const *, int);
+template void hkMemUtil::memCpyOneAligned<8, 8>(void *, void const *);
+template void hkAlgorithm::quickSort<unsigned int>(unsigned int *, int);
+template void hkAlgorithm::quickSort<unsigned int, hkAlgorithm::less<unsigned int>>(unsigned int *, int, hkAlgorithm::less<unsigned int>);
+template hkArray<hkRefPtr<hknpAction>, hkContainerHeapAllocator>::hkArray<hkRefPtr<hknpAction>, hkContainerHeapAllocator>();
+template hkArrayBase<hkRefPtr<hknpAction>>::hkArrayBase<hkRefPtr<hknpAction>>();
+template hkRefPtr<hknpAction>::hkRefPtr(hkRefPtr<hknpAction> const &);
+template hkRefPtr<hknpAction>::hkRefPtr(hknpAction *);
+template hkArray<hkRefPtr<hknpAction>, hkContainerHeapAllocator>::~hkArray<hkRefPtr<hknpAction>, hkContainerHeapAllocator>();
+template hkArrayBase<hkRefPtr<hknpAction>>::~hkArrayBase<hkRefPtr<hknpAction>>();
+template hkRefPtr<hknpAction>::~hkRefPtr<hknpAction>();
+template void hkRefPtr<hknpAction>::operator delete(void *, unsigned __int64);
+template hkRefPtr<hknpAction> & hkArrayBase<hkRefPtr<hknpAction>>::operator[](int);
+template hkRefPtr<hknpAction>::operator hknpAction *() const;
+template hknpAction * hkRefPtr<hknpAction>::operator->() const;
+template unsigned int hkAlgorithm::less<unsigned int>::operator()(unsigned int const &, unsigned int const &);
+template void hkArrayBase<hkRefPtr<hknpAction>>::_clearAndDeallocate(hkMemoryAllocator &);
+template void hkArrayBase<hkRefPtr<hknpAction>>::_pushBack(hkMemoryAllocator &, hkRefPtr<hknpAction> const &);
+template void hkArrayBase<hkRefPtr<hknpAction>>::clear();
+template void hkArray<hkRefPtr<hknpAction>, hkContainerHeapAllocator>::clearAndDeallocate();
+template int hkArrayBase<hkRefPtr<hknpAction>>::getCapacity() const;
+template int hkArrayBase<hkRefPtr<hknpAction>>::getSize() const;
+template int hkArrayBase<hkRefPtr<hknpAction>>::indexOf(hkRefPtr<hknpAction> const &, int, int) const;
+template void hkArray<hkRefPtr<hknpAction>, hkContainerHeapAllocator>::pushBack(hkRefPtr<hknpAction> const &);
+template void hkArrayBase<hkRefPtr<hknpAction>>::removeAt(int);
+template hknpAction * hkRefPtr<hknpAction>::val() const;

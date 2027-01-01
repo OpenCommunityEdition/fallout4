@@ -1,5 +1,16 @@
 {
-"1": {
+"2": {
+"??1Base_142674610@f4m_142674610@@UEAA@XZ": "??1BaseHttpRequest@bnet@@UEAA@XZ",
+"??1Base_142674670@f4m_142674670@@UEAA@XZ": "??1BaseHttpRequest@bnet@@UEAA@XZ",
+"??1HttpRequest_142674610@f4m_142674610@@UEAA@XZ": "??1SearchRequest@Entitlements@bnet@@UEAA@XZ",
+"??1Member_142674610@f4m_142674610@@QEAA@XZ": "??1JsonBuilder@_impl@bnet@@QEAA@XZ",
+"??1Member_142674670@f4m_142674670@@QEAA@XZ": "??1JsonBuilder@_impl@bnet@@QEAA@XZ",
+"??_7HttpRequest_142674610@f4m_142674610@@6B@": "??_7?$HttpRequest@V?$Callback@V?$UniquePtr@V?$Vector@VItem@Entitlements@bnet@@@_impl@bnet@@@bnet@@VHttpResponseInfo@2@@bnet@@@bnet@@6B@",
+"??_7HttpRequest_142674670@f4m_142674670@@6B@": "??_7?$HttpRequest@V?$Callback@V?$UniquePtr@V?$Vector@VItem@Entitlements@bnet@@@_impl@bnet@@@bnet@@VHttpResponseInfo@2@@bnet@@@bnet@@6B@",
+"?scalar_dtor_142674670@f4m_142674670@@YAPEAXPEAUHttpRequest_142674670@1@I@Z": "??_GSearchRequest@Entitlements@bnet@@UEAAPEAXI@Z",
+"op_delete": "??3@YAXPEAX@Z"
+},
+"3": {
 "??0?$HttpRequest@V?$Callback@V?$UniquePtr@V?$Vector@VItem@Entitlements@bnet@f4m_142674510@@@_impl@bnet@f4m_142674510@@@bnet@f4m_142674510@@VHttpResponseInfo@23@@bnet@f4m_142674510@@@bnet@f4m_142674510@@QEAA@IPEBX0IAEBUCbBase_142670610@2@_N@Z": "??0?$HttpRequest@V?$Callback@V?$UniquePtr@V?$Vector@VItem@Entitlements@bnet@@@_impl@bnet@@@bnet@@VHttpResponseInfo@2@@bnet@@@bnet@@QEAA@W4BNetServer@1@AEBVGlobalInfo@1@PEBDW4HttpMethod@1@AEBV?$Callback@V?$UniquePtr@V?$Vector@VItem@Entitlements@bnet@@@_impl@bnet@@@bnet@@VHttpResponseInfo@2@@1@_N@Z",
 "??0SearchRequest@Entitlements@bnet@f4m_142674510@@QEAA@PEBX00AEBUCbBase_142670610@3@@Z": "??0SearchRequest@Entitlements@bnet@@QEAA@AEBVUser@2@AEBVGlobalInfo@2@AEBVSearchParameters@12@AEBV?$Callback@V?$UniquePtr@V?$Vector@VItem@Entitlements@bnet@@@_impl@bnet@@@bnet@@VHttpResponseInfo@2@@2@@Z",
 "??_7SearchRequest@Entitlements@bnet@f4m_142674510@@6B@": "??_7SearchRequest@Entitlements@bnet@@6B@",
@@ -23,16 +34,5 @@
 "impl_UniquePtrFactory_Create": "??$Create@V?$Vector@VItem@Entitlements@bnet@@@_impl@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@V?$Vector@VItem@Entitlements@bnet@@@_impl@bnet@@@2@PEAV?$Vector@VItem@Entitlements@bnet@@@12@@Z",
 "impl_UniquePtrFactory_StaticCast": "??$StaticCast@VBaseCallback@bnet@@V?$Callback@V?$UniquePtr@V?$Vector@VItem@Entitlements@bnet@@@_impl@bnet@@@bnet@@VHttpResponseInfo@2@@2@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VBaseCallback@bnet@@@2@$$QEAV?$UniquePtr@V?$Callback@V?$UniquePtr@V?$Vector@VItem@Entitlements@bnet@@@_impl@bnet@@@bnet@@VHttpResponseInfo@2@@bnet@@@2@@Z",
 "std_vector_push_back": "?push_back@?$vector@VItem@Entitlements@bnet@@V?$StdAllocator@VItem@Entitlements@bnet@@@_impl@3@@std@@QEAAX$$QEAVItem@Entitlements@bnet@@@Z"
-},
-"2": {
-"??1Base_142674610@f4m_142674610@@UEAA@XZ": "??1BaseHttpRequest@bnet@@UEAA@XZ",
-"??1Base_142674670@f4m_142674670@@UEAA@XZ": "??1BaseHttpRequest@bnet@@UEAA@XZ",
-"??1HttpRequest_142674610@f4m_142674610@@UEAA@XZ": "??1SearchRequest@Entitlements@bnet@@UEAA@XZ",
-"??1Member_142674610@f4m_142674610@@QEAA@XZ": "??1JsonBuilder@_impl@bnet@@QEAA@XZ",
-"??1Member_142674670@f4m_142674670@@QEAA@XZ": "??1JsonBuilder@_impl@bnet@@QEAA@XZ",
-"??_7HttpRequest_142674610@f4m_142674610@@6B@": "??_7?$HttpRequest@V?$Callback@V?$UniquePtr@V?$Vector@VItem@Entitlements@bnet@@@_impl@bnet@@@bnet@@VHttpResponseInfo@2@@bnet@@@bnet@@6B@",
-"??_7HttpRequest_142674670@f4m_142674670@@6B@": "??_7?$HttpRequest@V?$Callback@V?$UniquePtr@V?$Vector@VItem@Entitlements@bnet@@@_impl@bnet@@@bnet@@VHttpResponseInfo@2@@bnet@@@bnet@@6B@",
-"?scalar_dtor_142674670@f4m_142674670@@YAPEAXPEAUHttpRequest_142674670@1@I@Z": "??_GSearchRequest@Entitlements@bnet@@UEAAPEAXI@Z",
-"op_delete": "??3@YAXPEAX@Z"
 }
 }

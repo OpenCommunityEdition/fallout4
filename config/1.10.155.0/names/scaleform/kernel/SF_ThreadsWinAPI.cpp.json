@@ -1,5 +1,45 @@
 {
-"1": {
+"2": {
+"??$RemoveAlt@PEAVThread@Scaleform@f4m_142040730@@@?$HashSetBase@PEAVThread@Scaleform@f4m_142040730@@UThreadHashOp@ThreadList@23@U4523@U?$AllocatorGH@PEAVThread@Scaleform@f4m_142040730@@$01@23@V?$HashsetCachedEntry@PEAVThread@Scaleform@f4m_142040730@@UThreadHashOp@ThreadList@23@@23@@Scaleform@f4m_142040730@@QEAAXAEBQEAVThread@12@@Z": "??$RemoveAlt@PEAVThread@Scaleform@@@?$HashSetBase@PEAVThread@Scaleform@@UThreadHashOp@ThreadList@2@U342@U?$AllocatorGH@PEAVThread@Scaleform@@$01@2@V?$HashsetCachedEntry@PEAVThread@Scaleform@@UThreadHashOp@ThreadList@2@@2@@Scaleform@@QEAAXAEBQEAVThread@1@@Z",
+"??0Mutex@Scaleform@f4m_14203f370@@QEAA@_N0@Z": "??0Mutex@Scaleform@@QEAA@_N0@Z",
+"??0Thread@Scaleform@f4m_14203ebb0@@QEAA@P6AHPEAV012@PEAX@Z1_KHW4ThreadState@012@@Z": "??0Thread@Scaleform@@QEAA@P6AHPEAV01@PEAX@Z1_KHW4ThreadState@01@@Z",
+"??0WaitCondition@Scaleform@f4m_14203f370@@QEAA@XZ": "??0WaitCondition@Scaleform@@QEAA@XZ",
+"??0Waitable@Scaleform@f4m_14203ebb0@@QEAA@_N@Z": "??0Waitable@Scaleform@@QEAA@_N@Z",
+"??1Mutex@Scaleform@f4m_14203ef90@@UEAA@XZ": "??1Mutex@Scaleform@@UEAA@XZ",
+"??1ThreadList@Scaleform@f4m_14203ef90@@QEAA@XZ": "??1ThreadList@Scaleform@@QEAA@XZ",
+"??1WaitConditionImpl@Scaleform@f4m_14203ef90@@QEAA@XZ": "??1WaitConditionImpl@Scaleform@@QEAA@XZ",
+"?AddRunningThread@ThreadList@Scaleform@f4m_14203f370@@SAXPEAVThread@23@@Z": "?AddRunningThread@ThreadList@Scaleform@@SAXPEAVThread@2@@Z",
+"?CallWaitHandlers@HandlerArray@Waitable@Scaleform@f4m_14203f720@@QEAAXXZ": "?CallWaitHandlers@HandlerArray@Waitable@Scaleform@@QEAAXXZ",
+"?CallWaitHandlers@HandlerArray@Waitable@Scaleform@f4m_142040310@@QEAAXXZ": "?CallWaitHandlers@HandlerArray@Waitable@Scaleform@@QEAAXXZ",
+"?DAT_142eae640@f4m_14203ebb0@@3QBQEBXB": "??_7Thread@Scaleform@@6BWaitable@1@@",
+"?DAT_142eae680@f4m_14203ebb0@@3QBQEBXB": "??_7Thread@Scaleform@@6BAcquireInterface@1@@",
+"?FinishAndRelease@Thread@Scaleform@f4m_14203f720@@IEAAXXZ": "?FinishAndRelease@Thread@Scaleform@@IEAAXXZ",
+"?Release@HandlerArray@Waitable@Scaleform@f4m_14203f720@@QEAAXXZ": "?Release@HandlerArray@Waitable@Scaleform@@QEAAXXZ",
+"?Release@HandlerArray@Waitable@Scaleform@f4m_142040310@@QEAAXXZ": "?Release@HandlerArray@Waitable@Scaleform@@QEAAXXZ",
+"?Release@RefCountImpl@Scaleform@f4m_14203f720@@QEAAXXZ": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
+"?Scaleform_Memory_pGlobalHeap@f4m_14203ef90@@3PEAVMemoryHeap@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
+"?Unlock@MutexImpl@Scaleform@f4m_142040310@@QEAAXPEAVMutex@23@@Z": "?Unlock@MutexImpl@Scaleform@@QEAAXPEAVMutex@2@@Z",
+"?Unlock@MutexImpl@Scaleform@f4m_142040730@@QEAAXPEAVMutex@23@@Z": "?Unlock@MutexImpl@Scaleform@@QEAAXPEAVMutex@2@@Z",
+"?addThread@ThreadList@Scaleform@f4m_14203f370@@AEAAXPEAVThread@23@@Z": "?addThread@ThreadList@Scaleform@@AEAAXPEAVThread@2@@Z",
+"?removeThread@ThreadList@Scaleform@f4m_142040730@@AEAAXPEAVThread@23@@Z": "?removeThread@ThreadList@Scaleform@@AEAAXPEAVThread@2@@Z",
+"Scaleform_Memory_pGlobalHeap": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
+"Scaleform_ThreadList_pRunningThreads": "?pRunningThreads@ThreadList@Scaleform@@0REAV12@EA"
+},
+"3": {
+"?CanAcquire@Mutex@Scaleform@f4m_14203f400@@UEAA_NXZ": "?CanAcquire@Mutex@Scaleform@@UEAA_NXZ",
+"?Unlock@MutexImpl@Scaleform@f4m_14203f400@@QEAAXPEAVMutex@23@@Z": "?Unlock@MutexImpl@Scaleform@@QEAAXPEAVMutex@2@@Z"
+},
+"4": {
+"?FinishAndRelease@Thread@Scaleform@f4m_1420400d0@@IEAAXXZ": "?FinishAndRelease@Thread@Scaleform@@IEAAXXZ",
+"?Thread_Win32StartFn@Scaleform@f4m_1420400d0@@YAIPEAX@Z": "?Thread_Win32StartFn@Scaleform@@YAIPEAX@Z",
+"?removeThread@ThreadList@Scaleform@f4m_1420400d0@@AEAAXPEAVThread@23@@Z": "?removeThread@ThreadList@Scaleform@@AEAAXPEAVThread@2@@Z",
+"Scaleform_ThreadList_pRunningThreads": "?pRunningThreads@ThreadList@Scaleform@@0REAV12@EA",
+"__ImageBase": "_sub_140000000"
+},
+"5": {
+"?Scaleform_Mutex_TryAcquire@f4m_142040200@@YA_NPEAULockHolder_142040200@1@@Z": "?TryAcquire@Mutex@Scaleform@@UEAA_NXZ"
+},
+"6": {
 "??$RemoveAlt@PEAVThread@Scaleform@f4m_14203e6d0@@@?$HashSetBase@PEAVThread@Scaleform@f4m_14203e6d0@@UThreadHashOp@ThreadList@23@U4523@U?$AllocatorGH@PEAVThread@Scaleform@f4m_14203e6d0@@$01@23@V?$HashsetCachedEntry@PEAVThread@Scaleform@f4m_14203e6d0@@UThreadHashOp@ThreadList@23@@23@@Scaleform@f4m_14203e6d0@@QEAAXAEBQEAVThread@12@@Z": "??$RemoveAlt@PEAVThread@Scaleform@@@?$HashSetBase@PEAVThread@Scaleform@@UThreadHashOp@ThreadList@2@U342@U?$AllocatorGH@PEAVThread@Scaleform@@$01@2@V?$HashsetCachedEntry@PEAVThread@Scaleform@@UThreadHashOp@ThreadList@2@@2@@Scaleform@@QEAAXAEBQEAVThread@1@@Z",
 "??$add@PEAVThread@Scaleform@f4m_1420407e0@@@?$HashSetBase@PEAVThread@Scaleform@f4m_1420407e0@@UThreadHashOp@ThreadList@23@U4523@U?$AllocatorGH@PEAVThread@Scaleform@f4m_1420407e0@@$01@23@V?$HashsetCachedEntry@PEAVThread@Scaleform@f4m_1420407e0@@UThreadHashOp@ThreadList@23@@23@@Scaleform@f4m_1420407e0@@AEAAXPEAXAEBQEAVThread@12@_K@Z": "??$add@PEAVThread@Scaleform@@@?$HashSetBase@PEAVThread@Scaleform@@UThreadHashOp@ThreadList@2@U342@U?$AllocatorGH@PEAVThread@Scaleform@@$01@2@V?$HashsetCachedEntry@PEAVThread@Scaleform@@UThreadHashOp@ThreadList@2@@2@@Scaleform@@AEAAXPEAXAEBQEAVThread@1@_K@Z",
 "??0Mutex@Scaleform@f4m_14203e9b0@@QEAA@_N0@Z": "??0Mutex@Scaleform@@QEAA@_N0@Z",
@@ -40,19 +80,11 @@
 "?NotifyAll@WaitConditionImpl@Scaleform@f4m_14203fc40@@QEAAXXZ": "?NotifyAll@WaitConditionImpl@Scaleform@@QEAAXXZ",
 "?PRun@Thread@Scaleform@f4m_14203fce0@@QEAAHXZ": "?PRun@Thread@Scaleform@@IEAAHXZ",
 "?Resume@Thread@Scaleform@f4m_14203fe70@@QEAA_NXZ": "?Resume@Thread@Scaleform@@QEAA_NXZ",
-"?Scaleform_HashSetBase_CheckExpand@f4m_14203f480@@YAXPEAUContainer@1@PEAX@Z": "?CheckExpand@?$HashSetBase@PEAVThread@Scaleform@@UThreadHashOp@ThreadList@2@U342@U?$AllocatorGH@PEAVThread@Scaleform@@$01@2@V?$HashsetCachedEntry@PEAVThread@Scaleform@@UThreadHashOp@ThreadList@2@@2@@Scaleform@@QEAAXPEAX@Z",
-"?Scaleform_HashSetBase_Clear@f4m_14203f500@@YAXPEAUObject@1@@Z": "?Clear@?$HashSetBase@PEAVThread@Scaleform@@UThreadHashOp@ThreadList@2@U342@U?$AllocatorGH@PEAVThread@Scaleform@@$01@2@V?$HashsetCachedEntry@PEAVThread@Scaleform@@UThreadHashOp@ThreadList@2@@2@@Scaleform@@QEAAXXZ",
 "?Scaleform_HashSetBase_add@ThreadSet_t@Scaleform@f4m_142040640@@QEAAXPEAXAEBQEAVThread@23@_K@Z": "??$add@PEAVThread@Scaleform@@@?$HashSetBase@PEAVThread@Scaleform@@UThreadHashOp@ThreadList@2@U342@U?$AllocatorGH@PEAVThread@Scaleform@@$01@2@V?$HashsetCachedEntry@PEAVThread@Scaleform@@UThreadHashOp@ThreadList@2@@2@@Scaleform@@AEAAXPEAXAEBQEAVThread@1@_K@Z",
-"?Scaleform_HashSetBase_dtor@f4m_14203ee20@@YAXPEAUObject@1@@Z": "??1?$HashSetBase@PEAVThread@Scaleform@@UThreadHashOp@ThreadList@2@U342@U?$AllocatorGH@PEAVThread@Scaleform@@$01@2@V?$HashsetCachedEntry@PEAVThread@Scaleform@@UThreadHashOp@ThreadList@2@@2@@Scaleform@@QEAA@XZ",
-"?Scaleform_HashSetBase_setRawCapacity@f4m_14203e7b0@@YAXPEAX0_K@Z": "?setRawCapacity@?$HashSetBase@PEAVThread@Scaleform@@UThreadHashOp@ThreadList@2@U342@U?$AllocatorGH@PEAVThread@Scaleform@@$01@2@V?$HashsetCachedEntry@PEAVThread@Scaleform@@UThreadHashOp@ThreadList@2@@2@@Scaleform@@AEAAXPEAX_K@Z",
-"?Scaleform_HashSetBase_setRawCapacity@f4m_14203f480@@YAXPEAUContainer@1@PEAX_K@Z": "?setRawCapacity@?$HashSetBase@PEAVThread@Scaleform@@UThreadHashOp@ThreadList@2@U342@U?$AllocatorGH@PEAVThread@Scaleform@@$01@2@V?$HashsetCachedEntry@PEAVThread@Scaleform@@UThreadHashOp@ThreadList@2@@2@@Scaleform@@AEAAXPEAX_K@Z",
-"?Scaleform_HashSet_dtor@f4m_14203edc0@@YAXPEAPEAUTable_14203edc0@1@@Z": "??1?$HashSet@PEAVThread@Scaleform@@UThreadHashOp@ThreadList@2@U342@U?$AllocatorGH@PEAVThread@Scaleform@@$01@2@V?$HashsetCachedEntry@PEAVThread@Scaleform@@UThreadHashOp@ThreadList@2@@2@@Scaleform@@QEAA@XZ",
 "?Scaleform_Lock_ctor@f4m_14203ed20@@YAXPEAUObject_14203ed20@1@H@Z": "??0Lock@Scaleform@@QEAA@I@Z",
 "?Scaleform_Lock_ctor@f4m_14203ed90@@YAXPEAXH@Z": "??0Lock@Scaleform@@QEAA@I@Z",
 "?Scaleform_Memory_pGlobalHeap@f4m_14203e9b0@@3_KA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?Scaleform_Memory_pGlobalHeap@f4m_14203ed20@@3PEAUManager_14203f030@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"?Scaleform_Memory_pGlobalHeap@f4m_14203edc0@@3PEAUManager_14203f030@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"?Scaleform_Memory_pGlobalHeap@f4m_14203ee20@@3PEAUAllocator@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?Scaleform_Memory_pGlobalHeap@f4m_14203ee80@@3_KA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?Scaleform_Memory_pGlobalHeap@f4m_14203f030@@3PEAUManager_14203f030@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?Scaleform_Memory_pGlobalHeap@f4m_14203f070@@3PEAVAllocator_14203f070@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
@@ -61,7 +93,6 @@
 "?Scaleform_Memory_pGlobalHeap@f4m_14203f260@@3PEAUObject2@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?Scaleform_Memory_pGlobalHeap@f4m_14203f2e0@@3PEAUObject@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?Scaleform_Memory_pGlobalHeap@f4m_14203f320@@3PEAUObject@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"?Scaleform_Memory_pGlobalHeap@f4m_14203f500@@3PEAUAllocator@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?Scaleform_Memory_pGlobalHeap@f4m_14203f900@@3PEAUManager_14203f030@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?Scaleform_MutexImpl_DoLock@f4m_14203f5e0@@YAXPEA_K@Z": "?DoLock@MutexImpl@Scaleform@@QEAAXXZ",
 "?Scaleform_MutexImpl_IsSignaled@Thread@Scaleform@f4m_14203fb30@@QEBA_NXZ": "?IsSignaled@MutexImpl@Scaleform@@QEBA_NXZ",
@@ -100,7 +131,6 @@
 "?Scaleform_Thread_FinishAllThreads@f4m_14203f690@@YAXXZ": "?FinishAllThreads@Thread@Scaleform@@SAXXZ",
 "?Scaleform_Thread_FinishAndRelease@f4m_14203f650@@YAXPEAUObject@1@@Z": "?FinishAndRelease@Thread@Scaleform@@IEAAXXZ",
 "?Scaleform_Thread_GetAcquireInterface@f4m_14203f890@@YAPEAXPEAUObject@1@@Z": "?GetAcquireInterface@Thread@Scaleform@@UEAAPEAVAcquireInterface@2@XZ",
-"?Scaleform_Thread_IsSignaled@f4m_14203fb40@@YAIPEAUUnkObject_14203fb40@1@@Z": "?IsSignaled@Thread@Scaleform@@UEBA_NXZ",
 "?Scaleform_Thread_MSleep@f4m_14203fb60@@YA_NI@Z": "?MSleep@Thread@Scaleform@@SA_NI@Z",
 "?Scaleform_Thread_OnExit@f4m_14203fcd0@@YAXXZ": "?OnExit@Thread@Scaleform@@UEAAXXZ",
 "?Scaleform_Thread_Run@f4m_14203feb0@@YAXPEAUCallbackHolder_14203feb0@1@@Z": "?Run@Thread@Scaleform@@UEAAHXZ",
@@ -130,7 +160,6 @@
 "?Scaleform_Waitable_dtor@f4m_14203ef30@@YAXPEAX@Z": "??1Waitable@Scaleform@@UEAA@XZ",
 "?Scaleform_Waitable_dtor@f4m_14203f260@@YAXPEAX@Z": "??1Waitable@Scaleform@@UEAA@XZ",
 "?Scaleform__Mutex__dtor@f4m_14203ee80@@YAXPEAUScaleform__Mutex@1@@Z": "??1Mutex@Scaleform@@UEAA@XZ",
-"?SetCachedHash@?$HashsetCachedEntry@PEAVThread@Scaleform@f4m_14203fed0@@UThreadHashOp@ThreadList@23@@Scaleform@f4m_14203fed0@@QEAAX_K@Z": "?SetCachedHash@?$HashsetCachedEntry@PEAVThread@Scaleform@@UThreadHashOp@ThreadList@2@@Scaleform@@QEAAX_K@Z",
 "?SetExitFlag@Thread@Scaleform@f4m_14203fee0@@QEAAX_N@Z": "?SetExitFlag@Thread@Scaleform@@QEAAX_N@Z",
 "?Start@Thread@Scaleform@f4m_14203ff50@@UEAA_NW4ThreadState@123@@Z": "?Start@Thread@Scaleform@@UEAA_NW4ThreadState@12@@Z",
 "?Suspend@Thread@Scaleform@f4m_142040090@@QEAA_NXZ": "?Suspend@Thread@Scaleform@@QEAA_NXZ",
@@ -140,7 +169,6 @@
 "?Unlock@MutexImpl@Scaleform@f4m_14203f820@@QEAAXPEAVMutex@23@@Z": "?Unlock@MutexImpl@Scaleform@@QEAAXPEAVMutex@2@@Z",
 "?Unlock@MutexImpl@Scaleform@f4m_14203fa80@@QEAAXPEAVMutex@23@@Z": "?Unlock@MutexImpl@Scaleform@@QEAAXPEAVMutex@2@@Z",
 "?Unlock@MutexImpl@Scaleform@f4m_1420406c0@@QEAAXPEAVMutex@23@@Z": "?Unlock@MutexImpl@Scaleform@@QEAAXPEAVMutex@2@@Z",
-"?UpperBit@Alg@Scaleform@f4m_142040390@@YAE_K@Z": "?UpperBit@Alg@Scaleform@@YAE_K@Z",
 "?UpperBit@Alg@Scaleform@f4m_1420407e0@@YAE_K@Z": "?UpperBit@Alg@Scaleform@@YAE_K@Z",
 "?Wait@WaitConditionImpl@Scaleform@f4m_142040480@@QEAA_NPEAVMutex@23@I@Z": "?Wait@WaitConditionImpl@Scaleform@@QEAA_NPEAVMutex@2@I@Z",
 "?Wait@WaitConditionImpl@Scaleform@f4m_1420406c0@@QEAA_NPEAVMutex@23@I@Z": "?Wait@WaitConditionImpl@Scaleform@@QEAA_NPEAVMutex@2@I@Z",
@@ -148,7 +176,6 @@
 "?endthreadex@f4m_14203f650@@YAXH@Z": "_endthreadex",
 "?finishAllThreads@ThreadList@Scaleform@f4m_14203f6a0@@AEAAXXZ": "?finishAllThreads@ThreadList@Scaleform@@AEAAXXZ",
 "?finishAllThreads@ThreadList@Scaleform@f4m_1420406c0@@AEAAXXZ": "?finishAllThreads@ThreadList@Scaleform@@AEAAXXZ",
-"?fn_14203e7b0@f4m_14203e7b0@@YAXPEAUHash_14203e7b0@1@PEAXPEA_K_K@Z": "??$add@PEAVThread@Scaleform@@@?$HashSetBase@PEAVThread@Scaleform@@UThreadHashOp@ThreadList@2@U342@U?$AllocatorGH@PEAVThread@Scaleform@@$01@2@V?$HashsetCachedEntry@PEAVThread@Scaleform@@UThreadHashOp@ThreadList@2@@2@@Scaleform@@AEAAXPEAXAEBQEAVThread@1@_K@Z",
 "?imp_CloseHandle@f4m_14203ef30@@3PEAXEA": "__imp_CloseHandle",
 "?imp_WaitForSingleObject@f4m_14203fa80@@3P6AKPEAXK@ZEA": "__imp_WaitForSingleObject",
 "?op_delete@f4m_14203f230@@YAXPEAUObject@1@E@Z": "??3@YAXPEAX@Z",
@@ -165,44 +192,19 @@
 "Scaleform_Waitable_Wait": "?Wait@Waitable@Scaleform@@QEAA_NI@Z",
 "Scaleform_Waitable_ctor": "??0Waitable@Scaleform@@QEAA@_N@Z"
 },
-"2": {
-"??$RemoveAlt@PEAVThread@Scaleform@f4m_142040730@@@?$HashSetBase@PEAVThread@Scaleform@f4m_142040730@@UThreadHashOp@ThreadList@23@U4523@U?$AllocatorGH@PEAVThread@Scaleform@f4m_142040730@@$01@23@V?$HashsetCachedEntry@PEAVThread@Scaleform@f4m_142040730@@UThreadHashOp@ThreadList@23@@23@@Scaleform@f4m_142040730@@QEAAXAEBQEAVThread@12@@Z": "??$RemoveAlt@PEAVThread@Scaleform@@@?$HashSetBase@PEAVThread@Scaleform@@UThreadHashOp@ThreadList@2@U342@U?$AllocatorGH@PEAVThread@Scaleform@@$01@2@V?$HashsetCachedEntry@PEAVThread@Scaleform@@UThreadHashOp@ThreadList@2@@2@@Scaleform@@QEAAXAEBQEAVThread@1@@Z",
-"??0Mutex@Scaleform@f4m_14203f370@@QEAA@_N0@Z": "??0Mutex@Scaleform@@QEAA@_N0@Z",
-"??0Thread@Scaleform@f4m_14203ebb0@@QEAA@P6AHPEAV012@PEAX@Z1_KHW4ThreadState@012@@Z": "??0Thread@Scaleform@@QEAA@P6AHPEAV01@PEAX@Z1_KHW4ThreadState@01@@Z",
-"??0WaitCondition@Scaleform@f4m_14203f370@@QEAA@XZ": "??0WaitCondition@Scaleform@@QEAA@XZ",
-"??0Waitable@Scaleform@f4m_14203ebb0@@QEAA@_N@Z": "??0Waitable@Scaleform@@QEAA@_N@Z",
-"??1Mutex@Scaleform@f4m_14203ef90@@UEAA@XZ": "??1Mutex@Scaleform@@UEAA@XZ",
-"??1ThreadList@Scaleform@f4m_14203ef90@@QEAA@XZ": "??1ThreadList@Scaleform@@QEAA@XZ",
-"??1WaitConditionImpl@Scaleform@f4m_14203ef90@@QEAA@XZ": "??1WaitConditionImpl@Scaleform@@QEAA@XZ",
-"?AddRunningThread@ThreadList@Scaleform@f4m_14203f370@@SAXPEAVThread@23@@Z": "?AddRunningThread@ThreadList@Scaleform@@SAXPEAVThread@2@@Z",
-"?CallWaitHandlers@HandlerArray@Waitable@Scaleform@f4m_14203f720@@QEAAXXZ": "?CallWaitHandlers@HandlerArray@Waitable@Scaleform@@QEAAXXZ",
-"?CallWaitHandlers@HandlerArray@Waitable@Scaleform@f4m_142040310@@QEAAXXZ": "?CallWaitHandlers@HandlerArray@Waitable@Scaleform@@QEAAXXZ",
-"?DAT_142eae640@f4m_14203ebb0@@3QBQEBXB": "??_7Thread@Scaleform@@6BWaitable@1@@",
-"?DAT_142eae680@f4m_14203ebb0@@3QBQEBXB": "??_7Thread@Scaleform@@6BAcquireInterface@1@@",
-"?FinishAndRelease@Thread@Scaleform@f4m_14203f720@@IEAAXXZ": "?FinishAndRelease@Thread@Scaleform@@IEAAXXZ",
-"?Release@HandlerArray@Waitable@Scaleform@f4m_14203f720@@QEAAXXZ": "?Release@HandlerArray@Waitable@Scaleform@@QEAAXXZ",
-"?Release@HandlerArray@Waitable@Scaleform@f4m_142040310@@QEAAXXZ": "?Release@HandlerArray@Waitable@Scaleform@@QEAAXXZ",
-"?Release@RefCountImpl@Scaleform@f4m_14203f720@@QEAAXXZ": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
-"?Scaleform_Memory_pGlobalHeap@f4m_14203ef90@@3PEAVMemoryHeap@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"?Unlock@MutexImpl@Scaleform@f4m_142040310@@QEAAXPEAVMutex@23@@Z": "?Unlock@MutexImpl@Scaleform@@QEAAXPEAVMutex@2@@Z",
-"?Unlock@MutexImpl@Scaleform@f4m_142040730@@QEAAXPEAVMutex@23@@Z": "?Unlock@MutexImpl@Scaleform@@QEAAXPEAVMutex@2@@Z",
-"?addThread@ThreadList@Scaleform@f4m_14203f370@@AEAAXPEAVThread@23@@Z": "?addThread@ThreadList@Scaleform@@AEAAXPEAVThread@2@@Z",
-"?removeThread@ThreadList@Scaleform@f4m_142040730@@AEAAXPEAVThread@23@@Z": "?removeThread@ThreadList@Scaleform@@AEAAXPEAVThread@2@@Z",
+"7": {
+"?Scaleform_HashSetBase_setRawCapacity@f4m_14203e7b0@@YAXPEAX0_K@Z": "?setRawCapacity@?$HashSetBase@PEAVThread@Scaleform@@UThreadHashOp@ThreadList@2@U342@U?$AllocatorGH@PEAVThread@Scaleform@@$01@2@V?$HashsetCachedEntry@PEAVThread@Scaleform@@UThreadHashOp@ThreadList@2@@2@@Scaleform@@AEAAXPEAX_K@Z",
+"?fn_14203e7b0@f4m_14203e7b0@@YAXPEAUHash_14203e7b0@1@PEAXPEA_K_K@Z": "??$add@PEAVThread@Scaleform@@@?$HashSetBase@PEAVThread@Scaleform@@UThreadHashOp@ThreadList@2@U342@U?$AllocatorGH@PEAVThread@Scaleform@@$01@2@V?$HashsetCachedEntry@PEAVThread@Scaleform@@UThreadHashOp@ThreadList@2@@2@@Scaleform@@AEAAXPEAXAEBQEAVThread@1@_K@Z",
+"DAT_142eae640": "??_7Thread@Scaleform@@6BWaitable@1@@",
+"DAT_142eae680": "??_7Thread@Scaleform@@6BAcquireInterface@1@@",
+"Scaleform_Alg_UpperBitTable": "?UpperBitTable@Alg@Scaleform@@3QBEB",
 "Scaleform_Memory_pGlobalHeap": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"Scaleform_ThreadList_pRunningThreads": "?pRunningThreads@ThreadList@Scaleform@@0REAV12@EA"
-},
-"3": {
-"?CanAcquire@Mutex@Scaleform@f4m_14203f400@@UEAA_NXZ": "?CanAcquire@Mutex@Scaleform@@UEAA_NXZ",
-"?Unlock@MutexImpl@Scaleform@f4m_14203f400@@QEAAXPEAVMutex@23@@Z": "?Unlock@MutexImpl@Scaleform@@QEAAXPEAVMutex@2@@Z"
-},
-"4": {
-"?FinishAndRelease@Thread@Scaleform@f4m_1420400d0@@IEAAXXZ": "?FinishAndRelease@Thread@Scaleform@@IEAAXXZ",
-"?Thread_Win32StartFn@Scaleform@f4m_1420400d0@@YAIPEAX@Z": "?Thread_Win32StartFn@Scaleform@@YAIPEAX@Z",
-"?removeThread@ThreadList@Scaleform@f4m_1420400d0@@AEAAXPEAVThread@23@@Z": "?removeThread@ThreadList@Scaleform@@AEAAXPEAVThread@2@@Z",
+"Scaleform_RefCountImpl_AddRef": "?AddRef@RefCountImpl@Scaleform@@QEAAXXZ",
+"Scaleform_RefCountImpl_Release": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
+"Scaleform_ThreadList_AddRunningThread": "?AddRunningThread@ThreadList@Scaleform@@SAXPEAVThread@2@@Z",
 "Scaleform_ThreadList_pRunningThreads": "?pRunningThreads@ThreadList@Scaleform@@0REAV12@EA",
-"__ImageBase": "_sub_140000000"
-},
-"5": {
-"?Scaleform_Mutex_TryAcquire@f4m_142040200@@YA_NPEAULockHolder_142040200@1@@Z": "?TryAcquire@Mutex@Scaleform@@UEAA_NXZ"
+"Scaleform_ThreadList_removeThread": "?removeThread@ThreadList@Scaleform@@AEAAXPEAVThread@2@@Z",
+"Scaleform_Waitable_Wait": "?Wait@Waitable@Scaleform@@QEAA_NI@Z",
+"Scaleform_Waitable_ctor": "??0Waitable@Scaleform@@QEAA@_N@Z"
 }
 }

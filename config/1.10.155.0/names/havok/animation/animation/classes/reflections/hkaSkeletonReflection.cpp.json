@@ -1,5 +1,10 @@
 {
-"1": {
+"2": {
+"??0hkStringPtr@f4m_1419b3df0@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"??0hkaSkeleton@f4m_1419b3df0@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkaSkeleton@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"??_7hkaSkeleton@f4m_1419b3df0@@6B@": "??_7hkaSkeleton@@6B@"
+},
+"3": {
 "??0hkStringPtr@f4m_1419b3ce0@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "??1hkRefPtr_1419b3c00@f4m_1419b3c00@@QEAA@XZ": "cleanupLoadedObjecthkaSkeletonLocalFrameOnBone",
 "??_7hkaSkeleton@f4m_1419b3ce0@@6B@": "??_7hkaSkeleton@@6B@",
@@ -44,10 +49,5 @@
 "?init_hkaSkeletonClass@f4m_142ae4be0@@YAXXZ": "`dynamic initializer for 'hkaSkeletonClass''",
 "?init_hkaSkeletonPartitionClass@f4m_142ae4cb0@@YAXXZ": "`dynamic initializer for 'hkaSkeletonPartitionClass''",
 "?init_hkaSkeletonTypeInfo@f4m_142ae4d20@@YAXXZ": "`dynamic initializer for 'hkaSkeletonTypeInfo''"
-},
-"2": {
-"??0hkStringPtr@f4m_1419b3df0@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"??0hkaSkeleton@f4m_1419b3df0@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkaSkeleton@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"??_7hkaSkeleton@f4m_1419b3df0@@6B@": "??_7hkaSkeleton@@6B@"
 }
 }

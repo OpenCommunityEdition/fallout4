@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?GetExecutableDirectory@f4m_141b3e6a0@@YA_NPEAD_K@Z": "?GetExecutableDirectory@NiPath@@SA_NPEAD_K@Z",
 "?IsRelativeFilePath@f4m_141b3e620@@YA_NPEBD@Z": "?IsRelative@NiPath@@SA_NPEBD@Z",
 "?NiPath_GetCurrentWorkingDirectory@f4m_141b3e680@@YA_NPEADH@Z": "?GetCurrentWorkingDirectory@NiPath@@SA_NPEAD_K@Z",

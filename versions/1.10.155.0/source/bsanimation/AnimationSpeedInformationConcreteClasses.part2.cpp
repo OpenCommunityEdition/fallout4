@@ -769,28 +769,3 @@ bool DirectionCloseEnough_f(float* a, float* b)
     return fDirectionAngleDifferenceToUseBinForSC > fabsf(d);
 }
 }   // namespace f4m_1416f0bf0
-
-// @f4 0x1416f11f0
-// Find<AnimationSpeedInformationTypes::RequestedSpeed,ArrayEqualFunctor<AnimationSpeedInformationTypes::RequestedSpeed,AnimationSpeedInformationTypes::RequestedSpeed>,BSScrapArrayAllocator,AnimationSpee   bstarrayalg.h:197
-namespace f4m_1416f1200 {
-struct FloatArray_1416f1200
-{
-    char pad00[8];
-    float* data;            // 0x08
-    char pad10[8];
-    uint32_t size;          // 0x18
-
-    uint32_t Find_f(const float* value, uint32_t start);
-};
-
-uint32_t FloatArray_1416f1200::Find_f(const float* value, uint32_t start)
-{
-    uint32_t found = 0xffffffff;
-    for (uint32_t i = start; i < size && found == 0xffffffff; ++i)
-    {
-        if (data[i] == *value)
-            found = i;
-    }
-    return found;
-}
-}   // namespace f4m_1416f1200

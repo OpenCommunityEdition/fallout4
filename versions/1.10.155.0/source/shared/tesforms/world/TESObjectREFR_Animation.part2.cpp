@@ -1277,49 +1277,6 @@ void TESObjectREFR::UpdateAnimation_GraphManager(float afDelta)
 }
 }   // namespace f4m_140431a60
 
-// @f4 0x1404327c0
-// BSTArray<BSStaticStringT<260>,BSScrapArrayAllocator>::ConstructItems<BSStaticStringT<260> const &>   bstarray.inl:1352
-namespace f4m_1404327d0 {
-class ScrapHeap;
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* pScrapHeap;
-    void* pBuffer;
-    unsigned uiAllocSize;
-};
-
-
-template<unsigned short N>
-class BSStaticStringT {
-    char buffer[N];
-    char* data;
-    unsigned short size;
-    unsigned short capacity;
-    bool BSStringT_Set(const char*, size_t);
-
-public:
-    BSStaticStringT(const BSStaticStringT& other) : data(0), size(0), capacity(0)
-    {
-        BSStringT_Set(other.data ? other.data : "", 0);
-    }
-};
-
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    template<class P> void ConstructItems(unsigned aiStartIndex, unsigned aiCount, P aP0);
-};
-
-template<> template<>
-// src: PC_PDB_2019 0x1404327d0
-void BSTArray<BSStaticStringT<260>, BSScrapArrayAllocator>::ConstructItems<const BSStaticStringT<260>&>(
-    unsigned aiStartIndex, unsigned aiCount, const BSStaticStringT<260>& aP0)
-{
-    BSStaticStringT<260>* next = static_cast<BSStaticStringT<260>*>(pBuffer) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) BSStaticStringT<260>(aP0);
-}
-}   // namespace f4m_1404327d0
-
 // @f4 0x140432aa0
 // BSAnimationGraphManager::ForEachAnimationGraph<<lambda_89ccc0078307588c7ac0759eab5de4e6> >   bsanimationgraphmanager.h:170
 namespace f4m_140432ab0 {
@@ -1651,19 +1608,3 @@ void Object_140433ab0::ExtraDataList_RemoveAnimationGraphManager()
     BaseExtraList_RemoveExtra(list, 0x10);
 }
 }   // namespace f4m_140433ab0
-
-// @f4 0x1429ce100
-// `dynamic initializer for 'bFileControllerOnRoot''   tesobjectrefr_animation.cpp:79
-namespace f4m_1429ce110 {
-// src: PC_PDB_2019 0x1429ce110: bFileControllerOnRoot. One definition, two functions: its dynamic initializer 0x1429ce110 and its atexit
-// destructor 0x142b6a400.
-SettingT<INISettingCollection> bFileControllerOnRoot("bFileControllerOnRoot:TestAllCells", true);
-}   // namespace f4m_1429ce110
-
-// @f4 0x142b6a3f0
-// `dynamic atexit destructor for 'bFileControllerOnRoot''
-namespace f4m_142b6a400 {
-// src: PC_PDB_2019 0x1429ce110: bFileControllerOnRoot. One definition, two functions: its dynamic initializer 0x1429ce110 and its atexit
-// destructor 0x142b6a400.
-SettingT<INISettingCollection> bFileControllerOnRoot("bFileControllerOnRoot:TestAllCells", true);
-}   // namespace f4m_142b6a400

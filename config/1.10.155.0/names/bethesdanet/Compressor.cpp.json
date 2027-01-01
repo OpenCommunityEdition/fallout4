@@ -1,27 +1,4 @@
 {
-"1": {
-"?CryptLibrary_CompressorAllocator_zalloc@f4m_14264b670@@3PAEA": "?zalloc@CompressorAllocator@CryptLibrary@@YAPEAXPEAXII@Z",
-"?CryptLibrary_CompressorAllocator_zfree@f4m_14264b670@@3PAEA": "?zfree@CompressorAllocator@CryptLibrary@@YAXPEAX0@Z",
-"?CryptLibrary_CompressorStream_DeleteData@ResourceBuffer@f4m_14264b600@@QEAAXXZ": "?DeleteData@CompressorStream@CryptLibrary@@AEAAXXZ",
-"?CryptLibrary_CompressorStream_Reset@f4m_14264aed0@@YAXPEAUObject@1@@Z": "?Reset@CompressorStream@CryptLibrary@@QEAAXXZ",
-"?CryptLibrary_CompressorStream_Reset@f4m_14264b670@@YA_K_K@Z": "?Reset@CompressorStream@CryptLibrary@@QEAAXXZ",
-"?CryptLibrary_CompressorStream_Reset@f4m_14264b700@@YAXPEAUObject@1@@Z": "?Reset@CompressorStream@CryptLibrary@@QEAAXXZ",
-"?CryptLibrary_CompressorStream_Reset@f4m_14264b790@@YAXPEAUObject@1@@Z": "?Reset@CompressorStream@CryptLibrary@@QEAAXXZ",
-"?CryptLibrary_CompressorStream_SetDeflateMode@f4m_14264b700@@YAHPEAUObject@1@@Z": "?SetDeflateMode@CompressorStream@CryptLibrary@@AEAA?AW4ECompressorErrorCode@2@XZ",
-"?CryptLibrary_CompressorStream_SetInflateMode@f4m_14264b790@@YAHPEAUObject@1@@Z": "?SetInflateMode@CompressorStream@CryptLibrary@@AEAA?AW4ECompressorErrorCode@2@XZ",
-"?CryptLibrary_CompressorStream_ctor@f4m_14264aed0@@YAPEAUObject@1@PEAU21@@Z": "??0CompressorStream@CryptLibrary@@QEAA@XZ",
-"?CryptLibrary_CryptLibrary_sAllocator@f4m_14264b670@@3P6A_KI@ZEA": "?sAllocator@CryptLibrary@1@0VAllocator@1@A",
-"?DAT_1466a3998@f4m_14264b600@@3P6AXPEAX@ZEA": "?sAllocator@CryptLibrary@1@0VAllocator@1@A+0x8",
-"?DAT_1466a3998@f4m_14264b670@@3P6A_K_K@ZEA": "?sAllocator@CryptLibrary@1@0VAllocator@1@A+0x8",
-"?ReleaseBlocks@f4m_14264af00@@YAXPEAUBufferHolder@1@@Z": "??1CompressorStream@CryptLibrary@@QEAA@XZ",
-"?deflateEnd@f4m_14264b600@@YAXPEAUResourceState@1@@Z": "deflateEnd",
-"?inflateEnd@f4m_14264b600@@YAXPEAUResourceState@1@@Z": "inflateEnd",
-"CryptLibrary_CompressorStream_SetInflateMode": "?SetInflateMode@CompressorStream@CryptLibrary@@AEAA?AW4ECompressorErrorCode@2@XZ",
-"CryptLibrary_Compressor_Decompress": "?Decompress@Compressor@CryptLibrary@@SA?AW4ECompressorErrorCode@2@AEAUCompressorStream@2@_NPEAEI@Z",
-"CryptLibrary_CryptLogger_Log": "?Log@CryptLogger@CryptLibrary@@SAXPEBDZZ",
-"DAT_143059050": "??_C@_0CB@NLDOECFP@?6?5Error?3?5Decompress?5Error?5?3?5?$CFu?5?6@",
-"DAT_1466a3998": "?sAllocator@CryptLibrary@1@0VAllocator@1@A+0x8"
-},
 "2": {
 "??0Base@CryptLibrary_ScopedBuffer_ctor@CryptLibrary@f4m_14264af60@@QEAA@XZ": "??0ScopedBuffer@CryptLibrary@@QEAA@XZ",
 "??1Derived@CryptLibrary_ScopedBuffer_dtor@CryptLibrary@f4m_14264af60@@QEAA@XZ": "??1ScopedBuffer@CryptLibrary@@QEAA@XZ",
@@ -55,5 +32,28 @@
 "?Decompress@Compressor@CryptLibrary@f4m_14264b2a0@@SA?AW4ECompressorErrorCode@23@AEAUCompressorStream@23@@Z": "?Decompress@Compressor@CryptLibrary@@SA?AW4ECompressorErrorCode@2@AEAUCompressorStream@2@@Z",
 "?deflate@f4m_14264af60@@YAHPEAUDeflateStream@CryptLibrary@1@H@Z": "deflate",
 "?eh_vector_constructor_iterator@f4m_14264b2a0@@YAXPEAX_KHP6AX0@Z2@Z": "??_L@YAXPEAX_KHP6AX0@Z2@Z"
+},
+"3": {
+"?CryptLibrary_CompressorAllocator_zalloc@f4m_14264b670@@3PAEA": "?zalloc@CompressorAllocator@CryptLibrary@@YAPEAXPEAXII@Z",
+"?CryptLibrary_CompressorAllocator_zfree@f4m_14264b670@@3PAEA": "?zfree@CompressorAllocator@CryptLibrary@@YAXPEAX0@Z",
+"?CryptLibrary_CompressorStream_DeleteData@ResourceBuffer@f4m_14264b600@@QEAAXXZ": "?DeleteData@CompressorStream@CryptLibrary@@AEAAXXZ",
+"?CryptLibrary_CompressorStream_Reset@f4m_14264aed0@@YAXPEAUObject@1@@Z": "?Reset@CompressorStream@CryptLibrary@@QEAAXXZ",
+"?CryptLibrary_CompressorStream_Reset@f4m_14264b670@@YA_K_K@Z": "?Reset@CompressorStream@CryptLibrary@@QEAAXXZ",
+"?CryptLibrary_CompressorStream_Reset@f4m_14264b700@@YAXPEAUObject@1@@Z": "?Reset@CompressorStream@CryptLibrary@@QEAAXXZ",
+"?CryptLibrary_CompressorStream_Reset@f4m_14264b790@@YAXPEAUObject@1@@Z": "?Reset@CompressorStream@CryptLibrary@@QEAAXXZ",
+"?CryptLibrary_CompressorStream_SetDeflateMode@f4m_14264b700@@YAHPEAUObject@1@@Z": "?SetDeflateMode@CompressorStream@CryptLibrary@@AEAA?AW4ECompressorErrorCode@2@XZ",
+"?CryptLibrary_CompressorStream_SetInflateMode@f4m_14264b790@@YAHPEAUObject@1@@Z": "?SetInflateMode@CompressorStream@CryptLibrary@@AEAA?AW4ECompressorErrorCode@2@XZ",
+"?CryptLibrary_CompressorStream_ctor@f4m_14264aed0@@YAPEAUObject@1@PEAU21@@Z": "??0CompressorStream@CryptLibrary@@QEAA@XZ",
+"?CryptLibrary_CryptLibrary_sAllocator@f4m_14264b670@@3P6A_KI@ZEA": "?sAllocator@CryptLibrary@1@0VAllocator@1@A",
+"?DAT_1466a3998@f4m_14264b600@@3P6AXPEAX@ZEA": "?sAllocator@CryptLibrary@1@0VAllocator@1@A+0x8",
+"?DAT_1466a3998@f4m_14264b670@@3P6A_K_K@ZEA": "?sAllocator@CryptLibrary@1@0VAllocator@1@A+0x8",
+"?ReleaseBlocks@f4m_14264af00@@YAXPEAUBufferHolder@1@@Z": "??1CompressorStream@CryptLibrary@@QEAA@XZ",
+"?deflateEnd@f4m_14264b600@@YAXPEAUResourceState@1@@Z": "deflateEnd",
+"?inflateEnd@f4m_14264b600@@YAXPEAUResourceState@1@@Z": "inflateEnd",
+"CryptLibrary_CompressorStream_SetInflateMode": "?SetInflateMode@CompressorStream@CryptLibrary@@AEAA?AW4ECompressorErrorCode@2@XZ",
+"CryptLibrary_Compressor_Decompress": "?Decompress@Compressor@CryptLibrary@@SA?AW4ECompressorErrorCode@2@AEAUCompressorStream@2@_NPEAEI@Z",
+"CryptLibrary_CryptLogger_Log": "?Log@CryptLogger@CryptLibrary@@SAXPEBDZZ",
+"DAT_143059050": "??_C@_0CB@NLDOECFP@?6?5Error?3?5Decompress?5Error?5?3?5?$CFu?5?6@",
+"DAT_1466a3998": "?sAllocator@CryptLibrary@1@0VAllocator@1@A+0x8"
 }
 }

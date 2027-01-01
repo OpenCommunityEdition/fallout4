@@ -1,11 +1,4 @@
 {
-"1": {
-"?DAT_142c4b194@f4m_142006f30@@3MA": "__real@3a83126f",
-"?DAT_143828570@f4m_1420055e0@@3T__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x120",
-"?hkQTransformf_isOk@f4m_142006f30@@YA_NPEBUhkQTransformf@1@@Z": "?isOk@hkQTransformf@@QEBA_NXZ",
-"?isOk@hkQuaternionf@f4m_142006f30@@QEBAIM@Z": "?isOk@hkQuaternionf@@QEBAIM@Z",
-"?setInverse@hkQTransformf@f4m_1420055e0@@QEAAXAEBV12@@Z": "?setInverse@hkQTransformf@@QEAAXAEBV1@@Z"
-},
 "2": {
 "?g_vectorfConstants_f@@3QBT__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B"
 },
@@ -42,5 +35,12 @@
 },
 "10": {
 "?g_vectorfConstants_f@@3QBT__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B"
+},
+"11": {
+"?DAT_142c4b194@f4m_142006f30@@3MA": "__real@3a83126f",
+"?DAT_143828570@f4m_1420055e0@@3T__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x120",
+"?hkQTransformf_isOk@f4m_142006f30@@YA_NPEBUhkQTransformf@1@@Z": "?isOk@hkQTransformf@@QEBA_NXZ",
+"?isOk@hkQuaternionf@f4m_142006f30@@QEBAIM@Z": "?isOk@hkQuaternionf@@QEBAIM@Z",
+"?setInverse@hkQTransformf@f4m_1420055e0@@QEAAXAEBV12@@Z": "?setInverse@hkQTransformf@@QEAAXAEBV1@@Z"
 }
 }

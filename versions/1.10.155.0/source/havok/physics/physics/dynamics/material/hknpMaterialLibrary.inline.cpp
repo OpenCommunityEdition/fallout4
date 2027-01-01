@@ -1,0 +1,34 @@
+// The inline functions and templates of headers that the original's compiler wrote out for hknpMaterialLibrary.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hknpMaterialLibrary;
+
+#include "havok/common/base/container/array/hkarrayutil.h"
+#include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hktrait.h"
+#include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/container/freelistarray/hkfreelistarray.h"
+#include "havok/source/common/base/types/hkhandle.h"
+#include "havok/source/common/base/types/hkrefptr.h"
+#include "havok/source/physics/physics/dynamics/material/hknpmaterial.h"
+#include "havok/source/physics/physics/dynamics/material/hknpmaterialid.h"
+#include "havok/source/physics/physics/dynamics/material/hknpmateriallibrary.h"
+
+template void hkArrayUtil::construct<hkFreeListArrayElement<hknpMaterial>>(hkFreeListArrayElement<hknpMaterial> *, int, hkTrait::TraitBool<1>);
+template void hkArrayUtil::destruct<hkFreeListArrayElement<hknpMaterial>>(hkFreeListArrayElement<hknpMaterial> *, int, hkTrait::TraitBool<1>);
+template hkArray<hkFreeListArrayElement<hknpMaterial>, hkContainerHeapAllocator>::hkArray<hkFreeListArrayElement<hknpMaterial>, hkContainerHeapAllocator>();
+template hkArrayBase<hkFreeListArrayElement<hknpMaterial>>::hkArrayBase<hkFreeListArrayElement<hknpMaterial>>();
+template hkArray<hkFreeListArrayElement<hknpMaterial>, hkContainerHeapAllocator>::~hkArray<hkFreeListArrayElement<hknpMaterial>, hkContainerHeapAllocator>();
+template hkArrayBase<hkFreeListArrayElement<hknpMaterial>>::~hkArrayBase<hkFreeListArrayElement<hknpMaterial>>();
+template hkFreeListArrayElement<hknpMaterial> & hkArrayBase<hkFreeListArrayElement<hknpMaterial>>::operator[](int);
+template hknpRefMaterial * hkRefPtr<hknpRefMaterial>::operator->() const;
+template void hkArrayBase<hkFreeListArrayElement<hknpMaterial>>::_clearAndDeallocate(hkMemoryAllocator &);
+template hkResult hkArrayBase<hkFreeListArrayElement<hknpMaterial>>::_reserveExactly(hkMemoryAllocator &, int);
+template void hkArrayBase<hkFreeListArrayElement<hknpMaterial>>::clear();
+template void hkArray<hkFreeListArrayElement<hknpMaterial>, hkContainerHeapAllocator>::clearAndDeallocate();
+template int hkArrayBase<hkFreeListArrayElement<hknpMaterial>>::getCapacity() const;
+template int hkArrayBase<hkFreeListArrayElement<hknpMaterial>>::getSize() const;
+template bool hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant>::isValid() const;
+template hkResult hkArray<hkFreeListArrayElement<hknpMaterial>, hkContainerHeapAllocator>::reserveExactly(int);
+template hknpRefMaterial * hkRefPtr<hknpRefMaterial>::val() const;

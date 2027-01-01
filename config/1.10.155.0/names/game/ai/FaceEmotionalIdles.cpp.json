@@ -1,5 +1,29 @@
 {
-"1": {
+"2": {
+"??0BSFixedString@f4m_1409c25f0@@QEAA@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
+"??0BSFixedString@f4m_1409c25f0@@QEAA@XZ": "??0BSFixedString@@QEAA@XZ",
+"??1BSFixedString@f4m_1409c25f0@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
+"??4BSFixedString@f4m_1409c25f0@@QEAAAEAV01@AEBV01@@Z": "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z",
+"?Allocate@MemoryManager@f4m_1409c2bd0@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?DAT_1438cc980@f4m_1409c2bd0@@3VMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_1409c2bd0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?DAT_145a5e348@f4m_1409c25f0@@3PEAEEA": "?pRawData@?A0xe76c1dd7@@3PEAEEA",
+"?DAT_145a5e348@f4m_1409c2bd0@@3PEADEA": "?pRawData@?A0xe76c1dd7@@3PEAEEA",
+"?DAT_145a5e350@f4m_1409c25f0@@3UEmotionalStateData@1@A": "?state@?A0xe76c1dd7@@3UEmotionalStateMachine@1@A",
+"?FillPhonemesAndModifiersFromStates@FaceEmotionalIdles@f4m_1409c2bd0@@YAXXZ": "?FillPhonemesAndModifiersFromStates@FaceEmotionalIdles@@YAXXZ",
+"?FreeRawData@f4m_1409c2bd0@@YAXXZ": "?FreeRawData@?A0xe76c1dd7@@YAXXZ",
+"?GetOrCreateStream@BSResource@f4m_1409c2bd0@@YA?AW4ErrorCode@12@PEBDAEAV?$BSTSmartPointer@VStream@BSResource@f4m_1409c2bd0@@UBSTSmartPointerIntrusiveRefCount@3@@2@_NPEAVLocation@12@@Z": "?GetOrCreateStream@BSResource@@YA?AW4ErrorCode@1@PEBDAEAV?$BSTSmartPointer@VStream@BSResource@@UBSTSmartPointerIntrusiveRefCount@@@@_NPEAVLocation@1@@Z",
+"?QLength@BSFixedString@f4m_1409c25f0@@QEBAIXZ": "?QLength@BSFixedString@@QEBAIXZ",
+"?ReadFromFilename@FaceEmotionalIdles@f4m_1409c2bd0@@YAXPEBD@Z": "?ReadFromFilename@FaceEmotionalIdles@@YAXPEBD@Z",
+"?SetupStateMachineData@?A0x@f4m_1409c25f0@@YA?AW4StateMachineResult@12@PEAEI@Z": "?SetupStateMachineData@?A0xe76c1dd7@@YA?AW4StateMachineResult@1@PEAEI@Z",
+"?SetupStateMachineData_f@f4m_1409c2bd0@@YAIPEADI@Z": "?SetupStateMachineData@?A0xe76c1dd7@@YA?AW4StateMachineResult@1@PEAEI@Z",
+"?UpdateInitState@MemoryManager@f4m_1409c2bd0@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
+},
+"3": {
+"?BlendInHelper@?A0x@f4m_1409c1820@@YA?AW4StateTransitionResult@12@PEAMAEAUInternalInstanceData@12@MMIM@Z": "?BlendInHelper@?A0xe76c1dd7@@YA?AW4StateTransitionResult@1@PEAMAEAUInternalInstanceData@1@MMIM@Z",
+"?DAT_145a5e360@f4m_1409c1820@@3PEAMEA": "?state@?A0xe76c1dd7@@3UEmotionalStateMachine@1@A+0x10"
+},
+"4": {
 "?BSFixedString_QEmptyString@f4m_1409c1690@@YAPEAVBSFixedString@@XZ": "?QEmptyString@BSFixedString@@SAAEBV1@XZ",
 "?BSFixedString_ctor@f4m_1409c1690@@YAXPEAVBSFixedString@@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
 "?BSFixedString_dtor@f4m_1409c2d90@@YAXPEAUFixedString@1@@Z": "??1BSFixedString@@QEAA@XZ",
@@ -118,29 +142,5 @@
 "StartDialogueState_f": "?StartDialogueState@?A0xe76c1dd7@@YAXIPEAXAEAUInternalInstanceData@1@@Z",
 "StartMaintainThenBlendState_f": "?StartMaintainThenBlendState@?A0xe76c1dd7@@YAXIPEAXAEAUInternalInstanceData@1@@Z",
 "__ImageBase": "_sub_140000000"
-},
-"2": {
-"??0BSFixedString@f4m_1409c25f0@@QEAA@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
-"??0BSFixedString@f4m_1409c25f0@@QEAA@XZ": "??0BSFixedString@@QEAA@XZ",
-"??1BSFixedString@f4m_1409c25f0@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
-"??4BSFixedString@f4m_1409c25f0@@QEAAAEAV01@AEBV01@@Z": "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z",
-"?Allocate@MemoryManager@f4m_1409c2bd0@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?DAT_1438cc980@f4m_1409c2bd0@@3VMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_1409c2bd0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?DAT_145a5e348@f4m_1409c25f0@@3PEAEEA": "?pRawData@?A0xe76c1dd7@@3PEAEEA",
-"?DAT_145a5e348@f4m_1409c2bd0@@3PEADEA": "?pRawData@?A0xe76c1dd7@@3PEAEEA",
-"?DAT_145a5e350@f4m_1409c25f0@@3UEmotionalStateData@1@A": "?state@?A0xe76c1dd7@@3UEmotionalStateMachine@1@A",
-"?FillPhonemesAndModifiersFromStates@FaceEmotionalIdles@f4m_1409c2bd0@@YAXXZ": "?FillPhonemesAndModifiersFromStates@FaceEmotionalIdles@@YAXXZ",
-"?FreeRawData@f4m_1409c2bd0@@YAXXZ": "?FreeRawData@?A0xe76c1dd7@@YAXXZ",
-"?GetOrCreateStream@BSResource@f4m_1409c2bd0@@YA?AW4ErrorCode@12@PEBDAEAV?$BSTSmartPointer@VStream@BSResource@f4m_1409c2bd0@@UBSTSmartPointerIntrusiveRefCount@3@@2@_NPEAVLocation@12@@Z": "?GetOrCreateStream@BSResource@@YA?AW4ErrorCode@1@PEBDAEAV?$BSTSmartPointer@VStream@BSResource@@UBSTSmartPointerIntrusiveRefCount@@@@_NPEAVLocation@1@@Z",
-"?QLength@BSFixedString@f4m_1409c25f0@@QEBAIXZ": "?QLength@BSFixedString@@QEBAIXZ",
-"?ReadFromFilename@FaceEmotionalIdles@f4m_1409c2bd0@@YAXPEBD@Z": "?ReadFromFilename@FaceEmotionalIdles@@YAXPEBD@Z",
-"?SetupStateMachineData@?A0x@f4m_1409c25f0@@YA?AW4StateMachineResult@12@PEAEI@Z": "?SetupStateMachineData@?A0xe76c1dd7@@YA?AW4StateMachineResult@1@PEAEI@Z",
-"?SetupStateMachineData_f@f4m_1409c2bd0@@YAIPEADI@Z": "?SetupStateMachineData@?A0xe76c1dd7@@YA?AW4StateMachineResult@1@PEAEI@Z",
-"?UpdateInitState@MemoryManager@f4m_1409c2bd0@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
-},
-"3": {
-"?BlendInHelper@?A0x@f4m_1409c1820@@YA?AW4StateTransitionResult@12@PEAMAEAUInternalInstanceData@12@MMIM@Z": "?BlendInHelper@?A0xe76c1dd7@@YA?AW4StateTransitionResult@1@PEAMAEAUInternalInstanceData@1@MMIM@Z",
-"?DAT_145a5e360@f4m_1409c1820@@3PEAMEA": "?state@?A0xe76c1dd7@@3UEmotionalStateMachine@1@A+0x10"
 }
 }

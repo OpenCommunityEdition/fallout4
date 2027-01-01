@@ -1,5 +1,16 @@
 {
-"1": {
+"2": {
+"??1TESFollowPackageData@f4m_140723550@@UEAA@XZ": "??1TESFollowPackageData@@UEAA@XZ",
+"??_7TESFollowPackageData@f4m_140723550@@6B@": "??_7TESFollowPackageData@@6B@",
+"??_7TESPackageData@f4m_140723550@@6B@": "??_7TESPackageData@@6B@"
+},
+"3": {
+"?Compare@TESFollowPackageData@f4m_140723660@@UEAA_NPEAVTESPackageData@2@@Z": "?Compare@TESFollowPackageData@@UEAA_NPEAVTESPackageData@@@Z",
+"?DAT_143743128@f4m_140723660@@3PAEA": "??_R0?AVTESPackageData@@@8",
+"?DAT_1437432d8@f4m_140723660@@3PAEA": "??_R0?AVTESFollowPackageData@@@8",
+"PackageLocation_Compare": "?Compare@PackageLocation@@QEAA_NPEAV1@@Z"
+},
+"4": {
 "??_7TESFollowPackageData@f4m_140723520@@6B@": "??_7TESFollowPackageData@@6B@",
 "??_R0?AVTESFollowPackageData@f4m_140723590@@@8": "??_R0?AVTESFollowPackageData@@@8",
 "??_R0?AVTESPackageData@f4m_140723590@@@8": "??_R0?AVTESPackageData@@@8",
@@ -31,16 +42,5 @@
 "?TESFollowPackageData_ctor@f4m_140723500@@YAPEAUObject@1@PEAU21@@Z": "??0TESFollowPackageData@@QEAA@XZ",
 "?TESFollowPackageData_ctor_2@f4m_140723520@@YAPEAVTESFollowPackageData@1@PEAV21@H@Z": "??0TESFollowPackageData@@QEAA@UPACK_FOLLOW_DATA@@@Z",
 "?TESFollowPackageData_scalar_deleting_destructor@f4m_140723840@@YAPEAXPEAUObject@1@H@Z": "??_ETESFollowPackageData@@UEAAPEAXI@Z"
-},
-"2": {
-"??1TESFollowPackageData@f4m_140723550@@UEAA@XZ": "??1TESFollowPackageData@@UEAA@XZ",
-"??_7TESFollowPackageData@f4m_140723550@@6B@": "??_7TESFollowPackageData@@6B@",
-"??_7TESPackageData@f4m_140723550@@6B@": "??_7TESPackageData@@6B@"
-},
-"3": {
-"?Compare@TESFollowPackageData@f4m_140723660@@UEAA_NPEAVTESPackageData@2@@Z": "?Compare@TESFollowPackageData@@UEAA_NPEAVTESPackageData@@@Z",
-"?DAT_143743128@f4m_140723660@@3PAEA": "??_R0?AVTESPackageData@@@8",
-"?DAT_1437432d8@f4m_140723660@@3PAEA": "??_R0?AVTESFollowPackageData@@@8",
-"PackageLocation_Compare": "?Compare@PackageLocation@@QEAA_NPEAV1@@Z"
 }
 }

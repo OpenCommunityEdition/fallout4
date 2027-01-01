@@ -289,19 +289,3 @@ void Obj_140dfb4f0::TargetFunc(float** valPtr) {
     }
 }
 }   // namespace f4m_140dfb4f0
-
-// @f4 0x142aa6af0
-// `dynamic initializer for 'bPlayerUnequipAttackCondition''   actor_actorvalueowner.cpp:58
-namespace f4m_142aa6b00 {
-// src: PC_PDB_2019 0x142aa6b00: bPlayerUnequipAttackCondition. One definition, two functions: its dynamic initializer 0x142aa6b00 and its atexit
-// destructor 0x142bde870.
-SettingT<INISettingCollection> bPlayerUnequipAttackCondition("bPlayerUnequipAttackCondition:Combat", true);
-}   // namespace f4m_142aa6b00
-
-// @f4 0x142bde860
-// `dynamic atexit destructor for 'bPlayerUnequipAttackCondition''
-namespace f4m_142bde870 {
-// src: PC_PDB_2019 0x142aa6b00: bPlayerUnequipAttackCondition. One definition, two functions: its dynamic initializer 0x142aa6b00 and its atexit
-// destructor 0x142bde870.
-SettingT<INISettingCollection> bPlayerUnequipAttackCondition("bPlayerUnequipAttackCondition:Combat", true);
-}   // namespace f4m_142bde870

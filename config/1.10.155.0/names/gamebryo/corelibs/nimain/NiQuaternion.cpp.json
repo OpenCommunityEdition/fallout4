@@ -1,22 +1,4 @@
 {
-"1": {
-"??0NiQuaternion@f4m_141ba8aa0@@QEAA@MAEBVNiPoint3@@@Z": "??0NiQuaternion@@QEAA@MAEBVNiPoint3@@@Z",
-"??0Type_141ba8a70@f4m_141ba8a70@@QEAA@MMMM@Z": "??0NiQuaternion@@QEAA@MMMM@Z",
-"??GFloat4_141ba8b70@f4m_141ba8b70@@QEBA?AU01@AEBU01@@Z": "??GNiQuaternion@@QEBA?AV0@AEBV0@@Z",
-"?DAT_142c48f30@f4m_141ba9660@@3MB": "__xmm@7fffffff7fffffff7fffffff7fffffff",
-"?DAT_142e14260@f4m_141ba9660@@3MB": "__real@322bcc77",
-"?NiQuaternion_FromAngleAxis@f4m_141ba8dd0@@YAXPEAUQuaternion_141ba8dd0@1@MPEBUAxis_141ba8dd0@1@@Z": "?FromAngleAxis@NiQuaternion@@QEAAXMAEBVNiPoint3@@@Z",
-"?NiQuaternion_FromEulerAnglesXYZ@Quaternion@f4m_141ba9370@@QEAAXMMM@Z": "?FromEulerAnglesXYZ@NiQuaternion@@QEAAXMMM@Z",
-"?NiQuaternion_LoadBinary@f4m_141ba96e0@@YAXPEAUValues_141ba96e0@1@PEAULoader_141ba96e0@1@@Z": "?LoadBinary@NiQuaternion@@QEAAXAEAVNiStream@@@Z",
-"?NiQuaternion_SaveBinary@f4m_141ba9790@@YAXPEAUNiQuaternion@1@PEAUNiStream@1@@Z": "?SaveBinary@NiQuaternion@@QEAAXAEAVNiStream@@@Z",
-"?NiQuaternion_Slerp@f4m_141ba9200@@YAXPEAXM00@Z": "?Slerp@NiQuaternion@@QEAAXMAEBV1@0@Z",
-"?NiQuaternion_Snap@Quaternion@f4m_141ba9660@@QEAAXXZ": "?Snap@NiQuaternion@@QEAAXXZ",
-"?NiQuaternion_Snap@f4m_141ba9790@@YAXPEAUNiQuaternion@1@@Z": "?Snap@NiQuaternion@@QEAAXXZ",
-"?NiQuaternion_Squad@f4m_141ba9200@@YAXPEAXM0000@Z": "?Squad@NiQuaternion@@QEAAXMAEBV1@000@Z",
-"?NiQuaternion_UnitInverse@f4m_141ba8e50@@YA?AUQuaternion@1@AEBU21@@Z": "?UnitInverse@NiQuaternion@@SA?AV1@AEBV1@@Z",
-"?NiQuaternion_op_minus@NiQuaternion@f4m_141ba8bc0@@QEBA?AV12@XZ": "??GNiQuaternion@@QEBA?AV0@XZ",
-"?NiQuaternion_op_plus@Vector4@f4m_141ba8b20@@QEBA?AU12@AEBU12@@Z": "??HNiQuaternion@@QEBA?AV0@AEBV0@@Z"
-},
 "2": {
 "??XNiQuaternion@f4m_141ba8f50@@QEAAAEAV01@AEBV01@@Z": "??XNiQuaternion@@QEAAAEAV0@AEBV0@@Z",
 "?DAT_142c49dd8@f4m_141ba9290@@3MB": "__real@40490fdb",
@@ -39,5 +21,23 @@
 "?init_ISQRT_ADDITIVE_CONSTANT@f4m_142aeee90@@YAXXZ": "`dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''",
 "?init_ISQRT_FACTOR@f4m_142aeeeb0@@YAXXZ": "`dynamic initializer for 'ISQRT_FACTOR''",
 "?next_f@f4m_141ba94c0@@3QBHB": "next"
+},
+"3": {
+"??0NiQuaternion@f4m_141ba8aa0@@QEAA@MAEBVNiPoint3@@@Z": "??0NiQuaternion@@QEAA@MAEBVNiPoint3@@@Z",
+"??0Type_141ba8a70@f4m_141ba8a70@@QEAA@MMMM@Z": "??0NiQuaternion@@QEAA@MMMM@Z",
+"??GFloat4_141ba8b70@f4m_141ba8b70@@QEBA?AU01@AEBU01@@Z": "??GNiQuaternion@@QEBA?AV0@AEBV0@@Z",
+"?DAT_142c48f30@f4m_141ba9660@@3MB": "__xmm@7fffffff7fffffff7fffffff7fffffff",
+"?DAT_142e14260@f4m_141ba9660@@3MB": "__real@322bcc77",
+"?NiQuaternion_FromAngleAxis@f4m_141ba8dd0@@YAXPEAUQuaternion_141ba8dd0@1@MPEBUAxis_141ba8dd0@1@@Z": "?FromAngleAxis@NiQuaternion@@QEAAXMAEBVNiPoint3@@@Z",
+"?NiQuaternion_FromEulerAnglesXYZ@Quaternion@f4m_141ba9370@@QEAAXMMM@Z": "?FromEulerAnglesXYZ@NiQuaternion@@QEAAXMMM@Z",
+"?NiQuaternion_LoadBinary@f4m_141ba96e0@@YAXPEAUValues_141ba96e0@1@PEAULoader_141ba96e0@1@@Z": "?LoadBinary@NiQuaternion@@QEAAXAEAVNiStream@@@Z",
+"?NiQuaternion_SaveBinary@f4m_141ba9790@@YAXPEAUNiQuaternion@1@PEAUNiStream@1@@Z": "?SaveBinary@NiQuaternion@@QEAAXAEAVNiStream@@@Z",
+"?NiQuaternion_Slerp@f4m_141ba9200@@YAXPEAXM00@Z": "?Slerp@NiQuaternion@@QEAAXMAEBV1@0@Z",
+"?NiQuaternion_Snap@Quaternion@f4m_141ba9660@@QEAAXXZ": "?Snap@NiQuaternion@@QEAAXXZ",
+"?NiQuaternion_Snap@f4m_141ba9790@@YAXPEAUNiQuaternion@1@@Z": "?Snap@NiQuaternion@@QEAAXXZ",
+"?NiQuaternion_Squad@f4m_141ba9200@@YAXPEAXM0000@Z": "?Squad@NiQuaternion@@QEAAXMAEBV1@000@Z",
+"?NiQuaternion_UnitInverse@f4m_141ba8e50@@YA?AUQuaternion@1@AEBU21@@Z": "?UnitInverse@NiQuaternion@@SA?AV1@AEBV1@@Z",
+"?NiQuaternion_op_minus@NiQuaternion@f4m_141ba8bc0@@QEBA?AV12@XZ": "??GNiQuaternion@@QEBA?AV0@XZ",
+"?NiQuaternion_op_plus@Vector4@f4m_141ba8b20@@QEBA?AU12@AEBU12@@Z": "??HNiQuaternion@@QEBA?AV0@AEBV0@@Z"
 }
 }

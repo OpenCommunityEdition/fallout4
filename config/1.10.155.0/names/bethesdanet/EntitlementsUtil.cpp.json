@@ -1,5 +1,17 @@
 {
-"1": {
+"2": {
+"?AppendSearchParams@Entitlements@bnet@f4m_1426ccba0@@YAXAEAVUrl@23@AEBVSearchParameters@123@@Z": "?AppendSearchParams@?A0x42b748e4@Entitlements@bnet@@YAXAEAVUrl@3@AEBVSearchParameters@23@@Z",
+"?DAT_1465a34c0@bnet@f4m_1426ccba0@@3P6AXPEAX@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A+0x8",
+"?Entitlements_SearchParameters_GetCategoryId@SearchParameters@Entitlements@bnet@f4m_1426ccba0@@QEBA?AVOptionalInt@234@XZ": "?GetCategoryId@SearchParameters@Entitlements@bnet@@QEBA?AV?$Optional@H$00@3@XZ",
+"?Entitlements_SearchParameters_GetFranchiseId@SearchParameters@Entitlements@bnet@f4m_1426ccba0@@QEBA?AVOptionalInt@234@XZ": "?GetFranchiseId@SearchParameters@Entitlements@bnet@@QEBA?AV?$Optional@H$00@3@XZ",
+"?Entitlements_SearchParameters_GetPage@SearchParameters@Entitlements@bnet@f4m_1426ccba0@@QEBA?AVOptionalInt@234@XZ": "?GetPage@SearchParameters@Entitlements@bnet@@QEBA?AV?$Optional@H$00@3@XZ",
+"?Entitlements_SearchParameters_GetPageSize@SearchParameters@Entitlements@bnet@f4m_1426ccba0@@QEBA?AVOptionalInt@234@XZ": "?GetPageSize@SearchParameters@Entitlements@bnet@@QEBA?AV?$Optional@H$00@3@XZ",
+"?Entitlements_SearchParameters_GetPlatformId@SearchParameters@Entitlements@bnet@f4m_1426ccba0@@QEBA?AVOptionalInt@234@XZ": "?GetPlatformId@SearchParameters@Entitlements@bnet@@QEBA?AV?$Optional@H$00@3@XZ",
+"?Entitlements_SearchParameters_GetProductId@SearchParameters@Entitlements@bnet@f4m_1426ccba0@@QEBA?AVOptionalInt@234@XZ": "?GetProductId@SearchParameters@Entitlements@bnet@@QEBA?AV?$Optional@H$00@3@XZ",
+"?bnet_Url_AppendQuery@bnet@f4m_1426ccba0@@YAXPEAVUrl@12@PEBD1@Z": "?AppendQuery@Url@bnet@@QEAAXPEBD0@Z",
+"?detail_FixedString_format@bnet@f4m_1426ccba0@@YAAEAVSmallString@12@AEAV312@PEBDZZ": "?format@?$FixedString@D$0BA@$00$00V?$StdAllocator@D@_impl@bnet@@@_detail@_impl@bnet@@QEAAAEAV1234@PEBDZZ"
+},
+"3": {
 "??0bnet_Url_dtor@f4m_1426ccf40@@QEAA@PEBDD@Z": "??1Url@bnet@@QEAA@XZ",
 "??0bnet_Url_dtor@f4m_1426ccfb0@@QEAA@PEBDD@Z": "??1Url@bnet@@QEAA@XZ",
 "??0bnet_Url_dtor@f4m_1426cd000@@QEAA@PEBD@Z": "??1Url@bnet@@QEAA@XZ",
@@ -25,17 +37,5 @@
 "?dtor$0@?0??BuildDenuvoSearchUrl@EntitlementsUtil@Entitlements@bnet@f4m_1426ccf40@@YA?AVbnet_Url_dtor@4@PEBD0AEBVSearchParameters@234@@Z@4HA": "??1Url@bnet@@QEAA@XZ",
 "?dtor$0@?0??BuildDenuvoSearchUrl@EntitlementsUtil@Entitlements@bnet@f4m_1426ccfb0@@YA?AVbnet_Url_dtor@4@PEBDAEBVSearchParameters@234@@Z@4HA": "??1Url@bnet@@QEAA@XZ",
 "?dtor$0@?0??BuildSearchUrl@EntitlementsUtil@Entitlements@bnet@f4m_1426cd000@@YA?AVbnet_Url_dtor@4@PEBDAEBVSearchParameters@234@@Z@4HA": "??1Url@bnet@@QEAA@XZ"
-},
-"2": {
-"?AppendSearchParams@Entitlements@bnet@f4m_1426ccba0@@YAXAEAVUrl@23@AEBVSearchParameters@123@@Z": "?AppendSearchParams@?A0x42b748e4@Entitlements@bnet@@YAXAEAVUrl@3@AEBVSearchParameters@23@@Z",
-"?DAT_1465a34c0@bnet@f4m_1426ccba0@@3P6AXPEAX@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A+0x8",
-"?Entitlements_SearchParameters_GetCategoryId@SearchParameters@Entitlements@bnet@f4m_1426ccba0@@QEBA?AVOptionalInt@234@XZ": "?GetCategoryId@SearchParameters@Entitlements@bnet@@QEBA?AV?$Optional@H$00@3@XZ",
-"?Entitlements_SearchParameters_GetFranchiseId@SearchParameters@Entitlements@bnet@f4m_1426ccba0@@QEBA?AVOptionalInt@234@XZ": "?GetFranchiseId@SearchParameters@Entitlements@bnet@@QEBA?AV?$Optional@H$00@3@XZ",
-"?Entitlements_SearchParameters_GetPage@SearchParameters@Entitlements@bnet@f4m_1426ccba0@@QEBA?AVOptionalInt@234@XZ": "?GetPage@SearchParameters@Entitlements@bnet@@QEBA?AV?$Optional@H$00@3@XZ",
-"?Entitlements_SearchParameters_GetPageSize@SearchParameters@Entitlements@bnet@f4m_1426ccba0@@QEBA?AVOptionalInt@234@XZ": "?GetPageSize@SearchParameters@Entitlements@bnet@@QEBA?AV?$Optional@H$00@3@XZ",
-"?Entitlements_SearchParameters_GetPlatformId@SearchParameters@Entitlements@bnet@f4m_1426ccba0@@QEBA?AVOptionalInt@234@XZ": "?GetPlatformId@SearchParameters@Entitlements@bnet@@QEBA?AV?$Optional@H$00@3@XZ",
-"?Entitlements_SearchParameters_GetProductId@SearchParameters@Entitlements@bnet@f4m_1426ccba0@@QEBA?AVOptionalInt@234@XZ": "?GetProductId@SearchParameters@Entitlements@bnet@@QEBA?AV?$Optional@H$00@3@XZ",
-"?bnet_Url_AppendQuery@bnet@f4m_1426ccba0@@YAXPEAVUrl@12@PEBD1@Z": "?AppendQuery@Url@bnet@@QEAAXPEBD0@Z",
-"?detail_FixedString_format@bnet@f4m_1426ccba0@@YAAEAVSmallString@12@AEAV312@PEBDZZ": "?format@?$FixedString@D$0BA@$00$00V?$StdAllocator@D@_impl@bnet@@@_detail@_impl@bnet@@QEAAAEAV1234@PEBDZZ"
 }
 }

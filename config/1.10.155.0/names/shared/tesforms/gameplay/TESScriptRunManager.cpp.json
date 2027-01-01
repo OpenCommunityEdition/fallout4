@@ -1,5 +1,50 @@
 {
-"1": {
+"2": {
+"??0CExpression@f4m_1405567e0@@QEAA@XZ": "??0CExpression@@QEAA@XZ",
+"??1ScriptLocals@f4m_1405567e0@@QEAA@XZ": "??1ScriptLocals@@QEAA@XZ",
+"?CExpression_dtor@f4m_1405567e0@@YAXPEAX@Z": "??1CExpression@@QEAA@XZ",
+"?CloneLocals@Script@f4m_1405567e0@@QEAAPEAVScriptLocals@2@XZ": "?CloneLocals@Script@@QEAAPEAVScriptLocals@@XZ",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?Endian@ScriptRunner@f4m_1405567e0@@QEAAXPEAVScript@2@@Z": "?Endian@ScriptRunner@@QEAAXPEAVScript@@@Z",
+"?EvaluateLine@ScriptRunner@f4m_1405567e0@@IEAA_NPEAVScript@2@W4SCRIPT_OUTPUT@2@PEAVTESObjectREFR@@AEAHIAEAII_N5@Z": "?EvaluateLine@ScriptRunner@@IEAA_NPEAVScript@@W4SCRIPT_OUTPUT@@PEAVTESObjectREFR@@AEAHIAEAII_N5@Z",
+"?GetFunctionDef@ScriptCompiler@f4m_1405567e0@@SAPEAUSCRIPT_FUNCTION@2@W4SCRIPT_OUTPUT@2@@Z": "?GetFunctionDef@ScriptCompiler@@SAPEAUSCRIPT_FUNCTION@@W4SCRIPT_OUTPUT@@@Z",
+"?GetReferencedObject@Script@f4m_1405567e0@@QEAAPEAUSCRIPT_REFERENCED_OBJECT@2@IPEAVScriptLocals@2@@Z": "?GetReferencedObject@Script@@QEAAPEAUSCRIPT_REFERENCED_OBJECT@@IPEAVScriptLocals@@@Z",
+"?ScriptError@ScriptRunner@f4m_1405567e0@@IEAAXPEAVScript@2@PEBDZZ": "?ScriptError@ScriptRunner@@IEAAXPEAVScript@@PEBDZZ",
+"?iCurrentLine@f4m_1405567e0@@3IA": "?iCurrentLine@@3IA"
+},
+"3": {
+"?CExpression_Eval@f4m_140556a50@@YAMPEAUCExpression@1@PEBDPEAVTESObjectREFR@1@2PEAVScript@1@PEAUScriptLocals@1@H_N@Z": "?Eval@CExpression@@QEAAMPEBDPEAVTESObjectREFR@@1PEAVScript@@PEAVScriptLocals@@H_N@Z",
+"?CExpression_ctor@f4m_140556a50@@YAPEAUCExpression@1@PEAU21@@Z": "??0CExpression@@QEAA@XZ",
+"?CExpression_dtor@f4m_140556a50@@YAXPEAUCExpression@1@@Z": "??1CExpression@@QEAA@XZ",
+"?DAT_1438cc980@f4m_140556a50@@3UHeapManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_140556a50@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?FormatBSString@f4m_140556a50@@YAHPEAVBSString@1@PEBDZZ": "?SPrintF@?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@QEAAHPEBDZZ",
+"?MemoryManager_Deallocate@f4m_140556a50@@YAXPEAUHeapManager@1@PEAXH@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?MemoryManager_UpdateInitState@f4m_140556a50@@YAXPEAUHeapManager@1@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?ScriptCompiler_GetFunctionDef@f4m_140556a50@@YAPEAUSCRIPT_FUNCTION@1@H@Z": "?GetFunctionDef@ScriptCompiler@@SAPEAUSCRIPT_FUNCTION@@W4SCRIPT_OUTPUT@@@Z",
+"?ScriptLocals_SetVariable@f4m_140556a50@@YAXPEAUScriptLocals@1@HM@Z": "?SetVariable@ScriptLocals@@QEAAXIM@Z",
+"?ScriptRunner_EvaluateLine@f4m_140556a50@@YA_NPEAUScriptRunner@1@PEAVScript@1@W4SCRIPT_OUTPUT@1@PEAVTESObjectREFR@1@AEAHIAEAII_N6@Z": "?EvaluateLine@ScriptRunner@@IEAA_NPEAVScript@@W4SCRIPT_OUTPUT@@PEAVTESObjectREFR@@AEAHIAEAII_N5@Z",
+"?Script_GetReferencedObject@f4m_140556a50@@YAPEAUSCRIPT_REFERENCED_OBJECT@1@PEAVScript@1@HPEAUScriptLocals@1@@Z": "?GetReferencedObject@Script@@QEAAPEAUSCRIPT_REFERENCED_OBJECT@@IPEAVScriptLocals@@@Z",
+"?Script_GetValue@f4m_140556a50@@YA_NAEAMPEBDPEAIPEAVTESObjectREFR@1@3PEAVScript@1@PEAUScriptLocals@1@_N@Z": "?GetValue@Script@@SA_NAEAMPEBDAEAIPEAVTESObjectREFR@@3PEAV1@PEAVScriptLocals@@_N@Z",
+"?Script_ParseParameters@f4m_140556a50@@YA_NPEBUSCRIPT_PARAMETER@1@PEBDPEAIPEAVTESObjectREFR@1@3PEAVScript@1@PEAUScriptLocals@1@ZZ": "?ParseParameters@Script@@SA_NPEBUSCRIPT_PARAMETER@@PEBDAEAIPEAVTESObjectREFR@@3PEAV1@PEAVScriptLocals@@ZZ",
+"?scriptBlocks@f4m_140556a50@@3PAUSCRIPT_FUNCTION@1@A": "?scriptBlocks@@3PAUSCRIPT_FUNCTION@@A",
+"__ImageBase": "_sub_140000000"
+},
+"4": {
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?Script_pScopeRef@@3PEAVTESObjectREFR@@EA": "?pScopeRef@Script@@0PEAVTESObjectREFR@@EA",
+"CExpression_dtor": "??1CExpression@@QEAA@XZ",
+"DAT_142ca2860": "??_C@_0EP@IIHLCHGH@Unknown?5reference?5object?5for?5fun@",
+"DAT_142ca28b0": "??_C@_0DN@CALOKIFM@Unknown?5reference?5object?4?5?5Execu@",
+"DAT_1436cb140": "??_R0?AVTESForm@@@8",
+"DAT_1436cb328": "??_R0?AVTESObjectREFR@@@8",
+"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"ScriptLocals_ClearActionFlags": "?ClearActionFlags@ScriptLocals@@QEAAXXZ",
+"ScriptLocals_dtor": "??1ScriptLocals@@QEAA@XZ"
+},
+"5": {
 "??0CExpression@f4m_140556530@@QEAA@XZ": "??0CExpression@@QEAA@XZ",
 "??_R0?AVTESForm@f4m_1405571c0@@@8": "??_R0?AVTESForm@@@8",
 "??_R0?AVTESForm@f4m_140557340@@@8": "??_R0?AVTESForm@@@8",
@@ -113,50 +158,5 @@
 "?scriptBlocks@f4m_140556530@@3PAUSCRIPT_FUNCTION@1@A": "?scriptBlocks@@3PAUSCRIPT_FUNCTION@@A",
 "DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA"
-},
-"2": {
-"??0CExpression@f4m_1405567e0@@QEAA@XZ": "??0CExpression@@QEAA@XZ",
-"??1ScriptLocals@f4m_1405567e0@@QEAA@XZ": "??1ScriptLocals@@QEAA@XZ",
-"?CExpression_dtor@f4m_1405567e0@@YAXPEAX@Z": "??1CExpression@@QEAA@XZ",
-"?CloneLocals@Script@f4m_1405567e0@@QEAAPEAVScriptLocals@2@XZ": "?CloneLocals@Script@@QEAAPEAVScriptLocals@@XZ",
-"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?Endian@ScriptRunner@f4m_1405567e0@@QEAAXPEAVScript@2@@Z": "?Endian@ScriptRunner@@QEAAXPEAVScript@@@Z",
-"?EvaluateLine@ScriptRunner@f4m_1405567e0@@IEAA_NPEAVScript@2@W4SCRIPT_OUTPUT@2@PEAVTESObjectREFR@@AEAHIAEAII_N5@Z": "?EvaluateLine@ScriptRunner@@IEAA_NPEAVScript@@W4SCRIPT_OUTPUT@@PEAVTESObjectREFR@@AEAHIAEAII_N5@Z",
-"?GetFunctionDef@ScriptCompiler@f4m_1405567e0@@SAPEAUSCRIPT_FUNCTION@2@W4SCRIPT_OUTPUT@2@@Z": "?GetFunctionDef@ScriptCompiler@@SAPEAUSCRIPT_FUNCTION@@W4SCRIPT_OUTPUT@@@Z",
-"?GetReferencedObject@Script@f4m_1405567e0@@QEAAPEAUSCRIPT_REFERENCED_OBJECT@2@IPEAVScriptLocals@2@@Z": "?GetReferencedObject@Script@@QEAAPEAUSCRIPT_REFERENCED_OBJECT@@IPEAVScriptLocals@@@Z",
-"?ScriptError@ScriptRunner@f4m_1405567e0@@IEAAXPEAVScript@2@PEBDZZ": "?ScriptError@ScriptRunner@@IEAAXPEAVScript@@PEBDZZ",
-"?iCurrentLine@f4m_1405567e0@@3IA": "?iCurrentLine@@3IA"
-},
-"3": {
-"?CExpression_Eval@f4m_140556a50@@YAMPEAUCExpression@1@PEBDPEAVTESObjectREFR@1@2PEAVScript@1@PEAUScriptLocals@1@H_N@Z": "?Eval@CExpression@@QEAAMPEBDPEAVTESObjectREFR@@1PEAVScript@@PEAVScriptLocals@@H_N@Z",
-"?CExpression_ctor@f4m_140556a50@@YAPEAUCExpression@1@PEAU21@@Z": "??0CExpression@@QEAA@XZ",
-"?CExpression_dtor@f4m_140556a50@@YAXPEAUCExpression@1@@Z": "??1CExpression@@QEAA@XZ",
-"?DAT_1438cc980@f4m_140556a50@@3UHeapManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_140556a50@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?FormatBSString@f4m_140556a50@@YAHPEAVBSString@1@PEBDZZ": "?SPrintF@?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@QEAAHPEBDZZ",
-"?MemoryManager_Deallocate@f4m_140556a50@@YAXPEAUHeapManager@1@PEAXH@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_UpdateInitState@f4m_140556a50@@YAXPEAUHeapManager@1@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?ScriptCompiler_GetFunctionDef@f4m_140556a50@@YAPEAUSCRIPT_FUNCTION@1@H@Z": "?GetFunctionDef@ScriptCompiler@@SAPEAUSCRIPT_FUNCTION@@W4SCRIPT_OUTPUT@@@Z",
-"?ScriptLocals_SetVariable@f4m_140556a50@@YAXPEAUScriptLocals@1@HM@Z": "?SetVariable@ScriptLocals@@QEAAXIM@Z",
-"?ScriptRunner_EvaluateLine@f4m_140556a50@@YA_NPEAUScriptRunner@1@PEAVScript@1@W4SCRIPT_OUTPUT@1@PEAVTESObjectREFR@1@AEAHIAEAII_N6@Z": "?EvaluateLine@ScriptRunner@@IEAA_NPEAVScript@@W4SCRIPT_OUTPUT@@PEAVTESObjectREFR@@AEAHIAEAII_N5@Z",
-"?Script_GetReferencedObject@f4m_140556a50@@YAPEAUSCRIPT_REFERENCED_OBJECT@1@PEAVScript@1@HPEAUScriptLocals@1@@Z": "?GetReferencedObject@Script@@QEAAPEAUSCRIPT_REFERENCED_OBJECT@@IPEAVScriptLocals@@@Z",
-"?Script_GetValue@f4m_140556a50@@YA_NAEAMPEBDPEAIPEAVTESObjectREFR@1@3PEAVScript@1@PEAUScriptLocals@1@_N@Z": "?GetValue@Script@@SA_NAEAMPEBDAEAIPEAVTESObjectREFR@@3PEAV1@PEAVScriptLocals@@_N@Z",
-"?Script_ParseParameters@f4m_140556a50@@YA_NPEBUSCRIPT_PARAMETER@1@PEBDPEAIPEAVTESObjectREFR@1@3PEAVScript@1@PEAUScriptLocals@1@ZZ": "?ParseParameters@Script@@SA_NPEBUSCRIPT_PARAMETER@@PEBDAEAIPEAVTESObjectREFR@@3PEAV1@PEAVScriptLocals@@ZZ",
-"?scriptBlocks@f4m_140556a50@@3PAUSCRIPT_FUNCTION@1@A": "?scriptBlocks@@3PAUSCRIPT_FUNCTION@@A",
-"__ImageBase": "_sub_140000000"
-},
-"4": {
-"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?Script_pScopeRef@@3PEAVTESObjectREFR@@EA": "?pScopeRef@Script@@0PEAVTESObjectREFR@@EA",
-"CExpression_dtor": "??1CExpression@@QEAA@XZ",
-"DAT_142ca2860": "??_C@_0EP@IIHLCHGH@Unknown?5reference?5object?5for?5fun@",
-"DAT_142ca28b0": "??_C@_0DN@CALOKIFM@Unknown?5reference?5object?4?5?5Execu@",
-"DAT_1436cb140": "??_R0?AVTESForm@@@8",
-"DAT_1436cb328": "??_R0?AVTESObjectREFR@@@8",
-"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"ScriptLocals_ClearActionFlags": "?ClearActionFlags@ScriptLocals@@QEAAXXZ",
-"ScriptLocals_dtor": "??1ScriptLocals@@QEAA@XZ"
 }
 }

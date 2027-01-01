@@ -1,0 +1,441 @@
+#include "f4_common.h"
+#include "MemoryManager.h"
+#include <stdint.h>
+#include <new>
+
+// @f4 0x14055a6b0
+// TESWordOfPower::TESWordOfPower   teswordofpower.cpp:34
+namespace f4m_14055a6c0 {
+struct Member28
+{
+	char data[0x8];
+};
+
+struct Member30
+{
+	char data[0x8];
+};
+
+struct Object
+{
+	void** pVtable;
+	char pad08[0x12];
+	unsigned char u1a;
+	char pad1b[0x5];
+	void** pVtable20;
+	Member28 k28;
+	Member30 k30;
+};
+void TESForm_ctor(Object* apThis);
+extern void* DAT_142c4c1b8[];
+void BGSLocalizedString_ctor(void* apThis);
+extern void* DAT_142cb1a48[];
+extern void* DAT_142cb1ca8[];
+
+Object* TESWordOfPower_ctor(Object* apThis)
+{
+	TESForm_ctor(apThis);
+	apThis->pVtable20 = DAT_142c4c1b8;
+	BGSLocalizedString_ctor(&apThis->k28);
+	apThis->pVtable = DAT_142cb1a48;
+	apThis->pVtable20 = DAT_142cb1ca8;
+	BGSLocalizedString_ctor(&apThis->k30);
+	apThis->u1a = 0x7a;
+	return apThis;
+}
+}   // namespace f4m_14055a6c0
+
+// @f4 0x14055a710
+// TESWordOfPower::~TESWordOfPower   teswordofpower.cpp:40
+namespace f4m_14055a720 {
+struct Member28
+{
+	char data[0x8];
+};
+
+struct Member30
+{
+	char data[0x8];
+};
+
+struct Object
+{
+	void** pVtable;
+	char pad08[0x18];
+	void** pVtable20;
+	Member28 k28;
+	Member30 k30;
+};
+extern void* DAT_142cb1a48[];
+extern void* DAT_142cb1ca8[];
+void BSFixedStringCS_dtor(void* apThis);
+extern void* DAT_142c4bf38[];
+void TESForm_dtor(Object* apThis);
+
+void TESWordOfPower_dtor(Object* apThis)
+{
+	apThis->pVtable = DAT_142cb1a48;
+	apThis->pVtable20 = DAT_142cb1ca8;
+	BSFixedStringCS_dtor(&apThis->k30);
+	BSFixedStringCS_dtor(&apThis->k28);
+	apThis->pVtable20 = DAT_142c4bf38;
+	TESForm_dtor(apThis);
+}
+}   // namespace f4m_14055a720
+
+// @f4 0x14055a760
+// TESWordOfPower::Load   teswordofpower.cpp:50
+namespace f4m_14055a770 {
+enum ChunkID
+{
+    CHUNK_OBND = 0x444E424F,
+    CHUNK_EDID = 0x44494445,
+    CHUNK_VMAD = 0x44414D56,
+    CHUNK_FULL = 0x4C4C5546,
+    CHUNK_TNAM = 0x4D414E54,
+    CHUNK_OBTE = 0x4554424F,
+    CHUNK_OBLT = 0x544C424F,
+    CHUNK_OBML = 0x4C4D424F,
+    CHUNK_MODL = 0x4C444F4D,
+    CHUNK_MODT = 0x54444F4D,
+    CHUNK_STCP = 0x50435453,
+    CHUNK_PTRN = 0x4E525450,
+    CHUNK_ANAM = 0x4D414E41,
+    CHUNK_PNAM = 0x4D414E50,
+    CHUNK_MNAM = 0x4D414E4D,
+    CHUNK_CNAM = 0x4D414E43,
+    CHUNK_BNAM = 0x4D414E42,
+    CHUNK_FNAM = 0x4D414E46,
+    CHUNK_HNAM = 0x4D414E48,
+};
+
+class TESFile
+{
+public:
+    uint8_t TESFile_GetTESForm();                                      // form type of the current record
+    ChunkID TESFile_GetTESChunk();                                      // type of the current chunk
+    bool NextChunk();
+    void TESFile_GetChunkData(char* buffer);                             // reads the chunk as a string
+    bool TESFile_GetChunkData_2(void* buffer, uint32_t size);             // reads the current chunk
+    template <class T> bool GetChunkDataStructStream(T& data);
+
+    uint8_t pad000[0x2b0];
+    uint16_t m_formVersion; // 2b0
+    uint8_t pad2b2[0x2b8 - 0x2b2];
+    uint32_t m_chunkSize;   // 2b8
+};
+
+class BGSObjectTemplate
+{
+public:
+    void Template_Items_Load(TESFile* file);                            // loads an object template chunk
+};
+
+struct ScrapBuffer
+{
+    void MemoryManager_AutoScrapBuffer_ctor(size_t size, size_t alignment);       // constructor: allocates the buffer
+    void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
+
+    char* m_data;
+};
+
+extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
+
+struct FormTypeScope
+{
+    FormTypeScope(uint32_t type) : m_saved(etMemContextS) { etMemContextS = type; }
+    void Restore() { etMemContextS = m_saved; }
+    uint32_t m_saved;
+};
+
+class TESForm
+{
+public:
+    virtual ~TESForm();
+    virtual void vf001();
+    virtual void vf002();
+    virtual void vf003();
+    virtual void vf004();
+    virtual void vf005();
+    virtual void vf006();
+    virtual void vf007();
+    virtual void ClearData();                                     // slot 8
+    virtual bool Load(TESFile* file);                             // slot 9
+    virtual void vf00a();
+    virtual void vf00b();
+    virtual void vf00c();
+    virtual void vf00d();
+    virtual void vf00e();
+    virtual void vf00f();
+    virtual void vf010();
+    virtual void vf011();
+    virtual void vf012();
+    virtual void vf013();
+    virtual void vf014();
+    virtual void vf015();
+    virtual void vf016();
+    virtual void vf017();
+    virtual void vf018();
+    virtual void vf019();
+    virtual void vf01a();
+    virtual void vf01b();
+    virtual void vf01c();
+    virtual void vf01d();
+    virtual void vf01e();
+    virtual void vf01f();
+    virtual void vf020();
+    virtual void vf021();
+    virtual void vf022();
+    virtual void vf023();
+    virtual void vf024();
+    virtual void vf025();
+    virtual void vf026();
+    virtual void vf027();
+    virtual void vf028();
+    virtual void vf029();
+    virtual void vf02a();
+    virtual void LoadBoundData(TESFile* file);
+    virtual void vf02c();
+    virtual void LoadPreviewTransform(TESFile* file);
+    virtual void vf02e();
+    virtual void vf02f();
+    virtual void vf030();
+    virtual void vf031();
+    virtual void vf032();
+    virtual void vf033();
+    virtual void vf034();
+    virtual void vf035();
+    virtual void vf036();
+    virtual void vf037();
+    virtual void vf038();
+    virtual void vf039();
+    virtual void vf03a();
+    virtual bool SetFormEditorID(const char* editorID);
+    virtual void vf03c();
+    virtual void vf03d();
+    virtual void vf03e();
+    virtual void vf03f();
+    virtual void vf040();
+    virtual void vf041();
+    virtual void vf042();
+    virtual void vf043();
+    virtual BGSObjectTemplate* GetObjectTemplate();
+
+    void TESForm_LoadForm(TESFile* file);                            // loads the record header
+    void TESForm_SetInitialized(bool initialized);                         // sets the initialized flag (0x8)
+    void TESForm_LoadVMData(TESFile* file);                            // loads VMAD
+    void TESForm_LoadSoundTagComponent(TESFile* file);                            // loads STCP
+    void TESForm_LoadData(TESFile* file, void* data, uint32_t size); // copies the chunk into data
+    TESFile* GetFile(int32_t index);
+    static void AddCompileIndex(uint32_t& formID, TESFile* file);
+
+    uint8_t pad08[0x14 - 0x08];
+    uint32_t m_formID;      // 14
+    uint8_t pad18[0x1a - 0x18];
+    uint8_t m_formType;     // 1a
+    uint8_t pad1b[0x20 - 0x1b];
+};
+
+TESForm* TESForm_GetFormByNumericID(uint32_t formID);                           // looks a form up by its form ID
+
+// src: PC_PDB_2019
+class TESFullName
+{
+public:
+    virtual ~TESFullName();
+    static void LoadFullNameChunk(TESFullName* fullName, TESFile* file);
+
+    const char* strFullName;        // 08 (a BGSLocalizedString)
+};
+
+// src: PC_PDB_2019
+class BGSLocalizedString
+{
+public:
+    void LoadChunk(TESFile& file);
+
+    const char* m_data;
+};
+
+// src: PC_PDB_2019
+class TESWordOfPower : public TESForm, public TESFullName
+{
+public:
+    virtual bool Load(TESFile* file);
+
+    BGSLocalizedString Translation;         // 30 TNAM
+};
+
+// src: PC_PDB_2019 (TESWordOfPower::Load)
+bool TESWordOfPower::Load(TESFile* file)
+{
+    if (file->TESFile_GetTESForm() != 0x7a)
+        return false;
+    TESForm_LoadForm(file);
+    ChunkID chunk = file->TESFile_GetTESChunk();
+    while (chunk) {
+        switch (chunk) {
+        case CHUNK_OBND:
+            LoadBoundData(file);
+            break;
+        case CHUNK_EDID: {
+            FormTypeScope scope(0x62);
+            ScrapBuffer buffer;
+            buffer.MemoryManager_AutoScrapBuffer_ctor(file->m_chunkSize, 8);
+            char* editorID = buffer.m_data;
+            file->TESFile_GetChunkData_2(editorID, file->m_chunkSize);
+            SetFormEditorID(editorID);
+            buffer.MemoryManager_AutoScrapBuffer_dtor();
+            scope.Restore();
+            break;
+        }
+        case CHUNK_VMAD:
+            TESForm_LoadVMData(file);
+            break;
+        case CHUNK_FULL:
+            TESFullName::LoadFullNameChunk(static_cast<TESFullName*>(this), file);
+            break;
+        case CHUNK_TNAM:
+            Translation.LoadChunk(*file);
+            break;
+        case CHUNK_OBTE:
+        case CHUNK_OBLT:
+        case CHUNK_OBML: {
+            BGSObjectTemplate* objectTemplate = GetObjectTemplate();
+            if (objectTemplate)
+                objectTemplate->Template_Items_Load(file);
+            break;
+        }
+        case CHUNK_STCP:
+            TESForm_LoadSoundTagComponent(file);
+            break;
+        case CHUNK_PTRN:
+            LoadPreviewTransform(file);
+            break;
+        }
+        if (!file->NextChunk())
+            break;
+        chunk = file->TESFile_GetTESChunk();
+    }
+    TESForm_SetInitialized(true);
+    return true;
+}
+}   // namespace f4m_14055a770
+
+// @f4 0x14055ab20
+// TESWordOfPower::`scalar deleting destructor'
+namespace f4m_14055ab30 {
+extern int DAT_1438cce00;
+extern char DAT_1438cc980[];
+void MemoryManager_UpdateInitState(void* pool, int* initFlag);
+void MemoryManager_Deallocate(void* pool, void* block, int flags);
+
+// TESWordOfPower (src: RTTI)
+struct TESWordOfPower {
+    const void* const* vtable;
+    char unknown08[0x18];
+    const void* const* vtableTESFullName;
+    char member28[8];
+    char member30[8];
+};
+
+// src: RTTI vtable ??_7BaseFormComponent@@6B@
+extern const void* const DAT_142c4bf38[];
+// src: RTTI vtable ??_7TESWordOfPower@@6B@
+extern const void* const DAT_142cb1a48[];
+// src: RTTI vtable ??_7TESWordOfPower@@6BTESFullName@@@
+extern const void* const DAT_142cb1ca8[];
+void BSFixedStringCS_dtor(void* object);
+void TESForm_dtor(void* object);
+
+// src: RTTI (scalar deleting destructor, slot 0 of the TESWordOfPower vtable)
+TESWordOfPower* TESWordOfPower_ScalarDeletingDestructor(TESWordOfPower* object, uint32_t flags)
+{
+    object->vtable = DAT_142cb1a48;
+    object->vtableTESFullName = DAT_142cb1ca8;
+    BSFixedStringCS_dtor(object->member30);
+    BSFixedStringCS_dtor(object->member28);
+    object->vtableTESFullName = DAT_142c4bf38;
+    TESForm_dtor(object);
+    if (flags & 1) {
+        if (DAT_1438cce00 != 2)
+            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
+        MemoryManager_Deallocate(DAT_1438cc980, object, 0);
+    }
+    return object;
+}
+}   // namespace f4m_14055ab30
+
+// @f4 0x14055abb0
+// ConcreteFormFactory<TESWordOfPower,122>::Create   tesform.h:210
+namespace f4m_14055abc0 {
+struct Result1;
+
+struct Member28_Result1
+{
+	char data[0x8];
+};
+
+struct Member30_Result1
+{
+	char data[0x8];
+};
+
+struct Result1
+{
+	void** pVtable;
+	char pad08[0x12];
+	unsigned char u1a;
+	char pad1b[0x5];
+	void** pVtable20;
+	Member28_Result1 k28;
+	Member30_Result1 k30;
+};
+
+extern unsigned int DAT_1438cce00;
+extern MemoryManager DAT_1438cc980;
+extern void* DAT_142c4c1b8[];
+extern void* DAT_142cb1a48[];
+extern void* DAT_142cb1ca8[];
+void MemoryManager_UpdateInitState(void*, void*);
+void TESForm_ctor(Result1*);
+void BGSLocalizedString_ctor(void*);
+
+Result1* ConcreteFormFactory_Create()
+{
+	if (DAT_1438cce00 != 2)
+	{
+	MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+	}
+	Result1* r1 = static_cast<Result1*>(DAT_1438cc980.Allocate(0x38, 0, false));
+	if (r1)
+	{
+	TESForm_ctor(r1);
+	r1->pVtable20 = DAT_142c4c1b8;
+	BGSLocalizedString_ctor(&r1->k28);
+	r1->pVtable = DAT_142cb1a48;
+	r1->pVtable20 = DAT_142cb1ca8;
+	BGSLocalizedString_ctor(&r1->k30);
+	r1->u1a = 0x7a;
+	return r1;
+	}
+	return r1;
+}
+}   // namespace f4m_14055abc0
+
+// @f4 0x1429d2a30
+// `anonymous namespace'::`dynamic initializer for 'sWordOfPowerFactory''   teswordofpower.cpp:29
+namespace f4m_1429d2a40 {
+extern void* sWordOfPowerFactory_f;
+extern void* DAT_142cb1d48[];
+void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
+void destroy_sWordOfPowerFactory();
+int atexit_f(void (*apFunc)());
+
+void init_sWordOfPowerFactory()
+{
+	IFormFactory_RegisterFormFactory(0x7a, &sWordOfPowerFactory_f);
+	sWordOfPowerFactory_f = DAT_142cb1d48;
+	atexit_f(destroy_sWordOfPowerFactory);
+}
+}   // namespace f4m_1429d2a40

@@ -2673,19 +2673,3 @@ void BSTScatterTableBase<Traits>::ForEachImpl(const F& aFunctor) const
 template void RefHandleTable::ForEachImpl<lambda_67051cf450bbd97d8509da78b2530e03>(
     const lambda_67051cf450bbd97d8509da78b2530e03& aFunctor) const;
 }   // namespace f4m_140393e90
-
-// @f4 0x1429cb220
-// `dynamic initializer for 'bBackgroundCellLoads''   exteriorcellloader.cpp:47
-namespace f4m_1429cb230 {
-// src: PC_PDB_2019 0x1429cb230: bBackgroundCellLoads. One definition, two functions: its dynamic initializer 0x1429cb230 and its atexit
-// destructor 0x142b68770.
-SettingT<INISettingCollection> bBackgroundCellLoads("bBackgroundCellLoads:BackgroundLoad", true);
-}   // namespace f4m_1429cb230
-
-// @f4 0x142b68760
-// `dynamic atexit destructor for 'bBackgroundCellLoads''
-namespace f4m_142b68770 {
-// src: PC_PDB_2019 0x1429cb230: bBackgroundCellLoads. One definition, two functions: its dynamic initializer 0x1429cb230 and its atexit
-// destructor 0x142b68770.
-SettingT<INISettingCollection> bBackgroundCellLoads("bBackgroundCellLoads:BackgroundLoad", true);
-}   // namespace f4m_142b68770

@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?Compute@NiSqrDistance@f4m_141c02240@@YAMAEBUNiTrigon@2@AEBUNiParallelogram@2@AEAM222@Z": "?Compute@NiSqrDistance@@SAMAEBVNiTrigon@@AEBVNiParallelogram@@AEAM222@Z",
 "?NiSqrDistance_Compute@f4m_141c02240@@YAMAEBUNiSegment@1@AEBUNiParallelogram@1@AEAM22@Z": "?Compute@NiSqrDistance@@SAMAEBVNiSegment@@AEBVNiParallelogram@@AEAM22@Z",
 "?NiSqrDistance_Compute_2@f4m_141c02240@@YAMAEBUNiSegment@1@AEBUNiTrigon@1@AEAM22@Z": "?Compute@NiSqrDistance@@SAMAEBVNiSegment@@AEBVNiTrigon@@AEAM22@Z"

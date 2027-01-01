@@ -1,5 +1,16 @@
 {
-"1": {
+"2": {
+"?ActiveEffect_GetMagnitude@f4m_140c79ea0@@YAMPEBVActiveEffect@1@@Z": "?GetMagnitude@ActiveEffect@@QEBAMXZ",
+"?ActiveEffect_GetMagnitude@f4m_140c7a1f0@@YAMPEAX@Z": "?GetMagnitude@ActiveEffect@@QEBAMXZ",
+"?ActiveEffect_QEffectSetting@f4m_140c79ea0@@YAPEAUEffectSetting@1@PEBVActiveEffect@1@@Z": "?QEffectSetting@ActiveEffect@@QEBAPEAVEffectSetting@@XZ",
+"?ActiveEffect_QEffectSetting@f4m_140c7a1f0@@YAPEAXPEAX@Z": "?QEffectSetting@ActiveEffect@@QEBAPEAVEffectSetting@@XZ",
+"?ActiveEffect_UpdateEffect@f4m_140c79ea0@@YAXPEAVActiveEffect@1@M@Z": "?UpdateEffect@ActiveEffect@@IEAAXM@Z",
+"?EffectSetting_GetAssociatedKeyword@f4m_140c79ea0@@YAPEAVBGSKeyword@1@PEBUEffectSetting@1@@Z": "?GetAssociatedKeyword@EffectSetting@@QEBAPEAVBGSKeyword@@XZ",
+"?FindListPosition@PeakValueModifierEffect@f4m_140c79ea0@@QEAAXXZ": "?FindListPosition@PeakValueModifierEffect@@QEAAXXZ",
+"?PeakValueModifierEffect_IsPeakValueMatch@f4m_140c7a1f0@@YAI_K_J@Z": "?IsPeakValueMatch@PeakValueModifierEffect@@QEAA_NPEAV1@@Z",
+"?lambda_6dce7675_op_call@f4m_140c7a1f0@@YA_KPEA_J0@Z": "<lambda_6dce76752f5a016611f7cf4c7cbef3ba>::operator()"
+},
+"3": {
 "??$ForEach@UFindMatchingPeakEffect@f4m_140c7a6f0@@@?$BSTArray@V?$BSTSmartPointer@VActiveEffect@f4m_140c7a6f0@@UBSTSmartPointerIntrusiveRefCount@2@@f4m_140c7a6f0@@VBSTArrayHeapAllocator@@@f4m_140c7a6f0@@QEAA?AW4ForEachResult@BSContainer@1@AEBUFindMatchingPeakEffect@1@@Z": "??$ForEach@V<lambda_0ee65758b76473e8bdbcda8174991d83>@@@?$BSTArray@V?$BSTSmartPointer@VActiveEffect@@UBSTSmartPointerIntrusiveRefCount@@@@VBSTArrayHeapAllocator@@@@QEAA?AW4ForEachResult@BSContainer@@AEBV<lambda_0ee65758b76473e8bdbcda8174991d83>@@@Z",
 "??_R0?AVActiveEffect@f4m_140c79890@@@8": "??_R0?AVActiveEffect@@@8",
 "??_R0?AVActiveEffect@f4m_140c7a120@@@8": "??_R0?AVActiveEffect@@@8",
@@ -130,16 +141,5 @@
 "ActiveEffect_QEffectSetting": "?QEffectSetting@ActiveEffect@@QEBAPEAVEffectSetting@@XZ",
 "EffectSetting_GetAssociatedKeyword": "?GetAssociatedKeyword@EffectSetting@@QEBAPEAVBGSKeyword@@XZ",
 "PeakValueModifierEffect_IsPeakValueMatch": "?IsPeakValueMatch@PeakValueModifierEffect@@QEAA_NPEAV1@@Z"
-},
-"2": {
-"?ActiveEffect_GetMagnitude@f4m_140c79ea0@@YAMPEBVActiveEffect@1@@Z": "?GetMagnitude@ActiveEffect@@QEBAMXZ",
-"?ActiveEffect_GetMagnitude@f4m_140c7a1f0@@YAMPEAX@Z": "?GetMagnitude@ActiveEffect@@QEBAMXZ",
-"?ActiveEffect_QEffectSetting@f4m_140c79ea0@@YAPEAUEffectSetting@1@PEBVActiveEffect@1@@Z": "?QEffectSetting@ActiveEffect@@QEBAPEAVEffectSetting@@XZ",
-"?ActiveEffect_QEffectSetting@f4m_140c7a1f0@@YAPEAXPEAX@Z": "?QEffectSetting@ActiveEffect@@QEBAPEAVEffectSetting@@XZ",
-"?ActiveEffect_UpdateEffect@f4m_140c79ea0@@YAXPEAVActiveEffect@1@M@Z": "?UpdateEffect@ActiveEffect@@IEAAXM@Z",
-"?EffectSetting_GetAssociatedKeyword@f4m_140c79ea0@@YAPEAVBGSKeyword@1@PEBUEffectSetting@1@@Z": "?GetAssociatedKeyword@EffectSetting@@QEBAPEAVBGSKeyword@@XZ",
-"?FindListPosition@PeakValueModifierEffect@f4m_140c79ea0@@QEAAXXZ": "?FindListPosition@PeakValueModifierEffect@@QEAAXXZ",
-"?PeakValueModifierEffect_IsPeakValueMatch@f4m_140c7a1f0@@YAI_K_J@Z": "?IsPeakValueMatch@PeakValueModifierEffect@@QEAA_NPEAV1@@Z",
-"?lambda_6dce7675_op_call@f4m_140c7a1f0@@YA_KPEA_J0@Z": "<lambda_6dce76752f5a016611f7cf4c7cbef3ba>::operator()"
 }
 }

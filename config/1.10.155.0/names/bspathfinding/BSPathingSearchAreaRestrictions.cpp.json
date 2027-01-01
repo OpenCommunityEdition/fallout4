@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?BSPathingSearchAreaRestrictions_Read@f4m_14256bcc0@@YA_K_K0@Z": "?Read@BSPathingSearchAreaRestrictions@@QEAAXAEAVBSPathingStreamRead@@@Z",
 "BSPathingSearchAreaRestrictions_Write": "?Write@BSPathingSearchAreaRestrictions@@QEBAXAEAVBSPathingStreamWrite@@@Z"
 }

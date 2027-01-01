@@ -1,5 +1,35 @@
 {
-"1": {
+"2": {
+"??__EfMinSoundVel@f4m_1429d90f0@@YAXXZ": "`dynamic initializer for 'fMinSoundVel''",
+"??__FfMinSoundVel@f4m_142b70150@@YAXXZ": "`dynamic atexit destructor for 'fMinSoundVel''",
+"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
+"?fMinSoundVel@f4m_1429d90f0@@3V?$SettingT@VINISettingCollection@@@@A": "fMinSoundVel",
+"?fMinSoundVel@f4m_142b70150@@3V?$SettingT@VINISettingCollection@@@@A": "fMinSoundVel"
+},
+"3": {
+"?DAT_1459da120@f4m_140630c70@@3PEAUImpactEvents@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VBGSImpactManager@@U?$BSTSingletonSDMOpStaticBuffer@VBGSImpactManager@@@@@@@@CAAEAPEAVBGSImpactManager@@XZ@4PEAV3@EA",
+"?Getbhk@bhkNPCollisionObject@f4m_140630c70@@SAPEAV12@AEBVhknpBody@2@@Z": "?Getbhk@bhkNPCollisionObject@@SAPEAV1@AEBVhknpBody@@@Z",
+"?GrenadeProjectile_ReportCollision@f4m_140630c70@@YAXPEAVGrenadeProjectile@1@AEBUhknpContactImpulseEvent@1@AEBVNiPoint3A@@2@Z": "?ReportCollision@GrenadeProjectile@@QEAAXAEBUhknpContactImpulseEvent@@AEBVNiPoint3A@@1@Z",
+"?OnContactImpulseEvent@FOCollisionListener@f4m_140630c70@@QEAAXAEBUhknpEventHandlerInput@2@AEBUhknpEvent@2@@Z": "?OnContactImpulseEvent@FOCollisionListener@@QEAAXAEBUhknpEventHandlerInput@@AEBUhknpEvent@@@Z",
+"?StoreObjectDamageHelper@FOCollisionListener@f4m_140630c70@@IEAAXMPEAVbhkNPCollisionObject@2@0PEAVTESObjectREFR@@1@Z": "?StoreObjectDamageHelper@FOCollisionListener@@IEAAXMPEAVbhkNPCollisionObject@@0PEAVTESObjectREFR@@1@Z",
+"?TESObjectREFR_FindReferenceFor3D@f4m_140630c70@@YAPEAVTESObjectREFR@@PEAVNiAVObject@1@@Z": "?FindReferenceFor3D@TESObjectREFR@@SAPEAV1@PEAVNiAVObject@@@Z",
+"?bhkUtilFunctions_GetMaterialForShape@f4m_140630c70@@YAIPEBVhknpShape@1@I@Z": "?GetMaterialForShape@bhkUtilFunctions@@YAIPEBVhknpShape@@I@Z",
+"?fHk2BSScaleSC@f4m_140630c70@@3MB": "fHk2BSScaleSC",
+"?hknpContactSolverEvent_calculateContactPointPositions@f4m_140630c70@@YAXPEBVhknpContactSolverEvent@1@PEAVhknpWorld@1@PEAUhkcdManifold4@1@@Z": "?calculateContactPointPositions@hknpContactSolverEvent@@QEBAXPEAVhknpWorld@@PEAUhkcdManifold4@@@Z",
+"?hknpStreamContactJacobianUtil_getJacModHdr@f4m_140630c70@@YAPEAUJacModHdr@hknpStreamContactSolverTypes@1@PEBUhknpStreamContactJacobian@1@@Z": "?getJacModHdr@hknpStreamContactJacobianUtil@@SAPEAUJacModHdr@hknpStreamContactSolverTypes@@PEBUhknpStreamContactJacobian@@@Z",
+"?hknpStreamContactJacobianUtil_getJacModMfoldData@f4m_140630c70@@YAPEAUJacModMfoldData@hknpStreamContactSolverTypes@1@PEBUJacModHdr@31@@Z": "?getJacModMfoldData@hknpStreamContactJacobianUtil@@SAPEAUJacModMfoldData@hknpStreamContactSolverTypes@@PEBUJacModHdr@3@@Z",
+"?hknpThreadSafetyCheck_acquireReadAccess@f4m_140630c70@@YAXPEAVhknpThreadSafetyCheck@1@@Z": "?acquireReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
+"?hknpThreadSafetyCheck_releaseReadAccess@f4m_140630c70@@YAXPEAVhknpThreadSafetyCheck@1@@Z": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
+"?vHk2BSScaleSC@f4m_140630c70@@3VhkVector4f@@B": "vHk2BSScaleSC"
+},
+"4": {
+"?DAT_142c57a78@f4m_1406314d0@@3MB": "__real@461c4000",
+"?StoreObjectDamageHelper@FOCollisionListener@f4m_1406314d0@@IEAAXMPEAVbhkNPCollisionObject@2@0PEAVTESObjectREFR@2@1@Z": "?StoreObjectDamageHelper@FOCollisionListener@@IEAAXMPEAVbhkNPCollisionObject@@0PEAVTESObjectREFR@@1@Z",
+"ActorCause_DecRefCount": "?DecRefCount@ActorCause@@QEAAXXZ",
+"TESHavokUtilities_GetDamageForImpact": "?GetDamageForImpact@TESHavokUtilities@@YAMMM@Z",
+"bhkNPCollisionObject_GetMass": "?GetMass@bhkNPCollisionObject@@QEBAMXZ"
+},
+"5": {
 "??0FOCollisionListener@f4m_140630bd0@@QEAA@XZ": "??0FOCollisionListener@@QEAA@XZ",
 "??_7FOCollisionListener@f4m_140630bd0@@6B@": "??_7FOCollisionListener@@6B@",
 "?ActorCause_DecRefCount@f4m_140631350@@YAXPEAVActorCause_140631350@1@@Z": "?DecRefCount@ActorCause@@QEAAXXZ",
@@ -19,18 +49,14 @@
 "?BSResource_Streamer_RescheduleEntry@f4m_140630b30@@YAXPEAX_KI@Z": "?RescheduleEntry@?$Streamer@V?$RHandleType@V?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSModelDB@@@2@@BSResource@@$0BAAA@@BSResource@@QEAAXPEAV?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@2@I@Z",
 "?BSResource_Streamer_RescheduleEntry_2@f4m_140631670@@YAXPEAX0I@Z": "?RescheduleEntry@?$Streamer@V?$RHandleType@V?$Entry@PEAUCpuBuffer@BSStaticTriShapeDB@@UCArgs@?$EntryDBTraits@UDBTraits@BSStaticTriShapeDB@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@2@@BSResource@@$0EAAA@@BSResource@@QEAAXPEAV?$Entry@PEAUCpuBuffer@BSStaticTriShapeDB@@UCArgs@?$EntryDBTraits@UDBTraits@BSStaticTriShapeDB@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@BSResource@@@2@I@Z",
 "?BSResource_Streamer_RescheduleEntry_3@f4m_1406316f0@@YAXPEAX_KI@Z": "?RescheduleEntry@?$Streamer@V?$RHandleType@V?$Entry@PEAVBSAnimationDBData@@UCArgs@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@2@@BSResource@@$0EAA@@BSResource@@QEAAXPEAV?$Entry@PEAVBSAnimationDBData@@UCArgs@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@2@I@Z",
-"?BSTArrayBase_ctor@f4m_1406318c0@@YAXPEAX@Z": "??0BSTArrayBase@@QEAA@XZ",
 "?BSTArrayBase_dtor@f4m_1406319d0@@YAXPEAX@Z": "??1BSTArrayBase@@IEAA@XZ",
 "?BSTArrayHeapAllocator_Deallocate@f4m_1406319d0@@YAXPEAUObject@1@@Z": "?Deallocate@BSTArrayHeapAllocator@@QEAAXXZ",
-"?BSTArrayHeapAllocator_ctor@f4m_1406318c0@@YAXPEAX@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ",
 "?BSTArrayHeapAllocator_dtor@f4m_1406319d0@@YAXPEAUObject@1@@Z": "??1BSTArrayHeapAllocator@@IEAA@XZ",
 "?BSTArray_Clear@Array_140631c20@f4m_140631c20@@QEAAX_N@Z": "?Clear@?$BSTArray@UObjectDamageImpactData@FOCollisionListener@@VBSTArrayHeapAllocator@@@@QEAAX_N@Z",
 "?BSTArray_DestructItems@PairedElementArray@f4m_140631cb0@@QEAAXII@Z": "?DestructItems@?$BSTArray@UObjectDamageImpactData@FOCollisionListener@@VBSTArrayHeapAllocator@@@@AEAAXII@Z",
-"?BSTArray_ctor@f4m_1406318c0@@YAPEAUObj@1@PEAU21@@Z": "??0?$BSTArray@UObjectDamageImpactData@FOCollisionListener@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
 "?BSTArray_dtor@f4m_140630c30@@YA_KPEAX@Z": "??1?$BSTArray@UObjectDamageImpactData@FOCollisionListener@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
 "?BSTArray_dtor@f4m_1406319d0@@YAXPEAUObject@1@@Z": "??1?$BSTArray@UObjectDamageImpactData@FOCollisionListener@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
 "?BSTArray_dtor@f4m_140631b20@@YAPEAXPEAX@Z": "??1?$BSTArray@UObjectDamageImpactData@FOCollisionListener@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
-"?DAT_142c494e8@f4m_1429d9060@@3MA": "__real@41700000",
 "?DAT_142cbe458@f4m_140630c30@@3PAPEAXA": "??_7FOCollisionListener@@6B@",
 "?DAT_142cbe458@f4m_140631b20@@3PAEA": "??_7FOCollisionListener@@6B@",
 "?DAT_143727fc8@f4m_140631430@@3MA": "?fPhysicsDamageSpeedMin@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
@@ -54,13 +80,9 @@
 "?DAT_1459db5f8@f4m_1429d91d0@@3MA": "vHk2BSScaleSC+0x8",
 "?DAT_1459db604@f4m_1429d91a0@@3MA": "vBS2HkScaleSC+0x4",
 "?DAT_1459db608@f4m_1429d91a0@@3MA": "vBS2HkScaleSC+0x8",
-"?DEG_15_f@f4m_1429d9060@@3MA": "DEG_15",
 "?DEG_15_f@f4m_1429d90d0@@3MA": "DEG_15",
-"?DEG_1_f@f4m_1429d9060@@3MA": "DEG_1",
-"?DEG_1_f@f4m_1429d9080@@3MA": "DEG_1",
 "?DEG_1_f@f4m_1429d9160@@3MA": "DEG_1",
 "?DEG_1_f@f4m_1429d9180@@3MA": "DEG_1",
-"?DEG_TO_RAD@f4m_1429d9080@@3MA": "DEG_TO_RAD",
 "?DealObjectDamage@FOCollisionListener@f4m_1406311d0@@QEAAXXZ": "?DealObjectDamage@FOCollisionListener@@QEAAXXZ",
 "?DecRefCount@ActorCause@f4m_1406311d0@@QEAAXXZ": "?DecRefCount@ActorCause@@QEAAXXZ",
 "?EmptyIdentifierSC_f@f4m_1429d90a0@@3DA": "EmptyIdentifierSC",
@@ -81,7 +103,6 @@
 "?Movement_Constants_init_fMaxAngleToConsiderForwardC@f4m_1429d90d0@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''",
 "?Movement_Constants_init_fSmallAngleS@f4m_1429d9160@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fSmallAngleS''",
 "?Movement_Constants_init_fSmallAngleSpeedS@f4m_1429d9180@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''",
-"?NiPointer_op_assign@f4m_140631aa0@@YAPEAURefCell42a@1@PEAU21@PEAURefCounted42a@1@@Z": "??4?$NiPointer@VbhkNPCollisionObject@@@@QEAAAEAV0@PEAVbhkNPCollisionObject@@@Z",
 "?QueueUpdateDestructibleObject@TaskQueueInterface@f4m_1406311d0@@QEAAXPEIAVTESObjectREFR@2@MPEBVActorValueInfo@2@_N@Z": "?QueueUpdateDestructibleObject@TaskQueueInterface@@QEAAXPEIAVTESObjectREFR@@MPEBVActorValueInfo@@_N@Z",
 "?StoreObjectDamage@FOCollisionListener@f4m_140631430@@IEAAXMPEAVbhkNPCollisionObject@2@0PEAVTESObjectREFR@2@1@Z": "?StoreObjectDamage@FOCollisionListener@@IEAAXMPEAVbhkNPCollisionObject@@0PEAVTESObjectREFR@@1@Z",
 "?StoreObjectDamageHelper@FOCollisionListener@f4m_140631430@@IEAAXMPEAVbhkNPCollisionObject@2@0PEAVTESObjectREFR@2@1@Z": "?StoreObjectDamageHelper@FOCollisionListener@@IEAAXMPEAVbhkNPCollisionObject@@0PEAVTESObjectREFR@@1@Z",
@@ -118,8 +139,6 @@
 "?hknpStreamContactJacobianUtil_getJacModHdr@f4m_140631e30@@YA_K_K@Z": "?getJacModHdr@hknpStreamContactJacobianUtil@@SAPEAUJacModHdr@hknpStreamContactSolverTypes@@PEBUhknpStreamContactJacobian@@@Z",
 "?hknpStreamContactJacobianUtil_getJacModMfoldData@f4m_140631df0@@YA_K_K@Z": "?getJacModMfoldData@hknpStreamContactJacobianUtil@@SAPEAUJacModMfoldData@hknpStreamContactSolverTypes@@PEBUJacModHdr@3@@Z",
 "?hknpStreamContactJacobianUtil_getJacModMfoldData@f4m_140631e30@@YA_K_K@Z": "?getJacModMfoldData@hknpStreamContactJacobianUtil@@SAPEAUJacModMfoldData@hknpStreamContactSolverTypes@@PEBUJacModHdr@3@@Z",
-"?init_DEG_15@f4m_1429d9060@@YAXXZ": "`dynamic initializer for 'DEG_15''",
-"?init_DEG_1@f4m_1429d9080@@YAXXZ": "`dynamic initializer for 'DEG_1''",
 "?init_HandleEntries@f4m_1429d8ff0@@YAHXZ": "`dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
 "?init_HandleManagerLock@f4m_1429d9020@@YAPEAXXZ": "`dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''",
 "?init_MaxKeyValue@f4m_1429d9030@@YAPEAXXZ": "`dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer * __ptr64,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >,16384>::MaxKeyValue''",
@@ -143,35 +162,5 @@
 "BSTArrayHeapAllocator_ctor": "??0BSTArrayHeapAllocator@@QEAA@XZ",
 "BSTSmartPointerPrivate_IfHelperDummy": "?IfHelperDummy@BSTSmartPointerPrivate@@YAXXZ",
 "DAT_1458d0ad0": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VFOCollisionListener@@U?$BSTSingletonSDMOpStaticBuffer@VFOCollisionListener@@@@@@@@CAAEAPEAVFOCollisionListener@@XZ@4PEAV3@EA"
-},
-"2": {
-"??__EfMinSoundVel@f4m_1429d90f0@@YAXXZ": "`dynamic initializer for 'fMinSoundVel''",
-"??__FfMinSoundVel@f4m_142b70150@@YAXXZ": "`dynamic atexit destructor for 'fMinSoundVel''",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?fMinSoundVel@f4m_1429d90f0@@3V?$SettingT@VINISettingCollection@@@@A": "fMinSoundVel",
-"?fMinSoundVel@f4m_142b70150@@3V?$SettingT@VINISettingCollection@@@@A": "fMinSoundVel"
-},
-"3": {
-"?DAT_1459da120@f4m_140630c70@@3PEAUImpactEvents@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VBGSImpactManager@@U?$BSTSingletonSDMOpStaticBuffer@VBGSImpactManager@@@@@@@@CAAEAPEAVBGSImpactManager@@XZ@4PEAV3@EA",
-"?Getbhk@bhkNPCollisionObject@f4m_140630c70@@SAPEAV12@AEBVhknpBody@2@@Z": "?Getbhk@bhkNPCollisionObject@@SAPEAV1@AEBVhknpBody@@@Z",
-"?GrenadeProjectile_ReportCollision@f4m_140630c70@@YAXPEAVGrenadeProjectile@1@AEBUhknpContactImpulseEvent@1@AEBVNiPoint3A@@2@Z": "?ReportCollision@GrenadeProjectile@@QEAAXAEBUhknpContactImpulseEvent@@AEBVNiPoint3A@@1@Z",
-"?OnContactImpulseEvent@FOCollisionListener@f4m_140630c70@@QEAAXAEBUhknpEventHandlerInput@2@AEBUhknpEvent@2@@Z": "?OnContactImpulseEvent@FOCollisionListener@@QEAAXAEBUhknpEventHandlerInput@@AEBUhknpEvent@@@Z",
-"?StoreObjectDamageHelper@FOCollisionListener@f4m_140630c70@@IEAAXMPEAVbhkNPCollisionObject@2@0PEAVTESObjectREFR@@1@Z": "?StoreObjectDamageHelper@FOCollisionListener@@IEAAXMPEAVbhkNPCollisionObject@@0PEAVTESObjectREFR@@1@Z",
-"?TESObjectREFR_FindReferenceFor3D@f4m_140630c70@@YAPEAVTESObjectREFR@@PEAVNiAVObject@1@@Z": "?FindReferenceFor3D@TESObjectREFR@@SAPEAV1@PEAVNiAVObject@@@Z",
-"?bhkUtilFunctions_GetMaterialForShape@f4m_140630c70@@YAIPEBVhknpShape@1@I@Z": "?GetMaterialForShape@bhkUtilFunctions@@YAIPEBVhknpShape@@I@Z",
-"?fHk2BSScaleSC@f4m_140630c70@@3MB": "fHk2BSScaleSC",
-"?hknpContactSolverEvent_calculateContactPointPositions@f4m_140630c70@@YAXPEBVhknpContactSolverEvent@1@PEAVhknpWorld@1@PEAUhkcdManifold4@1@@Z": "?calculateContactPointPositions@hknpContactSolverEvent@@QEBAXPEAVhknpWorld@@PEAUhkcdManifold4@@@Z",
-"?hknpStreamContactJacobianUtil_getJacModHdr@f4m_140630c70@@YAPEAUJacModHdr@hknpStreamContactSolverTypes@1@PEBUhknpStreamContactJacobian@1@@Z": "?getJacModHdr@hknpStreamContactJacobianUtil@@SAPEAUJacModHdr@hknpStreamContactSolverTypes@@PEBUhknpStreamContactJacobian@@@Z",
-"?hknpStreamContactJacobianUtil_getJacModMfoldData@f4m_140630c70@@YAPEAUJacModMfoldData@hknpStreamContactSolverTypes@1@PEBUJacModHdr@31@@Z": "?getJacModMfoldData@hknpStreamContactJacobianUtil@@SAPEAUJacModMfoldData@hknpStreamContactSolverTypes@@PEBUJacModHdr@3@@Z",
-"?hknpThreadSafetyCheck_acquireReadAccess@f4m_140630c70@@YAXPEAVhknpThreadSafetyCheck@1@@Z": "?acquireReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
-"?hknpThreadSafetyCheck_releaseReadAccess@f4m_140630c70@@YAXPEAVhknpThreadSafetyCheck@1@@Z": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
-"?vHk2BSScaleSC@f4m_140630c70@@3VhkVector4f@@B": "vHk2BSScaleSC"
-},
-"4": {
-"?DAT_142c57a78@f4m_1406314d0@@3MB": "__real@461c4000",
-"?StoreObjectDamageHelper@FOCollisionListener@f4m_1406314d0@@IEAAXMPEAVbhkNPCollisionObject@2@0PEAVTESObjectREFR@2@1@Z": "?StoreObjectDamageHelper@FOCollisionListener@@IEAAXMPEAVbhkNPCollisionObject@@0PEAVTESObjectREFR@@1@Z",
-"ActorCause_DecRefCount": "?DecRefCount@ActorCause@@QEAAXXZ",
-"TESHavokUtilities_GetDamageForImpact": "?GetDamageForImpact@TESHavokUtilities@@YAMMM@Z",
-"bhkNPCollisionObject_GetMass": "?GetMass@bhkNPCollisionObject@@QEBAMXZ"
 }
 }

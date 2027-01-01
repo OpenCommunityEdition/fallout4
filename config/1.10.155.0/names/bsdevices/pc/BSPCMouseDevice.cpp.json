@@ -1,5 +1,5 @@
 {
-"1": {
+"3": {
 "?AddCursorMoveEvent@BSInputEventQueue@f4m_141b2f380@@QEAAXHHH@Z": "?AddCursorMoveEvent@BSInputEventQueue@@QEAAXHHH@Z",
 "?AddMouseMoveEvent@BSInputEventQueue@f4m_141b2f380@@QEAAXHHH@Z": "?AddMouseMoveEvent@BSInputEventQueue@@QEAAXHHH@Z",
 "?BSPCMouseDevice_ClearInputState@Slot@f4m_141b2f4e0@@QEAAXXZ": "?ClearInputState@BSPCMouseDevice@@UEAAXXZ",
@@ -12,12 +12,5 @@
 "?Initialize@BSPCMouseDevice@f4m_141b2f370@@UEAAXXZ": "?Initialize@BSPCMouseDevice@@UEAAXXZ",
 "?Poll@BSPCMouseDevice@f4m_141b2f380@@UEAAXM@Z": "?Poll@BSPCMouseDevice@@UEAAXM@Z",
 "DAT_145a5fa60": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VBSInputEventQueue@@U?$BSTSingletonSDMOpStaticBuffer@VBSInputEventQueue@@@@@@@@CAAEAPEAVBSInputEventQueue@@XZ@4PEAV3@EA"
-},
-"2": {
-"??__EbBackgroundMouse_G@f4m_142aedb40@@YAXXZ": "`dynamic initializer for 'bBackgroundMouse_G''",
-"??__FbBackgroundMouse_G@f4m_142bfdc50@@YAXXZ": "`dynamic atexit destructor for 'bBackgroundMouse_G''",
-"?bBackgroundMouse_G@f4m_142aedb40@@3V?$SettingT@VINISettingCollection@@@@A": "?bBackgroundMouse_G@@3V?$SettingT@VINISettingCollection@@@@A",
-"?bBackgroundMouse_G@f4m_142bfdc50@@3V?$SettingT@VINISettingCollection@@@@A": "?bBackgroundMouse_G@@3V?$SettingT@VINISettingCollection@@@@A",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 }
 }

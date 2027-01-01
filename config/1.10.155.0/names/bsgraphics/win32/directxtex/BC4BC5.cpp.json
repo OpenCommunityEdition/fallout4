@@ -1,5 +1,26 @@
 {
-"1": {
+"2": {
+"??$OptimizeAlpha@$00@DirectX@f4m_141d59fa0@@YAXPEAM0PEBM_K@Z": "??$OptimizeAlpha@$00@DirectX@@YAXPEAM0PEBM_K@Z",
+"??$OptimizeAlpha@$00@DirectX@f4m_141d5ac10@@YAXPEAM0PEBM_K@Z": "??$OptimizeAlpha@$00@DirectX@@YAXPEAM0PEBM_K@Z",
+"??$OptimizeAlpha@$0A@@DirectX@f4m_141d598e0@@YAXPEAM0PEBM_K@Z": "??$OptimizeAlpha@$0A@@DirectX@@YAXPEAM0PEBM_K@Z",
+"?DAT_142e3b440@f4m_141d598e0@@3QBMB": "?pC6@?1???$OptimizeAlpha@$0A@@DirectX@@YAXPEAM0PEBM_K@Z@4QBMB",
+"?DAT_142e3b458@f4m_141d598e0@@3QBMB": "?pD6@?1???$OptimizeAlpha@$0A@@DirectX@@YAXPEAM0PEBM_K@Z@4QBMB",
+"?DAT_142e3b4e0@f4m_141d59fa0@@3QBMB": "?pC6@?1???$OptimizeAlpha@$00@DirectX@@YAXPEAM0PEBM_K@Z@4QBMB",
+"?DAT_142e3b4f8@f4m_141d59fa0@@3QBMB": "?pD6@?1???$OptimizeAlpha@$00@DirectX@@YAXPEAM0PEBM_K@Z@4QBMB",
+"?DecodeFromIndex@BC4_SNORM@DirectX@f4m_141d5aa20@@QEBAM_K@Z": "?DecodeFromIndex@BC4_SNORM@DirectX@@QEBAM_K@Z",
+"?DecodeFromIndex@BC4_SNORM@DirectX@f4m_141d5b280@@QEBAM_K@Z": "?DecodeFromIndex@BC4_SNORM@DirectX@@QEBAM_K@Z",
+"?DecodeFromIndex@BC4_UNORM@DirectX@f4m_141d5a830@@QEBAM_K@Z": "?DecodeFromIndex@BC4_UNORM@DirectX@@QEBAM_K@Z",
+"?DirectX_FindClosestUNORM@f4m_141d5a830@@YAXPEAUBC4_UNORM@DirectX@1@QEBM@Z": "DirectX::FindClosestUNORM",
+"?FindClosestSNORM@DirectX@f4m_141d5aa20@@YAXPEAUBC4_SNORM@12@QEBM@Z": "DirectX::FindClosestSNORM",
+"?FindEndPointsBC4S@DirectX@f4m_141d59fa0@@YAXQEBMAEAC1@Z": "DirectX::FindEndPointsBC4S",
+"?FindEndPointsBC4U@DirectX@f4m_141d598e0@@YAXQEBMAEAE1@Z": "DirectX::FindEndPointsBC4U",
+"DAT_142e3b4e0": "?pC6@?1???$OptimizeAlpha@$00@DirectX@@YAXPEAM0PEBM_K@Z@4QBMB",
+"DAT_142e3b4f8": "?pD6@?1???$OptimizeAlpha@$00@DirectX@@YAXPEAM0PEBM_K@Z@4QBMB",
+"DAT_142e3b510": "?pC8@?1???$OptimizeAlpha@$00@DirectX@@YAXPEAM0PEBM_K@Z@4QBMB",
+"DAT_142e3b530": "?pD8@?1???$OptimizeAlpha@$00@DirectX@@YAXPEAM0PEBM_K@Z@4QBMB",
+"__ImageBase": "_sub_140000000"
+},
+"4": {
 "?D3DXDecodeBC4S@DirectX@f4m_141d594a0@@YAXPEAT__m128@@PEBE@Z": "?D3DXDecodeBC4S@DirectX@@YAXPEAT__m128@@PEBE@Z",
 "?D3DXDecodeBC4U@DirectX@f4m_141d59430@@YAXPEAT__m128@@PEBE@Z": "?D3DXDecodeBC4U@DirectX@@YAXPEAT__m128@@PEBE@Z",
 "?D3DXEncodeBC4S@DirectX@f4m_141d596c0@@YAXPEAEPEBT__m128@@I@Z": "?D3DXEncodeBC4S@DirectX@@YAXPEAEPEBT__m128@@K@Z",
@@ -37,26 +58,5 @@
 "?DirectX_FindEndPointsBC5U@f4m_141d5a7b0@@YAPEAXPEAX00000@Z": "DirectX::FindEndPointsBC5U",
 "?DirectX_FloatToSNorm@f4m_141d59850@@YAXMPEAC@Z": "DirectX::FloatToSNorm",
 "?ExtractField@BitPacked@f4m_141d5b500@@QEAAIE@Z": "?R@BC4_SNORM@DirectX@@QEBAM_K@Z"
-},
-"2": {
-"??$OptimizeAlpha@$00@DirectX@f4m_141d59fa0@@YAXPEAM0PEBM_K@Z": "??$OptimizeAlpha@$00@DirectX@@YAXPEAM0PEBM_K@Z",
-"??$OptimizeAlpha@$00@DirectX@f4m_141d5ac10@@YAXPEAM0PEBM_K@Z": "??$OptimizeAlpha@$00@DirectX@@YAXPEAM0PEBM_K@Z",
-"??$OptimizeAlpha@$0A@@DirectX@f4m_141d598e0@@YAXPEAM0PEBM_K@Z": "??$OptimizeAlpha@$0A@@DirectX@@YAXPEAM0PEBM_K@Z",
-"?DAT_142e3b440@f4m_141d598e0@@3QBMB": "?pC6@?1???$OptimizeAlpha@$0A@@DirectX@@YAXPEAM0PEBM_K@Z@4QBMB",
-"?DAT_142e3b458@f4m_141d598e0@@3QBMB": "?pD6@?1???$OptimizeAlpha@$0A@@DirectX@@YAXPEAM0PEBM_K@Z@4QBMB",
-"?DAT_142e3b4e0@f4m_141d59fa0@@3QBMB": "?pC6@?1???$OptimizeAlpha@$00@DirectX@@YAXPEAM0PEBM_K@Z@4QBMB",
-"?DAT_142e3b4f8@f4m_141d59fa0@@3QBMB": "?pD6@?1???$OptimizeAlpha@$00@DirectX@@YAXPEAM0PEBM_K@Z@4QBMB",
-"?DecodeFromIndex@BC4_SNORM@DirectX@f4m_141d5aa20@@QEBAM_K@Z": "?DecodeFromIndex@BC4_SNORM@DirectX@@QEBAM_K@Z",
-"?DecodeFromIndex@BC4_SNORM@DirectX@f4m_141d5b280@@QEBAM_K@Z": "?DecodeFromIndex@BC4_SNORM@DirectX@@QEBAM_K@Z",
-"?DecodeFromIndex@BC4_UNORM@DirectX@f4m_141d5a830@@QEBAM_K@Z": "?DecodeFromIndex@BC4_UNORM@DirectX@@QEBAM_K@Z",
-"?DirectX_FindClosestUNORM@f4m_141d5a830@@YAXPEAUBC4_UNORM@DirectX@1@QEBM@Z": "DirectX::FindClosestUNORM",
-"?FindClosestSNORM@DirectX@f4m_141d5aa20@@YAXPEAUBC4_SNORM@12@QEBM@Z": "DirectX::FindClosestSNORM",
-"?FindEndPointsBC4S@DirectX@f4m_141d59fa0@@YAXQEBMAEAC1@Z": "DirectX::FindEndPointsBC4S",
-"?FindEndPointsBC4U@DirectX@f4m_141d598e0@@YAXQEBMAEAE1@Z": "DirectX::FindEndPointsBC4U",
-"DAT_142e3b4e0": "?pC6@?1???$OptimizeAlpha@$00@DirectX@@YAXPEAM0PEBM_K@Z@4QBMB",
-"DAT_142e3b4f8": "?pD6@?1???$OptimizeAlpha@$00@DirectX@@YAXPEAM0PEBM_K@Z@4QBMB",
-"DAT_142e3b510": "?pC8@?1???$OptimizeAlpha@$00@DirectX@@YAXPEAM0PEBM_K@Z@4QBMB",
-"DAT_142e3b530": "?pD8@?1???$OptimizeAlpha@$00@DirectX@@YAXPEAM0PEBM_K@Z@4QBMB",
-"__ImageBase": "_sub_140000000"
 }
 }

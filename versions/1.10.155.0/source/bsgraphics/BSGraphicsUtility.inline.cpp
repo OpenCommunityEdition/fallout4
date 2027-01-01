@@ -1,0 +1,93 @@
+// The inline functions and templates of headers that the original's compiler wrote out for BSGraphicsUtility.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+namespace DirectX { struct __declspec(dllexport) XMFLOAT2; }
+namespace DirectX { struct __declspec(dllexport) XMFLOAT3; }
+class __declspec(dllexport) NiPick;
+namespace BSSkin { class __declspec(dllexport) Instance; }
+class __declspec(dllexport) NiBinaryExtraData;
+class __declspec(dllexport) NiParticlesData;
+class __declspec(dllexport) BSDynPosData;
+
+#include <directxmath.h>
+#include <xmmintrin.h>
+#include "bscore/bsscraparray.h"
+#include "bscore/bsstring.h"
+#include "bscore/bstalignedheaparrayallocator.h"
+#include "bscore/bstarray.h"
+#include "bscore/bstobjectarena.h"
+#include "bsshader/bseyecenterextradata.h"
+#include "gamebryo/corelibs/nicollision/nipick.h"
+#include "gamebryo/corelibs/nimain/bsdynposdata.h"
+#include "gamebryo/corelibs/nimain/bsskininstance.h"
+#include "gamebryo/corelibs/nimain/bstrishape.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nibinaryextradata.h"
+#include "gamebryo/corelibs/nimain/nigeometry.h"
+#include "gamebryo/corelibs/nimain/niparticlesdata.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/nimain/nitarray.h"
+#include "gamebryo/corelibs/nimain/nitcollection.h"
+
+template unsigned int BSTArray<NiAVObject const *, BSTArrayHeapAllocator>::Add<NiAVObject *>(NiAVObject *);
+template void BSTArray<BSTriShape *, BSScrapArrayAllocator>::ConstructItems<BSTriShape *const &>(unsigned int, unsigned int, BSTriShape *const &);
+template void BSTArray<NiAVObject const *, BSTArrayHeapAllocator>::ConstructItems<NiAVObject *>(unsigned int, unsigned int, NiAVObject *);
+template __m128 DirectX::XMVectorPermute<0, 1, 2, 7>(__m128 const &, __m128 const &);
+template __m128 DirectX::XMVectorPermute<0, 1, 6, 3>(__m128 const &, __m128 const &);
+template __m128 DirectX::XMVectorPermute<0, 5, 6, 3>(__m128 const &, __m128 const &);
+template BSScrapArray<BSTriShape *>::BSScrapArray<BSTriShape *>();
+template BSStaticStringT<10>::BSStaticStringT(char const *);
+template BSStaticStringT<128>::BSStaticStringT(char const *);
+template BSStringT<char, 10, FixedLengthMemoryManagementPol>::BSStringT(char const *);
+template BSStringT<char, 128, FixedLengthMemoryManagementPol>::BSStringT(char const *);
+template BSTArray<BSTriShape *, BSScrapArrayAllocator>::BSTArray<BSTriShape *, BSScrapArrayAllocator>();
+template BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>();
+template FixedLengthMemoryManagementPol<char, 10>::FixedLengthMemoryManagementPol<char, 10>();
+template NiPointer<BSEyeCenterExtraData>::NiPointer(BSEyeCenterExtraData *);
+template NiPointer<BSSkin::BoneData>::NiPointer(NiPointer<BSSkin::BoneData> const &);
+template BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTriShape **, BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Page *);
+template BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator const &);
+template BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Page::Page(BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Page **&);
+template BSStringT<char, 10, FixedLengthMemoryManagementPol>::~BSStringT<char, 10, FixedLengthMemoryManagementPol>();
+template BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>();
+template FixedLengthMemoryManagementPol<char, 10>::~FixedLengthMemoryManagementPol<char, 10>();
+template NiPointer<BSEyeCenterExtraData>::~NiPointer<BSEyeCenterExtraData>();
+template bool BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator==(BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
+template bool NiPointer<BSEyeCenterExtraData>::operator!=(BSEyeCenterExtraData *) const;
+template bool BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator!=(BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
+template BSSkin::BoundTransform & BSTArray<BSSkin::BoundTransform, BSTAlignedHeapArrayAllocator<16>::Allocator>::operator[](unsigned int);
+template BSTriShape *& BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
+template BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
+template BSStaticStringT<128> & BSStaticStringT<128>::operator+=(char const *);
+template BSStringT<char, 128, FixedLengthMemoryManagementPol> & BSStringT<char, 128, FixedLengthMemoryManagementPol>::operator+=(char const *);
+template BSEyeCenterExtraData * NiPointer<BSEyeCenterExtraData>::Acquire(BSEyeCenterExtraData *);
+template unsigned int BSTArray<BSTriShape *, BSScrapArrayAllocator>::Add(BSTriShape *const &);
+template unsigned int BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Add(BSTriShape *const &);
+template unsigned int BSTArray<NiAVObject const *, BSTArrayHeapAllocator>::AddUninitialized();
+template unsigned __int64 FixedLengthMemoryManagementPol<char, 10>::Allocate(unsigned __int64, char *&);
+template BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Begin() const;
+template void BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
+template void BSStringT<char, 10, FixedLengthMemoryManagementPol>::CopyFrom(unsigned __int64, char const *, unsigned __int64);
+template void FixedLengthMemoryManagementPol<char, 10>::Deallocate(char *&);
+template BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::End() const;
+template NiAVObject const *const & BSTArray<NiAVObject const *, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
+template NiPointer<NiGeometry> const & NiTArray<NiPointer<NiGeometry>, NiTNewInterface<NiPointer<NiGeometry>>>::GetAt(unsigned int) const;
+template unsigned int NiTArray<NiPointer<NiGeometry>, NiTNewInterface<NiPointer<NiGeometry>>>::GetSize() const;
+template void BSStringT<char, 10, FixedLengthMemoryManagementPol>::Init();
+template char const * BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::PageEnd(BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Page const *);
+template BSTriShape *const * BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::PageEndT(BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Page const *);
+template __m128 DirectX::Internal::PermuteHelper<228, 0, 1, 1, 0>::Permute(__m128 const &, __m128 const &);
+template __m128 DirectX::Internal::PermuteHelper<228, 0, 0, 1, 0>::Permute(__m128 const &, __m128 const &);
+template __m128 DirectX::Internal::PermuteHelper<228, 0, 0, 0, 1>::Permute(__m128 const &, __m128 const &);
+template bool BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::QEmpty() const;
+template unsigned __int64 BSStringT<char, 128, FixedLengthMemoryManagementPol>::QLength() const;
+template unsigned __int64 BSStringT<char, 10, FixedLengthMemoryManagementPol>::QMaxLength() const;
+template unsigned int BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::QSize() const;
+template char const * BSStringT<char, 10, FixedLengthMemoryManagementPol>::QString() const;
+template void NiPointer<BSEyeCenterExtraData>::Release(BSEyeCenterExtraData *);
+template void BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
+template void * BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Reserve();
+template bool BSStringT<char, 10, FixedLengthMemoryManagementPol>::Set(char const *, unsigned __int64);
+template void BSStringT<char, 10, FixedLengthMemoryManagementPol>::SetLength(unsigned __int64);
+template void BSStringT<char, 10, FixedLengthMemoryManagementPol>::SetMaxLength(unsigned __int64);
+template BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::begin() const;
+template BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::end() const;

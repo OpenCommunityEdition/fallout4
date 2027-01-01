@@ -1,5 +1,15 @@
 {
-"1": {
+"2": {
+"??0NiBoxBV@f4m_141bf3380@@QEAA@AEBVNiPoint3@1@0000@Z": "??0NiBoxBV@@QEAA@AEBVNiPoint3@@0000@Z",
+"?ConvertToBoxBV@NiCollisionConvert@f4m_141bf3380@@YAPEAVNiBoundingVolume@2@GPEBVNiPoint3@2@@Z": "?ConvertToBoxBV@NiCollisionConvert@@SAPEAVNiBoundingVolume@@GPEBVNiPoint3@@@Z",
+"?CreateFromData@NiBox@f4m_141bf3380@@QEAAXGPEBVNiPoint3@2@@Z": "?CreateFromData@NiBox@@QEAAXGPEBVNiPoint3@@@Z",
+"?NiPoint3_UNIT_ALL@f4m_141bf3380@@3VNiPoint3@1@B": "?UNIT_ALL@NiPoint3@@2V1@B",
+"?NiPoint3_UNIT_X@f4m_141bf3380@@3VNiPoint3@1@B": "?UNIT_X@NiPoint3@@2V1@B",
+"?NiPoint3_UNIT_Y@f4m_141bf3380@@3VNiPoint3@1@B": "?UNIT_Y@NiPoint3@@2V1@B",
+"?NiPoint3_UNIT_Z@f4m_141bf3380@@3VNiPoint3@1@B": "?UNIT_Z@NiPoint3@@2V1@B",
+"?NiPoint3_ZERO@f4m_141bf3380@@3VNiPoint3@1@B": "?ZERO@NiPoint3@@2V1@B"
+},
+"3": {
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?DAT_142e1bf18@f4m_142bfe1b0@@3DA": "??_7NiBoundingVolume@@6B@",
 "?DAT_1438cc980@f4m_141bf32f0@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
@@ -22,15 +32,5 @@
 "?destroy_ms_kSphereABV@f4m_142af0740@@YAXXZ": "`dynamic atexit destructor for 'NiCollisionConvert::ms_kSphereABV''",
 "?destroy_ms_kSphereABV@f4m_142bfe1b0@@YAXXZ": "`dynamic atexit destructor for 'NiCollisionConvert::ms_kSphereABV''",
 "?init_ms_kSphereABV@f4m_142af0740@@YAXXZ": "`dynamic initializer for 'NiCollisionConvert::ms_kSphereABV''"
-},
-"2": {
-"??0NiBoxBV@f4m_141bf3380@@QEAA@AEBVNiPoint3@1@0000@Z": "??0NiBoxBV@@QEAA@AEBVNiPoint3@@0000@Z",
-"?ConvertToBoxBV@NiCollisionConvert@f4m_141bf3380@@YAPEAVNiBoundingVolume@2@GPEBVNiPoint3@2@@Z": "?ConvertToBoxBV@NiCollisionConvert@@SAPEAVNiBoundingVolume@@GPEBVNiPoint3@@@Z",
-"?CreateFromData@NiBox@f4m_141bf3380@@QEAAXGPEBVNiPoint3@2@@Z": "?CreateFromData@NiBox@@QEAAXGPEBVNiPoint3@@@Z",
-"?NiPoint3_UNIT_ALL@f4m_141bf3380@@3VNiPoint3@1@B": "?UNIT_ALL@NiPoint3@@2V1@B",
-"?NiPoint3_UNIT_X@f4m_141bf3380@@3VNiPoint3@1@B": "?UNIT_X@NiPoint3@@2V1@B",
-"?NiPoint3_UNIT_Y@f4m_141bf3380@@3VNiPoint3@1@B": "?UNIT_Y@NiPoint3@@2V1@B",
-"?NiPoint3_UNIT_Z@f4m_141bf3380@@3VNiPoint3@1@B": "?UNIT_Z@NiPoint3@@2V1@B",
-"?NiPoint3_ZERO@f4m_141bf3380@@3VNiPoint3@1@B": "?ZERO@NiPoint3@@2V1@B"
 }
 }

@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?MovementAvoidancePriority_Read@f4m_14253a260@@YAXPEAIPEAUStream_14253a260@1@@Z": "?Read@MovementAvoidancePriority@@QEAAXAEAVBSPathingStreamRead@@@Z",
 "?MovementAvoidancePriority_Write@Pair_14253a220@f4m_14253a220@@QEAAXPEAVStream_14253a220@2@@Z": "?Write@MovementAvoidancePriority@@QEBAXAEAVBSPathingStreamWrite@@@Z",
 "?atexit_f@f4m_142b3cae0@@YAXP6AXXZ@Z": "atexit",

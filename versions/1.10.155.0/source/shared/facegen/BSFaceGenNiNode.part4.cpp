@@ -1,0 +1,1993 @@
+#include "f4_common.h"
+#include "NiPoint3.h"
+#include <intrin.h>
+#include <xmmintrin.h>
+#include <stddef.h>
+#include <stdint.h>
+#include "BSFixedString.h"
+#include "BSTArray.h"
+#include <new>
+#include <string.h>
+#include "NiRefObject.h"
+#include "BSSpinLock.h"
+
+// @f4 0x140685140
+// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
+namespace f4m_140685150 {
+// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
+struct OwnerStandIn {
+    char field_0000[0x200];
+    char field_0200;
+};
+
+extern OwnerStandIn* DAT_1458cd0a0;
+void BSResource_Streamer_RescheduleEntry(void* queue, uint64_t value, uint32_t key);
+
+// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
+bool lambda_3917b636_op_call(uint32_t* key, uint64_t* value) {
+    if (*value != 0) {
+        BSResource_Streamer_RescheduleEntry(&DAT_1458cd0a0->field_0200, *value, *key);
+    }
+    return false;
+}
+}   // namespace f4m_140685150
+
+// @f4 0x140685190
+// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
+namespace f4m_1406851a0 {
+// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
+// dispatcher's sink, then reports success.
+
+struct Record {
+    uint32_t field_00;
+    uint32_t field_04;
+    uint32_t field_08;
+    volatile uint32_t flags;
+};
+
+struct DispatchSink {
+    uint32_t field_00;
+};
+
+struct Dispatcher {
+    uint64_t field_00[0x20];
+    DispatchSink sink;
+};
+
+extern Dispatcher* DAT_1458cd0a0;
+
+void BSResource_EntryDBBase_ForceLoadEntry(DispatchSink* sink, Record* record);
+
+bool lambda_4b841932_op_call(void* unused, Record** recordSlot) {
+    Record* record = *recordSlot;
+    Dispatcher* dispatcher = DAT_1458cd0a0;
+    uint32_t kind = record->flags & 0x70000000;
+    if (kind == 0x10000000 || kind == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry(&dispatcher->sink, record);
+        record->flags;
+    }
+    return true;
+}
+}   // namespace f4m_1406851a0
+
+// @f4 0x1406852c0
+// BSFaceGenNiNode::CopyMembers   bsfacegenninode.cpp:456
+namespace f4m_1406852d0 {
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
+    void DecRefCount()
+    {
+        unsigned int uiNewRefCount = _InterlockedDecrement((long*)&m_uiRefCount);
+        if (uiNewRefCount == 0)
+            DeleteThis();
+    }
+
+    unsigned int m_uiRefCount;
+};
+
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer& operator=(const NiPointer& ptr)
+    {
+        return operator=(ptr.m_pObject);
+    }
+
+    NiPointer& operator=(T* pObject)
+    {
+        if (m_pObject != pObject)
+        {
+            T* pOld = m_pObject;
+            if (pObject)
+                pObject->IncRefCount();
+            m_pObject = pObject;
+            if (pOld)
+                pOld->DecRefCount();
+        }
+        return *this;
+    }
+
+    T* m_pObject;
+};
+// A matrix row. Assignment goes through the by-value setter: the game copies the first component through a general
+// register and the other three through SSE registers, which is how this forwarding compiles.
+class __declspec(align(16)) NiPoint4
+{
+public:
+    NiPoint4& operator=(const NiPoint4& src)
+    {
+        Set(src.x, src.y, src.z, src.w);
+        return *this;
+    }
+
+    void Set(float fX, float fY, float fZ, float fW)
+    {
+        x = fX;
+        y = fY;
+        z = fZ;
+        w = fW;
+    }
+
+    float x;
+    float y;
+    float z;
+    float w;
+};
+
+class NiMatrix3
+{
+public:
+    NiPoint4 m_pEntry[3];
+};
+
+class NiTransform
+{
+public:
+    NiMatrix3 m_Rotate;
+    NiPoint3 m_Translate;
+    float m_fScale;
+};
+
+class NiCloningProcess;
+class NiNode;
+
+class NiObjectNET : public NiRefObject
+{
+public:
+    const char* m_kName;
+    void* m_spControllers;
+    void* pExtra;
+};
+
+class NiBound
+{
+public:
+    NiPoint3 m_kCenter;
+    float m_fRadius;
+};
+
+class NiAVObject : public NiObjectNET
+{
+public:
+    NiNode* m_pkParent;
+    NiTransform m_kLocal;
+    NiTransform m_kWorld;
+    NiBound m_kWorldBound;
+    NiTransform m_kPreviousWorld;
+    void* m_spCollisionObject;
+    unsigned __int64 m_uFlags;
+    unsigned __int64 uiUserData;
+    float fFadeAmount;
+    unsigned char eMultType;
+    unsigned char cMeshLODFadingLevel;
+    unsigned char ucCurrentMeshLODLevel;
+    unsigned char ucPreviousMeshLODLevel;
+};
+
+// NiTObjectArray<NiPointer<NiAVObject> >
+class NiAVObjectArray
+{
+public:
+    virtual ~NiAVObjectArray();
+
+    NiPointer<NiAVObject>* m_pBase;
+    unsigned short m_usMaxSize;
+    unsigned short m_usSize;
+    unsigned short m_usESize;
+    unsigned short m_usGrowBy;
+};
+
+class NiNode : public NiAVObject
+{
+public:
+    void CopyMembers(NiNode* apDest, NiCloningProcess& arCloneData);
+
+    NiAVObjectArray m_kChildren;
+    unsigned int DirtyState;
+    float fMeshLODFadeAmount;
+};
+
+class BSFaceGenAnimationData : public NiRefObject
+{
+};
+
+namespace BSModelDB
+{
+    struct DBTraits;
+}
+
+namespace BSResource
+{
+    template <class TRAITS>
+    class EntryDB;
+
+    template <class TRAITS, class DB>
+    class EntryDBTraits
+    {
+    public:
+        struct CArgs;
+    };
+
+    template <class T, class ARGS>
+    class Entry
+    {
+    public:
+        void IncRef() { _InterlockedIncrement((long*)&uiRefCount); }
+
+        void* pNext;
+        unsigned int uiState;
+        unsigned int uiRefCount;
+    };
+
+    // A counted handle to a resource entry. Assigning a raw entry pointer takes over a reference the caller
+    // already added.
+    template <class T, class DB>
+    class RHandleType
+    {
+    public:
+        RHandleType& operator=(const RHandleType& arRHS)
+        {
+            T* pEntry = arRHS.pEntry;
+            if (pEntry)
+                pEntry->IncRef();
+            return operator=(pEntry);
+        }
+
+        RHandleType& operator=(T* apEntry);
+
+        T* pEntry;
+    };
+}
+
+typedef BSResource::EntryDB<BSModelDB::DBTraits> ModelDB;
+typedef BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, ModelDB>::CArgs> ModelEntry;
+
+class BSFaceGenNiNode : public NiNode
+{
+public:
+    void CopyMembers(BSFaceGenNiNode* apDest, NiCloningProcess& arCloneData);
+
+    NiMatrix3 BaseRotation;
+    NiPointer<BSFaceGenAnimationData> spAnimationData;
+    float fLastTime;
+    unsigned short usFlags;
+    BSResource::RHandleType<ModelEntry, ModelDB> SourceModel;
+};
+
+// src: PC_PDB_2019 0x1406852d0
+void BSFaceGenNiNode::CopyMembers(BSFaceGenNiNode* apDest, NiCloningProcess& arCloneData)
+{
+    if (!apDest)
+        return;
+
+    NiNode::CopyMembers(apDest, arCloneData);
+    apDest->spAnimationData = spAnimationData;
+    apDest->BaseRotation = BaseRotation;
+    apDest->usFlags = usFlags;
+    apDest->fLastTime = fLastTime;
+    if (SourceModel.pEntry)
+        apDest->SourceModel = SourceModel;
+}
+}   // namespace f4m_1406852d0
+
+// @f4 0x140685410
+// BSFaceGenNiNode::BSFaceGenNiNode   bsfacegenninode.cpp:93
+namespace f4m_140685420 {
+extern __declspec(align(16)) const float NiMatrix3_IDENTITY[4];
+extern __declspec(align(16)) const float DAT_143848820[4];
+extern __declspec(align(16)) const float DAT_143848830[4];
+
+struct Matrix_140685420 {
+    Matrix_140685420()
+    {
+        _mm_store_ps(entry[0], _mm_load_ps(NiMatrix3_IDENTITY));
+        _mm_store_ps(entry[1], _mm_load_ps(DAT_143848820));
+        _mm_store_ps(entry[2], _mm_load_ps(DAT_143848830));
+    }
+
+    __declspec(align(16)) float entry[3][4];
+};
+
+extern bool DAT_1437341d0;
+
+struct AnimationPointer_140685420 {
+    AnimationPointer_140685420() : object(0) {}
+
+    void* object;
+};
+
+struct ModelHandle_140685420 {
+    ModelHandle_140685420() : entry(0) {}
+
+    void* entry;
+};
+
+// src: PC_PDB_2019 0x141b98920
+class NiNode {
+public:
+    NiNode(uint32_t childCount);  // src: PC_PDB_2019 0x141b98920
+    virtual ~NiNode(); // src: PC_PDB_2019 0x141b989c0
+
+    char unk08[0x138];
+};
+
+// src: RTTI
+class BSFaceGenNiNode : public NiNode {
+public:
+    BSFaceGenNiNode();
+
+    Matrix_140685420 BaseRotation;
+    AnimationPointer_140685420 spAnimationData;
+    float fLastTime;
+    uint16_t usFlags;
+    ModelHandle_140685420 SourceModel;
+};
+
+// src: PC_PDB_2019 0x140685420
+BSFaceGenNiNode::BSFaceGenNiNode()
+    : NiNode(0),
+      fLastTime(-1.0f),
+      usFlags((DAT_1437341d0 ? 0x80 : 0) | 0xc)
+{
+}
+}   // namespace f4m_140685420
+
+// @f4 0x1406854a0
+// BSFaceGenNiNode::~BSFaceGenNiNode   bsfacegenninode.cpp:99
+namespace f4m_1406854b0 {
+class NiAVObject;
+
+class NiMatrix3 { public: float m[9]; };
+
+class NiRefObject {
+
+public:
+
+    virtual ~NiRefObject();
+
+    virtual void DeleteThis();
+
+    volatile long m_uiRefCount;
+
+};
+
+template <class T> class NiPointer {
+
+public:
+
+    T* m_pObject;
+
+    ~NiPointer() {
+
+        T* p = m_pObject;
+
+        if (p) {
+
+            uint32_t newRefCount = _InterlockedDecrement(&p->m_uiRefCount);
+
+            if (newRefCount == 0)
+
+                p->DeleteThis();
+
+        }
+
+    }
+
+};
+
+class BSFaceGenAnimationData : public NiRefObject {
+
+public:
+
+    ~BSFaceGenAnimationData();
+
+};
+
+class NiNode {
+
+public:
+
+    virtual ~NiNode();
+
+    uint8_t unk008[0x138];
+
+};
+
+class DoClearMorphingData {
+
+public:
+
+    uint8_t unk0;
+
+};
+
+namespace BSVisit {
+
+    enum BSVisitControl { BSVC_CONTINUE = 0, BSVC_SKIP = 1, BSVC_STOP = 2 };
+
+    template <class F> BSVisitControl TraverseScenegraphGeometries(NiAVObject* apObject, F& arFunctor);
+
+}
+
+namespace BSModelDB { struct DBTraits {}; }
+
+namespace BSResource {
+
+    struct EntryBase;
+
+    template <class D> class EntryDB;
+
+    template <class D, class DB> struct EntryDBTraits { struct CArgs {}; };
+
+    template <class T, class A> class Entry {};
+
+    struct EntryDBBaseUtil {
+
+        static bool ReleaseEntryAction(EntryBase* apEntry);
+
+    };
+
+    template <class T> class EntryQueue {
+
+    public:
+
+        void* pHead;
+
+        void* pTail;
+
+        uint32_t uiCount;
+
+        void Push(T* apEntry);
+
+    };
+
+}
+
+typedef BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs> ModelEntry;
+
+namespace BSResource {
+
+    template <class T, uint32_t N> class EntryBucketQueue {
+
+    public:
+
+        EntryQueue<T> Buckets[N];
+
+        volatile uint32_t uiStep;
+
+        // Puts the entry in the bucket before the current step.
+
+        void Push(T* apEntry) {
+
+            const size_t ruiPrev = uiStep + (N - 1);
+
+            Buckets[ruiPrev & (N - 1)].Push(apEntry);
+
+        }
+
+    };
+
+    template <> class EntryDB<BSModelDB::DBTraits> {
+
+    public:
+
+        uint8_t unk000[0x88700];
+
+        EntryBucketQueue<ModelEntry, 512> ReleaseQueue;
+
+    };
+
+}
+
+extern "C" BSResource::EntryDB<BSModelDB::DBTraits>* DAT_1458cd0a0;
+
+namespace BSResource {
+
+    template <class T, class DB> class RHandleType {
+
+    public:
+
+        T* pEntry;
+
+        ~RHandleType() {
+
+            T* p = this->pEntry;
+
+            if (p) {
+
+                DB* pDB = DAT_1458cd0a0;
+
+                if (EntryDBBaseUtil::ReleaseEntryAction((EntryBase*)p)) {
+
+                    pDB->ReleaseQueue.Push(p);
+
+                }
+
+            }
+
+        }
+
+    };
+
+}
+
+class BSFaceGenNiNode : public NiNode {
+
+public:
+
+    __declspec(nothrow) virtual ~BSFaceGenNiNode();
+
+    NiMatrix3 BaseRotation;
+
+    uint8_t unk164[0xc];
+
+    NiPointer<BSFaceGenAnimationData> spAnimationData;
+
+    float fLastTime;
+
+    uint16_t usFlags;
+
+    BSResource::RHandleType<ModelEntry, BSResource::EntryDB<BSModelDB::DBTraits> > SourceModel;
+
+};
+
+// src: PC_PDB_2019 0x1406854b0
+
+BSFaceGenNiNode::~BSFaceGenNiNode() {
+
+    DoClearMorphingData kClear;
+
+    BSVisit::TraverseScenegraphGeometries<DoClearMorphingData>((NiAVObject*)this, kClear);
+
+}
+}   // namespace f4m_1406854b0
+
+// @f4 0x140685550
+// BSFaceGenNiNode::SetAnimationData   bsfacegenninode.cpp:105
+namespace f4m_140685560 {
+// A reference-counted object that frees itself.  src: reasoned name
+struct RefObject {
+    virtual void Unknown00();
+    virtual void DeleteThis() = 0;  // vtable +0x8
+    volatile long refCount;
+};
+
+// An object holding a counted pointer at +0x170.  src: reasoned name
+struct Holder {
+    char unknown000[0x170];
+    RefObject* object;
+
+    void BSFaceGenNiNode_SetAnimationData(RefObject* other);
+};
+
+// Takes a reference to the new object and releases the old one.
+void Holder::BSFaceGenNiNode_SetAnimationData(RefObject* other)
+{
+    RefObject* old = object;
+    if (old != other) {
+        if (other)
+            _InterlockedIncrement(&other->refCount);
+        object = other;
+        if (old && _InterlockedDecrement(&old->refCount) == 0)
+            old->DeleteThis();
+    }
+}
+}   // namespace f4m_140685560
+
+// @f4 0x140685590
+// BSFaceGenNiNode::SetBaseRotation   bsfacegenninode.cpp:113
+namespace f4m_1406855a0 {
+// One row of a rotation (four floats).
+struct M55A0Row {
+    float x;   // 00
+    float y;   // 04
+    float z;   // 08
+    float w;   // 0C
+
+    void Set(float newX, float newY, float newZ, float newW)
+    {
+        x = newX;
+        y = newY;
+        z = newZ;
+        w = newW;
+    }
+
+    M55A0Row& operator=(const M55A0Row& other)
+    {
+        Set(other.x, other.y, other.z, other.w);
+        return *this;
+    }
+};
+
+// A rotation matrix (three rows).
+struct M55A0Matrix {
+    M55A0Row rows[3];   // 00
+};
+
+// The object whose rotation is set.
+struct M55A0Object {
+    char unk000[0x30];          // 000
+    M55A0Matrix current;        // 030
+    char unk060[0xE0];          // 060
+    M55A0Matrix target;         // 140
+    char unk170[0x0C];          // 170
+    uint16_t flags;             // 17C (bit 3: rotation set)
+};
+
+// src: reasoned name (sets an object's rotation; the real name is not known yet).
+// Stores the rotation as the target, marks it set and makes it the current rotation too.
+void BSFaceGenNiNode_SetBaseRotation(M55A0Object* object, const M55A0Matrix* rotation)
+{
+    object->target = *rotation;
+    object->flags |= 8;
+    object->current = object->target;
+}
+}   // namespace f4m_1406855a0
+
+// @f4 0x1406856c0
+// BSFaceGenNiNode::UpdateDownwardPass   bsfacegenninode.cpp:430
+namespace f4m_1406856d0 {
+// Updates the face node downward: its morphs first unless it is culled, then as any node.
+// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
+
+
+// Private stand-ins until include/ has the types.
+
+class NiUpdateData;
+
+// src: RTTI (NiAVObject); flags and GetAppCulled after CommonLibF4 NiAVObject.h
+class NiAVObject
+{
+public:
+    virtual ~NiAVObject();
+
+    bool GetAppCulled() const { return flags & 1; }
+
+    unsigned char unknown008[0x100];
+    uint64_t flags;   // 108
+};
+
+// src: RTTI (NiNode)
+class NiNode : public NiAVObject
+{
+public:
+    void NiNode_UpdateDownwardPass(NiUpdateData& data, uint32_t flags);   // NiNode's UpdateDownwardPass
+};
+
+// src: RTTI (BSFaceGenNiNode)
+class BSFaceGenNiNode : public NiNode
+{
+public:
+    void BSFaceGenNiNode_UpdateDownwardPass(NiUpdateData& data, uint32_t updateFlags);   // UpdateDownwardPass (src: CommonLibF4 NiAVObject.h, slot 30)
+    void BSFaceGenNiNode_UpdateMorphing(NiUpdateData& data);                          // updates the morphs
+};
+
+void BSFaceGenNiNode::BSFaceGenNiNode_UpdateDownwardPass(NiUpdateData& data, uint32_t updateFlags)
+{
+    if (!GetAppCulled())
+        BSFaceGenNiNode_UpdateMorphing(data);
+    NiNode::NiNode_UpdateDownwardPass(data, updateFlags);
+}
+}   // namespace f4m_1406856d0
+
+// @f4 0x140685860
+// BSFaceGenNiNode::FixSkinInstances   bsfacegenninode.cpp:569
+namespace f4m_140685870 {
+extern unsigned char DAT_1437341e0[];
+extern unsigned char DAT_1438cc980[];
+extern unsigned DAT_1438cce00;
+
+extern void MemoryManager_UpdateInitState(unsigned char* a, unsigned int* b);
+extern void* MemoryManager_GetThreadScrapHeap(unsigned char* a);
+extern void* ScrapHeap_Allocate(void* heap, size_t size, unsigned int alignment);
+extern void BSFaceGenNiNode_FixSkinInstances(void* self, void* root, void* tri, void* map, bool warn);
+extern void BSTScatterTableBase_dtor(void* base);
+
+// Entry in the scatter table: the key and value precede the chain link.
+struct ScatterEntry
+{
+    void* key;
+    void* value;
+    ScatterEntry* pNext;
+};
+
+// Shared scatter-table header, followed by the scrap allocator in the map.
+struct ScatterBase
+{
+    uint32_t reserved;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    void* pTerminator;
+    void* pThreadScrapHeap;
+    ScatterEntry* pTable;
+};
+
+struct BoneMap
+{
+    void* allocator;
+    ScatterBase base;
+
+    explicit BoneMap(uint32_t minSize)
+    {
+        uint32_t size = 1;
+        uint32_t maxShift = 31;
+        while (size < minSize && maxShift--)
+            size <<= 1;
+        base.uiSize = size;
+        base.uiFree = size;
+        base.uiLastFree = size;
+        base.pTerminator = (void*)DAT_1437341e0;
+        if (DAT_1438cce00 != 2)
+            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
+        base.pThreadScrapHeap = MemoryManager_GetThreadScrapHeap(DAT_1438cc980);
+        void* table = ScrapHeap_Allocate(base.pThreadScrapHeap, (size_t)base.uiSize * sizeof(ScatterEntry), 16);
+        base.pTable = (ScatterEntry*)table;
+        if (table)
+        {
+            uint32_t count = base.uiSize;
+            if (count)
+            {
+                ScatterEntry* entry = (ScatterEntry*)table;
+                do
+                {
+                    entry->pNext = 0;
+                    ++entry;
+                } while (--count);
+            }
+        }
+    }
+};
+
+// src: PC_PDB_2019 0x140685870
+struct NiNode;
+struct BSTriShape;
+struct BSFaceGenNiNode
+{
+    void FixSkinInstances(NiNode* apRoot, BSTriShape* apTri, bool abWarnOnFail);
+};
+
+void BSFaceGenNiNode::FixSkinInstances(NiNode* apRoot, BSTriShape* apTri, bool abWarnOnFail)
+{
+    BoneMap boneMap(0x80);
+
+    BSFaceGenNiNode_FixSkinInstances(this, apRoot, apTri, &boneMap, abWarnOnFail);
+    BSTScatterTableBase_dtor(&boneMap.base);
+}
+}   // namespace f4m_140685870
+
+// @f4 0x140685970
+// BSFaceGenNiNode::FixSkinInstances   bsfacegenninode.cpp:580
+namespace f4m_140685980 {
+// addr: 0x140685980
+// src: public symbol name, PC_PDB_2019 0x140685980
+// BSFaceGenNiNode::FixSkinInstances(apRoot, apTri, arBoneMap, abWarnOnFail)
+
+class NiNode_140685980;
+class NiAVObject_140685980;
+class NiExtraData_140685980;
+class BoneMap_140685980;
+
+struct BSFixedString_140685980
+{
+    void* pData;
+};
+
+extern BSFixedString_140685980 BSFaceGenModelExtraData_sTag;
+
+enum ForEachResult_140685980
+{
+    kStop_140685980 = 0,
+    kContinue_140685980 = 1
+};
+
+struct BoneArray_140685980
+{
+    NiAVObject_140685980** data;
+    uint32_t capacity;
+    uint32_t pad0c;
+    uint32_t size;
+
+    NiAVObject_140685980** range(NiAVObject_140685980**& e) { uint32_t n = size; NiAVObject_140685980** b = 0; if (n) b = data; e = 0; if (n) e = data + n; return b; }
+};
+
+class BSFaceGenNiNode_140685980;
+
+struct BSSkinInstance_140685980
+{
+    char pad00[0x10];
+    BoneArray_140685980 kBones;             // 0x10
+    char pad28[0x20];
+    BSFaceGenNiNode_140685980* pRootParent; // 0x48
+};
+
+// captures of the per-bone functor
+struct FixSkinLambda_140685980
+{
+    NiExtraData_140685980** ppExtra;
+    int* piIndex;
+    BoneMap_140685980* pBoneMap;
+    NiNode_140685980** ppRoot;
+    BSSkinInstance_140685980** ppSkin;
+};
+
+ForEachResult_140685980 lambda_2e2ed5c7_op_call(FixSkinLambda_140685980* apThis, NiAVObject_140685980*& arBone);
+
+class BSTriShape_140685980
+{
+public:
+    // NiObjectNET::GetExtraData
+    NiExtraData_140685980* NiObjectNET_GetExtraData(const BSFixedString_140685980& arName) const;
+    char pad00[0x140];
+    BSSkinInstance_140685980* pSkin;        // 0x140
+};
+
+class BSFaceGenNiNode_140685980
+{
+public:
+    void BSFaceGenNiNode_FixSkinInstances(NiNode_140685980* apRoot, BSTriShape_140685980* apTri, BoneMap_140685980& arBoneMap, bool abWarnOnFail);
+};
+
+void BSFaceGenNiNode_140685980::BSFaceGenNiNode_FixSkinInstances(NiNode_140685980* apRoot, BSTriShape_140685980* apTri, BoneMap_140685980& arBoneMap, bool abWarnOnFail)
+{
+    if (apTri)
+    {
+        BSSkinInstance_140685980* pskin = apTri->pSkin;
+        if (pskin)
+        {
+            int I = 0;
+            NiExtraData_140685980* pextra = apTri->NiObjectNET_GetExtraData(BSFaceGenModelExtraData_sTag);
+            FixSkinLambda_140685980 kFunctor;
+            kFunctor.ppExtra = &pextra;
+            kFunctor.piIndex = &I;
+            kFunctor.pBoneMap = &arBoneMap;
+            kFunctor.ppRoot = &apRoot;
+            kFunctor.ppSkin = &pskin;
+            NiAVObject_140685980** pEnd;
+            NiAVObject_140685980** it = pskin->kBones.range(pEnd);
+            for (; it != pEnd; ++it)
+            {
+                if (lambda_2e2ed5c7_op_call(&kFunctor, *it) != kContinue_140685980)
+                {
+                    break;
+                }
+            }
+            pskin->pRootParent = this;
+        }
+    }
+}
+}   // namespace f4m_140685980
+
+// @f4 0x140685c70
+// BSFaceGenNiNode::ApplyFacialMorphs   bsfacegenninode.cpp:123
+namespace f4m_140685c80 {
+// The morph weights of a face (54 of them, from +0x18).
+struct FaceMorphWeights {
+    char unk00[0x18];       // 00
+    float weights[0x36];    // 18
+
+    // A weight, or zero past the end.
+    float Get(uint32_t index) const { return index < 0x36 ? weights[index] : 0.0f; }
+};
+
+// The face being morphed: its weights at +0x170.
+struct FaceMorphSource {
+    char unk000[0x170];             // 000
+    FaceMorphWeights* morphs;       // 170
+};
+
+// The morph target: what is applied and where.
+struct FaceMorphTarget {
+    void* unk00;            // 00
+    char unk08[0x18];       // 08
+    void* target;           // 20
+};
+
+void BSFaceGenMorphDataHead_ApplyMorphs(void* target, int64_t count, const uint32_t* indices, const float* weights, void* unk);  // applies morphs
+
+// src: reasoned name (applies a face's active morphs; the real name is not known yet).
+// Collects the morphs whose weight is above zero and at most one, then applies them to the target.
+void BSFaceGenNiNode_ApplyFacialMorphs(FaceMorphSource* source, FaceMorphTarget* target)
+{
+    uint32_t indices[0x36];
+    float weights[0x36];
+    uint32_t* index = indices;
+    float* weight = weights;
+    for (uint32_t i = 0; i < 0x36; ++i) {
+        const float value = source->morphs->Get(i);
+        if (value > 0.0f && !(value > 1.0f)) {
+            *index++ = i;
+            *weight++ = value;
+        }
+    }
+    BSFaceGenMorphDataHead_ApplyMorphs(target->target, index - indices, indices, weights, target->unk00);
+}
+}   // namespace f4m_140685c80
+
+// @f4 0x140685e20
+// BSFaceGenNiNode::ApplyMorphToChildren   bsfacegenninode.cpp:140
+namespace f4m_140685e30 {
+class BSTriShape;
+
+class BSFaceGenMorphDataHead
+{
+public:
+    void ApplyMorphs(unsigned int aeCount, unsigned int* apWhich, float* apValues, BSTriShape* apTri);
+};
+
+namespace BSFaceGenUtils
+{
+    BSFaceGenMorphDataHead* GetFaceGenMorphDataHead(BSTriShape* apTri);
+}
+
+class NiAVObject
+{
+public:
+    virtual ~NiAVObject();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual BSTriShape* AsTriShape();   // 0x50
+};
+
+class NiNode
+{
+public:
+    char pad[0x128];
+    NiAVObject** m_children;    // 0x128
+    unsigned short m_capacity;  // 0x130
+    unsigned short m_size;      // 0x132
+};
+
+class BSFaceGenNiNode : public NiNode
+{
+public:
+    void ApplyMorphToChildren(unsigned int aeWhich, float afModifierValue);
+};
+
+// src: PC_PDB_2019 0x140685e30
+void BSFaceGenNiNode::ApplyMorphToChildren(unsigned int aeWhich, float afModifierValue)
+{
+    unsigned int count = m_size;
+    for (unsigned int i = 0; i < count; i++) {
+        NiAVObject* child = m_children[i];
+        if (child) {
+            BSTriShape* tri = child->AsTriShape();
+            if (tri) {
+                BSFaceGenMorphDataHead* head = BSFaceGenUtils::GetFaceGenMorphDataHead(tri);
+                if (head)
+                    head->ApplyMorphs(1, &aeWhich, &afModifierValue, tri);
+            }
+        }
+    }
+}
+}   // namespace f4m_140685e30
+
+// @f4 0x140685ec0
+// BSFaceGenNiNode::QMorphLoaded   bsfacegenninode.cpp:166
+namespace f4m_140685ed0 {
+extern "C" void* BSFaceGenUtils_GetFaceGenMorphDataHead(void* self);
+extern "C" bool BSFaceGenMorphDataHead_MorphExists(void* self, uint8_t a);
+
+struct Cls_140685ed0 {
+    uint8_t unk00[0x128];
+    void** unk128;
+    uint8_t unk130[2];
+    uint16_t unk132;
+};
+
+extern "C" bool BSFaceGenNiNode_QMorphLoaded(Cls_140685ed0* self, uint8_t a)
+{
+    uint32_t count = self->unk132;
+    bool found = false;
+    uint32_t i = 0;
+    if (count != 0) {
+        do {
+            void* ptr = self->unk128[i];
+            if (ptr != nullptr) {
+                void** vtbl = *reinterpret_cast<void***>(ptr);
+                void* r = reinterpret_cast<void*(*)(void*)>(vtbl[0xa])(ptr);
+                if (r != nullptr) {
+                    void* r2 = BSFaceGenUtils_GetFaceGenMorphDataHead(r);
+                    if (r2 != nullptr) {
+                        if (BSFaceGenMorphDataHead_MorphExists(r2, a)) {
+                            i = count;
+                            found = true;
+                        }
+                    }
+                }
+            }
+            ++i;
+        } while (i < count);
+    }
+    return found;
+}
+}   // namespace f4m_140685ed0
+
+// @f4 0x140685f70
+// BSFaceGenNiNode::ResetFaceBaseMorphData   bsfacegenninode.cpp:196
+namespace f4m_140685f80 {
+struct Object_140685f80 {
+    virtual void unk00();
+    virtual void unk08();
+    virtual void unk10();
+    virtual void unk18();
+    virtual void unk20();
+    virtual void unk28();
+    virtual void unk30();
+    virtual void unk38();
+    virtual void unk40();
+    virtual void* unk48();
+    virtual void* unk50();
+};
+
+struct Table_140685f80 {
+    uint8_t unk000[0x128];
+    Object_140685f80** entries;
+    uint8_t unk130[0x2];
+    uint16_t count;
+};
+
+extern uint8_t BSFaceGenBaseMorphExtraData_sTag;
+
+void* BSFaceGenUtils_GetFaceGenMorphDataHead(void* object);
+void* NiObjectNET_GetExtraData(void* object, void* type);
+void BSFaceGenBaseMorphExtraData_ResetAllBaseVertices(void* target, void* source);
+
+void BSFaceGenNiNode_ResetFaceBaseMorphData(Table_140685f80* table)
+{
+    uint16_t count = table->count;
+    for (uint32_t i = 0; i < count; ++i)
+    {
+        Object_140685f80* entry = table->entries[i];
+        if (entry == 0)
+            continue;
+
+        void* something = entry->unk50();
+        if (something == 0)
+            continue;
+
+        void* found = BSFaceGenUtils_GetFaceGenMorphDataHead(something);
+        if (found == 0)
+            continue;
+
+        void* typed = NiObjectNET_GetExtraData(something, &BSFaceGenBaseMorphExtraData_sTag);
+        if (typed == 0)
+            continue;
+
+        BSFaceGenBaseMorphExtraData_ResetAllBaseVertices(typed, something);
+    }
+}
+}   // namespace f4m_140685f80
+
+// @f4 0x140686010
+// BSFaceGenNiNode::ClearMorphingDataFromChildren   bsfacegenninode.cpp:642
+namespace f4m_140686020 {
+// Reasoned: calls BSVisit_TraverseScenegraphGeometries with a scratch output it does not use.
+struct FUN_140686020_Object
+{
+    uint32_t BSVisit_TraverseScenegraphGeometries(uint32_t* out);
+    uint32_t BSFaceGenNiNode_ClearMorphingDataFromChildren();
+};
+
+uint32_t FUN_140686020_Object::BSFaceGenNiNode_ClearMorphingDataFromChildren()
+{
+    uint32_t scratch;
+    return BSVisit_TraverseScenegraphGeometries(&scratch);
+}
+}   // namespace f4m_140686020
+
+// @f4 0x140686260
+// <lambda_2e2ed5c7c314b6bc008087d36f52491d>::operator()   bsfacegenninode.cpp:591
+namespace f4m_140686270 {
+extern "C" int __cdecl atexit(void(__cdecl*)(void)) throw();
+
+void BSFixedString_ctor(BSFixedString* apThis, const char* apString) throw();
+unsigned int BSFixedString_QLength(const BSFixedString* apThis) throw();
+void BSCRC32_GenerateCRC(unsigned int& arCRC, unsigned __int64 auiData, unsigned int auiSeed) throw();
+void __cdecl QEmptyString_2_destroy_empty();
+
+extern BSFixedString DAT_1458d4170;
+extern unsigned int DAT_1458d4178;
+extern const char DAT_142c4bb83[];
+
+class NiAVObject {
+public:
+	virtual void Unk00();
+	char unk08[0x8];
+	BSFixedString m_name;
+};
+
+class NiNode {
+public:
+	virtual void Unk00();
+	virtual void Unk01();
+	virtual void Unk02();
+	virtual void Unk03();
+	virtual void Unk04();
+	virtual void Unk05();
+	virtual void Unk06();
+	virtual void Unk07();
+	virtual void Unk08();
+	virtual void Unk09();
+	virtual void Unk0A();
+	virtual void Unk0B();
+	virtual void Unk0C();
+	virtual void Unk0D();
+	virtual void Unk0E();
+	virtual void Unk0F();
+	virtual void Unk10();
+	virtual void Unk11();
+	virtual void Unk12();
+	virtual void Unk13();
+	virtual void Unk14();
+	virtual void Unk15();
+	virtual void Unk16();
+	virtual void Unk17();
+	virtual void Unk18();
+	virtual void Unk19();
+	virtual void Unk1A();
+	virtual void Unk1B();
+	virtual void Unk1C();
+	virtual void Unk1D();
+	virtual void Unk1E();
+	virtual void Unk1F();
+	virtual void Unk20();
+	virtual void Unk21();
+	virtual void Unk22();
+	virtual void Unk23();
+	virtual void Unk24();
+	virtual void Unk25();
+	virtual void Unk26();
+	virtual void Unk27();
+	virtual void Unk28();
+	virtual void Unk29();
+	virtual void Unk2A();
+	virtual void Unk2B();
+	virtual void Unk2C();
+	virtual void Unk2D();
+	virtual NiAVObject* GetObjectByName(const BSFixedString& arName);
+};
+
+class BSFaceGenModelExtraData {
+public:
+	char unk00[0x20];
+	BSFixedString BoneNames[0x80];
+
+	const BSFixedString& GetBoneNameInline(unsigned int auiIndex) const
+	{
+		if (auiIndex < 0x80)
+			return BoneNames[auiIndex];
+		if (!(DAT_1458d4178 & 1)) {
+			DAT_1458d4178 |= 1;
+			BSFixedString_ctor(&DAT_1458d4170, DAT_142c4bb83);
+			atexit(QEmptyString_2_destroy_empty);
+		}
+		return DAT_1458d4170;
+	}
+};
+
+const BSFixedString& BSFaceGenModelExtraData_GetBoneName(BSFaceGenModelExtraData* apThis, unsigned int auiIndex) throw();
+
+struct ScatterEntry {
+	BSFixedString key;
+	NiAVObject* value;
+	ScatterEntry* pNext;
+};
+
+struct NoOpPreviousValueFunctor {
+};
+
+struct ScatterKernel {
+	unsigned int unk00;
+	unsigned int uiCapacity;
+	unsigned int uiFree;
+	unsigned int uiLastFree;
+	ScatterEntry* pSentinel;
+	void* pAllocator;
+	ScatterEntry* pEntries;
+
+	void SetAt(const BSFixedString& arKey, NiAVObject* aValue);
+};
+
+bool BSTScatterTableKernel_SetAt(ScatterKernel* apThis, ScatterEntry* apEntries, unsigned int auiHash, const BSFixedString& arKey, NiAVObject* const& arValue, NoOpPreviousValueFunctor& arFunctor) throw();
+void BSTScatterTableBase_Rehash(ScatterKernel* apThis) throw();
+
+__forceinline unsigned int HashName(const BSFixedString& arKey)
+{
+	unsigned int uiHash;
+	BSCRC32_GenerateCRC(uiHash, (unsigned __int64)arKey.pData, 0);
+	return uiHash;
+}
+
+__forceinline void ScatterKernel::SetAt(const BSFixedString& arKey, NiAVObject* aValue)
+{
+	NoOpPreviousValueFunctor kFunctor;
+	unsigned int uiHash = HashName(arKey);
+	while (!BSTScatterTableKernel_SetAt(this, pEntries, uiHash, arKey, aValue, kFunctor))
+		BSTScatterTableBase_Rehash(this);
+}
+
+struct ScatterTable {
+	void* unk00;
+	ScatterKernel kKernel;
+
+	__forceinline ScatterEntry* FindEntry(const BSFixedString& arKey) const
+	{
+		unsigned int uiHash = HashName(arKey);
+		ScatterEntry* pResult = 0;
+		if (kKernel.pEntries) {
+			ScatterEntry* pEntry = &kKernel.pEntries[(kKernel.uiCapacity - 1) & uiHash];
+			if (pEntry && pEntry->pNext) {
+				do {
+					if (pEntry->key.pData == arKey.pData) {
+						pResult = pEntry;
+						break;
+					}
+					pEntry = pEntry->pNext;
+					if (!pEntry)
+						break;
+				} while (pEntry != kKernel.pSentinel);
+			}
+		}
+		return pResult;
+	}
+
+	__forceinline bool GetAt(const BSFixedString& arKey, NiAVObject*& arValue) const
+	{
+		ScatterEntry* pEntry = FindEntry(arKey);
+		bool bFound = pEntry != 0;
+		if (bFound)
+			arValue = pEntry->value;
+		return bFound;
+	}
+
+};
+
+struct BoneOutput {
+	char unk00[0x10];
+	NiAVObject** ppBones;
+	char unk18[0x10];
+	void** ppTransforms;
+};
+
+namespace BSContainer {
+enum ForEachResult {
+	FER_STOP = 0,
+	FER_CONTINUE = 1
+};
+}
+
+struct BoneLambda {
+	BSFaceGenModelExtraData*& pExtraData;
+	unsigned int& uiIndex;
+	ScatterTable& kTable;
+	NiNode*& pRoot;
+	BoneOutput*& pOutput;
+
+	BSContainer::ForEachResult lambda_2e2ed5c7_op_call(NiAVObject*& arBone) const;
+};
+
+// src: PC_PDB_2019 0x140686270
+BSContainer::ForEachResult BoneLambda::lambda_2e2ed5c7_op_call(NiAVObject*& arBone) const
+{
+	const BSFixedString* pbone;
+	if (pExtraData && BSFixedString_QLength(&pExtraData->GetBoneNameInline(uiIndex)) != 0)
+		pbone = &BSFaceGenModelExtraData_GetBoneName(pExtraData, uiIndex);
+	else
+		pbone = &arBone->m_name;
+	NiAVObject* pObject;
+	if (!kTable.GetAt(*pbone, pObject)) {
+		pObject = pRoot->GetObjectByName(*pbone);
+		kTable.kKernel.SetAt(*pbone, pObject);
+	}
+	if (pObject) {
+		unsigned int uiBone = uiIndex;
+		BoneOutput* pOut = pOutput;
+		pOut->ppBones[uiBone] = pObject;
+		pOut->ppTransforms[uiBone] = (char*)pObject + 0x70;
+	}
+	++uiIndex;
+	return BSContainer::FER_CONTINUE;
+}
+}   // namespace f4m_140686270
+
+// @f4 0x140686470
+// <lambda_1d0133c60fc60b6ed6d5b859e5aaeb56>::operator()   bsqueuedresourcecollection.h:216
+namespace f4m_140686480 {
+// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
+struct OwnerStandIn {
+    char field_0000[0x200];
+    char field_0200;
+};
+
+extern OwnerStandIn* DAT_1458d08a0;
+void BSResource_Streamer_RescheduleEntry_2(void* queue, uint64_t value, uint32_t key);
+
+// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
+bool lambda_1d0133c6_op_call(uint32_t* key, uint64_t* value) {
+    if (*value != 0) {
+        BSResource_Streamer_RescheduleEntry_2(&DAT_1458d08a0->field_0200, *value, *key);
+    }
+    return false;
+}
+}   // namespace f4m_140686480
+
+// @f4 0x140686500
+// <lambda_3d331878f3858f1ef5be8925ee26a6ba>::operator()   bsqueuedresourcecollection.h:251
+namespace f4m_140686510 {
+// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
+// dispatcher's sink, then reports success.
+
+struct Record {
+    uint32_t field_00;
+    uint32_t field_04;
+    uint32_t field_08;
+    volatile uint32_t flags;
+};
+
+struct DispatchSink {
+    uint32_t field_00;
+};
+
+struct Dispatcher {
+    uint64_t field_00[0x20];
+    DispatchSink sink;
+};
+
+extern Dispatcher* DAT_1458d08a0;
+
+void BSResource_EntryDBBase_ForceLoadEntry_2(DispatchSink* sink, Record* record);
+
+bool lambda_3d331878_op_call(void* unused, Record** recordSlot) {
+    Record* record = *recordSlot;
+    Dispatcher* dispatcher = DAT_1458d08a0;
+    uint32_t kind = record->flags & 0x70000000;
+    if (kind == 0x10000000 || kind == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_2(&dispatcher->sink, record);
+        record->flags;
+    }
+    return true;
+}
+}   // namespace f4m_140686510
+
+// @f4 0x140686550
+// <lambda_3d331878f3858f1ef5be8925ee26a6ba>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
+namespace f4m_140686560 {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* DAT_1458d08a0;
+
+void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_3d331878(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(DAT_1458d08a0);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace f4m_140686560
+
+// @f4 0x1406865f0
+// BSTArray<NiAVObject const *,BSTArrayHeapAllocator>::ForEach<<lambda_2e2ed5c7c314b6bc008087d36f52491d> >   bstarray.h:712
+namespace f4m_140686600 {
+struct ElementList {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+
+    void** begin() const { return base.size == 0 ? 0 : static_cast<void**>(allocator.data); }
+    void** end() const { return base.size == 0 ? 0 : static_cast<void**>(allocator.data) + base.size; }
+};
+
+int lambda_2e2ed5c7_op_call(void* context, void** element);
+
+// Applies a check to every element of a list; stops at the first result that is not 1.
+int BSTArray_ForEach(ElementList* list, void* context)
+{
+    int result = 1;
+    for (void*& element : *list) {
+        result = lambda_2e2ed5c7_op_call(context, &element);
+        if (result != 1)
+            break;
+    }
+    return result;
+}
+}   // namespace f4m_140686600
+
+// @f4 0x1406867a0
+// BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,NiAVObject *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTScatterTableScrapAllocator<BSTScatterTableEntr   bstscattertable.h:438
+namespace f4m_1406867b0 {
+// BSFixedString: a pooled engine string, one pointer wide; the copy constructor is bound by name.
+class BSFixedString
+{
+public:
+	BSFixedString(const BSFixedString& a_other) throw();
+
+	const char* m_data;
+};
+
+// One slot of a scatter table keyed by an engine string: key, value, next in chain (the sentinel ends a chain,
+// null marks a free slot).
+struct ScatterEntry_1406867b0
+{
+	BSFixedString m_key;           // 00
+	void* m_value;                 // 08
+	ScatterEntry_1406867b0* m_next;     // 10
+
+	ScatterEntry_1406867b0(const BSFixedString& a_key, void* const& a_value, ScatterEntry_1406867b0* a_next) :
+		m_key(a_key), m_value(a_value), m_next(a_next)
+	{
+	}
+};
+
+// CRC-32 of a 64-bit value into a_result.
+void BSCRC32_GenerateCRC(unsigned int* a_result, unsigned long long a_value, unsigned int a_seed);
+
+// Builds an entry in place (null-tested) from its next link, key and value.
+void BSTScatterTableKernel_ConstructEntry(ScatterEntry_1406867b0* a_entry, ScatterEntry_1406867b0* a_next, const BSFixedString& a_key, void* const& a_value);
+
+struct ScatterTable_1406867b0
+{
+	uint32_t unk00;                // 00
+	uint32_t m_size;               // 04
+	uint32_t m_free;               // 08
+	uint32_t m_lastFree;           // 0C
+	ScatterEntry_1406867b0* m_eolPtr;   // 10
+
+	ScatterEntry_1406867b0* BSTScatterTableKernel_GetNewEntry(ScatterEntry_1406867b0* a_entries);
+
+	// The entry holding the key in the chain that starts at a_start, or null.
+	ScatterEntry_1406867b0* Find(ScatterEntry_1406867b0* a_start, const BSFixedString& a_key) const
+	{
+		ScatterEntry_1406867b0* iter = a_start;
+		do {
+			if (iter->m_key.m_data == a_key.m_data) {
+				return iter;
+			}
+			iter = iter->m_next;
+		} while (iter != m_eolPtr);
+		return 0;
+	}
+	bool BSTScatterTableKernel_SetAt(ScatterEntry_1406867b0* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
+};
+
+// Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
+bool ScatterTable_1406867b0::BSTScatterTableKernel_SetAt(ScatterEntry_1406867b0* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value)
+{
+	bool inserted = false;
+	if (a_entries) {
+		ScatterEntry_1406867b0* entry = &a_entries[a_hash & (m_size - 1)];
+		if (!entry->m_next) {
+			new (entry) ScatterEntry_1406867b0(a_key, a_value, m_eolPtr);
+			--m_free;
+			inserted = true;
+		} else {
+			ScatterEntry_1406867b0* found = Find(entry, a_key);
+			if (found) {
+				found->m_value = a_value;
+				inserted = true;
+			} else {
+				ScatterEntry_1406867b0* freeEntry = BSTScatterTableKernel_GetNewEntry(a_entries);
+				if (freeEntry) {
+					unsigned int hash;
+					BSCRC32_GenerateCRC(&hash, (unsigned long long)entry->m_key.m_data, 0);
+					ScatterEntry_1406867b0* home = &a_entries[hash & (m_size - 1)];
+					if (entry == home) {
+						BSTScatterTableKernel_ConstructEntry(freeEntry, entry->m_next, a_key, a_value);
+						entry->m_next = freeEntry;
+					} else {
+						ScatterEntry_1406867b0* prev = home;
+						while (prev->m_next != entry) {
+							prev = prev->m_next;
+						}
+						memcpy_s(freeEntry, sizeof(ScatterEntry_1406867b0), entry, sizeof(ScatterEntry_1406867b0));
+						prev->m_next = freeEntry;
+						BSTScatterTableKernel_ConstructEntry(entry, m_eolPtr, a_key, a_value);
+					}
+					inserted = true;
+				}
+			}
+		}
+	}
+	return inserted;
+}
+}   // namespace f4m_1406867b0
+
+// @f4 0x140686910
+// BSTScatterTableBase<BSTScatterTableTraits<BSFixedString,NiAVObject *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTScatterTableScrapAllocator<BSTScatterTableEntry<   bstscattertable.h:1058
+namespace f4m_140686920 {
+// Header of a scatter (open hash) table: only the slot array pointer is used here.
+struct ScatterTableHeader20 {
+    uint8_t pad00[0x20];  // 00
+    void* entries;      // 20  slot array
+};
+
+void BSCRC32_GenerateCRC(uint32_t* result, uint64_t key, uint32_t seed);  // hashes a 64-bit key
+bool BSTScatterTableKernel_SetAt(ScatterTableHeader20* table, void* entries, uint32_t hash, const uint64_t* key, void* arg1, void* arg2);  // tries to insert
+void BSTScatterTableBase_Rehash(ScatterTableHeader20* table);  // grows the table
+
+// The table's hash of a key.
+inline uint32_t HashKey_141b10830(uint64_t key)
+{
+    uint32_t result;
+    BSCRC32_GenerateCRC(&result, key, 0);
+    return result;
+}
+
+// src: reasoned name (real name unknown). Hashes the key, then inserts it, growing the table until the insert finds room.
+void BSTScatterTableBase_SetAtImpl(ScatterTableHeader20* table, const uint64_t* key, void* arg1, void* arg2)
+{
+    const uint32_t hash = HashKey_141b10830(*key);
+    while (!BSTScatterTableKernel_SetAt(table, table->entries, hash, key, arg1, arg2)) {
+        BSTScatterTableBase_Rehash(table);
+    }
+}
+}   // namespace f4m_140686920
+
+// @f4 0x1406869a0
+// BSVisit::TraverseScenegraphGeometries<DoClearMorphingData>   bsnodevisitation.h:130
+namespace f4m_1406869b0 {
+// Walks a scene graph depth first and hands every geometry to the visitor until the visitor asks to stop.
+// This instance removes the morphing extra data from every geometry.
+
+class NiRTTI;
+class NiNode;
+class NiSwitchNode;
+class BSFadeNode;
+class BSMultiBoundNode;
+class BSGeometry;
+class BSFixedString;
+class NiAlphaProperty;
+
+// src: PC_PDB_2019 (BSVisit::BSVisitControl)
+namespace BSVisit {
+enum BSVisitControl {
+    kContinue = 0,
+    kStop = 1
+};
+}
+
+// The root of the scene-graph classes.  src: RTTI (NiObject); virtual function names: modding community
+class NiObject : public NiRefObject {
+public:
+    virtual const NiRTTI* GetRTTI() const;
+    virtual NiNode* IsNode();
+    virtual const NiNode* IsNode() const;
+    virtual NiSwitchNode* IsSwitchNode();
+    virtual BSFadeNode* IsFadeNode();
+    virtual BSMultiBoundNode* IsMultiBoundNode();
+    virtual BSGeometry* IsGeometry();
+};
+
+// src: RTTI (NiObjectNET)
+class NiObjectNET : public NiObject {
+public:
+    // src: PC_PDB_2019 0x141b97a60
+    bool RemoveExtraData(const BSFixedString& kKey);
+
+    uint64_t unk010;
+    uint64_t unk018;
+    uint64_t unk020;
+};
+
+// src: RTTI (NiAVObject)
+class NiAVObject : public NiObjectNET {
+public:
+    uint64_t unk028;
+    uint64_t unk030;
+    uint64_t unk038;
+    uint64_t unk040;
+    uint64_t unk048;
+    uint64_t unk050;
+    uint64_t unk058;
+    uint64_t unk060;
+    uint64_t unk068;
+    uint64_t unk070;
+    uint64_t unk078;
+    uint64_t unk080;
+    uint64_t unk088;
+    uint64_t unk090;
+    uint64_t unk098;
+    uint64_t unk0A0;
+    uint64_t unk0A8;
+    uint64_t unk0B0;
+    uint64_t unk0B8;
+    uint64_t unk0C0;
+    uint64_t unk0C8;
+    uint64_t unk0D0;
+    uint64_t unk0D8;
+    uint64_t unk0E0;
+    uint64_t unk0E8;
+    uint64_t unk0F0;
+    uint64_t unk0F8;
+    uint64_t unk100;
+    uint64_t unk108;
+    uint64_t unk110;
+    uint64_t unk118;
+};
+
+// src: PC_PDB_2019 (class name)
+template <class T>
+class NiPointer {
+public:
+    operator T*() const { return object; }
+    T* operator->() const { return object; }
+
+    T* object;
+};
+
+// src: PC_PDB_2019 (class name)
+template <class T>
+class NiTNewInterface {
+};
+
+// src: PC_PDB_2019 (class name)
+template <class T, class TAlloc>
+class NiTArray {
+public:
+    virtual ~NiTArray();
+
+    unsigned int GetSize() const { return m_usSize; }
+    const T& GetAt(unsigned int index) const { return m_pBase[index]; }
+
+    T* m_pBase;
+    unsigned short m_usMaxSize;
+    unsigned short m_usSize;
+    unsigned short m_usESize;
+    unsigned short m_usGrowBy;
+};
+
+// src: PC_PDB_2019 (class name)
+template <class T>
+class NiTObjectArray : public NiTArray<T, NiTNewInterface<T> > {
+};
+
+// src: RTTI (NiNode)
+class NiNode : public NiAVObject {
+public:
+    unsigned int GetArrayCount() const { return m_kChildren.GetSize(); }
+    NiAVObject* GetAt(unsigned int index) const { return m_kChildren.GetAt(index); }
+
+    NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;  // 120
+};
+
+// src: RTTI (BSGeometry)
+class BSGeometry : public NiAVObject {
+public:
+    uint64_t unk120;
+    uint64_t unk128;
+    NiPointer<NiAlphaProperty> alphaProperty;  // 130
+};
+
+// Extra data names of the face morphing data.
+extern BSFixedString BSFaceGenBaseMorphExtraData_sTag;
+extern BSFixedString BSFaceGenModelExtraData_sTag;
+
+// src: PC_PDB_2019 (DoClearMorphingData)
+class DoClearMorphingData {
+public:
+    BSVisit::BSVisitControl operator()(BSGeometry* apGeometry)
+    {
+        apGeometry->RemoveExtraData(BSFaceGenBaseMorphExtraData_sTag);
+        apGeometry->RemoveExtraData(BSFaceGenModelExtraData_sTag);
+        return BSVisit::kContinue;
+    }
+};
+
+namespace BSVisit {
+// src: PC_PDB_2019 0x1406869b0
+template <class T>
+BSVisitControl TraverseScenegraphGeometries(NiAVObject* apAVObject, T& visitor)
+{
+    BSVisitControl result = kContinue;
+    if (apAVObject) {
+        BSGeometry* geometry = apAVObject->IsGeometry();
+        if (geometry) {
+            result = visitor(geometry);
+        } else {
+            NiNode* node = apAVObject->IsNode();
+            if (node) {
+                unsigned int count = node->GetArrayCount();
+                for (unsigned int i = 0; i < count && result != kStop; ++i) {
+                    result = TraverseScenegraphGeometries(node->GetAt(i), visitor);
+                }
+            }
+        }
+    }
+    return result;
+}
+
+template BSVisitControl TraverseScenegraphGeometries<DoClearMorphingData>(NiAVObject* apAVObject,
+                                                                          DoClearMorphingData& visitor);
+}
+}   // namespace f4m_1406869b0
+
+// @f4 0x140686e70
+// NiPointer<BSFaceGenAnimationData>::operator=   nismartpointer.h:143
+namespace f4m_140686e80 {
+// Private stand-in for NiPointer_op_assign (Q5 debt until a shared header lands):
+// a reference-counted object; the count lives at +0x8.
+class Counted {
+public:
+    virtual void acquire();              // vft[0]
+    virtual void release();              // vft[1] — called when the count drops
+    long refCount;                 // 0x08
+};
+
+class Handle {
+public:
+    Counted* target;               // 0x00
+};
+
+// Shared-reference assignment: retain the new object, reseat, then release
+// the previous one, destroying it when the last reference drops.
+Handle* NiPointer_op_assign(Handle* self, Handle* other)
+{
+    Counted* next = other->target;
+    Counted* previous = self->target;
+
+    if (previous != next) {
+        if (next != NULL) {
+            _InterlockedIncrement(&next->refCount);
+        }
+        self->target = next;
+        if (previous != NULL) {
+            if (_InterlockedDecrement(&previous->refCount) == 0) {
+                previous->release();
+            }
+        }
+    }
+
+    return self;
+}
+}   // namespace f4m_140686e80
+
+// @f4 0x140686eb0
+// NiPointer<BSFaceGenAnimationData>::operator=   nismartpointer.h:155
+namespace f4m_140686ec0 {
+// Private stand-ins (Q5 debt): reference-counted objects with the count at
+// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
+// with 1 in edx to free).
+struct RefCounted42a {
+    virtual void reset();
+    virtual void deleteSelf(unsigned long flags);
+    long count;                       // 0x08
+};
+
+struct RefCell42a {
+    RefCounted42a* held;              // 0x00
+};
+
+// Replaces the held pointer: raises the newcomer's count, stores it, then
+// drops the predecessor, freeing it when the count reaches zero.
+RefCell42a* NiPointer_op_assign_2(RefCell42a* self, RefCounted42a* next)
+{
+    RefCounted42a* prev = self->held;
+
+    if (prev != next) {
+        if (next != NULL) {
+            _InterlockedIncrement(&next->count);
+        }
+        self->held = next;
+        if (prev != NULL) {
+            if (_InterlockedDecrement(&prev->count) == 0) {
+                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+            }
+        }
+    }
+
+    return self;
+}
+}   // namespace f4m_140686ec0
+
+// @f4 0x140686f10
+// DoClearMorphingData::operator()   bsfacegenninode.cpp:629
+namespace f4m_140686f20 {
+extern unsigned char BSFaceGenModelExtraData_sTag[];
+extern unsigned char BSFaceGenBaseMorphExtraData_sTag[];
+void NiObjectNET_RemoveExtraData(void*, void*);
+
+int DoClearMorphingData_op_call(void* apArg1, void* apArg2)
+{
+    NiObjectNET_RemoveExtraData(apArg2, BSFaceGenBaseMorphExtraData_sTag);
+    NiObjectNET_RemoveExtraData(apArg2, BSFaceGenModelExtraData_sTag);
+    return 0;
+}
+}   // namespace f4m_140686f20
+
+// @f4 0x140686fa0
+// BSFaceGenNiNode::`scalar deleting destructor'
+namespace f4m_140686fb0 {
+extern int DAT_1438cce00;
+extern unsigned char DAT_1438cc980[];
+void BSFaceGenNiNode_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, unsigned char);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* BSFaceGenNiNode_scalar_deleting_destructor(void* apArg1, int apArg2)
+{
+    BSFaceGenNiNode_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (DAT_1438cce00 != 2)
+        {
+            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
+        }
+        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 1);
+    }
+    return apArg1;
+}
+}   // namespace f4m_140686fb0
+
+// @f4 0x1406871c0
+// BSFaceGenModelExtraData::GetBoneName   bsfacegenmodel.h:177
+namespace f4m_1406871d0 {
+// Shared data and callees of this function (the unit supplies the same declarations).
+extern const unsigned char DAT_142c4bb83[];   // the "" literal BSFixedString::QEmptyString seeds from
+extern unsigned char DAT_1458d4170[];         // the shared empty BSFixedString
+extern unsigned DAT_1458d4178;                // its one-time-initialization guard
+
+void BSFixedString_ctor(__int64, __int64);  // BSFixedString::BSFixedString(const char*)
+void atexit_f(__int64);           // atexit
+void QEmptyString_2_destroy_empty();                  // the empty string's dynamic atexit destructor
+
+// An 8-byte string handle holding one const char*. // src: CommonLibF4
+class BSFixedString
+{
+public:
+	const char* _data;
+};
+
+// NiObject ends at 0x10, NiExtraData adds its name at 0x10. // src: F4SE
+class NiExtraData
+{
+public:
+	void* vfptr;             // the NiObject vtable
+	unsigned int refCount;   // NiRefObject's reference count // src: CommonLibF4
+	BSFixedString m_name;    // // src: F4SE
+};
+
+// Bone-name lookup data attached to face-gen models. // src: PDB 1.10.155
+class BSFaceGenModelExtraData : public NiExtraData
+{
+public:
+	void* spModel;                  // NiPointer<BSFaceGenModel>
+	BSFixedString sBoneNames[128];  // one name slot per face bone
+	const BSFixedString* BSFaceGenModelExtraData_GetBoneName(unsigned int auiBone);
+};
+
+// BSFaceGenModelExtraData::GetBoneName // src: PDB 1.10.155
+// Returns the requested bone-name slot, or the shared empty string for an out-of-range index.
+const BSFixedString* BSFaceGenModelExtraData::BSFaceGenModelExtraData_GetBoneName(unsigned int auiBone)
+{
+	if (auiBone < 0x80)
+		return &sBoneNames[auiBone];
+
+	// First use initializes the shared empty string and registers its destructor.
+	if ((DAT_1458d4178 & 1) == 0)
+	{
+		DAT_1458d4178 |= 1;
+		BSFixedString_ctor((__int64)(BSFixedString*)DAT_1458d4170, (__int64)DAT_142c4bb83);
+		atexit_f((__int64)&QEmptyString_2_destroy_empty);
+	}
+	return (const BSFixedString*)DAT_1458d4170;
+}
+}   // namespace f4m_1406871d0
+
+// @f4 0x1406872c0
+// BSFaceGenNiNode::GetRTTI   bsfacegenninode.h:45
+namespace f4m_1406872d0 {
+struct NiRTTI;
+extern const NiRTTI BSFaceGenNiNode_ms_RTTI;
+
+class BSFaceGenNiNode {
+public:
+    virtual const NiRTTI* GetRTTI() const;
+};
+
+// src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
+const NiRTTI* BSFaceGenNiNode::GetRTTI() const
+{
+    return &BSFaceGenNiNode_ms_RTTI;
+}
+}   // namespace f4m_1406872d0
+
+// @f4 0x1406872d0
+// BSFaceGenNiNode::GetSex   bsfacegenninode.h:96
+namespace f4m_1406872e0 {
+// An object that keeps part of its state packed into a single word. Only that word is read here.
+struct Flagged {
+    uint8_t unknown00[0x17c];   // +0x00  the rest of the object, untouched here
+    uint16_t flags;             // +0x17c  the packed state, several flags to a word
+};
+
+// Whether this one flag is raised. The flag is the fourteenth bit of the packed word, so the word is
+// read as it stands and brought down until the flag is the low bit of what remains, and the bit left
+// over is the answer. Raised reads as one, anything else as zero.
+uint32_t BSFaceGenNiNode_GetSex(Flagged* self)
+{
+    uint8_t lowered = self->flags >> 13;
+    return lowered & 1;
+}
+}   // namespace f4m_1406872e0
+
+// @f4 0x140687380
+// BSFaceGenManager::QLodDistance   bsfacegenmanager.h:168
+namespace f4m_140687390 {
+extern float DAT_143733d10;
+
+float BSFaceGenManager_QLodDistance()
+{
+    return DAT_143733d10;
+}
+}   // namespace f4m_140687390
+
+// @f4 0x140687390
+// BSFaceGenManager::QTalkingLodDistance   bsfacegenmanager.h:169
+namespace f4m_1406873a0 {
+extern float DAT_143733d28;
+
+float BSFaceGenManager_QTalkingLodDistance()
+{
+    return DAT_143733d28;
+}
+}   // namespace f4m_1406873a0
+
+// @f4 0x142a541d0
+// `dynamic initializer for 'BSFaceGenNiNode::ms_RTTI''   bsfacegenninode.cpp:83
+namespace f4m_142a541e0 {
+extern "C" {
+void NiRTTI_ctor(void* a, const char* name, void* c);
+extern uint8_t BSFaceGenNiNode_ms_RTTI;
+extern uint8_t NiNode_ms_RTTI;
+}
+
+// src: string BSFaceGenNiNode; registers this Gamebryo type.
+void RegisterType_BSFaceGenNiNode()
+{
+    NiRTTI_ctor(&BSFaceGenNiNode_ms_RTTI, "BSFaceGenNiNode", &NiNode_ms_RTTI);
+}
+}   // namespace f4m_142a541e0

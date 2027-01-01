@@ -601,56 +601,6 @@ bool PathingRequestClosestGoal::PathBuilder::BuildPathToGoal(PathingRequest& arR
 }
 }   // namespace f4m_14078f380
 
-// @f4 0x140790450
-// BSTArray<BSPathingLocation,BSTArrayHeapAllocator>::Add   bstarray.inl:584
-namespace f4m_140790460 {
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
-extern const void* DAT_142c4a948[];
-extern const void* DAT_142c496c8[];
-
-// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
-struct ArrayAllocatorFunctor {
-    const void* const* vtable;
-    BSTArrayHeapAllocator* allocator;
-};
-
-// The engine's dynamic array.  src: PC_PDB_2019
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t Add(const T& value);
-};
-
-// src: PC_PDB_2019
-class BSPathingLocation {
-public:
-    // src: PC_PDB_2019
-    BSPathingLocation(const BSPathingLocation& other);
-
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-};
-
-// src: PC_PDB_2019 0x140790460
-template <>
-uint32_t BSTArray<BSPathingLocation, BSTArrayHeapAllocator>::Add(const BSPathingLocation& value)
-{
-    ArrayAllocatorFunctor functor;
-    functor.vtable = DAT_142c4a948;
-    functor.allocator = this;
-    uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BSPathingLocation));
-    functor.vtable = DAT_142c496c8;
-    if (index != 0xFFFFFFFF) {
-        new (static_cast<BSPathingLocation*>(data) + index) BSPathingLocation(value);
-    }
-    return index;
-}
-}   // namespace f4m_140790460
-
 // @f4 0x1407907a0
 // BSTDerivedCreator<PathingRequestClosestGoal,BSPathingRequest>::Create   bstcreatefactory.h:110
 namespace f4m_1407907b0 {

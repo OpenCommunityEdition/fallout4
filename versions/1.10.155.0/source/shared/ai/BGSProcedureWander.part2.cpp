@@ -146,19 +146,3 @@ BGSProcedureBase* BSTDerivedCreator_Create()
     return new BGSProcedureWander();
 }
 }   // namespace f4m_140716a80
-
-// @f4 0x142a62320
-// `dynamic initializer for 'iFramesBetweenClosePointRequests''   bgsprocedurewander.cpp:47
-namespace f4m_142a62330 {
-// src: PC_PDB_2019 0x142a62330: iFramesBetweenClosePointRequests. One definition, two functions: its dynamic initializer 0x142a62330 and its atexit
-// destructor 0x142bbc6e0.
-SettingT<INISettingCollection> iFramesBetweenClosePointRequests("iFramesBetweenClosePointRequests:AI", 10);
-}   // namespace f4m_142a62330
-
-// @f4 0x142bbc6d0
-// `dynamic atexit destructor for 'iFramesBetweenClosePointRequests''
-namespace f4m_142bbc6e0 {
-// src: PC_PDB_2019 0x142a62330: iFramesBetweenClosePointRequests. One definition, two functions: its dynamic initializer 0x142a62330 and its atexit
-// destructor 0x142bbc6e0.
-SettingT<INISettingCollection> iFramesBetweenClosePointRequests("iFramesBetweenClosePointRequests:AI", 10);
-}   // namespace f4m_142bbc6e0

@@ -1,7 +1,5 @@
 {
-"1": {
-"??1hkBaseObject@f4m_141df1ad0@@UEAA@XZ": "??1hkpCallbackConstraintMotor@@UEAA@XZ",
-"??_7hkBaseObject@f4m_141df1ad0@@6B@": "??_7hkBaseObject@@6B@",
+"2": {
 "?DAT_142e7aeb8@f4m_141df1a70@@3EA": "??_7hkpCallbackConstraintMotor@@6B@",
 "?DAT_142e7aeb8@f4m_141df1aa0@@3PAEA": "??_7hkpCallbackConstraintMotor@@6B@",
 "?DAT_142e7aeb8@f4m_141df1ac0@@3QBDB": "??_7hkpCallbackConstraintMotor@@6B@",
@@ -20,8 +18,6 @@
 "?getVtablehkpCallbackConstraintMotor_f@f4m_141df1aa0@@YAPEAXXZ": "getVtablehkpCallbackConstraintMotor",
 "?getVtablehkpCallbackConstraintMotor_f@f4m_142b07da0@@YAPEAXXZ": "getVtablehkpCallbackConstraintMotor",
 "?hkClass_ctor@f4m_142b07d10@@YAXPEAXPEBD0I_JH0I0I02HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkEnum_ctor@f4m_141df1ab0@@YAPEAXPEAX@Z": "??0?$hkEnum@W4CallbackType@hkpCallbackConstraintMotor@@I@@QEAA@XZ",
-"?hkMemoryRouter_s_memoryRouter@f4m_141df1af0@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_141df1af0@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkpCallbackConstraintMotorCallbackTypeEnum@f4m_142b07d90@@3_KA": "?hkpCallbackConstraintMotorCallbackTypeEnum@@3PEBVhkClassEnum@@EB",
 "?hkpCallbackConstraintMotorClass_Members_f@f4m_142b07d10@@3PAEA": "hkpCallbackConstraintMotorClass_Members",
 "?hkpCallbackConstraintMotorClass_f@f4m_142b07d10@@3PAEA": "?hkpCallbackConstraintMotorClass@@3VhkClass@@B",
@@ -29,13 +25,10 @@
 "?hkpCallbackConstraintMotorTypeInfo_f@f4m_142b07da0@@3PEBXEB": "?hkpCallbackConstraintMotorTypeInfo@@3VhkTypeInfo@@B",
 "?hkpCallbackConstraintMotor_Default@f4m_142b07d10@@3PAEA": "hkpCallbackConstraintMotor_Default",
 "?hkpCallbackConstraintMotor_ctor@f4m_141df1ac0@@YAPEAUDispatchObject141df1ac0@1@PEAU21@@Z": "??0hkpCallbackConstraintMotor@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hkpCallbackConstraintMotor_op_delete@f4m_141df1af0@@YAXPEAX_K@Z": "??3hkpCallbackConstraintMotor@@SAXPEAX_K@Z",
-"?hkpCallbackConstraintMotor_op_new@f4m_141df1ae0@@YAPEAXPEAX0@Z": "??2hkpCallbackConstraintMotor@@SAPEAX_KPEAX@Z",
 "?hkpLimitedForceConstraintMotorClass@f4m_142b07d10@@3PAEA": "?hkpLimitedForceConstraintMotorClass@@3VhkClass@@B",
 "?init_hkpCallbackConstraintMotorClass@f4m_142b07d10@@YAXXZ": "`dynamic initializer for 'hkpCallbackConstraintMotorClass''",
 "?init_hkpCallbackConstraintMotorClass_Members@f4m_142b07d90@@YAXXZ": "`dynamic initializer for 'hkpCallbackConstraintMotorClass_Members''",
 "?init_hkpCallbackConstraintMotorTypeInfo@f4m_142b07da0@@YAXXZ": "`dynamic initializer for 'hkpCallbackConstraintMotorTypeInfo''",
-"?target_141df1b40@f4m_141df1b40@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkpCallbackConstraintMotor@@UEAAPEAXI@Z",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
 }

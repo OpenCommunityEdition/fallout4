@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?UmbraAABBOverlaps@f4m_14291e940@@YA_NPEBM0@Z": "?intersect@Umbra@@YA_NAEBVAABB@1@0@Z",
 "?UmbraAABB_ComputeOutcode@f4m_14291dac0@@YAHAEBUUmbraAABB@1@AEBUUmbraVec3@1@@Z": "?getClipMask@@YAIAEBVAABB@Umbra@@AEBVVector3@2@@Z",
 "?Umbra_intersect@f4m_14291e200@@YA_NAEBUSphere3@1@AEBUTriangle3@1@@Z": "?intersect@Umbra@@YA_NAEBUSphere@1@AEBUTriangle@1@@Z",

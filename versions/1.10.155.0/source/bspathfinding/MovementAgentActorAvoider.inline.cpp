@@ -1,0 +1,61 @@
+// The inline functions and templates of headers that the original's compiler wrote out for MovementAgentActorAvoider.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#include "bscore/bsscraparray.h"
+#include "bscore/bstarray.h"
+#include "bscore/bstobjectarena.h"
+#include "bspathfinding/bspathingstream.h"
+#include "bspathfinding/bspathingstreamhelper.h"
+#include "bspathfinding/movementagent.h"
+#include "bspathfinding/movementagentactoravoider.h"
+#include "bspathfinding/movementagentactoravoider.local.h"
+#include "bspathfinding/movementavoidancepriority.h"
+#include "bspathfinding/velocityobstacle.h"
+#include "bssystem/bsfixedstring.h"
+#include "bssystem/bstcreatefactory.h"
+#include "bssystem/bstfactory.h"
+
+template bool BSPathingStreamRead::Read<BSTArray<AvoidActorInfo, BSTArrayHeapAllocator>>(BSTArray<AvoidActorInfo, BSTArrayHeapAllocator> &);
+template bool BSPathingStreamRead::Read<MovementAvoidancePriority>(MovementAvoidancePriority &);
+template bool BSPathingStreamRead::ReadEnum<MovementAgentActorAvoider::STATE>(MovementAgentActorAvoider::STATE &);
+template bool BSPathingStreamWrite::Write<BSTArray<AvoidActorInfo, BSTArrayHeapAllocator>>(BSTArray<AvoidActorInfo, BSTArrayHeapAllocator> const &);
+template bool BSPathingStreamWrite::Write<MovementAvoidancePriority>(MovementAvoidancePriority const &);
+template AutoRegisterCreator<MovementAgentActorAvoider, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterCreator(BSFixedString const &);
+template AutoRegisterFactory<BSTDerivedCreator<MovementAgentActorAvoider, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterFactory(BSFixedString const &);
+template AutoRegisterMovementAgentCreator<MovementAgentActorAvoider>::AutoRegisterMovementAgentCreator(BSFixedString const &, unsigned char);
+template BSScrapArray<AvoidActorInfo>::BSScrapArray(unsigned int);
+template BSTArray<AvoidActorInfo, BSScrapArrayAllocator>::BSTArray(unsigned int);
+template BSTArray<AvoidActorInfo, BSTArrayHeapAllocator>::BSTArray<AvoidActorInfo, BSTArrayHeapAllocator>();
+template BSTArrayConstIterator<AvoidActorInfo>::BSTArrayConstIterator(AvoidActorInfo const *);
+template BSTDerivedCreator<MovementAgentActorAvoider, MovementAgent>::BSTDerivedCreator<MovementAgentActorAvoider, MovementAgent>();
+template BSTObjectArena<VelocityObstacle::ObstacleMovingSphere, BSTObjectArenaScrapAlloc, 32>::Page::Page(BSTObjectArena<VelocityObstacle::ObstacleMovingSphere, BSTObjectArenaScrapAlloc, 32>::Page **&);
+template AutoRegisterCreator<MovementAgentActorAvoider, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterCreator<MovementAgentActorAvoider, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>();
+template AutoRegisterFactory<BSTDerivedCreator<MovementAgentActorAvoider, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterFactory<BSTDerivedCreator<MovementAgentActorAvoider, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>();
+template AutoRegisterMovementAgentCreator<MovementAgentActorAvoider>::~AutoRegisterMovementAgentCreator<MovementAgentActorAvoider>();
+template BSTArrayConstIterator<AvoidActorInfo>::~BSTArrayConstIterator<AvoidActorInfo>();
+template BSTDerivedCreator<MovementAgentActorAvoider, MovementAgent>::~BSTDerivedCreator<MovementAgentActorAvoider, MovementAgent>();
+template bool BSTArrayConstIterator<AvoidActorInfo>::operator!=(BSTArrayConstIterator<AvoidActorInfo> const &) const;
+template AvoidActorInfo & BSTArray<AvoidActorInfo, BSScrapArrayAllocator>::operator[](unsigned int);
+template AvoidActorInfo const & BSTArray<AvoidActorInfo, BSScrapArrayAllocator>::operator[](unsigned int) const;
+template AvoidActorInfo & BSTArray<AvoidActorInfo, BSTArrayHeapAllocator>::operator[](unsigned int);
+template AvoidActorInfo const & BSTArray<AvoidActorInfo, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template AvoidActorInfo const & BSTArrayConstIterator<AvoidActorInfo>::operator*() const;
+template BSTArrayConstIterator<AvoidActorInfo> & BSTArrayConstIterator<AvoidActorInfo>::operator++();
+template unsigned int BSTArray<AvoidActorInfo, BSScrapArrayAllocator>::Add(AvoidActorInfo const &);
+template unsigned int BSTArray<AvoidActorInfo, BSTArrayHeapAllocator>::Add(AvoidActorInfo const &);
+template unsigned int BSTArray<AvoidActorInfo, BSScrapArrayAllocator>::AddUninitialized();
+template unsigned int BSTArray<AvoidActorInfo, BSTArrayHeapAllocator>::AddUninitialized();
+template MovementAgent * BSTDerivedCreator<MovementAgentActorAvoider, MovementAgent>::Create() const;
+template void BSTDerivedCreator<MovementAgentActorAvoider, MovementAgent>::Destroy(MovementAgent const *) const;
+template bool BSTArray<AvoidActorInfo, BSScrapArrayAllocator>::InitialReserve(unsigned int);
+template unsigned int BSTArray<AvoidActorInfo, BSScrapArrayAllocator>::QAllocSize() const;
+template unsigned int BSTObjectArena<VelocityObstacle::ObstacleMovingSphere, BSTObjectArenaScrapAlloc, 32>::QSize() const;
+template bool BSPathingStream::Trait<AvoidActorInfo>::Read(BSPathingStreamRead &, AvoidActorInfo &);
+template bool BSPathingStream::Trait<BSTArray<AvoidActorInfo, BSTArrayHeapAllocator>>::Read(BSPathingStreamRead &, BSTArray<AvoidActorInfo, BSTArrayHeapAllocator> &);
+template bool BSPathingStream::Trait<MovementAvoidancePriority>::Read(BSPathingStreamRead &, MovementAvoidancePriority &);
+template void * BSTObjectArena<VelocityObstacle::ObstacleMovingSphere, BSTObjectArenaScrapAlloc, 32>::Reserve();
+template bool BSTArray<AvoidActorInfo, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
+template bool BSPathingStream::Trait<AvoidActorInfo>::Write(BSPathingStreamWrite &, AvoidActorInfo const &);
+template bool BSPathingStream::Trait<BSTArray<AvoidActorInfo, BSTArrayHeapAllocator>>::Write(BSPathingStreamWrite &, BSTArray<AvoidActorInfo, BSTArrayHeapAllocator> const &);
+template bool BSPathingStream::Trait<MovementAvoidancePriority>::Write(BSPathingStreamWrite &, MovementAvoidancePriority const &);
+template BSTArrayConstIterator<AvoidActorInfo> BSTArray<AvoidActorInfo, BSTArrayHeapAllocator>::begin() const;
+template BSTArrayConstIterator<AvoidActorInfo> BSTArray<AvoidActorInfo, BSTArrayHeapAllocator>::end() const;

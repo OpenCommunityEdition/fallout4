@@ -1,14 +1,14 @@
 {
-"1": {
-"?calcBlendWeights@hkbParametricMotionTriangulator@f4m_141a68510@@CAXPEAPEBVhkVector4f@@PEBVhkSimdFloat32@@AEBV3@AEAV3@@Z": "?calcBlendWeights@hkbParametricMotionTriangulator@@CAXPEAPEBVhkVector4f@@PEBVhkSimdFloat32@@AEBV2@AEAV2@@Z",
-"?calcBlendWeights@hkbParametricMotionTriangulator@f4m_141a68a90@@CAXPEAPEBVhkVector4f@@PEBVhkSimdFloat32@@AEBV3@AEAV3@@Z": "?calcBlendWeights@hkbParametricMotionTriangulator@@CAXPEAPEBVhkVector4f@@PEBVhkSimdFloat32@@AEBV2@AEAV2@@Z",
-"?findTriangleIndex@hkbParametricMotionTriangulator@f4m_141a68510@@SAHAEBVhkVector4f@@PEBVhkSimdFloat32@@AEBUhkGeometry@2@AEAV3@@Z": "?findTriangleIndex@hkbParametricMotionTriangulator@@SAHAEBVhkVector4f@@PEBVhkSimdFloat32@@AEBUhkGeometry@@AEAV2@@Z",
-"?projectVertexToLine@hkbParametricMotionTriangulator@f4m_141a68510@@CAMAEBVhkVector4f@@00@Z": "?projectVertexToLine@hkbParametricMotionTriangulator@@CAMAEBVhkVector4f@@00@Z"
-},
 "2": {
 "?findNearestTriangleIndex@hkbParametricMotionTriangulator@f4m_141a688e0@@SAHAEBVhkVector4f@@AEBUhkGeometry@2@PEAV3@@Z": "?findNearestTriangleIndex@hkbParametricMotionTriangulator@@SAHAEBVhkVector4f@@AEBUhkGeometry@@PEAV2@@Z"
 },
 "3": {
 "?projectVertexToLine@hkbParametricMotionTriangulator@f4m_141a68bf0@@CAMAEBVhkVector4f@@00@Z": "?projectVertexToLine@hkbParametricMotionTriangulator@@CAMAEBVhkVector4f@@00@Z"
+},
+"4": {
+"?calcBlendWeights@hkbParametricMotionTriangulator@f4m_141a68510@@CAXPEAPEBVhkVector4f@@PEBVhkSimdFloat32@@AEBV3@AEAV3@@Z": "?calcBlendWeights@hkbParametricMotionTriangulator@@CAXPEAPEBVhkVector4f@@PEBVhkSimdFloat32@@AEBV2@AEAV2@@Z",
+"?calcBlendWeights@hkbParametricMotionTriangulator@f4m_141a68a90@@CAXPEAPEBVhkVector4f@@PEBVhkSimdFloat32@@AEBV3@AEAV3@@Z": "?calcBlendWeights@hkbParametricMotionTriangulator@@CAXPEAPEBVhkVector4f@@PEBVhkSimdFloat32@@AEBV2@AEAV2@@Z",
+"?findTriangleIndex@hkbParametricMotionTriangulator@f4m_141a68510@@SAHAEBVhkVector4f@@PEBVhkSimdFloat32@@AEBUhkGeometry@2@AEAV3@@Z": "?findTriangleIndex@hkbParametricMotionTriangulator@@SAHAEBVhkVector4f@@PEBVhkSimdFloat32@@AEBUhkGeometry@@AEAV2@@Z",
+"?projectVertexToLine@hkbParametricMotionTriangulator@f4m_141a68510@@CAMAEBVhkVector4f@@00@Z": "?projectVertexToLine@hkbParametricMotionTriangulator@@CAMAEBVhkVector4f@@00@Z"
 }
 }

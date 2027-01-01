@@ -1,5 +1,9 @@
 {
-"1": {
+"2": {
+"?NiFrustumPlanes_Set@f4m_141bab550@@YAPEAXPEAX00@Z": "?Set@NiFrustumPlanes@@QEAAXAEBVNiFrustum@@AEBVNiTransform@@@Z",
+"?NiFrustumPlanes_Set_2@f4m_141bab550@@YAPEAXPEAXPEAUObject_141bab550@1@@Z": "?Set@NiFrustumPlanes@@QEAAXAEBVNiCamera@@@Z"
+},
+"3": {
 "??0NiPlane@f4m_141bab570@@QEAA@AEBVNiPoint3@1@0@Z": "??0NiPlane@@QEAA@AEBVNiPoint3@@0@Z",
 "?DAT_142d055b0@f4m_142aeeff0@@3MA": "__real@3f758559",
 "?DAT_142d055b4@f4m_142aeeff0@@3MA": "__real@3f800a31",
@@ -11,9 +15,5 @@
 "DAT_142d055b0": "__real@3f758559",
 "DAT_142d055b4": "__real@3f800a31",
 "ISQRT_FACTOR_f": "ISQRT_FACTOR"
-},
-"2": {
-"?NiFrustumPlanes_Set@f4m_141bab550@@YAPEAXPEAX00@Z": "?Set@NiFrustumPlanes@@QEAAXAEBVNiFrustum@@AEBVNiTransform@@@Z",
-"?NiFrustumPlanes_Set_2@f4m_141bab550@@YAPEAXPEAXPEAUObject_141bab550@1@@Z": "?Set@NiFrustumPlanes@@QEAAXAEBVNiCamera@@@Z"
 }
 }

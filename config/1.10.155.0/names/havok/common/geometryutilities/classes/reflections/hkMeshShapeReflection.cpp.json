@@ -1,6 +1,5 @@
 {
-"1": {
-"??1hkMeshSectionCinfo@f4m_141ac19a0@@QEAA@XZ": "??1hkMeshSectionCinfo@@QEAA@XZ",
+"2": {
 "?DAT_1438414d0@f4m_142aeb0a0@@3_KA": "hkMeshSectionClass_Members+0x10",
 "?DAT_143841598@f4m_142aeb0a0@@3_KA": "hkMeshSectionClass_Members+0xd8",
 "?DAT_143841738@f4m_142aeb010@@3_KA": "hkMeshSectionCinfoClass_Members+0x88",
@@ -14,14 +13,11 @@
 "?hkClass_ctor@f4m_142aeb030@@YAXPEAXPEBDHI_JH0I0I22HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkClass_ctor@f4m_142aeb0c0@@YAXPEAVhkClass@1@PEBDPEBV21@HPEBQEBV21@HPEBVhkClassEnum@1@HPEBVhkClassMember@1@HPEBXPEBVhkCustomAttributes@1@II@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkContainerHeapAllocator_s_alloc@f4m_141ac1900@@3IA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkContainerHeapAllocator_s_alloc@f4m_141ac19a0@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkContainerHeapAllocator_s_alloc@f4m_141ac1a60@@3IA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141ac1a20@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkMemoryRouter_s_memoryRouter@f4m_141ac1a60@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkMeshMaterialClass_f@f4m_142aeaf40@@3PAEA": "?hkMeshMaterialClass@@3VhkClass@@B",
 "?hkMeshSectionCinfoClass_Members_f@f4m_142aeafa0@@3PAEA": "hkMeshSectionCinfoClass_Members",
 "?hkMeshSectionCinfoClass_f@f4m_142aeafa0@@3PAEA": "?hkMeshSectionCinfoClass@@3VhkClass@@B",
-"?hkMeshSectionCinfo_op_delete@f4m_141ac1a20@@YAX_J@Z": "??3hkMeshSectionCinfo@@SAXPEAX_K@Z",
 "?hkMeshSectionCinfo_scalar_deleting_destructor@f4m_141ac1a60@@YAPEAUObject_141ac1a60@1@PEAU21@H@Z": "??_GhkMeshSectionCinfo@@QEAAPEAXI@Z",
 "?hkMeshSectionClass_Members_f@f4m_142aeb030@@3PAEA": "hkMeshSectionClass_Members",
 "?hkMeshSectionClass_f@f4m_142aeb030@@3PAEA": "?hkMeshSectionClass@@3VhkClass@@B",

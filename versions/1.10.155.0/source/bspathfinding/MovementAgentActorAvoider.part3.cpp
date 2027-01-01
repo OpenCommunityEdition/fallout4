@@ -211,11 +211,3 @@ int InitMovementAgentActorAvoiderCreator_142b3d890() {
     return atexit(destroy_autoRegisterMovementAgentActorAvoider);
 }
 }   // namespace f4m_142b3d890
-
-// @f4 0x142c036b0
-// `dynamic atexit destructor for 'fAvoidNodeCostSC''
-namespace f4m_142c036c0 {
-// src: PC_PDB_2019 0x142b3da10: fAvoidNodeCostSC. One definition, two functions: its dynamic initializer 0x142b3da10 and its atexit
-// destructor 0x142c036c0.
-SettingT<INISettingCollection> fAvoidNodeCostSC("fAvoidNodeCost:Pathfinding", 24.0f);
-}   // namespace f4m_142c036c0

@@ -1,24 +1,118 @@
 #include "f4_common.h"
+#include <intrin.h>
+#include <windows.h>
+#include <cstring>
+#include "BSTEventSource.h"
+#include "BSSpinLock.h"
+#include <type_traits>
+#include "BSTArray.h"
+#include <stdint.h>
+#include <string.h>
+#include <new>
+#include <xmmintrin.h>
+#include <Windows.h>
+#include "Setting.h"
 
+// @f4 0x141ca5fb0
+// BSTEventSource<BSTaskManagerTaskCycleComleteEvent>::~BSTEventSource<BSTaskManagerTaskCycleComleteEvent>
+namespace f4m_141ca5fc0 {
+struct ArrayStorage {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+};
 
-// @f4 0x142af43e0
-// `anonymous namespace'::`dynamic initializer for 'fBSTaskTime''   iomanager.cpp:729
-namespace f4m_142af43f0 {
-extern "C" __declspec(thread) uint32_t etMemContextS;
-extern "C" void SettingT_InitCollection();
-extern "C" int atexit_f(void (*fn)());
-extern "C" void __cdecl destroy_fBSTaskTime();
-extern "C" uint8_t DAT_14384dd38[];
-extern "C" void** SettingT_pCollection;
+struct Object {
+    void* vtable;
+    ArrayStorage first;
+    ArrayStorage second;
+    ArrayStorage third;
+};
 
-// Initializes and registers the static INISetting entry.
-// src: reasoned name
-void RegisterINISetting_142af43f0() {
-    uint32_t prev = etMemContextS;
-    etMemContextS = 0x63;
-    SettingT_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_pCollection[0])[1])(SettingT_pCollection, &DAT_14384dd38);
-    etMemContextS = prev;
-    atexit_f(destroy_fBSTaskTime);
+void BSTArrayBase_dtor(BSTArrayBase* base);
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
+
+// Destroys the three arrays of the object, last member first.
+void BSTEventSource_dtor(Object* object) {
+    {
+        ArrayStorage& array = object->third;
+        if (array.allocator.data) {
+            array.allocator.Deallocate();
+            array.base.size = 0;
+        }
+        BSTArrayBase_dtor(&array.base);
+        BSTArrayHeapAllocator_dtor(&array.allocator);
+    }
+
+    {
+        ArrayStorage& array = object->second;
+        if (array.allocator.data) {
+            array.allocator.Deallocate();
+            array.base.size = 0;
+        }
+        BSTArrayBase_dtor(&array.base);
+        BSTArrayHeapAllocator_dtor(&array.allocator);
+    }
+
+    {
+        ArrayStorage& array = object->first;
+        if (array.allocator.data) {
+            array.allocator.Deallocate();
+            array.base.size = 0;
+        }
+        BSTArrayBase_dtor(&array.base);
+        BSTArrayHeapAllocator_dtor(&array.allocator);
+    }
 }
-}   // namespace f4m_142af43f0
+}   // namespace f4m_141ca5fc0
+
+// @f4 0x141ca6050
+// BSTEventSource<enum BSTaskManagerWaitAction>::~BSTEventSource<enum BSTaskManagerWaitAction>
+namespace f4m_141ca6060 {
+struct ArrayStorage {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+};
+
+struct Object {
+    void* vtable;
+    ArrayStorage first;
+    ArrayStorage second;
+    ArrayStorage third;
+};
+
+void BSTArrayBase_dtor(BSTArrayBase* base);
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
+
+// Destroys the three arrays of the object, last member first.
+void BSTEventSource_dtor_2(Object* object) {
+    {
+        ArrayStorage& array = object->third;
+        if (array.allocator.data) {
+            array.allocator.Deallocate();
+            array.base.size = 0;
+        }
+        BSTArrayBase_dtor(&array.base);
+        BSTArrayHeapAllocator_dtor(&array.allocator);
+    }
+
+    {
+        ArrayStorage& array = object->second;
+        if (array.allocator.data) {
+            array.allocator.Deallocate();
+            array.base.size = 0;
+        }
+        BSTArrayBase_dtor(&array.base);
+        BSTArrayHeapAllocator_dtor(&array.allocator);
+    }
+
+    {
+        ArrayStorage& array = object->first;
+        if (array.allocator.data) {
+            array.allocator.Deallocate();
+            array.base.size = 0;
+        }
+        BSTArrayBase_dtor(&array.base);
+        BSTArrayHeapAllocator_dtor(&array.allocator);
+    }
+}
+}   // namespace f4m_141ca6060

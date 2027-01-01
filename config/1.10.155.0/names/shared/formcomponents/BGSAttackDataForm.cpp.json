@@ -1,5 +1,10 @@
 {
-"1": {
+"2": {
+"?AllocateData@BGSAttackDataForm@f4m_140138260@@QEAAXXZ": "?AllocateData@BGSAttackDataForm@@QEAAXXZ",
+"?InitComponent@BGSAttackDataForm@f4m_140138260@@UEAAXPEAVTESForm@2@@Z": "?InitComponent@BGSAttackDataForm@@UEAAXPEAVTESForm@@@Z",
+"?InitItem@BGSAttackDataMap@f4m_140138260@@QEAAXPEAVTESForm@2@@Z": "?InitItem@BGSAttackDataMap@@QEAAXPEAVTESForm@@@Z"
+},
+"3": {
 "??_7BGSAttackDataForm@f4m_1401387a0@@6B@": "??_7BGSAttackDataForm@@6B@",
 "??_7BaseFormComponent@f4m_1401387a0@@6B@": "??_7BaseFormComponent@@6B@",
 "??_R0?AVBGSAttackDataForm@f4m_140138190@@@8": "??_R0?AVBGSAttackDataForm@@@8",
@@ -47,8 +52,6 @@
 "?Movement_Constants_init_fMaxAngleToConsiderForwardC@f4m_1429aa760@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''",
 "?Movement_Constants_init_fSmallAngleS@f4m_1429aa780@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fSmallAngleS''",
 "?Movement_Constants_init_fSmallAngleSpeedS@f4m_1429aa7a0@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''",
-"?NiPointer_op_assign@f4m_140138700@@YAPEAPEAVOwnedRef@1@PEAPEAV21@PEBQEAV21@@Z": "??4?$NiPointer@VBGSAttackDataMap@@@@QEAAAEAV0@AEBV0@@Z",
-"?NiPointer_op_assign_2@f4m_140138740@@YAPEAURefCell42a@1@PEAU21@PEAURefCounted42a@1@@Z": "??4?$NiPointer@VBGSAttackDataMap@@@@QEAAAEAV0@PEAVBGSAttackDataMap@@@Z",
 "?SubgraphDataUtils_init_EmptyIdentifierSC@f4m_1429aa750@@YAXXZ": "SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''",
 "?SubgraphIdentifier_ctor@f4m_1429aa750@@YAXPEAXH@Z": "??0SubgraphIdentifier@@QEAA@_K@Z",
 "?atexit_f@f4m_1429aa6e0@@YAPEAXPEAX@Z": "atexit",
@@ -84,10 +87,5 @@
 "DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
-},
-"2": {
-"?AllocateData@BGSAttackDataForm@f4m_140138260@@QEAAXXZ": "?AllocateData@BGSAttackDataForm@@QEAAXXZ",
-"?InitComponent@BGSAttackDataForm@f4m_140138260@@UEAAXPEAVTESForm@2@@Z": "?InitComponent@BGSAttackDataForm@@UEAAXPEAVTESForm@@@Z",
-"?InitItem@BGSAttackDataMap@f4m_140138260@@QEAAXPEAVTESForm@2@@Z": "?InitItem@BGSAttackDataMap@@QEAAXPEAVTESForm@@@Z"
 }
 }

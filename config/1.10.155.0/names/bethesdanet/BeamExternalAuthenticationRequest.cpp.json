@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "??0BeamAuthenticationRequest@bnet@f4m_1426c3410@@QEAA@PEAX00@Z": "??0BeamAuthenticationRequest@bnet@@IEAA@AEBVGlobalInfo@1@PEBDAEBV?$Callback@V?$UniquePtr@VBeamAuthResult@bnet@@@bnet@@VHttpResponseInfo@2@@1@@Z",
 "??0BeamExternalAuthenticationRequest@bnet@f4m_1426c3410@@QEAA@PEAXAEBUExternalCredentials@2@00@Z": "??0BeamExternalAuthenticationRequest@bnet@@QEAA@AEBVGlobalInfo@1@AEBUExternalAuthInfo@1@W4Platform@1@AEBV?$Callback@V?$UniquePtr@VBeamAuthResult@bnet@@@bnet@@VHttpResponseInfo@2@@1@@Z",
 "??1Base_1426c3570@f4m_1426c3570@@UEAA@XZ": "??1BaseHttpRequest@bnet@@UEAA@XZ",

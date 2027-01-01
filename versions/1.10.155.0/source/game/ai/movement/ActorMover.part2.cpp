@@ -1183,35 +1183,3 @@ bool ActorMover::GetNextTeleportDoorOnLoadedPath(BSPointerHandle<TESObjectREFR, 
     return bResult;
 }
 }   // namespace f4m_140f214a0
-
-// @f4 0x142be4e10
-// `dynamic atexit destructor for 'fINICombatTurnSpeedScale''
-namespace f4m_142be4e20 {
-// src: PC_PDB_2019 0x142aae180: fINICombatTurnSpeedScale. One definition, two functions: its dynamic initializer 0x142aae180 and its atexit
-// destructor 0x142be4e20.
-SettingT<INISettingCollection> fINICombatTurnSpeedScale("fAICombatTurnSpeedScale:Pathfinding", 2.5f);
-}   // namespace f4m_142be4e20
-
-// @f4 0x142be4e50
-// `dynamic atexit destructor for 'fINITurnSpeedScale''
-namespace f4m_142be4e60 {
-// src: PC_PDB_2019 0x142aae1f0: fINITurnSpeedScale. One definition, two functions: its dynamic initializer 0x142aae1f0 and its atexit
-// destructor 0x142be4e60.
-SettingT<INISettingCollection> fINITurnSpeedScale("fAITurnSpeedScale:Pathfinding", 1.5f);
-}   // namespace f4m_142be4e60
-
-// @f4 0x142be4e90
-// `dynamic atexit destructor for 'fPathPointTurningSpeed''
-namespace f4m_142be4ea0 {
-// src: PC_PDB_2019 0x142aae2a0: fPathPointTurningSpeed. One definition, two functions: its dynamic initializer 0x142aae2a0 and its atexit
-// destructor 0x142be4ea0.
-SettingT<GameSettingCollection> fPathPointTurningSpeed("fPathPointTurningSpeed", 10.0f);
-}   // namespace f4m_142be4ea0
-
-// @f4 0x142be4ed0
-// `dynamic atexit destructor for 'fPathPointZDistanceAllowance''
-namespace f4m_142be4ee0 {
-// src: PC_PDB_2019 0x142aae310: fPathPointZDistanceAllowance. One definition, two functions: its dynamic initializer 0x142aae310 and its atexit
-// destructor 0x142be4ee0.
-SettingT<GameSettingCollection> fPathPointZDistanceAllowance("fPathPointZDistanceAllowance", 10.0f);
-}   // namespace f4m_142be4ee0

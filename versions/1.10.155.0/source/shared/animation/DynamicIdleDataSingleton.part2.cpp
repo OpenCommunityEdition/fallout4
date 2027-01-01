@@ -4,42 +4,6 @@
 #include <intrin.h>
 #include "BSTArray.h"
 
-// @f4 0x1400382a0
-// BSTArray<DynamicIdleDataSingletonHelper::FileInfo,BSTArrayHeapAllocator>::ConstructItems<DynamicIdleDataSingletonHelper::FileInfo const &>   bstarray.inl:1352
-namespace f4m_1400382a0 {
-// BSTArray_ConstructItems: fills a run of slots of an array of string pairs with copies of one pair, building each copy in
-// place. BSFixedString's copy constructor is bound by name; the pair and the array are private stand-ins in own
-// words.
-
-class BSFixedString  // src: symbol map
-{
-public:
-    BSFixedString(const BSFixedString& other);
-
-    const char* data;
-};
-
-struct StringPair
-{
-    BSFixedString first;
-    BSFixedString second;
-};
-
-struct StringPairArray
-{
-    void BSTArray_ConstructItems(uint32_t start, uint32_t count, const StringPair& value);
-
-    StringPair* entries;
-};
-
-void StringPairArray::BSTArray_ConstructItems(uint32_t start, uint32_t count, const StringPair& value)
-{
-    StringPair* slot = entries + start;
-    for (uint32_t i = 0; i < count; ++i)
-        new (&slot[i]) StringPair(value);
-}
-}   // namespace f4m_1400382a0
-
 // @f4 0x140038300
 // BSResource::EntryDBBase<BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTraits> > >::DirectoryForEachStream<<lambda_b2734f835c468cebb533b29b4437f3ef> >   bsresourceentrydb.h:1029
 namespace f4m_140038300 {
@@ -460,15 +424,6 @@ DynamicIdleDataSingletonHelper::~DynamicIdleDataSingletonHelper()
     DirectoryToFileLookup.ClearAndDelete();
 }
 }   // namespace f4m_140039320
-
-// @f4 0x14003a230
-// BSTArray<DynamicIdleDataSingletonHelper::FileInfo,BSTArrayHeapAllocator>::DestructItems   bstarray.inl:1452
-namespace f4m_14003a230 {
-struct BSFixedString { ~BSFixedString(); void* data; };
-struct StringPair_14003a230 { BSFixedString key; BSFixedString value; };
-struct StringPairArray_14003a230 { StringPair_14003a230* data; void DestroyRange(uint32_t index, uint32_t count); };
-void StringPairArray_14003a230::DestroyRange(uint32_t index, uint32_t count) { StringPair_14003a230* p = data + index; for (uint32_t i = 0; i < count; i++) p[i].~StringPair_14003a230(); }
-}   // namespace f4m_14003a230
 
 // @f4 0x14003a3c0
 // DynamicIdleDataSingletonHelper::GetFilePath   dynamicidledatasingleton.cpp:115

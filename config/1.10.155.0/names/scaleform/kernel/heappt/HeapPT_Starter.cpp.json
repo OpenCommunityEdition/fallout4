@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?HeapPT_Granulator_Alloc@f4m_14241d550@@YAXXZ": "?Alloc@Granulator@HeapPT@Scaleform@@QEAAPEAX_K0@Z",
 "?HeapPT_Granulator_Free@f4m_14241d560@@YAXXZ": "?Free@Granulator@HeapPT@Scaleform@@QEAA_NPEAX_K1@Z",
 "?HeapPT_Granulator_VisitMem@f4m_14241d570@@YA_K_K0II@Z": "?VisitMem@Granulator@HeapPT@Scaleform@@QEBAXPEAVMemVisitor@Heap@3@W4Category@453@1@Z",

@@ -280,11 +280,3 @@ HUDComponentBase::HUDComponentBase(const Scaleform::GFx::Value& value, const cha
 {
 }
 }   // namespace f4m_140a22a70
-
-// @f4 0x142bc8450
-// `dynamic atexit destructor for 'fDefaultFadePerSecond''
-namespace f4m_142bc8460 {
-// src: PC_PDB_2019 0x142a78f50: fDefaultFadePerSecond. One definition, two functions: its dynamic initializer 0x142a78f50 and its atexit
-// destructor 0x142bc8460.
-SettingT<INISettingCollection> fDefaultFadePerSecond("fDefaultFadePerSecond:Interface", 1000.0f);
-}   // namespace f4m_142bc8460

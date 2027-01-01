@@ -1,5 +1,23 @@
 {
-"1": {
+"2": {
+"?Update@MagicLight@f4m_140c6a410@@QEAAXM@Z": "?Update@MagicLight@@QEAAXM@Z",
+"?Update@TESObjectLIGH@f4m_140c6a410@@QEAAXAEBUREFR_LIGHT@2@PEAVTESObjectREFR@2@M@Z": "?Update@TESObjectLIGH@@QEAAXAEBUREFR_LIGHT@@PEAVTESObjectREFR@@M@Z"
+},
+"3": {
+"??0NiPointLight@f4m_140c6a630@@QEAA@XZ": "??0NiPointLight@@QEAA@XZ",
+"??_R0?AVTESForm@f4m_140c6a630@@@8": "??_R0?AVTESForm@@@8",
+"??_R0?AVTESObjectLIGH@f4m_140c6a630@@@8": "??_R0?AVTESObjectLIGH@@@8",
+"?BSShaderManager_St@f4m_140c6a630@@3PEAVShadowSceneNode@1@EA": "?St@BSShaderManager@@0UState@1@A",
+"?DAT_1438cc980@f4m_140c6a630@@3VMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_140c6a630@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?Init@MagicLight@f4m_140c6a630@@AEAAXIPEAVNiAVObject@2@@Z": "?Init@MagicLight@@AEAAXIPEAVNiAVObject@@@Z",
+"?MemoryManager_Allocate@f4m_140c6a630@@YAPEAXPEAVMemoryManager@1@_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?MemoryManager_UpdateInitState@f4m_140c6a630@@YAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?ShadowSceneNode_AddLight@f4m_140c6a630@@YAPEAVBSLight@1@PEAVShadowSceneNode@1@PEAVNiLight@1@_N@Z": "?AddLight@ShadowSceneNode@@QEAAPEAVBSLight@@PEAVNiLight@@_N@Z",
+"?TESForm_GetFormByNumericID@f4m_140c6a630@@YAPEAVTESForm@1@I@Z": "?GetFormByNumericID@TESForm@@SAPEAV1@I@Z",
+"?etMemContextS@f4m_140c6a630@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+},
+"4": {
 "??0MagicLight_140c6a290@f4m_140c6a290@@QEAA@IPEAUNiAVObject_140c6a290@1@@Z": "??0MagicLight@@QEAA@IPEAVNiAVObject@@@Z",
 "?BSPointerHandleManager_HandleManagerLock@f4m_142a96d10@@3PAEA": "?HandleManagerLock@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1VBSReadWriteLock@@A",
 "?BSReadWriteLock_ctor@f4m_142a96d10@@YAXPEAX@Z": "??0BSReadWriteLock@@QEAA@XZ",
@@ -51,23 +69,5 @@
 "?lambda_ff080bf8_op_call@f4m_140c6a8e0@@YA_NPEAIPEAPEAX@Z": "<lambda_ff080bf82c63369d052983965edd5357>::operator()",
 "MagicLight_Transfer": "?Transfer@MagicLight@@QEAAXPEAVTESObjectREFR@@@Z",
 "MagicLight_Transfer_2": "?Transfer@MagicLight@@QEAAXPEAVNiAVObject@@@Z"
-},
-"2": {
-"?Update@MagicLight@f4m_140c6a410@@QEAAXM@Z": "?Update@MagicLight@@QEAAXM@Z",
-"?Update@TESObjectLIGH@f4m_140c6a410@@QEAAXAEBUREFR_LIGHT@2@PEAVTESObjectREFR@2@M@Z": "?Update@TESObjectLIGH@@QEAAXAEBUREFR_LIGHT@@PEAVTESObjectREFR@@M@Z"
-},
-"3": {
-"??0NiPointLight@f4m_140c6a630@@QEAA@XZ": "??0NiPointLight@@QEAA@XZ",
-"??_R0?AVTESForm@f4m_140c6a630@@@8": "??_R0?AVTESForm@@@8",
-"??_R0?AVTESObjectLIGH@f4m_140c6a630@@@8": "??_R0?AVTESObjectLIGH@@@8",
-"?BSShaderManager_St@f4m_140c6a630@@3PEAVShadowSceneNode@1@EA": "?St@BSShaderManager@@0UState@1@A",
-"?DAT_1438cc980@f4m_140c6a630@@3VMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_140c6a630@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?Init@MagicLight@f4m_140c6a630@@AEAAXIPEAVNiAVObject@2@@Z": "?Init@MagicLight@@AEAAXIPEAVNiAVObject@@@Z",
-"?MemoryManager_Allocate@f4m_140c6a630@@YAPEAXPEAVMemoryManager@1@_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?MemoryManager_UpdateInitState@f4m_140c6a630@@YAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?ShadowSceneNode_AddLight@f4m_140c6a630@@YAPEAVBSLight@1@PEAVShadowSceneNode@1@PEAVNiLight@1@_N@Z": "?AddLight@ShadowSceneNode@@QEAAPEAVBSLight@@PEAVNiLight@@_N@Z",
-"?TESForm_GetFormByNumericID@f4m_140c6a630@@YAPEAVTESForm@1@I@Z": "?GetFormByNumericID@TESForm@@SAPEAV1@I@Z",
-"?etMemContextS@f4m_140c6a630@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 }
 }

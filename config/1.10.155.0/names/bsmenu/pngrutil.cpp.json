@@ -1,5 +1,8 @@
 {
-"1": {
+"2": {
+"png_handle_pHYs_f": "png_handle_pHYs"
+},
+"4": {
 "?DAT_14247a890@f4m_14247aba0@@3EA": "_sub_14247A890",
 "?DAT_14247a8e0@f4m_14247aba0@@3EA": "_sub_14247A8E0",
 "?DAT_14247a920@f4m_14247aba0@@3EA": "_sub_14247A920",
@@ -24,8 +27,5 @@
 "?png_set_sBIT@f4m_14247b790@@YAXPEAX0PEBX@Z": "png_set_sBIT",
 "?png_warning_f@f4m_14247b570@@YAXPEAUpng_struct@1@PEBD@Z": "png_warning",
 "?png_warning_f@f4m_14247b790@@YAXPEAUPngReadState@1@PEBD@Z": "png_warning"
-},
-"2": {
-"png_handle_pHYs_f": "png_handle_pHYs"
 }
 }

@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?bnet_TomCryptLibrary_Initialize@f4m_1425fbb00@@YAXXZ": "?Initialize@TomCryptLibrary@bnet@@SAXXZ",
 "?bnet_TomCryptLibrary_Terminate@f4m_1425fbb20@@YAXXZ": "?Terminate@TomCryptLibrary@bnet@@SAXXZ",
 "?bnet_TomCryptLibrary_s_indexSha1@f4m_1425fbb00@@3HA": "?s_indexSha1@TomCryptLibrary@bnet@@0HA",

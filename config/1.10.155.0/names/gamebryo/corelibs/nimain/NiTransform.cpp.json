@@ -1,5 +1,12 @@
 {
-"1": {
+"2": {
+"?IsIdentity@NiTransform@f4m_141b8fea0@@QEBA_NXZ": "?IsIdentity@NiTransform@@QEBA_NXZ",
+"NiMatrix3_IDENTITY": "?IDENTITY@NiMatrix3@@2V1@B",
+"NiMatrix3_op_equals": "??8NiMatrix3@@QEBA_NAEBV0@@Z",
+"NiPoint3_ZERO": "?ZERO@NiPoint3@@2V1@B",
+"NiTransform_op_differs": "??9NiTransform@@QEBA_NAEBV0@@Z"
+},
+"3": {
 "?DAT_142c4c7e0@f4m_142aee8f0@@3T__m128@@A": "__xmm@00000000000000003f80000000000000",
 "?DAT_142c66a90@f4m_142aee8f0@@3T__m128@@A": "__xmm@000000003f8000000000000000000000",
 "?DAT_142c68f30@f4m_142aee8f0@@3T__m128@@A": "__xmm@0000000000000000000000003f800000",
@@ -33,12 +40,5 @@
 "NiMatrix3_SaveBinary": "?SaveBinary@NiMatrix3@@QEAAXAEAVNiStream@@@Z",
 "NiPoint3_SaveBinary": "?SaveBinary@NiPoint3@@QEBAXAEAVNiStream@@@Z",
 "NiTransform_SaveBinary": "?SaveBinary@NiTransform@@QEAAXAEAVNiStream@@@Z"
-},
-"2": {
-"?IsIdentity@NiTransform@f4m_141b8fea0@@QEBA_NXZ": "?IsIdentity@NiTransform@@QEBA_NXZ",
-"NiMatrix3_IDENTITY": "?IDENTITY@NiMatrix3@@2V1@B",
-"NiMatrix3_op_equals": "??8NiMatrix3@@QEBA_NAEBV0@@Z",
-"NiPoint3_ZERO": "?ZERO@NiPoint3@@2V1@B",
-"NiTransform_op_differs": "??9NiTransform@@QEBA_NAEBV0@@Z"
 }
 }

@@ -1,10 +1,4 @@
 {
-"1": {
-"?DebuggerWasPresent@f4m_142937370@@3HA": "DebuggerWasPresent",
-"?raise_securityfailure@f4m_142937370@@YAXPEAU_EXCEPTION_POINTERS@@@Z": "__raise_securityfailure",
-"?report_rangecheckfailure@f4m_142937490@@YAPEAXUValue@1@@Z": "__report_rangecheckfailure",
-"?report_securityfailure@f4m_142937490@@YAPEAX_K@Z": "__report_securityfailure"
-},
 "3": {
 "?DAT_1467347f4@f4m_1429373bc@@3IA": "GS_ExceptionRecord+0x4",
 "?DAT_146734800@f4m_1429373bc@@3_KA": "GS_ExceptionRecord+0x10",
@@ -19,5 +13,11 @@
 "?raise_securityfailure@f4m_1429373bc@@YAXPEAX@Z": "__raise_securityfailure",
 "?report_gsfailure@f4m_1429373bc@@YAX_K@Z": "__report_gsfailure",
 "?security_cookie_complement@f4m_1429373bc@@3_KA": "__security_cookie_complement"
+},
+"5": {
+"?DebuggerWasPresent@f4m_142937370@@3HA": "DebuggerWasPresent",
+"?raise_securityfailure@f4m_142937370@@YAXPEAU_EXCEPTION_POINTERS@@@Z": "__raise_securityfailure",
+"?report_rangecheckfailure@f4m_142937490@@YAPEAXUValue@1@@Z": "__report_rangecheckfailure",
+"?report_securityfailure@f4m_142937490@@YAPEAX_K@Z": "__report_securityfailure"
 }
 }

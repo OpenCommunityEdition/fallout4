@@ -1,5 +1,8 @@
 {
-"1": {
+"2": {
+"?destroy_MaxKeyValue@f4m_142c0aea0@@YAXXZ": "`dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSTextureDB::DBTraits> >,1024>::MaxKeyValue''"
+},
+"3": {
 "?BSDistantTreeShader_GetTechniqueID@f4m_142889c00@@YAHH@Z": "?GetTechniqueID@BSDistantTreeShader@@SAII@Z",
 "?BSDistantTreeShader_GetTechniqueName@f4m_142889bc0@@YAXPEAXI0I@Z": "?GetTechniqueName@BSDistantTreeShader@@UEAAXIPEADI@Z",
 "?BSDistantTreeShader_RestoreTechnique@f4m_142889430@@YAXXZ": "?RestoreTechnique@BSDistantTreeShader@@UEAAXI@Z",
@@ -50,8 +53,5 @@
 "BSShader_ctor": "??0BSShader@@QEAA@PEBD@Z",
 "DAT_143099aa8": "??_7BSDistantTreeShader@@6BNiRefObject@@@",
 "DAT_143099b18": "??_7BSDistantTreeShader@@6BBSReloadShaderI@@@"
-},
-"2": {
-"?destroy_MaxKeyValue@f4m_142c0aea0@@YAXXZ": "`dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSTextureDB::DBTraits> >,1024>::MaxKeyValue''"
 }
 }

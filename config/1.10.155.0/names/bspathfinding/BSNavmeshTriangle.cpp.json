@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?BSNavmeshTriangle_Read@f4m_14250fcd0@@YAXPEAULoadedEntry@1@PEAULoadStream@1@@Z": "?Read@BSNavmeshTriangle@@QEAAXAEAVBSPathingStreamRead@@@Z",
 "?BSNavmeshTriangle_Write@Data_14250fc20@f4m_14250fc20@@QEAAXPEAUStream_14250fc20@2@@Z": "?Write@BSNavmeshTriangle@@QEBAXAEAVBSPathingStreamWrite@@@Z",
 "?BSNavmeshTriangle_fMinHeightS@f4m_14250fcd0@@3MA": "?fMinHeightS@BSNavmeshTriangle@@2MA",

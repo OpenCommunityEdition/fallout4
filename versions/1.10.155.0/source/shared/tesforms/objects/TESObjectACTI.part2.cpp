@@ -730,58 +730,6 @@ bool TESFile_GetChunkDataStructStream(SaveSource_14032a270* a_source, void* a_ta
 }
 }   // namespace f4m_14032a270
 
-// @f4 0x14032b2f0
-// ConcreteObjectFormFactory<TESObjectACTI,27,0,3>::ConcreteObjectFormFactory<TESObjectACTI,27,0,3>   tesform.h:231
-namespace f4m_14032b300 {
-// The constructor of ConcreteObjectFormFactory<TESObjectACTI, 27, 0, 3>: its ConcreteFormFactory part stores the name
-// and registers the factory for form type 27 (0x1b); then it sets its own vtable.  src: RTTI (the vtables it stores)
-
-class TESObjectACTI;  // src: RTTI
-
-// The base of every form factory: holds the factory's name.  src: RTTI (IFormFactory)
-class __declspec(novtable) IFormFactory_14032b300 {
-public:
-    IFormFactory_14032b300(const char* a_name) : name(a_name) {}
-    virtual ~IFormFactory_14032b300();
-
-    const char* name;  // 08
-};
-
-void IFormFactory_RegisterFormFactory(uint8_t a_formType, IFormFactory_14032b300* a_factory);  // registers the factory for a form type
-
-// The factory for one form class and its form type.  src: RTTI
-template <class T, uint32_t FORM_TYPE>
-class ConcreteFormFactory : public IFormFactory_14032b300 {
-public:
-    ConcreteFormFactory(const char* a_name) : IFormFactory_14032b300(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
-    virtual ~ConcreteFormFactory();
-};
-
-// A form factory for object forms.  src: RTTI
-template <class T, uint32_t FORM_TYPE, uint32_t A, uint32_t B>
-class ConcreteObjectFormFactory : public ConcreteFormFactory<T, FORM_TYPE> {
-public:
-    ConcreteObjectFormFactory(const char* a_name);
-    virtual ~ConcreteObjectFormFactory();
-};
-
-template <class T, uint32_t FORM_TYPE, uint32_t A, uint32_t B>
-ConcreteObjectFormFactory<T, FORM_TYPE, A, B>::ConcreteObjectFormFactory(const char* a_name)
-    : ConcreteFormFactory<T, FORM_TYPE>(a_name)
-{
-}
-
-template ConcreteObjectFormFactory<TESObjectACTI, 27, 0, 3>::ConcreteObjectFormFactory(const char* a_name);
-}   // namespace f4m_14032b300
-
-// @f4 0x1429c4d80
-// `dynamic initializer for 'sWaterName''   tesobjectacti.cpp:48
-namespace f4m_1429c4d90 {
-// src: PC_PDB_2019 0x1429c4d90: sWaterName. One definition, two functions: its dynamic initializer 0x1429c4d90 and its atexit
-// destructor 0x142b648c0.
-SettingT<GameSettingCollection> sWaterName("sWaterName", "Water");
-}   // namespace f4m_1429c4d90
-
 // @f4 0x142b64880
 // `anonymous namespace'::`dynamic atexit destructor for 'sActivatorFactory''
 namespace f4m_142b64890 {
@@ -823,11 +771,3 @@ void destroy_sActivatorFactory()
     sActivatorFactory_f.ConcreteFormFactory<TESObjectACTI, 27>::~ConcreteFormFactory();
 }
 }   // namespace f4m_142b64890
-
-// @f4 0x142b648b0
-// `dynamic atexit destructor for 'sWaterName''
-namespace f4m_142b648c0 {
-// src: PC_PDB_2019 0x1429c4d90: sWaterName. One definition, two functions: its dynamic initializer 0x1429c4d90 and its atexit
-// destructor 0x142b648c0.
-SettingT<GameSettingCollection> sWaterName("sWaterName", "Water");
-}   // namespace f4m_142b648c0

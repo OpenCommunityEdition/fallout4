@@ -1,5 +1,19 @@
 {
-"1": {
+"2": {
+"?BSShaderManager_SetFOV@f4m_14083d820@@YAXM@Z": "?SetFOV@BSShaderManager@@SAXM@Z",
+"?BSShaderUtil_SetCameraFOV@f4m_14083d820@@YAXPEAXMII_N@Z": "?SetCameraFOV@BSShaderUtil@@SAXPEAVBSSceneGraph@@M_NPEAVNiCamera@@1@Z",
+"?DAT_1458ceb28@f4m_14083d820@@3PEAUCameraSettings@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPlayerCamera@@U?$BSTSingletonSDMOpStaticBuffer@VPlayerCamera@@@@@@@@CAAEAPEAVPlayerCamera@@XZ@4PEAV3@EA",
+"?Main_spWorldRoot@f4m_14083d820@@3PEAXEA": "?spWorldRoot@Main@@1V?$NiPointer@VSceneGraph@@@@A",
+"?MovementUtils_ComputeHeadingFromVector@f4m_14083d820@@YAMPEBUPoint@1@@Z": "?ComputeHeadingFromVector@MovementUtils@@YAMAEBVNiPoint3@@@Z",
+"?MovementUtils_ComputeHeadingOffsetBetweenVectors@f4m_14083d820@@YAMPEBUPoint@1@0@Z": "?ComputeHeadingOffsetBetweenVectors@MovementUtils@@YAMAEBVNiPoint3@@0@Z",
+"?MovementUtils_ComputePitchFromVector@f4m_14083d820@@YAMPEBUPoint@1@@Z": "?ComputePitchFromVector@MovementUtils@@YAMAEBVNiPoint3@@@Z",
+"?MovementUtils_ComputePitchOffsetBetweenVectors@f4m_14083d820@@YAMPEBUPoint@1@0@Z": "?ComputePitchOffsetBetweenVectors@MovementUtils@@YAMAEBVNiPoint3@@0@Z",
+"?NiAVObject_Update@f4m_14083d820@@YAXPEAUCameraNode@1@PEAUUpdateData@1@@Z": "?Update@NiAVObject@@QEAAXAEAVNiUpdateData@@@Z",
+"?NiMatrix3_FromEulerAnglesZXY@f4m_14083d820@@YAXPEAUMatrix@1@MMM@Z": "?FromEulerAnglesZXY@NiMatrix3@@QEAAXMMM@Z",
+"?VATSCamera_BaseCamera_Update@Camera@f4m_14083d820@@QEAAXM@Z": "?Update@BaseCamera@VATSCamera@@QEAAXM@Z",
+"?VATSCamera_BaseState_Update@f4m_14083d820@@YAXPEAUCameraState@1@PEAUView@1@@Z": "?Update@BaseState@VATSCamera@@QEAAXAEAUStateOutput@2@@Z"
+},
+"3": {
 "??0BaseCamera@VATSCamera@f4m_14083def0@@IEAA@XZ": "??0BaseCamera@VATSCamera@@IEAA@XZ",
 "??1ActorLookCameraState@VATSCamera@f4m_14083e0a0@@UEAA@XZ": "??1ActorLookCameraState@VATSCamera@@UEAA@XZ",
 "??1BaseState@VATSCamera@f4m_14083e0a0@@UEAA@XZ": "??1BaseState@VATSCamera@@UEAA@XZ",
@@ -58,19 +72,5 @@
 "?fSmallAngleSpeedS_f@f4m_142a6f700@@3MA": "fSmallAngleSpeedS",
 "?init_DEG_15@f4m_142a6f680@@YAXXZ": "`dynamic initializer for 'DEG_15''",
 "?init_DEG_1@f4m_142a6f6a0@@YAXXZ": "`dynamic initializer for 'DEG_1''"
-},
-"2": {
-"?BSShaderManager_SetFOV@f4m_14083d820@@YAXM@Z": "?SetFOV@BSShaderManager@@SAXM@Z",
-"?BSShaderUtil_SetCameraFOV@f4m_14083d820@@YAXPEAXMII_N@Z": "?SetCameraFOV@BSShaderUtil@@SAXPEAVBSSceneGraph@@M_NPEAVNiCamera@@1@Z",
-"?DAT_1458ceb28@f4m_14083d820@@3PEAUCameraSettings@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPlayerCamera@@U?$BSTSingletonSDMOpStaticBuffer@VPlayerCamera@@@@@@@@CAAEAPEAVPlayerCamera@@XZ@4PEAV3@EA",
-"?Main_spWorldRoot@f4m_14083d820@@3PEAXEA": "?spWorldRoot@Main@@1V?$NiPointer@VSceneGraph@@@@A",
-"?MovementUtils_ComputeHeadingFromVector@f4m_14083d820@@YAMPEBUPoint@1@@Z": "?ComputeHeadingFromVector@MovementUtils@@YAMAEBVNiPoint3@@@Z",
-"?MovementUtils_ComputeHeadingOffsetBetweenVectors@f4m_14083d820@@YAMPEBUPoint@1@0@Z": "?ComputeHeadingOffsetBetweenVectors@MovementUtils@@YAMAEBVNiPoint3@@0@Z",
-"?MovementUtils_ComputePitchFromVector@f4m_14083d820@@YAMPEBUPoint@1@@Z": "?ComputePitchFromVector@MovementUtils@@YAMAEBVNiPoint3@@@Z",
-"?MovementUtils_ComputePitchOffsetBetweenVectors@f4m_14083d820@@YAMPEBUPoint@1@0@Z": "?ComputePitchOffsetBetweenVectors@MovementUtils@@YAMAEBVNiPoint3@@0@Z",
-"?NiAVObject_Update@f4m_14083d820@@YAXPEAUCameraNode@1@PEAUUpdateData@1@@Z": "?Update@NiAVObject@@QEAAXAEAVNiUpdateData@@@Z",
-"?NiMatrix3_FromEulerAnglesZXY@f4m_14083d820@@YAXPEAUMatrix@1@MMM@Z": "?FromEulerAnglesZXY@NiMatrix3@@QEAAXMMM@Z",
-"?VATSCamera_BaseCamera_Update@Camera@f4m_14083d820@@QEAAXM@Z": "?Update@BaseCamera@VATSCamera@@QEAAXM@Z",
-"?VATSCamera_BaseState_Update@f4m_14083d820@@YAXPEAUCameraState@1@PEAUView@1@@Z": "?Update@BaseState@VATSCamera@@QEAAXAEAUStateOutput@2@@Z"
 }
 }

@@ -1,5 +1,16 @@
 {
-"1": {
+"2": {
+"?NiPSysFieldModifier_IsEqual@f4m_141c80520@@YA_NPEAUNiPSysFieldModifier@1@0@Z": "?IsEqual@NiPSysFieldModifier@@UEAA_NPEAVNiObject@@@Z",
+"?NiPSysModifier_IsEqual@f4m_141c80520@@YA_NPEAUNiPSysFieldModifier@1@0@Z": "?IsEqual@NiPSysModifier@@UEAA_NPEAVNiObject@@@Z",
+"?init_ISQRT_ADDITIVE_CONSTANT@f4m_142af4100@@YAXXZ": "`dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''",
+"?init_ISQRT_FACTOR@f4m_142af4120@@YAXXZ": "`dynamic initializer for 'ISQRT_FACTOR''",
+"DAT_142c5d278": "__real@bf000000",
+"DAT_142d055b0": "__real@3f758559",
+"DAT_142d055b4": "__real@3f800a31",
+"ISQRT_ADDITIVE_CONSTANT_f": "ISQRT_ADDITIVE_CONSTANT",
+"ISQRT_FACTOR_f": "ISQRT_FACTOR"
+},
+"3": {
 "??_7NiPSysFieldModifier@f4m_141c805c0@@6B@": "??_7NiPSysFieldModifier@@6B@",
 "?BSCRC32_GenerateCRC@f4m_141c80650@@YAXPEAI_KI@Z": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
 "?BSFixedString_ctor@f4m_141c805c0@@YAPEAUFixedString@1@PEAU21@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
@@ -7,7 +18,6 @@
 "?DAT_142e2d4e8@f4m_141c80760@@3PAPEAXA": "??_7NiPSysFieldModifier@@6B@",
 "?DAT_1438cc980@f4m_141c807a0@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_141c807a0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?GetRTTI@NiPSysFieldModifier@f4m_141c80800@@UEBAPEBUNiRTTI@2@XZ": "?GetRTTI@NiPSysFieldModifier@@UEBAPEBVNiRTTI@@XZ",
 "?MemoryManager_Deallocate@f4m_141c807a0@@YAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_141c807a0@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiPSysFieldModifier_CopyMembers@f4m_141c802f0@@YAXPEAUObject@1@PEAUArg1@1@@Z": "?CopyMembers@NiPSysFieldModifier@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
@@ -17,7 +27,6 @@
 "?NiPSysFieldModifier_RegisterStreamables@f4m_141c80450@@YAXXZ": "?RegisterStreamables@NiPSysFieldModifier@@UEAA_NAEAVNiStream@@@Z",
 "?NiPSysFieldModifier_ctor@NiPSysFieldModifier@f4m_141c805c0@@QEAAPEAV12@PEBDPEAUSceneObject@2@MM_NM@Z": "??0NiPSysFieldModifier@@QEAA@PEBDPEAVNiAVObject@@MM_NM@Z",
 "?NiPSysFieldModifier_ctor_2@f4m_141c80760@@YAPEAUObject@1@PEAU21@@Z": "??0NiPSysFieldModifier@@IEAA@XZ",
-"?NiPSysFieldModifier_ms_RTTI@f4m_141c80800@@3UNiRTTI@1@B": "?ms_RTTI@NiPSysFieldModifier@@2VNiRTTI@@B",
 "?NiPSysFieldModifier_ms_RTTI@f4m_142af40e0@@3UTypeRegistration@1@A": "?ms_RTTI@NiPSysFieldModifier@@2VNiRTTI@@B",
 "?NiPSysFieldModifier_scalar_deleting_destructor@f4m_141c807a0@@YAPEAXPEAXH@Z": "??_ENiPSysFieldModifier@@UEAAPEAXI@Z",
 "?NiPSysModifier_CopyMembers@f4m_141c802f0@@YAXXZ": "?CopyMembers@NiPSysModifier@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
@@ -35,16 +44,5 @@
 "?NiStream_ReadLinkID@f4m_141c80340@@YAXPEAUNiStream@1@@Z": "?ReadLinkID@NiStream@@QEAAXXZ",
 "?SaveBinary_141c80460@NiPSysFieldModifier@f4m_141c80460@@QEAAXPEAVNiStream@2@@Z": "?SaveBinary@NiPSysFieldModifier@@UEAAXAEAVNiStream@@@Z",
 "?init_ms_RTTI@f4m_142af40e0@@YAXXZ": "`dynamic initializer for 'NiPSysFieldModifier::ms_RTTI''"
-},
-"2": {
-"?NiPSysFieldModifier_IsEqual@f4m_141c80520@@YA_NPEAUNiPSysFieldModifier@1@0@Z": "?IsEqual@NiPSysFieldModifier@@UEAA_NPEAVNiObject@@@Z",
-"?NiPSysModifier_IsEqual@f4m_141c80520@@YA_NPEAUNiPSysFieldModifier@1@0@Z": "?IsEqual@NiPSysModifier@@UEAA_NPEAVNiObject@@@Z",
-"?init_ISQRT_ADDITIVE_CONSTANT@f4m_142af4100@@YAXXZ": "`dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''",
-"?init_ISQRT_FACTOR@f4m_142af4120@@YAXXZ": "`dynamic initializer for 'ISQRT_FACTOR''",
-"DAT_142c5d278": "__real@bf000000",
-"DAT_142d055b0": "__real@3f758559",
-"DAT_142d055b4": "__real@3f800a31",
-"ISQRT_ADDITIVE_CONSTANT_f": "ISQRT_ADDITIVE_CONSTANT",
-"ISQRT_FACTOR_f": "ISQRT_FACTOR"
 }
 }

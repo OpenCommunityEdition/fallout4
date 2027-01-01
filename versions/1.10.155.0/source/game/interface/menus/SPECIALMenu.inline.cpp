@@ -1,0 +1,37 @@
+// The inline functions and templates of headers that the original's compiler wrote out for SPECIALMenu.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+namespace SPECIALMenuEvent { struct __declspec(dllexport) NameChangedEvent; }
+class __declspec(dllexport) ActorValue;
+
+#include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
+#include "bscore/bstevent.h"
+#include "game/interface/menus/specialmenu.h"
+#include "shared/ai/actorvalue.h"
+
+template void BSTArray<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *const &>(unsigned int, unsigned int, BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *const &);
+template unsigned int Find<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *, ArrayEqualFunctor<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *, BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *>, BSTArrayHeapAllocator, BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *>(BSTArray<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *, BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *> const &);
+template unsigned int Find<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *, BSTArrayHeapAllocator, BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *>(BSTArray<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *const &);
+template bool IsInArray<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *, ArrayEqualFunctor<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *, BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *>, BSTArrayHeapAllocator, BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *>(BSTArray<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *const &, ArrayEqualFunctor<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *, BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *> const &);
+template bool IsInArray<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *, BSTArrayHeapAllocator, BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *>(BSTArray<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *const &);
+template BSTArray<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *, BSTArrayHeapAllocator>::BSTArray<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *, BSTArrayHeapAllocator>();
+template BSTArrayConstIterator<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *>::BSTArrayConstIterator(BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *const *);
+template BSTArrayIterator<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *>::BSTArrayIterator(BSTEventSink<SPECIALMenuEvent::NameChangedEvent> **);
+template BSTEventSource<SPECIALMenuEvent::NameChangedEvent>::BSTEventSource<SPECIALMenuEvent::NameChangedEvent>();
+template BSTArray<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *, BSTArrayHeapAllocator>::~BSTArray<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *, BSTArrayHeapAllocator>();
+template BSTArrayConstIterator<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *>::~BSTArrayConstIterator<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *>();
+template BSTArrayIterator<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *>::~BSTArrayIterator<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *>();
+template bool BSTArrayConstIterator<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *> const &) const;
+template BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *const & BSTArray<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *& BSTArrayIterator<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *> & BSTArrayIterator<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *>::operator++();
+template unsigned int BSTArray<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *const &);
+template unsigned int BSTArray<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *, BSTArrayHeapAllocator>::AddUninitialized();
+template void BSTArray<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTEventSource<SPECIALMenuEvent::NameChangedEvent>::Notify(SPECIALMenuEvent::NameChangedEvent const &);
+template void BSTEventSource<SPECIALMenuEvent::NameChangedEvent>::RegisterSink(BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *);
+template void BSTArray<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
+template void BSTEventSource<SPECIALMenuEvent::NameChangedEvent>::UnregisterSink(BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *);
+template BSTArrayIterator<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *> BSTArray<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *, BSTArrayHeapAllocator>::begin();
+template BSTArrayIterator<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *> BSTArray<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *, BSTArrayHeapAllocator>::end();

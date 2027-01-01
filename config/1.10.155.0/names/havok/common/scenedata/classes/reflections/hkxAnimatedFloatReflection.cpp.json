@@ -1,7 +1,5 @@
 {
-"1": {
-"??0hkEnum_ctor@f4m_141ab9380@@QEAA@XZ": "??0?$hkEnum@W4Hint@hkxAttribute@@E@@QEAA@XZ",
-"?DAT_142c4a7c0@f4m_141ab93a0@@3QBQEBXB": "??_7hkBaseObject@@6B@",
+"2": {
 "?DAT_142c4a7c0@f4m_141ab9460@@3PAEA": "??_7hkBaseObject@@6B@",
 "?DAT_142e07510@f4m_141ab9340@@3EA": "??_7hkxAnimatedFloat@@6B@",
 "?DAT_142e07510@f4m_141ab9370@@3PAEA": "??_7hkxAnimatedFloat@@6B@",
@@ -19,9 +17,7 @@
 "?getVtablehkxAnimatedFloat_f@f4m_141ab9370@@YAPEAXXZ": "getVtablehkxAnimatedFloat",
 "?getVtablehkxAnimatedFloat_f@f4m_142aeab70@@YAPEAXXZ": "getVtablehkxAnimatedFloat",
 "?hkClass_ctor@f4m_142aeaaf0@@YAXPEAXPEBD0I_JH2H0I22HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkContainerHeapAllocator_s_alloc@f4m_141ab93a0@@3VAllocator1415d86a0@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkContainerHeapAllocator_s_alloc@f4m_141ab9460@@3PAEA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141ab9410@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkMemoryRouter_s_memoryRouter@f4m_141ab9460@@3HA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkReferencedObjectClass_f@f4m_142aeaaf0@@3PAEA": "?hkReferencedObjectClass@@3VhkClass@@B",
 "?hkxAnimatedFloatClass_Members_f@f4m_142aeaaf0@@3PAEA": "hkxAnimatedFloatClass_Members",
@@ -29,9 +25,7 @@
 "?hkxAnimatedFloatClass_f@f4m_142aeaaf0@@3PAEA": "?hkxAnimatedFloatClass@@3VhkClass@@B",
 "?hkxAnimatedFloatTypeInfo_f@f4m_142aeab70@@3PEBDEB": "?hkxAnimatedFloatTypeInfo@@3VhkTypeInfo@@B",
 "?hkxAnimatedFloat_ctor@f4m_141ab9390@@YAPEAUObject@1@PEAU21@@Z": "??0hkxAnimatedFloat@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hkxAnimatedFloat_dtor@f4m_141ab93a0@@YAXPEAUIntBuffer1415d86a0@1@@Z": "??1hkxAnimatedFloat@@UEAA@XZ",
 "?hkxAnimatedFloat_getClassType@f4m_141ab9500@@YAPEAXXZ": "?getClassType@hkxAnimatedFloat@@UEBAPEBVhkClass@@XZ",
-"?hkxAnimatedFloat_op_delete@f4m_141ab9410@@YAXPEAUGameObject@1@_K@Z": "??3hkxAnimatedFloat@@SAXPEAX_K@Z",
 "?hkxAnimatedFloat_scalar_deleting_destructor@f4m_141ab9460@@YAPEAUObject_141ab9460@1@PEAU21@H@Z": "??_EhkxAnimatedFloat@@UEAAPEAXI@Z",
 "?hkxAttributeHintEnum@f4m_142aeab60@@3_KA": "?hkxAttributeHintEnum@@3PEBVhkClassEnum@@EB",
 "?init_hkxAnimatedFloatClass@f4m_142aeaaf0@@YAXXZ": "`dynamic initializer for 'hkxAnimatedFloatClass''",

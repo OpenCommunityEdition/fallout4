@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?AS3_Class_ctor@f4m_1423bc9a0@@YAXPEAUCombatInventoryItem@1@@Z": "??0Class@AS3@GFx@Scaleform@@QEAA@AEAVTraits@ClassTraits@123@@Z",
 "?AS3_Class_dtor@f4m_1423bce80@@YAXPEAX@Z": "??1Class@AS3@GFx@Scaleform@@UEAA@XZ",
 "?AS3_Instance_dtor@f4m_1423bcf70@@YAXPEAX@Z": "??1Instance@AS3@GFx@Scaleform@@UEAA@XZ",
@@ -18,15 +18,7 @@
 "?AS3_Traits_dtor@f4m_1423bcfb0@@YAXPEAUObject@1@@Z": "??1Traits@AS3@GFx@Scaleform@@UEAA@XZ",
 "?AS3_Traits_dtor@f4m_1423bd0d0@@YAXPEAUObject@1@@Z": "??1Traits@AS3@GFx@Scaleform@@UEAA@XZ",
 "?AS3_Traits_dtor@f4m_1423bd140@@YAXPEAUObject@1@@Z": "??1Traits@AS3@GFx@Scaleform@@UEAA@XZ",
-"?AS3_Value_Pick@f4m_1423bc8f0@@YAXPEAX@Z": "?Pick@Value@AS3@GFx@Scaleform@@QEAAXPEAVObject@234@@Z",
-"?AS3_Value_Pick@f4m_1423bc910@@YAXPEAX@Z": "?Pick@Value@AS3@GFx@Scaleform@@QEAAXPEAVObject@234@@Z",
-"?AS3_Value_Pick@f4m_1423bc930@@YAXPEAX0ULess_1423bc930@1@@Z": "?Pick@Value@AS3@GFx@Scaleform@@QEAAXPEAVObject@234@@Z",
-"?AS3_Value_Pick@f4m_1423bc940@@YAXPEAX0ULess_1423bc940@1@@Z": "?Pick@Value@AS3@GFx@Scaleform@@QEAAXPEAVObject@234@@Z",
 "?AS3_Value_Pick@f4m_1423bd310@@YAPEAXPEAX0@Z": "?Pick@Value@AS3@GFx@Scaleform@@QEAAXPEAVObject@234@@Z",
-"?AS3_Value_Pick_2@f4m_1423bc930@@YAXPEAX0ULess_1423bc930@1@@Z": "??$Pick@VAccessibilityImplementation@fl_accessibility@Instances@AS3@GFx@Scaleform@@@Value@AS3@GFx@Scaleform@@QEAAXV?$Pickable@VAccessibilityImplementation@fl_accessibility@Instances@AS3@GFx@Scaleform@@@3@@Z",
-"?AS3_Value_Pick_3@f4m_1423bc940@@YAXPEAX0ULess_1423bc940@1@@Z": "??$Pick@VAccessibilityProperties@fl_accessibility@Instances@AS3@GFx@Scaleform@@@Value@AS3@GFx@Scaleform@@QEAAXV?$Pickable@VAccessibilityProperties@fl_accessibility@Instances@AS3@GFx@Scaleform@@@3@@Z",
-"?AS3_Value_op_assign@f4m_1423bc8f0@@YAPEAXPEAX@Z": "??$?4VAccessibilityImplementation@fl_accessibility@Instances@AS3@GFx@Scaleform@@@Value@AS3@GFx@Scaleform@@QEAAAEAV0123@V?$Pickable@VAccessibilityImplementation@fl_accessibility@Instances@AS3@GFx@Scaleform@@@3@@Z",
-"?AS3_Value_op_assign_2@f4m_1423bc910@@YAPEAXPEAX@Z": "??$?4VAccessibilityProperties@fl_accessibility@Instances@AS3@GFx@Scaleform@@@Value@AS3@GFx@Scaleform@@QEAAAEAV0123@V?$Pickable@VAccessibilityProperties@fl_accessibility@Instances@AS3@GFx@Scaleform@@@3@@Z",
 "?AS3_fl_accessibility_AccessibilityCI@f4m_1423bc640@@3UClassInfo@AS3@GFx@Scaleform@1@B": "?AccessibilityCI@fl_accessibility@AS3@GFx@Scaleform@@3UClassInfo@234@B",
 "?AS3_fl_accessibility_AccessibilityImplementationCI@f4m_1423bc810@@3UClassInfo@AS3@GFx@Scaleform@1@B": "?AccessibilityImplementationCI@fl_accessibility@AS3@GFx@Scaleform@@3UClassInfo@234@B",
 "?AS3_fl_accessibility_AccessibilityPropertiesCI@f4m_1423bc560@@3UClassInfo@AS3@GFx@Scaleform@1@B": "?AccessibilityPropertiesCI@fl_accessibility@AS3@GFx@Scaleform@@3UClassInfo@234@B",

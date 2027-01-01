@@ -1,5 +1,27 @@
 {
-"1": {
+"2": {
+"??$isPixelAARectVisible@$00@ImpOcclusionBuffer@Umbra@f4m_1428fd930@@AEBA_NAEBVVector2i@12@0M@Z": "??$isPixelAARectVisible@$00@ImpOcclusionBuffer@Umbra@@AEBA_NAEBVVector2i@1@0M@Z",
+"??$isPixelAARectVisible@$0A@@ImpOcclusionBuffer@Umbra@f4m_1428fdd10@@AEBA_NAEBVVector2i@12@0M@Z": "??$isPixelAARectVisible@$0A@@ImpOcclusionBuffer@Umbra@@AEBA_NAEBVVector2i@1@0M@Z",
+"??0Base@DepthBuffer_CachedBlockRow_ctor_2@Umbra@f4m_1428fd930@@QEAA@XZ": "??0CachedBlockRow@DepthBuffer@Umbra@@QEAA@XZ",
+"??0Base@DepthBuffer_CachedBlockRow_ctor_2@Umbra@f4m_1428fdd10@@QEAA@XZ": "??0CachedBlockRow@DepthBuffer@Umbra@@QEAA@XZ",
+"??0Base@DepthBuffer_CachedBlockRow_ctor_2@Umbra@f4m_1428fee30@@QEAA@XZ": "??0CachedBlockRow@DepthBuffer@Umbra@@QEAA@XZ",
+"??1SavedIndex@DepthBuffer_CachedBlockRow_dtor_2@Umbra@f4m_1428fd930@@QEAA@XZ": "??1CachedBlockRow@DepthBuffer@Umbra@@QEAA@XZ",
+"??1SavedIndex@DepthBuffer_CachedBlockRow_dtor_2@Umbra@f4m_1428fdd10@@QEAA@XZ": "??1CachedBlockRow@DepthBuffer@Umbra@@QEAA@XZ",
+"??1SavedIndex@DepthBuffer_CachedBlockRow_dtor_2@Umbra@f4m_1428fee30@@QEAA@XZ": "??1CachedBlockRow@DepthBuffer@Umbra@@QEAA@XZ",
+"?DAT_1430a0dc8@Umbra@f4m_1428fdd10@@3QBIB": "?s_x0Masks@?3???$isPixelAARectVisible@$0A@@ImpOcclusionBuffer@Umbra@@AEBA_NAEBVVector2i@2@0M@Z@4QBIB",
+"?DAT_1430a0dd8@Umbra@f4m_1428fdd10@@3QBIB": "?s_x1Masks@?3???$isPixelAARectVisible@$0A@@ImpOcclusionBuffer@Umbra@@AEBA_NAEBVVector2i@2@0M@Z@4QBIB",
+"?DAT_1430a0de8@Umbra@f4m_1428fdd10@@3QBIB": "?s_y0Masks@?3???$isPixelAARectVisible@$0A@@ImpOcclusionBuffer@Umbra@@AEBA_NAEBVVector2i@2@0M@Z@4QBIB",
+"?DAT_1430a0df8@Umbra@f4m_1428fdd10@@3QBIB": "?s_y1Masks@?3???$isPixelAARectVisible@$0A@@ImpOcclusionBuffer@Umbra@@AEBA_NAEBVVector2i@2@0M@Z@4QBIB",
+"?DAT_1430a0e08@Umbra@f4m_1428fd930@@3QBIB": "?s_x0Masks@?3???$isPixelAARectVisible@$00@ImpOcclusionBuffer@Umbra@@AEBA_NAEBVVector2i@2@0M@Z@4QBIB",
+"?DAT_1430a0e18@Umbra@f4m_1428fd930@@3QBIB": "?s_x1Masks@?3???$isPixelAARectVisible@$00@ImpOcclusionBuffer@Umbra@@AEBA_NAEBVVector2i@2@0M@Z@4QBIB",
+"?DAT_1430a0e28@Umbra@f4m_1428fd930@@3QBIB": "?s_y0Masks@?3???$isPixelAARectVisible@$00@ImpOcclusionBuffer@Umbra@@AEBA_NAEBVVector2i@2@0M@Z@4QBIB",
+"?DAT_1430a0e38@Umbra@f4m_1428fd930@@3QBIB": "?s_y1Masks@?3???$isPixelAARectVisible@$00@ImpOcclusionBuffer@Umbra@@AEBA_NAEBVVector2i@2@0M@Z@4QBIB",
+"?Umbra_Transformer_getMaxDeviceZ@f4m_1428ffdf0@@YAMPEAUObj@1@AEBUVec4@1@1@Z": "?getMaxDeviceZ@Transformer@Umbra@@QEBAMT__m128@@0@Z",
+"?Umbra_Transformer_setScissor@Umbra@f4m_1428fee30@@YAXPEAVImpOcclusionBuffer@12@AEBURect@12@@Z": "?setScissor@Transformer@Umbra@@QEAAXAEBVVector4i@2@@Z",
+"?combine@ImpOcclusionBuffer@Umbra@f4m_1428fee30@@QEAAXAEBV123@@Z": "?combine@ImpOcclusionBuffer@Umbra@@QEAAXAEBV12@@Z",
+"__ImageBase": "_sub_140000000"
+},
+"3": {
 "??0Base@DepthBuffer_CachedBlockRow_ctor@f4m_1428fe4d0@@QEAA@XZ": "??0CachedBlockRow@DepthBuffer@Umbra@@QEAA@XZ",
 "??0WriteBackListOwner1428fe4d0@f4m_1428fe4d0@@QEAA@PEAX@Z": "??0DepthBuffer@Umbra@@QEAA@PEAVQueryContext@1@@Z",
 "??1Entry@DepthBuffer_CachedBlockRow_dtor@f4m_1428fe4d0@@QEAA@XZ": "??1CachedBlockRow@DepthBuffer@Umbra@@QEAA@XZ",
@@ -26,27 +48,5 @@
 "?Umbra_VisibilityResult_dtor@f4m_1428fea60@@YAXPEAUVisibilityState@1@@Z": "??1VisibilityResult@Umbra@@QEAA@XZ",
 "?deallocate@StackAlloc@Umbra@f4m_1428fea60@@QEAAXPEAX@Z": "?deallocate@StackAlloc@Umbra@@QEAAXPEAX@Z",
 "?dumpFloat@ImpOcclusionBuffer@Umbra@f4m_1428ffb10@@AEBA?AW4ErrorCode@OcclusionBuffer@23@PEAMAEBUBufferDesc@523@@Z": "?dumpFloat@ImpOcclusionBuffer@Umbra@@AEBA?AW4ErrorCode@OcclusionBuffer@2@PEAMAEBUBufferDesc@42@@Z"
-},
-"2": {
-"??$isPixelAARectVisible@$00@ImpOcclusionBuffer@Umbra@f4m_1428fd930@@AEBA_NAEBVVector2i@12@0M@Z": "??$isPixelAARectVisible@$00@ImpOcclusionBuffer@Umbra@@AEBA_NAEBVVector2i@1@0M@Z",
-"??$isPixelAARectVisible@$0A@@ImpOcclusionBuffer@Umbra@f4m_1428fdd10@@AEBA_NAEBVVector2i@12@0M@Z": "??$isPixelAARectVisible@$0A@@ImpOcclusionBuffer@Umbra@@AEBA_NAEBVVector2i@1@0M@Z",
-"??0Base@DepthBuffer_CachedBlockRow_ctor_2@Umbra@f4m_1428fd930@@QEAA@XZ": "??0CachedBlockRow@DepthBuffer@Umbra@@QEAA@XZ",
-"??0Base@DepthBuffer_CachedBlockRow_ctor_2@Umbra@f4m_1428fdd10@@QEAA@XZ": "??0CachedBlockRow@DepthBuffer@Umbra@@QEAA@XZ",
-"??0Base@DepthBuffer_CachedBlockRow_ctor_2@Umbra@f4m_1428fee30@@QEAA@XZ": "??0CachedBlockRow@DepthBuffer@Umbra@@QEAA@XZ",
-"??1SavedIndex@DepthBuffer_CachedBlockRow_dtor_2@Umbra@f4m_1428fd930@@QEAA@XZ": "??1CachedBlockRow@DepthBuffer@Umbra@@QEAA@XZ",
-"??1SavedIndex@DepthBuffer_CachedBlockRow_dtor_2@Umbra@f4m_1428fdd10@@QEAA@XZ": "??1CachedBlockRow@DepthBuffer@Umbra@@QEAA@XZ",
-"??1SavedIndex@DepthBuffer_CachedBlockRow_dtor_2@Umbra@f4m_1428fee30@@QEAA@XZ": "??1CachedBlockRow@DepthBuffer@Umbra@@QEAA@XZ",
-"?DAT_1430a0dc8@Umbra@f4m_1428fdd10@@3QBIB": "?s_x0Masks@?3???$isPixelAARectVisible@$0A@@ImpOcclusionBuffer@Umbra@@AEBA_NAEBVVector2i@2@0M@Z@4QBIB",
-"?DAT_1430a0dd8@Umbra@f4m_1428fdd10@@3QBIB": "?s_x1Masks@?3???$isPixelAARectVisible@$0A@@ImpOcclusionBuffer@Umbra@@AEBA_NAEBVVector2i@2@0M@Z@4QBIB",
-"?DAT_1430a0de8@Umbra@f4m_1428fdd10@@3QBIB": "?s_y0Masks@?3???$isPixelAARectVisible@$0A@@ImpOcclusionBuffer@Umbra@@AEBA_NAEBVVector2i@2@0M@Z@4QBIB",
-"?DAT_1430a0df8@Umbra@f4m_1428fdd10@@3QBIB": "?s_y1Masks@?3???$isPixelAARectVisible@$0A@@ImpOcclusionBuffer@Umbra@@AEBA_NAEBVVector2i@2@0M@Z@4QBIB",
-"?DAT_1430a0e08@Umbra@f4m_1428fd930@@3QBIB": "?s_x0Masks@?3???$isPixelAARectVisible@$00@ImpOcclusionBuffer@Umbra@@AEBA_NAEBVVector2i@2@0M@Z@4QBIB",
-"?DAT_1430a0e18@Umbra@f4m_1428fd930@@3QBIB": "?s_x1Masks@?3???$isPixelAARectVisible@$00@ImpOcclusionBuffer@Umbra@@AEBA_NAEBVVector2i@2@0M@Z@4QBIB",
-"?DAT_1430a0e28@Umbra@f4m_1428fd930@@3QBIB": "?s_y0Masks@?3???$isPixelAARectVisible@$00@ImpOcclusionBuffer@Umbra@@AEBA_NAEBVVector2i@2@0M@Z@4QBIB",
-"?DAT_1430a0e38@Umbra@f4m_1428fd930@@3QBIB": "?s_y1Masks@?3???$isPixelAARectVisible@$00@ImpOcclusionBuffer@Umbra@@AEBA_NAEBVVector2i@2@0M@Z@4QBIB",
-"?Umbra_Transformer_getMaxDeviceZ@f4m_1428ffdf0@@YAMPEAUObj@1@AEBUVec4@1@1@Z": "?getMaxDeviceZ@Transformer@Umbra@@QEBAMT__m128@@0@Z",
-"?Umbra_Transformer_setScissor@Umbra@f4m_1428fee30@@YAXPEAVImpOcclusionBuffer@12@AEBURect@12@@Z": "?setScissor@Transformer@Umbra@@QEAAXAEBVVector4i@2@@Z",
-"?combine@ImpOcclusionBuffer@Umbra@f4m_1428fee30@@QEAAXAEBV123@@Z": "?combine@ImpOcclusionBuffer@Umbra@@QEAAXAEBV12@@Z",
-"__ImageBase": "_sub_140000000"
 }
 }

@@ -1,5 +1,18 @@
 {
-"1": {
+"2": {
+"?DAT_142df65c4@f4m_14292e470@@3PADA": "??_C@_02GMLFBBN@wb?$AA@",
+"?futSetLastError@f4m_14292e470@@YAXW4FutErrorCodeE@1@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "?futSetLastError@@YAXW4FutErrorCodeE@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+"?openForOverwrite@FutBinaryFileC@f4m_14292e470@@UEAA_NAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "?openForOverwrite@FutBinaryFileC@@UEAA_NAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+},
+"3": {
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z"
+},
+"4": {
+"?futSetLastError@f4m_14292e880@@YAXW4FutErrorCodeE@1@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "?futSetLastError@@YAXW4FutErrorCodeE@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+"?openForAppend@FutBinaryFileC@f4m_14292e880@@UEAA_NAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "?openForAppend@FutBinaryFileC@@UEAA_NAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+},
+"5": {
 "??0FutBinaryFileC@f4m_14292de40@@QEAA@AEBV?$basic_string@DU?$char_traits@D@std@f4m_14292de40@@V?$allocator@D@23@@std@1@@Z": "??0FutBinaryFileC@@QEAA@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
 "??_7FutBinaryFileC@f4m_14292de40@@6B@": "??_7FutBinaryFileC@@6B@",
 "?DAT_142c494e8@f4m_142b50c00@@3MA": "__real@41700000",
@@ -109,18 +122,5 @@
 "fr2Assert": "?fr2Assert@@YAXPEBDH@Z",
 "futSetLastError_f": "?futSetLastError@@YAXW4FutErrorCodeE@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
 "std_basic_string_assign": "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@AEBV12@_K1@Z"
-},
-"2": {
-"?DAT_142df65c4@f4m_14292e470@@3PADA": "??_C@_02GMLFBBN@wb?$AA@",
-"?futSetLastError@f4m_14292e470@@YAXW4FutErrorCodeE@1@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "?futSetLastError@@YAXW4FutErrorCodeE@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
-"?openForOverwrite@FutBinaryFileC@f4m_14292e470@@UEAA_NAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "?openForOverwrite@FutBinaryFileC@@UEAA_NAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
-},
-"3": {
-"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z"
-},
-"4": {
-"?futSetLastError@f4m_14292e880@@YAXW4FutErrorCodeE@1@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "?futSetLastError@@YAXW4FutErrorCodeE@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
-"?openForAppend@FutBinaryFileC@f4m_14292e880@@UEAA_NAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "?openForAppend@FutBinaryFileC@@UEAA_NAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
 }
 }

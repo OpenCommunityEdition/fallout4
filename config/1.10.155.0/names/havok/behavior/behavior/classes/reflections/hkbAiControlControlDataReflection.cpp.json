@@ -1,9 +1,5 @@
 {
-"1": {
-"??0hkbAiControlControlDataBlendable@f4m_141de8b00@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkbAiControlControlDataBlendable@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"??0hkbAiControlControlDataNonBlendable@f4m_141de8af0@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkbAiControlControlData@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"??2hkbAiControlControlData@f4m_141de8b20@@SAPEAX_KPEAX@Z": "??2hkbAiControlControlData@@SAPEAX_KPEAX@Z",
-"??2hkbAiControlControlDataNonBlendable@f4m_141de8b30@@SAPEAX_KPEAX@Z": "??2hkbAiControlControlDataBlendable@@SAPEAX_KPEAX@Z",
+"2": {
 "?cleanupLoadedObjecthkbAiControlControlDataBlendable_f@f4m_141de8ac0@@YAXXZ": "cleanupLoadedObjecthkbAiControlControlDataBlendable",
 "?cleanupLoadedObjecthkbAiControlControlDataNonBlendable_f@f4m_141de8ae0@@YAXXZ": "cleanupLoadedObjecthkbAiControlControlDataNonBlendable",
 "?cleanupLoadedObjecthkbAiControlControlData_f@f4m_141de8aa0@@YAXXZ": "cleanupLoadedObjecthkbAiControlControlData",
@@ -22,8 +18,6 @@
 "?hkbAiControlControlDataNonBlendableClass_f@f4m_141de8a70@@3PAEA": "?hkbAiControlControlDataNonBlendableClass@@3VhkClass@@B",
 "?hkbAiControlControlDataNonBlendableClass_f@f4m_142b00840@@3PAEA": "?hkbAiControlControlDataNonBlendableClass@@3VhkClass@@B",
 "?hkbAiControlControlDataNonBlendable_Default@f4m_142b00840@@3PAEA": "hkbAiControlControlDataNonBlendable_Default",
-"?hkbAiControlControlDataNonBlendable_ctor@Obj_141de8b10@f4m_141de8b10@@QEAAPEAXXZ": "??0hkbAiControlControlDataNonBlendable@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hkbAiControlControlDataNonBlendable_op_new@f4m_141de8b40@@YAPEAX_JPEAX@Z": "??2hkbAiControlControlDataNonBlendable@@SAPEAX_KPEAX@Z",
 "?hkbAiControlControlDataNonBlendable_staticClass@f4m_141de8a70@@YAPEAXXZ": "?staticClass@hkbAiControlControlDataNonBlendable@@SAAEBVhkClass@@XZ",
 "?hkbAiControlControlData_staticClass@f4m_141de8a80@@YAPEAXXZ": "?staticClass@hkbAiControlControlData@@SAAEBVhkClass@@XZ",
 "?init_hkbAiControlControlDataBlendableClass@f4m_142b00770@@YAXXZ": "`dynamic initializer for 'hkbAiControlControlDataBlendableClass''",

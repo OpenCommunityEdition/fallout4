@@ -330,27 +330,3 @@ uint32_t BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112 >>::Add(c
     return index;
 }
 }   // namespace f4m_1424a3370
-
-// @f4 0x142b38cd0
-// `dynamic initializer for 'iFindMaxSpeedMinIterationCountSC''   bspathingsolution.cpp:39
-namespace f4m_142b38ce0 {
-// src: PC_PDB_2019 0x142b38ce0: iFindMaxSpeedMinIterationCountSC. One definition, two functions: its dynamic initializer 0x142b38ce0 and its atexit
-// destructor 0x142c02060.
-SettingT<INISettingCollection> iFindMaxSpeedMinIterationCountSC("iFindMaxSpeedMinIterationCount:Pathfinding", 10);
-}   // namespace f4m_142b38ce0
-
-// @f4 0x142c02010
-// `dynamic atexit destructor for 'fFindMaxSpeedMinParamIncrementPercentSC''
-namespace f4m_142c02020 {
-// src: PC_PDB_2019 0x142b38c10: fFindMaxSpeedMinParamIncrementPercentSC. One definition, two functions: its dynamic initializer 0x142b38c10 and its atexit
-// destructor 0x142c02020.
-SettingT<INISettingCollection> fFindMaxSpeedMinParamIncrementPercentSC("fFindMaxSpeedMinParamIncrementPercent:Pathfinding", 0.1f);
-}   // namespace f4m_142c02020
-
-// @f4 0x142c02050
-// `dynamic atexit destructor for 'iFindMaxSpeedMinIterationCountSC''
-namespace f4m_142c02060 {
-// src: PC_PDB_2019 0x142b38ce0: iFindMaxSpeedMinIterationCountSC. One definition, two functions: its dynamic initializer 0x142b38ce0 and its atexit
-// destructor 0x142c02060.
-SettingT<INISettingCollection> iFindMaxSpeedMinIterationCountSC("iFindMaxSpeedMinIterationCount:Pathfinding", 10);
-}   // namespace f4m_142c02060

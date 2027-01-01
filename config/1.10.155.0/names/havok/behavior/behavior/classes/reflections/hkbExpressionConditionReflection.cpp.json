@@ -1,5 +1,10 @@
 {
-"1": {
+"2": {
+"??0hkStringPtr@f4m_1419b3410@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"??0hkbExpressionCondition@f4m_1419b3410@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkbExpressionCondition@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"??_7hkbExpressionCondition@f4m_1419b3410@@6B@": "??_7hkbExpressionCondition@@6B@"
+},
+"3": {
 "??0hkStringPtr@f4m_1419b33c0@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "??_7hkbExpressionCondition@f4m_1419b33c0@@6B@": "??_7hkbExpressionCondition@@6B@",
 "?DAT_142de4428@f4m_1419b3380@@3PAEA": "??_7hkbExpressionCondition@@6B@",
@@ -17,10 +22,5 @@
 "?hkbExpressionConditionTypeInfo_f@f4m_142ae47c0@@3UTypeInfo_142ae47c0@1@A": "?hkbExpressionConditionTypeInfo@@3VhkTypeInfo@@B",
 "?hkbExpressionCondition_Members@f4m_142ae4750@@3QBVhkClassMember@1@B": "?Members@hkbExpressionCondition@@2QBUhkInternalClassMember@@B",
 "?init_hkbExpressionConditionTypeInfo@f4m_142ae47c0@@YAXXZ": "`dynamic initializer for 'hkbExpressionConditionTypeInfo''"
-},
-"2": {
-"??0hkStringPtr@f4m_1419b3410@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"??0hkbExpressionCondition@f4m_1419b3410@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkbExpressionCondition@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"??_7hkbExpressionCondition@f4m_1419b3410@@6B@": "??_7hkbExpressionCondition@@6B@"
 }
 }

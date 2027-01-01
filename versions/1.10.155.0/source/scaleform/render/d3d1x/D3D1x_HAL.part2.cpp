@@ -340,32 +340,6 @@ unsigned HAL::GetBlendType(BlendMode blendMode, ColorWriteMode writeMode, bool s
 }
 }   // namespace f4m_14214c660
 
-// @f4 0x14214c670
-// Scaleform::Render::Color::GetBlue   render_color.h:246
-namespace f4m_14214c680 {
-// Render_Color_GetBlue: returns the byte value stored at the given address.
-unsigned char Render_Color_GetBlue(const unsigned char* value)
-{
-    return *value;
-}
-}   // namespace f4m_14214c680
-
-// @f4 0x14214c680
-// Scaleform::Render::RenderBuffer::GetBufferSize   render_buffer.h:114
-namespace f4m_14214c690 {
-struct Obj_14214c690
-{
-    char pad[40];
-    char f;
-    void* Render_RenderBuffer_GetBufferSize();
-};
-
-void* Obj_14214c690::Render_RenderBuffer_GetBufferSize()
-{
-    return &f;
-}
-}   // namespace f4m_14214c690
-
 // @f4 0x14214c690
 // Scaleform::Render::ComplexMesh::GetCacheItem   render_primitive.h:1200
 namespace f4m_14214c6a0 {
@@ -467,59 +441,6 @@ CacheablePrimitive::CacheState CacheablePrimitive::GetCacheState() const {
 } // namespace Render
 } // namespace Scaleform
 }   // namespace f4m_14214c6c0
-
-// @f4 0x14214c6c0
-// Scaleform::ArrayConstPolicy<0,8,1>::GetCapacity   sf_array.h:68
-namespace f4m_14214c6d0 {
-// src: PC_PDB_2019 0x14214c6d0
-struct ArrayConstPolicy
-{
-    unsigned __int64 Capacity; // offset 0
-};
-
-unsigned __int64 Scaleform_ArrayConstPolicy_GetCapacity(const ArrayConstPolicy *thisPtr)
-{
-    return thisPtr->Capacity;
-}
-}   // namespace f4m_14214c6d0
-
-// @f4 0x14214c6d0
-// Scaleform::ArrayDataBase<Scaleform::Render::HAL::BlendStackEntry,Scaleform::AllocatorLH<Scaleform::Render::HAL::BlendStackEntry,2>,Scaleform::ArrayConstPolicy<0,8,1> >::GetCapacity   sf_array.h:100
-namespace f4m_14214c6e0 {
-// Scaleform_ArrayDataBase_GetCapacity: returns the 64-bit value stored at offset 0x10 of its object.
-struct FUN_14231e9c0_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
-uint64_t Scaleform_ArrayDataBase_GetCapacity(FUN_14231e9c0_Object *object)
-{
-    return object->unk10;
-}
-}   // namespace f4m_14214c6e0
-
-// @f4 0x14214c6e0
-// Scaleform::ArrayDataBase<Scaleform::Render::HAL::RenderTargetEntry,Scaleform::AllocatorLH<Scaleform::Render::HAL::RenderTargetEntry,2>,Scaleform::ArrayConstPolicy<0,8,1> >::GetCapacity   sf_array.h:100
-namespace f4m_14214c6f0 {
-// Scaleform_ArrayDataBase_GetCapacity_2: returns the 64-bit value stored at offset 0x10 of its object.
-struct FUN_14231e9c0_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
-uint64_t Scaleform_ArrayDataBase_GetCapacity_2(FUN_14231e9c0_Object *object)
-{
-    return object->unk10;
-}
-}   // namespace f4m_14214c6f0
 
 // @f4 0x14214c6f0
 // Scaleform::Render::ProfileModifier::GetClearColor   render_profiler.h:81
@@ -900,16 +821,6 @@ DisplayPass HAL::GetDisplayPass() const { return CurrentPass; }
 
 } }
 }   // namespace f4m_14214c890
-
-// @f4 0x14214c890
-// Scaleform::Render::ProfileViews::GetDrawMode   render_profiler.h:246
-namespace f4m_14214c8a0 {
-// Fixed result: always reports four.
-int Render_ProfileViews_GetDrawMode()
-{
-    return 4;
-}
-}   // namespace f4m_14214c8a0
 
 // @f4 0x14214c8a0
 // Scaleform::Render::D3D1x::ShaderManager::GetDrawableImageFlags   d3d1x_shader.h:137
@@ -1688,20 +1599,6 @@ unsigned int Scaleform::Render::PrimitiveBatch::GetMeshIndex() const
 }
 }   // namespace f4m_14214ce30
 
-// @f4 0x14214ce30
-// Scaleform::ArrayConstPolicy<0,8,1>::GetMinCapacity   sf_array.h:64
-namespace f4m_14214ce40 {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
-public:
-    virtual int Scaleform_ArrayConstPolicy_GetMinCapacity();
-};
-
-int BGSActionData::Scaleform_ArrayConstPolicy_GetMinCapacity() {
-    return 0;
-}
-}   // namespace f4m_14214ce40
-
 // @f4 0x14214ce40
 // Scaleform::Render::PrimitiveBatch::GetNext   render_primitive.h:1113
 namespace f4m_14214ce50 {
@@ -1839,215 +1736,6 @@ unsigned int ShaderInterfaceBase<D3D1x::Uniform, D3D1x::ShaderPair>::GetParamete
 }
 } }
 }   // namespace f4m_14214cec0
-
-// @f4 0x14214cf40
-// Scaleform::Render::BlurFilterImpl::GetParams   render_filters.h:100
-namespace f4m_14214cf50 {
-struct Obj_14214cf50
-{
-    char pad[24];
-    char f;
-    void* Render_BlurFilterImpl_GetParams();
-};
-
-void* Obj_14214cf50::Render_BlurFilterImpl_GetParams()
-{
-    return &f;
-}
-}   // namespace f4m_14214cf50
-
-// @f4 0x14214cf50
-// Scaleform::Render::ProfileViews::GetProfileFlag   render_profiler.h:244
-namespace f4m_14214cf60 {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
-public:
-    virtual int Render_ProfileViews_GetProfileFlag();
-};
-
-int BGSActionData::Render_ProfileViews_GetProfileFlag() {
-    return 0;
-}
-}   // namespace f4m_14214cf60
-
-// @f4 0x14214cf60
-// Scaleform::Render::ProfileViews::GetProfileMode   render_profiler.h:241
-namespace f4m_14214cf70 {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
-public:
-    virtual int Render_ProfileViews_GetProfileMode();
-};
-
-int BGSActionData::Render_ProfileViews_GetProfileMode() {
-    return 0;
-}
-}   // namespace f4m_14214cf70
-
-// @f4 0x14214cf70
-// Scaleform::Ptr<ID3D11Buffer>::GetPtr   sf_refcount.h:530
-namespace f4m_14214cf80 {
-namespace Scaleform {
-namespace Render {
-namespace D3D1x {
-class FenceWrapper;
-}
-}
-
-// Owning pointer with a plain, non-atomic object field.
-template <class T>
-class Ptr {
-public:
-    T* pObject;
-
-    T* GetPtr() const;
-};
-
-} // namespace Scaleform
-
-// src: PC_PDB_2019 0x14214cf80
-Scaleform::Render::D3D1x::FenceWrapper*
-Scaleform::Ptr<Scaleform::Render::D3D1x::FenceWrapper>::GetPtr() const
-{
-    return pObject;
-}
-
-// Force the member above to be emitted for the instantiated specialization.
-template class Scaleform::Ptr<Scaleform::Render::D3D1x::FenceWrapper>;
-}   // namespace f4m_14214cf80
-
-// @f4 0x14214cf80
-// Scaleform::Ptr<Scaleform::Render::BlendPrimitive>::GetPtr   sf_refcount.h:530
-namespace f4m_14214cf90 {
-// src: PC_PDB_2019 0x14214cf90
-
-namespace Scaleform {
-namespace Render {
-
-class BlendPrimitive {
-public:
-    // The accessor below only needs the complete pointer type, not the layout.
-};
-
-} // namespace Render
-
-template <class T>
-class Ptr {
-public:
-    T* pObject;
-
-    T* GetPtr() const;
-};
-
-} // namespace Scaleform
-
-// The stored object pointer is the sole member, so reading it is a single load.
-template <class T>
-T* Scaleform::Ptr<T>::GetPtr() const
-{
-    return pObject;
-}
-
-// Instantiate the specialization whose accessor this unit contained.
-template class Scaleform::Ptr<Scaleform::Render::BlendPrimitive>;
-}   // namespace f4m_14214cf90
-
-// @f4 0x14214cf90
-// Scaleform::Ptr<Scaleform::Render::D3D1x::FenceWrapper>::GetPtr   sf_refcount.h:530
-namespace f4m_14214cfa0 {
-// src: PC_PDB_2019 0x14214cfa0
-// Scaleform::Ptr<Scaleform::Render::D3D1x::TextureManager>::GetPtr() const
-struct TextureManager;
-
-struct PtrTextureManager
-{
-    TextureManager* pObject; // +0x00
-};
-
-TextureManager* Scaleform_Ptr_GetPtr(const PtrTextureManager* pThis)
-{
-    return pThis->pObject;
-}
-}   // namespace f4m_14214cfa0
-
-// @f4 0x14214cfa0
-// Scaleform::Ptr<Scaleform::Render::FilterPrimitive>::GetPtr   sf_refcount.h:530
-namespace f4m_14214cfb0 {
-namespace Scaleform {
-namespace Render {
-class FilterPrimitive;
-}
-
-template<class T>
-class Ptr {
-    T* pObject;
-public:
-    T* GetPtr() const;
-};
-
-// src: PC_PDB_2019 0x14214cfb0
-template<class T>
-T* Ptr<T>::GetPtr() const {
-    return pObject;
-}
-}
-
-template class Scaleform::Ptr<Scaleform::Render::FilterPrimitive>;
-}   // namespace f4m_14214cfb0
-
-// @f4 0x14214cfb0
-// Scaleform::Ptr<Scaleform::Render::D3D1x::TextureManager>::GetPtr   sf_refcount.h:530
-namespace f4m_14214cfc0 {
-// src: PC_PDB_2019 0x14214cfc0
-// Scaleform::Ptr<Scaleform::Render::D3D1x::TextureManager>::GetPtr() const
-// The Ptr class is 8 bytes with a single field at offset 0:
-//   Scaleform::Render::D3D1x::TextureManager* pObject;
-
-namespace Scaleform {
-namespace Render {
-namespace D3D1x {
-class TextureManager;
-}
-}
-
-template <class T>
-class Ptr {
-public:
-    T* pObject;
-    T* GetPtr() const;
-};
-
-} // namespace Scaleform
-
-Scaleform::Render::D3D1x::TextureManager*
-Scaleform::Ptr<Scaleform::Render::D3D1x::TextureManager>::GetPtr() const
-{
-    return pObject;
-}
-
-// Required target symbol for this claim.
-void* Scaleform_Ptr_GetPtr_2(const void* pThis)
-{
-    return *reinterpret_cast<void* const*>(pThis);
-}
-}   // namespace f4m_14214cfc0
-
-// @f4 0x14214cfc0
-// Scaleform::Render::RenderQueueProcessor::GetQueueCachesRef   render_queue.h:221
-namespace f4m_14214cfd0 {
-// An object whose second word is handed out by address.
-struct Object
-{
-    uint64_t unk00; // 000
-    uint64_t unk08; // 008
-};
-
-// Returns the address of the object's field at 0x08.
-uint64_t* Render_RenderQueueProcessor_GetQueueCachesRef(Object* object)
-{
-    return &object->unk08;
-}
-}   // namespace f4m_14214cfd0
 
 // @f4 0x14214cfd0
 // Scaleform::Render::Color::GetRGBAFloat   render_color.h:511

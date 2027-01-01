@@ -137,83 +137,6 @@ HUDDirectionalHitIndicatorDataModel::~HUDDirectionalHitIndicatorDataModel()
 }
 }   // namespace f4m_140a26e60
 
-// @f4 0x140a28d60
-// BSTGlobalEvent::EventSource<HUDModeEvent>::EventSource<HUDModeEvent>   bstglobalevent.h:112
-namespace f4m_140a28d70 {
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-void BSTEventSource_RegisterSink(void* manager, void* source);
-
-namespace BSTGlobalEvent {
-    struct KillSDMEvent;
-    template <class T> class EventSource;
-}
-struct HUDModeEvent;
-
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
-
-struct EventSourceSingleton {
-    EventSourceSingleton();
-
-    uint8_t unk08;
-};
-
-extern BSTGlobalEvent::EventSource<HUDModeEvent>* DAT_145a60e70;
-
-struct EventSinkArray {
-    EventSinkArray() {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct EventSourceLock {
-    EventSourceLock() {
-        lock.owningThread = 0;
-        lock.lockCount = 0;
-    }
-
-    volatile BSSpinLock lock;
-};
-
-template <class Event>
-struct BSTEventSource {
-    BSTEventSource() : notifying(false) {}
-
-    EventSourceLock lock;
-    EventSinkArray sinks;
-    EventSinkArray pendingRegisters;
-    EventSinkArray pendingUnregisters;
-    bool notifying;
-};
-
-namespace BSTGlobalEvent {
-    template <>
-    class EventSource<HUDModeEvent> : public EventSourceSingleton, public BSTEventSink<KillSDMEvent>, public BSTEventSource<HUDModeEvent> {
-    public:
-        EventSource(void* manager);
-        virtual ~EventSource();
-    };
-}
-
-inline EventSourceSingleton::EventSourceSingleton() {
-    DAT_145a60e70 = static_cast<BSTGlobalEvent::EventSource<HUDModeEvent>*>(this);
-}
-
-// src: RTTI (vtable)
-BSTGlobalEvent::EventSource<HUDModeEvent>::EventSource(void* manager) {
-    BSTEventSource_RegisterSink(manager, this);
-}
-}   // namespace f4m_140a28d70
-
 // @f4 0x140a28e10
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent> >::EventSource<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent> >   bstglobalevent.h:112
 namespace f4m_140a28e20 {
@@ -839,19 +762,3 @@ bool BSTOptional<HUDDirectionalHitIndicatorDataArray>::SetValueIfDifferent(const
     return bDifferent;
 }
 }   // namespace f4m_140a2b1e0
-
-// @f4 0x142a79a00
-// `dynamic initializer for 'uDirectionalHitIndicatorLifespan''   huddirectionalhitindicatordatamodel.cpp:28
-namespace f4m_142a79a10 {
-// src: PC_PDB_2019 0x142a79a10: uDirectionalHitIndicatorLifespan. One definition, two functions: its dynamic initializer 0x142a79a10 and its atexit
-// destructor 0x142bc8830.
-SettingT<GameSettingCollection> uDirectionalHitIndicatorLifespan("uDirectionalHitIndicatorLifespan", 1000u);
-}   // namespace f4m_142a79a10
-
-// @f4 0x142bc8820
-// `dynamic atexit destructor for 'uDirectionalHitIndicatorLifespan''
-namespace f4m_142bc8830 {
-// src: PC_PDB_2019 0x142a79a10: uDirectionalHitIndicatorLifespan. One definition, two functions: its dynamic initializer 0x142a79a10 and its atexit
-// destructor 0x142bc8830.
-SettingT<GameSettingCollection> uDirectionalHitIndicatorLifespan("uDirectionalHitIndicatorLifespan", 1000u);
-}   // namespace f4m_142bc8830

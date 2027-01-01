@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?AcquireBuffers@BSDecalStructuredBufferManager@f4m_1428dd770@@QEAAXAEBUDecalBuffersDesc@12@PEAPEAVStructuredBuffer@BSGraphics@2@1@Z": "?AcquireBuffers@BSDecalStructuredBufferManager@@QEAAXAEBUDecalBuffersDesc@1@PEAPEAVStructuredBuffer@BSGraphics@@1@Z",
 "?BSDecalStructuredBufferManager_CheckBuffers@f4m_1428dd9a0@@YAXPEAUHandleOwner_1428dd8a0@1@I@Z": "?CheckBuffers@BSDecalStructuredBufferManager@@AEAAXI@Z",
 "?BSDecalStructuredBufferManager_InvalidateBuffers@f4m_1428dd8a0@@YAXPEAUHandleOwner_1428dd8a0@1@@Z": "?InvalidateBuffers@BSDecalStructuredBufferManager@@QEAAXXZ",

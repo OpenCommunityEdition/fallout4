@@ -229,35 +229,3 @@ void BGSSaveLoadHeader::SaveHeader(BGSSaveLoadFile *apFile, NiPointer<NiTexture>
     ScreenShot::SaveScreenShot(apFile, aspScreenshot);
 }
 }   // namespace f4m_140ce8d40
-
-// @f4 0x142a9cb10
-// `dynamic initializer for 'sSaveGameFaceScreenshotName''   bgssaveloadheader.cpp:123
-namespace f4m_142a9cb20 {
-// src: PC_PDB_2019 0x142a9cb20: sSaveGameFaceScreenshotName. One definition, two functions: its dynamic initializer 0x142a9cb20 and its atexit
-// destructor 0x142bd8260.
-SettingT<INISettingCollection> sSaveGameFaceScreenshotName("sSaveGameFaceScreenshotName", "BGSSaveLoadHeader_FaceScreenshot");
-}   // namespace f4m_142a9cb20
-
-// @f4 0x142a9cb70
-// `dynamic initializer for 'sSaveGameScreenshotName''   bgssaveloadheader.cpp:122
-namespace f4m_142a9cb80 {
-// src: PC_PDB_2019 0x142a9cb80: sSaveGameScreenshotName. One definition, two functions: its dynamic initializer 0x142a9cb80 and its atexit
-// destructor 0x142bd82a0.
-SettingT<INISettingCollection> sSaveGameScreenshotName("sSaveGameScreenshotName", "BGSSaveLoadHeader_Screenshot");
-}   // namespace f4m_142a9cb80
-
-// @f4 0x142bd8250
-// `dynamic atexit destructor for 'sSaveGameFaceScreenshotName''
-namespace f4m_142bd8260 {
-// src: PC_PDB_2019 0x142a9cb20: sSaveGameFaceScreenshotName. One definition, two functions: its dynamic initializer 0x142a9cb20 and its atexit
-// destructor 0x142bd8260.
-SettingT<INISettingCollection> sSaveGameFaceScreenshotName("sSaveGameFaceScreenshotName", "BGSSaveLoadHeader_FaceScreenshot");
-}   // namespace f4m_142bd8260
-
-// @f4 0x142bd8290
-// `dynamic atexit destructor for 'sSaveGameScreenshotName''
-namespace f4m_142bd82a0 {
-// src: PC_PDB_2019 0x142a9cb80: sSaveGameScreenshotName. One definition, two functions: its dynamic initializer 0x142a9cb80 and its atexit
-// destructor 0x142bd82a0.
-SettingT<INISettingCollection> sSaveGameScreenshotName("sSaveGameScreenshotName", "BGSSaveLoadHeader_Screenshot");
-}   // namespace f4m_142bd82a0

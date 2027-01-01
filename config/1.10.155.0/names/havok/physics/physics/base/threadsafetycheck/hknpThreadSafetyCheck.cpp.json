@@ -1,5 +1,11 @@
 {
-"1": {
+"2": {
+"??0hkCriticalSection@f4m_1414b2460@@QEAA@H@Z": "??0hkCriticalSection@@QEAA@H@Z",
+"??0hknpThreadSafetyCheck@f4m_1414b2460@@QEAA@XZ": "??0hknpThreadSafetyCheck@@QEAA@XZ",
+"?DAT_142dba240@f4m_1414b2460@@3QBDB": "??_C@_0DB@NBGBDCPF@Base?2ThreadSafetyCheck?2hknpThrea@",
+"?releaseReadAccess@hknpThreadSafetyCheck@f4m_1414b2640@@QEAAXXZ": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ"
+},
+"3": {
 "?BSHavokErrorIsTrue@BSHavokErrorStuff@f4m_1414b2a40@@YA_NXZ": "?BSHavokErrorIsTrue@BSHavokErrorStuff@@YA_NXZ",
 "?DAT_142dba240@f4m_1414b2500@@3PADA": "??_C@_0DB@NBGBDCPF@Base?2ThreadSafetyCheck?2hknpThrea@",
 "?DAT_142dba240@f4m_1414b2700@@3PADA": "??_C@_0DB@NBGBDCPF@Base?2ThreadSafetyCheck?2hknpThrea@",
@@ -33,11 +39,5 @@
 "hkError_messageError": "?messageError@hkError@@SAHHPEBD0H@Z",
 "hkOstream_op_shift_left": "??6hkOstream@@QEAAAEAV0@PEBD@Z",
 "hkThread_getMyThreadId": "?getMyThreadId@hkThread@@SA_KXZ"
-},
-"2": {
-"??0hkCriticalSection@f4m_1414b2460@@QEAA@H@Z": "??0hkCriticalSection@@QEAA@H@Z",
-"??0hknpThreadSafetyCheck@f4m_1414b2460@@QEAA@XZ": "??0hknpThreadSafetyCheck@@QEAA@XZ",
-"?DAT_142dba240@f4m_1414b2460@@3QBDB": "??_C@_0DB@NBGBDCPF@Base?2ThreadSafetyCheck?2hknpThrea@",
-"?releaseReadAccess@hknpThreadSafetyCheck@f4m_1414b2640@@QEAAXXZ": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ"
 }
 }

@@ -1,5 +1,16 @@
 {
-"1": {
+"2": {
+"??_7BGSProcedureBase@f4m_1406e18f0@@6B@": "??_7BGSProcedureBase@@6B@",
+"??_7BGSProcedureForceGreet@f4m_1406e18f0@@6B@": "??_7BGSProcedureForceGreet@@6B@",
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?BSTArrayBase_ctor@f4m_1406e18f0@@YAPEAUBSTArrayBase@@PEAU2@@Z": "??0BSTArrayBase@@QEAA@XZ",
+"?BSTArrayHeapAllocator_ctor@f4m_1406e18f0@@YAPEAVBSTArrayHeapAllocator@@PEAV2@@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ",
+"?BSTDerivedCreator_Create@f4m_1406e18f0@@YAPEAVBGSProcedureBase@1@XZ": "?Create@?$BSTDerivedCreator@VBGSProcedureForceGreet@@VIProcedure@@@@UEBAPEAVIProcedure@@XZ",
+"?DAT_1438cc980@f4m_1406e18f0@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_1406e18f0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?MemoryManager_UpdateInitState@f4m_1406e18f0@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
+},
+"3": {
 "??0?$AutoRegisterCreator@VBGSProcedureForceGreet@f4m_1406e15a0@@V?$BSTCreateFactoryManager@VBSFixedString@f4m_1406e15a0@@VIProcedure@2@$0BAA@@2@@f4m_1406e15a0@@QEAA@AEAVBSFixedString@1@@Z": "??0?$AutoRegisterCreator@VBGSProcedureForceGreet@@V?$BSTCreateFactoryManager@VBSFixedString@@VIProcedure@@$0BAA@@@@@QEAA@AEBVBSFixedString@@@Z",
 "??0?$BGSProcedureTyped@VBGSProcedureBase@f4m_1406e1640@@$1?kProcedureForceGreetParamTypes@2@3QBUBGSProcedureParamInfo@2@B@f4m_1406e1640@@QEAA@XZ": "??0?$BGSProcedureTyped@VBGSProcedureBase@@$1?kProcedureForceGreetParamTypes@@3QBUBGSProcedureParamInfo@@B@@QEAA@XZ",
 "??0BGSProcedureForceGreet@f4m_1406e16a0@@QEAA@XZ": "??0BGSProcedureForceGreet@@QEAA@XZ",
@@ -22,7 +33,6 @@
 "?AutoRegisterCreator_BGSProcedureForceGreet_ScalarDeletingDestructor@f4m_1406e1740@@YAPEAV?$IBSTCreator@VIProcedure@f4m_1406e1740@@@1@PEAV21@I@Z": "??_E?$AutoRegisterCreator@VBGSProcedureForceGreet@@V?$BSTCreateFactoryManager@VBSFixedString@@VIProcedure@@$0BAA@@@@@UEAAPEAXI@Z",
 "?AutoRegisterFactory_ctor@?$AutoRegisterFactory@U?$BSTDerivedCreator@VBGSProcedureForceGreet@f4m_1406e15f0@@VIProcedure@2@@f4m_1406e15f0@@V?$BSTCreateFactoryManager@VBSFixedString@f4m_1406e15f0@@VIProcedure@2@$0BAA@@2@@f4m_1406e15f0@@QEAAPEAV12@AEBVBSFixedString@2@@Z": "??0?$AutoRegisterFactory@U?$BSTDerivedCreator@VBGSProcedureForceGreet@@VIProcedure@@@@V?$BSTCreateFactoryManager@VBSFixedString@@VIProcedure@@$0BAA@@@@@QEAA@AEBVBSFixedString@@@Z",
 "?AutoRegisterFactory_scalar_deleting_destructor@f4m_1406e1790@@YAPEAXPEAUPolymorphicObject@1@I@Z": "??_E?$AutoRegisterFactory@U?$BSTDerivedCreator@VBGSProcedureForceGreet@@VIProcedure@@@@V?$BSTCreateFactoryManager@VBSFixedString@@VIProcedure@@$0BAA@@@@@UEAAPEAXI@Z",
-"?BGSPackageDataTopic_QData@f4m_1406e19e0@@YAPEAXPEAUUnkObject@1@@Z": "?QData@BGSPackageDataTopic@@QEBAAEBVBGSTopicSubtypeUnion@@XZ",
 "?BGSProcedureBase_ParameterArray_GetParam@f4m_1406e0e00@@YAPEAUTopicParam@1@PEBXIPEAVTESPackage@1@@Z": "?GetParam@ParameterArray@BGSProcedureBase@@QEBAPEAVIPackageData@@IAEAVBGSPackageDataList@@@Z",
 "?BGSProcedureBase_dtor@f4m_1406e17e0@@YAXPEAXH@Z": "??1BGSProcedureBase@@UEAA@XZ",
 "?BGSProcedureBase_dtor@f4m_1406e1890@@YAXPEAX@Z": "??1BGSProcedureBase@@UEAA@XZ",
@@ -128,7 +138,6 @@
 "?BSTSingletonImplicit_QInstance@f4m_1406e0d30@@YAAEAVBSTFactoryManager_1406e8500@1@XZ": "?QInstance@?$BSTSingletonImplicit@V?$BSTFactoryManager@VBSFixedString@@U?$IBSTCreator@VIProcedureTreeExecState@@@@$0BAA@VBSTSingletonImplicit@@@@@@SAAEAV?$BSTFactoryManager@VBSFixedString@@U?$IBSTCreator@VIProcedureTreeExecState@@@@$0BAA@VBSTSingletonImplicit@@@@XZ",
 "?BSTSingletonImplicit_QInstance_2@?$BSTCreateFactoryManager@VBSFixedString@f4m_1406e15f0@@VIProcedure@2@$0BAA@@f4m_1406e15f0@@SAPEAV12@XZ": "?QInstance@?$BSTSingletonImplicit@V?$BSTFactoryManager@VBSFixedString@@U?$IBSTCreator@VIProcedure@@@@$0BAA@VBSTSingletonImplicit@@@@@@SAAEAV?$BSTFactoryManager@VBSFixedString@@U?$IBSTCreator@VIProcedure@@@@$0BAA@VBSTSingletonImplicit@@@@XZ",
 "?BSTSingletonImplicit_QInstance_2@f4m_1406e15a0@@YAPEAUFactoryManager@1@XZ": "?QInstance@?$BSTSingletonImplicit@V?$BSTFactoryManager@VBSFixedString@@U?$IBSTCreator@VIProcedure@@@@$0BAA@VBSTSingletonImplicit@@@@@@SAAEAV?$BSTFactoryManager@VBSFixedString@@U?$IBSTCreator@VIProcedure@@@@$0BAA@VBSTSingletonImplicit@@@@XZ",
-"?DAT_142c494e8@f4m_142a5be00@@3MA": "__real@41700000",
 "?DAT_142c49d38@f4m_1406e1790@@3DA": "??_7?$IBSTCreator@VIProcedure@@@@6B@",
 "?DAT_142c49d38@f4m_142bba7c0@@3DA": "??_7?$IBSTCreator@VIProcedure@@@@6B@",
 "?DAT_14373e338@f4m_1406e1a30@@3PAUEntry_1406e1a30@1@A": "?kProcedureForceGreetParamTypes@@3QBUBGSProcedureParamInfo@@B+0x8",
@@ -164,14 +173,10 @@
 "?DAT_145a05428@f4m_142a5c010@@3MA": "vHk2BSScaleSC+0x8",
 "?DAT_145a05434@f4m_142a5bfe0@@3MA": "vBS2HkScaleSC+0x4",
 "?DAT_145a05438@f4m_142a5bfe0@@3MA": "vBS2HkScaleSC+0x8",
-"?DEG_15_f@f4m_142a5be00@@3MA": "DEG_15",
 "?DEG_15_f@f4m_142a5be70@@3MA": "DEG_15",
 "?DEG_15_f@f4m_142a5be90@@3MA": "DEG_15",
-"?DEG_1_f@f4m_142a5be00@@3MA": "DEG_1",
-"?DEG_1_f@f4m_142a5be20@@3MA": "DEG_1",
 "?DEG_1_f@f4m_142a5beb0@@3MA": "DEG_1",
 "?DEG_1_f@f4m_142a5bed0@@3MA": "DEG_1",
-"?DEG_TO_RAD@f4m_142a5be20@@3MA": "DEG_TO_RAD",
 "?DestroyNamedEntry_1406e11b0@f4m_1406e11b0@@YAXXZ": "?UnitTestBGSProcedureForceGreet@@YAXXZ",
 "?EmptyIdentifierSC_f@f4m_142a5be40@@3PAEA": "EmptyIdentifierSC",
 "?InitExecState@BGSProcedureForceGreet@f4m_1406e0e00@@UEBAXAEAVBGSProcessContext@2@@Z": "?InitExecState@BGSProcedureForceGreet@@UEBAXAEAVBGSProcessContext@@@Z",
@@ -186,7 +191,6 @@
 "?MemoryManager_UpdateInitState@f4m_1406e17e0@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?MemoryManager_UpdateInitState@f4m_1406e1840@@YAXPEAXPEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?MemoryManager_UpdateInitState@f4m_1406e1890@@YAXPEAUMemoryManager@1@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?MenuTopicManager_SetForceCameraRotation@f4m_1406e1a70@@YAXPEAUFlagSetter@1@E@Z": "?SetForceCameraRotation@MenuTopicManager@@QEAAX_N@Z",
 "?Movement_Constants_init_fMaxAngleToConsiderForwardC@f4m_142a5be70@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''",
 "?Movement_Constants_init_fSmallAngleS@f4m_142a5beb0@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fSmallAngleS''",
 "?Movement_Constants_init_fSmallAngleSpeedS@f4m_142a5bed0@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''",
@@ -267,8 +271,6 @@
 "?fSmallAngleS_f@f4m_142a5beb0@@3MA": "fSmallAngleS",
 "?fSmallAngleSpeedS_f@f4m_142a5bed0@@3MA": "fSmallAngleSpeedS",
 "?hPlayer@f4m_1406e0e00@@3IA": "?hPlayer@@3V?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@A",
-"?init_DEG_15@f4m_142a5be00@@YAXXZ": "`dynamic initializer for 'DEG_15''",
-"?init_DEG_1@f4m_142a5be20@@YAXXZ": "`dynamic initializer for 'DEG_1''",
 "?init_HandleEntries@f4m_142a5bbc0@@YAHXZ": "`dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
 "?init_HandleManagerLock@f4m_142a5bbf0@@YAPEAXXZ": "`dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''",
 "?init_MaxKeyValue@f4m_142a5bc00@@YAPEAXXZ": "`dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer * __ptr64,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >,16384>::MaxKeyValue''",
@@ -327,16 +329,5 @@
 "InitSDM_2_destroy_autoRegBGSProcedureForceGreet": "`BGSProcedureForceGreet::InitSDM'::`2'::`dynamic atexit destructor for 'autoRegBGSProcedureForceGreet''",
 "atexit_f": "atexit",
 "autoRegBGSProcedureForceGreet_f": "autoRegBGSProcedureForceGreet"
-},
-"2": {
-"??_7BGSProcedureBase@f4m_1406e18f0@@6B@": "??_7BGSProcedureBase@@6B@",
-"??_7BGSProcedureForceGreet@f4m_1406e18f0@@6B@": "??_7BGSProcedureForceGreet@@6B@",
-"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?BSTArrayBase_ctor@f4m_1406e18f0@@YAPEAUBSTArrayBase@@PEAU2@@Z": "??0BSTArrayBase@@QEAA@XZ",
-"?BSTArrayHeapAllocator_ctor@f4m_1406e18f0@@YAPEAVBSTArrayHeapAllocator@@PEAV2@@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ",
-"?BSTDerivedCreator_Create@f4m_1406e18f0@@YAPEAVBGSProcedureBase@1@XZ": "?Create@?$BSTDerivedCreator@VBGSProcedureForceGreet@@VIProcedure@@@@UEBAPEAVIProcedure@@XZ",
-"?DAT_1438cc980@f4m_1406e18f0@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_1406e18f0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_UpdateInitState@f4m_1406e18f0@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
 }
 }

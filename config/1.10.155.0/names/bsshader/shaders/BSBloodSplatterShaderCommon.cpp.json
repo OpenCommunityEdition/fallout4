@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?BSBloodSplatterShaderMacros_Get@f4m_1428dc110@@YAPEAUNames_1428dc110@1@IPEAU21@@Z": "?Get@BSBloodSplatterShaderMacros@@YAPEAUShaderMacro@BSGraphics@@IPEAU23@@Z",
 "?BSBloodSplatterShaderMacros_GetPixelShaderID@f4m_1428dc180@@YAHH@Z": "?GetPixelShaderID@BSBloodSplatterShaderMacros@@YAII@Z",
 "?BSBloodSplatterShaderMacros_GetShaderVersion@f4m_1428dc190@@YAHPEAX@Z": "?GetShaderVersion@BSBloodSplatterShaderMacros@@YAIXZ",

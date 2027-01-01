@@ -1,5 +1,9 @@
 {
-"1": {
+"2": {
+"?getConstraintInfoUtil@hkpConstraintData@f4m_1419c83b0@@SAXPEBUhkpConstraintAtom@2@HAEAUConstraintInfo@12@@Z": "?getConstraintInfoUtil@hkpConstraintData@@SAXPEBUhkpConstraintAtom@@HAEAUConstraintInfo@1@@Z",
+"__ImageBase": "_sub_140000000"
+},
+"3": {
 "??$add@UBilateral1D@hkpJacobianSchemaInfo@f4m_1419c8610@@@hkpConstraintInfo@f4m_1419c8610@@QEAAXXZ": "??$add@UAngularLimits1D@hkpJacobianSchemaInfo@@@hkpConstraintInfo@@QEAAXXZ",
 "??$add@UBilateralUserTau1D@hkpJacobianSchemaInfo@f4m_1419c8630@@@hkpConstraintInfo@f4m_1419c8630@@QEAAXXZ": "??$add@UBilateral1D@hkpJacobianSchemaInfo@@@hkpConstraintInfo@@QEAAXXZ",
 "??$add@UStableAngular3D@hkpJacobianSchemaInfo@f4m_1419c8690@@@hkpConstraintInfo@f4m_1419c8690@@QEAAXXZ": "??$add@UStableAngular3D@hkpJacobianSchemaInfo@@@hkpConstraintInfo@@QEAAXXZ",
@@ -17,7 +21,6 @@
 "?get@hkEnum_operator_enum_hkpConstraintAtom_AtomType@f4m_1419c8720@@QEBAIXZ": "??B?$hkEnum@W4AtomType@hkpConstraintAtom@@G@@QEBA?AW4AtomType@hkpConstraintAtom@@XZ",
 "?getBreachImpulse@hkpConstraintData@f4m_1419c8300@@UEBAMXZ": "?getBreachImpulse@hkpConstraintData@@UEBAMXZ",
 "?getMaximumLinearImpulse@hkpConstraintData@f4m_1419c82e0@@UEBAMXZ": "?getMaximumLinearImpulse@hkpConstraintData@@UEBAMXZ",
-"?hkAddByteOffsetConst_f@f4m_1419c8710@@YAPEADPEAD_K@Z": "??$hkAddByteOffsetConst@$$CBUhkpConstraintAtom@@@@YAPEBUhkpConstraintAtom@@PEBU0@_J@Z",
 "?hkMath_max2@f4m_1419c8270@@YAHHH@Z": "hkMath::max2<int,int>",
 "?hkMath_max2_2@f4m_1419c8280@@YAHHH@Z": "hkMath::_max2<int>",
 "?hkString_memSet@f4m_1419c8370@@YAX_K0@Z": "?memSet@hkString@@YAXPEAXHH@Z",
@@ -85,8 +88,7 @@
 "?next@hkpWheelFrictionConstraintAtom@f4m_1419c8a30@@QEBAPEAUhkpConstraintAtom@2@XZ": "?next@hkpWheelFrictionConstraintAtom@@QEBAPEAUhkpConstraintAtom@@XZ",
 "?setBodyToNotify@hkpConstraintData@f4m_1419c82d0@@UEAAXH@Z": "?setBreachImpulse@hkpConstraintData@@UEAAXM@Z"
 },
-"2": {
-"?getConstraintInfoUtil@hkpConstraintData@f4m_1419c83b0@@SAXPEBUhkpConstraintAtom@2@HAEAUConstraintInfo@12@@Z": "?getConstraintInfoUtil@hkpConstraintData@@SAXPEBUhkpConstraintAtom@@HAEAUConstraintInfo@1@@Z",
-"__ImageBase": "_sub_140000000"
+"4": {
+"?hkAddByteOffsetConst_f@f4m_1419c8710@@YAPEADPEAD_K@Z": "??$hkAddByteOffsetConst@$$CBUhkpConstraintAtom@@@@YAPEBUhkpConstraintAtom@@PEBU0@_J@Z"
 }
 }

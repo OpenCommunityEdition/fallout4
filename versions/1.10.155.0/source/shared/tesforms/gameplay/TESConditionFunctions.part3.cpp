@@ -2370,19 +2370,3 @@ bool Actor::IsBeingRidden() const {
     return false;
 }
 }   // namespace f4m_1404de3d0
-
-// @f4 0x1429d0fd0
-// `dynamic initializer for 'bTestLeftSideCameras''   tesconditionfunctions.cpp:9099
-namespace f4m_1429d0fe0 {
-// src: PC_PDB_2019 0x1429d0fe0: bTestLeftSideCameras. One definition, two functions: its dynamic initializer 0x1429d0fe0 and its atexit
-// destructor 0x142b6c2b0.
-SettingT<INISettingCollection> bTestLeftSideCameras("bTestLeftSideCameras:Camera", false);
-}   // namespace f4m_1429d0fe0
-
-// @f4 0x142b6c2a0
-// `dynamic atexit destructor for 'bTestLeftSideCameras''
-namespace f4m_142b6c2b0 {
-// src: PC_PDB_2019 0x1429d0fe0: bTestLeftSideCameras. One definition, two functions: its dynamic initializer 0x1429d0fe0 and its atexit
-// destructor 0x142b6c2b0.
-SettingT<INISettingCollection> bTestLeftSideCameras("bTestLeftSideCameras:Camera", false);
-}   // namespace f4m_142b6c2b0

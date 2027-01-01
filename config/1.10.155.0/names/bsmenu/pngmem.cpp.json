@@ -1,5 +1,12 @@
 {
-"1": {
+"2": {
+"?png_create_struct_2@f4m_1424794d0@@YAPEAXHP6APEAXPEAX_K@Z0@Z": "png_create_struct_2"
+},
+"3": {
+"?png_free_f@f4m_1424796f0@@YAXPEAUA_@1@PEAUB_@1@@Z": "png_free",
+"free_f": "free"
+},
+"5": {
 "?DAT_14302b5c8@f4m_142479720@@3PADA": "??_C@_0O@BPALFKAJ@Out?5of?5Memory?$AA@",
 "?free_f@f4m_142479600@@YAXPEAX@Z": "free",
 "?malloc_f@f4m_142479720@@YAPEAXPEAX@Z": "malloc",
@@ -12,12 +19,5 @@
 "?png_malloc_f@f4m_142479690@@YAPEAXPEAUAllocManager_142479690@1@_K@Z": "png_malloc",
 "?png_malloc_warn_f@f4m_142479720@@YAPEAXPEAUObject@1@PEAX@Z": "png_malloc_warn",
 "?png_set_mem_fn_f@f4m_142479620@@YAX_K000@Z": "png_set_mem_fn"
-},
-"2": {
-"?png_create_struct_2@f4m_1424794d0@@YAPEAXHP6APEAXPEAX_K@Z0@Z": "png_create_struct_2"
-},
-"3": {
-"?png_free_f@f4m_1424796f0@@YAXPEAUA_@1@PEAUB_@1@@Z": "png_free",
-"free_f": "free"
 }
 }

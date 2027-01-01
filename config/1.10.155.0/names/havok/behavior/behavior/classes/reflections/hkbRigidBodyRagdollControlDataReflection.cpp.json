@@ -1,7 +1,5 @@
 {
-"1": {
-"??0hkbRigidBodyRagdollControlData@f4m_141de96f0@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkbRigidBodyRagdollControlData@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"??2hkbRigidBodyRagdollControlData@f4m_141de9700@@SAPEAX_KPEAX@Z": "??2hkbKeyFrameControlData@@SAPEAX_KPEAX@Z",
+"2": {
 "?cleanupLoadedObjecthkbKeyFrameControlData_f@f4m_141de96b0@@YAXXZ": "cleanupLoadedObjecthkbKeyFrameControlData",
 "?cleanupLoadedObjecthkbRigidBodyRagdollControlData_f@f4m_141de96d0@@YAXXZ": "cleanupLoadedObjecthkbRigidBodyRagdollControlData",
 "?finishLoadedObjecthkbKeyFrameControlData_f@f4m_141de96a0@@YAXXZ": "finishLoadedObjecthkbKeyFrameControlData",
@@ -12,13 +10,11 @@
 "?hkbKeyFrameControlDataClass_f@f4m_141de9680@@3PAEA": "?hkbKeyFrameControlDataClass@@3VhkClass@@B",
 "?hkbKeyFrameControlDataClass_f@f4m_142b015b0@@3PAEA": "?hkbKeyFrameControlDataClass@@3VhkClass@@B",
 "?hkbKeyFrameControlData_Default@f4m_142b015b0@@3QBDB": "hkbKeyFrameControlData_Default",
-"?hkbKeyFrameControlData_ctor@Obj_141de96e0@f4m_141de96e0@@QEAAPEAXXZ": "??0hkbKeyFrameControlData@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hkbKeyFrameControlData_staticClass@f4m_141de9680@@YAPEAXXZ": "?staticClass@hkbKeyFrameControlData@@SAAEBVhkClass@@XZ",
 "?hkbRigidBodyRagdollControlDataClass_Members@f4m_142b01620@@3PAEA": "hkbRigidBodyRagdollControlDataClass_Members",
 "?hkbRigidBodyRagdollControlDataClass_f@f4m_141de9690@@3PAEA": "?hkbRigidBodyRagdollControlDataClass@@3VhkClass@@B",
 "?hkbRigidBodyRagdollControlDataClass_f@f4m_142b01620@@3PAEA": "?hkbRigidBodyRagdollControlDataClass@@3VhkClass@@B",
 "?hkbRigidBodyRagdollControlData_Default@f4m_142b01620@@3PAEA": "hkbRigidBodyRagdollControlData_Default",
-"?hkbRigidBodyRagdollControlData_op_new@f4m_141de9710@@YAPEAX_JPEAX@Z": "??2hkbRigidBodyRagdollControlData@@SAPEAX_KPEAX@Z",
 "?hkbRigidBodyRagdollControlData_staticClass@f4m_141de9690@@YAPEAXXZ": "?staticClass@hkbRigidBodyRagdollControlData@@SAAEBVhkClass@@XZ",
 "?init_hkbKeyFrameControlDataClass@f4m_142b015b0@@YAXXZ": "`dynamic initializer for 'hkbKeyFrameControlDataClass''",
 "?init_hkbRigidBodyRagdollControlDataClass@f4m_142b01620@@YAXXZ": "`dynamic initializer for 'hkbRigidBodyRagdollControlDataClass''"

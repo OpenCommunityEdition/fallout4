@@ -2016,11 +2016,3 @@ void MountInteraction::EndMountState()
     spactor->uiFlags02 &= ~0x10;
 }
 }   // namespace f4m_140e949a0
-
-// @f4 0x142be01b0
-// `dynamic atexit destructor for 'fHorseControlsDampenTimeMultiplierS''
-namespace f4m_142be01c0 {
-// src: PC_PDB_2019 0x142aa9930: fHorseControlsDampenTimeMultiplierS. One definition, two functions: its dynamic initializer 0x142aa9930 and its atexit
-// destructor 0x142be01c0.
-SettingT<INISettingCollection> fHorseControlsDampenTimeMultiplierS("fHorseControlsDampenTimeMultiplier:Controls", 10.0f);
-}   // namespace f4m_142be01c0

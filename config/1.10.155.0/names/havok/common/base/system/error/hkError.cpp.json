@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?DAT_142dc0e20@f4m_1416de070@@3DA": "??_7hkErrStream@@6B@",
 "?DAT_142dc0e20@f4m_1416de130@@3PAPEAXA": "??_7hkErrStream@@6B@",
 "?DAT_142dc0e48@f4m_1416de150@@3PAEA": "??_C@_0CB@KOHDINNF@Reference?5count?5error?5on?5object?5@",
@@ -17,13 +17,11 @@
 "?hkErrStream_ctor@f4m_1416de150@@YAPEAXPEAX0H@Z": "??0hkErrStream@@QEAA@PEAXH@Z",
 "?hkErrStream_dtor@f4m_1416de130@@YAXPEAUObject@1@@Z": "??1hkErrStream@@UEAA@XZ",
 "?hkErrStream_dtor@f4m_1416de150@@YAXPEAX@Z": "??1hkErrStream@@UEAA@XZ",
-"?hkErrStream_op_delete@f4m_1416de2f0@@YAXPEAX_K@Z": "??3hkErrStream@@SAXPEAX_K@Z",
 "?hkError_messageAssert@f4m_1416ddff0@@YAXH_JPEAXH@Z": "?messageAssert@hkError@@SAHHPEBD0H@Z",
 "?hkError_messageError@f4m_1416de030@@YAXI_K0I@Z": "?messageError@hkError@@SAHHPEBD0H@Z",
 "?hkError_messageError@f4m_1416de150@@YAHHPEAXPEBDH@Z": "?messageError@hkError@@SAHHPEBD0H@Z",
 "?hkError_messageReport@f4m_1416ddf70@@YAXI_K0I@Z": "?messageReport@hkError@@SAHHPEBD0H@Z",
 "?hkError_messageWarning@f4m_1416ddfb0@@YAXI_K0I@Z": "?messageWarning@hkError@@SAHHPEBD0H@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_1416de2f0@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_1416de2f0@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkOstream_ctor@f4m_1416de070@@YAPEAUhkErrStream@1@PEAU21@H@Z": "??0hkOstream@@QEAA@PEAVhkStreamWriter@@@Z",
 "?hkOstream_dtor@f4m_1416de130@@YAXPEAUObject@1@@Z": "??1hkOstream@@UEAA@XZ",
 "?hkOstream_op_shift_left@f4m_1416de150@@YAPEAXPEAX0@Z": "??6hkOstream@@QEAAAEAV0@PEBX@Z",
@@ -35,8 +33,6 @@
 "?hkSingleton_s_instance@f4m_1416ddff0@@3PEAUObj_1416ddff0@1@EA": "?s_instance@?$hkSingleton@VhkError@@@@2PEAVhkError@@EA",
 "?hkSingleton_s_instance@f4m_1416de030@@3PEAVType_145b03130@1@EA": "?s_instance@?$hkSingleton@VhkError@@@@2PEAVhkError@@EA",
 "?init_hkSingletonRegisterhkError@f4m_142ae0c40@@YAXXZ": "`dynamic initializer for 'hkSingletonRegisterhkError''",
-"?setAndDontIncrementRefCount@?$hkRefPtr@UObj_1416de3c0@f4m_1416de3c0@@@f4m_1416de3c0@@QEAAXPEAUObj_1416de3c0@2@@Z": "?setAndDontIncrementRefCount@?$hkRefPtr@VhkStreamWriter@@@@QEAAXPEAVhkStreamWriter@@@Z",
-"?target_1416de340@f4m_1416de340@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkErrStream@@UEAAPEAXI@Z",
 "DAT_142dc0fc8": "??_C@_0BJ@FDJBNH@System?2Error?2hkError?4cpp?$AA@",
 "DAT_14382c868": "hkSingletonRegisterhkError+0x10",
 "hkErrStream_ctor": "??0hkErrStream@@QEAA@PEAXH@Z",

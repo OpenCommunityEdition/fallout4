@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?BSNavmeshTriangleDoorPortal_FixupNumericID@Object_142510120@f4m_142510120@@QEAAXXZ": "?FixupNumericID@BSNavmeshTriangleDoorPortal@@QEAAXAEAVBSPathingNumericIDVisitor@@@Z",
 "?BSNavmeshTriangleDoorPortal_IsValid@f4m_142510130@@YA_NPEAUObject@1@@Z": "?IsValid@BSNavmeshTriangleDoorPortal@@QEBA_NXZ",
 "?BSNavmeshTriangleDoorPortal_Read@f4m_1425100e0@@YAXPEADPEAUStream_1425100e0@1@@Z": "?Read@BSNavmeshTriangleDoorPortal@@QEAAXAEAVBSPathingStreamRead@@@Z",

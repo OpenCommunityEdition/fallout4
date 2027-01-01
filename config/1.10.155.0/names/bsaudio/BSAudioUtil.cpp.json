@@ -1,5 +1,8 @@
 {
-"1": {
+"2": {
+"?BSAudioUtil_AmplitudeRatioToDecibels@f4m_141aedff0@@YAMM@Z": "?AmplitudeRatioToDecibels@BSAudioUtil@@YAMM@Z"
+},
+"3": {
 "??1BSIAttenuationCharacteristics@BSISoundOutputModel@f4m_141aee0b0@@UEAA@XZ": "??1BSIAttenuationCharacteristics@BSISoundOutputModel@@UEAA@XZ",
 "??_7BSIAttenuationCharacteristics@BSISoundOutputModel@f4m_141aee0b0@@6B@": "??_7BSIAttenuationCharacteristics@BSISoundOutputModel@@6B@",
 "??_7BSISoundOutputModel@f4m_141aee090@@6B@": "??_7BSISoundOutputModel@@6B@",
@@ -24,8 +27,5 @@
 "?SliderTranslationLogInvC_f@f4m_142aebae0@@3MA": "SliderTranslationLogInvC",
 "?fDecibelsPerMillibelC@f4m_141aedf00@@3MB": "fDecibelsPerMillibelC",
 "?init_SliderTranslationLogInvC@f4m_142aebae0@@YAXXZ": "`anonymous namespace'::`dynamic initializer for 'SliderTranslationLogInvC''"
-},
-"2": {
-"?BSAudioUtil_AmplitudeRatioToDecibels@f4m_141aedff0@@YAMM@Z": "?AmplitudeRatioToDecibels@BSAudioUtil@@YAMM@Z"
 }
 }

@@ -1,5 +1,24 @@
 {
-"1": {
+"2": {
+"?LogWithSourcePrefix@f4m_1425a7380@@YAXHHPEBD0PEAD@Z": "?Log@Logger@bnet@@CAXW4LoggerSeverity@2@W4LoggerChannel@2@PEBD2PEAD@Z",
+"?bnet_Logger_sLog@f4m_1425a7ad0@@YAXHHPEB_W@Z": "?sLog@Logger@bnet@@CAXW4LoggerSeverity@2@W4LoggerChannel@2@PEB_W@Z",
+"?bnet_Logger_s_logFct@f4m_1425a7380@@3PEAXEA": "?s_logFct@Logger@bnet@@0P6AXW4LoggerSeverity@2@W4LoggerChannel@2@PEBD@ZEA",
+"?bnet_Logger_s_logFct@f4m_1425a7c70@@3P6AXHHPEBD@ZEA": "?s_logFct@Logger@bnet@@0P6AXW4LoggerSeverity@2@W4LoggerChannel@2@PEBD@ZEA",
+"?bnet_Logger_s_logFct@f4m_1425a7d40@@3P6AXHHPEBD@ZEA": "?s_logFct@Logger@bnet@@0P6AXW4LoggerSeverity@2@W4LoggerChannel@2@PEBD@ZEA",
+"?bnet_Logger_vLog@f4m_1425a7380@@YAXHHPEBD_K0PEAD@Z": "?vLog@Logger@bnet@@CAXW4LoggerSeverity@2@W4LoggerChannel@2@PEBD_K2PEAD@Z",
+"?bnet_Logger_vLog@f4m_1425a7c70@@YAXHHPEBX_K00@Z": "?vLog@Logger@bnet@@CAXW4LoggerSeverity@2@W4LoggerChannel@2@PEBD_K2PEAD@Z",
+"?bnet_Logger_vLog_2@f4m_1425a7d40@@YAXHHPEBX_K0PEAX@Z": "?vLog@Logger@bnet@@CAXW4LoggerSeverity@2@W4LoggerChannel@2@PEB_W_K2PEAD@Z",
+"?bnet_ToString@f4m_1425a7380@@YAPEBDH@Z": "?ToString@bnet@@YAPEBDW4LoggerSeverity@1@@Z",
+"?detail_FixedString_format@LogPrefixBuffer@f4m_1425a7380@@QEAAAEAU12@PEBDZZ": "?format@?$FixedString@D$0GE@$0A@$0A@V?$StdAllocator@D@_impl@bnet@@@_detail@_impl@bnet@@QEAAAEAV1234@PEBDZZ",
+"?impl_StringUtil_SafeCopy@f4m_1425a7c70@@YAXPEBXPEAD_K2@Z": "?SafeCopy@StringUtil@_impl@bnet@@SAXPEBDPEAD_K@Z",
+"?impl_StringUtil_SafeCopy_2@f4m_1425a7d40@@YAXPEBXPEA_W_K@Z": "?SafeCopy@StringUtil@_impl@bnet@@SAXPEB_WPEA_W_K@Z",
+"?impl_StringUtil_WCharToChar@f4m_1425a7d40@@YAXPEAD_KPEB_W1@Z": "?WCharToChar@StringUtil@_impl@bnet@@SA_KPEAD_KPEB_W1@Z",
+"?impl_StringUtil_vsnprintf@f4m_1425a7c70@@YAHPEAD_KPEBX2@Z": "?vsnprintf@StringUtil@_impl@bnet@@SAHPEAD_KPEBD0@Z",
+"?impl_StringUtil_vsnwprintf@f4m_1425a7d40@@YAHPEA_W_KPEBXPEAX@Z": "?vsnwprintf@StringUtil@_impl@bnet@@SAHPEA_W_KPEB_WPEAD@Z",
+"bnet_Logger_s_logFct": "?s_logFct@Logger@bnet@@0P6AXW4LoggerSeverity@2@W4LoggerChannel@2@PEBD@ZEA",
+"impl_StringUtil_WCharToChar": "?WCharToChar@StringUtil@_impl@bnet@@SA_KPEAD_KPEB_W1@Z"
+},
+"3": {
 "??0detail_FixedString_ctor@f4m_1425a70d0@@QEAA@XZ": "??0?$FixedString@D$0CI@$0A@$0A@V?$StdAllocator@D@_impl@bnet@@@_detail@_impl@bnet@@QEAA@PEBD_K@Z",
 "??0impl_FixedString_ctor@f4m_1425a7090@@QEAA@XZ": "??0?$FixedString@$0CI@$0A@$0A@V?$StdAllocator@D@_impl@bnet@@@_impl@bnet@@QEAA@PEBD_K@Z",
 "?detail_FixedString_Append@f4m_1425a7090@@YAXPEAUimpl_FixedString_ctor@1@@Z": "?Append@?$FixedString@D$0CI@$0A@$0A@V?$StdAllocator@D@_impl@bnet@@@_detail@_impl@bnet@@AEAAXPEBD_K@Z",
@@ -19,24 +38,5 @@
 "?impl_StringUtil_CodePointLength@f4m_1425a7180@@YA_KPEBD@Z": "?CodePointLength@StringUtil@_impl@bnet@@SA_KPEBD@Z",
 "?impl_StringUtil_vsnprintf@f4m_1425a7b50@@YAHPEAXH00@Z": "?vsnprintf@StringUtil@_impl@bnet@@SAHPEAD_KPEBD0@Z",
 "?impl_StringUtil_vsnwprintf@f4m_1425a7bd0@@YAHPEAXH00@Z": "?vsnwprintf@StringUtil@_impl@bnet@@SAHPEA_W_KPEB_WPEAD@Z"
-},
-"2": {
-"?LogWithSourcePrefix@f4m_1425a7380@@YAXHHPEBD0PEAD@Z": "?Log@Logger@bnet@@CAXW4LoggerSeverity@2@W4LoggerChannel@2@PEBD2PEAD@Z",
-"?bnet_Logger_sLog@f4m_1425a7ad0@@YAXHHPEB_W@Z": "?sLog@Logger@bnet@@CAXW4LoggerSeverity@2@W4LoggerChannel@2@PEB_W@Z",
-"?bnet_Logger_s_logFct@f4m_1425a7380@@3PEAXEA": "?s_logFct@Logger@bnet@@0P6AXW4LoggerSeverity@2@W4LoggerChannel@2@PEBD@ZEA",
-"?bnet_Logger_s_logFct@f4m_1425a7c70@@3P6AXHHPEBD@ZEA": "?s_logFct@Logger@bnet@@0P6AXW4LoggerSeverity@2@W4LoggerChannel@2@PEBD@ZEA",
-"?bnet_Logger_s_logFct@f4m_1425a7d40@@3P6AXHHPEBD@ZEA": "?s_logFct@Logger@bnet@@0P6AXW4LoggerSeverity@2@W4LoggerChannel@2@PEBD@ZEA",
-"?bnet_Logger_vLog@f4m_1425a7380@@YAXHHPEBD_K0PEAD@Z": "?vLog@Logger@bnet@@CAXW4LoggerSeverity@2@W4LoggerChannel@2@PEBD_K2PEAD@Z",
-"?bnet_Logger_vLog@f4m_1425a7c70@@YAXHHPEBX_K00@Z": "?vLog@Logger@bnet@@CAXW4LoggerSeverity@2@W4LoggerChannel@2@PEBD_K2PEAD@Z",
-"?bnet_Logger_vLog_2@f4m_1425a7d40@@YAXHHPEBX_K0PEAX@Z": "?vLog@Logger@bnet@@CAXW4LoggerSeverity@2@W4LoggerChannel@2@PEB_W_K2PEAD@Z",
-"?bnet_ToString@f4m_1425a7380@@YAPEBDH@Z": "?ToString@bnet@@YAPEBDW4LoggerSeverity@1@@Z",
-"?detail_FixedString_format@LogPrefixBuffer@f4m_1425a7380@@QEAAAEAU12@PEBDZZ": "?format@?$FixedString@D$0GE@$0A@$0A@V?$StdAllocator@D@_impl@bnet@@@_detail@_impl@bnet@@QEAAAEAV1234@PEBDZZ",
-"?impl_StringUtil_SafeCopy@f4m_1425a7c70@@YAXPEBXPEAD_K2@Z": "?SafeCopy@StringUtil@_impl@bnet@@SAXPEBDPEAD_K@Z",
-"?impl_StringUtil_SafeCopy_2@f4m_1425a7d40@@YAXPEBXPEA_W_K@Z": "?SafeCopy@StringUtil@_impl@bnet@@SAXPEB_WPEA_W_K@Z",
-"?impl_StringUtil_WCharToChar@f4m_1425a7d40@@YAXPEAD_KPEB_W1@Z": "?WCharToChar@StringUtil@_impl@bnet@@SA_KPEAD_KPEB_W1@Z",
-"?impl_StringUtil_vsnprintf@f4m_1425a7c70@@YAHPEAD_KPEBX2@Z": "?vsnprintf@StringUtil@_impl@bnet@@SAHPEAD_KPEBD0@Z",
-"?impl_StringUtil_vsnwprintf@f4m_1425a7d40@@YAHPEA_W_KPEBXPEAX@Z": "?vsnwprintf@StringUtil@_impl@bnet@@SAHPEA_W_KPEB_WPEAD@Z",
-"bnet_Logger_s_logFct": "?s_logFct@Logger@bnet@@0P6AXW4LoggerSeverity@2@W4LoggerChannel@2@PEBD@ZEA",
-"impl_StringUtil_WCharToChar": "?WCharToChar@StringUtil@_impl@bnet@@SA_KPEAD_KPEB_W1@Z"
 }
 }

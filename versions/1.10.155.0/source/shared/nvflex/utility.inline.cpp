@@ -1,0 +1,139 @@
+// The inline functions and templates of headers that the original's compiler wrote out for utility.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#include "bscore/bscoretypes.h"
+#include "bscore/bstarray.h"
+#include "bscore/bsthashmap.h"
+#include "bscore/bstscattertable.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nipoint4.h"
+#include "havok/common/base/container/array/hkarrayutil.h"
+#include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/types/geometry/hkgeometry.h"
+#include "havok/common/base/types/hktrait.h"
+#include "havok/source/common/base/container/array/hkarray.h"
+#include "sdk/nvidia/include/flex.h"
+#include "shared/nvflex/pinnedarrayallocator.h"
+#include "shared/nvflex/utility.h"
+
+template unsigned int BSCRC32::CRC<NiPoint3>(NiPoint3 const &, unsigned int);
+template unsigned int BSCRC32::CRC<NiPoint3, BSIntToType<12>>(NiPoint3 const &, unsigned int, BSIntToType<12>);
+template void BSTArray<int, BSTArrayHeapAllocator>::ConstructItems<int const &>(unsigned int, unsigned int, int const &);
+template void BSTArray<NiPoint3, BSTArrayHeapAllocator>::ConstructItems<NiPoint3 const &>(unsigned int, unsigned int, NiPoint3 const &);
+template bool BSTScatterTableKernel<BSTScatterTableTraits<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPoint3>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<unsigned int>(BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage> const *, unsigned int, NiPoint3 const &, unsigned int &) const;
+template void BSTScatterTableBase<BSTScatterTableTraits<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPoint3>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (NiPoint3 const &, unsigned int const &)>(void (&)(NiPoint3 const &, unsigned int const &), bool);
+template unsigned char * hkMemoryAllocator::_bufAlloc<unsigned char>(int &);
+template void hkArrayUtil::constructWithCopy<unsigned char>(unsigned char *, int, unsigned char const &, hkTrait::TraitBool<1>);
+template void hkArrayUtil::constructWithCopy<int>(int *, int, int const &, hkTrait::TraitBool<1>);
+template void hkArrayUtil::destruct<unsigned char>(unsigned char *, int, hkTrait::TraitBool<1>);
+template void hkArrayUtil::destruct<int>(int *, int, hkTrait::TraitBool<1>);
+template void hkArrayUtil::destruct<hkGeometry::Triangle>(hkGeometry::Triangle *, int, hkTrait::TraitBool<1>);
+template int && std::move<int &>(int &);
+template NVFlex::Triangle && std::move<NVFlex::Triangle &>(NVFlex::Triangle &);
+template BSTArray<NVFlex::Triangle, BSTArrayHeapAllocator>::BSTArray<NVFlex::Triangle, BSTArrayHeapAllocator>();
+template BSTArray<NiPoint3, BSTArrayHeapAllocator>::BSTArray(unsigned int, unsigned int);
+template BSTDefaultScatterTable<NiPoint3, unsigned int>::BSTDefaultScatterTable<NiPoint3, unsigned int>();
+template BSTHashMap<NiPoint3, unsigned int, BSTDefaultScatterTable>::BSTHashMap<NiPoint3, unsigned int, BSTDefaultScatterTable>();
+template BSTHashMapBase<BSTHashMapTraits<NiPoint3, unsigned int, BSTDefaultScatterTable<NiPoint3, unsigned int>>>::BSTHashMapBase<BSTHashMapTraits<NiPoint3, unsigned int, BSTDefaultScatterTable<NiPoint3, unsigned int>>>();
+template BSTScatterTable<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::BSTScatterTable<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>();
+template BSTScatterTableBase<BSTScatterTableTraits<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPoint3>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableBase<BSTScatterTableTraits<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPoint3>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>();
+template BSTScatterTableDefaultHashPolicy<NiPoint3>::BSTScatterTableDefaultHashPolicy<NiPoint3>();
+template BSTScatterTableDefaultKVStorage<NiPoint3, unsigned int>::BSTScatterTableDefaultKVStorage(NiPoint3 const &, unsigned int const &);
+template BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage>>::BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage>>();
+template BSTScatterTableKernel<BSTScatterTableTraits<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPoint3>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel<BSTScatterTableTraits<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPoint3>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>();
+template hkArray<int, hkContainerHeapAllocator>::hkArray<int, hkContainerHeapAllocator>();
+template hkArray<hkGeometry::Triangle, hkContainerHeapAllocator>::hkArray<hkGeometry::Triangle, hkContainerHeapAllocator>();
+template hkArrayBase<unsigned char>::hkArrayBase<unsigned char>();
+template hkArrayBase<int>::hkArrayBase<int>();
+template hkArrayBase<hkGeometry::Triangle>::hkArrayBase<hkGeometry::Triangle>();
+template BSTArray<NVFlex::Triangle, BSTArrayHeapAllocator>::~BSTArray<NVFlex::Triangle, BSTArrayHeapAllocator>();
+template BSTDefaultScatterTable<NiPoint3, unsigned int>::~BSTDefaultScatterTable<NiPoint3, unsigned int>();
+template BSTHashMap<NiPoint3, unsigned int, BSTDefaultScatterTable>::~BSTHashMap<NiPoint3, unsigned int, BSTDefaultScatterTable>();
+template BSTHashMapBase<BSTHashMapTraits<NiPoint3, unsigned int, BSTDefaultScatterTable<NiPoint3, unsigned int>>>::~BSTHashMapBase<BSTHashMapTraits<NiPoint3, unsigned int, BSTDefaultScatterTable<NiPoint3, unsigned int>>>();
+template BSTScatterTable<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::~BSTScatterTable<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>();
+template BSTScatterTableBase<BSTScatterTableTraits<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPoint3>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableBase<BSTScatterTableTraits<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPoint3>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>();
+template BSTScatterTableDefaultHashPolicy<NiPoint3>::~BSTScatterTableDefaultHashPolicy<NiPoint3>();
+template BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage>::~BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage>();
+template BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage>>::~BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage>>();
+template BSTScatterTableKernel<BSTScatterTableTraits<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPoint3>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel<BSTScatterTableTraits<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPoint3>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>();
+template hkArray<unsigned char, hkContainerHeapAllocator>::~hkArray<unsigned char, hkContainerHeapAllocator>();
+template hkArray<int, hkContainerHeapAllocator>::~hkArray<int, hkContainerHeapAllocator>();
+template hkArray<hkGeometry::Triangle, hkContainerHeapAllocator>::~hkArray<hkGeometry::Triangle, hkContainerHeapAllocator>();
+template hkArrayBase<unsigned char>::~hkArrayBase<unsigned char>();
+template hkArrayBase<int>::~hkArrayBase<int>();
+template hkArrayBase<hkGeometry::Triangle>::~hkArrayBase<hkGeometry::Triangle>();
+template NVFlex::Triangle & BSTArray<NVFlex::Triangle, BSTArrayHeapAllocator>::operator[](unsigned int);
+template unsigned char & hkArrayBase<unsigned char>::operator[](int);
+template unsigned short const & hkArrayBase<unsigned short>::operator[](int) const;
+template int & hkArrayBase<int>::operator[](int);
+template hkGeometry::Triangle & hkArrayBase<hkGeometry::Triangle>::operator[](int);
+template unsigned int BSTArray<int, BSTArrayHeapAllocator>::Add(int &&);
+template unsigned int BSTArray<int, BSTArrayHeapAllocator>::Add(int const &);
+template unsigned int BSTArray<int, NVFlex::PinnedArrayAllocator>::Add();
+template unsigned int BSTArray<FlexCollisionGeometry, NVFlex::PinnedArrayAllocator>::Add();
+template unsigned int BSTArray<NVFlex::Quaternion, NVFlex::PinnedArrayAllocator>::Add();
+template unsigned int BSTArray<NVFlex::Triangle, BSTArrayHeapAllocator>::Add(NVFlex::Triangle &&);
+template unsigned int BSTArray<NiPoint3, BSTArrayHeapAllocator>::Add(NiPoint3 const &);
+template unsigned int BSTArray<NiPoint4, NVFlex::PinnedArrayAllocator>::Add();
+template unsigned int BSTArray<int, BSTArrayHeapAllocator>::AddUninitialized();
+template unsigned int BSTArray<int, NVFlex::PinnedArrayAllocator>::AddUninitialized();
+template unsigned int BSTArray<FlexCollisionGeometry, NVFlex::PinnedArrayAllocator>::AddUninitialized();
+template unsigned int BSTArray<NVFlex::Quaternion, NVFlex::PinnedArrayAllocator>::AddUninitialized();
+template unsigned int BSTArray<NVFlex::Triangle, BSTArrayHeapAllocator>::AddUninitialized();
+template unsigned int BSTArray<NiPoint4, NVFlex::PinnedArrayAllocator>::AddUninitialized();
+template BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
+template void BSTArray<NVFlex::Triangle, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTHashMapBase<BSTHashMapTraits<NiPoint3, unsigned int, BSTDefaultScatterTable<NiPoint3, unsigned int>>>::Clear(bool);
+template void BSTScatterTableBase<BSTScatterTableTraits<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPoint3>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::ClearImpl(bool);
+template void BSTArray<NVFlex::Triangle, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
+template void BSTScatterTableKernel<BSTScatterTableTraits<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPoint3>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage> *, NiPoint3 const &, unsigned int const &);
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage> *) const;
+template void BSTScatterTableKernel<BSTScatterTableTraits<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPoint3>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::DestructEntry(BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage> *);
+template void BSTArray<NVFlex::Triangle, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template bool BSTHashMapBase<BSTHashMapTraits<NiPoint3, unsigned int, BSTDefaultScatterTable<NiPoint3, unsigned int>>>::GetAt(NiPoint3 const &, unsigned int &) const;
+template BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPoint3>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt(BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage> const *, unsigned int, NiPoint3 const &) const;
+template bool BSTScatterTableBase<BSTScatterTableTraits<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPoint3>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(NiPoint3 const &, unsigned int &) const;
+template BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPoint3>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage> *);
+template unsigned int BSTScatterTableDefaultHashPolicy<NiPoint3>::Hash(NiPoint3 const &) const;
+template BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPoint3>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage> *, unsigned int);
+template BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPoint3>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
+template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPoint3>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::HashToIndex(unsigned int) const;
+template bool BSTArray<NiPoint3, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
+template bool BSTArray<NiPoint3, BSTArrayHeapAllocator>::InitialSetup(unsigned int, unsigned int);
+template void BSTScatterTableKernel<BSTScatterTableTraits<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPoint3>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::InitializeTable(BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage> *);
+template void BSTScatterTableKernel<BSTScatterTableTraits<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPoint3>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(NiPoint3 const &, unsigned int const &);
+template bool BSTHashMapBase<BSTHashMapTraits<NiPoint3, unsigned int, BSTDefaultScatterTable<NiPoint3, unsigned int>>>::QContainsKey(NiPoint3 const &) const;
+template bool BSTScatterTableKernel<BSTScatterTableTraits<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPoint3>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::QContainsKey(BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage> const *, unsigned int, NiPoint3 const &) const;
+template bool BSTScatterTableBase<BSTScatterTableTraits<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPoint3>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::QContainsKeyImpl(NiPoint3 const &) const;
+template NiPoint3 const & BSTScatterTableDefaultKVStorage<NiPoint3, unsigned int>::QKey() const;
+template NiPoint3 const & BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage>::QKey() const;
+template BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPoint3>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::QTerminatorAddr();
+template unsigned int const & BSTScatterTableDefaultKVStorage<NiPoint3, unsigned int>::QValue() const;
+template unsigned int const & BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage>::QValue() const;
+template void BSTScatterTableBase<BSTScatterTableTraits<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPoint3>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::Rehash();
+template void BSTArray<int, BSTArrayHeapAllocator>::RemoveLast();
+template bool BSTHashMapBase<BSTHashMapTraits<NiPoint3, unsigned int, BSTDefaultScatterTable<NiPoint3, unsigned int>>>::SetAt(NiPoint3 const &, unsigned int const &);
+template bool BSTScatterTableKernel<BSTScatterTableTraits<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPoint3>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::SetAt(BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage> *, unsigned int, BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage> *);
+template bool BSTScatterTableBase<BSTScatterTableTraits<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPoint3>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl(NiPoint3 const &, unsigned int const &);
+template bool BSTArray<NVFlex::Triangle, BSTArrayHeapAllocator>::SetSize(unsigned int);
+template void BSTScatterTableKernel<BSTScatterTableTraits<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPoint3>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
+template void BSTScatterTableDefaultKVStorage<NiPoint3, unsigned int>::SetValue(unsigned int const &);
+template void BSTScatterTableEntry<NiPoint3, unsigned int, BSTScatterTableDefaultKVStorage>::SetValue(unsigned int const &);
+template void BSTArray<NiPoint3, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
+template void hkArrayBase<unsigned char>::_clearAndDeallocate(hkMemoryAllocator &);
+template void hkArrayBase<int>::_clearAndDeallocate(hkMemoryAllocator &);
+template void hkArrayBase<hkGeometry::Triangle>::_clearAndDeallocate(hkMemoryAllocator &);
+template void hkArrayBase<int>::_pushBack(hkMemoryAllocator &, int const &);
+template void hkArrayBase<unsigned char>::_setDataUnchecked(unsigned char *, int, int);
+template void hkArrayBase<unsigned char>::clear();
+template void hkArrayBase<int>::clear();
+template void hkArrayBase<hkGeometry::Triangle>::clear();
+template void hkArray<unsigned char, hkContainerHeapAllocator>::clearAndDeallocate();
+template void hkArray<int, hkContainerHeapAllocator>::clearAndDeallocate();
+template void hkArray<hkGeometry::Triangle, hkContainerHeapAllocator>::clearAndDeallocate();
+template int hkArrayBase<unsigned char>::getCapacity() const;
+template int hkArrayBase<int>::getCapacity() const;
+template int hkArrayBase<hkGeometry::Triangle>::getCapacity() const;
+template int hkArrayBase<int>::getSize() const;
+template int hkArrayBase<hkGeometry::Triangle>::getSize() const;
+template void hkArray<int, hkContainerHeapAllocator>::pushBack(int const &);

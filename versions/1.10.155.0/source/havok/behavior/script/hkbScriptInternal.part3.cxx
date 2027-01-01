@@ -2883,44 +2883,6 @@ hkbInternal::LuaPlus::LuaObject hkbInternal::LuaPlus::LuaObject::GetByType(const
 template hkbInternal::LuaPlus::LuaObject hkbInternal::LuaPlus::LuaObject::GetByType<const char*, 0>(const char* const key) const;
 }   // namespace f4m_141a43fe0
 
-// @f4 0x141a48ca0
-// hkbInternal::hks::MemoryAllocationsByType::MemoryAllocationsByType   memoryallocationsbytype.h:63
-namespace f4m_141a48cb0 {
-namespace hkbInternal {
-struct lua_State;
-namespace hks {
-// src: reasoned
-class Visitor {
-public:
-    virtual ~Visitor() {}
-    void* m_unused;
-    lua_State* m_state;
-    Visitor(lua_State* s) : m_unused(0), m_state(s) {}
-    void visit(lua_State* s);
-};
-
-// src: PC_PDB_2019 0x141a48cb0
-class MemoryAllocationsByType : public Visitor {
-public:
-    unsigned long long m_bytes[23];
-    unsigned long long m_count[23];
-    MemoryAllocationsByType(lua_State* s, const char* filename);
-    virtual ~MemoryAllocationsByType() {}
-private:
-    void print(lua_State* s, const char* filename);
-};
-
-MemoryAllocationsByType::MemoryAllocationsByType(lua_State* s, const char* filename) : Visitor(s) {
-    for (int i = 0; i < 23; ++i) {
-        m_bytes[i] = 0;
-        m_count[i] = 0;
-    }
-    visit(s);
-    print(s, filename);
-}
-} }
-}   // namespace f4m_141a48cb0
-
 // @f4 0x141a4a880
 // hkbInternal::LuaPlus::SimpleList<hkbInternal::LuaPlus::KeyValue>::~SimpleList<hkbInternal::LuaPlus::KeyValue>   luastate_dumpobject.cpp:184
 namespace f4m_141a4a890 {

@@ -1,5 +1,11 @@
 {
-"1": {
+"2": {
+"??1hkMT19937RandomGenerator@f4m_141ef7670@@QEAA@XZ": "??1hkMT19937RandomGenerator@@QEAA@XZ",
+"??_7hkBaseObject@f4m_141ef7670@@6B@": "??_7hkBaseObject@@6B@",
+"?hkMemoryRouter_s_memoryRouter@f4m_141ef7670@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkUuidPseudoRandomGenerator_scalar_deleting_destructor@hkUuidPseudoRandomGenerator@f4m_141ef7670@@QEAAPEAXI@Z": "??_EhkUuidPseudoRandomGenerator@@UEAAPEAXI@Z"
+},
+"3": {
 "??0hkUuid@f4m_141ef6e90@@QEAA@IIII@Z": "??0hkUuid@@QEAA@IIII@Z",
 "??0hkUuid@f4m_141ef6eb0@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkUuid@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?DAT_142c4a7c0@f4m_141ef75c0@@3PAEA": "??_7hkBaseObject@@6B@",
@@ -40,11 +46,5 @@
 "hkUuid_ctor": "??0hkUuid@@QEAA@IIII@Z",
 "hkUuid_isValidUuidString": "?isValidUuidString@hkUuid@@SA_NPEBD@Z",
 "s_nilUuid_f": "s_nilUuid"
-},
-"2": {
-"??1hkMT19937RandomGenerator@f4m_141ef7670@@QEAA@XZ": "??1hkMT19937RandomGenerator@@QEAA@XZ",
-"??_7hkBaseObject@f4m_141ef7670@@6B@": "??_7hkBaseObject@@6B@",
-"?hkMemoryRouter_s_memoryRouter@f4m_141ef7670@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkUuidPseudoRandomGenerator_scalar_deleting_destructor@hkUuidPseudoRandomGenerator@f4m_141ef7670@@QEAAPEAXI@Z": "??_EhkUuidPseudoRandomGenerator@@UEAAPEAXI@Z"
 }
 }

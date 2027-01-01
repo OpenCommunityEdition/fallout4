@@ -1,11 +1,19 @@
 {
-"1": {
+"2": {
+"?init_ISQRT_ADDITIVE_CONSTANT@f4m_142af0380@@YAXXZ": "`dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''",
+"?init_ISQRT_FACTOR@f4m_142af03a0@@YAXXZ": "`dynamic initializer for 'ISQRT_FACTOR''",
+"DAT_142c5d278": "__real@bf000000",
+"DAT_142d055b0": "__real@3f758559",
+"DAT_142d055b4": "__real@3f800a31",
+"ISQRT_ADDITIVE_CONSTANT_f": "ISQRT_ADDITIVE_CONSTANT",
+"ISQRT_FACTOR_f": "ISQRT_FACTOR"
+},
+"3": {
 "?DAT_142c4cc38@f4m_141bda690@@3QBQEBXB": "??_7NiRefObject@@6B@",
 "?DAT_142e1b7d8@f4m_141bda610@@3PAPEAXA": "??_7NiAccumulator@@6B@",
 "?DAT_1438cc980@f4m_141bda690@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_141bda690@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DeleteNiAccumulator@f4m_141bda690@@YAPEAXPEAXI@Z": "??_ENiAccumulator@@UEAAPEAXI@Z",
-"?GetRTTI@NiAccumulator@f4m_141bda6f0@@UEBAPEBUNiRTTI@2@XZ": "?GetRTTI@NiAccumulator@@UEBAPEBVNiRTTI@@XZ",
 "?MemoryManager_Deallocate@f4m_141bda690@@YAXPEAX0_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_141bda690@@YAXPEAXPEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiAccumulator_CopyMembers@f4m_141bda5b0@@YAXXZ": "?CopyMembers@NiAccumulator@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
@@ -14,13 +22,10 @@
 "?NiAccumulator_IsEqual@f4m_141bda600@@YAXXZ": "?IsEqual@NiAccumulator@@UEAA_NPEAVNiObject@@@Z",
 "?NiAccumulator_LinkObject@f4m_141bda5d0@@YAXXZ": "?LinkObject@NiAccumulator@@UEAAXAEAVNiStream@@@Z",
 "?NiAccumulator_LoadBinary@f4m_141bda5c0@@YAXXZ": "?LoadBinary@NiAccumulator@@UEAAXAEAVNiStream@@@Z",
-"?NiAccumulator_RegisterObject@f4m_141bda700@@YA_NPEBVNiAccumulator@1@@Z": "?RegisterObject@NiAccumulator@@UEAA_NPEAVBSGeometry@@@Z",
 "?NiAccumulator_RegisterStreamables@f4m_141bda5e0@@YAXXZ": "?RegisterStreamables@NiAccumulator@@UEAA_NAEAVNiStream@@@Z",
 "?NiAccumulator_SaveBinary@f4m_141bda5f0@@YAXXZ": "?SaveBinary@NiAccumulator@@UEAAXAEAVNiStream@@@Z",
 "?NiAccumulator_StartAccumulating@f4m_141bda640@@YAXPEAUUnkObject@1@PEAX@Z": "?StartAccumulating@NiAccumulator@@UEAAXPEBVNiCamera@@@Z",
 "?NiAccumulator_ctor@f4m_141bda610@@YAPEAUObject@1@PEAU21@@Z": "??0NiAccumulator@@QEAA@XZ",
-"?NiAccumulator_dtor@f4m_141bda670@@YAXPEAUObj@1@@Z": "??1NiAccumulator@@UEAA@XZ",
-"?NiAccumulator_ms_RTTI@f4m_141bda6f0@@3UNiRTTI@1@B": "?ms_RTTI@NiAccumulator@@2VNiRTTI@@B",
 "?NiAccumulator_ms_RTTI@f4m_142af0360@@3UTypeRegistration@1@A": "?ms_RTTI@NiAccumulator@@2VNiRTTI@@B",
 "?NiObject_CopyMembers@f4m_141bda5b0@@YAXXZ": "?CopyMembers@NiObject@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "?NiObject_IsEqual@f4m_141bda600@@YAXXZ": "?IsEqual@NiObject@@UEAA_NPEAV1@@Z",
@@ -35,14 +40,5 @@
 "?init_ms_RTTI@f4m_142af0360@@YAXXZ": "`dynamic initializer for 'NiAccumulator::ms_RTTI''",
 "DAT_142c4cc38": "??_7NiRefObject@@6B@",
 "NiRefObject_ms_uiObjects": "?ms_uiObjects@NiRefObject@@0IA"
-},
-"2": {
-"?init_ISQRT_ADDITIVE_CONSTANT@f4m_142af0380@@YAXXZ": "`dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''",
-"?init_ISQRT_FACTOR@f4m_142af03a0@@YAXXZ": "`dynamic initializer for 'ISQRT_FACTOR''",
-"DAT_142c5d278": "__real@bf000000",
-"DAT_142d055b0": "__real@3f758559",
-"DAT_142d055b4": "__real@3f800a31",
-"ISQRT_ADDITIVE_CONSTANT_f": "ISQRT_ADDITIVE_CONSTANT",
-"ISQRT_FACTOR_f": "ISQRT_FACTOR"
 }
 }

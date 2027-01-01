@@ -1,5 +1,13 @@
 {
-"1": {
+"2": {
+"??0BSIStream@f4m_1407caf30@@QEAA@PEBDPEAVLocation@BSResource@1@_N@Z": "??0BSIStream@@QEAA@PEBDPEAVLocation@BSResource@@_N@Z",
+"??1BSIStream@f4m_1407caf30@@UEAA@XZ": "??1BSIStream@@UEAA@XZ",
+"?BSsprintf@f4m_1407caf30@@YAHPEAD_KPEBDZZ": "?BSsprintf@@YAHPEAD_KPEBDZZ",
+"?DAT_142d02338@f4m_1407caf30@@3QBDB": "??_C@_0BD@OMDKEDCB@LODSettings?2?$CFs?4LOD?$AA@",
+"?Read@BSIOStreamTraits@f4m_1407caf30@@QEAAIPEAXI@Z": "?Read@BSIOStreamTraits@@QEAAIPEAXI@Z",
+"?ReadSettingsFile@BGSTerrainUtils@f4m_1407caf30@@SA?AUBGSTerrainSettings@2@PEBD@Z": "?ReadSettingsFile@BGSTerrainUtils@@SA?AUBGSTerrainSettings@@PEBD@Z"
+},
+"3": {
 "?BGSTerrainUtils_BuildLocalTerrainMeshFileName@f4m_1407cac00@@YAXPEADIPEBDFF@Z": "?BuildLocalTerrainMeshFileName@BGSTerrainUtils@@SAXPEADIPEBDFF@Z",
 "?BGSTerrainUtils_BuildMeshFileName@f4m_1407caae0@@YAHPEADIPEBDFFI@Z": "?BuildMeshFileName@BGSTerrainUtils@@SAXPEADIPEBDFFI@Z",
 "?BGSTerrainUtils_BuildMeshTemporaryFileName@f4m_1407caaa0@@YAHPEADIPEBDFFH@Z": "?BuildMeshTemporaryFileName@BGSTerrainUtils@@SAXPEADIPEBDFFI@Z",
@@ -68,13 +76,5 @@
 "?lambda_69bb7b41_op_call@f4m_1407cb120@@YA_NPEAXPEAPEAX@Z": "<lambda_69bb7b41ce7caa930ed120f194a4ae7d>::operator()",
 "?lambda_9851a495_op_call@f4m_1407cb050@@YA_NPEAIPEA_K@Z": "<lambda_9851a495cfb7911634365fcba5b24032>::operator()",
 "BSsprintf": "?BSsprintf@@YAHPEAD_KPEBDZZ"
-},
-"2": {
-"??0BSIStream@f4m_1407caf30@@QEAA@PEBDPEAVLocation@BSResource@1@_N@Z": "??0BSIStream@@QEAA@PEBDPEAVLocation@BSResource@@_N@Z",
-"??1BSIStream@f4m_1407caf30@@UEAA@XZ": "??1BSIStream@@UEAA@XZ",
-"?BSsprintf@f4m_1407caf30@@YAHPEAD_KPEBDZZ": "?BSsprintf@@YAHPEAD_KPEBDZZ",
-"?DAT_142d02338@f4m_1407caf30@@3QBDB": "??_C@_0BD@OMDKEDCB@LODSettings?2?$CFs?4LOD?$AA@",
-"?Read@BSIOStreamTraits@f4m_1407caf30@@QEAAIPEAXI@Z": "?Read@BSIOStreamTraits@@QEAAIPEAXI@Z",
-"?ReadSettingsFile@BGSTerrainUtils@f4m_1407caf30@@SA?AUBGSTerrainSettings@2@PEBD@Z": "?ReadSettingsFile@BGSTerrainUtils@@SA?AUBGSTerrainSettings@@PEBD@Z"
 }
 }

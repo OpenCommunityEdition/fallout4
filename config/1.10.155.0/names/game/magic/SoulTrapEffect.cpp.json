@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?ActiveEffectFactory_AutoAERegistrar_ctor@f4m_142a98840@@YAXPEAXIP6AXXZH1@Z": "??0AutoAERegistrar@ActiveEffectFactory@@QEAA@W4ArchetypeID@EffectArchetypes@@P6APEAVActiveEffect@@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@ZP6A_NPEAVMagicCaster@@23AEAI@ZP6A_NAEAUCheckTargetArgs@1@@Z@Z",
 "?ActiveEffect_Dispel@f4m_140c83c40@@YAPEAXPEAXH@Z": "?Dispel@ActiveEffect@@QEAAX_N@Z",
 "?ActiveEffect_ctor@f4m_140c83fd0@@YAXPEAUConstructedObject@1@@Z": "??0ActiveEffect@@QEAA@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z",

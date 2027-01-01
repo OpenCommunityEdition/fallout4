@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?BSDirectoryMonitorThread_Init@f4m_1428e04c0@@YA_NPEAX@Z": "?Init@BSDirectoryMonitorThread@@QEAA_NXZ",
 "?BSDirectoryMonitorThread_Suspend@f4m_1428e0520@@YAXPEAUObject_1428e0520@1@@Z": "?Suspend@BSDirectoryMonitorThread@@QEAAXXZ",

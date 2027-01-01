@@ -1,13 +1,11 @@
 {
-"1": {
-"??0StateBlock@f4m_141e18b70@@QEAA@XZ": "??0hclVectorBuffer@@QEAA@XZ",
+"2": {
 "??0hclBuffer@f4m_141e18a80@@QEAA@XZ": "??0hclBuffer@@QEAA@XZ",
 "??_7hclBuffer@f4m_141e18a80@@6B@": "??_7hclBuffer@@6B@",
 "?DAT_143828620@f4m_141e18a80@@3T__m128@@A": "?g_vectorfConstants@@3QBT__m128@@B+0x1d0",
 "?DAT_143828630@f4m_141e18a80@@3T__m128@@A": "?g_vectorfConstants@@3QBT__m128@@B+0x1e0",
 "?DAT_143828640@f4m_141e18a80@@3T__m128@@A": "?g_vectorfConstants@@3QBT__m128@@B+0x1f0",
 "?DAT_143828650@f4m_141e18a80@@3T__m128@@A": "?g_vectorfConstants@@3QBT__m128@@B+0x200",
-"?InitializeFields0And8AndC@f4m_141e18b60@@YAPEAEPEAE@Z": "??0hclTriangleBuffer@@QEAA@XZ",
 "?hclBuffer_dtor@f4m_141e18b50@@YAXPEAX@Z": "??1hclBuffer@@UEAA@XZ",
 "?hclBuffer_dtor@f4m_141e18b90@@YAXPEAUHavokObject@1@@Z": "??1hclBuffer@@UEAA@XZ",
 "?hclBuffer_notifyBeginAccess@Object_141e18bf0@f4m_141e18bf0@@QEAA?AUResult_141e18bf0@2@XZ": "?notifyBeginAccess@hclBuffer@@UEAA?AUhkResult@@AEBUhclBufferUsage@@@Z",

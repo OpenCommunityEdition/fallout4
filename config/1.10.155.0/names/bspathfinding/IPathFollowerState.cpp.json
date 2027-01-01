@@ -1,5 +1,10 @@
 {
-"1": {
+"2": {
+"?BSPathingSolution_ComputeDistanceBetweenParameters@f4m_142567960@@YAMPEAXMM@Z": "?ComputeDistanceBetweenParameters@BSPathingSolution@@QEBAMMM@Z",
+"?DAT_142c48d68@f4m_142567960@@3MB": "__real@7f7fffff",
+"?IPathFollowerStateUtils_GetDistanceToParameter@f4m_142567960@@YAMPEADM@Z": "?GetDistanceToParameter@IPathFollowerStateUtils@@YAMAEBUPathFollowerStateUpdateData@@M@Z"
+},
+"3": {
 "??_7ICheckEndReachedFunctor@f4m_1425679a0@@6B@": "??_7ICheckEndReachedFunctor@@6B@",
 "??_7IPathFollowerState@f4m_1425679f0@@6B@": "??_7IPathFollowerState@@6B@",
 "?DAT_143036668@f4m_142567810@@3QBDB": "??_7IPathFollowerState@@6B@",
@@ -40,10 +45,5 @@
 "DAT_143030760": "??_7ICheckEndReachedFunctorMapper@@6B@",
 "DAT_143036668": "??_7IPathFollowerState@@6B@",
 "DAT_143036690": "??_7ICheckEndReachedFunctor@@6B@"
-},
-"2": {
-"?BSPathingSolution_ComputeDistanceBetweenParameters@f4m_142567960@@YAMPEAXMM@Z": "?ComputeDistanceBetweenParameters@BSPathingSolution@@QEBAMMM@Z",
-"?DAT_142c48d68@f4m_142567960@@3MB": "__real@7f7fffff",
-"?IPathFollowerStateUtils_GetDistanceToParameter@f4m_142567960@@YAMPEADM@Z": "?GetDistanceToParameter@IPathFollowerStateUtils@@YAMAEBUPathFollowerStateUpdateData@@M@Z"
 }
 }

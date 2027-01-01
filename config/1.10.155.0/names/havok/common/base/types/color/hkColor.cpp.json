@@ -1,5 +1,10 @@
 {
-"1": {
+"2": {
+"?_HSVtoRGB@f4m_1419cf3a0@@YAXAEAM00MMM@Z": "_HSVtoRGB",
+"?getSpectrumColor@hkColor@f4m_1419cf280@@SAIM@Z": "?getSpectrumColor@hkColor@@SAIM@Z",
+"?rgbFromFloats@hkColor@f4m_1419cf280@@SAIMMMM@Z": "?rgbFromFloats@hkColor@@SAIMMMM@Z"
+},
+"3": {
 "?_HSVtoRGB@f4m_1419cf190@@YAXAEAM00MMM@Z": "_HSVtoRGB",
 "?getRandReal01@hkPseudoRandomGenerator@f4m_1419cf220@@QEAAMXZ": "?getRandReal01@hkPseudoRandomGenerator@@QEAAMXZ",
 "?getRandomColor@hkColor@f4m_1419cf220@@SAIAEAVhkPseudoRandomGenerator@2@@Z": "?getRandomColor@hkColor@@SAIAEAVhkPseudoRandomGenerator@@@Z",
@@ -11,10 +16,5 @@
 "?rgbFromFloats@hkColor@f4m_1419cf190@@SAIMMMM@Z": "?rgbFromFloats@hkColor@@SAIMMMM@Z",
 "?rgbFromFloats@hkColor@f4m_1419cf220@@SAIMMMM@Z": "?rgbFromFloats@hkColor@@SAIMMMM@Z",
 "?rgbFromHSV@hkColor@f4m_1419cf190@@SAIMMMM@Z": "?rgbFromHSV@hkColor@@SAIMMMM@Z"
-},
-"2": {
-"?_HSVtoRGB@f4m_1419cf3a0@@YAXAEAM00MMM@Z": "_HSVtoRGB",
-"?getSpectrumColor@hkColor@f4m_1419cf280@@SAIM@Z": "?getSpectrumColor@hkColor@@SAIM@Z",
-"?rgbFromFloats@hkColor@f4m_1419cf280@@SAIMMMM@Z": "?rgbFromFloats@hkColor@@SAIMMMM@Z"
 }
 }

@@ -1,5 +1,11 @@
 {
-"1": {
+"2": {
+"?CheckBackface@hknpBackfaceCollisionModifier@f4m_141dd71f0@@SAIPEBUhknpCdBody@2@AEBVhkVector4f@@_N@Z": "?CheckBackface@hknpBackfaceCollisionModifier@@SAIPEBUhknpCdBody@@AEBVhkVector4f@@_N@Z",
+"?hkMatrix3f_isApproximatelyEqualSimd@f4m_141dd71f0@@YA_NPEBVhkMatrix3f@@AEBV2@AEBVhkSimdFloat32@@@Z": "?isApproximatelyEqualSimd@hkMatrix3f@@QEBA_NAEBV1@AEBVhkSimdFloat32@@@Z",
+"?hkVector4f_setRotatedDir@f4m_141dd71f0@@YAXPEAVhkVector4f@@AEBVhkMatrix3f@@AEBV2@@Z": "?setRotatedDir@hkVector4f@@QEAAXAEBVhkMatrix3f@@AEBV1@@Z",
+"?hknpInplaceTriangleShape_ctor@f4m_141dd71f0@@YAXPEAUhknpInplaceTriangleShape@1@M@Z": "??0hknpInplaceTriangleShape@@QEAA@M@Z"
+},
+"3": {
 "?DAT_142dba620@f4m_141dd7600@@3T__m128@@A": "__xmm@477fff00477fff00477fff00477fff00",
 "?getEnabledFunctions@hknpBackfaceCollisionModifier@f4m_141dd75f0@@UEAAHXZ": "?getEnabledFunctions@hknpBackfaceCollisionModifier@@UEAAHXZ",
 "?hkMath_quadFabs@f4m_141dd7160@@YA?AT__m128i@@T2@@Z": "hkMath::quadFabs",
@@ -8,11 +14,5 @@
 "?hknpBackfaceCollisionModifier_manifoldProcessCallback@f4m_141dd7600@@YAXPEAE00000@Z": "?manifoldProcessCallback@hknpBackfaceCollisionModifier@@UEAAXAEBVhknpSimulationThreadContext@@AEBVhknpModifierSharedData@@AEBUhknpCdBody@@2PEIAUhknpManifold@@@Z",
 "hkVector4f_setRotatedDir": "?setRotatedDir@hkVector4f@@QEAAXAEBVhkMatrix3f@@AEBV1@@Z",
 "hknpBackfaceCollisionModifier_GetDotProductAgainstShape": "?GetDotProductAgainstShape@hknpBackfaceCollisionModifier@@SA?AVhkSimdFloat32@@AEBVhknpTriangleShape@@AEBVhkRotationf@@AEBVhkVector4f@@@Z"
-},
-"2": {
-"?CheckBackface@hknpBackfaceCollisionModifier@f4m_141dd71f0@@SAIPEBUhknpCdBody@2@AEBVhkVector4f@@_N@Z": "?CheckBackface@hknpBackfaceCollisionModifier@@SAIPEBUhknpCdBody@@AEBVhkVector4f@@_N@Z",
-"?hkMatrix3f_isApproximatelyEqualSimd@f4m_141dd71f0@@YA_NPEBVhkMatrix3f@@AEBV2@AEBVhkSimdFloat32@@@Z": "?isApproximatelyEqualSimd@hkMatrix3f@@QEBA_NAEBV1@AEBVhkSimdFloat32@@@Z",
-"?hkVector4f_setRotatedDir@f4m_141dd71f0@@YAXPEAVhkVector4f@@AEBVhkMatrix3f@@AEBV2@@Z": "?setRotatedDir@hkVector4f@@QEAAXAEBVhkMatrix3f@@AEBV1@@Z",
-"?hknpInplaceTriangleShape_ctor@f4m_141dd71f0@@YAXPEAUhknpInplaceTriangleShape@1@M@Z": "??0hknpInplaceTriangleShape@@QEAA@M@Z"
 }
 }

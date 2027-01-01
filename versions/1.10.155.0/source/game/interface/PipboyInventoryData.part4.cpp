@@ -1,50 +1,55 @@
 #include "f4_common.h"
-#include "Setting.h"
+#include "BSTArray.h"
+#include "BSSpinLock.h"
+#include <intrin.h>
+#include <new>
+#include "TESForm.h"
+#include "BSFixedString.h"
+#include "MemoryManager.h"
+#include <stdint.h>
+#include <type_traits>
+#include <string.h>
+#include "BSScrapArray.h"
 
-// @f4 0x142a8f7a0
-// `dynamic initializer for 'fItemCompare_Better1Ratio''   pipboyinventorydata.cpp:2253
-namespace f4m_142a8f7b0 {
-// src: PC_PDB_2019 0x142a8f7b0: fItemCompare_Better1Ratio. One definition, two functions: its dynamic initializer 0x142a8f7b0 and its atexit
-// destructor 0x142bd2930.
-SettingT<GameSettingCollection> fItemCompare_Better1Ratio("fItemCompare_Better1Ratio", 1.0f);
-}   // namespace f4m_142a8f7b0
+// @f4 0x140c17bb0
+// BSTScatterTableBase<BSTScatterTableTraits<enum ENUM_FORM_ID,enum ENUM_FORM_ID,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<enum ENUM_FORM_ID>,BSTScatterTableHeapAllocator<BSTScatterTableEntry   bstscattertable.h:1098
+namespace f4m_140c17bc0 {
+// BSTScatterTableBase_SetAtIfNotPresentImpl: inserts a 32-bit key into a scatter table: the key is hashed (BSCRC32_GenerateCRC_2), then the insert at that
+// hash (BSTScatterTableKernel_SetAtIfNotPresent, with the two given values) is tried; while it reports the table full (0), the table grows
+// (BSTScatterTableBase_Rehash_2) and the insert is tried again. The answer is whether the insert answered 1. The table is a private
+// stand-in of BSTScatterTable (CommonLibF4 BSTHashMap.h) with field names in own words until include/ has it.
 
-// @f4 0x142a8f810
-// `dynamic initializer for 'fItemCompare_Better2Ratio''   pipboyinventorydata.cpp:2252
-namespace f4m_142a8f820 {
-// src: PC_PDB_2019 0x142a8f820: fItemCompare_Better2Ratio. One definition, two functions: its dynamic initializer 0x142a8f820 and its atexit
-// destructor 0x142bd2970.
-SettingT<GameSettingCollection> fItemCompare_Better2Ratio("fItemCompare_Better2Ratio", 1.2f);
-}   // namespace f4m_142a8f820
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);  // the engine's hash of a 32-bit key
 
-// @f4 0x142a8f880
-// `dynamic initializer for 'fItemCompare_Better3Ratio''   pipboyinventorydata.cpp:2251
-namespace f4m_142a8f890 {
-// src: PC_PDB_2019 0x142a8f890: fItemCompare_Better3Ratio. One definition, two functions: its dynamic initializer 0x142a8f890 and its atexit
-// destructor 0x142bd29b0.
-SettingT<GameSettingCollection> fItemCompare_Better3Ratio("fItemCompare_Better3Ratio", 1.4f);
-}   // namespace f4m_142a8f890
+inline uint32_t HashKey(const uint32_t& key)
+{
+    uint32_t hash;
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
+    return hash;
+}
 
-// @f4 0x142a8f8f0
-// `dynamic initializer for 'fItemCompare_Worse1Ratio''   pipboyinventorydata.cpp:2250
-namespace f4m_142a8f900 {
-// src: PC_PDB_2019 0x142a8f900: fItemCompare_Worse1Ratio. One definition, two functions: its dynamic initializer 0x142a8f900 and its atexit
-// destructor 0x142bd29f0.
-SettingT<GameSettingCollection> fItemCompare_Worse1Ratio("fItemCompare_Worse1Ratio", 1.0f);
-}   // namespace f4m_142a8f900
+class ScatterTable
+{
+public:
+    struct Entry;
 
-// @f4 0x142a8f960
-// `dynamic initializer for 'fItemCompare_Worse2Ratio''   pipboyinventorydata.cpp:2249
-namespace f4m_142a8f970 {
-// src: PC_PDB_2019 0x142a8f970: fItemCompare_Worse2Ratio. One definition, two functions: its dynamic initializer 0x142a8f970 and its atexit
-// destructor 0x142bd2a30.
-SettingT<GameSettingCollection> fItemCompare_Worse2Ratio("fItemCompare_Worse2Ratio", 0.8f);
-}   // namespace f4m_142a8f970
+    bool BSTScatterTableBase_SetAtIfNotPresentImpl(const uint32_t& key, void* first, void* second);
+    uint32_t BSTScatterTableKernel_SetAtIfNotPresent(Entry* entries, uint32_t hash, const uint32_t& key, void* first, void* second);
+    void BSTScatterTableBase_Rehash_2();   // grows the table
 
-// @f4 0x142a8f9d0
-// `dynamic initializer for 'fItemCompare_Worse3Ratio''   pipboyinventorydata.cpp:2248
-namespace f4m_142a8f9e0 {
-// src: PC_PDB_2019 0x142a8f9e0: fItemCompare_Worse3Ratio. One definition, two functions: its dynamic initializer 0x142a8f9e0 and its atexit
-// destructor 0x142bd2a70.
-SettingT<GameSettingCollection> fItemCompare_Worse3Ratio("fItemCompare_Worse3Ratio", 0.6f);
-}   // namespace f4m_142a8f9e0
+    uint8_t unknown000[0x20];
+    Entry* entries;
+};
+
+bool ScatterTable::BSTScatterTableBase_SetAtIfNotPresentImpl(const uint32_t& key, void* first, void* second)
+{
+    uint32_t hash = HashKey(key);
+    uint32_t result = BSTScatterTableKernel_SetAtIfNotPresent(entries, hash, key, first, second);
+    while (result == 0)
+    {
+        BSTScatterTableBase_Rehash_2();
+        result = BSTScatterTableKernel_SetAtIfNotPresent(entries, hash, key, first, second);
+    }
+    return result == 1;
+}
+}   // namespace f4m_140c17bc0

@@ -1,5 +1,14 @@
 {
-"1": {
+"2": {
+"?AbstractHeap_AddBlockToFreeList@f4m_141b1e630@@YAXPEAVAbstractHeap@1@PEAVHeapBlock@1@@Z": "?AddBlockToFreeList@AbstractHeap@@IEAAXPEAVHeapBlock@@@Z",
+"?AbstractHeap_RemoveBlockFromFreeList@f4m_141b1e630@@YAXPEAVAbstractHeap@1@PEAVHeapBlock@1@@Z": "?RemoveBlockFromFreeList@AbstractHeap@@IEAAXPEAVHeapBlock@@@Z",
+"?AbstractHeap_TryAndDefragment@f4m_141b1e630@@YAXPEAVAbstractHeap@1@PEAVHeapBlock@1@@Z": "?TryAndDefragment@AbstractHeap@@IEAAXPEAVHeapBlock@@@Z",
+"?BaseAllocate@AbstractHeap@f4m_141b1e630@@IEAAPEAX_K0_N@Z": "?BaseAllocate@AbstractHeap@@IEAAPEAX_K0_N@Z",
+"?HeapBlockFreeHead_GetSuccessor@f4m_141b1e630@@YAPEAVHeapBlockFreeHead@1@PEAV21@@Z": "?GetSuccessor@HeapBlockFreeHead@@SAPEAV1@PEAV1@@Z",
+"?HeapBlockFreeHead_TreeSearch@f4m_141b1e630@@YAPEAVHeapBlockFreeHead@1@PEAV21@_K@Z": "?TreeSearch@HeapBlockFreeHead@@SAPEAV1@PEAV1@_K@Z",
+"?HeapBlock_Init@f4m_141b1e630@@YAXPEAVHeapBlock@1@_K@Z": "?Init@HeapBlock@@QEAAX_K@Z"
+},
+"3": {
 "?AbstractHeap_AddBlockToFreeList@f4m_141b1efb0@@YAX_J0@Z": "?AddBlockToFreeList@AbstractHeap@@IEAAXPEAVHeapBlock@@@Z",
 "?AbstractHeap_AllocateAlignImpl@AbstractHeap@f4m_141b1f400@@QEAAPEAX_KI@Z": "?AllocateAlignImpl@AbstractHeap@@MEAAPEAX_KI@Z",
 "?AbstractHeap_BaseAllocate@AbstractHeap@f4m_141b1f400@@QEAAPEAX_K0_N@Z": "?BaseAllocate@AbstractHeap@@IEAAPEAX_K0_N@Z",
@@ -45,14 +54,5 @@
 "AbstractHeap_DeleteHeap": "?DeleteHeap@AbstractHeap@@IEAAXXZ",
 "AbstractHeap_RemoveBlockFromFreeList": "?RemoveBlockFromFreeList@AbstractHeap@@IEAAXPEAVHeapBlock@@@Z",
 "HeapBlockFreeHead_TreeRemove": "?TreeRemove@HeapBlockFreeHead@@SAXPEAVHeapBlock@@@Z"
-},
-"2": {
-"?AbstractHeap_AddBlockToFreeList@f4m_141b1e630@@YAXPEAVAbstractHeap@1@PEAVHeapBlock@1@@Z": "?AddBlockToFreeList@AbstractHeap@@IEAAXPEAVHeapBlock@@@Z",
-"?AbstractHeap_RemoveBlockFromFreeList@f4m_141b1e630@@YAXPEAVAbstractHeap@1@PEAVHeapBlock@1@@Z": "?RemoveBlockFromFreeList@AbstractHeap@@IEAAXPEAVHeapBlock@@@Z",
-"?AbstractHeap_TryAndDefragment@f4m_141b1e630@@YAXPEAVAbstractHeap@1@PEAVHeapBlock@1@@Z": "?TryAndDefragment@AbstractHeap@@IEAAXPEAVHeapBlock@@@Z",
-"?BaseAllocate@AbstractHeap@f4m_141b1e630@@IEAAPEAX_K0_N@Z": "?BaseAllocate@AbstractHeap@@IEAAPEAX_K0_N@Z",
-"?HeapBlockFreeHead_GetSuccessor@f4m_141b1e630@@YAPEAVHeapBlockFreeHead@1@PEAV21@@Z": "?GetSuccessor@HeapBlockFreeHead@@SAPEAV1@PEAV1@@Z",
-"?HeapBlockFreeHead_TreeSearch@f4m_141b1e630@@YAPEAVHeapBlockFreeHead@1@PEAV21@_K@Z": "?TreeSearch@HeapBlockFreeHead@@SAPEAV1@PEAV1@_K@Z",
-"?HeapBlock_Init@f4m_141b1e630@@YAXPEAVHeapBlock@1@_K@Z": "?Init@HeapBlock@@QEAAX_K@Z"
 }
 }

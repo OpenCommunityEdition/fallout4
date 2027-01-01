@@ -1,5 +1,13 @@
 {
-"1": {
+"2": {
+"?DirectX_g_XMInfinity@f4m_140e91510@@3T__m128@@B": "?g_XMInfinity@DirectX@@3UXMVECTORI32@1@B",
+"?DynamicCast@NiObject@f4m_140e91510@@SAPEAV12@PEBVNiRTTI@2@PEBV12@@Z": "?DynamicCast@NiObject@@SAPEAV1@PEBVNiRTTI@@PEBV1@@Z",
+"?NiAVObject_ms_RTTI@f4m_140e91510@@3VNiRTTI@1@B": "?ms_RTTI@NiAVObject@@2VNiRTTI@@B",
+"?Update@BSPlayerDistanceCheckController@f4m_140e91510@@UEAAXAEAVNiUpdateData@2@@Z": "?Update@BSPlayerDistanceCheckController@@UEAAXAEAVNiUpdateData@@@Z",
+"?pPlayer@f4m_140e91510@@3PEAVPlayerCharacter@1@EA": "?pPlayer@@3V?$NiPointer@VPlayerCharacter@@@@A",
+"?tes_f@f4m_140e91510@@3PEAVGameStateObject@1@EA": "?tes@@3PEAVTES@@EA"
+},
+"3": {
 "??0NiTimeController@f4m_140e91340@@QEAA@XZ": "??0NiTimeController@@QEAA@XZ",
 "??_7BSPlayerDistanceCheckController@f4m_140e91340@@6B@": "??_7BSPlayerDistanceCheckController@@6B@",
 "??_7BSPlayerDistanceCheckController@f4m_140e91910@@6B@": "??_7BSPlayerDistanceCheckController@@6B@",
@@ -8,7 +16,6 @@
 "?BSPlayerDistanceCheckController_SetCallback@f4m_140e91500@@YAXPEAUUnkObject@1@PEAX@Z": "?SetCallback@BSPlayerDistanceCheckController@@QEAAXP6AXPEAVNiAVObject@@I_N@Z@Z",
 "?BSPlayerDistanceCheckController_TargetIsRequiredType@f4m_140e91680@@YA_NPEAUObject@1@@Z": "?TargetIsRequiredType@BSPlayerDistanceCheckController@@MEBA_NXZ",
 "?BSPlayerDistanceCheckController_ctor@f4m_140e91440@@YAPEA_KPEA_K@Z": "??0BSPlayerDistanceCheckController@@QEAA@XZ",
-"?BSPlayerDistanceCheckController_ms_RTTI@f4m_140e91970@@3UNiRTTI@1@B": "?ms_RTTI@BSPlayerDistanceCheckController@@2VNiRTTI@@B",
 "?BSPlayerDistanceCheckController_scalar_deleting_destructor@BSPlayerDistanceCheckController@f4m_140e91910@@QEAAPEAXI@Z": "??_EBSPlayerDistanceCheckController@@UEAAPEAXI@Z",
 "?BSPointerHandleManager_HandleManagerLock@f4m_142aa94c0@@3PAEA": "?HandleManagerLock@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1VBSReadWriteLock@@A",
 "?BSReadWriteLock_ctor@f4m_142aa94c0@@YAXPEAX@Z": "??0BSReadWriteLock@@QEAA@XZ",
@@ -48,7 +55,6 @@
 "?DEG_1_f@f4m_142aa95d0@@3MA": "DEG_1",
 "?DEG_TO_RAD@f4m_142aa9540@@3MA": "DEG_TO_RAD",
 "?EmptyIdentifierSC_f@f4m_142aa9560@@3PAEA": "EmptyIdentifierSC",
-"?GetRTTI@BSPlayerDistanceCheckController@f4m_140e91970@@UEBAPEBUNiRTTI@2@XZ": "?GetRTTI@BSPlayerDistanceCheckController@@UEBAPEBVNiRTTI@@XZ",
 "?MemoryManager_Deallocate@f4m_140e91910@@YAXPEAUMemoryManager@1@PEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_140e91910@@YAXPEAUMemoryManager@1@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?Movement_Constants_init_fMaxAngleToConsiderForwardC@f4m_142aa9590@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''",
@@ -108,13 +114,5 @@
 "BSTSmartPointerPrivate_IfHelperDummy": "?IfHelperDummy@BSTSmartPointerPrivate@@YAXXZ",
 "NiRTTI_ctor": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
 "NiTimeController_ms_RTTI": "?ms_RTTI@NiTimeController@@2VNiRTTI@@B"
-},
-"2": {
-"?DirectX_g_XMInfinity@f4m_140e91510@@3T__m128@@B": "?g_XMInfinity@DirectX@@3UXMVECTORI32@1@B",
-"?DynamicCast@NiObject@f4m_140e91510@@SAPEAV12@PEBVNiRTTI@2@PEBV12@@Z": "?DynamicCast@NiObject@@SAPEAV1@PEBVNiRTTI@@PEBV1@@Z",
-"?NiAVObject_ms_RTTI@f4m_140e91510@@3VNiRTTI@1@B": "?ms_RTTI@NiAVObject@@2VNiRTTI@@B",
-"?Update@BSPlayerDistanceCheckController@f4m_140e91510@@UEAAXAEAVNiUpdateData@2@@Z": "?Update@BSPlayerDistanceCheckController@@UEAAXAEAVNiUpdateData@@@Z",
-"?pPlayer@f4m_140e91510@@3PEAVPlayerCharacter@1@EA": "?pPlayer@@3V?$NiPointer@VPlayerCharacter@@@@A",
-"?tes_f@f4m_140e91510@@3PEAVGameStateObject@1@EA": "?tes@@3PEAVTES@@EA"
 }
 }

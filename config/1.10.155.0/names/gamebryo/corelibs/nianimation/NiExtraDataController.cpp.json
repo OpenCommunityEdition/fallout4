@@ -1,5 +1,11 @@
 {
-"1": {
+"2": {
+"??1BSFixedString@f4m_141c550a0@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
+"??1NiExtraDataController@f4m_141c550a0@@UEAA@XZ": "??1NiExtraDataController@@UEAA@XZ",
+"??1NiTimeController@f4m_141c550a0@@UEAA@XZ": "??1NiTimeController@@UEAA@XZ",
+"??_7NiExtraDataController@f4m_141c550a0@@6B@": "??_7NiExtraDataController@@6B@"
+},
+"3": {
 "?BSFixedString_QString@f4m_141c55340@@YAPEAXPEAX@Z": "?QString@BSFixedString@@QEBAPEBDXZ",
 "?BSFixedString_ctor@f4m_141c55350@@YAXPEAUBSFixedString@1@@Z": "??0BSFixedString@@QEAA@XZ",
 "?BSFixedString_ctor@f4m_141c553b0@@YAXPEAX@Z": "??0BSFixedString@@QEAA@XZ",
@@ -16,7 +22,6 @@
 "?DAT_1438cc980@f4m_141c55550@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_141c55550@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?GenerateCRC@BSCRC32@f4m_141c551a0@@YAXAEAI_KI@Z": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
-"?GetRTTI@NiExtraDataController@f4m_141c55640@@UEBAPEBUNiRTTI@2@XZ": "?GetRTTI@NiExtraDataController@@UEBAPEBVNiRTTI@@XZ",
 "?InterpTargetIsCorrectType@NiExtraDataController@f4m_141c553f0@@QEBA_NPEAVNiObjectNET@2@@Z": "?InterpTargetIsCorrectType@NiExtraDataController@@MEBA_NPEAVNiObjectNET@@@Z",
 "?IsEqual@f4m_141c55020@@YA_NPEAVNiExtraDataController@1@0@Z": "?IsEqual@NiExtraDataController@@UEAA_NPEAVNiObject@@@Z",
 "?MemoryManager_Deallocate@f4m_141c55550@@YAPEAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
@@ -33,7 +38,6 @@
 "?NiExtraDataController_SetTarget@f4m_141c55110@@YA_KPEAUObservedLayout1@1@_K@Z": "?SetTarget@NiExtraDataController@@UEAAXPEAVNiObjectNET@@@Z",
 "?NiExtraDataController_ctor@f4m_141c55350@@YAPEAUNiExtraDataController@1@PEAU21@PEBUBSFixedString@1@@Z": "??0NiExtraDataController@@IEAA@AEBVBSFixedString@@@Z",
 "?NiExtraDataController_ctor_2@f4m_141c553b0@@YAPEAUObject@1@PEAU21@@Z": "??0NiExtraDataController@@IEAA@XZ",
-"?NiExtraDataController_ms_RTTI@f4m_141c55640@@3UNiRTTI@1@B": "?ms_RTTI@NiExtraDataController@@2VNiRTTI@@B",
 "?NiExtraDataController_ms_RTTI@f4m_142af22d0@@3UTypeRegistration@1@A": "?ms_RTTI@NiExtraDataController@@2VNiRTTI@@B",
 "?NiExtraDataController_scalar_deleting_destructor@f4m_141c55550@@YAPEAXPEAUObject@1@H@Z": "??_ENiExtraDataController@@UEAAPEAXI@Z",
 "?NiExtraData_GetName@NiExtraData@f4m_141c553f0@@QEBAAEBVBSFixedString@2@XZ": "?GetName@NiExtraData@@QEBAAEBVBSFixedString@@XZ",
@@ -42,7 +46,6 @@
 "?NiObjectNET_GetExtraData@f4m_141c555f0@@YAPEAXPEAX0@Z": "?GetExtraData@NiObjectNET@@QEBAPEAVNiExtraData@@AEBVBSFixedString@@@Z",
 "?NiObjectNET_ms_RTTI@f4m_141c553f0@@3VNiRTTI@1@B": "?ms_RTTI@NiObjectNET@@2VNiRTTI@@B",
 "?NiObject_PostLinkObject@f4m_141c552e0@@YAXPEAUNiTimeController@1@PEAUNiObjectNET@1@@Z": "?PostLinkObject@NiObject@@UEAAXAEAVNiStream@@@Z",
-"?NiPointer_op_assign@f4m_141c55510@@YAPEAURefCell42a@1@PEAU21@PEAURefCounted42a@1@@Z": "??4?$NiPointer@VNiExtraData@@@@QEAAAEAV0@PEAVNiExtraData@@@Z",
 "?NiRTTI_ctor@f4m_142af22d0@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
 "?NiSingleInterpController_CopyMembers@f4m_141c54f00@@YAXXZ": "?CopyMembers@NiSingleInterpController@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "?NiSingleInterpController_IsEqual@f4m_141c55020@@YA_NPEAVNiExtraDataController@1@0@Z": "?IsEqual@NiSingleInterpController@@UEAA_NPEAVNiObject@@@Z",
@@ -60,11 +63,5 @@
 "?ProcessClone@NiExtraDataController@f4m_141c551a0@@UEAAXAEAVNiCloningProcess@2@@Z": "?ProcessClone@NiExtraDataController@@UEAAXAEAVNiCloningProcess@@@Z",
 "?ProcessClone@NiSingleInterpController@f4m_141c551a0@@UEAAXAEAVNiCloningProcess@2@@Z": "?ProcessClone@NiSingleInterpController@@UEAAXAEAVNiCloningProcess@@@Z",
 "?init_ms_RTTI@f4m_142af22d0@@YAXXZ": "`dynamic initializer for 'NiExtraDataController::ms_RTTI''"
-},
-"2": {
-"??1BSFixedString@f4m_141c550a0@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
-"??1NiExtraDataController@f4m_141c550a0@@UEAA@XZ": "??1NiExtraDataController@@UEAA@XZ",
-"??1NiTimeController@f4m_141c550a0@@UEAA@XZ": "??1NiTimeController@@UEAA@XZ",
-"??_7NiExtraDataController@f4m_141c550a0@@6B@": "??_7NiExtraDataController@@6B@"
 }
 }

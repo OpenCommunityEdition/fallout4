@@ -1,0 +1,672 @@
+#include "f4_common.h"
+#include <intrin.h>
+#include "BSFixedString.h"
+#include "NiObject.h"
+#include "NiRefObject.h"
+#include <DirectXMath.h>
+#include <stdint.h>
+#include <cstdint>
+#include "BSTArray.h"
+#include "Setting.h"
+
+// @f4 0x141c44c80
+// NiSequence::LoadBinary   nisequence.cpp:155
+namespace f4m_141c44c90 {
+// Layouts from the 1.10.155 PDB (src: PDB 1.10.155).
+struct NiStream;
+
+struct NiBinaryStream
+{
+    virtual ~NiBinaryStream();
+    virtual bool GetIsLittleEndian() const;
+    virtual void SetIsLittleEndian(bool bLittleEndian);
+    virtual void Seek(__int64 iOffset);
+    virtual __int64 GetPosition();
+    virtual unsigned __int64 DoRead(void* pvBuffer, unsigned __int64 uiBytes);
+    virtual unsigned __int64 DoWrite(const void* pvBuffer, unsigned __int64 uiBytes);
+
+    unsigned __int64 m_uiAbsoluteCurrentPos; // 0x08
+};
+
+struct NiTPrimitiveArrayCharPtr
+{
+    virtual ~NiTPrimitiveArrayCharPtr();
+    char** m_pBase;             // 0x08
+    unsigned short m_usMaxSize; // 0x10
+    unsigned short m_usSize;    // 0x12
+    unsigned short m_usESize;   // 0x14
+    unsigned short m_usGrowBy;  // 0x16
+};
+
+struct NiStream
+{
+    char _padStream[0x398];
+    NiBinaryStream* m_pkIstr; // 0x398
+};
+
+struct NiSequence
+{
+    char _padNiObject[0x10];                // NiObject base
+    char* m_pcName;                         // 0x10
+    NiTPrimitiveArrayCharPtr m_kObjectName; // 0x18
+    char _padCtrl[0x18];                    // m_kCtrl
+    void* m_spTextKeys;                     // 0x48
+    unsigned int m_uiTextKeyReference;      // 0x50
+
+    void LoadBinary(NiStream* kStream);
+};
+
+void NiObject_LoadBinary(NiSequence* pThis, NiStream* kStream);                   // NiObject::LoadBinary
+void NiStream_LoadCString(NiStream* kStream, char** ppcString);                    // NiStream::LoadCString
+void NiStream_ReadLinkID(NiStream* kStream);                                      // NiStream::ReadLinkID
+void NiTArray_SetSize(NiTPrimitiveArrayCharPtr* pArray, unsigned int uiCount); // NiTArray::SetSize
+
+// NiSequence::LoadBinary (src: PDB 1.10.155)
+void NiSequence::LoadBinary(NiStream* kStream)
+{
+    NiObject_LoadBinary(this, kStream);
+
+    m_pcName = nullptr;
+    NiStream_LoadCString(kStream, &m_pcName);
+
+    NiBinaryStream* pIstr = kStream->m_pkIstr;
+    pIstr->m_uiAbsoluteCurrentPos += pIstr->DoRead(&m_uiTextKeyReference, 4);
+
+    NiStream_ReadLinkID(kStream);
+
+    unsigned int uiNumKeys;
+    pIstr = kStream->m_pkIstr;
+    pIstr->m_uiAbsoluteCurrentPos += pIstr->DoRead(&uiNumKeys, 4);
+
+    NiTPrimitiveArrayCharPtr* pArray = &m_kObjectName;
+    NiTArray_SetSize(pArray, uiNumKeys);
+
+    for (unsigned int i = 0; i < uiNumKeys; ++i)
+    {
+        char* pcKeyName = nullptr;
+        NiStream_LoadCString(kStream, &pcKeyName);
+
+        if (i >= pArray->m_usSize)
+        {
+            pArray->m_usSize = (unsigned short)(i + 1);
+            if (pcKeyName != nullptr)
+                ++pArray->m_usESize;
+        }
+        else if (pcKeyName != nullptr)
+        {
+            if (pArray->m_pBase[i] == nullptr)
+                ++pArray->m_usESize;
+        }
+        else if (pArray->m_pBase[i] != nullptr)
+        {
+            --pArray->m_usESize;
+        }
+        pArray->m_pBase[i] = pcKeyName;
+
+        NiStream_ReadLinkID(kStream);
+    }
+}
+}   // namespace f4m_141c44c90
+
+// @f4 0x141c44da0
+// NiSequence::LinkObject   nisequence.cpp:179
+namespace f4m_141c44db0 {
+struct vc0 {
+    virtual void s0();
+    virtual void s1();
+};
+struct vc1 {
+    virtual void s0();
+    virtual __int64 s1();
+};
+
+extern unsigned char SetAt_2_destroy_tcmp[];
+extern unsigned char DAT_145c0bb58[];
+extern unsigned char DAT_145c0bb60[];
+void NiObject_LinkObject();
+__int64 NiStream_GetObjectFromLinkID(__int64);
+__int64 NiTArray_SetSize_2(__int64, int);
+void atexit_f(__int64);
+
+void NiSequence_LinkObject(__int64 a0, __int64 a1)
+{
+    __int64 v1009;
+    __int64 v1010;
+    __int64 v1024;
+    __int64 v1029;
+    __int64 v1038;
+    __int64 v1039;
+    unsigned int v1053;
+    __int64 v1054;
+    unsigned int v1055;
+    __int64 v1060;
+    __int64 v1069;
+    unsigned int v1070;
+    __int64 v1071;
+    unsigned int v1072;
+    __int64 v1073;
+    __int64 v1078;
+    __int64 v1087;
+    unsigned int v1088;
+    unsigned int v1089;
+    __int64 v1090;
+    unsigned int v1104;
+    unsigned int v1105;
+    __int64 v1106;
+    __int64 v1108;
+    __int64 v1109;
+    __int64 v1122;
+    __int64 v1123;
+    __int64 t4;
+    int t6;
+    __int64 t8;
+    int t10;
+    __int64 t18;
+    int t20;
+    unsigned char t21;
+    __int64 t31;
+    int t33;
+    __int64 t35;
+    int t37;
+    __int64 t41;
+    int t43;
+    v1009 = (__int64)((__int64)(a1));
+    v1010 = (__int64)((__int64)(a0));
+    NiObject_LinkObject();
+    v1024 = (__int64)(v1009);
+    v1029 = (__int64)NiStream_GetObjectFromLinkID((__int64)(v1024));
+    v1038 = (__int64)(*(__int64*)((char*)(v1010) + 72));
+    if (v1038 != v1029) {
+        if (v1029 != (__int64)0) {
+            t4 = (__int64)((__int64)&*(int*)((char*)(v1029) + 8));
+            t6 = (int)_InterlockedIncrement((long*)(t4));
+        }
+        *(__int64*)((char*)(v1010) + 72) = (__int64)(v1029);
+        if (v1038 != (__int64)0) {
+            t8 = (__int64)((__int64)&*(int*)((char*)(v1038) + 8));
+            t10 = (int)_InterlockedDecrement((long*)(t8));
+            if (t10 == (int)0) {
+                v1039 = (__int64)(*(__int64*)((char*)(v1038)));
+                ((vc0*)(v1038))->s1();
+            }
+        }
+    }
+    v1053 = (unsigned int)(*(unsigned short*)((char*)(v1010) + 42));
+    v1054 = (__int64)(v1010 + (__int64)48);
+    v1055 = (unsigned int)(v1053);
+    v1060 = (__int64)NiTArray_SetSize_2((__int64)(v1054), (int)((int)(v1055)));
+    v1069 = (unsigned int)((unsigned int)0);
+    v1070 = (unsigned int)((unsigned int)(v1069));
+    if (v1053 != (unsigned int)0) {
+        v1071 = (unsigned int)((unsigned int)(v1069));
+        v1072 = (unsigned int)((int)65535);
+        do {
+            v1073 = (__int64)(v1009);
+            v1078 = (__int64)NiStream_GetObjectFromLinkID((__int64)(v1073));
+            v1087 = (__int64)(v1078);
+            if (v1078 != (__int64)0) {
+                t18 = (__int64)((__int64)&*(int*)((char*)(v1078) + 8));
+                t20 = (int)_InterlockedIncrement((long*)(t18));
+            }
+            v1088 = (unsigned int)((int)(*(int*)DAT_145c0bb60));
+            t21 = (unsigned char)((unsigned char)(v1088) & (unsigned char)1);
+            if (t21 == (unsigned char)0) {
+                v1089 = (unsigned int)(v1088 | (unsigned int)1);
+                v1090 = (__int64)((__int64)SetAt_2_destroy_tcmp);
+                *(__int64*)DAT_145c0bb58 = (__int64)(v1069);
+                *(int*)DAT_145c0bb60 = (int)(v1089);
+                atexit_f((__int64)(v1090));
+            }
+            v1104 = (unsigned int)(*(unsigned short*)((char*)(v1010) + 66));
+            if (v1070 >= v1104) {
+                v1105 = (unsigned int)(v1070 + (unsigned int)1);
+                *(unsigned short*)((char*)(v1010) + 66) = (unsigned short)((unsigned short)(v1105));
+                if (v1087 == (__int64)(*(__int64*)DAT_145c0bb58)) goto L141c44eaf;
+                *(unsigned short*)((char*)(v1010) + 68) += (unsigned short)1;
+                goto L141c44eaf;
+            }
+            v1106 = (__int64)((__int64)(*(__int64*)DAT_145c0bb58));
+            v1060 = (__int64)(*(__int64*)((char*)(v1010) + 56));
+            if (v1087 != v1106) {
+                if ((__int64)*(__int64*)((char*)(v1071) + v1060) != v1106) goto L141c44eaf;
+                *(unsigned short*)((char*)(v1010) + 68) += (unsigned short)1;
+                goto L141c44eaf;
+            }
+            if ((__int64)*(__int64*)((char*)(v1071) + v1060) != v1106) {
+                *(unsigned short*)((char*)(v1010) + 68) += (unsigned short)(v1072);
+            }
+            L141c44eaf:;
+            v1060 = (__int64)(*(__int64*)((char*)(v1010) + 56));
+            v1108 = (__int64)(*(__int64*)((char*)(v1071) + v1060));
+            if (v1108 != v1087) {
+                if (v1087 != (__int64)0) {
+                    t31 = (__int64)((__int64)&*(int*)((char*)(v1087) + 8));
+                    t33 = (int)_InterlockedIncrement((long*)(t31));
+                }
+                *(__int64*)((char*)(v1071) + v1060) = (__int64)(v1087);
+                if (v1108 != (__int64)0) {
+                    t35 = (__int64)((__int64)&*(int*)((char*)(v1108) + 8));
+                    t37 = (int)_InterlockedDecrement((long*)(t35));
+                    if (t37 == (int)0) {
+                        v1109 = (__int64)(*(__int64*)((char*)(v1108)));
+                        v1060 = (__int64)((vc1*)(v1108))->s1();
+                    }
+                }
+            }
+            if (v1087 != (__int64)0) {
+                t41 = (__int64)((__int64)&*(int*)((char*)(v1087) + 8));
+                t43 = (int)_InterlockedDecrement((long*)(t41));
+                if (t43 == (int)0) {
+                    v1122 = (__int64)(*(__int64*)((char*)(v1087)));
+                    v1123 = (__int64)(v1087);
+                    v1060 = (__int64)((__int64 (*)(__int64))(*(__int64*)((char*)(v1122) + 8)))((__int64)(v1123));
+                }
+            }
+            v1070 = (unsigned int)(v1070 + (unsigned int)1);
+            v1071 = (__int64)(v1071 + (__int64)8);
+        } while (v1070 < v1053);
+    }
+    (__int64)(v1060);
+}
+}   // namespace f4m_141c44db0
+
+// @f4 0x141c44f10
+// NiSequence::RegisterStreamables   nisequence.cpp:136
+namespace f4m_141c44f20 {
+void NiObject_RegisterStreamables();
+
+void NiSequence_RegisterStreamables(void)
+{
+    NiObject_RegisterStreamables();
+    return;
+}
+}   // namespace f4m_141c44f20
+
+// @f4 0x141c44f20
+// NiSequence::SaveBinary   nisequence.cpp:142
+namespace f4m_141c44f30 {
+void NiObject_SaveBinary();
+
+void NiSequence_SaveBinary(void)
+{
+    NiObject_SaveBinary();
+    return;
+}
+}   // namespace f4m_141c44f30
+
+// @f4 0x141c44f30
+// NiSequence::IsEqual   nisequence.cpp:194
+namespace f4m_141c44f40 {
+void NiObject_IsEqual();
+
+void NiSequence_IsEqual(void)
+{
+    NiObject_IsEqual();
+    return;
+}
+}   // namespace f4m_141c44f40
+
+// @f4 0x141c44f40
+// NiSequence::CreateObject   nisequence.cpp:148
+namespace f4m_141c44f50 {
+extern unsigned char DAT_1438cc980[];
+extern uint32_t DAT_1438cce00;
+
+void* MemoryManager_Allocate(void*, int, int, int);
+void MemoryManager_UpdateInitState(void*, void*);
+void NiSequence_ctor(void*, int, int, int);
+
+void NiSequence_CreateObject()
+{
+    if (DAT_1438cce00 != 2) {
+        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
+    }
+    void* result = MemoryManager_Allocate(DAT_1438cc980, 88, 0, 0);
+    if (result != 0) {
+        NiSequence_ctor(result, 0, 12, 12);
+    }
+}
+}   // namespace f4m_141c44f50
+
+// @f4 0x141c45140
+// NiSequence::CreateFromKFFile   nisequence.cpp:59
+namespace f4m_141c45150 {
+struct Context_141c45150 {
+    uint8_t unk00[0x700];               
+};
+
+struct Frame_141c45150 {
+    uint8_t pad[0x10];                  
+    Context_141c45150 context;          
+};
+
+struct RefObject_141c45150 {
+    virtual void unk00() = 0;           
+    virtual void unk08() = 0;           
+    long refCount;                      
+};
+
+void NiStream_ctor(Context_141c45150* context);
+bool NiStream_Load(Context_141c45150* context, void* arg1);
+void NiSequence_CreateFromKFFile(Context_141c45150* context, uint32_t arg2, RefObject_141c45150** arg3, void* arg4);
+void NiStream_dtor(Context_141c45150* context);
+
+void NiSequence_CreateFromKFFile_2(void* arg1, uint32_t arg2, RefObject_141c45150** arg3, void* arg4)
+{
+    Frame_141c45150 frame;
+    NiStream_ctor(&frame.context);
+
+    if (!NiStream_Load(&frame.context, arg1))
+    {
+        RefObject_141c45150* object = *arg3;
+        if (object != 0)
+        {
+            *arg3 = 0;
+            if (_InterlockedDecrement(&object->refCount) == 0)
+                object->unk08();
+        }
+    }
+    else
+        NiSequence_CreateFromKFFile(&frame.context, arg2, arg3, arg4);
+
+    NiStream_dtor(&frame.context);
+}
+}   // namespace f4m_141c45150
+
+// @f4 0x141c45300
+// NiSequence::NiSequence   nisequence.cpp:27
+namespace f4m_141c45310 {
+// src: PC_PDB_2019 0x141c45310
+
+void* NiMalloc(size_t size);
+
+class NiObject {
+protected:
+    NiObject() throw();
+    virtual ~NiObject() throw();
+    char pad0[8];
+};
+
+class NiTransformController;
+
+class RefCounted {
+public:
+    virtual void unk00();
+    virtual void Release() = 0;
+    volatile long m_refCount;
+};
+
+class NiTextKeyExtraData : public RefCounted {
+public:
+    void Release();
+};
+
+template <class T>
+class NiPointer {
+public:
+    T* m_pObject;
+    NiPointer() throw() : m_pObject(0) {}
+};
+
+template <class T>
+class NiTMallocInterface {};
+
+template <class T>
+class NiTNewInterface {};
+
+template <class T, class Alloc>
+class NiTArray {
+public:
+    virtual ~NiTArray() throw();
+    void SetSize(unsigned int size);
+
+    NiTArray() throw()
+    {
+        m_usMaxSize = 0;
+        m_usSize = 0;
+        m_usESize = 0;
+        m_usGrowBy = 1;
+        m_pBase = 0;
+    }
+
+    T* m_pBase;
+    unsigned short m_usMaxSize;
+    unsigned short m_usSize;
+    unsigned short m_usESize;
+    unsigned short m_usGrowBy;
+};
+
+template <class T>
+class NiTPrimitiveArray : public NiTArray<T, NiTMallocInterface<T> > {
+public:
+    NiTPrimitiveArray() throw() {}
+};
+
+template <class T>
+class NiTObjectArray : public NiTArray<T, NiTNewInterface<T> > {
+public:
+    NiTObjectArray() throw() {}
+};
+
+class NiSequence : public NiObject {
+public:
+    char* m_pcName;
+    NiTPrimitiveArray<char*> m_kObjectName;
+    NiTObjectArray<NiPointer<NiTransformController> > m_kCtrl;
+    NiPointer<NiTextKeyExtraData> m_spTextKeys;
+    unsigned int m_uiTextKeyReference;
+
+protected:
+    NiSequence(char const* apcName, unsigned int auiInitSize, unsigned int auiGrowBy) throw();
+
+    static void ReleaseKeys(NiPointer<NiTextKeyExtraData>* sp) throw()
+    {
+        NiTextKeyExtraData* previous = sp->m_pObject;
+        if (previous) {
+            sp->m_pObject = 0;
+            if (_InterlockedDecrement(&previous->m_refCount) == 0)
+                previous->Release();
+        }
+    }
+};
+
+NiSequence::NiSequence(char const* apcName, unsigned int auiInitSize, unsigned int auiGrowBy) throw()
+{
+    size_t length;
+    if (apcName) {
+        length = (size_t)-1;
+        do {
+            ++length;
+        } while (apcName[length]);
+        char* copy = (char*)NiMalloc(length + 1);
+        m_pcName = copy;
+        strcpy_s(copy, length + 1, apcName);
+    } else {
+        m_pcName = 0;
+    }
+
+    m_kObjectName.SetSize(auiInitSize);
+    m_kObjectName.m_usGrowBy = (unsigned short)auiGrowBy;
+    m_kCtrl.SetSize(auiInitSize);
+    m_kCtrl.m_usGrowBy = (unsigned short)auiGrowBy;
+
+    ReleaseKeys(&m_spTextKeys);
+
+    m_uiTextKeyReference = 0;
+}
+}   // namespace f4m_141c45310
+
+// @f4 0x141c45430
+// NiSequence::AddNameControllerPair   nisequence.cpp:118
+namespace f4m_141c45440 {
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    long refCount;
+};
+
+// Counted reference passed to the array; it has no destructor, so the caller drops its reference by hand.
+struct NiObjectPointer
+{
+    NiRefObject* object;
+
+    NiObjectPointer(NiRefObject* incoming) : object(incoming)
+    {
+        if (object)
+            _InterlockedIncrement(&object->refCount);
+    }
+};
+
+void* NiMalloc_f(size_t size);
+
+// Array of heap-copied names that tracks how many slots are set.
+struct NameArray
+{
+    const void* const* vtable;
+    char** base;
+    uint16_t maxSize;
+    uint16_t size;
+    uint16_t effectiveSize;
+    uint16_t growBy;
+
+    void NiTArray_SetSize(unsigned int newMaxSize);
+
+    void SetAt(unsigned int index, char* const& element)
+    {
+        if (index >= size)
+        {
+            size = static_cast<uint16_t>(index + 1);
+            if (element)
+                ++effectiveSize;
+        }
+        else if (element)
+        {
+            if (!base[index])
+                ++effectiveSize;
+        }
+        else if (base[index])
+        {
+            --effectiveSize;
+        }
+        base[index] = element;
+    }
+
+    void SetAtGrow(unsigned int index, char* const& element)
+    {
+        if (index >= maxSize)
+            NiTArray_SetSize(index + growBy);
+        SetAt(index, element);
+    }
+};
+
+// Array of counted object references.
+struct ObjectArray
+{
+    const void* const* vtable;
+    NiObjectPointer* base;
+    uint16_t maxSize;
+    uint16_t size;
+    uint16_t effectiveSize;
+    uint16_t growBy;
+
+    void NiTArray_SetSize_2(unsigned int newMaxSize);
+    void NiTArray_SetAt(unsigned int index, const NiObjectPointer& element);
+
+    void SetAtGrow(unsigned int index, const NiObjectPointer& element)
+    {
+        if (index >= maxSize)
+            NiTArray_SetSize_2(index + growBy);
+        NiTArray_SetAt(index, element);
+    }
+};
+
+struct NamedObjectList
+{
+    const void* const* vtable;
+    uint64_t unk08;
+    uint64_t unk10;
+    NameArray names;
+    ObjectArray objects;
+
+    unsigned int NiSequence_AddNameControllerPair(const char* name, NiRefObject* object);
+};
+
+unsigned int NamedObjectList::NiSequence_AddNameControllerPair(const char* name, NiRefObject* object)
+{
+    unsigned int index = names.size;
+    size_t length = strlen(name) + 1;
+    char* copy = static_cast<char*>(NiMalloc_f(length));
+    strcpy_s(copy, length, name);
+    names.SetAtGrow(index, copy);
+    objects.SetAtGrow(index, NiObjectPointer(object));
+    // Drop the reference the temporary took; the array holds its own.
+    if (object && _InterlockedDecrement(&object->refCount) == 0)
+        object->DeleteThis();
+    return index;
+}
+}   // namespace f4m_141c45440
+
+// @f4 0x141c45560
+// CreateNS_NiSequence::Create   nisequence.cpp:151
+namespace f4m_141c45570 {
+extern unsigned char DAT_1438cc980[];
+extern uint32_t DAT_1438cce00;
+
+void* MemoryManager_Allocate(void*, int, int, int);
+void MemoryManager_UpdateInitState(void*, void*);
+void NiSequence_ctor(void*, int, int, int);
+
+void CreateNS_NiSequence_Create()
+{
+    if (DAT_1438cce00 != 2) {
+        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
+    }
+    void* result = MemoryManager_Allocate(DAT_1438cc980, 88, 0, 0);
+    if (result != 0) {
+        NiSequence_ctor(result, 0, 12, 12);
+    }
+}
+}   // namespace f4m_141c45570
+
+// @f4 0x141c45ae0
+// NiSequence::`scalar deleting destructor'
+namespace f4m_141c45af0 {
+extern int DAT_1438cce00;
+extern unsigned char DAT_1438cc980[];
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+void NiSequence_dtor(void*, int);
+
+void* NiSequence_scalar_deleting_destructor(void* apArg1, int apArg2)
+{
+    NiSequence_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (DAT_1438cce00 != 2)
+        {
+            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
+        }
+        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace f4m_141c45af0
+
+// @f4 0x142af1ca0
+// `dynamic initializer for 'NiSequence::ms_RTTI''   nisequence.cpp:22
+namespace f4m_142af1cb0 {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration NiSequence_ms_RTTI;
+extern TypeInfo NiObject_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the NiSequence type by name.  src: STRING "NiSequence"
+void init_ms_RTTI()
+{
+    NiRTTI_ctor(&NiSequence_ms_RTTI, "NiSequence", &NiObject_ms_RTTI);
+}
+}   // namespace f4m_142af1cb0

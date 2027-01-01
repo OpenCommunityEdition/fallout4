@@ -1,0 +1,13 @@
+// The inline functions and templates of headers that the original's compiler wrote out for hkMeshVertexBuffer.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/geometryutilities/mesh/hkmeshvertexbuffer.h"
+#include "havok/source/common/base/types/hkbasetypes.h"
+
+template void hkAlgorithm::quickSort<hkVertexFormat::Element, bool (*)(hkVertexFormat::Element const &, hkVertexFormat::Element const &)>(hkVertexFormat::Element *, int, bool (*)(hkVertexFormat::Element const &, hkVertexFormat::Element const &));
+template hkFlags<hkVertexFormat::HintFlags, unsigned char>::hkFlags(unsigned char);
+template void hkEnum<hkVertexFormat::ComponentType, unsigned char>::operator=(hkVertexFormat::ComponentType);
+template void hkEnum<hkVertexFormat::ComponentUsage, unsigned char>::operator=(hkVertexFormat::ComponentUsage);
+template hkBool hkEnum<hkVertexFormat::ComponentType, unsigned char>::operator==(hkVertexFormat::ComponentType) const;
+template hkBool hkEnum<hkVertexFormat::ComponentUsage, unsigned char>::operator==(hkVertexFormat::ComponentUsage) const;
+template unsigned int hkFlags<hkVertexFormat::HintFlags, unsigned char>::anyIsSet(unsigned char) const;

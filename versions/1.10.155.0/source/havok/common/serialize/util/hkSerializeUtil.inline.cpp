@@ -1,0 +1,113 @@
+// The inline functions and templates of headers that the original's compiler wrote out for hkSerializeUtil.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkBinaryTagfileWriter;
+class __declspec(dllexport) hkTagfileReader;
+class __declspec(dllexport) hkTagfileWriter;
+class __declspec(dllexport) hkTypeInfoRegistry;
+class __declspec(dllexport) hkXmlTagfileReader;
+class __declspec(dllexport) hkXmlTagfileWriter;
+class __declspec(dllexport) hkPackfileSectionHeader;
+class __declspec(dllexport) hkDataObject;
+namespace hkBinaryTagfile { struct __declspec(dllexport) Header; }
+namespace hkXmlTagfile { struct __declspec(dllexport) Header; }
+
+#include "havok/common/base/container/array/hkarrayutil.h"
+#include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/localarray/hklocalbuffer.h"
+#include "havok/common/base/container/stringmap/hkstringmap.h"
+#include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/reflection/hktypeinfo.h"
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hktrait.h"
+#include "havok/common/serialize/data/hkdataobject.h"
+#include "havok/common/serialize/data/hkdataobjectimpl.h"
+#include "havok/common/serialize/packfile/binary/hkpackfilesectionheader.h"
+#include "havok/common/serialize/tagfile/binary/hkbinarytagfilecommon.h"
+#include "havok/common/serialize/tagfile/binary/hkbinarytagfilewriter.h"
+#include "havok/common/serialize/tagfile/hktagfilereader.h"
+#include "havok/common/serialize/tagfile/xml/hkxmltagfilecommon.h"
+#include "havok/common/serialize/tagfile/xml/hkxmltagfilereader.h"
+#include "havok/common/serialize/tagfile/xml/hkxmltagfilewriter.h"
+#include "havok/havokenums.h"
+#include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/container/pointermap/hkpointermap.h"
+#include "havok/source/common/base/reflection/registry/hkclassnameregistry.h"
+#include "havok/source/common/base/reflection/registry/hktypeinforegistry.h"
+#include "havok/source/common/base/system/io/reader/hkstreamreader.h"
+#include "havok/source/common/base/types/hkbasetypes.h"
+#include "havok/source/common/base/types/hkhandle.h"
+#include "havok/source/common/base/types/hkrefptr.h"
+#include "havok/source/common/serialize/resource/hkresource.h"
+#include "havok/source/common/serialize/serialize/hkcontentpredicate.h"
+#include "havok/source/common/serialize/tagfile/hktagfilewriter.h"
+#include "havok/source/common/serialize/util/hkserializeutil.h"
+
+template int hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>::LoadCast<int>(unsigned __int64);
+template unsigned __int64 hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>::StoreCast<int>(int);
+template unsigned __int64 hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>::StoreCast<unsigned __int64>(unsigned __int64);
+template void hkArray<unsigned short, hkContainerHeapAllocator>::append<unsigned short>(hkArrayBase<unsigned short> const &);
+template void hkArrayUtil::constructWithArray<unsigned short>(unsigned short *, int, unsigned short const *, hkTrait::TraitBool<1>);
+template void hkArrayUtil::destruct<hkDataClassImpl *>(hkDataClassImpl **, int, hkTrait::TraitBool<1>);
+template void const * hkAddByteOffsetConst<void>(void const *, __int64);
+template char * hkAllocateStack<char>(int, char const *);
+template void hkDeallocateStack<char>(char *, int);
+template void hkAlgorithm::swap<unsigned char>(unsigned char &, unsigned char &);
+template hkArray<char, hkContainerTempAllocator>::hkArray<char, hkContainerTempAllocator>();
+template hkArray<hkDataClassImpl *, hkContainerTempAllocator>::hkArray<hkDataClassImpl *, hkContainerTempAllocator>();
+template hkArrayBase<char>::hkArrayBase<char>();
+template hkArrayBase<hkDataClassImpl *>::hkArrayBase<hkDataClassImpl *>();
+template hkEnum<hkSerializeUtil::FormatType, int>::hkEnum<hkSerializeUtil::FormatType, int>();
+template hkEnum<hkContentPredicate::PredicateIdEnum, unsigned short>::hkEnum<hkContentPredicate::PredicateIdEnum, unsigned short>();
+template hkFixedArray<char>::hkFixedArray<char>();
+template hkHandle<int, -1, hkSerializeUtil::FormatDetails>::hkHandle(int);
+template hkLocalBuffer<char>::hkLocalBuffer(int, char const *);
+template hkPadSpu<int>::hkPadSpu<int>();
+template hkPadSpu<char *>::hkPadSpu<char *>();
+template hkRefPtr<hkResource>::hkRefPtr<hkResource>();
+template hkStringMap<hkTypeInfo const *, hkContainerHeapAllocator>::hkStringMap<hkTypeInfo const *, hkContainerHeapAllocator>();
+template hkArray<hkDataClassImpl *, hkContainerTempAllocator>::~hkArray<hkDataClassImpl *, hkContainerTempAllocator>();
+template hkArrayBase<hkDataClassImpl *>::~hkArrayBase<hkDataClassImpl *>();
+template hkLocalBuffer<char>::~hkLocalBuffer<char>();
+template hkRefPtr<hkClassNameRegistry const>::~hkRefPtr<hkClassNameRegistry const>();
+template hkRefPtr<hkResource>::~hkRefPtr<hkResource>();
+template hkStringMap<hkTypeInfo const *, hkContainerHeapAllocator>::~hkStringMap<hkTypeInfo const *, hkContainerHeapAllocator>();
+template void hkEnum<hkSerializeUtil::ErrorDetails::ErrorID, int>::operator=(hkSerializeUtil::ErrorDetails::ErrorID);
+template void hkEnum<hkSerializeUtil::FormatType, int>::operator=(hkSerializeUtil::FormatType);
+template void hkEnum<hkContentPredicate::PredicateIdEnum, unsigned short>::operator=(hkContentPredicate::PredicateIdEnum);
+template void hkPadSpu<int>::operator=(int);
+template hkBool hkEnum<hkSerializeUtil::ErrorDetails::ErrorID, int>::operator==(hkSerializeUtil::ErrorDetails::ErrorID) const;
+template hkBool hkEnum<hkSerializeUtil::FormatType, int>::operator==(hkSerializeUtil::FormatType) const;
+template hkDataClassImpl *& hkArrayBase<hkDataClassImpl *>::operator[](int);
+template hkResource * hkRefPtr<hkResource>::operator->() const;
+template unsigned __int64 hkPointerMapCast<unsigned __int64, unsigned __int64>::StoreCast(unsigned __int64);
+template void hkArrayBase<unsigned short>::_append(hkMemoryAllocator &, unsigned short const *, int);
+template void hkArrayBase<hkDataClassImpl *>::_clearAndDeallocate(hkMemoryAllocator &);
+template char * hkArrayBase<char>::_expandBy(hkMemoryAllocator &, int);
+template void hkArrayBase<unsigned short>::_pushBack(hkMemoryAllocator &, unsigned short const &);
+template hkResult hkArrayBase<char>::_reserveExactly(hkMemoryAllocator &, int);
+template bool hkFlags<hkSerializeUtil::LoadOptionBits, int>::allAreSet(int) const;
+template unsigned int hkFlags<hkSerializeUtil::LoadOptionBits, int>::anyIsSet(int) const;
+template unsigned int hkFlags<hkSerializeUtil::SaveOptionBits, int>::anyIsSet(int) const;
+template void hkArray<unsigned short, hkContainerHeapAllocator>::append(unsigned short const *, int);
+template unsigned short const * hkArrayBase<unsigned short>::begin() const;
+template void hkArrayBase<hkDataClassImpl *>::clear();
+template void hkArray<hkDataClassImpl *, hkContainerTempAllocator>::clearAndDeallocate();
+template char * hkArray<char, hkContainerTempAllocator>::expandBy(int);
+template int hkFlags<hkSerializeUtil::SaveOptionBits, int>::get(int) const;
+template int hkArrayBase<hkDataClassImpl *>::getCapacity() const;
+template Dummy * hkStringMap<hkTypeInfo const *, hkContainerHeapAllocator>::getIterator() const;
+template char const * hkStringMap<hkTypeInfo const *, hkContainerHeapAllocator>::getKey(Dummy *) const;
+template Dummy * hkStringMap<hkTypeInfo const *, hkContainerHeapAllocator>::getNext(Dummy *) const;
+template int hkArrayBase<char>::getSize() const;
+template int hkArrayBase<hkDataClassImpl *>::getSize() const;
+template hkTypeInfo const * hkStringMap<hkTypeInfo const *, hkContainerHeapAllocator>::getValue(Dummy *) const;
+template int hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>::getWithDefault(unsigned __int64, int) const;
+template hkTypeInfo const * hkStringMap<hkTypeInfo const *, hkContainerHeapAllocator>::getWithDefault(char const *, hkTypeInfo const *) const;
+template int hkArrayBase<unsigned short>::indexOf(unsigned short const &, int, int) const;
+template void hkStringMap<hkTypeInfo const *, hkContainerHeapAllocator>::insert(char const *, hkTypeInfo const *);
+template hkBool hkStringMap<hkTypeInfo const *, hkContainerHeapAllocator>::isValid(Dummy *) const;
+template void hkArray<unsigned short, hkContainerHeapAllocator>::pushBack(unsigned short const &);
+template hkResult hkArray<char, hkContainerTempAllocator>::reserveExactly(int);
+template void hkRefPtr<hkResource>::setAndDontIncrementRefCount(hkResource *);
+template hkResource * hkRefPtr<hkResource>::val() const;
+template hkStreamReader * hkRefPtr<hkStreamReader>::val() const;

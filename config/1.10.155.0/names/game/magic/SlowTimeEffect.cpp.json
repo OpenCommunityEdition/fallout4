@@ -1,5 +1,22 @@
 {
-"1": {
+"2": {
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?BSTEventSource_RegisterSink@f4m_140c83230@@YAPEAXPEAX0@Z": "?RegisterSink@?$BSTEventSource@VMenuOpenCloseEvent@@@@QEAAXPEAV?$BSTEventSink@VMenuOpenCloseEvent@@@@@Z",
+"?DAT_142d32258@f4m_140c83230@@3PAEA": "??_7SlowTimeEffect@@6BScriptEffect@@@",
+"?DAT_142d32338@f4m_140c83230@@3PAEA": "??_7SlowTimeEffect@@6B?$BSTEventSink@VMenuOpenCloseEvent@@@@@",
+"?DAT_1458d0898@f4m_140c83230@@3PEADEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VUI@@U?$BSTSingletonSDMOpStaticBuffer@VUI@@@@@@@@CAAEAPEAVUI@@XZ@4PEAV3@EA",
+"?ScriptEffect_ctor@f4m_140c83230@@YAXPEAX000@Z": "??0ScriptEffect@@QEAA@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z",
+"?SlowTimeEffect_Instantiate@f4m_140c83230@@YAPEAUActiveEffect@1@PEAX00@Z": "?Instantiate@SlowTimeEffect@@SAPEAVActiveEffect@@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z",
+"?etMemContextS@f4m_140c83230@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+},
+"3": {
+"DAT_143787740": "?uiSlowTimeNoRecastReason@?A0x2655056d@@3IA",
+"DAT_1458e2a30": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VVATS@@U?$BSTSingletonSDMOpStaticBuffer@VVATS@@@@@@@@CAAEAPEAVVATS@@XZ@4PEAV3@EA",
+"MagicSystem_RegisterNoCastReason": "?RegisterNoCastReason@MagicSystem@@YAIP6APEBDXZ@Z",
+"SlowTimeEffect_GetNoRecastString": "?GetNoRecastString@SlowTimeEffect@@SAPEBDXZ",
+"TimeNotAlreadySlowed_f": "?TimeNotAlreadySlowed@?A0x2655056d@@YA_NPEAVMagicCaster@@PEAVMagicItem@@PEAVEffectItem@@AEAI@Z"
+},
+"4": {
 "?ActiveEffectFactory_AutoAERegistrar_ctor@f4m_142a98660@@YAXPEAXIP6AXXZ11@Z": "??0AutoAERegistrar@ActiveEffectFactory@@QEAA@W4ArchetypeID@EffectArchetypes@@P6APEAVActiveEffect@@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@ZP6A_NPEAVMagicCaster@@23AEAI@ZP6A_NAEAUCheckTargetArgs@1@@Z@Z",
 "?ActiveEffect_EvaluateActiveStatus@f4m_140c83190@@YAXPEAUSlowTimeEffectView@1@M_N@Z": "?EvaluateActiveStatus@ActiveEffect@@UEAAXM_N@Z",
 "?ActiveEffect_EvaluateConditions@f4m_140c83170@@YAXPEAX@Z": "?EvaluateConditions@ActiveEffect@@UEAAXM_N@Z",
@@ -28,7 +45,6 @@
 "?BSTEventSource_RegisterSink@f4m_140c83080@@YAXPEAXPEAUObject2@1@@Z": "?RegisterSink@?$BSTEventSource@VMenuOpenCloseEvent@@@@QEAAXPEAV?$BSTEventSink@VMenuOpenCloseEvent@@@@@Z",
 "?BSTimer_fGlobalTimeMultiplier@f4m_140c83190@@3MA": "?fGlobalTimeMultiplier@BSTimer@@1MA",
 "?DAT_142c48d60@f4m_140c83540@@3MB": "__real@3f800000",
-"?DAT_142c494e8@f4m_142a98590@@3MA": "__real@41700000",
 "?DAT_142d32258@f4m_140c83080@@3PAEA": "??_7SlowTimeEffect@@6BScriptEffect@@@",
 "?DAT_142d32338@f4m_140c83080@@3PAEA": "??_7SlowTimeEffect@@6B?$BSTEventSink@VMenuOpenCloseEvent@@@@@",
 "?DAT_14372da90@f4m_140c83450@@3PEAXEA": "?sMagicSlowTimeNoRecast@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
@@ -50,13 +66,9 @@
 "?DAT_145a6ae08@f4m_142a986d0@@3MA": "vHk2BSScaleSC+0x8",
 "?DAT_145a6ae14@f4m_142a986a0@@3MA": "vBS2HkScaleSC+0x4",
 "?DAT_145a6ae18@f4m_142a986a0@@3MA": "vBS2HkScaleSC+0x8",
-"?DEG_15_f@f4m_142a98590@@3MA": "DEG_15",
 "?DEG_15_f@f4m_142a98600@@3MA": "DEG_15",
-"?DEG_1_f@f4m_142a98590@@3MA": "DEG_1",
-"?DEG_1_f@f4m_142a985b0@@3MA": "DEG_1",
 "?DEG_1_f@f4m_142a98620@@3MA": "DEG_1",
 "?DEG_1_f@f4m_142a98640@@3MA": "DEG_1",
-"?DEG_TO_RAD@f4m_142a985b0@@3MA": "DEG_TO_RAD",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?DestroyNiPtrArray_142bd5ff0@f4m_142bd5ff0@@YAXXZ": "`dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
 "?EmptyIdentifierSC_f@f4m_142a985d0@@3PAEA": "EmptyIdentifierSC",
@@ -114,8 +126,6 @@
 "?fMaxAngleToConsiderForwardC_f@f4m_142a98600@@3MA": "fMaxAngleToConsiderForwardC",
 "?fSmallAngleS_f@f4m_142a98620@@3MA": "fSmallAngleS",
 "?fSmallAngleSpeedS_f@f4m_142a98640@@3MA": "fSmallAngleSpeedS",
-"?init_DEG_15@f4m_142a98590@@YAXXZ": "`dynamic initializer for 'DEG_15''",
-"?init_DEG_1@f4m_142a985b0@@YAXXZ": "`dynamic initializer for 'DEG_1''",
 "?init_HandleEntries@f4m_142a984d0@@YAHXZ": "`dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
 "?init_HandleManagerLock@f4m_142a98500@@YAXXZ": "`dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''",
 "?init_Identity@f4m_142a98510@@YAXXZ": "`dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''",
@@ -153,22 +163,5 @@
 "SlowTimeEffect_LoadGame": "?LoadGame@SlowTimeEffect@@UEAAXPEAVBGSLoadFormBuffer@@@Z",
 "SlowTimeEffect_dtor": "??1SlowTimeEffect@@UEAA@XZ",
 "VATS_SetMagicTimeSlowdown": "?SetMagicTimeSlowdown@VATS@@QEAAXMM@Z"
-},
-"2": {
-"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?BSTEventSource_RegisterSink@f4m_140c83230@@YAPEAXPEAX0@Z": "?RegisterSink@?$BSTEventSource@VMenuOpenCloseEvent@@@@QEAAXPEAV?$BSTEventSink@VMenuOpenCloseEvent@@@@@Z",
-"?DAT_142d32258@f4m_140c83230@@3PAEA": "??_7SlowTimeEffect@@6BScriptEffect@@@",
-"?DAT_142d32338@f4m_140c83230@@3PAEA": "??_7SlowTimeEffect@@6B?$BSTEventSink@VMenuOpenCloseEvent@@@@@",
-"?DAT_1458d0898@f4m_140c83230@@3PEADEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VUI@@U?$BSTSingletonSDMOpStaticBuffer@VUI@@@@@@@@CAAEAPEAVUI@@XZ@4PEAV3@EA",
-"?ScriptEffect_ctor@f4m_140c83230@@YAXPEAX000@Z": "??0ScriptEffect@@QEAA@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z",
-"?SlowTimeEffect_Instantiate@f4m_140c83230@@YAPEAUActiveEffect@1@PEAX00@Z": "?Instantiate@SlowTimeEffect@@SAPEAVActiveEffect@@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z",
-"?etMemContextS@f4m_140c83230@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
-"3": {
-"DAT_143787740": "?uiSlowTimeNoRecastReason@?A0x2655056d@@3IA",
-"DAT_1458e2a30": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VVATS@@U?$BSTSingletonSDMOpStaticBuffer@VVATS@@@@@@@@CAAEAPEAVVATS@@XZ@4PEAV3@EA",
-"MagicSystem_RegisterNoCastReason": "?RegisterNoCastReason@MagicSystem@@YAIP6APEBDXZ@Z",
-"SlowTimeEffect_GetNoRecastString": "?GetNoRecastString@SlowTimeEffect@@SAPEBDXZ",
-"TimeNotAlreadySlowed_f": "?TimeNotAlreadySlowed@?A0x2655056d@@YA_NPEAVMagicCaster@@PEAVMagicItem@@PEAVEffectItem@@AEAI@Z"
 }
 }

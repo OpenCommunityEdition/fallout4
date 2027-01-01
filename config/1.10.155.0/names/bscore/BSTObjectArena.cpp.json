@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?BSTObjectArenaHeapAlloc_Allocate@f4m_141b13790@@YAPEAXPEAXI@Z": "?Allocate@BSTObjectArenaHeapAlloc@@QEBAPEAXI@Z",
 "?BSTObjectArenaHeapAlloc_Deallocate@f4m_141b137e0@@YAXPEAX0@Z": "?Deallocate@BSTObjectArenaHeapAlloc@@QEBAXPEAX@Z",
 "?BSTObjectArenaScrapAllocBase_ctor@f4m_141b13830@@YAPEAXPEAX@Z": "??0BSTObjectArenaScrapAllocBase@@QEAA@XZ",

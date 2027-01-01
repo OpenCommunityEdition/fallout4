@@ -1,5 +1,13 @@
 {
-"1": {
+"2": {
+"??0NiBoolInterpolator@f4m_141c556c0@@QEAA@_N@Z": "??0NiBoolInterpolator@@QEAA@_N@Z",
+"?Allocate@MemoryManager@f4m_141c556c0@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?CreatePoseInterpolator@NiBoolInterpController@f4m_141c556c0@@UEAAPEAVNiInterpolator@2@G@Z": "?CreatePoseInterpolator@NiBoolInterpController@@UEAAPEAVNiInterpolator@@G@Z",
+"?DAT_1438cc980@f4m_141c556c0@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_141c556c0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?UpdateInitState@MemoryManager@f4m_141c556c0@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
+},
+"3": {
 "?CopyMembers@NiBoolInterpController@f4m_141c55660@@QEAAXPEAV12@AEAVNiCloningProcess@@@Z": "?CopyMembers@NiBoolInterpController@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "?CopyMembers@NiSingleInterpController@f4m_141c55660@@QEAAXPEAV12@AEAVNiCloningProcess@@@Z": "?CopyMembers@NiSingleInterpController@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "?DAT_142e251e8@f4m_141c55830@@3DB": "??_7NiBoolInterpController@@6B@",
@@ -37,13 +45,5 @@
 "?SaveBinary@NiSingleInterpController@f4m_141c556a0@@UEAAXAEAVNiStream@@@Z": "?SaveBinary@NiSingleInterpController@@UEAAXAEAVNiStream@@@Z",
 "?ScalarDeletingDestructor@f4m_141c55870@@YAPEAXPEAUNiBoolInterpControllerDtorView@1@I@Z": "??_ENiBoolInterpController@@UEAAPEAXI@Z",
 "?init_ms_RTTI@f4m_142af22f0@@YAXXZ": "`dynamic initializer for 'NiBoolInterpController::ms_RTTI''"
-},
-"2": {
-"??0NiBoolInterpolator@f4m_141c556c0@@QEAA@_N@Z": "??0NiBoolInterpolator@@QEAA@_N@Z",
-"?Allocate@MemoryManager@f4m_141c556c0@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?CreatePoseInterpolator@NiBoolInterpController@f4m_141c556c0@@UEAAPEAVNiInterpolator@2@G@Z": "?CreatePoseInterpolator@NiBoolInterpController@@UEAAPEAVNiInterpolator@@G@Z",
-"?DAT_1438cc980@f4m_141c556c0@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141c556c0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?UpdateInitState@MemoryManager@f4m_141c556c0@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
 }
 }

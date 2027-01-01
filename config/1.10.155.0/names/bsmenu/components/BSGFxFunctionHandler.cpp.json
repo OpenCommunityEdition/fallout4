@@ -1,5 +1,16 @@
 {
-"1": {
+"2": {
+"??4BSFixedStringCS@f4m_1420f0290@@QEAAAEAV01@AEBV01@@Z": "??4BSFixedStringCS@@QEAAAEAV0@AEBV0@@Z",
+"??4Value@GFx@Scaleform@f4m_1420f0290@@QEAAAEBV0123@AEBV0123@@Z": "??4Value@GFx@Scaleform@@QEAAAEBV012@AEBV012@@Z",
+"?CreateFunction@Movie@GFx@Scaleform@f4m_1420f0290@@QEAAXPEAVValue@234@PEAVFunctionHandler@234@PEAX@Z": "?CreateFunction@Movie@GFx@Scaleform@@QEAAXPEAVValue@23@PEAVFunctionHandler@23@PEAX@Z",
+"?GetMember@ObjectInterface@Value@GFx@Scaleform@f4m_1420f0290@@QEBA_NPEAXPEBDPEAV2345@_N@Z": "?GetMember@ObjectInterface@Value@GFx@Scaleform@@QEBA_NPEAXPEBDPEAV234@_N@Z",
+"?HasMember@ObjectInterface@Value@GFx@Scaleform@f4m_1420f0290@@QEBA_NPEAXPEBD_N@Z": "?HasMember@ObjectInterface@Value@GFx@Scaleform@@QEBA_NPEAXPEBD_N@Z",
+"?InitFunctionHandler@BSGFxFunctionHandler@f4m_1420f0290@@QEAAXAEAVBSGFxFunctionBase@2@AEBVBSFixedStringCS@2@AEBVValue@GFx@Scaleform@2@@Z": "?InitFunctionHandler@BSGFxFunctionHandler@@QEAAXAEAVBSGFxFunctionBase@@AEBVBSFixedStringCS@@AEBVValue@GFx@Scaleform@@@Z",
+"?ObjectRelease@ObjectInterface@Value@GFx@Scaleform@f4m_1420f0290@@QEAAXPEAV2345@PEAX@Z": "?ObjectRelease@ObjectInterface@Value@GFx@Scaleform@@QEAAXPEAV234@PEAX@Z",
+"?QString@BSFixedStringCS@f4m_1420f0290@@QEBAPEBDXZ": "?QString@BSFixedStringCS@@QEBAPEBDXZ",
+"?SetMember@ObjectInterface@Value@GFx@Scaleform@f4m_1420f0290@@QEAA_NPEAXPEBDAEBV2345@_N@Z": "?SetMember@ObjectInterface@Value@GFx@Scaleform@@QEAA_NPEAXPEBDAEBV234@_N@Z"
+},
+"3": {
 "??1BSFixedStringCS@f4m_1420f01f0@@QEAA@XZ": "??1BSFixedStringCS@@QEAA@XZ",
 "??1BSGFxFunctionHandler@f4m_1420f01f0@@UEAA@XZ": "??1BSGFxFunctionHandler@@UEAA@XZ",
 "??1RefCountVImpl_FUN_14210ead0@Scaleform@f4m_1420f01f0@@UEAA@XZ": "??1RefCountImplCore@Scaleform@@UEAA@XZ",
@@ -42,16 +53,5 @@
 "DAT_142eb43d8": "??_7BSGFxFunctionBase@@6B@",
 "Scaleform_Memory_pGlobalHeap": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "Scaleform_RefCountImpl_Release": "?Release@RefCountImpl@Scaleform@@QEAAXXZ"
-},
-"2": {
-"??4BSFixedStringCS@f4m_1420f0290@@QEAAAEAV01@AEBV01@@Z": "??4BSFixedStringCS@@QEAAAEAV0@AEBV0@@Z",
-"??4Value@GFx@Scaleform@f4m_1420f0290@@QEAAAEBV0123@AEBV0123@@Z": "??4Value@GFx@Scaleform@@QEAAAEBV012@AEBV012@@Z",
-"?CreateFunction@Movie@GFx@Scaleform@f4m_1420f0290@@QEAAXPEAVValue@234@PEAVFunctionHandler@234@PEAX@Z": "?CreateFunction@Movie@GFx@Scaleform@@QEAAXPEAVValue@23@PEAVFunctionHandler@23@PEAX@Z",
-"?GetMember@ObjectInterface@Value@GFx@Scaleform@f4m_1420f0290@@QEBA_NPEAXPEBDPEAV2345@_N@Z": "?GetMember@ObjectInterface@Value@GFx@Scaleform@@QEBA_NPEAXPEBDPEAV234@_N@Z",
-"?HasMember@ObjectInterface@Value@GFx@Scaleform@f4m_1420f0290@@QEBA_NPEAXPEBD_N@Z": "?HasMember@ObjectInterface@Value@GFx@Scaleform@@QEBA_NPEAXPEBD_N@Z",
-"?InitFunctionHandler@BSGFxFunctionHandler@f4m_1420f0290@@QEAAXAEAVBSGFxFunctionBase@2@AEBVBSFixedStringCS@2@AEBVValue@GFx@Scaleform@2@@Z": "?InitFunctionHandler@BSGFxFunctionHandler@@QEAAXAEAVBSGFxFunctionBase@@AEBVBSFixedStringCS@@AEBVValue@GFx@Scaleform@@@Z",
-"?ObjectRelease@ObjectInterface@Value@GFx@Scaleform@f4m_1420f0290@@QEAAXPEAV2345@PEAX@Z": "?ObjectRelease@ObjectInterface@Value@GFx@Scaleform@@QEAAXPEAV234@PEAX@Z",
-"?QString@BSFixedStringCS@f4m_1420f0290@@QEBAPEBDXZ": "?QString@BSFixedStringCS@@QEBAPEBDXZ",
-"?SetMember@ObjectInterface@Value@GFx@Scaleform@f4m_1420f0290@@QEAA_NPEAXPEBDAEBV2345@_N@Z": "?SetMember@ObjectInterface@Value@GFx@Scaleform@@QEAA_NPEAXPEBDAEBV234@_N@Z"
 }
 }

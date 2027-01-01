@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?BSNiAlphaPropertyTestRefController_CreateObject@f4m_1428c6a20@@YAXXZ": "?CreateObject@BSNiAlphaPropertyTestRefController@@SAPEAVNiObject@@XZ",
 "?BSNiAlphaPropertyTestRefController_GetRTTI@f4m_1428c6b00@@YAPEBVNiRTTI@1@PEBVBSNiAlphaPropertyTestRefController@1@@Z": "?GetRTTI@BSNiAlphaPropertyTestRefController@@UEBAPEBVNiRTTI@@XZ",
 "?BSNiAlphaPropertyTestRefController_GetTargetFloatValue@BSNiAlphaPropertyTestRefController@f4m_1428c69f0@@QEAAXPEAM@Z": "?GetTargetFloatValue@BSNiAlphaPropertyTestRefController@@MEAAXAEAM@Z",

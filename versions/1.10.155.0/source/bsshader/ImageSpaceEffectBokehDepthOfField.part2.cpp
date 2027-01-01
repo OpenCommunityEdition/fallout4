@@ -82,19 +82,3 @@ ImageSpaceEffectBokehDepthOfField::ImageSpaceEffectBokehDepthOfField()
     m_kOptions.SetSize(5);
 }
 }   // namespace f4m_142874c80
-
-// @f4 0x142b4d810
-// `dynamic initializer for 'bScreenSpaceBokeh''   imagespaceeffectbokehdepthoffield.cpp:30
-namespace f4m_142b4d820 {
-// src: PC_PDB_2019 0x142b4d820: bScreenSpaceBokeh. One definition, two functions: its dynamic initializer 0x142b4d820 and its atexit
-// destructor 0x142c0a830.
-SettingT<INIPrefSettingCollection> bScreenSpaceBokeh("bScreenSpaceBokeh:ImageSpace", true);
-}   // namespace f4m_142b4d820
-
-// @f4 0x142c0a820
-// `dynamic atexit destructor for 'bScreenSpaceBokeh''
-namespace f4m_142c0a830 {
-// src: PC_PDB_2019 0x142b4d820: bScreenSpaceBokeh. One definition, two functions: its dynamic initializer 0x142b4d820 and its atexit
-// destructor 0x142c0a830.
-SettingT<INIPrefSettingCollection> bScreenSpaceBokeh("bScreenSpaceBokeh:ImageSpace", true);
-}   // namespace f4m_142c0a830

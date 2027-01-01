@@ -1,5 +1,10 @@
 {
-"1": {
+"2": {
+"?BGSLocalizedString_SetString@BGSLocalizedString@f4m_1400de9f0@@QEAAXPEAD@Z": "?SetString@BGSLocalizedString@@QEAAXPEBD@Z",
+"?SetLocationName@MapMarkerData@f4m_1400de9f0@@QEAAXPEAD@Z": "?SetLocationName@MapMarkerData@@QEAAXPEBD@Z",
+"?etMemContextS@f4m_1400de9f0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+},
+"3": {
 "?BGSLocalizedString_ctor@f4m_1400de7f0@@YAXPEAX@Z": "??0BGSLocalizedString@@QEAA@XZ",
 "?BSFixedStringCS_dtor@f4m_1400de830@@YAXPEAX@Z": "??1BSFixedStringCS@@QEAA@XZ",
 "?BSResource_EntryDBBase_ForceLoadEntry@f4m_1400dec10@@YAXPEAXPEAUManagedObject@1@@Z": "?ForceLoadEntry@?$EntryDBBase@U?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@BSResource@@IEAAXPEAV?$Entry@PEAVBSAnimationDBData@@UCArgs@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@2@@Z",
@@ -53,10 +58,5 @@
 "?lambda_566d2136_ctor@f4m_1400deaf0@@YAPEAIPEAIPEBI@Z": "<lambda_566d21368514db953fbe4de03458c704>::<lambda_566d21368514db953fbe4de03458c704>",
 "?lambda_566d2136_op_call@f4m_1400deb00@@YA_NAEBIAEBQEAX@Z": "<lambda_566d21368514db953fbe4de03458c704>::operator()",
 "?lambda_ff77bec2_op_call@f4m_1400deb80@@YA_NAEBIAEBQEAX@Z": "<lambda_ff77bec2958d9e79d3693d6fd2211422>::operator()"
-},
-"2": {
-"?BGSLocalizedString_SetString@BGSLocalizedString@f4m_1400de9f0@@QEAAXPEAD@Z": "?SetString@BGSLocalizedString@@QEAAXPEBD@Z",
-"?SetLocationName@MapMarkerData@f4m_1400de9f0@@QEAAXPEAD@Z": "?SetLocationName@MapMarkerData@@QEAAXPEBD@Z",
-"?etMemContextS@f4m_1400de9f0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 }
 }

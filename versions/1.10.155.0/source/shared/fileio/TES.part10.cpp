@@ -157,57 +157,6 @@ bool IsInArray_2(BSTEventSinkCellAttachDetachEventPtrArray& array, BSTEventSinkC
 }
 }   // namespace f4m_1401044d0
 
-// @f4 0x140104520
-// IsInArray<BSTEventSink<LoadingStatusChanged::Event> *,ArrayEqualFunctor<BSTEventSink<LoadingStatusChanged::Event> *,BSTEventSink<LoadingStatusChanged::Event> *>,BSTArrayHeapAllocator,BSTEventSink<Load   bstarrayalg.h:305
-namespace f4m_140104530 {
-struct BSTEventSinkLoadingStatusChanged_Event;  // BSTEventSink<LoadingStatusChanged::Event>
-
-// BSTArray<BSTEventSink<LoadingStatusChanged::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkLoadingStatusChanged_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// ArrayEqualFunctor<BSTEventSink<LoadingStatusChanged::Event>*, BSTEventSink<LoadingStatusChanged::Event>*>: tells whether two items are the same.
-struct BSTEventSinkLoadingStatusChanged_EventEqualFunctor {
-    bool operator()(const BSTEventSinkLoadingStatusChanged_Event* a, const BSTEventSinkLoadingStatusChanged_Event* b) const { return a == b; }
-};
-
-// IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
-// Tells whether equal() matches any item with key.
-bool IsInArray_3(BSTEventSinkLoadingStatusChanged_EventPtrArray& array, BSTEventSinkLoadingStatusChanged_Event*& key, BSTEventSinkLoadingStatusChanged_EventEqualFunctor& equal)
-{
-    uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkLoadingStatusChanged_Event**>(array.data)[i], key)) {
-            index = i;
-        }
-    }
-    return index != (uint32_t)-1;
-}
-}   // namespace f4m_140104530
-
-// @f4 0x140104580
-// IsInArray<BSTEventSink<LoadingStatusChanged::Event> *,BSTArrayHeapAllocator,BSTEventSink<LoadingStatusChanged::Event> *>   bstarrayalg.h:310
-namespace f4m_140104590 {
-struct BSTEventSinkLoadingStatusChanged_Event;  // BSTEventSink<LoadingStatusChanged::Event>
-
-// BSTArray<BSTEventSink<LoadingStatusChanged::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkLoadingStatusChanged_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
-// Tells whether any item equals key.
-bool IsInArray_4(BSTEventSinkLoadingStatusChanged_EventPtrArray& array, BSTEventSinkLoadingStatusChanged_Event*& key)
-{
-    uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkLoadingStatusChanged_Event**>(array.data)[i] == key) {
-            index = i;
-        }
-    }
-    return index != (uint32_t)-1;
-}
-}   // namespace f4m_140104590
-
 // @f4 0x1401045e0
 // IsInArray<TESObjectCELL *,ArrayEqualFunctor<TESObjectCELL *,TESObjectCELL *>,BSTArrayHeapAllocator,TESObjectCELL *>   bstarrayalg.h:305
 namespace f4m_1401045f0 {

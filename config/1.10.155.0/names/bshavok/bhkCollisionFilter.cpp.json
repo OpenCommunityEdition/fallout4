@@ -1,20 +1,29 @@
 {
-"1": {
+"2": {
+"??0BSFixedString@f4m_141d88d10@@QEAA@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
+"??0BSFixedString@f4m_141d88d10@@QEAA@XZ": "??0BSFixedString@@QEAA@XZ",
+"??0bhkCollisionFilter@f4m_141d88d10@@QEAA@XZ": "??0bhkCollisionFilter@@QEAA@XZ",
+"??1BSFixedString@f4m_141d88d10@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
+"??4BSFixedString@f4m_141d88d10@@QEAAAEAV01@$$QEAV01@@Z": "??4BSFixedString@@QEAAAEAV0@$$QEAV0@@Z",
+"??_7bhkCollisionFilter@f4m_141d88d10@@6B@": "??_7bhkCollisionFilter@@6B@",
+"??_7hknpCollisionFilter@f4m_141d88d10@@6B@": "??_7hknpCollisionFilter@@6B@",
+"?DAT_143852da0@f4m_141d88d10@@3PAPEBDA": "?pLayerNameAS@?A0xd9eb92b9@@3PAPEBDA",
+"?DAT_143852f20@f4m_141d88d10@@3PAPEBDA": "?pBipPartNameAS@?A0xd9eb92b9@@3PAPEBDA",
+"?DAT_1458e0ad8@f4m_141d88d10@@3PEAVbhkCollisionFilter@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VbhkCollisionFilter@@U?$BSTSingletonSDMOpStaticBuffer@VbhkCollisionFilter@@@@@@@@CAAEAPEAVbhkCollisionFilter@@XZ@4PEAV3@EA",
+"?InitFlags@bhkCollisionFilter@f4m_141d88d10@@IEAAXXZ": "?InitFlags@bhkCollisionFilter@@IEAAXXZ"
+},
+"3": {
+"?acquireReadAccess@hknpThreadSafetyCheck@f4m_141d8b6f0@@QEAAXXZ": "?acquireReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
+"?filterBodyPairs@hknpBSCustomCollisionFilter@f4m_141d8b6f0@@UEBAHAEBVhknpWorld@2@PEAUhknpBodyIdPair@2@H@Z": "?filterBodyPairs@hknpBSCustomCollisionFilter@@UEBAHAEBVhknpWorld@@PEAUhknpBodyIdPair@@H@Z",
+"?releaseReadAccess@hknpThreadSafetyCheck@f4m_141d8b6f0@@QEAAXXZ": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ"
+},
+"4": {
 "?BSFixedString_dtor@f4m_141d8ba60@@YA_K_K@Z": "??1BSFixedString@@QEAA@XZ",
-"?BSTSingletonSDMBase_ctor@f4m_141d8b9f0@@YAPEAXPEAX@Z": "??0?$BSTSingletonSDMBase@U?$BSTSDMTraits@VbhkCollisionFilter@@U?$BSTSingletonSDMOpStaticBuffer@VbhkCollisionFilter@@@@@@@@IEAA@XZ",
-"?BSTSingletonSDMBase_dtor@f4m_141d8ba40@@YAXXZ": "??1?$BSTSingletonSDMBase@U?$BSTSDMTraits@VbhkCollisionFilter@@U?$BSTSingletonSDMOpStaticBuffer@VbhkCollisionFilter@@@@@@@@IEAA@XZ",
-"?BSTSingletonSDMOpStaticBuffer_ctor@f4m_141d8ba20@@YAPEAXPEAX@Z": "??0?$BSTSingletonSDMOpStaticBuffer@VbhkCollisionFilter@@@@QEAA@XZ",
-"?BSTSingletonSDMOpStaticBuffer_dtor@f4m_141d8ba50@@YAXXZ": "??1?$BSTSingletonSDMOpStaticBuffer@VbhkCollisionFilter@@@@QEAA@XZ",
-"?BSTSingletonSDM_ctor@f4m_141d8b9c0@@YAPEAUInterface_141d8b9c0@1@PEAU21@@Z": "??0?$BSTSingletonSDM@VbhkCollisionFilter@@UBSTSingletonSDMOpStaticBuffer@@@@IEAA@XZ",
-"?BSTSingletonSDM_dtor@f4m_141d8ba30@@YAXXZ": "??1?$BSTSingletonSDM@VbhkCollisionFilter@@UBSTSingletonSDMOpStaticBuffer@@@@IEAA@XZ",
 "?DAT_142c4a7c0@f4m_141d8ba60@@3PAEA": "??_7hkBaseObject@@6B@",
 "?DAT_142c5b73c@f4m_141d88fd0@@3MB": "__real@3b808081",
 "?DAT_1458e0ad8@f4m_141d890b0@@3PEAVbhkCollisionFilter@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VbhkCollisionFilter@@U?$BSTSingletonSDMOpStaticBuffer@VbhkCollisionFilter@@@@@@@@CAAEAPEAVbhkCollisionFilter@@XZ@4PEAV3@EA",
 "?DAT_1458e0ad8@f4m_141d891c0@@3_KA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VbhkCollisionFilter@@U?$BSTSingletonSDMOpStaticBuffer@VbhkCollisionFilter@@@@@@@@CAAEAPEAVbhkCollisionFilter@@XZ@4PEAV3@EA",
 "?DAT_1458e0ad8@f4m_141d891e0@@3_KA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VbhkCollisionFilter@@U?$BSTSingletonSDMOpStaticBuffer@VbhkCollisionFilter@@@@@@@@CAAEAPEAVbhkCollisionFilter@@XZ@4PEAV3@EA",
-"?DAT_1458e0ad8@f4m_141d8b9c0@@3PEAUInstance_141d8b9c0@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VbhkCollisionFilter@@U?$BSTSingletonSDMOpStaticBuffer@VbhkCollisionFilter@@@@@@@@CAAEAPEAVbhkCollisionFilter@@XZ@4PEAV3@EA",
-"?DAT_1458e0ad8@f4m_141d8ba30@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VbhkCollisionFilter@@U?$BSTSingletonSDMOpStaticBuffer@VbhkCollisionFilter@@@@@@@@CAAEAPEAVbhkCollisionFilter@@XZ@4PEAV3@EA",
-"?DAT_1458e0ad8@f4m_141d8ba40@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VbhkCollisionFilter@@U?$BSTSingletonSDMOpStaticBuffer@VbhkCollisionFilter@@@@@@@@CAAEAPEAVbhkCollisionFilter@@XZ@4PEAV3@EA",
 "?DAT_1458e0ad8@f4m_141d8ba60@@3_KA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VbhkCollisionFilter@@U?$BSTSingletonSDMOpStaticBuffer@VbhkCollisionFilter@@@@@@@@CAAEAPEAVbhkCollisionFilter@@XZ@4PEAV3@EA",
 "?DeletebhkCollisionFilter@f4m_141d8bae0@@YAPEAXPEAXI@Z": "??_EbhkCollisionFilter@@UEAAPEAXI@Z",
 "?FindLayerByName@bhkCollisionFilter@f4m_141d89040@@QEBA_NAEBVBSFixedString@2@AEAW4COL_LAYER@2@@Z": "?FindLayerByName@bhkCollisionFilter@@QEBA_NAEBVBSFixedString@@AEAW4COL_LAYER@@@Z",
@@ -46,22 +55,16 @@
 "?releaseReadAccess@hknpThreadSafetyCheck@f4m_141d890b0@@QEAAXXZ": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
 "DAT_1458e0ad8": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VbhkCollisionFilter@@U?$BSTSingletonSDMOpStaticBuffer@VbhkCollisionFilter@@@@@@@@CAAEAPEAVbhkCollisionFilter@@XZ@4PEAV3@EA"
 },
-"2": {
-"??0BSFixedString@f4m_141d88d10@@QEAA@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
-"??0BSFixedString@f4m_141d88d10@@QEAA@XZ": "??0BSFixedString@@QEAA@XZ",
-"??0bhkCollisionFilter@f4m_141d88d10@@QEAA@XZ": "??0bhkCollisionFilter@@QEAA@XZ",
-"??1BSFixedString@f4m_141d88d10@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
-"??4BSFixedString@f4m_141d88d10@@QEAAAEAV01@$$QEAV01@@Z": "??4BSFixedString@@QEAAAEAV0@$$QEAV0@@Z",
-"??_7bhkCollisionFilter@f4m_141d88d10@@6B@": "??_7bhkCollisionFilter@@6B@",
-"??_7hknpCollisionFilter@f4m_141d88d10@@6B@": "??_7hknpCollisionFilter@@6B@",
-"?DAT_143852da0@f4m_141d88d10@@3PAPEBDA": "?pLayerNameAS@?A0xd9eb92b9@@3PAPEBDA",
-"?DAT_143852f20@f4m_141d88d10@@3PAPEBDA": "?pBipPartNameAS@?A0xd9eb92b9@@3PAPEBDA",
-"?DAT_1458e0ad8@f4m_141d88d10@@3PEAVbhkCollisionFilter@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VbhkCollisionFilter@@U?$BSTSingletonSDMOpStaticBuffer@VbhkCollisionFilter@@@@@@@@CAAEAPEAVbhkCollisionFilter@@XZ@4PEAV3@EA",
-"?InitFlags@bhkCollisionFilter@f4m_141d88d10@@IEAAXXZ": "?InitFlags@bhkCollisionFilter@@IEAAXXZ"
-},
-"3": {
-"?acquireReadAccess@hknpThreadSafetyCheck@f4m_141d8b6f0@@QEAAXXZ": "?acquireReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
-"?filterBodyPairs@hknpBSCustomCollisionFilter@f4m_141d8b6f0@@UEBAHAEBVhknpWorld@2@PEAUhknpBodyIdPair@2@H@Z": "?filterBodyPairs@hknpBSCustomCollisionFilter@@UEBAHAEBVhknpWorld@@PEAUhknpBodyIdPair@@H@Z",
-"?releaseReadAccess@hknpThreadSafetyCheck@f4m_141d8b6f0@@QEAAXXZ": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ"
+"5": {
+"?BSTSingletonSDMBase_ctor@f4m_141d8b9f0@@YAPEAXPEAX@Z": "??0?$BSTSingletonSDMBase@U?$BSTSDMTraits@VbhkCollisionFilter@@U?$BSTSingletonSDMOpStaticBuffer@VbhkCollisionFilter@@@@@@@@IEAA@XZ",
+"?BSTSingletonSDMBase_dtor@f4m_141d8ba40@@YAXXZ": "??1?$BSTSingletonSDMBase@U?$BSTSDMTraits@VbhkCollisionFilter@@U?$BSTSingletonSDMOpStaticBuffer@VbhkCollisionFilter@@@@@@@@IEAA@XZ",
+"?BSTSingletonSDMOpStaticBuffer_ctor@f4m_141d8ba20@@YAPEAXPEAX@Z": "??0?$BSTSingletonSDMOpStaticBuffer@VbhkCollisionFilter@@@@QEAA@XZ",
+"?BSTSingletonSDMOpStaticBuffer_dtor@f4m_141d8ba50@@YAXXZ": "??1?$BSTSingletonSDMOpStaticBuffer@VbhkCollisionFilter@@@@QEAA@XZ",
+"?BSTSingletonSDM_ctor@f4m_141d8b9c0@@YAPEAUInterface_141d8b9c0@1@PEAU21@@Z": "??0?$BSTSingletonSDM@VbhkCollisionFilter@@UBSTSingletonSDMOpStaticBuffer@@@@IEAA@XZ",
+"?BSTSingletonSDM_dtor@f4m_141d8ba30@@YAXXZ": "??1?$BSTSingletonSDM@VbhkCollisionFilter@@UBSTSingletonSDMOpStaticBuffer@@@@IEAA@XZ",
+"?DAT_1458e0ad8@f4m_141d8b9c0@@3PEAUInstance_141d8b9c0@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VbhkCollisionFilter@@U?$BSTSingletonSDMOpStaticBuffer@VbhkCollisionFilter@@@@@@@@CAAEAPEAVbhkCollisionFilter@@XZ@4PEAV3@EA",
+"?DAT_1458e0ad8@f4m_141d8ba30@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VbhkCollisionFilter@@U?$BSTSingletonSDMOpStaticBuffer@VbhkCollisionFilter@@@@@@@@CAAEAPEAVbhkCollisionFilter@@XZ@4PEAV3@EA",
+"?DAT_1458e0ad8@f4m_141d8ba40@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VbhkCollisionFilter@@U?$BSTSingletonSDMOpStaticBuffer@VbhkCollisionFilter@@@@@@@@CAAEAPEAVbhkCollisionFilter@@XZ@4PEAV3@EA",
+"DAT_1458e0ad8": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VbhkCollisionFilter@@U?$BSTSingletonSDMOpStaticBuffer@VbhkCollisionFilter@@@@@@@@CAAEAPEAVbhkCollisionFilter@@XZ@4PEAV3@EA"
 }
 }

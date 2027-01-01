@@ -1,5 +1,19 @@
 {
-"1": {
+"2": {
+"??0BSGamepadDevice@f4m_141b31cf0@@QEAA@XZ": "??0BSGamepadDevice@@QEAA@XZ",
+"??_7BSPCGamepadDevice@f4m_141b31cf0@@6B@": "??_7BSPCGamepadDevice@@6B@",
+"??_7BSPCOrbisGamepadDevice@f4m_141b31cf0@@6B@": "??_7BSPCOrbisGamepadDevice@@6B@",
+"?AddConnectEvent@BSInputEventQueue@f4m_141b31cf0@@QEAAXIH_N@Z": "?AddConnectEvent@BSInputEventQueue@@QEAAXW4INPUT_DEVICE@@H_N@Z",
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?DAT_145a5fa60@f4m_141b31cf0@@3PEAVBSInputEventQueue@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VBSInputEventQueue@@U?$BSTSingletonSDMOpStaticBuffer@VBSInputEventQueue@@@@@@@@CAAEAPEAVBSInputEventQueue@@XZ@4PEAV3@EA",
+"?FindConnectedGamepadID@BSPCGamepadDeviceHandler@f4m_141b31cf0@@UEAAXXZ": "?FindConnectedGamepadID@BSPCGamepadDeviceHandler@@UEAAXXZ",
+"?XInputGetCapabilities@f4m_141b31cf0@@YAIIIPEAUXINPUT_CAPABILITIES@1@@Z": "XInputGetCapabilities",
+"?bGamepadEnable_G@f4m_141b31cf0@@3V?$SettingT@VINIPrefSettingCollection@@@@A": "?bGamepadEnable_G@@3V?$SettingT@VINIPrefSettingCollection@@@@A",
+"?scePadClose@f4m_141b31cf0@@YAHH@Z": "scePadClose",
+"?scePadOpen@f4m_141b31cf0@@YAHHHHPEAX@Z": "scePadOpen",
+"?scePadReadState@f4m_141b31cf0@@YAHHPEAUScePadData@1@@Z": "scePadReadState"
+},
+"3": {
 "??0BSInputDevice@f4m_141b32140@@QEAA@H@Z": "??_EBSPCGamepadDeviceDelegate@@UEAAPEAXI@Z",
 "??1BSInputDevice@f4m_141b32090@@UEAA@XZ": "??1BSPCOrbisGamepadDevice@@UEAA@XZ",
 "??_7BSInputDevice@f4m_141b32090@@6B@": "??_7BSInputDevice@@6B@",
@@ -80,19 +94,5 @@
 "DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
-},
-"2": {
-"??0BSGamepadDevice@f4m_141b31cf0@@QEAA@XZ": "??0BSGamepadDevice@@QEAA@XZ",
-"??_7BSPCGamepadDevice@f4m_141b31cf0@@6B@": "??_7BSPCGamepadDevice@@6B@",
-"??_7BSPCOrbisGamepadDevice@f4m_141b31cf0@@6B@": "??_7BSPCOrbisGamepadDevice@@6B@",
-"?AddConnectEvent@BSInputEventQueue@f4m_141b31cf0@@QEAAXIH_N@Z": "?AddConnectEvent@BSInputEventQueue@@QEAAXW4INPUT_DEVICE@@H_N@Z",
-"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?DAT_145a5fa60@f4m_141b31cf0@@3PEAVBSInputEventQueue@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VBSInputEventQueue@@U?$BSTSingletonSDMOpStaticBuffer@VBSInputEventQueue@@@@@@@@CAAEAPEAVBSInputEventQueue@@XZ@4PEAV3@EA",
-"?FindConnectedGamepadID@BSPCGamepadDeviceHandler@f4m_141b31cf0@@UEAAXXZ": "?FindConnectedGamepadID@BSPCGamepadDeviceHandler@@UEAAXXZ",
-"?XInputGetCapabilities@f4m_141b31cf0@@YAIIIPEAUXINPUT_CAPABILITIES@1@@Z": "XInputGetCapabilities",
-"?bGamepadEnable_G@f4m_141b31cf0@@3V?$SettingT@VINIPrefSettingCollection@@@@A": "?bGamepadEnable_G@@3V?$SettingT@VINIPrefSettingCollection@@@@A",
-"?scePadClose@f4m_141b31cf0@@YAHH@Z": "scePadClose",
-"?scePadOpen@f4m_141b31cf0@@YAHHHHPEAX@Z": "scePadOpen",
-"?scePadReadState@f4m_141b31cf0@@YAHHPEAUScePadData@1@@Z": "scePadReadState"
 }
 }

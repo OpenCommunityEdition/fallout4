@@ -1,18 +1,4 @@
 {
-"1": {
-"??0CollectionBuilder_FUN_1428e5840@Umbra@f4m_1428f6200@@QEAA@PEAVAllocator@12@PEAX1PEAPEBUImpTome@12@HAEBUAABB@12@@Z": "??0RuntimeTomeGenerator@Umbra@@QEAA@PEAVAllocator@1@0IPEAPEBVImpTome@1@HAEBVAABB@1@@Z",
-"??_7Allocator@Umbra@f4m_1428f6200@@6B@": "??_7Allocator@Umbra@@6B@",
-"?DAT_14309b3e8@Umbra@f4m_1428f6200@@3QBQEBXB": "??_7UserCallbackAllocator@Umbra@@6B@",
-"?FUN_1428f61b0@f4m_1428f61c0@@YAPEAXPEAXH@Z": "??_GRuntimeTomeGenerator@Umbra@@QEAAPEAXI@Z",
-"?FreeDefaultAlignedAllocation@f4m_1428f61c0@@YAXPEAX@Z": "??3@YAXPEAX@Z",
-"?RuntimeTomeGenerator_Result_clear@Umbra@f4m_1428f6200@@YAXPEAUCollectionData@12@_N@Z": "?clear@Result@RuntimeTomeGenerator@Umbra@@QEAAX_N@Z",
-"?Umbra_RuntimeTomeGenerator_buildTome@Umbra@f4m_1428f6200@@YA?AW4ErrorCode@TomeCollection@12@PEAVCollectionBuilder_FUN_1428e5840@12@PEAUCollectionData@12@PEBU612@PEAX@Z": "?buildTome@RuntimeTomeGenerator@Umbra@@QEAA?AW4ErrorCode@TomeCollection@2@AEAUResult@12@PEBU512@_K@Z",
-"?Umbra_RuntimeTomeGenerator_dtor@Umbra@f4m_1428f6200@@YAXPEAVCollectionBuilder_FUN_1428e5840@12@@Z": "??1RuntimeTomeGenerator@Umbra@@QEAA@XZ",
-"?Umbra_RuntimeTomeGenerator_dtor@f4m_1428f61c0@@YAXPEAXH@Z": "??1RuntimeTomeGenerator@Umbra@@QEAA@XZ",
-"?Umbra_Tome_getStatus@Umbra@f4m_1428f6200@@YAHPEBUImpTome@12@@Z": "?getStatus@Tome@Umbra@@QEBA?AW4Status@12@XZ",
-"?build@ImpTomeCollection@Umbra@f4m_1428f6200@@QEAA?AW4ErrorCode@TomeCollection@23@PEAPEBUImpTome@23@HAEBUAABB@23@PEAVAllocator@23@PEBV123@@Z": "?build@ImpTomeCollection@Umbra@@QEAA?AW4ErrorCode@TomeCollection@2@PEAPEBVImpTome@2@HAEBVAABB@2@PEAVAllocator@2@PEBV12@@Z",
-"Umbra_allocThrowAligned": "??$allocThrowAligned@VUserCallbackAllocator@Umbra@@@Umbra@@YAPEAXPEAVUserCallbackAllocator@0@_KIPEBD@Z"
-},
 "2": {
 "??0PatchWriter@Umbra@f4m_1428f68a0@@QEAA@XZ": "??0PatchWriter@Umbra@@QEAA@XZ",
 "?DAT_14309b3e8@Umbra@f4m_1428f64d0@@3QBQEBXB": "??_7UserCallbackAllocator@Umbra@@6B@",
@@ -30,5 +16,19 @@
 "?deserialize@ImpTomeCollection@Umbra@f4m_1428f64d0@@QEAA?AW4ErrorCode@TomeCollection@23@AEAVInputStream@23@PEAPEBVImpTome@23@HPEAVAllocator@23@@Z": "?deserialize@ImpTomeCollection@Umbra@@QEAA?AW4ErrorCode@TomeCollection@2@AEAVInputStream@2@PEAPEBVImpTome@2@HPEAVAllocator@2@@Z",
 "?dtor$0@?0??Umbra_ImpTomeCollection_serialize@f4m_1428f68a0@@YAHPEAUTargetObj@1@PEAVOutputStream@Umbra@1@@Z@4HA": "?serialize@ImpTomeCollection@Umbra@@QEBA?AW4ErrorCode@TomeCollection@2@AEAVOutputStream@2@@Z",
 "?patch@PatchWriter@Umbra@f4m_1428f68a0@@QEAA_NPEBX0@Z": "?patch@PatchWriter@Umbra@@QEAA_NPEBX0@Z"
+},
+"3": {
+"??0CollectionBuilder_FUN_1428e5840@Umbra@f4m_1428f6200@@QEAA@PEAVAllocator@12@PEAX1PEAPEBUImpTome@12@HAEBUAABB@12@@Z": "??0RuntimeTomeGenerator@Umbra@@QEAA@PEAVAllocator@1@0IPEAPEBVImpTome@1@HAEBVAABB@1@@Z",
+"??_7Allocator@Umbra@f4m_1428f6200@@6B@": "??_7Allocator@Umbra@@6B@",
+"?DAT_14309b3e8@Umbra@f4m_1428f6200@@3QBQEBXB": "??_7UserCallbackAllocator@Umbra@@6B@",
+"?FUN_1428f61b0@f4m_1428f61c0@@YAPEAXPEAXH@Z": "??_GRuntimeTomeGenerator@Umbra@@QEAAPEAXI@Z",
+"?FreeDefaultAlignedAllocation@f4m_1428f61c0@@YAXPEAX@Z": "??3@YAXPEAX@Z",
+"?RuntimeTomeGenerator_Result_clear@Umbra@f4m_1428f6200@@YAXPEAUCollectionData@12@_N@Z": "?clear@Result@RuntimeTomeGenerator@Umbra@@QEAAX_N@Z",
+"?Umbra_RuntimeTomeGenerator_buildTome@Umbra@f4m_1428f6200@@YA?AW4ErrorCode@TomeCollection@12@PEAVCollectionBuilder_FUN_1428e5840@12@PEAUCollectionData@12@PEBU612@PEAX@Z": "?buildTome@RuntimeTomeGenerator@Umbra@@QEAA?AW4ErrorCode@TomeCollection@2@AEAUResult@12@PEBU512@_K@Z",
+"?Umbra_RuntimeTomeGenerator_dtor@Umbra@f4m_1428f6200@@YAXPEAVCollectionBuilder_FUN_1428e5840@12@@Z": "??1RuntimeTomeGenerator@Umbra@@QEAA@XZ",
+"?Umbra_RuntimeTomeGenerator_dtor@f4m_1428f61c0@@YAXPEAXH@Z": "??1RuntimeTomeGenerator@Umbra@@QEAA@XZ",
+"?Umbra_Tome_getStatus@Umbra@f4m_1428f6200@@YAHPEBUImpTome@12@@Z": "?getStatus@Tome@Umbra@@QEBA?AW4Status@12@XZ",
+"?build@ImpTomeCollection@Umbra@f4m_1428f6200@@QEAA?AW4ErrorCode@TomeCollection@23@PEAPEBUImpTome@23@HAEBUAABB@23@PEAVAllocator@23@PEBV123@@Z": "?build@ImpTomeCollection@Umbra@@QEAA?AW4ErrorCode@TomeCollection@2@PEAPEBVImpTome@2@HAEBVAABB@2@PEAVAllocator@2@PEBV12@@Z",
+"Umbra_allocThrowAligned": "??$allocThrowAligned@VUserCallbackAllocator@Umbra@@@Umbra@@YAPEAXPEAVUserCallbackAllocator@0@_KIPEBD@Z"
 }
 }

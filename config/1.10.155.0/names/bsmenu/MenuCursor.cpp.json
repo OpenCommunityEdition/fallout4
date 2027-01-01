@@ -1,5 +1,5 @@
 {
-"1": {
+"4": {
 "??0MenuCursor@f4m_142113b00@@QEAA@XZ": "??0MenuCursor@@QEAA@XZ",
 "??_7BSInputEventUser@f4m_1421142b0@@6B@": "??_7BSInputEventUser@@6B@",
 "??_7MenuCursor@f4m_142113b00@@6BBSInputEventReceiver@1@@": "??_7MenuCursor@@6BBSInputEventReceiver@@@",
@@ -63,23 +63,5 @@
 "MenuCursor_ForceCenterCursor": "?ForceCenterCursor@MenuCursor@@QEAAXXZ",
 "MenuCursor_RegisterCursor": "?RegisterCursor@MenuCursor@@QEAAXXZ",
 "MenuCursor_SetCursorPos": "?SetCursorPos@MenuCursor@@IEAAXHH@Z"
-},
-"2": {
-"??__EiGamepadCursorMouseOverride@f4m_142b15aa0@@YAXXZ": "`dynamic initializer for 'iGamepadCursorMouseOverride''",
-"??__FfDefaultGamepadCursorSpeed_G@f4m_142c014a0@@YAXXZ": "`dynamic atexit destructor for 'fDefaultGamepadCursorSpeed_G''",
-"??__FfGamepadCursorDeadzone@f4m_142c014e0@@YAXXZ": "`dynamic atexit destructor for 'fGamepadCursorDeadzone''",
-"??__FiGamepadCursorMouseOverride@f4m_142c01520@@YAXXZ": "`dynamic atexit destructor for 'iGamepadCursorMouseOverride''",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?fDefaultGamepadCursorSpeed_G@f4m_142c014a0@@3V?$SettingT@VINISettingCollection@@@@A": "?fDefaultGamepadCursorSpeed_G@@3V?$SettingT@VINISettingCollection@@@@A",
-"?fGamepadCursorDeadzone@f4m_142c014e0@@3V?$SettingT@VINISettingCollection@@@@A": "?fGamepadCursorDeadzone@@3V?$SettingT@VINISettingCollection@@@@A",
-"?iGamepadCursorMouseOverride@f4m_142b15aa0@@3V?$SettingT@VINISettingCollection@@@@A": "?iGamepadCursorMouseOverride@@3V?$SettingT@VINISettingCollection@@@@A",
-"?iGamepadCursorMouseOverride@f4m_142c01520@@3V?$SettingT@VINISettingCollection@@@@A": "?iGamepadCursorMouseOverride@@3V?$SettingT@VINISettingCollection@@@@A"
-},
-"3": {
-"??__EfDefaultGamepadCursorSpeed_G@f4m_142b159c0@@YAXXZ": "`dynamic initializer for 'fDefaultGamepadCursorSpeed_G''",
-"??__EfGamepadCursorDeadzone@f4m_142b15a30@@YAXXZ": "`dynamic initializer for 'fGamepadCursorDeadzone''",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?fDefaultGamepadCursorSpeed_G@f4m_142b159c0@@3V?$SettingT@VINISettingCollection@@@@A": "?fDefaultGamepadCursorSpeed_G@@3V?$SettingT@VINISettingCollection@@@@A",
-"?fGamepadCursorDeadzone@f4m_142b15a30@@3V?$SettingT@VINISettingCollection@@@@A": "?fGamepadCursorDeadzone@@3V?$SettingT@VINISettingCollection@@@@A"
 }
 }

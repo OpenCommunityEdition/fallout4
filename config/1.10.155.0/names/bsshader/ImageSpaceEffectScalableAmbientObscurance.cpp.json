@@ -1,16 +1,8 @@
 {
-"1": {
+"2": {
 "??0ImageSpaceShaderParam@f4m_142873300@@QEAA@XZ": "??0ImageSpaceShaderParam@@QEAA@XZ",
 "??1ImageSpaceEffectScalableAmbientObscurance@f4m_1428719e0@@UEAA@XZ": "??1ImageSpaceEffectScalableAmbientObscurance@@UEAA@XZ",
 "??_7ImageSpaceEffectScalableAmbientObscurance@f4m_1428719e0@@6B@": "??_7ImageSpaceEffectScalableAmbientObscurance@@6B@",
-"??__EbSAOEnable@f4m_142b4d440@@YAXXZ": "`dynamic initializer for 'bSAOEnable''",
-"??__EfSAOBias@f4m_142b4d4a0@@YAXXZ": "`dynamic initializer for 'fSAOBias''",
-"??__EfSAOIntensity@f4m_142b4d510@@YAXXZ": "`dynamic initializer for 'fSAOIntensity''",
-"??__EfSAORadius@f4m_142b4d580@@YAXXZ": "`dynamic initializer for 'fSAORadius''",
-"??__FbSAOEnable@f4m_142c0a5f0@@YAXXZ": "`dynamic atexit destructor for 'bSAOEnable''",
-"??__FfSAOBias@f4m_142c0a630@@YAXXZ": "`dynamic atexit destructor for 'fSAOBias''",
-"??__FfSAOIntensity@f4m_142c0a670@@YAXXZ": "`dynamic atexit destructor for 'fSAOIntensity''",
-"??__FfSAORadius@f4m_142c0a6b0@@YAXXZ": "`dynamic atexit destructor for 'fSAORadius''",
 "?AcquireRenderTargets@ImageSpaceEffect@f4m_1428731b0@@QEAAXXZ": "?AcquireRenderTargets@ImageSpaceEffect@@QEAAXXZ",
 "?ActivateEditorMode@ImageSpaceEffectScalableAmbientObscurance@f4m_142873300@@QEAAXXZ": "?ActivateEditorMode@ImageSpaceEffectScalableAmbientObscurance@@QEAAXXZ",
 "?ApplyEffectTextures@ImageSpaceEffect@f4m_1428731b0@@QEAAXH@Z": "?ApplyEffectTextures@ImageSpaceEffect@@QEAAXH@Z",
@@ -71,14 +63,6 @@
 "?Render@ImageSpaceEffectScalableAmbientObscurance@f4m_1428731b0@@UEAAXPEAVBSTriShape@2@PEAVImageSpaceEffectParam@2@@Z": "?Render@ImageSpaceEffectScalableAmbientObscurance@@UEAAXPEAVBSTriShape@@PEAVImageSpaceEffectParam@@@Z",
 "?ResizeConstantGroup@ImageSpaceShaderParam@f4m_142873300@@QEAAXHH@Z": "?ResizeConstantGroup@ImageSpaceShaderParam@@QEAAXHH@Z",
 "?UpdateParams@ImageSpaceEffectScalableAmbientObscurance@f4m_142872da0@@UEAA_NPEAVImageSpaceEffectParam@2@@Z": "?UpdateParams@ImageSpaceEffectScalableAmbientObscurance@@UEAA_NPEAVImageSpaceEffectParam@@@Z",
-"?bSAOEnable@f4m_142b4d440@@3V?$SettingT@VINIPrefSettingCollection@@@@A": "?bSAOEnable@@3V?$SettingT@VINIPrefSettingCollection@@@@A",
-"?bSAOEnable@f4m_142c0a5f0@@3V?$SettingT@VINIPrefSettingCollection@@@@A": "?bSAOEnable@@3V?$SettingT@VINIPrefSettingCollection@@@@A",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?fSAOBias@f4m_142b4d4a0@@3V?$SettingT@VINISettingCollection@@@@A": "?fSAOBias@@3V?$SettingT@VINISettingCollection@@@@A",
-"?fSAOBias@f4m_142c0a630@@3V?$SettingT@VINISettingCollection@@@@A": "?fSAOBias@@3V?$SettingT@VINISettingCollection@@@@A",
-"?fSAOIntensity@f4m_142b4d510@@3V?$SettingT@VINISettingCollection@@@@A": "?fSAOIntensity@@3V?$SettingT@VINISettingCollection@@@@A",
-"?fSAOIntensity@f4m_142c0a670@@3V?$SettingT@VINISettingCollection@@@@A": "?fSAOIntensity@@3V?$SettingT@VINISettingCollection@@@@A",
-"?fSAORadius@f4m_142b4d580@@3V?$SettingT@VINISettingCollection@@@@A": "?fSAORadius@@3V?$SettingT@VINISettingCollection@@@@A",
-"?fSAORadius@f4m_142c0a6b0@@3V?$SettingT@VINISettingCollection@@@@A": "?fSAORadius@@3V?$SettingT@VINISettingCollection@@@@A"
+"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 }
 }

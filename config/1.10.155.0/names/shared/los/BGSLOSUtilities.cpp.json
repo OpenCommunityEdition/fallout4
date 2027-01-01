@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?BGSLOSUtilities_CalculateCellIndex@f4m_1407fded0@@YAGPEAUObject@1@@Z": "?CalculateCellIndex@BGSLOSUtilities@@SAGAEBV?$BSTPoint2@HV?$BSTPointDefaultOps@H@@@@@Z",
 "?CheckLOS@BGSLOSData@f4m_1407fdf00@@QEBA_NIG@Z": "?CheckLOS@BGSLOSData@@QEBA_NIG@Z",

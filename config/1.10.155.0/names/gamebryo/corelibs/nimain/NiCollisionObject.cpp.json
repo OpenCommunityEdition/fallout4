@@ -1,8 +1,16 @@
 {
-"1": {
+"2": {
+"?init_ISQRT_ADDITIVE_CONSTANT@f4m_142b51420@@YAXXZ": "`dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''",
+"?init_ISQRT_FACTOR@f4m_142b51440@@YAXXZ": "`dynamic initializer for 'ISQRT_FACTOR''",
+"DAT_142c5d278": "__real@bf000000",
+"DAT_142d055b0": "__real@3f758559",
+"DAT_142d055b4": "__real@3f800a31",
+"ISQRT_ADDITIVE_CONSTANT_f": "ISQRT_ADDITIVE_CONSTANT",
+"ISQRT_FACTOR_f": "ISQRT_FACTOR"
+},
+"3": {
 "?DAT_1430a2ed8@f4m_142971d90@@3PEBXEB": "??_7NiCollisionObject@@6B@",
 "?DAT_1430a2ed8@f4m_142971eb0@@3PAPEAXA": "??_7NiCollisionObject@@6B@",
-"?GetRTTI@NiCollisionObject@f4m_142971ee0@@UEBAPEBUNiRTTI@2@XZ": "?GetRTTI@NiCollisionObject@@UEBAPEBVNiRTTI@@XZ",
 "?IsEqual@NiCollisionObject@f4m_142971d30@@UEAA_NPEAVNiObject@2@@Z": "?IsEqual@NiCollisionObject@@UEAA_NPEAVNiObject@@@Z",
 "?IsEqual@NiObject@f4m_142971d30@@UEAA_NPEAV12@@Z": "?IsEqual@NiObject@@UEAA_NPEAV1@@Z",
 "?NiCollisionObject_CopyMembers@f4m_142971c20@@YAXXZ": "?CopyMembers@NiCollisionObject@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
@@ -14,7 +22,6 @@
 "?NiCollisionObject_ctor@NiCollisionObject@f4m_142971d90@@QEAAPEAV12@PEAUNiAVObject@2@@Z": "??0NiCollisionObject@@QEAA@PEAVNiAVObject@@@Z",
 "?NiCollisionObject_ctor_2@f4m_142971eb0@@YAPEAUObject@1@PEAU21@@Z": "??0NiCollisionObject@@IEAA@XZ",
 "?NiCollisionObject_dtor@f4m_142971e20@@YAXPEAUObj@1@@Z": "??1NiCollisionObject@@UEAA@XZ",
-"?NiCollisionObject_ms_RTTI@f4m_142971ee0@@3UNiRTTI@1@B": "?ms_RTTI@NiCollisionObject@@2VNiRTTI@@B",
 "?NiCollisionObject_ms_RTTI@f4m_142b51400@@3UNiRTTI@1@A": "?ms_RTTI@NiCollisionObject@@2VNiRTTI@@B",
 "?NiObject_CopyMembers@f4m_142971c20@@YAXXZ": "?CopyMembers@NiObject@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "?NiObject_LinkObject@Controller@f4m_142971c60@@QEAAXPEAUStream@2@@Z": "?LinkObject@NiObject@@UEAAXAEAVNiStream@@@Z",
@@ -30,14 +37,5 @@
 "?init_ms_RTTI@f4m_142b51400@@YAXXZ": "`dynamic initializer for 'NiCollisionObject::ms_RTTI''",
 "DAT_142c4cc38": "??_7NiRefObject@@6B@",
 "NiRefObject_ms_uiObjects": "?ms_uiObjects@NiRefObject@@0IA"
-},
-"2": {
-"?init_ISQRT_ADDITIVE_CONSTANT@f4m_142b51420@@YAXXZ": "`dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''",
-"?init_ISQRT_FACTOR@f4m_142b51440@@YAXXZ": "`dynamic initializer for 'ISQRT_FACTOR''",
-"DAT_142c5d278": "__real@bf000000",
-"DAT_142d055b0": "__real@3f758559",
-"DAT_142d055b4": "__real@3f800a31",
-"ISQRT_ADDITIVE_CONSTANT_f": "ISQRT_ADDITIVE_CONSTANT",
-"ISQRT_FACTOR_f": "ISQRT_FACTOR"
 }
 }

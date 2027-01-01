@@ -1,5 +1,42 @@
 {
-"1": {
+"2": {
+"??0BSMasterParticleSystem@f4m_141cd6460@@QEAA@XZ": "??0BSMasterParticleSystem@@QEAA@XZ",
+"??0BSParticleSystemManager@f4m_141cd5a70@@QEAA@XZ": "??0BSParticleSystemManager@@QEAA@XZ",
+"??0NiNode@f4m_141cd5a70@@QEAA@I@Z": "??0NiNode@@QEAA@I@Z",
+"??1?$BSTArray@V?$NiPointer@VNiAVObject@f4m_141cd7060@@@f4m_141cd7060@@VBSTArrayHeapAllocator@@@f4m_141cd7060@@QEAA@XZ": "??1?$BSTArray@V?$NiPointer@VNiAVObject@@@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
+"??1QueuedMPS@BSParticleSystemManager@f4m_141cd7060@@QEAA@XZ": "??1QueuedMPS@BSParticleSystemManager@@QEAA@XZ",
+"??_7BSParticleSystemManager@f4m_141cd5a70@@6B@": "??_7BSParticleSystemManager@@6B@",
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?BSParticleSystemManager_CheckEmitterRecurse@f4m_141cd6460@@YA_NPEAVNiAVObject@1@PEAVBSMasterParticleSystem@1@@Z": "?CheckEmitterRecurse@BSParticleSystemManager@@KA_NPEAVNiAVObject@@PEAVBSMasterParticleSystem@@@Z",
+"?BSParticleSystemManager_ReplaceEmitterRecurse@f4m_141cd6460@@YA_NPEAVNiAVObject@1@PEAVBSMasterParticleSystem@1@@Z": "?ReplaceEmitterRecurse@BSParticleSystemManager@@KA_NPEAVNiAVObject@@PEAVBSMasterParticleSystem@@@Z",
+"?BSTArrayBase_ctor@f4m_141cd5a70@@YAXPEAX@Z": "??0BSTArrayBase@@QEAA@XZ",
+"?BSTArrayHeapAllocator_ctor@f4m_141cd5a70@@YAXPEAX@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ",
+"?DAT_1438cc980@f4m_141cd6460@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_141cd6460@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?MakeMasterParticleSystem@BSParticleSystemManager@f4m_141cd6460@@SAPEAVBSMasterParticleSystem@2@PEAVNiNode@2@@Z": "?MakeMasterParticleSystem@BSParticleSystemManager@@SAPEAVBSMasterParticleSystem@@PEAVNiNode@@@Z",
+"?MemoryManager_UpdateInitState@f4m_141cd6460@@YAXPEAXPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?Push@?$EntryQueue@V?$Entry@V?$NiPointer@VNiNode@f4m_141cd7060@@@f4m_141cd7060@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@f4m_141cd7060@@V?$EntryDB@UDBTraits@BSModelDB@f4m_141cd7060@@@BSResource@3@@BSResource@2@@BSResource@f4m_141cd7060@@@BSResource@f4m_141cd7060@@QEAAXPEAV?$Entry@V?$NiPointer@VNiNode@f4m_141cd7060@@@f4m_141cd7060@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@f4m_141cd7060@@V?$EntryDB@UDBTraits@BSModelDB@f4m_141cd7060@@@BSResource@3@@BSResource@2@@23@@Z": "?Push@?$EntryQueue@V?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@BSResource@@@BSResource@@QEAAXPEAV?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@2@@Z",
+"?ReleaseEntryAction@EntryDBBaseUtil@BSResource@f4m_141cd7060@@SA_NPEAUEntryBase@23@@Z": "?ReleaseEntryAction@EntryDBBaseUtil@BSResource@@SA_NPEAUEntryBase@2@@Z",
+"?UpdateParticleSystemList@BSMasterParticleSystem@f4m_141cd6460@@QEAAXXZ": "?UpdateParticleSystemList@BSMasterParticleSystem@@QEAAXXZ",
+"DAT_1458cd0a0": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@XZ@4PEAV34@EA"
+},
+"3": {
+"??0NiNode@f4m_141cd5970@@QEAA@I@Z": "??0NiNode@@QEAA@I@Z",
+"??_7BSParticleSystemManager@f4m_141cd5970@@6B@": "??_7BSParticleSystemManager@@6B@",
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?CopyMembers@NiNode@f4m_141cd5970@@QEAAXPEAV12@AEAVNiCloningProcess@2@@Z": "?CopyMembers@NiNode@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
+"?CreateClone@BSParticleSystemManager@f4m_141cd5970@@UEAAPEAVNiObject@@AEAVNiCloningProcess@2@@Z": "?CreateClone@BSParticleSystemManager@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
+"?DAT_1438cc980@f4m_141cd5970@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_141cd5970@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?MemoryManager_UpdateInitState@f4m_141cd5970@@YAXPEAVMemoryManager@@PEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+},
+"4": {
+"?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?DAT_14609a040@@3VBSNonReentrantSpinLock@@A": "?AddQueueLock@?A0x9caa3467@@3VBSNonReentrantSpinLock@@A"
+},
+"5": {
 "??0PointerPair141cd5910@f4m_141cd5910@@QEAA@PEAX0@Z": "<lambda_615dbdd53a56f09678465ff604e9a184>::<lambda_615dbdd53a56f09678465ff604e9a184>",
 "??0QueuedMPS@BSParticleSystemManager@f4m_141cd6f10@@QEAA@AEAV?$RHandleType@V?$Entry@V?$NiPointer@VNiNode@f4m_141cd6f10@@@f4m_141cd6f10@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@f4m_141cd6f10@@V?$EntryDB@UDBTraits@BSModelDB@f4m_141cd6f10@@@BSResource@3@@BSResource@2@@BSResource@f4m_141cd6f10@@V?$EntryDB@UDBTraits@BSModelDB@f4m_141cd6f10@@@23@@BSResource@2@PEAVBSValueNode@2@II_N@Z": "??0QueuedMPS@BSParticleSystemManager@@QEAA@AEAV?$RHandleType@V?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSModelDB@@@2@@BSResource@@PEAVBSValueNode@@II_N@Z",
 "??1QueuedMPS@BSParticleSystemManager@f4m_141cd6220@@QEAA@XZ": "??1QueuedMPS@BSParticleSystemManager@@QEAA@XZ",
@@ -173,42 +210,5 @@
 "BSTSmartPointerPrivate_IfHelperDummy": "?IfHelperDummy@BSTSmartPointerPrivate@@YAXXZ",
 "DAT_14609a038": "?ParticleSystemManagerLock@?A0x9caa3467@@3VBSReadWriteLock@@A",
 "lambda_615dbdd5_op_call": "<lambda_615dbdd53a56f09678465ff604e9a184>::operator()"
-},
-"2": {
-"??0BSMasterParticleSystem@f4m_141cd6460@@QEAA@XZ": "??0BSMasterParticleSystem@@QEAA@XZ",
-"??0BSParticleSystemManager@f4m_141cd5a70@@QEAA@XZ": "??0BSParticleSystemManager@@QEAA@XZ",
-"??0NiNode@f4m_141cd5a70@@QEAA@I@Z": "??0NiNode@@QEAA@I@Z",
-"??1?$BSTArray@V?$NiPointer@VNiAVObject@f4m_141cd7060@@@f4m_141cd7060@@VBSTArrayHeapAllocator@@@f4m_141cd7060@@QEAA@XZ": "??1?$BSTArray@V?$NiPointer@VNiAVObject@@@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
-"??1QueuedMPS@BSParticleSystemManager@f4m_141cd7060@@QEAA@XZ": "??1QueuedMPS@BSParticleSystemManager@@QEAA@XZ",
-"??_7BSParticleSystemManager@f4m_141cd5a70@@6B@": "??_7BSParticleSystemManager@@6B@",
-"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?BSParticleSystemManager_CheckEmitterRecurse@f4m_141cd6460@@YA_NPEAVNiAVObject@1@PEAVBSMasterParticleSystem@1@@Z": "?CheckEmitterRecurse@BSParticleSystemManager@@KA_NPEAVNiAVObject@@PEAVBSMasterParticleSystem@@@Z",
-"?BSParticleSystemManager_ReplaceEmitterRecurse@f4m_141cd6460@@YA_NPEAVNiAVObject@1@PEAVBSMasterParticleSystem@1@@Z": "?ReplaceEmitterRecurse@BSParticleSystemManager@@KA_NPEAVNiAVObject@@PEAVBSMasterParticleSystem@@@Z",
-"?BSTArrayBase_ctor@f4m_141cd5a70@@YAXPEAX@Z": "??0BSTArrayBase@@QEAA@XZ",
-"?BSTArrayHeapAllocator_ctor@f4m_141cd5a70@@YAXPEAX@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ",
-"?DAT_1438cc980@f4m_141cd6460@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141cd6460@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MakeMasterParticleSystem@BSParticleSystemManager@f4m_141cd6460@@SAPEAVBSMasterParticleSystem@2@PEAVNiNode@2@@Z": "?MakeMasterParticleSystem@BSParticleSystemManager@@SAPEAVBSMasterParticleSystem@@PEAVNiNode@@@Z",
-"?MemoryManager_UpdateInitState@f4m_141cd6460@@YAXPEAXPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?Push@?$EntryQueue@V?$Entry@V?$NiPointer@VNiNode@f4m_141cd7060@@@f4m_141cd7060@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@f4m_141cd7060@@V?$EntryDB@UDBTraits@BSModelDB@f4m_141cd7060@@@BSResource@3@@BSResource@2@@BSResource@f4m_141cd7060@@@BSResource@f4m_141cd7060@@QEAAXPEAV?$Entry@V?$NiPointer@VNiNode@f4m_141cd7060@@@f4m_141cd7060@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@f4m_141cd7060@@V?$EntryDB@UDBTraits@BSModelDB@f4m_141cd7060@@@BSResource@3@@BSResource@2@@23@@Z": "?Push@?$EntryQueue@V?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@BSResource@@@BSResource@@QEAAXPEAV?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@2@@Z",
-"?ReleaseEntryAction@EntryDBBaseUtil@BSResource@f4m_141cd7060@@SA_NPEAUEntryBase@23@@Z": "?ReleaseEntryAction@EntryDBBaseUtil@BSResource@@SA_NPEAUEntryBase@2@@Z",
-"?UpdateParticleSystemList@BSMasterParticleSystem@f4m_141cd6460@@QEAAXXZ": "?UpdateParticleSystemList@BSMasterParticleSystem@@QEAAXXZ",
-"DAT_1458cd0a0": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@XZ@4PEAV34@EA"
-},
-"3": {
-"??0NiNode@f4m_141cd5970@@QEAA@I@Z": "??0NiNode@@QEAA@I@Z",
-"??_7BSParticleSystemManager@f4m_141cd5970@@6B@": "??_7BSParticleSystemManager@@6B@",
-"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?CopyMembers@NiNode@f4m_141cd5970@@QEAAXPEAV12@AEAVNiCloningProcess@2@@Z": "?CopyMembers@NiNode@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
-"?CreateClone@BSParticleSystemManager@f4m_141cd5970@@UEAAPEAVNiObject@@AEAVNiCloningProcess@2@@Z": "?CreateClone@BSParticleSystemManager@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
-"?DAT_1438cc980@f4m_141cd5970@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141cd5970@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_UpdateInitState@f4m_141cd5970@@YAXPEAVMemoryManager@@PEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
-"4": {
-"?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
-"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?DAT_14609a040@@3VBSNonReentrantSpinLock@@A": "?AddQueueLock@?A0x9caa3467@@3VBSNonReentrantSpinLock@@A"
 }
 }

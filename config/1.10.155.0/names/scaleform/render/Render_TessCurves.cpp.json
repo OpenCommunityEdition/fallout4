@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?Scaleform_Render_TessellateCubicCurve@ExtentSource@f4m_142394ef0@@QEAAXPEBUScaledShape@2@MMMMMM@Z": "?TessellateCubicCurve@Render@Scaleform@@YAXPEAVTessBase@12@AEBUToleranceParams@12@MMMMMM@Z",
 "?Scaleform_Render_TessellateCubicRecursively@ExtentSource@f4m_142394ef0@@QEAAXMMMMMMMMMH@Z": "?TessellateCubicRecursively@Render@Scaleform@@YAXPEAVTessBase@12@MMMMMMMMMH@Z",
 "?Scaleform_Render_TessellateQuadRecursively@Render@Scaleform@f4m_1423956d0@@YAXPEAVTessBase@123@MMMMMMMH@Z": "?TessellateQuadRecursively@Render@Scaleform@@YAXPEAVTessBase@12@MMMMMMMH@Z",

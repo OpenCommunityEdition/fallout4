@@ -30,12 +30,3 @@ void FUN_1428c8120_Object::NiParticleSystem_SetLODEmitScale(float value)
     previous = old;
 }
 }   // namespace f4m_1428c8120
-
-// @f4 0x1428c8130
-// NiParticleSystem::SetLODSizeScale   niparticlesystem.h:106
-namespace f4m_1428c8140 {
-void NiParticleSystem_SetLODSizeScale(void* self, float value)
-{
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x190) = value;
-}
-}   // namespace f4m_1428c8140

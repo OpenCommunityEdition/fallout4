@@ -1,5 +1,16 @@
 {
-"1": {
+"2": {
+"?BSRandomAlarmModifier_isValid@f4m_141f72790@@YAEPEAUObject@1@PEAX_K@Z": "?isValid@BSRandomAlarmModifier@@UEBA_NPEBVhkbCharacter@@AEAVhkStringPtr@@@Z",
+"?ChooseNewRandomNumber@BSRandomAlarmModifier@f4m_141f72820@@IEAAMAEBVhkbContext@2@@Z": "?ChooseNewRandomNumber@BSRandomAlarmModifier@@IEAAMAEBVhkbContext@@@Z",
+"?DAT_142ea63c0@f4m_141f72790@@3PADA": "??_C@_0DN@OKAOMAPO@m_alarmTimeSecondsMin?5must?5be?5gr@",
+"?DAT_142ea6400@f4m_141f72790@@3PADA": "??_C@_0DN@KEIGKFFE@m_alarmTimeSecondsMax?5must?5be?5gr@",
+"?DAT_142ea6440@f4m_141f72790@@3PADA": "??_C@_0EL@CNGNFMLK@m_alarmTimeSecondsMin?5must?5be?5le@",
+"?DAT_142ea6490@f4m_141f72790@@3PADA": "??_C@_0BN@BICMMKEL@Event?5to?5send?5must?5be?5valid?4?$AA@",
+"?hkQueue_enqueue@f4m_141f72820@@YAXPEAE0@Z": "?enqueue@?$hkQueue@VhkbEvent@@@@QEAAXAEBVhkbEvent@@@Z",
+"?hkStringPtr_op_assign@f4m_141f72790@@YAX_KPEAXM@Z": "??4hkStringPtr@@QEAAAEAV0@PEBD@Z",
+"?update@BSRandomAlarmModifier@f4m_141f72820@@UEAAXAEBVhkbContext@2@M@Z": "?update@BSRandomAlarmModifier@@UEAAXAEBVhkbContext@@M@Z"
+},
+"3": {
 "?AllocAndConstruct_141f72720@f4m_141f72720@@YAPEAXPEAX@Z": "?cloneNode@BSRandomAlarmModifier@@UEBAPEAVhkbNode@@AEAVhkbBehaviorGraph@@@Z",
 "?BSRandomAlarmModifier_ChooseNewRandomNumber@f4m_141f72770@@YAMPEAVBSRandomAlarmModifier@1@@Z": "?ChooseNewRandomNumber@BSRandomAlarmModifier@@IEAAMAEBVhkbContext@@@Z",
 "?BSRandomAlarmModifier_activate@f4m_141f72770@@YAXPEAVBSRandomAlarmModifier@1@@Z": "?activate@BSRandomAlarmModifier@@UEAAXAEBVhkbContext@@@Z",
@@ -26,16 +37,5 @@
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hkbNode_ctor_2": "??0hkbNode@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "hkbNode_ctor_3": "??0hkbNode@@IEAA@AEBV0@@Z"
-},
-"2": {
-"?BSRandomAlarmModifier_isValid@f4m_141f72790@@YAEPEAUObject@1@PEAX_K@Z": "?isValid@BSRandomAlarmModifier@@UEBA_NPEBVhkbCharacter@@AEAVhkStringPtr@@@Z",
-"?ChooseNewRandomNumber@BSRandomAlarmModifier@f4m_141f72820@@IEAAMAEBVhkbContext@2@@Z": "?ChooseNewRandomNumber@BSRandomAlarmModifier@@IEAAMAEBVhkbContext@@@Z",
-"?DAT_142ea63c0@f4m_141f72790@@3PADA": "??_C@_0DN@OKAOMAPO@m_alarmTimeSecondsMin?5must?5be?5gr@",
-"?DAT_142ea6400@f4m_141f72790@@3PADA": "??_C@_0DN@KEIGKFFE@m_alarmTimeSecondsMax?5must?5be?5gr@",
-"?DAT_142ea6440@f4m_141f72790@@3PADA": "??_C@_0EL@CNGNFMLK@m_alarmTimeSecondsMin?5must?5be?5le@",
-"?DAT_142ea6490@f4m_141f72790@@3PADA": "??_C@_0BN@BICMMKEL@Event?5to?5send?5must?5be?5valid?4?$AA@",
-"?hkQueue_enqueue@f4m_141f72820@@YAXPEAE0@Z": "?enqueue@?$hkQueue@VhkbEvent@@@@QEAAXAEBVhkbEvent@@@Z",
-"?hkStringPtr_op_assign@f4m_141f72790@@YAX_KPEAXM@Z": "??4hkStringPtr@@QEAAAEAV0@PEBD@Z",
-"?update@BSRandomAlarmModifier@f4m_141f72820@@UEAAXAEBVhkbContext@2@M@Z": "?update@BSRandomAlarmModifier@@UEAAXAEBVhkbContext@@M@Z"
 }
 }

@@ -1,5 +1,14 @@
 {
-"1": {
+"2": {
+"?IsEqual@NiAVObject@f4m_141bb59d0@@UEAA_NPEAVNiObject@2@@Z": "?IsEqual@NiAVObject@@UEAA_NPEAVNiObject@@@Z",
+"?IsEqual@NiLight@f4m_141bb59d0@@UEAA_NPEAVNiObject@2@@Z": "?IsEqual@NiLight@@UEAA_NPEAVNiObject@@@Z",
+"?NiBound_op_differs@f4m_141bb59d0@@YA_NAEBVNiColorA@1@0@Z": "??9NiBound@@QEAA_NAEBV0@@Z",
+"?UpdateWorldBound@NiLight@f4m_141bb5c30@@UEAAXXZ": "?UpdateWorldBound@NiLight@@UEAAXXZ",
+"DAT_142d055b0": "__real@3f758559",
+"DAT_142d055b4": "__real@3f800a31",
+"ISQRT_ADDITIVE_CONSTANT_f": "ISQRT_ADDITIVE_CONSTANT"
+},
+"3": {
 "??0NiAVObject@f4m_141bb5ae0@@IEAA@XZ": "??0NiAVObject@@IEAA@XZ",
 "??0NiLight@f4m_141bb5ae0@@QEAA@XZ": "??0NiLight@@QEAA@XZ",
 "??_7NiLight@f4m_141bb5ae0@@6B@": "??_7NiLight@@6B@",
@@ -12,7 +21,6 @@
 "?DAT_1458d0800@f4m_141bb5e50@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@XZ@4PEAV34@EA",
 "?DAT_1458d0800@f4m_141bb5ee0@@3PEAEEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@XZ@4PEAV34@EA",
 "?DAT_1458d0800@f4m_141bb5f00@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@XZ@4PEAV34@EA",
-"?GetRTTI@NiLight@f4m_141bb5f90@@UEBAPEBUNiRTTI@2@XZ": "?GetRTTI@NiLight@@UEBAPEBVNiRTTI@@XZ",
 "?LoadBinary@f4m_141bb58b0@@YAXPEAUNiLightStreamView@1@AEAUPairStream@1@@Z": "?LoadBinary@NiLight@@UEAAXAEAVNiStream@@@Z",
 "?MemoryManager_Deallocate@f4m_141bb5f30@@YAPEAXPEAX0E@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_141bb5f30@@YAPEAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
@@ -30,7 +38,6 @@
 "?NiLight_LinkObject@f4m_141bb5930@@YAXXZ": "?LinkObject@NiLight@@UEAAXAEAVNiStream@@@Z",
 "?NiLight_RegisterStreamables@f4m_141bb5940@@YAXXZ": "?RegisterStreamables@NiLight@@UEAA_NAEAVNiStream@@@Z",
 "?NiLight_dtor@f4m_141bb5c10@@YAXPEAUObj@1@@Z": "??1NiLight@@UEAA@XZ",
-"?NiLight_ms_RTTI@f4m_141bb5f90@@3UNiRTTI@1@B": "?ms_RTTI@NiLight@@2VNiRTTI@@B",
 "?NiLight_ms_RTTI@f4m_142aef250@@3UTypeRegistration@1@A": "?ms_RTTI@NiLight@@2VNiRTTI@@B",
 "?NiLight_scalar_deleting_destructor@f4m_141bb5f30@@YAPEAXPEAUObject@1@H@Z": "??_ENiLight@@UEAAPEAXI@Z",
 "?NiPoint3_ZERO@f4m_141bb5ae0@@3UNiPoint3@1@B": "?ZERO@NiPoint3@@2V1@B",
@@ -47,20 +54,5 @@
 "?lambda_fde51393_op_call@f4m_141bb5e50@@YA_NPEAIPEAPEAX@Z": "<lambda_fde513930c6eba31c5ed4e16af1270b1>::operator()",
 "DAT_142e168e8": "??_7NiLight@@6B@",
 "NiAVObject_dtor": "??1NiAVObject@@UEAA@XZ"
-},
-"2": {
-"?DAT_142c5d278@f4m_142aef290@@3MA": "__real@bf000000",
-"?DAT_142d055b0@f4m_142aef290@@3MA": "__real@3f758559",
-"?DAT_142d055b4@f4m_142aef290@@3MA": "__real@3f800a31",
-"?ISQRT_FACTOR_f@f4m_142aef290@@3MA": "ISQRT_FACTOR",
-"?IsEqual@NiAVObject@f4m_141bb59d0@@UEAA_NPEAVNiObject@2@@Z": "?IsEqual@NiAVObject@@UEAA_NPEAVNiObject@@@Z",
-"?IsEqual@NiLight@f4m_141bb59d0@@UEAA_NPEAVNiObject@2@@Z": "?IsEqual@NiLight@@UEAA_NPEAVNiObject@@@Z",
-"?NiBound_op_differs@f4m_141bb59d0@@YA_NAEBVNiColorA@1@0@Z": "??9NiBound@@QEAA_NAEBV0@@Z",
-"?UpdateWorldBound@NiLight@f4m_141bb5c30@@UEAAXXZ": "?UpdateWorldBound@NiLight@@UEAAXXZ",
-"?init_ISQRT_ADDITIVE_CONSTANT@f4m_142aef270@@YAXXZ": "`dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''",
-"?init_ISQRT_FACTOR@f4m_142aef290@@YAXXZ": "`dynamic initializer for 'ISQRT_FACTOR''",
-"DAT_142d055b0": "__real@3f758559",
-"DAT_142d055b4": "__real@3f800a31",
-"ISQRT_ADDITIVE_CONSTANT_f": "ISQRT_ADDITIVE_CONSTANT"
 }
 }

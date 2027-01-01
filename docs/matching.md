@@ -24,17 +24,20 @@ An original name that ends in `+0x10` is a place inside that variable: the sourc
 
 Names such as `BSCullingGroup_AccumulatePasses` were made from the PDB's `BSCullingGroup::AccumulatePasses`. They stand where the source has no such class yet.
 
-## Parts
+## Files
 
-The original compiled each file as one. Ours cannot always: code that matches with other flags, or that brings its own version of a shared header, does not go
-together yet. So `AIProcess.cpp` can have `AIProcess.part2.cpp` and so on beside it. Each is compiled with the flags in `config.json`, and they are
-joined into one object before the comparison. Fewer parts are better.
+- `AIProcess.cpp` is the file as it should be: real declarations, with the original's headers and flags.
+- `AIProcess.inline.cpp` asks for the inline functions and templates of headers that the original's compiler wrote out for that file. Once the code of `AIProcess.cpp`
+  uses them itself, their lines can go.
+- `AIProcess.part2.cpp` and so on hold what is not converted yet: functions of f4_decomp, each in a namespace of its own, with its own copies of types. They have
+  the flags and headers they were matched with. What the first two files match is taken out of them, and when a part is empty, it goes.
+
+All are joined into one object before the comparison.
 
 ## What is left
 
-- **One set of types.** A function in `namespace f4m_...` has its own copies of the types it uses. Move them into `include/`, and the function out of the namespace.
-- **Real declarations**, with the class, the parameters and the return type that the PDB gives.
-- **Parts** that can be joined.
+- **The parts.** Write their functions as the methods they are, in the main file, with the headers in `source/`, and delete them from the part.
+- **Headers** that do not compile yet, and places in them marked `TODO`.
 - **`unplaced/`**: functions of 1.10.163 that have no certain counterpart in 1.10.155. They changed between the two, or are new.
 - **Small inline functions.** f4_decomp never listed about 150,000 of them, 2.4 MB of code, because they have no exception entry.
 - **The beta's own code**: assertions, which hold the original's file names and line numbers, and what the other program has inlined.

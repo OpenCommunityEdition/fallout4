@@ -1,5 +1,18 @@
 {
-"1": {
+"2": {
+"??0BGSLocalizedString@f4m_1400e0020@@QEAA@PEBD@Z": "??0BGSLocalizedString@@QEAA@PEBD@Z",
+"?DAT_1458d0690@f4m_1400e0020@@3VBGSLocalizedString@1@A": "?empty@?1??QEmptyString@BGSLocalizedString@@SAAEBV2@XZ@4V2@A",
+"?DAT_1458d0698@f4m_1400e0020@@3IA": "??_B?1??QEmptyString@BGSLocalizedString@@SAAEBV1@XZ@51",
+"?GetMapNameForLocation@TESObjectREFR@f4m_1400e0020@@QEBAAEBVBGSLocalizedString@2@XZ": "?GetMapNameForLocation@TESObjectREFR@@QEBAAEBVBGSLocalizedString@@XZ",
+"?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@f4m_1400e0020@@VHandleManager@2@@f4m_1400e0020@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@f4m_1400e0020@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@AEAV?$NiPointer@VTESObjectREFR@f4m_1400e0020@@@2@@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+"?GetTeleportCellMapName@DoorTeleportData@f4m_1400e0020@@QEBAAEBVBGSLocalizedString@2@XZ": "?GetTeleportCellMapName@DoorTeleportData@@QEBAAEBVBGSLocalizedString@@XZ",
+"?QEmptyString_2_destroy_empty@f4m_1400e0020@@YAXXZ": "??__Fempty@?1??QEmptyString@BGSLocalizedString@@SAAEBV1@XZ@YAXXZ",
+"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+},
+"3": {
+"?Compare@DoorTeleportData@f4m_1400e0660@@QEAA_NPEAV12@@Z": "?Compare@DoorTeleportData@@QEAA_NPEAV1@@Z"
+},
+"4": {
 "??_R0?AVTESObjectCELL@f4m_1400e03d0@@@8": "??_R0?AVTESObjectCELL@@@8",
 "??_R0?AVTESObjectCELL@f4m_1400e0b60@@@8": "??_R0?AVTESObjectCELL@@@8",
 "??_R0?AVTESObjectCELL@f4m_1400e0bf0@@@8": "??_R0?AVTESObjectCELL@@@8",
@@ -108,22 +121,5 @@
 "BSPointerHandleManagerInterface_GetSmartPointer": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
 "BSTSmartPointerPrivate_IfHelperDummy": "?IfHelperDummy@BSTSmartPointerPrivate@@YAXXZ",
 "DoorTeleportData_GetTeleportCell": "?GetTeleportCell@DoorTeleportData@@QEAAPEAVTESObjectCELL@@XZ"
-},
-"2": {
-"??0BGSLocalizedString@f4m_1400e0020@@QEAA@PEBD@Z": "??0BGSLocalizedString@@QEAA@PEBD@Z",
-"??__EbAllowTransitionCells@f4m_1429a7810@@YAXXZ": "`dynamic initializer for 'bAllowTransitionCells''",
-"??__FbAllowTransitionCells@f4m_142b552e0@@YAXXZ": "`dynamic atexit destructor for 'bAllowTransitionCells''",
-"?DAT_1458d0690@f4m_1400e0020@@3VBGSLocalizedString@1@A": "?empty@?1??QEmptyString@BGSLocalizedString@@SAAEBV2@XZ@4V2@A",
-"?DAT_1458d0698@f4m_1400e0020@@3IA": "??_B?1??QEmptyString@BGSLocalizedString@@SAAEBV1@XZ@51",
-"?GetMapNameForLocation@TESObjectREFR@f4m_1400e0020@@QEBAAEBVBGSLocalizedString@2@XZ": "?GetMapNameForLocation@TESObjectREFR@@QEBAAEBVBGSLocalizedString@@XZ",
-"?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@f4m_1400e0020@@VHandleManager@2@@f4m_1400e0020@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@f4m_1400e0020@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@AEAV?$NiPointer@VTESObjectREFR@f4m_1400e0020@@@2@@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
-"?GetTeleportCellMapName@DoorTeleportData@f4m_1400e0020@@QEBAAEBVBGSLocalizedString@2@XZ": "?GetTeleportCellMapName@DoorTeleportData@@QEBAAEBVBGSLocalizedString@@XZ",
-"?QEmptyString_2_destroy_empty@f4m_1400e0020@@YAXXZ": "??__Fempty@?1??QEmptyString@BGSLocalizedString@@SAAEBV1@XZ@YAXXZ",
-"?bAllowTransitionCells@f4m_1429a7810@@3V?$SettingT@VINISettingCollection@@@@A": "?bAllowTransitionCells@@3V?$SettingT@VINISettingCollection@@@@A",
-"?bAllowTransitionCells@f4m_142b552e0@@3V?$SettingT@VINISettingCollection@@@@A": "?bAllowTransitionCells@@3V?$SettingT@VINISettingCollection@@@@A",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
-"3": {
-"?Compare@DoorTeleportData@f4m_1400e0660@@QEAA_NPEAV12@@Z": "?Compare@DoorTeleportData@@QEAA_NPEAV1@@Z"
 }
 }

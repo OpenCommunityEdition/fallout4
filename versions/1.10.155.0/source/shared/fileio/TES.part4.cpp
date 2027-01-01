@@ -22,15 +22,6 @@ bool TESObjectCELL_GetUseSkyLighting(Self14010a000* self)
 }
 }   // namespace f4m_14010a000
 
-// @f4 0x14010a000
-// NiCamera::GetViewFrustum   nicamera.inl:65
-namespace f4m_14010a010 {
-void* NiCamera_GetViewFrustum(void* object)
-{
-    return static_cast<char*>(object) + 0x160;
-}
-}   // namespace f4m_14010a010
-
 // @f4 0x14010a010
 // TESWorldSpace::GetWaterEnvMapName   tesworldspace.h:265
 namespace f4m_14010a020 {
@@ -71,13 +62,6 @@ uint32_t* CopyDword70To0And74To4And78To8(const uint32_t* src, uint32_t* dest) {
     return dest;
 }
 }   // namespace f4m_14010a050
-
-// @f4 0x14010a060
-// NiCamera::GetWorldLocation   nicamera.inl:17
-namespace f4m_14010a070 {
-struct Obj { char m_pad[1]; };
-Obj* NiCamera_GetWorldLocation(Obj* self) { return (Obj*)((char*)self + 0xa0); }
-}   // namespace f4m_14010a070
 
 // @f4 0x14010a070
 // TESObjectLAND::HasVertices   tesland.h:535
@@ -120,23 +104,6 @@ bool TESObjectCELL_HasWater(const Flags* apThis)
 }
 }   // namespace f4m_14010a090
 
-// @f4 0x14010a120
-// BSTSingletonSDM<BGSAutoWater,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
-namespace f4m_14010a130 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_1458d0ab8;
-extern SingletonSource DAT_1458d3020;
-Singleton* BGSAutoWater_ctor(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDM_InitSDM()
-{
-    if (!DAT_1458d0ab8)
-        DAT_1458d0ab8 = BGSAutoWater_ctor(&DAT_1458d3020);
-}
-}   // namespace f4m_14010a130
-
 // @f4 0x14010a150
 // BSTSingletonSDM<ModelLoader,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
 namespace f4m_14010a160 {
@@ -153,40 +120,6 @@ void BSTSingletonSDM_InitSDM_2()
         DAT_1458cee90 = ModelLoader_ctor(&DAT_1458d1b20);
 }
 }   // namespace f4m_14010a160
-
-// @f4 0x14010a180
-// BSTSingletonSDM<TESDataHandler,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
-namespace f4m_14010a190 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_1458cf080;
-extern SingletonSource DAT_1458d0b00;
-Singleton* TESDataHandler_ctor(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDM_InitSDM_3()
-{
-    if (!DAT_1458cf080)
-        DAT_1458cf080 = TESDataHandler_ctor(&DAT_1458d0b00);
-}
-}   // namespace f4m_14010a190
-
-// @f4 0x14010a1b0
-// BSTSingletonSDM<TESIdleManager,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
-namespace f4m_14010a1c0 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_1458d0aa0;
-extern SingletonSource DAT_1458d2ea0;
-Singleton* TESIdleManager_ctor(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDM_InitSDM_4()
-{
-    if (!DAT_1458d0aa0)
-        DAT_1458d0aa0 = TESIdleManager_ctor(&DAT_1458d2ea0);
-}
-}   // namespace f4m_14010a1c0
 
 // @f4 0x14010a1e0
 // BSTSingletonSDM<TESWaterSystem,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
@@ -205,23 +138,6 @@ void BSTSingletonSDM_InitSDM_5()
 }
 }   // namespace f4m_14010a1f0
 
-// @f4 0x14010a210
-// BSTSingletonSDMBase<BSTSDMTraits<BGSAutoWater,BSTSingletonSDMOpStaticBuffer<BGSAutoWater> > >::InitSDM   bstsingleton.h:101
-namespace f4m_14010a220 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_1458d0ab8;
-extern SingletonSource DAT_1458d3020;
-Singleton* BGSAutoWater_ctor(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDMBase_InitSDM()
-{
-    if (!DAT_1458d0ab8)
-        DAT_1458d0ab8 = BGSAutoWater_ctor(&DAT_1458d3020);
-}
-}   // namespace f4m_14010a220
-
 // @f4 0x14010a240
 // BSTSingletonSDMBase<BSTSDMTraits<ModelLoader,BSTSingletonSDMOpStaticBuffer<ModelLoader> > >::InitSDM   bstsingleton.h:101
 namespace f4m_14010a250 {
@@ -238,40 +154,6 @@ void BSTSingletonSDMBase_InitSDM_2()
         DAT_1458cee90 = ModelLoader_ctor(&DAT_1458d1b20);
 }
 }   // namespace f4m_14010a250
-
-// @f4 0x14010a270
-// BSTSingletonSDMBase<BSTSDMTraits<TESDataHandler,BSTSingletonSDMOpStaticBuffer<TESDataHandler> > >::InitSDM   bstsingleton.h:101
-namespace f4m_14010a280 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_1458cf080;
-extern SingletonSource DAT_1458d0b00;
-Singleton* TESDataHandler_ctor(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDMBase_InitSDM_3()
-{
-    if (!DAT_1458cf080)
-        DAT_1458cf080 = TESDataHandler_ctor(&DAT_1458d0b00);
-}
-}   // namespace f4m_14010a280
-
-// @f4 0x14010a2a0
-// BSTSingletonSDMBase<BSTSDMTraits<TESIdleManager,BSTSingletonSDMOpStaticBuffer<TESIdleManager> > >::InitSDM   bstsingleton.h:101
-namespace f4m_14010a2b0 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_1458d0aa0;
-extern SingletonSource DAT_1458d2ea0;
-Singleton* TESIdleManager_ctor(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDMBase_InitSDM_4()
-{
-    if (!DAT_1458d0aa0)
-        DAT_1458d0aa0 = TESIdleManager_ctor(&DAT_1458d2ea0);
-}
-}   // namespace f4m_14010a2b0
 
 // @f4 0x14010a2d0
 // BSTSingletonSDMBase<BSTSDMTraits<TESWaterSystem,BSTSingletonSDMOpStaticBuffer<TESWaterSystem> > >::InitSDM   bstsingleton.h:101
@@ -520,24 +402,6 @@ void Array::BSTArray_InsertUninitialized(uint32_t count)
 }
 }   // namespace f4m_14010a5f0
 
-// @f4 0x14010a650
-// BSTSingletonSDM<BGSAutoWater,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
-namespace f4m_14010a660 {
-extern void* DAT_1458d0ab8;
-
-void BGSAutoWater_dtor(void* object);
-
-void BSTSingletonSDM_KillSDM()
-{
-    void* object = DAT_1458d0ab8;
-    if (object != NULL)
-    {
-        BGSAutoWater_dtor(object);
-        DAT_1458d0ab8 = NULL;
-    }
-}
-}   // namespace f4m_14010a660
-
 // @f4 0x14010a680
 // BSTSingletonSDM<ModelLoader,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
 namespace f4m_14010a690 {
@@ -553,38 +417,6 @@ void BSTSingletonSDM_KillSDM_2()
     }
 }
 }   // namespace f4m_14010a690
-
-// @f4 0x14010a6b0
-// BSTSingletonSDM<TESDataHandler,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
-namespace f4m_14010a6c0 {
-extern void* DAT_1458cf080;
-void TESDataHandler_dtor(void*);
-
-void BSTSingletonSDM_KillSDM_3()
-{
-    if (DAT_1458cf080 != 0)
-    {
-        TESDataHandler_dtor(DAT_1458cf080);
-        DAT_1458cf080 = 0;
-    }
-}
-}   // namespace f4m_14010a6c0
-
-// @f4 0x14010a6e0
-// BSTSingletonSDM<TESIdleManager,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
-namespace f4m_14010a6f0 {
-extern void* DAT_1458d0aa0;
-void TESIdleManager_dtor(void*);
-
-void BSTSingletonSDM_KillSDM_4()
-{
-    if (DAT_1458d0aa0 != 0)
-    {
-        TESIdleManager_dtor(DAT_1458d0aa0);
-        DAT_1458d0aa0 = 0;
-    }
-}
-}   // namespace f4m_14010a6f0
 
 // @f4 0x14010a710
 // BSTSingletonSDM<TESWaterSystem,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
@@ -602,22 +434,6 @@ void BSTSingletonSDM_KillSDM_5()
 }
 }   // namespace f4m_14010a720
 
-// @f4 0x14010a740
-// BSTSingletonSDMBase<BSTSDMTraits<BGSAutoWater,BSTSingletonSDMOpStaticBuffer<BGSAutoWater> > >::KillSDM   bstsingleton.h:128
-namespace f4m_14010a750 {
-extern void* DAT_1458d0ab8;
-void BGSAutoWater_dtor(void*);
-
-void BSTSingletonSDMBase_KillSDM()
-{
-    if (DAT_1458d0ab8 != 0)
-    {
-        BGSAutoWater_dtor(DAT_1458d0ab8);
-        DAT_1458d0ab8 = 0;
-    }
-}
-}   // namespace f4m_14010a750
-
 // @f4 0x14010a770
 // BSTSingletonSDMBase<BSTSDMTraits<ModelLoader,BSTSingletonSDMOpStaticBuffer<ModelLoader> > >::KillSDM   bstsingleton.h:128
 namespace f4m_14010a780 {
@@ -633,38 +449,6 @@ void BSTSingletonSDMBase_KillSDM_2()
     }
 }
 }   // namespace f4m_14010a780
-
-// @f4 0x14010a7a0
-// BSTSingletonSDMBase<BSTSDMTraits<TESDataHandler,BSTSingletonSDMOpStaticBuffer<TESDataHandler> > >::KillSDM   bstsingleton.h:128
-namespace f4m_14010a7b0 {
-extern void* DAT_1458cf080;
-void TESDataHandler_dtor(void*);
-
-void BSTSingletonSDMBase_KillSDM_3()
-{
-    if (DAT_1458cf080 != 0)
-    {
-        TESDataHandler_dtor(DAT_1458cf080);
-        DAT_1458cf080 = 0;
-    }
-}
-}   // namespace f4m_14010a7b0
-
-// @f4 0x14010a7d0
-// BSTSingletonSDMBase<BSTSDMTraits<TESIdleManager,BSTSingletonSDMOpStaticBuffer<TESIdleManager> > >::KillSDM   bstsingleton.h:128
-namespace f4m_14010a7e0 {
-extern void* DAT_1458d0aa0;
-void TESIdleManager_dtor(void*);
-
-void BSTSingletonSDMBase_KillSDM_4()
-{
-    if (DAT_1458d0aa0 != 0)
-    {
-        TESIdleManager_dtor(DAT_1458d0aa0);
-        DAT_1458d0aa0 = 0;
-    }
-}
-}   // namespace f4m_14010a7e0
 
 // @f4 0x14010a800
 // BSTSingletonSDMBase<BSTSDMTraits<TESWaterSystem,BSTSingletonSDMOpStaticBuffer<TESWaterSystem> > >::KillSDM   bstsingleton.h:128
@@ -751,23 +535,6 @@ void BSTEventSinkCellAttachDetachEventPtrArray::MoveItems(uint32_t destIndex, ui
 }
 }   // namespace f4m_14010aac0
 
-// @f4 0x14010aae0
-// BSTArray<BSTEventSink<LoadingStatusChanged::Event> *,BSTArrayHeapAllocator>::MoveItems   bstarray.inl:1478
-namespace f4m_14010aaf0 {
-struct BSTEventSinkLoadingStatusChanged_Event;  // BSTEventSink<LoadingStatusChanged::Event>
-
-// BSTArray<BSTEventSink<LoadingStatusChanged::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkLoadingStatusChanged_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkLoadingStatusChanged_EventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
-{
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkLoadingStatusChanged_Event*));
-}
-}   // namespace f4m_14010aaf0
-
 // @f4 0x14010ab10
 // BSTArray<TESObjectCELL *,BSTArrayHeapAllocator>::MoveItems   bstarray.inl:1478
 namespace f4m_14010ab20 {
@@ -784,23 +551,6 @@ void TESObjectCELLPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uin
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(TESObjectCELL*));
 }
 }   // namespace f4m_14010ab20
-
-// @f4 0x14010ab40
-// BSTArray<BSTTuple<TESActorBase *,unsigned short>,BSTArrayHeapAllocator>::MoveItems   bstarray.inl:1478
-namespace f4m_14010ab50 {
-struct BSTTupleTESActorBaseUshort;  // BSTTuple<TESActorBase*,ushort>
-
-// BSTArray<BSTTuple<TESActorBase*,ushort>, BSTArrayHeapAllocator>
-struct BSTTupleTESActorBaseUshortArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTTupleTESActorBaseUshortArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
-{
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 16  /* sizeof(BSTTuple<TESActorBase*,ushort>) */);
-}
-}   // namespace f4m_14010ab50
 
 // @f4 0x14010ab70
 // BSTLocklessQueue::PtrMultiProdCons<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMaterialDB::DBTraits,BSResource::EntryDB<BSMaterialDB   bstlocklessqueue.h:289
@@ -1034,163 +784,3 @@ void Unknown14010ac40::BSTEventSource_Notify(const UnknownEvent14010ac40* event)
     lock.Unlock();
 }
 }   // namespace f4m_14010ac40
-
-// @f4 0x14010af30
-// BSTEventSource<LoadingStatusChanged::Event>::Notify   bstevent.h:207
-namespace f4m_14010af40 {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
-
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
-extern const void* DAT_142c4a948[];
-extern const void* DAT_142c496c8[];
-
-// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
-struct Unknown14010af40Functor {
-    const void* const* vtable;
-    BSTArrayHeapAllocator* allocator;
-};
-
-template <class T>
-inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
-// A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    BSTArrayIterator<T> begin()
-    {
-        T* first = nullptr;
-        if (size) {
-            first = static_cast<T*>(data);
-        }
-        return BSTArrayIterator<T>(first);
-    }
-    BSTArrayIterator<T> end()
-    {
-        T* last;
-        if (size == 0) {
-            last = nullptr;
-        } else {
-            last = static_cast<T*>(data) + size;
-        }
-        return BSTArrayIterator<T>(last);
-    }
-
-    uint32_t GetItemIndex(const T& item) const
-    {
-        uint32_t index = (uint32_t)-1;
-        for (uint32_t i = 0; i < size && index == (uint32_t)-1; ++i) {
-            if (static_cast<T*>(data)[i] == item) {
-                index = i;
-            }
-        }
-        return index;
-    }
-
-    void Add(const T& item)
-    {
-        Unknown14010af40Functor functor;
-        functor.vtable = DAT_142c4a948;
-        functor.allocator = this;
-        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(T));
-        functor.vtable = DAT_142c496c8;
-        if (index != (uint32_t)-1) {
-            T* slot = static_cast<T*>(data) + index;
-            if (slot) {
-                *slot = item;
-            }
-        }
-    }
-
-    void Clear()
-    {
-        if (data) {
-            size = 0;
-        }
-    }
-
-    void RemoveFast(uint32_t index)
-    {
-        uint32_t moved = 1;
-        uint32_t count = size - index - 1;
-        if (count < moved) {
-            moved = count;
-        }
-        MoveItems(data, index, size - moved, moved, sizeof(T));
-        --size;
-    }
-};
-
-class UnknownEvent14010af40;
-class Unknown14010af40;
-
-// A receiver of events.  src: RTTI (BSTEventSink)
-class UnknownSink14010af40 {
-public:
-    virtual ~UnknownSink14010af40();
-    virtual int ProcessEvent(const UnknownEvent14010af40* event, Unknown14010af40* source) = 0;
-};
-
-// An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
-// src: RTTI (BSTEventSource)
-class Unknown14010af40 {
-public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink14010af40*> sinks;
-    BSTArray<UnknownSink14010af40*> pendingRegisters;
-    BSTArray<UnknownSink14010af40*> pendingUnregisters;
-    int8_t notifying;
-
-    void BSTEventSource_Notify_2(const UnknownEvent14010af40* event);
-};
-
-// Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
-// unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown14010af40::BSTEventSource_Notify_2(const UnknownEvent14010af40* event)
-{
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
-            }
-        }
-        pendingRegisters.Clear();
-    }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
-                break;
-            }
-        }
-    }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
-            if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
-            }
-        }
-        pendingUnregisters.Clear();
-    }
-    lock.Unlock();
-}
-}   // namespace f4m_14010af40

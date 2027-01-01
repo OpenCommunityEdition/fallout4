@@ -1,5 +1,13 @@
 {
-"1": {
+"2": {
+"??$computeFilter@UhkcdStaticMeshTreeBase@f4m_14186f9c0@@@?$Filtering@$00@hkcdStaticTree@f4m_14186f9c0@@SA_NAEBUhkcdStaticMeshTreeBase@2@PEAI@Z": "??$computeFilter@UhkcdStaticMeshTreeBase@@@?$Filtering@$00@hkcdStaticTree@@SA_NAEBUhkcdStaticMeshTreeBase@@PEAI@Z",
+"?commitFilterChanges@hkcdStaticMeshTreeBase@f4m_14186f9c0@@QEBA_NAEAV?$hkArray@IUhkContainerHeapAllocator@@@@@Z": "?commitFilterChanges@hkcdStaticMeshTreeBase@@QEBA_NAEAV?$hkArray@IUhkContainerHeapAllocator@@@@@Z",
+"?getSectionFilter@hkcdStaticMeshTreeBase@f4m_14186f9c0@@QEBA_NAEBV?$hkArray@IUhkContainerHeapAllocator@@@@H@Z": "?getSectionFilter@hkcdStaticMeshTreeBase@@QEBA_NAEBV?$hkArray@IUhkContainerHeapAllocator@@@@H@Z"
+},
+"3": {
+"?hkcdStaticTree_Filtering_computeFilter@?$Filtering@$00@hkcdStaticTree@@SA_NAEBUhkcdStaticMeshTreeBase@@PEAI@Z": "??$computeFilter@UhkcdStaticMeshTreeBase@@@?$Filtering@$00@hkcdStaticTree@@SA_NAEBUhkcdStaticMeshTreeBase@@PEAI@Z"
+},
+"4": {
 "??$computeFilter@UhkcdStaticMeshTreeBase@f4m_14186faa0@@@?$Filtering@$00@hkcdStaticTree@f4m_14186faa0@@SA_NAEBUhkcdStaticMeshTreeBase@2@AEBUNodeContext@?$Tree@VDynamicStorage5@hkcdStaticTree@f4m_14186faa0@@@12@PEAI@Z": "??$computeFilter@UhkcdStaticMeshTreeBase@@@?$Filtering@$00@hkcdStaticTree@@SA_NAEBUhkcdStaticMeshTreeBase@@AEBUNodeContext@?$Tree@VDynamicStorage5@hkcdStaticTree@@@1@PEAI@Z",
 "??0hkcdStaticMeshTreeBase_ctor@f4m_14186f520@@QEAA@XZ": "??0hkcdStaticMeshTreeBase@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?commitFilterChanges@hkcdStaticMeshTreeBase@f4m_14186f530@@QEBA_NAEAV?$hkArray@IUhkContainerHeapAllocator@@@@@Z": "?commitFilterChanges@hkcdStaticMeshTreeBase@@QEBA_NAEAV?$hkArray@IUhkContainerHeapAllocator@@@@@Z",
@@ -14,13 +22,5 @@
 "?setKeyFilter@hkcdStaticMeshTreeBase@f4m_14186f6a0@@QEBAXAEAV?$hkArray@IUhkContainerHeapAllocator@@@@I_N@Z": "?setKeyFilter@hkcdStaticMeshTreeBase@@QEBAXAEAV?$hkArray@IUhkContainerHeapAllocator@@@@I_N@Z",
 "?setSectionFilter@hkcdStaticMeshTreeBase@f4m_14186f8f0@@QEBAXAEAV?$hkArray@IVhkContainerHeapAllocator@f4m_14186f8f0@@@2@H_N@Z": "?setSectionFilter@hkcdStaticMeshTreeBase@@QEBAXAEAV?$hkArray@IUhkContainerHeapAllocator@@@@H_N@Z",
 "hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
-},
-"2": {
-"??$computeFilter@UhkcdStaticMeshTreeBase@f4m_14186f9c0@@@?$Filtering@$00@hkcdStaticTree@f4m_14186f9c0@@SA_NAEBUhkcdStaticMeshTreeBase@2@PEAI@Z": "??$computeFilter@UhkcdStaticMeshTreeBase@@@?$Filtering@$00@hkcdStaticTree@@SA_NAEBUhkcdStaticMeshTreeBase@@PEAI@Z",
-"?commitFilterChanges@hkcdStaticMeshTreeBase@f4m_14186f9c0@@QEBA_NAEAV?$hkArray@IUhkContainerHeapAllocator@@@@@Z": "?commitFilterChanges@hkcdStaticMeshTreeBase@@QEBA_NAEAV?$hkArray@IUhkContainerHeapAllocator@@@@@Z",
-"?getSectionFilter@hkcdStaticMeshTreeBase@f4m_14186f9c0@@QEBA_NAEBV?$hkArray@IUhkContainerHeapAllocator@@@@H@Z": "?getSectionFilter@hkcdStaticMeshTreeBase@@QEBA_NAEBV?$hkArray@IUhkContainerHeapAllocator@@@@H@Z"
-},
-"3": {
-"?hkcdStaticTree_Filtering_computeFilter@?$Filtering@$00@hkcdStaticTree@@SA_NAEBUhkcdStaticMeshTreeBase@@PEAI@Z": "??$computeFilter@UhkcdStaticMeshTreeBase@@@?$Filtering@$00@hkcdStaticTree@@SA_NAEBUhkcdStaticMeshTreeBase@@PEAI@Z"
 }
 }

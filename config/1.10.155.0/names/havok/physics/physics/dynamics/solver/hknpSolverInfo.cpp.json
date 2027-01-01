@@ -1,5 +1,11 @@
 {
-"1": {
+"2": {
+"?setTauAndDamping@hknpSolverInfo@f4m_141764850@@QEAAXMM@Z": "?setTauAndDamping@hknpSolverInfo@@QEAAXMM@Z"
+},
+"3": {
+"?hknpSolverInfo_setStepInfo@f4m_141764970@@YAXPEAUhknpSolverInfo@@AEBVhkVector4f@@MMHH@Z": "?setStepInfo@hknpSolverInfo@@QEAAXAEBVhkVector4f@@MMHH@Z"
+},
+"4": {
 "?DAT_142c7a5e0@f4m_141764b90@@3MA": "__real@46fffe00",
 "?hkMath_hkSse_floatTwo@f4m_141764b90@@3T__m128@@A": "?hkSse_floatTwo@hkMath@@3QBHB",
 "?hknpSolverInfo_ctor@f4m_1417647c0@@YAPEAUObject_1417647c0@1@PEIAU21@@Z": "??0hknpSolverInfo@@QEAA@XZ",
@@ -13,11 +19,5 @@
 "DAT_142c5442c": "__real@3dcccccd",
 "DAT_142dc03e0": "__xmm@0000000000000000c11cf5c300000000",
 "DAT_142dc44b0": "__real@3c83126f"
-},
-"2": {
-"?setTauAndDamping@hknpSolverInfo@f4m_141764850@@QEAAXMM@Z": "?setTauAndDamping@hknpSolverInfo@@QEAAXMM@Z"
-},
-"3": {
-"?hknpSolverInfo_setStepInfo@f4m_141764970@@YAXPEAUhknpSolverInfo@@AEBVhkVector4f@@MMHH@Z": "?setStepInfo@hknpSolverInfo@@QEAAXAEBVhkVector4f@@MMHH@Z"
 }
 }

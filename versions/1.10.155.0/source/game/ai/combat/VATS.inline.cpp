@@ -1,0 +1,19 @@
+// The inline functions and templates of headers that the original's compiler wrote out for VATS.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) IValidateGoalFunctor;
+class __declspec(dllexport) Setting;
+class __declspec(dllexport) BGSCameraShot;
+class __declspec(dllexport) BGSCameraPath;
+
+#include "bsmain/setting.h"
+#include "bssystem/bstsmartpointer.h"
+#include "shared/pathfinding/searches/pathingrequestclosepoint.h"
+#include "shared/tesforms/gameplay/bgscamerapath.h"
+#include "shared/tesforms/gameplay/bgscamerashot.h"
+#include "shared/tesforms/gameplay/bgsdefaultobject.h"
+#include "shared/tesforms/gameplay/bgssoundcategorysnapshot.h"
+#include "shared/tesforms/gameplay/tesglobal.h"
+
+template BGSSoundCategorySnapshot * BGSDefaultObject::QFormT<BGSSoundCategorySnapshot>() const;
+template TESGlobal * BGSDefaultObject::QFormT<TESGlobal>() const;
+template PathingRequestClosePoint * BSTSmartPointer<PathingRequestClosePoint, BSTSmartPointerIntrusiveRefCount>::GetPtr() const;

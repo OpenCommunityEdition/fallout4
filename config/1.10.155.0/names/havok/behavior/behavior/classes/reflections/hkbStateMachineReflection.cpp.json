@@ -1,5 +1,12 @@
 {
-"1": {
+"2": {
+"??0TransitionInfoArray@hkbStateMachine@f4m_141de72d0@@QEAA@VhkFinishLoadedObjectFlag@2@@Z": "??0TransitionInfoArray@hkbStateMachine@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"??0hkStringPtr@f4m_141de7360@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"??_7StateInfo@hkbStateMachine@f4m_141de7360@@6B@": "??_7StateInfo@hkbStateMachine@@6B@",
+"?finishLoadedObjecthkbStateMachineStateInfo_f@f4m_141de7360@@YAXPEAXH@Z": "finishLoadedObjecthkbStateMachineStateInfo",
+"?finishLoadedObjecthkbStateMachineTransitionInfoArray@f4m_141de72d0@@YAXPEAVTransitionInfoArray@hkbStateMachine@1@_N@Z": "finishLoadedObjecthkbStateMachineTransitionInfoArray"
+},
+"3": {
 "??0TransitionInfoArray@hkbStateMachine@f4m_141de7300@@QEAA@VhkFinishLoadedObjectFlag@2@@Z": "??0TransitionInfoArray@hkbStateMachine@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "??0hkStringPtr@f4m_141de73b0@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "??_7StateInfo@hkbStateMachine@f4m_141de73b0@@6B@": "??_7StateInfo@hkbStateMachine@@6B@",
@@ -156,12 +163,5 @@
 "?init_hkbStateMachineTransitionInfoReferenceClass@f4m_142affa70@@YAXXZ": "`dynamic initializer for 'hkbStateMachineTransitionInfoReferenceClass''",
 "?init_hkbStateMachineTypeInfo@f4m_142affae0@@YAXXZ": "`dynamic initializer for 'hkbStateMachineTypeInfo''",
 "?init_hkbStateMachine_TransitionInfoClass_Members@f4m_142affb40@@YAXXZ": "`dynamic initializer for 'hkbStateMachine_TransitionInfoClass_Members''"
-},
-"2": {
-"??0TransitionInfoArray@hkbStateMachine@f4m_141de72d0@@QEAA@VhkFinishLoadedObjectFlag@2@@Z": "??0TransitionInfoArray@hkbStateMachine@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"??0hkStringPtr@f4m_141de7360@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"??_7StateInfo@hkbStateMachine@f4m_141de7360@@6B@": "??_7StateInfo@hkbStateMachine@@6B@",
-"?finishLoadedObjecthkbStateMachineStateInfo_f@f4m_141de7360@@YAXPEAXH@Z": "finishLoadedObjecthkbStateMachineStateInfo",
-"?finishLoadedObjecthkbStateMachineTransitionInfoArray@f4m_141de72d0@@YAXPEAVTransitionInfoArray@hkbStateMachine@1@_N@Z": "finishLoadedObjecthkbStateMachineTransitionInfoArray"
 }
 }

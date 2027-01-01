@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?BSPointerHandleManager_HandleManagerLock@f4m_142aa3900@@3PAEA": "?HandleManagerLock@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1VBSReadWriteLock@@A",
 "?BSReadWriteLock_ctor@f4m_142aa3900@@YAXPEAX@Z": "??0BSReadWriteLock@@QEAA@XZ",
 "?BSResource_EntryDBBase_ForceLoadEntry@f4m_140d56080@@YAXPEAXPEAUEntry140d56080@1@@Z": "?ForceLoadEntry@?$EntryDBBase@U?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@BSResource@@IEAAXPEAV?$Entry@PEAVBSAnimationDBData@@UCArgs@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@2@@Z",
@@ -31,7 +31,6 @@
 "?EmptyIdentifierSC_f@f4m_142aa3970@@3PAEA": "EmptyIdentifierSC",
 "?GetDataClipDist@TESObjectCELL@f4m_140d55e60@@QEAAMXZ": "?GetDataClipDist@TESObjectCELL@@QEAAMXZ",
 "?GetFarDistance@SceneGraph@f4m_140d55e60@@UEAAMXZ": "?GetFarDistance@SceneGraph@@UEAAMXZ",
-"?GetRTTI@SceneGraph@f4m_140d56240@@UEBAPEBUNiRTTI@2@XZ": "?GetRTTI@SceneGraph@@UEBAPEBVNiRTTI@@XZ",
 "?GetTerrainManager@TESWorldSpace@f4m_140d55e60@@QEAAPEAVBGSTerrainManager@2@_N@Z": "?GetTerrainManager@TESWorldSpace@@QEAAPEAVBGSTerrainManager@@_N@Z",
 "?GetWorldSpace@TES@f4m_140d55e60@@QEBAPEAVTESWorldSpace@2@XZ": "?GetWorldSpace@TES@@QEBAPEAVTESWorldSpace@@XZ",
 "?MemoryManager_Deallocate@f4m_140d561e0@@YAPEAXPEAX0E@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
@@ -39,7 +38,6 @@
 "?RegisterType_SceneGraph@f4m_142aa3950@@YAXXZ": "`dynamic initializer for 'SceneGraph::ms_RTTI''",
 "?SceneGraph_GetNearDistance@f4m_140d55e40@@YAMPEAUSceneGraph@1@@Z": "?GetNearDistance@SceneGraph@@UEAAMXZ",
 "?SceneGraph_ctor@f4m_140d55d60@@YA_K_K@Z": "??0SceneGraph@@QEAA@PEBD_NPEAVNiCamera@@@Z",
-"?SceneGraph_ms_RTTI@f4m_140d56240@@3UNiRTTI@1@B": "?ms_RTTI@SceneGraph@@2VNiRTTI@@B",
 "?SceneGraph_scalar_deleting_destructor@f4m_140d561e0@@YAPEAXPEAUObject@1@H@Z": "??_ESceneGraph@@UEAAPEAXI@Z",
 "?SubgraphDataUtils_init_EmptyIdentifierSC@f4m_142aa3970@@YAXXZ": "SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''",
 "?SubgraphIdentifier_ctor@f4m_142aa3970@@YAXPEAXH@Z": "??0SubgraphIdentifier@@QEAA@_K@Z",

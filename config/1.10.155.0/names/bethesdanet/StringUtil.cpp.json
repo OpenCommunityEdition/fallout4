@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?impl_StringUtil_WCharToChar@f4m_14259bae0@@YA_KPEAD_KPEB_W1@Z": "?WCharToChar@StringUtil@_impl@bnet@@SA_KPEAD_KPEB_W1@Z",
 "?impl_StringUtil_vsnprintf@f4m_14259bb30@@YAXPEAD_KPEBD0@Z": "?vsnprintf@StringUtil@_impl@bnet@@SAHPEAD_KPEBD0@Z",
 "?impl_StringUtil_vsnwprintf@f4m_14259bb60@@YAHPEA_W_KPEB_WPEAD@Z": "?vsnwprintf@StringUtil@_impl@bnet@@SAHPEA_W_KPEB_WPEAD@Z",

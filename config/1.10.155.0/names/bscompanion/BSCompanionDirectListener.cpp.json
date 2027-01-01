@@ -1,5 +1,16 @@
 {
-"1": {
+"2": {
+"??0BSFixedString@f4m_141b0cb00@@QEAA@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
+"??1BSFixedString@f4m_141b0cb00@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
+"?BSListenSocket_ctor@f4m_141b0cb00@@YAXPEAXAEBVBSFixedString@1@GIII@Z": "??0BSListenSocket@@QEAA@AEBVBSFixedString@@GHHH@Z",
+"?ConstructCompanionDirectListener@f4m_141b0cb00@@YAPEAXPEAX@Z": "??0BSCompanionDirectListener@@QEAA@XZ",
+"?DAT_142e0a838@f4m_141b0cb00@@3PAPEBXA": "??_7BSCompanionDirectListener@@6B@",
+"?DAT_142e0a848@f4m_141b0cb00@@3QBDB": "??_C@_0BK@JLFPKFGJ@BSCompanionDirectListener?$AA@",
+"?DAT_1438442c8@f4m_141b0cb00@@3IA": "?iSocketAcceptTimeoutMs@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
+"?DAT_1438442e0@f4m_141b0cb00@@3IA": "?iSocketSendTimeoutMs@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
+"?DAT_1438442f8@f4m_141b0cb00@@3IA": "?iSocketReceiveTimeoutMs@@3V?$SettingT@VINISettingCollection@@@@A+0x8"
+},
+"3": {
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?BSCompanionDirectConnection_ctor@f4m_141b0cbd0@@YAI_K0@Z": "??0BSCompanionDirectConnection@@QEAA@_K@Z",
 "?BSCompanionDirectListener_Accept@f4m_141b0cbd0@@YAIPEAUObject@1@PEAUArg1@1@@Z": "?Accept@BSCompanionDirectListener@@UEAAPEAVBSCompanionConnection@@AEA_N@Z",
@@ -26,16 +37,5 @@
 "?MemoryManager_Deallocate@f4m_141b0cca0@@YAPEAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_141b0cbd0@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?MemoryManager_UpdateInitState@f4m_141b0cca0@@YAPEAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
-},
-"2": {
-"??0BSFixedString@f4m_141b0cb00@@QEAA@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
-"??1BSFixedString@f4m_141b0cb00@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
-"?BSListenSocket_ctor@f4m_141b0cb00@@YAXPEAXAEBVBSFixedString@1@GIII@Z": "??0BSListenSocket@@QEAA@AEBVBSFixedString@@GHHH@Z",
-"?ConstructCompanionDirectListener@f4m_141b0cb00@@YAPEAXPEAX@Z": "??0BSCompanionDirectListener@@QEAA@XZ",
-"?DAT_142e0a838@f4m_141b0cb00@@3PAPEBXA": "??_7BSCompanionDirectListener@@6B@",
-"?DAT_142e0a848@f4m_141b0cb00@@3QBDB": "??_C@_0BK@JLFPKFGJ@BSCompanionDirectListener?$AA@",
-"?DAT_1438442c8@f4m_141b0cb00@@3IA": "?iSocketAcceptTimeoutMs@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
-"?DAT_1438442e0@f4m_141b0cb00@@3IA": "?iSocketSendTimeoutMs@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
-"?DAT_1438442f8@f4m_141b0cb00@@3IA": "?iSocketReceiveTimeoutMs@@3V?$SettingT@VINISettingCollection@@@@A+0x8"
 }
 }

@@ -1,5 +1,25 @@
 {
-"1": {
+"2": {
+"?AllocFloatElemArray_141c526a0@f4m_141c526a0@@YAPEAUElem_141c526a0@1@I@Z": "?CreateArray@NiTCBFloatKey@@KAPEAVNiAnimationKey@@I@Z",
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?DAT_1438cc980@f4m_141c52340@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_141c52340@@3JA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?FillDerivedVals@NiTCBFloatKey@f4m_141c527a0@@KAXPEAVNiAnimationKey@2@IE@Z": "?FillDerivedVals@NiTCBFloatKey@@KAXPEAVNiAnimationKey@@IE@Z",
+"?GenInterpDefault@NiFloatKey@f4m_141c527a0@@KAMMPEAV12@W4KeyType@NiAnimationKey@2@IE@Z": "?GenInterpDefault@NiFloatKey@@KAMMPEAV1@W4KeyType@NiAnimationKey@@IE@Z",
+"?Insert@NiTCBFloatKey@f4m_141c527a0@@KA_NMAEAPEAVNiAnimationKey@2@AEAI@Z": "?Insert@NiTCBFloatKey@@KA_NMAEAPEAVNiAnimationKey@@AEAI@Z",
+"?MemoryManager_UpdateInitState@f4m_141c52340@@YAXPEAVMemoryManager@@PEAJ@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?NiFloatKey_LoadBinary@f4m_141c52340@@YAXPEAUTCBFloatKey@1@PEAVNiStream@1@@Z": "?LoadBinary@NiFloatKey@@IEAAXAEAVNiStream@@@Z",
+"?NiTCBFloatKey_CreateFromStream@f4m_141c52340@@YAPEAUTCBFloatKey@1@PEAVNiStream@1@I@Z": "?CreateFromStream@NiTCBFloatKey@@KAPEAVNiAnimationKey@@AEAVNiStream@@I@Z",
+"?OkayToInsert@NiAnimationKey@f4m_141c527a0@@SA_NMPEBV12@IAEAIE@Z": "?OkayToInsert@NiAnimationKey@@SA_NMPEBV1@IAEAIE@Z",
+"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
+},
+"3": {
+"?Equal@NiFloatKey@f4m_141c529b0@@KA_NAEBVNiAnimationKey@2@0@Z": "?Equal@NiFloatKey@@KA_NAEBVNiAnimationKey@@0@Z",
+"?Equal@NiTCBFloatKey@f4m_141c529b0@@KA_NAEBVNiAnimationKey@2@0@Z": "?Equal@NiTCBFloatKey@@KA_NAEBVNiAnimationKey@@0@Z"
+},
+"4": {
 "?CalculateDVals@NiTCBFloatKey@f4m_141c52a30@@KAXAEAV12@MMMM@Z": "?CalculateDVals@NiTCBFloatKey@@KAXAEAV1@MMMM@Z",
 "?CalculateDVals@NiTCBFloatKey@f4m_141c52b40@@KAXAEAV12@MMMM@Z": "?CalculateDVals@NiTCBFloatKey@@KAXAEAV1@MMMM@Z",
 "?DAT_1438cc980@f4m_141c52740@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
@@ -65,25 +85,5 @@
 "NiTCBFloatKey_Interpolate": "?Interpolate@NiTCBFloatKey@@KAXMPEBVNiAnimationKey@@0PEAX@Z",
 "NiTCBFloatKey_RegisterSupportedFunctions": "?RegisterSupportedFunctions@NiTCBFloatKey@@SAXW4KeyContent@NiAnimationKey@@W4KeyType@3@@Z",
 "__ImageBase": "_sub_140000000"
-},
-"2": {
-"?AllocFloatElemArray_141c526a0@f4m_141c526a0@@YAPEAUElem_141c526a0@1@I@Z": "?CreateArray@NiTCBFloatKey@@KAPEAVNiAnimationKey@@I@Z",
-"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?DAT_1438cc980@f4m_141c52340@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141c52340@@3JA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?FillDerivedVals@NiTCBFloatKey@f4m_141c527a0@@KAXPEAVNiAnimationKey@2@IE@Z": "?FillDerivedVals@NiTCBFloatKey@@KAXPEAVNiAnimationKey@@IE@Z",
-"?GenInterpDefault@NiFloatKey@f4m_141c527a0@@KAMMPEAV12@W4KeyType@NiAnimationKey@2@IE@Z": "?GenInterpDefault@NiFloatKey@@KAMMPEAV1@W4KeyType@NiAnimationKey@@IE@Z",
-"?Insert@NiTCBFloatKey@f4m_141c527a0@@KA_NMAEAPEAVNiAnimationKey@2@AEAI@Z": "?Insert@NiTCBFloatKey@@KA_NMAEAPEAVNiAnimationKey@@AEAI@Z",
-"?MemoryManager_UpdateInitState@f4m_141c52340@@YAXPEAVMemoryManager@@PEAJ@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?NiFloatKey_LoadBinary@f4m_141c52340@@YAXPEAUTCBFloatKey@1@PEAVNiStream@1@@Z": "?LoadBinary@NiFloatKey@@IEAAXAEAVNiStream@@@Z",
-"?NiTCBFloatKey_CreateFromStream@f4m_141c52340@@YAPEAUTCBFloatKey@1@PEAVNiStream@1@I@Z": "?CreateFromStream@NiTCBFloatKey@@KAPEAVNiAnimationKey@@AEAVNiStream@@I@Z",
-"?OkayToInsert@NiAnimationKey@f4m_141c527a0@@SA_NMPEBV12@IAEAIE@Z": "?OkayToInsert@NiAnimationKey@@SA_NMPEBV1@IAEAIE@Z",
-"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
-},
-"3": {
-"?Equal@NiFloatKey@f4m_141c529b0@@KA_NAEBVNiAnimationKey@2@0@Z": "?Equal@NiFloatKey@@KA_NAEBVNiAnimationKey@@0@Z",
-"?Equal@NiTCBFloatKey@f4m_141c529b0@@KA_NAEBVNiAnimationKey@2@0@Z": "?Equal@NiTCBFloatKey@@KA_NAEBVNiAnimationKey@@0@Z"
 }
 }

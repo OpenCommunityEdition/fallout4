@@ -1,5 +1,11 @@
 {
-"1": {
+"2": {
+"?CreateMenu@?$TMenuFactory@VCursorMenu@f4m_14126aff0@@$1?g_pCursorMenuName@2@3PEADEA@f4m_14126aff0@@SAPEAVIMenu@2@AEAVUIMessage@2@@Z": "?CreateMenu@?$TMenuFactory@VCursorMenu@@$1?g_pCursorMenuNameA@@3PADA@@SAPEAVIMenu@@AEBVUIMessage@@@Z",
+"?CursorMenu_ctor@CursorMenu@f4m_14126aff0@@QEAAPEAV12@AEAVUIMessage@2@@Z": "??0CursorMenu@@QEAA@AEBVUIMessage@@@Z",
+"?Scaleform_Memory_pGlobalHeap@f4m_14126aff0@@3PEAVMemoryHeap@Scaleform@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
+"?etMemContextS@f4m_14126aff0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+},
+"3": {
 "??0CursorMenu@f4m_14126ab10@@QEAA@XZ": "??0CursorMenu@@QEAA@AEBVUIMessage@@@Z",
 "??0MenuBase_FUN_140b324e0@f4m_14126ab10@@IEAA@XZ": "??0GameMenuBase@@IEAA@XZ",
 "??4BSFixedString@f4m_14126ac50@@QEAAAEAV01@AEBV01@@Z": "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z",
@@ -62,11 +68,5 @@
 "?atexit_f@f4m_14126ae10@@YAXPEAD@Z": "atexit",
 "?g_pCursorMenuNameA_f@f4m_14126af00@@3PAEA": "?g_pCursorMenuNameA@@3PADA",
 "?init_g_CursorMenuFactory@f4m_142ac7d80@@YAXXZ": "`dynamic initializer for 'g_CursorMenuFactory''"
-},
-"2": {
-"?CreateMenu@?$TMenuFactory@VCursorMenu@f4m_14126aff0@@$1?g_pCursorMenuName@2@3PEADEA@f4m_14126aff0@@SAPEAVIMenu@2@AEAVUIMessage@2@@Z": "?CreateMenu@?$TMenuFactory@VCursorMenu@@$1?g_pCursorMenuNameA@@3PADA@@SAPEAVIMenu@@AEBVUIMessage@@@Z",
-"?CursorMenu_ctor@CursorMenu@f4m_14126aff0@@QEAAPEAV12@AEAVUIMessage@2@@Z": "??0CursorMenu@@QEAA@AEBVUIMessage@@@Z",
-"?Scaleform_Memory_pGlobalHeap@f4m_14126aff0@@3PEAVMemoryHeap@Scaleform@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"?etMemContextS@f4m_14126aff0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 }
 }

@@ -1,5 +1,5 @@
 {
-"1": {
+"3": {
 "?BSScaleformRenderer_GetTextureManager@f4m_1422e7290@@YAXPEAUObj@1@@Z": "?GetTextureManager@BSScaleformRenderer@@QEBAPEAVTextureManager@Render@Scaleform@@XZ",
 "?DAT_142ee8468@f4m_1422e71b0@@3PAPEAXA": "??_7SFRenderBufferManager@@6B@",
 "?DAT_142ee8468@f4m_1422e72a0@@3QBQEBXB": "??_7SFRenderBufferManager@@6B@",
@@ -17,12 +17,5 @@
 "?Scaleform_Memory_pGlobalHeap@f4m_1422e72a0@@3PEAXEA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?UI_QUseLargeCacheRenderMode@f4m_1422e7200@@YA_NPEBI@Z": "?QUseLargeCacheRenderMode@UI@@QEBA_NXZ",
 "?UI_QUseLargeCacheRenderMode@f4m_1422e7250@@YA_NPEAUManager@1@@Z": "?QUseLargeCacheRenderMode@UI@@QEBA_NXZ"
-},
-"2": {
-"??__EbScaleformLargeCacheModeAllowed@f4m_142b242e0@@YAXXZ": "`dynamic initializer for 'bScaleformLargeCacheModeAllowed''",
-"??__FbScaleformLargeCacheModeAllowed@f4m_142c01790@@YAXXZ": "`dynamic atexit destructor for 'bScaleformLargeCacheModeAllowed''",
-"?bScaleformLargeCacheModeAllowed@f4m_142b242e0@@3V?$SettingT@VINISettingCollection@@@@A": "?bScaleformLargeCacheModeAllowed@@3V?$SettingT@VINISettingCollection@@@@A",
-"?bScaleformLargeCacheModeAllowed@f4m_142c01790@@3V?$SettingT@VINISettingCollection@@@@A": "?bScaleformLargeCacheModeAllowed@@3V?$SettingT@VINISettingCollection@@@@A",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 }
 }

@@ -1,5 +1,16 @@
 {
-"1": {
+"2": {
+"??0BGSActionData@f4m_140f1e760@@IEAA@XZ": "??0BGSActionData@@IEAA@XZ",
+"??4BSFixedString@f4m_140f1e760@@QEAAAEAV01@AEBV01@@Z": "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z",
+"??_7TESActionData@f4m_140f1e760@@6B@": "??_7TESActionData@@6B@",
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?CopyTo@ActionInput@f4m_140f1e760@@IEBAXAEAV12@@Z": "?CopyTo@ActionInput@@IEBAXAEAV1@@Z",
+"?CreateCopy@TESActionData@f4m_140f1e760@@UEBAPEAVBGSActionData@2@XZ": "?CreateCopy@TESActionData@@UEBAPEAVBGSActionData@@XZ",
+"?DAT_1438cc980@f4m_140f1e760@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_140f1e760@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?MemoryManager_UpdateInitState@f4m_140f1e760@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
+},
+"3": {
 "??4BSFixedString@f4m_140f1eb10@@QEAAAEAV01@AEBV01@@Z": "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z",
 "?ActorMediator_DoAction@f4m_140f1e880@@YAXPEAX0@Z": "?DoAction@ActorMediator@@QEAA_NAEAVBGSActionData@@@Z",
 "?BGSActionData_ctor@f4m_140f1eae0@@YAXPEAUConstructedObject@1@@Z": "??0BGSActionData@@IEAA@XZ",
@@ -90,16 +101,5 @@
 "?lambda_f3f84950_op_call@f4m_140f1ea30@@YA_NPEAXAEBQEAUManagedObject@1@@Z": "<lambda_f3f84950b23cece7207a19c3c0f53eb4>::operator()",
 "?vBS2HkScaleSC_f@f4m_142aadf90@@3MA": "vBS2HkScaleSC",
 "?vHk2BSScaleSC_f@f4m_142aadfc0@@3MA": "vHk2BSScaleSC"
-},
-"2": {
-"??0BGSActionData@f4m_140f1e760@@IEAA@XZ": "??0BGSActionData@@IEAA@XZ",
-"??4BSFixedString@f4m_140f1e760@@QEAAAEAV01@AEBV01@@Z": "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z",
-"??_7TESActionData@f4m_140f1e760@@6B@": "??_7TESActionData@@6B@",
-"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?CopyTo@ActionInput@f4m_140f1e760@@IEBAXAEAV12@@Z": "?CopyTo@ActionInput@@IEBAXAEAV1@@Z",
-"?CreateCopy@TESActionData@f4m_140f1e760@@UEBAPEAVBGSActionData@2@XZ": "?CreateCopy@TESActionData@@UEBAPEAVBGSActionData@@XZ",
-"?DAT_1438cc980@f4m_140f1e760@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_140f1e760@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_UpdateInitState@f4m_140f1e760@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
 }
 }

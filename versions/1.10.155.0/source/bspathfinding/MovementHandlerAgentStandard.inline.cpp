@@ -1,0 +1,21 @@
+// The inline functions and templates of headers that the original's compiler wrote out for MovementHandlerAgentStandard.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#include "bspathfinding/bspathingstream.h"
+#include "bspathfinding/movementagent.h"
+#include "bspathfinding/movementhandleragentstandard.h"
+#include "bssystem/bsfixedstring.h"
+#include "bssystem/bstcreatefactory.h"
+#include "bssystem/bstfactory.h"
+
+template bool BSPathingStreamRead::ReadEnum<MovementHandlerAgentStandard::STATE>(MovementHandlerAgentStandard::STATE &);
+template bool BSPathingStreamWrite::WriteEnum<MovementHandlerAgentStandard::STATE>(MovementHandlerAgentStandard::STATE);
+template AutoRegisterCreator<MovementHandlerAgentStandard, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterCreator(BSFixedString const &);
+template AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentStandard, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterFactory(BSFixedString const &);
+template AutoRegisterMovementAgentCreator<MovementHandlerAgentStandard>::AutoRegisterMovementAgentCreator(BSFixedString const &, unsigned char);
+template BSTDerivedCreator<MovementHandlerAgentStandard, MovementAgent>::BSTDerivedCreator<MovementHandlerAgentStandard, MovementAgent>();
+template AutoRegisterCreator<MovementHandlerAgentStandard, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterCreator<MovementHandlerAgentStandard, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>();
+template AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentStandard, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentStandard, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>();
+template AutoRegisterMovementAgentCreator<MovementHandlerAgentStandard>::~AutoRegisterMovementAgentCreator<MovementHandlerAgentStandard>();
+template BSTDerivedCreator<MovementHandlerAgentStandard, MovementAgent>::~BSTDerivedCreator<MovementHandlerAgentStandard, MovementAgent>();
+template MovementAgent * BSTDerivedCreator<MovementHandlerAgentStandard, MovementAgent>::Create() const;
+template void BSTDerivedCreator<MovementHandlerAgentStandard, MovementAgent>::Destroy(MovementAgent const *) const;

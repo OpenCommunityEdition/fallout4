@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?DAT_142e39a30@f4m_141d3e4c0@@3EA": "??_C@_1DA@PJHMCJOM@?$AAE?$AAn?$AAa?$AAb?$AAl?$AAe?$AAV?$AA5?$AAH?$AAe?$AAa?$AAd?$AAe?$AAr?$AA3?$AA2?$AAb?$AAp?$AAp?$AAB?$AAG?$AAR?$AAA?$AA?$AA@",
 "?DAT_143851590@f4m_141d3d900@@3QBUGUID8@1@B": "g_WICConvert+0x10",
 "?DAT_1438cc980@f4m_141d3e150@@3DA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
@@ -54,11 +54,8 @@
 "?SaveToWICFile@DirectX@f4m_141d3d7f0@@YAJPEBUImage@12@_KKAEBU_GUID@2@PEB_W@Z": "?SaveToWICFile@DirectX@@YAJPEBUImage@1@_KKAEBU_GUID@@PEB_W@Z",
 "?SaveToWICMemory@DirectX@f4m_141d3d470@@YAJAEBUImage@12@KAEBU_GUID@@AEAVBlob@12@@Z": "?SaveToWICMemory@DirectX@@YAJAEBUImage@1@KAEBU_GUID@@AEAVBlob@1@@Z",
 "?SaveToWICMemory@DirectX@f4m_141d3d5b0@@YAJPEBUImage@12@_KKAEBU_GUID@2@AEAVBlob@12@@Z": "?SaveToWICMemory@DirectX@@YAJPEBUImage@1@_KKAEBU_GUID@@AEAVBlob@1@@Z",
-"?ScopedObject_Reset@f4m_141d3ecf0@@YAXPEAUScopedObject@1@PEAUIUnknownLike@1@@Z": "?Reset@?$ScopedObject@UIPropertyBag2@@@@QEAAXPEAUIPropertyBag2@@@Z",
-"?ScopedObject_dtor@f4m_141d3e920@@YAXPEAPEAUVirtual3@1@@Z": "??1?$ScopedObject@UIPropertyBag2@@@@QEAA@XZ",
 "?ScopedObject_dtor_10@f4m_141d3ead0@@YAXPEAPEAUVirtual3@1@@Z": "??1?$ScopedObject@UIWICFormatConverter@@@@QEAA@XZ",
 "?ScopedObject_dtor_11@ComPointer@f4m_141d3eb00@@QEAAXXZ": "??1?$ScopedObject@UIWICStream@@@@QEAA@XZ",
-"?ScopedObject_dtor_2@f4m_141d3e950@@YAXPEAPEAUVirtual3@1@@Z": "??1?$ScopedObject@UIStream@@@@QEAA@XZ",
 "?ScopedObject_dtor_3@f4m_141d3e980@@YAXPEAPEAUVirtual3@1@@Z": "??1?$ScopedObject@UIWICBitmap@@@@QEAA@XZ",
 "?ScopedObject_dtor_4@f4m_141d3e9b0@@YAXPEAUResourceOwner@1@@Z": "??1?$ScopedObject@UIWICBitmapDecoder@@@@QEAA@XZ",
 "?ScopedObject_dtor_5@RefOwner@f4m_141d3e9e0@@QEAAXXZ": "??1?$ScopedObject@UIWICBitmapEncoder@@@@QEAA@XZ",

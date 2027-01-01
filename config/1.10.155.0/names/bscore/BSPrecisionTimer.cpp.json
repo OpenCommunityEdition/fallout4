@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?BSPrecisionTimer_GetTimer@f4m_141b158f0@@YA_JXZ": "?GetTimer@BSPrecisionTimer@@SA_JXZ",
 "?BSPrecisionTimer_Initialize@f4m_141b158a0@@YAXXZ": "?Initialize@BSPrecisionTimer@@SAXXZ",
 "?BSPrecisionTimer_fFrequencyMS@f4m_141b158a0@@3MA": "?fFrequencyMS@BSPrecisionTimer@@1MA",

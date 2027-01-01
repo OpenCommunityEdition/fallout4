@@ -1557,19 +1557,3 @@ typedef BSTScatterTableTraits<unsigned int, CombatCoverReservation*, BSTScatterT
 template void BSTScatterTableBase<CoverTraits>::KillTable<BSContainer::HashMapDeleter<unsigned int, CombatCoverReservation*> >(
     BSContainer::HashMapDeleter<unsigned int, CombatCoverReservation*>&, bool);
 }   // namespace f4m_1410062a0
-
-// @f4 0x142ab7c60
-// `dynamic initializer for 'bDebugCombatCoverReservations''   combatcovermap.cpp:21
-namespace f4m_142ab7c70 {
-// src: PC_PDB_2019 0x142ab7c70: bDebugCombatCoverReservations. One definition, two functions: its dynamic initializer 0x142ab7c70 and its atexit
-// destructor 0x142be9ff0.
-SettingT<INISettingCollection> bDebugCombatCoverReservations("bDebugCombatCoverReservations:Combat", false);
-}   // namespace f4m_142ab7c70
-
-// @f4 0x142be9fe0
-// `dynamic atexit destructor for 'bDebugCombatCoverReservations''
-namespace f4m_142be9ff0 {
-// src: PC_PDB_2019 0x142ab7c70: bDebugCombatCoverReservations. One definition, two functions: its dynamic initializer 0x142ab7c70 and its atexit
-// destructor 0x142be9ff0.
-SettingT<INISettingCollection> bDebugCombatCoverReservations("bDebugCombatCoverReservations:Combat", false);
-}   // namespace f4m_142be9ff0

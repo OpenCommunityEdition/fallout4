@@ -4,34 +4,6 @@
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
 
-// @f4 0x14021f020
-// AddUnique<hknpBodyId,BSTObjectArenaScrapAlloc,32>   bstarrayalg.h:364
-namespace f4m_14021f030 {
-struct ChunkedQueue14024b590
-{
-    uint8_t unknown000[0x38];
-    uint32_t unknown038;
-
-    unsigned int* AddEntry();
-};
-
-int Find_f(ChunkedQueue14024b590* queue, const uint32_t* value, uint32_t* outValue);
-
-uint32_t AddUnique_f(ChunkedQueue14024b590* queue, const uint32_t* value)
-{
-    uint32_t outValue;
-    uint32_t index = Find_f(queue, value, &outValue);
-    if (index == -1)
-    {
-        index = queue->unknown038;
-        unsigned int* entry = queue->AddEntry();
-        if (entry != NULL)
-            *entry = *value;
-    }
-    return index;
-}
-}   // namespace f4m_14021f030
-
 // @f4 0x14021f070
 // AddUnique<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTArrayHeapAllocator>   bstarrayalg.h:351
 namespace f4m_14021f080 {

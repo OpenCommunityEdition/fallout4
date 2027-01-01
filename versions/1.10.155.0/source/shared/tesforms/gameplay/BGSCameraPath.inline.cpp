@@ -1,0 +1,28 @@
+// The inline functions and templates of headers that the original's compiler wrote out for BGSCameraPath.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BGSCameraPath;
+class __declspec(dllexport) BGSCameraShot;
+
+#include "bscore/bsthashmap.h"
+#include "bscore/bstscattertable.h"
+#include "gamebryo/corelibs/nimain/nitcollection.h"
+#include "gamebryo/corelibs/nimain/nitlargearray.h"
+#include "shared/formcomponents/tesform.h"
+#include "shared/formcomponents/tesformdef.h"
+#include "shared/tesforms/gameplay/bgscamerapath.h"
+#include "shared/tesforms/gameplay/bgscamerashot.h"
+
+template bool BSTScatterTableKernel<BSTScatterTableTraits<TESForm *, TESForm *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESForm *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESForm *, TESForm *, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<TESForm *>(BSTScatterTableEntry<TESForm *, TESForm *, BSTScatterTableDefaultKVStorage> const *, unsigned int, TESForm *const &, TESForm *&) const;
+template ConcreteFormFactory<BGSCameraPath, 100>::ConcreteFormFactory(char const *);
+template NiTLargeArray<TESForm *, NiTMallocInterface<TESForm *>>::NiTLargeArray(unsigned int, unsigned int);
+template NiTLargePrimitiveArray<TESForm *>::NiTLargePrimitiveArray(unsigned int, unsigned int);
+template ConcreteFormFactory<BGSCameraPath, 100>::~ConcreteFormFactory<BGSCameraPath, 100>();
+template NiTLargeArray<TESForm *, NiTMallocInterface<TESForm *>>::~NiTLargeArray<TESForm *, NiTMallocInterface<TESForm *>>();
+template NiTLargePrimitiveArray<TESForm *>::~NiTLargePrimitiveArray<TESForm *>();
+template bool BSTHashMapBase<BSTHashMapTraits<TESForm *, TESForm *, BSTDefaultScatterTable<TESForm *, TESForm *>>>::GetAt(TESForm *const &, TESForm *&) const;
+template BSTScatterTableEntry<TESForm *, TESForm *, BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<TESForm *, TESForm *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESForm *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESForm *, TESForm *, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt(BSTScatterTableEntry<TESForm *, TESForm *, BSTScatterTableDefaultKVStorage> const *, unsigned int, TESForm *const &) const;
+template bool BSTScatterTableBase<BSTScatterTableTraits<TESForm *, TESForm *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESForm *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESForm *, TESForm *, BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(TESForm *const &, TESForm *&) const;
+template ENUM_FORM_ID ConcreteFormFactory<BGSCameraPath, 100>::GetFormID() const;
+template char const * ConcreteFormFactory<BGSCameraPath, 100>::GetFormName() const;
+template BSTScatterTableEntry<TESForm *, TESForm *, BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<TESForm *, TESForm *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESForm *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESForm *, TESForm *, BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<TESForm *, TESForm *, BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
+template TESForm * NiTLargeArray<TESForm *, NiTMallocInterface<TESForm *>>::RemoveAt(unsigned int);

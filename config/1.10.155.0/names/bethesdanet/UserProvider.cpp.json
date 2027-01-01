@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?CopyPointer@f4m_14264c1c0@@YAPEAUSmartPointer@1@PEBU21@PEAU21@@Z": "?lock@?$weak_ptr@VInternalUser@bnet@@@std@@QEBA?AV?$shared_ptr@VInternalUser@bnet@@@2@XZ",
 "?CxxThrowException@f4m_14264c140@@YAXPEAXPEBX@Z": "_CxxThrowException",
 "?RefHolder_Assign@f4m_14264bf00@@YAXPEAURefHolder@1@PEBU21@@Z": "??$_Resetw@VInternalUser@bnet@@@?$_Ptr_base@VInternalUser@bnet@@@std@@QEAAXAEBV01@@Z",

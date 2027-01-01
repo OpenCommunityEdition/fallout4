@@ -1,5 +1,29 @@
 {
-"1": {
+"2": {
+"?AddUserAgentHeader@HttpRequest_14262e7e0@f4m_14262e7e0@@QEAAXPEBX@Z": "?AddUserAgentHeader@?$HttpRequest@V?$Callback@V?$UniquePtr@V?$FixedVector@VUgcContent@bnet@@$0BJ@$00V?$StdAllocator@VUgcContent@bnet@@@_impl@2@@_impl@bnet@@@bnet@@VHttpResponseInfo@2@@bnet@@@bnet@@IEAAXAEBVGlobalInfo@2@@Z",
+"?HandleResponse_14262e8c0@BNetHandler_14262e8c0@f4m_14262e8c0@@QEAA?AV?$UniquePtr@VBaseCallback@bnet@f4m_14262e8c0@@@bnet@2@PEAUBNetHttpResponse_14262e8c0@2@@Z": "?ApplyResponse@UgcListContentRequest@bnet@@UEAA?AV?$UniquePtr@VBaseCallback@bnet@@@2@$$QEAVHttpResponse@2@@Z",
+"?OnHttpError@ReqHandler_14262ebd0@f4m_14262ebd0@@QEAAXPEAUHttpResp_14262ebd0@2@@Z": "?SetResponseInfo@?$HttpRequest@V?$Callback@V?$UniquePtr@V?$FixedVector@VUgcContent@bnet@@$0BJ@$00V?$StdAllocator@VUgcContent@bnet@@@_impl@2@@_impl@bnet@@@bnet@@VHttpResponseInfo@2@@bnet@@@bnet@@IEAAXAEBVHttpResponse@2@@Z",
+"?bnet_BaseHttpRequest_AddHeader@f4m_14262e7e0@@YAXPEAXAEBUNetString48_14262e7e0@1@AEBUNetString2000_14262e7e0@1@@Z": "??$AddHeader@V?$NetString@$0DA@$00$00@bnet@@V?$NetString@$0PNA@$00$00@2@@BaseHttpRequest@bnet@@QEAAX$$QEAV?$NetString@$0DA@$00$00@1@$$QEAV?$NetString@$0PNA@$00$00@1@@Z",
+"?bnet_MakeUserAgentValue@f4m_14262e7e0@@YA?AUNetString2000_14262e7e0@1@PEBX@Z": "??$MakeUserAgentValue@V?$NetString@$0PNA@$00$00@bnet@@@bnet@@YA?AV?$NetString@$0PNA@$00$00@0@AEBVGlobalInfo@0@@Z",
+"?detail_FixedString_Append@f4m_14262e7e0@@YAXPEAXPEB_W_K@Z": "?Append@?$FixedString@_W$0DA@$00$00V?$StdAllocator@_W@_impl@bnet@@@_detail@_impl@bnet@@AEAAXPEB_W_K@Z",
+"DAT_143050698": "??_C@_1BK@IJIAOGOP@?$AAX?$AA?9?$AAB?$AAN?$AAE?$AAT?$AA?9?$AAA?$AAg?$AAe?$AAn?$AAt?$AA?$AA@",
+"DAT_1465a34c0": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A+0x8",
+"bnet_ElementNode_GetNode": "?GetNode@ElementNode@bnet@@QEBA?AW4ErrorCode@12@PEBDPEAPEBV12@@Z",
+"bnet_HttpRequest_SetResponseInfo": "?SetResponseInfo@?$HttpRequest@V?$Callback@V?$UniquePtr@V?$FixedVector@VUgcContent@bnet@@$0BJ@$00V?$StdAllocator@VUgcContent@bnet@@@_impl@2@@_impl@bnet@@@bnet@@VHttpResponseInfo@2@@bnet@@@bnet@@IEAAXAEBVHttpResponse@2@@Z",
+"bnet_HttpResponse_GetCode": "?GetCode@HttpResponse@bnet@@QEBAHXZ",
+"bnet_HttpResponse_GetData": "?GetData@HttpResponse@bnet@@QEBAAEBVElementNode@2@XZ",
+"bnet_HttpResponse_GetErrorMessage": "?GetErrorMessage@HttpResponse@bnet@@QEBA?AVJsonSubString@2@XZ",
+"bnet_HttpResponse_HasError": "?HasError@HttpResponse@bnet@@QEBA_NXZ",
+"bnet_JsonSubString_CopyTo": "??$CopyTo@V?$FixedString@$0CAA@$0A@$0A@V?$StdAllocator@D@_impl@bnet@@@_impl@bnet@@@JsonSubString@bnet@@QEBAXAEAV?$FixedString@$0CAA@$0A@$0A@V?$StdAllocator@D@_impl@bnet@@@_impl@1@@Z",
+"bnet_StatusCodeToUslError": "?StatusCodeToUslError@bnet@@YA?AW4BNetError@1@HH@Z",
+"bnet_UgcConverter_ConvertContentArray": "?ConvertContentArray@UgcConverter@bnet@@SAXPEBVElementNode@2@_NAEAV?$FixedVector@VUgcContent@bnet@@$0BJ@$00V?$StdAllocator@VUgcContent@bnet@@@_impl@2@@_impl@2@AEAW4BNetError@2@AEAV?$FixedString@$0CAA@$0A@$0A@V?$StdAllocator@D@_impl@bnet@@@52@@Z",
+"detail_FixedString_Append_2": "?Append@?$FixedString@D$0CAA@$0A@$0A@V?$StdAllocator@D@_impl@bnet@@@_detail@_impl@bnet@@AEAAXPEBD_K@Z",
+"impl_Memory_s_allocator": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A",
+"impl_StringUtil_CodePointLength": "?CodePointLength@StringUtil@_impl@bnet@@SA_KPEB_W@Z",
+"impl_UniquePtrFactory_Create": "??$Create@V?$FixedVector@VUgcContent@bnet@@$0BJ@$00V?$StdAllocator@VUgcContent@bnet@@@_impl@2@@_impl@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@V?$FixedVector@VUgcContent@bnet@@$0BJ@$00V?$StdAllocator@VUgcContent@bnet@@@_impl@2@@_impl@bnet@@@2@PEAV?$FixedVector@VUgcContent@bnet@@$0BJ@$00V?$StdAllocator@VUgcContent@bnet@@@_impl@2@@12@@Z",
+"impl_UniquePtrFactory_StaticCast": "??$StaticCast@VBaseCallback@bnet@@V?$Callback@V?$UniquePtr@V?$FixedVector@VUgcContent@bnet@@$0BJ@$00V?$StdAllocator@VUgcContent@bnet@@@_impl@2@@_impl@bnet@@@bnet@@VHttpResponseInfo@2@@2@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VBaseCallback@bnet@@@2@$$QEAV?$UniquePtr@V?$Callback@V?$UniquePtr@V?$FixedVector@VUgcContent@bnet@@$0BJ@$00V?$StdAllocator@VUgcContent@bnet@@@_impl@2@@_impl@bnet@@@bnet@@VHttpResponseInfo@2@@bnet@@@2@@Z"
+},
+"3": {
 "??0?$HttpRequest@V?$Callback@V?$UniquePtr@V?$FixedVector@VUgcContent@bnet@f4m_14262e470@@$0BJ@$00V?$StdAllocator@VUgcContent@bnet@f4m_14262e470@@@_impl@23@@_impl@bnet@f4m_14262e470@@@bnet@f4m_14262e470@@VHttpResponseInfo@23@@bnet@f4m_14262e470@@@bnet@f4m_14262e470@@QEAA@IPEBX0IAEBUCbBase_14262e470@2@_N@Z": "??0?$HttpRequest@V?$Callback@V?$UniquePtr@V?$FixedVector@VUgcContent@bnet@@$0BJ@$00V?$StdAllocator@VUgcContent@bnet@@@_impl@2@@_impl@bnet@@@bnet@@VHttpResponseInfo@2@@bnet@@@bnet@@QEAA@W4BNetServer@1@AEBVGlobalInfo@1@PEBDW4HttpMethod@1@AEBV?$Callback@V?$UniquePtr@V?$FixedVector@VUgcContent@bnet@@$0BJ@$00V?$StdAllocator@VUgcContent@bnet@@@_impl@2@@_impl@bnet@@@bnet@@VHttpResponseInfo@2@@1@_N@Z",
 "??0?$HttpRequest@V?$Callback@V?$UniquePtr@V?$FixedVector@VUgcContent@bnet@f4m_14262e570@@$0BJ@$00V?$StdAllocator@VUgcContent@bnet@f4m_14262e570@@@_impl@23@@_impl@bnet@f4m_14262e570@@@bnet@f4m_14262e570@@VHttpResponseInfo@23@@bnet@f4m_14262e570@@@bnet@f4m_14262e570@@QEAA@IPEBX0IAEBUCbBase_14262e470@2@_N@Z": "??0?$HttpRequest@V?$Callback@V?$UniquePtr@V?$FixedVector@VUgcContent@bnet@@$0BJ@$00V?$StdAllocator@VUgcContent@bnet@@@_impl@2@@_impl@bnet@@@bnet@@VHttpResponseInfo@2@@bnet@@@bnet@@QEAA@W4BNetServer@1@AEBVGlobalInfo@1@PEBDW4HttpMethod@1@AEBV?$Callback@V?$UniquePtr@V?$FixedVector@VUgcContent@bnet@@$0BJ@$00V?$StdAllocator@VUgcContent@bnet@@@_impl@2@@_impl@bnet@@@bnet@@VHttpResponseInfo@2@@1@_N@Z",
 "??0UgcListContentRequest@bnet@f4m_14262e570@@QEAA@PEBX00AEBUCbBase_14262e470@2@@Z": "??0UgcListContentRequest@bnet@@QEAA@AEBVUser@1@AEBVGlobalInfo@1@PEBDAEBV?$Callback@V?$UniquePtr@V?$FixedVector@VUgcContent@bnet@@$0BJ@$00V?$StdAllocator@VUgcContent@bnet@@@_impl@2@@_impl@bnet@@@bnet@@VHttpResponseInfo@2@@1@@Z",
@@ -55,29 +79,5 @@
 "?std_vector_push_back@f4m_14262e470@@YAXPEAUSmallVec_14262e470@1@PEBQEBD@Z": "?push_back@?$vector@PEB_WV?$StdAllocator@PEB_W@_impl@bnet@@@std@@QEAAXAEBQEB_W@Z",
 "bnet_MediaTypes_APPLICATION_JSON": "?APPLICATION_JSON@MediaTypes@bnet@@2QB_WB",
 "op_delete": "??3@YAXPEAX@Z"
-},
-"2": {
-"?AddUserAgentHeader@HttpRequest_14262e7e0@f4m_14262e7e0@@QEAAXPEBX@Z": "?AddUserAgentHeader@?$HttpRequest@V?$Callback@V?$UniquePtr@V?$FixedVector@VUgcContent@bnet@@$0BJ@$00V?$StdAllocator@VUgcContent@bnet@@@_impl@2@@_impl@bnet@@@bnet@@VHttpResponseInfo@2@@bnet@@@bnet@@IEAAXAEBVGlobalInfo@2@@Z",
-"?HandleResponse_14262e8c0@BNetHandler_14262e8c0@f4m_14262e8c0@@QEAA?AV?$UniquePtr@VBaseCallback@bnet@f4m_14262e8c0@@@bnet@2@PEAUBNetHttpResponse_14262e8c0@2@@Z": "?ApplyResponse@UgcListContentRequest@bnet@@UEAA?AV?$UniquePtr@VBaseCallback@bnet@@@2@$$QEAVHttpResponse@2@@Z",
-"?OnHttpError@ReqHandler_14262ebd0@f4m_14262ebd0@@QEAAXPEAUHttpResp_14262ebd0@2@@Z": "?SetResponseInfo@?$HttpRequest@V?$Callback@V?$UniquePtr@V?$FixedVector@VUgcContent@bnet@@$0BJ@$00V?$StdAllocator@VUgcContent@bnet@@@_impl@2@@_impl@bnet@@@bnet@@VHttpResponseInfo@2@@bnet@@@bnet@@IEAAXAEBVHttpResponse@2@@Z",
-"?bnet_BaseHttpRequest_AddHeader@f4m_14262e7e0@@YAXPEAXAEBUNetString48_14262e7e0@1@AEBUNetString2000_14262e7e0@1@@Z": "??$AddHeader@V?$NetString@$0DA@$00$00@bnet@@V?$NetString@$0PNA@$00$00@2@@BaseHttpRequest@bnet@@QEAAX$$QEAV?$NetString@$0DA@$00$00@1@$$QEAV?$NetString@$0PNA@$00$00@1@@Z",
-"?bnet_MakeUserAgentValue@f4m_14262e7e0@@YA?AUNetString2000_14262e7e0@1@PEBX@Z": "??$MakeUserAgentValue@V?$NetString@$0PNA@$00$00@bnet@@@bnet@@YA?AV?$NetString@$0PNA@$00$00@0@AEBVGlobalInfo@0@@Z",
-"?detail_FixedString_Append@f4m_14262e7e0@@YAXPEAXPEB_W_K@Z": "?Append@?$FixedString@_W$0DA@$00$00V?$StdAllocator@_W@_impl@bnet@@@_detail@_impl@bnet@@AEAAXPEB_W_K@Z",
-"DAT_143050698": "??_C@_1BK@IJIAOGOP@?$AAX?$AA?9?$AAB?$AAN?$AAE?$AAT?$AA?9?$AAA?$AAg?$AAe?$AAn?$AAt?$AA?$AA@",
-"DAT_1465a34c0": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A+0x8",
-"bnet_ElementNode_GetNode": "?GetNode@ElementNode@bnet@@QEBA?AW4ErrorCode@12@PEBDPEAPEBV12@@Z",
-"bnet_HttpRequest_SetResponseInfo": "?SetResponseInfo@?$HttpRequest@V?$Callback@V?$UniquePtr@V?$FixedVector@VUgcContent@bnet@@$0BJ@$00V?$StdAllocator@VUgcContent@bnet@@@_impl@2@@_impl@bnet@@@bnet@@VHttpResponseInfo@2@@bnet@@@bnet@@IEAAXAEBVHttpResponse@2@@Z",
-"bnet_HttpResponse_GetCode": "?GetCode@HttpResponse@bnet@@QEBAHXZ",
-"bnet_HttpResponse_GetData": "?GetData@HttpResponse@bnet@@QEBAAEBVElementNode@2@XZ",
-"bnet_HttpResponse_GetErrorMessage": "?GetErrorMessage@HttpResponse@bnet@@QEBA?AVJsonSubString@2@XZ",
-"bnet_HttpResponse_HasError": "?HasError@HttpResponse@bnet@@QEBA_NXZ",
-"bnet_JsonSubString_CopyTo": "??$CopyTo@V?$FixedString@$0CAA@$0A@$0A@V?$StdAllocator@D@_impl@bnet@@@_impl@bnet@@@JsonSubString@bnet@@QEBAXAEAV?$FixedString@$0CAA@$0A@$0A@V?$StdAllocator@D@_impl@bnet@@@_impl@1@@Z",
-"bnet_StatusCodeToUslError": "?StatusCodeToUslError@bnet@@YA?AW4BNetError@1@HH@Z",
-"bnet_UgcConverter_ConvertContentArray": "?ConvertContentArray@UgcConverter@bnet@@SAXPEBVElementNode@2@_NAEAV?$FixedVector@VUgcContent@bnet@@$0BJ@$00V?$StdAllocator@VUgcContent@bnet@@@_impl@2@@_impl@2@AEAW4BNetError@2@AEAV?$FixedString@$0CAA@$0A@$0A@V?$StdAllocator@D@_impl@bnet@@@52@@Z",
-"detail_FixedString_Append_2": "?Append@?$FixedString@D$0CAA@$0A@$0A@V?$StdAllocator@D@_impl@bnet@@@_detail@_impl@bnet@@AEAAXPEBD_K@Z",
-"impl_Memory_s_allocator": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A",
-"impl_StringUtil_CodePointLength": "?CodePointLength@StringUtil@_impl@bnet@@SA_KPEB_W@Z",
-"impl_UniquePtrFactory_Create": "??$Create@V?$FixedVector@VUgcContent@bnet@@$0BJ@$00V?$StdAllocator@VUgcContent@bnet@@@_impl@2@@_impl@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@V?$FixedVector@VUgcContent@bnet@@$0BJ@$00V?$StdAllocator@VUgcContent@bnet@@@_impl@2@@_impl@bnet@@@2@PEAV?$FixedVector@VUgcContent@bnet@@$0BJ@$00V?$StdAllocator@VUgcContent@bnet@@@_impl@2@@12@@Z",
-"impl_UniquePtrFactory_StaticCast": "??$StaticCast@VBaseCallback@bnet@@V?$Callback@V?$UniquePtr@V?$FixedVector@VUgcContent@bnet@@$0BJ@$00V?$StdAllocator@VUgcContent@bnet@@@_impl@2@@_impl@bnet@@@bnet@@VHttpResponseInfo@2@@2@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VBaseCallback@bnet@@@2@$$QEAV?$UniquePtr@V?$Callback@V?$UniquePtr@V?$FixedVector@VUgcContent@bnet@@$0BJ@$00V?$StdAllocator@VUgcContent@bnet@@@_impl@2@@_impl@bnet@@@bnet@@VHttpResponseInfo@2@@bnet@@@2@@Z"
 }
 }

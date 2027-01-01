@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "??0BSVirtualPathingNode@f4m_1424fb620@@QEAA@AEBVBSPathingLocation@1@AEBV?$BSTSmartPointer@VBSPathingDoor@f4m_1424fb620@@H@1@@Z": "??0BSVirtualPathingNode@@QEAA@AEBVBSPathingLocation@@AEBV?$BSTSmartPointer@VBSPathingDoor@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
 "?BSPathingLocation_Read@f4m_1424fb840@@YAXPEAX0@Z": "?Read@BSPathingLocation@@QEAAXAEAVBSPathingStreamRead@@@Z",
 "?BSPathingLocation_ResolveNavMeshInfo@f4m_1424fb990@@YA_NPEAX@Z": "?ResolveNavMeshInfo@BSPathingLocation@@QEAA_NXZ",

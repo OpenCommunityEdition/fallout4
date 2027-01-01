@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?BSInputDevice_LoadButtonInfoFromStream@f4m_141b32360@@YAXPEAXPEAUStream@1@@Z": "?LoadButtonInfoFromStream@BSInputDevice@@IEAA_NAEAVNiBinaryStream@@@Z",
 "?BSMouseDevice_ctor@f4m_141b32360@@YAPEAUBSMouseDevice@1@PEIAU21@@Z": "??0BSMouseDevice@@QEAA@XZ",
 "?BSMouseDevice_scalar_deleting_destructor@f4m_141b323e0@@YAPEAUObj@1@PEAU21@I@Z": "??_EBSMouseDevice@@UEAAPEAXI@Z",

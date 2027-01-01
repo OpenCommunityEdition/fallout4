@@ -1,0 +1,1216 @@
+#include "f4_common.h"
+#include "BSTArray.h"
+#include "BSSpinLock.h"
+#include <new>
+#include <xmmintrin.h>
+#include "BSScrapArray.h"
+#include "TESForm.h"
+#include <string.h>
+#include "NiPoint3.h"
+#include <intrin.h>
+
+// @f4 0x140e257d0
+// Modifiers::Modifiers   actorvaluestorage.cpp:31
+namespace f4m_140e257e0 {
+void** Modifiers_ctor(void** apThis)
+{
+	apThis[0] = 0;
+	*reinterpret_cast<int*>(apThis + 1) = 0;
+	return apThis;
+}
+}   // namespace f4m_140e257e0
+
+// @f4 0x140e257f0
+// Modifiers::Modifiers   actorvaluestorage.cpp:38
+namespace f4m_140e25800 {
+uint32_t *Modifiers_ctor_2(uint32_t *destination, const uint32_t *source) {
+  destination[0] = source[0];
+  destination[1] = source[1];
+  destination[2] = source[2];
+  return destination;
+}
+}   // namespace f4m_140e25800
+
+// @f4 0x140e25810
+// Modifiers::operator=   actorvaluestorage.cpp:47
+namespace f4m_140e25820 {
+struct TargetStruct
+{
+    uint32_t unk00;
+    uint32_t unk04;
+    uint32_t unk08;
+};
+
+extern "C" TargetStruct* Modifiers_op_assign(TargetStruct* dest, TargetStruct* src)
+{
+    dest->unk00 = src->unk00;
+    dest->unk04 = src->unk04;
+    dest->unk08 = src->unk08;
+
+    return dest;
+}
+}   // namespace f4m_140e25820
+
+// @f4 0x140e25870
+// Modifiers::GetSum   actorvaluestorage.cpp:67
+namespace f4m_140e25880 {
+// src: reasoned - sums the first three scalar float components in order.
+float SumThreeFloatComponents(const float* values)
+{
+    __m128 sum = _mm_load_ss(values);
+    sum = _mm_add_ss(sum, _mm_load_ss(values + 1));
+    sum = _mm_add_ss(sum, _mm_load_ss(values + 2));
+    return _mm_cvtss_f32(sum);
+}
+}   // namespace f4m_140e25880
+
+// @f4 0x140e258c0
+// Modifiers::SaveGame   actorvaluestorage.cpp:91
+namespace f4m_140e258d0 {
+// addr: 0x140e258d0
+// src: public symbol name, PC_PDB_2019 0x140e258d0 Modifiers::SaveGame
+
+class BGSSaveGameBuffer_140e258d0
+{
+public:
+    virtual ~BGSSaveGameBuffer_140e258d0();
+
+    template <class T>
+    void Put(T aValue, unsigned int auiSize)
+    {
+        unsigned int uiNewPosition = iBufferPosition + auiSize;
+        if (uiNewPosition > iBufferSize)
+            BGSSaveGameBuffer_ExpandBuffer(uiNewPosition);
+        *reinterpret_cast<T*>(pBuffer + iBufferPosition) = aValue;
+        iBufferPosition = uiNewPosition;
+    }
+
+    void SaveData(const void* apData, unsigned int auiSize, unsigned int auiType, unsigned int auiMeta)
+    {
+        switch (auiSize)
+        {
+        case 1:
+            Put(*static_cast<const unsigned char*>(apData), auiSize);
+            break;
+        case 2:
+            Put(*static_cast<const unsigned short*>(apData), auiSize);
+            break;
+        case 4:
+            Put(*static_cast<const unsigned int*>(apData), auiSize);
+            break;
+        default:
+            FUN_140d09d10(apData, auiSize, auiType, auiMeta);
+            break;
+        }
+    }
+
+    void SaveData(const float* apData, unsigned int auiSize, unsigned int auiType, unsigned int auiMeta)
+    {
+        if (auiSize == 4)
+            Put(*apData, auiSize);
+        else
+            FUN_140d09d10(apData, auiSize, auiType, auiMeta);
+    }
+
+    void FUN_140d09d10(const void* apData, unsigned int auiSize, unsigned int auiType, unsigned int auiMeta);   // SaveDataEndian
+
+protected:
+    void BGSSaveGameBuffer_ExpandBuffer(unsigned int auiNewSize);   // ExpandBuffer
+
+    char* pBuffer;
+    unsigned int iBufferSize;
+    unsigned int iBufferPosition;
+};
+
+class Modifiers_140e258d0
+{
+public:
+    void Modifiers_SaveGame(BGSSaveGameBuffer_140e258d0* apSaveGameBuffer);
+
+    float fModifiers[3];
+};
+
+// Writes the modifier count followed by each modifier value.
+void Modifiers_140e258d0::Modifiers_SaveGame(BGSSaveGameBuffer_140e258d0* apSaveGameBuffer)
+{
+    unsigned int icount = 3;
+    apSaveGameBuffer->SaveData(&icount, sizeof(icount), 1, 0);
+    for (unsigned int i = 0; i < 3; ++i)
+        apSaveGameBuffer->SaveData(&fModifiers[i], sizeof(float), 1, 0);
+}
+}   // namespace f4m_140e258d0
+
+// @f4 0x140e25970
+// Modifiers::LoadGame   actorvaluestorage.cpp:101
+namespace f4m_140e25980 {
+// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
+class BGSLoadGameBuffer {
+public:
+    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiEndianSize);
+};
+
+// A save game being read, form by form.  src: PC_PDB_2019 BGSLoadFormBuffer
+class BGSLoadFormBuffer : public BGSLoadGameBuffer {
+};
+
+// The three actor value modifiers.  src: PC_PDB_2019 Modifiers
+class Modifiers {
+public:
+    void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+
+    float fModifiers[3];
+};
+
+// Reads the saved modifiers; any the save does not hold are cleared.  src: PC_PDB_2019 0x140e25980
+void Modifiers::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    uint32_t icount = 0;
+    apLoadGameBuffer->LoadDataEndian(&icount, sizeof(icount), sizeof(icount));
+    for (uint32_t i = 0; i < 3; ++i) {
+        if (i < icount) {
+            apLoadGameBuffer->LoadDataEndian(&fModifiers[i], sizeof(fModifiers[i]), sizeof(fModifiers[i]));
+        } else {
+            fModifiers[i] = 0.0f;
+        }
+    }
+}
+}   // namespace f4m_140e25980
+
+// @f4 0x140e25a00
+// Modifiers::Revert   actorvaluestorage.cpp:116
+namespace f4m_140e25a10 {
+struct Self140e25a10 {
+    void* f00;
+    int f08;
+};
+
+// src: reasoned — clears a pointer and an int field
+void Modifiers_Revert(Self140e25a10* self)
+{
+    self->f00 = 0;
+    self->f08 = 0;
+}
+}   // namespace f4m_140e25a10
+
+// @f4 0x140e25a10
+// ActorValueStorage::ActorValueStorage   actorvaluestorage.cpp:149
+namespace f4m_140e25a20 {
+extern "C" void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
+extern "C" void BSTArrayBase_ctor(BSTArrayBase* array);
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray {
+public:
+    BSTArray()
+    {
+        BSTArrayHeapAllocator_ctor(&allocator);
+        BSTArrayBase_ctor(&arrayBase);
+    }
+
+private:
+    Allocator allocator;
+    BSTArrayBase arrayBase;
+};
+
+class BSReadWriteLock {
+public:
+    BSReadWriteLock();
+
+private:
+    uint32_t writerThread;
+    volatile uint32_t lockState;
+};
+
+struct Modifiers {
+    float permanent;
+    float temporary;
+    float damage;
+};
+
+template <class Value>
+struct ActorValueEntry {
+    uint32_t formID;
+    Value value;
+};
+
+class ActorValueStorage {
+public:
+    ActorValueStorage();
+
+private:
+    BSTArray<ActorValueEntry<float> > baseValues;
+    BSTArray<ActorValueEntry<Modifiers> > modifiers;
+    BSReadWriteLock lock;
+};
+
+// src: PC_PDB_2019 0x140e25a20
+ActorValueStorage::ActorValueStorage() : lock(BSReadWriteLock()) {}
+}   // namespace f4m_140e25a20
+
+// @f4 0x140e25a60
+// ActorValueStorage::~ActorValueStorage   actorvaluestorage.cpp:154
+namespace f4m_140e25a70 {
+extern void ActorValueStorage_ClearData(void);
+extern void BSTArrayBase_dtor(uint64_t);
+extern void BSTArrayHeapAllocator_Deallocate(uint64_t);
+extern void BSTArrayHeapAllocator_dtor(uint64_t);
+
+void ActorValueStorage_dtor(int64_t *argument1)
+{
+  ActorValueStorage_ClearData();
+  if (argument1[3] != 0) {
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1 + 3));
+    *(uint32_t *)(argument1 + 5) = 0;
+  }
+  BSTArrayBase_dtor((uint64_t)(argument1 + 5));
+  BSTArrayHeapAllocator_dtor((uint64_t)(argument1 + 3));
+  if (*argument1 != 0) {
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
+    *(uint32_t *)(argument1 + 2) = 0;
+  }
+  BSTArrayBase_dtor((uint64_t)(argument1 + 2));
+  BSTArrayHeapAllocator_dtor((uint64_t)(argument1));
+  return;
+}
+}   // namespace f4m_140e25a70
+
+// @f4 0x140e25ae0
+// ActorValueStorage::IsEmpty   actorvaluestorage.cpp:143
+namespace f4m_140e25af0 {
+struct TargetStruct
+{
+    uint8_t unk00[0x10];
+    uint32_t unk10;
+    uint8_t unk14[0x14];
+    uint32_t unk28;
+};
+
+extern "C" bool ActorValueStorage_IsEmpty(TargetStruct* self)
+{
+    if (self->unk10 == 0)
+    {
+        if (self->unk28 == 0)
+        {
+            return true;
+        }
+    }
+    return false;
+}
+}   // namespace f4m_140e25af0
+
+// @f4 0x140e25b00
+// ActorValueStorage::GetBaseActorValue   actorvaluestorage.cpp:161
+namespace f4m_140e25b10 {
+struct BSReadWriteLock {
+    void LockForRead();
+    void UnlockRead();
+    uint32_t owner;
+    volatile long count;
+};
+struct BSAutoReadLock {
+    BSAutoReadLock(BSReadWriteLock& l) : p(&l) { p->LockForRead(); }
+    ~BSAutoReadLock() { if (p) p->UnlockRead(); }
+    BSReadWriteLock* p;
+};
+struct AVTuple { uint32_t key; float value; };
+struct AVIter { AVTuple* p; AVIter(AVTuple* q) : p(q) {} bool operator!=(const AVIter& o) const { return p != o.p; } AVIter& operator++() { ++p; return *this; } AVTuple& operator*() const { return *p; } };
+struct AVArr : BSTArrayHeapAllocator, BSTArrayBase {
+    AVIter begin() const { return AVIter(!size ? 0 : (AVTuple*)data); }
+    AVIter end() const { return AVIter(!size ? 0 : (AVTuple*)data + size); }
+};
+struct ModArr : BSTArrayHeapAllocator, BSTArrayBase {};
+class ActorValueInfo {
+public:
+    char pad[0x14];
+    uint32_t formID;
+    char pad2[0x184 - 0x18];
+    float fDefaultValue;
+};
+class ActorValueStorage {
+public:
+    AVArr BaseValuesA;
+    ModArr ModifiersA;
+    mutable BSReadWriteLock AVLock;
+    float GetBaseActorValue(const ActorValueInfo& arInfo) const;
+};
+// src: PC_PDB_2019 0x140e25b10
+float ActorValueStorage::GetBaseActorValue(const ActorValueInfo& arInfo) const
+{
+    BSAutoReadLock lock(AVLock);
+    float result = arInfo.fDefaultValue;
+    for (auto& t : BaseValuesA) {
+        if (t.key == arInfo.formID) { result = t.value; break; }
+    }
+    return result;
+}
+}   // namespace f4m_140e25b10
+
+// @f4 0x140e25b90
+// ActorValueStorage::GetBaseValueAt   actorvaluestorage.cpp:330
+namespace f4m_140e25ba0 {
+// addr: 0x140e25ba0
+// src: public symbol PC_PDB_2019 0x140e25ba0
+// ActorValueStorage::GetBaseValueAt(arInfo, arResult)
+
+class BSReadWriteLock_140e25ba0;
+
+// BSReadWriteLock::LockForRead, UnlockRead
+extern void BSReadWriteLock_LockForRead(BSReadWriteLock_140e25ba0* self);
+extern void BSReadWriteLock_UnlockRead(BSReadWriteLock_140e25ba0* self);
+
+class BSReadWriteLock_140e25ba0
+{
+public:
+    void LockForRead() { BSReadWriteLock_LockForRead(this); }
+    void UnlockRead() { BSReadWriteLock_UnlockRead(this); }
+};
+
+struct BSAutoReadLock_140e25ba0
+{
+    BSReadWriteLock_140e25ba0* pLock;
+    BSAutoReadLock_140e25ba0(BSReadWriteLock_140e25ba0& l) : pLock(&l) { pLock->LockForRead(); }
+    ~BSAutoReadLock_140e25ba0() { if (pLock) pLock->UnlockRead(); }
+};
+
+struct ActorValueInfo_140e25ba0
+{
+    char pad[0x14];
+    unsigned int formID;
+};
+
+struct BaseValue_140e25ba0
+{
+    unsigned int key;
+    float value;
+};
+
+struct BaseValueIter_140e25ba0
+{
+    BaseValue_140e25ba0* p;
+
+    BaseValueIter_140e25ba0() : p(0) {}
+    bool operator!=(BaseValueIter_140e25ba0 o) const { return p != o.p; }
+    BaseValueIter_140e25ba0& operator++() { ++p; return *this; }
+    BaseValue_140e25ba0* operator->() const { return p; }
+};
+
+struct BaseValueArray_140e25ba0
+{
+    BaseValue_140e25ba0* data;
+    unsigned int capacity;
+    unsigned int pad;
+    unsigned int size;
+
+    BaseValueIter_140e25ba0 begin()
+    {
+        BaseValueIter_140e25ba0 r;
+        if (size) r.p = data;
+        return r;
+    }
+    BaseValueIter_140e25ba0 end()
+    {
+        BaseValueIter_140e25ba0 r;
+        if (size) r.p = data + size;
+        return r;
+    }
+};
+
+struct ActorValueStorage_140e25ba0
+{
+    BaseValueArray_140e25ba0 baseValues;
+    char pad[0x30 - 0x18];
+    BSReadWriteLock_140e25ba0 AVLock;
+
+    bool ActorValueStorage_GetBaseValueAt(const ActorValueInfo_140e25ba0& arInfo, float& arResult);
+};
+
+bool ActorValueStorage_140e25ba0::ActorValueStorage_GetBaseValueAt(const ActorValueInfo_140e25ba0& arInfo, float& arResult)
+{
+    BSAutoReadLock_140e25ba0 guard(AVLock);
+    bool found = false;
+    BaseValueIter_140e25ba0 it = baseValues.begin();
+    BaseValueIter_140e25ba0 end = baseValues.end();
+    for (; it != end; ++it)
+    {
+        if (it->key == arInfo.formID)
+        {
+            arResult = it->value;
+            found = true;
+            break;
+        }
+    }
+    return found;
+}
+}   // namespace f4m_140e25ba0
+
+// @f4 0x140e25eb0
+// ActorValueStorage::GetModifiers   actorvaluestorage.cpp:179
+namespace f4m_140e25ec0 {
+struct BSReadWriteLock140e25ec0 {
+    uint8_t data[8];
+};
+
+void BSReadWriteLock_LockForRead(BSReadWriteLock140e25ec0* lock) throw();
+void BSReadWriteLock_UnlockRead(BSReadWriteLock140e25ec0* lock) throw();
+
+struct ReadLockGuard140e25ec0 {
+    BSReadWriteLock140e25ec0* lock;
+    ReadLockGuard140e25ec0(BSReadWriteLock140e25ec0* target) : lock(target) { BSReadWriteLock_LockForRead(lock); }
+    ~ReadLockGuard140e25ec0()
+    {
+        if (lock)
+            BSReadWriteLock_UnlockRead(lock);
+    }
+};
+
+struct Modifiers {
+    float fModifiers[3];
+};
+
+struct ModifierEntry140e25ec0 {
+    uint32_t avCode;
+    Modifiers modifiers;
+};
+
+struct ModifierArray140e25ec0 {
+    ModifierEntry140e25ec0* entries;
+    uint32_t capacity;
+    uint32_t pad24;
+    uint32_t count;
+    uint8_t pad2C[4];
+
+    inline ModifierEntry140e25ec0* Begin() const { return !count ? 0 : entries; }
+    inline ModifierEntry140e25ec0* End() const { return !count ? 0 : entries + count; }
+};
+
+struct ActorValueInfo140e25ec0 {
+    uint8_t pad00[0x14];
+    uint32_t avCode;
+};
+
+class ActorValueStorage {
+public:
+    uint8_t pad00[0x18];
+    ModifierArray140e25ec0 ModifiersA;
+    BSReadWriteLock140e25ec0 AVLock;
+
+    Modifiers const* GetModifiers(ActorValueInfo140e25ec0 const& arInfo) const;
+};
+
+// src: PC_PDB_2019 0x140e25ec0
+Modifiers const* ActorValueStorage::GetModifiers(ActorValueInfo140e25ec0 const& arInfo) const
+{
+    ReadLockGuard140e25ec0 guard(const_cast<BSReadWriteLock140e25ec0*>(&AVLock));
+    ModifierEntry140e25ec0* it = ModifiersA.Begin();
+    ModifierEntry140e25ec0* end = ModifiersA.End();
+    for (; it != end; ++it) {
+        if (it->avCode == arInfo.avCode)
+            return &it->modifiers;
+    }
+    return 0;
+}
+}   // namespace f4m_140e25ec0
+
+// @f4 0x140e26090
+// ActorValueStorage::DeleteModifiers   actorvaluestorage.cpp:225
+namespace f4m_140e260a0 {
+// src: modding community (lock type)
+struct BSReadWriteLock {
+    __declspec(nothrow) void UnlockWrite();
+
+    uint32_t owningThread;
+    uint32_t lockState;
+};
+
+__declspec(nothrow) void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
+
+// src: reasoned name (a scoped write lock)
+class WriteLockGuard {
+public:
+    __declspec(nothrow) explicit WriteLockGuard(BSReadWriteLock* lock) : lock(lock)
+    {
+        BSReadWriteLock_LockForWrite(lock);
+    }
+
+    __declspec(nothrow) ~WriteLockGuard()
+    {
+        if (lock) {
+            lock->UnlockWrite();
+        }
+    }
+
+private:
+    BSReadWriteLock* lock;
+};
+
+// src: reasoned name (the thread's active allocation context)
+extern __declspec(thread) uint32_t etMemContextS;
+
+// src: reasoned name (restores the thread's allocation context)
+class ScopedMemoryContext {
+public:
+    __declspec(nothrow) explicit ScopedMemoryContext(uint32_t context)
+        : previousContext(etMemContextS)
+    {
+        etMemContextS = context;
+    }
+
+    __declspec(nothrow) ~ScopedMemoryContext()
+    {
+        etMemContextS = previousContext;
+    }
+
+private:
+    uint32_t previousContext;
+};
+
+// src: modding community (form ID layout)
+struct TESForm {
+    void* unk00;
+    void* sourceFiles;
+    uint32_t formFlags;
+    uint32_t formID;
+};
+
+// src: reasoned name (a record keyed by form ID)
+struct FormEntry {
+    uint32_t formID;
+    uint32_t unk04;
+    void* unk08;
+};
+
+// src: reasoned name (the heap array of form records)
+class FormEntryArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+public:
+    class Iterator {
+    public:
+        __declspec(nothrow) Iterator(FormEntry* entry) : entry(entry) {}
+        __declspec(nothrow) ~Iterator() {}
+
+        __declspec(nothrow) bool operator!=(Iterator other) const
+        {
+            return entry != other.entry;
+        }
+
+        __declspec(nothrow) FormEntry* operator->() const { return entry; }
+        __declspec(nothrow) void operator++() { ++entry; }
+
+        FormEntry* entry;
+    };
+
+    __declspec(nothrow) FormEntry* begin(uint32_t& count)
+    {
+        count = size;
+        if (!count) {
+            return 0;
+        }
+        return static_cast<FormEntry*>(data);
+    }
+
+    __declspec(nothrow) FormEntry* end(uint32_t count)
+    {
+        if (!count) {
+            return 0;
+        }
+        return static_cast<FormEntry*>(data) + count;
+    }
+
+    __declspec(nothrow) bool hasNext(const Iterator* position, uint32_t count)
+    {
+        return position && *position != Iterator(end(count));
+    }
+
+    __declspec(nothrow) FormEntry* erase(FormEntry* position, uint32_t& remaining)
+    {
+        FormEntry* entries = static_cast<FormEntry*>(data);
+        const uint32_t index = static_cast<uint32_t>(position - entries);
+        if (remaining == 1) {
+            if (entries) {
+                static_cast<BSTArrayBase&>(*this).size = 0;
+                remaining = size;
+                return 0;
+            }
+        } else {
+            MoveItems(entries, index, index + 1, remaining - index - 1, sizeof(FormEntry));
+            --size;
+        }
+        remaining = size;
+        if (!remaining) {
+            return 0;
+        }
+        return static_cast<FormEntry*>(data) + index;
+    }
+};
+
+// src: reasoned name (the write lock protects the record arrays)
+class FormEntryCollection {
+public:
+    void ActorValueStorage_DeleteModifiers(const TESForm* form);
+
+private:
+    FormEntryArray otherEntries;
+    FormEntryArray entries;
+    BSReadWriteLock lock;
+};
+
+// src: reasoned behavior (erase every entry with the form's ID)
+void FormEntryCollection::ActorValueStorage_DeleteModifiers(const TESForm* form)
+{
+    WriteLockGuard guard(&lock);
+    ScopedMemoryContext memoryGuard(101);
+    uint32_t remaining;
+    for (FormEntryArray::Iterator entry(entries.begin(remaining)); entries.hasNext(&entry, remaining);) {
+        if (entry->formID == form->formID) {
+            entry.entry = entries.erase(entry.entry, remaining);
+        } else {
+            ++entry;
+        }
+    }
+}
+}   // namespace f4m_140e260a0
+
+// @f4 0x140e26390
+// ActorValueStorage::LoadGame   actorvaluestorage.cpp:312
+namespace f4m_140e263a0 {
+// The per-thread heap lock flag (TLS offset 0x9c0).  src: reasoned name
+extern "C" __declspec(thread) int32_t etMemContextS;
+
+extern "C" void BSReadWriteLock_LockForWrite(void* lock);
+extern "C" void LoadActorValueData(void* context, void* object);
+extern "C" void LoadActorValueData_2(void* context, void* array);
+
+// The engine's read/write lock.  src: modding community
+struct BSReadWriteLock
+{
+    uint32_t m_uOwningThread;  // 0x00
+    uint32_t m_uLockCount;     // 0x04
+
+    void UnlockWrite();
+};
+
+// The object the write session touches.  src: reasoned name
+struct CacheObject
+{
+    uint8_t m_auGap00[0x18];
+    uint64_t m_uField18;       // 0x18
+    uint8_t m_auGap20[0x10];
+    BSReadWriteLock m_kLock;   // 0x30
+};
+
+// Saves and restores the thread heap flag.  src: reasoned name
+struct ThreadFlagGuard
+{
+    int32_t m_uSaved;
+
+    explicit ThreadFlagGuard(int32_t value) throw() : m_uSaved(etMemContextS)
+    {
+        etMemContextS = value;
+    }
+    ~ThreadFlagGuard() throw() { etMemContextS = m_uSaved; }
+};
+
+// Holds the write lock for the scope.  src: reasoned name
+struct WriteLockGuard
+{
+    BSReadWriteLock* m_pLock;
+
+    explicit WriteLockGuard(BSReadWriteLock* lock) throw() : m_pLock(lock)
+    {
+        BSReadWriteLock_LockForWrite(lock);
+    }
+    ~WriteLockGuard() throw()
+    {
+        if (m_pLock)
+            m_pLock->UnlockWrite();
+    }
+};
+
+// src: reasoned name — rebuilds a cache under the write lock.
+void ActorValueStorage_LoadGame(CacheObject* self, void* context)
+{
+    ThreadFlagGuard flag(0x65);
+    WriteLockGuard lock(&self->m_kLock);
+
+    LoadActorValueData(context, self);
+    LoadActorValueData_2(context, &self->m_uField18);
+}
+}   // namespace f4m_140e263a0
+
+// @f4 0x140e26430
+// ActorValueStorage::Revert   actorvaluestorage.cpp:321
+namespace f4m_140e26440 {
+void ActorValueStorage_ClearData();
+
+void ActorValueStorage_Revert(void)
+{
+    ActorValueStorage_ClearData();
+    return;
+}
+}   // namespace f4m_140e26440
+
+// @f4 0x140e26440
+// ActorValueStorage::CopyFrom   actorvaluestorage.cpp:387
+namespace f4m_140e26450 {
+// The write lock held while the two arrays are replaced.
+struct BSReadWriteLock {
+    void UnlockWrite();
+};
+
+void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);   // acquire write lock
+void ActorValueStorage_ClearData(void* target);            // release the target's arrays
+void BSTArray_CopyTo(const void* source, void* target);
+void BSTArray_CopyTo_2(const void* sourceArray, void* targetArray);
+
+// Keeps the lock pointer for the duration of the replacement.
+struct LockRef {
+    BSReadWriteLock* lock;
+};
+
+class SomeClass {
+public:
+    // src: reasoned name - copies both arrays under the write lock.
+    void CopyArraysLocked(const SomeClass& other);
+
+private:
+    // First array (elements of eight bytes).
+    void* array1Data;             // +0x00
+    uint32_t array1Capacity;      // +0x08
+    uint32_t array1Size;          // +0x0c
+    uint32_t array1Unused10;      // +0x10
+    uint32_t array1Unused14;      // +0x14
+    // Second array (elements of sixteen bytes).
+    void* array2Data;             // +0x18
+    uint32_t array2Capacity;      // +0x20
+    uint32_t array2Size;          // +0x24
+    uint32_t array2Unused28;      // +0x28
+    uint32_t array2Unused2c;      // +0x2c
+    BSReadWriteLock lock;         // +0x30
+};
+
+void SomeClass::CopyArraysLocked(const SomeClass& other) {
+    LockRef guard = {&this->lock};
+    BSReadWriteLock_LockForWrite(guard.lock);
+    ActorValueStorage_ClearData(this);
+    BSTArray_CopyTo(&other, this);
+    BSTArray_CopyTo_2(&other.array2Data, &this->array2Data);
+    if (guard.lock) {
+        guard.lock->UnlockWrite();
+    }
+}
+}   // namespace f4m_140e26450
+
+// @f4 0x140e267b0
+// <lambda_c51f23734ea408a9240c0919ff65dd08>::operator()   bsqueuedresourcecollection.h:216
+namespace f4m_140e267c0 {
+extern unsigned char* DAT_1438ccfd8;
+void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_c51f2373_op_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace f4m_140e267c0
+
+// @f4 0x140e26840
+// <lambda_40c5c1bc54a0669a6cf180f0fea251e5>::operator()   bsqueuedresourcecollection.h:251
+namespace f4m_140e26850 {
+// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
+extern unsigned char* DAT_1438ccfd8;
+extern void BSResource_EntryDB_Force(void* database, void** handle);
+
+bool lambda_40c5c1bc_op_call(void*, void** handle)
+{
+    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
+    return true;
+}
+}   // namespace f4m_140e26850
+
+// @f4 0x140e26860
+// <lambda_40c5c1bc54a0669a6cf180f0fea251e5>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
+namespace f4m_140e26870 {
+extern void* DAT_1438ccfd8;
+void BSResource_EntryDB_Force(void* apManager, void* apArg);
+
+bool lambda_40c5c1bc(void* apArg)
+{
+	BSResource_EntryDB_Force(DAT_1438ccfd8, apArg);
+	return true;
+}
+}   // namespace f4m_140e26870
+
+// @f4 0x140e26900
+// AllocateSufficient<BSTTuple<unsigned int,float>,BSTArrayHeapAllocator>   bstarrayalg.h:162
+namespace f4m_140e26910 {
+struct ArrayEntry;
+struct AllocatorOperations;
+
+struct EntryStorage
+{
+    ArrayEntry** entries;
+    uint32_t capacity;
+};
+
+struct EntryArray : EntryStorage
+{
+    uint32_t size;
+};
+
+struct ArrayAllocator
+{
+    const AllocatorOperations* operations;
+    EntryStorage* storage;
+};
+
+extern const AllocatorOperations DAT_142c4a948;
+bool BSTArrayBase_SetAllocSize(uint32_t* size, ArrayAllocator* allocator, uint32_t capacity,
+                   uint32_t required, uint32_t elementSize);
+
+void AllocateSufficient_f(EntryArray* array, uint32_t additionalCount)
+{
+    const uint32_t required = array->size + additionalCount;
+    const uint32_t capacity = array->capacity;
+    if (required > capacity)
+    {
+        ArrayAllocator allocator = { &DAT_142c4a948, array };
+        BSTArrayBase_SetAllocSize(&array->size, &allocator, capacity, required, sizeof(ArrayEntry*));
+    }
+}
+}   // namespace f4m_140e26910
+
+// @f4 0x140e26940
+// AllocateSufficient<BSTTuple<unsigned int,Modifiers>,BSTArrayHeapAllocator>   bstarrayalg.h:162
+namespace f4m_140e26950 {
+// The same machine code as AllocateSufficient<BSTTuple<bhkCollisionQueryResultHandle,float>,BSTArrayHeapAllocator>(BSTArray<BSTTuple<bhkCollisionQueryResultHandle,float>,BSTArrayHeapAllocator>&,uint) (0x1410146f0); the declarations below are named after that copy's types.
+
+struct BSTTupleBhkCollisionQueryResultHandleFloat;  // BSTTuple<bhkCollisionQueryResultHandle,float>
+// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
+void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
+
+// BSTArray<BSTTuple<bhkCollisionQueryResultHandle,float>, BSTArrayHeapAllocator>
+struct BSTTupleBhkCollisionQueryResultHandleFloatArray : BSTArrayHeapAllocator, BSTArrayBase {
+    
+};
+
+// Grows the block so that count more items fit.  src: modding community (Buffout 4 PDB)
+void AllocateSufficient_2(BSTTupleBhkCollisionQueryResultHandleFloatArray& array, uint32_t count)
+{
+    uint32_t needed = array.size + count;
+    if (needed > array.capacity) {
+        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array);
+        BSTArrayBase_SetAllocSize(array, allocator, array.capacity, needed, 16  /* sizeof(BSTTuple<bhkCollisionQueryResultHandle,float>) */);
+    }
+}
+}   // namespace f4m_140e26950
+
+// @f4 0x140e26c20
+// BSTArray<BSTTuple<unsigned int,Modifiers>,BSTArrayHeapAllocator>::ConstructItems<BSTTuple<unsigned int,Modifiers> const &>   bstarray.inl:1352
+namespace f4m_140e26c30 {
+struct Modifiers {
+    float fModifiers[3];
+    Modifiers(const Modifiers& rhs) {
+        fModifiers[0] = rhs.fModifiers[0];
+        fModifiers[1] = rhs.fModifiers[1];
+        fModifiers[2] = rhs.fModifiers[2];
+    }
+};
+
+template<class First, class Second>
+struct BSTTuple {
+    First first;
+    Second second;
+    BSTTuple(const BSTTuple& rhs) : first(rhs.first), second(rhs.second) {}
+};
+
+typedef BSTTuple<unsigned, Modifiers> Entry;
+
+template<class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+    template<class P0>
+    void ConstructItems(unsigned, unsigned, P0);
+};
+
+template<> template<>
+// src: PC_PDB_2019 0x140e26c30
+void BSTArray<Entry, BSTArrayHeapAllocator>::ConstructItems<const Entry&>(
+    unsigned aiStartIndex, unsigned aiCount, const Entry& aP0)
+{
+    Entry* next = static_cast<Entry*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++next)
+        new (next) Entry(aP0);
+}
+}   // namespace f4m_140e26c30
+
+// @f4 0x140e26ed0
+// BSTArray<BSTTuple<unsigned int,Modifiers>,BSTArrayHeapAllocator>::CopyTo<BSTTuple<unsigned int,Modifiers>,BSTArrayHeapAllocator>   bstarray.inl:166
+namespace f4m_140e26ee0 {
+struct Modifiers
+{
+    Modifiers& operator=(const Modifiers& arSource)
+    {
+        fA = arSource.fA;
+        fB = arSource.fB;
+        fC = arSource.fC;
+        return *this;
+    }
+
+    float fA;
+    float fB;
+    float fC;
+};
+
+template <class T1, class T2>
+struct BSTTuple
+{
+    BSTTuple& operator=(const BSTTuple& arSource)
+    {
+        if (&arSource != this) {
+            first = arSource.first;
+            second = arSource.second;
+        }
+        return *this;
+    }
+
+    T1 first;
+    T2 second;
+};
+
+typedef BSTTuple<unsigned int, Modifiers> ModifierTuple_140e26ee0;
+
+struct BSTTupleUintModifiers;
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    struct const_iterator {
+        const_iterator(const T* apCurrent) : pCurrent(apCurrent) {}
+        const T& operator*() const { return *pCurrent; }
+        const_iterator& operator++()
+        {
+            ++pCurrent;
+            return *this;
+        }
+        bool operator!=(const const_iterator& arOther) const { return pCurrent != arOther.pCurrent; }
+        const T* pCurrent;
+    };
+
+    const_iterator begin() const { return const_iterator(size == 0 ? 0 : static_cast<const T*>(Allocator::data)); }
+    const_iterator end() const { return const_iterator(size == 0 ? 0 : static_cast<const T*>(Allocator::data) + size); }
+    T& operator[](uint32_t auiIndex) { return static_cast<T*>(Allocator::data)[auiIndex]; }
+
+    uint32_t Add(const T& arItem);
+    bool SetSize(uint32_t auiSize);
+
+    template <class T2, class Allocator2>
+    bool CopyTo(BSTArray<T2, Allocator2>& arDestArray) const;
+};
+
+class BSTTupleUintModifiersArray
+{
+public:
+    uint32_t Add(const BSTTupleUintModifiers& arItem);
+};
+
+template <>
+inline uint32_t BSTArray<ModifierTuple_140e26ee0, BSTArrayHeapAllocator>::Add(const ModifierTuple_140e26ee0& arItem)
+{
+    return reinterpret_cast<BSTTupleUintModifiersArray*>(this)->Add(
+        reinterpret_cast<const BSTTupleUintModifiers&>(arItem));
+}
+
+// src: PC_PDB_2019 0x140e26ee0
+template <>
+template <>
+bool BSTArray<ModifierTuple_140e26ee0, BSTArrayHeapAllocator>::CopyTo<ModifierTuple_140e26ee0, BSTArrayHeapAllocator>(BSTArray<ModifierTuple_140e26ee0, BSTArrayHeapAllocator>& arDestArray) const
+{
+    bool bResult = false;
+    if (arDestArray.size >= size)
+    {
+        uint32_t uiIndex = 0;
+        for (auto& rItem : *this)
+            arDestArray[uiIndex++] = rItem;
+        arDestArray.SetSize(size);
+        bResult = true;
+    }
+    else
+    {
+        const uint32_t uiCapacity = arDestArray.capacity;
+        if (uiCapacity >= size || arDestArray.SetAllocSize(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&arDestArray), uiCapacity, size, sizeof(ModifierTuple_140e26ee0)))
+        {
+            uint32_t uiIndex = 0;
+            const uint32_t uiDestSize = arDestArray.size;
+            for (auto& rItem : *this)
+            {
+                if (uiIndex < uiDestSize)
+                    arDestArray[uiIndex++] = rItem;
+                else
+                    arDestArray.Add(rItem);
+            }
+            bResult = true;
+        }
+    }
+    return bResult;
+}
+}   // namespace f4m_140e26ee0
+
+// @f4 0x140e275c0
+// BSTArray<BSTTuple<unsigned int,Modifiers>,BSTArrayHeapAllocator>::Add   bstarray.inl:584
+namespace f4m_140e275d0 {
+// BSTTuple<uint,Modifiers>
+struct BSTTupleUintModifiers {
+    BSTTupleUintModifiers(const BSTTupleUintModifiers& other)
+    {
+        value0 = other.value0;
+        value1 = other.value1;
+        value2 = other.value2;
+        value3 = other.value3;
+    }
+
+    uint32_t value0;
+    uint32_t value1;
+    uint32_t value2;
+    uint32_t value3;
+};
+
+// BSTArray<BSTTuple<uint,Modifiers>, BSTArrayHeapAllocator>
+struct BSTTupleUintModifiersArray : BSTArrayHeapAllocator, BSTArrayBase {
+    uint32_t Add(const BSTTupleUintModifiers& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
+};
+
+// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
+uint32_t BSTTupleUintModifiersArray::Add(const BSTTupleUintModifiers& item)
+{
+    uint32_t currentCapacity = capacity;
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
+    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleUintModifiers));
+    if (index != (uint32_t)-1) {
+        new (&static_cast<BSTTupleUintModifiers*>(data)[index]) BSTTupleUintModifiers(item);
+    }
+    return index;
+}
+}   // namespace f4m_140e275d0
+
+// @f4 0x140e27730
+// `anonymous namespace'::LoadValueData   actorvaluestorage.cpp:273
+namespace f4m_140e27740 {
+extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, void* src, uint32_t a, uint32_t b);
+
+extern "C" void LoadValueData_f(void* self, uint8_t* src)
+{
+    uint64_t count = 3;
+    do {
+        BGSLoadGameBuffer_LoadDataEndian(self, src, 4, 4);
+        src += 4;
+    } while (--count);
+}
+}   // namespace f4m_140e27740
+
+// @f4 0x140e27c80
+// BSTArray<BSTTuple<unsigned int,Modifiers>,BSTArrayHeapAllocator>::SetSize   bstarray.inl:380
+namespace f4m_140e27c90 {
+bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* a, uint32_t count, uint32_t itemSize);
+bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* a, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
+
+struct Modifiers
+{
+    Modifiers() throw() { for (int i = 0; i < 3; ++i) afModifiers[i] = 0.0f; }
+    float afModifiers[3];
+};
+template <class T1, class T2>
+struct BSTTuple
+{
+    T1 first;
+    T2 second;
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    bool SetSize(uint32_t aiNewSize);
+};
+
+typedef BSTTuple<uint32_t, Modifiers> Entry;
+
+// src: PC_PDB_2019 0x140e27c90
+template <>
+bool BSTArray<Entry, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewSize)
+{
+    bool ok = true;
+    if (aiNewSize == 0)
+    {
+        if (data)
+            size = 0;
+    }
+    else if (aiNewSize == size)
+    {
+        ok = true;
+    }
+    else
+    {
+        if (aiNewSize > capacity)
+        {
+            if (capacity == 0)
+                ok = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(Entry));
+            else
+                ok = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(Entry));
+            if (ok)
+            {
+                uint32_t count = aiNewSize - size;
+                Entry* item = static_cast<Entry*>(data) + size;
+                if (count)
+                {
+                    size_t i = count;
+                    do
+                    {
+                        new (item) Entry;
+                        ++item;
+                    } while (--i);
+                }
+            }
+        }
+        else if (aiNewSize >= size)
+        {
+                uint32_t count = aiNewSize - size;
+                Entry* item = static_cast<Entry*>(data) + size;
+                if (count)
+                {
+                    size_t i = count;
+                    do
+                    {
+                        new (item) Entry;
+                        ++item;
+                    } while (--i);
+                }
+        }
+    }
+    if (ok)
+        size = aiNewSize;
+    return ok;
+}
+}   // namespace f4m_140e27c90
+
+// @f4 0x142aa7cb0
+// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
+namespace f4m_142aa7cc0 {
+void destroy_MaxKeyValue();
+void atexit_f(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_MaxKeyValue()
+{
+    atexit_f(destroy_MaxKeyValue);
+}
+}   // namespace f4m_142aa7cc0
+
+// @f4 0x142bdf390
+// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
+namespace f4m_142bdf3a0 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void destroy_MaxKeyValue()
+{
+}
+}   // namespace f4m_142bdf3a0

@@ -1,5 +1,13 @@
 {
-"1": {
+"2": {
+"?Finish@InvisibilityEffect@f4m_140c60210@@MEAAXXZ": "?Finish@InvisibilityEffect@@MEAAXXZ",
+"?Finish@ValueModifierEffect@f4m_140c60210@@MEAAXXZ": "?Finish@ValueModifierEffect@@MEAAXXZ",
+"?GetInvisibilityMaxRefraction@MagicSystem@f4m_140c60210@@YAMXZ": "?GetInvisibilityMaxRefraction@MagicSystem@@YAMXZ",
+"?GetInvisibilityMinRefraction@MagicSystem@f4m_140c60210@@YAMXZ": "?GetInvisibilityMinRefraction@MagicSystem@@YAMXZ",
+"?GetTargetAsActor@MagicTarget@f4m_140c60210@@QEAAPEAVActor@2@XZ": "?GetTargetAsActor@MagicTarget@@QEAAPEAVActor@@XZ",
+"?QInstance@?$BSTSingletonImplicit@VActorValue@f4m_140c60210@@@f4m_140c60210@@SAAEAVActorValue@2@XZ": "?QInstance@?$BSTSingletonImplicit@VActorValue@@@@SAAEAVActorValue@@XZ"
+},
+"3": {
 "?ActiveEffectFactory_AutoAERegistrar_ctor@f4m_142a963d0@@YAXPEAXIP6AXXZH1@Z": "??0AutoAERegistrar@ActiveEffectFactory@@QEAA@W4ArchetypeID@EffectArchetypes@@P6APEAVActiveEffect@@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@ZP6A_NPEAVMagicCaster@@23AEAI@ZP6A_NAEAUCheckTargetArgs@1@@Z@Z",
 "?ActiveEffectFactory_AutoAERegistrar_ctor@f4m_142a96480@@YAXPEAXIP6AXXZH1@Z": "??0AutoAERegistrar@ActiveEffectFactory@@QEAA@W4ArchetypeID@EffectArchetypes@@P6APEAVActiveEffect@@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@ZP6A_NPEAVMagicCaster@@23AEAI@ZP6A_NAEAUCheckTargetArgs@1@@Z@Z",
 "?ActiveEffect_CheckTargetActorsOnly@f4m_142a963d0@@YAXXZ": "?CheckTargetActorsOnly@ActiveEffect@@SA_NAEAUCheckTargetArgs@ActiveEffectFactory@@@Z",
@@ -120,13 +128,5 @@
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "ValueModifierEffect_ctor": "??0ValueModifierEffect@@QEAA@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z",
 "etMemContextS": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
-"2": {
-"?Finish@InvisibilityEffect@f4m_140c60210@@MEAAXXZ": "?Finish@InvisibilityEffect@@MEAAXXZ",
-"?Finish@ValueModifierEffect@f4m_140c60210@@MEAAXXZ": "?Finish@ValueModifierEffect@@MEAAXXZ",
-"?GetInvisibilityMaxRefraction@MagicSystem@f4m_140c60210@@YAMXZ": "?GetInvisibilityMaxRefraction@MagicSystem@@YAMXZ",
-"?GetInvisibilityMinRefraction@MagicSystem@f4m_140c60210@@YAMXZ": "?GetInvisibilityMinRefraction@MagicSystem@@YAMXZ",
-"?GetTargetAsActor@MagicTarget@f4m_140c60210@@QEAAPEAVActor@2@XZ": "?GetTargetAsActor@MagicTarget@@QEAAPEAVActor@@XZ",
-"?QInstance@?$BSTSingletonImplicit@VActorValue@f4m_140c60210@@@f4m_140c60210@@SAAEAVActorValue@2@XZ": "?QInstance@?$BSTSingletonImplicit@VActorValue@@@@SAAEAVActorValue@@XZ"
 }
 }

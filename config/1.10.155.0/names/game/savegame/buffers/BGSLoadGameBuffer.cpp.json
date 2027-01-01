@@ -1,5 +1,13 @@
 {
-"1": {
+"2": {
+"?Allocate@MemoryManager@f4m_140d06c40@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?DAT_1438cc980@f4m_140d06c40@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_140d06c40@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?LoadStringA@BGSLoadGameBuffer@f4m_140d06c40@@QEAAPEADPEAD@Z": "?LoadStringA@BGSLoadGameBuffer@@QEAAPEADPEAD@Z",
+"?UpdateInitState@MemoryManager@f4m_140d06c40@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?etMemContextS@f4m_140d06c40@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+},
+"3": {
 "??4BSFixedString@f4m_140d06d40@@QEAAAEAV01@PEBD@Z": "??6BSFixedString@@QEAAAEAV0@PEBD@Z",
 "?AllocateBuffer@BGSSaveLoadScrapBuffer@f4m_140d06b20@@QEAAXI@Z": "?AllocateBuffer@BGSSaveLoadScrapBuffer@@QEAAXI@Z",
 "?BGSLoadGameBuffer_GetVersion@f4m_140d06ba0@@YAXXZ": "?GetVersion@BGSLoadGameBuffer@@UEAAEXZ",
@@ -46,13 +54,5 @@
 "BSFixedStringCS_op_shift_left": "??6BSFixedStringCS@@QEAAAEAV0@PEBD@Z",
 "LoadGameDataFromFileFunction": "?LoadGameDataFromFileFunction@@YA_KPEAVBGSSaveLoadFile@@PEAX_K@Z",
 "NiQuaternion_ToRotation": "?ToRotation@NiQuaternion@@QEBAXAEAVNiMatrix3@@@Z"
-},
-"2": {
-"?Allocate@MemoryManager@f4m_140d06c40@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?DAT_1438cc980@f4m_140d06c40@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_140d06c40@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?LoadStringA@BGSLoadGameBuffer@f4m_140d06c40@@QEAAPEADPEAD@Z": "?LoadStringA@BGSLoadGameBuffer@@QEAAPEADPEAD@Z",
-"?UpdateInitState@MemoryManager@f4m_140d06c40@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?etMemContextS@f4m_140d06c40@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 }
 }

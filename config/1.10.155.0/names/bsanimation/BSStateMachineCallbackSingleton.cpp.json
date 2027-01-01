@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "??_7IStateMachineCallbackSingleton@f4m_141710740@@6B@": "??_7IStateMachineCallbackSingleton@@6B@",
 "?BSResource_EntryDBBase_ForceLoadEntry@f4m_141710570@@YAXPEAXPEAUManagedObject@1@@Z": "?ForceLoadEntry@?$EntryDBBase@U?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@BSResource@@IEAAXPEAV?$Entry@PEAVBSAnimationDBData@@UCArgs@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@2@@Z",
 "?BSResource_EntryDBBase_ForceLoadEntry@f4m_1417105c0@@YAXPEAXPEAUManagedObject@1@@Z": "?ForceLoadEntry@?$EntryDBBase@U?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@BSResource@@IEAAXPEAV?$Entry@PEAVBSAnimationDBData@@UCArgs@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@2@@Z",
@@ -29,16 +29,12 @@
 "?DAT_145a58610@f4m_1417106e0@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VBSStateMachineCallbackSingleton@@U?$BSTSingletonSDMOpStaticBuffer@VBSStateMachineCallbackSingleton@@@@@@@@CAAEAPEAVBSStateMachineCallbackSingleton@@XZ@4PEAV3@EA",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?EmptyIdentifierSC_f@f4m_142ae11e0@@3PAEA": "EmptyIdentifierSC",
-"?KillSDM@BSStateMachineCallbackSingletonSDM@f4m_1417107a0@@SAXXZ": "?KillSDM@?$BSTSingletonSDM@VBSStateMachineCallbackSingleton@@UBSTSingletonSDMOpStaticBuffer@@@@SAXXZ",
-"?KillSDM@BSStateMachineCallbackSingletonSDMBase@f4m_1417107d0@@SAXXZ": "?KillSDM@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VBSStateMachineCallbackSingleton@@U?$BSTSingletonSDMOpStaticBuffer@VBSStateMachineCallbackSingleton@@@@@@@@SAXXZ",
 "?MemoryManager_Deallocate@f4m_1417106e0@@YAPEAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_1417106e0@@YAPEAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?MemoryManager_UpdateInitState@f4m_141710740@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?ScalarDeletingDestructor@f4m_141710740@@YAPEAXPEAVIStateMachineCallbackSingleton@1@I@Z": "??_EIStateMachineCallbackSingleton@@MEAAPEAXI@Z",
 "?SubgraphDataUtils_init_EmptyIdentifierSC@f4m_142ae11e0@@YAXXZ": "SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''",
 "?SubgraphIdentifier_ctor@f4m_142ae11e0@@YAXPEAXH@Z": "??0SubgraphIdentifier@@QEAA@_K@Z",
-"?g_145a58610@f4m_1417107a0@@3PEAVBSStateMachineCallbackSingleton@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VBSStateMachineCallbackSingleton@@U?$BSTSingletonSDMOpStaticBuffer@VBSStateMachineCallbackSingleton@@@@@@@@CAAEAPEAVBSStateMachineCallbackSingleton@@XZ@4PEAV3@EA",
-"?g_145a58610@f4m_1417107d0@@3PEAVBSStateMachineCallbackSingleton@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VBSStateMachineCallbackSingleton@@U?$BSTSingletonSDMOpStaticBuffer@VBSStateMachineCallbackSingleton@@@@@@@@CAAEAPEAVBSStateMachineCallbackSingleton@@XZ@4PEAV3@EA",
 "?lambda_13ef19dc@f4m_1417105c0@@YA_NAEBQEAUManagedObject@1@@Z": "<lambda_13ef19dcad05b1e57c00db787884b7e9>::<helper_func_cdecl>",
 "?lambda_13ef19dc_op_call@f4m_141710570@@YA_NPEAXAEBQEAUManagedObject@1@@Z": "<lambda_13ef19dcad05b1e57c00db787884b7e9>::operator()",
 "?lambda_872be271_op_call@f4m_1417104e0@@YA_NPEAUHandleOwner@1@PEAPEAX@Z": "<lambda_872be271a105a17afd3dbf25a7be2d03>::operator()",

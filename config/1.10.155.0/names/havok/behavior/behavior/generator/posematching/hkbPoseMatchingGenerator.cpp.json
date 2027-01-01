@@ -1,5 +1,19 @@
 {
-"1": {
+"2": {
+"?BSIRagdollDriverSingleton_pInstanceS@@3PEAVhkbBoneIndexRemapper@@EA": "?pInstanceS@BSIRagdollDriverSingleton@@0PEAV1@EA",
+"?hkbContext_ctor@@YAPEAVhkbContext@@PEAV1@AEBV1@@Z": "??0hkbContext@@QEAA@AEBV0@@Z",
+"?hkbContext_dtor@@YAXPEAVhkbContext@@@Z": "??1hkbContext@@QEAA@XZ",
+"?hkbContext_getPhysicsInterface@@YAPEAVhkbPhysicsInterface@@PEBVhkbContext@@@Z": "?getPhysicsInterface@hkbContext@@QEBAPEAVhkbPhysicsInterface@@XZ",
+"?hkbGeneratorOutput_ctor@@YAPEAVhkbGeneratorOutput@@PEAV1@AEBUOutputSetup@@@Z": "??0hkbGeneratorOutput@@QEAA@AEBUOutputSetup@0@@Z"
+},
+"3": {
+"?g_vectorfConstants_f@@3QBT__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B",
+"?hkMath_hkSse_floatHalf@hkMath@@3QBHB": "?hkSse_floatHalf@hkMath@@3QBHB",
+"?hkMath_hkSse_floatThree@hkMath@@3QBHB": "?hkSse_floatThree@hkMath@@3QBHB",
+"?hkMath_hkSse_floatTwo@hkMath@@3QBHB": "?hkSse_floatTwo@hkMath@@3QBHB",
+"?hkbContext_getPhysicsInterface@@YAPEAVhkbPhysicsInterface@@PEBVhkbContext@@@Z": "?getPhysicsInterface@hkbContext@@QEBAPEAVhkbPhysicsInterface@@XZ"
+},
+"4": {
 "??0hkbBlenderGenerator@f4m_1419bc160@@QEAA@XZ": "??0hkbBlenderGenerator@@QEAA@XZ",
 "??0hkbGeneratorSyncInfo@f4m_1419bcdd0@@QEAA@XZ": "??0hkbGeneratorSyncInfo@@QEAA@XZ",
 "??0hkbPoseMatchingGenerator@f4m_1419bc160@@QEAA@XZ": "??0hkbPoseMatchingGenerator@@QEAA@XZ",
@@ -56,19 +70,5 @@
 "hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hkbBlenderGenerator_dtor": "??1hkbBlenderGenerator@@UEAA@XZ"
-},
-"2": {
-"?BSIRagdollDriverSingleton_pInstanceS@@3PEAVhkbBoneIndexRemapper@@EA": "?pInstanceS@BSIRagdollDriverSingleton@@0PEAV1@EA",
-"?hkbContext_ctor@@YAPEAVhkbContext@@PEAV1@AEBV1@@Z": "??0hkbContext@@QEAA@AEBV0@@Z",
-"?hkbContext_dtor@@YAXPEAVhkbContext@@@Z": "??1hkbContext@@QEAA@XZ",
-"?hkbContext_getPhysicsInterface@@YAPEAVhkbPhysicsInterface@@PEBVhkbContext@@@Z": "?getPhysicsInterface@hkbContext@@QEBAPEAVhkbPhysicsInterface@@XZ",
-"?hkbGeneratorOutput_ctor@@YAPEAVhkbGeneratorOutput@@PEAV1@AEBUOutputSetup@@@Z": "??0hkbGeneratorOutput@@QEAA@AEBUOutputSetup@0@@Z"
-},
-"3": {
-"?g_vectorfConstants_f@@3QBT__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B",
-"?hkMath_hkSse_floatHalf@hkMath@@3QBHB": "?hkSse_floatHalf@hkMath@@3QBHB",
-"?hkMath_hkSse_floatThree@hkMath@@3QBHB": "?hkSse_floatThree@hkMath@@3QBHB",
-"?hkMath_hkSse_floatTwo@hkMath@@3QBHB": "?hkSse_floatTwo@hkMath@@3QBHB",
-"?hkbContext_getPhysicsInterface@@YAPEAVhkbPhysicsInterface@@PEBVhkbContext@@@Z": "?getPhysicsInterface@hkbContext@@QEBAPEAVhkbPhysicsInterface@@XZ"
 }
 }

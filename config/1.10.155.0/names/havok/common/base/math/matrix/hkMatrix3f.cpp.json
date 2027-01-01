@@ -1,5 +1,13 @@
 {
-"1": {
+"2": {
+"?_constructSchurMatrix@f4m_14169dcb0@@YAXAEBUhkMatrix3f@1@HHAEAUJacobiRotation@1@@Z": "_constructSchurMatrix",
+"?hkMath_hkSse_floatOne@f4m_14169dcb0@@3T__m128@@B": "?hkSse_floatOne@hkMath@@3QBHB"
+},
+"6": {
+"?g_vectorfConstants_f@@3QBT__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B",
+"?hkMath_hkSse_floatTwo@hkMath@@3QBHB": "?hkSse_floatTwo@hkMath@@3QBHB"
+},
+"12": {
 "?AccumulateScaledPackedVector3@f4m_14169e0d0@@YAXPEAUPackedVector3@1@PEBT__m128@@PEBU21@@Z": "?_addMul@hkMatrix3f@@QEAAXAEBVhkSimdFloat32@@AEBV1@@Z",
 "?AccumulateScaledPackedVector3_14169cd60@f4m_14169cd60@@YAXPEAUPackedVector314169cd60@1@PEBT__m128@@PEBU21@@Z": "?addMul@hkMatrix3f@@QEAAXAEBVhkSimdFloat32@@AEBV1@@Z",
 "?DAT_142c48d60@f4m_14169dd70@@3MA": "__real@3f800000",
@@ -48,13 +56,5 @@
 "hkMatrix3f_mul": "?mul@hkMatrix3f@@QEAAXAEBV1@@Z",
 "hkMatrix3f_setMul": "?setMul@hkMatrix3f@@QEAAXAEBV1@0@Z",
 "hkMatrix3f_setMulInverse": "?setMulInverse@hkMatrix3f@@QEAAXAEBV1@AEBVhkRotationf@@@Z"
-},
-"2": {
-"?_constructSchurMatrix@f4m_14169dcb0@@YAXAEBUhkMatrix3f@1@HHAEAUJacobiRotation@1@@Z": "_constructSchurMatrix",
-"?hkMath_hkSse_floatOne@f4m_14169dcb0@@3T__m128@@B": "?hkSse_floatOne@hkMath@@3QBHB"
-},
-"6": {
-"?g_vectorfConstants_f@@3QBT__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B",
-"?hkMath_hkSse_floatTwo@hkMath@@3QBHB": "?hkSse_floatTwo@hkMath@@3QBHB"
 }
 }

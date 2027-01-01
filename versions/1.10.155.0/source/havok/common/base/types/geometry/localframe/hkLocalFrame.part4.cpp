@@ -1,0 +1,482 @@
+#include "f4_common.h"
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
+#include <emmintrin.h>
+#include <xmmintrin.h>
+#include <intrin.h>
+
+// @f4 0x14198b580
+// hkLocalFrame::getTransformToRoot   hklocalframe.cpp:13
+namespace f4m_14198b590 {
+struct Transform_14198b590 {
+    uint8_t unk00[0x40];
+};
+
+struct Object_14198b590 {
+    virtual void unk00();
+    virtual void unk08();
+    virtual void unk10();
+    virtual void unk18();
+    virtual void unk20(Transform_14198b590* out);
+    virtual void unk28();
+    virtual void unk30();
+    virtual void unk38();
+    virtual void unk40();
+    virtual Object_14198b590* unk48();
+};
+
+void hkTransformf_setMul(void* dest, Transform_14198b590* a, Transform_14198b590* b);
+
+void hkLocalFrame_getTransformToRoot(Object_14198b590* object, void* dest)
+{
+    if (object->unk48() != 0)
+    {
+        Transform_14198b590 local60;
+        Transform_14198b590 local20;
+        Object_14198b590* node = object->unk48();
+        hkLocalFrame_getTransformToRoot(node, &local60);
+        object->unk20(&local20);
+        hkTransformf_setMul(dest, &local60, &local20);
+    }
+    else
+    {
+        object->unk20((Transform_14198b590*)dest);
+    }
+}
+}   // namespace f4m_14198b590
+
+// @f4 0x14198b610
+// hkLocalFrame::getPositionInRoot   hklocalframe.cpp:36
+namespace f4m_14198b620 {
+typedef void (*Callback0V)(void);
+typedef uint64_t (*Callback1R)(uint64_t);
+typedef void (*Callback2V)(uint64_t, uint64_t);
+extern void hkVector4f_setTransformedPos(uint64_t, uint64_t, uint64_t);
+
+void hkLocalFrame_getPositionInRoot(int64_t *argument1,uint64_t argument2)
+{
+  int64_t *value1;
+  uint8_t buffer48 [64];
+
+  ((Callback0V)(*(uint64_t *)(*argument1 + 0x30)))();
+  for (value1 = (int64_t *)((Callback1R)(*(uint64_t *)(*argument1 + 0x48)))((uint64_t)(argument1)); value1 != (int64_t *)0x0;
+      value1 = (int64_t *)((Callback1R)(*(uint64_t *)(*value1 + 0x48)))((uint64_t)(value1))) {
+    ((Callback2V)(*(uint64_t *)(*value1 + 0x20)))((uint64_t)(value1), (uint64_t)(buffer48));
+    hkVector4f_setTransformedPos((uint64_t)(argument2), (uint64_t)(buffer48), (uint64_t)(argument2));
+  }
+  return;
+}
+}   // namespace f4m_14198b620
+
+// @f4 0x14198b680
+// hkLocalFrame::getLocalPosition   hklocalframe.cpp:51
+namespace f4m_14198b690 {
+// src: PC_PDB_2019 0x14198b690
+// hkLocalFrame::getLocalPosition
+
+struct __declspec(align(16)) hkVector4f
+{
+    __m128 m_quad;
+};
+
+struct __declspec(align(16)) hkTransformf
+{
+    unsigned char m_rotation[0x30];     // 0x00
+    hkVector4f m_translation;           // 0x30
+};
+
+class hkLocalFrame
+{
+public:
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void slot3();
+    virtual void getTransform(hkTransformf& transform) const;    // slot 4 (0x20)
+    virtual void getLocalPosition(hkVector4f& position) const;
+};
+
+void hkLocalFrame::getLocalPosition(hkVector4f& position) const
+{
+    hkTransformf transform;
+    getTransform(transform);
+    position.m_quad = transform.m_translation.m_quad;
+}
+}   // namespace f4m_14198b690
+
+// @f4 0x14198b6b0
+// hkLocalFrame::getDescendants   hklocalframe.cpp:62
+namespace f4m_14198b6c0 {
+typedef float hkReal;
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+};
+
+class hkArrayUtil
+{
+public:
+    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
+};
+
+template<typename T>
+class hkArrayBase
+{
+public:
+    enum { CAPACITY_MASK = 0x3FFFFFFF };
+
+    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+
+    void _pushBack(hkMemoryAllocator& alloc, const T& t)
+    {
+        if (m_size == getCapacity())
+        {
+            hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
+        }
+        m_data[m_size] = t;
+        m_size++;
+    }
+
+    T*  m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject();
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    virtual void __first_virtual_table_function__();
+    virtual const void* getClassType() const;
+    virtual void deleteThisReferencedObject() const;
+
+    unsigned int m_memSizeAndRefCount;
+};
+
+class hkTransformf;
+class hkVector4f;
+class hkLocalFrameCollector;
+class hkLocalFrameGroup;
+
+class hkLocalFrame : public hkReferencedObject
+{
+public:
+    virtual void getLocalTransform(hkTransformf& transform) const = 0;
+    virtual void setLocalTransform(const hkTransformf& transform) = 0;
+    virtual void getLocalPosition(hkVector4f& position) const;
+    virtual void getNearbyFrames(const hkVector4f& target, hkReal maxDistance, hkLocalFrameCollector& collector) const = 0;
+    virtual const char* getName() const = 0;
+    virtual const hkLocalFrame* getParentFrame() const = 0;
+    virtual void setParentFrame(const hkLocalFrame* parentFrame) = 0;
+    virtual int getNumChildFrames() const = 0;
+    virtual hkLocalFrame* getChildFrame(int i) const = 0;
+    virtual const hkLocalFrameGroup* getGroup() const = 0;
+    virtual void setGroup(const hkLocalFrameGroup* localFrameGroup) = 0;
+    virtual void getDescendants(hkArrayBase<const hkLocalFrame*>& descendants, hkMemoryAllocator& a) const;
+};
+
+// Appends every frame below this one, depth first.
+// src: PC_PDB_2019 0x14198b6c0
+void hkLocalFrame::getDescendants(hkArrayBase<const hkLocalFrame*>& descendants, hkMemoryAllocator& a) const
+{
+    if (getNumChildFrames() == 0)
+    {
+        return;
+    }
+    for (int i = 0; i < getNumChildFrames(); i++)
+    {
+        const hkLocalFrame* child = getChildFrame(i);
+        if (child)
+        {
+            descendants._pushBack(a, child);
+            child->getDescendants(descendants, a);
+        }
+    }
+}
+}   // namespace f4m_14198b6c0
+
+// @f4 0x14198b890
+// hkSimpleLocalFrame::getLocalTransform   hklocalframe.cpp:98
+namespace f4m_14198b8a0 {
+struct SourceData {
+    uint8_t unknown000[0x10];
+    __m128 unknown010;
+    __m128 unknown020;
+    __m128 unknown030;
+    __m128 unknown040;
+};
+
+void hkSimpleLocalFrame_getLocalTransform(SourceData* source, __m128* destination)
+{
+    destination[0] = source->unknown010;
+    destination[1] = source->unknown020;
+    destination[2] = source->unknown030;
+    destination[3] = source->unknown040;
+}
+}   // namespace f4m_14198b8a0
+
+// @f4 0x14198b8c0
+// hkSimpleLocalFrame::setLocalTransform   hklocalframe.cpp:103
+namespace f4m_14198b8d0 {
+// src: PDB 1.10.155 (names and layouts of this function and its classes)
+
+struct hkTransformf
+{
+    __m128 data[4];
+};
+
+class hkSimpleLocalFrame
+{
+public:
+    uint8_t base[0x10];
+    hkTransformf m_transform;
+    uint8_t unknown050[0x30];
+};
+
+void hkSimpleLocalFrame_setLocalTransform(hkSimpleLocalFrame* object, const hkTransformf& transform)
+{
+    object->m_transform = transform;
+}
+}   // namespace f4m_14198b8d0
+
+// @f4 0x14198b8f0
+// hkSimpleLocalFrame::getLocalPosition   hklocalframe.cpp:108
+namespace f4m_14198b900 {
+class hkVector4f
+{
+public:
+    __m128 m_quad;
+};
+
+class hkTransformf
+{
+public:
+    hkVector4f m_rotation[3];
+    hkVector4f m_translation;
+};
+
+class hkSimpleLocalFrame
+{
+public:
+    virtual void getLocalPosition(hkVector4f& position) const;
+
+    unsigned short m_memSizeAndFlags;
+    short m_referenceCount;
+    hkTransformf m_transform;
+};
+
+// The frame's position relative to its parent is the translation of its transform.
+// src: PC_PDB_2019 0x14198b900
+void hkSimpleLocalFrame::getLocalPosition(hkVector4f& position) const
+{
+    position.m_quad = m_transform.m_translation.m_quad;
+}
+}   // namespace f4m_14198b900
+
+// @f4 0x14198ba00
+// hkSimpleLocalFrame::getNumChildFrames   hklocalframe.cpp:155
+namespace f4m_14198ba10 {
+// src: PC_PDB_2019 0x14198ba10  virtual int hkSimpleLocalFrame::getNumChildFrames() const
+struct hkSimpleLocalFrame_getNumChildFrames
+{
+    uint8_t pad0[0x58];   // 0x00
+    int value;                // 0x58
+    int get() const;
+};
+
+int hkSimpleLocalFrame_getNumChildFrames::get() const
+{
+    return value;
+}
+}   // namespace f4m_14198ba10
+
+// @f4 0x14198ba10
+// hkSimpleLocalFrame::getChildFrame   hklocalframe.cpp:160
+namespace f4m_14198ba20 {
+// src: PC_PDB_2019 0x14198ba20
+//
+// hkSimpleLocalFrame::getChildFrame: the frame keeps its children in an array,
+// so a child is the array's data block indexed by the child's position. The
+// array's own header is not modelled here; its block pointer is read by offset.
+
+class hkLocalFrame;
+
+class hkSimpleLocalFrame
+{
+public:
+	virtual hkLocalFrame* getChildFrame(int i) const;
+};
+
+hkLocalFrame* hkSimpleLocalFrame::getChildFrame(int i) const
+{
+	hkLocalFrame* const* pChildren = *(hkLocalFrame* const* const*)((char*)this + 0x50);
+	return pChildren[i];
+}
+}   // namespace f4m_14198ba20
+
+// @f4 0x14198ba30
+// hkSimpleLocalFrame::setGroup   hklocalframe.cpp:139
+namespace f4m_14198ba40 {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x68];
+    void* m68; // +0x68
+};
+
+
+
+struct HkReferencedObject
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    unsigned int m8; // +0x8
+};
+
+static inline void HkAddReference(void* p)
+{
+    HkReferencedObject* o = (HkReferencedObject*)p;
+    if (((o->m8 >> 16) & 0xffff) != 0)
+    {
+        long* word = (long*)&o->m8;
+        long oldVal, newVal;
+        do
+        {
+            oldVal = *word;
+            newVal = (oldVal & 0xffff0000) | ((oldVal + 1) & 0xffff);
+        } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
+    }
+}
+
+static inline void HkRemoveReference(void* p)
+{
+    HkReferencedObject* o = (HkReferencedObject*)p;
+    if (((o->m8 >> 16) & 0xffff) != 0)
+    {
+        long* word = (long*)&o->m8;
+        long oldVal, newVal;
+        do
+        {
+            oldVal = *word;
+            newVal = (oldVal & 0xffff0000) | ((oldVal - 1) & 0xffff);
+        } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
+        if ((newVal & 0xffff) == 0)
+        {
+            o->vf3();
+        }
+    }
+}
+
+void hkSimpleLocalFrame_setGroup(Object* apArg1, void* apArg2)
+{
+    if (apArg2 != 0)
+    {
+        HkAddReference(apArg2);
+    }
+    if (apArg1->m68 != 0)
+    {
+        HkRemoveReference(apArg1->m68);
+    }
+    apArg1->m68 = apArg2;
+}
+}   // namespace f4m_14198ba40
+
+// @f4 0x14198bb70
+// hkSimpleLocalFrame::`scalar deleting destructor'
+namespace f4m_14198bb80 {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
+extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
+extern "C" void hkSimpleLocalFrame_dtor(void* self);
+
+struct Allocator {
+    virtual void v0();
+    virtual void v1();
+    virtual void Free(void* p, uint32_t size);
+};
+
+struct TlsBlock {
+    uint8_t unk00[0x58];
+    Allocator* alloc58;
+};
+
+struct hkObj {
+    void* vtbl;
+    uint16_t unk08;
+    uint16_t memSizeAndFlags;
+};
+
+hkObj* target_14198bb80(hkObj* self, uint32_t flags) {
+    hkSimpleLocalFrame_dtor(self);
+    if (flags & 1) {
+        uint16_t sz = self->memSizeAndFlags;
+        uint32_t allocSize = (sz == 0xffff) ? 0x80 : sz;
+        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+        tls->alloc58->Free(self, allocSize);
+    }
+    return self;
+}
+}   // namespace f4m_14198bb80
+
+// @f4 0x14198bc30
+// hkSimpleLocalFrame::getGroup   hklocalframe.h:172
+namespace f4m_14198bc40 {
+struct Obj_14198bc40
+{
+    char pad[104];
+    __int64 f;
+};
+
+__int64 hkSimpleLocalFrame_getGroup(Obj_14198bc40* p)
+{
+    return p->f;
+}
+}   // namespace f4m_14198bc40
+
+// @f4 0x14198bc40
+// hkSimpleLocalFrame::getName   hklocalframe.h:157
+namespace f4m_14198bc50 {
+struct UnkObject_14198bc50 {
+    uint8_t unk00[0x70];
+    uint64_t unk70;
+};
+
+uint64_t hkSimpleLocalFrame_getName(UnkObject_14198bc50* obj)
+{
+    return obj->unk70 & ~1ull;
+}
+}   // namespace f4m_14198bc50
+
+// @f4 0x14198bc50
+// hkSimpleLocalFrame::getParentFrame   hklocalframe.h:160
+namespace f4m_14198bc60 {
+struct Obj_14198bc60
+{
+    char pad[96];
+    __int64 f;
+    __int64 hkSimpleLocalFrame_getParentFrame();
+};
+
+__int64 Obj_14198bc60::hkSimpleLocalFrame_getParentFrame()
+{
+    return f;
+}
+}   // namespace f4m_14198bc60
+
+// @f4 0x14198bc60
+// hkSimpleLocalFrame::setParentFrame   hklocalframe.h:163
+namespace f4m_14198bc70 {
+class hkLocalFrame;
+class hkSimpleLocalFrame { public: unsigned __int64 prefix[11]; const hkLocalFrame* m_parentFrame; virtual void setParentFrame(const hkLocalFrame*); };
+// src: PC_PDB_2019 0x14198bc70
+void hkSimpleLocalFrame::setParentFrame(const hkLocalFrame* parentFrame) { m_parentFrame = parentFrame; }
+}   // namespace f4m_14198bc70

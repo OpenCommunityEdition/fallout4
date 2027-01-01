@@ -438,22 +438,6 @@ ScreenSplatterTextureManager::~ScreenSplatterTextureManager() {
 }
 }   // namespace f4m_1401e63e0
 
-// @f4 0x1429b3900
-// `dynamic initializer for 'bBloodSplatterEnabled''   screensplatter.cpp:41
-namespace f4m_1429b3910 {
-// src: PC_PDB_2019 0x1429b3910: bBloodSplatterEnabled. One definition, two functions: its dynamic initializer 0x1429b3910 and its atexit
-// destructor 0x142b5b340.
-SettingT<INISettingCollection> bBloodSplatterEnabled("bBloodSplatterEnabled:ScreenSplatter", true);
-}   // namespace f4m_1429b3910
-
-// @f4 0x142b5b330
-// `dynamic atexit destructor for 'bBloodSplatterEnabled''
-namespace f4m_142b5b340 {
-// src: PC_PDB_2019 0x1429b3910: bBloodSplatterEnabled. One definition, two functions: its dynamic initializer 0x1429b3910 and its atexit
-// destructor 0x142b5b340.
-SettingT<INISettingCollection> bBloodSplatterEnabled("bBloodSplatterEnabled:ScreenSplatter", true);
-}   // namespace f4m_142b5b340
-
 // @f4 0x142b5b370
 // `BSTSingletonImplicit<ScreenSplatterTextureManager>::QInstance'::`10'::`dynamic atexit destructor for 'instance''
 namespace f4m_142b5b380 {

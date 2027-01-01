@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "??1BSEventLogInfo@BSPlatform@f4m_1425b1600@@QEAA@XZ": "??1BSEventLogInfo@BSPlatform@@QEAA@XZ",
 "??1BSEventLogInfo@BSPlatform@f4m_1425b18b0@@QEAA@XZ": "??1BSEventLogInfo@BSPlatform@@QEAA@XZ",
 "?BSPlatform_BSBizIntEventManager_HandleBNetInitialize@f4m_1425b0f80@@YAXXZ": "?HandleBNetInitialize@BSBizIntEventManager@BSPlatform@@QEAAXXZ",
@@ -12,14 +12,10 @@
 "?BSPlatform_BSEventLogInfo_ctor@f4m_1425b1880@@YAPEAUObject@1@PEAU21@I_K@Z": "??0BSEventLogInfo@BSPlatform@@QEAA@W4EventLogType@1@_J@Z",
 "?BSPlatform_QBizIntPlatformId@f4m_1425b1870@@YAHPEAX@Z": "?QBizIntPlatformId@BSPlatform@@YAIXZ",
 "?BSStringT_SPrintF@f4m_1425b1340@@YA_J_J0HHHHHH@Z": "?SPrintF@?$BSStringT@D$0CI@VFixedLengthMemoryManagementPol@@@@QEAAHPEBDZZ",
-"?BSStringT_SPrintF@f4m_1425b1aa0@@YAXPEAXPEBDZZ": "?SPrintF@?$BSStringT@D$0CI@VFixedLengthMemoryManagementPol@@@@QEAAHPEBDZZ",
 "?BSStringT_SPrintF_2@f4m_1425b1600@@YAHPEAXPEBDZZ": "?SPrintF@?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@QEAAHPEBDZZ",
 "?BSStringT_Set@f4m_1425b10b0@@YA_K_K0I@Z": "?Set@?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@QEAA_NPEBD_K@Z",
 "?BSStringT_Set@f4m_1425b1600@@YA_NPEAXPEBD_K@Z": "?Set@?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@QEAA_NPEBD_K@Z",
 "?BSStringT_Set_2@f4m_1425b10b0@@YA_K_K0I@Z": "?Set@?$BSStringT@D$0CI@VFixedLengthMemoryManagementPol@@@@QEAA_NPEBD_K@Z",
-"?BSStringT_VSPrintF@FixedString_1425b1bd0@f4m_1425b1bd0@@QEAAHPEAD0@Z": "?VSPrintF@?$BSStringT@D$0CI@VFixedLengthMemoryManagementPol@@@@QEAAHPEBDPEAD@Z",
-"?BSStringT_VSPrintF@f4m_1425b1aa0@@YAXPEAXPEBDPEAD@Z": "?VSPrintF@?$BSStringT@D$0CI@VFixedLengthMemoryManagementPol@@@@QEAAHPEBDPEAD@Z",
-"?BSStringT_op_differs@BSStringT@f4m_1425b19a0@@QEBA_NPEBD@Z": "??9?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@QEBA_NPEBD@Z",
 "?BSsprintf@f4m_1425b1600@@YAHPEAD_KPEBDZZ": "?BSsprintf@@YAHPEAD_KPEBDZZ",
 "?ClearPersistentUuid_f@f4m_1425b14b0@@YAXXZ": "?ClearPersistentUuid@?A0x6c9fb417@@YAXXZ",
 "?DAT_142c4bb83@f4m_1425b0fa0@@3QBDB": "??_C@_00CNPNBAHC@?$AA@",
@@ -52,7 +48,6 @@
 "?LogEventToBNet@BSPlatform@f4m_1425b1600@@YAXAEBUBSEventLogInfo@12@PEBD@Z": "?LogEventToBNet@BSPlatform@@YAXAEBUBSEventLogInfo@1@PEBD@Z",
 "?MemoryManager_Deallocate@f4m_1425b18b0@@YAXPEAEPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_1425b18b0@@YAXPEAEPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?Set_1425b1ad0@_1425b1ad0_StaticString@f4m_1425b1ad0@@QEAA_NPEBD_K@Z": "?Set@?$BSStringT@D$0CI@VFixedLengthMemoryManagementPol@@@@QEAA_NPEBD_K@Z",
 "?SettingHandlerMap_SettingUpdated@f4m_1425b1340@@YAX_J@Z": "?SettingUpdated@SettingHandlerMap@@YAXAEBVSetting@@@Z",
 "?SettingHandlerMap_SettingUpdated@f4m_1425b14b0@@YAXPEAX@Z": "?SettingUpdated@SettingHandlerMap@@YAXAEBVSetting@@@Z",
 "?SettingT_InitCollection@f4m_1425b1340@@YAXXZ": "?InitCollection@?$SettingT@VINIPrefSettingCollection@@@@KAXXZ",

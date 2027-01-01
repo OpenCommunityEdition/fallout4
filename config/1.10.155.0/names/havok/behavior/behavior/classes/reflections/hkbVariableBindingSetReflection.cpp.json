@@ -1,10 +1,5 @@
 {
-"1": {
-"??0hkArrayBase_ctor@f4m_141a95dc0@@QEAA@XZ": "??0?$hkArrayBase@UBinding@hkbVariableBindingSet@@@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"??0hkArray_ctor@f4m_141a95db0@@QEAA@XZ": "??0?$hkArray@UBinding@hkbVariableBindingSet@@UhkContainerHeapAllocator@@@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"??0hkEnum_ctor@f4m_141a95dd0@@QEAA@XZ": "??0?$hkEnum@W4BindingType@Binding@hkbVariableBindingSet@@C@@QEAA@XZ",
-"??0hkEnum_ctor_2@f4m_141a95de0@@QEAA@XZ": "??0?$hkEnum@W4Type@hkClassMember@@E@@QEAA@XZ",
-"??0hkFlags_ctor@f4m_141a95df0@@QEAA@XZ": "??0?$hkFlags@W4InternalBindingFlags@Binding@hkbVariableBindingSet@@C@@QEAA@XZ",
+"2": {
 "?DAT_142de8a30@f4m_141a95d70@@3EA": "??_7hkbVariableBindingSet@@6B@",
 "?DAT_142de8a30@f4m_141a95da0@@3PAEA": "??_7hkbVariableBindingSet@@6B@",
 "?DAT_14383fc88@f4m_142ae9370@@3_KA": "?Members@Binding@hkbVariableBindingSet@@2QBUhkInternalClassMember@@B+0x128",

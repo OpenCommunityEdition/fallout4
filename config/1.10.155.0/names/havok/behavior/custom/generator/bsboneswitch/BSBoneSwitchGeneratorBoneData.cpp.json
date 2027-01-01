@@ -1,5 +1,12 @@
 {
-"1": {
+"2": {
+"??0BSBoneSwitchGeneratorBoneData@f4m_141f621d0@@AEAA@AEBV01@@Z": "??0BSBoneSwitchGeneratorBoneData@@AEAA@AEBV0@@Z",
+"??0hkbBoneWeightArray@f4m_141f621d0@@QEAA@AEBV01@@Z": "??0hkbBoneWeightArray@@QEAA@AEBV0@@Z",
+"??_7BSBoneSwitchGeneratorBoneData@f4m_141f621d0@@6B@": "??_7BSBoneSwitchGeneratorBoneData@@6B@",
+"??_7hkbBindable@f4m_141f621d0@@6B@": "??_7hkbBindable@@6B@",
+"?hkMemoryRouter_s_memoryRouter@f4m_141f621d0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
+},
+"3": {
 "??1Base_hkbBindable_dtor@f4m_141f62460@@UEAA@XZ": "??1hkbBindable@@UEAA@XZ",
 "?BSBoneSwitchGeneratorBoneData_ctor@f4m_141f621a0@@YAPEAUObject@1@PEAU21@@Z": "??0BSBoneSwitchGeneratorBoneData@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?BSBoneSwitchGeneratorBoneData_dtor@f4m_141f623b0@@YAXPEAUSlotOwner@1@@Z": "??1BSBoneSwitchGeneratorBoneData@@UEAA@XZ",
@@ -10,12 +17,5 @@
 "?hkMemoryRouter_s_memoryRouter@f4m_141f62460@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "BSBoneSwitchGeneratorBoneData_collectBindables": "?collectBindables@BSBoneSwitchGeneratorBoneData@@UEAAXAEAVhkbBindableCollector@@@Z",
 "hkbBindable_dtor": "??1hkbBindable@@UEAA@XZ"
-},
-"2": {
-"??0BSBoneSwitchGeneratorBoneData@f4m_141f621d0@@AEAA@AEBV01@@Z": "??0BSBoneSwitchGeneratorBoneData@@AEAA@AEBV0@@Z",
-"??0hkbBoneWeightArray@f4m_141f621d0@@QEAA@AEBV01@@Z": "??0hkbBoneWeightArray@@QEAA@AEBV0@@Z",
-"??_7BSBoneSwitchGeneratorBoneData@f4m_141f621d0@@6B@": "??_7BSBoneSwitchGeneratorBoneData@@6B@",
-"??_7hkbBindable@f4m_141f621d0@@6B@": "??_7hkbBindable@@6B@",
-"?hkMemoryRouter_s_memoryRouter@f4m_141f621d0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
 }
 }

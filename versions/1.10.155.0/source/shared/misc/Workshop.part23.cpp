@@ -150,42 +150,6 @@ extern "C" TargetStruct* BSTObjectArena_Iterator_ctor_6(TargetStruct* self, Targ
 }
 }   // namespace f4m_1402360d0
 
-// @f4 0x1402360e0
-// BSTObjectArena<hknpBodyId,BSTObjectArenaScrapAlloc,32>::Iterator::Iterator   bstobjectarena.h:526
-namespace f4m_1402360f0 {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
-    void* first;
-    void* second;
-};
-
-// Initializes the record from the two arguments and returns it.
-PairB220* BSTObjectArena_Iterator_ctor_7(PairB220* self, void* first, void* second)
-{
-    self->first = first;
-    self->second = second;
-    return self;
-}
-}   // namespace f4m_1402360f0
-
-// @f4 0x1402360f0
-// BSTObjectArena<hknpBodyId,BSTObjectArenaScrapAlloc,32>::Iterator::Iterator   bstobjectarena.h:474
-namespace f4m_140236100 {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-};
-
-extern "C" TargetStruct* BSTObjectArena_Iterator_ctor_8(TargetStruct* self, TargetStruct* source)
-{
-    self->unk00 = source->unk00;
-    self->unk08 = source->unk08;
-
-    return self;
-}
-}   // namespace f4m_140236100
-
 // @f4 0x140236110
 // BSTScatterTableBase<BSTScatterTableTraits<unsigned int,BSTSet<PowerUtils::GridConnection,BSTScatterTableDefaultHashPolicy> *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned i   bstscattertable.h:906
 namespace f4m_140236120 {

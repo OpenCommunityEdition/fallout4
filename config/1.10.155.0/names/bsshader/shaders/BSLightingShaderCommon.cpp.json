@@ -1,5 +1,5 @@
 {
-"1": {
+"3": {
 "?BSLightingShaderMacros_Get@f4m_1428bd7f0@@YAPEAUShaderMacro@1@IPEAU21@@Z": "?Get@BSLightingShaderMacros@@YAPEAUShaderMacro@BSGraphics@@IPEAU23@@Z",
 "?BSLightingShaderMacros_GetBaseID@f4m_1428bdae0@@YAII@Z": "?GetBaseID@BSLightingShaderMacros@@YAII@Z",
 "?BSLightingShaderMacros_GetBaseIDName@f4m_1428bdaf0@@YAPEADIPEADI@Z": "?GetBaseIDName@BSLightingShaderMacros@@YAPEADIPEADI@Z",
@@ -43,16 +43,5 @@
 "BSLightingShaderVertexConstants_GetString": "?GetString@BSLightingShaderVertexConstants@@YAPEBDI@Z",
 "DAT_14309be70": "??_C@_0EC@BBPKAFON@Add?9your?9constant?9to?9BSLightingS@",
 "__ImageBase": "_sub_140000000"
-},
-"2": {
-"??__EbCompileOnRender@f4m_142b4f970@@YAXXZ": "`dynamic initializer for 'bCompileOnRender''",
-"??__EbSimpleLightingMode@f4m_142b4f9d0@@YAXXZ": "`dynamic initializer for 'bSimpleLightingMode''",
-"??__FbCompileOnRender@f4m_142c0b730@@YAXXZ": "`dynamic atexit destructor for 'bCompileOnRender''",
-"??__FbSimpleLightingMode@f4m_142c0b770@@YAXXZ": "`dynamic atexit destructor for 'bSimpleLightingMode''",
-"?bCompileOnRender@f4m_142b4f970@@3V?$SettingT@VINISettingCollection@@@@A": "?bCompileOnRender@@3V?$SettingT@VINISettingCollection@@@@A",
-"?bCompileOnRender@f4m_142c0b730@@3V?$SettingT@VINISettingCollection@@@@A": "?bCompileOnRender@@3V?$SettingT@VINISettingCollection@@@@A",
-"?bSimpleLightingMode@f4m_142b4f9d0@@3V?$SettingT@VINISettingCollection@@@@A": "?bSimpleLightingMode@@3V?$SettingT@VINISettingCollection@@@@A",
-"?bSimpleLightingMode@f4m_142c0b770@@3V?$SettingT@VINISettingCollection@@@@A": "?bSimpleLightingMode@@3V?$SettingT@VINISettingCollection@@@@A",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 }
 }

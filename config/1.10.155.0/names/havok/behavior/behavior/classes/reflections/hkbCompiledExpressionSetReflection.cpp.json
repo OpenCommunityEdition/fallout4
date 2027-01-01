@@ -1,14 +1,9 @@
 {
-"1": {
-"??0hkArrayBase_ctor@f4m_141de1040@@QEAA@XZ": "??0?$hkArrayBase@UToken@hkbCompiledExpressionSet@@@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"??0hkArray_ctor@f4m_141de1030@@QEAA@XZ": "??0?$hkArray@UToken@hkbCompiledExpressionSet@@UhkContainerHeapAllocator@@@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"??0hkEnum_ctor@f4m_141de1050@@QEAA@XZ": "??0?$hkEnum@W4Operator@Token@hkbCompiledExpressionSet@@C@@QEAA@XZ",
-"??0hkEnum_ctor_2@f4m_141de1060@@QEAA@XZ": "??0?$hkEnum@W4TokenType@Token@hkbCompiledExpressionSet@@C@@QEAA@XZ",
+"2": {
 "??0hkbCompiledExpressionSet_Token_ctor@f4m_141de1070@@QEAA@XZ": "??0Token@hkbCompiledExpressionSet@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?DAT_142dddab0@f4m_142afa940@@3PADA": "??_C@_0BJ@KAMJNDAL@hkbCompiledExpressionSet?$AA@",
 "?DAT_142dfe808@f4m_141de0ff0@@3EA": "??_7hkbCompiledExpressionSet@@6B@",
 "?DAT_142dfe808@f4m_141de1020@@3PAEA": "??_7hkbCompiledExpressionSet@@6B@",
-"?DAT_142dfe808@f4m_141de1080@@3PAEA": "??_7hkbCompiledExpressionSet@@6B@",
 "?DAT_142e4c4c0@f4m_142afa940@@3PADA": "??_C@_0BK@IOCCHFJA@?$CBhkbCompiledExpressionSet?$AA@",
 "?DAT_143856c08@f4m_142afa9a0@@3_KA": "hkbCompiledExpressionSet_TokenClass_Members+0x38",
 "?DAT_143856c30@f4m_142afa9a0@@3_KA": "hkbCompiledExpressionSet_TokenClass_Members+0x60",
@@ -37,8 +32,6 @@
 "?hkbCompiledExpressionSet_Members@f4m_142afa860@@3PAEA": "?Members@hkbCompiledExpressionSet@@2QBUhkInternalClassMember@@B",
 "?hkbCompiledExpressionSet_TokenClass_Members_f@f4m_142afa8d0@@3PAEA": "hkbCompiledExpressionSet_TokenClass_Members",
 "?hkbCompiledExpressionSet_Token_op_new@f4m_141de1090@@YAPEAX_KPEAX@Z": "??2Token@hkbCompiledExpressionSet@@SAPEAX_KPEAX@Z",
-"?hkbCompiledExpressionSet_ctor@f4m_141de1080@@YAPEAUObject@1@PEAU21@@Z": "??0hkbCompiledExpressionSet@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hkbCompiledExpressionSet_op_new@f4m_141de10a0@@YAPEAX_KPEAX@Z": "??2hkbCompiledExpressionSet@@SAPEAX_KPEAX@Z",
 "?init_hkbCompiledExpressionSetClass@f4m_142afa860@@YAXXZ": "`dynamic initializer for 'hkbCompiledExpressionSetClass''",
 "?init_hkbCompiledExpressionSetTokenClass@f4m_142afa8d0@@YAXXZ": "`dynamic initializer for 'hkbCompiledExpressionSetTokenClass''",
 "?init_hkbCompiledExpressionSetTypeInfo@f4m_142afa940@@YAXXZ": "`dynamic initializer for 'hkbCompiledExpressionSetTypeInfo''",

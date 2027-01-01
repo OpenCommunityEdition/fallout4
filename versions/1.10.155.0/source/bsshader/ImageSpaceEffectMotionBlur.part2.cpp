@@ -274,19 +274,3 @@ void ImageSpaceEffectMotionBlur::Setup(ImageSpaceManager* manager, ImageSpaceEff
     SetEffect(0, shader, shaderParam, 0);
 }
 }   // namespace f4m_142871640
-
-// @f4 0x142b4d3d0
-// `dynamic initializer for 'bMBEnable''   imagespaceeffectmotionblur.cpp:11
-namespace f4m_142b4d3e0 {
-// src: PC_PDB_2019 0x142b4d3e0: bMBEnable. One definition, two functions: its dynamic initializer 0x142b4d3e0 and its atexit
-// destructor 0x142c0a5b0.
-SettingT<INIPrefSettingCollection> bMBEnable("bMBEnable:Imagespace", true);
-}   // namespace f4m_142b4d3e0
-
-// @f4 0x142c0a5a0
-// `dynamic atexit destructor for 'bMBEnable''
-namespace f4m_142c0a5b0 {
-// src: PC_PDB_2019 0x142b4d3e0: bMBEnable. One definition, two functions: its dynamic initializer 0x142b4d3e0 and its atexit
-// destructor 0x142c0a5b0.
-SettingT<INIPrefSettingCollection> bMBEnable("bMBEnable:Imagespace", true);
-}   // namespace f4m_142c0a5b0

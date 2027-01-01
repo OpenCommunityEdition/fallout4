@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?atexit_f@f4m_142adfaf0@@YAXPEAI@Z": "atexit",
 "?destroy_s_memoryRouter@f4m_142adfaf0@@3IA": "`dynamic atexit destructor for 'hkMemoryRouter::s_memoryRouter''",
 "?destroy_s_memoryRouter_2@f4m_142bfbfb0@@YAXXZ": "`dynamic atexit destructor for 'hkMemoryRouter::s_memoryRouter''",
@@ -15,7 +15,6 @@
 "?hkMemoryRouter_resetPeakMemoryStatistics@f4m_1414ae920@@YAXPEAUObject@1@@Z": "?resetPeakMemoryStatistics@hkMemoryRouter@@QEAAXXZ",
 "?hkMemoryRouter_s_memoryRouter@f4m_1414ae8c0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkMemoryRouter_s_memoryRouter@f4m_142adfaf0@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkThreadLocalData_ctor@f4m_1414aea80@@YAPEAIPEAI@Z": "??0?$hkThreadLocalData@PEAVhkMemoryRouter@@@@QEAA@XZ",
 "?init_s_memoryRouter@f4m_142adfaf0@@YAXXZ": "`dynamic initializer for 'hkMemoryRouter::s_memoryRouter''"
 }
 }

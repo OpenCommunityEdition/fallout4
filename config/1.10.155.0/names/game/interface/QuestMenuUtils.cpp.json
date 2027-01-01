@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?PipboyQuestData_GetQuestFromInfo@f4m_140c4b840@@YAPEAUTESQuest@1@I@Z": "?GetQuestFromInfo@PipboyQuestData@@SAPEAVTESQuest@@I@Z",
 "?QuestMenuUtils_IsValidForJournal@StateCheck@f4m_140c4b800@@QEAA_NXZ": "?IsValidForJournal@QuestMenuUtils@@SA_NAEBVBGSInstancedQuestObjective@@@Z",
 "?QuestMenuUtils_SetDisplayingMiscObjectives@f4m_140c4b7f0@@YAXXZ": "?SetDisplayingMiscObjectives@QuestMenuUtils@@SAX_N@Z",

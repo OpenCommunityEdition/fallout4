@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?BSFaceCustomizationShaderMacros_Get@f4m_1428df0d0@@YAPEAXPEAUObj@1@PEAPEAX@Z": "?Get@BSFaceCustomizationShaderMacros@@YAPEAUShaderMacro@BSGraphics@@IPEAU23@@Z",
 "?BSFaceCustomizationShaderMacros_GetPixelShaderID@f4m_1428df100@@YAHH@Z": "?GetPixelShaderID@BSFaceCustomizationShaderMacros@@YAII@Z",
 "?BSFaceCustomizationShaderMacros_GetShaderVersion@f4m_1428df110@@YAHH@Z": "?GetShaderVersion@BSFaceCustomizationShaderMacros@@YAIXZ",

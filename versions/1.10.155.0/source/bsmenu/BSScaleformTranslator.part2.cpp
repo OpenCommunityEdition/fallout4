@@ -563,19 +563,3 @@ void BSScaleformTranslator::Translate(TranslateInfo* ptranslateInfo)
     }
 }
 }   // namespace f4m_1422e74f0
-
-// @f4 0x142b24330
-// `dynamic initializer for 'bWriteTranslationFile''   bsscaleformtranslator.cpp:17
-namespace f4m_142b24340 {
-// src: PC_PDB_2019 0x142b24340: bWriteTranslationFile. One definition, two functions: its dynamic initializer 0x142b24340 and its atexit
-// destructor 0x142c017d0.
-SettingT<INISettingCollection> bWriteTranslationFile("bWriteTranslationFile:Interface", false);
-}   // namespace f4m_142b24340
-
-// @f4 0x142c017c0
-// `dynamic atexit destructor for 'bWriteTranslationFile''
-namespace f4m_142c017d0 {
-// src: PC_PDB_2019 0x142b24340: bWriteTranslationFile. One definition, two functions: its dynamic initializer 0x142b24340 and its atexit
-// destructor 0x142c017d0.
-SettingT<INISettingCollection> bWriteTranslationFile("bWriteTranslationFile:Interface", false);
-}   // namespace f4m_142c017d0

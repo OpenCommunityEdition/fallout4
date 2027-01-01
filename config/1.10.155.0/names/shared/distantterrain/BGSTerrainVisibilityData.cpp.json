@@ -1,5 +1,15 @@
 {
-"1": {
+"2": {
+"?Allocate@BSBitFieldHeapAllocator@f4m_1407cb3a0@@QEAAXI@Z": "?Allocate@BSBitFieldHeapAllocator@@QEAAXI@Z",
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?BSBitField_scalar_deleting_destructor@?$BSBitField@VBSBitFieldHeapAllocator@f4m_1407cb3a0@@@f4m_1407cb3a0@@QEAAXI@Z": "??_G?$BSBitField@VBSBitFieldHeapAllocator@@@@QEAAPEAXI@Z",
+"?DAT_1438cc980@f4m_1407cb3a0@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_1407cb3a0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?GetChunkData@TESFile@f4m_1407cb3a0@@QEAA_NPEAXI@Z": "?GetChunkData@TESFile@@QEAA_NPEAXI@Z",
+"?Load@BGSTerrainVisibilityData@f4m_1407cb3a0@@QEAAXPEAVTESFile@2@@Z": "?Load@BGSTerrainVisibilityData@@QEAAXPEAVTESFile@@@Z",
+"?MemoryManager_UpdateInitState@f4m_1407cb3a0@@YAXPEAVMemoryManager@@PEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
+},
+"3": {
 "?Allocate@BSBitFieldHeapAllocator@f4m_1407cb910@@QEAAXI@Z": "?Allocate@BSBitFieldHeapAllocator@@QEAAXI@Z",
 "?BGSTerrainVisibilityData_SetVisible@BGSTerrainVisibilityData_1407cb350@f4m_1407cb350@@QEAAXPEAX_N@Z": "?SetVisible@BGSTerrainVisibilityData@@QEAAXPEAVBGSTerrainNode@@_N@Z",
 "?BGSTerrainVisibilityData_ctor@f4m_1407cb1a0@@YAPEAXPEAPEAXPEAX@Z": "??0BGSTerrainVisibilityData@@QEAA@PEAV?$BSBitField@VBSBitFieldHeapAllocator@@@@@Z",
@@ -53,15 +63,5 @@
 "DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
-},
-"2": {
-"?Allocate@BSBitFieldHeapAllocator@f4m_1407cb3a0@@QEAAXI@Z": "?Allocate@BSBitFieldHeapAllocator@@QEAAXI@Z",
-"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?BSBitField_scalar_deleting_destructor@?$BSBitField@VBSBitFieldHeapAllocator@f4m_1407cb3a0@@@f4m_1407cb3a0@@QEAAXI@Z": "??_G?$BSBitField@VBSBitFieldHeapAllocator@@@@QEAAPEAXI@Z",
-"?DAT_1438cc980@f4m_1407cb3a0@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_1407cb3a0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?GetChunkData@TESFile@f4m_1407cb3a0@@QEAA_NPEAXI@Z": "?GetChunkData@TESFile@@QEAA_NPEAXI@Z",
-"?Load@BGSTerrainVisibilityData@f4m_1407cb3a0@@QEAAXPEAVTESFile@2@@Z": "?Load@BGSTerrainVisibilityData@@QEAAXPEAVTESFile@@@Z",
-"?MemoryManager_UpdateInitState@f4m_1407cb3a0@@YAXPEAVMemoryManager@@PEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
 }
 }

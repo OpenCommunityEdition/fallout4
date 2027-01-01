@@ -1,5 +1,25 @@
 {
-"1": {
+"2": {
+"?AdjustBezier@NiInterpScalar@f4m_141c4b0d0@@SAXMMAEAMMM0MM00@Z": "?AdjustBezier@NiInterpScalar@@SAXMMAEAMMM0MM00@Z",
+"?AllocFloatElemArray_141c4afd0@f4m_141c4afd0@@YAPEAUElem_141c4afd0@1@I@Z": "?CreateArray@NiBezFloatKey@@KAPEAVNiAnimationKey@@I@Z",
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?Allocate@MemoryManager@f4m_141c4ad00@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?CreateFromStream@NiBezFloatKey@f4m_141c4ad00@@KAPEAVNiAnimationKey@2@AEAVNiStream@2@I@Z": "?CreateFromStream@NiBezFloatKey@@KAPEAVNiAnimationKey@@AEAVNiStream@@I@Z",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?GenInterpDefault@NiFloatKey@f4m_141c4b0d0@@KAMMPEAV12@W4KeyType@NiAnimationKey@2@IE@Z": "?GenInterpDefault@NiFloatKey@@KAMMPEAV1@W4KeyType@NiAnimationKey@@IE@Z",
+"?Insert@NiBezFloatKey@f4m_141c4b0d0@@KA_NMAEAPEAVNiAnimationKey@2@AEAI@Z": "?Insert@NiBezFloatKey@@KA_NMAEAPEAVNiAnimationKey@@AEAI@Z",
+"?LoadBinary@NiFloatKey@f4m_141c4ad00@@IEAAXAEAVNiStream@2@@Z": "?LoadBinary@NiFloatKey@@IEAAXAEAVNiStream@@@Z",
+"?OkayToInsert@NiAnimationKey@f4m_141c4b0d0@@SA_NMPEBV12@IAEAIE@Z": "?OkayToInsert@NiAnimationKey@@SA_NMPEBV1@IAEAIE@Z",
+"?UpdateInitState@MemoryManager@f4m_141c4ad00@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
+},
+"3": {
+"?NiBezFloatKey_Equal@Pair_141c4b3f0@f4m_141c4b3f0@@QEBA_NPEBU12@@Z": "?Equal@NiBezFloatKey@@KA_NAEBVNiAnimationKey@@0@Z",
+"?NiFloatKey_Equal@Pair_141c4b3f0@f4m_141c4b3f0@@QEBA_NPEBU12@@Z": "?Equal@NiFloatKey@@KA_NAEBVNiAnimationKey@@0@Z"
+},
+"4": {
 "?DAT_1438cc980@f4m_141c4b070@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cc980@f4m_141c4b4a0@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_141c4b070@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
@@ -63,25 +83,5 @@
 "?bRegistered@f4m_141c4abc0@@3EA": "bRegistered",
 "?init_theNiBezFloatKeyautoloader@f4m_142af1f20@@YAXXZ": "`dynamic initializer for 'theNiBezFloatKeyautoloader''",
 "__ImageBase": "_sub_140000000"
-},
-"2": {
-"?AdjustBezier@NiInterpScalar@f4m_141c4b0d0@@SAXMMAEAMMM0MM00@Z": "?AdjustBezier@NiInterpScalar@@SAXMMAEAMMM0MM00@Z",
-"?AllocFloatElemArray_141c4afd0@f4m_141c4afd0@@YAPEAUElem_141c4afd0@1@I@Z": "?CreateArray@NiBezFloatKey@@KAPEAVNiAnimationKey@@I@Z",
-"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?Allocate@MemoryManager@f4m_141c4ad00@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?CreateFromStream@NiBezFloatKey@f4m_141c4ad00@@KAPEAVNiAnimationKey@2@AEAVNiStream@2@I@Z": "?CreateFromStream@NiBezFloatKey@@KAPEAVNiAnimationKey@@AEAVNiStream@@I@Z",
-"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?GenInterpDefault@NiFloatKey@f4m_141c4b0d0@@KAMMPEAV12@W4KeyType@NiAnimationKey@2@IE@Z": "?GenInterpDefault@NiFloatKey@@KAMMPEAV1@W4KeyType@NiAnimationKey@@IE@Z",
-"?Insert@NiBezFloatKey@f4m_141c4b0d0@@KA_NMAEAPEAVNiAnimationKey@2@AEAI@Z": "?Insert@NiBezFloatKey@@KA_NMAEAPEAVNiAnimationKey@@AEAI@Z",
-"?LoadBinary@NiFloatKey@f4m_141c4ad00@@IEAAXAEAVNiStream@2@@Z": "?LoadBinary@NiFloatKey@@IEAAXAEAVNiStream@@@Z",
-"?OkayToInsert@NiAnimationKey@f4m_141c4b0d0@@SA_NMPEBV12@IAEAIE@Z": "?OkayToInsert@NiAnimationKey@@SA_NMPEBV1@IAEAIE@Z",
-"?UpdateInitState@MemoryManager@f4m_141c4ad00@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
-},
-"3": {
-"?NiBezFloatKey_Equal@Pair_141c4b3f0@f4m_141c4b3f0@@QEBA_NPEBU12@@Z": "?Equal@NiBezFloatKey@@KA_NAEBVNiAnimationKey@@0@Z",
-"?NiFloatKey_Equal@Pair_141c4b3f0@f4m_141c4b3f0@@QEBA_NPEBU12@@Z": "?Equal@NiFloatKey@@KA_NAEBVNiAnimationKey@@0@Z"
 }
 }

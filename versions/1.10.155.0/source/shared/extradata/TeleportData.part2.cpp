@@ -161,19 +161,3 @@ const BGSLocalizedString& DoorTeleportData::GetTeleportCellMapName() const
     return DAT_1458d0690;
 }
 }   // namespace f4m_1400e0020
-
-// @f4 0x1429a7800
-// `dynamic initializer for 'bAllowTransitionCells''   teleportdata.cpp:34
-namespace f4m_1429a7810 {
-// src: PC_PDB_2019 0x1429a7810: bAllowTransitionCells. One definition, two functions: its dynamic initializer 0x1429a7810 and its atexit
-// destructor 0x142b552e0.
-SettingT<INISettingCollection> bAllowTransitionCells("bAllowTransitionCells:General", true);
-}   // namespace f4m_1429a7810
-
-// @f4 0x142b552d0
-// `dynamic atexit destructor for 'bAllowTransitionCells''
-namespace f4m_142b552e0 {
-// src: PC_PDB_2019 0x1429a7810: bAllowTransitionCells. One definition, two functions: its dynamic initializer 0x1429a7810 and its atexit
-// destructor 0x142b552e0.
-SettingT<INISettingCollection> bAllowTransitionCells("bAllowTransitionCells:General", true);
-}   // namespace f4m_142b552e0

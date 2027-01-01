@@ -1,5 +1,18 @@
 {
-"1": {
+"2": {
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?BSFixedString_ctor@f4m_141c3f690@@YAXPEAVMorphTargetName@1@@Z": "??0BSFixedString@@QEAA@XZ",
+"?DAT_1438cc980@f4m_141c3f690@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_141c3f690@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?LoadBinary@NiMorphData@f4m_141c3f690@@UEAAXAEAVNiStream@2@@Z": "?LoadBinary@NiMorphData@@UEAAXAEAVNiStream@@@Z",
+"?MemoryManager_UpdateInitState@f4m_141c3f690@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?NiMorphData_MorphTarget_LoadBinary@f4m_141c3f690@@YAXPEAUMorphTarget@1@PEAVNiStream@1@I@Z": "?LoadBinary@MorphTarget@NiMorphData@@QEAAXAEAVNiStream@@I@Z",
+"?NiObject_LoadBinary@f4m_141c3f690@@YAXPEAVNiMorphData@1@PEAVNiStream@1@@Z": "?LoadBinary@NiObject@@UEAAXAEAVNiStream@@@Z"
+},
+"3": {
+"?IsEqual@MorphTarget@NiMorphData@f4m_141c3fe50@@QEAA_NPEAV123@I@Z": "?IsEqual@MorphTarget@NiMorphData@@QEAA_NPEAV12@I@Z"
+},
+"4": {
 "??0NiObject_NiObject_ctor@f4m_141c3fa50@@QEAA@XZ": "??0NiObject@@IEAA@XZ",
 "??_7NiMorphData@f4m_141c3fa50@@6B@": "??_7NiMorphData@@6B@",
 "?Allocate@MemoryManager@f4m_141c3fcd0@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
@@ -18,7 +31,6 @@
 "?DAT_1438cce00@f4m_141c3fcd0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_1438cce00@f4m_141c40070@@3PAEA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_1438cce00@f4m_141c401a0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?GetRTTI@NiMorphData@f4m_141c40220@@UEBAPEBUNiRTTI@2@XZ": "?GetRTTI@NiMorphData@@UEBAPEBVNiRTTI@@XZ",
 "?IsEqual@MorphTarget@NiMorphData@f4m_141c3f990@@QEAA_NPEAV123@I@Z": "?IsEqual@MorphTarget@NiMorphData@@QEAA_NPEAV12@I@Z",
 "?IsEqual@NiMorphData@f4m_141c3f990@@UEAA_NPEAVNiObject@2@@Z": "?IsEqual@NiMorphData@@UEAA_NPEAVNiObject@@@Z",
 "?IsEqual@NiObject@f4m_141c3f990@@UEAA_NPEAV12@@Z": "?IsEqual@NiObject@@UEAA_NPEAV1@@Z",
@@ -39,9 +51,7 @@
 "?NiMorphData_MorphTarget_vector_deleting_destructor@f4m_141c40070@@YA_J_JH@Z": "??_EMorphTarget@NiMorphData@@QEAAPEAXI@Z",
 "?NiMorphData_MorphTarget_vector_deleting_destructor@f4m_141c401a0@@YAPEAXPEAXH@Z": "??_EMorphTarget@NiMorphData@@QEAAPEAXI@Z",
 "?NiMorphData_SaveBinary@f4m_141c3f890@@YAXPEAUObject_141c3f890@1@PEAVStream_141c3f890@1@@Z": "?SaveBinary@NiMorphData@@UEAAXAEAVNiStream@@@Z",
-"?NiMorphData_SetRelativeTargets@f4m_141c40290@@YAXPEAUUnknownRecord@1@E@Z": "?SetRelativeTargets@NiMorphData@@QEAAX_N@Z",
 "?NiMorphData_ctor@f4m_141c3fb10@@YAPEAUObject@1@PEAU21@@Z": "??0NiMorphData@@QEAA@XZ",
-"?NiMorphData_ms_RTTI@f4m_141c40220@@3UNiRTTI@1@B": "?ms_RTTI@NiMorphData@@2VNiRTTI@@B",
 "?NiMorphData_ms_RTTI@f4m_142af1ab0@@3UTypeRegistration@1@A": "?ms_RTTI@NiMorphData@@2VNiRTTI@@B",
 "?NiMorphData_scalar_deleting_destructor@f4m_141c401a0@@YAPEAXPEAUObject@1@H@Z": "??_ENiMorphData@@UEAAPEAXI@Z",
 "?NiObject_LinkObject@f4m_141c3f800@@YAXXZ": "?LinkObject@NiObject@@UEAAXAEAVNiStream@@@Z",
@@ -70,18 +80,5 @@
 "NiMorphData_ReplaceTargets": "?ReplaceTargets@NiMorphData@@QEAAXPEAVMorphTarget@1@II@Z",
 "NiMorphData_dtor": "??1NiMorphData@@UEAA@XZ",
 "NiRefObject_ms_uiObjects": "?ms_uiObjects@NiRefObject@@0IA"
-},
-"2": {
-"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?BSFixedString_ctor@f4m_141c3f690@@YAXPEAVMorphTargetName@1@@Z": "??0BSFixedString@@QEAA@XZ",
-"?DAT_1438cc980@f4m_141c3f690@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141c3f690@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?LoadBinary@NiMorphData@f4m_141c3f690@@UEAAXAEAVNiStream@2@@Z": "?LoadBinary@NiMorphData@@UEAAXAEAVNiStream@@@Z",
-"?MemoryManager_UpdateInitState@f4m_141c3f690@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?NiMorphData_MorphTarget_LoadBinary@f4m_141c3f690@@YAXPEAUMorphTarget@1@PEAVNiStream@1@I@Z": "?LoadBinary@MorphTarget@NiMorphData@@QEAAXAEAVNiStream@@I@Z",
-"?NiObject_LoadBinary@f4m_141c3f690@@YAXPEAVNiMorphData@1@PEAVNiStream@1@@Z": "?LoadBinary@NiObject@@UEAAXAEAVNiStream@@@Z"
-},
-"3": {
-"?IsEqual@MorphTarget@NiMorphData@f4m_141c3fe50@@QEAA_NPEAV123@I@Z": "?IsEqual@MorphTarget@NiMorphData@@QEAA_NPEAV12@I@Z"
 }
 }

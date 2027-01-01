@@ -46,11 +46,3 @@ public:
 VATSCameraState::VATSCameraState(TESCamera& arCamera, unsigned int auiID)
     : TESCameraState(arCamera, auiID), VATSRotation(BSTPoint3_ZERO), pPrevCamLocationObj(0) {}
 }   // namespace f4m_1412564b0
-
-// @f4 0x142bf0330
-// `dynamic atexit destructor for 'fVATSCameraCasterSpringStrength_G''
-namespace f4m_142bf0340 {
-// src: PC_PDB_2019 0x142ac63b0: fVATSCameraCasterSpringStrength_G. One definition, two functions: its dynamic initializer 0x142ac63b0 and its atexit
-// destructor 0x142bf0340.
-SettingT<GameSettingCollection> fVATSCameraCasterSpringStrength_G("fVATSCameraCasterSpringStrength", 10.0f);
-}   // namespace f4m_142bf0340

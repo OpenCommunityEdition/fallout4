@@ -3,38 +3,6 @@
 #include <new>
 #include <intrin.h>
 
-// @f4 0x1416e95f0
-// BSTArray<BSFixedString,BSTArrayHeapAllocator>::ConstructItems<char *>   bstarray.inl:1352
-namespace f4m_1416e9600 {
-class BSFixedString
-{
-public:
-    const char* data;
-
-    BSFixedString(const char* text);
-};
-
-struct FixedStringArray
-{
-    BSFixedString* data;
-    uint32_t capacity;
-    uint32_t unk0C;
-    uint32_t size;
-
-    void BSTArray_ConstructItems(uint32_t index, uint32_t count, const char* value);
-};
-
-void FixedStringArray::BSTArray_ConstructItems(uint32_t index, uint32_t count, const char* value)
-{
-    BSFixedString* item = data + index;
-    for (uint32_t i = 0; i < count; ++i)
-    {
-        new (item) BSFixedString(value);
-        ++item;
-    }
-}
-}   // namespace f4m_1416e9600
-
 // @f4 0x1416e9640
 // BSResource::EntryDBBase<BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTraits> > >::DirectoryForEachStream<<lambda_4e87f40f07d36020889ef49af0757252> >   bsresourceentrydb.h:1029
 namespace f4m_1416e9650 {

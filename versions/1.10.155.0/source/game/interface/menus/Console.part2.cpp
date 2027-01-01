@@ -2634,45 +2634,6 @@ uint32_t Unknown141261e70Array::BSTArray_Add()
 }
 }   // namespace f4m_141261e70
 
-// @f4 0x1412620b0
-// BSTArray<ConsoleCommand,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_1412620c0 {
-struct Half_FUN_1404e16f0
-{
-    ~Half_FUN_1404e16f0();
-    char data[0x80];
-};
-
-// An array element made of two halves, each with its own destructor.
-struct Element_1412620c0
-{
-    Half_FUN_1404e16f0 first;   // 0x00
-    Half_FUN_1404e16f0 second;  // 0x80
-};
-
-struct ElementArray_1412620c0 : public BSTArrayHeapAllocator
-{
-    void BSTArray_Clear(bool freeMemory);
-
-    BSTArrayBase base;          // 0x10
-};
-
-// Destroys every element and empties the array, also freeing the block when freeMemory is set.
-void ElementArray_1412620c0::BSTArray_Clear(bool freeMemory)
-{
-    Element_1412620c0* items = (Element_1412620c0*)data;
-    if (items)
-    {
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count; ++i)
-            items[i].~Element_1412620c0();
-        if (freeMemory)
-            Deallocate();
-        base.size = 0;
-    }
-}
-}   // namespace f4m_1412620c0
-
 // @f4 0x141262210
 // BSTArray<ConsoleCommand,BSTArrayHeapAllocator>::ConstructDefaultItems   bstarray.inl:1313
 namespace f4m_141262220 {

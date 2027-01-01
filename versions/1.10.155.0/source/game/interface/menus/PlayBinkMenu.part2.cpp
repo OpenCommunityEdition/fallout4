@@ -859,83 +859,6 @@ void UIMessageQueue_AddMessage(Container* self, void* source, int count, Object*
 }
 }   // namespace f4m_140ba1c20
 
-// @f4 0x140ba20b0
-// BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>::EventSource<BinkMovieStoppedPlayingEvent>   bstglobalevent.h:112
-namespace f4m_140ba20c0 {
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-void BSTEventSource_RegisterSink(void* manager, void* source);
-
-namespace BSTGlobalEvent {
-    struct KillSDMEvent;
-    template <class T> class EventSource;
-}
-struct BinkMovieStoppedPlayingEvent;
-
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
-
-struct EventSourceSingleton {
-    EventSourceSingleton();
-
-    uint8_t unk08;
-};
-
-extern BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>* DAT_145a68650;
-
-struct EventSinkArray {
-    EventSinkArray() {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct EventSourceLock {
-    EventSourceLock() {
-        lock.owningThread = 0;
-        lock.lockCount = 0;
-    }
-
-    volatile BSSpinLock lock;
-};
-
-template <class Event>
-struct BSTEventSource {
-    BSTEventSource() : notifying(false) {}
-
-    EventSourceLock lock;
-    EventSinkArray sinks;
-    EventSinkArray pendingRegisters;
-    EventSinkArray pendingUnregisters;
-    bool notifying;
-};
-
-namespace BSTGlobalEvent {
-    template <>
-    class EventSource<BinkMovieStoppedPlayingEvent> : public EventSourceSingleton, public BSTEventSink<KillSDMEvent>, public BSTEventSource<BinkMovieStoppedPlayingEvent> {
-    public:
-        EventSource(void* manager);
-        virtual ~EventSource();
-    };
-}
-
-inline EventSourceSingleton::EventSourceSingleton() {
-    DAT_145a68650 = static_cast<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>*>(this);
-}
-
-// src: RTTI (vtable)
-BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>::EventSource(void* manager) {
-    BSTEventSource_RegisterSink(manager, this);
-}
-}   // namespace f4m_140ba20c0
-
 // @f4 0x140ba2710
 // TMenuFactory<PlayBinkMenu,&g_pPlayBinkMenuNameA>::CreateMenu   tmenufactory.h:49
 namespace f4m_140ba2720 {
@@ -1015,19 +938,3 @@ IMenu* TMenuFactory<PlayBinkMenu, &g_pPlayBinkMenuName>::CreateMenu(UIMessage& m
     return 0;
 }
 }   // namespace f4m_140ba2720
-
-// @f4 0x142a89e00
-// `dynamic initializer for 'uPlayBinkMenuSkipWindow''   playbinkmenu.cpp:103
-namespace f4m_142a89e10 {
-// src: PC_PDB_2019 0x142a89e10: uPlayBinkMenuSkipWindow. One definition, two functions: its dynamic initializer 0x142a89e10 and its atexit
-// destructor 0x142bcfad0.
-SettingT<INISettingCollection> uPlayBinkMenuSkipWindow("uPlayBinkMenuSkipWindow:Interface", 3000u);
-}   // namespace f4m_142a89e10
-
-// @f4 0x142bcfac0
-// `dynamic atexit destructor for 'uPlayBinkMenuSkipWindow''
-namespace f4m_142bcfad0 {
-// src: PC_PDB_2019 0x142a89e10: uPlayBinkMenuSkipWindow. One definition, two functions: its dynamic initializer 0x142a89e10 and its atexit
-// destructor 0x142bcfad0.
-SettingT<INISettingCollection> uPlayBinkMenuSkipWindow("uPlayBinkMenuSkipWindow:Interface", 3000u);
-}   // namespace f4m_142bcfad0

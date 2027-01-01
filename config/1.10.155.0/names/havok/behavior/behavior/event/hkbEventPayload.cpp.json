@@ -1,21 +1,13 @@
 {
-"1": {
-"?clearAndDeallocate@?$hkArray_1418721e0@UElem_1418721e0@f4m_1418721e0@@@f4m_1418721e0@@QEAAXXZ": "??1?$hkArray@PEAVhkbEventPayload@@UhkContainerHeapAllocator@@@@QEAA@XZ",
-"?clearAndDeallocate@?$hkArray_141872380@UElem_141872380@f4m_141872380@@@f4m_141872380@@QEAAXXZ": "?clearAndDeallocate@?$hkArray@PEAVhkbEventPayload@@UhkContainerHeapAllocator@@@@QEAAXXZ",
-"?hkArrayBase_clearAndDeallocate@f4m_141872310@@YAXPEAUValueBuffer_141505ed0@1@PEAVAllocator_141505ed0@1@@Z": "?_clearAndDeallocate@?$hkArrayBase@PEAVhkbEventPayload@@@@QEAAXAEAVhkMemoryAllocator@@@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141872250@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_1418722b0@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_1418722b0@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkbEventPayloadList_dtor@f4m_1418722b0@@YAXPEAVhkReferencedObject@1@@Z": "??1hkbEventPayloadList@@UEAA@XZ",
-"?hkbEventPayloadList_op_delete@f4m_141872250@@YAXPEAUGameObject@1@_K@Z": "??3hkbEventPayloadList@@SAXPEAX_K@Z",
-"?hkbEventPayloadList_scalar_deleting_destructor@f4m_1418722b0@@YAPEAXPEAVhkReferencedObject@1@I@Z": "??_EhkbEventPayloadList@@UEAAPEAXI@Z",
-"?hkbStringEventPayload_getClassType@f4m_1418720e0@@YAXXZ": "?getClassType@hkbStringEventPayload@@UEBAPEBVhkClass@@XZ",
-"?hkbStringEventPayload_staticClass@f4m_1418720e0@@YAXXZ": "?staticClass@hkbStringEventPayload@@SAAEBVhkClass@@XZ",
-"hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
-},
 "2": {
 "??1hkbEventPayloadList@f4m_1418720f0@@UEAA@XZ": "??1hkbEventPayloadList@@UEAA@XZ",
 "??_7hkBaseObject@f4m_1418720f0@@6B@": "??_7hkBaseObject@@6B@",
 "??_7hkbEventPayloadList@f4m_1418720f0@@6B@": "??_7hkbEventPayloadList@@6B@",
 "?hkContainerHeapAllocator_s_alloc@f4m_1418720f0@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
+},
+"3": {
+"?hkbStringEventPayload_getClassType@f4m_1418720e0@@YAXXZ": "?getClassType@hkbStringEventPayload@@UEBAPEBVhkClass@@XZ",
+"?hkbStringEventPayload_staticClass@f4m_1418720e0@@YAXXZ": "?staticClass@hkbStringEventPayload@@SAAEBVhkClass@@XZ",
+"hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
 }
 }

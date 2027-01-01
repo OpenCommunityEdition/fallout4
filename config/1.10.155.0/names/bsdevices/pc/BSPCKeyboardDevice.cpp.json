@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?BSInputEventQueue_AddCharEvent@f4m_141b2f360@@YAXPEAX@Z": "?AddCharEvent@BSInputEventQueue@@QEAAXI@Z",
 "?BSPCKeyboardDevice_ClearInputState@f4m_141b2f140@@YAXPEAUState_141b2f140@1@@Z": "?ClearInputState@BSPCKeyboardDevice@@UEAAXXZ",
 "?BSPCKeyboardDevice_Initialize@f4m_141b2f000@@YAX_J@Z": "?Initialize@BSPCKeyboardDevice@@UEAAXXZ",

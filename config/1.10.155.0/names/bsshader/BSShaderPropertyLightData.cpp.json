@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?AttachLight@BSShaderPropertyLightData@f4m_1428b9960@@QEAAXPEAVBSLight@2@PEAVNiBound@2@@Z": "?AttachLight@BSShaderPropertyLightData@@QEAAXPEAVBSLight@@PEAVNiBound@@@Z",
 "?BSLight_GetLuminanceToBound@f4m_1428b97b0@@YAMPEAVTrack@1@PEAX@Z": "?GetLuminanceToBound@BSLight@@QEAAMPEAVNiBound@@@Z",
@@ -18,10 +18,6 @@
 "?BSShaderPropertyLightData_RemoveFromLights@f4m_1428b9840@@YAXPEAUTarget@1@PEAX@Z": "?RemoveFromLights@BSShaderPropertyLightData@@QEAAXPEAVBSFadeNode@@@Z",
 "?BSShaderPropertyLightData_RemoveLight@Stand@f4m_1428b9b50@@QEAAXPEAVItem@2@@Z": "?RemoveLight@BSShaderPropertyLightData@@QEAAXPEAVBSLight@@@Z",
 "?BSTArrayBase_InsertUninitialized@f4m_1428b9960@@YA_NPEAUBSTArrayBase@@PEAX1III@Z": "?InsertUninitialized@BSTArrayBase@@QEAA_NAEBUIAllocatorFunctor@1@PEAXIII@Z",
-"?BSTArrayBase_InsertUninitialized@f4m_1428b9fb0@@YA_NPEAUBSTArrayBase@@AEAUIAllocatorFunctor@2@PEAXIII@Z": "?InsertUninitialized@BSTArrayBase@@QEAA_NAEBUIAllocatorFunctor@1@PEAXIII@Z",
-"?BSTArrayBase_InsertUninitialized@f4m_1428ba020@@YAXPEAUBSTArrayBase@@AEAUIAllocatorFunctor@2@PEAXIII@Z": "?InsertUninitialized@BSTArrayBase@@QEAA_NAEBUIAllocatorFunctor@1@PEAXIII@Z",
-"?BSTArray_Insert@f4m_1428b9fb0@@YA_NPEAUFUN_1428b9fb0_Array@1@IPEB_K@Z": "?Insert@?$BSTArray@PEAVBSLight@@VBSTArrayHeapAllocator@@@@QEAA_NIAEBQEAVBSLight@@@Z",
-"?BSTArray_InsertUninitialized@Array@f4m_1428ba020@@QEAAXI@Z": "?InsertUninitialized@?$BSTArray@PEAVBSLight@@VBSTArrayHeapAllocator@@@@AEAA_NI@Z",
 "?BSTArray_Remove@f4m_1428b9960@@YAXPEAXII@Z": "?Remove@?$BSTArray@PEAVBSLight@@VBSTArrayHeapAllocator@@@@QEAAXII@Z",
 "?CreateActiveLightList@BSShaderPropertyLightData@f4m_1428b9cf0@@QEAAIQEAPEAVBSLight@2@IPEAVShadowSceneNode@2@_N@Z": "?CreateActiveLightList@BSShaderPropertyLightData@@QEAAIQEAPEAVBSLight@@IPEAVShadowSceneNode@@_N@Z",
 "?DAT_14309ba20@f4m_1428b97b0@@3MA": "__real@c47a0000",
@@ -31,9 +27,7 @@
 "?DAT_146721bb0@f4m_1428b9960@@3IA": "?St@BSShaderManager@@0UState@1@A+0x40",
 "?DAT_146721bb0@f4m_1428b9b50@@3HA": "?St@BSShaderManager@@0UState@1@A+0x40",
 "?DAT_146721bb0@f4m_1428b9c10@@3IA": "?St@BSShaderManager@@0UState@1@A+0x40",
-"?RemoveFirstEqual_2@f4m_1428b9e60@@YA_NPEAUPointerArray@1@PEAPEAX@Z": "??$RemoveFirstEqual@PEAVBSLight@@U?$ArrayEqualFunctor@PEAVBSLight@@PEAV1@@@VBSTArrayHeapAllocator@@PEAV1@@@YA_NAEAV?$BSTArray@PEAVBSLight@@VBSTArrayHeapAllocator@@@@AEBQEAVBSLight@@AEBU?$ArrayEqualFunctor@PEAVBSLight@@PEAV1@@@@Z",
 "?RemoveFirstEqual_f@ItemArray@f4m_1428b9b50@@QEAAXAEBQEAVItem@2@@Z": "??$RemoveFirstEqual@PEAVBSLight@@VBSTArrayHeapAllocator@@PEAV1@@@YA_NAEAV?$BSTArray@PEAVBSLight@@VBSTArrayHeapAllocator@@@@AEBQEAVBSLight@@@Z",
-"?RemoveFirstEqual_f@f4m_1428b9f00@@YA_NPEAUPointerArray@1@PEAPEAX@Z": "??$RemoveFirstEqual@PEAVBSLight@@VBSTArrayHeapAllocator@@PEAV1@@@YA_NAEAV?$BSTArray@PEAVBSLight@@VBSTArrayHeapAllocator@@@@AEBQEAVBSLight@@@Z",
 "?atexit_f@f4m_142b4f930@@YAXPEAX@Z": "atexit",
 "?destroy_MaxKeyValue@f4m_142b4f930@@3DA": "`dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSTextureDB::DBTraits> >,1024>::MaxKeyValue''",
 "?destroy_MaxKeyValue_2@f4m_142c0b710@@YAXXZ": "`dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSTextureDB::DBTraits> >,1024>::MaxKeyValue''",

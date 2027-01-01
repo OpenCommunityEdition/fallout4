@@ -651,19 +651,3 @@ void CombatThreatMap::SetupPathingRequest(CombatPathingRequest *apRequest) const
   }
 }
 }   // namespace f4m_1410a92f0
-
-// @f4 0x142abb0d0
-// `dynamic initializer for 'bDebugCombatThreats''   combatthreatmap.cpp:62
-namespace f4m_142abb0e0 {
-// src: PC_PDB_2019 0x142abb0e0: bDebugCombatThreats. One definition, two functions: its dynamic initializer 0x142abb0e0 and its atexit
-// destructor 0x142beafb0.
-SettingT<INISettingCollection> bDebugCombatThreats("bDebugCombatThreats:Combat", false);
-}   // namespace f4m_142abb0e0
-
-// @f4 0x142beafa0
-// `dynamic atexit destructor for 'bDebugCombatThreats''
-namespace f4m_142beafb0 {
-// src: PC_PDB_2019 0x142abb0e0: bDebugCombatThreats. One definition, two functions: its dynamic initializer 0x142abb0e0 and its atexit
-// destructor 0x142beafb0.
-SettingT<INISettingCollection> bDebugCombatThreats("bDebugCombatThreats:Combat", false);
-}   // namespace f4m_142beafb0

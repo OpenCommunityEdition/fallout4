@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?BSAutoReadAndWriteLock_ctor@f4m_141b10c50@@YAPEAUObject@1@PEAU21@PEAUArg1@1@@Z": "??0BSAutoReadAndWriteLock@@QEAA@AEAVBSReadWriteLock@@@Z",
 "?BSAutoReadAndWriteLock_dtor@f4m_141b10ca0@@YAXPEAUSpinLockGuard@1@@Z": "??1BSAutoReadAndWriteLock@@QEAA@XZ",
 "?BSReadWriteLock_IsWritingThread@f4m_141b10c30@@YA_NPEBULock_141b10c30@1@@Z": "?IsWritingThread@BSReadWriteLock@@QEAA_NXZ",

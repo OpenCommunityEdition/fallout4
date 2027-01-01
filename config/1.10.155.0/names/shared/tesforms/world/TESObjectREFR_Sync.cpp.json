@@ -1,5 +1,27 @@
 {
-"1": {
+"2": {
+"??0NiTimeController@f4m_140487670@@QEAA@XZ": "??0NiTimeController@@QEAA@XZ",
+"??_7REFRSyncController@TESObjectREFRSync@f4m_140487670@@6B@": "??_7REFRSyncController@TESObjectREFRSync@@6B@",
+"?Allocate@MemoryManager@f4m_140487670@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?CopyMembers@NiTimeController@f4m_140487670@@QEAAXPEAV12@AEAVNiCloningProcess@2@@Z": "?CopyMembers@NiTimeController@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
+"?CreateClone@REFRSyncController@TESObjectREFRSync@f4m_140487670@@UEAAPEAVNiObject@@AEAVNiCloningProcess@3@@Z": "?CreateClone@REFRSyncController@TESObjectREFRSync@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
+"?DAT_1438cc980@f4m_140487670@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_140487670@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?UpdateInitState@MemoryManager@f4m_140487670@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?etMemContextS@f4m_140487670@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+},
+"3": {
+"?BSPointerHandleManagerInterface_GetSmartPointer@f4m_1404877b0@@YA_NAEAV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VTESObjectREFR@@@1@@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@@@@SA_NAEAV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+"?BSPointerHandleManager_HandleEntries@f4m_1404877b0@@3PAUHandleEntry@1@A": "?HandleEntries@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1PAVEntry@1@A",
+"?DirectX_g_XMMask3@f4m_1404877b0@@3T__m128@@B": "?g_XMMask3@DirectX@@3UXMVECTORI32@1@B",
+"?DirectX_g_XMMaskW@f4m_1404877b0@@3T__m128@@B": "?g_XMMaskW@DirectX@@3UXMVECTORI32@1@B",
+"?GetTransform@bhkNPCollisionObject@f4m_1404877b0@@QEBA_NAEAVhkTransformf@@@Z": "?GetTransform@bhkNPCollisionObject@@QEBA_NAEAVhkTransformf@@@Z",
+"?TESObjectREFR_SetAngleOnReferenceZ@f4m_1404877b0@@YAXPEAVTESObjectREFR@@M@Z": "?SetAngleOnReferenceZ@TESObjectREFR@@QEAAXM@Z",
+"?TESObjectREFR_SetLocationOnReference@f4m_1404877b0@@YAXPEAVTESObjectREFR@@AEBVNiPoint3@@@Z": "?SetLocationOnReference@TESObjectREFR@@QEAAXAEBVNiPoint3@@@Z",
+"?Update@REFRSyncController@TESObjectREFRSync@f4m_1404877b0@@UEAAXAEAVNiUpdateData@3@@Z": "?Update@REFRSyncController@TESObjectREFRSync@@UEAAXAEAVNiUpdateData@@@Z",
+"?vHk2BSScaleSC@f4m_1404877b0@@3T__m128@@B": "vHk2BSScaleSC"
+},
+"4": {
 "??$TraverseScenegraphAVObjects@$$A6A?AW4BSVisitControl@BSVisit@f4m_140488100@@PEAVNiAVObject@3@@Z@BSVisit@f4m_140488100@@YA?AW4BSVisitControl@01@PEAVNiAVObject@1@A6A?AW4201@0@Z@Z": "??$TraverseScenegraphAVObjects@$$A6A?AW4BSVisitControl@BSVisit@@PEAVNiAVObject@@@Z@BSVisit@@YA?AW4BSVisitControl@0@PEAVNiAVObject@@A6A?AW410@0@Z@Z",
 "??0REFRSyncController@TESObjectREFRSync@f4m_140487c40@@QEAA@V?$BSPointerHandle@VTESObjectREFR@f4m_140487c40@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@PEAVNiAVObject@2@PEAVbhkNPCollisionObject@2@01AEBVNiTransform@2@_N@Z": "??0REFRSyncController@TESObjectREFRSync@@QEAA@V?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@PEAVNiAVObject@@PEAVbhkNPCollisionObject@@01AEBVNiTransform@@_N@Z",
 "??0REFRSyncController_140488200@f4m_140488200@@QEAA@UHandle_140488200@1@PEAUNiRefObject_140488200@1@10PEAUNiObjectNET_140488200@1@AEBUNiTransform_140488200@1@_N@Z": "??0REFRSyncController@TESObjectREFRSync@@QEAA@V?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@PEAVNiAVObject@@PEAVbhkNPCollisionObject@@01AEBVNiTransform@@_N@Z",
@@ -138,27 +160,5 @@
 "fBS2HkScaleSC_f": "fBS2HkScaleSC",
 "vBS2HkScaleSC_f": "vBS2HkScaleSC",
 "vHk2BSScaleSC_f": "vHk2BSScaleSC"
-},
-"2": {
-"??0NiTimeController@f4m_140487670@@QEAA@XZ": "??0NiTimeController@@QEAA@XZ",
-"??_7REFRSyncController@TESObjectREFRSync@f4m_140487670@@6B@": "??_7REFRSyncController@TESObjectREFRSync@@6B@",
-"?Allocate@MemoryManager@f4m_140487670@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?CopyMembers@NiTimeController@f4m_140487670@@QEAAXPEAV12@AEAVNiCloningProcess@2@@Z": "?CopyMembers@NiTimeController@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
-"?CreateClone@REFRSyncController@TESObjectREFRSync@f4m_140487670@@UEAAPEAVNiObject@@AEAVNiCloningProcess@3@@Z": "?CreateClone@REFRSyncController@TESObjectREFRSync@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
-"?DAT_1438cc980@f4m_140487670@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_140487670@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?UpdateInitState@MemoryManager@f4m_140487670@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?etMemContextS@f4m_140487670@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
-"3": {
-"?BSPointerHandleManagerInterface_GetSmartPointer@f4m_1404877b0@@YA_NAEAV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VTESObjectREFR@@@1@@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@@@@SA_NAEAV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
-"?BSPointerHandleManager_HandleEntries@f4m_1404877b0@@3PAUHandleEntry@1@A": "?HandleEntries@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1PAVEntry@1@A",
-"?DirectX_g_XMMask3@f4m_1404877b0@@3T__m128@@B": "?g_XMMask3@DirectX@@3UXMVECTORI32@1@B",
-"?DirectX_g_XMMaskW@f4m_1404877b0@@3T__m128@@B": "?g_XMMaskW@DirectX@@3UXMVECTORI32@1@B",
-"?GetTransform@bhkNPCollisionObject@f4m_1404877b0@@QEBA_NAEAVhkTransformf@@@Z": "?GetTransform@bhkNPCollisionObject@@QEBA_NAEAVhkTransformf@@@Z",
-"?TESObjectREFR_SetAngleOnReferenceZ@f4m_1404877b0@@YAXPEAVTESObjectREFR@@M@Z": "?SetAngleOnReferenceZ@TESObjectREFR@@QEAAXM@Z",
-"?TESObjectREFR_SetLocationOnReference@f4m_1404877b0@@YAXPEAVTESObjectREFR@@AEBVNiPoint3@@@Z": "?SetLocationOnReference@TESObjectREFR@@QEAAXAEBVNiPoint3@@@Z",
-"?Update@REFRSyncController@TESObjectREFRSync@f4m_1404877b0@@UEAAXAEAVNiUpdateData@3@@Z": "?Update@REFRSyncController@TESObjectREFRSync@@UEAAXAEAVNiUpdateData@@@Z",
-"?vHk2BSScaleSC@f4m_1404877b0@@3T__m128@@B": "vHk2BSScaleSC"
 }
 }

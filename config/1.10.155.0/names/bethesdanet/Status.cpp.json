@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "??0JobPtr@bnet@f4m_1426141b0@@QEAA@$$QEAURequestPtr@impl_UniquePtrFactory_Create@12@@Z": "??$Create@VGetExtServerStatusRequest@Status@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VGetExtServerStatusRequest@Status@bnet@@@2@PEAVGetExtServerStatusRequest@Status@2@@Z",
 "??0Request@Status_GetExtServerStatusRequest_ctor@bnet@f4m_142614060@@QEAA@PEAXI0@Z": "??0GetExtServerStatusRequest@Status@bnet@@QEAA@AEBVGlobalInfo@2@W4ProductId@12@AEBV?$Callback@V?$UniquePtr@VExtServerStatusResult@Status@bnet@@@bnet@@VHttpResponseInfo@2@@2@@Z",
 "??0Request@Status_GetExtServerStatusRequest_ctor@bnet@f4m_1426141b0@@QEAA@UTag@23@HPEBX@Z": "??0GetExtServerStatusRequest@Status@bnet@@QEAA@AEBVGlobalInfo@2@W4ProductId@12@AEBV?$Callback@V?$UniquePtr@VExtServerStatusResult@Status@bnet@@@bnet@@VHttpResponseInfo@2@@2@@Z",

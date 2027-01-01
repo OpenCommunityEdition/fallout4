@@ -26,6 +26,16 @@ UNNAMED = re.compile(r"data_([0-9a-f]{9})")  # a variable of fallout4_pc_final t
 CONTENTS = ("??_C@", "__real@", "__xmm@")  # constants: what they hold is in the name
 
 
+def pdb_name(name):
+    """What the PDB calls the code that the compiler makes for a global variable: ??__Ex@A@@YAXXZ is A::`dynamic initializer for 'x''."""
+    found = re.fullmatch(r"\?\?__([EF])(\w+)((?:@\??\w+)*)@@YAXXZ", name)
+    if not found:
+        return name
+    scopes = ["`anonymous namespace'" if s.startswith("?A0x") else s for s in reversed(found[3].split("@")[1:])]
+    kind = "initializer" if found[1] == "E" else "atexit destructor"
+    return "::".join([*scopes, f"`dynamic {kind} for '{found[2]}''"])
+
+
 class Original:
     """A program to compare with."""
 
@@ -62,7 +72,7 @@ class Original:
             wanted.update(self.functions.get(module, {}))
         results, unnamed, taken = [], {}, set()
         for name, definitions in (obj.functions() if obj else {}).items():
-            places = {a for a in symbols.places(name) if a in wanted}
+            places = {a for a in symbols.places(pdb_name(name)) if a in wanted}
             if not places and re.fullmatch(r".*_\d+", name):  # the split numbers equal names of one object
                 places = {a for a in symbols.places(name.rsplit("_", 1)[0]) if a in wanted}
             if not places:
@@ -124,7 +134,7 @@ class Original:
                 if self.final and int(UNNAMED.fullmatch(name)[1], 16) != to or unnamed.setdefault(name, to) != to:
                     return f"refers to {to:#x}, not to {name}"
             else:
-                places = self.symbols.places(name)
+                places = self.symbols.places(pdb_name(name))
                 if not places and re.fullmatch(r"(_sub_|function_)([0-9A-Fa-f]{9})", name):
                     places = {int(name[-9:], 16)} if self.final else set()
                 if places and to not in places or not places and unnamed.setdefault(name, to) != to:

@@ -1,0 +1,26 @@
+// The inline functions and templates of headers that the original's compiler wrote out for hkBlockStreamBaseStream.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#include "havok/common/base/container/array/hkarrayutil.h"
+#include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hktrait.h"
+#include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/container/blockstream/hkblockstreambaseblock.h"
+
+template void hkArrayUtil::construct<hkBlockStreamBase::Block *>(hkBlockStreamBase::Block **, int, hkTrait::TraitBool<1>);
+template void hkArrayUtil::constructWithArray<hkBlockStreamBase::Block *>(hkBlockStreamBase::Block **, int, hkBlockStreamBase::Block *const *, hkTrait::TraitBool<1>);
+template void hkArrayUtil::constructWithCopy<hkBlockStreamBase::Block *>(hkBlockStreamBase::Block **, int, hkBlockStreamBase::Block *const &, hkTrait::TraitBool<1>);
+template hkBlockStreamBase::Block *& hkArrayBase<hkBlockStreamBase::Block *>::operator[](int);
+template hkBlockStreamBase::Block *const & hkArrayBase<hkBlockStreamBase::Block *>::operator[](int) const;
+template void hkArrayBase<hkBlockStreamBase::Block *>::_insertAt(hkMemoryAllocator &, int, hkBlockStreamBase::Block *const *, int);
+template void hkArrayBase<hkBlockStreamBase::Block *>::_pushBack(hkMemoryAllocator &, hkBlockStreamBase::Block *const &);
+template hkResult hkArrayBase<hkBlockStreamBase::Block *>::_reserve(hkMemoryAllocator &, int);
+template void hkArrayBase<hkBlockStreamBase::Block *>::_spliceInto(hkMemoryAllocator &, int, int, hkBlockStreamBase::Block *const *, int);
+template hkBlockStreamBase::Block ** hkArrayBase<hkBlockStreamBase::Block *>::begin();
+template int hkArrayBase<hkBlockStreamBase::Block *>::getSize() const;
+template hkBool hkArrayBase<hkBlockStreamBase::Block *>::isEmpty() const;
+template void hkArrayBase<hkBlockStreamBase::Block *>::popBack(int);
+template void hkArray<hkBlockStreamBase::Block *, hkContainerHeapAllocator>::pushBack(hkBlockStreamBase::Block *const &);
+template hkResult hkArray<hkBlockStreamBase::Block *, hkContainerHeapAllocator>::reserve(int);
+template void hkArrayBase<hkBlockStreamBase::Block *>::setSizeUnchecked(int);

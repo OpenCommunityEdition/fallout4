@@ -1556,63 +1556,6 @@ unsigned int BSTObjectArena<BSTSmartPointer<BSNavmesh>, BSTObjectArenaScrapAlloc
 }
 }   // namespace f4m_14076d890
 
-// @f4 0x14076def0
-// BSTArray<PathingCoverLocation,BSScrapArrayAllocator>::ConstructItems<PathingCoverLocation const &>   bstarray.inl:1352
-namespace f4m_14076df00 {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
-};
-
-class BSNavmeshInfo;
-class BSPathingCell;
-template <class T, class A> class BSTArray;
-
-class BSPathingLocation {
-    NiPoint3 Location;
-    const BSNavmeshInfo* pNavMesh;
-    const BSTArray<const BSNavmeshInfo*, BSTArrayHeapAllocator>* pNavMeshes;
-    BSPathingCell* spCell;
-    unsigned short usTriangle;
-    unsigned char uiFlags, uiClientData;
-public:
-    BSPathingLocation(const BSPathingLocation&);
-};
-
-class PathingCoverLocation : public BSPathingLocation {
-public:
-    virtual ~PathingCoverLocation();
-    NiPoint3 LeftVertex, RightVertex, EdgeDirection;
-    unsigned char cCoverHeight;
-    bool bStandCover, bHigherThanCrouch, bLeftEdgeOpen, bRightEdgeOpen;
-    unsigned char cEdge, cState;
-};
-
-class ScrapHeap;
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* pScrapHeap;
-    void* data;
-    unsigned capacity;
-};
-
-template <class T, class A>
-class BSTArray : public A, public BSTArrayBase {
-    template <class P>
-    void ConstructItems(unsigned aiStartIndex, unsigned aiCount, P aP0);
-};
-
-template <> template <>
-// src: PC_PDB_2019 0x14076df00
-void BSTArray<PathingCoverLocation, BSScrapArrayAllocator>::ConstructItems<const PathingCoverLocation&>(unsigned aiStartIndex, unsigned aiCount, const PathingCoverLocation& aP0)
-{
-    PathingCoverLocation* next = static_cast<PathingCoverLocation*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) PathingCoverLocation(aP0);
-}
-}   // namespace f4m_14076df00
-
 // @f4 0x14076e5a0
 // `anonymous namespace'::FindNavmeshesForLocation<BSScrapArray<BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount> > >   pathfind.cpp:1196
 namespace f4m_14076e5b0 {

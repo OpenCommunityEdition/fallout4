@@ -565,40 +565,6 @@ void* BSTArray_scalar_deleting_destructor(ArrayObject* object, uint32_t flags)
 }
 }   // namespace f4m_1401088a0
 
-// @f4 0x140108910
-// BSTEventSink<PositionPlayerEvent>::`scalar deleting destructor'
-namespace f4m_140108920 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142c55790;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* BSTEventSink_scalar_deleting_destructor(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &DAT_142c55790;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
-}
-}   // namespace f4m_140108920
-
 // @f4 0x140108960
 // BSTEventSink<BSResource::Archive2::StreamOpenedEvent>::`scalar deleting destructor'
 namespace f4m_140108970 {
@@ -654,28 +620,6 @@ void* BSResource_Entry_scalar_deleting_destructor(void* object, unsigned int fla
     return object;
 }
 }   // namespace f4m_1401089c0
-
-// @f4 0x140108a10
-// BSResource::Entry<BGSDistantTreeBlock *,BSResource::EntryDBTraits<BGSBttDB::DBTraits,BSResource::EntryDB<BGSBttDB::DBTraits> >::CArgs>::`scalar deleting destructor'
-namespace f4m_140108a20 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void BSResource_EntryBase_dtor(void* object);
-
-void* BSResource_Entry_scalar_deleting_destructor_2(void* object, unsigned int flags)
-{
-    BSResource_EntryBase_dtor(object);
-    if (flags & 1u) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140108a20
 
 // @f4 0x140108a70
 // BSResource::Entry<BGSTerrainChunk *,BSResource::EntryDBTraits<BGSBtrDB::DBTraits,BSResource::EntryDB<BGSBtrDB::DBTraits> >::CArgs>::`scalar deleting destructor'
@@ -741,40 +685,6 @@ extern "C" FUN_140108ae0_Struct* NiPointer_scalar_deleting_destructor(FUN_140108
 }
 }   // namespace f4m_140108ae0
 
-// @f4 0x140108b50
-// SettingT<INIPrefSettingCollection>::`scalar deleting destructor'
-namespace f4m_140108b60 {
-extern "C" void* DAT_142c556f0;
-extern "C" void SettingT_InitCollection(void* self);
-extern "C" void Setting_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" void* SettingT_pCollection;
-extern "C" int DAT_1438cce00;
-extern "C" char DAT_1438cc980;
-
-struct SettingT_INIPrefSettingCollection_140108b60 {
-    void* vtable;
-};
-
-extern "C" SettingT_INIPrefSettingCollection_140108b60* SettingT_scalar_deleting_destructor(SettingT_INIPrefSettingCollection_140108b60* self, uint32_t flags)
-{
-    self->vtable = &DAT_142c556f0;
-    SettingT_InitCollection(self);
-    void* mgr = SettingT_pCollection;
-    void** vt = *reinterpret_cast<void***>(mgr);
-    reinterpret_cast<void(*)(void*, void*)>(vt[2])(mgr, self);
-    Setting_dtor(self);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, self, false);
-    }
-    return self;
-}
-}   // namespace f4m_140108b60
-
 // @f4 0x140108bd0
 // AddCellGrassTask::`scalar deleting destructor'
 namespace f4m_140108be0 {
@@ -805,28 +715,6 @@ AddCellGrassTask* AddCellGrassTask_scalar_deleting_destructor(AddCellGrassTask* 
     return task;
 }
 }   // namespace f4m_140108be0
-
-// @f4 0x140108c30
-// BGSAutoWater::`scalar deleting destructor'
-namespace f4m_140108c40 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void BGSAutoWater_dtor(void* object);
-
-void* BGSAutoWater_scalar_deleting_destructor(void* object, unsigned int flags)
-{
-    BGSAutoWater_dtor(object);
-    if (flags & 1u) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140108c40
 
 // @f4 0x140108c90
 // BSResource::EntryDBTraits<BSMaterialDB::DBTraits,BSResource::EntryDB<BSMaterialDB::DBTraits> >::CArgs::`scalar deleting destructor'
@@ -949,50 +837,6 @@ void* TES::TES_scalar_deleting_destructor(unsigned int flags)
     return this;
 }
 }   // namespace f4m_140108e20
-
-// @f4 0x140108e70
-// TESDataHandler::`scalar deleting destructor'
-namespace f4m_140108e80 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void TESDataHandler_dtor(void* object);
-
-void* TESDataHandler_scalar_deleting_destructor(void* object, unsigned int flags)
-{
-    TESDataHandler_dtor(object);
-    if (flags & 1u) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140108e80
-
-// @f4 0x140108ed0
-// TESIdleManager::`scalar deleting destructor'
-namespace f4m_140108ee0 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void TESIdleManager_dtor(void* object);
-
-void* TESIdleManager_scalar_deleting_destructor(void* object, unsigned int flags)
-{
-    TESIdleManager_dtor(object);
-    if (flags & 1u) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140108ee0
 
 // @f4 0x140108f30
 // TESWaterSystem::`scalar deleting destructor'

@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?CreateGuardedProperty_141bcf340@f4m_141bcf340@@YAPEAXPEAX0@Z": "?CreateClone@NiShadeProperty@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
 "?CreateNS_NiShadeProperty_Create@f4m_141bcf600@@YAXXZ": "?Create@CreateNS_NiShadeProperty@@YAPEAVNiObject@@XZ",
 "?DAT_142e19308@f4m_141bcf470@@3DB": "??_7NiShadeProperty@@6B@",
@@ -9,16 +9,12 @@
 "?DAT_1438cce00@f4m_141bcf470@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_1438cce00@f4m_141bcf6c0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?GetRTTI@NiShadeProperty@f4m_141bcf730@@UEBAPEBUNiRTTI@2@XZ": "?GetRTTI@NiShadeProperty@@UEBAPEBVNiRTTI@@XZ",
 "?MemoryManager_Allocate@f4m_141bcf470@@YAPEAXPEAVMemoryManager@@_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?MemoryManager_UpdateInitState@f4m_141bcf470@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?MemoryManager_UpdateInitState@f4m_141bcf6c0@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiObjectNET_ctor@f4m_141bcf470@@YAXPEAUShadeProperty@1@@Z": "??0NiObjectNET@@IEAA@XZ",
 "?NiObjectNET_ctor@f4m_141bcf620@@YAXPEAUDispatchObject141bcf620@1@@Z": "??0NiObjectNET@@IEAA@XZ",
 "?NiObjectNET_dtor@f4m_141bcf6c0@@YAXPEAVNiShadeProperty@1@@Z": "??1NiObjectNET@@UEAA@XZ",
-"?NiPointer_Release@Object_141bcf740@f4m_141bcf740@@QEAAXPEAVInner_141bcf740@2@@Z": "?Release@?$NiPointer@VNiShadeProperty@@@@IEAAXPEAVNiShadeProperty@@@Z",
-"?NiPointer_ctor@f4m_141bcf610@@YAPEAUPointer@1@PEAU21@@Z": "??0?$NiPointer@VNiShadeProperty@@@@QEAA@XZ",
-"?NiPointer_op_assign@f4m_141bcf680@@YAPEAURefCell42a@1@PEAU21@PEAURefCounted42a@1@@Z": "??4?$NiPointer@VNiShadeProperty@@@@QEAAAEAV0@PEAVNiShadeProperty@@@Z",
 "?NiProperty_CopyMembers@f4m_141bcf410@@YAXXZ": "?CopyMembers@NiProperty@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "?NiProperty_IsEqual@f4m_141bcf460@@YAXXZ": "?IsEqual@NiProperty@@UEAA_NPEAVNiObject@@@Z",
 "?NiProperty_LinkObject@f4m_141bcf430@@YAXXZ": "?LinkObject@NiProperty@@UEAAXAEAVNiStream@@@Z",
@@ -37,9 +33,7 @@
 "?NiShadeProperty_SDMShutdown@f4m_141bcf5d0@@YAXXZ": "?_SDMShutdown@NiShadeProperty@@SAXXZ",
 "?NiShadeProperty_SaveBinary@f4m_141bcf450@@YAXXZ": "?SaveBinary@NiShadeProperty@@UEAAXAEAVNiStream@@@Z",
 "?NiShadeProperty_SetupGeometry@f4m_141bcf520@@YA_NPEBVNiShadeProperty@1@@Z": "?SetupGeometry@NiShadeProperty@@UEAA_NPEAVBSGeometry@@@Z",
-"?NiShadeProperty_Type@f4m_141bcf760@@YAIPEBVNiShadeProperty@1@@Z": "?Type@NiShadeProperty@@UEBAHXZ",
 "?NiShadeProperty_ctor@f4m_141bcf620@@YAPEAUDispatchObject141bcf620@1@PEAU21@@Z": "??0NiShadeProperty@@QEAA@XZ",
-"?NiShadeProperty_ms_RTTI@f4m_141bcf730@@3UNiRTTI@1@B": "?ms_RTTI@NiShadeProperty@@2VNiRTTI@@B",
 "?NiShadeProperty_ms_RTTI@f4m_142aefd20@@3UTypeRegistration@1@A": "?ms_RTTI@NiShadeProperty@@2VNiRTTI@@B",
 "?NiShadeProperty_ms_spDefault@f4m_141bcf5d0@@3PEAURefCounted@1@EA": "?ms_spDefault@NiShadeProperty@@1V?$NiPointer@VNiShadeProperty@@@@A",
 "?NiShadeProperty_ms_spDefault@f4m_142bfe0e0@@3PEAURefObject_142bfe0e0@1@EA": "?ms_spDefault@NiShadeProperty@@1V?$NiPointer@VNiShadeProperty@@@@A",

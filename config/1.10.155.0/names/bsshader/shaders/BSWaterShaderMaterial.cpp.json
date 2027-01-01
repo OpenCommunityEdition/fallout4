@@ -1,5 +1,13 @@
 {
-"1": {
+"2": {
+"??1BSShaderMaterial@f4m_142889ef0@@UEAA@XZ": "??1BSShaderMaterial@@UEAA@XZ",
+"??1BSWaterShaderMaterial@f4m_142889ef0@@UEAA@XZ": "??1BSWaterShaderMaterial@@UEAA@XZ",
+"??_7BSWaterShaderMaterial@f4m_142889ef0@@6B@": "??_7BSWaterShaderMaterial@@6B@"
+},
+"3": {
+"?DoIsCopy@BSWaterShaderMaterial@f4m_14288a650@@QEAA_NPEBVBSShaderMaterial@2@@Z": "?DoIsCopy@BSWaterShaderMaterial@@EEBA_NPEBVBSShaderMaterial@@@Z"
+},
+"4": {
 "??0BSWaterShaderMaterial_BSWaterShaderMaterial_ctor@f4m_14288a540@@QEAA@XZ": "??0BSWaterShaderMaterial@@QEAA@XZ",
 "??0NiPlane@f4m_14288a3d0@@QEAA@XZ": "??0NiPlane@@QEAA@XZ",
 "??2BSWaterShaderMaterial_BSWaterShaderMaterial_ctor@f4m_14288a540@@SAPEAX_K@Z": "??0BSWaterShaderMaterial@@QEAA@XZ",
@@ -36,13 +44,5 @@
 "?MemoryManager_UpdateInitState@f4m_14288ab40@@YAXPEAUMemoryManager@1@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiPlane_ctor@f4m_14288aab0@@YAXPEAX@Z": "??0NiPlane@@QEAA@XZ",
 "?f_2_Databuffer_ctor@f4m_14288aab0@@YAPEAUObject@1@PEAU21@@Z": "??0Databuffer@?1??ComputeCRC32@BSWaterShaderMaterial@@UEBAII_N@Z@QEAA@XZ"
-},
-"2": {
-"??1BSShaderMaterial@f4m_142889ef0@@UEAA@XZ": "??1BSShaderMaterial@@UEAA@XZ",
-"??1BSWaterShaderMaterial@f4m_142889ef0@@UEAA@XZ": "??1BSWaterShaderMaterial@@UEAA@XZ",
-"??_7BSWaterShaderMaterial@f4m_142889ef0@@6B@": "??_7BSWaterShaderMaterial@@6B@"
-},
-"3": {
-"?DoIsCopy@BSWaterShaderMaterial@f4m_14288a650@@QEAA_NPEBVBSShaderMaterial@2@@Z": "?DoIsCopy@BSWaterShaderMaterial@@EEBA_NPEBVBSShaderMaterial@@@Z"
 }
 }

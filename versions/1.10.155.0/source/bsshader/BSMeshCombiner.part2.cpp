@@ -155,19 +155,3 @@ void BSTArray<BSMeshCombiner::DescEntry, BSTArrayHeapAllocator>::ConstructDefaul
         new (next) BSMeshCombiner::DescEntry;
 }
 }   // namespace f4m_142840d60
-
-// @f4 0x142b4beb0
-// `dynamic initializer for 'bMeshCombinerMaterialComparison''   bsmeshcombiner.cpp:33
-namespace f4m_142b4bec0 {
-// src: PC_PDB_2019 0x142b4bec0: bMeshCombinerMaterialComparison. One definition, two functions: its dynamic initializer 0x142b4bec0 and its atexit
-// destructor 0x142c094f0.
-SettingT<INISettingCollection> bMeshCombinerMaterialComparison("bMeshCombinerMaterialComparison:Display", false);
-}   // namespace f4m_142b4bec0
-
-// @f4 0x142c094e0
-// `dynamic atexit destructor for 'bMeshCombinerMaterialComparison''
-namespace f4m_142c094f0 {
-// src: PC_PDB_2019 0x142b4bec0: bMeshCombinerMaterialComparison. One definition, two functions: its dynamic initializer 0x142b4bec0 and its atexit
-// destructor 0x142c094f0.
-SettingT<INISettingCollection> bMeshCombinerMaterialComparison("bMeshCombinerMaterialComparison:Display", false);
-}   // namespace f4m_142c094f0

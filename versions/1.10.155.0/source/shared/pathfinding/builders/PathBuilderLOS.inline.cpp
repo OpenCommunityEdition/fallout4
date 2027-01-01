@@ -1,0 +1,22 @@
+// The inline functions and templates of headers that the original's compiler wrote out for PathBuilderLOS.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#include "bscore/bstarray.h"
+#include "bscore/bstsmallarray.h"
+#include "bspathfinding/bsfastnavmeshhandles.h"
+#include "bspathfinding/bsfastnavmeshlocation.h"
+#include "bspathfinding/bsvirtualpathingnode.h"
+#include "bssystem/bstsmartpointer.h"
+#include "shared/pathfinding/searches/pathingrequestlos.h"
+
+template BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>::BSTArray(unsigned int, unsigned int);
+template BSTArray<BSFastNavmeshTriLocation, BSTArrayHeapAllocator>::BSTArray(unsigned int, unsigned int);
+template BSTSmartPointer<PathingRequestLOS, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(PathingRequestLOS *);
+template BSFastNavmeshTriLocation & BSTArray<BSFastNavmeshTriLocation, BSTArrayHeapAllocator>::operator[](unsigned int);
+template BSVirtualPathingNode & BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112>>::operator[](unsigned int);
+template PathingRequestLOS & BSTSmartPointer<PathingRequestLOS, BSTSmartPointerIntrusiveRefCount>::operator*() const;
+template void BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
+template void BSTArray<BSFastNavmeshTriLocation, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
+template bool BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
+template bool BSTArray<BSFastNavmeshTriLocation, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
+template bool BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>::InitialSetup(unsigned int, unsigned int);
+template bool BSTArray<BSFastNavmeshTriLocation, BSTArrayHeapAllocator>::InitialSetup(unsigned int, unsigned int);

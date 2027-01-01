@@ -1,5 +1,10 @@
 {
-"1": {
+"2": {
+"?AnimationSystemUtils_SumAnimationDataToTime@f4m_140285c90@@YA_NAEBV?$BSScrapArray@UUtilsClipData@AnimationSystemUtils@f4m_140285c90@@@1@MAEAVNiPoint3@@AEAVNiQuaternion@1@@Z": "?SumAnimationDataToTime@AnimationSystemUtils@@YA_NAEBV?$BSScrapArray@UUtilsClipData@AnimationSystemUtils@@@@MAEAVNiPoint3@@AEAVNiQuaternion@@@Z",
+"?GetAnimationAverageRotationSpeed@f4m_140285c90@@YA_NAEBV?$BSScrapArray@UUtilsClipData@AnimationSystemUtils@f4m_140285c90@@@1@AEBVNiPoint3@@MAEAV3@@Z": "?GetAnimationAverageRotationSpeed@?A0x6a2eebda@@YA_NAEBV?$BSScrapArray@UUtilsClipData@AnimationSystemUtils@@@@AEBVNiPoint3@@MAEAV3@@Z",
+"?NiQuaternion_ToRotation@f4m_140285c90@@YAXPEBVNiQuaternion@1@AEAVNiMatrix3@@@Z": "?ToRotation@NiQuaternion@@QEBAXAEAVNiMatrix3@@@Z"
+},
+"3": {
 "?AnimationSystemUtils_GetEventTimeFromClipData@f4m_140286020@@YA_NPEAUUnkValueReader_140286020@1@PEAUUnkValueKey_140286020@1@PEAXH@Z": "?GetEventTimeFromClipData@AnimationSystemUtils@@YA_NAEBV?$BSScrapArray@UUtilsClipData@AnimationSystemUtils@@@@AEBVBSFixedString@@AEAM_N@Z",
 "?AnimationSystemUtils_GetRotSpeedFromClipData@f4m_140286020@@YAXPEAUUnkValueReader_140286020@1@MPEAUUnkScaledValue_140286020@1@@Z": "?GetRotSpeedFromClipData@AnimationSystemUtils@@YAXAEBV?$BSScrapArray@UUtilsClipData@AnimationSystemUtils@@@@MAEAVNiPoint3@@@Z",
 "?AnimationSystemUtils_GetTranslationFromClipData@f4m_140286020@@YAXPEAUUnkValueReader_140286020@1@MPEAUUnkScaledValue_140286020@1@@Z": "?GetTranslationFromClipData@AnimationSystemUtils@@YAXAEBV?$BSScrapArray@UUtilsClipData@AnimationSystemUtils@@@@MAEAVNiPoint3@@@Z",
@@ -72,10 +77,5 @@
 "GetAnimationAverageRotationSpeed": "?GetAnimationAverageRotationSpeed@?A0x6a2eebda@@YA_NAEBV?$BSScrapArray@UUtilsClipData@AnimationSystemUtils@@@@AEBVNiPoint3@@MAEAV3@@Z",
 "GetSplitAnimationTweenerData_f": "?GetSplitAnimationTweenerData@?A0x6a2eebda@@YAXAEBV?$BSScrapArray@UUtilsClipData@AnimationSystemUtils@@@@MAEAM111AEAY03MAEA_NAEAVNiPoint3A@@44@Z",
 "TESObjectREFR_GetScale": "?GetScale@TESObjectREFR@@QEBAMXZ"
-},
-"2": {
-"?AnimationSystemUtils_SumAnimationDataToTime@f4m_140285c90@@YA_NAEBV?$BSScrapArray@UUtilsClipData@AnimationSystemUtils@f4m_140285c90@@@1@MAEAVNiPoint3@@AEAVNiQuaternion@1@@Z": "?SumAnimationDataToTime@AnimationSystemUtils@@YA_NAEBV?$BSScrapArray@UUtilsClipData@AnimationSystemUtils@@@@MAEAVNiPoint3@@AEAVNiQuaternion@@@Z",
-"?GetAnimationAverageRotationSpeed@f4m_140285c90@@YA_NAEBV?$BSScrapArray@UUtilsClipData@AnimationSystemUtils@f4m_140285c90@@@1@AEBVNiPoint3@@MAEAV3@@Z": "?GetAnimationAverageRotationSpeed@?A0x6a2eebda@@YA_NAEBV?$BSScrapArray@UUtilsClipData@AnimationSystemUtils@@@@AEBVNiPoint3@@MAEAV3@@Z",
-"?NiQuaternion_ToRotation@f4m_140285c90@@YAXPEBVNiQuaternion@1@AEAVNiMatrix3@@@Z": "?ToRotation@NiQuaternion@@QEBAXAEAVNiMatrix3@@@Z"
 }
 }

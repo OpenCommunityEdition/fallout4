@@ -1,5 +1,15 @@
 {
-"1": {
+"2": {
+"??0NiFloatInterpController@f4m_1428c5d40@@IEAA@XZ": "??0NiFloatInterpController@@IEAA@XZ",
+"??_7BSEffectShaderPropertyFloatController@f4m_1428c5d40@@6B@": "??_7BSEffectShaderPropertyFloatController@@6B@",
+"?CreateObject@BSEffectShaderPropertyFloatController@f4m_1428c5d40@@SAPEAVNiObject@@XZ": "?CreateObject@BSEffectShaderPropertyFloatController@@SAPEAVNiObject@@XZ",
+"?DAT_1438cc980@f4m_1428c5d40@@3VMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_1428c5d40@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?MemoryManager_Allocate@MemoryManager@f4m_1428c5d40@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?MemoryManager_UpdateInitState@MemoryManager@f4m_1428c5d40@@SAXPEAV12@PEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?etMemContextS@f4m_1428c5d40@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+},
+"3": {
 "??0BSEffectShaderPropertyFloatController@f4m_1428c5e00@@QEAA@XZ": "??0BSEffectShaderPropertyFloatController@@QEAA@XZ",
 "??_7BSEffectShaderPropertyFloatController@f4m_1428c5e00@@6B@": "??_7BSEffectShaderPropertyFloatController@@6B@",
 "?BSEffectShaderPropertyFloatController_CopyMembers@f4m_1428c5c00@@YAXPEAUTargetObject@1@0@Z": "?CopyMembers@BSEffectShaderPropertyFloatController@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
@@ -68,15 +78,5 @@
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "NiFloatInterpController_CopyMembers": "?CopyMembers@NiFloatInterpController@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "NiTimeController_dtor": "??1NiTimeController@@UEAA@XZ"
-},
-"2": {
-"??0NiFloatInterpController@f4m_1428c5d40@@IEAA@XZ": "??0NiFloatInterpController@@IEAA@XZ",
-"??_7BSEffectShaderPropertyFloatController@f4m_1428c5d40@@6B@": "??_7BSEffectShaderPropertyFloatController@@6B@",
-"?CreateObject@BSEffectShaderPropertyFloatController@f4m_1428c5d40@@SAPEAVNiObject@@XZ": "?CreateObject@BSEffectShaderPropertyFloatController@@SAPEAVNiObject@@XZ",
-"?DAT_1438cc980@f4m_1428c5d40@@3VMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_1428c5d40@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_Allocate@MemoryManager@f4m_1428c5d40@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?MemoryManager_UpdateInitState@MemoryManager@f4m_1428c5d40@@SAXPEAV12@PEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?etMemContextS@f4m_1428c5d40@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 }
 }

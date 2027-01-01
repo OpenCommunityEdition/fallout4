@@ -1,0 +1,24 @@
+// The inline functions and templates of headers that the original's compiler wrote out for BSLightingShaderProperty.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) NiAlphaProperty;
+class __declspec(dllexport) BSLightingShaderProperty;
+class __declspec(dllexport) BSShaderPropertyLightData;
+class __declspec(dllexport) BSFadeNode;
+class __declspec(dllexport) BSShadowLight;
+
+#include "bscore/bstarray.h"
+#include "bsshader/bsfadenode.h"
+#include "bsshader/bsshaderpropertylightdata.h"
+#include "bsshader/bsshadowlight.h"
+#include "bsshader/shaders/bslightingshaderproperty.h"
+#include "gamebryo/corelibs/nimain/nialphaproperty.h"
+#include "gamebryo/corelibs/nimain/nicolor.h"
+
+template void BSTArray<NiColor, BSTArrayHeapAllocator>::ConstructItems<NiColor const &>(unsigned int, unsigned int, NiColor const &);
+template BSTArray<NiColor, BSTArrayHeapAllocator>::BSTArray<NiColor, BSTArrayHeapAllocator>();
+template BSTArray<NiColor, BSTArrayHeapAllocator>::~BSTArray<NiColor, BSTArrayHeapAllocator>();
+template NiColor const & BSTArray<NiColor, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template unsigned int BSTArray<NiColor, BSTArrayHeapAllocator>::Add(NiColor const &);
+template unsigned int BSTArray<NiColor, BSTArrayHeapAllocator>::AddUninitialized();
+template void BSTArray<NiColor, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<NiColor, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);

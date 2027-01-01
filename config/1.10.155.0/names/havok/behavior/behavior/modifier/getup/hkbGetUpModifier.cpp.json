@@ -1,5 +1,23 @@
 {
-"1": {
+"2": {
+"DAT_143828470": "?g_vectorfConstants@@3QBT__m128@@B+0x20",
+"hkStringPtr_op_assign": "??4hkStringPtr@@QEAAAEAV0@PEBD@Z",
+"hkbGetUpModifier_isValid": "?isValid@hkbGetUpModifier@@UEBA_NPEBVhkbCharacter@@AEAVhkStringPtr@@@Z",
+"hkbVariableBindingSet_findBindingByMemberPath": "?findBindingByMemberPath@hkbVariableBindingSet@@QEBAPEBUBinding@1@PEBD@Z"
+},
+"3": {
+"??0hkaPoseMatchingUtility@f4m_141ede530@@QEAA@FFFAEBVhkVector4f@@@Z": "??0hkaPoseMatchingUtility@@QEAA@FFFAEBVhkVector4f@@@Z",
+"?BSIRagdollDriverSingleton_pInstanceS@f4m_141ede530@@3PEAVhkbRagdollBoneHook@1@EA": "?pInstanceS@BSIRagdollDriverSingleton@@0PEAV1@EA",
+"?alignLocalAxis@hkbUtils@f4m_141ede530@@SAXAEBVhkQuaternionf@@0AEBVhkVector4f@@1AEAV3@MM@Z": "?alignLocalAxis@hkbUtils@@SAXAEBVhkQuaternionf@@0AEBVhkVector4f@@1AEAV2@MM@Z",
+"?computeFullPoseModelFromPartialPoseLocal@hkbLodUtils@f4m_141ede530@@SAXAEBVhkbGeneratorOutput@2@PEBVhkaSkeleton@2@PEAVhkQsTransformf@@@Z": "?computeFullPoseModelFromPartialPoseLocal@hkbLodUtils@@SAXAEBVhkbGeneratorOutput@@PEBVhkaSkeleton@@PEAVhkQsTransformf@@@Z",
+"?computeReferenceFrame@hkaPoseMatchingUtility@f4m_141ede530@@QEBAXPEBVhkQsTransformf@@0AEAV3@1@Z": "?computeReferenceFrame@hkaPoseMatchingUtility@@QEBAXPEBVhkQsTransformf@@0AEAV2@1@Z",
+"?getWorldUpWS@hkbContext@f4m_141ede530@@QEBAAEBVhkVector4f@@XZ": "?getWorldUpWS@hkbContext@@QEBAAEBVhkVector4f@@XZ",
+"?mapPose@hkaSkeletonMapper@f4m_141ede530@@QEBAXPEBVhkQsTransformf@@0PEAV3@W4ConstraintSource@12@@Z": "?mapPose@hkaSkeletonMapper@@QEBAXPEBVhkQsTransformf@@0PEAV2@W4ConstraintSource@1@@Z",
+"?modify@hkbGetUpModifier@f4m_141ede530@@UEAAXAEBVhkbContext@2@AEAVhkbGeneratorOutput@2@@Z": "?modify@hkbGetUpModifier@@UEAAXAEBVhkbContext@@AEAVhkbGeneratorOutput@@@Z",
+"?scalePose@hkbRagdollDriver@f4m_141ede530@@SAX_NHPEBVhkQsTransformf@@PEAV3@M@Z": "?scalePose@hkbRagdollDriver@@SAX_NHPEBVhkQsTransformf@@PEAV2@M@Z",
+"?transformLocalPoseToModelPose@hkaSkeletonUtils@f4m_141ede530@@SAXHPEBFPEIBVhkQsTransformf@@PEIAV3@@Z": "?transformLocalPoseToModelPose@hkaSkeletonUtils@@SAXHPEBFPEIBVhkQsTransformf@@PEIAV2@@Z"
+},
+"4": {
 "??0hkbGetUpModifier@f4m_141ede200@@QEAA@XZ": "??0hkbGetUpModifier@@QEAA@XZ",
 "??0hkbGetUpModifier@f4m_141ede260@@QEAA@AEBV01@@Z": "??0hkbGetUpModifier@@IEAA@AEBV0@@Z",
 "??0hkbGetUpModifier@f4m_141eded50@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkbGetUpModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
@@ -23,23 +41,5 @@
 "?update@hkbGetUpModifier@f4m_141ede2f0@@UEAAXAEBVhkbContext@2@M@Z": "?update@hkbGetUpModifier@@UEAAXAEBVhkbContext@@M@Z",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hkbNode_dtor": "??1hkbNode@@UEAA@XZ"
-},
-"2": {
-"DAT_143828470": "?g_vectorfConstants@@3QBT__m128@@B+0x20",
-"hkStringPtr_op_assign": "??4hkStringPtr@@QEAAAEAV0@PEBD@Z",
-"hkbGetUpModifier_isValid": "?isValid@hkbGetUpModifier@@UEBA_NPEBVhkbCharacter@@AEAVhkStringPtr@@@Z",
-"hkbVariableBindingSet_findBindingByMemberPath": "?findBindingByMemberPath@hkbVariableBindingSet@@QEBAPEBUBinding@1@PEBD@Z"
-},
-"3": {
-"??0hkaPoseMatchingUtility@f4m_141ede530@@QEAA@FFFAEBVhkVector4f@@@Z": "??0hkaPoseMatchingUtility@@QEAA@FFFAEBVhkVector4f@@@Z",
-"?BSIRagdollDriverSingleton_pInstanceS@f4m_141ede530@@3PEAVhkbRagdollBoneHook@1@EA": "?pInstanceS@BSIRagdollDriverSingleton@@0PEAV1@EA",
-"?alignLocalAxis@hkbUtils@f4m_141ede530@@SAXAEBVhkQuaternionf@@0AEBVhkVector4f@@1AEAV3@MM@Z": "?alignLocalAxis@hkbUtils@@SAXAEBVhkQuaternionf@@0AEBVhkVector4f@@1AEAV2@MM@Z",
-"?computeFullPoseModelFromPartialPoseLocal@hkbLodUtils@f4m_141ede530@@SAXAEBVhkbGeneratorOutput@2@PEBVhkaSkeleton@2@PEAVhkQsTransformf@@@Z": "?computeFullPoseModelFromPartialPoseLocal@hkbLodUtils@@SAXAEBVhkbGeneratorOutput@@PEBVhkaSkeleton@@PEAVhkQsTransformf@@@Z",
-"?computeReferenceFrame@hkaPoseMatchingUtility@f4m_141ede530@@QEBAXPEBVhkQsTransformf@@0AEAV3@1@Z": "?computeReferenceFrame@hkaPoseMatchingUtility@@QEBAXPEBVhkQsTransformf@@0AEAV2@1@Z",
-"?getWorldUpWS@hkbContext@f4m_141ede530@@QEBAAEBVhkVector4f@@XZ": "?getWorldUpWS@hkbContext@@QEBAAEBVhkVector4f@@XZ",
-"?mapPose@hkaSkeletonMapper@f4m_141ede530@@QEBAXPEBVhkQsTransformf@@0PEAV3@W4ConstraintSource@12@@Z": "?mapPose@hkaSkeletonMapper@@QEBAXPEBVhkQsTransformf@@0PEAV2@W4ConstraintSource@1@@Z",
-"?modify@hkbGetUpModifier@f4m_141ede530@@UEAAXAEBVhkbContext@2@AEAVhkbGeneratorOutput@2@@Z": "?modify@hkbGetUpModifier@@UEAAXAEBVhkbContext@@AEAVhkbGeneratorOutput@@@Z",
-"?scalePose@hkbRagdollDriver@f4m_141ede530@@SAX_NHPEBVhkQsTransformf@@PEAV3@M@Z": "?scalePose@hkbRagdollDriver@@SAX_NHPEBVhkQsTransformf@@PEAV2@M@Z",
-"?transformLocalPoseToModelPose@hkaSkeletonUtils@f4m_141ede530@@SAXHPEBFPEIBVhkQsTransformf@@PEIAV3@@Z": "?transformLocalPoseToModelPose@hkaSkeletonUtils@@SAXHPEBFPEIBVhkQsTransformf@@PEIAV2@@Z"
 }
 }

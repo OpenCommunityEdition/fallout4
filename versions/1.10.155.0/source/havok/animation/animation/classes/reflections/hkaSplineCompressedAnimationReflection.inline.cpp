@@ -1,0 +1,12 @@
+// The inline functions and templates of headers that the original's compiler wrote out for hkaSplineCompressedAnimationReflection.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/source/animation/animation/animation/hkaannotationtrack.h"
+#include "havok/source/animation/animation/motion/hkaanimatedreferenceframe.h"
+#include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/types/hkrefptr.h"
+
+template hkArray<hkaAnnotationTrack, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
+template hkArrayBase<hkaAnnotationTrack>::hkArrayBase(hkFinishLoadedObjectFlag);
+template hkRefPtr<hkaAnimatedReferenceFrame const>::hkRefPtr(hkFinishLoadedObjectFlag);

@@ -1,5 +1,14 @@
 {
-"1": {
+"2": {
+"?Arbitrate@MovementArbitrationVectorAdd@f4m_14256a320@@QEAA_NPEAUWeightedModifierVisitor@2@PEAUMovementVector@2@@Z": "?Arbitrate@MovementArbitrationVectorAdd@@UEAA_NAEAV?$WeightedModifierVisitor@VMovementVector@@@@AEAVMovementVector@@@Z",
+"DAT_145c08da4": "?ZERO@NiPoint3@@2V1@B+0x4",
+"DAT_145c08da8": "?ZERO@NiPoint3@@2V1@B+0x8",
+"MovementArbitrationMaxWeight_DoArbitrate": "?DoArbitrate@?$MovementArbitrationMaxWeight@VMovementVector@@@@SA_NAEAV?$WeightedModifierVisitor@VMovementVector@@@@AEAVMovementVector@@@Z",
+"MovementUtils_ComputeDirectionFromEulerAngles": "?ComputeDirectionFromEulerAngles@MovementUtils@@YAXAEBVNiPoint3@@AEAV2@@Z",
+"NiPoint3_ZERO": "?ZERO@NiPoint3@@2V1@B",
+"atan2f_f": "atan2f"
+},
+"3": {
 "??_7?$MovementArbitrationScheme@VMovementVector@f4m_14256a520@@@f4m_14256a520@@6B@": "??_7?$MovementArbitrationScheme@VMovementVector@@@@6B@",
 "??_7?$MovementArbitrationScheme@VMovementVector@f4m_14256a570@@@f4m_14256a570@@6B@": "??_7?$MovementArbitrationScheme@VMovementVector@@@@6B@",
 "?DAT_1430369f8@f4m_14256a2e0@@3PAPEAXA": "??_7MovementArbitrationVectorAdd@@6B@",
@@ -33,14 +42,5 @@
 "?init_DEG_15@f4m_142b40b40@@YAXXZ": "`dynamic initializer for 'DEG_15''",
 "?init_DEG_1@f4m_142b40b60@@YAXXZ": "`dynamic initializer for 'DEG_1''",
 "DAT_1430369e0": "??_7?$MovementArbitrationScheme@VMovementVector@@@@6B@"
-},
-"2": {
-"?Arbitrate@MovementArbitrationVectorAdd@f4m_14256a320@@QEAA_NPEAUWeightedModifierVisitor@2@PEAUMovementVector@2@@Z": "?Arbitrate@MovementArbitrationVectorAdd@@UEAA_NAEAV?$WeightedModifierVisitor@VMovementVector@@@@AEAVMovementVector@@@Z",
-"DAT_145c08da4": "?ZERO@NiPoint3@@2V1@B+0x4",
-"DAT_145c08da8": "?ZERO@NiPoint3@@2V1@B+0x8",
-"MovementArbitrationMaxWeight_DoArbitrate": "?DoArbitrate@?$MovementArbitrationMaxWeight@VMovementVector@@@@SA_NAEAV?$WeightedModifierVisitor@VMovementVector@@@@AEAVMovementVector@@@Z",
-"MovementUtils_ComputeDirectionFromEulerAngles": "?ComputeDirectionFromEulerAngles@MovementUtils@@YAXAEBVNiPoint3@@AEAV2@@Z",
-"NiPoint3_ZERO": "?ZERO@NiPoint3@@2V1@B",
-"atan2f_f": "atan2f"
 }
 }

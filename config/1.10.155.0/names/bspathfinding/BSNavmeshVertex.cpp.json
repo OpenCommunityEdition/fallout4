@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?BSNavmeshVertex_Read@f4m_14255b010@@YAXPEAIPEAUStream_14255b010@1@@Z": "?Read@BSNavmeshVertex@@QEAAXAEAVBSPathingStreamRead@@@Z",
 "?BSNavmeshVertex_Write@Vector3@f4m_14255afc0@@QEBAXPEAUFloatWriter@2@@Z": "?Write@BSNavmeshVertex@@QEBAXAEAVBSPathingStreamWrite@@@Z"
 }

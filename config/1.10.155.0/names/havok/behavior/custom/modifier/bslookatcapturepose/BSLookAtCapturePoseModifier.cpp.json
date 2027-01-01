@@ -1,5 +1,8 @@
 {
-"1": {
+"2": {
+"?hkaPose_accessUnsyncedPoseLocalSpace@@YAAEAV?$hkArray@VhkQsTransformf@@UhkContainerHeapAllocator@@@@PEAVhkaPose@@@Z": "?accessUnsyncedPoseLocalSpace@hkaPose@@QEAAAEAV?$hkArray@VhkQsTransformf@@UhkContainerHeapAllocator@@@@XZ"
+},
+"3": {
 "??0BSLookAtCapturePoseModifier@f4m_141f6c190@@QEAA@XZ": "??0BSLookAtCapturePoseModifier@@QEAA@XZ",
 "??0BSLookAtCapturePoseModifier@f4m_141f6c1d0@@QEAA@UhkFinishLoadedObjectFlag@1@@Z": "??0BSLookAtCapturePoseModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "??0hkbNode@f4m_141f6c190@@QEAA@W4hkbNodeType@1@@Z": "??0hkbNode@@QEAA@W4hkbNodeType@@@Z",
@@ -26,8 +29,5 @@
 "?hkbNode_dtor@f4m_141f6ca30@@YAXPEAX@Z": "??1hkbNode@@UEAA@XZ",
 "BSLookAtCapturePoseModifier_ctor": "??0BSLookAtCapturePoseModifier@@IEAA@AEBV0@@Z",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
-},
-"2": {
-"?hkaPose_accessUnsyncedPoseLocalSpace@@YAAEAV?$hkArray@VhkQsTransformf@@UhkContainerHeapAllocator@@@@PEAVhkaPose@@@Z": "?accessUnsyncedPoseLocalSpace@hkaPose@@QEAAAEAV?$hkArray@VhkQsTransformf@@UhkContainerHeapAllocator@@@@XZ"
 }
 }

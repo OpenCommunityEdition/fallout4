@@ -1,7 +1,41 @@
 {
-"1": {
-"??$NiBinaryStreamLoad@VNiColorA@f4m_1427cbbf0@@@f4m_1427cbbf0@@YAXAEAVNiBinaryStream@0@PEAVNiColorA@0@I@Z": "??$NiBinaryStreamLoad@VNiColorA@@@@YAXAEAVNiBinaryStream@@PEAVNiColorA@@I@Z",
-"??$NiStreamLoadBinary@VNiColorA@f4m_1427cbc30@@@f4m_1427cbc30@@YAXAEAVNiStream@0@AEAVNiColorA@0@@Z": "??$NiStreamLoadBinary@VNiColorA@@@@YAXAEAVNiStream@@AEAVNiColorA@@@Z",
+"2": {
+"??0BSRenderPass@f4m_1427cae10@@QEAA@PEAVBSShader@1@PEAVBSShaderProperty@1@PEAVBSGeometry@1@IEPEAPEAVBSLight@1@@Z": "??0BSRenderPass@@QEAA@PEAVBSShader@@PEAVBSShaderProperty@@PEAVBSGeometry@@IEPEAPEAVBSLight@@@Z",
+"??2BSRenderPass@f4m_1427cae10@@SAPEAX_K@Z": "??2BSRenderPass@@SAPEAX_K@Z",
+"?Add@RenderPassArray@BSShaderProperty@f4m_1427cae10@@QEAAPEAVBSRenderPass@3@PEAVBSShader@3@PEAV23@PEAVBSGeometry@3@IEPEAVBSLight@3@333@Z": "?Add@RenderPassArray@BSShaderProperty@@QEAAPEAVBSRenderPass@@PEAVBSShader@@PEAV2@PEAVBSGeometry@@IEPEAVBSLight@@333@Z",
+"?BSEffectShaderProperty_bLightingEnabled@f4m_1427cae10@@3_NA": "?bLightingEnabled@BSEffectShaderProperty@@1_NA",
+"?BSEffectShader_pInstance@f4m_1427cae10@@3PEAVBSShader@1@EA": "?pInstance@BSEffectShader@@2PEAV1@EA",
+"?BSShaderManager_ucCurrentMeshLODLevel@f4m_1427cae10@@3EA": "?ucCurrentMeshLODLevel@BSShaderManager@@2EA",
+"?BSUtilityShader_pInstance@f4m_1427cae10@@3PEAVBSShader@1@EA": "?pInstance@BSUtilityShader@@2PEAV1@EA",
+"?Clear@RenderPassArray@BSShaderProperty@f4m_1427cae10@@QEAAXXZ": "?Clear@RenderPassArray@BSShaderProperty@@QEAAXXZ",
+"?CreateActiveLightList@BSShaderPropertyLightData@f4m_1427cae10@@QEAAIQEAPEAVBSLight@2@IPEAVShadowSceneNode@2@_N@Z": "?CreateActiveLightList@BSShaderPropertyLightData@@QEAAIQEAPEAVBSLight@@IPEAVShadowSceneNode@@_N@Z",
+"?DAT_146721f55@f4m_1427cae10@@3_NA": "?St@BSShaderManager@@0UState@1@A+0x3e5",
+"?DetermineTechniqueID@BSEffectShaderProperty@f4m_1427cae10@@QEBAIPEAVBSGeometry@2@PEAVNiAlphaProperty@2@@Z": "?DetermineTechniqueID@BSEffectShaderProperty@@QEBAIPEAVBSGeometry@@PEAVNiAlphaProperty@@@Z",
+"?GetMinLOD@NiTexture@f4m_1427cae10@@QEBAGXZ": "?GetMinLOD@NiTexture@@QEBAGXZ",
+"?GetRenderPasses@BSEffectShaderProperty@f4m_1427cae10@@UEAAPEAVRenderPassArray@BSShaderProperty@2@PEAVBSGeometry@2@IPEAVBSShaderAccumulator@2@@Z": "?GetRenderPasses@BSEffectShaderProperty@@UEAAPEAVRenderPassArray@BSShaderProperty@@PEAVBSGeometry@@IPEAVBSShaderAccumulator@@@Z",
+"?SetAlpha@BSShaderProperty@f4m_1427cae10@@IEAAXM@Z": "?SetAlpha@BSShaderProperty@@IEAAXM@Z",
+"?SetLights@BSRenderPass@f4m_1427cae10@@QEAAXEPEAPEAVBSLight@2@@Z": "?SetLights@BSRenderPass@@QEAAXEPEAPEAVBSLight@@@Z",
+"?SetNext@BSRenderPass@f4m_1427cae10@@QEAAXPEAV12@@Z": "?SetNext@BSRenderPass@@QEAAXPEAV1@@Z",
+"?etMemContextS@f4m_1427cae10@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+},
+"3": {
+"??0BSFixedString@f4m_1427cb5a0@@QEAA@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
+"??4BSFixedString@f4m_1427cb5a0@@QEAAAEAV01@AEBV01@@Z": "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z",
+"?ClearUnusedMaterialValues@BSEffectShaderProperty@f4m_1427cb5a0@@UEAAXXZ": "?ClearUnusedMaterialValues@BSEffectShaderProperty@@UEAAXXZ",
+"?QEmptyString@BSFixedString@f4m_1427cb5a0@@SAAEBV12@XZ": "?QEmptyString@BSFixedString@@SAAEBV1@XZ",
+"DAT_142c4bb83": "??_C@_00CNPNBAHC@?$AA@",
+"DAT_143848ca4": "?WHITE@NiColorA@@2V1@B+0x4",
+"DAT_143848ca8": "?WHITE@NiColorA@@2V1@B+0x8",
+"DAT_143848cac": "?WHITE@NiColorA@@2V1@B+0xc",
+"DAT_1458d4170": "?empty@?1??QEmptyString@BSFixedString@@SAAEBV2@XZ@4V2@A",
+"DAT_1458d4178": "??_B?1??QEmptyString@BSFixedString@@SAAEBV1@XZ@51",
+"NiColorA_WHITE": "?WHITE@NiColorA@@2V1@B",
+"QEmptyString_2_destroy_empty": "??__Fempty@?1??QEmptyString@BSFixedString@@SAAEBV1@XZ@YAXXZ"
+},
+"4": {
+"?BSEffectShaderProperty_SetMaterialAlpha@FUN_1427cc150_Owner@f4m_1427cc150@@QEAAXM@Z": "?SetMaterialAlpha@BSEffectShaderProperty@@UEAAXM@Z"
+},
+"5": {
 "??_7BSEffectShaderProperty@f4m_1427cbf70@@6B@": "??_7BSEffectShaderProperty@@6B@",
 "?AllocWithTag_1427ca9e0@f4m_1427ca9e0@@YAPEAXXZ": "?CreateObject@BSEffectShaderProperty@@SAPEAVNiObject@@XZ",
 "?Allocate@MemoryManager@f4m_1427ca350@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
@@ -88,11 +122,9 @@
 "?MemoryManager_Deallocate@f4m_1427cbf70@@YAXPEAUMemoryManager@1@PEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_1427ca350@@YAXPEAXPEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?MemoryManager_UpdateInitState@f4m_1427cbf70@@YAXPEAUMemoryManager@1@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?NiBinaryStreamSave_f@f4m_1427cbc10@@YAXPEAVStream_1427cbc10@1@PEBXI@Z": "??$NiBinaryStreamSave@VNiColorA@@@@YAXAEAVNiBinaryStream@@PEBVNiColorA@@I@Z",
 "?NiColorA_SaveBinary@f4m_1427ca810@@YAXPEAUColor_1427ca810@1@PEAUStream_1427ca810@1@@Z": "?SaveBinary@NiColorA@@QEAAXAEAVNiStream@@@Z",
 "?NiParticles_GetSubTextureOffsetCount@f4m_1427cc050@@YAIPEAUObject_1427cc050@1@@Z": "?GetSubTextureOffsetCount@NiParticles@@QEAAIXZ",
 "?NiRTTI_ctor@f4m_142b49c50@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
-"?NiStreamSaveBinary_f@f4m_1427cbc60@@YAXAEAUNiStream@1@AEBUNiColorA@1@@Z": "??$NiStreamSaveBinary@VNiColorA@@@@YAXAEAVNiStream@@AEBVNiColorA@@@Z",
 "?NiStream_IsFlagSet@f4m_1427cc070@@YA_NPEAUObject_1427cc070@1@I@Z": "?IsFlagSet@NiStream@@QEBA_NI@Z",
 "?NiStream_SaveCString@f4m_1427ca810@@YAXPEAUStream_1427ca810@1@PEBD@Z": "?SaveCString@NiStream@@QEAAXPEBD@Z",
 "?etMemContextS@f4m_1427ca350@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
@@ -132,41 +164,5 @@
 "ScrapHeap_Deallocate": "?Deallocate@ScrapHeap@@QEAAXPEAX@Z",
 "atexit_f": "atexit",
 "etMemContextS": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
-"2": {
-"??0BSRenderPass@f4m_1427cae10@@QEAA@PEAVBSShader@1@PEAVBSShaderProperty@1@PEAVBSGeometry@1@IEPEAPEAVBSLight@1@@Z": "??0BSRenderPass@@QEAA@PEAVBSShader@@PEAVBSShaderProperty@@PEAVBSGeometry@@IEPEAPEAVBSLight@@@Z",
-"??2BSRenderPass@f4m_1427cae10@@SAPEAX_K@Z": "??2BSRenderPass@@SAPEAX_K@Z",
-"?Add@RenderPassArray@BSShaderProperty@f4m_1427cae10@@QEAAPEAVBSRenderPass@3@PEAVBSShader@3@PEAV23@PEAVBSGeometry@3@IEPEAVBSLight@3@333@Z": "?Add@RenderPassArray@BSShaderProperty@@QEAAPEAVBSRenderPass@@PEAVBSShader@@PEAV2@PEAVBSGeometry@@IEPEAVBSLight@@333@Z",
-"?BSEffectShaderProperty_bLightingEnabled@f4m_1427cae10@@3_NA": "?bLightingEnabled@BSEffectShaderProperty@@1_NA",
-"?BSEffectShader_pInstance@f4m_1427cae10@@3PEAVBSShader@1@EA": "?pInstance@BSEffectShader@@2PEAV1@EA",
-"?BSShaderManager_ucCurrentMeshLODLevel@f4m_1427cae10@@3EA": "?ucCurrentMeshLODLevel@BSShaderManager@@2EA",
-"?BSUtilityShader_pInstance@f4m_1427cae10@@3PEAVBSShader@1@EA": "?pInstance@BSUtilityShader@@2PEAV1@EA",
-"?Clear@RenderPassArray@BSShaderProperty@f4m_1427cae10@@QEAAXXZ": "?Clear@RenderPassArray@BSShaderProperty@@QEAAXXZ",
-"?CreateActiveLightList@BSShaderPropertyLightData@f4m_1427cae10@@QEAAIQEAPEAVBSLight@2@IPEAVShadowSceneNode@2@_N@Z": "?CreateActiveLightList@BSShaderPropertyLightData@@QEAAIQEAPEAVBSLight@@IPEAVShadowSceneNode@@_N@Z",
-"?DAT_146721f55@f4m_1427cae10@@3_NA": "?St@BSShaderManager@@0UState@1@A+0x3e5",
-"?DetermineTechniqueID@BSEffectShaderProperty@f4m_1427cae10@@QEBAIPEAVBSGeometry@2@PEAVNiAlphaProperty@2@@Z": "?DetermineTechniqueID@BSEffectShaderProperty@@QEBAIPEAVBSGeometry@@PEAVNiAlphaProperty@@@Z",
-"?GetMinLOD@NiTexture@f4m_1427cae10@@QEBAGXZ": "?GetMinLOD@NiTexture@@QEBAGXZ",
-"?GetRenderPasses@BSEffectShaderProperty@f4m_1427cae10@@UEAAPEAVRenderPassArray@BSShaderProperty@2@PEAVBSGeometry@2@IPEAVBSShaderAccumulator@2@@Z": "?GetRenderPasses@BSEffectShaderProperty@@UEAAPEAVRenderPassArray@BSShaderProperty@@PEAVBSGeometry@@IPEAVBSShaderAccumulator@@@Z",
-"?SetAlpha@BSShaderProperty@f4m_1427cae10@@IEAAXM@Z": "?SetAlpha@BSShaderProperty@@IEAAXM@Z",
-"?SetLights@BSRenderPass@f4m_1427cae10@@QEAAXEPEAPEAVBSLight@2@@Z": "?SetLights@BSRenderPass@@QEAAXEPEAPEAVBSLight@@@Z",
-"?SetNext@BSRenderPass@f4m_1427cae10@@QEAAXPEAV12@@Z": "?SetNext@BSRenderPass@@QEAAXPEAV1@@Z",
-"?etMemContextS@f4m_1427cae10@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
-"3": {
-"??0BSFixedString@f4m_1427cb5a0@@QEAA@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
-"??4BSFixedString@f4m_1427cb5a0@@QEAAAEAV01@AEBV01@@Z": "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z",
-"?ClearUnusedMaterialValues@BSEffectShaderProperty@f4m_1427cb5a0@@UEAAXXZ": "?ClearUnusedMaterialValues@BSEffectShaderProperty@@UEAAXXZ",
-"?QEmptyString@BSFixedString@f4m_1427cb5a0@@SAAEBV12@XZ": "?QEmptyString@BSFixedString@@SAAEBV1@XZ",
-"DAT_142c4bb83": "??_C@_00CNPNBAHC@?$AA@",
-"DAT_143848ca4": "?WHITE@NiColorA@@2V1@B+0x4",
-"DAT_143848ca8": "?WHITE@NiColorA@@2V1@B+0x8",
-"DAT_143848cac": "?WHITE@NiColorA@@2V1@B+0xc",
-"DAT_1458d4170": "?empty@?1??QEmptyString@BSFixedString@@SAAEBV2@XZ@4V2@A",
-"DAT_1458d4178": "??_B?1??QEmptyString@BSFixedString@@SAAEBV1@XZ@51",
-"NiColorA_WHITE": "?WHITE@NiColorA@@2V1@B",
-"QEmptyString_2_destroy_empty": "??__Fempty@?1??QEmptyString@BSFixedString@@SAAEBV1@XZ@YAXXZ"
-},
-"4": {
-"?BSEffectShaderProperty_SetMaterialAlpha@FUN_1427cc150_Owner@f4m_1427cc150@@QEAAXM@Z": "?SetMaterialAlpha@BSEffectShaderProperty@@UEAAXM@Z"
 }
 }

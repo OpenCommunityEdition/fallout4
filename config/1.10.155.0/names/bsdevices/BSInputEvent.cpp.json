@@ -1,5 +1,11 @@
 {
-"1": {
+"2": {
+"?fn_141b2d300@f4m_141b2d300@@YAXPEAUBSInputEventQueue@1@AEAUBSInputEventReceiver@1@@Z": "?StartInputProcessing@BSInputEventQueue@@QEAAXAEAVBSInputEventReceiver@@@Z",
+"BSInputEventQueue_GetQueueHead": "?GetQueueHead@BSInputEventQueue@@IEAAPEAVInputEvent@@AEAI@Z",
+"BSReadWriteLock_LockForRead": "?LockForRead@BSReadWriteLock@@QEAAXXZ",
+"BSReadWriteLock_UnlockRead": "?UnlockRead@BSReadWriteLock@@QEAAXXZ"
+},
+"3": {
 "?AddConnectEvent@BSInputEventQueue@f4m_141b2d690@@QEAAXIH_N@Z": "?AddConnectEvent@BSInputEventQueue@@QEAAXW4INPUT_DEVICE@@H_N@Z",
 "?BSFixedString_ctor@f4m_141b2d050@@YAPEAXPEAX0HH@Z": "??0BSFixedString@@QEAA@PEBD@Z",
 "?BSFixedString_ctor@f4m_141b2d0e0@@YAXPEAUFixedString@1@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
@@ -103,11 +109,5 @@
 "DAT_143846358": "?bUseDebugGamepad@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
 "DAT_1459da210": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VControlMap@@U?$BSTSingletonSDMOpStaticBuffer@VControlMap@@@@@@@@CAAEAPEAVControlMap@@XZ@4PEAV3@EA",
 "MouseMoveEvent_Init": "?Init@MouseMoveEvent@@QEAAXHHH@Z"
-},
-"2": {
-"?fn_141b2d300@f4m_141b2d300@@YAXPEAUBSInputEventQueue@1@AEAUBSInputEventReceiver@1@@Z": "?StartInputProcessing@BSInputEventQueue@@QEAAXAEAVBSInputEventReceiver@@@Z",
-"BSInputEventQueue_GetQueueHead": "?GetQueueHead@BSInputEventQueue@@IEAAPEAVInputEvent@@AEAI@Z",
-"BSReadWriteLock_LockForRead": "?LockForRead@BSReadWriteLock@@QEAAXXZ",
-"BSReadWriteLock_UnlockRead": "?UnlockRead@BSReadWriteLock@@QEAAXXZ"
 }
 }

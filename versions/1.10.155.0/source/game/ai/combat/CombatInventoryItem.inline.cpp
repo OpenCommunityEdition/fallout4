@@ -1,0 +1,63 @@
+// The inline functions and templates of headers that the original's compiler wrote out for CombatInventoryItem.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#include "bssystem/bstcreatefactory.h"
+#include "bssystem/bstfactory.h"
+#include "game/ai/combat/combatinventoryitem.h"
+#include "game/ai/combat/combatobject.h"
+
+template AutoRegisterCreator<CombatInventoryItemGrenade, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterCreator(unsigned int const &);
+template AutoRegisterCreator<CombatInventoryItemMelee, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterCreator(unsigned int const &);
+template AutoRegisterCreator<CombatInventoryItemOneHandedBlock, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterCreator(unsigned int const &);
+template AutoRegisterCreator<CombatInventoryItemRanged, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterCreator(unsigned int const &);
+template AutoRegisterCreator<CombatInventoryItemShield, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterCreator(unsigned int const &);
+template AutoRegisterCreator<CombatInventoryItemThrown, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterCreator(unsigned int const &);
+template AutoRegisterCreator<CombatInventoryItemTorch, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterCreator(unsigned int const &);
+template AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemGrenade, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterFactory(unsigned int const &);
+template AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMelee, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterFactory(unsigned int const &);
+template AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemOneHandedBlock, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterFactory(unsigned int const &);
+template AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemRanged, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterFactory(unsigned int const &);
+template AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemShield, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterFactory(unsigned int const &);
+template AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemThrown, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterFactory(unsigned int const &);
+template AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemTorch, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterFactory(unsigned int const &);
+template BSTDerivedCreator<CombatInventoryItemGrenade, CombatObjectBase>::BSTDerivedCreator<CombatInventoryItemGrenade, CombatObjectBase>();
+template BSTDerivedCreator<CombatInventoryItemMelee, CombatObjectBase>::BSTDerivedCreator<CombatInventoryItemMelee, CombatObjectBase>();
+template BSTDerivedCreator<CombatInventoryItemOneHandedBlock, CombatObjectBase>::BSTDerivedCreator<CombatInventoryItemOneHandedBlock, CombatObjectBase>();
+template BSTDerivedCreator<CombatInventoryItemRanged, CombatObjectBase>::BSTDerivedCreator<CombatInventoryItemRanged, CombatObjectBase>();
+template BSTDerivedCreator<CombatInventoryItemShield, CombatObjectBase>::BSTDerivedCreator<CombatInventoryItemShield, CombatObjectBase>();
+template BSTDerivedCreator<CombatInventoryItemThrown, CombatObjectBase>::BSTDerivedCreator<CombatInventoryItemThrown, CombatObjectBase>();
+template BSTDerivedCreator<CombatInventoryItemTorch, CombatObjectBase>::BSTDerivedCreator<CombatInventoryItemTorch, CombatObjectBase>();
+template AutoRegisterCreator<CombatInventoryItemGrenade, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator<CombatInventoryItemGrenade, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>();
+template AutoRegisterCreator<CombatInventoryItemMelee, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator<CombatInventoryItemMelee, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>();
+template AutoRegisterCreator<CombatInventoryItemOneHandedBlock, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator<CombatInventoryItemOneHandedBlock, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>();
+template AutoRegisterCreator<CombatInventoryItemRanged, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator<CombatInventoryItemRanged, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>();
+template AutoRegisterCreator<CombatInventoryItemShield, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator<CombatInventoryItemShield, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>();
+template AutoRegisterCreator<CombatInventoryItemThrown, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator<CombatInventoryItemThrown, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>();
+template AutoRegisterCreator<CombatInventoryItemTorch, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator<CombatInventoryItemTorch, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>();
+template AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemGrenade, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemGrenade, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>();
+template AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMelee, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMelee, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>();
+template AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemOneHandedBlock, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemOneHandedBlock, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>();
+template AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemRanged, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemRanged, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>();
+template AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemShield, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemShield, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>();
+template AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemThrown, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemThrown, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>();
+template AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemTorch, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemTorch, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>();
+template BSTDerivedCreator<CombatInventoryItemGrenade, CombatObjectBase>::~BSTDerivedCreator<CombatInventoryItemGrenade, CombatObjectBase>();
+template BSTDerivedCreator<CombatInventoryItemMelee, CombatObjectBase>::~BSTDerivedCreator<CombatInventoryItemMelee, CombatObjectBase>();
+template BSTDerivedCreator<CombatInventoryItemOneHandedBlock, CombatObjectBase>::~BSTDerivedCreator<CombatInventoryItemOneHandedBlock, CombatObjectBase>();
+template BSTDerivedCreator<CombatInventoryItemRanged, CombatObjectBase>::~BSTDerivedCreator<CombatInventoryItemRanged, CombatObjectBase>();
+template BSTDerivedCreator<CombatInventoryItemShield, CombatObjectBase>::~BSTDerivedCreator<CombatInventoryItemShield, CombatObjectBase>();
+template BSTDerivedCreator<CombatInventoryItemThrown, CombatObjectBase>::~BSTDerivedCreator<CombatInventoryItemThrown, CombatObjectBase>();
+template BSTDerivedCreator<CombatInventoryItemTorch, CombatObjectBase>::~BSTDerivedCreator<CombatInventoryItemTorch, CombatObjectBase>();
+template CombatObjectBase * BSTDerivedCreator<CombatInventoryItemGrenade, CombatObjectBase>::Create() const;
+template CombatObjectBase * BSTDerivedCreator<CombatInventoryItemMelee, CombatObjectBase>::Create() const;
+template CombatObjectBase * BSTDerivedCreator<CombatInventoryItemOneHandedBlock, CombatObjectBase>::Create() const;
+template CombatObjectBase * BSTDerivedCreator<CombatInventoryItemRanged, CombatObjectBase>::Create() const;
+template CombatObjectBase * BSTDerivedCreator<CombatInventoryItemShield, CombatObjectBase>::Create() const;
+template CombatObjectBase * BSTDerivedCreator<CombatInventoryItemThrown, CombatObjectBase>::Create() const;
+template CombatObjectBase * BSTDerivedCreator<CombatInventoryItemTorch, CombatObjectBase>::Create() const;
+template void BSTDerivedCreator<CombatInventoryItemGrenade, CombatObjectBase>::Destroy(CombatObjectBase const *) const;
+template void BSTDerivedCreator<CombatInventoryItemMelee, CombatObjectBase>::Destroy(CombatObjectBase const *) const;
+template void BSTDerivedCreator<CombatInventoryItemOneHandedBlock, CombatObjectBase>::Destroy(CombatObjectBase const *) const;
+template void BSTDerivedCreator<CombatInventoryItemRanged, CombatObjectBase>::Destroy(CombatObjectBase const *) const;
+template void BSTDerivedCreator<CombatInventoryItemShield, CombatObjectBase>::Destroy(CombatObjectBase const *) const;
+template void BSTDerivedCreator<CombatInventoryItemThrown, CombatObjectBase>::Destroy(CombatObjectBase const *) const;
+template void BSTDerivedCreator<CombatInventoryItemTorch, CombatObjectBase>::Destroy(CombatObjectBase const *) const;

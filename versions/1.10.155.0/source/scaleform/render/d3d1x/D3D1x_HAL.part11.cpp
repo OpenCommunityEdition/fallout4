@@ -65,69 +65,6 @@ void* Render_ShaderHAL_ctor(void* self, Scaleform::Render::ThreadCommandQueue* c
 }
 }   // namespace f4m_1421460c0
 
-// @f4 0x142146230
-// Scaleform::Render::HAL::BlendStackEntry::BlendStackEntry
-namespace f4m_142146240 {
-struct Object;
-struct Object2;
-struct Object3;
-struct Object4;
-
-struct Object
-{
-    void* m0; // +0x0
-    Object3* m8; // +0x8
-    Object4* m10; // +0x10
-    unsigned char m18; // +0x18
-    unsigned char m19; // +0x19
-};
-
-struct Object2
-{
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
-    unsigned char m18; // +0x18
-    unsigned char m19; // +0x19
-};
-
-struct Object3
-{
-    virtual void vf0();
-    virtual void vf1();
-};
-
-struct Object4
-{
-    virtual void vf0();
-    virtual void vf1();
-};
-
-void Scaleform_RefCountImpl_AddRef(void*, Object*);
-
-void* HAL_BlendStackEntry_ctor(Object2* apArg1, Object* apArg2)
-{
-    if (apArg2->m0 != 0)
-    {
-        Scaleform_RefCountImpl_AddRef(apArg2->m0, apArg2);
-    }
-    apArg1->m0 = apArg2->m0;
-    if (apArg2->m8 != 0)
-    {
-        apArg2->m8->vf1();
-    }
-    apArg1->m8 = apArg2->m8;
-    if (apArg2->m10 != 0)
-    {
-        apArg2->m10->vf1();
-    }
-    apArg1->m10 = apArg2->m10;
-    apArg1->m18 = apArg2->m18;
-    apArg1->m19 = apArg2->m19;
-    return apArg1;
-}
-}   // namespace f4m_142146240
-
 // @f4 0x142146300
 // Scaleform::Render::BlurFilterState::BlurFilterState   render_filtersle.h:38
 namespace f4m_142146310 {

@@ -235,14 +235,6 @@ namespace f4m_1429a3e00 {
 SettingT<GameSettingCollection> sMagicEffectItemPercent("sMagicEffectItemPercent", "%");
 }   // namespace f4m_1429a3e00
 
-// @f4 0x1429a3e50
-// `dynamic initializer for 'sMagicEffectItemPointsPlural''   effectitem.cpp:48
-namespace f4m_1429a3e60 {
-// src: PC_PDB_2019 0x1429a3e60: sMagicEffectItemPointsPlural. One definition, two functions: its dynamic initializer 0x1429a3e60 and its atexit
-// destructor 0x142b52f00.
-SettingT<GameSettingCollection> sMagicEffectItemPointsPlural("sMagicEffectItemPointsPlural", "pts");
-}   // namespace f4m_1429a3e60
-
 // @f4 0x1429a3eb0
 // `dynamic initializer for 'sMagicEffectItemPointsSingular''   effectitem.cpp:46
 namespace f4m_1429a3ec0 {
@@ -378,14 +370,6 @@ namespace f4m_142b52ec0 {
 // destructor 0x142b52ec0.
 SettingT<GameSettingCollection> sMagicEffectItemPercent("sMagicEffectItemPercent", "%");
 }   // namespace f4m_142b52ec0
-
-// @f4 0x142b52ef0
-// `dynamic atexit destructor for 'sMagicEffectItemPointsPlural''
-namespace f4m_142b52f00 {
-// src: PC_PDB_2019 0x1429a3e60: sMagicEffectItemPointsPlural. One definition, two functions: its dynamic initializer 0x1429a3e60 and its atexit
-// destructor 0x142b52f00.
-SettingT<GameSettingCollection> sMagicEffectItemPointsPlural("sMagicEffectItemPointsPlural", "pts");
-}   // namespace f4m_142b52f00
 
 // @f4 0x142b52f30
 // `dynamic atexit destructor for 'sMagicEffectItemPointsSingular''

@@ -1513,38 +1513,6 @@ bool TESTopic::GetAllMatchingInfosHelper(InfoArray *apAddToArray, bool &abDispos
 }
 }   // namespace f4m_14061ba30
 
-// @f4 0x1429d84e0
-// `dynamic initializer for 'bUseSeparatePlayerAddressTitle''   testopic.cpp:61
-namespace f4m_1429d84f0 {
-// src: PC_PDB_2019 0x1429d84f0: bUseSeparatePlayerAddressTitle. One definition, two functions: its dynamic initializer 0x1429d84f0 and its atexit
-// destructor 0x142b6fa30.
-SettingT<INISettingCollection> bUseSeparatePlayerAddressTitle("bUseSeparatePlayerAddressTitle:General", false);
-}   // namespace f4m_1429d84f0
-
-// @f4 0x1429d8760
-// `dynamic initializer for 'sTestTopicSetting''   testopic.cpp:218
-namespace f4m_1429d8770 {
-// src: PC_PDB_2019 0x1429d8770: sTestTopicSetting. One definition, two functions: its dynamic initializer 0x1429d8770 and its atexit
-// destructor 0x142b6fc30.
-SettingT<GameSettingCollection> sTestTopicSetting("sTestTopicSetting", "");
-}   // namespace f4m_1429d8770
-
-// @f4 0x142b6fa20
-// `dynamic atexit destructor for 'bUseSeparatePlayerAddressTitle''
-namespace f4m_142b6fa30 {
-// src: PC_PDB_2019 0x1429d84f0: bUseSeparatePlayerAddressTitle. One definition, two functions: its dynamic initializer 0x1429d84f0 and its atexit
-// destructor 0x142b6fa30.
-SettingT<INISettingCollection> bUseSeparatePlayerAddressTitle("bUseSeparatePlayerAddressTitle:General", false);
-}   // namespace f4m_142b6fa30
-
-// @f4 0x142b6fc20
-// `dynamic atexit destructor for 'sTestTopicSetting''
-namespace f4m_142b6fc30 {
-// src: PC_PDB_2019 0x1429d8770: sTestTopicSetting. One definition, two functions: its dynamic initializer 0x1429d8770 and its atexit
-// destructor 0x142b6fc30.
-SettingT<GameSettingCollection> sTestTopicSetting("sTestTopicSetting", "");
-}   // namespace f4m_142b6fc30
-
 // @f4 0x142b6fc60
 // `anonymous namespace'::`dynamic atexit destructor for 'sTopicFactory''
 namespace f4m_142b6fc70 {

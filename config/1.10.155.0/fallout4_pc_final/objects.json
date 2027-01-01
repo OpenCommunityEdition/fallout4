@@ -1,6 +1,7 @@
 {
     "TheGame": {
-        "cflags": "game",
+        "cflags": "original",
+        "part_cflags": "game",
         "progress_category": "TheGame",
         "objects": {
             "versions/1.10.155.0/source/bsaudio/BSAudio.cpp": "1937_BSAudio.obj",
@@ -1197,7 +1198,8 @@
         }
     },
     "BethesdaNet": {
-        "cflags": "game",
+        "cflags": "original_exceptions",
+        "part_cflags": "game",
         "progress_category": "BethesdaNet",
         "objects": {
             "versions/1.10.155.0/source/bethesdanet/AcceptLegalDocumentsRequest.cpp": "3914_AcceptLegalDocumentsRequest.obj",
@@ -1433,7 +1435,8 @@
         }
     },
     "BSAnimation": {
-        "cflags": "game",
+        "cflags": "original",
+        "part_cflags": "game",
         "progress_category": "BSAnimation",
         "objects": {
             "versions/1.10.155.0/source/bsanimation/AnimationClipDataSingleton.cpp": "1221_AnimationClipDataSingleton.obj",
@@ -2132,7 +2135,8 @@
         }
     },
     "BSAudio": {
-        "cflags": "game",
+        "cflags": "original",
+        "part_cflags": "game",
         "progress_category": "BSAudio",
         "objects": {
             "versions/1.10.155.0/source/bsaudio/BSAudioAPIInitializer.cpp": "1938_BSAudioAPIInitializer.obj",
@@ -2159,7 +2163,8 @@
         }
     },
     "BSCompanion": {
-        "cflags": "game",
+        "cflags": "original",
+        "part_cflags": "game",
         "progress_category": "BSCompanion",
         "objects": {
             "versions/1.10.155.0/source/bscompanion/BSBinarySerializer.cpp": "1961_BSBinarySerializer.obj",
@@ -2175,7 +2180,8 @@
         }
     },
     "BSCore": {
-        "cflags": "game",
+        "cflags": "original",
+        "part_cflags": "game",
         "progress_category": "BSCore",
         "objects": {
             "versions/1.10.155.0/source/bscore/AbstractHeap.cpp": "1971_AbstractHeap.obj",
@@ -2210,7 +2216,8 @@
         }
     },
     "BSDevices": {
-        "cflags": "game",
+        "cflags": "original",
+        "part_cflags": "game",
         "progress_category": "BSDevices",
         "objects": {
             "versions/1.10.155.0/source/bsdevices/BSDevicesPCH.cpp": "2002_BSDevicesPCH.obj",
@@ -2242,7 +2249,8 @@
         }
     },
     "BSDiag": {
-        "cflags": "game",
+        "cflags": "original",
+        "part_cflags": "game",
         "progress_category": "BSDiag",
         "objects": {
             "versions/1.10.155.0/source/bsdiag/BSDiagPCH.cpp": "2032_BSDiagPCH.obj",
@@ -2250,7 +2258,8 @@
         }
     },
     "BSGraphics": {
-        "cflags": "game",
+        "cflags": "original_exceptions",
+        "part_cflags": "game",
         "progress_category": "BSGraphics",
         "objects": {
             "versions/1.10.155.0/source/bsgraphics/BSGraphicsPCH.cpp": "2501_BSGraphicsPCH.obj",
@@ -2278,7 +2287,8 @@
         }
     },
     "BSHavok": {
-        "cflags": "game",
+        "cflags": "original",
+        "part_cflags": "game",
         "progress_category": "BSHavok",
         "objects": {
             "versions/1.10.155.0/source/bshavok/bhkBipedOrientationController.cpp": "2555_bhkBipedOrientationController.obj",
@@ -3093,7 +3103,8 @@
         }
     },
     "BSMain": {
-        "cflags": "game",
+        "cflags": "original",
+        "part_cflags": "game",
         "progress_category": "BSMain",
         "objects": {
             "versions/1.10.155.0/source/bsmain/BSAttachTechniques.cpp": "2417_BSAttachTechniques.obj",
@@ -3183,7 +3194,8 @@
         }
     },
     "BSMenu": {
-        "cflags": "game",
+        "cflags": "original",
+        "part_cflags": "game",
         "progress_category": "BSMenu",
         "objects": {
             "versions/1.10.155.0/source/bsmenu/AS3_All.cpp": "3397_AS3_All.obj",
@@ -3257,7 +3269,8 @@
         }
     },
     "BSMovie": {
-        "cflags": "game",
+        "cflags": "original",
+        "part_cflags": "game",
         "progress_category": "BSMovie",
         "objects": {
             "versions/1.10.155.0/source/bsmovie/BSMoviePCH.cpp": "3583_BSMoviePCH.obj",
@@ -3266,7 +3279,8 @@
         }
     },
     "BSMusic": {
-        "cflags": "game",
+        "cflags": "original",
+        "part_cflags": "game",
         "progress_category": "BSMusic",
         "objects": {
             "versions/1.10.155.0/source/bsmusic/BSMusicManager.cpp": "3588_BSMusicManager.obj",
@@ -3274,7 +3288,8 @@
         }
     },
     "BSPathfinding": {
-        "cflags": "game",
+        "cflags": "original",
+        "part_cflags": "game",
         "progress_category": "BSPathfinding",
         "objects": {
             "versions/1.10.155.0/source/bspathfinding/BSDynamicNavmesh.cpp": "3590_BSDynamicNavmesh.obj",
@@ -3384,7 +3399,8 @@
         }
     },
     "BSPlatform": {
-        "cflags": "game",
+        "cflags": "original_exceptions",
+        "part_cflags": "game",
         "progress_category": "BSPlatform",
         "objects": {
             "versions/1.10.155.0/source/bsplatform/bethesdanet/Sha256.cpp": "3849_Sha256.obj",
@@ -3410,7 +3426,8 @@
         }
     },
     "BSResource": {
-        "cflags": "game",
+        "cflags": "original",
+        "part_cflags": "game",
         "progress_category": "BSResource",
         "objects": {
             "versions/1.10.155.0/source/bsresource/BSResourceArchive2.cpp": "2100_BSResourceArchive2.obj",
@@ -3428,7 +3445,8 @@
         }
     },
     "BSScript": {
-        "cflags": "game",
+        "cflags": "original",
+        "part_cflags": "game",
         "progress_category": "BSScript",
         "objects": {
             "versions/1.10.155.0/source/bsscript/BSScriptArray.cpp": "3956_BSScriptArray.obj",
@@ -3461,7 +3479,8 @@
         }
     },
     "BSShader": {
-        "cflags": "game",
+        "cflags": "original",
+        "part_cflags": "game",
         "progress_category": "BSShader",
         "objects": {
             "versions/1.10.155.0/source/bsshader/BSBatchRenderer.cpp": "4072_BSBatchRenderer.obj",
@@ -3608,7 +3627,8 @@
         }
     },
     "BSSteam": {
-        "cflags": "game",
+        "cflags": "original",
+        "part_cflags": "game",
         "progress_category": "BSSteam",
         "objects": {
             "versions/1.10.155.0/source/bssteam/BSAwardsSystemUtility_Steam.cpp": "1186_BSAwardsSystemUtility_Steam.obj",
@@ -3619,7 +3639,8 @@
         }
     },
     "BSSystem": {
-        "cflags": "game",
+        "cflags": "original",
+        "part_cflags": "game",
         "progress_category": "BSSystem",
         "objects": {
             "versions/1.10.155.0/source/bssystem/adler32.cpp": "2098_adler32.obj",
@@ -3670,7 +3691,8 @@
         }
     },
     "BSSystemMonitor": {
-        "cflags": "game",
+        "cflags": "original",
+        "part_cflags": "game",
         "progress_category": "BSSystemMonitor",
         "objects": {
             "versions/1.10.155.0/source/bssystemmonitor/BSSystemMonitorMessage.cpp": "4152_BSSystemMonitorMessage.obj",
@@ -3678,7 +3700,8 @@
         }
     },
     "BSSystemUtilities": {
-        "cflags": "game",
+        "cflags": "original",
+        "part_cflags": "game",
         "progress_category": "BSSystemUtilities",
         "objects": {
             "versions/1.10.155.0/source/bssystemutilities/BSAwardsSystemUtility.cpp": "4154_BSAwardsSystemUtility.obj",
@@ -3702,7 +3725,8 @@
         }
     },
     "CRT": {
-        "cflags": "game_cpp",
+        "cflags": "original",
+        "part_cflags": "game_cpp",
         "progress_category": "CRT",
         "objects": {
             "versions/1.10.155.0/source/crt/atonexit.c": "4185_atonexit.obj",
@@ -3728,7 +3752,8 @@
         }
     },
     "FaceGen": {
-        "cflags": "game",
+        "cflags": "original_exceptions",
+        "part_cflags": "game",
         "progress_category": "FaceGen",
         "objects": {
             "versions/1.10.155.0/source/facegen/assert.cpp": "4175_assert.obj",
@@ -3739,14 +3764,16 @@
         }
     },
     "libJSONcpp_DLL": {
-        "cflags": "game",
+        "cflags": "original_exceptions",
+        "part_cflags": "game",
         "progress_category": "libJSONcpp_DLL",
         "objects": {
             "versions/1.10.155.0/source/external/projects/institute/sdk/jsoncpp/src/lib_json/jsoncpp.cpp": "1193_jsoncpp.obj"
         }
     },
     "NiAnimation": {
-        "cflags": "game",
+        "cflags": "original",
+        "part_cflags": "game",
         "progress_category": "NiAnimation",
         "objects": {
             "versions/1.10.155.0/source/gamebryo/corelibs/nianimation/BSAnimNote.cpp": "2248_BSAnimNote.obj",
@@ -3854,7 +3881,8 @@
         }
     },
     "NiCollision": {
-        "cflags": "game",
+        "cflags": "original",
+        "part_cflags": "game",
         "progress_category": "NiCollision",
         "objects": {
             "versions/1.10.155.0/source/gamebryo/corelibs/nicollision/NiBoundingVolume.cpp": "2209_NiBoundingVolume.obj",
@@ -3898,7 +3926,8 @@
         }
     },
     "NiMain": {
-        "cflags": "game",
+        "cflags": "original",
+        "part_cflags": "game",
         "progress_category": "NiMain",
         "objects": {
             "versions/1.10.155.0/source/gamebryo/corelibs/nimain/BSDynamicLines.cpp": "2112_BSDynamicLines.obj",
@@ -4001,7 +4030,8 @@
         }
     },
     "NiParticle": {
-        "cflags": "game",
+        "cflags": "original",
+        "part_cflags": "game",
         "progress_category": "NiParticle",
         "objects": {
             "versions/1.10.155.0/source/gamebryo/corelibs/niparticle/BSPSysHavokUpdateModifier.cpp": "2394_BSPSysHavokUpdateModifier.obj",
@@ -4074,7 +4104,8 @@
         }
     },
     "NiSystem": {
-        "cflags": "game",
+        "cflags": "original",
+        "part_cflags": "game",
         "progress_category": "NiSystem",
         "objects": {
             "versions/1.10.155.0/source/gamebryo/corelibs/nisystem/BSNiAllocator.cpp": "2034_BSNiAllocator.obj",
@@ -4099,7 +4130,8 @@
         }
     },
     "nvapi": {
-        "cflags": "vs2008_od_oi_gs_md_gr_cpp",
+        "cflags": "original",
+        "part_cflags": "vs2008_od_oi_gs_md_gr_cpp",
         "progress_category": "nvapi",
         "objects": {
             "versions/1.10.155.0/source/nvapi/drivers/common/src/nvSecureLoadLibrary.c": "1203_nvSecureLoadLibrary.obj",
@@ -4107,7 +4139,8 @@
         }
     },
     "Scaleform": {
-        "cflags": "game",
+        "cflags": "original",
+        "part_cflags": "game",
         "progress_category": "Scaleform",
         "objects": {
             "versions/1.10.155.0/source/scaleform/gfx/as3/abc/AS3_Abc.cpp": "3419_AS3_Abc.obj",
@@ -4283,7 +4316,8 @@
         }
     },
     "Umbra": {
-        "cflags": "game",
+        "cflags": "original",
+        "part_cflags": "game",
         "progress_category": "Umbra",
         "objects": {
             "versions/1.10.155.0/source/umbra/umbraAABB.cpp": "4133_umbraAABB.obj",

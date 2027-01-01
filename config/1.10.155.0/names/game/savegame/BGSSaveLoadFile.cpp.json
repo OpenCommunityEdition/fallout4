@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "??0BGSSaveLoadFile@f4m_140cda5d0@@QEAA@PEBD_NI@Z": "??0BGSSaveLoadFile@@QEAA@PEBD_NI@Z",
 "?Allocate@MemoryManager@f4m_140cda5d0@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?BGSSaveLoadFileEntry_CalculateFileTime@f4m_140cdac00@@YAXPEAUInputObject_140cdac00@1@@Z": "?CalculateFileTime@BGSSaveLoadFileEntry@@QEAAXXZ",
@@ -9,8 +9,6 @@
 "?BGSSaveLoadFileEntry_GetPlayerName@LazyObject@f4m_140cdaa00@@QEAAPEAXXZ": "?GetPlayerName@BGSSaveLoadFileEntry@@QEAAPEBDXZ",
 "?BGSSaveLoadFileEntry_GetScreenshot@f4m_140cdaaa0@@YAXPEAURequest_140cdaaa0@1@IPEAUTarget_140cdaaa0@1@I@Z": "?GetScreenshot@BGSSaveLoadFileEntry@@QEAAXW4UI_SCREENSHOT_TYPE@@AEAV?$NiPointer@VNiTexture@@@@W4Usage@BSGraphics@@@Z",
 "?BGSSaveLoadFileEntry_GetScreenshotHeight@f4m_140cdab70@@YAIPEAUObject@1@I@Z": "?GetScreenshotHeight@BGSSaveLoadFileEntry@@QEAAIW4UI_SCREENSHOT_TYPE@@@Z",
-"?BGSSaveLoadFileEntry_GetScreenshotHeight_2@f4m_140cdaf00@@YAIPEAD@Z": "?GetScreenshotHeight@BGSSaveLoadFileEntry@@QEAAIXZ",
-"?BGSSaveLoadFileEntry_GetScreenshotWidth@f4m_140cdaf20@@YAIPEAD@Z": "?GetScreenshotWidth@BGSSaveLoadFileEntry@@QEAAIXZ",
 "?BGSSaveLoadFileEntry_IsAutosave@f4m_140cdad30@@YAXPEAX@Z": "?IsAutosave@BGSSaveLoadFileEntry@@QEAA_NXZ",
 "?BGSSaveLoadFileEntry_IsCorrupt@f4m_140cdad50@@YA_NPEAUResourceLoad@1@@Z": "?IsCorrupt@BGSSaveLoadFileEntry@@QEAA_NXZ",
 "?BGSSaveLoadFileEntry_IsExitsave@f4m_140cdad10@@YAXPEAX@Z": "?IsExitsave@BGSSaveLoadFileEntry@@QEAA_NXZ",
@@ -22,8 +20,6 @@
 "?BGSSaveLoadFileEntry_LoadData@f4m_140cdab70@@YAXXZ": "?LoadData@BGSSaveLoadFileEntry@@IEAAXXZ",
 "?BGSSaveLoadFileEntry_LoadData@f4m_140cdad50@@YAXPEAUResourceLoad@1@@Z": "?LoadData@BGSSaveLoadFileEntry@@IEAAXXZ",
 "?BGSSaveLoadFileEntry_LoadData@f4m_140cdad80@@YAXPEAUObject@1@@Z": "?LoadData@BGSSaveLoadFileEntry@@IEAAXXZ",
-"?BGSSaveLoadFileEntry_LoadData@f4m_140cdaf00@@YAXPEAD@Z": "?LoadData@BGSSaveLoadFileEntry@@IEAAXXZ",
-"?BGSSaveLoadFileEntry_LoadData@f4m_140cdaf20@@YAXPEAD@Z": "?LoadData@BGSSaveLoadFileEntry@@IEAAXXZ",
 "?BGSSaveLoadFileEntry_LoadData_2@f4m_140cdaaa0@@YAXPEAURequest_140cdaaa0@1@PEAUEntry_140cdaaa0@1@@Z": "?LoadData@BGSSaveLoadFileEntry@@IEAAXPEAVBGSSaveLoadFile@@@Z",
 "?BGSSaveLoadFileEntry_LoadData_2@f4m_140cdad80@@YAXPEAUObject@1@_K@Z": "?LoadData@BGSSaveLoadFileEntry@@IEAAXPEAVBGSSaveLoadFile@@@Z",
 "?BGSSaveLoadFileEntry_LoadGame@f4m_140cda990@@YAXPEAD@Z": "?LoadGame@BGSSaveLoadFileEntry@@QEAA_NXZ",

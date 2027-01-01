@@ -1,5 +1,11 @@
 {
-"1": {
+"2": {
+"??$ReadStringPtr@E@Abc@AS3@GFx@Scaleform@f4m_1421b0470@@YA?AVStringDataPtr@34@AEAPEBE_K@Z": "??$ReadStringPtr@E@Abc@AS3@GFx@Scaleform@@YA?AVStringDataPtr@3@AEAPEBE_K@Z",
+"??$ReadU30@E@Abc@AS3@GFx@Scaleform@f4m_1421b0470@@YAHAEAPEBE@Z": "??$ReadU30@E@Abc@AS3@GFx@Scaleform@@YAHAEAPEBE@Z",
+"?IsNumericType@Multiname@Abc@AS3@GFx@Scaleform@f4m_1421b0470@@QEBA_NAEBVConstPool@23456@@Z": "?IsNumericType@Multiname@Abc@AS3@GFx@Scaleform@@QEBA_NAEBVConstPool@2345@@Z",
+"?IsPrimitiveType@Multiname@Abc@AS3@GFx@Scaleform@f4m_1421b0470@@QEBA_NAEBVConstPool@23456@@Z": "?IsPrimitiveType@Multiname@Abc@AS3@GFx@Scaleform@@QEBA_NAEBVConstPool@2345@@Z"
+},
+"3": {
 "??$ReadStringPtr@E@Abc@AS3@GFx@Scaleform@f4m_1421aff90@@YA?AVStringDataPtr@34@AEAPEBE_K@Z": "??$ReadStringPtr@E@Abc@AS3@GFx@Scaleform@@YA?AVStringDataPtr@3@AEAPEBE_K@Z",
 "??$ReadStringPtr@E@Abc@AS3@GFx@Scaleform@f4m_1421b0070@@YA?AVStringDataPtr@34@AEAPEBE_K@Z": "??$ReadStringPtr@E@Abc@AS3@GFx@Scaleform@@YA?AVStringDataPtr@3@AEAPEBE_K@Z",
 "??$ReadStringPtr@E@Abc@AS3@GFx@Scaleform@f4m_1421b0190@@YA?AVStringDataPtr@34@AEAPEBE_K@Z": "??$ReadStringPtr@E@Abc@AS3@GFx@Scaleform@@YA?AVStringDataPtr@3@AEAPEBE_K@Z",
@@ -34,11 +40,5 @@
 "?IsUInt@Multiname@Abc@AS3@GFx@Scaleform@f4m_1421b0690@@QEBA_NAEBVConstPool@23456@@Z": "?IsUInt@Multiname@Abc@AS3@GFx@Scaleform@@QEBA_NAEBVConstPool@2345@@Z",
 "AS3_Abc_ReadU30": "??$ReadU30@E@Abc@AS3@GFx@Scaleform@@YAHAEAPEBE@Z",
 "strncmp_f": "strncmp"
-},
-"2": {
-"??$ReadStringPtr@E@Abc@AS3@GFx@Scaleform@f4m_1421b0470@@YA?AVStringDataPtr@34@AEAPEBE_K@Z": "??$ReadStringPtr@E@Abc@AS3@GFx@Scaleform@@YA?AVStringDataPtr@3@AEAPEBE_K@Z",
-"??$ReadU30@E@Abc@AS3@GFx@Scaleform@f4m_1421b0470@@YAHAEAPEBE@Z": "??$ReadU30@E@Abc@AS3@GFx@Scaleform@@YAHAEAPEBE@Z",
-"?IsNumericType@Multiname@Abc@AS3@GFx@Scaleform@f4m_1421b0470@@QEBA_NAEBVConstPool@23456@@Z": "?IsNumericType@Multiname@Abc@AS3@GFx@Scaleform@@QEBA_NAEBVConstPool@2345@@Z",
-"?IsPrimitiveType@Multiname@Abc@AS3@GFx@Scaleform@f4m_1421b0470@@QEBA_NAEBVConstPool@23456@@Z": "?IsPrimitiveType@Multiname@Abc@AS3@GFx@Scaleform@@QEBA_NAEBVConstPool@2345@@Z"
 }
 }

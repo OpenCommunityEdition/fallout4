@@ -182,11 +182,3 @@ void ImageSpaceEffectVatsTarget::Setup(ImageSpaceManager *apManager,
   ImageSpaceEffect_SetEffect(this, 0, shader, param, 0);
 }
 }   // namespace f4m_142833b20
-
-// @f4 0x142c09420
-// `dynamic atexit destructor for 'fVatsEffectScanlineFrequency''
-namespace f4m_142c09430 {
-// src: PC_PDB_2019 0x142b4bcf0: fVatsEffectScanlineFrequency. One definition, two functions: its dynamic initializer 0x142b4bcf0 and its atexit
-// destructor 0x142c09430.
-SettingT<INISettingCollection> fVatsEffectScanlineFrequency("fVatsEffectScanlineFrequency:VATS", 180.0f);
-}   // namespace f4m_142c09430

@@ -1,5 +1,16 @@
 {
-"1": {
+"2": {
+"??$AddMessage@VConsoleData@f4m_141262f50@@@UIMessageQueue@f4m_141262f50@@QEAAXAEBVBSFixedString@1@W4UI_MESSAGE_TYPE@1@AEAV?$unique_ptr@VConsoleData@f4m_141262f50@@U?$default_delete@VConsoleData@f4m_141262f50@@@std@@@std@@@Z": "??$AddMessage@VConsoleData@@@UIMessageQueue@@QEAAXAEBVBSFixedString@@W4UI_MESSAGE_TYPE@@AEAV?$unique_ptr@VConsoleData@@U?$default_delete@VConsoleData@@@std@@@std@@@Z",
+"??$CreateT@VConsoleData@f4m_141262f50@@@UIMessageDataFactory@f4m_141262f50@@SA?AV?$unique_ptr@VConsoleData@f4m_141262f50@@U?$default_delete@VConsoleData@f4m_141262f50@@@std@@@std@@XZ": "??$CreateT@VConsoleData@@@UIMessageDataFactory@@SA?AV?$unique_ptr@VConsoleData@@U?$default_delete@VConsoleData@@@std@@@std@@XZ",
+"??Y?$BSStringT@D$0?0VDynamicMemoryManagementPol@f4m_141262f50@@@f4m_141262f50@@QEAAAEAV01@PEBD@Z": "??Y?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@QEAAAEAV0@PEBD@Z",
+"?AddString@ConsoleLog@f4m_141262f50@@QEAAXPEBD@Z": "?AddString@ConsoleLog@@QEAAXPEBD@Z",
+"?AddStringLock@f4m_141262f50@@3UBSSpinLock@@A": "?AddStringLock@@3VBSSpinLock@@A",
+"?DAT_1458d0ac8@f4m_141262f50@@3PEAVUIMessageQueue@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VUIMessageQueue@@U?$BSTSingletonSDMOpStaticBuffer@VUIMessageQueue@@@@@@@@CAAEAPEAVUIMessageQueue@@XZ@4PEAV3@EA",
+"?QConsole@InterfaceStrings@f4m_141262f50@@YAAEBVBSFixedString@2@XZ": "?QConsole@InterfaceStrings@@YAAEBVBSFixedString@@XZ",
+"?Set@?$BSStringT@D$0?0VDynamicMemoryManagementPol@f4m_141262f50@@@f4m_141262f50@@QEAA_NPEBD_K@Z": "?Set@?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@QEAA_NPEBD_K@Z",
+"?etMemContextS@f4m_141262f50@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+},
+"3": {
 "?BSPointerHandleManager_HandleManagerLock@f4m_142ac76c0@@3PAEA": "?HandleManagerLock@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1VBSReadWriteLock@@A",
 "?BSReadWriteLock_ctor@f4m_142ac76c0@@YAXPEAX@Z": "??0BSReadWriteLock@@QEAA@XZ",
 "?BSResource_EntryDBBase_ForceLoadEntry@f4m_141263200@@YAXPEAXPEAUManagedObject@1@@Z": "?ForceLoadEntry@?$EntryDBBase@U?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@BSResource@@IEAAXPEAV?$Entry@PEAVBSAnimationDBData@@UCArgs@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@2@@Z",
@@ -47,16 +58,5 @@
 "?lambda_e7d996b3_op_call@f4m_1412630f0@@YA_NPEAUHandleOwner@1@PEAPEAX@Z": "<lambda_e7d996b3931dc908f76ea9c36c70ef14>::operator()",
 "?lambda_ede23807_op_call@f4m_141263170@@YA_NPEAIPEAPEAX@Z": "<lambda_ede23807124f26d0012f3401377d2f7f>::operator()",
 "DAT_1458cd038": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPathing@@U?$BSTSingletonSDMOpStaticBuffer@VPathing@@@@@@@@CAAEAPEAVPathing@@XZ@4PEAV3@EA"
-},
-"2": {
-"??$AddMessage@VConsoleData@f4m_141262f50@@@UIMessageQueue@f4m_141262f50@@QEAAXAEBVBSFixedString@1@W4UI_MESSAGE_TYPE@1@AEAV?$unique_ptr@VConsoleData@f4m_141262f50@@U?$default_delete@VConsoleData@f4m_141262f50@@@std@@@std@@@Z": "??$AddMessage@VConsoleData@@@UIMessageQueue@@QEAAXAEBVBSFixedString@@W4UI_MESSAGE_TYPE@@AEAV?$unique_ptr@VConsoleData@@U?$default_delete@VConsoleData@@@std@@@std@@@Z",
-"??$CreateT@VConsoleData@f4m_141262f50@@@UIMessageDataFactory@f4m_141262f50@@SA?AV?$unique_ptr@VConsoleData@f4m_141262f50@@U?$default_delete@VConsoleData@f4m_141262f50@@@std@@@std@@XZ": "??$CreateT@VConsoleData@@@UIMessageDataFactory@@SA?AV?$unique_ptr@VConsoleData@@U?$default_delete@VConsoleData@@@std@@@std@@XZ",
-"??Y?$BSStringT@D$0?0VDynamicMemoryManagementPol@f4m_141262f50@@@f4m_141262f50@@QEAAAEAV01@PEBD@Z": "??Y?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@QEAAAEAV0@PEBD@Z",
-"?AddString@ConsoleLog@f4m_141262f50@@QEAAXPEBD@Z": "?AddString@ConsoleLog@@QEAAXPEBD@Z",
-"?AddStringLock@f4m_141262f50@@3UBSSpinLock@@A": "?AddStringLock@@3VBSSpinLock@@A",
-"?DAT_1458d0ac8@f4m_141262f50@@3PEAVUIMessageQueue@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VUIMessageQueue@@U?$BSTSingletonSDMOpStaticBuffer@VUIMessageQueue@@@@@@@@CAAEAPEAVUIMessageQueue@@XZ@4PEAV3@EA",
-"?QConsole@InterfaceStrings@f4m_141262f50@@YAAEBVBSFixedString@2@XZ": "?QConsole@InterfaceStrings@@YAAEBVBSFixedString@@XZ",
-"?Set@?$BSStringT@D$0?0VDynamicMemoryManagementPol@f4m_141262f50@@@f4m_141262f50@@QEAA_NPEBD_K@Z": "?Set@?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@QEAA_NPEBD_K@Z",
-"?etMemContextS@f4m_141262f50@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 }
 }

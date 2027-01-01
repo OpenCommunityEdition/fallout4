@@ -547,11 +547,3 @@ bool AutoRegisterPathBuilderFactory_BuildPath_6(Handler* handler, const CountedR
 
 
 }   // namespace f4m_1407a3cf0
-
-// @f4 0x142bbe790
-// `dynamic atexit destructor for 'fFlightLandingSearchRadiusBaseDefault''
-namespace f4m_142bbe7a0 {
-// src: PC_PDB_2019 0x142a66be0: fFlightLandingSearchRadiusBaseDefault. One definition, two functions: its dynamic initializer 0x142a66be0 and its atexit
-// destructor 0x142bbe7a0.
-SettingT<INISettingCollection> fFlightLandingSearchRadiusBaseDefault("fFlightLandingSearchRadiusBaseDefault:Pathfinding", 550.0f);
-}   // namespace f4m_142bbe7a0

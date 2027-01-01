@@ -1084,35 +1084,3 @@ void BSAutoCloseController::Update(NiUpdateData&)
     }
 }
 }   // namespace f4m_140145990
-
-// @f4 0x1429aafd0
-// `dynamic initializer for 'bAnimateDoorPhysics''   bgsopencloseform.cpp:45
-namespace f4m_1429aafe0 {
-// src: PC_PDB_2019 0x1429aafe0: bAnimateDoorPhysics. One definition, two functions: its dynamic initializer 0x1429aafe0 and its atexit
-// destructor 0x142b574c0.
-SettingT<INISettingCollection> bAnimateDoorPhysics("bAnimateDoorPhysics:General", false);
-}   // namespace f4m_1429aafe0
-
-// @f4 0x1429ab030
-// `dynamic initializer for 'fAutoCloseDelay''   bgsopencloseform.cpp:46
-namespace f4m_1429ab040 {
-// src: PC_PDB_2019 0x1429ab040: fAutoCloseDelay. One definition, two functions: its dynamic initializer 0x1429ab040 and its atexit
-// destructor 0x142b57500.
-SettingT<INISettingCollection> fAutoCloseDelay("fAutoCloseDelay:General", 0.5f);
-}   // namespace f4m_1429ab040
-
-// @f4 0x142b574b0
-// `dynamic atexit destructor for 'bAnimateDoorPhysics''
-namespace f4m_142b574c0 {
-// src: PC_PDB_2019 0x1429aafe0: bAnimateDoorPhysics. One definition, two functions: its dynamic initializer 0x1429aafe0 and its atexit
-// destructor 0x142b574c0.
-SettingT<INISettingCollection> bAnimateDoorPhysics("bAnimateDoorPhysics:General", false);
-}   // namespace f4m_142b574c0
-
-// @f4 0x142b574f0
-// `dynamic atexit destructor for 'fAutoCloseDelay''
-namespace f4m_142b57500 {
-// src: PC_PDB_2019 0x1429ab040: fAutoCloseDelay. One definition, two functions: its dynamic initializer 0x1429ab040 and its atexit
-// destructor 0x142b57500.
-SettingT<INISettingCollection> fAutoCloseDelay("fAutoCloseDelay:General", 0.5f);
-}   // namespace f4m_142b57500

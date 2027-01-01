@@ -1,5 +1,11 @@
 {
-"1": {
+"2": {
+"??1?$hkArray@UElem_14174c720@f4m_14174c720@@VhkContainerHeapAllocator@2@@f4m_14174c720@@QEAA@XZ": "??1hkRootLevelContainer@@QEAA@XZ",
+"??1hkStringPtr@f4m_14174c720@@QEAA@XZ": "??1hkStringPtr@@QEAA@XZ",
+"?hkContainerHeapAllocator_s_alloc@f4m_14174c720@@3VhkContainerHeapAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"?hkRootLevelContainer_scalar_deleting_destructor@f4m_14174c860@@YAPEAXPEAVhkRootLevelContainer@1@I@Z": "??_GhkRootLevelContainer@@QEAAPEAXI@Z"
+},
+"3": {
 "?cleanupLoadedObjecthkRootLevelContainerNamedVariant_f@f4m_14174c680@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthkRootLevelContainerNamedVariant",
 "?cleanupLoadedObjecthkRootLevelContainer_f@f4m_14174c710@@YAXPEAX@Z": "cleanupLoadedObjecthkRootLevelContainer",
 "?finishLoadedObjecthkRootLevelContainerNamedVariant_f@f4m_14174c660@@YAXPEAX@Z": "finishLoadedObjecthkRootLevelContainerNamedVariant",
@@ -22,11 +28,5 @@
 "?init_hkRootLevelContainerClass@f4m_142ae18f0@@YAXXZ": "`dynamic initializer for 'hkRootLevelContainerClass''",
 "?init_hkRootLevelContainerNamedVariantClass@f4m_142ae1950@@YAXXZ": "`dynamic initializer for 'hkRootLevelContainerNamedVariantClass''",
 "hkRootLevelContainer_scalar_deleting_destructor": "??_GhkRootLevelContainer@@QEAAPEAXI@Z"
-},
-"2": {
-"??1?$hkArray@UElem_14174c720@f4m_14174c720@@VhkContainerHeapAllocator@2@@f4m_14174c720@@QEAA@XZ": "??1hkRootLevelContainer@@QEAA@XZ",
-"??1hkStringPtr@f4m_14174c720@@QEAA@XZ": "??1hkStringPtr@@QEAA@XZ",
-"?hkContainerHeapAllocator_s_alloc@f4m_14174c720@@3VhkContainerHeapAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkRootLevelContainer_scalar_deleting_destructor@f4m_14174c860@@YAPEAXPEAVhkRootLevelContainer@1@I@Z": "??_GhkRootLevelContainer@@QEAAPEAXI@Z"
 }
 }

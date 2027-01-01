@@ -1,44 +1,23 @@
 {
-"1": {
+"2": {
+"?QuickSortSliced_142451cd0@Alg@Scaleform@f4m_142451cd0@@YAXAEAUArrayAdaptor_Cell@123@_K1P6A_NPEBUCell@123@2@Z@Z": "??$QuickSortSliced@V?$ArrayAdaptor@PEAUCell@Rasterizer@Render@Scaleform@@@Alg@Scaleform@@P6A_NPEBUCell@Rasterizer@Render@3@0@Z@Alg@Scaleform@@YAXAEAV?$ArrayAdaptor@PEAUCell@Rasterizer@Render@Scaleform@@@01@_K1P6A_NPEBUCell@Rasterizer@Render@1@2@Z@Z"
+},
+"3": {
 "??$QuickSortSliced@V?$ArrayAdaptor@PEAUCell@Rasterizer@Render@Scaleform@f4m_1424526b0@@@Alg@Scaleform@f4m_1424526b0@@P6A_NPEBUCell@Rasterizer@Render@34@0@Z@Alg@Scaleform@f4m_1424526b0@@YAXAEAV?$ArrayAdaptor@PEAUCell@Rasterizer@Render@Scaleform@f4m_1424526b0@@@012@_K1P6A_NPEBUCell@Rasterizer@Render@12@2@Z@Z": "??$QuickSortSliced@V?$ArrayAdaptor@PEAUCell@Rasterizer@Render@Scaleform@@@Alg@Scaleform@@P6A_NPEBUCell@Rasterizer@Render@3@0@Z@Alg@Scaleform@@YAXAEAV?$ArrayAdaptor@PEAUCell@Rasterizer@Render@Scaleform@@@01@_K1P6A_NPEBUCell@Rasterizer@Render@1@2@Z@Z",
 "??0Rasterizer@Render@Scaleform@f4m_142451fd0@@QEAA@PEAVMemoryHeap@23@@Z": "??0Rasterizer@Render@Scaleform@@QEAA@PEAVMemoryHeap@2@@Z",
-"?Alg_ArrayAdaptor_GetSize@f4m_142452390@@YAPEAXPEAUUnkObject@1@@Z": "?GetSize@?$ArrayAdaptor@PEAUCell@Rasterizer@Render@Scaleform@@@Alg@Scaleform@@QEBA_KXZ",
 "?DAT_143029e00@f4m_142451fd0@@3DA": "??_7Rasterizer@Render@Scaleform@@6B@",
-"?InsertArenaPointerTableBlockOfSize100_142452c60@f4m_142452c60@@YAXPEA_K_K@Z": "?allocPage@?$ArrayPaged@UCell@Rasterizer@Render@Scaleform@@$03$0BA@@Render@Scaleform@@AEAAX_K@Z",
 "?PushBack@?$ArrayPaged@UCell@Rasterizer@Render@Scaleform@f4m_1424526b0@@$03$0BA@@Render@Scaleform@f4m_1424526b0@@QEAAXAEBUCell@Rasterizer@234@@Z": "?PushBack@?$ArrayPaged@UCell@Rasterizer@Render@Scaleform@@$03$0BA@@Render@Scaleform@@QEAAXAEBUCell@Rasterizer@23@@Z",
-"?Render_ArrayPaged_GetSize@f4m_1424523a0@@YAPEAXPEAUUnkObject@1@@Z": "?GetSize@?$ArrayPaged@UCell@Rasterizer@Render@Scaleform@@$03$0BA@@Render@Scaleform@@QEBA_KXZ",
-"?Render_ArrayPaged_PushBack@f4m_1424524a0@@YAXPEAUObject@1@PEBUElement@1@@Z": "?PushBack@?$ArrayPaged@UCell@Rasterizer@Render@Scaleform@@$03$0BA@@Render@Scaleform@@QEAAXAEBUCell@Rasterizer@23@@Z",
 "?Render_ArrayPaged_PushBack@f4m_142452de0@@YAXPEAXPEAURasterizerCell@1@@Z": "?PushBack@?$ArrayPaged@UCell@Rasterizer@Render@Scaleform@@$03$0BA@@Render@Scaleform@@QEAAXAEBUCell@Rasterizer@23@@Z",
 "?Render_ArrayPaged_PushBack@f4m_1424530b0@@YAXPEAUCellStorage@1@PEAURasterCell@1@@Z": "?PushBack@?$ArrayPaged@UCell@Rasterizer@Render@Scaleform@@$03$0BA@@Render@Scaleform@@QEAAXAEBUCell@Rasterizer@23@@Z",
 "?Render_ArrayPaged_PushBack@f4m_142453580@@YAXPEAUSub_142453580@1@PEAI@Z": "?PushBack@?$ArrayPaged@UCell@Rasterizer@Render@Scaleform@@$03$0BA@@Render@Scaleform@@QEAAXAEBUCell@Rasterizer@23@@Z",
-"?Render_ArrayPaged_allocPage@f4m_1424524a0@@YAXPEAUObject@1@_K@Z": "?allocPage@?$ArrayPaged@UCell@Rasterizer@Render@Scaleform@@$03$0BA@@Render@Scaleform@@AEAAX_K@Z",
-"?Render_ArrayPaged_allocPage@f4m_142452da0@@YAXPEAUObject@1@_K@Z": "?allocPage@?$ArrayPaged@UCell@Rasterizer@Render@Scaleform@@$03$0BA@@Render@Scaleform@@AEAAX_K@Z",
-"?Render_ArrayPaged_dataPtr@f4m_142452da0@@YAPEAUElement@1@PEAUObject@1@@Z": "?dataPtr@?$ArrayPaged@UCell@Rasterizer@Render@Scaleform@@$03$0BA@@Render@Scaleform@@AEAAPEAUCell@Rasterizer@23@XZ",
-"?Render_ArrayUnsafe_Resize@ArenaArray@f4m_142452510@@QEAAX_K@Z": "?Resize@?$ArrayUnsafe@PEAUCell@Rasterizer@Render@Scaleform@@@Render@Scaleform@@QEAAX_K@Z",
-"?Render_ArrayUnsafe_Resize_2@PointerArray@f4m_1424525b0@@QEAAX_K@Z": "?Resize@?$ArrayUnsafe@USortedY@Rasterizer@Render@Scaleform@@@Render@Scaleform@@QEAAX_K@Z",
-"?Render_ArrayUnsafe_Zero@f4m_142452c40@@YAXPEAUTargetObject@1@@Z": "?Zero@?$ArrayUnsafe@USortedY@Rasterizer@Render@Scaleform@@@Render@Scaleform@@QEAAXXZ",
-"?Render_LinearHeap_Alloc@ArrayHeap@f4m_1424525b0@@QEAAPEAX_K@Z": "?Alloc@LinearHeap@Render@Scaleform@@QEAAPEAX_K@Z",
-"?Render_LinearHeap_Alloc@f4m_142452510@@YAPEAXPEAUArena@1@_K@Z": "?Alloc@LinearHeap@Render@Scaleform@@QEAAPEAX_K@Z",
-"?Render_LinearHeap_Alloc@f4m_142452c60@@YAPEAXPEAX_K@Z": "?Alloc@LinearHeap@Render@Scaleform@@QEAAPEAX_K@Z",
 "?Render_LinearHeap_ClearAndRelease@f4m_1424521c0@@YA_KPEAX@Z": "?ClearAndRelease@LinearHeap@Render@Scaleform@@QEAAXXZ",
 "?Render_Rasterizer_AddVertex@f4m_1424521b0@@YAXXZ": "?AddVertex@Rasterizer@Render@Scaleform@@UEAAXMM@Z",
 "?Render_Rasterizer_Clear@f4m_1424521c0@@YAXPEAUObject@1@@Z": "?Clear@Rasterizer@Render@Scaleform@@UEAAXXZ",
-"?Render_Rasterizer_FinalizePath@f4m_142452320@@YAXXZ": "?FinalizePath@Rasterizer@Render@Scaleform@@UEAAXII_N0@Z",
-"?Render_Rasterizer_GetLastX@Object142452330@f4m_142452330@@QEBAMXZ": "?GetLastX@Rasterizer@Render@Scaleform@@UEBAMXZ",
-"?Render_Rasterizer_GetLastY@f4m_142452340@@YAMPEBX@Z": "?GetLastY@Rasterizer@Render@Scaleform@@UEBAMXZ",
-"?Render_Rasterizer_GetMesh@f4m_142452350@@YAXXZ": "?GetMesh@Rasterizer@Render@Scaleform@@UEBAXIPEAUTessMesh@23@@Z",
-"?Render_Rasterizer_GetMeshCount@f4m_142452360@@YAHXZ": "?GetMeshCount@Rasterizer@Render@Scaleform@@UEBAIXZ",
-"?Render_Rasterizer_GetMeshTriangleCount@f4m_142452370@@YAHXZ": "?GetMeshTriangleCount@Rasterizer@Render@Scaleform@@UEBAII@Z",
-"?Render_Rasterizer_GetMeshVertexCount@f4m_142452380@@YAHXZ": "?GetMeshVertexCount@Rasterizer@Render@Scaleform@@UEBAII@Z",
-"?Render_Rasterizer_GetTrianglesI16@f4m_1424523b0@@YAXXZ": "?GetTrianglesI16@Rasterizer@Render@Scaleform@@UEBAXIPEAGII@Z",
-"?Render_Rasterizer_GetVertexCount@f4m_1424523c0@@YAHXZ": "?GetVertexCount@Rasterizer@Render@Scaleform@@UEBAIXZ",
-"?Render_Rasterizer_GetVertices@f4m_1424523d0@@YAHXZ": "?GetVertices@Rasterizer@Render@Scaleform@@UEBAIPEAUTessMesh@23@PEAUTessVertex@23@I@Z",
 "?Render_Rasterizer_LineTo@PositionedObject@f4m_1424523e0@@QEAAXMM@Z": "?LineTo@Rasterizer@Render@Scaleform@@QEAAXMM@Z",
 "?Render_Rasterizer_LineTo@f4m_1424521b0@@YAXXZ": "?LineTo@Rasterizer@Render@Scaleform@@QEAAXMM@Z",
 "?Render_Rasterizer_SetGamma1@f4m_142452650@@YAXPEAUObject@1@M@Z": "?SetGamma1@Rasterizer@Render@Scaleform@@QEAAXM@Z",
 "?Render_Rasterizer_SetGamma2@f4m_142452680@@YAXPEAUObject@1@M@Z": "?SetGamma2@Rasterizer@Render@Scaleform@@QEAAXM@Z",
 "?Render_Rasterizer_StretchTo@f4m_1424528c0@@YAPEAUArg1@1@PEAXPEAU21@@Z": "?StretchTo@Rasterizer@Render@Scaleform@@UEAA?AV?$Matrix2x4@M@23@MMMM@Z",
-"?Render_Rasterizer_Transform@f4m_142452c30@@YAXXZ": "?Transform@Rasterizer@Render@Scaleform@@UEAAXAEBV?$Matrix2x4@M@23@@Z",
 "?Render_Rasterizer_cellXLess@Rasterizer@Render@Scaleform@f4m_1424526b0@@SA_NPEBUCell@1234@0@Z": "?cellXLess@Rasterizer@Render@Scaleform@@CA_NPEBUCell@123@0@Z",
 "?Render_Rasterizer_cellXLess@f4m_142452d90@@YA_NPEBH0@Z": "?cellXLess@Rasterizer@Render@Scaleform@@CA_NPEBUCell@123@0@Z",
 "?Render_Rasterizer_horLine@CellRasterizer@f4m_1424530b0@@QEAAXHHHHH@Z": "?horLine@Rasterizer@Render@Scaleform@@AEAAXHHHHH@Z",
@@ -53,8 +32,6 @@
 "?SortCells@Rasterizer@Render@Scaleform@f4m_1424526b0@@QEAA_NXZ": "?SortCells@Rasterizer@Render@Scaleform@@QEAA_NXZ",
 "?SweepScanline@Rasterizer@Render@Scaleform@f4m_1424528e0@@QEBAXIPEAEIH@Z": "?SweepScanline@Rasterizer@Render@Scaleform@@QEBAXIPEAEIH@Z",
 "?SweepScanlineThreshold@Rasterizer@Render@Scaleform@f4m_142452a90@@QEBAXIPEAEII@Z": "?SweepScanlineThreshold@Rasterizer@Render@Scaleform@@QEBAXIPEAEII@Z",
-"?memcpy_f@f4m_142452510@@YAPEAXPEAXPEBX_K@Z": "memcpy",
-"?memset_f@f4m_142452510@@YAPEAXPEAXH_K@Z": "memset",
 "?setGamma@Rasterizer@Render@Scaleform@f4m_142451fd0@@AEAAXHM@Z": "?setGamma@Rasterizer@Render@Scaleform@@AEAAXHM@Z",
 "?setGamma@Rasterizer@Render@Scaleform@f4m_142453600@@AEAAXHM@Z": "?setGamma@Rasterizer@Render@Scaleform@@AEAAXHM@Z",
 "DAT_142c4b1d0": "__real@43800000",
@@ -66,8 +43,5 @@
 "Render_Rasterizer_scalar_deleting_destructor": "??_ERasterizer@Render@Scaleform@@UEAAPEAXI@Z",
 "memset_f": "memset",
 "op_delete": "??3@YAXPEAX@Z"
-},
-"2": {
-"?QuickSortSliced_142451cd0@Alg@Scaleform@f4m_142451cd0@@YAXAEAUArrayAdaptor_Cell@123@_K1P6A_NPEBUCell@123@2@Z@Z": "??$QuickSortSliced@V?$ArrayAdaptor@PEAUCell@Rasterizer@Render@Scaleform@@@Alg@Scaleform@@P6A_NPEBUCell@Rasterizer@Render@3@0@Z@Alg@Scaleform@@YAXAEAV?$ArrayAdaptor@PEAUCell@Rasterizer@Render@Scaleform@@@01@_K1P6A_NPEBUCell@Rasterizer@Render@1@2@Z@Z"
 }
 }

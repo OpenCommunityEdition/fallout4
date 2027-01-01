@@ -1,0 +1,13 @@
+// The inline functions and templates of headers that the original's compiler wrote out for NiOBBLeaf.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) NiOBBNode;
+class __declspec(dllexport) NiOBBRoot;
+class __declspec(dllexport) NiPick;
+class __declspec(dllexport) NiOBBLeaf;
+
+#include "gamebryo/corelibs/nicollision/niobbleaf.h"
+#include "gamebryo/corelibs/nicollision/niobbnode.h"
+#include "gamebryo/corelibs/nicollision/niobbroot.h"
+#include "gamebryo/corelibs/nicollision/nipick.h"
+
+

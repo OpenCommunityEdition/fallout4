@@ -1,5 +1,15 @@
 {
-"1": {
+"2": {
+"?appendTriangleIndices16@hkMeshPrimitiveUtil@f4m_141ffee70@@SAXW4PrimitiveType@hkMeshSection@2@PEBGHHAEAV?$hkArray@GUhkContainerHeapAllocator@@@@@Z": "?appendTriangleIndices16@hkMeshPrimitiveUtil@@SAXW4PrimitiveType@hkMeshSection@@PEBGHHAEAV?$hkArray@GUhkContainerHeapAllocator@@@@@Z",
+"?appendTriangleIndices16@hkMeshPrimitiveUtil@f4m_141fff0c0@@SAXW4PrimitiveType@hkMeshSection@2@PEBGHHAEAV?$hkArray@GUhkContainerHeapAllocator@@@@@Z": "?appendTriangleIndices16@hkMeshPrimitiveUtil@@SAXW4PrimitiveType@hkMeshSection@@PEBGHHAEAV?$hkArray@GUhkContainerHeapAllocator@@@@@Z",
+"?appendTriangleIndices32@hkMeshPrimitiveUtil@f4m_141ffee70@@SAXW4PrimitiveType@hkMeshSection@2@PEBIHHAEAV?$hkArray@IUhkContainerHeapAllocator@@@@@Z": "?appendTriangleIndices32@hkMeshPrimitiveUtil@@SAXW4PrimitiveType@hkMeshSection@@PEBIHHAEAV?$hkArray@IUhkContainerHeapAllocator@@@@@Z",
+"?appendTriangleIndices32@hkMeshPrimitiveUtil@f4m_141fff0c0@@SAXW4PrimitiveType@hkMeshSection@2@PEBIHHAEAV?$hkArray@IUhkContainerHeapAllocator@@@@@Z": "?appendTriangleIndices32@hkMeshPrimitiveUtil@@SAXW4PrimitiveType@hkMeshSection@@PEBIHHAEAV?$hkArray@IUhkContainerHeapAllocator@@@@@Z",
+"?appendTriangleIndices@hkMeshPrimitiveUtil@f4m_141ffee70@@SAXAEBUhkMeshSection@2@AEAV?$hkArray@GUhkContainerHeapAllocator@@@@@Z": "?appendTriangleIndices@hkMeshPrimitiveUtil@@SAXAEBUhkMeshSection@@AEAV?$hkArray@GUhkContainerHeapAllocator@@@@@Z",
+"?appendTriangleIndices@hkMeshPrimitiveUtil@f4m_141ffee70@@SAXW4PrimitiveType@hkMeshSection@2@HHAEAV?$hkArrayBase@G@@AEAVhkMemoryAllocator@@@Z": "?appendTriangleIndices@hkMeshPrimitiveUtil@@SAXW4PrimitiveType@hkMeshSection@@HHAEAV?$hkArrayBase@G@@AEAVhkMemoryAllocator@@@Z",
+"?appendTriangleIndices@hkMeshPrimitiveUtil@f4m_141fff0c0@@SAXAEBUhkMeshSection@2@AEAV?$hkArray@IUhkContainerHeapAllocator@@@@@Z": "?appendTriangleIndices@hkMeshPrimitiveUtil@@SAXAEBUhkMeshSection@@AEAV?$hkArray@IUhkContainerHeapAllocator@@@@@Z",
+"?appendTriangleIndices@hkMeshPrimitiveUtil@f4m_141fff0c0@@SAXW4PrimitiveType@hkMeshSection@2@HHAEAV?$hkArray@IUhkContainerHeapAllocator@@@@@Z": "?appendTriangleIndices@hkMeshPrimitiveUtil@@SAXW4PrimitiveType@hkMeshSection@@HHAEAV?$hkArray@IUhkContainerHeapAllocator@@@@@Z"
+},
+"3": {
 "?appendTriangleIndices16@hkMeshPrimitiveUtil@f4m_141ffeac0@@SAXW4PrimitiveType@hkMeshSection@2@PEBGHHAEAV?$hkArray@GUhkContainerHeapAllocator@@@@@Z": "?appendTriangleIndices16@hkMeshPrimitiveUtil@@SAXW4PrimitiveType@hkMeshSection@@PEBGHHAEAV?$hkArray@GUhkContainerHeapAllocator@@@@@Z",
 "?appendTriangleIndices32@hkMeshPrimitiveUtil@f4m_141ffec70@@SAXW4PrimitiveType@hkMeshSection@2@PEBIHHAEAV?$hkArray@IUhkContainerHeapAllocator@@@@@Z": "?appendTriangleIndices32@hkMeshPrimitiveUtil@@SAXW4PrimitiveType@hkMeshSection@@PEBIHHAEAV?$hkArray@IUhkContainerHeapAllocator@@@@@Z",
 "?appendTriangleIndices@hkMeshPrimitiveUtil@f4m_141ffe830@@SAXW4PrimitiveType@hkMeshSection@2@HHAEAV?$hkArrayBase@G@@AEAVhkMemoryAllocator@@@Z": "?appendTriangleIndices@hkMeshPrimitiveUtil@@SAXW4PrimitiveType@hkMeshSection@@HHAEAV?$hkArrayBase@G@@AEAVhkMemoryAllocator@@@Z",
@@ -11,15 +21,5 @@
 "?hkMeshPrimitiveUtil_calculateNumIndices@f4m_141ffe7c0@@YAHHH@Z": "?calculateNumIndices@hkMeshPrimitiveUtil@@SAHW4PrimitiveType@hkMeshSection@@H@Z",
 "?hkMeshPrimitiveUtil_calculateNumPrimitives@f4m_141ffe7f0@@YAHIH@Z": "?calculateNumPrimitives@hkMeshPrimitiveUtil@@SAHW4PrimitiveType@hkMeshSection@@H@Z",
 "?hkString_memCpy@f4m_141ffeac0@@YAXPEAXPEBXH@Z": "?memCpy@hkString@@YAXPEAXPEBXH@Z"
-},
-"2": {
-"?appendTriangleIndices16@hkMeshPrimitiveUtil@f4m_141ffee70@@SAXW4PrimitiveType@hkMeshSection@2@PEBGHHAEAV?$hkArray@GUhkContainerHeapAllocator@@@@@Z": "?appendTriangleIndices16@hkMeshPrimitiveUtil@@SAXW4PrimitiveType@hkMeshSection@@PEBGHHAEAV?$hkArray@GUhkContainerHeapAllocator@@@@@Z",
-"?appendTriangleIndices16@hkMeshPrimitiveUtil@f4m_141fff0c0@@SAXW4PrimitiveType@hkMeshSection@2@PEBGHHAEAV?$hkArray@GUhkContainerHeapAllocator@@@@@Z": "?appendTriangleIndices16@hkMeshPrimitiveUtil@@SAXW4PrimitiveType@hkMeshSection@@PEBGHHAEAV?$hkArray@GUhkContainerHeapAllocator@@@@@Z",
-"?appendTriangleIndices32@hkMeshPrimitiveUtil@f4m_141ffee70@@SAXW4PrimitiveType@hkMeshSection@2@PEBIHHAEAV?$hkArray@IUhkContainerHeapAllocator@@@@@Z": "?appendTriangleIndices32@hkMeshPrimitiveUtil@@SAXW4PrimitiveType@hkMeshSection@@PEBIHHAEAV?$hkArray@IUhkContainerHeapAllocator@@@@@Z",
-"?appendTriangleIndices32@hkMeshPrimitiveUtil@f4m_141fff0c0@@SAXW4PrimitiveType@hkMeshSection@2@PEBIHHAEAV?$hkArray@IUhkContainerHeapAllocator@@@@@Z": "?appendTriangleIndices32@hkMeshPrimitiveUtil@@SAXW4PrimitiveType@hkMeshSection@@PEBIHHAEAV?$hkArray@IUhkContainerHeapAllocator@@@@@Z",
-"?appendTriangleIndices@hkMeshPrimitiveUtil@f4m_141ffee70@@SAXAEBUhkMeshSection@2@AEAV?$hkArray@GUhkContainerHeapAllocator@@@@@Z": "?appendTriangleIndices@hkMeshPrimitiveUtil@@SAXAEBUhkMeshSection@@AEAV?$hkArray@GUhkContainerHeapAllocator@@@@@Z",
-"?appendTriangleIndices@hkMeshPrimitiveUtil@f4m_141ffee70@@SAXW4PrimitiveType@hkMeshSection@2@HHAEAV?$hkArrayBase@G@@AEAVhkMemoryAllocator@@@Z": "?appendTriangleIndices@hkMeshPrimitiveUtil@@SAXW4PrimitiveType@hkMeshSection@@HHAEAV?$hkArrayBase@G@@AEAVhkMemoryAllocator@@@Z",
-"?appendTriangleIndices@hkMeshPrimitiveUtil@f4m_141fff0c0@@SAXAEBUhkMeshSection@2@AEAV?$hkArray@IUhkContainerHeapAllocator@@@@@Z": "?appendTriangleIndices@hkMeshPrimitiveUtil@@SAXAEBUhkMeshSection@@AEAV?$hkArray@IUhkContainerHeapAllocator@@@@@Z",
-"?appendTriangleIndices@hkMeshPrimitiveUtil@f4m_141fff0c0@@SAXW4PrimitiveType@hkMeshSection@2@HHAEAV?$hkArray@IUhkContainerHeapAllocator@@@@@Z": "?appendTriangleIndices@hkMeshPrimitiveUtil@@SAXW4PrimitiveType@hkMeshSection@@HHAEAV?$hkArray@IUhkContainerHeapAllocator@@@@@Z"
 }
 }

@@ -1,9 +1,16 @@
 {
-"1": {
+"2": {
+"??1hkaSkeletonMapperData@f4m_141988900@@QEAA@XZ": "??1hkaSkeletonMapperData@@QEAA@XZ",
+"hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
+},
+"3": {
 "??0hkaSkeletonMapperData@f4m_141988850@@QEAA@XZ": "??0hkaSkeletonMapperData@@QEAA@XZ",
 "??0hkaSkeletonMapperData_ctor@f4m_1419888f0@@QEAA@XZ": "??0hkaSkeletonMapperData@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?DAT_143828480@f4m_141988850@@3T__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x30",
 "?DAT_143828650@f4m_141988850@@3T__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x200",
+"hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
+},
+"4": {
 "?_clearAndDeallocate@?$hkArrayBase@UChainMapping@hkaSkeletonMapperData@f4m_141988da0@@@f4m_141988da0@@QEAAXAEAVhkMemoryAllocator@2@@Z": "?_clearAndDeallocate@?$hkArrayBase@UChainMapping@hkaSkeletonMapperData@@@@QEAAXAEAVhkMemoryAllocator@@@Z",
 "?_clearAndDeallocate@?$hkArrayBase_141988e60@UElem_141988e60@f4m_141988e60@@@f4m_141988e60@@QEAAXAEAUhkMemoryAllocator_141988e60@2@@Z": "?_clearAndDeallocate@?$hkArrayBase@USimpleMapping@hkaSkeletonMapperData@@@@QEAAXAEAVhkMemoryAllocator@@@Z",
 "?clearAndDeallocate@?$hkArray_141988cb0@UElem_141988cb0@f4m_141988cb0@@@f4m_141988cb0@@QEAAXXZ": "??1?$hkArray@UPartitionMappingRange@hkaSkeletonMapperData@@UhkContainerHeapAllocator@@@@QEAA@XZ",
@@ -15,10 +22,6 @@
 "?hkArray_dtor@f4m_141988c50@@YAXPEAUBuffer_1400603a0@1@@Z": "??1?$hkArray@UChainMapping@hkaSkeletonMapperData@@UhkContainerHeapAllocator@@@@QEAA@XZ",
 "?hkContainerHeapAllocator_s_alloc@f4m_141988c50@@3VAllocator_1400603a0@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkContainerHeapAllocator_s_alloc@f4m_141988ef0@@3VAllocator_1400603a0@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
-},
-"2": {
-"??1hkaSkeletonMapperData@f4m_141988900@@QEAA@XZ": "??1hkaSkeletonMapperData@@QEAA@XZ",
 "hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
 }
 }

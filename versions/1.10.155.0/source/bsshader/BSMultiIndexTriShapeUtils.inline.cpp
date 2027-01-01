@@ -1,0 +1,27 @@
+// The inline functions and templates of headers that the original's compiler wrote out for BSMultiIndexTriShapeUtils.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSMultiIndexTriShape;
+
+#include "bscore/bstarray.h"
+#include "bsshader/bsmultiindextrishape.h"
+#include "bsshader/bsshaderproperty.h"
+#include "gamebryo/corelibs/nimain/niproperty.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+
+template BSTArrayConstIterator<NiPointer<NiProperty>>::BSTArrayConstIterator(NiPointer<NiProperty> const *);
+template BSTArrayIterator<NiPointer<NiProperty>>::BSTArrayIterator(NiPointer<NiProperty> *);
+template NiPointer<BSMultiIndexTriShape>::NiPointer(BSMultiIndexTriShape *);
+template BSTArrayConstIterator<NiPointer<NiProperty>>::~BSTArrayConstIterator<NiPointer<NiProperty>>();
+template BSTArrayIterator<NiPointer<NiProperty>>::~BSTArrayIterator<NiPointer<NiProperty>>();
+template NiPointer<BSMultiIndexTriShape>::~NiPointer<BSMultiIndexTriShape>();
+template NiPointer<BSMultiIndexTriShape> & NiPointer<BSMultiIndexTriShape>::operator=(BSMultiIndexTriShape *);
+template bool BSTArrayConstIterator<NiPointer<NiProperty>>::operator!=(BSTArrayConstIterator<NiPointer<NiProperty>> const &) const;
+template BSMultiIndexTriShape * NiPointer<BSMultiIndexTriShape>::operator->() const;
+template BSShaderProperty * NiPointer<BSShaderProperty>::operator->() const;
+template NiPointer<NiProperty> & BSTArrayIterator<NiPointer<NiProperty>>::operator*() const;
+template BSTArrayIterator<NiPointer<NiProperty>> & BSTArrayIterator<NiPointer<NiProperty>>::operator++();
+template BSMultiIndexTriShape * NiPointer<BSMultiIndexTriShape>::Acquire(BSMultiIndexTriShape *);
+template void NiPointer<BSMultiIndexTriShape>::Release(BSMultiIndexTriShape *);
+template BSTArrayIterator<NiPointer<NiProperty>> BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>::begin();
+template BSTArrayIterator<NiPointer<NiProperty>> BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>::end();
+template NiProperty * NiPointer<NiProperty>::getPtr() const;

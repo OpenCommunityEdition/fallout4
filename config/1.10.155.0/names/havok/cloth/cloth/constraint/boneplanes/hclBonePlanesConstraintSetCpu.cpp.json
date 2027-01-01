@@ -1,5 +1,9 @@
 {
-"1": {
+"2": {
+"??$applyBonePlanes@VPreserveVelocityFunctor@hclConstraintSet@f4m_141f7ec10@@@hclBonePlanesConstraintSet@f4m_141f7ec10@@QEBAXPEAVhclSimClothInstance@1@PEBVhclClothInstance@1@HM@Z": "??$applyBonePlanes@VPreserveVelocityFunctor@hclConstraintSet@@@hclBonePlanesConstraintSet@@QEBAXPEAVhclSimClothInstance@@PEBVhclClothInstance@@HM@Z",
+"hkVector4fComparison_maskToComparison_f": "hkVector4fComparison_maskToComparison"
+},
+"3": {
 "??1hclBonePlanesConstraintSet@f4m_141f7e960@@UEAA@XZ": "??1hclBonePlanesConstraintSet@@UEAA@XZ",
 "??1hclConstraintSet_FUN_141f782c0@f4m_141f7e960@@UEAA@XZ": "??1hclConstraintSet@@UEAA@XZ",
 "??_7hclBonePlanesConstraintSet@f4m_141f7e960@@6B@": "??_7hclBonePlanesConstraintSet@@6B@",
@@ -17,9 +21,5 @@
 "?hclBonePlanesConstraintSet_spuSupported@Object_141f7e9d0@f4m_141f7e9d0@@QEAA?AUResult_141f7e9d0@2@XZ": "?spuSupported@hclBonePlanesConstraintSet@@UEBA?AVhkBool@@PEBVhclSimClothInstance@@@Z",
 "?hkContainerHeapAllocator_s_alloc@f4m_141f7e960@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "hclConstraintSet_ctor": "??0hclConstraintSet@@QEAA@W4hclConstraintSetType@@@Z"
-},
-"2": {
-"??$applyBonePlanes@VPreserveVelocityFunctor@hclConstraintSet@f4m_141f7ec10@@@hclBonePlanesConstraintSet@f4m_141f7ec10@@QEBAXPEAVhclSimClothInstance@1@PEBVhclClothInstance@1@HM@Z": "??$applyBonePlanes@VPreserveVelocityFunctor@hclConstraintSet@@@hclBonePlanesConstraintSet@@QEBAXPEAVhclSimClothInstance@@PEBVhclClothInstance@@HM@Z",
-"hkVector4fComparison_maskToComparison_f": "hkVector4fComparison_maskToComparison"
 }
 }

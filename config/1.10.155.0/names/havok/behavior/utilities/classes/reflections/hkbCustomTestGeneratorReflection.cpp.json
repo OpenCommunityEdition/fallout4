@@ -1,5 +1,9 @@
 {
-"1": {
+"2": {
+"??0hkbCustomTestGeneratorSimpleTypes@f4m_141dee200@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkbCustomTestGeneratorSimpleTypes@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?getVtablehkbCustomTestGeneratorSimpleTypes@f4m_141dee200@@YAPEBXXZ": "getVtablehkbCustomTestGeneratorSimpleTypes"
+},
+"3": {
 "??0hkbCustomTestGeneratorAnnotatedTypes@f4m_141dedfc0@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkbCustomTestGeneratorAnnotatedTypes@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?DAT_142e6d480@f4m_142b04220@@3PADA": "??_C@_0CD@OCALBNDC@hkbCustomTestGeneratorComplexTyp@",
 "?DAT_142e6d4a8@f4m_142b04220@@3PADA": "??_C@_0CE@NMGOOLM@?$CBhkbCustomTestGeneratorComplexTy@",
@@ -194,9 +198,5 @@
 "?init_hkbCustomTestGeneratorSimpleTypesClass@f4m_142b044f0@@YAXXZ": "`dynamic initializer for 'hkbCustomTestGeneratorSimpleTypesClass''",
 "?init_hkbCustomTestGeneratorSimpleTypesTypeInfo@f4m_142b04560@@YAXXZ": "`dynamic initializer for 'hkbCustomTestGeneratorSimpleTypesTypeInfo''",
 "?init_hkbCustomTestGeneratorTypeInfo@f4m_142b045c0@@YAXXZ": "`dynamic initializer for 'hkbCustomTestGeneratorTypeInfo''"
-},
-"2": {
-"??0hkbCustomTestGeneratorSimpleTypes@f4m_141dee200@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkbCustomTestGeneratorSimpleTypes@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?getVtablehkbCustomTestGeneratorSimpleTypes@f4m_141dee200@@YAPEBXXZ": "getVtablehkbCustomTestGeneratorSimpleTypes"
 }
 }

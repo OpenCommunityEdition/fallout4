@@ -1,5 +1,5 @@
 {
-"1": {
+"3": {
 "?DAT_142e189c8@f4m_141bc9b50@@3QBDB": "??_7NiTriBasedGeom@@6B@",
 "?DAT_142e189c8@f4m_141bc9bb0@@3QBQEBXB": "??_7NiTriBasedGeom@@6B@",
 "?DAT_142e189c8@f4m_141bc9be0@@3QBQEBXB": "??_7NiTriBasedGeom@@6B@",
@@ -7,7 +7,6 @@
 "?DAT_1438cc980@f4m_141bc9c10@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_141bc9c10@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DeleteNiTriBasedGeom@f4m_141bc9c10@@YAPEAXPEAXI@Z": "??_ENiTriBasedGeom@@UEAAPEAXI@Z",
-"?GetRTTI@NiTriBasedGeom@f4m_141bc9c90@@UEBAPEBUNiRTTI@2@XZ": "?GetRTTI@NiTriBasedGeom@@UEBAPEBVNiRTTI@@XZ",
 "?MemoryManager_Deallocate@f4m_141bc9c10@@YAXPEAX0_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_141bc9c10@@YAXPEAXPEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiGeometry_CopyMembers@f4m_141bc9af0@@YAXXZ": "?CopyMembers@NiGeometry@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
@@ -34,17 +33,7 @@
 "?NiTriBasedGeom_ctor@CombatInventoryItem@f4m_141bc9bb0@@QEAAPEAU12@XZ": "??0NiTriBasedGeom@@IEAA@PEAVNiTriBasedGeomData@@@Z",
 "?NiTriBasedGeom_ctor_2@CombatInventoryItem@f4m_141bc9be0@@QEAAPEAU12@XZ": "??0NiTriBasedGeom@@IEAA@XZ",
 "?NiTriBasedGeom_dtor@f4m_141bc9b50@@YAXPEAUDispatchObject141bc9b50@1@@Z": "??1NiTriBasedGeom@@UEAA@XZ",
-"?NiTriBasedGeom_ms_RTTI@f4m_141bc9c90@@3UNiRTTI@1@B": "?ms_RTTI@NiTriBasedGeom@@2VNiRTTI@@B",
 "?NiTriBasedGeom_ms_RTTI@f4m_142aefaf0@@3UTypeRegistration@1@A": "?ms_RTTI@NiTriBasedGeom@@2VNiRTTI@@B",
 "?init_ms_RTTI@f4m_142aefaf0@@YAXXZ": "`dynamic initializer for 'NiTriBasedGeom::ms_RTTI''"
-},
-"2": {
-"?init_ISQRT_ADDITIVE_CONSTANT@f4m_142aefb10@@YAXXZ": "`dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''",
-"?init_ISQRT_FACTOR@f4m_142aefb30@@YAXXZ": "`dynamic initializer for 'ISQRT_FACTOR''",
-"DAT_142c5d278": "__real@bf000000",
-"DAT_142d055b0": "__real@3f758559",
-"DAT_142d055b4": "__real@3f800a31",
-"ISQRT_ADDITIVE_CONSTANT_f": "ISQRT_ADDITIVE_CONSTANT",
-"ISQRT_FACTOR_f": "ISQRT_FACTOR"
 }
 }

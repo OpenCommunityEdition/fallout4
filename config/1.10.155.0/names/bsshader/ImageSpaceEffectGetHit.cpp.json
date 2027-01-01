@@ -1,5 +1,16 @@
 {
-"1": {
+"2": {
+"??0ImageSpaceEffect@f4m_142899600@@QEAA@XZ": "??0ImageSpaceEffect@@QEAA@XZ",
+"??0ImageSpaceEffectGetHit@f4m_142899600@@QEAA@XZ": "??0ImageSpaceEffectGetHit@@QEAA@XZ",
+"??_7ImageSpaceEffectGetHit@f4m_142899600@@6B@": "??_7ImageSpaceEffectGetHit@@6B@",
+"?SetSize@?$NiTArray@PEAVImageSpaceTexture@f4m_142899600@@V?$NiTMallocInterface@PEAVImageSpaceTexture@f4m_142899600@@@2@@f4m_142899600@@QEAAXI@Z": "?SetSize@?$NiTArray@PEAVImageSpaceTexture@@V?$NiTMallocInterface@PEAVImageSpaceTexture@@@@@@QEAAXI@Z"
+},
+"3": {
+"?ImageSpaceEffectGetHit_IsActive@f4m_142899c40@@YA_NXZ": "?IsActive@ImageSpaceEffectGetHit@@UEBA_NXZ",
+"?ImageSpaceEffectGetHit_bDisable@f4m_142899c40@@3_NA": "?bDisable@ImageSpaceEffectGetHit@@1_NA",
+"?ImageSpaceManager_pInstance@f4m_142899c40@@3PEAUFUN_142899c40_State@1@EA": "?pInstance@ImageSpaceManager@@2PEAV1@EA"
+},
+"4": {
 "?DAT_14309a578@f4m_1428996a0@@3PAEA": "??_7ImageSpaceEffectGetHit@@6B@",
 "?DAT_1438cc980@f4m_1428996a0@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cc980@f4m_142899870@@3_KA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
@@ -36,16 +47,5 @@
 "?NiTArray_SetSize@f4m_142899870@@YAXPEAUTextureArray_142899870@1@I@Z": "?SetSize@?$NiTArray@PEAVImageSpaceTexture@@V?$NiTMallocInterface@PEAVImageSpaceTexture@@@@@@QEAAXI@Z",
 "?SetPixelConstant@ImageSpaceShaderParam@f4m_142899c70@@QEAAXHMMMM@Z": "?SetPixelConstant@ImageSpaceShaderParam@@QEAAXHMMMM@Z",
 "?UpdateParams@ImageSpaceEffectGetHit@f4m_142899c70@@UEAA_NPEAVImageSpaceEffectParam@2@@Z": "?UpdateParams@ImageSpaceEffectGetHit@@UEAA_NPEAVImageSpaceEffectParam@@@Z"
-},
-"2": {
-"??0ImageSpaceEffect@f4m_142899600@@QEAA@XZ": "??0ImageSpaceEffect@@QEAA@XZ",
-"??0ImageSpaceEffectGetHit@f4m_142899600@@QEAA@XZ": "??0ImageSpaceEffectGetHit@@QEAA@XZ",
-"??_7ImageSpaceEffectGetHit@f4m_142899600@@6B@": "??_7ImageSpaceEffectGetHit@@6B@",
-"?SetSize@?$NiTArray@PEAVImageSpaceTexture@f4m_142899600@@V?$NiTMallocInterface@PEAVImageSpaceTexture@f4m_142899600@@@2@@f4m_142899600@@QEAAXI@Z": "?SetSize@?$NiTArray@PEAVImageSpaceTexture@@V?$NiTMallocInterface@PEAVImageSpaceTexture@@@@@@QEAAXI@Z"
-},
-"3": {
-"?ImageSpaceEffectGetHit_IsActive@f4m_142899c40@@YA_NXZ": "?IsActive@ImageSpaceEffectGetHit@@UEBA_NXZ",
-"?ImageSpaceEffectGetHit_bDisable@f4m_142899c40@@3_NA": "?bDisable@ImageSpaceEffectGetHit@@1_NA",
-"?ImageSpaceManager_pInstance@f4m_142899c40@@3PEAUFUN_142899c40_State@1@EA": "?pInstance@ImageSpaceManager@@2PEAV1@EA"
 }
 }

@@ -1,5 +1,8 @@
 {
-"1": {
+"2": {
+"?NiIntersector_Find@CollisionSolver@f4m_141bfbcc0@@QEAAXAEBUPoint3@2@0@Z": "?Find@NiIntersector@@UEAAXAEBVNiPoint3@@0@Z"
+},
+"3": {
 "??1NiIntersector@f4m_141bfbc90@@UEAA@XZ": "??1NiIntersector@@UEAA@XZ",
 "??_7NiIntersector@f4m_141bfbc90@@6B@": "??_7NiIntersector@@6B@",
 "??_7NiIntersector@f4m_141bfbf50@@6B@": "??_7NiIntersector@@6B@",
@@ -15,8 +18,5 @@
 "?NiIntersector_Test@f4m_141bfbcb0@@YAX_J@Z": "?Test@NiIntersector@@UEAAXAEBVNiPoint3@@0@Z",
 "?NiIntersector_ctor@f4m_141bfbc10@@YAPEAUObject@1@PEAU21@MMMH@Z": "??0NiIntersector@@QEAA@MMMH@Z",
 "?ScalarDeletingDestructor@f4m_141bfbf50@@YAPEAXPEAVNiIntersector@1@I@Z": "??_ENiIntersector@@UEAAPEAXI@Z"
-},
-"2": {
-"?NiIntersector_Find@CollisionSolver@f4m_141bfbcc0@@QEAAXAEBUPoint3@2@0@Z": "?Find@NiIntersector@@UEAAXAEBVNiPoint3@@0@Z"
 }
 }

@@ -161,19 +161,3 @@ void BGSMoviePlayer::Create()
     pMoviePlayer = new (MemoryManager::Instance().Allocate(sizeof(BGSMoviePlayer), 0, false)) BGSMoviePlayer();
 }
 }   // namespace f4m_140d1d310
-
-// @f4 0x142a9e920
-// `dynamic initializer for 'uMovieFadeGameAudioMS''   bgsmovieplayer.cpp:28
-namespace f4m_142a9e930 {
-// src: PC_PDB_2019 0x142a9e930: uMovieFadeGameAudioMS. One definition, two functions: its dynamic initializer 0x142a9e930 and its atexit
-// destructor 0x142bd9140.
-SettingT<INISettingCollection> uMovieFadeGameAudioMS("uMovieFadeGameAudioMS:General", 4000u);
-}   // namespace f4m_142a9e930
-
-// @f4 0x142bd9130
-// `dynamic atexit destructor for 'uMovieFadeGameAudioMS''
-namespace f4m_142bd9140 {
-// src: PC_PDB_2019 0x142a9e930: uMovieFadeGameAudioMS. One definition, two functions: its dynamic initializer 0x142a9e930 and its atexit
-// destructor 0x142bd9140.
-SettingT<INISettingCollection> uMovieFadeGameAudioMS("uMovieFadeGameAudioMS:General", 4000u);
-}   // namespace f4m_142bd9140

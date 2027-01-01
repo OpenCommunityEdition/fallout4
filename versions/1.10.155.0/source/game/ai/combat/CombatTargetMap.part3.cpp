@@ -2538,19 +2538,3 @@ bool CombatPathRequest<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindTa
     return bSuccess;
 }
 }   // namespace f4m_1410a25d0
-
-// @f4 0x142abab70
-// `dynamic initializer for 'bDebugCombatTargetLocations''   combattargetmap.cpp:25
-namespace f4m_142abab80 {
-// src: PC_PDB_2019 0x142abab80: bDebugCombatTargetLocations. One definition, two functions: its dynamic initializer 0x142abab80 and its atexit
-// destructor 0x142bead80.
-SettingT<INISettingCollection> bDebugCombatTargetLocations("bDebugCombatTargetLocations:Combat", false);
-}   // namespace f4m_142abab80
-
-// @f4 0x142bead70
-// `dynamic atexit destructor for 'bDebugCombatTargetLocations''
-namespace f4m_142bead80 {
-// src: PC_PDB_2019 0x142abab80: bDebugCombatTargetLocations. One definition, two functions: its dynamic initializer 0x142abab80 and its atexit
-// destructor 0x142bead80.
-SettingT<INISettingCollection> bDebugCombatTargetLocations("bDebugCombatTargetLocations:Combat", false);
-}   // namespace f4m_142bead80

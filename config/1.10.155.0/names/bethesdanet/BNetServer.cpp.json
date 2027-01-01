@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?ClassifyBNetResult@BSPlatform@f4m_1425e6b60@@YA?AV?$bitset@$0CA@@std@@H@Z": "?GetDependencies@bnet@@YA?AV?$bitset@$0BE@@std@@W4BNetServer@1@@Z",
 "?bnet_EndpointRootPath@f4m_1425e6a90@@YAPEBDH_N@Z": "?EndpointRootPath@bnet@@YAPEBDW4BNetServer@1@_N@Z",
 "?bnet_ToString@f4m_1425e6bf0@@YAPEBDH@Z": "?ToString@bnet@@YAPEBDW4BNetServer@1@@Z",

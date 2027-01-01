@@ -1,5 +1,13 @@
 {
-"1": {
+"2": {
+"?ActiveEffect_Dispel@f4m_140c5c180@@YAXPEAVActiveEffect@1@_N@Z": "?Dispel@ActiveEffect@@QEAAX_N@Z",
+"?ActiveEffect_GetMagnitude@f4m_140c5c180@@YAMPEBVActiveEffect@1@@Z": "?GetMagnitude@ActiveEffect@@QEBAMXZ",
+"?BSPointerHandleManagerInterface_GetSmartPointer@f4m_140c5c180@@YA_NPEAX0@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@VHandleManager@@@@SA_NAEBV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VActor@@@@@Z",
+"?DAT_14372dac0@f4m_140c5c180@@3MA": "?fMagicDispelMagnitudeMult@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
+"?MagicItem_GetCost@f4m_140c5c180@@YAMPEBVMagicItem@1@PEAVActor@1@@Z": "?GetCost@MagicItem@@QEBAMPEAVActor@@@Z",
+"?Start@DispelEffect@f4m_140c5c180@@QEAAXXZ": "?Start@DispelEffect@@MEAAXXZ"
+},
+"3": {
 "?ActiveEffectFactory_AutoAERegistrar_ctor@f4m_142a95ac0@@YAXPEAXIP6AXXZH1@Z": "??0AutoAERegistrar@ActiveEffectFactory@@QEAA@W4ArchetypeID@EffectArchetypes@@P6APEAVActiveEffect@@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@ZP6A_NPEAVMagicCaster@@23AEAI@ZP6A_NAEAUCheckTargetArgs@1@@Z@Z",
 "?ActiveEffectList_ForEach@TESObjectREFR@f4m_140c5c740@@QEAAXXZ": "??$ForEach@UDispelAppropriateEffectsVisitor@?A0x0f69018f@@@ActiveEffectList@@QEAAXAEAUDispelAppropriateEffectsVisitor@?A0x0f69018f@@@Z",
 "?ActiveEffect_Dispel@f4m_140c5c810@@YAXPEAUObj@1@H@Z": "?Dispel@ActiveEffect@@QEAAX_N@Z",
@@ -127,13 +135,5 @@
 "MemoryManager_Allocate": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "etMemContextS": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
-"2": {
-"?ActiveEffect_Dispel@f4m_140c5c180@@YAXPEAVActiveEffect@1@_N@Z": "?Dispel@ActiveEffect@@QEAAX_N@Z",
-"?ActiveEffect_GetMagnitude@f4m_140c5c180@@YAMPEBVActiveEffect@1@@Z": "?GetMagnitude@ActiveEffect@@QEBAMXZ",
-"?BSPointerHandleManagerInterface_GetSmartPointer@f4m_140c5c180@@YA_NPEAX0@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@VHandleManager@@@@SA_NAEBV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VActor@@@@@Z",
-"?DAT_14372dac0@f4m_140c5c180@@3MA": "?fMagicDispelMagnitudeMult@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
-"?MagicItem_GetCost@f4m_140c5c180@@YAMPEBVMagicItem@1@PEAVActor@1@@Z": "?GetCost@MagicItem@@QEBAMPEAVActor@@@Z",
-"?Start@DispelEffect@f4m_140c5c180@@QEAAXXZ": "?Start@DispelEffect@@MEAAXXZ"
 }
 }

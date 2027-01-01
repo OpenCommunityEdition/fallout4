@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?BSAudioManager_ClearFollowedObject@Manager@f4m_141ac8770@@QEAAXI@Z": "?ClearFollowedObject@BSAudioManager@@QEAAXI@Z",
 "?BSAudioManager_CloneSound@f4m_141ac8b20@@YAXPEAXIH@Z": "?CloneSound@BSAudioManager@@QEAAXII@Z",
 "?BSAudioManager_FadeInPlay@f4m_141ac89f0@@YAX_KII@Z": "?FadeInPlay@BSAudioManager@@QEAAXIG@Z",

@@ -1,5 +1,18 @@
 {
-"1": {
+"2": {
+"??0EffectSetting@f4m_140072d40@@QEAA@XZ": "??0EffectSetting@@QEAA@XZ",
+"?CreateDefaultEffect@EffectSettingCollection@f4m_140072d40@@CAPEAVEffectSetting@2@IPEBD0PEAVActorValueInfo@2@M11MI1HW4CastingType@MagicSystem@2@W4Delivery@62@@Z": "?CreateDefaultEffect@EffectSettingCollection@@CAPEAVEffectSetting@@IPEBD0PEAVActorValueInfo@@M11MI1HW4CastingType@MagicSystem@@W4Delivery@5@@Z",
+"?DAT_1438cc980@f4m_140072d40@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_140072d40@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?DAT_1458cf080@f4m_140072d40@@3PEAVTESDataHandler@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VTESDataHandler@@U?$BSTSingletonSDMOpStaticBuffer@VTESDataHandler@@@@@@@@CAAEAPEAVTESDataHandler@@XZ@4PEAV3@EA",
+"?EffectSetting_SetEffectArchetype@f4m_140072d40@@YAXPEAVEffectSetting@1@H@Z": "?SetEffectArchetype@EffectSetting@@QEAAXW4ArchetypeID@EffectArchetypes@@@Z",
+"?EffectSetting_SetEffectName@f4m_140072d40@@YAXPEAVEffectSetting@1@PEBD@Z": "?SetEffectName@EffectSetting@@QEAAXPEBD@Z",
+"?MemoryManager_Allocate@f4m_140072d40@@YAPEAXPEAVMemoryManager@1@_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?MemoryManager_UpdateInitState@f4m_140072d40@@YAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?TESDataHandler_AddFormToDataHandler@f4m_140072d40@@YA_NPEAVTESDataHandler@1@PEAVTESForm@1@@Z": "?AddFormToDataHandler@TESDataHandler@@QEAA_NPEAVTESForm@@@Z",
+"?TESForm_GetFormByNumericID@f4m_140072d40@@YAPEAVTESForm@1@I@Z": "?GetFormByNumericID@TESForm@@SAPEAV1@I@Z"
+},
+"3": {
 "?AddEffect@EffectSettingCollection@f4m_140072950@@SAXPEAVEffectSetting@2@@Z": "?AddEffect@EffectSettingCollection@@SAXPEAVEffectSetting@@@Z",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?Allocate@MemoryManager@f4m_140072950@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
@@ -113,18 +126,5 @@
 "EffectSettingCollection_Instance": "?Instance@EffectSettingCollection@@0V1@A",
 "MemoryManager_Allocate": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
-},
-"2": {
-"??0EffectSetting@f4m_140072d40@@QEAA@XZ": "??0EffectSetting@@QEAA@XZ",
-"?CreateDefaultEffect@EffectSettingCollection@f4m_140072d40@@CAPEAVEffectSetting@2@IPEBD0PEAVActorValueInfo@2@M11MI1HW4CastingType@MagicSystem@2@W4Delivery@62@@Z": "?CreateDefaultEffect@EffectSettingCollection@@CAPEAVEffectSetting@@IPEBD0PEAVActorValueInfo@@M11MI1HW4CastingType@MagicSystem@@W4Delivery@5@@Z",
-"?DAT_1438cc980@f4m_140072d40@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_140072d40@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?DAT_1458cf080@f4m_140072d40@@3PEAVTESDataHandler@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VTESDataHandler@@U?$BSTSingletonSDMOpStaticBuffer@VTESDataHandler@@@@@@@@CAAEAPEAVTESDataHandler@@XZ@4PEAV3@EA",
-"?EffectSetting_SetEffectArchetype@f4m_140072d40@@YAXPEAVEffectSetting@1@H@Z": "?SetEffectArchetype@EffectSetting@@QEAAXW4ArchetypeID@EffectArchetypes@@@Z",
-"?EffectSetting_SetEffectName@f4m_140072d40@@YAXPEAVEffectSetting@1@PEBD@Z": "?SetEffectName@EffectSetting@@QEAAXPEBD@Z",
-"?MemoryManager_Allocate@f4m_140072d40@@YAPEAXPEAVMemoryManager@1@_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?MemoryManager_UpdateInitState@f4m_140072d40@@YAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?TESDataHandler_AddFormToDataHandler@f4m_140072d40@@YA_NPEAVTESDataHandler@1@PEAVTESForm@1@@Z": "?AddFormToDataHandler@TESDataHandler@@QEAA_NPEAVTESForm@@@Z",
-"?TESForm_GetFormByNumericID@f4m_140072d40@@YAPEAVTESForm@1@I@Z": "?GetFormByNumericID@TESForm@@SAPEAV1@I@Z"
 }
 }

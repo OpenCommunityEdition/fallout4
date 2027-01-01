@@ -1,0 +1,2021 @@
+#include "f4_common.h"
+#include <intrin.h>
+#include <stdint.h>
+#include <xmmintrin.h>
+#include <emmintrin.h>
+#include <string.h>
+
+// @f4 0x142323060
+// Scaleform::Render::Viewport::GetClippedRect<int>   render_viewport.h:137
+namespace f4m_142323070 {
+namespace Scaleform
+{
+
+typedef unsigned int UInt32;
+
+namespace Render
+{
+
+template<typename T>
+class Size
+{
+public:
+    Size(T w, T h) : Width(w), Height(h) {}
+
+    T Width;
+    T Height;
+};
+
+template<typename T>
+class Rect
+{
+public:
+    Rect(T left, T top, T right, T bottom) : x1(left), y1(top), x2(right), y2(bottom) {}
+
+    void SetRect(T x, T y, const Size<T>& sz)
+    {
+        x1 = x;
+        y1 = y;
+        x2 = x + sz.Width;
+        y2 = y + sz.Height;
+    }
+
+    void Clear() { SetRect(0, 0, Size<T>(0, 0)); }
+
+    bool IntersectRect(Rect* result, const Rect& r) const
+    {
+        if (y2 >= r.y1 && r.y2 >= y1 && r.x2 >= x1 && x2 >= r.x1)
+        {
+            result->x1 = (x1 > r.x1) ? x1 : r.x1;
+            result->x2 = (x2 > r.x2) ? r.x2 : x2;
+            result->y1 = (y1 > r.y1) ? y1 : r.y1;
+            result->y2 = (y2 > r.y2) ? r.y2 : y2;
+            return true;
+        }
+        return false;
+    }
+
+    T x1;
+    T y1;
+    T x2;
+    T y2;
+};
+
+class Viewport
+{
+public:
+    enum
+    {
+        View_UseScissorRect   = 0x04,
+        View_Orientation_R90  = 0x10,
+        View_Orientation_L90  = 0x30,
+        View_Orientation_Mask = 0x30
+    };
+
+    int GetOrientation() const { return (int)(Flags & View_Orientation_Mask); }
+
+    template<typename T>
+    bool GetClippedRect(Rect<T>* prect, bool orient) const;
+
+    int    BufferWidth;
+    int    BufferHeight;
+    int    Left;
+    int    Top;
+    int    Width;
+    int    Height;
+    int    ScissorLeft;
+    int    ScissorTop;
+    int    ScissorWidth;
+    int    ScissorHeight;
+    UInt32 Flags;
+};
+
+// The viewport rectangle (width and height swapped for 90-degree orientations when orient is set) clipped to the
+// buffer and, when enabled, the scissor rectangle; false (and an empty rectangle) when nothing is left.
+// src: PC_PDB_2019 0x142323070
+template<typename T>
+bool Viewport::GetClippedRect(Rect<T>* prect, bool orient) const
+{
+    T w;
+    T h;
+    switch (orient ? GetOrientation() : 0)
+    {
+    case View_Orientation_R90:
+    case View_Orientation_L90:
+        w = Height;
+        h = Width;
+        break;
+    default:
+        h = Height;
+        w = Width;
+        break;
+    }
+
+    Rect<T> bufferRect(0, 0, BufferWidth, BufferHeight);
+    Rect<T> viewRect(Left, Top, Left + w, Top + h);
+    if (!viewRect.IntersectRect(prect, bufferRect))
+    {
+        prect->Clear();
+        return false;
+    }
+
+    if (Flags & View_UseScissorRect)
+    {
+        Rect<T> scissorRect(ScissorLeft, ScissorTop, ScissorLeft + ScissorWidth, ScissorTop + ScissorHeight);
+        if (!prect->IntersectRect(prect, scissorRect))
+        {
+            prect->Clear();
+            return false;
+        }
+    }
+    return true;
+}
+
+template bool Viewport::GetClippedRect<int>(Rect<int>* prect, bool orient) const;
+
+}
+}
+}   // namespace f4m_142323070
+
+// @f4 0x142323300
+// Scaleform::Ptr<Scaleform::Render::HAL>::Ptr<Scaleform::Render::HAL>   sf_refcount.h:397
+namespace f4m_142323310 {
+struct Object;
+void Scaleform_RefCountImpl_AddRef(Object* object);
+
+// A reference-counted pointer.  src: reasoned name
+struct ObjectPtr {
+    Object* object;
+
+    ObjectPtr* Scaleform_Ptr_ctor(Object* other);
+};
+
+// Takes a reference to the new object.
+ObjectPtr* ObjectPtr::Scaleform_Ptr_ctor(Object* other)
+{
+    if (other)
+        Scaleform_RefCountImpl_AddRef(other);
+    object = other;
+    return this;
+}
+}   // namespace f4m_142323310
+
+// @f4 0x142323410
+// Scaleform::Render::MeshGenerator::MeshGenerator   render_tessgen.h:63
+namespace f4m_142323420 {
+namespace Scaleform {
+
+class MemoryHeap;
+
+namespace Render {
+
+class LinearHeap
+{
+public:
+    LinearHeap(MemoryHeap* heap, uint64_t pageSize = 0x2000) throw()
+        : pHeap(heap), PageSize(pageSize), pRootPage(0), pCurPage(0), pCurPos(0) {}
+
+    MemoryHeap* pHeap;
+    uint64_t PageSize;
+    void* pRootPage;
+    void* pCurPage;
+    void* pCurPos;
+};
+
+class Tessellator
+{
+public:
+    Tessellator(LinearHeap* heap1, LinearHeap* heap2) throw();
+    char data[0x568];
+};
+
+class Stroker
+{
+public:
+    Stroker(LinearHeap* heap) throw();
+    char data[0x58];
+};
+
+class StrokeSorter
+{
+public:
+    StrokeSorter(LinearHeap* heap) throw();
+    char data[0xd0];
+};
+
+class Hairliner
+{
+public:
+    Hairliner(LinearHeap* heap) throw();
+    char data[0x2a0];
+};
+
+class StrokerAA
+{
+public:
+    StrokerAA(LinearHeap* heap) throw();
+    char data[0xd8];
+};
+
+struct MeshGenerator
+{
+    // src: PC_PDB_2019 0x142323420
+    MeshGenerator(MemoryHeap* h) throw();
+
+    LinearHeap Heap1;
+    LinearHeap Heap2;
+    LinearHeap Heap3;
+    LinearHeap Heap4;
+    Tessellator mTess;
+    Stroker mStroker;
+    StrokeSorter mStrokeSorter;
+    Hairliner mHairliner;
+    StrokerAA mStrokerAA;
+};
+
+MeshGenerator::MeshGenerator(MemoryHeap* h) throw()
+    : Heap1(h), Heap2(h), Heap3(h), Heap4(h),
+      mTess(&Heap1, &Heap2),
+      mStroker(&Heap3),
+      mStrokeSorter(&Heap4),
+      mHairliner(&Heap3),
+      mStrokerAA(&Heap3)
+{
+}
+
+}
+}
+}   // namespace f4m_142323420
+
+// @f4 0x142323500
+// Scaleform::Render::MeshKeyManager::MeshKeyManager   render_meshkey.h:257
+namespace f4m_142323510 {
+struct Object
+{
+    void* volatile vtable; // +0x0
+    uint32_t refCount; // +0x8
+};
+
+struct PadTo8 { char pad[8]; };
+struct BaseAt8 { char b; };
+struct DerivedWithBaseAt8 : PadTo8, BaseAt8 { };
+inline __int64 nullcast_down8(__int64 p) { return (__int64)static_cast<DerivedWithBaseAt8*>((BaseAt8*)p); }
+
+extern unsigned char DAT_142d274a0[];
+extern unsigned char DAT_142eeaee8[];
+void Scaleform_Lock_ctor(__int64, int);
+
+__int64 Render_MeshKeyManager_ctor(__int64 selfAddr, __int64 heap)
+{
+    Object* self = (Object*)selfAddr;
+    (&self->vtable)[0] = (void*)DAT_142d274a0;
+    void* derivedVtable = (void*)DAT_142eeaee8;
+    (&self->vtable)[0] = derivedVtable;
+    (&self->refCount)[0] = 1;
+    __int64 lockAddr = (__int64)(selfAddr + (__int64)16);
+    unsigned int noFlags = (unsigned int)((unsigned int)0);
+    Scaleform_Lock_ctor((__int64)(lockAddr), (int)((int)(noFlags)));
+    __int64 node = (__int64)(selfAddr + (__int64)56);
+    __int64 nullNode = (unsigned int)((unsigned int)0);
+    __int64 adjustedNode = nullcast_down8(node);
+    *(__int64*)((char*)(node) + 8) = (__int64)(adjustedNode);
+    *(__int64*)((char*)(node)) = (__int64)(adjustedNode);
+    __int64 nextNode = (__int64)(node + (__int64)16);
+    __int64 prevNode = (__int64)(node + (__int64)8);
+    __int64 resultNode = (__int64)((nextNode != (__int64)0) ? prevNode : nullNode);
+    *(__int64*)((char*)(nextNode)) = (__int64)(resultNode);
+    *(__int64*)((char*)(node) + 24) = (__int64)(resultNode);
+    *(__int64*)((char*)(selfAddr) + 88) = (__int64)(heap);
+    return (__int64)(selfAddr);
+}
+}   // namespace f4m_142323510
+
+// @f4 0x1423239c0
+// Scaleform::Render::StrokeGenerator::StrokeGenerator   render_tessgen.h:95
+namespace f4m_1423239d0 {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+    __int64 m8; // +0x8
+    void* m10; // +0x10
+    void* m18; // +0x18
+    void* m20; // +0x20
+    void* m28; // +0x28
+    __int64 m30; // +0x30
+    void* m38; // +0x38
+    void* m40; // +0x40
+    void* m48; // +0x48
+    unsigned char m50; // +0x50
+    uint8_t pad51[0x57];
+    bool ma8; // +0xa8
+    uint8_t pada9[0xcf];
+    void* m178; // +0x178
+    void* m180; // +0x180
+    void* m188; // +0x188
+    void* m190; // +0x190
+    void* m198; // +0x198
+    void* m1a0; // +0x1a0
+    void* __restrict m1a8; // +0x1a8
+    void* __restrict m1b0; // +0x1b0
+    void* m1b8; // +0x1b8
+    void* m1c0; // +0x1c0
+    void* m1c8; // +0x1c8
+};
+
+extern uint8_t DAT_142eeae60[];
+void Render_StrokeSorter_ctor(void*, void*);
+void Render_Stroker_ctor(void*, Object*);
+
+Object* Render_StrokeGenerator_ctor(Object* apArg1, void* __restrict apArg2)
+{
+    apArg1->m8 = 0x2000;
+    apArg1->m0 = apArg2;
+    (&apArg1->m10)[0] = 0;
+    apArg1->m18 = 0;
+    apArg1->m20 = 0;
+    (&apArg1->m28)[0] = apArg2;
+    (&apArg1->m30)[0] = 0x2000;
+    (&apArg1->m38)[0] = 0;
+    (&apArg1->m40)[0] = 0;
+    (&apArg1->m48)[0] = 0;
+    Render_Stroker_ctor(&apArg1->m50, apArg1);
+    Render_StrokeSorter_ctor(&apArg1->ma8, &apArg1->m28);
+    (&apArg1->m178)[0] = DAT_142eeae60;
+    apArg1->m188 = 0;
+    apArg1->m190 = 0;
+    (&apArg1->m198)[0] = 0;
+    apArg1->m1a0 = 0;
+    (&apArg1->m180)[0] = apArg1;
+    apArg1->m1b0 = 0;
+    apArg1->m1b8 = 0;
+    (&apArg1->m1c0)[0] = 0;
+    apArg1->m1c8 = 0;
+    apArg1->m1a8 = apArg1;
+    return apArg1;
+}
+}   // namespace f4m_1423239d0
+
+// @f4 0x142323b30
+// Scaleform::Render::TreeCacheRoot::TreeCacheRoot   render_treecachenode.h:496
+namespace f4m_142323b40 {
+struct Allocator_142326900;
+
+struct Sub_142323b40
+{
+    void* unk00;
+    void* unk08;
+};
+
+struct Object2_142323b40
+{
+    void* first;
+    void* second;
+};
+
+struct Object_142323b40
+{
+    void* vtable;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t self;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint64_t unk50;
+    uint64_t unk58;
+    uint64_t unk60;
+    uint64_t unk68;
+    Sub_142323b40 sub;
+    void* unk80;
+    void* unk88;
+    uint32_t unk90;
+    uint32_t unk94;
+    void* unk98;
+    void* unkA0;
+    void* unkA8;
+    uint64_t unkB0;
+    void* unkB8;
+    uint8_t unkC0;
+    uint8_t unkC1;
+    uint8_t unkC2;
+    uint8_t unkC3;
+    uint8_t unkC4;
+    uint8_t unkC5;
+    uint8_t unkC6;
+    uint8_t unkC7;
+    void* unkC8;
+    uint32_t unkD0;
+    uint32_t unkD4;
+    void* unkD8;
+    void* unkE0;
+    Object2_142323b40 pairs[16];
+};
+
+struct Manager_142323b40
+{
+    virtual void unk00() = 0;
+    virtual void unk08() = 0;
+    virtual void unk10() = 0;
+    virtual void unk18() = 0;
+    virtual void unk20() = 0;
+    virtual void unk28() = 0;
+    virtual void unk30() = 0;
+    virtual void unk38() = 0;
+    virtual void unk40() = 0;
+    virtual void unk48() = 0;
+    virtual void unk50() = 0;
+    virtual void unk58() = 0;
+    virtual void unk60() = 0;
+    virtual void unk68() = 0;
+    virtual void unk70() = 0;
+    virtual void* unk78(Object_142323b40* object) = 0;
+};
+
+extern void* DAT_142ec9570;
+extern void* DAT_142eead70;
+extern Allocator_142326900* Scaleform_Memory_pGlobalHeap;
+
+void Render_TreeCacheNode_ctor(Object_142323b40* object, void* arg5, void* arg2, void* arg4);
+
+Object_142323b40* Render_TreeCacheRoot_ctor(Object_142323b40* object, void* arg2, void* arg3, void* arg4, void* arg5)
+{
+    Render_TreeCacheNode_ctor(object, arg5, arg2, arg4);
+
+    object->vtable = &DAT_142ec9570;
+    Sub_142323b40* sub = &object->sub;
+    void* anchor = sub ? static_cast<void*>(reinterpret_cast<char*>(sub) - 8) : 0;
+    sub->unk00 = anchor;
+    sub->unk08 = anchor;
+    object->unk80 = 0;
+    object->unk88 = 0;
+    object->unk90 = 0x80000000u;
+    object->unk98 = arg3;
+
+    (&object->vtable)[0] = &DAT_142eead70;
+    object->unkA0 = 0;
+    object->unkA8 = 0;
+    object->unkB8 = 0;
+    object->unkC0 = 0;
+
+    void* result = (*reinterpret_cast<Manager_142323b40**>(&Scaleform_Memory_pGlobalHeap))->unk78(object);
+
+    object->unkD0 = 0;
+    object->unkC8 = object->pairs;
+    object->unkD4 = 0x20;
+    object->unkE0 = 0;
+    object->unkD8 = result;
+
+    for (uint32_t index = 0; index < 16; ++index) {
+        object->pairs[index].first = object->unkE0;
+        object->pairs[index].second = object->unkE0;
+    }
+
+    (&object->self)[0] = reinterpret_cast<uint64_t>(object);
+    object->unk88 = 0;
+    object->unk80 = 0;
+    object->unk90 = 0;
+
+    return object;
+}
+}   // namespace f4m_142323b40
+
+// @f4 0x142323f50
+// Scaleform::Render::MeshGenerator::~MeshGenerator
+namespace f4m_142323f60 {
+struct Member28
+{
+	char data[0x28];
+};
+
+struct Member50
+{
+	char data[0x28];
+};
+
+struct Member78
+{
+	char data[0x28];
+};
+
+struct Object
+{
+	char pad00[0x28];
+	Member28 k28;
+	Member50 k50;
+	Member78 k78;
+	void** pVtablea0;
+	char pada8[0x560];
+	void** pVtable608;
+	char pad610[0x50];
+	void** pVtable660;
+	char pad668[0xc8];
+	void** pVtable730;
+	char pad738[0x298];
+	void** pVtable9d0;
+};
+extern void* DAT_142eeade0[];
+void Render_LinearHeap_ClearAndRelease(void* apThis);
+
+void Render_MeshGenerator_dtor(Object* apThis)
+{
+	apThis->pVtable9d0 = DAT_142eeade0;
+	apThis->pVtable730 = DAT_142eeade0;
+	apThis->pVtable660 = DAT_142eeade0;
+	apThis->pVtable608 = DAT_142eeade0;
+	apThis->pVtablea0 = DAT_142eeade0;
+	Render_LinearHeap_ClearAndRelease(&apThis->k78);
+	Render_LinearHeap_ClearAndRelease(&apThis->k50);
+	Render_LinearHeap_ClearAndRelease(&apThis->k28);
+	Render_LinearHeap_ClearAndRelease(apThis);
+}
+}   // namespace f4m_142323f60
+
+// @f4 0x142323fb0
+// Scaleform::Render::MeshKeyManager::~MeshKeyManager   render_meshkey.h:259
+namespace f4m_142323fc0 {
+// Vtable of the derived object.  src: reasoned name
+extern "C" char DAT_142eeaee8[];
+
+// Releases the object's resources.  src: reasoned name
+void Render_MeshKeyManager_DestroyAllKeys(void* self);
+
+// Destroys the array member at +0x10.  src: reasoned name
+void Scaleform_Lock_dtor(void* member);
+
+// Base destructor.  src: reasoned name
+void Scaleform_RefCountImplCore_dtor(void* self);
+
+// Object torn down here.  src: reasoned name
+struct Teardown {
+    void** vtable;      // +0
+    char pad008[8];
+    void* member10;     // +0x10
+};
+
+// Tears the object down: derived vtable, member, then the base destructor.  src: reasoned name
+void Render_MeshKeyManager_dtor(Teardown* self)
+{
+    self->vtable = (void**)DAT_142eeaee8;
+    Render_MeshKeyManager_DestroyAllKeys(self);
+    Scaleform_Lock_dtor(&self->member10);
+    Scaleform_RefCountImplCore_dtor(self);
+}
+}   // namespace f4m_142323fc0
+
+// @f4 0x142323fe0
+// Scaleform::Render::PrimitiveFillManager::~PrimitiveFillManager   render_primitive.h:726
+namespace f4m_142323ff0 {
+class HandleManager_142068630;
+
+class Manager_142323ff0
+{
+public:
+    virtual void unk00();
+    virtual void unk08();
+    virtual void unk10();
+    virtual void unk18();
+    virtual void unk20();
+    virtual void unk28();
+    virtual void unk30();
+    virtual void unk38();
+    virtual void unk40();
+    virtual void unk48();
+    virtual void unk50();
+    virtual void unk58();
+    virtual void unk60(void* block);
+};
+
+extern HandleManager_142068630* Scaleform_Memory_pGlobalHeap;
+
+struct TableEntry_142323ff0
+{
+    int64_t key;
+    uint64_t unk08;
+    uint64_t unk10;
+};
+
+struct Table_142323ff0
+{
+    uint64_t unk00;
+    uint64_t lastIndex;
+    TableEntry_142323ff0 entries[1];
+};
+
+struct TableRef_142323ff0
+{
+    Table_142323ff0* table;
+
+    void Clear()
+    {
+        if (table)
+        {
+            uint64_t last = table->lastIndex;
+            for (uint64_t index = 0; index <= last; ++index)
+            {
+                if (table->entries[index].key != -2)
+                    table->entries[index].key = -2;
+            }
+
+            ((Manager_142323ff0*)Scaleform_Memory_pGlobalHeap)->unk60(table);
+            table = 0;
+        }
+    }
+};
+
+struct Object_142323ff0
+{
+    const void* vtable;
+    uint64_t unk08;
+    uint64_t unk10;
+    TableRef_142323ff0 second;
+    TableRef_142323ff0 first;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+};
+
+extern const char DAT_142eead50;
+
+void Scaleform_RefCountImplCore_dtor(void* object);
+
+void Render_PrimitiveFillManager_dtor(Object_142323ff0* object)
+{
+    object->vtable = &DAT_142eead50;
+    object->first.Clear();
+    object->second.Clear();
+    Scaleform_RefCountImplCore_dtor(object);
+}
+}   // namespace f4m_142323ff0
+
+// @f4 0x142324200
+// Scaleform::Render::StrokeGenerator::~StrokeGenerator
+namespace f4m_142324210 {
+struct Member28
+{
+	char data[0x28];
+};
+
+struct Object
+{
+	char pad00[0x28];
+	Member28 k28;
+	void** pVtable50;
+	char pad58[0x50];
+	void** pVtablea8;
+	char padb0[0xc8];
+	void** pVtable178;
+};
+extern void* DAT_142eeade0[];
+void Render_LinearHeap_ClearAndRelease(void* apThis);
+
+void Render_StrokeGenerator_dtor(Object* apThis)
+{
+	apThis->pVtable178 = DAT_142eeade0;
+	apThis->pVtablea8 = DAT_142eeade0;
+	apThis->pVtable50 = DAT_142eeade0;
+	Render_LinearHeap_ClearAndRelease(&apThis->k28);
+	Render_LinearHeap_ClearAndRelease(apThis);
+}
+}   // namespace f4m_142324210
+
+// @f4 0x142324320
+// Scaleform::Ptr<Scaleform::Render::GlyphCache>::operator=   sf_refcount.h:462
+namespace f4m_142324330 {
+struct Object;
+void Scaleform_RefCountImpl_Release(Object* object);
+
+// An owning pointer.  src: reasoned name
+struct ObjectPtr {
+    Object* object;
+
+    ObjectPtr* Scaleform_Ptr_op_assign(Object* other);
+};
+
+// Releases the current object and takes the new one.
+ObjectPtr* ObjectPtr::Scaleform_Ptr_op_assign(Object* other)
+{
+    if (object)
+        Scaleform_RefCountImpl_Release(object);
+    object = other;
+    return this;
+}
+}   // namespace f4m_142324330
+
+// @f4 0x142324360
+// Scaleform::Ptr<Scaleform::Render::MeshKeyManager>::operator=   sf_refcount.h:462
+namespace f4m_142324370 {
+struct Object;
+void Scaleform_RefCountImpl_Release(Object* object);
+
+// An owning pointer.  src: reasoned name
+struct ObjectPtr {
+    Object* object;
+
+    ObjectPtr* Scaleform_Ptr_op_assign_2(Object* other);
+};
+
+// Releases the current object and takes the new one.
+ObjectPtr* ObjectPtr::Scaleform_Ptr_op_assign_2(Object* other)
+{
+    if (object)
+        Scaleform_RefCountImpl_Release(object);
+    object = other;
+    return this;
+}
+}   // namespace f4m_142324370
+
+// @f4 0x1423243c0
+// Scaleform::RefCountBase<Scaleform::Render::MeshKeyManager,65>::`scalar deleting destructor'
+namespace f4m_1423243d0 {
+class MemoryHeap
+{
+public:
+	virtual void Unknown00();
+	virtual void Unknown01();
+	virtual void Unknown02();
+	virtual void Unknown03();
+	virtual void Unknown04();
+	virtual void Unknown05();
+	virtual void Unknown06();
+	virtual void Unknown07();
+	virtual void Unknown08();
+	virtual void Unknown09();
+	virtual void Unknown10();
+	virtual void Unknown11();
+	virtual void Deallocate(void* apMemory);
+};
+
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
+void Scaleform_RefCountImplCore_dtor(void* apThis);
+
+void* Scaleform_RefCountBase_scalar_deleting_destructor(void* apThis, unsigned int auiFlags)
+{
+	Scaleform_RefCountImplCore_dtor(apThis);
+	if (auiFlags & 1)
+		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+	return apThis;
+}
+}   // namespace f4m_1423243d0
+
+// @f4 0x142324400
+// Scaleform::RefCountBase<Scaleform::Render::PrimitiveFillManager,71>::`scalar deleting destructor'
+namespace f4m_142324410 {
+class MemoryHeap
+{
+public:
+	virtual void Unknown00();
+	virtual void Unknown01();
+	virtual void Unknown02();
+	virtual void Unknown03();
+	virtual void Unknown04();
+	virtual void Unknown05();
+	virtual void Unknown06();
+	virtual void Unknown07();
+	virtual void Unknown08();
+	virtual void Unknown09();
+	virtual void Unknown10();
+	virtual void Unknown11();
+	virtual void Deallocate(void* apMemory);
+};
+
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
+void Scaleform_RefCountImplCore_dtor(void* apThis);
+
+void* Scaleform_RefCountBase_scalar_deleting_destructor_2(void* apThis, unsigned int auiFlags)
+{
+	Scaleform_RefCountImplCore_dtor(apThis);
+	if (auiFlags & 1)
+		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+	return apThis;
+}
+}   // namespace f4m_142324410
+
+// @f4 0x142324440
+// Scaleform::Render::HALNotify::`scalar deleting destructor'
+namespace f4m_142324450 {
+void op_delete(void *object);
+
+extern void *DAT_142eead58;
+
+struct UnkObject {
+    void *vftable;   // 00
+};
+
+// Releases the object when the delete flag is set.
+UnkObject *Render_HALNotify_scalar_deleting_destructor(UnkObject *object, unsigned char flags)
+{
+    object->vftable = &DAT_142eead58;
+    if (flags & 1)
+        op_delete(object);
+    return object;
+}
+}   // namespace f4m_142324450
+
+// @f4 0x142324470
+// Scaleform::Render::MeshKeyManager::`scalar deleting destructor'
+namespace f4m_142324480 {
+struct ScaleformHeap
+{
+    enum { kFreeSlot = 12 };
+    const void* const* dispatch;
+
+    void Free(void* memory)
+    {
+        typedef void (*FreeFunction)(ScaleformHeap*, void*);
+        reinterpret_cast<FreeFunction>(dispatch[kFreeSlot])(this, memory);
+    }
+};
+
+struct ResourceState;
+
+struct Resource
+{
+    const void* vtable;
+    uintptr_t resourceFlags;
+
+    ResourceState& State() { return *reinterpret_cast<ResourceState*>(this + 1); }
+    Resource* Render_MeshKeyManager_scalar_deleting_destructor(uint32_t deleteFlags);
+};
+
+extern const void* DAT_142eeaee8;
+extern ScaleformHeap* Scaleform_Memory_pGlobalHeap;
+
+void Render_MeshKeyManager_DestroyAllKeys(Resource* resource);
+void Scaleform_Lock_dtor(ResourceState* state);
+void Scaleform_RefCountImplCore_dtor(Resource* resource);
+
+Resource* Resource::Render_MeshKeyManager_scalar_deleting_destructor(uint32_t deleteFlags)
+{
+    vtable = &DAT_142eeaee8;
+    Render_MeshKeyManager_DestroyAllKeys(this);
+    Scaleform_Lock_dtor(&State());
+    Scaleform_RefCountImplCore_dtor(this);
+    if (deleteFlags & 1)
+    {
+        Scaleform_Memory_pGlobalHeap->Free(this);
+    }
+    return this;
+}
+}   // namespace f4m_142324480
+
+// @f4 0x1423244d0
+// Scaleform::Render::PrimitiveFillManager::`scalar deleting destructor'
+namespace f4m_1423244e0 {
+class MemoryHeap
+{
+public:
+	virtual void Unknown00();
+	virtual void Unknown01();
+	virtual void Unknown02();
+	virtual void Unknown03();
+	virtual void Unknown04();
+	virtual void Unknown05();
+	virtual void Unknown06();
+	virtual void Unknown07();
+	virtual void Unknown08();
+	virtual void Unknown09();
+	virtual void Unknown10();
+	virtual void Unknown11();
+	virtual void Deallocate(void* apMemory);
+};
+
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
+void Render_PrimitiveFillManager_dtor(void* apThis);
+
+void* Render_PrimitiveFillManager_scalar_deleting_destructor(void* apThis, unsigned int auiFlags)
+{
+	Render_PrimitiveFillManager_dtor(apThis);
+	if (auiFlags & 1)
+		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+	return apThis;
+}
+}   // namespace f4m_1423244e0
+
+// @f4 0x142324510
+// Scaleform::Render::Renderer2DImpl::`scalar deleting destructor'
+namespace f4m_142324520 {
+class MemoryHeap
+{
+public:
+	virtual void Unknown00();
+	virtual void Unknown01();
+	virtual void Unknown02();
+	virtual void Unknown03();
+	virtual void Unknown04();
+	virtual void Unknown05();
+	virtual void Unknown06();
+	virtual void Unknown07();
+	virtual void Unknown08();
+	virtual void Unknown09();
+	virtual void Unknown10();
+	virtual void Unknown11();
+	virtual void Deallocate(void* apMemory);
+};
+
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
+void Render_Renderer2DImpl_dtor(void* apThis);
+
+void* Render_Renderer2DImpl_scalar_deleting_destructor(void* apThis, unsigned int auiFlags)
+{
+	Render_Renderer2DImpl_dtor(apThis);
+	if (auiFlags & 1)
+		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+	return apThis;
+}
+}   // namespace f4m_142324520
+
+// @f4 0x142324550
+// Scaleform::Render::ContextImpl::RenderNotify::ServiceCommand::`scalar deleting destructor'
+namespace f4m_142324560 {
+class MemoryHeap
+{
+public:
+	virtual void Unknown00();
+	virtual void Unknown01();
+	virtual void Unknown02();
+	virtual void Unknown03();
+	virtual void Unknown04();
+	virtual void Unknown05();
+	virtual void Unknown06();
+	virtual void Unknown07();
+	virtual void Unknown08();
+	virtual void Unknown09();
+	virtual void Unknown10();
+	virtual void Unknown11();
+	virtual void Deallocate(void* apMemory);
+};
+
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
+void Scaleform_RefCountImplCore_dtor(void* apThis);
+
+void* RenderNotify_ServiceCommand_scalar_deleting_destructor(void* apThis, unsigned int auiFlags)
+{
+	Scaleform_RefCountImplCore_dtor(apThis);
+	if (auiFlags & 1)
+		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+	return apThis;
+}
+}   // namespace f4m_142324560
+
+// @f4 0x142324590
+// Scaleform::Render::TessBase::`scalar deleting destructor'
+namespace f4m_1423245a0 {
+extern void* DAT_142eeade0[];
+void FreeDefaultAlignedAllocation(void* apMemory);
+
+void** Render_TessBase_scalar_deleting_destructor(void** apThis, unsigned int auiFlags)
+{
+	*apThis = DAT_142eeade0;
+	if (auiFlags & 1)
+		FreeDefaultAlignedAllocation(apThis);
+	return apThis;
+}
+}   // namespace f4m_1423245a0
+
+// @f4 0x1423245c0
+// Scaleform::Render::TreeCacheRoot::`scalar deleting destructor'
+namespace f4m_1423245d0 {
+class MemoryHeap
+{
+public:
+	virtual void Unknown00();
+	virtual void Unknown01();
+	virtual void Unknown02();
+	virtual void Unknown03();
+	virtual void Unknown04();
+	virtual void Unknown05();
+	virtual void Unknown06();
+	virtual void Unknown07();
+	virtual void Unknown08();
+	virtual void Unknown09();
+	virtual void Unknown10();
+	virtual void Unknown11();
+	virtual void Deallocate(void* apMemory);
+};
+
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
+void Render_TreeCacheRoot_dtor(void* apThis);
+
+void* Render_TreeCacheRoot_scalar_deleting_destructor(void* apThis, unsigned int auiFlags)
+{
+	Render_TreeCacheRoot_dtor(apThis);
+	if (auiFlags & 1)
+		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+	return apThis;
+}
+}   // namespace f4m_1423245d0
+
+// @f4 0x142324600
+// Scaleform::Render::VertexPath::`scalar deleting destructor'
+namespace f4m_142324610 {
+extern void* DAT_142eeade0[];
+void FreeDefaultAlignedAllocation(void* apMemory);
+
+void** Render_VertexPath_scalar_deleting_destructor(void** apThis, unsigned int auiFlags)
+{
+	*apThis = DAT_142eeade0;
+	if (auiFlags & 1)
+		FreeDefaultAlignedAllocation(apThis);
+	return apThis;
+}
+}   // namespace f4m_142324610
+
+// @f4 0x142324630
+// Scaleform::Render::Renderer2DImpl::AddComplexMeshToUpdateList   renderer2dimpl.cpp:425
+namespace f4m_142324640 {
+void Render_Renderer2DImpl_AddComplexMeshToUpdateList(uint64_t arg1, uint64_t arg2)
+{
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
+    if (!(value1 != 0)) {
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>((arg1 + 0xe18));
+        *reinterpret_cast<uint64_t*>(arg2 + 0x8) = (arg1 + 0xe18);
+        *reinterpret_cast<uint64_t*>(arg2) = value2;
+        const uint64_t value5 = *reinterpret_cast<const uint64_t*>((arg1 + 0xe18));
+        *reinterpret_cast<uint64_t*>(value5 + 0x8) = arg2;
+        *reinterpret_cast<uint64_t*>((arg1 + 0xe18)) = arg2;
+    }
+}
+}   // namespace f4m_142324640
+
+// @f4 0x142324660
+// Scaleform::Render::HAL::AddNotify   render_hal.h:642
+namespace f4m_142324670 {
+uint64_t Render_HAL_AddNotify(uint64_t arg1, uint64_t arg2)
+{
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
+    *reinterpret_cast<uint64_t*>(arg2 + 0x8) = value1;
+    *reinterpret_cast<uint64_t*>(arg2 + 0x10) = arg1 + 0x10;
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
+    *reinterpret_cast<uint64_t*>(value4 + 0x10) = arg2;
+    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = arg2;
+    return value4;
+}
+}   // namespace f4m_142324670
+
+// @f4 0x1423246a0
+// Scaleform::Render::Renderer2DImpl::BeginDisplay   renderer2dimpl.cpp:104
+namespace f4m_1423246b0 {
+struct Handle_1423246b0
+{
+    uint32_t value;
+
+    Handle_1423246b0(const Handle_1423246b0& other) : value(other.value) {}
+};
+
+struct Settings_1423246b0
+{
+    uint32_t values[11];
+};
+
+struct Owner_1423246b0
+{
+    char pad000[0x50];
+    void* registry;             // 0x50
+    char pad058[0xe28 - 0x58];
+    Settings_1423246b0 settings;   // 0xE28
+};
+
+void Render_HAL_BeginDisplay(void* registry, Handle_1423246b0 handle);
+
+// Registers the handle and stores the settings block.
+void Render_Renderer2DImpl_BeginDisplay(Owner_1423246b0* owner, const Handle_1423246b0* handle, const Settings_1423246b0* settings)
+{
+    Render_HAL_BeginDisplay(owner->registry, *handle);
+    owner->settings = *settings;
+}
+}   // namespace f4m_1423246b0
+
+// @f4 0x142324740
+// Scaleform::Render::Renderer2DImpl::BeginFrame   renderer2dimpl.cpp:71
+namespace f4m_142324750 {
+extern "C" void Render_MeshKeyManager_ProcessKillList(void* self);
+extern "C" void Render_GlyphCache_OnBeginFrame(void* self);
+
+struct Cls_142324750 {
+    uint8_t unk00[0x50];
+    void* unk50;
+    uint8_t unk58[0xdd0 - 0x58];
+    void* unkdd0;
+    void* unkdd8;
+};
+
+extern "C" void Render_Renderer2DImpl_BeginFrame(Cls_142324750* self)
+{
+    Render_MeshKeyManager_ProcessKillList(self->unkdd0);
+    if (self->unkdd8 != nullptr) {
+        Render_GlyphCache_OnBeginFrame(self->unkdd8);
+    }
+    void** vtbl = *reinterpret_cast<void***>(self->unk50);
+    reinterpret_cast<void(*)(void*)>(vtbl[5])(self->unk50);
+}
+}   // namespace f4m_142324750
+
+// @f4 0x142324b50
+// Scaleform::Render::Renderer2DImpl::EndDisplay   renderer2dimpl.cpp:109
+namespace f4m_142324b60 {
+struct Object;
+
+struct Memberd48_Object
+{
+	char data[0x8];
+};
+
+struct Object
+{
+	char pad00[0x50];
+	unsigned __int64 u50;
+	char pad58[0xcf0];
+	Memberd48_Object kd48;
+};
+
+void Render_HAL_EndDisplay(unsigned __int64);
+void MatrixPoolImpl_MatrixPool_MemorySqueeze(void*, unsigned int);
+
+void Render_Renderer2DImpl_EndDisplay(Object* apThis)
+{
+	Render_HAL_EndDisplay(apThis->u50);
+	MatrixPoolImpl_MatrixPool_MemorySqueeze(&apThis->kd48, 0);
+}
+}   // namespace f4m_142324b60
+
+// @f4 0x142324b80
+// Scaleform::Render::Renderer2DImpl::EndFrame   renderer2dimpl.cpp:79
+namespace f4m_142324b90 {
+struct Helper_142324b90
+{
+    virtual void unk00();
+    virtual void unk01();
+    virtual void unk02();
+    virtual void unk03();
+    virtual void unk04();
+    virtual void unk05();
+    virtual void Shutdown(); // slot 6
+};
+
+struct Part_142324b90;
+
+void Render_GlyphCache_OnEndFrame(Part_142324b90* part);
+
+struct Object_142324b90
+{
+    void Render_Renderer2DImpl_EndFrame();
+    void ContextImpl_RenderNotify_EndFrameContextNotify();
+
+    uint8_t           unk000[0x50];
+    Helper_142324b90* helper; // 0x50
+    uint8_t           unk058[0xD80];
+    Part_142324b90*   part;   // 0xDD8
+};
+
+// Shuts the helper down, then releases the part when there is one.
+void Object_142324b90::Render_Renderer2DImpl_EndFrame()
+{
+    helper->Shutdown();
+    ContextImpl_RenderNotify_EndFrameContextNotify();
+    if (part)
+    {
+        Render_GlyphCache_OnEndFrame(part);
+    }
+}
+}   // namespace f4m_142324b90
+
+// @f4 0x142324e80
+// Scaleform::Render::Renderer2DImpl::EntryDestroy   renderer2dimpl.cpp:219
+namespace f4m_142324e90 {
+class DispatchInterface142324e90_1a {
+public:
+
+    virtual uint64_t Invoke(uint32_t) = 0;
+};
+
+void Render_Renderer2DImpl_EntryDestroy(uint64_t arg1, uint64_t arg2)
+{
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2 + 0x18);
+    if (value1 == 0) {
+        return;
+    }
+    reinterpret_cast<DispatchInterface142324e90_1a*>(value1)->Invoke(1);
+    *reinterpret_cast<uint64_t*>(arg2 + 0x18) = 0;
+    return;
+}
+}   // namespace f4m_142324e90
+
+// @f4 0x142324eb0
+// Scaleform::Render::Renderer2DImpl::EntryFlush   renderer2dimpl.cpp:231
+namespace f4m_142324ec0 {
+namespace Scaleform {
+namespace Render {
+namespace ContextImpl {
+    class Entry;
+}
+
+// src: PC_PDB_2019 0x142324ec0
+class Renderer2DImpl
+{
+protected:
+    // src: reasoned from the virtual dispatch order and entry lifetime.
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void EntryDestroy(ContextImpl::Entry* p);
+    virtual void EntryFlush(ContextImpl::Entry* p);
+};
+
+// src: PC_PDB_2019 0x142324ec0
+void Renderer2DImpl::EntryFlush(ContextImpl::Entry* p)
+{
+    EntryDestroy(p);
+}
+
+} // namespace Render
+} // namespace Scaleform
+}   // namespace f4m_142324ec0
+
+// @f4 0x142324ec0
+// Scaleform::Render::ContextImpl::RenderNotify::ServiceCommand::Execute   render_context.h:498
+namespace f4m_142324ed0 {
+// RenderNotify_ServiceCommand_Execute: calls virtual function 3 of the object held at +0x10.
+// src: reasoned (name unknown)
+class Inner_142324ed0 {
+public:
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();  // 18
+};
+
+struct Object_142324ed0 {
+    uint64_t unk00;  // 00
+    uint64_t unk08;  // 08
+    Inner_142324ed0* inner;  // 10
+
+    void RenderNotify_ServiceCommand_Execute();
+};
+
+void Object_142324ed0::RenderNotify_ServiceCommand_Execute()
+{
+    inner->Unk03();
+}
+}   // namespace f4m_142324ed0
+
+// @f4 0x142324ed0
+// Scaleform::Render::Renderer2DImpl::FinishFrame   renderer2dimpl.cpp:99
+namespace f4m_142324ee0 {
+// Render_Renderer2DImpl_FinishFrame: calls virtual function 7 of the object held at +0x50.
+// src: reasoned (name unknown)
+class Inner_142324ee0 {
+public:
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();  // 38
+};
+
+struct Object_142324ee0 {
+    uint64_t unk00;  // 00
+    uint64_t unk08;  // 08
+    uint64_t unk10;  // 10
+    uint64_t unk18;  // 18
+    uint64_t unk20;  // 20
+    uint64_t unk28;  // 28
+    uint64_t unk30;  // 30
+    uint64_t unk38;  // 38
+    uint64_t unk40;  // 40
+    uint64_t unk48;  // 48
+    Inner_142324ee0* inner;  // 50
+
+    void Render_Renderer2DImpl_FinishFrame();
+};
+
+void Object_142324ee0::Render_Renderer2DImpl_FinishFrame()
+{
+    inner->Unk07();
+}
+}   // namespace f4m_142324ee0
+
+// @f4 0x142324ee0
+// Scaleform::Render::Renderer2DImpl::ForceUpdateImages   renderer2dimpl.cpp:366
+namespace f4m_142324ef0 {
+struct ListedObject;
+
+// The links of an intrusive list; they point at the listed objects themselves.
+struct ListLinks {
+    ListedObject* prev;
+    ListedObject* next;
+};
+
+// The polymorphic part of a listed object.
+struct ListedObjectBase {
+    virtual void Function0();
+    virtual void Function1();
+    virtual void Function2();
+    virtual void Function3();
+    virtual void Function4();
+    virtual void Function5();
+    virtual void Function6();
+    virtual void Function7();
+    virtual void Function8();
+    virtual void Function9();
+    virtual void Function10();
+    virtual void Function11();
+    virtual void Function12();
+};
+
+// An object kept in the owner's list: vtable, list links, then its source.
+struct ListedObject : ListedObjectBase, ListLinks {
+    void* unk18;
+    void* source;
+};
+
+void* ContextImpl_Entry_GetContext(void* source);
+void Render_TreeCacheRoot_ChainUpdatesByDepth(ListedObject* object);
+void Render_TreeCacheRoot_UpdateTreeData(ListedObject* object);
+
+// The owner of the list.
+struct ListedObjectOwner {
+    void Render_Renderer2DImpl_ForceUpdateImages(void* match);
+
+    ListLinks& Objects() { return *reinterpret_cast<ListLinks*>(reinterpret_cast<char*>(this) + 0xe58); }
+};
+
+void Render_Renderer2DImpl_UpdateComplexMeshes(ListedObjectOwner* owner, void* match);
+
+// Shuts down every listed object whose source resolves to match (every object when match is null).
+void ListedObjectOwner::Render_Renderer2DImpl_ForceUpdateImages(void* match) {
+    Render_Renderer2DImpl_UpdateComplexMeshes(this, match);
+    for (ListedObject* object = Objects().next; object != static_cast<ListedObject*>(&Objects());
+         object = object->next) {
+        if (!match || match == ContextImpl_Entry_GetContext(object->source)) {
+            object->Function12();
+            Render_TreeCacheRoot_ChainUpdatesByDepth(object);
+            Render_TreeCacheRoot_UpdateTreeData(object);
+        }
+    }
+}
+}   // namespace f4m_142324ef0
+
+// @f4 0x142324f80
+// Scaleform::Render::Viewport::GetCullRectF   render_viewport.h:193
+namespace f4m_142324f90 {
+namespace Scaleform
+{
+
+typedef unsigned int UInt32;
+
+namespace Render
+{
+
+template<typename T>
+class Rect
+{
+public:
+    Rect() : x1(0), y1(0), x2(0), y2(0) {}
+
+    Rect(T left, T top, T right, T bottom) : x1(left), y1(top), x2(right), y2(bottom) {}
+
+    void SetRect(T left, T top, T right, T bottom)
+    {
+        x1 = left;
+        y1 = top;
+        x2 = right;
+        y2 = bottom;
+    }
+
+    T x1;
+    T y1;
+    T x2;
+    T y2;
+};
+
+class Viewport
+{
+public:
+    template<typename T>
+    bool GetClippedRect(Rect<T>* prect, bool orient) const;
+
+    bool GetCullRectF(Rect<float>* prect, bool orient) const;
+
+    int    BufferWidth;
+    int    BufferHeight;
+    int    Left;
+    int    Top;
+    int    Width;
+    int    Height;
+    int    ScissorLeft;
+    int    ScissorTop;
+    int    ScissorWidth;
+    int    ScissorHeight;
+    UInt32 Flags;
+};
+
+// The clipped viewport rectangle relative to the viewport's top-left corner, as floats; false when it is empty.
+// src: PC_PDB_2019 0x142324f90
+bool Viewport::GetCullRectF(Rect<float>* prect, bool orient) const
+{
+    Rect<int> r;
+    if (!GetClippedRect(&r, orient))
+    {
+        return false;
+    }
+    prect->SetRect((float)(r.x1 - Left), (float)(r.y1 - Top), (float)(r.x2 - Left), (float)(r.y2 - Top));
+    return true;
+}
+
+}
+}
+}   // namespace f4m_142324f90
+
+// @f4 0x142325020
+// Scaleform::Render::VertexPath::GetLastX   render_tessdefs.h:122
+namespace f4m_142325030 {
+struct FUN_142325030_Entry
+{
+    float    value;
+    uint32_t unk04;
+};
+
+// Reasoned: a deque of 16-entry blocks; the value of the last entry.
+struct FUN_142325030_Deque
+{
+    float Render_VertexPath_GetLastX() const;
+
+    uint8_t          unk00[0x10];
+    uint64_t         count; // 0x10
+    uint8_t          unkPad[0x10];
+    FUN_142325030_Entry**   map;   // 0x28
+};
+
+float FUN_142325030_Deque::Render_VertexPath_GetLastX() const
+{
+    uint64_t i = count - 1;
+    return map[i >> 4][i & 0xf].value;
+}
+}   // namespace f4m_142325030
+
+// @f4 0x142325050
+// Scaleform::Render::VertexPath::GetLastY   render_tessdefs.h:123
+namespace f4m_142325060 {
+struct FUN_142325060_Entry
+{
+    float    first;
+    float    value;
+};
+
+// Reasoned: a deque of 16-entry blocks; the value of the last entry.
+struct FUN_142325060_Deque
+{
+    float Render_VertexPath_GetLastY() const;
+
+    uint8_t          unk00[0x10];
+    uint64_t         count; // 0x10
+    uint8_t          unkPad[0x10];
+    FUN_142325060_Entry**   map;   // 0x28
+};
+
+float FUN_142325060_Deque::Render_VertexPath_GetLastY() const
+{
+    uint64_t i = count - 1;
+    return map[i >> 4][i & 0xf].value;
+}
+}   // namespace f4m_142325060
+
+// @f4 0x142325080
+// Scaleform::Render::ComplexMesh::UpdateNode::GetMesh   render_primitive.h:1135
+namespace f4m_142325090 {
+struct Member_142325090
+{
+    uint8_t unk00;
+};
+
+struct Owner_142325090
+{
+    uint8_t unk00[0xA0];
+    Member_142325090 member; // 0xA0
+};
+
+// The owner of the member (the member lives at 0xA0).
+Owner_142325090* ComplexMesh_UpdateNode_GetMesh(Member_142325090* member)
+{
+    return reinterpret_cast<Owner_142325090*>(reinterpret_cast<uint8_t*>(member) - 0xA0);
+}
+}   // namespace f4m_142325090
+
+// @f4 0x142325090
+// Scaleform::Render::VertexPath::GetMesh   render_tessdefs.h:135
+namespace f4m_1423250a0 {
+// Does nothing (an empty override or callback).
+void Render_VertexPath_GetMesh()
+{
+}
+}   // namespace f4m_1423250a0
+
+// @f4 0x1423250a0
+// Scaleform::Render::Renderer2DImpl::GetMeshCacheConfig   renderer2dimpl.cpp:66
+namespace f4m_1423250b0 {
+struct FUN_1423250b0_Data
+{
+    uint64_t unk00;
+    uint8_t  part[8]; // 0x08
+};
+
+class FUN_1423250b0_Source
+{
+public:
+    virtual void Unk000();
+    virtual void Unk001();
+    virtual void Unk002();
+    virtual void Unk003();
+    virtual void Unk004();
+    virtual void Unk005();
+    virtual void Unk006();
+    virtual void Unk007();
+    virtual void Unk008();
+    virtual void Unk009();
+    virtual void Unk00A();
+    virtual void Unk00B();
+    virtual void Unk00C();
+    virtual void Unk00D();
+    virtual void Unk00E();
+    virtual void Unk00F();
+    virtual void Unk010();
+    virtual void Unk011();
+    virtual void Unk012();
+    virtual void Unk013();
+    virtual void Unk014();
+    virtual void Unk015();
+    virtual void Unk016();
+    virtual void Unk017();
+    virtual void Unk018();
+    virtual void Unk019();
+    virtual void Unk01A();
+    virtual void Unk01B();
+    virtual void Unk01C();
+    virtual void Unk01D();
+    virtual void Unk01E();
+    virtual void Unk01F();
+    virtual void Unk020();
+    virtual void Unk021();
+    virtual void Unk022();
+    virtual void Unk023();
+    virtual void Unk024();
+    virtual void Unk025();
+    virtual void Unk026();
+    virtual void Unk027();
+    virtual void Unk028();
+    virtual void Unk029();
+    virtual void Unk02A();
+    virtual void Unk02B();
+    virtual void Unk02C();
+    virtual void Unk02D();
+    virtual void Unk02E();
+    virtual void Unk02F();
+    virtual void Unk030();
+    virtual void Unk031();
+    virtual void Unk032();
+    virtual void Unk033();
+    virtual void Unk034();
+    virtual void Unk035();
+    virtual void Unk036();
+    virtual void Unk037();
+    virtual void Unk038();
+    virtual void Unk039();
+    virtual void Unk03A();
+    virtual void Unk03B();
+    virtual void Unk03C();
+    virtual void Unk03D();    virtual FUN_1423250b0_Data* GetData(); // 0x1f0
+};
+
+// Reasoned: the part (0x08) of the source's (0x50) data, or none.
+struct FUN_1423250b0_Object
+{
+    void* Render_Renderer2DImpl_GetMeshCacheConfig() const;
+
+    uint8_t               unk00[0x50];
+    FUN_1423250b0_Source* source; // 0x50
+};
+
+void* FUN_1423250b0_Object::Render_Renderer2DImpl_GetMeshCacheConfig() const
+{
+    FUN_1423250b0_Data* data = source->GetData();
+    return data ? data->part : NULL;
+}
+}   // namespace f4m_1423250b0
+
+// @f4 0x1423250d0
+// Scaleform::Render::VertexPath::GetMeshCount   render_tessdefs.h:132
+namespace f4m_1423250e0 {
+// Returns zero.
+int Render_VertexPath_GetMeshCount() { return 0; }
+}   // namespace f4m_1423250e0
+
+// @f4 0x1423250e0
+// Scaleform::Render::VertexPath::GetMeshTriangleCount   render_tessdefs.h:134
+namespace f4m_1423250f0 {
+// Returns zero.
+int Render_VertexPath_GetMeshTriangleCount() { return 0; }
+}   // namespace f4m_1423250f0
+
+// @f4 0x1423250f0
+// Scaleform::Render::VertexPath::GetMeshVertexCount   render_tessdefs.h:133
+namespace f4m_142325100 {
+// Returns zero.
+int Render_VertexPath_GetMeshVertexCount() { return 0; }
+}   // namespace f4m_142325100
+
+// @f4 0x142325100
+// Scaleform::Render::TreeCacheRoot::GetThis   render_treecachenode.h:518
+namespace f4m_142325110 {
+// Returns its argument unchanged.
+void* Render_TreeCacheRoot_GetThis(void* object)
+{
+    return object;
+}
+}   // namespace f4m_142325110
+
+// @f4 0x142325110
+// Scaleform::Render::HAL::GetThreadCommandQueue   render_hal.h:700
+namespace f4m_142325120 {
+// Stand-in for the class that owns Render_HAL_GetThreadCommandQueue; its layout is not yet in the
+// shared headers. Only the slot this getter reads is meaningful here.
+class Unk142325120 {
+public:
+    void* unk00;
+    void* unk08;
+    void* unk10;
+    void* unk18;
+    void* unk20;
+    void* unk28;
+    void* unk30;
+    void* unk38;
+    void* unk40;
+    void* unk48;
+    void* unk50;
+    void* unk58;
+    void* unk60;
+    void* unk68;
+    void* unk70;
+    void* unk78;
+
+    void* Render_HAL_GetThreadCommandQueue();
+};
+
+// Returns the pointer stored at offset 0x78.
+void* Unk142325120::Render_HAL_GetThreadCommandQueue()
+{
+    return unk78;
+}
+}   // namespace f4m_142325120
+
+// @f4 0x142325120
+// Scaleform::Render::VertexPath::GetTrianglesI16   render_tessdefs.h:137
+namespace f4m_142325130 {
+// Does nothing (an empty override or callback).
+void Render_VertexPath_GetTrianglesI16()
+{
+}
+}   // namespace f4m_142325130
+
+// @f4 0x142325130
+// Scaleform::Render::VertexPath::GetVertexCount   render_tessdefs.h:131
+namespace f4m_142325140 {
+// Returns zero.
+int Render_VertexPath_GetVertexCount() { return 0; }
+}   // namespace f4m_142325140
+
+// @f4 0x142325140
+// Scaleform::Render::VertexPath::GetVertices   render_tessdefs.h:136
+namespace f4m_142325150 {
+// Returns zero.
+int Render_VertexPath_GetVertices() { return 0; }
+}   // namespace f4m_142325150
+
+// @f4 0x142325150
+// Scaleform::Render::TreeRoot::NodeData::HasViewport   render_treenode.h:586
+namespace f4m_142325160 {
+struct TargetStruct
+{
+    uint8_t unk00[0xa0];
+    uint32_t unk0a0;
+    uint32_t unk0a4;
+};
+
+extern "C" bool TreeRoot_NodeData_HasViewport(TargetStruct* self)
+{
+    if (self->unk0a0 != 0 && self->unk0a4 != 0)
+    {
+        return true;
+    }
+
+    return false;
+}
+}   // namespace f4m_142325160
+
+// @f4 0x142325170
+// Scaleform::Render::Rect<int>::IntersectRect   render_types2d.h:754
+namespace f4m_142325180 {
+uint8_t Render_Rect_IntersectRect(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+{
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg3 + 0x4);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
+    if (!(static_cast<int32_t>(value2) < static_cast<int32_t>(value1))) {
+        const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0x4);
+        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arg3 + 0xc);
+        if (!(static_cast<int32_t>(value4) < static_cast<int32_t>(value3))) {
+            const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg1);
+            const uint32_t value6 = *reinterpret_cast<const uint32_t*>(arg3 + 0x8);
+            if (!(static_cast<int32_t>(value6) < static_cast<int32_t>(value5))) {
+                const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arg3);
+                const uint32_t value8 = *reinterpret_cast<const uint32_t*>(arg1 + 0x8);
+                if (!(static_cast<int32_t>(value8) < static_cast<int32_t>(value7))) {
+                    *reinterpret_cast<uint32_t*>(arg2) = (static_cast<int32_t>(value5) > static_cast<int32_t>(value7)) ? value5 : value7;
+                    const uint32_t value10 = *reinterpret_cast<const uint32_t*>(arg1 + 0x8);
+                    const uint32_t value11 = *reinterpret_cast<const uint32_t*>(arg3 + 0x8);
+                    const uint32_t value12 = *reinterpret_cast<const uint32_t*>(arg3 + 0x8);
+                    *reinterpret_cast<uint32_t*>(arg2 + 0x8) = (static_cast<int32_t>(value10) > static_cast<int32_t>(value11)) ? value12 : value10;
+                    const uint32_t value14 = *reinterpret_cast<const uint32_t*>(arg3 + 0x4);
+                    const uint32_t value15 = *reinterpret_cast<const uint32_t*>(arg1 + 0x4);
+                    const uint32_t value16 = *reinterpret_cast<const uint32_t*>(arg1 + 0x4);
+                    *reinterpret_cast<uint32_t*>(arg2 + 0x4) = (static_cast<int32_t>(value15) > static_cast<int32_t>(value14)) ? value16 : value14;
+                    const uint32_t value18 = *reinterpret_cast<const uint32_t*>(arg3 + 0xc);
+                    const uint32_t value19 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
+                    *reinterpret_cast<uint32_t*>(arg2 + 0xc) = (static_cast<int32_t>(value19) > static_cast<int32_t>(value18)) ? value18 : value19;
+                    return 1;
+                }
+                return 0;
+            }
+            return 0;
+        }
+        return 0;
+    }
+    return 0;
+}
+}   // namespace f4m_142325180
+
+// @f4 0x142325230
+// Scaleform::Render::TreeCacheNode::IsMaskNode   render_treecachenode.h:271
+namespace f4m_142325240 {
+// An object with packed flags at +0x4a.  src: reasoned name
+struct Flags {
+    char unknown000[0x4a];
+    uint16_t bits;
+
+    uint32_t Render_TreeCacheNode_IsMaskNode() const;
+};
+
+// The 1-bit field at bit 5.
+uint32_t Flags::Render_TreeCacheNode_IsMaskNode() const
+{
+    return (bits >> 5) & 1;
+}
+}   // namespace f4m_142325240
+
+// @f4 0x142325250
+// Scaleform::Render::Viewport::IsValid   render_viewport.h:127
+namespace f4m_142325260 {
+// Reasoned: whether both words are nonzero.
+struct FUN_142325260_Pair
+{
+    bool Render_Viewport_IsValid() const;
+
+    uint32_t first;  // 0x00
+    uint32_t second; // 0x04
+};
+
+bool FUN_142325260_Pair::Render_Viewport_IsValid() const
+{
+    if (first && second)
+        return true;
+    return false;
+}
+}   // namespace f4m_142325260
+
+// @f4 0x142325270
+// Scaleform::Render::Renderer2DImpl::OnHALEvent   renderer2dimpl.cpp:401
+namespace f4m_142325280 {
+struct Widget_142325280 {
+    char pad0[0x18];
+    void* field18;
+    char pad1[0xce8 - 0x20];
+    char block[0xb0];
+    void* ref_d98;
+    void* ref_da0;
+};
+
+extern void Render_GlyphCache_Initialize(void*, void*, void*);
+extern void Render_GlyphCache_Destroy(void*);
+extern void ContextImpl_RenderNotify_ReleaseAllContextData(void*);
+extern void Render_MeshKeyManager_DestroyAllKeys(void*);
+
+void Render_Renderer2DImpl_OnHALEvent(Widget_142325280* self, int mode) {
+    switch (mode) {
+    case 0:
+    case 3:
+        Render_GlyphCache_Initialize(self->ref_da0, self->field18, self->block);
+        break;
+    case 1:
+        ContextImpl_RenderNotify_ReleaseAllContextData((char*)self - 0x38);
+        Render_MeshKeyManager_DestroyAllKeys(self->ref_d98);
+        Render_GlyphCache_Destroy(self->ref_da0);
+        break;
+    case 2:
+        Render_GlyphCache_Destroy(self->ref_da0);
+        break;
+    }
+}
+}   // namespace f4m_142325280
+
+// @f4 0x1423253f0
+// Scaleform::Render::Renderer2DImpl::SetGlyphCacheParam   renderer2dimpl.cpp:115
+namespace f4m_142325400 {
+class DispatchInterface142325400_8d {
+public:
+    virtual void ReservedSlot0() = 0;
+    virtual void ReservedSlot1() = 0;
+    virtual void ReservedSlot2() = 0;
+    virtual void ReservedSlot3() = 0;
+    virtual uint64_t Invoke() = 0;
+};
+uint64_t Render_GlyphCache_Initialize(uint64_t, uint64_t, uint64_t);
+
+uint64_t Render_Renderer2DImpl_SetGlyphCacheParam(uint64_t arg1, uint64_t arg2)
+{
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
+    *reinterpret_cast<uint32_t*>(arg1 + 0xde0) = value1;
+    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg2 + 0x4);
+    *reinterpret_cast<uint32_t*>(arg1 + 0xde4) = value3;
+    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg2 + 0x8);
+    *reinterpret_cast<uint32_t*>(arg1 + 0xde8) = value5;
+    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arg2 + 0xc);
+    *reinterpret_cast<uint32_t*>(arg1 + 0xdec) = value7;
+    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(arg2 + 0x10);
+    *reinterpret_cast<uint32_t*>(arg1 + 0xdf0) = value9;
+    const uint32_t value11 = *reinterpret_cast<const uint32_t*>(arg2 + 0x14);
+    *reinterpret_cast<uint32_t*>(arg1 + 0xdf4) = value11;
+    const uint32_t value13 = *reinterpret_cast<const uint32_t*>(arg2 + 0x18);
+    *reinterpret_cast<uint32_t*>(arg1 + 0xdf8) = value13;
+    const uint32_t value15 = *reinterpret_cast<const uint32_t*>(arg2 + 0x1c);
+    *reinterpret_cast<uint32_t*>(arg1 + 0xdfc) = value15;
+    const uint32_t value17 = *reinterpret_cast<const uint32_t*>(arg2 + 0x20);
+    *reinterpret_cast<uint32_t*>(arg1 + 0xe00) = value17;
+    const uint32_t value19 = *reinterpret_cast<const uint32_t*>(arg2 + 0x24);
+    *reinterpret_cast<uint32_t*>(arg1 + 0xe04) = value19;
+    const uint32_t value21 = *reinterpret_cast<const uint32_t*>(arg2 + 0x28);
+    *reinterpret_cast<uint32_t*>(arg1 + 0xe08) = value21;
+    const uint32_t value23 = *reinterpret_cast<const uint32_t*>(arg2 + 0x2c);
+    *reinterpret_cast<uint32_t*>(arg1 + 0xe0c) = value23;
+    const uint32_t value25 = *reinterpret_cast<const uint32_t*>(arg2 + 0x30);
+    *reinterpret_cast<uint32_t*>(arg1 + 0xe10) = value25;
+    const uint32_t value27 = *reinterpret_cast<const uint32_t*>(arg2 + 0x34);
+    *reinterpret_cast<uint32_t*>(arg1 + 0xe14) = value27;
+    const uint64_t value29 = *reinterpret_cast<const uint64_t*>(arg1 + 0x50);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface142325400_8d*>(value29)->Invoke();
+    if (static_cast<uint8_t>(callResult1) == 0) {
+        return callResult1;
+    }
+    const uint64_t value32 = *reinterpret_cast<const uint64_t*>(arg1 + 0x50);
+    const uint64_t value33 = *reinterpret_cast<const uint64_t*>(arg1 + 0xdd8);
+    return Render_GlyphCache_Initialize(value33, value32, arg1 + 0xd20);
+}
+}   // namespace f4m_142325400
+
+// @f4 0x142325510
+// Scaleform::Render::VertexPath::StretchTo   render_tessdefs.h:129
+namespace f4m_142325520 {
+struct Arg1;
+
+#pragma pack(push, 1)
+struct Arg1
+{
+	unsigned __int64 u0;
+	unsigned __int64 u8;
+	unsigned int u10;
+	unsigned __int64 u14;
+	unsigned int u1c;
+};
+#pragma pack(pop)
+
+
+
+Arg1* Render_VertexPath_StretchTo(void*, Arg1* apArg1)
+{
+	apArg1->u0 = 0x3f800000;
+	apArg1->u14 = 0x3f800000;
+	apArg1->u8 = 0;
+	apArg1->u10 = 0;
+	apArg1->u1c = 0;
+	return apArg1;
+}
+}   // namespace f4m_142325520
+
+// @f4 0x142325530
+// Scaleform::Render::VertexPath::Transform   render_tessdefs.h:128
+namespace f4m_142325540 {
+// Does nothing (an empty override or callback).
+void Render_VertexPath_Transform()
+{
+}
+}   // namespace f4m_142325540
+
+// @f4 0x142325540
+// Scaleform::Render::Renderer2DImpl::UpdateComplexMeshes   renderer2dimpl.cpp:433
+namespace f4m_142325550 {
+// Win32 critical section (40 bytes on x64).
+struct _RTL_CRITICAL_SECTION
+{
+    void*    DebugInfo;
+    int32_t  LockCount;
+    int32_t  RecursionCount;
+    void*    OwningThread;
+    void*    LockSemaphore;
+    uint64_t SpinCount;
+};
+typedef _RTL_CRITICAL_SECTION CRITICAL_SECTION;
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION* section) throw();
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION* section) throw();
+
+// Intrusive doubly linked list node (Scaleform style: prev, next).
+struct ListNode
+{
+    ListNode* pPrev;  // 00
+    ListNode* pNext;  // 08
+};
+
+// Scaleform-style lock: a critical section with a scoped locker.
+class Lock
+{
+public:
+    class Locker
+    {
+    public:
+        Locker(Lock* lock) : pLock(lock) { EnterCriticalSection(&pLock->cs); }
+        ~Locker() { LeaveCriticalSection(&pLock->cs); }
+
+        Lock* pLock;
+    };
+
+    CRITICAL_SECTION cs;  // 00
+};
+
+struct SharedLock
+{
+    void*    pVtable;  // 00
+    uint64_t uiOwner;  // 08
+    Lock     lock;     // 10
+};
+
+struct ListedItem;
+void Render_ComplexMesh_updateFills(ListedItem* item) throw();
+
+struct ListedItem
+{
+    char     header[0xa0];
+    ListNode node;  // A0
+};
+
+struct ItemOwner
+{
+    char        header[0xdd0];
+    SharedLock* pLock;   // DD0
+    char        gap[0x40];
+    ListNode    items;   // E18
+};
+
+void Render_Renderer2DImpl_UpdateComplexMeshes(ItemOwner* owner)
+{
+    Lock::Locker guard(&owner->pLock->lock);
+    for (ListNode* node = owner->items.pNext; node != &owner->items; node = node->pNext) {
+        Render_ComplexMesh_updateFills((ListedItem*)((char*)node - 0xa0));
+    }
+}
+}   // namespace f4m_142325550
+
+// @f4 0x142b24620
+// `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   sf_array.h:61
+namespace f4m_142b24630 {
+// A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
+struct NiMatrix3 {
+    float entry[3][4];
+};
+
+extern NiMatrix3 Render_Matrix3x4_Identity;
+
+// Sets the global matrix to identity.
+void init_Identity()
+{
+    memset(&Render_Matrix3x4_Identity, 0, sizeof(Render_Matrix3x4_Identity));
+    Render_Matrix3x4_Identity.entry[0][0] = 1.0f;
+    Render_Matrix3x4_Identity.entry[1][1] = 1.0f;
+    Render_Matrix3x4_Identity.entry[2][2] = 1.0f;
+}
+}   // namespace f4m_142b24630

@@ -1,5 +1,21 @@
 {
-"1": {
+"2": {
+"?init_ISQRT_ADDITIVE_CONSTANT@f4m_142af4020@@YAXXZ": "`dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''",
+"?init_ISQRT_FACTOR@f4m_142af4040@@YAXXZ": "`dynamic initializer for 'ISQRT_FACTOR''",
+"DAT_142c5d278": "__real@bf000000",
+"DAT_142d055b0": "__real@3f758559",
+"DAT_142d055b4": "__real@3f800a31",
+"ISQRT_ADDITIVE_CONSTANT_f": "ISQRT_ADDITIVE_CONSTANT",
+"ISQRT_FACTOR_f": "ISQRT_FACTOR"
+},
+"3": {
+"?ComputeInitialPositionAndVelocity@NiPSysVolumeEmitter@f4m_141c7f960@@UEAAXAEAVNiPoint3@@0@Z": "?ComputeInitialPositionAndVelocity@NiPSysVolumeEmitter@@UEAAXAEAVNiPoint3@@0@Z",
+"?DirectX_g_XMIdentityR3@f4m_141c7f960@@3QBMB": "?g_XMIdentityR3@DirectX@@3UXMVECTORF32@1@B",
+"?DirectX_g_XMMask3@f4m_141c7f960@@3T__m128@@B": "?g_XMMask3@DirectX@@3UXMVECTORI32@1@B",
+"?DirectX_g_XMMaskW@f4m_141c7f960@@3T__m128@@B": "?g_XMMaskW@DirectX@@3UXMVECTORI32@1@B",
+"?DirectX_g_XMOne@f4m_141c7f960@@3T__m128@@B": "?g_XMOne@DirectX@@3UXMVECTORF32@1@B"
+},
+"4": {
 "??0NiPSysEmitter@f4m_141c7f840@@IEAA@PEBDIMMMMMMVNiColorA@1@MMMM@Z": "??0NiPSysEmitter@@IEAA@PEBDIMMMMMMVNiColorA@@MMMM@Z",
 "??0NiPSysVolumeEmitter@f4m_141c7f840@@QEAA@PEBDPEAVNiAVObject_141c7f840@1@MMMMMMVNiColorA@1@MMMM@Z": "??0NiPSysVolumeEmitter@@IEAA@PEBDPEAVNiAVObject@@MMMMMMVNiColorA@@MMMM@Z",
 "??_7NiPSysVolumeEmitter@f4m_141c7f840@@6B@": "??_7NiPSysVolumeEmitter@@6B@",
@@ -7,7 +23,6 @@
 "?DAT_142e2d0a8@f4m_141c7f930@@3PAPEAXA": "??_7NiPSysVolumeEmitter@@6B@",
 "?DAT_1438cc980@f4m_141c7fc00@@3UMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_141c7fc00@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?GetRTTI@NiPSysVolumeEmitter@f4m_141c7fc60@@UEBAPEBUNiRTTI@2@XZ": "?GetRTTI@NiPSysVolumeEmitter@@UEBAPEBVNiRTTI@@XZ",
 "?MemoryManager_Deallocate@f4m_141c7fc00@@YAXPEAUMemoryManager@1@PEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_141c7fc00@@YAXPEAUMemoryManager@1@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiPSysEmitter_CopyMembers@f4m_141c7f600@@YAXXZ": "?CopyMembers@NiPSysEmitter@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
@@ -28,28 +43,11 @@
 "?NiPSysVolumeEmitter_RegisterStreamables@f4m_141c7f680@@YAXXZ": "?RegisterStreamables@NiPSysVolumeEmitter@@UEAA_NAEAVNiStream@@@Z",
 "?NiPSysVolumeEmitter_SaveBinary@f4m_141c7f690@@YAXPEAUObject@1@PEAVArg1@1@@Z": "?SaveBinary@NiPSysVolumeEmitter@@UEAAXAEAVNiStream@@@Z",
 "?NiPSysVolumeEmitter_ctor@f4m_141c7f930@@YAPEAUObject@1@PEAU21@@Z": "??0NiPSysVolumeEmitter@@IEAA@XZ",
-"?NiPSysVolumeEmitter_ms_RTTI@f4m_141c7fc60@@3UNiRTTI@1@B": "?ms_RTTI@NiPSysVolumeEmitter@@2VNiRTTI@@B",
 "?NiPSysVolumeEmitter_ms_RTTI@f4m_142af4000@@3UTypeRegistration@1@A": "?ms_RTTI@NiPSysVolumeEmitter@@2VNiRTTI@@B",
 "?NiPSysVolumeEmitter_scalar_deleting_destructor@ParticleVolumeEmitter@f4m_141c7fc00@@QEAAPEAU12@I@Z": "??_ENiPSysVolumeEmitter@@UEAAPEAXI@Z",
 "?NiRTTI_ctor@f4m_142af4000@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
 "?NiStream_GetObjectFromLinkID@f4m_141c7f640@@YA_K_K@Z": "?GetObjectFromLinkID@NiStream@@QEAAPEAVNiObject@@XZ",
 "?NiStream_ReadLinkID@f4m_141c7f610@@YAXPEAUNiStream@1@@Z": "?ReadLinkID@NiStream@@QEAAXXZ",
 "?init_ms_RTTI@f4m_142af4000@@YAXXZ": "`dynamic initializer for 'NiPSysVolumeEmitter::ms_RTTI''"
-},
-"2": {
-"?init_ISQRT_ADDITIVE_CONSTANT@f4m_142af4020@@YAXXZ": "`dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''",
-"?init_ISQRT_FACTOR@f4m_142af4040@@YAXXZ": "`dynamic initializer for 'ISQRT_FACTOR''",
-"DAT_142c5d278": "__real@bf000000",
-"DAT_142d055b0": "__real@3f758559",
-"DAT_142d055b4": "__real@3f800a31",
-"ISQRT_ADDITIVE_CONSTANT_f": "ISQRT_ADDITIVE_CONSTANT",
-"ISQRT_FACTOR_f": "ISQRT_FACTOR"
-},
-"3": {
-"?ComputeInitialPositionAndVelocity@NiPSysVolumeEmitter@f4m_141c7f960@@UEAAXAEAVNiPoint3@@0@Z": "?ComputeInitialPositionAndVelocity@NiPSysVolumeEmitter@@UEAAXAEAVNiPoint3@@0@Z",
-"?DirectX_g_XMIdentityR3@f4m_141c7f960@@3QBMB": "?g_XMIdentityR3@DirectX@@3UXMVECTORF32@1@B",
-"?DirectX_g_XMMask3@f4m_141c7f960@@3T__m128@@B": "?g_XMMask3@DirectX@@3UXMVECTORI32@1@B",
-"?DirectX_g_XMMaskW@f4m_141c7f960@@3T__m128@@B": "?g_XMMaskW@DirectX@@3UXMVECTORI32@1@B",
-"?DirectX_g_XMOne@f4m_141c7f960@@3T__m128@@B": "?g_XMOne@DirectX@@3UXMVECTORF32@1@B"
 }
 }

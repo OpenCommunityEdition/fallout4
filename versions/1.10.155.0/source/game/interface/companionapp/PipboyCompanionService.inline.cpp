@@ -1,0 +1,51 @@
+// The inline functions and templates of headers that the original's compiler wrote out for PipboyCompanionService.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) PipboyValue;
+class __declspec(dllexport) BSByteBuffer;
+class __declspec(dllexport) PipboyCommandResult;
+
+#include <iosfwd>
+#include <xmemory0>
+#include <xstring>
+#include "bscompanion/bsbytebuffer.h"
+#include "bscompanion/bscompanionconnection.h"
+#include "bscore/bstevent.h"
+#include "bscore/bstsingleton.h"
+#include "game/interface/companionapp/commands/pipboycommandresult.h"
+#include "game/interface/companionapp/pipboycompanionservice.h"
+#include "game/interface/menus/pipboymapmenu.h"
+#include "game/interface/pipboyvalue.h"
+
+template std::basic_string<char, std::char_traits<char>, std::allocator<char>> & std::basic_string<char, std::char_traits<char>, std::allocator<char>>::assign<std::_String_iterator<std::_String_val<std::_Simple_types<char>>>>(std::_String_iterator<std::_String_val<std::_Simple_types<char>>>, std::_String_iterator<std::_String_val<std::_Simple_types<char>>>);
+template std::basic_string<char, std::char_traits<char>, std::allocator<char>> && std::forward<std::basic_string<char, std::char_traits<char>, std::allocator<char>>>(std::basic_string<char, std::char_traits<char>, std::allocator<char>> &);
+template BSTSingletonSDM<PipboyCompanionService, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM<PipboyCompanionService, BSTSingletonSDMOpStaticBuffer>();
+template BSTSingletonSDMBase<BSTSDMTraits<PipboyCompanionService, BSTSingletonSDMOpStaticBuffer<PipboyCompanionService>>>::BSTSingletonSDMBase<BSTSDMTraits<PipboyCompanionService, BSTSingletonSDMOpStaticBuffer<PipboyCompanionService>>>();
+template BSTSingletonSDMOpStaticBuffer<PipboyCompanionService>::BSTSingletonSDMOpStaticBuffer<PipboyCompanionService>();
+template BSTEventSink<LocalMapPostRendered::Event>::~BSTEventSink<LocalMapPostRendered::Event>();
+template BSTEventSink<LocalMapRendered::Event>::~BSTEventSink<LocalMapRendered::Event>();
+template BSTEventSink<OnCompanionDisconnected::Event>::~BSTEventSink<OnCompanionDisconnected::Event>();
+template BSTSingletonSDM<PipboyCompanionService, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM<PipboyCompanionService, BSTSingletonSDMOpStaticBuffer>();
+template BSTSingletonSDMBase<BSTSDMTraits<PipboyCompanionService, BSTSingletonSDMOpStaticBuffer<PipboyCompanionService>>>::~BSTSingletonSDMBase<BSTSDMTraits<PipboyCompanionService, BSTSingletonSDMOpStaticBuffer<PipboyCompanionService>>>();
+template BSTSingletonSDMOpStaticBuffer<PipboyCompanionService>::~BSTSingletonSDMOpStaticBuffer<PipboyCompanionService>();
+template std::basic_string<char, std::char_traits<char>, std::allocator<char>> & std::basic_string<char, std::char_traits<char>, std::allocator<char>>::operator=(std::basic_string<char, std::char_traits<char>, std::allocator<char>> &&);
+template bool std::_String_const_iterator<std::_String_val<std::_Simple_types<char>>>::operator==(std::_String_const_iterator<std::_String_val<std::_Simple_types<char>>> const &) const;
+template __int64 std::_String_const_iterator<std::_String_val<std::_Simple_types<char>>>::operator-(std::_String_const_iterator<std::_String_val<std::_Simple_types<char>>> const &) const;
+template __int64 std::_String_iterator<std::_String_val<std::_Simple_types<char>>>::operator-(std::_String_const_iterator<std::_String_val<std::_Simple_types<char>>> const &) const;
+template PipboyCompanionService * BSTSingletonSDMOpStaticBuffer<PipboyCompanionService>::Create();
+template void BSTSingletonSDMOpStaticBuffer<PipboyCompanionService>::Destroy(PipboyCompanionService *);
+template void BSTSingletonSDM<PipboyCompanionService, BSTSingletonSDMOpStaticBuffer>::InitSDM();
+template void BSTSingletonSDMBase<BSTSDMTraits<PipboyCompanionService, BSTSingletonSDMOpStaticBuffer<PipboyCompanionService>>>::InitSDM();
+template void BSTSingletonSDM<PipboyCompanionService, BSTSingletonSDMOpStaticBuffer>::KillSDM();
+template void BSTSingletonSDMBase<BSTSDMTraits<PipboyCompanionService, BSTSingletonSDMOpStaticBuffer<PipboyCompanionService>>>::KillSDM();
+template void * BSTSingletonSDMOpStaticBuffer<PipboyCompanionService>::QBuffer();
+template bool BSTSingletonSDMBase<BSTSDMTraits<PipboyCompanionService, BSTSingletonSDMOpStaticBuffer<PipboyCompanionService>>>::QInitialized();
+template PipboyCompanionService & BSTSingletonSDM<PipboyCompanionService, BSTSingletonSDMOpStaticBuffer>::QInstance();
+template PipboyCompanionService & BSTSingletonSDMBase<BSTSDMTraits<PipboyCompanionService, BSTSingletonSDMOpStaticBuffer<PipboyCompanionService>>>::QInstance();
+template PipboyCompanionService *& BSTSingletonSDMBase<BSTSDMTraits<PipboyCompanionService, BSTSingletonSDMOpStaticBuffer<PipboyCompanionService>>>::QInstancePtr();
+template void std::basic_string<char, std::char_traits<char>, std::allocator<char>>::_Assign_rv(std::basic_string<char, std::char_traits<char>, std::allocator<char>> &&);
+template void std::_String_const_iterator<std::_String_val<std::_Simple_types<char>>>::_Compat(std::_String_const_iterator<std::_String_val<std::_Simple_types<char>>> const &) const;
+template unsigned __int64 std::basic_string<char, std::char_traits<char>, std::allocator<char>>::_Pdif(std::_String_const_iterator<std::_String_val<std::_Simple_types<char>>>, std::_String_const_iterator<std::_String_val<std::_Simple_types<char>>>);
+template std::_String_iterator<std::_String_val<std::_Simple_types<char>>> std::basic_string<char, std::char_traits<char>, std::allocator<char>>::end();
+template std::basic_string<char, std::char_traits<char>, std::allocator<char>> & std::basic_string<char, std::char_traits<char>, std::allocator<char>>::replace(std::_String_const_iterator<std::_String_val<std::_Simple_types<char>>>, std::_String_const_iterator<std::_String_val<std::_Simple_types<char>>>, std::_String_iterator<std::_String_val<std::_Simple_types<char>>>, std::_String_iterator<std::_String_val<std::_Simple_types<char>>>);
+template std::basic_string<char, std::char_traits<char>, std::allocator<char>> & std::basic_string<char, std::char_traits<char>, std::allocator<char>>::replace(unsigned __int64, unsigned __int64, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, unsigned __int64, unsigned __int64);
+template std::basic_string<char, std::char_traits<char>, std::allocator<char>> & std::basic_string<char, std::char_traits<char>, std::allocator<char>>::replace(unsigned __int64, unsigned __int64, char const *, unsigned __int64);

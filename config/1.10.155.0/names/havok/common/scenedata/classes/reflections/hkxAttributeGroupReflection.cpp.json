@@ -1,7 +1,5 @@
 {
-"1": {
-"??0hkArrayBase_ctor@f4m_141a9b660@@QEAA@XZ": "??0?$hkArrayBase@UhkxAttribute@@@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"??0hkArray_ctor@f4m_141a9b650@@QEAA@XZ": "??0?$hkArray@UhkxAttribute@@UhkContainerHeapAllocator@@@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"2": {
 "?cleanupLoadedObjecthkxAttributeGroup_f@f4m_141a9b640@@YAXXZ": "cleanupLoadedObjecthkxAttributeGroup",
 "?finishLoadedObjecthkxAttributeGroup_f@f4m_141a9b620@@YAXPEAX@Z": "finishLoadedObjecthkxAttributeGroup",
 "?hkClass_ctor@f4m_142aea170@@YAXPEAXPEBDHI_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",

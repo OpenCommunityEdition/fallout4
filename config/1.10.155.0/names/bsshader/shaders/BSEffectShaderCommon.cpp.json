@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?BSEffectShaderMacros_Get@f4m_1428df5b0@@YAPEAUShaderMacro@1@IPEAU21@@Z": "?Get@BSEffectShaderMacros@@YAPEAUShaderMacro@BSGraphics@@IPEAU23@@Z",
 "?BSEffectShaderMacros_GetPixelShaderID@f4m_1428df9a0@@YAII@Z": "?GetPixelShaderID@BSEffectShaderMacros@@YAII@Z",
 "?BSEffectShaderMacros_GetShaderVersion@f4m_1428df9c0@@YAHPEAX@Z": "?GetShaderVersion@BSEffectShaderMacros@@YAIXZ",

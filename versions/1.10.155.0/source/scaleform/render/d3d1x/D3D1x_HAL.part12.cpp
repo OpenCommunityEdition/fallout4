@@ -2,52 +2,6 @@
 #include <math.h>
 #include <string.h>
 
-// @f4 0x142151230
-// Scaleform::Render::RenderTarget::SetInUse   render_buffer.h:201
-namespace f4m_142151240 {
-// Empty stub: returns immediately without touching any state.
-void Render_RenderTarget_SetInUse() {
-}
-}   // namespace f4m_142151240
-
-// @f4 0x142151240
-// Scaleform::Render::Matrix2x4<float>::SetMatrix   render_matrix2x4.h:454
-namespace f4m_142151250 {
-namespace Scaleform { namespace Render {
-
-template <class T>
-class Matrix2x4Data
-{
-public:
-    T M[2][4];
-};
-
-template <class T>
-class Matrix2x4 : public Matrix2x4Data<T>
-{
-public:
-    void SetMatrix(T v0_Sx, T v1_ShX, T v2_Tx, T v3_Shy, T v4_Sy, T v5_Ty);
-};
-
-// src: PC_PDB_2019 0x142151250
-template <class T>
-void Matrix2x4<T>::SetMatrix(T v0_Sx, T v1_ShX, T v2_Tx, T v3_Shy, T v4_Sy, T v5_Ty)
-{
-    this->M[0][0] = v0_Sx;
-    this->M[0][1] = v1_ShX;
-    this->M[0][2] = 0;
-    this->M[0][3] = v2_Tx;
-    this->M[1][0] = v3_Shy;
-    this->M[1][1] = v4_Sy;
-    this->M[1][2] = 0;
-    this->M[1][3] = v5_Ty;
-}
-
-template class Matrix2x4<float>;
-
-}}
-}   // namespace f4m_142151250
-
 // @f4 0x1421513a0
 // Scaleform::Render::ShaderInterfaceBase<Scaleform::Render::D3D1x::Uniform,Scaleform::Render::D3D1x::ShaderPair>::SetMatrix   render_shader.h:229
 namespace f4m_1421513b0 {

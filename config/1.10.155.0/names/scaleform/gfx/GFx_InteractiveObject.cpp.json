@@ -1,5 +1,11 @@
 {
-"1": {
+"2": {
+"?DoMouseDrag@InteractiveObject@GFx@Scaleform@f4m_142204300@@QEAAXI@Z": "?DoMouseDrag@InteractiveObject@GFx@Scaleform@@QEAAXI@Z",
+"?GetDragState@MovieImpl@GFx@Scaleform@f4m_142204300@@QEAAXIPEAVDragState@1234@@Z": "?GetDragState@MovieImpl@GFx@Scaleform@@QEAAXIPEAVDragState@123@@Z",
+"?GetWorldMatrix@DisplayObjectBase@GFx@Scaleform@f4m_142204300@@QEBAXPEAV?$Matrix2x4@M@Render@34@@Z": "?GetWorldMatrix@DisplayObjectBase@GFx@Scaleform@@QEBAXPEAV?$Matrix2x4@M@Render@3@@Z",
+"?SetInverse@?$Matrix2x4@M@Render@Scaleform@f4m_142204300@@QEAAXAEBV1234@@Z": "?SetInverse@?$Matrix2x4@M@Render@Scaleform@@QEAAXAEBV123@@Z"
+},
+"3": {
 "??0DisplayObject@GFx@Scaleform@f4m_142203d50@@QEAA@PEAVASMovieRootBase@123@PEAVInteractiveObject@123@VResourceId@123@@Z": "??0DisplayObject@GFx@Scaleform@@QEAA@PEAVASMovieRootBase@12@PEAVInteractiveObject@12@VResourceId@12@@Z",
 "??0InteractiveObject@GFx@Scaleform@f4m_142203d50@@QEAA@PEAVMovieDefImpl@123@PEAVASMovieRootBase@123@PEAV0123@VResourceId@123@@Z": "??0InteractiveObject@GFx@Scaleform@@QEAA@PEAVMovieDefImpl@12@PEAVASMovieRootBase@12@PEAV012@VResourceId@12@@Z",
 "??1CharacterHandle@GFx@Scaleform@f4m_142203e60@@QEAA@XZ": "??1CharacterHandle@GFx@Scaleform@@QEAA@XZ",
@@ -76,11 +82,5 @@
 "?SetInteractiveObjectFlag@DisplayObjectBase@GFx@Scaleform@f4m_142204ca0@@IEAAXXZ": "?SetInteractiveObjectFlag@DisplayObjectBase@GFx@Scaleform@@IEAAXXZ",
 "?TreeNode_NodeData_ctor@f4m_142204260@@YAX_K0@Z": "??0NodeData@TreeNode@Render@Scaleform@@QEAA@W4EntryType@EntryData@ContextImpl@23@@Z",
 "?init_Identity@f4m_142b1b040@@YAXXZ": "`dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''"
-},
-"2": {
-"?DoMouseDrag@InteractiveObject@GFx@Scaleform@f4m_142204300@@QEAAXI@Z": "?DoMouseDrag@InteractiveObject@GFx@Scaleform@@QEAAXI@Z",
-"?GetDragState@MovieImpl@GFx@Scaleform@f4m_142204300@@QEAAXIPEAVDragState@1234@@Z": "?GetDragState@MovieImpl@GFx@Scaleform@@QEAAXIPEAVDragState@123@@Z",
-"?GetWorldMatrix@DisplayObjectBase@GFx@Scaleform@f4m_142204300@@QEBAXPEAV?$Matrix2x4@M@Render@34@@Z": "?GetWorldMatrix@DisplayObjectBase@GFx@Scaleform@@QEBAXPEAV?$Matrix2x4@M@Render@3@@Z",
-"?SetInverse@?$Matrix2x4@M@Render@Scaleform@f4m_142204300@@QEAAXAEBV1234@@Z": "?SetInverse@?$Matrix2x4@M@Render@Scaleform@@QEAAXAEBV123@@Z"
 }
 }

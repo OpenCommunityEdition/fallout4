@@ -65,19 +65,3 @@ bool EventRegistry::BSLog_FlushBuffer(uint32_t id, bool enable) {
     return BSLog_FlushBufferToFile(id, enable);
 }
 }   // namespace f4m_14131bd70
-
-// @f4 0x142ad3370
-// `dynamic initializer for 'bVMEnableLogging''   bgsgamescriptlogger.cpp:12
-namespace f4m_142ad3380 {
-// src: PC_PDB_2019 0x142ad3380: bVMEnableLogging. One definition, two functions: its dynamic initializer 0x142ad3380 and its atexit
-// destructor 0x142bf7430.
-SettingT<INISettingCollection> bVMEnableLogging("bEnableLogging:Papyrus", false);
-}   // namespace f4m_142ad3380
-
-// @f4 0x142bf7420
-// `dynamic atexit destructor for 'bVMEnableLogging''
-namespace f4m_142bf7430 {
-// src: PC_PDB_2019 0x142ad3380: bVMEnableLogging. One definition, two functions: its dynamic initializer 0x142ad3380 and its atexit
-// destructor 0x142bf7430.
-SettingT<INISettingCollection> bVMEnableLogging("bEnableLogging:Papyrus", false);
-}   // namespace f4m_142bf7430

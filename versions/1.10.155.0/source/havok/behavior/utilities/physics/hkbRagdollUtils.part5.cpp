@@ -1,0 +1,1041 @@
+#include "f4_common.h"
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
+#include <xmmintrin.h>
+#include <windows.h>
+#include <intrin.h>
+
+// @f4 0x1418a7150
+// hkbRagdollUtils::addCharacterPropertyToRagdollRigidBodies   hkbragdollutils.cpp:33
+namespace f4m_1418a7160 {
+// src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
+// target: ?addCharacterPropertyToRagdollRigidBodies@hkbRagdollUtils@@SAXPEAVhkbPhysicsInterface@@PEAVhkbCharacter@@GPEAHH@Z
+// unit:   -Zi -W4 -WX- -Ox -Ob1 -Oi -Ot -GF -Gm- -MD -GS- -fp:fast -Zc:wchar_t -Zc:forScope -GR -YuBehavior/Utilities/hkbUtilities.h -Gd -TP
+// source: Havok/Behavior/Utilities/Physics/hkbRagdollUtils.cpp (submit form: comments, line map and layout checks left out; full header: hklayout.h)
+template<class T0> class hkBitFieldBase;
+template<class T0> struct hkBitFieldStorage;
+template<class T0, class T1> class hkCachedHashMap;
+template<class T0> class hkQueue;
+template<class T0, class T1> class hkStorageStringMap;
+template<class T0, class T1> class hkStringMap;
+class hkBitField;
+class hkCriticalSection;
+class hkPseudoRandomGenerator;
+struct hkStringMapOperations;
+class hkaBoneAttachment;
+class hkaMirroredSkeleton;
+class hkaRaycastInterface;
+class hkaSkeleton;
+class hkaSkeletonMapper;
+class hkbAnimationBindingSet;
+class hkbAnimationBindingWithTriggers;
+class hkbAssetBundle;
+class hkbAssetLoader;
+class hkbAttachmentManager;
+class hkbBehaviorGraph;
+class hkbBehaviorGraphData;
+class hkbBindable;
+class hkbCharacter;
+class hkbCharacterController;
+class hkbCharacterControllerDriver;
+class hkbCharacterData;
+class hkbCharacterSetup;
+class hkbDockingDriver;
+class hkbDockingTarget;
+class hkbEvent;
+class hkbEventBase;
+class hkbEventPayload;
+class hkbEventQueue;
+class hkbFootIkDriver;
+class hkbGenerateNodesJob;
+class hkbGenerator;
+class hkbGeneratorOutput;
+class hkbGeneratorPartitionInfo;
+class hkbGeneratorSyncInfo;
+class hkbHandIkDriver;
+class hkbNode;
+struct hkbNodeInfo;
+struct hkbNodePartitionInfo;
+class hkbPhysicsInterface;
+class hkbProjectAssetManager;
+class hkbProjectData;
+class hkbProjectStringData;
+class hkbRagdollController;
+class hkbRagdollDriver;
+class hkbRagdollInterface;
+class hkbRagdollUtils;
+class hkbSceneModifier;
+class hkbScriptAssetLoader;
+class hkbSharedEventQueue;
+class hkbSpatialQueryInterface;
+class hkbStateListener;
+class hkbStateMachine;
+class hkbSymbolIdMap;
+class hkbSymbolLinker;
+class hkbTransitionEffect;
+class hkbUnloadedAnimationListener;
+class hkbVariableBindingSet;
+class hkbVariableValueSet;
+class hkbWorld;
+struct hkbWorldEnums;
+struct hkbWorldFromModelModeData;
+class hkbWorldListener;
+enum hkbNodeType {};
+class hkbRagdollUtils
+{
+public:
+	static void addCharacterPropertyToRagdollRigidBodies(hkbPhysicsInterface * physicsInterface, hkbCharacter * character, unsigned short propertyKey, int * rigidBodyIndices, int numRigidBodyIndices);
+};
+class hkaRaycastInterface
+{
+public:
+	virtual ~hkaRaycastInterface();
+};
+class hkbSpatialQueryInterface : public hkaRaycastInterface
+{
+public:
+};
+class hkbPhysicsInterface : public hkReferencedObject, public hkbSpatialQueryInterface
+{
+public:
+	virtual void createRagdollInterface();   // slot 4 (name from the exe vtable + PDB; signature not needed here)
+	virtual void createCharacterController();   // slot 5 (name from the exe vtable + PDB; signature not needed here)
+	virtual void createRagdollController();   // slot 6 (name from the exe vtable + PDB; signature not needed here)
+	virtual void isRigidBodyInWorld();   // slot 7 (name from the exe vtable + PDB; signature not needed here)
+	virtual void isCollisionEnabled();   // slot 8 (name from the exe vtable + PDB; signature not needed here)
+	virtual void getGravity();   // slot 9 (name from the exe vtable + PDB; signature not needed here)
+	virtual void step();   // slot 10 (name from the exe vtable + PDB; signature not needed here)
+	virtual void endFrame();   // slot 11 (name from the exe vtable + PDB; signature not needed here)
+	virtual void getRigidBodyCenterOfMassImpl();   // slot 12 (name from the exe vtable + PDB; signature not needed here)
+	virtual void setRigidBodyTransformImpl();   // slot 13 (name from the exe vtable + PDB; signature not needed here)
+	virtual void getRigidBodyTransformImpl();   // slot 14 (name from the exe vtable + PDB; signature not needed here)
+	virtual void getRigidBodyFutureTransformImpl();   // slot 15 (name from the exe vtable + PDB; signature not needed here)
+	virtual void getRigidBodyLocalFrameImpl();   // slot 16 (name from the exe vtable + PDB; signature not needed here)
+	virtual void setRigidBodyLinearVelocityImpl();   // slot 17 (name from the exe vtable + PDB; signature not needed here)
+	virtual void getRigidBodyLinearVelocityImpl();   // slot 18 (name from the exe vtable + PDB; signature not needed here)
+	virtual void setRigidBodyAngularVelocityImpl();   // slot 19 (name from the exe vtable + PDB; signature not needed here)
+	virtual void getRigidBodyAngularVelocityImpl();   // slot 20 (name from the exe vtable + PDB; signature not needed here)
+	virtual void getRigidBodyTypeImpl();   // slot 21 (name from the exe vtable + PDB; signature not needed here)
+	virtual void setRigidBodyTypeImpl();   // slot 22 (name from the exe vtable + PDB; signature not needed here)
+	virtual void getRigidBodyCollisionFilterInfoImpl();   // slot 23 (name from the exe vtable + PDB; signature not needed here)
+	virtual void setRigidBodyCollisionFilterInfoImpl();   // slot 24 (name from the exe vtable + PDB; signature not needed here)
+	virtual void disableRigidBodyCollisionImpl();   // slot 25 (name from the exe vtable + PDB; signature not needed here)
+	virtual void getRigidBodyPropertyImpl();   // slot 26 (name from the exe vtable + PDB; signature not needed here)
+	virtual void setRigidBodyPropertyImpl(hkReferencedObject* rigidBody, unsigned short propertyKey, hkbCharacter* character);   // slot 27, name from hkbnpPhysicsInterface's vtable
+};
+class hkbCharacter : public hkReferencedObject
+{
+public:
+	hkArray<hkbCharacter *,hkContainerHeapAllocator> m_nearbyCharacters;
+	unsigned __int64 m_userData;
+	short m_currentLod;
+	short m_numTracksInLod;
+	hkbGeneratorOutput* m_generatorOutput;
+	hkStringPtr m_name;
+	hkRefPtr<hkbRagdollDriver> m_ragdollDriver;
+	hkRefPtr<hkbRagdollInterface> m_ragdollInterface;
+	hkRefPtr<hkbCharacterControllerDriver> m_characterControllerDriver;
+	hkRefPtr<hkbFootIkDriver> m_footIkDriver;
+	hkRefPtr<hkbHandIkDriver> m_handIkDriver;
+	hkRefPtr<hkbDockingDriver> m_dockingDriver;
+	hkRefPtr<hkReferencedObject> m_aiControlDriver;
+	hkRefPtr<hkbCharacterSetup> m_setup;
+	hkRefPtr<hkbBehaviorGraph> m_behaviorGraph;
+	hkRefPtr<hkbProjectData> m_projectData;
+	hkRefPtr<hkbAnimationBindingSet> m_animationBindingSet;
+	hkbSpatialQueryInterface* m_spatialQueryInterface;
+	hkbWorld* m_world;
+	hkArray<hkaBoneAttachment *,hkContainerHeapAllocator> m_boneAttachments;
+	hkbEventQueue* m_eventQueue;
+	void* m_characterLuaState;
+	hkbProjectAssetManager* m_assetManager;
+	int m_capabilities;
+	int m_effectiveCapabilities;
+};
+class hkLocalFrame;
+class hkaBone;
+class hkaSkeleton : public hkReferencedObject
+{
+public:
+    struct LocalFrameOnBone;
+    struct Partition;
+    // havok/source/animation/animation/rig/hkaskeleton.h:41  (size 0x10)
+    struct LocalFrameOnBone
+    {
+        hkRefPtr<hkLocalFrame> m_localFrame;   // 0x0
+        short m_boneIndex;   // 0x8
+    };
+    // havok/source/animation/animation/rig/hkaskeleton.h:57  (size 0x10)
+    struct Partition
+    {
+        hkStringPtr m_name;   // 0x0
+        short m_startBoneIndex;   // 0x8
+        short m_numBones;   // 0xa
+    };
+    hkStringPtr m_name;   // 0x10
+    hkArray<short,hkContainerHeapAllocator> m_parentIndices;   // 0x18
+    hkArray<hkaBone,hkContainerHeapAllocator> m_bones;   // 0x28
+    hkArray<hkQsTransformf,hkContainerHeapAllocator> m_referencePose;   // 0x38
+    hkArray<float,hkContainerHeapAllocator> m_referenceFloats;   // 0x48
+    hkArray<hkStringPtr,hkContainerHeapAllocator> m_floatSlots;   // 0x58
+    hkArray<hkaSkeleton::LocalFrameOnBone,hkContainerHeapAllocator> m_localFrames;   // 0x68
+    hkArray<hkaSkeleton::Partition,hkContainerHeapAllocator> m_partitions;   // 0x78
+};
+class hkaBone
+{
+public:
+    hkStringPtr m_name;   // 0x0
+    hkBool m_lockTranslation;   // 0x8
+};
+class hkbRagdollInterface : public hkReferencedObject
+{
+public:
+	virtual void isInWorld();   // slot 4 (name from the exe vtable + PDB; signature not needed here)
+	virtual void clone();   // slot 5 (name from the exe vtable + PDB; signature not needed here)
+	virtual void scaleBy();   // slot 6 (name from the exe vtable + PDB; signature not needed here)
+	virtual hkReferencedObject* getRigidBodyOfBone(int boneIndex);
+	virtual void getConstraintOfBone();   // slot 8 (name from the exe vtable + PDB; signature not needed here)
+	virtual void updateConstraints();   // slot 9 (name from the exe vtable + PDB; signature not needed here)
+	virtual const hkaSkeleton* getSkeleton();
+};
+void hkbRagdollUtils::addCharacterPropertyToRagdollRigidBodies(hkbPhysicsInterface * physicsInterface, hkbCharacter * character, unsigned short propertyKey, int * rigidBodyIndices, int numRigidBodyIndices)
+{
+    hkbRagdollInterface* ragdollInterface = character->m_ragdollInterface;
+    if (rigidBodyIndices)
+    {
+        for (int i = 0; i < numRigidBodyIndices; i++)
+        {
+            hkReferencedObject* rigidBody = ragdollInterface->getRigidBodyOfBone(rigidBodyIndices[i]);
+            if (rigidBody)
+            {
+                physicsInterface->setRigidBodyPropertyImpl(rigidBody, propertyKey, character);
+            }
+        }
+    }
+    else
+    {
+        for (int i = 0; i < (short)ragdollInterface->getSkeleton()->m_bones.getSize(); i++)
+        {
+            hkReferencedObject* rigidBody = ragdollInterface->getRigidBodyOfBone(i);
+            if (rigidBody)
+            {
+                physicsInterface->setRigidBodyPropertyImpl(rigidBody, propertyKey, character);
+            }
+        }
+    }
+}
+}   // namespace f4m_1418a7160
+
+// @f4 0x1418a7cf0
+// hkbRagdollUtils::getRigidBodiesInRagdoll   hkbragdollutils.cpp:166
+namespace f4m_1418a7d00 {
+// hkbRagdollUtils::getRigidBodiesInRagdoll
+// src: PC_PDB_2019 0x1418a7d00
+
+class hkReferencedObject;
+
+struct hkbRagdollSkeleton {
+    char  pad00[0x28];
+    hkArray<void*> m_bones;  // 28
+};
+
+class hkbRagdollInterface {
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual hkReferencedObject* getRigidBodyOfBone(int boneIndex) const;  // 38
+    virtual void v08();
+    virtual void v09();
+    virtual const hkbRagdollSkeleton* getSkeleton() const;  // 50
+};
+
+class hkbPhysicsInterface {
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual hkBool isRigidBodyInWorld(hkReferencedObject* rb);              // 38
+    virtual hkBool isCollisionEnabled(unsigned int a, unsigned int b);      // 40
+    virtual void v09();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual unsigned int getCollisionFilterInfo(hkReferencedObject* rb);    // B8
+};
+
+class hkbRagdollUtils {
+public:
+    static void getRigidBodiesInRagdoll(hkbPhysicsInterface* physicsInterface, const hkbRagdollInterface* ragdoll,
+                                        unsigned int filterInfo,
+                                        hkArray<hkReferencedObject*, hkContainerHeapAllocator>& rigidBodies,
+                                        bool onlyInWorld);
+};
+
+void hkbRagdollUtils::getRigidBodiesInRagdoll(hkbPhysicsInterface* physicsInterface, const hkbRagdollInterface* ragdoll,
+                                              unsigned int filterInfo,
+                                              hkArray<hkReferencedObject*, hkContainerHeapAllocator>& rigidBodies,
+                                              bool onlyInWorld)
+{
+    rigidBodies.clear();
+    for (int i = 0; i < hkInt16(ragdoll->getSkeleton()->m_bones.getSize()); i++) {
+        hkReferencedObject* rb = ragdoll->getRigidBodyOfBone(i);
+        if (rb != 0) {
+            if (!onlyInWorld || physicsInterface->isRigidBodyInWorld(rb)) {
+                unsigned int rbInfo = physicsInterface->getCollisionFilterInfo(rb);
+                if (physicsInterface->isCollisionEnabled(filterInfo, rbInfo)) {
+                    rigidBodies.pushBack(rb);
+                }
+            }
+        }
+    }
+}
+}   // namespace f4m_1418a7d00
+
+// @f4 0x1418a7df0
+// hkbRagdollUtils::setPoseAndVelocitiesModelSpace   hkbragdollutils.cpp:203
+#pragma push_macro("g_vectorfConstants")
+#pragma push_macro("hkSse_floatHalf")
+#pragma push_macro("hkSse_floatThree")
+namespace f4m_1418a7e00 {
+#define hkSse_floatHalf hkMath_hkSse_floatHalf
+#define hkSse_floatThree hkMath_hkSse_floatThree
+#define g_vectorfConstants g_vectorfConstants_f
+
+class hkaBone;
+
+class hkaSkeleton
+{
+public:
+    char m_pad0[0x18];
+    hkArray<short> m_parentIndices;
+    hkArray<hkaBone> m_bones;
+};
+
+class hkbPhysicsInterface
+{
+public:
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void slot3();
+    virtual void slot4();
+    virtual void slot5();
+    virtual void slot6();
+    virtual void slot7();
+    virtual void slot8();
+    virtual void slot9();
+    virtual void slot10();
+    virtual void slot11();
+    virtual void slot12();
+    virtual void setRigidBodyTransform(hkReferencedObject* rb, const hkQsTransformf& transform);
+    virtual void slot14();
+    virtual void slot15();
+    virtual void slot16();
+    virtual void setLinearVelocity(hkReferencedObject* rb, const hkVector4f& velocity);
+    virtual void slot18();
+    virtual void setAngularVelocity(hkReferencedObject* rb, const hkVector4f& velocity);
+};
+
+class hkbRagdollInterface
+{
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual hkReferencedObject* getRigidBodyOfBone(int index) const;
+    virtual void v8();
+    virtual void v9();
+    virtual const hkaSkeleton* getSkeleton() const;
+};
+
+class hkbRagdollUtils
+{
+public:
+    static void setPoseAndVelocitiesModelSpace(hkbPhysicsInterface* physicsInterface, hkbRagdollInterface* ragdollInterface,
+                                               const hkQsTransformf* poseModelSpaceA, int poseModelSpaceASize,
+                                               const hkQsTransformf& worldFromModelA, const hkQsTransformf* poseModelSpaceB,
+                                               int poseModelSpaceBSize, const hkQsTransformf& worldFromModelB, hkReal timestep);
+};
+
+// src: PC_PDB_2019 0x1418a7e00
+void hkbRagdollUtils::setPoseAndVelocitiesModelSpace(hkbPhysicsInterface* physicsInterface, hkbRagdollInterface* ragdollInterface,
+                                                     const hkQsTransformf* poseModelSpaceA, int poseModelSpaceASize,
+                                                     const hkQsTransformf& worldFromModelA, const hkQsTransformf* poseModelSpaceB,
+                                                     int poseModelSpaceBSize, const hkQsTransformf& worldFromModelB, hkReal timestep)
+{
+    const hkaSkeleton* skeleton = ragdollInterface->getSkeleton();
+    const int numBones = static_cast<hkInt16>(skeleton->m_bones.getSize());
+    const hkReal invTimestep = 1.0f / timestep;
+    for (int i = 0; i < numBones; i++)
+    {
+        hkReferencedObject* rigidBody = ragdollInterface->getRigidBodyOfBone(i);
+        if (rigidBody)
+        {
+            hkQsTransformf transformA;
+            transformA.setMul(worldFromModelA, poseModelSpaceA[i]);
+            transformA.m_rotation.normalize();
+            hkQsTransformf transformB;
+            transformB.setMul(worldFromModelB, poseModelSpaceB[i]);
+            transformB.m_rotation.normalize();
+            physicsInterface->setRigidBodyTransform(rigidBody, transformB);
+
+            hkVector4f linearVelocity;
+            linearVelocity.setSub(transformB.getTranslation(), transformA.getTranslation());
+            linearVelocity.mul(hkSimdFloat32(invTimestep));
+            physicsInterface->setLinearVelocity(rigidBody, linearVelocity);
+
+            hkQuaternionf quatDif;
+            quatDif.setMulInverse(transformB.getRotation(), transformA.getRotation());
+            quatDif.normalize();
+            hkVector4f angularVelocity;
+            if (!quatDif.hasValidAxis())
+            {
+                angularVelocity.setZero();
+            }
+            else
+            {
+                hkReal angle = quatDif.getAngleSr().getReal();
+                hkReal speed = angle * invTimestep;
+                hkVector4f axis;
+                quatDif.getAxis(axis);
+                angularVelocity.setMul(hkSimdFloat32(speed), axis);
+            }
+            physicsInterface->setAngularVelocity(rigidBody, angularVelocity);
+        }
+    }
+}
+}   // namespace f4m_1418a7e00
+#pragma pop_macro("g_vectorfConstants")
+#pragma pop_macro("hkSse_floatHalf")
+#pragma pop_macro("hkSse_floatThree")
+
+// @f4 0x1418a8350
+// hkbRagdollUtils::getApproxCurrentPoseWorldSpace   hkbragdollutils.cpp:267
+namespace f4m_1418a8360 {
+// src: PC_PDB_2019 0x1418a8360
+void* FUN_GetBones(void*); void hkbRagdollUtils_getApproxCurrentPoseWorldSpaceInternal(void*,void*,int,void*,float);
+void FUN(void* physics, void* ragdoll, void* out, int outSize, float t);
+void FUN(void* physics, void* ragdoll, void* out, int outSize, float t)
+{
+    void** vt=*(void***)ragdoll; void* sk=((void*(*)(void*))vt[10])(ragdoll); short n=*(short*)((char*)sk+0x30);
+    for(int i=0;i<n;i++){ hkbRagdollUtils_getApproxCurrentPoseWorldSpaceInternal(physics,ragdoll,i,(char*)out+i*0x30,t); }
+}
+}   // namespace f4m_1418a8360
+
+// @f4 0x1418a83e0
+// hkbRagdollUtils::driveControllerToPose   hkbragdollutils.cpp:356
+namespace f4m_1418a83f0 {
+struct Target_1418a83f0 {
+    virtual void unk00();
+    virtual void unk08();
+    virtual void unk10();
+    virtual void unk18();
+    virtual void unk20(void* arg, float f);
+    virtual void unk28();
+    virtual void unk30();
+};
+
+struct Source_1418a83f0 {
+    virtual void unk00();
+    virtual void unk08();
+    virtual void unk10();
+    virtual void unk18();
+    virtual void unk20();
+    virtual void unk28();
+    virtual Target_1418a83f0* unk30();
+};
+
+struct Context_1418a83f0 {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+};
+
+void hkbRagdollUtils_driveControllerToPose(Source_1418a83f0* source, void* arg2, void* arg3, Context_1418a83f0* context,
+                   uint8_t flag, uint64_t a6, uint64_t a7, float f, uint64_t a9, uint64_t a10,
+                   uint64_t a11, Target_1418a83f0** out)
+{
+    if (flag)
+        *out = source->unk30();
+
+    if (*out != 0)
+    {
+        context->unk18 = a6;
+        context->unk20 = a9;
+        context->unk28 = a11;
+        (*out)->unk20(context, f);
+    }
+}
+}   // namespace f4m_1418a83f0
+
+// @f4 0x1418a8450
+// hkbRagdollUtils::computeRagdollBoneCenterOfMassFromModelPose   hkbragdollutils.cpp:392
+namespace f4m_1418a8460 {
+class hkReferencedObject
+{
+public:
+    virtual ~hkReferencedObject();
+    uint32_t m_memSizeAndRefCount;
+    uint32_t pad0c;
+};
+
+class hkpRigidBody;
+class hkQsTransformf;
+
+class hkVector4f
+{
+public:
+    void setZero() { m_quad = _mm_setzero_ps(); }
+    void setTransformedPos(const hkQsTransformf& t, const hkVector4f& v);
+
+    __m128 m_quad;
+};
+
+class hkQsTransformf
+{
+public:
+    hkVector4f m_translation;
+    hkVector4f m_rotation;
+    hkVector4f m_scale;
+};
+
+class hkbRagdollInterface : public hkReferencedObject
+{
+public:
+    virtual void vf1(); virtual void vf2(); virtual void vf3();
+    virtual void vf4(); virtual void vf5(); virtual void vf6();
+    virtual hkpRigidBody* getRigidBodyOfBone(int boneIndex);    // 0x38
+};
+
+class hkbPhysicsInterface : public hkReferencedObject
+{
+public:
+    virtual void vf1(); virtual void vf2(); virtual void vf3(); virtual void vf4();
+    virtual void vf5(); virtual void vf6(); virtual void vf7(); virtual void vf8();
+    virtual void vf9(); virtual void vf10(); virtual void vf11();
+    virtual void getRigidBodyCenterOfMass(hkpRigidBody* rigidBody, hkVector4f& com);    // 0x60
+};
+
+class hkbRagdollUtils
+{
+public:
+    static void computeRagdollBoneCenterOfMassFromModelPose(int boneIndex, hkbPhysicsInterface* physicsInterface, const hkbRagdollInterface* ragdollInterface, const hkQsTransformf* modelPose, const hkQsTransformf& worldFromModel, hkVector4f& com);
+};
+
+// src: PC_PDB_2019 0x1418a8460
+void hkbRagdollUtils::computeRagdollBoneCenterOfMassFromModelPose(int boneIndex, hkbPhysicsInterface* physicsInterface, const hkbRagdollInterface* ragdollInterface, const hkQsTransformf* modelPose, const hkQsTransformf& worldFromModel, hkVector4f& com)
+{
+    if (ragdollInterface && physicsInterface)
+    {
+        hkVector4f localCom;
+        hkVector4f modelCom;
+        hkpRigidBody* body = const_cast<hkbRagdollInterface*>(ragdollInterface)->getRigidBodyOfBone(boneIndex);
+        if (!body)
+            localCom.setZero();
+        else
+            physicsInterface->getRigidBodyCenterOfMass(body, localCom);
+        modelCom.setTransformedPos(modelPose[boneIndex], localCom);
+        com.setTransformedPos(worldFromModel, modelCom);
+    }
+    else
+    {
+        com.setZero();
+    }
+}
+}   // namespace f4m_1418a8460
+
+// @f4 0x1418a87e0
+// hkbRagdollUtils::accumulateRagdollBoneCenterOfMassFromModelPose   hkbragdollutils.cpp:513
+namespace f4m_1418a87f0 {
+// src: PC_PDB_2019 0x1418a87f0
+// Havok/Behavior/Utilities/Physics/hkbRagdollUtils.cpp: adds the mass-weighted world-space center of mass of one
+// ragdoll bone's rigid body (placed by the model pose) to the running center-of-mass and mass sums.
+
+class hkQsTransformf;
+typedef void* hkbRigidBodyHandle;
+
+// src: PC_PDB_2019 (hkSimdFloat32)
+class hkSimdFloat32
+{
+public:
+    void setFromFloat(const float& x) { m_real = _mm_set1_ps(x); }
+
+    __m128 m_real;
+};
+
+// src: PC_PDB_2019 (hkVector4f)
+class hkVector4f
+{
+public:
+    void setTransformedPos(const hkQsTransformf& a, const hkVector4f& b);
+    void mul(const hkSimdFloat32& r) { m_quad = _mm_mul_ps(m_quad, r.m_real); }
+    void add(const hkVector4f& a) { m_quad = _mm_add_ps(m_quad, a.m_quad); }
+
+    __m128 m_quad;
+};
+
+// src: PC_PDB_2019 (hkQsTransformf)
+class hkQsTransformf
+{
+public:
+    hkVector4f m_translation;   // 00
+    hkVector4f m_rotation;      // 10 hkQuaternionf
+    hkVector4f m_scale;         // 20
+};
+
+// src: Havok (hkbPropertyValue): an 8-byte property value
+class hkbPropertyValue
+{
+public:
+    hkbPropertyValue() {}
+    float getReal() const
+    {
+        union
+        {
+            unsigned int m_bits;
+            float m_real;
+        } value;
+        value.m_bits = (unsigned int)m_value;
+        return value.m_real;
+    }
+
+    unsigned __int64 m_value;
+};
+
+// src: PC_PDB_2019 (hkbRagdollInterface)
+class hkbRagdollInterface
+{
+public:
+    virtual ~hkbRagdollInterface();
+    virtual void vf08();
+    virtual void vf10();
+    virtual void vf18();
+    virtual void vf20();
+    virtual void vf28();
+    virtual void vf30();
+    virtual hkbRigidBodyHandle getRigidBodyOfBone(int boneIndex) const;   // 38
+};
+
+// src: PC_PDB_2019 (hkbPhysicsInterface)
+class hkbPhysicsInterface
+{
+public:
+    // The property id of a rigid body's mass.
+    enum { MASS_PROPERTY = 0x1403 };
+
+    virtual ~hkbPhysicsInterface();
+    virtual void vf08();
+    virtual void vf10();
+    virtual void vf18();
+    virtual void vf20();
+    virtual void vf28();
+    virtual void vf30();
+    virtual void vf38();
+    virtual void vf40();
+    virtual void vf48();
+    virtual void vf50();
+    virtual void vf58();
+    virtual void getRigidBodyCenterOfMassLocal(hkbRigidBodyHandle body, hkVector4f& centerOfMassOut);    // 60
+    virtual void vf68();
+    virtual void vf70();
+    virtual void vf78();
+    virtual void vf80();
+    virtual void vf88();
+    virtual void vf90();
+    virtual void vf98();
+    virtual void vfa0();
+    virtual void vfa8();
+    virtual void vfb0();
+    virtual void vfb8();
+    virtual void vfc0();
+    virtual void vfc8();
+    virtual hkbPropertyValue getRigidBodyProperty(hkbRigidBodyHandle body, unsigned int propertyId);     // d0
+};
+
+// src: PC_PDB_2019 (hkbRagdollUtils)
+class hkbRagdollUtils
+{
+public:
+    static void accumulateRagdollBoneCenterOfMassFromModelPose(int boneIndex, hkbPhysicsInterface& physicsInterface, const hkbRagdollInterface& ragdollInterface, const hkQsTransformf* modelPose, const hkQsTransformf& worldFromModel, hkVector4f& comAccumulator, float& massAccumulator);
+};
+
+void hkbRagdollUtils::accumulateRagdollBoneCenterOfMassFromModelPose(int boneIndex, hkbPhysicsInterface& physicsInterface, const hkbRagdollInterface& ragdollInterface, const hkQsTransformf* modelPose, const hkQsTransformf& worldFromModel, hkVector4f& comAccumulator, float& massAccumulator)
+{
+    hkbRigidBodyHandle body = ragdollInterface.getRigidBodyOfBone(boneIndex);
+    if (body)
+    {
+        hkbPropertyValue mass = physicsInterface.getRigidBodyProperty(body, hkbPhysicsInterface::MASS_PROPERTY);
+
+        hkVector4f comLocal;
+        physicsInterface.getRigidBodyCenterOfMassLocal(body, comLocal);
+
+        hkVector4f comModel;
+        comModel.setTransformedPos(modelPose[boneIndex], comLocal);
+        hkVector4f comWorld;
+        comWorld.setTransformedPos(worldFromModel, comModel);
+
+        hkSimdFloat32 massSr;
+        massSr.setFromFloat(mass.getReal());
+        comWorld.mul(massSr);
+        comAccumulator.add(comWorld);
+        massAccumulator += mass.getReal();
+    }
+}
+}   // namespace f4m_1418a87f0
+
+// @f4 0x1418a8a50
+// hkbRagdollUtils::getRagdollRigidBodySpeedSum   hkbragdollutils.cpp:614
+#pragma push_macro("hkSse_floatHalf")
+#pragma push_macro("hkSse_floatThree")
+namespace f4m_1418a8a60 {
+#define hkSse_floatThree hkMath_hkSse_floatThree
+#define hkSse_floatHalf hkMath_hkSse_floatHalf
+// src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
+// target: ?getRagdollRigidBodySpeedSum@hkbRagdollUtils@@SAMPEAVhkbPhysicsInterface@@PEBVhkbRagdollInterface@@@Z
+// unit:   -Zi -W4 -WX- -Ox -Ob1 -Oi -Ot -GF -Gm- -MD -GS- -fp:fast -Zc:wchar_t -Zc:forScope -GR -YuBehavior/Utilities/hkbUtilities.h -Gd -TP
+// source: Havok/Behavior/Utilities/Physics/hkbRagdollUtils.cpp (submit form: comments, line map and layout checks left out; full header: hklayout.h)
+class hkaRaycastInterface;
+class hkbPhysicsInterface;
+class hkbRagdollInterface;
+class hkbRagdollUtils;
+class hkbSpatialQueryInterface;
+class hkbRagdollUtils
+{
+public:
+	static float getRagdollRigidBodySpeedSum(hkbPhysicsInterface * physicsInterface, hkbRagdollInterface const * ragdollInterface);
+};
+class hkaRaycastInterface
+{
+public:
+	virtual ~hkaRaycastInterface();
+};
+class hkbSpatialQueryInterface : public hkaRaycastInterface
+{
+public:
+};
+class hkbCharacterSetup;
+class hkRootLevelContainer;
+class hkbCharacterController;
+struct hkbCharacterControllerSetup;
+struct hkbCharacterControllerInstanceSetup;
+class hkbRagdollController;
+struct hkbRagdollControllerSetup;
+struct hkbRagdollControllerInstanceSetup;
+class hkLocalFrame;
+class hkbPhysicsInterface : public hkReferencedObject, public hkbSpatialQueryInterface
+{
+public:
+	virtual hkbRagdollInterface* createRagdollInterface(const hkbCharacterSetup* a, const hkRootLevelContainer& b) const;
+	virtual hkbCharacterController* createCharacterController(const hkbCharacterControllerSetup& a, const hkbCharacterControllerInstanceSetup& b) const;
+	virtual hkbRagdollController* createRagdollController(const hkbRagdollControllerSetup& a, const hkbRagdollControllerInstanceSetup& b) const;
+	virtual hkBool isRigidBodyInWorld(hkReferencedObject* rb) const;
+	virtual hkBool isCollisionEnabled(unsigned int a, unsigned int b) const;
+	virtual void getGravity(hkVector4f& g) const;
+	virtual void step(float dt);
+	virtual void endFrame();
+	virtual void getRigidBodyCenterOfMassImpl(hkReferencedObject* rb, hkVector4f& out) const;
+	virtual void setRigidBodyTransformImpl(hkReferencedObject* rb, const hkQsTransformf& t) const;
+	virtual void getRigidBodyTransformImpl(hkReferencedObject* rb, hkQsTransformf& t) const;
+	virtual void getRigidBodyFutureTransformImpl(hkReferencedObject* rb, float dt, hkQsTransformf& t) const;
+	virtual const hkLocalFrame* getRigidBodyLocalFrameImpl(hkReferencedObject* rb) const;
+	virtual void setRigidBodyLinearVelocityImpl(hkReferencedObject* rb, const hkVector4f& v) const;
+	virtual void getRigidBodyLinearVelocityImpl(hkReferencedObject* rb, hkVector4f& v) const;
+	virtual void setRigidBodyAngularVelocityImpl(hkReferencedObject* rb, const hkVector4f& v) const;
+	virtual void getRigidBodyAngularVelocityImpl(hkReferencedObject* rb, hkVector4f& v) const;
+};
+
+class hkaBone;
+class hkaSkeleton : public hkReferencedObject
+{
+public:
+	hkStringPtr m_name;
+	hkArray<short,hkContainerHeapAllocator> m_parentIndices;
+	hkArray<hkaBone,hkContainerHeapAllocator> m_bones;
+};
+class hkbRagdollInterface : public hkReferencedObject
+{
+public:
+	virtual bool isInWorld() const;
+	virtual hkbRagdollInterface* clone() const;
+	virtual void scaleBy(float f);
+	virtual hkReferencedObject* getRigidBodyOfBone(int boneIndex) const;
+	virtual hkReferencedObject* getConstraintOfBone(int boneIndex) const;
+	virtual void updateConstraints();
+	virtual const hkaSkeleton* getSkeleton() const;
+};
+
+float hkbRagdollUtils::getRagdollRigidBodySpeedSum(hkbPhysicsInterface* physicsInterface, const hkbRagdollInterface* ragdollInterface)
+{
+	if (ragdollInterface == 0 || physicsInterface == 0)
+	{
+		return 0.0f;
+	}
+	float sum = 0.0f;
+	for (int i = 0; i < (short)ragdollInterface->getSkeleton()->m_bones.getSize(); i++)
+	{
+		hkReferencedObject* rb = ragdollInterface->getRigidBodyOfBone(i);
+		if (rb)
+		{
+			hkVector4f angularVelocity;
+			hkVector4f linearVelocity;
+			physicsInterface->getRigidBodyLinearVelocityImpl(rb, linearVelocity);
+			physicsInterface->getRigidBodyAngularVelocityImpl(rb, angularVelocity);
+			hkSimdFloat32 a = angularVelocity.length<3>();
+			hkSimdFloat32 l = linearVelocity.length<3>();
+			l.add(a);
+			sum += l.getReal();
+		}
+	}
+	return sum;
+}
+}   // namespace f4m_1418a8a60
+#pragma pop_macro("hkSse_floatHalf")
+#pragma pop_macro("hkSse_floatThree")
+
+// @f4 0x1418a8c00
+// hkbRagdollUtils::mapAnimationPoseLocalToRagdollPoseModel   hkbragdollutils.cpp:645
+namespace f4m_1418a8c10 {
+struct hkLifoAllocator_1418a8c10;
+void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator_1418a8c10* self, int numBytes);
+void hkLifoAllocator_slowBlockFree(hkLifoAllocator_1418a8c10* self, void* p, int numBytes);
+
+struct hkLifoAllocator_1418a8c10 {
+    void* vtable;
+    void* m_impl;
+    int m_slabSize;
+    char* m_cur;
+    char* m_end;
+    char* m_firstNonLifoEnd;
+
+    void* fastBlockAlloc(int numBytes) {
+        void* result = m_cur;
+        char* nextPtr = m_cur + numBytes;
+        if (numBytes <= m_slabSize && nextPtr <= m_end) {
+            m_cur = nextPtr;
+            return result;
+        }
+        return hkLifoAllocator_allocateFromNewSlab(this, numBytes);
+    }
+    void fastBlockFree(char* p, int numBytes) {
+        int rounded = (numBytes + 15) & ~15;
+        if (numBytes <= m_slabSize && p + rounded == m_cur && m_firstNonLifoEnd != p) {
+            m_cur = p;
+            return;
+        }
+        hkLifoAllocator_slowBlockFree(this, p, rounded);
+    }
+};
+
+extern DWORD hkMemoryRouter_s_memoryRouter;
+
+struct hkQsTransformf_x { char d[0x30]; };
+struct hkaSkeleton_x {
+    char pad0[0x18];
+    const short* parentIndices;
+    char pad1[0x30 - 0x20];
+    int numBones;
+    char pad2[0x38 - 0x34];
+    const hkQsTransformf_x* referencePose;
+};
+struct hkaSkeletonMapper_x {
+    char pad0[0x10];
+    hkaSkeleton_x* skeletonA;
+    hkaSkeleton_x* skeletonB;
+};
+
+void hkaSkeletonUtils_transformLocalPoseToModelPose(int n, const short* parents, const hkQsTransformf_x* local, hkQsTransformf_x* out);
+void hkaSkeletonMapper_mapPose(const hkaSkeletonMapper_x* mapper, const hkQsTransformf_x* a, const hkQsTransformf_x* b, hkQsTransformf_x* out, int constraint);
+
+// src: PC_PDB_2019 0x1418a8c10
+void hkbRagdollUtils_mapAnimationPoseLocalToRagdollPoseModel(const hkQsTransformf_x* animPoseLocal, const hkaSkeletonMapper_x* animToRagdollMapper, hkQsTransformf_x* ragdollPoseModel)
+{
+    const hkaSkeleton_x* skelB = animToRagdollMapper->skeletonB;
+    const hkaSkeleton_x* skelA = animToRagdollMapper->skeletonA;
+    int n = skelA->numBones;
+    hkLifoAllocator_1418a8c10* stack = (hkLifoAllocator_1418a8c10*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    int bytes = (n * (int)sizeof(hkQsTransformf_x) + 127) & ~127;
+    hkQsTransformf_x* tmp = (hkQsTransformf_x*)stack->fastBlockAlloc(bytes);
+    hkaSkeletonUtils_transformLocalPoseToModelPose(skelA->numBones, skelA->parentIndices, animPoseLocal, tmp);
+    hkaSkeletonUtils_transformLocalPoseToModelPose(skelB->numBones, skelB->parentIndices, skelB->referencePose, ragdollPoseModel);
+    hkaSkeletonMapper_mapPose(animToRagdollMapper, tmp, skelB->referencePose, ragdollPoseModel, 2);
+    stack = (hkLifoAllocator_1418a8c10*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    stack->fastBlockFree((char*)tmp, bytes);
+}
+}   // namespace f4m_1418a8c10
+
+// @f4 0x1418a8d20
+// hkbRagdollUtils::getApproxCurrentPoseWorldSpaceInternal   hkbragdollutils.cpp:303
+#pragma push_macro("g_vectorfConstants")
+namespace f4m_1418a8d30 {
+#define g_vectorfConstants g_vectorfConstants_f
+
+class hkaSkeleton
+{
+public:
+    char m_pad0[0x18];
+    hkArray<short> m_parentIndices;
+    char m_pad1[0x38 - 0x28];
+    hkArray<hkQsTransformf> m_referencePose;
+};
+
+class hkaSkeletonUtils
+{
+public:
+    static void getModelSpaceScale(const hkaSkeleton& skeleton, const hkQsTransformf* poseLocal, int boneId, hkVector4f& scaleOut);
+};
+
+class hkbPhysicsInterface
+{
+public:
+    virtual void p0();
+    virtual void p1();
+    virtual void p2();
+    virtual void p3();
+    virtual void p4();
+    virtual void p5();
+    virtual void p6();
+    virtual void p7();
+    virtual void p8();
+    virtual void p9();
+    virtual void p10();
+    virtual void p11();
+    virtual void p12();
+    virtual void p13();
+    virtual void p14();
+    virtual void getRigidBodyFutureTransform(hkReferencedObject* rb, float timestep, hkQsTransformf& futureTransformOut) const;
+};
+
+class hkbRagdollInterface
+{
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual hkReferencedObject* getRigidBodyOfBone(int index) const;
+    virtual void v8();
+    virtual void v9();
+    virtual const hkaSkeleton* getSkeleton() const;
+};
+
+class hkbRagdollUtils
+{
+public:
+protected:
+    static void getApproxCurrentPoseWorldSpaceInternal(hkbPhysicsInterface* physicsInterface, hkbRagdollInterface* ragdollInterface, int i, hkQsTransformf& boneWorldSpaceOut, float timestep);
+};
+
+// src: PC_PDB_2019 0x1418a8d30
+void hkbRagdollUtils::getApproxCurrentPoseWorldSpaceInternal(hkbPhysicsInterface* physicsInterface, hkbRagdollInterface* ragdollInterface, int i, hkQsTransformf& boneWorldSpaceOut, float timestep)
+{
+    const hkaSkeleton* skeleton = ragdollInterface->getSkeleton();
+    hkReferencedObject* rigidBody = ragdollInterface->getRigidBodyOfBone(i);
+    if (rigidBody)
+    {
+        physicsInterface->getRigidBodyFutureTransform(rigidBody, timestep, boneWorldSpaceOut);
+        hkaSkeletonUtils::getModelSpaceScale(*skeleton, skeleton->m_referencePose.begin(), i, boneWorldSpaceOut.m_scale);
+    }
+    else
+    {
+        hkQsTransformf parentWorld;
+        const int parentIndex = skeleton->m_parentIndices[i];
+        if (parentIndex >= 0)
+        {
+            getApproxCurrentPoseWorldSpaceInternal(physicsInterface, ragdollInterface, parentIndex, parentWorld, timestep);
+        }
+        else
+        {
+            parentWorld.setIdentity();
+        }
+        boneWorldSpaceOut.setMul(parentWorld, skeleton->m_referencePose[i]);
+    }
+}
+}   // namespace f4m_1418a8d30
+#pragma pop_macro("g_vectorfConstants")
+
+// @f4 0x1418a9120
+// hkbPhysicsInterface::setRigidBodyProperty   hkbphysicsinterface.h:202
+namespace f4m_1418a9130 {
+class hkReferencedObject;
+
+// The 8-byte value a rigid body property carries.
+union hkSimplePropertyValue
+{
+    void* m_p;
+    uint64_t m_value;
+};
+
+class hkbPhysicsInterface
+{
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void setRigidBodyPropertyImpl(hkReferencedObject* rigidBody, unsigned short key,
+                                          hkSimplePropertyValue value) const;   // vtable slot 27
+
+    void setRigidBodyProperty(hkReferencedObject* rigidBody, unsigned short key, hkSimplePropertyValue value) const;
+
+    uint8_t m_unused08[0x10];   // 0x08
+};
+
+// src: PC_PDB_2019 0x1418a9130
+void hkbPhysicsInterface::setRigidBodyProperty(hkReferencedObject* rigidBody, unsigned short key,
+                                               hkSimplePropertyValue value) const
+{
+    setRigidBodyPropertyImpl(rigidBody, key, value);
+}
+}   // namespace f4m_1418a9130

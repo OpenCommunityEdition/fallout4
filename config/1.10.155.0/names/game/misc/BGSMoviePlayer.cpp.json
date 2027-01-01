@@ -1,5 +1,27 @@
 {
-"1": {
+"2": {
+"??0MoviePlayer@f4m_140d1d310@@QEAA@XZ": "??0MoviePlayer@@QEAA@XZ",
+"??_7BGSMoviePlayer@f4m_140d1d310@@6B@": "??_7BGSMoviePlayer@@6B@",
+"?Allocate@MemoryManager@f4m_140d1d310@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?BSAudioManager_QInstance@f4m_140d1d310@@YAPEAUUnkRenderSettings@1@XZ": "?QInstance@BSAudioManager@@SAAEAV1@XZ",
+"?Create@BGSMoviePlayer@f4m_140d1d310@@SAXXZ": "?Create@BGSMoviePlayer@@SAXXZ",
+"?DAT_1438cc980@f4m_140d1d310@@3VMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_140d1d310@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?Initialize@MoviePlayer@f4m_140d1d310@@QEAAX_N@Z": "?Initialize@MoviePlayer@@QEAAX_N@Z",
+"?UpdateInitState@MemoryManager@f4m_140d1d310@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
+"?pMoviePlayer@f4m_140d1d310@@3PEAVBGSMoviePlayer@1@EA": "?pMoviePlayer@@3PEAVMoviePlayer@@EA"
+},
+"3": {
+"?BGSMoviePlayer_fChancesToPlayAlternateIntro@f4m_142a9e800@@3EA": "?fChancesToPlayAlternateIntro@BGSMoviePlayer@@2V?$SettingT@VINISettingCollection@@@@A",
+"?SettingDestructor_fChancesToPlayAlternateIntro_General@f4m_142a9e800@@YAXXZ": "`dynamic atexit destructor for 'BGSMoviePlayer::fChancesToPlayAlternateIntro''",
+"?SettingT_InitCollection@f4m_142a9e800@@YAXXZ": "?InitCollection@?$SettingT@VINISettingCollection@@@@KAXXZ",
+"?SettingT_pCollection@f4m_142a9e800@@3PEAVSettingCollection@1@EA": "?pCollection@?$SettingT@VINISettingCollection@@@@1PEAVINISettingCollection@@EA",
+"?atexit_f@f4m_142a9e800@@YAHP6AXXZ@Z": "atexit",
+"?etMemContextS@f4m_142a9e800@@3HA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
+"?init_fChancesToPlayAlternateIntro@f4m_142a9e800@@YAHXZ": "`dynamic initializer for 'BGSMoviePlayer::fChancesToPlayAlternateIntro''"
+},
+"4": {
 "?BGSMoviePlayer_Destroy@f4m_140d1d3f0@@YAXXZ": "?Destroy@BGSMoviePlayer@@SAXXZ",
 "?BGSMoviePlayer_GetMainThreadID@f4m_140d1d600@@YAIXZ": "?GetMainThreadID@BGSMoviePlayer@@UEAAIXZ",
 "?BGSMoviePlayer_GetScreenHeight@f4m_140d1d5b0@@YAHXZ": "?GetScreenHeight@BGSMoviePlayer@@UEAAIXZ",
@@ -9,8 +31,6 @@
 "?BGSMoviePlayer_MuteAudio@f4m_140d1d4a0@@YAXXZ": "?MuteAudio@BGSMoviePlayer@@UEAAXXZ",
 "?BGSMoviePlayer_PauseMusic@f4m_140d1d4e0@@YAXXZ": "?PauseMusic@BGSMoviePlayer@@UEAAXXZ",
 "?BGSMoviePlayer_QueueResourceDeletion@f4m_140d1d5d0@@YAXPEAXPEAUBINKTEXTURESET@1@@Z": "?QueueResourceDeletion@BGSMoviePlayer@@UEAAXPEAUBINKTEXTURESET@@@Z",
-"?BGSMoviePlayer_ResumeAudioThread@f4m_140d1d6a0@@YAXPEAVBGSMoviePlayer@1@@Z": "?ResumeAudioThread@BGSMoviePlayer@@UEAAXXZ",
-"?BGSMoviePlayer_SuspendAudioThread@f4m_140d1d6b0@@YAXPEAVBGSMoviePlayer@1@@Z": "?SuspendAudioThread@BGSMoviePlayer@@UEAAXXZ",
 "?BGSMoviePlayer_UnPauseMusic@f4m_140d1d520@@YAXXZ": "?UnPauseMusic@BGSMoviePlayer@@UEAAXXZ",
 "?BGSMoviePlayer_UnlockRenderer@f4m_140d1d580@@YAPEAXXZ": "?UnlockRenderer@BGSMoviePlayer@@UEAAXXZ",
 "?BGSMoviePlayer_UnmuteAudio@f4m_140d1d4c0@@YAXXZ": "?UnmuteAudio@BGSMoviePlayer@@UEAAXXZ",
@@ -44,7 +64,6 @@
 "?MoviePlayer_StopCurrentMovie@f4m_140d1d3f0@@YAXPEAD@Z": "?StopCurrentMovie@MoviePlayer@@QEAAXXZ",
 "?MoviePlayer_dtor@f4m_140d1d470@@YAXPEAX@Z": "??1MoviePlayer@@UEAA@XZ",
 "?MoviePlayer_dtor@f4m_140d1d630@@YAXPEAX@Z": "??1MoviePlayer@@UEAA@XZ",
-"?MovieResource_ctor@Object_140d1d620@f4m_140d1d620@@QEAAPEAU12@PEAXI@Z": "??0MovieResource@@QEAA@PEAUBINKTEXTURESET@@I@Z",
 "?SettingDestructor_fChancesToPlayAlternateIntro_General@f4m_142bd9080@@YAXXZ": "`dynamic atexit destructor for 'BGSMoviePlayer::fChancesToPlayAlternateIntro''",
 "?SettingDestructor_sIntroMovie_General@f4m_142bd90c0@@YAXXZ": "`dynamic atexit destructor for 'BGSMoviePlayer::sIntroMovie''",
 "?SettingDestructor_sIntroSequence_General@f4m_142bd9100@@YAXXZ": "`dynamic atexit destructor for 'BGSMoviePlayer::sIntroSequence''",
@@ -76,31 +95,5 @@
 "SettingT_InitCollection": "?InitCollection@?$SettingT@VINISettingCollection@@@@KAXXZ",
 "SettingT_pCollection": "?pCollection@?$SettingT@VINISettingCollection@@@@1PEAVINISettingCollection@@EA",
 "Setting_dtor": "??1Setting@@UEAA@XZ"
-},
-"2": {
-"??0MoviePlayer@f4m_140d1d310@@QEAA@XZ": "??0MoviePlayer@@QEAA@XZ",
-"??_7BGSMoviePlayer@f4m_140d1d310@@6B@": "??_7BGSMoviePlayer@@6B@",
-"??__EuMovieFadeGameAudioMS@f4m_142a9e930@@YAXXZ": "`dynamic initializer for 'uMovieFadeGameAudioMS''",
-"??__FuMovieFadeGameAudioMS@f4m_142bd9140@@YAXXZ": "`dynamic atexit destructor for 'uMovieFadeGameAudioMS''",
-"?Allocate@MemoryManager@f4m_140d1d310@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?BSAudioManager_QInstance@f4m_140d1d310@@YAPEAUUnkRenderSettings@1@XZ": "?QInstance@BSAudioManager@@SAAEAV1@XZ",
-"?Create@BGSMoviePlayer@f4m_140d1d310@@SAXXZ": "?Create@BGSMoviePlayer@@SAXXZ",
-"?DAT_1438cc980@f4m_140d1d310@@3VMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_140d1d310@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?Initialize@MoviePlayer@f4m_140d1d310@@QEAAX_N@Z": "?Initialize@MoviePlayer@@QEAAX_N@Z",
-"?UpdateInitState@MemoryManager@f4m_140d1d310@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?pMoviePlayer@f4m_140d1d310@@3PEAVBGSMoviePlayer@1@EA": "?pMoviePlayer@@3PEAVMoviePlayer@@EA",
-"?uMovieFadeGameAudioMS@f4m_142a9e930@@3V?$SettingT@VINISettingCollection@@@@A": "?uMovieFadeGameAudioMS@@3V?$SettingT@VINISettingCollection@@@@A",
-"?uMovieFadeGameAudioMS@f4m_142bd9140@@3V?$SettingT@VINISettingCollection@@@@A": "?uMovieFadeGameAudioMS@@3V?$SettingT@VINISettingCollection@@@@A"
-},
-"3": {
-"?BGSMoviePlayer_fChancesToPlayAlternateIntro@f4m_142a9e800@@3EA": "?fChancesToPlayAlternateIntro@BGSMoviePlayer@@2V?$SettingT@VINISettingCollection@@@@A",
-"?SettingDestructor_fChancesToPlayAlternateIntro_General@f4m_142a9e800@@YAXXZ": "`dynamic atexit destructor for 'BGSMoviePlayer::fChancesToPlayAlternateIntro''",
-"?SettingT_InitCollection@f4m_142a9e800@@YAXXZ": "?InitCollection@?$SettingT@VINISettingCollection@@@@KAXXZ",
-"?SettingT_pCollection@f4m_142a9e800@@3PEAVSettingCollection@1@EA": "?pCollection@?$SettingT@VINISettingCollection@@@@1PEAVINISettingCollection@@EA",
-"?atexit_f@f4m_142a9e800@@YAHP6AXXZ@Z": "atexit",
-"?etMemContextS@f4m_142a9e800@@3HA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?init_fChancesToPlayAlternateIntro@f4m_142a9e800@@YAHXZ": "`dynamic initializer for 'BGSMoviePlayer::fChancesToPlayAlternateIntro''"
 }
 }

@@ -1,5 +1,45 @@
 {
-"1": {
+"2": {
+"??1BSTempEffect@f4m_140730ab0@@UEAA@XZ": "??1BSTempEffect@@UEAA@XZ",
+"??1BSTempEffectGeometryDecal@f4m_140730ab0@@UEAA@XZ": "??1BSTempEffectGeometryDecal@@UEAA@XZ",
+"??_7BSTempEffectGeometryDecal@f4m_140730ab0@@6B@": "??_7BSTempEffectGeometryDecal@@6B@",
+"?AddDecal@BGSDecalNode@f4m_140731fc0@@QEAAXPEAVBSTempEffect@2@@Z": "?AddDecal@BGSDecalNode@@QEAAXPEAVBSTempEffect@@@Z",
+"?Attach@BSTempEffectGeometryDecal@f4m_140731fc0@@UEAAXXZ": "?Attach@BSTempEffectGeometryDecal@@UEAAXXZ",
+"?BSFadeNode_FindParentFadeNode@f4m_140730ab0@@YAPEAVBSFadeNode@1@PEAVNiAVObject@1@@Z": "?FindParentFadeNode@BSFadeNode@@SAPEAV1@PEAVNiAVObject@@@Z",
+"?BSResource_EntryDBBaseUtil_ReleaseEntryAction@f4m_140730ab0@@YA_NPEAX@Z": "?ReleaseEntryAction@EntryDBBaseUtil@BSResource@@SA_NPEAUEntryBase@2@@Z",
+"?BSResource_EntryQueue_Push@f4m_140730ab0@@YAXPEAX0@Z": "?Push@?$EntryQueue@V?$Entry@V?$NiPointer@VNiTexture@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@BSResource@@@BSResource@@@BSResource@@QEAAXPEAV?$Entry@V?$NiPointer@VNiTexture@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@BSResource@@@2@@Z",
+"?DAT_1438cc980@f4m_140730ab0@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_140730ab0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?DAT_1458cee98@f4m_140731fc0@@3PEAVProcessLists@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VProcessLists@@U?$BSTSingletonSDMOpStaticBuffer@VProcessLists@@@@@@@@CAAEAPEAVProcessLists@@XZ@4PEAV3@EA",
+"?DAT_1458d0800@f4m_140730ab0@@3PEAV?$EntryDB@UDBTraits@BSTextureDB@f4m_140730ab0@@@BSResource@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@XZ@4PEAV34@EA",
+"?DAT_145b5b6d8@f4m_140731fc0@@3_KA": "?appTimer@@3VBSTimer@@A+0x18",
+"?FindParentFadeNode@BSFadeNode@f4m_140731fc0@@SAPEAV12@PEAVNiAVObject@2@@Z": "?FindParentFadeNode@BSFadeNode@@SAPEAV1@PEAVNiAVObject@@@Z",
+"?MemoryManager_Deallocate@f4m_140730ab0@@YAXPEAVMemoryManager@1@PEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?MemoryManager_UpdateInitState@f4m_140730ab0@@YAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?ProcessLists_AddTempEffect@ProcessLists@f4m_140731fc0@@QEAAXPEAVBSTempEffect@2@@Z": "?AddTempEffect@ProcessLists@@QEAAXPEAVBSTempEffect@@@Z",
+"?SkinningCS@BSTempEffectGeometryDecal@f4m_140730c90@@UEAA_NXZ": "?SkinningCS@BSTempEffectGeometryDecal@@UEAA_NXZ",
+"?Update@NiAVObject@f4m_140731fc0@@QEAAXAEAVNiUpdateData@2@@Z": "?Update@NiAVObject@@QEAAXAEAVNiUpdateData@@@Z",
+"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
+"?etMemContextS@f4m_140730ab0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
+"?etMemContextS@f4m_140730c90@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
+"?etMemContextS@f4m_140731fc0@@3HA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+},
+"3": {
+"?BGSDecalNode_RemoveFromDecalList@@YAXPEAUFadeList@@PEAVFadeController@@@Z": "?RemoveFromDecalList@BGSDecalNode@@QEAAXPEAVBSTempEffect@@@Z",
+"?BSTempEffectGeometryDecal_DetachFromWorld@FadeController@@QEAAXXZ": "?DetachFromWorld@BSTempEffectGeometryDecal@@QEAAXXZ",
+"?BSTempEffectGeometryDecal_Update@FadeController@@QEAA_NXZ": "?Update@BSTempEffectGeometryDecal@@UEAA_NM@Z",
+"?BSTempEffect_Update@FadeController@@QEAA_NXZ": "?Update@BSTempEffect@@UEAA_NM@Z",
+"?DAT_142c48d60@@3MB": "__real@3f800000"
+},
+"5": {
+"??RGeometryDecalLambda_1407334a0@@QEBAXII@Z": "<lambda_984cb5f7ca9e1dc6a90c4fde6fd1366f>::operator()",
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?BSGeometrySegmentData_GetNumSegments@@YAIPEBVBSGeometrySegmentData@@@Z": "?GetNumSegments@BSGeometrySegmentData@@QEBAIXZ",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?FixedStrings_strDecal@@3VBSFixedString@@A": "?strDecal@FixedStrings@@3VBSFixedString@@B",
+"?NiObjectNET_SetName@@YAXPEAVNiObjectNET@@PEBVBSFixedString@@@Z": "?SetName@NiObjectNET@@QEAAXAEBVBSFixedString@@@Z"
+},
+"6": {
 "??$BSLoadGameAVObject@VBSTriShape@f4m_140733920@@@f4m_140733920@@YA_NPEAVBGSLoadGameBuffer@0@AEAV?$NiPointer@VBSTriShape@f4m_140733920@@@0@_N2@Z": "??$BSLoadGameAVObject@VBSTriShape@@@@YA_NPEAVBGSLoadGameBuffer@@AEAV?$NiPointer@VBSTriShape@@@@_N2@Z",
 "??0FileID@BSResource@f4m_140732c30@@QEAA@II@Z": "??0FileID@BSResource@@QEAA@II@Z",
 "??RGeometryDecalLambda_1407334a0@f4m_1407334a0@@QEBAXII@Z": "<lambda_984cb5f7ca9e1dc6a90c4fde6fd1366f>::operator()",
@@ -167,7 +207,6 @@
 "?MemoryManager_UpdateInitState@f4m_140733e10@@YAPEAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?MemoryManager_UpdateInitState@f4m_140733e80@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?MemoryManager_UpdateInitState@f4m_140733ee0@@YAXPEAVMemoryManager@1@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?NiAVObject_SetWorldScale@f4m_140733f80@@YAXPEAXM@Z": "?SetWorldScale@NiAVObject@@QEAAXM@Z",
 "?NiAlignedFree@f4m_140730640@@YAXPEAX@Z": "?_NiAlignedFree@@YAXPEAX@Z",
 "?NiRTTI_ctor@f4m_142a63f60@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
 "?QLoadLevel@NiTexture@f4m_140732900@@SAIXZ": "?QLoadLevel@NiTexture@@SAIXZ",
@@ -234,49 +273,5 @@
 "DAT_1436d8a40": "??_R0?AVNiNode@@@8",
 "DirectX_PackedVector_XMConvertFloatToHalf": "?XMConvertFloatToHalf@PackedVector@DirectX@@YAGM@Z",
 "RTDynamicCast": "__RTDynamicCast"
-},
-"2": {
-"??1BSTempEffect@f4m_140730ab0@@UEAA@XZ": "??1BSTempEffect@@UEAA@XZ",
-"??1BSTempEffectGeometryDecal@f4m_140730ab0@@UEAA@XZ": "??1BSTempEffectGeometryDecal@@UEAA@XZ",
-"??_7BSTempEffectGeometryDecal@f4m_140730ab0@@6B@": "??_7BSTempEffectGeometryDecal@@6B@",
-"??__EbBackgroundInitializeGeometryDecals@f4m_142a63f90@@YAXXZ": "`dynamic initializer for 'bBackgroundInitializeGeometryDecals''",
-"??__FbBackgroundInitializeGeometryDecals@f4m_142bbd430@@YAXXZ": "`dynamic atexit destructor for 'bBackgroundInitializeGeometryDecals''",
-"?AddDecal@BGSDecalNode@f4m_140731fc0@@QEAAXPEAVBSTempEffect@2@@Z": "?AddDecal@BGSDecalNode@@QEAAXPEAVBSTempEffect@@@Z",
-"?Attach@BSTempEffectGeometryDecal@f4m_140731fc0@@UEAAXXZ": "?Attach@BSTempEffectGeometryDecal@@UEAAXXZ",
-"?BSFadeNode_FindParentFadeNode@f4m_140730ab0@@YAPEAVBSFadeNode@1@PEAVNiAVObject@1@@Z": "?FindParentFadeNode@BSFadeNode@@SAPEAV1@PEAVNiAVObject@@@Z",
-"?BSResource_EntryDBBaseUtil_ReleaseEntryAction@f4m_140730ab0@@YA_NPEAX@Z": "?ReleaseEntryAction@EntryDBBaseUtil@BSResource@@SA_NPEAUEntryBase@2@@Z",
-"?BSResource_EntryQueue_Push@f4m_140730ab0@@YAXPEAX0@Z": "?Push@?$EntryQueue@V?$Entry@V?$NiPointer@VNiTexture@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@BSResource@@@BSResource@@@BSResource@@QEAAXPEAV?$Entry@V?$NiPointer@VNiTexture@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@BSResource@@@2@@Z",
-"?DAT_1438cc980@f4m_140730ab0@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_140730ab0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?DAT_1458cee98@f4m_140731fc0@@3PEAVProcessLists@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VProcessLists@@U?$BSTSingletonSDMOpStaticBuffer@VProcessLists@@@@@@@@CAAEAPEAVProcessLists@@XZ@4PEAV3@EA",
-"?DAT_1458d0800@f4m_140730ab0@@3PEAV?$EntryDB@UDBTraits@BSTextureDB@f4m_140730ab0@@@BSResource@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@XZ@4PEAV34@EA",
-"?DAT_145b5b6d8@f4m_140731fc0@@3_KA": "?appTimer@@3VBSTimer@@A+0x18",
-"?FindParentFadeNode@BSFadeNode@f4m_140731fc0@@SAPEAV12@PEAVNiAVObject@2@@Z": "?FindParentFadeNode@BSFadeNode@@SAPEAV1@PEAVNiAVObject@@@Z",
-"?MemoryManager_Deallocate@f4m_140730ab0@@YAXPEAVMemoryManager@1@PEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_UpdateInitState@f4m_140730ab0@@YAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?ProcessLists_AddTempEffect@ProcessLists@f4m_140731fc0@@QEAAXPEAVBSTempEffect@2@@Z": "?AddTempEffect@ProcessLists@@QEAAXPEAVBSTempEffect@@@Z",
-"?SkinningCS@BSTempEffectGeometryDecal@f4m_140730c90@@UEAA_NXZ": "?SkinningCS@BSTempEffectGeometryDecal@@UEAA_NXZ",
-"?Update@NiAVObject@f4m_140731fc0@@QEAAXAEAVNiUpdateData@2@@Z": "?Update@NiAVObject@@QEAAXAEAVNiUpdateData@@@Z",
-"?bBackgroundInitializeGeometryDecals@f4m_142a63f90@@3V?$SettingT@VINISettingCollection@@@@A": "?bBackgroundInitializeGeometryDecals@@3V?$SettingT@VINISettingCollection@@@@A",
-"?bBackgroundInitializeGeometryDecals@f4m_142bbd430@@3V?$SettingT@VINISettingCollection@@@@A": "?bBackgroundInitializeGeometryDecals@@3V?$SettingT@VINISettingCollection@@@@A",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?etMemContextS@f4m_140730ab0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?etMemContextS@f4m_140730c90@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?etMemContextS@f4m_140731fc0@@3HA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
-"3": {
-"?BGSDecalNode_RemoveFromDecalList@@YAXPEAUFadeList@@PEAVFadeController@@@Z": "?RemoveFromDecalList@BGSDecalNode@@QEAAXPEAVBSTempEffect@@@Z",
-"?BSTempEffectGeometryDecal_DetachFromWorld@FadeController@@QEAAXXZ": "?DetachFromWorld@BSTempEffectGeometryDecal@@QEAAXXZ",
-"?BSTempEffectGeometryDecal_Update@FadeController@@QEAA_NXZ": "?Update@BSTempEffectGeometryDecal@@UEAA_NM@Z",
-"?BSTempEffect_Update@FadeController@@QEAA_NXZ": "?Update@BSTempEffect@@UEAA_NM@Z",
-"?DAT_142c48d60@@3MB": "__real@3f800000"
-},
-"5": {
-"??RGeometryDecalLambda_1407334a0@@QEBAXII@Z": "<lambda_984cb5f7ca9e1dc6a90c4fde6fd1366f>::operator()",
-"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?BSGeometrySegmentData_GetNumSegments@@YAIPEBVBSGeometrySegmentData@@@Z": "?GetNumSegments@BSGeometrySegmentData@@QEBAIXZ",
-"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?FixedStrings_strDecal@@3VBSFixedString@@A": "?strDecal@FixedStrings@@3VBSFixedString@@B",
-"?NiObjectNET_SetName@@YAXPEAVNiObjectNET@@PEBVBSFixedString@@@Z": "?SetName@NiObjectNET@@QEAAXAEBVBSFixedString@@@Z"
 }
 }

@@ -794,33 +794,6 @@ template void BSTArray<TESQuest*>::ConditionalRemove<lambda_b6de64c6f5277cb7c9ce
     const lambda_b6de64c6f5277cb7c9ce8fbacc372342& aFunctor, bool abRemoveFast);
 }   // namespace f4m_1407fc050
 
-// @f4 0x1407fc230
-// BSTArray<BGSStoryEvent,BSTArrayHeapAllocator>::ConstructItems<BGSStoryEvent const &>   bstarray.inl:1352
-namespace f4m_1407fc240 {
-struct PackedRecord;
-void BGSStoryEvent_ctor(PackedRecord* record, const PackedRecord* other);
-
-struct PackedRecord {
-    PackedRecord(const PackedRecord& other) { BGSStoryEvent_ctor(this, &other); }
-
-    uint8_t unk00[0x38];
-};
-
-struct PackedRecordArray {
-    PackedRecord* data;
-};
-
-// Copy-constructs count records from value starting at index.
-void BSTArray_ConstructItems(PackedRecordArray* array, uint32_t index, uint32_t count, const PackedRecord* value) {
-    PackedRecord* record = &array->data[index];
-    for (uint32_t i = 0; i < count; ++i, ++record) {
-        if (record) {
-            new (record) PackedRecord(*value);
-        }
-    }
-}
-}   // namespace f4m_1407fc240
-
 // @f4 0x1407fc340
 // BSTArray<TESQuest *,BSTArrayHeapAllocator>::ForEach<BGSStoryTeller::CompleteQuestSceneActionsforReferenceFunctor>   bstarray.h:676
 namespace f4m_1407fc350 {
@@ -919,57 +892,6 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor)
 
 template BSContainer::ForEachResult BSTArray<TESQuest*, BSTArrayHeapAllocator>::ForEach(BGSStoryTeller::CompleteQuestSceneActionsforReferenceFunctor&);
 }   // namespace f4m_1407fc350
-
-// @f4 0x1407fcdb0
-// BSTArray<BGSStoryEvent,BSTArrayHeapAllocator>::Add   bstarray.inl:584
-namespace f4m_1407fcdc0 {
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
-extern const void* DAT_142c4a948[];
-extern const void* DAT_142c496c8[];
-
-// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
-struct ArrayAllocatorFunctor {
-    const void* const* vtable;
-    BSTArrayHeapAllocator* allocator;
-};
-
-// The engine's dynamic array.  src: PC_PDB_2019
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t Add(const T& value);
-};
-
-// src: PC_PDB_2019
-class BGSStoryEvent {
-public:
-    // src: PC_PDB_2019
-    BGSStoryEvent(const BGSStoryEvent& other);
-
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-};
-
-// src: PC_PDB_2019 0x1407fcdc0
-template <>
-uint32_t BSTArray<BGSStoryEvent, BSTArrayHeapAllocator>::Add(const BGSStoryEvent& value)
-{
-    ArrayAllocatorFunctor functor;
-    functor.vtable = DAT_142c4a948;
-    functor.allocator = this;
-    uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BGSStoryEvent));
-    functor.vtable = DAT_142c496c8;
-    if (index != 0xFFFFFFFF) {
-        new (static_cast<BGSStoryEvent*>(data) + index) BGSStoryEvent(value);
-    }
-    return index;
-}
-}   // namespace f4m_1407fcdc0
 
 // @f4 0x1407fd030
 // `anonymous namespace'::GetRunningQuestTopicInfoFunctor::PickRandomTopic   bgsstoryteller.cpp:410

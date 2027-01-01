@@ -1,5 +1,31 @@
 {
-"1": {
+"2": {
+"?IsEqual@f4m_141c7ed40@@YA_NPEAVBSPSysRecycleBoundModifier@1@0@Z": "?IsEqual@BSPSysRecycleBoundModifier@@UEAA_NPEAVNiObject@@@Z",
+"?NiPSysModifier_IsEqual@f4m_141c7ed40@@YA_NPEAVBSPSysRecycleBoundModifier@1@0@Z": "?IsEqual@NiPSysModifier@@UEAA_NPEAVNiObject@@@Z",
+"?init_ISQRT_ADDITIVE_CONSTANT@f4m_142af3fb0@@YAXXZ": "`dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''",
+"?init_ISQRT_FACTOR@f4m_142af3fd0@@YAXXZ": "`dynamic initializer for 'ISQRT_FACTOR''",
+"DAT_142c5d278": "__real@bf000000",
+"DAT_142d055b0": "__real@3f758559",
+"DAT_142d055b4": "__real@3f800a31",
+"ISQRT_ADDITIVE_CONSTANT_f": "ISQRT_ADDITIVE_CONSTANT",
+"ISQRT_FACTOR_f": "ISQRT_FACTOR"
+},
+"3": {
+"??0BSPSysRecycleBoundModifier@f4m_141c7eab0@@QEAA@XZ": "??0BSPSysRecycleBoundModifier@@QEAA@XZ",
+"?Allocate@MemoryManager@f4m_141c7eab0@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?CopyMembers@NiPSysModifier@f4m_141c7eab0@@QEAAXPEAV12@AEAVNiCloningProcess@2@@Z": "?CopyMembers@NiPSysModifier@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
+"?CreateClone@BSPSysRecycleBoundModifier@f4m_141c7eab0@@UEAAPEAVNiObject@2@AEAVNiCloningProcess@2@@Z": "?CreateClone@BSPSysRecycleBoundModifier@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
+"?DAT_1438cc980@f4m_141c7eab0@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_141c7eab0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?UpdateInitState@MemoryManager@f4m_141c7eab0@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?etMemContextS@f4m_141c7eab0@@3W4MEM_CONTEXT@1@A": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+},
+"4": {
+"?DirectX_g_XMIdentityR3@f4m_141c7ef20@@3QBMB": "?g_XMIdentityR3@DirectX@@3UXMVECTORF32@1@B",
+"?DirectX_g_XMOne@f4m_141c7ef20@@3T__m128@@B": "?g_XMOne@DirectX@@3UXMVECTORF32@1@B",
+"?Update@BSPSysRecycleBoundModifier@f4m_141c7ef20@@UEAA_NMPEAVNiPSysData@2@PEAVNiPoint3@@1PEAVNiColorA@2@@Z": "?Update@BSPSysRecycleBoundModifier@@UEAA_NMPEAVNiPSysData@@PEAVNiPoint3@@1PEAVNiColorA@@@Z"
+},
+"5": {
 "?BSFixedString_ctor@f4m_142af3f60@@YAPEAVBSFixedString@1@PEAV21@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
 "?BSFixedString_dtor@f4m_142bfe2c0@@YAXPEAX@Z": "??1BSFixedString@@QEAA@XZ",
 "?BSPSysRecycleBoundModifier_CreateObject@f4m_141c7edc0@@YAPEAUObject141c7ee50@1@XZ": "?CreateObject@BSPSysRecycleBoundModifier@@SAPEAVNiObject@@XZ",
@@ -12,7 +38,6 @@
 "?BSPSysRecycleBoundModifier_ctor@Object141c7ee50@f4m_141c7edc0@@QEAAPEAU12@XZ": "??0BSPSysRecycleBoundModifier@@QEAA@XZ",
 "?BSPSysRecycleBoundModifier_ctor@f4m_141c7ee50@@YAPEAUBSPSysRecycleBoundModifier@1@PEAU21@@Z": "??0BSPSysRecycleBoundModifier@@QEAA@XZ",
 "?BSPSysRecycleBoundModifier_dtor@f4m_141c7eee0@@YAXPEAUObject@1@@Z": "??1BSPSysRecycleBoundModifier@@UEAA@XZ",
-"?BSPSysRecycleBoundModifier_ms_RTTI@f4m_141c7f5f0@@3UNiRTTI@1@B": "?ms_RTTI@BSPSysRecycleBoundModifier@@2VNiRTTI@@B",
 "?BSPSysRecycleBoundModifier_ms_RTTI@f4m_142af3f90@@3UTypeRegistration@1@A": "?ms_RTTI@BSPSysRecycleBoundModifier@@2VNiRTTI@@B",
 "?BSPSysRecycleBoundModifier_scalar_deleting_destructor@f4m_141c7f570@@YAPEAUObject@1@PEAU21@I@Z": "??_EBSPSysRecycleBoundModifier@@UEAAPEAXI@Z",
 "?CreateNS_BSPSysRecycleBoundModifier_Create@f4m_141c7f560@@YAXXZ": "?Create@CreateNS_BSPSysRecycleBoundModifier@@YAPEAVNiObject@@XZ",
@@ -24,7 +49,6 @@
 "?DAT_1438cce00@f4m_141c7f570@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?GenerateCRC@BSCRC32@f4m_141c7f450@@YAXAEAI_KI@Z": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
-"?GetRTTI@BSPSysRecycleBoundModifier@f4m_141c7f5f0@@UEBAPEBUNiRTTI@2@XZ": "?GetRTTI@BSPSysRecycleBoundModifier@@UEBAPEBVNiRTTI@@XZ",
 "?InitializeBSPSysRecycleBoundModifierFixedString@f4m_142af3f60@@YAXXZ": "`dynamic initializer for 'BSPSysRecycleBoundModifier::ModifierTagS''",
 "?MemoryManager_Allocate@MemoryManager@f4m_141c7edc0@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?MemoryManager_UpdateInitState@MemoryManager@f4m_141c7edc0@@QEAAXPEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
@@ -57,31 +81,5 @@
 "NiPSysModifier_RegisterStreamables": "?RegisterStreamables@NiPSysModifier@@UEAA_NAEAVNiStream@@@Z",
 "NiPSysModifier_ctor": "??0NiPSysModifier@@IEAA@AEBVBSFixedString@@I@Z",
 "NiPoint3_ZERO": "?ZERO@NiPoint3@@2V1@B"
-},
-"2": {
-"?IsEqual@f4m_141c7ed40@@YA_NPEAVBSPSysRecycleBoundModifier@1@0@Z": "?IsEqual@BSPSysRecycleBoundModifier@@UEAA_NPEAVNiObject@@@Z",
-"?NiPSysModifier_IsEqual@f4m_141c7ed40@@YA_NPEAVBSPSysRecycleBoundModifier@1@0@Z": "?IsEqual@NiPSysModifier@@UEAA_NPEAVNiObject@@@Z",
-"?init_ISQRT_ADDITIVE_CONSTANT@f4m_142af3fb0@@YAXXZ": "`dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''",
-"?init_ISQRT_FACTOR@f4m_142af3fd0@@YAXXZ": "`dynamic initializer for 'ISQRT_FACTOR''",
-"DAT_142c5d278": "__real@bf000000",
-"DAT_142d055b0": "__real@3f758559",
-"DAT_142d055b4": "__real@3f800a31",
-"ISQRT_ADDITIVE_CONSTANT_f": "ISQRT_ADDITIVE_CONSTANT",
-"ISQRT_FACTOR_f": "ISQRT_FACTOR"
-},
-"3": {
-"??0BSPSysRecycleBoundModifier@f4m_141c7eab0@@QEAA@XZ": "??0BSPSysRecycleBoundModifier@@QEAA@XZ",
-"?Allocate@MemoryManager@f4m_141c7eab0@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?CopyMembers@NiPSysModifier@f4m_141c7eab0@@QEAAXPEAV12@AEAVNiCloningProcess@2@@Z": "?CopyMembers@NiPSysModifier@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
-"?CreateClone@BSPSysRecycleBoundModifier@f4m_141c7eab0@@UEAAPEAVNiObject@2@AEAVNiCloningProcess@2@@Z": "?CreateClone@BSPSysRecycleBoundModifier@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
-"?DAT_1438cc980@f4m_141c7eab0@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141c7eab0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?UpdateInitState@MemoryManager@f4m_141c7eab0@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?etMemContextS@f4m_141c7eab0@@3W4MEM_CONTEXT@1@A": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
-"4": {
-"?DirectX_g_XMIdentityR3@f4m_141c7ef20@@3QBMB": "?g_XMIdentityR3@DirectX@@3UXMVECTORF32@1@B",
-"?DirectX_g_XMOne@f4m_141c7ef20@@3T__m128@@B": "?g_XMOne@DirectX@@3UXMVECTORF32@1@B",
-"?Update@BSPSysRecycleBoundModifier@f4m_141c7ef20@@UEAA_NMPEAVNiPSysData@2@PEAVNiPoint3@@1PEAVNiColorA@2@@Z": "?Update@BSPSysRecycleBoundModifier@@UEAA_NMPEAVNiPSysData@@PEAVNiPoint3@@1PEAVNiColorA@@@Z"
 }
 }

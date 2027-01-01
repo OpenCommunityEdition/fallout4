@@ -1,5 +1,16 @@
 {
-"1": {
+"2": {
+"??_7BGSProcedureBase@f4m_1406c1780@@6B@": "??_7BGSProcedureBase@@6B@",
+"??_7BGSProcedureDone@f4m_1406c1780@@6B@": "??_7BGSProcedureDone@@6B@",
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?BSTArrayBase_ctor@f4m_1406c1780@@YAPEAUBSTArrayBase@@PEAU2@@Z": "??0BSTArrayBase@@QEAA@XZ",
+"?BSTArrayHeapAllocator_ctor@f4m_1406c1780@@YAPEAVBSTArrayHeapAllocator@@PEAV2@@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ",
+"?BSTDerivedCreator_Create@f4m_1406c1780@@YAPEAVBGSProcedureBase@1@XZ": "?Create@?$BSTDerivedCreator@VBGSProcedureDone@@VIProcedure@@@@UEBAPEAVIProcedure@@XZ",
+"?DAT_1438cc980@f4m_1406c1780@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_1406c1780@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?MemoryManager_UpdateInitState@f4m_1406c1780@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
+},
+"3": {
 "??0?$AutoRegisterCreator@VBGSProcedureDone@f4m_1406c1340@@V?$BSTCreateFactoryManager@VBSFixedString@f4m_1406c1340@@VIProcedure@2@$0BAA@@2@@f4m_1406c1340@@QEAA@AEBVBSFixedString@1@@Z": "??0?$AutoRegisterCreator@VBGSProcedureDone@@V?$BSTCreateFactoryManager@VBSFixedString@@VIProcedure@@$0BAA@@@@@QEAA@AEBVBSFixedString@@@Z",
 "??0?$BGSProcedureTyped@VBGSProcedureBase@f4m_1406c13e0@@$1?kProcedureDoneParamTypes@2@3QBUBGSProcedureParamInfo@2@B@f4m_1406c13e0@@QEAA@XZ": "??0?$BGSProcedureTyped@VBGSProcedureBase@@$1?kProcedureDoneParamTypes@@3QBUBGSProcedureParamInfo@@B@@QEAA@XZ",
 "??0BGSProcedureDone@f4m_1406c1470@@QEAA@XZ": "??0BGSProcedureDone@@QEAA@XZ",
@@ -50,8 +61,6 @@
 "?BGSProcedureTyped_QTypeS@f4m_1406c18d0@@YAPEAXXZ": "?QTypeS@?$BGSProcedureTyped@VBGSProcedureBase@@$1?kProcedureDoneParamTypes@@3QBUBGSProcedureParamInfo@@B@@SAAEBVBSFixedString@@XZ",
 "?BGSProcedureTyped_scalar_deleting_destructor@f4m_1406c1620@@YAPEAXPEAXH@Z": "??_E?$BGSProcedureTyped@VBGSProcedureBase@@$1?kProcedureDoneParamTypes@@3QBUBGSProcedureParamInfo@@B@@UEAAPEAXI@Z",
 "?BGSProcessContext_SetNodeSucceeded@f4m_1406c0d60@@YAXPEAUArg1@1@@Z": "?SetNodeSucceeded@BGSProcessContext@@QEAAXXZ",
-"?BGSProcessContext_SetPackageDone@f4m_1406c18e0@@YAXPEAURecord_1406c18e0@1@E@Z": "?SetPackageDone@BGSProcessContext@@QEAAX_N@Z",
-"?BGSProcessParams_SetPackageDone@f4m_1406c18f0@@YAXPEAUTarget@1@E@Z": "?SetPackageDone@BGSProcessParams@@QEAAX_N@Z",
 "?BGSTypedItem_TypeName@f4m_142a57a80@@3_KA": "?TypeName@?$BGSTypedItem@VBGSProcedureDoneExecState@@VIProcedureTreeExecState@@@@1VBSFixedString@@A",
 "?BGSTypedItem_TypeName@f4m_142bb9130@@3DA": "?TypeName@?$BGSTypedItem@VBGSProcedureDoneExecState@@VIProcedureTreeExecState@@@@1VBSFixedString@@A",
 "?BGSTypedItem_TypeName_10@f4m_142a57ba0@@3_KA": "?TypeName@?$BGSTypedItem@VBGSProcedureTreeStackedExecState@@VBGSProcedureTreeOneChildExecState@@@@1VBSFixedString@@A",
@@ -340,16 +349,5 @@
 "TESFile_NextChunk": "?NextChunk@TESFile@@QEAA_NXZ",
 "atexit_f": "atexit",
 "autoRegBGSProcedureDone_f": "autoRegBGSProcedureDone"
-},
-"2": {
-"??_7BGSProcedureBase@f4m_1406c1780@@6B@": "??_7BGSProcedureBase@@6B@",
-"??_7BGSProcedureDone@f4m_1406c1780@@6B@": "??_7BGSProcedureDone@@6B@",
-"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?BSTArrayBase_ctor@f4m_1406c1780@@YAPEAUBSTArrayBase@@PEAU2@@Z": "??0BSTArrayBase@@QEAA@XZ",
-"?BSTArrayHeapAllocator_ctor@f4m_1406c1780@@YAPEAVBSTArrayHeapAllocator@@PEAV2@@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ",
-"?BSTDerivedCreator_Create@f4m_1406c1780@@YAPEAVBGSProcedureBase@1@XZ": "?Create@?$BSTDerivedCreator@VBGSProcedureDone@@VIProcedure@@@@UEBAPEAVIProcedure@@XZ",
-"?DAT_1438cc980@f4m_1406c1780@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_1406c1780@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_UpdateInitState@f4m_1406c1780@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
 }
 }

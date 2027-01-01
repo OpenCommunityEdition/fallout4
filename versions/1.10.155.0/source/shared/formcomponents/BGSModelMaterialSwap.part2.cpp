@@ -70,19 +70,3 @@ void BGSModelMaterialSwap::CopyComponent(BaseFormComponent* apCopyFC)
     }
 }
 }   // namespace f4m_140052f20
-
-// @f4 0x1429a2910
-// `dynamic initializer for 'bRenamePropertiesOnMaterialSwap''   bgsmodelmaterialswap.cpp:78
-namespace f4m_1429a2920 {
-// src: PC_PDB_2019 0x1429a2920: bRenamePropertiesOnMaterialSwap. One definition, two functions: its dynamic initializer 0x1429a2920 and its atexit
-// destructor 0x142b52890.
-SettingT<INISettingCollection> bRenamePropertiesOnMaterialSwap("bRenamePropertiesOnMaterialSwap:General", false);
-}   // namespace f4m_1429a2920
-
-// @f4 0x142b52880
-// `dynamic atexit destructor for 'bRenamePropertiesOnMaterialSwap''
-namespace f4m_142b52890 {
-// src: PC_PDB_2019 0x1429a2920: bRenamePropertiesOnMaterialSwap. One definition, two functions: its dynamic initializer 0x1429a2920 and its atexit
-// destructor 0x142b52890.
-SettingT<INISettingCollection> bRenamePropertiesOnMaterialSwap("bRenamePropertiesOnMaterialSwap:General", false);
-}   // namespace f4m_142b52890

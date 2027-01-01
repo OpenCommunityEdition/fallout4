@@ -1,10 +1,21 @@
 {
-"1": {
+"2": {
+"??0?$hkMultiMap@_K_KU?$hkMultiMapOperations@_K@f4m_141a77390@@UhkContainerHeapAllocator@@@f4m_141a77390@@QEAA@XZ": "??0?$hkMultiMap@_K_KU?$hkMultiMapOperations@_K@@UhkContainerHeapAllocator@@@@QEAA@XZ",
+"??0hkDisplaySerializeIStream@f4m_141a77390@@QEAA@PEAVhkStreamReader@1@@Z": "??0hkDisplaySerializeIStream@@QEAA@PEAVhkStreamReader@@@Z",
+"??0hkDisplaySerializeOStream@f4m_141a77390@@QEAA@PEAVhkStreamWriter@1@@Z": "??0hkDisplaySerializeOStream@@QEAA@PEAVhkStreamWriter@@@Z",
+"??0hkServerDebugDisplayHandler@f4m_141a77390@@QEAA@PEAVhkDisplaySerializeOStream@1@PEAVhkDisplaySerializeIStream@1@@Z": "??0hkServerDebugDisplayHandler@@QEAA@PEAVhkDisplaySerializeOStream@@PEAVhkDisplaySerializeIStream@@@Z",
+"??0hkServerProcessHandler@f4m_141a77390@@QEAA@AEAV?$hkArray@PEAVhkProcessContext@f4m_141a77390@@UhkContainerHeapAllocator@@@@PEAVhkStreamReader@1@PEAVhkStreamWriter@1@@Z": "??0hkServerProcessHandler@@QEAA@AEAV?$hkArray@PEAVhkProcessContext@@UhkContainerHeapAllocator@@@@PEAVhkStreamReader@@PEAVhkStreamWriter@@@Z",
+"??_7hkCommandRouter@f4m_141a77390@@6B@": "??_7hkCommandRouter@@6B@",
+"??_7hkServerProcessHandler@f4m_141a77390@@6BhkProcess@1@@": "??_7hkServerProcessHandler@@6BhkProcess@@@",
+"??_7hkServerProcessHandler@f4m_141a77390@@6BhkProcessHandler@1@@": "??_7hkServerProcessHandler@@6BhkProcessHandler@@@",
+"??_7hkServerProcessHandler@f4m_141a77390@@6BhkReferencedObject@@@": "??_7hkServerProcessHandler@@6BhkReferencedObject@@@",
+"?registerProcess@hkCommandRouter@f4m_141a77390@@QEAAXPEAVhkProcess@2@@Z": "?registerProcess@hkCommandRouter@@QEAAXPEAVhkProcess@@@Z"
+},
+"3": {
 "??1hkMultiMap_hkMultiMap_dtor@f4m_141a780c0@@QEAA@XZ": "??1?$hkMultiMap@_K_KU?$hkMultiMapOperations@_K@@UhkContainerHeapAllocator@@@@QEAA@XZ",
 "??1hkServerProcessHandler@f4m_141a775e0@@UEAA@XZ": "??1hkServerProcessHandler@@UEAA@XZ",
 "??1hkServerProcessHandler@f4m_141a78160@@UEAA@XZ": "??1hkServerProcessHandler@@UEAA@XZ",
 "??2hkDisplaySerializeOStream@f4m_141a77eb0@@SAPEAX_K@Z": "??2hkDisplaySerializeIStream@@SAPEAX_K@Z",
-"??4hkArray_141a77fe0@f4m_141a77fe0@@QEAAAEAU01@AEBU01@@Z": "??4?$hkArray@PEAVhkProcessContext@@UhkContainerHeapAllocator@@@@QEAAAEAV0@AEBV0@@Z",
 "??_7hkBaseObject@f4m_141a780c0@@6B@": "??_7hkBaseObject@@6B@",
 "??_7hkProcess@f4m_141a775e0@@6B@": "??_7hkProcess@@6B@",
 "??_7hkProcessHandler@f4m_141a775e0@@6B@": "??_7hkProcessHandler@@6B@",
@@ -14,8 +25,6 @@
 "?DAT_142c4a7c0@f4m_141a77e70@@3PAEA": "??_7hkBaseObject@@6B@",
 "?DAT_142e00358@f4m_141a77e20@@3PAEA": "??_7hkCommandRouter@@6B@",
 "?DAT_142e00388@f4m_141a78130@@3PEAXEA": "??_7hkProcessHandler@@6B@",
-"?_pushBack@?$hkArrayBase@PEAVhkProcess@f4m_141a781c0@@@f4m_141a781c0@@QEAAXAEAVhkMemoryAllocator@2@AEBQEAVhkProcess@2@@Z": "?_pushBack@?$hkArrayBase@PEAVhkProcess@@@@QEAAXAEAVhkMemoryAllocator@@AEBQEAVhkProcess@@@Z",
-"?_reserveMore@hkArrayUtil@f4m_141a781c0@@SAXAEAVhkMemoryAllocator@2@PEAXH@Z": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
 "?cmds@f4m_141a77750@@3PAEA": "_cmds",
 "?consumeCommand@hkServerProcessHandler@f4m_141a77770@@UEAAXE@Z": "?consumeCommand@hkServerProcessHandler@@UEAAXE@Z",
 "?consumeCommands@hkCommandRouter@f4m_141a77bf0@@QEAA?AVhkBool@2@PEAVhkDisplaySerializeIStream@2@@Z": "?consumeCommands@hkCommandRouter@@QEAA?AVhkBool@@PEAVhkDisplaySerializeIStream@@@Z",
@@ -25,15 +34,11 @@
 "?getProcessTag@hkServerProcessHandler@f4m_141a78320@@UEAAHXZ": "?getProcessTag@hkServerProcessHandler@@UEAAHXZ",
 "?getProcessesByType@hkServerProcessHandler@f4m_141a77b40@@UEAAXHAEAV?$hkArray@PEAVhkProcess@f4m_141a77b40@@UhkContainerHeapAllocator@@@@@Z": "?getProcessesByType@hkServerProcessHandler@@UEAAXHAEAV?$hkArray@PEAVhkProcess@@UhkContainerHeapAllocator@@@@@Z",
 "?hkArrayUtil_reserveMore@f4m_141a77930@@YAXPEAX0I@Z": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
-"?hkArrayUtil_reserveMore@f4m_141a78330@@YAXAEAVhkMemoryAllocator@1@PEAXH@Z": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
-"?hkArray_pushBack@?$hkArray@_K@f4m_141a78330@@QEAAXAEB_K@Z": "?pushBack@?$hkArray@PEAVhkProcess@@UhkContainerHeapAllocator@@@@QEAAXAEBQEAVhkProcess@@@Z",
 "?hkCommandRouter_ctor@f4m_141a77e20@@YAPEAXPEAUObject@1@@Z": "??0hkCommandRouter@@QEAA@XZ",
 "?hkCommandRouter_dtor@f4m_141a77e70@@YAPEAXPEAUObject@1@@Z": "??1hkCommandRouter@@UEAA@XZ",
 "?hkCommandRouter_op_delete@f4m_141a77f40@@YAXPEAUGameObject@1@_K@Z": "??3hkCommandRouter@@SAXPEAX_K@Z",
 "?hkCommandRouter_scalar_deleting_destructor@hkCommandRouter@f4m_141a780c0@@QEAAPEAXI@Z": "??_EhkCommandRouter@@UEAAPEAXI@Z",
-"?hkContainerHeapAllocator_s_alloc@f4m_141a78330@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkDisplaySerializeOStream_op_new@f4m_141a77ee0@@YAX_K@Z": "??2hkDisplaySerializeOStream@@SAPEAX_K@Z",
-"?hkMemoryAllocator_bufAlloc@f4m_141a77d80@@YAPEAXPEAUAllocator_141a77d80@1@PEAI@Z": "??$_bufAlloc@PEAVhkProcessContext@@@hkMemoryAllocator@@QEAAPEAPEAVhkProcessContext@@AEAH@Z",
 "?hkMemoryRouter_s_memoryRouter@f4m_141a77ee0@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkMemoryRouter_s_memoryRouter@f4m_141a77f10@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkMemoryRouter_s_memoryRouter@f4m_141a77f40@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
@@ -75,7 +80,6 @@
 "?registerAllAvailableProcesss@hkServerProcessHandler@f4m_141a77c80@@QEAA?AUhkResult@2@XZ": "?registerAllAvailableProcesss@hkServerProcessHandler@@QEAA?AUhkResult@@XZ",
 "?registerProcess@hkServerProcessHandler@f4m_141a77820@@UEAA?AUhkResult@2@PEBDH@Z": "?registerProcess@hkServerProcessHandler@@UEAA?AUhkResult@@PEBDH@Z",
 "?strLen@hkString@f4m_141a77820@@YAHPEBD@Z": "?strLen@hkString@@YAHPEBD@Z",
-"?target_141a78240@f4m_141a78240@@YAPEAUhkArrayBase_141a78240@1@PEAU21@AEAUhkMemoryAllocator_141a78240@1@AEBU21@@Z": "?copyFromArray@?$hkArrayBase@PEAVhkProcessContext@@@@IEAAAEAV1@AEAVhkMemoryAllocator@@AEBV1@U?$TraitBool@$00@hkTrait@@@Z",
 "?unregisterProcess@hkCommandRouter@f4m_141a77a40@@QEAAXPEAVhkProcess@2@@Z": "?unregisterProcess@hkCommandRouter@@QEAAXPEAVhkProcess@@@Z",
 "?writeRaw@hkOArchive@f4m_141a77820@@QEAAHPEBXH@Z": "?writeRaw@hkOArchive@@QEAAHPEBXH@Z",
 "hkCommandRouter_registerProcess": "?registerProcess@hkCommandRouter@@QEAAXPEAVhkProcess@@@Z",
@@ -83,17 +87,5 @@
 "hkProcessFactory_createProcess": "?createProcess@hkProcessFactory@@QEAAPEAVhkProcess@@HAEAV?$hkArray@PEAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
 "hkServerProcessHandler_findProcessByTag": "?findProcessByTag@hkServerProcessHandler@@IEAAHH@Z",
 "hkSingleton_s_instance": "?s_instance@?$hkSingleton@VhkProcessFactory@@@@2PEAVhkProcessFactory@@EA"
-},
-"2": {
-"??0?$hkMultiMap@_K_KU?$hkMultiMapOperations@_K@f4m_141a77390@@UhkContainerHeapAllocator@@@f4m_141a77390@@QEAA@XZ": "??0?$hkMultiMap@_K_KU?$hkMultiMapOperations@_K@@UhkContainerHeapAllocator@@@@QEAA@XZ",
-"??0hkDisplaySerializeIStream@f4m_141a77390@@QEAA@PEAVhkStreamReader@1@@Z": "??0hkDisplaySerializeIStream@@QEAA@PEAVhkStreamReader@@@Z",
-"??0hkDisplaySerializeOStream@f4m_141a77390@@QEAA@PEAVhkStreamWriter@1@@Z": "??0hkDisplaySerializeOStream@@QEAA@PEAVhkStreamWriter@@@Z",
-"??0hkServerDebugDisplayHandler@f4m_141a77390@@QEAA@PEAVhkDisplaySerializeOStream@1@PEAVhkDisplaySerializeIStream@1@@Z": "??0hkServerDebugDisplayHandler@@QEAA@PEAVhkDisplaySerializeOStream@@PEAVhkDisplaySerializeIStream@@@Z",
-"??0hkServerProcessHandler@f4m_141a77390@@QEAA@AEAV?$hkArray@PEAVhkProcessContext@f4m_141a77390@@UhkContainerHeapAllocator@@@@PEAVhkStreamReader@1@PEAVhkStreamWriter@1@@Z": "??0hkServerProcessHandler@@QEAA@AEAV?$hkArray@PEAVhkProcessContext@@UhkContainerHeapAllocator@@@@PEAVhkStreamReader@@PEAVhkStreamWriter@@@Z",
-"??_7hkCommandRouter@f4m_141a77390@@6B@": "??_7hkCommandRouter@@6B@",
-"??_7hkServerProcessHandler@f4m_141a77390@@6BhkProcess@1@@": "??_7hkServerProcessHandler@@6BhkProcess@@@",
-"??_7hkServerProcessHandler@f4m_141a77390@@6BhkProcessHandler@1@@": "??_7hkServerProcessHandler@@6BhkProcessHandler@@@",
-"??_7hkServerProcessHandler@f4m_141a77390@@6BhkReferencedObject@@@": "??_7hkServerProcessHandler@@6BhkReferencedObject@@@",
-"?registerProcess@hkCommandRouter@f4m_141a77390@@QEAAXPEAVhkProcess@2@@Z": "?registerProcess@hkCommandRouter@@QEAAXPEAVhkProcess@@@Z"
 }
 }

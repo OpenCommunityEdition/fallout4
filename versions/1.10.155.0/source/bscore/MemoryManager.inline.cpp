@@ -1,0 +1,45 @@
+// The inline functions and templates of headers that the original's compiler wrote out for MemoryManager.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+namespace MemoryManagement { struct __declspec(dllexport) PMPEvent; }
+class __declspec(dllexport) MemoryManager;
+
+#include "bscore/bscoretypes.h"
+#include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
+#include "bscore/bstevent.h"
+#include "bscore/bstsingleton.h"
+#include "bscore/memorymanager.h"
+#include "bscore/memorymanager.local.h"
+
+template MemoryManager::ThreadScrapHeap * BSAtomicCompareExchange<MemoryManager::ThreadScrapHeap *>(MemoryManager::ThreadScrapHeap *volatile *, MemoryManager::ThreadScrapHeap *, MemoryManager::ThreadScrapHeap *);
+template MemoryManager::ThreadScrapHeap * BSAtomicCompareExchange<MemoryManager::ThreadScrapHeap *>(MemoryManager::ThreadScrapHeap *volatile *, MemoryManager::ThreadScrapHeap *, MemoryManager::ThreadScrapHeap *, BSIntToType<8>);
+template void BSTArray<BSTEventSink<MemoryManagement::PMPEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<MemoryManagement::PMPEvent> *const &>(unsigned int, unsigned int, BSTEventSink<MemoryManagement::PMPEvent> *const &);
+template unsigned int Find<BSTEventSink<MemoryManagement::PMPEvent> *, ArrayEqualFunctor<BSTEventSink<MemoryManagement::PMPEvent> *, BSTEventSink<MemoryManagement::PMPEvent> *>, BSTArrayHeapAllocator, BSTEventSink<MemoryManagement::PMPEvent> *>(BSTArray<BSTEventSink<MemoryManagement::PMPEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<MemoryManagement::PMPEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<MemoryManagement::PMPEvent> *, BSTEventSink<MemoryManagement::PMPEvent> *> const &);
+template unsigned int Find<BSTEventSink<MemoryManagement::PMPEvent> *, BSTArrayHeapAllocator, BSTEventSink<MemoryManagement::PMPEvent> *>(BSTArray<BSTEventSink<MemoryManagement::PMPEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<MemoryManagement::PMPEvent> *const &);
+template bool IsInArray<BSTEventSink<MemoryManagement::PMPEvent> *, ArrayEqualFunctor<BSTEventSink<MemoryManagement::PMPEvent> *, BSTEventSink<MemoryManagement::PMPEvent> *>, BSTArrayHeapAllocator, BSTEventSink<MemoryManagement::PMPEvent> *>(BSTArray<BSTEventSink<MemoryManagement::PMPEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<MemoryManagement::PMPEvent> *const &, ArrayEqualFunctor<BSTEventSink<MemoryManagement::PMPEvent> *, BSTEventSink<MemoryManagement::PMPEvent> *> const &);
+template bool IsInArray<BSTEventSink<MemoryManagement::PMPEvent> *, BSTArrayHeapAllocator, BSTEventSink<MemoryManagement::PMPEvent> *>(BSTArray<BSTEventSink<MemoryManagement::PMPEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<MemoryManagement::PMPEvent> *const &);
+template BSTArray<BSTEventSink<MemoryManagement::PMPEvent> *, BSTArrayHeapAllocator>::BSTArray<BSTEventSink<MemoryManagement::PMPEvent> *, BSTArrayHeapAllocator>();
+template BSTArrayConstIterator<BSTEventSink<MemoryManagement::PMPEvent> *>::BSTArrayConstIterator(BSTEventSink<MemoryManagement::PMPEvent> *const *);
+template BSTArrayIterator<BSTEventSink<MemoryManagement::PMPEvent> *>::BSTArrayIterator(BSTEventSink<MemoryManagement::PMPEvent> **);
+template BSTEventSource<MemoryManagement::PMPEvent>::BSTEventSource<MemoryManagement::PMPEvent>();
+template BSTSingletonImplicit<MemoryManagement::PMPEventSource>::BSTSingletonImplicit<MemoryManagement::PMPEventSource>();
+template BSTArray<BSTEventSink<MemoryManagement::PMPEvent> *, BSTArrayHeapAllocator>::~BSTArray<BSTEventSink<MemoryManagement::PMPEvent> *, BSTArrayHeapAllocator>();
+template BSTArrayConstIterator<BSTEventSink<MemoryManagement::PMPEvent> *>::~BSTArrayConstIterator<BSTEventSink<MemoryManagement::PMPEvent> *>();
+template BSTArrayIterator<BSTEventSink<MemoryManagement::PMPEvent> *>::~BSTArrayIterator<BSTEventSink<MemoryManagement::PMPEvent> *>();
+template BSTSingletonImplicit<MemoryManagement::PMPEventSource>::~BSTSingletonImplicit<MemoryManagement::PMPEventSource>();
+template bool BSTArrayConstIterator<BSTEventSink<MemoryManagement::PMPEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<MemoryManagement::PMPEvent> *> const &) const;
+template BSTEventSink<MemoryManagement::PMPEvent> *const & BSTArray<BSTEventSink<MemoryManagement::PMPEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<MemoryManagement::PMPEvent> *& BSTArrayIterator<BSTEventSink<MemoryManagement::PMPEvent> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<MemoryManagement::PMPEvent> *> & BSTArrayIterator<BSTEventSink<MemoryManagement::PMPEvent> *>::operator++();
+template bool ArrayEqualFunctor<BSTEventSink<MemoryManagement::PMPEvent> *, BSTEventSink<MemoryManagement::PMPEvent> *>::operator()(BSTEventSink<MemoryManagement::PMPEvent> *const &, BSTEventSink<MemoryManagement::PMPEvent> *const &) const;
+template unsigned int BSTArray<BSTEventSink<MemoryManagement::PMPEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<MemoryManagement::PMPEvent> *const &);
+template unsigned int BSTArray<BSTEventSink<MemoryManagement::PMPEvent> *, BSTArrayHeapAllocator>::AddUninitialized();
+template void BSTArray<BSTEventSink<MemoryManagement::PMPEvent> *, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<BSTEventSink<MemoryManagement::PMPEvent> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<BSTEventSink<MemoryManagement::PMPEvent> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
+template void BSTEventSource<MemoryManagement::PMPEvent>::Notify(MemoryManagement::PMPEvent const &);
+template void BSTEventSource<MemoryManagement::PMPEvent>::RegisterSink(BSTEventSink<MemoryManagement::PMPEvent> *);
+template void BSTArray<BSTEventSink<MemoryManagement::PMPEvent> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
+template void BSTEventSource<MemoryManagement::PMPEvent>::UnregisterSink(BSTEventSink<MemoryManagement::PMPEvent> *);
+template BSTArrayIterator<BSTEventSink<MemoryManagement::PMPEvent> *> BSTArray<BSTEventSink<MemoryManagement::PMPEvent> *, BSTArrayHeapAllocator>::begin();
+template BSTArrayIterator<BSTEventSink<MemoryManagement::PMPEvent> *> BSTArray<BSTEventSink<MemoryManagement::PMPEvent> *, BSTArrayHeapAllocator>::end();

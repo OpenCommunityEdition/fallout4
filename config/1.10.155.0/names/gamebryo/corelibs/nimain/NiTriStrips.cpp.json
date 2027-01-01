@@ -1,5 +1,11 @@
 {
-"1": {
+"3": {
+"??0NiTriStrips@f4m_141bd7a60@@QEAA@GV?$TPtrAllocation@VNiPoint3@f4m_141bd7a60@@@NiGeometryData@1@V?$TPtrAllocation@VNiColorA@f4m_141bd7a60@@@31@GGPEAG2@Z": "??0NiTriStrips@@QEAA@GV?$TPtrAllocation@VNiPoint3@@@NiGeometryData@@V?$TPtrAllocation@VNiColorA@@@2@GGPEAG2@Z",
+"??0NiTriStripsData@f4m_141bd7a60@@QEAA@GV?$TPtrAllocation@VNiPoint3@f4m_141bd7a60@@@NiGeometryData@1@V?$TPtrAllocation@VNiColorA@f4m_141bd7a60@@@31@GGPEAG2@Z": "??0NiTriStripsData@@QEAA@GV?$TPtrAllocation@VNiPoint3@@@NiGeometryData@@V?$TPtrAllocation@VNiColorA@@@2@GGPEAG2@Z",
+"?DAT_142e1b088@f4m_141bd7a60@@3DA": "??_7NiTriStrips@@6B@",
+"?NiTriBasedGeom_ctor@f4m_141bd7a60@@YAXPEAX0@Z": "??0NiTriBasedGeom@@IEAA@PEAVNiTriBasedGeomData@@@Z"
+},
+"4": {
 "??0NiTriBasedGeom_NiTriBasedGeom_ctor_2@f4m_141bd7980@@QEAA@PEAVNiTriStripsData_FUN_141bd6c40@1@@Z": "??0NiTriBasedGeom@@IEAA@PEAVNiTriBasedGeomData@@@Z",
 "??0NiTriShape_Base_NiTriBasedGeom_ctor@f4m_141bd7420@@QEAA@XZ": "??0NiTriBasedGeom@@IEAA@XZ",
 "??0NiTriStrips@f4m_141bd7980@@QEAA@GUHandle_141bd7980@1@0PEAXIGG11@Z": "??0NiTriStrips@@QEAA@GV?$TPtrAllocation@VNiPoint3@@@NiGeometryData@@0V?$TPtrAllocation@VNiColorA@@@2@W4DataFlags@2@GGPEAG3@Z",
@@ -39,7 +45,6 @@
 "?DAT_1438cce00@f4m_141bd7b20@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_1438cce00@f4m_141bd7bf0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_1438cce00@f4m_141bd7d30@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?GetRTTI@NiTriStrips@f4m_141bd7d90@@UEBAPEBUNiRTTI@2@XZ": "?GetRTTI@NiTriStrips@@UEBAPEBVNiRTTI@@XZ",
 "?LoadBinary@NiTriBasedGeom@f4m_141bd7500@@UEAAXAEAVNiStream@2@@Z": "?LoadBinary@NiTriBasedGeom@@UEAAXAEAVNiStream@@@Z",
 "?LoadBinary@NiTriStrips@f4m_141bd7500@@UEAAXAEAVNiStream@2@@Z": "?LoadBinary@NiTriStrips@@UEAAXAEAVNiStream@@@Z",
 "?MemoryManager_Allocate@f4m_141bd7550@@YAPEAXPEAUMemoryManager@1@_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
@@ -83,7 +88,6 @@
 "?NiTriStrips_CreateClone@NiTriStrips@f4m_141bd7420@@QEAAPEAV12@PEAX@Z": "?CreateClone@NiTriStrips@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
 "?NiTriStrips_CreateObject@f4m_141bd7550@@YAPEAUNiTriStrips@1@XZ": "?CreateObject@NiTriStrips@@SAPEAVNiObject@@XZ",
 "?NiTriStrips_IsEqual@f4m_141bd7540@@YAXXZ": "?IsEqual@NiTriStrips@@UEAA_NPEAVNiObject@@@Z",
-"?NiTriStrips_IsTriStrips@f4m_141bd7da0@@YAPEAVNiTriStrips@1@PEAV21@@Z": "?IsTriStrips@NiTriStrips@@UEAAPEAV1@XZ",
 "?NiTriStrips_LinkObject@f4m_141bd7510@@YAXXZ": "?LinkObject@NiTriStrips@@UEAAXAEAVNiStream@@@Z",
 "?NiTriStrips_RegisterStreamables@f4m_141bd7520@@YAXXZ": "?RegisterStreamables@NiTriStrips@@UEAA_NAEAVNiStream@@@Z",
 "?NiTriStrips_SaveBinary@f4m_141bd7530@@YAXXZ": "?SaveBinary@NiTriStrips@@UEAAXAEAVNiStream@@@Z",
@@ -94,27 +98,11 @@
 "?NiTriStrips_ctor_5@f4m_141bd7bf0@@YAPEAXPEAXGUPtr@1@GG00@Z": "??0NiTriStrips@@QEAA@GV?$TPtrAllocation@VNiPoint3@@@NiGeometryData@@GGPEAG1@Z",
 "?NiTriStrips_ctor_6@f4m_141bd7cb0@@YAPEAUConstructedObject@1@PEAU21@@Z": "??0NiTriStrips@@QEAA@PEAVNiTriStripsData@@@Z",
 "?NiTriStrips_ctor_7@f4m_141bd7ce0@@YAPEAUDispatchObject141bd7ce0@1@PEAU21@@Z": "??0NiTriStrips@@IEAA@XZ",
-"?NiTriStrips_ms_RTTI@f4m_141bd7d90@@3UNiRTTI@1@B": "?ms_RTTI@NiTriStrips@@2VNiRTTI@@B",
 "?NiTriStrips_ms_RTTI@f4m_142af01b0@@3UTypeRegistration@1@A": "?ms_RTTI@NiTriStrips@@2VNiRTTI@@B",
 "?NiTriStrips_scalar_deleting_destructor@f4m_141bd7d30@@YAPEAXPEAXH@Z": "??_ENiTriStrips@@UEAAPEAXI@Z",
 "?Slot0@NiTriShape_Base_NiTriBasedGeom_ctor@f4m_141bd7420@@UEAAXXZ": "??0NiTriBasedGeom@@IEAA@XZ",
 "?etMemContextS@f4m_141bd7420@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "?etMemContextS@f4m_141bd7550@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "?init_ms_RTTI@f4m_142af01b0@@YAXXZ": "`dynamic initializer for 'NiTriStrips::ms_RTTI''"
-},
-"2": {
-"?init_ISQRT_ADDITIVE_CONSTANT@f4m_142af01d0@@YAXXZ": "`dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''",
-"?init_ISQRT_FACTOR@f4m_142af01f0@@YAXXZ": "`dynamic initializer for 'ISQRT_FACTOR''",
-"DAT_142c5d278": "__real@bf000000",
-"DAT_142d055b0": "__real@3f758559",
-"DAT_142d055b4": "__real@3f800a31",
-"ISQRT_ADDITIVE_CONSTANT_f": "ISQRT_ADDITIVE_CONSTANT",
-"ISQRT_FACTOR_f": "ISQRT_FACTOR"
-},
-"3": {
-"??0NiTriStrips@f4m_141bd7a60@@QEAA@GV?$TPtrAllocation@VNiPoint3@f4m_141bd7a60@@@NiGeometryData@1@V?$TPtrAllocation@VNiColorA@f4m_141bd7a60@@@31@GGPEAG2@Z": "??0NiTriStrips@@QEAA@GV?$TPtrAllocation@VNiPoint3@@@NiGeometryData@@V?$TPtrAllocation@VNiColorA@@@2@GGPEAG2@Z",
-"??0NiTriStripsData@f4m_141bd7a60@@QEAA@GV?$TPtrAllocation@VNiPoint3@f4m_141bd7a60@@@NiGeometryData@1@V?$TPtrAllocation@VNiColorA@f4m_141bd7a60@@@31@GGPEAG2@Z": "??0NiTriStripsData@@QEAA@GV?$TPtrAllocation@VNiPoint3@@@NiGeometryData@@V?$TPtrAllocation@VNiColorA@@@2@GGPEAG2@Z",
-"?DAT_142e1b088@f4m_141bd7a60@@3DA": "??_7NiTriStrips@@6B@",
-"?NiTriBasedGeom_ctor@f4m_141bd7a60@@YAXPEAX0@Z": "??0NiTriBasedGeom@@IEAA@PEAVNiTriBasedGeomData@@@Z"
 }
 }

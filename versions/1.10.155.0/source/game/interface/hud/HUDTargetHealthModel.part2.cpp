@@ -995,35 +995,3 @@ const BSTOptional_140adeec0<EventData_140adeec0>& EventSink_140adeec0::GetEventD
     return m_data;
 }
 }   // namespace f4m_140adeec0
-
-// @f4 0x142a81c10
-// `dynamic initializer for 'iEnemyHealthDisplayAngle''   hudtargethealthmodel.cpp:36
-namespace f4m_142a81c20 {
-// src: PC_PDB_2019 0x142a81c20: iEnemyHealthDisplayAngle. One definition, two functions: its dynamic initializer 0x142a81c20 and its atexit
-// destructor 0x142bcb3c0.
-SettingT<GameSettingCollection> iEnemyHealthDisplayAngle("iEnemyHealthDisplayAngle:Interface", 90);
-}   // namespace f4m_142a81c20
-
-// @f4 0x142a81c70
-// `dynamic initializer for 'iEnemyHealthDisplayTime''   hudtargethealthmodel.cpp:37
-namespace f4m_142a81c80 {
-// src: PC_PDB_2019 0x142a81c80: iEnemyHealthDisplayTime. One definition, two functions: its dynamic initializer 0x142a81c80 and its atexit
-// destructor 0x142bcb400.
-SettingT<GameSettingCollection> iEnemyHealthDisplayTime("iEnemyHealthDisplayTime:Interface", 2000);
-}   // namespace f4m_142a81c80
-
-// @f4 0x142bcb3b0
-// `dynamic atexit destructor for 'iEnemyHealthDisplayAngle''
-namespace f4m_142bcb3c0 {
-// src: PC_PDB_2019 0x142a81c20: iEnemyHealthDisplayAngle. One definition, two functions: its dynamic initializer 0x142a81c20 and its atexit
-// destructor 0x142bcb3c0.
-SettingT<GameSettingCollection> iEnemyHealthDisplayAngle("iEnemyHealthDisplayAngle:Interface", 90);
-}   // namespace f4m_142bcb3c0
-
-// @f4 0x142bcb3f0
-// `dynamic atexit destructor for 'iEnemyHealthDisplayTime''
-namespace f4m_142bcb400 {
-// src: PC_PDB_2019 0x142a81c80: iEnemyHealthDisplayTime. One definition, two functions: its dynamic initializer 0x142a81c80 and its atexit
-// destructor 0x142bcb400.
-SettingT<GameSettingCollection> iEnemyHealthDisplayTime("iEnemyHealthDisplayTime:Interface", 2000);
-}   // namespace f4m_142bcb400

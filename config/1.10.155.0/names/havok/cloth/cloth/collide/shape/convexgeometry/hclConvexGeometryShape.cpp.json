@@ -1,5 +1,13 @@
 {
-"1": {
+"2": {
+"??0hclConvexGeometryShape@f4m_141f82190@@QEAA@AEBUhkGeometry@1@G@Z": "??0hclConvexGeometryShape@@QEAA@AEBUhkGeometry@@G@Z",
+"??_7hclConvexGeometryShape@f4m_141f82190@@6B@": "??_7hclConvexGeometryShape@@6B@",
+"?getGeometry@hclConvexGeometryShape@f4m_141f82ae0@@QEBAXAEAUhkGeometry@2@@Z": "?getGeometry@hclConvexGeometryShape@@QEBAXAEAUhkGeometry@@@Z",
+"?intersectPlanes@f4m_141f82ae0@@YAXAEBVhkVector4f@@00AEAV2@@Z": "_intersectPlanes",
+"?overlapBoxTetrahdron@f4m_141f82190@@YA_NAEBVhkAabb@@AEBVhkVector4f@@111AEBVhkMatrix4f@@@Z": "_overlapBoxTetrahdron",
+"?weldVertices@hkGeometryUtils@f4m_141f82ae0@@SAXAEAUhkGeometry@2@M@Z": "?weldVertices@hkGeometryUtils@@SAXAEAUhkGeometry@@M@Z"
+},
+"3": {
 "??$_getClosestPoint@UConvexGridSizeN@f4m_141f83280@@@hclConvexGeometryShape@f4m_141f83280@@AEBAXAEBVhkVector4f@@AEBVhkSimdFloat32@@GAEAV2@2AEAV3@@Z": "??$_getClosestPoint@UConvexGridSizeN@@@hclConvexGeometryShape@@AEBAXAEBVhkVector4f@@AEBVhkSimdFloat32@@GAEAV1@2AEAV2@@Z",
 "??$_getClosestPoint@UConvexGridSizeOne@f4m_141f83650@@@hclConvexGeometryShape@f4m_141f83650@@AEBAXAEBVhkVector4f@@AEBVhkSimdFloat32@@GAEAV2@2AEAV3@@Z": "??$_getClosestPoint@UConvexGridSizeOne@@@hclConvexGeometryShape@@AEBAXAEBVhkVector4f@@AEBVhkSimdFloat32@@GAEAV1@2AEAV2@@Z",
 "??0BuildConfig@hkgpConvexHull@f4m_141f83180@@QEAA@XZ": "??0BuildConfig@hkgpConvexHull@@QEAA@XZ",
@@ -39,13 +47,5 @@
 "hclConvexGeometryShape_createConvexGeometry": "?createConvexGeometry@hclConvexGeometryShape@@SAXAEBUhkStridedVertices@@AEAUhkGeometry@@_N@Z",
 "hkgpConvexHull_ctor": "??0hkgpConvexHull@@QEAA@XZ",
 "hkgpConvexHull_dtor": "??1hkgpConvexHull@@UEAA@XZ"
-},
-"2": {
-"??0hclConvexGeometryShape@f4m_141f82190@@QEAA@AEBUhkGeometry@1@G@Z": "??0hclConvexGeometryShape@@QEAA@AEBUhkGeometry@@G@Z",
-"??_7hclConvexGeometryShape@f4m_141f82190@@6B@": "??_7hclConvexGeometryShape@@6B@",
-"?getGeometry@hclConvexGeometryShape@f4m_141f82ae0@@QEBAXAEAUhkGeometry@2@@Z": "?getGeometry@hclConvexGeometryShape@@QEBAXAEAUhkGeometry@@@Z",
-"?intersectPlanes@f4m_141f82ae0@@YAXAEBVhkVector4f@@00AEAV2@@Z": "_intersectPlanes",
-"?overlapBoxTetrahdron@f4m_141f82190@@YA_NAEBVhkAabb@@AEBVhkVector4f@@111AEBVhkMatrix4f@@@Z": "_overlapBoxTetrahdron",
-"?weldVertices@hkGeometryUtils@f4m_141f82ae0@@SAXAEAUhkGeometry@2@M@Z": "?weldVertices@hkGeometryUtils@@SAXAEAUhkGeometry@@M@Z"
 }
 }

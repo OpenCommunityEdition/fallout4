@@ -36,19 +36,3 @@ void BGSSaveLoadHistory::Save(BGSSaveLoadFile*apFile){
 
 
 }   // namespace f4m_140ce9d60
-
-// @f4 0x142a9cc30
-// `dynamic initializer for 'bUseSaveGameHistory''   bgssaveloadhistory.cpp:17
-namespace f4m_142a9cc40 {
-// src: PC_PDB_2019 0x142a9cc40: bUseSaveGameHistory. One definition, two functions: its dynamic initializer 0x142a9cc40 and its atexit
-// destructor 0x142bd82e0.
-SettingT<INISettingCollection> bUseSaveGameHistory("bUseSaveGameHistory:SaveGame", false);
-}   // namespace f4m_142a9cc40
-
-// @f4 0x142bd82d0
-// `dynamic atexit destructor for 'bUseSaveGameHistory''
-namespace f4m_142bd82e0 {
-// src: PC_PDB_2019 0x142a9cc40: bUseSaveGameHistory. One definition, two functions: its dynamic initializer 0x142a9cc40 and its atexit
-// destructor 0x142bd82e0.
-SettingT<INISettingCollection> bUseSaveGameHistory("bUseSaveGameHistory:SaveGame", false);
-}   // namespace f4m_142bd82e0

@@ -1,0 +1,67 @@
+// The inline functions and templates of headers that the original's compiler wrote out for PlayBinkMenu.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+namespace nsPlayBinkMenu { struct __declspec(dllexport) InitData; }
+class __declspec(dllexport) MoviePlayer;
+
+#include <memory>
+#include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
+#include "bscore/bstevent.h"
+#include "bscore/bstglobalevent.h"
+#include "bscore/bstsingleton.h"
+#include "bsmenu/iuimessagedata.h"
+#include "bsmovie/movieplayer.h"
+#include "game/interface/menus/playbinkmenu.h"
+#include "game/interface/menus/playbinkmenu.local.h"
+
+template nsPlayBinkMenu::InitDataMessage const * BSBetaDyncast<nsPlayBinkMenu::InitDataMessage const *, IUIMessageData const *>(IUIMessageData const *);
+template void BSTArray<BSTEventSink<BinkMovieStoppedPlayingEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BinkMovieStoppedPlayingEvent> *const &>(unsigned int, unsigned int, BSTEventSink<BinkMovieStoppedPlayingEvent> *const &);
+template BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent> * BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>>::Create<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
+template unsigned int Find<BSTEventSink<BinkMovieStoppedPlayingEvent> *, ArrayEqualFunctor<BSTEventSink<BinkMovieStoppedPlayingEvent> *, BSTEventSink<BinkMovieStoppedPlayingEvent> *>, BSTArrayHeapAllocator, BSTEventSink<BinkMovieStoppedPlayingEvent> *>(BSTArray<BSTEventSink<BinkMovieStoppedPlayingEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BinkMovieStoppedPlayingEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<BinkMovieStoppedPlayingEvent> *, BSTEventSink<BinkMovieStoppedPlayingEvent> *> const &);
+template unsigned int Find<BSTEventSink<BinkMovieStoppedPlayingEvent> *, BSTArrayHeapAllocator, BSTEventSink<BinkMovieStoppedPlayingEvent> *>(BSTArray<BSTEventSink<BinkMovieStoppedPlayingEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BinkMovieStoppedPlayingEvent> *const &);
+template void BSTSingletonSDM<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>, BSTSingletonSDMOpStaticBuffer>::InitSDM<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
+template void BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>>>>::InitSDM<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
+template bool IsInArray<BSTEventSink<BinkMovieStoppedPlayingEvent> *, ArrayEqualFunctor<BSTEventSink<BinkMovieStoppedPlayingEvent> *, BSTEventSink<BinkMovieStoppedPlayingEvent> *>, BSTArrayHeapAllocator, BSTEventSink<BinkMovieStoppedPlayingEvent> *>(BSTArray<BSTEventSink<BinkMovieStoppedPlayingEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BinkMovieStoppedPlayingEvent> *const &, ArrayEqualFunctor<BSTEventSink<BinkMovieStoppedPlayingEvent> *, BSTEventSink<BinkMovieStoppedPlayingEvent> *> const &);
+template bool IsInArray<BSTEventSink<BinkMovieStoppedPlayingEvent> *, BSTArrayHeapAllocator, BSTEventSink<BinkMovieStoppedPlayingEvent> *>(BSTArray<BSTEventSink<BinkMovieStoppedPlayingEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BinkMovieStoppedPlayingEvent> *const &);
+template void BSTGlobalEvent::RegisterSink<BinkMovieStoppedPlayingEvent>(BSTEventSink<BinkMovieStoppedPlayingEvent> *);
+template void BSTGlobalEvent::UnregisterSink<BinkMovieStoppedPlayingEvent>(BSTEventSink<BinkMovieStoppedPlayingEvent> *);
+template std::default_delete<nsPlayBinkMenu::InitDataMessage> && std::forward<std::default_delete<nsPlayBinkMenu::InitDataMessage>>(std::default_delete<nsPlayBinkMenu::InitDataMessage> &);
+template std::unique_ptr<nsPlayBinkMenu::InitDataMessage, std::default_delete<nsPlayBinkMenu::InitDataMessage>> && std::move<std::unique_ptr<nsPlayBinkMenu::InitDataMessage, std::default_delete<nsPlayBinkMenu::InitDataMessage>> &>(std::unique_ptr<nsPlayBinkMenu::InitDataMessage, std::default_delete<nsPlayBinkMenu::InitDataMessage>> &);
+template BSTArray<BSTEventSink<BinkMovieStoppedPlayingEvent> *, BSTArrayHeapAllocator>::BSTArray<BSTEventSink<BinkMovieStoppedPlayingEvent> *, BSTArrayHeapAllocator>();
+template BSTEventSource<BinkMovieStoppedPlayingEvent>::BSTEventSource<BinkMovieStoppedPlayingEvent>();
+template BSTSingletonSDM<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>, BSTSingletonSDMOpStaticBuffer>();
+template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>>>>::BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>>>>();
+template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>>::BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>>();
+template BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>::EventSource(BSTGlobalEvent::KillSDMEventSource *);
+template std::_Unique_ptr_base<nsPlayBinkMenu::InitDataMessage, std::default_delete<nsPlayBinkMenu::InitDataMessage>, 1>::_Unique_ptr_base(nsPlayBinkMenu::InitDataMessage *);
+template std::default_delete<nsPlayBinkMenu::InitDataMessage>::default_delete<nsPlayBinkMenu::InitDataMessage>();
+template std::unique_ptr<nsPlayBinkMenu::InitDataMessage, std::default_delete<nsPlayBinkMenu::InitDataMessage>>::unique_ptr(nsPlayBinkMenu::InitDataMessage *);
+template BSTArray<BSTEventSink<BinkMovieStoppedPlayingEvent> *, BSTArrayHeapAllocator>::~BSTArray<BSTEventSink<BinkMovieStoppedPlayingEvent> *, BSTArrayHeapAllocator>();
+template BSTEventSink<BinkMovieStoppedPlayingEvent>::~BSTEventSink<BinkMovieStoppedPlayingEvent>();
+template BSTEventSource<BinkMovieStoppedPlayingEvent>::~BSTEventSource<BinkMovieStoppedPlayingEvent>();
+template BSTSingletonSDM<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>, BSTSingletonSDMOpStaticBuffer>();
+template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>>>>::~BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>>>>();
+template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>>::~BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>>();
+template BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>::~EventSource<BinkMovieStoppedPlayingEvent>();
+template std::unique_ptr<nsPlayBinkMenu::InitDataMessage, std::default_delete<nsPlayBinkMenu::InitDataMessage>>::~unique_ptr<nsPlayBinkMenu::InitDataMessage, std::default_delete<nsPlayBinkMenu::InitDataMessage>>();
+template BSTEventSink<BinkMovieStoppedPlayingEvent> *const & BSTArray<BSTEventSink<BinkMovieStoppedPlayingEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template nsPlayBinkMenu::InitDataMessage & std::unique_ptr<nsPlayBinkMenu::InitDataMessage, std::default_delete<nsPlayBinkMenu::InitDataMessage>>::operator*() const;
+template void std::default_delete<nsPlayBinkMenu::InitDataMessage>::operator()(nsPlayBinkMenu::InitDataMessage *) const;
+template unsigned int BSTArray<BSTEventSink<BinkMovieStoppedPlayingEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<BinkMovieStoppedPlayingEvent> *const &);
+template unsigned int BSTArray<BSTEventSink<BinkMovieStoppedPlayingEvent> *, BSTArrayHeapAllocator>::AddUninitialized();
+template void BSTArray<BSTEventSink<BinkMovieStoppedPlayingEvent> *, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>>::Destroy(BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent> *);
+template void BSTArray<BSTEventSink<BinkMovieStoppedPlayingEvent> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTSingletonSDM<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
+template void BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>>>>::KillSDM();
+template void * BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>>::QBuffer();
+template bool BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>>>>::QInitialized();
+template BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent> & BSTSingletonSDM<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>, BSTSingletonSDMOpStaticBuffer>::QInstance();
+template BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent> & BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>>>>::QInstance();
+template BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent> *& BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>>>>::QInstancePtr();
+template void BSTEventSource<BinkMovieStoppedPlayingEvent>::RegisterSink(BSTEventSink<BinkMovieStoppedPlayingEvent> *);
+template void BSTArray<BSTEventSink<BinkMovieStoppedPlayingEvent> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
+template void BSTEventSource<BinkMovieStoppedPlayingEvent>::UnregisterSink(BSTEventSink<BinkMovieStoppedPlayingEvent> *);
+template void std::unique_ptr<nsPlayBinkMenu::InitDataMessage, std::default_delete<nsPlayBinkMenu::InitDataMessage>>::_Delete();
+template std::default_delete<nsPlayBinkMenu::InitDataMessage> & std::_Unique_ptr_base<nsPlayBinkMenu::InitDataMessage, std::default_delete<nsPlayBinkMenu::InitDataMessage>, 1>::get_deleter();
+template nsPlayBinkMenu::InitDataMessage * std::unique_ptr<nsPlayBinkMenu::InitDataMessage, std::default_delete<nsPlayBinkMenu::InitDataMessage>>::release();

@@ -1,5 +1,13 @@
 {
-"1": {
+"2": {
+"?init_id@f4m_142b51200@@YAXXZ": "`dynamic initializer for 'std::num_put<char,std::back_insert_iterator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >::id''",
+"?init_id_2@f4m_142b51200@@YAXXZ": "`dynamic initializer for 'std::num_put<wchar_t,std::back_insert_iterator<std::basic_string<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t> > > >::id''",
+"?init_id_2@f4m_142b51210@@YAXXZ": "`dynamic initializer for 'std::num_put<wchar_t,std::back_insert_iterator<std::basic_string<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t> > > >::id''",
+"?std_num_put_id@f4m_142b51200@@3Vid@locale@std@1@A": "?id@?$num_put@DV?$back_insert_iterator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@std@@2V0locale@2@A",
+"?std_num_put_id_2@f4m_142b51200@@3Vid@locale@std@1@A": "?id@?$num_put@_WV?$back_insert_iterator@V?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@@std@@@std@@2V0locale@2@A",
+"?std_num_put_id_2@f4m_142b51210@@3Vid@locale@std@1@A": "?id@?$num_put@_WV?$back_insert_iterator@V?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@@std@@@std@@2V0locale@2@A"
+},
+"3": {
 "?DAT_142c494e8@f4m_142b512a0@@3MA": "__real@41700000",
 "?DAT_142c4b1b8@f4m_142b51380@@3MA": "__real@40a00000",
 "?DAT_142c4b1c0@f4m_142b513a0@@3MA": "__real@42700000",
@@ -77,13 +85,5 @@
 "?std_Error_objects_Generic_object@f4m_142c0bf60@@3PEAXEA": "?_Generic_object@?$_Error_objects@H@std@@2V_Generic_error_category@2@A",
 "?std_Error_objects_Iostream_object@f4m_142c0bf70@@3PEAXEA": "?_Iostream_object@?$_Error_objects@H@std@@2V_Iostream_error_category@2@A",
 "?std_Error_objects_System_object@f4m_142c0bf80@@3PEAXEA": "?_System_object@?$_Error_objects@H@std@@2V_System_error_category@2@A"
-},
-"2": {
-"?init_id@f4m_142b51200@@YAXXZ": "`dynamic initializer for 'std::num_put<char,std::back_insert_iterator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >::id''",
-"?init_id_2@f4m_142b51200@@YAXXZ": "`dynamic initializer for 'std::num_put<wchar_t,std::back_insert_iterator<std::basic_string<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t> > > >::id''",
-"?init_id_2@f4m_142b51210@@YAXXZ": "`dynamic initializer for 'std::num_put<wchar_t,std::back_insert_iterator<std::basic_string<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t> > > >::id''",
-"?std_num_put_id@f4m_142b51200@@3Vid@locale@std@1@A": "?id@?$num_put@DV?$back_insert_iterator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@std@@2V0locale@2@A",
-"?std_num_put_id_2@f4m_142b51200@@3Vid@locale@std@1@A": "?id@?$num_put@_WV?$back_insert_iterator@V?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@@std@@@std@@2V0locale@2@A",
-"?std_num_put_id_2@f4m_142b51210@@3Vid@locale@std@1@A": "?id@?$num_put@_WV?$back_insert_iterator@V?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@@std@@@std@@2V0locale@2@A"
 }
 }

@@ -1,5 +1,23 @@
 {
-"1": {
+"2": {
+"?DAT_142c5d278@f4m_142a9e080@@3MA": "__real@bf000000",
+"?DAT_142d055b0@f4m_142a9e060@@3MA": "__real@3f758559",
+"?DAT_142d055b0@f4m_142a9e080@@3MA": "__real@3f758559",
+"?DAT_142d055b4@f4m_142a9e060@@3MA": "__real@3f800a31",
+"?DAT_142d055b4@f4m_142a9e080@@3MA": "__real@3f800a31",
+"?ISQRT_ADDITIVE_CONSTANT_f@f4m_142a9e060@@3MA": "ISQRT_ADDITIVE_CONSTANT",
+"?ISQRT_FACTOR_f@f4m_142a9e080@@3MA": "ISQRT_FACTOR",
+"?init_ISQRT_ADDITIVE_CONSTANT@f4m_142a9e060@@YAXXZ": "`dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''",
+"?init_ISQRT_FACTOR@f4m_142a9e080@@YAXXZ": "`dynamic initializer for 'ISQRT_FACTOR''"
+},
+"3": {
+"?init_id@f4m_142a9de70@@YAXXZ": "`dynamic initializer for 'std::num_put<wchar_t,std::back_insert_iterator<std::basic_string<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t> > > >::id''",
+"?std_num_put_id@f4m_142a9de70@@3Vid@locale@std@1@A": "?id@?$num_put@_WV?$back_insert_iterator@V?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@@std@@@std@@2V0locale@2@A"
+},
+"4": {
+"?message@SystemErrorCategory@@UEBA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z": "?message@_System_error_category@std@@UEBA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@H@Z"
+},
+"5": {
 "??_7error_category@std@f4m_140d0ca90@@6B@": "??_7error_category@std@@6B@",
 "?BSResource_EntryDBBase_ForceLoadEntry@f4m_140d0c770@@YAXPEAXPEAUManagedObject@1@@Z": "?ForceLoadEntry@?$EntryDBBase@U?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@BSResource@@IEAAXPEAV?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@2@@Z",
 "?BSResource_EntryDBBase_ForceLoadEntry@f4m_140d0c7c0@@YAXPEAXPEAUManagedObject@1@@Z": "?ForceLoadEntry@?$EntryDBBase@U?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@BSResource@@IEAAXPEAV?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@2@@Z",
@@ -144,23 +162,5 @@
 "std_Error_objects_Generic_object": "?_Generic_object@?$_Error_objects@H@std@@2V_Generic_error_category@2@A",
 "std_Error_objects_System_object": "?_System_object@?$_Error_objects@H@std@@2V_System_error_category@2@A",
 "std_num_put_id": "?id@?$num_put@DV?$back_insert_iterator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@std@@2V0locale@2@A"
-},
-"2": {
-"?DAT_142c5d278@f4m_142a9e080@@3MA": "__real@bf000000",
-"?DAT_142d055b0@f4m_142a9e060@@3MA": "__real@3f758559",
-"?DAT_142d055b0@f4m_142a9e080@@3MA": "__real@3f758559",
-"?DAT_142d055b4@f4m_142a9e060@@3MA": "__real@3f800a31",
-"?DAT_142d055b4@f4m_142a9e080@@3MA": "__real@3f800a31",
-"?ISQRT_ADDITIVE_CONSTANT_f@f4m_142a9e060@@3MA": "ISQRT_ADDITIVE_CONSTANT",
-"?ISQRT_FACTOR_f@f4m_142a9e080@@3MA": "ISQRT_FACTOR",
-"?init_ISQRT_ADDITIVE_CONSTANT@f4m_142a9e060@@YAXXZ": "`dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''",
-"?init_ISQRT_FACTOR@f4m_142a9e080@@YAXXZ": "`dynamic initializer for 'ISQRT_FACTOR''"
-},
-"3": {
-"?init_id@f4m_142a9de70@@YAXXZ": "`dynamic initializer for 'std::num_put<wchar_t,std::back_insert_iterator<std::basic_string<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t> > > >::id''",
-"?std_num_put_id@f4m_142a9de70@@3Vid@locale@std@1@A": "?id@?$num_put@_WV?$back_insert_iterator@V?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@@std@@@std@@2V0locale@2@A"
-},
-"4": {
-"?message@SystemErrorCategory@@UEBA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z": "?message@_System_error_category@std@@UEBA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@H@Z"
 }
 }

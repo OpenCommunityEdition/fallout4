@@ -1,5 +1,31 @@
 {
-"1": {
+"2": {
+"??0ButtonRecord@GFx@Scaleform@f4m_14231ea00@@QEAA@AEBV0123@@Z": "??0ButtonRecord@GFx@Scaleform@@QEAA@AEBV012@@Z",
+"??0Cxform@Render@Scaleform@f4m_14231e7f0@@QEAA@XZ": "??0Cxform@Render@Scaleform@@QEAA@XZ",
+"??0Cxform@Render@Scaleform@f4m_14231e860@@QEAA@XZ": "??0Cxform@Render@Scaleform@@QEAA@XZ",
+"??0FilterSet@Render@Scaleform@f4m_14231f190@@QEAA@PEAVFilter@123@@Z": "??0FilterSet@Render@Scaleform@@QEAA@PEAVFilter@12@@Z",
+"?AddRef@RefCountVImpl@Scaleform@f4m_14231f190@@QEAAXXZ": "?AddRef@RefCountImpl@Scaleform@@QEAAXXZ",
+"?Construct@?$ConstructorMov@VButtonRecord@GFx@Scaleform@f4m_14231e7f0@@@Scaleform@f4m_14231e7f0@@SAXPEAX@Z": "?Construct@?$ConstructorMov@VButtonRecord@GFx@Scaleform@@@Scaleform@@SAXPEAX@Z",
+"?ConstructArray@?$ConstructorMov@VButtonRecord@GFx@Scaleform@f4m_14231e860@@@Scaleform@f4m_14231e860@@SAXPEAX_K@Z": "?ConstructArray@?$ConstructorMov@VButtonRecord@GFx@Scaleform@@@Scaleform@@SAXPEAX_K@Z",
+"?ConstructArray@?$ConstructorMov@VButtonRecord@GFx@Scaleform@f4m_14231ea00@@@Scaleform@f4m_14231ea00@@SAXPEAX_K@Z": "?ConstructArray@?$ConstructorMov@VButtonRecord@GFx@Scaleform@@@Scaleform@@SAXPEAX_K@Z",
+"?InsertAt_14231ea00@ButtonArray_14231ea00@Scaleform@f4m_14231ea00@@QEAAX_KAEBVButtonRecord@GFx@23@@Z": "?InsertAt@?$ArrayBase@U?$ArrayData@VButtonRecord@GFx@Scaleform@@U?$AllocatorLH@VButtonRecord@GFx@Scaleform@@$0BAC@@3@UArrayDefaultPolicy@3@@Scaleform@@@Scaleform@@QEAAX_KAEBVButtonRecord@GFx@2@@Z",
+"?LogParse@?$LogBase@VStream@GFx@Scaleform@f4m_14231f190@@@GFx@Scaleform@f4m_14231f190@@QEBAXPEBDZZ": "?LogParse@?$LogBase@VStream@GFx@Scaleform@@@GFx@Scaleform@@QEBAXPEBDZZ",
+"?PopulateBuffer1@Stream@GFx@Scaleform@f4m_14231f190@@AEAA_NXZ": "?PopulateBuffer1@Stream@GFx@Scaleform@@AEAA_NXZ",
+"?PopulateBuffer@Stream@GFx@Scaleform@f4m_14231f190@@AEAA_NH@Z": "?PopulateBuffer@Stream@GFx@Scaleform@@AEAA_NH@Z",
+"?Read@ButtonRecord@GFx@Scaleform@f4m_14231f190@@QEAA_NPEAVLoadProcess@234@W4TagType@234@@Z": "?Read@ButtonRecord@GFx@Scaleform@@QEAA_NPEAVLoadProcess@23@W4TagType@23@@Z",
+"?ReadCxformRgba@Stream@GFx@Scaleform@f4m_14231f190@@QEAAXPEAVCxform@Render@34@@Z": "?ReadCxformRgba@Stream@GFx@Scaleform@@QEAAXPEAVCxform@Render@3@@Z",
+"?ReadMatrix@Stream@GFx@Scaleform@f4m_14231f190@@QEAAXPEAV?$Matrix2x4@M@Render@34@@Z": "?ReadMatrix@Stream@GFx@Scaleform@@QEAAXPEAV?$Matrix2x4@M@Render@3@@Z",
+"?Release@RefCountVImpl@Scaleform@f4m_14231f190@@QEAAXXZ": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
+"?ResizeNoConstruct@?$ArrayDataBase@VButtonRecord@GFx@Scaleform@f4m_14231ea00@@U?$AllocatorLH@VButtonRecord@GFx@Scaleform@f4m_14231ea00@@$0BAC@@34@UArrayDefaultPolicy@34@@Scaleform@f4m_14231ea00@@QEAAXPEBX_K@Z": "?ResizeNoConstruct@?$ArrayDataBase@VButtonRecord@GFx@Scaleform@@U?$AllocatorLH@VButtonRecord@GFx@Scaleform@@$0BAC@@3@UArrayDefaultPolicy@3@@Scaleform@@QEAAXPEBX_K@Z",
+"?Scaleform_GFx_LoadFilters@GFx@Scaleform@f4m_14231f190@@YAIPEAVStream@123@PEAVFilterSet@Render@23@@Z": "??$LoadFilters@VStream@GFx@Scaleform@@@GFx@Scaleform@@YAIPEAVStream@01@PEAVFilterSet@Render@1@@Z"
+},
+"3": {
+"?AddRef@RefCountVImpl@Scaleform@@QEAAXXZ": "?AddRef@RefCountImpl@Scaleform@@QEAAXXZ",
+"?Release@RefCountVImpl@Scaleform@@QEAAXXZ": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
+"?Scaleform_ArrayDataBase_ResizeNoConstruct@?$ArrayLH@VButtonRecord@GFx@Scaleform@@@GFx@Scaleform@@QEAAXPEBX_K@Z": "?ResizeNoConstruct@?$ArrayDataBase@VButtonRecord@GFx@Scaleform@@U?$AllocatorLH@VButtonRecord@GFx@Scaleform@@$0BAC@@3@UArrayDefaultPolicy@3@@Scaleform@@QEAAXPEBX_K@Z",
+"?Scaleform_GFx_SkipButtonSoundDef@GFx@Scaleform@@YAXPEAVLoadProcess@12@@Z": "Scaleform::GFx::SkipButtonSoundDef"
+},
+"4": {
 "??0GFx_ButtonDef_ctor@f4m_14231e250@@QEAA@XZ": "??0ButtonDef@GFx@Scaleform@@QEAA@XZ",
 "??1?$ArrayDataBase@UButtonRecord@GFx@Scaleform@f4m_14231e4e0@@U?$AllocatorLH@UButtonRecord@GFx@Scaleform@f4m_14231e4e0@@$0BAC@@34@UArrayDefaultPolicy@34@@Scaleform@f4m_14231e4e0@@QEAA@XZ": "??1?$ArrayDataBase@VButtonRecord@GFx@Scaleform@@U?$AllocatorLH@VButtonRecord@GFx@Scaleform@@$0BAC@@3@UArrayDefaultPolicy@3@@Scaleform@@QEAA@XZ",
 "?AddObject@GFxObjectOwner14231e740@f4m_14231e740@@QEAAXPEAUGFxRefCounted14231e740@2@@Z": "?AddButtonAction@ButtonDef@GFx@Scaleform@@QEAAXPEAVButtonActionBase@23@@Z",
@@ -81,31 +107,5 @@
 "?op_delete@f4m_14231e700@@YA_K_K@Z": "??3@YAXPEAX@Z",
 "Scaleform_ArrayDataBase_Reserve_2": "?Reserve@?$ArrayDataBase@VButtonRecord@GFx@Scaleform@@U?$AllocatorLH@VButtonRecord@GFx@Scaleform@@$0BAC@@3@UArrayDefaultPolicy@3@@Scaleform@@QEAAXPEBX_K@Z",
 "Scaleform_RefCountImpl_Release": "?Release@RefCountImpl@Scaleform@@QEAAXXZ"
-},
-"2": {
-"??0ButtonRecord@GFx@Scaleform@f4m_14231ea00@@QEAA@AEBV0123@@Z": "??0ButtonRecord@GFx@Scaleform@@QEAA@AEBV012@@Z",
-"??0Cxform@Render@Scaleform@f4m_14231e7f0@@QEAA@XZ": "??0Cxform@Render@Scaleform@@QEAA@XZ",
-"??0Cxform@Render@Scaleform@f4m_14231e860@@QEAA@XZ": "??0Cxform@Render@Scaleform@@QEAA@XZ",
-"??0FilterSet@Render@Scaleform@f4m_14231f190@@QEAA@PEAVFilter@123@@Z": "??0FilterSet@Render@Scaleform@@QEAA@PEAVFilter@12@@Z",
-"?AddRef@RefCountVImpl@Scaleform@f4m_14231f190@@QEAAXXZ": "?AddRef@RefCountImpl@Scaleform@@QEAAXXZ",
-"?Construct@?$ConstructorMov@VButtonRecord@GFx@Scaleform@f4m_14231e7f0@@@Scaleform@f4m_14231e7f0@@SAXPEAX@Z": "?Construct@?$ConstructorMov@VButtonRecord@GFx@Scaleform@@@Scaleform@@SAXPEAX@Z",
-"?ConstructArray@?$ConstructorMov@VButtonRecord@GFx@Scaleform@f4m_14231e860@@@Scaleform@f4m_14231e860@@SAXPEAX_K@Z": "?ConstructArray@?$ConstructorMov@VButtonRecord@GFx@Scaleform@@@Scaleform@@SAXPEAX_K@Z",
-"?ConstructArray@?$ConstructorMov@VButtonRecord@GFx@Scaleform@f4m_14231ea00@@@Scaleform@f4m_14231ea00@@SAXPEAX_K@Z": "?ConstructArray@?$ConstructorMov@VButtonRecord@GFx@Scaleform@@@Scaleform@@SAXPEAX_K@Z",
-"?InsertAt_14231ea00@ButtonArray_14231ea00@Scaleform@f4m_14231ea00@@QEAAX_KAEBVButtonRecord@GFx@23@@Z": "?InsertAt@?$ArrayBase@U?$ArrayData@VButtonRecord@GFx@Scaleform@@U?$AllocatorLH@VButtonRecord@GFx@Scaleform@@$0BAC@@3@UArrayDefaultPolicy@3@@Scaleform@@@Scaleform@@QEAAX_KAEBVButtonRecord@GFx@2@@Z",
-"?LogParse@?$LogBase@VStream@GFx@Scaleform@f4m_14231f190@@@GFx@Scaleform@f4m_14231f190@@QEBAXPEBDZZ": "?LogParse@?$LogBase@VStream@GFx@Scaleform@@@GFx@Scaleform@@QEBAXPEBDZZ",
-"?PopulateBuffer1@Stream@GFx@Scaleform@f4m_14231f190@@AEAA_NXZ": "?PopulateBuffer1@Stream@GFx@Scaleform@@AEAA_NXZ",
-"?PopulateBuffer@Stream@GFx@Scaleform@f4m_14231f190@@AEAA_NH@Z": "?PopulateBuffer@Stream@GFx@Scaleform@@AEAA_NH@Z",
-"?Read@ButtonRecord@GFx@Scaleform@f4m_14231f190@@QEAA_NPEAVLoadProcess@234@W4TagType@234@@Z": "?Read@ButtonRecord@GFx@Scaleform@@QEAA_NPEAVLoadProcess@23@W4TagType@23@@Z",
-"?ReadCxformRgba@Stream@GFx@Scaleform@f4m_14231f190@@QEAAXPEAVCxform@Render@34@@Z": "?ReadCxformRgba@Stream@GFx@Scaleform@@QEAAXPEAVCxform@Render@3@@Z",
-"?ReadMatrix@Stream@GFx@Scaleform@f4m_14231f190@@QEAAXPEAV?$Matrix2x4@M@Render@34@@Z": "?ReadMatrix@Stream@GFx@Scaleform@@QEAAXPEAV?$Matrix2x4@M@Render@3@@Z",
-"?Release@RefCountVImpl@Scaleform@f4m_14231f190@@QEAAXXZ": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
-"?ResizeNoConstruct@?$ArrayDataBase@VButtonRecord@GFx@Scaleform@f4m_14231ea00@@U?$AllocatorLH@VButtonRecord@GFx@Scaleform@f4m_14231ea00@@$0BAC@@34@UArrayDefaultPolicy@34@@Scaleform@f4m_14231ea00@@QEAAXPEBX_K@Z": "?ResizeNoConstruct@?$ArrayDataBase@VButtonRecord@GFx@Scaleform@@U?$AllocatorLH@VButtonRecord@GFx@Scaleform@@$0BAC@@3@UArrayDefaultPolicy@3@@Scaleform@@QEAAXPEBX_K@Z",
-"?Scaleform_GFx_LoadFilters@GFx@Scaleform@f4m_14231f190@@YAIPEAVStream@123@PEAVFilterSet@Render@23@@Z": "??$LoadFilters@VStream@GFx@Scaleform@@@GFx@Scaleform@@YAIPEAVStream@01@PEAVFilterSet@Render@1@@Z"
-},
-"3": {
-"?AddRef@RefCountVImpl@Scaleform@@QEAAXXZ": "?AddRef@RefCountImpl@Scaleform@@QEAAXXZ",
-"?Release@RefCountVImpl@Scaleform@@QEAAXXZ": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
-"?Scaleform_ArrayDataBase_ResizeNoConstruct@?$ArrayLH@VButtonRecord@GFx@Scaleform@@@GFx@Scaleform@@QEAAXPEBX_K@Z": "?ResizeNoConstruct@?$ArrayDataBase@VButtonRecord@GFx@Scaleform@@U?$AllocatorLH@VButtonRecord@GFx@Scaleform@@$0BAC@@3@UArrayDefaultPolicy@3@@Scaleform@@QEAAXPEBX_K@Z",
-"?Scaleform_GFx_SkipButtonSoundDef@GFx@Scaleform@@YAXPEAVLoadProcess@12@@Z": "Scaleform::GFx::SkipButtonSoundDef"
 }
 }

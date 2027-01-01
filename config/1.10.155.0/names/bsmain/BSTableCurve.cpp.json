@@ -1,5 +1,12 @@
 {
-"1": {
+"2": {
+"??0BSTableCurve@f4m_141d08ef0@@QEAA@AEBV?$BSTArray@VNiPoint2@@VBSTArrayHeapAllocator@@@@I@Z": "??0BSTableCurve@@QEAA@AEBV?$BSTArray@VNiPoint2@@VBSTArrayHeapAllocator@@@@I@Z",
+"??_7BSTableCurve@f4m_141d08ef0@@6B@": "??_7BSTableCurve@@6B@"
+},
+"3": {
+"?GetSample@BSTableCurve@f4m_141d09570@@QEBAMM@Z": "?GetSample@BSTableCurve@@QEBAMM@Z"
+},
+"4": {
 "??_7BSTableCurve@f4m_141d094b0@@6B@": "??_7BSTableCurve@@6B@",
 "??_7NiRefObject@f4m_141d094b0@@6B@": "??_7NiRefObject@@6B@",
 "?BSTableCurve_LoadBinary@f4m_141d09600@@YAXPEAUTable_141d09600@1@PEAVStream_141d09600@1@@Z": "?LoadBinary@BSTableCurve@@QEAAXAEAVNiStream@@@Z",
@@ -24,12 +31,5 @@
 "?NiRefObject_ms_uiObjects@f4m_141d094b0@@3JA": "?ms_uiObjects@NiRefObject@@0IA",
 "?NiRefObject_ms_uiObjects@f4m_141d094f0@@3IA": "?ms_uiObjects@NiRefObject@@0IA",
 "?SaveBinary@BSTableCurve@f4m_141d096d0@@QEAAXAEAVNiStream@2@@Z": "?SaveBinary@BSTableCurve@@QEAAXAEAVNiStream@@@Z"
-},
-"2": {
-"??0BSTableCurve@f4m_141d08ef0@@QEAA@AEBV?$BSTArray@VNiPoint2@@VBSTArrayHeapAllocator@@@@I@Z": "??0BSTableCurve@@QEAA@AEBV?$BSTArray@VNiPoint2@@VBSTArrayHeapAllocator@@@@I@Z",
-"??_7BSTableCurve@f4m_141d08ef0@@6B@": "??_7BSTableCurve@@6B@"
-},
-"3": {
-"?GetSample@BSTableCurve@f4m_141d09570@@QEBAMM@Z": "?GetSample@BSTableCurve@@QEBAMM@Z"
 }
 }

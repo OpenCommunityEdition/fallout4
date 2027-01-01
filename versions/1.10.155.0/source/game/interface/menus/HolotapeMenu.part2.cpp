@@ -1199,42 +1199,6 @@ void HolotapeMenu::GetTextReplaceValue(const char* apStringKey, Scaleform::GFx::
 }
 }   // namespace f4m_140b83650
 
-// @f4 0x140b83dc0
-// BSTArray<HolotapeSaveData,BSTArrayHeapAllocator>::ConstructItems<HolotapeSaveData const &>   bstarray.inl:1352
-namespace f4m_140b83dd0 {
-// BSTArray_ConstructItems: fills a run of slots of an array of string pairs with copies of one pair, building each copy in
-// place. BSFixedString's copy constructor is bound by name; the pair and the array are private stand-ins in own
-// words.
-
-class BSFixedString  // src: symbol map
-{
-public:
-    BSFixedString(const BSFixedString& other);
-
-    const char* data;
-};
-
-struct StringPair
-{
-    BSFixedString first;
-    BSFixedString second;
-};
-
-struct StringPairArray
-{
-    void BSTArray_ConstructItems(uint32_t start, uint32_t count, const StringPair& value);
-
-    StringPair* entries;
-};
-
-void StringPairArray::BSTArray_ConstructItems(uint32_t start, uint32_t count, const StringPair& value)
-{
-    StringPair* slot = entries + start;
-    for (uint32_t i = 0; i < count; ++i)
-        new (&slot[i]) StringPair(value);
-}
-}   // namespace f4m_140b83dd0
-
 // @f4 0x140b84040
 // TESObjectREFR::ForEachInventoryItem<<lambda_ea6bc415b72ed76184c974e4708e51b1> >   tesobjectrefr.h:1031
 namespace f4m_140b84050 {
@@ -1365,15 +1329,6 @@ Object2* TMenuFactory_CreateMenu(void* apArg1)
     return result;
 }
 }   // namespace f4m_140b84960
-
-// @f4 0x140b84a10
-// BSTArray<HolotapeSaveData,BSTArrayHeapAllocator>::DestructItems   bstarray.inl:1452
-namespace f4m_140b84a20 {
-struct BSFixedString { ~BSFixedString(); void* data; };
-struct StringPair_140b84a20 { BSFixedString key; BSFixedString value; };
-struct StringPairArray_140b84a20 { StringPair_140b84a20* data; void DestroyRange(uint32_t index, uint32_t count); };
-void StringPairArray_140b84a20::DestroyRange(uint32_t index, uint32_t count) { StringPair_140b84a20* p = data + index; for (uint32_t i = 0; i < count; i++) p[i].~StringPair_140b84a20(); }
-}   // namespace f4m_140b84a20
 
 // @f4 0x140b84b10
 // TerminalHolotapeMenu::ProcessChatterImpl   holotapemenu.cpp:595

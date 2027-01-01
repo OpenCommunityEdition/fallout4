@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?RegisterProjectileGun@f4m_142b0f3d0@@YAPEAXXZ": "`dynamic initializer for 'hknpProjectileGunTypeInfo''",
 "?cleanupLoadedObjecthknpProjectileGun_f@f4m_141e03260@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthknpProjectileGun",
 "?finishLoadedObjecthknpProjectileGun_f@f4m_141e03240@@YAXPEAX@Z": "finishLoadedObjecthknpProjectileGun",

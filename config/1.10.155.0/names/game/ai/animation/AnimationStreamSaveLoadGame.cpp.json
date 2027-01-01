@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "??0FileID@BSResource@f4m_140f8faf0@@QEAA@II@Z": "??0FileID@BSResource@@QEAA@II@Z",
 "??_7IAnimationStreamRead@f4m_140f8f910@@6B@": "??_7IAnimationStreamRead@@6B@",
 "??_7IAnimationStreamWrite@f4m_140f8fc90@@6B@": "??_7IAnimationStreamWrite@@6B@",
@@ -41,9 +41,7 @@
 "?BGSSaveGameBuffer_ExpandBuffer@f4m_140f8fe30@@YAXPEAUAnimationSaveBuffer_140f8fe30@1@I@Z": "?ExpandBuffer@BGSSaveGameBuffer@@IEAAXI@Z",
 "?BGSSaveGameBuffer_ExpandBuffer@f4m_140f8fee0@@YAXPEAVBGSSaveGameBuffer@1@I@Z": "?ExpandBuffer@BGSSaveGameBuffer@@IEAAXI@Z",
 "?BGSSaveGameBuffer_ExpandBuffer@f4m_140f8ff30@@YAXPEAUAnimationSaveBuffer@1@I@Z": "?ExpandBuffer@BGSSaveGameBuffer@@IEAAXI@Z",
-"?BGSSaveGameBuffer_SaveData@f4m_140f90170@@YAX_K00I@Z": "?SaveData@BGSSaveGameBuffer@@QEAAXPEBVhkQuaternionf@@II@Z",
 "?BGSSaveGameBuffer_SaveDataEndian@f4m_140f900b0@@YAXPEAUAnimationSaveBuffer@1@PEBXIII@Z": "?SaveDataEndian@BGSSaveGameBuffer@@QEAAXPEBXIII@Z",
-"?BGSSaveGameBuffer_SaveDataEndian@f4m_140f90170@@YAX_K00II@Z": "?SaveDataEndian@BGSSaveGameBuffer@@QEAAXPEBXIII@Z",
 "?EmptyIdentifierSC_f@f4m_142ab38f0@@3PAEA": "EmptyIdentifierSC",
 "?ExpandBuffer@BGSSaveGameBuffer@f4m_140f8ff90@@IEAAXI@Z": "?ExpandBuffer@BGSSaveGameBuffer@@IEAAXI@Z",
 "?LoadDataEndian@BGSLoadGameBuffer@f4m_140f8faf0@@QEAAXPEAXII@Z": "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",

@@ -1,5 +1,13 @@
 {
-"1": {
+"2": {
+"?BSMultiTargetTreadTransfController_GetInterpolatorTargetIndex@f4m_1401c9d20@@YAGPEAUAnimationTargets@1@PEAUNiAVObject@1@@Z": "?GetInterpolatorTargetIndex@BSMultiTargetTreadTransfController@@QEAAGPEAVNiAVObject@@@Z",
+"?BSMultiTargetTreadTransfController_SetInterpolatorTarget@f4m_1401c9d20@@YAXPEAUAnimationTargets@1@GPEAUNiAVObject@1@@Z": "?SetInterpolatorTarget@BSMultiTargetTreadTransfController@@QEAAXGPEAVNiAVObject@@@Z",
+"?BSTransCon_RemoveTreadControlledItems@f4m_1401c9d20@@YAXPEAUAnimationTargets@1@PEAUNiAVObject@1@@Z": "?RemoveTreadControlledItems@BSTransCon@@QEAAXPEAVNiAVObject@@@Z",
+"?NiInterpController_INVALID_INDEX@f4m_1401c9d20@@3GA": "?INVALID_INDEX@NiInterpController@@2GB",
+"BSTransCon_RemoveControlledItems": "?RemoveControlledItems@BSTransCon@@QEAAXPEAVNiAVObject@@@Z",
+"NiInterpController_INVALID_INDEX": "?INVALID_INDEX@NiInterpController@@2GB"
+},
+"3": {
 "?BSTransCon_UpdateAllButTarget@f4m_1401c99d0@@YAXPEAUMultiTargetController@1@M_N@Z": "?UpdateAllButTarget@BSTransCon@@QEAAXM_N@Z",
 "?NiQuatTransform_INVALID_ROTATE@f4m_1401c9860@@3VNiQuaternion@1@A": "?INVALID_ROTATE@NiQuatTransform@@2VNiQuaternion@@B",
 "?NiQuatTransform_INVALID_ROTATE@f4m_1401c99d0@@3UNiQuaternion@1@B": "?INVALID_ROTATE@NiQuatTransform@@2VNiQuaternion@@B",
@@ -10,13 +18,5 @@
 "?NiQuaternion_ToRotation@NiQuaternion@f4m_1401c99d0@@QEBAXAEAUNiMatrix3@2@@Z": "?ToRotation@NiQuaternion@@QEBAXAEAVNiMatrix3@@@Z",
 "?ToRotation@NiQuaternion@f4m_1401c9860@@QEBAXAEAVNiMatrix3@2@@Z": "?ToRotation@NiQuaternion@@QEBAXAEAVNiMatrix3@@@Z",
 "?UpdateTarget@BSTransCon@f4m_1401c9860@@QEAAXGM@Z": "?UpdateTarget@BSTransCon@@QEAAXGM@Z"
-},
-"2": {
-"?BSMultiTargetTreadTransfController_GetInterpolatorTargetIndex@f4m_1401c9d20@@YAGPEAUAnimationTargets@1@PEAUNiAVObject@1@@Z": "?GetInterpolatorTargetIndex@BSMultiTargetTreadTransfController@@QEAAGPEAVNiAVObject@@@Z",
-"?BSMultiTargetTreadTransfController_SetInterpolatorTarget@f4m_1401c9d20@@YAXPEAUAnimationTargets@1@GPEAUNiAVObject@1@@Z": "?SetInterpolatorTarget@BSMultiTargetTreadTransfController@@QEAAXGPEAVNiAVObject@@@Z",
-"?BSTransCon_RemoveTreadControlledItems@f4m_1401c9d20@@YAXPEAUAnimationTargets@1@PEAUNiAVObject@1@@Z": "?RemoveTreadControlledItems@BSTransCon@@QEAAXPEAVNiAVObject@@@Z",
-"?NiInterpController_INVALID_INDEX@f4m_1401c9d20@@3GA": "?INVALID_INDEX@NiInterpController@@2GB",
-"BSTransCon_RemoveControlledItems": "?RemoveControlledItems@BSTransCon@@QEAAXPEAVNiAVObject@@@Z",
-"NiInterpController_INVALID_INDEX": "?INVALID_INDEX@NiInterpController@@2GB"
 }
 }

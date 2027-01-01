@@ -3814,38 +3814,6 @@ BSContainer::ForEachResult FlightAvoidAreaCheckFunctor::operator()(const BSPoint
 }
 }   // namespace f4m_14049bc10
 
-// @f4 0x1429cecb0
-// `dynamic initializer for 'fDragonLandingZoneClearRadius''   tesworldspace.cpp:112
-namespace f4m_1429cecc0 {
-// src: PC_PDB_2019 0x1429cecc0: fDragonLandingZoneClearRadius. One definition, two functions: its dynamic initializer 0x1429cecc0 and its atexit
-// destructor 0x142b6af50.
-SettingT<GameSettingCollection> fDragonLandingZoneClearRadius("fDragonLandingZoneClearRadius", 256.0f);
-}   // namespace f4m_1429cecc0
-
-// @f4 0x1429ced80
-// `dynamic initializer for 'iPrefetchCellBufferSize''   tesworldspace.cpp:85
-namespace f4m_1429ced90 {
-// src: PC_PDB_2019 0x1429ced90: iPrefetchCellBufferSize. One definition, two functions: its dynamic initializer 0x1429ced90 and its atexit
-// destructor 0x142b6af90.
-SettingT<INISettingCollection> iPrefetchCellBufferSize("iPrefetchCellBufferSize:General", 65536);
-}   // namespace f4m_1429ced90
-
-// @f4 0x142b6af40
-// `dynamic atexit destructor for 'fDragonLandingZoneClearRadius''
-namespace f4m_142b6af50 {
-// src: PC_PDB_2019 0x1429cecc0: fDragonLandingZoneClearRadius. One definition, two functions: its dynamic initializer 0x1429cecc0 and its atexit
-// destructor 0x142b6af50.
-SettingT<GameSettingCollection> fDragonLandingZoneClearRadius("fDragonLandingZoneClearRadius", 256.0f);
-}   // namespace f4m_142b6af50
-
-// @f4 0x142b6af80
-// `dynamic atexit destructor for 'iPrefetchCellBufferSize''
-namespace f4m_142b6af90 {
-// src: PC_PDB_2019 0x1429ced90: iPrefetchCellBufferSize. One definition, two functions: its dynamic initializer 0x1429ced90 and its atexit
-// destructor 0x142b6af90.
-SettingT<INISettingCollection> iPrefetchCellBufferSize("iPrefetchCellBufferSize:General", 65536);
-}   // namespace f4m_142b6af90
-
 // @f4 0x142b6aff0
 // `anonymous namespace'::`dynamic atexit destructor for 'sWorldSpaceFactory''
 namespace f4m_142b6b000 {

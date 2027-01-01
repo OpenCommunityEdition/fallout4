@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?BGSChangeFlags_GetFlagName@f4m_140cd6a60@@YAPEBDHH_N@Z": "?GetFlagName@BGSChangeFlags@@SAPEBDHI_N@Z",
 "?BGSChangeFlags_GetUnrevertibleChanges@f4m_140cd77d0@@YA?AUQueryFlags@1@III_N@Z": "?GetUnrevertibleChanges@BGSChangeFlags@@SA?AV1@V1@0I_N@Z",
 "?BGSChangeFlags_IsForcedChange@f4m_140cd76a0@@YA_NHH@Z": "?IsForcedChange@BGSChangeFlags@@SA_NHII@Z",

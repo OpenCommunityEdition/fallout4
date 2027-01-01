@@ -258,46 +258,6 @@ namespace Scaleform
 }
 }   // namespace f4m_142152170
 
-// @f4 0x1421522d0
-// Scaleform::Render::ProfileModifier::ShouldDrawCachedPrimArea   render_profiler.h:91
-namespace f4m_1421522e0 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool Render_ProfileModifier_ShouldDrawCachedPrimArea()
-{
-    return false;
-}
-}   // namespace f4m_1421522e0
-
-// @f4 0x1421522e0
-// Scaleform::Render::ProfileViews::ShouldDrawCachedPrimArea   render_profiler.h:263
-namespace f4m_1421522f0 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool Render_ProfileViews_ShouldDrawCachedPrimArea()
-{
-    return false;
-}
-}   // namespace f4m_1421522f0
-
-// @f4 0x1421522f0
-// Scaleform::Render::ProfileModifier::ShouldDrawMaskVisible   render_profiler.h:90
-namespace f4m_142152300 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool Render_ProfileModifier_ShouldDrawMaskVisible()
-{
-    return false;
-}
-}   // namespace f4m_142152300
-
-// @f4 0x142152300
-// Scaleform::Render::ProfileViews::ShouldDrawMaskVisible   render_profiler.h:262
-namespace f4m_142152310 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool Render_ProfileViews_ShouldDrawMaskVisible()
-{
-    return false;
-}
-}   // namespace f4m_142152310
-
 // @f4 0x142152310
 // Scaleform::Render::D3D1x::FenceWrapperList::Shutdown   d3d1x_sync.h:112
 namespace f4m_142152320 {

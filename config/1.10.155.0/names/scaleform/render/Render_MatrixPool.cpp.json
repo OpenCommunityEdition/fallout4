@@ -1,5 +1,11 @@
 {
-"1": {
+"2": {
+"?SetMatrix2D@HMatrix@MatrixPoolImpl@Render@Scaleform@f4m_14233faf0@@QEAAXAEBV?$Matrix2x4@M@345@@Z": "?SetMatrix2D@HMatrix@MatrixPoolImpl@Render@Scaleform@@QEAAXAEBV?$Matrix2x4@M@34@@Z",
+"?reallocMatrixData@MatrixPool@MatrixPoolImpl@Render@Scaleform@f4m_14233faf0@@AEAA_NPEAUEntryHandle@2345@I@Z": "?reallocMatrixData@MatrixPool@MatrixPoolImpl@Render@Scaleform@@AEAA_NPEAUEntryHandle@234@I@Z",
+"DAT_143872fd4": "?MatrixElementSizeTable@HMatrixConstants@MatrixPoolImpl@Render@Scaleform@@2PAUElementsInfo@1234@A+0x4",
+"Render_Matrix3x4_Identity": "?Identity@?$Matrix3x4@M@Render@Scaleform@@2V123@A"
+},
+"3": {
 "?AddPage@Pool142340030@f4m_142340030@@QEAA_NXZ": "?allocEntryPage@EntryHandleTable@MatrixPoolImpl@Render@Scaleform@@AEAA_NXZ",
 "?DAT_142d274a0@f4m_14233f150@@3PAEA": "??_7RefCountImplCore@Scaleform@@6B@",
 "?DAT_142eeb868@f4m_14233f150@@3PAEA": "??_7MatrixPool@MatrixPoolImpl@Render@Scaleform@@6B@",
@@ -67,23 +73,11 @@
 "?Render_Matrix3x4_Identity@f4m_14233fc60@@3PAEA": "?Identity@?$Matrix3x4@M@Render@Scaleform@@2V123@A",
 "?Render_Matrix3x4_Identity@f4m_142b24b50@@3UNiMatrix3@1@A": "?Identity@?$Matrix3x4@M@Render@Scaleform@@2V123@A",
 "?Render_MatrixPoolImpl_init_HMatrix_DefaultMatrixData@f4m_142b24b90@@YAPEAXXZ": "Scaleform::Render::MatrixPoolImpl::`dynamic initializer for 'HMatrix_DefaultMatrixData''",
-"?Scaleform_ListNode_RemoveNode@ListNode@f4m_14233f9f0@@QEAAXXZ": "?RemoveNode@?$ListNode@UDataPage@MatrixPoolImpl@Render@Scaleform@@@Scaleform@@QEAAXXZ",
-"?Scaleform_ListNode_RemoveNode_2@f4m_14233fa20@@YAXPEAUListNode@1@@Z": "?RemoveNode@?$ListNode@UHandlePageBase@MatrixPoolImpl@Render@Scaleform@@@Scaleform@@QEAAXXZ",
 "?Scaleform_Memory_pGlobalHeap@Scaleform@f4m_142340b60@@3PEAVMemoryHeap@12@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?Scaleform_Memory_pGlobalHeap@f4m_14233f1f0@@3PEAUObject6@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"?Scaleform_Memory_pGlobalHeap@f4m_14233f3b0@@3PEAVMemoryHeap@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"?Scaleform_Memory_pGlobalHeap@f4m_14233f3f0@@3PEAVMemoryHeap@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?Scaleform_Memory_pGlobalHeap@f4m_14233f430@@3PEAVMemoryHeap@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?Scaleform_Memory_pGlobalHeap@f4m_142340590@@3_KA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"?Scaleform_RefCountBaseStatImpl_dtor@f4m_14233f1d0@@YAXXZ": "??1?$RefCountBaseStatImpl@VRefCountImpl@Scaleform@@$0EJ@@Scaleform@@UEAA@XZ",
-"?Scaleform_RefCountBaseStatImpl_scalar_deleting_destructor@f4m_14233f3f0@@YAPEAXPEAXI@Z": "??_E?$RefCountBaseStatImpl@VRefCountImpl@Scaleform@@$0EJ@@Scaleform@@UEAAPEAXI@Z",
-"?Scaleform_RefCountBase_dtor@f4m_14233f1c0@@YAXXZ": "??1?$RefCountBase@VMatrixPool@MatrixPoolImpl@Render@Scaleform@@$0EJ@@Scaleform@@UEAA@XZ",
-"?Scaleform_RefCountBase_scalar_deleting_destructor@f4m_14233f3b0@@YAPEAXPEAXI@Z": "??_E?$RefCountBase@VMatrixPool@MatrixPoolImpl@Render@Scaleform@@$0EJ@@Scaleform@@UEAAPEAXI@Z",
-"?Scaleform_RefCountImplCore_dtor@f4m_14233f1c0@@YAXXZ": "??1RefCountImplCore@Scaleform@@UEAA@XZ",
-"?Scaleform_RefCountImplCore_dtor@f4m_14233f1d0@@YAXXZ": "??1RefCountImplCore@Scaleform@@UEAA@XZ",
 "?Scaleform_RefCountImplCore_dtor@f4m_14233f1f0@@YAXPEAUObject@1@@Z": "??1RefCountImplCore@Scaleform@@UEAA@XZ",
-"?Scaleform_RefCountImplCore_dtor@f4m_14233f3b0@@YAXPEAX@Z": "??1RefCountImplCore@Scaleform@@UEAA@XZ",
-"?Scaleform_RefCountImplCore_dtor@f4m_14233f3f0@@YAXPEAX@Z": "??1RefCountImplCore@Scaleform@@UEAA@XZ",
 "?Scaleform_Render_op_equals@f4m_14233f370@@YA_NPEBX00@Z": "??8Render@Scaleform@@YA_NAEBV?$Matrix2x4@M@01@0@Z",
 "?Scaleform_Render_op_equals_2@f4m_14233f390@@YA_NPEBX00@Z": "??8Render@Scaleform@@YA_NAEBV?$Matrix3x4@M@01@0@Z",
 "?SetTextureMatrix@HMatrix@MatrixPoolImpl@Render@Scaleform@f4m_14233fd50@@QEAAXAEBV?$Matrix2x4@M@345@I@Z": "?SetTextureMatrix@HMatrix@MatrixPoolImpl@Render@Scaleform@@QEAAXAEBV?$Matrix2x4@M@34@I@Z",
@@ -111,11 +105,5 @@
 "Scaleform_Memory_pGlobalHeap": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "memcmp_f": "memcmp",
 "memmove_f": "memmove"
-},
-"2": {
-"?SetMatrix2D@HMatrix@MatrixPoolImpl@Render@Scaleform@f4m_14233faf0@@QEAAXAEBV?$Matrix2x4@M@345@@Z": "?SetMatrix2D@HMatrix@MatrixPoolImpl@Render@Scaleform@@QEAAXAEBV?$Matrix2x4@M@34@@Z",
-"?reallocMatrixData@MatrixPool@MatrixPoolImpl@Render@Scaleform@f4m_14233faf0@@AEAA_NPEAUEntryHandle@2345@I@Z": "?reallocMatrixData@MatrixPool@MatrixPoolImpl@Render@Scaleform@@AEAA_NPEAUEntryHandle@234@I@Z",
-"DAT_143872fd4": "?MatrixElementSizeTable@HMatrixConstants@MatrixPoolImpl@Render@Scaleform@@2PAUElementsInfo@1234@A+0x4",
-"Render_Matrix3x4_Identity": "?Identity@?$Matrix3x4@M@Render@Scaleform@@2V123@A"
 }
 }

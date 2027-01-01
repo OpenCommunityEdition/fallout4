@@ -1,14 +1,14 @@
 {
-"1": {
-"??$hkAllocate@VhkVector4f@f4m_14187da60@@@f4m_14187da60@@YAPEAVhkVector4f@0@HH@Z": "??$hkAllocate@VhkVector4f@@@@YAPEAVhkVector4f@@HH@Z",
+"2": {
+"?setPoseLocalDense@hkbGeneratorOutput@f4m_14187da00@@QEAAXXZ": "?setPoseLocalDense@hkbGeneratorOutput@@QEAAXXZ"
+},
+"3": {
 "??0hkbGeneratorOutput@f4m_14187d870@@QEAA@AEBUOutputSetup@01@@Z": "??0hkbGeneratorOutput@@QEAA@AEBUOutputSetup@0@@Z",
 "?computeTrackBufferSizeBytes@hkbGeneratorOutputUtils@f4m_14187d870@@SAHHPEAUTrackInfo@12@@Z": "?computeTrackBufferSizeBytes@hkbGeneratorOutputUtils@@SAHHPEAUTrackInfo@1@@Z",
-"?easyAlloc@hkMemoryRouter@f4m_14187da60@@SAPEAXAEAVhkMemoryAllocator@2@H@Z": "?easyAlloc@hkMemoryRouter@@SAPEAXAEAVhkMemoryAllocator@@H@Z",
 "?hkMemoryRouter_easyAlloc@f4m_14187d7e0@@YAPEAUAllocHeader_14187d9b0@1@PEAXI@Z": "?easyAlloc@hkMemoryRouter@@SAPEAXAEAVhkMemoryAllocator@@H@Z",
 "?hkMemoryRouter_easyAlloc@f4m_14187d9b0@@YAPEAUAllocHeader_14187d9b0@1@PEAXI@Z": "?easyAlloc@hkMemoryRouter@@SAPEAXAEAVhkMemoryAllocator@@H@Z",
 "?hkMemoryRouter_s_memoryRouter@f4m_14187d7e0@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkMemoryRouter_s_memoryRouter@f4m_14187d9b0@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_14187da60@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkbGeneratorOutputUtils_computeTrackBufferSizeBytes@f4m_14187d7e0@@YAIHPEBI@Z": "?computeTrackBufferSizeBytes@hkbGeneratorOutputUtils@@SAHHPEAUTrackInfo@1@@Z",
 "?hkbGeneratorOutputUtils_initTracks@f4m_14187d7e0@@YAXIHPEBIPEAX@Z": "?initTracks@hkbGeneratorOutputUtils@@SAXHHPEBUTrackInfo@1@PEAUTracks@hkbGeneratorOutput@@@Z",
 "?hkbGeneratorOutput_ctor@f4m_14187d7e0@@YAPEAUHandle_14187d7e0@1@PEAU21@@Z": "??0hkbGeneratorOutput@@QEAA@XZ",
@@ -16,7 +16,9 @@
 "?initTrackInfos@hkbGeneratorOutputUtils@f4m_14187d870@@SAXHHHHHHPEAUTrackInfo@12@AEBVhkBitField@2@@Z": "?initTrackInfos@hkbGeneratorOutputUtils@@SAXHHHHHHPEAUTrackInfo@1@AEBVhkBitField@@@Z",
 "?initTracks@hkbGeneratorOutputUtils@f4m_14187d870@@SAXHHPEBUTrackInfo@12@PEAUTracks@hkbGeneratorOutput@2@@Z": "?initTracks@hkbGeneratorOutputUtils@@SAXHHPEBUTrackInfo@1@PEAUTracks@hkbGeneratorOutput@@@Z"
 },
-"2": {
-"?setPoseLocalDense@hkbGeneratorOutput@f4m_14187da00@@QEAAXXZ": "?setPoseLocalDense@hkbGeneratorOutput@@QEAAXXZ"
+"4": {
+"??$hkAllocate@VhkVector4f@f4m_14187da60@@@f4m_14187da60@@YAPEAVhkVector4f@0@HH@Z": "??$hkAllocate@VhkVector4f@@@@YAPEAVhkVector4f@@HH@Z",
+"?easyAlloc@hkMemoryRouter@f4m_14187da60@@SAPEAXAEAVhkMemoryAllocator@2@H@Z": "?easyAlloc@hkMemoryRouter@@SAPEAXAEAVhkMemoryAllocator@@H@Z",
+"?hkMemoryRouter_s_memoryRouter@f4m_14187da60@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
 }
 }

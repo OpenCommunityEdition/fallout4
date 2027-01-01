@@ -1,0 +1,18 @@
+// The inline functions and templates of headers that the original's compiler wrote out for PowerArmor_Shared.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#include "shared/formcomponents/tesform.h"
+#include "shared/tesforms/character/bgsperk.h"
+#include "shared/tesforms/gameplay/bgssoundcategorysnapshot.h"
+#include "shared/tesforms/objects/tesammo.h"
+#include "shared/tesforms/objects/tescombatstyle.h"
+#include "shared/tesforms/objects/teslight.h"
+#include "shared/tesforms/objects/tesobjectarmo.h"
+#include "shared/tesforms/objects/tesobjectweap.h"
+
+template BGSPerk * GetFormAsTypeChecked<BGSPerk>(TESForm *);
+template BGSSoundCategorySnapshot * GetFormAsTypeChecked<BGSSoundCategorySnapshot>(TESForm *);
+template TESAmmo * GetFormAsTypeChecked<TESAmmo>(TESForm *);
+template TESCombatStyle * GetFormAsTypeChecked<TESCombatStyle>(TESForm *);
+template TESObjectARMO * GetFormAsTypeChecked<TESObjectARMO>(TESForm *);
+template TESObjectLIGH * GetFormAsTypeChecked<TESObjectLIGH>(TESForm *);
+template TESObjectWEAP * GetFormAsTypeChecked<TESObjectWEAP>(TESForm *);

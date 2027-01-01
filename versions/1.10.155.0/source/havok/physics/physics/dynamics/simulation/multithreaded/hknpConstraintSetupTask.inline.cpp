@@ -1,0 +1,10 @@
+// The inline functions and templates of headers that the original's compiler wrote out for hknpConstraintSetupTask.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hknpBuildConstraintJacobiansTask;
+class __declspec(dllexport) hknpPrepareConstraintsTask;
+
+#include "havok/physics/physics/dynamics/simulation/multithreaded/hknpconstraintsetuptask.h"
+#include "havok/physics/physics/dynamics/solver/hknpsolverdata.h"
+#include "havok/source/common/base/types/hkbasetypes.h"
+
+template hkPadSpu<hknpSolverData **>::hkPadSpu(hknpSolverData **);

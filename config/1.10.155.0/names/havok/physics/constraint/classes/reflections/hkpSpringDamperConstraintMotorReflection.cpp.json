@@ -1,7 +1,5 @@
 {
-"1": {
-"??2hkpSpringDamperConstraintMotor@f4m_141de28e0@@SAPEAX_KPEAX@Z": "??2hkpSpringDamperConstraintMotor@@SAPEAX_KPEAX@Z",
-"?DAT_142c4a7c0@f4m_141de28d0@@3PAEA": "??_7hkBaseObject@@6B@",
+"2": {
 "?DAT_142e50518@f4m_141de2880@@3EA": "??_7hkpSpringDamperConstraintMotor@@6B@",
 "?DAT_142e50518@f4m_141de28b0@@3PAEA": "??_7hkpSpringDamperConstraintMotor@@6B@",
 "?DAT_142e50518@f4m_141de28c0@@3PAEA": "??_7hkpSpringDamperConstraintMotor@@6B@",
@@ -17,17 +15,13 @@
 "?getVtablehkpSpringDamperConstraintMotor_f@f4m_141de28b0@@YAPEAXXZ": "getVtablehkpSpringDamperConstraintMotor",
 "?getVtablehkpSpringDamperConstraintMotor_f@f4m_142afbce0@@YAPEAXXZ": "getVtablehkpSpringDamperConstraintMotor",
 "?hkClass_ctor@f4m_142afbc70@@YAXPEAXPEBD0I_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141de28f0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkpLimitedForceConstraintMotorClass@f4m_142afbc70@@3PAEA": "?hkpLimitedForceConstraintMotorClass@@3VhkClass@@B",
 "?hkpSpringDamperConstraintMotorClass_Members@f4m_142afbc70@@3PAEA": "hkpSpringDamperConstraintMotorClass_Members",
 "?hkpSpringDamperConstraintMotorClass_f@f4m_142afbc70@@3PAEA": "?hkpSpringDamperConstraintMotorClass@@3VhkClass@@B",
 "?hkpSpringDamperConstraintMotorTypeInfo_f@f4m_142afbce0@@3PEBDEB": "?hkpSpringDamperConstraintMotorTypeInfo@@3VhkTypeInfo@@B",
 "?hkpSpringDamperConstraintMotor_ctor@f4m_141de28c0@@YAPEAUObject@1@PEAU21@@Z": "??0hkpSpringDamperConstraintMotor@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hkpSpringDamperConstraintMotor_dtor@f4m_141de28d0@@YAPEAXPEAUObject@1@@Z": "??1hkpSpringDamperConstraintMotor@@UEAA@XZ",
-"?hkpSpringDamperConstraintMotor_op_delete@f4m_141de28f0@@YAXPEAUGameObject@1@_K@Z": "??3hkpSpringDamperConstraintMotor@@SAXPEAX_K@Z",
 "?init_hkpSpringDamperConstraintMotorClass@f4m_142afbc70@@YAXXZ": "`dynamic initializer for 'hkpSpringDamperConstraintMotorClass''",
 "?init_hkpSpringDamperConstraintMotorTypeInfo@f4m_142afbce0@@YAXXZ": "`dynamic initializer for 'hkpSpringDamperConstraintMotorTypeInfo''",
-"?target_141de2940@f4m_141de2940@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkpSpringDamperConstraintMotor@@UEAAPEAXI@Z",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
 }

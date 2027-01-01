@@ -1,7 +1,14 @@
 {
-"1": {
+"2": {
+"?BSPointerHandleManager_HandleEntries@f4m_140e8ff20@@3PAUEntry@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@f4m_140e8ff20@@@1@A": "?HandleEntries@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1PAVEntry@1@A",
+"?GetFormByNumericID@TESForm@f4m_140e8ff20@@SAPEAV12@I@Z": "?GetFormByNumericID@TESForm@@SAPEAV1@I@Z",
+"?GetMusicType@TESObjectCELL@f4m_140e8ff20@@QEAAPEAVBGSMusicType@2@XZ": "?GetMusicType@TESObjectCELL@@QEAAPEAVBGSMusicType@@XZ",
+"?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@f4m_140e8ff20@@VHandleManager@2@@f4m_140e8ff20@@SA_NAEBV?$BSPointerHandle@VActor@f4m_140e8ff20@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@AEAV?$NiPointer@VActor@f4m_140e8ff20@@@2@@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@VHandleManager@@@@SA_NAEBV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VActor@@@@@Z",
+"?ProcessEvent@BGSPlayerMusicChanger@f4m_140e8ff20@@UEAA?AW4BSEventNotifyControl@2@AEBUBGSActorCellEvent@2@PEAV?$BSTEventSource@UBGSActorCellEvent@f4m_140e8ff20@@@2@@Z": "?ProcessEvent@BGSPlayerMusicChanger@@UEAA?AW4BSEventNotifyControl@@AEBUBGSActorCellEvent@@PEAV?$BSTEventSource@UBGSActorCellEvent@@@@@Z",
+"?ProcessEvent@BSMusicEvent@f4m_140e8ff20@@SAXAEBU12@@Z": "?ProcessEvent@BSMusicEvent@@SAXAEBU1@@Z"
+},
+"3": {
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
-"?AddUninitialized@BSTEventSinkBGSActorDeathEventPtrArray@f4m_140e906f0@@QEAAIXZ": "?AddUninitialized@?$BSTArray@PEAV?$BSTEventSink@UBGSActorDeathEvent@@@@VBSTArrayHeapAllocator@@@@AEAAIXZ",
 "?BGSAudio_QDeathMusic@f4m_140e90030@@YAPEAUInfo_140e90030@1@XZ": "?QDeathMusic@BGSAudio@@YAPEAVBGSMusicType@@XZ",
 "?BGSPlayerMusicChanger_ProcessEvent@Sink_140e90030@f4m_140e90030@@UEAAHPEAX@Z": "?ProcessEvent@BGSPlayerMusicChanger@@UEAA?AW4BSEventNotifyControl@@AEBUBGSActorDeathEvent@@PEAV?$BSTEventSource@UBGSActorDeathEvent@@@@@Z",
 "?BGSPlayerMusicChanger_Revert@f4m_140e90120@@YAXPEAUOwner@1@@Z": "?Revert@BGSPlayerMusicChanger@@QEAAXXZ",
@@ -21,11 +28,6 @@
 "?BSResource_Streamer_RescheduleEntry@f4m_140e8fe80@@YAXPEAX0I@Z": "?RescheduleEntry@?$Streamer@V?$RHandleType@V?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSModelDB@@@2@@BSResource@@$0BAAA@@BSResource@@QEAAXPEAV?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@2@I@Z",
 "?BSResource_Streamer_RescheduleEntry_2@f4m_140e90270@@YAXPEAX0I@Z": "?RescheduleEntry@?$Streamer@V?$RHandleType@V?$Entry@PEAUCpuBuffer@BSStaticTriShapeDB@@UCArgs@?$EntryDBTraits@UDBTraits@BSStaticTriShapeDB@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@2@@BSResource@@$0EAAA@@BSResource@@QEAAXPEAV?$Entry@PEAUCpuBuffer@BSStaticTriShapeDB@@UCArgs@?$EntryDBTraits@UDBTraits@BSStaticTriShapeDB@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@BSResource@@@2@I@Z",
 "?BSResource_Streamer_RescheduleEntry_3@f4m_140e902f0@@YAXPEAX0I@Z": "?RescheduleEntry@?$Streamer@V?$RHandleType@V?$Entry@PEAVBSAnimationDBData@@UCArgs@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@2@@BSResource@@$0EAA@@BSResource@@QEAAXPEAV?$Entry@PEAVBSAnimationDBData@@UCArgs@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@2@I@Z",
-"?BSSpinLock_Lock@f4m_140e90770@@YAXPEAUBSSpinLock@@PEBD@Z": "?Lock@BSSpinLock@@QEAAXPEBD@Z",
-"?BSTArray_Add@f4m_140e90690@@YAIPEAUPointerArray@1@AEBQEAX@Z": "?Add@?$BSTArray@PEAV?$BSTEventSink@UBGSActorDeathEvent@@@@VBSTArrayHeapAllocator@@@@QEAAIAEBQEAV?$BSTEventSink@UBGSActorDeathEvent@@@@@Z",
-"?BSTArray_RemoveFast@f4m_140e90920@@YAXPEAXII@Z": "?RemoveFast@?$BSTArray@PEAV?$BSTEventSink@UBGSActorDeathEvent@@@@VBSTArrayHeapAllocator@@@@QEAAXII@Z",
-"?BSTEventSource_RegisterSink_2@f4m_140e90770@@YAXPEAUEventSinkLists@1@PEAX@Z": "?RegisterSink@?$BSTEventSource@UBGSActorDeathEvent@@@@QEAAXPEAV?$BSTEventSink@UBGSActorDeathEvent@@@@@Z",
-"?DAT_142c494e8@f4m_142aa92d0@@3MA": "__real@41700000",
 "?DAT_142c4bb83@f4m_140e90030@@3QBDB": "??_C@_00CNPNBAHC@?$AA@",
 "?DAT_142c4bb83@f4m_140e90120@@3PADA": "??_C@_00CNPNBAHC@?$AA@",
 "?DAT_1438ccfd0@f4m_140e902f0@@3PEAEEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@XZ@4PEAV34@EA",
@@ -41,19 +43,10 @@
 "?DAT_145ac7a48@f4m_142aa93d0@@3MA": "vHk2BSScaleSC+0x8",
 "?DAT_145ac7a54@f4m_142aa93a0@@3MA": "vBS2HkScaleSC+0x4",
 "?DAT_145ac7a58@f4m_142aa93a0@@3MA": "vBS2HkScaleSC+0x8",
-"?DEG_15_f@f4m_142aa92d0@@3MA": "DEG_15",
 "?DEG_15_f@f4m_142aa9340@@3MA": "DEG_15",
-"?DEG_1_f@f4m_142aa92d0@@3MA": "DEG_1",
-"?DEG_1_f@f4m_142aa92f0@@3MA": "DEG_1",
 "?DEG_1_f@f4m_142aa9360@@3MA": "DEG_1",
 "?DEG_1_f@f4m_142aa9380@@3MA": "DEG_1",
-"?DEG_TO_RAD@f4m_142aa92f0@@3MA": "DEG_TO_RAD",
 "?EmptyIdentifierSC_f@f4m_142aa9310@@3PAEA": "EmptyIdentifierSC",
-"?Find_2@f4m_140e90560@@YAHPEAUPointerArray@1@AEBQEAX@Z": "??$Find@PEAV?$BSTEventSink@UBGSActorDeathEvent@@@@VBSTArrayHeapAllocator@@PEAV1@@@YAIAEBV?$BSTArray@PEAV?$BSTEventSink@UBGSActorDeathEvent@@@@VBSTArrayHeapAllocator@@@@AEBQEAV?$BSTEventSink@UBGSActorDeathEvent@@@@@Z",
-"?Find_f@f4m_140e90510@@YAHPEAUArr@1@PEAXI@Z": "??$Find@PEAV?$BSTEventSink@UBGSActorDeathEvent@@@@U?$ArrayEqualFunctor@PEAV?$BSTEventSink@UBGSActorDeathEvent@@@@PEAV1@@@VBSTArrayHeapAllocator@@PEAV1@@@YAIAEBV?$BSTArray@PEAV?$BSTEventSink@UBGSActorDeathEvent@@@@VBSTArrayHeapAllocator@@@@AEBQEAV?$BSTEventSink@UBGSActorDeathEvent@@@@IAEBU?$ArrayEqualFunctor@PEAV?$BSTEventSink@UBGSActorDeathEvent@@@@PEAV1@@@@Z",
-"?IsInArray@f4m_140e905b0@@YA_NAEAUBSTEventSinkBGSActorDeathEventPtrArray@1@AEAPEAUBSTEventSinkBGSActorDeathEvent@1@AEAUBSTEventSinkBGSActorDeathEventEqualFunctor@1@@Z": "??$IsInArray@PEAV?$BSTEventSink@UBGSActorDeathEvent@@@@U?$ArrayEqualFunctor@PEAV?$BSTEventSink@UBGSActorDeathEvent@@@@PEAV1@@@VBSTArrayHeapAllocator@@PEAV1@@@YA_NAEBV?$BSTArray@PEAV?$BSTEventSink@UBGSActorDeathEvent@@@@VBSTArrayHeapAllocator@@@@AEBQEAV?$BSTEventSink@UBGSActorDeathEvent@@@@AEBU?$ArrayEqualFunctor@PEAV?$BSTEventSink@UBGSActorDeathEvent@@@@PEAV1@@@@Z",
-"?IsInArray@f4m_140e90610@@YA_NAEAUBSTEventSinkBGSActorDeathEventPtrArray@1@AEAPEAUBSTEventSinkBGSActorDeathEvent@1@@Z": "??$IsInArray@PEAV?$BSTEventSink@UBGSActorDeathEvent@@@@VBSTArrayHeapAllocator@@PEAV1@@@YA_NAEBV?$BSTArray@PEAV?$BSTEventSink@UBGSActorDeathEvent@@@@VBSTArrayHeapAllocator@@@@AEBQEAV?$BSTEventSink@UBGSActorDeathEvent@@@@@Z",
-"?MoveItems@BSTEventSinkBGSActorDeathEventPtrArray@f4m_140e90740@@QEAAXIII@Z": "?MoveItems@?$BSTArray@PEAV?$BSTEventSink@UBGSActorDeathEvent@@@@VBSTArrayHeapAllocator@@@@AEAAXIII@Z",
 "?Movement_Constants_init_fMaxAngleToConsiderForwardC@f4m_142aa9340@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''",
 "?Movement_Constants_init_fSmallAngleS@f4m_142aa9360@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fSmallAngleS''",
 "?Movement_Constants_init_fSmallAngleSpeedS@f4m_142aa9380@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''",
@@ -87,8 +80,6 @@
 "?fMaxAngleToConsiderForwardC_f@f4m_142aa9340@@3MA": "fMaxAngleToConsiderForwardC",
 "?fSmallAngleS_f@f4m_142aa9360@@3MA": "fSmallAngleS",
 "?fSmallAngleSpeedS_f@f4m_142aa9380@@3MA": "fSmallAngleSpeedS",
-"?init_DEG_15@f4m_142aa92d0@@YAXXZ": "`dynamic initializer for 'DEG_15''",
-"?init_DEG_1@f4m_142aa92f0@@YAXXZ": "`dynamic initializer for 'DEG_1''",
 "?init_HandleEntries@f4m_142aa9240@@YAHXZ": "`dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
 "?init_HandleManagerLock@f4m_142aa9270@@YAXXZ": "`dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''",
 "?init_MaxKeyValue@f4m_142aa9280@@YAXXZ": "`dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer * __ptr64,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >,16384>::MaxKeyValue''",
@@ -117,13 +108,5 @@
 "DAT_1436d1390": "??_R0?AVBGSMusicType@@@8",
 "RTDynamicCast": "__RTDynamicCast",
 "TESForm_GetFormByNumericID": "?GetFormByNumericID@TESForm@@SAPEAV1@I@Z"
-},
-"2": {
-"?BSPointerHandleManager_HandleEntries@f4m_140e8ff20@@3PAUEntry@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@f4m_140e8ff20@@@1@A": "?HandleEntries@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1PAVEntry@1@A",
-"?GetFormByNumericID@TESForm@f4m_140e8ff20@@SAPEAV12@I@Z": "?GetFormByNumericID@TESForm@@SAPEAV1@I@Z",
-"?GetMusicType@TESObjectCELL@f4m_140e8ff20@@QEAAPEAVBGSMusicType@2@XZ": "?GetMusicType@TESObjectCELL@@QEAAPEAVBGSMusicType@@XZ",
-"?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@f4m_140e8ff20@@VHandleManager@2@@f4m_140e8ff20@@SA_NAEBV?$BSPointerHandle@VActor@f4m_140e8ff20@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@AEAV?$NiPointer@VActor@f4m_140e8ff20@@@2@@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@VHandleManager@@@@SA_NAEBV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VActor@@@@@Z",
-"?ProcessEvent@BGSPlayerMusicChanger@f4m_140e8ff20@@UEAA?AW4BSEventNotifyControl@2@AEBUBGSActorCellEvent@2@PEAV?$BSTEventSource@UBGSActorCellEvent@f4m_140e8ff20@@@2@@Z": "?ProcessEvent@BGSPlayerMusicChanger@@UEAA?AW4BSEventNotifyControl@@AEBUBGSActorCellEvent@@PEAV?$BSTEventSource@UBGSActorCellEvent@@@@@Z",
-"?ProcessEvent@BSMusicEvent@f4m_140e8ff20@@SAXAEBU12@@Z": "?ProcessEvent@BSMusicEvent@@SAXAEBU1@@Z"
 }
 }

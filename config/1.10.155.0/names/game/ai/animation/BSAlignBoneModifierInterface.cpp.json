@@ -1,5 +1,29 @@
 {
-"1": {
+"2": {
+"??0BSFixedString@f4m_140833c90@@QEAA@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
+"??1BSFixedString@f4m_140833c90@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
+"?BSConnectPoint_Parents_FindMatch@UnkTable_140833c90@f4m_140833c90@@QEAA?AVUnkEntryPtr_140833c90@2@AEBVBSFixedString@2@_K@Z": "?FindMatch@Parents@BSConnectPoint@@QEBA?AV?$BSTSmartPointer@VParent@BSConnectPoint@@UBSTSmartPointerIntrusiveRefCount@@@@AEBVBSFixedString@@PEBD@Z",
+"?BSConnectPoint_Parents_TagS@f4m_140833c90@@3EA": "?TagS@Parents@BSConnectPoint@@1VBSFixedString@@B",
+"?BSUtilities_GetObjectByName@f4m_140833c90@@YAPEAVUnkObject_140833c90@1@PEAX0_N1@Z": "?GetObjectByName@BSUtilities@@SAPEAVNiAVObject@@PEAV2@AEBVBSFixedString@@_N2@Z",
+"?DAT_1438cc980@f4m_140833c90@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_140833c90@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?GetWeaponGripConnectParent_f@f4m_140833c90@@YAXPEAX0PEBDPEAPEAXPEAVUnkEntryPtr_140833c90@1@@Z": "?GetWeaponGripConnectParent@?A0xf5904b08@@YAXPEAVNiAVObject@@AEBVBSFixedString@@PEBDAEAPEAV2@AEAV?$BSTSmartPointer@VParent@BSConnectPoint@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+"?MemoryManager_UpdateInitState@f4m_140833c90@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?NiObjectNET_GetExtraData@f4m_140833c90@@YAPEAVUnkTable_140833c90@1@PEAX0@Z": "?GetExtraData@NiObjectNET@@QEBAPEAVNiExtraData@@AEBVBSFixedString@@@Z"
+},
+"3": {
+"?DirectX_g_XMMask3@f4m_140834280@@3T__m128@@B": "?g_XMMask3@DirectX@@3UXMVECTORI32@1@B",
+"?DirectX_g_XMMaskW@f4m_140834280@@3T__m128@@B": "?g_XMMaskW@DirectX@@3UXMVECTORI32@1@B",
+"?HK2NINS_f@f4m_140834280@@YAPEAUAlignedTransform@1@PEAU21@PEBUPackedTransform@1@@Z": "?HK2NINS@@YAAEAVNiTransform@@AEAV1@AEBVhkQsTransformf@@@Z",
+"?NiQuaternion_ToRotation@f4m_140834280@@YAXPEBUQuaternion@1@PEAUAlignedTransform@1@@Z": "?ToRotation@NiQuaternion@@QEBAXAEAVNiMatrix3@@@Z"
+},
+"4": {
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?WeaponForeGripTargetRootC_f@@3VBSFixedString@@A": "WeaponForeGripTargetRootC",
+"?WeaponGripTargetRootC_f@@3VBSFixedString@@A": "WeaponGripTargetRootC"
+},
+"5": {
 "?AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC@f4m_142a6e240@@YAXXZ": "AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''",
 "?BSAlignBoneModifierInterface_ctor@f4m_140833330@@YAPEAULimbIKUtility_140833330@1@PEAU21@@Z": "??0BSAlignBoneModifierInterface@@QEAA@XZ",
 "?BSFixedString_ctor@f4m_142a6e1a0@@YAXPEAUBSFixedString@1@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
@@ -43,14 +67,10 @@
 "?DAT_145a59058@f4m_142a6e2a0@@3MA": "vBS2HkScaleSC+0x8",
 "?DAT_145a59060@f4m_140833330@@3PEAULimbIKUtility_140833330@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VBSAlignBoneModifierInterface@@U?$BSTSingletonSDMOpStaticBuffer@VBSAlignBoneModifierInterface@@@@@@@@CAAEAPEAVBSAlignBoneModifierInterface@@XZ@4PEAV3@EA",
 "?DAT_145a59060@f4m_140834210@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VBSAlignBoneModifierInterface@@U?$BSTSingletonSDMOpStaticBuffer@VBSAlignBoneModifierInterface@@@@@@@@CAAEAPEAVBSAlignBoneModifierInterface@@XZ@4PEAV3@EA",
-"?DEG_15_f@f4m_142a6e150@@3MA": "DEG_15",
 "?DEG_15_f@f4m_142a6e220@@3MA": "DEG_15",
 "?DEG_15_f@f4m_142a6e240@@3MA": "DEG_15",
-"?DEG_1_f@f4m_142a6e150@@3MA": "DEG_1",
-"?DEG_1_f@f4m_142a6e170@@3MA": "DEG_1",
 "?DEG_1_f@f4m_142a6e260@@3MA": "DEG_1",
 "?DEG_1_f@f4m_142a6e280@@3MA": "DEG_1",
-"?DEG_TO_RAD@f4m_142a6e170@@3MA": "DEG_TO_RAD",
 "?DeleteBSAlignBoneModifierInterface@f4m_140834210@@YAPEAXPEAXI@Z": "??_EBSAlignBoneModifierInterface@@UEAAPEAXI@Z",
 "?DirectX_g_XMMask3@f4m_140834350@@3T__m128@@B": "?g_XMMask3@DirectX@@3UXMVECTORI32@1@B",
 "?EmptyIdentifierSC_f@f4m_142a6e190@@3PAEA": "EmptyIdentifierSC",
@@ -101,8 +121,6 @@
 "?fSmallAngleS_f@f4m_142a6e260@@3MA": "fSmallAngleS",
 "?fSmallAngleSpeedS_f@f4m_142a6e280@@3MA": "fSmallAngleSpeedS",
 "?hkQuaternionf_setMul@f4m_140834670@@YAXPEAUhkQuaternionf_140834670@1@PEBU21@1@Z": "?setMul@hkQuaternionf@@QEAAXAEBV1@0@Z",
-"?init_DEG_15@f4m_142a6e150@@YAXXZ": "`dynamic initializer for 'DEG_15''",
-"?init_DEG_1@f4m_142a6e170@@YAXXZ": "`dynamic initializer for 'DEG_1''",
 "?init_HandleEntries@f4m_142a6e0d0@@YAHXZ": "`dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
 "?init_HandleManagerLock@f4m_142a6e100@@YAPEAXXZ": "`dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''",
 "?init_MaxKeyValue@f4m_142a6e110@@YAPEAXXZ": "`dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer * __ptr64,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >,16384>::MaxKeyValue''",
@@ -126,29 +144,5 @@
 "?lambda_fddc439a_op_call@f4m_1408340b0@@YAHPEAUTypeMatcher@1@PEAPEAUForm@1@@Z": "<lambda_fddc439a7c4fa8027898b2c0cf893625>::operator()",
 "?vBS2HkScaleSC_f@f4m_142a6e2a0@@3MA": "vBS2HkScaleSC",
 "?vHk2BSScaleSC_f@f4m_142a6e2d0@@3MA": "vHk2BSScaleSC"
-},
-"2": {
-"??0BSFixedString@f4m_140833c90@@QEAA@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
-"??1BSFixedString@f4m_140833c90@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
-"?BSConnectPoint_Parents_FindMatch@UnkTable_140833c90@f4m_140833c90@@QEAA?AVUnkEntryPtr_140833c90@2@AEBVBSFixedString@2@_K@Z": "?FindMatch@Parents@BSConnectPoint@@QEBA?AV?$BSTSmartPointer@VParent@BSConnectPoint@@UBSTSmartPointerIntrusiveRefCount@@@@AEBVBSFixedString@@PEBD@Z",
-"?BSConnectPoint_Parents_TagS@f4m_140833c90@@3EA": "?TagS@Parents@BSConnectPoint@@1VBSFixedString@@B",
-"?BSUtilities_GetObjectByName@f4m_140833c90@@YAPEAVUnkObject_140833c90@1@PEAX0_N1@Z": "?GetObjectByName@BSUtilities@@SAPEAVNiAVObject@@PEAV2@AEBVBSFixedString@@_N2@Z",
-"?DAT_1438cc980@f4m_140833c90@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_140833c90@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?GetWeaponGripConnectParent_f@f4m_140833c90@@YAXPEAX0PEBDPEAPEAXPEAVUnkEntryPtr_140833c90@1@@Z": "?GetWeaponGripConnectParent@?A0xf5904b08@@YAXPEAVNiAVObject@@AEBVBSFixedString@@PEBDAEAPEAV2@AEAV?$BSTSmartPointer@VParent@BSConnectPoint@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
-"?MemoryManager_UpdateInitState@f4m_140833c90@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?NiObjectNET_GetExtraData@f4m_140833c90@@YAPEAVUnkTable_140833c90@1@PEAX0@Z": "?GetExtraData@NiObjectNET@@QEBAPEAVNiExtraData@@AEBVBSFixedString@@@Z"
-},
-"3": {
-"?DirectX_g_XMMask3@f4m_140834280@@3T__m128@@B": "?g_XMMask3@DirectX@@3UXMVECTORI32@1@B",
-"?DirectX_g_XMMaskW@f4m_140834280@@3T__m128@@B": "?g_XMMaskW@DirectX@@3UXMVECTORI32@1@B",
-"?HK2NINS_f@f4m_140834280@@YAPEAUAlignedTransform@1@PEAU21@PEBUPackedTransform@1@@Z": "?HK2NINS@@YAAEAVNiTransform@@AEAV1@AEBVhkQsTransformf@@@Z",
-"?NiQuaternion_ToRotation@f4m_140834280@@YAXPEBUQuaternion@1@PEAUAlignedTransform@1@@Z": "?ToRotation@NiQuaternion@@QEBAXAEAVNiMatrix3@@@Z"
-},
-"4": {
-"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?WeaponForeGripTargetRootC_f@@3VBSFixedString@@A": "WeaponForeGripTargetRootC",
-"?WeaponGripTargetRootC_f@@3VBSFixedString@@A": "WeaponGripTargetRootC"
 }
 }

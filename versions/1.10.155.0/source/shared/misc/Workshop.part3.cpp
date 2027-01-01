@@ -2580,57 +2580,6 @@ void Workshop_init_CurrentPlacementItemData()
 }
 }   // namespace f4m_1429b9530
 
-// @f4 0x1429b95a0
-// `dynamic initializer for 'DEG_15''   bscoremath.h:47
-namespace f4m_1429b95b0 {
-extern float DEG_1_f;
-extern float DAT_142c494e8;
-extern float DEG_15_f;
-
-void init_DEG_15()
-{
-	DEG_15_f = DAT_142c494e8 * DEG_1_f;
-}
-}   // namespace f4m_1429b95b0
-
-// @f4 0x1429b95c0
-// `dynamic initializer for 'DEG_180''   bscoremath.h:56
-namespace f4m_1429b95d0 {
-extern float DEG_1_f;
-extern float DAT_142c54434;
-extern float DEG_180_f;
-
-void init_DEG_180()
-{
-	DEG_180_f = DAT_142c54434 * DEG_1_f;
-}
-}   // namespace f4m_1429b95d0
-
-// @f4 0x1429b95e0
-// `dynamic initializer for 'DEG_1''   bscoremath.h:44
-namespace f4m_1429b95f0 {
-extern float DEG_TO_RAD;
-extern float DEG_1_f;
-
-void init_DEG_1()
-{
-    DEG_1_f = DEG_TO_RAD;
-}
-}   // namespace f4m_1429b95f0
-
-// @f4 0x1429b9600
-// `dynamic initializer for 'DEG_360''   bscoremath.h:58
-namespace f4m_1429b9610 {
-extern float DEG_1_f;
-extern float DAT_142c66a6c;
-extern float DEG_360_f;
-
-void init_DEG_360()
-{
-	DEG_360_f = DAT_142c66a6c * DEG_1_f;
-}
-}   // namespace f4m_1429b9610
-
 // @f4 0x1429b9620
 // Workshop::`dynamic initializer for 'DropUnsupportedItemsA''   workshop.cpp:5855
 namespace f4m_1429b9630 {

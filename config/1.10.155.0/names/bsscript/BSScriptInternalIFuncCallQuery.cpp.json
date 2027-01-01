@@ -1,5 +1,29 @@
 {
-"1": {
+"2": {
+"??0BSFixedString@f4m_142794710@@QEAA@XZ": "??0BSFixedString@@QEAA@XZ",
+"??1BSFixedString@f4m_142794710@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
+"?AddToStringTable@WritableStringTable@Internal@BSScript@f4m_142794710@@QEAAXAEBVBSFixedString@4@@Z": "?AddToStringTable@WritableStringTable@Internal@BSScript@@QEAAXAEBVBSFixedString@@@Z",
+"?BSTArrayBase_ctor@f4m_142794710@@YAXPEAUBSTArrayBase@@@Z": "??0BSTArrayBase@@QEAA@XZ",
+"?BSTArrayBase_dtor@f4m_142794710@@YAXPEAUBSTArrayBase@@@Z": "??1BSTArrayBase@@IEAA@XZ",
+"?Cleanup@Variable@BSScript@f4m_142794710@@AEAAXXZ": "?Cleanup@Variable@BSScript@@AEAAXXZ",
+"?Deallocate@BSScrapArrayAllocator@f4m_142794710@@QEAAXXZ": "?Deallocate@BSScrapArrayAllocator@@QEAAXXZ",
+"?PreSave@IFuncCallQuery@Internal@BSScript@f4m_142794710@@QEBAXAEAVIVMSaveLoadInterface@34@@Z": "?PreSave@IFuncCallQuery@Internal@BSScript@@QEBAXAEAVIVMSaveLoadInterface@3@@Z",
+"?PreSave@Variable@BSScript@f4m_142794710@@QEBAXAEAVIVMSaveLoadInterface@23@@Z": "?PreSave@Variable@BSScript@@QEBAXAEAVIVMSaveLoadInterface@2@@Z"
+},
+"3": {
+"?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?BSFixedString_ctor@@YAXPEAVBSFixedString@@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
+"?BSTArray_ctor@@YAXPEAXPEBX@Z": "??$?0VVariable@BSScript@@VBSScrapArrayAllocator@@@?$BSTArray@VVariable@BSScript@@VBSTArrayHeapAllocator@@@@QEAA@AEBV?$BSTArray@VVariable@BSScript@@VBSScrapArrayAllocator@@@@@Z",
+"?Cleanup@Variable@BSScript@@QEAAXXZ": "?Cleanup@Variable@BSScript@@AEAAXXZ",
+"?DAT_142c4bb83@@3QBEB": "??_C@_00CNPNBAHC@?$AA@",
+"?DAT_1458d4170@@3VBSFixedString@@A": "?empty@?1??QEmptyString@BSFixedString@@SAAEBV2@XZ@4V2@A",
+"?DAT_1458d4178@@3IA": "??_B?1??QEmptyString@BSFixedString@@SAAEBV1@XZ@51",
+"?QEmptyString_2_destroy_empty@@YAXXZ": "??__Fempty@?1??QEmptyString@BSFixedString@@SAAEBV1@XZ@YAXXZ",
+"?atexit_f@@YAXP6AXXZ@Z": "atexit",
+"?etMemContextS@@3HA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+},
+"4": {
 "??0BSFixedString@f4m_142794870@@QEAA@XZ": "??0BSFixedString@@QEAA@XZ",
 "?BSFixedString_ctor@f4m_142b493d0@@YAXPEAVBSFixedString@1@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
 "?BSFixedString_ctor@f4m_142b49400@@YAXPEAX0@Z": "??0BSFixedString@@QEAA@PEBD@Z",
@@ -11,7 +35,6 @@
 "?BSFixedString_dtor@f4m_142c07ca0@@YAXPEAX@Z": "??1BSFixedString@@QEAA@XZ",
 "?BSFixedString_dtor@f4m_142c07cb0@@YAXPEAX@Z": "??1BSFixedString@@QEAA@XZ",
 "?BSFixedString_dtor@f4m_142c07cc0@@YAXPEAX@Z": "??1BSFixedString@@QEAA@XZ",
-"?BSScrapArray@BSScript_VariableScrapArray@f4m_142794f50@@QEAAPEAV12@I@Z": "??0?$BSScrapArray@VVariable@BSScript@@@@QEAA@I@Z",
 "?BSScript_Constants_destroy_sBaseObjectNameC@f4m_142b493d0@@YAXXZ": "BSScript::Constants::`dynamic atexit destructor for 'sBaseObjectNameC''",
 "?BSScript_Constants_destroy_sBaseObjectNameC@f4m_142c07c80@@YAXXZ": "BSScript::Constants::`dynamic atexit destructor for 'sBaseObjectNameC''",
 "?BSScript_Constants_destroy_sEmptyStateNameC@f4m_142b49400@@YAXXZ": "BSScript::Constants::`dynamic atexit destructor for 'sEmptyStateNameC''",
@@ -27,11 +50,6 @@
 "?BSScript_Constants_init_sSelfVarNameC@f4m_142b49430@@YAXXZ": "BSScript::Constants::`dynamic initializer for 'sSelfVarNameC''",
 "?BSScript_Constants_init_sStateVarNameC@f4m_142b49460@@YAXXZ": "BSScript::Constants::`dynamic initializer for 'sStateVarNameC''",
 "?BSScript_Constants_init_sUngroupedPropertyGroupNameC@f4m_142b49490@@YAXXZ": "BSScript::Constants::`dynamic initializer for 'sUngroupedPropertyGroupNameC''",
-"?BSTArray@BSScript_VariableScrapBSTArray@f4m_142794fc0@@QEAAPEAV12@I@Z": "??0?$BSTArray@VVariable@BSScript@@VBSScrapArrayAllocator@@@@QEAA@I@Z",
-"?BSTArrayBase_InitialReserve@f4m_142794f50@@YAXPEAUBSTArrayBase@@AEAUIAllocatorFunctor@2@II@Z": "?InitialReserve@BSTArrayBase@@QEAA_NAEBUIAllocatorFunctor@1@II@Z",
-"?BSTArrayBase_InitialReserve@f4m_142794fc0@@YAXPEAUBSTArrayBase@@AEAUIAllocatorFunctor@2@II@Z": "?InitialReserve@BSTArrayBase@@QEAA_NAEBUIAllocatorFunctor@1@II@Z",
-"?BSTArrayBase_ctor@f4m_142794f50@@YAXPEAUBSTArrayBase@@@Z": "??0BSTArrayBase@@QEAA@XZ",
-"?BSTArrayBase_ctor@f4m_142794fc0@@YAXPEAUBSTArrayBase@@@Z": "??0BSTArrayBase@@QEAA@XZ",
 "?Cleanup@Variable@BSScript@f4m_142794870@@AEAAXXZ": "?Cleanup@Variable@BSScript@@AEAAXXZ",
 "?DAT_142c4bb83@f4m_142b49400@@3PAEA": "??_C@_00CNPNBAHC@?$AA@",
 "?DAT_142c4bb83@f4m_142b49490@@3PAEA": "??_C@_00CNPNBAHC@?$AA@",
@@ -58,29 +76,5 @@
 "BSFixedString_dtor": "??1BSFixedString@@QEAA@XZ",
 "BSTArrayBase_ctor": "??0BSTArrayBase@@QEAA@XZ",
 "BSTArrayBase_dtor": "??1BSTArrayBase@@IEAA@XZ"
-},
-"2": {
-"??0BSFixedString@f4m_142794710@@QEAA@XZ": "??0BSFixedString@@QEAA@XZ",
-"??1BSFixedString@f4m_142794710@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
-"?AddToStringTable@WritableStringTable@Internal@BSScript@f4m_142794710@@QEAAXAEBVBSFixedString@4@@Z": "?AddToStringTable@WritableStringTable@Internal@BSScript@@QEAAXAEBVBSFixedString@@@Z",
-"?BSTArrayBase_ctor@f4m_142794710@@YAXPEAUBSTArrayBase@@@Z": "??0BSTArrayBase@@QEAA@XZ",
-"?BSTArrayBase_dtor@f4m_142794710@@YAXPEAUBSTArrayBase@@@Z": "??1BSTArrayBase@@IEAA@XZ",
-"?Cleanup@Variable@BSScript@f4m_142794710@@AEAAXXZ": "?Cleanup@Variable@BSScript@@AEAAXXZ",
-"?Deallocate@BSScrapArrayAllocator@f4m_142794710@@QEAAXXZ": "?Deallocate@BSScrapArrayAllocator@@QEAAXXZ",
-"?PreSave@IFuncCallQuery@Internal@BSScript@f4m_142794710@@QEBAXAEAVIVMSaveLoadInterface@34@@Z": "?PreSave@IFuncCallQuery@Internal@BSScript@@QEBAXAEAVIVMSaveLoadInterface@3@@Z",
-"?PreSave@Variable@BSScript@f4m_142794710@@QEBAXAEAVIVMSaveLoadInterface@23@@Z": "?PreSave@Variable@BSScript@@QEBAXAEAVIVMSaveLoadInterface@2@@Z"
-},
-"3": {
-"?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
-"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?BSFixedString_ctor@@YAXPEAVBSFixedString@@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
-"?BSTArray_ctor@@YAXPEAXPEBX@Z": "??$?0VVariable@BSScript@@VBSScrapArrayAllocator@@@?$BSTArray@VVariable@BSScript@@VBSTArrayHeapAllocator@@@@QEAA@AEBV?$BSTArray@VVariable@BSScript@@VBSScrapArrayAllocator@@@@@Z",
-"?Cleanup@Variable@BSScript@@QEAAXXZ": "?Cleanup@Variable@BSScript@@AEAAXXZ",
-"?DAT_142c4bb83@@3QBEB": "??_C@_00CNPNBAHC@?$AA@",
-"?DAT_1458d4170@@3VBSFixedString@@A": "?empty@?1??QEmptyString@BSFixedString@@SAAEBV2@XZ@4V2@A",
-"?DAT_1458d4178@@3IA": "??_B?1??QEmptyString@BSFixedString@@SAAEBV1@XZ@51",
-"?QEmptyString_2_destroy_empty@@YAXXZ": "??__Fempty@?1??QEmptyString@BSFixedString@@SAAEBV1@XZ@YAXXZ",
-"?atexit_f@@YAXP6AXXZ@Z": "atexit",
-"?etMemContextS@@3HA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 }
 }

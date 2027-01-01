@@ -1,5 +1,9 @@
 {
-"1": {
+"2": {
+"??0AllocBitSet1@HeapPT@Scaleform@f4m_14241e510@@QEAA@_K@Z": "??0AllocBitSet1@HeapPT@Scaleform@@QEAA@_K@Z",
+"??0Bookkeeper@HeapPT@Scaleform@f4m_14241e510@@QEAA@PEAVSysAllocPaged@23@_K@Z": "??0Bookkeeper@HeapPT@Scaleform@@QEAA@PEAVSysAllocPaged@2@_K@Z"
+},
+"3": {
 "?Accept@Collection@f4m_14241e870@@QEAAXPEAVVisitor@2@I@Z": "?VisitMem@Bookkeeper@HeapPT@Scaleform@@QEBAXPEAVMemVisitor@Heap@3@I@Z",
 "?Alloc@AllocBitSet1@HeapPT@Scaleform@f4m_14241e5d0@@QEAAPEAX_KPEAPEAUHeapSegment@Heap@34@@Z": "?Alloc@AllocBitSet1@HeapPT@Scaleform@@QEAAPEAX_KPEAPEAUHeapSegment@Heap@3@@Z",
 "?Free@AllocBitSet1@HeapPT@Scaleform@f4m_14241e6e0@@QEAAXPEAUHeapSegment@Heap@34@PEAX_K@Z": "?Free@AllocBitSet1@HeapPT@Scaleform@@QEAAXPEAUHeapSegment@Heap@3@PEAX_K@Z",
@@ -20,9 +24,5 @@
 "?allocSegment@Bookkeeper@HeapPT@Scaleform@f4m_14241e9a0@@AEAAPEAUHeapSegment@Heap@34@_K@Z": "?allocSegment@Bookkeeper@HeapPT@Scaleform@@AEAAPEAUHeapSegment@Heap@3@_K@Z",
 "?freeSegment@Bookkeeper@HeapPT@Scaleform@f4m_14241e6e0@@AEAAXPEAUHeapSegment@Heap@34@@Z": "?freeSegment@Bookkeeper@HeapPT@Scaleform@@AEAAXPEAUHeapSegment@Heap@3@@Z",
 "Scaleform_HeapPT_GlobalPageTable": "?GlobalPageTable@HeapPT@Scaleform@@3PEAVPageTable@12@EA"
-},
-"2": {
-"??0AllocBitSet1@HeapPT@Scaleform@f4m_14241e510@@QEAA@_K@Z": "??0AllocBitSet1@HeapPT@Scaleform@@QEAA@_K@Z",
-"??0Bookkeeper@HeapPT@Scaleform@f4m_14241e510@@QEAA@PEAVSysAllocPaged@23@_K@Z": "??0Bookkeeper@HeapPT@Scaleform@@QEAA@PEAVSysAllocPaged@2@_K@Z"
 }
 }

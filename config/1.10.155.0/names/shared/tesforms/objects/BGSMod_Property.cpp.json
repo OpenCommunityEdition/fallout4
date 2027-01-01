@@ -1,5 +1,10 @@
 {
-"1": {
+"2": {
+"?Compare@Mod@Property@BGSMod@f4m_1402fbe60@@QEBA_NAEBV1234@@Z": "?Compare@Mod@Property@BGSMod@@QEBA_NAEBV123@@Z",
+"?DAT_142c4b194@f4m_1402fbe60@@3MB": "__real@3a83126f",
+"__ImageBase": "_sub_140000000"
+},
+"3": {
 "??0BSFixedString@f4m_1402fc3c0@@QEAA@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
 "??4BSFixedString@f4m_1402fbdf0@@QEAAAEAV01@PEBD@Z": "??6BSFixedString@@QEAAAEAV0@PEBD@Z",
 "??4BSFixedString@f4m_1402fc3c0@@QEAAAEAV01@AEBV01@@Z": "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z",
@@ -23,10 +28,5 @@
 "DAT_1458d4170": "?empty@?1??QEmptyString@BSFixedString@@SAAEBV2@XZ@4V2@A",
 "DAT_1458d4178": "??_B?1??QEmptyString@BSFixedString@@SAAEBV1@XZ@51",
 "QEmptyString_2_destroy_empty": "??__Fempty@?1??QEmptyString@BSFixedString@@SAAEBV1@XZ@YAXXZ"
-},
-"2": {
-"?Compare@Mod@Property@BGSMod@f4m_1402fbe60@@QEBA_NAEBV1234@@Z": "?Compare@Mod@Property@BGSMod@@QEBA_NAEBV123@@Z",
-"?DAT_142c4b194@f4m_1402fbe60@@3MB": "__real@3a83126f",
-"__ImageBase": "_sub_140000000"
 }
 }

@@ -4394,17 +4394,6 @@ void BSImagespaceShaderVLSSliceStencil_RestoreGeometry(BSImagespaceShaderVLSSlic
 }
 }   // namespace f4m_142805680
 
-// @f4 0x142805680
-// ImageSpaceEffect::RestoreRenderStates   imagespaceeffect.h:187
-namespace f4m_142805690 {
-class BSImagespaceShaderVatsTargetDebug;
-
-bool ImageSpaceEffect_RestoreRenderStates(const BSImagespaceShaderVatsTargetDebug*)
-{
-    return false;
-}
-}   // namespace f4m_142805690
-
 // @f4 0x142805690
 // BSImagespaceShaderCopyShadowMapToArray::RestoreTechnique   bsimagespaceshadercopy.h:450
 namespace f4m_1428056a0 {
@@ -4842,123 +4831,6 @@ void Owner_142805b20::BSImagespaceShaderSSLRRaytracing_RestoreTechnique()
 }
 }   // namespace f4m_142805b20
 
-// @f4 0x142805be0
-// ImageSpaceEffect::ReturnTextures   imagespaceeffect.h:60
-namespace f4m_142805bf0 {
-class BSImagespaceShaderVatsTargetDebug;
-
-void ImageSpaceEffect_ReturnTextures(BSImagespaceShaderVatsTargetDebug*)
-{
-}
-}   // namespace f4m_142805bf0
-
-// @f4 0x142805bf0
-// BSGraphics::ShaderMacro::Set   bsgraphicstypes.h:665
-namespace f4m_142805c00 {
-struct Object_142805c00
-{
-    void BSGraphics_ShaderMacro_Set(void* first, void* second);
-
-    void* first; // 0x00
-    void* second; // 0x08
-};
-
-// Sets both values.
-void Object_142805c00::BSGraphics_ShaderMacro_Set(void* first, void* second)
-{
-    this->first = first;
-    this->second = second;
-}
-}   // namespace f4m_142805c00
-
-// @f4 0x142805c00
-// BSTArray<char const *,BSTArrayHeapAllocator>::SetAllocSize   bstarray.inl:451
-namespace f4m_142805c10 {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize(uint32_t count)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 8);
-}
-}   // namespace f4m_142805c10
-
-// @f4 0x142805ce0
-// ImageSpaceEffect::SetRenderStates   imagespaceeffect.h:186
-namespace f4m_142805cf0 {
-class BSImagespaceShaderVatsTargetDebug;
-
-bool ImageSpaceEffect_SetRenderStates(const BSImagespaceShaderVatsTargetDebug*)
-{
-    return false;
-}
-}   // namespace f4m_142805cf0
-
-// @f4 0x142805cf0
-// NiTArray<ImageSpaceTexture *,NiTMallocInterface<ImageSpaceTexture *> >::SetSize   nitarray.inl:77
-namespace f4m_142805d00 {
-// Resizes a pointer array. Entries above the new size are cleared before the
-// block is reallocated, and the vacated slots of the new block are nulled.
-// count tracks the number of non-null entries in the array.
-
-struct PointerArray
-{
-    void* vtable;
-    void** data;
-    uint16_t capacity;
-    uint16_t size;
-    uint16_t count;
-};
-
-void* NiMalloc(size_t size);
-void NiFree(void* memory);
-
-void NiTArray_SetSize(PointerArray* array, uint16_t newSize)
-{
-    if (newSize == array->capacity)
-        return;
-
-    if (newSize < array->size)
-    {
-        for (uint16_t i = newSize; i < array->size; ++i)
-        {
-            if (array->data[i])
-            {
-                array->data[i] = 0;
-                --array->count;
-            }
-        }
-        array->size = newSize;
-    }
-
-    void** oldData = array->data;
-    array->capacity = newSize;
-
-    if (newSize != 0)
-    {
-        array->data = static_cast<void**>(NiMalloc(static_cast<size_t>(newSize) * 8));
-        for (uint16_t i = 0; i < array->size; ++i)
-            array->data[i] = oldData[i];
-        for (uint16_t j = array->size; j < array->capacity; ++j)
-            array->data[j] = 0;
-    }
-    else
-    {
-        array->data = 0;
-    }
-
-    NiFree(oldData);
-}
-}   // namespace f4m_142805d00
-
 // @f4 0x142805de0
 // BSGraphics::Renderer::SetTexture   bsgraphicsrenderer.inl:1001
 namespace f4m_142805df0 {
@@ -4996,16 +4868,6 @@ void BSGraphics_Renderer_SetTexture_2(void* self, unsigned slot, unsigned mode, 
     state.SetSamplerFilter(slot, filter);
 }
 }   // namespace f4m_142805df0
-
-// @f4 0x142805e80
-// ImageSpaceEffect::Setup   imagespaceeffect.h:57
-namespace f4m_142805e90 {
-class BSImagespaceShaderVatsTargetDebug;
-
-void ImageSpaceEffect_Setup(BSImagespaceShaderVatsTargetDebug*)
-{
-}
-}   // namespace f4m_142805e90
 
 // @f4 0x142805e90
 // BSImagespaceShaderCopyShadowMapToArray::SetupGeometry   bsimagespaceshadercopy.h:457

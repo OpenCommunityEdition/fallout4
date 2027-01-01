@@ -1,0 +1,50 @@
+// The inline functions and templates of headers that the original's compiler wrote out for BSTerrainEffect.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) NiPSysModifier;
+class __declspec(dllexport) BSTerrainEffect;
+class __declspec(dllexport) NiMatrix3;
+class __declspec(dllexport) ITweenerNodeFollowerSetup;
+
+#include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
+#include "bscore/bstevent.h"
+#include "game/ai/bgsplayerevents.h"
+#include "game/ai/movement/itweenernodefollowersetup.h"
+#include "gamebryo/corelibs/nimain/nimatrix3.h"
+#include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
+#include "shared/tempeffects/bstempeffect.h"
+#include "shared/tempeffects/bsterraineffect.h"
+
+template void BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<PositionPlayerEvent> *const &>(unsigned int, unsigned int, BSTEventSink<PositionPlayerEvent> *const &);
+template unsigned int Find<BSTEventSink<PositionPlayerEvent> *, ArrayEqualFunctor<BSTEventSink<PositionPlayerEvent> *, BSTEventSink<PositionPlayerEvent> *>, BSTArrayHeapAllocator, BSTEventSink<PositionPlayerEvent> *>(BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<PositionPlayerEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<PositionPlayerEvent> *, BSTEventSink<PositionPlayerEvent> *> const &);
+template unsigned int Find<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator, BSTEventSink<PositionPlayerEvent> *>(BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<PositionPlayerEvent> *const &);
+template bool IsInArray<BSTEventSink<PositionPlayerEvent> *, ArrayEqualFunctor<BSTEventSink<PositionPlayerEvent> *, BSTEventSink<PositionPlayerEvent> *>, BSTArrayHeapAllocator, BSTEventSink<PositionPlayerEvent> *>(BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<PositionPlayerEvent> *const &, ArrayEqualFunctor<BSTEventSink<PositionPlayerEvent> *, BSTEventSink<PositionPlayerEvent> *> const &);
+template bool IsInArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator, BSTEventSink<PositionPlayerEvent> *>(BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<PositionPlayerEvent> *const &);
+template BSTArray<BSTerrainEffect::BoneAdjustment, BSTArrayHeapAllocator>::BSTArray<BSTerrainEffect::BoneAdjustment, BSTArrayHeapAllocator>();
+template BSTArrayConstIterator<BSTerrainEffect::BoneAdjustment>::BSTArrayConstIterator(BSTerrainEffect::BoneAdjustment const *);
+template BSTArrayIterator<BSTerrainEffect::BoneAdjustment>::BSTArrayIterator(BSTerrainEffect::BoneAdjustment *);
+template ConcreteTempEffectFactory<BSTerrainEffect, 0>::ConcreteTempEffectFactory<BSTerrainEffect, 0>();
+template BSTArray<BSTerrainEffect::BoneAdjustment, BSTArrayHeapAllocator>::~BSTArray<BSTerrainEffect::BoneAdjustment, BSTArrayHeapAllocator>();
+template BSTArrayConstIterator<BSTerrainEffect::BoneAdjustment>::~BSTArrayConstIterator<BSTerrainEffect::BoneAdjustment>();
+template BSTArrayIterator<BSTerrainEffect::BoneAdjustment>::~BSTArrayIterator<BSTerrainEffect::BoneAdjustment>();
+template ConcreteTempEffectFactory<BSTerrainEffect, 0>::~ConcreteTempEffectFactory<BSTerrainEffect, 0>();
+template bool BSTArrayConstIterator<BSTerrainEffect::BoneAdjustment>::operator!=(BSTArrayConstIterator<BSTerrainEffect::BoneAdjustment> const &) const;
+template BSTEventSink<PositionPlayerEvent> *const & BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTerrainEffect::BoneAdjustment & BSTArrayIterator<BSTerrainEffect::BoneAdjustment>::operator*() const;
+template BSTArrayIterator<BSTerrainEffect::BoneAdjustment> & BSTArrayIterator<BSTerrainEffect::BoneAdjustment>::operator++();
+template bool ArrayEqualFunctor<BSTEventSink<PositionPlayerEvent> *, BSTEventSink<PositionPlayerEvent> *>::operator()(BSTEventSink<PositionPlayerEvent> *const &, BSTEventSink<PositionPlayerEvent> *const &) const;
+template unsigned int BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<PositionPlayerEvent> *const &);
+template unsigned int BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator>::AddUninitialized();
+template unsigned int BSTArray<BSTerrainEffect::BoneAdjustment, BSTArrayHeapAllocator>::AddUninitialized();
+template void BSTArray<BSTerrainEffect::BoneAdjustment, BSTArrayHeapAllocator>::Clear(bool);
+template BSTempEffect * ConcreteTempEffectFactory<BSTerrainEffect, 0>::Create();
+template void BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<BSTerrainEffect::BoneAdjustment, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
+template unsigned int BSTArray<BSTerrainEffect::BoneAdjustment, BSTArrayHeapAllocator>::QAllocSize() const;
+template void BSTEventSource<PositionPlayerEvent>::RegisterSink(BSTEventSink<PositionPlayerEvent> *);
+template void BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
+template bool BSTArray<BSTerrainEffect::BoneAdjustment, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
+template void BSTEventSource<PositionPlayerEvent>::UnregisterSink(BSTEventSink<PositionPlayerEvent> *);
+template BSTArrayIterator<BSTerrainEffect::BoneAdjustment> BSTArray<BSTerrainEffect::BoneAdjustment, BSTArrayHeapAllocator>::begin();
+template BSTArrayIterator<BSTerrainEffect::BoneAdjustment> BSTArray<BSTerrainEffect::BoneAdjustment, BSTArrayHeapAllocator>::end();

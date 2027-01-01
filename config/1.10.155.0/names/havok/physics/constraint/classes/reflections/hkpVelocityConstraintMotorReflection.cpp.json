@@ -1,7 +1,5 @@
 {
-"1": {
-"??2hkpVelocityConstraintMotor@f4m_141de8e50@@SAPEAX_KPEAX@Z": "??2hkpVelocityConstraintMotor@@SAPEAX_KPEAX@Z",
-"?DAT_142c4a7c0@f4m_141de8e40@@3PAEA": "??_7hkBaseObject@@6B@",
+"2": {
 "?DAT_142e60b40@f4m_141de8df0@@3EA": "??_7hkpVelocityConstraintMotor@@6B@",
 "?DAT_142e60b40@f4m_141de8e20@@3PAEA": "??_7hkpVelocityConstraintMotor@@6B@",
 "?DAT_142e60b40@f4m_141de8e30@@3PAEA": "??_7hkpVelocityConstraintMotor@@6B@",
@@ -17,19 +15,15 @@
 "?getVtablehkpVelocityConstraintMotor_f@f4m_141de8e20@@YAPEAXXZ": "getVtablehkpVelocityConstraintMotor",
 "?getVtablehkpVelocityConstraintMotor_f@f4m_142b00df0@@YAPEAXXZ": "getVtablehkpVelocityConstraintMotor",
 "?hkClass_ctor@f4m_142b00d80@@YAXPEAXPEBD0I_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141de8e60@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkpLimitedForceConstraintMotorClass@f4m_142b00d80@@3PAEA": "?hkpLimitedForceConstraintMotorClass@@3VhkClass@@B",
 "?hkpVelocityConstraintMotorClass_Members@f4m_142b00d80@@3PAEA": "hkpVelocityConstraintMotorClass_Members",
 "?hkpVelocityConstraintMotorClass_f@f4m_141de8de0@@3PAEA": "?hkpVelocityConstraintMotorClass@@3VhkClass@@B",
 "?hkpVelocityConstraintMotorClass_f@f4m_142b00d80@@3PAEA": "?hkpVelocityConstraintMotorClass@@3VhkClass@@B",
 "?hkpVelocityConstraintMotorTypeInfo_f@f4m_142b00df0@@3PEBDEB": "?hkpVelocityConstraintMotorTypeInfo@@3VhkTypeInfo@@B",
 "?hkpVelocityConstraintMotor_ctor@f4m_141de8e30@@YAPEAUObject@1@PEAU21@@Z": "??0hkpVelocityConstraintMotor@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hkpVelocityConstraintMotor_dtor@f4m_141de8e40@@YAPEAXPEAUObject@1@@Z": "??1hkpVelocityConstraintMotor@@UEAA@XZ",
-"?hkpVelocityConstraintMotor_op_delete@f4m_141de8e60@@YAXPEAUGameObject@1@_K@Z": "??3hkpVelocityConstraintMotor@@SAXPEAX_K@Z",
 "?hkpVelocityConstraintMotor_staticClass@f4m_141de8de0@@YAPEAXXZ": "?staticClass@hkpVelocityConstraintMotor@@SAAEBVhkClass@@XZ",
 "?init_hkpVelocityConstraintMotorClass@f4m_142b00d80@@YAXXZ": "`dynamic initializer for 'hkpVelocityConstraintMotorClass''",
 "?init_hkpVelocityConstraintMotorTypeInfo@f4m_142b00df0@@YAXXZ": "`dynamic initializer for 'hkpVelocityConstraintMotorTypeInfo''",
-"?target_141de8eb0@f4m_141de8eb0@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkpVelocityConstraintMotor@@UEAAPEAXI@Z",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
 }

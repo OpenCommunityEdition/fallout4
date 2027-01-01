@@ -1583,11 +1583,3 @@ void BSShaderUtil::AddNoLightingPropertyRecurse(NiAVObject* apObject)
     }
 }
 }   // namespace f4m_142822560
-
-// @f4 0x142c09150
-// `dynamic atexit destructor for 'fDefaultFOV''
-namespace f4m_142c09160 {
-// src: PC_PDB_2019 0x142b4b7e0: fDefaultFOV. One definition, two functions: its dynamic initializer 0x142b4b7e0 and its atexit
-// destructor 0x142c09160.
-SettingT<INISettingCollection> fDefaultFOV("fDefaultFOV:Display", 80.0f);
-}   // namespace f4m_142c09160

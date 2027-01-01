@@ -151,18 +151,6 @@ void Reader::skipCommentTokens(Token& token) {
 }
 }   // namespace f4m_1414a02a0
 
-// @f4 0x1414a0650
-// std::basic_ostringstream<char,std::char_traits<char>,std::allocator<char> >::str   sstream:552
-namespace f4m_1414a0660 {
-void std_basic_stringbuf_str(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int);
-
-unsigned __int64 std_basic_ostringstream_str(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
-{
-	std_basic_stringbuf_str(auiArg0 + 8, auiArg1, auiArg2, auiArg3, 0);
-	return auiArg1;
-}
-}   // namespace f4m_1414a0660
-
 // @f4 0x1414a0a30
 // Json::strnpbrk   jsoncpp.cpp:4146
 namespace f4m_1414a0a40 {
@@ -218,52 +206,6 @@ namespace Json
 	}
 }
 }   // namespace f4m_1414a0ca0
-
-// @f4 0x1414a0e50
-// std::stack<Json::Value *,std::deque<Json::Value *,std::allocator<Json::Value *> > >::top   stack:132
-namespace f4m_1414a0e60 {
-// src: PC_PDB_2019 0x1414a0e60
-// std::stack<Json::Value *, std::deque<Json::Value *, std::allocator<Json::Value *> > >::top
-
-namespace {
-struct Deque;
-struct Iterator {
-    uint64_t map;
-    uint64_t reserved;
-    uint64_t index;
-};
-struct Block {
-    uint64_t reserved;
-    uint64_t blocks;
-    uint64_t count;
-};
-}
-
-extern "C" {
-Iterator* std_deque_end(Deque* self, Iterator* result);
-Iterator* std_Deque_iterator_op_minus(Iterator* self, Iterator* result, long long offset);
-}
-
-uint64_t* std_stack_top(Deque* self)
-{
-    Iterator after;
-    Iterator end;
-    Iterator* const last = std_deque_end(self, &end);
-    Iterator* const position = std_Deque_iterator_op_minus(last, &after, 1);
-
-    uint64_t* block = reinterpret_cast<uint64_t*>(position->map);
-    if (block != nullptr) {
-        block = reinterpret_cast<uint64_t*>(*block);
-    }
-    Block* const control = reinterpret_cast<Block*>(block);
-    const uint64_t countValue = control->count;
-    const uint64_t index = position->index;
-    const uint64_t slotIndex = (index >> 1) & (countValue - 1);
-    uint64_t** const slots = reinterpret_cast<uint64_t**>(control->blocks);
-    uint64_t* const slot = slots[slotIndex];
-    return slot + (index & 1);
-}
-}   // namespace f4m_1414a0e60
 
 // @f4 0x1414a0f10
 // Json::BuiltStyledStreamWriter::unindent   jsoncpp.cpp:4959

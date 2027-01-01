@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?allocateAndAccessNewBlock@Writer@hkBlockStreamBase@f4m_14175e690@@IEAAPEAXXZ": "?allocateAndAccessNewBlock@Writer@hkBlockStreamBase@@IEAAPEAXXZ",
 "?atomicDecreaseElementCount@Block@hkBlockStreamBase@f4m_14175ea10@@QEAAXH@Z": "?atomicDecreaseElementCount@Block@hkBlockStreamBase@@QEAAXH@Z",
 "?atomicExchangeAdd@hkCriticalSection@f4m_14175ea20@@SAIPEAIH@Z": "?atomicExchangeAdd@hkCriticalSection@@SAIPEAIH@Z",
@@ -8,7 +8,6 @@
 "?finalizeLastBlock@Writer@hkBlockStreamBase@f4m_14175ea40@@IEAAXPEIAUBlock@23@0HH@Z": "?finalizeLastBlock@Writer@hkBlockStreamBase@@IEAAXPEIAUBlock@2@0HH@Z",
 "?freeBlockWithIndex@Stream@hkBlockStreamBase@f4m_14175e950@@IEAAXPEIAVhkThreadLocalBlockStreamAllocator@3@PEIAUBlock@23@H@Z": "?freeBlockWithIndex@Stream@hkBlockStreamBase@@IEAAXPEIAVhkThreadLocalBlockStreamAllocator@@PEIAUBlock@2@H@Z",
 "?getCurrentBlock@Consumer@f4m_14175ea70@@QEAAPEAXXZ": "?getCurrentBlock@Consumer@hkBlockStreamBase@@IEAAPEAUBlock@2@XZ",
-"?hkAddByteOffsetConst_f@f4m_14175ea00@@YAPEADPEAD_K@Z": "??$hkAddByteOffsetConst@UBlock@hkBlockStreamBase@@@@YAPEBUBlock@hkBlockStreamBase@@PEBU01@_J@Z",
 "?hkBlockStreamBase_Block_begin@f4m_14175ea30@@YAPEAXPEAUObj_14175ea30@1@@Z": "?begin@Block@hkBlockStreamBase@@QEBAPEBXXZ",
 "?hkBlockStreamBase_Block_getBytesUsed@f4m_14175ea60@@YAGPEAUObj_14175ea60@1@@Z": "?getBytesUsed@Block@hkBlockStreamBase@@QEBAGXZ",
 "?hkBlockStreamBase_Block_setBytesUsed@Block@hkBlockStreamBase@f4m_14175ea80@@QEAAXG@Z": "?setBytesUsed@Block@hkBlockStreamBase@@QEAAXG@Z",

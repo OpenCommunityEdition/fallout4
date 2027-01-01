@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?DAT_142c4c910@f4m_1417b9d40@@3EA": "??_7hkReferencedObject@@6B@",
 "?DAT_142c4c910@f4m_1417b9d70@@3PAEA": "??_7hkReferencedObject@@6B@",
 "?DAT_145b06e88@f4m_142ae1b50@@3PEBDEB": "?hkReferencedObjectTypeInfo@@3VhkTypeInfo@@B+0x8",
@@ -19,7 +19,6 @@
 "?hkReferencedObjectClass_f@f4m_142ae1ae0@@3PAEA": "?hkReferencedObjectClass@@3VhkClass@@B",
 "?hkReferencedObjectTypeInfo_f@f4m_142ae1b50@@3PEBDEB": "?hkReferencedObjectTypeInfo@@3VhkTypeInfo@@B",
 "?hkReferencedObject_Members@f4m_142ae1ae0@@3PAEA": "?Members@hkReferencedObject@@2QBUhkInternalClassMember@@B",
-"?hkReferencedObject_op_new@f4m_1417b9d80@@YAPEAX_KPEAX@Z": "??2hkReferencedObject@@SAPEAX_KPEAX@Z",
 "?hkReferencedObject_staticClass@f4m_1417b9d30@@YAPEAXXZ": "?staticClass@hkReferencedObject@@SAAEBVhkClass@@XZ",
 "?init_hkReferencedObjectClass@f4m_142ae1ae0@@YAXXZ": "`dynamic initializer for 'hkReferencedObjectClass''",
 "?init_hkReferencedObjectTypeInfo@f4m_142ae1b50@@YAXXZ": "`dynamic initializer for 'hkReferencedObjectTypeInfo''"

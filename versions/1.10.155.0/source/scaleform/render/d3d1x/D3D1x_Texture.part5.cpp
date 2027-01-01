@@ -206,11 +206,3 @@ void TextureManager::processTextureKillList() {
 }
 }
 }   // namespace f4m_142145850
-
-// @f4 0x142145970
-// Scaleform::Render::Texture::uploadImage   render_image.h:977
-namespace f4m_142145980 {
-// Empty stub: returns immediately without touching any state.
-void Render_Texture_uploadImage() {
-}
-}   // namespace f4m_142145980

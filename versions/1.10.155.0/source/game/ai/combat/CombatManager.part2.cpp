@@ -2568,35 +2568,3 @@ void ActorHandleTable::BSTScatterTableBase_ForEachImpl(const SaveActorFormIDs& a
     }
 }
 }   // namespace f4m_141087e30
-
-// @f4 0x142aba570
-// `dynamic initializer for 'bDebugCombat''   combatmanager.cpp:78
-namespace f4m_142aba580 {
-// src: PC_PDB_2019 0x142aba580: bDebugCombat. One definition, two functions: its dynamic initializer 0x142aba580 and its atexit
-// destructor 0x142beab90.
-SettingT<INISettingCollection> bDebugCombat("bDebugCombat:Combat", false);
-}   // namespace f4m_142aba580
-
-// @f4 0x142aba5d0
-// `dynamic initializer for 'bDebugCombatThreading''   combatmanager.cpp:79
-namespace f4m_142aba5e0 {
-// src: PC_PDB_2019 0x142aba5e0: bDebugCombatThreading. One definition, two functions: its dynamic initializer 0x142aba5e0 and its atexit
-// destructor 0x142beabd0.
-SettingT<INISettingCollection> bDebugCombatThreading("bDebugCombatThreading:Combat", false);
-}   // namespace f4m_142aba5e0
-
-// @f4 0x142beab80
-// `dynamic atexit destructor for 'bDebugCombat''
-namespace f4m_142beab90 {
-// src: PC_PDB_2019 0x142aba580: bDebugCombat. One definition, two functions: its dynamic initializer 0x142aba580 and its atexit
-// destructor 0x142beab90.
-SettingT<INISettingCollection> bDebugCombat("bDebugCombat:Combat", false);
-}   // namespace f4m_142beab90
-
-// @f4 0x142beabc0
-// `dynamic atexit destructor for 'bDebugCombatThreading''
-namespace f4m_142beabd0 {
-// src: PC_PDB_2019 0x142aba5e0: bDebugCombatThreading. One definition, two functions: its dynamic initializer 0x142aba5e0 and its atexit
-// destructor 0x142beabd0.
-SettingT<INISettingCollection> bDebugCombatThreading("bDebugCombatThreading:Combat", false);
-}   // namespace f4m_142beabd0

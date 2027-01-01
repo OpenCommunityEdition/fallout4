@@ -1,5 +1,5 @@
 {
-"1": {
+"3": {
 "??0BSSaveDataSystemUtility@f4m_14292c270@@QEAA@XZ": "??0BSSaveDataSystemUtility@@IEAA@XZ",
 "??_7BSSaveDataSystemUtility@f4m_14292c270@@6B@": "??_7BSSaveDataSystemUtility@@6B@",
 "??_7BSSaveDataSystemUtility@f4m_14292c2c0@@6B@": "??_7BSSaveDataSystemUtility@@6B@",
@@ -38,12 +38,5 @@
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_14292c2c0@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?ScalarDeletingDestructor@f4m_14292c2c0@@YAPEAXPEAVBSSaveDataSystemUtility@1@I@Z": "??_EBSSaveDataSystemUtility@@UEAAPEAXI@Z"
-},
-"2": {
-"??__EiWarningMinimumDiskSpaceSize@f4m_142b50850@@YAXXZ": "`dynamic initializer for 'iWarningMinimumDiskSpaceSize''",
-"??__FiWarningMinimumDiskSpaceSize@f4m_142c0bd60@@YAXXZ": "`dynamic atexit destructor for 'iWarningMinimumDiskSpaceSize''",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?iWarningMinimumDiskSpaceSize@f4m_142b50850@@3V?$SettingT@VINISettingCollection@@@@A": "?iWarningMinimumDiskSpaceSize@@3V?$SettingT@VINISettingCollection@@@@A",
-"?iWarningMinimumDiskSpaceSize@f4m_142c0bd60@@3V?$SettingT@VINISettingCollection@@@@A": "?iWarningMinimumDiskSpaceSize@@3V?$SettingT@VINISettingCollection@@@@A"
 }
 }

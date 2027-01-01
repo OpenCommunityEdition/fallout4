@@ -483,55 +483,6 @@ void HUDModes::OnHUDModesChanged(const BSTArray<HUDModeType>& arModesA)
 }
 }   // namespace f4m_140a4f390
 
-// @f4 0x140a50ab0
-// BSTArray<HUDModeType,BSTArrayHeapAllocator>::Add   bstarray.inl:602
-namespace f4m_140a50ac0 {
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
-extern const void* DAT_142c4a948[];
-extern const void* DAT_142c496c8[];
-
-// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
-struct ArrayAllocatorFunctor {
-    const void* const* vtable;
-    BSTArrayHeapAllocator* allocator;
-};
-
-// The engine's dynamic array.  src: PC_PDB_2019
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t Add(T&& value);
-};
-
-// src: PC_PDB_2019
-class BSFixedString {
-public:
-    // src: PC_PDB_2019
-    BSFixedString(const BSFixedString& other);
-
-    uint64_t unk00;
-};
-
-// src: PC_PDB_2019
-class HUDModeType {
-public:
-    BSFixedString value;
-};
-
-// src: PC_PDB_2019 0x140a50ac0
-template <>
-uint32_t BSTArray<HUDModeType, BSTArrayHeapAllocator>::Add(HUDModeType&& value)
-{
-    ArrayAllocatorFunctor functor;
-    functor.vtable = DAT_142c4a948;
-    functor.allocator = this;
-    uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(HUDModeType));
-    functor.vtable = DAT_142c496c8;
-    new (static_cast<HUDModeType*>(data) + index) HUDModeType(value);
-    return index;
-}
-}   // namespace f4m_140a50ac0
-
 // @f4 0x142a7aea0
 // `anonymous namespace'::`dynamic initializer for 'pActionPointsMeterModesA''   hudmodes.cpp:292
 namespace f4m_142a7aeb0 {

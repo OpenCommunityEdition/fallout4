@@ -1,13 +1,20 @@
 {
-"1": {
+"3": {
+"?BSDynamicTriShape_ctor@BSDynamicTriShape@f4m_141bc31a0@@QEAAPEAV12@XZ": "??0BSDynamicTriShape@@QEAA@XZ",
+"?CreateObject@BSDynamicTriShape@f4m_141bc31a0@@SAPEAVNiObject@@XZ": "?CreateObject@BSDynamicTriShape@@SAPEAVNiObject@@XZ",
+"?DAT_1438cc980@f4m_141bc31a0@@3VMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_141bc31a0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?MemoryManager_Allocate@MemoryManager@f4m_141bc31a0@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?MemoryManager_UpdateInitState@MemoryManager@f4m_141bc31a0@@SAXPEAV12@PEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?etMemContextS@f4m_141bc31a0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+},
+"4": {
 "??0BSDynamicTriShape@f4m_141bc3230@@QEAA@_KIII@Z": "??0BSDynamicTriShape@@QEAA@_KIII@Z",
 "??0BSDynamicTriShape@f4m_141bc3320@@QEAA@XZ": "??0BSDynamicTriShape@@QEAA@XZ",
 "??0BSTriShape@f4m_141bc3230@@QEAA@XZ": "??0BSTriShape@@QEAA@XZ",
 "??0BSTriShape@f4m_141bc3320@@QEAA@XZ": "??0BSTriShape@@QEAA@XZ",
 "??_7BSDynamicTriShape@f4m_141bc3230@@6B@": "??_7BSDynamicTriShape@@6B@",
 "??_7BSDynamicTriShape@f4m_141bc3320@@6B@": "??_7BSDynamicTriShape@@6B@",
-"?BSDynamicTriShape_GetSegmentData@f4m_141bc4060@@YAPEAXPEAUObj@1@@Z": "?GetSegmentData@BSDynamicTriShape@@UEBAPEAVBSGeometrySegmentData@@XZ",
-"?BSDynamicTriShape_IsDynamicTriShape@f4m_141bc4070@@YAPEAVBSDynamicTriShape@1@PEAV21@@Z": "?IsDynamicTriShape@BSDynamicTriShape@@UEAAPEAV1@XZ",
 "?BSDynamicTriShape_IsEqual@f4m_141bc3190@@YA_NPEBVBSDynamicTriShape@1@@Z": "?IsEqual@BSDynamicTriShape@@UEAA_NPEAVNiObject@@@Z",
 "?BSDynamicTriShape_LinkObject@f4m_141bc3120@@YAXXZ": "?LinkObject@BSDynamicTriShape@@UEAAXAEAVNiStream@@@Z",
 "?BSDynamicTriShape_LockDynamicData@f4m_141bc3430@@YA_KPEAUObject@1@@Z": "?LockDynamicData@BSDynamicTriShape@@QEAAPEAXXZ",
@@ -21,7 +28,6 @@
 "?BSDynamicTriShape_UpdateDynamicPositionsEyeData@f4m_141bc3650@@YAXPEAVBSGeometry@1@PEBM1_N@Z": "?UpdateDynamicPositionsEyeData@BSDynamicTriShape@@QEAAXPEAVNiPoint3@@PEAM_N@Z",
 "?BSDynamicTriShape_dtor@f4m_141bc33a0@@YAXPEAUDynamicTriShape@1@@Z": "??1BSDynamicTriShape@@UEAA@XZ",
 "?BSDynamicTriShape_dtor@f4m_141bc3fb0@@YAXPEAXH@Z": "??1BSDynamicTriShape@@UEAA@XZ",
-"?BSDynamicTriShape_ms_RTTI@f4m_141bc4050@@3UNiRTTI@1@B": "?ms_RTTI@BSDynamicTriShape@@2VNiRTTI@@B",
 "?BSDynamicTriShape_ms_RTTI@f4m_142aef580@@3UTypeRegistration@1@A": "?ms_RTTI@BSDynamicTriShape@@2VNiRTTI@@B",
 "?BSDynamicTriShape_scalar_deleting_destructor@f4m_141bc3fb0@@YAPEAXPEAXH@Z": "??_EBSDynamicTriShape@@UEAAPEAXI@Z",
 "?BSGeometry_SetRendererData@f4m_141bc33a0@@YAXPEAUDynamicTriShape@1@PEAURenderGeometry@1@@Z": "?SetRendererData@BSGeometry@@QEAAXPEAX@Z",
@@ -52,7 +58,6 @@
 "?DAT_1438cc980@f4m_141bc3fb0@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_141bc3fb0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DirectX_PackedVector_XMConvertFloatToHalfStream@f4m_141bc3820@@YAPEAGPEAG_KPEBM11@Z": "?XMConvertFloatToHalfStream@PackedVector@DirectX@@YAPEAGPEAG_KPEBM11@Z",
-"?GetRTTI@BSDynamicTriShape@f4m_141bc4050@@UEBAPEBUNiRTTI@2@XZ": "?GetRTTI@BSDynamicTriShape@@UEBAPEBVNiRTTI@@XZ",
 "?GetVertexDesc@BSGeometry@f4m_141bc3650@@QEBA_KXZ": "?GetVertexDesc@BSGeometry@@QEBA_KXZ",
 "?IRendererResourceManager_pInstance@f4m_141bc33a0@@3PEAURenderDevice@1@EA": "?pInstance@IRendererResourceManager@@2PEAV1@EA",
 "?LoadBinary@BSDynamicTriShape@f4m_141bc3090@@UEAAXAEAVNiStream@2@@Z": "?LoadBinary@BSDynamicTriShape@@UEAAXAEAVNiStream@@@Z",
@@ -62,7 +67,6 @@
 "?NiBound_ComputeFromData@f4m_141bc3820@@YAXPEAXHPEBUObject_141bc3820@1@@Z": "?ComputeFromData@NiBound@@QEAAXHPEBVNiPoint3@@@Z",
 "?NiFree@f4m_141bc33a0@@YAXPEAX@Z": "?_NiFree@@YAXPEAX@Z",
 "?NiMalloc@f4m_141bc3230@@YAPEAX_K@Z": "?_NiMalloc@@YAPEAX_K@Z",
-"?NiPointer_op_assign@f4m_141bc3f70@@YAPEAURefCell42a@1@PEAU21@PEAURefCounted42a@1@@Z": "??4?$NiPointer@VBSGeometrySegmentData@@@@QEAAAEAV0@PEAVBSGeometrySegmentData@@@Z",
 "?NiRTTI_ctor@f4m_142aef580@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
 "?SetDynamicDataSize@BSDynamicTriShape@f4m_141bc2f60@@QEAAXI@Z": "?SetDynamicDataSize@BSDynamicTriShape@@QEAAXI@Z",
 "?SetDynamicDataSize@BSDynamicTriShape@f4m_141bc3090@@QEAAXI@Z": "?SetDynamicDataSize@BSDynamicTriShape@@QEAAXI@Z",
@@ -87,23 +91,5 @@
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "NiFree": "?_NiFree@@YAXPEAX@Z",
 "NiMalloc_f": "?_NiMalloc@@YAPEAX_K@Z"
-},
-"2": {
-"?init_ISQRT_ADDITIVE_CONSTANT@f4m_142aef5a0@@YAXXZ": "`dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''",
-"?init_ISQRT_FACTOR@f4m_142aef5c0@@YAXXZ": "`dynamic initializer for 'ISQRT_FACTOR''",
-"DAT_142c5d278": "__real@bf000000",
-"DAT_142d055b0": "__real@3f758559",
-"DAT_142d055b4": "__real@3f800a31",
-"ISQRT_ADDITIVE_CONSTANT_f": "ISQRT_ADDITIVE_CONSTANT",
-"ISQRT_FACTOR_f": "ISQRT_FACTOR"
-},
-"3": {
-"?BSDynamicTriShape_ctor@BSDynamicTriShape@f4m_141bc31a0@@QEAAPEAV12@XZ": "??0BSDynamicTriShape@@QEAA@XZ",
-"?CreateObject@BSDynamicTriShape@f4m_141bc31a0@@SAPEAVNiObject@@XZ": "?CreateObject@BSDynamicTriShape@@SAPEAVNiObject@@XZ",
-"?DAT_1438cc980@f4m_141bc31a0@@3VMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141bc31a0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_Allocate@MemoryManager@f4m_141bc31a0@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?MemoryManager_UpdateInitState@MemoryManager@f4m_141bc31a0@@SAXPEAV12@PEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?etMemContextS@f4m_141bc31a0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 }
 }

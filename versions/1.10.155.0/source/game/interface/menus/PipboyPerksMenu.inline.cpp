@@ -1,0 +1,11 @@
+// The inline functions and templates of headers that the original's compiler wrote out for PipboyPerksMenu.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#include "bscore/bstarray.h"
+#include "bssystem/bsfixedstring.h"
+#include "game/interface/pipboyarray.h"
+#include "game/interface/pipboyobject.h"
+#include "game/interface/pipboyvalue.h"
+
+template PipboyObject * PipboyArray::GetElement<PipboyObject>(unsigned int);
+template PipboyArray * PipboyObject::GetMember<PipboyArray>(BSFixedString const &);
+template PipboyValue *& BSTArray<PipboyValue *, BSTArrayHeapAllocator>::operator[](unsigned int);

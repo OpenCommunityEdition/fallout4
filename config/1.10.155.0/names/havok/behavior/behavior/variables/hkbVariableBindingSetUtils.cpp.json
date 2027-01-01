@@ -1,5 +1,11 @@
 {
-"1": {
+"2": {
+"??$copyVariableToMemberInternal@M@hkbVariableBindingSetUtils@f4m_1418d2060@@CA_NAEAUhkbSyncVariableSetup@1@AEBUBinding@hkbVariableBindingSet@1@AEAVhkbVariableValue@1@HPEAX_N@Z": "??$copyVariableToMemberInternal@M@hkbVariableBindingSetUtils@@CA_NAEAUhkbSyncVariableSetup@@AEBUBinding@hkbVariableBindingSet@@AEAVhkbVariableValue@@HPEAX_N@Z",
+"??$copyVariableToMemberInternal@_N@hkbVariableBindingSetUtils@f4m_1418d22d0@@SA_NAEAUhkbSyncVariableSetup@1@AEBUhkbVariableBindingSetBinding@1@AEAUhkbVariableValue@1@HPEAX_N@Z": "??$copyVariableToMemberInternal@_N@hkbVariableBindingSetUtils@@CA_NAEAUhkbSyncVariableSetup@@AEBUBinding@hkbVariableBindingSet@@AEAVhkbVariableValue@@HPEAX_N@Z",
+"?hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert@f4m_1418d2620@@YA_NPEBM@Z": "?convert@?$MemberTypeToVariableTypeConverter@_NM@hkbVariableBindingSetUtils@@SA_NPEAM@Z",
+"__ImageBase": "_sub_140000000"
+},
+"3": {
 "??$checkIsFinite@F@hkbVariableBindingSetUtils@f4m_1418d1c20@@CA_NF@Z": "??$checkIsFinite@F@hkbVariableBindingSetUtils@@CA_NF@Z",
 "??$checkIsFinite@M@hkbVariableBindingSetUtils@f4m_1418d1c40@@CA_NM@Z": "??$checkIsFinite@M@hkbVariableBindingSetUtils@@CA_NM@Z",
 "??$checkIsFinite@_N@hkbVariableBindingSetUtils@f4m_1418d1c30@@CA_N_N@Z": "??$checkIsFinite@H@hkbVariableBindingSetUtils@@CA_NH@Z",
@@ -11,7 +17,6 @@
 "??$copyVariableToMemberInternal@H@hkbVariableBindingSetUtils@f4m_1418d1f20@@SA_NAEAUhkbSyncVariableSetup@1@AEBUBinding@hkbVariableBindingSet@1@AEAVhkbVariableValue@1@HPEAX_N@Z": "??$copyVariableToMemberInternal@H@hkbVariableBindingSetUtils@@CA_NAEAUhkbSyncVariableSetup@@AEBUBinding@hkbVariableBindingSet@@AEAVhkbVariableValue@@HPEAX_N@Z",
 "??$copyVariableToMemberInternal@M@hkbVariableBindingSetUtils@f4m_1418d1750@@CA_NAEAUhkbSyncVariableSetup@1@AEBUBinding@hkbVariableBindingSet@1@AEAVhkbVariableValue@1@HPEAX_N@Z": "??$copyVariableToMemberInternal@M@hkbVariableBindingSetUtils@@CA_NAEAUhkbSyncVariableSetup@@AEBUBinding@hkbVariableBindingSet@@AEAVhkbVariableValue@@HPEAX_N@Z",
 "??$set@F@hkbVariableValue@f4m_1418d2480@@QEAAXF@Z": "??$set@C@hkbVariableValue@@QEAAXC@Z",
-"?anyIsSet@?$hkFlags@W4InternalBindingFlags@Binding@hkbVariableBindingSet@f4m_1418d24c0@@C@f4m_1418d24c0@@QEBAIC@Z": "?anyIsSet@?$hkFlags@W4InternalBindingFlags@Binding@hkbVariableBindingSet@@C@@QEBAIC@Z",
 "?computeMemberDataPtr@hkbVariableBindingSetUtils@f4m_1418d1750@@CAPEAXAEBUBinding@hkbVariableBindingSet@2@PEAVhkbBindable@2@@Z": "?computeMemberDataPtr@hkbVariableBindingSetUtils@@CAPEAXAEBUBinding@hkbVariableBindingSet@@PEAVhkbBindable@@@Z",
 "?computeMemberDataPtr@hkbVariableBindingSetUtils@f4m_1418d1b40@@CAPEAXAEBUBinding@hkbVariableBindingSet@2@PEAVhkbBindable@2@@Z": "?computeMemberDataPtr@hkbVariableBindingSetUtils@@CAPEAXAEBUBinding@hkbVariableBindingSet@@PEAVhkbBindable@@@Z",
 "?convert@?$MemberTypeToVariableTypeConverter@HH@hkbVariableBindingSetUtils@f4m_1418d2590@@SAHPEAH@Z": "?convert@?$MemberTypeToVariableTypeConverter@HH@hkbVariableBindingSetUtils@@SAHPEAH@Z",
@@ -38,8 +43,6 @@
 "?get@hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_7@f4m_1418d2550@@QEBAIXZ": "?convert@?$MemberTypeToVariableTypeConverter@FH@hkbVariableBindingSetUtils@@SAFPEAH@Z",
 "?get@hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_9@f4m_1418d2570@@QEBAHXZ": "?convert@?$MemberTypeToVariableTypeConverter@HC@hkbVariableBindingSetUtils@@SAHPEAC@Z",
 "?get@hkbVariableValue@f4m_1418d2460@@QEBAGXZ": "??$get@C@hkbVariableValue@@QEBACXZ",
-"?getPtr@hkArrayBase_begin@f4m_1418d24e0@@QEBAPEAXXZ": "?begin@?$hkArrayBase@VhkbVariableInfo@@@@QEAAPEAVhkbVariableInfo@@XZ",
-"?getPtr@hkbVariableBindingSetUtils@f4m_1418d24d0@@QEBAPEAXXZ": "?begin@?$hkArrayBase@UhkbVariableBounds@@@@QEAAPEAUhkbVariableBounds@@XZ",
 "?hkClass_getName@f4m_1418d1750@@YAPEBDPEBVhkClass@@@Z": "?getName@hkClass@@QEBAPEBDXZ",
 "?hkClass_getObjectSize@f4m_1418d1750@@YAHPEBVhkClass@@@Z": "?getObjectSize@hkClass@@QEBAHXZ",
 "?hkMath_clamp@f4m_1418d1b70@@YA_N_N00@Z": "hkMath::clamp<bool,bool,bool>",
@@ -78,12 +81,6 @@
 "?hkbVariableValue_set@Obj_1418d2490@f4m_1418d2490@@QEAAXF@Z": "??$set@F@hkbVariableValue@@QEAAXF@Z",
 "?setCharacterSetup@hkbSyncVariableSetup@f4m_1418d1730@@QEAAXAEBVhkbCharacterSetup@2@@Z": "?setCharacterSetup@hkbSyncVariableSetup@@QEAAXAEBVhkbCharacterSetup@@@Z",
 "?setObject@hkbVariableValueSet@f4m_1418d1750@@QEAAXHPEAVhkReferencedObject@@@Z": "?setObject@hkbVariableValueSet@@QEAAXHPEAVhkReferencedObject@@@Z",
-"__ImageBase": "_sub_140000000"
-},
-"2": {
-"??$copyVariableToMemberInternal@M@hkbVariableBindingSetUtils@f4m_1418d2060@@CA_NAEAUhkbSyncVariableSetup@1@AEBUBinding@hkbVariableBindingSet@1@AEAVhkbVariableValue@1@HPEAX_N@Z": "??$copyVariableToMemberInternal@M@hkbVariableBindingSetUtils@@CA_NAEAUhkbSyncVariableSetup@@AEBUBinding@hkbVariableBindingSet@@AEAVhkbVariableValue@@HPEAX_N@Z",
-"??$copyVariableToMemberInternal@_N@hkbVariableBindingSetUtils@f4m_1418d22d0@@SA_NAEAUhkbSyncVariableSetup@1@AEBUhkbVariableBindingSetBinding@1@AEAUhkbVariableValue@1@HPEAX_N@Z": "??$copyVariableToMemberInternal@_N@hkbVariableBindingSetUtils@@CA_NAEAUhkbSyncVariableSetup@@AEBUBinding@hkbVariableBindingSet@@AEAVhkbVariableValue@@HPEAX_N@Z",
-"?hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert@f4m_1418d2620@@YA_NPEBM@Z": "?convert@?$MemberTypeToVariableTypeConverter@_NM@hkbVariableBindingSetUtils@@SA_NPEAM@Z",
 "__ImageBase": "_sub_140000000"
 }
 }

@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "??0KeyQueue@KeyboardState@GFx@Scaleform@f4m_1421acf90@@QEAA@XZ": "??0KeyQueue@KeyboardState@GFx@Scaleform@@QEAA@XZ",
 "??0KeyboardState@GFx@Scaleform@f4m_1421acff0@@QEAA@XZ": "??0KeyboardState@GFx@Scaleform@@QEAA@XZ",
 "??_7RefCountImplCore@Scaleform@f4m_1421acff0@@6B@": "??_7RefCountImplCore@Scaleform@@6B@",
@@ -25,10 +25,7 @@
 "?ResetState@KeyboardState@GFx@Scaleform@f4m_1421ad3a0@@QEAAXXZ": "?ResetState@KeyboardState@GFx@Scaleform@@QEAAXXZ",
 "?Scaleform_KeyModifiers_SetNumToggled@f4m_1421ad5b0@@YAXPEAUFlagsByte_1421ad5b0@1@E@Z": "?SetNumToggled@KeyModifiers@Scaleform@@QEAAX_N@Z",
 "?Scaleform_KeyModifiers_SetShiftPressed@f4m_1421ad5d0@@YAXPEAUFlagByte_1421ad5d0@1@_N@Z": "?SetShiftPressed@KeyModifiers@Scaleform@@QEAAX_N@Z",
-"?Scaleform_Memory_pGlobalHeap@f4m_1421ad0a0@@3PEAUObject@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?Scaleform_Memory_pGlobalHeap@f4m_1421ad0e0@@3PEAUObject@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"?Scaleform_RefCountBase_scalar_deleting_destructor@f4m_1421ad0a0@@YAPEAXPEAXH@Z": "??_E?$RefCountBase@VKeyboardState@GFx@Scaleform@@$01@Scaleform@@UEAAPEAXI@Z",
-"?Scaleform_RefCountImplCore_dtor@f4m_1421ad0a0@@YAXPEAXH@Z": "??1RefCountImplCore@Scaleform@@UEAA@XZ",
 "?Scaleform_RefCountImplCore_dtor@f4m_1421ad0e0@@YAXPEAXH@Z": "??1RefCountImplCore@Scaleform@@UEAA@XZ",
 "?SetScrollToggled@KeyModifiers@Scaleform@f4m_1421ad5c0@@QEAAX_N@Z": "?SetScrollToggled@KeyModifiers@Scaleform@@QEAAX_N@Z",
 "?init_Identity@f4m_142b19a70@@YAXXZ": "`dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''",

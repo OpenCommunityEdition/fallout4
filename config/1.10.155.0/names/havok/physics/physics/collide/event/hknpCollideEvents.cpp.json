@@ -1,5 +1,11 @@
 {
-"1": {
+"2": {
+"?acquireReadAccess@hknpThreadSafetyCheck@f4m_141739b30@@QEAAXXZ": "?acquireReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
+"?calculateContactPointsPosition@hknpContactJacobianUtil@f4m_141739b30@@YAXW4Enum@hknpContactSolverType@2@PEBUhknpContactJacobian@2@AEBUhknpSolverInfo@@AEBVhknpMotion@2@3PEIAUhkcdManifold4@2@@Z": "?calculateContactPointsPosition@hknpContactJacobianUtil@@YAXW4Enum@hknpContactSolverType@@PEBUhknpContactJacobian@@AEBUhknpSolverInfo@@AEBVhknpMotion@@3PEIAUhkcdManifold4@@@Z",
+"?getManifold@hknpManifoldProcessedEvent@f4m_141739b30@@QEBAXAEBVhknpWorld@2@AEAUhkcdManifold4@2@@Z": "?getManifold@hknpManifoldProcessedEvent@@QEBAXAEBVhknpWorld@@AEAUhkcdManifold4@@@Z",
+"?releaseReadAccess@hknpThreadSafetyCheck@f4m_141739b30@@QEAAXXZ": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ"
+},
+"3": {
 "?DAT_142c5aa80@f4m_141739e80@@3PADA": "??_C@_01IHBHIGKO@?0?$AA@",
 "?DAT_142dc2d30@f4m_141739e80@@3PADA": "??_C@_0BG@EGBPAOJN@TriggerEvent?5bodyIds?$DN?$AA@",
 "?DAT_142dc2d48@f4m_141739e80@@3PADA": "??_C@_0BA@CECOKAJJ@?5Status?$DNEntered?$AA@",
@@ -21,11 +27,5 @@
 "hkOstream_op_shift_left_2": "??6hkOstream@@QEAAAEAV0@I@Z",
 "hknpManifoldStatusEvent_getStatusAsString": "?getStatusAsString@hknpManifoldStatusEvent@@QEBAPEBDXZ",
 "hknpManifoldStatusEvent_printCommand": "?printCommand@hknpManifoldStatusEvent@@QEBAXPEAVhknpWorld@@AEAVhkOstream@@@Z"
-},
-"2": {
-"?acquireReadAccess@hknpThreadSafetyCheck@f4m_141739b30@@QEAAXXZ": "?acquireReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
-"?calculateContactPointsPosition@hknpContactJacobianUtil@f4m_141739b30@@YAXW4Enum@hknpContactSolverType@2@PEBUhknpContactJacobian@2@AEBUhknpSolverInfo@@AEBVhknpMotion@2@3PEIAUhkcdManifold4@2@@Z": "?calculateContactPointsPosition@hknpContactJacobianUtil@@YAXW4Enum@hknpContactSolverType@@PEBUhknpContactJacobian@@AEBUhknpSolverInfo@@AEBVhknpMotion@@3PEIAUhkcdManifold4@@@Z",
-"?getManifold@hknpManifoldProcessedEvent@f4m_141739b30@@QEBAXAEBVhknpWorld@2@AEAUhkcdManifold4@2@@Z": "?getManifold@hknpManifoldProcessedEvent@@QEBAXAEBVhknpWorld@@AEAUhkcdManifold4@@@Z",
-"?releaseReadAccess@hknpThreadSafetyCheck@f4m_141739b30@@QEAAXXZ": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ"
 }
 }

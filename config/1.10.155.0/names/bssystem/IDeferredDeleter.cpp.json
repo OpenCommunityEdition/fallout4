@@ -1,15 +1,8 @@
 {
-"1": {
+"2": {
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
-"?AddUninitialized@IGCQueuePtrArray@f4m_141b66fe0@@QEAAIXZ": "?AddUninitialized@?$BSTArray@PEAVIGCQueue@@VBSTArrayHeapAllocator@@@@AEAAIXZ",
-"?BSTArray_Add@f4m_141b66f80@@YAIPEAUKeywordPointerArray_141b66f80@1@AEBQEAUKeyword@1@@Z": "?Add@?$BSTArray@PEAVIGCQueue@@VBSTArrayHeapAllocator@@@@QEAAI$$QEAPEAVIGCQueue@@@Z",
-"?BSTArray_RemoveFast@f4m_141b67050@@YAXPEAXII@Z": "?RemoveFast@?$BSTArray@PEAVIGCQueue@@VBSTArrayHeapAllocator@@@@QEAAXII@Z",
-"?Find_f@f4m_141b66dc0@@YAHPEBUItemArray@1@PEBQEAUArrayItem@1@I@Z": "??$Find@PEAVIGCQueue@@U?$ArrayEqualFunctor@PEAVIGCQueue@@PEAV1@@@VBSTArrayHeapAllocator@@PEAV1@@@YAIAEBV?$BSTArray@PEAVIGCQueue@@VBSTArrayHeapAllocator@@@@AEBQEAVIGCQueue@@IAEBU?$ArrayEqualFunctor@PEAVIGCQueue@@PEAV1@@@@Z",
 "?IDDQueueCollection_RegisterQueue@IDDQueueCollection@f4m_141b66d40@@QEAAXPEAUIGCQueue@2@@Z": "?RegisterQueue@IDDQueueCollection@@QEAAXAEAVIGCQueue@@@Z",
 "?IDDQueueCollection_UnregisterQueue@f4m_141b66da0@@YAPEAXPEAUOwner@1@PEAX@Z": "?UnregisterQueue@IDDQueueCollection@@QEAAXAEAVIGCQueue@@@Z",
-"?MoveItems@IGCQueuePtrArray@f4m_141b67020@@QEAAXIII@Z": "?MoveItems@?$BSTArray@PEAVIGCQueue@@VBSTArrayHeapAllocator@@@@AEAAXIII@Z",
-"?RemoveFirstEqualFast_2@f4m_141b66e10@@YA_NPEAUObjectArray@1@PEAPEAUListedObject@1@@Z": "??$RemoveFirstEqualFast@PEAVIGCQueue@@U?$ArrayEqualFunctor@PEAVIGCQueue@@PEAV1@@@VBSTArrayHeapAllocator@@PEAV1@@@YA_NAEAV?$BSTArray@PEAVIGCQueue@@VBSTArrayHeapAllocator@@@@AEBQEAVIGCQueue@@AEBU?$ArrayEqualFunctor@PEAVIGCQueue@@PEAV1@@@@Z",
-"?RemoveFirstEqualFast_f@f4m_141b66da0@@YAPEAXPEAUTable@1@PEBQEAX@Z": "??$RemoveFirstEqualFast@PEAVIGCQueue@@VBSTArrayHeapAllocator@@PEAV1@@@YA_NAEAV?$BSTArray@PEAVIGCQueue@@VBSTArrayHeapAllocator@@@@AEBQEAVIGCQueue@@@Z",
-"?RemoveFirstEqualFast_f@f4m_141b66eb0@@YA_NPEAUPointerArray141b66eb0@1@PEBQEAX@Z": "??$RemoveFirstEqualFast@PEAVIGCQueue@@VBSTArrayHeapAllocator@@PEAV1@@@YA_NAEAV?$BSTArray@PEAVIGCQueue@@VBSTArrayHeapAllocator@@@@AEBQEAVIGCQueue@@@Z"
+"?RemoveFirstEqualFast_f@f4m_141b66da0@@YAPEAXPEAUTable@1@PEBQEAX@Z": "??$RemoveFirstEqualFast@PEAVIGCQueue@@VBSTArrayHeapAllocator@@PEAV1@@@YA_NAEAV?$BSTArray@PEAVIGCQueue@@VBSTArrayHeapAllocator@@@@AEBQEAVIGCQueue@@@Z"
 }
 }

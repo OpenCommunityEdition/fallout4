@@ -1,14 +1,16 @@
 {
-"1": {
-"?DAT_142c4a7c0@f4m_141802e60@@3PEAXEA": "??_7hkBaseObject@@6B@",
-"?hkContainerHeapAllocator_s_alloc@f4m_141802e60@@3PAEA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"2": {
+"??0hknpGlobals@f4m_141802ce0@@QEAA@XZ": "??0hknpGlobals@@QEAA@XZ",
+"??0hknpInplaceTriangleShape@f4m_141802ce0@@AEAA@_N@Z": "??0hknpInplaceTriangleShape@@AEAA@_N@Z",
+"??_7hknpGlobals@f4m_141802ce0@@6B@": "??_7hknpGlobals@@6B@",
+"?_reserve@hkArrayUtil@f4m_141802ce0@@SA?AUhkResult@2@AEAVhkMemoryAllocator@2@PEAXHH@Z": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
+"?_reserveMore@hkArrayUtil@f4m_141802ce0@@SAXAEAVhkMemoryAllocator@2@PEAXH@Z": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
+"?hkContainerHeapAllocator_s_alloc@f4m_141802ce0@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"?octahedronToNormal@hkGeometryProcessing@f4m_141802ce0@@SAXAEBVhkVector4f@2@AEAV32@@Z": "?octahedronToNormal@hkGeometryProcessing@@SAXAEBVhkVector4f@@AEAV2@@Z"
+},
+"3": {
 "?hkMemoryRouter_s_memoryRouter@f4m_141802e10@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141802ed0@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141802f00@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hknpGlobals_ctor@f4m_141802e10@@YAPEAXPEAX@Z": "??0hknpGlobals@@QEAA@XZ",
-"?hknpGlobals_dtor@f4m_141802e60@@YAXPEAUPairBuffer_141802e60@1@@Z": "??1hknpGlobals@@UEAA@XZ",
-"?hknpGlobals_op_delete@f4m_141802f00@@YAXPEAUGameObject@1@_K@Z": "??3hknpGlobals@@SAXPEAX_K@Z",
-"?hknpGlobals_op_new@f4m_141802ed0@@YAX_K@Z": "??2hknpGlobals@@SAPEAX_K@Z",
 "?hknpGlobalscreate_f@f4m_141802e10@@YAPEAXXZ": "hknpGlobalscreate",
 "?init_hkSingletonRegisterhknpGlobals@f4m_142ae1f10@@YAXXZ": "`dynamic initializer for 'hkSingletonRegisterhknpGlobals''",
 "?target_141802f50@f4m_141802f50@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhknpGlobals@@UEAAPEAXI@Z",
@@ -18,13 +20,18 @@
 "hkSingletonRegisterhknpGlobals_f": "hkSingletonRegisterhknpGlobals",
 "hknpGlobals_dtor": "??1hknpGlobals@@UEAA@XZ"
 },
-"2": {
-"??0hknpGlobals@f4m_141802ce0@@QEAA@XZ": "??0hknpGlobals@@QEAA@XZ",
-"??0hknpInplaceTriangleShape@f4m_141802ce0@@AEAA@_N@Z": "??0hknpInplaceTriangleShape@@AEAA@_N@Z",
-"??_7hknpGlobals@f4m_141802ce0@@6B@": "??_7hknpGlobals@@6B@",
-"?_reserve@hkArrayUtil@f4m_141802ce0@@SA?AUhkResult@2@AEAVhkMemoryAllocator@2@PEAXHH@Z": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
-"?_reserveMore@hkArrayUtil@f4m_141802ce0@@SAXAEAVhkMemoryAllocator@2@PEAXH@Z": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
-"?hkContainerHeapAllocator_s_alloc@f4m_141802ce0@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?octahedronToNormal@hkGeometryProcessing@f4m_141802ce0@@SAXAEBVhkVector4f@2@AEAV32@@Z": "?octahedronToNormal@hkGeometryProcessing@@SAXAEBVhkVector4f@@AEAV2@@Z"
+"4": {
+"?DAT_142c4a7c0@f4m_141802e60@@3PEAXEA": "??_7hkBaseObject@@6B@",
+"?hkContainerHeapAllocator_s_alloc@f4m_141802e60@@3PAEA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_141802ed0@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_141802f00@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hknpGlobals_dtor@f4m_141802e60@@YAXPEAUPairBuffer_141802e60@1@@Z": "??1hknpGlobals@@UEAA@XZ",
+"?hknpGlobals_op_delete@f4m_141802f00@@YAXPEAUGameObject@1@_K@Z": "??3hknpGlobals@@SAXPEAX_K@Z",
+"?hknpGlobals_op_new@f4m_141802ed0@@YAX_K@Z": "??2hknpGlobals@@SAPEAX_K@Z",
+"DAT_143830d78": "hkSingletonRegisterhknpGlobals+0x10",
+"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"hkSingletonInitList_f": "?hkSingletonInitList@@3PEAUhkSingletonInitNode@@EA",
+"hkSingletonRegisterhknpGlobals_f": "hkSingletonRegisterhknpGlobals",
+"hknpGlobals_dtor": "??1hknpGlobals@@UEAA@XZ"
 }
 }

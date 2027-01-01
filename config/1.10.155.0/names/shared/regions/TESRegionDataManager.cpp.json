@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "??_7TESRegionDataManager@f4m_14028e030@@6B@": "??_7TESRegionDataManager@@6B@",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?CreateData@TESRegionDataManager@f4m_14028e050@@UEAAPEAVTESRegionData@2@I@Z": "?ConstructRegionData@TESRegionDataManager@@UEBAPEAVTESRegionData@@W4REGION_DATA_ID@@@Z",
@@ -19,7 +19,6 @@
 "?TESFile_GetTESChunk@TESFile@f4m_14028e3a0@@QEAA?AW4ChunkID@2@XZ": "?GetTESChunk@TESFile@@QEAA?AW4CHUNK_ID@@XZ",
 "?TESRegionDataGrass_ctor@TESRegionDataGrass@f4m_14028e050@@QEAAPEAV12@XZ": "??0TESRegionDataGrass@@QEAA@XZ",
 "?TESRegionDataLandscape_ctor@TESRegionDataLandscape@f4m_14028e050@@QEAAPEAV12@XZ": "??0TESRegionDataLandscape@@QEAA@XZ",
-"?TESRegionDataManager_GetLastLoadedRegion@f4m_14028e640@@YAPEAXPEAUUnkObject@1@@Z": "?GetLastLoadedRegion@TESRegionDataManager@@UEBAPEAVTESRegion@@XZ",
 "?TESRegionDataManager_IsRegionDataGrass@TESRegionDataManager@f4m_14028e320@@QEBAPEAVTESRegionDataGrass@2@PEAVTESRegionData@2@@Z": "?IsRegionDataGrass@TESRegionDataManager@@UEBAPEAVTESRegionDataGrass@@PEAVTESRegionData@@@Z",
 "?TESRegionDataManager_IsRegionDataLandscape@TESRegionDataManager@f4m_14028e2e0@@QEBAPEAVTESRegionDataLandscape@2@PEAVTESRegionData@2@@Z": "?IsRegionDataLandscape@TESRegionDataManager@@UEBAPEAVTESRegionDataLandscape@@PEAVTESRegionData@@@Z",
 "?TESRegionDataManager_IsRegionDataMap@TESRegionDataManager@f4m_14028e2a0@@QEBAPEAVTESRegionDataMap@2@PEAVTESRegionData@2@@Z": "?IsRegionDataMap@TESRegionDataManager@@UEBAPEAVTESRegionDataMap@@PEAVTESRegionData@@@Z",

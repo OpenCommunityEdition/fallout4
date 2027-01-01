@@ -1031,19 +1031,3 @@ BSEventNotifyControl BSTValueEventSource<FaderMenuDisplayState>::ProcessEvent(co
     return kContinue;
 }
 }   // namespace f4m_14126ec00
-
-// @f4 0x142ac8910
-// `dynamic initializer for 'bCloseMenu''   fadermenu.cpp:124
-namespace f4m_142ac8920 {
-// src: PC_PDB_2019 0x142ac8920: bCloseMenu. One definition, two functions: its dynamic initializer 0x142ac8920 and its atexit
-// destructor 0x142bf1810.
-SettingT<INISettingCollection> bCloseMenu("bCloseMenu:Interface", true);
-}   // namespace f4m_142ac8920
-
-// @f4 0x142bf1800
-// `dynamic atexit destructor for 'bCloseMenu''
-namespace f4m_142bf1810 {
-// src: PC_PDB_2019 0x142ac8920: bCloseMenu. One definition, two functions: its dynamic initializer 0x142ac8920 and its atexit
-// destructor 0x142bf1810.
-SettingT<INISettingCollection> bCloseMenu("bCloseMenu:Interface", true);
-}   // namespace f4m_142bf1810

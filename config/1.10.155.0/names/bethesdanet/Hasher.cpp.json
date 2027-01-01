@@ -1,5 +1,12 @@
 {
-"1": {
+"2": {
+"?CryptLibrary_Hasher_ConvertBytesToHexString@f4m_1425e7360@@YA_NPEBEPEAD_K@Z": "?ConvertBytesToHexString@?$Hasher@$0OA@@CryptLibrary@@SA_NPEBEPEAD_K@Z",
+"?FormatDigestHex@f4m_1425e7260@@YA_NPEBEPEAD_K@Z": "?ConvertBytesToHexString@?$Hasher@$0BAA@@CryptLibrary@@SA_NPEBEPEAD_K@Z",
+"?FormatDigestHex_1425e72e0@f4m_1425e72e0@@YA_NPEBEPEAD_K@Z": "?ConvertBytesToHexString@?$Hasher@$0KA@@CryptLibrary@@SA_NPEBEPEAD_K@Z",
+"CryptLibrary_CryptLogger_Log": "?Log@CryptLogger@CryptLibrary@@SAXPEBDZZ",
+"DAT_14304b090": "??_C@_0GP@FGPEGKPC@Supplied?5hash?5string?5needs?5to?5be@"
+},
+"3": {
 "?ComputeSha1Hex@f4m_1425e7080@@YA_NPEBEIPEAD_K@Z": "?CalculateString@?$Hasher@$0KA@@CryptLibrary@@SA_NPEBEKPEAD_K@Z",
 "?ComputeSha224Hex@f4m_1425e7170@@YA_NPEBEIPEAD_K@Z": "?CalculateString@?$Hasher@$0OA@@CryptLibrary@@SA_NPEBEKPEAD_K@Z",
 "?ComputeSha256Hex@f4m_1425e6f90@@YA_NPEBEIPEAD_K@Z": "?CalculateString@?$Hasher@$0BAA@@CryptLibrary@@SA_NPEBEKPEAD_K@Z",
@@ -40,12 +47,5 @@
 "?sha256_process@f4m_1425e6f90@@YAHPEAThash_state@1@PEBEI@Z": "sha256_process",
 "?sha256_process@f4m_1425e7170@@YAHPEAThash_state@1@PEBEI@Z": "sha256_process",
 "sha256_done_f": "sha256_done"
-},
-"2": {
-"?CryptLibrary_Hasher_ConvertBytesToHexString@f4m_1425e7360@@YA_NPEBEPEAD_K@Z": "?ConvertBytesToHexString@?$Hasher@$0OA@@CryptLibrary@@SA_NPEBEPEAD_K@Z",
-"?FormatDigestHex@f4m_1425e7260@@YA_NPEBEPEAD_K@Z": "?ConvertBytesToHexString@?$Hasher@$0BAA@@CryptLibrary@@SA_NPEBEPEAD_K@Z",
-"?FormatDigestHex_1425e72e0@f4m_1425e72e0@@YA_NPEBEPEAD_K@Z": "?ConvertBytesToHexString@?$Hasher@$0KA@@CryptLibrary@@SA_NPEBEPEAD_K@Z",
-"CryptLibrary_CryptLogger_Log": "?Log@CryptLogger@CryptLibrary@@SAXPEBDZZ",
-"DAT_14304b090": "??_C@_0GP@FGPEGKPC@Supplied?5hash?5string?5needs?5to?5be@"
 }
 }

@@ -1,6 +1,5 @@
 {
-"1": {
-"??2hkbGeneratorTransitionEffectInternalState@f4m_141de4190@@SAPEAX_KPEAX@Z": "??2hkbGeneratorTransitionEffectInternalState@@SAPEAX_KPEAX@Z",
+"2": {
 "?DAT_142de98a0@f4m_141de4140@@3EA": "??_7hkbGeneratorTransitionEffectInternalState@@6B@",
 "?DAT_142de98a0@f4m_141de4170@@3PAEA": "??_7hkbGeneratorTransitionEffectInternalState@@6B@",
 "?DAT_142de98a0@f4m_141de4180@@3PAEA": "??_7hkbGeneratorTransitionEffectInternalState@@6B@",
@@ -30,5 +29,8 @@
 "?init_hkbGeneratorTransitionEffectInternalStateClass@f4m_142afc900@@YAXXZ": "`dynamic initializer for 'hkbGeneratorTransitionEffectInternalStateClass''",
 "?init_hkbGeneratorTransitionEffectInternalStateClass_Members@f4m_142afc970@@YAPEAXXZ": "`dynamic initializer for 'hkbGeneratorTransitionEffectInternalStateClass_Members''",
 "?init_hkbGeneratorTransitionEffectInternalStateTypeInfo@f4m_142afc9a0@@YAXXZ": "`dynamic initializer for 'hkbGeneratorTransitionEffectInternalStateTypeInfo''"
+},
+"3": {
+"??2hkbGeneratorTransitionEffectInternalState@f4m_141de4190@@SAPEAX_KPEAX@Z": "??2hkbGeneratorTransitionEffectInternalState@@SAPEAX_KPEAX@Z"
 }
 }

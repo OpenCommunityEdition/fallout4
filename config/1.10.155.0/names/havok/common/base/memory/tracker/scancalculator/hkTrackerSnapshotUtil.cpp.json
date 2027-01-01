@@ -1,20 +1,16 @@
 {
-"1": {
+"2": {
 "??0hkTrackerLayoutCalculator@f4m_141a9dd90@@QEAA@PEAVhkTrackerTypeTreeCache@1@@Z": "??0hkTrackerLayoutCalculator@@QEAA@PEAVhkTrackerTypeTreeCache@@@Z",
 "??0hkTrackerTypeTreeCache@f4m_141a9dd90@@QEAA@XZ": "??0hkTrackerTypeTreeCache@@QEAA@XZ",
 "?createSnapshot@hkTrackerScanCalculator@f4m_141a9dd90@@QEAAPEAVhkTrackerScanSnapshot@2@PEBVhkTrackerSnapshot@2@PEAVhkTrackerLayoutCalculator@2@@Z": "?createSnapshot@hkTrackerScanCalculator@@QEAAPEAVhkTrackerScanSnapshot@@PEBVhkTrackerSnapshot@@PEAVhkTrackerLayoutCalculator@@@Z",
 "?createSnapshot@hkTrackerSnapshotUtil@f4m_141a9dd90@@SAPEAVhkTrackerScanSnapshot@2@AEBVhkTrackerSnapshot@2@PEAVhkTrackerLayoutCalculator@2@@Z": "?createSnapshot@hkTrackerSnapshotUtil@@SAPEAVhkTrackerScanSnapshot@@AEBVhkTrackerSnapshot@@PEAVhkTrackerLayoutCalculator@@@Z",
 "?hkMemoryRouter_s_memoryRouter@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141a9def0@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141a9df20@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkTrackerLayoutCalculator_op_new@f4m_141a9def0@@YAX_K@Z": "??2hkTrackerLayoutCalculator@@SAPEAX_K@Z",
 "?hkTrackerSnapshotUtil_createSnapshot@f4m_141a9dd10@@YA_KXZ": "?createSnapshot@hkTrackerSnapshotUtil@@SAPEAVhkTrackerScanSnapshot@@XZ",
 "?hkTrackerSnapshotUtil_createSnapshot_2@f4m_141a9dd50@@YA_K_K@Z": "?createSnapshot@hkTrackerSnapshotUtil@@SAPEAVhkTrackerScanSnapshot@@PEAVhkMemoryAllocator@@@Z",
 "?hkTrackerSnapshot_ctor@f4m_141a9dd10@@YAX_K@Z": "??0hkTrackerSnapshot@@QEAA@XZ",
 "?hkTrackerSnapshot_ctor_2@f4m_141a9dd50@@YAX_K0@Z": "??0hkTrackerSnapshot@@QEAA@PEAVhkMemoryAllocator@@@Z",
 "?hkTrackerSnapshot_dtor@f4m_141a9dd10@@YAX_K@Z": "??1hkTrackerSnapshot@@QEAA@XZ",
 "?hkTrackerSnapshot_dtor@f4m_141a9dd50@@YAX_K@Z": "??1hkTrackerSnapshot@@QEAA@XZ",
-"?hkTrackerTypeTreeCache_op_new@f4m_141a9df20@@YAX_K@Z": "??2hkTrackerTypeTreeCache@@SAPEAX_K@Z",
 "?makeSnapshot_f@f4m_141a9dd10@@YA_K_K@Z": "makeSnapshot",
 "?makeSnapshot_f@f4m_141a9dd50@@YA_K_K@Z": "makeSnapshot",
 "?makeSnapshot_f@f4m_141a9dec0@@YAXPEAX@Z": "makeSnapshot",

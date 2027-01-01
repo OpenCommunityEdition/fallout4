@@ -1,0 +1,25 @@
+// The inline functions and templates of headers that the original's compiler wrote out for hkMemoryMeshTexture.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#include "havok/common/base/container/array/hkarrayutil.h"
+#include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hktrait.h"
+#include "havok/common/geometryutilities/mesh/hkmeshtexture.h"
+#include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/types/hkbasetypes.h"
+
+template void hkArrayUtil::constructWithArray<unsigned char>(unsigned char *, int, unsigned char const *, hkTrait::TraitBool<1>);
+template hkEnum<hkMeshTexture::FilterMode, signed char>::hkEnum(hkMeshTexture::FilterMode);
+template hkEnum<hkMeshTexture::Format, signed char>::hkEnum(hkMeshTexture::Format);
+template hkEnum<hkMeshTexture::TextureUsageType, signed char>::hkEnum(hkMeshTexture::TextureUsageType);
+template void hkEnum<hkMeshTexture::FilterMode, signed char>::operator=(hkMeshTexture::FilterMode);
+template void hkEnum<hkMeshTexture::Format, signed char>::operator=(hkMeshTexture::Format);
+template void hkEnum<hkMeshTexture::TextureUsageType, signed char>::operator=(hkMeshTexture::TextureUsageType);
+template hkBool hkEnum<hkMeshTexture::FilterMode, signed char>::operator!=(hkMeshTexture::FilterMode) const;
+template hkBool hkEnum<hkMeshTexture::Format, signed char>::operator!=(hkMeshTexture::Format) const;
+template hkBool hkEnum<hkMeshTexture::TextureUsageType, signed char>::operator!=(hkMeshTexture::TextureUsageType) const;
+template void hkArrayBase<unsigned char>::_append(hkMemoryAllocator &, unsigned char const *, int);
+template void hkArrayBase<unsigned char>::_setData(unsigned char *, int, int, hkTrait::TraitBool<1>);
+template void hkArray<unsigned char, hkContainerHeapAllocator>::append(unsigned char const *, int);
+template void hkArrayBase<unsigned char>::setDataUserFree(unsigned char *, int, int);

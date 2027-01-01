@@ -1,0 +1,26 @@
+// The inline functions and templates of headers that the original's compiler wrote out for BGSDebris.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BGSPreloadable;
+struct __declspec(dllexport) BGSDebrisData;
+
+#include "bscore/bstarray.h"
+#include "bsresource/bsresourceid.h"
+#include "shared/formcomponents/bgspreloadable.h"
+#include "shared/formcomponents/tesform.h"
+#include "shared/formcomponents/tesformdef.h"
+#include "shared/tesforms/objects/bgsdebris.h"
+#include "shared/tesforms/objects/tesobjectdef.h"
+
+template BSTArray<BSResource::ID, BSTArrayHeapAllocator>::BSTArray<BSResource::ID, BSTArrayHeapAllocator>();
+template ConcreteFormFactory<BGSDebris, 91>::ConcreteFormFactory(char const *);
+template ConcreteObjectFormFactory<BGSDebris, 91, 36, 6>::ConcreteObjectFormFactory(char const *);
+template BSTArray<BSResource::ID, BSTArrayHeapAllocator>::~BSTArray<BSResource::ID, BSTArrayHeapAllocator>();
+template ConcreteFormFactory<BGSDebris, 91>::~ConcreteFormFactory<BGSDebris, 91>();
+template ConcreteObjectFormFactory<BGSDebris, 91, 36, 6>::~ConcreteObjectFormFactory<BGSDebris, 91, 36, 6>();
+template void BSTArray<BSResource::ID, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<BSResource::ID, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template ENUM_FORM_ID ConcreteFormFactory<BGSDebris, 91>::GetFormID() const;
+template char const * ConcreteFormFactory<BGSDebris, 91>::GetFormName() const;
+template OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory<BGSDebris, 91, 36, 6>::GetObjectCategory() const;
+template char const * ConcreteObjectFormFactory<BGSDebris, 91, 36, 6>::GetObjectName() const;
+template OBJECT_TYPE ConcreteObjectFormFactory<BGSDebris, 91, 36, 6>::GetObjectType() const;

@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?hkTrackerTypeInit_registerTypes@f4m_141ac7950@@YAXPEAUVisitor141ac7950@1@@Z": "?registerTypes@hkTrackerTypeInit@@SAXPEAVhkMemoryTracker@@@Z",
 "?hkTrackerTypeInit_s_initLinkedList@f4m_141ac7950@@3PEAUListNode141ac7950@1@EA": "?s_initLinkedList@hkTrackerTypeInit@@1PEAV1@EA"
 }

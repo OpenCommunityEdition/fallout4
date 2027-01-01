@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC@f4m_142a753f0@@YAXXZ": "AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''",
 "?BSPointerHandleManager_HandleManagerLock@f4m_142a75310@@3DA": "?HandleManagerLock@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1VBSReadWriteLock@@A",
 "?BSReadWriteLock_ctor@f4m_142a75310@@YAXPEAX@Z": "??0BSReadWriteLock@@QEAA@XZ",

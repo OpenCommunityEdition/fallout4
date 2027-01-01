@@ -370,11 +370,3 @@ int InitMovementPlannerAgentNavmeshBoundsCreator_142b3e880() {
     return atexit(destroy_autoRegisterMovementPlannerAgentNavmeshBounds);
 }
 }   // namespace f4m_142b3e880
-
-// @f4 0x142c03aa0
-// `dynamic atexit destructor for 'fNavmeshBoundsMinTimeOfImpactSC''
-namespace f4m_142c03ab0 {
-// src: PC_PDB_2019 0x142b3ea30: fNavmeshBoundsMinTimeOfImpactSC. One definition, two functions: its dynamic initializer 0x142b3ea30 and its atexit
-// destructor 0x142c03ab0.
-SettingT<INISettingCollection> fNavmeshBoundsMinTimeOfImpactSC("fNavmeshBoundsMinTimeOfImpact:Pathfinding", 0.0333f);
-}   // namespace f4m_142c03ab0

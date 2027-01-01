@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?BSAudioAPIInitializer_InitSDM@f4m_141aee540@@YAXXZ": "?InitSDM@BSAudioAPIInitializer@@YAXXZ",
 "?BSAudioAPIInitializer_KillSDM@f4m_141aee550@@YAXXZ": "?KillSDM@BSAudioAPIInitializer@@YAXXZ",
 "?BSXAudio2Audio_InitSDM@f4m_141aee540@@YAXXZ": "?InitSDM@BSXAudio2Audio@@SAXXZ",

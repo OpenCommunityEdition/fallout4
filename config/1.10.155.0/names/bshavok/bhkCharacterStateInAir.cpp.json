@@ -1,27 +1,4 @@
 {
-"1": {
-"?DAT_142c4a7c0@f4m_141e15420@@3QBQEBXB": "??_7hkBaseObject@@6B@",
-"?DAT_142c4a930@f4m_142c00920@@3PAEA": "??_7?$SettingT@VINISettingCollection@@@@6B@",
-"?DAT_142e9a278@f4m_141e14e00@@3PAPEAXA": "??_7bhkCharacterStateInAir@@6B@",
-"?DAT_143863688@f4m_142c00920@@3PEAXEA": "?fInAirFallingCharGravityMult@?A0x9bb5fc59@@3V?$SettingT@VINISettingCollection@@@@A",
-"?DAT_146577244@f4m_142b14780@@3MA": "vBS2HkScaleSC+0x4",
-"?DAT_146577248@f4m_142b14780@@3MA": "vBS2HkScaleSC+0x8",
-"?DeletebhkCharacterStateInAir@f4m_141e15420@@YAPEAXPEAXI@Z": "??_EbhkCharacterStateInAir@@UEAAPEAXI@Z",
-"?DestroyINISetting_fInAirFallingCharGravityMult_Havok@f4m_142c00920@@YAXXZ": "`anonymous namespace'::`dynamic atexit destructor for 'fInAirFallingCharGravityMult''",
-"?SettingT_InitCollection@f4m_142c00920@@YAXXZ": "?InitCollection@?$SettingT@VINISettingCollection@@@@KAXXZ",
-"?SettingT_pCollection@f4m_142c00920@@3PEAVINISettingCollection@1@EA": "?pCollection@?$SettingT@VINISettingCollection@@@@1PEAVINISettingCollection@@EA",
-"?Setting_dtor@f4m_142c00920@@YAXPEAX@Z": "??1Setting@@UEAA@XZ",
-"?bhkCharacterStateInAir_ctor@f4m_141e14e00@@YAPEAUObject@1@PEAU21@@Z": "??0bhkCharacterStateInAir@@QEAA@XZ",
-"?bhkCharacterStateInAir_getType@f4m_141e14e30@@YAIPEBVbhkCharacterStateInAir@1@@Z": "?getType@bhkCharacterStateInAir@@UEBA?AW4hknpCharacterStateType@hknpCharacterState@@XZ",
-"?bhkConvert_init_fBS2HkScaleSC@f4m_142b146f0@@YAXXZ": "bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''",
-"?bhkConvert_init_vBS2HkScaleSC@f4m_142b14780@@YAXXZ": "bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''",
-"?fBS2HkScaleSC_f@f4m_142b146f0@@3MA": "fBS2HkScaleSC",
-"?fBS2HkScaleSC_f@f4m_142b14780@@3MA": "fBS2HkScaleSC",
-"?fHk2BSScaleSC@f4m_142b146f0@@3MA": "fHk2BSScaleSC",
-"?hkMath_quadReciprocalSquareRoot@f4m_141e14dd0@@YA?AT__m128@@PEBUVector4@1@@Z": "hkMath::quadReciprocalSquareRoot",
-"?hkMemoryRouter_s_memoryRouter@f4m_141e15420@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?vBS2HkScaleSC_f@f4m_142b14780@@3MA": "vBS2HkScaleSC"
-},
 "2": {
 "?DAT_143863690@f4m_141e14e40@@3MA": "?fInAirFallingCharGravityMult@?A0x9bb5fc59@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
 "?EnableStepHeightMod@bhkCharacterController@f4m_141e14e40@@QEAAXXZ": "?EnableStepHeightMod@bhkCharacterController@@QEAAXXZ",
@@ -40,13 +17,21 @@
 "?getState@hknpCharacterStateManager@f4m_141e14e40@@QEBAPEAVhknpCharacterState@2@W4hknpCharacterStateType@32@@Z": "?getState@hknpCharacterStateManager@@QEBAPEAVhknpCharacterState@@W4hknpCharacterStateType@2@@Z",
 "hkVector4fComparison_maskToComparison_f": "hkVector4fComparison_maskToComparison"
 },
-"3": {
-"?RegisterINISetting_142b14710@f4m_142b14710@@YAXXZ": "`anonymous namespace'::`dynamic initializer for 'fInAirFallingCharGravityMult''",
-"DAT_143863688": "?fInAirFallingCharGravityMult@?A0x9bb5fc59@@3V?$SettingT@VINISettingCollection@@@@A",
-"SettingT_InitCollection": "?InitCollection@?$SettingT@VINISettingCollection@@@@KAXXZ",
-"SettingT_pCollection": "?pCollection@?$SettingT@VINISettingCollection@@@@1PEAVINISettingCollection@@EA",
-"atexit_f": "atexit",
-"destroy_fInAirFallingCharGravityMult": "`anonymous namespace'::`dynamic atexit destructor for 'fInAirFallingCharGravityMult''",
-"etMemContextS": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+"4": {
+"?DAT_142c4a7c0@f4m_141e15420@@3QBQEBXB": "??_7hkBaseObject@@6B@",
+"?DAT_142e9a278@f4m_141e14e00@@3PAPEAXA": "??_7bhkCharacterStateInAir@@6B@",
+"?DAT_146577244@f4m_142b14780@@3MA": "vBS2HkScaleSC+0x4",
+"?DAT_146577248@f4m_142b14780@@3MA": "vBS2HkScaleSC+0x8",
+"?DeletebhkCharacterStateInAir@f4m_141e15420@@YAPEAXPEAXI@Z": "??_EbhkCharacterStateInAir@@UEAAPEAXI@Z",
+"?bhkCharacterStateInAir_ctor@f4m_141e14e00@@YAPEAUObject@1@PEAU21@@Z": "??0bhkCharacterStateInAir@@QEAA@XZ",
+"?bhkCharacterStateInAir_getType@f4m_141e14e30@@YAIPEBVbhkCharacterStateInAir@1@@Z": "?getType@bhkCharacterStateInAir@@UEBA?AW4hknpCharacterStateType@hknpCharacterState@@XZ",
+"?bhkConvert_init_fBS2HkScaleSC@f4m_142b146f0@@YAXXZ": "bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''",
+"?bhkConvert_init_vBS2HkScaleSC@f4m_142b14780@@YAXXZ": "bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''",
+"?fBS2HkScaleSC_f@f4m_142b146f0@@3MA": "fBS2HkScaleSC",
+"?fBS2HkScaleSC_f@f4m_142b14780@@3MA": "fBS2HkScaleSC",
+"?fHk2BSScaleSC@f4m_142b146f0@@3MA": "fHk2BSScaleSC",
+"?hkMath_quadReciprocalSquareRoot@f4m_141e14dd0@@YA?AT__m128@@PEBUVector4@1@@Z": "hkMath::quadReciprocalSquareRoot",
+"?hkMemoryRouter_s_memoryRouter@f4m_141e15420@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?vBS2HkScaleSC_f@f4m_142b14780@@3MA": "vBS2HkScaleSC"
 }
 }

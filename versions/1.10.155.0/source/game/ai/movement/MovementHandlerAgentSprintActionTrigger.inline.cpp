@@ -1,0 +1,19 @@
+// The inline functions and templates of headers that the original's compiler wrote out for MovementHandlerAgentSprintActionTrigger.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#include "bspathfinding/bspathingstream.h"
+#include "bspathfinding/movementagent.h"
+#include "bssystem/bsfixedstring.h"
+#include "bssystem/bstcreatefactory.h"
+#include "bssystem/bstfactory.h"
+#include "game/ai/movement/movementhandleragentsprintactiontrigger.h"
+
+template bool BSPathingStreamRead::ReadEnum<MovementHandlerAgentSprintActionTrigger::SPRINT_AGENT_STATE>(MovementHandlerAgentSprintActionTrigger::SPRINT_AGENT_STATE &);
+template AutoRegisterCreator<MovementHandlerAgentSprintActionTrigger, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterCreator(BSFixedString const &);
+template AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentSprintActionTrigger, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterFactory(BSFixedString const &);
+template AutoRegisterMovementAgentCreator<MovementHandlerAgentSprintActionTrigger>::AutoRegisterMovementAgentCreator(BSFixedString const &, unsigned char);
+template BSTDerivedCreator<MovementHandlerAgentSprintActionTrigger, MovementAgent>::BSTDerivedCreator<MovementHandlerAgentSprintActionTrigger, MovementAgent>();
+template AutoRegisterCreator<MovementHandlerAgentSprintActionTrigger, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterCreator<MovementHandlerAgentSprintActionTrigger, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>();
+template AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentSprintActionTrigger, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentSprintActionTrigger, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>();
+template AutoRegisterMovementAgentCreator<MovementHandlerAgentSprintActionTrigger>::~AutoRegisterMovementAgentCreator<MovementHandlerAgentSprintActionTrigger>();
+template BSTDerivedCreator<MovementHandlerAgentSprintActionTrigger, MovementAgent>::~BSTDerivedCreator<MovementHandlerAgentSprintActionTrigger, MovementAgent>();
+template void BSTDerivedCreator<MovementHandlerAgentSprintActionTrigger, MovementAgent>::Destroy(MovementAgent const *) const;

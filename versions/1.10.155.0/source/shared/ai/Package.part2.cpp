@@ -1670,14 +1670,6 @@ namespace f4m_142a62c50 {
 SettingT<GameSettingCollection> sCrimeTypeTrespass("sCrimeTypeTrespass", "Trespass");
 }   // namespace f4m_142a62c50
 
-// @f4 0x142bbc930
-// `dynamic atexit destructor for 'fTargetSearchRadius''
-namespace f4m_142bbc940 {
-// src: PC_PDB_2019 0x142a62a00: fTargetSearchRadius. One definition, two functions: its dynamic initializer 0x142a62a00 and its atexit
-// destructor 0x142bbc940.
-SettingT<GameSettingCollection> fTargetSearchRadius("fTargetSearchRadius", 20000.0f);
-}   // namespace f4m_142bbc940
-
 // @f4 0x142bbc970
 // `dynamic atexit destructor for 'sCrimeTypeAttack''
 namespace f4m_142bbc980 {

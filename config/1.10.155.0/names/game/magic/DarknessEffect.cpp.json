@@ -1,5 +1,13 @@
 {
-"1": {
+"2": {
+"?BSShaderManager_RecursiveSetForcedDarkness@f4m_140c5a150@@YAXPEAVNiAVObject@1@M@Z": "?RecursiveSetForcedDarkness@BSShaderManager@@SAXPEAVNiAVObject@@M@Z",
+"?DAT_142c48d60@f4m_140c5a150@@3MA": "__real@3f800000",
+"?DAT_142c4b198@f4m_140c5a150@@3MA": "__real@3c23d70a",
+"?DarknessEffect_Start@f4m_140c5a150@@YAXPEAUDarknessEffectView@1@@Z": "?Start@DarknessEffect@@MEAAXXZ",
+"?MagicTarget_GetTargetAsActor@f4m_140c5a150@@YAPEAVDarknessTargetActor@1@PEAVMagicTarget@1@@Z": "?GetTargetAsActor@MagicTarget@@QEAAPEAVActor@@XZ",
+"?ValueModifierEffect_Start@f4m_140c5a150@@YAXPEAUDarknessEffectView@1@@Z": "?Start@ValueModifierEffect@@MEAAXXZ"
+},
+"3": {
 "?ActiveEffectFactory_AutoAERegistrar_ctor@f4m_142a95380@@YAXPEAXIP6AXXZH1@Z": "??0AutoAERegistrar@ActiveEffectFactory@@QEAA@W4ArchetypeID@EffectArchetypes@@P6APEAVActiveEffect@@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@ZP6A_NPEAVMagicCaster@@23AEAI@ZP6A_NAEAUCheckTargetArgs@1@@Z@Z",
 "?ActiveEffect_CheckTargetActorsOnly@f4m_142a95380@@YAXXZ": "?CheckTargetActorsOnly@ActiveEffect@@SA_NAEAUCheckTargetArgs@ActiveEffectFactory@@@Z",
 "?ActiveEffect_dtor@f4m_140c5a500@@YAXPEAVDarknessEffect@1@@Z": "??1ActiveEffect@@UEAA@XZ",
@@ -103,13 +111,5 @@
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "ValueModifierEffect_ctor": "??0ValueModifierEffect@@QEAA@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z",
 "etMemContextS": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
-"2": {
-"?BSShaderManager_RecursiveSetForcedDarkness@f4m_140c5a150@@YAXPEAVNiAVObject@1@M@Z": "?RecursiveSetForcedDarkness@BSShaderManager@@SAXPEAVNiAVObject@@M@Z",
-"?DAT_142c48d60@f4m_140c5a150@@3MA": "__real@3f800000",
-"?DAT_142c4b198@f4m_140c5a150@@3MA": "__real@3c23d70a",
-"?DarknessEffect_Start@f4m_140c5a150@@YAXPEAUDarknessEffectView@1@@Z": "?Start@DarknessEffect@@MEAAXXZ",
-"?MagicTarget_GetTargetAsActor@f4m_140c5a150@@YAPEAVDarknessTargetActor@1@PEAVMagicTarget@1@@Z": "?GetTargetAsActor@MagicTarget@@QEAAPEAVActor@@XZ",
-"?ValueModifierEffect_Start@f4m_140c5a150@@YAXPEAUDarknessEffectView@1@@Z": "?Start@ValueModifierEffect@@MEAAXXZ"
 }
 }

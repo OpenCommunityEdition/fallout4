@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?bnet_GetCompilePlatform@f4m_1425ddff0@@YAHXZ": "?GetCompilePlatform@bnet@@YA?AW4Platform@1@XZ",
 "?bnet_GetDefaultPlatform@f4m_1425de020@@YAIXZ": "?GetDefaultPlatform@bnet@@YA?AW4Platform@1@XZ",
 "?bnet_InternalBNet_GetPlatform@f4m_1425de030@@YAHPEAUObj@1@@Z": "?GetPlatform@InternalBNet@bnet@@QEAA?AW4Platform@2@XZ",

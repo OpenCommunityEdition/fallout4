@@ -1,0 +1,25 @@
+// The inline functions and templates of headers that the original's compiler wrote out for hkOStream.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkArrayStreamWriter;
+class __declspec(dllexport) hkMemoryTrackStreamWriter;
+class __declspec(dllexport) hkMemoryTrack;
+class __declspec(dllexport) hkOstream;
+class __declspec(dllexport) hkSimdDouble64;
+
+#include "havok/common/base/math/vector/hksimddouble64.h"
+#include "havok/common/base/system/io/ostream/hkostream.h"
+#include "havok/common/base/system/io/writer/array/hkarraystreamwriter.h"
+#include "havok/common/base/system/io/writer/hkstreamwriter.h"
+#include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/types/hkrefptr.h"
+
+template hkRefPtr<hkStreamWriter>::hkRefPtr(hkStreamWriter *);
+template hkRefPtr<hkStreamWriter>::hkRefPtr<hkStreamWriter>();
+template hkRefPtr<hkStreamWriter>::~hkRefPtr<hkStreamWriter>();
+template void hkArrayBase<char>::operator delete(void *, unsigned __int64);
+template void hkRefPtr<hkStreamWriter>::operator=(hkStreamWriter *);
+template void hkRefPtr<hkStreamWriter>::operator=(hkRefNew<hkStreamWriter>);
+template hkStreamWriter * hkRefPtr<hkStreamWriter>::operator->() const;
+template int hkArrayBase<unsigned char *>::getSize() const;
+template hkStreamWriter * hkRefNew<hkStreamWriter>::stealOwnership();
+template hkStreamWriter * hkRefPtr<hkStreamWriter>::val() const;

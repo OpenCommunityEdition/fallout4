@@ -1,5 +1,8 @@
 {
-"1": {
+"2": {
+"?MovementParametersFixed_Read@MovementParametersFixed@f4m_1409c3f60@@QEAAXAEAVStream@2@@Z": "?Read@MovementParametersFixed@@UEAAXAEAVBSPathingStreamRead@@@Z"
+},
+"3": {
 "??0MovementParametersFixed@f4m_1409c3c50@@QEAA@XZ": "??0MovementParametersFixed@@QEAA@XZ",
 "??1IMovementParameters@f4m_1409c3ca0@@UEAA@XZ": "??1MovementParametersFixed@@UEAA@XZ",
 "??_7IMovementParameters@f4m_1409c3ca0@@6B@": "??_7IMovementParameters@@6B@",
@@ -107,8 +110,5 @@
 "IMovementState_NormalizeAngleAcceleration": "?NormalizeAngleAcceleration@IMovementState@@QEBAMM@Z",
 "IMovementState_NormalizeSpeed": "?NormalizeSpeed@IMovementState@@QEBAMM@Z",
 "MovementParametersFixed_GetAngleAcceleration": "?GetAngleAcceleration@MovementParametersFixed@@UEBAMXZ"
-},
-"2": {
-"?MovementParametersFixed_Read@MovementParametersFixed@f4m_1409c3f60@@QEAAXAEAVStream@2@@Z": "?Read@MovementParametersFixed@@UEAAXAEAVBSPathingStreamRead@@@Z"
 }
 }

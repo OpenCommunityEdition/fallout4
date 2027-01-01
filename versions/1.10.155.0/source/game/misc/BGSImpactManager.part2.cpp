@@ -485,27 +485,3 @@ void BGSImpactManager::ImpactDebugDataManager::Disable()
     DebugDataLock.Unlock();
 }
 }   // namespace f4m_140d1b020
-
-// @f4 0x142a9e730
-// `dynamic initializer for 'iCollisionSoundTimeDelta''   bgsimpactmanager.cpp:40
-namespace f4m_142a9e740 {
-// src: PC_PDB_2019 0x142a9e740: iCollisionSoundTimeDelta. One definition, two functions: its dynamic initializer 0x142a9e740 and its atexit
-// destructor 0x142bd9040.
-SettingT<INISettingCollection> iCollisionSoundTimeDelta("iCollisionSoundTimeDelta:Audio", 100);
-}   // namespace f4m_142a9e740
-
-// @f4 0x142bd8ff0
-// `dynamic atexit destructor for 'fCollisionSoundHeavyThreshold''
-namespace f4m_142bd9000 {
-// src: PC_PDB_2019 0x142a9e670: fCollisionSoundHeavyThreshold. One definition, two functions: its dynamic initializer 0x142a9e670 and its atexit
-// destructor 0x142bd9000.
-SettingT<INISettingCollection> fCollisionSoundHeavyThreshold("fCollisionSoundHeavyThreshold:Audio", 200.0f);
-}   // namespace f4m_142bd9000
-
-// @f4 0x142bd9030
-// `dynamic atexit destructor for 'iCollisionSoundTimeDelta''
-namespace f4m_142bd9040 {
-// src: PC_PDB_2019 0x142a9e740: iCollisionSoundTimeDelta. One definition, two functions: its dynamic initializer 0x142a9e740 and its atexit
-// destructor 0x142bd9040.
-SettingT<INISettingCollection> iCollisionSoundTimeDelta("iCollisionSoundTimeDelta:Audio", 100);
-}   // namespace f4m_142bd9040

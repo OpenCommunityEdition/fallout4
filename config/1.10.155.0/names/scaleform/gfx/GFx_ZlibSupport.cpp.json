@@ -1,14 +1,14 @@
 {
-"1": {
-"??0ZLibFile@GFx@Scaleform@f4m_1422e5680@@QEAA@PEAVFile@23@@Z": "??0ZLibFile@GFx@Scaleform@@QEAA@PEAVFile@2@@Z",
-"?GFx_ZlibSupport_CreateZlibFile@f4m_1422e5680@@YAPEAVFile@Scaleform@1@PEAVZlibSupport@GFx@31@PEAV231@@Z": "?CreateZlibFile@ZlibSupport@GFx@Scaleform@@UEAAPEAVFile@3@PEAV43@@Z",
-"?Scaleform_Memory_pGlobalHeap@f4m_1422e5680@@3PEAVAllocator@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA"
-},
 "2": {
 "?InflateWrapper@ZlibSupport@GFx@Scaleform@f4m_1422e56d0@@UEAAXPEAVStream@234@PEAXH@Z": "?InflateWrapper@ZlibSupport@GFx@Scaleform@@UEAAXPEAVStream@23@PEAXH@Z",
 "?LogError@?$LogBase@VStream@GFx@Scaleform@f4m_1422e56d0@@@GFx@Scaleform@f4m_1422e56d0@@QEBAXPEBDZZ": "?LogError@?$LogBase@VStream@GFx@Scaleform@@@GFx@Scaleform@@QEBAXPEBDZZ",
 "?ReadToBuffer@Stream@GFx@Scaleform@f4m_1422e56d0@@QEAAHPEAEI@Z": "?ReadToBuffer@Stream@GFx@Scaleform@@QEAAHPEAEI@Z",
 "?SetPosition@Stream@GFx@Scaleform@f4m_1422e56d0@@QEAAXH@Z": "?SetPosition@Stream@GFx@Scaleform@@QEAAXH@Z",
 "?ZLib_InitStream@ZLibFile@GFx@Scaleform@f4m_1422e56d0@@CAHPEAUz_stream_s@4@PEAX1I@Z": "?ZLib_InitStream@ZLibFile@GFx@Scaleform@@CAHPEAUz_stream_s@@PEAX1I@Z"
+},
+"3": {
+"??0ZLibFile@GFx@Scaleform@f4m_1422e5680@@QEAA@PEAVFile@23@@Z": "??0ZLibFile@GFx@Scaleform@@QEAA@PEAVFile@2@@Z",
+"?GFx_ZlibSupport_CreateZlibFile@f4m_1422e5680@@YAPEAVFile@Scaleform@1@PEAVZlibSupport@GFx@31@PEAV231@@Z": "?CreateZlibFile@ZlibSupport@GFx@Scaleform@@UEAAPEAVFile@3@PEAV43@@Z",
+"?Scaleform_Memory_pGlobalHeap@f4m_1422e5680@@3PEAVAllocator@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA"
 }
 }

@@ -1,13 +1,20 @@
 {
-"1": {
+"2": {
+"?AllocateBuffer@BGSSaveLoadBuffer@f4m_140d0a110@@QEAAXI@Z": "?AllocateBuffer@BGSSaveLoadBuffer@@QEAAXI@Z",
+"?DAT_1438cc980@f4m_140d0a110@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_140d0a110@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?ExpandBuffer@BGSSaveGameBuffer@f4m_140d0a110@@QEAAXI@Z": "?ExpandBuffer@BGSSaveGameBuffer@@IEAAXI@Z",
+"?MemoryManager_UpdateInitState@f4m_140d0a110@@YAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?etMemContextS@f4m_140d0a110@@3HA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
+"?pSaveLoadManager@f4m_140d0a110@@3PEAUSaveLoadState_140d0a110@1@EA": "?pSaveLoadManager@@3PEAVBGSSaveLoadManager@@EA"
+},
+"3": {
 "??1BGSSaveGameBuffer@f4m_140d098d0@@UEAA@XZ": "??1BGSSaveGameBuffer@@UEAA@XZ",
 "??_7BGSSaveGameBuffer@f4m_140d098d0@@6B@": "??_7BGSSaveGameBuffer@@6B@",
 "??_7BGSSaveGameBuffer@f4m_140d0a2a0@@6B@": "??_7BGSSaveGameBuffer@@6B@",
 "?BGSSaveGameBuffer_ExpandBuffer@GrowableBuffer@f4m_140d09fd0@@QEAAXI@Z": "?ExpandBuffer@BGSSaveGameBuffer@@IEAAXI@Z",
 "?BGSSaveGameBuffer_ExpandBuffer@f4m_140d09eb0@@YAXPEAUByteBuffer@1@I@Z": "?ExpandBuffer@BGSSaveGameBuffer@@IEAAXI@Z",
-"?BGSSaveGameBuffer_GetActor@f4m_140d0a340@@YAHPEBVBGSSaveGameBuffer@1@@Z": "?GetActor@BGSSaveGameBuffer@@UEAAPEAVActor@@XZ",
-"?BGSSaveGameBuffer_GetForm@f4m_140d0a350@@YAHPEBVBGSSaveGameBuffer@1@@Z": "?GetForm@BGSSaveGameBuffer@@UEAAPEAVTESForm@@XZ",
-"?BGSSaveGameBuffer_GetReference@f4m_140d0a360@@YAHPEBVBGSSaveGameBuffer@1@@Z": "?GetReference@BGSSaveGameBuffer@@UEAAPEAVTESObjectREFR@@XZ",
 "?BGSSaveGameBuffer_GetVersion@f4m_140d09940@@YAXXZ": "?GetVersion@BGSSaveGameBuffer@@QEBAEXZ",
 "?BGSSaveGameBuffer_Save@f4m_140d09960@@YAXPEAD0@Z": "?Save@BGSSaveGameBuffer@@QEAAXPEAVBGSSaveLoadFile@@@Z",
 "?BGSSaveGameBuffer_SaveData@GrowableBuffer@f4m_140d09fd0@@QEAAXPEBUNiPoint4@2@I@Z": "?SaveData@BGSSaveGameBuffer@@QEAAXPEBVNiPoint3A@@II@Z",
@@ -64,15 +71,5 @@
 "BGSSaveGameBuffer_SaveDataToBuffer": "?SaveDataToBuffer@BGSSaveGameBuffer@@IEAAXPEBXII_N@Z",
 "memcpy_f": "memcpy",
 "pSaveLoadManager": "?pSaveLoadManager@@3PEAVBGSSaveLoadManager@@EA"
-},
-"2": {
-"?AllocateBuffer@BGSSaveLoadBuffer@f4m_140d0a110@@QEAAXI@Z": "?AllocateBuffer@BGSSaveLoadBuffer@@QEAAXI@Z",
-"?DAT_1438cc980@f4m_140d0a110@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_140d0a110@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?ExpandBuffer@BGSSaveGameBuffer@f4m_140d0a110@@QEAAXI@Z": "?ExpandBuffer@BGSSaveGameBuffer@@IEAAXI@Z",
-"?MemoryManager_UpdateInitState@f4m_140d0a110@@YAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?etMemContextS@f4m_140d0a110@@3HA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?pSaveLoadManager@f4m_140d0a110@@3PEAUSaveLoadState_140d0a110@1@EA": "?pSaveLoadManager@@3PEAVBGSSaveLoadManager@@EA"
 }
 }

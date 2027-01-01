@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC@f4m_142ab8330@@YAXXZ": "AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''",
 "?BGSTypedItem_TypeName@f4m_142ab8240@@3UGlobalObject@1@A": "?TypeName@?$BGSTypedItem@VBGSAIWorldLocationPointRadius@@VBGSAIWorldLocation@@@@1VBSFixedString@@A",
 "?BGSTypedItem_TypeName@f4m_142bea240@@3DA": "?TypeName@?$BGSTypedItem@VBGSAIWorldLocationPointRadius@@VBGSAIWorldLocation@@@@1VBSFixedString@@A",

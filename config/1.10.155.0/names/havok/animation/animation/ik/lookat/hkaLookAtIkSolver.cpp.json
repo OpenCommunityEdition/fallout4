@@ -1,5 +1,25 @@
 {
-"1": {
+"2": {
+"?cartesianFromSpherical@hkaLookAtIkSolver@f4m_142036d00@@SAXAEAVhkVector4f@@@Z": "?cartesianFromSpherical@hkaLookAtIkSolver@@SAXAEAVhkVector4f@@@Z",
+"hkVector4fComparison_maskToComparison_f": "hkVector4fComparison_maskToComparison"
+},
+"3": {
+"?a0_f@hkMath@@3T__m128@@B": "a0",
+"?a1_f@hkMath@@3T__m128@@B": "a1",
+"?b0_f@hkMath@@3T__m128@@B": "b0",
+"?b1_f@hkMath@@3T__m128@@B": "b1",
+"?d0_f@hkMath@@3T__m128@@B": "d0",
+"?d1_f@hkMath@@3T__m128@@B": "d1",
+"?e0_f@hkMath@@3T__m128@@B": "e0",
+"?e1_f@hkMath@@3T__m128@@B": "e1",
+"?hkMath_hkSse_floatOne@hkMath@@3QBHB": "?hkSse_floatOne@hkMath@@3QBHB",
+"?hkMath_hkSse_floatTwo@hkMath@@3QBHB": "?hkSse_floatTwo@hkMath@@3QBHB",
+"?hkMath_hkSse_pi@hkMath@@3QBHB": "?hkSse_pi@hkMath@@3QBHB",
+"?hkMath_hkSse_piOver2@hkMath@@3QBHB": "?hkSse_piOver2@hkMath@@3QBHB",
+"?hkMath_hkSse_signMask@hkMath@@3QBHB": "?hkSse_signMask@hkMath@@3QBHB",
+"?hkMath_quadAtan2@hkMath@@YA?AT__m128@@AEBT2@0@Z": "hkMath::quadAtan2"
+},
+"4": {
 "?a0_f@f4m_1420355a0@@3QBHB": "a0",
 "?a1_f@f4m_1420355a0@@3QBHB": "a1",
 "?b0_f@f4m_1420355a0@@3QBHB": "b0",
@@ -45,25 +65,5 @@
 "hkMath_hkSse_sinCoeff2": "?hkSse_sinCoeff2@hkMath@@3QBHB",
 "hkMath_quadAsin": "hkMath::quadAsin",
 "linearLimit_f": "linearLimit"
-},
-"2": {
-"?cartesianFromSpherical@hkaLookAtIkSolver@f4m_142036d00@@SAXAEAVhkVector4f@@@Z": "?cartesianFromSpherical@hkaLookAtIkSolver@@SAXAEAVhkVector4f@@@Z",
-"hkVector4fComparison_maskToComparison_f": "hkVector4fComparison_maskToComparison"
-},
-"3": {
-"?a0_f@hkMath@@3T__m128@@B": "a0",
-"?a1_f@hkMath@@3T__m128@@B": "a1",
-"?b0_f@hkMath@@3T__m128@@B": "b0",
-"?b1_f@hkMath@@3T__m128@@B": "b1",
-"?d0_f@hkMath@@3T__m128@@B": "d0",
-"?d1_f@hkMath@@3T__m128@@B": "d1",
-"?e0_f@hkMath@@3T__m128@@B": "e0",
-"?e1_f@hkMath@@3T__m128@@B": "e1",
-"?hkMath_hkSse_floatOne@hkMath@@3QBHB": "?hkSse_floatOne@hkMath@@3QBHB",
-"?hkMath_hkSse_floatTwo@hkMath@@3QBHB": "?hkSse_floatTwo@hkMath@@3QBHB",
-"?hkMath_hkSse_pi@hkMath@@3QBHB": "?hkSse_pi@hkMath@@3QBHB",
-"?hkMath_hkSse_piOver2@hkMath@@3QBHB": "?hkSse_piOver2@hkMath@@3QBHB",
-"?hkMath_hkSse_signMask@hkMath@@3QBHB": "?hkSse_signMask@hkMath@@3QBHB",
-"?hkMath_quadAtan2@hkMath@@YA?AT__m128@@AEBT2@0@Z": "hkMath::quadAtan2"
 }
 }

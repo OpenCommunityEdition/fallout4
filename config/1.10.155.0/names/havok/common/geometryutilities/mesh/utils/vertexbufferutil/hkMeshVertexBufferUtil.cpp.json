@@ -1,10 +1,56 @@
 {
-"1": {
-"??$hkDeallocateStack@UBuffer@LockedVertices@hkMeshVertexBuffer@f4m_142004ca0@@@f4m_142004ca0@@YAXPEAUBuffer@LockedVertices@hkMeshVertexBuffer@0@H@Z": "??$hkDeallocateStack@UBuffer@LockedVertices@hkMeshVertexBuffer@@@@YAXPEAUBuffer@LockedVertices@hkMeshVertexBuffer@@H@Z",
+"2": {
+"?convert@hkMeshVertexBufferUtil@f4m_142001d10@@SAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@2@0H@Z": "?convert@hkMeshVertexBufferUtil@@SAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@@0H@Z",
+"?hkAlgorithm_quickSortRecursive@f4m_142002190@@YAXPEAUBuffer@LockedVertices@hkMeshVertexBuffer@1@HHP6A_NAEBU2341@1@Z@Z": "??$quickSortRecursive@UBuffer@LockedVertices@hkMeshVertexBuffer@@P6A_NAEBU123@0@Z@hkAlgorithm@@YAXPEAUBuffer@LockedVertices@hkMeshVertexBuffer@@HHP6A_NAEBU123@1@Z@Z",
+"?hkError_messageWarning@f4m_142001d10@@YAHHPEBD0H@Z": "?messageWarning@hkError@@SAHHPEBD0H@Z",
+"?hkMeshVertexBufferUtil_convertArgb32ToToFloat32@f4m_142001d10@@YAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@1@0H@Z": "hkMeshVertexBufferUtil_convertArgb32ToToFloat32",
+"?hkMeshVertexBufferUtil_convertFloat323FloatsToFloat324Floats@f4m_142001d10@@YAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@1@0H@Z": "hkMeshVertexBufferUtil_convertFloat323FloatsToFloat324Floats",
+"?hkMeshVertexBufferUtil_convertFloat32ToArgb32@f4m_142001d10@@YAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@1@0H@Z": "hkMeshVertexBufferUtil_convertFloat32ToArgb32",
+"?hkMeshVertexBufferUtil_convertFloat32ToUint8@f4m_142001d10@@YAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@1@0H@Z": "hkMeshVertexBufferUtil_convertFloat32ToUint8",
+"?hkMeshVertexBufferUtil_convertFloat32ToVector4@f4m_142001d10@@YAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@1@0H@Z": "hkMeshVertexBufferUtil_convertFloat32ToVector4",
+"?hkMeshVertexBufferUtil_convertInt16ToUint8@f4m_142001d10@@YAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@1@0H@Z": "hkMeshVertexBufferUtil_convertInt16ToUint8",
+"?hkMeshVertexBufferUtil_convertInt16ToUint8Dword@f4m_142001d10@@YAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@1@0H@Z": "hkMeshVertexBufferUtil_convertInt16ToUint8Dword",
+"?hkMeshVertexBufferUtil_convertUint8DwordToArgb32@f4m_142001d10@@YAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@1@0H@Z": "hkMeshVertexBufferUtil_convertUint8DwordToArgb32",
+"?hkMeshVertexBufferUtil_convertUint8DwordToFloat32@f4m_142001d10@@YAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@1@0H@Z": "hkMeshVertexBufferUtil_convertUint8DwordToFloat32",
+"?hkMeshVertexBufferUtil_convertUint8DwordToInt16@f4m_142001d10@@YAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@1@0H@Z": "hkMeshVertexBufferUtil_convertUint8DwordToInt16",
+"?hkMeshVertexBufferUtil_convertUint8DwordToUint8@f4m_142001d10@@YAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@1@0H@Z": "hkMeshVertexBufferUtil_convertUint8DwordToUint8",
+"?hkMeshVertexBufferUtil_convertUint8ToFloat32@f4m_142001d10@@YAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@1@0H@Z": "hkMeshVertexBufferUtil_convertUint8ToFloat32",
+"?hkMeshVertexBufferUtil_convertUint8ToInt16@f4m_142001d10@@YAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@1@0H@Z": "hkMeshVertexBufferUtil_convertUint8ToInt16",
+"?hkMeshVertexBufferUtil_convertUint8ToUint16@f4m_142001d10@@YAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@1@0H@Z": "hkMeshVertexBufferUtil_convertUint8ToUint16",
+"?hkMeshVertexBufferUtil_convertUint8ToUint8Dword@f4m_142001d10@@YAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@1@0H@Z": "hkMeshVertexBufferUtil_convertUint8ToUint8Dword",
+"?hkMeshVertexBufferUtil_convertVector4ToFloat32Floats@f4m_142001d10@@YAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@1@0HH@Z": "hkMeshVertexBufferUtil_convertVector4ToFloat32Floats",
+"?hkMeshVertexBufferUtil_orderBuffers@f4m_142002190@@YA_NAEBUBuffer@LockedVertices@hkMeshVertexBuffer@1@0@Z": "?hkMeshVertexBufferUtil_orderBuffers@@YA_NAEBUBuffer@LockedVertices@hkMeshVertexBuffer@@0@Z",
+"?hkString_memCpy@f4m_142002190@@YAXPEAXPEBXH@Z": "?memCpy@hkString@@YAXPEAXPEBXH@Z",
+"?hkVertexFormat_s_dataTypeToSize@f4m_142001d10@@3QBEB": "?s_dataTypeToSize@hkVertexFormat@@2QBEB",
+"?hkVertexFormat_s_dataTypeToSize@f4m_142002190@@3QBEB": "?s_dataTypeToSize@hkVertexFormat@@2QBEB",
+"?isContiguous@hkMeshVertexBufferUtil@f4m_142002190@@SA?AVhkBool@@AEBULockedVertices@hkMeshVertexBuffer@2@PEAPEAXAEAH@Z": "?isContiguous@hkMeshVertexBufferUtil@@SA?AVhkBool@@AEBULockedVertices@hkMeshVertexBuffer@@PEAPEAXAEAH@Z",
+"?stridedCopy@hkMeshVertexBufferUtil@f4m_142001d10@@SAXPEBXHPEAXHHH@Z": "?stridedCopy@hkMeshVertexBufferUtil@@SAXPEBXHPEAXHHH@Z"
+},
+"3": {
+"?DAT_143828520@f4m_142002d60@@3VhkSimdFloat32@@B": "?g_vectorfConstants@@3QBT__m128@@B+0xd0",
+"?hkMeshVertexBufferUtil_convertFloat32ToUint8@f4m_142003ee0@@YAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@1@0H@Z": "hkMeshVertexBufferUtil_convertFloat32ToUint8",
+"?hkMeshVertexBufferUtil_convertFloat32ToVector4@f4m_142004230@@YAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@1@0H@Z": "hkMeshVertexBufferUtil_convertFloat32ToVector4",
+"?hkMeshVertexBufferUtil_isBufferDataEqual@f4m_142002d60@@YAIAEBUBuffer@LockedVertices@hkMeshVertexBuffer@1@0AEBVhkSimdFloat32@@@Z": "?isBufferDataEqual@hkMeshVertexBufferUtil@@SAIAEBUBuffer@LockedVertices@hkMeshVertexBuffer@@0AEBVhkSimdFloat32@@@Z",
+"__ImageBase": "_sub_140000000"
+},
+"4": {
+"??0hkVertexFormat@f4m_142002460@@QEAA@XZ": "??0hkVertexFormat@@QEAA@XZ",
+"?findElementIndex@hkVertexFormat@f4m_142002460@@QEBAHW4ComponentUsage@12@H@Z": "?findElementIndex@hkVertexFormat@@QEBAHW4ComponentUsage@1@H@Z",
+"?getElementVectorArray@hkMeshVertexBufferUtil@f4m_142002460@@SA?AUhkResult@@PEAVhkMeshVertexBuffer@2@W4ComponentUsage@hkVertexFormat@2@HAEAV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@@Z": "?getElementVectorArray@hkMeshVertexBufferUtil@@SA?AUhkResult@@PEAVhkMeshVertexBuffer@@W4ComponentUsage@hkVertexFormat@@HAEAV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@@Z"
+},
+"5": {
+"?transform@hkMeshVertexBufferUtil@f4m_142002680@@SAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@2@AEBVhkMatrix4f@@HH@Z": "?transform@hkMeshVertexBufferUtil@@SAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@@AEBVhkMatrix4f@@HH@Z"
+},
+"6": {
+"??0hkVertexFormat@f4m_142002a00@@QEAA@XZ": "??0hkVertexFormat@@QEAA@XZ",
+"??8hkVertexFormat@f4m_142002a00@@QEBA_NAEBU01@@Z": "??8hkVertexFormat@@QEBA_NAEBU0@@Z",
+"?concatVertexBuffers@hkMeshVertexBufferUtil@f4m_142002a00@@SAPEAVhkMeshVertexBuffer@2@PEAVhkMeshSystem@2@PEAPEAV32@H@Z": "?concatVertexBuffers@hkMeshVertexBufferUtil@@SAPEAVhkMeshVertexBuffer@@PEAVhkMeshSystem@@PEAPEAV2@H@Z",
+"?copy@hkMeshVertexBufferUtil@f4m_142002a00@@SAXAEBULockedVertices@hkMeshVertexBuffer@2@0@Z": "?copy@hkMeshVertexBufferUtil@@SAXAEBULockedVertices@hkMeshVertexBuffer@@0@Z",
+"?hkVertexFormat_s_dataTypeToSize@f4m_142002a00@@3QBEB": "?s_dataTypeToSize@hkVertexFormat@@2QBEB"
+},
+"7": {
 "??0?$hkLocalArray@UBuffer@LockedVertices@hkMeshVertexBuffer@f4m_142004f80@@@f4m_142004f80@@QEAA@H@Z": "??0?$hkLocalArray@UBuffer@LockedVertices@hkMeshVertexBuffer@@@@QEAA@H@Z",
 "??0hkVertexFormat@f4m_142001b30@@QEAA@XZ": "??0hkVertexFormat@@QEAA@XZ",
-"??1?$hkArray_142005010@UElem_142005010@f4m_142005010@@@f4m_142005010@@QEAA@XZ": "??1?$hkArray@UBuffer@LockedVertices@hkMeshVertexBuffer@@UhkContainerHeapAllocator@@@@QEAA@XZ",
-"??1?$hkArray_142005240@UElem_142005240@f4m_142005240@@@f4m_142005240@@QEAA@XZ": "?clearAndDeallocate@?$hkArray@UBuffer@LockedVertices@hkMeshVertexBuffer@@UhkContainerHeapAllocator@@@@QEAAXXZ",
 "??8hkVertexFormat@f4m_142001b30@@QEBA_NAEBU01@@Z": "??8hkVertexFormat@@QEBA_NAEBU0@@Z",
 "?ConvertVertex_142003730@f4m_142003730@@YAXPEBUVertexBuf_142003730@1@PEAU21@H@Z": "hkMeshVertexBufferUtil_convertInt16ToUint8Dword",
 "?DAT_142c67d70@f4m_142000950@@3T__m128@@A": "?two31@?1??setConvertF32toS32@hkIntVector@@QEAAXAEBVhkVector4f@@@Z@4QBIB",
@@ -35,10 +81,6 @@
 "?getElementVectorArray@hkMeshVertexBufferUtil@f4m_142000860@@SA?AUhkResult@@AEBUBuffer@LockedVertices@hkMeshVertexBuffer@2@PEAMH@Z": "?getElementVectorArray@hkMeshVertexBufferUtil@@SA?AUhkResult@@AEBUBuffer@LockedVertices@hkMeshVertexBuffer@@PEAMH@Z",
 "?getElementVectorArray@hkMeshVertexBufferUtil@f4m_142000860@@SA?AUhkResult@@AEBULockedVertices@hkMeshVertexBuffer@2@HAEBVhkBitField@2@PEAM@Z": "?getElementVectorArray@hkMeshVertexBufferUtil@@SA?AUhkResult@@AEBULockedVertices@hkMeshVertexBuffer@@HAEBVhkBitField@@PEAM@Z",
 "?getIndexedElementVectorArray@hkMeshVertexBufferUtil@f4m_1420002c0@@SA?AUhkResult@@AEBUBuffer@LockedVertices@hkMeshVertexBuffer@2@PEBHPEAMH@Z": "?getIndexedElementVectorArray@hkMeshVertexBufferUtil@@SA?AUhkResult@@AEBUBuffer@LockedVertices@hkMeshVertexBuffer@@PEBHPEAMH@Z",
-"?hkAllocateStack_f@f4m_142004c50@@YAPEAXH@Z": "??$hkAllocateStack@UBuffer@LockedVertices@hkMeshVertexBuffer@@@@YAPEAUBuffer@LockedVertices@hkMeshVertexBuffer@@HPEBD@Z",
-"?hkLifoAllocator_allocateFromNewSlab@hkLifoAllocator_142004c50@f4m_142004c50@@QEAAPEAXH@Z": "?allocateFromNewSlab@hkLifoAllocator@@IEAAPEAXH@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_142004c50@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_142004ca0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkMemoryRouter_s_memoryRouter@f4m_142004f80@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkMeshVertexBufferUtil_bufferHasWeights@f4m_142003290@@YA_NPEAUObject_142003290@1@@Z": "?bufferHasWeights@hkMeshVertexBufferUtil@@SA_NPEAVhkMeshVertexBuffer@@@Z",
 "?hkMeshVertexBufferUtil_bufferIsSkinnable@f4m_1420031f0@@YA_NPEAUBuffer@1@@Z": "?bufferIsSkinnable@hkMeshVertexBufferUtil@@SA_NPEAVhkMeshVertexBuffer@@@Z",
@@ -98,70 +140,15 @@
 "?setElementIntArray@hkMeshVertexBufferUtil@f4m_142001120@@SA?AUhkResult@@AEBULockedVertices@hkMeshVertexBuffer@2@HPEBH@Z": "?setElementIntArray@hkMeshVertexBufferUtil@@SA?AUhkResult@@AEBULockedVertices@hkMeshVertexBuffer@@HPEBH@Z",
 "?setElementVectorArray@hkMeshVertexBufferUtil@f4m_142000ae0@@SA?AUhkResult@2@AEBUBuffer@LockedVertices@hkMeshVertexBuffer@2@PEBMH@Z": "?setElementVectorArray@hkMeshVertexBufferUtil@@SA?AUhkResult@@AEBUBuffer@LockedVertices@hkMeshVertexBuffer@@PEBMH@Z",
 "?setElementVectorArray@hkMeshVertexBufferUtil@f4m_142000ae0@@SA?AUhkResult@2@AEBULockedVertices@hkMeshVertexBuffer@2@HHPEBMH@Z": "?setElementVectorArray@hkMeshVertexBufferUtil@@SA?AUhkResult@@AEBULockedVertices@hkMeshVertexBuffer@@HHPEBMH@Z",
-"?slowBlockFree@hkLifoAllocator@f4m_142004ca0@@IEAAXPEAXH@Z": "?slowBlockFree@hkLifoAllocator@@IEAAXPEAXH@Z",
 "?stridedCopy@hkMeshVertexBufferUtil@f4m_142000110@@SAXPEBXHPEAXHHH@Z": "?stridedCopy@hkMeshVertexBufferUtil@@SAXPEBXHPEAXHHH@Z",
 "?stridedCopy@hkMeshVertexBufferUtil@f4m_1420016a0@@SAXPEBXHPEAXHHH@Z": "?stridedCopy@hkMeshVertexBufferUtil@@SAXPEBXHPEAXHHH@Z",
 "?stridedZero@hkMeshVertexBufferUtil@f4m_142001860@@SAXPEAXHHH@Z": "?stridedZero@hkMeshVertexBufferUtil@@SAXPEAXHHH@Z",
 "?target_142004380@f4m_142004380@@YAXPEBUVertexDesc_142004380@1@PEAU21@HH@Z": "hkMeshVertexBufferUtil_convertVector4ToFloat32Floats",
-"?target_142005180@f4m_142005180@@YAXPEAUhkArrayBase_142005180@1@PEAUhkMemoryAllocator_142005180@1@@Z": "?_clearAndDeallocate@?$hkArrayBase@UBuffer@LockedVertices@hkMeshVertexBuffer@@@@QEAAXAEAVhkMemoryAllocator@@@Z",
 "?transform@hkMeshVertexBufferUtil@f4m_142002910@@SA?AUhkResult@@PEAVhkMeshVertexBuffer@2@AEBVhkMatrix4f@@H@Z": "?transform@hkMeshVertexBufferUtil@@SA?AUhkResult@@PEAVhkMeshVertexBuffer@@AEBVhkMatrix4f@@H@Z",
 "?transform@hkMeshVertexBufferUtil@f4m_142002910@@SAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@2@AEBVhkMatrix4f@@HH@Z": "?transform@hkMeshVertexBufferUtil@@SAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@@AEBVhkMatrix4f@@HH@Z",
 "__ImageBase": "_sub_140000000",
 "hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "hkVertexFormat_ctor": "??0hkVertexFormat@@QEAA@XZ",
 "hkVertexFormat_findElementIndex": "?findElementIndex@hkVertexFormat@@QEBAHW4ComponentUsage@1@H@Z"
-},
-"2": {
-"??1?$hkLocalArray@UBuffer@LockedVertices@hkMeshVertexBuffer@f4m_142005080@@@f4m_142005080@@QEAA@XZ": "??1?$hkLocalArray@UBuffer@LockedVertices@hkMeshVertexBuffer@@@@QEAA@XZ",
-"?convert@hkMeshVertexBufferUtil@f4m_142001d10@@SAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@2@0H@Z": "?convert@hkMeshVertexBufferUtil@@SAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@@0H@Z",
-"?hkAlgorithm_quickSortRecursive@f4m_142002190@@YAXPEAUBuffer@LockedVertices@hkMeshVertexBuffer@1@HHP6A_NAEBU2341@1@Z@Z": "??$quickSortRecursive@UBuffer@LockedVertices@hkMeshVertexBuffer@@P6A_NAEBU123@0@Z@hkAlgorithm@@YAXPEAUBuffer@LockedVertices@hkMeshVertexBuffer@@HHP6A_NAEBU123@1@Z@Z",
-"?hkContainerHeapAllocator_s_alloc@hkContainerHeapAllocator@f4m_142005080@@2UAllocator@12@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkError_messageWarning@f4m_142001d10@@YAHHPEBD0H@Z": "?messageWarning@hkError@@SAHHPEBD0H@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_142005080@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMeshVertexBufferUtil_convertArgb32ToToFloat32@f4m_142001d10@@YAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@1@0H@Z": "hkMeshVertexBufferUtil_convertArgb32ToToFloat32",
-"?hkMeshVertexBufferUtil_convertFloat323FloatsToFloat324Floats@f4m_142001d10@@YAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@1@0H@Z": "hkMeshVertexBufferUtil_convertFloat323FloatsToFloat324Floats",
-"?hkMeshVertexBufferUtil_convertFloat32ToArgb32@f4m_142001d10@@YAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@1@0H@Z": "hkMeshVertexBufferUtil_convertFloat32ToArgb32",
-"?hkMeshVertexBufferUtil_convertFloat32ToUint8@f4m_142001d10@@YAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@1@0H@Z": "hkMeshVertexBufferUtil_convertFloat32ToUint8",
-"?hkMeshVertexBufferUtil_convertFloat32ToVector4@f4m_142001d10@@YAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@1@0H@Z": "hkMeshVertexBufferUtil_convertFloat32ToVector4",
-"?hkMeshVertexBufferUtil_convertInt16ToUint8@f4m_142001d10@@YAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@1@0H@Z": "hkMeshVertexBufferUtil_convertInt16ToUint8",
-"?hkMeshVertexBufferUtil_convertInt16ToUint8Dword@f4m_142001d10@@YAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@1@0H@Z": "hkMeshVertexBufferUtil_convertInt16ToUint8Dword",
-"?hkMeshVertexBufferUtil_convertUint8DwordToArgb32@f4m_142001d10@@YAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@1@0H@Z": "hkMeshVertexBufferUtil_convertUint8DwordToArgb32",
-"?hkMeshVertexBufferUtil_convertUint8DwordToFloat32@f4m_142001d10@@YAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@1@0H@Z": "hkMeshVertexBufferUtil_convertUint8DwordToFloat32",
-"?hkMeshVertexBufferUtil_convertUint8DwordToInt16@f4m_142001d10@@YAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@1@0H@Z": "hkMeshVertexBufferUtil_convertUint8DwordToInt16",
-"?hkMeshVertexBufferUtil_convertUint8DwordToUint8@f4m_142001d10@@YAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@1@0H@Z": "hkMeshVertexBufferUtil_convertUint8DwordToUint8",
-"?hkMeshVertexBufferUtil_convertUint8ToFloat32@f4m_142001d10@@YAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@1@0H@Z": "hkMeshVertexBufferUtil_convertUint8ToFloat32",
-"?hkMeshVertexBufferUtil_convertUint8ToInt16@f4m_142001d10@@YAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@1@0H@Z": "hkMeshVertexBufferUtil_convertUint8ToInt16",
-"?hkMeshVertexBufferUtil_convertUint8ToUint16@f4m_142001d10@@YAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@1@0H@Z": "hkMeshVertexBufferUtil_convertUint8ToUint16",
-"?hkMeshVertexBufferUtil_convertUint8ToUint8Dword@f4m_142001d10@@YAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@1@0H@Z": "hkMeshVertexBufferUtil_convertUint8ToUint8Dword",
-"?hkMeshVertexBufferUtil_convertVector4ToFloat32Floats@f4m_142001d10@@YAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@1@0HH@Z": "hkMeshVertexBufferUtil_convertVector4ToFloat32Floats",
-"?hkMeshVertexBufferUtil_orderBuffers@f4m_142002190@@YA_NAEBUBuffer@LockedVertices@hkMeshVertexBuffer@1@0@Z": "?hkMeshVertexBufferUtil_orderBuffers@@YA_NAEBUBuffer@LockedVertices@hkMeshVertexBuffer@@0@Z",
-"?hkString_memCpy@f4m_142002190@@YAXPEAXPEBXH@Z": "?memCpy@hkString@@YAXPEAXPEBXH@Z",
-"?hkVertexFormat_s_dataTypeToSize@f4m_142001d10@@3QBEB": "?s_dataTypeToSize@hkVertexFormat@@2QBEB",
-"?hkVertexFormat_s_dataTypeToSize@f4m_142002190@@3QBEB": "?s_dataTypeToSize@hkVertexFormat@@2QBEB",
-"?isContiguous@hkMeshVertexBufferUtil@f4m_142002190@@SA?AVhkBool@@AEBULockedVertices@hkMeshVertexBuffer@2@PEAPEAXAEAH@Z": "?isContiguous@hkMeshVertexBufferUtil@@SA?AVhkBool@@AEBULockedVertices@hkMeshVertexBuffer@@PEAPEAXAEAH@Z",
-"?slowBlockFree@hkLifoAllocator@f4m_142005080@@IEAAXPEAXH@Z": "?slowBlockFree@hkLifoAllocator@@IEAAXPEAXH@Z",
-"?stridedCopy@hkMeshVertexBufferUtil@f4m_142001d10@@SAXPEBXHPEAXHHH@Z": "?stridedCopy@hkMeshVertexBufferUtil@@SAXPEBXHPEAXHHH@Z"
-},
-"3": {
-"?DAT_143828520@f4m_142002d60@@3VhkSimdFloat32@@B": "?g_vectorfConstants@@3QBT__m128@@B+0xd0",
-"?hkMeshVertexBufferUtil_convertFloat32ToUint8@f4m_142003ee0@@YAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@1@0H@Z": "hkMeshVertexBufferUtil_convertFloat32ToUint8",
-"?hkMeshVertexBufferUtil_convertFloat32ToVector4@f4m_142004230@@YAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@1@0H@Z": "hkMeshVertexBufferUtil_convertFloat32ToVector4",
-"?hkMeshVertexBufferUtil_isBufferDataEqual@f4m_142002d60@@YAIAEBUBuffer@LockedVertices@hkMeshVertexBuffer@1@0AEBVhkSimdFloat32@@@Z": "?isBufferDataEqual@hkMeshVertexBufferUtil@@SAIAEBUBuffer@LockedVertices@hkMeshVertexBuffer@@0AEBVhkSimdFloat32@@@Z",
-"__ImageBase": "_sub_140000000"
-},
-"4": {
-"??0hkVertexFormat@f4m_142002460@@QEAA@XZ": "??0hkVertexFormat@@QEAA@XZ",
-"?findElementIndex@hkVertexFormat@f4m_142002460@@QEBAHW4ComponentUsage@12@H@Z": "?findElementIndex@hkVertexFormat@@QEBAHW4ComponentUsage@1@H@Z",
-"?getElementVectorArray@hkMeshVertexBufferUtil@f4m_142002460@@SA?AUhkResult@@PEAVhkMeshVertexBuffer@2@W4ComponentUsage@hkVertexFormat@2@HAEAV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@@Z": "?getElementVectorArray@hkMeshVertexBufferUtil@@SA?AUhkResult@@PEAVhkMeshVertexBuffer@@W4ComponentUsage@hkVertexFormat@@HAEAV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@@Z"
-},
-"5": {
-"?transform@hkMeshVertexBufferUtil@f4m_142002680@@SAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@2@AEBVhkMatrix4f@@HH@Z": "?transform@hkMeshVertexBufferUtil@@SAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@@AEBVhkMatrix4f@@HH@Z"
-},
-"6": {
-"??0hkVertexFormat@f4m_142002a00@@QEAA@XZ": "??0hkVertexFormat@@QEAA@XZ",
-"??8hkVertexFormat@f4m_142002a00@@QEBA_NAEBU01@@Z": "??8hkVertexFormat@@QEBA_NAEBU0@@Z",
-"?concatVertexBuffers@hkMeshVertexBufferUtil@f4m_142002a00@@SAPEAVhkMeshVertexBuffer@2@PEAVhkMeshSystem@2@PEAPEAV32@H@Z": "?concatVertexBuffers@hkMeshVertexBufferUtil@@SAPEAVhkMeshVertexBuffer@@PEAVhkMeshSystem@@PEAPEAV2@H@Z",
-"?copy@hkMeshVertexBufferUtil@f4m_142002a00@@SAXAEBULockedVertices@hkMeshVertexBuffer@2@0@Z": "?copy@hkMeshVertexBufferUtil@@SAXAEBULockedVertices@hkMeshVertexBuffer@@0@Z",
-"?hkVertexFormat_s_dataTypeToSize@f4m_142002a00@@3QBEB": "?s_dataTypeToSize@hkVertexFormat@@2QBEB"
 }
 }

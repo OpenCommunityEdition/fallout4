@@ -1,11 +1,4 @@
 {
-"1": {
-"?BGSNavmeshableObject_GetAsNavmeshableObject@f4m_1402f7880@@YAPEAUComponent1402f7880@1@PEAUForm1402f7880@1@@Z": "?GetAsNavmeshableObject@BGSNavmeshableObject@@SAPEAV1@PEAVTESBoundObject@@@Z",
-"?BGSNavmeshableObject_GetEmbeddedNavmesh@f4m_1402f78f0@@YAXPEAPEAURefCounted@1@0@Z": "?GetEmbeddedNavmesh@BGSNavmeshableObject@@QEBAXAEAV?$BSTSmartPointer@VNavMesh@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
-"?BGSNavmeshableObject_HasEmbeddedNavmesh@f4m_1402f7930@@YA_NPEBQEAX@Z": "?HasEmbeddedNavmesh@BGSNavmeshableObject@@QEBA_NXZ",
-"?BGSNavmeshableObject_SetEmbeddedNavmesh@ObjectRef@f4m_1402f78b0@@QEAAXAEBU12@@Z": "?SetEmbeddedNavmesh@BGSNavmeshableObject@@QEAAXAEAV?$BSTSmartPointer@VNavMesh@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
-"?BSTSmartPointer_op_assign@f4m_1402f7a90@@YAPEAURefHandle@1@PEAU21@PEAPEAURefCountedObject@1@@Z": "??4?$BSTSmartPointer@VNavMesh@@UBSTSmartPointerIntrusiveRefCount@@@@QEAAAEBV0@AEBV0@@Z"
-},
 "2": {
 "??0AutoScrapBuffer@MemoryManager@f4m_1402f7940@@QEAA@_K0@Z": "??0AutoScrapBuffer@MemoryManager@@QEAA@_K0@Z",
 "??0NavMesh@f4m_1402f7940@@QEAA@XZ": "??0NavMesh@@QEAA@XZ",
@@ -20,5 +13,11 @@
 "?LoadEmbeddedNavmesh@BGSNavmeshableObject@f4m_1402f7940@@QEAAXPEAVTESFile@2@@Z": "?LoadEmbeddedNavmesh@BGSNavmeshableObject@@QEAAXPEAVTESFile@@@Z",
 "?Read@BSNavmesh@f4m_1402f7940@@QEAAXAEAVBSPathingStreamRead@2@@Z": "?Read@BSNavmesh@@QEAAXAEAVBSPathingStreamRead@@@Z",
 "?UpdateInitState@MemoryManager@f4m_1402f7940@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
+},
+"3": {
+"?BGSNavmeshableObject_GetAsNavmeshableObject@f4m_1402f7880@@YAPEAUComponent1402f7880@1@PEAUForm1402f7880@1@@Z": "?GetAsNavmeshableObject@BGSNavmeshableObject@@SAPEAV1@PEAVTESBoundObject@@@Z",
+"?BGSNavmeshableObject_GetEmbeddedNavmesh@f4m_1402f78f0@@YAXPEAPEAURefCounted@1@0@Z": "?GetEmbeddedNavmesh@BGSNavmeshableObject@@QEBAXAEAV?$BSTSmartPointer@VNavMesh@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+"?BGSNavmeshableObject_HasEmbeddedNavmesh@f4m_1402f7930@@YA_NPEBQEAX@Z": "?HasEmbeddedNavmesh@BGSNavmeshableObject@@QEBA_NXZ",
+"?BGSNavmeshableObject_SetEmbeddedNavmesh@ObjectRef@f4m_1402f78b0@@QEAAXAEBU12@@Z": "?SetEmbeddedNavmesh@BGSNavmeshableObject@@QEAAXAEAV?$BSTSmartPointer@VNavMesh@@UBSTSmartPointerIntrusiveRefCount@@@@@Z"
 }
 }

@@ -1,5 +1,16 @@
 {
-"1": {
+"2": {
+"?BSDFCompositeShaderEnvmapAccumulator_claimedSliceInfo@f4m_14289c640@@3PEAUEnvmapCounter@1@EA": "?claimedSliceInfo@BSDFCompositeShaderEnvmapAccumulator@@3PEAV?$BSTAtomicValue@I@@EA",
+"?BSDFCompositeShaderEnvmapAccumulator_sliceInfo@f4m_14289c640@@3PEAUEnvmapSlot@1@EA": "?sliceInfo@BSDFCompositeShaderEnvmapAccumulator@@3PEAUBSCubeMapSliceInfo@1@EA",
+"?BSDFCompositeShaderEnvmapAccumulator_textureIdxToAdd@f4m_14289c640@@3PEAUEnvmapValue@1@EA": "?textureIdxToAdd@BSDFCompositeShaderEnvmapAccumulator@@3PEAIEA",
+"?DAT_1438cad90@f4m_14289c640@@3IA": "?iMaxNumberOfCubemapsPerFrame@BSDFCompositeShaderEnvmapAccumulator@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
+"?DAT_1438cc980@f4m_14289c640@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_14289c640@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?Init@BSDFCompositeShaderEnvmapAccumulator@f4m_14289c640@@YAXXZ": "?Init@BSDFCompositeShaderEnvmapAccumulator@@YAXXZ",
+"?MemoryManager_Allocate@f4m_14289c640@@YAPEAXPEAVMemoryManager@1@_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?MemoryManager_UpdateInitState@f4m_14289c640@@YAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
+},
+"3": {
 "?AddTextureToArray@Renderer@BSGraphics@f4m_14289cb60@@QEAAXPEAVTexture@23@0I@Z": "?AddTextureToArray@Renderer@BSGraphics@@QEAAXPEAVTexture@2@0I@Z",
 "?AssignUsedTexture@BSDFCompositeShaderEnvmapAccumulator@f4m_14289c9f0@@SAIPEAVTexture@BSGraphics@2@@Z": "?AssignUsedTexture@BSDFCompositeShaderEnvmapAccumulator@@YAIPEAVTexture@BSGraphics@@@Z",
 "?BSDFCompositeShaderEnvmapAccumulator_BSCubeMapSliceInfo_ctor@f4m_14289cc90@@YAPEAUTwoPointers@1@PEAU21@@Z": "??0BSCubeMapSliceInfo@BSDFCompositeShaderEnvmapAccumulator@@QEAA@XZ",
@@ -10,10 +21,7 @@
 "?BSDFCompositeShaderEnvmapAccumulator_claimedSliceInfo@f4m_14289cb60@@3PECJEC": "?claimedSliceInfo@BSDFCompositeShaderEnvmapAccumulator@@3PEAV?$BSTAtomicValue@I@@EA",
 "?BSDFCompositeShaderEnvmapAccumulator_currentTextureIdxValue@f4m_14289c9f0@@3IA": "?currentTextureIdxValue@BSDFCompositeShaderEnvmapAccumulator@@3V?$BSTAtomicValue@I@@A",
 "?BSDFCompositeShaderEnvmapAccumulator_currentTextureIdxValue@f4m_14289cb60@@3IA": "?currentTextureIdxValue@BSDFCompositeShaderEnvmapAccumulator@@3V?$BSTAtomicValue@I@@A",
-"?BSDFCompositeShaderEnvmapAccumulator_destroy_iMaxNumberOfCubemapsPerFrame@f4m_142b4f5c0@@YAXXZ": "BSDFCompositeShaderEnvmapAccumulator::`dynamic atexit destructor for 'iMaxNumberOfCubemapsPerFrame''",
 "?BSDFCompositeShaderEnvmapAccumulator_firstTextureAddedCount@f4m_14289c9f0@@3IA": "?firstTextureAddedCount@BSDFCompositeShaderEnvmapAccumulator@@3V?$BSTAtomicValue@I@@A",
-"?BSDFCompositeShaderEnvmapAccumulator_iMaxNumberOfCubemapsPerFrame@f4m_142b4f5c0@@3VSetting@1@A": "?iMaxNumberOfCubemapsPerFrame@BSDFCompositeShaderEnvmapAccumulator@@3V?$SettingT@VINISettingCollection@@@@A",
-"?BSDFCompositeShaderEnvmapAccumulator_iMaxNumberOfCubemapsPerFrame@f4m_142c0b670@@3PEAXEA": "?iMaxNumberOfCubemapsPerFrame@BSDFCompositeShaderEnvmapAccumulator@@3V?$SettingT@VINISettingCollection@@@@A",
 "?BSDFCompositeShaderEnvmapAccumulator_pTextureArray@f4m_14289c7e0@@3_KA": "?pTextureArray@BSDFCompositeShaderEnvmapAccumulator@@3PEAVTexture@BSGraphics@@EA",
 "?BSDFCompositeShaderEnvmapAccumulator_pTextureArray@f4m_14289c9f0@@3PEAVTexture@BSGraphics@1@EA": "?pTextureArray@BSDFCompositeShaderEnvmapAccumulator@@3PEAVTexture@BSGraphics@@EA",
 "?BSDFCompositeShaderEnvmapAccumulator_pTextureArray@f4m_14289cb60@@3PEAVTexture@BSGraphics@1@EA": "?pTextureArray@BSDFCompositeShaderEnvmapAccumulator@@3PEAVTexture@BSGraphics@@EA",
@@ -34,7 +42,6 @@
 "?CheckCompatibleWithArray@Renderer@BSGraphics@f4m_14289c9f0@@SA_NPEBVTexture@23@0@Z": "?CheckCompatibleWithArray@Renderer@BSGraphics@@SA_NPEBVTexture@2@0@Z",
 "?CopyPendingTexturesToArray@BSDFCompositeShaderEnvmapAccumulator@f4m_14289cb60@@YAXXZ": "?CopyPendingTexturesToArray@BSDFCompositeShaderEnvmapAccumulator@@YAXXZ",
 "?CreateTextureArrayEmpty@Renderer@BSGraphics@f4m_14289cb60@@QEAAPEAVTexture@23@PEAV423@I@Z": "?CreateTextureArrayEmpty@Renderer@BSGraphics@@QEAAPEAVTexture@2@PEAV32@I@Z",
-"?DAT_142c4a930@f4m_142c0b670@@3PAEA": "??_7?$SettingT@VINISettingCollection@@@@6B@",
 "?DAT_1438cad90@f4m_14289c8e0@@3IA": "?iMaxNumberOfCubemapsPerFrame@BSDFCompositeShaderEnvmapAccumulator@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
 "?DAT_1438cad90@f4m_14289cb60@@3IA": "?iMaxNumberOfCubemapsPerFrame@BSDFCompositeShaderEnvmapAccumulator@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
 "?DAT_1438cc980@f4m_14289c7e0@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
@@ -42,30 +49,10 @@
 "?DAT_146721bb0@f4m_14289c9f0@@3IA": "?St@BSShaderManager@@0UState@1@A+0x40",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?DecRef@Renderer@BSGraphics@f4m_14289cb60@@QEAAXPEAVTexture@23@@Z": "?DecRef@Renderer@BSGraphics@@QEAAXPEAVTexture@2@@Z",
-"?DestroyINISetting_iMaxNumberOfCubemapsPerFrame_Display@f4m_142c0b670@@YAXXZ": "BSDFCompositeShaderEnvmapAccumulator::`dynamic atexit destructor for 'iMaxNumberOfCubemapsPerFrame''",
 "?FindIndexForTexture@BSDFCompositeShaderEnvmapAccumulator@f4m_14289c8e0@@SAIPEAVTexture@BSGraphics@2@@Z": "?FindIndexForTexture@BSDFCompositeShaderEnvmapAccumulator@@YAIPEAVTexture@BSGraphics@@@Z",
 "?IncRef@Renderer@BSGraphics@f4m_14289c9f0@@QEAAXPEAVTexture@23@@Z": "?IncRef@Renderer@BSGraphics@@QEAAXPEAVTexture@2@@Z",
 "?IncRef@Renderer@BSGraphics@f4m_14289cb60@@QEAAXPEAVTexture@23@@Z": "?IncRef@Renderer@BSGraphics@@QEAAXPEAVTexture@2@@Z",
-"?InitINISetting_iMaxNumberOfCubemapsPerFrame_Display@f4m_142b4f5c0@@YAXXZ": "BSDFCompositeShaderEnvmapAccumulator::`dynamic initializer for 'iMaxNumberOfCubemapsPerFrame''",
 "?MemoryManager_UpdateInitState@f4m_14289c7e0@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?SettingT_InitCollection@f4m_142b4f5c0@@YAXXZ": "?InitCollection@?$SettingT@VINISettingCollection@@@@KAXXZ",
-"?SettingT_InitCollection@f4m_142c0b670@@YAXXZ": "?InitCollection@?$SettingT@VINISettingCollection@@@@KAXXZ",
-"?SettingT_pCollection@f4m_142b4f5c0@@3PEAVINISettingCollection@1@EA": "?pCollection@?$SettingT@VINISettingCollection@@@@1PEAVINISettingCollection@@EA",
-"?SettingT_pCollection@f4m_142c0b670@@3PEAVINISettingCollection@1@EA": "?pCollection@?$SettingT@VINISettingCollection@@@@1PEAVINISettingCollection@@EA",
-"?Setting_dtor@f4m_142c0b670@@YAXPEAX@Z": "??1Setting@@UEAA@XZ",
-"?atexit_f@f4m_142b4f5c0@@YAHP6AXXZ@Z": "atexit",
-"?etMemContextS@f4m_142b4f5c0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "BSDFCompositeShaderEnvmapAccumulator_FindIndexForTexture": "?FindIndexForTexture@BSDFCompositeShaderEnvmapAccumulator@@YAIPEAVTexture@BSGraphics@@@Z"
-},
-"2": {
-"?BSDFCompositeShaderEnvmapAccumulator_claimedSliceInfo@f4m_14289c640@@3PEAUEnvmapCounter@1@EA": "?claimedSliceInfo@BSDFCompositeShaderEnvmapAccumulator@@3PEAV?$BSTAtomicValue@I@@EA",
-"?BSDFCompositeShaderEnvmapAccumulator_sliceInfo@f4m_14289c640@@3PEAUEnvmapSlot@1@EA": "?sliceInfo@BSDFCompositeShaderEnvmapAccumulator@@3PEAUBSCubeMapSliceInfo@1@EA",
-"?BSDFCompositeShaderEnvmapAccumulator_textureIdxToAdd@f4m_14289c640@@3PEAUEnvmapValue@1@EA": "?textureIdxToAdd@BSDFCompositeShaderEnvmapAccumulator@@3PEAIEA",
-"?DAT_1438cad90@f4m_14289c640@@3IA": "?iMaxNumberOfCubemapsPerFrame@BSDFCompositeShaderEnvmapAccumulator@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
-"?DAT_1438cc980@f4m_14289c640@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_14289c640@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?Init@BSDFCompositeShaderEnvmapAccumulator@f4m_14289c640@@YAXXZ": "?Init@BSDFCompositeShaderEnvmapAccumulator@@YAXXZ",
-"?MemoryManager_Allocate@f4m_14289c640@@YAPEAXPEAVMemoryManager@1@_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?MemoryManager_UpdateInitState@f4m_14289c640@@YAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
 }
 }

@@ -1,86 +1,142 @@
 #include "f4_common.h"
+#include <xmmintrin.h>
+#include <atomic>
+#include <windows.h>
+#include <stdint.h>
 
+// @f4 0x1419bee30
+// hkLocalFrameGroup::~hkLocalFrameGroup
+namespace f4m_1419bee40 {
+struct Object;
 
-// @f4 0x1419bef80
-// hkLocalFrameGroup::`scalar deleting destructor'
-namespace f4m_1419bef90 {
-// src: PC_PDB_2019 0x1419bef90
-// hkLocalFrameGroup's vector deleting destructor: runs the destructor, then (when asked) returns the object to the thread's
-// Havok heap using its recorded allocation size (or the class size when none was recorded).
+struct Object
+{
+    void* m0; // +0x0
+    uint8_t pad8[0x8];
+    unsigned char m10; // +0x10
+};
 
+extern unsigned char DAT_142c4a7c0[];
+void hkStringPtr_dtor(void*);
+
+void* hkLocalFrameGroup_dtor(Object* apArg1)
+{
+    hkStringPtr_dtor(&apArg1->m10);
+    apArg1->m0 = DAT_142c4a7c0;
+    return DAT_142c4a7c0;
+}
+}   // namespace f4m_1419bee40
+
+// @f4 0x1419bee80
+// hkLocalFrame::operator delete   hklocalframe.h:28
+namespace f4m_1419bee90 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-class hkMemoryAllocator
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+
+struct GameObject
 {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
+    uint8_t unknown000[0xa];
+    uint16_t storedIndex;
 };
 
-class hkMemoryRouter
-{
-public:
-    static hkMemoryRouter& getInstance();
-    hkMemoryAllocator& heap() { return *m_heap; }
+struct Handler;
 
+struct ThreadData
+{
+    uint8_t unknown000[0x58];
+    Handler* handler;
+};
+
+struct Handler
+{
+    virtual void unknown000();
+    virtual void unknown008();
+    virtual void unknown010(GameObject* object, unsigned int index);
+};
+
+void hkLocalFrame_op_delete(GameObject* object, uint64_t index)
+{
+    uint16_t stored = object->storedIndex;
+    if (stored != 0xffff)
+        index = stored;
+    ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    Handler* handler = data->handler;
+    handler->unknown010(object, (unsigned int)index);
+}
+}   // namespace f4m_1419bee90
+
+// @f4 0x1419beed0
+// hkLocalFrameGroup::operator delete   hklocalframe.h:108
+namespace f4m_1419beee0 {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+
+struct GameObject
+{
+    uint8_t unknown000[0xa];
+    uint16_t storedIndex;
+};
+
+struct Handler;
+
+struct ThreadData
+{
+    uint8_t unknown000[0x58];
+    Handler* handler;
+};
+
+struct Handler
+{
+    virtual void unknown000();
+    virtual void unknown008();
+    virtual void unknown010(GameObject* object, unsigned int index);
+};
+
+void hkLocalFrameGroup_op_delete(GameObject* object, uint64_t index)
+{
+    uint16_t stored = object->storedIndex;
+    if (stored != 0xffff)
+        index = stored;
+    ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    Handler* handler = data->handler;
+    handler->unknown010(object, (unsigned int)index);
+}
+}   // namespace f4m_1419beee0
+
+// @f4 0x1419bef20
+// hkLocalFrame::`scalar deleting destructor'
+namespace f4m_1419bef30 {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
+extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
+extern "C" void* DAT_142c4a7c0;
+
+struct Allocator {
+    virtual void v0();
+    virtual void v1();
+    virtual void Free(void* p, uint32_t size);
+};
+
+struct TlsBlock {
     uint8_t unk00[0x58];
-    hkMemoryAllocator* m_heap;
+    Allocator* alloc58;
 };
 
-extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS index)
-
-inline hkMemoryRouter& hkMemoryRouter::getInstance()
-{
-    return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-}
-
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
+struct hkObj {
+    void* vtbl;
+    uint16_t unk08;
+    uint16_t memSizeAndFlags;
 };
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    uint16_t m_referenceCount;
-    uint16_t m_memSizeAndFlags;
-};
-
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
-
-    uint8_t unk00[0x8];
-};
-
-class __declspec(novtable) hkLocalFrameGroup : public hkReferencedObject
-{
-public:
-    virtual ~hkLocalFrameGroup() {}
-
-    void operator delete(void* p)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        int size = (b->m_memSizeAndFlags == 0xffff) ? (int)sizeof(hkLocalFrameGroup) : b->m_memSizeAndFlags;
-        hkMemoryRouter::getInstance().heap().blockFree(p, size);
+hkObj* target_1419bef30(hkObj* self, uint32_t flags) {
+    self->vtbl = &DAT_142c4a7c0;
+    if (flags & 1) {
+        uint16_t sz = self->memSizeAndFlags;
+        uint32_t allocSize = (sz == 0xffff) ? 0x10 : sz;
+        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+        tls->alloc58->Free(self, allocSize);
     }
-
-    void* hkLocalFrameGroup_scalar_deleting_destructor(unsigned int auiFlags);
-
-    hkStringPtr m_member10;
-};
-
-// The compiler-generated vector deleting destructor, written out under the placeholder name.
-void* hkLocalFrameGroup::hkLocalFrameGroup_scalar_deleting_destructor(unsigned int auiFlags)
-{
-    this->hkLocalFrameGroup::~hkLocalFrameGroup();
-    if (auiFlags & 1)
-        operator delete(this);
-    return this;
+    return self;
 }
-}   // namespace f4m_1419bef90
+}   // namespace f4m_1419bef30

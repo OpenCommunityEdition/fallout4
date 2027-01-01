@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "??0Job@bnet_SessionRefreshRequest_ctor@bnet@f4m_14264c430@@QEAA@PEBDAEBUTag@23@PEADHPEBX@Z": "??0SessionRefreshRequest@bnet@@QEAA@PEBDAEBVGlobalInfo@1@0W4Platform@1@AEBV?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@1@@Z",
 "??0Job@bnet_SessionResumeRequest_ctor@bnet@f4m_14264c520@@QEAA@PEBDAEBUTag@23@PEBX@Z": "??0SessionResumeRequest@bnet@@QEAA@PEBDAEBVGlobalInfo@1@AEBV?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@1@@Z",
 "??0JobPtr@impl_UniquePtrFactory_Create@bnet@f4m_14264c430@@QEAA@PEAUJob@bnet_SessionRefreshRequest_ctor@23@@Z": "??$Create@VBaseHttpRequest@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VBaseHttpRequest@bnet@@@2@PEAVBaseHttpRequest@2@@Z",

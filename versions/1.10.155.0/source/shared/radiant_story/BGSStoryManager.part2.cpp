@@ -302,35 +302,3 @@ void BGSStoryManager::AddLogEntry(LOG_ENTRY_TYPE aeType, const BGSStoryEvent *ap
   }
 }
 }   // namespace f4m_1407eebe0
-
-// @f4 0x142a6b040
-// `dynamic initializer for 'bEnableStoryManagerLogging''   bgsstorymanager.cpp:28
-namespace f4m_142a6b050 {
-// src: PC_PDB_2019 0x142a6b050: bEnableStoryManagerLogging. One definition, two functions: its dynamic initializer 0x142a6b050 and its atexit
-// destructor 0x142bc1fd0.
-SettingT<INIPrefSettingCollection> bEnableStoryManagerLogging("bEnableStoryManagerLogging:General", false);
-}   // namespace f4m_142a6b050
-
-// @f4 0x142a6b120
-// `dynamic initializer for 'iStoryManagerLoggingEvent''   bgsstorymanager.cpp:29
-namespace f4m_142a6b130 {
-// src: PC_PDB_2019 0x142a6b130: iStoryManagerLoggingEvent. One definition, two functions: its dynamic initializer 0x142a6b130 and its atexit
-// destructor 0x142bc2010.
-SettingT<INIPrefSettingCollection> iStoryManagerLoggingEvent("iStoryManagerLoggingEvent:General", -1);
-}   // namespace f4m_142a6b130
-
-// @f4 0x142bc1fc0
-// `dynamic atexit destructor for 'bEnableStoryManagerLogging''
-namespace f4m_142bc1fd0 {
-// src: PC_PDB_2019 0x142a6b050: bEnableStoryManagerLogging. One definition, two functions: its dynamic initializer 0x142a6b050 and its atexit
-// destructor 0x142bc1fd0.
-SettingT<INIPrefSettingCollection> bEnableStoryManagerLogging("bEnableStoryManagerLogging:General", false);
-}   // namespace f4m_142bc1fd0
-
-// @f4 0x142bc2000
-// `dynamic atexit destructor for 'iStoryManagerLoggingEvent''
-namespace f4m_142bc2010 {
-// src: PC_PDB_2019 0x142a6b130: iStoryManagerLoggingEvent. One definition, two functions: its dynamic initializer 0x142a6b130 and its atexit
-// destructor 0x142bc2010.
-SettingT<INIPrefSettingCollection> iStoryManagerLoggingEvent("iStoryManagerLoggingEvent:General", -1);
-}   // namespace f4m_142bc2010

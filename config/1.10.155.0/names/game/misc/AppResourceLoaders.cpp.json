@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?AppResourceLoaders_InitSDM@f4m_140d111e0@@YAXXZ": "?InitSDM@AppResourceLoaders@@YAXXZ",
 "?AppResourceLoaders_KillSDM@f4m_140d114b0@@YAXXZ": "?KillSDM@AppResourceLoaders@@YAXXZ",
 "?AppResourceLoaders_Register@f4m_140d11aa0@@YAXPEAUObject@1@I@Z": "??$Register@PEAV?$EntryDB@UDBTraits@BGSBtoDB@@@BSResource@@@AppResourceLoaders@@YAXPEAV?$EntryDB@UDBTraits@BGSBtoDB@@@BSResource@@III@Z",

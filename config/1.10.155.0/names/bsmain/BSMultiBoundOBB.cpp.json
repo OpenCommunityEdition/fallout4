@@ -1,5 +1,18 @@
 {
-"1": {
+"2": {
+"??0NiPlane@f4m_141cad880@@QEAA@XZ": "??0NiPlane@@QEAA@XZ",
+"?BSMultiBoundOBB_CheckBound@BSMultiBoundOBB@f4m_141cacf10@@QEBAHAEBUBoundingSphere@2@@Z": "?CheckBound@BSMultiBoundOBB@@UEBA?AW4BSMBIntersectResult@BSMultiBoundShape@@AEBVNiBound@@@Z",
+"?BSMultiBoundOBB_GetVertices@f4m_141cad6d0@@YAXPEAVBSMultiBoundOBB@1@PEAVNiPoint3@@@Z": "?GetVertices@BSMultiBoundOBB@@QEBAXPEAVNiPoint3@@@Z",
+"?CompletelyWithinFrustum@f4m_141cad6d0@@YA_NPEAVBSMultiBoundOBB@1@AEBUNiFrustumPlanes@1@@Z": "?CompletelyWithinFrustum@BSMultiBoundOBB@@UEBA_NAEBVNiFrustumPlanes@@@Z",
+"?GetPointWithin@BSMultiBoundOBB@f4m_141cad880@@UEBA_NAEBVNiPoint3@2@@Z": "?GetPointWithin@BSMultiBoundOBB@@UEBA_NAEBVNiPoint3@@@Z"
+},
+"3": {
+"??0NiPlane@f4m_141cad180@@QEAA@XZ": "??0NiPlane@@QEAA@XZ",
+"?CheckBound@BSMultiBoundOBB@f4m_141cad180@@UEBA?AW4BSMBIntersectResult@BSMultiBoundShape@2@AEBVBSMultiBound@2@@Z": "?CheckBound@BSMultiBoundOBB@@UEBA?AW4BSMBIntersectResult@BSMultiBoundShape@@AEBVBSMultiBound@@@Z",
+"?GetVertices@BSMultiBoundAABB@f4m_141cad180@@QEBAXPEAVNiPoint3@@@Z": "?GetVertices@BSMultiBoundAABB@@QEBAXPEAVNiPoint3@@@Z",
+"?GetVertices@BSMultiBoundOBB@f4m_141cad180@@QEBAXPEAVNiPoint3@@@Z": "?GetVertices@BSMultiBoundOBB@@QEBAXPEAVNiPoint3@@@Z"
+},
+"4": {
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?BSMultiBoundAABB_CopyMembers@f4m_141caca50@@YAXPEBUWeightedShape@1@PEAU21@@Z": "?CopyMembers@BSMultiBoundAABB@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "?BSMultiBoundAABB_IsEqual@BSMultiBoundAABB@f4m_141cacba0@@QEAA_NPEAVNiObject@2@@Z": "?IsEqual@BSMultiBoundAABB@@UEAA_NPEAVNiObject@@@Z",
@@ -50,18 +63,5 @@
 "?NiRTTI_ctor@f4m_142af4640@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
 "?WithinFrustum@BSMultiBoundOBB@f4m_141cad5c0@@UEBA_NAEBVNiFrustumPlanes@2@@Z": "?WithinFrustum@BSMultiBoundOBB@@UEBA_NAEBVNiFrustumPlanes@@@Z",
 "?init_ms_RTTI@f4m_142af4640@@YAXXZ": "`dynamic initializer for 'BSMultiBoundOBB::ms_RTTI''"
-},
-"2": {
-"??0NiPlane@f4m_141cad880@@QEAA@XZ": "??0NiPlane@@QEAA@XZ",
-"?BSMultiBoundOBB_CheckBound@BSMultiBoundOBB@f4m_141cacf10@@QEBAHAEBUBoundingSphere@2@@Z": "?CheckBound@BSMultiBoundOBB@@UEBA?AW4BSMBIntersectResult@BSMultiBoundShape@@AEBVNiBound@@@Z",
-"?BSMultiBoundOBB_GetVertices@f4m_141cad6d0@@YAXPEAVBSMultiBoundOBB@1@PEAVNiPoint3@@@Z": "?GetVertices@BSMultiBoundOBB@@QEBAXPEAVNiPoint3@@@Z",
-"?CompletelyWithinFrustum@f4m_141cad6d0@@YA_NPEAVBSMultiBoundOBB@1@AEBUNiFrustumPlanes@1@@Z": "?CompletelyWithinFrustum@BSMultiBoundOBB@@UEBA_NAEBVNiFrustumPlanes@@@Z",
-"?GetPointWithin@BSMultiBoundOBB@f4m_141cad880@@UEBA_NAEBVNiPoint3@2@@Z": "?GetPointWithin@BSMultiBoundOBB@@UEBA_NAEBVNiPoint3@@@Z"
-},
-"3": {
-"??0NiPlane@f4m_141cad180@@QEAA@XZ": "??0NiPlane@@QEAA@XZ",
-"?CheckBound@BSMultiBoundOBB@f4m_141cad180@@UEBA?AW4BSMBIntersectResult@BSMultiBoundShape@2@AEBVBSMultiBound@2@@Z": "?CheckBound@BSMultiBoundOBB@@UEBA?AW4BSMBIntersectResult@BSMultiBoundShape@@AEBVBSMultiBound@@@Z",
-"?GetVertices@BSMultiBoundAABB@f4m_141cad180@@QEBAXPEAVNiPoint3@@@Z": "?GetVertices@BSMultiBoundAABB@@QEBAXPEAVNiPoint3@@@Z",
-"?GetVertices@BSMultiBoundOBB@f4m_141cad180@@QEBAXPEAVNiPoint3@@@Z": "?GetVertices@BSMultiBoundOBB@@QEBAXPEAVNiPoint3@@@Z"
 }
 }

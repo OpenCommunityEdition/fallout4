@@ -1,5 +1,11 @@
 {
-"1": {
+"2": {
+"?BSLog_FlushBuffer@EventRegistry@f4m_14131bd70@@QEAA_NI_N@Z": "?FlushBuffer@BSLog@@QEAA_NI_N@Z",
+"?BSLog_FlushBufferToFile@EventRegistry@f4m_14131bd70@@QEAA_NI_N@Z": "?FlushBufferToFile@BSLog@@AEAA_NI_N@Z",
+"?BSSpinLock_Lock@f4m_14131bd70@@YAXPEAUBSSpinLock@@I@Z": "?Lock@BSSpinLock@@QEAAXPEBD@Z",
+"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+},
+"3": {
 "??1BSFixedString@f4m_14131baf0@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
 "??1BSFixedString@f4m_14131bba0@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
 "??1Logger@GameScript@f4m_14131baf0@@UEAA@XZ": "??1Logger@GameScript@@UEAA@XZ",
@@ -8,7 +14,6 @@
 "?BSFixedString_QString@f4m_14131bc40@@YAPEBDPEAPEAX@Z": "?QString@BSFixedString@@QEBAPEBDXZ",
 "?BSLog_FlushBuffer@f4m_14131bb70@@YAXPEAUObj@1@I_N@Z": "?FlushBuffer@BSLog@@QEAA_NI_N@Z",
 "?BSLog_ctor@f4m_14131bc40@@YAPEAXPEAXPEBD1_NII@Z": "??0BSLog@@QEAA@PEBD0_NII@Z",
-"?BSScript_ErrorLogger_ResetImpl@f4m_14131be10@@YAXXZ": "?ResetImpl@ErrorLogger@BSScript@@EEAAXXZ",
 "?DAT_14380e140@f4m_14131bc40@@3_NA": "?bVMEnableLogging@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
 "?DAT_1438cc980@f4m_14131bc40@@3UMemoryManager14131bc40@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cc980@f4m_14131bd10@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
@@ -33,15 +38,5 @@
 "DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
-},
-"2": {
-"??__EbVMEnableLogging@f4m_142ad3380@@YAXXZ": "`dynamic initializer for 'bVMEnableLogging''",
-"??__FbVMEnableLogging@f4m_142bf7430@@YAXXZ": "`dynamic atexit destructor for 'bVMEnableLogging''",
-"?BSLog_FlushBuffer@EventRegistry@f4m_14131bd70@@QEAA_NI_N@Z": "?FlushBuffer@BSLog@@QEAA_NI_N@Z",
-"?BSLog_FlushBufferToFile@EventRegistry@f4m_14131bd70@@QEAA_NI_N@Z": "?FlushBufferToFile@BSLog@@AEAA_NI_N@Z",
-"?BSSpinLock_Lock@f4m_14131bd70@@YAXPEAUBSSpinLock@@I@Z": "?Lock@BSSpinLock@@QEAAXPEBD@Z",
-"?bVMEnableLogging@f4m_142ad3380@@3V?$SettingT@VINISettingCollection@@@@A": "?bVMEnableLogging@@3V?$SettingT@VINISettingCollection@@@@A",
-"?bVMEnableLogging@f4m_142bf7430@@3V?$SettingT@VINISettingCollection@@@@A": "?bVMEnableLogging@@3V?$SettingT@VINISettingCollection@@@@A",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 }
 }

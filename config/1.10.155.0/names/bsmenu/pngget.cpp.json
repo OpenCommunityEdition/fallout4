@@ -1,5 +1,5 @@
 {
-"1": {
+"3": {
 "?png_get_bit_depth_f@f4m_142465750@@YA_NPEAUObject@1@0@Z": "png_get_bit_depth",
 "?png_get_color_type_f@f4m_142465770@@YAEPEAXPEAUObject@1@@Z": "png_get_color_type",
 "?png_get_compression_type_f@f4m_1424657d0@@YAE_KPEAUArg1@1@@Z": "png_get_compression_type",

@@ -1,5 +1,12 @@
 {
-"1": {
+"2": {
+"??0Render_Renderer2D_ctor@f4m_142141f90@@QEAA@PEAVHAL@Render@Scaleform@1@@Z": "??0Renderer2D@Render@Scaleform@@QEAA@PEAVHAL@12@@Z",
+"??0Renderer2DImpl@Render@Scaleform@f4m_142141f90@@QEAA@PEAVHAL@123@@Z": "??0Renderer2DImpl@Render@Scaleform@@QEAA@PEAVHAL@12@@Z",
+"?DAT_142d274a0@f4m_142141f90@@3QBQEBXB": "??_7RefCountImplCore@Scaleform@@6B@",
+"?DAT_142ebb660@f4m_142141f90@@3QBQEBXB": "??_7Renderer2D@Render@Scaleform@@6B@",
+"?Scaleform_Memory_pGlobalHeap@f4m_142141f90@@3PEAVMemoryHeap142141f90@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA"
+},
+"3": {
 "?DAT_142ebb660@f4m_142142040@@3PAEA": "??_7Renderer2D@Render@Scaleform@@6B@",
 "?DAT_142ebb660@f4m_142142180@@3PAEA": "??_7Renderer2D@Render@Scaleform@@6B@",
 "?GetHAL@Renderer2DImpl@Render@Scaleform@f4m_1421422e0@@QEBAPEAVHAL@234@XZ": "?GetHAL@Renderer2DImpl@Render@Scaleform@@QEBAPEAVHAL@23@XZ",
@@ -12,7 +19,6 @@
 "?Render_Renderer2DImpl_FinishFrame@f4m_142142280@@YAXPEAX@Z": "?FinishFrame@Renderer2DImpl@Render@Scaleform@@QEAAXXZ",
 "?Render_Renderer2DImpl_GetGlyphCache@f4m_1421422a0@@YAPEAXPEAUObject@1@@Z": "?GetGlyphCache@Renderer2DImpl@Render@Scaleform@@QEBAPEAVGlyphCache@23@XZ",
 "?Render_Renderer2DImpl_GetMeshCacheConfig@f4m_1421422f0@@YAXPEAX@Z": "?GetMeshCacheConfig@Renderer2DImpl@Render@Scaleform@@QEBAPEAVMeshCacheConfig@23@XZ",
-"?Render_Renderer2DImpl_GetToleranceParams@f4m_142142310@@YAPEAXPEAUObject@1@@Z": "?GetToleranceParams@Renderer2DImpl@Render@Scaleform@@QEBAAEBUToleranceParams@23@XZ",
 "?Render_Renderer2DImpl_SetToleranceParams@f4m_1421423e0@@YAX_JPEAI@Z": "?SetToleranceParams@Renderer2DImpl@Render@Scaleform@@QEAAXAEBUToleranceParams@23@@Z",
 "?Render_Renderer2D_BeginDisplay@f4m_1421421e0@@YAXPEAUObject2@1@PEAUObject@1@@Z": "?BeginDisplay@Renderer2D@Render@Scaleform@@QEAAXVColor@23@AEBVViewport@23@@Z",
 "?Render_Renderer2D_Display@f4m_142142230@@YAXPEAUObject@1@@Z": "?Display@Renderer2D@Render@Scaleform@@QEAAXPEAVTreeRoot@23@@Z",
@@ -28,24 +34,9 @@
 "?Render_Renderer2D_SetToleranceParams@f4m_142142320@@YAX_JPEAI@Z": "?SetToleranceParams@Renderer2D@Render@Scaleform@@QEAAXAEBUToleranceParams@23@@Z",
 "?Render_Renderer2D_dtor@f4m_142142040@@YAXPEAUObject@1@@Z": "??1Renderer2D@Render@Scaleform@@UEAA@XZ",
 "?Render_Renderer2D_scalar_deleting_destructor@f4m_142142180@@YAPEAXPEAUObject@1@H@Z": "??_ERenderer2D@Render@Scaleform@@UEAAPEAXI@Z",
-"?Scaleform_Memory_pGlobalHeap@f4m_142142080@@3PEAUObject@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"?Scaleform_Memory_pGlobalHeap@f4m_142142100@@3PEAUObject@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"?Scaleform_Memory_pGlobalHeap@f4m_142142140@@3PEAUObject@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?Scaleform_Memory_pGlobalHeap@f4m_142142180@@3PEAUObject3@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"?Scaleform_NewOverrideBase_op_new@f4m_142142080@@YAXPEAX0@Z": "??2?$NewOverrideBase@$0EB@@Scaleform@@SAPEAX_KPEAUMemAddressStub@1@@Z",
-"?Scaleform_RefCountBaseStatImpl_scalar_deleting_destructor@f4m_142142140@@YAPEAXPEAXH@Z": "??_E?$RefCountBaseStatImpl@VRefCountImpl@Scaleform@@$0EB@@Scaleform@@UEAAPEAXI@Z",
-"?Scaleform_RefCountBase_scalar_deleting_destructor@f4m_142142100@@YAPEAXPEAXH@Z": "??_E?$RefCountBase@VRenderer2D@Render@Scaleform@@$0EB@@Scaleform@@UEAAPEAXI@Z",
 "?Scaleform_RefCountImplCore_dtor@f4m_142142040@@YAXPEAX@Z": "??1RefCountImplCore@Scaleform@@UEAA@XZ",
-"?Scaleform_RefCountImplCore_dtor@f4m_142142100@@YAXPEAXH@Z": "??1RefCountImplCore@Scaleform@@UEAA@XZ",
-"?Scaleform_RefCountImplCore_dtor@f4m_142142140@@YAXPEAXH@Z": "??1RefCountImplCore@Scaleform@@UEAA@XZ",
 "?Scaleform_RefCountImplCore_dtor@f4m_142142180@@YAXPEAX@Z": "??1RefCountImplCore@Scaleform@@UEAA@XZ",
 "?init_Identity@f4m_142b16070@@YAXXZ": "`dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''"
-},
-"2": {
-"??0Render_Renderer2D_ctor@f4m_142141f90@@QEAA@PEAVHAL@Render@Scaleform@1@@Z": "??0Renderer2D@Render@Scaleform@@QEAA@PEAVHAL@12@@Z",
-"??0Renderer2DImpl@Render@Scaleform@f4m_142141f90@@QEAA@PEAVHAL@123@@Z": "??0Renderer2DImpl@Render@Scaleform@@QEAA@PEAVHAL@12@@Z",
-"?DAT_142d274a0@f4m_142141f90@@3QBQEBXB": "??_7RefCountImplCore@Scaleform@@6B@",
-"?DAT_142ebb660@f4m_142141f90@@3QBQEBXB": "??_7Renderer2D@Render@Scaleform@@6B@",
-"?Scaleform_Memory_pGlobalHeap@f4m_142141f90@@3PEAVMemoryHeap142141f90@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA"
 }
 }

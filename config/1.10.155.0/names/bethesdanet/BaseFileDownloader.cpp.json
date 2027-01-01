@@ -1,5 +1,16 @@
 {
-"1": {
+"2": {
+"?AssignChar_14269ea90@FixedWString_14269ea90@f4m_14269ea90@@QEAAXPEBD_K@Z": "?Set@?$FixedWString@$0BAA@$00$00V?$StdAllocator@_W@_impl@bnet@@@_impl@bnet@@QEAAXPEBD_K@Z",
+"DAT_1465a34c0": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A+0x8",
+"bnet_Logger_Log": "??$Log@VBdkMemoryLogT@bnet@@@Logger@bnet@@SAXW4LoggerSeverity@1@PEBDZZ",
+"bnet_Logger_s_logFct": "?s_logFct@Logger@bnet@@0P6AXW4LoggerSeverity@2@W4LoggerChannel@2@PEBD@ZEA",
+"bnet_Logger_s_maxDetail": "?s_maxDetail@Logger@bnet@@2W4Detail@12@A",
+"bnet_Logger_s_minSeverity": "?s_minSeverity@Logger@bnet@@2W4LoggerSeverity@2@A",
+"detail_FixedString_Append": "?Append@?$FixedString@D$0BAA@$00$00V?$StdAllocator@D@_impl@bnet@@@_detail@_impl@bnet@@AEAAXPEBD_K@Z",
+"detail_FixedString_resize": "?resize@?$FixedString@_W$0BAA@$00$00V?$StdAllocator@_W@_impl@bnet@@@_detail@_impl@bnet@@QEAAX_K@Z",
+"impl_StringUtil_CharToWChar": "?CharToWChar@StringUtil@_impl@bnet@@SA_KPEA_W_KPEBD1@Z"
+},
+"3": {
 "??0?$Observable@VAsyncOperation@_impl@bnet@f4m_14269e430@@W4BNetError@34@@_impl@bnet@f4m_14269e430@@QEAA@XZ": "??0?$Observable@VAsyncOperation@_impl@bnet@@W4BNetError@3@@_impl@bnet@@QEAA@XZ",
 "??0BaseFileDownloader@bnet@f4m_14269e430@@QEAA@PEBDPEAX1_KAEBUCompletion@12@AEBUDownloadOptions@12@@Z": "??0BaseFileDownloader@bnet@@QEAA@PEBDPEAE_K2AEBV?$Callback@V?$UniquePtr@VFileChunk@bnet@@@bnet@@VHttpResponseInfo@2@@1@AEBVOnOperationCompleted@1@@Z",
 "??0Composite_bnet_Composite_ctor@bnet@f4m_14269e430@@QEAA@XZ": "??0?$Composite@UNonThreadSafe@ta@bnet@@@bnet@@QEAA@XZ",
@@ -82,16 +93,5 @@
 "bnet_Composite_ctor": "??0?$Composite@UNonThreadSafe@ta@bnet@@@bnet@@QEAA@XZ",
 "impl_Mutex_lock": "?lock@Mutex@_impl@bnet@@QEAAXXZ",
 "impl_Mutex_unlock": "?unlock@Mutex@_impl@bnet@@QEAAXXZ"
-},
-"2": {
-"?AssignChar_14269ea90@FixedWString_14269ea90@f4m_14269ea90@@QEAAXPEBD_K@Z": "?Set@?$FixedWString@$0BAA@$00$00V?$StdAllocator@_W@_impl@bnet@@@_impl@bnet@@QEAAXPEBD_K@Z",
-"DAT_1465a34c0": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A+0x8",
-"bnet_Logger_Log": "??$Log@VBdkMemoryLogT@bnet@@@Logger@bnet@@SAXW4LoggerSeverity@1@PEBDZZ",
-"bnet_Logger_s_logFct": "?s_logFct@Logger@bnet@@0P6AXW4LoggerSeverity@2@W4LoggerChannel@2@PEBD@ZEA",
-"bnet_Logger_s_maxDetail": "?s_maxDetail@Logger@bnet@@2W4Detail@12@A",
-"bnet_Logger_s_minSeverity": "?s_minSeverity@Logger@bnet@@2W4LoggerSeverity@2@A",
-"detail_FixedString_Append": "?Append@?$FixedString@D$0BAA@$00$00V?$StdAllocator@D@_impl@bnet@@@_detail@_impl@bnet@@AEAAXPEBD_K@Z",
-"detail_FixedString_resize": "?resize@?$FixedString@_W$0BAA@$00$00V?$StdAllocator@_W@_impl@bnet@@@_detail@_impl@bnet@@QEAAX_K@Z",
-"impl_StringUtil_CharToWChar": "?CharToWChar@StringUtil@_impl@bnet@@SA_KPEA_W_KPEBD1@Z"
 }
 }

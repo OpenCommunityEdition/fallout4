@@ -1,13 +1,4 @@
 {
-"1": {
-"?AppendKV_1426d5c00@f4m_1426d5c00@@YAXPEAUContainer_1426d5c00@1@PEBX1@Z": "??$AddHeader@AEAY09$$CB_WAEAY07$$CB_W@BaseHttpRequest@bnet@@QEAAXAEAY09$$CB_WAEAY07$$CB_W@Z",
-"?AppendKV_1426d5d60@f4m_1426d5d60@@YAXPEAUContainer_1426d5d60@1@PEBX1@Z": "??$AddHeader@AEAY0O@$$CB_WAEAY0BA@$$CB_W@BaseHttpRequest@bnet@@QEAAXAEAY0O@$$CB_WAEAY0BA@$$CB_W@Z",
-"?AppendKV_1426d5ec0@f4m_1426d5ec0@@YAXPEAUContainer_1426d5ec0@1@PEBX1@Z": "??$AddHeader@AEAY0P@$$CB_WAEAY06$$CB_W@BaseHttpRequest@bnet@@QEAAXAEAY0P@$$CB_WAEAY06$$CB_W@Z",
-"DAT_1465a34c0": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A+0x8",
-"detail_FixedString_Append": "?Append@?$FixedString@_W$0DA@$00$00V?$StdAllocator@_W@_impl@bnet@@@_detail@_impl@bnet@@AEAAXPEB_W@Z",
-"detail_FixedString_Append_2": "?Append@?$FixedString@_W$0PNA@$00$00V?$StdAllocator@_W@_impl@bnet@@@_detail@_impl@bnet@@AEAAXPEB_W@Z",
-"impl_FixedVector_push_back": "?push_back@?$FixedVector@V?$HttpHeader@V?$NetString@$0DA@$00$00@bnet@@V?$NetString@$0PNA@$00$00@2@@bnet@@$0BA@$00V?$StdAllocator@V?$HttpHeader@V?$NetString@$0DA@$00$00@bnet@@V?$NetString@$0PNA@$00$00@2@@bnet@@@_impl@2@@_impl@bnet@@QEAAX$$QEAV?$HttpHeader@V?$NetString@$0DA@$00$00@bnet@@V?$NetString@$0PNA@$00$00@2@@3@@Z"
-},
 "2": {
 "?bnet_BaseHttpRequest_AddContentType@f4m_1426d6060@@YAXPEAXPEBD@Z": "?AddContentType@BaseHttpRequest@bnet@@QEAAXPEBD@Z",
 "?bnet_BaseHttpRequest_AddFingerprint@f4m_1426d6060@@YAXPEAX@Z": "?AddFingerprint@BaseHttpRequest@bnet@@QEAAXXZ",
@@ -15,5 +6,14 @@
 "?bnet_BaseHttpRequest_AddHeader_2@f4m_1426d6060@@YAXPEAXPEBD1@Z": "??$AddHeader@AEAY0O@$$CB_WAEAY0BA@$$CB_W@BaseHttpRequest@bnet@@QEAAXAEAY0O@$$CB_WAEAY0BA@$$CB_W@Z",
 "?bnet_BaseHttpRequest_AddHeader_3@f4m_1426d6060@@YAXPEAXPEBD1@Z": "??$AddHeader@AEAY0P@$$CB_WAEAY06$$CB_W@BaseHttpRequest@bnet@@QEAAXAEAY0P@$$CB_WAEAY06$$CB_W@Z",
 "?bnet_CdpUtil_AddCommonHeaders@f4m_1426d6060@@YAXPEAX@Z": "?AddCommonHeaders@CdpUtil@bnet@@SAXAEAVBaseHttpRequest@2@AEBVGlobalInfo@2@W4Platform@2@@Z"
+},
+"3": {
+"?AppendKV_1426d5c00@f4m_1426d5c00@@YAXPEAUContainer_1426d5c00@1@PEBX1@Z": "??$AddHeader@AEAY09$$CB_WAEAY07$$CB_W@BaseHttpRequest@bnet@@QEAAXAEAY09$$CB_WAEAY07$$CB_W@Z",
+"?AppendKV_1426d5d60@f4m_1426d5d60@@YAXPEAUContainer_1426d5d60@1@PEBX1@Z": "??$AddHeader@AEAY0O@$$CB_WAEAY0BA@$$CB_W@BaseHttpRequest@bnet@@QEAAXAEAY0O@$$CB_WAEAY0BA@$$CB_W@Z",
+"?AppendKV_1426d5ec0@f4m_1426d5ec0@@YAXPEAUContainer_1426d5ec0@1@PEBX1@Z": "??$AddHeader@AEAY0P@$$CB_WAEAY06$$CB_W@BaseHttpRequest@bnet@@QEAAXAEAY0P@$$CB_WAEAY06$$CB_W@Z",
+"DAT_1465a34c0": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A+0x8",
+"detail_FixedString_Append": "?Append@?$FixedString@_W$0DA@$00$00V?$StdAllocator@_W@_impl@bnet@@@_detail@_impl@bnet@@AEAAXPEB_W@Z",
+"detail_FixedString_Append_2": "?Append@?$FixedString@_W$0PNA@$00$00V?$StdAllocator@_W@_impl@bnet@@@_detail@_impl@bnet@@AEAAXPEB_W@Z",
+"impl_FixedVector_push_back": "?push_back@?$FixedVector@V?$HttpHeader@V?$NetString@$0DA@$00$00@bnet@@V?$NetString@$0PNA@$00$00@2@@bnet@@$0BA@$00V?$StdAllocator@V?$HttpHeader@V?$NetString@$0DA@$00$00@bnet@@V?$NetString@$0PNA@$00$00@2@@bnet@@@_impl@2@@_impl@bnet@@QEAAX$$QEAV?$HttpHeader@V?$NetString@$0DA@$00$00@bnet@@V?$NetString@$0PNA@$00$00@2@@3@@Z"
 }
 }

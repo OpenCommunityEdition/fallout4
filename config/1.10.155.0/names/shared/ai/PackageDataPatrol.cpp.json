@@ -1,5 +1,9 @@
 {
-"1": {
+"2": {
+"PackageEventAction_Compare": "?Compare@PackageEventAction@@QEAA_NPEAV1@@Z",
+"PatrolRefData_Compare": "?Compare@PatrolRefData@@QEAA_NPEAV1@@Z"
+},
+"3": {
 "??0TESPatrolPackageData@f4m_1407238d0@@QEAA@XZ": "??0TESPatrolPackageData@@QEAA@XZ",
 "??_7TESPackageData@f4m_140723910@@6B@": "??_7TESPackageData@@6B@",
 "??_7TESPatrolPackageData@f4m_1407238d0@@6B@": "??_7TESPatrolPackageData@@6B@",
@@ -35,9 +39,5 @@
 "?TESPatrolPackageData_scalar_deleting_destructor@f4m_140723bd0@@YAPEAXPEAUPolymorphicObject@1@I@Z": "??_ETESPatrolPackageData@@UEAAPEAXI@Z",
 "BGSLoadGameBuffer_LoadDataEndian": "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
 "TESPatrolPackageData_LoadGame": "?LoadGame@TESPatrolPackageData@@UEAAXPEAVBGSLoadFormBuffer@@@Z"
-},
-"2": {
-"PackageEventAction_Compare": "?Compare@PackageEventAction@@QEAA_NPEAV1@@Z",
-"PatrolRefData_Compare": "?Compare@PatrolRefData@@QEAA_NPEAV1@@Z"
 }
 }

@@ -1,22 +1,4 @@
 {
-"1": {
-"?addTetrahedron@hkcdWingedEdge@f4m_1418016d0@@IEAAXXZ": "?addTetrahedron@hkcdWingedEdge@@IEAAXXZ",
-"?allocateTriangles@hkcdWingedEdge@f4m_1417fe270@@IEAAXHPEAPEAUTriangle@12@@Z": "?allocateTriangles@hkcdWingedEdge@@IEAAXHPEAPEAUTriangle@1@@Z",
-"?calcBarycentricCoordinatesNonDegenerate@hkcdTriangleUtil@f4m_1417fed00@@YAXAEBVhkVector4f@@000AEAV3@@Z": "?calcBarycentricCoordinatesNonDegenerate@hkcdTriangleUtil@@YAXAEBVhkVector4f@@000AEAV2@@Z",
-"?calculateTriangleDataWithCheck@Triangle@hkcdWingedEdge@f4m_1418004f0@@QEAA?AUhkResult@@AEBVhkVector4f@@00@Z": "?calculateTriangleDataWithCheck@Triangle@hkcdWingedEdge@@QEAA?AUhkResult@@AEBVhkVector4f@@00@Z",
-"?case1To2@hkcdConvexPenetrationUtil@f4m_1418007b0@@IEAAXXZ": "?case1To2@hkcdConvexPenetrationUtil@@IEAAXXZ",
-"?case2To3@hkcdConvexPenetrationUtil@f4m_1418008e0@@IEAAXXZ": "?case2To3@hkcdConvexPenetrationUtil@@IEAAXXZ",
-"?findBestProjection@hkcdConvexPenetrationUtil@f4m_1418008e0@@QEAA?AVhkSimdFloat32@@AEBVhkVector4f@@0AEAUVertex@hkcdWingedEdge@2@@Z": "?findBestProjection@hkcdConvexPenetrationUtil@@QEAA?AVhkSimdFloat32@@AEBVhkVector4f@@0AEAUVertex@hkcdWingedEdge@@@Z",
-"?getPointForSimplex@hkcdConvexPenetrationUtil@f4m_1418007b0@@QEAAXAEBVhkVector4f@2@PEIAUVertex@hkcdWingedEdge@2@@Z": "?getPointForSimplex@hkcdConvexPenetrationUtil@@QEAAXAEBVhkVector4f@@PEIAUVertex@hkcdWingedEdge@@@Z",
-"?hkcdConvexPenetrationUtil_case3To4@f4m_141800b20@@YAPEAHPEAUContext_141800b20@1@PEAHPEAX@Z": "?case3To4@hkcdConvexPenetrationUtil@@IEAA?AUhkResult@@AEBVhkVector4f@@@Z",
-"?hkcdConvexPenetrationUtil_findBestProjection@f4m_141800b20@@YAXPEAUContext_141800b20@1@PEAT__m128@@PEAXPEAUNode_141800b20@1@1@Z": "?findBestProjection@hkcdConvexPenetrationUtil@@QEAA?AVhkSimdFloat32@@AEBVhkVector4f@@0AEAUVertex@hkcdWingedEdge@@@Z",
-"?hkcdConvexPenetrationUtil_getPointForSimplex@f4m_1417fe200@@YAXPEAUhkcdConvexPenetrationUtil@1@AEBUhkVector4f@1@PEAUVertex@hkcdWingedEdge@1@@Z": "?_getPointForSimplex@hkcdConvexPenetrationUtil@@QEAAXAEBVhkVector4f@@PEIAUVertex@hkcdWingedEdge@@@Z",
-"?hkcdCvxCvxDistByHeuristicSampling@f4m_141801270@@YAXPEBVShapeInterface@hkcdGskBase@1@PEBX1AEBVhkTransformf@@PEAVhkcdVertex@1@3AEAUGetClosestPointOutput@hkcdGsk@1@@Z": "?hkcdCvxCvxDistByHeuristicSampling@@YAXPEBVShapeInterface@hkcdGskBase@@PEBX1AEBVhkTransformf@@PEAVhkcdVertex@@3AEAUGetClosestPointOutput@hkcdGsk@@@Z",
-"?hkcdCvxCvxDistByHeuristicSamplingSample_performSample@f4m_141801c80@@YAXPEAUSample_141801c80@1@PEBVShapeInterface_141801c80@1@PEBX2AEBVTransform_141801c80@1@AEBVQuad_141801c80@1@@Z": "?performSample@hkcdCvxCvxDistByHeuristicSamplingSample@@QEAAXPEBVShapeInterface@hkcdGskBase@@PEBX1AEBVhkTransformf@@AEBVhkVector4f@@@Z",
-"?init@hkcdWingedEdge@f4m_1418016d0@@QEAAXPEBVhkcdVertex@2@0PEBVhkVector4f@@@Z": "?init@hkcdWingedEdge@@QEAAXPEBVhkcdVertex@@0PEBVhkVector4f@@@Z",
-"?initializePolytopeExpansion@hkcdWingedEdge@f4m_1418017a0@@IEAA?AW4WingedEdgeStatus@12@PEAPEAUTriangle@12@HPEAUEdge@12@AEAPEAUVertex@12@@Z": "?initializePolytopeExpansion@hkcdWingedEdge@@IEAA?AW4WingedEdgeStatus@1@PEAPEAUTriangle@1@HPEAUEdge@1@AEAPEAUVertex@1@@Z",
-"?patchInBoundaryToPointOfViewExpansion@hkcdWingedEdge@f4m_1418019d0@@QEAA?AW4WingedEdgeStatus@12@HPEAUEdge@12@PEAUVertex@12@@Z": "?patchInBoundaryToPointOfViewExpansion@hkcdWingedEdge@@QEAA?AW4WingedEdgeStatus@1@HPEAUEdge@1@PEAUVertex@1@@Z"
-},
 "2": {
 "?DAT_142c68f04@f4m_141801e50@@3MB": "__real@33d6bf95",
 "?DAT_142cbf224@f4m_141801e50@@3MB": "__real@7f7fffee",
@@ -46,5 +28,23 @@
 "?builtTetrahedron@hkcdConvexPenetrationUtil@f4m_1417fe320@@QEAA?AUhkResult@@AEAUGetClosestPointOutput@hkcdGsk@2@AEAW4GetClosestPointStatus@52@@Z": "?builtTetrahedron@hkcdConvexPenetrationUtil@@QEAA?AUhkResult@@AEAUGetClosestPointOutput@hkcdGsk@@AEAW4GetClosestPointStatus@4@@Z",
 "?findBestProjection@hkcdConvexPenetrationUtil@f4m_1417fe320@@QEAA?AVhkSimdFloat32@@AEBVhkVector4f@@0AEAUVertex@hkcdWingedEdge@2@@Z": "?findBestProjection@hkcdConvexPenetrationUtil@@QEAA?AVhkSimdFloat32@@AEBVhkVector4f@@0AEAUVertex@hkcdWingedEdge@@@Z",
 "?getPointForSimplex@hkcdConvexPenetrationUtil@f4m_1417fe320@@QEAAXAEBVhkVector4f@@PEIAUVertex@hkcdWingedEdge@2@@Z": "?getPointForSimplex@hkcdConvexPenetrationUtil@@QEAAXAEBVhkVector4f@@PEIAUVertex@hkcdWingedEdge@@@Z"
+},
+"5": {
+"?addTetrahedron@hkcdWingedEdge@f4m_1418016d0@@IEAAXXZ": "?addTetrahedron@hkcdWingedEdge@@IEAAXXZ",
+"?allocateTriangles@hkcdWingedEdge@f4m_1417fe270@@IEAAXHPEAPEAUTriangle@12@@Z": "?allocateTriangles@hkcdWingedEdge@@IEAAXHPEAPEAUTriangle@1@@Z",
+"?calcBarycentricCoordinatesNonDegenerate@hkcdTriangleUtil@f4m_1417fed00@@YAXAEBVhkVector4f@@000AEAV3@@Z": "?calcBarycentricCoordinatesNonDegenerate@hkcdTriangleUtil@@YAXAEBVhkVector4f@@000AEAV2@@Z",
+"?calculateTriangleDataWithCheck@Triangle@hkcdWingedEdge@f4m_1418004f0@@QEAA?AUhkResult@@AEBVhkVector4f@@00@Z": "?calculateTriangleDataWithCheck@Triangle@hkcdWingedEdge@@QEAA?AUhkResult@@AEBVhkVector4f@@00@Z",
+"?case1To2@hkcdConvexPenetrationUtil@f4m_1418007b0@@IEAAXXZ": "?case1To2@hkcdConvexPenetrationUtil@@IEAAXXZ",
+"?case2To3@hkcdConvexPenetrationUtil@f4m_1418008e0@@IEAAXXZ": "?case2To3@hkcdConvexPenetrationUtil@@IEAAXXZ",
+"?findBestProjection@hkcdConvexPenetrationUtil@f4m_1418008e0@@QEAA?AVhkSimdFloat32@@AEBVhkVector4f@@0AEAUVertex@hkcdWingedEdge@2@@Z": "?findBestProjection@hkcdConvexPenetrationUtil@@QEAA?AVhkSimdFloat32@@AEBVhkVector4f@@0AEAUVertex@hkcdWingedEdge@@@Z",
+"?getPointForSimplex@hkcdConvexPenetrationUtil@f4m_1418007b0@@QEAAXAEBVhkVector4f@2@PEIAUVertex@hkcdWingedEdge@2@@Z": "?getPointForSimplex@hkcdConvexPenetrationUtil@@QEAAXAEBVhkVector4f@@PEIAUVertex@hkcdWingedEdge@@@Z",
+"?hkcdConvexPenetrationUtil_case3To4@f4m_141800b20@@YAPEAHPEAUContext_141800b20@1@PEAHPEAX@Z": "?case3To4@hkcdConvexPenetrationUtil@@IEAA?AUhkResult@@AEBVhkVector4f@@@Z",
+"?hkcdConvexPenetrationUtil_findBestProjection@f4m_141800b20@@YAXPEAUContext_141800b20@1@PEAT__m128@@PEAXPEAUNode_141800b20@1@1@Z": "?findBestProjection@hkcdConvexPenetrationUtil@@QEAA?AVhkSimdFloat32@@AEBVhkVector4f@@0AEAUVertex@hkcdWingedEdge@@@Z",
+"?hkcdConvexPenetrationUtil_getPointForSimplex@f4m_1417fe200@@YAXPEAUhkcdConvexPenetrationUtil@1@AEBUhkVector4f@1@PEAUVertex@hkcdWingedEdge@1@@Z": "?_getPointForSimplex@hkcdConvexPenetrationUtil@@QEAAXAEBVhkVector4f@@PEIAUVertex@hkcdWingedEdge@@@Z",
+"?hkcdCvxCvxDistByHeuristicSampling@f4m_141801270@@YAXPEBVShapeInterface@hkcdGskBase@1@PEBX1AEBVhkTransformf@@PEAVhkcdVertex@1@3AEAUGetClosestPointOutput@hkcdGsk@1@@Z": "?hkcdCvxCvxDistByHeuristicSampling@@YAXPEBVShapeInterface@hkcdGskBase@@PEBX1AEBVhkTransformf@@PEAVhkcdVertex@@3AEAUGetClosestPointOutput@hkcdGsk@@@Z",
+"?hkcdCvxCvxDistByHeuristicSamplingSample_performSample@f4m_141801c80@@YAXPEAUSample_141801c80@1@PEBVShapeInterface_141801c80@1@PEBX2AEBVTransform_141801c80@1@AEBVQuad_141801c80@1@@Z": "?performSample@hkcdCvxCvxDistByHeuristicSamplingSample@@QEAAXPEBVShapeInterface@hkcdGskBase@@PEBX1AEBVhkTransformf@@AEBVhkVector4f@@@Z",
+"?init@hkcdWingedEdge@f4m_1418016d0@@QEAAXPEBVhkcdVertex@2@0PEBVhkVector4f@@@Z": "?init@hkcdWingedEdge@@QEAAXPEBVhkcdVertex@@0PEBVhkVector4f@@@Z",
+"?initializePolytopeExpansion@hkcdWingedEdge@f4m_1418017a0@@IEAA?AW4WingedEdgeStatus@12@PEAPEAUTriangle@12@HPEAUEdge@12@AEAPEAUVertex@12@@Z": "?initializePolytopeExpansion@hkcdWingedEdge@@IEAA?AW4WingedEdgeStatus@1@PEAPEAUTriangle@1@HPEAUEdge@1@AEAPEAUVertex@1@@Z",
+"?patchInBoundaryToPointOfViewExpansion@hkcdWingedEdge@f4m_1418019d0@@QEAA?AW4WingedEdgeStatus@12@HPEAUEdge@12@PEAUVertex@12@@Z": "?patchInBoundaryToPointOfViewExpansion@hkcdWingedEdge@@QEAA?AW4WingedEdgeStatus@1@HPEAUEdge@1@PEAUVertex@1@@Z"
 }
 }

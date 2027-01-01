@@ -1,5 +1,10 @@
 {
-"1": {
+"2": {
+"?Inflate@ZLibFileImpl@GFx@Scaleform@f4m_1424004c0@@QEAAHPEAXH@Z": "?Inflate@ZLibFileImpl@GFx@Scaleform@@QEAAHPEAXH@Z",
+"?Reset@ZLibFileImpl@GFx@Scaleform@f4m_1424004c0@@QEAAXXZ": "?Reset@ZLibFileImpl@GFx@Scaleform@@QEAAXXZ",
+"?SetPosition@ZLibFileImpl@GFx@Scaleform@f4m_1424004c0@@QEAAHH@Z": "?SetPosition@ZLibFileImpl@GFx@Scaleform@@QEAAHH@Z"
+},
+"3": {
 "??0InflateReader@f4m_1423ffc60@@QEAA@PEAVSourceStream@1@@Z": "??0ZLibFileImpl@GFx@Scaleform@@QEAA@PEAVFile@2@@Z",
 "?DAT_142c57bb0@f4m_1423ffc60@@3QBDB": "??_C@_05HBMOAMF@1?42?47?$AA@",
 "?DAT_142d274a0@f4m_1423ffbc0@@3PAEA": "??_7RefCountImplCore@Scaleform@@6B@",
@@ -14,7 +19,6 @@
 "?GFx_ZLibFile_GetErrorCode@f4m_1423fff90@@YAHPEAUObj@1@@Z": "?GetErrorCode@ZLibFile@GFx@Scaleform@@UEAAHXZ",
 "?GFx_ZLibFile_GetFilePath@FUN_1423fffa0_Owner@f4m_1423fffa0@@QEAAPEAXXZ": "?GetFilePath@ZLibFile@GFx@Scaleform@@UEAAPEBDXZ",
 "?GFx_ZLibFile_IsValid@Object_1424002d0@f4m_1424002d0@@QEBA_NXZ": "?IsValid@ZLibFile@GFx@Scaleform@@UEAA_NXZ",
-"?GFx_ZLibFile_IsWritable@f4m_1424002e0@@YA_NXZ": "?IsWritable@ZLibFile@GFx@Scaleform@@UEAA_NXZ",
 "?GFx_ZLibFile_LGetLength@Object_1424002f0@f4m_1424002f0@@QEAA_JXZ": "?LGetLength@ZLibFile@GFx@Scaleform@@UEAA_JXZ",
 "?GFx_ZLibFile_LSeek@FUN_142400310_Object@f4m_142400310@@QEAA_JXZ": "?LSeek@ZLibFile@GFx@Scaleform@@UEAA_J_JH@Z",
 "?GFx_ZLibFile_LTell@FUN_142400330_Object@f4m_142400330@@QEAA_JXZ": "?LTell@ZLibFile@GFx@Scaleform@@UEAA_JXZ",
@@ -24,8 +28,6 @@
 "?GFx_ZLibFile_Tell@Holder_142400570@f4m_142400570@@QEAAHXZ": "?Tell@ZLibFile@GFx@Scaleform@@UEAAHXZ",
 "?GFx_ZLibFile_Write@f4m_142400590@@YAHXZ": "?Write@ZLibFile@GFx@Scaleform@@UEAAHPEBEH@Z",
 "?GFx_ZLibFile_ctor@f4m_1423ffbc0@@YA_KPEAE0@Z": "??0ZLibFile@GFx@Scaleform@@QEAA@PEAVFile@2@@Z",
-"?GFx_ZLibFile_dtor@f4m_1423ffdd0@@YAXPEAX@Z": "??1ZLibFile@GFx@Scaleform@@UEAA@XZ",
-"?GFx_ZLibFile_scalar_deleting_destructor@f4m_1423ffdd0@@YAPEAXPEAXI@Z": "??_EZLibFile@GFx@Scaleform@@UEAAPEAXI@Z",
 "?Inflate@ZLibFileImpl@GFx@Scaleform@f4m_142400020@@QEAAHPEAXH@Z": "?Inflate@ZLibFileImpl@GFx@Scaleform@@QEAAHPEAXH@Z",
 "?InflateFromStream@ZLibFileImpl@GFx@Scaleform@f4m_142400020@@QEAAHPEAXH@Z": "?InflateFromStream@ZLibFileImpl@GFx@Scaleform@@QEAAHPEAXH@Z",
 "?Scaleform_GFx_ZLibAllocFunc@f4m_1423ffc60@@YAPEAXPEAXII@Z": "Scaleform::GFx::ZLibAllocFunc",
@@ -33,7 +35,6 @@
 "?Scaleform_GFx_ZLibFreeFunc@f4m_1423ffc60@@YAXPEAX0@Z": "Scaleform::GFx::ZLibFreeFunc",
 "?Scaleform_GFx_ZLibFreeFunc@f4m_1424005c0@@YAXXZ": "Scaleform::GFx::ZLibFreeFunc",
 "?Scaleform_Memory_pGlobalHeap@f4m_1423ffbc0@@3_KA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"?Scaleform_Memory_pGlobalHeap@f4m_1423ffdd0@@3PEAVMemoryHeap@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?Scaleform_Memory_pGlobalHeap@f4m_1424005a0@@3PEAUDispatcher@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?Scaleform_Memory_pGlobalHeap@f4m_1424005c0@@3PEAVType_146577eb0@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?Scaleform_RefCountImpl_AddRef@f4m_1423ffc60@@YAXPEAVSourceStream@1@@Z": "?AddRef@RefCountImpl@Scaleform@@QEAAXXZ",
@@ -56,10 +57,5 @@
 "Scaleform_RefCountImplCore_dtor": "??1RefCountImplCore@Scaleform@@UEAA@XZ",
 "Scaleform_RefCountImpl_Release": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
 "inflateInit": "inflateInit_"
-},
-"2": {
-"?Inflate@ZLibFileImpl@GFx@Scaleform@f4m_1424004c0@@QEAAHPEAXH@Z": "?Inflate@ZLibFileImpl@GFx@Scaleform@@QEAAHPEAXH@Z",
-"?Reset@ZLibFileImpl@GFx@Scaleform@f4m_1424004c0@@QEAAXXZ": "?Reset@ZLibFileImpl@GFx@Scaleform@@QEAAXXZ",
-"?SetPosition@ZLibFileImpl@GFx@Scaleform@f4m_1424004c0@@QEAAHH@Z": "?SetPosition@ZLibFileImpl@GFx@Scaleform@@QEAAHH@Z"
 }
 }

@@ -1,14 +1,4 @@
 {
-"1": {
-"?calculateTriangleData@Triangle@hkcdWingedEdge@f4m_1419465f0@@QEAAXXZ": "?calculateTriangleData@Triangle@hkcdWingedEdge@@QEAAXXZ",
-"?codeEnd@hkcdWingedEdge@f4m_1419465d0@@SAXXZ": "?codeBegin@hkcdWingedEdge@@SAXXZ",
-"?find2ClosestMultiTriangles@hkcdWingedEdge@f4m_141946850@@SAXAEAV12@0AEAVhkVector4f@@AEAPEAUTriangle@12@2@Z": "?find2ClosestMultiTriangles@hkcdWingedEdge@@SAXAEAV1@0AEAVhkVector4f@@AEAPEAUTriangle@1@2@Z",
-"?findTriangleNearestOrigin@hkcdWingedEdge@f4m_1419466a0@@QEAAPEAUTriangle@12@PEAU312@@Z": "?findTriangleNearestOrigin@hkcdWingedEdge@@QEAAPEAUTriangle@1@PEAU21@@Z",
-"?hkMath_quadFabs@f4m_1419465b0@@YA?AT__m128@@AEBT2@@Z": "hkMath::quadFabs",
-"?hkMath_quadReciprocal@f4m_141946560@@YA?AT__m128@@PEBT2@@Z": "hkMath::quadReciprocal",
-"?hkMath_quadReciprocalSquareRoot@f4m_141946580@@YA?AT__m128@@PEBUVector4@1@@Z": "hkMath::quadReciprocalSquareRoot",
-"?hkcdWingedEdge_codeEnd@hkcdWingedEdge@f4m_1419465e0@@SAXXZ": "?codeEnd@hkcdWingedEdge@@SAXXZ"
-},
 "2": {
 "?DAT_142c68f04@f4m_141946c30@@3MB": "__real@33d6bf95",
 "?findVisibleTriangles@hkcdWingedEdge@f4m_141946c30@@IEAA?AW4WingedEdgeStatus@12@PEAUTriangle@12@AEBVhkVector4f@@AEAV?$hkPadSpu@H@@AEAV?$hkPadSpu@PEAUEdge@hkcdWingedEdge@f4m_141946c30@@@@@Z": "?findVisibleTriangles@hkcdWingedEdge@@IEAA?AW4WingedEdgeStatus@1@PEAUTriangle@1@AEBVhkVector4f@@AEAV?$hkPadSpu@H@@AEAV?$hkPadSpu@PEAUEdge@hkcdWingedEdge@@@@@Z"
@@ -17,5 +7,15 @@
 "?addTetrahedron@hkcdWingedEdge@f4m_141946d90@@IEAAXXZ": "?addTetrahedron@hkcdWingedEdge@@IEAAXXZ",
 "?calculateTriangleData@Triangle@hkcdWingedEdge@f4m_141946d90@@QEAAXXZ": "?calculateTriangleData@Triangle@hkcdWingedEdge@@QEAAXXZ",
 "?topologyData@f4m_141946d90@@3QBHB": "topologyData"
+},
+"4": {
+"?calculateTriangleData@Triangle@hkcdWingedEdge@f4m_1419465f0@@QEAAXXZ": "?calculateTriangleData@Triangle@hkcdWingedEdge@@QEAAXXZ",
+"?codeEnd@hkcdWingedEdge@f4m_1419465d0@@SAXXZ": "?codeBegin@hkcdWingedEdge@@SAXXZ",
+"?find2ClosestMultiTriangles@hkcdWingedEdge@f4m_141946850@@SAXAEAV12@0AEAVhkVector4f@@AEAPEAUTriangle@12@2@Z": "?find2ClosestMultiTriangles@hkcdWingedEdge@@SAXAEAV1@0AEAVhkVector4f@@AEAPEAUTriangle@1@2@Z",
+"?findTriangleNearestOrigin@hkcdWingedEdge@f4m_1419466a0@@QEAAPEAUTriangle@12@PEAU312@@Z": "?findTriangleNearestOrigin@hkcdWingedEdge@@QEAAPEAUTriangle@1@PEAU21@@Z",
+"?hkMath_quadFabs@f4m_1419465b0@@YA?AT__m128@@AEBT2@@Z": "hkMath::quadFabs",
+"?hkMath_quadReciprocal@f4m_141946560@@YA?AT__m128@@PEBT2@@Z": "hkMath::quadReciprocal",
+"?hkMath_quadReciprocalSquareRoot@f4m_141946580@@YA?AT__m128@@PEBUVector4@1@@Z": "hkMath::quadReciprocalSquareRoot",
+"?hkcdWingedEdge_codeEnd@hkcdWingedEdge@f4m_1419465e0@@SAXXZ": "?codeEnd@hkcdWingedEdge@@SAXXZ"
 }
 }

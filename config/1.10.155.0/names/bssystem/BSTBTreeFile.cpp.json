@@ -1,5 +1,15 @@
 {
-"1": {
+"2": {
+"??0BSSystemFile@f4m_141b591b0@@QEAA@PEBDW4AccessMode@01@W4OpenMode@01@_N_K3@Z": "??0BSSystemFile@@QEAA@PEBDW4AccessMode@0@W4OpenMode@0@_N_K3@Z",
+"??0BSSystemFile@f4m_141b591b0@@QEAA@XZ": "??0BSSystemFile@@QEAA@XZ",
+"??0PageFile@BSBTreeFile@f4m_141b591b0@@QEAA@PEBDIIW4AccessMode@BSSystemFile@2@W4OpenMode@42@@Z": "??0PageFile@BSBTreeFile@@QEAA@PEBDIIW4AccessMode@BSSystemFile@@W4OpenMode@3@@Z",
+"??1BSSystemFile@f4m_141b591b0@@QEAA@XZ": "??1BSSystemFile@@QEAA@XZ",
+"??4BSSystemFile@f4m_141b591b0@@QEAAAEAV01@$$QEAV01@@Z": "??4BSSystemFile@@QEAAAEAV0@$$QEAV0@@Z",
+"?DoRead@BSSystemFile@f4m_141b591b0@@AEBA?AW4ErrorCode@12@PEAX_KAEA_K@Z": "?DoRead@BSSystemFile@@AEBA?AW4ErrorCode@1@PEAX_KAEA_K@Z",
+"?DoSeek@BSSystemFile@f4m_141b591b0@@AEBA?AW4ErrorCode@12@_JW4SeekMode@12@AEA_K@Z": "?DoSeek@BSSystemFile@@AEBA?AW4ErrorCode@1@_JW4SeekMode@1@AEA_K@Z",
+"?DoWrite@BSSystemFile@f4m_141b591b0@@AEBA?AW4ErrorCode@12@PEBX_KAEA_K@Z": "?DoWrite@BSSystemFile@@AEBA?AW4ErrorCode@1@PEBX_KAEA_K@Z"
+},
+"3": {
 "?AcquireInfo@PageInfoTable@BSBTreeFile@f4m_141b59640@@QEAA_NAEAPEAUPageInfo@23@_KAEA_K21@Z": "?AcquireInfo@PageInfoTable@BSBTreeFile@@QEAA_NAEAPEAUPageInfo@2@_KAEA_K21@Z",
 "?BSBTreeFile_MemoryPager_AcquireRoot@f4m_141b59db0@@YAPEAXPEAX00PEAH@Z": "?AcquireRoot@MemoryPager@BSBTreeFile@@QEAA_NAEAPEAXAEA_KAEAI@Z",
 "?BSBTreeFile_MemoryPager_AllocatePage@f4m_141b59db0@@YAPEAXPEAX00PEAH@Z": "?AllocatePage@MemoryPager@BSBTreeFile@@QEAA_NAEAPEAXAEA_K@Z",
@@ -43,15 +53,5 @@
 "?etMemContextS@f4m_141b59dd0@@3HA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "?etMemContextS@f4m_141b59e80@@3HA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "DAT_143846d84": "?uiPageCacheTombstone@?A0x97a8d406@@3IA"
-},
-"2": {
-"??0BSSystemFile@f4m_141b591b0@@QEAA@PEBDW4AccessMode@01@W4OpenMode@01@_N_K3@Z": "??0BSSystemFile@@QEAA@PEBDW4AccessMode@0@W4OpenMode@0@_N_K3@Z",
-"??0BSSystemFile@f4m_141b591b0@@QEAA@XZ": "??0BSSystemFile@@QEAA@XZ",
-"??0PageFile@BSBTreeFile@f4m_141b591b0@@QEAA@PEBDIIW4AccessMode@BSSystemFile@2@W4OpenMode@42@@Z": "??0PageFile@BSBTreeFile@@QEAA@PEBDIIW4AccessMode@BSSystemFile@@W4OpenMode@3@@Z",
-"??1BSSystemFile@f4m_141b591b0@@QEAA@XZ": "??1BSSystemFile@@QEAA@XZ",
-"??4BSSystemFile@f4m_141b591b0@@QEAAAEAV01@$$QEAV01@@Z": "??4BSSystemFile@@QEAAAEAV0@$$QEAV0@@Z",
-"?DoRead@BSSystemFile@f4m_141b591b0@@AEBA?AW4ErrorCode@12@PEAX_KAEA_K@Z": "?DoRead@BSSystemFile@@AEBA?AW4ErrorCode@1@PEAX_KAEA_K@Z",
-"?DoSeek@BSSystemFile@f4m_141b591b0@@AEBA?AW4ErrorCode@12@_JW4SeekMode@12@AEA_K@Z": "?DoSeek@BSSystemFile@@AEBA?AW4ErrorCode@1@_JW4SeekMode@1@AEA_K@Z",
-"?DoWrite@BSSystemFile@f4m_141b591b0@@AEBA?AW4ErrorCode@12@PEBX_KAEA_K@Z": "?DoWrite@BSSystemFile@@AEBA?AW4ErrorCode@1@PEBX_KAEA_K@Z"
 }
 }

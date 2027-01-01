@@ -1,5 +1,14 @@
 {
-"1": {
+"2": {
+"?Allocate@MemoryManager@f4m_141b60c80@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?BSJobs_JobList_ctor@f4m_141b60c80@@YA_KPEAE0EIII_N01@Z": "??0JobList@BSJobs@@QEAA@AEBVBSFixedString@@EIII_NPEAVBSEventFlag@@1@Z",
+"?DAT_1438cc980@f4m_141b60c80@@3EA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_141b60c80@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?Initialize@BSTaskJobber@f4m_141b60c80@@QEAA_NAEBVBSFixedString@2@0EI_N@Z": "?Initialize@BSTaskJobber@@QEAA_NAEBVBSFixedString@@0EI_N@Z",
+"?UpdateInitState@MemoryManager@f4m_141b60c80@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?etMemContextS@f4m_141b60c80@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+},
+"3": {
 "??0BSTaskJobber@f4m_141b60b70@@QEAA@_NI@Z": "??0BSTaskJobber@@QEAA@_NI@Z",
 "??1Task@BSTaskJobber@f4m_141b60b30@@UEAA@XZ": "??1Task@BSTaskJobber@@UEAA@XZ",
 "??_7BSTaskJobber@f4m_141b60b70@@6B@": "??_7BSTaskJobber@@6B@",
@@ -60,14 +69,5 @@
 "DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
-},
-"2": {
-"?Allocate@MemoryManager@f4m_141b60c80@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?BSJobs_JobList_ctor@f4m_141b60c80@@YA_KPEAE0EIII_N01@Z": "??0JobList@BSJobs@@QEAA@AEBVBSFixedString@@EIII_NPEAVBSEventFlag@@1@Z",
-"?DAT_1438cc980@f4m_141b60c80@@3EA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141b60c80@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?Initialize@BSTaskJobber@f4m_141b60c80@@QEAA_NAEBVBSFixedString@2@0EI_N@Z": "?Initialize@BSTaskJobber@@QEAA_NAEBVBSFixedString@@0EI_N@Z",
-"?UpdateInitState@MemoryManager@f4m_141b60c80@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?etMemContextS@f4m_141b60c80@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 }
 }

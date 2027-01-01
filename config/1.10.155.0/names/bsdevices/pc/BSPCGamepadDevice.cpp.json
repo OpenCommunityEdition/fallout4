@@ -1,13 +1,4 @@
 {
-"1": {
-"?BSPCGamepadDevice_Initialize@f4m_141b32510@@YAXPEAUObject@1@@Z": "?Initialize@BSPCGamepadDevice@@UEAAXXZ",
-"?BSPCGamepadDevice_SetVibration@f4m_141b32960@@YA_K_KMM@Z": "?SetVibration@BSPCGamepadDevice@@UEAAXMM@Z",
-"?BSPCGamepadDevice_Shutdown@f4m_141b32900@@YAXPEAVBSPCGamepadDevice@1@@Z": "?Shutdown@BSPCGamepadDevice@@UEAAXXZ",
-"?ControlMap_SwitchGamepadBindings@f4m_141b32510@@YAX_KI@Z": "?SwitchGamepadBindings@ControlMap@@QEAAXW4PC_GAMEPAD_TYPE@@@Z",
-"?DAT_1459da210@f4m_141b32510@@3_KA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VControlMap@@U?$BSTSingletonSDMOpStaticBuffer@VControlMap@@@@@@@@CAAEAPEAVControlMap@@XZ@4PEAV3@EA",
-"?InitializeFieldsB8AndC0AndC8AndD0AndD8AndE0AndE8AndF0AndF8And100@f4m_141b32910@@YAXPEAE@Z": "?ClearInputState@BSPCGamepadDevice@@UEAAXXZ",
-"?XInputSetState@f4m_141b32960@@YA_KI_K@Z": "XInputSetState"
-},
 "2": {
 "?BSGamepadDevice_NormalizeTriggerValue@f4m_141b32580@@YAMPEBUBSPCGamepadDevice@1@HM@Z": "?NormalizeTriggerValue@BSGamepadDevice@@IEBAMHM@Z",
 "?BSGamepadDevice_ProcessThumbstickValue@f4m_141b32580@@YAXPEAUBSPCGamepadDevice@1@HHMMAEAM1@Z": "?ProcessThumbstickValue@BSGamepadDevice@@IEAAXHHMMAEAM0@Z",
@@ -25,5 +16,14 @@
 "?ThumbstickDirectionHandler_HandleThumbstickEvent@f4m_141b32580@@YAXPEAUThumbstickDirectionHandler@1@MMMAEAH1@Z": "?HandleThumbstickEvent@ThumbstickDirectionHandler@@QEAAXMMMAEAW4DIRECTION_VAL@@0@Z",
 "?XInputGetState@f4m_141b32580@@YAIHPEAUGamepadState@1@@Z": "XInputGetState",
 "?buttonEnumsA@f4m_141b32580@@3QBGB": "buttonEnumsA"
+},
+"3": {
+"?BSPCGamepadDevice_Initialize@f4m_141b32510@@YAXPEAUObject@1@@Z": "?Initialize@BSPCGamepadDevice@@UEAAXXZ",
+"?BSPCGamepadDevice_SetVibration@f4m_141b32960@@YA_K_KMM@Z": "?SetVibration@BSPCGamepadDevice@@UEAAXMM@Z",
+"?BSPCGamepadDevice_Shutdown@f4m_141b32900@@YAXPEAVBSPCGamepadDevice@1@@Z": "?Shutdown@BSPCGamepadDevice@@UEAAXXZ",
+"?ControlMap_SwitchGamepadBindings@f4m_141b32510@@YAX_KI@Z": "?SwitchGamepadBindings@ControlMap@@QEAAXW4PC_GAMEPAD_TYPE@@@Z",
+"?DAT_1459da210@f4m_141b32510@@3_KA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VControlMap@@U?$BSTSingletonSDMOpStaticBuffer@VControlMap@@@@@@@@CAAEAPEAVControlMap@@XZ@4PEAV3@EA",
+"?InitializeFieldsB8AndC0AndC8AndD0AndD8AndE0AndE8AndF0AndF8And100@f4m_141b32910@@YAXPEAE@Z": "?ClearInputState@BSPCGamepadDevice@@UEAAXXZ",
+"?XInputSetState@f4m_141b32960@@YA_KI_K@Z": "XInputSetState"
 }
 }

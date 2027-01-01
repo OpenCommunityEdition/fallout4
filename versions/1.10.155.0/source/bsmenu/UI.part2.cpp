@@ -1560,66 +1560,6 @@ template void BSTArray<Scaleform::Ptr<IMenu> >::ConditionalRemove<lambda_9442a51
     lambda_9442a515b248f98a0933759081dda7a4& aFunctor, bool abRemoveFast);
 }   // namespace f4m_142045a10
 
-// @f4 0x142045b90
-// BSTArray<Scaleform::Ptr<IMenu>,BSTArrayHeapAllocator>::ConstructItems<Scaleform::Ptr<IMenu> const &>   bstarray.inl:1352
-namespace f4m_142045ba0 {
-namespace Scaleform
-{
-	class RefCountVImpl
-	{
-	public:
-		virtual ~RefCountVImpl();
-
-		// RefCountVImpl::AddRef (src: PC_PDB_2019); not in the shared symbol map yet, so called by its address name.
-		void Scaleform_RefCountImpl_AddRef();
-
-		volatile int RefCount;
-	};
-
-	template <class C>
-	class Ptr
-	{
-	public:
-		Ptr(const Ptr& arSource)
-		{
-			if (arSource.pObject)
-			{
-				arSource.pObject->Scaleform_RefCountImpl_AddRef();
-			}
-			pObject = arSource.pObject;
-		}
-
-		C* pObject;
-	};
-}
-
-class IMenu : public Scaleform::RefCountVImpl
-{
-};
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-private:
-	template <class A0>
-	void ConstructItems(unsigned int aiStartIndex, unsigned int aiCount, A0 aP0);
-};
-
-// src: PC_PDB_2019 0x142045ba0
-template <class T, class Allocator>
-template <class A0>
-void BSTArray<T, Allocator>::ConstructItems(unsigned int aiStartIndex, unsigned int aiCount, A0 aP0)
-{
-	T* item = static_cast<T*>(this->data) + aiStartIndex;
-	for (unsigned int i = 0; i < aiCount; ++i, ++item)
-	{
-		new (item) T(aP0);
-	}
-}
-
-template void BSTArray<Scaleform::Ptr<IMenu>, BSTArrayHeapAllocator>::ConstructItems<const Scaleform::Ptr<IMenu>&>(unsigned int aiStartIndex, unsigned int aiCount, const Scaleform::Ptr<IMenu>& aP0);
-}   // namespace f4m_142045ba0
-
 // @f4 0x142045cb0
 // UI::EnumerateMenuStack<<lambda_608bdc143fd963e60def85fc296b0e34> >   ui.cpp:883
 namespace f4m_142045cc0 {

@@ -1,5 +1,28 @@
 {
-"1": {
+"2": {
+"??$Add@PEAVBGSQueuedObjectDowngrade@f4m_1407c96b0@@@?$BSTArray@PEAVBGSQueuedTerrainUpdate@f4m_1407c96b0@@VBSTArrayHeapAllocator@@@f4m_1407c96b0@@QEAAIPEAVBGSQueuedObjectDowngrade@1@@Z": "??$Add@PEAVBGSQueuedObjectDowngrade@@@?$BSTArray@PEAVBGSQueuedTerrainUpdate@@VBSTArrayHeapAllocator@@@@QEAAIPEAVBGSQueuedObjectDowngrade@@@Z",
+"??$Add@PEAVBGSQueuedObjectInitialLoad@f4m_1407c96b0@@@?$BSTArray@PEAVBGSQueuedTerrainUpdate@f4m_1407c96b0@@VBSTArrayHeapAllocator@@@f4m_1407c96b0@@QEAAIPEAVBGSQueuedObjectInitialLoad@1@@Z": "??$Add@PEAVBGSQueuedObjectInitialLoad@@@?$BSTArray@PEAVBGSQueuedTerrainUpdate@@VBSTArrayHeapAllocator@@@@QEAAIPEAVBGSQueuedObjectInitialLoad@@@Z",
+"??$Add@PEAVBGSQueuedObjectUpgrade@f4m_1407c96b0@@@?$BSTArray@PEAVBGSQueuedTerrainUpdate@f4m_1407c96b0@@VBSTArrayHeapAllocator@@@f4m_1407c96b0@@QEAAIPEAVBGSQueuedObjectUpgrade@1@@Z": "??$Add@PEAVBGSQueuedObjectUpgrade@@@?$BSTArray@PEAVBGSQueuedTerrainUpdate@@VBSTArrayHeapAllocator@@@@QEAAIPEAVBGSQueuedObjectUpgrade@@@Z",
+"??0BGSQueuedObjectDowngrade@f4m_1407c8ee0@@QEAA@PEAVBGSTerrainNode@1@@Z": "??0BGSQueuedObjectDowngrade@@QEAA@PEAVBGSTerrainNode@@@Z",
+"??0BGSQueuedObjectDowngrade@f4m_1407c96b0@@QEAA@PEAVBGSTerrainNode@1@@Z": "??0BGSQueuedObjectDowngrade@@QEAA@PEAVBGSTerrainNode@@@Z",
+"??0BGSQueuedObjectUpgrade@f4m_1407c96b0@@QEAA@PEAVBGSTerrainNode@1@@Z": "??0BGSQueuedObjectUpgrade@@QEAA@PEAVBGSTerrainNode@@@Z",
+"??_7BGSQueuedObjectDowngrade@f4m_1407c8ee0@@6B@": "??_7BGSQueuedObjectDowngrade@@6B@",
+"??_7BGSQueuedObjectInitialLoad@f4m_1407c96b0@@6B@": "??_7BGSQueuedObjectInitialLoad@@6B@",
+"?Allocate@MemoryManager@f4m_1407c96b0@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?BGSBtoDB_Request@f4m_1407c8ee0@@YAHAEAUBlockHandle@1@PEAVBGSTerrainNode@1@HFF@Z": "?Request@BGSBtoDB@@YA?AW4ErrorCode@BSResource@@AEAV?$RHandleType@V?$Entry@PEAVBGSDistantObjectBlock@@UCArgs@?$EntryDBTraits@UDBTraits@BGSBtoDB@@V?$EntryDB@UDBTraits@BGSBtoDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BGSBtoDB@@@2@@3@PEAVBGSTerrainNode@@HFF@Z",
+"?BGSTerrainManager_bLoadScreen@f4m_1407c96b0@@3_NA": "?bLoadScreen@BGSTerrainManager@@0_NA",
+"?DAT_1438cc980@f4m_1407c96b0@@3VMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_1407c96b0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?DAT_145a077c8@f4m_1407c96b0@@3PEAV?$EntryDB@UDBTraits@BGSBtoDB@f4m_1407c96b0@@@BSResource@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BGSBtoDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BGSBtoDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BGSBtoDB@@@BSResource@@XZ@4PEAV34@EA",
+"?Push@?$EntryQueue@V?$Entry@PEAVBGSDistantObjectBlock@f4m_1407c96b0@@UCArgs@?$EntryDBTraits@UDBTraits@BGSBtoDB@f4m_1407c96b0@@V?$EntryDB@UDBTraits@BGSBtoDB@f4m_1407c96b0@@@BSResource@3@@BSResource@2@@BSResource@f4m_1407c96b0@@@BSResource@f4m_1407c96b0@@QEAAXPEAV?$Entry@PEAVBGSDistantObjectBlock@f4m_1407c96b0@@UCArgs@?$EntryDBTraits@UDBTraits@BGSBtoDB@f4m_1407c96b0@@V?$EntryDB@UDBTraits@BGSBtoDB@f4m_1407c96b0@@@BSResource@3@@BSResource@2@@23@@Z": "?Push@?$EntryQueue@V?$Entry@PEAVBGSDistantObjectBlock@@UCArgs@?$EntryDBTraits@UDBTraits@BGSBtoDB@@V?$EntryDB@UDBTraits@BGSBtoDB@@@BSResource@@@BSResource@@@BSResource@@@BSResource@@QEAAXPEAV?$Entry@PEAVBGSDistantObjectBlock@@UCArgs@?$EntryDBTraits@UDBTraits@BGSBtoDB@@V?$EntryDB@UDBTraits@BGSBtoDB@@@BSResource@@@BSResource@@@2@@Z",
+"?ReleaseEntryAction@EntryDBBaseUtil@BSResource@f4m_1407c96b0@@SA_NPEAUEntryBase@23@@Z": "?ReleaseEntryAction@EntryDBBaseUtil@BSResource@@SA_NPEAUEntryBase@2@@Z",
+"?Request@BGSBtoDB@f4m_1407c96b0@@YA?AW4ErrorCode@BSResource@2@AEAV?$RHandleType@V?$Entry@PEAVBGSDistantObjectBlock@f4m_1407c96b0@@UCArgs@?$EntryDBTraits@UDBTraits@BGSBtoDB@f4m_1407c96b0@@V?$EntryDB@UDBTraits@BGSBtoDB@f4m_1407c96b0@@@BSResource@3@@BSResource@2@@BSResource@f4m_1407c96b0@@V?$EntryDB@UDBTraits@BGSBtoDB@f4m_1407c96b0@@@23@@42@PEAVBGSTerrainNode@2@HFF@Z": "?Request@BGSBtoDB@@YA?AW4ErrorCode@BSResource@@AEAV?$RHandleType@V?$Entry@PEAVBGSDistantObjectBlock@@UCArgs@?$EntryDBTraits@UDBTraits@BGSBtoDB@@V?$EntryDB@UDBTraits@BGSBtoDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BGSBtoDB@@@2@@3@PEAVBGSTerrainNode@@HFF@Z",
+"?RequestObjectExistence@BGSTerrainUpdateManager@f4m_1407c96b0@@AEAA_NPEAVBGSTerrainNode@2@@Z": "?RequestObjectExistence@BGSTerrainUpdateManager@@AEAA_NPEAVBGSTerrainNode@@@Z",
+"?UnloadData@BGSTerrainNode@f4m_1407c96b0@@QEAAXW4CONTENT_TYPE@12@@Z": "?UnloadData@BGSTerrainNode@@QEAAXW4CONTENT_TYPE@1@@Z",
+"?UnloadDataRecurse@BGSTerrainNode@f4m_1407c96b0@@QEAAXW4CONTENT_TYPE@12@@Z": "?UnloadDataRecurse@BGSTerrainNode@@QEAAXW4CONTENT_TYPE@1@@Z",
+"?UpdateInitState@MemoryManager@f4m_1407c96b0@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
+},
+"3": {
 "??$Add@PEAVBGSQueuedTerrainDowngrade@f4m_1407c9330@@@?$BSTArray@PEAVBGSQueuedTerrainUpdate@f4m_1407c9330@@VBSTArrayHeapAllocator@@@f4m_1407c9330@@QEAAIPEAVBGSQueuedTerrainDowngrade@1@@Z": "??$Add@PEAVBGSQueuedTerrainDowngrade@@@?$BSTArray@PEAVBGSQueuedTerrainUpdate@@VBSTArrayHeapAllocator@@@@QEAAIPEAVBGSQueuedTerrainDowngrade@@@Z",
 "??$Add@PEAVBGSQueuedTerrainInitialLoad@f4m_1407c9330@@@?$BSTArray@PEAVBGSQueuedTerrainUpdate@f4m_1407c9330@@VBSTArrayHeapAllocator@@@f4m_1407c9330@@QEAAIPEAVBGSQueuedTerrainInitialLoad@1@@Z": "??$Add@PEAVBGSQueuedTerrainInitialLoad@@@?$BSTArray@PEAVBGSQueuedTerrainUpdate@@VBSTArrayHeapAllocator@@@@QEAAIPEAVBGSQueuedTerrainInitialLoad@@@Z",
 "??$Add@PEAVBGSQueuedTerrainUpgrade@f4m_1407c9330@@@?$BSTArray@PEAVBGSQueuedTerrainUpdate@f4m_1407c9330@@VBSTArrayHeapAllocator@@@f4m_1407c9330@@QEAAIPEAVBGSQueuedTerrainUpgrade@1@@Z": "??$Add@PEAVBGSQueuedTerrainUpgrade@@@?$BSTArray@PEAVBGSQueuedTerrainUpdate@@VBSTArrayHeapAllocator@@@@QEAAIPEAVBGSQueuedTerrainUpgrade@@@Z",
@@ -175,28 +198,5 @@
 "DAT_142d01e58": "??_7BGSQueuedTerrainDowngrade@@6B@",
 "DAT_145a077c8": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BGSBtoDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BGSBtoDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BGSBtoDB@@@BSResource@@XZ@4PEAV34@EA",
 "DAT_145a40070": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BGSBtrDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BGSBtrDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BGSBtrDB@@@BSResource@@XZ@4PEAV34@EA"
-},
-"2": {
-"??$Add@PEAVBGSQueuedObjectDowngrade@f4m_1407c96b0@@@?$BSTArray@PEAVBGSQueuedTerrainUpdate@f4m_1407c96b0@@VBSTArrayHeapAllocator@@@f4m_1407c96b0@@QEAAIPEAVBGSQueuedObjectDowngrade@1@@Z": "??$Add@PEAVBGSQueuedObjectDowngrade@@@?$BSTArray@PEAVBGSQueuedTerrainUpdate@@VBSTArrayHeapAllocator@@@@QEAAIPEAVBGSQueuedObjectDowngrade@@@Z",
-"??$Add@PEAVBGSQueuedObjectInitialLoad@f4m_1407c96b0@@@?$BSTArray@PEAVBGSQueuedTerrainUpdate@f4m_1407c96b0@@VBSTArrayHeapAllocator@@@f4m_1407c96b0@@QEAAIPEAVBGSQueuedObjectInitialLoad@1@@Z": "??$Add@PEAVBGSQueuedObjectInitialLoad@@@?$BSTArray@PEAVBGSQueuedTerrainUpdate@@VBSTArrayHeapAllocator@@@@QEAAIPEAVBGSQueuedObjectInitialLoad@@@Z",
-"??$Add@PEAVBGSQueuedObjectUpgrade@f4m_1407c96b0@@@?$BSTArray@PEAVBGSQueuedTerrainUpdate@f4m_1407c96b0@@VBSTArrayHeapAllocator@@@f4m_1407c96b0@@QEAAIPEAVBGSQueuedObjectUpgrade@1@@Z": "??$Add@PEAVBGSQueuedObjectUpgrade@@@?$BSTArray@PEAVBGSQueuedTerrainUpdate@@VBSTArrayHeapAllocator@@@@QEAAIPEAVBGSQueuedObjectUpgrade@@@Z",
-"??0BGSQueuedObjectDowngrade@f4m_1407c8ee0@@QEAA@PEAVBGSTerrainNode@1@@Z": "??0BGSQueuedObjectDowngrade@@QEAA@PEAVBGSTerrainNode@@@Z",
-"??0BGSQueuedObjectDowngrade@f4m_1407c96b0@@QEAA@PEAVBGSTerrainNode@1@@Z": "??0BGSQueuedObjectDowngrade@@QEAA@PEAVBGSTerrainNode@@@Z",
-"??0BGSQueuedObjectUpgrade@f4m_1407c96b0@@QEAA@PEAVBGSTerrainNode@1@@Z": "??0BGSQueuedObjectUpgrade@@QEAA@PEAVBGSTerrainNode@@@Z",
-"??_7BGSQueuedObjectDowngrade@f4m_1407c8ee0@@6B@": "??_7BGSQueuedObjectDowngrade@@6B@",
-"??_7BGSQueuedObjectInitialLoad@f4m_1407c96b0@@6B@": "??_7BGSQueuedObjectInitialLoad@@6B@",
-"?Allocate@MemoryManager@f4m_1407c96b0@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?BGSBtoDB_Request@f4m_1407c8ee0@@YAHAEAUBlockHandle@1@PEAVBGSTerrainNode@1@HFF@Z": "?Request@BGSBtoDB@@YA?AW4ErrorCode@BSResource@@AEAV?$RHandleType@V?$Entry@PEAVBGSDistantObjectBlock@@UCArgs@?$EntryDBTraits@UDBTraits@BGSBtoDB@@V?$EntryDB@UDBTraits@BGSBtoDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BGSBtoDB@@@2@@3@PEAVBGSTerrainNode@@HFF@Z",
-"?BGSTerrainManager_bLoadScreen@f4m_1407c96b0@@3_NA": "?bLoadScreen@BGSTerrainManager@@0_NA",
-"?DAT_1438cc980@f4m_1407c96b0@@3VMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_1407c96b0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?DAT_145a077c8@f4m_1407c96b0@@3PEAV?$EntryDB@UDBTraits@BGSBtoDB@f4m_1407c96b0@@@BSResource@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BGSBtoDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BGSBtoDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BGSBtoDB@@@BSResource@@XZ@4PEAV34@EA",
-"?Push@?$EntryQueue@V?$Entry@PEAVBGSDistantObjectBlock@f4m_1407c96b0@@UCArgs@?$EntryDBTraits@UDBTraits@BGSBtoDB@f4m_1407c96b0@@V?$EntryDB@UDBTraits@BGSBtoDB@f4m_1407c96b0@@@BSResource@3@@BSResource@2@@BSResource@f4m_1407c96b0@@@BSResource@f4m_1407c96b0@@QEAAXPEAV?$Entry@PEAVBGSDistantObjectBlock@f4m_1407c96b0@@UCArgs@?$EntryDBTraits@UDBTraits@BGSBtoDB@f4m_1407c96b0@@V?$EntryDB@UDBTraits@BGSBtoDB@f4m_1407c96b0@@@BSResource@3@@BSResource@2@@23@@Z": "?Push@?$EntryQueue@V?$Entry@PEAVBGSDistantObjectBlock@@UCArgs@?$EntryDBTraits@UDBTraits@BGSBtoDB@@V?$EntryDB@UDBTraits@BGSBtoDB@@@BSResource@@@BSResource@@@BSResource@@@BSResource@@QEAAXPEAV?$Entry@PEAVBGSDistantObjectBlock@@UCArgs@?$EntryDBTraits@UDBTraits@BGSBtoDB@@V?$EntryDB@UDBTraits@BGSBtoDB@@@BSResource@@@BSResource@@@2@@Z",
-"?ReleaseEntryAction@EntryDBBaseUtil@BSResource@f4m_1407c96b0@@SA_NPEAUEntryBase@23@@Z": "?ReleaseEntryAction@EntryDBBaseUtil@BSResource@@SA_NPEAUEntryBase@2@@Z",
-"?Request@BGSBtoDB@f4m_1407c96b0@@YA?AW4ErrorCode@BSResource@2@AEAV?$RHandleType@V?$Entry@PEAVBGSDistantObjectBlock@f4m_1407c96b0@@UCArgs@?$EntryDBTraits@UDBTraits@BGSBtoDB@f4m_1407c96b0@@V?$EntryDB@UDBTraits@BGSBtoDB@f4m_1407c96b0@@@BSResource@3@@BSResource@2@@BSResource@f4m_1407c96b0@@V?$EntryDB@UDBTraits@BGSBtoDB@f4m_1407c96b0@@@23@@42@PEAVBGSTerrainNode@2@HFF@Z": "?Request@BGSBtoDB@@YA?AW4ErrorCode@BSResource@@AEAV?$RHandleType@V?$Entry@PEAVBGSDistantObjectBlock@@UCArgs@?$EntryDBTraits@UDBTraits@BGSBtoDB@@V?$EntryDB@UDBTraits@BGSBtoDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BGSBtoDB@@@2@@3@PEAVBGSTerrainNode@@HFF@Z",
-"?RequestObjectExistence@BGSTerrainUpdateManager@f4m_1407c96b0@@AEAA_NPEAVBGSTerrainNode@2@@Z": "?RequestObjectExistence@BGSTerrainUpdateManager@@AEAA_NPEAVBGSTerrainNode@@@Z",
-"?UnloadData@BGSTerrainNode@f4m_1407c96b0@@QEAAXW4CONTENT_TYPE@12@@Z": "?UnloadData@BGSTerrainNode@@QEAAXW4CONTENT_TYPE@1@@Z",
-"?UnloadDataRecurse@BGSTerrainNode@f4m_1407c96b0@@QEAAXW4CONTENT_TYPE@12@@Z": "?UnloadDataRecurse@BGSTerrainNode@@QEAAXW4CONTENT_TYPE@1@@Z",
-"?UpdateInitState@MemoryManager@f4m_1407c96b0@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
 }
 }

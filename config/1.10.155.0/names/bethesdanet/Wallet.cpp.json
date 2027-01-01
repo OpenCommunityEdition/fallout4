@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "??0BalanceRequest@Wallet@VCCS@bnet@f4m_1426112b0@@QEAA@PEBX0000@Z": "??0BalanceRequest@Wallet@VCCS@bnet@@QEAA@AEBVUser@3@AEBVGlobalInfo@3@W4Platform@3@PEBDAEBV?$Callback@V?$UniquePtr@VBalance@Wallet@VCCS@bnet@@@bnet@@VHttpResponseInfo@2@@3@@Z",
 "??0BalanceRequest@Wallet@VCCS@bnet@f4m_1426113c0@@QEAA@PEBX00HAEBUCbBase_142625850@4@@Z": "??0BalanceRequest@Wallet@VCCS@bnet@@QEAA@AEBVUser@3@AEBVGlobalInfo@3@W4Platform@3@W4Id@Currency@23@AEBV?$Callback@V?$UniquePtr@VBalance@Wallet@VCCS@bnet@@@bnet@@VHttpResponseInfo@2@@3@@Z",
 "??0C_142685f00@f4m_1426114d0@@QEAA@_J0H0@Z": "??0PurchaseRequest@Wallet@VCCS@bnet@@QEAA@AEBVUser@3@AEBVGlobalInfo@3@W4Id@Price@23@AEBV?$Callback@V?$UniquePtr@VPurchaseResult@Wallet@VCCS@bnet@@@bnet@@VHttpResponseInfo@2@@3@@Z",

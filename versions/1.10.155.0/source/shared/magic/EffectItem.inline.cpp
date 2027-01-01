@@ -1,0 +1,30 @@
+// The inline functions and templates of headers that the original's compiler wrote out for EffectItem.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) EffectItem;
+class __declspec(dllexport) TESFullName;
+class __declspec(dllexport) TESGlobal;
+class __declspec(dllexport) ActorValueInfo;
+
+#include "bscore/bsstring.h"
+#include "bsmain/setting.h"
+#include "shared/ai/actorvalue.h"
+#include "shared/fileio/tesfile.h"
+#include "shared/formcomponents/tesfullname.h"
+#include "shared/magic/effectitem.h"
+#include "shared/magic/effectitem.local.h"
+#include "shared/misc/xgamesetting.h"
+#include "shared/tesforms/gameplay/tesglobal.h"
+
+template bool TESFile::GetChunkDataStruct<EFFECT_ITEM_PRE_22>(EFFECT_ITEM_PRE_22 &);
+template bool TESFile::GetChunkDataStruct<EffectItemData>(EffectItemData &);
+template BSStringT<char, -1, DynamicMemoryManagementPol>::BSStringT<char, -1, DynamicMemoryManagementPol>();
+template DynamicMemoryManagementPol<char, -1>::DynamicMemoryManagementPol<char, -1>();
+template SettingT<GameSettingCollection>::SettingT(char const *, char const *);
+template BSStringT<char, -1, DynamicMemoryManagementPol>::~BSStringT<char, -1, DynamicMemoryManagementPol>();
+template DynamicMemoryManagementPol<char, -1>::~DynamicMemoryManagementPol<char, -1>();
+template BSStringT<char, -1, DynamicMemoryManagementPol> & BSStringT<char, -1, DynamicMemoryManagementPol>::operator+=(char const *);
+template void BSStringT<char, -1, DynamicMemoryManagementPol>::Init();
+template unsigned __int64 BSStringT<char, -1, DynamicMemoryManagementPol>::QLength() const;
+template int BSStringT<char, -1, DynamicMemoryManagementPol>::SPrintF(char const *, ...);
+template void BSStringT<char, -1, DynamicMemoryManagementPol>::SetChar(unsigned __int64, char const &);
+template int BSStringT<char, -1, DynamicMemoryManagementPol>::VSPrintF(char const *, char *);

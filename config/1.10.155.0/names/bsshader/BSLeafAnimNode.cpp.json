@@ -1,5 +1,5 @@
 {
-"1": {
+"4": {
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?BSFadeNode_ComputeFadeAmount@f4m_1427d3b10@@YAXPEAULeafAnimNodeView@1@PEBULeafAnimBound@1@PEAM@Z": "?ComputeFadeAmount@BSFadeNode@@IEAAMAEBUFadeUpdateData@1@AEAM@Z",
 "?BSFadeNode_CopyMembers@f4m_1427d38b0@@YAXPEAUBSLeafAnimNodeCloneView@1@0AEAVNiCloningProcess@1@@Z": "?CopyMembers@BSFadeNode@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
@@ -14,8 +14,6 @@
 "?BSLeafAnimNode_CreateObject@f4m_1427d39b0@@YAPEAVBSLeafAnimNode@1@XZ": "?CreateObject@BSLeafAnimNode@@SAPEAVNiObject@@XZ",
 "?BSLeafAnimNode_GetAdjustedAmplitude@f4m_1427d3bc0@@YAMPEAUObject_1427d3bc0@1@@Z": "?GetAdjustedAmplitude@BSLeafAnimNode@@QEBAMXZ",
 "?BSLeafAnimNode_IsEqual@f4m_1427d39a0@@YAXXZ": "?IsEqual@BSLeafAnimNode@@UEAA_NPEAVNiObject@@@Z",
-"?BSLeafAnimNode_IsLeafAnimNode@f4m_1427d3ca0@@YAPEAVBSLeafAnimNode@1@PEAV21@@Z": "?IsLeafAnimNode@BSLeafAnimNode@@UEAAPEAV1@XZ",
-"?BSLeafAnimNode_IsLeafAnimNode_2@f4m_1427d3cb0@@YAPEAVBSLeafAnimNode@1@PEAV21@@Z": "?IsLeafAnimNode@BSLeafAnimNode@@UEBAPEBV1@XZ",
 "?BSLeafAnimNode_LinkObject@f4m_1427d3960@@YAXXZ": "?LinkObject@BSLeafAnimNode@@UEAAXAEAVNiStream@@@Z",
 "?BSLeafAnimNode_LoadBinary@f4m_1427d3950@@YAXXZ": "?LoadBinary@BSLeafAnimNode@@UEAAXAEAVNiStream@@@Z",
 "?BSLeafAnimNode_OnVisible@f4m_1427d3b10@@YAXPEAULeafAnimNodeView@1@PEAULeafAnimUpdateData@1@@Z": "?OnVisible@BSLeafAnimNode@@UEAAXAEAVNiCullingProcess@@@Z",
@@ -26,7 +24,6 @@
 "?BSLeafAnimNode_ctor@f4m_1427d3be0@@YAXPEAX@Z": "??0BSLeafAnimNode@@QEAA@XZ",
 "?BSLeafAnimNode_dtor@f4m_1427d3af0@@YAXPEAUDispatchObject1427d3af0@1@@Z": "??1BSLeafAnimNode@@UEAA@XZ",
 "?BSLeafAnimNode_fWindNoise@f4m_1427d3bc0@@3MA": "?fWindNoise@BSLeafAnimNode@@1MA",
-"?BSLeafAnimNode_ms_RTTI@f4m_1427d3c90@@3UNiRTTI@1@B": "?ms_RTTI@BSLeafAnimNode@@2VNiRTTI@@B",
 "?BSLeafAnimNode_ms_RTTI@f4m_142b4ab80@@3UTypeRegistration@1@A": "?ms_RTTI@BSLeafAnimNode@@2VNiRTTI@@B",
 "?CreateClone@f4m_1427d38b0@@YAPEAUBSLeafAnimNodeCloneView@1@PEAU21@AEAVNiCloningProcess@1@@Z": "?CreateClone@BSLeafAnimNode@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
 "?CreateNS_BSLeafAnimNode_Create@f4m_1427d3be0@@YAXXZ": "?Create@CreateNS_BSLeafAnimNode@@YAPEAVNiObject@@XZ",
@@ -41,7 +38,6 @@
 "?DAT_1438cce00@f4m_1427d3be0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_1438cce00@f4m_1427d3c30@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DeleteBSLeafAnimNode@f4m_1427d3c30@@YAPEAXPEAXI@Z": "??_EBSLeafAnimNode@@UEAAPEAXI@Z",
-"?GetRTTI@BSLeafAnimNode@f4m_1427d3c90@@UEBAPEBUNiRTTI@2@XZ": "?GetRTTI@BSLeafAnimNode@@UEBAPEBVNiRTTI@@XZ",
 "?MemoryManager_Allocate@f4m_1427d38b0@@YAPEAXPEAVMemoryManager@1@_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?MemoryManager_Allocate@f4m_1427d39b0@@YAPEAXPEAUMemoryManager@1@_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?MemoryManager_Deallocate@f4m_1427d3c30@@YAXPEAX0_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
@@ -65,19 +61,5 @@
 "DAT_143086328": "??_7BSLeafAnimNode@@6B@",
 "DAT_1438c4fe0": "?fDefaultLeafAmplitudeRef@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
 "DAT_1438c4ff8": "?fDefaultLeafFrequency@@3V?$SettingT@VINISettingCollection@@@@A+0x8"
-},
-"2": {
-"??__EfDefaultLeafAmplitudeRef@f4m_142b4aba0@@YAXXZ": "`dynamic initializer for 'fDefaultLeafAmplitudeRef''",
-"??__EfDefaultLeafFrequency@f4m_142b4ac10@@YAXXZ": "`dynamic initializer for 'fDefaultLeafFrequency''",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?fDefaultLeafAmplitudeRef@f4m_142b4aba0@@3V?$SettingT@VINISettingCollection@@@@A": "?fDefaultLeafAmplitudeRef@@3V?$SettingT@VINISettingCollection@@@@A",
-"?fDefaultLeafFrequency@f4m_142b4ac10@@3V?$SettingT@VINISettingCollection@@@@A": "?fDefaultLeafFrequency@@3V?$SettingT@VINISettingCollection@@@@A"
-},
-"3": {
-"??__FfDefaultLeafAmplitudeRef@f4m_142c08910@@YAXXZ": "`dynamic atexit destructor for 'fDefaultLeafAmplitudeRef''",
-"??__FfDefaultLeafFrequency@f4m_142c08950@@YAXXZ": "`dynamic atexit destructor for 'fDefaultLeafFrequency''",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?fDefaultLeafAmplitudeRef@f4m_142c08910@@3V?$SettingT@VINISettingCollection@@@@A": "?fDefaultLeafAmplitudeRef@@3V?$SettingT@VINISettingCollection@@@@A",
-"?fDefaultLeafFrequency@f4m_142c08950@@3V?$SettingT@VINISettingCollection@@@@A": "?fDefaultLeafFrequency@@3V?$SettingT@VINISettingCollection@@@@A"
 }
 }

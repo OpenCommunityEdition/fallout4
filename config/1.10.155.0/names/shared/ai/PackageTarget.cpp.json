@@ -1,5 +1,14 @@
 {
-"1": {
+"2": {
+"?BSPointerHandleManager_HandleEntries@@3PAVEntry@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@A": "?HandleEntries@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1PAVEntry@1@A",
+"?BSUntypedPointerHandle_hNull@@3IA": "?hNull@?$BSUntypedPointerHandle@$0BF@$04@@2V1@B",
+"?DAT_142c4bb83@@3QBDB": "??_C@_00CNPNBAHC@?$AA@",
+"?DAT_142cfcc10@@3QBDB": "??_C@_02LMMGGCAJ@?3?5?$AA@",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?PackageInterruptTarget_Names@@3PAPEBDA": "?Names@PackageInterruptTarget@@3PAPEBDA",
+"__ImageBase": "_sub_140000000"
+},
+"3": {
 "??$LoadFormID@VTESObjectREFR@f4m_14072a110@@V?$BSUntypedPointerHandle@$0BF@$04@2@@BGSLoadGameBuffer@f4m_14072a110@@QEAA_NAEAV?$BSPointerHandle@VTESObjectREFR@f4m_14072a110@@V?$BSUntypedPointerHandle@$0BF@$04@2@@1@@Z": "??$LoadFormID@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@BGSLoadGameBuffer@@QEAA_NAEAV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@@Z",
 "??$SaveFormID@VTESObjectREFR@f4m_140729fe0@@V?$BSUntypedPointerHandle@$0BF@$04@2@@BGSSaveGameBuffer@f4m_140729fe0@@QEAAXV?$BSPointerHandle@VTESObjectREFR@f4m_140729fe0@@V?$BSUntypedPointerHandle@$0BF@$04@2@@1@I@Z": "??$SaveFormID@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@BGSSaveGameBuffer@@QEAAXV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@I@Z",
 "??0PackageTarget@f4m_140729220@@QEAA@PEAUPACK_TARG_FILE@1@@Z": "??0PackageTarget@@QEAA@PEAUPACK_TARG_FILE@@@Z",
@@ -166,15 +175,6 @@
 "BSUntypedPointerHandle_hNull": "?hNull@?$BSUntypedPointerHandle@$0BF@$04@@2V1@B",
 "DAT_1458cd038": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPathing@@U?$BSTSingletonSDMOpStaticBuffer@VPathing@@@@@@@@CAAEAPEAVPathing@@XZ@4PEAV3@EA",
 "PackageTarget_SetTargReference": "?SetTargReference@PackageTarget@@QEAAXPEAVTESObjectREFR@@@Z",
-"__ImageBase": "_sub_140000000"
-},
-"2": {
-"?BSPointerHandleManager_HandleEntries@@3PAVEntry@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@A": "?HandleEntries@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1PAVEntry@1@A",
-"?BSUntypedPointerHandle_hNull@@3IA": "?hNull@?$BSUntypedPointerHandle@$0BF@$04@@2V1@B",
-"?DAT_142c4bb83@@3QBDB": "??_C@_00CNPNBAHC@?$AA@",
-"?DAT_142cfcc10@@3QBDB": "??_C@_02LMMGGCAJ@?3?5?$AA@",
-"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?PackageInterruptTarget_Names@@3PAPEBDA": "?Names@PackageInterruptTarget@@3PAPEBDA",
 "__ImageBase": "_sub_140000000"
 }
 }

@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?BSGraphics_RenderTargetManager_SetCSTextureDepthStencil@f4m_1428cdbd0@@YAXPEAXIH@Z": "?SetCSTextureDepthStencil@RenderTargetManager@BSGraphics@@QEAAXIH@Z",
 "?BSGraphics_RenderTargetManager_SetCSTextureRenderTarget@f4m_1428cdbd0@@YAXPEAXIH_N@Z": "?SetCSTextureRenderTarget@RenderTargetManager@BSGraphics@@QEAAXIH_N@Z",
 "?BSGraphics_RenderTargetManager_SetVSTextureDepthStencil@f4m_1428cdcb0@@YAXPEAXIH@Z": "?SetVSTextureDepthStencil@RenderTargetManager@BSGraphics@@QEAAXIH@Z",
@@ -35,9 +35,6 @@
 "?ImageSpaceTexture_GetRenderTarget@f4m_1428cda60@@YAHPEAUUnkObject@1@@Z": "?GetRenderTarget@ImageSpaceTexture@@QEBAHXZ",
 "?ImageSpaceTexture_GetStencilBuffer@f4m_1428cda80@@YAHPEAUUnkObject@1@@Z": "?GetStencilBuffer@ImageSpaceTexture@@QEBAHXZ",
 "?ImageSpaceTexture_GetTexture@f4m_1428cda50@@YAPEAXPEAPEAX@Z": "?GetTexture@ImageSpaceTexture@@QEBAPEAVNiTexture@@XZ",
-"?ImageSpaceTexture_QIsDepthBuffer@Signed_1428cdf00@f4m_1428cdf00@@QEAAHXZ": "?QIsDepthBuffer@ImageSpaceTexture@@QEBA_NXZ",
-"?ImageSpaceTexture_QIsStencilBuffer@Signed_1428cdf00@f4m_1428cdf10@@QEAAHXZ": "?QIsStencilBuffer@ImageSpaceTexture@@QEBA_NXZ",
-"?ImageSpaceTexture_QIsTexture@Object_1428cdf20@f4m_1428cdf20@@QEBA_NXZ": "?QIsTexture@ImageSpaceTexture@@QEBA_NXZ",
 "?ImageSpaceTexture_SetCSTextureToDevice@f4m_1428cdbd0@@YAXPEAUImageSpaceTexture@1@I@Z": "?SetCSTextureToDevice@ImageSpaceTexture@@QEAAXI@Z",
 "?ImageSpaceTexture_SetClampMode@f4m_1428cdac0@@YAXPEAUUnkObject@1@H@Z": "?SetClampMode@ImageSpaceTexture@@QEAAXW4TextureAddressMode@BSGraphics@@@Z",
 "?ImageSpaceTexture_SetFilterMode@f4m_1428cdab0@@YAXPEAUUnkObject@1@H@Z": "?SetFilterMode@ImageSpaceTexture@@QEAAXW4TextureFilterMode@BSGraphics@@@Z",

@@ -1,5 +1,10 @@
 {
-"1": {
+"2": {
+"?BSFixedString_op_shift_left@BSFixedString@f4m_1401426b0@@QEAAXPEAD@Z": "??6BSFixedString@@QEAAAEAV0@PEBD@Z",
+"?SetMessageIconTextureName@BGSMessageIcon@f4m_1401426b0@@QEAAXPEAD@Z": "?SetMessageIconTextureName@BGSMessageIcon@@QEAAXPEBD@Z",
+"?etMemContextS@f4m_1401426b0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+},
+"3": {
 "?BGSMessageIcon_ClearDataComponent@BGSMessageIcon@f4m_1401425f0@@QEAAXXZ": "?ClearDataComponent@BGSMessageIcon@@UEAAXXZ",
 "?BGSMessageIcon_CopyComponent@f4m_140142620@@YAXPEAUObject2@1@PEAX@Z": "?CopyComponent@BGSMessageIcon@@UEAAXPEAVBaseFormComponent@@@Z",
 "?BGSMessageIcon_InitializeDataComponent@BGSMessageIcon@f4m_1401425d0@@QEAAXXZ": "?InitializeDataComponent@BGSMessageIcon@@UEAAXXZ",
@@ -51,10 +56,5 @@
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "TESIcon_ctor": "??0TESIcon@@QEAA@XZ",
 "TESTexture_dtor": "??1TESTexture@@UEAA@XZ"
-},
-"2": {
-"?BSFixedString_op_shift_left@BSFixedString@f4m_1401426b0@@QEAAXPEAD@Z": "??6BSFixedString@@QEAAAEAV0@PEBD@Z",
-"?SetMessageIconTextureName@BGSMessageIcon@f4m_1401426b0@@QEAAXPEAD@Z": "?SetMessageIconTextureName@BGSMessageIcon@@QEAAXPEBD@Z",
-"?etMemContextS@f4m_1401426b0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 }
 }

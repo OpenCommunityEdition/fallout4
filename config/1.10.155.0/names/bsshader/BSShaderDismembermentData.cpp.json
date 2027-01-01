@@ -1,15 +1,21 @@
 {
-"1": {
+"2": {
+"??0BSShaderDismembermentExtraData@BSDismember@f4m_14283a3c0@@QEAA@_N@Z": "??0BSShaderDismembermentExtraData@BSDismember@@QEAA@_N@Z",
+"??0NiExtraData@f4m_14283a3c0@@QEAA@XZ": "??0NiExtraData@@QEAA@XZ",
+"??_7BSShaderDismembermentExtraData@BSDismember@f4m_14283a3c0@@6B@": "??_7BSShaderDismembermentExtraData@BSDismember@@6B@",
+"?BSDismember_BSShaderDismembermentExtraData_sTag@f4m_14283a3c0@@3VBSFixedString@@A": "?sTag@BSShaderDismembermentExtraData@BSDismember@@0VBSFixedString@@B",
+"?BSTArrayBase_ctor@f4m_14283a3c0@@YAXPEAUBSTArrayBase@@@Z": "??0BSTArrayBase@@QEAA@XZ",
+"?BSTArrayHeapAllocator_ctor@f4m_14283a3c0@@YAXPEAVBSTArrayHeapAllocator@@@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ",
+"?NiExtraData_SetName@f4m_14283a3c0@@YAXPEAVNiExtraData@1@AEBVBSFixedString@@@Z": "?SetName@NiExtraData@@QEAAXAEBVBSFixedString@@@Z"
+},
+"3": {
 "??$ConstructItems@AEBUBlade@BSDismember@f4m_14283a6d0@@@?$BSTArray@UBlade@BSDismember@f4m_14283a6d0@@VBSTArrayHeapAllocator@@@f4m_14283a6d0@@AEAAXIIAEBUBlade@BSDismember@1@@Z": "??$ConstructItems@AEBUBlade@BSDismember@@@?$BSTArray@UBlade@BSDismember@@VBSTArrayHeapAllocator@@@@AEAAXIIAEBUBlade@BSDismember@@@Z",
-"?AddUninitialized@BSDismember_BladeArray@f4m_14283aac0@@QEAAIXZ": "?AddUninitialized@?$BSTArray@UBlade@BSDismember@@VBSTArrayHeapAllocator@@@@AEAAIXZ",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?BSDismember_BSShaderDismembermentExtraData_AddHitData@f4m_14283a550@@YAXPEAUShaderDismembermentExtraData@1@PEBUBlade@1@@Z": "?AddHitData@BSShaderDismembermentExtraData@BSDismember@@QEAAXAEAUBlade@2@@Z",
 "?BSDismember_BSShaderDismembermentExtraData_ChangeHitBone@f4m_14283a5c0@@YAXPEAUObject_14283a5c0@1@IPEAX@Z": "?ChangeHitBone@BSShaderDismembermentExtraData@BSDismember@@QEAAXIPEAVNiNode@@@Z",
-"?BSDismember_BSShaderDismembermentExtraData_GetRTTI@BGSProcedureRangeExecState@f4m_14283ab40@@QEBAPEBXXZ": "?GetRTTI@BSShaderDismembermentExtraData@BSDismember@@UEBAPEBVNiRTTI@@XZ",
 "?BSDismember_BSShaderDismembermentExtraData_ctor@f4m_14283a430@@YAPEAXPEAUObject@1@PEAX@Z": "??0BSShaderDismembermentExtraData@BSDismember@@QEAA@AEAUBlade@1@@Z",
 "?BSDismember_BSShaderDismembermentExtraData_dtor@ShaderDismembermentExtraData@f4m_14283a4e0@@QEAAXXZ": "??1BSShaderDismembermentExtraData@BSDismember@@UEAA@XZ",
 "?BSDismember_BSShaderDismembermentExtraData_dtor@f4m_14283a9f0@@YAXPEAXH@Z": "??1BSShaderDismembermentExtraData@BSDismember@@UEAA@XZ",
-"?BSDismember_BSShaderDismembermentExtraData_ms_RTTI@f4m_14283ab40@@3DA": "?ms_RTTI@BSShaderDismembermentExtraData@BSDismember@@2VNiRTTI@@B",
 "?BSDismember_BSShaderDismembermentExtraData_ms_RTTI@f4m_142b4bdd0@@3UTypeRegistration@1@A": "?ms_RTTI@BSShaderDismembermentExtraData@BSDismember@@2VNiRTTI@@B",
 "?BSDismember_BSShaderDismembermentExtraData_sTag@f4m_14283a430@@3PAEA": "?sTag@BSShaderDismembermentExtraData@BSDismember@@0VBSFixedString@@B",
 "?BSDismember_BSShaderDismembermentExtraData_sTag@f4m_142b4bdf0@@3VBSFixedString@1@A": "?sTag@BSShaderDismembermentExtraData@BSDismember@@0VBSFixedString@@B",
@@ -23,17 +29,11 @@
 "?BSTArrayBase_AddUninitialized@f4m_14283a430@@YAHPEAX0HH@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?BSTArrayBase_ctor@f4m_14283a430@@YAPEAXPEAX@Z": "??0BSTArrayBase@@QEAA@XZ",
 "?BSTArrayBase_dtor@f4m_14283a4e0@@YAXPEAI@Z": "??1BSTArrayBase@@IEAA@XZ",
-"?BSTArrayBase_dtor@f4m_14283a9a0@@YAXPEAUBSTArrayBase@@@Z": "??1BSTArrayBase@@IEAA@XZ",
 "?BSTArrayHeapAllocator_Deallocate@f4m_14283a4e0@@YAXPEAUPartitionStorage@1@@Z": "?Deallocate@BSTArrayHeapAllocator@@QEAAXXZ",
 "?BSTArrayHeapAllocator_ctor@f4m_14283a430@@YAPEAXPEAX@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ",
 "?BSTArrayHeapAllocator_dtor@f4m_14283a4e0@@YAXPEAUPartitionStorage@1@@Z": "??1BSTArrayHeapAllocator@@IEAA@XZ",
-"?BSTArrayHeapAllocator_dtor@f4m_14283a9a0@@YAXPEAVBSTArrayHeapAllocator@@@Z": "??1BSTArrayHeapAllocator@@IEAA@XZ",
 "?BSTArray_ConstructItems@f4m_14283a430@@YAPEAXPEAUObject2@1@HHPEAX@Z": "??$ConstructItems@AEBUBlade@BSDismember@@@?$BSTArray@UBlade@BSDismember@@VBSTArrayHeapAllocator@@@@AEAAXIIAEBUBlade@BSDismember@@@Z",
 "?BSTArray_ConstructItems@f4m_14283a550@@YAXPEAUBladeArray@1@IIPEBUBlade@1@@Z": "??$ConstructItems@AEBUBlade@BSDismember@@@?$BSTArray@UBlade@BSDismember@@VBSTArrayHeapAllocator@@@@AEAAXIIAEBUBlade@BSDismember@@@Z",
-"?BSTArray_ConstructItems@f4m_14283aa50@@YAXPEAEIIPEBX@Z": "??$ConstructItems@AEBUBlade@BSDismember@@@?$BSTArray@UBlade@BSDismember@@VBSTArrayHeapAllocator@@@@AEAAXIIAEBUBlade@BSDismember@@@Z",
-"?BSTArray_ctor@f4m_14283a830@@YAPEAXPEAX@Z": "??0?$BSTArray@UBlade@BSDismember@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
-"?BSTArray_dtor@BSDismember_BladeArray@f4m_14283a9a0@@QEAAXXZ": "??1?$BSTArray@UBlade@BSDismember@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
-"?Clear@BSDismember_BladeArray@f4m_14283ab00@@QEAAX_N@Z": "?Clear@?$BSTArray@UBlade@BSDismember@@VBSTArrayHeapAllocator@@@@QEAAX_N@Z",
 "?DAT_142c4a948@f4m_14283a430@@3PAEA": "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
 "?DAT_1430978d8@f4m_14283a430@@3PAEA": "??_7BSShaderDismembermentExtraData@BSDismember@@6B@",
 "?DAT_1430978d8@f4m_14283a4e0@@3QBQEBXB": "??_7BSShaderDismembermentExtraData@BSDismember@@6B@",
@@ -43,7 +43,6 @@
 "?DAT_1458d0800@f4m_14283a680@@3PEAEEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@XZ@4PEAV34@EA",
 "?DAT_1458d0800@f4m_14283a6a0@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@XZ@4PEAV34@EA",
 "?InitializeDISFixedString@f4m_142b4bdf0@@YAXXZ": "`dynamic initializer for 'BSDismember::BSShaderDismembermentExtraData::sTag''",
-"?InsertHeapArrayValueOfSizeE0@f4m_14283aa50@@YAIPEAEPEBX@Z": "?Add@?$BSTArray@UBlade@BSDismember@@VBSTArrayHeapAllocator@@@@QEAAIAEBUBlade@BSDismember@@@Z",
 "?MemoryManager_Deallocate@f4m_14283a9f0@@YAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_14283a9f0@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiExtraData_SetName@f4m_14283a430@@YAPEAXPEAX0@Z": "?SetName@NiExtraData@@QEAAXAEBVBSFixedString@@@Z",
@@ -65,14 +64,5 @@
 "?lambda_b4b30a1e_op_call@f4m_14283a680@@YA_NPEAXPEAPEAX@Z": "<lambda_b4b30a1e1b88833644f7016e46c74544>::operator()",
 "BSTArrayBase_ctor": "??0BSTArrayBase@@QEAA@XZ",
 "BSTArrayHeapAllocator_ctor": "??0BSTArrayHeapAllocator@@QEAA@XZ"
-},
-"2": {
-"??0BSShaderDismembermentExtraData@BSDismember@f4m_14283a3c0@@QEAA@_N@Z": "??0BSShaderDismembermentExtraData@BSDismember@@QEAA@_N@Z",
-"??0NiExtraData@f4m_14283a3c0@@QEAA@XZ": "??0NiExtraData@@QEAA@XZ",
-"??_7BSShaderDismembermentExtraData@BSDismember@f4m_14283a3c0@@6B@": "??_7BSShaderDismembermentExtraData@BSDismember@@6B@",
-"?BSDismember_BSShaderDismembermentExtraData_sTag@f4m_14283a3c0@@3VBSFixedString@@A": "?sTag@BSShaderDismembermentExtraData@BSDismember@@0VBSFixedString@@B",
-"?BSTArrayBase_ctor@f4m_14283a3c0@@YAXPEAUBSTArrayBase@@@Z": "??0BSTArrayBase@@QEAA@XZ",
-"?BSTArrayHeapAllocator_ctor@f4m_14283a3c0@@YAXPEAVBSTArrayHeapAllocator@@@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ",
-"?NiExtraData_SetName@f4m_14283a3c0@@YAXPEAVNiExtraData@1@AEBVBSFixedString@@@Z": "?SetName@NiExtraData@@QEAAXAEBVBSFixedString@@@Z"
 }
 }

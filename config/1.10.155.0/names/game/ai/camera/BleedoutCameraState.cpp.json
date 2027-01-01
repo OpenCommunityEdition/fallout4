@@ -1,5 +1,17 @@
 {
-"1": {
+"2": {
+"?Actor_GetEyeLevel@f4m_141242a50@@YAMPEAVLocatedRef@1@@Z": "?GetEyeLevel@Actor@@QEBAMXZ",
+"?BleedoutCameraState_GetTargetPos@f4m_141242a50@@YAXPEAUTargetWatcher@1@PEAVNiPoint3@@@Z": "?GetTargetPos@BleedoutCameraState@@QEBAXAEAVNiPoint3@@@Z",
+"?PlayerCamera_GetCameraTarget@f4m_141242a50@@YA_NPEAUTargetLink@1@AEAV?$NiPointer@VLocatedRef@f4m_141242a50@@@1@@Z": "?GetCameraTarget@PlayerCamera@@QEBA_NAEAV?$NiPointer@VActor@@@@@Z",
+"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+},
+"3": {
+"?ApplyCameraCaster@PlayerCamera@f4m_141242bf0@@QEAA_NAEBVNiPoint3@@AEAV3@AEAPEAVActor@2@PEAV3@@Z": "?ApplyCameraCaster@PlayerCamera@@QEAA_NAEBVNiPoint3@@AEAV2@AEAPEAVActor@@PEAV2@@Z",
+"?GetTargetPos@BleedoutCameraState@f4m_141242bf0@@QEBAXAEAVNiPoint3@@@Z": "?GetTargetPos@BleedoutCameraState@@QEBAXAEAVNiPoint3@@@Z",
+"?NiPoint3_ZERO@f4m_141242bf0@@3VNiPoint3@@A": "?ZERO@NiPoint3@@2V1@B",
+"?UpdateTranslation@BleedoutCameraState@f4m_141242bf0@@AEBA_NAEAVNiPoint3@@AEBVNiMatrix3@2@@Z": "?UpdateTranslation@BleedoutCameraState@@AEBA_NAEAVNiPoint3@@AEBVNiMatrix3@@@Z"
+},
+"4": {
 "?BSAudioManager_QInstance@f4m_141242480@@YAPEAVBSAudioManager@1@XZ": "?QInstance@BSAudioManager@@SAAEAV1@XZ",
 "?BSPointerHandleManager_HandleManagerLock@f4m_142ac2970@@3PAEA": "?HandleManagerLock@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1VBSReadWriteLock@@A",
 "?BSReadWriteLock_ctor@f4m_142ac2970@@YAXPEAX@Z": "??0BSReadWriteLock@@QEAA@XZ",
@@ -13,8 +25,6 @@
 "?BSSoundHandle_Stop@f4m_141242650@@YAXPEAX@Z": "?Stop@BSSoundHandle@@QEAA_NXZ",
 "?Begin@BleedoutCameraState@f4m_141242480@@UEAAXXZ": "?Begin@BleedoutCameraState@@UEAAXXZ",
 "?BleedoutCameraState_UpdateTranslation@BleedoutCameraState@f4m_1412426c0@@QEAA_NAEAVNiPoint3@@AEBUNiMatrix3@2@@Z": "?UpdateTranslation@BleedoutCameraState@@AEBA_NAEAVNiPoint3@@AEBVNiMatrix3@@@Z",
-"?DAT_142c494e8@f4m_142ac29b0@@3MA": "__real@41700000",
-"?DAT_142c9737c@f4m_142ac29f0@@3MA": "__real@42340000",
 "?DAT_1438046a0@f4m_141242480@@3PEBDEB": "?sDeathCameraEffect@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
 "?DAT_1438ccfd0@f4m_141242dd0@@3PEAEEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@XZ@4PEAV34@EA",
 "?DAT_1438ccfd0@f4m_141242ed0@@3_KA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@XZ@4PEAV34@EA",
@@ -31,16 +41,10 @@
 "?DAT_145adaed8@f4m_142ac2b30@@3MA": "vHk2BSScaleSC+0x8",
 "?DAT_145adaee4@f4m_142ac2b00@@3MA": "vBS2HkScaleSC+0x4",
 "?DAT_145adaee8@f4m_142ac2b00@@3MA": "vBS2HkScaleSC+0x8",
-"?DEG_15_f@f4m_142ac29b0@@3MA": "DEG_15",
 "?DEG_15_f@f4m_142ac2a40@@3MA": "DEG_15",
-"?DEG_1_f@f4m_142ac29b0@@3MA": "DEG_1",
-"?DEG_1_f@f4m_142ac29d0@@3MA": "DEG_1",
-"?DEG_1_f@f4m_142ac29f0@@3MA": "DEG_1",
 "?DEG_1_f@f4m_142ac2a60@@3MA": "DEG_1",
 "?DEG_1_f@f4m_142ac2a80@@3MA": "DEG_1",
 "?DEG_45_f@f4m_141242480@@3MA": "DEG_45",
-"?DEG_45_f@f4m_142ac29f0@@3MA": "DEG_45",
-"?DEG_TO_RAD@f4m_142ac29d0@@3MA": "DEG_TO_RAD",
 "?DestroyNiPtrArray_142bee5a0@f4m_142bee5a0@@YAXXZ": "`dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
 "?EmptyIdentifierSC_f@f4m_142ac2a10@@3PAEA": "EmptyIdentifierSC",
 "?End@BleedoutCameraState@f4m_141242650@@UEAAXXZ": "?End@BleedoutCameraState@@UEAAXXZ",
@@ -92,9 +96,6 @@
 "?fMaxAngleToConsiderForwardC_f@f4m_142ac2a40@@3MA": "fMaxAngleToConsiderForwardC",
 "?fSmallAngleS_f@f4m_142ac2a60@@3MA": "fSmallAngleS",
 "?fSmallAngleSpeedS_f@f4m_142ac2a80@@3MA": "fSmallAngleSpeedS",
-"?init_DEG_15@f4m_142ac29b0@@YAXXZ": "`dynamic initializer for 'DEG_15''",
-"?init_DEG_1@f4m_142ac29d0@@YAXXZ": "`dynamic initializer for 'DEG_1''",
-"?init_DEG_45@f4m_142ac29f0@@YAXXZ": "`dynamic initializer for 'DEG_45''",
 "?init_HandleEntries@f4m_142ac2940@@YAHXZ": "`dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
 "?init_HandleManagerLock@f4m_142ac2970@@YAXXZ": "`dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''",
 "?init_MaxKeyValue@f4m_142ac2980@@YAXXZ": "`dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer * __ptr64,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >,16384>::MaxKeyValue''",
@@ -113,21 +114,5 @@
 "?vHk2BSScaleSC_f@f4m_142ac2b30@@3MA": "vHk2BSScaleSC",
 "BSResource_EntryDBBase_ForceLoadEntry_2": "?ForceLoadEntry@?$EntryDBBase@U?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@BSResource@@IEAAXPEAV?$Entry@PEAVBSAnimationDBData@@UCArgs@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@2@@Z",
 "DAT_1458cd038": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPathing@@U?$BSTSingletonSDMOpStaticBuffer@VPathing@@@@@@@@CAAEAPEAVPathing@@XZ@4PEAV3@EA"
-},
-"2": {
-"??__EsDeathCameraEffect@f4m_142ac2aa0@@YAXXZ": "`dynamic initializer for 'sDeathCameraEffect''",
-"??__FsDeathCameraEffect@f4m_142bee630@@YAXXZ": "`dynamic atexit destructor for 'sDeathCameraEffect''",
-"?Actor_GetEyeLevel@f4m_141242a50@@YAMPEAVLocatedRef@1@@Z": "?GetEyeLevel@Actor@@QEBAMXZ",
-"?BleedoutCameraState_GetTargetPos@f4m_141242a50@@YAXPEAUTargetWatcher@1@PEAVNiPoint3@@@Z": "?GetTargetPos@BleedoutCameraState@@QEBAXAEAVNiPoint3@@@Z",
-"?PlayerCamera_GetCameraTarget@f4m_141242a50@@YA_NPEAUTargetLink@1@AEAV?$NiPointer@VLocatedRef@f4m_141242a50@@@1@@Z": "?GetCameraTarget@PlayerCamera@@QEBA_NAEAV?$NiPointer@VActor@@@@@Z",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?sDeathCameraEffect@f4m_142ac2aa0@@3V?$SettingT@VINISettingCollection@@@@A": "?sDeathCameraEffect@@3V?$SettingT@VINISettingCollection@@@@A",
-"?sDeathCameraEffect@f4m_142bee630@@3V?$SettingT@VINISettingCollection@@@@A": "?sDeathCameraEffect@@3V?$SettingT@VINISettingCollection@@@@A"
-},
-"3": {
-"?ApplyCameraCaster@PlayerCamera@f4m_141242bf0@@QEAA_NAEBVNiPoint3@@AEAV3@AEAPEAVActor@2@PEAV3@@Z": "?ApplyCameraCaster@PlayerCamera@@QEAA_NAEBVNiPoint3@@AEAV2@AEAPEAVActor@@PEAV2@@Z",
-"?GetTargetPos@BleedoutCameraState@f4m_141242bf0@@QEBAXAEAVNiPoint3@@@Z": "?GetTargetPos@BleedoutCameraState@@QEBAXAEAVNiPoint3@@@Z",
-"?NiPoint3_ZERO@f4m_141242bf0@@3VNiPoint3@@A": "?ZERO@NiPoint3@@2V1@B",
-"?UpdateTranslation@BleedoutCameraState@f4m_141242bf0@@AEBA_NAEAVNiPoint3@@AEBVNiMatrix3@2@@Z": "?UpdateTranslation@BleedoutCameraState@@AEBA_NAEAVNiPoint3@@AEBVNiMatrix3@@@Z"
 }
 }

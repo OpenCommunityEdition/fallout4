@@ -175,19 +175,3 @@ void BSFlattenedBoneTree::FlattenedBone::Clear()
     iFirstChild = -1;
 }
 }   // namespace f4m_141ba2380
-
-// @f4 0x142aeebb0
-// `dynamic initializer for 'bUseFlattenedBoneTree''   bsflattenedbonetree.cpp:36
-namespace f4m_142aeebc0 {
-// src: PC_PDB_2019 0x142aeebc0: bUseFlattenedBoneTree. One definition, two functions: its dynamic initializer 0x142aeebc0 and its atexit
-// destructor 0x142bfdff0.
-SettingT<INISettingCollection> bUseFlattenedBoneTree("bUseFlattenedBoneTree:Debug", true);
-}   // namespace f4m_142aeebc0
-
-// @f4 0x142bfdfe0
-// `dynamic atexit destructor for 'bUseFlattenedBoneTree''
-namespace f4m_142bfdff0 {
-// src: PC_PDB_2019 0x142aeebc0: bUseFlattenedBoneTree. One definition, two functions: its dynamic initializer 0x142aeebc0 and its atexit
-// destructor 0x142bfdff0.
-SettingT<INISettingCollection> bUseFlattenedBoneTree("bUseFlattenedBoneTree:Debug", true);
-}   // namespace f4m_142bfdff0

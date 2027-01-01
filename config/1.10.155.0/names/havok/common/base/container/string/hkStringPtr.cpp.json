@@ -1,5 +1,12 @@
 {
-"1": {
+"2": {
+"?hkArrayUtil_reserve@f4m_1414b0260@@YA?AUResult@1@PEAUAllocator@1@PEAUArray@1@HH@Z": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
+"?hkContainerHeapAllocator_s_alloc@f4m_1414b0260@@3UAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"?hkStringPtr_op_assign@String@f4m_1414b0260@@QEAAXPEBD@Z": "??4hkStringPtr@@QEAAAEAV0@PEBD@Z",
+"?hkStringPtr_printf@String@f4m_1414b0260@@QEAAXPEBDZZ": "?printf@hkStringPtr@@QEAAXPEBDZZ",
+"?hkString_vsnprintf@f4m_1414b0260@@YAHPEADHPEBD0@Z": "?vsnprintf@hkString@@YAHPEADHPEBDPEAX@Z"
+},
+"3": {
 "?assign@f4m_1414b04c0@@YAXAEAPEBDPEBDH@Z": "assign",
 "?assign_f@f4m_1414b0120@@YAXPEAUObject@1@_KI@Z": "assign",
 "?assign_f@f4m_1414b0150@@YAXPEAX0H@Z": "assign",
@@ -8,20 +15,10 @@
 "?assign_f@f4m_1414b0210@@YAX_K0I@Z": "assign",
 "?assign_f@f4m_1414b03b0@@YAXXZ": "assign",
 "?assign_f@f4m_1414b03c0@@YAXPEAURefPtrSlot@1@PEAXH@Z": "assign",
-"?hkAllocate_f@f4m_1414b0560@@YAXI@Z": "??$hkAllocate@D@@YAPEADHH@Z",
-"?hkArrayBase_reserve@f4m_1414b0720@@YAPEAHPEAUhkArray16@1@PEAHPEAXH@Z": "?_reserve@?$hkArrayBase@D@@QEAA?AUhkResult@@AEAVhkMemoryAllocator@@H@Z",
-"?hkArrayUtil_reserve@f4m_1414b0800@@YAXPEAIPEAXPEAUGrowableBuffer@1@HI@Z": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
-"?hkArray_clearAndDeallocate@f4m_1414b0790@@YAXPEAUhkArray48@1@@Z": "?clearAndDeallocate@?$hkArray@DUhkContainerHeapAllocator@@@@QEAAXXZ",
-"?hkArray_dtor@f4m_1414b05f0@@YAXPEAUhkArray48@1@@Z": "??1?$hkArray@DUhkContainerHeapAllocator@@@@QEAA@XZ",
-"?hkArray_reserve@f4m_1414b0800@@YAPEAIPEAUGrowableBuffer@1@PEAIH@Z": "?reserve@?$hkArray@DUhkContainerHeapAllocator@@@@QEAA?AUhkResult@@H@Z",
-"?hkContainerHeapAllocator_s_alloc@f4m_1414b0800@@3PEAXEA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkInplaceArray_dtor@f4m_1414b0660@@YAXPEAUhkArray48@1@@Z": "??1?$hkInplaceArray@D$0PP@UhkContainerHeapAllocator@@@@QEAA@XZ",
 "?hkMemoryRouter_easyAlloc@f4m_1414b0400@@YAPEAXPEAXH@Z": "?easyAlloc@hkMemoryRouter@@SAPEAXAEAVhkMemoryAllocator@@H@Z",
 "?hkMemoryRouter_easyAlloc@f4m_1414b0450@@YAPEAXPEAXI@Z": "?easyAlloc@hkMemoryRouter@@SAPEAXAEAVhkMemoryAllocator@@H@Z",
-"?hkMemoryRouter_easyAlloc@f4m_1414b0560@@YAXPEAXI@Z": "?easyAlloc@hkMemoryRouter@@SAPEAXAEAVhkMemoryAllocator@@H@Z",
 "?hkMemoryRouter_s_memoryRouter@f4m_1414b0400@@3HA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkMemoryRouter_s_memoryRouter@f4m_1414b0450@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_1414b0560@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkStringPtr_ctor@f4m_1414b0100@@YAPEAUPointer@1@PEAU21@@Z": "??0hkStringPtr@@QEAA@XZ",
 "?hkStringPtr_ctor_2@f4m_1414b0120@@YAPEAUObject@1@PEAU21@_KI@Z": "??0hkStringPtr@@QEAA@PEBD@Z",
 "?hkStringPtr_ctor_3@f4m_1414b0150@@YAPEAUObject_1414b0150@1@PEAU21@PEAXH@Z": "??0hkStringPtr@@QEAA@PEBDH@Z",
@@ -38,7 +35,6 @@
 "?hkString_strLen@f4m_1414b0400@@YAHPEBD@Z": "?strLen@hkString@@YAHPEBD@Z",
 "?hkString_strLen@f4m_1414b0450@@YAHPEAX@Z": "?strLen@hkString@@YAHPEBD@Z",
 "?hkString_strNcpy@f4m_1414b0450@@YAXPEAX0H@Z": "?strNcpy@hkString@@YAXPEADPEBDH@Z",
-"?releaseHandle@f4m_1414b06c0@@YAXPEAUReleaseHandle@1@PEAUReleaseAllocator@1@@Z": "?_clearAndDeallocate@?$hkArrayBase@D@@QEAAXAEAVhkMemoryAllocator@@@Z",
 "?strDup@f4m_1414b0400@@YAPEADPEBD@Z": "strDup",
 "?strDup@f4m_1414b04c0@@YAPEADPEBD@Z": "strDup",
 "?strNdup_f@f4m_1414b0450@@YAPEADPEAXH@Z": "strNdup",
@@ -46,12 +42,5 @@
 "assign_f": "assign",
 "hkArrayUtil_reserve": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
 "hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
-},
-"2": {
-"?hkArrayUtil_reserve@f4m_1414b0260@@YA?AUResult@1@PEAUAllocator@1@PEAUArray@1@HH@Z": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
-"?hkContainerHeapAllocator_s_alloc@f4m_1414b0260@@3UAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkStringPtr_op_assign@String@f4m_1414b0260@@QEAAXPEBD@Z": "??4hkStringPtr@@QEAAAEAV0@PEBD@Z",
-"?hkStringPtr_printf@String@f4m_1414b0260@@QEAAXPEBDZZ": "?printf@hkStringPtr@@QEAAXPEBDZZ",
-"?hkString_vsnprintf@f4m_1414b0260@@YAHPEADHPEBD0@Z": "?vsnprintf@hkString@@YAHPEADHPEBDPEAX@Z"
 }
 }

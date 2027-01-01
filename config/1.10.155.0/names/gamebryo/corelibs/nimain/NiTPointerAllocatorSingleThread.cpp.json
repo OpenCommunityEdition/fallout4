@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?BSPointerAllocatorSingleThread_SDMShutdown@f4m_141bd8410@@YAXXZ": "?_SDMShutdown@BSPointerAllocatorSingleThread@@SAXXZ",
 "?BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc@f4m_141bd86b0@@YAHPEAUObject@1@0@Z": "?ExternalAlloc@?$ExternalAllocHelper@UBSPointerAllocatorPageAllocatorSingleThread@?A0xc4017b68@@@BSSmallBlockAllocatorUtil@@QEAAPEAXAEAUPool@2@@Z",
 "?BSSmallBlockAllocatorUtil_Pool_AddPageExternal@f4m_141bd86b0@@YAPEAXPEAX0@Z": "?AddPageExternal@Pool@BSSmallBlockAllocatorUtil@@QEAAXPEAUBlockPage@2@@Z",

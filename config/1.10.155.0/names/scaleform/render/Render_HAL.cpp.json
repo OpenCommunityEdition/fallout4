@@ -1,5 +1,77 @@
 {
-"1": {
+"2": {
+"??0String@Scaleform@f4m_142332c80@@QEAA@PEBD@Z": "??0String@Scaleform@@QEAA@PEBD@Z",
+"??0String@Scaleform@f4m_142332d70@@QEAA@PEBD@Z": "??0String@Scaleform@@QEAA@PEBD@Z",
+"??0String@Scaleform@f4m_142332e50@@QEAA@PEBD@Z": "??0String@Scaleform@@QEAA@PEBD@Z",
+"?EndFrame@HAL@Render@Scaleform@f4m_142332c80@@UEAAXXZ": "?EndFrame@HAL@Render@Scaleform@@UEAAXXZ",
+"?EndMaskSubmit@HAL@Render@Scaleform@f4m_142332d70@@UEAAXXZ": "?EndMaskSubmit@HAL@Render@Scaleform@@UEAAXXZ",
+"?EndScene@HAL@Render@Scaleform@f4m_142332e50@@UEAA_NXZ": "?EndScene@HAL@Render@Scaleform@@UEAA_NXZ",
+"?Scaleform_Memory_pGlobalHeap@Scaleform@f4m_142332d70@@3PEAVMemoryHeap@12@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
+"?Scaleform_Memory_pGlobalHeap@Scaleform@f4m_142332e50@@3PEAVMemoryHeap@12@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
+"Scaleform_Memory_pGlobalHeap": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA"
+},
+"3": {
+"?GetStereoProj@StereoImplBase@Render@Scaleform@f4m_142333110@@UEBAXAEBV?$Matrix4x4@M@234@MPEAV5234@1M@Z": "?GetStereoProj@StereoImplBase@Render@Scaleform@@UEBAXAEBV?$Matrix4x4@M@23@MPEAV423@1M@Z",
+"?MultiplyMatrix@?$Matrix4x4@M@Render@Scaleform@f4m_142333110@@QEAAXAEBV1234@0@Z": "?MultiplyMatrix@?$Matrix4x4@M@Render@Scaleform@@QEAAXAEBV123@0@Z",
+"?MultiplyMatrix@?$Matrix4x4@M@Render@Scaleform@f4m_142336420@@QEAAXAEBV1234@0@Z": "?MultiplyMatrix@?$Matrix4x4@M@Render@Scaleform@@QEAAXAEBV123@0@Z",
+"?MultiplyMatrix@?$Matrix4x4@M@Render@Scaleform@f4m_142336420@@QEAAXAEBV1234@AEBV?$Matrix3x4@M@234@@Z": "?MultiplyMatrix@?$Matrix4x4@M@Render@Scaleform@@QEAAXAEBV123@AEBV?$Matrix3x4@M@23@@Z",
+"?MultiplyMatrix@?$Matrix4x4@M@Render@Scaleform@f4m_142336420@@QEAAXAEBV?$Matrix2x4@M@234@AEBV1234@@Z": "?MultiplyMatrix@?$Matrix4x4@M@Render@Scaleform@@QEAAXAEBV?$Matrix2x4@M@23@AEBV123@@Z",
+"?Render_Matrix4x4_Identity@?$Matrix4x4@M@Render@Scaleform@f4m_142336420@@2V1234@A": "?Identity@?$Matrix4x4@M@Render@Scaleform@@2V123@A",
+"?SetToAppend@?$Matrix2x4@M@Render@Scaleform@f4m_142336060@@QEAAXAEBV1234@0@Z": "?SetToAppend@?$Matrix2x4@M@Render@Scaleform@@QEAAXAEBV123@0@Z",
+"?drawMaskClearRectangles@HAL@Render@Scaleform@f4m_142336060@@MEAAXPEBVHMatrix@MatrixPoolImpl@234@_K@Z": "?drawMaskClearRectangles@HAL@Render@Scaleform@@MEAAXPEBVHMatrix@MatrixPoolImpl@23@_K@Z",
+"?recalculateUVPOC@MatrixState@Render@Scaleform@f4m_142336420@@MEBAXXZ": "?recalculateUVPOC@MatrixState@Render@Scaleform@@MEBAXXZ",
+"?updateStereoProjection@MatrixState@Render@Scaleform@f4m_142336420@@IEBAAEBV?$Matrix4x4@M@234@M@Z": "?updateStereoProjection@MatrixState@Render@Scaleform@@IEBAAEBV?$Matrix4x4@M@23@M@Z",
+"DAT_143872fd4": "?MatrixElementSizeTable@HMatrixConstants@MatrixPoolImpl@Render@Scaleform@@2PAUElementsInfo@1234@A+0x4"
+},
+"4": {
+"??$GetClippedRect@H@Viewport@Render@Scaleform@f4m_142335e50@@QEBA_NPEAV?$Rect@H@123@_N@Z": "??$GetClippedRect@H@Viewport@Render@Scaleform@@QEBA_NPEAV?$Rect@H@12@_N@Z",
+"??0String@Scaleform@f4m_1423342d0@@QEAA@PEBD@Z": "??0String@Scaleform@@QEAA@PEBD@Z",
+"??0String@Scaleform@f4m_142335e50@@QEAA@PEBD@Z": "??0String@Scaleform@@QEAA@PEBD@Z",
+"?AddRef@RefCountImpl@Scaleform@f4m_1423342d0@@QEAAXXZ": "?AddRef@RefCountImpl@Scaleform@@QEAAXXZ",
+"?DAT_143872fd4@MatrixPoolImpl@Render@Scaleform@f4m_1423342d0@@3QBUElementsInfo@1234@B": "?MatrixElementSizeTable@HMatrixConstants@MatrixPoolImpl@Render@Scaleform@@2PAUElementsInfo@1234@A+0x4",
+"?PushFilters@HAL@Render@Scaleform@f4m_1423342d0@@QEAAXPEAVFilterPrimitive@234@@Z": "?PushFilters@HAL@Render@Scaleform@@UEAAXPEAVFilterPrimitive@23@@Z",
+"?Release@RefCountImpl@Scaleform@f4m_1423342d0@@QEAAXXZ": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
+"?ResizeNoConstruct@?$ArrayDataBase@UFilterStackEntry@HAL@Render@Scaleform@f4m_1423342d0@@U?$AllocatorLH@UFilterStackEntry@HAL@Render@Scaleform@f4m_1423342d0@@$01@45@U?$ArrayConstPolicy@$0A@$07$00@45@@Scaleform@f4m_1423342d0@@QEAAXPEBX_K@Z": "?ResizeNoConstruct@?$ArrayDataBase@UFilterStackEntry@HAL@Render@Scaleform@@U?$AllocatorLH@UFilterStackEntry@HAL@Render@Scaleform@@$01@4@U?$ArrayConstPolicy@$0A@$07$00@4@@Scaleform@@QEAAXPEBX_K@Z",
+"?Scaleform_Memory_pGlobalHeap@Scaleform@f4m_1423342d0@@3PEAVMemoryHeap@12@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
+"?applyBlendMode@HAL@Render@Scaleform@f4m_1423342d0@@QEAAXW4BlendMode@234@_N1@Z": "?applyBlendMode@HAL@Render@Scaleform@@QEAAXW4BlendMode@23@_N1@Z",
+"?applyBlendMode@HAL@Render@Scaleform@f4m_142335e50@@QEAAXW4BlendMode@234@_N1@Z": "?applyBlendMode@HAL@Render@Scaleform@@QEAAXW4BlendMode@23@_N1@Z",
+"?beginDisplay@HAL@Render@Scaleform@f4m_142335e50@@UEAAXPEAVBeginDisplayData@234@@Z": "?beginDisplay@HAL@Render@Scaleform@@UEAAXPEAVBeginDisplayData@23@@Z"
+},
+"5": {
+"?AddRef@RefCountVImpl@Scaleform@@QEAAXXZ": "?AddRef@RefCountImpl@Scaleform@@QEAAXXZ",
+"?Release@RefCountVImpl@Scaleform@@QEAAXXZ": "?Release@RefCountImpl@Scaleform@@QEAAXXZ"
+},
+"6": {
+"??0String@Scaleform@f4m_1423337f0@@QEAA@PEBD@Z": "??0String@Scaleform@@QEAA@PEBD@Z",
+"?AddRef@RefCountVImpl@Scaleform@f4m_1423337f0@@QEAAXXZ": "?AddRef@RefCountImpl@Scaleform@@QEAAXXZ",
+"?Pop@?$ArrayBase@U?$ArrayData@UFilterStackEntry@HAL@Render@Scaleform@f4m_1423337f0@@U?$AllocatorLH@UFilterStackEntry@HAL@Render@Scaleform@f4m_1423337f0@@$01@45@U?$ArrayConstPolicy@$0A@$07$00@45@@Scaleform@f4m_1423337f0@@@Scaleform@f4m_1423337f0@@QEAA?AUFilterStackEntry@HAL@Render@23@XZ": "?Pop@?$ArrayBase@U?$ArrayData@UFilterStackEntry@HAL@Render@Scaleform@@U?$AllocatorLH@UFilterStackEntry@HAL@Render@Scaleform@@$01@4@U?$ArrayConstPolicy@$0A@$07$00@4@@Scaleform@@@Scaleform@@QEAA?AUFilterStackEntry@HAL@Render@2@XZ",
+"?PopFilters@HAL@Render@Scaleform@f4m_1423337f0@@UEAAXXZ": "?PopFilters@HAL@Render@Scaleform@@UEAAXXZ",
+"?Release@RefCountVImpl@Scaleform@f4m_1423337f0@@QEAAXXZ": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
+"?Scaleform_Memory_pGlobalHeap@Scaleform@f4m_1423337f0@@3PEAVMemoryHeap@12@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA"
+},
+"7": {
+"??0String@Scaleform@f4m_1423339f0@@QEAA@AEBV012@@Z": "??0String@Scaleform@@QEAA@AEBV01@@Z",
+"??0String@Scaleform@f4m_1423339f0@@QEAA@PEBD@Z": "??0String@Scaleform@@QEAA@PEBD@Z",
+"?PopMask@HAL@Render@Scaleform@f4m_1423339f0@@UEAAXXZ": "?PopMask@HAL@Render@Scaleform@@UEAAXXZ",
+"?Scaleform_Memory_pGlobalHeap@Scaleform@f4m_1423339f0@@3PEAVMemoryHeap@12@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA"
+},
+"8": {
+"?AddRef@RefCountVImpl@Scaleform@f4m_1423341b0@@QEAAXXZ": "?AddRef@RefCountImpl@Scaleform@@QEAAXXZ",
+"?PushBlendMode@HAL@Render@Scaleform@f4m_1423341b0@@UEAAXPEAVBlendPrimitive@234@@Z": "?PushBlendMode@HAL@Render@Scaleform@@UEAAXPEAVBlendPrimitive@23@@Z",
+"?Release@RefCountVImpl@Scaleform@f4m_1423341b0@@QEAAXXZ": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
+"?ResizeNoConstruct@?$ArrayDataBase@UBlendStackEntry@HAL@Render@Scaleform@f4m_1423341b0@@U?$AllocatorLH@UBlendStackEntry@HAL@Render@Scaleform@f4m_1423341b0@@$01@45@U?$ArrayConstPolicy@$0A@$07$00@45@@Scaleform@f4m_1423341b0@@QEAAXPEBX_K@Z": "?ResizeNoConstruct@?$ArrayDataBase@UBlendStackEntry@HAL@Render@Scaleform@@U?$AllocatorLH@UBlendStackEntry@HAL@Render@Scaleform@@$01@4@U?$ArrayConstPolicy@$0A@$07$00@4@@Scaleform@@QEAAXPEBX_K@Z",
+"?applyBlendMode@HAL@Render@Scaleform@f4m_1423341b0@@QEAAXW4BlendMode@234@_N1@Z": "?applyBlendMode@HAL@Render@Scaleform@@QEAAXW4BlendMode@23@_N1@Z"
+},
+"9": {
+"??0String@Scaleform@f4m_142334630@@QEAA@PEBD@Z": "??0String@Scaleform@@QEAA@PEBD@Z",
+"?PushMask_BeginSubmit@HAL@Render@Scaleform@f4m_142334630@@UEAAXPEAVMaskPrimitive@234@@Z": "?PushMask_BeginSubmit@HAL@Render@Scaleform@@UEAAXPEAVMaskPrimitive@23@@Z",
+"?Resize@?$ArrayData@UMaskStackEntry@HAL@Render@Scaleform@f4m_142334630@@U?$AllocatorLH@UMaskStackEntry@HAL@Render@Scaleform@f4m_142334630@@$01@45@U?$ArrayConstPolicy@$0A@$07$00@45@@Scaleform@f4m_142334630@@QEAAX_K@Z": "?Resize@?$ArrayData@UMaskStackEntry@HAL@Render@Scaleform@@U?$AllocatorLH@UMaskStackEntry@HAL@Render@Scaleform@@$01@4@U?$ArrayConstPolicy@$0A@$07$00@4@@Scaleform@@QEAAX_K@Z",
+"?Scaleform_RefCountImpl_AddRef@Scaleform@f4m_142334630@@YAXPEAX@Z": "?AddRef@RefCountImpl@Scaleform@@QEAAXXZ",
+"?Scaleform_RefCountImpl_Release@Scaleform@f4m_142334630@@YAXPEAX@Z": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
+"?warned@f4m_142334630@@3_NA": "warned",
+"?warned_2@f4m_142334630@@3_NA": "warned"
+},
+"10": {
 "??0HAL@Render@Scaleform@f4m_142330420@@QEAA@PEAVThreadCommandQueue@123@@Z": "??0HAL@Render@Scaleform@@QEAA@PEAVThreadCommandQueue@12@@Z",
 "??0MatrixState@Render@Scaleform@f4m_1423306f0@@QEAA@PEAVHAL@123@@Z": "??0MatrixState@Render@Scaleform@@QEAA@PEAVHAL@12@@Z",
 "??0MatrixState@Render@Scaleform@f4m_142330a60@@QEAA@XZ": "??0MatrixState@Render@Scaleform@@QEAA@XZ",
@@ -290,77 +362,5 @@
 "Scaleform_Render_op_times_2": "??DRender@Scaleform@@YA?BV?$Matrix2x4@M@01@AEBV201@0@Z",
 "__ImageBase": "_sub_140000000",
 "memset_f": "memset"
-},
-"2": {
-"??0String@Scaleform@f4m_142332c80@@QEAA@PEBD@Z": "??0String@Scaleform@@QEAA@PEBD@Z",
-"??0String@Scaleform@f4m_142332d70@@QEAA@PEBD@Z": "??0String@Scaleform@@QEAA@PEBD@Z",
-"??0String@Scaleform@f4m_142332e50@@QEAA@PEBD@Z": "??0String@Scaleform@@QEAA@PEBD@Z",
-"?EndFrame@HAL@Render@Scaleform@f4m_142332c80@@UEAAXXZ": "?EndFrame@HAL@Render@Scaleform@@UEAAXXZ",
-"?EndMaskSubmit@HAL@Render@Scaleform@f4m_142332d70@@UEAAXXZ": "?EndMaskSubmit@HAL@Render@Scaleform@@UEAAXXZ",
-"?EndScene@HAL@Render@Scaleform@f4m_142332e50@@UEAA_NXZ": "?EndScene@HAL@Render@Scaleform@@UEAA_NXZ",
-"?Scaleform_Memory_pGlobalHeap@Scaleform@f4m_142332d70@@3PEAVMemoryHeap@12@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"?Scaleform_Memory_pGlobalHeap@Scaleform@f4m_142332e50@@3PEAVMemoryHeap@12@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"Scaleform_Memory_pGlobalHeap": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA"
-},
-"3": {
-"?GetStereoProj@StereoImplBase@Render@Scaleform@f4m_142333110@@UEBAXAEBV?$Matrix4x4@M@234@MPEAV5234@1M@Z": "?GetStereoProj@StereoImplBase@Render@Scaleform@@UEBAXAEBV?$Matrix4x4@M@23@MPEAV423@1M@Z",
-"?MultiplyMatrix@?$Matrix4x4@M@Render@Scaleform@f4m_142333110@@QEAAXAEBV1234@0@Z": "?MultiplyMatrix@?$Matrix4x4@M@Render@Scaleform@@QEAAXAEBV123@0@Z",
-"?MultiplyMatrix@?$Matrix4x4@M@Render@Scaleform@f4m_142336420@@QEAAXAEBV1234@0@Z": "?MultiplyMatrix@?$Matrix4x4@M@Render@Scaleform@@QEAAXAEBV123@0@Z",
-"?MultiplyMatrix@?$Matrix4x4@M@Render@Scaleform@f4m_142336420@@QEAAXAEBV1234@AEBV?$Matrix3x4@M@234@@Z": "?MultiplyMatrix@?$Matrix4x4@M@Render@Scaleform@@QEAAXAEBV123@AEBV?$Matrix3x4@M@23@@Z",
-"?MultiplyMatrix@?$Matrix4x4@M@Render@Scaleform@f4m_142336420@@QEAAXAEBV?$Matrix2x4@M@234@AEBV1234@@Z": "?MultiplyMatrix@?$Matrix4x4@M@Render@Scaleform@@QEAAXAEBV?$Matrix2x4@M@23@AEBV123@@Z",
-"?Render_Matrix4x4_Identity@?$Matrix4x4@M@Render@Scaleform@f4m_142336420@@2V1234@A": "?Identity@?$Matrix4x4@M@Render@Scaleform@@2V123@A",
-"?SetToAppend@?$Matrix2x4@M@Render@Scaleform@f4m_142336060@@QEAAXAEBV1234@0@Z": "?SetToAppend@?$Matrix2x4@M@Render@Scaleform@@QEAAXAEBV123@0@Z",
-"?drawMaskClearRectangles@HAL@Render@Scaleform@f4m_142336060@@MEAAXPEBVHMatrix@MatrixPoolImpl@234@_K@Z": "?drawMaskClearRectangles@HAL@Render@Scaleform@@MEAAXPEBVHMatrix@MatrixPoolImpl@23@_K@Z",
-"?recalculateUVPOC@MatrixState@Render@Scaleform@f4m_142336420@@MEBAXXZ": "?recalculateUVPOC@MatrixState@Render@Scaleform@@MEBAXXZ",
-"?updateStereoProjection@MatrixState@Render@Scaleform@f4m_142336420@@IEBAAEBV?$Matrix4x4@M@234@M@Z": "?updateStereoProjection@MatrixState@Render@Scaleform@@IEBAAEBV?$Matrix4x4@M@23@M@Z",
-"DAT_143872fd4": "?MatrixElementSizeTable@HMatrixConstants@MatrixPoolImpl@Render@Scaleform@@2PAUElementsInfo@1234@A+0x4"
-},
-"4": {
-"??$GetClippedRect@H@Viewport@Render@Scaleform@f4m_142335e50@@QEBA_NPEAV?$Rect@H@123@_N@Z": "??$GetClippedRect@H@Viewport@Render@Scaleform@@QEBA_NPEAV?$Rect@H@12@_N@Z",
-"??0String@Scaleform@f4m_1423342d0@@QEAA@PEBD@Z": "??0String@Scaleform@@QEAA@PEBD@Z",
-"??0String@Scaleform@f4m_142335e50@@QEAA@PEBD@Z": "??0String@Scaleform@@QEAA@PEBD@Z",
-"?AddRef@RefCountImpl@Scaleform@f4m_1423342d0@@QEAAXXZ": "?AddRef@RefCountImpl@Scaleform@@QEAAXXZ",
-"?DAT_143872fd4@MatrixPoolImpl@Render@Scaleform@f4m_1423342d0@@3QBUElementsInfo@1234@B": "?MatrixElementSizeTable@HMatrixConstants@MatrixPoolImpl@Render@Scaleform@@2PAUElementsInfo@1234@A+0x4",
-"?PushFilters@HAL@Render@Scaleform@f4m_1423342d0@@QEAAXPEAVFilterPrimitive@234@@Z": "?PushFilters@HAL@Render@Scaleform@@UEAAXPEAVFilterPrimitive@23@@Z",
-"?Release@RefCountImpl@Scaleform@f4m_1423342d0@@QEAAXXZ": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
-"?ResizeNoConstruct@?$ArrayDataBase@UFilterStackEntry@HAL@Render@Scaleform@f4m_1423342d0@@U?$AllocatorLH@UFilterStackEntry@HAL@Render@Scaleform@f4m_1423342d0@@$01@45@U?$ArrayConstPolicy@$0A@$07$00@45@@Scaleform@f4m_1423342d0@@QEAAXPEBX_K@Z": "?ResizeNoConstruct@?$ArrayDataBase@UFilterStackEntry@HAL@Render@Scaleform@@U?$AllocatorLH@UFilterStackEntry@HAL@Render@Scaleform@@$01@4@U?$ArrayConstPolicy@$0A@$07$00@4@@Scaleform@@QEAAXPEBX_K@Z",
-"?Scaleform_Memory_pGlobalHeap@Scaleform@f4m_1423342d0@@3PEAVMemoryHeap@12@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"?applyBlendMode@HAL@Render@Scaleform@f4m_1423342d0@@QEAAXW4BlendMode@234@_N1@Z": "?applyBlendMode@HAL@Render@Scaleform@@QEAAXW4BlendMode@23@_N1@Z",
-"?applyBlendMode@HAL@Render@Scaleform@f4m_142335e50@@QEAAXW4BlendMode@234@_N1@Z": "?applyBlendMode@HAL@Render@Scaleform@@QEAAXW4BlendMode@23@_N1@Z",
-"?beginDisplay@HAL@Render@Scaleform@f4m_142335e50@@UEAAXPEAVBeginDisplayData@234@@Z": "?beginDisplay@HAL@Render@Scaleform@@UEAAXPEAVBeginDisplayData@23@@Z"
-},
-"5": {
-"?AddRef@RefCountVImpl@Scaleform@@QEAAXXZ": "?AddRef@RefCountImpl@Scaleform@@QEAAXXZ",
-"?Release@RefCountVImpl@Scaleform@@QEAAXXZ": "?Release@RefCountImpl@Scaleform@@QEAAXXZ"
-},
-"6": {
-"??0String@Scaleform@f4m_1423337f0@@QEAA@PEBD@Z": "??0String@Scaleform@@QEAA@PEBD@Z",
-"?AddRef@RefCountVImpl@Scaleform@f4m_1423337f0@@QEAAXXZ": "?AddRef@RefCountImpl@Scaleform@@QEAAXXZ",
-"?Pop@?$ArrayBase@U?$ArrayData@UFilterStackEntry@HAL@Render@Scaleform@f4m_1423337f0@@U?$AllocatorLH@UFilterStackEntry@HAL@Render@Scaleform@f4m_1423337f0@@$01@45@U?$ArrayConstPolicy@$0A@$07$00@45@@Scaleform@f4m_1423337f0@@@Scaleform@f4m_1423337f0@@QEAA?AUFilterStackEntry@HAL@Render@23@XZ": "?Pop@?$ArrayBase@U?$ArrayData@UFilterStackEntry@HAL@Render@Scaleform@@U?$AllocatorLH@UFilterStackEntry@HAL@Render@Scaleform@@$01@4@U?$ArrayConstPolicy@$0A@$07$00@4@@Scaleform@@@Scaleform@@QEAA?AUFilterStackEntry@HAL@Render@2@XZ",
-"?PopFilters@HAL@Render@Scaleform@f4m_1423337f0@@UEAAXXZ": "?PopFilters@HAL@Render@Scaleform@@UEAAXXZ",
-"?Release@RefCountVImpl@Scaleform@f4m_1423337f0@@QEAAXXZ": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
-"?Scaleform_Memory_pGlobalHeap@Scaleform@f4m_1423337f0@@3PEAVMemoryHeap@12@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA"
-},
-"7": {
-"??0String@Scaleform@f4m_1423339f0@@QEAA@AEBV012@@Z": "??0String@Scaleform@@QEAA@AEBV01@@Z",
-"??0String@Scaleform@f4m_1423339f0@@QEAA@PEBD@Z": "??0String@Scaleform@@QEAA@PEBD@Z",
-"?PopMask@HAL@Render@Scaleform@f4m_1423339f0@@UEAAXXZ": "?PopMask@HAL@Render@Scaleform@@UEAAXXZ",
-"?Scaleform_Memory_pGlobalHeap@Scaleform@f4m_1423339f0@@3PEAVMemoryHeap@12@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA"
-},
-"8": {
-"?AddRef@RefCountVImpl@Scaleform@f4m_1423341b0@@QEAAXXZ": "?AddRef@RefCountImpl@Scaleform@@QEAAXXZ",
-"?PushBlendMode@HAL@Render@Scaleform@f4m_1423341b0@@UEAAXPEAVBlendPrimitive@234@@Z": "?PushBlendMode@HAL@Render@Scaleform@@UEAAXPEAVBlendPrimitive@23@@Z",
-"?Release@RefCountVImpl@Scaleform@f4m_1423341b0@@QEAAXXZ": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
-"?ResizeNoConstruct@?$ArrayDataBase@UBlendStackEntry@HAL@Render@Scaleform@f4m_1423341b0@@U?$AllocatorLH@UBlendStackEntry@HAL@Render@Scaleform@f4m_1423341b0@@$01@45@U?$ArrayConstPolicy@$0A@$07$00@45@@Scaleform@f4m_1423341b0@@QEAAXPEBX_K@Z": "?ResizeNoConstruct@?$ArrayDataBase@UBlendStackEntry@HAL@Render@Scaleform@@U?$AllocatorLH@UBlendStackEntry@HAL@Render@Scaleform@@$01@4@U?$ArrayConstPolicy@$0A@$07$00@4@@Scaleform@@QEAAXPEBX_K@Z",
-"?applyBlendMode@HAL@Render@Scaleform@f4m_1423341b0@@QEAAXW4BlendMode@234@_N1@Z": "?applyBlendMode@HAL@Render@Scaleform@@QEAAXW4BlendMode@23@_N1@Z"
-},
-"9": {
-"??0String@Scaleform@f4m_142334630@@QEAA@PEBD@Z": "??0String@Scaleform@@QEAA@PEBD@Z",
-"?PushMask_BeginSubmit@HAL@Render@Scaleform@f4m_142334630@@UEAAXPEAVMaskPrimitive@234@@Z": "?PushMask_BeginSubmit@HAL@Render@Scaleform@@UEAAXPEAVMaskPrimitive@23@@Z",
-"?Resize@?$ArrayData@UMaskStackEntry@HAL@Render@Scaleform@f4m_142334630@@U?$AllocatorLH@UMaskStackEntry@HAL@Render@Scaleform@f4m_142334630@@$01@45@U?$ArrayConstPolicy@$0A@$07$00@45@@Scaleform@f4m_142334630@@QEAAX_K@Z": "?Resize@?$ArrayData@UMaskStackEntry@HAL@Render@Scaleform@@U?$AllocatorLH@UMaskStackEntry@HAL@Render@Scaleform@@$01@4@U?$ArrayConstPolicy@$0A@$07$00@4@@Scaleform@@QEAAX_K@Z",
-"?Scaleform_RefCountImpl_AddRef@Scaleform@f4m_142334630@@YAXPEAX@Z": "?AddRef@RefCountImpl@Scaleform@@QEAAXXZ",
-"?Scaleform_RefCountImpl_Release@Scaleform@f4m_142334630@@YAXPEAX@Z": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
-"?warned@f4m_142334630@@3_NA": "warned",
-"?warned_2@f4m_142334630@@3_NA": "warned"
 }
 }

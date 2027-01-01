@@ -65,25 +65,3 @@ end:
     ;
 }
 }   // namespace f4m_1409b9dd0
-
-// @f4 0x1409bbb80
-// AITimer::IsForced   aitimer.h:49
-namespace f4m_1409bbb90 {
-// src: reasoned name. The fields this function touches.
-struct Record_1409bbb90 {
-    char unk0[0x4];
-    float value;  // 4
-};
-
-extern float DAT_142c4b1f4;  // the lower bound
-
-// src: reasoned name. Whether the value lies between DAT_142c4b1f4 and 0.
-bool AITimer_IsForced(const Record_1409bbb90* record)
-{
-    float value = record->value;
-    if (value > DAT_142c4b1f4 && value < 0.0f) {
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_1409bbb90

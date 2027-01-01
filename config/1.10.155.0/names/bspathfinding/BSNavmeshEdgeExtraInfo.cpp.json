@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?BSNavmeshEdgeExtraInfo_FixupNumericID@f4m_14255b0f0@@YAXPEAUObject@1@@Z": "?FixupNumericID@BSNavmeshEdgeExtraInfo@@QEAAXAEAVBSPathingNumericIDVisitor@@@Z",
 "?BSNavmeshEdgeExtraInfo_Read@f4m_14255b0a0@@YAXPEAIPEAUStream_14255b0a0@1@@Z": "?Read@BSNavmeshEdgeExtraInfo@@QEAAXAEAVBSPathingStreamRead@@@Z",
 "?BSNavmeshEdgeExtraInfo_Write@f4m_14255b060@@YAXPEAIPEAUStream_14255b060@1@@Z": "?Write@BSNavmeshEdgeExtraInfo@@QEBAXAEAVBSPathingStreamWrite@@@Z",

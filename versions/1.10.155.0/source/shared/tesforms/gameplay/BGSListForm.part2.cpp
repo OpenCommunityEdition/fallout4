@@ -569,49 +569,6 @@ void BGSListForm::AddScriptAddedForm(TESForm *apAddedForm) {
 }
 }   // namespace f4m_1404b0ac0
 
-// @f4 0x1404b1360
-// ConcreteObjectFormFactory<BGSListForm,94,38,4>::~ConcreteObjectFormFactory<BGSListForm,94,38,4>
-namespace f4m_1404b1370 {
-// The destructor of ConcreteFormFactory<BGSListForm, 94>: clears the factory slot of form type 94 (0x5e), then
-// destroys the base part.  src: RTTI (the vtable it stores)
-
-void IFormFactory_UnregisterFormFactory(uint8_t a_formType);  // clears the form factory registered for a form type
-
-// The base of every form factory. Its out-of-line destructor (0x140151af0) has no bound name yet, so this stand-in
-// only forwards to it.  src: RTTI (IFormFactory)
-class __declspec(novtable) FormFactoryBase_1404b1370 {
-public:
-    virtual ~FormFactoryBase_1404b1370() { IFormFactory_dtor(); }
-
-    void IFormFactory_dtor();  // the base destructor's body
-};
-
-class BGSListForm;  // src: RTTI
-
-// The factory for one form class and its form type.  src: RTTI
-template <class T, uint32_t FORM_TYPE>
-class ConcreteFormFactory : public FormFactoryBase_1404b1370 {
-public:
-    void ConcreteObjectFormFactory_dtor();
-    virtual ~ConcreteFormFactory();
-};
-
-template <class T, uint32_t FORM_TYPE>
-ConcreteFormFactory<T, FORM_TYPE>::~ConcreteFormFactory()
-{
-    IFormFactory_UnregisterFormFactory(FORM_TYPE);
-}
-
-// The same code as the destructor, under its own address (the destructor's name belongs to another copy of it).
-template <class T, uint32_t FORM_TYPE>
-void ConcreteFormFactory<T, FORM_TYPE>::ConcreteObjectFormFactory_dtor()
-{
-    this->ConcreteFormFactory<T, FORM_TYPE>::~ConcreteFormFactory();
-}
-
-template void ConcreteFormFactory<BGSListForm, 94>::ConcreteObjectFormFactory_dtor();
-}   // namespace f4m_1404b1370
-
 // @f4 0x1404b1590
 // ConcreteFormFactory<BGSListForm,94>::Create   tesform.h:210
 namespace f4m_1404b15a0 {

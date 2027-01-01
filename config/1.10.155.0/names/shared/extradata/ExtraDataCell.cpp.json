@@ -1,5 +1,10 @@
 {
-"1": {
+"2": {
+"??1ExtraHavok@f4m_14007f160@@UEAA@XZ": "??1ExtraHavok@@UEAA@XZ",
+"??_7BSExtraData@f4m_14007f160@@6B@": "??_7BSExtraData@@6B@",
+"??_7ExtraHavok@f4m_14007f160@@6B@": "??_7ExtraHavok@@6B@"
+},
+"3": {
 "??0ExtraCell3D@f4m_14007f070@@QEAA@PEAVNiRefObject@1@@Z": "??0ExtraCell3D@@QEAA@PEAVNiNode@@@Z",
 "??0ExtraHavok@f4m_14007f0e0@@QEAA@PEAVbhkWorld@1@@Z": "??0ExtraHavok@@QEAA@PEAVbhkWorld@@@Z",
 "??0ExtraHavok@f4m_14007f120@@QEAA@PEAVNiRefObject@1@@Z": "??0ExtraHavok@@QEAA@PEAVCellHfCollision@@@Z",
@@ -124,13 +129,9 @@
 "?MemoryManager_UpdateInitState@f4m_14007f9d0@@YAXPEAXPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?MemoryManager_UpdateInitState@f4m_14007fa20@@YAXPEAXPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?MemoryManager_UpdateInitState@f4m_14007fa70@@YAXPEAXPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?NiPointer_ctor@f4m_14007f500@@YAPEAPEAURefObject@1@PEAPEAU21@PEAU21@@Z": "??0?$NiPointer@VCellHfCollision@@@@QEAA@PEAVCellHfCollision@@@Z",
-"?NiPointer_ctor_2@f4m_14007f520@@YAPEAXPEAPEAX@Z": "??0?$NiPointer@VCellHfCollision@@@@QEAA@XZ",
 "?NiPointer_ctor_3@f4m_14007f530@@YAPEAURefPtr@1@PEAU21@PEAURefObj@1@@Z": "??0?$NiPointer@VbhkWorld@@@@QEAA@PEAVbhkWorld@@@Z",
 "?NiPointer_ctor_4@f4m_14007f550@@YAPEAXPEAPEAX@Z": "??0?$NiPointer@VbhkWorld@@@@QEAA@XZ",
-"?NiPointer_dtor@f4m_14007f560@@YAXPEAURefPtr@1@@Z": "??1?$NiPointer@VCellHfCollision@@@@QEAA@XZ",
 "?NiPointer_dtor_2@f4m_14007f580@@YAXPEAURefPtr@1@@Z": "??1?$NiPointer@VbhkWorld@@@@QEAA@XZ",
-"?NiPointer_op_assign@f4m_14007f640@@YAPEAURefCell42a@1@PEAU21@PEAURefCounted42a@1@@Z": "??4?$NiPointer@VCellHfCollision@@@@QEAAAEAV0@PEAVCellHfCollision@@@Z",
 "?NiPointer_op_assign_2@f4m_14007f680@@YAPEAURefCell42a@1@PEAU21@PEAURefCounted42a@1@@Z": "??4?$NiPointer@VbhkWorld@@@@QEAAAEAV0@PEAVbhkWorld@@@Z",
 "?bhkConvert_init_fBS2HkScaleSC@f4m_1429a5e40@@YAXXZ": "bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''",
 "?bhkConvert_init_vBS2HkScaleSC@f4m_1429a5e60@@YAXXZ": "bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''",
@@ -152,9 +153,24 @@
 "vBS2HkScaleSC_f": "vBS2HkScaleSC",
 "vHk2BSScaleSC_f": "vHk2BSScaleSC"
 },
-"2": {
-"??1ExtraHavok@f4m_14007f160@@UEAA@XZ": "??1ExtraHavok@@UEAA@XZ",
-"??_7BSExtraData@f4m_14007f160@@6B@": "??_7BSExtraData@@6B@",
-"??_7ExtraHavok@f4m_14007f160@@6B@": "??_7ExtraHavok@@6B@"
+"4": {
+"?NiPointer_ctor@f4m_14007f500@@YAPEAPEAURefObject@1@PEAPEAU21@PEAU21@@Z": "??0?$NiPointer@VCellHfCollision@@@@QEAA@PEAVCellHfCollision@@@Z",
+"?NiPointer_ctor_2@f4m_14007f520@@YAPEAXPEAPEAX@Z": "??0?$NiPointer@VCellHfCollision@@@@QEAA@XZ",
+"?NiPointer_dtor@f4m_14007f560@@YAXPEAURefPtr@1@@Z": "??1?$NiPointer@VCellHfCollision@@@@QEAA@XZ",
+"?NiPointer_op_assign@f4m_14007f640@@YAPEAURefCell42a@1@PEAU21@PEAURefCounted42a@1@@Z": "??4?$NiPointer@VCellHfCollision@@@@QEAAAEAV0@PEAVCellHfCollision@@@Z",
+"DAT_142c4bdf0": "??_7BSExtraData@@6B@",
+"DAT_142c51af8": "??_7ExtraCell3D@@6B@",
+"DAT_142c51c18": "??_7ExtraSeenData@@6B@",
+"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"DAT_1458d0604": "vHk2BSScaleSC+0x4",
+"DAT_1458d0608": "vHk2BSScaleSC+0x8",
+"DAT_1458d0614": "vBS2HkScaleSC+0x4",
+"DAT_1458d0618": "vBS2HkScaleSC+0x8",
+"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"fBS2HkScaleSC_f": "fBS2HkScaleSC",
+"vBS2HkScaleSC_f": "vBS2HkScaleSC",
+"vHk2BSScaleSC_f": "vHk2BSScaleSC"
 }
 }

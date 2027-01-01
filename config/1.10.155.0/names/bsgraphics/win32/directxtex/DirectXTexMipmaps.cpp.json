@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?Allocate@MemoryManager@f4m_141d53100@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?ComputeIndex@TexMetadata@DirectX@f4m_141d516b0@@QEBA_K_K00@Z": "?ComputeIndex@TexMetadata@DirectX@@QEBA_K_K00@Z",
@@ -110,16 +110,7 @@
 "?std_Wrap_alloc_deallocate@f4m_141d54290@@YAXPEAX0@Z": "?deallocate@?$_Wrap_alloc@V?$allocator@$$CBUImage@DirectX@@@std@@@std@@QEAAXPEAUImage@DirectX@@_K@Z",
 "?std_allocator_allocate@Allocator_141d541f0@f4m_141d541f0@@QEAAPEAUItem_141d541f0@2@_K@Z": "?allocate@?$allocator@$$CBUImage@DirectX@@@std@@QEAAPEAUImage@DirectX@@_K@Z",
 "?std_allocator_deallocate@f4m_141d542d0@@YAXPEAX0@Z": "?deallocate@?$allocator@$$CBUImage@DirectX@@@std@@QEAAXPEAUImage@DirectX@@_K@Z",
-"?std_vector_Grow_to@Vec@f4m_141d53e20@@QEBA_K_K@Z": "?_Grow_to@?$vector@$$CBUImage@DirectX@@V?$allocator@$$CBUImage@DirectX@@@std@@@std@@IEBA_K_K@Z",
-"?std_vector_Grow_to@f4m_141d54020@@YAPEAXPEAUElementVector@1@_K@Z": "?_Grow_to@?$vector@$$CBUImage@DirectX@@V?$allocator@$$CBUImage@DirectX@@@std@@@std@@IEBA_K_K@Z",
-"?std_vector_Inside@f4m_141d53e80@@YA_NPEBURange@1@_K@Z": "?_Inside@?$vector@$$CBUImage@DirectX@@V?$allocator@$$CBUImage@DirectX@@@std@@@std@@IEBA_NPEBUImage@DirectX@@@Z",
-"?std_vector_Orphan_range@f4m_141d53ea0@@YAXXZ": "?_Orphan_range@?$vector@$$CBUImage@DirectX@@V?$allocator@$$CBUImage@DirectX@@@std@@@std@@IEBAXPEAUImage@DirectX@@0@Z",
-"?std_vector_Reallocate@Vector_141d54460@f4m_141d54460@@QEAAX_K@Z": "?_Reallocate@?$vector@$$CBUImage@DirectX@@V?$allocator@$$CBUImage@DirectX@@@std@@@std@@IEAAX_K@Z",
 "?std_vector_Reallocate@f4m_141d53eb0@@YAXPEAUVector_141d53eb0@1@_K@Z": "?_Reallocate@?$vector@$$CBUImage@DirectX@@V?$allocator@$$CBUImage@DirectX@@@std@@@std@@IEAAX_K@Z",
-"?std_vector_Reallocate@f4m_141d54020@@YAXPEAUElementVector@1@PEAX@Z": "?_Reallocate@?$vector@$$CBUImage@DirectX@@V?$allocator@$$CBUImage@DirectX@@@std@@@std@@IEAAX_K@Z",
-"?std_vector_Reserve@f4m_141d54020@@YAXPEAUElementVector@1@_K@Z": "?_Reserve@?$vector@$$CBUImage@DirectX@@V?$allocator@$$CBUImage@DirectX@@@std@@@std@@IEAAX_K@Z",
-"?std_vector_Xlen@f4m_141d54160@@YAXXZ": "?_Xlen@?$vector@$$CBUImage@DirectX@@V?$allocator@$$CBUImage@DirectX@@@std@@@std@@IEBAXXZ",
-"?std_vector_reserve@Vector_141d54460@f4m_141d54460@@QEAAX_K@Z": "?reserve@?$vector@$$CBUImage@DirectX@@V?$allocator@$$CBUImage@DirectX@@@std@@@std@@QEAAX_K@Z",
 "DAT_142c176f8": "__imp_?_Orphan_all@_Container_base0@std@@QEAAXXZ",
 "DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",

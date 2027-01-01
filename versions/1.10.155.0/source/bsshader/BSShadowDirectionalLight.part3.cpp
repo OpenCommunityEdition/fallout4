@@ -196,27 +196,3 @@ void ShadowLightState::BSShadowDirectionalLight_AccumulateFromLists(BSShaderAccu
     }
 }
 }   // namespace f4m_1428ca7d0
-
-// @f4 0x142c0b8a0
-// `dynamic atexit destructor for 'fDirShadowDistance''
-namespace f4m_142c0b8b0 {
-// src: PC_PDB_2019 0x142b4fcc0: fDirShadowDistance. One definition, two functions: its dynamic initializer 0x142b4fcc0 and its atexit
-// destructor 0x142c0b8b0.
-SettingT<INIPrefSettingCollection> fDirShadowDistance("fDirShadowDistance:Display", 3000.0f);
-}   // namespace f4m_142c0b8b0
-
-// @f4 0x142c0b8e0
-// `dynamic atexit destructor for 'fShadowBiasScale''
-namespace f4m_142c0b8f0 {
-// src: PC_PDB_2019 0x142b4fd30: fShadowBiasScale. One definition, two functions: its dynamic initializer 0x142b4fd30 and its atexit
-// destructor 0x142c0b8f0.
-SettingT<INIPrefSettingCollection> fShadowBiasScale("fShadowBiasScale:Display", 1.0f);
-}   // namespace f4m_142c0b8f0
-
-// @f4 0x142c0b960
-// `dynamic atexit destructor for 'fSunShadowUpdateTime''
-namespace f4m_142c0b970 {
-// src: PC_PDB_2019 0x142b4fe10: fSunShadowUpdateTime. One definition, two functions: its dynamic initializer 0x142b4fe10 and its atexit
-// destructor 0x142c0b970.
-SettingT<INISettingCollection> fSunShadowUpdateTime("fSunShadowUpdateTime:Display", 1.0f);
-}   // namespace f4m_142c0b970

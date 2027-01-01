@@ -1,5 +1,13 @@
 {
-"1": {
+"4": {
+"?BSCoreMessage_DebugString@f4m_14286ac00@@YAXPEBDZZ": "?DebugString@BSCoreMessage@@YAXPEBDZZ",
+"?BSTArrayHeapAllocator_Allocate@f4m_14286ac00@@YA_NPEAVBSTArrayHeapAllocator@@II@Z": "?Allocate@BSTArrayHeapAllocator@@QEAA_NII@Z",
+"?BSTArrayHeapAllocator_Reallocate@f4m_14286ac00@@YA_NPEAVBSTArrayHeapAllocator@@IIIII@Z": "?Reallocate@BSTArrayHeapAllocator@@QEAA_NIIIII@Z",
+"?ComputeAOBlurKernel@f4m_14286ac00@@YA_NM@Z": "?ComputeKernel@?A0x5ac8fba5@@YA_NM@Z",
+"?DAT_146723bc8@f4m_14286ac00@@3UBlurWeights@1@A": "?BlurKernel@?A0x5ac8fba5@@3V?$BSTArray@MVBSTArrayHeapAllocator@@@@A",
+"?Gauss1D_f@f4m_14286aba0@@YANNN@Z": "?Gauss1D@?A0x5ac8fba5@@YANNN@Z"
+},
+"5": {
 "??0ImageSpaceEffectAmbientOcclusion@f4m_142869ef0@@QEAA@XZ": "??0ImageSpaceEffectAmbientOcclusion@@QEAA@XZ",
 "??0ImageSpaceEffect_ImageSpaceEffect_ctor@f4m_142869ef0@@QEAA@XZ": "??0ImageSpaceEffect@@QEAA@XZ",
 "??_7ImageSpaceEffectAmbientOcclusion@f4m_142869ef0@@6B@": "??_7ImageSpaceEffectAmbientOcclusion@@6B@",
@@ -75,31 +83,5 @@
 "ComputeKernel": "?ComputeKernel@?A0x5ac8fba5@@YA_NM@Z",
 "ImageSpaceEffectAmbientOcclusion_SetBlurSigma": "?SetBlurSigma@ImageSpaceEffectAmbientOcclusion@@SA_NM@Z",
 "ImageSpaceEffectAmbientOcclusion_fBlurSigma": "?fBlurSigma@ImageSpaceEffectAmbientOcclusion@@0MA"
-},
-"2": {
-"??__EfAOBlurSigma@f4m_142b4d040@@YAXXZ": "`dynamic initializer for 'fAOBlurSigma''",
-"??__EfAOLightingStrength@f4m_142b4d0b0@@YAXXZ": "`dynamic initializer for 'fAOLightingStrength''",
-"??__EfAORadius@f4m_142b4d120@@YAXXZ": "`dynamic initializer for 'fAORadius''",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?fAOBlurSigma@f4m_142b4d040@@3V?$SettingT@VINISettingCollection@@@@A": "?fAOBlurSigma@@3V?$SettingT@VINISettingCollection@@@@A",
-"?fAOLightingStrength@f4m_142b4d0b0@@3V?$SettingT@VINISettingCollection@@@@A": "?fAOLightingStrength@@3V?$SettingT@VINISettingCollection@@@@A",
-"?fAORadius@f4m_142b4d120@@3V?$SettingT@VINISettingCollection@@@@A": "?fAORadius@@3V?$SettingT@VINISettingCollection@@@@A"
-},
-"3": {
-"??__FfAOBlurSigma@f4m_142c0a320@@YAXXZ": "`dynamic atexit destructor for 'fAOBlurSigma''",
-"??__FfAOLightingStrength@f4m_142c0a360@@YAXXZ": "`dynamic atexit destructor for 'fAOLightingStrength''",
-"??__FfAORadius@f4m_142c0a3a0@@YAXXZ": "`dynamic atexit destructor for 'fAORadius''",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?fAOBlurSigma@f4m_142c0a320@@3V?$SettingT@VINISettingCollection@@@@A": "?fAOBlurSigma@@3V?$SettingT@VINISettingCollection@@@@A",
-"?fAOLightingStrength@f4m_142c0a360@@3V?$SettingT@VINISettingCollection@@@@A": "?fAOLightingStrength@@3V?$SettingT@VINISettingCollection@@@@A",
-"?fAORadius@f4m_142c0a3a0@@3V?$SettingT@VINISettingCollection@@@@A": "?fAORadius@@3V?$SettingT@VINISettingCollection@@@@A"
-},
-"4": {
-"?BSCoreMessage_DebugString@f4m_14286ac00@@YAXPEBDZZ": "?DebugString@BSCoreMessage@@YAXPEBDZZ",
-"?BSTArrayHeapAllocator_Allocate@f4m_14286ac00@@YA_NPEAVBSTArrayHeapAllocator@@II@Z": "?Allocate@BSTArrayHeapAllocator@@QEAA_NII@Z",
-"?BSTArrayHeapAllocator_Reallocate@f4m_14286ac00@@YA_NPEAVBSTArrayHeapAllocator@@IIIII@Z": "?Reallocate@BSTArrayHeapAllocator@@QEAA_NIIIII@Z",
-"?ComputeAOBlurKernel@f4m_14286ac00@@YA_NM@Z": "?ComputeKernel@?A0x5ac8fba5@@YA_NM@Z",
-"?DAT_146723bc8@f4m_14286ac00@@3UBlurWeights@1@A": "?BlurKernel@?A0x5ac8fba5@@3V?$BSTArray@MVBSTArrayHeapAllocator@@@@A",
-"?Gauss1D_f@f4m_14286aba0@@YANNN@Z": "?Gauss1D@?A0x5ac8fba5@@YANNN@Z"
 }
 }

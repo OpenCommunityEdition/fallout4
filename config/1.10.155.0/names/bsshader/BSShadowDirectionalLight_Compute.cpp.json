@@ -1,29 +1,4 @@
 {
-"1": {
-"?BSComputeShader_FreeComputeShaders@f4m_14286db50@@YAXPEAX@Z": "?FreeComputeShaders@BSComputeShader@@QEAAXXZ",
-"?BSComputeShader_FreeComputeShaders@f4m_14286db70@@YAXPEAX@Z": "?FreeComputeShaders@BSComputeShader@@QEAAXXZ",
-"?BSGraphics_Renderer_DecRef@f4m_14286db70@@YAXPEAX0@Z": "?DecRef@Renderer@BSGraphics@@QEAAXPEAVStructuredBuffer@2@@Z",
-"?BSGraphics_gRenderer@f4m_14286db70@@3PAEA": "?gRenderer@BSGraphics@@3VRenderer@1@A",
-"?BSShadowDirectionalLight_Compute_Free@f4m_14286db70@@YAHXZ": "?Free@BSShadowDirectionalLight_Compute@@YAXXZ",
-"?BSShadowDirectionalLight_Compute_ReloadShaders@f4m_14286db50@@YAXXZ": "?ReloadShaders@BSShadowDirectionalLight_Compute@@YAXXZ",
-"?BSShadowDirectionalLight_Compute_destroy_iDirShadowSplits@f4m_142b4d1f0@@YAXXZ": "BSShadowDirectionalLight_Compute::`dynamic atexit destructor for 'iDirShadowSplits''",
-"?BSShadowDirectionalLight_Compute_iDirShadowSplits@f4m_142b4d1f0@@3VSetting@1@A": "?iDirShadowSplits@BSShadowDirectionalLight_Compute@@3V?$SettingT@VINIPrefSettingCollection@@@@A",
-"?BSShadowDirectionalLight_Compute_iDirShadowSplits@f4m_142c0a420@@3PEAXEA": "?iDirShadowSplits@BSShadowDirectionalLight_Compute@@3V?$SettingT@VINIPrefSettingCollection@@@@A",
-"?BSShadowDirectionalLight_Compute_pSBBound@f4m_14286db70@@3PEAXEA": "?pSBBound@BSShadowDirectionalLight_Compute@@3PEAVStructuredBuffer@BSGraphics@@EA",
-"?BSShadowDirectionalLight_Compute_pSBPartition@f4m_14286db70@@3PEAXEA": "?pSBPartition@BSShadowDirectionalLight_Compute@@3PEAVStructuredBuffer@BSGraphics@@EA",
-"?BSShadowDirectionalLight_Compute_pSDSMCS@f4m_14286db50@@3PEAXEA": "?pSDSMCS@BSShadowDirectionalLight_Compute@@3PEAVBSComputeShader@@EA",
-"?BSShadowDirectionalLight_Compute_pSDSMCS@f4m_14286db70@@3PEAXEA": "?pSDSMCS@BSShadowDirectionalLight_Compute@@3PEAVBSComputeShader@@EA",
-"?DAT_142c556f0@f4m_142c0a420@@3PAEA": "??_7?$SettingT@VINIPrefSettingCollection@@@@6B@",
-"?DestroyINIPrefSetting_iDirShadowSplits_Display@f4m_142c0a420@@YAXXZ": "BSShadowDirectionalLight_Compute::`dynamic atexit destructor for 'iDirShadowSplits''",
-"?InitINIPrefSetting_iDirShadowSplits_Display@f4m_142b4d1f0@@YAXXZ": "BSShadowDirectionalLight_Compute::`dynamic initializer for 'iDirShadowSplits''",
-"?SettingT_InitCollection@f4m_142b4d1f0@@YAXXZ": "?InitCollection@?$SettingT@VINIPrefSettingCollection@@@@KAXXZ",
-"?SettingT_InitCollection@f4m_142c0a420@@YAXXZ": "?InitCollection@?$SettingT@VINIPrefSettingCollection@@@@KAXXZ",
-"?SettingT_pCollection@f4m_142b4d1f0@@3PEAVINIPrefSettingCollection@1@EA": "?pCollection@?$SettingT@VINIPrefSettingCollection@@@@1PEAVINIPrefSettingCollection@@EA",
-"?SettingT_pCollection@f4m_142c0a420@@3PEAVINIPrefSettingCollection@1@EA": "?pCollection@?$SettingT@VINIPrefSettingCollection@@@@1PEAVINIPrefSettingCollection@@EA",
-"?Setting_dtor@f4m_142c0a420@@YAXPEAX@Z": "??1Setting@@UEAA@XZ",
-"?atexit_f@f4m_142b4d1f0@@YAHP6AXXZ@Z": "atexit",
-"?etMemContextS@f4m_142b4d1f0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
 "2": {
 "??0BSComputeShader@f4m_14286d950@@QEAA@PEBD@Z": "??0BSComputeShader@@QEAA@PEBD@Z",
 "?Allocate@MemoryManager@f4m_14286d950@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
@@ -42,5 +17,17 @@
 "?InitSDM@BSShadowDirectionalLight_Compute@f4m_14286d950@@YAXPEAVBSIStream@2@@Z": "?InitSDM@BSShadowDirectionalLight_Compute@@YAXPEAVBSIStream@@@Z",
 "?LoadTechniquesFromStream@BSComputeShader@f4m_14286d950@@QEAAIPEAVBSIStream@2@@Z": "?LoadTechniquesFromStream@BSComputeShader@@QEAAIPEAVBSIStream@@@Z",
 "?UpdateInitState@MemoryManager@f4m_14286d950@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
+},
+"3": {
+"?BSComputeShader_FreeComputeShaders@f4m_14286db50@@YAXPEAX@Z": "?FreeComputeShaders@BSComputeShader@@QEAAXXZ",
+"?BSComputeShader_FreeComputeShaders@f4m_14286db70@@YAXPEAX@Z": "?FreeComputeShaders@BSComputeShader@@QEAAXXZ",
+"?BSGraphics_Renderer_DecRef@f4m_14286db70@@YAXPEAX0@Z": "?DecRef@Renderer@BSGraphics@@QEAAXPEAVStructuredBuffer@2@@Z",
+"?BSGraphics_gRenderer@f4m_14286db70@@3PAEA": "?gRenderer@BSGraphics@@3VRenderer@1@A",
+"?BSShadowDirectionalLight_Compute_Free@f4m_14286db70@@YAHXZ": "?Free@BSShadowDirectionalLight_Compute@@YAXXZ",
+"?BSShadowDirectionalLight_Compute_ReloadShaders@f4m_14286db50@@YAXXZ": "?ReloadShaders@BSShadowDirectionalLight_Compute@@YAXXZ",
+"?BSShadowDirectionalLight_Compute_pSBBound@f4m_14286db70@@3PEAXEA": "?pSBBound@BSShadowDirectionalLight_Compute@@3PEAVStructuredBuffer@BSGraphics@@EA",
+"?BSShadowDirectionalLight_Compute_pSBPartition@f4m_14286db70@@3PEAXEA": "?pSBPartition@BSShadowDirectionalLight_Compute@@3PEAVStructuredBuffer@BSGraphics@@EA",
+"?BSShadowDirectionalLight_Compute_pSDSMCS@f4m_14286db50@@3PEAXEA": "?pSDSMCS@BSShadowDirectionalLight_Compute@@3PEAVBSComputeShader@@EA",
+"?BSShadowDirectionalLight_Compute_pSDSMCS@f4m_14286db70@@3PEAXEA": "?pSDSMCS@BSShadowDirectionalLight_Compute@@3PEAVBSComputeShader@@EA"
 }
 }

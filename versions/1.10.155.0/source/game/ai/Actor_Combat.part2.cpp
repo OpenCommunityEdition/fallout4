@@ -5483,35 +5483,3 @@ BGSObjectInstanceT<T> Actor::GetCurrentItem(BGSEquipIndex index) const {
 
 template BGSObjectInstanceT<TESObjectWEAP> Actor::GetCurrentItem<TESObjectWEAP, kWeapon>(BGSEquipIndex) const;
 }   // namespace f4m_140e0c880
-
-// @f4 0x142aa6dc0
-// `dynamic initializer for 'bCombatDisableAmmoUsage''   actor_combat.cpp:372
-namespace f4m_142aa6dd0 {
-// src: PC_PDB_2019 0x142aa6dd0: bCombatDisableAmmoUsage. One definition, two functions: its dynamic initializer 0x142aa6dd0 and its atexit
-// destructor 0x142bdea60.
-SettingT<INISettingCollection> bCombatDisableAmmoUsage("bCombatDisableAmmoUsage:Combat", false);
-}   // namespace f4m_142aa6dd0
-
-// @f4 0x142aa6e20
-// `dynamic initializer for 'bPlayerAlwaysStaggered''   actor_combat.cpp:1231
-namespace f4m_142aa6e30 {
-// src: PC_PDB_2019 0x142aa6e30: bPlayerAlwaysStaggered. One definition, two functions: its dynamic initializer 0x142aa6e30 and its atexit
-// destructor 0x142bdeaa0.
-SettingT<INISettingCollection> bPlayerAlwaysStaggered("bPlayerAlwaysStaggered:Combat", true);
-}   // namespace f4m_142aa6e30
-
-// @f4 0x142bdea50
-// `dynamic atexit destructor for 'bCombatDisableAmmoUsage''
-namespace f4m_142bdea60 {
-// src: PC_PDB_2019 0x142aa6dd0: bCombatDisableAmmoUsage. One definition, two functions: its dynamic initializer 0x142aa6dd0 and its atexit
-// destructor 0x142bdea60.
-SettingT<INISettingCollection> bCombatDisableAmmoUsage("bCombatDisableAmmoUsage:Combat", false);
-}   // namespace f4m_142bdea60
-
-// @f4 0x142bdea90
-// `dynamic atexit destructor for 'bPlayerAlwaysStaggered''
-namespace f4m_142bdeaa0 {
-// src: PC_PDB_2019 0x142aa6e30: bPlayerAlwaysStaggered. One definition, two functions: its dynamic initializer 0x142aa6e30 and its atexit
-// destructor 0x142bdeaa0.
-SettingT<INISettingCollection> bPlayerAlwaysStaggered("bPlayerAlwaysStaggered:Combat", true);
-}   // namespace f4m_142bdeaa0

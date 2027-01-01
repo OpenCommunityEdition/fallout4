@@ -1,0 +1,9 @@
+// The inline functions and templates of headers that the original's compiler wrote out for BGSSceneAction.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#include "bscore/bstscattertable.h"
+#include "shared/tesforms/character/bgssceneactiondialogue.h"
+
+template BSTScatterTableEntry<BGSSceneActionDialogue *, FOVDATA, BSTScatterTableDefaultKVStorage>::~BSTScatterTableEntry<BGSSceneActionDialogue *, FOVDATA, BSTScatterTableDefaultKVStorage>();
+template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSSceneActionDialogue *, FOVDATA, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSSceneActionDialogue *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSSceneActionDialogue *, FOVDATA, BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor::operator()(BGSSceneActionDialogue *const &, FOVDATA const &) const;
+template void BSTScatterTableKernel<BSTScatterTableTraits<BGSSceneActionDialogue *, FOVDATA, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSSceneActionDialogue *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSSceneActionDialogue *, FOVDATA, BSTScatterTableDefaultKVStorage>>, 8>>::DestructEntry(BSTScatterTableEntry<BGSSceneActionDialogue *, FOVDATA, BSTScatterTableDefaultKVStorage> *);
+template BSTScatterTableEntry<BGSSceneActionDialogue *, FOVDATA, BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BGSSceneActionDialogue *, FOVDATA, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSSceneActionDialogue *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSSceneActionDialogue *, FOVDATA, BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<BGSSceneActionDialogue *, FOVDATA, BSTScatterTableDefaultKVStorage> *, unsigned int);

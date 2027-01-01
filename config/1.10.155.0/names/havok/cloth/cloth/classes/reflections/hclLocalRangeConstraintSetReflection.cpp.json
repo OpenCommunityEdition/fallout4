@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "??0hclLocalRangeConstraintSet@f4m_141dfc0a0@@QEAA@XZ": "??0hclLocalRangeConstraintSet@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "??_7hclConstraintSet@f4m_141dfbfe0@@6B@": "??_7hclConstraintSet@@6B@",
 "??_7hclConstraintSet@f4m_141dfc0a0@@6B@": "??_7hclConstraintSet@@6B@",
@@ -25,15 +25,8 @@
 "?hclLocalRangeConstraintSetTypeInfo_f@f4m_142b0c9e0@@3UClothTypeInfo@1@A": "?hclLocalRangeConstraintSetTypeInfo@@3VhkTypeInfo@@B",
 "?hclLocalRangeConstraintSet_LocalConstraintClass_Members@f4m_142b0c980@@3PAEA": "hclLocalRangeConstraintSet_LocalConstraintClass_Members",
 "?hclLocalRangeConstraintSet_dtor@f4m_141dfc1b0@@YAXPEAX@Z": "??1hclLocalRangeConstraintSet@@UEAA@XZ",
-"?hclLocalRangeConstraintSet_op_delete@f4m_141dfc160@@YAXPEAX_K@Z": "??3hclLocalRangeConstraintSet@@SAXPEAX_K@Z",
-"?hkArrayBase_clearAndDeallocate@Array@f4m_141dfc210@@QEAAXAEAUAllocator@2@@Z": "?_clearAndDeallocate@?$hkArrayBase@ULocalConstraint@hclLocalRangeConstraintSet@@@@QEAAXAEAVhkMemoryAllocator@@@Z",
-"?hkArray_clearAndDeallocate@HavokArray141dfc280@f4m_141dfc280@@QEAAXXZ": "?clearAndDeallocate@?$hkArray@ULocalConstraint@hclLocalRangeConstraintSet@@UhkContainerHeapAllocator@@@@QEAAXXZ",
-"?hkArray_dtor@HavokArray141dfc0e0@f4m_141dfc0e0@@QEAAXXZ": "??1?$hkArray@ULocalConstraint@hclLocalRangeConstraintSet@@UhkContainerHeapAllocator@@@@QEAA@XZ",
 "?hkClass_ctor@f4m_142b0c900@@YAXPEAXPEBD0I_JH0I0I22HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkClass_ctor@f4m_142b0c980@@YAXPEAXPEBDHI_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkContainerHeapAllocator_s_alloc@f4m_141dfc0e0@@3PADA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkContainerHeapAllocator_s_alloc@f4m_141dfc280@@3PADA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141dfc160@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_141dfc160@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkMemoryRouter_s_memoryRouter@f4m_141dfc1b0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkStringPtr_ctor@NameString_141dfc0a0@f4m_141dfc0a0@@QEAAXXZ": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hkStringPtr_ctor@f4m_141dfc030@@YAXPEAXH@Z": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
@@ -41,6 +34,16 @@
 "?init_hclLocalRangeConstraintSetClass_Members@f4m_142b0c970@@YAXXZ": "`dynamic initializer for 'hclLocalRangeConstraintSetClass_Members''",
 "?init_hclLocalRangeConstraintSetLocalConstraintClass@f4m_142b0c980@@YAXXZ": "`dynamic initializer for 'hclLocalRangeConstraintSetLocalConstraintClass''",
 "?init_hclLocalRangeConstraintSetTypeInfo@f4m_142b0c9e0@@YAXXZ": "`dynamic initializer for 'hclLocalRangeConstraintSetTypeInfo''",
+"hkStringPtr_ctor": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z"
+},
+"3": {
+"?hclLocalRangeConstraintSet_op_delete@f4m_141dfc160@@YAXPEAX_K@Z": "??3hclLocalRangeConstraintSet@@SAXPEAX_K@Z",
+"?hkArrayBase_clearAndDeallocate@Array@f4m_141dfc210@@QEAAXAEAUAllocator@2@@Z": "?_clearAndDeallocate@?$hkArrayBase@ULocalConstraint@hclLocalRangeConstraintSet@@@@QEAAXAEAVhkMemoryAllocator@@@Z",
+"?hkArray_clearAndDeallocate@HavokArray141dfc280@f4m_141dfc280@@QEAAXXZ": "?clearAndDeallocate@?$hkArray@ULocalConstraint@hclLocalRangeConstraintSet@@UhkContainerHeapAllocator@@@@QEAAXXZ",
+"?hkArray_dtor@HavokArray141dfc0e0@f4m_141dfc0e0@@QEAAXXZ": "??1?$hkArray@ULocalConstraint@hclLocalRangeConstraintSet@@UhkContainerHeapAllocator@@@@QEAA@XZ",
+"?hkContainerHeapAllocator_s_alloc@f4m_141dfc0e0@@3PADA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"?hkContainerHeapAllocator_s_alloc@f4m_141dfc280@@3PADA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_141dfc160@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_141dfc160@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hkStringPtr_ctor": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z"
 }
 }

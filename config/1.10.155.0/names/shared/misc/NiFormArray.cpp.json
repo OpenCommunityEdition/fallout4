@@ -1,21 +1,11 @@
 {
-"1": {
-"?AllocateEightByteElements@f4m_1401e2200@@YAPEAXI@Z": "?Allocate@?$NiTMallocInterface@PEAVTESForm@@@@SAPEAPEAVTESForm@@I@Z",
+"2": {
 "?Compact@?$NiTLargeArray@PEAVTESForm@f4m_1401e1fd0@@V?$NiTMallocInterface@PEAVTESForm@f4m_1401e1fd0@@@2@@f4m_1401e1fd0@@QEAAXXZ": "?Compact@?$NiTLargeArray@PEAVTESForm@@V?$NiTMallocInterface@PEAVTESForm@@@@@@QEAAXXZ",
 "?Compact@?$NiTLargeArray@PEAVTESForm@f4m_1401e20f0@@V?$NiTMallocInterface@PEAVTESForm@f4m_1401e20f0@@@2@@f4m_1401e20f0@@QEAAXXZ": "?Compact@?$NiTLargeArray@PEAVTESForm@@V?$NiTMallocInterface@PEAVTESForm@@@@@@QEAAXXZ",
 "?GetIndexForForm@NiFormArray@f4m_1401e21a0@@QEAAHPEAVTESForm@2@@Z": "?GetIndexForForm@NiFormArray@@QEBAIPEAVTESForm@@@Z",
 "?InsertArrayAt@NiFormArray@f4m_1401e20f0@@QEAAXIPEAV12@@Z": "?InsertArrayAt@NiFormArray@@QEAAXIPEAV1@@Z",
 "?InsertFormAt@NiFormArray@f4m_1401e1fd0@@QEAAXIPEAVTESForm@2@@Z": "?InsertFormAt@NiFormArray@@QEAAXIPEAVTESForm@@@Z",
 "?NiFormArray_GetFormAt@f4m_1401e21e0@@YA_KPEAUArray@1@I@Z": "?GetFormAt@NiFormArray@@QEBAPEAVTESForm@@I@Z",
-"?NiFree@f4m_1401e2210@@YAXPEAX@Z": "?_NiFree@@YAXPEAX@Z",
-"?NiFree@f4m_1401e2400@@YAXPEAX@Z": "?_NiFree@@YAXPEAX@Z",
-"?NiMalloc@f4m_1401e2200@@YAPEAX_K@Z": "?_NiMalloc@@YAPEAX_K@Z",
-"?NiMalloc@f4m_1401e2210@@YAPEAX_K@Z": "?_NiMalloc@@YAPEAX_K@Z",
-"?NiMalloc@f4m_1401e2400@@YAPEAX_KH@Z": "?_NiMalloc@@YAPEAX_K@Z",
-"?NiTLargeArray_Compact@LargePtrArray1401e2210@f4m_1401e2210@@QEAAXXZ": "?Compact@?$NiTLargeArray@PEAVTESForm@@V?$NiTMallocInterface@PEAVTESForm@@@@@@QEAAXXZ",
-"?NiTLargeArray_SetAtGrow@PointerNiTArray@f4m_1401e2380@@QEAAIIAEBQEAX@Z": "?SetAtGrow@?$NiTLargeArray@PEAVTESForm@@V?$NiTMallocInterface@PEAVTESForm@@@@@@QEAAIIAEBQEAVTESForm@@@Z",
-"?NiTLargeArray_SetSize@PointerNiTArray@f4m_1401e2380@@QEAAXI@Z": "?SetSize@?$NiTLargeArray@PEAVTESForm@@V?$NiTMallocInterface@PEAVTESForm@@@@@@QEAAXI@Z",
-"?NiTLargeArray_SetSize@f4m_1401e2400@@YAXPEAUObject@1@H@Z": "?SetSize@?$NiTLargeArray@PEAVTESForm@@V?$NiTMallocInterface@PEAVTESForm@@@@@@QEAAXI@Z",
 "?SetSize@?$NiTLargeArray@PEAVTESForm@f4m_1401e1fd0@@V?$NiTMallocInterface@PEAVTESForm@f4m_1401e1fd0@@@2@@f4m_1401e1fd0@@QEAAXI@Z": "?SetSize@?$NiTLargeArray@PEAVTESForm@@V?$NiTMallocInterface@PEAVTESForm@@@@@@QEAAXI@Z",
 "?SetSize@?$NiTLargeArray@PEAVTESForm@f4m_1401e20f0@@V?$NiTMallocInterface@PEAVTESForm@f4m_1401e20f0@@@2@@f4m_1401e20f0@@QEAAXI@Z": "?SetSize@?$NiTLargeArray@PEAVTESForm@@V?$NiTMallocInterface@PEAVTESForm@@@@@@QEAAXI@Z"
 }

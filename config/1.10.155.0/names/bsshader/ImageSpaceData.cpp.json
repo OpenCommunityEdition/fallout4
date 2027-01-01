@@ -1,5 +1,9 @@
 {
-"1": {
+"2": {
+"?NormalizeColors@ImageSpaceData@f4m_14284cc30@@QEAAXXZ": "?NormalizeColors@ImageSpaceData@@QEAAXXZ",
+"ImageSpaceData_ApplyModifierDataLimited": "?ApplyModifierDataLimited@ImageSpaceData@@QEAAXAEBUImageSpaceModData@@@Z"
+},
+"3": {
 "?ImageSpaceBaseData_Blend@f4m_14284c8d0@@YAXAEAUImageSpaceBaseData@1@AEBU21@1M@Z": "?Blend@ImageSpaceBaseData@@SAXAEAU1@AEBU1@1M@Z",
 "?ImageSpaceBaseData_WeightedAdd@f4m_14284c700@@YAXPEAUObject2@1@PEAUObject@1@M@Z": "?WeightedAdd@ImageSpaceBaseData@@SAXAEAU1@AEBU1@M@Z",
 "?ImageSpaceBaseData_ctor@f4m_14284c680@@YAPEAUObject@1@PEAU21@@Z": "??0ImageSpaceBaseData@@QEAA@XZ",
@@ -8,9 +12,5 @@
 "?InitializeFieldsACAnd58And60And68And70And8CAndA4And98@f4m_14284cb20@@YAXPEAE@Z": "?ClearModData@ImageSpaceData@@QEAAXXZ",
 "?etMemContextS@f4m_14284cd30@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "ImageSpaceData_ApplyModifierData": "?ApplyModifierData@ImageSpaceData@@QEAAXAEBUImageSpaceModData@@@Z"
-},
-"2": {
-"?NormalizeColors@ImageSpaceData@f4m_14284cc30@@QEAAXXZ": "?NormalizeColors@ImageSpaceData@@QEAAXXZ",
-"ImageSpaceData_ApplyModifierDataLimited": "?ApplyModifierDataLimited@ImageSpaceData@@QEAAXAEBUImageSpaceModData@@@Z"
 }
 }

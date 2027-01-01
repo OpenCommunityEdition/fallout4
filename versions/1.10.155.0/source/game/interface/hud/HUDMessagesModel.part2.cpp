@@ -218,83 +218,6 @@ bool HUDMessagesModel::IsThrottled(const BSFixedString& arMessageText) const
 }
 }   // namespace f4m_140a49420
 
-// @f4 0x140a4a650
-// BSTGlobalEvent::EventSource<HUDInventoryChangeMessageEvent>::EventSource<HUDInventoryChangeMessageEvent>   bstglobalevent.h:112
-namespace f4m_140a4a660 {
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-void BSTEventSource_RegisterSink(void* manager, void* source);
-
-namespace BSTGlobalEvent {
-    struct KillSDMEvent;
-    template <class T> class EventSource;
-}
-struct HUDInventoryChangeMessageEvent;
-
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
-
-struct EventSourceSingleton {
-    EventSourceSingleton();
-
-    uint8_t unk08;
-};
-
-extern BSTGlobalEvent::EventSource<HUDInventoryChangeMessageEvent>* DAT_145a620d0;
-
-struct EventSinkArray {
-    EventSinkArray() {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct EventSourceLock {
-    EventSourceLock() {
-        lock.owningThread = 0;
-        lock.lockCount = 0;
-    }
-
-    volatile BSSpinLock lock;
-};
-
-template <class Event>
-struct BSTEventSource {
-    BSTEventSource() : notifying(false) {}
-
-    EventSourceLock lock;
-    EventSinkArray sinks;
-    EventSinkArray pendingRegisters;
-    EventSinkArray pendingUnregisters;
-    bool notifying;
-};
-
-namespace BSTGlobalEvent {
-    template <>
-    class EventSource<HUDInventoryChangeMessageEvent> : public EventSourceSingleton, public BSTEventSink<KillSDMEvent>, public BSTEventSource<HUDInventoryChangeMessageEvent> {
-    public:
-        EventSource(void* manager);
-        virtual ~EventSource();
-    };
-}
-
-inline EventSourceSingleton::EventSourceSingleton() {
-    DAT_145a620d0 = static_cast<BSTGlobalEvent::EventSource<HUDInventoryChangeMessageEvent>*>(this);
-}
-
-// src: RTTI (vtable)
-BSTGlobalEvent::EventSource<HUDInventoryChangeMessageEvent>::EventSource(void* manager) {
-    BSTEventSource_RegisterSink(manager, this);
-}
-}   // namespace f4m_140a4a660
-
 // @f4 0x140a4a700
 // BSTGlobalEvent::EventSource<ShowHUDMessageEvent>::EventSource<ShowHUDMessageEvent>   bstglobalevent.h:112
 namespace f4m_140a4a710 {
@@ -1047,19 +970,3 @@ BSEventNotifyControl Unknown140a4ca30ValueEventSource::BSTValueEventSource_Proce
     return BSEventNotify_Continue;
 }
 }   // namespace f4m_140a4ca30
-
-// @f4 0x142a7aca0
-// `dynamic initializer for 'bShowHUDMessages''   hudmessagesmodel.cpp:31
-namespace f4m_142a7acb0 {
-// src: PC_PDB_2019 0x142a7acb0: bShowHUDMessages. One definition, two functions: its dynamic initializer 0x142a7acb0 and its atexit
-// destructor 0x142bc96a0.
-SettingT<INISettingCollection> bShowHUDMessages("bShowHUDMessages:Interface", true);
-}   // namespace f4m_142a7acb0
-
-// @f4 0x142bc9690
-// `dynamic atexit destructor for 'bShowHUDMessages''
-namespace f4m_142bc96a0 {
-// src: PC_PDB_2019 0x142a7acb0: bShowHUDMessages. One definition, two functions: its dynamic initializer 0x142a7acb0 and its atexit
-// destructor 0x142bc96a0.
-SettingT<INISettingCollection> bShowHUDMessages("bShowHUDMessages:Interface", true);
-}   // namespace f4m_142bc96a0

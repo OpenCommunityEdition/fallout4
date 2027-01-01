@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?BSAudioManager_CategoryFade@ObjectManager@f4m_141aee2b0@@QEAAXPEAUManagedObject@2@IGG@Z": "?CategoryFade@BSAudioManager@@QEAAXPEBVBSISoundCategory@@W4FadeType@BSISoundCategoryUtils@@GG@Z",
 "?BSAudioManager_CategoryFade@f4m_141aee0f0@@YAXPEAUAudioManager@1@PEAUPlayingSound@1@W4SoundAction@1@GG@Z": "?CategoryFade@BSAudioManager@@QEAAXPEBVBSISoundCategory@@W4FadeType@BSISoundCategoryUtils@@GG@Z",
 "?BSAudioManager_CategoryFade@f4m_141aee160@@YAXPEAX0IGG@Z": "?CategoryFade@BSAudioManager@@QEAAXPEBVBSISoundCategory@@W4FadeType@BSISoundCategoryUtils@@GG@Z",

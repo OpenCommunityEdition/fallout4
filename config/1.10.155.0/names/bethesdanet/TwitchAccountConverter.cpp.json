@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "??0bnet_UniquePtr_dtor@f4m_1426c4e50@@QEAA@PEAUAccountData@1@P6AX0@Z@Z": "??1?$UniquePtr@VTwitchAccountInfoResult@bnet@@@bnet@@QEAA@XZ",
 "??0bnet_UniquePtr_dtor@f4m_1426c4e50@@QEAA@XZ": "??1?$UniquePtr@VTwitchAccountInfoResult@bnet@@@bnet@@QEAA@XZ",
 "??1bnet_UniquePtr_dtor@f4m_1426c4e50@@QEAA@XZ": "??1?$UniquePtr@VTwitchAccountInfoResult@bnet@@@bnet@@QEAA@XZ",

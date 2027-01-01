@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?BSQueuedResourceCollectionBase_DoOnCanceled@f4m_141ca89f0@@YAXPEAVBGSArtObjectCloneTask@1@@Z": "?DoOnCanceled@BSQueuedResourceCollectionBase@@MEAAXXZ",
 "?BSQueuedResourceCollectionBase_DoOnChildrenFinished@f4m_141ca8a00@@YAX_K@Z": "?DoOnChildrenFinished@BSQueuedResourceCollectionBase@@MEAAXXZ",
 "?BSQueuedResourceCollectionBase_DoOnCollectionFinished@f4m_141ca8b90@@YAXPEAVBGSQueuedGrassModelHandles@1@@Z": "?DoOnCollectionFinished@BSQueuedResourceCollectionBase@@MEAAXXZ",

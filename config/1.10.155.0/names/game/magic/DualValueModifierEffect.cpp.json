@@ -1,5 +1,24 @@
 {
-"1": {
+"2": {
+"?ActiveEffect_GetMagnitude@f4m_140c5ce90@@YAMPEAUBlock_140c5ce90@1@@Z": "?GetMagnitude@ActiveEffect@@QEBAMXZ",
+"?ActiveEffect_QEffectSetting@f4m_140c5ce90@@YAPEAURecord_140c5ce90@1@PEAUBlock_140c5ce90@1@@Z": "?QEffectSetting@ActiveEffect@@QEBAPEAVEffectSetting@@XZ",
+"?BSTSingletonImplicit_QInstance@f4m_140c5ce90@@YAAEAUObject_140c5ce90@1@XZ": "?QInstance@?$BSTSingletonImplicit@VActorValue@@@@SAAEAVActorValue@@XZ",
+"?DualValueModifierEffect_IsCausingRadDamage@f4m_140c5ce90@@YA_NPEAUBlock_140c5ce90@1@@Z": "?IsCausingRadDamage@DualValueModifierEffect@@UEAA_NXZ",
+"?GetMagnitude@ActiveEffect@f4m_140c5cdc0@@QEBAMXZ": "?GetMagnitude@ActiveEffect@@QEBAMXZ",
+"?IsCausingHealthDamage@DualValueModifierEffect@f4m_140c5cdc0@@UEAA_NXZ": "?IsCausingHealthDamage@DualValueModifierEffect@@UEAA_NXZ",
+"?QEffectSetting@ActiveEffect@f4m_140c5cdc0@@QEBAPEAVEffectSetting@2@XZ": "?QEffectSetting@ActiveEffect@@QEBAPEAVEffectSetting@@XZ",
+"?QInstance@?$BSTSingletonImplicit@VActorValue@f4m_140c5cdc0@@@f4m_140c5cdc0@@SAAEAVActorValue@2@XZ": "?QInstance@?$BSTSingletonImplicit@VActorValue@@@@SAAEAVActorValue@@XZ"
+},
+"3": {
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?DAT_1438cc980@f4m_140c5cc80@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_140c5cc80@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?DualValueModifierEffect_Instantiate@f4m_140c5cc80@@YAPEAXPEAX00@Z": "?Instantiate@DualValueModifierEffect@@SAPEAVActiveEffect@@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z",
+"?DualValueModifierEffect_ctor@f4m_140c5cc80@@YAPEAXPEAX000@Z": "??0DualValueModifierEffect@@QEAA@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z",
+"?MemoryManager_UpdateInitState@f4m_140c5cc80@@YAXPEAVMemoryManager@@PEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?etMemContextS@f4m_140c5cc80@@3HA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+},
+"4": {
 "?ActiveEffectFactory_AutoAERegistrar_ctor@f4m_142a95c90@@YAXPEAXIP6AXXZH1@Z": "??0AutoAERegistrar@ActiveEffectFactory@@QEAA@W4ArchetypeID@EffectArchetypes@@P6APEAVActiveEffect@@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@ZP6A_NPEAVMagicCaster@@23AEAI@ZP6A_NAEAUCheckTargetArgs@1@@Z@Z",
 "?ActiveEffect_AdjustForPerks@f4m_140c5cac0@@YAXPEAUObject@1@_K1@Z": "?AdjustForPerks@ActiveEffect@@UEAAXPEAVActor@@PEAVMagicTarget@@@Z",
 "?ActiveEffect_LoadGame@f4m_140c5cc00@@YAXPEAUObject@1@@Z": "?LoadGame@ActiveEffect@@UEAAXPEAVBGSLoadFormBuffer@@@Z",
@@ -121,24 +140,5 @@
 "?vBS2HkScaleSC_f@f4m_142a95d40@@3MA": "vBS2HkScaleSC",
 "?vHk2BSScaleSC_f@f4m_142a95d70@@3MA": "vHk2BSScaleSC",
 "DAT_1458cd038": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPathing@@U?$BSTSingletonSDMOpStaticBuffer@VPathing@@@@@@@@CAAEAPEAVPathing@@XZ@4PEAV3@EA"
-},
-"2": {
-"?ActiveEffect_GetMagnitude@f4m_140c5ce90@@YAMPEAUBlock_140c5ce90@1@@Z": "?GetMagnitude@ActiveEffect@@QEBAMXZ",
-"?ActiveEffect_QEffectSetting@f4m_140c5ce90@@YAPEAURecord_140c5ce90@1@PEAUBlock_140c5ce90@1@@Z": "?QEffectSetting@ActiveEffect@@QEBAPEAVEffectSetting@@XZ",
-"?BSTSingletonImplicit_QInstance@f4m_140c5ce90@@YAAEAUObject_140c5ce90@1@XZ": "?QInstance@?$BSTSingletonImplicit@VActorValue@@@@SAAEAVActorValue@@XZ",
-"?DualValueModifierEffect_IsCausingRadDamage@f4m_140c5ce90@@YA_NPEAUBlock_140c5ce90@1@@Z": "?IsCausingRadDamage@DualValueModifierEffect@@UEAA_NXZ",
-"?GetMagnitude@ActiveEffect@f4m_140c5cdc0@@QEBAMXZ": "?GetMagnitude@ActiveEffect@@QEBAMXZ",
-"?IsCausingHealthDamage@DualValueModifierEffect@f4m_140c5cdc0@@UEAA_NXZ": "?IsCausingHealthDamage@DualValueModifierEffect@@UEAA_NXZ",
-"?QEffectSetting@ActiveEffect@f4m_140c5cdc0@@QEBAPEAVEffectSetting@2@XZ": "?QEffectSetting@ActiveEffect@@QEBAPEAVEffectSetting@@XZ",
-"?QInstance@?$BSTSingletonImplicit@VActorValue@f4m_140c5cdc0@@@f4m_140c5cdc0@@SAAEAVActorValue@2@XZ": "?QInstance@?$BSTSingletonImplicit@VActorValue@@@@SAAEAVActorValue@@XZ"
-},
-"3": {
-"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?DAT_1438cc980@f4m_140c5cc80@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_140c5cc80@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?DualValueModifierEffect_Instantiate@f4m_140c5cc80@@YAPEAXPEAX00@Z": "?Instantiate@DualValueModifierEffect@@SAPEAVActiveEffect@@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z",
-"?DualValueModifierEffect_ctor@f4m_140c5cc80@@YAPEAXPEAX000@Z": "??0DualValueModifierEffect@@QEAA@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z",
-"?MemoryManager_UpdateInitState@f4m_140c5cc80@@YAXPEAVMemoryManager@@PEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?etMemContextS@f4m_140c5cc80@@3HA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 }
 }

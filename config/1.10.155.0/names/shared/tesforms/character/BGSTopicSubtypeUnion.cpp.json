@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?BGSLoadGameBuffer_LoadDataEndian@f4m_1405a11f0@@YA_K_K0II@Z": "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
 "?BGSLoadGameBuffer_LoadFormID@f4m_1405a11f0@@YA_K_K0@Z": "?LoadFormID@BGSLoadGameBuffer@@QEAA_NAEAI@Z",
 "?BGSSaveGameBuffer_SaveDataEndian@f4m_1405a1170@@YA_K_K0III@Z": "?SaveDataEndian@BGSSaveGameBuffer@@QEAAXPEBXIII@Z",

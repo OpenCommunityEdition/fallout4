@@ -1,0 +1,25 @@
+// The inline functions and templates of headers that the original's compiler wrote out for BSGeometry.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) NiUpdateData;
+class __declspec(dllexport) BSGeometry;
+class __declspec(dllexport) NiAVObject;
+class __declspec(dllexport) NiBound;
+
+#include "gamebryo/corelibs/nimain/bsgeometry.h"
+#include "gamebryo/corelibs/nimain/bsskininstance.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nibound.h"
+#include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/niproperty.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
+
+template void NiBinaryStreamLoad<unsigned __int64>(NiBinaryStream &, unsigned __int64 *, unsigned int);
+template void NiBinaryStreamSave<unsigned __int64>(NiBinaryStream &, unsigned __int64 const *, unsigned int);
+template void NiStreamLoadBinary<unsigned __int64>(NiStream &, unsigned __int64 &);
+template void NiStreamSaveBinary<unsigned __int64>(NiStream &, unsigned __int64 const &);
+template NiPointer<BSSkin::Instance>::NiPointer<BSSkin::Instance>();
+template NiPointer<NiProperty>::NiPointer<NiProperty>();
+template NiPointer<BSSkin::Instance>::~NiPointer<BSSkin::Instance>();
+template BSSkin::Instance * NiPointer<BSSkin::Instance>::operator->() const;

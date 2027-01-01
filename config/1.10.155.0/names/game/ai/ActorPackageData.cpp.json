@@ -1,5 +1,12 @@
 {
-"1": {
+"2": {
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?DAT_1438cc980@@3DA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?MemoryManager_UpdateInitState@@YAXPEAXPEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+},
+"3": {
 "??1ActorPackageData@f4m_140e228d0@@UEAA@XZ": "??1ActorPackageData@@UEAA@XZ",
 "??_7ActorPackageData@f4m_140e228d0@@6B@": "??_7ActorPackageData@@6B@",
 "?ActorPackageData_CreateActorPackageDataFromType@f4m_140e229c0@@YAPEAUObject_140e229c0@1@H@Z": "?CreateActorPackageDataFromType@ActorPackageData@@SAPEAV1@W4PTYPE@@@Z",
@@ -53,12 +60,5 @@
 "?lambda_d90f4651@f4m_140e22d20@@YA_NAEBQEAUAsset@1@@Z": "<lambda_d90f4651114b8e46f75a581d69a30c0c>::<helper_func_cdecl>",
 "?lambda_d90f4651_op_call@f4m_140e22cd0@@YA_NPEAXAEBQEAUManagedObject@1@@Z": "<lambda_d90f4651114b8e46f75a581d69a30c0c>::operator()",
 "?lambda_e6d13d00_op_call@f4m_140e22c40@@YA_NPEAIPEAPEAX@Z": "<lambda_e6d13d006c2243d06d7bbebc34e9f211>::operator()"
-},
-"2": {
-"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?DAT_1438cc980@@3DA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_UpdateInitState@@YAXPEAXPEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 }
 }

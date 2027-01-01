@@ -1,0 +1,20 @@
+== python3 bootstrap.py 16:50:00
+1.10.155.0/fallout4_pc_final: 4108 objects, 4065 with source
+1.10.155.0/fallout4_pc_beta: 5025 objects, 4063 with source
+27 files are not built, because they need another compiler: see docs/setup.md
+== python3 bootstrap.py 16:55:15
+1.10.155.0/fallout4_pc_final: 4108 objects, 4065 with source
+1.10.155.0/fallout4_pc_beta: 5025 objects, 4063 with source
+27 files are not built, because they need another compiler: see docs/setup.md
+== python3 bootstrap.py 17:07:43
+1.10.155.0/fallout4_pc_final: 4108 objects, 4065 with source
+1.10.155.0/fallout4_pc_beta: 5025 objects, 4063 with source
+27 files are not built, because they need another compiler: see docs/setup.md
+== python3 bootstrap.py 17:12:00
+1.10.155.0/fallout4_pc_final: 4108 objects, 4065 with source
+1.10.155.0/fallout4_pc_beta: 5025 objects, 4063 with source
+27 files are not built, because they need another compiler: see docs/setup.md
+== python3 bootstrap.py 17:13:55
+1.10.155.0/fallout4_pc_final: 4108 objects, 4065 with source
+1.10.155.0/fallout4_pc_beta: 5025 objects, 4063 with source
+27 files are not built, because they need another compiler: see docs/setup.md

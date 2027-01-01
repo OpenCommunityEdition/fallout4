@@ -1,5 +1,5 @@
 {
-"1": {
+"3": {
 "?png_create_read_struct_2@f4m_14245cfc0@@YAX_K000000@Z": "png_create_read_struct_2",
 "?png_create_read_struct_f@f4m_14245cfc0@@YAX_K000@Z": "png_create_read_struct",
 "?png_read_start_row@f4m_14245c1a0@@YAXPEAX@Z": "png_read_start_row",

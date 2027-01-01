@@ -1,5 +1,23 @@
 {
-"1": {
+"2": {
+"?BindScriptObject_1412c5df0@f4m_1412c5df0@@YAPEAU_1412c5df0_Variable@1@PEAU21@PEAXPEAU_1412c5df0_VM@1@@Z": "BSScript::Internal::CreateVarFromValue<Actor>",
+"?ResolveScriptVarType_1412c6340@f4m_1412c6340@@YAPEAU_1412c6340_VarType@1@PEAU21@PEAU_1412c6340_VM@1@@Z": "?QTypeInfo@?$TypeTraits@PEBVActor@@@BSScript@@SA?AVTypeInfo@2@AEAVIVirtualMachine@2@@Z",
+"?ResolveScriptVarType_1412c63c0@f4m_1412c63c0@@YAPEAU_1412c63c0_VarType@1@PEAU21@PEAU_1412c63c0_VM@1@@Z": "?QTypeInfo@?$TypeTraits@PEBVTESObjectREFR@@@BSScript@@SA?AVTypeInfo@2@AEAVIVirtualMachine@2@@Z",
+"BSFixedString_QString": "?QString@BSFixedString@@QEBAPEBDXZ",
+"BSScript_Internal_BindCObject": "BSScript::Internal::BindCObject<Actor>",
+"BSScript_Object_DecRef": "?DecRef@Object@BSScript@@QEAAIXZ",
+"BSScript_Object_dtor": "??1Object@BSScript@@QEAA@XZ",
+"BSScript_TypeInfo_GetObjectTypeInfo": "?GetObjectTypeInfo@TypeInfo@BSScript@@QEBAPEAVObjectTypeInfo@2@XZ",
+"BSScript_TypeInfo_ctor": "??0TypeInfo@BSScript@@QEAA@AEBV?$BSTSmartPointer@VObjectTypeInfo@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@_N@Z",
+"BSScript_TypeInfo_ctor_2": "??0TypeInfo@BSScript@@QEAA@PEAVObjectTypeInfo@1@_N@Z",
+"BSScript_Variable_Cleanup": "?Cleanup@Variable@BSScript@@AEAAXXZ",
+"BSScript_Variable_FromObject": "?FromObject@Variable@BSScript@@QEAAXAEBV?$BSTSmartPointer@VObject@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
+},
+"3": {
 "?BSFixedString_QString@f4m_1412c5bc0@@YAPEBDPEBUBSFixedString@1@@Z": "?QString@BSFixedString@@QEBAPEBDXZ",
 "?BSFixedString_ctor@f4m_142ad1b90@@YAXPEAUBSFixedString@1@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
 "?BSFixedString_ctor@f4m_142ad1bc0@@YAXPEAX0@Z": "??0BSFixedString@@QEAA@PEBD@Z",
@@ -159,23 +177,5 @@
 "QNoneValue_2_destroy_noneVar": "??__FnoneVar@?1??QNoneValue@Variable@BSScript@@SAAEBV12@XZ@YAXXZ",
 "atexit_f": "atexit",
 "etMemContextS": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
-"2": {
-"?BindScriptObject_1412c5df0@f4m_1412c5df0@@YAPEAU_1412c5df0_Variable@1@PEAU21@PEAXPEAU_1412c5df0_VM@1@@Z": "BSScript::Internal::CreateVarFromValue<Actor>",
-"?ResolveScriptVarType_1412c6340@f4m_1412c6340@@YAPEAU_1412c6340_VarType@1@PEAU21@PEAU_1412c6340_VM@1@@Z": "?QTypeInfo@?$TypeTraits@PEBVActor@@@BSScript@@SA?AVTypeInfo@2@AEAVIVirtualMachine@2@@Z",
-"?ResolveScriptVarType_1412c63c0@f4m_1412c63c0@@YAPEAU_1412c63c0_VarType@1@PEAU21@PEAU_1412c63c0_VM@1@@Z": "?QTypeInfo@?$TypeTraits@PEBVTESObjectREFR@@@BSScript@@SA?AVTypeInfo@2@AEAVIVirtualMachine@2@@Z",
-"BSFixedString_QString": "?QString@BSFixedString@@QEBAPEBDXZ",
-"BSScript_Internal_BindCObject": "BSScript::Internal::BindCObject<Actor>",
-"BSScript_Object_DecRef": "?DecRef@Object@BSScript@@QEAAIXZ",
-"BSScript_Object_dtor": "??1Object@BSScript@@QEAA@XZ",
-"BSScript_TypeInfo_GetObjectTypeInfo": "?GetObjectTypeInfo@TypeInfo@BSScript@@QEBAPEAVObjectTypeInfo@2@XZ",
-"BSScript_TypeInfo_ctor": "??0TypeInfo@BSScript@@QEAA@AEBV?$BSTSmartPointer@VObjectTypeInfo@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@_N@Z",
-"BSScript_TypeInfo_ctor_2": "??0TypeInfo@BSScript@@QEAA@PEAVObjectTypeInfo@1@_N@Z",
-"BSScript_Variable_Cleanup": "?Cleanup@Variable@BSScript@@AEAAXXZ",
-"BSScript_Variable_FromObject": "?FromObject@Variable@BSScript@@QEAAXAEBV?$BSTSmartPointer@VObject@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
-"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
 }
 }

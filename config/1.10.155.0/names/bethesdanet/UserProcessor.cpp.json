@@ -1,5 +1,17 @@
 {
-"1": {
+"2": {
+"??_7?$Callback@VSessionAuthResult@bnet@f4m_14264a9e0@@VHttpResponseInfo@23@@bnet@f4m_14264a9e0@@6B@": "??_7?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@bnet@@6B@",
+"?Append@?$FixedString@D$0BAA@$0A@$0A@V?$StdAllocator@D@_impl@bnet@f4m_14264a9e0@@@_detail@_impl@bnet@f4m_14264a9e0@@AEAAXPEBD_K@Z": "?Append@?$FixedString@D$0BAA@$0A@$0A@V?$StdAllocator@D@_impl@bnet@@@_detail@_impl@bnet@@AEAAXPEBD_K@Z",
+"?DAT_143058d48@f4m_14264a9e0@@3QBDB": "??_C@_0CM@JCPIKHGO@Session?5was?5expired?5before?5it?5co@",
+"?OnPump@SessionProcessor@UserProcessor@bnet@f4m_14264a9e0@@QEAAXAEAV234@AEAVInternalUser@34@V?$time_point@Usystem_clock@chrono@std@@V?$duration@_JU?$ratio@$00$0JIJGIA@@std@@@23@@chrono@std@@@Z": "?OnPump@SessionProcessor@UserProcessor@bnet@@QEAAXAEAV23@AEAVInternalUser@3@V?$time_point@Usystem_clock@chrono@std@@V?$duration@_JU?$ratio@$00$0JIJGIA@@std@@@23@@chrono@std@@@Z",
+"?Release@?$Observer@V?$Observable@VAsyncOperation@_impl@bnet@f4m_14264a9e0@@W4BNetError@34@@_impl@bnet@f4m_14264a9e0@@@_impl@bnet@f4m_14264a9e0@@QEAAXXZ": "?Release@?$Observer@V?$Observable@VAsyncOperation@_impl@bnet@@W4BNetError@3@@_impl@bnet@@@_impl@bnet@@QEAAXXZ",
+"?bnet_MakeCallback@f4m_14264a9e0@@YA?AV?$CallbackWrapper@V?$Callback@VSessionAuthResult@bnet@f4m_14264a9e0@@VHttpResponseInfo@23@@bnet@f4m_14264a9e0@@Vlambda_588386b9a62f46a0d077492bf9f69e10@3@@bnet@1@AEBVlambda_588386b9a62f46a0d077492bf9f69e10@1@@Z": "??$MakeCallback@V?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@bnet@@V<lambda_588386b9a62f46a0d077492bf9f69e10>@@@bnet@@YA?AV?$CallbackWrapper@V?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@bnet@@V<lambda_588386b9a62f46a0d077492bf9f69e10>@@@0@$$QEAV<lambda_588386b9a62f46a0d077492bf9f69e10>@@@Z",
+"?bnet_OnInternalError_operator@OnInternalError@bnet@f4m_14264a9e0@@QEBAXAEBVBNetErrorResult@23@@Z": "??ROnInternalError@bnet@@QEBAXAEBVBNetErrorResult@1@@Z",
+"?bnet_SessionAuthResult_dtor@SessionAuthResult@bnet@f4m_14264a9e0@@QEAAXXZ": "??1SessionAuthResult@bnet@@QEAA@XZ",
+"?bnet_Session_Refresh@f4m_14264a9e0@@YA?AV?$Observer@V?$Observable@VAsyncOperation@_impl@bnet@f4m_14264a9e0@@W4BNetError@34@@_impl@bnet@f4m_14264a9e0@@@_impl@bnet@1@AEBVInternalUser@41@AEBV?$Callback@VSessionAuthResult@bnet@f4m_14264a9e0@@VHttpResponseInfo@23@@41@@Z": "?Refresh@Session@bnet@@YA?AVAsyncOperationProxy@2@AEBVInternalUser@2@AEBV?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@2@@Z",
+"?impl_StringUtil_CodePointLength@f4m_14264a9e0@@YA_KPEBD@Z": "?CodePointLength@StringUtil@_impl@bnet@@SA_KPEBD@Z"
+},
+"3": {
 "??$New@UCW@bnet@f4m_142649db0@@AEBU123@@Memory@_impl@bnet@f4m_142649db0@@SAPEAUCW@23@AEBU423@@Z": "??$New@V?$CallbackWrapper@V?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@bnet@@V<lambda_588386b9a62f46a0d077492bf9f69e10>@@@bnet@@V12@@Memory@_impl@bnet@@SAPEAV?$CallbackWrapper@V?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@bnet@@V<lambda_588386b9a62f46a0d077492bf9f69e10>@@@2@$$QEAV32@@Z",
 "??0Member178@bnet_UserProvider_ctor@f4m_14264a1d0@@QEAA@PEAX@Z": "??0UserProvider@bnet@@QEAA@AEBVUser@1@@Z",
 "??0Member188@impl_WinSRWMutex_ctor@f4m_14264a1d0@@QEAA@XZ": "??0WinSRWMutex@_impl@bnet@@QEAA@XZ",
@@ -127,17 +139,5 @@
 "bnet_SessionAuthResult_ctor": "??0SessionAuthResult@bnet@@QEAA@XZ",
 "impl_Memory_s_allocator": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A",
 "std_Ptr_base_Resetw": "??$_Resetw@VInternalUser@bnet@@@?$_Ptr_base@VInternalUser@bnet@@@std@@QEAAXPEAVInternalUser@bnet@@PEAV_Ref_count_base@1@@Z"
-},
-"2": {
-"??_7?$Callback@VSessionAuthResult@bnet@f4m_14264a9e0@@VHttpResponseInfo@23@@bnet@f4m_14264a9e0@@6B@": "??_7?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@bnet@@6B@",
-"?Append@?$FixedString@D$0BAA@$0A@$0A@V?$StdAllocator@D@_impl@bnet@f4m_14264a9e0@@@_detail@_impl@bnet@f4m_14264a9e0@@AEAAXPEBD_K@Z": "?Append@?$FixedString@D$0BAA@$0A@$0A@V?$StdAllocator@D@_impl@bnet@@@_detail@_impl@bnet@@AEAAXPEBD_K@Z",
-"?DAT_143058d48@f4m_14264a9e0@@3QBDB": "??_C@_0CM@JCPIKHGO@Session?5was?5expired?5before?5it?5co@",
-"?OnPump@SessionProcessor@UserProcessor@bnet@f4m_14264a9e0@@QEAAXAEAV234@AEAVInternalUser@34@V?$time_point@Usystem_clock@chrono@std@@V?$duration@_JU?$ratio@$00$0JIJGIA@@std@@@23@@chrono@std@@@Z": "?OnPump@SessionProcessor@UserProcessor@bnet@@QEAAXAEAV23@AEAVInternalUser@3@V?$time_point@Usystem_clock@chrono@std@@V?$duration@_JU?$ratio@$00$0JIJGIA@@std@@@23@@chrono@std@@@Z",
-"?Release@?$Observer@V?$Observable@VAsyncOperation@_impl@bnet@f4m_14264a9e0@@W4BNetError@34@@_impl@bnet@f4m_14264a9e0@@@_impl@bnet@f4m_14264a9e0@@QEAAXXZ": "?Release@?$Observer@V?$Observable@VAsyncOperation@_impl@bnet@@W4BNetError@3@@_impl@bnet@@@_impl@bnet@@QEAAXXZ",
-"?bnet_MakeCallback@f4m_14264a9e0@@YA?AV?$CallbackWrapper@V?$Callback@VSessionAuthResult@bnet@f4m_14264a9e0@@VHttpResponseInfo@23@@bnet@f4m_14264a9e0@@Vlambda_588386b9a62f46a0d077492bf9f69e10@3@@bnet@1@AEBVlambda_588386b9a62f46a0d077492bf9f69e10@1@@Z": "??$MakeCallback@V?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@bnet@@V<lambda_588386b9a62f46a0d077492bf9f69e10>@@@bnet@@YA?AV?$CallbackWrapper@V?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@bnet@@V<lambda_588386b9a62f46a0d077492bf9f69e10>@@@0@$$QEAV<lambda_588386b9a62f46a0d077492bf9f69e10>@@@Z",
-"?bnet_OnInternalError_operator@OnInternalError@bnet@f4m_14264a9e0@@QEBAXAEBVBNetErrorResult@23@@Z": "??ROnInternalError@bnet@@QEBAXAEBVBNetErrorResult@1@@Z",
-"?bnet_SessionAuthResult_dtor@SessionAuthResult@bnet@f4m_14264a9e0@@QEAAXXZ": "??1SessionAuthResult@bnet@@QEAA@XZ",
-"?bnet_Session_Refresh@f4m_14264a9e0@@YA?AV?$Observer@V?$Observable@VAsyncOperation@_impl@bnet@f4m_14264a9e0@@W4BNetError@34@@_impl@bnet@f4m_14264a9e0@@@_impl@bnet@1@AEBVInternalUser@41@AEBV?$Callback@VSessionAuthResult@bnet@f4m_14264a9e0@@VHttpResponseInfo@23@@41@@Z": "?Refresh@Session@bnet@@YA?AVAsyncOperationProxy@2@AEBVInternalUser@2@AEBV?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@2@@Z",
-"?impl_StringUtil_CodePointLength@f4m_14264a9e0@@YA_KPEBD@Z": "?CodePointLength@StringUtil@_impl@bnet@@SA_KPEBD@Z"
 }
 }

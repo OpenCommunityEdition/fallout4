@@ -1,5 +1,129 @@
 {
-"1": {
+"2": {
+"??0Flow@bnet_UserCredentialsAuthenticationFlow_ctor@bnet@@QEAA@AEAVGlobalInfo@2@PEAVIHttpConnectionProvider@2@AEAVExternalAuthInfo@2@PEAXW4Platform@2@PEAVIJobCollection@2@AEAVOnOperationCompleted@2@AEAV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z": "??0UserCredentialsAuthenticationFlow@bnet@@QEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@PEBD2W4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
+"??0Handle@@QEAA@PEAUSource@@@Z": "??0AsyncOperationProxy@bnet@@QEAA@PEAV?$Observable@VAsyncOperation@_impl@bnet@@W4BNetError@3@@_impl@1@@Z",
+"??0JobHandle@impl_UniquePtrFactory_Create@bnet@@QEAA@PEAVJob@2@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
+"??2Flow@bnet_UserCredentialsAuthenticationFlow_ctor@bnet@@SAPEAX_KPEAX@Z": "??0UserCredentialsAuthenticationFlow@bnet@@QEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@PEBD2W4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
+"?Enqueue@JobHandle@impl_UniquePtrFactory_Create@bnet@@QEBAXAEAVIJobCollection@3@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
+"?bnet_Account_CredentialsAuthenticate@Account@bnet@@SA?AVHandle@@AEAVExternalAuthInfo@2@PEAXAEAV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z": "?CredentialsAuthenticate@Account@bnet@@SA?AVAsyncOperationProxy@2@PEBD0AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z",
+"?bnet_GetCurrentPlatform@@YAHXZ": "?GetCurrentPlatform@bnet@@YA?AW4Platform@1@XZ",
+"?bnet_g_bnet@@3PEAVInternalBNet@bnet@@EA": "?g_bnet@bnet@@3PEAVInternalBNet@1@EA",
+"?dtor$0@?0??bnet_Account_CredentialsAuthenticate@Account@bnet@@SA?AVHandle@@AEAVExternalAuthInfo@2@PEAXAEAV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z@4HA": "?CredentialsAuthenticate@Account@bnet@@SA?AVAsyncOperationProxy@2@PEBD0AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z",
+"?impl_Memory_s_allocator@@3P6APEAX_K@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A"
+},
+"3": {
+"??0Flow@bnet_ExternalAuthenticationFlow_ctor@bnet@@QEAA@AEAVGlobalInfo@2@PEAVIHttpConnectionProvider@2@AEAVExternalAuthInfo@2@PEAXW4Platform@2@PEAVIJobCollection@2@AEAVOnOperationCompleted@2@AEAV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z": "??0ExternalAuthenticationFlow@bnet@@QEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@AEBUExternalAuthInfo@1@2W4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
+"??0Handle@@QEAA@PEAUSource@@@Z": "??0AsyncOperationProxy@bnet@@QEAA@PEAV?$Observable@VAsyncOperation@_impl@bnet@@W4BNetError@3@@_impl@1@@Z",
+"??0JobHandle@impl_UniquePtrFactory_Create@bnet@@QEAA@PEAVJob@2@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
+"??2Flow@bnet_ExternalAuthenticationFlow_ctor@bnet@@SAPEAX_KPEAX@Z": "??0ExternalAuthenticationFlow@bnet@@QEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@AEBUExternalAuthInfo@1@2W4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
+"?Enqueue@JobHandle@impl_UniquePtrFactory_Create@bnet@@QEBAXAEAVIJobCollection@3@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
+"?bnet_Account_ExternalAuthenticate@Account@bnet@@SA?AVHandle@@AEAVExternalAuthInfo@2@PEAXAEAV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z": "?ExternalAuthenticate@Account@bnet@@SA?AVAsyncOperationProxy@2@AEBUExternalAuthInfo@2@0AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z",
+"?bnet_GetCurrentPlatform@@YAHXZ": "?GetCurrentPlatform@bnet@@YA?AW4Platform@1@XZ",
+"?bnet_g_bnet@@3PEAVInternalBNet@bnet@@EA": "?g_bnet@bnet@@3PEAVInternalBNet@1@EA",
+"?dtor$0@?0??bnet_Account_ExternalAuthenticate@Account@bnet@@SA?AVHandle@@AEAVExternalAuthInfo@2@PEAXAEAV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z@4HA": "?ExternalAuthenticate@Account@bnet@@SA?AVAsyncOperationProxy@2@AEBUExternalAuthInfo@2@0AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z",
+"?impl_Memory_s_allocator@@3P6APEAX_K@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A"
+},
+"4": {
+"??0ExternalAuthenticationFlow@bnet_ExternalAuthenticationFlow_ctor@bnet@@QEAA@AEAVGlobalInfo@2@PEAVIHttpConnectionProvider@2@AEAVExternalAuthInfo@2@_NW4Platform@2@PEAVIJobCollection@2@AEAVOnOperationCompleted@2@AEAV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z": "??0ExternalAuthenticationFlow@bnet@@QEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@AEBUExternalAuthInfo@1@_NW4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
+"??0Handle@@QEAA@PEAUSource@@@Z": "??0AsyncOperationProxy@bnet@@QEAA@PEAV?$Observable@VAsyncOperation@_impl@bnet@@W4BNetError@3@@_impl@1@@Z",
+"??0JobHandle@impl_UniquePtrFactory_Create@bnet@@QEAA@PEAVJob@2@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
+"??2ExternalAuthenticationFlow@bnet_ExternalAuthenticationFlow_ctor@bnet@@SAPEAX_KPEAX@Z": "??0ExternalAuthenticationFlow@bnet@@QEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@AEBUExternalAuthInfo@1@_NW4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
+"?Enqueue@JobHandle@impl_UniquePtrFactory_Create@bnet@@QEBAXAEAVIJobCollection@3@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
+"?ExternalAuthenticate@Account@bnet@@SA?AVHandle@@AEAVExternalAuthInfo@2@AEAV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z": "?ExternalAuthenticate@Account@bnet@@SA?AVAsyncOperationProxy@2@AEBUExternalAuthInfo@2@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z",
+"?bnet_GetCurrentPlatform@@YAHXZ": "?GetCurrentPlatform@bnet@@YA?AW4Platform@1@XZ",
+"?bnet_g_bnet@@3PEAVInternalBNet@bnet@@EA": "?g_bnet@bnet@@3PEAVInternalBNet@1@EA",
+"?impl_Memory_s_allocator@@3P6APEAX_K@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A"
+},
+"5": {
+"??0ExternalAuthenticationFlow@bnet_ExternalAuthenticationFlow_ctor@bnet@@QEAA@AEAVGlobalInfo@2@PEAVIHttpConnectionProvider@2@AEAVExternalAuthInfo@2@_NW4Platform@2@PEAVIJobCollection@2@AEAVOnOperationCompleted@2@AEAV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z": "??0ExternalAuthenticationFlow@bnet@@QEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@AEBUExternalAuthInfo@1@_NW4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
+"??0Handle@@QEAA@PEAUSource@@@Z": "??0AsyncOperationProxy@bnet@@QEAA@PEAV?$Observable@VAsyncOperation@_impl@bnet@@W4BNetError@3@@_impl@1@@Z",
+"??0JobHandle@impl_UniquePtrFactory_Create@bnet@@QEAA@PEAVJob@2@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
+"??2ExternalAuthenticationFlow@bnet_ExternalAuthenticationFlow_ctor@bnet@@SAPEAX_KPEAX@Z": "??0ExternalAuthenticationFlow@bnet@@QEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@AEBUExternalAuthInfo@1@_NW4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
+"?Enqueue@JobHandle@impl_UniquePtrFactory_Create@bnet@@QEBAXAEAVIJobCollection@3@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
+"?ExternalAuthenticate@Account@bnet@@SA?AVHandle@@AEAVExternalAuthInfo@2@_NAEAV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z": "?ExternalAuthenticate@Account@bnet@@SA?AVAsyncOperationProxy@2@AEBUExternalAuthInfo@2@_NAEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z",
+"?bnet_GetCurrentPlatform@@YAHXZ": "?GetCurrentPlatform@bnet@@YA?AW4Platform@1@XZ",
+"?bnet_g_bnet@@3PEAVInternalBNet@bnet@@EA": "?g_bnet@bnet@@3PEAVInternalBNet@1@EA",
+"?impl_Memory_s_allocator@@3P6APEAX_K@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A"
+},
+"6": {
+"??0Flow@bnet_GameAccountUserCredentialsAuthenticationFlow_ctor@bnet@@QEAA@AEAVGlobalInfo@2@PEAVIHttpConnectionProvider@2@AEAVExternalAuthInfo@2@PEAXW4Platform@2@PEAVIJobCollection@2@AEAVOnOperationCompleted@2@AEAV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z": "??0GameAccountUserCredentialsAuthenticationFlow@bnet@@QEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@PEBD2W4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
+"??0Handle@@QEAA@PEAUSource@@@Z": "??0AsyncOperationProxy@bnet@@QEAA@PEAV?$Observable@VAsyncOperation@_impl@bnet@@W4BNetError@3@@_impl@1@@Z",
+"??0JobHandle@impl_UniquePtrFactory_Create@bnet@@QEAA@PEAVJob@2@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
+"??2Flow@bnet_GameAccountUserCredentialsAuthenticationFlow_ctor@bnet@@SAPEAX_KPEAX@Z": "??0GameAccountUserCredentialsAuthenticationFlow@bnet@@QEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@PEBD2W4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
+"?Enqueue@JobHandle@impl_UniquePtrFactory_Create@bnet@@QEBAXAEAVIJobCollection@3@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
+"?bnet_Account_GameAccountCredentialsAuthenticate@Account@bnet@@SA?AVHandle@@AEAVExternalAuthInfo@2@PEAXAEAV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z": "?GameAccountCredentialsAuthenticate@Account@bnet@@SA?AVAsyncOperationProxy@2@PEBD0AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z",
+"?bnet_GetCurrentPlatform@@YAHXZ": "?GetCurrentPlatform@bnet@@YA?AW4Platform@1@XZ",
+"?bnet_g_bnet@@3PEAVInternalBNet@bnet@@EA": "?g_bnet@bnet@@3PEAVInternalBNet@1@EA",
+"?dtor$0@?0??bnet_Account_GameAccountCredentialsAuthenticate@Account@bnet@@SA?AVHandle@@AEAVExternalAuthInfo@2@PEAXAEAV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z@4HA": "?GameAccountCredentialsAuthenticate@Account@bnet@@SA?AVAsyncOperationProxy@2@PEBD0AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z",
+"?impl_Memory_s_allocator@@3P6APEAX_K@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A"
+},
+"7": {
+"??0GameAccountExternalAuthenticationFlow@bnet@@QEAA@PEAVSession@1@PEAUCredentials@1@AEBUSteamExternalAuthInfo@1@IPEAX33@Z": "??0GameAccountExternalAuthenticationFlow@bnet@@QEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@AEBUExternalAuthInfo@1@W4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
+"??0Handle@@QEAA@PEAUSource@@@Z": "??0AsyncOperationProxy@bnet@@QEAA@PEAV?$Observable@VAsyncOperation@_impl@bnet@@W4BNetError@3@@_impl@1@@Z",
+"??0JobHandle@impl_UniquePtrFactory_Create@bnet@@QEAA@PEAVJob@2@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
+"?Enqueue@JobHandle@impl_UniquePtrFactory_Create@bnet@@QEBAXAEAVIJobCollection@3@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
+"?bnet_Account_GameAccountExternalAuthenticate@@YA?AVHandle@@AEBUSteamExternalAuthInfo@bnet@@AEAV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@3@@Z": "?GameAccountExternalAuthenticate@Account@bnet@@SA?AVAsyncOperationProxy@2@AEBUExternalAuthInfo@2@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z",
+"?bnet_GetCurrentPlatform@@YAHXZ": "?GetCurrentPlatform@bnet@@YA?AW4Platform@1@XZ",
+"?bnet_g_bnet@@3PEAVInternalBNet@bnet@@EA": "?g_bnet@bnet@@3PEAVInternalBNet@1@EA",
+"?dtor$0@?0??bnet_Account_GameAccountExternalAuthenticate@@YA?AVHandle@@AEBUSteamExternalAuthInfo@bnet@@AEAV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@3@@Z@4HA": "?GameAccountExternalAuthenticate@Account@bnet@@SA?AVAsyncOperationProxy@2@AEBUExternalAuthInfo@2@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z",
+"?impl_Memory_s_allocator@@3P6APEAX_K@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A"
+},
+"8": {
+"??0ExternalFlow@bnet_AccountQuickCreateFlow_ctor@bnet@@QEAA@PEAVSession@2@PEAUCredentials@2@AEBUSteamExternalAuthInfo@2@IPEAX33@Z": "??0AccountQuickCreateFlow@bnet@@QEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@AEBVAccountQuickCreationInfo@1@W4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
+"??0Handle@@QEAA@PEAUSource@@@Z": "??0AsyncOperationProxy@bnet@@QEAA@PEAV?$Observable@VAsyncOperation@_impl@bnet@@W4BNetError@3@@_impl@1@@Z",
+"??0JobHandle@impl_UniquePtrFactory_Create@bnet@@QEAA@PEAVJob@2@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
+"??2ExternalFlow@bnet_AccountQuickCreateFlow_ctor@bnet@@SAPEAX_KPEAX@Z": "??0AccountQuickCreateFlow@bnet@@QEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@AEBVAccountQuickCreationInfo@1@W4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
+"?Enqueue@JobHandle@impl_UniquePtrFactory_Create@bnet@@QEBAXAEAVIJobCollection@3@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
+"?bnet_Account_QuickCreate@@YA?AVHandle@@AEBUSteamExternalAuthInfo@bnet@@AEAV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@3@@Z": "?QuickCreate@Account@bnet@@SA?AVAsyncOperationProxy@2@AEBVAccountQuickCreationInfo@2@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z",
+"?bnet_GetCurrentPlatform@@YAHXZ": "?GetCurrentPlatform@bnet@@YA?AW4Platform@1@XZ",
+"?bnet_g_bnet@@3PEAVInternalBNet@bnet@@EA": "?g_bnet@bnet@@3PEAVInternalBNet@1@EA",
+"?dtor$0@?0??bnet_Account_QuickCreate@@YA?AVHandle@@AEBUSteamExternalAuthInfo@bnet@@AEAV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@3@@Z@4HA": "?QuickCreate@Account@bnet@@SA?AVAsyncOperationProxy@2@AEBVAccountQuickCreationInfo@2@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z",
+"?impl_Memory_s_allocator@@3P6APEAX_K@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A"
+},
+"9": {
+"??0Handle@@QEAA@PEAUSource@@@Z": "??0AsyncOperationProxy@bnet@@QEAA@PEAV?$Observable@VAsyncOperation@_impl@bnet@@W4BNetError@3@@_impl@1@@Z",
+"??0JobHandle@impl_UniquePtrFactory_Create@bnet@@QEAA@PEAVJob@2@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
+"??0SessionResumeFlow@bnet_SessionResumeFlow_ctor@bnet@@QEAA@PEAVSession@2@PEAUCredentials@2@PEAXI222@Z": "??0SessionResumeFlow@bnet@@QEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@PEBDW4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
+"??2SessionResumeFlow@bnet_SessionResumeFlow_ctor@bnet@@SAPEAX_KPEAX@Z": "??0SessionResumeFlow@bnet@@QEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@PEBDW4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
+"?Enqueue@JobHandle@impl_UniquePtrFactory_Create@bnet@@QEBAXAEAVIJobCollection@3@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
+"?bnet_Account_ResumeLogin@@YA?AVHandle@@PEAXAEAV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@bnet@@@Z": "?ResumeLogin@Account@bnet@@SA?AVAsyncOperationProxy@2@PEBDAEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z",
+"?bnet_GetCurrentPlatform@@YAHXZ": "?GetCurrentPlatform@bnet@@YA?AW4Platform@1@XZ",
+"?bnet_g_bnet@@3PEAVInternalBNet@bnet@@EA": "?g_bnet@bnet@@3PEAVInternalBNet@1@EA",
+"?dtor$0@?0??bnet_Account_ResumeLogin@@YA?AVHandle@@PEAXAEAV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@bnet@@@Z@4HA": "?ResumeLogin@Account@bnet@@SA?AVAsyncOperationProxy@2@PEBDAEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z",
+"?impl_Memory_s_allocator@@3P6APEAX_K@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A"
+},
+"10": {
+"??0Handle@@QEAA@PEAUSource@@@Z": "??0AsyncOperationProxy@bnet@@QEAA@PEAV?$Observable@VAsyncOperation@_impl@bnet@@W4BNetError@3@@_impl@1@@Z",
+"??0JobHandle@impl_UniquePtrFactory_Create@bnet@@QEAA@PEAVJob@2@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
+"??0SessionQuickCreateFlow@bnet@@QEAA@PEAVSession@1@PEAUCredentials@1@PEAXI222@Z": "??0SessionQuickCreateFlow@bnet@@QEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@AEBVAccountQuickCreationInfo@1@W4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
+"?Enqueue@JobHandle@impl_UniquePtrFactory_Create@bnet@@QEBAXAEAVIJobCollection@3@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
+"?bnet_Account_SessionQuickCreate@@YA?AVHandle@@PEAXAEAV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@bnet@@@Z": "?SessionQuickCreate@Account@bnet@@SA?AVAsyncOperationProxy@2@AEBVAccountQuickCreationInfo@2@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z",
+"?bnet_GetCurrentPlatform@@YAHXZ": "?GetCurrentPlatform@bnet@@YA?AW4Platform@1@XZ",
+"?bnet_g_bnet@@3PEAVInternalBNet@bnet@@EA": "?g_bnet@bnet@@3PEAVInternalBNet@1@EA",
+"?dtor$0@?0??bnet_Account_SessionQuickCreate@@YA?AVHandle@@PEAXAEAV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@bnet@@@Z@4HA": "?SessionQuickCreate@Account@bnet@@SA?AVAsyncOperationProxy@2@AEBVAccountQuickCreationInfo@2@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z",
+"?impl_Memory_s_allocator@@3P6APEAX_K@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A"
+},
+"11": {
+"??0Handle@@QEAA@PEAUSource@@@Z": "??0AsyncOperationProxy@bnet@@QEAA@PEAV?$Observable@VAsyncOperation@_impl@bnet@@W4BNetError@3@@_impl@1@@Z",
+"??0JobPtr@impl_UniquePtrFactory_Create@@QEAA@PEAVUnlinkAccountFlow@bnet@@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
+"??0UnlinkAccountFlow@bnet@@QEAA@AEBUSessionContext@1@PEBXAEBIPEBDAEBQEBXAEBUCompletion@1@@Z": "??0UnlinkAccountFlow@bnet@@QEAA@AEBVGlobalInfo@1@AEBVUser@1@AEBW4AuthScheme@1@PEBDAEBVOnOperationCompleted@1@AEBV?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@1@@Z",
+"?Enqueue@JobPtr@impl_UniquePtrFactory_Create@@QEBAXAEAVJobRunner@@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
+"?bnet_Account_UnlinkAccount@@YA?AUHandle@@PEBXAEBIPEBDAEBUCompletion@bnet@@@Z": "?UnlinkAccount@Account@bnet@@SA?AVAsyncOperationProxy@2@AEBVUser@2@AEBW4AuthScheme@2@PEBDAEBV?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@2@@Z",
+"?bnet_g_bnet@@3PEAUBNetClient@@EA": "?g_bnet@bnet@@3PEAVInternalBNet@1@EA",
+"?dtor$0@?0??bnet_Account_UnlinkAccount@@YA?AUHandle@@PEBXAEBIPEBDAEBUCompletion@bnet@@@Z@4HA": "?UnlinkAccount@Account@bnet@@SA?AVAsyncOperationProxy@2@AEBVUser@2@AEBW4AuthScheme@2@PEBDAEBV?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@2@@Z",
+"?impl_Memory_s_allocator@@3P6APEAX_K@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A"
+},
+"12": {
+"??0Handle@@QEAA@PEAUSource@@@Z": "??0AsyncOperationProxy@bnet@@QEAA@PEAV?$Observable@VAsyncOperation@_impl@bnet@@W4BNetError@3@@_impl@1@@Z",
+"??0JobPtr@impl_UniquePtrFactory_Create@@QEAA@PEAVUnlinkAccountFlow@bnet@@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
+"??0UnlinkAccountFlow@bnet@@QEAA@AEBUSessionContext@1@PEBXAEBIIPEBDAEBQEBXAEBUCompletion@1@@Z": "??0UnlinkAccountFlow@bnet@@QEAA@AEBVGlobalInfo@1@AEBVUser@1@AEBW4AuthScheme@1@W4SecretQuestion@1@PEBDAEBVOnOperationCompleted@1@AEBV?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@1@@Z",
+"?Enqueue@JobPtr@impl_UniquePtrFactory_Create@@QEBAXAEAVJobRunner@@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
+"?bnet_Account_UnlinkAccount@@YA?AUHandle@@PEBXAEBIIPEBDAEBUCompletion@bnet@@@Z": "?UnlinkAccount@Account@bnet@@SA?AVAsyncOperationProxy@2@AEBVUser@2@AEBW4AuthScheme@2@W4SecretQuestion@2@PEBDAEBV?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@2@@Z",
+"?bnet_g_bnet@@3PEAUBNetClient@@EA": "?g_bnet@bnet@@3PEAVInternalBNet@1@EA",
+"?dtor$0@?0??bnet_Account_UnlinkAccount@@YA?AUHandle@@PEBXAEBIIPEBDAEBUCompletion@bnet@@@Z@4HA": "?UnlinkAccount@Account@bnet@@SA?AVAsyncOperationProxy@2@AEBVUser@2@AEBW4AuthScheme@2@W4SecretQuestion@2@PEBDAEBV?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@2@@Z",
+"?impl_Memory_s_allocator@@3P6APEAX_K@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A"
+},
+"13": {
 "??$PlacementNew@URetrieveAccountRequest@bnet_ExternalServiceRetrieveAccountRequest_ctor@f4m_1426052e0@@PEAX_KHAEBUArrayView_1426052e0@3@PEBX@MemoryFiveArgs_1425e0000@f4m_1426052e0@@SAPEAURetrieveAccountRequest@bnet_ExternalServiceRetrieveAccountRequest_ctor@1@PEAX0_KHAEBUArrayView_1426052e0@1@PEBX@Z": "??0ExternalServiceRetrieveAccountRequest@bnet@@QEAA@AEBVGlobalInfo@1@PEBDW4AuthScheme@1@V?$ArrayView@PEBD@1@AEBV?$Callback@V?$UniquePtr@V?$FixedVector@VExternalIdAccountInfo@bnet@@$03$00V?$StdAllocator@VExternalIdAccountInfo@bnet@@@_impl@2@@_impl@bnet@@@bnet@@VHttpResponseInfo@2@@1@@Z",
 "??0?$UniquePtr@VAnonymousAuthenticationFlow@bnet_AnonymousAuthenticationFlow_ctor@bnet@f4m_142603930@@@bnet@f4m_142603930@@QEAA@AEAV012@PEAVAnonymousAuthenticationFlow@bnet_AnonymousAuthenticationFlow_ctor@12@@Z": "??0AnonymousAuthenticationFlow@bnet@@QEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@PEBDW4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
 "??0?$UniquePtr@VAnonymousAuthenticationFlow@bnet_GameAccountGameCodeAuthenticationFlow_ctor@bnet@f4m_142604680@@@bnet@f4m_142604680@@QEAA@AEAV012@PEAVAnonymousAuthenticationFlow@bnet_GameAccountGameCodeAuthenticationFlow_ctor@12@@Z": "??0GameAccountGameCodeAuthenticationFlow@bnet@@QEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@PEBDW4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
@@ -541,129 +665,5 @@
 "?impl_UniquePtrFactory_Create_9@bnet@f4m_142605400@@YA?AV?$UniquePtr@VRetrieveExternalAccountJob@bnet_RetrieveExternalAccountJob_ctor@bnet@f4m_142605400@@@12@PEAVRetrieveExternalAccountJob@bnet_RetrieveExternalAccountJob_ctor@12@@Z": "??$Create@VRetrieveExternalAccountJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VRetrieveExternalAccountJob@bnet@@@2@PEAVRetrieveExternalAccountJob@2@@Z",
 "?impl_UniquePtrFactory_Create_9@f4m_1426017a0@@YA?AV?$unique_ptr@UObject@f4m_1426017a0@@P6AXPEAU12@@Z@std@@PEAUObject@1@@Z": "??$Create@VRetrieveExternalAccountJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VRetrieveExternalAccountJob@bnet@@@2@PEAVRetrieveExternalAccountJob@2@@Z",
 "impl_Memory_s_allocator": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A"
-},
-"2": {
-"??0Flow@bnet_UserCredentialsAuthenticationFlow_ctor@bnet@@QEAA@AEAVGlobalInfo@2@PEAVIHttpConnectionProvider@2@AEAVExternalAuthInfo@2@PEAXW4Platform@2@PEAVIJobCollection@2@AEAVOnOperationCompleted@2@AEAV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z": "??0UserCredentialsAuthenticationFlow@bnet@@QEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@PEBD2W4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
-"??0Handle@@QEAA@PEAUSource@@@Z": "??0AsyncOperationProxy@bnet@@QEAA@PEAV?$Observable@VAsyncOperation@_impl@bnet@@W4BNetError@3@@_impl@1@@Z",
-"??0JobHandle@impl_UniquePtrFactory_Create@bnet@@QEAA@PEAVJob@2@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
-"??2Flow@bnet_UserCredentialsAuthenticationFlow_ctor@bnet@@SAPEAX_KPEAX@Z": "??0UserCredentialsAuthenticationFlow@bnet@@QEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@PEBD2W4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
-"?Enqueue@JobHandle@impl_UniquePtrFactory_Create@bnet@@QEBAXAEAVIJobCollection@3@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
-"?bnet_Account_CredentialsAuthenticate@Account@bnet@@SA?AVHandle@@AEAVExternalAuthInfo@2@PEAXAEAV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z": "?CredentialsAuthenticate@Account@bnet@@SA?AVAsyncOperationProxy@2@PEBD0AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z",
-"?bnet_GetCurrentPlatform@@YAHXZ": "?GetCurrentPlatform@bnet@@YA?AW4Platform@1@XZ",
-"?bnet_g_bnet@@3PEAVInternalBNet@bnet@@EA": "?g_bnet@bnet@@3PEAVInternalBNet@1@EA",
-"?dtor$0@?0??bnet_Account_CredentialsAuthenticate@Account@bnet@@SA?AVHandle@@AEAVExternalAuthInfo@2@PEAXAEAV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z@4HA": "?CredentialsAuthenticate@Account@bnet@@SA?AVAsyncOperationProxy@2@PEBD0AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z",
-"?impl_Memory_s_allocator@@3P6APEAX_K@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A"
-},
-"3": {
-"??0Flow@bnet_ExternalAuthenticationFlow_ctor@bnet@@QEAA@AEAVGlobalInfo@2@PEAVIHttpConnectionProvider@2@AEAVExternalAuthInfo@2@PEAXW4Platform@2@PEAVIJobCollection@2@AEAVOnOperationCompleted@2@AEAV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z": "??0ExternalAuthenticationFlow@bnet@@QEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@AEBUExternalAuthInfo@1@2W4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
-"??0Handle@@QEAA@PEAUSource@@@Z": "??0AsyncOperationProxy@bnet@@QEAA@PEAV?$Observable@VAsyncOperation@_impl@bnet@@W4BNetError@3@@_impl@1@@Z",
-"??0JobHandle@impl_UniquePtrFactory_Create@bnet@@QEAA@PEAVJob@2@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
-"??2Flow@bnet_ExternalAuthenticationFlow_ctor@bnet@@SAPEAX_KPEAX@Z": "??0ExternalAuthenticationFlow@bnet@@QEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@AEBUExternalAuthInfo@1@2W4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
-"?Enqueue@JobHandle@impl_UniquePtrFactory_Create@bnet@@QEBAXAEAVIJobCollection@3@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
-"?bnet_Account_ExternalAuthenticate@Account@bnet@@SA?AVHandle@@AEAVExternalAuthInfo@2@PEAXAEAV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z": "?ExternalAuthenticate@Account@bnet@@SA?AVAsyncOperationProxy@2@AEBUExternalAuthInfo@2@0AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z",
-"?bnet_GetCurrentPlatform@@YAHXZ": "?GetCurrentPlatform@bnet@@YA?AW4Platform@1@XZ",
-"?bnet_g_bnet@@3PEAVInternalBNet@bnet@@EA": "?g_bnet@bnet@@3PEAVInternalBNet@1@EA",
-"?dtor$0@?0??bnet_Account_ExternalAuthenticate@Account@bnet@@SA?AVHandle@@AEAVExternalAuthInfo@2@PEAXAEAV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z@4HA": "?ExternalAuthenticate@Account@bnet@@SA?AVAsyncOperationProxy@2@AEBUExternalAuthInfo@2@0AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z",
-"?impl_Memory_s_allocator@@3P6APEAX_K@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A"
-},
-"4": {
-"??0ExternalAuthenticationFlow@bnet_ExternalAuthenticationFlow_ctor@bnet@@QEAA@AEAVGlobalInfo@2@PEAVIHttpConnectionProvider@2@AEAVExternalAuthInfo@2@_NW4Platform@2@PEAVIJobCollection@2@AEAVOnOperationCompleted@2@AEAV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z": "??0ExternalAuthenticationFlow@bnet@@QEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@AEBUExternalAuthInfo@1@_NW4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
-"??0Handle@@QEAA@PEAUSource@@@Z": "??0AsyncOperationProxy@bnet@@QEAA@PEAV?$Observable@VAsyncOperation@_impl@bnet@@W4BNetError@3@@_impl@1@@Z",
-"??0JobHandle@impl_UniquePtrFactory_Create@bnet@@QEAA@PEAVJob@2@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
-"??2ExternalAuthenticationFlow@bnet_ExternalAuthenticationFlow_ctor@bnet@@SAPEAX_KPEAX@Z": "??0ExternalAuthenticationFlow@bnet@@QEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@AEBUExternalAuthInfo@1@_NW4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
-"?Enqueue@JobHandle@impl_UniquePtrFactory_Create@bnet@@QEBAXAEAVIJobCollection@3@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
-"?ExternalAuthenticate@Account@bnet@@SA?AVHandle@@AEAVExternalAuthInfo@2@AEAV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z": "?ExternalAuthenticate@Account@bnet@@SA?AVAsyncOperationProxy@2@AEBUExternalAuthInfo@2@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z",
-"?bnet_GetCurrentPlatform@@YAHXZ": "?GetCurrentPlatform@bnet@@YA?AW4Platform@1@XZ",
-"?bnet_g_bnet@@3PEAVInternalBNet@bnet@@EA": "?g_bnet@bnet@@3PEAVInternalBNet@1@EA",
-"?impl_Memory_s_allocator@@3P6APEAX_K@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A"
-},
-"5": {
-"??0ExternalAuthenticationFlow@bnet_ExternalAuthenticationFlow_ctor@bnet@@QEAA@AEAVGlobalInfo@2@PEAVIHttpConnectionProvider@2@AEAVExternalAuthInfo@2@_NW4Platform@2@PEAVIJobCollection@2@AEAVOnOperationCompleted@2@AEAV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z": "??0ExternalAuthenticationFlow@bnet@@QEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@AEBUExternalAuthInfo@1@_NW4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
-"??0Handle@@QEAA@PEAUSource@@@Z": "??0AsyncOperationProxy@bnet@@QEAA@PEAV?$Observable@VAsyncOperation@_impl@bnet@@W4BNetError@3@@_impl@1@@Z",
-"??0JobHandle@impl_UniquePtrFactory_Create@bnet@@QEAA@PEAVJob@2@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
-"??2ExternalAuthenticationFlow@bnet_ExternalAuthenticationFlow_ctor@bnet@@SAPEAX_KPEAX@Z": "??0ExternalAuthenticationFlow@bnet@@QEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@AEBUExternalAuthInfo@1@_NW4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
-"?Enqueue@JobHandle@impl_UniquePtrFactory_Create@bnet@@QEBAXAEAVIJobCollection@3@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
-"?ExternalAuthenticate@Account@bnet@@SA?AVHandle@@AEAVExternalAuthInfo@2@_NAEAV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z": "?ExternalAuthenticate@Account@bnet@@SA?AVAsyncOperationProxy@2@AEBUExternalAuthInfo@2@_NAEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z",
-"?bnet_GetCurrentPlatform@@YAHXZ": "?GetCurrentPlatform@bnet@@YA?AW4Platform@1@XZ",
-"?bnet_g_bnet@@3PEAVInternalBNet@bnet@@EA": "?g_bnet@bnet@@3PEAVInternalBNet@1@EA",
-"?impl_Memory_s_allocator@@3P6APEAX_K@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A"
-},
-"6": {
-"??0Flow@bnet_GameAccountUserCredentialsAuthenticationFlow_ctor@bnet@@QEAA@AEAVGlobalInfo@2@PEAVIHttpConnectionProvider@2@AEAVExternalAuthInfo@2@PEAXW4Platform@2@PEAVIJobCollection@2@AEAVOnOperationCompleted@2@AEAV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z": "??0GameAccountUserCredentialsAuthenticationFlow@bnet@@QEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@PEBD2W4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
-"??0Handle@@QEAA@PEAUSource@@@Z": "??0AsyncOperationProxy@bnet@@QEAA@PEAV?$Observable@VAsyncOperation@_impl@bnet@@W4BNetError@3@@_impl@1@@Z",
-"??0JobHandle@impl_UniquePtrFactory_Create@bnet@@QEAA@PEAVJob@2@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
-"??2Flow@bnet_GameAccountUserCredentialsAuthenticationFlow_ctor@bnet@@SAPEAX_KPEAX@Z": "??0GameAccountUserCredentialsAuthenticationFlow@bnet@@QEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@PEBD2W4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
-"?Enqueue@JobHandle@impl_UniquePtrFactory_Create@bnet@@QEBAXAEAVIJobCollection@3@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
-"?bnet_Account_GameAccountCredentialsAuthenticate@Account@bnet@@SA?AVHandle@@AEAVExternalAuthInfo@2@PEAXAEAV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z": "?GameAccountCredentialsAuthenticate@Account@bnet@@SA?AVAsyncOperationProxy@2@PEBD0AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z",
-"?bnet_GetCurrentPlatform@@YAHXZ": "?GetCurrentPlatform@bnet@@YA?AW4Platform@1@XZ",
-"?bnet_g_bnet@@3PEAVInternalBNet@bnet@@EA": "?g_bnet@bnet@@3PEAVInternalBNet@1@EA",
-"?dtor$0@?0??bnet_Account_GameAccountCredentialsAuthenticate@Account@bnet@@SA?AVHandle@@AEAVExternalAuthInfo@2@PEAXAEAV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z@4HA": "?GameAccountCredentialsAuthenticate@Account@bnet@@SA?AVAsyncOperationProxy@2@PEBD0AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z",
-"?impl_Memory_s_allocator@@3P6APEAX_K@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A"
-},
-"7": {
-"??0GameAccountExternalAuthenticationFlow@bnet@@QEAA@PEAVSession@1@PEAUCredentials@1@AEBUSteamExternalAuthInfo@1@IPEAX33@Z": "??0GameAccountExternalAuthenticationFlow@bnet@@QEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@AEBUExternalAuthInfo@1@W4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
-"??0Handle@@QEAA@PEAUSource@@@Z": "??0AsyncOperationProxy@bnet@@QEAA@PEAV?$Observable@VAsyncOperation@_impl@bnet@@W4BNetError@3@@_impl@1@@Z",
-"??0JobHandle@impl_UniquePtrFactory_Create@bnet@@QEAA@PEAVJob@2@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
-"?Enqueue@JobHandle@impl_UniquePtrFactory_Create@bnet@@QEBAXAEAVIJobCollection@3@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
-"?bnet_Account_GameAccountExternalAuthenticate@@YA?AVHandle@@AEBUSteamExternalAuthInfo@bnet@@AEAV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@3@@Z": "?GameAccountExternalAuthenticate@Account@bnet@@SA?AVAsyncOperationProxy@2@AEBUExternalAuthInfo@2@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z",
-"?bnet_GetCurrentPlatform@@YAHXZ": "?GetCurrentPlatform@bnet@@YA?AW4Platform@1@XZ",
-"?bnet_g_bnet@@3PEAVInternalBNet@bnet@@EA": "?g_bnet@bnet@@3PEAVInternalBNet@1@EA",
-"?dtor$0@?0??bnet_Account_GameAccountExternalAuthenticate@@YA?AVHandle@@AEBUSteamExternalAuthInfo@bnet@@AEAV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@3@@Z@4HA": "?GameAccountExternalAuthenticate@Account@bnet@@SA?AVAsyncOperationProxy@2@AEBUExternalAuthInfo@2@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z",
-"?impl_Memory_s_allocator@@3P6APEAX_K@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A"
-},
-"8": {
-"??0ExternalFlow@bnet_AccountQuickCreateFlow_ctor@bnet@@QEAA@PEAVSession@2@PEAUCredentials@2@AEBUSteamExternalAuthInfo@2@IPEAX33@Z": "??0AccountQuickCreateFlow@bnet@@QEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@AEBVAccountQuickCreationInfo@1@W4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
-"??0Handle@@QEAA@PEAUSource@@@Z": "??0AsyncOperationProxy@bnet@@QEAA@PEAV?$Observable@VAsyncOperation@_impl@bnet@@W4BNetError@3@@_impl@1@@Z",
-"??0JobHandle@impl_UniquePtrFactory_Create@bnet@@QEAA@PEAVJob@2@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
-"??2ExternalFlow@bnet_AccountQuickCreateFlow_ctor@bnet@@SAPEAX_KPEAX@Z": "??0AccountQuickCreateFlow@bnet@@QEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@AEBVAccountQuickCreationInfo@1@W4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
-"?Enqueue@JobHandle@impl_UniquePtrFactory_Create@bnet@@QEBAXAEAVIJobCollection@3@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
-"?bnet_Account_QuickCreate@@YA?AVHandle@@AEBUSteamExternalAuthInfo@bnet@@AEAV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@3@@Z": "?QuickCreate@Account@bnet@@SA?AVAsyncOperationProxy@2@AEBVAccountQuickCreationInfo@2@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z",
-"?bnet_GetCurrentPlatform@@YAHXZ": "?GetCurrentPlatform@bnet@@YA?AW4Platform@1@XZ",
-"?bnet_g_bnet@@3PEAVInternalBNet@bnet@@EA": "?g_bnet@bnet@@3PEAVInternalBNet@1@EA",
-"?dtor$0@?0??bnet_Account_QuickCreate@@YA?AVHandle@@AEBUSteamExternalAuthInfo@bnet@@AEAV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@3@@Z@4HA": "?QuickCreate@Account@bnet@@SA?AVAsyncOperationProxy@2@AEBVAccountQuickCreationInfo@2@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z",
-"?impl_Memory_s_allocator@@3P6APEAX_K@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A"
-},
-"9": {
-"??0Handle@@QEAA@PEAUSource@@@Z": "??0AsyncOperationProxy@bnet@@QEAA@PEAV?$Observable@VAsyncOperation@_impl@bnet@@W4BNetError@3@@_impl@1@@Z",
-"??0JobHandle@impl_UniquePtrFactory_Create@bnet@@QEAA@PEAVJob@2@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
-"??0SessionResumeFlow@bnet_SessionResumeFlow_ctor@bnet@@QEAA@PEAVSession@2@PEAUCredentials@2@PEAXI222@Z": "??0SessionResumeFlow@bnet@@QEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@PEBDW4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
-"??2SessionResumeFlow@bnet_SessionResumeFlow_ctor@bnet@@SAPEAX_KPEAX@Z": "??0SessionResumeFlow@bnet@@QEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@PEBDW4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
-"?Enqueue@JobHandle@impl_UniquePtrFactory_Create@bnet@@QEBAXAEAVIJobCollection@3@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
-"?bnet_Account_ResumeLogin@@YA?AVHandle@@PEAXAEAV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@bnet@@@Z": "?ResumeLogin@Account@bnet@@SA?AVAsyncOperationProxy@2@PEBDAEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z",
-"?bnet_GetCurrentPlatform@@YAHXZ": "?GetCurrentPlatform@bnet@@YA?AW4Platform@1@XZ",
-"?bnet_g_bnet@@3PEAVInternalBNet@bnet@@EA": "?g_bnet@bnet@@3PEAVInternalBNet@1@EA",
-"?dtor$0@?0??bnet_Account_ResumeLogin@@YA?AVHandle@@PEAXAEAV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@bnet@@@Z@4HA": "?ResumeLogin@Account@bnet@@SA?AVAsyncOperationProxy@2@PEBDAEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z",
-"?impl_Memory_s_allocator@@3P6APEAX_K@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A"
-},
-"10": {
-"??0Handle@@QEAA@PEAUSource@@@Z": "??0AsyncOperationProxy@bnet@@QEAA@PEAV?$Observable@VAsyncOperation@_impl@bnet@@W4BNetError@3@@_impl@1@@Z",
-"??0JobHandle@impl_UniquePtrFactory_Create@bnet@@QEAA@PEAVJob@2@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
-"??0SessionQuickCreateFlow@bnet@@QEAA@PEAVSession@1@PEAUCredentials@1@PEAXI222@Z": "??0SessionQuickCreateFlow@bnet@@QEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@AEBVAccountQuickCreationInfo@1@W4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
-"?Enqueue@JobHandle@impl_UniquePtrFactory_Create@bnet@@QEBAXAEAVIJobCollection@3@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
-"?bnet_Account_SessionQuickCreate@@YA?AVHandle@@PEAXAEAV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@bnet@@@Z": "?SessionQuickCreate@Account@bnet@@SA?AVAsyncOperationProxy@2@AEBVAccountQuickCreationInfo@2@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z",
-"?bnet_GetCurrentPlatform@@YAHXZ": "?GetCurrentPlatform@bnet@@YA?AW4Platform@1@XZ",
-"?bnet_g_bnet@@3PEAVInternalBNet@bnet@@EA": "?g_bnet@bnet@@3PEAVInternalBNet@1@EA",
-"?dtor$0@?0??bnet_Account_SessionQuickCreate@@YA?AVHandle@@PEAXAEAV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@bnet@@@Z@4HA": "?SessionQuickCreate@Account@bnet@@SA?AVAsyncOperationProxy@2@AEBVAccountQuickCreationInfo@2@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@2@@Z",
-"?impl_Memory_s_allocator@@3P6APEAX_K@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A"
-},
-"11": {
-"??0Handle@@QEAA@PEAUSource@@@Z": "??0AsyncOperationProxy@bnet@@QEAA@PEAV?$Observable@VAsyncOperation@_impl@bnet@@W4BNetError@3@@_impl@1@@Z",
-"??0JobPtr@impl_UniquePtrFactory_Create@@QEAA@PEAVUnlinkAccountFlow@bnet@@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
-"??0UnlinkAccountFlow@bnet@@QEAA@AEBUSessionContext@1@PEBXAEBIPEBDAEBQEBXAEBUCompletion@1@@Z": "??0UnlinkAccountFlow@bnet@@QEAA@AEBVGlobalInfo@1@AEBVUser@1@AEBW4AuthScheme@1@PEBDAEBVOnOperationCompleted@1@AEBV?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@1@@Z",
-"?Enqueue@JobPtr@impl_UniquePtrFactory_Create@@QEBAXAEAVJobRunner@@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
-"?bnet_Account_UnlinkAccount@@YA?AUHandle@@PEBXAEBIPEBDAEBUCompletion@bnet@@@Z": "?UnlinkAccount@Account@bnet@@SA?AVAsyncOperationProxy@2@AEBVUser@2@AEBW4AuthScheme@2@PEBDAEBV?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@2@@Z",
-"?bnet_g_bnet@@3PEAUBNetClient@@EA": "?g_bnet@bnet@@3PEAVInternalBNet@1@EA",
-"?dtor$0@?0??bnet_Account_UnlinkAccount@@YA?AUHandle@@PEBXAEBIPEBDAEBUCompletion@bnet@@@Z@4HA": "?UnlinkAccount@Account@bnet@@SA?AVAsyncOperationProxy@2@AEBVUser@2@AEBW4AuthScheme@2@PEBDAEBV?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@2@@Z",
-"?impl_Memory_s_allocator@@3P6APEAX_K@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A"
-},
-"12": {
-"??0Handle@@QEAA@PEAUSource@@@Z": "??0AsyncOperationProxy@bnet@@QEAA@PEAV?$Observable@VAsyncOperation@_impl@bnet@@W4BNetError@3@@_impl@1@@Z",
-"??0JobPtr@impl_UniquePtrFactory_Create@@QEAA@PEAVUnlinkAccountFlow@bnet@@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
-"??0UnlinkAccountFlow@bnet@@QEAA@AEBUSessionContext@1@PEBXAEBIIPEBDAEBQEBXAEBUCompletion@1@@Z": "??0UnlinkAccountFlow@bnet@@QEAA@AEBVGlobalInfo@1@AEBVUser@1@AEBW4AuthScheme@1@W4SecretQuestion@1@PEBDAEBVOnOperationCompleted@1@AEBV?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@1@@Z",
-"?Enqueue@JobPtr@impl_UniquePtrFactory_Create@@QEBAXAEAVJobRunner@@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
-"?bnet_Account_UnlinkAccount@@YA?AUHandle@@PEBXAEBIIPEBDAEBUCompletion@bnet@@@Z": "?UnlinkAccount@Account@bnet@@SA?AVAsyncOperationProxy@2@AEBVUser@2@AEBW4AuthScheme@2@W4SecretQuestion@2@PEBDAEBV?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@2@@Z",
-"?bnet_g_bnet@@3PEAUBNetClient@@EA": "?g_bnet@bnet@@3PEAVInternalBNet@1@EA",
-"?dtor$0@?0??bnet_Account_UnlinkAccount@@YA?AUHandle@@PEBXAEBIIPEBDAEBUCompletion@bnet@@@Z@4HA": "?UnlinkAccount@Account@bnet@@SA?AVAsyncOperationProxy@2@AEBVUser@2@AEBW4AuthScheme@2@W4SecretQuestion@2@PEBDAEBV?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@2@@Z",
-"?impl_Memory_s_allocator@@3P6APEAX_K@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A"
 }
 }

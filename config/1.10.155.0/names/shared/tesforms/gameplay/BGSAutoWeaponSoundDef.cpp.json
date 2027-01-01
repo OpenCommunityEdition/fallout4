@@ -1,7 +1,16 @@
 {
-"1": {
+"2": {
+"??0ID@BSResource@f4m_1402cb540@@QEAA@PEBD@Z": "??0ID@BSResource@@QEAA@PEIBD@Z",
+"?DAT_142c5fa3c@f4m_1402cb540@@3QBDB": "??_C@_06PFKKMJJD@sound?2?$AA@",
+"?GetChunkData@TESFile@f4m_1402cb540@@QEAA_NPEAXI@Z": "?GetChunkData@TESFile@@QEAA_NPEAXI@Z",
+"?GetTESChunk@TESFile@f4m_1402cb540@@QEAA?AW4CHUNK_ID@@XZ": "?GetTESChunk@TESFile@@QEAA?AW4CHUNK_ID@@XZ",
+"?Load@BGSAutoWeaponSoundDef@f4m_1402cb540@@UEAAXPEAVTESFile@2@@Z": "?Load@BGSAutoWeaponSoundDef@@UEAAXPEAVTESFile@@@Z",
+"?Load@BGSSoundDescriptor@f4m_1402cb540@@UEAAXPEAVTESFile@2@@Z": "?Load@BGSSoundDescriptor@@UEAAXPEAVTESFile@@@Z",
+"?NextChunk@TESFile@f4m_1402cb540@@QEAA_NXZ": "?NextChunk@TESFile@@QEAA_NXZ",
+"?PrepareName@BSResource@f4m_1402cb540@@YAPEBDPEADIPEBD1@Z": "?PrepareName@BSResource@@YAPEBDPEADIPEBD1@Z"
+},
+"3": {
 "??0BGSAutoWeaponSoundDef@f4m_1402cb2f0@@QEAA@XZ": "??0BGSAutoWeaponSoundDef@@QEAA@XZ",
-"??0BSTSmallArray24@f4m_1402cbef0@@QEAA@XZ": "??0?$BSTArray@VRequest@BSAudioMonitor@@V?$BSTSmallArrayHeapAllocator@$0BI@@@@@QEAA@XZ",
 "??1BGSAutoWeaponSoundDef@f4m_1402cb340@@UEAA@XZ": "??1BGSAutoWeaponSoundDef@@UEAA@XZ",
 "??1BSISoundDescriptor@f4m_1402cb340@@UEAA@XZ": "??1BGSSoundDescriptor@@UEAA@XZ",
 "??_7?$AutoRegisterCreator@VBGSAutoWeaponSoundDef@f4m_1402cbe30@@V?$BSTCreateFactoryManager@IVBGSSoundDescriptor@f4m_1402cbe30@@$07@2@@f4m_1402cbe30@@6B@": "??_7?$AutoRegisterCreator@VBGSAutoWeaponSoundDef@@V?$BSTCreateFactoryManager@IVBGSSoundDescriptor@@$07@@@@6B@",
@@ -56,13 +65,10 @@
 "?BSResource_PrepareName@f4m_1402cc100@@YAPEAXPEAXHPEBD1@Z": "?PrepareName@BSResource@@YAPEBDPEADIPEBD1@Z",
 "?BSTArrayBase_SetAllocSize@f4m_1402ccf60@@YAXPEAUBSTArrayBase@@AEAUIAllocatorFunctor@2@III@Z": "?SetAllocSize@BSTArrayBase@@QEAA_NAEBUIAllocatorFunctor@1@III@Z",
 "?BSTArrayBase_ctor@f4m_1402cbed0@@YAXPEAX@Z": "??0BSTArrayBase@@QEAA@XZ",
-"?BSTArrayBase_ctor@f4m_1402cbef0@@YAXPEAUBSTArrayBase@@@Z": "??0BSTArrayBase@@QEAA@XZ",
-"?BSTArrayBase_ctor@f4m_1402cc030@@YAXPEAX@Z": "??0BSTArrayBase@@QEAA@XZ",
 "?BSTArrayBase_ctor@f4m_1402cc9f0@@YAXPEAUBSTArrayBase@@@Z": "??0BSTArrayBase@@QEAA@XZ",
 "?BSTArrayBase_ctor@f4m_1402ccad0@@YAXPEAUBSTArrayBase@@@Z": "??0BSTArrayBase@@QEAA@XZ",
 "?BSTArrayBase_dtor@f4m_1402cb340@@YAXPEAUBSTArrayBase@@@Z": "??1BSTArrayBase@@IEAA@XZ",
 "?BSTArrayBase_dtor@f4m_1402cc200@@YAXPEAUBSTArrayBase@@@Z": "??1BSTArrayBase@@IEAA@XZ",
-"?BSTArrayBase_dtor@f4m_1402cc240@@YAXPEAI@Z": "??1BSTArrayBase@@IEAA@XZ",
 "?BSTArrayBase_dtor@f4m_1402cc390@@YAXPEAUBSTArrayBase@@@Z": "??1BSTArrayBase@@IEAA@XZ",
 "?BSTArrayBase_dtor@f4m_1402cc420@@YAXPEAUBSTArrayBase@@@Z": "??1BSTArrayBase@@IEAA@XZ",
 "?BSTArrayBase_dtor@f4m_1402cc620@@YAXPEAX@Z": "??1BSTArrayBase@@IEAA@XZ",
@@ -75,7 +81,6 @@
 "?BSTArrayHeapAllocator_dtor@f4m_1402cc200@@YAXPEAVBSTArrayHeapAllocator@@@Z": "??1BSTArrayHeapAllocator@@IEAA@XZ",
 "?BSTArrayHeapAllocator_dtor@f4m_1402cc620@@YAXPEAX@Z": "??1BSTArrayHeapAllocator@@IEAA@XZ",
 "?BSTArray_Clear@ElementArray_1402cc910@f4m_1402cc910@@QEAAX_N@Z": "?Clear@?$BSTArray@UResolution@BSISoundDescriptor@@VBSScrapArrayAllocator@@@@QEAAX_N@Z",
-"?BSTArray_Clear_2@SmallArray_1402cc9b0@f4m_1402cc9b0@@QEAAX_N@Z": "?Clear@?$BSTArray@VRequest@BSAudioMonitor@@V?$BSTSmallArrayHeapAllocator@$0BI@@@@@QEAAX_N@Z",
 "?BSTArray_ConstructDefaultItems@ResolutionArray_1402cc9f0@f4m_1402cc9f0@@QEAAXII@Z": "?ConstructDefaultItems@?$BSTArray@UResolution@BSISoundDescriptor@@VBSScrapArrayAllocator@@@@AEAAXII@Z",
 "?BSTArray_ConstructItems@f4m_1402cbb40@@YAXPEA_J_KIPEAI@Z": "??$ConstructItems@AEBURateOfFireData@BGSAutoWeaponSoundDef@@@?$BSTArray@URateOfFireData@BGSAutoWeaponSoundDef@@VBSTArrayHeapAllocator@@@@AEAAXIIAEBURateOfFireData@BGSAutoWeaponSoundDef@@@Z",
 "?BSTArray_DestructItems@f4m_1402ccba0@@YAXXZ": "?DestructItems@?$BSTArray@URateOfFireData@BGSAutoWeaponSoundDef@@VBSTArrayHeapAllocator@@@@AEAAXII@Z",
@@ -83,7 +88,6 @@
 "?BSTArray_SetAllocSize@Array@f4m_1402ccf60@@QEAAXI@Z": "?SetAllocSize@?$BSTArray@URateOfFireData@BGSAutoWeaponSoundDef@@VBSTArrayHeapAllocator@@@@QEAA_NI@Z",
 "?BSTArray_ctor@f4m_1402cbed0@@YAPEAUObj@1@PEAU21@@Z": "??0?$BSTArray@URateOfFireData@BGSAutoWeaponSoundDef@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
 "?BSTArray_dtor@BGSAutoWeaponSoundDef_RateOfFireDataArray@f4m_1402cc200@@QEAAXXZ": "??1?$BSTArray@URateOfFireData@BGSAutoWeaponSoundDef@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
-"?BSTArray_dtor_2@f4m_1402cc240@@YAXPEAUObject@1@@Z": "??1?$BSTArray@VRequest@BSAudioMonitor@@V?$BSTSmallArrayHeapAllocator@$0BI@@@@@QEAA@XZ",
 "?BSTDerivedCreator_BGSAutoWeaponSoundDef_ScalarDeletingDestructor@f4m_1402cc530@@YAPEAV?$IBSTCreator@VBGSSoundDescriptor@f4m_1402cc530@@@1@PEAV21@I@Z": "??_E?$BSTDerivedCreator@VBGSAutoWeaponSoundDef@@VBGSSoundDescriptor@@@@UEAAPEAXI@Z",
 "?BSTFactoryManager_RegisterFactory@Holder@f4m_1402cce80@@QEAA_NPEAUArg@2@0@Z": "?RegisterFactory@?$BSTFactoryManager@IU?$IBSTCreator@VBGSSoundDescriptor@@@@$07VBSTSingletonImplicit@@@@QEAA_NAEBIPEBU?$IBSTCreator@VBGSSoundDescriptor@@@@@Z",
 "?BSTScatterTableBase_KillTable@f4m_1402cbb90@@YAXPEAXP6AX00@Z_N@Z": "??$KillTable@$$A6AXAEBIAEBQEBU?$IBSTCreator@VBGSSoundDescriptor@@@@@Z@?$BSTScatterTableBase@U?$BSTScatterTableTraits@IPEBU?$IBSTCreator@VBGSSoundDescriptor@@@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@I@@U?$Allocator@U?$BSTScatterTableEntry@IPEBU?$IBSTCreator@VBGSSoundDescriptor@@@@UBSTScatterTableDefaultKVStorage@@@@@?$BSTStaticHashMapBase@IPEBU?$IBSTCreator@VBGSSoundDescriptor@@@@$07UBSTScatterTableDefaultHashPolicy@@@@$07@@@@AEAAXA6AXAEBIAEBQEBU?$IBSTCreator@VBGSSoundDescriptor@@@@@Z_N@Z",
@@ -116,12 +120,9 @@
 "?BSTSingletonImplicit_QInstance@f4m_1429c0800@@YAPEAXXZ": "?QInstance@?$BSTSingletonImplicit@V?$BSTFactoryManager@IU?$IBSTCreator@VBGSSoundDescriptor@@@@$07VBSTSingletonImplicit@@@@@@SAAEAV?$BSTFactoryManager@IU?$IBSTCreator@VBGSSoundDescriptor@@@@$07VBSTSingletonImplicit@@@@XZ",
 "?BSTSmallArrayHeapAllocatorCore_Deallocate@InlineArrayStorage@f4m_1402cc770@@QEAAXXZ": "?Deallocate@BSTSmallArrayHeapAllocatorCore@@QEAAXXZ",
 "?BSTSmallArrayHeapAllocatorCore_Deallocate@SmallArrayAllocator_1402cc390@f4m_1402cc390@@QEAAXXZ": "?Deallocate@BSTSmallArrayHeapAllocatorCore@@QEAAXXZ",
-"?BSTSmallArrayHeapAllocatorCore_Deallocate@SmallArrayAllocator_1402cc9b0@f4m_1402cc9b0@@QEAAXXZ": "?Deallocate@BSTSmallArrayHeapAllocatorCore@@QEAAXXZ",
-"?BSTSmallArrayHeapAllocatorCore_Deallocate@f4m_1402cc240@@YAXPEAUObject@1@@Z": "?Deallocate@BSTSmallArrayHeapAllocatorCore@@QEAAXXZ",
 "?BSTSmallArrayHeapAllocatorCore_Deallocate@f4m_1402cc420@@YAXPEAUSmallArray1402cc420@1@@Z": "?Deallocate@BSTSmallArrayHeapAllocatorCore@@QEAAXXZ",
 "?BSTSmallArrayHeapAllocatorCore_Deallocate@f4m_1402cc910@@YAXPEAUStackArray_1402cc910@1@@Z": "?Deallocate@BSTSmallArrayHeapAllocatorCore@@QEAAXXZ",
 "?BSTSmallArrayHeapAllocatorCore_Deallocate@f4m_1402ccbb0@@YAXPEAV?$BSTSmallArrayHeapAllocator@$0BI@@1@@Z": "?Deallocate@BSTSmallArrayHeapAllocatorCore@@QEAAXXZ",
-"?BSTSmallArray_ctor@f4m_1402cc030@@YAPEAXPEAX@Z": "??0?$BSTSmallArray@VRequest@BSAudioMonitor@@$02@@QEAA@XZ",
 "?BSTSmallArray_dtor@SmallArray_1402cc390@f4m_1402cc390@@QEAAXXZ": "??1?$BSTSmallArray@VRequest@BSAudioMonitor@@$02@@QEAA@XZ",
 "?Check@Owner_1402cb8a0@f4m_1402cb8a0@@UEAA_NPEAXI@Z": "?DoHasChildForm@BGSAutoWeaponSoundDef@@MEBA_NPEBVTESForm@@I@Z",
 "?Clear@BGSAutoWeaponSoundDef_RateOfFireDataArray@f4m_1402cc8e0@@QEAAX_N@Z": "?Clear@?$BSTArray@URateOfFireData@BGSAutoWeaponSoundDef@@VBSTArrayHeapAllocator@@@@QEAAX_N@Z",
@@ -228,15 +229,5 @@
 "DAT_1458d4178": "??_B?1??QEmptyString@BSFixedString@@SAAEBV1@XZ@51",
 "QEmptyString_2_destroy_empty": "??__Fempty@?1??QEmptyString@BSFixedString@@SAAEBV1@XZ@YAXXZ",
 "atexit_f": "atexit"
-},
-"2": {
-"??0ID@BSResource@f4m_1402cb540@@QEAA@PEBD@Z": "??0ID@BSResource@@QEAA@PEIBD@Z",
-"?DAT_142c5fa3c@f4m_1402cb540@@3QBDB": "??_C@_06PFKKMJJD@sound?2?$AA@",
-"?GetChunkData@TESFile@f4m_1402cb540@@QEAA_NPEAXI@Z": "?GetChunkData@TESFile@@QEAA_NPEAXI@Z",
-"?GetTESChunk@TESFile@f4m_1402cb540@@QEAA?AW4CHUNK_ID@@XZ": "?GetTESChunk@TESFile@@QEAA?AW4CHUNK_ID@@XZ",
-"?Load@BGSAutoWeaponSoundDef@f4m_1402cb540@@UEAAXPEAVTESFile@2@@Z": "?Load@BGSAutoWeaponSoundDef@@UEAAXPEAVTESFile@@@Z",
-"?Load@BGSSoundDescriptor@f4m_1402cb540@@UEAAXPEAVTESFile@2@@Z": "?Load@BGSSoundDescriptor@@UEAAXPEAVTESFile@@@Z",
-"?NextChunk@TESFile@f4m_1402cb540@@QEAA_NXZ": "?NextChunk@TESFile@@QEAA_NXZ",
-"?PrepareName@BSResource@f4m_1402cb540@@YAPEBDPEADIPEBD1@Z": "?PrepareName@BSResource@@YAPEBDPEADIPEBD1@Z"
 }
 }

@@ -1,10 +1,4 @@
 {
-"1": {
-"??0BoundingVolume@hclTaperedCapsuleShape@f4m_141f8f040@@QEAA@AEBV12@AEBVhkSimdFloat32@@AEBVhkTransformf@@@Z": "??0BoundingVolume@hclTaperedCapsuleShape@@QEAA@AEBV1@AEBVhkSimdFloat32@@AEBVhkTransformf@@@Z",
-"?_getClosestPoint_141f8f170@hclSphereShape@f4m_141f8f170@@SAXAEBVhkVector4f@@AEBVhkSimdFloat32@@10AEAV3@2AEAV4@@Z": "?_getClosestPointToSphere@hclTaperedCapsuleShape@@CAXAEBVhkVector4f@@AEBVhkSimdFloat32@@10AEAV2@2AEAV3@@Z",
-"?hkMath_hkSse_floatHalf@f4m_141f8f170@@3QBHB": "?hkSse_floatHalf@hkMath@@3QBHB",
-"?hkMath_hkSse_floatThree@f4m_141f8f170@@3QBHB": "?hkSse_floatThree@hkMath@@3QBHB"
-},
 "2": {
 "??0hclTaperedCapsuleShape@f4m_141f8e070@@QEAA@AEBVhkVector4f@@0MM@Z": "??0hclTaperedCapsuleShape@@QEAA@AEBVhkVector4f@@0MM@Z",
 "??_7hclTaperedCapsuleShape@f4m_141f8e070@@6B@": "??_7hclTaperedCapsuleShape@@6B@",
@@ -21,5 +15,11 @@
 "5": {
 "??0hclTaperedCapsuleShape@f4m_141f8ef90@@QEAA@AEBVhkVector4f@1@0MM@Z": "??0hclTaperedCapsuleShape@@QEAA@AEBVhkVector4f@@0MM@Z",
 "?createTransformedShape@hclTaperedCapsuleShape@f4m_141f8ef90@@QEBAPEAV12@AEBVhkTransformf@2@AEAUhclShapeBufferStorage@hclShape@2@@Z": "?createTransformedShape@hclTaperedCapsuleShape@@QEBAPEAV1@AEBVhkTransformf@@AEAUhclShapeBufferStorage@hclShape@@@Z"
+},
+"6": {
+"??0BoundingVolume@hclTaperedCapsuleShape@f4m_141f8f040@@QEAA@AEBV12@AEBVhkSimdFloat32@@AEBVhkTransformf@@@Z": "??0BoundingVolume@hclTaperedCapsuleShape@@QEAA@AEBV1@AEBVhkSimdFloat32@@AEBVhkTransformf@@@Z",
+"?_getClosestPoint_141f8f170@hclSphereShape@f4m_141f8f170@@SAXAEBVhkVector4f@@AEBVhkSimdFloat32@@10AEAV3@2AEAV4@@Z": "?_getClosestPointToSphere@hclTaperedCapsuleShape@@CAXAEBVhkVector4f@@AEBVhkSimdFloat32@@10AEAV2@2AEAV3@@Z",
+"?hkMath_hkSse_floatHalf@f4m_141f8f170@@3QBHB": "?hkSse_floatHalf@hkMath@@3QBHB",
+"?hkMath_hkSse_floatThree@f4m_141f8f170@@3QBHB": "?hkSse_floatThree@hkMath@@3QBHB"
 }
 }

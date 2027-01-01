@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?BGSInstancedQuestObjective_GetDisplayText@f4m_1405684f0@@YAX_K0@Z": "?GetDisplayText@BGSInstancedQuestObjective@@QEBAXAEAV?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@@Z",
 "?BGSInstancedQuestObjective_IsValid@f4m_1405686b0@@YA_NPEBQEAX@Z": "?IsValid@BGSInstancedQuestObjective@@QEBA_NXZ",
 "?BGSInstancedQuestObjective_LoadGame@f4m_1405685f0@@YA_K_K0@Z": "?LoadGame@BGSInstancedQuestObjective@@QEAAXPEAVBGSLoadFormBuffer@@@Z",

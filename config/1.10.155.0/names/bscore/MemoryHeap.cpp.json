@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?AbstractHeap_BaseAllocate@f4m_141b1a2a0@@YAPEAXPEAX0_K_N@Z": "?BaseAllocate@AbstractHeap@@IEAAPEAX_K0_N@Z",
 "?AbstractHeap_BaseFree@MemoryHeap@f4m_141b1a2c0@@QEAAXPEAX@Z": "?BaseFree@AbstractHeap@@IEAAXPEAX@Z",
 "?AbstractHeap_GetHeapStats@f4m_141b1a330@@YAXXZ": "?GetHeapStats@AbstractHeap@@UEAAXPEAUHeapStats@@_N@Z",
@@ -18,7 +18,6 @@
 "?DAT_142e0b118@f4m_141b1a590@@3PAPEAXA": "??_7UnitTestMemoryHeap@@6B@",
 "?DeallocateWithoutDefragment@UnitTestMemoryHeap@f4m_141b1a710@@QEAAXPEAUHeapBlock@2@@Z": "?DeallocateWithoutDefragment@UnitTestMemoryHeap@@QEAAXPEAX@Z",
 "?GetSize@MemoryHeap@f4m_141b1a300@@QEAA_KPEBX@Z": "?TotalSize@MemoryHeap@@UEBA_KPEBX@Z",
-"?HeapBlock_Prev@f4m_141b1a9e0@@YAPEAXPEAUUnkObject@1@@Z": "?Prev@HeapBlock@@QEAAPEAV1@XZ",
 "?HeapBlock_SetAsDecommitted@f4m_141b1a9f0@@YAXPEA_K@Z": "?SetAsDecommitted@HeapBlock@@QEAAXXZ",
 "?HeapBlock_TotalSize@f4m_141b1aa00@@YA_K_K@Z": "?TotalSize@HeapBlock@@SA_K_K@Z",
 "?MemoryHeap_Allocate@f4m_141b1a2a0@@YAPEAXPEAX0I@Z": "?Allocate@MemoryHeap@@UEAAPEAX_KI@Z",

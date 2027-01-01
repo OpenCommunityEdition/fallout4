@@ -1,0 +1,8578 @@
+#include "f4_common.h"
+#include <windows.h>
+#include <string.h>
+#include <stdio.h>
+#include <io.h>
+#include "BSFixedString.h"
+#include <stdint.h>
+#include <stdlib.h>
+#include "MemoryManager.h"
+#include <new>
+#include "BSTArray.h"
+#include "BSScrapArray.h"
+#include "TESForm.h"
+#include "BSSpinLock.h"
+#include <intrin.h>
+#include <Windows.h>
+#include <stdarg.h>
+#include "havok_base.h"
+#include "NiObject.h"
+
+// @f4 0x140cec3a0
+// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
+namespace f4m_140cec3b0 {
+extern unsigned char* DAT_1458cd0a0;
+void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_3917b636_op_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace f4m_140cec3b0
+
+// @f4 0x140cec3f0
+// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
+namespace f4m_140cec400 {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* DAT_1458cd0a0;
+
+void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(DAT_1458cd0a0);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace f4m_140cec400
+
+// @f4 0x140cec440
+// BGSSaveLoadThread::ThreadProc   bgssaveloadmanager.cpp:210
+namespace f4m_140cec450 {
+void BGSSaveLoadThread_ExecuteTask(char*);
+extern void* imp_WaitForSingleObjectEx;
+
+// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+uint32_t BGSSaveLoadThread_ThreadProc(char* arg0, char* arg1)
+{
+    uint8_t value1 = *reinterpret_cast<uint8_t*>((arg0 + 0x50));
+    if (value1 != 0) {
+        char* m2;
+        m2 = arg0;
+        uint32_t m3;
+        m3 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg1));
+        for (;;) {
+            char* value4 = *reinterpret_cast<char**>((arg0 + 0x58));
+            uint32_t value5 = m3 | 0xffffffff;
+            reinterpret_cast<void (*)(char*, uint32_t, uint32_t)>(imp_WaitForSingleObjectEx)(value4, value5, 0);
+            BGSSaveLoadThread_ExecuteTask(arg0);
+            uint8_t value8 = *reinterpret_cast<uint8_t*>((arg0 + 0x50));
+            if (value8 == 0) {
+                break;
+            }
+            continue;
+        }
+    }
+    return 0;
+}
+}   // namespace f4m_140cec450
+
+// @f4 0x140cec480
+// BGSSaveLoadThread::RequestTask   bgssaveloadmanager.cpp:811
+namespace f4m_140cec490 {
+extern "C" __declspec(dllimport) int __stdcall SetEvent(void* handle);
+
+struct Waiter_140cec490
+{
+    virtual void Unknown00();
+    virtual bool Poll(void* arg);       // 0x08
+};
+
+struct Owner_140cec490
+{
+    char pad00[0x58];
+    void* event;                        // 0x58
+    char pad60[0x20];
+    Waiter_140cec490 waiter;            // 0x80
+
+    void BGSSaveLoadThread_RequestTask(void* arg);
+};
+
+void Owner_140cec490::BGSSaveLoadThread_RequestTask(void* arg)
+{
+    while (!waiter.Poll(arg))
+    {
+    }
+    SetEvent(event);
+}
+}   // namespace f4m_140cec490
+
+// @f4 0x140ceca70
+// BGSSaveLoadManager::Destroy   bgssaveloadmanager.cpp:884
+namespace f4m_140ceca80 {
+struct Object{virtual ~Object();};extern Object* pSaveLoadManager;void BGSSaveLoadManager_Destroy(){delete pSaveLoadManager;pSaveLoadManager=0;}
+}   // namespace f4m_140ceca80
+
+// @f4 0x140cecaa0
+// BGSSaveLoadManager::GetSaveDirectoryPath   bgssaveloadmanager.cpp:956
+namespace f4m_140cecab0 {
+extern char BSUtilities_pPersonalPath[];
+extern char* DAT_1436d5168;
+extern void* imp_CreateDirectoryA;
+extern void* imp_strcat_s;
+extern void* imp_strcpy_s;
+
+// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+void BGSSaveLoadManager_GetSaveDirectoryPath(void* arg0, void* arg1)
+{
+    reinterpret_cast<void (*)(void*, uint32_t, char*)>(imp_strcpy_s)(arg1, 0x104, BSUtilities_pPersonalPath);
+    char* value2 = DAT_1436d5168;
+    reinterpret_cast<void (*)(void*, uint32_t, char*)>(imp_strcat_s)(arg1, 0x104, value2);
+    reinterpret_cast<void (*)(void*, uint32_t)>(imp_CreateDirectoryA)(arg1, 0);
+}
+}   // namespace f4m_140cecab0
+
+// @f4 0x140cecaf0
+// BGSSaveLoadManager::GetFullFileName   bgssaveloadmanager.cpp:944
+namespace f4m_140cecb00 {
+void BGSSaveLoadManager_GetFullFileName(void* object, const char* source, char* buffer)
+{
+    strcpy_s(buffer, 0x104, source);
+    size_t length = strlen(buffer);
+    if (length < 4 || _stricmp(buffer + length - 4, ".fos") != 0)
+        strcat_s(buffer, 0x104, ".fos");
+}
+}   // namespace f4m_140cecb00
+
+// @f4 0x140cecb60
+// BGSSaveLoadManager::GetFullPath   bgssaveloadmanager.cpp:977
+namespace f4m_140cecb70 {
+extern "C" {
+__declspec(dllimport) errno_t strcpy_s(char* dst, size_t count, const char* src);
+__declspec(dllimport) errno_t strcat_s(char* dst, size_t count, const char* src);
+__declspec(dllimport) int _stricmp(const char* lhs, const char* rhs);
+__declspec(dllimport) int CreateDirectoryA(const char* path, void* security);
+}
+
+extern char BSUtilities_pPersonalPath[];
+extern char* DAT_1436d5168;
+
+class BGSSaveLoadManager {
+public:
+    void GetFullPath(char const* apFileName, char* apFullPath, bool abWrite);
+};
+
+// Builds the complete save-file path from a file name and the saves directory.
+// src: PC_PDB_2019 0x140cecb70
+void BGSSaveLoadManager::GetFullPath(char const* apFileName, char* apFullPath, bool abWrite)
+{
+    char pfileName[260];
+    char psavesDirectory[260];
+
+    strcpy_s(pfileName, sizeof(pfileName), apFileName);
+    size_t nameLength = strlen(pfileName);
+    if (nameLength < 4 || _stricmp(pfileName + nameLength - 4, ".fos") != 0)
+        strcat_s(pfileName, sizeof(pfileName), ".fos");
+
+    strcpy_s(psavesDirectory, sizeof(psavesDirectory), BSUtilities_pPersonalPath);
+    strcat_s(psavesDirectory, sizeof(psavesDirectory), DAT_1436d5168);
+    CreateDirectoryA(psavesDirectory, nullptr);
+
+    strcpy_s(apFullPath, sizeof(psavesDirectory), psavesDirectory);
+    strcat_s(apFullPath, sizeof(psavesDirectory), pfileName);
+    if (abWrite)
+        strcat_s(apFullPath, sizeof(psavesDirectory), ".tmp");
+}
+}   // namespace f4m_140cecb70
+
+// @f4 0x140cecc70
+// BGSSaveLoadManager::OpenSaveFile   bgssaveloadmanager.cpp:1003
+namespace f4m_140cecc80 {
+extern "C" __declspec(dllimport) int _access(const char*,int);
+extern "C" __declspec(dllimport) int __stdcall DeleteFileA(const char*);
+struct File{void BGSSaveLoadFile_SetSaveFileName(const char*);void BGSSaveLoadFile_Open();};
+File* BGSSaveLoadFile_CreateFileA(const char*,bool,unsigned);
+struct Manager{void BGSSaveLoadManager_GetFullPath(const char*,char*,bool);File* BGSSaveLoadManager_OpenSaveFile(const char*,bool,int,int);};
+File* Manager::BGSSaveLoadManager_OpenSaveFile(const char* name,bool write,int bufferType,int device){char fullPath[260];BGSSaveLoadManager_GetFullPath(name,fullPath,write);unsigned bufferSize;if(bufferType==0)bufferSize=0x10000;else if(bufferType==1)bufferSize=0x200000;else bufferSize=0x10000;if(write){if(_access(fullPath,0)!=-1)DeleteFileA(fullPath);}File* file=BGSSaveLoadFile_CreateFileA(fullPath,write,bufferSize);if(file){file->BGSSaveLoadFile_SetSaveFileName(name);file->BGSSaveLoadFile_Open();}return file;}
+}   // namespace f4m_140cecc80
+
+// @f4 0x140cecd30
+// BGSSaveLoadManager::CloseSaveFile   bgssaveloadmanager.cpp:1057
+#pragma push_macro("FILE_ATTRIBUTE_READONLY")
+#pragma push_macro("MAX_PATH")
+namespace f4m_140cecd40 {
+// Save-file backup rotation: before a save is written, the existing file and its
+// older ".bak", ".bak.bak", ... copies are shifted one step down the chain.
+
+#define MAX_PATH 260
+#define FILE_ATTRIBUTE_READONLY 0x00000001
+
+extern "C" __declspec(dllimport) unsigned long __stdcall GetFileAttributesA(const char* fileName);
+extern "C" __declspec(dllimport) int __stdcall SetFileAttributesA(const char* fileName, unsigned long attributes);
+extern "C" __declspec(dllimport) int __stdcall DeleteFileA(const char* fileName);
+
+struct MemoryManager;
+struct SaveLoadManager;
+
+extern MemoryManager DAT_1438cc980;  // the game heap
+extern int DAT_1438cce00;            // heap init state (2 = ready)
+extern int DAT_143789bd0;            // number of backup copies to keep
+
+void BGSSaveLoadFile_dtor(char* fileName);
+void MemoryManager_UpdateInitState(MemoryManager* heap, int* initState);
+void MemoryManager_Deallocate(MemoryManager* heap, void* block, bool aligned);
+void BGSSaveLoadManager_GetFullPath(SaveLoadManager* manager, const char* fileName, char* fullPath, bool forSave);
+
+void BGSSaveLoadManager_CloseSaveFile(SaveLoadManager* manager, char* fileName, bool rotateBackups)
+{
+    char nameCopy[MAX_PATH];
+    strcpy_s(nameCopy, MAX_PATH, fileName);
+
+    if (fileName) {
+        BGSSaveLoadFile_dtor(fileName);
+        if (DAT_1438cce00 != 2) {
+            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+        }
+        MemoryManager_Deallocate(&DAT_1438cc980, fileName, false);
+    }
+
+    if (rotateBackups) {
+        char fullPath[MAX_PATH];
+        BGSSaveLoadManager_GetFullPath(manager, nameCopy, fullPath, rotateBackups);
+
+        // the path without its 4-character extension
+        char basePath[MAX_PATH];
+        strcpy_s(basePath, MAX_PATH, fullPath);
+        basePath[strlen(basePath) - 4] = '\0';
+
+        for (int level = DAT_143789bd0 - 1; level >= 0; --level) {
+            char source[MAX_PATH];
+            strcpy_s(source, MAX_PATH, basePath);
+            for (int i = 0; i < level; ++i) {
+                strcat_s(source, MAX_PATH, ".bak");
+            }
+
+            char target[MAX_PATH];
+            strcpy_s(target, MAX_PATH, source);
+            strcat_s(target, MAX_PATH, ".bak");
+
+            if (_access(source, 0) != -1) {
+                if (_access(target, 0) != -1) {
+                    SetFileAttributesA(target, GetFileAttributesA(target) & ~FILE_ATTRIBUTE_READONLY);
+                    DeleteFileA(target);
+                }
+                rename(source, target);
+            }
+        }
+
+        rename(fullPath, basePath);
+        strcpy_s(fullPath, MAX_PATH, basePath);
+    }
+}
+}   // namespace f4m_140cecd40
+#pragma pop_macro("FILE_ATTRIBUTE_READONLY")
+#pragma pop_macro("MAX_PATH")
+
+// @f4 0x140cecf40
+// BGSSaveLoadManager::DeleteSaveFile   bgssaveloadmanager.cpp:1117
+namespace f4m_140cecf50 {
+extern "C" {
+__declspec(dllimport) int strcpy_s(char*, size_t, const char*);
+__declspec(dllimport) int strcat_s(char*, size_t, const char*);
+__declspec(dllimport) int _stricmp(const char*, const char*);
+__declspec(dllimport) int CreateDirectoryA(const char*, void*);
+__declspec(dllimport) int DeleteFileA(const char*);
+}
+
+extern const char DAT_142d38024[];   // "-SAVE-"
+extern const char DAT_142d38040[];   // ".fos"
+extern char BSUtilities_pPersonalPath[];         // personal path
+extern const char* DAT_1436d5168;    // local save path
+extern unsigned char DAT_1438cc980[];
+extern unsigned DAT_1438cce00;
+
+void MemoryManager_UpdateInitState(unsigned char*, unsigned*);
+void MemoryManager_Deallocate(void*, void*, bool);
+
+struct BSSaveDataSystemUtility
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual int GetSaveDataEntries(const char*, void*, int);
+};
+BSSaveDataSystemUtility* BSSaveDataSystemUtility_QInstance(void);
+
+struct BGSSaveLoadManager
+{
+    char pad00[0x60];
+    char* pMostRecentSaveGame;       // 0x60
+    char pad68[0xc0];
+    bool bHasSaveData;               // 0x128
+
+    void DeleteSaveFile(const char*, int, bool);
+};
+
+void BGSSaveLoadManager::DeleteSaveFile(const char* apFileName, int aiDeviceID, bool abSkipRemainingSavesCheck) // src: PC_PDB_2019 0x140cecf50
+{
+    char Destination[272];
+    char PathName[272];
+    char pfullFileName[272];
+
+    strcpy_s(Destination, 0x104, apFileName);
+    size_t nameLength = strlen(Destination);
+    if (nameLength < 4 || _stricmp(Destination + nameLength - 4, DAT_142d38040) != 0)
+        strcat_s(Destination, 0x104, DAT_142d38040);
+
+    strcpy_s(PathName, 0x104, BSUtilities_pPersonalPath);
+    strcat_s(PathName, 0x104, DAT_1436d5168);
+    CreateDirectoryA(PathName, nullptr);
+
+    strcpy_s(pfullFileName, 0x104, PathName);
+    strcat_s(pfullFileName, 0x104, Destination);
+    DeleteFileA(pfullFileName);
+
+    char* mostRecentSaveGame = pMostRecentSaveGame;
+    if (mostRecentSaveGame != nullptr && *mostRecentSaveGame != 0)
+    {
+        if (strcmp(apFileName, mostRecentSaveGame) == 0)
+        {
+            if (DAT_1438cce00 != 2)
+                MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
+            MemoryManager_Deallocate(DAT_1438cc980, mostRecentSaveGame, false);
+            pMostRecentSaveGame = nullptr;
+        }
+    }
+
+    if (!abSkipRemainingSavesCheck)
+    {
+        BSSaveDataSystemUtility* utility = BSSaveDataSystemUtility_QInstance();
+        bHasSaveData = utility->GetSaveDataEntries(DAT_142d38024, nullptr, 0) != 0;
+    }
+}
+}   // namespace f4m_140cecf50
+
+// @f4 0x140ced0f0
+// BGSSaveLoadManager::CheckAvailableDiskSpace   bgssaveloadmanager.cpp:1899
+namespace f4m_140ced100 {
+extern "C" void* BSSaveDataSystemUtility_QInstance();
+
+typedef void (*VFn_140ced100_vtable_entry)(void* self);
+
+struct VTable_140ced100 {
+    uint8_t unk00[0x90];
+    VFn_140ced100_vtable_entry func_0x90;
+};
+
+extern "C" void BGSSaveLoadManager_CheckAvailableDiskSpace(void* self)
+{
+    void* ptr = BSSaveDataSystemUtility_QInstance();
+    VTable_140ced100* vt = *(VTable_140ced100**)ptr;
+    vt->func_0x90(ptr);
+}
+}   // namespace f4m_140ced100
+
+// @f4 0x140ced110
+// BGSSaveLoadManager::GetSaveFileSize   bgssaveloadmanager.cpp:1154
+namespace f4m_140ced120 {
+struct Object;
+struct Localm128;
+struct Type_145a73360;
+
+struct Object
+{
+	char pad00[0x3c];
+	unsigned char u3c;
+};
+
+struct Localm128
+{
+	char pad00[0x110];
+	unsigned int u110;
+	char pad114[0xc];
+};
+
+struct Member320_Type_145a73360
+{
+	char data[0x10];
+};
+
+struct Type_145a73360
+{
+	char pad00[0x320];
+	Member320_Type_145a73360 k320;
+	unsigned int u330;
+};
+
+extern Type_145a73360* pSaveLoadGame_f;
+void BGSSaveLoadFile_ctor(void*, unsigned __int64, unsigned char, unsigned int);
+void BGSSaveLoadFile_SetSaveFileName(void*, unsigned __int64);
+void BGSSaveLoadManager_SaveGameHeader(Object*, void*);
+void BGSSaveLoadGame_SaveGame(Type_145a73360*, void*, unsigned int);
+void BGSSaveLoadHistory_Rewind(void*, unsigned int);
+void BGSSaveLoadFile_dtor(void*);
+
+unsigned int BGSSaveLoadManager_GetSaveFileSize(Object* apThis, unsigned __int64 auiArg1)
+{
+	Localm128 kLocalm128;
+	apThis->u3c = 1;
+	BGSSaveLoadFile_ctor(&kLocalm128, auiArg1, 1, 0);
+	BGSSaveLoadFile_SetSaveFileName(&kLocalm128, auiArg1);
+	unsigned int v0 = pSaveLoadGame_f->u330;
+	BGSSaveLoadManager_SaveGameHeader(apThis, &kLocalm128);
+	BGSSaveLoadGame_SaveGame(pSaveLoadGame_f, &kLocalm128, 0);
+	apThis->u3c = 0;
+	BGSSaveLoadHistory_Rewind(&pSaveLoadGame_f->k320, v0);
+	unsigned int v1 = kLocalm128.u110;
+	BGSSaveLoadFile_dtor(&kLocalm128);
+	return v1;
+}
+}   // namespace f4m_140ced120
+
+// @f4 0x140ced3f0
+// BGSSaveLoadManager::SaveGameOnMemory   bgssaveloadmanager.cpp:1289
+namespace f4m_140ced400 {
+// BGSSaveLoadManager_SaveGameOnMemory: BGSSaveLoadManager::SaveGameOnMemory  // src: PC_PDB_2019 0x140ced400
+
+extern const char DAT_142ca6ee8[];   // "Autosave"
+extern const char DAT_142ce30e8[];   // "Exitsave"
+extern const char DAT_142ce3118[];   // "Quicksave"
+extern unsigned __int64 pSaveLoadGame_f;  // pSaveLoadGame
+extern unsigned __int64 pPlayer_f;  // pPlayer.m_pObject
+
+extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64(void);
+
+void BGSSaveLoadGame_CleanupExpiredData(unsigned __int64);                     // BGSSaveLoadGame::CleanupExpiredData
+void BGSSaveLoadGame_SaveGame(unsigned __int64, __int64, bool);      // BGSSaveLoadGame::SaveGame
+void BGSSaveLoadHistory_Rewind(unsigned __int64, unsigned int);       // BGSSaveLoadHistory::Rewind
+void BGSSaveLoadManager_GetFullPath(__int64, const char*, char*, bool);    // BGSSaveLoadManager::GetFullPath
+void BGSSaveLoadManager_GenerateSaveFileName(__int64, char*, bool, int);            // BGSSaveLoadManager::GenerateSaveFileName
+void BGSSaveLoadManager_SetMostRecentSaveGame(__int64, const char*, int);            // BGSSaveLoadManager::SetMostRecentSaveGame
+void BGSSaveLoadManager_StartSaveGame(__int64);                              // BGSSaveLoadManager::StartSaveGame
+void BGSSaveLoadManager_EndSaveGame(__int64);                              // BGSSaveLoadManager::EndSaveGame
+void BGSSaveLoadManager_SaveGameHeader(__int64, __int64);                     // BGSSaveLoadManager::SaveGameHeader
+void* BGSSaveLoadManager_AddSaveGame(__int64, void*, int);                 // BGSSaveLoadManager::AddSaveGame
+void SavefileMetadata_dtor(void*);                                // SavefileMetadata::~SavefileMetadata
+void SavefileMetadata_FillDataFromFileName(void*, const char*);                   // SavefileMetadata::FillDataFromFileName
+void BGSSaveLoadStatsMap_OutputSaveLoadStats(const char*, unsigned int);            // BGSSaveLoadStatsMap::OutputSaveLoadStats
+void Actor_FadeIn(unsigned __int64);                     // Actor::FadeIn
+void memset_f(__int64, int, int);                    // memset_0
+
+struct BGSSaveLoadFile
+{
+    char pSaveFileName[260];  // 0x0
+};
+
+struct BGSSaveLoadManager
+{
+    char pad00[0x20];                        // 0x00
+    bool bIsSaveListBuilt;                   // 0x20
+    char pad21[3];                           // 0x21
+    unsigned int iSaveGameCount;             // 0x24
+    unsigned int iCurrentSaveGameNumber;     // 0x28
+    char pad2c[4];                           // 0x2c
+    unsigned __int64 SaveGameListBuildID;    // 0x30
+    unsigned int uiCurrentAutoSaveNumber;    // 0x38
+    bool bSimulatedMode;                     // 0x3c
+    bool bAutosaveDisabledForDiskspace;      // 0x3d
+    char pad3e[2];                           // 0x3e
+    unsigned int uiQueuedTasks;              // 0x40
+    unsigned int SaveOperationDelayCounter;  // 0x44
+    void* pQueuedEntryToLoad;                // 0x48
+    unsigned __int64 uiLastSaveTime;         // 0x50
+    bool bSavingAllowed;                     // 0x58
+    char pad59[7];                           // 0x59
+    char* pMostRecentSaveGame;               // 0x60
+    int iMostRecentSaveGameDeviceID;         // 0x68
+    char pad6c[0xc4];                        // 0x6c
+    BGSSaveLoadFile* pSaveLoadFile;          // 0x130
+};
+
+struct SavefileMetadataString  // BSStringT<char,-1,DynamicMemoryManagementPol>
+{
+    char* pString;             // 0x0
+    unsigned short sLen;       // 0x8
+    unsigned short sMaxLen;    // 0xa
+};
+
+struct SavefileMetadata
+{
+    char FileNameA[260];                 // 0x000
+    struct
+    {
+        unsigned int dwLowDateTime;      // 0x104  (_FILETIME)
+        unsigned int dwHighDateTime;     // 0x108
+    } CreationTimestamp;
+    unsigned int pad_10c;               // 0x10c
+    unsigned __int64 PlayerLevel;        // 0x110
+    unsigned int FilenameVersion;        // 0x118
+    unsigned int SaveGameNumber;         // 0x11c
+    unsigned __int64 PlayerID;           // 0x120
+    SavefileMetadataString PlayerName;   // 0x128
+    SavefileMetadataString PlayerLocID;  // 0x138
+    SavefileMetadataString PlayTime;     // 0x148
+    bool IsValid;                        // 0x158
+    bool HasSaveNumber;                  // 0x159
+    bool NeedsSync;                      // 0x15a
+    bool Modded;                         // 0x15b
+    bool Survival;                       // 0x15c
+};
+
+extern "C" bool BGSSaveLoadManager_SaveGameOnMemory(BGSSaveLoadManager* apThis, BGSSaveLoadFile* apFile,
+                              int aiDeviceID, unsigned int auiOutputStats, bool abCompress)
+{
+    BGSSaveLoadFile* file = apFile;
+    bool isAutoSave = apFile != nullptr && _strnicmp(apFile->pSaveFileName, DAT_142ca6ee8, 8) == 0;
+    bool isQuickSave = apFile != nullptr && _strnicmp(apFile->pSaveFileName, DAT_142ce3118, 9) == 0;
+    bool isExitSave = apFile != nullptr && _strnicmp(apFile->pSaveFileName, DAT_142ce30e8, 8) == 0;
+    bool clearDiskspaceFlag = isAutoSave || (apThis->uiQueuedTasks & 2) != 0;
+
+    Actor_FadeIn(pPlayer_f);
+
+    char pgeneratedFileName[272];
+    if (apFile == nullptr)
+    {
+        BGSSaveLoadManager_GenerateSaveFileName((__int64)apThis, pgeneratedFileName, false, 0);
+        file = (BGSSaveLoadFile*)pgeneratedFileName;
+    }
+
+    char pfileNameCopy[272];
+    strcpy_s(pfileNameCopy, 0x104, file->pSaveFileName);
+
+    unsigned int notesSize = *(unsigned int*)(pSaveLoadGame_f + 0x330);
+    BGSSaveLoadManager_StartSaveGame((__int64)apThis);
+    BGSSaveLoadGame_CleanupExpiredData(pSaveLoadGame_f);
+
+    if (apFile == nullptr)
+    {
+        BGSSaveLoadManager_EndSaveGame((__int64)apThis);
+        return false;
+    }
+
+    if (clearDiskspaceFlag)
+        apThis->bAutosaveDisabledForDiskspace = false;
+    BGSSaveLoadManager_SaveGameHeader((__int64)apThis, (__int64)apFile);
+    BGSSaveLoadGame_SaveGame(pSaveLoadGame_f, (__int64)apFile, abCompress);
+    BGSSaveLoadManager_EndSaveGame((__int64)apThis);
+
+    if (auiOutputStats != 0)
+    {
+        char pfullFileName[272];
+        BGSSaveLoadManager_GetFullPath((__int64)apThis, file->pSaveFileName, pfullFileName, false);
+        BGSSaveLoadStatsMap_OutputSaveLoadStats(pfullFileName, auiOutputStats);
+    }
+
+    BGSSaveLoadHistory_Rewind(pSaveLoadGame_f + 0x320, notesSize);
+
+    if (apFile != apThis->pSaveLoadFile && apThis->bIsSaveListBuilt)
+    {
+        SavefileMetadata nameParser;
+        nameParser.PlayerLevel = 0;
+        nameParser.FilenameVersion = 0;
+        nameParser.SaveGameNumber = 0;
+        nameParser.PlayerID = 0;
+        nameParser.PlayerName.pString = nullptr;
+        nameParser.PlayerName.sLen = 0;
+        nameParser.PlayerName.sMaxLen = 0;
+        nameParser.PlayerLocID.pString = nullptr;
+        nameParser.PlayerLocID.sLen = 0;
+        nameParser.PlayerLocID.sMaxLen = 0;
+        nameParser.PlayTime.pString = nullptr;
+        nameParser.PlayTime.sLen = 0;
+        nameParser.PlayTime.sMaxLen = 0;
+        nameParser.IsValid = false;
+        nameParser.HasSaveNumber = false;
+        nameParser.NeedsSync = false;
+        nameParser.Modded = false;
+        nameParser.Survival = false;
+        memset_f((__int64)nameParser.FileNameA, 0, 0x104);
+        SavefileMetadata_FillDataFromFileName(&nameParser, pfileNameCopy);
+        BGSSaveLoadManager_AddSaveGame((__int64)apThis, &nameParser, aiDeviceID);
+        SavefileMetadata_dtor(&nameParser);
+    }
+
+    if (!isQuickSave && !isAutoSave && !isExitSave)
+        ++apThis->iCurrentSaveGameNumber;
+
+    BGSSaveLoadManager_SetMostRecentSaveGame((__int64)apThis, pfileNameCopy, aiDeviceID);
+    apThis->uiLastSaveTime = GetTickCount64();
+    return true;
+}
+}   // namespace f4m_140ced400
+
+// @f4 0x140ced690
+// BGSSaveLoadManager::SaveGameOnDisk   bgssaveloadmanager.cpp:1401
+namespace f4m_140ced6a0 {
+struct Item;
+
+// src: reasoned name
+struct Owner {
+    char unknown000[0x130];
+    Item* current;
+
+    bool BGSSaveLoadManager_SaveGameOnDisk(Item* item);
+};
+
+void BGSSaveLoadManager_CloseSaveFile(Owner* owner, Item* item, bool notify);
+
+// Switches to the item unless it is already current.
+bool Owner::BGSSaveLoadManager_SaveGameOnDisk(Item* item)
+{
+    if (item != current)
+        BGSSaveLoadManager_CloseSaveFile(this, item, true);
+    return true;
+}
+}   // namespace f4m_140ced6a0
+
+// @f4 0x140ced6c0
+// BGSSaveLoadManager::LoadGame   bgssaveloadmanager.cpp:1585
+namespace f4m_140ced6d0 {
+void LoadGameJob_Run(void* first, void* second, void* third, void* fourth, bool fifth, bool sixth);
+
+// Forwards all six arguments unchanged to the shared routine.
+void BGSSaveLoadManager_LoadGame(void* first, void* second, void* third, void* fourth, bool fifth, bool sixth)
+{
+    LoadGameJob_Run(first, second, third, fourth, fifth, sixth);
+}
+}   // namespace f4m_140ced6d0
+
+// @f4 0x140cedf10
+// BGSSaveLoadManager::Quicksave   bgssaveloadmanager.cpp:1784
+namespace f4m_140cedf20 {
+struct Object;
+struct Object2;
+
+struct Object
+{
+    uint8_t pad0[0xe0];
+    unsigned char me0;
+    uint8_t pade1[0x37];
+    unsigned char m118;
+};
+
+struct Object2
+{
+    uint8_t pad0[0x10];
+    unsigned char m10;
+};
+
+struct StackObj158
+{
+    int m0;
+    unsigned char m4;
+};
+
+extern Object2* DAT_1458cec18;
+extern unsigned char DAT_145a64390[];
+extern void* DAT_145a642f0;
+void* BSTGlobalEvent_EventSource_ctor(void*, void*);
+unsigned char BGSSaveLoadManager_SaveGame(void*, void*, int, int, unsigned char);
+unsigned char BGSSaveLoadManager_IsSavingAllowed(void*);
+void* BGSSaveLoadManager_GenerateSaveFileName(void*, void*, int, int);
+void* BSTEventSource_Notify(void*, void*);
+void* BSFixedString_ctor(void*, void*);
+void* BSFixedString_dtor(void*);
+void* BSFixedString_op_assign(void*, void*);
+void* BSFixedString_op_assign_2(void*, void*);
+
+void BGSSaveLoadManager_Quicksave(Object* apArg1)
+{
+    unsigned char tmp[272];
+    StackObj158 tmp2;
+    unsigned char result = BGSSaveLoadManager_IsSavingAllowed(apArg1);
+    if (result != 0)
+    {
+        BGSSaveLoadManager_GenerateSaveFileName(apArg1, tmp, 0, 2);
+        BSFixedString_op_assign(&apArg1->me0, &apArg1->m118);
+        unsigned char result4 = BGSSaveLoadManager_SaveGame(apArg1, tmp, -1, 0, 0);
+        if (result4 != 0)
+        {
+            void* result5 = BSFixedString_ctor(&tmp2, tmp);
+            BSFixedString_op_assign_2(&apArg1->m118, result5);
+            BSFixedString_dtor(&tmp2);
+        }
+        return;
+    }
+    tmp2.m0 = 7;
+    tmp2.m4 = 1;
+    if (DAT_145a642f0 == 0)
+    {
+        void* result8 = BSTGlobalEvent_EventSource_ctor(DAT_145a64390, &DAT_1458cec18->m10);
+        DAT_145a642f0 = result8;
+    }
+    void* HOLE_e3 = (uint8_t*)DAT_145a642f0 + 0x10;
+    BSTEventSource_Notify(HOLE_e3, &tmp2);
+}
+}   // namespace f4m_140cedf20
+
+// @f4 0x140cee240
+// BGSSaveLoadManager::Autosave   bgssaveloadmanager.cpp:1843
+namespace f4m_140cee250 {
+class BGSSaveLoadManager;
+void BGSSaveLoadManager_Autosave(uint8_t *self);
+class BGSSaveLoadManager {
+public:
+    enum SAVEFILE_CATEGORY {};
+public:
+    bool SaveGame(char const *, int, unsigned int, bool);
+    bool IsSavingAllowed() const;
+    void GenerateSaveFileName(char *, bool, BGSSaveLoadManager::SAVEFILE_CATEGORY);
+};
+
+extern char DAT_143789c78;
+extern uint32_t DAT_143789c90;
+extern int64_t DAT_1458cec18;
+extern int64_t DAT_145a642f0;
+extern uint8_t DAT_145a64390;
+int64_t BSTGlobalEvent_EventSource_ctor(uint8_t *, uint8_t *);
+
+bool BSTScatterTableBase_GetAtImpl(uint8_t *, uint32_t *, uint8_t *);
+void BSTEventSource_Notify(uint8_t *, uint8_t *);
+bool BSTScatterTableBase_SetAtImpl(uint8_t *, uint32_t *, uint8_t *);
+uint8_t Main_SendUptimeEvent(char *);
+uint64_t BSFixedString_ctor(uint8_t *, char *);
+void BSFixedString_dtor(uint8_t *);
+
+struct Event_FUN_140cee250 {
+    uint32_t type;
+    bool flag;
+};
+
+void BGSSaveLoadManager_Autosave(uint8_t *self)
+{
+    bool v1;
+    uint8_t *v2;
+    char s118 [272];
+
+    Main_SendUptimeEvent("SHUTDOWN CLEAN");
+    if (DAT_143789c78 == '\0') {
+        v1 = ((BGSSaveLoadManager *)(self))->IsSavingAllowed();
+        if (v1) {
+            ((BGSSaveLoadManager *)(self))->GenerateSaveFileName(s118, false, (BGSSaveLoadManager::SAVEFILE_CATEGORY)(1));
+            BSTScatterTableBase_GetAtImpl((uint8_t *)(self + 0xf0),(uint32_t *)(self + 0x38),(uint8_t *)(self + 0xe0));
+            v1 = ((BGSSaveLoadManager *)(self))->SaveGame((char const *)(s118), -1, 0, false);
+            if (v1) {
+                uint64_t name;
+                v2 = (uint8_t *)BSFixedString_ctor((uint8_t *)&name,s118);
+                BSTScatterTableBase_SetAtImpl((uint8_t *)(self + 0xf0),(uint32_t *)(self + 0x38),v2);
+                BSFixedString_dtor((uint8_t *)&name);
+                *(uint32_t *)(self + 0x38) = *(uint32_t *)(self + 0x38) % DAT_143789c90 + 1;
+            }
+            return;
+        }
+    }
+    {
+        Event_FUN_140cee250 event;
+        event.type = 8;
+        event.flag = true;
+        if (DAT_145a642f0 == 0) {
+            DAT_145a642f0 = BSTGlobalEvent_EventSource_ctor ((uint8_t *)&DAT_145a64390, (uint8_t *)(DAT_1458cec18 + 0x10));
+        }
+        BSTEventSource_Notify((uint8_t *)(DAT_145a642f0 + 0x10), (uint8_t *)&event);
+    }
+    return;
+}
+}   // namespace f4m_140cee250
+
+// @f4 0x140cee390
+// BGSSaveLoadManager::ForceSave   bgssaveloadmanager.cpp:1889
+namespace f4m_140cee3a0 {
+extern "C" void BGSSaveLoadManager_SaveGame(void* a, int b, int c, int d, bool e);
+
+void BGSSaveLoadManager_ForceSave(void* a) {
+    BGSSaveLoadManager_SaveGame(a, 0, -1, 0, true);
+}
+}   // namespace f4m_140cee3a0
+
+// @f4 0x140cee3c0
+// BGSSaveLoadManager::IsSavingAllowed   bgssaveloadmanager.cpp:2534
+namespace f4m_140cee3d0 {
+namespace {
+struct ExtraDataList;
+struct BGSSynchronizedAnimationManager;
+struct UI;
+struct UIMessageQueue;
+
+struct TESObjectCELL
+{
+    uint8_t pad00[0x10];
+    uint32_t iFormFlags; // src: PDB 1.10.155
+};
+
+struct ActorState
+{
+    void* vftable;
+    uint32_t nMoveMode : 14;         // src: PDB 1.10.155
+    uint32_t nFlyState : 3;          // src: PDB 1.10.155
+    uint32_t nLifeState : 4;         // src: PDB 1.10.155
+    uint32_t nKnockState : 4;        // src: PDB 1.10.155
+    uint32_t nMeleeAttackState : 3;  // src: PDB 1.10.155
+    uint32_t bTalkingToPlayer : 1;   // src: PDB 1.10.155
+    uint32_t bForceRun : 1;          // src: PDB 1.10.155
+    uint32_t bForceSneak : 1;        // src: PDB 1.10.155
+    uint32_t bHeadTracking : 1;      // src: PDB 1.10.155
+    uint32_t bReanimating : 1;       // src: PDB 1.10.155
+    uint32_t nWeaponState : 3;       // src: PDB 1.10.155
+    uint32_t bWantBlocking : 1;      // src: PDB 1.10.155
+    uint32_t bFlightBlocked : 1;     // src: PDB 1.10.155
+    uint32_t nRecoil : 2;            // src: PDB 1.10.155
+    uint32_t bAllowFlying : 1;       // src: PDB 1.10.155
+    uint32_t bStaggered : 1;         // src: PDB 1.10.155
+    uint32_t bInWrongProcessLevel : 1; // src: PDB 1.10.155
+    uint32_t nStance : 3;            // src: PDB 1.10.155
+    uint32_t nGunState : 4;          // src: PDB 1.10.155
+    uint32_t nInteractingState : 2;  // src: PDB 1.10.155
+    uint32_t bHeadTrackRotation : 1; // src: PDB 1.10.155
+    uint32_t bInSyncAnim : 1;        // src: PDB 1.10.155
+};
+
+template <class T>
+struct BSTSmartPointer
+{
+    T* pPtr;
+    operator T*() const { return pPtr; }
+    T* operator->() const { return pPtr; }
+};
+
+struct PlayerCharacter
+{
+    uint8_t pad00[0xb8];
+    TESObjectCELL* pParentCell; // src: PDB 1.10.155
+    uint8_t padC0[0x40];
+    BSTSmartPointer<ExtraDataList> spExtraList; // src: PDB 1.10.155
+    uint8_t pad108[0x20];
+    ActorState actorState;      // src: PDB 1.10.155
+    uint8_t pad138[0x304];
+    uint32_t uiFlags;           // src: PDB 1.10.155
+    uint8_t pad440[0x8b2];
+    uint8_t byCharGenFlag;      // src: PDB 1.10.155
+
+    uint32_t GetLifeState() const { return actorState.nLifeState; }
+};
+
+template <class T>
+struct NiPointer
+{
+    T* m_pObject;
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+};
+
+struct VATS
+{
+    uint8_t pad00[0x40];
+    uint32_t eMode; // src: PDB 1.10.155
+};
+
+struct PipboyManager
+{
+    uint8_t pad00[0x1a8];
+    uint32_t eLoweringReason; // src: PDB 1.10.155
+    uint8_t pad1AC[0x1a];
+    bool bPipboyOpening;      // src: PDB 1.10.155
+    bool bPipboyClosing;      // src: PDB 1.10.155
+};
+
+struct BGSSaveLoadThread
+{
+    uint8_t pad00[0x51];
+    bool IsBusy; // src: PDB 1.10.155
+};
+
+class BGSSaveLoadManager
+{
+public:
+    uint8_t pad00[0x58];
+    bool bSavingAllowed; // src: PDB 1.10.155
+    uint8_t pad59[0x1a7];
+    BGSSaveLoadThread SaveLoadTasksThread; // src: PDB 1.10.155
+
+    bool IsSavingAllowed() const; // src: PC_PDB_2019 0x140cee3d0
+};
+}
+
+namespace {
+extern NiPointer<PlayerCharacter> pPlayer_f;
+extern uint32_t hPlayer;
+extern VATS* DAT_1458e2a30;
+extern BGSSynchronizedAnimationManager* DAT_1459d7608;
+extern PipboyManager* DAT_1459d9dd0;
+extern UI* DAT_1458d0898;
+extern UIMessageQueue* DAT_1458d0ac8;
+
+bool PlayerCharacter_CheckInBorderRegion(PlayerCharacter* player, bool* outInBorderRegion);
+bool BGSSynchronizedAnimationManager_IsReferenceInSynchronizedScene(BGSSynchronizedAnimationManager* mgr, const uint32_t* refHandle);
+bool PlayerCharacter_QIsBusyActivatingTeleportDoor(PlayerCharacter* player);
+bool PlayerCharacter_GetUnderAIControl(PlayerCharacter* player);
+bool TESObjectREFR_QHasExtra(PlayerCharacter* ref, uint8_t extraType);
+uint8_t ExtraDataList_GetPowerArmorState(ExtraDataList* extraList);
+bool UI_GetSavingAllowed(UI* ui);
+const BSFixedString* InterfaceStrings_QMessageBoxMenu();
+bool UIMessageQueue_HasMessage(UIMessageQueue* queue, const BSFixedString* msgName, uint32_t msgType);
+}
+
+bool BGSSaveLoadManager_IsSavingAllowed(const BGSSaveLoadManager* self) // src: PC_PDB_2019 0x140cee3d0
+{
+    if (pPlayer_f.m_pObject == NULL)
+        return false;
+    if (!PlayerCharacter_CheckInBorderRegion(pPlayer_f, NULL))
+        return false;
+    if (!self->bSavingAllowed)
+        return false;
+    switch (pPlayer_f->GetLifeState())
+    {
+    case 1:
+    case 2:
+        return false;
+    }
+    if ((pPlayer_f->byCharGenFlag & 1) != 0)
+        return false;
+    if (DAT_1458e2a30->eMode != 0)
+        return false;
+    if ((uint8_t)(pPlayer_f->uiFlags >> 3) & 1)
+        return false;
+
+    uint32_t ahRef = hPlayer;
+    if (BGSSynchronizedAnimationManager_IsReferenceInSynchronizedScene(DAT_1459d7608, &ahRef) != 0
+        || DAT_1459d9dd0->bPipboyOpening
+        || DAT_1459d9dd0->bPipboyClosing
+        || DAT_1459d9dd0->eLoweringReason != 0
+        || PlayerCharacter_QIsBusyActivatingTeleportDoor(pPlayer_f)
+        || PlayerCharacter_GetUnderAIControl(pPlayer_f)
+        || ((pPlayer_f->actorState.nInteractingState - 1) & 0xFFFFFFFD) == 0
+        || (TESObjectREFR_QHasExtra(pPlayer_f, 0xBB)
+            && ExtraDataList_GetPowerArmorState(pPlayer_f->spExtraList) != 2))
+    {
+        return false;
+    }
+
+    TESObjectCELL* pParentCell = pPlayer_f->pParentCell;
+    if (pParentCell == NULL
+        || ((uint8_t)(pParentCell->iFormFlags >> 4) & 1)
+        || !UI_GetSavingAllowed(DAT_1458d0898)
+        || self->SaveLoadTasksThread.IsBusy)
+    {
+        return false;
+    }
+
+    UIMessageQueue* queue = DAT_1458d0ac8;
+    const BSFixedString* msg = InterfaceStrings_QMessageBoxMenu();
+    return !UIMessageQueue_HasMessage(queue, msg, 1);
+}
+}   // namespace f4m_140cee3d0
+
+// @f4 0x140cee570
+// BGSSaveLoadManager::CanSave   bgssaveloadmanager.cpp:2581
+namespace f4m_140cee580 {
+// Always true (a trivial override).
+bool BGSSaveLoadManager_CanSave()
+{
+    return true;
+}
+}   // namespace f4m_140cee580
+
+// @f4 0x140cee580
+// BGSSaveLoadManager::IsLoadingAllowed   bgssaveloadmanager.cpp:2594
+namespace f4m_140cee590 {
+extern "C" bool BSInputEnableManager_UserEventEnabled(void* self, int size);
+extern "C" void* DAT_1458d0780;
+extern "C" void* DAT_1459d9dd0;
+
+struct Cls_140cee590 {
+    uint8_t unk00[0x44];
+    uint32_t unk44;
+};
+
+extern "C" bool BGSSaveLoadManager_IsLoadingAllowed(Cls_140cee590* self)
+{
+    bool result = true;
+    if (!BSInputEnableManager_UserEventEnabled(DAT_1458d0780, 8)) {
+        return false;
+    }
+    uint8_t* p = static_cast<uint8_t*>(DAT_1459d9dd0);
+    if (p[0x1c6] != 0 || p[0x1c7] != 0 || *reinterpret_cast<uint32_t*>(p + 0x1a8) != 0) {
+        return false;
+    }
+    if (self->unk44 != 0) {
+        result = false;
+    }
+    return result;
+}
+}   // namespace f4m_140cee590
+
+// @f4 0x140cee600
+// BGSSaveLoadManager::IsAutosaveTimerUp   bgssaveloadmanager.cpp:1883
+namespace f4m_140cee610 {
+extern "C" __declspec(dllimport) unsigned long long __stdcall GetTickCount64();
+
+extern const float DAT_143789d08;
+extern const float DAT_142d38474;
+
+struct Timer_140cee610
+{
+    bool BGSSaveLoadManager_IsAutosaveTimerUp() const; // expired
+
+    uint8_t  unk00[0x50];
+    uint64_t start; // 0x50
+};
+
+bool Timer_140cee610::BGSSaveLoadManager_IsAutosaveTimerUp() const
+{
+    return (float)(GetTickCount64() - start) > DAT_142d38474 * DAT_143789d08;
+}
+}   // namespace f4m_140cee610
+
+// @f4 0x140ceea40
+// BGSSaveLoadManager::GetMajorVersion   bgssaveloadmanager.cpp:2836
+namespace f4m_140ceea50 {
+// mov eax, dword ptr [rip -> BGSSaveLoadHeader_CURRENT_MAJOR_VERSION]. // src: reasoned name
+
+extern "C" { extern int BGSSaveLoadHeader_CURRENT_MAJOR_VERSION; }
+
+int BGSSaveLoadManager_GetMajorVersion(void)
+{
+    return BGSSaveLoadHeader_CURRENT_MAJOR_VERSION;
+}
+}   // namespace f4m_140ceea50
+
+// @f4 0x140ceea50
+// BGSSaveLoadManager::GetMinorVersion   bgssaveloadmanager.cpp:2841
+namespace f4m_140ceea60 {
+extern uint8_t BGSSaveLoadHeader_CURRENT_MINOR_VERSION;
+
+int BGSSaveLoadManager_GetMinorVersion() { return BGSSaveLoadHeader_CURRENT_MINOR_VERSION; }
+}   // namespace f4m_140ceea60
+
+// @f4 0x140ceea60
+// BGSSaveLoadManager::GetVersionInfo   bgssaveloadmanager.cpp:2846
+namespace f4m_140ceea70 {
+// src: PC_PDB_2019 0x140ceea70
+// Builds a username + local date/time string and writes the version info line into the output buffer.
+
+struct SYSTEMTIME {
+	unsigned short wYear;
+	unsigned short wMonth;
+	unsigned short wDayOfWeek;
+	unsigned short wDay;
+	unsigned short wHour;
+	unsigned short wMinute;
+	unsigned short wSecond;
+	unsigned short wMilliseconds;
+};
+
+extern "C" __declspec(dllimport) int __stdcall GetUserNameA(char* lpBuffer, unsigned long* pcbBuffer);
+extern "C" __declspec(dllimport) void __stdcall GetLocalTime(SYSTEMTIME* lpSystemTime);
+
+int FormatTextBuffer(char* apBuffer, size_t auiBufferSize, const char* apFormat, ...);
+
+extern int g_142d37540;
+extern unsigned char g_142d37544;
+extern const char g_142c5d6f8[];
+
+// Q5: private type the shared headers lack.
+class BGSSaveLoadManager {
+public:
+	void GetVersionInfo(char* apVersionInfo, unsigned int aiSize);
+};
+
+void BGSSaveLoadManager::GetVersionInfo(char* apVersionInfo, unsigned int aiSize)
+{
+	char userName[0x104];
+	char dateString[0x104];
+	SYSTEMTIME localTime;
+	unsigned long ilength;
+
+	userName[0] = 0;
+	memset(userName + 1, 0, 0x103);
+	dateString[0] = 0;
+	memset(dateString + 1, 0, 0x103);
+
+	ilength = 0x104;
+	GetUserNameA(userName, &ilength);
+	GetLocalTime(&localTime);
+
+	FormatTextBuffer(
+		dateString,
+		0x104,
+		"%u/%u/%02u %02u:%02u:%02u",
+		localTime.wMonth,
+		localTime.wDay,
+		localTime.wYear,
+		localTime.wHour,
+		localTime.wMinute,
+		localTime.wSecond);
+
+	FormatTextBuffer(
+		apVersionInfo,
+		aiSize,
+		"%s - %s, EXE Version: %s, Save Version %i.%u",
+		userName,
+		dateString,
+		g_142c5d6f8,
+		g_142d37540,
+		g_142d37544);
+}
+}   // namespace f4m_140ceea70
+
+// @f4 0x140cef250
+// BGSSaveLoadManager::CalculateSaveGameNumbers   bgssaveloadmanager.cpp:3217
+namespace f4m_140cef260 {
+uint64_t BGSSaveLoadManager_BuildSaveGameList();
+uint64_t ClearArray_f(uint64_t, uint8_t);
+
+uint64_t BGSSaveLoadManager_CalculateSaveGameNumbers(uint64_t arg1)
+{
+    BGSSaveLoadManager_BuildSaveGameList();
+    const uint64_t callResult2 = ClearArray_f(arg1 + 0x8, 1);
+    *reinterpret_cast<uint8_t*>(arg1 + 0x20) = 0;
+    *reinterpret_cast<uint32_t*>(arg1 + 0x24) = 0;
+    return callResult2;
+}
+}   // namespace f4m_140cef260
+
+// @f4 0x140cef280
+// BGSSaveLoadManager::HasSaveGames   bgssaveloadmanager.cpp:3222
+namespace f4m_140cef290 {
+// The Win32 string and file APIs used here.  src: reasoned name
+extern "C" {
+__declspec(dllimport) int __cdecl strcpy_s(char* dest, size_t count, const char* source);
+__declspec(dllimport) int __cdecl strcat_s(char* dest, size_t count, const char* source);
+__declspec(dllimport) int __stdcall CreateDirectoryA(const char* path, void* security);
+__declspec(dllimport) void* __stdcall FindFirstFileA(const char* pattern, void* findData);
+__declspec(dllimport) int __stdcall FindClose(void* handle);
+}
+
+// The base folder the save path is built from.  src: reasoned name
+extern "C" char BSUtilities_pPersonalPath[];
+
+// The save-folder name ("Saves\\").  src: reasoned name
+extern "C" char* DAT_1436d5168;
+
+// The file wildcard ("*").  src: reasoned name
+extern "C" char DAT_142c4be78[];
+
+// The Win32 find data record.  src: reasoned name
+struct FindData {
+    char bytes[0x140];
+};
+
+// Creates the save folder if needed and reports whether it holds a save file.
+// src: reasoned name
+bool HasSaveFile()
+{
+    char path[0x104];
+    strcpy_s(path, 0x104, BSUtilities_pPersonalPath);
+    strcat_s(path, 0x104, DAT_1436d5168);
+    CreateDirectoryA(path, NULL);
+    strcat_s(path, 0x104, DAT_142c4be78);
+    strcat_s(path, 0x104, ".fos");
+
+    FindData findData;
+    void* handle = FindFirstFileA(path, &findData);
+    FindClose(handle);
+    return handle != (void*)-1;
+}
+}   // namespace f4m_140cef290
+
+// @f4 0x140cef330
+// BGSSaveLoadManager::DeleteSaveGameList   bgssaveloadmanager.cpp:3247
+namespace f4m_140cef340 {
+uint64_t ClearArray_f(uint64_t, uint8_t);
+
+uint64_t BGSSaveLoadManager_DeleteSaveGameList(uint64_t arg1)
+{
+    const uint64_t callResult1 = ClearArray_f((arg1 + 8), 1);
+    *reinterpret_cast<uint8_t*>(arg1 + 0x20) = 0;
+    *reinterpret_cast<uint32_t*>(arg1 + 0x24) = 0;
+    return callResult1;
+}
+}   // namespace f4m_140cef340
+
+// @f4 0x140cef360
+// BGSSaveLoadManager::RemoveSaveGame   bgssaveloadmanager.cpp:3256
+namespace f4m_140cef370 {
+struct BGSSaveLoadFileEntry {  // src: PDB 1.10.155
+    char* pFileName;
+};
+
+extern "C" {
+extern const char DAT_142d38020[];  // "-_"
+void memset_f(void*, int, unsigned __int64);
+void SavefileMetadata_FillDataFromFileName(void*, const char*);
+void SavefileMetadata_dtor(void*);
+unsigned __int64 TranslateFileIDToPlayerID_f(const char*);
+void RemoveFirstEqual_f(void*, BGSSaveLoadFileEntry**);
+void BGSSaveLoadManager_BuildSaveGameList(void*, unsigned __int64);
+void BGSSaveLoadManager_RemovePlayerID(void*, unsigned __int64);
+}
+
+// SavefileMetadata  // src: PDB 1.10.155
+struct __declspec(align(4)) SavefileMetadata {
+    char FileNameA[260];
+    unsigned int CreationTimestampLow;
+    unsigned int CreationTimestampHigh;
+    unsigned __int64 PlayerLevel;
+    unsigned int FilenameVersion;
+    unsigned int SaveGameNumber;
+    unsigned __int64 PlayerID;
+    char* PlayerNameString;
+    unsigned short PlayerNameLength;
+    unsigned short PlayerNameCapacity;
+    unsigned char PlayerNamePadding[4];
+    char* PlayerLocIdString;
+    unsigned short PlayerLocIdLength;
+    unsigned short PlayerLocIdCapacity;
+    unsigned char PlayerLocIdPadding[4];
+    char* PlayTimeString;
+    unsigned short PlayTimeLength;
+    unsigned short PlayTimeCapacity;
+    unsigned char PlayTimePadding[4];
+    bool IsValid;
+    bool HasSaveNumber;
+    bool NeedsSync;
+    bool Modded;
+    bool Survival;
+
+    ~SavefileMetadata() { SavefileMetadata_dtor(this); }
+};
+
+struct __declspec(align(8)) SaveGameList {  // src: PDB 1.10.155
+    BGSSaveLoadFileEntry** pEntries;
+    unsigned int uiAllocSize;
+    unsigned int pad0c;
+    unsigned int iSize;
+    unsigned int pad14;
+};
+
+struct BGSSaveLoadManager {  // src: PDB 1.10.155
+    void* vftable;
+    SaveGameList SaveGameListA;
+    bool bIsSaveListBuilt;
+    unsigned int iSaveGameCount;
+    unsigned int iCurrentSaveGameNumber;
+    unsigned int pad2c;
+    unsigned __int64 SaveGameListBuildID;
+
+    void RemoveSaveGame(BGSSaveLoadFileEntry* apFileEntry);  // src: PDB 1.10.155
+};
+
+void BGSSaveLoadManager::RemoveSaveGame(BGSSaveLoadFileEntry* apFileEntry) {  // src: PDB 1.10.155
+    if (!this->bIsSaveListBuilt)
+        return;
+
+    SavefileMetadata nameParser;
+    BGSSaveLoadFileEntry* entry = apFileEntry;
+
+    nameParser.PlayerLevel = 0;
+    nameParser.FilenameVersion = 0;
+    nameParser.SaveGameNumber = 0;
+    nameParser.PlayerID = 0;
+    nameParser.PlayerNameString = nullptr;
+    nameParser.PlayerNameLength = 0;
+    nameParser.PlayerNameCapacity = 0;
+    nameParser.PlayerLocIdString = nullptr;
+    nameParser.PlayerLocIdLength = 0;
+    nameParser.PlayerLocIdCapacity = 0;
+    nameParser.PlayTimeString = nullptr;
+    nameParser.PlayTimeLength = 0;
+    nameParser.PlayTimeCapacity = 0;
+    nameParser.IsValid = false;
+    nameParser.HasSaveNumber = false;
+    nameParser.NeedsSync = false;
+    nameParser.Modded = false;
+    nameParser.Survival = false;
+    memset_f(&nameParser, 0, 0x104);
+
+    SavefileMetadata_FillDataFromFileName(&nameParser, entry->pFileName);
+    unsigned __int64 playerID = nameParser.PlayerID;
+    if (playerID == 0)
+    {
+        playerID = 0;
+        if (nameParser.FileNameA[0] != 0)
+        {
+            const char* separator = strpbrk(nameParser.FileNameA, DAT_142d38020);
+            if (separator != nullptr)
+                playerID = TranslateFileIDToPlayerID_f(separator + 1);
+        }
+    }
+
+    RemoveFirstEqual_f(&this->SaveGameListA, &apFileEntry);
+
+    bool needRebuild = !this->bIsSaveListBuilt;
+    unsigned int count = this->SaveGameListA.iSize;
+    unsigned __int64 buildID = this->SaveGameListBuildID;
+    this->iSaveGameCount = count;
+    if (needRebuild || buildID != playerID)
+        BGSSaveLoadManager_BuildSaveGameList(this, playerID);
+    if (this->SaveGameListA.iSize == 0)
+        BGSSaveLoadManager_RemovePlayerID(this, playerID);
+    if (playerID != buildID)
+        BGSSaveLoadManager_BuildSaveGameList(this, buildID);
+}
+}   // namespace f4m_140cef370
+
+// @f4 0x140cef490
+// BGSSaveLoadManager::UpdatePlayerIDUsed   bgssaveloadmanager.cpp:3275
+namespace f4m_140cef4a0 {
+// BGSSaveLoadManager  // src: PDB 1.10.155
+struct BGSSaveLoadManager
+{
+    char Reserved0[0x18];          // vtable pointer and SaveGameListA up to iSize
+    uint32_t iSize;                // SaveGameListA.iSize  // src: PDB 1.10.155
+    char Reserved1C[4];
+    bool bIsSaveListBuilt;         // src: PDB 1.10.155
+    char Reserved21[0xF];
+    uint64_t SaveGameListBuildID;  // src: PDB 1.10.155
+};
+
+// BGSSaveLoadManager::BuildSaveGameList  // src: PDB 1.10.155
+extern void BGSSaveLoadManager_BuildSaveGameList(BGSSaveLoadManager* aThis, uint64_t aPlayerID);
+
+// BGSSaveLoadManager::RemovePlayerID  // src: PDB 1.10.155
+extern void BGSSaveLoadManager_RemovePlayerID(BGSSaveLoadManager* aThis, uint64_t aPlayerID);
+
+// BGSSaveLoadManager::UpdatePlayerIDUsed  // src: PDB 1.10.155
+bool BGSSaveLoadManager_UpdatePlayerIDUsed(BGSSaveLoadManager* aThis, uint64_t aPlayerID)
+{
+    uint64_t buildID = aThis->SaveGameListBuildID;
+    bool result = false;
+    if (!aThis->bIsSaveListBuilt || buildID != aPlayerID)
+        BGSSaveLoadManager_BuildSaveGameList(aThis, aPlayerID);
+    if (aThis->iSize == 0)
+    {
+        BGSSaveLoadManager_RemovePlayerID(aThis, aPlayerID);
+        result = true;
+    }
+    if (aPlayerID != buildID)
+        BGSSaveLoadManager_BuildSaveGameList(aThis, buildID);
+    return result;
+}
+}   // namespace f4m_140cef4a0
+
+// @f4 0x140cefa80
+// BGSSaveLoadManager::ScrubFileName   bgssaveloadmanager.cpp:3615
+namespace f4m_140cefa90 {
+extern char DAT_142d381d8[];
+
+void BGSSaveLoadManager_ScrubFileName(void* unused, char* text)
+{
+    size_t length = strlen(text);
+    uint32_t index = 0;
+    if (length != 0)
+    {
+        do
+        {
+            uint32_t pos = index;
+            char current = text[pos];
+            if (current < 0)
+            {
+                text[pos] = ' ';
+            }
+            else if (strchr(DAT_142d381d8, current) != 0)
+            {
+                text[pos] = (text[pos] == '"') ? (char)(0x27) : ' ';
+            }
+            ++index;
+        } while ((size_t)index < length);
+    }
+}
+}   // namespace f4m_140cefa90
+
+// @f4 0x140cefb20
+// BGSSaveLoadManager::IsSaveFileNameGenerated   bgssaveloadmanager.cpp:3639
+namespace f4m_140cefb30 {
+extern char DAT_142ce305c[];
+extern "C" __declspec(dllimport) int __cdecl _strnicmp(const char*, const char*, size_t);
+
+unsigned char BGSSaveLoadManager_IsSaveFileNameGenerated(unsigned __int64 auiArg0)
+{
+	if (auiArg0)
+	{
+	unsigned int r0 = (unsigned int)_strnicmp((const char*)auiArg0, (const char*)DAT_142ce305c, 4);
+	if (!(unsigned int)r0)
+	{
+	return 1;
+	}
+	}
+	return 0;
+}
+}   // namespace f4m_140cefb30
+
+// @f4 0x140cefb60
+// BGSSaveLoadManager::IsSaveFileNameAutosave   bgssaveloadmanager.cpp:3647
+namespace f4m_140cefb70 {
+extern char DAT_142ca6ee8[];
+extern "C" __declspec(dllimport) int __cdecl _strnicmp(const char*, const char*, size_t);
+
+unsigned char BGSSaveLoadManager_IsSaveFileNameAutosave(unsigned __int64 auiArg0)
+{
+	if (auiArg0)
+	{
+	unsigned int r0 = (unsigned int)_strnicmp((const char*)auiArg0, (const char*)DAT_142ca6ee8, 8);
+	if (!(unsigned int)r0)
+	{
+	return 1;
+	}
+	}
+	return 0;
+}
+}   // namespace f4m_140cefb70
+
+// @f4 0x140cefba0
+// BGSSaveLoadManager::IsSaveFileNameExitsave   bgssaveloadmanager.cpp:3655
+namespace f4m_140cefbb0 {
+extern char DAT_142ce30e8[];
+extern "C" __declspec(dllimport) int __cdecl _strnicmp(const char*, const char*, size_t);
+
+unsigned char BGSSaveLoadManager_IsSaveFileNameExitsave(unsigned __int64 auiArg0)
+{
+	if (auiArg0)
+	{
+	unsigned int r0 = (unsigned int)_strnicmp((const char*)auiArg0, (const char*)DAT_142ce30e8, 8);
+	if (!(unsigned int)r0)
+	{
+	return 1;
+	}
+	}
+	return 0;
+}
+}   // namespace f4m_140cefbb0
+
+// @f4 0x140cefbe0
+// BGSSaveLoadManager::IsSaveFileNameQuicksave   bgssaveloadmanager.cpp:3663
+namespace f4m_140cefbf0 {
+extern char DAT_142ce3118[];
+extern "C" __declspec(dllimport) int __cdecl _strnicmp(const char*, const char*, size_t);
+
+unsigned char BGSSaveLoadManager_IsSaveFileNameQuicksave(unsigned __int64 auiArg0)
+{
+	if (auiArg0)
+	{
+	unsigned int r0 = (unsigned int)_strnicmp((const char*)auiArg0, (const char*)DAT_142ce3118, 9);
+	if (!(unsigned int)r0)
+	{
+	return 1;
+	}
+	}
+	return 0;
+}
+}   // namespace f4m_140cefbf0
+
+// @f4 0x140cefcb0
+// BGSSaveLoadManager::IsSaveFileNameCustom   bgssaveloadmanager.cpp:3698
+namespace f4m_140cefcc0 {
+extern "C" __declspec(dllimport) int __cdecl _strnicmp(const char* a, const char* b, size_t n);
+
+extern "C" const char DAT_142ce305c[];
+extern "C" const char DAT_142ca6ee8[];
+extern "C" const char DAT_142ce3118[];
+extern "C" const char DAT_142ce30e8[];
+
+extern "C" bool BGSSaveLoadManager_IsSaveFileNameCustom(void* self, const char* name)
+{
+    if (name != nullptr) {
+        if (_strnicmp(name, DAT_142ce305c, 4) != 0) {
+            if (_strnicmp(name, DAT_142ca6ee8, 8) != 0) {
+                if (_strnicmp(name, DAT_142ce3118, 9) != 0) {
+                    if (_strnicmp(name, DAT_142ce30e8, 8) != 0) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+    return true;
+}
+}   // namespace f4m_140cefcc0
+
+// @f4 0x140cefd40
+// BGSSaveLoadManager::GetPlayerLocationName   bgssaveloadmanager.cpp:3705
+namespace f4m_140cefd50 {
+char* TESObjectREFR_GetMapNameForLocation(char*);
+char* BGSLocalizedString_QString(char*);
+extern char* pPlayer_f;
+extern void* imp_strcpy_s;
+
+// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+void BGSSaveLoadManager_GetPlayerLocationName(char* arg0, char* arg1)
+{
+    char* value1 = pPlayer_f;
+    char* result2 = TESObjectREFR_GetMapNameForLocation(value1);
+    char* result3 = BGSLocalizedString_QString(result2);
+    reinterpret_cast<void (*)(char*, uint32_t, char*)>(imp_strcpy_s)(arg1, 0x104, result3);
+}
+}   // namespace f4m_140cefd50
+
+// @f4 0x140cefd80
+// BGSSaveLoadManager::GetPlayTimeString   bgssaveloadmanager.cpp:3720
+namespace f4m_140cefd90 {
+extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
+
+int FormatTextBuffer(char* buffer, unsigned __int64 bufferSize, const char* format, ...);
+
+extern const char* DAT_143731c78;
+extern const char* DAT_143731c90;
+extern const char* DAT_143731ca8;
+extern const char* DAT_143731cc0;
+extern const char* DAT_143731cd8;
+extern const char* DAT_143731cf0;
+
+struct PlayTimeHolder
+{
+    uint64_t unk000, unk008, unk010, unk018, unk020, unk028, unk030, unk038;
+    uint64_t unk040, unk048, unk050, unk058, unk060, unk068, unk070, unk078;
+    uint64_t unk080, unk088, unk090, unk098, unk0A0, unk0A8, unk0B0, unk0B8;
+    uint64_t unk0C0, unk0C8, unk0D0, unk0D8, unk0E0, unk0E8, unk0F0, unk0F8;
+    uint64_t unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138;
+    uint64_t unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178;
+    uint64_t unk180, unk188, unk190, unk198, unk1A0, unk1A8, unk1B0, unk1B8;
+    uint64_t unk1C0, unk1C8, unk1D0, unk1D8, unk1E0, unk1E8, unk1F0, unk1F8;
+    uint64_t unk200, unk208, unk210, unk218, unk220, unk228, unk230, unk238;
+    uint64_t unk240, unk248, unk250, unk258, unk260, unk268, unk270, unk278;
+    uint64_t unk280, unk288, unk290, unk298, unk2A0, unk2A8, unk2B0, unk2B8;
+    uint64_t unk2C0, unk2C8, unk2D0, unk2D8, unk2E0, unk2E8, unk2F0, unk2F8;
+    uint64_t unk300, unk308, unk310, unk318, unk320, unk328, unk330, unk338;
+    uint64_t unk340, unk348, unk350, unk358, unk360, unk368, unk370, unk378;
+    uint64_t unk380, unk388, unk390, unk398, unk3A0, unk3A8, unk3B0, unk3B8;
+    uint64_t unk3C0, unk3C8, unk3D0, unk3D8, unk3E0, unk3E8, unk3F0, unk3F8;
+    uint64_t unk400, unk408, unk410, unk418, unk420, unk428, unk430, unk438;
+    uint64_t unk440, unk448, unk450, unk458, unk460, unk468, unk470, unk478;
+    uint64_t unk480, unk488, unk490, unk498, unk4A0, unk4A8, unk4B0, unk4B8;
+    uint64_t unk4C0, unk4C8, unk4D0, unk4D8, unk4E0, unk4E8, unk4F0, unk4F8;
+    uint64_t unk500, unk508, unk510, unk518, unk520, unk528, unk530, unk538;
+    uint64_t unk540, unk548, unk550, unk558, unk560, unk568, unk570, unk578;
+    uint64_t unk580, unk588, unk590, unk598, unk5A0, unk5A8, unk5B0, unk5B8;
+    uint64_t unk5C0, unk5C8, unk5D0, unk5D8, unk5E0, unk5E8, unk5F0, unk5F8;
+    uint64_t unk600, unk608, unk610, unk618, unk620, unk628, unk630, unk638;
+    uint64_t unk640, unk648, unk650, unk658, unk660, unk668, unk670, unk678;
+    uint64_t unk680, unk688, unk690, unk698, unk6A0, unk6A8, unk6B0, unk6B8;
+    uint64_t unk6C0, unk6C8, unk6D0, unk6D8, unk6E0, unk6E8, unk6F0, unk6F8;
+    uint64_t unk700, unk708, unk710, unk718, unk720, unk728, unk730, unk738;
+    uint64_t unk740, unk748, unk750, unk758, unk760, unk768, unk770, unk778;
+    uint64_t unk780, unk788, unk790, unk798, unk7A0, unk7A8, unk7B0, unk7B8;
+    uint64_t unk7C0, unk7C8, unk7D0, unk7D8, unk7E0, unk7E8, unk7F0, unk7F8;
+    uint64_t unk800, unk808, unk810, unk818, unk820, unk828, unk830, unk838;
+    uint64_t unk840, unk848, unk850, unk858, unk860, unk868, unk870, unk878;
+    uint64_t unk880, unk888, unk890, unk898, unk8A0, unk8A8, unk8B0, unk8B8;
+    uint64_t unk8C0, unk8C8, unk8D0, unk8D8, unk8E0, unk8E8, unk8F0, unk8F8;
+    uint64_t unk900, unk908, unk910, unk918, unk920, unk928, unk930, unk938;
+    uint64_t unk940, unk948, unk950, unk958, unk960, unk968, unk970, unk978;
+    uint64_t unk980, unk988, unk990, unk998, unk9A0, unk9A8, unk9B0, unk9B8;
+    uint64_t unk9C0, unk9C8, unk9D0, unk9D8, unk9E0, unk9E8, unk9F0, unk9F8;
+    uint64_t unkA00, unkA08, unkA10, unkA18, unkA20, unkA28, unkA30, unkA38;
+    uint64_t unkA40, unkA48, unkA50, unkA58, unkA60, unkA68, unkA70, unkA78;
+    uint64_t unkA80, unkA88, unkA90, unkA98, unkAA0, unkAA8, unkAB0, unkAB8;
+    uint64_t unkAC0, unkAC8, unkAD0, unkAD8, unkAE0, unkAE8, unkAF0, unkAF8;
+    uint64_t unkB00, unkB08, unkB10, unkB18, unkB20, unkB28, unkB30, unkB38;
+    uint64_t unkB40, unkB48, unkB50, unkB58, unkB60, unkB68, unkB70, unkB78;
+    uint64_t unkB80, unkB88, unkB90, unkB98, unkBA0, unkBA8, unkBB0, unkBB8;
+    uint64_t unkBC0, unkBC8, unkBD0, unkBD8, unkBE0, unkBE8, unkBF0, unkBF8;
+    uint64_t unkC00;
+    uint64_t lastTick;      // C08
+    uint64_t playTimeMs;    // C10
+    uint64_t unkC18, unkC20, unkC28, unkC30, unkC38, unkC40, unkC48, unkC50;
+    uint64_t unkC58, unkC60, unkC68, unkC70, unkC78, unkC80, unkC88, unkC90;
+    uint64_t unkC98, unkCA0, unkCA8, unkCB0, unkCB8, unkCC0, unkCC8, unkCD0;
+    uint64_t unkCD8, unkCE0, unkCE8, unkCF0, unkCF8, unkD00, unkD08, unkD10;
+    uint64_t unkD18, unkD20, unkD28, unkD30, unkD38, unkD40, unkD48, unkD50;
+    uint64_t unkD58, unkD60, unkD68, unkD70, unkD78, unkD80, unkD88, unkD90;
+    uint64_t unkD98, unkDA0, unkDA8, unkDB0, unkDB8, unkDC0, unkDC8, unkDD0;
+    uint64_t unkDD8, unkDE0, unkDE8, unkDF0, unkDF8;
+    uint16_t unkE00;
+    uint8_t flagsE02;
+
+
+    bool IsTimerPaused() const { return (flagsE02 & 0x20) != 0; }
+
+    void ResetTick()
+    {
+        if (!IsTimerPaused())
+            lastTick = GetTickCount64();
+    }
+
+    void UpdatePlayTime()
+    {
+        if (!IsTimerPaused())
+        {
+            playTimeMs += GetTickCount64() - lastTick;
+            ResetTick();
+        }
+    }
+};
+
+extern PlayTimeHolder* pPlayer_f;
+
+struct PlayTimeFormatter
+{
+    void FormatPlayTime(char* buffer);
+};
+
+// Writes the accumulated play time as days, hours and minutes.
+void PlayTimeFormatter::FormatPlayTime(char* buffer)  // src: reasoned name, formats the accumulated play time
+{
+    PlayTimeHolder* holder = pPlayer_f;
+    holder->UpdatePlayTime();
+
+    uint64_t ms = holder->playTimeMs;
+    uint64_t days = ms / 86400000;
+    ms %= 86400000;
+    uint64_t hours = ms / 3600000;
+    ms %= 3600000;
+    uint64_t minutes = ms / 60000;
+
+    FormatTextBuffer(buffer, 260, "%u%s.%u%s.%u%s.%u%s.%u%s.%u%s",
+        (unsigned int)days, DAT_143731c78,
+        (unsigned int)hours, DAT_143731c90,
+        (unsigned int)minutes, DAT_143731ca8,
+        (unsigned int)days, DAT_143731cc0,
+        (unsigned int)hours, DAT_143731cd8,
+        (unsigned int)minutes, DAT_143731cf0);
+}
+}   // namespace f4m_140cefd90
+
+// @f4 0x140cefec0
+// BGSSaveLoadManager::GetPlayTimeStringNice   bgssaveloadmanager.cpp:3740
+namespace f4m_140cefed0 {
+extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
+
+int BSsprintf(char* apBuffer, size_t auiSize, const char* apFormat, ...);
+
+struct GameTimer_145aa4388
+{
+    char pad00[0xc08];
+    unsigned __int64 uiLastTick;        // 0xc08
+    unsigned __int64 uiPlayTimeMS;      // 0xc10
+    char padc18[0xe02 - 0xc18];
+    uint8_t ucFlags;                    // 0xe02
+};
+
+extern GameTimer_145aa4388* pPlayer_f;
+
+class BGSSaveLoadManager
+{
+public:
+    void GetPlayTimeStringNice(char* apPlayTimeString);
+};
+
+// src: PC_PDB_2019 0x140cefed0
+void BGSSaveLoadManager::GetPlayTimeStringNice(char* apPlayTimeString)
+{
+    GameTimer_145aa4388* timer = pPlayer_f;
+    if (!(timer->ucFlags & 0x20))
+    {
+        timer->uiPlayTimeMS += GetTickCount64() - timer->uiLastTick;
+        if (!(timer->ucFlags & 0x20))
+            timer->uiLastTick = GetTickCount64();
+    }
+    unsigned __int64 ms = timer->uiPlayTimeMS;
+    unsigned __int64 days = ms / 86400000;
+    ms -= days * 86400000;
+    unsigned __int64 hours = ms / 3600000;
+    ms -= hours * 3600000;
+    unsigned __int64 minutes = ms / 60000;
+    BSsprintf(apPlayTimeString, 0x104, "%02u%02u%02u", (unsigned int)days, (unsigned int)hours, (unsigned int)minutes);
+}
+}   // namespace f4m_140cefed0
+
+// @f4 0x140ceffb0
+// BGSSaveLoadManager::GetCreationTimeStringNice   bgssaveloadmanager.cpp:3757
+namespace f4m_140ceffc0 {
+int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
+
+struct FILETIME_ { uint32_t lo; uint32_t hi; };
+struct SYSTEMTIME_ {
+    uint16_t wYear, wMonth, wDayOfWeek, wDay, wHour, wMinute, wSecond, wMilliseconds;
+};
+
+extern "C" __declspec(dllimport) int __stdcall FileTimeToSystemTime(const FILETIME_*, SYSTEMTIME_*);
+
+void BGSSaveLoadHeader_GetFileCreationDate(FILETIME_* out);
+
+void BGSSaveLoadManager_GetCreationTimeStringNice(void* unused, char* buffer)
+{
+    FILETIME_ ft;
+    SYSTEMTIME_ st;
+    BGSSaveLoadHeader_GetFileCreationDate(&ft);
+    FileTimeToSystemTime(&ft, &st);
+    FormatTextBuffer(buffer, 0x104, "%u%02u%02u%02u%02u%02u", st.wYear, st.wMonth, st.wDay, st.wHour, st.wMinute, st.wSecond);
+}
+}   // namespace f4m_140ceffc0
+
+// @f4 0x140cf0040
+// BGSSaveLoadManager::HasMostRecentSaveGame   bgssaveloadmanager.cpp:2872
+namespace f4m_140cf0050 {
+struct Object_140cf0050
+{
+    bool BGSSaveLoadManager_HasMostRecentSaveGame() const;
+
+    uint8_t unk00[0x60];
+    void* value; // 0x60
+};
+
+// Whether the field is set.
+bool Object_140cf0050::BGSSaveLoadManager_HasMostRecentSaveGame() const
+{
+    return value ? true : false;
+}
+}   // namespace f4m_140cf0050
+
+// @f4 0x140cf0050
+// BGSSaveLoadManager::SetMostRecentSaveGame   bgssaveloadmanager.cpp:2885
+#pragma push_macro("MemoryManager_140cf0060")
+namespace f4m_140cf0060 {
+// addr: 0x140cf0060
+// src: reasoned from PC_PDB_2019 0x140cf0060 (BGSSaveLoadManager::SetMostRecentSaveGame)
+
+#define MemoryManager_140cf0060 MemoryManager
+
+// The memory context of the current thread; scopes set it while they run.
+extern __declspec(thread) unsigned int etMemContextS;
+
+// Sets the thread's memory context for the lifetime of the scope.
+class ScopedMemoryContext_140cf0060 {
+public:
+    explicit ScopedMemoryContext_140cf0060(unsigned int auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext_140cf0060() { etMemContextS = uiPrevious; }
+
+private:
+    unsigned int uiPrevious;
+};
+
+extern char DAT_1438cc980[];
+extern unsigned int DAT_1438cce00;
+
+class MemoryManager_140cf0060 {
+public:
+    static MemoryManager_140cf0060& GetSingleton() {
+        if (DAT_1438cce00 != 2) {
+            UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
+        }
+        return *reinterpret_cast<MemoryManager_140cf0060*>(DAT_1438cc980);
+    }
+
+    void* Allocate(unsigned __int64 auiSize, unsigned int auiAlignment, bool abAligned) throw();
+    void Deallocate(void* apMemory, bool abAligned) throw();
+
+protected:
+    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence) throw();
+};
+
+struct BGSSaveLoadFileEntry_140cf0060;
+
+class BGSSaveLoadManager_140cf0060 {
+public:
+    void* pEventSinkVTable;              // 0x00
+    void* SaveGameListA[3];              // 0x08
+    bool bIsSaveListBuilt;               // 0x20
+    unsigned int iSaveGameCount;         // 0x24
+    unsigned int iCurrentSaveGameNumber; // 0x28
+    unsigned int uiReserved;             // 0x2c
+    unsigned __int64 SaveGameListBuildID;// 0x30
+    unsigned int uiCurrentAutoSaveNumber;// 0x38
+    bool bSimulatedMode;                 // 0x3c
+    bool bAutosaveDisabledForDiskspace;  // 0x3d
+    unsigned int uiQueuedTasks;          // 0x40
+    unsigned int SaveOperationDelayCounter; // 0x44
+    BGSSaveLoadFileEntry_140cf0060* pQueuedEntryToLoad; // 0x48
+    unsigned __int64 uiLastSaveTime;     // 0x50
+    bool bSavingAllowed;                 // 0x58
+    char* pMostRecentSaveGame;           // 0x60
+    int iMostRecentSaveGameDeviceID;     // 0x68
+
+    // SetMostRecentSaveGame
+    void BGSSaveLoadManager_SetMostRecentSaveGame(const char* apSaveFileName, int aiDeviceID);
+};
+
+void BGSSaveLoadManager_140cf0060::BGSSaveLoadManager_SetMostRecentSaveGame(const char* apSaveFileName, int aiDeviceID)
+{
+    ScopedMemoryContext_140cf0060 memoryContext(0x58);
+    if (apSaveFileName)
+    {
+        char* pOldName = pMostRecentSaveGame;
+        if (pOldName == apSaveFileName)
+            return;
+        MemoryManager_140cf0060::GetSingleton().Deallocate(pOldName, false);
+        size_t uiLength = strlen(apSaveFileName) + 1;
+        pMostRecentSaveGame = (char*)MemoryManager_140cf0060::GetSingleton().Allocate(uiLength, 0, false);
+        strcpy_s(pMostRecentSaveGame, uiLength, apSaveFileName);
+        iMostRecentSaveGameDeviceID = aiDeviceID;
+    }
+}
+}   // namespace f4m_140cf0060
+#pragma pop_macro("MemoryManager_140cf0060")
+
+// @f4 0x140cf0160
+// BGSSaveLoadManager::LoadMostRecentSaveGame   bgssaveloadmanager.cpp:2903
+namespace f4m_140cf0170 {
+bool LoadGameJob_Run(char*, char*, uint32_t, uint32_t, uint8_t, uint8_t);
+
+// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+bool BGSSaveLoadManager_LoadMostRecentSaveGame(char* arg0)
+{
+    char* value1 = *reinterpret_cast<char**>((arg0 + 0x60));
+    if (value1 == 0) {
+        return false;
+    }
+    uint32_t value2 = *reinterpret_cast<uint32_t*>((arg0 + 0x68));
+    bool result3 = LoadGameJob_Run(arg0, value1, value2, 0, 0x1, 0x0);
+    return result3;
+}
+}   // namespace f4m_140cf0170
+
+// @f4 0x140cf01a0
+// BGSSaveLoadManager::ExecuteSystemUtilitySave   bgssaveloadmanager.cpp:4016
+namespace f4m_140cf01b0 {
+struct SaveManager;
+struct SaveStream;
+struct SaveFile;
+struct Details;
+struct SaveJob;
+struct Allocator;
+struct Platform;
+extern Allocator DAT_1438cc980;
+extern unsigned DAT_1438cce00;
+extern void MemoryManager_UpdateInitState(Allocator*,unsigned*);
+extern void* MemoryManager_Allocate(Allocator*,size_t,unsigned,bool);
+extern void MemoryManager_Deallocate(Allocator*,void*,bool),MemoryManager_CleanCompactingStore(Allocator*,bool);
+inline Allocator* Heap() {
+    if (DAT_1438cce00!=2) MemoryManager_UpdateInitState(&DAT_1438cc980,&DAT_1438cce00);
+    return &DAT_1438cc980;
+}
+struct FileOps {
+    void* base[8]; size_t (*Length)(SaveFile*);
+    void* accessors[9]; void (*Seek)(SaveFile*,size_t);
+};
+struct ImageInfo { unsigned width,height,format; void* pixels; };
+struct SaveFile {
+    FileOps* ops; char header[0x1a8];
+    char filename[256]; bool replace;
+    char title[128],description[1024];
+    char player[0x11f]; ImageInfo primary;
+    char thumbnail[0x200]; ImageInfo secondary;
+    size_t state;
+    void (*callback)();
+};
+struct SaveJob { char archive[0x108]; SaveFile* file; };
+struct Details {
+    char fields[0x18]; const char* location;
+    char gameData[0x44]; bool resolved;
+    const char* Location();
+};
+extern void BGSSaveLoadFileEntry_LoadData(Details*);
+inline const char* Details::Location() {if(!location) BGSSaveLoadFileEntry_LoadData(this); return location;}
+struct SaveRequest { unsigned kind; SaveJob* job; size_t flags; void* name; };
+struct SaveQueue { virtual ~SaveQueue(); virtual bool Push(SaveRequest*); };
+struct SaveManager {
+    char header[0x28]; int pending;
+    char counters[0xc]; unsigned autoSlot;
+    char gameInfo[0x94]; uint64_t player;
+    char headerData[0x58]; SaveJob* active; bool done;
+    char flags[0x2f]; ImageInfo secondary,primary;
+    char background[0xc0]; void* event;
+    char scheduling[0x20]; SaveQueue queue;
+};
+struct SaveService {
+    virtual ~SaveService();
+    virtual void m1(); virtual void m2(); virtual void m3(); virtual void m4(); virtual void m5(); virtual void m6(); virtual void m7();
+    virtual void Save(SaveFile*);
+    char backing[0x248]; unsigned busy,failed;
+};
+extern Platform* BSSystemUtility_QInstance();
+extern SaveService* BSSaveDataSystemUtility_QInstance();
+inline SaveService* Service() { BSSystemUtility_QInstance(); return BSSaveDataSystemUtility_QInstance(); }
+extern void BSSystemUtility_SetLostFocus(Platform*,bool);
+extern void BGSSaveLoadManager_GenerateSaveFileName(SaveManager*,char*,unsigned,int),BGSSaveLoadManager_StartSaveGame(SaveManager*),BGSSaveLoadManager_EndSaveGame(SaveManager*);
+extern void* pSaveLoadGame_f;
+extern void BGSSaveLoadGame_CleanupExpiredData(void*);
+extern SaveJob* BGSSaveLoadFile_ctor(void*,const char*,bool,unsigned);
+extern void BGSSaveLoadFile_SetSaveFileName(SaveJob*,const char*),BGSSaveLoadFile_dtor(SaveJob*);
+extern unsigned char BGSSaveLoadManager_SaveGameOnMemory(SaveManager*,SaveJob*,int,bool,bool);
+extern void BGSSaveLoadFileEntry_ctor(Details*,const char*,unsigned),BGSSaveLoadHeader_LoadHeaderData(SaveJob*,Details*),BGSSaveLoadFileEntry_dtor(Details*);
+extern const char *BGSSaveLoadFileEntry_GetPlayTime(Details*),*BGSSaveLoadFileEntry_GetPlayerName(Details*);
+extern unsigned BGSSaveLoadFileEntry_GetPlayerLevel(Details*);
+extern const char DAT_142d381b0[]; // "%08X"
+extern const char DAT_142d38270[]; // "-SAVE-PLAYER-"
+extern const char DAT_142d38260[]; // "-SAVE-EXIT"
+extern const char DAT_142d38254[]; // "%s-%s"
+extern const char DAT_142d38248[]; // "-SAVE-QUICK"
+extern const char DAT_142d38230[]; // "-SAVE-AUTO"
+extern const char DAT_142d38240[]; // "%s%u-%s"
+extern const char DAT_142d38280[]; // "%s  %s"
+extern const char DAT_142c837f8[]; // "Location"
+extern const char DAT_142c4bb83[],DAT_142c5f3f8[],DAT_142c5f418[],DAT_142d38288[],DAT_142d382a0[];
+extern unsigned DAT_143789b1c,DAT_143789b18;
+extern const char *DAT_143731858,*DAT_143731840,*DAT_143731828,*DAT_1437318b8,*DAT_143731870,*DAT_143731330;
+extern bool TES_bLoadingMenuOpen;
+extern void BGSSaveLoadManager_SysUtilSaveCompleteCallback(),BSprintf_f(const char*);
+extern int FormatTextBuffer(char*,size_t,const char*,...);
+extern void BSFixedString_ctor_2(void*),BSFixedString_dtor(void*);
+extern "C" __declspec(dllimport) int __stdcall SetEvent(void*);
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
+
+// src: save prefixes for player, auto, quick and exit saves.
+bool BGSSaveLoadManager_ExecuteSystemUtilitySave(SaveManager* manager,int type,unsigned char background) {
+    if(Service()->busy) return false;
+    if(type==1) background=true;
+    else if(!background) BSSystemUtility_SetLostFocus(BSSystemUtility_QInstance(),true);
+    char buffer[260];
+    BGSSaveLoadManager_GenerateSaveFileName(manager,buffer,0,type);
+    BGSSaveLoadManager_StartSaveGame(manager);
+    BGSSaveLoadGame_CleanupExpiredData(pSaveLoadGame_f);
+    void* memory=MemoryManager_Allocate(Heap(),0x118,0,false);
+    SaveJob* job=memory?BGSSaveLoadFile_ctor(memory,buffer,true,0x2800):0;
+    BGSSaveLoadFile_SetSaveFileName(job,buffer);
+    SaveFile* file=job->file;
+    manager->active=job;
+    manager->done=false;
+    bool success=false;
+    if(BGSSaveLoadManager_SaveGameOnMemory(manager,job,-1,false,true)==1) {
+        file->ops->Seek(file,file->ops->Length(file));
+        Details details;
+        BGSSaveLoadFileEntry_ctor(&details,DAT_142c4bb83,0);
+        BGSSaveLoadHeader_LoadHeaderData(job,&details);
+        details.resolved=true;
+        char id[16];
+        FormatTextBuffer(id,sizeof(id),DAT_142d381b0,manager->player);
+        if((manager->player>>32)&DAT_143789b1c) strcat_s(id,sizeof(id),DAT_142c5f3f8);
+        if((manager->player>>32)&DAT_143789b18) strcat_s(id,sizeof(id),DAT_142c5f418);
+        switch(type) {
+        case 1:
+            FormatTextBuffer(buffer,sizeof(buffer),DAT_142d38240,DAT_142d38230,manager->autoSlot,id);
+            strcpy_s(file->filename,sizeof(file->filename),buffer);
+            file->replace=true;
+            break;
+        case 2:
+            FormatTextBuffer(buffer,sizeof(buffer),DAT_142d38254,DAT_142d38248,id);
+            strcpy_s(file->filename,sizeof(file->filename),buffer);
+            file->replace=true;
+            break;
+        case 3:
+            FormatTextBuffer(buffer,sizeof(buffer),DAT_142d38254,DAT_142d38260,id);
+            strcpy_s(file->filename,sizeof(file->filename),buffer);
+            file->replace=true;
+            break;
+        default: strcpy_s(file->filename,sizeof(file->filename),DAT_142d38270); break;
+        }
+
+        const char* location=details.Location();
+        size_t length=location?strlen(details.Location()):0;
+        if(length) {
+            switch(type) {
+            case 1:
+                FormatTextBuffer(buffer,sizeof(buffer),DAT_142d38280,DAT_143731828,details.Location());
+                strcpy_s(file->title,sizeof(file->title),buffer);
+                break;
+            case 2:
+                FormatTextBuffer(buffer,sizeof(buffer),DAT_142d38280,DAT_143731840,details.Location());
+                strcpy_s(file->title,sizeof(file->title),buffer);
+                break;
+            case 3:
+                FormatTextBuffer(buffer,sizeof(buffer),DAT_142d38280,DAT_143731858,details.Location());
+                strcpy_s(file->title,sizeof(file->title),buffer);
+                break;
+            default: strcpy_s(file->title,sizeof(file->title),details.Location()); break;
+            }
+        } else strcpy_s(file->title,sizeof(file->title),DAT_142c837f8);
+        const char* time=BGSSaveLoadFileEntry_GetPlayTime(&details)?BGSSaveLoadFileEntry_GetPlayTime(&details):DAT_1437318b8;
+        const char* player=BGSSaveLoadFileEntry_GetPlayerName(&details)?BGSSaveLoadFileEntry_GetPlayerName(&details):DAT_143731870;
+        const char* label=DAT_143731330;
+        unsigned level=BGSSaveLoadFileEntry_GetPlayerLevel(&details);
+        FormatTextBuffer(buffer,sizeof(buffer),DAT_142d38288,player,label,level,DAT_1437318b8,time);
+        strcpy_s(file->description,sizeof(file->description),buffer);
+        file->primary.width=manager->primary.width;
+        file->primary.height=manager->primary.height;
+        file->primary.format=manager->primary.format;
+        file->primary.pixels=manager->primary.pixels;
+        file->secondary.width=manager->secondary.width;
+        file->secondary.height=manager->secondary.height;
+        file->secondary.format=manager->secondary.format;
+        file->secondary.pixels=manager->secondary.pixels;
+        file->callback=BGSSaveLoadManager_SysUtilSaveCompleteCallback;
+        if(background==1) {
+            SaveRequest request;
+            request.kind=0; request.job=0; request.flags=0;
+            BSFixedString_ctor_2(&request.name);
+            request.kind=2; request.job=manager->active;
+            while(!manager->queue.Push(&request)) {}
+            SetEvent(manager->event);
+            if(TES_bLoadingMenuOpen || type==3) while(Service()->busy) Sleep(100);
+            BSFixedString_dtor(&request.name);
+        } else {
+            Service()->Save(file);
+            if(Service()->failed) --manager->pending;
+        }
+        success=true;
+        BGSSaveLoadFileEntry_dtor(&details);
+    } else {
+        BSprintf_f(DAT_142d382a0);
+        manager->active=0;
+        BGSSaveLoadFile_dtor(job);
+        MemoryManager_Deallocate(Heap(),job,false);
+    }
+    MemoryManager_CleanCompactingStore(Heap(),false);
+    BGSSaveLoadManager_EndSaveGame(manager);
+    return success;
+}
+}   // namespace f4m_140cf01b0
+
+// @f4 0x140cf0aa0
+// BGSSaveLoadManager::ExecuteLoadGameFromSystemUtilityData   bgssaveloadmanager.cpp:4316
+namespace f4m_140cf0ab0 {
+class MemoryManager {
+public:
+    void MemoryManager_CleanCompactingStore(bool flag);
+};
+
+extern MemoryManager DAT_1438cc980;
+extern int32_t DAT_1438cce00;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+
+inline MemoryManager* GetMemoryManager() {
+    if (DAT_1438cce00 != 2) {
+        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+    }
+    return &DAT_1438cc980;
+}
+
+extern const char DAT_142d38310[];
+void BSprintf_f(const char* message);
+
+struct SaveManager {
+    bool BGSSaveLoadManager_ExecuteLoadGameFromSystemUtilityData(bool flag);
+    void Main_DoBeforeNewOrLoad();
+    bool LoadGameJob_Run(void* file, int32_t slot, void* extra, bool notify, bool flag);
+    void BGSSaveLoadManager_CleanUpSaveLoadFile();
+
+    uint8_t unk000[0x130];
+    void* file;
+    uint8_t unk138;
+    uint8_t pending;
+};
+
+// Finishes a pending save.
+bool SaveManager::BGSSaveLoadManager_ExecuteLoadGameFromSystemUtilityData(bool flag) {
+    if (pending == 1) {
+    pending = 0;
+    Main_DoBeforeNewOrLoad();
+    bool saved = LoadGameJob_Run(file, -1, 0, true, flag);
+    if (!saved) {
+        BSprintf_f(DAT_142d38310);
+    }
+    BGSSaveLoadManager_CleanUpSaveLoadFile();
+    GetMemoryManager()->MemoryManager_CleanCompactingStore(false);
+    return saved;
+    }
+    return false;
+}
+}   // namespace f4m_140cf0ab0
+
+// @f4 0x140cf0b50
+// BGSSaveLoadManager::ExecuteSystemUtilityDelete   bgssaveloadmanager.cpp:4390
+namespace f4m_140cf0b60 {
+struct Obj
+{
+    void** m_pVt;
+};
+
+typedef void (*VFunc)(Obj* self, int arg);
+
+struct Self
+{
+    uint8_t  m_auGap00[0x7c];
+    uint32_t m_uField7c;   // 0x7c
+    uint32_t m_uField80;   // 0x80
+};
+
+extern "C" void* BSSystemUtility_QInstance();
+extern "C" void BSSystemUtility_SetLostFocus(void* p, bool b);
+extern "C" Obj* BSSaveDataSystemUtility_QInstance();
+
+bool BGSSaveLoadManager_ExecuteSystemUtilityDelete(Self* self)
+{
+    int n = self->m_uField7c - self->m_uField80;
+    if (n)
+    {
+        BSSystemUtility_SetLostFocus(BSSystemUtility_QInstance(), 1);
+        Obj* b = BSSaveDataSystemUtility_QInstance();
+        ((VFunc)b->m_pVt[0xa])(b, 0);
+    }
+    return true;
+}
+}   // namespace f4m_140cf0b60
+
+// @f4 0x140cf1210
+// BGSSaveLoadManager::QueueSaveLoadTask   bgssaveloadmanager.cpp:3780
+namespace f4m_140cf1220 {
+extern "C" int LoadingMenu_uiLoadGameLevel;
+extern "C" float LoadingMenu_fLoadGameLevelProgress;
+extern "C" float LoadingMenu_fLoadGameLevelThreshold;
+extern "C" void* DAT_145a642f0;
+extern "C" char* DAT_1458cec18;
+extern "C" char DAT_145a64390[16];
+extern "C" const char DAT_142c4bb83[];
+
+extern "C" void* BSSaveDataSystemUtility_QInstance();
+extern "C" bool BSSaveDataSystemUtility_GetCanSave(void* self);
+extern "C" void BGSSaveLoadFileEntry_ctor(void* self, const char* name, int flags);
+extern "C" void BGSSaveLoadHeader_LoadHeaderData(void* file, void* entry);
+extern "C" void BGSSaveLoadFileEntry_LoadData(void* entry);
+extern "C" int BGSSaveLoadFileEntry_GetPlayerLevel(void* entry);
+extern "C" void BGSSaveLoadFileEntry_dtor(void* entry);
+extern "C" bool BGSSaveLoadManager_IsSavingAllowed(void* self);
+extern "C" bool BGSSaveLoadManager_IsLoadingAllowed(void* self);
+extern "C" void* BSTGlobalEvent_EventSource_ctor(void* self, void* p);
+extern "C" void BSTEventSource_Notify(void* self, void* msg);
+
+struct FileEntry140cf1220
+{
+    char pad0[0x3c];
+    float f1;
+    float f2;
+    char pad1[0x20];
+    unsigned char flag;
+};
+
+struct Manager140cf1220
+{
+    char pad0[0x40];
+    unsigned int flags;
+    unsigned int state;
+    char pad1[0xe8];
+    void* file;
+    void QueueTask(unsigned int task);
+};
+
+struct EventMsg140cf1220
+{
+    int type;
+    unsigned char flag;
+};
+
+// src: PC_PDB_2019 0x140cf1220
+void Manager140cf1220::QueueTask(unsigned int task)
+{
+    Manager140cf1220* self = this;
+    EventMsg140cf1220 msg;
+    if (task == 0x80)
+    {
+        if (self->file)
+        {
+            void* util = BSSaveDataSystemUtility_QInstance();
+            if (BSSaveDataSystemUtility_GetCanSave(util))
+            {
+                FileEntry140cf1220 entry;
+                BGSSaveLoadFileEntry_ctor(&entry, DAT_142c4bb83, 0);
+                BGSSaveLoadHeader_LoadHeaderData(self->file, &entry);
+                entry.flag = 1;
+                BGSSaveLoadFileEntry_LoadData(&entry);
+                float f2 = entry.f2;
+                float f1 = entry.f1;
+                LoadingMenu_uiLoadGameLevel = BGSSaveLoadFileEntry_GetPlayerLevel(&entry);
+                LoadingMenu_fLoadGameLevelProgress = f1;
+                LoadingMenu_fLoadGameLevelThreshold = f2;
+                self->flags &= 0xfffffffe;
+                self->state = 0;
+                BGSSaveLoadFileEntry_dtor(&entry);
+            }
+        }
+    }
+    else if (task == 1)
+    {
+        if (BGSSaveLoadManager_IsSavingAllowed(self))
+            self->state = 3;
+    }
+    else if (task == 0x10)
+    {
+        if (BGSSaveLoadManager_IsLoadingAllowed(self))
+        {
+            msg.type = 2;
+            msg.flag = 1;
+            void* src = DAT_145a642f0;
+            if (!src)
+            {
+                src = BSTGlobalEvent_EventSource_ctor(DAT_145a64390, DAT_1458cec18 + 0x10);
+                DAT_145a642f0 = src;
+            }
+            BSTEventSource_Notify((char*)src + 0x10, &msg);
+        }
+    }
+    self->flags |= task;
+}
+}   // namespace f4m_140cf1220
+
+// @f4 0x140cf1380
+// BGSSaveLoadManager::QueueBuildSaveGameList   bgssaveloadmanager.cpp:3817
+namespace f4m_140cf1390 {
+struct Queue {
+    virtual void v0();
+    virtual bool Push(void* msg);
+};
+
+struct Message {
+    uint32_t type;
+    uint64_t a;
+    uint64_t b;
+    BSFixedString str;
+};
+
+struct Worker {
+    uint8_t pad0[0x40];
+    uint32_t flags;
+    uint8_t pad1[0x258 - 0x44];
+    void* event;
+    uint8_t pad2[0x280 - 0x260];
+    Queue queue;
+};
+
+extern int (__stdcall *imp_SetEvent)(void* h);
+
+void BSFixedString_ctor_2(void*);
+void BSFixedString_dtor(void*);
+
+void BGSSaveLoadManager_QueueBuildSaveGameList(Worker* worker, void* arg)
+{
+    worker->flags |= 0x1000;
+    Message msg;
+    msg.type = 0;
+    msg.a = 0;
+    msg.b = 0;
+    BSFixedString_ctor_2(&msg.str);
+    msg.a = 0;
+    msg.type = 4;
+    msg.b = (uint64_t)arg;
+    while (!worker->queue.Push(&msg))
+    {
+    }
+    imp_SetEvent(worker->event);
+    BSFixedString_dtor(&msg.str);
+}
+}   // namespace f4m_140cf1390
+
+// @f4 0x140cf1420
+// BGSSaveLoadManager::QueueCheckAvailableDiskSpace   bgssaveloadmanager.cpp:3829
+namespace f4m_140cf1430 {
+struct Queue {
+    virtual void v0();
+    virtual bool Push(void* msg);
+};
+
+struct Message {
+    uint32_t type;
+    uint64_t a;
+    uint64_t b;
+    BSFixedString str;
+};
+
+struct Worker {
+    uint8_t pad0[0x40];
+    uint32_t flags;
+    uint8_t pad1[0x258 - 0x44];
+    void* event;
+    uint8_t pad2[0x280 - 0x260];
+    Queue queue;
+};
+
+extern "C" __declspec(dllimport) unsigned long __stdcall SetEvent(void* h);
+
+void BSFixedString_ctor_2(void*);
+void BSFixedString_dtor(void*);
+
+void BGSSaveLoadManager_QueueCheckAvailableDiskSpace(Worker* worker)
+{
+    Message request;
+    request.type = 0;
+    request.a = 0;
+    request.b = 0;
+    BSFixedString_ctor_2(&request.str);
+    request.a = 0;
+    request.type = 8;
+    request.b = 0;
+    while (!worker->queue.Push(&request))
+    {
+    }
+    SetEvent(worker->event);
+    BSFixedString_dtor(&request.str);
+}
+}   // namespace f4m_140cf1430
+
+// @f4 0x140cf18b0
+// BGSSaveLoadManager::FillPlayerIDNameMap   bgssaveloadmanager.cpp:2919
+namespace f4m_140cf18c0 {
+uint32_t BGSSaveLoadManager_BuildSaveGameList(char*, uint32_t);
+
+// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+uint32_t BGSSaveLoadManager_FillPlayerIDNameMap(char* arg0)
+{
+    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0x7C));
+    uint32_t value2 = *reinterpret_cast<uint32_t*>((arg0 + 0x80));
+    if (value1 == value2) {
+        return BGSSaveLoadManager_BuildSaveGameList(arg0, 0);
+    }
+    return value1;
+}
+}   // namespace f4m_140cf18c0
+
+// @f4 0x140cf18d0
+// BGSSaveLoadManager::ClearPlayerIDNameMap   bgssaveloadmanager.cpp:2935
+namespace f4m_140cf18e0 {
+// A pooled string.  src: modding community (BSFixedString)
+class BSFixedString {
+public:
+    ~BSFixedString();
+
+    const char* data;
+};
+
+struct NamedSlot {
+    uint64_t unk00;
+    BSFixedString name;
+    void* value;
+};
+
+void BSTScatterTableKernel_NoOpFunctor(NamedSlot* slot, BSFixedString* name);
+
+struct SlotTable {
+    uint8_t unk00[0x7c];
+    uint32_t count;
+    uint32_t first;
+    uint32_t second;
+    uint8_t unk88[0x10];
+    NamedSlot* slots;
+
+    void BGSSaveLoadManager_ClearPlayerIDNameMap();
+};
+
+// Releases every filled slot, then resets the two cursors to the slot count.
+void SlotTable::BGSSaveLoadManager_ClearPlayerIDNameMap() {
+    NamedSlot* slot = slots;
+    if (slot) {
+        uint32_t remaining = count;
+        if (remaining) {
+            do {
+                --remaining;
+                if (slot->value) {
+                    BSTScatterTableKernel_NoOpFunctor(slot, &slot->name);
+                    slot->value = 0;
+                    slot->name.~BSFixedString();
+                }
+                ++slot;
+            } while (remaining);
+        }
+    } else {
+        count = 0;
+    }
+    first = count;
+    second = count;
+}
+}   // namespace f4m_140cf18e0
+
+// @f4 0x140cf1970
+// BGSSaveLoadManager::SetCurrentPlayerID   bgssaveloadmanager.cpp:4780
+namespace f4m_140cf1980 {
+extern "C" void* BSSaveDataSystemUtility_QInstance(void* self);
+
+extern "C" void BGSSaveLoadManager_SetCurrentPlayerID(void* self, void* value)
+{
+    uint8_t* p = reinterpret_cast<uint8_t*>(self);
+    if (*reinterpret_cast<void**>(p + 0xD0) != value) {
+        *reinterpret_cast<void**>(p + 0xD0) = value;
+        if (*reinterpret_cast<void**>(p + 0x30) != value) {
+            *reinterpret_cast<uint32_t*>(p + 0x28) = 0;
+            *reinterpret_cast<uint32_t*>(p + 0x38) = 0;
+        }
+    }
+    if (value != *reinterpret_cast<void**>(p + 0xD8)) {
+        *reinterpret_cast<void**>(p + 0xD8) = value;
+        void* result = BSSaveDataSystemUtility_QInstance(self);
+        *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(result) + 0x18) = value;
+    }
+}
+}   // namespace f4m_140cf1980
+
+// @f4 0x140cf19c0
+// BGSSaveLoadManager::UpdateCurrentPlayerID   bgssaveloadmanager.cpp:4757
+namespace f4m_140cf19d0 {
+struct InputManager;
+struct ProcessLists;
+struct ControlState;
+extern InputManager* DAT_1458cf080;
+extern ProcessLists* pPlayer_f;
+extern uint32_t DAT_143789b18;
+extern uint32_t DAT_143789b1c;
+
+bool TESDataHandler_CheckModsLoaded(InputManager* manager, bool flag);
+int32_t PlayerCharacter_GetDifficultyLevel(ProcessLists* lists);
+ControlState* BSSaveDataSystemUtility_QInstance();
+
+struct ControlState {
+    uint8_t unk00[0x18];
+    uint64_t mask;
+};
+
+struct ControlMap {
+    void BGSSaveLoadManager_UpdateCurrentPlayerID(bool notify);
+    void BGSSaveLoadManager_BuildSaveGameList(uint64_t mask);
+
+    uint8_t unk00[0x28];
+    uint32_t pressed;
+    uint32_t unk2c;
+    uint64_t lastMask;
+    uint32_t held;
+    uint8_t unk3c[0x94];
+    uint64_t mask;
+    uint64_t sentMask;
+};
+
+// Refreshes the gamepad and combat bits of the control mask.
+void ControlMap::BGSSaveLoadManager_UpdateCurrentPlayerID(bool notify) {
+    uint64_t current = mask;
+    if (!current) {
+        return;
+    }
+    if (TESDataHandler_CheckModsLoaded(DAT_1458cf080, true)) {
+        current |= static_cast<uint64_t>(DAT_143789b18) << 32;
+    } else {
+        current &= ~(static_cast<uint64_t>(DAT_143789b18) << 32);
+    }
+    if (PlayerCharacter_GetDifficultyLevel(pPlayer_f) == 6) {
+        current |= static_cast<uint64_t>(DAT_143789b1c) << 32;
+    } else {
+        current &= ~(static_cast<uint64_t>(DAT_143789b1c) << 32);
+    }
+    if (current != mask) {
+        mask = current;
+        if (lastMask != current) {
+            pressed = 0;
+            held = 0;
+        }
+        if (current != sentMask) {
+            sentMask = current;
+            BSSaveDataSystemUtility_QInstance()->mask = current;
+        }
+        if (notify) {
+            BGSSaveLoadManager_BuildSaveGameList(current);
+        }
+    }
+}
+}   // namespace f4m_140cf19d0
+
+// @f4 0x140cf1aa0
+// BGSSaveLoadManager::GetDisplayPlayerName   bgssaveloadmanager.cpp:2943
+namespace f4m_140cf1ab0 {
+struct Member140cf1ab0 {
+    uint64_t value;
+};
+struct Owner140cf1ab0 {
+    uint8_t pad00[0x78];
+    Member140cf1ab0 member;   // 78
+};
+void BSTScatterTableBase_GetAtImpl_2(Member140cf1ab0* member, void* const* item);
+
+void BGSSaveLoadManager_GetDisplayPlayerName(Owner140cf1ab0* owner, void* item)
+{
+    if (item != NULL)
+    {
+        BSTScatterTableBase_GetAtImpl_2(&owner->member, &item);
+    }
+}
+}   // namespace f4m_140cf1ab0
+
+// @f4 0x140cf1ad0
+// BGSSaveLoadManager::ChangeDisplayPlayerID   bgssaveloadmanager.cpp:2952
+namespace f4m_140cf1ae0 {
+char* BSSaveDataSystemUtility_QInstance();
+
+// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+void BGSSaveLoadManager_ChangeDisplayPlayerID(char* arg0, char* arg1)
+{
+    char* value1 = *reinterpret_cast<char**>((arg0 + 0xD8));
+    if (arg1 != value1) {
+        *reinterpret_cast<char**>((arg0 + 0xD8)) = arg1;
+        char* result2 = BSSaveDataSystemUtility_QInstance();
+        *reinterpret_cast<char**>((result2 + 0x18)) = arg1;
+    }
+}
+}   // namespace f4m_140cf1ae0
+
+// @f4 0x140cf1b00
+// BGSSaveLoadManager::CreateNewPlayerID   bgssaveloadmanager.cpp:2994
+namespace f4m_140cf1b10 {
+extern "C" uint32_t BSRandom_UnsignedInt();
+void BSCRC32_GenerateCRC(uint32_t*, uint64_t, uint32_t);
+extern "C" void* BSSaveDataSystemUtility_QInstance();
+
+struct SaveFileEntry
+{
+    uint64_t key;
+    uint8_t gap1[0x8];
+    uint64_t next;
+};
+
+struct SaveFileEntryTable
+{
+    SaveFileEntry* find(uint64_t key)
+    {
+        uint32_t hash;
+        BSCRC32_GenerateCRC(&hash, key, 0);
+        SaveFileEntry* result = 0;
+        if (entries) {
+            uint32_t capacity = *(uint32_t*)((uint8_t*)this + 0xc);
+            uint32_t mask = capacity - 1;
+            SaveFileEntry* e = &entries[mask & hash];
+            if (e && e->next) {
+                do {
+                    if (e->key == key) {
+                        result = e;
+                        break;
+                    }
+                    e = (SaveFileEntry*)e->next;
+                } while (e && e != sentinel);
+            }
+        }
+        return result;
+    }
+
+    uint8_t pad70[0x88u - 0x70u];
+    void* sentinel;
+    uint8_t pad90[0x98u - 0x90u];
+    SaveFileEntry* entries;
+};
+
+struct SaveManager
+{
+    void BGSSaveLoadManager_UpdateCurrentPlayerID(char flag);
+
+    uint8_t pad0[0x28u];
+    int32_t saveCount;
+    uint8_t pad2c[0x30u - 0x2cu];
+    uint64_t saveNumber;
+    uint32_t autoSaveNumber;
+    uint8_t pad3c[0x70u - 0x3cu];
+    SaveFileEntryTable table;
+    uint8_t padA0[0xd0u - 0xa0u];
+    uint64_t currentPlayerID;
+    uint64_t displayPlayerID;
+};
+
+void BGSSaveLoadManager_CreateNewPlayerID(SaveManager* self)
+{
+    uint64_t id = BSRandom_UnsignedInt();
+    while (self->table.find(id))
+        id = BSRandom_UnsignedInt();
+
+    if (self->currentPlayerID != id) {
+        self->currentPlayerID = id;
+        if (self->saveNumber != id) {
+            self->saveCount = 0;
+            self->autoSaveNumber = 0;
+        }
+    }
+
+    if (id != self->displayPlayerID) {
+        self->displayPlayerID = id;
+        *(uint64_t*)((uint8_t*)BSSaveDataSystemUtility_QInstance() + 0x18) = id;
+    }
+
+    self->BGSSaveLoadManager_UpdateCurrentPlayerID(false);
+    self->displayPlayerID = 0;
+}
+}   // namespace f4m_140cf1b10
+
+// @f4 0x140cf1bd0
+// BGSSaveLoadManager::RemovePlayerID   bgssaveloadmanager.cpp:2964
+namespace f4m_140cf1be0 {
+// src: PC_PDB_2019 (BSFixedString)
+class BSFixedString
+{
+public:
+    BSFixedString();
+    ~BSFixedString();
+
+    void* pData;
+};
+
+namespace BSCRC32
+{
+    void GenerateCRC(unsigned int& aruiCRC, unsigned __int64 auiValue, unsigned int auiSeed) throw();
+}
+
+struct BSTScatterTableDefaultKVStorage;
+
+// src: PC_PDB_2019 (BSTScatterTableDefaultHashPolicy<Key>)
+template <class Key>
+struct BSTScatterTableDefaultHashPolicy
+{
+};
+
+// src: PC_PDB_2019 (BSTScatterTableEntry<Key, Value, Storage>)
+template <class Key, class Value, class Storage>
+struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+
+// src: PC_PDB_2019 (BSTScatterTableHeapAllocator<Entry>)
+template <class Entry>
+struct BSTScatterTableHeapAllocator
+{
+    Entry* pEntries;
+};
+
+// src: PC_PDB_2019 (BSTScatterTableTraits)
+template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int Size>
+struct BSTScatterTableTraits
+{
+    typedef Key key_type;
+    typedef Value mapped_type;
+    typedef BSTScatterTableEntry<Key, Value, Storage> entry_type;
+    typedef Allocator allocator_type;
+};
+
+// src: PC_PDB_2019 (BSTScatterTableKernel<Traits>)
+template <class Traits>
+struct BSTScatterTableKernel
+{
+    typedef typename Traits::key_type key_type;
+    typedef typename Traits::mapped_type mapped_type;
+    typedef typename Traits::entry_type entry_type;
+
+    // Hands the removed entry's value to the caller.
+    struct AlwaysMatchExtractValueFunctor
+    {
+        mapped_type* pValue;
+    };
+
+    template <class F>
+    __declspec(noalias) bool ConditionalRemoveAt(entry_type* apEntries, unsigned int auiHash, const key_type& akKey, F& arFunctor) throw();
+
+    // Removes the key and hands back its value; false when it is not there.
+    bool GetAndRemove(const key_type& akKey, mapped_type& arValue)
+    {
+        unsigned int uiHash;
+        BSCRC32::GenerateCRC(uiHash, akKey, 0);
+        AlwaysMatchExtractValueFunctor kFunctor = { &arValue };
+        return ConditionalRemoveAt(kAllocator.pEntries, uiHash, akKey, kFunctor);
+    }
+
+    unsigned int uiPad00[3];
+    unsigned int uiCapacity;      // 0x0c
+    unsigned int uiFree;          // 0x10
+    unsigned int uiGood;          // 0x14
+    const entry_type* pSentinel;  // 0x18
+    typename Traits::allocator_type kAllocator;   // 0x20
+};
+
+// src: PC_PDB_2019 (BSTHashMap<unsigned __int64, BSFixedString>: the table kernel at 0x8)
+class PlayerIDNameMap
+{
+public:
+    typedef BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BSFixedString, BSTScatterTableDefaultKVStorage,
+        BSTScatterTableDefaultHashPolicy<unsigned __int64>,
+        BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSFixedString, BSTScatterTableDefaultKVStorage> >, 8> >
+        Kernel;
+
+    bool GetAndRemove(const unsigned __int64& akKey, BSFixedString& arValue) { return kKernel.GetAndRemove(akKey, arValue); }
+
+    void* pUnknown00;
+    Kernel kKernel;   // 0x08
+};
+
+// src: PC_PDB_2019 (BSSaveDataSystemUtility)
+class BSSaveDataSystemUtility
+{
+public:
+    static BSSaveDataSystemUtility& QInstance() throw();
+
+    char cData00[0x18];
+    unsigned __int64 uiPlayerID;   // 0x18 (name assumed)
+};
+
+// src: PC_PDB_2019 (BGSSaveLoadManager, 0x980 bytes; the fields used here)
+class BGSSaveLoadManager
+{
+public:
+    void RemovePlayerID(unsigned __int64 aID);
+
+    char cData00[0x20];
+    bool bIsSaveListBuilt;                  // 0x20
+    char cData21[0x70 - 0x21];
+    PlayerIDNameMap PlayerIDNameMap;        // 0x70
+    char EditorIdLocationMap[0x30];         // 0xa0: BSTHashMap<BSFixedString, BSFixedString>
+    unsigned __int64 CurrentPlayerID;       // 0xd0
+    unsigned __int64 DisplayPlayerID;       // 0xd8
+};
+
+// Forgets a player ID (and its name); when it is the one on display, nothing is shown any more and the save list is rebuilt.
+// src: PC_PDB_2019 0x140cf1be0
+void BGSSaveLoadManager::RemovePlayerID(unsigned __int64 aID)
+{
+    BSFixedString sName;
+    const unsigned __int64 uiID = aID;
+    PlayerIDNameMap.GetAndRemove(aID, sName);
+    if (uiID == DisplayPlayerID)
+    {
+        if (DisplayPlayerID)
+        {
+            DisplayPlayerID = 0;
+            BSSaveDataSystemUtility::QInstance().uiPlayerID = 0;
+        }
+        bIsSaveListBuilt = false;
+    }
+}
+}   // namespace f4m_140cf1be0
+
+// @f4 0x140cf1dd0
+// BGSSaveLoadManager::CleanUpSaveLoadFile   bgssaveloadmanager.cpp:4570
+namespace f4m_140cf1de0 {
+struct SceneCache;
+struct MemoryManager;
+extern MemoryManager DAT_1438cc980;
+extern int32_t DAT_1438cce00;
+
+extern void BGSSaveLoadFile_dtor(SceneCache* cache);
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+extern void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
+
+struct SceneCacheOwner {
+    void BGSSaveLoadManager_CleanUpSaveLoadFile();
+
+    unsigned char ownerState[0x130];
+    SceneCache* cache;
+};
+
+void SceneCacheOwner::BGSSaveLoadManager_CleanUpSaveLoadFile()
+{
+    SceneCache* oldCache = cache;
+    if (oldCache) {
+        BGSSaveLoadFile_dtor(oldCache);
+        if (DAT_1438cce00 != 2)
+            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+        MemoryManager_Deallocate(&DAT_1438cc980, oldCache, false);
+        cache = 0;
+    }
+}
+}   // namespace f4m_140cf1de0
+
+// @f4 0x140cf1e40
+// BGSSaveLoadManager::StartSaveGame   bgssaveloadmanager.cpp:1906
+namespace f4m_140cf1e50 {
+typedef uint64_t _func_5014(...);
+
+extern __declspec(thread) void* CombatObjectSaveLoadManager_pInstance;
+
+extern volatile uint64_t DAT_143789d2c;
+extern uint64_t DAT_1458cd0a8;
+extern int DAT_1458cd0c8;
+extern uint64_t DAT_1458cec18;
+extern uint64_t DAT_1458d0780;
+extern uint64_t DAT_1458d0888;
+extern uint64_t DAT_1458d3308;
+extern void * DAT_1458e3c50;
+extern uint64_t DAT_1458e3c60;
+extern uint8_t * __restrict DAT_145a73640;
+extern uint64_t DAT_145a73648;
+extern uint64_t DAT_145a73650;
+extern uint64_t DAT_145a73658;
+extern uint64_t tes_f;
+extern uint64_t TaskQueueInterface_pInstance;
+extern uint64_t pIOManager;
+extern unsigned char QInstance_2_destroy_instance[];
+extern uint64_t DAT_145a73664;
+extern int DAT_145a7366c;
+extern uint64_t DAT_145a73670;
+extern uint64_t DAT_145a73680;
+
+extern "C" {
+void BGSDynamicPersistenceManager_DemoteQueuedActors(void*);
+uint64_t GridCellArray_PerformQueuedCellAttachDetach(int64_t a1,char a2);
+void* BSTGlobalEvent_EventSource_ctor_2(void*, void*);
+void BSTEventSource_Notify_2(void*, unsigned char*);
+uint64_t TaskQueueInterface_ForceFlushQueues(int64_t *a1);
+void UIBlurManager_StartSaveGame(int64_t a1);
+int GameVM_FreezeAndWait(int64_t a1);
+void GameVM_StartSaveLoad(int64_t a1);
+uint64_t BSInputEnableManager_StartSaveLoad(int64_t a1);
+void IOManager_Pause(int64_t a1);
+void* BSPathManager_ctor(uint64_t);
+void BSPathManager_Pause(uint64_t *a1);
+}
+
+void BGSSaveLoadManager_StartSaveGame(uint64_t a1)
+{
+  GridCellArray_PerformQueuedCellAttachDetach(*(uint64_t *)(tes_f + 0x18),1);
+  if ((DAT_1458cd0c8 & 1) == 0) {
+    DAT_1458cd0c8 = DAT_1458cd0c8 | 1;
+    BSPathManager_ctor((uint64_t)(&DAT_1458cd0a8));
+    atexit((void (__cdecl *)(void))((_func_5014 *)&QInstance_2_destroy_instance));
+  }
+  BSPathManager_Pause(&DAT_1458cd0a8);
+  IOManager_Pause(pIOManager);
+  GameVM_FreezeAndWait(DAT_1458d3308);
+  UIBlurManager_StartSaveGame(DAT_145a73648);
+  BGSDynamicPersistenceManager_DemoteQueuedActors((void *)(DAT_1458d0888));
+  if (DAT_145a73640 == (uint8_t *)0x0) {
+    DAT_145a73664 = 0;
+    DAT_145a73670 = (uint64_t)(&DAT_143789d2c);
+    DAT_145a7366c = 0;
+    DAT_145a73680 = 0;
+    CombatObjectSaveLoadManager_pInstance = (void*)&DAT_145a73658;
+    DAT_145a73640 = (uint8_t *)(&DAT_145a73650);
+  }
+  TaskQueueInterface_ForceFlushQueues((int64_t *)(TaskQueueInterface_pInstance));
+  GameVM_StartSaveLoad(DAT_1458d3308);
+  BSInputEnableManager_StartSaveLoad(DAT_1458d0780);
+  unsigned char eventArg;
+  memset(&eventArg, 0, 1);
+  if (DAT_1458e3c50 == (void *)0x0) {
+    DAT_1458e3c50 = BSTGlobalEvent_EventSource_ctor_2(&DAT_1458e3c60,(void *)(DAT_1458cec18 + 0x10));
+  }
+  BSTEventSource_Notify_2((void *)((int64_t)DAT_1458e3c50 + 0x10), &eventArg);
+  return;
+}
+}   // namespace f4m_140cf1e50
+
+// @f4 0x140cf1f90
+// BGSSaveLoadManager::EndSaveGame   bgssaveloadmanager.cpp:1950
+namespace f4m_140cf1fa0 {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x10];
+    unsigned char m10; // +0x10
+};
+
+extern Object* DAT_145a73640;
+extern __declspec(thread) void* CombatObjectSaveLoadManager_pInstance;
+extern int DAT_1458cd0c8;
+extern unsigned char DAT_1458cd0a8[];
+extern void* DAT_1458d0780;
+extern void* DAT_1458d3308;
+extern void* DAT_145a73648;
+extern void* pIOManager;
+void* BSTScatterTableBase_dtor(void*, void*);
+void* UIBlurManager_EndSaveGame(void*);
+void* GameVM_EndSaveLoad(void*);
+void* BSInputEnableManager_EndSaveLoad(void*);
+void* IOManager_Resume(void*);
+void* BSPathManager_ctor(void*);
+void* BSPathManager_Resume(void*);
+void* atexit_f(void (*)());
+void QInstance_2_destroy_instance_2();
+
+void BGSSaveLoadManager_EndSaveGame()
+{
+    IOManager_Resume(pIOManager);
+    if ((DAT_1458cd0c8 & 1) == 0)
+    {
+        DAT_1458cd0c8 = DAT_1458cd0c8 | 1;
+        BSPathManager_ctor(DAT_1458cd0a8);
+        atexit_f(QInstance_2_destroy_instance_2);
+    }
+    BSPathManager_Resume(DAT_1458cd0a8);
+    UIBlurManager_EndSaveGame(DAT_145a73648);
+    GameVM_EndSaveLoad(DAT_1458d3308);
+    BSInputEnableManager_EndSaveLoad(DAT_1458d0780);
+    if (DAT_145a73640 != 0)
+    {
+        CombatObjectSaveLoadManager_pInstance = 0;
+        BSTScatterTableBase_dtor(&DAT_145a73640->m10, DAT_145a73640);
+        DAT_145a73640 = 0;
+    }
+}
+}   // namespace f4m_140cf1fa0
+
+// @f4 0x140cf2050
+// BGSSaveLoadManager::StartLoadGame   bgssaveloadmanager.cpp:1982
+namespace f4m_140cf2060 {
+struct Object;
+struct Object2;
+struct Object3;
+struct Object4;
+
+struct Object
+{
+    uint8_t pad0[0x40];
+    int m40; // +0x40
+};
+
+struct Object2
+{
+    uint8_t pad0[0x40];
+    int m40; // +0x40
+};
+
+struct Object3
+{
+    uint8_t pad0[0x18];
+    Object4* m18; // +0x18
+};
+
+struct Object4
+{
+    uint8_t pad0[0x30];
+    void* m30; // +0x30
+};
+
+extern Object2* DAT_1458e2a30;
+extern Object3* ImageSpaceManager_pInstance;
+extern __declspec(thread) void* CombatObjectSaveLoadManager_pInstance;
+extern int DAT_1458cd0c8;
+extern int Script_m_iButtonOwner;
+extern int DAT_145a7366c;
+extern int BSFadeNode_iFadeEnableCounter;
+extern unsigned char Script_m_cButtonValue;
+extern unsigned char DAT_143789d2c[];
+extern unsigned char TaskQueueInterface_bActive;
+extern unsigned char BSFadeNode_bFadeEnabled;
+extern unsigned char BSFadeNode_bDrawFadingEnabled;
+extern unsigned char DAT_1458cd0a8[];
+extern unsigned char DAT_145a73650[];
+extern unsigned char DAT_145a73658[];
+extern unsigned char Main_bGameSystemsShouldUpdate;
+extern unsigned char appTimer[];
+extern void* DAT_1458cee90;
+extern void* DAT_1458d0780;
+extern void* DAT_1458d0888;
+extern void* DAT_1458d0898;
+extern void* DAT_1458d0ab0;
+extern void* DAT_1458d0af0;
+extern void* DAT_1458d0af8;
+extern void* DAT_1458d3308;
+extern void* DAT_1458e0ae8;
+extern void* DAT_145a6bda8;
+extern void* DAT_145a73640;
+extern void* DAT_145a73664;
+extern void* DAT_145a73670;
+extern void* DAT_145a73680;
+extern void* tes_f;
+extern void* TaskQueueInterface_pInstance;
+
+extern "C" {
+void* ModelLoader_CancelAllFiles(void*);
+void* TES_CancelMasterFileLoads(void*);
+void* TES_ShowLoadingMenu(void*, int, int, int);
+void* BGSDynamicPersistenceManager_DemoteQueuedActors(void*);
+void* ScriptLocals_ClearOptimizations();
+void* Script_ClearOptimizations();
+void* TESTrapListener_Revert();
+void* NavMeshObstacleManager_Update(void*);
+void* TESWaterSystem_ResetWaterDisplacementSimulation(void*);
+void* ImageSpaceEffectDepthOfField_DoStandard(void*);
+void* SendHUDMessage_CloseHUD(void*);
+void* PipboyDataManager_Clear(void*);
+void* TaskQueueInterface_ForceFlushQueues(void*);
+void* VATS_SetMode(void*, int);
+void* VATS_QuitVATSPlayback(void*, unsigned char, int, int);
+void* GameVM_FreezeAndWait(void*);
+void* GameVM_StartSaveLoad(void*);
+void* BSAudioManager_QInstance();
+void* BSAudioManager_KillAll(void*, int, int);
+void* BSTimer_SetGlobalTimeMultiplier(void*, float, unsigned char);
+void* BSInputEnableManager_StartSaveLoad(void*);
+void* UI_CloseAllMenus(void*);
+void* BSPathManager_ctor(void*);
+void* BSPathManager_Update(void*, int);
+unsigned char BSPathManager_QIdle(void*);
+void* BSPathManager_CancelCurrentPathsAndPause(void*);
+void* DynamicNavmesh_RemoveNavmeshesForCreatedObjects(void*);
+void* DynamicNavmesh_Update(void*);
+void* DynamicNavmesh_ForceUpdate(void*);
+void* MovementAvoidBoxManager_RemoveAllPendingOperations(void*, int);
+}
+
+void* atexit_f(void (*)());
+void QInstance_2_destroy_instance_2();
+
+void BGSSaveLoadManager_StartLoadGame(Object* apArg1)
+{
+    void* result;
+    void* result2;
+    void* result3;
+    void* result4;
+    void* result5;
+    void* result6;
+    void* result7;
+    void* result8;
+    void* result9;
+    void* result10;
+    void* result11;
+    void* result12;
+    void* result13;
+    void* result14;
+    void* result15;
+    void* result16;
+    void* result17;
+    void* result18;
+    void* result19;
+    unsigned char result20;
+    void* result21;
+    void* result22;
+    void* result23;
+    void* result24;
+    void* result25;
+    void* result26;
+    void* result27;
+    void* result28;
+    void* result29;
+    void* result30;
+    void* result31;
+    void* result32;
+    void* result33;
+    void* result34;
+    void* result35;
+    BSFadeNode_bFadeEnabled = 0;
+    BSFadeNode_bDrawFadingEnabled = 0;
+    BSFadeNode_iFadeEnableCounter = 0;
+    result = SendHUDMessage_CloseHUD(apArg1);
+    result2 = PipboyDataManager_Clear(DAT_1458d0af0);
+    result3 = TaskQueueInterface_ForceFlushQueues(TaskQueueInterface_pInstance);
+    TaskQueueInterface_bActive = 0;
+    Main_bGameSystemsShouldUpdate = 1;
+    result4 = GameVM_FreezeAndWait(DAT_1458d3308);
+    result5 = TES_CancelMasterFileLoads(tes_f);
+    result6 = ModelLoader_CancelAllFiles(DAT_1458cee90);
+    Script_m_cButtonValue = 0xff;
+    Script_m_iButtonOwner = 0;
+    result7 = Script_ClearOptimizations();
+    result8 = ScriptLocals_ClearOptimizations();
+    result9 = BSAudioManager_QInstance();
+    result10 = BSAudioManager_KillAll(result9, 0, 0x3e8);
+    result11 = TESWaterSystem_ResetWaterDisplacementSimulation(DAT_1458d0ab0);
+    result12 = TESTrapListener_Revert();
+    int flags = apArg1->m40;
+    if ((((((signed char)flags) >= 0 && (flags & 0x40) == 0) && (flags & 4) == 0) && (flags & 0x100) == 0) && (flags & 0x8000) == 0)
+    {
+        result13 = UI_CloseAllMenus(DAT_1458d0898);
+    }
+    else
+    {
+        result14 = TES_ShowLoadingMenu(tes_f, 0, 0, 0);
+    }
+    if (DAT_1458e2a30->m40 != 0)
+    {
+        result15 = VATS_QuitVATSPlayback(DAT_1458e2a30, 1, 0, 0);
+        result16 = VATS_SetMode(DAT_1458e2a30, 0);
+        result17 = BSTimer_SetGlobalTimeMultiplier(appTimer, 1.0f, 1);
+    }
+    do
+    {
+        if ((DAT_1458cd0c8 & 1) == 0)
+        {
+            DAT_1458cd0c8 = DAT_1458cd0c8 | 1;
+            result18 = BSPathManager_ctor(DAT_1458cd0a8);
+            result19 = atexit_f(QInstance_2_destroy_instance_2);
+        }
+        result20 = BSPathManager_QIdle(DAT_1458cd0a8);
+        if (result20 != 0)
+        {
+            goto L_1c1;
+        }
+        if ((DAT_1458cd0c8 & 1) == 0)
+        {
+            DAT_1458cd0c8 = DAT_1458cd0c8 | 1;
+            result21 = BSPathManager_ctor(DAT_1458cd0a8);
+            result22 = atexit_f(QInstance_2_destroy_instance_2);
+        }
+        result23 = BSPathManager_Update(DAT_1458cd0a8, 0);
+        result24 = NavMeshObstacleManager_Update(DAT_1458d0af8);
+        result25 = DynamicNavmesh_Update(DAT_1458e0ae8);
+    } while (1);
+    L_1c1: ;
+    if ((DAT_1458cd0c8 & 1) == 0)
+    {
+        DAT_1458cd0c8 = DAT_1458cd0c8 | 1;
+        result26 = BSPathManager_ctor(DAT_1458cd0a8);
+        result27 = atexit_f(QInstance_2_destroy_instance_2);
+    }
+    result28 = BSPathManager_CancelCurrentPathsAndPause(DAT_1458cd0a8);
+    result29 = DynamicNavmesh_RemoveNavmeshesForCreatedObjects(DAT_1458e0ae8);
+    result30 = DynamicNavmesh_ForceUpdate(DAT_1458e0ae8);
+    result31 = MovementAvoidBoxManager_RemoveAllPendingOperations(DAT_145a6bda8, 0);
+    result32 = BGSDynamicPersistenceManager_DemoteQueuedActors(DAT_1458d0888);
+    if (DAT_145a73640 == 0)
+    {
+        DAT_145a73670 = DAT_143789d2c;
+        DAT_145a73664 = 0;
+        DAT_145a7366c = 0;
+        CombatObjectSaveLoadManager_pInstance = DAT_145a73658;
+        DAT_145a73680 = 0;
+        DAT_145a73640 = DAT_145a73650;
+    }
+    result33 = GameVM_StartSaveLoad(DAT_1458d3308);
+    result34 = BSInputEnableManager_StartSaveLoad(DAT_1458d0780);
+    if (ImageSpaceManager_pInstance->m18->m30 != 0)
+    {
+        result35 = ImageSpaceEffectDepthOfField_DoStandard(ImageSpaceManager_pInstance->m18->m30);
+    }
+}
+}   // namespace f4m_140cf2060
+
+// @f4 0x140cf2af0
+// BGSSaveLoadManager::SaveGameHeader   bgssaveloadmanager.cpp:2465
+namespace f4m_140cf2b00 {
+struct RefCounted_140cf2b00 {
+    char pad[8];
+    volatile long count;
+};
+
+struct Owner_140cf2b00 {
+    char pad[0x198];
+    RefCounted_140cf2b00* ref;
+};
+
+struct GlobalState_140cf2b00 {
+    char pad[0x248];
+    uint8_t flag;
+};
+
+struct GlobalBits_140cf2b00 {
+    char pad[0x360];
+    uint32_t bits;
+};
+
+extern GlobalBits_140cf2b00* pSaveLoadGame_f;
+extern GlobalState_140cf2b00* DAT_1458d0898;
+extern void* appMain;
+extern uint8_t BSGraphics_gRenderer;
+
+extern "C" long _InterlockedIncrement(volatile long*);
+
+extern void* InterfaceStrings_QFaderMenu(Owner_140cf2b00*, void*);
+extern bool UI_GetMenuOpen(GlobalState_140cf2b00*, void*);
+extern void Interface3D_Renderer_DisableAll(bool);
+extern void Interface3D_Renderer_DisableAll(bool, GlobalState_140cf2b00*);
+extern void Main_Swap(void*);
+extern void BSThreadStagesManager_ResetThreadStages();
+extern void BGSSaveLoadManager_BufferSceneScreenShot(Owner_140cf2b00*);
+extern void BGSSaveLoadHeader_SaveHeader(void*, RefCounted_140cf2b00**);
+
+void BGSSaveLoadManager_SaveGameHeader(Owner_140cf2b00* owner, void* arg)
+{
+    pSaveLoadGame_f->bits |= 4;
+
+    GlobalState_140cf2b00* state = DAT_1458d0898;
+    void* result = InterfaceStrings_QFaderMenu(owner, arg);
+    if (UI_GetMenuOpen(state, result)) {
+        GlobalState_140cf2b00* s = DAT_1458d0898;
+        s->flag = (s->flag == 0);
+        Interface3D_Renderer_DisableAll(DAT_1458d0898->flag == 0, s);
+
+        BSGraphics_gRenderer = 1;
+        Main_Swap(appMain);
+        BSThreadStagesManager_ResetThreadStages();
+        BGSSaveLoadManager_BufferSceneScreenShot(owner);
+
+        DAT_1458d0898->flag = (DAT_1458d0898->flag == 0);
+        Interface3D_Renderer_DisableAll(DAT_1458d0898->flag == 0);
+    }
+
+    RefCounted_140cf2b00* ref = owner->ref;
+    RefCounted_140cf2b00* tmp = ref;
+    if (ref) {
+        _InterlockedIncrement(&ref->count);
+    }
+    tmp = ref;
+    BGSSaveLoadHeader_SaveHeader(arg, &tmp);
+}
+}   // namespace f4m_140cf2b00
+
+// @f4 0x140cf2bf0
+// BGSSaveLoadManager::LoadGameHeader   bgssaveloadmanager.cpp:2495
+namespace f4m_140cf2c00 {
+extern __declspec(thread) unsigned etMemContextS;
+struct SaveMemoryContext {
+    unsigned previous;
+    SaveMemoryContext() : previous(etMemContextS) { etMemContextS = 0x58; }
+    ~SaveMemoryContext() { etMemContextS = previous; }
+};
+class BGSSaveLoadFile {
+public:
+    char pSaveFileName[260];
+};
+class BGSSaveLoadFileEntry {
+public:
+    BGSSaveLoadFileEntry(const char*, int);
+    ~BGSSaveLoadFileEntry();
+    char *pFileName, *pPlayerName, *pPlayerTitle, *pLocation, *pPlayTime, *pRaceName;
+    int iVersion;
+    unsigned uiSaveGameNumber;
+    int iPlayerLevel;
+    float fLevelProgress, fLevelThreshold;
+    unsigned iScreenshotWidth, iScreenshotHeight, iScreenshotOffset;
+    unsigned FileTime[2], SaveTime[2];
+    int iDeviceID;
+    bool bLoaded, bCorrupt, NeedsSync;
+    unsigned GetPlayerLevel();
+    unsigned GetScreenShotsSize();
+protected:
+    void LoadData();
+    friend class BGSSaveLoadManager;
+};
+class BGSSaveLoadHeader {
+public:
+    static void LoadHeaderData(BGSSaveLoadFile*, BGSSaveLoadFileEntry&);
+};
+extern unsigned LoadingMenu_uiLoadGameLevel;
+extern float LoadingMenu_fLoadGameLevelProgress, LoadingMenu_fLoadGameLevelThreshold;
+extern const int BGSSaveLoadHeader_CURRENT_MAJOR_VERSION, BGSSaveLoadHeader_LAST_COMPATIBLE_MAJOR_VERSION;
+extern const char DAT_142d380c0[], DAT_142d1aa70[];
+extern const char* DAT_143789ca8;
+extern int FormatTextBuffer(char*, size_t, const char*, ...);
+extern void BGSSaveLoadFile_SeekCurrent(BGSSaveLoadFile*, int);
+struct BSIntrusiveRefCounted {
+    unsigned uiRefCount;
+    BSIntrusiveRefCounted() : uiRefCount(0) {}
+};
+class IMessageBoxCallback : public BSIntrusiveRefCounted {
+public:
+    virtual ~IMessageBoxCallback();
+    virtual void operator()(unsigned) = 0;
+    static void* operator new(size_t bytes) { return MemoryManager::Instance().Allocate(bytes, 0, false); }
+};
+namespace {
+    class ObsoleteSaveCallback : public IMessageBoxCallback {
+    public:
+        virtual void operator()(unsigned);
+    };
+}
+enum WARNING_TYPES { SaveLoadWarning = 6 };
+class MessageMenuManager {
+public:
+    void Create(const char*, const char*, IMessageBoxCallback*, WARNING_TYPES,
+                const char*, const char*, const char*, const char*, bool);
+};
+extern MessageMenuManager* DAT_1458d0ae8;
+class BGSSaveLoadManager {
+protected:
+    bool LoadGameHeader(BGSSaveLoadFile*, bool) throw();
+};
+
+// src: PC_PDB_2019 0x140cf2c00
+bool BGSSaveLoadManager::LoadGameHeader(BGSSaveLoadFile* apFile, bool aPushLevelInformationToLoadingMenu) throw() {
+    SaveMemoryContext context;
+    BGSSaveLoadFileEntry entry(apFile->pSaveFileName, 0);
+    BGSSaveLoadHeader::LoadHeaderData(apFile, entry);
+    entry.bLoaded = true;
+    if (aPushLevelInformationToLoadingMenu) {
+        entry.LoadData();
+        float threshold = entry.fLevelThreshold;
+        float progress = entry.fLevelProgress;
+        LoadingMenu_uiLoadGameLevel = entry.GetPlayerLevel();
+        LoadingMenu_fLoadGameLevelProgress = progress;
+        LoadingMenu_fLoadGameLevelThreshold = threshold;
+    }
+    if (entry.iVersion <= BGSSaveLoadHeader_CURRENT_MAJOR_VERSION && entry.iVersion >= BGSSaveLoadHeader_LAST_COMPATIBLE_MAJOR_VERSION) {
+        BGSSaveLoadFile_SeekCurrent(apFile, entry.GetScreenShotsSize());
+        return true;
+    }
+    char pmessage[260];
+    if (entry.iVersion < BGSSaveLoadHeader_CURRENT_MAJOR_VERSION)
+        FormatTextBuffer(pmessage, sizeof(pmessage), DAT_142d380c0, entry.iVersion, BGSSaveLoadHeader_CURRENT_MAJOR_VERSION);
+    else
+        strcpy_s(pmessage, sizeof(pmessage), DAT_143789ca8);
+    DAT_1458d0ae8->Create("Obsolete Save", pmessage, new ObsoleteSaveCallback, SaveLoadWarning,
+                          DAT_142d1aa70, 0, 0, 0, false);
+    return false;
+}
+}   // namespace f4m_140cf2c00
+
+// @f4 0x140cf3040
+// BGSSaveLoadManager::SendSaveLoadMessageEvent   bgssaveloadmanager.cpp:4750
+namespace f4m_140cf3050 {
+extern "C" void* DAT_145a642f0;
+extern "C" void* DAT_1458cec18;
+extern "C" char DAT_145a64390;
+extern "C" void* BSTGlobalEvent_EventSource_ctor(void* a, void* b);
+extern "C" void BSTEventSource_Notify(void* self, void* arg);
+
+extern "C" void BGSSaveLoadManager_SendSaveLoadMessageEvent(void* self, uint32_t value)
+{
+    struct {
+        uint32_t value;
+        uint8_t flag;
+    } arg;
+    arg.value = value;
+    arg.flag = 1;
+    void* p = DAT_145a642f0;
+    if (p == nullptr) {
+        p = BSTGlobalEvent_EventSource_ctor(&DAT_145a64390, static_cast<uint8_t*>(DAT_1458cec18) + 0x10);
+        DAT_145a642f0 = p;
+    }
+    BSTEventSource_Notify(static_cast<uint8_t*>(p) + 0x10, &arg);
+}
+}   // namespace f4m_140cf3050
+
+// @f4 0x140cf3090
+// BGSSaveLoadManager::SysUtilSaveCompleteCallback   bgssaveloadmanager.cpp:4584
+namespace f4m_140cf30a0 {
+// src: reasoned from the save and load cleanup, callback, and completion flag.
+struct SaveLoadState {
+    // Unidentified state preceding the completion fields.
+    uint64_t : 64;
+    uint64_t : 64;
+    uint64_t : 64;
+    uint64_t : 64;
+    uint64_t : 64;
+    uint64_t : 64;
+    uint64_t : 64;
+    uint64_t : 64;
+    uint64_t : 64;
+    uint64_t : 64;
+    uint64_t : 64;
+    uint64_t : 64;
+    uint64_t : 64;
+    uint64_t : 64;
+    uint64_t : 64;
+    uint64_t : 64;
+    uint64_t : 64;
+    uint64_t : 64;
+    uint64_t : 64;
+    uint64_t : 64;
+    uint64_t : 64;
+    uint64_t : 64;
+    uint64_t : 64;
+    uint64_t : 64;
+    uint64_t : 64;
+    uint64_t : 64;
+    uint64_t : 64;
+    uint64_t : 64;
+    uint64_t : 64;
+    uint64_t : 64;
+    uint64_t : 64;
+    uint64_t : 64;
+    uint64_t : 64;
+    uint64_t : 64;
+    uint64_t : 64;
+    uint64_t : 64;
+    uint64_t : 64;
+    uint64_t : 64;
+    uint64_t : 64;
+
+    bool cleanupComplete;
+    void (*completionCallback)(uint32_t result, const void* context);
+
+    // Unidentified state between the callback and the buffer fields.
+    uint64_t : 64;
+    uint64_t : 64;
+    uint64_t : 64;
+    uint64_t : 64;
+    uint64_t : 64;
+    uint64_t : 64;
+    uint64_t : 64;
+
+    uint32_t bufferCount;
+    uint32_t : 32;
+    uint64_t : 64;
+    void* buffer;
+};
+
+// src: reasoned from the two values passed with the notification.
+struct SaveLoadNotification {
+    uint32_t kind;
+    bool completed;
+};
+
+// src: reasoned from the embedded objects passed to initialization and dispatch.
+struct SaveLoadNotificationSource {
+    uint64_t : 64;
+};
+
+struct SaveLoadNotificationContext {
+    uint64_t : 64;
+};
+
+struct SaveLoadNotificationRegistration {
+    uint64_t : 64;
+};
+
+struct SaveLoadNotificationOwner {
+    uint64_t : 64;
+    uint64_t : 64;
+    SaveLoadNotificationSource source;
+};
+
+struct SaveLoadContextOwner {
+    uint64_t : 64;
+    uint64_t : 64;
+    SaveLoadNotificationContext context;
+};
+
+extern SaveLoadState* pSaveLoadManager;
+extern MemoryManager DAT_1438cc980;
+extern uint32_t DAT_1438cce00;
+extern SaveLoadNotificationOwner* DAT_145a642f0;
+extern SaveLoadContextOwner* DAT_1458cec18;
+extern SaveLoadNotificationRegistration DAT_145a64390;
+
+void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
+void BGSSaveLoadManager_CleanUpSaveLoadFile(SaveLoadState* state);
+void* BSSystemUtility_QInstance();
+void BSSystemUtility_SetLostFocus(void* object, bool enabled);
+SaveLoadNotificationOwner* BSTGlobalEvent_EventSource_ctor(SaveLoadNotificationRegistration* registration,
+                                        SaveLoadNotificationContext* context);
+void BSTEventSource_Notify(SaveLoadNotificationSource* source, const SaveLoadNotification* notification);
+
+// src: reasoned from the buffer cleanup and completion notification.
+void BGSSaveLoadManager_SysUtilSaveCompleteCallback(uint32_t result, const void* context)
+{
+    pSaveLoadManager->bufferCount = 0;
+    void* buffer = pSaveLoadManager->buffer;
+    if (buffer) {
+        if (DAT_1438cce00 != 2) {
+            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+        }
+        DAT_1438cc980.Deallocate(buffer, false);
+        pSaveLoadManager->buffer = 0;
+    }
+
+    BGSSaveLoadManager_CleanUpSaveLoadFile(pSaveLoadManager);
+    BSSystemUtility_SetLostFocus(BSSystemUtility_QInstance(), false);
+
+    if (pSaveLoadManager && pSaveLoadManager->completionCallback) {
+        pSaveLoadManager->completionCallback(result, context);
+    }
+
+    if (pSaveLoadManager) {
+        pSaveLoadManager->cleanupComplete = true;
+    }
+
+    SaveLoadNotification notification = {3, true};
+    if (!DAT_145a642f0) {
+        DAT_145a642f0 = BSTGlobalEvent_EventSource_ctor(&DAT_145a64390, &DAT_1458cec18->context);
+    }
+    BSTEventSource_Notify(&DAT_145a642f0->source, &notification);
+}
+}   // namespace f4m_140cf30a0
+
+// @f4 0x140cf31c0
+// BGSSaveLoadManager::SysUtilLoadCompleteCallback   bgssaveloadmanager.cpp:4674
+namespace f4m_140cf31d0 {
+extern "C" void BGSSaveLoadManager_CleanUpSaveLoadFile(void* self);
+extern "C" void* BSSystemUtility_QInstance();
+extern "C" void BSSystemUtility_SetLostFocus(void* owner, uint8_t mode);
+extern "C" void* pSaveLoadManager;
+
+struct Cls_140cf31d0 {
+    uint8_t unk00[0x58];
+    uint8_t unk58;
+    uint8_t unk59[0xd7];
+    void* unk130;
+    uint8_t unk138;
+    uint8_t unk139;
+    uint8_t unk13a[0xe];
+    void (*unk148)(int, void*);
+};
+
+struct Sub_140cf31d0 {
+    uint8_t unk00[0x108];
+    void* unk108;
+};
+
+struct Inner_140cf31d0 {
+    uint8_t unk00[0xa80];
+    uint8_t unk_a80;
+};
+
+extern "C" void BGSSaveLoadManager_SysUtilLoadCompleteCallback(int mode, void* arg)
+{
+    if (mode != 0) {
+        void* p = pSaveLoadManager;
+        if (p != nullptr) {
+            BGSSaveLoadManager_CleanUpSaveLoadFile(p);
+        }
+    } else {
+        Cls_140cf31d0* p = static_cast<Cls_140cf31d0*>(pSaveLoadManager);
+        if (p != nullptr) {
+            p->unk139 = 1;
+            Cls_140cf31d0* q = static_cast<Cls_140cf31d0*>(pSaveLoadManager);
+            void* r = q->unk130;
+            if (r != nullptr) {
+                Sub_140cf31d0* s = static_cast<Sub_140cf31d0*>(r);
+                void* t = s->unk108;
+                if (t != nullptr) {
+                    Inner_140cf31d0* u = static_cast<Inner_140cf31d0*>(t);
+                    q->unk58 = u->unk_a80;
+                }
+            }
+        }
+    }
+    void* owner = BSSystemUtility_QInstance();
+    BSSystemUtility_SetLostFocus(owner, 0);
+    Cls_140cf31d0* p = static_cast<Cls_140cf31d0*>(pSaveLoadManager);
+    if (p != nullptr) {
+        void (*cb)(int, void*) = p->unk148;
+        if (cb != nullptr) {
+            cb(mode, arg);
+            p = static_cast<Cls_140cf31d0*>(pSaveLoadManager);
+        }
+        if (p != nullptr) {
+            p->unk138 = 1;
+        }
+    }
+}
+}   // namespace f4m_140cf31d0
+
+// @f4 0x140cf3280
+// BGSSaveLoadManager::SysUtilDeleteCompleteCallback   bgssaveloadmanager.cpp:4735
+namespace f4m_140cf3290 {
+char* BSSaveDataSystemUtility_QInstance();
+extern char* pSaveLoadManager;
+
+// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+void BGSSaveLoadManager_SysUtilDeleteCompleteCallback()
+{
+    char* result1 = BSSaveDataSystemUtility_QInstance();
+    char* value2 = *reinterpret_cast<char**>(result1);
+    uint32_t result3 = (*reinterpret_cast<uint32_t (***)(char*, const char*, uint32_t, uint32_t)>(result1))[5](result1, "-SAVE-", 0, 0);
+    char* value4 = pSaveLoadManager;
+    bool value5 = result3 != 0;
+    *reinterpret_cast<uint8_t*>((value4 + 0x128)) = value5;
+}
+}   // namespace f4m_140cf3290
+
+// @f4 0x140cf32c0
+// <lambda_fe721b8e66d7e632da51397f11dcba50>::operator()   bgsbasealias.h:166
+namespace f4m_140cf32d0 {
+struct Owner6 {
+    virtual void Slot0() = 0;
+    virtual void Slot1() = 0;
+    virtual void Slot2() = 0;
+    virtual void Slot3() = 0;
+    virtual void Slot4() = 0;
+    virtual void Slot5() = 0;
+    virtual void Notify() = 0;
+};
+
+// lambda_fe721b8e_op_call: notify the optional object, then report success.
+int lambda_fe721b8e_op_call(void* self, Owner6* obj)
+{
+    if (obj) obj->Notify();
+    return 1;
+}
+}   // namespace f4m_140cf32d0
+
+// @f4 0x140cf32f0
+// <lambda_fe721b8e66d7e632da51397f11dcba50>::<helper_func_cdecl>   bgsbasealias.h:166
+namespace f4m_140cf3300 {
+// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
+struct Closable221 {
+    virtual void open();
+    virtual void close0();
+    virtual void sync0();
+    virtual void query0();
+    virtual void scan0();
+    virtual void mark0();
+    virtual void close();          // 0x30
+};
+
+// Closes the object when it exists; always reports success.
+int lambda_fe721b8e(Closable221* self)
+{
+    if (self != NULL) {
+        self->close();
+    }
+    return 1;
+}
+}   // namespace f4m_140cf3300
+
+// @f4 0x140cf3340
+// `anonymous namespace'::TranslateFileIDToPlayerID   bgssaveloadmanager.cpp:252
+namespace f4m_140cf3350 {
+extern unsigned int DAT_143789b18; // src: PC_PDB_2019 ModdedSaveFlag
+extern unsigned int DAT_143789b1c; // src: PC_PDB_2019 SurvivalSaveFlag
+
+namespace
+{
+// src: PC_PDB_2019 0x140cf3350
+unsigned __int64 TranslateFileIDToPlayerID(const char* apFileID)
+{
+    unsigned __int64 playerID = 0;
+    if (apFileID && *apFileID)
+    {
+        char* pend = nullptr;
+        playerID = _strtoui64(apFileID, &pend, 16);
+        if (pend - apFileID != 8)
+            playerID = 0;
+        else if (pend)
+        {
+            if (*pend == 'S')
+            {
+                playerID |= static_cast<unsigned __int64>(DAT_143789b1c) << 32;
+                ++pend;
+            }
+            if (*pend == 'M')
+                playerID |= static_cast<unsigned __int64>(DAT_143789b18) << 32;
+        }
+    }
+    return playerID;
+}
+}
+}   // namespace f4m_140cf3350
+
+// @f4 0x140cf3510
+// GenerateMetadata   bgssaveloadmanager.cpp:743
+namespace f4m_140cf3520 {
+struct OwnedObject;
+
+extern int DAT_1438cce00;
+extern uint64_t DAT_1438cc980;
+extern const char DAT_142c4bb83[];
+extern const char DAT_142c4c170[];
+extern const char DAT_142c55330[];
+extern void* pSaveLoadManager;
+extern void* DAT_1458cf080;
+extern void* pPlayer_f;
+
+struct SaveString_140cf3520 {
+    uint8_t data[0x108];                  
+};
+
+struct SaveFileEntry_140cf3520 {
+    uint8_t unk00[0x18];                  
+    char* name;                           
+    uint8_t unk20[0x44];                  
+    uint8_t flag;                         
+    uint8_t unk65[0x0b];                  
+    SaveString_140cf3520 metadata;        
+    void* unk178;                         
+    uint32_t unk180;                      
+};
+
+struct SaveFile_140cf3520 {
+    char name[0x100];                     
+};
+
+void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
+void* MemoryManager_Allocate(uint64_t* heap, size_t size, uint32_t alignment, bool aligned);
+void MemoryManager_Deallocate(uint64_t*,OwnedObject*,int);
+
+void BGSSaveLoadFileEntry_ctor(SaveFileEntry_140cf3520* entry, const char* name, int flags);
+void BGSSaveLoadHeader_LoadHeaderData(SaveFile_140cf3520* file, SaveFileEntry_140cf3520* entry);
+bool BGSSaveLoadManager_IsSaveFileNameCustom(void* manager, const char* name);
+const char* BGSSaveLoadFileEntry_GetPlayerName(SaveFileEntry_140cf3520* entry);
+void BSStringT_op_add(SaveString_140cf3520* str, const char* text);
+void BGSSaveLoadFileEntry_LoadData(SaveFileEntry_140cf3520* entry);
+const char* BGSSaveLoadFileEntry_GetPlayTime(SaveFileEntry_140cf3520* entry);
+bool TESDataHandler_CheckModsLoaded(void* handler, bool checkAll);
+int PlayerCharacter_GetDifficultyLevel(void* player);
+void BGSSaveLoadFileEntry_dtor(SaveFileEntry_140cf3520* entry);
+
+void GenerateMetadata_f(SaveFile_140cf3520* file)
+{
+    SaveFileEntry_140cf3520 entry;
+    BGSSaveLoadFileEntry_ctor(&entry, DAT_142c4bb83, 0);
+    BGSSaveLoadHeader_LoadHeaderData(file, &entry);
+
+    if (BGSSaveLoadManager_IsSaveFileNameCustom(pSaveLoadManager, file->name)) {
+        size_t length = strlen(file->name);
+        if (DAT_1438cce00 != 2)
+            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+        char* copy = (char*)MemoryManager_Allocate(&DAT_1438cc980, length + 1, 0, false);
+        strcpy_s(copy, length + 1, file->name);
+        char* oldName = entry.name;
+        if (DAT_1438cce00 != 2)
+            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+        MemoryManager_Deallocate(&DAT_1438cc980, (OwnedObject*)oldName, 0);
+        entry.name = copy;
+    }
+
+    entry.flag = 1;
+    entry.unk178 = 0;
+    entry.unk180 = 0;
+
+    const char* playerName = BGSSaveLoadFileEntry_GetPlayerName(&entry);
+    BSStringT_op_add(&entry.metadata, "name");
+    BSStringT_op_add(&entry.metadata, DAT_142c4c170);
+    BSStringT_op_add(&entry.metadata, playerName);
+    BSStringT_op_add(&entry.metadata, DAT_142c55330);
+
+    char* currentName = entry.name;
+    if (!currentName)
+        BGSSaveLoadFileEntry_LoadData(&entry);
+    currentName = entry.name;
+
+    BSStringT_op_add(&entry.metadata, "location");
+    BSStringT_op_add(&entry.metadata, DAT_142c4c170);
+    BSStringT_op_add(&entry.metadata, currentName);
+    BSStringT_op_add(&entry.metadata, DAT_142c55330);
+
+    const char* playtime = BGSSaveLoadFileEntry_GetPlayTime(&entry);
+    BSStringT_op_add(&entry.metadata, "playtime");
+    BSStringT_op_add(&entry.metadata, DAT_142c4c170);
+    BSStringT_op_add(&entry.metadata, playtime);
+    BSStringT_op_add(&entry.metadata, DAT_142c55330);
+
+    if (TESDataHandler_CheckModsLoaded(DAT_1458cf080, true)) {
+        BSStringT_op_add(&entry.metadata, "modded");
+        BSStringT_op_add(&entry.metadata, DAT_142c4c170);
+        BSStringT_op_add(&entry.metadata, "true");
+        BSStringT_op_add(&entry.metadata, DAT_142c55330);
+    }
+
+    if (PlayerCharacter_GetDifficultyLevel(pPlayer_f) == 6) {
+        BSStringT_op_add(&entry.metadata, "survival");
+        BSStringT_op_add(&entry.metadata, DAT_142c4c170);
+        BSStringT_op_add(&entry.metadata, "true");
+        BSStringT_op_add(&entry.metadata, DAT_142c55330);
+    }
+
+    entry.unk178 = 0;
+    BGSSaveLoadFileEntry_dtor(&entry);
+}
+}   // namespace f4m_140cf3520
+
+// @f4 0x140cf37f0
+// <lambda_e339fd25e0f537d64fd3102c17d5d586>::operator()   bgssaveloadmanager.cpp:759
+namespace f4m_140cf3800 {
+extern "C" void BSStringT_op_add(void* self, void* arg);
+extern "C" void* DAT_142c4c170;
+extern "C" void* DAT_142c55330;
+
+struct Cls_140cf3800 {
+    void* ptr;
+};
+
+extern "C" void lambda_e339fd25_op_call(Cls_140cf3800* self, void* a2, void* a3)
+{
+    BSStringT_op_add(self->ptr, a2);
+    BSStringT_op_add(self->ptr, &DAT_142c4c170);
+    BSStringT_op_add(self->ptr, a3);
+    BSStringT_op_add(self->ptr, &DAT_142c55330);
+}
+}   // namespace f4m_140cf3800
+
+// @f4 0x140cf3850
+// nsBGSSaveLoadManager::GetPlayerIDFromFileName   bgssaveloadmanager.cpp:801
+namespace f4m_140cf3860 {
+extern "C" {
+extern const char DAT_142d38020[];
+void memset_f(void*, int, unsigned __int64);
+void SavefileMetadata_FillDataFromFileName(void*, const char*);
+void SavefileMetadata_dtor(void*);
+unsigned __int64 TranslateFileIDToPlayerID_f(const char*);
+}
+
+// SavefileMetadata  // src: PDB 1.10.155
+struct __declspec(align(4)) SavefileMetadata {
+    char FileNameA[260];
+    unsigned int CreationTimestampLow;
+    unsigned int CreationTimestampHigh;
+    unsigned __int64 PlayerLevel;
+    unsigned int FilenameVersion;
+    unsigned int SaveGameNumber;
+    unsigned __int64 PlayerID;
+    char* PlayerNameString;
+    unsigned short PlayerNameLength;
+    unsigned short PlayerNameCapacity;
+    unsigned char PlayerNamePadding[4];
+    char* PlayerLocIdString;
+    unsigned short PlayerLocIdLength;
+    unsigned short PlayerLocIdCapacity;
+    unsigned char PlayerLocIdPadding[4];
+    char* PlayTimeString;
+    unsigned short PlayTimeLength;
+    unsigned short PlayTimeCapacity;
+    unsigned char PlayTimePadding[4];
+    bool IsValid;
+    bool HasSaveNumber;
+    bool NeedsSync;
+    bool Modded;
+    bool Survival;
+
+    ~SavefileMetadata() { SavefileMetadata_dtor(this); }
+};
+
+// nsBGSSaveLoadManager::GetPlayerIDFromFileName  // src: PDB 1.10.155
+unsigned __int64 nsBGSSaveLoadManager__GetPlayerIDFromFileName(const char* apFilename)
+{
+    SavefileMetadata nameParser;
+    nameParser.PlayerLevel = 0;
+    nameParser.FilenameVersion = 0;
+    nameParser.SaveGameNumber = 0;
+    nameParser.PlayerID = 0;
+    nameParser.PlayerNameString = nullptr;
+    nameParser.PlayerNameLength = 0;
+    nameParser.PlayerNameCapacity = 0;
+    nameParser.PlayerLocIdString = nullptr;
+    nameParser.PlayerLocIdLength = 0;
+    nameParser.PlayerLocIdCapacity = 0;
+    nameParser.PlayTimeString = nullptr;
+    nameParser.PlayTimeLength = 0;
+    nameParser.PlayTimeCapacity = 0;
+    nameParser.IsValid = false;
+    nameParser.HasSaveNumber = false;
+    nameParser.NeedsSync = false;
+    nameParser.Modded = false;
+    nameParser.Survival = false;
+    memset_f(&nameParser, 0, 0x104);
+
+    SavefileMetadata_FillDataFromFileName(&nameParser, apFilename);
+    unsigned __int64 playerId = nameParser.PlayerID;
+    if (playerId == 0)
+    {
+        playerId = 0;
+        if (nameParser.FileNameA[0] != 0)
+        {
+            const char* separator = strpbrk(nameParser.FileNameA, DAT_142d38020);
+            if (separator != nullptr)
+            {
+                playerId = TranslateFileIDToPlayerID_f(separator + 1);
+            }
+        }
+    }
+    return playerId;
+}
+}   // namespace f4m_140cf3860
+
+// @f4 0x140cf3910
+// `anonymous namespace'::OnSaveGameToDiskCompleted   bgssaveloadmanager.cpp:1179
+namespace f4m_140cf3920 {
+// src: reasoned name
+struct Part {
+    char unknown000[1];
+};
+
+// src: reasoned name
+struct Manager {
+    char unknown000[0x10];
+    Part part;
+};
+
+// src: reasoned name
+struct Heap {
+    char unknown000[0x10];
+    Part pool;
+};
+
+// src: reasoned name
+struct Request {
+    int kind;
+    bool immediate;
+};
+
+extern Manager* DAT_145a642f0;
+extern Heap* DAT_1458cec18;
+extern char DAT_145a64390[];
+
+Manager* BSTGlobalEvent_EventSource_ctor(char* storage, Part* pool);
+void BSTEventSource_Notify(Part* part, Request* request);
+
+// Sends a kind-3 request to the manager, creating the manager on first use.
+struct Source;
+void OnSaveGameToDiskCompleted_f(Source* source)
+{
+    Request request = { 3, true };
+    Manager* manager = DAT_145a642f0;
+    if (!manager) {
+        manager = BSTGlobalEvent_EventSource_ctor(DAT_145a64390, &DAT_1458cec18->pool);
+        DAT_145a642f0 = manager;
+    }
+    BSTEventSource_Notify(&manager->part, &request);
+}
+}   // namespace f4m_140cf3920
+
+// @f4 0x140cf3a10
+// LoadGameJob::JobFn   bgssaveloadmanager.cpp:1530
+namespace f4m_140cf3a20 {
+uint8_t BGSSaveLoadManager_DoLoadGame(void* source, void* destination, uint32_t count, uint32_t mode, uint8_t primary, uint8_t secondary);
+
+struct Object {
+    void* unknown000;
+    void* unknown008;
+    uint32_t unknown010;
+    uint32_t unknown014;
+    uint8_t unknown018;
+    uint8_t unknown019;
+    uint8_t unknown01a;
+};
+
+uint8_t LoadGameJob_JobFn(Object* object)
+{
+    uint8_t result = BGSSaveLoadManager_DoLoadGame(object->unknown000, object->unknown008, object->unknown010, object->unknown014, object->unknown018, object->unknown019);
+    object->unknown01a = result;
+    return result;
+}
+}   // namespace f4m_140cf3a20
+
+// @f4 0x140cf3a60
+// LoadGameJob::Run   bgssaveloadmanager.cpp:1558
+namespace f4m_140cf3a70 {
+extern "C" void LoadGameJob_JobFn();
+extern "C" void BSJobs_JobList_AddJob(void* self, void* fn, void* args, uint32_t flags);
+extern "C" void BSJobs_JobList_Submit(void* self, uint32_t a, uint32_t b);
+extern "C" bool BSJobs_JobList_TryWait(void* self);
+extern "C" void BSJobs_JobList_Reset(void* self);
+extern "C" void Main_ProcessWindowsMessages();
+
+extern "C" uint8_t LoadGameJob_JList[];
+
+struct Args_140cf3a70 {
+    void* p20;
+    void* p28;
+    uint32_t u30;
+    uint32_t u34;
+    uint8_t b38;
+    uint8_t b39;
+    uint8_t b3a;
+};
+
+extern "C" uint8_t LoadGameJob_Run(void* a1, void* a2, uint32_t a3, uint32_t a4, uint8_t a5, uint8_t a6)
+{
+    Args_140cf3a70 args;
+    args.p20 = a1;
+    args.p28 = a2;
+    args.u30 = a3;
+    args.u34 = a4;
+    args.b38 = a5;
+    args.b39 = a6;
+    args.b3a = 0;
+    BSJobs_JobList_AddJob(LoadGameJob_JList, reinterpret_cast<void*>(LoadGameJob_JobFn), &args, 0);
+    BSJobs_JobList_Submit(LoadGameJob_JList, 0, 0);
+    if (!BSJobs_JobList_TryWait(LoadGameJob_JList)) {
+        do {
+            Main_ProcessWindowsMessages();
+        } while (!BSJobs_JobList_TryWait(LoadGameJob_JList));
+    }
+    BSJobs_JobList_Reset(LoadGameJob_JList);
+    return args.b3a;
+}
+}   // namespace f4m_140cf3a70
+
+// @f4 0x140cf4250
+// <lambda_79152dff92d83bd2bc7c7443a6375782>::operator()   bgssaveloadmanager.cpp:2233
+namespace f4m_140cf4260 {
+struct _140cf4260_Loc {
+    uint8_t pad0[0x50];
+    _140cf4260_Loc* parent;
+};
+
+extern "C" {
+_140cf4260_Loc* TESObjectCELL_GetLocation(void* pCell);
+void BSCRC32_GenerateCRC(uint32_t* pOutHash, uint64_t ullKey, uint32_t uiSeed);
+void BSTScatterTableBase_Rehash(void* pBase);
+}
+
+struct _140cf4260_Entry {
+    _140cf4260_Loc* key;
+    _140cf4260_Entry* next;
+    __forceinline _140cf4260_Entry(_140cf4260_Loc* k, _140cf4260_Entry* n) : key(k), next(n) {}
+};
+
+struct _140cf4260_Table {
+    uint64_t pad00;
+    uint32_t pad08;
+    uint32_t capacity;
+    uint32_t freeCount;
+    uint32_t freeIdx;
+    _140cf4260_Entry* sentinel;
+    uint64_t pad20;
+    _140cf4260_Entry* entries;
+
+    static __forceinline uint32_t Hash(_140cf4260_Loc* k) {
+        uint32_t uiHash;
+        BSCRC32_GenerateCRC(&uiHash, (uint64_t)k, 0);
+        return uiHash;
+    }
+
+    __forceinline _140cf4260_Entry* GetFreeEntry(_140cf4260_Entry* pEntries) {
+        _140cf4260_Entry* pSpare = 0;
+        if (freeCount) {
+            uint32_t uiMask = capacity - 1;
+            do {
+                freeIdx = (freeIdx - 1) & uiMask;
+                _140cf4260_Entry* pCand = &pEntries[freeIdx];
+                if (!pCand->next) {
+                    pSpare = pCand;
+                }
+            } while (!pSpare);
+            --freeCount;
+        }
+        return pSpare;
+    }
+
+    __forceinline int SetAtIfNotPresent(_140cf4260_Entry* pEntries, uint32_t uiHash, _140cf4260_Loc* k) {
+        int result = 0;
+        if (pEntries) {
+            _140cf4260_Entry* pSlot = &pEntries[(capacity - 1) & uiHash];
+            if (!pSlot->next) {
+                new (pSlot) _140cf4260_Entry(k, sentinel);
+                --freeCount;
+                result = 1;
+            } else {
+                _140cf4260_Entry* pCur = pSlot;
+                bool bFound = false;
+                do {
+                    if (pCur->key == k) {
+                        bFound = true;
+                        break;
+                    }
+                    pCur = pCur->next;
+                } while (pCur != sentinel);
+                if (bFound) {
+                    result = -1;
+                } else {
+                    _140cf4260_Entry* pSpare = GetFreeEntry(pEntries);
+                    if (pSpare) {
+                        uint32_t uiHomeHash = Hash(pSlot->key);
+                        _140cf4260_Entry* pHome = &pEntries[(capacity - 1) & uiHomeHash];
+                        if (pSlot == pHome) {
+                            new (pSpare) _140cf4260_Entry(k, pSlot->next);
+                            pSlot->next = pSpare;
+                        } else {
+                            _140cf4260_Entry* pPrev = pHome;
+                            while (pPrev->next != pSlot) {
+                                pPrev = pPrev->next;
+                            }
+                            memcpy_s(pSpare, sizeof(_140cf4260_Entry), pSlot, sizeof(_140cf4260_Entry));
+                            pPrev->next = pSpare;
+                            new (pSlot) _140cf4260_Entry(k, sentinel);
+                        }
+                        result = 1;
+                    }
+                }
+            }
+        }
+        return result;
+    }
+
+    __forceinline void Insert(_140cf4260_Loc* k) {
+        uint32_t uiHash = Hash(k);
+        while (!SetAtIfNotPresent(entries, uiHash, k)) {
+            BSTScatterTableBase_Rehash(&pad08);
+        }
+    }
+};
+
+struct _140cf4260_Ctx {
+    _140cf4260_Table* table;
+};
+
+// Inserts a cell's location and all parent locations into the location scatter set.
+// src: PC_PDB_2019 0x140cf4260
+uint32_t CollectLocations_140cf4260(_140cf4260_Ctx* pCtx, void* pCell) {
+    _140cf4260_Loc* pLoc = TESObjectCELL_GetLocation(pCell);
+    while (pLoc) {
+        pCtx->table->Insert(pLoc);
+        pLoc = pLoc->parent;
+    }
+    return 1;
+}
+}   // namespace f4m_140cf4260
+
+// @f4 0x140cf4400
+// <lambda_8b713c8c5b3e17a1ba1f55de1263c2c0>::operator()   bgssaveloadmanager.cpp:2244
+namespace f4m_140cf4410 {
+void BGSLocation_HandleLocationLoad(void*, void*);
+
+int lambda_8b713c8c_op_call(void* apArg1, void* apArg2)
+{
+    BGSLocation_HandleLocationLoad(apArg2, apArg2);
+    return 1;
+}
+}   // namespace f4m_140cf4410
+
+// @f4 0x140cf4420
+// <lambda_8b713c8c5b3e17a1ba1f55de1263c2c0>::<helper_func_cdecl>   bgssaveloadmanager.cpp:2248
+namespace f4m_140cf4430 {
+void BGSLocation_HandleLocationLoad();
+
+int lambda_8b713c8c()
+{
+    BGSLocation_HandleLocationLoad();
+    return 1;
+}
+}   // namespace f4m_140cf4430
+
+// @f4 0x140cf4450
+// <lambda_50a8b7ee28d5089266454c6919cbed2f>::operator()   bgssaveloadmanager.cpp:2300
+namespace f4m_140cf4460 {
+// src: PC_PDB_2019 0x140cf4460 (declaration types; members are read and written at byte offsets)
+
+uint8_t* ExtraDataList_GetPrimitive(uint8_t*);
+
+struct Flags140cf4460
+{
+    uint8_t pad0[0x20];
+    volatile uint8_t flags;
+};
+
+static inline bool TestBit140cf4460(const uint8_t& v, int n) { return ((v >> n) & 1) != 0; }
+static inline bool TestBitU140cf4460(const uint32_t& v, int n) { return ((v >> n) & 1) != 0; }
+
+uint32_t lambda_50a8b7ee_op_call(uint64_t a0, uint8_t* a1)
+{
+    uint8_t* v0;
+    uint64_t t0;
+    uint8_t* r1;
+    if (((uint64_t)a1 != (uint64_t)0)) {
+        if ((*(uint64_t*)(a1 + 0xf0) != (uint64_t)0)) {
+            bool set = (((Flags140cf4460*)((uint8_t*)*(uint64_t*)(a1 + 0xf0)))->flags & 1) != 0;
+            if (set) {
+                t0 = *(uint64_t*)(a1 + 0x100);
+                r1 = ExtraDataList_GetPrimitive((uint8_t*)t0);
+                if (((uint64_t)r1 != (uint64_t)0)) {
+                    if ((*(uint64_t*)(a1 + 0xe0) != (uint64_t)0)) {
+                        if ((*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(a1 + 0xe0) + 0x1a) == (uint8_t)0x1b)) {
+                            ((void (*)(uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(a1) + 0x420))(a1, 0);
+                            ((void (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(a1) + 0x428))(a1);
+                        }
+                    }
+                }
+            }
+        }
+        v0 = a1;
+    } else {
+        v0 = 0;
+    }
+    return 1;
+}
+}   // namespace f4m_140cf4460
+
+// @f4 0x140cf44c0
+// <lambda_50a8b7ee28d5089266454c6919cbed2f>::<helper_func_cdecl>   bgssaveloadmanager.cpp:2311
+namespace f4m_140cf44d0 {
+// src: PC_PDB_2019 0x140cf44d0 (declaration types; members are read and written at byte offsets)
+
+uint8_t* ExtraDataList_GetPrimitive(uint8_t*);
+
+struct Flags140cf44d0
+{
+    uint8_t pad0[0x20];
+    volatile uint8_t flags;
+};
+
+uint32_t lambda_50a8b7ee(uint8_t* a0)
+{
+    uint8_t* v0;
+    uint64_t t0;
+    uint8_t* r1;
+    if (((uint64_t)a0 != (uint64_t)0)) {
+        if ((*(uint64_t*)(a0 + 0xf0) != (uint64_t)0)) {
+            bool set = (((Flags140cf44d0*)((uint8_t*)*(uint64_t*)(a0 + 0xf0)))->flags & 1) != 0;
+            if (set) {
+                t0 = *(uint64_t*)(a0 + 0x100);
+                r1 = ExtraDataList_GetPrimitive((uint8_t*)t0);
+                if (((uint64_t)r1 != (uint64_t)0)) {
+                    if ((*(uint64_t*)(a0 + 0xe0) != (uint64_t)0)) {
+                        if ((*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(a0 + 0xe0) + 0x1a) == (uint8_t)0x1b)) {
+                            ((void (*)(uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(a0) + 0x420))(a0, 0);
+                            ((void (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(a0) + 0x428))(a0);
+                        }
+                    }
+                }
+            }
+        }
+        v0 = a0;
+    } else {
+        v0 = 0;
+    }
+    return 1;
+}
+}   // namespace f4m_140cf44d0
+
+// @f4 0x140cf48a0
+// SaveFileSort   bgssaveloadmanager.cpp:3312
+namespace f4m_140cf48b0 {
+struct TimeHolder {
+    uint8_t unknown000[0x50];
+    FILETIME time;
+};
+
+int SaveFileSort_f(TimeHolder* object, TimeHolder* other)
+{
+    FILETIME firstTime = object->time;
+    FILETIME secondTime = other->time;
+    return CompareFileTime(&firstTime, &secondTime);
+}
+}   // namespace f4m_140cf48b0
+
+// @f4 0x140cf48f0
+// <lambda_269d1226008341403779dd409b7ddeb3>::operator()   bsqueuedresourcecollection.h:216
+namespace f4m_140cf4900 {
+// Object whose first word keys the handle it owns.
+struct HandleOwner
+{
+    uint32_t key;   // +0x00
+};
+
+// Opaque entry of the global handle store.
+struct HandleEntry;
+
+// The store keeps its entry table 0x200 bytes into the global object.
+extern HandleEntry* DAT_1438ccfd8;
+
+void BSResource_Streamer_RescheduleEntry_2(void* table, void* entry, uint32_t key);
+
+// Drops the handle held through the pointer to pointer when it is set.
+bool lambda_269d1226_op_call(HandleOwner* owner, void** handle)
+{
+    void* entry = *handle;
+    if (entry)
+    {
+        BSResource_Streamer_RescheduleEntry_2((char*)DAT_1438ccfd8 + 0x200, entry, owner->key);
+    }
+    return false;
+}
+}   // namespace f4m_140cf4900
+
+// @f4 0x140cf4970
+// <lambda_18ce1de4108a79b32f8b673683674067>::operator()   bsqueuedresourcecollection.h:216
+namespace f4m_140cf4980 {
+extern unsigned char* DAT_1438ccfd0;
+void BSResource_Streamer_RescheduleEntry_3(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_18ce1de4_op_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd0 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace f4m_140cf4980
+
+// @f4 0x140cf49f0
+// <lambda_6c3b4e247688134d54239fba983ff952>::operator()   bsqueuedresourcecollection.h:216
+namespace f4m_140cf4a00 {
+extern unsigned char* DAT_1458cd0a0;
+void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_6c3b4e24_op_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace f4m_140cf4a00
+
+// @f4 0x140cf4a70
+// <lambda_c19700c39c683d57389087b81e33283c>::operator()   bsqueuedresourcecollection.h:216
+namespace f4m_140cf4a80 {
+extern unsigned char* DAT_1458d0800;
+void BSResource_Streamer_RescheduleEntry_4(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_c19700c3_op_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_4(DAT_1458d0800 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace f4m_140cf4a80
+
+// @f4 0x140cf4af0
+// <lambda_1eb61cc686ee6d28bca7fcb0aa84c3cb>::operator()   bsqueuedresourcecollection.h:216
+namespace f4m_140cf4b00 {
+extern unsigned char* DAT_1458cf070;
+void BSResource_Streamer_RescheduleEntry_5(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_1eb61cc6_op_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_5(DAT_1458cf070 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace f4m_140cf4b00
+
+// @f4 0x140cf4b80
+// <lambda_e17b60065b279963e3c7e3a5049bf415>::operator()   bsqueuedresourcecollection.h:251
+namespace f4m_140cf4b90 {
+// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
+extern unsigned char* DAT_1438ccfd8;
+extern void BSResource_EntryDB_Force(void* database, void** handle);
+
+bool lambda_e17b6006_op_call(void*, void** handle)
+{
+    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
+    return true;
+}
+}   // namespace f4m_140cf4b90
+
+// @f4 0x140cf4ba0
+// <lambda_e17b60065b279963e3c7e3a5049bf415>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
+namespace f4m_140cf4bb0 {
+extern void* DAT_1438ccfd8;
+void BSResource_EntryDB_Force(void* apManager, void* apArg);
+
+bool lambda_e17b6006(void* apArg)
+{
+	BSResource_EntryDB_Force(DAT_1438ccfd8, apArg);
+	return true;
+}
+}   // namespace f4m_140cf4bb0
+
+// @f4 0x140cf4bf0
+// <lambda_9f01363e357c3a3d0c66b019f4e10161>::operator()   bsqueuedresourcecollection.h:251
+namespace f4m_140cf4c00 {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* DAT_1438ccfd0;
+
+void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_9f01363e_op_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(DAT_1438ccfd0);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace f4m_140cf4c00
+
+// @f4 0x140cf4c40
+// <lambda_9f01363e357c3a3d0c66b019f4e10161>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
+namespace f4m_140cf4c50 {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* DAT_1438ccfd0;
+
+void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_9f01363e(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(DAT_1438ccfd0);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace f4m_140cf4c50
+
+// @f4 0x140cf4ca0
+// <lambda_8a94cc1355f19fec1fc8dc0b3dd54df7>::operator()   bsqueuedresourcecollection.h:251
+namespace f4m_140cf4cb0 {
+// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
+struct Entry140cf4cb0 {
+    char pad00[0xc];
+    volatile uint32_t flags;  // 0C
+};
+
+struct EntryManager140cf4cb0 {
+    char pad000[0x100];
+    char pending[1];  // 100
+};
+
+extern EntryManager140cf4cb0* DAT_1458cd0a0;
+// Queue an entry on the manager's pending list.
+void BSResource_EntryDBBase_ForceLoadEntry(void* list, Entry140cf4cb0* entry);
+
+// Visitor: queue entries in state 1 or 2; always continue.
+bool lambda_8a94cc13_op_call(void* context, Entry140cf4cb0** item)
+{
+    EntryManager140cf4cb0* manager = DAT_1458cd0a0;
+    Entry140cf4cb0* entry = *item;
+    uint32_t state = entry->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000)
+    {
+        BSResource_EntryDBBase_ForceLoadEntry(manager->pending, entry);
+        entry->flags;
+    }
+    return true;
+}
+}   // namespace f4m_140cf4cb0
+
+// @f4 0x140cf4cf0
+// <lambda_8a94cc1355f19fec1fc8dc0b3dd54df7>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
+namespace f4m_140cf4d00 {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* DAT_1458cd0a0;
+
+void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_8a94cc13(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(DAT_1458cd0a0);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace f4m_140cf4d00
+
+// @f4 0x140cf4d50
+// <lambda_8a01280be056f0402047f34426071cb8>::operator()   bsqueuedresourcecollection.h:251
+namespace f4m_140cf4d60 {
+// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
+extern unsigned char* DAT_1458d0800;
+extern void BSResource_EntryDB_Force_2(void* database, void** handle);
+
+bool lambda_8a01280b_op_call(void*, void** handle)
+{
+    BSResource_EntryDB_Force_2(DAT_1458d0800, handle);
+    return true;
+}
+}   // namespace f4m_140cf4d60
+
+// @f4 0x140cf4d70
+// <lambda_8a01280be056f0402047f34426071cb8>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
+namespace f4m_140cf4d80 {
+extern void* DAT_1458d0800;
+void BSResource_EntryDB_Force_2(void* apManager, void* apArg);
+
+bool lambda_8a01280b(void* apArg)
+{
+	BSResource_EntryDB_Force_2(DAT_1458d0800, apArg);
+	return true;
+}
+}   // namespace f4m_140cf4d80
+
+// @f4 0x140cf4da0
+// <lambda_7ea7db858f7235967d39317f9c06f551>::operator()   bsqueuedresourcecollection.h:251
+namespace f4m_140cf4db0 {
+// The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
+extern unsigned char* DAT_1458cf070;
+extern void BSResource_EntryDB_Force_3(void* database, void** handle);
+
+bool lambda_7ea7db85_op_call(void*, void** handle)
+{
+    BSResource_EntryDB_Force_3(DAT_1458cf070, handle);
+    return true;
+}
+}   // namespace f4m_140cf4db0
+
+// @f4 0x140cf4dc0
+// <lambda_7ea7db858f7235967d39317f9c06f551>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
+namespace f4m_140cf4dd0 {
+extern void* DAT_1458cf070;
+void BSResource_EntryDB_Force_3(void* apManager, void* apArg);
+
+bool lambda_7ea7db85(void* apArg)
+{
+	BSResource_EntryDB_Force_3(DAT_1458cf070, apArg);
+	return true;
+}
+}   // namespace f4m_140cf4dd0
+
+// @f4 0x140cf4fd0
+// BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64,BSFixedString,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned __int64>,BSTScatterTableHeapAllocator<BSTScatterTab   bstscattertable.h:606
+namespace f4m_140cf4fe0 {
+extern void* BSFixedString_op_assign(void* dst, const void* src);
+extern void BSFixedString_dtor(void* str);
+
+struct FixedStr_140cf4fe0 {
+    uint64_t data;
+    __forceinline FixedStr_140cf4fe0& operator=(const FixedStr_140cf4fe0& o) {
+        BSFixedString_op_assign(this, &o);
+        return *this;
+    }
+    __forceinline ~FixedStr_140cf4fe0() {
+        BSFixedString_dtor(this);
+    }
+};
+
+struct ScatterEntry_140cf4fe0 {
+    uint64_t key;
+    FixedStr_140cf4fe0 value;
+    ScatterEntry_140cf4fe0* next;
+
+    __forceinline ~ScatterEntry_140cf4fe0() {
+        next = 0;
+    }
+};
+
+struct ExtractFunctor_140cf4fe0 {
+    FixedStr_140cf4fe0* outValue;
+};
+
+struct ScatterTable_140cf4fe0 {
+    uint32_t flagsOrReserved;
+    uint32_t capacity;
+    uint32_t freeCount;
+    uint32_t lastFreeIndex;
+    ScatterEntry_140cf4fe0* sentinel;
+
+    bool ConditionalRemoveAt(ScatterEntry_140cf4fe0* entries, uint32_t hash, const uint64_t* key, ExtractFunctor_140cf4fe0* pred);
+};
+
+// src: PC_PDB_2019 0x140cf4fe0
+bool ScatterTable_140cf4fe0::ConditionalRemoveAt(ScatterEntry_140cf4fe0* entries, uint32_t hash, const uint64_t* key, ExtractFunctor_140cf4fe0* pred) {
+    bool removed = false;
+    if (entries) {
+        ScatterEntry_140cf4fe0* cur = &entries[hash & (capacity - 1)];
+        if (cur->next) {
+            ScatterEntry_140cf4fe0* prev = 0;
+            do {
+                if (cur->key == *key) {
+                    *pred->outValue = cur->value;
+                    ScatterEntry_140cf4fe0* next = cur->next;
+                    removed = true;
+                    if (next == sentinel) {
+                        if (prev) {
+                            prev->next = sentinel;
+                        }
+                        cur->~ScatterEntry_140cf4fe0();
+                    } else {
+                        cur->~ScatterEntry_140cf4fe0();
+                        memcpy_s(cur, sizeof(ScatterEntry_140cf4fe0), next, sizeof(ScatterEntry_140cf4fe0));
+                        next->next = 0;
+                    }
+                    ++freeCount;
+                } else {
+                    prev = cur;
+                    cur = cur->next;
+                }
+            } while (!removed && cur != sentinel);
+        }
+    }
+    return removed;
+}
+}   // namespace f4m_140cf4fe0
+
+// @f4 0x140cf5110
+// BSTArray<BSStringT<char,-1,DynamicMemoryManagementPol>,BSScrapArrayAllocator>::ConstructItems<BSStringT<char,-1,DynamicMemoryManagementPol> const &>   bstarray.inl:1352
+namespace f4m_140cf5120 {
+template<class Char, int MaxLength> class DynamicMemoryManagementPol {};
+
+template<class Char, int MaxLength, template<class, int> class Policy>
+class BSStringT : public Policy<Char, MaxLength> {
+    Char* pString;
+    unsigned short sLen, sMaxLen;
+    void BSStringT_Set(const Char*, unsigned) throw();
+public:
+    BSStringT(const BSStringT& other) : pString(0), sLen(0), sMaxLen(0) {
+        BSStringT_Set(other.pString ? other.pString : "", 0);
+    }
+};
+
+typedef BSStringT<char, -1, DynamicMemoryManagementPol> String;
+
+class ScrapHeap;
+template<class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+    template<class P> void ConstructItems(unsigned aiStartIndex, unsigned aiCount, P aP0);
+};
+
+template<> template<>
+// src: PC_PDB_2019 0x140cf5120
+void BSTArray<String, BSScrapArrayAllocator>::ConstructItems<const String&>(
+    unsigned aiStartIndex, unsigned aiCount, const String& aP0)
+{
+    String* next = static_cast<String*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++next)
+        new (next) String(aP0);
+}
+}   // namespace f4m_140cf5120
+
+// @f4 0x140cf53b0
+// BSTSetBase<BSTSetTraits<BGSLocation *,BSTScatterTableDefaultHashPolicy,BSTScatterTableHeapAllocator> >::ForEach<<lambda_8b713c8c5b3e17a1ba1f55de1263c2c0> >   bstset.h:102
+namespace f4m_140cf53c0 {
+// addr: 0x140cf53c0
+// src: reasoned from PC_PDB_2019 0x140cf53c0
+
+struct TESForm_140cf53c0 { unsigned char pad[0x20]; };
+struct BGSLocation : TESForm_140cf53c0 { void HandleLocationLoad(); };
+struct Entry_140cf53c0 { BGSLocation* key; void* marker; };
+
+struct Table_140cf53c0 {
+    unsigned char pad0[0xc];
+    unsigned int  count;
+    unsigned char pad1[0x18];
+    Entry_140cf53c0*        data;
+};
+
+static inline bool IsSlotUnused_140cf53c0(const Entry_140cf53c0* cur, const Entry_140cf53c0* end)
+{
+    return cur < end && cur->marker == 0;
+}
+
+extern "C" void BSTSetBase_ForEach(Table_140cf53c0* self)  // src: PC_PDB_2019 0x140cf53c0
+{
+    Entry_140cf53c0* last = 0;
+    Entry_140cf53c0* cur = 0;
+    Entry_140cf53c0* end = 0;
+    if (self->data) {
+        end = self->data + self->count;
+        cur = self->data;
+        while (IsSlotUnused_140cf53c0(cur, end))
+            ++cur;
+    }
+    if (self->data)
+        last = self->data + self->count;
+    while (cur != last)
+    {
+        cur->key->HandleLocationLoad();
+        do {
+            ++cur;
+        } while (cur < end && cur->marker == 0);
+    }
+}
+}   // namespace f4m_140cf53c0
+
+// @f4 0x140cf5440
+// GridCellArray::ForEachAttachedCell<ForEachReferenceFunc<<lambda_50a8b7ee28d5089266454c6919cbed2f> > >   gridcell.h:118
+namespace f4m_140cf5450 {
+struct GridEntry_140cf5450
+{
+    void* vtable_00;
+    void* field_08;
+    void* field_10;
+    void* field_18;
+    void* field_20;
+    void* field_28;
+    void* field_30;
+    void* field_38;
+    unsigned int field_40;
+    unsigned char kind_44;
+};
+
+struct Grid
+{
+    void* field_00;
+    void* field_08;
+    unsigned int size_10;
+};
+
+GridEntry_140cf5450** GridCellArray_Get(Grid* grid, unsigned int x, unsigned int y);
+int TESObjectCELL_ForEachReference(GridEntry_140cf5450* entry, void* target);
+
+int GridCellArray_ForEachAttachedCell(Grid* grid, void** target, GridEntry_140cf5450* only)
+{
+    int ok = 1;
+    for (unsigned int x = 0; x < grid->size_10 && ok == 1; ++x)
+    {
+        for (unsigned int y = 0; y < grid->size_10 && ok == 1; ++y)
+        {
+            GridEntry_140cf5450* entry = *GridCellArray_Get(grid, x, y);
+            if (entry && entry->kind_44 == 8)
+            {
+                if (only)
+                {
+                    if (only != entry)
+                        continue;
+                    only = 0;
+                }
+                ok = TESObjectCELL_ForEachReference(entry, *target);
+            }
+        }
+    }
+    return ok;
+}
+}   // namespace f4m_140cf5450
+
+// @f4 0x140cf54f0
+// GridCellArray::ForEachAttachedCell<<lambda_79152dff92d83bd2bc7c7443a6375782> >   gridcell.h:118
+namespace f4m_140cf5500 {
+// GridCellArray_ForEachAttachedCell_2: walks every cell of a square grid, column by column, and hands each occupant of kind 8 to lambda_79152dff_op_call
+// with the visitor, as long as it answers 1. When a start occupant is given, the walk begins at it (the occupants
+// before it are passed over). Returns the last answer, 1 when the grid is empty. The grid, its occupants and the
+// visitor are private stand-ins in own words.
+
+struct Occupant
+{
+    uint8_t unknown000[0x44];
+    uint8_t kind;
+};
+
+struct Grid
+{
+    uint8_t unknown000[0x10];
+    uint32_t dimension;
+};
+
+class Visitor;
+
+Occupant** GridCellArray_Get(Grid* grid, uint32_t column, uint32_t row);
+uint32_t lambda_79152dff_op_call(Visitor* visitor, Occupant* occupant);
+
+uint32_t GridCellArray_ForEachAttachedCell_2(Grid* grid, Visitor* visitor, Occupant* start)
+{
+    uint32_t result = 1;
+    for (uint32_t column = 0; column < grid->dimension && result == 1; ++column)
+    {
+        for (uint32_t row = 0; row < grid->dimension && result == 1; ++row)
+        {
+            Occupant* occupant = *GridCellArray_Get(grid, column, row);
+            if (occupant && occupant->kind == 8)
+            {
+                if (start)
+                {
+                    if (start != occupant)
+                        continue;
+                    start = 0;
+                }
+                result = lambda_79152dff_op_call(visitor, occupant);
+            }
+        }
+    }
+    return result;
+}
+}   // namespace f4m_140cf5500
+
+// @f4 0x140cf55a0
+// TESContainer::ForEachContainerObject<<lambda_18238e6a86b4ea5a5e660269cf52be7b> >   tescontainer.h:183
+namespace f4m_140cf55b0 {
+struct Inner {
+    uint8_t field_00[0x20];
+    uint32_t limit;
+};
+
+struct Target {
+    void* field_00;
+    Inner* inner;
+};
+
+struct Record {
+    uint32_t count;
+    uint32_t field_04;
+    void* source;
+};
+
+struct RecordList {
+    uint64_t field_00;
+    Record** data;
+    uint32_t size;
+};
+
+struct Holder {
+    Target* target;
+    void* owner;
+};
+
+uint32_t TESObjectREFR_FindRefFunctor_op_call(void* owner, Target* target);
+
+// Applies one record to the holder's target; a missing record succeeds.
+inline uint32_t ApplyRecord(Record* record, Holder* holder)
+{
+    uint32_t result = 1;
+    if (record) {
+        Target* target = holder->target;
+        uint32_t count = record->count;
+        target->field_00 = record->source;
+        if (target->inner)
+            target->inner->limit = count < 1 ? 1 : count;
+        result = TESObjectREFR_FindRefFunctor_op_call(holder->owner, holder->target);
+    }
+    return result;
+}
+// Applies each record in the list to the holder's target until one step returns something other than 1.
+uint32_t TESContainer_ForEachContainerObject(RecordList* list, Holder* holder)
+{
+    uint32_t result = 1;
+    for (uint32_t index = 0; index < list->size; ++index) {
+        result = ApplyRecord(list->data[index], holder);
+        if (result != 1)
+            index = list->size;
+    }
+    return result;
+}
+}   // namespace f4m_140cf55b0
+
+// @f4 0x140cf5630
+// BSTScatterTableBase<BSTScatterTableTraits<BGSLocation *,BGSLocation *,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<BGSLocation *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation   bstscattertable.h:1505
+namespace f4m_140cf5640 {
+extern "C" void BGSLocation_HandleLocationLoad(uint64_t key);
+struct _140cf5640_Entry {
+    uint64_t key;
+    _140cf5640_Entry* next;
+};
+
+struct _140cf5640_Iter {
+    _140cf5640_Entry* cur;
+    _140cf5640_Entry* end;
+
+    _140cf5640_Iter(_140cf5640_Entry* entries, uint32_t cap) : cur(0), end(0) {
+        if (entries) {
+            cur = entries;
+            end = entries + cap;
+            bool go = true;
+            while (go) {
+                if (cur >= end || cur->next) {
+                    go = false;
+                } else {
+                    ++cur;
+                }
+            }
+        }
+    }
+
+    void Advance() {
+        do {
+            ++cur;
+        } while (cur < end && !cur->next);
+    }
+};
+
+struct _140cf5640_Table {
+    uint32_t pad0;
+    uint32_t cap;
+    uint8_t pad1[0x18];
+    _140cf5640_Entry* entries;
+
+    _140cf5640_Iter Begin() const {
+        return _140cf5640_Iter(entries, cap);
+    }
+
+    _140cf5640_Entry* End() const {
+        return entries ? entries + cap : 0;
+    }
+};
+
+// Iterates occupied hash-table entries and invokes the entry callback.
+// src: PC_PDB_2019 0x140cf5640
+void _140cf5640_TraverseEntries(_140cf5640_Table* table) {
+    _140cf5640_Iter it = table->Begin();
+    _140cf5640_Entry* end = table->End();
+    while (it.cur != end) {
+        BGSLocation_HandleLocationLoad(it.cur->key);
+        it.Advance();
+    }
+}
+}   // namespace f4m_140cf5640
+
+// @f4 0x140cf56c0
+// TES::ForEachLoadedCell<ForEachReferenceFunc<<lambda_50a8b7ee28d5089266454c6919cbed2f> > >   tes.h:522
+namespace f4m_140cf56d0 {
+// addr: 0x14053fd70
+// src: Fallout4 PC_PDB_2019 0x14053fd70 TES::ForEachLoadedCell
+
+struct TESObjectCELL_14053fd70 {
+    char pad[0x44];
+    unsigned char cCellState;
+};
+
+struct ForEachReferenceFunc_14053fd70 {
+    void* pLambda;
+};
+
+struct TES_14053fd70 {
+    char pad[0x18];
+    void* pGridCells;
+};
+
+extern "C" void* tes_f;
+extern "C" int GridCellArray_ForEachAttachedCell(void* apGrid, ForEachReferenceFunc_14053fd70& arFunc);
+extern "C" TESObjectCELL_14053fd70* TES_GetSkyCell(const TES_14053fd70* apTES);
+extern "C" int TESObjectCELL_ForEachReference(TESObjectCELL_14053fd70* apCell, ForEachReferenceFunc_14053fd70 aFunc);
+
+int TES_ForEachLoadedCell(TES_14053fd70* self, ForEachReferenceFunc_14053fd70& arFunc) {
+    int iResult;
+    TESObjectCELL_14053fd70* pInterior = *(TESObjectCELL_14053fd70**)((char*)tes_f + 0x58);
+    if (pInterior) {
+        iResult = TESObjectCELL_ForEachReference(pInterior, arFunc);
+    } else {
+        iResult = GridCellArray_ForEachAttachedCell(self->pGridCells, arFunc);
+        if (iResult == 1) {
+            TESObjectCELL_14053fd70* pSky = TES_GetSkyCell(self);
+            if (pSky && pSky->cCellState == 8)
+                iResult = TESObjectCELL_ForEachReference(pSky, arFunc);
+        }
+    }
+    return iResult;
+}
+}   // namespace f4m_140cf56d0
+
+// @f4 0x140cf5750
+// TES::ForEachLoadedCell<<lambda_79152dff92d83bd2bc7c7443a6375782> >   tes.h:522
+namespace f4m_140cf5760 {
+// addr: 0x140cf5760
+
+namespace BSContainer
+{
+enum ForEachResult_140cf5760 { kStop = 0, kContinue = 1 };
+}
+
+struct LoadedCellLambda_140cf5760
+{
+    char data[8];
+};
+
+class TESObjectCELL_140cf5760
+{
+public:
+    char pad00[0x44];
+    uint8_t cCellState;
+    bool IsAttached() const { return cCellState == 8; }
+};
+
+class GridCellArray_140cf5760;
+BSContainer::ForEachResult_140cf5760 GridCellArray_ForEachAttachedCell_2(GridCellArray_140cf5760* apGrid, const LoadedCellLambda_140cf5760& arFunc);   // GridCellArray::ForEachAttachedCell
+BSContainer::ForEachResult_140cf5760 lambda_79152dff_op_call(const LoadedCellLambda_140cf5760& arFunc, TESObjectCELL_140cf5760* apCell);   // lambda operator()
+
+class TES_140cf5760
+{
+public:
+    BSContainer::ForEachResult_140cf5760 TES_ForEachLoadedCell_2(const LoadedCellLambda_140cf5760& arFunc, TESObjectCELL_140cf5760* apStartCell) const;
+
+    char pad00[0x18];
+    GridCellArray_140cf5760* pGridCellA;
+    char pad20[0x58 - 0x20];
+    TESObjectCELL_140cf5760* pInteriorCell;
+};
+
+extern TES_140cf5760* tes_f;
+TESObjectCELL_140cf5760* TES_GetSkyCell(const TES_140cf5760* apTES);   // TES::GetSkyCell
+
+// src: public PC_PDB_2019 0x140cf5760 TES::ForEachLoadedCell
+BSContainer::ForEachResult_140cf5760 TES_140cf5760::TES_ForEachLoadedCell_2(const LoadedCellLambda_140cf5760& arFunc, TESObjectCELL_140cf5760* apStartCell) const
+{
+    BSContainer::ForEachResult_140cf5760 result;
+    TESObjectCELL_140cf5760* cell = tes_f->pInteriorCell;
+    if (cell)
+        result = lambda_79152dff_op_call(arFunc, cell);
+    else
+    {
+        result = GridCellArray_ForEachAttachedCell_2(pGridCellA, arFunc);
+        if (result == BSContainer::kContinue)
+        {
+            cell = TES_GetSkyCell(this);
+            if (cell && cell->IsAttached())
+                result = lambda_79152dff_op_call(arFunc, cell);
+        }
+    }
+    return result;
+}
+}   // namespace f4m_140cf5760
+
+// @f4 0x140cf57e0
+// TES::ForEachLoadedReference<<lambda_50a8b7ee28d5089266454c6919cbed2f> >   tes.h:728
+namespace f4m_140cf57f0 {
+struct GridDistantArray;
+struct NiNode;
+struct NiDirectionalLight;
+struct NiFogProperty;
+class lambda_50a8b7ee28d5089266454c6919cbed2f;
+typedef lambda_50a8b7ee28d5089266454c6919cbed2f LoadedRefFunc;
+namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+using BSContainer::ForEachResult;
+template<class F> struct ForEachReferenceFunc {
+    const F& arFunc;
+    ForEachReferenceFunc(const F& f) : arFunc(f) {}
+};
+class TESObjectCELL;
+class GridCellArray {
+public:
+    ForEachResult GridCellArray_ForEachAttachedCell(const ForEachReferenceFunc<LoadedRefFunc>& func);
+};
+
+struct TESFullName {
+    virtual ~TESFullName();
+    const char* cFullName;
+};
+
+class TESObjectCELL : public TESForm, public TESFullName {
+public:
+    BSSpinLock GrassCreateLock;
+    BSSpinLock GrassTaskLock;
+    unsigned short sCellFlags;
+    unsigned short sCellGameFlags;
+    unsigned char cCellState;
+    ForEachResult TESObjectCELL_ForEachReference(const lambda_50a8b7ee28d5089266454c6919cbed2f& func);
+};
+
+namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
+class PositionPlayerEvent;
+template<class Event> class BSTEventSink { public: virtual ~BSTEventSink(); };
+
+class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>, public BSTEventSink<PositionPlayerEvent> {
+public:
+    GridDistantArray* pGridDistantA;
+    GridCellArray* pGridCellA;
+    NiNode* pObjRoot;
+    NiNode* pLODLandRoot;
+    NiNode* pObjLODWaterRoot;
+    NiDirectionalLight* pObjLight;
+    NiFogProperty* pObjFog;
+    int iCurrentGridX;
+    int iCurrentGridY;
+    int iCurrentQueuedX;
+    int iCurrentQueuedY;
+    TESObjectCELL* pInteriorCell;
+
+    TESObjectCELL* GetSkyCell() const;
+    template<class F> ForEachResult ForEachLoadedReference(const F& arFunc, TESObjectCELL* apStartCell) const;
+};
+
+extern TES* tes_f;
+
+// src: PC_PDB_2019 0x140cf57f0
+template<> ForEachResult TES::ForEachLoadedReference(const LoadedRefFunc& arFunc, TESObjectCELL* apStartCell) const
+{
+    ForEachResult result;
+    TESObjectCELL* interior = tes_f->pInteriorCell;
+    {
+        ForEachReferenceFunc<LoadedRefFunc> func(arFunc);
+        if (interior)
+            goto visitInterior;
+        result = pGridCellA->GridCellArray_ForEachAttachedCell(func);
+    }
+    if (result == BSContainer::kContinue) {
+        TESObjectCELL* sky = GetSkyCell();
+        if (sky && sky->cCellState == 8)
+            result = sky->TESObjectCELL_ForEachReference(arFunc);
+    }
+    goto done;
+
+visitInterior:
+    result = interior->TESObjectCELL_ForEachReference(arFunc);
+done:
+    return result;
+}
+}   // namespace f4m_140cf57f0
+
+// @f4 0x140cf5960
+// BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64,BSFixedString,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned __int64>,BSTScatterTableHeapAllocator<BSTScatterTab   bstscattertable.h:342
+namespace f4m_140cf5970 {
+struct HashEntry
+{
+    unsigned long long key;     // 00
+    unsigned long long value;   // 08
+    HashEntry* next;            // 10
+};
+
+struct HashTableHeader_140cf5970
+{
+    unsigned int pad00;         // 00
+    unsigned int capacity;      // 04
+    unsigned long long pad08;   // 08
+    HashEntry* sentinel;        // 10
+};
+
+bool BSTScatterTableKernel_GetAt(HashTableHeader_140cf5970* table, HashEntry* entries, unsigned int hash, const unsigned long long* key)
+{
+    HashEntry* found = 0;
+    if (entries) {
+        HashEntry* entry = &entries[hash & (table->capacity - 1)];
+        if (entry && entry->next) {
+            do {
+                if (entry->key == *key) {
+                    found = entry;
+                    break;
+                }
+                entry = entry->next;
+                if (!entry) {
+                    break;
+                }
+            } while (entry != table->sentinel);
+        }
+    }
+    return found ? true : false;
+}
+}   // namespace f4m_140cf5970
+
+// @f4 0x140cf5ab0
+// BSTScatterTableBase<BSTScatterTableTraits<BGSLocation *,BGSLocation *,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<BGSLocation *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation   bstscattertable.h:962
+namespace f4m_140cf5ac0 {
+struct Entry {
+    void* field_00;
+    void* payload;
+};
+
+struct EntryTable {
+    uint32_t field_00;
+    uint32_t count;
+    uint32_t field_08;
+    uint32_t field_0c;
+    uint64_t field_10;
+    uint64_t field_18;
+    Entry* entries;
+};
+
+extern uint32_t DAT_1438cce00;
+extern char DAT_1438cc980;
+void MemoryManager_UpdateInitState(void* heap, void* state);
+void MemoryManager_Deallocate(void* heap, void* memory, int flags);
+
+// Runs a callback on every occupied entry, clears it, and optionally frees the storage.
+void BSTScatterTableBase_KillTable(EntryTable* table, void (*callback)(Entry*, Entry*), bool freeStorage)
+{
+    Entry* entry = table->entries;
+    if (entry) {
+        uint32_t remaining = table->count;
+        if (remaining != 0) {
+            do {
+                --remaining;
+                if (entry->payload) {
+                    callback(entry, entry);
+                    entry->payload = 0;
+                }
+                ++entry;
+            } while (remaining != 0);
+        }
+        if (freeStorage) {
+            void* memory = table->entries;
+            if (DAT_1438cce00 != 2)
+                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+            MemoryManager_Deallocate(&DAT_1438cc980, memory, 0);
+            table->count = 0;
+            table->entries = 0;
+        }
+    } else {
+        table->count = 0;
+    }
+    table->field_08 = table->count;
+    table->field_0c = table->count;
+}
+}   // namespace f4m_140cf5ac0
+
+// @f4 0x140cf5c60
+// BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64,NiPointer<CombatObjectBase>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned __int64>,BSTScatterTableHeapAllocator<B   bstscattertable.h:962
+namespace f4m_140cf5c70 {
+extern MemoryManager DAT_1438cc980;  // the memory manager
+extern int DAT_1438cce00;            // its initialisation state (2 once set up)
+void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
+
+// The memory manager, set up on first use.
+inline MemoryManager& GetMemoryManager_140cf5c70()
+{
+	if (DAT_1438cce00 != 2)
+		MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+	return DAT_1438cc980;
+}
+
+// A reference-counted object (count at +8) that deletes itself through its second virtual.
+class RefObject_140cf5c70
+{
+public:
+	virtual ~RefObject_140cf5c70();
+	virtual void DeleteThis();
+
+	long DecRefCount()
+	{
+		long count = _InterlockedDecrement(&m_refCount);
+		if (count == 0)
+			DeleteThis();
+		return count;
+	}
+
+	volatile long m_refCount;  // 08
+};
+
+// A counted pointer that releases its object when destroyed.
+struct RefPointer_140cf5c70
+{
+	RefObject_140cf5c70* m_object;
+
+	~RefPointer_140cf5c70()
+	{
+		if (m_object)
+			m_object->DecRefCount();
+	}
+};
+
+// One entry of the hash map: key, counted value, next entry in its chain (null when the slot is free).
+struct HashMapEntry_140cf5c70
+{
+	void* m_key;                        // 00
+	RefPointer_140cf5c70 m_value;       // 08
+	HashMapEntry_140cf5c70* m_next;     // 10
+};
+
+// A hash map of counted values whose entries come from the memory manager.
+struct HashMap_140cf5c70
+{
+	uint32_t m_unk00;                   // 00
+	uint32_t m_capacity;                // 04
+	uint32_t m_free;                    // 08
+	uint32_t m_good;                    // 0C
+	const void* m_sentinel;             // 10
+	void* m_allocator;                  // 18
+	HashMapEntry_140cf5c70* m_entries;  // 20
+
+	void BSTScatterTableBase_KillTable_3(void (*a_visit)(HashMapEntry_140cf5c70*, RefPointer_140cf5c70*), bool a_freeEntries);
+};
+
+// Empties the map: every used entry is handed to a_visit, unlinked and its value released; with a_freeEntries the
+// entry array goes back to the memory manager and the capacity becomes zero. The free and good counts are reset.
+void HashMap_140cf5c70::BSTScatterTableBase_KillTable_3(void (*a_visit)(HashMapEntry_140cf5c70*, RefPointer_140cf5c70*), bool a_freeEntries)
+{
+	if (m_entries)
+	{
+		HashMapEntry_140cf5c70* entry = m_entries;
+		for (uint32_t count = m_capacity; count; ++entry)
+		{
+			--count;
+			if (entry->m_next)
+			{
+				a_visit(entry, &entry->m_value);
+				RefObject_140cf5c70* object = entry->m_value.m_object;
+				entry->m_next = 0;
+				if (object)
+					object->DecRefCount();
+			}
+		}
+		if (a_freeEntries)
+		{
+			HashMapEntry_140cf5c70* entries = m_entries;
+			GetMemoryManager_140cf5c70().Deallocate(entries, false);
+			m_capacity = 0;
+			m_entries = 0;
+		}
+	}
+	else
+		m_capacity = 0;
+	m_free = m_capacity;
+	m_good = m_capacity;
+}
+}   // namespace f4m_140cf5c70
+
+// @f4 0x140cf5d30
+// BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64,BSFixedString,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned __int64>,BSTScatterTableHeapAllocator<BSTScatterTable   bstscattertable.h:962
+namespace f4m_140cf5d40 {
+// The engine's fixed string; the table destructs one per cleared entry.
+// src: RTTI/symbol (??1BSFixedString@@QEAA@XZ)
+class BSFixedString {
+public:
+    ~BSFixedString();
+};
+
+extern "C" MemoryManager DAT_1438cc980;
+extern "C" uint32_t DAT_1438cce00;
+extern "C" void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
+
+// One table entry: the entry's key/name string and the value handle.
+// src: reasoned name (0x18-byte element cleared here)
+struct ScriptTableEntry {
+    uint32_t field00;      // 0x00
+    uint32_t pad04;        // 0x04
+    BSFixedString name;    // 0x08
+    void* value;           // 0x10
+};
+
+// The table: the live count, the two counters kept in step with it, and the
+// block of 0x18-byte entries.  src: reasoned name (call site; fields +4/+8/+0xC
+// and +0x20)
+struct ScriptTable {
+    uint32_t field00;      // 0x00
+    uint32_t count;        // 0x04
+    uint32_t size;         // 0x08
+    uint32_t capacity;     // 0x0C
+    uint8_t pad10[0x10];   // 0x10
+    ScriptTableEntry* data;  // 0x20
+};
+
+// Clears every entry, calling the caller's function for each live one, and
+// optionally releases the entry block.  src: reasoned name (table clear)
+uint32_t ScriptTable_Clear(ScriptTable* self,
+                           void (*callback)(ScriptTableEntry*, BSFixedString*),
+                           bool freeMemory)
+{
+    ScriptTableEntry* entry = self->data;
+    if (entry) {
+        uint32_t remaining = self->count;
+        while (remaining--) {
+            if (entry->value) {
+                callback(entry, &entry->name);
+                entry->value = 0;
+                entry->name.~BSFixedString();
+            }
+            ++entry;
+        }
+
+        if (freeMemory) {
+            ScriptTableEntry* block = self->data;
+            if (DAT_1438cce00 != 2)
+                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+            DAT_1438cc980.Deallocate(block, false);
+            self->count = 0;
+            self->data = 0;
+        }
+    } else {
+        self->count = 0;
+    }
+
+    self->size = self->count;
+    self->capacity = self->count;
+    return self->count;
+}
+}   // namespace f4m_140cf5d40
+
+// @f4 0x140cf6160
+// BSTScatterTableKernel<BSTScatterTableTraits<BGSLocation *,BGSLocation *,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<BGSLocation *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocati   bstscattertable.h:438
+namespace f4m_140cf6170 {
+struct ScatterEntry_140cf6170 {
+    uint64_t key;
+    ScatterEntry_140cf6170* next;
+
+    ScatterEntry_140cf6170(const uint64_t& newKey, ScatterEntry_140cf6170* nextEntry)
+        : key(newKey), next(nextEntry) {}
+};
+
+struct ScatterTable_140cf6170;
+extern ScatterEntry_140cf6170* BSTScatterTableKernel_GetNewEntry_2(ScatterTable_140cf6170* table, ScatterEntry_140cf6170* entries);
+extern void BSCRC32_GenerateCRC(uint32_t* outHash, uint64_t key, uint32_t seed);
+
+struct ScatterTable_140cf6170 {
+    uint32_t flagsOrReserved;
+    uint32_t capacity;
+    uint32_t freeCount;
+    uint32_t lastFreeIndex;
+    ScatterEntry_140cf6170* sentinel;
+
+    // src: reasoned name (insert 8-byte key into scatter set without growing)
+    bool InsertEntry(ScatterEntry_140cf6170* entries, uint32_t hash, const uint64_t* key);
+};
+
+bool ScatterTable_140cf6170::InsertEntry(ScatterEntry_140cf6170* entries, uint32_t hash, const uint64_t* key) {
+    bool result = false;
+    if (entries) {
+        ScatterEntry_140cf6170* entry = &entries[hash & (capacity - 1)];
+        if (!entry->next) {
+            new (entry) ScatterEntry_140cf6170(*key, sentinel);
+            --freeCount;
+            result = true;
+        } else {
+            ScatterEntry_140cf6170* cur = entry;
+            do {
+                if (cur->key == *key) {
+                    result = true;
+                    break;
+                }
+                cur = cur->next;
+            } while (cur != sentinel);
+
+            if (!result) {
+                ScatterEntry_140cf6170* freeEntry = BSTScatterTableKernel_GetNewEntry_2(this, entries);
+                if (freeEntry) {
+                    uint32_t existingHash;
+                    BSCRC32_GenerateCRC(&existingHash, entry->key, 0);
+                    ScatterEntry_140cf6170* home = &entries[existingHash & (capacity - 1)];
+                    if (entry == home) {
+                        new (freeEntry) ScatterEntry_140cf6170(*key, entry->next);
+                        entry->next = freeEntry;
+                    } else {
+                        while (home->next != entry) {
+                            home = home->next;
+                        }
+                        memcpy_s(freeEntry, sizeof(ScatterEntry_140cf6170), entry, sizeof(ScatterEntry_140cf6170));
+                        home->next = freeEntry;
+                        new (entry) ScatterEntry_140cf6170(*key, sentinel);
+                    }
+                    result = true;
+                }
+            }
+        }
+    }
+    return result;
+}
+}   // namespace f4m_140cf6170
+
+// @f4 0x140cf6690
+// BSTScatterTableBase<BSTScatterTableTraits<BGSLocation *,BGSLocation *,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<BGSLocation *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation   bstscattertable.h:1058
+namespace f4m_140cf66a0 {
+struct ScatterTable {
+    uint64_t state;
+    uint64_t count;
+    uint64_t capacity;
+    uint64_t flags;
+    void* entries;
+};
+
+void BSTScatterTableBase_Rehash(ScatterTable* table);
+void BSCRC32_GenerateCRC(uint32_t* hash, uint64_t key, uint32_t mode);
+bool BSTScatterTableKernel_SetAt_2(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
+
+// Inserts a key and value into the table, growing it until the insert succeeds.
+void BSTScatterTableBase_SetAtImpl_3(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+{
+    uint32_t hash;
+    BSCRC32_GenerateCRC(&hash, *key, 0);
+    const uint32_t keyHash = hash;
+    while (!BSTScatterTableKernel_SetAt_2(table, table->entries, keyHash, key, value, extra)) {
+        BSTScatterTableBase_Rehash(table);
+    }
+}
+}   // namespace f4m_140cf66a0
+
+// @f4 0x140cf6ce0
+// BSScrapArray<NiPointer<bhkCharProxyController> >::BSScrapArray<NiPointer<bhkCharProxyController> >   bsscraparray.inl:23
+namespace f4m_140cf6cf0 {
+extern void BSTArrayBase_ctor(void*);
+
+// Record whose tail storage is handed to the allocator.
+struct Rec140cf6cf0 {
+    void* unk00;        // +0x00
+    void* unk08;        // +0x08
+    uint32_t unk10;     // +0x10
+    uint32_t unk14;     // +0x14
+    char slot18[1];     // +0x18, storage handed to the allocator
+};
+
+Rec140cf6cf0* BSScrapArray_ctor(Rec140cf6cf0* rec)
+{
+    rec->unk00 = 0;
+    rec->unk08 = 0;
+    rec->unk10 = 0;
+    BSTArrayBase_ctor(rec->slot18);
+    return rec;
+}
+}   // namespace f4m_140cf6cf0
+
+// @f4 0x140cf6dd0
+// BSTArray<NiPointer<bhkCharProxyController>,BSScrapArrayAllocator>::BSTArray<NiPointer<bhkCharProxyController>,BSScrapArrayAllocator>   bstarray.inl:43
+namespace f4m_140cf6de0 {
+extern void BSTArrayBase_ctor(void*);
+
+// Record whose tail storage is handed to the allocator.
+struct Rec140cf6de0 {
+    void* unk00;        // +0x00
+    void* unk08;        // +0x08
+    uint32_t unk10;     // +0x10
+    uint32_t unk14;     // +0x14
+    char slot18[1];     // +0x18, storage handed to the allocator
+};
+
+Rec140cf6de0* BSTArray_ctor_2(Rec140cf6de0* rec)
+{
+    rec->unk00 = 0;
+    rec->unk08 = 0;
+    rec->unk10 = 0;
+    BSTArrayBase_ctor(rec->slot18);
+    return rec;
+}
+}   // namespace f4m_140cf6de0
+
+// @f4 0x140cf6ec0
+// BSTCommonStaticMessageQueue<BGSSaveLoadThread::AsyncRequest,8>::BSTCommonStaticMessageQueue<BGSSaveLoadThread::AsyncRequest,8>   bstmessagequeue.h:237
+namespace f4m_140cf6ed0 {
+void BSTLocklessQueue_ObjQueueBase_ctor(char*);
+extern char DAT_142d37ce8[];
+
+// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+char* BSTCommonStaticMessageQueue_ctor(char* arg0)
+{
+    *reinterpret_cast<char**>(arg0) = DAT_142d37ce8;
+    if ((arg0 + 0x80) != 0) {
+        BSTLocklessQueue_ObjQueueBase_ctor((arg0 + 0x80));
+        *reinterpret_cast<char**>((arg0 + 0x680)) = (arg0 + 0x80);
+        return arg0;
+    }
+    *reinterpret_cast<char**>((arg0 + 0x680)) = 0;
+    return arg0;
+}
+}   // namespace f4m_140cf6ed0
+
+// @f4 0x140cf71d0
+// BSTScatterTableEntry<unsigned int,BSFixedString,BSTScatterTableDefaultKVStorage>::BSTScatterTableEntry<unsigned int,BSFixedString,BSTScatterTableDefaultKVStorage>   bstscattertable.h:70
+namespace f4m_140cf71e0 {
+// src: reasoned name. Constructor of a small record holding an id, a BSFixedString name and an owner
+// pointer, built from (owner, id, name); no RTTI or string names the record.
+
+struct BSFixedString;
+void BSFixedString_ctor_3(BSFixedString* self, const BSFixedString* rhs);   // BSFixedString copy constructor
+
+struct BSFixedString
+{
+    BSFixedString(const BSFixedString& rhs) { BSFixedString_ctor_3(this, &rhs); }
+    const char* data;
+};
+
+struct NamedIdRecord_140cf71e0
+{
+    NamedIdRecord_140cf71e0(void* owner, const uint32_t& id, const BSFixedString& name);
+
+    uint32_t id;
+    BSFixedString name;
+    void* owner;
+};
+
+NamedIdRecord_140cf71e0::NamedIdRecord_140cf71e0(void* owner, const uint32_t& id, const BSFixedString& name)
+    : id(id), name(name), owner(owner)
+{
+}
+}   // namespace f4m_140cf71e0
+
+// @f4 0x140cf7220
+// BSTScatterTableEntry<unsigned __int64,BSFixedString,BSTScatterTableDefaultKVStorage>::BSTScatterTableEntry<unsigned __int64,BSFixedString,BSTScatterTableDefaultKVStorage>   bstscattertable.h:70
+namespace f4m_140cf7230 {
+void BSFixedString_ctor_3(char*, char*);
+
+// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+char* BSTScatterTableEntry_ctor(char* arg0, char* arg1, char* arg2, char* arg3)
+{
+    char* value1 = *reinterpret_cast<char**>(arg2);
+    *reinterpret_cast<char**>(arg0) = value1;
+    BSFixedString_ctor_3((arg0 + 0x8), arg3);
+    *reinterpret_cast<char**>((arg0 + 0x10)) = arg1;
+    return arg0;
+}
+}   // namespace f4m_140cf7230
+
+// @f4 0x140cf73e0
+// BSTLocklessQueue::ObjMultiProdCons<BGSSaveLoadThread::AsyncRequest,8,0>::ObjMultiProdCons<BGSSaveLoadThread::AsyncRequest,8,0>
+namespace f4m_140cf73f0 {
+void BSTLocklessQueue_ObjQueueBase_ctor(void* apThis);
+
+void* BSTLocklessQueue_ObjMultiProdCons_ctor(void* apThis)
+{
+	BSTLocklessQueue_ObjQueueBase_ctor(apThis);
+	return apThis;
+}
+}   // namespace f4m_140cf73f0
+
+// @f4 0x140cf7400
+// BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BGSSaveLoadThread::AsyncRequest,16,0>,BGSSaveLoadThread::AsyncRequest,8,0>::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BGSSaveLoa   bstlocklessqueue.h:386
+namespace f4m_140cf7410 {
+namespace SaveLoad {
+struct BGSSaveLoadFile;
+
+struct FixedString {
+    const char* data;
+    void BSFixedString_ctor_2();
+};
+
+struct AsyncRequest {
+    unsigned taskTypeID;
+    BGSSaveLoadFile* savefile;
+    void (*taskFinishedCallback)(bool);
+    FixedString previousSaveToDelete;
+
+    AsyncRequest() : taskTypeID(0), savefile(0), taskFinishedCallback(0) {
+        previousSaveToDelete.BSFixedString_ctor_2();
+    }
+};
+
+struct PointerQueue {
+    AsyncRequest* data[16];
+    __declspec(align(64)) volatile unsigned start;
+    char startCacheSpacing[124];
+    __declspec(align(64)) volatile unsigned fetched;
+    char fetchedCacheSpacing[124];
+    __declspec(align(64)) volatile unsigned end;
+    char endCacheSpacing[124];
+    __declspec(align(64)) volatile unsigned allocated;
+    char allocatedCacheSpacing[124];
+
+    PointerQueue() {
+        memset(data, 0, sizeof(data));
+        start = 0;
+        end = 0;
+        fetched = 0;
+        allocated = 0;
+    }
+    void BSTLocklessQueue_PtrMultiProdCons_Add(AsyncRequest* request);
+};
+
+struct RequestQueue {
+    AsyncRequest data[8];
+    PointerQueue queued;
+    PointerQueue free;
+    RequestQueue();
+};
+// src: queue storage constructor in the save/load thread
+RequestQueue::RequestQueue() {
+    for (unsigned i = 0; i < 8; ++i)
+        free.BSTLocklessQueue_PtrMultiProdCons_Add(&data[i]);
+}
+}
+}   // namespace f4m_140cf7410
+
+// @f4 0x140cf7610
+// BSTLocklessQueue::PtrMultiProdCons<BGSSaveLoadThread::AsyncRequest,16,0>::PtrMultiProdCons<BGSSaveLoadThread::AsyncRequest,16,0>   bstlocklessqueue.h:193
+namespace f4m_140cf7620 {
+// A fixed buffer followed by its counters.  src: reasoned name
+struct Buffers {
+    char data[0x80];
+    uint32_t count080;
+    char unknown084[0x7c];
+    uint32_t count100;
+    char unknown104[0x7c];
+    uint32_t count180;
+    char unknown184[0x7c];
+    uint32_t count200;
+
+    Buffers* BSTLocklessQueue_PtrMultiProdCons_ctor();
+};
+
+// Starts with a cleared buffer and every counter at zero.
+Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_ctor()
+{
+    memset(data, 0, sizeof(data));
+    count080 = 0;
+    count180 = 0;
+    count100 = 0;
+    count200 = 0;
+    return this;
+}
+}   // namespace f4m_140cf7620
+
+// @f4 0x140cf7680
+// BGSSaveLoadThread::AsyncRequest::AsyncRequest
+namespace f4m_140cf7690 {
+extern "C" void BSFixedString_ctor_3(void* self, const void* other);
+
+struct Src_140cf7690 {
+    uint32_t unk00;
+    uint32_t unk04;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+};
+
+extern "C" Src_140cf7690* BGSSaveLoadThread_AsyncRequest_ctor(Src_140cf7690* self, const Src_140cf7690* other)
+{
+    self->unk00 = other->unk00;
+    self->unk08 = other->unk08;
+    self->unk10 = other->unk10;
+    BSFixedString_ctor_3(&self->unk18, &other->unk18);
+    return self;
+}
+}   // namespace f4m_140cf7690
+
+// @f4 0x140cf76c0
+// BGSSaveLoadThread::AsyncRequest::AsyncRequest   bgssaveloadmanager.h:64
+namespace f4m_140cf76d0 {
+class BSFixedString_FUN_141b41ca0
+{
+public:
+    BSFixedString_FUN_141b41ca0() throw();
+    const char* data;
+};
+
+class Obj_140cf76d0
+{
+public:
+    Obj_140cf76d0() throw();
+    uint32_t a;                          // 0x00
+    void* b;                             // 0x08
+    void* c;                             // 0x10
+    BSFixedString_FUN_141b41ca0 name;    // 0x18
+};
+
+Obj_140cf76d0::Obj_140cf76d0() throw()
+    : a(0), b(0), c(0)
+{
+}
+}   // namespace f4m_140cf76d0
+
+// @f4 0x140cf76f0
+// BGSSaveLoadThread::BGSSaveLoadThread   bgssaveloadmanager.h:73
+namespace f4m_140cf7700 {
+inline void* operator new(size_t, void* p) throw() { return p; }
+
+extern "C" __declspec(dllimport) void* __stdcall CreateEventA(void*, int, int, const char*);
+
+namespace SaveLoad
+{
+    class RequestQueue
+    {
+    public:
+        RequestQueue() throw();
+        char data[0x100];
+    };
+}
+
+class Base_FUN_141b15980
+{
+public:
+    Base_FUN_141b15980() throw();
+    virtual ~Base_FUN_141b15980() throw();
+    char pad[0x50 - 8];
+};
+
+class BGSSaveLoadThread;
+
+template <class T, int N>
+class BSTCommonStaticMessageQueue
+{
+public:
+    BSTCommonStaticMessageQueue() throw() {}
+    virtual ~BSTCommonStaticMessageQueue() throw() {}
+    char data[0x80 - 8];
+};
+
+class BGSSaveLoadThread : public Base_FUN_141b15980
+{
+public:
+    struct AsyncRequest { char data[8]; };
+
+    BGSSaveLoadThread() throw();
+    virtual ~BGSSaveLoadThread() throw() {}
+
+    bool active;                    // 0x50
+    bool busy;                      // 0x51
+    char pad52[6];
+    void* event;                    // 0x58
+    char pad60[0x80 - 0x60];
+    BSTCommonStaticMessageQueue<AsyncRequest, 8> queue;   // 0x80
+    char requests[0x600];    // 0x100
+
+    SaveLoad::RequestQueue* requestPtr; // 0x700
+};
+
+BGSSaveLoadThread::BGSSaveLoadThread() throw()
+    : active(true), busy(false), event(CreateEventA(0, 0, 0, 0)), queue()
+{
+    SaveLoad::RequestQueue* p = (SaveLoad::RequestQueue*)requests;
+    if (p)
+    {
+        new (p) SaveLoad::RequestQueue();
+        requestPtr = p;
+    }
+    else
+        requestPtr = 0;
+}
+}   // namespace f4m_140cf7700
+
+// @f4 0x140cf78f0
+// SavefileMetadata::SavefileMetadata   bgssaveloadmanager.cpp:349
+namespace f4m_140cf7900 {
+void memset_f(char*, uint32_t, uint32_t);
+
+// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+char* SavefileMetadata_ctor(char* arg0)
+{
+    *reinterpret_cast<char**>((arg0 + 0x110)) = 0;
+    *reinterpret_cast<char**>((arg0 + 0x118)) = 0;
+    *reinterpret_cast<char**>((arg0 + 0x120)) = 0;
+    *reinterpret_cast<char**>((arg0 + 0x128)) = 0;
+    *reinterpret_cast<uint32_t*>((arg0 + 0x130)) = 0;
+    *reinterpret_cast<char**>((arg0 + 0x138)) = 0;
+    *reinterpret_cast<uint32_t*>((arg0 + 0x140)) = 0;
+    *reinterpret_cast<char**>((arg0 + 0x148)) = 0;
+    *reinterpret_cast<uint32_t*>((arg0 + 0x150)) = 0;
+    *reinterpret_cast<uint32_t*>((arg0 + 0x158)) = 0;
+    *reinterpret_cast<uint8_t*>((arg0 + 0x15C)) = static_cast<uint8_t>(0);
+    memset_f(arg0, 0, 0x104);
+    return arg0;
+}
+}   // namespace f4m_140cf7900
+
+// @f4 0x140cf7a10
+// BSScrapArray<BSScript::MergedBoundScript>::~BSScrapArray<BSScript::MergedBoundScript>
+namespace f4m_140cf7a20 {
+struct Entry
+{
+    uint8_t unknown000[0x10];
+};
+
+struct Object
+{
+    uint8_t unknown000[8];
+    Entry* entries;
+    uint8_t unknown010[8];
+    uint32_t count;
+};
+
+void BSScript_MergedBoundScript_dtor(Entry* entry);
+void BSScrapArrayAllocator_Deallocate(Object* object);
+void BSTArrayBase_dtor(uint32_t* count);
+
+void BSScrapArray_dtor(Object* object)
+{
+    Entry* entry = object->entries;
+    if (entry != NULL)
+    {
+        uint32_t count = object->count;
+        if (count != 0)
+        {
+            uint64_t remaining = count;
+            do
+            {
+                BSScript_MergedBoundScript_dtor(entry);
+                ++entry;
+                --remaining;
+            } while (remaining != 0);
+        }
+        BSScrapArrayAllocator_Deallocate(object);
+        object->count = 0;
+    }
+    BSTArrayBase_dtor(&object->count);
+}
+}   // namespace f4m_140cf7a20
+
+// @f4 0x140cf7ab0
+// BSTArray<NiPointer<bhkCharProxyController>,BSScrapArrayAllocator>::~BSTArray<NiPointer<bhkCharProxyController>,BSScrapArrayAllocator>   bstarray.inl:155
+namespace f4m_140cf7ac0 {
+inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
+
+struct RefCounted_140cf7ac0 {
+    virtual void Slot0();
+    virtual void DeleteThis();
+    volatile long refCount;             // 0x08
+};
+
+struct Item_140cf7ac0 {
+    char pad00[0x10];
+    RefCounted_140cf7ac0 handle;        // 0x10
+};
+
+void BSTArrayBase_dtor(BSTArrayBase*) throw();
+
+struct ItemArray_140cf7ac0 : BSScrapArrayAllocator {
+    BSTArrayBase base;                  // 0x18
+
+    void BSTArray_dtor_2();
+};
+
+void ItemArray_140cf7ac0::BSTArray_dtor_2()
+{
+    if (data)
+    {
+        Item_140cf7ac0** p = (Item_140cf7ac0**)data;
+        uint32_t count = base.size;
+        if (count)
+        {
+            for (uint64_t n = count; n; --n, ++p)
+            {
+                Item_140cf7ac0* item = *p;
+                if (item)
+                {
+                    RefCounted_140cf7ac0* handle = &item->handle;
+                    if (AtomicDecrement(&handle->refCount) == 0)
+                        handle->DeleteThis();
+                }
+            }
+        }
+        Deallocate();
+        base.size = 0;
+    }
+    BSTArrayBase_dtor(&base);
+}
+}   // namespace f4m_140cf7ac0
+
+// @f4 0x140cf7d20
+// BSTScatterTableBase<BSTScatterTableTraits<BGSLocation *,BGSLocation *,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<BGSLocation *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation   bstscattertable.h:1024
+namespace f4m_140cf7d30 {
+struct Entry {
+    uint64_t field_00;
+    void* resource;
+};
+
+struct Counts {
+    uint32_t count;
+    uint32_t field_08;
+};
+
+struct Container {
+    uint32_t field_00;
+    Counts counts;
+    uint32_t field_0c;
+    uint8_t field_10[16];
+    Entry* entries;
+};
+
+void BSTScatterTableKernel_NoOpFunctor_2(Entry* entry, Entry* source);
+void MemoryManager_UpdateInitState(void* heap, void* guard);
+void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
+extern char DAT_1438cc980;
+extern int DAT_1438cce00;
+
+// Releases every entry's resource, frees the entry block and clears the counts.
+void BSTScatterTableBase_dtor_2(Container* container)
+{
+    Entry* entries = container->entries;
+    if (entries) {
+        Entry* entry = entries;
+        uint32_t remaining = container->counts.count;
+        if (remaining != 0) {
+            do {
+                --remaining;
+                if (entry->resource) {
+                    BSTScatterTableKernel_NoOpFunctor_2(entry, entry);
+                    entry->resource = 0;
+                }
+                ++entry;
+            } while (remaining != 0);
+        }
+        void* block = container->entries;
+        if (DAT_1438cce00 != 2)
+            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+        MemoryManager_Deallocate(&DAT_1438cc980, block, false);
+        container->counts.count = 0;
+        container->counts.field_08 = 0;
+        container->entries = 0;
+        container->field_0c = 0;
+    } else {
+        container->counts.count = 0;
+        container->counts.field_08 = 0;
+        container->field_0c = 0;
+    }
+}
+}   // namespace f4m_140cf7d30
+
+// @f4 0x140cf7df0
+// BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64,NiPointer<CombatObjectBase>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned __int64>,BSTScatterTableHeapAllocator<B   bstscattertable.h:1024
+namespace f4m_140cf7e00 {
+// addr: 0x140364e60
+// src: reasoned from PC_PDB_2019 0x140364e60 (BSTScatterTableBase destructor, BSGeometry to NiPointer of BSFadeNode)
+
+// src: reasoned from PC_PDB_2019 0x140364e60
+class RefObj_140364e60
+{
+public:
+    virtual ~RefObj_140364e60();
+    virtual void DeleteThis();
+    volatile long m_uiRefCount;
+};
+
+// src: reasoned from PC_PDB_2019 0x140364e60
+struct Entry_140364e60
+{
+    void* key;
+    RefObj_140364e60* value;
+    Entry_140364e60* pNext;
+};
+
+// src: reasoned from PC_PDB_2019 0x140364e60
+struct Table_140364e60
+{
+    unsigned int m_unk00;
+    unsigned int uiSize;
+    unsigned int uiFree;
+    unsigned int uiLastFree;
+    unsigned long long m_unk10;
+    unsigned long long m_unk18;
+    Entry_140364e60* pTable;
+};
+
+extern char DAT_1438cc980[];
+extern unsigned int DAT_1438cce00;
+void BSTScatterTableKernel_NoOpFunctor_3(Entry_140364e60* apEntry, RefObj_140364e60** apValue);
+void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apFence);
+void MemoryManager_Deallocate(char* apMgr, void* apMemory, bool abAligned);
+
+// src: reasoned from PC_PDB_2019 0x140364e60
+void BSTScatterTableBase_dtor(Table_140364e60* apThis)
+{
+    if (apThis->pTable)
+    {
+        Entry_140364e60* pEntry = apThis->pTable;
+        for (unsigned int i = apThis->uiSize; i; )
+        {
+            --i;
+            if (pEntry->pNext)
+            {
+                BSTScatterTableKernel_NoOpFunctor_3(pEntry, &pEntry->value);
+                RefObj_140364e60* pObj = pEntry->value;
+                pEntry->pNext = 0;
+                if (pObj)
+                {
+                    long count = _InterlockedDecrement(&pObj->m_uiRefCount);
+                    if (count == 0)
+                        pObj->DeleteThis();
+                }
+            }
+            ++pEntry;
+        }
+        pEntry = apThis->pTable;
+        if (DAT_1438cce00 != 2)
+            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
+        MemoryManager_Deallocate(DAT_1438cc980, pEntry, false);
+        apThis->uiSize = 0;
+        apThis->uiFree = 0;
+        apThis->pTable = 0;
+        apThis->uiLastFree = 0;
+    }
+    else
+    {
+        apThis->uiSize = 0;
+        apThis->uiFree = 0;
+        apThis->uiLastFree = 0;
+    }
+}
+}   // namespace f4m_140cf7e00
+
+// @f4 0x140cf8210
+// BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BGSSaveLoadThread::AsyncRequest,16,0>,BGSSaveLoadThread::AsyncRequest,8,0>::~ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BGSSaveLo
+namespace f4m_140cf8220 {
+extern "C" void BSFixedString_dtor(void* self);
+
+extern "C" void BSTLocklessQueue_ObjQueueBase_dtor(void* self)
+{
+    int32_t count = 7;
+    uint8_t* p = reinterpret_cast<uint8_t*>(self) + 0x118;
+    do {
+        p -= 0x20;
+        BSFixedString_dtor(p);
+        --count;
+    } while (count >= 0);
+}
+}   // namespace f4m_140cf8220
+
+// @f4 0x140cf8260
+// BGSSaveLoadThread::~BGSSaveLoadThread
+namespace f4m_140cf8270 {
+void BSThread_dtor(char*);
+extern char DAT_142d37cb8[];
+extern void* imp_CloseHandle;
+
+// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+void BGSSaveLoadThread_dtor(char* arg0)
+{
+    *reinterpret_cast<char**>((arg0 + 0x700)) = 0;
+    *reinterpret_cast<char**>((arg0 + 0x80)) = DAT_142d37cb8;
+    char* value1 = *reinterpret_cast<char**>((arg0 + 0x58));
+    reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(value1);
+    BSThread_dtor(arg0);
+}
+}   // namespace f4m_140cf8270
+
+// @f4 0x140cf82f0
+// CombatObjectSharedSaveLoadManager::~CombatObjectSharedSaveLoadManager
+namespace f4m_140cf8300 {
+extern uint64_t DAT_145a73640;
+extern __declspec(thread) uint64_t CombatObjectSaveLoadManager_pInstance;
+void BSTScatterTableBase_dtor(uint64_t);
+
+void CombatObjectSharedSaveLoadManager_dtor(int64_t argument1)
+
+{
+  CombatObjectSaveLoadManager_pInstance = 0;
+  BSTScatterTableBase_dtor((uint64_t)(argument1 + 0x10));
+  DAT_145a73640 = 0;
+  return;
+}
+}   // namespace f4m_140cf8300
+
+// @f4 0x140cf8460
+// SavefileMetadata::~SavefileMetadata
+namespace f4m_140cf8470 {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager DAT_1438cc980;  // the heap manager singleton
+extern int DAT_1438cce00;            // its construction state, 2 once constructed
+
+// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+void SavefileMetadata_dtor(char* arg0)
+{
+    char* value1 = *reinterpret_cast<char**>((arg0 + 0x148));
+    if (value1 != 0) {
+        int value2 = DAT_1438cce00;
+        if (value2 != 2) {
+            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+        }
+        DAT_1438cc980.Deallocate(value1, false);
+        *reinterpret_cast<char**>((arg0 + 0x148)) = 0;
+    }
+    char* value5 = *reinterpret_cast<char**>((arg0 + 0x138));
+    if (value5 != 0) {
+        int value6 = DAT_1438cce00;
+        if (value6 != 2) {
+            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+        }
+        DAT_1438cc980.Deallocate(value5, false);
+        *reinterpret_cast<char**>((arg0 + 0x138)) = 0;
+    }
+    char* value9 = *reinterpret_cast<char**>((arg0 + 0x128));
+    if (value9 != 0) {
+        int value10 = DAT_1438cce00;
+        if (value10 != 2) {
+            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+        }
+        DAT_1438cc980.Deallocate(value9, false);
+        *reinterpret_cast<char**>((arg0 + 0x128)) = 0;
+    }
+}
+}   // namespace f4m_140cf8470
+
+// @f4 0x140cf85b0
+// BGSSaveLoadThread::AsyncRequest::operator=
+namespace f4m_140cf85c0 {
+void BSFixedString_op_assign(char*, char*);
+
+// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+char* BGSSaveLoadThread_AsyncRequest_op_assign(char* arg0, char* arg1)
+{
+    uint32_t value1 = *reinterpret_cast<uint32_t*>(arg1);
+    *reinterpret_cast<uint32_t*>(arg0) = value1;
+    char* value2 = *reinterpret_cast<char**>(((arg1 + 0x18) - 0x10));
+    *reinterpret_cast<char**>(((arg0 + 0x18) - 0x10)) = value2;
+    char* value3 = *reinterpret_cast<char**>(((arg1 + 0x18) - 0x8));
+    *reinterpret_cast<char**>(((arg0 + 0x18) - 0x8)) = value3;
+    BSFixedString_op_assign((arg0 + 0x18), (arg1 + 0x18));
+    return arg0;
+}
+}   // namespace f4m_140cf85c0
+
+// @f4 0x140cf87f0
+// BSTSetBase<BSTSetTraits<BGSLocation *,BSTScatterTableDefaultHashPolicy,BSTScatterTableHeapAllocator> >::SetForEachConstShimFunctor<<lambda_8b713c8c5b3e17a1ba1f55de1263c2c0> >::operator()   bstset.h:155
+namespace f4m_140cf8800 {
+void BGSLocation_HandleLocationLoad(char*);
+
+// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+uint32_t BSTSetBase_SetForEachConstShimFunctor_op_call(void* arg0, char* arg1)
+{
+    char* value1 = *reinterpret_cast<char**>(arg1);
+    BGSLocation_HandleLocationLoad(value1);
+    return 1;
+}
+}   // namespace f4m_140cf8800
+
+// @f4 0x140cf8830
+// `anonymous namespace'::LoadGameMissingContentCallBack::operator()   bgssaveloadmanager.cpp:1458
+namespace f4m_140cf8840 {
+extern void* pSaveLoadManager;
+extern uint32_t LoadGameMissingContentType;
+void BGSSaveLoadManager_QueueSaveLoadTask(void* manager, uint32_t value);
+void RevertUIFromBadSave(void* a, uint8_t kind);
+
+void LoadGameMissingContentCallBack_op_call(void* a, uint8_t kind)
+{
+    if (kind == 0)
+    {
+        BGSSaveLoadManager_QueueSaveLoadTask(pSaveLoadManager, LoadGameMissingContentType);
+    }
+    else if (kind == 1)
+    {
+        RevertUIFromBadSave(a, kind);
+    }
+}
+}   // namespace f4m_140cf8840
+
+// @f4 0x140cf8860
+// `anonymous namespace'::ObsoleteSaveCallback::operator()   bgssaveloadmanager.cpp:1481
+namespace f4m_140cf8870 {
+extern void RevertUIFromBadSave();
+
+void ObsoleteSaveCallback_op_call(const void*, bool enabled)
+{
+    if (!enabled)
+        RevertUIFromBadSave();
+}
+}   // namespace f4m_140cf8870
+
+// @f4 0x140cf8870
+// BSTCommonStaticMessageQueue<BGSSaveLoadThread::AsyncRequest,8>::`scalar deleting destructor'
+namespace f4m_140cf8880 {
+extern "C" {
+extern uint32_t DAT_1438cce00;
+extern uint8_t DAT_1438cc980[];
+extern uint8_t DAT_142d37cb8[];
+void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
+void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
+}
+
+static inline void HeapFree(void* ptr) {
+    if (DAT_1438cce00 != 2) {
+        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
+    }
+    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
+}
+
+void* BSTCommonStaticMessageQueue_scalar_deleting_destructor(void** self, uint32_t flags) {
+    self[208] = nullptr;
+    self[0] = DAT_142d37cb8;
+    if (flags & 1) {
+        HeapFree(self);
+    }
+    return self;
+}
+}   // namespace f4m_140cf8880
+
+// @f4 0x140cf88d0
+// BSTMessageQueue<BGSSaveLoadThread::AsyncRequest>::`scalar deleting destructor'
+namespace f4m_140cf88e0 {
+struct BGSSaveLoadThread
+{
+    struct AsyncRequest;
+};
+
+template <class Message>
+class BSTMessageQueue
+{
+public:
+    virtual ~BSTMessageQueue() {}
+    BSTMessageQueue* BSTMessageQueue_scalar_deleting_destructor(uint32_t flags);
+};
+
+struct MemoryManager;
+extern MemoryManager DAT_1438cc980;
+extern int32_t DAT_1438cce00;
+
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
+
+template <>
+BSTMessageQueue<BGSSaveLoadThread::AsyncRequest>*
+BSTMessageQueue<BGSSaveLoadThread::AsyncRequest>::BSTMessageQueue_scalar_deleting_destructor(uint32_t flags)
+{
+    this->BSTMessageQueue::~BSTMessageQueue();
+    if ((flags & 1) != 0)
+    {
+        if (DAT_1438cce00 != 2)
+            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+        MemoryManager_Deallocate(&DAT_1438cc980, this, false);
+    }
+    return this;
+}
+}   // namespace f4m_140cf88e0
+
+// @f4 0x140cf8920
+// BSTScatterTableEntry<BGSLocation *,BGSLocation *,BSTSetKeyValuePolicy>::`scalar deleting destructor'
+namespace f4m_140cf8930 {
+extern "C" {
+extern uint32_t DAT_1438cce00;
+extern uint8_t DAT_1438cc980[];
+void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
+void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
+}
+
+static inline void HeapFree(void* ptr) {
+    if (DAT_1438cce00 != 2) {
+        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
+    }
+    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
+}
+
+void* BSTScatterTableEntry_scalar_deleting_destructor(void** self, uint32_t flags) {
+    self[1] = nullptr;
+    if (flags & 1) {
+        HeapFree(self);
+    }
+    return self;
+}
+}   // namespace f4m_140cf8930
+
+// @f4 0x140cf8970
+// BSTScatterTableEntry<BSFixedString,BSFixedString,BSTScatterTableDefaultKVStorage>::`scalar deleting destructor'
+namespace f4m_140cf8980 {
+extern "C" void BSFixedString_dtor(void* self);
+extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
+extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
+extern "C" uint32_t DAT_1438cce00;
+extern "C" void* DAT_1438cc980;
+
+struct Cls_140cf8980 {
+    void* unk00;
+    void* unk08;
+    uint64_t unk10;
+};
+
+extern "C" Cls_140cf8980* BSTScatterTableEntry_scalar_deleting_destructor_2(Cls_140cf8980* self, uint32_t flags)
+{
+    self->unk10 = 0;
+    BSFixedString_dtor(&self->unk08);
+    BSFixedString_dtor(self);
+    if (flags & 1) {
+        if (DAT_1438cce00 != 2U) {
+            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+        }
+        MemoryManager_Deallocate(&DAT_1438cc980, self, false);
+    }
+    return self;
+}
+}   // namespace f4m_140cf8980
+
+// @f4 0x140cf89e0
+// BSTScatterTableEntry<unsigned __int64,NiPointer<CombatObjectBase>,BSTScatterTableDefaultKVStorage>::`scalar deleting destructor'
+namespace f4m_140cf89f0 {
+extern "C" {
+extern uint32_t DAT_1438cce00;
+extern uint8_t DAT_1438cc980[];
+void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
+void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
+}
+
+static inline void HeapFree(void* ptr) {
+    if (DAT_1438cce00 != 2) {
+        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
+    }
+    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
+}
+
+void* BSTScatterTableEntry_scalar_deleting_destructor_3(void** self, uint32_t flags) {
+    self[2] = nullptr;
+    void** ref = static_cast<void**>(self[1]);
+    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
+        typedef void (*ReleaseFn)(void*);
+        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
+    }
+    if (flags & 1) {
+        HeapFree(self);
+    }
+    return self;
+}
+}   // namespace f4m_140cf89f0
+
+// @f4 0x140cf8a50
+// BSTScatterTableEntry<unsigned __int64,BSFixedString,BSTScatterTableDefaultKVStorage>::`scalar deleting destructor'
+namespace f4m_140cf8a60 {
+extern int DAT_1438cce00;
+extern unsigned char DAT_1438cc980[];
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+void BSFixedString_dtor(void*, int);
+
+void* BSTScatterTableEntry_scalar_deleting_destructor_4(void* apArg1, int apArg2)
+{
+    *(void**)((char*)apArg1 + 0x10) = 0;
+    BSFixedString_dtor((char*)apArg1 + 8, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (DAT_1438cce00 != 2)
+        {
+            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
+        }
+        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace f4m_140cf8a60
+
+// @f4 0x140cf8ac0
+// NiPointer<bhkCharProxyController>::`scalar deleting destructor'
+namespace f4m_140cf8ad0 {
+struct Object;
+struct Object2;
+struct Object3;
+
+struct Object
+{
+    Object2* m0; // +0x0
+};
+
+struct Object2
+{
+    uint8_t pad0[0x10];
+    unsigned char m10; // +0x10
+};
+
+struct Object3
+{
+    virtual void vf0();
+    virtual void vf1(int);
+    int m8; // +0x8
+};
+
+
+extern int DAT_1438cce00;
+extern unsigned char DAT_1438cc980[];
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* NiPointer_scalar_deleting_destructor(Object* apArg1, int apArg2)
+{
+    if (apArg1->m0 != 0)
+    {
+        Object3* sub = (Object3*)&apArg1->m0->m10;
+        if (_InterlockedDecrement((long*)&sub->m8) == 0)
+        {
+            sub->vf1(apArg2);
+        }
+    }
+    if ((apArg2 & 1) != 0)
+    {
+        if (DAT_1438cce00 != 2)
+        {
+            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
+        }
+        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace f4m_140cf8ad0
+
+// @f4 0x140cf8b30
+// BGSSaveLoadThread::AsyncRequest::`scalar deleting destructor'
+namespace f4m_140cf8b40 {
+extern int DAT_1438cce00;
+extern unsigned char DAT_1438cc980[];
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+void BSFixedString_dtor(void*);
+
+void* BGSSaveLoadThread_AsyncRequest_scalar_deleting_destructor(void* apArg1, int apArg2)
+{
+    BSFixedString_dtor((char*)apArg1 + 0x18);
+    if ((apArg2 & 1) != 0)
+    {
+        if (DAT_1438cce00 != 2)
+        {
+            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
+        }
+        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace f4m_140cf8b40
+
+// @f4 0x140cf8b90
+// BGSSaveLoadFile::`scalar deleting destructor'
+namespace f4m_140cf8ba0 {
+extern int DAT_1438cce00;
+extern unsigned char DAT_1438cc980[];
+void BGSSaveLoadFile_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* BGSSaveLoadFile_scalar_deleting_destructor(void* apArg1, int apArg2)
+{
+    BGSSaveLoadFile_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (DAT_1438cce00 != 2)
+        {
+            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
+        }
+        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace f4m_140cf8ba0
+
+// @f4 0x140cf8bf0
+// BGSSaveLoadFileEntry::`scalar deleting destructor'
+namespace f4m_140cf8c00 {
+extern int DAT_1438cce00;
+extern unsigned char DAT_1438cc980[];
+void BGSSaveLoadFileEntry_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* BGSSaveLoadFileEntry_scalar_deleting_destructor(void* apArg1, int apArg2)
+{
+    BGSSaveLoadFileEntry_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (DAT_1438cce00 != 2)
+        {
+            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
+        }
+        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace f4m_140cf8c00
+
+// @f4 0x140cf8c50
+// BGSSaveLoadManager::`scalar deleting destructor'
+namespace f4m_140cf8c60 {
+extern int DAT_1438cce00;
+extern unsigned char DAT_1438cc980[];
+void BGSSaveLoadManager_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* BGSSaveLoadManager_scalar_deleting_destructor(void* apArg1, int apArg2)
+{
+    BGSSaveLoadManager_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (DAT_1438cce00 != 2)
+        {
+            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
+        }
+        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace f4m_140cf8c60
+
+// @f4 0x140cf8cb0
+// BGSSaveLoadThread::`scalar deleting destructor'
+namespace f4m_140cf8cc0 {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x58];
+    void* m58; // +0x58
+    uint8_t pad60[0x20];
+    void* m80; // +0x80
+    uint8_t pad88[0x678];
+    void* m700; // +0x700
+};
+
+extern int DAT_1438cce00;
+extern unsigned char DAT_142d37cb8[];
+extern unsigned char DAT_1438cc980[];
+extern "C" __declspec(dllimport) void* __stdcall CloseHandle(void*);
+void* MemoryManager_Deallocate(void*, void*, int);
+void* MemoryManager_UpdateInitState(void*, void*);
+void* BSThread_dtor(void*);
+
+void* BGSSaveLoadThread_scalar_deleting_destructor(Object* apArg1, int apArg2)
+{
+    apArg1->m700 = 0;
+    apArg1->m80 = DAT_142d37cb8;
+    CloseHandle(apArg1->m58);
+    BSThread_dtor(apArg1);
+    if ((apArg2 & 1) != 0)
+    {
+        if (DAT_1438cce00 != 2)
+        {
+            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
+        }
+        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace f4m_140cf8cc0
+
+// @f4 0x140cf8da0
+// CombatObjectSharedSaveLoadManager::`scalar deleting destructor'
+namespace f4m_140cf8db0 {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x10];
+    unsigned char m10; // +0x10
+};
+
+extern __declspec(thread) void* CombatObjectSaveLoadManager_pInstance;
+extern int DAT_1438cce00;
+extern unsigned char DAT_1438cc980[];
+extern void* DAT_145a73640;
+void* BSTScatterTableBase_dtor(void*, int);
+void* MemoryManager_Deallocate(void*, void*, int);
+void* MemoryManager_UpdateInitState(void*, void*);
+
+void* CombatObjectSharedSaveLoadManager_scalar_deleting_destructor(Object* apArg1, int apArg2)
+{
+    CombatObjectSaveLoadManager_pInstance = 0;
+    BSTScatterTableBase_dtor(&apArg1->m10, apArg2);
+    DAT_145a73640 = 0;
+    if ((apArg2 & 1) != 0)
+    {
+        if (DAT_1438cce00 != 2)
+        {
+            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
+        }
+        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace f4m_140cf8db0
+
+// @f4 0x140cf8e30
+// `anonymous namespace'::LoadGameMissingContentCallBack::`scalar deleting destructor'
+namespace f4m_140cf8e40 {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+struct MemoryManager;
+extern MemoryManager DAT_1438cc980;
+extern int DAT_1438cce00;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+// src: RTTI (IMessageBoxCallback, vtable slot 0 is its scalar deleting destructor)
+class IMessageBoxCallback
+{
+public:
+	virtual ~IMessageBoxCallback() {}
+
+	void* LoadGameMissingContentCallBack_scalar_deleting_destructor(unsigned int flags);
+};
+
+void* IMessageBoxCallback::LoadGameMissingContentCallBack_scalar_deleting_destructor(unsigned int flags)
+{
+	this->IMessageBoxCallback::~IMessageBoxCallback();
+	if (flags & 1) {
+		if (DAT_1438cce00 != 2)
+			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
+	}
+	return this;
+}
+}   // namespace f4m_140cf8e40
+
+// @f4 0x140cf8ee0
+// `anonymous namespace'::ObsoleteSaveCallback::`scalar deleting destructor'
+namespace f4m_140cf8ef0 {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+struct MemoryManager;
+extern MemoryManager DAT_1438cc980;
+extern int DAT_1438cce00;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+// src: RTTI (IMessageBoxCallback, vtable slot 0 is its scalar deleting destructor)
+class IMessageBoxCallback
+{
+public:
+	virtual ~IMessageBoxCallback() {}
+
+	void* ObsoleteSaveCallback_scalar_deleting_destructor(unsigned int flags);
+};
+
+void* IMessageBoxCallback::ObsoleteSaveCallback_scalar_deleting_destructor(unsigned int flags)
+{
+	this->IMessageBoxCallback::~IMessageBoxCallback();
+	if (flags & 1) {
+		if (DAT_1438cce00 != 2)
+			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
+	}
+	return this;
+}
+}   // namespace f4m_140cf8ef0
+
+// @f4 0x140cf8f30
+// `anonymous namespace'::PlayerIDUpdater::`scalar deleting destructor'
+namespace f4m_140cf8f40 {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager DAT_1438cc980;  // the heap manager singleton
+extern int DAT_1438cce00;            // its construction state, 2 once constructed
+
+namespace PlayerDifficultySettingChanged {
+    struct Event;
+}
+
+template <class TEvent> class BSTEventSink;
+
+// src: RTTI (.?AV?$BSTEventSink@UEvent@PlayerDifficultySettingChanged@@@@)
+template <>
+class BSTEventSink<PlayerDifficultySettingChanged::Event> {
+public:
+    virtual ~BSTEventSink() {}
+};
+
+// src: RTTI (.?AUPlayerIDUpdater@?A0xa4cb50b8@@; in an anonymous namespace in the original)
+struct PlayerIDUpdater : public BSTEventSink<PlayerDifficultySettingChanged::Event> {
+public:
+    virtual ~PlayerIDUpdater() {}
+};
+
+// src: RTTI (slot 0 of PlayerIDUpdater's vtable: its scalar deleting destructor, written out). Runs the destructor
+// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
+void* ScalarDeletingDestructor(PlayerIDUpdater* object, unsigned int flags)
+{
+    object->PlayerIDUpdater::~PlayerIDUpdater();
+    if (flags & 1) {
+        if (DAT_1438cce00 != 2) {
+            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+        }
+        DAT_1438cc980.Deallocate(object, false);
+    }
+    return object;
+}
+}   // namespace f4m_140cf8f40
+
+// @f4 0x140cf8f90
+// BSTArray<BSStringT<char,-1,DynamicMemoryManagementPol>,BSScrapArrayAllocator>::Add   bstarray.inl:602
+namespace f4m_140cf8fa0 {
+extern uint8_t DAT_142c49db8;
+
+struct Tag_140cf8fa0 {};
+
+struct ScrapAllocator_140cf8fa0
+{
+    uint64_t unk00;              
+    void* data;                  
+    uint32_t capacity;           
+};
+
+struct ValueEntry_140cf8fa0
+{
+    uint64_t unk00;              
+    uint16_t unk08;              
+    uint16_t unk0a;              
+};
+
+struct ValueArray_140cf8fa0 : ScrapAllocator_140cf8fa0, BSTArrayBase
+{
+};
+
+struct AllocatorFunctor_140cf8fa0
+{
+    void** unk00;                                  
+    ScrapAllocator_140cf8fa0* allocator;           
+};
+
+uint32_t BSTArray_Add(ValueArray_140cf8fa0* array, ValueEntry_140cf8fa0& value, Tag_140cf8fa0)
+{
+    void** vtable = reinterpret_cast<void**>(&DAT_142c49db8);
+    AllocatorFunctor_140cf8fa0 allocator;
+    allocator.allocator = array;
+    allocator.unk00 = vtable;
+    const uint32_t index = array->AddUninitialized(*reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&allocator), array->capacity, sizeof(ValueEntry_140cf8fa0));
+    ValueEntry_140cf8fa0* slot = static_cast<ValueEntry_140cf8fa0*>(array->data) + index;
+    if (slot != nullptr) {
+        slot->unk00 = 0;
+        slot->unk08 = value.unk08;
+        slot->unk0a = value.unk0a;
+        uint64_t saved = value.unk00;
+        value.unk00 = 0;
+        slot->unk00 = saved;
+        value.unk08 = 0;
+        value.unk0a = 0;
+    }
+    return index;
+}
+}   // namespace f4m_140cf8fa0
+
+// @f4 0x140cf9010
+// BSTLocklessQueue::PtrMultiProdCons<BGSSaveLoadThread::AsyncRequest,16,0>::Add   bstlocklessqueue.h:218
+namespace f4m_140cf9020 {
+struct LockFreeQueue_140cf9020 {
+    void* items[0x10];
+    volatile long readHead;
+    uint32_t pad00;
+    uint64_t gap1_00;
+    uint64_t gap1_01;
+    uint64_t gap1_02;
+    uint64_t gap1_03;
+    uint64_t gap1_04;
+    uint64_t gap1_05;
+    uint64_t gap1_06;
+    uint64_t gap1_07;
+    uint64_t gap1_08;
+    uint64_t gap1_09;
+    uint64_t gap1_10;
+    uint64_t gap1_11;
+    uint64_t gap1_12;
+    uint64_t gap1_13;
+    uint64_t gap1_14;
+    volatile long readTail;
+    uint32_t pad01;
+    uint64_t gap2_00;
+    uint64_t gap2_01;
+    uint64_t gap2_02;
+    uint64_t gap2_03;
+    uint64_t gap2_04;
+    uint64_t gap2_05;
+    uint64_t gap2_06;
+    uint64_t gap2_07;
+    uint64_t gap2_08;
+    uint64_t gap2_09;
+    uint64_t gap2_10;
+    uint64_t gap2_11;
+    uint64_t gap2_12;
+    uint64_t gap2_13;
+    uint64_t gap2_14;
+    volatile long writeTail;
+    uint32_t pad02;
+    uint64_t gap3_00;
+    uint64_t gap3_01;
+    uint64_t gap3_02;
+    uint64_t gap3_03;
+    uint64_t gap3_04;
+    uint64_t gap3_05;
+    uint64_t gap3_06;
+    uint64_t gap3_07;
+    uint64_t gap3_08;
+    uint64_t gap3_09;
+    uint64_t gap3_10;
+    uint64_t gap3_11;
+    uint64_t gap3_12;
+    uint64_t gap3_13;
+    uint64_t gap3_14;
+    volatile long writeHead;
+
+    void BSTLocklessQueue_PtrMultiProdCons_Add(void* item);
+};
+
+// Pushes an item into a lock-free ring buffer and advances the write tail.
+// src: reasoned name
+void LockFreeQueue_140cf9020::BSTLocklessQueue_PtrMultiProdCons_Add(void* item) {
+    long head;
+    for (head = writeHead; ; head = writeHead) {
+        if (((readTail ^ (head + 1)) & 0xf) == 0) {
+            Sleep(0);
+        } else if (_InterlockedCompareExchange(&writeHead, head + 1, head) == head) {
+            break;
+        }
+    }
+    items[head & 0xf] = item;
+    long tail = writeTail;
+    if (items[tail & 0xf]) {
+        do {
+            if (writeTail == writeHead) {
+                break;
+            }
+            if (_InterlockedCompareExchange(&writeTail, tail + 1, tail) != tail) {
+                break;
+            }
+            tail = writeTail;
+        } while (items[tail & 0xf]);
+    }
+}
+}   // namespace f4m_140cf9020
+
+// @f4 0x140cf9140
+// BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation *,BGSLocation *,BSTSetKeyValuePolicy> >::Allocate   bstscattertable.h:1665
+namespace f4m_140cf9150 {
+class MemoryManager;
+class ArrayAllocator;
+
+extern MemoryManager DAT_1438cc980;
+extern uint32_t DAT_1438cce00;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
+
+void* BSTScatterTableHeapAllocator_Allocate_2(ArrayAllocator*, uint32_t count)
+{
+    if (DAT_1438cce00 != 2)
+        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+
+    const size_t elementSize = 16;
+    return MemoryManager_Allocate(&DAT_1438cc980, count * elementSize, 0, false);
+}
+}   // namespace f4m_140cf9150
+
+// @f4 0x140cf9220
+// BSprintf   bsstring_win32.h:47
+namespace f4m_140cf9230 {
+int BSprintf(const char* format, ...)
+{
+    va_list args;
+    va_start(args, format);
+    return vprintf(format, args);
+}
+}   // namespace f4m_140cf9230
+
+// @f4 0x140cf92c0
+// BSTArray<NiPointer<bhkCharProxyController>,BSScrapArrayAllocator>::Clear   bstarray.inl:1188
+namespace f4m_140cf92d0 {
+// The base of the engine's reference-counted objects.  src: PC_PDB_2019 (class name)
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    void DecRefCount()
+    {
+        uint32_t newRefCount = _InterlockedDecrement(&refCount);
+        if (newRefCount == 0) {
+            DeleteThis();
+        }
+    }
+
+    long refCount;
+};
+
+// A counted reference to an object.  src: PC_PDB_2019 (class name)
+template <class T>
+class NiPointer
+{
+public:
+    ~NiPointer()
+    {
+        if (object) {
+            object->DecRefCount();
+        }
+    }
+
+    T* object;
+};
+
+// The first base of bhkCharProxyController; it is not identified yet.
+class Unknown140cf92d0Base
+{
+public:
+    virtual ~Unknown140cf92d0Base();
+    uint64_t unk08;
+};
+
+// src: PC_PDB_2019 (class name)
+class bhkCharProxyController : public Unknown140cf92d0Base, public NiRefObject
+{
+};
+
+// The block of a BSTArray taken from a thread's scrap heap.  src: PC_PDB_2019 (class name)
+class BSScrapArrayAllocator
+{
+public:
+    void Deallocate();
+
+    uint64_t unk00;
+    void* data;
+    uint32_t capacity;
+};
+
+// The engine's dynamic array: the allocator's block followed by the element count.  src: PC_PDB_2019 (class name)
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    void Clear(bool freeMemory);
+};
+
+// Destroys every element, optionally frees the block, and empties the array.
+// src: PC_PDB_2019 0x140cf92d0
+template <class T, class Allocator>
+void BSTArray<T, Allocator>::Clear(bool freeMemory)
+{
+    T* items = static_cast<T*>(this->data);
+    if (items) {
+        uint32_t count = size;
+        for (uint32_t i = 0; i < count; ++i) {
+            items[i].~T();
+        }
+        if (freeMemory) {
+            this->Deallocate();
+        }
+        size = 0;
+    }
+}
+
+template void BSTArray<NiPointer<bhkCharProxyController>, BSScrapArrayAllocator>::Clear(bool);
+}   // namespace f4m_140cf92d0
+
+// @f4 0x140cf93d0
+// BSTLocklessQueue::PtrMultiProdCons<BGSSaveLoadThread::AsyncRequest,16,0>::Clear   bstlocklessqueue.h:202
+namespace f4m_140cf93e0 {
+// BSTLocklessQueue_PtrMultiProdCons_Clear: clears the object's 0x80-byte table and empties its four 128-byte buckets.
+// src: reasoned (name unknown)
+
+struct Bucket_140cf93e0 {
+    uint32_t count;        // 00
+    uint32_t entries[31];  // 04
+};
+
+struct Object_140cf93e0 {
+    void BSTLocklessQueue_PtrMultiProdCons_Clear();
+
+    uint64_t       table[0x10];  // 0
+    Bucket_140cf93e0 buckets[4];    // 80
+};
+
+void Object_140cf93e0::BSTLocklessQueue_PtrMultiProdCons_Clear()
+{
+    memset(table, 0, sizeof(table));
+    buckets[0].count = 0;
+    buckets[2].count = 0;
+    buckets[1].count = 0;
+    buckets[3].count = 0;
+}
+}   // namespace f4m_140cf93e0
+
+// @f4 0x140cf9530
+// BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation *,BGSLocation *,BSTSetKeyValuePolicy> >::Deallocate   bstscattertable.h:1666
+namespace f4m_140cf9540 {
+class MemoryManager;
+
+extern MemoryManager DAT_1438cc980;
+extern uint32_t DAT_1438cce00;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+void BSTScatterTableHeapAllocator_Deallocate(void*, void* block)
+{
+    if (DAT_1438cce00 != 2)
+        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+
+    MemoryManager_Deallocate(&DAT_1438cc980, block, false);
+}
+}   // namespace f4m_140cf9540
+
+// @f4 0x140cf95b0
+// BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64,NiPointer<CombatObjectBase>,BSTScatterTableDefaultKVStorage> >::Deallocate   bstscattertable.h:1666
+namespace f4m_140cf95c0 {
+class MemoryManager;
+
+extern MemoryManager DAT_1438cc980;
+extern uint32_t DAT_1438cce00;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+void BSTScatterTableHeapAllocator_Deallocate_3(void*, void* block)
+{
+    if (DAT_1438cce00 != 2)
+        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+
+    MemoryManager_Deallocate(&DAT_1438cc980, block, false);
+}
+}   // namespace f4m_140cf95c0
+
+// @f4 0x140cf9630
+// BSTSingletonSDMOpStaticBuffer<CombatObjectSharedSaveLoadManager>::Destroy   bstsingleton.h:225
+namespace f4m_140cf9640 {
+extern uint64_t DAT_145a73640;
+extern __declspec(thread) uint64_t CombatObjectSaveLoadManager_pInstance;
+void BSTScatterTableBase_dtor(uint64_t);
+
+void BSTSingletonSDMOpStaticBuffer_Destroy(int64_t argument1)
+
+{
+  CombatObjectSaveLoadManager_pInstance = 0;
+  BSTScatterTableBase_dtor((uint64_t)(argument1 + 0x10));
+  DAT_145a73640 = 0;
+  return;
+}
+}   // namespace f4m_140cf9640
+
+// @f4 0x140cf9700
+// BSTArray<NiPointer<bhkCharProxyController>,BSScrapArrayAllocator>::DestructItems   bstarray.inl:1452
+namespace f4m_140cf9710 {
+class NiRefObject {
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    void DecRefCount()
+    {
+        if (_InterlockedDecrement(&refCount) == 0)
+            DeleteThis();
+    }
+
+private:
+    volatile long refCount;
+};
+
+class NiCollisionObject : public NiObject {};
+class bhkNPCollisionObjectBase : public NiCollisionObject {};
+class bhkNPCollisionObject : public bhkNPCollisionObjectBase {};
+class bhkNPCollisionObjectUnlinked : public bhkNPCollisionObject {};
+class bhkCharacterController : public bhkNPCollisionObjectUnlinked {};
+class hknpCharacterProxyListener : public hkReferencedObject {};
+class bhkCharProxyController : public hknpCharacterProxyListener, public bhkCharacterController {};
+
+template <class T>
+class NiPointer {
+public:
+    ~NiPointer()
+    {
+        if (object)
+            object->DecRefCount();
+    }
+
+private:
+    T* object;
+};
+
+class ScrapHeap;
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+    void DestructItems(uint32_t first, uint32_t count);
+};
+
+// src: PC_PDB_2019 0x140cf9710
+template <class T, class Allocator>
+void BSTArray<T, Allocator>::DestructItems(uint32_t first, uint32_t count)
+{
+    T* item = static_cast<T*>(this->data) + first;
+    for (uint32_t i = 0; i < count; ++i, ++item)
+        item->~T();
+}
+
+template void BSTArray<NiPointer<bhkCharProxyController>, BSScrapArrayAllocator>::DestructItems(uint32_t, uint32_t);
+}   // namespace f4m_140cf9710
+
+// @f4 0x140cfa3f0
+// BGSSaveLoadFileEntry::GetLocation   bgssaveloadfile.h:79
+namespace f4m_140cfa400 {
+extern "C" void BGSSaveLoadFileEntry_LoadData(void* self);
+
+struct FUN_140cfa400_Struct {
+    uint8_t unk00[0x18];
+    void* unk18;
+};
+
+extern "C" void* BGSSaveLoadFileEntry_GetLocation(FUN_140cfa400_Struct* self)
+{
+    if (self->unk18 == nullptr) {
+        BGSSaveLoadFileEntry_LoadData(self);
+    }
+    return self->unk18;
+}
+}   // namespace f4m_140cfa400
+
+// @f4 0x140cfa420
+// BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,BSFixedString,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<   bstscattertable.h:236
+namespace f4m_140cfa430 {
+// BSTScatterTableEntry<uint, BSFixedString>: one slot of the hash table.
+struct UintBSFixedStringEntry {
+    uint32_t key;
+    void* value;
+    UintBSFixedStringEntry* next;
+};
+
+// BSTScatterTableKernel for keys uint and values BSFixedString: the counts of a hash table.
+struct UintBSFixedStringEntryKernel {
+    uint32_t pad00;
+    uint32_t capacity;   // a power of two
+    uint32_t freeCount;
+    uint32_t freeIndex;  // where the search for a free entry goes on
+
+    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
+    UintBSFixedStringEntry* GetNewEntry(UintBSFixedStringEntry* entries);
+};
+
+// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
+UintBSFixedStringEntry* UintBSFixedStringEntryKernel::GetNewEntry(UintBSFixedStringEntry* entries)
+{
+    UintBSFixedStringEntry* entry = nullptr;
+    if (freeCount) {
+        uint32_t mask = capacity - 1;
+        do {
+            freeIndex = (freeIndex - 1) & mask;
+            if (!entries[freeIndex].next) {
+                entry = &entries[freeIndex];
+            }
+        } while (!entry);
+        --freeCount;
+    }
+    return entry;
+}
+}   // namespace f4m_140cfa430
+
+// @f4 0x140cfa480
+// BSTScatterTableKernel<BSTScatterTableTraits<BGSLocation *,BGSLocation *,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<BGSLocation *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocati   bstscattertable.h:236
+namespace f4m_140cfa490 {
+struct HashEntry_140cfa490
+{
+    uint64_t value;     // 00
+    HashEntry_140cfa490* next;    // 08
+};
+
+struct HashTable_140cfa490
+{
+    uint32_t unk00;       // 00
+    uint32_t capacity;    // 04
+    uint32_t freeCount;   // 08
+    uint32_t freeOffset;  // 0C
+};
+
+// Finds an unused entry in the table's storage, scanning down from the last free slot.
+HashEntry_140cfa490* BSTScatterTableKernel_GetNewEntry_2(HashTable_140cfa490* table, HashEntry_140cfa490* entries)
+{
+    HashEntry_140cfa490* result = 0;
+    if (table->freeCount != 0) {
+        uint32_t mask = table->capacity - 1;
+        do {
+            table->freeOffset = (table->freeOffset - 1) & mask;
+            HashEntry_140cfa490* entry = &entries[table->freeOffset];
+            if (entry->next == 0) {
+                result = entry;
+            }
+        } while (result == 0);
+        --table->freeCount;
+    }
+    return result;
+}
+}   // namespace f4m_140cfa490
+
+// @f4 0x140cfa4d0
+// BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64,BSFixedString,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned __int64>,BSTScatterTableHeapAllocator<BSTScatterTab   bstscattertable.h:236
+namespace f4m_140cfa4e0 {
+// BSTScatterTableEntry<unsigned___int64, BSFixedString>: one slot of the hash table.
+struct UInt64BSFixedStringEntry {
+    uint64_t key;
+    void* value;
+    UInt64BSFixedStringEntry* next;
+};
+
+// BSTScatterTableKernel for keys unsigned___int64 and values BSFixedString: the counts of a hash table.
+struct UInt64BSFixedStringEntryKernel {
+    uint32_t pad00;
+    uint32_t capacity;   // a power of two
+    uint32_t freeCount;
+    uint32_t freeIndex;  // where the search for a free entry goes on
+
+    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
+    UInt64BSFixedStringEntry* GetNewEntry(UInt64BSFixedStringEntry* entries);
+};
+
+// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
+UInt64BSFixedStringEntry* UInt64BSFixedStringEntryKernel::GetNewEntry(UInt64BSFixedStringEntry* entries)
+{
+    UInt64BSFixedStringEntry* entry = nullptr;
+    if (freeCount) {
+        uint32_t mask = capacity - 1;
+        do {
+            freeIndex = (freeIndex - 1) & mask;
+            if (!entries[freeIndex].next) {
+                entry = &entries[freeIndex];
+            }
+        } while (!entry);
+        --freeCount;
+    }
+    return entry;
+}
+}   // namespace f4m_140cfa4e0
+
+// @f4 0x140cfa550
+// SavefileMetadata::GetPlayerID   bgssaveloadmanager.cpp:671
+namespace f4m_140cfa560 {
+extern const char DAT_142d38020[];
+
+struct PathHolder_140cfa560
+{
+    unsigned char unk00[0x120];
+    char* cachedPath;          
+};
+
+void* TranslateFileIDToPlayerID_f(uint64_t length);
+
+void* SavefileMetadata_GetPlayerID(PathHolder_140cfa560* holder)
+{
+    char* cached = holder->cachedPath;
+    if (cached != 0)
+        return cached;
+
+    void* result = 0;
+    if (holder->unk00[0] != 0)
+    {
+        char* separator = strpbrk((char*)holder->unk00, DAT_142d38020);
+        if (separator != 0)
+            result = TranslateFileIDToPlayerID_f((uint64_t)(separator + 1));
+    }
+    return result;
+}
+}   // namespace f4m_140cfa560
+
+// @f4 0x140cfa5a0
+// BGSSaveLoadFileEntry::GetPlayerLevelProgress   bgssaveloadfile.h:78
+namespace f4m_140cfa5b0 {
+void BGSSaveLoadFileEntry_LoadData(char*);
+
+// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+void BGSSaveLoadFileEntry_GetPlayerLevelProgress(char* arg0, char* arg1, char* arg2)
+{
+    BGSSaveLoadFileEntry_LoadData(arg0);
+    uint32_t value2 = *reinterpret_cast<uint32_t*>((arg0 + 0x3C));
+    *reinterpret_cast<uint32_t*>(arg1) = value2;
+    uint32_t value3 = *reinterpret_cast<uint32_t*>((arg0 + 0x40));
+    *reinterpret_cast<uint32_t*>(arg2) = value3;
+}
+}   // namespace f4m_140cfa5b0
+
+// @f4 0x140cfa5e0
+// BGSSaveLoadFileEntry::GetPlayerTitle   bgssaveloadfile.h:76
+namespace f4m_140cfa5f0 {
+// src: reasoned name
+struct Object {
+    char unknown000[0x10];
+    void* result;
+
+    void* BGSSaveLoadFileEntry_GetPlayerTitle();
+};
+
+void BGSSaveLoadFileEntry_LoadData(Object* object);
+
+// Updates the object, then returns its result.
+void* Object::BGSSaveLoadFileEntry_GetPlayerTitle()
+{
+    BGSSaveLoadFileEntry_LoadData(this);
+    return result;
+}
+}   // namespace f4m_140cfa5f0
+
+// @f4 0x140cfa610
+// BGSSaveLoadFileEntry::GetSaveGameNumber   bgssaveloadfile.h:74
+namespace f4m_140cfa620 {
+struct LazyIndex {
+    uint32_t unk00;
+    uint32_t unk04;
+    uint32_t unk08;
+    uint32_t unk0c;
+    uint32_t unk10;
+    uint32_t unk14;
+    uint32_t unk18;
+    uint32_t unk1c;
+    uint32_t unk20;
+    uint32_t unk24;
+    uint32_t unk28;
+    uint32_t unk2c;
+    uint32_t unk30;
+    int index;
+};
+
+void BGSSaveLoadFileEntry_LoadData(LazyIndex* self);
+
+// BGSSaveLoadFileEntry_GetSaveGameNumber: returns the index, computing it on first use (-1 means not computed).  src: reasoned name (placeholder kept)
+int BGSSaveLoadFileEntry_GetSaveGameNumber(LazyIndex* self)
+{
+    if (self->index == -1)
+        BGSSaveLoadFileEntry_LoadData(self);
+    return self->index;
+}
+}   // namespace f4m_140cfa620
+
+// @f4 0x140cfa640
+// SavefileMetadata::GetSaveNumber   bgssaveloadmanager.cpp:645
+namespace f4m_140cfa650 {
+struct SaveNameInfo_140cfa650
+{
+    char name[0x11c];          
+    uint32_t cachedIndex;      
+    uint8_t unk120[0x39];      
+    uint8_t hasCachedIndex;    
+};
+
+int SavefileMetadata_GetSaveNumber(SaveNameInfo_140cfa650* info)
+{
+    if (info->hasCachedIndex)
+        return info->cachedIndex;
+
+    int index = 1;
+    if (_strnicmp(info->name, "Autosave", 8) == 0)
+        index = atoi(info->name + 8);
+    else if (_strnicmp(info->name, "Save", 4) == 0)
+        index = atoi(info->name + 4);
+
+    return index;
+}
+}   // namespace f4m_140cfa650
+
+// @f4 0x140cfa6d0
+// BSTScatterTableDefaultHashPolicy<BGSLocation *>::Hash   bstscattertable.h:1634
+namespace f4m_140cfa6e0 {
+void BSCRC32_GenerateCRC(uint32_t* result, uint64_t value, uint32_t seed);
+
+uint32_t BSTScatterTableDefaultHashPolicy_Hash(void* unused, const uint64_t* value)
+{
+    uint32_t hash;
+    BSCRC32_GenerateCRC(&hash, *value, 0);
+    return hash;
+}
+}   // namespace f4m_140cfa6e0
+
+// @f4 0x140cfaad0
+// BSTSingletonSDM<CombatObjectSharedSaveLoadManager,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
+namespace f4m_140cfaae0 {
+extern uint64_t DAT_145a73640;
+extern __declspec(thread) uint64_t CombatObjectSaveLoadManager_pInstance;
+void BSTScatterTableBase_dtor(uint64_t);
+
+void BSTSingletonSDM_KillSDM(void)
+
+{
+  int64_t value1;
+  value1 = DAT_145a73640;
+  if (DAT_145a73640 != 0) {
+    CombatObjectSaveLoadManager_pInstance = 0
+    ;
+    BSTScatterTableBase_dtor((uint64_t)(value1 + 0x10));
+    DAT_145a73640 = 0;
+  }
+  return;
+}
+}   // namespace f4m_140cfaae0
+
+// @f4 0x140cfab20
+// BSTSingletonSDMBase<BSTSDMTraits<CombatObjectSharedSaveLoadManager,BSTSingletonSDMOpStaticBuffer<CombatObjectSharedSaveLoadManager> > >::KillSDM   bstsingleton.h:128
+namespace f4m_140cfab30 {
+extern uint64_t DAT_145a73640;
+extern __declspec(thread) uint64_t CombatObjectSaveLoadManager_pInstance;
+void BSTScatterTableBase_dtor(uint64_t);
+
+void BSTSingletonSDMBase_KillSDM(void)
+
+{
+  int64_t value1;
+  value1 = DAT_145a73640;
+  if (DAT_145a73640 != 0) {
+    CombatObjectSaveLoadManager_pInstance = 0
+    ;
+    BSTScatterTableBase_dtor((uint64_t)(value1 + 0x10));
+    DAT_145a73640 = 0;
+  }
+  return;
+}
+}   // namespace f4m_140cfab30
+
+// @f4 0x140cfab70
+// LoadGameJob::Data::LoadGame   bgssaveloadmanager.cpp:1519
+namespace f4m_140cfab80 {
+uint8_t BGSSaveLoadManager_DoLoadGame(void* source, void* destination, uint32_t count, uint32_t mode, uint8_t primary, uint8_t secondary);
+
+struct Object {
+    void* unknown000;
+    void* unknown008;
+    uint32_t unknown010;
+    uint32_t unknown014;
+    uint8_t unknown018;
+    uint8_t unknown019;
+    uint8_t unknown01a;
+};
+
+uint8_t LoadGameJob_Data_LoadGame(Object* object)
+{
+    uint8_t result = BGSSaveLoadManager_DoLoadGame(object->unknown000, object->unknown008, object->unknown010, object->unknown014, object->unknown018, object->unknown019);
+    object->unknown01a = result;
+    return result;
+}
+}   // namespace f4m_140cfab80
+
+// @f4 0x140cfabe0
+// BSTLocklessQueue::PtrMultiProdCons<BGSSaveLoadThread::AsyncRequest,16,0>::Next   bstlocklessqueue.h:289
+namespace f4m_140cfabf0 {
+// Lock-free bounded ring queue: claim a slot at the head index with a CAS,
+// detach the entry, then advance the reclaim index while released slots are empty.
+// src: reasoned name
+struct DshRing_140cfabf0 {
+    void* slots[16];
+    volatile long head;
+    char pad1[0x7C];
+    volatile long reclaim;
+    char pad2[0x7C];
+    volatile long tail;
+};
+
+void* RingQueuePop_140cfabf0(DshRing_140cfabf0* q)
+{
+    long head = q->head;
+    long tail = q->tail;
+    for (;;) {
+        if (head == tail)
+            return nullptr;
+        if (_InterlockedCompareExchange(&q->head, head + 1, head) == head)
+            break;
+        head = q->head;
+        tail = q->tail;
+    }
+
+    void** slot = q->slots + ((unsigned long)head & 0xf);
+    void* item = *slot;
+    *slot = nullptr;
+
+    long n = q->reclaim;
+    for (;;) {
+        if (q->slots[q->reclaim & 0xf] != nullptr)
+            break;
+        if (q->reclaim == q->head)
+            break;
+        if (_InterlockedCompareExchange(&q->reclaim, n + 1, n) != n)
+            break;
+        n = q->reclaim;
+    }
+    return item;
+}
+}   // namespace f4m_140cfabf0
+
+// @f4 0x140cfac90
+// BSTScatterTableKernel<BSTScatterTableTraits<BGSLocation *,BGSLocation *,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<BGSLocation *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocati   bstscattertable.h:148
+namespace f4m_140cfaca0 {
+// Does nothing (an empty override or callback).
+void BSTScatterTableKernel_NoOpFunctor_2()
+{
+}
+}   // namespace f4m_140cfaca0
+
+// @f4 0x140cfacb0
+// BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64,NiPointer<CombatObjectBase>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned __int64>,BSTScatterTableHeapAllocator   bstscattertable.h:148
+namespace f4m_140cfacc0 {
+// Does nothing (an empty override or callback).
+void BSTScatterTableKernel_NoOpFunctor_3()
+{
+}
+}   // namespace f4m_140cfacc0
+
+// @f4 0x140cfb2d0
+// BSTCommonStaticMessageQueue<BGSSaveLoadThread::AsyncRequest,8>::Pop   bstmessagequeue.h:298
+namespace f4m_140cfb2e0 {
+void BSTCommonStaticMessageQueue_TryPop();
+
+void BSTCommonStaticMessageQueue_Pop(void)
+{
+    BSTCommonStaticMessageQueue_TryPop();
+    return;
+}
+}   // namespace f4m_140cfb2e0
+
+// @f4 0x140cfb2e0
+// `anonymous namespace'::PlayerIDUpdater::ProcessEvent   bgssaveloadmanager.cpp:317
+namespace f4m_140cfb2f0 {
+extern unsigned char MainMenu_bLoadFromMainMenu;
+extern void* pSaveLoadManager;
+void BGSSaveLoadManager_UpdateCurrentPlayerID(void*, unsigned char);
+
+int PlayerIDUpdater_ProcessEvent()
+{
+    if (MainMenu_bLoadFromMainMenu == 0)
+    {
+        BGSSaveLoadManager_UpdateCurrentPlayerID(pSaveLoadManager, 1);
+    }
+    return 0;
+}
+}   // namespace f4m_140cfb2f0
+
+// @f4 0x140cfb320
+// BSTCommonStaticMessageQueue<BGSSaveLoadThread::AsyncRequest,8>::Push   bstmessagequeue.h:270
+namespace f4m_140cfb330 {
+void BSTCommonStaticMessageQueue_TryPush();
+
+void BSTCommonStaticMessageQueue_Push(void)
+{
+    BSTCommonStaticMessageQueue_TryPush();
+    return;
+}
+}   // namespace f4m_140cfb330
+
+// @f4 0x140cfb330
+// BSSaveDataSystemUtility::QActive   bssavedatasystemutility.h:45
+namespace f4m_140cfb340 {
+struct UnkObject {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint8_t unk10;
+};
+
+unsigned int BSSaveDataSystemUtility_QActive(UnkObject* self) {
+    return self->unk10;
+}
+}   // namespace f4m_140cfb340
+
+// @f4 0x140cfb340
+// BSTSingletonSDMOpStaticBuffer<CombatObjectSharedSaveLoadManager>::QBuffer   bstsingleton.h:212
+namespace f4m_140cfb350 {
+extern char DAT_145a73650;
+
+class BGSProcedureRangeExecState
+{
+public:
+    const void* BSTSingletonSDMOpStaticBuffer_QBuffer() const;
+};
+
+const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_QBuffer() const
+{
+    return &DAT_145a73650;
+}
+}   // namespace f4m_140cfb350
+
+// @f4 0x140cfb350
+// BGSSaveLoadThread::QBusy   bgssaveloadmanager.h:77
+namespace f4m_140cfb360 {
+struct UnkObject {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint8_t unk50;
+    uint8_t unk51;
+};
+
+unsigned int BGSSaveLoadThread_QBusy(UnkObject* self) {
+    return self->unk51;
+}
+}   // namespace f4m_140cfb360
+
+// @f4 0x140cfb360
+// BSTHashMapBase<BSTHashMapTraits<unsigned __int64,BSFixedString,BSTDefaultScatterTable<unsigned __int64,BSFixedString> > >::QContainsKey   bsthashmap.h:216
+namespace f4m_140cfb370 {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x8];
+    unsigned char m8; // +0x8
+};
+
+void BSTScatterTableBase_QContainsKeyImpl(void*);
+
+void BSTHashMapBase_QContainsKey(Object* apArg1)
+{
+    BSTScatterTableBase_QContainsKeyImpl(&apArg1->m8);
+}
+}   // namespace f4m_140cfb370
+
+// @f4 0x140cfb830
+// BSTScatterTableBase<BSTScatterTableTraits<BGSLocation *,BGSLocation *,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<BGSLocation *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation   bstscattertable.h:916
+namespace f4m_140cfb840 {
+// Hash table grow: doubles the slot count (8 when empty), makes a new slot
+// array, marks every slot empty, then re-inserts each used old slot and frees
+// the old array.
+
+extern int DAT_1438cce00;
+extern char DAT_1438cc980;
+
+void MemoryManager_UpdateInitState(void* heap, void* initState);
+void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
+void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
+void BSCRC32_GenerateCRC(unsigned int* hash, unsigned __int64 key, unsigned int seed);
+
+struct Entry_FUN_140cfb840
+{
+    unsigned __int64 key;
+    Entry_FUN_140cfb840* next;
+};
+
+struct Table_FUN_140cfb840
+{
+    unsigned int pad00;
+    unsigned int capacity;
+    unsigned int freeCount;
+    unsigned int freeIndex;
+    void* pad10;
+    void* sentinel;
+    Entry_FUN_140cfb840* entries;
+};
+
+void BSTScatterTableKernel_SetAt_5(Table_FUN_140cfb840* table, Entry_FUN_140cfb840* entries, unsigned int hash, Entry_FUN_140cfb840* source);
+
+void BSTScatterTableBase_Rehash(Table_FUN_140cfb840* table)
+{
+    unsigned int oldCapacity = table->capacity;
+    Entry_FUN_140cfb840* oldEntries = table->entries;
+    unsigned int newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+
+    if (DAT_1438cce00 != 2)
+        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+    Entry_FUN_140cfb840* entries = (Entry_FUN_140cfb840*)MemoryManager_Allocate(&DAT_1438cc980, (size_t)newCapacity * sizeof(Entry_FUN_140cfb840), 0, false);
+    table->capacity = newCapacity;
+    table->freeCount = newCapacity;
+    table->entries = entries;
+    table->freeIndex = newCapacity;
+
+    if (entries)
+    {
+        for (unsigned int n = newCapacity; n; --n)
+        {
+            entries->next = 0;
+            ++entries;
+        }
+    }
+
+    if (oldEntries)
+    {
+        Entry_FUN_140cfb840* e = oldEntries;
+        while (oldCapacity)
+        {
+            --oldCapacity;
+            if (e->next)
+            {
+                unsigned int hash;
+                BSCRC32_GenerateCRC(&hash, e->key, 0);
+                BSTScatterTableKernel_SetAt_5(table, table->entries, hash, e);
+            }
+            ++e;
+        }
+        if (DAT_1438cce00 != 2)
+            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+        MemoryManager_Deallocate(&DAT_1438cc980, oldEntries, false);
+    }
+}
+}   // namespace f4m_140cfb840
+
+// @f4 0x140cfbb50
+// BSTHashMapBase<BSTHashMapTraits<unsigned __int64,BSFixedString,BSTDefaultScatterTable<unsigned __int64,BSFixedString> > >::RemoveAt   bsthashmap.h:228
+namespace f4m_140cfbb60 {
+// BSTHashMapBase_RemoveAt: hashes a pointer key and inserts (key, value) into the hash table at +0x08.
+// src: reasoned (shape of a BSTHashMap insert; name unknown)
+
+void BSCRC32_GenerateCRC(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
+
+struct Table_140cfbb60
+{
+	uint64_t unk00;
+	uint64_t unk08;
+	uint64_t unk10;
+	uint64_t unk18;
+	void*    entries;  // 20
+
+	void BSTScatterTableKernel_ConditionalRemoveAt(void* a_entries, uint32_t a_hash, void* const& a_key, void* const& a_value);
+};
+
+struct Owner_140cfbb60
+{
+	void*           vtbl;   // 00
+	Table_140cfbb60 table;  // 08
+
+	void BSTHashMapBase_RemoveAt(void* const& a_key, void* a_value);
+};
+void Owner_140cfbb60::BSTHashMapBase_RemoveAt(void* const& a_key, void* a_value)
+{
+	Table_140cfbb60* t = &table;
+	uint32_t hash;
+	BSCRC32_GenerateCRC(&hash, a_key, 0);
+	void* value = a_value;
+	t->BSTScatterTableKernel_ConditionalRemoveAt(t->entries, hash, a_key, value);
+}
+}   // namespace f4m_140cfbb60
+
+// @f4 0x140cfbc40
+// BSTArray<BSStringT<char,-1,DynamicMemoryManagementPol>,BSScrapArrayAllocator>::RemoveLast   bstarray.inl:1173
+namespace f4m_140cfbc50 {
+extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
+extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
+extern "C" uint32_t DAT_1438cce00;
+extern "C" void* DAT_1438cc980;
+
+struct Cls_140cfbc50 {
+    uint8_t unk00[8];
+    void** data;
+    uint8_t unk10[8];
+    uint32_t count;
+};
+
+extern "C" void BSTArray_RemoveLast(Cls_140cfbc50* self)
+{
+    uint32_t idx = self->count - 1;
+    void** slot = reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->data) + (static_cast<uint64_t>(idx) << 4));
+    void* ptr = *slot;
+    if (ptr != nullptr) {
+        if (DAT_1438cce00 != 2U) {
+            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+        }
+        MemoryManager_Deallocate(&DAT_1438cc980, ptr, false);
+        *slot = nullptr;
+    }
+    --self->count;
+}
+}   // namespace f4m_140cfbc50
+
+// @f4 0x140cfbd00
+// BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,BSFixedString,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<   bstscattertable.h:370
+namespace f4m_140cfbd10 {
+struct ScatterEntry
+{
+    uint32_t key;
+    uint64_t value;
+    ScatterEntry* next;
+};
+
+struct ScatterTable
+{
+    uint32_t unknown;
+    uint32_t capacity;
+    uint32_t freeCount;
+    uint32_t freeCursor;
+    ScatterEntry* chainEnd;
+};
+
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
+
+// Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
+bool BSTScatterTableKernel_SetAt_4(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+{
+    bool inserted = false;
+    if (entries) {
+        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        if (!bucket->next) {
+            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            bucket->next = table->chainEnd;
+            --table->freeCount;
+            inserted = true;
+        } else {
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry(table, entries);
+            uint32_t residentHash;
+            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
+            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (bucket == home) {
+                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                freeEntry->next = bucket->next;
+                bucket->next = freeEntry;
+            } else {
+                while (home->next != bucket) {
+                    home = home->next;
+                }
+                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
+                home->next = freeEntry;
+                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                bucket->next = table->chainEnd;
+            }
+            inserted = true;
+        }
+    }
+    return inserted;
+}
+}   // namespace f4m_140cfbd10
+
+// @f4 0x140cfbe50
+// BSTScatterTableKernel<BSTScatterTableTraits<BGSLocation *,BGSLocation *,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<BGSLocation *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocati   bstscattertable.h:370
+namespace f4m_140cfbe60 {
+struct SetEntry
+{
+    uint64_t key;
+    SetEntry* next;
+};
+
+struct SetTable
+{
+    uint32_t unknown;
+    uint32_t capacity;
+    uint32_t freeCount;
+    uint32_t freeCursor;
+    SetEntry* chainEnd;
+};
+
+extern void BSCRC32_GenerateCRC(uint32_t* result, uint64_t key, uint32_t seed);
+
+inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
+{
+    SetEntry* result = 0;
+    if (table->freeCount) {
+        do {
+            table->freeCursor = (table->freeCursor - 1) & (table->capacity - 1);
+            SetEntry* entry = &entries[table->freeCursor];
+            if (!entry->next) {
+                result = entry;
+            }
+        } while (!result);
+        --table->freeCount;
+    }
+    return result;
+}
+
+// Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
+bool BSTScatterTableKernel_SetAt_5(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
+{
+    if (entries) {
+    SetEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+    if (!bucket->next) {
+        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
+        bucket->next = table->chainEnd;
+        --table->freeCount;
+        return true;
+    }
+    SetEntry* freeEntry = GetFreeEntry(table, entries);
+    uint32_t residentHash;
+    BSCRC32_GenerateCRC(&residentHash, bucket->key, 0);
+    SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
+    if (bucket == home) {
+        memcpy_s(freeEntry, sizeof(*freeEntry), value, sizeof(*value));
+        freeEntry->next = bucket->next;
+        bucket->next = freeEntry;
+    } else {
+        while (home->next != bucket) {
+            home = home->next;
+        }
+        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
+        home->next = freeEntry;
+        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
+        bucket->next = table->chainEnd;
+    }
+    return true;
+    }
+    return false;
+}
+}   // namespace f4m_140cfbe60
+
+// @f4 0x140cfbff0
+// BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64,BSFixedString,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned __int64>,BSTScatterTableHeapAllocator<BSTScatterTab   bstscattertable.h:370
+namespace f4m_140cfc000 {
+struct ScatterEntry
+{
+    uint64_t key;
+    uint64_t value;
+    ScatterEntry* next;
+};
+
+struct ScatterTable
+{
+    uint32_t unknown;
+    uint32_t capacity;
+    uint32_t freeCount;
+    uint32_t freeCursor;
+    ScatterEntry* chainEnd;
+};
+
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_3(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC(uint32_t* result, uint64_t key, uint32_t seed);
+
+// Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
+bool BSTScatterTableKernel_SetAt_6(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+{
+    bool inserted = false;
+    if (entries) {
+        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        if (!bucket->next) {
+            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            bucket->next = table->chainEnd;
+            --table->freeCount;
+            inserted = true;
+        } else {
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_3(table, entries);
+            uint32_t residentHash;
+            BSCRC32_GenerateCRC(&residentHash, bucket->key, 0);
+            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (bucket == home) {
+                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                freeEntry->next = bucket->next;
+                bucket->next = freeEntry;
+            } else {
+                while (home->next != bucket) {
+                    home = home->next;
+                }
+                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
+                home->next = freeEntry;
+                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                bucket->next = table->chainEnd;
+            }
+            inserted = true;
+        }
+    }
+    return inserted;
+}
+}   // namespace f4m_140cfc000
+
+// @f4 0x140cfc280
+// BSTScatterTableBase<BSTScatterTableTraits<BGSLocation *,BGSLocation *,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<BGSLocation *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation   bstscattertable.h:1077
+namespace f4m_140cfc290 {
+struct HashMap_140cfc290
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    void* entries;  // 20
+};
+
+void BSCRC32_GenerateCRC(uint32_t* hash, void* key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_2(HashMap_140cfc290* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
+void BSTScatterTableBase_Rehash(HashMap_140cfc290* map);
+
+void BSTScatterTableBase_SetAtImpl_5(HashMap_140cfc290* map, void** key, void** value)
+{
+    bool result;
+    uint32_t hash;
+    BSCRC32_GenerateCRC(&hash, *key, 0);
+    const uint32_t keyHash = hash;
+    while (!BSTScatterTableKernel_SetAt_2(map, map->entries, keyHash, key, value, &result))
+        BSTScatterTableBase_Rehash(map);
+}
+}   // namespace f4m_140cfc290
+
+// @f4 0x140cfc5c0
+// BSTCommonStaticMessageQueue<BGSSaveLoadThread::AsyncRequest,8>::TryPop   bstmessagequeue.h:279
+namespace f4m_140cfc5d0 {
+extern "C" void* BSTLocklessQueue_PtrMultiProdCons_Next(void* ring);
+extern "C" void BSFixedString_op_assign(void* dst, void* src);
+extern "C" void BSFixedString_dtor(void* self);
+extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add(void* self, void* item);
+
+struct Cls_140cfc5d0 {
+    uint8_t unk00[0x680];
+    uint8_t* unk680;
+};
+
+struct Item_140cfc5d0 {
+    uint32_t unk00;
+    uint8_t unk04[4];
+    void* unk08;
+    void* unk10;
+    uint8_t unk18[8];
+};
+
+extern "C" bool BSTCommonStaticMessageQueue_TryPop(Cls_140cfc5d0* self, Item_140cfc5d0* out)
+{
+    void* item;
+    if (self->unk680 != nullptr) {
+        item = BSTLocklessQueue_PtrMultiProdCons_Next(self->unk680 + 0x100);
+    } else {
+        item = nullptr;
+    }
+    bool result = item != nullptr;
+    if (result) {
+        Item_140cfc5d0* src = static_cast<Item_140cfc5d0*>(item);
+        out->unk00 = src->unk00;
+        out->unk08 = src->unk08;
+        out->unk10 = src->unk10;
+        BSFixedString_op_assign(&out->unk18, &src->unk18);
+        BSFixedString_dtor(&src->unk18);
+        BSTLocklessQueue_PtrMultiProdCons_Add(self->unk680 + 0x380, item);
+    }
+    return result;
+}
+}   // namespace f4m_140cfc5d0
+
+// @f4 0x140cfc670
+// BSTCommonStaticMessageQueue<BGSSaveLoadThread::AsyncRequest,8>::TryPush   bstmessagequeue.h:253
+namespace f4m_140cfc680 {
+extern "C" void* BSTLocklessQueue_PtrMultiProdCons_Next(void* self);
+extern "C" void BSFixedString_ctor_3(void* self, const void* other);
+extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add(void* self, void* item);
+
+struct Cls_140cfc680 {
+    uint8_t unk00[0x680];
+    uint8_t* unk680;
+};
+
+struct Item_140cfc680 {
+    uint32_t unk00;
+    uint32_t unk04;
+    void* unk08;
+    void* unk10;
+    uint8_t unk18[0x18];
+};
+
+extern "C" bool BSTCommonStaticMessageQueue_TryPush(Cls_140cfc680* self, Item_140cfc680* src)
+{
+    void* rax = BSTLocklessQueue_PtrMultiProdCons_Next(self->unk680 + 0x380);
+    bool dil = rax != nullptr;
+    if (dil) {
+        Item_140cfc680* rbx;
+        if (rax != nullptr) {
+            rbx = static_cast<Item_140cfc680*>(rax);
+            rbx->unk00 = src->unk00;
+            rbx->unk08 = src->unk08;
+            rbx->unk10 = src->unk10;
+            BSFixedString_ctor_3(&rbx->unk18, &src->unk18);
+        } else {
+            rbx = nullptr;
+        }
+        BSTLocklessQueue_PtrMultiProdCons_Add(self->unk680 + 0x100, rbx);
+    }
+    return dil;
+}
+}   // namespace f4m_140cfc680
+
+// @f4 0x142a9ce50
+// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
+namespace f4m_142a9ce60 {
+extern unsigned char DAT_1438cd038[];
+void destroy_HandleEntries();
+int atexit_f(void (*callback)());
+
+// src: REASONED; clears the entry pointers and registers the exit callback.
+int init_HandleEntries() {
+    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
+    const int entryCount = 0x200000;
+    int remaining = entryCount - 1;
+    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
+    do {
+        entry->pointer = nullptr;
+        ++entry;
+    } while (--remaining >= 0);
+    return atexit_f(destroy_HandleEntries);
+}
+}   // namespace f4m_142a9ce60
+
+// @f4 0x142a9ce80
+// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
+namespace f4m_142a9ce90 {
+extern unsigned char BSPointerHandleManager_HandleManagerLock[];
+void BSReadWriteLock_ctor(void*);
+
+void init_HandleManagerLock()
+{
+    BSReadWriteLock_ctor(BSPointerHandleManager_HandleManagerLock);
+}
+}   // namespace f4m_142a9ce90
+
+// @f4 0x142a9ce90
+// `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bstsingleton.h:138
+namespace f4m_142a9cea0 {
+extern float Render_Matrix3x4_Identity[3][4];
+
+// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+void InitIdentityMatrix_142a9cea0()
+{
+    for (int row = 0; row < 3; ++row)
+        for (int col = 0; col < 4; ++col)
+            Render_Matrix3x4_Identity[row][col] = 0.0f;
+    Render_Matrix3x4_Identity[0][0] = 1.0f;
+    Render_Matrix3x4_Identity[1][1] = 1.0f;
+    Render_Matrix3x4_Identity[2][2] = 1.0f;
+}
+}   // namespace f4m_142a9cea0
+
+// @f4 0x142a9cee0
+// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
+namespace f4m_142a9cef0 {
+void destroy_MaxKeyValue();
+void atexit_f(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_MaxKeyValue()
+{
+    atexit_f(destroy_MaxKeyValue);
+}
+}   // namespace f4m_142a9cef0
+
+// @f4 0x142a9cef0
+// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
+namespace f4m_142a9cf00 {
+void destroy_MaxKeyValue_2();
+void atexit_f(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_MaxKeyValue_2()
+{
+    atexit_f(destroy_MaxKeyValue_2);
+}
+}   // namespace f4m_142a9cf00
+
+// @f4 0x142a9cf00
+// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
+namespace f4m_142a9cf10 {
+void destroy_MaxKeyValue_3();
+void atexit_f(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_MaxKeyValue_3()
+{
+    atexit_f(destroy_MaxKeyValue_3);
+}
+}   // namespace f4m_142a9cf10
+
+// @f4 0x142a9cf10
+// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMaterialDB::DBTraits,BSResource::EntryDB<BSMaterialDB::DBTrait   bsresourcestreamer.h:162
+namespace f4m_142a9cf20 {
+void destroy_MaxKeyValue_4();
+void atexit_f(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_MaxKeyValue_4()
+{
+    atexit_f(destroy_MaxKeyValue_4);
+}
+}   // namespace f4m_142a9cf20
+
+// @f4 0x142a9cf20
+// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
+namespace f4m_142a9cf30 {
+void destroy_MaxKeyValue_5();
+void atexit_f(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_MaxKeyValue_5()
+{
+    atexit_f(destroy_MaxKeyValue_5);
+}
+}   // namespace f4m_142a9cf30
+
+// @f4 0x142a9cf30
+// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
+namespace f4m_142a9cf40 {
+void destroy_MaxKeyValue_6();
+void atexit_f(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_MaxKeyValue_6()
+{
+    atexit_f(destroy_MaxKeyValue_6);
+}
+}   // namespace f4m_142a9cf40
+
+// @f4 0x142a9cf40
+// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
+namespace f4m_142a9cf50 {
+void destroy_MaxKeyValue_7();
+void atexit_f(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_MaxKeyValue_7()
+{
+    atexit_f(destroy_MaxKeyValue_7);
+}
+}   // namespace f4m_142a9cf50
+
+// @f4 0x142a9cf50
+// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162
+namespace f4m_142a9cf60 {
+void destroy_MaxKeyValue_8();
+void atexit_f(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_MaxKeyValue_8()
+{
+    atexit_f(destroy_MaxKeyValue_8);
+}
+}   // namespace f4m_142a9cf60
+
+// @f4 0x142a9cfa0
+// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
+namespace f4m_142a9cfb0 {
+extern unsigned char EmptyIdentifierSC_f[];
+void SubgraphIdentifier_ctor(void* apData, int aiValue);
+
+void SubgraphDataUtils_init_EmptyIdentifierSC()
+{
+	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
+}
+}   // namespace f4m_142a9cfb0
+
+// @f4 0x142a9cfb0
+// `anonymous namespace'::`dynamic initializer for 'IDUpdater''   bgssaveloadmanager.cpp:324
+namespace f4m_142a9cfc0 {
+void destroy_IDUpdater();
+int atexit_f(void (*fn)());
+
+// src: RTTI (the destroyed object DAT_143789d18 is statically initialised with the `anonymous namespace'::PlayerIDUpdater vtable)
+// Registers the exit-time destructor of that `anonymous namespace'::PlayerIDUpdater object.
+int RegisterExitDestructor_PlayerIDUpdater()
+{
+    return atexit_f(destroy_IDUpdater);
+}
+}   // namespace f4m_142a9cfc0
+
+// @f4 0x142a9d4c0
+// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
+namespace f4m_142a9d4d0 {
+extern float fHk2BSScaleSC;
+extern float fBS2HkScaleSC_f;
+
+float bhkConvert_init_fBS2HkScaleSC()
+{
+    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
+    return 1.0f / fHk2BSScaleSC;
+}
+}   // namespace f4m_142a9d4d0
+
+// @f4 0x142a9d4e0
+// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
+namespace f4m_142a9d4f0 {
+extern float DEG_15_f;
+extern float fMaxAngleToConsiderForwardC_f;
+
+void Movement_Constants_init_fMaxAngleToConsiderForwardC()
+{
+    fMaxAngleToConsiderForwardC_f = DEG_15_f;
+}
+}   // namespace f4m_142a9d4f0
+
+// @f4 0x142a9d570
+// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
+namespace f4m_142a9d580 {
+extern float DEG_1_f;
+extern float fSmallAngleS_f;
+
+void Movement_Constants_init_fSmallAngleS()
+{
+    fSmallAngleS_f = DEG_1_f;
+}
+}   // namespace f4m_142a9d580
+
+// @f4 0x142a9d590
+// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
+namespace f4m_142a9d5a0 {
+extern float DEG_1_f;
+extern float fSmallAngleSpeedS_f;
+
+void Movement_Constants_init_fSmallAngleSpeedS()
+{
+    fSmallAngleSpeedS_f = DEG_1_f;
+}
+}   // namespace f4m_142a9d5a0
+
+// @f4 0x142a9d670
+// BSScript::Constants::`dynamic initializer for 'sBaseObjectNameC''   bsscriptconstants.h:46
+namespace f4m_142a9d680 {
+class BSFixedString;
+
+extern BSFixedString sBaseObjectNameC_f;
+extern void BSFixedString_ctor(BSFixedString* value, const char* text);
+extern void BSScript_Constants_destroy_sBaseObjectNameC();
+extern int atexit_f(void (*cleanup)());
+
+void BSScript_Constants_init_sBaseObjectNameC()
+{
+    BSFixedString_ctor(&sBaseObjectNameC_f, "ScriptObject");
+    atexit_f(BSScript_Constants_destroy_sBaseObjectNameC);
+}
+}   // namespace f4m_142a9d680
+
+// @f4 0x142a9d6a0
+// BSScript::Constants::`dynamic initializer for 'sEmptyStateNameC''   bsscriptconstants.h:42
+namespace f4m_142a9d6b0 {
+extern unsigned char DAT_142c4bb83[];
+extern unsigned char sEmptyStateNameC_f[];
+void BSFixedString_ctor(void*, void*);
+void atexit_f(void (*)());
+void BSScript_Constants_destroy_sEmptyStateNameC();
+
+void BSScript_Constants_init_sEmptyStateNameC()
+{
+    BSFixedString_ctor(sEmptyStateNameC_f, DAT_142c4bb83);
+    atexit_f(BSScript_Constants_destroy_sEmptyStateNameC);
+}
+}   // namespace f4m_142a9d6b0
+
+// @f4 0x142a9d790
+// BSScript::Constants::`dynamic initializer for 'sSelfVarNameC''   bsscriptconstants.h:45
+namespace f4m_142a9d7a0 {
+class BSFixedString;
+
+extern BSFixedString sSelfVarNameC_f;
+extern void BSFixedString_ctor(BSFixedString* value, const char* text);
+extern void BSScript_Constants_destroy_sSelfVarNameC();
+extern int atexit_f(void (*cleanup)());
+
+void BSScript_Constants_init_sSelfVarNameC()
+{
+    BSFixedString_ctor(&sSelfVarNameC_f, "self");
+    atexit_f(BSScript_Constants_destroy_sSelfVarNameC);
+}
+}   // namespace f4m_142a9d7a0
+
+// @f4 0x142a9d7c0
+// BSScript::Constants::`dynamic initializer for 'sStateVarNameC''   bsscriptconstants.h:44
+namespace f4m_142a9d7d0 {
+class BSFixedString;
+
+extern BSFixedString sStateVarNameC_f;
+extern void BSFixedString_ctor(BSFixedString* value, const char* text);
+extern void BSScript_Constants_destroy_sStateVarNameC();
+extern int atexit_f(void (*cleanup)());
+
+void BSScript_Constants_init_sStateVarNameC()
+{
+    BSFixedString_ctor(&sStateVarNameC_f, "::State");
+    atexit_f(BSScript_Constants_destroy_sStateVarNameC);
+}
+}   // namespace f4m_142a9d7d0
+
+// @f4 0x142a9d7f0
+// BSScript::Constants::`dynamic initializer for 'sUngroupedPropertyGroupNameC''   bsscriptconstants.h:43
+namespace f4m_142a9d800 {
+extern unsigned char DAT_142c4bb83[];
+extern unsigned char sUngroupedPropertyGroupNameC_f[];
+void BSFixedString_ctor(void*, void*);
+void atexit_f(void (*)());
+void BSScript_Constants_destroy_sUngroupedPropertyGroupNameC();
+
+void BSScript_Constants_init_sUngroupedPropertyGroupNameC()
+{
+    BSFixedString_ctor(sUngroupedPropertyGroupNameC_f, DAT_142c4bb83);
+    atexit_f(BSScript_Constants_destroy_sUngroupedPropertyGroupNameC);
+}
+}   // namespace f4m_142a9d800
+
+// @f4 0x142a9d820
+// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
+namespace f4m_142a9d830 {
+extern float fBS2HkScaleSC_f;
+extern float vBS2HkScaleSC_f;
+extern float DAT_145a73634;
+extern float DAT_145a73638;
+
+void bhkConvert_init_vBS2HkScaleSC()
+{
+	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
+	DAT_145a73634 = fBS2HkScaleSC_f;
+	DAT_145a73638 = fBS2HkScaleSC_f;
+}
+}   // namespace f4m_142a9d830
+
+// @f4 0x142a9d850
+// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
+namespace f4m_142a9d860 {
+extern float fHk2BSScaleSC;
+extern float vHk2BSScaleSC_f;
+extern float DAT_145a73624;
+extern float DAT_145a73628;
+
+void bhkConvert_init_vHk2BSScaleSC()
+{
+	vHk2BSScaleSC_f = fHk2BSScaleSC;
+	DAT_145a73624 = fHk2BSScaleSC;
+	DAT_145a73628 = fHk2BSScaleSC;
+}
+}   // namespace f4m_142a9d860
+
+// @f4 0x142bd83c0
+// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
+namespace f4m_142bd83d0 {
+// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
+struct HandleRefObject {
+    virtual void Slot0();
+    virtual void DeleteThis();
+    long refCount;  // 08
+};
+
+// One entry of the global handle table.
+struct HandleEntry {
+    HandleRefObject* object;  // 00
+    uint64_t data;            // 08
+};
+
+// The handle table: 0x200000 entries ending at 0x1458cd038.
+extern HandleEntry DAT_1438cd038[0x200000];
+
+// At exit: release every entry of the handle table, last to first.
+void destroy_HandleEntries()
+{
+    int32_t i = 0x200000 - 1;
+    HandleEntry* entry = DAT_1438cd038 + 0x200000;
+    for (; i >= 0; --i)
+    {
+        --entry;
+        HandleRefObject* object = entry->object;
+        if (object != NULL && (_InterlockedDecrement(&object->refCount) & 0x3ff) == 0)
+        {
+            object->DeleteThis();
+        }
+    }
+}
+}   // namespace f4m_142bd83d0
+
+// @f4 0x142bd8420
+// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
+namespace f4m_142bd8430 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void destroy_MaxKeyValue()
+{
+}
+}   // namespace f4m_142bd8430
+
+// @f4 0x142bd8430
+// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc
+namespace f4m_142bd8440 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void destroy_MaxKeyValue_2()
+{
+}
+}   // namespace f4m_142bd8440
+
+// @f4 0x142bd8440
+// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
+namespace f4m_142bd8450 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void destroy_MaxKeyValue_3()
+{
+}
+}   // namespace f4m_142bd8450
+
+// @f4 0x142bd8450
+// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMaterialDB::DBTraits,BSResource::EntryDB<BSMaterialDB::D
+namespace f4m_142bd8460 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void destroy_MaxKeyValue_4()
+{
+}
+}   // namespace f4m_142bd8460
+
+// @f4 0x142bd8460
+// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
+namespace f4m_142bd8470 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void destroy_MaxKeyValue_5()
+{
+}
+}   // namespace f4m_142bd8470
+
+// @f4 0x142bd8470
+// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes
+namespace f4m_142bd8480 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void destroy_MaxKeyValue_6()
+{
+}
+}   // namespace f4m_142bd8480
+
+// @f4 0x142bd8480
+// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
+namespace f4m_142bd8490 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void destroy_MaxKeyValue_7()
+{
+}
+}   // namespace f4m_142bd8490
+
+// @f4 0x142bd8490
+// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD
+namespace f4m_142bd84a0 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void destroy_MaxKeyValue_8()
+{
+}
+}   // namespace f4m_142bd84a0
+
+// @f4 0x142bd84a0
+// `anonymous namespace'::`dynamic atexit destructor for 'IDUpdater''
+namespace f4m_142bd84b0 {
+// Same code as 0x141b0f540 (matched). Original name unknown.
+
+extern char DAT_142d2a248;
+extern void* DAT_143789d18;
+
+void destroy_IDUpdater_2()
+{
+    DAT_143789d18 = &DAT_142d2a248;
+}
+}   // namespace f4m_142bd84b0
+
+// @f4 0x142bd84b0
+// LoadGameJob::`dynamic atexit destructor for 'JList''
+namespace f4m_142bd84c0 {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char LoadGameJob_JList;
+void BSJobs_JobList_dtor(void *object);
+
+void LoadGameJob_destroy_JList() { BSJobs_JobList_dtor(&LoadGameJob_JList); }
+}   // namespace f4m_142bd84c0
+
+// @f4 0x142bd8880
+// BSScript::Constants::`dynamic atexit destructor for 'sBaseObjectNameC''
+namespace f4m_142bd8890 {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char sBaseObjectNameC_f;
+void BSFixedString_dtor(void *object);
+
+void BSScript_Constants_destroy_sBaseObjectNameC() { BSFixedString_dtor(&sBaseObjectNameC_f); }
+}   // namespace f4m_142bd8890
+
+// @f4 0x142bd8890
+// BSScript::Constants::`dynamic atexit destructor for 'sEmptyStateNameC''
+namespace f4m_142bd88a0 {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char sEmptyStateNameC_f;
+void BSFixedString_dtor(void *object);
+
+void BSScript_Constants_destroy_sEmptyStateNameC() { BSFixedString_dtor(&sEmptyStateNameC_f); }
+}   // namespace f4m_142bd88a0
+
+// @f4 0x142bd8920
+// BSScript::Constants::`dynamic atexit destructor for 'sSelfVarNameC''
+namespace f4m_142bd8930 {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char sSelfVarNameC_f;
+void BSFixedString_dtor(void *object);
+
+void BSScript_Constants_destroy_sSelfVarNameC() { BSFixedString_dtor(&sSelfVarNameC_f); }
+}   // namespace f4m_142bd8930
+
+// @f4 0x142bd8930
+// BSScript::Constants::`dynamic atexit destructor for 'sStateVarNameC''
+namespace f4m_142bd8940 {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char sStateVarNameC_f;
+void BSFixedString_dtor(void *object);
+
+void BSScript_Constants_destroy_sStateVarNameC() { BSFixedString_dtor(&sStateVarNameC_f); }
+}   // namespace f4m_142bd8940
+
+// @f4 0x142bd8940
+// BSScript::Constants::`dynamic atexit destructor for 'sUngroupedPropertyGroupNameC''
+namespace f4m_142bd8950 {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char sUngroupedPropertyGroupNameC_f;
+void BSFixedString_dtor(void *object);
+
+void BSScript_Constants_destroy_sUngroupedPropertyGroupNameC() { BSFixedString_dtor(&sUngroupedPropertyGroupNameC_f); }
+}   // namespace f4m_142bd8950

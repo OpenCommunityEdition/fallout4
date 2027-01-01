@@ -1,0 +1,11 @@
+// The inline functions and templates of headers that the original's compiler wrote out for ImageSpaceEffectVatsTarget.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) ImageSpaceEffect;
+
+#include "bsshader/imagespaceeffect.h"
+#include "bsshader/imagespaceeffectparam.h"
+#include "gamebryo/corelibs/nimain/nitarray.h"
+#include "gamebryo/corelibs/nimain/nitcollection.h"
+
+template ImageSpaceEffectParam *const & NiTArray<ImageSpaceEffectParam *, NiTMallocInterface<ImageSpaceEffectParam *>>::GetAt(unsigned int) const;
+template void NiTArray<ImageSpaceEffectParam *, NiTMallocInterface<ImageSpaceEffectParam *>>::SetAt(unsigned int, ImageSpaceEffectParam *const &);

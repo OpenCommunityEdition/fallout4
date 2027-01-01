@@ -1,5 +1,13 @@
 {
-"1": {
+"2": {
+"?DAT_142c68000@f4m_14245a380@@3NB": "__real@3fe0000000000000",
+"?DAT_142db9700@f4m_14245a380@@3NB": "__real@41dfffffffc00000",
+"?DAT_142db9708@f4m_14245a380@@3NB": "__real@c1e0000000000000",
+"?DAT_14302a3f8@f4m_14245a380@@3NB": "__real@4202a05f20000000",
+"?floor_f@f4m_14245a380@@YANN@Z": "floor",
+"?png_reciprocal@f4m_14245a380@@YAHH@Z": "png_reciprocal"
+},
+"4": {
 "?FUN_14245a6b0@f4m_14245ad30@@YAXPEAUpng_struct_def@1@PEAPEAPEAGIH@Z": "_sub_14245A6B0",
 "?FUN_14245a890@f4m_14245ad30@@YAXPEAUpng_struct_def@1@PEAPEAPEAGIH@Z": "_sub_14245A890",
 "?FUN_14245aaa0@f4m_14245ad30@@YAXPEAUpng_struct_def@1@PEAPEAEH@Z": "_sub_14245AAA0",
@@ -29,13 +37,5 @@
 "?png_zfree_f@f4m_142458b60@@YAXXZ": "png_zfree",
 "DAT_143029fb0": "??_C@_0CD@PGGPKBFM@Potential?5overflow?5in?5png_zalloc@",
 "png_zalloc_f": "png_zalloc"
-},
-"2": {
-"?DAT_142c68000@f4m_14245a380@@3NB": "__real@3fe0000000000000",
-"?DAT_142db9700@f4m_14245a380@@3NB": "__real@41dfffffffc00000",
-"?DAT_142db9708@f4m_14245a380@@3NB": "__real@c1e0000000000000",
-"?DAT_14302a3f8@f4m_14245a380@@3NB": "__real@4202a05f20000000",
-"?floor_f@f4m_14245a380@@YANN@Z": "floor",
-"?png_reciprocal@f4m_14245a380@@YAHH@Z": "png_reciprocal"
 }
 }

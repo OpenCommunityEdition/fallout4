@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?bnet_GlobalInfo_IsSystemActive@f4m_14264bd70@@YA_NHH@Z": "?IsSystemActive@GlobalInfo@bnet@@QEBA_NW4BNetServer@2@@Z",
 "?bnet_InternalBNet_IsSystemActive@Object_14264bdb0@f4m_14264bdb0@@QEBA_NH@Z": "?IsSystemActive@InternalBNet@bnet@@QEBA_NW4BNetServer@2@@Z",
 "?bnet_g_bnet@f4m_14264bd70@@3PEAUBitsetOwner_14264bd70@1@EA": "?g_bnet@bnet@@3PEAVInternalBNet@1@EA"

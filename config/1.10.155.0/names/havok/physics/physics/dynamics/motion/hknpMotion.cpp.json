@@ -1,5 +1,16 @@
 {
-"1": {
+"2": {
+"?getAngularVelocity@hknpMotion@f4m_14174e900@@QEBAXAEAVhkVector4f@@@Z": "?getAngularVelocity@hknpMotion@@QEBAXAEAVhkVector4f@@@Z",
+"?setFromMassProperties@hknpMotion@f4m_14174e900@@QEAAXAEBUhkMassProperties@2@AEBVhkTransformf@@@Z": "?setFromMassProperties@hknpMotion@@QEAAXAEBUhkMassProperties@@AEBVhkTransformf@@@Z",
+"?setPreviousStepVelocities@hknpMotion@f4m_14174e900@@QEAAXAEBVhkVector4f@@00@Z": "?setPreviousStepVelocities@hknpMotion@@QEAAXAEBVhkVector4f@@00@Z",
+"?setVelocities@hknpMotion@f4m_14174e900@@QEAAXAEBVhkVector4f@@00@Z": "?setVelocities@hknpMotion@@QEAAXAEBVhkVector4f@@00@Z"
+},
+"3": {
+"?buildEffMassMatrixAt@hknpMotion@f4m_14174f400@@QEBAXAEBVhkVector4f@@AEAVhkMatrix3f@@@Z": "?buildEffMassMatrixAt@hknpMotion@@QEBAXAEBVhkVector4f@@AEAVhkMatrix3f@@@Z",
+"?getInverseInertiaWorld@hknpMotion@f4m_14174f400@@QEBAXAEAVhkMatrix3f@@@Z": "?getInverseInertiaWorld@hknpMotion@@QEBAXAEAVhkMatrix3f@@@Z",
+"hkMatrix3f_sub": "?sub@hkMatrix3f@@QEAAXAEBV1@@Z"
+},
+"4": {
 "?_getPointVelocity@hknpMotion@f4m_14174f880@@QEBAXAEBVhkVector4f@@AEAV3@@Z": "?_getPointVelocity@hknpMotion@@QEBAXAEBVhkVector4f@@AEAV2@@Z",
 "?applyAngularImpulse@hknpMotion@f4m_14174eeb0@@QEAAXAEBVhkVector4f@@@Z": "?applyAngularImpulse@hknpMotion@@QEAAXAEBVhkVector4f@@@Z",
 "?applyPointImpulse@hknpMotion@f4m_14174edb0@@QEAAXAEBVhkVector4f@@0@Z": "?applyPointImpulse@hknpMotion@@QEAAXAEBVhkVector4f@@0@Z",
@@ -20,16 +31,5 @@
 "?setPreviousStepVelocities@hknpMotion@f4m_14174f2c0@@QEAAXAEBVhkVector4f@@00@Z": "?setPreviousStepVelocities@hknpMotion@@QEAAXAEBVhkVector4f@@00@Z",
 "?setVelocities@hknpMotion@f4m_14174f210@@QEAAXAEBVhkVector4f@@00@Z": "?setVelocities@hknpMotion@@QEAAXAEBVhkVector4f@@00@Z",
 "DAT_143828570": "?g_vectorfConstants@@3QBT__m128@@B+0x120"
-},
-"2": {
-"?getAngularVelocity@hknpMotion@f4m_14174e900@@QEBAXAEAVhkVector4f@@@Z": "?getAngularVelocity@hknpMotion@@QEBAXAEAVhkVector4f@@@Z",
-"?setFromMassProperties@hknpMotion@f4m_14174e900@@QEAAXAEBUhkMassProperties@2@AEBVhkTransformf@@@Z": "?setFromMassProperties@hknpMotion@@QEAAXAEBUhkMassProperties@@AEBVhkTransformf@@@Z",
-"?setPreviousStepVelocities@hknpMotion@f4m_14174e900@@QEAAXAEBVhkVector4f@@00@Z": "?setPreviousStepVelocities@hknpMotion@@QEAAXAEBVhkVector4f@@00@Z",
-"?setVelocities@hknpMotion@f4m_14174e900@@QEAAXAEBVhkVector4f@@00@Z": "?setVelocities@hknpMotion@@QEAAXAEBVhkVector4f@@00@Z"
-},
-"3": {
-"?buildEffMassMatrixAt@hknpMotion@f4m_14174f400@@QEBAXAEBVhkVector4f@@AEAVhkMatrix3f@@@Z": "?buildEffMassMatrixAt@hknpMotion@@QEBAXAEBVhkVector4f@@AEAVhkMatrix3f@@@Z",
-"?getInverseInertiaWorld@hknpMotion@f4m_14174f400@@QEBAXAEAVhkMatrix3f@@@Z": "?getInverseInertiaWorld@hknpMotion@@QEBAXAEAVhkMatrix3f@@@Z",
-"hkMatrix3f_sub": "?sub@hkMatrix3f@@QEAAXAEBV1@@Z"
 }
 }

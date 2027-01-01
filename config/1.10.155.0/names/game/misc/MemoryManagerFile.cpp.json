@@ -1,5 +1,15 @@
 {
-"1": {
+"2": {
+"?Allocate@MemoryManager@f4m_140d555c0@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?BSSystemFile_ctor@f4m_140d555c0@@YAEPEAEPEADII_N_K2@Z": "??0BSSystemFile@@QEAA@PEBDW4AccessMode@0@W4OpenMode@0@_N_K3@Z",
+"?DAT_142d3d9f0@f4m_140d555c0@@3EA": "??_7MemoryManagerFile@@6B@",
+"?DAT_1438cc980@f4m_140d555c0@@3EA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_140d555c0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?MemoryManagerFileFactory_Create@f4m_140d555c0@@YAE_KPEADPEA_K@Z": "?Create@MemoryManagerFileFactory@?A0x89b154ec@@UEAA_NPEBDAEAPEAVIMemoryManagerFile@@@Z",
+"?UpdateInitState@MemoryManager@f4m_140d555c0@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?etMemContextS@f4m_140d555c0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+},
+"3": {
 "??_7MemoryManagerFile@f4m_140d556a0@@6B@": "??_7MemoryManagerFile@@6B@",
 "?BSSystemFile_DoGetSize@f4m_140d552a0@@YAIPEADPEAI@Z": "?DoGetSize@BSSystemFile@@AEBA?AW4ErrorCode@1@AEA_K@Z",
 "?BSSystemFile_DoRead@f4m_140d55240@@YAIPEAD00PEAI@Z": "?DoRead@BSSystemFile@@AEBA?AW4ErrorCode@1@PEAX_KAEA_K@Z",
@@ -53,15 +63,5 @@
 "?destroy_theFactory@f4m_142bdc3b0@@YAXXZ": "`anonymous namespace'::`dynamic atexit destructor for 'theFactory''",
 "?init_theFactory@f4m_142aa3710@@YAXXZ": "`anonymous namespace'::`dynamic initializer for 'theFactory''",
 "BSSystemFile_DoSeek": "?DoSeek@BSSystemFile@@AEBA?AW4ErrorCode@1@_JW4SeekMode@1@AEA_K@Z"
-},
-"2": {
-"?Allocate@MemoryManager@f4m_140d555c0@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?BSSystemFile_ctor@f4m_140d555c0@@YAEPEAEPEADII_N_K2@Z": "??0BSSystemFile@@QEAA@PEBDW4AccessMode@0@W4OpenMode@0@_N_K3@Z",
-"?DAT_142d3d9f0@f4m_140d555c0@@3EA": "??_7MemoryManagerFile@@6B@",
-"?DAT_1438cc980@f4m_140d555c0@@3EA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_140d555c0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManagerFileFactory_Create@f4m_140d555c0@@YAE_KPEADPEA_K@Z": "?Create@MemoryManagerFileFactory@?A0x89b154ec@@UEAA_NPEBDAEAPEAVIMemoryManagerFile@@@Z",
-"?UpdateInitState@MemoryManager@f4m_140d555c0@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?etMemContextS@f4m_140d555c0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 }
 }

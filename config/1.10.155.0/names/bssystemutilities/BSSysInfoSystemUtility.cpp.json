@@ -1,9 +1,7 @@
 {
-"1": {
+"2": {
 "??_7BSSysInfoSystemUtility@f4m_14292d070@@6B@": "??_7BSSysInfoSystemUtility@@6B@",
 "?BSSysInfoSystemUtility_Destroy@f4m_14292cfa0@@YAXPEAVObject_14292cfa0@1@@Z": "?Destroy@BSSysInfoSystemUtility@@QEAAXXZ",
-"?BSSysInfoSystemUtility_DoDestroy@f4m_14292d0c0@@YAXPEAVBSSysInfoSystemUtility@1@@Z": "?DoDestroy@BSSysInfoSystemUtility@@EEAAXXZ",
-"?BSSysInfoSystemUtility_DoInitialize@f4m_14292d0d0@@YAXPEAVBSSysInfoSystemUtility@1@@Z": "?DoInitialize@BSSysInfoSystemUtility@@EEAAXXZ",
 "?BSSysInfoSystemUtility_GetEFIGSLanguage@f4m_14292d030@@YAHH@Z": "?GetEFIGSLanguage@BSSysInfoSystemUtility@@SA?AW4LANGUAGE@1@W421@@Z",
 "?BSSysInfoSystemUtility_GetLanguage@f4m_14292cfc0@@YAHPEBD@Z": "?GetLanguage@BSSysInfoSystemUtility@@SA?AW4LANGUAGE@1@QEBD@Z",
 "?BSSysInfoSystemUtility_Initialize@f4m_14292cf90@@YAX_J@Z": "?Initialize@BSSysInfoSystemUtility@@QEAAXXZ",

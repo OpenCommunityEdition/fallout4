@@ -1,5 +1,5 @@
 {
-"1": {
+"3": {
 "?DeInitCriticalSection@f4m_142938090@@YAXUTag@1@@Z": "?DeInitCriticalSection@@YAXXZ",
 "?InitCriticalSection@f4m_142938060@@YAXXZ": "?InitCriticalSection@@YAXXZ",
 "?criticalSectionInitialized@f4m_142938060@@3EA": "criticalSectionInitialized",

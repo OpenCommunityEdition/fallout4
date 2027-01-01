@@ -1,8 +1,5 @@
 {
-"1": {
-"??2hknpVehicleDefaultVelocityDamper@f4m_141e09710@@SAPEAX_KPEAX@Z": "??2hknpVehicleDefaultVelocityDamper@@SAPEAX_KPEAX@Z",
-"?DAT_142c4a7c0@f4m_141e096f0@@3PAEA": "??_7hkBaseObject@@6B@",
-"?DAT_142c4a7c0@f4m_141e09700@@3PAEA": "??_7hkBaseObject@@6B@",
+"2": {
 "?DAT_142e94a78@f4m_141e096e0@@3PAEA": "??_7hknpVehicleVelocityDamper@@6B@",
 "?DAT_142e94aa8@f4m_141e09690@@3EA": "??_7hknpVehicleDefaultVelocityDamper@@6B@",
 "?DAT_142e94aa8@f4m_141e096c0@@3PAEA": "??_7hknpVehicleDefaultVelocityDamper@@6B@",
@@ -19,22 +16,14 @@
 "?getVtablehknpVehicleDefaultVelocityDamper_f@f4m_141e096c0@@YAPEAXXZ": "getVtablehknpVehicleDefaultVelocityDamper",
 "?getVtablehknpVehicleDefaultVelocityDamper_f@f4m_142b12b30@@YAPEAXXZ": "getVtablehknpVehicleDefaultVelocityDamper",
 "?hkClass_ctor@f4m_142b12ac0@@YAXPEAXPEBD0I_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141e09720@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141e09770@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hknpVehicleDefaultVelocityDamperClass_Members@f4m_142b12ac0@@3PAEA": "hknpVehicleDefaultVelocityDamperClass_Members",
 "?hknpVehicleDefaultVelocityDamperClass_f@f4m_142b12ac0@@3PAEA": "?hknpVehicleDefaultVelocityDamperClass@@3VhkClass@@B",
 "?hknpVehicleDefaultVelocityDamperTypeInfo_f@f4m_142b12b30@@3PEBDEB": "?hknpVehicleDefaultVelocityDamperTypeInfo@@3VhkTypeInfo@@B",
 "?hknpVehicleDefaultVelocityDamper_ctor@f4m_141e096d0@@YAPEAUObject@1@PEAU21@@Z": "??0hknpVehicleDefaultVelocityDamper@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hknpVehicleDefaultVelocityDamper_dtor@f4m_141e096f0@@YAPEAXPEAUObject@1@@Z": "??1hknpVehicleDefaultVelocityDamper@@UEAA@XZ",
-"?hknpVehicleDefaultVelocityDamper_op_delete@f4m_141e09720@@YAXPEAUGameObject@1@_K@Z": "??3hknpVehicleDefaultVelocityDamper@@SAXPEAX_K@Z",
 "?hknpVehicleVelocityDamperClass@f4m_142b12ac0@@3PAEA": "?hknpVehicleVelocityDamperClass@@3VhkClass@@B",
 "?hknpVehicleVelocityDamper_ctor@f4m_141e096e0@@YAPEAUObject@1@PEAU21@@Z": "??0hknpVehicleVelocityDamper@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hknpVehicleVelocityDamper_dtor@f4m_141e09700@@YAPEAXPEAUObject@1@@Z": "??1hknpVehicleVelocityDamper@@UEAA@XZ",
-"?hknpVehicleVelocityDamper_op_delete@f4m_141e09770@@YAXPEAUGameObject@1@_K@Z": "??3hknpVehicleVelocityDamper@@SAXPEAX_K@Z",
 "?init_hknpVehicleDefaultVelocityDamperClass@f4m_142b12ac0@@YAXXZ": "`dynamic initializer for 'hknpVehicleDefaultVelocityDamperClass''",
 "?init_hknpVehicleDefaultVelocityDamperTypeInfo@f4m_142b12b30@@YAXXZ": "`dynamic initializer for 'hknpVehicleDefaultVelocityDamperTypeInfo''",
-"?target_141e097c0@f4m_141e097c0@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhknpVehicleDefaultVelocityDamper@@UEAAPEAXI@Z",
-"?target_141e09820@f4m_141e09820@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhknpVehicleVelocityDamper@@UEAAPEAXI@Z",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
 }

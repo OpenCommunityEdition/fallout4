@@ -1,15 +1,30 @@
 {
-"1": {
+"2": {
+"??0Atoms@hkpRagdollConstraintData@f4m_14192fa20@@QEAA@XZ": "??0Atoms@hkpRagdollConstraintData@@QEAA@XZ",
+"??0hkpRagdollConstraintData@f4m_14192fa20@@QEAA@XZ": "??0hkpRagdollConstraintData@@QEAA@XZ",
+"??1hkpRagdollConstraintData@f4m_14192fbb0@@UEAA@XZ": "??1hkpRagdollConstraintData@@UEAA@XZ",
+"??_7hkBaseObject@f4m_14192fbb0@@6B@": "??_7hkBaseObject@@6B@",
+"??_7hkpRagdollConstraintData@f4m_14192fa20@@6B@": "??_7hkpRagdollConstraintData@@6B@",
+"??_7hkpRagdollConstraintData@f4m_14192fbb0@@6B@": "??_7hkpRagdollConstraintData@@6B@",
+"?DAT_143828620@f4m_14192fa20@@3T__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x1d0",
+"?DAT_143828630@f4m_14192fa20@@3T__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x1e0",
+"?DAT_143828640@f4m_14192fa20@@3T__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x1f0",
+"?setConeLimitStabilization@hkpRagdollConstraintData@f4m_14192fa20@@QEAAXVhkBool@2@@Z": "?setConeLimitStabilization@hkpRagdollConstraintData@@QEAAXVhkBool@@@Z"
+},
+"3": {
+"?DAT_142c49dd8@f4m_1419303e0@@3MB": "__real@40490fdb",
+"?DAT_142c6a538@f4m_1419303e0@@3MB": "__real@c2c80000",
+"?DAT_142c89518@f4m_1419303e0@@3MB": "__real@3727c5ac",
+"?isValid@hkpRagdollConstraintData@f4m_1419303e0@@QEBA?AVhkBool@@XZ": "?isValid@hkpRagdollConstraintData@@UEBA?AVhkBool@@XZ"
+},
+"4": {
 "??0Atoms@hkpRagdollConstraintData@f4m_14192f9f0@@QEAA@UhkFinishLoadedObjectFlag@2@@Z": "??0Atoms@hkpRagdollConstraintData@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "??0Atoms@hkpRagdollConstraintData@f4m_1419305e0@@QEAA@XZ": "??0Atoms@hkpRagdollConstraintData@@QEAA@XZ",
-"??1hkpRagdollConstraintData@f4m_141930770@@UEAA@XZ": "??1hkpRagdollConstraintData@@UEAA@XZ",
 "??4hkUFloat8@f4m_1419305e0@@QEAAAEAV01@AEBM@Z": "??4hkUFloat8@@QEAAAEAV0@AEBM@Z",
 "?DAT_142c48d60@f4m_141930580@@3MA": "__real@3f800000",
 "?hkMatrix3f_setMul@f4m_141930370@@YAXPEAX00@Z": "?setMul@hkMatrix3f@@QEAAXAEBV1@0@Z",
 "?hkMatrix3f_setMul@f4m_141930390@@YAXPEAX00@Z": "?setMul@hkMatrix3f@@QEAAXAEBV1@0@Z",
 "?hkMatrix3f_setMulInverseMul@f4m_1419303b0@@YAXPEAX00@Z": "?setMulInverseMul@hkMatrix3f@@QEAAXAEBVhkRotationf@@AEBV1@@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141930720@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141930770@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkpConstraintData_getConstraintInfoUtil@f4m_1419304c0@@YAXPEAXH0@Z": "?getConstraintInfoUtil@hkpConstraintData@@SAXPEBUhkpConstraintAtom@@HAEAUConstraintInfo@1@@Z",
 "?hkpRagdollConstraintData_getBreachImpulse@f4m_1419304f0@@YAMPEAUObject@1@@Z": "?getBreachImpulse@hkpRagdollConstraintData@@UEBAMXZ",
 "?hkpRagdollConstraintData_getConeMotor@f4m_141930300@@YAPEAXPEAUObject@1@@Z": "?getConeMotor@hkpRagdollConstraintData@@QEBAPEAVhkpConstraintMotor@@XZ",
@@ -21,8 +36,6 @@
 "?hkpRagdollConstraintData_getTarget@f4m_1419303b0@@YAXPEAUObject@1@PEAX@Z": "?getTarget@hkpRagdollConstraintData@@QEAAXAEAVhkMatrix3f@@@Z",
 "?hkpRagdollConstraintData_getTwistMotor@f4m_1419302a0@@YAPEAXPEAUObject@1@@Z": "?getTwistMotor@hkpRagdollConstraintData@@QEBAPEAVhkpConstraintMotor@@XZ",
 "?hkpRagdollConstraintData_getType@Obj_1419303d0@f4m_1419303d0@@QEAAHXZ": "?getType@hkpRagdollConstraintData@@UEBAHXZ",
-"?hkpRagdollConstraintData_op_delete@f4m_141930720@@YAXPEAUGameObject@1@_K@Z": "??3hkpRagdollConstraintData@@SAXPEAX_K@Z",
-"?hkpRagdollConstraintData_scalar_deleting_destructor@f4m_141930770@@YAPEAXPEAVhkpRagdollConstraintData@1@I@Z": "??_EhkpRagdollConstraintData@@UEAAPEAXI@Z",
 "?hkpRagdollConstraintData_setBodyToNotify@f4m_141930500@@YAXPEAVhkpRagdollConstraintData@1@H@Z": "?setBodyToNotify@hkpRagdollConstraintData@@UEAAXH@Z",
 "?hkpRagdollConstraintData_setConeLimitStabilization@f4m_141930100@@YAXPEAUObject_141930100@1@_N@Z": "?setConeLimitStabilization@hkpRagdollConstraintData@@QEAAXVhkBool@@@Z",
 "?hkpRagdollConstraintData_setConeMotor@f4m_1419302e0@@YAXPEAX0@Z": "?setConeMotor@hkpRagdollConstraintData@@QEAAXPEAVhkpConstraintMotor@@@Z",
@@ -44,22 +57,11 @@
 "?setRotatedDir@hkVector4f@f4m_141930120@@QEAAXAEBVhkQuaternionf@2@AEBV12@@Z": "?setRotatedDir@hkVector4f@@QEAAXAEBVhkQuaternionf@@AEBV1@@Z",
 "?setSolvingMethod@hkpRagdollConstraintData@f4m_141930530@@UEAAXW4SolvingMethod@hkpConstraintAtom@2@@Z": "?setSolvingMethod@hkpRagdollConstraintData@@UEAAXW4SolvingMethod@hkpConstraintAtom@@@Z"
 },
-"2": {
-"??0Atoms@hkpRagdollConstraintData@f4m_14192fa20@@QEAA@XZ": "??0Atoms@hkpRagdollConstraintData@@QEAA@XZ",
-"??0hkpRagdollConstraintData@f4m_14192fa20@@QEAA@XZ": "??0hkpRagdollConstraintData@@QEAA@XZ",
-"??1hkpRagdollConstraintData@f4m_14192fbb0@@UEAA@XZ": "??1hkpRagdollConstraintData@@UEAA@XZ",
-"??_7hkBaseObject@f4m_14192fbb0@@6B@": "??_7hkBaseObject@@6B@",
-"??_7hkpRagdollConstraintData@f4m_14192fa20@@6B@": "??_7hkpRagdollConstraintData@@6B@",
-"??_7hkpRagdollConstraintData@f4m_14192fbb0@@6B@": "??_7hkpRagdollConstraintData@@6B@",
-"?DAT_143828620@f4m_14192fa20@@3T__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x1d0",
-"?DAT_143828630@f4m_14192fa20@@3T__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x1e0",
-"?DAT_143828640@f4m_14192fa20@@3T__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x1f0",
-"?setConeLimitStabilization@hkpRagdollConstraintData@f4m_14192fa20@@QEAAXVhkBool@2@@Z": "?setConeLimitStabilization@hkpRagdollConstraintData@@QEAAXVhkBool@@@Z"
-},
-"3": {
-"?DAT_142c49dd8@f4m_1419303e0@@3MB": "__real@40490fdb",
-"?DAT_142c6a538@f4m_1419303e0@@3MB": "__real@c2c80000",
-"?DAT_142c89518@f4m_1419303e0@@3MB": "__real@3727c5ac",
-"?isValid@hkpRagdollConstraintData@f4m_1419303e0@@QEBA?AVhkBool@@XZ": "?isValid@hkpRagdollConstraintData@@UEBA?AVhkBool@@XZ"
+"5": {
+"??1hkpRagdollConstraintData@f4m_141930770@@UEAA@XZ": "??1hkpRagdollConstraintData@@UEAA@XZ",
+"?hkMemoryRouter_s_memoryRouter@f4m_141930720@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_141930770@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkpRagdollConstraintData_op_delete@f4m_141930720@@YAXPEAUGameObject@1@_K@Z": "??3hkpRagdollConstraintData@@SAXPEAX_K@Z",
+"?hkpRagdollConstraintData_scalar_deleting_destructor@f4m_141930770@@YAPEAXPEAVhkpRagdollConstraintData@1@I@Z": "??_EhkpRagdollConstraintData@@UEAAPEAXI@Z"
 }
 }

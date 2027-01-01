@@ -1,5 +1,27 @@
 {
-"1": {
+"2": {
+"?FindHalfSpaceHalfSpaceContact@f4m_141befda0@@YA_NMAEBUCollisionHalfSpace@1@AEBUCollisionVector@1@01AEAMAEAU31@_N33@Z": "?HalfSpaceHalfSpaceFindIntersect@NiHalfSpaceBV@@SA_NMAEBVNiBoundingVolume@@AEBVNiPoint3@@01AEAMAEAV3@_N33@Z",
+"?FindHalfSpaceTriangleContact@f4m_141bf0150@@YA_NMAEBUCollisionHalfSpace@1@AEBUCollisionVector@1@1111AEAMAEAU31@_N33@Z": "?HalfSpaceTriFindIntersect@NiHalfSpaceBV@@SA_NMAEBVNiBoundingVolume@@AEBVNiPoint3@@1111AEAMAEAV3@_N33@Z",
+"?HalfSpaceBoxTestIntersect@NiHalfSpaceBV@f4m_141bee970@@SA_NMAEBVNiBoundingVolume@2@AEBVNiPoint3@2@01@Z": "?HalfSpaceBoxTestIntersect@NiHalfSpaceBV@@SA_NMAEBVNiBoundingVolume@@AEBVNiPoint3@@01@Z",
+"?HalfSpaceCapsuleTestIntersect@NiHalfSpaceBV@f4m_141beeb00@@SA_NMAEBVNiBoundingVolume@2@AEBVNiPoint3@2@01@Z": "?HalfSpaceCapsuleTestIntersect@NiHalfSpaceBV@@SA_NMAEBVNiBoundingVolume@@AEBVNiPoint3@@01@Z",
+"?HalfSpaceSphereTestIntersect@NiHalfSpaceBV@f4m_141bee870@@SA_NMAEBVNiBoundingVolume@2@AEBVNiPoint3@2@01@Z": "?HalfSpaceSphereTestIntersect@NiHalfSpaceBV@@SA_NMAEBVNiBoundingVolume@@AEBVNiPoint3@@01@Z",
+"?IsEqual@f4m_141bee7e0@@YA_NPEAVNiHalfSpaceBV@1@0@Z": "??8NiHalfSpaceBV@@UEBA_NAEBVNiBoundingVolume@@@Z",
+"?NiHalfSpaceBV_HalfSpaceBoxFindIntersect@f4m_141bef1d0@@YA_NMAEBUCollisionHalfSpace@1@AEBUCollisionVector@1@AEBUCollisionBox@1@1AEAMAEAU31@_N44@Z": "?HalfSpaceBoxFindIntersect@NiHalfSpaceBV@@SA_NMAEBVNiBoundingVolume@@AEBVNiPoint3@@01AEAMAEAV3@_N33@Z",
+"?NormalizePlaneComponents@f4m_141bee5c0@@YAXPEAUNormalizedPlaneStorage@1@PEBUPlaneComponents@1@@Z": "?SetPlane@NiHalfSpaceBV@@QEAAXAEBVNiPlane@@@Z"
+},
+"3": {
+"??0NiPlane@f4m_141bee740@@QEAA@XZ": "??0NiPlane@@QEAA@XZ",
+"??_7NiHalfSpaceBV@f4m_141bee740@@6B@": "??_7NiHalfSpaceBV@@6B@",
+"?Clone@NiHalfSpaceBV@f4m_141bee740@@UEBAPEAVNiBoundingVolume@2@XZ": "?Clone@NiHalfSpaceBV@@UEBAPEAVNiBoundingVolume@@XZ",
+"?SetPlane@NiHalfSpaceBV@f4m_141bee740@@QEAAXAEBVNiPlane@2@@Z": "?SetPlane@NiHalfSpaceBV@@QEAAXAEBVNiPlane@@@Z"
+},
+"4": {
+"??0NiSphereBV@f4m_141bef770@@QEAA@MAEBVNiPoint3@@@Z": "??0NiSphereBV@@QEAA@MAEBVNiPoint3@@@Z",
+"?HalfSpaceCapsuleFindIntersect@NiHalfSpaceBV@f4m_141bef770@@SA_NMAEBVNiBoundingVolume@2@AEBVNiPoint3@@01AEAMAEAV4@_N33@Z": "?HalfSpaceCapsuleFindIntersect@NiHalfSpaceBV@@SA_NMAEBVNiBoundingVolume@@AEBVNiPoint3@@01AEAMAEAV3@_N33@Z",
+"?HalfSpaceSphereFindIntersect@NiHalfSpaceBV@f4m_141bef770@@SA_NMAEBVNiBoundingVolume@2@AEBVNiPoint3@@01AEAMAEAV4@_N33@Z": "?HalfSpaceSphereFindIntersect@NiHalfSpaceBV@@SA_NMAEBVNiBoundingVolume@@AEBVNiPoint3@@01AEAMAEAV3@_N33@Z",
+"?NiPoint3_ZERO@f4m_141bef770@@3VNiPoint3@@B": "?ZERO@NiPoint3@@2V1@B"
+},
+"5": {
 "??0NiHalfSpaceBV@f4m_141bf0550@@QEAA@AEBVNiPoint3@1@0@Z": "??0NiHalfSpaceBV@@QEAA@AEBVNiPoint3@@0@Z",
 "??0NiPlane@f4m_141bf0550@@QEAA@XZ": "??0NiPlane@@QEAA@XZ",
 "??_7NiBoundingVolume@f4m_141bf0680@@6B@": "??_7NiBoundingVolume@@6B@",
@@ -31,7 +53,6 @@
 "?NiHalfSpaceBV_SaveBinary@Object@f4m_141bee580@@QEAAXAEAUStream@2@@Z": "?SaveBinary@NiHalfSpaceBV@@UEAAXAEAVNiStream@@@Z",
 "?NiHalfSpaceBV_SetPlane@NiHalfSpaceBV@f4m_141bee730@@QEBA_NAEBUNiPlane@2@@Z": "?SetPlane@NiHalfSpaceBV@@QEAAXAEBVNiPlane@@@Z",
 "?NiHalfSpaceBV_SetPlane@f4m_141bf0500@@YAXPEAUObject@1@PEAX@Z": "?SetPlane@NiHalfSpaceBV@@QEAAXAEBVNiPlane@@@Z",
-"?NiHalfSpaceBV_Type@f4m_141bf0760@@YAIPEBVNiHalfSpaceBV@1@@Z": "?Type@NiHalfSpaceBV@@UEBAHXZ",
 "?NiHalfSpaceBV_UpdateWorldData@Plane@f4m_141bee660@@QEAAXAEBU12@AEBUTransform@2@@Z": "?UpdateWorldData@NiHalfSpaceBV@@UEAAXAEBVNiBoundingVolume@@AEBVNiTransform@@@Z",
 "?NiHalfSpaceBV_ctor@f4m_141bee4c0@@YAPEAVResult2@1@_KPEAX1@Z": "??0NiHalfSpaceBV@@QEAA@AEBVNiPoint3@@0@Z",
 "?NiHalfSpaceBV_ctor@f4m_141bf06d0@@YAXPEAX00@Z": "??0NiHalfSpaceBV@@QEAA@AEBVNiPoint3@@0@Z",
@@ -47,27 +68,5 @@
 "?NiPoint3_UNIT_Y@f4m_141bf06d0@@3PAEA": "?UNIT_Y@NiPoint3@@2V1@B",
 "?NiPoint3_ZERO@f4m_141bee4c0@@3PADA": "?ZERO@NiPoint3@@2V1@B",
 "?NiPoint3_ZERO@f4m_141bf06d0@@3PAEA": "?ZERO@NiPoint3@@2V1@B"
-},
-"2": {
-"?FindHalfSpaceHalfSpaceContact@f4m_141befda0@@YA_NMAEBUCollisionHalfSpace@1@AEBUCollisionVector@1@01AEAMAEAU31@_N33@Z": "?HalfSpaceHalfSpaceFindIntersect@NiHalfSpaceBV@@SA_NMAEBVNiBoundingVolume@@AEBVNiPoint3@@01AEAMAEAV3@_N33@Z",
-"?FindHalfSpaceTriangleContact@f4m_141bf0150@@YA_NMAEBUCollisionHalfSpace@1@AEBUCollisionVector@1@1111AEAMAEAU31@_N33@Z": "?HalfSpaceTriFindIntersect@NiHalfSpaceBV@@SA_NMAEBVNiBoundingVolume@@AEBVNiPoint3@@1111AEAMAEAV3@_N33@Z",
-"?HalfSpaceBoxTestIntersect@NiHalfSpaceBV@f4m_141bee970@@SA_NMAEBVNiBoundingVolume@2@AEBVNiPoint3@2@01@Z": "?HalfSpaceBoxTestIntersect@NiHalfSpaceBV@@SA_NMAEBVNiBoundingVolume@@AEBVNiPoint3@@01@Z",
-"?HalfSpaceCapsuleTestIntersect@NiHalfSpaceBV@f4m_141beeb00@@SA_NMAEBVNiBoundingVolume@2@AEBVNiPoint3@2@01@Z": "?HalfSpaceCapsuleTestIntersect@NiHalfSpaceBV@@SA_NMAEBVNiBoundingVolume@@AEBVNiPoint3@@01@Z",
-"?HalfSpaceSphereTestIntersect@NiHalfSpaceBV@f4m_141bee870@@SA_NMAEBVNiBoundingVolume@2@AEBVNiPoint3@2@01@Z": "?HalfSpaceSphereTestIntersect@NiHalfSpaceBV@@SA_NMAEBVNiBoundingVolume@@AEBVNiPoint3@@01@Z",
-"?IsEqual@f4m_141bee7e0@@YA_NPEAVNiHalfSpaceBV@1@0@Z": "??8NiHalfSpaceBV@@UEBA_NAEBVNiBoundingVolume@@@Z",
-"?NiHalfSpaceBV_HalfSpaceBoxFindIntersect@f4m_141bef1d0@@YA_NMAEBUCollisionHalfSpace@1@AEBUCollisionVector@1@AEBUCollisionBox@1@1AEAMAEAU31@_N44@Z": "?HalfSpaceBoxFindIntersect@NiHalfSpaceBV@@SA_NMAEBVNiBoundingVolume@@AEBVNiPoint3@@01AEAMAEAV3@_N33@Z",
-"?NormalizePlaneComponents@f4m_141bee5c0@@YAXPEAUNormalizedPlaneStorage@1@PEBUPlaneComponents@1@@Z": "?SetPlane@NiHalfSpaceBV@@QEAAXAEBVNiPlane@@@Z"
-},
-"3": {
-"??0NiPlane@f4m_141bee740@@QEAA@XZ": "??0NiPlane@@QEAA@XZ",
-"??_7NiHalfSpaceBV@f4m_141bee740@@6B@": "??_7NiHalfSpaceBV@@6B@",
-"?Clone@NiHalfSpaceBV@f4m_141bee740@@UEBAPEAVNiBoundingVolume@2@XZ": "?Clone@NiHalfSpaceBV@@UEBAPEAVNiBoundingVolume@@XZ",
-"?SetPlane@NiHalfSpaceBV@f4m_141bee740@@QEAAXAEBVNiPlane@2@@Z": "?SetPlane@NiHalfSpaceBV@@QEAAXAEBVNiPlane@@@Z"
-},
-"4": {
-"??0NiSphereBV@f4m_141bef770@@QEAA@MAEBVNiPoint3@@@Z": "??0NiSphereBV@@QEAA@MAEBVNiPoint3@@@Z",
-"?HalfSpaceCapsuleFindIntersect@NiHalfSpaceBV@f4m_141bef770@@SA_NMAEBVNiBoundingVolume@2@AEBVNiPoint3@@01AEAMAEAV4@_N33@Z": "?HalfSpaceCapsuleFindIntersect@NiHalfSpaceBV@@SA_NMAEBVNiBoundingVolume@@AEBVNiPoint3@@01AEAMAEAV3@_N33@Z",
-"?HalfSpaceSphereFindIntersect@NiHalfSpaceBV@f4m_141bef770@@SA_NMAEBVNiBoundingVolume@2@AEBVNiPoint3@@01AEAMAEAV4@_N33@Z": "?HalfSpaceSphereFindIntersect@NiHalfSpaceBV@@SA_NMAEBVNiBoundingVolume@@AEBVNiPoint3@@01AEAMAEAV3@_N33@Z",
-"?NiPoint3_ZERO@f4m_141bef770@@3VNiPoint3@@B": "?ZERO@NiPoint3@@2V1@B"
 }
 }

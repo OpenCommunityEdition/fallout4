@@ -60,21 +60,6 @@ Obj* BSTArray_ctor_3(Obj* self)
 }
 }   // namespace f4m_140234080
 
-// @f4 0x140234090
-// BSTArray<hknpShape *,BSTArrayHeapAllocator>::BSTArray<hknpShape *,BSTArrayHeapAllocator>   bstarray.inl:43
-namespace f4m_1402340a0 {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_4(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace f4m_1402340a0
-
 // @f4 0x1402340b0
 // BSTArray<BSTTuple3<TESObjectREFR *,float,unsigned int>,BSTArrayHeapAllocator>::BSTArray<BSTTuple3<TESObjectREFR *,float,unsigned int>,BSTArrayHeapAllocator>   bstarray.inl:43
 namespace f4m_1402340c0 {
@@ -318,21 +303,6 @@ Cls140234280* Cls140234280::BSTArray_ctor_13()
     return this;
 }
 }   // namespace f4m_140234280
-
-// @f4 0x1402342a0
-// BSTArray<BSTSmartPointer<BSConnectPoint::Parent,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::BSTArray<BSTSmartPointer<BSConnectPoint::Parent,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeap   bstarray.inl:43
-namespace f4m_1402342b0 {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_14(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace f4m_1402342b0
 
 // @f4 0x140234670
 // BSTBTree<TESObjectREFR *,TESObjectREFR *,BSTScrapSet<TESObjectREFR *>::Entry,BSTObjectArenaScrapAlloc,128,0>::BSTBTree<TESObjectREFR *,TESObjectREFR *,BSTScrapSet<TESObjectREFR *>::Entry,BSTObjectAren   bstbtree.h:1214
@@ -830,67 +800,6 @@ BSTEventSource_140234a50::BSTEventSource_140234a50() {
 }
 }   // namespace f4m_140234a50
 
-// @f4 0x140234ab0
-// BSTEventSource<PickRefUpdateEvent>::BSTEventSource<PickRefUpdateEvent>   bstevent.h:126
-#pragma push_macro("F4_EVENT_SOURCE_STATE_DECLARED")
-namespace f4m_140234ac0 {
-extern void BSTArrayBase_ctor(BSTArrayBase* array);
-
-extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-
-#ifndef F4_EVENT_SOURCE_STATE_DECLARED
-#define F4_EVENT_SOURCE_STATE_DECLARED
-struct EventSinkList {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase array;
-
-    void Initialize()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&array);
-    }
-};
-
-union EventLockState {
-    volatile BSSpinLock words;
-    volatile uint64_t state;
-
-    // Reset both words and read back the complete lock state.
-    uint64_t Reset()
-    {
-        words.owningThread = 0;
-        words.lockCount = 0;
-        return state;
-    }
-};
-
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
-
-    void Initialize()
-    {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
-    }
-};
-#endif
-
-// Initialize the event lock, its three sink lists and the notification state.
-EventSourceState* BSTEventSource_ctor_7(EventSourceState* source)
-{
-    source->Initialize();
-    return source;
-}
-}   // namespace f4m_140234ac0
-#pragma pop_macro("F4_EVENT_SOURCE_STATE_DECLARED")
-
 // @f4 0x140234b20
 // BSTEventSource<Workshop::PlacementStatusEvent>::BSTEventSource<Workshop::PlacementStatusEvent>   bstevent.h:126
 #pragma push_macro("F4_EVENT_SOURCE_STATE_DECLARED")
@@ -1267,35 +1176,3 @@ void* BSTObjectArena_ctor_3(void* apArg1)
     return apArg1;
 }
 }   // namespace f4m_140234e40
-
-// @f4 0x140234e70
-// BSTObjectArena<hknpBodyId,BSTObjectArenaScrapAlloc,32>::BSTObjectArena<hknpBodyId,BSTObjectArenaScrapAlloc,32>   bstobjectarena.h:145
-namespace f4m_140234e80 {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_ctor_4(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace f4m_140234e80

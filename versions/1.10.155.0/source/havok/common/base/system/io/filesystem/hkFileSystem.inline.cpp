@@ -1,0 +1,37 @@
+// The inline functions and templates of headers that the original's compiler wrote out for hkFileSystem.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkBufferedStreamReader;
+class __declspec(dllexport) hkBufferedStreamWriter;
+
+#include "havok/common/base/container/array/hkarrayutil.h"
+#include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/string/hkstringptr.h"
+#include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/system/io/writer/buffered/hkbufferedstreamwriter.h"
+#include "havok/common/base/types/hktrait.h"
+#include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/system/io/filesystem/hkfilesystem.h"
+#include "havok/source/common/base/system/io/reader/buffered/hkbufferedstreamreader.h"
+#include "havok/source/common/base/types/hkrefptr.h"
+
+template void hkArrayUtil::constructWithCopy<hkFileSystem::Entry>(hkFileSystem::Entry *, int, hkFileSystem::Entry const &, hkTrait::TraitBool<0>);
+template void hkArrayUtil::constructWithCopy<hkStringPtr>(hkStringPtr *, int, hkStringPtr const &, hkTrait::TraitBool<0>);
+template hkFileSystem::Entry const * hkAddByteOffsetConst<hkFileSystem::Entry>(hkFileSystem::Entry const *, __int64);
+template hkStringPtr const * hkAddByteOffsetConst<hkStringPtr>(hkStringPtr const *, __int64);
+template hkRefPtr<hkFileSystem::Iterator::Impl>::hkRefPtr<hkFileSystem::Iterator::Impl>();
+template hkRefPtr<hkFileSystem>::hkRefPtr(hkFileSystem *);
+template hkRefPtr<hkFileSystem::Iterator::Impl>::~hkRefPtr<hkFileSystem::Iterator::Impl>();
+template hkRefPtr<hkFileSystem>::~hkRefPtr<hkFileSystem>();
+template void hkRefPtr<hkFileSystem::Iterator::Impl>::operator=(hkFileSystem::Iterator::Impl *);
+template void hkRefPtr<hkFileSystem::Iterator::Impl>::operator=(hkRefNew<hkFileSystem::Iterator::Impl>);
+template hkFileSystem::Iterator::Impl * hkRefPtr<hkFileSystem::Iterator::Impl>::operator->() const;
+template hkFileSystem * hkRefPtr<hkFileSystem>::operator->() const;
+template void hkArrayBase<hkFileSystem::Entry>::_pushBack(hkMemoryAllocator &, hkFileSystem::Entry const &);
+template void hkArrayBase<hkStringPtr>::_pushBack(hkMemoryAllocator &, hkStringPtr const &);
+template hkStringPtr & hkArrayBase<hkStringPtr>::back();
+template int hkArrayBase<hkFileSystem::Entry>::getCapacity() const;
+template void hkArrayBase<hkStringPtr>::popBack(int);
+template void hkArray<hkFileSystem::Entry, hkContainerHeapAllocator>::pushBack(hkFileSystem::Entry const &);
+template void hkArray<hkStringPtr, hkContainerHeapAllocator>::pushBack(hkStringPtr const &);
+template hkFileSystem::Iterator::Impl * hkRefNew<hkFileSystem::Iterator::Impl>::stealOwnership();
+template hkFileSystem::Iterator::Impl * hkRefPtr<hkFileSystem::Iterator::Impl>::val() const;

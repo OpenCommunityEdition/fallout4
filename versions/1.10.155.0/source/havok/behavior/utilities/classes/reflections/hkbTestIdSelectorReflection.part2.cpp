@@ -1,83 +1,80 @@
 #include "f4_common.h"
+#include <cstdint>
+#include <intrin.h>
+#include <windows.h>
 
+// @f4 0x141def5a0
+// hkbTestIdSelector::~hkbTestIdSelector
+namespace f4m_141def5b0 {
+struct Object;
 
-// @f4 0x141def630
-// hkbTestIdSelector::`scalar deleting destructor'
-namespace f4m_141def640 {
-extern "C" void* (__stdcall* imp_TlsGetValue)(unsigned long dwTlsIndex);   // TlsGetValue import
-extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytes);
-    virtual void bufFree(void* p, int numBytes);
-};
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
-struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };
-class hkMemoryRouter {
-public:
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(imp_TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-    hkMemoryAllocator& heap() { return *m_heap; }
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    hkMemoryAllocator* m_heap;   // 58
-};
-template <typename T>
-class hkArray {
-public:
-    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    ~hkArray() {
-        m_size = 0;
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-            hkContainerHeapAllocator::get().bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(T));
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-class hkBaseObject { public: virtual ~hkBaseObject() {} };
-class hkReferencedObject : public hkBaseObject {
-public:
-    static void operator delete(void* p, size_t nbytes) {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, b->m_memSize == 0xffff ? static_cast<int>(nbytes) : b->m_memSize);
-    }
-    uint16_t m_referenceCount;   // 08
-    uint16_t m_memSize;          // 0a
-    uint32_t m_pad0c;
-};
-class hkStringPtr { public: ~hkStringPtr(); const char* m_stringAndFlag; };
-class __declspec(novtable) hkbCustomIdSelector : public hkReferencedObject {
-public:
-    virtual ~hkbCustomIdSelector() {}
-};
-class __declspec(novtable) hkbTestIdSelector : public hkbCustomIdSelector {
-public:
-    virtual ~hkbTestIdSelector() {}
-    void* hkbTestIdSelector_scalar_deleting_destructor(unsigned flags);   // scalar deleting destructor
-    int m_int;             // 10
-    int m_pad14;
-    hkStringPtr m_string;  // 18
+struct Object
+{
+    void* m0; // +0x0
+    uint8_t pad8[0x10];
+    unsigned char m18; // +0x18
 };
 
-// unnamed: hkbTestIdSelector scalar deleting destructor
-void* hkbTestIdSelector::hkbTestIdSelector_scalar_deleting_destructor(unsigned flags) {
-    this->hkbTestIdSelector::~hkbTestIdSelector();
-    if (flags & 1)
-        hkbTestIdSelector::operator delete(this, sizeof(hkbTestIdSelector));
-    return this;
+extern unsigned char DAT_142c4a7c0[];
+void hkStringPtr_dtor(void*);
+
+void* hkbTestIdSelector_dtor(Object* apArg1)
+{
+    hkStringPtr_dtor(&apArg1->m18);
+    apArg1->m0 = DAT_142c4a7c0;
+    return DAT_142c4a7c0;
 }
-}   // namespace f4m_141def640
+}   // namespace f4m_141def5b0
+
+// @f4 0x141def5e0
+// hkbTestIdSelector::operator delete   hkbtestidselector.h:19
+namespace f4m_141def5f0 {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+
+struct GameObject
+{
+    uint8_t unknown000[0xa];
+    uint16_t storedIndex;
+};
+
+struct Handler;
+
+struct ThreadData
+{
+    uint8_t unknown000[0x58];
+    Handler* handler;
+};
+
+struct Handler
+{
+    virtual void unknown000();
+    virtual void unknown008();
+    virtual void unknown010(GameObject* object, unsigned int index);
+};
+
+void hkbTestIdSelector_op_delete(GameObject* object, uint64_t index)
+{
+    uint16_t stored = object->storedIndex;
+    if (stored != 0xffff)
+        index = stored;
+    ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    Handler* handler = data->handler;
+    handler->unknown010(object, (unsigned int)index);
+}
+}   // namespace f4m_141def5f0
+
+// @f4 0x141def6c0
+// hkbTestIdSelector::selectCustomId   hkbtestidselector.h:36
+namespace f4m_141def6d0 {
+// BGSActionData virtual slot 2: returns zero.
+class BGSActionData {
+public:
+    virtual int hkbTestIdSelector_selectCustomId();
+};
+
+int BGSActionData::hkbTestIdSelector_selectCustomId() {
+    return 0;
+}
+}   // namespace f4m_141def6d0

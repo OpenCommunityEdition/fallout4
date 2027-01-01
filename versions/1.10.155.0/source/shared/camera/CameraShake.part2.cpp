@@ -309,19 +309,3 @@ namespace
     }
 }
 }   // namespace f4m_14082e420
-
-// @f4 0x142a6d0d0
-// `dynamic initializer for 'sCameraShakeFilename_G''   camerashake.cpp:28
-namespace f4m_142a6d0e0 {
-// src: PC_PDB_2019 0x142a6d0e0: sCameraShakeFilename_G. One definition, two functions: its dynamic initializer 0x142a6d0e0 and its atexit
-// destructor 0x142bc2e70.
-SettingT<GameSettingCollection> sCameraShakeFilename_G("sCameraShakeFilename_G", "%s\\Actors\\Character\\CameraShake.nif");
-}   // namespace f4m_142a6d0e0
-
-// @f4 0x142bc2e60
-// `dynamic atexit destructor for 'sCameraShakeFilename_G''
-namespace f4m_142bc2e70 {
-// src: PC_PDB_2019 0x142a6d0e0: sCameraShakeFilename_G. One definition, two functions: its dynamic initializer 0x142a6d0e0 and its atexit
-// destructor 0x142bc2e70.
-SettingT<GameSettingCollection> sCameraShakeFilename_G("sCameraShakeFilename_G", "%s\\Actors\\Character\\CameraShake.nif");
-}   // namespace f4m_142bc2e70

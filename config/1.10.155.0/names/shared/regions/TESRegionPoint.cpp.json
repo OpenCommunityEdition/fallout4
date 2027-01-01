@@ -1,5 +1,12 @@
 {
-"1": {
+"2": {
+"?Distance2D_140296b30@f4m_140296b30@@YAMPEAM0@Z": "?GetDistance@TESRegionPoint@@QEBAMPEBV1@@Z",
+"?PointLiesOnLine@TESRegionPoint@f4m_140296e20@@SA_NPEBV12@00M@Z": "?PointLiesOnLine@TESRegionPoint@@SA_NPEBV1@00M@Z",
+"?TESRegionPoint_Collide@Point2@f4m_140296bb0@@QEBA_NPEBU12@I@Z": "?Collide@TESRegionPoint@@QEBA_NPEBV1@I@Z",
+"?TESRegionPoint_LineSegmentsIntersect@f4m_140296c50@@YA_NPEBUNiPoint2@1@000@Z": "?LineSegmentsIntersect@TESRegionPoint@@SA_NPEBV1@000@Z",
+"DAT_142c4b1f0": "__real@bf800000"
+},
+"3": {
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?ClearRecordFields@f4m_140296780@@YAPEAURecord_140296780@1@PEAU21@@Z": "??0TESRegionPoint@@QEAA@XZ",
 "?CopyDword0To0And4To4_140296790@f4m_140296790@@YAPEAIPEAIPEBI@Z": "??0TESRegionPoint@@QEAA@AEBV0@@Z",
@@ -28,12 +35,5 @@
 "?TESRegionPoint_op_equals@f4m_140296870@@YA_NPEAUV2@1@0@Z": "??8TESRegionPoint@@QEBA_NAEBV0@@Z",
 "?TESRegionPoint_op_equals_2@f4m_1402968d0@@YA_NPEAUV2@1@0@Z": "??8TESRegionPoint@@QEBA_NAEBVNiPoint2@@@Z",
 "?TESRegionPoint_op_equals_3@f4m_140296930@@YA_NPEAUV2@1@0@Z": "??8TESRegionPoint@@QEBA_NAEBVNiPoint3@@@Z"
-},
-"2": {
-"?Distance2D_140296b30@f4m_140296b30@@YAMPEAM0@Z": "?GetDistance@TESRegionPoint@@QEBAMPEBV1@@Z",
-"?PointLiesOnLine@TESRegionPoint@f4m_140296e20@@SA_NPEBV12@00M@Z": "?PointLiesOnLine@TESRegionPoint@@SA_NPEBV1@00M@Z",
-"?TESRegionPoint_Collide@Point2@f4m_140296bb0@@QEBA_NPEBU12@I@Z": "?Collide@TESRegionPoint@@QEBA_NPEBV1@I@Z",
-"?TESRegionPoint_LineSegmentsIntersect@f4m_140296c50@@YA_NPEBUNiPoint2@1@000@Z": "?LineSegmentsIntersect@TESRegionPoint@@SA_NPEBV1@000@Z",
-"DAT_142c4b1f0": "__real@bf800000"
 }
 }

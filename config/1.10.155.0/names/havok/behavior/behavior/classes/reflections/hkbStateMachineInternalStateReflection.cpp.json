@@ -1,6 +1,5 @@
 {
-"1": {
-"??2hkbStateMachineInternalState@f4m_141de7670@@SAPEAX_KPEAX@Z": "??2hkbStateMachineInternalState@@SAPEAX_KPEAX@Z",
+"2": {
 "?DAT_142de3b58@f4m_141de7600@@3EA": "??_7hkbStateMachineInternalState@@6B@",
 "?DAT_142de3b58@f4m_141de7630@@3PAEA": "??_7hkbStateMachineInternalState@@6B@",
 "?DAT_142de3b58@f4m_141de7660@@3PAEA": "??_7hkbStateMachineInternalState@@6B@",
@@ -17,8 +16,6 @@
 "?finishLoadedObjecthkbStateMachineInternalState_f@f4m_142affbc0@@YAXXZ": "finishLoadedObjecthkbStateMachineInternalState",
 "?getVtablehkbStateMachineInternalState_f@f4m_141de7630@@YAPEAXXZ": "getVtablehkbStateMachineInternalState",
 "?getVtablehkbStateMachineInternalState_f@f4m_142affbc0@@YAPEAXXZ": "getVtablehkbStateMachineInternalState",
-"?hkArrayBase_ctor@Obj_141de7650@f4m_141de7650@@QEAAPEAXXZ": "??0?$hkArrayBase@UDelayedTransitionInfo@hkbStateMachine@@@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hkArray_ctor@Obj_141de7640@f4m_141de7640@@QEAAPEAXXZ": "??0?$hkArray@UDelayedTransitionInfo@hkbStateMachine@@UhkContainerHeapAllocator@@@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hkClass_ctor@f4m_142affb50@@YAXPEAXPEBD0I_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkReferencedObjectClass_f@f4m_142affb50@@3PAEA": "?hkReferencedObjectClass@@3VhkClass@@B",
 "?hkbStateMachineInternalStateClass_Members@f4m_142affb50@@3PAEA": "hkbStateMachineInternalStateClass_Members",
@@ -27,5 +24,10 @@
 "?hkbStateMachineInternalState_ctor@f4m_141de7660@@YAPEAUObject@1@PEAU21@@Z": "??0hkbStateMachineInternalState@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?init_hkbStateMachineInternalStateClass@f4m_142affb50@@YAXXZ": "`dynamic initializer for 'hkbStateMachineInternalStateClass''",
 "?init_hkbStateMachineInternalStateTypeInfo@f4m_142affbc0@@YAXXZ": "`dynamic initializer for 'hkbStateMachineInternalStateTypeInfo''"
+},
+"3": {
+"??2hkbStateMachineInternalState@f4m_141de7670@@SAPEAX_KPEAX@Z": "??2hkbStateMachineInternalState@@SAPEAX_KPEAX@Z",
+"?hkArrayBase_ctor@Obj_141de7650@f4m_141de7650@@QEAAPEAXXZ": "??0?$hkArrayBase@UDelayedTransitionInfo@hkbStateMachine@@@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?hkArray_ctor@Obj_141de7640@f4m_141de7640@@QEAAPEAXXZ": "??0?$hkArray@UDelayedTransitionInfo@hkbStateMachine@@UhkContainerHeapAllocator@@@@QEAA@VhkFinishLoadedObjectFlag@@@Z"
 }
 }

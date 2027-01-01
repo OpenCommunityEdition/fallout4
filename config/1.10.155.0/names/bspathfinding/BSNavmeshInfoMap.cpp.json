@@ -1,5 +1,11 @@
 {
-"1": {
+"2": {
+"?BSPathingLocation_GetBestNavMeshInfo@@YAPEBVBSNavmeshInfo@@PEBVBSPathingLocation@@@Z": "?GetBestNavMeshInfo@BSPathingLocation@@QEBAPEBVBSNavmeshInfo@@XZ",
+"?BSPathingLocation_ResolveNavMeshInfoOnly@@YA_NPEAVBSPathingLocation@@@Z": "?ResolveNavMeshInfoOnly@BSPathingLocation@@QEAA_NXZ",
+"?BSPathingLocation_ctor@@YAXPEAVBSPathingLocation@@@Z": "??0BSPathingLocation@@QEAA@XZ",
+"?BSPathingLocation_dtor@@YAXPEAVBSPathingLocation@@@Z": "??1BSPathingLocation@@QEAA@XZ"
+},
+"3": {
 "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@f4m_142514830@@@@6B@": "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?AddUnique_f@f4m_1425147a0@@YAXPEAUNavMeshInfoList@1@PEAPEAUNavMeshInfo@1@@Z": "??$AddUnique@PEBVBSNavmeshInfo@@VBSScrapArrayAllocator@@@@YAIAEAV?$BSTArray@PEBVBSNavmeshInfo@@VBSScrapArrayAllocator@@@@AEBQEBVBSNavmeshInfo@@@Z",
@@ -68,11 +74,5 @@
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "ScrapHeap_Allocate": "?Allocate@ScrapHeap@@QEAAPEAX_K0@Z",
 "ScrapHeap_Deallocate": "?Deallocate@ScrapHeap@@QEAAXPEAX@Z"
-},
-"2": {
-"?BSPathingLocation_GetBestNavMeshInfo@@YAPEBVBSNavmeshInfo@@PEBVBSPathingLocation@@@Z": "?GetBestNavMeshInfo@BSPathingLocation@@QEBAPEBVBSNavmeshInfo@@XZ",
-"?BSPathingLocation_ResolveNavMeshInfoOnly@@YA_NPEAVBSPathingLocation@@@Z": "?ResolveNavMeshInfoOnly@BSPathingLocation@@QEAA_NXZ",
-"?BSPathingLocation_ctor@@YAXPEAVBSPathingLocation@@@Z": "??0BSPathingLocation@@QEAA@XZ",
-"?BSPathingLocation_dtor@@YAXPEAVBSPathingLocation@@@Z": "??1BSPathingLocation@@QEAA@XZ"
 }
 }

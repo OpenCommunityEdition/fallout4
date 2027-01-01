@@ -925,19 +925,6 @@ Cls140233d90* Cls140233d90::BSScrapArray_ctor_8()
 }
 }   // namespace f4m_140233d90
 
-// @f4 0x140233db0
-// BSTArray<unsigned int,BSTSmallArrayHeapAllocator<16> >::BSTArray<unsigned int,BSTSmallArrayHeapAllocator<16> >   bstarray.inl:43
-namespace f4m_140233dc0 {
-void BSTArrayBase_ctor(void*);
-
-void* BSTArray_ctor(void* apArg1)
-{
-    *reinterpret_cast<uint32_t*>(apArg1) = 0x80000000;
-    BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x18);
-    return apArg1;
-}
-}   // namespace f4m_140233dc0
-
 // @f4 0x140233de0
 // BSTArray<Workshop::MatchingConnectPoint *,BSTArrayHeapAllocator>::BSTArray<Workshop::MatchingConnectPoint *,BSTArrayHeapAllocator>   bstarray.inl:43
 namespace f4m_140233df0 {
@@ -1057,21 +1044,6 @@ Obj* BSTArray_ctor_9(Obj* self)
     return self;
 }
 }   // namespace f4m_140233ed0
-
-// @f4 0x140233ee0
-// BSTArray<BSTEventSink<PickRefUpdateEvent> *,BSTArrayHeapAllocator>::BSTArray<BSTEventSink<PickRefUpdateEvent> *,BSTArrayHeapAllocator>   bstarray.inl:43
-namespace f4m_140233ef0 {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_10(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace f4m_140233ef0
 
 // @f4 0x140233f00
 // BSTArray<BSTEventSink<Workshop::PlacementStatusEvent> *,BSTArrayHeapAllocator>::BSTArray<BSTEventSink<Workshop::PlacementStatusEvent> *,BSTArrayHeapAllocator>   bstarray.inl:43

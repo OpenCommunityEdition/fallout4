@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?BSPathingActorAttributes_Read@f4m_1425621c0@@YA_K_K0@Z": "?Read@BSPathingActorAttributes@@QEAAXAEAVBSPathingStreamRead@@@Z",
 "?BSPathingActorAttributes_Write@PointRecord@f4m_142562110@@QEAAXPEAVSaveStream@2@@Z": "?Write@BSPathingActorAttributes@@QEBAXAEAVBSPathingStreamWrite@@@Z",
 "?BSTPathingFactoryManager_Read@f4m_1425621c0@@YA_K_K0@Z": "?Read@?$BSTPathingFactoryManager@VBSPathingLockData@@UBSTSmartPointerIntrusiveRefCount@@$0EA@@@SA_NAEAVBSPathingStreamRead@@AEAV?$BSTSmartPointer@VBSPathingLockData@@UBSTSmartPointerIntrusiveRefCount@@@@@Z"

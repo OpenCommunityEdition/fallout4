@@ -1,22 +1,21 @@
 {
-"1": {
+"2": {
+"?DAT_142e45350@f4m_141dd5f50@@3T__m128@@B": "hkVector4fComparison_maskToComparison+0x10",
+"?DAT_142e45360@f4m_141dd5f50@@3T__m128@@B": "hkVector4fComparison_maskToComparison+0x20",
+"?bhkBipedOrientationController_CalculatePitchAndRollImpl@f4m_141dd5f50@@YAXPEAXPEAUCameraAimState@1@@Z": "?CalculatePitchAndRollImpl@bhkBipedOrientationController@@EEAAXAEAVbhkCharacterController@@@Z",
+"?bhkBipedOrientationController_SetSizeImpl@bhkBipedOrientationController@f4m_141dd5da0@@QEAAXPEAUOrientationState@2@M@Z": "?SetSizeImpl@bhkBipedOrientationController@@EEAAXAEAVbhkCharacterController@@M@Z",
+"?bhkCharacterController_fMaxSlopeDefaultS@f4m_141dd5f50@@3MA": "?fMaxSlopeDefaultS@bhkCharacterController@@1MA",
+"?hkVector4f_setRotatedInverseDir@f4m_141dd5f50@@YAXPEAT__m128@@PEBURotationMatrix@1@PEBT2@@Z": "?setRotatedInverseDir@hkVector4f@@QEAAXAEBVhkMatrix3f@@AEBV1@@Z",
+"bhkCharacterController_SetShapeType": "?SetShapeType@bhkCharacterController@@QEAAXW4SHAPE_TYPES@@@Z"
+},
+"3": {
 "?AdjustMovingBumpedObjectImpl@bhkBipedOrientationController@f4m_141dd5e60@@EEAAXAEAVbhkCharacterController@2@AEBVhkVector4f@@MAEAV4@@Z": "?AdjustMovingBumpedObjectImpl@bhkBipedOrientationController@@EEAAXAEAVbhkCharacterController@@AEBVhkVector4f@@MAEAV3@@Z",
-"?BSTSingletonSDMBase_ctor@f4m_141dd6140@@YAPEAUInterface_141dd6110@1@PEAU21@@Z": "??0?$BSTSingletonSDMBase@U?$BSTSDMTraits@VbhkBipedOrientationController@@U?$BSTSingletonSDMOpStaticBuffer@VbhkBipedOrientationController@@@@@@@@IEAA@XZ",
-"?BSTSingletonSDMBase_dtor@f4m_141dd61a0@@YAXXZ": "??1?$BSTSingletonSDMBase@U?$BSTSDMTraits@VbhkBipedOrientationController@@U?$BSTSingletonSDMOpStaticBuffer@VbhkBipedOrientationController@@@@@@@@IEAA@XZ",
-"?BSTSingletonSDMOpStaticBuffer_ctor@f4m_141dd6170@@YAPEAXPEAX@Z": "??0?$BSTSingletonSDMOpStaticBuffer@VbhkBipedOrientationController@@@@QEAA@XZ",
-"?BSTSingletonSDMOpStaticBuffer_dtor@f4m_141dd61b0@@YAXXZ": "??1?$BSTSingletonSDMOpStaticBuffer@VbhkBipedOrientationController@@@@QEAA@XZ",
-"?BSTSingletonSDM_ctor@f4m_141dd6110@@YAPEAUInterface_141dd6110@1@PEAU21@@Z": "??0?$BSTSingletonSDM@VbhkBipedOrientationController@@UBSTSingletonSDMOpStaticBuffer@@@@IEAA@XZ",
-"?BSTSingletonSDM_dtor@f4m_141dd6190@@YAXXZ": "??1?$BSTSingletonSDM@VbhkBipedOrientationController@@UBSTSingletonSDMOpStaticBuffer@@@@IEAA@XZ",
 "?DAT_142e42ae8@f4m_141dd6180@@3QBDB": "??_7bhkICharOrientationController@@6B@",
 "?DAT_142e45458@f4m_141dd5d80@@3PAPEAXA": "??_7bhkBipedOrientationController@@6B@",
 "?DAT_142e45458@f4m_141dd61c0@@3QBQEBXB": "??_7bhkBipedOrientationController@@6B@",
 "?DAT_1438cc980@f4m_141dd61c0@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_141dd61c0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_1465434b0@f4m_141dd5d80@@3_KA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VbhkBipedOrientationController@@U?$BSTSingletonSDMOpStaticBuffer@VbhkBipedOrientationController@@@@@@@@CAAEAPEAVbhkBipedOrientationController@@XZ@4PEAV3@EA",
-"?DAT_1465434b0@f4m_141dd6110@@3PEAUInstance_141dd6110@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VbhkBipedOrientationController@@U?$BSTSingletonSDMOpStaticBuffer@VbhkBipedOrientationController@@@@@@@@CAAEAPEAVbhkBipedOrientationController@@XZ@4PEAV3@EA",
-"?DAT_1465434b0@f4m_141dd6140@@3PEAUInstance_141dd6110@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VbhkBipedOrientationController@@U?$BSTSingletonSDMOpStaticBuffer@VbhkBipedOrientationController@@@@@@@@CAAEAPEAVbhkBipedOrientationController@@XZ@4PEAV3@EA",
-"?DAT_1465434b0@f4m_141dd6190@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VbhkBipedOrientationController@@U?$BSTSingletonSDMOpStaticBuffer@VbhkBipedOrientationController@@@@@@@@CAAEAPEAVbhkBipedOrientationController@@XZ@4PEAV3@EA",
-"?DAT_1465434b0@f4m_141dd61a0@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VbhkBipedOrientationController@@U?$BSTSingletonSDMOpStaticBuffer@VbhkBipedOrientationController@@@@@@@@CAAEAPEAVbhkBipedOrientationController@@XZ@4PEAV3@EA",
 "?DAT_1465434b0@f4m_141dd61c0@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VbhkBipedOrientationController@@U?$BSTSingletonSDMOpStaticBuffer@VbhkBipedOrientationController@@@@@@@@CAAEAPEAVbhkBipedOrientationController@@XZ@4PEAV3@EA",
 "?DeletebhkBipedOrientationController@f4m_141dd61c0@@YAPEAXPEAXI@Z": "??_EbhkBipedOrientationController@@UEAAPEAXI@Z",
 "?MemoryManager_Deallocate@f4m_141dd61c0@@YAXPEAX0_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
@@ -36,14 +35,5 @@
 "DAT_142e45458": "??_7bhkBipedOrientationController@@6B@",
 "DAT_1465434b0": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VbhkBipedOrientationController@@U?$BSTSingletonSDMOpStaticBuffer@VbhkBipedOrientationController@@@@@@@@CAAEAPEAVbhkBipedOrientationController@@XZ@4PEAV3@EA",
 "bhkBipedOrientationController_ctor": "??0bhkBipedOrientationController@@QEAA@XZ"
-},
-"2": {
-"?DAT_142e45350@f4m_141dd5f50@@3T__m128@@B": "hkVector4fComparison_maskToComparison+0x10",
-"?DAT_142e45360@f4m_141dd5f50@@3T__m128@@B": "hkVector4fComparison_maskToComparison+0x20",
-"?bhkBipedOrientationController_CalculatePitchAndRollImpl@f4m_141dd5f50@@YAXPEAXPEAUCameraAimState@1@@Z": "?CalculatePitchAndRollImpl@bhkBipedOrientationController@@EEAAXAEAVbhkCharacterController@@@Z",
-"?bhkBipedOrientationController_SetSizeImpl@bhkBipedOrientationController@f4m_141dd5da0@@QEAAXPEAUOrientationState@2@M@Z": "?SetSizeImpl@bhkBipedOrientationController@@EEAAXAEAVbhkCharacterController@@M@Z",
-"?bhkCharacterController_fMaxSlopeDefaultS@f4m_141dd5f50@@3MA": "?fMaxSlopeDefaultS@bhkCharacterController@@1MA",
-"?hkVector4f_setRotatedInverseDir@f4m_141dd5f50@@YAXPEAT__m128@@PEBURotationMatrix@1@PEBT2@@Z": "?setRotatedInverseDir@hkVector4f@@QEAAXAEBVhkMatrix3f@@AEBV1@@Z",
-"bhkCharacterController_SetShapeType": "?SetShapeType@bhkCharacterController@@QEAAXW4SHAPE_TYPES@@@Z"
 }
 }

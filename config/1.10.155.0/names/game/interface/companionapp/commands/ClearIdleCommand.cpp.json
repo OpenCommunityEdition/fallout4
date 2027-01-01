@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?BSIdleInputWatcher_ResetInputTime@f4m_1409f7ce0@@YAX_K@Z": "?ResetInputTime@BSIdleInputWatcher@@QEAAXXZ",
 "?ClearIdleCommand_DoExecute@f4m_1409f7ce0@@YAXPEAUObject@1@@Z": "?DoExecute@ClearIdleCommand@@UEAAPEBVPipboyCommandResult@@XZ",

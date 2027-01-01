@@ -1,5 +1,14 @@
 {
-"1": {
+"2": {
+"BSFixedString_op_assign": "??4BSFixedString@@QEAAAEAV0@$$QEAV0@@Z",
+"BSFixedString_op_assign_2": "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z",
+"DAT_142c4bb83": "??_C@_00CNPNBAHC@?$AA@",
+"DAT_1458d4170": "?empty@?1??QEmptyString@BSFixedString@@SAAEBV2@XZ@4V2@A",
+"DAT_1458d4178": "??_B?1??QEmptyString@BSFixedString@@SAAEBV1@XZ@51",
+"QEmptyString_2_destroy_empty": "??__Fempty@?1??QEmptyString@BSFixedString@@SAAEBV1@XZ@YAXXZ",
+"atexit_f": "atexit"
+},
+"3": {
 "?BSCRC32_GenerateCRC@f4m_14077bee0@@YAXPEAXPEBDHH@Z": "?GenerateCRC@BSCRC32@@YAIAEAIPEIBDW4ForceCaseMode@1@I@Z",
 "?BSCRC32_GenerateCRC@f4m_14077c340@@YAXPEAXPEBDHH@Z": "?GenerateCRC@BSCRC32@@YAIAEAIPEIBDW4ForceCaseMode@1@I@Z",
 "?BSCRC32_GenerateCRC@f4m_14077c6b0@@YAXPEAXPEBDHH@Z": "?GenerateCRC@BSCRC32@@YAIAEAIPEIBDW4ForceCaseMode@1@I@Z",
@@ -46,14 +55,5 @@
 "MasterFilePathingStreamWriteToBuffer_DoWrite_9": "?DoWrite@MasterFilePathingStreamWriteToBuffer@@EEAA_N_K@Z",
 "PathingStreamMasterFileRead_DoReadNumericID": "?DoReadNumericID@PathingStreamMasterFileRead@@EEAA_NAEAI@Z",
 "TESForm_AddCompileIndex": "?AddCompileIndex@TESForm@@SAXAEAIPEAVTESFile@@@Z"
-},
-"2": {
-"BSFixedString_op_assign": "??4BSFixedString@@QEAAAEAV0@$$QEAV0@@Z",
-"BSFixedString_op_assign_2": "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z",
-"DAT_142c4bb83": "??_C@_00CNPNBAHC@?$AA@",
-"DAT_1458d4170": "?empty@?1??QEmptyString@BSFixedString@@SAAEBV2@XZ@4V2@A",
-"DAT_1458d4178": "??_B?1??QEmptyString@BSFixedString@@SAAEBV1@XZ@51",
-"QEmptyString_2_destroy_empty": "??__Fempty@?1??QEmptyString@BSFixedString@@SAAEBV1@XZ@YAXXZ",
-"atexit_f": "atexit"
 }
 }

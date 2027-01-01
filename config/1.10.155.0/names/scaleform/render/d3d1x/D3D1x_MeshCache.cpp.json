@@ -1,5 +1,96 @@
 {
-"1": {
+"2": {
+"?D3D1x_MeshBufferImpl_DoLock@f4m_1423381d0@@YAEPEAUObject@1@PEAVArg1@1@@Z": "?DoLock@?$MeshBufferImpl@UID3D11Buffer@@VIndexBuffer@D3D1x@Render@Scaleform@@@D3D1x@Render@Scaleform@@UEAA_NPEAUID3D11DeviceContext@@@Z",
+"?D3D1x_MeshBufferImpl_DoLock_2@f4m_142338230@@YAEPEAUObject@1@PEAVArg1@1@@Z": "?DoLock@?$MeshBufferImpl@UID3D11Buffer@@VVertexBuffer@D3D1x@Render@Scaleform@@@D3D1x@Render@Scaleform@@UEAA_NPEAUID3D11DeviceContext@@@Z",
+"?D3D1x_MeshBufferSet_DestroyBuffer@f4m_142338090@@YAX_K0E0@Z": "?DestroyBuffer@MeshBufferSet@D3D1x@Render@Scaleform@@QEAAXPEAVMeshBuffer@234@_N@Z",
+"?D3D1x_MeshBufferSet_Free@f4m_142338600@@YA_KPEAX_KPEAUDescriptor@1@1@Z": "?Free@MeshBufferSet@D3D1x@Render@Scaleform@@QEAA_K_KPEAVMeshBuffer@234@0@Z",
+"?D3D1x_MeshCache_Evict@f4m_142338460@@YA_KPEAUGroupManager@1@PEAVGroup@1@PEAUGroupPool@1@PEAUMember@1@@Z": "?Evict@MeshCache@D3D1x@Render@Scaleform@@UEAA_KPEAVMeshCacheItem@34@PEAVAllocAddr@4@PEAVMeshBase@34@@Z",
+"?DestroyBuffers@MeshBufferSet@D3D1x@Render@Scaleform@f4m_142338100@@QEAAXW4AllocType@MeshBuffer@345@@Z": "?DestroyBuffers@MeshBufferSet@D3D1x@Render@Scaleform@@QEAAXW4AllocType@MeshBuffer@34@@Z",
+"?EndFrame@MeshCache@D3D1x@Render@Scaleform@f4m_142338290@@UEAAXXZ": "?EndFrame@MeshCache@D3D1x@Render@Scaleform@@UEAAXXZ",
+"?EndFrame@MeshCacheListSet@Render@Scaleform@f4m_142338290@@QEAAXXZ": "?EndFrame@MeshCacheListSet@Render@Scaleform@@QEAAXXZ",
+"?EvictPendingFree@MeshCacheListSet@Render@Scaleform@f4m_142338290@@QEAA_NAEAVAllocAddr@34@_N@Z": "?EvictPendingFree@MeshCacheListSet@Render@Scaleform@@QEAA_NAEAVAllocAddr@3@_N@Z",
+"?Release@Group@f4m_142338460@@QEAAXPEAUMember@2@_N@Z": "?Destroy@MeshCacheItem@Render@Scaleform@@QEAAXPEAVMeshBase@23@_N@Z",
+"?RemoveSegment@AllocAddr@Scaleform@f4m_142338100@@QEAAX_K0@Z": "?RemoveSegment@AllocAddr@Scaleform@@QEAAX_K0@Z",
+"?RemoveSegment@AllocAddr@Scaleform@f4m_142338290@@QEAAX_K0@Z": "?RemoveSegment@AllocAddr@Scaleform@@QEAAX_K0@Z",
+"?Render_FenceImpl_IsPending@f4m_142338460@@YA_NPEAX_N@Z": "?IsPending@FenceImpl@Render@Scaleform@@QEBA_NW4FenceType@23@@Z",
+"?Scaleform_AllocAddr_Free@f4m_142338460@@YA_KPEAUGroupPool@1@_K1@Z": "?Free@AllocAddr@Scaleform@@QEAA_K_K0@Z",
+"?Scaleform_AllocAddr_RemoveSegment@f4m_142338090@@YA_K_K000@Z": "?RemoveSegment@AllocAddr@Scaleform@@QEAAX_K0@Z",
+"?destroyPendingBuffers@MeshCache@D3D1x@Render@Scaleform@f4m_142338290@@AEAAXXZ": "?destroyPendingBuffers@MeshCache@D3D1x@Render@Scaleform@@AEAAXXZ",
+"?evictMeshesInBuffer@MeshCache@D3D1x@Render@Scaleform@f4m_142338290@@AEAA_NPEAUListSlot@MeshCacheListSet@345@_KPEAVMeshBuffer@2345@@Z": "?evictMeshesInBuffer@MeshCache@D3D1x@Render@Scaleform@@AEAA_NPEAUListSlot@MeshCacheListSet@34@_KPEAVMeshBuffer@234@@Z",
+"D3D1x_MeshBufferImpl_Create": "?Create@?$MeshBufferImpl@UID3D11Buffer@@VIndexBuffer@D3D1x@Render@Scaleform@@@D3D1x@Render@Scaleform@@SAPEAVIndexBuffer@234@_KW4AllocType@MeshBuffer@34@IPEAVMemoryHeap@4@PEAUID3D11Device@@AEAVMeshBufferSet@234@@Z",
+"D3D1x_MeshBufferImpl_Create_2": "?Create@?$MeshBufferImpl@UID3D11Buffer@@VVertexBuffer@D3D1x@Render@Scaleform@@@D3D1x@Render@Scaleform@@SAPEAVVertexBuffer@234@_KW4AllocType@MeshBuffer@34@IPEAVMemoryHeap@4@PEAUID3D11Device@@AEAVMeshBufferSet@234@@Z",
+"D3D1x_MeshBufferSetImpl_CreateBuffer": "?CreateBuffer@?$MeshBufferSetImpl@VIndexBuffer@D3D1x@Render@Scaleform@@@D3D1x@Render@Scaleform@@UEAAPEAVMeshBuffer@234@_KW4AllocType@534@IPEAVMemoryHeap@4@PEAUID3D11Device@@@Z",
+"D3D1x_MeshBufferSetImpl_CreateBuffer_2": "?CreateBuffer@?$MeshBufferSetImpl@VVertexBuffer@D3D1x@Render@Scaleform@@@D3D1x@Render@Scaleform@@UEAAPEAVMeshBuffer@234@_KW4AllocType@534@IPEAVMemoryHeap@4@PEAUID3D11Device@@@Z",
+"Scaleform_AllocAddr_Free": "?Free@AllocAddr@Scaleform@@QEAA_K_K0@Z"
+},
+"3": {
+"?D3D1x_MeshCache_GetQueueMode@f4m_142338710@@YAHXZ": "?GetQueueMode@MeshCache@D3D1x@Render@Scaleform@@UEBA?AW4QueueMode@134@XZ",
+"?Render_MeshBuffer_GetSize@f4m_142338750@@YAPEAXPEAUGetter142338750@1@@Z": "?GetSize@MeshBuffer@Render@Scaleform@@QEBA_KXZ",
+"?Render_MeshCacheListSet_GetSlot@f4m_142338760@@YAPEAPEAXPEAURecord24_142338770@1@H@Z": "?GetSlot@MeshCacheListSet@Render@Scaleform@@QEAAAEAUListSlot@123@W4MeshCacheListType@23@@Z",
+"?Render_MeshCache_GetParams@f4m_1423386f0@@YAPEAXPEAUSelf1423386f0@1@@Z": "?GetParams@MeshCache@Render@Scaleform@@UEBAAEBUMeshCacheParams@23@XZ",
+"?Render_PrimitiveBatch_GetPrimitive@f4m_142338700@@YAPEAXPEAUGetter142338700@1@@Z": "?GetPrimitive@PrimitiveBatch@Render@Scaleform@@QEBAPEAVPrimitive@23@XZ",
+"?Scaleform_Ptr_GetRawRef@f4m_142338720@@YAPEAXPEAX@Z": "?GetRawRef@?$Ptr@UID3D11Buffer@@@Scaleform@@QEAAAEAPEAUID3D11Buffer@@XZ"
+},
+"4": {
+"?D3D1x_IndexBuffer_GetBufferType@f4m_142338650@@YAHXZ": "?GetBufferType@IndexBuffer@D3D1x@Render@Scaleform@@UEBA?AW4BufferType@MeshBuffer@234@XZ",
+"?D3D1x_MeshBufferSet_GetGranularity@f4m_1423386a0@@YAPEAXPEAUGetter1423386a0@1@@Z": "?GetGranularity@MeshBufferSet@D3D1x@Render@Scaleform@@QEBA_KXZ",
+"?D3D1x_MeshBuffer_GetIndex@f4m_1423386b0@@YAPEAXPEAUGetter1423386b0@1@@Z": "?GetIndex@MeshBuffer@D3D1x@Render@Scaleform@@QEBA_KXZ",
+"?D3D1x_VertexBuffer_GetBufferType@f4m_142338660@@YAHXZ": "?GetBufferType@VertexBuffer@D3D1x@Render@Scaleform@@UEBA?AW4BufferType@MeshBuffer@234@XZ",
+"?MeshCacheItem_MeshBaseContent_GetMeshCount@f4m_1423386d0@@YAHPEBURecord_1423386d0@1@@Z": "?GetMeshCount@MeshBaseContent@MeshCacheItem@Render@Scaleform@@QEBAIXZ"
+},
+"5": {
+"?D3D1x_MeshBuffer_Lock@f4m_142338ac0@@YAPEAXPEAUChainNode_142338ac0@1@PEAUChainHead_142338ac0@1@PEAX@Z": "?Lock@MeshBuffer@D3D1x@Render@Scaleform@@QEAAPEAEAEAULockList@1234@PEAUID3D11DeviceContext@@@Z",
+"?D3D1x_MeshCache_LockBuffers@f4m_142338b10@@YAE_K@Z": "?LockBuffers@MeshCache@D3D1x@Render@Scaleform@@UEAA_NXZ",
+"?HasInstancingSupport@ShaderManager@D3D1x@Render@Scaleform@f4m_142338910@@QEBA_NXZ": "?HasInstancingSupport@ShaderManager@D3D1x@Render@Scaleform@@QEBA_NXZ",
+"?Initialize@MeshCache@D3D1x@Render@Scaleform@f4m_142338910@@QEAA_NPEAUID3D11Device@@PEAUID3D11DeviceContext@@PEAVShaderManager@2345@@Z": "?Initialize@MeshCache@D3D1x@Render@Scaleform@@QEAA_NPEAUID3D11Device@@PEAUID3D11DeviceContext@@PEAVShaderManager@234@@Z",
+"?Initialize@MeshStagingBuffer@Render@Scaleform@f4m_142338910@@QEAA_NPEAVMemoryHeap@34@_K@Z": "?Initialize@MeshStagingBuffer@Render@Scaleform@@QEAA_NPEAVMemoryHeap@3@_K@Z",
+"?Render_MeshCacheListSet_GetSlotSize@f4m_142338770@@YAPEAXPEAURecord24_142338770@1@H@Z": "?GetSlotSize@MeshCacheListSet@Render@Scaleform@@QEBA_KW4MeshCacheListType@23@@Z",
+"?Render_MeshCacheListSet_GetSlots@f4m_142338780@@YAPEAXPEAUSelf142338780@1@@Z": "?GetSlots@MeshCacheListSet@Render@Scaleform@@QEAAPEAUListSlot@123@XZ",
+"?Render_MeshCache_PostUpdateMesh@f4m_142338b40@@YAXXZ": "?PostUpdateMesh@MeshCache@Render@Scaleform@@UEAAXPEAVMeshCacheItem@23@@Z",
+"?Reset@MeshCache@D3D1x@Render@Scaleform@f4m_142338910@@QEAAXXZ": "?Reset@MeshCache@D3D1x@Render@Scaleform@@QEAAXXZ",
+"?Reset@MeshCache@f4m_142338fb0@@QEAAXXZ": "?Reset@MeshCache@D3D1x@Render@Scaleform@@QEAAXXZ",
+"?allocCacheBuffers@MeshCache@D3D1x@Render@Scaleform@f4m_142338910@@AEAA_N_KW4AllocType@MeshBuffer@345@I@Z": "?allocCacheBuffers@MeshCache@D3D1x@Render@Scaleform@@AEAA_N_KW4AllocType@MeshBuffer@34@I@Z",
+"?createMaskEraseBatchVertexBuffer@MeshCache@D3D1x@Render@Scaleform@f4m_142338910@@AEAA_NPEAUID3D11Device@@@Z": "?createMaskEraseBatchVertexBuffer@MeshCache@D3D1x@Render@Scaleform@@AEAA_NPEAUID3D11Device@@@Z",
+"Render_MeshCacheListSet_EvictAll": "?EvictAll@MeshCacheListSet@Render@Scaleform@@QEAAXXZ",
+"Render_MeshStagingBuffer_Reset": "?Reset@MeshStagingBuffer@Render@Scaleform@@QEAAXXZ",
+"Scaleform_AllocAddr_RemoveSegment": "?RemoveSegment@AllocAddr@Scaleform@@QEAAX_K0@Z"
+},
+"6": {
+"?Create@?$MeshBufferImpl@UID3D11Buffer@f4m_142337c90@@VIndexBuffer@D3D1x@Render@Scaleform@2@@D3D1x@Render@Scaleform@f4m_142337c90@@SAPEAVIndexBuffer@2345@_KW4AllocType@MeshBuffer@345@IPEAVMemoryHeap@45@PEAUID3D11Device@5@AEAVMeshBufferSet@2345@@Z": "?Create@?$MeshBufferImpl@UID3D11Buffer@@VIndexBuffer@D3D1x@Render@Scaleform@@@D3D1x@Render@Scaleform@@SAPEAVIndexBuffer@234@_KW4AllocType@MeshBuffer@34@IPEAVMemoryHeap@4@PEAUID3D11Device@@AEAVMeshBufferSet@234@@Z",
+"?Create@?$MeshBufferImpl@UID3D11Buffer@f4m_142337e00@@VVertexBuffer@D3D1x@Render@Scaleform@2@@D3D1x@Render@Scaleform@f4m_142337e00@@SAPEAVVertexBuffer@2345@_KW4AllocType@MeshBuffer@345@IPEAVMemoryHeap@45@PEAUID3D11Device@5@AEAVMeshBufferSet@2345@@Z": "?Create@?$MeshBufferImpl@UID3D11Buffer@@VVertexBuffer@D3D1x@Render@Scaleform@@@D3D1x@Render@Scaleform@@SAPEAVVertexBuffer@234@_KW4AllocType@MeshBuffer@34@IPEAVMemoryHeap@4@PEAUID3D11Device@@AEAVMeshBufferSet@234@@Z",
+"?DAT_142eeb608@D3D1x@Render@Scaleform@f4m_142337e00@@3UVertexBufferVTable@1234@B": "??_7VertexBuffer@D3D1x@Render@Scaleform@@6B@",
+"?DAT_142eeb658@D3D1x@Render@Scaleform@f4m_142337c90@@3UIndexBufferVTable@1234@B": "??_7IndexBuffer@D3D1x@Render@Scaleform@@6B@",
+"?Reserve@?$ArrayDataBase@PEAVMeshBuffer@D3D1x@Render@Scaleform@f4m_142337c90@@U?$AllocatorLH@PEAVMeshBuffer@D3D1x@Render@Scaleform@f4m_142337c90@@$01@45@UArrayDefaultPolicy@45@@Scaleform@f4m_142337c90@@QEAAXPEBX_K@Z": "?Reserve@?$ArrayDataBase@PEAVMeshBuffer@D3D1x@Render@Scaleform@@U?$AllocatorLH@PEAVMeshBuffer@D3D1x@Render@Scaleform@@$01@4@UArrayDefaultPolicy@4@@Scaleform@@QEAAXPEBX_K@Z",
+"?Reserve@?$ArrayDataBase@PEAVMeshBuffer@D3D1x@Render@Scaleform@f4m_142337e00@@U?$AllocatorLH@PEAVMeshBuffer@D3D1x@Render@Scaleform@f4m_142337e00@@$01@45@UArrayDefaultPolicy@45@@Scaleform@f4m_142337e00@@QEAAXPEBX_K@Z": "?Reserve@?$ArrayDataBase@PEAVMeshBuffer@D3D1x@Render@Scaleform@@U?$AllocatorLH@PEAVMeshBuffer@D3D1x@Render@Scaleform@@$01@4@UArrayDefaultPolicy@4@@Scaleform@@QEAAXPEBX_K@Z",
+"?Scaleform_AllocAddr_AddSegment@f4m_142337c90@@YAXPEAVAllocAddr@Scaleform@1@_K1@Z": "?AddSegment@AllocAddr@Scaleform@@QEAAX_K0@Z",
+"?Scaleform_AllocAddr_AddSegment@f4m_142337e00@@YAXPEAVAllocAddr@Scaleform@1@_K1@Z": "?AddSegment@AllocAddr@Scaleform@@QEAAX_K0@Z"
+},
+"7": {
+"?D3D1x_VertexBuffer_allocBuffer@f4m_142339850@@YA_NPEAUVertexBuffer@1@PEAUID3D11Device@1@@Z": "?allocBuffer@VertexBuffer@D3D1x@Render@Scaleform@@UEAA_NPEAUID3D11Device@@@Z"
+},
+"8": {
+"??0StagingBufferPrep@MeshCache@Render@Scaleform@f4m_142338b50@@QEAA@PEAV1234@AEAUMeshContent@MeshCacheItem@234@PEBUVertexFormat@234@_N@Z": "??0StagingBufferPrep@MeshCache@Render@Scaleform@@QEAA@PEAV123@AEAUMeshContent@MeshCacheItem@23@PEBUVertexFormat@23@_N@Z",
+"??1StagingBufferPrep@MeshCache@Render@Scaleform@f4m_142338b50@@QEAA@XZ": "??1StagingBufferPrep@MeshCache@Render@Scaleform@@QEAA@XZ",
+"?CalcMeshSizes@PrimitiveBatch@Render@Scaleform@f4m_142338b50@@QEAAXPEAI0@Z": "?CalcMeshSizes@PrimitiveBatch@Render@Scaleform@@QEAAXPEAI0@Z",
+"?ConvertIndices@Render@Scaleform@f4m_142338b50@@YAXPEAG0IG@Z": "?ConvertIndices@Render@Scaleform@@YAXPEAG0IG@Z",
+"?ConvertVertices_Buffered@Render@Scaleform@f4m_142338b50@@YAXAEBUVertexFormat@123@PEAX01IPEAPEAX@Z": "?ConvertVertices_Buffered@Render@Scaleform@@YAXAEBUVertexFormat@12@PEAX01IPEAPEAX@Z",
+"?GenerateMesh@MeshCache@Render@Scaleform@f4m_142338b50@@QEAA?AUMeshResult@1234@PEAVMesh@234@PEBUVertexFormat@234@11_N@Z": "?GenerateMesh@MeshCache@Render@Scaleform@@QEAA?AUMeshResult@123@PEAVMesh@23@PEBUVertexFormat@23@11_N@Z",
+"?GenerateMeshes@StagingBufferPrep@MeshCache@Render@Scaleform@f4m_142338b50@@QEAAXPEAVMeshCacheItem@345@@Z": "?GenerateMeshes@StagingBufferPrep@MeshCache@Render@Scaleform@@QEAAXPEAVMeshCacheItem@34@@Z",
+"?PreparePrimitive@MeshCache@D3D1x@Render@Scaleform@f4m_142338b50@@UEAA_NPEAVPrimitiveBatch@345@AEAUMeshContent@MeshCacheItem@345@_N@Z": "?PreparePrimitive@MeshCache@D3D1x@Render@Scaleform@@UEAA_NPEAVPrimitiveBatch@34@AEAUMeshContent@MeshCacheItem@34@_N@Z",
+"?SetMeshItem@MeshCacheItemUseNode@Render@Scaleform@f4m_142338b50@@QEAAXPEAVMeshCacheItem@234@@Z": "?SetMeshItem@MeshCacheItemUseNode@Render@Scaleform@@QEAAXPEAVMeshCacheItem@23@@Z"
+},
+"9": {
+"?Render_Matrix3x4_Identity@f4m_142b24a50@@3UNiMatrix3@1@A": "?Identity@?$Matrix3x4@M@Render@Scaleform@@2V123@A",
+"?init_Identity@f4m_142b24a50@@YAXXZ": "`dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''"
+},
+"10": {
+"?GetFreeSize@AllocAddr@Scaleform@f4m_142338790@@QEBA_KXZ": "?GetFreeSize@AllocAddr@Scaleform@@QEBA_KXZ",
+"?GetStats@MeshCache@D3D1x@Render@Scaleform@f4m_142338790@@UEAAXPEAUStats@1345@@Z": "?GetStats@MeshCache@D3D1x@Render@Scaleform@@UEAAXPEAUStats@134@@Z"
+},
+"11": {
+"?createMaskEraseBatchVertexBuffer@MeshCache@D3D1x@Render@Scaleform@f4m_142339a30@@AEAA_NPEAUID3D11Device@@@Z": "?createMaskEraseBatchVertexBuffer@MeshCache@D3D1x@Render@Scaleform@@AEAA_NPEAUID3D11Device@@@Z"
+},
+"12": {
 "??$fillMaskEraseVertexBuffer@UVertexXY16fAlpha@Render@Scaleform@f4m_142336960@@@MeshCache@Render@Scaleform@f4m_142336960@@KAXPEAUVertexXY16fAlpha@123@I@Z": "??$fillMaskEraseVertexBuffer@UVertexXY16fAlpha@Render@Scaleform@@@MeshCache@Render@Scaleform@@KAXPEAUVertexXY16fAlpha@12@I@Z",
 "?Alloc@MeshBufferSet@D3D1x@Render@Scaleform@f4m_1423395f0@@QEAA_N_KPEAPEAVMeshBuffer@2345@PEA_K@Z": "?Alloc@MeshBufferSet@D3D1x@Render@Scaleform@@QEAA_N_KPEAPEAVMeshBuffer@234@PEA_K@Z",
 "?AllocCacheItem@MeshCache@D3D1x@Render@Scaleform@f4m_142337730@@UEAA?AW4AllocResult@1345@PEAPEAVMeshCacheItem@345@PEAPEAEPEAPEAGW4MeshType@7345@AEAUMeshBaseContent@7345@_KII_NPEBUVertexFormat@345@@Z": "?AllocCacheItem@MeshCache@D3D1x@Render@Scaleform@@UEAA?AW4AllocResult@134@PEAPEAVMeshCacheItem@34@PEAPEAEPEAPEAGW4MeshType@634@AEAUMeshBaseContent@634@_KII_NPEBUVertexFormat@34@@Z",
@@ -66,9 +157,6 @@
 "?Scaleform_AllocAddr_ctor@f4m_142336b80@@YAXPEAX@Z": "??0AllocAddr@Scaleform@@QEAA@PEAVMemoryHeap@1@@Z",
 "?Scaleform_AllocAddr_ctor@f4m_142336cb0@@YAXPEAX@Z": "??0AllocAddr@Scaleform@@QEAA@PEAVMemoryHeap@1@@Z",
 "?Scaleform_AllocAddr_dtor@f4m_142337240@@YAXPEAX@Z": "??1AllocAddr@Scaleform@@QEAA@XZ",
-"?Scaleform_ArrayDataBase_Reserve@Buffer_142339150@f4m_142339150@@QEAAXPEAX_K@Z": "?Reserve@?$ArrayDataBase@PEAVMeshBuffer@D3D1x@Render@Scaleform@@U?$AllocatorLH@PEAVMeshBuffer@D3D1x@Render@Scaleform@@$01@4@UArrayDefaultPolicy@4@@Scaleform@@QEAAXPEBX_K@Z",
-"?Scaleform_ArrayDataBase_ResizeNoConstruct@Buffer_142339150@f4m_142339150@@QEAAXPEAX_K@Z": "?ResizeNoConstruct@?$ArrayDataBase@PEAVMeshBuffer@D3D1x@Render@Scaleform@@U?$AllocatorLH@PEAVMeshBuffer@D3D1x@Render@Scaleform@@$01@4@UArrayDefaultPolicy@4@@Scaleform@@QEAAXPEBX_K@Z",
-"?Scaleform_List_Clear@f4m_142337a50@@YAXPEAUFUN_142337a50_Link@1@@Z": "?Clear@?$List@VMeshBuffer@Render@Scaleform@@V123@@Scaleform@@QEAAXXZ",
 "?Scaleform_Memory_pGlobalHeap@f4m_142337240@@3PEAVType_146577eb0@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?Scaleform_Ptr_Clear@Object_142337a70@f4m_142337a70@@QEAAXXZ": "?Clear@?$Ptr@UID3D11Buffer@@@Scaleform@@QEAAXXZ",
 "?Scaleform_Ptr_Clear_2@Object_142337aa0@f4m_142337aa0@@QEAAXXZ": "?Clear@?$Ptr@UID3D11Device@@@Scaleform@@QEAAXXZ",
@@ -98,107 +186,5 @@
 "Scaleform_AllocAddr_dtor": "??1AllocAddr@Scaleform@@QEAA@XZ",
 "Scaleform_Memory_pGlobalHeap": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "op_delete": "??3@YAXPEAX@Z"
-},
-"2": {
-"?D3D1x_MeshBufferImpl_DoLock@f4m_1423381d0@@YAEPEAUObject@1@PEAVArg1@1@@Z": "?DoLock@?$MeshBufferImpl@UID3D11Buffer@@VIndexBuffer@D3D1x@Render@Scaleform@@@D3D1x@Render@Scaleform@@UEAA_NPEAUID3D11DeviceContext@@@Z",
-"?D3D1x_MeshBufferImpl_DoLock_2@f4m_142338230@@YAEPEAUObject@1@PEAVArg1@1@@Z": "?DoLock@?$MeshBufferImpl@UID3D11Buffer@@VVertexBuffer@D3D1x@Render@Scaleform@@@D3D1x@Render@Scaleform@@UEAA_NPEAUID3D11DeviceContext@@@Z",
-"?D3D1x_MeshBufferSet_DestroyBuffer@f4m_142338090@@YAX_K0E0@Z": "?DestroyBuffer@MeshBufferSet@D3D1x@Render@Scaleform@@QEAAXPEAVMeshBuffer@234@_N@Z",
-"?D3D1x_MeshBufferSet_Free@f4m_142338600@@YA_KPEAX_KPEAUDescriptor@1@1@Z": "?Free@MeshBufferSet@D3D1x@Render@Scaleform@@QEAA_K_KPEAVMeshBuffer@234@0@Z",
-"?D3D1x_MeshCache_Evict@f4m_142338460@@YA_KPEAUGroupManager@1@PEAVGroup@1@PEAUGroupPool@1@PEAUMember@1@@Z": "?Evict@MeshCache@D3D1x@Render@Scaleform@@UEAA_KPEAVMeshCacheItem@34@PEAVAllocAddr@4@PEAVMeshBase@34@@Z",
-"?DestroyBuffers@MeshBufferSet@D3D1x@Render@Scaleform@f4m_142338100@@QEAAXW4AllocType@MeshBuffer@345@@Z": "?DestroyBuffers@MeshBufferSet@D3D1x@Render@Scaleform@@QEAAXW4AllocType@MeshBuffer@34@@Z",
-"?EndFrame@MeshCache@D3D1x@Render@Scaleform@f4m_142338290@@UEAAXXZ": "?EndFrame@MeshCache@D3D1x@Render@Scaleform@@UEAAXXZ",
-"?EndFrame@MeshCacheListSet@Render@Scaleform@f4m_142338290@@QEAAXXZ": "?EndFrame@MeshCacheListSet@Render@Scaleform@@QEAAXXZ",
-"?EvictPendingFree@MeshCacheListSet@Render@Scaleform@f4m_142338290@@QEAA_NAEAVAllocAddr@34@_N@Z": "?EvictPendingFree@MeshCacheListSet@Render@Scaleform@@QEAA_NAEAVAllocAddr@3@_N@Z",
-"?Release@Group@f4m_142338460@@QEAAXPEAUMember@2@_N@Z": "?Destroy@MeshCacheItem@Render@Scaleform@@QEAAXPEAVMeshBase@23@_N@Z",
-"?RemoveSegment@AllocAddr@Scaleform@f4m_142338100@@QEAAX_K0@Z": "?RemoveSegment@AllocAddr@Scaleform@@QEAAX_K0@Z",
-"?RemoveSegment@AllocAddr@Scaleform@f4m_142338290@@QEAAX_K0@Z": "?RemoveSegment@AllocAddr@Scaleform@@QEAAX_K0@Z",
-"?Render_FenceImpl_IsPending@f4m_142338460@@YA_NPEAX_N@Z": "?IsPending@FenceImpl@Render@Scaleform@@QEBA_NW4FenceType@23@@Z",
-"?Scaleform_AllocAddr_Free@f4m_142338460@@YA_KPEAUGroupPool@1@_K1@Z": "?Free@AllocAddr@Scaleform@@QEAA_K_K0@Z",
-"?Scaleform_AllocAddr_RemoveSegment@f4m_142338090@@YA_K_K000@Z": "?RemoveSegment@AllocAddr@Scaleform@@QEAAX_K0@Z",
-"?destroyPendingBuffers@MeshCache@D3D1x@Render@Scaleform@f4m_142338290@@AEAAXXZ": "?destroyPendingBuffers@MeshCache@D3D1x@Render@Scaleform@@AEAAXXZ",
-"?evictMeshesInBuffer@MeshCache@D3D1x@Render@Scaleform@f4m_142338290@@AEAA_NPEAUListSlot@MeshCacheListSet@345@_KPEAVMeshBuffer@2345@@Z": "?evictMeshesInBuffer@MeshCache@D3D1x@Render@Scaleform@@AEAA_NPEAUListSlot@MeshCacheListSet@34@_KPEAVMeshBuffer@234@@Z",
-"D3D1x_MeshBufferImpl_Create": "?Create@?$MeshBufferImpl@UID3D11Buffer@@VIndexBuffer@D3D1x@Render@Scaleform@@@D3D1x@Render@Scaleform@@SAPEAVIndexBuffer@234@_KW4AllocType@MeshBuffer@34@IPEAVMemoryHeap@4@PEAUID3D11Device@@AEAVMeshBufferSet@234@@Z",
-"D3D1x_MeshBufferImpl_Create_2": "?Create@?$MeshBufferImpl@UID3D11Buffer@@VVertexBuffer@D3D1x@Render@Scaleform@@@D3D1x@Render@Scaleform@@SAPEAVVertexBuffer@234@_KW4AllocType@MeshBuffer@34@IPEAVMemoryHeap@4@PEAUID3D11Device@@AEAVMeshBufferSet@234@@Z",
-"D3D1x_MeshBufferSetImpl_CreateBuffer": "?CreateBuffer@?$MeshBufferSetImpl@VIndexBuffer@D3D1x@Render@Scaleform@@@D3D1x@Render@Scaleform@@UEAAPEAVMeshBuffer@234@_KW4AllocType@534@IPEAVMemoryHeap@4@PEAUID3D11Device@@@Z",
-"D3D1x_MeshBufferSetImpl_CreateBuffer_2": "?CreateBuffer@?$MeshBufferSetImpl@VVertexBuffer@D3D1x@Render@Scaleform@@@D3D1x@Render@Scaleform@@UEAAPEAVMeshBuffer@234@_KW4AllocType@534@IPEAVMemoryHeap@4@PEAUID3D11Device@@@Z",
-"Scaleform_AllocAddr_Free": "?Free@AllocAddr@Scaleform@@QEAA_K_K0@Z"
-},
-"3": {
-"?D3D1x_MeshCache_GetQueueMode@f4m_142338710@@YAHXZ": "?GetQueueMode@MeshCache@D3D1x@Render@Scaleform@@UEBA?AW4QueueMode@134@XZ",
-"?Render_MeshBuffer_GetSize@f4m_142338750@@YAPEAXPEAUGetter142338750@1@@Z": "?GetSize@MeshBuffer@Render@Scaleform@@QEBA_KXZ",
-"?Render_MeshCacheListSet_GetSlot@f4m_142338760@@YAPEAPEAXPEAURecord24_142338770@1@H@Z": "?GetSlot@MeshCacheListSet@Render@Scaleform@@QEAAAEAUListSlot@123@W4MeshCacheListType@23@@Z",
-"?Render_MeshCache_GetParams@f4m_1423386f0@@YAPEAXPEAUSelf1423386f0@1@@Z": "?GetParams@MeshCache@Render@Scaleform@@UEBAAEBUMeshCacheParams@23@XZ",
-"?Render_PrimitiveBatch_GetPrimitive@f4m_142338700@@YAPEAXPEAUGetter142338700@1@@Z": "?GetPrimitive@PrimitiveBatch@Render@Scaleform@@QEBAPEAVPrimitive@23@XZ",
-"?Render_StrideArray_GetSize@f4m_142338740@@YAPEAXPEAUUnkObj_142338740@1@@Z": "?GetSize@?$StrideArray@PEAVMeshBase@Render@Scaleform@@@Render@Scaleform@@QEBA_KXZ",
-"?Scaleform_ArrayBase_GetSize@f4m_142338730@@YAPEAXPEAUGetter142338730@1@@Z": "?GetSize@?$ArrayBase@U?$ArrayData@PEAVMeshBuffer@D3D1x@Render@Scaleform@@U?$AllocatorLH@PEAVMeshBuffer@D3D1x@Render@Scaleform@@$01@4@UArrayDefaultPolicy@4@@Scaleform@@@Scaleform@@QEBA_KXZ",
-"?Scaleform_List_GetNext@f4m_1423386e0@@YAPEAXPEAUGetter1423386e0@1@@Z": "?GetNext@?$List@VMeshCacheItem@Render@Scaleform@@V123@@Scaleform@@SAPEAVMeshCacheItem@Render@2@PEAV342@@Z",
-"?Scaleform_Ptr_GetRawRef@f4m_142338720@@YAPEAXPEAX@Z": "?GetRawRef@?$Ptr@UID3D11Buffer@@@Scaleform@@QEAAAEAPEAUID3D11Buffer@@XZ"
-},
-"4": {
-"?D3D1x_IndexBuffer_GetBufferType@f4m_142338650@@YAHXZ": "?GetBufferType@IndexBuffer@D3D1x@Render@Scaleform@@UEBA?AW4BufferType@MeshBuffer@234@XZ",
-"?D3D1x_MeshBufferSet_GetGranularity@f4m_1423386a0@@YAPEAXPEAUGetter1423386a0@1@@Z": "?GetGranularity@MeshBufferSet@D3D1x@Render@Scaleform@@QEBA_KXZ",
-"?D3D1x_MeshBuffer_GetIndex@f4m_1423386b0@@YAPEAXPEAUGetter1423386b0@1@@Z": "?GetIndex@MeshBuffer@D3D1x@Render@Scaleform@@QEBA_KXZ",
-"?D3D1x_VertexBuffer_GetBufferType@f4m_142338660@@YAHXZ": "?GetBufferType@VertexBuffer@D3D1x@Render@Scaleform@@UEBA?AW4BufferType@MeshBuffer@234@XZ",
-"?MeshCacheItem_MeshBaseContent_GetMeshCount@f4m_1423386d0@@YAHPEBURecord_1423386d0@1@@Z": "?GetMeshCount@MeshBaseContent@MeshCacheItem@Render@Scaleform@@QEBAIXZ",
-"?Scaleform_ArrayDataBase_GetCapacity@f4m_142338670@@YAPEAXPEAULinkedNodeB@1@@Z": "?GetCapacity@?$ArrayDataBase@PEAVMeshBuffer@D3D1x@Render@Scaleform@@U?$AllocatorLH@PEAVMeshBuffer@D3D1x@Render@Scaleform@@$01@4@UArrayDefaultPolicy@4@@Scaleform@@QEBA_KXZ",
-"?Scaleform_List_GetFirst@f4m_142338680@@YAPEAXPEAULinkedNodeD@1@@Z": "?GetFirst@?$List@VMeshBuffer@Render@Scaleform@@V123@@Scaleform@@QEAAPEAVMeshBuffer@Render@2@XZ",
-"?Scaleform_List_GetFirst_2@f4m_142338690@@YA_KPEBUDataPair142338690@1@@Z": "?GetFirst@?$List@VMeshCacheItem@Render@Scaleform@@V123@@Scaleform@@QEAAPEAVMeshCacheItem@Render@2@XZ",
-"?Scaleform_List_GetLast@f4m_1423386c0@@YA_JPEB_J@Z": "?GetLast@?$List@VMeshBuffer@Render@Scaleform@@V123@@Scaleform@@QEAAPEAVMeshBuffer@Render@2@XZ"
-},
-"5": {
-"?D3D1x_MeshBuffer_Lock@f4m_142338ac0@@YAPEAXPEAUChainNode_142338ac0@1@PEAUChainHead_142338ac0@1@PEAX@Z": "?Lock@MeshBuffer@D3D1x@Render@Scaleform@@QEAAPEAEAEAULockList@1234@PEAUID3D11DeviceContext@@@Z",
-"?D3D1x_MeshCache_LockBuffers@f4m_142338b10@@YAE_K@Z": "?LockBuffers@MeshCache@D3D1x@Render@Scaleform@@UEAA_NXZ",
-"?HasInstancingSupport@ShaderManager@D3D1x@Render@Scaleform@f4m_142338910@@QEBA_NXZ": "?HasInstancingSupport@ShaderManager@D3D1x@Render@Scaleform@@QEBA_NXZ",
-"?Initialize@MeshCache@D3D1x@Render@Scaleform@f4m_142338910@@QEAA_NPEAUID3D11Device@@PEAUID3D11DeviceContext@@PEAVShaderManager@2345@@Z": "?Initialize@MeshCache@D3D1x@Render@Scaleform@@QEAA_NPEAUID3D11Device@@PEAUID3D11DeviceContext@@PEAVShaderManager@234@@Z",
-"?Initialize@MeshStagingBuffer@Render@Scaleform@f4m_142338910@@QEAA_NPEAVMemoryHeap@34@_K@Z": "?Initialize@MeshStagingBuffer@Render@Scaleform@@QEAA_NPEAVMemoryHeap@3@_K@Z",
-"?Render_MeshCacheListSet_GetSlotSize@f4m_142338770@@YAPEAXPEAURecord24_142338770@1@H@Z": "?GetSlotSize@MeshCacheListSet@Render@Scaleform@@QEBA_KW4MeshCacheListType@23@@Z",
-"?Render_MeshCacheListSet_GetSlots@f4m_142338780@@YAPEAXPEAUSelf142338780@1@@Z": "?GetSlots@MeshCacheListSet@Render@Scaleform@@QEAAPEAUListSlot@123@XZ",
-"?Render_MeshCache_PostUpdateMesh@f4m_142338b40@@YAXXZ": "?PostUpdateMesh@MeshCache@Render@Scaleform@@UEAAXPEAVMeshCacheItem@23@@Z",
-"?Reserve@?$ArrayDataBase@PEAVMeshBuffer@D3D1x@Render@Scaleform@f4m_142338f10@@U?$AllocatorLH@PEAVMeshBuffer@D3D1x@Render@Scaleform@f4m_142338f10@@$01@45@UArrayDefaultPolicy@45@@Scaleform@f4m_142338f10@@QEAAXPEBX_K@Z": "?Reserve@?$ArrayDataBase@PEAVMeshBuffer@D3D1x@Render@Scaleform@@U?$AllocatorLH@PEAVMeshBuffer@D3D1x@Render@Scaleform@@$01@4@UArrayDefaultPolicy@4@@Scaleform@@QEAAXPEBX_K@Z",
-"?Reset@MeshCache@D3D1x@Render@Scaleform@f4m_142338910@@QEAAXXZ": "?Reset@MeshCache@D3D1x@Render@Scaleform@@QEAAXXZ",
-"?Reset@MeshCache@f4m_142338fb0@@QEAAXXZ": "?Reset@MeshCache@D3D1x@Render@Scaleform@@QEAAXXZ",
-"?Scaleform_ArrayDataBase_Reserve@f4m_142338dd0@@YAXPEAX0_K@Z": "?Reserve@?$ArrayDataBase@PEAVMeshBuffer@D3D1x@Render@Scaleform@@U?$AllocatorLH@PEAVMeshBuffer@D3D1x@Render@Scaleform@@$01@4@UArrayDefaultPolicy@4@@Scaleform@@QEAAXPEBX_K@Z",
-"?Scaleform_ArrayData_PushBack@f4m_142338dd0@@YAXPEAUGrowableArray@1@PEAPEAX@Z": "?PushBack@?$ArrayData@PEAVMeshBuffer@D3D1x@Render@Scaleform@@U?$AllocatorLH@PEAVMeshBuffer@D3D1x@Render@Scaleform@@$01@4@UArrayDefaultPolicy@4@@Scaleform@@QEAAXAEBQEAVMeshBuffer@D3D1x@Render@2@@Z",
-"?Scaleform_Memory_pGlobalHeap@f4m_142338f10@@3PEAVMemoryHeap@Scaleform@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"?allocCacheBuffers@MeshCache@D3D1x@Render@Scaleform@f4m_142338910@@AEAA_N_KW4AllocType@MeshBuffer@345@I@Z": "?allocCacheBuffers@MeshCache@D3D1x@Render@Scaleform@@AEAA_N_KW4AllocType@MeshBuffer@34@I@Z",
-"?createMaskEraseBatchVertexBuffer@MeshCache@D3D1x@Render@Scaleform@f4m_142338910@@AEAA_NPEAUID3D11Device@@@Z": "?createMaskEraseBatchVertexBuffer@MeshCache@D3D1x@Render@Scaleform@@AEAA_NPEAUID3D11Device@@@Z",
-"Render_MeshCacheListSet_EvictAll": "?EvictAll@MeshCacheListSet@Render@Scaleform@@QEAAXXZ",
-"Render_MeshStagingBuffer_Reset": "?Reset@MeshStagingBuffer@Render@Scaleform@@QEAAXXZ",
-"Scaleform_AllocAddr_RemoveSegment": "?RemoveSegment@AllocAddr@Scaleform@@QEAAX_K0@Z"
-},
-"6": {
-"?Create@?$MeshBufferImpl@UID3D11Buffer@f4m_142337c90@@VIndexBuffer@D3D1x@Render@Scaleform@2@@D3D1x@Render@Scaleform@f4m_142337c90@@SAPEAVIndexBuffer@2345@_KW4AllocType@MeshBuffer@345@IPEAVMemoryHeap@45@PEAUID3D11Device@5@AEAVMeshBufferSet@2345@@Z": "?Create@?$MeshBufferImpl@UID3D11Buffer@@VIndexBuffer@D3D1x@Render@Scaleform@@@D3D1x@Render@Scaleform@@SAPEAVIndexBuffer@234@_KW4AllocType@MeshBuffer@34@IPEAVMemoryHeap@4@PEAUID3D11Device@@AEAVMeshBufferSet@234@@Z",
-"?Create@?$MeshBufferImpl@UID3D11Buffer@f4m_142337e00@@VVertexBuffer@D3D1x@Render@Scaleform@2@@D3D1x@Render@Scaleform@f4m_142337e00@@SAPEAVVertexBuffer@2345@_KW4AllocType@MeshBuffer@345@IPEAVMemoryHeap@45@PEAUID3D11Device@5@AEAVMeshBufferSet@2345@@Z": "?Create@?$MeshBufferImpl@UID3D11Buffer@@VVertexBuffer@D3D1x@Render@Scaleform@@@D3D1x@Render@Scaleform@@SAPEAVVertexBuffer@234@_KW4AllocType@MeshBuffer@34@IPEAVMemoryHeap@4@PEAUID3D11Device@@AEAVMeshBufferSet@234@@Z",
-"?DAT_142eeb608@D3D1x@Render@Scaleform@f4m_142337e00@@3UVertexBufferVTable@1234@B": "??_7VertexBuffer@D3D1x@Render@Scaleform@@6B@",
-"?DAT_142eeb658@D3D1x@Render@Scaleform@f4m_142337c90@@3UIndexBufferVTable@1234@B": "??_7IndexBuffer@D3D1x@Render@Scaleform@@6B@",
-"?Reserve@?$ArrayDataBase@PEAVMeshBuffer@D3D1x@Render@Scaleform@f4m_142337c90@@U?$AllocatorLH@PEAVMeshBuffer@D3D1x@Render@Scaleform@f4m_142337c90@@$01@45@UArrayDefaultPolicy@45@@Scaleform@f4m_142337c90@@QEAAXPEBX_K@Z": "?Reserve@?$ArrayDataBase@PEAVMeshBuffer@D3D1x@Render@Scaleform@@U?$AllocatorLH@PEAVMeshBuffer@D3D1x@Render@Scaleform@@$01@4@UArrayDefaultPolicy@4@@Scaleform@@QEAAXPEBX_K@Z",
-"?Reserve@?$ArrayDataBase@PEAVMeshBuffer@D3D1x@Render@Scaleform@f4m_142337e00@@U?$AllocatorLH@PEAVMeshBuffer@D3D1x@Render@Scaleform@f4m_142337e00@@$01@45@UArrayDefaultPolicy@45@@Scaleform@f4m_142337e00@@QEAAXPEBX_K@Z": "?Reserve@?$ArrayDataBase@PEAVMeshBuffer@D3D1x@Render@Scaleform@@U?$AllocatorLH@PEAVMeshBuffer@D3D1x@Render@Scaleform@@$01@4@UArrayDefaultPolicy@4@@Scaleform@@QEAAXPEBX_K@Z",
-"?Scaleform_AllocAddr_AddSegment@f4m_142337c90@@YAXPEAVAllocAddr@Scaleform@1@_K1@Z": "?AddSegment@AllocAddr@Scaleform@@QEAAX_K0@Z",
-"?Scaleform_AllocAddr_AddSegment@f4m_142337e00@@YAXPEAVAllocAddr@Scaleform@1@_K1@Z": "?AddSegment@AllocAddr@Scaleform@@QEAAX_K0@Z"
-},
-"7": {
-"?D3D1x_VertexBuffer_allocBuffer@f4m_142339850@@YA_NPEAUVertexBuffer@1@PEAUID3D11Device@1@@Z": "?allocBuffer@VertexBuffer@D3D1x@Render@Scaleform@@UEAA_NPEAUID3D11Device@@@Z"
-},
-"8": {
-"??0StagingBufferPrep@MeshCache@Render@Scaleform@f4m_142338b50@@QEAA@PEAV1234@AEAUMeshContent@MeshCacheItem@234@PEBUVertexFormat@234@_N@Z": "??0StagingBufferPrep@MeshCache@Render@Scaleform@@QEAA@PEAV123@AEAUMeshContent@MeshCacheItem@23@PEBUVertexFormat@23@_N@Z",
-"??1StagingBufferPrep@MeshCache@Render@Scaleform@f4m_142338b50@@QEAA@XZ": "??1StagingBufferPrep@MeshCache@Render@Scaleform@@QEAA@XZ",
-"?CalcMeshSizes@PrimitiveBatch@Render@Scaleform@f4m_142338b50@@QEAAXPEAI0@Z": "?CalcMeshSizes@PrimitiveBatch@Render@Scaleform@@QEAAXPEAI0@Z",
-"?ConvertIndices@Render@Scaleform@f4m_142338b50@@YAXPEAG0IG@Z": "?ConvertIndices@Render@Scaleform@@YAXPEAG0IG@Z",
-"?ConvertVertices_Buffered@Render@Scaleform@f4m_142338b50@@YAXAEBUVertexFormat@123@PEAX01IPEAPEAX@Z": "?ConvertVertices_Buffered@Render@Scaleform@@YAXAEBUVertexFormat@12@PEAX01IPEAPEAX@Z",
-"?GenerateMesh@MeshCache@Render@Scaleform@f4m_142338b50@@QEAA?AUMeshResult@1234@PEAVMesh@234@PEBUVertexFormat@234@11_N@Z": "?GenerateMesh@MeshCache@Render@Scaleform@@QEAA?AUMeshResult@123@PEAVMesh@23@PEBUVertexFormat@23@11_N@Z",
-"?GenerateMeshes@StagingBufferPrep@MeshCache@Render@Scaleform@f4m_142338b50@@QEAAXPEAVMeshCacheItem@345@@Z": "?GenerateMeshes@StagingBufferPrep@MeshCache@Render@Scaleform@@QEAAXPEAVMeshCacheItem@34@@Z",
-"?PreparePrimitive@MeshCache@D3D1x@Render@Scaleform@f4m_142338b50@@UEAA_NPEAVPrimitiveBatch@345@AEAUMeshContent@MeshCacheItem@345@_N@Z": "?PreparePrimitive@MeshCache@D3D1x@Render@Scaleform@@UEAA_NPEAVPrimitiveBatch@34@AEAUMeshContent@MeshCacheItem@34@_N@Z",
-"?SetMeshItem@MeshCacheItemUseNode@Render@Scaleform@f4m_142338b50@@QEAAXPEAVMeshCacheItem@234@@Z": "?SetMeshItem@MeshCacheItemUseNode@Render@Scaleform@@QEAAXPEAVMeshCacheItem@23@@Z"
-},
-"9": {
-"?Render_Matrix3x4_Identity@f4m_142b24a50@@3UNiMatrix3@1@A": "?Identity@?$Matrix3x4@M@Render@Scaleform@@2V123@A",
-"?init_Identity@f4m_142b24a50@@YAXXZ": "`dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''"
-},
-"10": {
-"?GetFreeSize@AllocAddr@Scaleform@f4m_142338790@@QEBA_KXZ": "?GetFreeSize@AllocAddr@Scaleform@@QEBA_KXZ",
-"?GetStats@MeshCache@D3D1x@Render@Scaleform@f4m_142338790@@UEAAXPEAUStats@1345@@Z": "?GetStats@MeshCache@D3D1x@Render@Scaleform@@UEAAXPEAUStats@134@@Z"
-},
-"11": {
-"?createMaskEraseBatchVertexBuffer@MeshCache@D3D1x@Render@Scaleform@f4m_142339a30@@AEAA_NPEAUID3D11Device@@@Z": "?createMaskEraseBatchVertexBuffer@MeshCache@D3D1x@Render@Scaleform@@AEAA_NPEAUID3D11Device@@@Z"
 }
 }

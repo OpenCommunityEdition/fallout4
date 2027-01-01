@@ -1,5 +1,10 @@
 {
-"1": {
+"2": {
+"?driveToPose@hknpRagdollMotorController@f4m_141a74660@@UEAAXXZ": "?driveToPose@hknpRagdollMotorController@@UEAAXXZ",
+"?setTargetRelativeOrientationOfBodies@hkpRagdollConstraintData@f4m_141a74660@@QEAAXAEBVhkRotationf@@@Z": "?setTargetRelativeOrientationOfBodies@hkpRagdollConstraintData@@QEAAXAEBVhkRotationf@@@Z",
+"?updateMotors@hknpRagdollMotorController@f4m_141a74660@@IEAAHXZ": "?updateMotors@hknpRagdollMotorController@@IEAAHXZ"
+},
+"3": {
 "?DAT_142e002c8@f4m_141a745f0@@3PAPEAXA": "??_7hknpRagdollMotorController@@6B@",
 "?DAT_142e002c8@f4m_141a74620@@3PAPEAXA": "??_7hknpRagdollMotorController@@6B@",
 "?hkMemoryRouter_s_memoryRouter@f4m_141a74ab0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
@@ -16,10 +21,5 @@
 "?updateMotors@hknpRagdollMotorController@f4m_141a748f0@@IEAAHXZ": "?updateMotors@hknpRagdollMotorController@@IEAAHXZ",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hknpRagdollMotorController_dtor": "??1hknpRagdollMotorController@@UEAA@XZ"
-},
-"2": {
-"?driveToPose@hknpRagdollMotorController@f4m_141a74660@@UEAAXXZ": "?driveToPose@hknpRagdollMotorController@@UEAAXXZ",
-"?setTargetRelativeOrientationOfBodies@hkpRagdollConstraintData@f4m_141a74660@@QEAAXAEBVhkRotationf@@@Z": "?setTargetRelativeOrientationOfBodies@hkpRagdollConstraintData@@QEAAXAEBVhkRotationf@@@Z",
-"?updateMotors@hknpRagdollMotorController@f4m_141a74660@@IEAAHXZ": "?updateMotors@hknpRagdollMotorController@@IEAAHXZ"
 }
 }

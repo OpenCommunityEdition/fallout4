@@ -1,5 +1,5 @@
 {
-"1": {
+"3": {
 "??DNiTransform@f4m_1401c9050@@QEBA?AV01@AEBV01@@Z": "??DNiTransform@@QEBA?AV0@AEBV0@@Z",
 "?BSAttachRefController_GetRTTI@BSAttachRefController@f4m_1401c9810@@UEBAPEBVNiRTTI@2@XZ": "?GetRTTI@BSAttachRefController@@UEBAPEBVNiRTTI@@XZ",
 "?BSAttachRefController_SetOffset@D1401c91a0@f4m_1401c91a0@@QEAAXPEBUS1401c91a0@2@@Z": "?SetOffset@BSAttachRefController@@QEAAXAEBVNiTransform@@@Z",
@@ -65,12 +65,5 @@
 "NiTimeController_dtor": "??1NiTimeController@@UEAA@XZ",
 "NiTimeController_ms_RTTI": "?ms_RTTI@NiTimeController@@2VNiRTTI@@B",
 "NiTransform_MakeIdentity": "?MakeIdentity@NiTransform@@QEAAXXZ"
-},
-"2": {
-"??__EbUseAttachRefController@f4m_1429af930@@YAXXZ": "`dynamic initializer for 'bUseAttachRefController''",
-"??__FbUseAttachRefController@f4m_142b59b80@@YAXXZ": "`dynamic atexit destructor for 'bUseAttachRefController''",
-"?bUseAttachRefController@f4m_1429af930@@3V?$SettingT@VINISettingCollection@@@@A": "?bUseAttachRefController@@3V?$SettingT@VINISettingCollection@@@@A",
-"?bUseAttachRefController@f4m_142b59b80@@3V?$SettingT@VINISettingCollection@@@@A": "?bUseAttachRefController@@3V?$SettingT@VINISettingCollection@@@@A",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 }
 }

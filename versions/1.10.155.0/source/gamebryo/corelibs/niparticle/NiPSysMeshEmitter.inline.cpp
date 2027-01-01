@@ -1,0 +1,56 @@
+// The inline functions and templates of headers that the original's compiler wrote out for NiPSysMeshEmitter.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSPositionData;
+class __declspec(dllexport) NiPSysModifier;
+class __declspec(dllexport) NiPoint3;
+
+#include "bscore/bstarray.h"
+#include "gamebryo/corelibs/nimain/bspositiondata.h"
+#include "gamebryo/corelibs/nimain/bstrishape.h"
+#include "gamebryo/corelibs/nimain/nigeometry.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/nimain/nitarray.h"
+#include "gamebryo/corelibs/nimain/nitcollection.h"
+#include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
+
+template BSTArray<BSTArray<float, BSTArrayHeapAllocator>, BSTArrayHeapAllocator>::BSTArray<BSTArray<float, BSTArrayHeapAllocator>, BSTArrayHeapAllocator>();
+template NiPointer<NiGeometry>::NiPointer(NiGeometry *);
+template NiPointer<NiGeometry>::NiPointer<NiGeometry>();
+template NiTArray<NiPointer<BSTriShape>, NiTNewInterface<NiPointer<BSTriShape>>>::NiTArray(unsigned int, unsigned int);
+template NiTArray<NiPointer<NiGeometry>, NiTNewInterface<NiPointer<NiGeometry>>>::NiTArray(unsigned int, unsigned int);
+template NiTObjectArray<NiPointer<BSTriShape>>::NiTObjectArray(unsigned int, unsigned int);
+template NiTObjectArray<NiPointer<NiGeometry>>::NiTObjectArray(unsigned int, unsigned int);
+template BSTArray<BSTArray<float, BSTArrayHeapAllocator>, BSTArrayHeapAllocator>::~BSTArray<BSTArray<float, BSTArrayHeapAllocator>, BSTArrayHeapAllocator>();
+template NiPointer<NiGeometry>::~NiPointer<NiGeometry>();
+template NiTArray<NiPointer<BSTriShape>, NiTNewInterface<NiPointer<BSTriShape>>>::~NiTArray<NiPointer<BSTriShape>, NiTNewInterface<NiPointer<BSTriShape>>>();
+template NiTArray<NiPointer<NiGeometry>, NiTNewInterface<NiPointer<NiGeometry>>>::~NiTArray<NiPointer<NiGeometry>, NiTNewInterface<NiPointer<NiGeometry>>>();
+template NiTObjectArray<NiPointer<BSTriShape>>::~NiTObjectArray<NiPointer<BSTriShape>>();
+template NiTObjectArray<NiPointer<NiGeometry>>::~NiTObjectArray<NiPointer<NiGeometry>>();
+template NiPointer<NiGeometry> & NiPointer<NiGeometry>::operator=(NiPointer<NiGeometry> const &);
+template bool NiPointer<BSTriShape>::operator==(NiPointer<BSTriShape> const &) const;
+template bool NiPointer<NiGeometry>::operator==(NiPointer<NiGeometry> const &) const;
+template bool NiPointer<BSTriShape>::operator!=(NiPointer<BSTriShape> const &) const;
+template bool NiPointer<NiGeometry>::operator!=(NiPointer<NiGeometry> const &) const;
+template BSTArray<float, BSTArrayHeapAllocator> & BSTArray<BSTArray<float, BSTArrayHeapAllocator>, BSTArrayHeapAllocator>::operator[](unsigned int);
+template NiGeometry * NiPointer<NiGeometry>::Acquire(NiGeometry *);
+template unsigned int NiTArray<NiPointer<BSTriShape>, NiTNewInterface<NiPointer<BSTriShape>>>::Add(NiPointer<BSTriShape> const &);
+template unsigned int NiTArray<NiPointer<BSTriShape>, NiTNewInterface<NiPointer<BSTriShape>>>::AddFirstEmpty(NiPointer<BSTriShape> const &);
+template unsigned int NiTArray<NiPointer<NiGeometry>, NiTNewInterface<NiPointer<NiGeometry>>>::AddFirstEmpty(NiPointer<NiGeometry> const &);
+template NiPointer<BSTriShape> * NiTNewInterface<NiPointer<BSTriShape>>::Allocate(unsigned int);
+template NiPointer<NiGeometry> * NiTNewInterface<NiPointer<NiGeometry>>::Allocate(unsigned int);
+template void BSTArray<BSTArray<float, BSTArrayHeapAllocator>, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<BSTArray<float, BSTArrayHeapAllocator>, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
+template void NiTNewInterface<NiPointer<BSTriShape>>::Deallocate(NiPointer<BSTriShape> *);
+template void NiTNewInterface<NiPointer<NiGeometry>>::Deallocate(NiPointer<NiGeometry> *);
+template void BSTArray<BSTArray<float, BSTArrayHeapAllocator>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template BSTArray<float, BSTArrayHeapAllocator> const & BSTArray<BSTArray<float, BSTArrayHeapAllocator>, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
+template unsigned int NiTArray<NiPointer<BSTriShape>, NiTNewInterface<NiPointer<BSTriShape>>>::GetSize() const;
+template void NiPointer<NiGeometry>::Release(NiGeometry *);
+template void NiTArray<NiPointer<BSTriShape>, NiTNewInterface<NiPointer<BSTriShape>>>::SetAt(unsigned int, NiPointer<BSTriShape> const &);
+template void NiTArray<NiPointer<NiGeometry>, NiTNewInterface<NiPointer<NiGeometry>>>::SetAt(unsigned int, NiPointer<NiGeometry> const &);
+template unsigned int NiTArray<NiPointer<BSTriShape>, NiTNewInterface<NiPointer<BSTriShape>>>::SetAtGrow(unsigned int, NiPointer<BSTriShape> const &);
+template unsigned int NiTArray<NiPointer<NiGeometry>, NiTNewInterface<NiPointer<NiGeometry>>>::SetAtGrow(unsigned int, NiPointer<NiGeometry> const &);
+template bool BSTArray<BSTArray<float, BSTArrayHeapAllocator>, BSTArrayHeapAllocator>::SetSize(unsigned int);
+template void NiTArray<NiPointer<BSTriShape>, NiTNewInterface<NiPointer<BSTriShape>>>::SetSize(unsigned int);
+template void NiTArray<NiPointer<NiGeometry>, NiTNewInterface<NiPointer<NiGeometry>>>::SetSize(unsigned int);

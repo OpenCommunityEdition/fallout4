@@ -1,5 +1,15 @@
 {
-"1": {
+"2": {
+"?Umbra_KDTraverseStack_pushChildren@f4m_142905c60@@YAXAEAUTraverser@1@HMEUEmptyPayload@1@1@Z": "??$pushChildren@$00@?$KDTraverseStack@UNoUserData@Umbra@@@Umbra@@QEAAXW4KDTraverseEntry@1@M_NUNoUserData@1@2@Z",
+"?Umbra_QueryContext_visualizeCell@f4m_142905950@@YAXPEAUSourceObject_142905950@1@PEAUArg_142905950@1@I@Z": "?visualizeCell@QueryContext@Umbra@@QEAAXPEBVImpTile@2@H@Z",
+"?Umbra_QueryContext_visualizeTiles@f4m_142905c60@@YAXPEAUQueryContext@1@@Z": "?visualizeTiles@QueryContext@Umbra@@QEAAXXZ",
+"?Umbra_Transformer_getFrustumCorner@Transformer@Umbra@f4m_142905a00@@QEBA?AVVector3@23@H@Z": "?getFrustumCorner@Transformer@Umbra@@QEBA?AVVector3@2@H@Z",
+"?getLUTSize@KDTree@Umbra@f4m_142905c60@@SAHH@Z": "?getLUTSize@KDTree@Umbra@@SAHH@Z",
+"?visualizeFrustum@QueryContext@Umbra@f4m_142905a00@@QEAAXAEBVTransformer@23@VVector4@23@@Z": "?visualizeFrustum@QueryContext@Umbra@@QEAAXAEBVTransformer@2@VVector4@2@@Z",
+"CellVisualizer_ctor": "??0CellVisualizer@@QEAA@PEAVQueryContext@Umbra@@PEBVImpTile@2@H@Z",
+"CellVisualizer_execute": "?execute@CellVisualizer@@QEAAXXZ"
+},
+"3": {
 "?Advance@Walker@f4m_142905830@@QEAAXI@Z": "?traverse@?$KDTraverseStack@I@Umbra@@QEAAXW4KDTraverseEntry@2@@Z",
 "?DAT_142c4b1a0@f4m_142905830@@3MA": "__real@3f000000",
 "?MultiPointTraverse_filterPoints@f4m_142904c40@@YAXPEAUHolder_142904c40@1@PEAXH@Z": "?filterPoints@MultiPointTraverse@@QEBA_NAEBV?$KDTraverseNode@I@Umbra@@I@Z",
@@ -17,15 +27,5 @@
 "?getTreeData@ImpTile@Umbra@f4m_142904a40@@QEBA?AVDataArray@23@XZ": "?getTreeData@ImpTile@Umbra@@QEBA?AVDataArray@2@XZ",
 "?isGateOpen@QueryContext@Umbra@f4m_142904c60@@QEAA_NAEBVMappedTile@23@AEBVPortal@23@@Z": "?isGateOpen@QueryContext@Umbra@@QEAA_NAEBVMappedTile@2@AEBVPortal@2@@Z",
 "?isGateOpen@QueryContext@Umbra@f4m_142904d20@@QEAA_NAEBVPortal@23@@Z": "?isGateOpen@QueryContext@Umbra@@QEAA_NAEBVPortal@2@@Z"
-},
-"2": {
-"?Umbra_KDTraverseStack_pushChildren@f4m_142905c60@@YAXAEAUTraverser@1@HMEUEmptyPayload@1@1@Z": "??$pushChildren@$00@?$KDTraverseStack@UNoUserData@Umbra@@@Umbra@@QEAAXW4KDTraverseEntry@1@M_NUNoUserData@1@2@Z",
-"?Umbra_QueryContext_visualizeCell@f4m_142905950@@YAXPEAUSourceObject_142905950@1@PEAUArg_142905950@1@I@Z": "?visualizeCell@QueryContext@Umbra@@QEAAXPEBVImpTile@2@H@Z",
-"?Umbra_QueryContext_visualizeTiles@f4m_142905c60@@YAXPEAUQueryContext@1@@Z": "?visualizeTiles@QueryContext@Umbra@@QEAAXXZ",
-"?Umbra_Transformer_getFrustumCorner@Transformer@Umbra@f4m_142905a00@@QEBA?AVVector3@23@H@Z": "?getFrustumCorner@Transformer@Umbra@@QEBA?AVVector3@2@H@Z",
-"?getLUTSize@KDTree@Umbra@f4m_142905c60@@SAHH@Z": "?getLUTSize@KDTree@Umbra@@SAHH@Z",
-"?visualizeFrustum@QueryContext@Umbra@f4m_142905a00@@QEAAXAEBVTransformer@23@VVector4@23@@Z": "?visualizeFrustum@QueryContext@Umbra@@QEAAXAEBVTransformer@2@VVector4@2@@Z",
-"CellVisualizer_ctor": "??0CellVisualizer@@QEAA@PEAVQueryContext@Umbra@@PEBVImpTile@2@H@Z",
-"CellVisualizer_execute": "?execute@CellVisualizer@@QEAAXXZ"
 }
 }

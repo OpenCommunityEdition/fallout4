@@ -1,5 +1,10 @@
 {
-"1": {
+"2": {
+"??1TESUseItemPackageData@f4m_140723c40@@UEAA@XZ": "??1TESUseItemPackageData@@UEAA@XZ",
+"??_7TESPackageData@f4m_140723c40@@6B@": "??_7TESPackageData@@6B@",
+"??_7TESUseItemPackageData@f4m_140723c40@@6B@": "??_7TESUseItemPackageData@@6B@"
+},
+"3": {
 "??_R0?AVTESPackageData@f4m_140723c80@@@8": "??_R0?AVTESPackageData@@@8",
 "??_R0?AVTESPackageData@f4m_140723d50@@@8": "??_R0?AVTESPackageData@@@8",
 "??_R0?AVTESUseItemPackageData@f4m_140723c80@@@8": "??_R0?AVTESUseItemPackageData@@@8",
@@ -34,10 +39,5 @@
 "?TESUseItemPackageData_LoadGame@f4m_140723e50@@YAXPEAUObject@1@_K@Z": "?LoadGame@TESUseItemPackageData@@UEAAXPEAVBGSLoadFormBuffer@@@Z",
 "?TESUseItemPackageData_ctor@f4m_140723c20@@YAPEAPEAXPEAPEAX@Z": "??0TESUseItemPackageData@@QEAA@XZ",
 "?TESUseItemPackageData_scalar_deleting_destructor@f4m_140723ee0@@YAPEAXPEAUObject@1@H@Z": "??_ETESUseItemPackageData@@UEAAPEAXI@Z"
-},
-"2": {
-"??1TESUseItemPackageData@f4m_140723c40@@UEAA@XZ": "??1TESUseItemPackageData@@UEAA@XZ",
-"??_7TESPackageData@f4m_140723c40@@6B@": "??_7TESPackageData@@6B@",
-"??_7TESUseItemPackageData@f4m_140723c40@@6B@": "??_7TESUseItemPackageData@@6B@"
 }
 }

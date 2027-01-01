@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?Add@BSCounterStorage@f4m_141b59190@@UEAAH_K@Z": "?Write@BSCounterStorage@@UEAA?AW4ErrorCode@BSStorageDefs@@_KQEBE@Z",
 "?BSCounterStorage_GetPosition@f4m_141b590f0@@YAPEAXPEAUUnkObject@1@@Z": "?GetPosition@BSCounterStorage@@UEBA_KXZ",
 "?BSCounterStorage_GetSize@f4m_141b590e0@@YAPEAXPEAUUnkObject@1@@Z": "?GetSize@BSCounterStorage@@UEBA_KXZ",

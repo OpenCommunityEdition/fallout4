@@ -1,5 +1,15 @@
 {
-"1": {
+"2": {
+"?AutoRegisterPathBuilderFactory_BuildPath@f4m_1407a6c60@@YA_NPEAUHandler@1@AEBUCountedRef@1@USharedBlockRef@1@@Z": "?BuildPath@?$AutoRegisterPathBuilderFactory@VPathingRequestSafeStraightLine@@VPathBuilderSafeStraightLinePath@PathBuilderSafeStraightLine@@@@UEBA_NAEBV?$BSTSmartPointer@VBSPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@V?$BSTSmartPointer@VBSPathingSolution@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+"?BSPathingSolution_dtor@f4m_1407a6c60@@YAXPEAX@Z": "??1BSPathingSolution@@QEAA@XZ",
+"?DAT_1438cc980@f4m_1407a6c60@@3UHeapManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_1407a6c60@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?MemoryManager_Deallocate@f4m_1407a6c60@@YAXPEAUHeapManager@1@PEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?MemoryManager_UpdateInitState@f4m_1407a6c60@@YAXPEAUHeapManager@1@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?PathBuilderSafeStraightLine_BuildPathToSafeStraightLine@f4m_1407a6c60@@YA_NPEAUCountedRef@1@PEAUSharedBlockRef@1@@Z": "?BuildPathToSafeStraightLine@PathBuilderSafeStraightLine@@YA_NAEBV?$BSTSmartPointer@VPathingRequestSafeStraightLine@@UBSTSmartPointerIntrusiveRefCount@@@@AEBV?$BSTSmartPointer@VBSPathingSolution@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+"?PathingRequestSafeStraightLine_GetClassType@f4m_1407a6c60@@YAIXZ": "?GetClassType@PathingRequestSafeStraightLine@@SAIXZ"
+},
+"3": {
 "??0?$AutoRegisterPathBuilderFactory@VPathingRequestSafeStraightLine@f4m_1407a6b10@@VPathBuilderSafeStraightLinePath@PathBuilderSafeStraightLine@2@@f4m_1407a6b10@@QEAA@I@Z": "??0?$AutoRegisterPathBuilderFactory@VPathingRequestSafeStraightLine@@VPathBuilderSafeStraightLinePath@PathBuilderSafeStraightLine@@@@QEAA@I@Z",
 "??_7?$AutoRegisterPathBuilderFactory@VPathingRequestSafeStraightLine@f4m_1407a6b10@@VPathBuilderSafeStraightLinePath@PathBuilderSafeStraightLine@2@@f4m_1407a6b10@@6B@": "??_7?$AutoRegisterPathBuilderFactory@VPathingRequestSafeStraightLine@@VPathBuilderSafeStraightLinePath@PathBuilderSafeStraightLine@@@@6B@",
 "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@f4m_1407a6630@@@@6B@": "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
@@ -24,13 +34,9 @@
 "?DAT_1438cc980@f4m_1407a6c00@@3EA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_1407a6c00@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_1458ceb18@f4m_1407a6630@@3PEAUPathing@1@EA": "?pInstanceS@?1??QinstancePtr@?$BSTSingletonExplicit@VBSPathing@@@@CAAEAPEAVBSPathing@@XZ@4PEAV3@EA",
-"?DEG_15_f@f4m_142a66fc0@@3MA": "DEG_15",
 "?DEG_15_f@f4m_142a67030@@3MA": "DEG_15",
-"?DEG_1_f@f4m_142a66fc0@@3MA": "DEG_1",
-"?DEG_1_f@f4m_142a66fe0@@3MA": "DEG_1",
 "?DEG_1_f@f4m_142a67050@@3MA": "DEG_1",
 "?DEG_1_f@f4m_142a67070@@3MA": "DEG_1",
-"?DEG_TO_RAD@f4m_142a66fe0@@3MA": "DEG_TO_RAD",
 "?ExpiredNavmeshesAutoReadLock_ctor@f4m_1407a6630@@YAXPEAULock@1@@Z": "??0ExpiredNavmeshesAutoReadLock@@QEAA@XZ",
 "?ExpiredNavmeshesAutoReadLock_dtor@f4m_1407a6630@@YAXPEAULock@1@@Z": "??1ExpiredNavmeshesAutoReadLock@@QEAA@XZ",
 "?FindTriangleForLocationTraversableFilter_ctor@f4m_1407a6630@@YAPEAUFilter@1@PEAU21@EMM@Z": "??0FindTriangleForLocationTraversableFilter@@QEAA@EMM@Z",
@@ -52,18 +58,6 @@
 "?atexit_f@f4m_142a67000@@YAHP6AXXZ@Z": "atexit",
 "?fMaxAngleToConsiderForwardC_f@f4m_142a67030@@3MA": "fMaxAngleToConsiderForwardC",
 "?fSmallAngleS_f@f4m_142a67050@@3MA": "fSmallAngleS",
-"?fSmallAngleSpeedS_f@f4m_142a67070@@3MA": "fSmallAngleSpeedS",
-"?init_DEG_15@f4m_142a66fc0@@YAXXZ": "`dynamic initializer for 'DEG_15''",
-"?init_DEG_1@f4m_142a66fe0@@YAXXZ": "`dynamic initializer for 'DEG_1''"
-},
-"2": {
-"?AutoRegisterPathBuilderFactory_BuildPath@f4m_1407a6c60@@YA_NPEAUHandler@1@AEBUCountedRef@1@USharedBlockRef@1@@Z": "?BuildPath@?$AutoRegisterPathBuilderFactory@VPathingRequestSafeStraightLine@@VPathBuilderSafeStraightLinePath@PathBuilderSafeStraightLine@@@@UEBA_NAEBV?$BSTSmartPointer@VBSPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@V?$BSTSmartPointer@VBSPathingSolution@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
-"?BSPathingSolution_dtor@f4m_1407a6c60@@YAXPEAX@Z": "??1BSPathingSolution@@QEAA@XZ",
-"?DAT_1438cc980@f4m_1407a6c60@@3UHeapManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_1407a6c60@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_Deallocate@f4m_1407a6c60@@YAXPEAUHeapManager@1@PEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_UpdateInitState@f4m_1407a6c60@@YAXPEAUHeapManager@1@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?PathBuilderSafeStraightLine_BuildPathToSafeStraightLine@f4m_1407a6c60@@YA_NPEAUCountedRef@1@PEAUSharedBlockRef@1@@Z": "?BuildPathToSafeStraightLine@PathBuilderSafeStraightLine@@YA_NAEBV?$BSTSmartPointer@VPathingRequestSafeStraightLine@@UBSTSmartPointerIntrusiveRefCount@@@@AEBV?$BSTSmartPointer@VBSPathingSolution@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
-"?PathingRequestSafeStraightLine_GetClassType@f4m_1407a6c60@@YAIXZ": "?GetClassType@PathingRequestSafeStraightLine@@SAIXZ"
+"?fSmallAngleSpeedS_f@f4m_142a67070@@3MA": "fSmallAngleSpeedS"
 }
 }

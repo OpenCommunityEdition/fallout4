@@ -1,0 +1,10 @@
+// The inline functions and templates of headers that the original's compiler wrote out for hkbProjectData.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/source/behavior/behavior/project/hkbprojectstringdata.h"
+#include "havok/source/common/base/types/hkrefptr.h"
+
+template hkRefPtr<hkbProjectStringData>::hkRefPtr(hkFinishLoadedObjectFlag);
+template hkRefPtr<hkbProjectStringData>::hkRefPtr<hkbProjectStringData>();
+template hkRefPtr<hkbProjectStringData>::~hkRefPtr<hkbProjectStringData>();
+template void hkRefPtr<hkbProjectStringData>::operator=(hkbProjectStringData *);

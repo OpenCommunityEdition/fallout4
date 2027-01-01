@@ -1,5 +1,17 @@
 {
-"1": {
+"2": {
+"?Actor_IsFollowing@f4m_140f53660@@YA_NPEAVActor@1@0@Z": "?IsFollowing@Actor@@QEAA_NPEAV1@@Z",
+"?BSPointerHandleManagerInterface_GetSmartPointer@f4m_140f53660@@YA_NPEAX0@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@VHandleManager@@@@SA_NAEAV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VActor@@@@@Z",
+"?BSPointerHandleManagerInterface_GetSmartPointer_2@f4m_140f53660@@YA_NPEBXPEAX@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@VHandleManager@@@@SA_NAEBV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VActor@@@@@Z",
+"?BSSimpleList_RemoveAll@f4m_140f53660@@YAXPEAX00@Z": "?RemoveAll@?$BSSimpleList@V?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@@@QEAAXP6AXPEAV1@PEAX@Z1@Z",
+"?DAT_1438cc980@f4m_140f53660@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_140f53660@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?GetNumEscortedActorsOfType@EscortActorPackageData@f4m_140f53660@@QEAAHPEAVActor@2@PEAVTESBoundObject@2@@Z": "?GetNumEscortedActorsOfType@EscortActorPackageData@@QEAAHPEAVActor@@PEAVTESBoundObject@@@Z",
+"?MemoryManager_Deallocate@f4m_140f53660@@YAXPEAVMemoryManager@1@PEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?MemoryManager_UpdateInitState@f4m_140f53660@@YAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?TESObjectREFR_GetIsOfType@f4m_140f53660@@YA_NPEAVTESObjectREFR@1@PEAVTESBoundObject@1@@Z": "?GetIsOfType@TESObjectREFR@@QEAA_NPEAVTESBoundObject@@@Z"
+},
+"3": {
 "??0EscortActorPackageData@f4m_140f53380@@QEAA@XZ": "??0EscortActorPackageData@@QEAA@XZ",
 "??_7EscortActorPackageData@f4m_140f53380@@6B@": "??_7EscortActorPackageData@@6B@",
 "??_7EscortActorPackageData@f4m_140f533c0@@6B@": "??_7EscortActorPackageData@@6B@",
@@ -53,7 +65,6 @@
 "?DEG_TO_RAD@f4m_142ab1c00@@3MA": "DEG_TO_RAD",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?EmptyIdentifierSC_f@f4m_142ab1c20@@3PAEA": "EmptyIdentifierSC",
-"?EscortActorPackageData_GetPackageType@f4m_140f53b20@@YAIPEBVEscortActorPackageData@1@@Z": "?GetPackageType@EscortActorPackageData@@UEAA?AW4PTYPE@@XZ",
 "?EscortActorPackageData_Init@FormLink@f4m_140f53480@@QEAAXAEBIPEAUSourceForm@2@@Z": "?Init@EscortActorPackageData@@QEAAXV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@PEAVTESPackage@@@Z",
 "?EscortActorPackageData_LoadGame@f4m_140f535a0@@YAXPEAUEscortActorPackageDataView@1@PEAUEscortPackageContext@1@@Z": "?LoadGame@EscortActorPackageData@@UEAAXPEAVActorPackageLoadFormBuffer@@@Z",
 "?EscortActorPackageData_SaveGame@f4m_140f53580@@YAXPEAUObject@1@_K@Z": "?SaveGame@EscortActorPackageData@@UEAAXPEAVBGSSaveFormBuffer@@@Z",
@@ -111,17 +122,5 @@
 "?lambda_85403eeb_op_call@f4m_140f539a0@@YA_NPEAXAEBQEAUManagedObject@1@@Z": "<lambda_85403eeba558ca208fee62bc100179fc>::operator()",
 "?vBS2HkScaleSC_f@f4m_142ab1cb0@@3MA": "vBS2HkScaleSC",
 "?vHk2BSScaleSC_f@f4m_142ab1ce0@@3MA": "vHk2BSScaleSC"
-},
-"2": {
-"?Actor_IsFollowing@f4m_140f53660@@YA_NPEAVActor@1@0@Z": "?IsFollowing@Actor@@QEAA_NPEAV1@@Z",
-"?BSPointerHandleManagerInterface_GetSmartPointer@f4m_140f53660@@YA_NPEAX0@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@VHandleManager@@@@SA_NAEAV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VActor@@@@@Z",
-"?BSPointerHandleManagerInterface_GetSmartPointer_2@f4m_140f53660@@YA_NPEBXPEAX@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@VHandleManager@@@@SA_NAEBV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VActor@@@@@Z",
-"?BSSimpleList_RemoveAll@f4m_140f53660@@YAXPEAX00@Z": "?RemoveAll@?$BSSimpleList@V?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@@@QEAAXP6AXPEAV1@PEAX@Z1@Z",
-"?DAT_1438cc980@f4m_140f53660@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_140f53660@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?GetNumEscortedActorsOfType@EscortActorPackageData@f4m_140f53660@@QEAAHPEAVActor@2@PEAVTESBoundObject@2@@Z": "?GetNumEscortedActorsOfType@EscortActorPackageData@@QEAAHPEAVActor@@PEAVTESBoundObject@@@Z",
-"?MemoryManager_Deallocate@f4m_140f53660@@YAXPEAVMemoryManager@1@PEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_UpdateInitState@f4m_140f53660@@YAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?TESObjectREFR_GetIsOfType@f4m_140f53660@@YA_NPEAVTESObjectREFR@1@PEAVTESBoundObject@1@@Z": "?GetIsOfType@TESObjectREFR@@QEAA_NPEAVTESBoundObject@@@Z"
 }
 }

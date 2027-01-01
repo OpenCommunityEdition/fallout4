@@ -1,5 +1,19 @@
 {
-"1": {
+"2": {
+"??0AddFingerprintRequest@f4m_142655e30@@QEAA@PEAX00@Z": "??0AddFingerprintRequest@bnet@@QEAA@AEBVGlobalInfo@1@AEBVUser@1@AEBV?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@1@@Z",
+"??0HttpRequest_FUN_14260aed0@f4m_142655e30@@QEAA@HPEAXPEBDH0_N@Z": "??0?$HttpRequest@V?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@bnet@@@bnet@@QEAA@W4BNetServer@1@AEBVGlobalInfo@1@PEBDW4HttpMethod@1@AEBV?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@1@_N@Z",
+"??1HttpRequest_FUN_14260aed0@f4m_142655e30@@UEAA@XZ": "??0?$HttpRequest@V?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@bnet@@@bnet@@QEAA@W4BNetServer@1@AEBVGlobalInfo@1@PEBDW4HttpMethod@1@AEBV?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@1@_N@Z",
+"??_7AddFingerprintRequest@f4m_142655e30@@6B@": "??_7AddFingerprintRequest@bnet@@6B@",
+"?DAT_1430501f8@f4m_142655e30@@3QBDB": "??_C@_0BB@MDJGEIPD@application?1json?$AA@",
+"?DAT_1438b98c8@f4m_142655e30@@3_KA": "?ENDPOINT@?A0x11986c02@bnet@@3PEBDEB",
+"?DAT_1465a34c0@f4m_142655e30@@3P6AXPEAX@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A+0x8",
+"?bnet_AccountUtil_GenerateAddFingerprintUrl@f4m_142655e30@@YA?AUUrl@1@PEBD_K@Z": "?GenerateAddFingerprintUrl@AccountUtil@bnet@@SA?AVUrl@2@PEBD0@Z",
+"?bnet_BaseHttpRequest_AddBNETorBEAMKey@f4m_142655e30@@YAXPEAX@Z": "?AddBNETorBEAMKey@BaseHttpRequest@bnet@@QEAAXXZ",
+"?bnet_BaseHttpRequest_AddContentType@f4m_142655e30@@YAXPEAXPEBD@Z": "?AddContentType@BaseHttpRequest@bnet@@QEAAXPEBD@Z",
+"?bnet_BaseHttpRequest_AddFingerprint@f4m_142655e30@@YAXPEAX@Z": "?AddFingerprint@BaseHttpRequest@bnet@@QEAAXXZ",
+"bnet_User_GetId": "?GetId@User@bnet@@QEBAPEBDXZ"
+},
+"3": {
 "??1Base_142655f30@f4m_142655f30@@UEAA@XZ": "??1BaseHttpRequest@bnet@@UEAA@XZ",
 "??1Base_142655f90@f4m_142655f90@@UEAA@XZ": "??1BaseHttpRequest@bnet@@UEAA@XZ",
 "??1HttpRequest_142655f30@f4m_142655f30@@UEAA@XZ": "??1AddFingerprintRequest@bnet@@UEAA@XZ",
@@ -20,19 +34,5 @@
 "?impl_UniquePtrFactory_StaticCast@f4m_142656010@@YAXPEAXPEAPEAUTarget@1@@Z": "??$StaticCast@VBaseCallback@bnet@@V?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@2@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VBaseCallback@bnet@@@2@$$QEAV?$UniquePtr@V?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@bnet@@@2@@Z",
 "?scalar_dtor_142655f90@f4m_142655f90@@YAPEAXPEAUHttpRequest_142655f90@1@I@Z": "??_GAddFingerprintRequest@bnet@@UEAAPEAXI@Z",
 "op_delete": "??3@YAXPEAX@Z"
-},
-"2": {
-"??0AddFingerprintRequest@f4m_142655e30@@QEAA@PEAX00@Z": "??0AddFingerprintRequest@bnet@@QEAA@AEBVGlobalInfo@1@AEBVUser@1@AEBV?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@1@@Z",
-"??0HttpRequest_FUN_14260aed0@f4m_142655e30@@QEAA@HPEAXPEBDH0_N@Z": "??0?$HttpRequest@V?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@bnet@@@bnet@@QEAA@W4BNetServer@1@AEBVGlobalInfo@1@PEBDW4HttpMethod@1@AEBV?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@1@_N@Z",
-"??1HttpRequest_FUN_14260aed0@f4m_142655e30@@UEAA@XZ": "??0?$HttpRequest@V?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@bnet@@@bnet@@QEAA@W4BNetServer@1@AEBVGlobalInfo@1@PEBDW4HttpMethod@1@AEBV?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@1@_N@Z",
-"??_7AddFingerprintRequest@f4m_142655e30@@6B@": "??_7AddFingerprintRequest@bnet@@6B@",
-"?DAT_1430501f8@f4m_142655e30@@3QBDB": "??_C@_0BB@MDJGEIPD@application?1json?$AA@",
-"?DAT_1438b98c8@f4m_142655e30@@3_KA": "?ENDPOINT@?A0x11986c02@bnet@@3PEBDEB",
-"?DAT_1465a34c0@f4m_142655e30@@3P6AXPEAX@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A+0x8",
-"?bnet_AccountUtil_GenerateAddFingerprintUrl@f4m_142655e30@@YA?AUUrl@1@PEBD_K@Z": "?GenerateAddFingerprintUrl@AccountUtil@bnet@@SA?AVUrl@2@PEBD0@Z",
-"?bnet_BaseHttpRequest_AddBNETorBEAMKey@f4m_142655e30@@YAXPEAX@Z": "?AddBNETorBEAMKey@BaseHttpRequest@bnet@@QEAAXXZ",
-"?bnet_BaseHttpRequest_AddContentType@f4m_142655e30@@YAXPEAXPEBD@Z": "?AddContentType@BaseHttpRequest@bnet@@QEAAXPEBD@Z",
-"?bnet_BaseHttpRequest_AddFingerprint@f4m_142655e30@@YAXPEAX@Z": "?AddFingerprint@BaseHttpRequest@bnet@@QEAAXXZ",
-"bnet_User_GetId": "?GetId@User@bnet@@QEBAPEBDXZ"
 }
 }

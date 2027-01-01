@@ -1,5 +1,9 @@
 {
-"1": {
+"2": {
+"?hkSingletonInitNode_findByName@hkSingletonInitNode@f4m_14175b7b0@@QEAAPEAU12@PEBD@Z": "?findByName@hkSingletonInitNode@@QEAAPEAU1@PEBD@Z",
+"?strCmp@hkString@f4m_14175b7b0@@YAHPEBD0@Z": "?strCmp@hkString@@YAHPEBD0@Z"
+},
+"3": {
 "??0?$hkCachedHashMap@UhkStringMapOperations@f4m_14175b6e0@@UhkContainerHeapAllocator@2@@f4m_14175b6e0@@QEAA@UhkStringMapOperations@1@@Z": "??0?$hkCachedHashMap@UhkStringMapOperations@@UhkContainerHeapAllocator@@@@QEAA@UhkStringMapOperations@@@Z",
 "??1?$hkCachedHashMap@UhkStringMapOperations@f4m_14175b6e0@@UhkContainerHeapAllocator@2@@f4m_14175b6e0@@QEAA@XZ": "??1?$hkCachedHashMap@UhkStringMapOperations@@UhkContainerHeapAllocator@@@@QEAA@XZ",
 "?depopulate@hkSingletonInitNode@f4m_14175b6e0@@SAXPEAU12@PEBU12@@Z": "?depopulate@hkSingletonInitNode@@SAXPEAU1@PEBU1@@Z",
@@ -10,11 +14,5 @@
 "?hkCachedHashMap_insert@f4m_14175b610@@YAXPEAXPEBDPEBUhkSingletonInitNode@1@@Z": "?insert@?$hkCachedHashMap@UhkStringMapOperations@@UhkContainerHeapAllocator@@@@QEAAX_K0@Z",
 "?hkSingletonInitNode_populate@f4m_14175b610@@YAXPEAUhkSingletonInitNode@1@PEBU21@@Z": "?populate@hkSingletonInitNode@@SAXPEAU1@PEBU1@@Z",
 "?insert@?$hkCachedHashMap@UhkStringMapOperations@f4m_14175b6e0@@UhkContainerHeapAllocator@2@@f4m_14175b6e0@@QEAAX_K0@Z": "?insert@?$hkCachedHashMap@UhkStringMapOperations@@UhkContainerHeapAllocator@@@@QEAAX_K0@Z"
-},
-"2": {
-"??0?$hkCachedHashMap@UhkStringMapOperations@f4m_14175b800@@UhkContainerHeapAllocator@2@@f4m_14175b800@@QEAA@UhkStringMapOperations@1@@Z": "??0?$hkCachedHashMap@UhkStringMapOperations@@UhkContainerHeapAllocator@@@@QEAA@UhkStringMapOperations@@@Z",
-"??0?$hkStringMap@PEBUhkSingletonInitNode@f4m_14175b800@@UhkContainerHeapAllocator@2@@f4m_14175b800@@QEAA@XZ": "??0?$hkStringMap@PEBUhkSingletonInitNode@@UhkContainerHeapAllocator@@@@QEAA@XZ",
-"?hkSingletonInitNode_findByName@hkSingletonInitNode@f4m_14175b7b0@@QEAAPEAU12@PEBD@Z": "?findByName@hkSingletonInitNode@@QEAAPEAU1@PEBD@Z",
-"?strCmp@hkString@f4m_14175b7b0@@YAHPEBD0@Z": "?strCmp@hkString@@YAHPEBD0@Z"
 }
 }

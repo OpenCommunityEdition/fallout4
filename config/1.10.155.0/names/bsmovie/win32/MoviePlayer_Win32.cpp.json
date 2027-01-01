@@ -1,9 +1,40 @@
 {
-"1": {
+"3": {
+"?CreateScreenQuadShape@?A0x@f4m_142485850@@YAPEAVBSTriShape@2@MMMM@Z": "?CreateScreenQuadShape@?A0x261f2b5a@@YAPEAVBSTriShape@@MMMM@Z",
+"?CreateTriShape@Utility@BSGraphics@f4m_142485850@@YAPEAVBSTriShape@3@IPEAGIPEAVNiPoint3@@PEAVNiPoint2@3@PEAVNiColorA@3@11133PEAE33PEAM_N@Z": "?CreateTriShape@Utility@BSGraphics@@YAPEAVBSTriShape@@IPEAGIPEAVNiPoint3@@PEAVNiPoint2@@PEAVNiColorA@@11133PEAE33PEAM_N@Z"
+},
+"4": {
+"?BSGraphics_Renderer_CreateTextureFromBuffer@Renderer@f4m_142485a80@@QEAAPEAUTexture@2@IIPEAX_N1II1@Z": "?CreateTextureFromBuffer@Renderer@BSGraphics@@QEAAPEAVTexture@2@IIPEAD_N1W4Usage@2@W4Format@2@1@Z",
+"?BSGraphics_gRenderer@f4m_142485a80@@3URenderer@1@A": "?gRenderer@BSGraphics@@3VRenderer@1@A",
+"?Create_texture_f@f4m_142485a80@@YAPEAUTexture@1@PEAXIII@Z": "?Create_texture@@YAPEAVTexture@BSGraphics@@IIII@Z",
+"?MemoryManager_AutoScrapBuffer_ctor@TempBuffer@f4m_142485a80@@QEAAXII@Z": "??0AutoScrapBuffer@MemoryManager@@QEAA@_K0@Z",
+"?MemoryManager_AutoScrapBuffer_dtor@TempBuffer@f4m_142485a80@@QEAAXXZ": "??1AutoScrapBuffer@MemoryManager@@QEAA@XZ"
+},
+"5": {
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?CreateTextureFromBuffer@Renderer@BSGraphics@f4m_142485b20@@QEAAPEAVTexture@23@IIPEAD_N1W4Usage@23@W4Format@23@1@Z": "?CreateTextureFromBuffer@Renderer@BSGraphics@@QEAAPEAVTexture@2@IIPEAD_N1W4Usage@2@W4Format@2@1@Z",
+"?Create_texture@f4m_142485b20@@YAPEAVTexture@BSGraphics@1@IIII@Z": "?Create_texture@@YAPEAVTexture@BSGraphics@@IIII@Z",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?DecRef@Renderer@BSGraphics@f4m_142485b20@@QEAAXPEAVTexture@23@@Z": "?DecRef@Renderer@BSGraphics@@QEAAXPEAVTexture@2@@Z",
+"?Open_RAD_3D_image_pow2@f4m_142485b20@@YAPEAUBINKTEXTURESET@1@IIIIMMM@Z": "?Open_RAD_3D_image_pow2@@YAPEAUBINKTEXTURESET@@IIIIMMM@Z",
+"?gRenderer@BSGraphics@f4m_142485b20@@3VRenderer@12@A": "?gRenderer@BSGraphics@@3VRenderer@1@A",
+"?pMoviePlayer@f4m_142485b20@@3PEAVMoviePlayer@1@EA": "?pMoviePlayer@@3PEAVMoviePlayer@@EA"
+},
+"6": {
+"?BSGraphics_Renderer_DrawTriShape@f4m_1424865c0@@YAXPEAVRenderer@BSGraphics@1@PEAXII@Z": "?DrawTriShape@Renderer@BSGraphics@@QEAAXPEAVTriShape@2@II@Z",
+"?BSGraphics_Renderer_SetShaders@f4m_1424865c0@@YAXPEAVRenderer@BSGraphics@1@PEAX111@Z": "?SetShaders@Renderer@BSGraphics@@QEAAXPEAVVertexShader@2@PEAVHullShader@2@PEAVDomainShader@2@PEAVPixelShader@2@@Z",
+"?BSGraphics_gRenderer@f4m_1424865c0@@3VRenderer@BSGraphics@1@A": "?gRenderer@BSGraphics@@3VRenderer@1@A",
+"?BSGraphics_pCurContext@f4m_1424865c0@@3PEAURenderThread@1@EA": "?pCurContext@BSGraphics@@3PEAVContext@1@EA",
+"?BSGraphics_pDefaultContext@f4m_1424865c0@@3PEAURenderThread@1@EA": "?pDefaultContext@BSGraphics@@3PEAVContext@1@EA",
+"?Blit_RAD_3D_image_pow2@f4m_1424865c0@@YAXPEAUBINKTEXTURESET@1@@Z": "?Blit_RAD_3D_image_pow2@@YAXPEAUBINKTEXTURESET@@@Z",
+"?CreateShaders@f4m_1424865c0@@YAXXZ": "?CreateShaders@?A0x261f2b5a@@YAXXZ",
+"?DAT_146593bf0@f4m_1424865c0@@3PEAXEA": "?pVertexShader@?A0x261f2b5a@@3PEAVVertexShader@BSGraphics@@EA",
+"?DAT_146593bf8@f4m_1424865c0@@3PEAXEA": "?pPixelShader@?A0x261f2b5a@@3PEAVPixelShader@BSGraphics@@EA",
+"?Setup_Renderstate@f4m_1424865c0@@YAXXZ": "Setup_Renderstate"
+},
+"7": {
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
-"?AddUninitialized@NiPointerBSTriShapeArray@f4m_142486c20@@QEAAIXZ": "?AddUninitialized@?$BSTArray@V?$NiPointer@VBSTriShape@@@@VBSTArrayHeapAllocator@@@@AEAAIXZ",
 "?AppendSuffixToFilename@Movie@f4m_142485000@@CAXQEAD_KQEBD@Z": "?AppendSuffixToFilename@Movie@@CAXQEAD_KQEBD@Z",
-"?BSAutoLock_ctor@f4m_142486bc0@@YAPEAUObject@1@PEAU21@_K@Z": "??0?$BSAutoLock@VRenderer@BSGraphics@@UBSAutoLockDefaultPolicy@@@@QEAA@AEAVRenderer@BSGraphics@@@Z",
 "?BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget@f4m_142485310@@YAXPEAURenderPipeline@1@III_N@Z": "?SetCurrentDepthStencilTarget@RenderTargetManager@BSGraphics@@QEAAXHW4SetRenderTargetMode@2@H_N@Z",
 "?BSGraphics_RenderTargetManager_SetCurrentRenderTarget@f4m_142485310@@YAXPEAURenderPipeline@1@IHI@Z": "?SetCurrentRenderTarget@RenderTargetManager@BSGraphics@@QEAAXHHW4SetRenderTargetMode@2@@Z",
 "?BSGraphics_RenderTargetManager_SetCurrentViewportForceToRenderTargetDimensions@f4m_142485310@@YAXPEAURenderPipeline@1@@Z": "?SetCurrentViewportForceToRenderTargetDimensions@RenderTargetManager@BSGraphics@@QEAAXXZ",
@@ -15,7 +46,6 @@
 "?BSGraphics_Renderer_End@f4m_142485310@@YAXPEAURenderer_1461e0900@1@@Z": "?End@Renderer@BSGraphics@@QEAAXXZ",
 "?BSGraphics_Renderer_Flush@f4m_142485310@@YAXPEAURenderer_1461e0900@1@@Z": "?Flush@Renderer@BSGraphics@@QEAAXXZ",
 "?BSGraphics_Renderer_Lock@f4m_142485310@@YAXPEAURenderer_1461e0900@1@@Z": "?Lock@Renderer@BSGraphics@@QEAAXXZ",
-"?BSGraphics_Renderer_Lock@f4m_142486bc0@@YAX_K@Z": "?Lock@Renderer@BSGraphics@@QEAAXXZ",
 "?BSGraphics_Renderer_MapTexture@f4m_142486970@@YA_NPEAX0IPEAUBufferInfo_142486970@1@@Z": "?MapTexture@Renderer@BSGraphics@@QEAA_NPEAVTexture@2@W4Map@2@AEAVTextureAccess@2@@Z",
 "?BSGraphics_Renderer_Unlock@f4m_142485310@@YAXPEAURenderer_1461e0900@1@@Z": "?Unlock@Renderer@BSGraphics@@QEAAXXZ",
 "?BSGraphics_Renderer_UnmapTexture@f4m_142486970@@YAXPEAX0@Z": "?UnmapTexture@Renderer@BSGraphics@@QEAAXPEAVTexture@2@@Z",
@@ -30,7 +60,6 @@
 "?BSGraphics_pCurContext@f4m_142486500@@3PEAUF4Base@1@EA": "?pCurContext@BSGraphics@@3PEAVContext@1@EA",
 "?BSGraphics_pDefaultContext@f4m_142486500@@3PEAUF4Base@1@EA": "?pDefaultContext@BSGraphics@@3PEAVContext@1@EA",
 "?BSShaderManager_kFramebufferViewport@f4m_142485310@@3MA": "?kFramebufferViewport@BSShaderManager@@2V?$NiRect@M@@A",
-"?BSTArray_Add@f4m_142486b20@@YAIPEAURefArray@1@PEAURefCounted@1@@Z": "??$Add@PEAVBSTriShape@@@?$BSTArray@V?$NiPointer@VBSTriShape@@@@VBSTArrayHeapAllocator@@@@QEAAIPEAVBSTriShape@@@Z",
 "?Blit_RAD_3D_image_pow2@f4m_142485310@@YAXPEAVMovieTexture_1424865c0@1@@Z": "?Blit_RAD_3D_image_pow2@@YAXPEAUBINKTEXTURESET@@@Z",
 "?CalculateScale@MoviePlayer@f4m_142485200@@QEAAMII_N@Z": "?CalculateScale@MoviePlayer@@QEAAMII_N@Z",
 "?CalculateXOffset@MoviePlayer@f4m_142485200@@QEAAMMI_N@Z": "?CalculateXOffset@MoviePlayer@@QEAAMMI_N@Z",
@@ -97,49 +126,5 @@
 "MoviePlayer_WaitForSequenceToEnd": "?WaitForSequenceToEnd@MoviePlayer@@QEAAXXZ",
 "SetThreadName_f": "?SetThreadName@@YAXKQEBD@Z",
 "__ImageBase": "_sub_140000000"
-},
-"2": {
-"?DAT_142c5d278@f4m_142b382b0@@3MA": "__real@bf000000",
-"?DAT_142d055b0@f4m_142b38290@@3MA": "__real@3f758559",
-"?DAT_142d055b0@f4m_142b382b0@@3MA": "__real@3f758559",
-"?DAT_142d055b4@f4m_142b38290@@3MA": "__real@3f800a31",
-"?DAT_142d055b4@f4m_142b382b0@@3MA": "__real@3f800a31",
-"?ISQRT_ADDITIVE_CONSTANT_f@f4m_142b38290@@3MA": "ISQRT_ADDITIVE_CONSTANT",
-"?ISQRT_FACTOR_f@f4m_142b382b0@@3MA": "ISQRT_FACTOR",
-"?init_ISQRT_ADDITIVE_CONSTANT@f4m_142b38290@@YAXXZ": "`dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''",
-"?init_ISQRT_FACTOR@f4m_142b382b0@@YAXXZ": "`dynamic initializer for 'ISQRT_FACTOR''"
-},
-"3": {
-"?CreateScreenQuadShape@?A0x@f4m_142485850@@YAPEAVBSTriShape@2@MMMM@Z": "?CreateScreenQuadShape@?A0x261f2b5a@@YAPEAVBSTriShape@@MMMM@Z",
-"?CreateTriShape@Utility@BSGraphics@f4m_142485850@@YAPEAVBSTriShape@3@IPEAGIPEAVNiPoint3@@PEAVNiPoint2@3@PEAVNiColorA@3@11133PEAE33PEAM_N@Z": "?CreateTriShape@Utility@BSGraphics@@YAPEAVBSTriShape@@IPEAGIPEAVNiPoint3@@PEAVNiPoint2@@PEAVNiColorA@@11133PEAE33PEAM_N@Z"
-},
-"4": {
-"?BSGraphics_Renderer_CreateTextureFromBuffer@Renderer@f4m_142485a80@@QEAAPEAUTexture@2@IIPEAX_N1II1@Z": "?CreateTextureFromBuffer@Renderer@BSGraphics@@QEAAPEAVTexture@2@IIPEAD_N1W4Usage@2@W4Format@2@1@Z",
-"?BSGraphics_gRenderer@f4m_142485a80@@3URenderer@1@A": "?gRenderer@BSGraphics@@3VRenderer@1@A",
-"?Create_texture_f@f4m_142485a80@@YAPEAUTexture@1@PEAXIII@Z": "?Create_texture@@YAPEAVTexture@BSGraphics@@IIII@Z",
-"?MemoryManager_AutoScrapBuffer_ctor@TempBuffer@f4m_142485a80@@QEAAXII@Z": "??0AutoScrapBuffer@MemoryManager@@QEAA@_K0@Z",
-"?MemoryManager_AutoScrapBuffer_dtor@TempBuffer@f4m_142485a80@@QEAAXXZ": "??1AutoScrapBuffer@MemoryManager@@QEAA@XZ"
-},
-"5": {
-"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?CreateTextureFromBuffer@Renderer@BSGraphics@f4m_142485b20@@QEAAPEAVTexture@23@IIPEAD_N1W4Usage@23@W4Format@23@1@Z": "?CreateTextureFromBuffer@Renderer@BSGraphics@@QEAAPEAVTexture@2@IIPEAD_N1W4Usage@2@W4Format@2@1@Z",
-"?Create_texture@f4m_142485b20@@YAPEAVTexture@BSGraphics@1@IIII@Z": "?Create_texture@@YAPEAVTexture@BSGraphics@@IIII@Z",
-"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?DecRef@Renderer@BSGraphics@f4m_142485b20@@QEAAXPEAVTexture@23@@Z": "?DecRef@Renderer@BSGraphics@@QEAAXPEAVTexture@2@@Z",
-"?Open_RAD_3D_image_pow2@f4m_142485b20@@YAPEAUBINKTEXTURESET@1@IIIIMMM@Z": "?Open_RAD_3D_image_pow2@@YAPEAUBINKTEXTURESET@@IIIIMMM@Z",
-"?gRenderer@BSGraphics@f4m_142485b20@@3VRenderer@12@A": "?gRenderer@BSGraphics@@3VRenderer@1@A",
-"?pMoviePlayer@f4m_142485b20@@3PEAVMoviePlayer@1@EA": "?pMoviePlayer@@3PEAVMoviePlayer@@EA"
-},
-"6": {
-"?BSGraphics_Renderer_DrawTriShape@f4m_1424865c0@@YAXPEAVRenderer@BSGraphics@1@PEAXII@Z": "?DrawTriShape@Renderer@BSGraphics@@QEAAXPEAVTriShape@2@II@Z",
-"?BSGraphics_Renderer_SetShaders@f4m_1424865c0@@YAXPEAVRenderer@BSGraphics@1@PEAX111@Z": "?SetShaders@Renderer@BSGraphics@@QEAAXPEAVVertexShader@2@PEAVHullShader@2@PEAVDomainShader@2@PEAVPixelShader@2@@Z",
-"?BSGraphics_gRenderer@f4m_1424865c0@@3VRenderer@BSGraphics@1@A": "?gRenderer@BSGraphics@@3VRenderer@1@A",
-"?BSGraphics_pCurContext@f4m_1424865c0@@3PEAURenderThread@1@EA": "?pCurContext@BSGraphics@@3PEAVContext@1@EA",
-"?BSGraphics_pDefaultContext@f4m_1424865c0@@3PEAURenderThread@1@EA": "?pDefaultContext@BSGraphics@@3PEAVContext@1@EA",
-"?Blit_RAD_3D_image_pow2@f4m_1424865c0@@YAXPEAUBINKTEXTURESET@1@@Z": "?Blit_RAD_3D_image_pow2@@YAXPEAUBINKTEXTURESET@@@Z",
-"?CreateShaders@f4m_1424865c0@@YAXXZ": "?CreateShaders@?A0x261f2b5a@@YAXXZ",
-"?DAT_146593bf0@f4m_1424865c0@@3PEAXEA": "?pVertexShader@?A0x261f2b5a@@3PEAVVertexShader@BSGraphics@@EA",
-"?DAT_146593bf8@f4m_1424865c0@@3PEAXEA": "?pPixelShader@?A0x261f2b5a@@3PEAVPixelShader@BSGraphics@@EA",
-"?Setup_Renderstate@f4m_1424865c0@@YAXXZ": "Setup_Renderstate"
 }
 }

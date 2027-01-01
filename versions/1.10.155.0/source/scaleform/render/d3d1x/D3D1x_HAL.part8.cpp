@@ -3,35 +3,6 @@
 #include <string.h>
 #include <d3d11.h>
 
-// @f4 0x14214f0b0
-// Scaleform::Render::RenderBuffer::Release   render_buffer.h:83
-namespace f4m_14214f0c0 {
-// src: PC_PDB_2019 0x14214f0c0
-
-namespace Scaleform
-{
-namespace Render
-{
-
-class RenderBuffer
-{
-public:
-    virtual ~RenderBuffer();
-    virtual void Release();
-
-    volatile long m_refCount;   // +0x08
-};
-
-void RenderBuffer::Release()
-{
-    if (_InterlockedDecrement(&m_refCount) == 0)
-        delete this;
-}
-
-} // namespace Render
-} // namespace Scaleform
-}   // namespace f4m_14214f0c0
-
 // @f4 0x14214f0d0
 // Scaleform::Render::D3D1x::RenderSync::ReleaseFence   d3d1x_sync.h:267
 namespace f4m_14214f0e0 {
@@ -71,40 +42,6 @@ void RenderSync::D3D1x_RenderSync_ReleaseFence(uint64_t handle)
     }
 }
 }   // namespace f4m_14214f0e0
-
-// @f4 0x14214f130
-// Scaleform::Render::RenderSync::ReleaseFence   render_sync.h:211
-namespace f4m_14214f140 {
-// Empty stub: returns immediately without touching any state.
-void Render_RenderSync_ReleaseFence() {
-}
-}   // namespace f4m_14214f140
-
-// @f4 0x14214f140
-// Scaleform::ListNode<Scaleform::Render::FenceWrapper>::RemoveNode   sf_list.h:49
-namespace f4m_14214f150 {
-void Scaleform_ListNode_RemoveNode(int64_t *argument1)
-{
-  *(int64_t *)(*argument1 + 0x18) = argument1[1];
-  *(int64_t *)(argument1[1] + 0x10) = *argument1;
-  *argument1 = -1;
-  argument1[1] = -1;
-  return;
-}
-}   // namespace f4m_14214f150
-
-// @f4 0x14214f170
-// Scaleform::ListNode<Scaleform::Render::MeshCacheItem>::RemoveNode   sf_list.h:49
-namespace f4m_14214f180 {
-void Scaleform_ListNode_RemoveNode_2(int64_t *argument1)
-{
-  *(int64_t *)(*argument1 + 8) = argument1[1];
-  *(int64_t *)argument1[1] = *argument1;
-  *argument1 = -1;
-  argument1[1] = -1;
-  return;
-}
-}   // namespace f4m_14214f180
 
 // @f4 0x14214f1a0
 // Scaleform::Render::MeshCacheListSet::RemoveNode   render_meshcache.h:259
@@ -250,139 +187,6 @@ bool PrimitiveFillData_14214f210::RequiresBlend() const {
 }
 }   // namespace f4m_14214f210
 
-// @f4 0x14214f3c0
-// Scaleform::ArrayDataBase<Scaleform::Render::HAL::BlendStackEntry,Scaleform::AllocatorLH<Scaleform::Render::HAL::BlendStackEntry,2>,Scaleform::ArrayConstPolicy<0,8,1> >::Reserve   sf_array.h:114
-namespace f4m_14214f3d0 {
-namespace Scaleform {
-typedef unsigned __int64 UPInt;
-
-struct AllocInfo
-{
-    AllocInfo(unsigned statId) : StatId(statId) {}
-    unsigned StatId;
-};
-
-// Only the slots this function calls are named.
-class MemoryHeap
-{
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void Virtual13();
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-};
-
-}
-
-// Scaleform::Memory::pGlobalHeap (no symbol in the shared map)
-extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
-
-namespace Scaleform {
-
-template <int MinCapacity, int Granularity, bool NeverShrink>
-struct ArrayConstPolicy
-{
-    UPInt GetMinCapacity() const { return MinCapacity; }
-    UPInt GetGranularity() const { return Granularity; }
-    bool NeverShrinking() const { return NeverShrink; }
-    UPInt GetCapacity() const { return Capacity; }
-    void SetCapacity(UPInt capacity) { Capacity = capacity; }
-    UPInt Capacity;
-};
-
-template <class T, class Allocator, class SizePolicy>
-struct ArrayDataBase
-{
-    void Reserve(const void* pheapAddr, UPInt newCapacity);
-
-    T* Data;
-    UPInt Size;
-    SizePolicy Policy;
-};
-}
-
-namespace Scaleform {
-template <class T, int SID>
-struct AllocatorLH
-{
-    static void* Alloc(const void* pheapAddr, UPInt size)
-    {
-        AllocInfo info(SID);
-        return Scaleform_Memory_pGlobalHeap->AllocAutoHeap(pheapAddr, size, &info);
-    }
-    static void* Realloc(void* p, UPInt newSize) { return Scaleform_Memory_pGlobalHeap->Realloc(p, newSize); }
-    static void Free(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
-};
-}
-
-namespace Scaleform {
-template <class C>
-class Ptr
-{
-    C* pObject;
-};
-
-namespace Render {
-class BlendPrimitive;
-
-class RenderTarget;
-
-class HAL
-{
-public:
-    struct BlendStackEntry
-    {
-        Scaleform::Ptr<Scaleform::Render::BlendPrimitive> pPrimitive;
-        Scaleform::Ptr<Scaleform::Render::RenderTarget> pRenderTarget;
-        Scaleform::Ptr<Scaleform::Render::RenderTarget> pLayerAlpha;
-        bool LayerAlphaCleared;
-        bool NoLayerParent;
-    };
-};
-}
-}
-
-namespace Scaleform {
-// src: PC_PDB_2019 0x14214f3d0
-template <>
-void ArrayDataBase<Scaleform::Render::HAL::BlendStackEntry, AllocatorLH<Scaleform::Render::HAL::BlendStackEntry, 2>, ArrayConstPolicy<0, 8, true>>::Reserve(const void* pheapAddr, UPInt newCapacity)
-{
-    typedef AllocatorLH<Scaleform::Render::HAL::BlendStackEntry, 2> Allocator;
-    if (Policy.NeverShrinking() && newCapacity < Policy.GetCapacity())
-        return;
-    if (newCapacity < Policy.GetMinCapacity())
-        newCapacity = Policy.GetMinCapacity();
-    if (newCapacity == 0) {
-        if (Data) {
-            Allocator::Free(Data);
-            Data = 0;
-        }
-        Policy.SetCapacity(0);
-    } else {
-        UPInt gran = Policy.GetGranularity();
-        newCapacity = (newCapacity + gran - 1) / gran * gran;
-        if (Data) {
-            Data = (Scaleform::Render::HAL::BlendStackEntry*)Allocator::Realloc(Data, sizeof(Scaleform::Render::HAL::BlendStackEntry) * newCapacity);
-        } else {
-            Data = (Scaleform::Render::HAL::BlendStackEntry*)Allocator::Alloc(pheapAddr, sizeof(Scaleform::Render::HAL::BlendStackEntry) * newCapacity);
-        }
-        Policy.SetCapacity(newCapacity);
-    }
-}
-}
-}   // namespace f4m_14214f3d0
-
 // @f4 0x14214f470
 // Scaleform::ArrayDataBase<Scaleform::Render::HAL::RenderTargetEntry,Scaleform::AllocatorLH<Scaleform::Render::HAL::RenderTargetEntry,2>,Scaleform::ArrayConstPolicy<0,8,1> >::Reserve   sf_array.h:114
 namespace f4m_14214f480 {
@@ -510,45 +314,6 @@ namespace Scaleform
     }
 }
 }   // namespace f4m_14214f480
-
-// @f4 0x14214f520
-// Scaleform::ArrayData<Scaleform::Render::HAL::BlendStackEntry,Scaleform::AllocatorLH<Scaleform::Render::HAL::BlendStackEntry,2>,Scaleform::ArrayConstPolicy<0,8,1> >::Resize   sf_array.h:234
-namespace f4m_14214f530 {
-void Scaleform_ArrayDataBase_ResizeNoConstruct(void* array, void* self, uint64_t newSize);
-
-struct Element32_14214f530 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
-
-struct ArrayOwner_14214f530 {
-    Element32_14214f530* data;
-    uint64_t size;
-};
-
-void Scaleform_ArrayData_Resize(ArrayOwner_14214f530* array, uint64_t newSize)
-{
-    uint64_t oldSize = array->size;
-    Scaleform_ArrayDataBase_ResizeNoConstruct(array, array, newSize);
-
-    if (newSize > oldSize) {
-        Element32_14214f530* element = &array->data[oldSize];
-        uint64_t remaining = newSize - oldSize;
-        if (remaining != 0) {
-            do {
-                if (element != 0) {
-                    element->unk00 = 0;
-                    element->unk08 = 0;
-                    element->unk10 = 0;
-                }
-                ++element;
-            } while (--remaining != 0);
-        }
-    }
-}
-}   // namespace f4m_14214f530
 
 // @f4 0x14214f590
 // Scaleform::ArrayData<Scaleform::Render::HAL::RenderTargetEntry,Scaleform::AllocatorLH<Scaleform::Render::HAL::RenderTargetEntry,2>,Scaleform::ArrayConstPolicy<0,8,1> >::Resize   sf_array.h:234

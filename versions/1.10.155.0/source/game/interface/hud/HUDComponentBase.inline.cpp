@@ -1,0 +1,11 @@
+// The inline functions and templates of headers that the original's compiler wrote out for HUDComponentBase.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) CountdownTimer;
+class __declspec(dllexport) HUDModes;
+class __declspec(dllexport) HUDComponentBase;
+
+#include "game/interface/countdowntimer.h"
+#include "game/interface/hud/hudcomponentbase.h"
+#include "game/interface/hud/hudmodes.h"
+
+

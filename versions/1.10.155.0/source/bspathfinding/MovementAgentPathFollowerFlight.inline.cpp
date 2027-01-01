@@ -1,0 +1,30 @@
+// The inline functions and templates of headers that the original's compiler wrote out for MovementAgentPathFollowerFlight.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) IMovementQueryFlight;
+
+#include "bspathfinding/bspathingstream.h"
+#include "bspathfinding/imovementqueryflight.h"
+#include "bspathfinding/movementagent.h"
+#include "bspathfinding/movementagentpathfollowerflight.h"
+#include "bspathfinding/movementmessagewarptolocation.h"
+#include "bssystem/bsfixedstring.h"
+#include "bssystem/bstcreatefactory.h"
+#include "bssystem/bstfactory.h"
+#include "bssystem/bstsmartpointer.h"
+
+template bool BSPathingStreamRead::ReadEnum<MovementAgentPathFollowerFlight::PATH_FOLLOWER_STATE>(MovementAgentPathFollowerFlight::PATH_FOLLOWER_STATE &);
+template bool BSPathingStreamWrite::WriteEnum<MovementAgentPathFollowerFlight::PATH_FOLLOWER_STATE>(MovementAgentPathFollowerFlight::PATH_FOLLOWER_STATE);
+template AutoRegisterCreator<MovementAgentPathFollowerFlight, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterCreator(BSFixedString const &);
+template AutoRegisterFactory<BSTDerivedCreator<MovementAgentPathFollowerFlight, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterFactory(BSFixedString const &);
+template AutoRegisterMovementAgentCreator<MovementAgentPathFollowerFlight>::AutoRegisterMovementAgentCreator(BSFixedString const &, unsigned char);
+template BSTDerivedCreator<MovementAgentPathFollowerFlight, MovementAgent>::BSTDerivedCreator<MovementAgentPathFollowerFlight, MovementAgent>();
+template BSTSmartPointer<MovementMessageWarpToLocation, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(MovementMessageWarpToLocation *);
+template AutoRegisterCreator<MovementAgentPathFollowerFlight, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterCreator<MovementAgentPathFollowerFlight, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>();
+template AutoRegisterFactory<BSTDerivedCreator<MovementAgentPathFollowerFlight, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterFactory<BSTDerivedCreator<MovementAgentPathFollowerFlight, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>();
+template AutoRegisterMovementAgentCreator<MovementAgentPathFollowerFlight>::~AutoRegisterMovementAgentCreator<MovementAgentPathFollowerFlight>();
+template BSTDerivedCreator<MovementAgentPathFollowerFlight, MovementAgent>::~BSTDerivedCreator<MovementAgentPathFollowerFlight, MovementAgent>();
+template BSTSmartPointer<MovementMessageWarpToLocation, BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer<MovementMessageWarpToLocation, BSTSmartPointerIntrusiveRefCount>();
+template MovementMessageWarpToLocation * BSTSmartPointerIntrusiveRefCount<MovementMessageWarpToLocation>::Acquire(MovementMessageWarpToLocation *);
+template MovementAgent * BSTDerivedCreator<MovementAgentPathFollowerFlight, MovementAgent>::Create() const;
+template void BSTDerivedCreator<MovementAgentPathFollowerFlight, MovementAgent>::Destroy(MovementAgent const *) const;
+template void BSTSmartPointerIntrusiveRefCount<MovementMessageWarpToLocation>::Release(MovementMessageWarpToLocation *);

@@ -1,45 +1,62 @@
-// @f4 0x14018a2f0
-// DirectX::XMVector3Normalize   directxmathvector.inl:7976
-#define NDEBUG
 #include "f4_common.h"
-#define XMVector3Normalize XMVector3Normalize_sdk
+#include "BSTArray.h"
+#include <string.h>
+#include "NiRefObject.h"
+#include "NiPoint3.h"
+#include "NiPoint3A.h"
+#include "NiPoint4.h"
+#include "NiMatrix3.h"
+#include "NiTransform.h"
+#include "BSFixedString.h"
+#include "BSTArray_inst.h"
+#include "BSTSingletonSDM.h"
+#include "BSPointerHandle.h"
+#include "Setting.h"
+#include <intrin.h>
+#include "BSSpinLock.h"
+#include <stdint.h>
+#include <xmmintrin.h>
+#include <new>
+#include <emmintrin.h>
+#include "MemoryManager.h"
+#include <cstdint>
+#include <cstring>
 #include <DirectXMath.h>
-#undef XMVector3Normalize
-// g_XMInfinity, g_XMQNaN
-extern "C" const DirectX::XMVECTORI32 DirectX_g_XMInfinity;
-extern "C" const DirectX::XMVECTORI32 DirectX_g_XMQNaN;
-namespace DirectX {
-XMVECTOR XMVector3Normalize (FXMVECTOR V);
-// src: PC_PDB_2019 0x14018a300
-XMVECTOR XMVector3Normalize
-(
-    FXMVECTOR V
-)
+#include <dxgiformat.h>
+#include <immintrin.h>
+
+// @f4 0x1401851e0
+// BSTArray<BGSDecalEmitter *,BSTArrayHeapAllocator>::BSTArray<BGSDecalEmitter *,BSTArrayHeapAllocator>   bstarray.inl:43
+namespace f4m_1401851f0 {
+void BSTArrayHeapAllocator_ctor(void* alloc);
+void BSTArrayBase_ctor(void* base);
+struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
+// Constructs the array's allocator and base.
+Obj* BSTArray_ctor(Obj* self)
 {
-    // Perform the dot product on x,y and z only
-    XMVECTOR vLengthSq = _mm_mul_ps(V,V);
-    XMVECTOR vTemp = XM_PERMUTE_PS(vLengthSq,_MM_SHUFFLE(2,1,2,1));
-    vLengthSq = _mm_add_ss(vLengthSq,vTemp);
-    vTemp = XM_PERMUTE_PS(vTemp,_MM_SHUFFLE(1,1,1,1));
-    vLengthSq = _mm_add_ss(vLengthSq,vTemp);
-    vLengthSq = XM_PERMUTE_PS(vLengthSq,_MM_SHUFFLE(0,0,0,0));
-    // Prepare for the division
-    XMVECTOR vResult = _mm_sqrt_ps(vLengthSq);
-    // Create zero with a single instruction
-    XMVECTOR vZeroMask = _mm_setzero_ps();
-    // Test for a divide by zero (Must be FP to detect -0.0)
-    vZeroMask = _mm_cmpneq_ps(vZeroMask,vResult);
-    // Failsafe on zero (Or epsilon) length planes
-    // If the length is infinity, set the elements to zero
-    vLengthSq = _mm_cmpneq_ps(vLengthSq,DirectX_g_XMInfinity);
-    // Divide to perform the normalization
-    vResult = _mm_div_ps(V,vResult);
-    // Any that are infinity, set to zero
-    vResult = _mm_and_ps(vResult,vZeroMask);
-    // Select qnan or result based on infinite length
-    XMVECTOR vTemp1 = _mm_andnot_ps(vLengthSq,DirectX_g_XMQNaN);
-    XMVECTOR vTemp2 = _mm_and_ps(vResult,vLengthSq);
-    vResult = _mm_or_ps(vTemp1,vTemp2);
-    return vResult;
+    BSTArrayHeapAllocator_ctor(self);
+    BSTArrayBase_ctor(&self->base);
+    return self;
 }
+}   // namespace f4m_1401851f0
+
+// @f4 0x14018a590
+// hknpRayCastQueryResult::getPosition   hknpcollisionresult.inl:77
+namespace f4m_14018a5a0 {
+// Returns the object itself.
+void* hknpRayCastQueryResult_getPosition(void* self) { return self; }
+}   // namespace f4m_14018a5a0
+
+// @f4 0x14018a5b0
+// hknpRayCastQueryResult::getSurfaceNormal   hknpcollisionresult.inl:82
+namespace f4m_14018a5c0 {
+struct UnkObject {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint8_t unk10;
+};
+
+void* hknpRayCastQueryResult_getSurfaceNormal(UnkObject* self) {
+    return &self->unk10;
 }
+}   // namespace f4m_14018a5c0

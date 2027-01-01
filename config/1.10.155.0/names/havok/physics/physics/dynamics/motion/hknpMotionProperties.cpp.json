@@ -1,19 +1,17 @@
 {
-"1": {
+"2": {
+"?setAdvancedDeactivationParameters@hknpMotionProperties@f4m_1417bf270@@QEAAXMMMEM@Z": "?setAdvancedDeactivationParameters@hknpMotionProperties@@QEAAXMMMEM@Z",
+"?setDeactivationParameters@hknpMotionProperties@f4m_1417bf270@@QEAAXMMW4DeactivationStrategy@12@@Z": "?setDeactivationParameters@hknpMotionProperties@@QEAAXMMW4DeactivationStrategy@1@@Z",
+"?setSolverStabilization@hknpMotionProperties@f4m_1417bf1a0@@QEAAXW4SolverStabilizationType@12@M@Z": "?setSolverStabilization@hknpMotionProperties@@QEAAXW4SolverStabilizationType@1@M@Z"
+},
+"3": {
 "??$min2@EE@hkMath@f4m_1417bf560@@YAEEE@Z": "hkMath::min2<unsigned char,unsigned char>",
-"?hkAddByteOffset_f@f4m_1417bf570@@YAPEADPEAD_K@Z": "??$hkAddByteOffset@VhknpMotionProperties@@@@YAPEAVhknpMotionProperties@@PEAV0@_J@Z",
 "?hknpMotionProperties_ctor@f4m_1417bf060@@YAPEAXPEAX@Z": "??0hknpMotionProperties@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?mergeWith@hknpMotionProperties@f4m_1417bf3e0@@QEAAXAEBV12@@Z": "?mergeWith@hknpMotionProperties@@QEAAXAEBV1@@Z",
-"?orWith@?$hkFlags@W4FlagsEnum@hknpMotionProperties@f4m_1417bf580@@I@f4m_1417bf580@@QEAAXI@Z": "?orWith@?$hkFlags@W4FlagsEnum@hknpMotionProperties@@I@@QEAAXI@Z",
 "?setAdvancedDeactivationParameters@hknpMotionProperties@f4m_1417bf360@@QEAAXMMMEM@Z": "?setAdvancedDeactivationParameters@hknpMotionProperties@@QEAAXMMMEM@Z",
 "?setDeactivationParameters@hknpMotionProperties@f4m_1417bf070@@QEAAXMMW4DeactivationStrategy@12@@Z": "?setDeactivationParameters@hknpMotionProperties@@QEAAXMMW4DeactivationStrategy@1@@Z",
 "?setPreset@hknpMotionProperties@f4m_1417bf070@@QEAAXW4Preset@hknpMotionPropertiesId@2@MM@Z": "?setPreset@hknpMotionProperties@@QEAAXW4Preset@hknpMotionPropertiesId@@MM@Z",
 "?setSolverStabilization@hknpMotionProperties@f4m_1417bf070@@QEAAXW4SolverStabilizationType@12@M@Z": "?setSolverStabilization@hknpMotionProperties@@QEAAXW4SolverStabilizationType@1@M@Z",
 "hkString_memSet": "?memSet@hkString@@YAXPEAXHH@Z"
-},
-"2": {
-"?setAdvancedDeactivationParameters@hknpMotionProperties@f4m_1417bf270@@QEAAXMMMEM@Z": "?setAdvancedDeactivationParameters@hknpMotionProperties@@QEAAXMMMEM@Z",
-"?setDeactivationParameters@hknpMotionProperties@f4m_1417bf270@@QEAAXMMW4DeactivationStrategy@12@@Z": "?setDeactivationParameters@hknpMotionProperties@@QEAAXMMW4DeactivationStrategy@1@@Z",
-"?setSolverStabilization@hknpMotionProperties@f4m_1417bf1a0@@QEAAXW4SolverStabilizationType@12@M@Z": "?setSolverStabilization@hknpMotionProperties@@QEAAXW4SolverStabilizationType@1@M@Z"
 }
 }

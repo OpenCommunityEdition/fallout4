@@ -1,5 +1,11 @@
 {
-"1": {
+"2": {
+"?equals@hkFloatParseUtil@f4m_141943390@@SA_NMM@Z": "?equals@hkFloatParseUtil@@SA_NMM@Z",
+"?equals@hkFloatParseUtil@f4m_141943410@@SA_NNN@Z": "?equals@hkFloatParseUtil@@SA_NNN@Z",
+"?getFloatType@hkFloatParseUtil@f4m_141943390@@SA?AW4Type@12@M@Z": "?getFloatType@hkFloatParseUtil@@SA?AW4Type@1@M@Z",
+"?getFloatType@hkFloatParseUtil@f4m_141943410@@SA?AW4Type@12@N@Z": "?getFloatType@hkFloatParseUtil@@SA?AW4Type@1@N@Z"
+},
+"3": {
 "??4hkStringBuf@f4m_141943500@@QEAAAEAV01@PEBD@Z": "??4hkStringBuf@@QEAAAEAV0@PEBD@Z",
 "??4hkStringBuf@f4m_141943560@@QEAAAEAV01@PEBD@Z": "??4hkStringBuf@@QEAAAEAV0@PEBD@Z",
 "??4hkStringBuf@f4m_1419435f0@@QEAAAEAV01@PEBD@Z": "??4hkStringBuf@@QEAAAEAV0@PEBD@Z",
@@ -30,11 +36,5 @@
 "?s_textLut@f4m_141943560@@3PAPEBDA": "s_textLut",
 "?s_textLut@f4m_1419435f0@@3PAPEBDA": "s_textLut",
 "?s_textLut@f4m_141943680@@3QBQEBDB": "s_textLut"
-},
-"2": {
-"?equals@hkFloatParseUtil@f4m_141943390@@SA_NMM@Z": "?equals@hkFloatParseUtil@@SA_NMM@Z",
-"?equals@hkFloatParseUtil@f4m_141943410@@SA_NNN@Z": "?equals@hkFloatParseUtil@@SA_NNN@Z",
-"?getFloatType@hkFloatParseUtil@f4m_141943390@@SA?AW4Type@12@M@Z": "?getFloatType@hkFloatParseUtil@@SA?AW4Type@1@M@Z",
-"?getFloatType@hkFloatParseUtil@f4m_141943410@@SA?AW4Type@12@N@Z": "?getFloatType@hkFloatParseUtil@@SA?AW4Type@1@N@Z"
 }
 }

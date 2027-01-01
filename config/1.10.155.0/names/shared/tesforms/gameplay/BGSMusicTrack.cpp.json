@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "??0BGSMusicTrack@f4m_1404ba1d0@@QEAA@XZ": "??0BGSMusicTrack@@QEAA@XZ",
 "??_7BGSMusicTrack@f4m_1404ba1d0@@6B@": "??_7BGSMusicTrack@@6B@",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
@@ -10,7 +10,6 @@
 "?BGSMusicTrack_dtor@f4m_1404ba1f0@@YAXPEAUObject@1@@Z": "??1BGSMusicTrack@@UEAA@XZ",
 "?BGSMusicTrack_dtor@f4m_1404ba5e0@@YAXPEAX@Z": "??1BGSMusicTrack@@UEAA@XZ",
 "?BGSMusicTrack_scalar_deleting_destructor@f4m_1404ba5e0@@YAPEAXPEAXI@Z": "??_EBGSMusicTrack@@UEAAPEAXI@Z",
-"?BSIMusicTrack_TestCanPlay@f4m_1404ba690@@YA_NPEBVBSIMusicTrack@1@@Z": "?TestCanPlay@BSIMusicTrack@@MEBA_NXZ",
 "?BSIMusicTrack_scalar_deleting_destructor@f4m_1404ba640@@YAPEAXPEAUPolymorphicObject@1@I@Z": "??_EBSIMusicTrack@@UEAAPEAXI@Z",
 "?BSResource_EntryDBBase_ForceLoadEntry@f4m_1404ba150@@YAXPEAUDispatchSink@1@PEAURecord@1@@Z": "?ForceLoadEntry@?$EntryDBBase@U?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@BSResource@@IEAAXPEAV?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@2@@Z",
 "?BSResource_EntryDBBase_ForceLoadEntry_2@f4m_1404ba500@@YAXPEAUDispatchSink@1@PEAURecord@1@@Z": "?ForceLoadEntry@?$EntryDBBase@U?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@BSResource@@IEAAXPEAV?$Entry@PEAVBSAnimationDBData@@UCArgs@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@2@@Z",

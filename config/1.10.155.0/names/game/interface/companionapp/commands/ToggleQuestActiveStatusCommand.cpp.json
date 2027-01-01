@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?DAT_142d12b80@f4m_1409fb6f0@@3PAPEAXA": "??_7ToggleQuestActiveStatusCommand@@6B@",
 "?DAT_1438cc980@f4m_1409fb790@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",

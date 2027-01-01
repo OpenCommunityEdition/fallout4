@@ -1,5 +1,10 @@
 {
-"1": {
+"2": {
+"??1hkbEventRangeDataArray@f4m_141de2d10@@UEAA@XZ": "??1hkbEventRangeDataArray@@UEAA@XZ",
+"??_7hkBaseObject@f4m_141de2d10@@6B@": "??_7hkBaseObject@@6B@",
+"?hkContainerHeapAllocator_s_alloc@f4m_141de2d10@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
+},
+"3": {
 "??$destruct@UhkbEventRangeData@f4m_141de2ae0@@@hkArrayUtil@f4m_141de2ae0@@SAXPEAUhkbEventRangeData@1@HU?$TraitBool@$0A@@hkTrait@1@@Z": "??$destruct@UhkbEventRangeData@@@hkArrayUtil@@SAXPEAUhkbEventRangeData@@HU?$TraitBool@$0A@@hkTrait@@@Z",
 "??0hkbEventsFromRangeModifier@f4m_141de2ac0@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkbEventsFromRangeModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "??1?$hkArray@UElem_141de2bc0@f4m_141de2bc0@@VhkContainerHeapAllocator@2@@f4m_141de2bc0@@QEAA@XZ": "??1?$hkArray@UhkbEventRangeData@@UhkContainerHeapAllocator@@@@QEAA@XZ",
@@ -63,10 +68,5 @@
 "?init_hkbEventsFromRangeModifierTypeInfo@f4m_142afbf00@@YAXXZ": "`dynamic initializer for 'hkbEventsFromRangeModifierTypeInfo''",
 "?target_141de29e0@f4m_141de29e0@@YAXPEAUhkbClipTrigger_141de29e0@1@@Z": "cleanupLoadedObjecthkbEventRangeData",
 "?target_141de2ca0@f4m_141de2ca0@@YAXPEAUhkbClipTrigger_141de2ca0@1@@Z": "??1hkbEventRangeData@@QEAA@XZ"
-},
-"2": {
-"??1hkbEventRangeDataArray@f4m_141de2d10@@UEAA@XZ": "??1hkbEventRangeDataArray@@UEAA@XZ",
-"??_7hkBaseObject@f4m_141de2d10@@6B@": "??_7hkBaseObject@@6B@",
-"?hkContainerHeapAllocator_s_alloc@f4m_141de2d10@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
 }
 }

@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?BSSkyShaderMacros_GetPixelShaderID@f4m_1428defa0@@YAHH@Z": "?GetPixelShaderID@BSSkyShaderMacros@@YAII@Z",
 "?BSSkyShaderMacros_GetShaderVersion@f4m_1428defb0@@YAHPEAX@Z": "?GetShaderVersion@BSSkyShaderMacros@@YAIXZ",
 "?BSSkyShaderMacros_GetVertexShaderID@f4m_1428def90@@YAHH@Z": "?GetVertexShaderID@BSSkyShaderMacros@@YAII@Z"

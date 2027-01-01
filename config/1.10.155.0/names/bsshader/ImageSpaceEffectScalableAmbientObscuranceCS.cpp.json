@@ -1,5 +1,23 @@
 {
-"1": {
+"2": {
+"?AcquireRenderTargets@ImageSpaceEffect@f4m_14286c600@@QEAAXXZ": "?AcquireRenderTargets@ImageSpaceEffect@@QEAAXXZ",
+"?ApplyEffectTextures@ImageSpaceEffect@f4m_14286c600@@QEAAXH@Z": "?ApplyEffectTextures@ImageSpaceEffect@@QEAAXH@Z",
+"?BSGraphics_RenderTargetManager_GetPlatformTargetFromRenderTarget@f4m_14286c600@@YAIPEAVRenderTargetManager@BSGraphics@1@H@Z": "?GetPlatformTargetFromRenderTarget@RenderTargetManager@BSGraphics@@QEAAIH@Z",
+"?BSGraphics_gRenderTargetManager@f4m_14286c600@@3VRenderTargetManager@BSGraphics@1@A": "?gRenderTargetManager@BSGraphics@@3VRenderTargetManager@1@A",
+"?DAT_143850cb8@f4m_14286c600@@3MA": "?gRenderTargetManager@BSGraphics@@3VRenderTargetManager@1@A+0xf88",
+"?DAT_143850cbc@f4m_14286c600@@3MA": "?gRenderTargetManager@BSGraphics@@3VRenderTargetManager@1@A+0xf8c",
+"?DAT_1461e0958@f4m_14286c600@@3PEAUID3D11Device@1@EA": "?gRenderer@BSGraphics@@3VRenderer@1@A+0x58",
+"?DAT_1461e1390@f4m_14286c600@@3PAURenderTargetView@1@A": "?gRenderer@BSGraphics@@3VRenderer@1@A+0xa90",
+"?DAT_1461e2ec8@f4m_14286c600@@3_NA": "?gRenderer@BSGraphics@@3VRenderer@1@A+0x25c8",
+"?GetSAOZMipCount@BSShaderRenderTargets@f4m_14286c600@@YAIXZ": "?GetSAOZMipCount@BSShaderRenderTargets@@YAIXZ",
+"?ImageSpaceEffectScalableAmbientObscuranceCS_UseAsync@f4m_14286c600@@3_NA": "?UseAsync@ImageSpaceEffectScalableAmbientObscuranceCS@@0_NA",
+"?ImageSpaceTexture_GetRenderTarget@f4m_14286c600@@YAHPEBVImageSpaceTexture@1@@Z": "?GetRenderTarget@ImageSpaceTexture@@QEBAHXZ",
+"?ReleaseRenderTargets@ImageSpaceEffect@f4m_14286c600@@QEAAXXZ": "?ReleaseRenderTargets@ImageSpaceEffect@@QEAAXXZ",
+"?Render@ImageSpaceEffectScalableAmbientObscuranceCS@f4m_14286c600@@UEAAXPEAVBSTriShape@2@PEAVImageSpaceEffectParam@2@@Z": "?Render@ImageSpaceEffectScalableAmbientObscuranceCS@@UEAAXPEAVBSTriShape@@PEAVImageSpaceEffectParam@@@Z",
+"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
+"?etMemContextS@f4m_14286c600@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+},
+"3": {
 "??0ImageSpaceEffect@f4m_14286b020@@QEAA@XZ": "??0ImageSpaceEffect@@QEAA@XZ",
 "??0ImageSpaceEffectScalableAmbientObscuranceCS@f4m_14286b020@@QEAA@XZ": "??0ImageSpaceEffectScalableAmbientObscuranceCS@@QEAA@XZ",
 "??1ImageSpaceEffectScalableAmbientObscuranceCS@f4m_14286b0f0@@UEAA@XZ": "??1ImageSpaceEffectScalableAmbientObscuranceCS@@UEAA@XZ",
@@ -86,27 +104,5 @@
 "?maxEffect@f4m_14286c140@@3QBIB": "maxEffect",
 "ImageSpaceEffect_EffectDesc_ctor": "??0EffectDesc@ImageSpaceEffect@@QEAA@XZ",
 "__ImageBase": "_sub_140000000"
-},
-"2": {
-"??__EbUseAsyncComputeAO@f4m_142b4d190@@YAXXZ": "`dynamic initializer for 'bUseAsyncComputeAO''",
-"??__FbUseAsyncComputeAO@f4m_142c0a3e0@@YAXXZ": "`dynamic atexit destructor for 'bUseAsyncComputeAO''",
-"?AcquireRenderTargets@ImageSpaceEffect@f4m_14286c600@@QEAAXXZ": "?AcquireRenderTargets@ImageSpaceEffect@@QEAAXXZ",
-"?ApplyEffectTextures@ImageSpaceEffect@f4m_14286c600@@QEAAXH@Z": "?ApplyEffectTextures@ImageSpaceEffect@@QEAAXH@Z",
-"?BSGraphics_RenderTargetManager_GetPlatformTargetFromRenderTarget@f4m_14286c600@@YAIPEAVRenderTargetManager@BSGraphics@1@H@Z": "?GetPlatformTargetFromRenderTarget@RenderTargetManager@BSGraphics@@QEAAIH@Z",
-"?BSGraphics_gRenderTargetManager@f4m_14286c600@@3VRenderTargetManager@BSGraphics@1@A": "?gRenderTargetManager@BSGraphics@@3VRenderTargetManager@1@A",
-"?DAT_143850cb8@f4m_14286c600@@3MA": "?gRenderTargetManager@BSGraphics@@3VRenderTargetManager@1@A+0xf88",
-"?DAT_143850cbc@f4m_14286c600@@3MA": "?gRenderTargetManager@BSGraphics@@3VRenderTargetManager@1@A+0xf8c",
-"?DAT_1461e0958@f4m_14286c600@@3PEAUID3D11Device@1@EA": "?gRenderer@BSGraphics@@3VRenderer@1@A+0x58",
-"?DAT_1461e1390@f4m_14286c600@@3PAURenderTargetView@1@A": "?gRenderer@BSGraphics@@3VRenderer@1@A+0xa90",
-"?DAT_1461e2ec8@f4m_14286c600@@3_NA": "?gRenderer@BSGraphics@@3VRenderer@1@A+0x25c8",
-"?GetSAOZMipCount@BSShaderRenderTargets@f4m_14286c600@@YAIXZ": "?GetSAOZMipCount@BSShaderRenderTargets@@YAIXZ",
-"?ImageSpaceEffectScalableAmbientObscuranceCS_UseAsync@f4m_14286c600@@3_NA": "?UseAsync@ImageSpaceEffectScalableAmbientObscuranceCS@@0_NA",
-"?ImageSpaceTexture_GetRenderTarget@f4m_14286c600@@YAHPEBVImageSpaceTexture@1@@Z": "?GetRenderTarget@ImageSpaceTexture@@QEBAHXZ",
-"?ReleaseRenderTargets@ImageSpaceEffect@f4m_14286c600@@QEAAXXZ": "?ReleaseRenderTargets@ImageSpaceEffect@@QEAAXXZ",
-"?Render@ImageSpaceEffectScalableAmbientObscuranceCS@f4m_14286c600@@UEAAXPEAVBSTriShape@2@PEAVImageSpaceEffectParam@2@@Z": "?Render@ImageSpaceEffectScalableAmbientObscuranceCS@@UEAAXPEAVBSTriShape@@PEAVImageSpaceEffectParam@@@Z",
-"?bUseAsyncComputeAO@f4m_142b4d190@@3V?$SettingT@VINISettingCollection@@@@A": "?bUseAsyncComputeAO@@3V?$SettingT@VINISettingCollection@@@@A",
-"?bUseAsyncComputeAO@f4m_142c0a3e0@@3V?$SettingT@VINISettingCollection@@@@A": "?bUseAsyncComputeAO@@3V?$SettingT@VINISettingCollection@@@@A",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?etMemContextS@f4m_14286c600@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 }
 }

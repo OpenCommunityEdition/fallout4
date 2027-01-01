@@ -1,5 +1,8 @@
 {
-"1": {
+"2": {
+"?NiFloatInterpolator_ms_RTTI@@3EA": "?ms_RTTI@NiFloatInterpolator@@2VNiRTTI@@B"
+},
+"3": {
 "??0FloatInterpolator_FUN_141c1df30@f4m_141c56470@@QEAA@M@Z": "??0NiFloatInterpolator@@QEAA@M@Z",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?DAT_142e258a8@f4m_141c565e0@@3QBQEBXB": "??_7NiFloatInterpController@@6B@",
@@ -40,8 +43,5 @@
 "?NiTimeController_dtor@f4m_141c56620@@YAXPEAVNiInterpController@1@@Z": "??1NiTimeController@@UEAA@XZ",
 "?ScalarDeletingDestructor@f4m_141c56620@@YAPEAXPEAUNiFloatInterpControllerDtorView@1@I@Z": "??_ENiFloatInterpController@@UEAAPEAXI@Z",
 "?init_ms_RTTI@f4m_142af2350@@YAXXZ": "`dynamic initializer for 'NiFloatInterpController::ms_RTTI''"
-},
-"2": {
-"?NiFloatInterpolator_ms_RTTI@@3EA": "?ms_RTTI@NiFloatInterpolator@@2VNiRTTI@@B"
 }
 }

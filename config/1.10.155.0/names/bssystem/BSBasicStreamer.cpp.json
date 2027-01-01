@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?BSStreamer_ScrapAllocator_Allocate@ScrapBuffer@f4m_141b47f50@@QEAAXXZ": "?Allocate@ScrapAllocator@BSStreamer@@IEAAXXZ",
 "?DAT_1438cc980@f4m_141b47f50@@3UMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_141b47f50@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",

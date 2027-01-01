@@ -186,19 +186,3 @@ void ImageSpaceEffectScalableAmbientObscuranceCS::Render(
   previousDynamicHeightRatio = DAT_143850cbc;
 }
 }   // namespace f4m_14286c600
-
-// @f4 0x142b4d180
-// `dynamic initializer for 'bUseAsyncComputeAO''   imagespaceeffectscalableambientobscurancecs.cpp:46
-namespace f4m_142b4d190 {
-// src: PC_PDB_2019 0x142b4d190: bUseAsyncComputeAO. One definition, two functions: its dynamic initializer 0x142b4d190 and its atexit
-// destructor 0x142c0a3e0.
-SettingT<INISettingCollection> bUseAsyncComputeAO("bUseAsyncComputeAO:Display", false);
-}   // namespace f4m_142b4d190
-
-// @f4 0x142c0a3d0
-// `dynamic atexit destructor for 'bUseAsyncComputeAO''
-namespace f4m_142c0a3e0 {
-// src: PC_PDB_2019 0x142b4d190: bUseAsyncComputeAO. One definition, two functions: its dynamic initializer 0x142b4d190 and its atexit
-// destructor 0x142c0a3e0.
-SettingT<INISettingCollection> bUseAsyncComputeAO("bUseAsyncComputeAO:Display", false);
-}   // namespace f4m_142c0a3e0

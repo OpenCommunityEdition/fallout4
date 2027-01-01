@@ -1933,19 +1933,3 @@ bool BSResource::Streamer<BSResource::HkxHandle, 1024>::Request(Entry<BSAnimatio
     return bResult;
 }
 }   // namespace f4m_1414ad9e0
-
-// @f4 0x142adfa80
-// `dynamic initializer for 'sHkxDBNameContextPrefixS''   bshkbhkxdb.cpp:37
-namespace f4m_142adfa90 {
-// src: PC_PDB_2019 0x142adfa90: sHkxDBNameContextPrefixS. One definition, two functions: its dynamic initializer 0x142adfa90 and its atexit
-// destructor 0x142bfbf70.
-SettingT<INISettingCollection> sHkxDBNameContextPrefixS("sHkxDBNameContextPrefix:Animation", "meshes\\");
-}   // namespace f4m_142adfa90
-
-// @f4 0x142bfbf60
-// `dynamic atexit destructor for 'sHkxDBNameContextPrefixS''
-namespace f4m_142bfbf70 {
-// src: PC_PDB_2019 0x142adfa90: sHkxDBNameContextPrefixS. One definition, two functions: its dynamic initializer 0x142adfa90 and its atexit
-// destructor 0x142bfbf70.
-SettingT<INISettingCollection> sHkxDBNameContextPrefixS("sHkxDBNameContextPrefix:Animation", "meshes\\");
-}   // namespace f4m_142bfbf70

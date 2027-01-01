@@ -1,0 +1,68 @@
+#include "f4_common.h"
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
+#include <new>
+
+// @f4 0x141fd2ad0
+// hkbManualSelectorTransitionEffect::createInternalState   hkbmanualselectortransitioneffectinternalstate.cpp:16
+namespace f4m_141fd2ae0 {
+// src: PC_PDB_2019 0x141fd2ae0 hkbManualSelectorTransitionEffectInternalState allocation helper (heap blockAlloc + placement construct)
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+class hkMemoryAllocator {
+public:
+  virtual void v0();
+  virtual void* blockAlloc(int numBytes);
+};
+class hkbManualSelectorTransitionEffectInternalState {
+public:
+  virtual ~hkbManualSelectorTransitionEffectInternalState();
+  unsigned int m_memSizeAndRefCount;
+  hkbManualSelectorTransitionEffectInternalState() : m_memSizeAndRefCount(0xffff0001) {}
+};
+hkbManualSelectorTransitionEffectInternalState* hkbManualSelectorTransitionEffect_createInternalState()
+{
+  char* tls = (char*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+  hkMemoryAllocator* heap = *(hkMemoryAllocator**)(tls + 0x58);
+  void* p = heap->blockAlloc(0x18);
+  hkbManualSelectorTransitionEffectInternalState* r = 0;
+  if (p) r = new (p) hkbManualSelectorTransitionEffectInternalState();
+  return r;
+}
+}   // namespace f4m_141fd2ae0
+
+// @f4 0x141fd2b20
+// hkbManualSelectorTransitionEffect::getInternalState   hkbmanualselectortransitioneffectinternalstate.cpp:21
+namespace f4m_141fd2b30 {
+// src: REASONED 0x141fd2b30
+//
+// Copies one byte of the source object's state out into the caller's record.
+// Neither layout is modelled here, so the two bytes are reached by their offsets.
+
+void hkbManualSelectorTransitionEffect_getInternalState(void* apSource, void* apDest)
+{
+	unsigned char uValue = *(unsigned char*)((char*)apSource + 0xc8);
+	*(unsigned char*)((char*)apDest + 0x10) = uValue;
+}
+}   // namespace f4m_141fd2b30
+
+// @f4 0x141fd2b40
+// hkbManualSelectorTransitionEffect::setInternalState   hkbmanualselectortransitioneffectinternalstate.cpp:28
+namespace f4m_141fd2b50 {
+struct Source_141fd2b50
+{
+    uint8_t unk00[0x10];
+    uint8_t value;      
+};
+
+struct Dest_141fd2b50
+{
+    uint8_t unk00[0xc8];
+    uint8_t value;      
+};
+
+void hkbManualSelectorTransitionEffect_setInternalState(Dest_141fd2b50* dest, Source_141fd2b50* source)
+{
+    dest->value = source->value;
+}
+}   // namespace f4m_141fd2b50

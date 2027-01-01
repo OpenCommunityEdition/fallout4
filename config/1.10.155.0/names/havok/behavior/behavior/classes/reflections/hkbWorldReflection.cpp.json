@@ -1,6 +1,5 @@
 {
-"1": {
-"??2hkbWorldEnums@f4m_141dea420@@SAPEAX_KPEAX@Z": "??2hkbWorldEnums@@SAPEAX_KPEAX@Z",
+"2": {
 "?cleanupLoadedObjecthkbWorldEnums_f@f4m_141dea400@@YAXXZ": "cleanupLoadedObjecthkbWorldEnums",
 "?finishLoadedObjecthkbWorldEnums_f@f4m_141dea3f0@@YAXXZ": "finishLoadedObjecthkbWorldEnums",
 "?hkClass_ctor@f4m_142b02310@@YAXPEAXPEBD0H0H0H0H00II@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
@@ -8,5 +7,8 @@
 "?hkbWorldEnumsEnums@f4m_142b02310@@3PADA": "hkbWorldEnumsEnums",
 "?hkbWorldEnums_ctor@Obj_141dea410@f4m_141dea410@@QEAAPEAXXZ": "??0hkbWorldEnums@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?init_hkbWorldEnumsClass@f4m_142b02310@@YAXXZ": "`dynamic initializer for 'hkbWorldEnumsClass''"
+},
+"3": {
+"??2hkbWorldEnums@f4m_141dea420@@SAPEAX_KPEAX@Z": "??2hkbWorldEnums@@SAPEAX_KPEAX@Z"
 }
 }

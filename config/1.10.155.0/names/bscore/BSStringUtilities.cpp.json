@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?BSStringUtilities_IsWhitespace@f4m_141b13b50@@YA_ND@Z": "?IsWhitespace@BSStringUtilities@@YA_ND@Z",
 "?BSStringUtilities_IsWhitespaceString@f4m_141b13b80@@YA_NPEBD@Z": "?IsWhitespaceString@BSStringUtilities@@YA_NPEBD@Z",
 "?BSStringUtilities_Rstrip@f4m_141b13c20@@YAPEADPEAD@Z": "?Rstrip@BSStringUtilities@@YAPEADPEAD@Z",

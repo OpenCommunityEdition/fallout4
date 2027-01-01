@@ -1,5 +1,5 @@
 {
-"1": {
+"3": {
 "?png_get_current_pass_number_f@f4m_14247ebf0@@YAEPEAUObject@1@@Z": "png_get_current_pass_number",
 "?png_get_current_row_number_f@f4m_14247ebe0@@YAIPEBUHeader@1@@Z": "png_get_current_row_number",
 "?png_get_user_transform_ptr_f@f4m_14247ebd0@@YAPEAUDisplayResource@1@PEBUDisplayState@1@@Z": "png_get_user_transform_ptr",

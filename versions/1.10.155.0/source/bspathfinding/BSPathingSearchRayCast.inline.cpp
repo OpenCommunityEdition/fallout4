@@ -1,0 +1,35 @@
+// The inline functions and templates of headers that the original's compiler wrote out for BSPathingSearchRayCast.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#include "bscore/bstarray.h"
+#include "bscore/bstsmallarray.h"
+#include "bspathfinding/bsnavmeshhandles.h"
+#include "bspathfinding/bspathingnode.h"
+#include "bspathfinding/movementmessagejump.h"
+#include "bssystem/bstsmartpointer.h"
+
+template BSTArray<BSPathingNode, BSTSmallArrayHeapAllocator<576>>::BSTArray<BSPathingNode, BSTSmallArrayHeapAllocator<576>>();
+template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<576>>::BSTArrayAllocatorFunctor(BSTSmallArrayHeapAllocator<576> *);
+template BSTSmallArray<BSPathingNode, 8>::BSTSmallArray<BSPathingNode, 8>();
+template BSTSmallArrayHeapAllocator<576>::BSTSmallArrayHeapAllocator<576>();
+template BSTArray<BSPathingNode, BSTSmallArrayHeapAllocator<576>>::~BSTArray<BSPathingNode, BSTSmallArrayHeapAllocator<576>>();
+template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<576>>::~BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<576>>();
+template BSNavmeshEdgeLocation const & BSTArray<BSNavmeshEdgeLocation, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template MovementMessageJump * BSTSmartPointerIntrusiveRefCount<MovementMessageJump>::Acquire(MovementMessageJump *);
+template unsigned int BSTArray<BSPathingNode, BSTSmallArrayHeapAllocator<576>>::AddUninitialized();
+template bool BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<576>>::Allocate(unsigned int, unsigned int) const;
+template bool BSTSmallArrayHeapAllocator<576>::Allocate(unsigned int, unsigned int);
+template void BSTArray<BSPathingNode, BSTSmallArrayHeapAllocator<576>>::Clear(bool);
+template void BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<576>>::Deallocate() const;
+template void BSTSmallArrayHeapAllocator<576>::Deallocate();
+template void BSTArray<BSPathingNode, BSTSmallArrayHeapAllocator<576>>::DestructItems(unsigned int, unsigned int);
+template BSNavmeshEdgeLocation & BSTArray<BSNavmeshEdgeLocation, BSTArrayHeapAllocator>::GetFirst();
+template void BSTArray<BSNavmeshEdgeLocation, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
+template unsigned int BSTSmallArrayHeapAllocator<576>::QAllocSize() const;
+template void * BSTSmallArrayHeapAllocator<576>::QBuffer();
+template void const * BSTSmallArrayHeapAllocator<576>::QBuffer() const;
+template bool BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<576>>::Reallocate(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int) const;
+template bool BSTSmallArrayHeapAllocator<576>::Reallocate(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
+template void BSTArray<BSNavmeshEdgeLocation, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
+template void BSTArray<BSPathingNode, BSTSmallArrayHeapAllocator<576>>::Swap(unsigned int, unsigned int);
+template BSTArrayConstIterator<BSPathingNode> BSTArray<BSPathingNode, BSTSmallArrayHeapAllocator<576>>::begin() const;
+template BSTArrayConstIterator<BSPathingNode> BSTArray<BSPathingNode, BSTSmallArrayHeapAllocator<576>>::end() const;

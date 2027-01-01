@@ -593,19 +593,3 @@ void Clouds::SetBaseTexturesFromWeather(const TESWeather& arWeather) {
     }
 }
 }   // namespace f4m_140646710
-
-// @f4 0x1429da290
-// `dynamic initializer for 'fWeatherCloudSpeedMax''   clouds.cpp:35
-namespace f4m_1429da2a0 {
-// src: PC_PDB_2019 0x1429da2a0: fWeatherCloudSpeedMax. One definition, two functions: its dynamic initializer 0x1429da2a0 and its atexit
-// destructor 0x142b70910.
-SettingT<GameSettingCollection> fWeatherCloudSpeedMax("fWeatherCloudSpeedMax", 0.1f);
-}   // namespace f4m_1429da2a0
-
-// @f4 0x142b70900
-// `dynamic atexit destructor for 'fWeatherCloudSpeedMax''
-namespace f4m_142b70910 {
-// src: PC_PDB_2019 0x1429da2a0: fWeatherCloudSpeedMax. One definition, two functions: its dynamic initializer 0x1429da2a0 and its atexit
-// destructor 0x142b70910.
-SettingT<GameSettingCollection> fWeatherCloudSpeedMax("fWeatherCloudSpeedMax", 0.1f);
-}   // namespace f4m_142b70910

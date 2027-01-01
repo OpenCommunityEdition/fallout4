@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "??0hknpMotionCinfo_ctor@f4m_141a6a730@@QEAA@XZ": "??0hknpMotionCinfo@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?cleanupLoadedObjecthknpMotionCinfo_f@f4m_141a6a720@@YAXXZ": "cleanupLoadedObjecthknpMotionCinfo",
 "?finishLoadedObjecthknpMotionCinfo_f@f4m_141a6a710@@YAXXZ": "finishLoadedObjecthknpMotionCinfo",
@@ -7,7 +7,9 @@
 "?hknpMotionCinfoClass_Members@f4m_142ae8500@@3PAEA": "hknpMotionCinfoClass_Members",
 "?hknpMotionCinfoClass_f@f4m_142ae8500@@3PAEA": "?hknpMotionCinfoClass@@3VhkClass@@B",
 "?hknpMotionCinfo_Default@f4m_142ae8500@@3PAEA": "hknpMotionCinfo_Default",
-"?hknpMotionCinfo_op_new@f4m_141a6a740@@YAPEAX_KPEAX@Z": "??2hknpMotionCinfo@@SAPEAX_KPEAX@Z",
 "?init_hknpMotionCinfoClass@f4m_142ae8500@@YAXXZ": "`dynamic initializer for 'hknpMotionCinfoClass''"
+},
+"3": {
+"?hknpMotionCinfo_op_new@f4m_141a6a740@@YAPEAX_KPEAX@Z": "??2hknpMotionCinfo@@SAPEAX_KPEAX@Z"
 }
 }

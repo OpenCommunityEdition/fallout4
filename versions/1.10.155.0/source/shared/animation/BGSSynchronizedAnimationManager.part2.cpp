@@ -4731,27 +4731,3 @@ void BSTObjectArena<BSTTuple<BSFixedString, BGSSynchronizedAnimationManager::Sce
     }
 }
 }   // namespace f4m_140819430
-
-// @f4 0x142a6c6b0
-// `dynamic initializer for 'bDisplayMarkWarningS''   bgssynchronizedanimationmanager.cpp:306
-namespace f4m_142a6c6c0 {
-// src: PC_PDB_2019 0x142a6c6c0: bDisplayMarkWarningS. One definition, two functions: its dynamic initializer 0x142a6c6c0 and its atexit
-// destructor 0x142bc29c0.
-SettingT<INISettingCollection> bDisplayMarkWarningS("bDisplayMarkWarning:Animation", false);
-}   // namespace f4m_142a6c6c0
-
-// @f4 0x142bc29b0
-// `dynamic atexit destructor for 'bDisplayMarkWarningS''
-namespace f4m_142bc29c0 {
-// src: PC_PDB_2019 0x142a6c6c0: bDisplayMarkWarningS. One definition, two functions: its dynamic initializer 0x142a6c6c0 and its atexit
-// destructor 0x142bc29c0.
-SettingT<INISettingCollection> bDisplayMarkWarningS("bDisplayMarkWarning:Animation", false);
-}   // namespace f4m_142bc29c0
-
-// @f4 0x142bc29f0
-// `dynamic atexit destructor for 'fMaxTimeToMarkSecS''
-namespace f4m_142bc2a00 {
-// src: PC_PDB_2019 0x142a6c780: fMaxTimeToMarkSecS. One definition, two functions: its dynamic initializer 0x142a6c780 and its atexit
-// destructor 0x142bc2a00.
-SettingT<INISettingCollection> fMaxTimeToMarkSecS("fMaxTimeToMarkSec:Animation", 3.0f);
-}   // namespace f4m_142bc2a00

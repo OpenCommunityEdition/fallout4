@@ -1,5 +1,5 @@
 {
-"1": {
+"3": {
 "?BGSDefaultObject_ctor@f4m_1429b2f10@@YAXPEAXPEBDE1@Z": "??0BGSDefaultObject@@QEAA@PEBDE0@Z",
 "?BGSDefaultObject_ctor@f4m_1429b2f50@@YAXPEAXPEBDE1@Z": "??0BGSDefaultObject@@QEAA@PEBDE0@Z",
 "?BGSDefaultObject_ctor@f4m_1429b2f90@@YAXPEAXPEBDE1@Z": "??0BGSDefaultObject@@QEAA@PEBDE0@Z",
@@ -68,8 +68,6 @@
 "?BSResource_Streamer_RescheduleEntry@f4m_1401e2830@@YAXPEAX0I@Z": "?RescheduleEntry@?$Streamer@V?$RHandleType@V?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSModelDB@@@2@@BSResource@@$0BAAA@@BSResource@@QEAAXPEAV?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@2@I@Z",
 "?BSResource_Streamer_RescheduleEntry_2@f4m_1401e2d60@@YAXPEAX0I@Z": "?RescheduleEntry@?$Streamer@V?$RHandleType@V?$Entry@PEAVBSAnimationDBData@@UCArgs@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@2@@BSResource@@$0EAA@@BSResource@@QEAAXPEAV?$Entry@PEAVBSAnimationDBData@@UCArgs@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@2@I@Z",
 "?BSResource_Streamer_RescheduleEntry_3@f4m_1401e2de0@@YAXPEAX0I@Z": "?RescheduleEntry@?$Streamer@V?$RHandleType@V?$Entry@PEAUCpuBuffer@BSStaticTriShapeDB@@UCArgs@?$EntryDBTraits@UDBTraits@BSStaticTriShapeDB@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@2@@BSResource@@$0EAAA@@BSResource@@QEAAXPEAV?$Entry@PEAUCpuBuffer@BSStaticTriShapeDB@@UCArgs@?$EntryDBTraits@UDBTraits@BSStaticTriShapeDB@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@BSResource@@@2@I@Z",
-"?DAT_142c494e8@f4m_1429b3250@@3MA": "__real@41700000",
-"?DAT_142c4a918@f4m_142b5b220@@3QBEB": "??_7?$SettingT@VGameSettingCollection@@@@6B@",
 "?DAT_142c60920@f4m_1429b2fd0@@3PAEA": "??_C@_0DD@DNOMCDAM@Rate?5at?5which?5the?5power?5armor?5ba@",
 "?DAT_1438ccfd0@f4m_1401e2d60@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@XZ@4PEAV34@EA",
 "?DAT_1438ccfd0@f4m_1401e2e70@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@XZ@4PEAV34@EA",
@@ -109,13 +107,9 @@
 "?DAT_1458dee98@f4m_1401e2cf0@@3PEAVTESForm@1@EA": "?InteriorSoundCategorySnapshot@PowerArmor@@3VBGSDefaultObject@@A+0x20",
 "?DAT_1458deed0@f4m_1401e2d10@@3PEAVTESForm@1@EA": "?FusionCoreLaunchPerkDO_SC@PowerArmor@@3VBGSDefaultObject@@A+0x20",
 "?DAT_1458def08@f4m_1401e2d30@@3PEAVTESForm@1@EA": "?FusionCoreLaunchWeaponDO_SC@PowerArmor@@3VBGSDefaultObject@@A+0x20",
-"?DEG_15_f@f4m_1429b3250@@3MA": "DEG_15",
 "?DEG_15_f@f4m_1429b36e0@@3MA": "DEG_15",
-"?DEG_1_f@f4m_1429b3250@@3MA": "DEG_1",
-"?DEG_1_f@f4m_1429b3270@@3MA": "DEG_1",
 "?DEG_1_f@f4m_1429b3700@@3MA": "DEG_1",
 "?DEG_1_f@f4m_1429b3720@@3MA": "DEG_1",
-"?DEG_TO_RAD@f4m_1429b3270@@3MA": "DEG_TO_RAD",
 "?EmptyIdentifierSC_f@f4m_1429b3350@@3PAEA": "EmptyIdentifierSC",
 "?GetBatteryDamageRateValue@PowerArmor@f4m_1401e2c90@@YAPEAVActorValueInfo@2@XZ": "?GetBatteryDamageRateValue@PowerArmor@@YAPEAVActorValueInfo@@XZ",
 "?GetCombatStyle@PowerArmor@f4m_1401e2cb0@@YAPEAVTESCombatStyle@2@XZ": "?GetCombatStyle@PowerArmor@@YAPEAVTESCombatStyle@@XZ",
@@ -270,8 +264,6 @@
 "?PowerArmor_destroy_PreventCoreStealingKeywordDO_SC@f4m_142b5b200@@YAXXZ": "PowerArmor::`dynamic atexit destructor for 'PreventCoreStealingKeywordDO_SC''",
 "?PowerArmor_destroy_PreventExitTriggerKeywordDO_SC@f4m_1429b36a0@@YAXXZ": "PowerArmor::`dynamic atexit destructor for 'PreventExitTriggerKeywordDO_SC''",
 "?PowerArmor_destroy_PreventExitTriggerKeywordDO_SC@f4m_142b5b210@@YAXXZ": "PowerArmor::`dynamic atexit destructor for 'PreventExitTriggerKeywordDO_SC''",
-"?PowerArmor_destroy_fWorkbenchMaxPowerArmorDistance@f4m_142b5b220@@YAXXZ": "PowerArmor::`dynamic atexit destructor for 'fWorkbenchMaxPowerArmorDistance''",
-"?PowerArmor_fWorkbenchMaxPowerArmorDistance@f4m_142b5b220@@3USetting@1@A": "?fWorkbenchMaxPowerArmorDistance@PowerArmor@@3V?$SettingT@VGameSettingCollection@@@@A",
 "?PowerArmor_init_ArmorKeywordDO_SC@f4m_1429b2f10@@YAXXZ": "PowerArmor::`dynamic initializer for 'ArmorKeywordDO_SC''",
 "?PowerArmor_init_BatteryAutoLoadSoundDO_SC@f4m_1429b2f50@@YAXXZ": "PowerArmor::`dynamic initializer for 'BatteryAutoLoadSoundDO_SC''",
 "?PowerArmor_init_BatteryCritcalSoundDO_SC@f4m_1429b2f90@@YAXXZ": "PowerArmor::`dynamic initializer for 'BatteryCritcalSoundDO_SC''",
@@ -302,9 +294,6 @@
 "?PowerArmor_init_PreventArmorDamage_SC@f4m_1429b3620@@YAXXZ": "PowerArmor::`dynamic initializer for 'PreventArmorDamage_SC''",
 "?PowerArmor_init_PreventCoreStealingKeywordDO_SC@f4m_1429b3660@@YAXXZ": "PowerArmor::`dynamic initializer for 'PreventCoreStealingKeywordDO_SC''",
 "?PowerArmor_init_PreventExitTriggerKeywordDO_SC@f4m_1429b36a0@@YAXXZ": "PowerArmor::`dynamic initializer for 'PreventExitTriggerKeywordDO_SC''",
-"?SettingT_InitCollection@f4m_142b5b220@@YAXXZ": "?InitCollection@?$SettingT@VGameSettingCollection@@@@KAXXZ",
-"?SettingT_pCollection@f4m_142b5b220@@3PEAUSettingCollection@1@EA": "?pCollection@?$SettingT@VGameSettingCollection@@@@1PEAVGameSettingCollection@@EA",
-"?Setting_dtor@f4m_142b5b220@@YAXPEAUSetting@1@@Z": "??1Setting@@UEAA@XZ",
 "?SubgraphDataUtils_init_EmptyIdentifierSC@f4m_1429b3350@@YAXXZ": "SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''",
 "?SubgraphIdentifier_ctor@f4m_1429b3350@@YAXPEAXH@Z": "??0SubgraphIdentifier@@QEAA@_K@Z",
 "?atexit_f@f4m_1429b2ee0@@YAPEAXPEAX@Z": "atexit",
@@ -349,8 +338,6 @@
 "?fMaxAngleToConsiderForwardC_f@f4m_1429b36e0@@3MA": "fMaxAngleToConsiderForwardC",
 "?fSmallAngleS_f@f4m_1429b3700@@3MA": "fSmallAngleS",
 "?fSmallAngleSpeedS_f@f4m_1429b3720@@3MA": "fSmallAngleSpeedS",
-"?init_DEG_15@f4m_1429b3250@@YAXXZ": "`dynamic initializer for 'DEG_15''",
-"?init_DEG_1@f4m_1429b3270@@YAXXZ": "`dynamic initializer for 'DEG_1''",
 "?init_MaxKeyValue@f4m_1429b2ee0@@YAPEAXXZ": "`dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer * __ptr64,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >,16384>::MaxKeyValue''",
 "?init_MaxKeyValue_2@f4m_1429b2ef0@@YAPEAXXZ": "`dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData * __ptr64,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTraits> >::CArgs>,BSResource::EntryDB<BShkbHkxDB::DBTraits> >,1024>::MaxKeyValue''",
 "?init_MaxKeyValue_3@f4m_1429b2f00@@YAPEAXXZ": "`dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSModelDB::DBTraits> >,4096>::MaxKeyValue''",
@@ -365,14 +352,5 @@
 "?lambda_a6a07223@f4m_1401e2f60@@YA_NPEAPEAX@Z": "<lambda_a6a072232e6352791dd8758927ad599d>::<helper_func_cdecl>",
 "?lambda_a6a07223_op_call@f4m_1401e2f40@@YA_NPEAX0@Z": "<lambda_a6a072232e6352791dd8758927ad599d>::operator()",
 "?lambda_b4f61d57_op_call@f4m_1401e28f0@@YAHPEAUFlagHolder14b5@1@PEAX1@Z": "<lambda_b4f61d57904c0ffecd01dc78c216c0cd>::operator()"
-},
-"2": {
-"?PowerArmor_init_fWorkbenchMaxPowerArmorDistance@f4m_1429b3740@@YAHXZ": "PowerArmor::`dynamic initializer for 'fWorkbenchMaxPowerArmorDistance''",
-"PowerArmor_destroy_fWorkbenchMaxPowerArmorDistance": "PowerArmor::`dynamic atexit destructor for 'fWorkbenchMaxPowerArmorDistance''",
-"PowerArmor_fWorkbenchMaxPowerArmorDistance": "?fWorkbenchMaxPowerArmorDistance@PowerArmor@@3V?$SettingT@VGameSettingCollection@@@@A",
-"SettingT_InitCollection": "?InitCollection@?$SettingT@VGameSettingCollection@@@@KAXXZ",
-"SettingT_pCollection": "?pCollection@?$SettingT@VGameSettingCollection@@@@1PEAVGameSettingCollection@@EA",
-"atexit_f": "atexit",
-"etMemContextS": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 }
 }

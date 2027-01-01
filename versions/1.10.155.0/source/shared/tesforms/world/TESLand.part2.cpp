@@ -2011,22 +2011,6 @@ hknpBSMaterialProperties::~hknpBSMaterialProperties()
 }   // namespace f4m_1403a9ee0
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x1429cb6e0
-// `dynamic initializer for 'bCurrentCellOnly''   tesland.cpp:529
-namespace f4m_1429cb6f0 {
-// src: PC_PDB_2019 0x1429cb6f0: bCurrentCellOnly. One definition, two functions: its dynamic initializer 0x1429cb6f0 and its atexit
-// destructor 0x142b68aa0.
-SettingT<INISettingCollection> bCurrentCellOnly("bCurrentCellOnly:Landscape", false);
-}   // namespace f4m_1429cb6f0
-
-// @f4 0x1429cb740
-// `dynamic initializer for 'bDisableLandTextureLoad''   tesland.cpp:98
-namespace f4m_1429cb750 {
-// src: PC_PDB_2019 0x1429cb750: bDisableLandTextureLoad. One definition, two functions: its dynamic initializer 0x1429cb750 and its atexit
-// destructor 0x142b68ae0.
-SettingT<INISettingCollection> bDisableLandTextureLoad("bDisableLandTextureLoad:Display", false);
-}   // namespace f4m_1429cb750
-
 // @f4 0x1429cb7a0
 // `dynamic initializer for 'bDrawQuadBorders''   tesland.cpp:544
 namespace f4m_1429cb7b0 {
@@ -2154,22 +2138,6 @@ namespace f4m_1429cbdc0 {
 // destructor 0x142b68ee0.
 SettingT<INISettingCollection> iQuadBorderR("iQuadBorderR:Landscape", 0);
 }   // namespace f4m_1429cbdc0
-
-// @f4 0x142b68a90
-// `dynamic atexit destructor for 'bCurrentCellOnly''
-namespace f4m_142b68aa0 {
-// src: PC_PDB_2019 0x1429cb6f0: bCurrentCellOnly. One definition, two functions: its dynamic initializer 0x1429cb6f0 and its atexit
-// destructor 0x142b68aa0.
-SettingT<INISettingCollection> bCurrentCellOnly("bCurrentCellOnly:Landscape", false);
-}   // namespace f4m_142b68aa0
-
-// @f4 0x142b68ad0
-// `dynamic atexit destructor for 'bDisableLandTextureLoad''
-namespace f4m_142b68ae0 {
-// src: PC_PDB_2019 0x1429cb750: bDisableLandTextureLoad. One definition, two functions: its dynamic initializer 0x1429cb750 and its atexit
-// destructor 0x142b68ae0.
-SettingT<INISettingCollection> bDisableLandTextureLoad("bDisableLandTextureLoad:Display", false);
-}   // namespace f4m_142b68ae0
 
 // @f4 0x142b68b10
 // `dynamic atexit destructor for 'bDrawQuadBorders''

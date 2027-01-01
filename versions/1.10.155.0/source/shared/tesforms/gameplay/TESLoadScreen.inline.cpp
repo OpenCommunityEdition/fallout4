@@ -1,0 +1,20 @@
+// The inline functions and templates of headers that the original's compiler wrote out for TESLoadScreen.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#include "shared/fileio/tesfile.h"
+#include "shared/formcomponents/tesform.h"
+#include "shared/formcomponents/tesformdef.h"
+#include "shared/tesforms/gameplay/bgstransform.h"
+#include "shared/tesforms/gameplay/tesloadscreen.h"
+#include "shared/tesforms/objects/tesobjectdef.h"
+
+template bool TESFile::GetChunkDataArray<short>(short *, unsigned int);
+template bool TESForm::InitItemT<BGSTransform>(BGSTransform *&, unsigned int &);
+template ConcreteFormFactory<TESLoadScreen, 84>::ConcreteFormFactory(char const *);
+template ConcreteObjectFormFactory<TESLoadScreen, 84, 26, 4>::ConcreteObjectFormFactory(char const *);
+template ConcreteFormFactory<TESLoadScreen, 84>::~ConcreteFormFactory<TESLoadScreen, 84>();
+template ConcreteObjectFormFactory<TESLoadScreen, 84, 26, 4>::~ConcreteObjectFormFactory<TESLoadScreen, 84, 26, 4>();
+template ENUM_FORM_ID ConcreteFormFactory<TESLoadScreen, 84>::GetFormID() const;
+template char const * ConcreteFormFactory<TESLoadScreen, 84>::GetFormName() const;
+template OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory<TESLoadScreen, 84, 26, 4>::GetObjectCategory() const;
+template char const * ConcreteObjectFormFactory<TESLoadScreen, 84, 26, 4>::GetObjectName() const;
+template OBJECT_TYPE ConcreteObjectFormFactory<TESLoadScreen, 84, 26, 4>::GetObjectType() const;

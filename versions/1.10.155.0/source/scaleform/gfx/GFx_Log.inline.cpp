@@ -1,0 +1,16 @@
+// The inline functions and templates of headers that the original's compiler wrote out for GFx_Log.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#include "scaleform/gfx/gfx_log.h"
+#include "scaleform/kernel/sf_log.h"
+#include "scaleform/kernel/sf_msgformat.h"
+#include "scaleform/kernel/sf_refcount.h"
+#include "scaleform/render/render_matrix2x4.h"
+
+template void Scaleform::MsgFormat::FormatD1<float>(float const &);
+template Scaleform::GFx::LogBase<Scaleform::GFx::LogState>::LogBase<Scaleform::GFx::LogState>();
+template Scaleform::Ptr<Scaleform::Log>::Ptr(Scaleform::Log *);
+template Scaleform::Ptr<Scaleform::GFx::LogState>::Ptr(Scaleform::GFx::LogState &);
+template float const & Scaleform::Render::Matrix2x4<float>::Shx() const;
+template float const & Scaleform::Render::Matrix2x4<float>::Shy() const;
+template float const & Scaleform::Render::Matrix2x4<float>::Sx() const;
+template float const & Scaleform::Render::Matrix2x4<float>::Sy() const;

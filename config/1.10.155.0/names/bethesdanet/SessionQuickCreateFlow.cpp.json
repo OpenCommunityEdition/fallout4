@@ -1,5 +1,30 @@
 {
-"1": {
+"2": {
+"??$New@VSessionQuickCreateRequest_FUN_1426c2910@bnet@f4m_142655650@@V?$CallbackBind@V?$Callback@VSessionAuthResult@bnet@f4m_142655650@@VHttpResponseInfo@23@@bnet@f4m_142655650@@VSessionQuickCreateFlow@23@@23@@bnet@f4m_142655650@@YAPEAVSessionQuickCreateRequest_FUN_1426c2910@01@AEBQEAVSession@01@AEBQEAXAEBIAEBV?$CallbackBind@V?$Callback@VSessionAuthResult@bnet@f4m_142655650@@VHttpResponseInfo@23@@bnet@f4m_142655650@@VSessionQuickCreateFlow@23@@01@@Z": "??0SessionQuickCreateRequest@bnet@@QEAA@AEBVGlobalInfo@1@AEBVAccountQuickCreationInfo@1@W4Platform@1@AEBV?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@1@@Z",
+"??0AuthenticationFlow_FUN_1426be9a0@bnet@f4m_142655650@@QEAA@PEAVSession@12@PEAUCredentials@12@IPEAX22@Z": "??0AuthenticationFlow@bnet@@IEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@W4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
+"??0JobHandle_FUN_1425eede0@bnet@f4m_142655650@@QEAA@$$QEAUOwnedJob@12@@Z": "??$StaticCast@VJob@bnet@@VHttpTransport@2@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@$$QEAV?$UniquePtr@VHttpTransport@bnet@@@2@@Z",
+"??0SessionQuickCreateFlow@bnet@f4m_142655650@@QEAA@PEAVSession@12@PEAUCredentials@12@PEAXI222@Z": "??0SessionQuickCreateFlow@bnet@@QEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@AEBVAccountQuickCreationInfo@1@W4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
+"??0SessionQuickCreateRequest_FUN_1426c2910@bnet@f4m_142655650@@QEAA@PEBVSession@12@PEAXIAEBVSessionCompletionCallback@12@@Z": "??0SessionQuickCreateRequest@bnet@@QEAA@AEBVGlobalInfo@1@AEBVAccountQuickCreationInfo@1@W4Platform@1@AEBV?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@1@@Z",
+"??1AuthenticationFlow_FUN_1426be9a0@bnet@f4m_142655650@@UEAA@XZ": "??0AuthenticationFlow@bnet@@IEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@W4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
+"??2SessionQuickCreateRequest_FUN_1426c2910@bnet@f4m_142655650@@SAPEAX_KPEAX@Z": "??0SessionQuickCreateRequest@bnet@@QEAA@AEBVGlobalInfo@1@AEBVAccountQuickCreationInfo@1@W4Platform@1@AEBV?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@1@@Z",
+"??3SessionQuickCreateRequest_FUN_1426c2910@bnet@f4m_142655650@@SAXPEAX0@Z": "??0SessionQuickCreateRequest@bnet@@QEAA@AEBVGlobalInfo@1@AEBVAccountQuickCreationInfo@1@W4Platform@1@AEBV?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@1@@Z",
+"??_7?$Callback@VSessionAuthResult@bnet@f4m_142655650@@VHttpResponseInfo@23@@bnet@f4m_142655650@@6B@": "??_7?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@bnet@@6B@",
+"??_7?$CallbackBind@V?$Callback@VSessionAuthResult@bnet@f4m_142655650@@VHttpResponseInfo@23@@bnet@f4m_142655650@@VSessionQuickCreateFlow@23@@bnet@f4m_142655650@@6B@": "??_7?$CallbackBind@V?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@bnet@@VSessionQuickCreateFlow@2@@bnet@@6B@",
+"??_7SessionQuickCreateFlow@bnet@f4m_142655650@@6BIJobCollection@12@@": "??_7SessionQuickCreateFlow@bnet@@6BIJobCollection@1@@",
+"??_7SessionQuickCreateFlow@bnet@f4m_142655650@@6BJob@12@@": "??_7SessionQuickCreateFlow@bnet@@6BJob@1@@",
+"?DAT_14305ac18@f4m_142655650@@3PADA": "??_7SessionQuickCreateFlow@bnet@@6B@",
+"?bnet_AuthenticationFlow_OnSessionAuthenticated@SessionQuickCreateFlow@bnet@f4m_142655650@@QEAAXXZ": "?OnSessionAuthenticated@AuthenticationFlow@bnet@@IEAAX_K$$QEAVSessionAuthResult@2@W4BNetError@2@AEBVHttpResponseInfo@2@@Z",
+"?bnet_GetCurrentPlatform@bnet@f4m_142655650@@YAIXZ": "?GetCurrentPlatform@bnet@@YA?AW4Platform@1@XZ",
+"?bnet_GlobalInfo_GetProduct@f4m_142655650@@YAPEAUSessionState@1@PEAVSession@bnet@1@@Z": "?GetProduct@GlobalInfo@bnet@@QEBAAEBVProduct@2@XZ",
+"?bnet_SessionAuthResult_ctor@f4m_142655650@@YAXPEAVSessionAuthResult@bnet@1@@Z": "??0SessionAuthResult@bnet@@QEAA@XZ",
+"?bnet_SessionAuthResult_dtor@f4m_142655650@@YAXPEAX@Z": "??1SessionAuthResult@bnet@@QEAA@XZ",
+"?bnet_TransportFactory_Create@f4m_142655650@@YA?AUOwnedJob@bnet@1@$$QEAU231@UJobOptions@1@@Z": "?Create@TransportFactory@bnet@@SA?AV?$UniquePtr@VHttpTransport@bnet@@@2@$$QEAV?$UniquePtr@VBaseHttpRequest@bnet@@@2@VOnOperationCompleted@2@@Z",
+"?detail_Composite_Push@f4m_142655650@@YAXPEAUIJobCollection@bnet@1@AEBUJobHandle_FUN_1425eede0@31@@Z": "?Push@Composite@_detail@bnet@@MEAAXV?$UniquePtr@VJob@bnet@@@3@@Z",
+"?dtor$0@?0???$New@VSessionQuickCreateRequest_FUN_1426c2910@bnet@f4m_142655650@@V?$CallbackBind@V?$Callback@VSessionAuthResult@bnet@f4m_142655650@@VHttpResponseInfo@23@@bnet@f4m_142655650@@VSessionQuickCreateFlow@23@@23@@bnet@f4m_142655650@@YAPEAVSessionQuickCreateRequest_FUN_1426c2910@01@AEBQEAVSession@01@AEBQEAXAEBIAEBV?$CallbackBind@V?$Callback@VSessionAuthResult@bnet@f4m_142655650@@VHttpResponseInfo@23@@bnet@f4m_142655650@@VSessionQuickCreateFlow@23@@01@@Z@4HA": "??0SessionQuickCreateRequest@bnet@@QEAA@AEBVGlobalInfo@1@AEBVAccountQuickCreationInfo@1@W4Platform@1@AEBV?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@1@@Z",
+"?impl_Memory_s_allocator@f4m_142655650@@3P6APEAX_K@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A",
+"?impl_UniquePtrFactory_Create@f4m_142655650@@YA?AUOwnedJob@bnet@1@PEAVSessionQuickCreateRequest_FUN_1426c2910@31@@Z": "??$Create@VBaseHttpRequest@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VBaseHttpRequest@bnet@@@2@PEAVBaseHttpRequest@2@@Z"
+},
+"3": {
 "??0Obj@bnet_SessionQuickCreateRequest_ctor@f4m_142655370@@QEAA@PEAX0I0@Z": "??0SessionQuickCreateRequest@bnet@@QEAA@AEBVGlobalInfo@1@AEBVAccountQuickCreationInfo@1@W4Platform@1@AEBV?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@1@@Z",
 "??0_1426554f0_CallbackBind@f4m_1426554f0@@QEAA@PEAXPEBU_1426554f0_Pair@1@@Z": "??0?$CallbackBind@V?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@bnet@@VSessionQuickCreateFlow@2@@bnet@@QEAA@AEAVSessionQuickCreateFlow@1@P821@EAAX_K$$QEAVSessionAuthResult@1@W4BNetError@1@AEBVHttpResponseInfo@1@@Z@Z",
 "??0_142655590_CallbackWrapper@f4m_142655590@@QEAA@AEBU01@@Z": "??0?$CallbackBind@V?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@bnet@@VSessionQuickCreateFlow@2@@bnet@@QEAA@AEBV01@@Z",
@@ -66,30 +91,5 @@
 "bnet_Callback_DefaultData": "??$DefaultData@VSessionAuthResult@bnet@@@?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@bnet@@AEAAXXZ",
 "bnet_SessionAuthResult_ctor": "??0SessionAuthResult@bnet@@QEAA@XZ",
 "impl_Memory_s_allocator": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A"
-},
-"2": {
-"??$New@VSessionQuickCreateRequest_FUN_1426c2910@bnet@f4m_142655650@@V?$CallbackBind@V?$Callback@VSessionAuthResult@bnet@f4m_142655650@@VHttpResponseInfo@23@@bnet@f4m_142655650@@VSessionQuickCreateFlow@23@@23@@bnet@f4m_142655650@@YAPEAVSessionQuickCreateRequest_FUN_1426c2910@01@AEBQEAVSession@01@AEBQEAXAEBIAEBV?$CallbackBind@V?$Callback@VSessionAuthResult@bnet@f4m_142655650@@VHttpResponseInfo@23@@bnet@f4m_142655650@@VSessionQuickCreateFlow@23@@01@@Z": "??0SessionQuickCreateRequest@bnet@@QEAA@AEBVGlobalInfo@1@AEBVAccountQuickCreationInfo@1@W4Platform@1@AEBV?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@1@@Z",
-"??0AuthenticationFlow_FUN_1426be9a0@bnet@f4m_142655650@@QEAA@PEAVSession@12@PEAUCredentials@12@IPEAX22@Z": "??0AuthenticationFlow@bnet@@IEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@W4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
-"??0JobHandle_FUN_1425eede0@bnet@f4m_142655650@@QEAA@$$QEAUOwnedJob@12@@Z": "??$StaticCast@VJob@bnet@@VHttpTransport@2@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@$$QEAV?$UniquePtr@VHttpTransport@bnet@@@2@@Z",
-"??0SessionQuickCreateFlow@bnet@f4m_142655650@@QEAA@PEAVSession@12@PEAUCredentials@12@PEAXI222@Z": "??0SessionQuickCreateFlow@bnet@@QEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@AEBVAccountQuickCreationInfo@1@W4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
-"??0SessionQuickCreateRequest_FUN_1426c2910@bnet@f4m_142655650@@QEAA@PEBVSession@12@PEAXIAEBVSessionCompletionCallback@12@@Z": "??0SessionQuickCreateRequest@bnet@@QEAA@AEBVGlobalInfo@1@AEBVAccountQuickCreationInfo@1@W4Platform@1@AEBV?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@1@@Z",
-"??1AuthenticationFlow_FUN_1426be9a0@bnet@f4m_142655650@@UEAA@XZ": "??0AuthenticationFlow@bnet@@IEAA@AEBVGlobalInfo@1@PEBVIHttpConnectionProvider@1@W4Platform@1@AEAVIJobCollection@1@AEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@VAccountResult@bnet@@@bnet@@VAccountAuthenticationStatus@2@@1@@Z",
-"??2SessionQuickCreateRequest_FUN_1426c2910@bnet@f4m_142655650@@SAPEAX_KPEAX@Z": "??0SessionQuickCreateRequest@bnet@@QEAA@AEBVGlobalInfo@1@AEBVAccountQuickCreationInfo@1@W4Platform@1@AEBV?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@1@@Z",
-"??3SessionQuickCreateRequest_FUN_1426c2910@bnet@f4m_142655650@@SAXPEAX0@Z": "??0SessionQuickCreateRequest@bnet@@QEAA@AEBVGlobalInfo@1@AEBVAccountQuickCreationInfo@1@W4Platform@1@AEBV?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@1@@Z",
-"??_7?$Callback@VSessionAuthResult@bnet@f4m_142655650@@VHttpResponseInfo@23@@bnet@f4m_142655650@@6B@": "??_7?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@bnet@@6B@",
-"??_7?$CallbackBind@V?$Callback@VSessionAuthResult@bnet@f4m_142655650@@VHttpResponseInfo@23@@bnet@f4m_142655650@@VSessionQuickCreateFlow@23@@bnet@f4m_142655650@@6B@": "??_7?$CallbackBind@V?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@bnet@@VSessionQuickCreateFlow@2@@bnet@@6B@",
-"??_7SessionQuickCreateFlow@bnet@f4m_142655650@@6BIJobCollection@12@@": "??_7SessionQuickCreateFlow@bnet@@6BIJobCollection@1@@",
-"??_7SessionQuickCreateFlow@bnet@f4m_142655650@@6BJob@12@@": "??_7SessionQuickCreateFlow@bnet@@6BJob@1@@",
-"?DAT_14305ac18@f4m_142655650@@3PADA": "??_7SessionQuickCreateFlow@bnet@@6B@",
-"?bnet_AuthenticationFlow_OnSessionAuthenticated@SessionQuickCreateFlow@bnet@f4m_142655650@@QEAAXXZ": "?OnSessionAuthenticated@AuthenticationFlow@bnet@@IEAAX_K$$QEAVSessionAuthResult@2@W4BNetError@2@AEBVHttpResponseInfo@2@@Z",
-"?bnet_GetCurrentPlatform@bnet@f4m_142655650@@YAIXZ": "?GetCurrentPlatform@bnet@@YA?AW4Platform@1@XZ",
-"?bnet_GlobalInfo_GetProduct@f4m_142655650@@YAPEAUSessionState@1@PEAVSession@bnet@1@@Z": "?GetProduct@GlobalInfo@bnet@@QEBAAEBVProduct@2@XZ",
-"?bnet_SessionAuthResult_ctor@f4m_142655650@@YAXPEAVSessionAuthResult@bnet@1@@Z": "??0SessionAuthResult@bnet@@QEAA@XZ",
-"?bnet_SessionAuthResult_dtor@f4m_142655650@@YAXPEAX@Z": "??1SessionAuthResult@bnet@@QEAA@XZ",
-"?bnet_TransportFactory_Create@f4m_142655650@@YA?AUOwnedJob@bnet@1@$$QEAU231@UJobOptions@1@@Z": "?Create@TransportFactory@bnet@@SA?AV?$UniquePtr@VHttpTransport@bnet@@@2@$$QEAV?$UniquePtr@VBaseHttpRequest@bnet@@@2@VOnOperationCompleted@2@@Z",
-"?detail_Composite_Push@f4m_142655650@@YAXPEAUIJobCollection@bnet@1@AEBUJobHandle_FUN_1425eede0@31@@Z": "?Push@Composite@_detail@bnet@@MEAAXV?$UniquePtr@VJob@bnet@@@3@@Z",
-"?dtor$0@?0???$New@VSessionQuickCreateRequest_FUN_1426c2910@bnet@f4m_142655650@@V?$CallbackBind@V?$Callback@VSessionAuthResult@bnet@f4m_142655650@@VHttpResponseInfo@23@@bnet@f4m_142655650@@VSessionQuickCreateFlow@23@@23@@bnet@f4m_142655650@@YAPEAVSessionQuickCreateRequest_FUN_1426c2910@01@AEBQEAVSession@01@AEBQEAXAEBIAEBV?$CallbackBind@V?$Callback@VSessionAuthResult@bnet@f4m_142655650@@VHttpResponseInfo@23@@bnet@f4m_142655650@@VSessionQuickCreateFlow@23@@01@@Z@4HA": "??0SessionQuickCreateRequest@bnet@@QEAA@AEBVGlobalInfo@1@AEBVAccountQuickCreationInfo@1@W4Platform@1@AEBV?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@1@@Z",
-"?impl_Memory_s_allocator@f4m_142655650@@3P6APEAX_K@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A",
-"?impl_UniquePtrFactory_Create@f4m_142655650@@YA?AUOwnedJob@bnet@1@PEAVSessionQuickCreateRequest_FUN_1426c2910@31@@Z": "??$Create@VBaseHttpRequest@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VBaseHttpRequest@bnet@@@2@PEAVBaseHttpRequest@2@@Z"
 }
 }

@@ -1,5 +1,31 @@
 {
-"1": {
+"2": {
+"??4Argument@ByteCode@BSScript@f4m_142789b40@@QEAAAEAV0123@AEBV0123@@Z": "??4Argument@ByteCode@BSScript@@QEAAAEAV012@AEBV012@@Z",
+"?ByteCode_Argument_NoneArgument@f4m_142789b40@@3VArgument@ByteCode@BSScript@1@A": "?NoneArgument@Argument@ByteCode@BSScript@@2V123@B",
+"?ForEachInstruction@PackedInstructionStream@ByteCode@BSScript@f4m_14278a270@@QEBAXAEAVInstructionFunctor@1234@@Z": "?ForEachInstruction@PackedInstructionStream@ByteCode@BSScript@@QEBAXAEAVInstructionFunctor@123@@Z",
+"?ReadBitStream@Argument@ByteCode@BSScript@f4m_14278a270@@SA_NAEAV1234@AEAVBSBitReader@4@II@Z": "?ReadBitStream@Argument@ByteCode@BSScript@@SA_NAEAV123@AEAVBSBitReader@@II@Z",
+"?ReadFromStorage@Argument@ByteCode@BSScript@f4m_142789b40@@QEAA_NAEBVReadableStringTable@Internal@34@AEBVBSStorage@4@@Z": "?ReadFromStorage@Argument@ByteCode@BSScript@@QEAA_NAEBVReadableStringTable@Internal@3@AEBVBSStorage@@@Z",
+"?ReadString@ReadableStringTable@Internal@BSScript@f4m_142789b40@@QEBA_NAEBVBSStorage@4@AEAVBSFixedString@@@Z": "?ReadString@ReadableStringTable@Internal@BSScript@@QEBA_NAEBVBSStorage@@AEAVBSFixedString@@@Z",
+"__ImageBase": "_sub_140000000"
+},
+"3": {
+"??0BSFixedString@f4m_142789120@@QEAA@AEBV01@@Z": "??0BSFixedString@@QEAA@AEBV0@@Z",
+"??1BSFixedString@f4m_142789120@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
+"?BSBitReader_Read32@BSBitReader@f4m_142789120@@QEAAIXZ": "?Read32@BSBitReader@@QEAAIXZ",
+"?BSBitReader_Read@BSBitReader@f4m_142789120@@QEAA_K_K@Z": "?Read@BSBitReader@@QEAA_K_K@Z",
+"?BSFixedString_op_assign@BSFixedString@f4m_142789120@@QEAAAEAV12@AEBV12@@Z": "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z",
+"?ReadBitStream@Argument@ByteCode@BSScript@f4m_142789120@@SA_NAEAV1234@AEAVBSBitReader@4@II@Z": "?ReadBitStream@Argument@ByteCode@BSScript@@SA_NAEAV123@AEAVBSBitReader@@II@Z",
+"__ImageBase": "_sub_140000000"
+},
+"4": {
+"??8Argument@ByteCode@BSScript@f4m_142789830@@QEBA_NAEBV0123@@Z": "??8Argument@ByteCode@BSScript@@QEBA_NAEBV012@@Z",
+"__ImageBase": "_sub_140000000"
+},
+"5": {
+"?ByteCode_Argument_NoneArgument@f4m_142c07b60@@3UTypedValue@1@A": "?NoneArgument@Argument@ByteCode@BSScript@@2V123@B",
+"?destroy_NoneArgument@f4m_142c07b60@@YAXXZ": "`dynamic atexit destructor for 'BSScript::ByteCode::Argument::NoneArgument''"
+},
+"6": {
 "??$Write@E@BSStorage@f4m_1427898e0@@QEAA?AW4ErrorCode@BSStorageDefs@1@E@Z": "??$Write@E@BSStorage@@QEAA?AW4ErrorCode@BSStorageDefs@@E@Z",
 "??$Write@H@BSStorage@f4m_1427898e0@@QEAA?AW4ErrorCode@BSStorageDefs@1@H@Z": "??$Write@H@BSStorage@@QEAA?AW4ErrorCode@BSStorageDefs@@H@Z",
 "??$Write@M@BSStorage@f4m_1427898e0@@QEAA?AW4ErrorCode@BSStorageDefs@1@M@Z": "??$Write@M@BSStorage@@QEAA?AW4ErrorCode@BSStorageDefs@@M@Z",
@@ -151,31 +177,5 @@
 "__ImageBase": "_sub_140000000",
 "atexit_f": "atexit",
 "imp_memcpy_s": "__imp_memcpy_s"
-},
-"2": {
-"??4Argument@ByteCode@BSScript@f4m_142789b40@@QEAAAEAV0123@AEBV0123@@Z": "??4Argument@ByteCode@BSScript@@QEAAAEAV012@AEBV012@@Z",
-"?ByteCode_Argument_NoneArgument@f4m_142789b40@@3VArgument@ByteCode@BSScript@1@A": "?NoneArgument@Argument@ByteCode@BSScript@@2V123@B",
-"?ForEachInstruction@PackedInstructionStream@ByteCode@BSScript@f4m_14278a270@@QEBAXAEAVInstructionFunctor@1234@@Z": "?ForEachInstruction@PackedInstructionStream@ByteCode@BSScript@@QEBAXAEAVInstructionFunctor@123@@Z",
-"?ReadBitStream@Argument@ByteCode@BSScript@f4m_14278a270@@SA_NAEAV1234@AEAVBSBitReader@4@II@Z": "?ReadBitStream@Argument@ByteCode@BSScript@@SA_NAEAV123@AEAVBSBitReader@@II@Z",
-"?ReadFromStorage@Argument@ByteCode@BSScript@f4m_142789b40@@QEAA_NAEBVReadableStringTable@Internal@34@AEBVBSStorage@4@@Z": "?ReadFromStorage@Argument@ByteCode@BSScript@@QEAA_NAEBVReadableStringTable@Internal@3@AEBVBSStorage@@@Z",
-"?ReadString@ReadableStringTable@Internal@BSScript@f4m_142789b40@@QEBA_NAEBVBSStorage@4@AEAVBSFixedString@@@Z": "?ReadString@ReadableStringTable@Internal@BSScript@@QEBA_NAEBVBSStorage@@AEAVBSFixedString@@@Z",
-"__ImageBase": "_sub_140000000"
-},
-"3": {
-"??0BSFixedString@f4m_142789120@@QEAA@AEBV01@@Z": "??0BSFixedString@@QEAA@AEBV0@@Z",
-"??1BSFixedString@f4m_142789120@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
-"?BSBitReader_Read32@BSBitReader@f4m_142789120@@QEAAIXZ": "?Read32@BSBitReader@@QEAAIXZ",
-"?BSBitReader_Read@BSBitReader@f4m_142789120@@QEAA_K_K@Z": "?Read@BSBitReader@@QEAA_K_K@Z",
-"?BSFixedString_op_assign@BSFixedString@f4m_142789120@@QEAAAEAV12@AEBV12@@Z": "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z",
-"?ReadBitStream@Argument@ByteCode@BSScript@f4m_142789120@@SA_NAEAV1234@AEAVBSBitReader@4@II@Z": "?ReadBitStream@Argument@ByteCode@BSScript@@SA_NAEAV123@AEAVBSBitReader@@II@Z",
-"__ImageBase": "_sub_140000000"
-},
-"4": {
-"??8Argument@ByteCode@BSScript@f4m_142789830@@QEBA_NAEBV0123@@Z": "??8Argument@ByteCode@BSScript@@QEBA_NAEBV012@@Z",
-"__ImageBase": "_sub_140000000"
-},
-"5": {
-"?ByteCode_Argument_NoneArgument@f4m_142c07b60@@3UTypedValue@1@A": "?NoneArgument@Argument@ByteCode@BSScript@@2V123@B",
-"?destroy_NoneArgument@f4m_142c07b60@@YAXXZ": "`dynamic atexit destructor for 'BSScript::ByteCode::Argument::NoneArgument''"
 }
 }

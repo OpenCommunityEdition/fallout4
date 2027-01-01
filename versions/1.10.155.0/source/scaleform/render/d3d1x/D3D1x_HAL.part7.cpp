@@ -176,38 +176,6 @@ bool D3D1x_HAL_RestoreAfterReset(Object_14214f790* object)
 }
 }   // namespace f4m_14214f790
 
-// @f4 0x14214f850
-// Scaleform::Render::ProfileModifier::SetBatch   render_profiler.h:89
-namespace f4m_14214f860 {
-// Empty stub: returns immediately without touching any state.
-void Render_ProfileModifier_SetBatch() {
-}
-}   // namespace f4m_14214f860
-
-// @f4 0x14214f860
-// Scaleform::Render::ProfileModifier::SetBatch   render_profiler.h:88
-namespace f4m_14214f870 {
-// Empty stub: returns immediately without touching any state.
-void Render_ProfileModifier_SetBatch_2() {
-}
-}   // namespace f4m_14214f870
-
-// @f4 0x14214f870
-// Scaleform::Render::ProfileViews::SetBatch   render_profiler.h:261
-namespace f4m_14214f880 {
-// Empty stub: returns immediately without touching any state.
-void Render_ProfileViews_SetBatch() {
-}
-}   // namespace f4m_14214f880
-
-// @f4 0x14214f880
-// Scaleform::Render::ProfileViews::SetBatch   render_profiler.h:260
-namespace f4m_14214f890 {
-// Empty stub: returns immediately without touching any state.
-void Render_ProfileViews_SetBatch_2() {
-}
-}   // namespace f4m_14214f890
-
 // @f4 0x14214f890
 // Scaleform::Render::StaticShaderManager<Scaleform::Render::D3D1x::ShaderDesc,Scaleform::Render::D3D1x::VertexShaderDesc,Scaleform::Render::D3D1x::Uniform,Scaleform::Render::D3D1x::ShaderInterface,Scale   render_shader.h:1265
 namespace f4m_14214f8a0 {
@@ -530,14 +498,6 @@ void Obj_14214fe70::Render_HAL_SetDisplayPass(int v)
     f = v;
 }
 }   // namespace f4m_14214fe70
-
-// @f4 0x14214fe70
-// Scaleform::Render::ProfileViews::SetDrawMode   render_profiler.h:247
-namespace f4m_14214fe80 {
-// Empty stub: returns immediately without touching any state.
-void Render_ProfileViews_SetDrawMode() {
-}
-}   // namespace f4m_14214fe80
 
 // @f4 0x14214fe80
 // Scaleform::Render::StaticShaderManager<Scaleform::Render::D3D1x::ShaderDesc,Scaleform::Render::D3D1x::VertexShaderDesc,Scaleform::Render::D3D1x::Uniform,Scaleform::Render::D3D1x::ShaderInterface,Scale   render_shader.h:1204

@@ -1,6 +1,5 @@
 {
-"1": {
-"?DAT_142c4a7c0@f4m_141de1430@@3PAEA": "??_7hkBaseObject@@6B@",
+"2": {
 "?DAT_142e4d308@f4m_141de13e0@@3EA": "??_7hkbComputeRotationFromAxisAngleModifierInternalState@@6B@",
 "?DAT_142e4d308@f4m_141de1410@@3PAEA": "??_7hkbComputeRotationFromAxisAngleModifierInternalState@@6B@",
 "?DAT_142e4d308@f4m_141de1420@@3PAEA": "??_7hkbComputeRotationFromAxisAngleModifierInternalState@@6B@",
@@ -16,17 +15,22 @@
 "?getVtablehkbComputeRotationFromAxisAngleModifierInternalState_f@f4m_141de1410@@YAPEAXXZ": "getVtablehkbComputeRotationFromAxisAngleModifierInternalState",
 "?getVtablehkbComputeRotationFromAxisAngleModifierInternalState_f@f4m_142afade0@@YAPEAXXZ": "getVtablehkbComputeRotationFromAxisAngleModifierInternalState",
 "?hkClass_ctor@f4m_142afad70@@YAXPEAXPEBD0I_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141de1450@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkReferencedObjectClass_f@f4m_142afad70@@3PAEA": "?hkReferencedObjectClass@@3VhkClass@@B",
 "?hkbComputeRotationFromAxisAngleModifierInternalStateClass_Members@f4m_142afad70@@3PAEA": "hkbComputeRotationFromAxisAngleModifierInternalStateClass_Members",
 "?hkbComputeRotationFromAxisAngleModifierInternalStateClass_f@f4m_142afad70@@3PAEA": "?hkbComputeRotationFromAxisAngleModifierInternalStateClass@@3VhkClass@@B",
 "?hkbComputeRotationFromAxisAngleModifierInternalStateTypeInfo_f@f4m_142afade0@@3PEBDEB": "?hkbComputeRotationFromAxisAngleModifierInternalStateTypeInfo@@3VhkTypeInfo@@B",
 "?hkbComputeRotationFromAxisAngleModifierInternalState_ctor@f4m_141de1420@@YAPEAUObject@1@PEAU21@@Z": "??0hkbComputeRotationFromAxisAngleModifierInternalState@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?init_hkbComputeRotationFromAxisAngleModifierInternalStateClass@f4m_142afad70@@YAXXZ": "`dynamic initializer for 'hkbComputeRotationFromAxisAngleModifierInternalStateClass''",
+"?init_hkbComputeRotationFromAxisAngleModifierInternalStateTypeInfo@f4m_142afade0@@YAXXZ": "`dynamic initializer for 'hkbComputeRotationFromAxisAngleModifierInternalStateTypeInfo''",
+"DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
+"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
+},
+"3": {
+"?DAT_142c4a7c0@f4m_141de1430@@3PAEA": "??_7hkBaseObject@@6B@",
+"?hkMemoryRouter_s_memoryRouter@f4m_141de1450@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkbComputeRotationFromAxisAngleModifierInternalState_dtor@f4m_141de1430@@YAPEAXPEAUObject@1@@Z": "??1hkbComputeRotationFromAxisAngleModifierInternalState@@UEAA@XZ",
 "?hkbComputeRotationFromAxisAngleModifierInternalState_op_delete@f4m_141de1450@@YAXPEAUGameObject@1@_K@Z": "??3hkbComputeRotationFromAxisAngleModifierInternalState@@SAXPEAX_K@Z",
 "?hkbComputeRotationFromAxisAngleModifierInternalState_op_new@f4m_141de1440@@YAPEAX_KPEAX@Z": "??2hkbComputeRotationFromAxisAngleModifierInternalState@@SAPEAX_KPEAX@Z",
-"?init_hkbComputeRotationFromAxisAngleModifierInternalStateClass@f4m_142afad70@@YAXXZ": "`dynamic initializer for 'hkbComputeRotationFromAxisAngleModifierInternalStateClass''",
-"?init_hkbComputeRotationFromAxisAngleModifierInternalStateTypeInfo@f4m_142afade0@@YAXXZ": "`dynamic initializer for 'hkbComputeRotationFromAxisAngleModifierInternalStateTypeInfo''",
 "?target_141de14a0@f4m_141de14a0@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkbComputeRotationFromAxisAngleModifierInternalState@@UEAAPEAXI@Z",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"

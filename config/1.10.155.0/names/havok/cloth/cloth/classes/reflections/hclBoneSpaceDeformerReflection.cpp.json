@@ -1,6 +1,5 @@
 {
-"1": {
-"??2hclBoneSpaceDeformer@f4m_141e06240@@SAPEAX_KPEAX@Z": "??2hclBoneSpaceDeformer@@SAPEAX_KPEAX@Z",
+"2": {
 "?cleanupLoadedObjecthclBoneSpaceDeformerFourBlendEntryBlock_f@f4m_141e06160@@YAXXZ": "cleanupLoadedObjecthclBoneSpaceDeformerFourBlendEntryBlock",
 "?cleanupLoadedObjecthclBoneSpaceDeformerLocalBlockPNTB_f@f4m_141e061d0@@YAXXZ": "cleanupLoadedObjecthclBoneSpaceDeformerLocalBlockPNTB",
 "?cleanupLoadedObjecthclBoneSpaceDeformerLocalBlockPNT_f@f4m_141e061c0@@YAXXZ": "cleanupLoadedObjecthclBoneSpaceDeformerLocalBlockPNT",
@@ -43,7 +42,6 @@
 "?hclBoneSpaceDeformer_ThreeBlendEntryBlockClass_Members@f4m_142b10c70@@3PAEA": "hclBoneSpaceDeformer_ThreeBlendEntryBlockClass_Members",
 "?hclBoneSpaceDeformer_TwoBlendEntryBlockClass_Members@f4m_142b10ce0@@3PAEA": "hclBoneSpaceDeformer_TwoBlendEntryBlockClass_Members",
 "?hclBoneSpaceDeformer_dtor@f4m_141e06230@@YAXXZ": "??1hclBoneSpaceDeformer@@QEAA@XZ",
-"?hclBoneSpaceDeformer_op_delete@f4m_141e06250@@YAXPEAUDeferredTask_141e06250@1@@Z": "??3hclBoneSpaceDeformer@@SAXPEAX_K@Z",
 "?hkClass_ctor@f4m_142b10830@@YAXPEAXPEBDHI_JH0I0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkClass_ctor@f4m_142b108a0@@YAXPEAXPEBDHI_JH2H0I22HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkClass_ctor@f4m_142b10910@@YAPEAVhkClass@1@PEAV21@PEBDPEBV21@HPEBUhkClassInterface@1@HPEBVhkClassEnum@1@HPEBVhkClassMember@1@HPEBXPEBVhkCustomAttributes@1@IH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
@@ -57,8 +55,6 @@
 "?hkClass_ctor@f4m_142b10c70@@YAXPEAXPEBDHI_JH2H0I22HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkClass_ctor@f4m_142b10ce0@@YAXPEAXPEBDHI_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkClass_ctor@hkClass@f4m_142b10970@@QEAAXPEBDPEBU12@HPEAPEBU12@HPEBUhkClassEnum@2@HPEBUhkClassMember@2@HPEBXPEBUhkCustomAttributes@2@II@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141e06250@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?imp_TlsGetValue@f4m_141e06250@@3PEAXEA": "__imp_TlsGetValue",
 "?init_hclBoneSpaceDeformerClass@f4m_142b10830@@YAXXZ": "`dynamic initializer for 'hclBoneSpaceDeformerClass''",
 "?init_hclBoneSpaceDeformerFourBlendEntryBlockClass@f4m_142b108a0@@YAXXZ": "`dynamic initializer for 'hclBoneSpaceDeformerFourBlendEntryBlockClass''",
 "?init_hclBoneSpaceDeformerLocalBlockPClass@f4m_142b10910@@YAXXZ": "`dynamic initializer for 'hclBoneSpaceDeformerLocalBlockPClass''",
@@ -73,6 +69,14 @@
 "?init_hclBoneSpaceDeformerThreeBlendEntryBlockClass@f4m_142b10c70@@YAXXZ": "`dynamic initializer for 'hclBoneSpaceDeformerThreeBlendEntryBlockClass''",
 "?init_hclBoneSpaceDeformerTwoBlendEntryBlockClass@f4m_142b10ce0@@YAXXZ": "`dynamic initializer for 'hclBoneSpaceDeformerTwoBlendEntryBlockClass''",
 "?target_141e06290@f4m_141e06290@@YAPEAXPEAXI@Z": "??_GhclBoneSpaceDeformer@@QEAAPEAXI@Z",
+"hclBoneSpaceDeformer_dtor": "??1hclBoneSpaceDeformer@@QEAA@XZ",
+"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
+},
+"3": {
+"??2hclBoneSpaceDeformer@f4m_141e06240@@SAPEAX_KPEAX@Z": "??2hclBoneSpaceDeformer@@SAPEAX_KPEAX@Z",
+"?hclBoneSpaceDeformer_op_delete@f4m_141e06250@@YAXPEAUDeferredTask_141e06250@1@@Z": "??3hclBoneSpaceDeformer@@SAXPEAX_K@Z",
+"?hkMemoryRouter_s_memoryRouter@f4m_141e06250@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?imp_TlsGetValue@f4m_141e06250@@3PEAXEA": "__imp_TlsGetValue",
 "hclBoneSpaceDeformer_dtor": "??1hclBoneSpaceDeformer@@QEAA@XZ",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
 }

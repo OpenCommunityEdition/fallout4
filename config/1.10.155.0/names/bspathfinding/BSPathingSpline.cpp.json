@@ -1,5 +1,19 @@
 {
-"1": {
+"2": {
+"?ApproxXYLength@BSPathingSpline@f4m_1424d67b0@@QEAAMMMI@Z": "?ApproxXYLength@BSPathingSpline@@QEAAMMMI@Z",
+"?BSPathingSpline_ApproxLength@f4m_1424d6570@@YAMPEBUCubicPath@1@MMI@Z": "?ApproxLength@BSPathingSpline@@QEAAMMMI@Z",
+"?BSPathingSpline_Interpolate@f4m_1424d6570@@YAXPEBUCubicPath@1@MAEAUCurvePoint@1@@Z": "?Interpolate@BSPathingSpline@@QEAAXMAEAVNiPoint3@@@Z",
+"?DAT_142c48d60@f4m_1424d64d0@@3MB": "__real@3f800000",
+"?DAT_142c5442c@f4m_1424d64d0@@3MB": "__real@3dcccccd",
+"?FindCurvatureOnSpline@BSPathingSpline@f4m_1424d64d0@@QEBAMM@Z": "?FindCurvatureOnSpline@BSPathingSpline@@QEBAMM@Z",
+"?FindTangentAndAccelerationOnSpline@BSPathingSpline@f4m_1424d6370@@QEBAXMAEAVNiPoint3@2@0@Z": "?FindTangentAndAccelerationOnSpline@BSPathingSpline@@QEBAXMAEAVNiPoint3@@0@Z",
+"?FindTangentAndAccelerationOnSpline@BSPathingSpline@f4m_1424d64d0@@QEBAXMAEAVNiPoint3@2@0@Z": "?FindTangentAndAccelerationOnSpline@BSPathingSpline@@QEBAXMAEAVNiPoint3@@0@Z",
+"?Interpolate@BSPathingSpline@f4m_1424d67b0@@QEAAXMAEAVNiPoint3@2@@Z": "?Interpolate@BSPathingSpline@@QEAAXMAEAVNiPoint3@@@Z"
+},
+"3": {
+"?FindTangentOnSpline@BSPathingSpline@f4m_1424d62b0@@QEBAXMAEAVNiPoint3@@@Z": "?FindTangentOnSpline@BSPathingSpline@@QEBAXMAEAVNiPoint3@@@Z"
+},
+"4": {
 "??$FindPointOnSpline@VSqrLengthFromPointFunctor@BSPathingSpline@f4m_1424d6210@@@BSPathingSpline@f4m_1424d6210@@QEAA_NAEAVSqrLengthFromPointFunctor@01@MM_NAEAMAEAVNiPoint3@@M@Z": "??$FindPointOnSpline@VSqrLengthFromPointFunctor@BSPathingSpline@@@BSPathingSpline@@QEAA_NAEAVSqrLengthFromPointFunctor@0@MM_NAEAMAEAVNiPoint3@@M@Z",
 "?DAT_142c494e8@f4m_142b39370@@3MA": "__real@41700000",
 "?DEG_15_f@f4m_142b39370@@3MA": "DEG_15",
@@ -19,19 +33,5 @@
 "?fSmallAngleSpeedS_f@f4m_142b393f0@@3MA": "fSmallAngleSpeedS",
 "?init_DEG_15@f4m_142b39370@@YAXXZ": "`dynamic initializer for 'DEG_15''",
 "?init_DEG_1@f4m_142b39390@@YAXXZ": "`dynamic initializer for 'DEG_1''"
-},
-"2": {
-"?ApproxXYLength@BSPathingSpline@f4m_1424d67b0@@QEAAMMMI@Z": "?ApproxXYLength@BSPathingSpline@@QEAAMMMI@Z",
-"?BSPathingSpline_ApproxLength@f4m_1424d6570@@YAMPEBUCubicPath@1@MMI@Z": "?ApproxLength@BSPathingSpline@@QEAAMMMI@Z",
-"?BSPathingSpline_Interpolate@f4m_1424d6570@@YAXPEBUCubicPath@1@MAEAUCurvePoint@1@@Z": "?Interpolate@BSPathingSpline@@QEAAXMAEAVNiPoint3@@@Z",
-"?DAT_142c48d60@f4m_1424d64d0@@3MB": "__real@3f800000",
-"?DAT_142c5442c@f4m_1424d64d0@@3MB": "__real@3dcccccd",
-"?FindCurvatureOnSpline@BSPathingSpline@f4m_1424d64d0@@QEBAMM@Z": "?FindCurvatureOnSpline@BSPathingSpline@@QEBAMM@Z",
-"?FindTangentAndAccelerationOnSpline@BSPathingSpline@f4m_1424d6370@@QEBAXMAEAVNiPoint3@2@0@Z": "?FindTangentAndAccelerationOnSpline@BSPathingSpline@@QEBAXMAEAVNiPoint3@@0@Z",
-"?FindTangentAndAccelerationOnSpline@BSPathingSpline@f4m_1424d64d0@@QEBAXMAEAVNiPoint3@2@0@Z": "?FindTangentAndAccelerationOnSpline@BSPathingSpline@@QEBAXMAEAVNiPoint3@@0@Z",
-"?Interpolate@BSPathingSpline@f4m_1424d67b0@@QEAAXMAEAVNiPoint3@2@@Z": "?Interpolate@BSPathingSpline@@QEAAXMAEAVNiPoint3@@@Z"
-},
-"3": {
-"?FindTangentOnSpline@BSPathingSpline@f4m_1424d62b0@@QEBAXMAEAVNiPoint3@@@Z": "?FindTangentOnSpline@BSPathingSpline@@QEBAXMAEAVNiPoint3@@@Z"
 }
 }

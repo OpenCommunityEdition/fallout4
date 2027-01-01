@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?DAT_142dc2318@f4m_1419b6f70@@3EA": "??_7hkbStateListener@@6B@",
 "?DAT_142dc2318@f4m_1419b6fa0@@3PAEA": "??_7hkbStateListener@@6B@",
 "?DAT_142ddde68@f4m_142ae5970@@3PADA": "??_C@_0BB@KCCNNGLM@hkbStateListener?$AA@",
@@ -20,7 +20,6 @@
 "?hkReferencedObjectClass_f@f4m_142ae5910@@3VhkClass@1@B": "?hkReferencedObjectClass@@3VhkClass@@B",
 "?hkbStateListenerClass_f@f4m_142ae5910@@3VhkClass@1@A": "?hkbStateListenerClass@@3VhkClass@@B",
 "?hkbStateListenerTypeInfo_f@f4m_142ae5970@@3PEBXEB": "?hkbStateListenerTypeInfo@@3VhkTypeInfo@@B",
-"?hkbStateListener_op_new@f4m_1419b6fb0@@YAPEAX_KPEAX@Z": "??2hkbStateListener@@SAPEAX_KPEAX@Z",
 "?init_hkbStateListenerTypeInfo@f4m_142ae5970@@YAXXZ": "`dynamic initializer for 'hkbStateListenerTypeInfo''"
 }
 }

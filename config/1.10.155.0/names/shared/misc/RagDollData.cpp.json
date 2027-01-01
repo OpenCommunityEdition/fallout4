@@ -1,6 +1,44 @@
 {
-"1": {
-"??8NiPoint4@f4m_1401e4940@@QEBA_NAEBV01@@Z": "??8NiPoint4@@QEBA_NAEBV0@@Z",
+"2": {
+"?ApplyRotationToFirstChild@f4m_1401e3f50@@YAXPEAVTESObjectREFR@1@PEAUNiMatrix3@1@@Z": "?ApplyRotationToFirstChild@?A0x8b3a790e@@YAXAEAVNiAVObject@@AEBVNiMatrix3@@@Z",
+"?BSAnimationGraphManager_ForEachAnimationGraph@f4m_1401e3550@@YAXPEAVBSAnimationGraphManager@1@AEAURagdollFlag@1@@Z": "??$ForEachAnimationGraph@USyncFromTargetFunctor@AnimationSystemUtils@@@BSAnimationGraphManager@@QEAAXAEAUSyncFromTargetFunctor@AnimationSystemUtils@@@Z",
+"?BSAnimationGraphManager_ForEachAnimationGraph_2@f4m_1401e3550@@YAXPEAVBSAnimationGraphManager@1@AEAURagdollFlag@1@@Z": "??$ForEachAnimationGraph@UInitRagdollFunctor@RagdollSystemUtils@@@BSAnimationGraphManager@@QEAAXAEAUInitRagdollFunctor@RagdollSystemUtils@@@Z",
+"?BSAnimationGraphManager_ForEachAnimationGraph_3@f4m_1401e3550@@YAXPEAVBSAnimationGraphManager@1@AEAURagdollFlag@1@@Z": "??$ForEachAnimationGraph@UHasRagdollFunctor@RagdollSystemUtils@@@BSAnimationGraphManager@@QEAAXAEAUHasRagdollFunctor@RagdollSystemUtils@@@Z",
+"?BSVisit_TraverseScenegraphNPCollision@f4m_1401e3550@@YAXPEAVNiAVObject@1@AEBURagdollFlag@1@@Z": "??$TraverseScenegraphNPCollision@V<lambda_10e7051753dd422ef460698c15e9bac6>@@@BSVisit@@YA?AW4BSVisitControl@0@PEAVNiAVObject@@AEBV<lambda_10e7051753dd422ef460698c15e9bac6>@@@Z",
+"?DAT_145c08da4@f4m_1401e3f50@@3MA": "?ZERO@NiPoint3@@2V1@B+0x4",
+"?DAT_145c08da8@f4m_1401e3f50@@3MA": "?ZERO@NiPoint3@@2V1@B+0x8",
+"?Get3D@TESObjectREFR@f4m_1401e3550@@UEBAPEAVNiAVObject@2@XZ": "?Get3D@TESObjectREFR@@UEBAPEAVNiAVObject@@XZ",
+"?HasAnimationGraphManager@IAnimationGraphManagerHolder@f4m_1401e3550@@QEBA_NXZ": "?HasAnimationGraphManager@IAnimationGraphManagerHolder@@QEBA_NXZ",
+"?NiAVObject_Update@f4m_1401e3550@@YAXPEAVNiAVObject@1@AEAVNiUpdateData@1@@Z": "?Update@NiAVObject@@QEAAXAEAVNiUpdateData@@@Z",
+"?NiMatrix3_FromEulerAnglesXYZ@f4m_1401e3f50@@YAXPEAUNiMatrix3@1@MMM@Z": "?FromEulerAnglesXYZ@NiMatrix3@@QEAAXMMM@Z",
+"?NiPoint3_ZERO@f4m_1401e3f50@@3MA": "?ZERO@NiPoint3@@2V1@B",
+"?RagDollData_Compare@f4m_1401e33b0@@YAEPEBURag@1@0@Z": "?Compare@RagDollData@@QEAA_NPEAV1@@Z",
+"?RagDollData_UpdateBip01NodeFromRagdollData@f4m_1401e3550@@YAXPEAVRagDollData@1@PEAVTESObjectREFR@1@@Z": "?UpdateBip01NodeFromRagdollData@RagDollData@@IEAAXPEAVTESObjectREFR@@@Z",
+"?RagDollData_UpdateNodeFromRagDollData@f4m_1401e3550@@YA_NPEAVRagDollData@1@PEAVNiNode@1@AEAI@Z": "?UpdateNodeFromRagDollData@RagDollData@@IEAA_NPEAVNiNode@@AEAI@Z",
+"?TESObjectREFR_GetOrientation@f4m_1401e3550@@YAAEAUNiMatrix3@1@PEBVTESObjectREFR@1@AEAU21@@Z": "?GetOrientation@TESObjectREFR@@QEBAAEAVNiMatrix3@@AEAV2@@Z",
+"?UpdateBip01NodeFromRagdollData@RagDollData@f4m_1401e3f50@@QEAAXPEAVTESObjectREFR@2@@Z": "?UpdateBip01NodeFromRagdollData@RagDollData@@IEAAXPEAVTESObjectREFR@@@Z",
+"?UpdateReferenceFromData@RagDollData@f4m_1401e3550@@QEAA_NPEAVTESObjectREFR@2@@Z": "?UpdateReferenceFromData@RagDollData@@QEAA_NPEAVTESObjectREFR@@@Z",
+"?bhkAutoWorldMark_UseEmptyMarks@f4m_1401e3550@@3_NA": "?UseEmptyMarks@bhkAutoWorldMark@@0_NA",
+"?bhkNPCollisionObject_GetWorld@f4m_1401e3550@@YAPEAVhknpBSWorld@1@PEBVbhkNPCollisionObject@1@@Z": "?GetWorld@bhkNPCollisionObject@@QEBAPEBVhknpBSWorld@@XZ",
+"?bhkNPCollisionObject_ResetSim@f4m_1401e3550@@YAXPEAVNiAVObject@1@_N@Z": "?ResetSim@bhkNPCollisionObject@@SAXPEAVNiAVObject@@_N@Z",
+"?bhkUtilFunctions_FindFirstCollisionObject@f4m_1401e3550@@YAPEAVbhkNPCollisionObject@1@PEAVNiAVObject@1@@Z": "?FindFirstCollisionObject@bhkUtilFunctions@@YAPEAVbhkNPCollisionObject@@PEAVNiAVObject@@@Z",
+"?bhkWorld_SetMotion@f4m_1401e3550@@YA_NPEAVNiAVObject@1@H_N11@Z": "?SetMotion@bhkWorld@@SA_NPEAVNiAVObject@@W4Preset@hknpMotionPropertiesId@@_N22@Z",
+"?hknpBSWorld_markForWrite@f4m_1401e3550@@YAXPEBVhknpBSWorld@1@@Z": "?markForWrite@hknpBSWorld@@QEBAXXZ",
+"?hknpBSWorld_unmarkForRead@f4m_1401e3550@@YAXPEBVhknpBSWorld@1@@Z": "?unmarkForRead@hknpBSWorld@@QEBAXXZ",
+"?hknpBSWorld_unmarkForWrite@f4m_1401e3550@@YAXPEBVhknpBSWorld@1@@Z": "?unmarkForWrite@hknpBSWorld@@QEBAXXZ"
+},
+"3": {
+"?AnimationSystemUtils_SyncFromTargetFunctor_op_call@f4m_1401e4680@@YAIPEAXPEAUElement@1@@Z": "??RSyncFromTargetFunctor@AnimationSystemUtils@@QEAA?AW4ForEachResult@BSContainer@@AEBV?$BSTSmartPointer@VBShkbAnimationGraph@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+"?BSAnimationGraphManager_ForEachAnimationGraph_2@f4m_1401e4680@@YAXPEAUContainer@1@PEAX@Z": "??$ForEachAnimationGraph@USyncFromTargetFunctor@AnimationSystemUtils@@@BSAnimationGraphManager@@QEAAXAEAUSyncFromTargetFunctor@AnimationSystemUtils@@@Z",
+"?BSSpinLock_Lock@f4m_1401e4680@@YAXPEAUBSSpinLock@@I@Z": "?Lock@BSSpinLock@@QEAAXPEBD@Z",
+"?etMemContextS@f4m_1401e4680@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+},
+"4": {
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?DAT_1438cc980@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA"
+},
+"5": {
 "?ApplyRotationToFirstChild@?A0x@f4m_1401e4070@@YAXAEAVNiAVObject@2@AEBVNiMatrix3@2@@Z": "?ApplyRotationToFirstChild@?A0x8b3a790e@@YAXAEAVNiAVObject@@AEBVNiMatrix3@@@Z",
 "?BSAnimationGraphManager_ForEachAnimationGraph@f4m_1401e4500@@YAXPEAURefCountedObject@1@PEAX@Z": "??$ForEachAnimationGraph@UHasRagdollFunctor@RagdollSystemUtils@@@BSAnimationGraphManager@@QEAAXAEAUHasRagdollFunctor@RagdollSystemUtils@@@Z",
 "?BSAnimationGraphManager_ForEachAnimationGraph_2@f4m_1401e4630@@YAXPEAVResult_1401e4630@1@PEAX@Z": "??$ForEachAnimationGraph@UInitRagdollFunctor@RagdollSystemUtils@@@BSAnimationGraphManager@@QEAAXAEAUInitRagdollFunctor@RagdollSystemUtils@@@Z",
@@ -36,9 +74,6 @@
 "?MemoryManager_Deallocate@f4m_1401e3150@@YAXPEAUMemoryManager@1@PEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_1401e3150@@YAXPEAUMemoryManager@1@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiMatrix3_ToEulerAnglesXYZ@f4m_1401e3420@@YA_NPEBVNiMatrix3@1@AEAM11@Z": "?ToEulerAnglesXYZ@NiMatrix3@@QEBA_NAEAM00@Z",
-"?NiMatrix3_op_differs@f4m_1401e4970@@YA_NXZ": "??9NiMatrix3@@QEBA_NAEBV0@@Z",
-"?NiMatrix3_op_equals@SimdMatrix3@f4m_1401e48b0@@QEBA_NAEBU12@@Z": "??8NiMatrix3@@QEBA_NAEBV0@@Z",
-"?NiMatrix3_op_equals@f4m_1401e4970@@YAEXZ": "??8NiMatrix3@@QEBA_NAEBV0@@Z",
 "?NiPoint3_ZERO@f4m_1401e3110@@3MA": "?ZERO@NiPoint3@@2V1@B",
 "?RagDollData_CountRagDollBones@f4m_1401e3970@@YAEPEAUObject_1401e3970@1@@Z": "?CountRagDollBones@RagDollData@@SAEPEAVNiNode@@@Z",
 "?RagDollData_CreateRagDollBoneArray@f4m_1401e3420@@YAXPEAVRagDollData@1@PEAVTESObjectREFR@1@@Z": "?CreateRagDollBoneArray@RagDollData@@IEAAXPEAVTESObjectREFR@@@Z",
@@ -84,51 +119,5 @@
 "fBS2HkScaleSC_f": "fBS2HkScaleSC",
 "vBS2HkScaleSC_f": "vBS2HkScaleSC",
 "vHk2BSScaleSC_f": "vHk2BSScaleSC"
-},
-"2": {
-"?ApplyRotationToFirstChild@f4m_1401e3f50@@YAXPEAVTESObjectREFR@1@PEAUNiMatrix3@1@@Z": "?ApplyRotationToFirstChild@?A0x8b3a790e@@YAXAEAVNiAVObject@@AEBVNiMatrix3@@@Z",
-"?BSAnimationGraphManager_ForEachAnimationGraph@f4m_1401e3550@@YAXPEAVBSAnimationGraphManager@1@AEAURagdollFlag@1@@Z": "??$ForEachAnimationGraph@USyncFromTargetFunctor@AnimationSystemUtils@@@BSAnimationGraphManager@@QEAAXAEAUSyncFromTargetFunctor@AnimationSystemUtils@@@Z",
-"?BSAnimationGraphManager_ForEachAnimationGraph_2@f4m_1401e3550@@YAXPEAVBSAnimationGraphManager@1@AEAURagdollFlag@1@@Z": "??$ForEachAnimationGraph@UInitRagdollFunctor@RagdollSystemUtils@@@BSAnimationGraphManager@@QEAAXAEAUInitRagdollFunctor@RagdollSystemUtils@@@Z",
-"?BSAnimationGraphManager_ForEachAnimationGraph_3@f4m_1401e3550@@YAXPEAVBSAnimationGraphManager@1@AEAURagdollFlag@1@@Z": "??$ForEachAnimationGraph@UHasRagdollFunctor@RagdollSystemUtils@@@BSAnimationGraphManager@@QEAAXAEAUHasRagdollFunctor@RagdollSystemUtils@@@Z",
-"?BSVisit_TraverseScenegraphNPCollision@f4m_1401e3550@@YAXPEAVNiAVObject@1@AEBURagdollFlag@1@@Z": "??$TraverseScenegraphNPCollision@V<lambda_10e7051753dd422ef460698c15e9bac6>@@@BSVisit@@YA?AW4BSVisitControl@0@PEAVNiAVObject@@AEBV<lambda_10e7051753dd422ef460698c15e9bac6>@@@Z",
-"?DAT_145c08da4@f4m_1401e3f50@@3MA": "?ZERO@NiPoint3@@2V1@B+0x4",
-"?DAT_145c08da8@f4m_1401e3f50@@3MA": "?ZERO@NiPoint3@@2V1@B+0x8",
-"?Get3D@TESObjectREFR@f4m_1401e3550@@UEBAPEAVNiAVObject@2@XZ": "?Get3D@TESObjectREFR@@UEBAPEAVNiAVObject@@XZ",
-"?HasAnimationGraphManager@IAnimationGraphManagerHolder@f4m_1401e3550@@QEBA_NXZ": "?HasAnimationGraphManager@IAnimationGraphManagerHolder@@QEBA_NXZ",
-"?NiAVObject_Update@f4m_1401e3550@@YAXPEAVNiAVObject@1@AEAVNiUpdateData@1@@Z": "?Update@NiAVObject@@QEAAXAEAVNiUpdateData@@@Z",
-"?NiMatrix3_FromEulerAnglesXYZ@f4m_1401e3f50@@YAXPEAUNiMatrix3@1@MMM@Z": "?FromEulerAnglesXYZ@NiMatrix3@@QEAAXMMM@Z",
-"?NiPoint3_ZERO@f4m_1401e3f50@@3MA": "?ZERO@NiPoint3@@2V1@B",
-"?RagDollData_Compare@f4m_1401e33b0@@YAEPEBURag@1@0@Z": "?Compare@RagDollData@@QEAA_NPEAV1@@Z",
-"?RagDollData_UpdateBip01NodeFromRagdollData@f4m_1401e3550@@YAXPEAVRagDollData@1@PEAVTESObjectREFR@1@@Z": "?UpdateBip01NodeFromRagdollData@RagDollData@@IEAAXPEAVTESObjectREFR@@@Z",
-"?RagDollData_UpdateNodeFromRagDollData@f4m_1401e3550@@YA_NPEAVRagDollData@1@PEAVNiNode@1@AEAI@Z": "?UpdateNodeFromRagDollData@RagDollData@@IEAA_NPEAVNiNode@@AEAI@Z",
-"?TESObjectREFR_GetOrientation@f4m_1401e3550@@YAAEAUNiMatrix3@1@PEBVTESObjectREFR@1@AEAU21@@Z": "?GetOrientation@TESObjectREFR@@QEBAAEAVNiMatrix3@@AEAV2@@Z",
-"?UpdateBip01NodeFromRagdollData@RagDollData@f4m_1401e3f50@@QEAAXPEAVTESObjectREFR@2@@Z": "?UpdateBip01NodeFromRagdollData@RagDollData@@IEAAXPEAVTESObjectREFR@@@Z",
-"?UpdateReferenceFromData@RagDollData@f4m_1401e3550@@QEAA_NPEAVTESObjectREFR@2@@Z": "?UpdateReferenceFromData@RagDollData@@QEAA_NPEAVTESObjectREFR@@@Z",
-"?bhkAutoWorldMark_UseEmptyMarks@f4m_1401e3550@@3_NA": "?UseEmptyMarks@bhkAutoWorldMark@@0_NA",
-"?bhkNPCollisionObject_GetWorld@f4m_1401e3550@@YAPEAVhknpBSWorld@1@PEBVbhkNPCollisionObject@1@@Z": "?GetWorld@bhkNPCollisionObject@@QEBAPEBVhknpBSWorld@@XZ",
-"?bhkNPCollisionObject_ResetSim@f4m_1401e3550@@YAXPEAVNiAVObject@1@_N@Z": "?ResetSim@bhkNPCollisionObject@@SAXPEAVNiAVObject@@_N@Z",
-"?bhkUtilFunctions_FindFirstCollisionObject@f4m_1401e3550@@YAPEAVbhkNPCollisionObject@1@PEAVNiAVObject@1@@Z": "?FindFirstCollisionObject@bhkUtilFunctions@@YAPEAVbhkNPCollisionObject@@PEAVNiAVObject@@@Z",
-"?bhkWorld_SetMotion@f4m_1401e3550@@YA_NPEAVNiAVObject@1@H_N11@Z": "?SetMotion@bhkWorld@@SA_NPEAVNiAVObject@@W4Preset@hknpMotionPropertiesId@@_N22@Z",
-"?hknpBSWorld_markForWrite@f4m_1401e3550@@YAXPEBVhknpBSWorld@1@@Z": "?markForWrite@hknpBSWorld@@QEBAXXZ",
-"?hknpBSWorld_unmarkForRead@f4m_1401e3550@@YAXPEBVhknpBSWorld@1@@Z": "?unmarkForRead@hknpBSWorld@@QEBAXXZ",
-"?hknpBSWorld_unmarkForWrite@f4m_1401e3550@@YAXPEBVhknpBSWorld@1@@Z": "?unmarkForWrite@hknpBSWorld@@QEBAXXZ"
-},
-"3": {
-"??$ForEachAnimationGraph@UHasRagdollFunctor@RagdollSystemUtils@f4m_1401e4420@@@BSAnimationGraphManager@f4m_1401e4420@@QEAAXAEAUHasRagdollFunctor@RagdollSystemUtils@1@@Z": "??$ForEachAnimationGraph@UHasRagdollFunctor@RagdollSystemUtils@@@BSAnimationGraphManager@@QEAAXAEAUHasRagdollFunctor@RagdollSystemUtils@@@Z",
-"??RHasRagdollFunctor@RagdollSystemUtils@f4m_1401e4420@@QEAA?AW4ForEachResult@BSContainer@2@AEBV?$BSTSmartPointer@VBShkbAnimationGraph@f4m_1401e4420@@UBSTSmartPointerIntrusiveRefCount@2@@2@@Z": "??RHasRagdollFunctor@RagdollSystemUtils@@QEAA?AW4ForEachResult@BSContainer@@AEBV?$BSTSmartPointer@VBShkbAnimationGraph@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
-"?AnimationSystemUtils_SyncFromTargetFunctor_op_call@f4m_1401e4680@@YAIPEAXPEAUElement@1@@Z": "??RSyncFromTargetFunctor@AnimationSystemUtils@@QEAA?AW4ForEachResult@BSContainer@@AEBV?$BSTSmartPointer@VBShkbAnimationGraph@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
-"?BSAnimationGraphManager_ForEachAnimationGraph@f4m_1401e4550@@YAXPEAUContainer@1@PEAX@Z": "??$ForEachAnimationGraph@UInitRagdollFunctor@RagdollSystemUtils@@@BSAnimationGraphManager@@QEAAXAEAUInitRagdollFunctor@RagdollSystemUtils@@@Z",
-"?BSAnimationGraphManager_ForEachAnimationGraph_2@f4m_1401e4680@@YAXPEAUContainer@1@PEAX@Z": "??$ForEachAnimationGraph@USyncFromTargetFunctor@AnimationSystemUtils@@@BSAnimationGraphManager@@QEAAXAEAUSyncFromTargetFunctor@AnimationSystemUtils@@@Z",
-"?BSSpinLock_Lock@f4m_1401e4550@@YAXPEAUBSSpinLock@@I@Z": "?Lock@BSSpinLock@@QEAAXPEBD@Z",
-"?BSSpinLock_Lock@f4m_1401e4680@@YAXPEAUBSSpinLock@@I@Z": "?Lock@BSSpinLock@@QEAAXPEBD@Z",
-"?RagdollSystemUtils_InitRagdollFunctor_op_call@f4m_1401e4550@@YAIPEAXPEAUElement@1@@Z": "??RInitRagdollFunctor@RagdollSystemUtils@@QEAA?AW4ForEachResult@BSContainer@@AEBV?$BSTSmartPointer@VBShkbAnimationGraph@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
-"?etMemContextS@f4m_1401e4420@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?etMemContextS@f4m_1401e4550@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?etMemContextS@f4m_1401e4680@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
-"4": {
-"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?DAT_1438cc980@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA"
 }
 }

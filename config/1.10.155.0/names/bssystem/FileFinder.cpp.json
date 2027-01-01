@@ -1,5 +1,53 @@
 {
-"1": {
+"2": {
+"??0NiFile@f4m_141b4ee20@@QEAA@PEBDW4OpenMode@01@_K@Z": "??0NiFile@@QEAA@PEBDW4OpenMode@0@_K@Z",
+"??1FileFinder@f4m_141b4ed30@@QEAA@XZ": "??1FileFinder@@QEAA@XZ",
+"??1NiFile@f4m_141b4ee20@@UEAA@XZ": "??1NiFile@@UEAA@XZ",
+"?AccessFile@FileFinder@f4m_141b4ee20@@SA_NPEBDW4OpenMode@NiFile@2@@Z": "?AccessFile@FileFinder@@SA_NPEBDW4OpenMode@NiFile@@@Z",
+"?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
+"?Allocate@MemoryManager@f4m_141b4f7d0@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?BSTArrayBase_dtor@f4m_141b4ed30@@YAXPEAUBSTArrayBase@@@Z": "??1BSTArrayBase@@IEAA@XZ",
+"?BSTArrayHeapAllocator_dtor@f4m_141b4ed30@@YAXPEAVBSTArrayHeapAllocator@@@Z": "??1BSTArrayHeapAllocator@@IEAA@XZ",
+"?DAT_1438cc980@f4m_141b4ed30@@3DA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cc980@f4m_141b4f7d0@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_141b4ed30@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?DAT_1438cce00@f4m_141b4f7d0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?FileFinder_pFinder@f4m_141b4ed30@@3PEAVFileFinder@1@EA": "?pFinder@FileFinder@@1PEAV1@EA",
+"?FileFinder_pFinder@f4m_141b4ee20@@3PEAVFileFinder@1@EA": "?pFinder@FileFinder@@1PEAV1@EA",
+"?LookForFile@FileFinder@f4m_141b4ee20@@IEAA?AW4FILE_LOCATION@12@PEADII@Z": "?LookForFile@FileFinder@@IEAA?AW4FILE_LOCATION@1@PEADII@Z",
+"?MemoryManager_Deallocate@f4m_141b4ed30@@YAXPEAX0_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?MemoryManager_UpdateInitState@f4m_141b4ed30@@YAXPEAXPEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?UpdateInitState@MemoryManager@f4m_141b4f7d0@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?_AddPath@FileFinder@f4m_141b4f7d0@@QEAAXPEBD@Z": "?_AddPath@FileFinder@@QEAAXPEBD@Z",
+"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+},
+"3": {
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?AllocateDefaultAlignedBytes@@YAPEAX_K@Z": "??2@YAPEAX_K@Z",
+"?BSFile_ctor@@YA_KPEAEPEADI_K_N@Z": "??0BSFile@@QEAA@PEBDW4OpenMode@NiFile@@_K_N@Z",
+"?DAT_1438cc980@@3EA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?FileFinder_GetFile@@YAPEAEPEADIII@Z": "?GetFile@FileFinder@@SAPEAVNiFile@@PEBDW4OpenMode@2@II@Z",
+"?FileFinder_pFinder@@3PEAEEA": "?pFinder@FileFinder@@1PEAV1@EA"
+},
+"4": {
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"ArchiveManager_bInvalidateOlderFiles": "?bInvalidateOlderFiles@ArchiveManager@@1_NA",
+"ArchiveManager_bUseArchives": "?bUseArchives@ArchiveManager@@1_NA",
+"BSSimpleList_dtor": "??1?$BSSimpleList@PEBD@@QEAA@XZ"
+},
+"5": {
+"?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?BSTArrayBase_SetAllocSize@@YA_NPEAUBSTArrayBase@@AEBUUnknown141b4f050Functor@@III@Z": "?SetAllocSize@BSTArrayBase@@QEAA_NAEBUIAllocatorFunctor@1@III@Z",
+"?DAT_142c496c8@@3PAPEBXA": "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+"?DAT_142c4a948@@3PAPEBXA": "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+"?DAT_1438cc980@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?MemoryManager_UpdateInitState@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
+},
+"6": {
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?AllocateDefaultAlignedBytes@f4m_141b4f240@@YAPEAX_K@Z": "??2@YAPEAX_K@Z",
 "?AllocateSufficient@f4m_141b4fd10@@YAXAEAUBSFixedStringArray@1@I@Z": "??$AllocateSufficient@VBSFixedString@@VBSTArrayHeapAllocator@@@@YAXAEAV?$BSTArray@VBSFixedString@@VBSTArrayHeapAllocator@@@@I@Z",
@@ -18,17 +66,6 @@
 "?BSSimpleList_scalar_deleting_destructor@f4m_141b4fe90@@YAPEAXPEAXH@Z": "??_G?$BSSimpleList@PEBD@@QEAAPEAXI@Z",
 "?BSSimpleList_scalar_deleting_destructor@f4m_141b50000@@YAPEAXPEAUListNode@1@I@Z": "??_G?$BSSimpleList@PEBD@@QEAAPEAXI@Z",
 "?BSTArrayBase_SetAllocSize@f4m_141b4fd10@@YAXAEAUBSTArrayBase@@AEAUIAllocatorFunctor@2@III@Z": "?SetAllocSize@BSTArrayBase@@QEAA_NAEBUIAllocatorFunctor@1@III@Z",
-"?BSTArrayBase_ctor@f4m_141b4fd80@@YAXPEAUBSTArrayBase@@@Z": "??0BSTArrayBase@@QEAA@XZ",
-"?BSTArrayBase_dtor@f4m_141b4fe40@@YAXPEAUBSTArrayBase@@@Z": "??1BSTArrayBase@@IEAA@XZ",
-"?BSTArrayHeapAllocator_ctor@f4m_141b4fd80@@YAXPEAVBSTArrayHeapAllocator@@@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ",
-"?BSTArrayHeapAllocator_dtor@f4m_141b4fe40@@YAXPEAVBSTArrayHeapAllocator@@@Z": "??1BSTArrayHeapAllocator@@IEAA@XZ",
-"?BSTArray_Add@f4m_141b4fcb0@@YAIPEAVPointerArray@1@PEAX@Z": "??$Add@PEAD@?$BSTArray@PEBDVBSTArrayHeapAllocator@@@@QEAAIPEAD@Z",
-"?BSTArray_AddUninitialized@CharPtrArray@f4m_141b4fef0@@QEAAIXZ": "?AddUninitialized@?$BSTArray@PEBDVBSTArrayHeapAllocator@@@@AEAAIXZ",
-"?BSTArray_Clear@f4m_141b4ff40@@YAXPEAUBSTArrayOfPointerEntries@1@_N@Z": "?Clear@?$BSTArray@PEBDVBSTArrayHeapAllocator@@@@QEAAX_N@Z",
-"?BSTArray_MoveItems@f4m_141b4ffa0@@YAXPEAUCharPtrArray@1@III@Z": "?MoveItems@?$BSTArray@PEBDVBSTArrayHeapAllocator@@@@AEAAXIII@Z",
-"?BSTArray_RemoveFast@ItemArray@f4m_141b50090@@QEAAXII@Z": "?RemoveFast@?$BSTArray@PEBDVBSTArrayHeapAllocator@@@@QEAAXII@Z",
-"?BSTArray_ctor@f4m_141b4fd80@@YAPEAURecordArray@1@PEAU21@@Z": "??0?$BSTArray@PEBDVBSTArrayHeapAllocator@@@@QEAA@XZ",
-"?BSTArray_dtor@CharPtrArray@f4m_141b4fe40@@QEAAXXZ": "??1?$BSTArray@PEBDVBSTArrayHeapAllocator@@@@QEAA@XZ",
 "?CombineFileNames@FileFinder@f4m_141b4f9d0@@SAXPEAD00@Z": "?CombineFileNames@FileFinder@@SAXPEAD00@Z",
 "?DAT_142c4be78@f4m_141b4f240@@3QBDB": "??_C@_01NBENCBCI@?$CK?$AA@",
 "?DAT_142c9e97c@f4m_141b4f240@@3QBDB": "??_C@_01OGPIMHDM@?$DP?$AA@",
@@ -85,53 +122,5 @@
 "NiFile_SetFileAccessFunc": "?SetFileAccessFunc@NiFile@@SAXP6A_NPEBDW4OpenMode@1@@Z@Z",
 "NiFile_SetFileCreateFunc": "?SetFileCreateFunc@NiFile@@SAXP6APEAV1@PEBDW4OpenMode@1@I@Z@Z",
 "etMemContextS": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
-"2": {
-"??0NiFile@f4m_141b4ee20@@QEAA@PEBDW4OpenMode@01@_K@Z": "??0NiFile@@QEAA@PEBDW4OpenMode@0@_K@Z",
-"??1FileFinder@f4m_141b4ed30@@QEAA@XZ": "??1FileFinder@@QEAA@XZ",
-"??1NiFile@f4m_141b4ee20@@UEAA@XZ": "??1NiFile@@UEAA@XZ",
-"?AccessFile@FileFinder@f4m_141b4ee20@@SA_NPEBDW4OpenMode@NiFile@2@@Z": "?AccessFile@FileFinder@@SA_NPEBDW4OpenMode@NiFile@@@Z",
-"?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
-"?Allocate@MemoryManager@f4m_141b4f7d0@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?BSTArrayBase_dtor@f4m_141b4ed30@@YAXPEAUBSTArrayBase@@@Z": "??1BSTArrayBase@@IEAA@XZ",
-"?BSTArrayHeapAllocator_dtor@f4m_141b4ed30@@YAXPEAVBSTArrayHeapAllocator@@@Z": "??1BSTArrayHeapAllocator@@IEAA@XZ",
-"?DAT_1438cc980@f4m_141b4ed30@@3DA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cc980@f4m_141b4f7d0@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141b4ed30@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?DAT_1438cce00@f4m_141b4f7d0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?FileFinder_pFinder@f4m_141b4ed30@@3PEAVFileFinder@1@EA": "?pFinder@FileFinder@@1PEAV1@EA",
-"?FileFinder_pFinder@f4m_141b4ee20@@3PEAVFileFinder@1@EA": "?pFinder@FileFinder@@1PEAV1@EA",
-"?LookForFile@FileFinder@f4m_141b4ee20@@IEAA?AW4FILE_LOCATION@12@PEADII@Z": "?LookForFile@FileFinder@@IEAA?AW4FILE_LOCATION@1@PEADII@Z",
-"?MemoryManager_Deallocate@f4m_141b4ed30@@YAXPEAX0_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_UpdateInitState@f4m_141b4ed30@@YAXPEAXPEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?UpdateInitState@MemoryManager@f4m_141b4f7d0@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?_AddPath@FileFinder@f4m_141b4f7d0@@QEAAXPEBD@Z": "?_AddPath@FileFinder@@QEAAXPEBD@Z",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
-"3": {
-"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?AllocateDefaultAlignedBytes@@YAPEAX_K@Z": "??2@YAPEAX_K@Z",
-"?BSFile_ctor@@YA_KPEAEPEADI_K_N@Z": "??0BSFile@@QEAA@PEBDW4OpenMode@NiFile@@_K_N@Z",
-"?DAT_1438cc980@@3EA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?FileFinder_GetFile@@YAPEAEPEADIII@Z": "?GetFile@FileFinder@@SAPEAVNiFile@@PEBDW4OpenMode@2@II@Z",
-"?FileFinder_pFinder@@3PEAEEA": "?pFinder@FileFinder@@1PEAV1@EA"
-},
-"4": {
-"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"ArchiveManager_bInvalidateOlderFiles": "?bInvalidateOlderFiles@ArchiveManager@@1_NA",
-"ArchiveManager_bUseArchives": "?bUseArchives@ArchiveManager@@1_NA",
-"BSSimpleList_dtor": "??1?$BSSimpleList@PEBD@@QEAA@XZ"
-},
-"5": {
-"?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
-"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?BSTArrayBase_SetAllocSize@@YA_NPEAUBSTArrayBase@@AEBUUnknown141b4f050Functor@@III@Z": "?SetAllocSize@BSTArrayBase@@QEAA_NAEBUIAllocatorFunctor@1@III@Z",
-"?DAT_142c496c8@@3PAPEBXA": "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
-"?DAT_142c4a948@@3PAPEBXA": "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
-"?DAT_1438cc980@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_UpdateInitState@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
 }
 }

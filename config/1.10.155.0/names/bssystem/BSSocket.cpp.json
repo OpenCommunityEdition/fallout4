@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?BSSocketError_FromPlatformCode@f4m_141b671b0@@YAXPEAHH@Z": "?FromPlatformCode@BSSocketError@@SA?AV1@H@Z",
 "?BSSocket_Close@f4m_141b67140@@YAXPEAVSocket_141b67140@1@@Z": "?Close@BSSocket@@QEAAXXZ",
 "?BSSocket_Disconnect@f4m_141b67100@@YAXPEAVSocket_141b67100@1@@Z": "?Disconnect@BSSocket@@QEAAXXZ",

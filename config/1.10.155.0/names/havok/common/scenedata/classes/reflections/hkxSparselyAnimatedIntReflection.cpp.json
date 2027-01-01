@@ -1,7 +1,5 @@
 {
-"1": {
-"??1hkxSparselyAnimatedInt@f4m_141ab8840@@UEAA@XZ": "??1hkxSparselyAnimatedInt@@UEAA@XZ",
-"??_7hkBaseObject@f4m_141ab8840@@6B@": "??_7hkBaseObject@@6B@",
+"2": {
 "?DAT_142e07308@f4m_141ab87f0@@3EA": "??_7hkxSparselyAnimatedInt@@6B@",
 "?DAT_142e07308@f4m_141ab8820@@3PAEA": "??_7hkxSparselyAnimatedInt@@6B@",
 "?DAT_142e07308@f4m_141ab8830@@3PAEA": "??_7hkxSparselyAnimatedInt@@6B@",
@@ -12,14 +10,11 @@
 "?finishLoadedObjecthkxSparselyAnimatedInt_f@f4m_141ab87f0@@YAXPEAX@Z": "finishLoadedObjecthkxSparselyAnimatedInt",
 "?getVtablehkxSparselyAnimatedInt_f@f4m_141ab8820@@YAPEAXXZ": "getVtablehkxSparselyAnimatedInt",
 "?getVtablehkxSparselyAnimatedInt_f@f4m_142aea7c0@@YAPEBUhkClass@1@XZ": "getVtablehkxSparselyAnimatedInt",
-"?hkContainerHeapAllocator_s_alloc@f4m_141ab8840@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141ab88f0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkReferencedObjectClass_f@f4m_142aea750@@3DA": "?hkReferencedObjectClass@@3VhkClass@@B",
 "?hkxSparselyAnimatedIntClass_Members@f4m_142aea750@@3DA": "hkxSparselyAnimatedIntClass_Members",
 "?hkxSparselyAnimatedIntClass_f@f4m_142aea750@@3DA": "?hkxSparselyAnimatedIntClass@@3VhkClass@@B",
 "?hkxSparselyAnimatedIntTypeInfo_f@f4m_142aea7c0@@3UhkTypeInfo@1@A": "?hkxSparselyAnimatedIntTypeInfo@@3VhkTypeInfo@@B",
 "?hkxSparselyAnimatedInt_ctor@f4m_141ab8830@@YAPEAUObject@1@PEAU21@@Z": "??0hkxSparselyAnimatedInt@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hkxSparselyAnimatedInt_op_delete@f4m_141ab88f0@@YAXPEAUGameObject@1@_K@Z": "??3hkxSparselyAnimatedInt@@SAXPEAX_K@Z",
 "?init_hkxSparselyAnimatedIntTypeInfo@f4m_142aea7c0@@YAXXZ": "`dynamic initializer for 'hkxSparselyAnimatedIntTypeInfo''",
 "?target_141ab8940@f4m_141ab8940@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkxSparselyAnimatedInt@@UEAAPEAXI@Z",
 "hkClass_ctor": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",

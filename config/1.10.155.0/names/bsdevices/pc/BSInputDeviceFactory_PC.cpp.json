@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "??_7BSPCMouseDevice@f4m_141b2f7c0@@6B@": "??_7BSPCMouseDevice@@6B@",
 "?BSInputDeviceFactory_CreateInputDevice@f4m_141b2f5e0@@YAPEAXI@Z": "?CreateInputDevice@BSInputDeviceFactory@@SAPEAVBSInputDevice@@W4INPUT_DEVICE@@@Z",
 "?BSInputDevice_ClearButtonMap@f4m_141b2f7f0@@YAXPEAX@Z": "?ClearButtonMap@BSInputDevice@@IEAAXXZ",

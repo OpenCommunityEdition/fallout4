@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?DAT_142c4a7c0@f4m_141f782c0@@3PAPEAXA": "??_7hkBaseObject@@6B@",
 "?DAT_142e842b8@f4m_141f782c0@@3PAPEAXA": "??_7hclConstraintSet@@6B@",
 "?hclConstraintSet_createInstanceData@f4m_141f78300@@YAHPEBVhclConstraintSet@1@@Z": "?createInstanceData@hclConstraintSet@@UEBAPEAVhkReferencedObject@@PEBVhclSimClothInstance@@@Z",
@@ -8,7 +8,6 @@
 "?hclConstraintSet_getTransformSetUsage@f4m_141f78340@@YAXPEAVhclConstraintSet@1@@Z": "?getTransformSetUsage@hclConstraintSet@@UEBAXAEAVhclTransformSetUsageTracker@@@Z",
 "?hclConstraintSet_spuElfsSupported@f4m_141f78320@@YAHPEBVhclConstraintSet@1@@Z": "?spuElfsSupported@hclConstraintSet@@UEBAIXZ",
 "?hclConstraintSet_spuSupported@f4m_141f78310@@YAPEAEPEBXPEAE@Z": "?spuSupported@hclConstraintSet@@UEBA?AVhkBool@@PEBVhclSimClothInstance@@@Z",
-"?hkEnum_ctor@f4m_141f78350@@YAPEAUSelf141f78350@1@PEAU21@H@Z": "??0?$hkEnum@W4hclConstraintSetType@@I@@QEAA@W4hclConstraintSetType@@@Z",
 "?hkStringPtr_dtor@f4m_141f782c0@@YAXPEAX@Z": "??1hkStringPtr@@QEAA@XZ",
 "DAT_142cbbfc0": "??_C@_07EMPPFCON@Unnamed?$AA@",
 "DAT_142e842b8": "??_7hclConstraintSet@@6B@",

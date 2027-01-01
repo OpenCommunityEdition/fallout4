@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "??0BGSNativeTerminalForm@f4m_1400544c0@@QEAA@XZ": "??0BGSNativeTerminalForm@@QEAA@XZ",
 "??_7BGSNativeTerminalForm@f4m_1400544c0@@6B@": "??_7BGSNativeTerminalForm@@6B@",
 "??_7BaseFormComponent@f4m_140054980@@6B@": "??_7BaseFormComponent@@6B@",
@@ -8,7 +8,6 @@
 "?BGSNativeTerminalForm_ClearDataComponent@f4m_140054500@@YAXPEAX@Z": "?ClearDataComponent@BGSNativeTerminalForm@@UEAAXXZ",
 "?BGSNativeTerminalForm_CopyComponent@f4m_140054590@@YAX_K0@Z": "?CopyComponent@BGSNativeTerminalForm@@UEAAXPEAVBaseFormComponent@@@Z",
 "?BGSNativeTerminalForm_CopyComponent_2@NativeTerminalForm@f4m_1400545e0@@QEAAXPEBUFormComponent@2@@Z": "?CopyComponent@BGSNativeTerminalForm@@UEAAXPEAVBaseFormComponent@@PEAVTESForm@@@Z",
-"?BGSNativeTerminalForm_GetFormComponentType@f4m_1400549d0@@YAIPEBVBGSNativeTerminalForm@1@@Z": "?GetFormComponentType@BGSNativeTerminalForm@@UEBAIXZ",
 "?BGSNativeTerminalForm_InitComponent@f4m_140054510@@YAX_K0@Z": "?InitComponent@BGSNativeTerminalForm@@UEAAXPEAVTESForm@@@Z",
 "?BGSNativeTerminalForm_InitializeDataComponent@f4m_1400544f0@@YAX_J@Z": "?InitializeDataComponent@BGSNativeTerminalForm@@UEAAXXZ",
 "?BGSNativeTerminalForm_scalar_deleting_destructor@f4m_140054980@@YAPEAVBaseFormComponent@1@PEAV21@I@Z": "??_EBGSNativeTerminalForm@@UEAAPEAXI@Z",

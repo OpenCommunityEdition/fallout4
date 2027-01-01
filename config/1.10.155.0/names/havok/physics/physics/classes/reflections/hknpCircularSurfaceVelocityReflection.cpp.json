@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?DAT_142dba648@f4m_141e04450@@3QBDB": "??_7hknpSurfaceVelocity@@6B@",
 "?DAT_142e8f380@f4m_141e04400@@3EA": "??_7hknpCircularSurfaceVelocity@@6B@",
 "?DAT_142e8f380@f4m_141e04430@@3PAEA": "??_7hknpCircularSurfaceVelocity@@6B@",
@@ -16,19 +16,23 @@
 "?getVtablehknpCircularSurfaceVelocity_f@f4m_141e04430@@YAPEAXXZ": "getVtablehknpCircularSurfaceVelocity",
 "?getVtablehknpCircularSurfaceVelocity_f@f4m_142b0fd20@@YAPEAXXZ": "getVtablehknpCircularSurfaceVelocity",
 "?hkClass_ctor@f4m_142b0fcb0@@YAXPEAXPEBD0H0H0H0H00HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141e04480@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_141e04480@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hknpCircularSurfaceVelocityClass_Members@f4m_142b0fcb0@@3PAEA": "hknpCircularSurfaceVelocityClass_Members",
 "?hknpCircularSurfaceVelocityClass_f@f4m_142b0fcb0@@3PAEA": "?hknpCircularSurfaceVelocityClass@@3VhkClass@@B",
 "?hknpCircularSurfaceVelocityTypeInfo_f@f4m_142b0fd20@@3PEBDEB": "?hknpCircularSurfaceVelocityTypeInfo@@3VhkTypeInfo@@B",
 "?hknpCircularSurfaceVelocity_ctor@f4m_141e04440@@YAPEAUDispatchObject141e04440@1@PEAU21@@Z": "??0hknpCircularSurfaceVelocity@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hknpCircularSurfaceVelocity_dtor@f4m_141e04460@@YAXPEAX@Z": "??1hknpCircularSurfaceVelocity@@UEAA@XZ",
-"?hknpCircularSurfaceVelocity_op_delete@f4m_141e04480@@YAXPEAX_K@Z": "??3hknpCircularSurfaceVelocity@@SAXPEAX_K@Z",
-"?hknpCircularSurfaceVelocity_op_new@f4m_141e04470@@YAPEAXPEAX0@Z": "??2hknpCircularSurfaceVelocity@@SAPEAX_KPEAX@Z",
 "?hknpSurfaceVelocityClass@f4m_142b0fcb0@@3PAEA": "?hknpSurfaceVelocityClass@@3VhkClass@@B",
 "?hknpSurfaceVelocity_ctor@f4m_141e04450@@YAPEAUDispatchObject141e04450@1@PEAU21@@Z": "??0hknpSurfaceVelocity@@IEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?init_hknpCircularSurfaceVelocityClass@f4m_142b0fcb0@@YAXXZ": "`dynamic initializer for 'hknpCircularSurfaceVelocityClass''",
 "?init_hknpCircularSurfaceVelocityTypeInfo@f4m_142b0fd20@@YAXXZ": "`dynamic initializer for 'hknpCircularSurfaceVelocityTypeInfo''",
 "?target_141e044d0@f4m_141e044d0@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhknpCircularSurfaceVelocity@@UEAAPEAXI@Z",
+"DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
+"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
+},
+"3": {
+"?hkMemoryRouter_s_memoryRouter@f4m_141e04480@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_141e04480@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hknpCircularSurfaceVelocity_op_delete@f4m_141e04480@@YAXPEAX_K@Z": "??3hknpCircularSurfaceVelocity@@SAXPEAX_K@Z",
+"?hknpCircularSurfaceVelocity_op_new@f4m_141e04470@@YAPEAXPEAX0@Z": "??2hknpCircularSurfaceVelocity@@SAPEAX_KPEAX@Z",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
 }

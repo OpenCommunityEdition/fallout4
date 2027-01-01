@@ -1,75 +1,1730 @@
 #include "f4_common.h"
+#include "MemoryManager.h"
+#include <stdexcept>
+#include <stdlib.h>
+#include <xmmintrin.h>
+#include "BSTArray.h"
+#include <emmintrin.h>
+#include <stdio.h>
+#include "hkPlanarPrelude.h"
 #include "NiPoint3.h"
-#include <string.h>
 #include <new>
+#include <stdint.h>
+#include "BSSpinLock.h"
+#include <string.h>
+#include <intrin.h>
+#include <DirectXMath.h>
 
-// @f4 0x14027d800
-// BSTScatterTableKernel<BSTScatterTableTraits<NiPoint3,unsigned int,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<NiPoint3>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3,   bstscattertable.h:438
-namespace f4m_14027d810 {
-struct ScatterEntry_14027d810 {
-    NiPoint3 key;
-    uint32_t value;
-    ScatterEntry_14027d810* next;
+// @f4 0x1402745d0
+// hkMxVectorUtil::hkMxVectorfUtil_Implementation::rotateDirectionH   hkmxvectorfutil.inl:1154
+namespace f4m_1402745e0 {
+// src: reasoned (Shared/NVFlex/utility.cpp): out = A * B for a 3-column matrix A (three SSE columns) and four SSE
+// columns of B, each output column the combination of A's columns by B's x, y and z.
 
-    ScatterEntry_14027d810(const NiPoint3& newKey, const uint32_t& newValue, ScatterEntry_14027d810* nextEntry)
-        : key(newKey), value(newValue), next(nextEntry) {}
+void hkMxVectorUtil_hkMxVectorfUtil_Implementation_rotateDirectionH(const __m128* a, const __m128* b, __m128* out)
+{
+    const __m128 a0 = a[0], a1 = a[1], a2 = a[2];
+    const __m128 b0 = b[0], b1 = b[1], b2 = b[2], b3 = b[3];
+    out[0] = _mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(b0, b0, 0x00), a0), _mm_mul_ps(_mm_shuffle_ps(b0, b0, 0x55), a1)), _mm_mul_ps(_mm_shuffle_ps(b0, b0, 0xaa), a2));
+    out[1] = _mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(b1, b1, 0x00), a0), _mm_mul_ps(_mm_shuffle_ps(b1, b1, 0x55), a1)), _mm_mul_ps(_mm_shuffle_ps(b1, b1, 0xaa), a2));
+    out[2] = _mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(b2, b2, 0x00), a0), _mm_mul_ps(_mm_shuffle_ps(b2, b2, 0x55), a1)), _mm_mul_ps(_mm_shuffle_ps(b2, b2, 0xaa), a2));
+    out[3] = _mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(b3, b3, 0x00), a0), _mm_mul_ps(_mm_shuffle_ps(b3, b3, 0x55), a1)), _mm_mul_ps(_mm_shuffle_ps(b3, b3, 0xaa), a2));
+}
+}   // namespace f4m_1402745e0
+
+// @f4 0x1402746d0
+// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
+namespace f4m_1402746e0 {
+extern void* DAT_1458cd0a0;
+
+void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
+
+// Passes a non-null item and its key to the global manager's second list; always returns false.
+bool lambda_3917b636_op_call(const uint32_t& key, void* const& item)
+{
+    if (item) {
+        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1458cd0a0) + 0x200, item, key);
+    }
+    return false;
+}
+}   // namespace f4m_1402746e0
+
+// @f4 0x140274720
+// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
+namespace f4m_140274730 {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
 };
 
-struct ScatterTable_14027d810;
-extern ScatterEntry_14027d810* BSTScatterTableKernel_GetNewEntry(ScatterTable_14027d810* table, ScatterEntry_14027d810* entries);
-extern void BSCRC32_GenerateCRC(uint32_t* outHash, const void* data, uint32_t size, uint32_t seed);
+extern void* DAT_1458cd0a0;
 
-struct ScatterTable_14027d810 {
-    uint32_t flagsOrReserved;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFreeIndex;
-    ScatterEntry_14027d810* sentinel;
+void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
 
-    bool SetAt(ScatterEntry_14027d810* entries, uint32_t hash, const NiPoint3* key, const uint32_t* value);
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(DAT_1458cd0a0);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace f4m_140274730
+
+// @f4 0x140274770
+// NVFlex::errorCallback   utility.cpp:170
+namespace f4m_140274780 {
+extern "C" __declspec(dllimport) int __cdecl printf(const char*, ...);
+extern const char DAT_142c68198[];
+
+void NVFlex_errorCallback()
+{
+    printf(DAT_142c68198);
+}
+}   // namespace f4m_140274780
+
+// @f4 0x140274790
+// NVFlex::expandPredictedAabb   utility.cpp:176
+namespace f4m_1402747a0 {
+class NiPoint3 {
+public:
+  float x, y, z;
+  NiPoint3() {}
+  NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+  NiPoint3(const NiPoint3 &r) : x(r.x), y(r.y), z(r.z) {}
 };
 
-bool ScatterTable_14027d810::SetAt(ScatterEntry_14027d810* entries, uint32_t hash, const NiPoint3* key, const uint32_t* value) {
-    bool result = false;
-    if (entries) {
-        ScatterEntry_14027d810* entry = &entries[hash & (capacity - 1)];
-        if (!entry->next) {
-            new (entry) ScatterEntry_14027d810(*key, *value, sentinel);
-            --freeCount;
-            result = true;
-        } else {
-            ScatterEntry_14027d810* cur = entry;
-            do {
-                if (cur->key.x == key->x && cur->key.y == key->y && cur->key.z == key->z) {
-                    cur->value = *value;
-                    result = true;
-                    break;
-                }
-                cur = cur->next;
-            } while (cur != sentinel);
+template <class T> inline T Min(T a, T b) { return !(a >= b) ? a : b; }
+template <class T> inline T Max(T a, T b) { return a > b ? a : b; }
 
-            if (!result) {
-                ScatterEntry_14027d810* freeEntry = BSTScatterTableKernel_GetNewEntry(this, entries);
-                if (freeEntry) {
-                    uint32_t existingHash;
-                    BSCRC32_GenerateCRC(&existingHash, entry, 0xc, 0);
-                    ScatterEntry_14027d810* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) ScatterEntry_14027d810(*key, *value, entry->next);
-                        entry->next = freeEntry;
-                    } else {
-                        while (home->next != entry) {
-                            home = home->next;
-                        }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry_14027d810), entry, sizeof(ScatterEntry_14027d810));
-                        home->next = freeEntry;
-                        new (entry) ScatterEntry_14027d810(*key, *value, sentinel);
-                    }
-                    result = true;
-                }
+namespace NVFlex {
+void expandPredictedAabb(NiPoint3 &lower, NiPoint3 &upper, float pad, const NiPoint3 &pos, const NiPoint3 &vel,
+                         float dt);
+
+// src: PC_PDB_2019 0x1402747a0
+void expandPredictedAabb(NiPoint3 &lower, NiPoint3 &upper, float pad, const NiPoint3 &pos, const NiPoint3 &vel,
+                         float dt) {
+  NiPoint3 hi = pos;
+  NiPoint3 lo = pos;
+  hi.x += vel.x > 0.0f ? vel.x * dt + pad : pad;
+  hi.y += vel.y > 0.0f ? vel.y * dt + pad : pad;
+  hi.z += vel.z > 0.0f ? vel.z * dt + pad : pad;
+  lo.x += !(vel.x >= 0.0f) ? vel.x * dt - pad : -pad;
+  lo.y += !(vel.y >= 0.0f) ? vel.y * dt - pad : -pad;
+  lo.z += !(vel.z >= 0.0f) ? vel.z * dt - pad : -pad;
+  float lx = Min(lower.x, lo.x);
+  float ly = Min(lower.y, lo.y);
+  float lz = Min(lower.z, lo.z);
+  lower.x = lx;
+  lower.y = ly;
+  lower.z = lz;
+  float ux = Max(upper.x, hi.x);
+  float uy = Max(upper.y, hi.y);
+  float uz = Max(upper.z, hi.z);
+  upper.x = ux;
+  upper.y = uy;
+  upper.z = uz;
+}
+} // namespace NVFlex
+}   // namespace f4m_1402747a0
+
+// @f4 0x140274b00
+// NVFlex::getHavokWorld   utility.cpp:202
+namespace f4m_140274b10 {
+extern "C" void* TESObjectCELL_GetbhkWorld(void* self);
+extern "C" void* pPlayer;
+
+extern "C" void* NVFlex_getHavokWorld()
+{
+    void* global = pPlayer;
+    if (global == nullptr) {
+        return nullptr;
+    }
+    void* cell = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(global) + 0xB8);
+    if (cell == nullptr) {
+        return nullptr;
+    }
+    void* world = TESObjectCELL_GetbhkWorld(cell);
+    if (world == nullptr) {
+        return nullptr;
+    }
+    return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(world) + 0x60);
+}
+}   // namespace f4m_140274b10
+
+// @f4 0x140279ab0
+// NVFlex::convertSphereShape   utility.cpp:534
+namespace f4m_140279ac0 {
+extern const float fHk2BSScaleSC;
+
+// src: RTTI
+class hknpSphereShape
+{
+public:
+	char pad00[0x14];
+	float m_convexRadius;
+};
+
+// src: PC_PDB_2019 FlexCollisionGeometry
+union FlexCollisionGeometry
+{
+	struct
+	{
+		float mRadius;
+	} mSphere;
+	struct
+	{
+		void* mMesh;
+		float mScale;
+	} mTriMesh;
+};
+
+// src: PC_PDB_2019 BSTArray<FlexCollisionGeometry,NVFlex::PinnedArrayAllocator>
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+	uint32_t Grow()
+	{
+		BSTArrayAllocatorFunctor<Allocator> functor(this);
+		return AddUninitialized(functor, this->uiAllocSize, sizeof(T));
+	}
+
+	T& operator[](uint32_t auiIndex)
+	{
+		return static_cast<T*>(this->pBuffer)[auiIndex];
+	}
+};
+
+namespace NVFlex
+{
+	// src: PC_PDB_2019 NVFlex::PinnedArrayAllocator
+	class PinnedArrayAllocator
+	{
+	public:
+		void* pBuffer;
+		unsigned int uiAllocSize;
+	};
+
+	// src: PC_PDB_2019 NVFlex::CollisionObjectInfo
+	struct CollisionObjectInfo
+	{
+		uint32_t ng;
+		uint32_t ns;
+		uint32_t g0;
+		uint32_t s0;
+		uint32_t idx;
+		uint32_t bodyId;
+		bool keepInCache;
+		bool isStatic;
+	};
+
+	void convertSphereShape(const hknpSphereShape& shape, float scale, bool bodyIsInCache, CollisionObjectInfo& objectInfo, BSTArray<FlexCollisionGeometry, PinnedArrayAllocator>& geometries, BSTArray<int, PinnedArrayAllocator>& flags);
+}
+
+// src: PC_PDB_2019 0x140279ac0
+void NVFlex::convertSphereShape(const hknpSphereShape& shape, float scale, bool bodyIsInCache, CollisionObjectInfo& objectInfo, BSTArray<FlexCollisionGeometry, PinnedArrayAllocator>& geometries, BSTArray<int, PinnedArrayAllocator>& flags)
+{
+	const uint32_t shapeIndex = objectInfo.s0 + objectInfo.ns++;
+	const uint32_t geometryIndex = objectInfo.g0 + objectInfo.ng;
+
+	if (!bodyIsInCache)
+	{
+		geometries.Grow();
+		flags.Grow();
+		++objectInfo.ng;
+
+		FlexCollisionGeometry g;
+		g.mSphere.mRadius =scale * shape.m_convexRadius * fHk2BSScaleSC;
+		geometries[geometryIndex] = g;
+		flags[shapeIndex] = 0;
+	}
+}
+}   // namespace f4m_140279ac0
+
+// @f4 0x14027a090
+// NVFlex::isEmpty   utility.cpp:1421
+namespace f4m_14027a0a0 {
+struct QuantizedBounds
+{
+    uint16_t minimum[4];
+    uint16_t maximum[4];
+};
+
+bool NVFlex_isEmpty(const QuantizedBounds& bounds)
+{
+    return bounds.maximum[0] < bounds.minimum[0] ||
+           bounds.maximum[1] < bounds.minimum[1] ||
+           bounds.maximum[2] < bounds.minimum[2];
+}
+}   // namespace f4m_14027a0a0
+
+// @f4 0x14027a0c0
+// NVFlex::isEmpty   utility.cpp:1425
+namespace f4m_14027a0d0 {
+struct Object
+{
+    __m128 unknown000;
+    __m128 unknown010;
+};
+
+bool NVFlex_isEmpty_2(const Object* object)
+{
+    __m128 second = object->unknown010;
+    __m128 first = object->unknown000;
+    return _mm_ucomilt_ss(_mm_shuffle_ps(second, second, 0), _mm_shuffle_ps(first, first, 0))
+        || _mm_ucomilt_ss(_mm_shuffle_ps(second, second, 0x55), _mm_shuffle_ps(first, first, 0x55))
+        || _mm_ucomilt_ss(_mm_shuffle_ps(second, second, 0xaa), _mm_shuffle_ps(first, first, 0xaa));
+}
+}   // namespace f4m_14027a0d0
+
+// @f4 0x14027a320
+// NVFlex::printInt   utility.cpp:1446
+namespace f4m_14027a330 {
+struct BoundsBox_14027a330 {
+    uint16_t minX;  
+    uint16_t minY;  
+    uint16_t minZ;  
+    uint16_t unk06; 
+    uint16_t maxX;  
+    uint16_t maxY;  
+    uint16_t maxZ;  
+};
+
+int NVFlex_printInt(const BoundsBox_14027a330* box)
+{
+    return printf("[(%i, %i, %i), (%i, %i, %i)]",
+                  box->minX, box->minY, box->minZ,
+                  box->maxX, box->maxY, box->maxZ);
+}
+}   // namespace f4m_14027a330
+
+// @f4 0x14027a370
+// NVFlex::printHknpShapeInfo   utility.cpp:1487
+#pragma push_macro("g_vectorfConstants")
+namespace f4m_14027a380 {
+#define g_vectorfConstants g_vectorfConstants_f
+
+
+class hkRefCountedProperties;
+class hkcdVertex;
+class hknpShapeSignals;
+
+// src: PC_PDB_2019, shape type and dispatch names from the shape declarations.
+struct hknpShapeType
+{
+    enum Enum { CONVEX };
+};
+
+struct hknpCollisionDispatchType
+{
+    enum Enum : unsigned char;
+};
+
+// src: PC_PDB_2019 0x14027a380
+class __declspec(align(16)) hknpShape : public hkReferencedObject
+{
+public:
+    virtual hknpShapeType::Enum getType() const;
+    virtual int calcSize() const;
+    virtual void calcAabb(const hkTransformf& transform, hkAabb& aabb) const;
+    virtual hknpShapeSignals* getMutationSignals();
+    virtual int getNumberOfSupportVertices() const;
+    virtual const hkcdVertex* getSupportVertices(hkcdVertex* vertices, int capacity) const;
+    virtual void getSupportingVertex(const hkVector4f& direction, hkcdVertex* vertex) const;
+    virtual void convertVertexIdsToVertices(const unsigned char* ids, int count, hkcdVertex* vertices) const;
+    virtual int getNumberOfFaces() const;
+
+    enum FlagsEnum : unsigned short;
+    hkFlags<FlagsEnum, unsigned short> m_flags;
+    unsigned char m_numShapeKeyBits;
+    hkEnum<hknpCollisionDispatchType::Enum, unsigned char> m_dispatchType;
+    float m_convexRadius;
+    unsigned __int64 m_userData;
+    hkRefCountedProperties* m_properties;
+};
+
+// src: reasoned name for the relative array of convex support vertices.
+template <class T>
+class hkRelArray
+{
+public:
+    int getSize() const { return m_size; }
+    const T* begin() const
+    {
+        return reinterpret_cast<const T*>(reinterpret_cast<const char*>(this) + m_offset);
+    }
+
+private:
+    unsigned short m_size;
+    unsigned short m_offset;
+};
+
+// src: PC_PDB_2019, convex shape class named in the shape utilities.
+class hknpConvexShape : public hknpShape
+{
+public:
+    __declspec(align(16)) hkRelArray<hkVector4f> m_vertices;
+};
+
+extern const char DAT_142c684c8[];
+extern const char DAT_142c684d8[];
+extern const char DAT_142c684e8[];
+extern const char DAT_142c684f0[];
+extern const char DAT_142c684f8[];
+extern const char DAT_142c68508[];
+extern const char DAT_142c68518[];
+extern const char DAT_142c68528[];
+extern const char DAT_142c68538[];
+
+namespace NVFlex
+{
+// src: PC_PDB_2019 0x14027a380
+void printHknpShapeInfo(const hknpShape& s)
+{
+    printf(DAT_142c684c8, s.getNumberOfFaces());
+    printf(DAT_142c684d8, s.m_convexRadius);
+
+    hkAabb aabb;
+    s.calcAabb(hkTransformf::getIdentity(), aabb);
+
+    const float minX = aabb.m_min.getComponent<0>().getReal();
+    const float minY = aabb.m_min.getComponent<1>().getReal();
+    const float maxX = aabb.m_max.getComponent<0>().getReal();
+    const float maxY = aabb.m_max.getComponent<1>().getReal();
+    const float maxZ = aabb.m_max.getComponent<2>().getReal();
+    const float minZ = aabb.m_min.getComponent<2>().getReal();
+    const float x = maxX - minX;
+    const float y = maxY - minY;
+    const float minXY = !(x >= y) ? x : y;
+    const float z = maxZ - minZ;
+    float minExtent = !(z >= minXY) ? z : (!(x >= y) ? x : y);
+    float maxExtent = z > (x > y ? x : y) ? z : (x > y ? x : y);
+    const float diameter = 2.0f * s.m_convexRadius;
+    minExtent -= diameter;
+    maxExtent -= diameter;
+    printf(DAT_142c684e8, minExtent);
+    printf(DAT_142c684f0, maxExtent);
+    printf(DAT_142c684f8, maxExtent / minExtent);
+
+    if (s.getType() == hknpShapeType::CONVEX)
+    {
+        const hknpConvexShape& convex = static_cast<const hknpConvexShape&>(s);
+        const hkTransformf& transform = hkTransformf::getIdentity();
+        hkAabb coreAabb;
+        coreAabb.setEmpty();
+        const int count = convex.m_vertices.getSize();
+        const hkVector4f* vertices = convex.m_vertices.begin();
+
+        for (int i = 0; i < count; i += 4, vertices += 4)
+        {
+            const hkMatrix3f rotation = transform.getRotation();
+            const hkVector4f vertex0 = vertices[0];
+            const hkVector4f vertex1 = vertices[1];
+            const hkVector4f vertex2 = vertices[2];
+            const hkVector4f vertex3 = vertices[3];
+            hkVector4f point0, point1, point2, point3;
+            point0._setRotatedDir(rotation, vertex0);
+            point1._setRotatedDir(rotation, vertex1);
+            point2._setRotatedDir(rotation, vertex2);
+            point3._setRotatedDir(rotation, vertex3);
+            coreAabb.includePoint(point0);
+            coreAabb.includePoint(point1);
+            coreAabb.includePoint(point2);
+            coreAabb.includePoint(point3);
+        }
+
+        coreAabb.m_min.add(transform.getTranslation());
+        coreAabb.m_max.add(transform.getTranslation());
+
+        printf(DAT_142c68508, count);
+
+        hkVector4f extent;
+        coreAabb.getExtents(extent);
+        const hkSimdFloat32 minVertexExtent =
+            extent.getComponent<0>().isLess(extent.getComponent<1>().isLess(extent.getComponent<2>())
+                                                ? extent.getComponent<1>()
+                                                : extent.getComponent<2>())
+                ? extent.getComponent<0>()
+                : (extent.getComponent<1>().isLess(extent.getComponent<2>()) ? extent.getComponent<1>()
+                                                                          : extent.getComponent<2>());
+        const hkSimdFloat32 maxVertexExtent =
+            extent.getComponent<0>().isGreater(extent.getComponent<1>().isGreater(extent.getComponent<2>())
+                                                   ? extent.getComponent<1>()
+                                                   : extent.getComponent<2>())
+                ? extent.getComponent<0>()
+                : (extent.getComponent<1>().isGreater(extent.getComponent<2>()) ? extent.getComponent<1>()
+                                                                             : extent.getComponent<2>());
+        printf(DAT_142c68518, minVertexExtent.getReal());
+        printf(DAT_142c68528, maxVertexExtent.getReal());
+        printf(DAT_142c68538, maxVertexExtent.getReal() / minVertexExtent.getReal());
+    }
+}
+}
+}   // namespace f4m_14027a380
+#pragma pop_macro("g_vectorfConstants")
+
+// @f4 0x14027b8d0
+// NVFlex::shapeString   utility.cpp:1745
+namespace f4m_14027b8e0 {
+extern const char DAT_142c68ec0[];
+
+const char* NVFlex_shapeString(int32_t index)
+{
+    switch (index)
+    {
+    case 0: return "CONVEX";
+    case 1: return "CONVEX_POLYTOPE";
+    case 2: return "SPHERE";
+    case 3: return "CAPSULE";
+    case 4: return "TRIANGLE";
+    case 5: return "COMPRESSED_MESH";
+    case 6: return "EXTERN_MESH";
+    case 7: return "STATIC_COMPOUND";
+    case 8: return "DYNAMIC_COMPOUND";
+    case 9: return "HEIGHT_FIELD";
+    case 10: return "COMPRESSED_HEIGHT_FIELD";
+    case 11: return "SCALED_CONVEX";
+    case 12: return "MASKED";
+    case 13: return "MASKED_COMPOUND";
+    case 14: return DAT_142c68ec0;
+    case 15: return "DUMMY";
+    case 16: return "USER_0";
+    case 17: return "USER_1";
+    case 18: return "USER_2";
+    case 19: return "USER_3";
+    default: return "INVALID";
+    }
+}
+}   // namespace f4m_14027b8e0
+
+// @f4 0x14027b9f0
+// NVFlex::NiPoint3Max   utility.cpp:1779
+namespace f4m_14027ba00 {
+namespace NVFlex
+{
+// src: PC_PDB_2019 0x14027ba00
+NiPoint3 NiPoint3Max(NiPoint3 const& a, NiPoint3 const& b)
+{
+    NiPoint3 result;
+    result.x = a.x > b.x ? a.x : b.x;
+    result.y = a.y > b.y ? a.y : b.y;
+    result.z = a.z > b.z ? a.z : b.z;
+    return result;
+}
+}
+}   // namespace f4m_14027ba00
+
+// @f4 0x14027bab0
+// NVFlex::NiPoint3Neg1To1   utility.cpp:1796
+namespace f4m_14027bac0 {
+struct Point3 {
+    float x;
+    float y;
+    float z;
+};
+
+float BSRandom_FloatNeg1To1();
+
+// Returns the point moved along each axis by a fresh number from the routine times `amount`.
+Point3 NVFlex_NiPoint3Neg1To1(const Point3& point, float amount)
+{
+    Point3 result = point;
+    result.x += BSRandom_FloatNeg1To1() * amount;
+    result.y += BSRandom_FloatNeg1To1() * amount;
+    result.z += BSRandom_FloatNeg1To1() * amount;
+    return result;
+}
+}   // namespace f4m_14027bac0
+
+// @f4 0x14027bb20
+// NVFlex::NiPoint3Neg10To10   utility.cpp:1804
+namespace f4m_14027bb30 {
+extern float DAT_142c52e94;
+
+float BSRandom_FloatNeg1To1();
+
+struct Point3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct Mover {
+    Point3 position;           // 0x00
+
+    Mover* NVFlex_NiPoint3Neg10To10(const Point3* source);
+};
+
+Mover* Mover::NVFlex_NiPoint3Neg10To10(const Point3* source)
+{
+    this->position.x = source->x;
+    this->position.y = source->y;
+    this->position.z = source->z;
+    this->position.x += BSRandom_FloatNeg1To1() * DAT_142c52e94;
+    this->position.y += BSRandom_FloatNeg1To1() * DAT_142c52e94;
+    this->position.z += BSRandom_FloatNeg1To1() * DAT_142c52e94;
+    return this;
+}
+}   // namespace f4m_14027bb30
+
+// @f4 0x14027cd80
+// NVFlex::printBipedPart   utility.cpp:1450
+namespace f4m_14027cd90 {
+// src: strings (returns the BIPED_PART enum value names P_OTHER..P_ADDONARM, NUMFILTERPARTS)
+enum BIPED_PART {
+    P_OTHER = 0,
+    P_HEAD = 1,
+    P_BODY = 2,
+    P_SPINE1 = 3,
+    P_SPINE2 = 4,
+    P_LUPPERARM = 5,
+    P_LFOREARM = 6,
+    P_LHAND = 7,
+    P_LTHIGH = 8,
+    P_LCALF = 9,
+    P_LFOOT = 10,
+    P_RUPPERARM = 11,
+    P_RFOREARM = 12,
+    P_RHAND = 13,
+    P_RTHIGH = 14,
+    P_RCALF = 15,
+    P_RFOOT = 16,
+    P_TAIL = 17,
+    P_SHIELD = 18,
+    P_QUIVER = 19,
+    P_WEAPON = 20,
+    P_PONYTAIL = 21,
+    P_WING = 22,
+    P_PACK = 23,
+    P_CHAIN = 24,
+    P_ADDONHEAD = 25,
+    P_ADDONCHEST = 26,
+    P_ADDONLEG = 27,
+    P_ADDONARM = 28,
+    NUMFILTERPARTS = 32
+};
+const char* GetBipedPartName(BIPED_PART part)
+{
+    switch (part) {
+    case P_OTHER:
+        return "P_OTHER";
+    case P_HEAD:
+        return "P_HEAD";
+    case P_BODY:
+        return "P_BODY";
+    case P_SPINE1:
+        return "P_SPINE1";
+    case P_SPINE2:
+        return "P_SPINE2";
+    case P_LUPPERARM:
+        return "P_LUPPERARM";
+    case P_LFOREARM:
+        return "P_LFOREARM";
+    case P_LHAND:
+        return "P_LHAND";
+    case P_LTHIGH:
+        return "P_LTHIGH";
+    case P_LCALF:
+        return "P_LCALF";
+    case P_LFOOT:
+        return "P_LFOOT";
+    case P_RUPPERARM:
+        return "P_RUPPERARM";
+    case P_RFOREARM:
+        return "P_RFOREARM";
+    case P_RHAND:
+        return "P_RHAND";
+    case P_RTHIGH:
+        return "P_RTHIGH";
+    case P_RCALF:
+        return "P_RCALF";
+    case P_RFOOT:
+        return "P_RFOOT";
+    case P_TAIL:
+        return "P_TAIL";
+    case P_SHIELD:
+        return "P_SHIELD";
+    case P_QUIVER:
+        return "P_QUIVER";
+    case P_WEAPON:
+        return "P_WEAPON";
+    case P_PONYTAIL:
+        return "P_PONYTAIL";
+    case P_WING:
+        return "P_WING";
+    case P_PACK:
+        return "P_PACK";
+    case P_CHAIN:
+        return "P_CHAIN";
+    case P_ADDONHEAD:
+        return "P_ADDONHEAD";
+    case P_ADDONCHEST:
+        return "P_ADDONCHEST";
+    case P_ADDONLEG:
+        return "P_ADDONLEG";
+    case P_ADDONARM:
+        return "P_ADDONARM";
+    case NUMFILTERPARTS:
+        return "NUMFILTERPARTS";
+    default:
+        return "BIPED_PART";
+    }
+}
+}   // namespace f4m_14027cd90
+
+// @f4 0x14027cf30
+// <lambda_1677e4832b4b4e3a745d7626e54c9f7d>::<lambda_1677e4832b4b4e3a745d7626e54c9f7d>   bsqueuedresourcecollection.h:216
+namespace f4m_14027cf40 {
+// Copies the tracked counter into this cell and returns the cell.
+unsigned int* lambda_1677e483_ctor(unsigned int* self, const unsigned int* source)
+{
+    *self = *source;
+    return self;
+}
+}   // namespace f4m_14027cf40
+
+// @f4 0x14027cf40
+// <lambda_1677e4832b4b4e3a745d7626e54c9f7d>::operator()   bsqueuedresourcecollection.h:216
+namespace f4m_14027cf50 {
+extern void* DAT_1438ccfd0;
+
+void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
+
+// Passes a non-null item and its key to the global manager's second list; always returns false.
+bool lambda_1677e483_op_call(const uint32_t& key, void* const& item)
+{
+    if (item) {
+        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd0) + 0x200, item, key);
+    }
+    return false;
+}
+}   // namespace f4m_14027cf50
+
+// @f4 0x14027cfc0
+// <lambda_c630650905afbd44c502368095e137bf>::operator()   bsqueuedresourcecollection.h:216
+namespace f4m_14027cfd0 {
+extern void* DAT_1438ccfd8;
+
+void BSResource_Streamer_RescheduleEntry_3(void* list, void* item, uint32_t key);
+
+// Passes a non-null item and its key to the global manager's second list; always returns false.
+bool lambda_c6306509_op_call(const uint32_t& key, void* const& item)
+{
+    if (item) {
+        BSResource_Streamer_RescheduleEntry_3(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
+    }
+    return false;
+}
+}   // namespace f4m_14027cfd0
+
+// @f4 0x14027d050
+// <lambda_c4e2bb52cc25634efac069db016cc11a>::operator()   bsqueuedresourcecollection.h:251
+namespace f4m_14027d060 {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* DAT_1438ccfd0;
+
+void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_c4e2bb52_op_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(DAT_1438ccfd0);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace f4m_14027d060
+
+// @f4 0x14027d0a0
+// <lambda_c4e2bb52cc25634efac069db016cc11a>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
+namespace f4m_14027d0b0 {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* DAT_1438ccfd0;
+
+void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_c4e2bb52(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(DAT_1438ccfd0);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace f4m_14027d0b0
+
+// @f4 0x14027d120
+// <lambda_c96a1296b24a4e242f30f1e35b087119>::operator()   bsqueuedresourcecollection.h:251
+namespace f4m_14027d130 {
+extern void* DAT_1438ccfd8;
+extern void BSResource_EntryDB_Force(void* context, void* entry);
+
+bool lambda_c96a1296_op_call(void*, void* entry)
+{
+    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
+    return true;
+}
+}   // namespace f4m_14027d130
+
+// @f4 0x14027d140
+// <lambda_c96a1296b24a4e242f30f1e35b087119>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
+namespace f4m_14027d150 {
+// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
+extern unsigned char* DAT_1438ccfd8;
+extern void BSResource_EntryDB_Force(void* database, void** handle);
+
+bool lambda_c96a1296(void** handle)
+{
+    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
+    return true;
+}
+}   // namespace f4m_14027d150
+
+// @f4 0x14027d3c0
+// ArrayQuickSortRecursive<NiPoint3,NVFlex::ArrayQuickSortFunctorNiPoint3,BSTArrayHeapAllocator>   bstarrayalg.inl:75
+namespace f4m_14027d3d0 {
+struct SortedRange {
+    char pad[0x10];
+    unsigned int count;
+};
+
+unsigned int ArrayPartitionRecursive(SortedRange* range, void* items, unsigned int low, unsigned int high);
+
+void ArrayQuickSortRecursive_f(SortedRange* range, void* items, unsigned int low, unsigned int high)
+{
+    while (low < high) {
+        unsigned int split = ArrayPartitionRecursive(range, items, low, high);
+        if (split != 0) {
+            ArrayQuickSortRecursive_f(range, items, low, split - 1);
+        }
+        if (split >= range->count - 1) {
+            break;
+        }
+        low = split + 1;
+    }
+}
+}   // namespace f4m_14027d3d0
+
+// @f4 0x14027d780
+// QuickSort<NiPoint3,NVFlex::ArrayQuickSortFunctorNiPoint3,BSTArrayHeapAllocator>   bstarrayalg.inl:99
+namespace f4m_14027d790 {
+// Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
+struct CountedList {
+    void* field_00;
+    void* field_08;
+    uint32_t count;
+};
+
+uint32_t ArrayPartitionRecursive(CountedList* list, void* key, uint32_t first, uint32_t last);
+void ArrayQuickSortRecursive_f(CountedList* list, void* key, uint32_t first, uint32_t last);
+
+void QuickSort_f(CountedList* list, void* key) {
+    uint32_t count = list->count;
+    if (count > 1) {
+        uint32_t last = count - 1;
+        if (last != 0) {
+            uint32_t found = ArrayPartitionRecursive(list, key, 0, last);
+            if (found != 0) {
+                ArrayQuickSortRecursive_f(list, key, 0, found - 1);
+            }
+            if (found < list->count - 1) {
+                ArrayQuickSortRecursive_f(list, key, found + 1, last);
             }
         }
     }
+}
+}   // namespace f4m_14027d790
+
+// @f4 0x14027dc20
+// hkMxVectorUtil::rotateDirection<4>   hkmxvectorfutil.inl:1314
+namespace f4m_14027dc30 {
+struct hkMxVectorf4 { __m128 m_vec[4]; };
+namespace hkMxVectorUtil
+{
+// src: PC_PDB_2019 0x14027dc30
+void hkMxVectorUtil_rotateDirection(const hkMxVectorf4& mat, const hkMxVectorf4& vIn, hkMxVectorf4& vOut)
+{
+    __m128 m0 = mat.m_vec[0];
+    __m128 m1 = mat.m_vec[1];
+    __m128 m2 = mat.m_vec[2];
+    __m128 v0 = vIn.m_vec[0];
+    __m128 v1 = vIn.m_vec[1];
+    __m128 v2 = vIn.m_vec[2];
+    __m128 v3 = vIn.m_vec[3];
+    {
+        __m128 x = _mm_shuffle_ps(v0, v0, 0x00);
+        __m128 y = _mm_shuffle_ps(v0, v0, 0x55);
+        __m128 z = _mm_shuffle_ps(v0, v0, 0xaa);
+        __m128 r = _mm_add_ps(_mm_mul_ps(y, m1), _mm_mul_ps(x, m0));
+        vOut.m_vec[0] = _mm_add_ps(r, _mm_mul_ps(z, m2));
+    }
+    {
+        __m128 x = _mm_shuffle_ps(v1, v1, 0x00);
+        __m128 y = _mm_shuffle_ps(v1, v1, 0x55);
+        __m128 z = _mm_shuffle_ps(v1, v1, 0xaa);
+        __m128 r = _mm_add_ps(_mm_mul_ps(y, m1), _mm_mul_ps(x, m0));
+        vOut.m_vec[1] = _mm_add_ps(r, _mm_mul_ps(z, m2));
+    }
+    {
+        __m128 x = _mm_shuffle_ps(v2, v2, 0x00);
+        __m128 y = _mm_shuffle_ps(v2, v2, 0x55);
+        __m128 z = _mm_shuffle_ps(v2, v2, 0xaa);
+        __m128 r = _mm_add_ps(_mm_mul_ps(y, m1), _mm_mul_ps(x, m0));
+        vOut.m_vec[2] = _mm_add_ps(r, _mm_mul_ps(z, m2));
+    }
+    {
+        __m128 x = _mm_shuffle_ps(v3, v3, 0x00);
+        __m128 y = _mm_shuffle_ps(v3, v3, 0x55);
+        __m128 z = _mm_shuffle_ps(v3, v3, 0xaa);
+        __m128 r = _mm_add_ps(_mm_mul_ps(y, m1), _mm_mul_ps(x, m0));
+        vOut.m_vec[3] = _mm_add_ps(r, _mm_mul_ps(z, m2));
+    }
+}
+}
+}   // namespace f4m_14027dc30
+
+// @f4 0x14027e220
+// hkQuaternionf::hkQuaternionf   hkquaternionf.inl:44
+namespace f4m_14027e230 {
+void hkQuaternionf_set(void* apThis);
+
+void* hkQuaternionf_ctor(void* apThis)
+{
+	hkQuaternionf_set(apThis);
+	return apThis;
+}
+}   // namespace f4m_14027e230
+
+// @f4 0x14027e280
+// hknpShapeCollectorWithInplaceTriangle::hknpShapeCollectorWithInplaceTriangle   hknpshapecollector.inl:107
+namespace f4m_14027e290 {
+extern float DAT_142c4b198;
+
+class hknpTriangleShape;
+
+class hknpInplaceTriangleShape
+{
+public:
+    hknpInplaceTriangleShape(float radius);
+    hknpTriangleShape* getTriangleShape() { return reinterpret_cast<hknpTriangleShape*>(m_storage); }
+    char m_storage[0xf0];
+};
+
+class hknpShapeKeyPath
+{
+public:
+    hknpShapeKeyPath() : m_key(0xffffffff), m_size(0) {}
+    uint32_t m_key;
+    int32_t m_size;
+};
+
+template <class T, int N> class FixedArray_14027e290
+{
+public:
+    FixedArray_14027e290() : m_size(0) {}
+    T m_storage[N];
+    int32_t m_size;
+};
+class hknpShapeCollector
+{
+public:
+    hknpShapeCollector(hknpTriangleShape* triangleShapePrototype)
+    {
+        m_triangleShapePrototype = triangleShapePrototype;
+    }
+    char pad00[0x68];
+    hknpTriangleShape* m_triangleShapePrototype;   // 0x68
+    char pad70[8];
+    hknpShapeKeyPath m_shapeKeyPath;               // 0x78
+    FixedArray_14027e290<uint32_t, 64> m_x80;  // 0x80, size at 0x180
+    char pad184[0xc50 - 0x184];
+};
+
+class hknpShapeCollectorWithInplaceTriangle : public hknpShapeCollector
+{
+public:
+    hknpShapeCollectorWithInplaceTriangle();
+    hknpInplaceTriangleShape m_inplaceTriangleShape;   // 0xc50
+};
+
+// src: PC_PDB_2019 0x14027e290
+hknpShapeCollectorWithInplaceTriangle::hknpShapeCollectorWithInplaceTriangle()
+    : hknpShapeCollector(m_inplaceTriangleShape.getTriangleShape()), m_inplaceTriangleShape(0.01f)
+{
+}
+}   // namespace f4m_14027e290
+
+// @f4 0x14027e900
+// hkGeometry::`scalar deleting destructor'
+namespace f4m_14027e910 {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+class hkMemoryAllocator {
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+    virtual void* bufAlloc(int& reqNumBytes);
+    virtual void bufFree(void* p, int numBytes);
+};
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
+struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };
+class hkMemoryRouter {
+public:
+    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
+    hkMemoryAllocator& heap() { return *m_heap; }
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint64_t unk50;
+    hkMemoryAllocator* m_heap;   // 58
+};
+template <typename T>
+class hkArray {
+public:
+    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
+    ~hkArray() {
+        m_size = 0;
+        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
+            hkContainerHeapAllocator::get().bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(T));
+        m_data = 0;
+        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
+    }
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+class hkBaseObject { public: virtual ~hkBaseObject() {} };
+class hkReferencedObject : public hkBaseObject {
+public:
+    static void operator delete(void* p, size_t nbytes) {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, b->m_memSize == 0xffff ? static_cast<int>(nbytes) : b->m_memSize);
+    }
+    uint16_t m_referenceCount;   // 08
+    uint16_t m_memSize;          // 0a
+    uint32_t m_pad0c;
+};
+class hkGeometry : public hkReferencedObject {
+public:
+    virtual ~hkGeometry();
+    void* hkGeometry_scalar_deleting_destructor(unsigned flags);   // scalar deleting destructor
+    hkArray<float> m_vertices;    // 10 (hkVector4f)
+    hkArray<int> m_triangles;     // 20 (Triangle)
+};
+
+// unnamed: hkGeometry scalar deleting destructor
+void* hkGeometry::hkGeometry_scalar_deleting_destructor(unsigned flags) {
+    this->hkGeometry::~hkGeometry();
+    if (flags & 1)
+        hkGeometry::operator delete(this, sizeof(hkGeometry));
+    return this;
+}
+}   // namespace f4m_14027e910
+
+// @f4 0x14027f2a0
+// NiMatrix3::MakeRotation   nimatrix3.inl:568
+namespace f4m_14027f2b0 {
+#define NDEBUG
+
+class NiPoint4 {
+public:
+    float x, y, z, w;
+};
+
+class NiMatrix3 {
+public:
+    void MakeRotation(float fAngle, float x, float y, float z);
+    NiPoint4 m_pEntry[3];
+};
+
+
+extern const DirectX::XMVECTORI32 DirectX_g_XMInfinity;  // DirectX::g_XMInfinity
+extern const DirectX::XMVECTORI32 DirectX_g_XMQNaN;  // DirectX::g_XMQNaN
+extern const DirectX::XMVECTORI32 DirectX_g_XMMask3;  // DirectX::g_XMMask3
+
+inline DirectX::XMVECTOR XMVector3Normalize_14027f2b0(DirectX::FXMVECTOR V)
+{
+    DirectX::XMVECTOR vLengthSq = _mm_mul_ps(V,V);
+    DirectX::XMVECTOR vTemp = XM_PERMUTE_PS(vLengthSq,_MM_SHUFFLE(2,1,2,1));
+    vLengthSq = _mm_add_ss(vLengthSq,vTemp);
+    vTemp = XM_PERMUTE_PS(vTemp,_MM_SHUFFLE(1,1,1,1));
+    vLengthSq = _mm_add_ss(vLengthSq,vTemp);
+    vLengthSq = XM_PERMUTE_PS(vLengthSq,_MM_SHUFFLE(0,0,0,0));
+    DirectX::XMVECTOR vResult = _mm_sqrt_ps(vLengthSq);
+    DirectX::XMVECTOR vZeroMask = _mm_setzero_ps();
+    vZeroMask = _mm_cmpneq_ps(vZeroMask,vResult);
+    vLengthSq = _mm_cmpneq_ps(vLengthSq,DirectX_g_XMInfinity);
+    vResult = _mm_div_ps(V,vResult);
+    vResult = _mm_and_ps(vResult,vZeroMask);
+    DirectX::XMVECTOR vTemp1 = _mm_andnot_ps(vLengthSq,DirectX_g_XMQNaN);
+    DirectX::XMVECTOR vTemp2 = _mm_and_ps(vResult,vLengthSq);
+    vResult = _mm_or_ps(vTemp1,vTemp2);
+    return vResult;
+}
+
+inline DirectX::XMMATRIX XMMatrixRotationNormal_14027f2b0(DirectX::FXMVECTOR NormalAxis, float Angle)
+{
+    float    fSinAngle;
+    float    fCosAngle;
+    DirectX::XMScalarSinCos(&fSinAngle, &fCosAngle, Angle);
+
+    DirectX::XMVECTOR C2 = _mm_set_ps1(1.0f - fCosAngle);
+    DirectX::XMVECTOR C1 = _mm_set_ps1(fCosAngle);
+    DirectX::XMVECTOR C0 = _mm_set_ps1(fSinAngle);
+
+    DirectX::XMVECTOR N0 = XM_PERMUTE_PS(NormalAxis,_MM_SHUFFLE(3,0,2,1));
+    DirectX::XMVECTOR N1 = XM_PERMUTE_PS(NormalAxis,_MM_SHUFFLE(3,1,0,2));
+
+    DirectX::XMVECTOR V0 = _mm_mul_ps(C2, N0);
+    V0 = _mm_mul_ps(V0, N1);
+
+    DirectX::XMVECTOR R0 = _mm_mul_ps(C2, NormalAxis);
+    R0 = _mm_mul_ps(R0, NormalAxis);
+    R0 = _mm_add_ps(R0, C1);
+
+    DirectX::XMVECTOR R1 = _mm_mul_ps(C0, NormalAxis);
+    R1 = _mm_add_ps(R1, V0);
+    DirectX::XMVECTOR R2 = _mm_mul_ps(C0, NormalAxis);
+    R2 = _mm_sub_ps(V0,R2);
+
+    V0 = _mm_and_ps(R0,DirectX_g_XMMask3);
+    DirectX::XMVECTOR V1 = _mm_shuffle_ps(R1,R2,_MM_SHUFFLE(2,1,2,0));
+    V1 = XM_PERMUTE_PS(V1,_MM_SHUFFLE(0,3,2,1));
+    DirectX::XMVECTOR V2 = _mm_shuffle_ps(R1,R2,_MM_SHUFFLE(0,0,1,1));
+    V2 = XM_PERMUTE_PS(V2,_MM_SHUFFLE(2,0,2,0));
+
+    R2 = _mm_shuffle_ps(V0,V1,_MM_SHUFFLE(1,0,3,0));
+    R2 = XM_PERMUTE_PS(R2,_MM_SHUFFLE(1,3,2,0));
+
+    DirectX::XMMATRIX M;
+    M.r[0] = R2;
+
+    R2 = _mm_shuffle_ps(V0,V1,_MM_SHUFFLE(3,2,3,1));
+    R2 = XM_PERMUTE_PS(R2,_MM_SHUFFLE(1,3,0,2));
+    M.r[1] = R2;
+
+    V2 = _mm_shuffle_ps(V2,V0,_MM_SHUFFLE(3,2,1,0));
+    M.r[2] = V2;
+    M.r[3] = DirectX::g_XMIdentityR3.v;
+    return M;
+}
+
+inline DirectX::XMMATRIX XMMatrixRotationAxis_14027f2b0(DirectX::FXMVECTOR Axis, float Angle)
+{
+    DirectX::XMVECTOR Normal = XMVector3Normalize_14027f2b0(Axis);
+    return XMMatrixRotationNormal_14027f2b0(Normal, Angle);
+}
+
+// src: PC_PDB_2019 0x14027f2b0
+void NiMatrix3::MakeRotation(float fAngle, float x, float y, float z)
+{
+    DirectX::XMVECTORF32 va = { x, y, z, 0.0f };
+    DirectX::XMMATRIX kRot = XMMatrixRotationAxis_14027f2b0(va, -fAngle);
+    DirectX::XMStoreFloat4A((DirectX::XMFLOAT4A*)&m_pEntry[0], kRot.r[0]);
+    DirectX::XMStoreFloat4A((DirectX::XMFLOAT4A*)&m_pEntry[1], kRot.r[1]);
+    DirectX::XMStoreFloat4A((DirectX::XMFLOAT4A*)&m_pEntry[2], kRot.r[2]);
+}
+}   // namespace f4m_14027f2b0
+
+// @f4 0x14027fb20
+// DirectX::XMMatrixRotationAxis   directxmathmatrix.inl:1646
+namespace f4m_14027fb30 {
+extern "C"
+{
+    extern const __m128 DirectX_g_XMInfinity;
+    extern const __m128 DirectX_g_XMQNaN;
+}
+
+namespace DirectX
+{
+struct XMMATRIX
+{
+    __m128 r[4];
+};
+
+extern "C" void DirectX_XMMatrixRotationNormal(XMMATRIX* result, __m128 const& Normal, float Angle);
+
+// src: PC_PDB_2019 0x14027fb30
+XMMATRIX XMMatrixRotationAxis(__m128 const& Axis, float Angle)
+{
+    XMMATRIX result;
+    __m128 axis = Axis;
+    __m128 mask = DirectX_g_XMInfinity;
+    __m128 sq = _mm_mul_ps(axis, axis);
+    __m128 t = _mm_shuffle_ps(sq, sq, 0x99);
+    sq = _mm_add_ss(sq, t);
+    t = _mm_shuffle_ps(t, t, 0x55);
+    sq = _mm_add_ss(sq, t);
+    sq = _mm_shuffle_ps(sq, sq, 0);
+    __m128 len = _mm_sqrt_ps(sq);
+    mask = _mm_cmpneq_ps(mask, sq);
+    __m128 Normal = _mm_div_ps(axis, len);
+    __m128 zero = _mm_setzero_ps();
+    __m128 nonzero = _mm_cmpneq_ps(len, zero);
+    Normal = _mm_and_ps(Normal, nonzero);
+    Normal = _mm_and_ps(Normal, mask);
+    mask = _mm_andnot_ps(mask, DirectX_g_XMQNaN);
+    Normal = _mm_or_ps(Normal, mask);
+    DirectX_XMMatrixRotationNormal(&result, Normal, Angle);
     return result;
 }
-}   // namespace f4m_14027d810
+}
+}   // namespace f4m_14027fb30
+
+// @f4 0x14027fb90
+// DirectX::XMMatrixRotationNormal   directxmathmatrix.inl:1555
+namespace f4m_14027fba0 {
+namespace DirectX
+{
+struct XMMATRIX
+{
+    __m128 r[4];
+};
+
+void XMScalarSinCos(float* pSin, float* pCos, float Value);
+
+extern const float DAT_142c48d60;
+extern const __m128 DirectX_g_XMMask3;
+extern const __m128 DirectX_g_XMIdentityR3;
+
+// src: PC_PDB_2019 0x14027fba0
+XMMATRIX XMMatrixRotationNormal(const __m128& NormalAxis, float Angle)
+{
+    float fSinAngle;
+    float fCosAngle;
+    XMScalarSinCos(&fSinAngle, &fCosAngle, Angle);
+
+    __m128 C2 = _mm_set_ps1(DAT_142c48d60 - fCosAngle);
+    __m128 C1 = _mm_set_ps1(fCosAngle);
+    __m128 C0 = _mm_set_ps1(fSinAngle);
+
+    __m128 N0 = _mm_shuffle_ps(NormalAxis, NormalAxis, _MM_SHUFFLE(3, 0, 2, 1));
+    __m128 N1 = _mm_shuffle_ps(NormalAxis, NormalAxis, _MM_SHUFFLE(3, 1, 0, 2));
+
+    __m128 V0 = _mm_mul_ps(C2, N0);
+    V0 = _mm_mul_ps(V0, N1);
+
+    __m128 R0 = _mm_mul_ps(C2, NormalAxis);
+    R0 = _mm_mul_ps(R0, NormalAxis);
+    R0 = _mm_add_ps(R0, C1);
+
+    __m128 R1 = _mm_mul_ps(C0, NormalAxis);
+    R1 = _mm_add_ps(R1, V0);
+    __m128 R2 = _mm_mul_ps(C0, NormalAxis);
+    R2 = _mm_sub_ps(V0, R2);
+
+    V0 = _mm_and_ps(R0, DirectX_g_XMMask3);
+
+    __m128 V1 = _mm_shuffle_ps(R1, R2, 0x98);
+    V1 = _mm_shuffle_ps(V1, V1, 0x39);
+    __m128 V2 = _mm_shuffle_ps(R1, R2, 0x05);
+    V2 = _mm_shuffle_ps(V2, V2, 0x88);
+
+    XMMATRIX M;
+    M.r[0] = _mm_shuffle_ps(V0, V1, 0x4c);
+    M.r[0] = _mm_shuffle_ps(M.r[0], M.r[0], 0x78);
+    M.r[1] = _mm_shuffle_ps(V0, V1, 0xed);
+    M.r[1] = _mm_shuffle_ps(M.r[1], M.r[1], 0x72);
+    M.r[2] = _mm_shuffle_ps(V2, V0, 0xe4);
+    M.r[3] = DirectX_g_XMIdentityR3;
+    return M;
+}
+}
+}   // namespace f4m_14027fba0
+
+// @f4 0x140280000
+// hknpConvexShape::calcAabbNoRadius   hknpconvexshape.inl:106
+namespace f4m_140280010 {
+class hkcdVertex : public hkVector4f {};
+class hkRefCountedProperties;
+
+template <typename T>
+class hkRelArray
+{
+public:
+    const T* begin() const
+    {
+        return reinterpret_cast<const T*>(reinterpret_cast<const char*>(this) + m_offset);
+    }
+
+    hkUint16 getSize() const { return m_size; }
+
+private:
+    hkUint16 m_size;
+    hkUint16 m_offset;
+};
+
+class hknpShape : public hkReferencedObject
+{
+    hkUint16 m_flags;
+    hkUint8 m_numShapeKeyBits;
+    hkUint8 m_dispatchType;
+    hkReal m_convexRadius;
+    hkUint64 m_userData;
+    hkRefCountedProperties* m_properties;
+};
+
+class hknpConvexShape : public hknpShape
+{
+public:
+    void calcAabbNoRadius(const hkTransformf& transform, hkAabb& aabbOut) const;
+
+private:
+    __declspec(align(16)) hkRelArray<hkcdVertex> m_vertices;
+};
+
+// src: PC_PDB_2019 0x140280010
+void hknpConvexShape::calcAabbNoRadius(const hkTransformf& transform, hkAabb& aabbOut) const
+{
+    hkAabb bounds;
+    bounds.setEmpty();
+    const hkcdVertex* vertices = m_vertices.begin();
+    const int count = m_vertices.getSize();
+    for (int i = 0; i < count; i += 4)
+    {
+        const hkVector4f col0 = transform.getRotation().getColumn<0>();
+        const hkVector4f col1 = transform.getRotation().getColumn<1>();
+        const hkVector4f col2 = transform.getRotation().getColumn<2>();
+        const hkVector4f p0 = vertices[0];
+        const hkVector4f p1 = vertices[1];
+        const hkVector4f p2 = vertices[2];
+        const hkVector4f p3 = vertices[3];
+        vertices += 4;
+
+        hkVector4f v0;
+        v0.setMul(p0.getComponent<0>(), col0);
+        v0.addMul(p0.getComponent<1>(), col1);
+        v0.addMul(p0.getComponent<2>(), col2);
+        hkVector4f v1;
+        v1.setMul(p1.getComponent<0>(), col0);
+        v1.addMul(p1.getComponent<1>(), col1);
+        v1.addMul(p1.getComponent<2>(), col2);
+        hkVector4f v2;
+        v2.setMul(p2.getComponent<0>(), col0);
+        v2.addMul(p2.getComponent<1>(), col1);
+        v2.addMul(p2.getComponent<2>(), col2);
+        hkVector4f v3;
+        v3.setMul(p3.getComponent<0>(), col0);
+        v3.addMul(p3.getComponent<1>(), col1);
+        v3.addMul(p3.getComponent<2>(), col2);
+        bounds.includePoint(v0);
+        bounds.includePoint(v1);
+        bounds.includePoint(v2);
+        bounds.includePoint(v3);
+    }
+    const hkVector4f translation = transform.getTranslation();
+    aabbOut.m_min.setAdd(bounds.m_min, translation);
+    aabbOut.m_max.setAdd(bounds.m_max, translation);
+}
+}   // namespace f4m_140280010
+
+// @f4 0x140280610
+// hknpShapeCollector::prepareShape   hknpshapecollector.inl:69
+namespace f4m_140280620 {
+// Prepares the collector's triangle shape prototype from the indexed quad of vertices: sets the
+// prototype's vertices and plane, copies the collector's radius, the triangle flag and the parent
+// shape's user data onto it, and publishes it with its shape tag.
+
+// src: PDB 1.10.155 (class, member and method names, the layout: a relative array of the element type); a private stand-in until include/ has the class
+template <typename T>
+struct hkRelArray
+{
+    __forceinline T* begin() { return (T*)(hkUlong(this) + m_offset); }
+    __forceinline const T* begin() const { return (const T*)(hkUlong(this) + m_offset); }
+
+    hkUint16 m_size;
+    hkUint16 m_offset;
+};
+
+// src: PDB 1.10.155 (class, base, the assignment, assign and getId; the layout is the base vector); a private stand-in until include/ has the class
+class hkcdVertex : public hkVector4f
+{
+public:
+    __forceinline void assign(const hkVector4f& p) { m_quad = p.m_quad; }
+    __forceinline int getId() const { return getInt24W(); }
+};
+
+// src: PDB 1.10.155 (class, bases, members m_flags..m_properties, the layout; the range after m_properties is a gap named by its offset); a private stand-in until include/ has the class
+class hknpShape : public hkReferencedObject
+{
+public:
+    hkUint16 m_flags;
+    hkUint8 m_numShapeKeyBits;
+    hkUint8 m_dispatchType;
+    float m_convexRadius;
+    hkUint64 m_userData;
+    void* m_properties;
+    unsigned char unknown028[8];
+};
+
+// src: PDB 1.10.155 (class, base, member m_vertices, the layout; the reserved range is a gap named by its offset); a private stand-in until include/ has the class
+class hknpConvexShape : public hknpShape
+{
+public:
+    hkRelArray<hkcdVertex> m_vertices;
+    unsigned char unknown034[12];
+};
+
+// src: PDB 1.10.155 (class, base, members m_planes, m_faces and m_indices, the layout); a private stand-in until include/ has the class
+class hknpConvexPolytopeShape : public hknpConvexShape
+{
+public:
+    // src: PDB 1.10.155 (nested struct Face and its members); a private stand-in until include/ has the type
+    struct Face
+    {
+        hkUint16 m_firstIndex;
+        hkUint8 m_numIndices;
+        hkUint8 m_minHalfAngle;
+    };
+
+    hkRelArray<hkVector4f> m_planes;
+    hkRelArray<Face> m_faces;
+    hkRelArray<hkUint8> m_indices;
+};
+
+// src: PDB 1.10.155 (class and _setVertices); a private stand-in until include/ has the class
+class hknpTriangleShape : public hknpConvexPolytopeShape
+{
+public:
+    // __forceinline: measured need; the function differs on both unit flag sets without it
+    __forceinline void _setVertices(const hkVector4f& a, const hkVector4f& b, const hkVector4f& c, const hkVector4f& d)
+    {
+        // Restrict-qualified, as in this helper's own stand-alone copy; without it that copy differs.
+        // __restrict on both pointers: the game's own stand-alone copy of this helper differs without it (measured)
+        hkcdVertex* __restrict verts = m_vertices.begin();
+        hkVector4f* __restrict planes = m_planes.begin();
+        hkVector4f normal;
+        hkVector4UtilImpl<float>::setNormalOfTriangle(normal, a, b, c);
+        const hkSimdFloat32 invNormalLen = normal.lengthInverse<3>();
+        normal.setXYZ_W(normal, -a.dot<3>(normal));
+        normal.mul(invNormalLen);
+        verts[0].assign(a);
+        verts[1].assign(b);
+        verts[2].assign(c);
+        verts[3].assign(d);
+        verts[0].setInt24W(0);
+        verts[1].setInt24W(1);
+        verts[2].setInt24W(2);
+        verts[3].setInt24W(3);
+        planes[0] = normal;
+        planes[1].setNeg<4>(normal);
+        planes[2] = normal;
+        planes[3] = normal;
+    }
+};
+
+// src: PDB 1.10.155 (struct, members m_key and m_size, the layout); a private stand-in until include/ has the type
+struct hknpShapeKeyPath
+{
+    unsigned int m_key;
+    int m_size;
+};
+
+// src: PC_PDB_2019 0x140280620 (function name and parameter)
+// src: PDB 1.10.155 (struct, members and layout; the shape tag path and the padding before the shape buffer are gaps named by their offsets)
+struct hknpShapeCollector
+{
+    void prepareShape(int index);
+
+    hkTransformf m_transformOut;
+    hkVector4f m_scaleOut;
+    unsigned int m_flags;
+    const hknpShape* m_shapeOut;
+    unsigned short m_shapeTagOut;
+    hknpTriangleShape* m_triangleShapePrototype;
+    const hknpShape* m_parentShape;
+    hknpShapeKeyPath m_parentShapeKeyPath;
+    unsigned char unknown080[0x110];
+    hkVector4f m_vertices[40];
+    unsigned short m_shapeTags[10];
+    unsigned short m_trianglesFlags[10];
+    float m_convexRadius;
+    unsigned char unknown043c[4];
+    unsigned char m_shapeBuffer[2048];
+    int m_debugNumShapesStored;
+};
+
+void hknpShapeCollector::prepareShape(int index)
+{
+    if ((m_flags & 0x10) != 0)
+    {
+        // The shipped SDK writes restrict on local pointers of this kind; without it the text differs (528 vs 556 bytes).
+        hknpTriangleShape* __restrict prototype = m_triangleShapePrototype;
+        int vertexIndex = index * 4; // Q14: first vertex of the indexed quad, kept for the bytes (556 B with it, 542 B without, writing the index times four at the call; the PDB lists no such local)
+        unsigned short triangleFlags = m_trianglesFlags[index]; // Q14: the indexed triangle's flags, kept for the bytes (556 B with it, 553 B without, reading the flags again at each use; the PDB lists no such local)
+        prototype->_setVertices(m_vertices[vertexIndex], m_vertices[vertexIndex + 1], m_vertices[vertexIndex + 2], m_vertices[vertexIndex + 3]);
+        prototype->m_flags = triangleFlags;
+        prototype->m_convexRadius = m_convexRadius;
+        prototype->m_userData = m_parentShape->m_userData;
+        if ((triangleFlags & 0x1000) == 0)
+        {
+            hkcdVertex* verts = prototype->m_vertices.begin();
+            verts[3] = verts[0];
+        }
+        m_shapeOut = prototype;
+        m_shapeTagOut = m_shapeTags[index];
+    }
+    else
+    {
+        m_shapeTagOut = m_shapeTags[0];
+    }
+}
+}   // namespace f4m_140280620
+
+// @f4 0x1402808a0
+// hknpShapeCollector::reset   hknpshapecollector.inl:24
+namespace f4m_1402808b0 {
+struct Source_1402808b0 {
+    __m128 unk00;                
+    __m128 unk10;                
+    __m128 unk20;                
+    __m128 unk30;                
+};
+
+struct Local_1402808b0 {
+    __m128 value;                
+};
+
+struct Object_1402808b0 {
+    __m128 unk00;                
+    __m128 unk10;                
+    __m128 unk20;                
+    __m128 unk30;                
+    __m128 unk40;                
+    uint32_t flags;              
+    uint8_t unk54[4];            
+    uint64_t unk58;              
+    uint64_t unk60;              
+    uint64_t unk68;              
+    uint64_t unk70;              
+    int32_t unk78;               
+    int32_t unk7C;               
+    uint8_t unk80[0x100];        
+    int32_t unk180;              
+    uint8_t unk184[0x28c];       
+    uint16_t entries[1];         
+};
+
+extern __m128 DAT_143828480;
+extern __m128 DAT_143828470;
+extern __m128 DAT_143828680;
+extern uint8_t DAT_143828620;
+
+bool hkMatrix3f_isApproximatelyEqualSimd(const Source_1402808b0* source, const uint8_t* param, Local_1402808b0* local);
+
+void hknpShapeCollector_reset(Object_1402808b0* object, const Source_1402808b0* source, int count)
+{
+    object->unk58 = 0;
+    (&object->unk70)[0] = 0;
+    object->unk78 = -1;
+    object->unk7C = 0;
+
+    Local_1402808b0 local;
+    Local_1402808b0* localArg = &local;
+
+    object->unk00 = source->unk00;
+    object->unk10 = source->unk10;
+    object->unk20 = source->unk20;
+    __m128 last = source->unk30;
+    const uint8_t* param = &DAT_143828620;
+    object->unk30 = last;
+    __m128 vec4 = DAT_143828480;
+    object->unk180 = 0;
+    object->flags = 8;
+    object->unk40 = vec4;
+
+    __m128 localValue = DAT_143828680;
+    local.value = localValue;
+
+    if (hkMatrix3f_isApproximatelyEqualSimd(source, param, localArg))
+    {
+        object->flags |= 4;
+        __m128 diff = _mm_sub_ps(source->unk30, DAT_143828470);
+        __m128 absdiff = _mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(diff), 1), 1));
+        __m128 mask = _mm_cmple_ps(absdiff, DAT_143828680);
+        if ((_mm_movemask_ps(mask) & 7) == 7)
+            object->flags |= 1;
+    }
+
+    uint16_t fill = 0xffff;
+    for (int i = 0; i < count; ++i)
+        object->entries[i] = fill;
+}
+}   // namespace f4m_1402808b0
+
+// @f4 0x1429be660
+// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
+namespace f4m_1429be670 {
+extern unsigned char EmptyIdentifierSC_f[];
+void SubgraphIdentifier_ctor(void* apData, int aiValue);
+
+void SubgraphDataUtils_init_EmptyIdentifierSC()
+{
+	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
+}
+}   // namespace f4m_1429be670
+
+// @f4 0x1429be670
+// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
+namespace f4m_1429be680 {
+extern float fHk2BSScaleSC;
+extern float fBS2HkScaleSC_f;
+
+float bhkConvert_init_fBS2HkScaleSC()
+{
+    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
+    return 1.0f / fHk2BSScaleSC;
+}
+}   // namespace f4m_1429be680
+
+// @f4 0x1429be690
+// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
+namespace f4m_1429be6a0 {
+extern float DEG_15_f;
+extern float fMaxAngleToConsiderForwardC_f;
+
+void Movement_Constants_init_fMaxAngleToConsiderForwardC()
+{
+    fMaxAngleToConsiderForwardC_f = DEG_15_f;
+}
+}   // namespace f4m_1429be6a0
+
+// @f4 0x1429be6b0
+// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
+namespace f4m_1429be6c0 {
+extern float DEG_1_f;
+extern float fSmallAngleS_f;
+
+void Movement_Constants_init_fSmallAngleS()
+{
+    fSmallAngleS_f = DEG_1_f;
+}
+}   // namespace f4m_1429be6c0
+
+// @f4 0x1429be6d0
+// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
+namespace f4m_1429be6e0 {
+extern float DEG_1_f;
+extern float fSmallAngleSpeedS_f;
+
+void Movement_Constants_init_fSmallAngleSpeedS()
+{
+    fSmallAngleSpeedS_f = DEG_1_f;
+}
+}   // namespace f4m_1429be6e0
+
+// @f4 0x1429be6f0
+// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
+namespace f4m_1429be700 {
+extern "C" float fBS2HkScaleSC_f;
+extern "C" float vBS2HkScaleSC_f;
+extern "C" float DAT_1458e1414;
+extern "C" float DAT_1458e1418;
+
+// src: reasoned name - copies the source float into the three component globals.
+void bhkConvert_init_vBS2HkScaleSC()
+{
+    float v = fBS2HkScaleSC_f;
+    vBS2HkScaleSC_f = v;
+    DAT_1458e1414 = v;
+    DAT_1458e1418 = v;
+}
+}   // namespace f4m_1429be700
+
+// @f4 0x1429be720
+// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
+namespace f4m_1429be730 {
+extern "C" float fHk2BSScaleSC;
+extern "C" float vHk2BSScaleSC_f;
+extern "C" float DAT_1458e1404;
+extern "C" float DAT_1458e1408;
+
+// src: reasoned name - copies the source float into the three component globals.
+void bhkConvert_init_vHk2BSScaleSC()
+{
+    float v = fHk2BSScaleSC;
+    vHk2BSScaleSC_f = v;
+    DAT_1458e1404 = v;
+    DAT_1458e1408 = v;
+}
+}   // namespace f4m_1429be730
+
+// @f4 0x142b61680
+// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
+namespace f4m_142b61690 {
+class BSHandleRefObject142b61690 {
+public:
+    virtual ~BSHandleRefObject142b61690();
+    virtual void DeleteThis();
+
+    volatile long referenceCountAndFlags;
+};
+
+struct ObjectHandleSlot142b61690 {
+    BSHandleRefObject142b61690* object;
+    uint64_t handleState;
+};
+
+const int objectHandleSlotCount = 1 << 21;
+extern ObjectHandleSlot142b61690 DAT_1438cd038[objectHandleSlotCount];
+
+// src: reasoned name from releasing every object reference in the global handle table.
+void ReleaseObjectHandleTable_142b61690()
+{
+    const long referenceCountMask = 0x3ff;
+    int remaining = objectHandleSlotCount - 1;
+    ObjectHandleSlot142b61690* slot = DAT_1438cd038 + objectHandleSlotCount;
+    do {
+        BSHandleRefObject142b61690* object = (--slot)->object;
+        if (object && (_InterlockedDecrement(&object->referenceCountAndFlags) & referenceCountMask) == 0) {
+            object->DeleteThis();
+        }
+    } while (--remaining >= 0);
+}
+}   // namespace f4m_142b61690
+
+// @f4 0x142b61740
+// `NVFlex::convertCompressedMeshShape'::`2'::`dynamic atexit destructor for 'vertexToIndexMap''
+namespace f4m_142b61750 {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char DAT_1458e1428;
+void BSTScatterTableBase_dtor(void *object);
+
+void convertCompressedMeshShape_2_destroy_vertexToIndexMap() { BSTScatterTableBase_dtor(&DAT_1458e1428); }
+}   // namespace f4m_142b61750

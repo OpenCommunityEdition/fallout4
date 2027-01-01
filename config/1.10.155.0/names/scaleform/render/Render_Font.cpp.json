@@ -1,5 +1,9 @@
 {
-"1": {
+"2": {
+"?InitIdentityMatrix142b38020@f4m_142b38020@@YAXXZ": "`dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''",
+"?Render_Matrix3x4_Identity@f4m_142b38020@@3UMatrix3x4@1@A": "?Identity@?$Matrix3x4@M@Render@Scaleform@@2V123@A"
+},
+"3": {
 "?DAT_142c4bb83@f4m_1424686a0@@3QBDB": "??_C@_00CNPNBAHC@?$AA@",
 "?DAT_142eea0d8@f4m_1424686a0@@3QBEB": "??_C@_09KCEEMOLJ@HEFTUVWXZ?$AA@",
 "?DAT_142eea0e4@f4m_1424686a0@@3QBEB": "??_C@_05MMDBJINP@zxvwy?$AA@",
@@ -10,9 +14,5 @@
 "?calcTopBound@Font@Render@Scaleform@f4m_1424686a0@@IEAAGG@Z": "?calcTopBound@Font@Render@Scaleform@@IEAAGG@Z",
 "?calcTopBound@Font@Render@Scaleform@f4m_142468830@@IEAAGG@Z": "?calcTopBound@Font@Render@Scaleform@@IEAAGG@Z",
 "Render_GlyphCache_LogWarning": "?LogWarning@GlyphCache@Render@Scaleform@@QEAAXPEBDZZ"
-},
-"2": {
-"?InitIdentityMatrix142b38020@f4m_142b38020@@YAXXZ": "`dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''",
-"?Render_Matrix3x4_Identity@f4m_142b38020@@3UMatrix3x4@1@A": "?Identity@?$Matrix3x4@M@Render@Scaleform@@2V123@A"
 }
 }

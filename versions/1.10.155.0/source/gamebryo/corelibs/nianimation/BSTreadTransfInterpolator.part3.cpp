@@ -70,39 +70,3 @@ bool __fastcall BSTreadTransfInterpolator_Update(BSTreadTransfInterpolator* this
     return true;
 }
 }   // namespace f4m_141c4a3b0
-
-// @f4 0x142af1e50
-// `dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''   niquaternion.inl:220
-namespace f4m_142af1e60 {
-extern float DAT_142d055b0;
-extern float DAT_142d055b4;
-extern float ISQRT_ADDITIVE_CONSTANT_f;
-
-// Dynamic initializer: the scale is the numerator over the square root of the base value.
-void init_ISQRT_ADDITIVE_CONSTANT()
-{
-    ISQRT_ADDITIVE_CONSTANT_f = DAT_142d055b4 / sqrtf(DAT_142d055b0);
-}
-}   // namespace f4m_142af1e60
-
-// @f4 0x142af1e70
-// `dynamic initializer for 'ISQRT_FACTOR''   niquaternion.inl:222
-namespace f4m_142af1e80 {
-extern "C" float DAT_142d055b0;
-extern "C" float DAT_142c5d278;
-extern "C" float DAT_142d055b4;
-extern "C" float ISQRT_FACTOR_f;
-
-void init_ISQRT_FACTOR()
-{
-    float val1 = DAT_142d055b0;
-    float val2 = DAT_142c5d278;
-    float val3 = DAT_142d055b4;
-
-    float sqrt_val = std::sqrt(val1);
-    float product = sqrt_val * val1;
-    float result = (val2 / product) * val3;
-
-    ISQRT_FACTOR_f = result;
-}
-}   // namespace f4m_142af1e80

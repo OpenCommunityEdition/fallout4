@@ -1,8 +1,5 @@
 {
-"1": {
-"??0hkEnum_ctor@f4m_141ac1b40@@QEAA@XZ": "??0?$hkEnum@W4ComponentType@hkVertexFormat@@E@@QEAA@XZ",
-"??0hkEnum_ctor_2@f4m_141ac1b50@@QEAA@XZ": "??0?$hkEnum@W4ComponentUsage@hkVertexFormat@@E@@QEAA@XZ",
-"??0hkFlags_ctor@f4m_141ac1b60@@QEAA@XZ": "??0?$hkFlags@W4HintFlags@hkVertexFormat@@E@@QEAA@XZ",
+"2": {
 "??0hkVertexFormat_Element_ctor@f4m_141ac1b70@@QEAA@XZ": "??0Element@hkVertexFormat@@QEAA@XZ",
 "??0hkVertexFormat_ctor@f4m_141ac1b80@@QEAA@XZ": "??0hkVertexFormat@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?DAT_143841890@f4m_142aeb250@@3PEAXEA": "hkVertexFormat_ElementClass_Members+0x10",
@@ -15,7 +12,6 @@
 "?hkClass_ctor@f4m_142aeb120@@YAXPEAVhkClass@1@PEBDPEBV21@HPEBQEBV21@HPEBVhkClassEnum@1@HPEBVhkClassMember@1@HPEBXPEBVhkCustomAttributes@1@II@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkClass_ctor@f4m_142aeb180@@YAXPEAXPEBDHI_JH0I0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkClass_ctor@f4m_142aeb1f0@@YAXPEAXPEBDHI_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141ac1bb0@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkMemoryRouter_s_memoryRouter@f4m_141ac1bf0@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkMeshVertexBufferClass_f@f4m_142aeb120@@3VhkClass@1@A": "?hkMeshVertexBufferClass@@3VhkClass@@B",
 "?hkMeshVertexBufferEnums@f4m_142aeb120@@3QBVhkClassEnum@1@B": "hkMeshVertexBufferEnums",
@@ -29,8 +25,6 @@
 "?hkVertexFormatHintFlagsEnum@f4m_142aeb250@@3PEAXEA": "?hkVertexFormatHintFlagsEnum@@3PEBVhkClassEnum@@EB",
 "?hkVertexFormat_ElementClass_Members_f@f4m_142aeb1f0@@3PAEA": "hkVertexFormat_ElementClass_Members",
 "?hkVertexFormat_dtor@f4m_141ac1b90@@YAXXZ": "??1hkVertexFormat@@QEAA@XZ",
-"?hkVertexFormat_op_delete@f4m_141ac1bb0@@YAXPEAX@Z": "??3hkVertexFormat@@SAXPEAX_K@Z",
-"?hkVertexFormat_op_new@f4m_141ac1ba0@@YAPEAX_KPEAX@Z": "??2hkVertexFormat@@SAPEAX_KPEAX@Z",
 "?hkVertexFormat_scalar_deleting_destructor@f4m_141ac1bf0@@YA_J_J_K@Z": "??_GhkVertexFormat@@QEAAPEAXI@Z",
 "?init_hkVertexFormatClass@f4m_142aeb180@@YAXXZ": "`dynamic initializer for 'hkVertexFormatClass''",
 "?init_hkVertexFormatElementClass@f4m_142aeb1f0@@YAXXZ": "`dynamic initializer for 'hkVertexFormatElementClass''",

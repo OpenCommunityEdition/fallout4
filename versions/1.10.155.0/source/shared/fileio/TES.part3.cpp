@@ -78,28 +78,6 @@ uint32_t BSTEventSinkCellAttachDetachEventPtrArray::BSTArray_Add(BSTEventSinkCel
 }
 }   // namespace f4m_140109070
 
-// @f4 0x1401090c0
-// BSTArray<BSTEventSink<LoadingStatusChanged::Event> *,BSTArrayHeapAllocator>::Add   bstarray.inl:584
-namespace f4m_1401090d0 {
-struct BSTEventSinkLoadingStatusChanged_Event;  // BSTEventSink<LoadingStatusChanged::Event>
-
-// BSTArray<BSTEventSink<LoadingStatusChanged::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkLoadingStatusChanged_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_Add_2(BSTEventSinkLoadingStatusChanged_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkLoadingStatusChanged_EventPtrArray::BSTArray_Add_2(BSTEventSinkLoadingStatusChanged_Event* const& item)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkLoadingStatusChanged_Event*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkLoadingStatusChanged_Event**>(data)[index]) BSTEventSinkLoadingStatusChanged_Event*(item);
-    }
-    return index;
-}
-}   // namespace f4m_1401090d0
-
 // @f4 0x140109120
 // BSTArray<TESObjectCELL *,BSScrapArrayAllocator>::Add   bstarray.inl:584
 namespace f4m_140109130 {
@@ -316,25 +294,6 @@ uint32_t BSTEventSinkCellAttachDetachEventPtrArray::AddUninitialized()
 }
 }   // namespace f4m_140109330
 
-// @f4 0x140109360
-// BSTArray<BSTEventSink<LoadingStatusChanged::Event> *,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_140109370 {
-struct BSTEventSinkLoadingStatusChanged_Event;  // BSTEventSink<LoadingStatusChanged::Event>
-
-// BSTArray<BSTEventSink<LoadingStatusChanged::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkLoadingStatusChanged_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkLoadingStatusChanged_EventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkLoadingStatusChanged_Event*));
-}
-}   // namespace f4m_140109370
-
 // @f4 0x1401093a0
 // BSTArray<TESObjectCELL *,BSScrapArrayAllocator>::AddUninitialized   bstarray.inl:731
 namespace f4m_1401093b0 {
@@ -373,25 +332,6 @@ uint32_t TESObjectREFRPtrArray::AddUninitialized()
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESObjectREFR*));
 }
 }   // namespace f4m_1401093f0
-
-// @f4 0x140109420
-// BSTArray<BSTTuple<TESActorBase *,unsigned short>,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_140109430 {
-struct BSTTupleTESActorBaseUshort;  // BSTTuple<TESActorBase*,ushort>
-
-// BSTArray<BSTTuple<TESActorBase*,ushort>, BSTArrayHeapAllocator>
-struct BSTTupleTESActorBaseUshortArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTupleTESActorBaseUshortArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSTTuple<TESActorBase*,ushort>) */);
-}
-}   // namespace f4m_140109430
 
 // @f4 0x140109460
 // BSTArray<NiPointer<TESObjectREFR>,BSScrapArrayAllocator>::AddUninitialized   bstarray.inl:731
@@ -442,72 +382,6 @@ void BSResource_EntryDBBase_CallFactoryCreate(Context094d0 a_context, void* a_fi
 	BSMaterialDB_DBTraits_Create(a_first, a_second, a_third, &a_record->m_member);
 }
 }   // namespace f4m_1401094d0
-
-// @f4 0x140109530
-// BSTArray<BSTEventSink<CellAttachDetachEvent> *,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_140109540 {
-struct BSTEventSinkCellAttachDetachEvent;  // BSTEventSink<CellAttachDetachEvent>
-
-// BSTArray<BSTEventSink<CellAttachDetachEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkCellAttachDetachEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkCellAttachDetachEventPtrArray::Clear(bool freeMemory)
-{
-    if (data) {
-        if (freeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace f4m_140109540
-
-// @f4 0x140109560
-// BSTArray<BSTEventSink<LoadingStatusChanged::Event> *,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_140109570 {
-struct BSTEventSinkLoadingStatusChanged_Event;  // BSTEventSink<LoadingStatusChanged::Event>
-
-// BSTArray<BSTEventSink<LoadingStatusChanged::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkLoadingStatusChanged_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkLoadingStatusChanged_EventPtrArray::Clear(bool freeMemory)
-{
-    if (data) {
-        if (freeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace f4m_140109570
-
-// @f4 0x140109590
-// BSTArray<BGSDefaultObject *,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_1401095a0 {
-struct BGSDefaultObject;  // BGSDefaultObject
-
-// BSTArray<BGSDefaultObject*, BSTArrayHeapAllocator>
-struct BGSDefaultObjectPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSDefaultObjectPtrArray::Clear(bool freeMemory)
-{
-    if (data) {
-        if (freeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace f4m_1401095a0
 
 // @f4 0x1401095c0
 // BSTArray<TESObjectCELL *,BSScrapArrayAllocator>::Clear   bstarray.inl:1188
@@ -579,28 +453,6 @@ void TESObjectREFRPtrArray::Clear(bool freeMemory)
     }
 }
 }   // namespace f4m_140109630
-
-// @f4 0x140109650
-// BSTArray<BSTTuple<TESActorBase *,unsigned short>,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_140109660 {
-struct BSTTupleTESActorBaseUshort;  // BSTTuple<TESActorBase*,ushort>
-
-// BSTArray<BSTTuple<TESActorBase*,ushort>, BSTArrayHeapAllocator>
-struct BSTTupleTESActorBaseUshortArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTTupleTESActorBaseUshortArray::Clear(bool freeMemory)
-{
-    if (data) {
-        if (freeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace f4m_140109660
 
 // @f4 0x140109680
 // BSTArray<NiPointer<TESObjectREFR>,BSScrapArrayAllocator>::Clear   bstarray.inl:1188
@@ -709,32 +561,6 @@ void BSResource_REntryCache_Destroy(void* unused, void* object)
 }
 }   // namespace f4m_140109950
 
-// @f4 0x140109990
-// BSResource::REntryCache<BSResource::EntryCacheTraits<BGSDistantTreeBlock *,BSResource::EntryDBTraits<BGSBttDB::DBTraits,BSResource::EntryDB<BGSBttDB::DBTraits> >::CArgs,BSResource::DAP,64> >::Destroy   bsresourceentrycache.h:796
-namespace f4m_1401099a0 {
-// Allocator instance used for the block and the lock word that guards it.
-extern uint8_t DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void BSResource_EntryBase_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
-
-// Runs the finaliser and hands the block to the default allocator.
-void BSResource_REntryCache_Destroy_2(void* unused, void* object)
-{
-    if (object == nullptr)
-        return;
-
-    BSResource_EntryBase_dtor(object);
-
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-
-    MemoryManager_Deallocate(&DAT_1438cc980, object, false);
-}
-}   // namespace f4m_1401099a0
-
 // @f4 0x1401099e0
 // BSResource::REntryCache<BSResource::EntryCacheTraits<BGSTerrainChunk *,BSResource::EntryDBTraits<BGSBtrDB::DBTraits,BSResource::EntryDB<BGSBtrDB::DBTraits> >::CArgs,BSResource::DAP,64> >::Destroy   bsresourceentrycache.h:796
 namespace f4m_1401099f0 {
@@ -762,24 +588,6 @@ void BSResource_REntryCache_Destroy_3(void*, Resource* resource)
 }
 }   // namespace f4m_1401099f0
 
-// @f4 0x140109a40
-// BSTArray<BSTEventSink<LoadingStatusChanged::Event> *,BSTArrayHeapAllocator>::DestructItems   bstarray.inl:1452
-namespace f4m_140109a50 {
-// Does nothing (an empty override or callback).
-void BSTArray_DestructItems()
-{
-}
-}   // namespace f4m_140109a50
-
-// @f4 0x140109a50
-// BSTArray<BGSDefaultObject *,BSTArrayHeapAllocator>::DestructItems   bstarray.inl:1452
-namespace f4m_140109a60 {
-// Does nothing (an empty override or callback).
-void BSTArray_DestructItems_2()
-{
-}
-}   // namespace f4m_140109a60
-
 // @f4 0x140109a60
 // BSTArray<TESObjectCELL *,BSScrapArrayAllocator>::DestructItems   bstarray.inl:1452
 namespace f4m_140109a70 {
@@ -806,15 +614,6 @@ void BSTArray_DestructItems_5()
 {
 }
 }   // namespace f4m_140109a90
-
-// @f4 0x140109a90
-// BSTArray<BSTTuple<TESActorBase *,unsigned short>,BSTArrayHeapAllocator>::DestructItems   bstarray.inl:1452
-namespace f4m_140109aa0 {
-// Does nothing (an empty override or callback).
-void BSTArray_DestructItems_6()
-{
-}
-}   // namespace f4m_140109aa0
 
 // @f4 0x140109aa0
 // BSTArray<NiPointer<TESObjectREFR>,BSScrapArrayAllocator>::DestructItems   bstarray.inl:1452
@@ -985,22 +784,6 @@ unsigned char TESObjectCELL_GetShowSky(FlagWordOwner* owner)
     return owner->highBit;
 }
 }   // namespace f4m_140109f50
-
-// @f4 0x140109f50
-// NiTArray<BGSAddonNode *,NiTMallocInterface<BGSAddonNode *> >::GetSize   nitarray.inl:53
-namespace f4m_140109f60 {
-struct WordField {
-    void* unk00;      // 0x00
-    void* unk08;      // 0x08
-    uint16_t unk10;   // 0x10
-    uint16_t word12;  // 0x12
-};
-
-uint16_t NiTArray_GetSize(WordField* self)
-{
-    return self->word12;
-}
-}   // namespace f4m_140109f60
 
 // @f4 0x140109f60
 // TES::GetSky   tes.h:487

@@ -1,5 +1,20 @@
 {
-"1": {
+"2": {
+"?CombatMathUtilities_CalculateIntersection@f4m_1411ec8d0@@YA_NAEBUPathSegment@1@AEBUPathSphere@1@AEAM2@Z": "?CalculateIntersection@CombatMathUtilities@@YA_NAEBVLine@1@AEBVSphere@1@AEAM2@Z",
+"?CombatMathUtilities_CheckIntersection@f4m_1411ec8d0@@YA_NAEBUPathSegment@1@AEBUPathSphere@1@@Z": "?CheckIntersection@CombatMathUtilities@@YA_NAEBVLineSegment@1@AEBVSphere@1@@Z",
+"?CombatMathUtilities_ShapeT_uiShapeType@f4m_1411ec8d0@@3EA": "?uiShapeType@?$ShapeT@VSphere@CombatMathUtilities@@@CombatMathUtilities@@1IA",
+"?CombatPathingSearchPolicyStandard_CalculateCost@f4m_1411ec8d0@@YAMAEBUCombatCostPolicy@1@AEBUPathNodeLocation@1@1AEBUPathTriangle@1@M@Z": "?CalculateCost@CombatPathingSearchPolicyStandard@@QEBAMAEBVCombatNavmeshSearchNode@@0AEBUBSFastNavmeshEdgeHandle@@M@Z",
+"?DAT_142c48d68@f4m_1411ec8d0@@3MB": "__real@7f7fffff",
+"?DAT_143724380@f4m_1411ec8d0@@3MA": "?fCombatPathingPreferredAreaExitCost@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
+"?DAT_143724398@f4m_1411ec8d0@@3MA": "?fCombatPathingPreferredAreaCostMult@@3V?$SettingT@VGameSettingCollection@@@@A+0x8"
+},
+"3": {
+"??0PathingStreamSaveGame@f4m_1411ece80@@QEAA@PEAVBGSSaveGameBuffer@1@@Z": "??0PathingStreamSaveGame@@QEAA@PEAVBGSSaveGameBuffer@@@Z",
+"??1PathingStreamSaveGame@f4m_1411ece80@@UEAA@XZ": "??1PathingStreamSaveGame@@UEAA@XZ",
+"?ExpandBuffer@BGSSaveGameBuffer@f4m_1411ece80@@IEAAXI@Z": "?ExpandBuffer@BGSSaveGameBuffer@@IEAAXI@Z",
+"?SaveGame@CombatPathingSearchPolicyStandard@f4m_1411ece80@@QEBAXPEAVBGSSaveGameBuffer@2@@Z": "?SaveGame@CombatPathingSearchPolicyStandard@@QEBAXPEAVBGSSaveGameBuffer@@@Z"
+},
+"4": {
 "?Actor_DoesWalk@f4m_1411ece20@@YA_NPEAVActor@1@@Z": "?DoesWalk@Actor@@QEBA_NXZ",
 "?Actor_FightsInWater@f4m_1411ece20@@YA_NPEAVActor@1@@Z": "?FightsInWater@Actor@@QEBA_NXZ",
 "?Actor_UsesLargeActorPathing@f4m_1411ece20@@YA_NPEAVActor@1@@Z": "?UsesLargeActorPathing@Actor@@QEBA_NXZ",
@@ -26,7 +41,6 @@
 "?CombatPathingSearchPolicyStandard_Setup@State_1411ecd60@f4m_1411ecd60@@QEAAXPEAUSource_1411ecd60@2@@Z": "?Setup@CombatPathingSearchPolicyStandard@@QEAAXPEAVCombatNavmeshSearch@@@Z",
 "?CombatPathingSearchPolicyStandard_Setup_2@f4m_1411ecdc0@@YAX_K0@Z": "?Setup@CombatPathingSearchPolicyStandard@@QEAAXPEAVCombatPathingRequest@@@Z",
 "?CombatPathingSearchPolicyStandard_Setup_3@ActorStateSnapshot@f4m_1411ece20@@QEAAXPEAVActor@2@@Z": "?Setup@CombatPathingSearchPolicyStandard@@QEAAXPEAVActor@@@Z",
-"?DAT_142c494e8@f4m_142ac05f0@@3MA": "__real@41700000",
 "?DAT_142c4b1c4@f4m_1411ec750@@3MA": "__real@42800000",
 "?DAT_1438ccfd0@f4m_1411ed130@@3PEAEEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@XZ@4PEAV34@EA",
 "?DAT_1438ccfd0@f4m_1411ed280@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@XZ@4PEAV34@EA",
@@ -40,13 +54,9 @@
 "?DAT_145ada5a8@f4m_142ac06f0@@3MA": "vHk2BSScaleSC+0x8",
 "?DAT_145ada5b4@f4m_142ac06c0@@3MA": "vBS2HkScaleSC+0x4",
 "?DAT_145ada5b8@f4m_142ac06c0@@3MA": "vBS2HkScaleSC+0x8",
-"?DEG_15_f@f4m_142ac05f0@@3MA": "DEG_15",
 "?DEG_15_f@f4m_142ac0660@@3MA": "DEG_15",
-"?DEG_1_f@f4m_142ac05f0@@3MA": "DEG_1",
-"?DEG_1_f@f4m_142ac0610@@3MA": "DEG_1",
 "?DEG_1_f@f4m_142ac0680@@3MA": "DEG_1",
 "?DEG_1_f@f4m_142ac06a0@@3MA": "DEG_1",
-"?DEG_TO_RAD@f4m_142ac0610@@3MA": "DEG_TO_RAD",
 "?DestroyNiPtrArray_142bed910@f4m_142bed910@@YAXXZ": "`dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
 "?EmptyIdentifierSC_f@f4m_142ac0630@@3PAEA": "EmptyIdentifierSC",
 "?GetEdgeType@BSNavmesh@f4m_1411ec800@@SA?AW4EDGE_EXTRA_INFO_TYPE@2@AEBUBSFastNavmeshEdgeHandle@2@@Z": "?GetEdgeType@BSNavmesh@@SA?AW4EDGE_EXTRA_INFO_TYPE@@AEBUBSFastNavmeshEdgeHandle@@@Z",
@@ -80,8 +90,6 @@
 "?fMaxAngleToConsiderForwardC_f@f4m_142ac0660@@3MA": "fMaxAngleToConsiderForwardC",
 "?fSmallAngleS_f@f4m_142ac0680@@3MA": "fSmallAngleS",
 "?fSmallAngleSpeedS_f@f4m_142ac06a0@@3MA": "fSmallAngleSpeedS",
-"?init_DEG_15@f4m_142ac05f0@@YAXXZ": "`dynamic initializer for 'DEG_15''",
-"?init_DEG_1@f4m_142ac0610@@YAXXZ": "`dynamic initializer for 'DEG_1''",
 "?init_HandleEntries@f4m_142ac0580@@YAHXZ": "`dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
 "?init_HandleManagerLock@f4m_142ac05b0@@YAXXZ": "`dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''",
 "?init_MaxKeyValue@f4m_142ac05c0@@YAXXZ": "`dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer * __ptr64,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >,16384>::MaxKeyValue''",
@@ -105,20 +113,5 @@
 "DAT_1438ccfd0": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@XZ@4PEAV34@EA",
 "DAT_1458cd038": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPathing@@U?$BSTSingletonSDMOpStaticBuffer@VPathing@@@@@@@@CAAEAPEAVPathing@@XZ@4PEAV3@EA",
 "FindTriangleForLocationTraversableFilter_ctor": "??0FindTriangleForLocationTraversableFilter@@QEAA@EMM@Z"
-},
-"2": {
-"?CombatMathUtilities_CalculateIntersection@f4m_1411ec8d0@@YA_NAEBUPathSegment@1@AEBUPathSphere@1@AEAM2@Z": "?CalculateIntersection@CombatMathUtilities@@YA_NAEBVLine@1@AEBVSphere@1@AEAM2@Z",
-"?CombatMathUtilities_CheckIntersection@f4m_1411ec8d0@@YA_NAEBUPathSegment@1@AEBUPathSphere@1@@Z": "?CheckIntersection@CombatMathUtilities@@YA_NAEBVLineSegment@1@AEBVSphere@1@@Z",
-"?CombatMathUtilities_ShapeT_uiShapeType@f4m_1411ec8d0@@3EA": "?uiShapeType@?$ShapeT@VSphere@CombatMathUtilities@@@CombatMathUtilities@@1IA",
-"?CombatPathingSearchPolicyStandard_CalculateCost@f4m_1411ec8d0@@YAMAEBUCombatCostPolicy@1@AEBUPathNodeLocation@1@1AEBUPathTriangle@1@M@Z": "?CalculateCost@CombatPathingSearchPolicyStandard@@QEBAMAEBVCombatNavmeshSearchNode@@0AEBUBSFastNavmeshEdgeHandle@@M@Z",
-"?DAT_142c48d68@f4m_1411ec8d0@@3MB": "__real@7f7fffff",
-"?DAT_143724380@f4m_1411ec8d0@@3MA": "?fCombatPathingPreferredAreaExitCost@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
-"?DAT_143724398@f4m_1411ec8d0@@3MA": "?fCombatPathingPreferredAreaCostMult@@3V?$SettingT@VGameSettingCollection@@@@A+0x8"
-},
-"3": {
-"??0PathingStreamSaveGame@f4m_1411ece80@@QEAA@PEAVBGSSaveGameBuffer@1@@Z": "??0PathingStreamSaveGame@@QEAA@PEAVBGSSaveGameBuffer@@@Z",
-"??1PathingStreamSaveGame@f4m_1411ece80@@UEAA@XZ": "??1PathingStreamSaveGame@@UEAA@XZ",
-"?ExpandBuffer@BGSSaveGameBuffer@f4m_1411ece80@@IEAAXI@Z": "?ExpandBuffer@BGSSaveGameBuffer@@IEAAXI@Z",
-"?SaveGame@CombatPathingSearchPolicyStandard@f4m_1411ece80@@QEBAXPEAVBGSSaveGameBuffer@2@@Z": "?SaveGame@CombatPathingSearchPolicyStandard@@QEBAXPEAVBGSSaveGameBuffer@@@Z"
 }
 }

@@ -1,0 +1,3641 @@
+#include "f4_common.h"
+#include <intrin.h>
+#include "BSFixedString.h"
+#include "MemoryManager.h"
+#include "BSSpinLock.h"
+#include <stdint.h>
+#include "TESForm.h"
+#include "NiPoint3.h"
+#include "BSTArray.h"
+#include <new>
+#include <stdlib.h>
+
+// @f4 0x1409c54d0
+// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
+namespace f4m_1409c54e0 {
+class RegistryItem;
+
+// src: reasoned name. A singleton whose table at +0x200 receives registrations.
+struct RegistryHost {
+    char unk000[0x200];
+    char table[1];  // 200
+};
+
+// src: reasoned name. A functor carrying the id under which items are registered.
+struct RegistryKey {
+    uint32_t id;  // 00
+};
+
+extern RegistryHost* DAT_1458cd0a0;  // the host singleton
+
+void BSResource_Streamer_RescheduleEntry(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+
+// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
+// host's table under the functor's id; returns false so the caller's walk goes on.
+bool lambda_3917b636_op_call(const RegistryKey* key, RegistryItem* const& item)
+{
+    RegistryItem* entry = item;
+    if (entry) {
+        BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0->table, entry, key->id);
+    }
+    return false;
+}
+}   // namespace f4m_1409c54e0
+
+// @f4 0x1409c5520
+// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
+namespace f4m_1409c5530 {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* DAT_1458cd0a0;
+
+void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(DAT_1458cd0a0);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace f4m_1409c5530
+
+// @f4 0x1409c5570
+// PassengerInteraction::PassengerInteraction   passengerinteraction.cpp:39
+namespace f4m_1409c5580 {
+extern const void* const DAT_142d10c88[];
+extern uint8_t* RefrInteraction_ctor(uint8_t*);
+
+// src: REASONED invokes the base constructor, installs the class dispatch identified by RTTI, and clears the state.
+uint8_t* InitializePassengerInteraction(uint8_t* fields) {
+    RefrInteraction_ctor(fields);
+    *reinterpret_cast<const void* const**>(fields) = DAT_142d10c88;
+    *reinterpret_cast<uint64_t*>(fields + 0x20) = 0;
+    return fields;
+}
+}   // namespace f4m_1409c5580
+
+// @f4 0x1409c55a0
+// PassengerInteraction::PassengerInteraction   passengerinteraction.cpp:47
+namespace f4m_1409c55b0 {
+extern const void* const DAT_142d10c88[];
+extern uint8_t* RefrInteraction_ctor_2(uint8_t*, void* input, void* context);
+
+// src: REASONED invokes the base constructor, installs the class dispatch identified by RTTI, and clears the state.
+uint8_t* InitializePassengerInteraction_1409c55b0(uint8_t* fields, void* input, void* context) {
+    RefrInteraction_ctor_2(fields, input, context);
+    *reinterpret_cast<const void* const**>(fields) = DAT_142d10c88;
+    *reinterpret_cast<uint64_t*>(fields + 0x20) = 0;
+    return fields;
+}
+}   // namespace f4m_1409c55b0
+
+// @f4 0x1409c55d0
+// PassengerInteraction::QInteractMethod   passengerinteraction.cpp:62
+namespace f4m_1409c55e0 {
+class PassengerInteraction;
+
+unsigned int PassengerInteraction_QInteractMethod(const PassengerInteraction*)
+{
+    return 0x1u;
+}
+}   // namespace f4m_1409c55e0
+
+// @f4 0x1409c55e0
+// PassengerInteraction::CanInteractionTeleport   passengerinteraction.cpp:621
+namespace f4m_1409c55f0 {
+class PassengerInteraction;
+
+bool PassengerInteraction_CanInteractionTeleport(const PassengerInteraction*)
+{
+    return false;
+}
+}   // namespace f4m_1409c55f0
+
+// @f4 0x1409c56e0
+// PassengerInteraction::ActorsGettingOnOrOff   passengerinteraction.cpp:73
+namespace f4m_1409c56f0 {
+void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();     // BSSpinLock::Lock
+
+struct BSAutoLock_1409c56f0
+{
+    explicit BSAutoLock_1409c56f0(BSSpinLock* lock) throw() : lock(lock) { BSSpinLock_Lock(lock, 0); }
+    ~BSAutoLock_1409c56f0() throw()
+    {
+        if (lock)
+        {
+            uint32_t expected = lock->lockCount;
+            uint32_t count = expected - 1;
+            if (count == 0)
+            {
+                lock->owningThread = 0;
+                _mm_mfence();
+                _InterlockedCompareExchange((long*)&lock->lockCount, count, expected);
+            }
+            else
+            {
+                _InterlockedDecrement((long*)&lock->lockCount);
+            }
+        }
+    }
+
+    BSSpinLock* lock;
+};
+
+struct BSReadWriteLock_1409c56f0
+{
+    void BSReadWriteLock_LockForRead() throw();     // LockForWrite
+    void BSReadWriteLock_UnlockRead() throw();     // UnlockWrite
+
+    uint32_t writerThread;
+    volatile uint32_t lockCount;
+};
+
+struct BSAutoWriteLock_1409c56f0
+{
+    explicit BSAutoWriteLock_1409c56f0(BSReadWriteLock_1409c56f0* lock) throw() : lock(lock) { lock->BSReadWriteLock_LockForRead(); }
+    ~BSAutoWriteLock_1409c56f0() throw()
+    {
+        if (lock)
+            lock->BSReadWriteLock_UnlockRead();
+    }
+
+    BSReadWriteLock_1409c56f0* lock;
+};
+
+extern BSSpinLock ExtraInteraction_Lock;
+
+struct Table_1409c56f0
+{
+    char pad00[8];
+    char entries[0x18];                 // 0x08
+    BSReadWriteLock_1409c56f0 lock;     // 0x20
+};
+
+struct Found_1409c56f0
+{
+    char pad00[0x18];
+    char data[1];                       // 0x18
+};
+
+struct Visitor_1409c56f0
+{
+    bool* result;
+};
+
+Found_1409c56f0* BaseExtraList_GetExtraData(void* entries, uint8_t kind) throw();
+void BSTArray_ForEach(void* data, Visitor_1409c56f0* visitor) throw();
+
+struct Owner_1409c56f0
+{
+    char pad00[0x100];
+    Table_1409c56f0* table;             // 0x100
+
+    bool PassengerInteraction_ActorsGettingOnOrOff();
+};
+
+bool Owner_1409c56f0::PassengerInteraction_ActorsGettingOnOrOff()
+{
+    Table_1409c56f0* t = table;
+    Found_1409c56f0* found;
+    {
+        BSAutoWriteLock_1409c56f0 guard(&t->lock);
+        found = BaseExtraList_GetExtraData(t->entries, 0xa9);
+    }
+    bool result = false;
+    if (found)
+    {
+        Visitor_1409c56f0 visitor;
+        visitor.result = &result;
+        BSAutoLock_1409c56f0 guard(&ExtraInteraction_Lock);
+        BSTArray_ForEach(found->data, &visitor);
+    }
+    return result;
+}
+}   // namespace f4m_1409c56f0
+
+// @f4 0x1409c57a0
+// PassengerInteraction::GetAttachNode   passengerinteraction.cpp:98
+namespace f4m_1409c57b0 {
+struct NiNode;
+struct BGSKeyword;
+
+// Scene-graph object with the vtable slot used to test for a node. // src: PDB 1.10.155
+struct NiAVObject // src: PDB 1.10.155
+{
+    virtual void unk0() = 0;
+    virtual void unk1() = 0;
+    virtual void unk2() = 0;
+    virtual void unk3() = 0;
+    virtual NiNode* IsNode_2() = 0;
+};
+
+extern "C" void BSVisit_TraverseScenegraphNodes(NiAVObject* apModel, void* apVisitor);
+
+// PassengerInteraction::GetAttachNode // src: PDB 1.10.155
+NiNode* PassengerInteraction_GetAttachNode(NiAVObject* apModel, const BGSKeyword* apSeatKeyword)
+{
+    NiNode* pattachNode = nullptr;
+    if (apModel != nullptr)
+    {
+        if (apSeatKeyword != nullptr)
+        {
+            auto visitor = [&pattachNode, &apSeatKeyword, &apModel](NiAVObject* apNode) {
+                (void)apNode;
+                (void)apModel;
+                (void)apSeatKeyword;
+                (void)pattachNode;
+            };
+            BSVisit_TraverseScenegraphNodes(apModel, &visitor);
+            if (pattachNode != nullptr)
+                return pattachNode;
+        }
+        return apModel->IsNode_2();
+    }
+    return nullptr;
+}
+}   // namespace f4m_1409c57b0
+
+// @f4 0x1409c5810
+// PassengerInteraction::GetInteractionExtra   passengerinteraction.cpp:135
+namespace f4m_1409c5820 {
+struct ExtraData;
+struct Lock
+{
+    uint32_t ownerThread;
+    uint32_t depth;
+};
+struct ExtraDataList
+{
+    ExtraData* head;
+    uint8_t* presence;
+    uint64_t state;
+    Lock lock;
+};
+struct ObjectData
+{
+    void* owner;
+    ExtraDataList extras;
+};
+struct Reference
+{
+    uint8_t referenceState[0x100];
+    ObjectData* data;
+};
+void BSReadWriteLock_LockForRead(Lock* lock);
+void BSReadWriteLock_UnlockRead(Lock* lock);
+ExtraData* BaseExtraList_GetExtraData(ExtraDataList* list, uint8_t type);
+
+struct ReadScope
+{
+    Lock* lock;
+    void Enter(Lock* target)
+    {
+        lock = target;
+        BSReadWriteLock_LockForRead(lock);
+    }
+    void Leave()
+    {
+        if (lock)
+            BSReadWriteLock_UnlockRead(lock);
+    }
+};
+
+ExtraData* PassengerInteraction_GetInteractionExtra(Reference* reference)
+{
+    ObjectData* data = reference->data;
+    ReadScope scope;
+    scope.Enter(&data->extras.lock);
+    ExtraData* record = BaseExtraList_GetExtraData(&data->extras, 0xa9);
+    scope.Leave();
+    return record;
+}
+}   // namespace f4m_1409c5820
+
+// @f4 0x1409c5860
+// PassengerInteraction::GetFirstUnoccupiedSeatKeyword   passengerinteraction.cpp:143
+namespace f4m_1409c5870 {
+// Forward declarations for types used
+struct BGSKeyword;
+struct TESObjectREFR;
+struct NiObjectNET;
+
+// Functor for BSTArray::ForEach
+struct GetFirstUnoccupiedSeatFunctor {
+    BGSKeyword** preturnKeyword;
+    const TESObjectREFR* arMount;
+};
+
+extern "C" void __fastcall BSTArray_ForEach_2(void* elements, GetFirstUnoccupiedSeatFunctor* functor);
+extern "C" void* __fastcall NiObjectNET_GetExtraData(NiObjectNET* self, const void* tag);
+extern "C" unsigned char BSConnectPoint_Parents_TagS[];
+
+struct TESObjectREFR {
+    virtual void pad_0() {}   virtual void pad_1() {}   virtual void pad_2() {}   virtual void pad_3() {}
+    virtual void pad_4() {}   virtual void pad_5() {}   virtual void pad_6() {}   virtual void pad_7() {}
+    virtual void pad_8() {}   virtual void pad_9() {}   virtual void pad_10() {}  virtual void pad_11() {}
+    virtual void pad_12() {}  virtual void pad_13() {}  virtual void pad_14() {}  virtual void pad_15() {}
+    virtual void pad_16() {}  virtual void pad_17() {}  virtual void pad_18() {}  virtual void pad_19() {}
+    virtual void pad_20() {}  virtual void pad_21() {}  virtual void pad_22() {}  virtual void pad_23() {}
+    virtual void pad_24() {}  virtual void pad_25() {}  virtual void pad_26() {}  virtual void pad_27() {}
+    virtual void pad_28() {}  virtual void pad_29() {}  virtual void pad_30() {}  virtual void pad_31() {}
+    virtual void pad_32() {}  virtual void pad_33() {}  virtual void pad_34() {}  virtual void pad_35() {}
+    virtual void pad_36() {}  virtual void pad_37() {}  virtual void pad_38() {}  virtual void pad_39() {}
+    virtual void pad_40() {}  virtual void pad_41() {}  virtual void pad_42() {}  virtual void pad_43() {}
+    virtual void pad_44() {}  virtual void pad_45() {}  virtual void pad_46() {}  virtual void pad_47() {}
+    virtual void pad_48() {}  virtual void pad_49() {}  virtual void pad_50() {}  virtual void pad_51() {}
+    virtual void pad_52() {}  virtual void pad_53() {}  virtual void pad_54() {}  virtual void pad_55() {}
+    virtual void pad_56() {}  virtual void pad_57() {}  virtual void pad_58() {}  virtual void pad_59() {}
+    virtual void pad_60() {}  virtual void pad_61() {}  virtual void pad_62() {}  virtual void pad_63() {}
+    virtual void pad_64() {}  virtual void pad_65() {}  virtual void pad_66() {}  virtual void pad_67() {}
+    virtual void pad_68() {}  virtual void pad_69() {}  virtual void pad_70() {}  virtual void pad_71() {}
+    virtual void pad_72() {}  virtual void pad_73() {}  virtual void pad_74() {}  virtual void pad_75() {}
+    virtual void pad_76() {}  virtual void pad_77() {}  virtual void pad_78() {}  virtual void pad_79() {}
+    virtual void pad_80() {}  virtual void pad_81() {}  virtual void pad_82() {}  virtual void pad_83() {}
+    virtual void pad_84() {}  virtual void pad_85() {}  virtual void pad_86() {}  virtual void pad_87() {}
+    virtual void pad_88() {}  virtual void pad_89() {}  virtual void pad_90() {}  virtual void pad_91() {}
+    virtual void pad_92() {}  virtual void pad_93() {}  virtual void pad_94() {}  virtual void pad_95() {}
+    virtual void pad_96() {}  virtual void pad_97() {}  virtual void pad_98() {}  virtual void pad_99() {}
+    virtual void pad_100() {} virtual void pad_101() {} virtual void pad_102() {} virtual void pad_103() {}
+    virtual void pad_104() {} virtual void pad_105() {} virtual void pad_106() {} virtual void pad_107() {}
+    virtual void pad_108() {} virtual void pad_109() {} virtual void pad_110() {} virtual void pad_111() {}
+    virtual void pad_112() {} virtual void pad_113() {} virtual void pad_114() {} virtual void pad_115() {}
+    virtual void pad_116() {} virtual void pad_117() {} virtual void pad_118() {} virtual void pad_119() {}
+    virtual void pad_120() {} virtual void pad_121() {} virtual void pad_122() {} virtual void pad_123() {}
+    virtual void pad_124() {} virtual void pad_125() {} virtual void pad_126() {} virtual void pad_127() {}
+    virtual void pad_128() {} virtual void pad_129() {} virtual void pad_130() {} virtual void pad_131() {}
+    virtual void pad_132() {} virtual void pad_133() {} virtual void pad_134() {} virtual void pad_135() {}
+    virtual void pad_136() {} virtual void pad_137() {} virtual void pad_138() {} virtual void pad_139() {}
+    virtual NiObjectNET* Get3D() { return nullptr; }
+};
+
+__int64 __fastcall PassengerInteraction_GetFirstUnoccupiedSeatKeyword(TESObjectREFR* arMount) {
+    BGSKeyword* preturnKeyword = nullptr;
+
+    NiObjectNET* v3 = arMount->Get3D();
+
+    if (v3 != nullptr) {
+        void* extraData = NiObjectNET_GetExtraData(v3, reinterpret_cast<const void*>(&BSConnectPoint_Parents_TagS));
+
+        if (extraData != nullptr) {
+            GetFirstUnoccupiedSeatFunctor functor;
+            functor.preturnKeyword = &preturnKeyword;
+            functor.arMount = arMount;
+
+            BSTArray_ForEach_2(reinterpret_cast<char*>(extraData) + 0x18, &functor);
+        }
+    }
+
+    return reinterpret_cast<__int64>(preturnKeyword);
+}
+}   // namespace f4m_1409c5870
+
+// @f4 0x1409c58d0
+// PassengerInteraction::DetermineSeatKeyword   passengerinteraction.cpp:190
+namespace f4m_1409c58e0 {
+typedef uint64_t (*MemberCallback1409c58e0_18)(uint64_t);
+uint64_t NiObjectNET_GetExtraData(uint64_t, uint64_t);
+uint64_t BSTArray_ForEach_3(uint64_t, uint64_t);
+
+extern unsigned char BSConnectPoint_Parents_TagS[];
+
+uint64_t PassengerInteraction_DetermineSeatKeyword(uint64_t arg1, uint64_t arg2)
+{
+    struct LocalHelperState1 {
+        uint64_t value1;
+        uint64_t value2;
+    };
+    LocalHelperState1 localState1;
+    uint64_t localState2;
+    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arg2);
+    localState2 = 0;
+    const uint64_t callResult241 = (*reinterpret_cast<const MemberCallback1409c58e0_18*>(value61 + 0x460))(arg2);
+    if (!(callResult241 == 0)) {
+        const uint64_t callResult451 = NiObjectNET_GetExtraData(callResult241, reinterpret_cast<uintptr_t>(BSConnectPoint_Parents_TagS));
+        if (!(callResult451 == 0)) {
+            localState1.value1 = arg1;
+            localState1.value2 = reinterpret_cast<uintptr_t>(&localState2);
+            BSTArray_ForEach_3(callResult451 + 0x18, reinterpret_cast<uintptr_t>(&localState1));
+        }
+    }
+    const uint64_t value841 = localState2;
+    return value841;
+}
+}   // namespace f4m_1409c58e0
+
+// @f4 0x1409c5940
+// PassengerInteraction::SeatIsAvailable   passengerinteraction.cpp:235
+namespace f4m_1409c5950 {
+extern char BSConnectPoint_Parents_TagS;
+
+class Provider_1409c5950 {
+public:
+    virtual void unk00();
+    virtual void unk08();
+    virtual void unk10();
+    virtual void unk18();
+    virtual void unk20();
+    virtual void unk28();
+    virtual void unk30();
+    virtual void unk38();
+    virtual void unk40();
+    virtual void unk48();
+    virtual void unk50();
+    virtual void unk58();
+    virtual void unk60();
+    virtual void unk68();
+    virtual void unk70();
+    virtual void unk78();
+    virtual void unk80();
+    virtual void unk88();
+    virtual void unk90();
+    virtual void unk98();
+    virtual void unka0();
+    virtual void unka8();
+    virtual void unkb0();
+    virtual void unkb8();
+    virtual void unkc0();
+    virtual void unkc8();
+    virtual void unkd0();
+    virtual void unkd8();
+    virtual void unke0();
+    virtual void unke8();
+    virtual void unkf0();
+    virtual void unkf8();
+    virtual void unk100();
+    virtual void unk108();
+    virtual void unk110();
+    virtual void unk118();
+    virtual void unk120();
+    virtual void unk128();
+    virtual void unk130();
+    virtual void unk138();
+    virtual void unk140();
+    virtual void unk148();
+    virtual void unk150();
+    virtual void unk158();
+    virtual void unk160();
+    virtual void unk168();
+    virtual void unk170();
+    virtual void unk178();
+    virtual void unk180();
+    virtual void unk188();
+    virtual void unk190();
+    virtual void unk198();
+    virtual void unk1a0();
+    virtual void unk1a8();
+    virtual void unk1b0();
+    virtual void unk1b8();
+    virtual void unk1c0();
+    virtual void unk1c8();
+    virtual void unk1d0();
+    virtual void unk1d8();
+    virtual void unk1e0();
+    virtual void unk1e8();
+    virtual void unk1f0();
+    virtual void unk1f8();
+    virtual void unk200();
+    virtual void unk208();
+    virtual void unk210();
+    virtual void unk218();
+    virtual void unk220();
+    virtual void unk228();
+    virtual void unk230();
+    virtual void unk238();
+    virtual void unk240();
+    virtual void unk248();
+    virtual void unk250();
+    virtual void unk258();
+    virtual void unk260();
+    virtual void unk268();
+    virtual void unk270();
+    virtual void unk278();
+    virtual void unk280();
+    virtual void unk288();
+    virtual void unk290();
+    virtual void unk298();
+    virtual void unk2a0();
+    virtual void unk2a8();
+    virtual void unk2b0();
+    virtual void unk2b8();
+    virtual void unk2c0();
+    virtual void unk2c8();
+    virtual void unk2d0();
+    virtual void unk2d8();
+    virtual void unk2e0();
+    virtual void unk2e8();
+    virtual void unk2f0();
+    virtual void unk2f8();
+    virtual void unk300();
+    virtual void unk308();
+    virtual void unk310();
+    virtual void unk318();
+    virtual void unk320();
+    virtual void unk328();
+    virtual void unk330();
+    virtual void unk338();
+    virtual void unk340();
+    virtual void unk348();
+    virtual void unk350();
+    virtual void unk358();
+    virtual void unk360();
+    virtual void unk368();
+    virtual void unk370();
+    virtual void unk378();
+    virtual void unk380();
+    virtual void unk388();
+    virtual void unk390();
+    virtual void unk398();
+    virtual void unk3a0();
+    virtual void unk3a8();
+    virtual void unk3b0();
+    virtual void unk3b8();
+    virtual void unk3c0();
+    virtual void unk3c8();
+    virtual void unk3d0();
+    virtual void unk3d8();
+    virtual void unk3e0();
+    virtual void unk3e8();
+    virtual void unk3f0();
+    virtual void unk3f8();
+    virtual void unk400();
+    virtual void unk408();
+    virtual void unk410();
+    virtual void unk418();
+    virtual void unk420();
+    virtual void unk428();
+    virtual void unk430();
+    virtual void unk438();
+    virtual void unk440();
+    virtual void unk448();
+    virtual void unk450();
+    virtual void unk458();
+    virtual void* unk460();
+};
+
+struct SubObject_1409c5950 {
+    uint64_t unk00;      
+    uint64_t unk08;      
+    uint64_t unk10;      
+    uint8_t unk18;       
+};
+
+struct LookupArgs_1409c5950 {
+    void* owner;         
+    void** result;       
+};
+
+struct UseArgs_1409c5950 {
+    void** value;        
+    bool* success;       
+};
+
+void* NiObjectNET_GetExtraData(void* object, const char* name);
+void BSTArray_ForEach_3(void* self, LookupArgs_1409c5950* args);
+void* PassengerInteraction_GetFirstUnoccupiedSeatKeyword(Provider_1409c5950* provider);
+void PassengerInteraction_ForEachPassengerInteraction(Provider_1409c5950* provider, UseArgs_1409c5950* args);
+
+bool PassengerInteraction_SeatIsAvailable(void* owner, Provider_1409c5950* provider, void* value)
+{
+    bool succeeded = false;
+    if (!value) {
+        void* resolved = value;
+        void* found = provider->unk460();
+        if (found) {
+            void* sub = NiObjectNET_GetExtraData(found, &BSConnectPoint_Parents_TagS);
+            if (sub) {
+                LookupArgs_1409c5950 args;
+                args.owner = owner;
+                args.result = &resolved;
+                BSTArray_ForEach_3(&((SubObject_1409c5950*)sub)->unk18, &args);
+            }
+        }
+        value = resolved;
+        if (!value)
+            value = PassengerInteraction_GetFirstUnoccupiedSeatKeyword(provider);
+    }
+    if (value) {
+        UseArgs_1409c5950 args;
+        args.value = &value;
+        succeeded = true;
+        args.success = &succeeded;
+        PassengerInteraction_ForEachPassengerInteraction(provider, &args);
+    }
+    return succeeded;
+}
+}   // namespace f4m_1409c5950
+
+// @f4 0x1409c5a10
+// PassengerInteraction::QExpectedSitSleepState   passengerinteraction.cpp:66
+namespace f4m_1409c5a20 {
+class PassengerInteraction;
+
+unsigned int PassengerInteraction_QExpectedSitSleepState(const PassengerInteraction*)
+{
+    return 0x2u;
+}
+}   // namespace f4m_1409c5a20
+
+// @f4 0x1409c5a20
+// PassengerInteraction::GetTargetActorHandle   passengerinteraction.cpp:267
+namespace f4m_1409c5a30 {
+extern unsigned int BSUntypedPointerHandle_hNull;
+
+template <int A, int B>
+class BSUntypedPointerHandle
+{
+public:
+    uint32_t bits;
+};
+
+class Actor;
+
+template <class T, class U>
+class BSPointerHandle
+{
+public:
+    uint32_t bits;
+};
+
+typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
+
+class BSHandleRefObject
+{
+public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();
+    volatile long refCount;     // 0x08
+
+    void DecRefCount()
+    {
+        if (((_InterlockedExchangeAdd(&refCount, -1) - 1) & 0x3ff) == 0)
+            DeleteThis();
+    }
+};
+
+class Actor
+{
+public:
+    ActorHandle GetActorHandle() throw();
+
+    char pad00[0x20];
+    BSHandleRefObject handleRef;    // 0x20
+};
+
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() throw() : m_pObject(0) {}
+    ~NiPointer() throw() { if (m_pObject) m_pObject->handleRef.DecRefCount(); }
+    T* m_pObject;
+};
+
+class RefrInteraction
+{
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual ActorHandle GetTargetActorHandle() const;
+    bool GetTargetAsActor(NiPointer<Actor>& aspActor) const throw();
+};
+
+class PassengerInteraction : public RefrInteraction
+{
+public:
+    virtual ActorHandle GetTargetActorHandle() const;
+};
+
+// src: PC_PDB_2019 0x1409c5a30
+ActorHandle PassengerInteraction::GetTargetActorHandle() const
+{
+    ActorHandle result;
+    result.bits = BSUntypedPointerHandle_hNull;
+    NiPointer<Actor> spmount;
+    GetTargetAsActor(spmount);
+    if (spmount.m_pObject)
+        result = spmount.m_pObject->GetActorHandle();
+    return result;
+}
+}   // namespace f4m_1409c5a30
+
+// @f4 0x1409c5a90
+// PassengerInteraction::CanBeginInteractionImpl   passengerinteraction.cpp:55
+namespace f4m_1409c5aa0 {
+// src: modding community (BSHandleRefObject: reference count in the low 10 bits at +8, DeleteThis is vtable slot 1)
+class MountHandleRefObject {
+public:
+    virtual ~MountHandleRefObject();
+    virtual void DeleteThis();
+
+    volatile long handleRefCount;  // 08
+};
+
+// src: modding community (Actor, a TESObjectREFR: its BSHandleRefObject base at +0x20, flags at +0x43C; slot 192 used here)
+class MountActor {
+public:
+    virtual void Slot000();
+    virtual void Slot001();
+    virtual void Slot002();
+    virtual void Slot003();
+    virtual void Slot004();
+    virtual void Slot005();
+    virtual void Slot006();
+    virtual void Slot007();
+    virtual void Slot008();
+    virtual void Slot009();
+    virtual void Slot010();
+    virtual void Slot011();
+    virtual void Slot012();
+    virtual void Slot013();
+    virtual void Slot014();
+    virtual void Slot015();
+    virtual void Slot016();
+    virtual void Slot017();
+    virtual void Slot018();
+    virtual void Slot019();
+    virtual void Slot020();
+    virtual void Slot021();
+    virtual void Slot022();
+    virtual void Slot023();
+    virtual void Slot024();
+    virtual void Slot025();
+    virtual void Slot026();
+    virtual void Slot027();
+    virtual void Slot028();
+    virtual void Slot029();
+    virtual void Slot030();
+    virtual void Slot031();
+    virtual void Slot032();
+    virtual void Slot033();
+    virtual void Slot034();
+    virtual void Slot035();
+    virtual void Slot036();
+    virtual void Slot037();
+    virtual void Slot038();
+    virtual void Slot039();
+    virtual void Slot040();
+    virtual void Slot041();
+    virtual void Slot042();
+    virtual void Slot043();
+    virtual void Slot044();
+    virtual void Slot045();
+    virtual void Slot046();
+    virtual void Slot047();
+    virtual void Slot048();
+    virtual void Slot049();
+    virtual void Slot050();
+    virtual void Slot051();
+    virtual void Slot052();
+    virtual void Slot053();
+    virtual void Slot054();
+    virtual void Slot055();
+    virtual void Slot056();
+    virtual void Slot057();
+    virtual void Slot058();
+    virtual void Slot059();
+    virtual void Slot060();
+    virtual void Slot061();
+    virtual void Slot062();
+    virtual void Slot063();
+    virtual void Slot064();
+    virtual void Slot065();
+    virtual void Slot066();
+    virtual void Slot067();
+    virtual void Slot068();
+    virtual void Slot069();
+    virtual void Slot070();
+    virtual void Slot071();
+    virtual void Slot072();
+    virtual void Slot073();
+    virtual void Slot074();
+    virtual void Slot075();
+    virtual void Slot076();
+    virtual void Slot077();
+    virtual void Slot078();
+    virtual void Slot079();
+    virtual void Slot080();
+    virtual void Slot081();
+    virtual void Slot082();
+    virtual void Slot083();
+    virtual void Slot084();
+    virtual void Slot085();
+    virtual void Slot086();
+    virtual void Slot087();
+    virtual void Slot088();
+    virtual void Slot089();
+    virtual void Slot090();
+    virtual void Slot091();
+    virtual void Slot092();
+    virtual void Slot093();
+    virtual void Slot094();
+    virtual void Slot095();
+    virtual void Slot096();
+    virtual void Slot097();
+    virtual void Slot098();
+    virtual void Slot099();
+    virtual void Slot100();
+    virtual void Slot101();
+    virtual void Slot102();
+    virtual void Slot103();
+    virtual void Slot104();
+    virtual void Slot105();
+    virtual void Slot106();
+    virtual void Slot107();
+    virtual void Slot108();
+    virtual void Slot109();
+    virtual void Slot110();
+    virtual void Slot111();
+    virtual void Slot112();
+    virtual void Slot113();
+    virtual void Slot114();
+    virtual void Slot115();
+    virtual void Slot116();
+    virtual void Slot117();
+    virtual void Slot118();
+    virtual void Slot119();
+    virtual void Slot120();
+    virtual void Slot121();
+    virtual void Slot122();
+    virtual void Slot123();
+    virtual void Slot124();
+    virtual void Slot125();
+    virtual void Slot126();
+    virtual void Slot127();
+    virtual void Slot128();
+    virtual void Slot129();
+    virtual void Slot130();
+    virtual void Slot131();
+    virtual void Slot132();
+    virtual void Slot133();
+    virtual void Slot134();
+    virtual void Slot135();
+    virtual void Slot136();
+    virtual void Slot137();
+    virtual void Slot138();
+    virtual void Slot139();
+    virtual void Slot140();
+    virtual void Slot141();
+    virtual void Slot142();
+    virtual void Slot143();
+    virtual void Slot144();
+    virtual void Slot145();
+    virtual void Slot146();
+    virtual void Slot147();
+    virtual void Slot148();
+    virtual void Slot149();
+    virtual void Slot150();
+    virtual void Slot151();
+    virtual void Slot152();
+    virtual void Slot153();
+    virtual void Slot154();
+    virtual void Slot155();
+    virtual void Slot156();
+    virtual void Slot157();
+    virtual void Slot158();
+    virtual void Slot159();
+    virtual void Slot160();
+    virtual void Slot161();
+    virtual void Slot162();
+    virtual void Slot163();
+    virtual void Slot164();
+    virtual void Slot165();
+    virtual void Slot166();
+    virtual void Slot167();
+    virtual void Slot168();
+    virtual void Slot169();
+    virtual void Slot170();
+    virtual void Slot171();
+    virtual void Slot172();
+    virtual void Slot173();
+    virtual void Slot174();
+    virtual void Slot175();
+    virtual void Slot176();
+    virtual void Slot177();
+    virtual void Slot178();
+    virtual void Slot179();
+    virtual void Slot180();
+    virtual void Slot181();
+    virtual void Slot182();
+    virtual void Slot183();
+    virtual void Slot184();
+    virtual void Slot185();
+    virtual void Slot186();
+    virtual void Slot187();
+    virtual void Slot188();
+    virtual void Slot189();
+    virtual void Slot190();
+    virtual void Slot191();
+    virtual bool Slot192(int unk);  // slot 192
+
+    uint8_t unk008[0x18];
+    MountHandleRefObject handleRef;  // 20
+    uint8_t unk030[0x43c - 0x30];
+    uint32_t flags43C;               // 43C
+
+    bool IsFlag2() const
+    {
+        return ((flags43C >> 1) & 1) != 0;
+    }
+};
+
+// src: modding community (an NiPointer to the actor: releasing it drops the handle reference count)
+struct MountActorPointer {
+    MountActor* object;
+
+    void Release()
+    {
+        if (object) {
+            MountHandleRefObject* ref = &object->handleRef;
+            if ((_InterlockedDecrement(&ref->handleRefCount) & 0x3FF) == 0) {
+                ref->DeleteThis();
+            }
+        }
+    }
+};
+
+class MountInteraction;
+bool RefrInteraction_GetTargetAsActor(MountInteraction* interaction, MountActorPointer& actor) throw();  // the interaction's actor
+
+// src: RTTI (slot 8 of MountInteraction's vtable); the function's name is not known. True when the interaction has an
+// actor whose flag bit 1 (+0x43C) is set and whose slot 192 (with 0) answers false.
+bool PassengerInteraction_CanBeginInteractionImpl(MountInteraction* interaction, void* unused)
+{
+    MountActorPointer actor;
+    actor.object = 0;
+    bool result = RefrInteraction_GetTargetAsActor(interaction, actor) && actor.object->IsFlag2() && !actor.object->Slot192(0);
+    actor.Release();
+    return result;
+}
+}   // namespace f4m_1409c5aa0
+
+// @f4 0x1409c5e40
+// PassengerInteraction::EndInteractionFinalizeImpl   passengerinteraction.cpp:370
+namespace f4m_1409c5e50 {
+extern "C" void PassengerInteraction_EndMountState(void* self);
+
+struct Cls_1409c5e50 {
+    void** vtbl;
+};
+
+extern "C" void PassengerInteraction_EndInteractionFinalizeImpl(Cls_1409c5e50* self)
+{
+    PassengerInteraction_EndMountState(self);
+    void** vtbl = self->vtbl;
+    reinterpret_cast<void(*)(void*, uint8_t, uint8_t)>(vtbl[0x0a])(self, 1, 1);
+}
+}   // namespace f4m_1409c5e50
+
+// @f4 0x1409c5e70
+// PassengerInteraction::SyncImpl   passengerinteraction.cpp:379
+namespace f4m_1409c5e80 {
+struct PackedReference
+{
+    virtual void Destroy(unsigned flags);
+    virtual void DeleteThis();
+    long references;
+
+    void Release()
+    {
+        if ((_InterlockedDecrement(&references) & 0x3ff) == 0)
+            DeleteThis();
+    }
+};
+
+struct SceneObject
+{
+    void* vtable;
+    void* owner;
+    void* baseObject;
+    void* state;
+    PackedReference reference;
+};
+
+struct ScenePointer
+{
+    SceneObject* object;
+
+    ScenePointer() : object(0) {}
+    bool IsPresent() const { return object ? true : false; }
+
+    void Release()
+    {
+        if (object)
+            object->reference.Release();
+    }
+};
+
+struct Request;
+struct RequestPointer
+{
+    Request* request;
+    explicit RequestPointer(Request* value);
+    void Release(unsigned flags);
+};
+
+struct Request
+{
+    virtual void Destroy(unsigned flags);
+    long references;
+    uint32_t state;
+    void* subject;
+
+    unsigned PassengerInteraction_SyncImpl();
+};
+
+RequestPointer::RequestPointer(Request* value) : request(value)
+{
+    if (request)
+        _InterlockedIncrement(&request->references);
+}
+
+void RequestPointer::Release(unsigned flags)
+{
+    Request* value = request;
+    if (value && _InterlockedDecrement(&value->references) == 0)
+        value->Destroy(flags);
+}
+
+struct RequestQueue;
+extern RequestQueue* DAT_1458cee98;
+
+void BSPointerHandleManagerInterface_GetSmartPointer(void** subject, ScenePointer* output);
+bool RefrInteraction_GetTargetAsActor(Request* request, ScenePointer* output);
+bool RefrInteraction_GetTargetHas3D(Request* request);
+void ProcessLists_AddToSyncQueue(RequestQueue* queue, RequestPointer* request);
+unsigned PassengerInteraction_SyncWithMount(Request* request, const ScenePointer* subject, const ScenePointer* target);
+
+unsigned Request::PassengerInteraction_SyncImpl()
+{
+    unsigned result = 2;
+    ScenePointer subjectReference;
+    BSPointerHandleManagerInterface_GetSmartPointer(&subject, &subjectReference);
+    ScenePointer targetReference;
+    if (subjectReference.IsPresent())
+    {
+        if (RefrInteraction_GetTargetAsActor(this, &targetReference))
+        {
+            if (!RefrInteraction_GetTargetHas3D(this))
+            {
+                RequestPointer queued(this);
+                ProcessLists_AddToSyncQueue(DAT_1458cee98, &queued);
+                result = 1;
+                queued.Release(result);
+            }
+            else
+            {
+                result = PassengerInteraction_SyncWithMount(this, &subjectReference, &targetReference);
+            }
+        }
+        targetReference.Release();
+        subjectReference.object->reference.Release();
+    }
+    return result;
+}
+}   // namespace f4m_1409c5e80
+
+// @f4 0x1409c5f70
+// PassengerInteraction::DesyncImpl   passengerinteraction.cpp:406
+namespace f4m_1409c5f80 {
+extern "C" void BSPointerHandleManagerInterface_GetSmartPointer(void* self, void** out);
+extern "C" void TESObjectREFRSync_Remove(void* self);
+
+struct Cls_1409c5f80 {
+    uint8_t unk00[0x10];
+    uint8_t unk10[8];
+    uint8_t unk18;
+};
+
+struct RefCounted_1409c5f80 {
+    uint8_t unk00[8];
+    volatile long refCount;
+};
+
+extern "C" bool PassengerInteraction_DesyncImpl(Cls_1409c5f80* self, void** arg, uint8_t flag)
+{
+    void* result = nullptr;
+    BSPointerHandleManagerInterface_GetSmartPointer(self->unk10, &result);
+    void* ptr = result;
+    if (ptr != nullptr) {
+        TESObjectREFRSync_Remove(ptr);
+        if (flag != 0) {
+            self->unk18 = 0;
+        }
+        RefCounted_1409c5f80* rc = reinterpret_cast<RefCounted_1409c5f80*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
+        long old = _InterlockedExchangeAdd(&rc->refCount, -1);
+        long val = old - 1;
+        if ((val & 0x3ff) == 0) {
+            void** vtbl = *reinterpret_cast<void***>(rc);
+            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
+        }
+        return true;
+    }
+    return false;
+}
+}   // namespace f4m_1409c5f80
+
+// @f4 0x1409c6000
+// PassengerInteraction::AssignInteractionImpl   passengerinteraction.cpp:425
+namespace f4m_1409c6010 {
+struct Object;
+struct Object2;
+struct Object3;
+struct Object4;
+struct Object5;
+
+struct Object
+{
+    uint8_t pad0[0x10];
+    int m10; // +0x10
+    unsigned char m14; // +0x14
+};
+
+struct Object2
+{
+    void* m0; // +0x0
+};
+
+struct Object3
+{
+    uint8_t pad0[0x100];
+    void* m100; // +0x100
+};
+
+struct Object4
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void* vf13(unsigned int);
+    uint8_t pad8[0x18];
+    unsigned char m20; // +0x20
+};
+
+struct Object5
+{
+    virtual void vf0();
+    virtual void* vf1();
+    int m8; // +0x8
+};
+
+
+void* BSPointerHandleManagerInterface_GetSmartPointer_2(void*, void*);
+void* ExtraDataList_AddInteraction(void*, void*);
+void* ExtraDataList_RemoveInteractionByRider(void*, void*);
+
+void PassengerInteraction_AssignInteractionImpl(Object* apArg1, Object2* apArg2)
+{
+    Object3* tmp;
+    int tmp2;
+    tmp = 0;
+    BSPointerHandleManagerInterface_GetSmartPointer_2(&apArg1->m14, &tmp);
+    void* value12 = tmp;
+    if (tmp != 0)
+    {
+        Object4* value7;
+        if (apArg2->m0 != 0)
+        {
+            void* value2 = tmp;
+            ExtraDataList_AddInteraction(tmp->m100, apArg2);
+            value7 = (Object4*)value2;
+        }
+        else
+        {
+            tmp2 = apArg1->m10;
+            void* value4 = tmp;
+            ExtraDataList_RemoveInteractionByRider(tmp->m100, &tmp2);
+            value7 = (Object4*)value4;
+        }
+        value7->vf13(0x80000000);
+        Object5* sub = (Object5*)&value7->m20;
+        long result5 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+        if (((result5 - 1) & 0x3ff) == 0)
+        {
+            sub->vf1();
+        }
+        value12 = value7;
+    }
+}
+}   // namespace f4m_1409c6010
+
+// @f4 0x1409c6500
+// PassengerInteraction::BeginMountState   passengerinteraction.cpp:517
+namespace f4m_1409c6510 {
+struct PassengerInteraction;
+struct Object2;
+struct Object3;
+struct Object4;
+struct Object5;
+struct Object6;
+
+struct PassengerInteraction
+{
+    uint8_t pad0[0x10];
+    unsigned char m10; // +0x10
+};
+
+struct Object2
+{
+    void* m0; // +0x0
+};
+
+struct Object3
+{
+    uint8_t pad0[0x20];
+    volatile uint8_t m20; // +0x20
+};
+
+struct Object4
+{
+    virtual void vf0();
+    virtual void* vf1();
+    int m8; // +0x8
+};
+
+struct Object5
+{
+    uint8_t pad0[0x20];
+    unsigned char m20; // +0x20
+};
+
+struct Object6
+{
+    virtual void vf0();
+    virtual void* vf1();
+    int m8; // +0x8
+    ~Object6() {}
+};
+
+
+extern void* TESObjectREFR_pPlayerRefr;
+void* BSPointerHandleManagerInterface_GetSmartPointer(void*, void*);
+void* Actor_GetCharController(void*);
+Object2* Actor_QMovementControllerNPC(void*);
+unsigned char RefrInteraction_GetTargetAsActor(void*, void*);
+void* MovementControllerNPC_SetAIDriven(void*);
+void* bhkCharacterController_SetNoSim(void*, unsigned char);
+
+__forceinline void Help_1(Object6*& sub2)
+{
+    sub2->vf1();
+}
+
+static __forceinline void Help_2(Object6*& sub2, unsigned __int64 value16)
+{
+    long result10 = _InterlockedDecrement((long*)&sub2->m8);
+    if (((result10) & 0x3ff) == 0)
+    {
+        Help_1(sub2);
+    }
+    value16 = result10;
+}
+
+void PassengerInteraction_BeginMountState(PassengerInteraction* apThis)
+{
+    union { Object3* tmp2; unsigned char pad_1[4]; };
+    
+    void* tmp;
+    
+    tmp = 0;
+    BSPointerHandleManagerInterface_GetSmartPointer(&apThis->m10, &tmp);
+    tmp2 = 0;
+    
+    void* value17 = tmp;
+    unsigned __int64 value16 = (unsigned __int64)apThis;
+    if (tmp != 0)
+    {
+        void* value2 = tmp;
+        unsigned char result2 = RefrInteraction_GetTargetAsActor(apThis, &tmp2);
+        if (0 != result2)
+        {
+            void* result3 = Actor_GetCharController(value2);
+            if (result3 != 0)
+            {
+                bhkCharacterController_SetNoSim(result3, 1);
+            }
+            if ((void*)value2 != (void*)TESObjectREFR_pPlayerRefr)
+            {
+                if (((Object2*)Actor_QMovementControllerNPC(value2))->m0 != 0)
+                {
+                    Object2* result6 = (Object2*)Actor_QMovementControllerNPC(value2);
+                    MovementControllerNPC_SetAIDriven((&result6->m0)[0]);
+                }
+            }
+        }
+        Object5* __restrict value12 = (Object5*)value2;
+        if (tmp2 != 0)
+        {
+            Object4* sub = (Object4*)&tmp2->m20;
+            long result8 = _InterlockedDecrement((long*)&sub->m8);
+            if (0 == ((result8) & 0x3ff))
+            {
+                sub->vf1();
+            }
+            value12 = (Object5*)tmp;
+        }
+        Object6* sub2 = (Object6*)&value12->m20;
+        Help_2(sub2, value16);
+        value17 = value12;
+    }
+}
+}   // namespace f4m_1409c6510
+
+// @f4 0x1409c6750
+// <lambda_bb07f7c4d66c47bca690f11d7a755df3>::operator()   aiprocess.h:1380
+namespace f4m_1409c6760 {
+class VisitedItem;
+
+void BSTArray_Add(VisitedItem* item);  // handles one item
+
+// src: reasoned name (one instance of a visitor template). Hands the item to its handler and asks for the next.
+uint32_t lambda_bb07f7c4_op_call(VisitedItem* const& item)
+{
+    BSTArray_Add(item);
+    return 1;
+}
+}   // namespace f4m_1409c6760
+
+// @f4 0x1409c6780
+// <lambda_e3d09ba7dd9b8072dbc1b7a26667fe0c>::operator()   aiprocess.h:1395
+namespace f4m_1409c6790 {
+class VisitedItem;
+
+void BSTArray_Add_2(VisitedItem* item);  // handles one item
+
+// src: reasoned name (one instance of a visitor template). Hands the item to its handler and asks for the next.
+uint32_t lambda_e3d09ba7_op_call(VisitedItem* const& item)
+{
+    BSTArray_Add_2(item);
+    return 1;
+}
+}   // namespace f4m_1409c6790
+
+// @f4 0x1409c67b0
+// <lambda_dbc67aaad4fa36487a8649231cc60bc6>::operator()   passengerinteraction.cpp:80
+namespace f4m_1409c67c0 {
+class HandleManager;
+class TESObjectCELL;
+
+// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
+template <int IndexBits, int AgeBits>
+class BSUntypedPointerHandle
+{
+public:
+    uint32_t m_handle;
+};
+
+// src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle
+{
+public:
+    Handle m_handle;
+};
+
+// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
+// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
+class BSHandleRefObject
+{
+public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();
+
+    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
+    // the low 10 bits of the count hold the references)
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
+            DeleteThis();
+    }
+
+    long m_uiRefCount;          // 08
+};
+
+// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+public:
+    // src: RTTI (further base sub-objects, each one virtual table pointer)
+    void* activeGraphIfInactiveEventSink;   // 30  BSTEventSink<BSActiveGraphIfInactiveEvent>
+    void* animationGraphEventSink;          // 38  BSTEventSink<BSAnimationGraphEvent>
+    void* inventoryListEventSink;           // 40  BSTEventSink<BGSInventoryListEvent::Event>
+    void* animationGraphManagerHolder;      // 48  IAnimationGraphManagerHolder
+    void* keywordFormBase;                  // 50  IKeywordFormBase
+    void* actorValueOwner;                  // 58  ActorValueOwner
+    // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
+    uint64_t unk60;                         // 60
+    uint64_t unk68;                         // 68
+    uint64_t unk70;                         // 70
+    uint64_t unk78;                         // 78
+    uint64_t unk80;                         // 80
+    uint64_t unk88;                         // 88
+    uint64_t unk90;                         // 90
+    uint64_t unk98;                         // 98
+    uint64_t unka0;                         // a0
+    uint64_t unka8;                         // a8
+    uint64_t unkb0;                         // b0
+    // src: modding-community layout (the parent cell, then a 30-byte block: a 16-byte rotation, a 16-byte position
+    // and the base object)
+    TESObjectCELL* parentCell;              // b8
+    NiPoint3 angle;                         // c0
+    float unkcc;                            // cc
+    NiPoint3 location;                      // d0
+    float unkdc;                            // dc
+    TESForm* pObjectReference;              // e0
+    uint64_t unke8;                         // e8  the last 8 bytes of the block
+    // src: PC_PDB_2019 (TESObjectREFR: the members from f0 on; the three pointers stand for LOADED_REF_DATA*,
+    // BGSInventoryList* and BSTSmartPointer<ExtraDataList>)
+    void* pLoadedData;                      // f0
+    void* pInventoryList;                   // f8
+    void* spExtraList;                      // 100
+    uint16_t usRefScale;                    // 108
+    uint8_t eModelState;                    // 10a
+    bool bPredestroyed;                     // 10b
+};
+
+// src: RTTI (MagicTarget, the base sub-object of Actor at 110)
+class MagicTarget
+{
+public:
+    virtual ~MagicTarget();
+
+    uint64_t unk08;             // 08
+    uint64_t unk10;             // 10
+};
+
+// src: RTTI (ActorState, the base sub-object of Actor at 128; its IMovementState base is folded in)
+class ActorState
+{
+public:
+    virtual ~ActorState();      // 00
+
+    uint32_t uiFlags08;         // 08
+    uint32_t uiFlags0C;         // 0c
+};
+
+// src: PC_PDB_2019 (Actor: its base sub-objects; none of its own members is used here)
+class Actor : public TESObjectREFR, public MagicTarget, public ActorState
+{
+};
+
+// src: PC_PDB_2019 (NiPointer<Actor>)
+// Holds the pointer only: the reference it stands for is dropped by BSScopedHandleRef below.
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+// src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor,HandleManager>)
+template <class T, class Manager>
+class BSPointerHandleManagerInterface
+{
+public:
+    // src: PC_PDB_2019 0x140023870
+    static bool GetSmartPointer(const BSPointerHandle<T>& handle, NiPointer<T>& pointer);
+};
+
+// src: reasoned name (takes over the reference a handle lookup added and drops it when it goes out of scope)
+template <class T>
+class BSScopedHandleRef : public NiPointer<T>
+{
+public:
+    explicit BSScopedHandleRef(const NiPointer<T>& arPointer) : NiPointer<T>(arPointer) {}
+    ~BSScopedHandleRef()
+    {
+        if (this->m_pObject)
+            this->m_pObject->DecRefCount();
+    }
+
+private:
+    BSScopedHandleRef(const BSScopedHandleRef&);
+    BSScopedHandleRef& operator=(const BSScopedHandleRef&);
+};
+
+// src: reasoned name (looks an actor up by its handle; the pointer comes back holding one reference)
+inline NiPointer<Actor> LookupActorByHandle(const BSPointerHandle<Actor>& handle)
+{
+    NiPointer<Actor> spref;
+    BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(handle, spref);
+    return spref;
+}
+
+// src: PC_PDB_2019 (BSContainer::ForEachResult, the answer of a for-each callback)
+// src: modding-community layout (the two values)
+namespace BSContainer
+{
+    enum ForEachResult
+    {
+        kStop = 0,
+        kContinue = 1
+    };
+}
+
+// src: PC_PDB_2019 (RefrInteraction, held by BSTSmartPointer<RefrInteraction,BSTSmartPointerIntrusiveRefCount>)
+// src: reasoned name (the members: the reference count, then the actor handle at 10 that this callback looks up)
+class RefrInteraction
+{
+public:
+    virtual ~RefrInteraction();             // 00
+
+    // src: reasoned name (the handle of the actor taking part in the interaction)
+    BSPointerHandle<Actor> GetActorHandle() const { return hActor; }
+
+    uint32_t uiRefCount;                    // 08
+    uint32_t unk0C;                         // 0c
+    BSPointerHandle<Actor> hActor;          // 10
+};
+
+// src: PC_PDB_2019 (BSTSmartPointer<RefrInteraction,BSTSmartPointerIntrusiveRefCount>: the pointer only)
+template <class T>
+class BSTSmartPointer
+{
+public:
+    T* operator->() const { return m_pObject; }
+
+    T* m_pObject;               // 00
+};
+
+// src: PC_PDB_2019 (the closure of a lambda in Game/AI/PassengerInteraction.cpp: one flag captured by reference)
+struct lambda_dbc67aaad4fa36487a8649231cc60bc6
+{
+    bool& bFound;
+
+    BSContainer::ForEachResult operator()(const BSTSmartPointer<RefrInteraction>& arspInteraction) const;
+};
+
+// src: PC_PDB_2019 0x1409c67c0
+BSContainer::ForEachResult lambda_dbc67aaad4fa36487a8649231cc60bc6::operator()(
+    const BSTSmartPointer<RefrInteraction>& arspInteraction) const
+{
+    // Look up the actor of this interaction; the reference is dropped at the end.
+    // Q14: the lookup goes through an inline helper that returns the pointer; filling a plain pointer here and
+    // handing it to the holder zeroes the pointer before the handle is read instead of after.
+    BSScopedHandleRef<Actor> spactor(LookupActorByHandle(arspInteraction->GetActorHandle()));
+    // Once one actor has flag 0x40000 of its actor state set, the flag stays set.
+    if (spactor)
+        bFound = bFound || (spactor->uiFlags0C & 0x40000) != 0;
+    // Go on with the next interaction.
+    return BSContainer::kContinue;
+}
+}   // namespace f4m_1409c67c0
+
+// @f4 0x1409c6920
+// <lambda_0511b069f4777e375c51069814dbb588>::operator()   passengerinteraction.cpp:114
+namespace f4m_1409c6930 {
+extern void* TaskQueueInterface_pInstance;  // the target
+
+void TaskQueueInterface_QueueNodeAttach(void* target, void* first, void* second, bool flag1, bool flag2);  // the call
+
+// src: reasoned name (the first parameter is the unused owner). Forwards both arguments to 0x140d589f0 on the
+// global target with true and false.
+void lambda_0511b069_op_call(void* owner, void* first, void* second)
+{
+    TaskQueueInterface_QueueNodeAttach(TaskQueueInterface_pInstance, first, second, true, false);
+}
+}   // namespace f4m_1409c6930
+
+// @f4 0x1409c6950
+// <lambda_0511b069f4777e375c51069814dbb588>::<helper_func_cdecl>   passengerinteraction.cpp:114
+namespace f4m_1409c6960 {
+class EventSource;
+class EventSink;
+class EventManager;
+
+extern EventManager* TaskQueueInterface_pInstance;  // the manager singleton
+
+void TaskQueueInterface_QueueNodeAttach(EventManager* manager, EventSource* source, EventSink* sink, bool add, bool flag);
+
+// src: reasoned name. Registers the sink for the source with the manager (add = true, flag = false).
+void lambda_0511b069(EventSource* source, EventSink* sink)
+{
+    TaskQueueInterface_QueueNodeAttach(TaskQueueInterface_pInstance, source, sink, true, false);
+}
+}   // namespace f4m_1409c6960
+
+// @f4 0x1409c69b0
+// <lambda_e3bec4dee923048c9d937ca1386cb9de>::operator()   passengerinteraction.cpp:155
+namespace f4m_1409c69c0 {
+// addr: 0x1409c69c0
+// src: reasoned from PC_PDB_2019 0x1409c69c0
+// PassengerInteraction lambda operator()
+
+struct TESForm_1409c69c0
+{
+    char pad00[0x1A];
+    unsigned char formType;
+};
+
+extern "C" TESForm_1409c69c0* TESForm_GetFormByEditorID(const void* editorID);
+
+struct NamedObject_1409c69c0
+{
+    char pad00[0x10];
+    void* editorID;
+};
+
+struct SmartPtr_1409c69c0
+{
+    NamedObject_1409c69c0* ptr;
+
+    operator bool() const { return ptr != 0; }
+    NamedObject_1409c69c0* operator->() const { return ptr; }
+};
+
+struct Finder_1409c69c0
+{
+    TESForm_1409c69c0** form;
+};
+
+extern "C" void PassengerInteraction_ForEachPassengerInteraction_2(void* list, Finder_1409c69c0* finder);
+
+struct Lambda_1409c69c0
+{
+    TESForm_1409c69c0** form;
+    void* list;
+
+    unsigned int lambda_e3bec4de_op_call(const SmartPtr_1409c69c0& arspParent) const;
+};
+
+static inline TESForm_1409c69c0* CastKeyword_1409c69c0(TESForm_1409c69c0* form)
+{
+    if (!form)
+        return 0;
+    return form->formType == 4 ? form : 0;
+}
+
+unsigned int Lambda_1409c69c0::lambda_e3bec4de_op_call(const SmartPtr_1409c69c0& arspParent) const
+{
+    unsigned int result = 1;
+    TESForm_1409c69c0* found = 0;
+    if (arspParent)
+        found = TESForm_GetFormByEditorID(&arspParent->editorID);
+    *form = CastKeyword_1409c69c0(found);
+    if (*form)
+    {
+        Finder_1409c69c0 finder;
+        finder.form = form;
+        PassengerInteraction_ForEachPassengerInteraction_2(list, &finder);
+        if (*form)
+            result = 0;
+    }
+    return result;
+}
+}   // namespace f4m_1409c69c0
+
+// @f4 0x1409c6aa0
+// <lambda_6e953b5790a9acb8a8e0d6d11270f64e>::operator()   passengerinteraction.cpp:203
+namespace f4m_1409c6ab0 {
+// addr: 0x1409c6ab0
+// src: reasoned from PC_PDB_2019 0x1409c6ab0
+// PassengerInteraction lambda operator()
+
+struct TESForm_1409c6ab0
+{
+    char pad00[0x1A];
+    unsigned char formType;
+};
+
+extern "C" TESForm_1409c6ab0* TESForm_GetFormByEditorID(const void* editorID);
+
+struct KeywordForm_1409c6ab0
+{
+    virtual ~KeywordForm_1409c6ab0();
+    virtual bool HasKeyword(const TESForm_1409c6ab0* keyword, const void* instanceData) const;
+};
+
+struct Owner_1409c6ab0
+{
+    char pad00[0x50];
+    KeywordForm_1409c6ab0 keywords;
+};
+
+struct NamedObject_1409c6ab0
+{
+    char pad00[0x10];
+    void* editorID;
+};
+
+struct SmartPtr_1409c6ab0
+{
+    NamedObject_1409c6ab0* ptr;
+
+    NamedObject_1409c6ab0* operator->() const { return ptr; }
+};
+
+struct Lambda_1409c6ab0
+{
+    Owner_1409c6ab0* owner;
+    TESForm_1409c6ab0** form;
+
+    unsigned int lambda_6e953b57_op_call(const SmartPtr_1409c6ab0& arspParent) const;
+};
+
+unsigned int Lambda_1409c6ab0::lambda_6e953b57_op_call(const SmartPtr_1409c6ab0& arspParent) const
+{
+    unsigned int result = 1;
+    TESForm_1409c6ab0* found = TESForm_GetFormByEditorID(&arspParent->editorID);
+    if (found && found->formType == 4 && owner->keywords.HasKeyword(found, 0))
+    {
+        *form = found;
+        result = 0;
+    }
+    return result;
+}
+}   // namespace f4m_1409c6ab0
+
+// @f4 0x1409c6b70
+// <lambda_a6634f76a8b4ecc821cbce166de88970>::operator()   bsqueuedresourcecollection.h:216
+namespace f4m_1409c6b80 {
+class RegistryItem;
+
+// src: reasoned name. A singleton whose table at +0x200 receives registrations.
+struct RegistryHost {
+    char unk000[0x200];
+    char table[1];  // 200
+};
+
+// src: reasoned name. A functor carrying the id under which items are registered.
+struct RegistryKey {
+    uint32_t id;  // 00
+};
+
+extern RegistryHost* DAT_1438ccfd8;  // the host singleton
+
+void BSResource_Streamer_RescheduleEntry_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+
+// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
+// host's table under the functor's id; returns false so the caller's walk goes on.
+bool lambda_a6634f76_op_call(const RegistryKey* key, RegistryItem* const& item)
+{
+    RegistryItem* entry = item;
+    if (entry) {
+        BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8->table, entry, key->id);
+    }
+    return false;
+}
+}   // namespace f4m_1409c6b80
+
+// @f4 0x1409c6bf0
+// <lambda_22b12115499afc0898bf04db07fa200a>::operator()   bsqueuedresourcecollection.h:216
+namespace f4m_1409c6c00 {
+class RegistryItem;
+
+// src: reasoned name. A singleton whose table at +0x200 receives registrations.
+struct RegistryHost {
+    char unk000[0x200];
+    char table[1];  // 200
+};
+
+// src: reasoned name. A functor carrying the id under which items are registered.
+struct RegistryKey {
+    uint32_t id;  // 00
+};
+
+extern RegistryHost* DAT_1438ccfd0;  // the host singleton
+
+void BSResource_Streamer_RescheduleEntry_3(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+
+// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
+// host's table under the functor's id; returns false so the caller's walk goes on.
+bool lambda_22b12115_op_call(const RegistryKey* key, RegistryItem* const& item)
+{
+    RegistryItem* entry = item;
+    if (entry) {
+        BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd0->table, entry, key->id);
+    }
+    return false;
+}
+}   // namespace f4m_1409c6c00
+
+// @f4 0x1409c6c80
+// <lambda_15bce9c774afc55eec499c17c9f796e2>::operator()   bsqueuedresourcecollection.h:251
+namespace f4m_1409c6c90 {
+extern void* DAT_1438ccfd8;
+extern void BSResource_EntryDB_Force(void* context, void* entry);
+
+bool lambda_15bce9c7_op_call(void*, void* entry)
+{
+    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
+    return true;
+}
+}   // namespace f4m_1409c6c90
+
+// @f4 0x1409c6ca0
+// <lambda_15bce9c774afc55eec499c17c9f796e2>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
+namespace f4m_1409c6cb0 {
+extern void* DAT_1438ccfd8;
+void BSResource_EntryDB_Force(void* manager, void* object);
+
+// Hands the object to the global manager and reports success.
+bool lambda_15bce9c7(void* object) {
+    BSResource_EntryDB_Force(DAT_1438ccfd8, object);
+    return true;
+}
+}   // namespace f4m_1409c6cb0
+
+// @f4 0x1409c6cf0
+// <lambda_d00479a08e7204cab23eeac7ad5375f3>::operator()   bsqueuedresourcecollection.h:251
+namespace f4m_1409c6d00 {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* DAT_1438ccfd0;
+
+void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_d00479a0_op_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(DAT_1438ccfd0);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace f4m_1409c6d00
+
+// @f4 0x1409c6d40
+// <lambda_d00479a08e7204cab23eeac7ad5375f3>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
+namespace f4m_1409c6d50 {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* DAT_1438ccfd0;
+
+void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_d00479a0(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(DAT_1438ccfd0);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace f4m_1409c6d50
+
+// @f4 0x1409c6de0
+// <lambda_8a8c63dd2fce2b2b968b972afed218c4>::operator()   aiprocess.h:1441
+namespace f4m_1409c6df0 {
+// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
+struct Form {
+    char unknown000[0x1a];
+    uint8_t formType;
+};
+
+struct Target;
+
+// A callback's captured state: the wanted type and where the result goes.  src: reasoned name
+struct TypeMatcher {
+    const uint8_t* type;
+    Target** target;
+};
+
+void BSTArray_Add(Target* target, Form** slot);
+
+// Passes the form to the target when it has the wanted type; always continues.
+int lambda_8a8c63dd_op_call(TypeMatcher* matcher, Form** slot)
+{
+    if ((*slot)->formType == *matcher->type)
+        BSTArray_Add(*matcher->target, slot);
+    return 1;
+}
+}   // namespace f4m_1409c6df0
+
+// @f4 0x1409c6e20
+// <lambda_2e6bb836a9d70cb4dfddcee849cdc46b>::operator()   aiprocess.h:1453
+namespace f4m_1409c6e30 {
+class VisitedItem;
+
+void BSTArray_Add_2(VisitedItem* item);  // handles one item
+
+// src: reasoned name (one instance of a visitor template). Hands the item its holder points at to the handler and
+// asks for the next.
+uint32_t lambda_2e6bb836_op_call(VisitedItem* const* const& holder)
+{
+    BSTArray_Add_2(*holder);
+    return 1;
+}
+}   // namespace f4m_1409c6e30
+
+// @f4 0x1409c6e50
+// <lambda_6b1d99af44677be6707817cb5aad08d9>::operator()   passengerinteraction.h:53
+namespace f4m_1409c6e60 {
+// src: reasoned (a reference-counted object: deleting destructor in slot 0, kind in slot 3, owner at 0x20)
+struct Object_1409c6e60
+{
+    virtual void    DeleteThis(uint32_t free); // slot 0
+    virtual void    Unk01();
+    virtual void    Unk02();
+    virtual int32_t GetKind();                  // slot 3
+
+    volatile long refCount; // 0x08
+    uint8_t       unk0C[0x14];
+    void*         owner;    // 0x20
+};
+
+// src: reasoned (a visitor clearing a watched owner)
+struct Visitor_1409c6e60
+{
+    int32_t lambda_6b1d99af_op_call(Object_1409c6e60** object);
+
+    void*** watched; // 0x00
+};
+
+// Clears the watched owner when a kind-1 object belongs to it; continues while the owner is still set. Releases
+// the object reference it was given.
+int32_t Visitor_1409c6e60::lambda_6b1d99af_op_call(Object_1409c6e60** object)
+{
+    int32_t result = 1;
+    if (*object && (*object)->GetKind() == 1 && *object)
+    {
+        void*** w = watched;
+        void** slot = *w;
+        if ((*object)->owner == *slot)
+            *slot = NULL;
+        result = **w != NULL;
+    }
+    Object_1409c6e60* held = *object;
+    if (held && _InterlockedDecrement(&held->refCount) == 0)
+        held->DeleteThis(1);
+    return result;
+}
+}   // namespace f4m_1409c6e60
+
+// @f4 0x1409c6ef0
+// <lambda_e152ac11faa5a57c2dbd0b8218518b3f>::operator()   passengerinteraction.h:53
+namespace f4m_1409c6f00 {
+struct Obj {
+    long refCount;
+    virtual void Destroy(int flag);
+    virtual void v1();
+    virtual void v2();
+    virtual int GetState();
+};
+
+struct Inner {
+    void** key;
+    uint8_t* flag;
+};
+
+struct Context {
+    Inner* inner;
+};
+
+struct Param {
+    Obj* ptr;
+};
+
+int lambda_e152ac11_op_call(Context* ctx, Param* p)
+{
+    int result = 1;
+    if (p->ptr) {
+        if (p->ptr->GetState() == result) {
+            Obj* o = p->ptr;
+            if (o) {
+                Inner* in = ctx->inner;
+                if (*(void**)((uint8_t*)o + 0x20) == *in->key) {
+                    *in->flag = 0;
+                }
+                result = (*in->flag != 0) ? 1 : 0;
+            }
+        }
+    }
+    Obj* r = p->ptr;
+    if (r) {
+        if (_InterlockedDecrement(&r->refCount) == 0) {
+            r->Destroy(1);
+        }
+    }
+    return result;
+}
+}   // namespace f4m_1409c6f00
+
+// @f4 0x1409c6fa0
+// <lambda_ed3fae27c1c7cefb9113a5e186800ce4>::operator()   aiprocess.h:1441
+namespace f4m_1409c6fb0 {
+// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
+struct Form {
+    char unknown000[0x1a];
+    uint8_t formType;
+};
+
+struct Target;
+
+// A callback's captured state: the wanted type and where the result goes.  src: reasoned name
+struct TypeMatcher {
+    const uint8_t* type;
+    Target*** target;
+};
+
+void BSTArray_Add_2(Target* target, Form** slot);
+
+// Passes the form to the target when it has the wanted type; always continues.
+int lambda_ed3fae27_op_call(TypeMatcher* matcher, Form** slot)
+{
+    if ((*slot)->formType == *matcher->type)
+        BSTArray_Add_2(**matcher->target, slot);
+    return 1;
+}
+}   // namespace f4m_1409c6fb0
+
+// @f4 0x1409c7050
+// BSTArray<BSTSmartPointer<RefrInteraction,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::ForEach<<lambda_6b1d99af44677be6707817cb5aad08d9> >   bstarray.h:700
+namespace f4m_1409c7060 {
+class BGSKeyword;
+
+// src: PC_PDB_2019
+namespace BSContainer {
+enum ForEachResult {
+    kStop,
+    kContinue
+};
+}
+
+// src: RTTI. The method distinguishes passenger interactions.
+class RefrInteraction {
+public:
+    enum INTERACT_METHOD {
+        kPassenger = 1
+    };
+
+    virtual ~RefrInteraction();
+    virtual void BeginInteractionFinalizeImpl();
+    virtual void EndInteractionFinalizeImpl();
+    virtual INTERACT_METHOD GetInteractionMethod() const throw(); // Q14: The method query has no exception cleanup.
+
+    long refCount;
+    uint32_t actorHandle;
+    uint32_t targetHandle;
+    uint64_t interactionState;
+    const BGSKeyword* seatKeyword;
+};
+
+// src: PC_PDB_2019. The intrusive policy owns a reference to each non-null object.
+struct BSTSmartPointerIntrusiveRefCount {};
+
+template <class T, class RefCountPolicy>
+class BSTSmartPointer {
+public:
+    BSTSmartPointer(const BSTSmartPointer& other) throw() : object(other.object)
+    {
+        if (object) {
+            _InterlockedIncrement(&object->refCount);
+        }
+    }
+
+    ~BSTSmartPointer() throw()
+    {
+        if (object && _InterlockedDecrement(&object->refCount) == 0) {
+            delete object;
+        }
+    }
+
+    T* get() const { return object; }
+
+private:
+    T* object;
+};
+
+// src: Reasoned name for the captured seat search state.
+struct SeatSearch {
+    const BGSKeyword*& availableSeat;
+};
+
+// src: Reasoned name for the seat-availability predicate.
+struct FindOccupiedSeat {
+    SeatSearch& search;
+
+    BSContainer::ForEachResult operator()(
+        BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount> interaction) const throw()
+    {
+        BSContainer::ForEachResult result = BSContainer::kContinue;
+        if (interaction.get() &&
+            interaction.get()->GetInteractionMethod() == RefrInteraction::kPassenger) {
+            SeatSearch& seatSearch = search;
+            if (interaction.get()->seatKeyword == seatSearch.availableSeat) {
+                seatSearch.availableSeat = nullptr;
+            }
+            result = seatSearch.availableSeat ? BSContainer::kContinue : BSContainer::kStop;
+        }
+        return result;
+    }
+};
+
+// src: PC_PDB_2019
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    class Iterator {
+    public:
+        explicit Iterator(T* item) : item(item) {}
+        T& operator*() const { return *item; }
+        void operator++() { ++item; }
+        bool operator!=(const Iterator& other) const { return item != other.item; }
+
+    private:
+        T* item;
+    };
+
+    Iterator begin()
+    {
+        T* first = nullptr;
+        if (this->size) {
+            first = static_cast<T*>(this->data);
+        }
+        return Iterator(first);
+    }
+
+    Iterator end()
+    {
+        T* last;
+        if (!this->size) {
+            last = nullptr;
+        } else {
+            last = static_cast<T*>(this->data) + this->size;
+        }
+        return Iterator(last);
+    }
+
+    template <class Functor>
+    BSContainer::ForEachResult ForEach(const Functor& functor);
+};
+
+typedef BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount> InteractionPointer;
+typedef BSTArray<InteractionPointer, BSTArrayHeapAllocator> InteractionArray;
+
+// src: PC_PDB_2019 0x1409c7060
+template <>
+template <>
+BSContainer::ForEachResult InteractionArray::ForEach(const FindOccupiedSeat& functor)
+{
+    auto&& current = begin(); // Q14: Traverse with the iterator returned by begin().
+    const Iterator finish = end();
+
+    BSContainer::ForEachResult result = BSContainer::kContinue;
+    for (; current != finish; ++current) {
+        result = functor(*current);
+        if (result != BSContainer::kContinue) {
+            break;
+        }
+    }
+    return result;
+}
+}   // namespace f4m_1409c7060
+
+// @f4 0x1409c7140
+// ExtraInteraction::ForEach<<lambda_6b1d99af44677be6707817cb5aad08d9> >   extradataobjects.h:3379
+namespace f4m_1409c7150 {
+void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts) throw();  // BSSpinLock::Lock (spins, then yields)
+
+// Holds a spin lock for its lifetime; the last release of the owning thread clears the owner first.
+class BSAutoSpinLock {
+public:
+    explicit BSAutoSpinLock(BSSpinLock* lock) : lock(lock) { BSSpinLock_Lock(lock, 0); }
+    ~BSAutoSpinLock()
+    {
+        if (lock) {
+            uint32_t count = lock->lockCount;
+            uint32_t remaining = count - 1;
+            if (remaining == 0) {
+                lock->owningThread = 0;
+                _mm_mfence();
+                _InterlockedCompareExchange((long*)&lock->lockCount, remaining, count);
+            } else {
+                _InterlockedDecrement((long*)&lock->lockCount);
+            }
+        }
+    }
+
+    BSSpinLock* lock;
+};
+
+extern BSSpinLock ExtraInteraction_Lock;  // the lock these calls share
+
+// src: reasoned name. The object whose part at +0x18 is worked on under the lock.
+struct LockedPartOwner {
+    char unk00[0x18];
+    char part[8];  // 18
+};
+
+void BSTArray_ForEach_4(void* part, void* argument) throw();  // the work done under the lock
+
+// src: reasoned name (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
+// holding the shared lock.
+void ExtraInteraction_ForEach(LockedPartOwner* owner, void* argument)
+{
+    BSAutoSpinLock locker(&ExtraInteraction_Lock);
+    BSTArray_ForEach_4(owner->part, argument);
+}
+}   // namespace f4m_1409c7150
+
+// @f4 0x1409c71b0
+// BSTArray<BSTSmartPointer<BSConnectPoint::Parent,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::ForEach<<lambda_6e953b5790a9acb8a8e0d6d11270f64e> >   bstarray.h:712
+namespace f4m_1409c71c0 {
+namespace BSContainer
+{
+    enum ForEachResult
+    {
+        Stop = 0,
+        Continue = 1,
+    };
+}
+
+// src: modding community (BSTArray over the shared allocator and base)
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
+{
+public:
+    class const_iterator
+    {
+    public:
+        explicit const_iterator(const T* apItem) : pItem(apItem) {}
+        bool operator!=(const const_iterator& arRhs) const { return pItem != arRhs.pItem; }
+        const_iterator& operator++()
+        {
+            ++pItem;
+            return *this;
+        }
+        const T& operator*() const { return *pItem; }
+
+        const T* pItem;
+    };
+
+    const_iterator begin() const { return const_iterator(size == 0 ? 0 : static_cast<const T*>(data)); }
+    const_iterator end() const { return const_iterator(size == 0 ? 0 : static_cast<const T*>(data) + size); }
+
+    template <class F>
+    BSContainer::ForEachResult ForEach(const F& functor) const;
+};
+
+class TBO_InstanceData;
+
+// src: PC_PDB_2019 (TESForm: the form type at 0x1a)
+class TESForm
+{
+public:
+    static TESForm* GetFormByEditorID(const BSFixedString& arEditorID);
+
+    char cTESForm[0x1a];
+    unsigned char cFormType;
+};
+
+enum
+{
+    FORM_TYPE_KEYWORD = 4,   // 'KYWD'
+};
+
+class BGSKeyword : public TESForm
+{
+};
+
+// src: PC_PDB_2019 (IKeywordFormBase)
+class IKeywordFormBase
+{
+public:
+    virtual ~IKeywordFormBase();
+    virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData = 0) const;   // slot 1 (+0x8)
+};
+
+// The object whose keywords the lambda checks (its keyword form base at 0x50).  src: offsets this function reads
+struct KeywordObject
+{
+    char cData[0x50];
+    IKeywordFormBase kKeywords;
+};
+
+// src: PC_PDB_2019 (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>, 8 bytes)
+template <class T>
+class BSTSmartPointer
+{
+public:
+    T* operator->() const { return pPtr; }
+
+    T* pPtr;
+};
+
+// src: PC_PDB_2019 (BSConnectPoint::Parent: its parent name at 0x10)
+namespace BSConnectPoint
+{
+    class Parent
+    {
+    public:
+        char cData[0x10];
+        BSFixedString strParentName;
+    };
+}
+
+// The lambda in PassengerInteraction.cpp that finds the first connect point named after a keyword the object has.
+class lambda_6e953b5790a9acb8a8e0d6d11270f64e
+{
+public:
+    BSContainer::ForEachResult operator()(const BSTSmartPointer<BSConnectPoint::Parent>& aspParent) const
+    {
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        TESForm* pForm = TESForm::GetFormByEditorID(aspParent->strParentName);
+        if (pForm && pForm->cFormType == FORM_TYPE_KEYWORD)
+        {
+            BGSKeyword* pKeyword = static_cast<BGSKeyword*>(pForm);
+            if (pObject->kKeywords.HasKeyword(pKeyword))
+            {
+                rpKeyword = pKeyword;
+                eResult = BSContainer::Stop;
+            }
+        }
+        return eResult;
+    }
+
+    KeywordObject* pObject;
+    BGSKeyword*& rpKeyword;
+};
+
+// Visits the elements until the functor stops.
+// src: PC_PDB_2019 0x1409c71c0
+template <class T>
+template <class F>
+BSContainer::ForEachResult BSTArray<T>::ForEach(const F& functor) const
+{
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
+    {
+        eResult = functor(*it);
+        if (eResult != BSContainer::Continue)
+            break;
+    }
+    return eResult;
+}
+
+template BSContainer::ForEachResult BSTArray<BSTSmartPointer<BSConnectPoint::Parent> >::ForEach<lambda_6e953b5790a9acb8a8e0d6d11270f64e>(
+    const lambda_6e953b5790a9acb8a8e0d6d11270f64e& functor) const;
+}   // namespace f4m_1409c71c0
+
+// @f4 0x1409c7290
+// BSTArray<BSTSmartPointer<RefrInteraction,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::ForEach<<lambda_dbc67aaad4fa36487a8649231cc60bc6> >   bstarray.h:700
+namespace f4m_1409c72a0 {
+class HandleManager;
+class TESObjectCELL;
+
+// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
+template <int IndexBits, int AgeBits>
+class BSUntypedPointerHandle
+{
+public:
+    uint32_t m_handle;
+};
+
+// src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle
+{
+public:
+    Handle m_handle;
+};
+
+// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
+// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
+class BSHandleRefObject
+{
+public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();
+
+    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
+    // the low 10 bits of the count hold the references)
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
+            DeleteThis();
+    }
+
+    long m_uiRefCount;          // 08
+};
+
+// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+public:
+    // src: RTTI (further base sub-objects, each one virtual table pointer)
+    void* activeGraphIfInactiveEventSink;   // 30  BSTEventSink<BSActiveGraphIfInactiveEvent>
+    void* animationGraphEventSink;          // 38  BSTEventSink<BSAnimationGraphEvent>
+    void* inventoryListEventSink;           // 40  BSTEventSink<BGSInventoryListEvent::Event>
+    void* animationGraphManagerHolder;      // 48  IAnimationGraphManagerHolder
+    void* keywordFormBase;                  // 50  IKeywordFormBase
+    void* actorValueOwner;                  // 58  ActorValueOwner
+    // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
+    uint64_t unk60;                         // 60
+    uint64_t unk68;                         // 68
+    uint64_t unk70;                         // 70
+    uint64_t unk78;                         // 78
+    uint64_t unk80;                         // 80
+    uint64_t unk88;                         // 88
+    uint64_t unk90;                         // 90
+    uint64_t unk98;                         // 98
+    uint64_t unka0;                         // a0
+    uint64_t unka8;                         // a8
+    uint64_t unkb0;                         // b0
+    // src: modding-community layout (the parent cell, then a 30-byte block: a 16-byte rotation, a 16-byte position
+    // and the base object)
+    TESObjectCELL* parentCell;              // b8
+    NiPoint3 angle;                         // c0
+    float unkcc;                            // cc
+    NiPoint3 location;                      // d0
+    float unkdc;                            // dc
+    TESForm* pObjectReference;              // e0
+    uint64_t unke8;                         // e8  the last 8 bytes of the block
+    // src: PC_PDB_2019 (TESObjectREFR: the members from f0 on; the three pointers stand for LOADED_REF_DATA*,
+    // BGSInventoryList* and BSTSmartPointer<ExtraDataList>)
+    void* pLoadedData;                      // f0
+    void* pInventoryList;                   // f8
+    void* spExtraList;                      // 100
+    uint16_t usRefScale;                    // 108
+    uint8_t eModelState;                    // 10a
+    bool bPredestroyed;                     // 10b
+};
+
+// src: RTTI (MagicTarget, the base sub-object of Actor at 110)
+class MagicTarget
+{
+public:
+    virtual ~MagicTarget();
+
+    uint64_t unk08;             // 08
+    uint64_t unk10;             // 10
+};
+
+// src: RTTI (ActorState, the base sub-object of Actor at 128; its IMovementState base is folded in)
+class ActorState
+{
+public:
+    virtual ~ActorState();      // 00
+
+    uint32_t uiFlags08;         // 08
+    uint32_t uiFlags0C;         // 0c
+};
+
+// src: PC_PDB_2019 (Actor: its base sub-objects; none of its own members is used here)
+class Actor : public TESObjectREFR, public MagicTarget, public ActorState
+{
+};
+
+// src: PC_PDB_2019 (NiPointer<Actor>)
+// Holds the pointer only: the reference it stands for is dropped by BSScopedHandleRef below.
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+// src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor,HandleManager>)
+template <class T, class Manager>
+class BSPointerHandleManagerInterface
+{
+public:
+    // src: PC_PDB_2019 0x140023870
+    static bool GetSmartPointer(const BSPointerHandle<T>& handle, NiPointer<T>& pointer);
+};
+
+// src: reasoned name (takes over the reference a handle lookup added and drops it when it goes out of scope)
+template <class T>
+class BSScopedHandleRef : public NiPointer<T>
+{
+public:
+    explicit BSScopedHandleRef(const NiPointer<T>& arPointer) : NiPointer<T>(arPointer) {}
+    ~BSScopedHandleRef()
+    {
+        if (this->m_pObject)
+            this->m_pObject->DecRefCount();
+    }
+
+private:
+    BSScopedHandleRef(const BSScopedHandleRef&);
+    BSScopedHandleRef& operator=(const BSScopedHandleRef&);
+};
+
+// src: reasoned name (looks an actor up by its handle; the pointer comes back holding one reference)
+inline NiPointer<Actor> LookupActorByHandle(const BSPointerHandle<Actor>& handle)
+{
+    NiPointer<Actor> spref;
+    BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(handle, spref);
+    return spref;
+}
+
+// src: PC_PDB_2019 (BSContainer::ForEachResult, the answer of a for-each callback)
+// src: modding-community layout (the two values)
+namespace BSContainer
+{
+    enum ForEachResult
+    {
+        kStop = 0,
+        kContinue = 1
+    };
+}
+
+// src: PC_PDB_2019 (RefrInteraction, held by BSTSmartPointer<RefrInteraction,BSTSmartPointerIntrusiveRefCount>)
+// src: reasoned name (the members: the reference count, then the actor handle at 10 that this callback looks up)
+class RefrInteraction
+{
+public:
+    virtual ~RefrInteraction();             // 00
+
+    // src: reasoned name (the handle of the actor taking part in the interaction)
+    BSPointerHandle<Actor> GetActorHandle() const { return hActor; }
+
+    uint32_t uiRefCount;                    // 08
+    uint32_t unk0C;                         // 0c
+    BSPointerHandle<Actor> hActor;          // 10
+};
+
+// src: PC_PDB_2019 (BSTSmartPointerIntrusiveRefCount, the reference policy of BSTSmartPointer)
+class BSTSmartPointerIntrusiveRefCount;
+
+// src: PC_PDB_2019 (BSTSmartPointer<RefrInteraction,BSTSmartPointerIntrusiveRefCount>: the pointer only)
+template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer
+{
+public:
+    T* operator->() const { return m_pObject; }
+
+    T* m_pObject;               // 00
+};
+
+// src: PC_PDB_2019 (the closure of a lambda in Game/AI/PassengerInteraction.cpp: one flag captured by reference)
+struct lambda_dbc67aaad4fa36487a8649231cc60bc6
+{
+    bool& bFound;
+
+    // Notes whether the actor of an interaction has flag 0x40000 of its actor state set.
+    BSContainer::ForEachResult operator()(const BSTSmartPointer<RefrInteraction>& arspInteraction) const
+    {
+        // Look up the actor of this interaction; the reference is dropped at the end.
+        // Q14: the interaction pointer is fetched into a local first; reading the handle straight through the
+        // smart pointer reads it before the pointer is zeroed instead of after.
+        RefrInteraction* pInteraction = arspInteraction.operator->();
+        BSScopedHandleRef<Actor> spactor(LookupActorByHandle(pInteraction->GetActorHandle()));
+        // Once one actor has the flag, it stays set.
+        if (spactor)
+            bFound = bFound || (spactor->uiFlags0C & 0x40000) != 0;
+        // Go on with the next interaction.
+        return BSContainer::kContinue;
+    }
+};
+
+// src: PC_PDB_2019 (BSTArrayIterator<T>: the element pointer)
+template <class T>
+class BSTArrayIterator
+{
+public:
+    BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
+
+    T& operator*() const { return *pCurrent; }
+    BSTArrayIterator& operator++()
+    {
+        ++pCurrent;
+        return *this;
+    }
+    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
+
+    T* pCurrent;
+};
+
+// src: PC_PDB_2019 (BSTArray<T,Allocator>: the allocator at 0, BSTArrayBase with the count at 10)
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    typedef BSTArrayIterator<T> iterator;
+
+    // src: reasoned name (the first element, or no element when the array is empty)
+    iterator begin()
+    {
+        return iterator(size == 0 ? 0 : static_cast<T*>(this->data));
+    }
+
+    // src: reasoned name (one past the last element, or no element when the array is empty)
+    iterator end()
+    {
+        return iterator(size == 0 ? 0 : static_cast<T*>(this->data) + size);
+    }
+
+    template <class F>
+    BSContainer::ForEachResult ForEach(const F& functor);
+};
+
+// Hands every element to the functor in order and stops early when the functor asks to.
+// src: PC_PDB_2019 0x1409c72a0
+template <>
+template <>
+BSContainer::ForEachResult
+BSTArray<BSTSmartPointer<RefrInteraction>, BSTArrayHeapAllocator>::ForEach<lambda_dbc67aaad4fa36487a8649231cc60bc6>(
+    const lambda_dbc67aaad4fa36487a8649231cc60bc6& functor)
+{
+    iterator it = begin();
+    iterator itEnd = end();
+    for (; it != itEnd; ++it)
+    {
+        // Q14: the element is reached through a const reference to the iterator; dereferencing the iterator
+        // directly keeps it in a register, where the game keeps it on the stack and reloads it after the release.
+        const iterator& itCurrent = it;
+        if (functor(*itCurrent) == BSContainer::kStop)
+            return BSContainer::kStop;
+    }
+    return BSContainer::kContinue;
+}
+}   // namespace f4m_1409c72a0
+
+// @f4 0x1409c7360
+// ExtraInteraction::ForEach<<lambda_dbc67aaad4fa36487a8649231cc60bc6> >   extradataobjects.h:3379
+namespace f4m_1409c7370 {
+void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts) throw();  // BSSpinLock::Lock (spins, then yields)
+
+// Holds a spin lock for its lifetime; the last release of the owning thread clears the owner first.
+class BSAutoSpinLock {
+public:
+    explicit BSAutoSpinLock(BSSpinLock* lock) : lock(lock) { BSSpinLock_Lock(lock, 0); }
+    ~BSAutoSpinLock()
+    {
+        if (lock) {
+            uint32_t count = lock->lockCount;
+            uint32_t remaining = count - 1;
+            if (remaining == 0) {
+                lock->owningThread = 0;
+                _mm_mfence();
+                _InterlockedCompareExchange((long*)&lock->lockCount, remaining, count);
+            } else {
+                _InterlockedDecrement((long*)&lock->lockCount);
+            }
+        }
+    }
+
+    BSSpinLock* lock;
+};
+
+extern BSSpinLock ExtraInteraction_Lock;  // the lock these calls share
+
+// src: reasoned name. The object whose part at +0x18 is worked on under the lock.
+struct LockedPartOwner {
+    char unk00[0x18];
+    char part[8];  // 18
+};
+
+void BSTArray_ForEach(void* part, void* argument) throw();  // the work done under the lock
+
+// src: reasoned name (one instance of a template). Runs 0x1409c72a0 on the part at +0x18 with the argument while
+// holding the shared lock.
+void ExtraInteraction_ForEach_2(LockedPartOwner* owner, void* argument)
+{
+    BSAutoSpinLock locker(&ExtraInteraction_Lock);
+    BSTArray_ForEach(owner->part, argument);
+}
+}   // namespace f4m_1409c7370
+
+// @f4 0x1409c73d0
+// BSTArray<BSTSmartPointer<RefrInteraction,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::ForEach<<lambda_e152ac11faa5a57c2dbd0b8218518b3f> >   bstarray.h:700
+namespace f4m_1409c73e0 {
+// src: PC_PDB_2019 0x1409c73e0
+// BSTArray<BSTSmartPointer<RefrInteraction>, BSTArrayHeapAllocator>::ForEach<lambda> (Game/AI/PassengerInteraction.cpp):
+// walks the reference interactions; a passenger interaction whose target is the searched reference clears the caller's
+// "keep looking" flag, which stops the walk. The lambda's own name cannot be spelled in source, so the instance is
+// written as a plain member under its placeholder name.
+
+class TESObjectREFR;
+
+// src: PC_PDB_2019 (BSContainer::ForEachResult)
+namespace BSContainer
+{
+    enum ForEachResult
+    {
+        kStop = 0,
+        kContinue = 1
+    };
+}
+
+// src: PC_PDB_2019 (RefrInteraction, reduced: intrusive count at +0x08, target at +0x20)
+class RefrInteraction
+{
+public:
+    enum Type
+    {
+        kPassenger = 1
+    };
+
+    virtual ~RefrInteraction();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual Type GetType() const;      // 18
+
+    volatile long uiRefCount;          // 08
+    char unk0C[0x20 - 0x0C];
+    TESObjectREFR* pTarget;            // 20
+};
+
+// src: PC_PDB_2019 (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
+template <class T>
+class BSTSmartPointer
+{
+public:
+    BSTSmartPointer(const BSTSmartPointer& arOther) : pObject(arOther.pObject)
+    {
+        if (pObject)
+            _InterlockedIncrement(&pObject->uiRefCount);
+    }
+    ~BSTSmartPointer()
+    {
+        if (pObject) {
+            if (_InterlockedDecrement(&pObject->uiRefCount) == 0)
+                delete pObject;
+        }
+    }
+
+    T* operator->() const { return pObject; }
+    operator T*() const { return pObject; }
+
+    T* pObject;
+};
+
+// The search state the lambda works on (captured through the enclosing functor).
+struct PassengerSearch
+{
+    TESObjectREFR* const& rpTarget;
+    bool& rbKeepLooking;
+};
+
+// The lambda: captures the search by pointer.
+struct PassengerInteractionFunctor
+{
+    __forceinline BSContainer::ForEachResult operator()(BSTSmartPointer<RefrInteraction> spInteraction) const
+    {
+        BSContainer::ForEachResult result = BSContainer::kContinue;
+        if (spInteraction) {
+            if (spInteraction->GetType() == RefrInteraction::kPassenger) {
+                PassengerSearch& rSearch = *pSearch;
+                if (spInteraction->pTarget == rSearch.rpTarget)
+                    rSearch.rbKeepLooking = false;
+                result = rSearch.rbKeepLooking ? BSContainer::kContinue : BSContainer::kStop;
+            }
+        }
+        return result;
+    }
+
+    PassengerSearch* pSearch;
+};
+
+// src: PC_PDB_2019 (BSTArray<T, Allocator>)
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    class iterator
+    {
+    public:
+        iterator(T* apItem) : pItem(apItem) {}
+        iterator(const iterator& arOther) : pItem(arOther.pItem) {}
+        T& operator*() const { return *pItem; }
+        iterator& operator++() { ++pItem; return *this; }
+
+        T* pItem;
+    };
+
+    iterator begin() const { return iterator(!this->size ? 0 : (T*)this->data); }
+    iterator end() const { return iterator(!this->size ? 0 : (T*)this->data + this->size); }
+
+    template <class F>
+    __forceinline BSContainer::ForEachResult ForEachIn(iterator aIt, const F& functor) const
+    {
+        T* aEnd = end().pItem;
+        BSContainer::ForEachResult result = BSContainer::kContinue;
+        for (; aIt.pItem != aEnd; ++aIt) {
+            result = functor(*aIt);
+            if (result != BSContainer::kContinue)
+                break;
+        }
+        return result;
+    }
+
+    BSContainer::ForEachResult BSTArray_ForEach_5(const PassengerInteractionFunctor& functor) const throw()
+    {
+        return ForEachIn(begin(), functor);
+    }
+};
+
+template BSContainer::ForEachResult BSTArray<BSTSmartPointer<RefrInteraction>, BSTArrayHeapAllocator>::BSTArray_ForEach_5(const PassengerInteractionFunctor&) const throw();
+}   // namespace f4m_1409c73e0
+
+// @f4 0x1409c74c0
+// ExtraInteraction::ForEach<<lambda_e152ac11faa5a57c2dbd0b8218518b3f> >   extradataobjects.h:3379
+namespace f4m_1409c74d0 {
+void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts) throw();  // BSSpinLock::Lock (spins, then yields)
+
+// Holds a spin lock for its lifetime; the last release of the owning thread clears the owner first.
+class BSAutoSpinLock {
+public:
+    explicit BSAutoSpinLock(BSSpinLock* lock) : lock(lock) { BSSpinLock_Lock(lock, 0); }
+    ~BSAutoSpinLock()
+    {
+        if (lock) {
+            uint32_t count = lock->lockCount;
+            uint32_t remaining = count - 1;
+            if (remaining == 0) {
+                lock->owningThread = 0;
+                _mm_mfence();
+                _InterlockedCompareExchange((long*)&lock->lockCount, remaining, count);
+            } else {
+                _InterlockedDecrement((long*)&lock->lockCount);
+            }
+        }
+    }
+
+    BSSpinLock* lock;
+};
+
+extern BSSpinLock ExtraInteraction_Lock;  // the lock these calls share
+
+// src: reasoned name. The object whose part at +0x18 is worked on under the lock.
+struct LockedPartOwner {
+    char unk00[0x18];
+    char part[8];  // 18
+};
+
+void BSTArray_ForEach_5(void* part, void* argument) throw();  // the work done under the lock
+
+// src: reasoned name (one instance of a template). Runs 0x1409c73e0 on the part at +0x18 with the argument while
+// holding the shared lock.
+void ExtraInteraction_ForEach_3(LockedPartOwner* owner, void* argument)
+{
+    BSAutoSpinLock locker(&ExtraInteraction_Lock);
+    BSTArray_ForEach_5(owner->part, argument);
+}
+}   // namespace f4m_1409c74d0
+
+// @f4 0x1409c76a0
+// PassengerInteraction::ForEachPassengerInteraction<<lambda_1b8b37b0f619185bb9e09ceaa49ed4e1> >   passengerinteraction.h:46
+namespace f4m_1409c76b0 {
+struct VisitContext;
+struct ExtraEntry;
+
+struct ReadLock
+{
+    uint32_t ownerThread;
+    uint32_t state;
+};
+
+struct ExtraEntryArray
+{
+    ExtraEntry** entries;
+    uint32_t capacity;
+    uint32_t allocationFlags;
+    uint32_t count;
+};
+
+struct ExtraDataList
+{
+    void* firstEntry;
+    void* lastEntry;
+    const uint8_t* presenceBits;
+};
+
+struct ExtraData
+{
+    void* vtable;
+    ExtraDataList records;
+
+    ReadLock lock;
+};
+
+struct ExtraArrayRecord
+{
+    void* vtable;
+    void* next;
+    uint8_t type;
+    uint32_t flags;
+
+    ExtraEntryArray entries;
+};
+
+struct Reference
+{
+    ExtraData* GetExtraData()
+    {
+        const size_t extraDataOffset = 0x100;
+        return *reinterpret_cast<ExtraData**>(reinterpret_cast<char*>(this) + extraDataOffset);
+    }
+};
+
+struct SpinLock
+{
+    long ownerThread;
+    long lockCount;
+
+    void Unlock()
+    {
+        long count = lockCount;
+        long remaining = count - 1;
+        if (remaining == 0)
+        {
+            ownerThread = remaining;
+            _mm_mfence();
+            _InterlockedCompareExchange(&lockCount, remaining, count);
+        }
+        else
+        {
+            _InterlockedDecrement(&lockCount);
+        }
+    }
+};
+
+struct ExtraArrayVisitor
+{
+    VisitContext* context;
+};
+
+extern SpinLock ExtraInteraction_Lock;
+
+void BSReadWriteLock_LockForRead(ReadLock* lock);
+void BSReadWriteLock_UnlockRead(ReadLock* lock);
+struct ReadAccess
+{
+    ReadLock* lock;
+
+    void Enter(ReadLock* source)
+    {
+        lock = source;
+        BSReadWriteLock_LockForRead(lock);
+    }
+
+    void Leave()
+    {
+        if (lock)
+            BSReadWriteLock_UnlockRead(lock);
+    }
+};
+
+ExtraArrayRecord* BaseExtraList_GetExtraData(ExtraDataList* records, uint8_t type);
+void BSSpinLock_Lock(SpinLock* lock, uint32_t delay);
+void BSTArray_ForEach_5(ExtraEntryArray* entries, const ExtraArrayVisitor& visitor);
+
+void PassengerInteraction_ForEachPassengerInteraction(Reference* reference, VisitContext* context)
+{
+    ExtraData* extra = reference->GetExtraData();
+    ReadAccess access;
+    access.Enter(&extra->lock);
+    ExtraArrayRecord* record = BaseExtraList_GetExtraData(&extra->records, 0xa9);
+    access.Leave();
+
+    if (record)
+    {
+        ExtraArrayVisitor visitor = {context};
+        BSSpinLock_Lock(&ExtraInteraction_Lock, 0);
+        BSTArray_ForEach_5(&record->entries, visitor);
+        ExtraInteraction_Lock.Unlock();
+    }
+}
+}   // namespace f4m_1409c76b0
+
+// @f4 0x1409c7890
+// BSTScatterTableKernel<BSTScatterTableTraits<enum RefrInteraction::INTERACT_METHOD,IBSTCreator<RefrInteraction> const *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<enum RefrInterac   bstscattertable.h:438
+namespace f4m_1409c78a0 {
+struct HashEntry
+{
+    uint32_t key;
+    uintptr_t value;
+    HashEntry* next;
+};
+
+struct HashTable
+{
+    uint32_t unknown;
+    uint32_t capacity;
+    uint32_t freeCount;
+    uint32_t freeCursor;
+    HashEntry* chainEnd;
+};
+
+extern HashEntry* BSTScatterTableKernel_GetNewEntry(HashTable* table, HashEntry* entries);
+extern void BSCRC32_GenerateCRC(uint32_t* result, uint32_t key, uint32_t seed);
+
+inline void Fill(HashEntry* entry, HashEntry* next, const uint32_t* key, const uintptr_t* value)
+{
+    entry->key = *key;
+    entry->value = *value;
+    entry->next = next;
+}
+
+inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
+{
+    HashEntry* entry = start;
+    do {
+        if (entry->key == *key) {
+            return entry;
+        }
+        entry = entry->next;
+    } while (entry != table->chainEnd);
+    return 0;
+}
+
+// Inserts a key and value into a chained scatter table, or updates the value of an existing key.
+bool BSTScatterTableKernel_SetAt(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, const uintptr_t* value)
+{
+    bool inserted = false;
+    if (entries) {
+        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        if (!bucket->next) {
+            Fill(bucket, table->chainEnd, key, value);
+            --table->freeCount;
+            inserted = true;
+        } else {
+            HashEntry* found = Find(table, bucket, key);
+            if (found) {
+                found->value = *value;
+                inserted = true;
+            } else {
+                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry(table, entries);
+                if (freeEntry) {
+                    uint32_t residentHash;
+                    BSCRC32_GenerateCRC(&residentHash, bucket->key, 0);
+                    HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
+                    if (bucket == home) {
+                        Fill(freeEntry, bucket->next, key, value);
+                        bucket->next = freeEntry;
+                    } else {
+                        while (home->next != bucket) {
+                            home = home->next;
+                        }
+                        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
+                        home->next = freeEntry;
+                        Fill(bucket, table->chainEnd, key, value);
+                    }
+                    inserted = true;
+                }
+            }
+        }
+    }
+    return inserted;
+}
+}   // namespace f4m_1409c78a0
+
+// @f4 0x1409c7a00
+// BSTScatterTableBase<BSTScatterTableTraits<enum RefrInteraction::INTERACT_METHOD,IBSTCreator<RefrInteraction> const *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<enum RefrInteracti   bstscattertable.h:1058
+namespace f4m_1409c7a10 {
+extern "C" void BSCRC32_GenerateCRC(void* out, uint32_t value, uint32_t zero);
+extern "C" bool BSTScatterTableKernel_SetAt(void* self, void* a, uint32_t b, void* c, void* d, void* e);
+extern "C" void BSTScatterTableBase_Rehash(void* self);
+
+extern "C" void BSTScatterTableBase_SetAtImpl(void* self, uint32_t* a, void* b, void* c)
+{
+    uint32_t local;
+    BSCRC32_GenerateCRC(&local, *a, 0);
+    uint32_t r14d = local;
+    void* rdx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0xd8);
+    if (!BSTScatterTableKernel_SetAt(self, rdx, r14d, a, b, c)) {
+        do {
+            BSTScatterTableBase_Rehash(self);
+            rdx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0xd8);
+        } while (!BSTScatterTableKernel_SetAt(self, rdx, r14d, a, b, c));
+    }
+}
+}   // namespace f4m_1409c7a10
+
+// @f4 0x1409c7aa0
+// BSVisit::TraverseScenegraphNodes<<lambda_1f95e83fe238efeb47cb7807daeb61a0> >   bsnodevisitation.h:92
+namespace f4m_1409c7ab0 {
+// BSVisit_TraverseScenegraphNodes: walks a scene graph depth first. Each node is handed to lambda_1f95e83f_op_call with the visitor; its result 0
+// goes on, 1 stops the whole walk and 2 skips the node's children. Objects that are not nodes are passed over.
+// NiObject's slots follow CommonLibF4 NiObject.h (overloads declared in reverse); NiNode and its child array are
+// private stand-ins with CommonLibF4's field names (NiNode.h, NiTArray.h); the visitor is opaque.
+
+class NiRTTI;
+class NiNode;
+
+class NiObject
+{
+public:
+    virtual ~NiObject();
+    virtual void DeleteThis();
+    virtual const NiRTTI* GetRTTI() const;
+    virtual NiNode* IsNode();
+    virtual const NiNode* IsNode() const;
+};
+
+class NiAVObject : public NiObject
+{
+};
+
+struct NiTObjectArray
+{
+    uint8_t unknown000[0x8];
+    NiAVObject** _data;
+    uint8_t unknown010[0x2];
+    uint16_t _freeIdx;
+};
+
+class NiNode : public NiAVObject
+{
+public:
+    uint8_t unknown008[0x118];
+    NiTObjectArray children;
+};
+
+class Visitor;
+
+uint32_t lambda_1f95e83f_op_call(Visitor* visitor, NiNode* node);
+
+uint32_t BSVisit_TraverseScenegraphNodes(NiAVObject* object, Visitor* visitor)
+{
+    uint32_t result = 0;
+    if (object)
+    {
+        NiNode* node = object->IsNode();
+        if (node)
+        {
+            result = lambda_1f95e83f_op_call(visitor, node);
+            if (result == 2)
+            {
+                result = 0;
+            }
+            else
+            {
+                uint32_t count = node->children._freeIdx;
+                for (uint32_t i = 0; i < count && result != 1; ++i)
+                {
+                    NiAVObject* child = node->children._data[i];
+                    if (child)
+                        result = BSVisit_TraverseScenegraphNodes(child, visitor);
+                }
+            }
+        }
+    }
+    return result;
+}
+}   // namespace f4m_1409c7ab0
+
+// @f4 0x1409c80b0
+// PassengerInteraction::`scalar deleting destructor'
+namespace f4m_1409c80c0 {
+extern int DAT_1438cce00;
+extern unsigned char DAT_1438cc980[];
+void RefrInteraction_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* PassengerInteraction_scalar_deleting_destructor(void* apArg1, int apArg2)
+{
+    RefrInteraction_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (DAT_1438cce00 != 2)
+        {
+            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
+        }
+        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace f4m_1409c80c0
+
+// @f4 0x1409c8150
+// BSTDerivedCreator<PassengerInteraction,RefrInteraction>::Create   bstcreatefactory.h:110
+namespace f4m_1409c8160 {
+struct Result1;
+
+struct Result1
+{
+	void** pVtable;
+	char pad08[0x18];
+	unsigned __int64 u20;
+};
+
+extern unsigned int DAT_1438cce00;
+extern MemoryManager DAT_1438cc980;
+extern void* DAT_142d10c88[];
+void MemoryManager_UpdateInitState(void*, void*);
+void RefrInteraction_ctor(Result1*);
+
+Result1* BSTDerivedCreator_Create()
+{
+	if (DAT_1438cce00 != 2)
+	{
+	MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+	}
+	Result1* r1 = static_cast<Result1*>(DAT_1438cc980.Allocate(0x28, 0, false));
+	if (r1)
+	{
+	RefrInteraction_ctor(r1);
+	r1->u20 = 0;
+	r1->pVtable = DAT_142d10c88;
+	return r1;
+	}
+	return r1;
+}
+}   // namespace f4m_1409c8160
+
+// @f4 0x142a73db0
+// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
+namespace f4m_142a73dc0 {
+extern unsigned char DAT_1438cd038[];
+void destroy_HandleEntries();
+int atexit_f(void (*callback)());
+
+// src: REASONED; clears the entry pointers and registers the exit callback.
+int init_HandleEntries() {
+    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
+    const int entryCount = 0x200000;
+    int remaining = entryCount - 1;
+    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
+    do {
+        entry->pointer = nullptr;
+        ++entry;
+    } while (--remaining >= 0);
+    return atexit_f(destroy_HandleEntries);
+}
+}   // namespace f4m_142a73dc0
+
+// @f4 0x142a73de0
+// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
+namespace f4m_142a73df0 {
+void BSReadWriteLock_ctor(void* object);
+extern char BSPointerHandleManager_HandleManagerLock;
+
+void init_HandleManagerLock()
+{
+    BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock);
+}
+}   // namespace f4m_142a73df0
+
+// @f4 0x142a73df0
+// `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bstscattertable.h:163
+namespace f4m_142a73e00 {
+extern float Render_Matrix3x4_Identity[3][4];
+
+// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+void InitIdentityMatrix_142a73e00()
+{
+    for (int row = 0; row < 3; ++row)
+        for (int col = 0; col < 4; ++col)
+            Render_Matrix3x4_Identity[row][col] = 0.0f;
+    Render_Matrix3x4_Identity[0][0] = 1.0f;
+    Render_Matrix3x4_Identity[1][1] = 1.0f;
+    Render_Matrix3x4_Identity[2][2] = 1.0f;
+}
+}   // namespace f4m_142a73e00
+
+// @f4 0x142a73e40
+// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
+namespace f4m_142a73e50 {
+void atexit_f(void* object);
+extern char destroy_MaxKeyValue;
+
+void init_MaxKeyValue()
+{
+    atexit_f(&destroy_MaxKeyValue);
+}
+}   // namespace f4m_142a73e50
+
+// @f4 0x142a73e50
+// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
+namespace f4m_142a73e60 {
+void atexit_f(void* object);
+extern char destroy_MaxKeyValue_2;
+
+void init_MaxKeyValue_2()
+{
+    atexit_f(&destroy_MaxKeyValue_2);
+}
+}   // namespace f4m_142a73e60
+
+// @f4 0x142a73e60
+// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
+namespace f4m_142a73e70 {
+void atexit_f(void* object);
+extern char destroy_MaxKeyValue_3;
+
+void init_MaxKeyValue_3()
+{
+    atexit_f(&destroy_MaxKeyValue_3);
+}
+}   // namespace f4m_142a73e70
+
+// @f4 0x142a73e70
+// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
+namespace f4m_142a73e80 {
+void atexit_f(void* object);
+extern char destroy_MaxKeyValue_4;
+
+void init_MaxKeyValue_4()
+{
+    atexit_f(&destroy_MaxKeyValue_4);
+}
+}   // namespace f4m_142a73e80
+
+// @f4 0x142a73e80
+// `dynamic initializer for 'DEG_15''   bscoremath.h:47
+namespace f4m_142a73e90 {
+extern float DEG_1_f;
+extern float DAT_142c494e8;
+extern float DEG_15_f;
+
+void init_DEG_15()
+{
+	DEG_15_f = DAT_142c494e8 * DEG_1_f;
+}
+}   // namespace f4m_142a73e90
+
+// @f4 0x142a73ea0
+// `dynamic initializer for 'DEG_1''   bscoremath.h:44
+namespace f4m_142a73eb0 {
+extern float DEG_TO_RAD;
+extern float DEG_1_f;
+
+void init_DEG_1()
+{
+    DEG_1_f = DEG_TO_RAD;
+}
+}   // namespace f4m_142a73eb0
+
+// @f4 0x142a73ec0
+// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
+namespace f4m_142a73ed0 {
+extern unsigned char EmptyIdentifierSC_f[];
+void SubgraphIdentifier_ctor(void* apData, int aiValue);
+
+void SubgraphDataUtils_init_EmptyIdentifierSC()
+{
+	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
+}
+}   // namespace f4m_142a73ed0
+
+// @f4 0x142a73ed0
+// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
+namespace f4m_142a73ee0 {
+extern float fHk2BSScaleSC;
+extern float fBS2HkScaleSC_f;
+
+float bhkConvert_init_fBS2HkScaleSC()
+{
+    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
+    return 1.0f / fHk2BSScaleSC;
+}
+}   // namespace f4m_142a73ee0
+
+// @f4 0x142a73ef0
+// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
+namespace f4m_142a73f00 {
+extern float DEG_15_f;
+extern float fMaxAngleToConsiderForwardC_f;
+
+void Movement_Constants_init_fMaxAngleToConsiderForwardC()
+{
+    fMaxAngleToConsiderForwardC_f = DEG_15_f;
+}
+}   // namespace f4m_142a73f00
+
+// @f4 0x142a73f10
+// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
+namespace f4m_142a73f20 {
+extern float DEG_15_f;
+extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
+
+void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
+{
+    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
+}
+}   // namespace f4m_142a73f20
+
+// @f4 0x142a73f30
+// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
+namespace f4m_142a73f40 {
+extern float DEG_1_f;
+extern float fSmallAngleS_f;
+
+void Movement_Constants_init_fSmallAngleS()
+{
+    fSmallAngleS_f = DEG_1_f;
+}
+}   // namespace f4m_142a73f40
+
+// @f4 0x142a73f50
+// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
+namespace f4m_142a73f60 {
+extern float DEG_1_f;
+extern float fSmallAngleSpeedS_f;
+
+void Movement_Constants_init_fSmallAngleSpeedS()
+{
+    fSmallAngleSpeedS_f = DEG_1_f;
+}
+}   // namespace f4m_142a73f60
+
+// @f4 0x142a73f70
+// `dynamic initializer for 'registerPassengerInteraction''   passengerinteraction.cpp:35
+namespace f4m_142a73f80 {
+struct BSTScatterTable_142a73f80 {
+    uint8_t pad[0xd8];
+    void* entries;
+};
+
+struct BSTFactoryManager_142a73f80 {
+    uint64_t pad;
+    BSTScatterTable_142a73f80 table;
+};
+
+struct NoOpPreviousValueFunctor_142a73f80 {};
+
+extern "C" {
+    extern void* registerPassengerInteraction_f;
+
+    extern const void* DAT_142d10d88[];
+    void destroy_registerPassengerInteraction();
+    int atexit(void (*func)(void));
+    BSTFactoryManager_142a73f80& BSTSingletonImplicit_QInstance();
+    void BSCRC32_GenerateCRC(uint32_t& outHash, uint32_t key, uint32_t seed);
+    bool BSTScatterTableKernel_SetAt(BSTScatterTable_142a73f80* tbl, void* entries, uint32_t hash, const uint32_t& key, void* const& val, NoOpPreviousValueFunctor_142a73f80& functor);
+    void BSTScatterTableBase_Rehash(BSTScatterTable_142a73f80* tbl);
+}
+
+static inline void InsertEntry_142a73f80(BSTScatterTable_142a73f80* table, const uint32_t& key, void* const& value) {
+    uint32_t hash;
+    BSCRC32_GenerateCRC(hash, key, 0);
+    uint32_t hh = hash;
+    NoOpPreviousValueFunctor_142a73f80 functor;
+    if (!BSTScatterTableKernel_SetAt(table, table->entries, hh, key, value, functor)) {
+        do {
+            BSTScatterTableBase_Rehash(table);
+        } while (!BSTScatterTableKernel_SetAt(table, table->entries, hh, key, value, functor));
+    }
+}
+
+// Dynamic initializer registering an AutoRegisterCreator into BSTFactoryManager.
+// src: PC_PDB_2019 0x142a73f80
+int InitCreator_142a73f80() {
+    {
+        uint32_t key = 1;
+        void* creator = &registerPassengerInteraction_f;
+        BSTFactoryManager_142a73f80& mgr = BSTSingletonImplicit_QInstance();
+        InsertEntry_142a73f80(&mgr.table, key, creator);
+        registerPassengerInteraction_f = const_cast<void*>(static_cast<const void*>(DAT_142d10d88));
+    }
+    return atexit(destroy_registerPassengerInteraction);
+}
+}   // namespace f4m_142a73f80
+
+// @f4 0x142a74030
+// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
+namespace f4m_142a74040 {
+extern float fBS2HkScaleSC_f;
+extern float vBS2HkScaleSC_f;
+extern float DAT_145a5f484;
+extern float DAT_145a5f488;
+
+void bhkConvert_init_vBS2HkScaleSC()
+{
+	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
+	DAT_145a5f484 = fBS2HkScaleSC_f;
+	DAT_145a5f488 = fBS2HkScaleSC_f;
+}
+}   // namespace f4m_142a74040
+
+// @f4 0x142a74060
+// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
+namespace f4m_142a74070 {
+extern float fHk2BSScaleSC;
+extern float vHk2BSScaleSC_f;
+extern float DAT_145a5f474;
+extern float DAT_145a5f478;
+
+void bhkConvert_init_vHk2BSScaleSC()
+{
+	vHk2BSScaleSC_f = fHk2BSScaleSC;
+	DAT_145a5f474 = fHk2BSScaleSC;
+	DAT_145a5f478 = fHk2BSScaleSC;
+}
+}   // namespace f4m_142a74070
+
+// @f4 0x142bc6260
+// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
+namespace f4m_142bc6270 {
+struct NiRefObj {
+    virtual ~NiRefObj();
+    virtual void DeleteThis();
+    long refCount;
+};
+
+struct NiPtrElem {
+    NiRefObj* ptr;
+    uint64_t unk08;
+};
+
+extern "C" extern NiPtrElem DAT_1458cd038[];
+
+// src: reasoned name (atexit NiPointer array destructor)
+void DestroyNiPtrArray_142bc6270() {
+    int i = 0x1fffff;
+    NiPtrElem* p = DAT_1458cd038;
+    for (; i >= 0; --i) {
+        --p;
+        NiRefObj* obj = p->ptr;
+        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
+            obj->DeleteThis();
+        }
+    }
+}
+}   // namespace f4m_142bc6270
+
+// @f4 0x142bc62c0
+// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
+namespace f4m_142bc62d0 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void destroy_MaxKeyValue_5()
+{
+}
+}   // namespace f4m_142bc62d0
+
+// @f4 0x142bc62d0
+// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
+namespace f4m_142bc62e0 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void destroy_MaxKeyValue_6()
+{
+}
+}   // namespace f4m_142bc62e0
+
+// @f4 0x142bc62e0
+// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
+namespace f4m_142bc62f0 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void destroy_MaxKeyValue_7()
+{
+}
+}   // namespace f4m_142bc62f0
+
+// @f4 0x142bc62f0
+// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
+namespace f4m_142bc6300 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void destroy_MaxKeyValue_8()
+{
+}
+}   // namespace f4m_142bc6300
+
+// @f4 0x142bc6310
+// `dynamic atexit destructor for 'registerPassengerInteraction''
+namespace f4m_142bc6320 {
+// Same code as 0x141b0f540 (matched). Original name unknown.
+
+extern char DAT_142d10d28;
+extern void* registerPassengerInteraction_f;
+
+void destroy_registerPassengerInteraction()
+{
+    registerPassengerInteraction_f = &DAT_142d10d28;
+}
+}   // namespace f4m_142bc6320

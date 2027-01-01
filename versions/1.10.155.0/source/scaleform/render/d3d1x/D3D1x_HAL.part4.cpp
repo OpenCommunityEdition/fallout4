@@ -41,48 +41,6 @@ Scaleform::Render::RenderBufferType Scaleform::Render::RenderBuffer::Render_Prim
 }
 }   // namespace f4m_14214d400
 
-// @f4 0x14214d400
-// Scaleform::Render::RenderBuffer::GetType   render_buffer.h:110
-namespace f4m_14214d410 {
-// src: PC_PDB_2019 0x14214d410
-namespace Scaleform {
-namespace Render {
-
-enum RenderBufferType
-{
-    RBT_Unknown = 0,
-    RBT_Vertex,
-    RBT_Index,
-    RBT_Texture
-};
-
-class RenderBuffer
-{
-public:
-    // Scaleform::NewOverrideBase<72> base, 16 bytes at offset 0
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-
-    const RenderBufferType Type;            // 0x10
-    void* pManager;                         // 0x18
-    void* pRenderTargetData;                // 0x20
-    unsigned long BufferSizeWidth;          // 0x28
-    unsigned long BufferSizeHeight;         // 0x2C
-
-    RenderBufferType GetType() const;
-};
-
-RenderBufferType RenderBuffer::GetType() const
-{
-    return Type;
-}
-
-} // namespace Render
-} // namespace Scaleform
-}   // namespace f4m_14214d410
-
 // @f4 0x14214d410
 // Scaleform::Render::ShaderInterfaceBase<Scaleform::Render::D3D1x::Uniform,Scaleform::Render::D3D1x::ShaderPair>::GetUniformSize   render_shader.h:261
 namespace f4m_14214d420 {
@@ -237,93 +195,6 @@ float Render_HAL_GetViewportScaling()
     return -1.0f;
 }
 }   // namespace f4m_14214d560
-
-// @f4 0x14214d560
-// Scaleform::Render::MatrixPoolImpl::HMatrix::Has3D   render_matrixpool.h:403
-namespace f4m_14214d570 {
-// Scaleform's pooled matrix handles: an HMatrix is a thin handle that reaches the
-// pooled matrix block through an EntryHandle, and the block records its own format.
-
-namespace Scaleform {
-namespace Render {
-
-class MatrixPoolImpl
-{
-public:
-    // A pooled matrix block. The coefficients fill the block up to the format
-    // byte; bit 4 of that byte marks a transform that carries a 3D row.
-    struct Entry
-    {
-        uint8_t Payload[15];    // +0x00: matrix coefficients
-        uint8_t Flags;          // +0x0F: block format bits
-    };
-
-    // Handle kept by an HMatrix while it owns a pooled block.
-    struct EntryHandle
-    {
-        Entry* pEntry;          // +0x00
-    };
-
-    // Common base of the matrix handle variants; contributes no storage.
-    class HMatrixConstants
-    {
-    };
-
-    class HMatrix : public HMatrixConstants
-    {
-    public:
-        EntryHandle* pHandle;   // +0x00
-
-        bool Has3D() const;
-    };
-};
-
-}
-}
-
-// src: PC_PDB_2019 0x14214d570
-bool Scaleform::Render::MatrixPoolImpl::HMatrix::Has3D() const
-{
-    return (pHandle->pEntry->Flags >> 4) & 1;
-}
-}   // namespace f4m_14214d570
-
-// @f4 0x14214d580
-// Scaleform::Render::Rect<int>::Height   render_types2d.h:447
-namespace f4m_14214d590 {
-// src: PC_PDB_2019 0x14214d590
-
-namespace Scaleform
-{
-namespace Render
-{
-
-template<class T>
-class RectData
-{
-public:
-    T x1;   // 0x00
-    T y1;   // 0x04
-    T x2;   // 0x08
-    T y2;   // 0x0c
-};
-
-template<class T>
-class Rect : public RectData<T>
-{
-public:
-    T Height() const;
-};
-
-template<>
-int Rect<int>::Height() const
-{
-    return this->y2 - this->y1;
-}
-
-}   // namespace Render
-}   // namespace Scaleform
-}   // namespace f4m_14214d590
 
 // @f4 0x14214d590
 // Scaleform::Render::D3D1x::HAL::InitHAL   d3d1x_hal.cpp:66
@@ -603,17 +474,6 @@ bool Render_ProfileViews_IsBlendCachingEnabled()
 }
 }   // namespace f4m_14214d960
 
-// @f4 0x14214d960
-// Scaleform::Render::ShaderInterfaceBase<Scaleform::Render::D3D1x::Uniform,Scaleform::Render::D3D1x::ShaderPair>::IsBuiltinUniform   render_shader.h:275
-namespace f4m_14214d970 {
-extern uint8_t D3D1x_Uniform_UniformFlags[];
-
-uint32_t Render_ShaderInterfaceBase_IsBuiltinUniform(uint32_t index)
-{
-    return D3D1x_Uniform_UniformFlags[index] & 1;
-}
-}   // namespace f4m_14214d970
-
 // @f4 0x14214d980
 // Scaleform::Render::ProfileModifier::IsCxformChanged   render_profiler.h:85
 namespace f4m_14214d990 {
@@ -623,88 +483,6 @@ bool Render_ProfileModifier_IsCxformChanged()
     return true;
 }
 }   // namespace f4m_14214d990
-
-// @f4 0x14214d990
-// Scaleform::Render::ProfileViews::IsCxformChanged   render_profiler.h:257
-namespace f4m_14214d9a0 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool Render_ProfileViews_IsCxformChanged()
-{
-    return false;
-}
-}   // namespace f4m_14214d9a0
-
-// @f4 0x14214d9a0
-// Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::Render::SourceFormatHash,Scaleform::Render::ResultFormat,Scaleform::FixedSizeHash<Scaleform::Render::SourceFormatHash> >,Scaleform::Has   sf_hash.h:1238
-namespace f4m_14214d9b0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-
-bool Scaleform_HashsetCachedNodeEntry_IsEmpty(Object* apArg1)
-{
-    return ((unsigned __int64)apArg1->m0 == -2);
-}
-}   // namespace f4m_14214d9b0
-
-// @f4 0x14214d9b0
-// Scaleform::List<Scaleform::Render::FenceFrame,Scaleform::Render::FenceFrame>::IsEmpty   sf_list.h:151
-namespace f4m_14214d9c0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* m8; // +0x8
-};
-
-
-bool Scaleform_List_IsEmpty(Object* apArg1)
-{
-    return ((void*)apArg1->m8 == (void*)apArg1);
-}
-}   // namespace f4m_14214d9c0
-
-// @f4 0x14214d9c0
-// Scaleform::List<Scaleform::Render::FenceWrapper,Scaleform::Render::FenceWrapper>::IsEmpty   sf_list.h:151
-namespace f4m_14214d9d0 {
-namespace Scaleform {
-namespace Render {
-class FenceWrapper;
-}
-
-template <class T, class S = T>
-class ListNode {
-public:
-    ListNode* pPrev;   // +0x00
-    ListNode* pNext;   // +0x08
-};
-
-// A circular list: the root node is embedded in the list object.
-template <class T, class S = T>
-class List {
-public:
-    bool IsEmpty() const;
-
-private:
-    ListNode<T, S> Root;   // +0x00
-};
-
-} // namespace Scaleform
-
-// src: PC_PDB_2019 0x14214d9d0
-template <class T, class S>
-bool Scaleform::List<T, S>::IsEmpty() const
-{
-    return Root.pNext == (this ? (Scaleform::ListNode<T, S>*)this - 1 : 0);
-}
-
-template bool Scaleform::List<Scaleform::Render::FenceWrapper, Scaleform::Render::FenceWrapper>::IsEmpty() const;
-}   // namespace f4m_14214d9d0
 
 // @f4 0x14214d9e0
 // Scaleform::Render::D3D1x::FenceWrapper::IsFencePending   d3d1x_sync.h:76
@@ -755,16 +533,6 @@ namespace Scaleform
 }
 }   // namespace f4m_14214d9f0
 
-// @f4 0x14214da10
-// Scaleform::Render::ProfileViews::IsFilterCachingEnabled   render_profiler.h:248
-namespace f4m_14214da20 {
-// Constant affirmative answer for the interior-cell world location query.
-bool Render_ProfileViews_IsFilterCachingEnabled()
-{
-    return true;
-}
-}   // namespace f4m_14214da20
-
 // @f4 0x14214da20
 // Scaleform::Render::HAL::IsInitialized   render_hal.h:289
 namespace f4m_14214da30 {
@@ -793,50 +561,6 @@ bool HAL::IsInitialized() const
 }   // namespace Render
 }   // namespace Scaleform
 }   // namespace f4m_14214da30
-
-// @f4 0x14214da30
-// Scaleform::ConstructorMov<Scaleform::Render::HAL::BlendStackEntry>::IsMovable   sf_allocator.h:381
-namespace f4m_14214da40 {
-// Constant affirmative answer for the interior-cell world location query.
-bool Scaleform_ConstructorMov_IsMovable()
-{
-    return true;
-}
-}   // namespace f4m_14214da40
-
-// @f4 0x14214da40
-// Scaleform::ConstructorMov<Scaleform::Render::HAL::RenderTargetEntry>::IsMovable   sf_allocator.h:381
-namespace f4m_14214da50 {
-// Constant affirmative answer for the interior-cell world location query.
-bool Scaleform_ConstructorMov_IsMovable_2()
-{
-    return true;
-}
-}   // namespace f4m_14214da50
-
-// @f4 0x14214da50
-// Scaleform::List<Scaleform::Render::HALNotify,Scaleform::Render::HALNotify>::IsNull   sf_list.h:154
-namespace f4m_14214da60 {
-// src: PC_PDB_2019 0x14214da60
-
-struct MovieDefRootNode
-{
-    void* m_pValue; // 0x00
-};
-
-// A list node wrapper: the node it wraps sits just before the list object.
-class List
-{
-public:
-    bool Scaleform_List_IsNull(MovieDefRootNode const* pNode) const;
-};
-
-// Whether the given node is the one this list object carries.
-bool List::Scaleform_List_IsNull(MovieDefRootNode const* pNode) const
-{
-    return pNode == (this ? reinterpret_cast<MovieDefRootNode const*>(this) - 1 : 0);
-}
-}   // namespace f4m_14214da60
 
 // @f4 0x14214da70
 // Scaleform::Render::D3D1x::RenderSync::IsPending   d3d1x_sync.h:229
@@ -1110,83 +834,6 @@ void MeshCacheItem::MoveToCacheListFront(MeshCacheListType list)
 }  // namespace Render
 }  // namespace Scaleform
 }   // namespace f4m_14214db30
-
-// @f4 0x14214dba0
-// Scaleform::ArrayConstPolicy<0,8,1>::NeverShrinking   sf_array.h:66
-namespace f4m_14214dbb0 {
-// Constant affirmative answer for the interior-cell world location query.
-bool Scaleform_ArrayConstPolicy_NeverShrinking()
-{
-    return true;
-}
-}   // namespace f4m_14214dbb0
-
-// @f4 0x14214dbb0
-// Scaleform::Render::Rect<int>::Offset   render_types2d.h:471
-namespace f4m_14214dbc0 {
-namespace Scaleform { namespace Render {
-template <class T>
-struct RectData {
-    T x1, y1, x2, y2;
-};
-template <class T>
-class Rect : public RectData<T> {
-public:
-    Rect& Offset(T x, T y);
-};
-}}
-
-// src: PC_PDB_2019 0x14214dbc0
-template <>
-Scaleform::Render::Rect<int>& Scaleform::Render::Rect<int>::Offset(int x, int y) {
-    this->x1 += x;
-    this->x2 += x;
-    this->y1 += y;
-    this->y2 += y;
-    return *this;
-}
-}   // namespace f4m_14214dbc0
-
-// @f4 0x14214dbd0
-// Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::HAL::BlendStackEntry,Scaleform::AllocatorLH<Scaleform::Render::HAL::BlendStackEntry,2>,Scaleform::ArrayConstPolicy<0,8,1> > >::PopBack   sf_array.h:519
-namespace f4m_14214dbe0 {
-void Scaleform_ArrayDataBase_ResizeNoConstruct(void* self, void* arg, uint64_t count);
-
-struct Element32_14214dbe0 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
-
-struct ArrayOwner_14214dbe0 {
-    Element32_14214dbe0* data;
-    uint64_t size;
-};
-
-void Scaleform_ArrayBase_PopBack(ArrayOwner_14214dbe0* owner, uint64_t newSize)
-{
-    uint64_t oldSize = owner->size;
-    uint64_t removed = oldSize - newSize;
-
-    Scaleform_ArrayDataBase_ResizeNoConstruct(owner, owner, removed);
-
-    if (removed > oldSize) {
-        Element32_14214dbe0* element = &owner->data[oldSize];
-        uint64_t count = removed - oldSize;
-        if (count != 0) {
-            do {
-                if (element != 0) {
-                    element->unk00 = 0;
-                    element->unk08 = 0;
-                    element->unk10 = 0;
-                }
-                ++element;
-            } while (--count != 0);
-        }
-    }
-}
-}   // namespace f4m_14214dbe0
 
 // @f4 0x14214dc40
 // Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::HAL::RenderTargetEntry,Scaleform::AllocatorLH<Scaleform::Render::HAL::RenderTargetEntry,2>,Scaleform::ArrayConstPolicy<0,8,1> > >::PopBack   sf_array.h:519

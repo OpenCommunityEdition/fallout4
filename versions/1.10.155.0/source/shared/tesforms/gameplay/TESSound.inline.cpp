@@ -1,0 +1,18 @@
+// The inline functions and templates of headers that the original's compiler wrote out for TESSound.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#include "shared/formcomponents/tesform.h"
+#include "shared/formcomponents/tesformdef.h"
+#include "shared/tesforms/gameplay/tessound.h"
+#include "shared/tesforms/objects/tesobjectdef.h"
+
+template void BSSwap<float>(float &, float &);
+template float && std::move<float &>(float &);
+template ConcreteFormFactory<TESSound, 18>::ConcreteFormFactory(char const *);
+template ConcreteObjectFormFactory<TESSound, 18, 23, 8>::ConcreteObjectFormFactory(char const *);
+template ConcreteFormFactory<TESSound, 18>::~ConcreteFormFactory<TESSound, 18>();
+template ConcreteObjectFormFactory<TESSound, 18, 23, 8>::~ConcreteObjectFormFactory<TESSound, 18, 23, 8>();
+template ENUM_FORM_ID ConcreteFormFactory<TESSound, 18>::GetFormID() const;
+template char const * ConcreteFormFactory<TESSound, 18>::GetFormName() const;
+template OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory<TESSound, 18, 23, 8>::GetObjectCategory() const;
+template char const * ConcreteObjectFormFactory<TESSound, 18, 23, 8>::GetObjectName() const;
+template OBJECT_TYPE ConcreteObjectFormFactory<TESSound, 18, 23, 8>::GetObjectType() const;

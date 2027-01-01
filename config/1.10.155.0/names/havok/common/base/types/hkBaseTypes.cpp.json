@@ -1,10 +1,10 @@
 {
-"1": {
-"?hkUFloat8_op_assign_2@f4m_1416a50c0@@YAXPEAXPEAN@Z": "??4hkUFloat8@@QEAAAEAV0@AEBN@Z",
-"hkUFloat8_op_assign": "??4hkUFloat8@@QEAAAEAV0@AEBM@Z"
-},
 "2": {
 "??4hkUFloat8@f4m_1416a50f0@@QEAAAEAV01@AEBM@Z": "??4hkUFloat8@@QEAAAEAV0@AEBM@Z",
 "?getEncodedFloat@hkUFloat8@f4m_1416a50f0@@KAGE@Z": "?getEncodedFloat@hkUFloat8@@KAGE@Z"
+},
+"3": {
+"?hkUFloat8_op_assign_2@f4m_1416a50c0@@YAXPEAXPEAN@Z": "??4hkUFloat8@@QEAAAEAV0@AEBN@Z",
+"hkUFloat8_op_assign": "??4hkUFloat8@@QEAAAEAV0@AEBM@Z"
 }
 }

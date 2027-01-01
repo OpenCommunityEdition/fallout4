@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "??_R0?AVBaseFormComponent@f4m_140150540@@@8": "??_R0?AVBaseFormComponent@@@8",
 "??_R0?AVEnchantmentItem@f4m_140150480@@@8": "??_R0?AVEnchantmentItem@@@8",
 "??_R0?AVTESEnchantableForm@f4m_140150540@@@8": "??_R0?AVTESEnchantableForm@@@8",
@@ -27,15 +27,9 @@
 "?MemoryManager_UpdateInitState@f4m_1401508b0@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?TESEnchantableForm_ClearDataComponent@f4m_140150470@@YAXXZ": "?ClearDataComponent@TESEnchantableForm@@UEAAXXZ",
 "?TESEnchantableForm_CopyComponent@TESEnchantableForm@f4m_140150540@@QEAAXPEAVBaseFormComponent@2@@Z": "?CopyComponent@TESEnchantableForm@@UEAAXPEAVBaseFormComponent@@@Z",
-"?TESEnchantableForm_GetCastingType@TESEnchantableForm@f4m_140150900@@QEBAIXZ": "?GetCastingType@TESEnchantableForm@@UEBA?AW4CastingType@MagicSystem@@XZ",
 "?TESEnchantableForm_GetFormBaseCharge@f4m_140150610@@YAGPEAX0@Z": "?GetFormBaseCharge@TESEnchantableForm@@SAGPEAVTESForm@@PEBVExtraDataList@@@Z",
 "?TESEnchantableForm_InitComponent@f4m_140150480@@YAXPEAUEnchantmentSlot@1@PEAVTESForm@@@Z": "?InitComponent@TESEnchantableForm@@UEAAXPEAVTESForm@@@Z",
 "?TESEnchantableForm_InitializeDataComponent@TESEnchantableForm@f4m_140150450@@QEAAXXZ": "?InitializeDataComponent@TESEnchantableForm@@UEAAXXZ",
-"?TESEnchantableForm_QBaseCharge@f4m_140150910@@YAIPEAUUnkObject@1@@Z": "?QBaseCharge@TESEnchantableForm@@QEBAGXZ",
-"?TESEnchantableForm_QBaseEnchanting@f4m_140150920@@YAPEAXPEAUUnkObject@1@@Z": "?QBaseEnchanting@TESEnchantableForm@@QEBAPEAVEnchantmentItem@@XZ",
-"?TESEnchantableForm_SetBaseCharge@f4m_140150930@@YAXPEAUUnkObject@1@G@Z": "?SetBaseCharge@TESEnchantableForm@@QEAAXG@Z",
-"?TESEnchantableForm_SetBaseEnchanting@f4m_140150940@@YAXPEAUUnkObject@1@PEAX@Z": "?SetBaseEnchanting@TESEnchantableForm@@QEAAXPEAVEnchantmentItem@@@Z",
-"?TESEnchantableForm_SetCastingType@f4m_140150950@@YAXPEAUUnkObject@1@G@Z": "?SetCastingType@TESEnchantableForm@@QEAAXW4CastingType@MagicSystem@@@Z",
 "?TESEnchantableForm_ctor@TESEnchantableForm@f4m_140150420@@QEAAPEAV12@XZ": "??0TESEnchantableForm@@QEAA@XZ",
 "?TESEnchantableForm_scalar_deleting_destructor@f4m_1401508b0@@YAPEAXPEAUPolymorphicObject@1@I@Z": "??_ETESEnchantableForm@@UEAAPEAXI@Z",
 "?TESForm_AddCompileIndex@f4m_140150480@@YAXPEAIPEAUPluginFile@1@@Z": "?AddCompileIndex@TESForm@@SAXAEAIPEAVTESFile@@@Z",

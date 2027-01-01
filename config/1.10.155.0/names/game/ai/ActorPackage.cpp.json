@@ -1,5 +1,26 @@
 {
-"1": {
+"2": {
+"?ActorPackage_dtor@Owner_140e21760@f4m_140e21760@@QEAAXXZ": "??1ActorPackage@@QEAA@XZ",
+"?BSSpinLock_Lock@f4m_140e21760@@YAXPEAUBSSpinLock@@PEBD@Z": "?Lock@BSSpinLock@@QEAAXPEBD@Z"
+},
+"3": {
+"?ActorPackageData_CreateActorPackageData@@YAPEAVActorPackageData@@PEAVTESPackage@@@Z": "?CreateActorPackageData@ActorPackageData@@SAPEAV1@PEAVTESPackage@@@Z",
+"?ActorPackage_Clear@@YAXPEAVActorPackage@@AEAVActor@@@Z": "?Clear@ActorPackage@@QEAAXAEAVActor@@@Z",
+"?ActorPackage_InitFromPackage@@YAXPEAVActorPackage@@PEAVTESPackage@@PEAVTESObjectREFR@@AEAVActor@@@Z": "?InitFromPackage@ActorPackage@@QEAAXPEAVTESPackage@@PEAVTESObjectREFR@@AEAVActor@@@Z",
+"?ActorPackage_SetPackageData@@YAXPEAVActorPackage@@PEAVActorPackageData@@@Z": "?SetPackageData@ActorPackage@@AEAAXPEAVActorPackageData@@@Z",
+"?BSPointerHandleManagerInterface_CreateHandle@@YAXPEAV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@PEAVTESObjectREFR@@@Z": "?CreateHandle@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@@@@SA?AV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@PEAVTESObjectREFR@@@Z",
+"?BSUntypedPointerHandle_hNull@@3IA": "?hNull@?$BSUntypedPointerHandle@$0BF@$04@@2V1@B",
+"?Calendar_GetHour@@YAMPEAVCalendar@@@Z": "?GetHour@Calendar@@QEBAMXZ",
+"?DAT_1458d0ac0@@3PEAVCalendar@@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VCalendar@@U?$BSTSingletonSDMOpStaticBuffer@VCalendar@@@@@@@@CAAEAPEAVCalendar@@XZ@4PEAV3@EA",
+"?TESPackage_GetIsCreated@@YA_NPEAVTESPackage@@@Z": "?GetIsCreated@TESPackage@@QEBA_NXZ",
+"?TESPackage_QMaxSpeed@@YAEPEAVTESPackage@@@Z": "?QMaxSpeed@TESPackage@@QEBA?AW4PACK_MAX_SPEED@@XZ",
+"?pPlayer_f@@3PEAVPlayerCharacter@@EA": "?pPlayer@@3V?$NiPointer@VPlayerCharacter@@@@A"
+},
+"4": {
+"?BSPointerHandleManager_HandleEntries@@3PAUEntry@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@A": "?HandleEntries@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1PAVEntry@1@A",
+"?DAT_1458cf080@@3PEAVTESDataHandler@@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VTESDataHandler@@U?$BSTSingletonSDMOpStaticBuffer@VTESDataHandler@@@@@@@@CAAEAPEAVTESDataHandler@@XZ@4PEAV3@EA"
+},
+"5": {
 "??0ActorPackage@f4m_140e21720@@QEAA@XZ": "??0ActorPackage@@QEAA@XZ",
 "?ActorPackageData_CreateActorPackageData@Form@f4m_140e21e90@@QEAAPEAUPayload@2@XZ": "?CreateActorPackageData@ActorPackageData@@SAPEAV1@PEAVTESPackage@@@Z",
 "?ActorPackageData_CreateActorPackageData@f4m_140e222a0@@YAPEAVActorPackageData_140e222a0@1@PEAVTESPackage_140e222a0@1@@Z": "?CreateActorPackageData@ActorPackageData@@SAPEAV1@PEAVTESPackage@@@Z",
@@ -152,26 +173,5 @@
 "TESForm_GetFormByNumericID": "?GetFormByNumericID@TESForm@@SAPEAV1@I@Z",
 "TESPackage_CalculateProcedureType": "?CalculateProcedureType@TESPackage@@QEAAXPEAVTESObjectREFR@@@Z",
 "pSaveLoadGame": "?pSaveLoadGame@@3PEAVBGSSaveLoadGame@@EA"
-},
-"2": {
-"?ActorPackage_dtor@Owner_140e21760@f4m_140e21760@@QEAAXXZ": "??1ActorPackage@@QEAA@XZ",
-"?BSSpinLock_Lock@f4m_140e21760@@YAXPEAUBSSpinLock@@PEBD@Z": "?Lock@BSSpinLock@@QEAAXPEBD@Z"
-},
-"3": {
-"?ActorPackageData_CreateActorPackageData@@YAPEAVActorPackageData@@PEAVTESPackage@@@Z": "?CreateActorPackageData@ActorPackageData@@SAPEAV1@PEAVTESPackage@@@Z",
-"?ActorPackage_Clear@@YAXPEAVActorPackage@@AEAVActor@@@Z": "?Clear@ActorPackage@@QEAAXAEAVActor@@@Z",
-"?ActorPackage_InitFromPackage@@YAXPEAVActorPackage@@PEAVTESPackage@@PEAVTESObjectREFR@@AEAVActor@@@Z": "?InitFromPackage@ActorPackage@@QEAAXPEAVTESPackage@@PEAVTESObjectREFR@@AEAVActor@@@Z",
-"?ActorPackage_SetPackageData@@YAXPEAVActorPackage@@PEAVActorPackageData@@@Z": "?SetPackageData@ActorPackage@@AEAAXPEAVActorPackageData@@@Z",
-"?BSPointerHandleManagerInterface_CreateHandle@@YAXPEAV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@PEAVTESObjectREFR@@@Z": "?CreateHandle@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@@@@SA?AV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@PEAVTESObjectREFR@@@Z",
-"?BSUntypedPointerHandle_hNull@@3IA": "?hNull@?$BSUntypedPointerHandle@$0BF@$04@@2V1@B",
-"?Calendar_GetHour@@YAMPEAVCalendar@@@Z": "?GetHour@Calendar@@QEBAMXZ",
-"?DAT_1458d0ac0@@3PEAVCalendar@@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VCalendar@@U?$BSTSingletonSDMOpStaticBuffer@VCalendar@@@@@@@@CAAEAPEAVCalendar@@XZ@4PEAV3@EA",
-"?TESPackage_GetIsCreated@@YA_NPEAVTESPackage@@@Z": "?GetIsCreated@TESPackage@@QEBA_NXZ",
-"?TESPackage_QMaxSpeed@@YAEPEAVTESPackage@@@Z": "?QMaxSpeed@TESPackage@@QEBA?AW4PACK_MAX_SPEED@@XZ",
-"?pPlayer_f@@3PEAVPlayerCharacter@@EA": "?pPlayer@@3V?$NiPointer@VPlayerCharacter@@@@A"
-},
-"4": {
-"?BSPointerHandleManager_HandleEntries@@3PAUEntry@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@A": "?HandleEntries@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1PAVEntry@1@A",
-"?DAT_1458cf080@@3PEAVTESDataHandler@@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VTESDataHandler@@U?$BSTSingletonSDMOpStaticBuffer@VTESDataHandler@@@@@@@@CAAEAPEAVTESDataHandler@@XZ@4PEAV3@EA"
 }
 }

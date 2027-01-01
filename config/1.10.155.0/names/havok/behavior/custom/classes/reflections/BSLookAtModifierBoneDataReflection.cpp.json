@@ -1,6 +1,5 @@
 {
-"1": {
-"??2BSLookAtModifierBoneData@f4m_141df3340@@SAPEAX_KPEAX@Z": "??2BSLookAtModifierBoneData@@SAPEAX_KPEAX@Z",
+"2": {
 "?BSLookAtModifierBoneDataAXIS_COLOREnum@f4m_142b09620@@3PEAXEA": "?BSLookAtModifierBoneDataAXIS_COLOREnum@@3PEBVhkClassEnum@@EB",
 "?BSLookAtModifierBoneDataClass_Members_f@f4m_142b095a0@@3PAEA": "BSLookAtModifierBoneDataClass_Members",
 "?BSLookAtModifierBoneDataClass_f@f4m_142b095a0@@3PAEA": "?BSLookAtModifierBoneDataClass@@3VhkClass@@B",
@@ -14,5 +13,8 @@
 "?hkClass_ctor@f4m_142b095a0@@YAXPEAXPEBDHI_JH0I0I02HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?init_BSLookAtModifierBoneDataClass@f4m_142b095a0@@YAXXZ": "`dynamic initializer for 'BSLookAtModifierBoneDataClass''",
 "?init_BSLookAtModifierBoneDataClass_Members@f4m_142b09620@@YAPEAXXZ": "`dynamic initializer for 'BSLookAtModifierBoneDataClass_Members''"
+},
+"3": {
+"??2BSLookAtModifierBoneData@f4m_141df3340@@SAPEAX_KPEAX@Z": "??2BSLookAtModifierBoneData@@SAPEAX_KPEAX@Z"
 }
 }

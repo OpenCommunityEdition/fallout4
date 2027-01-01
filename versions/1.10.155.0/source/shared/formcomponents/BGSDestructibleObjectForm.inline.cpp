@@ -1,0 +1,67 @@
+// The inline functions and templates of headers that the original's compiler wrote out for BGSDestructibleObjectForm.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) NiMatrix3;
+class __declspec(dllexport) BGSDestructibleObjectForm;
+class __declspec(dllexport) BSRangeNode;
+class __declspec(dllexport) NiTimeController;
+class __declspec(dllexport) NiAVObject;
+
+#include "bscore/bstarray.h"
+#include "bscore/bsthashmap.h"
+#include "bscore/bstscattertable.h"
+#include "bscore/bstsingleton.h"
+#include "bscore/bsttuple.h"
+#include "bsmain/bsblastnode.h"
+#include "bsmain/bsdamagestage.h"
+#include "bsmain/bsdebrisnode.h"
+#include "bsmain/bsrangenode.h"
+#include "bsmain/queuedfiles.h"
+#include "bssystem/bsfixedstring.h"
+#include "game/ai/combat/combatthreatmap.h"
+#include "gamebryo/corelibs/nianimation/nicontrollersequence.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/niflags.h"
+#include "gamebryo/corelibs/nimain/nimatrix3.h"
+#include "gamebryo/corelibs/nimain/ninode.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/nimain/nitimecontroller.h"
+#include "shared/formcomponents/bgsdestructibleobjectform.h"
+#include "shared/formcomponents/tesform.h"
+
+template unsigned int BSTArray<NiNode *, BSTArrayHeapAllocator>::Add<BSBlastNode *>(BSBlastNode *);
+template unsigned int BSTArray<NiNode *, BSTArrayHeapAllocator>::Add<BSDamageStage *>(BSDamageStage *);
+template unsigned int BSTArray<NiNode *, BSTArrayHeapAllocator>::Add<BSDebrisNode *>(BSDebrisNode *);
+template void BSTArray<NiNode *, BSTArrayHeapAllocator>::ConstructItems<NiNode *const &>(unsigned int, unsigned int, NiNode *const &);
+template void BSTArray<NiNode *, BSTArrayHeapAllocator>::ConstructItems<BSBlastNode *>(unsigned int, unsigned int, BSBlastNode *);
+template void BSTArray<NiNode *, BSTArrayHeapAllocator>::ConstructItems<BSDamageStage *>(unsigned int, unsigned int, BSDamageStage *);
+template void BSTArray<NiNode *, BSTArrayHeapAllocator>::ConstructItems<BSDebrisNode *>(unsigned int, unsigned int, BSDebrisNode *);
+template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, NiControllerSequence *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiControllerSequence *, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<NiControllerSequence *>(BSTScatterTableEntry<BSFixedString, NiControllerSequence *, BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &, NiControllerSequence *&) const;
+template BSTArray<NiNode *, BSTArrayHeapAllocator>::BSTArray<NiNode *, BSTArrayHeapAllocator>();
+template BSTArrayConstIterator<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>>::BSTArrayConstIterator(BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal> const *);
+template BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>::BSTTuple(BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal> const &);
+template BSTArray<NiNode *, BSTArrayHeapAllocator>::~BSTArray<NiNode *, BSTArrayHeapAllocator>();
+template BSTArrayConstIterator<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>>::~BSTArrayConstIterator<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>>();
+template bool BSTArrayConstIterator<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>>::operator!=(BSTArrayConstIterator<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>> const &) const;
+template QueuedFile * NiPointer<QueuedFile>::operator->() const;
+template BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal> const & BSTArrayConstIterator<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>>::operator*() const;
+template BSTArrayConstIterator<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>> & BSTArrayConstIterator<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>>::operator++();
+template unsigned int BSTArray<NiNode *, BSTArrayHeapAllocator>::Add(NiNode *const &);
+template unsigned int BSTArray<NiNode *, BSTArrayHeapAllocator>::AddUninitialized();
+template void BSTArray<NiNode *, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<NiNode *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template NiNode *const & BSTArray<NiNode *, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
+template bool BSTHashMapBase<BSTHashMapTraits<BSFixedString, NiControllerSequence *, BSTDefaultScatterTable<BSFixedString, NiControllerSequence *>>>::GetAt(BSFixedString const &, NiControllerSequence *&) const;
+template BSTScatterTableEntry<BSFixedString, NiControllerSequence *, BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, NiControllerSequence *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiControllerSequence *, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt(BSTScatterTableEntry<BSFixedString, NiControllerSequence *, BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &) const;
+template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiControllerSequence *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiControllerSequence *, BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(BSFixedString const &, NiControllerSequence *&) const;
+template BSTScatterTableEntry<BSFixedString, NiControllerSequence *, BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, NiControllerSequence *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiControllerSequence *, BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<BSFixedString, NiControllerSequence *, BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
+template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, NiControllerSequence *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiControllerSequence *, BSTScatterTableDefaultKVStorage>>, 8>>::HashToIndex(unsigned int) const;
+template CombatThreatMap & BSTSingletonSDM<CombatThreatMap, BSTSingletonSDMOpStaticBuffer>::QInstance();
+template CombatThreatMap & BSTSingletonSDMBase<BSTSDMTraits<CombatThreatMap, BSTSingletonSDMOpStaticBuffer<CombatThreatMap>>>::QInstance();
+template CombatThreatMap *& BSTSingletonSDMBase<BSTSDMTraits<CombatThreatMap, BSTSingletonSDMOpStaticBuffer<CombatThreatMap>>>::QInstancePtr();
+template BSFixedString const & BSTScatterTableDefaultKVStorage<BSFixedString, NiControllerSequence *>::QKey() const;
+template BSFixedString const & BSTScatterTableEntry<BSFixedString, NiControllerSequence *, BSTScatterTableDefaultKVStorage>::QKey() const;
+template NiControllerSequence *const & BSTScatterTableDefaultKVStorage<BSFixedString, NiControllerSequence *>::QValue() const;
+template NiControllerSequence *const & BSTScatterTableEntry<BSFixedString, NiControllerSequence *, BSTScatterTableDefaultKVStorage>::QValue() const;
+template void NiTFlags<unsigned short, NiTimeController>::SetBit(bool, unsigned short);
+template BSTArrayConstIterator<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>> BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator>::begin() const;
+template BSTArrayConstIterator<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>> BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator>::end() const;

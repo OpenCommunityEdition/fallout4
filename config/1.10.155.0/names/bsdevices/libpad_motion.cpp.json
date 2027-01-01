@@ -1,5 +1,9 @@
 {
-"1": {
+"2": {
+"?gbeUpdate@f4m_141b35a90@@YAHPEAXGGGPEAM1@Z": "?gbeUpdate@@YAHPEAUGyroBiasEstimatePrm@@FFFPEAUGyroValF@@1@Z",
+"?libpadUpdateMotion@f4m_141b35a90@@YAXPEAUPositionCodec@1@PEAUPacketSink@1@PEBUPacketSource@1@@Z": "?_libpadUpdateMotion@@YAXPEAUDevice@@PEAULibpadReportData@@AEAUPadRawData@@@Z"
+},
+"3": {
 "?ApplyMotionCalibration@f4m_141b35c30@@YAHAEAUMotionDevice@1@AEAUMotionCalibrationReport@1@@Z": "?_libpadUpdateMotionCalibData@@YAHPEAUDevice@@AEAUMotionCalibRawData@@@Z",
 "?InitializeFields0And8@f4m_141b35a10@@YAXPEAE@Z": "?_libpadResetAngvel@@YAXPEAUSceFVector3@@@Z",
 "?InitializeFieldsCAnd0And8@f4m_141b35a20@@YAXPEAE@Z": "?_libpadResetIdentity@@YAXPEAUSceFQuaternion@@@Z",
@@ -10,9 +14,5 @@
 "?libpadResetAccl@FUN_141b35a00_Object@f4m_141b35a00@@QEAAXXZ": "?_libpadResetAccl@@YAXPEAUSceFVector3@@@Z",
 "?libpadSetUpdateCounter@f4m_141b35a60@@YAI_KI@Z": "?_libpadSetUpdateCounter@@YAHHI@Z",
 "getDeviceByHandle": "?getDeviceByHandle@@YAPEAUDevice@@H_N@Z"
-},
-"2": {
-"?gbeUpdate@f4m_141b35a90@@YAHPEAXGGGPEAM1@Z": "?gbeUpdate@@YAHPEAUGyroBiasEstimatePrm@@FFFPEAUGyroValF@@1@Z",
-"?libpadUpdateMotion@f4m_141b35a90@@YAXPEAUPositionCodec@1@PEAUPacketSink@1@PEBUPacketSource@1@@Z": "?_libpadUpdateMotion@@YAXPEAUDevice@@PEAULibpadReportData@@AEAUPadRawData@@@Z"
 }
 }

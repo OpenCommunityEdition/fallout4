@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?hkClassInit_hkbCondition@f4m_142ae7d70@@YAXXZ": "`dynamic initializer for 'hkbConditionClass''",
 "?hkClass_ctor@f4m_142ae7d70@@YAXPEAVhkClass@1@PEBDPEBV21@HPEBQEBV21@HPEBVhkClassEnum@1@HPEBVhkClassMember@1@HPEBXPEBVhkCustomAttributes@1@II@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkReferencedObjectClass_f@f4m_142ae7d70@@3VhkClass@1@B": "?hkReferencedObjectClass@@3VhkClass@@B",

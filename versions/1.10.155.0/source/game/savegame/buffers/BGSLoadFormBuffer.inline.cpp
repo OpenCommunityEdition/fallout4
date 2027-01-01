@@ -1,0 +1,12 @@
+// The inline functions and templates of headers that the original's compiler wrote out for BGSLoadFormBuffer.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BGSSaveLoadBufferPointer;
+struct __declspec(dllexport) BGSSaveLoadFormHeader;
+struct __declspec(dllexport) BGSSaveLoadFormInfo;
+class __declspec(dllexport) BGSLoadFormData;
+
+#include "game/savegame/bgssaveloadstructs.h"
+#include "game/savegame/buffers/bgsloadformbuffer.h"
+#include "game/savegame/buffers/bgssaveloadbuffer.h"
+
+

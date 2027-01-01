@@ -1,11 +1,20 @@
 {
-"1": {
+"2": {
+"??1hkbEvaluateHandleModifier@f4m_141ed2c10@@UEAA@XZ": "??1hkbEvaluateHandleModifier@@UEAA@XZ",
+"??1hkbNode@f4m_141ed2c10@@UEAA@XZ": "??1hkbNode@@UEAA@XZ",
+"??_7hkBaseObject@f4m_141ed2c10@@6B@": "??_7hkBaseObject@@6B@",
+"??_7hkbEvaluateHandleModifier@f4m_141ed2c10@@6B@": "??_7hkbEvaluateHandleModifier@@6B@",
+"?areHandlesSame@hkbHandle@f4m_141ed2e80@@SA_NAEBV12@0@Z": "?areHandlesSame@hkbHandle@@SA_NAEBV1@0@Z",
+"?getExtrapolatedWorldFromHandle@hkbHandle@f4m_141ed2e80@@QEBAXPEAVhkbPhysicsInterface@2@AEAVhkTransformf@@M@Z": "?getExtrapolatedWorldFromHandle@hkbHandle@@QEBAXPEAVhkbPhysicsInterface@@AEAVhkTransformf@@M@Z",
+"?getPhysicsInterface@hkbContext@f4m_141ed2e80@@QEBAPEAVhkbPhysicsInterface@2@XZ": "?getPhysicsInterface@hkbContext@@QEBAPEAVhkbPhysicsInterface@@XZ",
+"?getWorldFromHandleTransform@hkbHandle@f4m_141ed2e80@@QEBAXPEAVhkbPhysicsInterface@2@AEAVhkTransformf@@PEBV?$hkPointerMap@PEAVhkbCharacter@f4m_141ed2e80@@PEAVhkbGeneratorOutput@2@UhkContainerHeapAllocator@@@@@Z": "?getWorldFromHandleTransform@hkbHandle@@QEBAXPEAVhkbPhysicsInterface@@AEAVhkTransformf@@PEBV?$hkPointerMap@PEAVhkbCharacter@@PEAVhkbGeneratorOutput@@UhkContainerHeapAllocator@@@@@Z",
+"?modify@hkbEvaluateHandleModifier@f4m_141ed2e80@@UEAAXAEBVhkbContext@2@AEAVhkbGeneratorOutput@2@@Z": "?modify@hkbEvaluateHandleModifier@@UEAAXAEBVhkbContext@@AEAVhkbGeneratorOutput@@@Z"
+},
+"3": {
 "??0hkbEvaluateHandleModifier@f4m_141ed2b60@@QEAA@AEBV01@@Z": "??0hkbEvaluateHandleModifier@@IEAA@AEBV0@@Z",
 "??0hkbEvaluateHandleModifier@f4m_141ed3430@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkbEvaluateHandleModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "??0hkbNode@f4m_141ed2b60@@IEAA@AEBV01@@Z": "??0hkbNode@@IEAA@AEBV0@@Z",
 "??0hkbNode@f4m_141ed3430@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkbNode@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"??1hkRefPtr_141ed34d0@f4m_141ed34d0@@QEAA@XZ": "??1?$hkRefPtr@VhkbHandle@@@@QEAA@XZ",
-"??4?$hkRefPtr@VObj_141ed35b0@f4m_141ed35b0@@@f4m_141ed35b0@@QEAAXPEAVObj_141ed35b0@1@@Z": "??4?$hkRefPtr@VhkbHandle@@@@QEAAXPEAVhkbHandle@@@Z",
 "??_7hkbEvaluateHandleModifier@f4m_141ed2b60@@6B@": "??_7hkbEvaluateHandleModifier@@6B@",
 "??_7hkbEvaluateHandleModifier@f4m_141ed3430@@6B@": "??_7hkbEvaluateHandleModifier@@6B@",
 "??_7hkbHandle@f4m_141ed2b60@@6B@": "??_7hkbHandle@@6B@",
@@ -31,16 +40,5 @@
 "?target_141ed3670@f4m_141ed3670@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkbEvaluateHandleModifier@@UEAAPEAXI@Z",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hkbEvaluateHandleModifier_dtor": "??1hkbEvaluateHandleModifier@@UEAA@XZ"
-},
-"2": {
-"??1hkbEvaluateHandleModifier@f4m_141ed2c10@@UEAA@XZ": "??1hkbEvaluateHandleModifier@@UEAA@XZ",
-"??1hkbNode@f4m_141ed2c10@@UEAA@XZ": "??1hkbNode@@UEAA@XZ",
-"??_7hkBaseObject@f4m_141ed2c10@@6B@": "??_7hkBaseObject@@6B@",
-"??_7hkbEvaluateHandleModifier@f4m_141ed2c10@@6B@": "??_7hkbEvaluateHandleModifier@@6B@",
-"?areHandlesSame@hkbHandle@f4m_141ed2e80@@SA_NAEBV12@0@Z": "?areHandlesSame@hkbHandle@@SA_NAEBV1@0@Z",
-"?getExtrapolatedWorldFromHandle@hkbHandle@f4m_141ed2e80@@QEBAXPEAVhkbPhysicsInterface@2@AEAVhkTransformf@@M@Z": "?getExtrapolatedWorldFromHandle@hkbHandle@@QEBAXPEAVhkbPhysicsInterface@@AEAVhkTransformf@@M@Z",
-"?getPhysicsInterface@hkbContext@f4m_141ed2e80@@QEBAPEAVhkbPhysicsInterface@2@XZ": "?getPhysicsInterface@hkbContext@@QEBAPEAVhkbPhysicsInterface@@XZ",
-"?getWorldFromHandleTransform@hkbHandle@f4m_141ed2e80@@QEBAXPEAVhkbPhysicsInterface@2@AEAVhkTransformf@@PEBV?$hkPointerMap@PEAVhkbCharacter@f4m_141ed2e80@@PEAVhkbGeneratorOutput@2@UhkContainerHeapAllocator@@@@@Z": "?getWorldFromHandleTransform@hkbHandle@@QEBAXPEAVhkbPhysicsInterface@@AEAVhkTransformf@@PEBV?$hkPointerMap@PEAVhkbCharacter@@PEAVhkbGeneratorOutput@@UhkContainerHeapAllocator@@@@@Z",
-"?modify@hkbEvaluateHandleModifier@f4m_141ed2e80@@UEAAXAEBVhkbContext@2@AEAVhkbGeneratorOutput@2@@Z": "?modify@hkbEvaluateHandleModifier@@UEAAXAEBVhkbContext@@AEAVhkbGeneratorOutput@@@Z"
 }
 }

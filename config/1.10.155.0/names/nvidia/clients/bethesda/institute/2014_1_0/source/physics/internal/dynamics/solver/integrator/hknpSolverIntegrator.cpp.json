@@ -1,13 +1,4 @@
 {
-"1": {
-"??$_integrateMotionTransform@$03@hknpInternalMotionUtil@f4m_14199cfc0@@SAXAEAV?$hkMxVector@$03@@0AEBVhkSimdFloat32@@0PEAPEIAUhknpMotion_14199cfc0@1@@Z": "??$_integrateMotionTransform@$03@hknpInternalMotionUtil@@SAXAEAV?$hkMxVector@$03@@0AEBVhkSimdFloat32@@0PEAPEIAVhknpMotion@@@Z",
-"?hkMxVectorf_scatter@f4m_1419a0160@@YAXPEAV?$hkMxVectorf@$03@@PEAVhkVector4f@@PEBH@Z": "??$scatter@$0IA@@?$hkMxVectorf@$03@@QEBAXPEAVhkVector4f@@PEBH@Z",
-"?hknpSolverIntegrator_subIntegrate@f4m_1419996e0@@YAXXZ": "?subIntegrate@hknpSolverIntegrator@@SAXAEBVhknpSimulationThreadContext@@AEBUhknpSolverStep@@PEIAVhknpSolverVelocity@@PEIAVhknpSolverSumVelocity@@HAEBUhknpSolverInfo@@PEIBVhknpMotionProperties@@@Z",
-"?hknpSolverIntegrator_subIntegrateBatch@f4m_1419996e0@@YAXXZ": "?subIntegrateBatch@hknpSolverIntegrator@@SAXPEBVhknpSimulationThreadContext@@AEBUhknpSolverStep@@PEIAVhknpSolverVelocity@@PEIAVhknpSolverSumVelocity@@HAEBUhknpSolverInfo@@PEIBVhknpMotionProperties@@@Z",
-"?hknpSolverIntegrator_subIntegrateLastStep@f4m_141999ae0@@YAXPEAX0000000000HH@Z": "?subIntegrateLastStep@hknpSolverIntegrator@@SAXAEBUhknpSolverStep@@PEAVhknpSolverVelocity@@PEAVhknpSolverSumVelocity@@HPEAVhknpMotion@@PEAUhknpDeactivationState@@PEIBVhknpMotionProperties@@PEAVhknpSolverStepInfo@@AEBVhknpSimulationThreadContext@@PEAUhknpSpaceSplitterData@@PEAIHH@Z",
-"?hknpSolverIntegrator_subIntegrateLastStepBatch@f4m_141999ae0@@YAXPEAX0000000000HH@Z": "hknpSolverIntegrator_subIntegrateLastStepBatch",
-"?subIntegrateBatch@hknpSolverIntegrator@f4m_1419996f0@@SAXPEBVhknpSimulationThreadContext@2@AEBUhknpSolverStep@2@PEIAVhknpSolverVelocity@2@PEIAVhknpSolverSumVelocity@2@HAEBUhknpSolverInfo@@PEIBVhknpMotionProperties@2@@Z": "?subIntegrateBatch@hknpSolverIntegrator@@SAXPEBVhknpSimulationThreadContext@@AEBUhknpSolverStep@@PEIAVhknpSolverVelocity@@PEIAVhknpSolverSumVelocity@@HAEBUhknpSolverInfo@@PEIBVhknpMotionProperties@@@Z"
-},
 "2": {
 "??$_stabilize@$03@hknpSolverIntegrator@f4m_14199f330@@SAXAEBUhknpSolverInfo@@QEAPEIBVhknpMotionProperties@1@AEAV?$hkMxVector@$03@@@Z": "??$_stabilize@$03@hknpSolverIntegrator@@SAXAEBUhknpSolverInfo@@QEAPEIBVhknpMotionProperties@@AEAV?$hkMxVector@$03@@@Z",
 "??$calcLinearVelocityLimits_forEntireFrame@$03@f4m_14199f7b0@@YAXPEIBVhknpSolverVelocity@0@PEIBVhknpSolverSumVelocity@0@QEAPEBVhknpMotion@0@PEIBVhknpMotionProperties@0@AEBVhkSimdFloat32@@AEAV?$hkMxVector@$03@@5@Z": "??$calcLinearVelocityLimits_forEntireFrame@$03@@YAXPEIBVhknpSolverVelocity@@PEIBVhknpSolverSumVelocity@@QEAPEBVhknpMotion@@PEIBVhknpMotionProperties@@AEBVhkSimdFloat32@@AEAV?$hkMxVector@$03@@5@Z",
@@ -29,5 +20,14 @@
 "?hknpMotionUtil_nearlyOne@@3VhkVector4f@@B": "hknpMotionUtil_nearlyOne",
 "?hknpMotionUtil_piTo512@@3VhkVector4f@@B": "hknpMotionUtil_piTo512",
 "?hknpSolverIntegrator_subIntegrateLastStepBatch@@YAXAEBUhknpSolverStep@@PEBVhknpSolverVelocity@@PEBVhknpSolverSumVelocity@@HPEIAVhknpMotion@@PEAUhknpDeactivationState@@PEBVhknpMotionProperties@@PEBVhknpSolverStepInfo@@PEBVhknpSimulationThreadContext@@PEAUhknpSpaceSplitterData@@PEAIHH@Z": "hknpSolverIntegrator_subIntegrateLastStepBatch"
+},
+"10": {
+"??$_integrateMotionTransform@$03@hknpInternalMotionUtil@f4m_14199cfc0@@SAXAEAV?$hkMxVector@$03@@0AEBVhkSimdFloat32@@0PEAPEIAUhknpMotion_14199cfc0@1@@Z": "??$_integrateMotionTransform@$03@hknpInternalMotionUtil@@SAXAEAV?$hkMxVector@$03@@0AEBVhkSimdFloat32@@0PEAPEIAVhknpMotion@@@Z",
+"?hkMxVectorf_scatter@f4m_1419a0160@@YAXPEAV?$hkMxVectorf@$03@@PEAVhkVector4f@@PEBH@Z": "??$scatter@$0IA@@?$hkMxVectorf@$03@@QEBAXPEAVhkVector4f@@PEBH@Z",
+"?hknpSolverIntegrator_subIntegrate@f4m_1419996e0@@YAXXZ": "?subIntegrate@hknpSolverIntegrator@@SAXAEBVhknpSimulationThreadContext@@AEBUhknpSolverStep@@PEIAVhknpSolverVelocity@@PEIAVhknpSolverSumVelocity@@HAEBUhknpSolverInfo@@PEIBVhknpMotionProperties@@@Z",
+"?hknpSolverIntegrator_subIntegrateBatch@f4m_1419996e0@@YAXXZ": "?subIntegrateBatch@hknpSolverIntegrator@@SAXPEBVhknpSimulationThreadContext@@AEBUhknpSolverStep@@PEIAVhknpSolverVelocity@@PEIAVhknpSolverSumVelocity@@HAEBUhknpSolverInfo@@PEIBVhknpMotionProperties@@@Z",
+"?hknpSolverIntegrator_subIntegrateLastStep@f4m_141999ae0@@YAXPEAX0000000000HH@Z": "?subIntegrateLastStep@hknpSolverIntegrator@@SAXAEBUhknpSolverStep@@PEAVhknpSolverVelocity@@PEAVhknpSolverSumVelocity@@HPEAVhknpMotion@@PEAUhknpDeactivationState@@PEIBVhknpMotionProperties@@PEAVhknpSolverStepInfo@@AEBVhknpSimulationThreadContext@@PEAUhknpSpaceSplitterData@@PEAIHH@Z",
+"?hknpSolverIntegrator_subIntegrateLastStepBatch@f4m_141999ae0@@YAXPEAX0000000000HH@Z": "hknpSolverIntegrator_subIntegrateLastStepBatch",
+"?subIntegrateBatch@hknpSolverIntegrator@f4m_1419996f0@@SAXPEBVhknpSimulationThreadContext@2@AEBUhknpSolverStep@2@PEIAVhknpSolverVelocity@2@PEIAVhknpSolverSumVelocity@2@HAEBUhknpSolverInfo@@PEIBVhknpMotionProperties@2@@Z": "?subIntegrateBatch@hknpSolverIntegrator@@SAXPEBVhknpSimulationThreadContext@@AEBUhknpSolverStep@@PEIAVhknpSolverVelocity@@PEIAVhknpSolverSumVelocity@@HAEBUhknpSolverInfo@@PEIBVhknpMotionProperties@@@Z"
 }
 }

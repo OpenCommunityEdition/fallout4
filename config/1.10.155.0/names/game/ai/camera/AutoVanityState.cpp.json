@@ -1,5 +1,19 @@
 {
-"1": {
+"4": {
+"?AutoVanityState_GetTranslation@f4m_141241c90@@YAXPEBVTESCameraState@1@AEAVNiPoint3@@AEBVNiMatrix3@1@@Z": "?GetTranslation@AutoVanityState@@IEBAXAEAVNiPoint3@@AEBVNiMatrix3@@@Z",
+"?DAT_143804620@f4m_141241c90@@3MA": "?fDefaultAutoVanityZoom_G@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
+"?DAT_143804638@f4m_141241c90@@3MA": "?fVertibirdAutoVanityZoom_G@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
+"?DAT_143804650@f4m_141241c90@@3MA": "?fAutoVanityIncrement_G@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
+"?DAT_145b5b6d0@f4m_141241c90@@3MA": "?appTimer@@3VBSTimer@@A+0x10",
+"?GetCameraRoot@TESCamera@f4m_141241c90@@QEAA_NAEAV?$NiPointer@VNiNode@f4m_141241c90@@@2@@Z": "?GetCameraRoot@TESCamera@@QEAA_NAEAV?$NiPointer@VNiNode@@@@@Z",
+"?NiPoint3_ZERO@f4m_141241c90@@3VNiPoint3@@A": "?ZERO@NiPoint3@@2V1@B",
+"?NiQuaternion_ToRotation@f4m_141241c90@@YAXPEBVNiQuaternion@1@AEAVNiMatrix3@1@@Z": "?ToRotation@NiQuaternion@@QEBAXAEAVNiMatrix3@@@Z",
+"?TESObjectREFR_pPlayerRefr@f4m_141241c90@@3PEAVActor@1@EA": "?pPlayerRefr@TESObjectREFR@@0PEAV1@EA",
+"?TWOPI@f4m_141241c90@@3MB": "TWOPI",
+"?Update@AutoVanityState@f4m_141241c90@@UEAAXAEAV?$BSTSmartPointer@VTESCameraState@f4m_141241c90@@UBSTSmartPointerIntrusiveRefCount@2@@2@@Z": "?Update@AutoVanityState@@UEAAXAEAV?$BSTSmartPointer@VTESCameraState@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+"?Update@NiAVObject@f4m_141241c90@@QEAAXAEAVNiUpdateData@2@@Z": "?Update@NiAVObject@@QEAAXAEAVNiUpdateData@@@Z"
+},
+"5": {
 "??_7BSInputEventUser@f4m_141241bf0@@6B@": "??_7BSInputEventUser@@6B@",
 "?Actor_GetEyeLevel@Actor@f4m_141241ec0@@QEAAMXZ": "?GetEyeLevel@Actor@@QEBAMXZ",
 "?AutoVanityState_Begin@f4m_141241c10@@YAXPEAUAutoVanityStateView@1@@Z": "?Begin@AutoVanityState@@UEAAXXZ",
@@ -16,7 +30,6 @@
 "?BSResource_Streamer_RescheduleEntry@f4m_141241b50@@YAXPEAX0I@Z": "?RescheduleEntry@?$Streamer@V?$RHandleType@V?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSModelDB@@@2@@BSResource@@$0BAAA@@BSResource@@QEAAXPEAV?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@2@I@Z",
 "?BSResource_Streamer_RescheduleEntry_2@f4m_141242140@@YAXPEAX0I@Z": "?RescheduleEntry@?$Streamer@V?$RHandleType@V?$Entry@PEAUCpuBuffer@BSStaticTriShapeDB@@UCArgs@?$EntryDBTraits@UDBTraits@BSStaticTriShapeDB@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@2@@BSResource@@$0EAAA@@BSResource@@QEAAXPEAV?$Entry@PEAUCpuBuffer@BSStaticTriShapeDB@@UCArgs@?$EntryDBTraits@UDBTraits@BSStaticTriShapeDB@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@BSResource@@@2@I@Z",
 "?BSResource_Streamer_RescheduleEntry_3@f4m_1412421c0@@YAXPEAX0I@Z": "?RescheduleEntry@?$Streamer@V?$RHandleType@V?$Entry@PEAVBSAnimationDBData@@UCArgs@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@2@@BSResource@@$0EAA@@BSResource@@QEAAXPEAV?$Entry@PEAVBSAnimationDBData@@UCArgs@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@2@I@Z",
-"?DAT_142c494e8@f4m_142ac26c0@@3MA": "__real@41700000",
 "?DAT_143804620@f4m_141241ec0@@3MA": "?fDefaultAutoVanityZoom_G@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
 "?DAT_143804638@f4m_141241ec0@@3MA": "?fVertibirdAutoVanityZoom_G@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
 "?DAT_1438ccfd0@f4m_1412421c0@@3PEAEEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@XZ@4PEAV34@EA",
@@ -32,13 +45,9 @@
 "?DAT_145adae88@f4m_142ac2910@@3MA": "vHk2BSScaleSC+0x8",
 "?DAT_145adae94@f4m_142ac28e0@@3MA": "vBS2HkScaleSC+0x4",
 "?DAT_145adae98@f4m_142ac28e0@@3MA": "vBS2HkScaleSC+0x8",
-"?DEG_15_f@f4m_142ac26c0@@3MA": "DEG_15",
 "?DEG_15_f@f4m_142ac2810@@3MA": "DEG_15",
-"?DEG_1_f@f4m_142ac26c0@@3MA": "DEG_1",
-"?DEG_1_f@f4m_142ac26e0@@3MA": "DEG_1",
 "?DEG_1_f@f4m_142ac2830@@3MA": "DEG_1",
 "?DEG_1_f@f4m_142ac2850@@3MA": "DEG_1",
-"?DEG_TO_RAD@f4m_142ac26e0@@3MA": "DEG_TO_RAD",
 "?DestroyNiPtrArray_142bee450@f4m_142bee450@@YAXXZ": "`dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
 "?EmptyIdentifierSC_f@f4m_142ac2700@@3PAEA": "EmptyIdentifierSC",
 "?GetTranslation@AutoVanityState@f4m_141241ec0@@IEBAXAEAVNiPoint3@2@AEBVNiMatrix3@2@@Z": "?GetTranslation@AutoVanityState@@IEBAXAEAVNiPoint3@@AEBVNiMatrix3@@@Z",
@@ -78,8 +87,6 @@
 "?fMaxAngleToConsiderForwardC_f@f4m_142ac2810@@3MA": "fMaxAngleToConsiderForwardC",
 "?fSmallAngleS_f@f4m_142ac2830@@3MA": "fSmallAngleS",
 "?fSmallAngleSpeedS_f@f4m_142ac2850@@3MA": "fSmallAngleSpeedS",
-"?init_DEG_15@f4m_142ac26c0@@YAXXZ": "`dynamic initializer for 'DEG_15''",
-"?init_DEG_1@f4m_142ac26e0@@YAXXZ": "`dynamic initializer for 'DEG_1''",
 "?init_HandleEntries@f4m_142ac2650@@YAHXZ": "`dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
 "?init_HandleManagerLock@f4m_142ac2680@@YAXXZ": "`dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''",
 "?init_MaxKeyValue@f4m_142ac2690@@YAXXZ": "`dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer * __ptr64,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >,16384>::MaxKeyValue''",
@@ -100,37 +107,5 @@
 "AutoVanityState_GetTranslation_2": "?GetTranslation@AutoVanityState@@UEBAXAEAVNiPoint3@@@Z",
 "DAT_1458cd038": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPathing@@U?$BSTSingletonSDMOpStaticBuffer@VPathing@@@@@@@@CAAEAPEAVPathing@@XZ@4PEAV3@EA",
 "NiQuaternion_ToRotation": "?ToRotation@NiQuaternion@@QEBAXAEAVNiMatrix3@@@Z"
-},
-"2": {
-"??__EfVertibirdAutoVanityZoom_G@f4m_142ac2870@@YAXXZ": "`dynamic initializer for 'fVertibirdAutoVanityZoom_G''",
-"??__FfAutoVanityIncrement_G@f4m_142bee4e0@@YAXXZ": "`dynamic atexit destructor for 'fAutoVanityIncrement_G''",
-"??__FfDefaultAutoVanityZoom_G@f4m_142bee520@@YAXXZ": "`dynamic atexit destructor for 'fDefaultAutoVanityZoom_G''",
-"??__FfVertibirdAutoVanityZoom_G@f4m_142bee560@@YAXXZ": "`dynamic atexit destructor for 'fVertibirdAutoVanityZoom_G''",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?fAutoVanityIncrement_G@f4m_142bee4e0@@3V?$SettingT@VINISettingCollection@@@@A": "?fAutoVanityIncrement_G@@3V?$SettingT@VINISettingCollection@@@@A",
-"?fDefaultAutoVanityZoom_G@f4m_142bee520@@3V?$SettingT@VINISettingCollection@@@@A": "?fDefaultAutoVanityZoom_G@@3V?$SettingT@VINISettingCollection@@@@A",
-"?fVertibirdAutoVanityZoom_G@f4m_142ac2870@@3V?$SettingT@VINISettingCollection@@@@A": "?fVertibirdAutoVanityZoom_G@@3V?$SettingT@VINISettingCollection@@@@A",
-"?fVertibirdAutoVanityZoom_G@f4m_142bee560@@3V?$SettingT@VINISettingCollection@@@@A": "?fVertibirdAutoVanityZoom_G@@3V?$SettingT@VINISettingCollection@@@@A"
-},
-"3": {
-"??__EfAutoVanityIncrement_G@f4m_142ac2710@@YAXXZ": "`dynamic initializer for 'fAutoVanityIncrement_G''",
-"??__EfDefaultAutoVanityZoom_G@f4m_142ac27a0@@YAXXZ": "`dynamic initializer for 'fDefaultAutoVanityZoom_G''",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?fAutoVanityIncrement_G@f4m_142ac2710@@3V?$SettingT@VINISettingCollection@@@@A": "?fAutoVanityIncrement_G@@3V?$SettingT@VINISettingCollection@@@@A",
-"?fDefaultAutoVanityZoom_G@f4m_142ac27a0@@3V?$SettingT@VINISettingCollection@@@@A": "?fDefaultAutoVanityZoom_G@@3V?$SettingT@VINISettingCollection@@@@A"
-},
-"4": {
-"?AutoVanityState_GetTranslation@f4m_141241c90@@YAXPEBVTESCameraState@1@AEAVNiPoint3@@AEBVNiMatrix3@1@@Z": "?GetTranslation@AutoVanityState@@IEBAXAEAVNiPoint3@@AEBVNiMatrix3@@@Z",
-"?DAT_143804620@f4m_141241c90@@3MA": "?fDefaultAutoVanityZoom_G@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
-"?DAT_143804638@f4m_141241c90@@3MA": "?fVertibirdAutoVanityZoom_G@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
-"?DAT_143804650@f4m_141241c90@@3MA": "?fAutoVanityIncrement_G@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
-"?DAT_145b5b6d0@f4m_141241c90@@3MA": "?appTimer@@3VBSTimer@@A+0x10",
-"?GetCameraRoot@TESCamera@f4m_141241c90@@QEAA_NAEAV?$NiPointer@VNiNode@f4m_141241c90@@@2@@Z": "?GetCameraRoot@TESCamera@@QEAA_NAEAV?$NiPointer@VNiNode@@@@@Z",
-"?NiPoint3_ZERO@f4m_141241c90@@3VNiPoint3@@A": "?ZERO@NiPoint3@@2V1@B",
-"?NiQuaternion_ToRotation@f4m_141241c90@@YAXPEBVNiQuaternion@1@AEAVNiMatrix3@1@@Z": "?ToRotation@NiQuaternion@@QEBAXAEAVNiMatrix3@@@Z",
-"?TESObjectREFR_pPlayerRefr@f4m_141241c90@@3PEAVActor@1@EA": "?pPlayerRefr@TESObjectREFR@@0PEAV1@EA",
-"?TWOPI@f4m_141241c90@@3MB": "TWOPI",
-"?Update@AutoVanityState@f4m_141241c90@@UEAAXAEAV?$BSTSmartPointer@VTESCameraState@f4m_141241c90@@UBSTSmartPointerIntrusiveRefCount@2@@2@@Z": "?Update@AutoVanityState@@UEAAXAEAV?$BSTSmartPointer@VTESCameraState@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
-"?Update@NiAVObject@f4m_141241c90@@QEAAXAEAVNiUpdateData@2@@Z": "?Update@NiAVObject@@QEAAXAEAVNiUpdateData@@@Z"
 }
 }

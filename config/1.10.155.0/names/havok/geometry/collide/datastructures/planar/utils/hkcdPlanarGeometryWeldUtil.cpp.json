@@ -1,11 +1,4 @@
 {
-"1": {
-"??$_explicitStackQuickSort@VhkIntVector@@P6AHAEBV1@0@Z@hkAlgorithm@f4m_141ffdd00@@YAXPEAVhkIntVector@@HP6AHAEBV2@1@Z@Z": "??$_explicitStackQuickSort@VhkIntVector@@P6AHAEBV1@0@Z@hkAlgorithm@@YAXPEAVhkIntVector@@HP6AHAEBV1@1@Z@Z",
-"??$_explicitStackQuickSort_141ffde90@VhkIntVector@@P6AHAEBV1@0@Z@hkAlgorithm@f4m_141ffde90@@YAXPEAVhkIntVector@@HP6AHAEBV2@1@Z@Z": "??$explicitStackQuickSort@VhkIntVector@@P6AHAEBV1@0@Z@hkAlgorithm@@YAXPEAVhkIntVector@@HP6AHAEBV1@1@Z@Z",
-"?hkAlgorithm_binarySearch@f4m_141ffdc60@@YAHPEAX0HP6AH00@Z@Z": "hkAlgorithm::binarySearch<hkIntVector,hkIntVector,int (__cdecl*)(hkIntVector const & __ptr64,hkIntVector const & __ptr64)>",
-"?hkcdPlaneWeldUtilImpl_vectorLess@f4m_141ffe300@@YAHAEBUhkIntVectorData@1@0@Z": "?vectorLess@hkcdPlaneWeldUtilImpl@@YAHAEBVhkIntVector@@0@Z",
-"hkInt64Vector4Impl_vec2x64_max": "hkInt64Vector4Impl::vec2x64_max"
-},
 "2": {
 "??$explicitStackQuickSort@VhkIntVector@@P6AHAEBV1@0@Z@hkAlgorithm@f4m_141ffcd70@@YAXPEAVhkIntVector@@HP6AHAEBV2@1@Z@Z": "??$explicitStackQuickSort@VhkIntVector@@P6AHAEBV1@0@Z@hkAlgorithm@@YAXPEAVhkIntVector@@HP6AHAEBV1@1@Z@Z",
 "?DAT_142eac2c0@f4m_141ffcd70@@3T__m128@@B": "hkVector4fComparison_maskToComparison+0x70",
@@ -30,5 +23,12 @@
 "5": {
 "?approximateNormal@hkcdPlaneWeldUtilImpl@f4m_141ffd910@@YAXAEBUPlane@hkcdPlanarGeometryPrimitives@@AEAVhkIntVector@@@Z": "hkcdPlaneWeldUtilImpl::approximateNormal",
 "hkVector4fComparison_maskToComparison_f": "hkVector4fComparison_maskToComparison"
+},
+"6": {
+"??$_explicitStackQuickSort@VhkIntVector@@P6AHAEBV1@0@Z@hkAlgorithm@f4m_141ffdd00@@YAXPEAVhkIntVector@@HP6AHAEBV2@1@Z@Z": "??$_explicitStackQuickSort@VhkIntVector@@P6AHAEBV1@0@Z@hkAlgorithm@@YAXPEAVhkIntVector@@HP6AHAEBV1@1@Z@Z",
+"??$_explicitStackQuickSort_141ffde90@VhkIntVector@@P6AHAEBV1@0@Z@hkAlgorithm@f4m_141ffde90@@YAXPEAVhkIntVector@@HP6AHAEBV2@1@Z@Z": "??$explicitStackQuickSort@VhkIntVector@@P6AHAEBV1@0@Z@hkAlgorithm@@YAXPEAVhkIntVector@@HP6AHAEBV1@1@Z@Z",
+"?hkAlgorithm_binarySearch@f4m_141ffdc60@@YAHPEAX0HP6AH00@Z@Z": "hkAlgorithm::binarySearch<hkIntVector,hkIntVector,int (__cdecl*)(hkIntVector const & __ptr64,hkIntVector const & __ptr64)>",
+"?hkcdPlaneWeldUtilImpl_vectorLess@f4m_141ffe300@@YAHAEBUhkIntVectorData@1@0@Z": "?vectorLess@hkcdPlaneWeldUtilImpl@@YAHAEBVhkIntVector@@0@Z",
+"hkInt64Vector4Impl_vec2x64_max": "hkInt64Vector4Impl::vec2x64_max"
 }
 }

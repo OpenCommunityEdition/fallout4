@@ -1,5 +1,20 @@
 {
-"1": {
+"2": {
+"??0BSFixedString@f4m_1402f06b0@@QEAA@XZ": "??0BSFixedString@@QEAA@XZ",
+"??0BSLensFlareSpriteRenderData@f4m_1402f06b0@@QEAA@XZ": "??0BSLensFlareSpriteRenderData@@QEAA@XZ",
+"??_7BSLensFlareSpriteRenderData@f4m_1402f06b0@@6B@": "??_7BSLensFlareSpriteRenderData@@6B@",
+"??_7NiRefObject@f4m_1402f06b0@@6B@": "??_7NiRefObject@@6B@",
+"?NiRefObject_ms_uiObjects@f4m_1402f06b0@@3JA": "?ms_uiObjects@NiRefObject@@0IA"
+},
+"3": {
+"??1BSFixedString@f4m_1402f0760@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
+"??1BSLensFlareSpriteRenderData@f4m_1402f0760@@UEAA@XZ": "??1BSLensFlareSpriteRenderData@@UEAA@XZ",
+"?DAT_1458d0800@f4m_1402f0760@@3PEAV?$EntryDB@UDBTraits@BSTextureDB@f4m_1402f0760@@@BSResource@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@XZ@4PEAV34@EA",
+"?Push@?$EntryQueue@V?$Entry@V?$NiPointer@VNiTexture@f4m_1402f0760@@@f4m_1402f0760@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@f4m_1402f0760@@V?$EntryDB@UDBTraits@BSTextureDB@f4m_1402f0760@@@BSResource@3@@BSResource@2@@BSResource@f4m_1402f0760@@@BSResource@f4m_1402f0760@@QEAAXPEAV?$Entry@V?$NiPointer@VNiTexture@f4m_1402f0760@@@f4m_1402f0760@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@f4m_1402f0760@@V?$EntryDB@UDBTraits@BSTextureDB@f4m_1402f0760@@@BSResource@3@@BSResource@2@@23@@Z": "?Push@?$EntryQueue@V?$Entry@V?$NiPointer@VNiTexture@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@BSResource@@@BSResource@@@BSResource@@QEAAXPEAV?$Entry@V?$NiPointer@VNiTexture@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@BSResource@@@2@@Z",
+"?ReleaseEntryAction@EntryDBBaseUtil@BSResource@f4m_1402f0760@@SA_NPEAUEntryBase@23@@Z": "?ReleaseEntryAction@EntryDBBaseUtil@BSResource@@SA_NPEAUEntryBase@2@@Z",
+"?ms_uiObjects@NiRefObject@@2IA": "?ms_uiObjects@NiRefObject@@0IA"
+},
+"4": {
 "?BGSLensFlareSpriteData_LoadFrom@f4m_1402f05f0@@YAPEAXPEAX0@Z": "?LoadFrom@BGSLensFlareSpriteData@@QEAAXAEBVScrapStreamer@BSStreamer@@@Z",
 "?BGSLensFlareSprite_Load@f4m_1402f0520@@YAEPEAUObject@1@_K@Z": "?Load@BGSLensFlareSprite@@QEAA_NPEAVTESFile@@@Z",
 "?BGSLensFlareSprite_StartTextureLoad@f4m_1402f04f0@@YAXPEAUObject@1@@Z": "?StartTextureLoad@BGSLensFlareSprite@@UEAAXXZ",
@@ -34,20 +49,5 @@
 "?TESTexture_ctor@f4m_1402f04c0@@YAXPEAX@Z": "??0TESTexture@@QEAA@XZ",
 "?TESTexture_dtor@Inner_1402f0740@f4m_1402f0740@@QEAAXXZ": "??1TESTexture@@UEAA@XZ",
 "?TESTexture_dtor@f4m_1402f07f0@@YAXPEAX@Z": "??1TESTexture@@UEAA@XZ"
-},
-"2": {
-"??0BSFixedString@f4m_1402f06b0@@QEAA@XZ": "??0BSFixedString@@QEAA@XZ",
-"??0BSLensFlareSpriteRenderData@f4m_1402f06b0@@QEAA@XZ": "??0BSLensFlareSpriteRenderData@@QEAA@XZ",
-"??_7BSLensFlareSpriteRenderData@f4m_1402f06b0@@6B@": "??_7BSLensFlareSpriteRenderData@@6B@",
-"??_7NiRefObject@f4m_1402f06b0@@6B@": "??_7NiRefObject@@6B@",
-"?NiRefObject_ms_uiObjects@f4m_1402f06b0@@3JA": "?ms_uiObjects@NiRefObject@@0IA"
-},
-"3": {
-"??1BSFixedString@f4m_1402f0760@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
-"??1BSLensFlareSpriteRenderData@f4m_1402f0760@@UEAA@XZ": "??1BSLensFlareSpriteRenderData@@UEAA@XZ",
-"?DAT_1458d0800@f4m_1402f0760@@3PEAV?$EntryDB@UDBTraits@BSTextureDB@f4m_1402f0760@@@BSResource@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@XZ@4PEAV34@EA",
-"?Push@?$EntryQueue@V?$Entry@V?$NiPointer@VNiTexture@f4m_1402f0760@@@f4m_1402f0760@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@f4m_1402f0760@@V?$EntryDB@UDBTraits@BSTextureDB@f4m_1402f0760@@@BSResource@3@@BSResource@2@@BSResource@f4m_1402f0760@@@BSResource@f4m_1402f0760@@QEAAXPEAV?$Entry@V?$NiPointer@VNiTexture@f4m_1402f0760@@@f4m_1402f0760@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@f4m_1402f0760@@V?$EntryDB@UDBTraits@BSTextureDB@f4m_1402f0760@@@BSResource@3@@BSResource@2@@23@@Z": "?Push@?$EntryQueue@V?$Entry@V?$NiPointer@VNiTexture@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@BSResource@@@BSResource@@@BSResource@@QEAAXPEAV?$Entry@V?$NiPointer@VNiTexture@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@BSResource@@@2@@Z",
-"?ReleaseEntryAction@EntryDBBaseUtil@BSResource@f4m_1402f0760@@SA_NPEAUEntryBase@23@@Z": "?ReleaseEntryAction@EntryDBBaseUtil@BSResource@@SA_NPEAUEntryBase@2@@Z",
-"?ms_uiObjects@NiRefObject@@2IA": "?ms_uiObjects@NiRefObject@@0IA"
 }
 }

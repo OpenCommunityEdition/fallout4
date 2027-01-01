@@ -1,5 +1,19 @@
 {
-"1": {
+"2": {
+"?LoadFormChunks@f4m_1407f1e10@@YA_NPEAUChunkedForm@1@PEAVTESFile@1@@Z": "?Load@BGSStoryManagerNodeBase@@UEAA_NPEAVTESFile@@@Z",
+"?NextChunk@TESFile@f4m_1407f1e10@@QEAA_NXZ": "?NextChunk@TESFile@@QEAA_NXZ",
+"?etMemContextS@f4m_1407f1e10@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
+"MemoryManager_AutoScrapBuffer_ctor": "??0AutoScrapBuffer@MemoryManager@@QEAA@_K0@Z",
+"MemoryManager_AutoScrapBuffer_dtor": "??1AutoScrapBuffer@MemoryManager@@QEAA@XZ",
+"TESCondition_LoadCompact": "?LoadCompact@TESCondition@@QEAAXPEAVTESFile@@@Z",
+"TESFile_GetChunkData": "?GetChunkData@TESFile@@QEAA_NPEAXI@Z",
+"TESFile_GetTESChunk": "?GetTESChunk@TESFile@@QEAA?AW4CHUNK_ID@@XZ",
+"TESForm_LoadForm": "?LoadForm@TESForm@@QEAAXPEAVTESFile@@@Z",
+"TESForm_LoadSoundTagComponent": "?LoadSoundTagComponent@TESForm@@QEAAXPEAVTESFile@@@Z",
+"TESForm_LoadVMData": "?LoadVMData@TESForm@@QEBAXPEAVTESFile@@@Z",
+"Template_Items_Load": "?Load@Items@Template@BGSMod@@QEAAXPEAVTESFile@@@Z"
+},
+"3": {
 "?BGSStoryManagerBranchNode_AddChild@f4m_1407f20b0@@YAXPEAUBGSStoryManagerBranchNode@1@PEAUBGSStoryManagerNodeBase@1@H_N@Z": "?AddChild@BGSStoryManagerBranchNode@@QEAAXPEAVBGSStoryManagerNodeBase@@H_N@Z",
 "?BGSStoryManagerBranchNode_RemoveChild@BGSStoryManagerBranchNode@f4m_1407f1db0@@QEAAXPEAVBGSStoryManagerNodeBase@2@I@Z": "?RemoveChild@BGSStoryManagerBranchNode@@QEAA_NPEAVBGSStoryManagerNodeBase@@_N@Z",
 "?BGSStoryManagerNodeBase_ClearData@BGSStoryManagerNodeBase@f4m_1407f1db0@@QEAAXXZ": "?ClearData@BGSStoryManagerNodeBase@@UEAAXXZ",
@@ -28,19 +42,5 @@
 "?lambda_922721bf@f4m_1407f22f0@@YA_NAEBQEAX@Z": "<lambda_922721bf4de4c7c67ed29c02cd76f6c0>::<helper_func_cdecl>",
 "?lambda_922721bf_op_call@f4m_1407f22d0@@YA_NPEAXPEAPEAX@Z": "<lambda_922721bf4de4c7c67ed29c02cd76f6c0>::operator()",
 "TESForm_GetFile": "?GetFile@TESForm@@QEBAPEAVTESFile@@H@Z"
-},
-"2": {
-"?LoadFormChunks@f4m_1407f1e10@@YA_NPEAUChunkedForm@1@PEAVTESFile@1@@Z": "?Load@BGSStoryManagerNodeBase@@UEAA_NPEAVTESFile@@@Z",
-"?NextChunk@TESFile@f4m_1407f1e10@@QEAA_NXZ": "?NextChunk@TESFile@@QEAA_NXZ",
-"?etMemContextS@f4m_1407f1e10@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"MemoryManager_AutoScrapBuffer_ctor": "??0AutoScrapBuffer@MemoryManager@@QEAA@_K0@Z",
-"MemoryManager_AutoScrapBuffer_dtor": "??1AutoScrapBuffer@MemoryManager@@QEAA@XZ",
-"TESCondition_LoadCompact": "?LoadCompact@TESCondition@@QEAAXPEAVTESFile@@@Z",
-"TESFile_GetChunkData": "?GetChunkData@TESFile@@QEAA_NPEAXI@Z",
-"TESFile_GetTESChunk": "?GetTESChunk@TESFile@@QEAA?AW4CHUNK_ID@@XZ",
-"TESForm_LoadForm": "?LoadForm@TESForm@@QEAAXPEAVTESFile@@@Z",
-"TESForm_LoadSoundTagComponent": "?LoadSoundTagComponent@TESForm@@QEAAXPEAVTESFile@@@Z",
-"TESForm_LoadVMData": "?LoadVMData@TESForm@@QEBAXPEAVTESFile@@@Z",
-"Template_Items_Load": "?Load@Items@Template@BGSMod@@QEAAXPEAVTESFile@@@Z"
 }
 }

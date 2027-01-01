@@ -81,27 +81,3 @@ int InitMovementHandlerAgentSprintActionTriggerCreator_142aaefe0() {
     return atexit(destroy_autoRegisterMovementHandlerAgentSprintActionTrigger);
 }
 }   // namespace f4m_142aaefe0
-
-// @f4 0x142be52e0
-// `dynamic atexit destructor for 'fSprintAccelerationMultSC''
-namespace f4m_142be52f0 {
-// src: PC_PDB_2019 0x142aaf180: fSprintAccelerationMultSC. One definition, two functions: its dynamic initializer 0x142aaf180 and its atexit
-// destructor 0x142be52f0.
-SettingT<INISettingCollection> fSprintAccelerationMultSC("fSprintAccelerationMult:Pathfinding", 10.0f);
-}   // namespace f4m_142be52f0
-
-// @f4 0x142be5320
-// `dynamic atexit destructor for 'fSprintAngleToPathThresholdSC''
-namespace f4m_142be5330 {
-// src: PC_PDB_2019 0x142aaf1f0: fSprintAngleToPathThresholdSC. One definition, two functions: its dynamic initializer 0x142aaf1f0 and its atexit
-// destructor 0x142be5330.
-SettingT<INISettingCollection> fSprintAngleToPathThresholdSC("fSprintAngleToPathThreshold:Pathfinding", 5.0f);
-}   // namespace f4m_142be5330
-
-// @f4 0x142be5360
-// `dynamic atexit destructor for 'fSprintDistToPathThresholdRadiusMultSC''
-namespace f4m_142be5370 {
-// src: PC_PDB_2019 0x142aaf260: fSprintDistToPathThresholdRadiusMultSC. One definition, two functions: its dynamic initializer 0x142aaf260 and its atexit
-// destructor 0x142be5370.
-SettingT<INISettingCollection> fSprintDistToPathThresholdRadiusMultSC("fSprintDistToPathThresholdRadiusMult:Pathfinding", 0.5f);
-}   // namespace f4m_142be5370

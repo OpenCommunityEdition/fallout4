@@ -1,5 +1,10 @@
 {
-"1": {
+"2": {
+"?GetMouseButtonDownEntity@MouseState@GFx@Scaleform@f4m_14220b340@@QEBA?AV?$Ptr@VInteractiveObject@GFx@Scaleform@f4m_14220b340@@@34@I@Z": "?GetMouseButtonDownEntity@MouseState@GFx@Scaleform@@QEBA?AV?$Ptr@VInteractiveObject@GFx@Scaleform@@@3@I@Z",
+"?Release@RefCountNTSImpl@Scaleform@f4m_14220b340@@QEBAXXZ": "?Release@RefCountNTSImpl@Scaleform@@QEBAXXZ",
+"?Scaleform_Memory_pGlobalHeap@f4m_14220b340@@3PEAVMemoryHeap@Scaleform@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA"
+},
+"3": {
 "?AddEmptyQueueEntry@InputEventsQueue@GFx@Scaleform@f4m_14220ac90@@IEAAPEAVInputEventsQueueEntry@234@XZ": "?AddEmptyQueueEntry@InputEventsQueue@GFx@Scaleform@@IEAAPEAVInputEventsQueueEntry@23@XZ",
 "?AddStatusEvent@InputEventsQueue@GFx@Scaleform@f4m_14220afe0@@QEAAXPEAVString@34@000@Z": "?AddStatusEvent@InputEventsQueue@GFx@Scaleform@@QEAAXPEAVString@3@000@Z",
 "?ConvertKeyCodeToAscii@EventId@GFx@Scaleform@f4m_14220b080@@QEBAEXZ": "?ConvertKeyCodeToAscii@EventId@GFx@Scaleform@@QEBAEXZ",
@@ -29,21 +34,8 @@
 "?GFx_MouseState_ctor@f4m_14220ac40@@YAPEAUObject_14220ac40@1@PEAU21@@Z": "??0MouseState@GFx@Scaleform@@QEAA@XZ",
 "?GetEntry@InputEventsQueue@GFx@Scaleform@f4m_14220b260@@QEAAPEBVInputEventsQueueEntry@234@XZ": "?GetEntry@InputEventsQueue@GFx@Scaleform@@QEAAPEBVInputEventsQueueEntry@23@XZ",
 "?Render_Matrix3x4_Identity@f4m_142b1b100@@3UNiMatrix3@1@A": "?Identity@?$Matrix3x4@M@Render@Scaleform@@2V123@A",
-"?Reserve@?$ArrayDataBase@V?$WeakPtr@VInteractiveObject@GFx@Scaleform@f4m_14220b480@@@Scaleform@f4m_14220b480@@U?$AllocatorLH@V?$WeakPtr@VInteractiveObject@GFx@Scaleform@f4m_14220b480@@@Scaleform@f4m_14220b480@@$01@23@UArrayDefaultPolicy@23@@Scaleform@f4m_14220b480@@QEAAXPEBX_K@Z": "?Reserve@?$ArrayDataBase@V?$WeakPtr@VInteractiveObject@GFx@Scaleform@@@Scaleform@@U?$AllocatorLH@V?$WeakPtr@VInteractiveObject@GFx@Scaleform@@@Scaleform@@$01@2@UArrayDefaultPolicy@2@@Scaleform@@QEAAXPEBX_K@Z",
-"?Reserve@?$ArrayDataBase@V?$WeakPtr@VInteractiveObject@GFx@Scaleform@f4m_14220b600@@@Scaleform@f4m_14220b600@@U?$AllocatorLH@V?$WeakPtr@VInteractiveObject@GFx@Scaleform@f4m_14220b600@@@Scaleform@f4m_14220b600@@$01@23@UArrayDefaultPolicy@23@@Scaleform@f4m_14220b600@@QEAAXPEBX_K@Z": "?Reserve@?$ArrayDataBase@V?$WeakPtr@VInteractiveObject@GFx@Scaleform@@@Scaleform@@U?$AllocatorLH@V?$WeakPtr@VInteractiveObject@GFx@Scaleform@@@Scaleform@@$01@2@UArrayDefaultPolicy@2@@Scaleform@@QEAAXPEBX_K@Z",
-"?Resize@?$ArrayBase@U?$ArrayData@V?$WeakPtr@VInteractiveObject@GFx@Scaleform@f4m_14220b540@@@Scaleform@f4m_14220b540@@U?$AllocatorLH@V?$WeakPtr@VInteractiveObject@GFx@Scaleform@f4m_14220b540@@@Scaleform@f4m_14220b540@@$01@23@UArrayDefaultPolicy@23@@Scaleform@f4m_14220b540@@@Scaleform@f4m_14220b540@@QEAAX_K@Z": "?Resize@?$ArrayBase@U?$ArrayData@V?$WeakPtr@VInteractiveObject@GFx@Scaleform@@@Scaleform@@U?$AllocatorLH@V?$WeakPtr@VInteractiveObject@GFx@Scaleform@@@Scaleform@@$01@2@UArrayDefaultPolicy@2@@Scaleform@@@Scaleform@@QEAAX_K@Z",
-"?ResizeNoConstruct@?$ArrayDataBase@V?$WeakPtr@VInteractiveObject@GFx@Scaleform@f4m_14220b540@@@Scaleform@f4m_14220b540@@U?$AllocatorLH@V?$WeakPtr@VInteractiveObject@GFx@Scaleform@f4m_14220b540@@@Scaleform@f4m_14220b540@@$01@23@UArrayDefaultPolicy@23@@Scaleform@f4m_14220b540@@QEAAXPEBX_K@Z": "?ResizeNoConstruct@?$ArrayDataBase@V?$WeakPtr@VInteractiveObject@GFx@Scaleform@@@Scaleform@@U?$AllocatorLH@V?$WeakPtr@VInteractiveObject@GFx@Scaleform@@@Scaleform@@$01@2@UArrayDefaultPolicy@2@@Scaleform@@QEAAXPEBX_K@Z",
-"?ResizeNoConstruct@?$ArrayDataBase@V?$WeakPtr@VInteractiveObject@GFx@Scaleform@f4m_14220b600@@@Scaleform@f4m_14220b600@@U?$AllocatorLH@V?$WeakPtr@VInteractiveObject@GFx@Scaleform@f4m_14220b600@@@Scaleform@f4m_14220b600@@$01@23@UArrayDefaultPolicy@23@@Scaleform@f4m_14220b600@@QEAAXPEBX_K@Z": "?ResizeNoConstruct@?$ArrayDataBase@V?$WeakPtr@VInteractiveObject@GFx@Scaleform@@@Scaleform@@U?$AllocatorLH@V?$WeakPtr@VInteractiveObject@GFx@Scaleform@@@Scaleform@@$01@2@UArrayDefaultPolicy@2@@Scaleform@@QEAAXPEBX_K@Z",
 "?ResizeNoConstruct@?$ArrayDataBase@V?$WeakPtr@VInteractiveObject@GFx@Scaleform@f4m_14220b6c0@@@Scaleform@f4m_14220b6c0@@U?$AllocatorLH@V?$WeakPtr@VInteractiveObject@GFx@Scaleform@f4m_14220b6c0@@@Scaleform@f4m_14220b6c0@@$01@23@UArrayDefaultPolicy@23@@Scaleform@f4m_14220b6c0@@QEAAXPEBX_K@Z": "?ResizeNoConstruct@?$ArrayDataBase@V?$WeakPtr@VInteractiveObject@GFx@Scaleform@@@Scaleform@@U?$AllocatorLH@V?$WeakPtr@VInteractiveObject@GFx@Scaleform@@@Scaleform@@$01@2@UArrayDefaultPolicy@2@@Scaleform@@QEAAXPEBX_K@Z",
-"?Scaleform_ArrayBase_op_at@InteractiveObjectWeakArray@Scaleform@f4m_14220ac80@@QEAAAEAV?$WeakPtr@VInteractiveObject@GFx@Scaleform@f4m_14220ac80@@@23@_K@Z": "??A?$ArrayBase@U?$ArrayData@V?$WeakPtr@VInteractiveObject@GFx@Scaleform@@@Scaleform@@U?$AllocatorLH@V?$WeakPtr@VInteractiveObject@GFx@Scaleform@@@Scaleform@@$01@2@UArrayDefaultPolicy@2@@Scaleform@@@Scaleform@@QEAAAEAV?$WeakPtr@VInteractiveObject@GFx@Scaleform@@@1@_K@Z",
-"?Scaleform_ArrayDataBase_GetCapacity@f4m_14220b250@@YA_KPEAUFUN_14231e9c0_Object@1@@Z": "?GetCapacity@?$ArrayDataBase@V?$WeakPtr@VInteractiveObject@GFx@Scaleform@@@Scaleform@@U?$AllocatorLH@V?$WeakPtr@VInteractiveObject@GFx@Scaleform@@@Scaleform@@$01@2@UArrayDefaultPolicy@2@@Scaleform@@QEBA_KXZ",
-"?Scaleform_ArrayDataBase_ResizeNoConstruct@f4m_14220b5a0@@YAXPEAUObject@1@0_K@Z": "?ResizeNoConstruct@?$ArrayDataBase@V?$WeakPtr@VInteractiveObject@GFx@Scaleform@@@Scaleform@@U?$AllocatorLH@V?$WeakPtr@VInteractiveObject@GFx@Scaleform@@@Scaleform@@$01@2@UArrayDefaultPolicy@2@@Scaleform@@QEAAXPEBX_K@Z",
-"?Scaleform_ArrayData_Resize@f4m_14220b5a0@@YAXPEAUObject@1@_K@Z": "?Resize@?$ArrayData@V?$WeakPtr@VInteractiveObject@GFx@Scaleform@@@Scaleform@@U?$AllocatorLH@V?$WeakPtr@VInteractiveObject@GFx@Scaleform@@@Scaleform@@$01@2@UArrayDefaultPolicy@2@@Scaleform@@QEAAX_K@Z",
-"?Scaleform_ConstructorMov_Destruct@f4m_14220b220@@YAXPEAUWeakPtrTo@1@@Z": "?Destruct@?$ConstructorMov@V?$WeakPtr@VInteractiveObject@GFx@Scaleform@@@Scaleform@@@Scaleform@@SAXPEAV?$WeakPtr@VInteractiveObject@GFx@Scaleform@@@2@@Z",
 "?Scaleform_Memory_pGlobalHeap@Memory@Scaleform@f4m_14220b6c0@@2PEAVMemoryHeap@23@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"?Scaleform_Memory_pGlobalHeap@Scaleform@f4m_14220b600@@3PEAVMemoryHeap@12@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"?Scaleform_Memory_pGlobalHeap@f4m_14220b220@@3PEAVRefCountManager@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"?Scaleform_Memory_pGlobalHeap@f4m_14220b480@@3PEAVMemoryHeap@Scaleform@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?SetMouseButtonDownEntity@MouseState@GFx@Scaleform@f4m_14220b6c0@@QEAAXIPEAVInteractiveObject@234@@Z": "?SetMouseButtonDownEntity@MouseState@GFx@Scaleform@@QEAAXIPEAVInteractiveObject@23@@Z",
 "?UpdateState@MouseState@GFx@Scaleform@f4m_14220b7b0@@QEAAXAEBVInputEventsQueueEntry@234@@Z": "?UpdateState@MouseState@GFx@Scaleform@@QEAAXAEBVInputEventsQueueEntry@23@@Z",
 "?ascii1@GFx@Scaleform@f4m_14220b080@@3QBEB": "ascii1",
@@ -53,10 +45,5 @@
 "?fn_14220b0f0@f4m_14220b0f0@@YAHPEBUEventId_14220b0f0@1@@Z": "?ConvertToButtonKeyCode@EventId@GFx@Scaleform@@QEBAHXZ",
 "?init_Identity@f4m_142b1b100@@YAXXZ": "`dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''",
 "__ImageBase": "_sub_140000000"
-},
-"2": {
-"?GetMouseButtonDownEntity@MouseState@GFx@Scaleform@f4m_14220b340@@QEBA?AV?$Ptr@VInteractiveObject@GFx@Scaleform@f4m_14220b340@@@34@I@Z": "?GetMouseButtonDownEntity@MouseState@GFx@Scaleform@@QEBA?AV?$Ptr@VInteractiveObject@GFx@Scaleform@@@3@I@Z",
-"?Release@RefCountNTSImpl@Scaleform@f4m_14220b340@@QEBAXXZ": "?Release@RefCountNTSImpl@Scaleform@@QEBAXXZ",
-"?Scaleform_Memory_pGlobalHeap@f4m_14220b340@@3PEAVMemoryHeap@Scaleform@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA"
 }
 }

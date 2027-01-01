@@ -1,5 +1,9 @@
 {
-"1": {
+"2": {
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?Internal_VirtualMachine_ctor@BSScript@@YAPEAVVirtualMachine@Internal@1@PEAXAEAVErrorLogger@1@AEAUIMemoryPagePolicy@1@AEAUIObjectHandlePolicy@1@AEAVObjectBindPolicy@1@AEAVIClientVM@1@AEAVIStackCallbackSaveInterface@1@PEAVIProfilePolicy@1@AEAVISavePatcherInterface@1@@Z": "??0VirtualMachine@Internal@BSScript@@QEAA@AEAVErrorLogger@2@AEAUIMemoryPagePolicy@2@AEAUIObjectHandlePolicy@2@AEAVObjectBindPolicy@2@AEAVIClientVM@2@AEAVIStackCallbackSaveInterface@2@PEAVIProfilePolicy@2@AEAVISavePatcherInterface@2@@Z"
+},
+"3": {
 "?BSFixedString_ctor@f4m_142b479f0@@YAXPEAVBSFixedString@1@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
 "?BSFixedString_ctor@f4m_142b47a20@@YAXPEAX0@Z": "??0BSFixedString@@QEAA@PEBD@Z",
 "?BSFixedString_ctor@f4m_142b47a50@@YAXPEAVBSFixedString@1@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
@@ -71,9 +75,5 @@
 "DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
-},
-"2": {
-"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?Internal_VirtualMachine_ctor@BSScript@@YAPEAVVirtualMachine@Internal@1@PEAXAEAVErrorLogger@1@AEAUIMemoryPagePolicy@1@AEAUIObjectHandlePolicy@1@AEAVObjectBindPolicy@1@AEAVIClientVM@1@AEAVIStackCallbackSaveInterface@1@PEAVIProfilePolicy@1@AEAVISavePatcherInterface@1@@Z": "??0VirtualMachine@Internal@BSScript@@QEAA@AEAVErrorLogger@2@AEAUIMemoryPagePolicy@2@AEAUIObjectHandlePolicy@2@AEAVObjectBindPolicy@2@AEAVIClientVM@2@AEAVIStackCallbackSaveInterface@2@PEAVIProfilePolicy@2@AEAVISavePatcherInterface@2@@Z"
 }
 }

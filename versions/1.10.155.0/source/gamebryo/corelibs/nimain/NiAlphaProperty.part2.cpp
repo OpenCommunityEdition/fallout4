@@ -1,0 +1,492 @@
+#include "f4_common.h"
+#include "BSFixedString.h"
+#include <stdint.h>
+#include "MemoryManager.h"
+#include <string.h>
+#include <new>
+#include <intrin.h>
+#include "NiPoint3.h"
+#include <windows.h>
+#include "BSTArray.h"
+#include "BSSpinLock.h"
+#include "Setting.h"
+
+// @f4 0x141baaf80
+// NiAlphaProperty::CreateClone   nialphaproperty.cpp:29
+namespace f4m_141baaf90 {
+struct MemoryManager;
+struct CloneContext;
+
+extern MemoryManager DAT_1438cc980;
+extern int32_t DAT_1438cce00;
+
+
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void* MemoryManager_Allocate(MemoryManager* manager, uint32_t size, uint32_t alignment, bool aligned);
+
+class SceneProperty;
+void NiObjectNET_ctor(SceneProperty* property) throw();
+
+class __declspec(novtable) SceneProperty
+{
+public:
+    SceneProperty() throw() { NiObjectNET_ctor(this); }
+    virtual ~SceneProperty() throw() {}
+    uint32_t referenceCount;
+    const char* name;
+    void* controllers;
+    void* extraData;
+};
+
+struct NiAlphaProperty : SceneProperty
+{
+    struct BlendFlags
+    {
+        uint16_t bits;
+        BlendFlags() : bits(0xec) {}
+    } blendFlags;
+    uint8_t alphaThreshold;
+
+    NiAlphaProperty() throw()
+    {
+        alphaThreshold = 0;
+    }
+
+    NiAlphaProperty* NiAlphaProperty_CreateClone(CloneContext* context) const;
+};
+
+void NiProperty_CopyMembers(const SceneProperty* property, SceneProperty* copy, CloneContext* context);
+
+inline void* AllocateProperty(uint32_t size)
+{
+    if (DAT_1438cce00 != 2)
+        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+    return MemoryManager_Allocate(&DAT_1438cc980, size, 0, false);
+}
+
+NiAlphaProperty* NiAlphaProperty::NiAlphaProperty_CreateClone(CloneContext* context) const
+{
+    NiAlphaProperty* copy = new (AllocateProperty(sizeof(NiAlphaProperty))) NiAlphaProperty;
+    NiProperty_CopyMembers(this, copy, context);
+    copy->blendFlags.bits = blendFlags.bits;
+    copy->alphaThreshold = alphaThreshold;
+    return copy;
+}
+}   // namespace f4m_141baaf90
+
+// @f4 0x141bab030
+// NiAlphaProperty::CopyMembers   nialphaproperty.cpp:40
+namespace f4m_141bab040 {
+struct Object;
+struct Arg1;
+
+struct Object
+{
+	char pad00[0x28];
+	unsigned short u28;
+	unsigned char u2a;
+};
+
+struct Arg1
+{
+	char pad00[0x28];
+	unsigned short u28;
+	unsigned char u2a;
+};
+
+void NiProperty_CopyMembers();
+
+void NiAlphaProperty_CopyMembers(Object* apThis, Arg1* apArg1)
+{
+	NiProperty_CopyMembers();
+	apArg1->u28 = (unsigned short)apThis->u28;
+	unsigned char v0 = apThis->u2a;
+	apArg1->u2a = (unsigned char)v0;
+}
+}   // namespace f4m_141bab040
+
+// @f4 0x141bab070
+// NiAlphaProperty::LoadBinary   nialphaproperty.cpp:53
+namespace f4m_141bab080 {
+// src: RTTI (.?AVNiAlphaProperty@@); fields from this function, flag layout from the modding community (Gamebryo)
+class NiAlphaProperty {
+public:
+    virtual ~NiAlphaProperty();
+
+    bool GetAlphaBlending() const { return (flags & 0x0001) != 0; }
+    uint16_t GetSrcBlendMode() const { return (flags & 0x001e) >> 1; }
+    uint16_t GetDestBlendMode() const { return (flags & 0x01e0) >> 5; }
+    bool GetAlphaTesting() const { return (flags & 0x0200) != 0; }
+    uint16_t GetTestMode() const { return (flags & 0x1c00) >> 10; }
+    bool GetNoSorter() const { return (flags & 0x2000) != 0; }
+
+    void* unk08;
+    void* unk10;
+    void* unk18;
+    void* unk20;
+    uint16_t flags;       // 28
+    uint8_t testRef;      // 2A
+};
+
+// src: modding community (NiBinaryStream: Read is slot 5 and returns the bytes read; the count read so far at +8)
+class AlphaInputStream {
+public:
+    virtual void Slot00();
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual void Slot04();
+    virtual size_t Read(void* buffer, size_t bytes);  // slot 5
+
+    uint64_t bytesRead;  // 08
+};
+
+// src: modding community (NiStream: its input stream at +0x398)
+struct AlphaStream {
+    uint8_t unk000[0x398];
+    AlphaInputStream* input;  // 398
+};
+
+// src: modding community (NiStreamLoadBinary, inlined)
+template <class T>
+inline void LoadBinaryValue(AlphaStream& stream, T& value)
+{
+    AlphaInputStream* input = stream.input;
+    input->bytesRead += input->Read(&value, sizeof(T));
+}
+
+void NiProperty_LoadBinary(NiAlphaProperty* property, AlphaStream& stream);  // NiProperty::LoadBinary
+
+// src: modding community (NiObject::LoadBinary, slot 27, overridden by NiAlphaProperty) and RTTI. Loads the base
+// property, then the flags and the alpha test reference.
+void LoadBinary(NiAlphaProperty* property, AlphaStream& stream)
+{
+    NiProperty_LoadBinary(property, stream);
+    LoadBinaryValue(stream, property->flags);
+    LoadBinaryValue(stream, property->testRef);
+}
+}   // namespace f4m_141bab080
+
+// @f4 0x141bab0e0
+// NiAlphaProperty::LinkObject   nialphaproperty.cpp:60
+namespace f4m_141bab0f0 {
+void NiProperty_LinkObject();
+
+void NiAlphaProperty_LinkObject(void)
+{
+    NiProperty_LinkObject();
+    return;
+}
+}   // namespace f4m_141bab0f0
+
+// @f4 0x141bab0f0
+// NiAlphaProperty::RegisterStreamables   nialphaproperty.cpp:65
+namespace f4m_141bab100 {
+void NiProperty_RegisterStreamables();
+
+void NiAlphaProperty_RegisterStreamables(void)
+{
+    NiProperty_RegisterStreamables();
+    return;
+}
+}   // namespace f4m_141bab100
+
+// @f4 0x141bab100
+// NiAlphaProperty::SaveBinary   nialphaproperty.cpp:70
+namespace f4m_141bab110 {
+class SaveStream
+{
+public:
+    virtual void Open();
+    virtual void Close();
+    virtual void Flush();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void Read();
+    virtual size_t Write(const void* source, size_t size);
+
+    size_t bytesWritten;
+
+    void WriteField(const void* source, size_t size)
+    {
+        bytesWritten += Write(source, size);
+    }
+};
+
+struct SaveContext
+{
+    uint8_t serializationState[0x3a0];
+    SaveStream* stream;
+};
+
+struct Record
+{
+    uint8_t baseRecord[0x28];
+    uint16_t flags;
+    uint8_t category;
+};
+
+void NiProperty_SaveBinary(Record* record, SaveContext* context);
+
+void NiAlphaProperty_SaveBinary(Record* record, SaveContext* context)
+{
+    NiProperty_SaveBinary(record, context);
+    context->stream->WriteField(&record->flags, sizeof(record->flags));
+    context->stream->WriteField(&record->category, sizeof(record->category));
+}
+}   // namespace f4m_141bab110
+
+// @f4 0x141bab170
+// NiAlphaProperty::IsEqual   nialphaproperty.cpp:79
+namespace f4m_141bab180 {
+// src: RTTI (.?AVNiAlphaProperty@@); fields from this function, flag layout from the modding community (Gamebryo)
+class NiAlphaProperty {
+public:
+    virtual ~NiAlphaProperty();
+
+    bool GetAlphaBlending() const { return (flags & 0x0001) != 0; }
+    uint16_t GetSrcBlendMode() const { return (flags & 0x001e) >> 1; }
+    uint16_t GetDestBlendMode() const { return (flags & 0x01e0) >> 5; }
+    bool GetAlphaTesting() const { return (flags & 0x0200) != 0; }
+    uint16_t GetTestMode() const { return (flags & 0x1c00) >> 10; }
+    bool GetNoSorter() const { return (flags & 0x2000) != 0; }
+
+    void* unk08;
+    void* unk10;
+    void* unk18;
+    void* unk20;
+    uint16_t flags;       // 28
+    uint8_t testRef;      // 2A
+};
+
+bool NiProperty_IsEqual(NiAlphaProperty* property, NiAlphaProperty* other);  // NiProperty::IsEqual
+
+// src: modding community (NiObject::IsEqual, slot 31, overridden by NiAlphaProperty) and RTTI. Equal when the property
+// base is equal and every alpha setting matches.
+bool IsEqual(NiAlphaProperty* property, NiAlphaProperty* other)
+{
+    if (!NiProperty_IsEqual(property, other)) {
+        return false;
+    }
+    if (property->GetAlphaBlending() != other->GetAlphaBlending() ||
+        property->GetSrcBlendMode() != other->GetSrcBlendMode() ||
+        property->GetDestBlendMode() != other->GetDestBlendMode() ||
+        property->GetAlphaTesting() != other->GetAlphaTesting() ||
+        property->GetTestMode() != other->GetTestMode() ||
+        property->testRef != other->testRef ||
+        property->GetNoSorter() != other->GetNoSorter()) {
+        return false;
+    }
+    return true;
+}
+}   // namespace f4m_141bab180
+
+// @f4 0x141bab220
+// NiAlphaProperty::CreateObject   nialphaproperty.cpp:50
+namespace f4m_141bab230 {
+// The per-thread flag that is briefly changed; it lives at offset 0x9c0 of the
+// module's thread-local block.  src: reasoned name
+extern "C" __declspec(thread) int32_t etMemContextS;
+
+// Memory-manager state and the block it hands out.  src: reasoned name
+extern "C" uint32_t DAT_1438cce00;
+extern "C" uint8_t DAT_1438cc980[];
+
+extern "C" void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
+extern "C" void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool flags);
+extern "C" void NiObjectNET_ctor(void* object);
+
+// The vtable of the object that is created.  src: RTTI (NiAlphaProperty)
+extern "C" char DAT_142c5e0f8[];
+
+// A NiObjectNET-derived render property.  src: RTTI (NiAlphaProperty)
+struct NiAlphaProperty
+{
+    void* m_pVtable;        // +0x00
+    uint8_t m_unknown08[0x20];
+    uint16_t m_usField28;   // +0x28
+    uint8_t m_ucField2a;    // +0x2a
+};
+
+// Saves the thread flag for the duration of the call.  src: reasoned name
+struct ThreadFlagGuard
+{
+    int32_t m_saved;
+};
+
+// Creates an alpha-blending property with the thread marked busy.  src: reasoned name
+NiAlphaProperty* NiAlphaProperty_CreateObject()
+{
+    ThreadFlagGuard guard;
+    guard.m_saved = etMemContextS;
+    etMemContextS = 0x3b;
+
+    if (DAT_1438cce00 != 2)
+        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
+
+    NiAlphaProperty* property = (NiAlphaProperty*)MemoryManager_Allocate(DAT_1438cc980, 0x30, 0, 0);
+    if (property)
+    {
+        NiObjectNET_ctor(property);
+        property->m_pVtable = DAT_142c5e0f8;
+        uint8_t* fields = (uint8_t*)property + 0x28;
+        *(uint16_t*)fields = 0xec;
+        fields[2] = 0;
+
+        etMemContextS = guard.m_saved;
+        return property;
+    }
+
+    etMemContextS = guard.m_saved;
+    return NULL;
+}
+}   // namespace f4m_141bab230
+
+// @f4 0x141bab2e0
+// NiAlphaProperty::_SDMInit   nialphaproperty.cpp:210
+namespace f4m_141bab2f0 {
+// src: PC_PDB_2019 0x141bab2f0 (declaration types; members are read and written at byte offsets)
+
+extern uint64_t NiAlphaProperty_ms_spDefault;
+extern uint8_t DAT_142c5e0f8[];
+extern uint8_t DAT_1438cc980[];
+extern uint8_t DAT_1438cce00[];
+uint8_t* MemoryManager_Allocate(uint8_t*, uint64_t, uint32_t, bool);
+void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
+void NiObjectNET_ctor(uint8_t*);
+
+void NiAlphaProperty_SDMInit()
+{
+    uint8_t* v0;
+    uint8_t* v1;
+    uint8_t* v2;
+    uint8_t* r0;
+    uint64_t t1;
+    int32_t r2;
+    if ((*(uint32_t*)DAT_1438cce00 != 2)) {
+        MemoryManager_UpdateInitState(DAT_1438cc980, DAT_1438cce00);
+    }
+    r0 = MemoryManager_Allocate(DAT_1438cc980, (uint64_t)(0 + 0x30), 0, false);
+    if (((uint64_t)r0 != (uint64_t)0)) {
+        NiObjectNET_ctor(r0);
+        *(uint64_t*)(r0) = (uint64_t)DAT_142c5e0f8;
+        *(uint16_t*)(r0 + 0x28) = (uint16_t)0xec;
+        ((uint8_t*)(r0 + 0x2a))[0] = (uint8_t)0x0;
+        v0 = r0;
+        v1 = (uint8_t*)0xec;
+    } else {
+        v0 = 0;
+        v1 = 0;
+    }
+    t1 = NiAlphaProperty_ms_spDefault;
+    if ((t1 != (uint64_t)v0)) {
+        if (((uint64_t)v0 != (uint64_t)0)) {
+            _InterlockedIncrement((long*)(v0 + 0x8));
+            v2 = v0;
+        } else {
+            v2 = 0;
+        }
+        NiAlphaProperty_ms_spDefault = (uint64_t)v2;
+        if ((t1 != (uint64_t)0)) {
+            r2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
+            if ((r2 == 0)) {
+                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t1) + 0x8))();
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    } else {
+        return;
+    }
+}
+}   // namespace f4m_141bab2f0
+
+// @f4 0x141bab390
+// NiAlphaProperty::_SDMShutdown   nialphaproperty.cpp:216
+namespace f4m_141bab3a0 {
+struct RefCounted
+{
+	virtual void* Dtor(unsigned int auiFlags);
+	virtual void DeleteThis();
+	long iRefCount;
+};
+
+extern RefCounted* NiAlphaProperty_ms_spDefault;
+
+void NiAlphaProperty_SDMShutdown()
+{
+	RefCounted* pObject = NiAlphaProperty_ms_spDefault;
+	if (pObject)
+	{
+		NiAlphaProperty_ms_spDefault = 0;
+		if (_InterlockedDecrement(&pObject->iRefCount) == 0)
+			pObject->DeleteThis();
+	}
+}
+}   // namespace f4m_141bab3a0
+
+// @f4 0x141bab3c0
+// CreateNS_NiAlphaProperty::Create   nialphaproperty.cpp:50
+namespace f4m_141bab3d0 {
+void NiAlphaProperty_CreateObject();
+
+void CreateNS_NiAlphaProperty_Create(void)
+{
+    NiAlphaProperty_CreateObject();
+    return;
+}
+}   // namespace f4m_141bab3d0
+
+// @f4 0x142aeefb0
+// `dynamic initializer for 'NiAlphaProperty::ms_RTTI''   nialphaproperty.cpp:20
+namespace f4m_142aeefc0 {
+// Run-time type information of a Gamebryo class: its name and the information of its base class.
+struct NiRTTI;
+
+NiRTTI* NiRTTI_ctor(NiRTTI* rtti, const char* name, const NiRTTI* baseRTTI);
+
+// NiAlphaProperty's type information (the object NiAlphaProperty::GetRTTI returns), and its base class's.
+extern NiRTTI NiAlphaProperty_ms_RTTI;
+extern NiRTTI NiProperty_ms_RTTI;
+
+// Static initializer of the NiAlphaProperty type information.
+void init_ms_RTTI()
+{
+    NiRTTI_ctor(&NiAlphaProperty_ms_RTTI, "NiAlphaProperty", &NiProperty_ms_RTTI);
+}
+}   // namespace f4m_142aeefc0
+
+// @f4 0x142aeefd0
+// `dynamic initializer for 'NiAlphaProperty::ms_spDefault''   nialphaproperty.cpp:22
+namespace f4m_142aeefe0 {
+void destroy_ms_spDefault();
+void atexit_f(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_ms_spDefault()
+{
+    atexit_f(destroy_ms_spDefault);
+}
+}   // namespace f4m_142aeefe0
+
+// @f4 0x142bfe050
+// `dynamic atexit destructor for 'NiAlphaProperty::ms_spDefault''
+namespace f4m_142bfe060 {
+struct RefObject_142bfe060
+{
+    virtual ~RefObject_142bfe060();
+    virtual void DeleteThis();
+    volatile long refs;
+};
+extern RefObject_142bfe060* NiAlphaProperty_ms_spDefault;
+
+void destroy_ms_spDefault()
+{
+    RefObject_142bfe060* object = NiAlphaProperty_ms_spDefault;
+    if (object && _InterlockedDecrement(&object->refs) == 0)
+        object->DeleteThis();
+}
+}   // namespace f4m_142bfe060

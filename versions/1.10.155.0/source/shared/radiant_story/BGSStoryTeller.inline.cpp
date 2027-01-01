@@ -1,0 +1,41 @@
+// The inline functions and templates of headers that the original's compiler wrote out for BGSStoryTeller.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) PeriodicUpdateTimer;
+class __declspec(dllexport) BGSRegisteredStoryEvent;
+
+#include "bscore/bsprecisiontimer.h"
+#include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
+#include "bscore/bstscattertable.h"
+#include "bscore/bstsingleton.h"
+#include "bscore/bsttuple.h"
+#include "shared/events/bgsstoryevent.h"
+#include "shared/events/bgsstoryeventmanager.h"
+#include "shared/radiant_story/bgsstoryteller.h"
+#include "shared/tesforms/character/testopicinfo.h"
+
+template bool operator==<unsigned int, unsigned int>(BSTTuple<unsigned int, unsigned int> const &, BSTTuple<unsigned int, unsigned int> const &);
+template void BSTArray<BGSStoryEvent, BSTArrayHeapAllocator>::ConstructItems<BGSStoryEvent const &>(unsigned int, unsigned int, BGSStoryEvent const &);
+template unsigned int Find<BSTTuple<unsigned int, unsigned int>, ArrayEqualFunctor<BSTTuple<unsigned int, unsigned int>, BSTTuple<unsigned int, unsigned int>>, BSTArrayHeapAllocator, BSTTuple<unsigned int, unsigned int>>(BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> const &, BSTTuple<unsigned int, unsigned int> const &, unsigned int, ArrayEqualFunctor<BSTTuple<unsigned int, unsigned int>, BSTTuple<unsigned int, unsigned int>> const &);
+template unsigned int Find<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator, BSTTuple<unsigned int, unsigned int>>(BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> const &, BSTTuple<unsigned int, unsigned int> const &);
+template BSTArray<TESTopicInfo *, BSTArrayHeapAllocator>::BSTArray<TESTopicInfo *, BSTArrayHeapAllocator>();
+template BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator>::BSTArray(unsigned int);
+template BSTSingletonSDM<BGSStoryTeller, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM<BGSStoryTeller, BSTSingletonSDMOpStaticBuffer>();
+template BSTSingletonSDMBase<BSTSDMTraits<BGSStoryTeller, BSTSingletonSDMOpStaticBuffer<BGSStoryTeller>>>::BSTSingletonSDMBase<BSTSDMTraits<BGSStoryTeller, BSTSingletonSDMOpStaticBuffer<BGSStoryTeller>>>();
+template BSTSingletonSDMOpStaticBuffer<BGSStoryTeller>::BSTSingletonSDMOpStaticBuffer<BGSStoryTeller>();
+template BSTArray<TESTopicInfo *, BSTArrayHeapAllocator>::~BSTArray<TESTopicInfo *, BSTArrayHeapAllocator>();
+template BSTSingletonSDM<BGSStoryTeller, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM<BGSStoryTeller, BSTSingletonSDMOpStaticBuffer>();
+template BSTSingletonSDMBase<BSTSDMTraits<BGSStoryTeller, BSTSingletonSDMOpStaticBuffer<BGSStoryTeller>>>::~BSTSingletonSDMBase<BSTSDMTraits<BGSStoryTeller, BSTSingletonSDMOpStaticBuffer<BGSStoryTeller>>>();
+template BSTSingletonSDMOpStaticBuffer<BGSStoryTeller>::~BSTSingletonSDMOpStaticBuffer<BGSStoryTeller>();
+template bool ArrayEqualFunctor<BSTTuple<unsigned int, unsigned int>, BSTTuple<unsigned int, unsigned int>>::operator()(BSTTuple<unsigned int, unsigned int> const &, BSTTuple<unsigned int, unsigned int> const &) const;
+template unsigned int BSTArray<BGSStoryEvent, BSTArrayHeapAllocator>::Add(BGSStoryEvent const &);
+template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage>>, 8>>::BeginImpl() const;
+template void BSTArray<TESTopicInfo *, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<TESTopicInfo *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage>>, 8>>::EndImpl() const;
+template TESTopicInfo *const & BSTArray<TESTopicInfo *, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
+template bool BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
+template void BSTArray<TESTopicInfo *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
+template void BSTArray<BGSStoryEvent, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
+template void BSTArray<TESTopicInfo *, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
+template void BSTArray<BGSStoryEvent, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);

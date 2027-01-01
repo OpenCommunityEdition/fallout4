@@ -7,27 +7,6 @@
 #include <assert.h>
 #include <string.h>
 
-// @f4 0x1414893b0
-// Json::PathArgument::PathArgument
-namespace f4m_1414893c0 {
-// src: PC_PDB_2019 0x1414893c0
-// src: jsoncpp 1.6.2 include/json/path.h (Json::PathArgument, implicit copy constructor)
-
-namespace Json {
-class PathArgument {
-public:
-  enum Kind { kindNone = 0, kindIndex, kindKey };
-  PathArgument(const PathArgument& other);
-private:
-  std::string key_;
-  unsigned int index_;
-  Kind kind_;
-};
-
-PathArgument::PathArgument(const PathArgument& other) : key_(other.key_), index_(other.index_), kind_(other.kind_) {}
-}
-}   // namespace f4m_1414893c0
-
 // @f4 0x141489400
 // Json::PathArgument::PathArgument   jsoncpp.cpp:3801
 namespace f4m_141489410 {
@@ -190,85 +169,6 @@ namespace Json
 	}
 }
 }   // namespace f4m_141489730
-
-// @f4 0x141489800
-// Json::OurReader::StructuredError::StructuredError
-namespace f4m_141489810 {
-struct TextString;
-// Replaces the text with count characters of another string starting at offset.
-void std_basic_string_assign_2(TextString* string, const TextString* source, size_t offset, size_t count);
-
-// A string laid out like the standard library's: a 16-byte buffer that holds short text in place, the length
-// and the capacity.
-struct TextString {
-    TextString(const TextString& other)
-    {
-        capacity = 15;
-        size = 0;
-        buffer[0] = 0;
-        std_basic_string_assign_2(this, &other, 0, static_cast<size_t>(-1));
-    }
-
-    char buffer[16];
-    size_t size;
-    size_t capacity;
-};
-
-// Two values with a name.
-struct NamedPair {
-    NamedPair(const NamedPair& other);
-
-    uint64_t first;
-    uint64_t second;
-    TextString name;
-};
-
-NamedPair::NamedPair(const NamedPair& other) : first(other.first), second(other.second), name(other.name)
-{
-}
-}   // namespace f4m_141489810
-
-// @f4 0x141489870
-// Json::Reader::StructuredError::StructuredError
-namespace f4m_141489880 {
-struct StandInString {
-    unsigned char data[16];
-    size_t length;
-    size_t capacity;
-
-    StandInString(const StandInString& from);
-};
-
-extern "C" void std_basic_string_assign_2(StandInString* self, const StandInString* from, size_t pos, size_t count);
-
-StandInString::StandInString(const StandInString& from)
-{
-    capacity = 15;
-    length = 0;
-    data[0] = 0;
-    std_basic_string_assign_2(this, &from, 0, (size_t)-1);
-}
-
-namespace Json {
-namespace Reader {
-
-struct StructuredError {
-    unsigned __int64 offset_start;
-    unsigned __int64 offset_limit;
-    StandInString message;
-
-    StructuredError(const StructuredError& from);
-};
-
-// src: PC_PDB_2019 0x141489880
-StructuredError::StructuredError(const StructuredError& from)
-    : offset_start(from.offset_start), offset_limit(from.offset_limit), message(from.message)
-{
-}
-
-} // namespace Reader
-} // namespace Json
-}   // namespace f4m_141489880
 
 // @f4 0x1414899b0
 // Json::StyledWriter::StyledWriter   jsoncpp.cpp:4300
@@ -768,63 +668,3 @@ DispatchObject141489f60* Json_Writer_ctor(DispatchObject141489f60* self)
     return self;
 }
 }   // namespace f4m_141489f60
-
-// @f4 0x141489f60
-// std::_Container_proxy::_Container_proxy   xutility:67
-namespace f4m_141489f70 {
-struct TwoPointers {
-    void* first;
-    void* second;
-};
-
-TwoPointers* std_Container_proxy_ctor(TwoPointers* ptr)
-{
-    ptr->first = nullptr;
-    ptr->second = nullptr;
-    return ptr;
-}
-}   // namespace f4m_141489f70
-
-// @f4 0x141489f70
-// std::_Iterator_base12::_Iterator_base12   xutility:118
-namespace f4m_141489f80 {
-extern "C" void* DAT_142c17858;
-extern "C" void* DAT_142c17860;
-
-struct Cls_141489f80 {
-    void* first;
-    void* second;
-};
-
-extern "C" Cls_141489f80* std_Iterator_base12_ctor(Cls_141489f80* self, void** src)
-{
-    self->first = nullptr;
-    self->second = nullptr;
-    void* p = *src;
-    if (p != nullptr) {
-        void* q = *static_cast<void**>(p);
-        if (q == nullptr) {
-            char lockit[8];
-            reinterpret_cast<void(__fastcall*)(void*, int)>(DAT_142c17858)(lockit, 3);
-            reinterpret_cast<void(__fastcall*)(void*)>(DAT_142c17860)(lockit);
-            return self;
-        }
-        self->first = *static_cast<void**>(q);
-    }
-    return self;
-}
-}   // namespace f4m_141489f80
-
-// @f4 0x141489fe0
-// std::_Deque_alloc<0,std::_Deque_base_types<Json::OurReader::ErrorInfo,std::allocator<Json::OurReader::ErrorInfo> > >::~_Deque_alloc<0,std::_Deque_base_types<Json::OurReader::ErrorInfo,std::allocator<J   deque:883
-namespace f4m_141489ff0 {
-extern "C" {
-    void op_delete(void* param);
-}
-
-void std_Deque_alloc_dtor(void** param) {
-    void* ptr = param[0];
-    op_delete(ptr);
-    param[0] = nullptr;
-}
-}   // namespace f4m_141489ff0

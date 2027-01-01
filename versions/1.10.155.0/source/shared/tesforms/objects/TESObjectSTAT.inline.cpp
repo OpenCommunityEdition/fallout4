@@ -1,0 +1,21 @@
+// The inline functions and templates of headers that the original's compiler wrote out for TESObjectSTAT.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) TESObjectSTAT;
+class __declspec(dllexport) BSLeafAnimNode;
+
+#include "bsshader/bsleafanimnode.h"
+#include "shared/formcomponents/tesform.h"
+#include "shared/formcomponents/tesformdef.h"
+#include "shared/tesforms/objects/tesobjectdef.h"
+#include "shared/tesforms/objects/tesobjectstat.h"
+
+template ConcreteFormFactory<TESObjectSTAT, 36>::ConcreteFormFactory(char const *);
+template ConcreteObjectFormFactory<TESObjectSTAT, 36, 8, 3>::ConcreteObjectFormFactory(char const *);
+template ConcreteFormFactory<TESObjectSTAT, 36>::~ConcreteFormFactory<TESObjectSTAT, 36>();
+template ConcreteObjectFormFactory<TESObjectSTAT, 36, 8, 3>::~ConcreteObjectFormFactory<TESObjectSTAT, 36, 8, 3>();
+template TESForm * ConcreteFormFactory<TESObjectSTAT, 36>::Create();
+template ENUM_FORM_ID ConcreteFormFactory<TESObjectSTAT, 36>::GetFormID() const;
+template char const * ConcreteFormFactory<TESObjectSTAT, 36>::GetFormName() const;
+template OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory<TESObjectSTAT, 36, 8, 3>::GetObjectCategory() const;
+template char const * ConcreteObjectFormFactory<TESObjectSTAT, 36, 8, 3>::GetObjectName() const;
+template OBJECT_TYPE ConcreteObjectFormFactory<TESObjectSTAT, 36, 8, 3>::GetObjectType() const;

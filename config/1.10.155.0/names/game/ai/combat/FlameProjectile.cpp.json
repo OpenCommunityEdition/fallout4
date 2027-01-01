@@ -1,5 +1,48 @@
 {
-"1": {
+"2": {
+"??_7hknpAllHitsCollector@f4m_140fb7850@@6B@": "??_7hknpAllHitsCollector@@6B@",
+"?BSPointerHandleManager_HandleEntries@f4m_140fb7850@@3PAUEntry@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@f4m_140fb7850@@@1@A": "?HandleEntries@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1PAVEntry@1@A",
+"?BSRandom_FloatTwoPi@f4m_140fb7850@@YAMXZ": "?FloatTwoPi@BSRandom@@YAMXZ",
+"?BSStripParticleSystem_ms_RTTI@f4m_140fb6f60@@3VNiRTTI@1@A": "?ms_RTTI@BSStripParticleSystem@@2VNiRTTI@@B",
+"?FindFlameConeAngle@FlameProjectile@f4m_140fb6f60@@SAMPEAVNiAVObject@2@@Z": "?FindFlameConeAngle@FlameProjectile@@SAMPEAVNiAVObject@@@Z",
+"?FixedStrings_strFlameProjectileLength@f4m_140fb7850@@3VBSFixedString@1@A": "?strFlameProjectileLength@FixedStrings@@3VBSFixedString@@B",
+"?GetCollisionFilter@Actor@f4m_140fb7850@@QEBA?AVCFilter@2@XZ": "?GetCollisionFilter@Actor@@QEBA?AVCFilter@@XZ",
+"?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@f4m_140fb7850@@VHandleManager@2@@f4m_140fb7850@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@f4m_140fb7850@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@AEAV?$NiPointer@VTESObjectREFR@f4m_140fb7850@@@2@@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+"?IAnimationGraphManagerHolder_SetGraphVariable@f4m_140fb7850@@YA_NPEAVIAnimationGraphManagerHolder@1@AEBVBSFixedString@1@M@Z": "?SetGraphVariable@IAnimationGraphManagerHolder@@QEAA_NAEBVBSFixedString@@M@Z",
+"?MovementUtils_ComputeDirectionFromEulerAngles@f4m_140fb7850@@YAXAEBVNiPoint3@1@AEAV21@@Z": "?ComputeDirectionFromEulerAngles@MovementUtils@@YAXAEBVNiPoint3@@AEAV2@@Z",
+"?NiPSysEmitter_ms_RTTI@f4m_140fb6f60@@3VNiRTTI@1@A": "?ms_RTTI@NiPSysEmitter@@2VNiRTTI@@B",
+"?Projectile_GetCollisionLayer@f4m_140fb7850@@YAHPEBVProjectile@1@@Z": "?GetCollisionLayer@Projectile@@QEBA?AW4COL_LAYER@@XZ",
+"?Projectile_GetConeEndpoints@f4m_140fb7850@@YAXPEAVNiPoint3@1@HAEBV21@MMMMM@Z": "?GetConeEndpoints@Projectile@@SAXPEAVNiPoint3@@HAEBV2@MMMMM@Z",
+"?Projectile_GetProjectileBase@f4m_140fb7850@@YAPEAVBGSProjectile@1@PEBVProjectile@1@@Z": "?GetProjectileBase@Projectile@@QEBAPEAVBGSProjectile@@XZ",
+"?Projectile_ProcessTargetPick@f4m_140fb7850@@YA_NAEAVbhkPickData@1@PEAVProjectile@1@@Z": "?ProcessTargetPick@Projectile@@SA_NAEAVbhkPickData@@PEAV1@@Z",
+"?RunTargetPick@FlameProjectile@f4m_140fb7850@@MEAA_NXZ": "?RunTargetPick@FlameProjectile@@MEAA_NXZ",
+"?TESObjectCELL_GetbhkWorld@f4m_140fb7850@@YAPEAVbhkWorld@1@PEBVTESObjectCELL@1@@Z": "?GetbhkWorld@TESObjectCELL@@QEBAPEAVbhkWorld@@XZ",
+"?bhkPickData_GetHitFraction@f4m_140fb7850@@YAMPEBVbhkPickData@1@@Z": "?GetHitFraction@bhkPickData@@QEBAMXZ",
+"?bhkWorld_PickObject@f4m_140fb7850@@YA_NPEAVbhkWorld@1@AEAVbhkPickData@1@@Z": "?PickObject@bhkWorld@@QEAA_NAEAVbhkPickData@@@Z",
+"?fBS2HkScaleSC@f4m_140fb7850@@3MA": "fBS2HkScaleSC"
+},
+"3": {
+"?BSPointerHandleManager_HandleEntries@@3PAVEntry@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@A": "?HandleEntries@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1PAVEntry@1@A",
+"?DAT_145c08da4@@3MB": "?ZERO@NiPoint3@@2V1@B+0x4",
+"?DAT_145c08da8@@3MB": "?ZERO@NiPoint3@@2V1@B+0x8",
+"?NiMatrix3_IDENTITY@@3VNiMatrix3@@B": "?IDENTITY@NiMatrix3@@2V1@B",
+"?TESObjectREFR_AddMasterParticleAddonNodes@@YA_NPEAVNiNode@@_N@Z": "?AddMasterParticleAddonNodes@TESObjectREFR@@SA_NPEAVNiNode@@_N@Z",
+"?TESObjectREFR_RemoveMasterParticleAddonNodes@@YA_NPEAVNiNode@@@Z": "?RemoveMasterParticleAddonNodes@TESObjectREFR@@SA_NPEAVNiNode@@@Z",
+"?TESObjectREFR_SetLocationOnReference@@YAXPEAVProjectile@@AEBVNiPoint3@@@Z": "?SetLocationOnReference@TESObjectREFR@@QEAAXAEBVNiPoint3@@@Z"
+},
+"4": {
+"?AddImpact@FlameProjectile@f4m_140fb7f30@@MEAAIAEBUImpactCreation@Projectile@2@@Z": "?AddImpact@FlameProjectile@@MEAAIAEBUImpactCreation@Projectile@@@Z",
+"?AddImpact@Projectile@f4m_140fb7f30@@MEAAIAEBUImpactCreation@12@@Z": "?AddImpact@Projectile@@MEAAIAEBUImpactCreation@1@@Z",
+"?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@f4m_140fb7f30@@VHandleManager@2@@f4m_140fb7f30@@SA_NAEAV?$BSPointerHandle@VTESObjectREFR@f4m_140fb7f30@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@AEAV?$NiPointer@VTESObjectREFR@f4m_140fb7f30@@@2@@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@@@@SA_NAEAV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+"?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@f4m_140fb7f30@@VHandleManager@2@@f4m_140fb7f30@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@f4m_140fb7f30@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@AEAV?$NiPointer@VTESObjectREFR@f4m_140fb7f30@@@2@@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+"?IsValidImpact@Projectile@f4m_140fb7f30@@KA_NPEAVTESObjectREFR@2@VCFilter@2@PEAV12@UhknpBodyId@2@@Z": "?IsValidImpact@Projectile@@KA_NPEAVTESObjectREFR@@VCFilter@@PEAV1@UhknpBodyId@@@Z"
+},
+"5": {
+"?DirectX_g_XMIdentityR3@@3QBMB": "?g_XMIdentityR3@DirectX@@3UXMVECTORF32@1@B",
+"?GetRotation@Projectile@@QEAAXAEAVNiMatrix3@@PEAVNiAVObject@@@Z": "?GetRotation@Projectile@@IEAAXAEAVNiMatrix3@@PEAVNiAVObject@@@Z",
+"?Process3D@FlameProjectile@@IEAAXXZ": "?Process3D@FlameProjectile@@MEAAXXZ"
+},
+"6": {
 "??0FlameProjectile@f4m_140fb6e90@@QEAA@XZ": "??0FlameProjectile@@QEAA@AEBVProjectileLaunchData@@@Z",
 "??0Projectile_FUN_140fc9bc0@f4m_140fb6e90@@QEAA@XZ": "??0Projectile@@QEAA@AEBVProjectileLaunchData@@@Z",
 "??_7FlameProjectile@f4m_140fb6e90@@6B?$BSTEventSink@UBSActiveGraphIfInactiveEvent@f4m_140fb6e90@@@1@@": "??_7FlameProjectile@@6B?$BSTEventSink@UBSActiveGraphIfInactiveEvent@@@@@",
@@ -129,48 +172,5 @@
 "?vBS2HkScaleSC_f@f4m_142ab5160@@3MA": "vBS2HkScaleSC",
 "?vHk2BSScaleSC_f@f4m_142ab5190@@3MA": "vHk2BSScaleSC",
 "DAT_1458cd038": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPathing@@U?$BSTSingletonSDMOpStaticBuffer@VPathing@@@@@@@@CAAEAPEAVPathing@@XZ@4PEAV3@EA"
-},
-"2": {
-"??_7hknpAllHitsCollector@f4m_140fb7850@@6B@": "??_7hknpAllHitsCollector@@6B@",
-"?BSPointerHandleManager_HandleEntries@f4m_140fb7850@@3PAUEntry@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@f4m_140fb7850@@@1@A": "?HandleEntries@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1PAVEntry@1@A",
-"?BSRandom_FloatTwoPi@f4m_140fb7850@@YAMXZ": "?FloatTwoPi@BSRandom@@YAMXZ",
-"?BSStripParticleSystem_ms_RTTI@f4m_140fb6f60@@3VNiRTTI@1@A": "?ms_RTTI@BSStripParticleSystem@@2VNiRTTI@@B",
-"?FindFlameConeAngle@FlameProjectile@f4m_140fb6f60@@SAMPEAVNiAVObject@2@@Z": "?FindFlameConeAngle@FlameProjectile@@SAMPEAVNiAVObject@@@Z",
-"?FixedStrings_strFlameProjectileLength@f4m_140fb7850@@3VBSFixedString@1@A": "?strFlameProjectileLength@FixedStrings@@3VBSFixedString@@B",
-"?GetCollisionFilter@Actor@f4m_140fb7850@@QEBA?AVCFilter@2@XZ": "?GetCollisionFilter@Actor@@QEBA?AVCFilter@@XZ",
-"?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@f4m_140fb7850@@VHandleManager@2@@f4m_140fb7850@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@f4m_140fb7850@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@AEAV?$NiPointer@VTESObjectREFR@f4m_140fb7850@@@2@@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
-"?IAnimationGraphManagerHolder_SetGraphVariable@f4m_140fb7850@@YA_NPEAVIAnimationGraphManagerHolder@1@AEBVBSFixedString@1@M@Z": "?SetGraphVariable@IAnimationGraphManagerHolder@@QEAA_NAEBVBSFixedString@@M@Z",
-"?MovementUtils_ComputeDirectionFromEulerAngles@f4m_140fb7850@@YAXAEBVNiPoint3@1@AEAV21@@Z": "?ComputeDirectionFromEulerAngles@MovementUtils@@YAXAEBVNiPoint3@@AEAV2@@Z",
-"?NiPSysEmitter_ms_RTTI@f4m_140fb6f60@@3VNiRTTI@1@A": "?ms_RTTI@NiPSysEmitter@@2VNiRTTI@@B",
-"?Projectile_GetCollisionLayer@f4m_140fb7850@@YAHPEBVProjectile@1@@Z": "?GetCollisionLayer@Projectile@@QEBA?AW4COL_LAYER@@XZ",
-"?Projectile_GetConeEndpoints@f4m_140fb7850@@YAXPEAVNiPoint3@1@HAEBV21@MMMMM@Z": "?GetConeEndpoints@Projectile@@SAXPEAVNiPoint3@@HAEBV2@MMMMM@Z",
-"?Projectile_GetProjectileBase@f4m_140fb7850@@YAPEAVBGSProjectile@1@PEBVProjectile@1@@Z": "?GetProjectileBase@Projectile@@QEBAPEAVBGSProjectile@@XZ",
-"?Projectile_ProcessTargetPick@f4m_140fb7850@@YA_NAEAVbhkPickData@1@PEAVProjectile@1@@Z": "?ProcessTargetPick@Projectile@@SA_NAEAVbhkPickData@@PEAV1@@Z",
-"?RunTargetPick@FlameProjectile@f4m_140fb7850@@MEAA_NXZ": "?RunTargetPick@FlameProjectile@@MEAA_NXZ",
-"?TESObjectCELL_GetbhkWorld@f4m_140fb7850@@YAPEAVbhkWorld@1@PEBVTESObjectCELL@1@@Z": "?GetbhkWorld@TESObjectCELL@@QEBAPEAVbhkWorld@@XZ",
-"?bhkPickData_GetHitFraction@f4m_140fb7850@@YAMPEBVbhkPickData@1@@Z": "?GetHitFraction@bhkPickData@@QEBAMXZ",
-"?bhkWorld_PickObject@f4m_140fb7850@@YA_NPEAVbhkWorld@1@AEAVbhkPickData@1@@Z": "?PickObject@bhkWorld@@QEAA_NAEAVbhkPickData@@@Z",
-"?fBS2HkScaleSC@f4m_140fb7850@@3MA": "fBS2HkScaleSC"
-},
-"3": {
-"?BSPointerHandleManager_HandleEntries@@3PAVEntry@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@A": "?HandleEntries@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1PAVEntry@1@A",
-"?DAT_145c08da4@@3MB": "?ZERO@NiPoint3@@2V1@B+0x4",
-"?DAT_145c08da8@@3MB": "?ZERO@NiPoint3@@2V1@B+0x8",
-"?NiMatrix3_IDENTITY@@3VNiMatrix3@@B": "?IDENTITY@NiMatrix3@@2V1@B",
-"?TESObjectREFR_AddMasterParticleAddonNodes@@YA_NPEAVNiNode@@_N@Z": "?AddMasterParticleAddonNodes@TESObjectREFR@@SA_NPEAVNiNode@@_N@Z",
-"?TESObjectREFR_RemoveMasterParticleAddonNodes@@YA_NPEAVNiNode@@@Z": "?RemoveMasterParticleAddonNodes@TESObjectREFR@@SA_NPEAVNiNode@@@Z",
-"?TESObjectREFR_SetLocationOnReference@@YAXPEAVProjectile@@AEBVNiPoint3@@@Z": "?SetLocationOnReference@TESObjectREFR@@QEAAXAEBVNiPoint3@@@Z"
-},
-"4": {
-"?AddImpact@FlameProjectile@f4m_140fb7f30@@MEAAIAEBUImpactCreation@Projectile@2@@Z": "?AddImpact@FlameProjectile@@MEAAIAEBUImpactCreation@Projectile@@@Z",
-"?AddImpact@Projectile@f4m_140fb7f30@@MEAAIAEBUImpactCreation@12@@Z": "?AddImpact@Projectile@@MEAAIAEBUImpactCreation@1@@Z",
-"?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@f4m_140fb7f30@@VHandleManager@2@@f4m_140fb7f30@@SA_NAEAV?$BSPointerHandle@VTESObjectREFR@f4m_140fb7f30@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@AEAV?$NiPointer@VTESObjectREFR@f4m_140fb7f30@@@2@@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@@@@SA_NAEAV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
-"?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@f4m_140fb7f30@@VHandleManager@2@@f4m_140fb7f30@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@f4m_140fb7f30@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@AEAV?$NiPointer@VTESObjectREFR@f4m_140fb7f30@@@2@@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
-"?IsValidImpact@Projectile@f4m_140fb7f30@@KA_NPEAVTESObjectREFR@2@VCFilter@2@PEAV12@UhknpBodyId@2@@Z": "?IsValidImpact@Projectile@@KA_NPEAVTESObjectREFR@@VCFilter@@PEAV1@UhknpBodyId@@@Z"
-},
-"5": {
-"?DirectX_g_XMIdentityR3@@3QBMB": "?g_XMIdentityR3@DirectX@@3UXMVECTORF32@1@B",
-"?GetRotation@Projectile@@QEAAXAEAVNiMatrix3@@PEAVNiAVObject@@@Z": "?GetRotation@Projectile@@IEAAXAEAVNiMatrix3@@PEAVNiAVObject@@@Z",
-"?Process3D@FlameProjectile@@IEAAXXZ": "?Process3D@FlameProjectile@@MEAAXXZ"
 }
 }

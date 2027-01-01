@@ -1070,19 +1070,3 @@ RangeCheck::RangeCheck(ProjectileSource* owner) : target(0), source(owner), rang
     }
 }
 }   // namespace f4m_140fbd310
-
-// @f4 0x142ab5460
-// `dynamic initializer for 'bHazardDebug''   hazard.cpp:543
-namespace f4m_142ab5470 {
-// src: PC_PDB_2019 0x142ab5470: bHazardDebug. One definition, two functions: its dynamic initializer 0x142ab5470 and its atexit
-// destructor 0x142be8950.
-SettingT<INISettingCollection> bHazardDebug("bHazardDebug:Combat", false);
-}   // namespace f4m_142ab5470
-
-// @f4 0x142be8940
-// `dynamic atexit destructor for 'bHazardDebug''
-namespace f4m_142be8950 {
-// src: PC_PDB_2019 0x142ab5470: bHazardDebug. One definition, two functions: its dynamic initializer 0x142ab5470 and its atexit
-// destructor 0x142be8950.
-SettingT<INISettingCollection> bHazardDebug("bHazardDebug:Combat", false);
-}   // namespace f4m_142be8950

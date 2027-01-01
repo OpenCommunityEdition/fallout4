@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?NiObjectNET_CopyMembers@f4m_141baaee0@@YAXXZ": "?CopyMembers@NiObjectNET@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "?NiObjectNET_IsEqual@f4m_141baaf30@@YAXXZ": "?IsEqual@NiObjectNET@@UEAA_NPEAVNiObject@@@Z",
 "?NiObjectNET_LinkObject@f4m_141baaf00@@YAXXZ": "?LinkObject@NiObjectNET@@UEAAXAEAVNiStream@@@Z",

@@ -1,5 +1,15 @@
 {
-"1": {
+"2": {
+"?Update@NiPSysAgeDeathModifier@f4m_141c6a2d0@@UEAA_NMPEAVNiPSysData@2@PEAVNiPoint3@2@1PEAVNiColorA@2@@Z": "?Update@NiPSysAgeDeathModifier@@UEAA_NMPEAVNiPSysData@@PEAVNiPoint3@@1PEAVNiColorA@@@Z",
+"?init_ISQRT_ADDITIVE_CONSTANT@f4m_142af2f30@@YAXXZ": "`dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''",
+"?init_ISQRT_FACTOR@f4m_142af2f50@@YAXXZ": "`dynamic initializer for 'ISQRT_FACTOR''",
+"DAT_142c5d278": "__real@bf000000",
+"DAT_142d055b0": "__real@3f758559",
+"DAT_142d055b4": "__real@3f800a31",
+"ISQRT_ADDITIVE_CONSTANT_f": "ISQRT_ADDITIVE_CONSTANT",
+"ISQRT_FACTOR_f": "ISQRT_FACTOR"
+},
+"3": {
 "??0ContextSave_NiPSysAgeDeathModifier_CreateClone@f4m_141c69ee0@@QEAA@I@Z": "?CreateClone@NiPSysAgeDeathModifier@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
 "??0NiPSysModifier_NiPSysModifier_ctor@f4m_141c6a1a0@@QEAA@XZ": "??0NiPSysModifier@@IEAA@XZ",
 "??_7NiPSysAgeDeathModifier@f4m_141c6a1a0@@6B@": "??_7NiPSysAgeDeathModifier@@6B@",
@@ -17,7 +27,6 @@
 "?DAT_1438cce00@f4m_141c69ee0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_1438cce00@f4m_141c6a1a0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_1438cce00@f4m_141c6a5d0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?GetRTTI@NiPSysAgeDeathModifier@f4m_141c6a640@@UEBAPEBUNiRTTI@2@XZ": "?GetRTTI@NiPSysAgeDeathModifier@@UEBAPEBVNiRTTI@@XZ",
 "?MemoryManager_Allocate@f4m_141c69ee0@@YAPEAXPEAXII_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?MemoryManager_Deallocate@f4m_141c6a5d0@@YAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_141c69ee0@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
@@ -35,7 +44,6 @@
 "?NiPSysAgeDeathModifier_SaveBinary@SavedNode@f4m_141c6a0b0@@QEAAXPEAVSaveContext@2@@Z": "?SaveBinary@NiPSysAgeDeathModifier@@UEAAXAEAVNiStream@@@Z",
 "?NiPSysAgeDeathModifier_ctor@f4m_141c6a260@@YAPEA_KPEA_K_KE1@Z": "??0NiPSysAgeDeathModifier@@QEAA@PEBD_NPEAVNiPSysSpawnModifier@@@Z",
 "?NiPSysAgeDeathModifier_ctor_2@f4m_141c6a570@@YAPEAUObject@1@PEAU21@@Z": "??0NiPSysAgeDeathModifier@@IEAA@XZ",
-"?NiPSysAgeDeathModifier_ms_RTTI@f4m_141c6a640@@3UNiRTTI@1@B": "?ms_RTTI@NiPSysAgeDeathModifier@@2VNiRTTI@@B",
 "?NiPSysAgeDeathModifier_ms_RTTI@f4m_142af2f10@@3UTypeRegistration@1@A": "?ms_RTTI@NiPSysAgeDeathModifier@@2VNiRTTI@@B",
 "?NiPSysAgeDeathModifier_scalar_deleting_destructor@f4m_141c6a5d0@@YAPEAXPEAXH@Z": "??_ENiPSysAgeDeathModifier@@UEAAPEAXI@Z",
 "?NiPSysModifier_CopyMembers@f4m_141c69ee0@@YAXPEAX00@Z": "?CopyMembers@NiPSysModifier@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
@@ -51,7 +59,6 @@
 "?NiPSysModifier_ctor_2@f4m_141c6a260@@YAX_K00@Z": "??0NiPSysModifier@@IEAA@AEBVBSFixedString@@I@Z",
 "?NiPSysModifier_dtor@f4m_141c6a5d0@@YAXPEAXH@Z": "??1NiPSysModifier@@MEAA@XZ",
 "?NiPSysModifier_ms_RTTI@f4m_142af2f10@@3UTypeInfo@1@A": "?ms_RTTI@NiPSysModifier@@2VNiRTTI@@B",
-"?NiParticleInfo_QLifeSpan@f4m_141c6a650@@YAMPEAUSelf141c6a650@1@@Z": "?QLifeSpan@NiParticleInfo@@QEBAMXZ",
 "?NiRTTI_ctor@f4m_142af2f10@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
 "?NiStream_GetObjectFromLinkID@f4m_141c6a060@@YAPEAUNiPSysSpawnModifier@1@PEAUObjectStream@1@@Z": "?GetObjectFromLinkID@NiStream@@QEAAPEAVNiObject@@XZ",
 "?NiStream_ReadLinkID@f4m_141c69ff0@@YAXPEAUNiStream@1@@Z": "?ReadLinkID@NiStream@@QEAAXXZ",
@@ -59,15 +66,5 @@
 "?etMemContextS@f4m_141c69ee0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "?etMemContextS@f4m_141c6a1a0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "?init_ms_RTTI@f4m_142af2f10@@YAXXZ": "`dynamic initializer for 'NiPSysAgeDeathModifier::ms_RTTI''"
-},
-"2": {
-"?Update@NiPSysAgeDeathModifier@f4m_141c6a2d0@@UEAA_NMPEAVNiPSysData@2@PEAVNiPoint3@2@1PEAVNiColorA@2@@Z": "?Update@NiPSysAgeDeathModifier@@UEAA_NMPEAVNiPSysData@@PEAVNiPoint3@@1PEAVNiColorA@@@Z",
-"?init_ISQRT_ADDITIVE_CONSTANT@f4m_142af2f30@@YAXXZ": "`dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''",
-"?init_ISQRT_FACTOR@f4m_142af2f50@@YAXXZ": "`dynamic initializer for 'ISQRT_FACTOR''",
-"DAT_142c5d278": "__real@bf000000",
-"DAT_142d055b0": "__real@3f758559",
-"DAT_142d055b4": "__real@3f800a31",
-"ISQRT_ADDITIVE_CONSTANT_f": "ISQRT_ADDITIVE_CONSTANT",
-"ISQRT_FACTOR_f": "ISQRT_FACTOR"
 }
 }

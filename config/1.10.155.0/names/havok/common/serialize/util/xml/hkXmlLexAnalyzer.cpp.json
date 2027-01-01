@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?DAT_142c4a7c0@f4m_1419ec1c0@@3DA": "??_7hkBaseObject@@6B@",
 "?DAT_142df05b8@f4m_1419eb9e0@@3PAEA": "??_7hkXmlLexAnalyzer@@6B@",
 "?_handleError@hkXmlLexAnalyzer@f4m_1419eba60@@IEAA?AW4Token@12@PEBD@Z": "?_handleError@hkXmlLexAnalyzer@@IEAA?AW4Token@1@PEBD@Z",
@@ -18,7 +18,6 @@
 "?_lexWhiteSpace@hkXmlLexAnalyzer@f4m_1419ec0e0@@IEAA?AW4Token@12@XZ": "?_lexWhiteSpace@hkXmlLexAnalyzer@@IEAA?AW4Token@1@XZ",
 "?_matchInBrackets@hkXmlLexAnalyzer@f4m_1419ebb10@@IEAA?AW4Token@12@XZ": "?_matchInBrackets@hkXmlLexAnalyzer@@IEAA?AW4Token@1@XZ",
 "?_matchOutsideBrackets@hkXmlLexAnalyzer@f4m_1419ebe30@@IEAA?AW4Token@12@XZ": "?_matchOutsideBrackets@hkXmlLexAnalyzer@@IEAA?AW4Token@1@XZ",
-"?hkMemoryRouter_s_memoryRouter@f4m_1419ec170@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkMemoryRouter_s_memoryRouter@f4m_1419ec1c0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkParserBuffer_ctor@f4m_1419eb9e0@@YAXPEAX@Z": "??0hkParserBuffer@@QEAA@PEAVhkStreamReader@@@Z",
 "?hkParserBuffer_dtor@f4m_1419ec1c0@@YAXPEAX@Z": "??1hkParserBuffer@@UEAA@XZ",
@@ -32,7 +31,6 @@
 "?hkXmlLexAnalyzer_handleError@f4m_1419ec040@@YAHPEBD@Z": "?_handleError@hkXmlLexAnalyzer@@IEAA?AW4Token@1@PEBD@Z",
 "?hkXmlLexAnalyzer_matchInBrackets@f4m_1419eba20@@YAXPEAUObject_1419eba20@1@@Z": "?_matchInBrackets@hkXmlLexAnalyzer@@IEAA?AW4Token@1@XZ",
 "?hkXmlLexAnalyzer_matchOutsideBrackets@f4m_1419eba20@@YAXPEAUObject_1419eba20@1@@Z": "?_matchOutsideBrackets@hkXmlLexAnalyzer@@IEAA?AW4Token@1@XZ",
-"?hkXmlLexAnalyzer_op_delete@f4m_1419ec170@@YAXPEAUGameObject@1@_K@Z": "??3hkXmlLexAnalyzer@@SAXPEAX_K@Z",
 "?hkXmlLexAnalyzer_scalar_deleting_destructor@f4m_1419ec1c0@@YAPEAUObject_1419ec1c0@1@PEAU21@H@Z": "??_EhkXmlLexAnalyzer@@UEAAPEAXI@Z",
 "?lexemeCommit@hkParserBuffer@f4m_1419ebb10@@QEAAXXZ": "?lexemeCommit@hkParserBuffer@@QEAAXXZ",
 "?matchAndConsume@hkParserBuffer@f4m_1419ebe30@@QEAA?AVhkBool@@PEBD@Z": "?matchAndConsume@hkParserBuffer@@QEAA?AVhkBool@@PEBD@Z",

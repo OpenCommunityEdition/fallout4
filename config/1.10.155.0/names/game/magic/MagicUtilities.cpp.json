@@ -1,12 +1,26 @@
 {
-"1": {
+"2": {
+"??Rlambda_676bdbe26358cb721b8ba65552e2eb11@f4m_140c73f10@@QEBA?AW4ForEachResult@BSContainer@1@AEBVActorValueInfo@@@Z": "<lambda_676bdbe26358cb721b8ba65552e2eb11>::operator()",
+"?Actor_GetModifiers@f4m_140c73f10@@YAPEAUModifiers@@PEAVActor@@AEBVActorValueInfo@@@Z": "?GetModifiers@Actor@@QEBAPEBUModifiers@@AEBVActorValueInfo@@@Z",
+"?BSTArray_ForEach@f4m_140c73f10@@YAXPEAV?$BSTArray@V?$BSTSmartPointer@VActiveEffect@@UBSTSmartPointerIntrusiveRefCount@@@@VBSTArrayHeapAllocator@@@@AEAUCountActorValueEffects@1@@Z": "??$ForEach@UCountActorValueEffects@?A0xf6c2a324@@@?$BSTArray@V?$BSTSmartPointer@VActiveEffect@@UBSTSmartPointerIntrusiveRefCount@@@@VBSTArrayHeapAllocator@@@@QEAA?AW4ForEachResult@BSContainer@@AEAUCountActorValueEffects@?A0xf6c2a324@@@Z",
+"?QInstance@?$BSTSingletonImplicit@VActorValue@f4m_140c73730@@@f4m_140c73730@@SAAEAVActorValue@2@XZ": "?QInstance@?$BSTSingletonImplicit@VActorValue@@@@SAAEAVActorValue@@XZ",
+"?QInstance@?$BSTSingletonImplicit@VActorValue@f4m_140c73880@@@f4m_140c73880@@SAAEAVActorValue@2@XZ": "?QInstance@?$BSTSingletonImplicit@VActorValue@@@@SAAEAVActorValue@@XZ",
+"?UsesResourceOnRelease@MagicUtilities@f4m_140c73880@@YA_NPEBVMagicItem@2@W4CastingSource@MagicSystem@2@@Z": "?UsesResourceOnRelease@MagicUtilities@@YA_NPEBVMagicItem@@W4CastingSource@MagicSystem@@@Z",
+"?UsesResourceWhileCharging@MagicUtilities@f4m_140c73730@@YA_NPEBVMagicItem@2@W4CastingSource@MagicSystem@2@@Z": "?UsesResourceWhileCharging@MagicUtilities@@YA_NPEBVMagicItem@@W4CastingSource@MagicSystem@@@Z"
+},
+"3": {
+"?CanBeReanimated@MagicUtilities@f4m_140c73b00@@YA_NAEAVActor@2@@Z": "?CanBeReanimated@MagicUtilities@@YA_NAEAVActor@@@Z",
+"?GetAshPileRef@ExtraDataList@f4m_140c73b00@@QEAA?AV?$BSPointerHandle@VTESObjectREFR@f4m_140c73b00@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@XZ": "?GetAshPileRef@ExtraDataList@@QEAA?AV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@XZ",
+"?GetDismembered@TESObjectREFR@f4m_140c73b00@@QEAA_NW4LIMB_ENUM@BGSBodyPartDefs@2@@Z": "?GetDismembered@TESObjectREFR@@QEAA_NW4LIMB_ENUM@BGSBodyPartDefs@@@Z",
+"?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@f4m_140c73b00@@VHandleManager@2@@f4m_140c73b00@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@f4m_140c73b00@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@AEAV?$NiPointer@VTESObjectREFR@f4m_140c73b00@@@2@@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z"
+},
+"4": {
 "??$ForEach@UCountActorValueEffects@?A0x@f4m_140c743b0@@@?$BSTArray@V?$BSTSmartPointer@VActiveEffect@f4m_140c743b0@@UBSTSmartPointerIntrusiveRefCount@2@@f4m_140c743b0@@VBSTArrayHeapAllocator@@@f4m_140c743b0@@QEAA?AW4ForEachResult@BSContainer@1@AEAUCountActorValueEffects@?A0x@1@@Z": "??$ForEach@UCountActorValueEffects@?A0xf6c2a324@@@?$BSTArray@V?$BSTSmartPointer@VActiveEffect@@UBSTSmartPointerIntrusiveRefCount@@@@VBSTArrayHeapAllocator@@@@QEAA?AW4ForEachResult@BSContainer@@AEAUCountActorValueEffects@?A0xf6c2a324@@@Z",
 "??0MagicItemDataCollector@f4m_140c73c90@@QEAA@AEAVMagicItem@1@@Z": "??0MagicItemDataCollector@@QEAA@AEAVMagicItem@@@Z",
 "??_7MagicItemDataCollector@f4m_140c73c90@@6B@": "??_7MagicItemDataCollector@@6B@",
 "?ActiveEffectList_ForEach@EntryList@f4m_140c74480@@QEAAHAEAUEntrySearch@2@@Z": "??$ForEach@UCountActorValueEffects@?A0xf6c2a324@@@ActiveEffectList@@QEAAXAEAUCountActorValueEffects@?A0xf6c2a324@@@Z",
 "?ActiveEffect_QEffectSetting@f4m_140c74660@@YA_K_K@Z": "?QEffectSetting@ActiveEffect@@QEBAPEAVEffectSetting@@XZ",
 "?ActorValue_ForEachActorValue@f4m_140c744e0@@YAXAEBULambda_140bb2c10@1@H@Z": "??$ForEachActorValue@V<lambda_676bdbe26358cb721b8ba65552e2eb11>@@@ActorValue@@SAXAEBV<lambda_676bdbe26358cb721b8ba65552e2eb11>@@W4AVType@0@@Z",
-"?ActorValue_QRIGHT_ITEM_CHARGE@f4m_140c74710@@YAPEAUSettingKey@1@XZ": "?QRIGHT_ITEM_CHARGE@ActorValue@@SAAEBVActorValueInfo@@XZ",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?BSPointerHandleManager_HandleManagerLock@f4m_142a96fa0@@3PAEA": "?HandleManagerLock@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1VBSReadWriteLock@@A",
 "?BSReadWriteLock_ctor@f4m_142a96fa0@@YAXPEAX@Z": "??0BSReadWriteLock@@QEAA@XZ",
@@ -26,12 +40,9 @@
 "?BSTSingletonImplicit_QInstance@f4m_140c736e0@@YA_KXZ": "?QInstance@?$BSTSingletonImplicit@VActorValue@@@@SAAEAVActorValue@@XZ",
 "?BSTSingletonImplicit_QInstance@f4m_140c73e50@@YAPEAUSource_140c73e50@1@XZ": "?QInstance@?$BSTSingletonImplicit@VActorValue@@@@SAAEAVActorValue@@XZ",
 "?BSTSingletonImplicit_QInstance@f4m_140c744e0@@YAAEAUActorValue_140bb2c10@1@XZ": "?QInstance@?$BSTSingletonImplicit@VActorValue@@@@SAAEAVActorValue@@XZ",
-"?BSTSingletonImplicit_QInstance@f4m_140c746f0@@YAPEB_KXZ": "?QInstance@?$BSTSingletonImplicit@VActorValue@@@@SAAEAVActorValue@@XZ",
-"?BSTSingletonImplicit_QInstance@f4m_140c74710@@YAPEAUSettingCatalog@1@XZ": "?QInstance@?$BSTSingletonImplicit@VActorValue@@@@SAAEAVActorValue@@XZ",
 "?Calendar_GetTimeScale@f4m_140c73be0@@YAM_K@Z": "?GetTimeScale@Calendar@@QEBAMXZ",
 "?CleanupOrphanedModifiers@MagicUtilities@f4m_140c73a00@@YAXAEAVActor@2@@Z": "?CleanupOrphanedModifiers@MagicUtilities@@YAXAEAVActor@@@Z",
 "?CountActorValueEffects_op_call@f4m_140c74660@@YA_N_K0@Z": "??RCountActorValueEffects@?A0xf6c2a324@@QEAA?AW4ForEachResult@BSContainer@@AEBV?$BSTSmartPointer@VActiveEffect@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
-"?DAT_142c494e8@f4m_142a96fe0@@3MA": "__real@41700000",
 "?DAT_142d00278@f4m_140c73c40@@3MA": "__real@49742400",
 "?DAT_1438ccfd0@f4m_140c73ff0@@3PEAEEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@XZ@4PEAV34@EA",
 "?DAT_1438ccfd0@f4m_140c74180@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@XZ@4PEAV34@EA",
@@ -52,13 +63,9 @@
 "?DAT_145a6aa68@f4m_142a970e0@@3MA": "vHk2BSScaleSC+0x8",
 "?DAT_145a6aa74@f4m_142a970b0@@3MA": "vBS2HkScaleSC+0x4",
 "?DAT_145a6aa78@f4m_142a970b0@@3MA": "vBS2HkScaleSC+0x8",
-"?DEG_15_f@f4m_142a96fe0@@3MA": "DEG_15",
 "?DEG_15_f@f4m_142a97050@@3MA": "DEG_15",
-"?DEG_1_f@f4m_142a96fe0@@3MA": "DEG_1",
-"?DEG_1_f@f4m_142a97000@@3MA": "DEG_1",
 "?DEG_1_f@f4m_142a97070@@3MA": "DEG_1",
 "?DEG_1_f@f4m_142a97090@@3MA": "DEG_1",
-"?DEG_TO_RAD@f4m_142a97000@@3MA": "DEG_TO_RAD",
 "?DestroyNiPtrArray_142bd5730@f4m_142bd5730@@YAXXZ": "`dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
 "?EffectItem_GetArea@f4m_140c73d10@@YAHPEAUEffectItem@1@@Z": "?GetArea@EffectItem@@QEBAHXZ",
 "?EmptyIdentifierSC_f@f4m_142a97020@@3PAEA": "EmptyIdentifierSC",
@@ -78,7 +85,6 @@
 "?Movement_Constants_init_fSmallAngleSpeedS@f4m_142a97090@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''",
 "?QEffectSetting@ActiveEffect@f4m_140c743b0@@QEBAPEAVEffectSetting@2@XZ": "?QEffectSetting@ActiveEffect@@QEBAPEAVEffectSetting@@XZ",
 "?QInstance@?$BSTSingletonImplicit@VActorValue@f4m_140c737e0@@@f4m_140c737e0@@SAAEAVActorValue@2@XZ": "?QInstance@?$BSTSingletonImplicit@VActorValue@@@@SAAEAVActorValue@@XZ",
-"?ReadSharedQwordSlot120@f4m_140c746f0@@YA_KXZ": "?QLEFT_ITEM_CHARGE@ActorValue@@SAAEBVActorValueInfo@@XZ",
 "?RegisterStaticCallback@f4m_142a96fb0@@YAXXZ": "`dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer * __ptr64,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >,16384>::MaxKeyValue''",
 "?ResolveHandle_14000ac90@f4m_140c73a80@@YA_NPEBIAEAUSmartPtr_14000ac90@1@@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
 "?SubgraphDataUtils_init_EmptyIdentifierSC@f4m_142a97020@@YAXXZ": "SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''",
@@ -106,8 +112,6 @@
 "?fMaxAngleToConsiderForwardC_f@f4m_142a97050@@3MA": "fMaxAngleToConsiderForwardC",
 "?fSmallAngleS_f@f4m_142a97070@@3MA": "fSmallAngleS",
 "?fSmallAngleSpeedS_f@f4m_142a97090@@3MA": "fSmallAngleSpeedS",
-"?init_DEG_15@f4m_142a96fe0@@YAXXZ": "`dynamic initializer for 'DEG_15''",
-"?init_DEG_1@f4m_142a97000@@YAXXZ": "`dynamic initializer for 'DEG_1''",
 "?init_HandleEntries@f4m_142a96f70@@YAHXZ": "`dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
 "?init_HandleManagerLock@f4m_142a96fa0@@YAXXZ": "`dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''",
 "?init_MaxKeyValue@f4m_142a96fc0@@YAXXZ": "`dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData * __ptr64,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTraits> >::CArgs>,BSResource::EntryDB<BShkbHkxDB::DBTraits> >,1024>::MaxKeyValue''",
@@ -139,20 +143,5 @@
 "bhkNPCollisionObject_GetBodyId": "?GetBodyId@bhkNPCollisionObject@@QEBA?AUhknpBodyId@@XZ",
 "bhkUtilFunctions_FindFirstCollisionObject": "?FindFirstCollisionObject@bhkUtilFunctions@@YAPEAVbhkNPCollisionObject@@PEAVNiAVObject@@@Z",
 "destroy_MaxKeyValue": "`dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer * __ptr64,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >,16384>::MaxKeyValue''"
-},
-"2": {
-"??Rlambda_676bdbe26358cb721b8ba65552e2eb11@f4m_140c73f10@@QEBA?AW4ForEachResult@BSContainer@1@AEBVActorValueInfo@@@Z": "<lambda_676bdbe26358cb721b8ba65552e2eb11>::operator()",
-"?Actor_GetModifiers@f4m_140c73f10@@YAPEAUModifiers@@PEAVActor@@AEBVActorValueInfo@@@Z": "?GetModifiers@Actor@@QEBAPEBUModifiers@@AEBVActorValueInfo@@@Z",
-"?BSTArray_ForEach@f4m_140c73f10@@YAXPEAV?$BSTArray@V?$BSTSmartPointer@VActiveEffect@@UBSTSmartPointerIntrusiveRefCount@@@@VBSTArrayHeapAllocator@@@@AEAUCountActorValueEffects@1@@Z": "??$ForEach@UCountActorValueEffects@?A0xf6c2a324@@@?$BSTArray@V?$BSTSmartPointer@VActiveEffect@@UBSTSmartPointerIntrusiveRefCount@@@@VBSTArrayHeapAllocator@@@@QEAA?AW4ForEachResult@BSContainer@@AEAUCountActorValueEffects@?A0xf6c2a324@@@Z",
-"?QInstance@?$BSTSingletonImplicit@VActorValue@f4m_140c73730@@@f4m_140c73730@@SAAEAVActorValue@2@XZ": "?QInstance@?$BSTSingletonImplicit@VActorValue@@@@SAAEAVActorValue@@XZ",
-"?QInstance@?$BSTSingletonImplicit@VActorValue@f4m_140c73880@@@f4m_140c73880@@SAAEAVActorValue@2@XZ": "?QInstance@?$BSTSingletonImplicit@VActorValue@@@@SAAEAVActorValue@@XZ",
-"?UsesResourceOnRelease@MagicUtilities@f4m_140c73880@@YA_NPEBVMagicItem@2@W4CastingSource@MagicSystem@2@@Z": "?UsesResourceOnRelease@MagicUtilities@@YA_NPEBVMagicItem@@W4CastingSource@MagicSystem@@@Z",
-"?UsesResourceWhileCharging@MagicUtilities@f4m_140c73730@@YA_NPEBVMagicItem@2@W4CastingSource@MagicSystem@2@@Z": "?UsesResourceWhileCharging@MagicUtilities@@YA_NPEBVMagicItem@@W4CastingSource@MagicSystem@@@Z"
-},
-"3": {
-"?CanBeReanimated@MagicUtilities@f4m_140c73b00@@YA_NAEAVActor@2@@Z": "?CanBeReanimated@MagicUtilities@@YA_NAEAVActor@@@Z",
-"?GetAshPileRef@ExtraDataList@f4m_140c73b00@@QEAA?AV?$BSPointerHandle@VTESObjectREFR@f4m_140c73b00@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@XZ": "?GetAshPileRef@ExtraDataList@@QEAA?AV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@XZ",
-"?GetDismembered@TESObjectREFR@f4m_140c73b00@@QEAA_NW4LIMB_ENUM@BGSBodyPartDefs@2@@Z": "?GetDismembered@TESObjectREFR@@QEAA_NW4LIMB_ENUM@BGSBodyPartDefs@@@Z",
-"?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@f4m_140c73b00@@VHandleManager@2@@f4m_140c73b00@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@f4m_140c73b00@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@AEAV?$NiPointer@VTESObjectREFR@f4m_140c73b00@@@2@@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z"
 }
 }

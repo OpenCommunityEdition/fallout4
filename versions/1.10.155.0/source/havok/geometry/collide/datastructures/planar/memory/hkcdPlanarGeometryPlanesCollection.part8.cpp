@@ -1,0 +1,1426 @@
+#include "f4_common.h"
+#include "hkPlanarPrelude.h"
+#include <emmintrin.h>
+#include <intrin.h>
+#include <cstdint>
+#include <xmmintrin.h>
+#include <atomic>
+#include <new>
+
+// @f4 0x141f23cb0
+// hkcdPlanarGeometryPlanesCollection::computeMaxNumUsedBits   hkcdplanargeometryplanescollection.cpp:216
+namespace f4m_141f23cc0 {
+class hkcdPlanarGeometryPlanesCollection : public hkReferencedObject
+{
+public:
+    void computeMaxNumUsedBits(int& normalBitsOut, int& offsetBitsOut) const;
+
+private:
+    enum { NUM_BOUNDARY_PLANES = 6 };
+    hkVector4f m_offsetAndScale;
+    hkArray<hkcdPlanarGeometryPrimitives::Plane> m_planes;
+};
+
+// src: PC_PDB_2019 0x141f23cc0
+void hkcdPlanarGeometryPlanesCollection::computeMaxNumUsedBits(int& normalBitsOut, int& offsetBitsOut) const
+{
+    hkIntVector maxUsedBits;
+    maxUsedBits.setZero();
+    hkIntVector highestBitIndices;
+    highestBitIndices.set(63, 63, 63, 127);
+
+    for (hkLong planeIndex = m_planes.getSize() - 1; planeIndex >= NUM_BOUNDARY_PLANES; --planeIndex)
+    {
+        const hkcdPlanarGeometryPrimitives::Plane& plane = m_planes.begin()[planeIndex];
+        hkInt64Vector4 normal;
+        plane.getExactNormal(normal);
+        hkInt64Vector4 absoluteNormal;
+        absoluteNormal.setAbs(normal);
+
+        hkSimdInt<128> offset;
+        plane.getExactOffset(offset);
+        hkSimdInt<128> absoluteOffset;
+        absoluteOffset.setAbs(offset);
+
+        hkIntVector usedBits;
+        absoluteNormal.countLeadingZeros<3>(usedBits);
+        usedBits.setComponent<3>(absoluteOffset.countLeadingZeros());
+        usedBits.setSubS32(highestBitIndices, usedBits);
+        maxUsedBits.setMaxS32(maxUsedBits, usedBits);
+    }
+
+    normalBitsOut = maxUsedBits.horizontalMaxS32<3>();
+    offsetBitsOut = maxUsedBits.getComponent<3>();
+}
+}   // namespace f4m_141f23cc0
+
+// @f4 0x141f24160
+// hkcdPlanarGeometryPlanesCollection::weldPlanes   hkcdplanargeometryplanescollection.cpp:418
+namespace f4m_141f24170 {
+struct Object;
+struct Object2;
+struct Object3;
+struct Object4;
+struct Object5;
+
+struct Object
+{
+    uint8_t pad0[0x20];
+    unsigned char m20;
+    uint8_t pad21[0xf];
+    Object2* m30;
+};
+
+struct Object2
+{
+    void* m0;
+    int m8;
+    int mc;
+};
+
+struct Object3
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void* vf4(void*, int);
+};
+
+struct Object4
+{
+    uint8_t pad0[0x58];
+    Object5* m58;
+};
+
+struct Object5
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void* vf2(void*, int);
+};
+
+struct StackObj30
+{
+    void* m0;
+    int m8;
+    unsigned int mc;
+};
+
+struct StackObj20
+{
+    void* m0;
+    int m8;
+    unsigned int mc;
+};
+
+extern int hkMemoryRouter_s_memoryRouter;
+extern unsigned char hkContainerHeapAllocator_s_alloc[];
+void* hkArray_swap(void*, void*);
+void* hkcdPlanarGeometryWeldUtil_weldPlanes(void*, void*, void*);
+extern "C" __declspec(dllimport) Object4* __stdcall TlsGetValue(int);
+
+void hkcdPlanarGeometryPlanesCollection_weldPlanes(Object* apArg1, void* apArg2)
+{
+    StackObj20 tmp;
+    StackObj30 tmp2;
+    tmp2.m0 = 0;
+    tmp2.m8 = 0;
+    tmp2.mc = 0x80000000;
+    tmp.m0 = 0;
+    tmp.m8 = 0;
+    tmp.mc = 0x80000000;
+    hkcdPlanarGeometryWeldUtil_weldPlanes(&apArg1->m20, &tmp2, (apArg2 != 0 ? (void*)(apArg2) : (void*)(&tmp)));
+    hkArray_swap(&apArg1->m20, &tmp2);
+    Object2* value8 = apArg1->m30;
+    if (value8 != 0)
+    {
+        int value4 = value8->mc;
+        (&value8->m8)[0] = 0;
+        if (value4 >= 0)
+        {
+            Object3* allocator = (Object3*)hkContainerHeapAllocator_s_alloc;
+            void* data = value8->m0;
+            int bytes = (value4 & 0x3fffffff) * 0x10;
+            allocator->vf4(data, bytes);
+        }
+        (&value8->m0)[0] = 0;
+        (&value8->mc)[0] = 0x80000000;
+        Object4* result4 = (Object4*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        result4->m58->vf2(value8, 0x30);
+        (&apArg1->m30)[0] = 0;
+    }
+    int remapCount = tmp.mc;
+    (&tmp.m8)[0] = 0;
+    if (remapCount >= 0)
+    {
+        Object3* allocator = (Object3*)hkContainerHeapAllocator_s_alloc;
+        void* data = tmp.m0;
+        int bytes = (remapCount & 0x3fffffff) * 4;
+        allocator->vf4(data, bytes);
+    }
+    (&tmp.m0)[0] = 0;
+    (&tmp.mc)[0] = 0x80000000;
+    int weldedCount = tmp2.mc;
+    (&tmp2.m8)[0] = 0;
+    if (weldedCount >= 0)
+    {
+        Object3* allocator = (Object3*)hkContainerHeapAllocator_s_alloc;
+        void* data = tmp2.m0;
+        int bytes = (weldedCount & 0x3fffffff) * 0x40;
+        allocator->vf4(data, bytes);
+    }
+}
+}   // namespace f4m_141f24170
+
+// @f4 0x141f248b0
+// hkcdPlanarGeometryPlanesCollection::computeMappingBetweenPlaneSets   hkcdplanargeometryplanescollection.cpp:208
+namespace f4m_141f248c0 {
+struct Object;
+struct Object2;
+
+struct Object
+{
+    uint8_t pad0[0x20];
+    unsigned char m20; // +0x20
+};
+
+struct Object2
+{
+    uint8_t pad0[0x20];
+    unsigned char m20; // +0x20
+};
+
+void hkcdPlanarGeometryWeldUtil_computeMappingBetweenPlaneSets(void*, void*, void*, int);
+
+void hkcdPlanarGeometryPlanesCollection_computeMappingBetweenPlaneSets(Object2* apArg1, Object* apArg2, void* apArg3)
+{
+    hkcdPlanarGeometryWeldUtil_computeMappingBetweenPlaneSets(&apArg1->m20, &apArg2->m20, apArg3, 0xfffffff);
+}
+}   // namespace f4m_141f248c0
+
+// @f4 0x141f271e0
+// hkcdPlanarGeometryImpl::computeRotationMatrix   hkcdplanargeometryplanescollection.cpp:271
+namespace f4m_141f271f0 {
+namespace hkcdPlanarGeometryImpl
+{
+	int __cdecl computeRotationMatrix(hkIntVectorParameter qIn, hkIntVector& row0Out, hkIntVector& row1Out, hkIntVector& row2Out);
+}
+
+// Builds the (unnormalized) rotation matrix of an integer quaternion; returns its squared length.
+// src: PC_PDB_2019 0x141f271f0
+int __cdecl hkcdPlanarGeometryImpl::computeRotationMatrix(hkIntVectorParameter qIn, hkIntVector& row0Out, hkIntVector& row1Out, hkIntVector& row2Out)
+{
+	const int x = qIn.getComponent<0>();
+	const int y = qIn.getComponent<1>();
+	const int z = qIn.getComponent<2>();
+	const int w = qIn.getComponent<3>();
+
+	const int xx = x * x;
+	const int yy = y * y;
+	const int zz = z * z;
+	const int ww = w * w;
+	const int xy = x * y;
+	const int xz = x * z;
+	const int wx = w * x;
+	const int yz = y * z;
+	const int wy = w * y;
+	const int wz = w * z;
+
+	row0Out.set(ww + xx - yy - zz, 2 * (xy - wz), 2 * (xz + wy), 0);
+	row1Out.set(2 * (xy + wz), ww - xx + yy - zz, 2 * (yz - wx), 0);
+	row2Out.set(2 * (xz - wy), 2 * (yz + wx), ww - xx - yy + zz, 0);
+
+	return ww + xx + yy + zz;
+}
+}   // namespace f4m_141f271f0
+
+// @f4 0x141f273e0
+// hkInt64Vector4::countLeadingZeros<1>   hkint64vector4.inl:70
+namespace f4m_141f273f0 {
+typedef uint32_t hkUint32;
+typedef uint64_t hkUint64;
+
+// 0x55 / 0x33 / 0x0f in every byte (hkMath's popcount masks)
+extern __declspec(align(16)) const hkUint32 DAT_142dbc110[4];
+extern __declspec(align(16)) const hkUint32 DAT_142dbc100[4];
+extern __declspec(align(16)) const hkUint32 DAT_142dbc0f0[4];
+
+namespace hkMath
+{
+    // (Havok declares these HK_FORCE_INLINE.)
+    __forceinline int countBitsSet(hkUint32 x)
+    {
+        const __m128i m1 = *reinterpret_cast<const __m128i*>(DAT_142dbc110);
+        const __m128i m2 = *reinterpret_cast<const __m128i*>(DAT_142dbc100);
+        __m128i x0 = _mm_cvtsi32_si128(int(x));
+        __m128i y = _mm_srli_epi16(x0, 1);
+        x0 = _mm_and_si128(x0, m1);
+        y = _mm_and_si128(y, m1);
+        x0 = _mm_add_epi8(y, x0);
+        y = _mm_srli_epi16(x0, 2);
+        x0 = _mm_and_si128(x0, m2);
+        y = _mm_and_si128(y, m2);
+        x0 = _mm_add_epi8(y, x0);
+        y = _mm_srli_epi16(x0, 4);
+        x0 = _mm_add_epi8(y, x0);
+        x0 = _mm_and_si128(x0, *reinterpret_cast<const __m128i*>(DAT_142dbc0f0));
+        x0 = _mm_sad_epu8(x0, _mm_setzero_si128());
+        __m128i v = _mm_add_epi32(_mm_shuffle_epi32(x0, 0x4e), x0);
+        return _mm_cvtsi128_si32(v);
+    }
+
+    template<typename T>
+    int countLeadingZeros(T x);
+
+    template<>
+    __forceinline int countLeadingZeros<hkUint32>(hkUint32 x)
+    {
+        x |= x >> 1;
+        x |= x >> 2;
+        x |= x >> 4;
+        x |= x >> 8;
+        x |= x >> 16;
+        return 32 - countBitsSet(x);
+    }
+
+    template<>
+    __forceinline int countLeadingZeros<hkUint64>(hkUint64 x)
+    {
+        const int lo = countLeadingZeros<hkUint32>(hkUint32(x));
+        const int hi = countLeadingZeros<hkUint32>(hkUint32(x >> 32));
+        return (hi < 32) ? hi : 32 + lo;
+    }
+}
+
+struct hkQuadUlong
+{
+    __m128i xy;
+    __m128i zw;
+};
+
+class hkIntVector
+{
+public:
+    __m128i m_quad;
+};
+
+class hkInt64Vector4
+{
+public:
+    hkUint64 getComponent(int i) const { return reinterpret_cast<const hkUint64*>(&m_quad)[i]; }
+
+    template<int N>
+    void countLeadingZeros(hkIntVector& leadingZerosOut) const;
+
+    hkQuadUlong m_quad;
+};
+
+// Leading zero counts of the first N 64-bit components, in the first N lanes of leadingZerosOut.
+// src: PC_PDB_2019 0x141f273f0
+template<>
+void hkInt64Vector4::countLeadingZeros<1>(hkIntVector& leadingZerosOut) const
+{
+    leadingZerosOut.m_quad = _mm_cvtsi32_si128(hkMath::countLeadingZeros<hkUint64>(getComponent(0)));
+}
+}   // namespace f4m_141f273f0
+
+// @f4 0x141f27520
+// hkInt64Vector4::countLeadingZeros<2>   hkint64vector4.inl:75
+namespace f4m_141f27530 {
+typedef uint32_t hkUint32;
+typedef uint64_t hkUint64;
+
+// 0x55 / 0x33 / 0x0f in every byte (hkMath's popcount masks)
+extern __declspec(align(16)) const hkUint32 DAT_142dbc110[4];
+extern __declspec(align(16)) const hkUint32 DAT_142dbc100[4];
+extern __declspec(align(16)) const hkUint32 DAT_142dbc0f0[4];
+
+namespace hkMath
+{
+    // (Havok declares these HK_FORCE_INLINE.)
+    __forceinline int countBitsSet(hkUint32 x)
+    {
+        const __m128i m1 = *reinterpret_cast<const __m128i*>(DAT_142dbc110);
+        const __m128i m2 = *reinterpret_cast<const __m128i*>(DAT_142dbc100);
+        __m128i x0 = _mm_cvtsi32_si128(int(x));
+        __m128i y = _mm_srli_epi16(x0, 1);
+        x0 = _mm_and_si128(x0, m1);
+        y = _mm_and_si128(y, m1);
+        x0 = _mm_add_epi8(y, x0);
+        y = _mm_srli_epi16(x0, 2);
+        x0 = _mm_and_si128(x0, m2);
+        y = _mm_and_si128(y, m2);
+        x0 = _mm_add_epi8(y, x0);
+        y = _mm_srli_epi16(x0, 4);
+        x0 = _mm_add_epi8(y, x0);
+        x0 = _mm_and_si128(x0, *reinterpret_cast<const __m128i*>(DAT_142dbc0f0));
+        x0 = _mm_sad_epu8(x0, _mm_setzero_si128());
+        __m128i v = _mm_add_epi32(_mm_shuffle_epi32(x0, 0x4e), x0);
+        return _mm_cvtsi128_si32(v);
+    }
+
+    template<typename T>
+    int countLeadingZeros(T x);
+
+    template<>
+    __forceinline int countLeadingZeros<hkUint32>(hkUint32 x)
+    {
+        x |= x >> 1;
+        x |= x >> 2;
+        x |= x >> 4;
+        x |= x >> 8;
+        x |= x >> 16;
+        return 32 - countBitsSet(x);
+    }
+
+    template<>
+    __forceinline int countLeadingZeros<hkUint64>(hkUint64 x)
+    {
+        const int lo = countLeadingZeros<hkUint32>(hkUint32(x));
+        const int hi = countLeadingZeros<hkUint32>(hkUint32(x >> 32));
+        return (hi < 32) ? hi : 32 + lo;
+    }
+}
+
+struct hkQuadUlong
+{
+    __m128i xy;
+    __m128i zw;
+};
+
+class hkIntVector
+{
+public:
+    template<int I>
+    void setComponent(int x)
+    {
+        m_quad = _mm_insert_epi16(_mm_insert_epi16(m_quad, x, 2 * I), x >> 16, 2 * I + 1);
+    }
+
+    __m128i m_quad;
+};
+
+class hkInt64Vector4
+{
+public:
+    hkUint64 getComponent(int i) const { return reinterpret_cast<const hkUint64*>(&m_quad)[i]; }
+
+    template<int N>
+    void countLeadingZeros(hkIntVector& leadingZerosOut) const;
+
+    hkQuadUlong m_quad;
+};
+
+// Leading zero counts of the first N 64-bit components, in the first N lanes of leadingZerosOut.
+// src: PC_PDB_2019 0x141f27530
+template<int N>
+void hkInt64Vector4::countLeadingZeros(hkIntVector& leadingZerosOut) const
+{
+    countLeadingZeros<N - 1>(leadingZerosOut);
+    leadingZerosOut.setComponent<N - 1>(hkMath::countLeadingZeros<hkUint64>(getComponent(N - 1)));
+}
+
+template<>
+void hkInt64Vector4::countLeadingZeros<1>(hkIntVector& leadingZerosOut) const;
+
+template void hkInt64Vector4::countLeadingZeros<2>(hkIntVector& leadingZerosOut) const;
+}   // namespace f4m_141f27530
+
+// @f4 0x141f27680
+// hkInt64Vector4::countLeadingZeros<3>   hkint64vector4.inl:75
+namespace f4m_141f27690 {
+typedef uint32_t hkUint32;
+typedef uint64_t hkUint64;
+
+// 0x55 / 0x33 / 0x0f in every byte (hkMath's popcount masks)
+extern __declspec(align(16)) const hkUint32 DAT_142dbc110[4];
+extern __declspec(align(16)) const hkUint32 DAT_142dbc100[4];
+extern __declspec(align(16)) const hkUint32 DAT_142dbc0f0[4];
+
+namespace hkMath
+{
+    // (Havok declares these HK_FORCE_INLINE.)
+    __forceinline int countBitsSet(hkUint32 x)
+    {
+        const __m128i m1 = *reinterpret_cast<const __m128i*>(DAT_142dbc110);
+        const __m128i m2 = *reinterpret_cast<const __m128i*>(DAT_142dbc100);
+        __m128i x0 = _mm_cvtsi32_si128(int(x));
+        __m128i y = _mm_srli_epi16(x0, 1);
+        x0 = _mm_and_si128(x0, m1);
+        y = _mm_and_si128(y, m1);
+        x0 = _mm_add_epi8(y, x0);
+        y = _mm_srli_epi16(x0, 2);
+        x0 = _mm_and_si128(x0, m2);
+        y = _mm_and_si128(y, m2);
+        x0 = _mm_add_epi8(y, x0);
+        y = _mm_srli_epi16(x0, 4);
+        x0 = _mm_add_epi8(y, x0);
+        x0 = _mm_and_si128(x0, *reinterpret_cast<const __m128i*>(DAT_142dbc0f0));
+        x0 = _mm_sad_epu8(x0, _mm_setzero_si128());
+        __m128i v = _mm_add_epi32(_mm_shuffle_epi32(x0, 0x4e), x0);
+        return _mm_cvtsi128_si32(v);
+    }
+
+    template<typename T>
+    int countLeadingZeros(T x);
+
+    template<>
+    __forceinline int countLeadingZeros<hkUint32>(hkUint32 x)
+    {
+        x |= x >> 1;
+        x |= x >> 2;
+        x |= x >> 4;
+        x |= x >> 8;
+        x |= x >> 16;
+        return 32 - countBitsSet(x);
+    }
+
+    template<>
+    __forceinline int countLeadingZeros<hkUint64>(hkUint64 x)
+    {
+        const int lo = countLeadingZeros<hkUint32>(hkUint32(x));
+        const int hi = countLeadingZeros<hkUint32>(hkUint32(x >> 32));
+        return (hi < 32) ? hi : 32 + lo;
+    }
+}
+
+struct hkQuadUlong
+{
+    __m128i xy;
+    __m128i zw;
+};
+
+class hkIntVector
+{
+public:
+    template<int I>
+    void setComponent(int x)
+    {
+        m_quad = _mm_insert_epi16(_mm_insert_epi16(m_quad, x, 2 * I), x >> 16, 2 * I + 1);
+    }
+
+    __m128i m_quad;
+};
+
+class hkInt64Vector4
+{
+public:
+    hkUint64 getComponent(int i) const { return reinterpret_cast<const hkUint64*>(&m_quad)[i]; }
+
+    template<int N>
+    void countLeadingZeros(hkIntVector& leadingZerosOut) const;
+
+    hkQuadUlong m_quad;
+};
+
+// Leading zero counts of the first N 64-bit components, in the first N lanes of leadingZerosOut.
+// src: PC_PDB_2019 0x141f27690
+template<int N>
+void hkInt64Vector4::countLeadingZeros(hkIntVector& leadingZerosOut) const
+{
+    countLeadingZeros<N - 1>(leadingZerosOut);
+    leadingZerosOut.setComponent<N - 1>(hkMath::countLeadingZeros<hkUint64>(getComponent(N - 1)));
+}
+
+template<>
+void hkInt64Vector4::countLeadingZeros<2>(hkIntVector& leadingZerosOut) const;
+
+template void hkInt64Vector4::countLeadingZeros<3>(hkIntVector& leadingZerosOut) const;
+}   // namespace f4m_141f27690
+
+// @f4 0x141f278d0
+// hkInt64Vector4::dot<3>   hksseint64vector4.inl:375
+namespace f4m_141f278e0 {
+#define HK_MASKTOCMP_F DAT_142ea1b60
+const hkSimdInt<128> (hkInt64Vector4::*force_emit)(hkIntVectorParameter) const = &hkInt64Vector4::dot<3>;
+}   // namespace f4m_141f278e0
+
+// @f4 0x141f27b90
+// hkInt64Vector4::dot_64<3>   hksseint64vector4.inl:465
+namespace f4m_141f27ba0 {
+#define HK_MASKTOCMP_F DAT_142ea1b60
+hkInt64 (hkInt64Vector4::*force_emit)(hkIntVectorParameter) const = &hkInt64Vector4::dot_64<3>;
+}   // namespace f4m_141f27ba0
+
+// @f4 0x141f27db0
+// hkMath::greatestCommonDivisor<unsigned __int64>   hkmathfuncs.h:1165
+namespace f4m_141f27dc0 {
+// hkMath_greatestCommonDivisor: 706 bytes.
+// Real name (PC_PDB_2019): hkMath::greatestCommonDivisor<unsigned __int64>
+// Declaration: unsigned __int64 hkMath::greatestCommonDivisor<unsigned __int64>(unsigned __int64 a, unsigned __int64 b)
+// Decorated: ??$greatestCommonDivisor@_K@hkMath@@YA_K_K0@Z
+// Original source file: Havok/Geometry/Collide/DataStructures/Planar/Memory/hkcdPlanarGeometryPlanesCollection.cpp
+// Tag it: // src: PC_PDB_2019 0x141f27dc0
+// Read it with `python3 f4check.py --disasm 0x141f27dc0` (from your own executable),
+// write it below, then check with `python3 f4check.py starter.cpp --pack .`
+
+template hkUint64 hkMath::greatestCommonDivisor<hkUint64>(hkUint64, hkUint64);
+}   // namespace f4m_141f27dc0
+
+// @f4 0x141f28080
+// hkIntVector::horizontalMaxS32<3>   hksseintvector.inl:1827
+namespace f4m_141f28090 {
+// int hkIntVector::horizontalMaxS32<3>() const
+// src: PC_PDB_2019 0x141f28090
+struct hkIntVector_141f28090
+{
+    __m128i m_quad;
+    int hkIntVector_horizontalMaxS32() const;
+};
+
+int hkIntVector_141f28090::hkIntVector_horizontalMaxS32() const
+{
+    const __m128i x = _mm_shuffle_epi32(m_quad, _MM_SHUFFLE(0, 0, 0, 0));
+    const __m128i y = _mm_shuffle_epi32(m_quad, _MM_SHUFFLE(1, 1, 1, 1));
+    const __m128i z = _mm_shuffle_epi32(m_quad, _MM_SHUFFLE(2, 2, 2, 2));
+    const __m128i gt0 = _mm_cmpgt_epi32(x, y);
+    const __m128i xy = _mm_or_si128(_mm_andnot_si128(gt0, y), _mm_and_si128(gt0, x));
+    const __m128i gt1 = _mm_cmpgt_epi32(xy, z);
+    const __m128i xyz = _mm_or_si128(_mm_and_si128(gt1, xy), _mm_andnot_si128(gt1, z));
+    return _mm_cvtsi128_si32(xyz);
+}
+}   // namespace f4m_141f28090
+
+// @f4 0x141f280d0
+// hkIntVector::horizontalMinS32<3>   hksseintvector.inl:1712
+namespace f4m_141f280e0 {
+class hkIntVector {
+public:
+    template <int N> int horizontalMinS32() const;
+    template <int I> void setBroadcast(const hkIntVector& v) { m_quad = _mm_shuffle_epi32(v.m_quad, _MM_SHUFFLE(I, I, I, I)); }
+    void setMinS32(const hkIntVector& a, const hkIntVector& b) {
+        const __m128i aLtB = _mm_cmpgt_epi32(b.m_quad, a.m_quad);
+        m_quad = _mm_or_si128(_mm_and_si128(aLtB, a.m_quad), _mm_andnot_si128(aLtB, b.m_quad));
+    }
+    int getComponent0() const { return _mm_cvtsi128_si32(m_quad); }
+    __m128i m_quad;
+};
+
+// src: PC_PDB_2019 0x141f280e0
+template <>
+int hkIntVector::horizontalMinS32<3>() const {
+    hkIntVector x, y, z;
+    y.setBroadcast<1>(*this);
+    x.setBroadcast<0>(*this);
+    z.setBroadcast<2>(*this);
+    x.setMinS32(x, y);
+    x.setMinS32(x, z);
+    return x.getComponent0();
+}
+}   // namespace f4m_141f280e0
+
+// @f4 0x141f28120
+// hkInt64Vector4::lessZero<hkVector4dComparison>   hksseint64vector4.inl:124
+namespace f4m_141f28130 {
+struct Mask32_141f28130
+{
+    int32_t v[8];
+};
+
+Mask32_141f28130* hkInt64Vector4_lessZero(const int32_t* source, Mask32_141f28130* dest)
+{
+    __m128i a = _mm_load_si128((const __m128i*)source);
+    __m128i b = _mm_load_si128((const __m128i*)(source + 4));
+    a = _mm_srai_epi32(a, 31);
+    b = _mm_srai_epi32(b, 31);
+    a = _mm_shuffle_epi32(a, 0xf5);
+    _mm_store_pd((double*)dest->v, _mm_castsi128_pd(a));
+    b = _mm_shuffle_epi32(b, 0xf5);
+    _mm_store_pd((double*)(dest->v + 4), _mm_castsi128_pd(b));
+    return dest;
+}
+}   // namespace f4m_141f28130
+
+// @f4 0x141f28150
+// hkIntVector::setComponent<1>   hksseintvector.inl:120
+namespace f4m_141f28160 {
+class hkIntVector {
+public:
+    template <int I> void setComponent(int value);
+    __m128i m_quad;
+};
+
+// src: PC_PDB_2019 0x141f28160
+template <>
+void hkIntVector::setComponent<1>(int value) {
+    m_quad = _mm_insert_epi16(_mm_insert_epi16(m_quad, value, 2), value >> 16, 3);
+}
+}   // namespace f4m_141f28160
+
+// @f4 0x141f28170
+// hkInt64Vector4::setComponent<3>   hksseint64vector4.inl:86
+namespace f4m_141f28180 {
+struct hkQuadUlong
+{
+    __m128i xy;
+    __m128i zw;
+};
+
+class hkInt64Vector4
+{
+public:
+    template <int Component>
+    void setComponent(__int64 value);
+
+    template <int Mode>
+    void setShiftRight(const hkInt64Vector4& v, int shift);
+
+private:
+    hkQuadUlong m_quad;
+};
+
+// src: PC_PDB_2019 0x141f28180
+template <>
+void hkInt64Vector4::setComponent<3>(__int64 value)
+{
+    m_quad.zw = _mm_unpacklo_epi64(
+        m_quad.zw,
+        _mm_unpacklo_epi64(
+            _mm_loadl_epi64(reinterpret_cast<const __m128i*>(&value)),
+            _mm_setzero_si128()));
+}
+}   // namespace f4m_141f28180
+
+// @f4 0x141f281a0
+// hkIntVector::setComponent<0>   hksseintvector.inl:114
+namespace f4m_141f281b0 {
+class hkIntVector
+{
+public:
+    template<int I>
+    void setComponent(int value);
+
+    __m128i m_quad;
+};
+
+// The game's component-0 version writes the value to the low lane and clears the other three.
+// src: PC_PDB_2019 0x141f281b0
+template<>
+void hkIntVector::setComponent<0>(int value)
+{
+    m_quad = _mm_cvtsi32_si128(value);
+}
+}   // namespace f4m_141f281b0
+
+// @f4 0x141f281b0
+// hkIntVector::setHorizontalMaxS32<3>   hksseintvector.inl:1781
+namespace f4m_141f281c0 {
+struct hkIntVector
+{
+    __m128i m_quad;
+    void hkIntVector_setHorizontalMaxS32(const hkIntVector& v);
+};
+// src: PC_PDB_2019 0x141f281c0
+void hkIntVector::hkIntVector_setHorizontalMaxS32(const hkIntVector& v)
+{
+    __m128i q = v.m_quad;
+    __m128i x = _mm_shuffle_epi32(q, 0);
+    __m128i y = _mm_shuffle_epi32(q, 0x55);
+    __m128i z = _mm_shuffle_epi32(q, 0xaa);
+    __m128i m1 = _mm_cmpgt_epi32(x, y);
+    __m128i t = _mm_or_si128(_mm_and_si128(m1, x), _mm_andnot_si128(m1, y));
+    __m128i m2 = _mm_cmpgt_epi32(t, z);
+    m_quad = _mm_or_si128(_mm_and_si128(m2, t), _mm_andnot_si128(m2, z));
+}
+}   // namespace f4m_141f281c0
+
+// @f4 0x141f28200
+// hkIntVector::setPermutation<17>   hksseintvector.inl:976
+namespace f4m_141f28210 {
+class hkIntVector
+{
+public:
+	template <int P> void setPermutation(const hkIntVector& v);
+	__m128i m_quad;
+};
+
+// src: PC_PDB_2019 0x141f28210
+template <>
+void hkIntVector::setPermutation<17>(const hkIntVector& v)
+{
+	m_quad = _mm_shuffle_epi32(v.m_quad, _MM_SHUFFLE(1, 1, 0, 0));
+}
+}   // namespace f4m_141f28210
+
+// @f4 0x141f28210
+// hkIntVector::setPermutation<8755>   hksseintvector.inl:976
+namespace f4m_141f28220 {
+class hkIntVector
+{
+public:
+	template <int P> void setPermutation(const hkIntVector& v);
+	__m128i m_quad;
+};
+
+// src: PC_PDB_2019 0x141f28220
+template <>
+void hkIntVector::setPermutation<8755>(const hkIntVector& v)
+{
+	m_quad = _mm_shuffle_epi32(v.m_quad, _MM_SHUFFLE(3, 3, 2, 2));
+}
+}   // namespace f4m_141f28220
+
+// @f4 0x141f28220
+// hkInt64Vector4::setPermutation<13107>   hksseint64vector4.inl:539
+namespace f4m_141f28230 {
+// src: PDB 1.10.155 (names and layouts of this function and its classes)
+
+struct hkQuadUlong
+{
+    __m128i lower;
+    __m128i upper;
+};
+
+class hkInt64Vector4
+{
+public:
+    hkQuadUlong m_quad;
+
+    void hkInt64Vector4_setPermutation(const hkInt64Vector4& v);
+};
+
+void hkInt64Vector4::hkInt64Vector4_setPermutation(const hkInt64Vector4& v)
+{
+    __m128d upper = _mm_load_pd((const double*)&v.m_quad.upper);
+    __m128d swapped = _mm_shuffle_pd(upper, upper, 3);
+    __m128i value = _mm_castpd_si128(swapped);
+    _mm_store_si128(&m_quad.upper, value);
+    _mm_store_si128(&m_quad.lower, value);
+}
+}   // namespace f4m_141f28230
+
+// @f4 0x141f28240
+// hkInt64Vector4::setShiftLeft<4>   hksseint64vector4.inl:225
+namespace f4m_141f28250 {
+// src: PDB 1.10.155 (names and layouts of this function and its classes)
+
+struct hkQuadUlong
+{
+    __m128i unknown000;
+    __m128i unknown010;
+};
+
+struct hkInt64Vector4
+{
+    hkQuadUlong m_quad;
+
+    void hkInt64Vector4_setShiftLeft(const hkInt64Vector4& v);
+};
+
+void hkInt64Vector4::hkInt64Vector4_setShiftLeft(const hkInt64Vector4& v)
+{
+    m_quad.unknown000 = _mm_slli_epi64(v.m_quad.unknown000, 4);
+    m_quad.unknown010 = _mm_slli_epi64(v.m_quad.unknown010, 4);
+}
+}   // namespace f4m_141f28250
+
+// @f4 0x141f28260
+// hkInt64Vector4::setShiftRight<1>   hksseint64vector4.inl:285
+namespace f4m_141f28270 {
+struct hkQuadUlong
+{
+    __m128i xy;
+    __m128i zw;
+};
+
+class hkInt64Vector4
+{
+public:
+    template <int Component>
+    void setComponent(__int64 value);
+
+    template <int Mode>
+    void setShiftRight(const hkInt64Vector4& v, int shift);
+
+private:
+    hkQuadUlong m_quad;
+};
+
+// src: PC_PDB_2019 0x141f28270
+template <>
+void hkInt64Vector4::setShiftRight<1>(const hkInt64Vector4& v, int shift)
+{
+    m_quad.xy = _mm_srli_epi64(v.m_quad.xy, shift);
+    m_quad.zw = _mm_srli_epi64(v.m_quad.zw, shift);
+}
+}   // namespace f4m_141f28270
+
+// @f4 0x141f28290
+// hkInt64Vector4::setShiftRight<0>   hksseint64vector4.inl:279
+namespace f4m_141f282a0 {
+class hkInt64Vector4
+{
+public:
+    __m128i m_quad[2];  // 0x00, 0x10
+
+    template <int SHIFT>
+    void setShiftRight(const hkInt64Vector4& v)
+    {
+        m_quad[0] = _mm_srli_epi64(v.m_quad[0], SHIFT);
+        m_quad[1] = _mm_srli_epi64(v.m_quad[1], SHIFT);
+    }
+};
+
+void hkInt64Vector4_setShiftRight(hkInt64Vector4* pThis, const hkInt64Vector4* pValue)
+{
+    pThis->setShiftRight<0>(*pValue);
+}
+}   // namespace f4m_141f282a0
+
+// @f4 0x141f282b0
+// hkSimdInt<128>::setShiftRight<25,1>   hkssesimdint128.inl:305
+namespace f4m_141f282c0 {
+void hkSimdInt_setShiftRight(__m128i* result, const __m128i* source)
+{
+    __m128i shifted = _mm_srli_si128(_mm_load_si128(source), 3);
+    __m128i high = _mm_slli_epi64(shifted, 0x3f);
+    __m128i low = _mm_srli_epi64(shifted, 1);
+    high = _mm_castps_si128(_mm_shuffle_ps(_mm_castsi128_ps(high), _mm_castsi128_ps(_mm_setzero_si128()), 0x4e));
+    _mm_store_si128(result, _mm_or_si128(high, low));
+}
+}   // namespace f4m_141f282c0
+
+// @f4 0x141f282e0
+// hkSimdInt<128>::setShiftRight<25>   hkssesimdint128.inl:311
+namespace f4m_141f282f0 {
+void hkSimdInt_setShiftRight_2(__m128i* result, const __m128i* source)
+{
+    __m128i shifted = _mm_srli_si128(_mm_load_si128(source), 3);
+    __m128i high = _mm_slli_epi64(shifted, 0x3f);
+    __m128i low = _mm_srli_epi64(shifted, 1);
+    high = _mm_castps_si128(_mm_shuffle_ps(_mm_castsi128_ps(high), _mm_castsi128_ps(_mm_setzero_si128()), 0x4e));
+    _mm_store_si128(result, _mm_or_si128(high, low));
+}
+}   // namespace f4m_141f282f0
+
+// @f4 0x141f28370
+// hkcdPlanarGeometryPredicates::OrientationCacheBase<12>::~OrientationCacheBase<12>
+namespace f4m_141f28380 {
+// src: PC_PDB_2019 0x140060630 (twin 0x141f28380)
+
+struct hkMemoryAllocator_141f28380 {
+    virtual void V0() = 0;
+    virtual void* bufAlloc(int numBytes) = 0;
+    virtual void V2() = 0;
+    virtual void V3() = 0;
+    virtual void bufFree(void* p, int numBytes) = 0;
+};
+
+extern "C" void* hkContainerHeapAllocator_s_alloc;
+
+struct Elem_141f28380 {
+    uint64_t f[2];
+};
+
+template <typename T>
+struct hkArray_141f28380 {
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+
+    void clearAndDeallocate() {
+        m_size = 0;
+        if ((m_capacityAndFlags & 0x80000000) == 0) {
+            reinterpret_cast<hkMemoryAllocator_141f28380*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
+                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+        }
+        m_data = nullptr;
+        m_capacityAndFlags = 0x80000000;
+    }
+};
+
+template struct hkArray_141f28380<Elem_141f28380>;
+}   // namespace f4m_141f28380
+
+// @f4 0x141f284e0
+// hkcdPlanarGeometryPredicates::OrientationCacheBase<12>::`scalar deleting destructor'
+namespace f4m_141f284f0 {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
+extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
+
+struct HeapAlloc {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void Free(void* p, uint32_t size);
+};
+
+extern "C" void* hkContainerHeapAllocator_s_alloc[];
+
+struct TlsAlloc {
+    virtual void v0();
+    virtual void v1();
+    virtual void Free(void* p, uint32_t size);
+};
+
+struct TlsBlock {
+    uint8_t unk00[0x58];
+    TlsAlloc* alloc58;
+};
+
+struct hkArr {
+    void* data;
+    uint32_t size;
+    uint32_t capAndFlags;
+};
+
+hkArr* target_141f284f0(hkArr* self, uint32_t flags) {
+    uint32_t cap = self->capAndFlags;
+    self->size = 0;
+    if ((cap & 0x80000000u) == 0) {
+        reinterpret_cast<HeapAlloc*>(hkContainerHeapAllocator_s_alloc)->Free(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(16)));
+    }
+    self->data = nullptr;
+    self->capAndFlags = 0x80000000u;
+    if (flags & 1) {
+        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+        tls->alloc58->Free(self, 0x30);
+    }
+    return self;
+}
+}   // namespace f4m_141f284f0
+
+// @f4 0x141f28560
+// hkcdPlanarGeometryPlanesCollection::`scalar deleting destructor'
+namespace f4m_141f28570 {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
+extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
+extern "C" void hkcdPlanarGeometryPlanesCollection_dtor(void* self);
+
+struct Allocator {
+    virtual void v0();
+    virtual void v1();
+    virtual void Free(void* p, uint32_t size);
+};
+
+struct TlsBlock {
+    uint8_t unk00[0x58];
+    Allocator* alloc58;
+};
+
+struct hkObj {
+    void* vtbl;
+    uint16_t unk08;
+    uint16_t memSizeAndFlags;
+};
+
+hkObj* target_141f28570(hkObj* self, uint32_t flags) {
+    hkcdPlanarGeometryPlanesCollection_dtor(self);
+    if (flags & 1) {
+        uint16_t sz = self->memSizeAndFlags;
+        uint32_t allocSize = (sz == 0xffff) ? 0x40 : sz;
+        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+        tls->alloc58->Free(self, allocSize);
+    }
+    return self;
+}
+}   // namespace f4m_141f28570
+
+// @f4 0x141f28780
+// hkArrayBase<hkcdPlanarGeometryPrimitives::Plane>::_expandBy   hkarray.inl:351
+namespace f4m_141f28790 {
+class hkMemoryAllocator {
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+    virtual void* bufAlloc(int& reqNumBytes);
+    virtual void bufFree(void* p, int numBytes);
+};
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
+struct hkContainerHeapAllocator {
+    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
+};
+struct hkResult {
+    hkResult() {}
+    int m_enum;
+};
+struct hkArrayUtil {
+    static hkResult _reserve(hkMemoryAllocator& a, void* array, int reqCapacity, int sizeElem);
+};
+template <typename T>
+class hkArrayBase {
+public:
+    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
+    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+    void _reserve(hkMemoryAllocator& alloc, int n) {
+        const int capacity = getCapacity();
+        if (capacity < n) {
+            int cap2 = 2 * capacity;
+            int newSize = (n < cap2) ? cap2 : n;
+            hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
+        }
+    }
+    T* _expandBy(hkMemoryAllocator& alloc, int n);
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+template <typename T, typename Allocator>
+class hkArray : public hkArrayBase<T> {
+public:
+    ~hkArray();
+    void releaseMemory() {
+        if ((this->m_capacityAndFlags & hkArrayBase<T>::DONT_DEALLOCATE_FLAG) == 0)
+            Allocator::get().bufFree(this->m_data, this->getCapacity() * sizeof(T));
+        this->m_data = 0;
+        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
+    }
+};
+
+namespace hkcdPlanarGeometryPrimitives { struct Plane { int64_t m_iEqn[4]; double m_dEqn[4]; }; }
+typedef hkcdPlanarGeometryPrimitives::Plane GPlane;
+
+// src: PC_PDB_2019 0x141f28790
+template <>
+GPlane* hkArrayBase<GPlane>::_expandBy(hkMemoryAllocator& alloc, int n) {
+    const int oldSize = m_size;
+    _reserve(alloc, oldSize + n);
+    m_size += n;
+    return m_data + oldSize;
+}
+}   // namespace f4m_141f28790
+
+// @f4 0x141f288b0
+// hkArrayBase<hkcdPlanarGeometryPrimitives::Plane>::_setSize   hkarray.inl:310
+namespace f4m_141f288c0 {
+class hkMemoryAllocator {};
+struct hkResult {
+    int m_enum;
+    hkResult(int e = 0) : m_enum(e) {}
+};
+struct hkArrayUtil {
+    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
+};
+struct Elem_141f288c0 {
+    uint8_t unk00[64];
+};
+template <typename T>
+class hkArrayBase {
+public:
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+    void _setSize(hkMemoryAllocator& alloc, int n);
+};
+
+// src: PC_PDB_2019 0x141f288c0
+template <>
+void hkArrayBase<Elem_141f288c0>::_setSize(hkMemoryAllocator& alloc, int n) {
+    int cap = m_capacityAndFlags & 0x3fffffff;
+    if (cap < n) {
+        int cap2 = 2 * cap;
+        int newCap = (n < cap2) ? cap2 : n;
+        hkArrayUtil::_reserve(alloc, this, newCap, static_cast<int>(sizeof(Elem_141f288c0)));
+    }
+    m_size = n;
+}
+}   // namespace f4m_141f288c0
+
+// @f4 0x141f289b0
+// hkcdPlanarGeometryPlanesCollection::clearCaches   hkcdplanargeometryplanescollection.inl:138
+namespace f4m_141f289c0 {
+struct Object;
+struct Object2;
+struct Object3;
+struct Object4;
+struct Object5;
+
+struct Object
+{
+    uint8_t pad0[0x30];
+    Object2* m30; // +0x30
+};
+
+struct Object2
+{
+    void* m0; // +0x0
+    int m8; // +0x8
+    int mc; // +0xc
+};
+
+struct Object3
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4(void*, int);
+};
+
+struct Object4
+{
+    uint8_t pad0[0x58];
+    Object5* m58; // +0x58
+};
+
+struct Object5
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2(void*, int);
+};
+
+extern int hkMemoryRouter_s_memoryRouter;
+extern unsigned char hkContainerHeapAllocator_s_alloc[];
+extern "C" __declspec(dllimport) Object4* __stdcall TlsGetValue(int);
+
+void hkcdPlanarGeometryPlanesCollection_clearCaches(Object* apArg1)
+{
+    void* value3 = apArg1->m30;
+    if (apArg1->m30 != 0)
+    {
+        Object2* value = apArg1->m30;
+        int value2 = apArg1->m30->mc;
+        apArg1->m30->m8 = 0;
+        if (value2 >= 0)
+        {
+            ((Object3*)hkContainerHeapAllocator_s_alloc)->vf4(value->m0, (value2 & 0x3fffffff) * 0x10);
+        }
+        value->m0 = 0;
+        value->mc = 0x80000000;
+        TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->vf2(value, 0x30);
+        apArg1->m30 = 0;
+        value3 = value;
+    }
+}
+}   // namespace f4m_141f289c0
+
+// @f4 0x141f28a40
+// hkcdPlanarGeometryPrimitives::Plane::computeApproxEquation   hkcdplanargeometryprimitives.inl:216
+namespace f4m_141f28a50 {
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison
+void (hkcdPlanarGeometryPrimitives::Plane::*force_emit)() = &hkcdPlanarGeometryPrimitives::Plane::computeApproxEquation;
+}   // namespace f4m_141f28a50
+
+// @f4 0x141f28eb0
+// hkSimdInt<128>::countTrailingZeros   hkssesimdint128.inl:362
+namespace f4m_141f28ec0 {
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison
+int (hkSimdInt<128>::*force_emit)() const = &hkSimdInt<128>::countTrailingZeros;
+}   // namespace f4m_141f28ec0
+
+// @f4 0x141f29110
+// hkArray<hkcdPlanarGeometryPrimitives::Plane,hkContainerHeapAllocator>::expandBy   hkarray.h:352
+namespace f4m_141f29120 {
+class hkMemoryAllocator {
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+    virtual void* bufAlloc(int& reqNumBytes);
+    virtual void bufFree(void* p, int numBytes);
+};
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
+struct hkContainerHeapAllocator {
+    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
+};
+struct hkResult {
+    hkResult() {}
+    int m_enum;
+};
+struct hkArrayUtil {
+    static hkResult _reserve(hkMemoryAllocator& a, void* array, int reqCapacity, int sizeElem);
+};
+template <typename T>
+class hkArrayBase {
+public:
+    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
+    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+    void _reserve(hkMemoryAllocator& alloc, int n) {
+        const int capacity = getCapacity();
+        if (capacity < n) {
+            int cap2 = 2 * capacity;
+            int newSize = (n < cap2) ? cap2 : n;
+            hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
+        }
+    }
+    T* _expandBy(hkMemoryAllocator& alloc, int n);
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+template <typename T, typename Allocator>
+class hkArray : public hkArrayBase<T> {
+public:
+    ~hkArray();
+    T* expandBy(int n);
+    void releaseMemory() {
+        if ((this->m_capacityAndFlags & hkArrayBase<T>::DONT_DEALLOCATE_FLAG) == 0)
+            Allocator::get().bufFree(this->m_data, this->getCapacity() * sizeof(T));
+        this->m_data = 0;
+        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
+    }
+};
+
+namespace hkcdPlanarGeometryPrimitives { struct Plane { int64_t m_iEqn[4]; double m_dEqn[4]; }; }
+typedef hkcdPlanarGeometryPrimitives::Plane GPlane;
+
+// src: PC_PDB_2019 0x141f29120
+template <>
+GPlane* hkArray<GPlane, hkContainerHeapAllocator>::expandBy(int n) {
+    const int oldSize = this->m_size;
+    this->_reserve(hkContainerHeapAllocator::get(), oldSize + n);
+    this->m_size += n;
+    return this->m_data + oldSize;
+}
+}   // namespace f4m_141f29120
+
+// @f4 0x141f29260
+// hkInt64Vector4::set   hksseint64vector4.inl:38
+namespace f4m_141f29270 {
+// addr: 0x141f29270
+// src: Fallout standard vector store implementation
+
+struct DataBlock_141f29270_141f29270 {
+    uint64_t v0;
+    uint64_t v1;
+    uint64_t v2;
+    uint64_t v3;
+};
+
+void hkInt64Vector4_set(DataBlock_141f29270_141f29270* dst, uint64_t rdx, uint64_t r8, uint64_t r9, uint64_t stack50)
+{
+    __m128i x0;
+    x0.m128i_u64[0] = rdx;
+    x0.m128i_u64[1] = r8;
+    
+    __m128i x1;
+    x1.m128i_u64[0] = r9;
+    x1.m128i_u64[1] = stack50;
+
+    _mm_store_si128((__m128i*)&dst->v0, x0);
+    _mm_store_si128((__m128i*)&dst->v2, x1);
+}
+}   // namespace f4m_141f29270
+
+// @f4 0x141f292c0
+// hkcdPlanarGeometryPrimitives::Plane::setExactEquation   hkcdplanargeometryprimitives.inl:53
+namespace f4m_141f292d0 {
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison
+void (hkcdPlanarGeometryPrimitives::Plane::*force_emit)(const hkInt64Vector4&, const hkSimdInt<128>&, bool) = &hkcdPlanarGeometryPrimitives::Plane::setExactEquation;
+}   // namespace f4m_141f292d0
+
+// @f4 0x141f29ac0
+// hkSimdInt<128>::setGreatestCommonDivisor   hksimdint128.inl:131
+namespace f4m_141f29ad0 {
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison
+void (hkSimdInt<128>::*force_emit)(const hkSimdInt<128>&, const hkSimdInt<128>&) = &hkSimdInt<128>::setGreatestCommonDivisor;
+}   // namespace f4m_141f29ad0
+
+// @f4 0x141f29e60
+// hkArray<hkcdPlanarGeometryPrimitives::Plane,hkContainerHeapAllocator>::setSize   hkarray.h:348
+namespace f4m_141f29e70 {
+class hkMemoryAllocator {};
+struct hkResult {
+    int m_enum;
+    hkResult(int e = 0) : m_enum(e) {}
+};
+struct hkArrayUtil {
+    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
+};
+extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+struct Alloc_141f29e70 {
+    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
+};
+struct Elem_141f29e70 {
+    uint8_t unk00[64];
+};
+template <typename T>
+class hkArrayBase {
+public:
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+template <typename T, typename Alloc>
+class hkArray : public hkArrayBase<T> {
+public:
+    void setSize(int n);
+};
+
+// src: PC_PDB_2019 0x141f29e70
+template <>
+void hkArray<Elem_141f29e70, Alloc_141f29e70>::setSize(int n) {
+    int cap = m_capacityAndFlags & 0x3fffffff;
+    if (cap < n) {
+        int cap2 = 2 * cap;
+        int newCap = (n < cap2) ? cap2 : n;
+        hkArrayUtil::_reserve(Alloc_141f29e70::get(), this, newCap, static_cast<int>(sizeof(Elem_141f29e70)));
+    }
+    m_size = n;
+}
+}   // namespace f4m_141f29e70
+
+// @f4 0x141f29ec0
+// hkSimdInt<128>::setUnsignedDiv   hksimdint.inl:352
+namespace f4m_141f29ed0 {
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison
+void (hkSimdInt<128>::*force_emit)(const hkSimdInt<128>&, const hkSimdInt<128>&) = &hkSimdInt<128>::setUnsignedDiv;
+}   // namespace f4m_141f29ed0
+
+// @f4 0x141f2a290
+// hkInt64Vector4::setUnsignedDiv   hksseint64vector4.inl:758
+namespace f4m_141f2a2a0 {
+struct hkQuadUlong
+{
+    __m128i xy;
+    __m128i zw;
+};
+
+class hkInt64Vector4
+{
+public:
+    void setUnsignedDiv(const hkInt64Vector4& a, const hkInt64Vector4& b);
+
+private:
+    hkQuadUlong m_quad;
+};
+
+// src: PC_PDB_2019 0x141f2a2a0
+void hkInt64Vector4::setUnsignedDiv(const hkInt64Vector4& a, const hkInt64Vector4& b)
+{
+    __declspec(align(16)) const unsigned __int64 quotients[4] = {
+        a.m_quad.xy.m128i_u64[0] / b.m_quad.xy.m128i_u64[0],
+        a.m_quad.xy.m128i_u64[1] / b.m_quad.xy.m128i_u64[1],
+        a.m_quad.zw.m128i_u64[0] / b.m_quad.zw.m128i_u64[0],
+        a.m_quad.zw.m128i_u64[1] / b.m_quad.zw.m128i_u64[1]
+    };
+    m_quad.xy = _mm_load_si128(reinterpret_cast<const __m128i*>(quotients));
+    m_quad.zw = _mm_load_si128(reinterpret_cast<const __m128i*>(quotients + 2));
+}
+}   // namespace f4m_141f2a2a0
+
+// @f4 0x141f2a370
+// hkcdPlanarGeometryPrimitives::Plane::simplify   hkcdplanargeometryprimitives.inl:186
+namespace f4m_141f2a380 {
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison
+struct _Emit : hkcdPlanarGeometryPrimitives::Plane {
+    typedef void (hkcdPlanarGeometryPrimitives::Plane::*Fn)();
+    static Fn get() { return &hkcdPlanarGeometryPrimitives::Plane::simplify; }
+};
+_Emit::Fn force_emit = _Emit::get();
+}   // namespace f4m_141f2a380
+
+// @f4 0x141f2a7a0
+// hkArray<hkcdPlanarGeometryPrimitives::Plane,hkContainerHeapAllocator>::swap   hkarray.inl:590
+namespace f4m_141f2a7b0 {
+void hkArray_swap(uint64_t *argument1,uint64_t *argument2)
+{
+  uint32_t value1;
+  uint64_t value2;
+
+  value2 = *argument1;
+  *argument1 = *argument2;
+  *argument2 = value2;
+  value1 = *(uint32_t *)(argument1 + 1);
+  *(uint32_t *)(argument1 + 1) = *(uint32_t *)(argument2 + 1);
+  *(uint32_t *)(argument2 + 1) = value1;
+  value1 = *(uint32_t *)((int64_t)argument1 + 0xc);
+  *(uint32_t *)((int64_t)argument1 + 0xc) = *(uint32_t *)((int64_t)argument2 + 0xc);
+  *(uint32_t *)((int64_t)argument2 + 0xc) = value1;
+  return;
+}
+}   // namespace f4m_141f2a7b0

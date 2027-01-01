@@ -1,0 +1,17 @@
+// The inline functions and templates of headers that the original's compiler wrote out for BGSNote.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#include "shared/formcomponents/tesform.h"
+#include "shared/formcomponents/tesformdef.h"
+#include "shared/tesforms/character/bgsnote.h"
+#include "shared/tesforms/objects/tesobjectdef.h"
+
+template ConcreteFormFactory<BGSNote, 50>::ConcreteFormFactory(char const *);
+template ConcreteObjectFormFactory<BGSNote, 50, 54, 1>::ConcreteObjectFormFactory(char const *);
+template ConcreteFormFactory<BGSNote, 50>::~ConcreteFormFactory<BGSNote, 50>();
+template ConcreteObjectFormFactory<BGSNote, 50, 54, 1>::~ConcreteObjectFormFactory<BGSNote, 50, 54, 1>();
+template TESForm * ConcreteFormFactory<BGSNote, 50>::Create();
+template ENUM_FORM_ID ConcreteFormFactory<BGSNote, 50>::GetFormID() const;
+template char const * ConcreteFormFactory<BGSNote, 50>::GetFormName() const;
+template OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory<BGSNote, 50, 54, 1>::GetObjectCategory() const;
+template char const * ConcreteObjectFormFactory<BGSNote, 50, 54, 1>::GetObjectName() const;
+template OBJECT_TYPE ConcreteObjectFormFactory<BGSNote, 50, 54, 1>::GetObjectType() const;

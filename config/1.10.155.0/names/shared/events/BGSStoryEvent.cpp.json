@@ -1,5 +1,11 @@
 {
-"1": {
+"2": {
+"??0BGSStoryEvent@f4m_1407ec560@@QEAA@IPEBX@Z": "??0BGSStoryEvent@@QEAA@IPEBX@Z",
+"?GetEventMemberArray@BGSStoryEventManager@f4m_1407ec560@@QEBAPEBV?$BSTArray@VBGSStoryEventMember@f4m_1407ec560@@VBSTArrayHeapAllocator@@@2@I@Z": "?GetEventMemberArray@BGSStoryEventManager@@QEBAPEBV?$BSTArray@VBGSStoryEventMember@@VBSTArrayHeapAllocator@@@@I@Z",
+"?QInstance@?$BSTSingletonImplicit@VBGSStoryEventManager@f4m_1407ec560@@@f4m_1407ec560@@SAAEAVBGSStoryEventManager@2@XZ": "?QInstance@?$BSTSingletonImplicit@VBGSStoryEventManager@@@@SAAEAVBGSStoryEventManager@@XZ",
+"?etMemContextS@f4m_1407ec560@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+},
+"3": {
 "??_R0?AVBGSKeyword@f4m_1407ec940@@@8": "??_R0?AVBGSKeyword@@@8",
 "??_R0?AVBGSLocation@f4m_1407ec940@@@8": "??_R0?AVBGSLocation@@@8",
 "??_R0?AVTESForm@f4m_1407ec940@@@8": "??_R0?AVTESForm@@@8",
@@ -57,11 +63,5 @@
 "BGSStoryEventManager_GetEventMemberArray": "?GetEventMemberArray@BGSStoryEventManager@@QEBAPEBV?$BSTArray@VBGSStoryEventMember@@VBSTArrayHeapAllocator@@@@I@Z",
 "BGSStoryEvent_CheckMemberType": "?CheckMemberType@BGSStoryEvent@@IEBA_NIH@Z",
 "BSTSingletonImplicit_QInstance": "?QInstance@?$BSTSingletonImplicit@VBGSStoryEventManager@@@@SAAEAVBGSStoryEventManager@@XZ"
-},
-"2": {
-"??0BGSStoryEvent@f4m_1407ec560@@QEAA@IPEBX@Z": "??0BGSStoryEvent@@QEAA@IPEBX@Z",
-"?GetEventMemberArray@BGSStoryEventManager@f4m_1407ec560@@QEBAPEBV?$BSTArray@VBGSStoryEventMember@f4m_1407ec560@@VBSTArrayHeapAllocator@@@2@I@Z": "?GetEventMemberArray@BGSStoryEventManager@@QEBAPEBV?$BSTArray@VBGSStoryEventMember@@VBSTArrayHeapAllocator@@@@I@Z",
-"?QInstance@?$BSTSingletonImplicit@VBGSStoryEventManager@f4m_1407ec560@@@f4m_1407ec560@@SAAEAVBGSStoryEventManager@2@XZ": "?QInstance@?$BSTSingletonImplicit@VBGSStoryEventManager@@@@SAAEAVBGSStoryEventManager@@XZ",
-"?etMemContextS@f4m_1407ec560@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 }
 }

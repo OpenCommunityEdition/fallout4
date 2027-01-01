@@ -1,5 +1,16 @@
 {
-"1": {
+"2": {
+"??_7BGSProcedureBase@f4m_1406e4ed0@@6B@": "??_7BGSProcedureBase@@6B@",
+"??_7BGSProcedureHoldPosition@f4m_1406e4ed0@@6B@": "??_7BGSProcedureHoldPosition@@6B@",
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?BSTArrayBase_ctor@f4m_1406e4ed0@@YAPEAUBSTArrayBase@@PEAU2@@Z": "??0BSTArrayBase@@QEAA@XZ",
+"?BSTArrayHeapAllocator_ctor@f4m_1406e4ed0@@YAPEAVBSTArrayHeapAllocator@@PEAV2@@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ",
+"?BSTDerivedCreator_Create@f4m_1406e4ed0@@YAPEAVBGSProcedureBase@1@XZ": "?Create@?$BSTDerivedCreator@VBGSProcedureHoldPosition@@VIProcedure@@@@UEBAPEAVIProcedure@@XZ",
+"?DAT_1438cc980@f4m_1406e4ed0@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_1406e4ed0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?MemoryManager_UpdateInitState@f4m_1406e4ed0@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
+},
+"3": {
 "??0?$AutoRegisterCreator@VBGSProcedureHoldPosition@f4m_1406e4b80@@V?$BSTCreateFactoryManager@VBSFixedString@f4m_1406e4b80@@VIProcedure@2@$0BAA@@2@@f4m_1406e4b80@@QEAA@AEAVBSFixedString@1@@Z": "??0?$AutoRegisterCreator@VBGSProcedureHoldPosition@@V?$BSTCreateFactoryManager@VBSFixedString@@VIProcedure@@$0BAA@@@@@QEAA@AEBVBSFixedString@@@Z",
 "??0?$BGSProcedureTyped@VBGSProcedureBase@f4m_1406e4c20@@$1?kProcedureHoldPositionParamTypes@2@3QBUBGSProcedureParamInfo@2@B@f4m_1406e4c20@@QEAA@XZ": "??0?$BGSProcedureTyped@VBGSProcedureBase@@$1?kProcedureHoldPositionParamTypes@@3QBUBGSProcedureParamInfo@@B@@QEAA@XZ",
 "??_7?$AutoRegisterCreator@VBGSProcedureHoldPosition@f4m_1406e4040@@V?$BSTCreateFactoryManager@VBSFixedString@f4m_1406e4040@@VIProcedure@2@$0BAA@@2@@f4m_1406e4040@@6B@": "??_7?$AutoRegisterCreator@VBGSProcedureHoldPosition@@V?$BSTCreateFactoryManager@VBSFixedString@@VIProcedure@@$0BAA@@@@@6B@",
@@ -21,7 +32,6 @@
 "?BGSLoadGameBuffer_LoadStringA@BGSLoadGameBuffer@f4m_1406e4430@@QEAAXAEAVBSFixedString@2@@Z": "?LoadStringA@BGSLoadGameBuffer@@QEAAXAEAVBSFixedString@@@Z",
 "?BGSProcedureBase_dtor@f4m_1406e4dc0@@YAXPEAXH@Z": "??1BGSProcedureBase@@UEAA@XZ",
 "?BGSProcedureBase_dtor@f4m_1406e4e70@@YAXPEAX@Z": "??1BGSProcedureBase@@UEAA@XZ",
-"?BGSProcedureCleanUpContext_QActorPackage@f4m_1406e4fd0@@YAPEAXPEAUUnkObject@1@@Z": "?QActorPackage@BGSProcedureCleanUpContext@@QEAAAEAVActorPackage@@XZ",
 "?BGSProcedureHoldPositionExecState_ApplyHoldTarget@f4m_1406e41a0@@YAXPEAX0@Z": "?CleanUp@BGSProcedureHoldPositionExecState@@UEAAXAEAVBGSProcedureCleanUpContext@@@Z",
 "?BGSProcedureHoldPositionExecState_InitLoadGame@f4m_1406e46e0@@YAXPEAUState@1@PEAX@Z": "?InitLoadGame@BGSProcedureHoldPositionExecState@@UEAAXPEAVBGSLoadFormBuffer@@@Z",
 "?BGSProcedureHoldPositionExecState_RecycleChildren@f4m_1406e4170@@YAXPEAX@Z": "?RecycleChildren@BGSProcedureHoldPositionExecState@@UEAAXXZ",
@@ -325,16 +335,5 @@
 "InitSDM_2_destroy_autoRegBGSProcedureHoldPosition": "`BGSProcedureHoldPosition::InitSDM'::`2'::`dynamic atexit destructor for 'autoRegBGSProcedureHoldPosition''",
 "atexit_f": "atexit",
 "autoRegBGSProcedureHoldPosition_f": "autoRegBGSProcedureHoldPosition"
-},
-"2": {
-"??_7BGSProcedureBase@f4m_1406e4ed0@@6B@": "??_7BGSProcedureBase@@6B@",
-"??_7BGSProcedureHoldPosition@f4m_1406e4ed0@@6B@": "??_7BGSProcedureHoldPosition@@6B@",
-"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?BSTArrayBase_ctor@f4m_1406e4ed0@@YAPEAUBSTArrayBase@@PEAU2@@Z": "??0BSTArrayBase@@QEAA@XZ",
-"?BSTArrayHeapAllocator_ctor@f4m_1406e4ed0@@YAPEAVBSTArrayHeapAllocator@@PEAV2@@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ",
-"?BSTDerivedCreator_Create@f4m_1406e4ed0@@YAPEAVBGSProcedureBase@1@XZ": "?Create@?$BSTDerivedCreator@VBGSProcedureHoldPosition@@VIProcedure@@@@UEBAPEAVIProcedure@@XZ",
-"?DAT_1438cc980@f4m_1406e4ed0@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_1406e4ed0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_UpdateInitState@f4m_1406e4ed0@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
 }
 }

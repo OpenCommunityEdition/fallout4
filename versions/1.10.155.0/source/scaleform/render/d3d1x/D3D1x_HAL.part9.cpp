@@ -934,11 +934,3 @@ namespace f4m_142150760 {
 struct Obj_142150760 { unsigned f; virtual void Render_ProfileModifier_SetFillFlags(int, unsigned flags); };
 void Obj_142150760::Render_ProfileModifier_SetFillFlags(int, unsigned flags) { f = flags; }
 }   // namespace f4m_142150760
-
-// @f4 0x142150760
-// Scaleform::Render::ProfileViews::SetFillFlags   render_profiler.h:259
-namespace f4m_142150770 {
-// Empty stub: returns immediately without touching any state.
-void Render_ProfileViews_SetFillFlags() {
-}
-}   // namespace f4m_142150770

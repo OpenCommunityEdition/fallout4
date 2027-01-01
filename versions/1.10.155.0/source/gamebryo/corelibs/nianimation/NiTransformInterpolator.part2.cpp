@@ -550,25 +550,6 @@ bool NiQuatTransform_op_differs(const void* thisTransform, const void* otherTran
 }
 }   // namespace f4m_141c20d60
 
-// @f4 0x141c20dc0
-// NiQuaternion::operator!=   niquaternion.inl:147
-namespace f4m_141c20dd0 {
-struct Vector4
-{
-    float x;
-    float y;
-    float z;
-    float w;
-};
-
-bool NiQuaternion_op_differs(const Vector4* first, const Vector4* second)
-{
-    if (first->x == second->x && first->y == second->y && first->z == second->z && first->w == second->w)
-        return false;
-    return true;
-}
-}   // namespace f4m_141c20dd0
-
 // @f4 0x141c20f90
 // NiQuatTransform::IsTransformInvalid   niquattransform.inl:140
 namespace f4m_141c20fa0 {
@@ -585,38 +566,3 @@ bool IsBoundUnset_141c20fa0(const float* values)
     return false;
 }
 }   // namespace f4m_141c20fa0
-
-// @f4 0x142af0ad0
-// `dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''   niquaternion.inl:220
-namespace f4m_142af0ae0 {
-extern float DAT_142d055b0;
-extern float DAT_142d055b4;
-extern float ISQRT_ADDITIVE_CONSTANT_f;
-// Stores the ratio of the value to the square root of the base.
-void init_ISQRT_ADDITIVE_CONSTANT()
-{
-    ISQRT_ADDITIVE_CONSTANT_f = DAT_142d055b4 / sqrtf(DAT_142d055b0);
-}
-}   // namespace f4m_142af0ae0
-
-// @f4 0x142af0af0
-// `dynamic initializer for 'ISQRT_FACTOR''   niquaternion.inl:222
-namespace f4m_142af0b00 {
-extern "C" float DAT_142d055b0;
-extern "C" float DAT_142c5d278;
-extern "C" float DAT_142d055b4;
-extern "C" float ISQRT_FACTOR_f;
-
-void init_ISQRT_FACTOR()
-{
-    float val1 = DAT_142d055b0;
-    float val2 = DAT_142c5d278;
-    float val3 = DAT_142d055b4;
-
-    float sqrt_val = std::sqrt(val1);
-    float product = sqrt_val * val1;
-    float result = (val2 / product) * val3;
-
-    ISQRT_FACTOR_f = result;
-}
-}   // namespace f4m_142af0b00

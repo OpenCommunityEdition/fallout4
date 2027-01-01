@@ -1,21 +1,4 @@
 {
-"1": {
-"??$NiBinaryStreamSave@M@f4m_141b8fd30@@YAXAEAVNiBinaryStream@0@PEAMI@Z": "??$NiBinaryStreamSave@M@@YAXAEAVNiBinaryStream@@PEBMI@Z",
-"?DEG_1_f@f4m_142aee890@@3MA": "DEG_1",
-"?DEG_1_f@f4m_142aee8b0@@3MA": "DEG_1",
-"?DEG_1_f@f4m_142aee8d0@@3MA": "DEG_1",
-"?DEG_360_f@f4m_142aee8b0@@3MA": "DEG_360",
-"?DEG_90_f@f4m_142aee8d0@@3MA": "DEG_90",
-"?DEG_TO_RAD@f4m_142aee890@@3MA": "DEG_TO_RAD",
-"?NiPoint3_SaveBinary@f4m_141b8f9f0@@YA_K_K0@Z": "?SaveBinary@NiPoint3@@QEBAXAEAVNiStream@@@Z",
-"?NiStreamLoadBinary_f@f4m_141b8fd60@@YAXPEAUObject@1@_K@Z": "??$NiStreamLoadBinary@M@@YAXAEAVNiStream@@AEAM@Z",
-"?NiStreamSaveBinary_f@Reader@f4m_141b8fd90@@QEAAXPEAX@Z": "??$NiStreamSaveBinary@M@@YAXAEAVNiStream@@AEBM@Z",
-"?TransformPoint@NiPoint3@f4m_141b8f880@@QEBAXAEBVNiTransform@2@AEAV12@@Z": "?TransformPoint@NiPoint3@@QEBAXAEBVNiTransform@@AEAV1@@Z",
-"?init_DEG_1@f4m_142aee890@@YAXXZ": "`dynamic initializer for 'DEG_1''",
-"?init_DEG_360@f4m_142aee8b0@@YAXXZ": "`dynamic initializer for 'DEG_360''",
-"?init_DEG_90@f4m_142aee8d0@@YAXXZ": "`dynamic initializer for 'DEG_90''",
-"NiPoint3_LoadBinary": "?LoadBinary@NiPoint3@@QEAAXAEAVNiStream@@@Z"
-},
 "2": {
 "?DAT_142c48d68@f4m_141b8f6d0@@3MA": "__real@7f7fffff",
 "?DEG_1@f4m_141b8f7d0@@3MA": "DEG_1",
@@ -27,5 +10,10 @@
 "?NiMalloc@f4m_141b8fa80@@YAPEAX_K@Z": "?_NiMalloc@@YAPEAX_K@Z",
 "?NiPoint3_GetZAngleFromVector@f4m_141b8f780@@YAMPEAVNiPoint3@1@@Z": "?GetZAngleFromVector@NiPoint3@@QEBAMXZ",
 "?NiPoint3_InitSqrtTable@f4m_141b8fa80@@YAPEAIXZ": "?InitSqrtTable@NiPoint3@@KAPEAIXZ"
+},
+"3": {
+"?NiPoint3_SaveBinary@f4m_141b8f9f0@@YA_K_K0@Z": "?SaveBinary@NiPoint3@@QEBAXAEAVNiStream@@@Z",
+"?TransformPoint@NiPoint3@f4m_141b8f880@@QEBAXAEBVNiTransform@2@AEAV12@@Z": "?TransformPoint@NiPoint3@@QEBAXAEBVNiTransform@@AEAV1@@Z",
+"NiPoint3_LoadBinary": "?LoadBinary@NiPoint3@@QEAAXAEAVNiStream@@@Z"
 }
 }

@@ -1,5 +1,14 @@
 {
-"1": {
+"2": {
+"?AddRef@Resource@GFx@Scaleform@f4m_1421ecf10@@QEAAXXZ": "?AddRef@Resource@GFx@Scaleform@@QEAAXXZ",
+"?AddRef@Resource@GFx@Scaleform@f4m_1421ed020@@QEAAXXZ": "?AddRef@Resource@GFx@Scaleform@@QEAAXXZ",
+"?GetResourceData_Locked@ResourceBinding@GFx@Scaleform@f4m_1421ecf10@@QEBAXPEAUResourceBindData@234@I@Z": "?GetResourceData_Locked@ResourceBinding@GFx@Scaleform@@QEBAXPEAUResourceBindData@23@I@Z",
+"?Release@Resource@GFx@Scaleform@f4m_1421ecf10@@QEAAXXZ": "?Release@Resource@GFx@Scaleform@@QEAAXXZ",
+"?Release@Resource@GFx@Scaleform@f4m_1421ed020@@QEAAXXZ": "?Release@Resource@GFx@Scaleform@@QEAAXXZ",
+"?Scaleform_Memory_pGlobalHeap@Scaleform@f4m_1421ed020@@3PEAVMemoryHeap@12@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
+"?SetBindData@ResourceBinding@GFx@Scaleform@f4m_1421ed020@@QEAAXIAEBUResourceBindData@234@@Z": "?SetBindData@ResourceBinding@GFx@Scaleform@@QEAAXIAEBUResourceBindData@23@@Z"
+},
+"3": {
 "?Destroy@f4m_1421ecea0@@YAXPEAX@Z": "?Destroy@ResourceBinding@GFx@Scaleform@@QEAAXXZ",
 "?GFx_ResourceBindData_ctor@f4m_1421ecdc0@@YAPEAXPEAUObject@1@PEAUObject2@1@@Z": "??0ResourceBindData@GFx@Scaleform@@QEAA@AEBU012@@Z",
 "?GFx_ResourceBindData_scalar_deleting_destructor@f4m_1421ece60@@YAPEAXPEAUObject@1@H@Z": "??_GResourceBindData@GFx@Scaleform@@QEAAPEAXI@Z",
@@ -16,14 +25,5 @@
 "?Scaleform_Memory_pGlobalHeap@f4m_1421ecea0@@3REAXEA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?op_delete@f4m_1421ece60@@YAXPEAX@Z": "??3@YAXPEAX@Z",
 "GFx_Resource_Release": "?Release@Resource@GFx@Scaleform@@QEAAXXZ"
-},
-"2": {
-"?AddRef@Resource@GFx@Scaleform@f4m_1421ecf10@@QEAAXXZ": "?AddRef@Resource@GFx@Scaleform@@QEAAXXZ",
-"?AddRef@Resource@GFx@Scaleform@f4m_1421ed020@@QEAAXXZ": "?AddRef@Resource@GFx@Scaleform@@QEAAXXZ",
-"?GetResourceData_Locked@ResourceBinding@GFx@Scaleform@f4m_1421ecf10@@QEBAXPEAUResourceBindData@234@I@Z": "?GetResourceData_Locked@ResourceBinding@GFx@Scaleform@@QEBAXPEAUResourceBindData@23@I@Z",
-"?Release@Resource@GFx@Scaleform@f4m_1421ecf10@@QEAAXXZ": "?Release@Resource@GFx@Scaleform@@QEAAXXZ",
-"?Release@Resource@GFx@Scaleform@f4m_1421ed020@@QEAAXXZ": "?Release@Resource@GFx@Scaleform@@QEAAXXZ",
-"?Scaleform_Memory_pGlobalHeap@Scaleform@f4m_1421ed020@@3PEAVMemoryHeap@12@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"?SetBindData@ResourceBinding@GFx@Scaleform@f4m_1421ed020@@QEAAXIAEBUResourceBindData@234@@Z": "?SetBindData@ResourceBinding@GFx@Scaleform@@QEAAXIAEBUResourceBindData@23@@Z"
 }
 }

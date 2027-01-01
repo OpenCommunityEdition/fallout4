@@ -1,5 +1,23 @@
 {
-"1": {
+"2": {
+"?BSAudioManager_GetListenerFront@f4m_141aeecc0@@YAPEBVNiPoint3@1@PEAVBSAudioManager@1@@Z": "?GetListenerFront@BSAudioManager@@QEBAAEBVNiPoint3@@XZ",
+"?BSAudioManager_GetListenerPosition@f4m_141aeecc0@@YAPEBVNiPoint3@1@PEAVBSAudioManager@1@@Z": "?GetListenerPosition@BSAudioManager@@QEBAAEBVNiPoint3@@XZ",
+"?BSAudioManager_QInstance@f4m_141aeecc0@@YAPEAVBSAudioManager@1@XZ": "?QInstance@BSAudioManager@@SAAEAV1@XZ",
+"?Calc2DAttenuation@BSGameSound@f4m_141aef040@@QEBAGXZ": "?Calc2DAttenuation@BSGameSound@@QEBAGXZ",
+"?CalcEffectiveDistance@BSGameSound@f4m_141aeecc0@@IEBAMAEBVNiPoint3@2@AEAV32@@Z": "?CalcEffectiveDistance@BSGameSound@@IEBAMAEBVNiPoint3@@AEAV2@@Z",
+"?DAT_142c48d60@f4m_141aef530@@3MB": "__real@3f800000",
+"?DAT_142c89518@f4m_141aef040@@3MB": "__real@3727c5ac",
+"?DAT_142c89518@f4m_141aef530@@3MB": "__real@3727c5ac",
+"?Set2DAttenuation@BSGameSound@f4m_141aef040@@QEAAXXZ": "?Set2DAttenuation@BSGameSound@@IEAAXXZ",
+"?SetVolume@BSGameSound@f4m_141aef530@@QEAAXM@Z": "?SetVolume@BSGameSound@@QEAAXM@Z"
+},
+"3": {
+"??1BSGameSound@f4m_141aef1a0@@UEAA@XZ": "??1BSGameSound@@UEAA@XZ",
+"??_7BSGameSound@f4m_141aef1a0@@6B@": "??_7BSGameSound@@6B@",
+"?Deallocate@BSTSmallArrayHeapAllocatorCore@f4m_141aef1a0@@QEAAXXZ": "?Deallocate@BSTSmallArrayHeapAllocatorCore@@QEAAXXZ",
+"?SoundMessageList_dtor@SoundMessageList141aef1a0@f4m_141aef1a0@@QEAAXXZ": "??1SoundMessageList@@QEAA@XZ"
+},
+"4": {
 "??$FindFirstGreaterThanSorted@IU?$ArrayQuickSortFunctor@I@f4m_141aefa70@@VBSTArrayHeapAllocator@@I@f4m_141aefa70@@YAIAEBV?$BSTArray@IVBSTArrayHeapAllocator@@@0@AEBIAEBU?$ArrayQuickSortFunctor@I@0@@Z": "??$FindFirstGreaterThanSorted@IU?$ArrayQuickSortFunctor@I@@VBSTArrayHeapAllocator@@I@@YAIAEBV?$BSTArray@IVBSTArrayHeapAllocator@@@@AEBIAEBU?$ArrayQuickSortFunctor@I@@@Z",
 "?AddHead@SoundMessageList@f4m_141aef240@@QEAAXPEAVBSSoundMessage@2@@Z": "?AddHead@SoundMessageList@@QEAAXPEAVBSSoundMessage@@@Z",
 "?AddTail@SoundMessageList@f4m_141aef240@@QEAAXPEAVBSSoundMessage@2@@Z": "?AddTail@SoundMessageList@@QEAAXPEAVBSSoundMessage@@@Z",
@@ -43,7 +61,6 @@
 "?BSISoundOutputModel_GetUsesHRTF@f4m_141aefd30@@YAX_J@Z": "?GetUsesHRTF@BSISoundOutputModel@@QEBA_NXZ",
 "?BSTArrayBase_ctor@f4m_141aef0a0@@YAXPEAX0@Z": "??0BSTArrayBase@@QEAA@XZ",
 "?BSTArray_CopyTo@f4m_141aef350@@YAXPEAUSoundDescriptor@1@0@Z": "??$CopyTo@VRequest@BSAudioMonitor@@V?$BSTSmallArrayHeapAllocator@$0BI@@@@?$BSTArray@VRequest@BSAudioMonitor@@V?$BSTSmallArrayHeapAllocator@$0BI@@@@@QEBA_NAEAV0@@Z",
-"?BSTArray_GetLast@FUN_141aefd10_Array@f4m_141aefd10@@QEAAPEAIXZ": "?GetLast@?$BSTArray@IVBSTArrayHeapAllocator@@@@QEBAAEBIXZ",
 "?BSTSmartPointerIntrusiveRefCount_Release@f4m_141aefdc0@@YAXPEAURefCounted@1@@Z": "?Release@?$BSTSmartPointerIntrusiveRefCount@VBSAudioDataSrcBase@@@@SAXPEAVBSAudioDataSrcBase@@@Z",
 "?BSTSmartPointer_op_assign@RefPtr@f4m_141aefc20@@QEAAPEAU12@PEAURefObject@2@@Z": "??4?$BSTSmartPointer@VBSAudioDataSrcBase@@UBSTSmartPointerIntrusiveRefCount@@@@QEAAAEBV0@PEAVBSAudioDataSrcBase@@@Z",
 "?Calc2DAttenuation@BSGameSound@f4m_141aef980@@QEBAGXZ": "?Calc2DAttenuation@BSGameSound@@QEBAGXZ",
@@ -75,23 +92,5 @@
 "?SetDwordBitAt98Mask8@f4m_141aefe40@@YAXPEAI_N@Z": "?SetValid@BSGameSound@@QEAAX_N@Z",
 "?SetOutputModel@BSGameSound@f4m_141aef850@@QEAAXPEBVBSISoundOutputModel@2@@Z": "?SetOutputModel@BSGameSound@@QEAAXPEBVBSISoundOutputModel@@@Z",
 "BSAudioManager_QInstance": "?QInstance@BSAudioManager@@SAAEAV1@XZ"
-},
-"2": {
-"?BSAudioManager_GetListenerFront@f4m_141aeecc0@@YAPEBVNiPoint3@1@PEAVBSAudioManager@1@@Z": "?GetListenerFront@BSAudioManager@@QEBAAEBVNiPoint3@@XZ",
-"?BSAudioManager_GetListenerPosition@f4m_141aeecc0@@YAPEBVNiPoint3@1@PEAVBSAudioManager@1@@Z": "?GetListenerPosition@BSAudioManager@@QEBAAEBVNiPoint3@@XZ",
-"?BSAudioManager_QInstance@f4m_141aeecc0@@YAPEAVBSAudioManager@1@XZ": "?QInstance@BSAudioManager@@SAAEAV1@XZ",
-"?Calc2DAttenuation@BSGameSound@f4m_141aef040@@QEBAGXZ": "?Calc2DAttenuation@BSGameSound@@QEBAGXZ",
-"?CalcEffectiveDistance@BSGameSound@f4m_141aeecc0@@IEBAMAEBVNiPoint3@2@AEAV32@@Z": "?CalcEffectiveDistance@BSGameSound@@IEBAMAEBVNiPoint3@@AEAV2@@Z",
-"?DAT_142c48d60@f4m_141aef530@@3MB": "__real@3f800000",
-"?DAT_142c89518@f4m_141aef040@@3MB": "__real@3727c5ac",
-"?DAT_142c89518@f4m_141aef530@@3MB": "__real@3727c5ac",
-"?Set2DAttenuation@BSGameSound@f4m_141aef040@@QEAAXXZ": "?Set2DAttenuation@BSGameSound@@IEAAXXZ",
-"?SetVolume@BSGameSound@f4m_141aef530@@QEAAXM@Z": "?SetVolume@BSGameSound@@QEAAXM@Z"
-},
-"3": {
-"??1BSGameSound@f4m_141aef1a0@@UEAA@XZ": "??1BSGameSound@@UEAA@XZ",
-"??_7BSGameSound@f4m_141aef1a0@@6B@": "??_7BSGameSound@@6B@",
-"?Deallocate@BSTSmallArrayHeapAllocatorCore@f4m_141aef1a0@@QEAAXXZ": "?Deallocate@BSTSmallArrayHeapAllocatorCore@@QEAAXXZ",
-"?SoundMessageList_dtor@SoundMessageList141aef1a0@f4m_141aef1a0@@QEAAXXZ": "??1SoundMessageList@@QEAA@XZ"
 }
 }

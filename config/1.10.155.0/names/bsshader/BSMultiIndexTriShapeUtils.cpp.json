@@ -1,5 +1,20 @@
 {
-"1": {
+"2": {
+"??$TraverseScenegraphAVObjectsPostOrder@VDoProcessMultiIndexGeometry@BSMultiIndexTriShapeUtils@f4m_142841650@@@BSVisit@f4m_142841650@@YA?AW4BSVisitControl@01@PEAVNiAVObject@1@AEAVDoProcessMultiIndexGeometry@BSMultiIndexTriShapeUtils@1@@Z": "??$TraverseScenegraphAVObjectsPostOrder@VDoProcessMultiIndexGeometry@BSMultiIndexTriShapeUtils@@@BSVisit@@YA?AW4BSVisitControl@0@PEAVNiAVObject@@AEAVDoProcessMultiIndexGeometry@BSMultiIndexTriShapeUtils@@@Z",
+"?BSShaderManager_bDirectionalMaterial@f4m_142841650@@3_NA": "?bDirectionalMaterial@BSShaderManager@@1_NA",
+"?DEG_TO_RAD_f@f4m_142841650@@3MB": "DEG_TO_RAD",
+"?GenerateModelSpaceFromWorldSpaceVector@BSShaderUtil@f4m_142841650@@SAXAEBVNiPoint3A@2@AEBVNiMatrix3@2@AEAV32@@Z": "?GenerateModelSpaceFromWorldSpaceVector@BSShaderUtil@@SAXAEBVNiPoint3A@@AEBVNiMatrix3@@AEAV2@@Z",
+"?ProcessMultiIndexGeometry@BSMultiIndexTriShapeUtils@f4m_142841650@@YA_NPEAVNiNode@2@AEBVNiTransform@2@PEAVBSMaterialObject@2@M@Z": "?ProcessMultiIndexGeometry@BSMultiIndexTriShapeUtils@@YA_NPEAVNiNode@@AEBVNiTransform@@PEAVBSMaterialObject@@M@Z",
+"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+},
+"3": {
+"??$TraverseScenegraphGeometries@VDoProcessMultiIndexProjection@BSMultiIndexTriShapeUtils@f4m_142841790@@@BSVisit@f4m_142841790@@YA?AW4BSVisitControl@01@PEAVNiAVObject@1@AEAVDoProcessMultiIndexProjection@BSMultiIndexTriShapeUtils@1@@Z": "??$TraverseScenegraphGeometries@VDoProcessMultiIndexProjection@BSMultiIndexTriShapeUtils@@@BSVisit@@YA?AW4BSVisitControl@0@PEAVNiAVObject@@AEAVDoProcessMultiIndexProjection@BSMultiIndexTriShapeUtils@@@Z",
+"?ProcessMultiIndexProjection@BSMultiIndexTriShapeUtils@f4m_142841790@@YAXPEAVNiNode@2@AEBVNiPoint3@@AEBVNiTransform@2@@Z": "?ProcessMultiIndexProjection@BSMultiIndexTriShapeUtils@@YAXPEAVNiNode@@AEBVNiPoint3@@AEBVNiTransform@@@Z"
+},
+"4": {
+"?BSMultiIndexTriShapeUtils_bUseInverseWorldTransform@@3_NA": "?bUseInverseWorldTransform@BSMultiIndexTriShapeUtils@@3_NA"
+},
+"5": {
 "??1?$BSTArray@V?$NiPointer@VNiProperty@f4m_142841930@@@f4m_142841930@@VBSTArrayHeapAllocator@@@f4m_142841930@@QEAA@XZ": "??1?$BSTArray@V?$NiPointer@VNiProperty@@@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
 "??1BSMaterialObject@f4m_142841930@@UEAA@XZ": "??1BSMaterialObject@@UEAA@XZ",
 "??RDoProcessMultiIndexGeometry@BSMultiIndexTriShapeUtils@f4m_1428423a0@@QEAA?AW4BSVisitControl@BSVisit@2@PEAVNiAVObject@2@@Z": "??RDoProcessMultiIndexGeometry@BSMultiIndexTriShapeUtils@@QEAA?AW4BSVisitControl@BSVisit@@PEAVNiAVObject@@@Z",
@@ -39,7 +54,6 @@
 "?DAT_1458d0800@f4m_142841b60@@3PEAUHandleEntry@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@XZ@4PEAV34@EA",
 "?DAT_1458d0800@f4m_142841bf0@@3PEAEEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@XZ@4PEAV34@EA",
 "?DAT_1458d0800@f4m_142841c10@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@XZ@4PEAV34@EA",
-"?NiPointer_op_assign@f4m_1428422a0@@YAPEAURefCell42a@1@PEAU21@PEAURefCounted42a@1@@Z": "??4?$NiPointer@VBSMultiIndexTriShape@@@@QEAAAEAV0@PEAVBSMultiIndexTriShape@@@Z",
 "?SetFlag@BSShaderProperty@f4m_142841c40@@QEAAXI_N@Z": "?SetFlag@BSShaderProperty@@QEAAXI_N@Z",
 "?SetFlag@BSShaderProperty@f4m_142842800@@QEAAXI_N@Z": "?SetFlag@BSShaderProperty@@QEAAXI_N@Z",
 "?Traverse_142841f30@f4m_142841f30@@YAIPEAUNiAVObject_142841f30@1@AEAUFunctor_142841f30@1@@Z": "??$TraverseScenegraphGeometries@VDoClearMultiIndexData@BSMultiIndexTriShapeUtils@@@BSVisit@@YA?AW4BSVisitControl@0@PEAVNiAVObject@@AEAVDoClearMultiIndexData@BSMultiIndexTriShapeUtils@@@Z",
@@ -54,20 +68,5 @@
 "BSMultiIndexTriShapeUtils_ProcessMultiIndexShaderProperty": "?ProcessMultiIndexShaderProperty@BSMultiIndexTriShapeUtils@@YAXPEAVNiNode@@PEAVBSMaterialObject@@@Z",
 "BSMultiIndexTriShape_RemoveAdditionalTriList": "?RemoveAdditionalTriList@BSMultiIndexTriShape@@QEAAXXZ",
 "BSVisit_TraverseScenegraphGeometries": "??$TraverseScenegraphGeometries@VDoProcessShaderProperty@BSMultiIndexTriShapeUtils@@@BSVisit@@YA?AW4BSVisitControl@0@PEAVNiAVObject@@AEAVDoProcessShaderProperty@BSMultiIndexTriShapeUtils@@@Z"
-},
-"2": {
-"??$TraverseScenegraphAVObjectsPostOrder@VDoProcessMultiIndexGeometry@BSMultiIndexTriShapeUtils@f4m_142841650@@@BSVisit@f4m_142841650@@YA?AW4BSVisitControl@01@PEAVNiAVObject@1@AEAVDoProcessMultiIndexGeometry@BSMultiIndexTriShapeUtils@1@@Z": "??$TraverseScenegraphAVObjectsPostOrder@VDoProcessMultiIndexGeometry@BSMultiIndexTriShapeUtils@@@BSVisit@@YA?AW4BSVisitControl@0@PEAVNiAVObject@@AEAVDoProcessMultiIndexGeometry@BSMultiIndexTriShapeUtils@@@Z",
-"?BSShaderManager_bDirectionalMaterial@f4m_142841650@@3_NA": "?bDirectionalMaterial@BSShaderManager@@1_NA",
-"?DEG_TO_RAD_f@f4m_142841650@@3MB": "DEG_TO_RAD",
-"?GenerateModelSpaceFromWorldSpaceVector@BSShaderUtil@f4m_142841650@@SAXAEBVNiPoint3A@2@AEBVNiMatrix3@2@AEAV32@@Z": "?GenerateModelSpaceFromWorldSpaceVector@BSShaderUtil@@SAXAEBVNiPoint3A@@AEBVNiMatrix3@@AEAV2@@Z",
-"?ProcessMultiIndexGeometry@BSMultiIndexTriShapeUtils@f4m_142841650@@YA_NPEAVNiNode@2@AEBVNiTransform@2@PEAVBSMaterialObject@2@M@Z": "?ProcessMultiIndexGeometry@BSMultiIndexTriShapeUtils@@YA_NPEAVNiNode@@AEBVNiTransform@@PEAVBSMaterialObject@@M@Z",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
-"3": {
-"??$TraverseScenegraphGeometries@VDoProcessMultiIndexProjection@BSMultiIndexTriShapeUtils@f4m_142841790@@@BSVisit@f4m_142841790@@YA?AW4BSVisitControl@01@PEAVNiAVObject@1@AEAVDoProcessMultiIndexProjection@BSMultiIndexTriShapeUtils@1@@Z": "??$TraverseScenegraphGeometries@VDoProcessMultiIndexProjection@BSMultiIndexTriShapeUtils@@@BSVisit@@YA?AW4BSVisitControl@0@PEAVNiAVObject@@AEAVDoProcessMultiIndexProjection@BSMultiIndexTriShapeUtils@@@Z",
-"?ProcessMultiIndexProjection@BSMultiIndexTriShapeUtils@f4m_142841790@@YAXPEAVNiNode@2@AEBVNiPoint3@@AEBVNiTransform@2@@Z": "?ProcessMultiIndexProjection@BSMultiIndexTriShapeUtils@@YAXPEAVNiNode@@AEBVNiPoint3@@AEBVNiTransform@@@Z"
-},
-"4": {
-"?BSMultiIndexTriShapeUtils_bUseInverseWorldTransform@@3_NA": "?bUseInverseWorldTransform@BSMultiIndexTriShapeUtils@@3_NA"
 }
 }

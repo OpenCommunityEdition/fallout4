@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "??0BSMultiBoundShape@f4m_141cc2c50@@QEAA@XZ": "??0BSMultiBoundShape@@QEAA@XZ",
 "??_7BSMultiBoundShape@f4m_141cc2c50@@6B@": "??_7BSMultiBoundShape@@6B@",
 "??_7NiRefObject@f4m_141cc2df0@@6B@": "??_7NiRefObject@@6B@",
@@ -13,14 +13,11 @@
 "?BSMultiBoundShape_RegisterStreamables@Object_141cc2bd0@f4m_141cc2bd0@@QEAA_NXZ": "?RegisterStreamables@BSMultiBoundShape@@UEAA_NAEAVNiStream@@@Z",
 "?BSMultiBoundShape_SaveBinary@f4m_141cc2bf0@@YAXXZ": "?SaveBinary@BSMultiBoundShape@@UEAAXAEAVNiStream@@@Z",
 "?BSMultiBoundShape_SetCenter@f4m_141cc2c90@@YAXPEAVBSMultiBoundShape@1@@Z": "?SetCenter@BSMultiBoundShape@@UEAAXAEBVNiPoint3@@@Z",
-"?BSMultiBoundShape_ms_RTTI@f4m_141cc2e70@@3UNiRTTI@1@B": "?ms_RTTI@BSMultiBoundShape@@2VNiRTTI@@B",
 "?BSMultiBoundShape_ms_RTTI@f4m_142af4960@@3UTypeRegistration@1@A": "?ms_RTTI@BSMultiBoundShape@@2VNiRTTI@@B",
 "?BSMultiBoundShape_scalar_deleting_destructor@f4m_141cc2df0@@YAPEAVNiRefObject@1@PEAV21@I@Z": "??_EBSMultiBoundShape@@UEAAPEAXI@Z",
-"?BSOcclusionShape_QCullResult@f4m_141cc2e80@@YAHPEBUUnknownRecord@1@@Z": "?QCullResult@BSOcclusionShape@@QEAA?AW4BSMBCullResult@BSMultiBoundShape@@XZ",
 "?DAT_1438cc980@f4m_141cc2df0@@3UMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_141cc2df0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?GetFrustumPlanes@BSOcclusionPlane@f4m_141cc2cb0@@QEAAAEBVNiFrustumPlanes@2@AEBVNiPoint3@@@Z": "?GetFrustumPlanes@BSOcclusionPlane@@QEAAAEBVNiFrustumPlanes@@AEBVNiPoint3@@@Z",
-"?GetRTTI@BSMultiBoundShape@f4m_141cc2e70@@UEBAPEBUNiRTTI@2@XZ": "?GetRTTI@BSMultiBoundShape@@UEBAPEBVNiRTTI@@XZ",
 "?MemoryManager_Deallocate@f4m_141cc2df0@@YAXPEAUMemoryManager@1@PEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_141cc2df0@@YAXPEAUMemoryManager@1@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiObject_CopyMembers@f4m_141cc2c20@@YAXXZ": "?CopyMembers@NiObject@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",

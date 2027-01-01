@@ -1,5 +1,11 @@
 {
-"1": {
+"2": {
+"??0hkpConstraintData@f4m_141df3050@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkpConstraintData@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"??0hkpRagdollLimitsData@f4m_141df3050@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkpRagdollLimitsData@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"??_7hkpRagdollLimitsData@f4m_141df3050@@6B@": "??_7hkpRagdollLimitsData@@6B@",
+"?setConeLimitStabilization@hkpRagdollLimitsData@f4m_141df3050@@QEAAXVhkBool@2@@Z": "?setConeLimitStabilization@hkpRagdollLimitsData@@QEAAXVhkBool@@@Z"
+},
+"3": {
 "??0hkpConstraintData@f4m_141df3010@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkpConstraintData@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "??_7hkpRagdollLimitsData@f4m_141df3010@@6B@": "??_7hkpRagdollLimitsData@@6B@",
 "?DAT_142dd5b78@f4m_141df2fb0@@3PAEA": "??_7hkpRagdollLimitsData@@6B@",
@@ -26,11 +32,5 @@
 "?init_hkpRagdollLimitsDataAtomsClass@f4m_142b09260@@YAXXZ": "`dynamic initializer for 'hkpRagdollLimitsDataAtomsClass''",
 "?init_hkpRagdollLimitsDataClass@f4m_142b092d0@@YAXXZ": "`dynamic initializer for 'hkpRagdollLimitsDataClass''",
 "?init_hkpRagdollLimitsDataTypeInfo@f4m_142b09340@@YAXXZ": "`dynamic initializer for 'hkpRagdollLimitsDataTypeInfo''"
-},
-"2": {
-"??0hkpConstraintData@f4m_141df3050@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkpConstraintData@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"??0hkpRagdollLimitsData@f4m_141df3050@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkpRagdollLimitsData@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"??_7hkpRagdollLimitsData@f4m_141df3050@@6B@": "??_7hkpRagdollLimitsData@@6B@",
-"?setConeLimitStabilization@hkpRagdollLimitsData@f4m_141df3050@@QEAAXVhkBool@2@@Z": "?setConeLimitStabilization@hkpRagdollLimitsData@@QEAAXVhkBool@@@Z"
 }
 }

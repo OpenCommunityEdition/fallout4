@@ -1,20 +1,4 @@
 {
-"1": {
-"??1Base_142656200@f4m_142656200@@UEAA@XZ": "??1BaseHttpRequest@bnet@@UEAA@XZ",
-"??1Base_142656260@f4m_142656260@@UEAA@XZ": "??1BaseHttpRequest@bnet@@UEAA@XZ",
-"??1HttpRequest_142656200@f4m_142656200@@UEAA@XZ": "??1IsAccountLinkableRequest@bnet@@UEAA@XZ",
-"??1Member_142656200@f4m_142656200@@QEAA@XZ": "??1JsonBuilder@_impl@bnet@@QEAA@XZ",
-"??1Member_142656260@f4m_142656260@@QEAA@XZ": "??1JsonBuilder@_impl@bnet@@QEAA@XZ",
-"??_7HttpRequest_142656200@f4m_142656200@@6B@": "??_7?$HttpRequest@V?$Callback@_NVHttpResponseInfo@bnet@@@bnet@@@bnet@@6B@",
-"??_7HttpRequest_142656260@f4m_142656260@@6B@": "??_7?$HttpRequest@V?$Callback@_NVHttpResponseInfo@bnet@@@bnet@@@bnet@@6B@",
-"?DAT_143059ea8@f4m_142656470@@3QBDB": "??_C@_0DO@KEJDCIBD@Possible?5causes?3?6?5?5?5?5?9?5?5Empty?5or@",
-"?DAT_143059ef0@f4m_142656470@@3QBDB": "??_C@_0GH@BOFNPPGP@Possible?5causes?3?6?5?5?5?5?9?5Invalid?5o@",
-"?bnet_BaseHttpRequest_GetAdditionalInfo@f4m_142656470@@YAPEBDPEBUAcceptLegalDocRequest@1@HH@Z": "?GetAdditionalInfo@BaseHttpRequest@bnet@@UEBAPEBDHH@Z",
-"?bnet_Callback_SetData@f4m_142656100@@YAXPEAUObject@1@PEAUArg1@1@@Z": "??$SetData@AEA_N@?$Callback@_NVHttpResponseInfo@bnet@@@bnet@@QEAAXAEA_N@Z",
-"?bnet_IsAccountLinkableRequest_GetAdditionalInfo@f4m_142656470@@YAPEBDPEBUAcceptLegalDocRequest@1@HH@Z": "?GetAdditionalInfo@IsAccountLinkableRequest@bnet@@MEBAPEBDHH@Z",
-"?scalar_dtor_142656260@f4m_142656260@@YAPEAXPEAUHttpRequest_142656260@1@I@Z": "??_GIsAccountLinkableRequest@bnet@@UEAAPEAXI@Z",
-"op_delete": "??3@YAXPEAX@Z"
-},
 "2": {
 "??0?$HttpRequest@V?$Callback@_NVHttpResponseInfo@bnet@f4m_142656110@@@bnet@f4m_142656110@@@bnet@f4m_142656110@@QEAA@IPEBX0IAEBUCbBase_142625850@2@_N@Z": "??0?$HttpRequest@V?$Callback@_NVHttpResponseInfo@bnet@@@bnet@@@bnet@@QEAA@W4BNetServer@1@AEBVGlobalInfo@1@PEBDW4HttpMethod@1@AEBV?$Callback@_NVHttpResponseInfo@bnet@@@1@_N@Z",
 "??0IsAccountLinkableRequest@bnet@f4m_142656110@@QEAA@PEBXPEBURequestOptions@2@W4Platform@12@0AEBUCbBase_142625850@2@@Z": "??0IsAccountLinkableRequest@bnet@@QEAA@AEBVGlobalInfo@1@AEBVUser@1@W4AuthScheme@1@W4Platform@1@AEBV?$Callback@_NVHttpResponseInfo@bnet@@@1@@Z",
@@ -37,5 +21,21 @@
 "bnet_HttpResponse_HasError": "?HasError@HttpResponse@bnet@@QEBA_NXZ",
 "bnet_StatusCodeToUslError": "?StatusCodeToUslError@bnet@@YA?AW4BNetError@1@HH@Z",
 "impl_UniquePtrFactory_StaticCast": "??$StaticCast@VBaseCallback@bnet@@V?$Callback@_NVHttpResponseInfo@bnet@@@2@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VBaseCallback@bnet@@@2@$$QEAV?$UniquePtr@V?$Callback@_NVHttpResponseInfo@bnet@@@bnet@@@2@@Z"
+},
+"3": {
+"??1Base_142656200@f4m_142656200@@UEAA@XZ": "??1BaseHttpRequest@bnet@@UEAA@XZ",
+"??1Base_142656260@f4m_142656260@@UEAA@XZ": "??1BaseHttpRequest@bnet@@UEAA@XZ",
+"??1HttpRequest_142656200@f4m_142656200@@UEAA@XZ": "??1IsAccountLinkableRequest@bnet@@UEAA@XZ",
+"??1Member_142656200@f4m_142656200@@QEAA@XZ": "??1JsonBuilder@_impl@bnet@@QEAA@XZ",
+"??1Member_142656260@f4m_142656260@@QEAA@XZ": "??1JsonBuilder@_impl@bnet@@QEAA@XZ",
+"??_7HttpRequest_142656200@f4m_142656200@@6B@": "??_7?$HttpRequest@V?$Callback@_NVHttpResponseInfo@bnet@@@bnet@@@bnet@@6B@",
+"??_7HttpRequest_142656260@f4m_142656260@@6B@": "??_7?$HttpRequest@V?$Callback@_NVHttpResponseInfo@bnet@@@bnet@@@bnet@@6B@",
+"?DAT_143059ea8@f4m_142656470@@3QBDB": "??_C@_0DO@KEJDCIBD@Possible?5causes?3?6?5?5?5?5?9?5?5Empty?5or@",
+"?DAT_143059ef0@f4m_142656470@@3QBDB": "??_C@_0GH@BOFNPPGP@Possible?5causes?3?6?5?5?5?5?9?5Invalid?5o@",
+"?bnet_BaseHttpRequest_GetAdditionalInfo@f4m_142656470@@YAPEBDPEBUAcceptLegalDocRequest@1@HH@Z": "?GetAdditionalInfo@BaseHttpRequest@bnet@@UEBAPEBDHH@Z",
+"?bnet_Callback_SetData@f4m_142656100@@YAXPEAUObject@1@PEAUArg1@1@@Z": "??$SetData@AEA_N@?$Callback@_NVHttpResponseInfo@bnet@@@bnet@@QEAAXAEA_N@Z",
+"?bnet_IsAccountLinkableRequest_GetAdditionalInfo@f4m_142656470@@YAPEBDPEBUAcceptLegalDocRequest@1@HH@Z": "?GetAdditionalInfo@IsAccountLinkableRequest@bnet@@MEBAPEBDHH@Z",
+"?scalar_dtor_142656260@f4m_142656260@@YAPEAXPEAUHttpRequest_142656260@1@I@Z": "??_GIsAccountLinkableRequest@bnet@@UEAAPEAXI@Z",
+"op_delete": "??3@YAXPEAX@Z"
 }
 }

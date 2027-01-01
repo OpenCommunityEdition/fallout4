@@ -1,10 +1,33 @@
 #include "f4_common.h"
-#include "Setting.h"
+#include "BSPathingLocation.h"
+#include "BSTArray.h"
+#include <intrin.h>
+#include "BSSpinLock.h"
+#include "MemoryManager.h"
+#include <windows.h>
+#include "BSReadWriteLock.h"
+#include "BSNonReentrantSpinLock.h"
+#include <stdint.h>
+#include <new>
+#include "BSScrapArray.h"
+#include "NiPoint3.h"
+#include <string.h>
+#include <Windows.h>
+#include <xlocale>
 
-// @f4 0x142b38e50
-// `dynamic initializer for 'fPathManagerDebugInfoWindowSC''   bspathmanager.cpp:43
-namespace f4m_142b38e60 {
-// src: PC_PDB_2019 0x142b38e60: fPathManagerDebugInfoWindowSC. One definition, two functions: its dynamic initializer 0x142b38e60 and its atexit
-// destructor 0x142c02120.
-SettingT<INISettingCollection> fPathManagerDebugInfoWindowSC("fPathManagerDebugInfoWindow:Pathfinding", 1.0f);
-}   // namespace f4m_142b38e60
+// @f4 0x1424a9430
+// BSTArray<PathManagerMessage,BSTArrayHeapAllocator>::BSTArray<PathManagerMessage,BSTArrayHeapAllocator>   bstarray.inl:43
+namespace f4m_1424a9440 {
+extern "C" {
+void BSTArrayHeapAllocator_ctor(void* self);
+void BSTArrayBase_ctor(void* self);
+}
+
+// BSTArray_ctor_3: construct the array allocator and base, then return it.
+void* BSTArray_ctor_3(void* array)
+{
+    BSTArrayHeapAllocator_ctor(array);
+    BSTArrayBase_ctor((char*)array + 0x10);
+    return array;
+}
+}   // namespace f4m_1424a9440

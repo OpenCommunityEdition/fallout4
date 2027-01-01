@@ -1,106 +1,39 @@
-// @f4 0x140b06b50
-// BSTGlobalEvent::RegisterSink<SaveLoadMessageStringEvent>   bstglobalevent.h:58
 #include "f4_common.h"
 #include "BSTArray.h"
+#include <stdint.h>
+#include <memory>
+#include <new>
+#include "MemoryManager.h"
 #include "BSSpinLock.h"
+#include <intrin.h>
 
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+// @f4 0x140b07370
+// BSTValueEventSink<SaveLoadMessageStringEvent>::BSTEventValueData::BSTEventValueData
+namespace f4m_140b07380 {
+extern "C" void BSFixedStringCS_ctor_3(void* self);
+extern "C" void BSFixedString_ctor(void* self, const void* other);
+
+struct BSFixedString_140b07380 {
+    void* unk00;
 };
 
-template <class Event>
-class BSTEventSource;
-
-// Receives events of one type.  src: RTTI
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(Event& event, BSTEventSource<Event>* source) = 0;
+struct Obj_140b07380 {
+    uint8_t unk00[8];
+    BSFixedString_140b07380 str;
+    uint8_t hasStr;
+    uint8_t unk11[7];
+    uint8_t flag18;
 };
 
-// BSTArray<BSTEventSink<Event>*>
-template <class Event>
-struct BSTEventSinkArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// The sinks of one event type, and those waiting to be added or removed while it sends.  src: RTTI
-template <class Event>
-class BSTEventSource {
-public:
-    // BSTEventSource<SaveLoadMessageStringEvent >::RegisterSink  // src: modding community (Buffout 4 PDB)
-    void BSTEventSource_RegisterSink(BSTEventSink<Event>* sink);
-
-    BSSpinLock lock;
-    BSTEventSinkArray<Event> sinks;
-    BSTEventSinkArray<Event> pendingRegisters;
-    BSTEventSinkArray<Event> pendingUnregisters;
-    bool notifying;
-};
-
-// The singleton bases: empty classes (BSTSingletonSDMBase has two bases, so it takes 8 bytes).  src: RTTI
-template <class T>
-struct BSTSingletonSDMOpStaticBuffer {
-};
-
-template <class T, class Buffer>
-struct BSTSDMTraits {
-};
-
-template <class Traits>
-struct BSTSingletonSDMBase;
-
-template <class T, class Buffer>
-struct BSTSingletonSDMBase<BSTSDMTraits<T, Buffer> > : BSTSDMTraits<T, Buffer>, Buffer {
-};
-
-template <class T, template <class> class Buffer>
-struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Buffer<T> > > {
-};
-
-// Global events: one source for each event type, all torn down together.  src: RTTI
-class BSTGlobalEvent : public BSTSingletonSDM<BSTGlobalEvent, BSTSingletonSDMOpStaticBuffer> {
-public:
-    struct KillSDMEvent;
-    template <class Event>
-    class EventSource;
-
-    // The source of KillSDM events.  src: modding community (Buffout 4 PDB)
-    class KillSDMEventSource : public BSTEventSource<KillSDMEvent> {
-    };
-
-    template <class Event>
-    static void RegisterSink(BSTEventSink<Event>* sink);
-
-    virtual ~BSTGlobalEvent();
-
-    KillSDMEventSource killSDMSource;
-};
-
-class SaveLoadMessageStringEvent;
-
-template <class Event>
-class BSTGlobalEvent::EventSource : public BSTSingletonSDM<EventSource<Event>, ::BSTSingletonSDMOpStaticBuffer>,
-                                    public BSTEventSink<KillSDMEvent>,
-                                    public BSTEventSource<Event> {
-};
-
-// BSTGlobalEvent::EventSource<SaveLoadMessageStringEvent >::EventSource  // src: modding community (Buffout 4 PDB)
-BSTGlobalEvent::EventSource<SaveLoadMessageStringEvent >* BSTGlobalEvent_EventSource_ctor(void* storage,
-                                                                    BSTGlobalEvent::KillSDMEventSource* killSDMSource);
-
-extern BSTGlobalEvent* g_1458cec18;  // the singleton
-extern BSTGlobalEvent::EventSource<SaveLoadMessageStringEvent >* g_145a64380;  // the singleton of this event's source
-extern uint64_t g_145a64b70[13];  // its static buffer
-
-// src: modding community (Buffout 4 PDB)
-template <>
-void BSTGlobalEvent::RegisterSink<SaveLoadMessageStringEvent >(BSTEventSink<SaveLoadMessageStringEvent >* sink)
+extern "C" Obj_140b07380* BSTValueEventSink_BSTEventValueData_ctor(Obj_140b07380* self, Obj_140b07380* other)
 {
-    if (!g_145a64380) {
-        g_145a64380 = BSTGlobalEvent_EventSource_ctor(g_145a64b70, &g_1458cec18->killSDMSource);
+    self->hasStr = 0;
+    if (other->hasStr != 0) {
+        BSFixedStringCS_ctor_3(self);
+        BSFixedString_ctor(&self->str, &other->str);
+        self->hasStr = 1;
     }
-    g_145a64380->BSTEventSource_RegisterSink(sink);
+    self->flag18 = other->flag18;
+    return self;
 }
+}   // namespace f4m_140b07380

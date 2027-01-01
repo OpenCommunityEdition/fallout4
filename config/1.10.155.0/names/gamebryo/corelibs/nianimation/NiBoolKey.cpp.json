@@ -1,5 +1,9 @@
 {
-"1": {
+"2": {
+"?DAT_145c0ad90@f4m_141c4d1d0@@3PAP6AXMPEBVNiAnimationKey@1@0PEAX@ZA": "?ms_interps@NiAnimationKey@@1PAP6AXMPEBV1@0PEAX@ZA+0xf0",
+"?GenInterp@NiBoolKey@f4m_141c4d1d0@@SA_NMPEAV12@W4KeyType@NiAnimationKey@2@IAEAIE@Z": "?GenInterp@NiBoolKey@@SA_NMPEAV1@W4KeyType@NiAnimationKey@@IAEAIE@Z"
+},
+"3": {
 "?DAT_145c0ab50@f4m_141c4cf30@@3P6AHPEBURecord@1@0@ZEA": "?ms_loaders@NiAnimationKey@@1PAP6APEAV1@AEAVNiStream@@I@ZA+0xf0",
 "?DAT_145c0ac70@f4m_141c4cf30@@3P6AHPEBURecord@1@0@ZEA": "?ms_curves@NiAnimationKey@@1PAP6AMPEAV1@I@ZA+0xf0",
 "?DAT_145c0ad90@f4m_141c4cf30@@3P6AHPEBURecord@1@0@ZEA": "?ms_interps@NiAnimationKey@@1PAP6AXMPEBV1@0PEAX@ZA+0xf0",
@@ -26,19 +30,15 @@
 "?NiBoolKey_ComputeMaxCurvature@f4m_141c4d000@@YAXXZ": "?ComputeMaxCurvature@NiBoolKey@@KAMPEAVNiAnimationKey@@I@Z",
 "?NiBoolKey_ComputeMaxCurvature_2@f4m_141c4d440@@YAMXZ": "?ComputeMaxCurvature@NiBoolKey@@KAMPEAVNiAnimationKey@@I@Z",
 "?NiBoolKey_Copy@f4m_141c4cf30@@YAHPEBURecord@1@0@Z": "?Copy@NiBoolKey@@KAXPEAVNiAnimationKey@@PEBV2@@Z",
-"?NiBoolKey_Copy_2@f4m_141c4d450@@YAXXZ": "?Copy@NiBoolKey@@KAXPEAVNiAnimationKey@@PEBV2@@Z",
 "?NiBoolKey_CreateArray@f4m_141c4cf30@@YAHPEBURecord@1@0@Z": "?CreateArray@NiBoolKey@@KAPEAVNiAnimationKey@@I@Z",
-"?NiBoolKey_CreateArray_2@f4m_141c4d460@@YAHXZ": "?CreateArray@NiBoolKey@@KAPEAVNiAnimationKey@@I@Z",
 "?NiBoolKey_CreateFromStream@f4m_141c4cf30@@YAHPEBURecord@1@0@Z": "?CreateFromStream@NiBoolKey@@KAPEAVNiAnimationKey@@AEAVNiStream@@I@Z",
 "?NiBoolKey_CreateFromStream@f4m_141c4d090@@YAPEAXXZ": "?CreateFromStream@NiBoolKey@@KAPEAVNiAnimationKey@@AEAVNiStream@@I@Z",
 "?NiBoolKey_DeleteArray@f4m_141c4cf30@@YAHPEBURecord@1@0@Z": "?DeleteArray@NiBoolKey@@KAXPEAVNiAnimationKey@@@Z",
-"?NiBoolKey_DeleteArray_2@f4m_141c4d470@@YAXXZ": "?DeleteArray@NiBoolKey@@KAXPEAVNiAnimationKey@@@Z",
 "?NiBoolKey_Equal@f4m_141c4cf30@@YAHPEBURecord@1@0@Z": "?Equal@NiBoolKey@@KA_NAEBVNiAnimationKey@@0@Z",
 "?NiBoolKey_Equal@f4m_141c4d000@@YAXXZ": "?Equal@NiBoolKey@@KA_NAEBVNiAnimationKey@@0@Z",
 "?NiBoolKey_Equal@f4m_141c4d180@@YA_NPEBUFloatKeyedValue@1@0@Z": "?Equal@NiBoolKey@@KA_NAEBVNiAnimationKey@@0@Z",
 "?NiBoolKey_FillDerivedVals@f4m_141c4cf30@@YAHPEBURecord@1@0@Z": "?FillDerivedVals@NiBoolKey@@KAXPEAVNiAnimationKey@@IE@Z",
 "?NiBoolKey_FillDerivedVals@f4m_141c4d000@@YAXXZ": "?FillDerivedVals@NiBoolKey@@KAXPEAVNiAnimationKey@@IE@Z",
-"?NiBoolKey_FillDerivedVals_2@f4m_141c4d480@@YAXXZ": "?FillDerivedVals@NiBoolKey@@KAXPEAVNiAnimationKey@@IE@Z",
 "?NiBoolKey_GenInterp@f4m_141c4d3b0@@YA_NMPEAUBoolKey@1@IIPEAIE@Z": "?GenInterp@NiBoolKey@@SA_NMPEAV1@W4KeyType@NiAnimationKey@@IAEAIE@Z",
 "?NiBoolKey_GenInterpDefault@f4m_141c4d3b0@@YA_NMPEAUBoolKey@1@IIE@Z": "?GenInterpDefault@NiBoolKey@@KA_NMPEAV1@W4KeyType@NiAnimationKey@@IE@Z",
 "?NiBoolKey_Interpolate@f4m_141c4cf30@@YAHPEBURecord@1@0@Z": "?Interpolate@NiBoolKey@@KAXMPEBVNiAnimationKey@@0PEAX@Z",
@@ -68,9 +68,5 @@
 "?bRegistered@f4m_141c4cf30@@3_NA": "bRegistered",
 "?init_theNiBoolKeyautoloader@f4m_142af1fd0@@YAXXZ": "`dynamic initializer for 'theNiBoolKeyautoloader''",
 "__ImageBase": "_sub_140000000"
-},
-"2": {
-"?DAT_145c0ad90@f4m_141c4d1d0@@3PAP6AXMPEBVNiAnimationKey@1@0PEAX@ZA": "?ms_interps@NiAnimationKey@@1PAP6AXMPEBV1@0PEAX@ZA+0xf0",
-"?GenInterp@NiBoolKey@f4m_141c4d1d0@@SA_NMPEAV12@W4KeyType@NiAnimationKey@2@IAEAIE@Z": "?GenInterp@NiBoolKey@@SA_NMPEAV1@W4KeyType@NiAnimationKey@@IAEAIE@Z"
 }
 }

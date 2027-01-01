@@ -1,5 +1,11 @@
 {
-"1": {
+"2": {
+"?Umbra_KDRankLUT_lookup@Umbra@f4m_1428e29d0@@YAHPEAUKDRankLUT@12@H@Z": "?lookup@KDRankLUT@Umbra@@QEAAHH@Z",
+"?Umbra_KDRankLUT_lookup@f4m_1428e2c70@@YAHPEBVKDRankLUT@Umbra@1@H@Z": "?lookup@KDRankLUT@Umbra@@QEAAHH@Z",
+"?getMaxDepth@KDTree@Umbra@f4m_1428e29d0@@QEBAHXZ": "?getMaxDepth@KDTree@Umbra@@QEBAHXZ",
+"?getPaths@KDTree@Umbra@f4m_1428e2c70@@QEBAXPEAIH@Z": "?getPaths@KDTree@Umbra@@QEBAXPEAIH@Z"
+},
+"3": {
 "?InitializeTreeTraversal@f4m_1428e3180@@YAXPEAUTreeTraversal@1@AEBUTreeData@1@AEBUTreeBounds@1@@Z": "?init@?$KDTraverseStack@UNoUserData@Umbra@@@Umbra@@QEAAXAEBVKDTree@2@AEBVAABB@2@@Z",
 "?Umbra_KDRankLUT_construct@f4m_1428e20b0@@YAXPEAUOptions@1@@Z": "?construct@KDRankLUT@Umbra@@QEAAXPEBI@Z",
 "?Umbra_KDRankLUT_lookup@RankTable@f4m_1428e32d0@@QEBAHH@Z": "?lookup@KDRankLUT@Umbra@@QEAAHH@Z",
@@ -22,11 +28,5 @@
 "Umbra_KDRankLUT_lookup": "?lookup@KDRankLUT@Umbra@@QEAAHH@Z",
 "Umbra_KDTraversal_next": "?next@?$KDTraversal@V?$PointTraverse@$00@Umbra@@@Umbra@@QEAA_NAEAVNode@KDTree@2@AEAUNoUserData@2@@Z",
 "Umbra_KDTraverseStack_init": "?init@?$KDTraverseStack@UNoUserData@Umbra@@@Umbra@@QEAAXAEBVKDTree@2@AEBVAABB@2@@Z"
-},
-"2": {
-"?Umbra_KDRankLUT_lookup@Umbra@f4m_1428e29d0@@YAHPEAUKDRankLUT@12@H@Z": "?lookup@KDRankLUT@Umbra@@QEAAHH@Z",
-"?Umbra_KDRankLUT_lookup@f4m_1428e2c70@@YAHPEBVKDRankLUT@Umbra@1@H@Z": "?lookup@KDRankLUT@Umbra@@QEAAHH@Z",
-"?getMaxDepth@KDTree@Umbra@f4m_1428e29d0@@QEBAHXZ": "?getMaxDepth@KDTree@Umbra@@QEBAHXZ",
-"?getPaths@KDTree@Umbra@f4m_1428e2c70@@QEBAXPEAIH@Z": "?getPaths@KDTree@Umbra@@QEBAXPEAIH@Z"
 }
 }

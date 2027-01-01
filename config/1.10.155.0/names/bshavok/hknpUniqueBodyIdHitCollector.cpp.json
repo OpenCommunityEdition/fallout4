@@ -1,5 +1,18 @@
 {
-"1": {
+"2": {
+"??1hknpUniqueBodyIdHitCollector@f4m_141db48f0@@UEAA@XZ": "??1hknpUniqueBodyIdHitCollector@@UEAA@XZ",
+"??_7hkBaseObject@f4m_141db48f0@@6B@": "??_7hkBaseObject@@6B@",
+"??_7hknpAllHitsCollector@f4m_141db48f0@@6B@": "??_7hknpAllHitsCollector@@6B@",
+"??_7hknpUniqueBodyIdHitCollector@f4m_141db48f0@@6B@": "??_7hknpUniqueBodyIdHitCollector@@6B@",
+"?DAT_143828670@f4m_141db48f0@@3T__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x220",
+"?hkContainerHeapAllocator_s_alloc@f4m_141db48f0@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"?unsubscribeAll@hkSignal@f4m_141db48f0@@QEAAXPEAX@Z": "?unsubscribeAll@hkSignal@@QEAAXPEAX@Z"
+},
+"3": {
+"?addHit@hknpAllHitsCollector@f4m_141db4c10@@UEAAXAEBUhknpCollisionResult@2@@Z": "?addHit@hknpAllHitsCollector@@UEAAXAEBUhknpCollisionResult@@@Z",
+"?addHit@hknpClosestUniqueBodyIdHitCollector@f4m_141db4c10@@UEAAXAEBUhknpCollisionResult@2@@Z": "?addHit@hknpClosestUniqueBodyIdHitCollector@@UEAAXAEBUhknpCollisionResult@@@Z"
+},
+"4": {
 "??$hkSignal2_subscribe@VhknpUniqueBodyIdHitCollector@f4m_141db4d90@@P812@EAAXPEAVhknpWorld@2@UhknpBodyId@2@@Z@?$hkSignal2@PEAVhknpWorld@f4m_141db4d90@@UhknpBodyId@2@@f4m_141db4d90@@QEAAPEAUSlot@01@PEAVhknpUniqueBodyIdHitCollector@1@P831@EAAXPEAVhknpWorld@1@UhknpBodyId@1@@ZPEBD@Z": "??$subscribe@VhknpUniqueBodyIdHitCollector@@P81@EAAXPEAVhknpWorld@@UhknpBodyId@@@Z@?$hkSignal2@PEAVhknpWorld@@UhknpBodyId@@@@QEAAPEAUSlot@0@PEAVhknpUniqueBodyIdHitCollector@@P82@EAAXPEAVhknpWorld@@UhknpBodyId@@@ZPEBD@Z",
 "??0hknpClosestUniqueBodyIdHitCollector@f4m_141db4b90@@QEAA@XZ": "??0hknpClosestUniqueBodyIdHitCollector@@QEAA@XZ",
 "??0hknpClosestUniqueBodyIdHitCollector@f4m_141db4bd0@@QEAA@AEBUhkVector4f@1@@Z": "??0hknpClosestUniqueBodyIdHitCollector@@QEAA@AEBVhkVector4f@@@Z",
@@ -19,7 +32,6 @@
 "?fBS2HkScaleSC_f@f4m_142af8380@@3MA": "fBS2HkScaleSC",
 "?fBS2HkScaleSC_f@f4m_142af83a0@@3MA": "fBS2HkScaleSC",
 "?fHk2BSScaleSC@f4m_142af8380@@3MA": "fHk2BSScaleSC",
-"?hkArrayBase_removeAt@Entry96List@f4m_141db5000@@QEAAXH@Z": "?removeAt@?$hkArrayBase@UhknpCollisionResult@@@@QEAAXH@Z",
 "?hkMemoryRouter_s_memoryRouter@f4m_141db4d90@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_141db4d90@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkMemoryRouter_s_memoryRouter@f4m_141db4e70@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_141db4e70@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkMemoryRouter_s_memoryRouter@f4m_141db4ea0@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_141db4ea0@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
@@ -46,17 +58,7 @@
 "?hknpUniqueBodyIdHitCollector_registerAsLatentCollector@f4m_141db4a30@@YAXPEAUObject@1@PEAUObject3@1@@Z": "?registerAsLatentCollector@hknpUniqueBodyIdHitCollector@@QEAAXAEAVhknpBSWorld@@@Z",
 "?vBS2HkScaleSC_f@f4m_142af83a0@@3MA": "vBS2HkScaleSC"
 },
-"2": {
-"??1hknpUniqueBodyIdHitCollector@f4m_141db48f0@@UEAA@XZ": "??1hknpUniqueBodyIdHitCollector@@UEAA@XZ",
-"??_7hkBaseObject@f4m_141db48f0@@6B@": "??_7hkBaseObject@@6B@",
-"??_7hknpAllHitsCollector@f4m_141db48f0@@6B@": "??_7hknpAllHitsCollector@@6B@",
-"??_7hknpUniqueBodyIdHitCollector@f4m_141db48f0@@6B@": "??_7hknpUniqueBodyIdHitCollector@@6B@",
-"?DAT_143828670@f4m_141db48f0@@3T__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x220",
-"?hkContainerHeapAllocator_s_alloc@f4m_141db48f0@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?unsubscribeAll@hkSignal@f4m_141db48f0@@QEAAXPEAX@Z": "?unsubscribeAll@hkSignal@@QEAAXPEAX@Z"
-},
-"3": {
-"?addHit@hknpAllHitsCollector@f4m_141db4c10@@UEAAXAEBUhknpCollisionResult@2@@Z": "?addHit@hknpAllHitsCollector@@UEAAXAEBUhknpCollisionResult@@@Z",
-"?addHit@hknpClosestUniqueBodyIdHitCollector@f4m_141db4c10@@UEAAXAEBUhknpCollisionResult@2@@Z": "?addHit@hknpClosestUniqueBodyIdHitCollector@@UEAAXAEBUhknpCollisionResult@@@Z"
+"5": {
+"?hkArrayBase_removeAt@Entry96List@f4m_141db5000@@QEAAXH@Z": "?removeAt@?$hkArrayBase@UhknpCollisionResult@@@@QEAAXH@Z"
 }
 }

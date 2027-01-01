@@ -1,5 +1,10 @@
 {
-"1": {
+"2": {
+"?hkaPredictiveBlockCompression_ScalarEncoder_encodeSegment@f4m_142015bf0@@YAHPEAFHAEAPEAE@Z": "hkaPredictiveBlockCompression::ScalarEncoder::encodeSegment",
+"?hkaPredictiveBlockCompression_ScalarEncoder_fitsIn@f4m_142015bf0@@YA_NHH@Z": "hkaPredictiveBlockCompression::ScalarEncoder::fitsIn",
+"?writeBits@ScalarEncoder@hkaPredictiveBlockCompression@f4m_142015bf0@@SAXPEAEAEAHHH@Z": "hkaPredictiveBlockCompression::ScalarEncoder::writeBits"
+},
+"3": {
 "?DAT_142c5e298@f4m_142015770@@3QBDB": "??_C@_07BDHEOLMN@Block?5?$CI?$AA@",
 "?DAT_142ead510@f4m_142015770@@3QBDB": "??_C@_0BN@EELECOAI@Predictive?5Block?5Compression?$AA@",
 "?DAT_142ead530@f4m_142015770@@3QBDB": "??_C@_0BJ@KIINCKIB@?5samples?$CJ?5compressed?5to?5?$AA@",
@@ -31,10 +36,5 @@
 "?hkaPredictiveBlockCompression_encodeBlock@f4m_1420141c0@@YAXXZ": "?encodeBlock@hkaPredictiveBlockCompression@@YAPEAEPEAUBlock@1@HHPEAE@Z",
 "?hkaProcessFlyingColors_f@f4m_142015e20@@YAXPEAE@Z": "hkaProcessFlyingColors",
 "?writeBits@ScalarEncoder@hkaPredictiveBlockCompression@f4m_142015ad0@@SAXPEAEAEAHHH@Z": "hkaPredictiveBlockCompression::ScalarEncoder::writeBits"
-},
-"2": {
-"?hkaPredictiveBlockCompression_ScalarEncoder_encodeSegment@f4m_142015bf0@@YAHPEAFHAEAPEAE@Z": "hkaPredictiveBlockCompression::ScalarEncoder::encodeSegment",
-"?hkaPredictiveBlockCompression_ScalarEncoder_fitsIn@f4m_142015bf0@@YA_NHH@Z": "hkaPredictiveBlockCompression::ScalarEncoder::fitsIn",
-"?writeBits@ScalarEncoder@hkaPredictiveBlockCompression@f4m_142015bf0@@SAXPEAEAEAHHH@Z": "hkaPredictiveBlockCompression::ScalarEncoder::writeBits"
 }
 }

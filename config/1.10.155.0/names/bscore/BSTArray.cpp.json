@@ -1,5 +1,9 @@
 {
-"1": {
+"3": {
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z"
+},
+"5": {
 "?Allocate@MemoryManager@f4m_141b115a0@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?BSTAlignedHeapArrayAllocatorBase_Allocate@f4m_141b11510@@YA_NPEA_JEIH@Z": "?Allocate@BSTAlignedHeapArrayAllocatorBase@@QEAA_NEII@Z",
 "?BSTAlignedHeapArrayAllocatorBase_Deallocate@f4m_141b11720@@YAXPEAUObject@1@@Z": "?Deallocate@BSTAlignedHeapArrayAllocatorBase@@QEAAXXZ",
@@ -50,9 +54,5 @@
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "ScrapHeap_Allocate": "?Allocate@ScrapHeap@@QEAAPEAX_K0@Z",
 "ScrapHeap_Deallocate": "?Deallocate@ScrapHeap@@QEAAXPEAX@Z"
-},
-"3": {
-"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z"
 }
 }

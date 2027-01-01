@@ -1,5 +1,8 @@
 {
-"1": {
+"2": {
+"?IsCopy@BSShaderMaterial@f4m_14283abc0@@QEBA_NPEBV12@@Z": "?IsCopy@BSShaderMaterial@@QEBA_NPEBV1@@Z"
+},
+"3": {
 "??0BSShaderMaterial@f4m_14283ab50@@QEAA@XZ": "??0BSShaderMaterial@@QEAA@XZ",
 "??_7BSShaderMaterial@f4m_14283ab50@@6B@": "??_7BSShaderMaterial@@6B@",
 "??_7BSShaderMaterial@f4m_14283ac80@@6B@": "??_7BSShaderMaterial@@6B@",
@@ -23,8 +26,6 @@
 "?BSShaderMaterial_DestroyDefault@f4m_14283ae80@@YAXXZ": "?DestroyDefault@BSShaderMaterial@@SAXXZ",
 "?BSShaderMaterial_DoIsCopy@f4m_14283aeb0@@YA_NPEBVBSShaderMaterial@1@@Z": "?DoIsCopy@BSShaderMaterial@@EEBA_NPEBV1@@Z",
 "?BSShaderMaterial_GetDefault@f4m_14283adf0@@YAPEAXXZ": "?GetDefault@BSShaderMaterial@@UEBAPEAV1@XZ",
-"?BSShaderMaterial_GetFeature@f4m_14283afa0@@YAHPEBVBSShaderMaterial@1@@Z": "?GetFeature@BSShaderMaterial@@UEBAIXZ",
-"?BSShaderMaterial_GetType@f4m_14283afb0@@YAHPEBVBSShaderMaterial@1@@Z": "?GetType@BSShaderMaterial@@UEBAIXZ",
 "?BSShaderMaterial_dtor@f4m_14283aba0@@YAXPEAX@Z": "??1BSShaderMaterial@@UEAA@XZ",
 "?BSShaderMaterial_pDefault@f4m_14283adf0@@3PEAXEA": "?pDefault@BSShaderMaterial@@2PEAV1@EA",
 "?BSShaderMaterial_pDefault@f4m_14283ae00@@3PEAXEA": "?pDefault@BSShaderMaterial@@2PEAV1@EA",
@@ -45,15 +46,11 @@
 "?MemoryManager_UpdateInitState@f4m_14283af20@@YAXPEAUMemoryManager@1@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiExtraData_ms_RTTI@f4m_142b4be50@@3UTypeInfo@1@A": "?ms_RTTI@NiExtraData@@2VNiRTTI@@B",
 "?NiRTTI_ctor@f4m_142b4be50@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
-"?ReceiveValuesFromRootMaterial@BSShaderMaterial@f4m_14283afc0@@UEAAXPEAVBSShaderProperty@2@@Z": "?ReceiveValuesFromRootMaterial@BSShaderMaterial@@UEAAXPEAVBSShaderProperty@@@Z",
 "?atexit_f@f4m_142b4be20@@YAHP6AXXZ@Z": "atexit",
 "?destroy_TagS@f4m_142b4be20@@YAXXZ": "`dynamic atexit destructor for 'BSShaderMaterialExtraData::TagS''",
 "?destroy_TagS@f4m_142c094b0@@YAXXZ": "`dynamic atexit destructor for 'BSShaderMaterialExtraData::TagS''",
 "?etMemContextS@f4m_14283ac80@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "?init_ms_RTTI@f4m_142b4be50@@YAXXZ": "`dynamic initializer for 'BSShaderMaterialExtraData::ms_RTTI''",
 "DAT_143097a68": "??_7BSShaderMaterial@@6B@"
-},
-"2": {
-"?IsCopy@BSShaderMaterial@f4m_14283abc0@@QEBA_NPEBV12@@Z": "?IsCopy@BSShaderMaterial@@QEBA_NPEBV1@@Z"
 }
 }

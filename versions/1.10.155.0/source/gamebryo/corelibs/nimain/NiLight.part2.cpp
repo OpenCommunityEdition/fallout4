@@ -253,36 +253,3 @@ void NiLight::UpdateWorldBound()
         SetWorldBoundChange(oldBound == m_kWorldBound);
 }
 }   // namespace f4m_141bb5c30
-
-// @f4 0x142aef260
-// `dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''   niquaternion.inl:220
-namespace f4m_142aef270 {
-extern "C" float DAT_142d055b0;
-extern "C" float DAT_142d055b4;
-extern "C" float ISQRT_ADDITIVE_CONSTANT_f;
-
-void init_ISQRT_ADDITIVE_CONSTANT()
-{
-    float val1 = DAT_142d055b0;
-    float val2 = DAT_142d055b4;
-    
-    float sqrt_val = std::sqrt(val1);
-    float result = val2 / sqrt_val;
-
-    ISQRT_ADDITIVE_CONSTANT_f = result;
-}
-}   // namespace f4m_142aef270
-
-// @f4 0x142aef280
-// `dynamic initializer for 'ISQRT_FACTOR''   niquaternion.inl:222
-namespace f4m_142aef290 {
-extern float DAT_142d055b0;
-extern float DAT_142c5d278;
-extern float DAT_142d055b4;
-extern float ISQRT_FACTOR_f;
-
-void init_ISQRT_FACTOR()
-{
-    ISQRT_FACTOR_f = DAT_142c5d278 / (sqrtf(DAT_142d055b0) * DAT_142d055b0) * DAT_142d055b4;
-}
-}   // namespace f4m_142aef290

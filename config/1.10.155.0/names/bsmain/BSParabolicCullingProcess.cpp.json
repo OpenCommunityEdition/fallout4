@@ -1,5 +1,12 @@
 {
-"1": {
+"2": {
+"?BSParabolicCullingProcess_TestBaseVisibility@BSParabolicCullingProcess@f4m_1429777b0@@QEAA_NAEBUNiBound@2@@Z": "?TestBaseVisibility@BSParabolicCullingProcess@@UEBA_NAEBVNiBound@@@Z",
+"?NiPlane_WhichSideDistance@f4m_142977af0@@YAHM@Z": "?WhichSideDistance@NiPlane@@SAHM@Z"
+},
+"3": {
+"?TestParabolicCulling@BSParabolicCullingProcess@f4m_142977950@@IEAAIAEBVNiBound@2@@Z": "?TestParabolicCulling@BSParabolicCullingProcess@@IEAAIAEBVNiBound@@@Z"
+},
+"4": {
 "??0BSParabolicCullingProcess@f4m_1429771c0@@QEAA@XZ": "??0BSParabolicCullingProcess@@QEAA@PEAVNiVisibleArray@@@Z",
 "??0CullingBounds_FUN_141baac60@f4m_1429771c0@@QEAA@XZ": "??0NiPlane@@QEAA@XZ",
 "??0CullingProcessBase_FUN_141ccde90@f4m_1429771c0@@QEAA@XZ": "??0BSCullingProcess@@QEAA@PEAVNiVisibleArray@@@Z",
@@ -41,12 +48,5 @@
 "?init_ms_RTTI@f4m_142b51550@@YAXXZ": "`dynamic initializer for 'BSParabolicCullingProcess::ms_RTTI''",
 "BSParabolicCullingProcess_DoParabolicCulling": "?DoParabolicCulling@BSParabolicCullingProcess@@QEAAXPEAVNiAVObject@@@Z",
 "BSParabolicCullingProcess_TestParabolicCulling": "?TestParabolicCulling@BSParabolicCullingProcess@@IEAAIAEBVNiBound@@@Z"
-},
-"2": {
-"?BSParabolicCullingProcess_TestBaseVisibility@BSParabolicCullingProcess@f4m_1429777b0@@QEAA_NAEBUNiBound@2@@Z": "?TestBaseVisibility@BSParabolicCullingProcess@@UEBA_NAEBVNiBound@@@Z",
-"?NiPlane_WhichSideDistance@f4m_142977af0@@YAHM@Z": "?WhichSideDistance@NiPlane@@SAHM@Z"
-},
-"3": {
-"?TestParabolicCulling@BSParabolicCullingProcess@f4m_142977950@@IEAAIAEBVNiBound@2@@Z": "?TestParabolicCulling@BSParabolicCullingProcess@@IEAAIAEBVNiBound@@@Z"
 }
 }

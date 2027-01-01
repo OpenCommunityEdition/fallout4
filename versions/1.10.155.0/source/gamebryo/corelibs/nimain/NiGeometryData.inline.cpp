@@ -1,0 +1,43 @@
+// The inline functions and templates of headers that the original's compiler wrote out for NiGeometryData.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) NiBound;
+class __declspec(dllexport) NiGeometryData;
+class __declspec(dllexport) NiAdditionalGeometryData;
+class __declspec(dllexport) NiPoint3;
+
+#include "gamebryo/corelibs/nimain/niadditionalgeometrydata.h"
+#include "gamebryo/corelibs/nimain/nibound.h"
+#include "gamebryo/corelibs/nimain/nicolor.h"
+#include "gamebryo/corelibs/nimain/nigeometrydata.h"
+#include "gamebryo/corelibs/nimain/nipoint2.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+
+template NiPointer<NiAdditionalGeometryData>::NiPointer(NiAdditionalGeometryData *);
+template NiGeometryData::TConstPtrAccessor<NiColorA>::TConstPtrAccessor(NiGeometryData::TConstPtrAllocation<NiColorA> const &);
+template NiGeometryData::TConstPtrAccessor<NiColorA>::TConstPtrAccessor<NiColorA>();
+template NiGeometryData::TConstPtrAccessor<NiPoint2>::TConstPtrAccessor(NiGeometryData::TConstPtrAllocation<NiPoint2> const &);
+template NiGeometryData::TConstPtrAccessor<NiPoint2>::TConstPtrAccessor<NiPoint2>();
+template NiGeometryData::TConstPtrAccessor<NiPoint3>::TConstPtrAccessor(NiGeometryData::TConstPtrAllocation<NiPoint3> const &);
+template NiGeometryData::TConstPtrAccessor<NiPoint3>::TConstPtrAccessor<NiPoint3>();
+template NiGeometryData::TConstPtrAllocation<NiColorA>::TConstPtrAllocation(NiColorA const *);
+template NiGeometryData::TConstPtrAllocation<NiPoint2>::TConstPtrAllocation(NiPoint2 const *);
+template NiGeometryData::TConstPtrAllocation<NiPoint3>::TConstPtrAllocation(NiPoint3 const *);
+template NiGeometryData::TPtrAllocation<NiColorA>::TPtrAllocation(NiColorA *);
+template NiGeometryData::TPtrAllocation<NiPoint2>::TPtrAllocation(NiPoint2 *);
+template NiGeometryData::TPtrAllocation<NiPoint3>::TPtrAllocation(NiPoint3 *);
+template NiPointer<NiAdditionalGeometryData>::~NiPointer<NiAdditionalGeometryData>();
+template NiPointer<NiAdditionalGeometryData> & NiPointer<NiAdditionalGeometryData>::operator=(NiAdditionalGeometryData *);
+template bool NiGeometryData::TConstPtrAllocation<NiColorA>::operator==(NiGeometryData::TConstPtrAllocation<NiColorA> &) const;
+template bool NiGeometryData::TConstPtrAllocation<NiPoint2>::operator==(NiGeometryData::TConstPtrAllocation<NiPoint2> &) const;
+template bool NiGeometryData::TConstPtrAllocation<NiPoint3>::operator==(NiGeometryData::TConstPtrAllocation<NiPoint3> &) const;
+template bool NiGeometryData::TConstPtrAllocation<NiColorA>::operator!=(NiGeometryData::TConstPtrAllocation<NiColorA> &) const;
+template bool NiGeometryData::TConstPtrAllocation<NiPoint2>::operator!=(NiGeometryData::TConstPtrAllocation<NiPoint2> &) const;
+template bool NiGeometryData::TConstPtrAllocation<NiPoint3>::operator!=(NiGeometryData::TConstPtrAllocation<NiPoint3> &) const;
+template NiPointer<NiAdditionalGeometryData>::operator NiAdditionalGeometryData *() const;
+template NiGeometryData::TConstPtrAllocation<NiColorA>::operator bool() const;
+template NiGeometryData::TConstPtrAllocation<NiPoint2>::operator bool() const;
+template NiGeometryData::TConstPtrAllocation<NiPoint3>::operator bool() const;
+template NiAdditionalGeometryData * NiPointer<NiAdditionalGeometryData>::operator->() const;
+template NiAdditionalGeometryData * NiPointer<NiAdditionalGeometryData>::Acquire(NiAdditionalGeometryData *);
+template void NiPointer<NiAdditionalGeometryData>::Release(NiAdditionalGeometryData *);

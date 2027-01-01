@@ -1,0 +1,113 @@
+// The inline functions and templates of headers that the original's compiler wrote out for NiControllerSequence.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) NiTextKeyMatch;
+class __declspec(dllexport) NiStringPalette;
+class __declspec(dllexport) NiControllerSequence;
+class __declspec(dllexport) NiTimeController;
+class __declspec(dllexport) NiSequence;
+class __declspec(dllexport) NiMultiTargetTransformController;
+class __declspec(dllexport) NiControllerManager;
+class __declspec(dllexport) BSTreadTransfInterpolator;
+class __declspec(dllexport) BSAnimNote;
+class __declspec(dllexport) NiBlendInterpolator;
+class __declspec(dllexport) NiInterpController;
+
+#include "gamebryo/corelibs/nianimation/bsanimnote.h"
+#include "gamebryo/corelibs/nianimation/bsmultitargettreadtransfcontroller.h"
+#include "gamebryo/corelibs/nianimation/bstreadtransfinterpolator.h"
+#include "gamebryo/corelibs/nianimation/niblendinterpolator.h"
+#include "gamebryo/corelibs/nianimation/nicontrollermanager.h"
+#include "gamebryo/corelibs/nianimation/nicontrollersequence.h"
+#include "gamebryo/corelibs/nianimation/niinterpcontroller.h"
+#include "gamebryo/corelibs/nianimation/niinterpolator.h"
+#include "gamebryo/corelibs/nianimation/nimultitargettransformcontroller.h"
+#include "gamebryo/corelibs/nianimation/nisequence.h"
+#include "gamebryo/corelibs/nianimation/nistringpalette.h"
+#include "gamebryo/corelibs/nianimation/nitextkeyextradata.h"
+#include "gamebryo/corelibs/nianimation/nitextkeymatch.h"
+#include "gamebryo/corelibs/nianimation/nitransformcontroller.h"
+#include "gamebryo/corelibs/nimain/niflags.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nimain/nitarray.h"
+#include "gamebryo/corelibs/nimain/nitcollection.h"
+#include "gamebryo/corelibs/nimain/nitimecontroller.h"
+#include "gamebryo/corelibs/nimain/nitset.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
+
+template void NiBinaryStreamLoadEnum<NiTimeController::CycleType>(NiBinaryStream &, NiTimeController::CycleType *);
+template void NiBinaryStreamSaveEnum<NiTimeController::CycleType>(NiBinaryStream &, NiTimeController::CycleType const &);
+template void NiStreamLoadEnum<NiTimeController::CycleType>(NiStream &, NiTimeController::CycleType &);
+template void NiStreamSaveEnum<NiTimeController::CycleType>(NiStream &, NiTimeController::CycleType const &);
+template NiPointer<BSAnimNote>::NiPointer<BSAnimNote>();
+template NiPointer<BSMultiTargetTreadTransfController>::NiPointer(BSMultiTargetTreadTransfController *);
+template NiPointer<NiInterpController>::NiPointer(NiPointer<NiInterpController> const &);
+template NiPointer<NiInterpController>::NiPointer(NiInterpController *);
+template NiPointer<NiInterpolator>::NiPointer(NiPointer<NiInterpolator> const &);
+template NiPointer<NiInterpolator>::NiPointer(NiInterpolator *);
+template NiPointer<NiInterpolator>::NiPointer<NiInterpolator>();
+template NiPointer<NiMultiTargetTransformController>::NiPointer(NiMultiTargetTransformController *);
+template NiPointer<NiStringPalette>::NiPointer(NiStringPalette *);
+template NiPointer<NiStringPalette>::NiPointer<NiStringPalette>();
+template NiPointer<NiTextKeyExtraData>::NiPointer<NiTextKeyExtraData>();
+template NiTPrimitiveSet<unsigned int>::NiTPrimitiveSet(unsigned int);
+template NiTSet<unsigned int, NiTMallocInterface<unsigned int>>::NiTSet(unsigned int);
+template NiPointer<BSAnimNote>::~NiPointer<BSAnimNote>();
+template NiPointer<BSMultiTargetTreadTransfController>::~NiPointer<BSMultiTargetTreadTransfController>();
+template NiPointer<NiInterpController>::~NiPointer<NiInterpController>();
+template NiPointer<NiInterpolator>::~NiPointer<NiInterpolator>();
+template NiPointer<NiMultiTargetTransformController>::~NiPointer<NiMultiTargetTransformController>();
+template NiPointer<NiStringPalette>::~NiPointer<NiStringPalette>();
+template NiPointer<NiTextKeyExtraData>::~NiPointer<NiTextKeyExtraData>();
+template NiTSet<unsigned int, NiTMallocInterface<unsigned int>>::~NiTSet<unsigned int, NiTMallocInterface<unsigned int>>();
+template NiPointer<BSAnimNote> & NiPointer<BSAnimNote>::operator=(NiPointer<BSAnimNote> const &);
+template NiPointer<BSAnimNote> & NiPointer<BSAnimNote>::operator=(BSAnimNote *);
+template NiPointer<BSMultiTargetTreadTransfController> & NiPointer<BSMultiTargetTreadTransfController>::operator=(BSMultiTargetTreadTransfController *);
+template NiPointer<NiInterpController> & NiPointer<NiInterpController>::operator=(NiPointer<NiInterpController> const &);
+template NiPointer<NiInterpController> & NiPointer<NiInterpController>::operator=(NiInterpController *);
+template NiPointer<NiInterpolator> & NiPointer<NiInterpolator>::operator=(NiPointer<NiInterpolator> const &);
+template NiPointer<NiInterpolator> & NiPointer<NiInterpolator>::operator=(NiInterpolator *);
+template NiPointer<NiMultiTargetTransformController> & NiPointer<NiMultiTargetTransformController>::operator=(NiMultiTargetTransformController *);
+template NiPointer<NiStringPalette> & NiPointer<NiStringPalette>::operator=(NiStringPalette *);
+template NiPointer<NiTextKeyExtraData> & NiPointer<NiTextKeyExtraData>::operator=(NiPointer<NiTextKeyExtraData> const &);
+template NiPointer<NiTextKeyExtraData> & NiPointer<NiTextKeyExtraData>::operator=(NiTextKeyExtraData *);
+template bool NiPointer<BSMultiTargetTreadTransfController>::operator==(BSMultiTargetTreadTransfController *) const;
+template bool NiPointer<NiInterpController>::operator==(NiInterpController *) const;
+template bool NiPointer<NiInterpolator>::operator==(NiInterpolator *) const;
+template bool NiPointer<NiMultiTargetTransformController>::operator==(NiMultiTargetTransformController *) const;
+template bool NiPointer<NiInterpController>::operator!=(NiInterpController *) const;
+template bool NiPointer<NiInterpolator>::operator!=(NiInterpolator *) const;
+template BSAnimNote * NiPointer<BSAnimNote>::operator->() const;
+template BSMultiTargetTreadTransfController * NiPointer<BSMultiTargetTreadTransfController>::operator->() const;
+template NiInterpController * NiPointer<NiInterpController>::operator->() const;
+template NiInterpolator * NiPointer<NiInterpolator>::operator->() const;
+template NiMultiTargetTransformController * NiPointer<NiMultiTargetTransformController>::operator->() const;
+template NiTextKeyExtraData * NiPointer<NiTextKeyExtraData>::operator->() const;
+template BSAnimNote * NiPointer<BSAnimNote>::Acquire(BSAnimNote *);
+template BSMultiTargetTreadTransfController * NiPointer<BSMultiTargetTreadTransfController>::Acquire(BSMultiTargetTreadTransfController *);
+template NiInterpController * NiPointer<NiInterpController>::Acquire(NiInterpController *);
+template NiInterpolator * NiPointer<NiInterpolator>::Acquire(NiInterpolator *);
+template NiMultiTargetTransformController * NiPointer<NiMultiTargetTransformController>::Acquire(NiMultiTargetTransformController *);
+template NiStringPalette * NiPointer<NiStringPalette>::Acquire(NiStringPalette *);
+template NiTextKeyExtraData * NiPointer<NiTextKeyExtraData>::Acquire(NiTextKeyExtraData *);
+template unsigned int NiTArray<NiPointer<NiControllerSequence>, NiTNewInterface<NiPointer<NiControllerSequence>>>::Add(NiPointer<NiControllerSequence> const &);
+template void NiTSet<unsigned int, NiTMallocInterface<unsigned int>>::Add(unsigned int const &);
+template void NiTSet<NiControllerSequence *, NiTMallocInterface<NiControllerSequence *>>::Add(NiControllerSequence *const &);
+template void NiTSet<NiControllerSequence *, NiTMallocInterface<NiControllerSequence *>>::AddUnique(NiControllerSequence *const &);
+template int NiTSet<unsigned int, NiTMallocInterface<unsigned int>>::Find(unsigned int const &) const;
+template int NiTSet<NiControllerSequence *, NiTMallocInterface<NiControllerSequence *>>::Find(NiControllerSequence *const &) const;
+template char *const & NiTArray<char *, NiTMallocInterface<char *>>::GetAt(unsigned int) const;
+template NiPointer<NiTransformController> const & NiTArray<NiPointer<NiTransformController>, NiTNewInterface<NiPointer<NiTransformController>>>::GetAt(unsigned int) const;
+template unsigned int NiTArray<char *, NiTMallocInterface<char *>>::GetSize() const;
+template unsigned int NiTSet<unsigned int, NiTMallocInterface<unsigned int>>::GetSize() const;
+template void NiTSet<unsigned int, NiTMallocInterface<unsigned int>>::Realloc(unsigned int);
+template void NiTSet<NiControllerSequence *, NiTMallocInterface<NiControllerSequence *>>::Realloc(unsigned int);
+template void NiPointer<BSAnimNote>::Release(BSAnimNote *);
+template void NiPointer<BSMultiTargetTreadTransfController>::Release(BSMultiTargetTreadTransfController *);
+template void NiPointer<NiInterpController>::Release(NiInterpController *);
+template void NiPointer<NiInterpolator>::Release(NiInterpolator *);
+template void NiPointer<NiMultiTargetTransformController>::Release(NiMultiTargetTransformController *);
+template void NiPointer<NiStringPalette>::Release(NiStringPalette *);
+template void NiPointer<NiTextKeyExtraData>::Release(NiTextKeyExtraData *);
+template void NiTFlags<unsigned char, NiBlendInterpolator>::SetBit(bool, unsigned char);
+template NiInterpolator * NiPointer<NiInterpolator>::getPtr() const;

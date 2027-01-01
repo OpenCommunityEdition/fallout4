@@ -448,19 +448,3 @@ void BSTempEffectGeometryDecal::Attach()
     }
 }
 }   // namespace f4m_140731fc0
-
-// @f4 0x142a63f80
-// `dynamic initializer for 'bBackgroundInitializeGeometryDecals''   bstempeffectgeometrydecal.cpp:53
-namespace f4m_142a63f90 {
-// src: PC_PDB_2019 0x142a63f90: bBackgroundInitializeGeometryDecals. One definition, two functions: its dynamic initializer 0x142a63f90 and its atexit
-// destructor 0x142bbd430.
-SettingT<INISettingCollection> bBackgroundInitializeGeometryDecals("bBackgroundInitializeGeometryDecals:Decals", true);
-}   // namespace f4m_142a63f90
-
-// @f4 0x142bbd420
-// `dynamic atexit destructor for 'bBackgroundInitializeGeometryDecals''
-namespace f4m_142bbd430 {
-// src: PC_PDB_2019 0x142a63f90: bBackgroundInitializeGeometryDecals. One definition, two functions: its dynamic initializer 0x142a63f90 and its atexit
-// destructor 0x142bbd430.
-SettingT<INISettingCollection> bBackgroundInitializeGeometryDecals("bBackgroundInitializeGeometryDecals:Decals", true);
-}   // namespace f4m_142bbd430

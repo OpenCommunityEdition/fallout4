@@ -510,11 +510,3 @@ void BSImagespaceShaderLensFlare_SetupLensFlareSprite(LensFlareShader *shader, c
   ImageSpaceShaderParam_SetPixelConstant_2(&shader->constants, 2, DAT_1438c7a20[index][DAT_146722be8]);
 }
 }   // namespace f4m_142819b10
-
-// @f4 0x142c090c0
-// `dynamic atexit destructor for 'fLensFlareFalloffRange''
-namespace f4m_142c090d0 {
-// src: PC_PDB_2019 0x142b4b710: fLensFlareFalloffRange. One definition, two functions: its dynamic initializer 0x142b4b710 and its atexit
-// destructor 0x142c090d0.
-SettingT<INISettingCollection> fLensFlareFalloffRange("fLensFlareFalloffRange:ImageSpace", 256.0f);
-}   // namespace f4m_142c090d0

@@ -1,0 +1,11 @@
+// The inline functions and templates of headers that the original's compiler wrote out for hkBufferedStreamReader.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkBufferedStreamReader;
+class __declspec(dllexport) hkSeekableStreamReader;
+
+#include "havok/source/common/base/system/io/reader/buffered/hkbufferedstreamreader.h"
+#include "havok/source/common/base/system/io/reader/hkstreamreader.h"
+
+template char * hkAddByteOffset<char>(char *, __int64);
+template char * hkAlignedAllocate<char>(int, int, int);
+template void hkAlignedDeallocate<char>(char *);

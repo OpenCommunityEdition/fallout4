@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "??0GameAccountLinkConflictResolveRequest@bnet@f4m_1426c77b0@@QEAA@PEBXAEBVSessionToken@12@1AEBUCbBase_1426d9e70@2@@Z": "??0GameAccountLinkConflictResolveRequest@bnet@@QEAA@AEBVGlobalInfo@1@AEBVUser@1@1AEBV?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@1@@Z",
 "??0SessionTokenRequest@bnet@f4m_1426c77b0@@QEAA@PEBX0AEBUCbBase_1426d9e70@2@@Z": "??0SessionTokenRequest@bnet@@IEAA@AEBVGlobalInfo@1@PEBDAEBV?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@1@@Z",
 "??1Base_1426c7920@f4m_1426c7920@@UEAA@XZ": "??1BaseHttpRequest@bnet@@UEAA@XZ",

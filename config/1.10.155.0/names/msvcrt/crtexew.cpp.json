@@ -1,5 +1,22 @@
 {
-"1": {
+"2": {
+"?RTC_Terminate@f4m_142936f90@@3PAEA": "_RTC_Terminate",
+"?WinMainCRTStartup_f@f4m_142937000@@YAPEAXXZ": "WinMainCRTStartup",
+"?amsg_exit@f4m_142936f90@@YAXH@Z": "_amsg_exit",
+"?argc@f4m_142936f90@@3PAEA": "argc",
+"?argret@f4m_142936f90@@3PAEA": "argret",
+"?argv@f4m_142936f90@@3PAEA": "argv",
+"?atexit_f@f4m_142936f90@@YAX_J@Z": "atexit",
+"?dowildcard@f4m_142936f90@@3PAEA": "_dowildcard",
+"?envp@f4m_142936f90@@3PAEA": "envp",
+"?imp_getmainargs@f4m_142936f90@@3PAEA": "__imp___getmainargs",
+"?newmode@f4m_142936f90@@3PAEA": "_newmode",
+"?pre_cpp_init_f@f4m_142936f90@@YAXUTag@1@@Z": "pre_cpp_init",
+"?security_init_cookie@f4m_142937000@@YAXXZ": "__security_init_cookie",
+"?startinfo@f4m_142936f90@@3PAEA": "startinfo",
+"?tmainCRTStartup@f4m_142937000@@YAPEAXXZ": "__tmainCRTStartup"
+},
+"3": {
 "?RTC_Initialize@f4m_142936ec0@@YAXXZ": "_RTC_Initialize",
 "?commode@f4m_142936ec0@@3HA": "_commode",
 "?defaultmatherr@f4m_142936ec0@@3HA": "__defaultmatherr",
@@ -24,22 +41,5 @@
 "?xi_a@f4m_142937014@@3PAP6AHXZA": "__xi_a",
 "?xi_z@f4m_142937014@@3PAP6AHXZA": "__xi_z",
 "__ImageBase": "_sub_140000000"
-},
-"2": {
-"?RTC_Terminate@f4m_142936f90@@3PAEA": "_RTC_Terminate",
-"?WinMainCRTStartup_f@f4m_142937000@@YAPEAXXZ": "WinMainCRTStartup",
-"?amsg_exit@f4m_142936f90@@YAXH@Z": "_amsg_exit",
-"?argc@f4m_142936f90@@3PAEA": "argc",
-"?argret@f4m_142936f90@@3PAEA": "argret",
-"?argv@f4m_142936f90@@3PAEA": "argv",
-"?atexit_f@f4m_142936f90@@YAX_J@Z": "atexit",
-"?dowildcard@f4m_142936f90@@3PAEA": "_dowildcard",
-"?envp@f4m_142936f90@@3PAEA": "envp",
-"?imp_getmainargs@f4m_142936f90@@3PAEA": "__imp___getmainargs",
-"?newmode@f4m_142936f90@@3PAEA": "_newmode",
-"?pre_cpp_init_f@f4m_142936f90@@YAXUTag@1@@Z": "pre_cpp_init",
-"?security_init_cookie@f4m_142937000@@YAXXZ": "__security_init_cookie",
-"?startinfo@f4m_142936f90@@3PAEA": "startinfo",
-"?tmainCRTStartup@f4m_142937000@@YAPEAXXZ": "__tmainCRTStartup"
 }
 }

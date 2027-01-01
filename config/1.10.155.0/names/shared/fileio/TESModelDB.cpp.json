@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "??0BSFixedString@f4m_1401375a0@@QEAA@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
 "??1BSFixedString@f4m_1401375a0@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
 "??4BSFixedString@f4m_1401375a0@@QEAAAEAV01@$$QEAV01@@Z": "??4BSFixedString@@QEAAAEAV0@$$QEAV0@@Z",
@@ -28,10 +28,8 @@
 "?BSResource_EntryDB_Force@f4m_140137970@@YAXPEAXPEAPEAX@Z": "?Force@?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@QEAA?AW4ErrorCode@2@AEBV?$RHandleType@V?$Entry@PEAUCpuBuffer@BSStaticTriShapeDB@@UCArgs@?$EntryDBTraits@UDBTraits@BSStaticTriShapeDB@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@2@@2@@Z",
 "?BSResource_ID_ctor@f4m_140137540@@YAPEAUFilePath@1@PEAU21@PEBD@Z": "??0ID@BSResource@@QEAA@PEIBD@Z",
 "?BSResource_IEntryDB_ExistsIn@f4m_140137540@@YA_NPEAUFileSystem@1@PEBUFilePath@1@@Z": "?ExistsIn@IEntryDB@BSResource@@QEBA_NAEBUID@2@@Z",
-"?BSResource_NameContext_ctor@f4m_140137a80@@YAPEAUObject@1@PEAU21@_K1@Z": "??0NameContext@BSResource@@QEAA@PEBD0@Z",
 "?BSResource_PrepareName@f4m_140137540@@YAPEADPEADIPEBD1@Z": "?PrepareName@BSResource@@YAPEBDPEADIPEBD1@Z",
 "?BSResource_PrepareName@f4m_140137a50@@YAPEAXPEAUObject@1@HPEBD1@Z": "?PrepareName@BSResource@@YAPEBDPEADIPEBD1@Z",
-"?BSResource_PrepareName@f4m_140137a80@@YA_KPEAUObject@1@I_K1@Z": "?PrepareName@BSResource@@YAPEBDPEADIPEBD1@Z",
 "?BSResource_Streamer_RescheduleEntry@f4m_140137300@@YAXPEAX0I@Z": "?RescheduleEntry@?$Streamer@V?$RHandleType@V?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSModelDB@@@2@@BSResource@@$0BAAA@@BSResource@@QEAAXPEAV?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@2@I@Z",
 "?BSResource_Streamer_RescheduleEntry_2@f4m_140137770@@YAXPEAX0I@Z": "?RescheduleEntry@?$Streamer@V?$RHandleType@V?$Entry@PEAVBSAnimationDBData@@UCArgs@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@2@@BSResource@@$0EAA@@BSResource@@QEAAXPEAV?$Entry@PEAVBSAnimationDBData@@UCArgs@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@2@I@Z",
 "?BSResource_Streamer_RescheduleEntry_3@f4m_1401377f0@@YAXPEAX0I@Z": "?RescheduleEntry@?$Streamer@V?$RHandleType@V?$Entry@PEAUCpuBuffer@BSStaticTriShapeDB@@UCArgs@?$EntryDBTraits@UDBTraits@BSStaticTriShapeDB@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@2@@BSResource@@$0EAAA@@BSResource@@QEAAXPEAV?$Entry@PEAUCpuBuffer@BSStaticTriShapeDB@@UCArgs@?$EntryDBTraits@UDBTraits@BSStaticTriShapeDB@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@BSResource@@@2@I@Z",

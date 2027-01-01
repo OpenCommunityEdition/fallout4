@@ -1,5 +1,8 @@
 {
-"1": {
+"2": {
+"?Setting_op_assign@@YAXPEAVSetting@@PEBD@Z": "??4Setting@@QEAAAEAV0@PEBD@Z"
+},
+"3": {
 "?RegSettingCollection_GetType@RequestHandle@f4m_141cf7a10@@QEAAHXZ": "?GetType@RegSettingCollection@@SAIAEAVSetting@@@Z",
 "?RegSettingCollection_Open@RegSettingCollection@f4m_141cf7950@@QEAA_N_N@Z": "?Open@RegSettingCollection@@UEAA_N_N@Z",
 "?RegSettingCollection_WriteSetting@f4m_141cf7710@@YA_NPEAURegistryKey_141cf7710@1@PEAURegistryValue_141cf7710@1@@Z": "?WriteSetting@RegSettingCollection@@UEAA_NAEAVSetting@@@Z",
@@ -7,8 +10,5 @@
 "?Setting_DataType@f4m_141cf7710@@YAIPEBD@Z": "?DataType@Setting@@SA?AW4SETTING_TYPE@1@PEBD@Z",
 "?Setting_DataType@f4m_141cf7a10@@YAHPEAURequest@1@@Z": "?DataType@Setting@@SA?AW4SETTING_TYPE@1@PEBD@Z",
 "RegSettingCollection_Close": "?Close@RegSettingCollection@@UEAA_NXZ"
-},
-"2": {
-"?Setting_op_assign@@YAXPEAVSetting@@PEBD@Z": "??4Setting@@QEAAAEAV0@PEBD@Z"
 }
 }

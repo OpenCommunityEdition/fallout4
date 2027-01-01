@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?Actor_GetRider@f4m_140f9b6b0@@YA_NPEAUPassByForm@1@AEAUPassByReferencePointer@1@@Z": "?GetRider@Actor@@QEBA_NAEAV?$NiPointer@VActor@@@@@Z",
 "?BSIPassByTargetTriggerModifierSingleton_ctor@f4m_140f9b630@@YAPEAUBSIPassByTargetTriggerModifierSingleton@1@PEAU21@@Z": "??0BSIPassByTargetTriggerModifierSingleton@@IEAA@XZ",
 "?BSIPassByTargetTriggerModifierSingleton_dtor@f4m_140f9bbb0@@YAXPEAX@Z": "??1BSIPassByTargetTriggerModifierSingleton@@MEAA@XZ",

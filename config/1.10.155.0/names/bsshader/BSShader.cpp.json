@@ -1,5 +1,12 @@
 {
-"1": {
+"2": {
+"?BSGraphics_pContext@f4m_142890fe0@@3PEAUID3D11DeviceContext@1@EA": "?pContext@BSGraphics@@3PEAUID3D11DeviceContext@@EA",
+"?BSGraphics_pCurContext@f4m_142890fe0@@3PEAURendererContext@BSGraphics@1@EA": "?pCurContext@BSGraphics@@3PEAVContext@1@EA",
+"?CheckCurrentThread@BSGraphics@f4m_142890fe0@@YAXXZ": "?CheckCurrentThread@BSGraphics@@YAXXZ",
+"?FlushBoneMatrices@BSShader@f4m_142890fe0@@QEAAXAEBVBSGeometry@2@@Z": "?FlushBoneMatrices@BSShader@@QEAAXAEBVBSGeometry@@@Z",
+"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+},
+"3": {
 "??$ClearEachImpl@V?$HashMapDeleter@IPEAVDomainShader@BSGraphics@f4m_1428920b0@@@BSContainer@f4m_1428920b0@@@?$BSTScatterTableBase@U?$Traits@IPEAVDomainShader@BSGraphics@f4m_1428920b0@@@BSShaderTechniqueIDMap@f4m_1428920b0@@@f4m_1428920b0@@IEAAXAEAV?$HashMapDeleter@IPEAVDomainShader@BSGraphics@f4m_1428920b0@@@BSContainer@1@_N@Z": "??$ClearEachImpl@V?$HashMapDeleter@IPEAVDomainShader@BSGraphics@@@BSContainer@@@?$BSTScatterTableBase@U?$Traits@IPEAVDomainShader@BSGraphics@@@BSShaderTechniqueIDMap@@@@IEAAXAEAV?$HashMapDeleter@IPEAVDomainShader@BSGraphics@@@BSContainer@@_N@Z",
 "??$KillTable@V?$HashMapDeleter@IPEAVDomainShader@BSGraphics@f4m_1428920b0@@@BSContainer@f4m_1428920b0@@@?$BSTScatterTableBase@U?$Traits@IPEAVDomainShader@BSGraphics@f4m_1428920b0@@@BSShaderTechniqueIDMap@f4m_1428920b0@@@f4m_1428920b0@@AEAAXAEAV?$HashMapDeleter@IPEAVDomainShader@BSGraphics@f4m_1428920b0@@@BSContainer@1@_N@Z": "??$KillTable@V?$HashMapDeleter@IPEAVDomainShader@BSGraphics@@@BSContainer@@@?$BSTScatterTableBase@U?$Traits@IPEAVDomainShader@BSGraphics@@@BSShaderTechniqueIDMap@@@@AEAAXAEAV?$HashMapDeleter@IPEAVDomainShader@BSGraphics@@@BSContainer@@_N@Z",
 "??0BSShader@f4m_142890c10@@QEAA@PEBD@Z": "??0BSShader@@QEAA@PEBD@Z",
@@ -418,12 +425,5 @@
 "DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
-},
-"2": {
-"?BSGraphics_pContext@f4m_142890fe0@@3PEAUID3D11DeviceContext@1@EA": "?pContext@BSGraphics@@3PEAUID3D11DeviceContext@@EA",
-"?BSGraphics_pCurContext@f4m_142890fe0@@3PEAURendererContext@BSGraphics@1@EA": "?pCurContext@BSGraphics@@3PEAVContext@1@EA",
-"?CheckCurrentThread@BSGraphics@f4m_142890fe0@@YAXXZ": "?CheckCurrentThread@BSGraphics@@YAXXZ",
-"?FlushBoneMatrices@BSShader@f4m_142890fe0@@QEAAXAEBVBSGeometry@2@@Z": "?FlushBoneMatrices@BSShader@@QEAAXAEBVBSGeometry@@@Z",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 }
 }

@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?BGSInventoryInterface_GetObjectA@FormLookup@f4m_1409fc840@@QEAAPEAUTESForm@2@PEBI@Z": "?GetObjectA@BGSInventoryInterface@@QEBAPEAVTESBoundObject@@AEBI@Z",
 "?BGSInventoryInterface_IsValidHandle@f4m_1409fc780@@YA_NPEAI@Z": "?IsValidHandle@BGSInventoryInterface@@SA_NAEBI@Z",
 "?BGSInventoryInterface_RequestInventoryItem@f4m_1409fc780@@YAPEAUEntry_1409fc780@1@PEAUCountTable_1409fc780@1@PEAI@Z": "?RequestInventoryItem@BGSInventoryInterface@@QEBAPEBVBGSInventoryItem@@AEBI@Z",

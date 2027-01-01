@@ -356,19 +356,3 @@ void BSGFxObject::make_unique_ptr<ButtonHintBar, BSGFxShaderFXTarget, char*>(std
     pointer = std::unique_ptr<ButtonHintBar>(new ButtonHintBar(first, second));
 }
 }   // namespace f4m_140b32c00
-
-// @f4 0x142a83e30
-// `dynamic initializer for 'bShowShaderQuads''   gamemenubase.cpp:14
-namespace f4m_142a83e40 {
-// src: PC_PDB_2019 0x142a83e40: bShowShaderQuads. One definition, two functions: its dynamic initializer 0x142a83e40 and its atexit
-// destructor 0x142bcc340.
-SettingT<INISettingCollection> bShowShaderQuads("bShowShaderQuads:Interface", false);
-}   // namespace f4m_142a83e40
-
-// @f4 0x142bcc330
-// `dynamic atexit destructor for 'bShowShaderQuads''
-namespace f4m_142bcc340 {
-// src: PC_PDB_2019 0x142a83e40: bShowShaderQuads. One definition, two functions: its dynamic initializer 0x142a83e40 and its atexit
-// destructor 0x142bcc340.
-SettingT<INISettingCollection> bShowShaderQuads("bShowShaderQuads:Interface", false);
-}   // namespace f4m_142bcc340

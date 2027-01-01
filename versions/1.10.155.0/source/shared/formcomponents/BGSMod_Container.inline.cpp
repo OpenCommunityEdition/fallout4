@@ -1,0 +1,89 @@
+// The inline functions and templates of headers that the original's compiler wrote out for BGSMod_Container.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) Setting;
+namespace BGSMod { namespace Property { class __declspec(dllexport) Mod; } }
+
+#include "bscore/bsscraparray.h"
+#include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
+#include "bscore/bstobjectarena.h"
+#include "bscore/bsttuple.h"
+#include "bsmain/setting.h"
+#include "bssystem/bsbasicstreamer.h"
+#include "shared/formcomponents/bgsmod_container.h"
+#include "shared/misc/xgamesetting.h"
+#include "shared/tesforms/character/bgskeyword.h"
+#include "shared/tesforms/gameplay/bgsdefaultobject.h"
+#include "shared/tesforms/objects/bgsmod_property.h"
+
+template BSStreamer::BaseT<BSStreamer::ScrapAllocator> const & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator>><unsigned char>(unsigned char &) const;
+template BSStreamer::BaseT<BSStreamer::ScrapAllocator> const & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator>><bool>(bool &) const;
+template BSStreamer::BaseT<BSStreamer::ScrapAllocator> & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator<<<unsigned char>(unsigned char);
+template BSStreamer::BaseT<BSStreamer::ScrapAllocator> & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator<<<unsigned int>(unsigned int);
+template BSStreamer::BaseT<BSStreamer::ScrapAllocator> & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator<<<bool>(bool);
+template bool operator==<BGSKeyword const *, unsigned int>(BSTTuple<BGSKeyword const *, unsigned int> const &, BSTTuple<BGSKeyword const *, unsigned int> const &);
+template unsigned int AddUnique<BGSKeyword const *, BSScrapArrayAllocator>(BSTArray<BGSKeyword const *, BSScrapArrayAllocator> &, BGSKeyword const *const &);
+template unsigned int AddUnique<BSTTuple<BGSKeyword const *, unsigned int>, BSScrapArrayAllocator>(BSTArray<BSTTuple<BGSKeyword const *, unsigned int>, BSScrapArrayAllocator> &, BSTTuple<BGSKeyword const *, unsigned int> const &);
+template void BSTArray<unsigned int, BSScrapArrayAllocator>::ConstructItems<unsigned int const &>(unsigned int, unsigned int, unsigned int const &);
+template void BSTArray<BGSKeyword const *, BSScrapArrayAllocator>::ConstructItems<BGSKeyword const *const &>(unsigned int, unsigned int, BGSKeyword const *const &);
+template void BSTArray<BSTTuple<BGSKeyword const *, unsigned int>, BSScrapArrayAllocator>::ConstructItems<BSTTuple<BGSKeyword const *, unsigned int> const &>(unsigned int, unsigned int, BSTTuple<BGSKeyword const *, unsigned int> const &);
+template void BSTArray<BGSMod::Attachment::Instance, BSScrapArrayAllocator>::ConstructItems<BGSMod::Attachment::Instance const &>(unsigned int, unsigned int, BGSMod::Attachment::Instance const &);
+template unsigned int Find<BSTTuple<BGSKeyword const *, unsigned int>, ArrayEqualFunctor<BSTTuple<BGSKeyword const *, unsigned int>, BSTTuple<BGSKeyword const *, unsigned int>>, BSScrapArrayAllocator, BSTTuple<BGSKeyword const *, unsigned int>>(BSTArray<BSTTuple<BGSKeyword const *, unsigned int>, BSScrapArrayAllocator> const &, BSTTuple<BGSKeyword const *, unsigned int> const &, unsigned int, ArrayEqualFunctor<BSTTuple<BGSKeyword const *, unsigned int>, BSTTuple<BGSKeyword const *, unsigned int>> const &);
+template unsigned int Find<BSTTuple<BGSKeyword const *, unsigned int>, BSScrapArrayAllocator, BSTTuple<BGSKeyword const *, unsigned int>>(BSTArray<BSTTuple<BGSKeyword const *, unsigned int>, BSScrapArrayAllocator> const &, BSTTuple<BGSKeyword const *, unsigned int> const &);
+template BGSKeyword * BGSDefaultObject::QFormT<BGSKeyword>() const;
+template bool RemoveFirstEqual<BGSKeyword const *, ArrayEqualFunctor<BGSKeyword const *, BGSKeyword const *>, BSScrapArrayAllocator, BGSKeyword const *>(BSTArray<BGSKeyword const *, BSScrapArrayAllocator> &, BGSKeyword const *const &, ArrayEqualFunctor<BGSKeyword const *, BGSKeyword const *> const &);
+template bool RemoveFirstEqual<BGSKeyword const *, BSScrapArrayAllocator, BGSKeyword const *>(BSTArray<BGSKeyword const *, BSScrapArrayAllocator> &, BGSKeyword const *const &);
+template BSScrapArray<unsigned int>::BSScrapArray(unsigned int);
+template BSScrapArray<BSTTuple<BGSKeyword const *, unsigned int>>::BSScrapArray<BSTTuple<BGSKeyword const *, unsigned int>>();
+template BSScrapArray<BGSMod::Attachment::Instance>::BSScrapArray<BGSMod::Attachment::Instance>();
+template BSTArray<unsigned int, BSScrapArrayAllocator>::BSTArray(unsigned int);
+template BSTArray<BSTTuple<BGSKeyword const *, unsigned int>, BSScrapArrayAllocator>::BSTArray<BSTTuple<BGSKeyword const *, unsigned int>, BSScrapArrayAllocator>();
+template BSTArray<BGSMod::Attachment::Instance, BSScrapArrayAllocator>::BSTArray<BGSMod::Attachment::Instance, BSScrapArrayAllocator>();
+template BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>();
+template BSTTuple<BGSKeyword const *, unsigned int>::BSTTuple(BGSKeyword const *const &, unsigned int const &);
+template BSTTuple<BGSKeyword const *, unsigned int>::BSTTuple(BSTTuple<BGSKeyword const *, unsigned int> const &);
+template SettingT<GameSettingCollection>::SettingT(char const *, int);
+template BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BGSMod::Attachment::Instance *, BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::Page *);
+template BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::Iterator const &);
+template BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::Page::Page(BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::Page **&);
+template BSTArray<BSTTuple<BGSKeyword const *, unsigned int>, BSScrapArrayAllocator>::~BSTArray<BSTTuple<BGSKeyword const *, unsigned int>, BSScrapArrayAllocator>();
+template BSTArray<BGSMod::Attachment::Instance, BSScrapArrayAllocator>::~BSTArray<BGSMod::Attachment::Instance, BSScrapArrayAllocator>();
+template BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>();
+template bool BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::Iterator::operator==(BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
+template bool BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::Iterator::operator!=(BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
+template unsigned int const & BSTArray<unsigned int, BSScrapArrayAllocator>::operator[](unsigned int) const;
+template BGSMod::Container const *const & BSTArray<BGSMod::Container const *, BSScrapArrayAllocator>::operator[](unsigned int) const;
+template BSTTuple<BGSKeyword const *, unsigned int> const & BSTArray<BSTTuple<BGSKeyword const *, unsigned int>, BSScrapArrayAllocator>::operator[](unsigned int) const;
+template BGSMod::Attachment::Instance & BSTArray<BGSMod::Attachment::Instance, BSScrapArrayAllocator>::operator[](unsigned int);
+template unsigned int const & BSTArrayConstIterator<unsigned int>::operator*() const;
+template BGSMod::Attachment::Instance & BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
+template BSTArrayConstIterator<unsigned int> & BSTArrayConstIterator<unsigned int>::operator++();
+template BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
+template bool ArrayEqualFunctor<BSTTuple<BGSKeyword const *, unsigned int>, BSTTuple<BGSKeyword const *, unsigned int>>::operator()(BSTTuple<BGSKeyword const *, unsigned int> const &, BSTTuple<BGSKeyword const *, unsigned int> const &) const;
+template unsigned int BSTArray<unsigned int, BSScrapArrayAllocator>::Add(unsigned int const &);
+template unsigned int BSTArray<BGSKeyword const *, BSScrapArrayAllocator>::Add(BGSKeyword const *const &);
+template unsigned int BSTArray<BSTTuple<BGSKeyword const *, unsigned int>, BSScrapArrayAllocator>::Add(BSTTuple<BGSKeyword const *, unsigned int> const &);
+template unsigned int BSTArray<BGSMod::Attachment::Instance, BSScrapArrayAllocator>::Add(BGSMod::Attachment::Instance const &);
+template unsigned int BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::Add(BGSMod::Attachment::Instance const &);
+template unsigned int BSTArray<unsigned int, BSScrapArrayAllocator>::AddUninitialized();
+template unsigned int BSTArray<BSTTuple<BGSKeyword const *, unsigned int>, BSScrapArrayAllocator>::AddUninitialized();
+template unsigned int BSTArray<BGSMod::Attachment::Instance, BSScrapArrayAllocator>::AddUninitialized();
+template BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::Begin() const;
+template void BSTArray<BSTTuple<BGSKeyword const *, unsigned int>, BSScrapArrayAllocator>::Clear(bool);
+template void BSTArray<BGSMod::Attachment::Instance, BSScrapArrayAllocator>::Clear(bool);
+template void BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
+template void BSTArray<BSTTuple<BGSKeyword const *, unsigned int>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<BGSMod::Attachment::Instance, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
+template BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::End() const;
+template void BSTArray<BGSMod::Attachment::Instance, BSScrapArrayAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
+template char const * BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::PageEnd(BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::Page const *);
+template BGSMod::Attachment::Instance const * BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::PageEndT(BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::Page const *);
+template bool BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::QEmpty() const;
+template unsigned int BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::QSize() const;
+template unsigned short BSStreamer::BaseT<BSStreamer::ScrapAllocator>::QVersion() const;
+template void BSTArray<BGSMod::Attachment::Instance, BSScrapArrayAllocator>::Remove(unsigned int, unsigned int);
+template void BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
+template void * BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::Reserve();
+template void BSStreamer::BaseT<BSStreamer::ScrapAllocator>::Write(unsigned char const *, unsigned int);
+template BSTArrayConstIterator<unsigned int> BSTArray<unsigned int, BSScrapArrayAllocator>::begin() const;
+template BSTArrayConstIterator<unsigned int> BSTArray<unsigned int, BSScrapArrayAllocator>::end() const;

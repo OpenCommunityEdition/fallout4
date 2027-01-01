@@ -1,5 +1,11 @@
 {
-"1": {
+"2": {
+"??_7hkBaseObject@f4m_141de06e0@@6B@": "??_7hkBaseObject@@6B@",
+"?hkContainerHeapAllocator_s_alloc@f4m_141de06e0@@3VAllocator@hkContainerHeapAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_141de06e0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkbBlendingTransitionEffectInternalState_scalar_deleting_destructor@hkbBlendingTransitionEffectInternalState@f4m_141de06e0@@QEAAPEAXI@Z": "??_EhkbBlendingTransitionEffectInternalState@@UEAAPEAXI@Z"
+},
+"3": {
 "?DAT_142c4a7c0@f4m_141de0620@@3DA": "??_7hkBaseObject@@6B@",
 "?DAT_142e49638@f4m_141de05d0@@3EA": "??_7hkbBlendingTransitionEffectInternalState@@6B@",
 "?DAT_142e49638@f4m_141de0600@@3PAEA": "??_7hkbBlendingTransitionEffectInternalState@@6B@",
@@ -30,11 +36,5 @@
 "?init_hkbBlendingTransitionEffectInternalStateClass@f4m_142af9f70@@YAXXZ": "`dynamic initializer for 'hkbBlendingTransitionEffectInternalStateClass''",
 "?init_hkbBlendingTransitionEffectInternalStateClass_Members@f4m_142af9fe0@@YAXXZ": "`dynamic initializer for 'hkbBlendingTransitionEffectInternalStateClass_Members''",
 "?init_hkbBlendingTransitionEffectInternalStateTypeInfo@f4m_142af9ff0@@YAXXZ": "`dynamic initializer for 'hkbBlendingTransitionEffectInternalStateTypeInfo''"
-},
-"2": {
-"??_7hkBaseObject@f4m_141de06e0@@6B@": "??_7hkBaseObject@@6B@",
-"?hkContainerHeapAllocator_s_alloc@f4m_141de06e0@@3VAllocator@hkContainerHeapAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141de06e0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkbBlendingTransitionEffectInternalState_scalar_deleting_destructor@hkbBlendingTransitionEffectInternalState@f4m_141de06e0@@QEAAPEAXI@Z": "??_EhkbBlendingTransitionEffectInternalState@@UEAAPEAXI@Z"
 }
 }

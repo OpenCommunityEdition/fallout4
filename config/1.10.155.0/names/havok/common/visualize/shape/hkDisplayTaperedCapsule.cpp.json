@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "??0ArrA_FUN_141aabfa0@f4m_141aabfa0@@QEAA@XZ": "?buildGeometry@hkDisplayTaperedCapsule@@UEAAXXZ",
 "??0Base_FUN_141aabfa0@f4m_141aabfa0@@QEAA@XZ": "?buildGeometry@hkDisplayTaperedCapsule@@UEAAXXZ",
 "??0Obj_FUN_141aabfa0@f4m_141aabfa0@@QEAA@XZ": "?buildGeometry@hkDisplayTaperedCapsule@@UEAAXXZ",
@@ -12,12 +12,16 @@
 "?DAT_143828630@f4m_141aabf00@@3VhkVector4f@1@A": "?g_vectorfConstants@@3QBT__m128@@B+0x1e0",
 "?DAT_143828640@f4m_141aabf00@@3VhkVector4f@1@A": "?g_vectorfConstants@@3QBT__m128@@B+0x1f0",
 "?buildGeometry@hkDisplayTaperedCapsule@f4m_141aabfa0@@UEAAXXZ": "?buildGeometry@hkDisplayTaperedCapsule@@UEAAXXZ",
-"?hkDisplayGeometry_dtor@f4m_141aac070@@YAXXZ": "??1hkDisplayGeometry@@UEAA@XZ",
-"?hkDisplayTaperedCapsule_dtor@f4m_141aac070@@YAXXZ": "??1hkDisplayTaperedCapsule@@UEAA@XZ",
 "?hkDisplayTaperedCapsule_getWireframeGeometry@f4m_141aac060@@YAXXZ": "?getWireframeGeometry@hkDisplayTaperedCapsule@@UEAAXAEAV?$hkArrayBase@VhkVector4f@@@@AEAVhkMemoryAllocator@@@Z",
-"?hkDisplayTaperedCapsule_op_delete@f4m_141aac080@@YAXPEAUGameObject@1@_K@Z": "??3hkDisplayTaperedCapsule@@SAXPEAX_K@Z",
 "?hkGeometryUtils_createTaperedCapsuleGeometry@f4m_141aabfa0@@YAXPEAE0MMHH00@Z": "?createTaperedCapsuleGeometry@hkGeometryUtils@@SAXAEBVhkVector4f@@0MMHHAEBVhkTransformf@@AEAUhkGeometry@@@Z",
 "?hkMemoryRouter_s_memoryRouter@f4m_141aabfa0@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"hkDisplayGeometry_dtor": "??1hkDisplayGeometry@@UEAA@XZ",
+"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
+},
+"3": {
+"?hkDisplayGeometry_dtor@f4m_141aac070@@YAXXZ": "??1hkDisplayGeometry@@UEAA@XZ",
+"?hkDisplayTaperedCapsule_dtor@f4m_141aac070@@YAXXZ": "??1hkDisplayTaperedCapsule@@UEAA@XZ",
+"?hkDisplayTaperedCapsule_op_delete@f4m_141aac080@@YAXPEAUGameObject@1@_K@Z": "??3hkDisplayTaperedCapsule@@SAXPEAX_K@Z",
 "?hkMemoryRouter_s_memoryRouter@f4m_141aac080@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?target_141aac0d0@f4m_141aac0d0@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkDisplayTaperedCapsule@@UEAAPEAXI@Z",
 "hkDisplayGeometry_dtor": "??1hkDisplayGeometry@@UEAA@XZ",

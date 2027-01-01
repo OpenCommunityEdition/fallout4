@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?Allocate@MemoryManager@f4m_1409f7910@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?BSPointerHandleManager_HandleManagerLock@f4m_142a75c20@@3DA": "?HandleManagerLock@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1VBSReadWriteLock@@A",
 "?BSReadWriteLock_ctor@f4m_142a75c20@@YAXPEAX@Z": "??0BSReadWriteLock@@QEAA@XZ",
@@ -50,7 +50,6 @@
 "?Movement_Constants_init_fMaxAngleToConsiderForwardC@f4m_142a75cd0@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''",
 "?Movement_Constants_init_fSmallAngleS@f4m_142a75cf0@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fSmallAngleS''",
 "?Movement_Constants_init_fSmallAngleSpeedS@f4m_142a75d10@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''",
-"?PipboyCommand_Init@f4m_1409f7ca0@@YAXXZ": "?Init@PipboyCommand@@UEAAXAEAVValue@Json@@@Z",
 "?PipboyCommand_ctor@f4m_1409f78e0@@YAXPEAUVtableObject@1@@Z": "??0PipboyCommand@@QEAA@I@Z",
 "?PipboyCommand_dtor@f4m_1409f7c40@@YAXPEAXH@Z": "??1PipboyCommand@@UEAA@XZ",
 "?PlayerCharacter_CanFastTravel@f4m_1409f7910@@YA_NPEAXHPEAUScopedBlock_1409f7910@1@@Z": "?CanFastTravel@PlayerCharacter@@QEAA_NIAEAV?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@@Z",

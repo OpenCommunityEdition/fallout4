@@ -1,0 +1,130 @@
+#include "f4_common.h"
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
+
+// @f4 0x141f9f7a0
+// hkaDirectionalReferenceFrame::hkaDirectionalReferenceFrame   hkadirectionalreferenceframe.cpp:33
+namespace f4m_141f9f7b0 {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+    uint8_t pad8[0x8];
+    unsigned char m10; // +0x10
+};
+
+extern unsigned char DAT_142ea9ea8[];
+
+Object* hkaDirectionalReferenceFrame_ctor(Object* apArg1)
+{
+    apArg1->m10 = 2;
+    apArg1->m0 = DAT_142ea9ea8;
+    return apArg1;
+}
+}   // namespace f4m_141f9f7b0
+
+// @f4 0x141f9f7c0
+// hkaDirectionalReferenceFrame::getParameters   hkadirectionalreferenceframe.cpp:37
+#pragma push_macro("g_vectorfConstants")
+#pragma push_macro("hkSse_floatHalf")
+#pragma push_macro("hkSse_floatThree")
+#pragma push_macro("hkSse_floatTwo")
+namespace f4m_141f9f7d0 {
+#define g_vectorfConstants g_vectorfConstants_f
+#define hkSse_floatTwo hkMath_hkSse_floatTwo
+#define hkSse_floatThree hkMath_hkSse_floatThree
+#define hkSse_floatHalf hkMath_hkSse_floatHalf
+
+class hkaAnimatedReferenceFrame : public hkReferencedObject {
+public:
+  virtual void getReferenceFrame(float, hkQsTransformf &) const;
+  virtual void getDeltaReferenceFrame(float, float, int, hkQsTransformf &,
+                                      float, float) const;
+  virtual float getDuration() const;
+  char m_frameType;
+};
+class hkaDefaultAnimatedReferenceFrame : public hkaAnimatedReferenceFrame {
+public:
+  hkVector4f m_up, m_forward;
+  float m_duration;
+  hkArray<hkVector4f> m_referenceFrameSamples;
+};
+class hkaParameterizedReferenceFrame : public hkaDefaultAnimatedReferenceFrame {
+public:
+  virtual void getParameters(hkVector4f &) const = 0;
+};
+class hkaDirectionalReferenceFrame : public hkaParameterizedReferenceFrame {
+public:
+  virtual void getParameters(hkVector4f &) const;
+  hkVector4f m_movementDir;
+};
+
+// src: PC_PDB_2019 0x141f9f7d0
+void hkaDirectionalReferenceFrame::getParameters(
+    hkVector4f &outParamVec) const {
+  hkSimdFloat32 duration;
+  duration.setFromFloat(getDuration());
+  hkSimdFloat32 speed = m_movementDir.length<3>() * duration.reciprocal();
+  hkSimdFloat32 dirAngle;
+  if (speed.isGreater(hkSimdFloat32::getConstant<HK_QUADREAL_EPS>())) {
+    hkVector4f direction;
+    direction.load<4, HK_IO_SIMD_ALIGNED>(&m_movementDir(0));
+    direction.normalize<3>();
+    hkQuaternionf restQuat, rotQuat;
+    hkQuaternionfUtil::_computeShortestRotation(m_forward, direction, rotQuat);
+    rotQuat.decomposeRestAxis(m_up, restQuat, dirAngle);
+  } else
+    dirAngle.setZero();
+  const hkSimdFloat32 zero = hkSimdFloat32::getConstant<HK_QUADREAL_0>();
+  outParamVec.set(dirAngle, speed, zero, zero);
+}
+}   // namespace f4m_141f9f7d0
+#pragma pop_macro("g_vectorfConstants")
+#pragma pop_macro("hkSse_floatHalf")
+#pragma pop_macro("hkSse_floatThree")
+#pragma pop_macro("hkSse_floatTwo")
+
+// @f4 0x141f9fb50
+// hkaDirectionalReferenceFrame::~hkaDirectionalReferenceFrame
+namespace f4m_141f9fb60 {
+struct Object;
+struct Object2;
+
+struct Object
+{
+    void* m0; // +0x0
+    uint8_t pad8[0x40];
+    void* m48; // +0x48
+    int m50; // +0x50
+    int m54; // +0x54
+};
+
+struct Object2
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4(void*, int);
+};
+
+extern unsigned char DAT_142c4a7c0[];
+extern unsigned char DAT_142ea9cb8[];
+extern unsigned char hkContainerHeapAllocator_s_alloc[];
+
+void* hkaDirectionalReferenceFrame_dtor(Object* apArg1)
+{
+    apArg1->m0 = DAT_142ea9cb8;
+    int value = (&apArg1->m54)[0];
+    apArg1->m50 = 0;
+    if (value >= 0)
+    {
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m48, (value & 0x3fffffff) * 0x10);
+    }
+    apArg1->m48 = 0;
+    apArg1->m54 = 0x80000000;
+    apArg1->m0 = DAT_142c4a7c0;
+    return DAT_142c4a7c0;
+}
+}   // namespace f4m_141f9fb60

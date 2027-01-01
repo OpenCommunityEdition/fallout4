@@ -1,5 +1,21 @@
 {
-"1": {
+"2": {
+"??0BSReverseSpineTwistModifier@f4m_141f73b70@@QEAA@XZ": "??0BSReverseSpineTwistModifier@@QEAA@XZ",
+"??0hkbNode@f4m_141f73b70@@QEAA@W4hkbNodeType@1@@Z": "??0hkbNode@@QEAA@W4hkbNodeType@@@Z",
+"??_7BSReverseSpineTwistModifier@f4m_141f73b70@@6B@": "??_7BSReverseSpineTwistModifier@@6B@",
+"?BSReverseSpineTwistModifierUtils_modifyInternal@f4m_141f741a0@@YAXPEAVBSReverseSpineTwistModifier@1@PEAVhkbGeneratorOutput@1@PEAX@Z": "?modifyInternal@BSReverseSpineTwistModifierUtils@@SAXAEAVBSReverseSpineTwistModifier@@AEAVhkbGeneratorOutput@@PEBVhkQsTransformf@@@Z",
+"?InitializeFields0And8And10_141f73a20@f4m_141f73b70@@YAPEAEPEAE@Z": "??0BSSpringState@@QEAA@XZ",
+"?activate@BSReverseSpineTwistModifier@f4m_141f73cd0@@UEAAXAEBVhkbContext@2@@Z": "?activate@BSReverseSpineTwistModifier@@UEAAXAEBVhkbContext@@@Z",
+"?hkArrayUtil_reserve@f4m_141f73cd0@@YAXPEAIPEAX1HH@Z": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
+"?hkArrayUtil_reserveMore@f4m_141f73cd0@@YAXPEAX0H@Z": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
+"?hkContainerHeapAllocator_s_alloc@f4m_141f73cd0@@3EA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"?modify@BSReverseSpineTwistModifier@f4m_141f741a0@@UEAAXAEBVhkbContext@2@AEAVhkbGeneratorOutput@2@@Z": "?modify@BSReverseSpineTwistModifier@@UEAAXAEBVhkbContext@@AEAVhkbGeneratorOutput@@@Z"
+},
+"3": {
+"?BSReverseSpineTwistModifier_update@f4m_141f740e0@@YAXPEAUBSReverseSpineTwistModifier@1@AEBUhkbContext@1@M@Z": "?update@BSReverseSpineTwistModifier@@UEAAXAEBVhkbContext@@M@Z",
+"?BSSpringState_Update@f4m_141f740e0@@YAMPEAUBSSpringState@1@MMM@Z": "?Update@BSSpringState@@QEAAMMMM@Z"
+},
+"4": {
 "??0BSReverseSpineTwistModifier@f4m_141f742f0@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0BSReverseSpineTwistModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "??0hkbNode@f4m_141f742f0@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkbNode@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "??_7BSReverseSpineTwistModifier@f4m_141f742f0@@6B@": "??_7BSReverseSpineTwistModifier@@6B@",
@@ -34,21 +50,5 @@
 "?isValid@BSReverseSpineTwistModifier@f4m_141f73f30@@UEBA_NPEBVhkbCharacter@2@AEAVhkStringPtr@@@Z": "?isValid@BSReverseSpineTwistModifier@@UEBA_NPEBVhkbCharacter@@AEAVhkStringPtr@@@Z",
 "BSReverseSpineTwistModifier_ctor": "??0BSReverseSpineTwistModifier@@IEAA@AEBV0@@Z",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
-},
-"2": {
-"??0BSReverseSpineTwistModifier@f4m_141f73b70@@QEAA@XZ": "??0BSReverseSpineTwistModifier@@QEAA@XZ",
-"??0hkbNode@f4m_141f73b70@@QEAA@W4hkbNodeType@1@@Z": "??0hkbNode@@QEAA@W4hkbNodeType@@@Z",
-"??_7BSReverseSpineTwistModifier@f4m_141f73b70@@6B@": "??_7BSReverseSpineTwistModifier@@6B@",
-"?BSReverseSpineTwistModifierUtils_modifyInternal@f4m_141f741a0@@YAXPEAVBSReverseSpineTwistModifier@1@PEAVhkbGeneratorOutput@1@PEAX@Z": "?modifyInternal@BSReverseSpineTwistModifierUtils@@SAXAEAVBSReverseSpineTwistModifier@@AEAVhkbGeneratorOutput@@PEBVhkQsTransformf@@@Z",
-"?InitializeFields0And8And10_141f73a20@f4m_141f73b70@@YAPEAEPEAE@Z": "??0BSSpringState@@QEAA@XZ",
-"?activate@BSReverseSpineTwistModifier@f4m_141f73cd0@@UEAAXAEBVhkbContext@2@@Z": "?activate@BSReverseSpineTwistModifier@@UEAAXAEBVhkbContext@@@Z",
-"?hkArrayUtil_reserve@f4m_141f73cd0@@YAXPEAIPEAX1HH@Z": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
-"?hkArrayUtil_reserveMore@f4m_141f73cd0@@YAXPEAX0H@Z": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
-"?hkContainerHeapAllocator_s_alloc@f4m_141f73cd0@@3EA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?modify@BSReverseSpineTwistModifier@f4m_141f741a0@@UEAAXAEBVhkbContext@2@AEAVhkbGeneratorOutput@2@@Z": "?modify@BSReverseSpineTwistModifier@@UEAAXAEBVhkbContext@@AEAVhkbGeneratorOutput@@@Z"
-},
-"3": {
-"?BSReverseSpineTwistModifier_update@f4m_141f740e0@@YAXPEAUBSReverseSpineTwistModifier@1@AEBUhkbContext@1@M@Z": "?update@BSReverseSpineTwistModifier@@UEAAXAEBVhkbContext@@M@Z",
-"?BSSpringState_Update@f4m_141f740e0@@YAMPEAUBSSpringState@1@MMM@Z": "?Update@BSSpringState@@QEAAMMMM@Z"
 }
 }

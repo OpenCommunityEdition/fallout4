@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "??_7hkBaseObject@f4m_14063b690@@6B@": "??_7hkBaseObject@@6B@",
 "?BSPointerHandleManager_HandleManagerLock@f4m_1429d9a70@@3EA": "?HandleManagerLock@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1VBSReadWriteLock@@A",
 "?BSReadWriteLock_ctor@f4m_1429d9a70@@YAPEAXPEAX@Z": "??0BSReadWriteLock@@QEAA@XZ",

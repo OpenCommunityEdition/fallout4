@@ -1,0 +1,326 @@
+#include "f4_common.h"
+#include <intrin.h>
+#include <stdint.h>
+#include <windows.h>
+#include <new>
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
+#include <atomic>
+#include <xmmintrin.h>
+#include <emmintrin.h>
+
+// @f4 0x141ec20f0
+// hclSimClothData::addAction   hclsimclothdata.cpp:138
+namespace f4m_141ec2100 {
+// src: reasoned hclSimClothData::addAction
+class hkMemoryAllocator;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+class hkArrayUtil { public: static void _reserveMore(hkMemoryAllocator& a, void* arr, int elemSize); };
+struct hclAction { void* vt; union { unsigned int flagsAndSize; struct { unsigned short memSize; short refCount; }; }; };
+struct hkPtrArr { hclAction** m_data; int m_size; int m_capAndFlags; };
+struct hclSimClothData { char pad[0xe8]; hkPtrArr m_actions; void addAction(hclAction const* action); };
+void hclSimClothData::addAction(hclAction const* action)
+{
+  hclAction* a = const_cast<hclAction*>(action);
+  if (a->refCount != 0) {
+    long old, nw;
+    do {
+      old = *(long*)&a->flagsAndSize;
+      nw = (((old + 1) ^ old) & 0xffff) ^ old;
+    } while (_InterlockedCompareExchange((long*)&a->flagsAndSize, nw, old) != old);
+  }
+  hkPtrArr* arr = &m_actions;
+  if (arr->m_size == (arr->m_capAndFlags & 0x3fffffff))
+    hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, arr, 8);
+  arr->m_data[arr->m_size] = a;
+  arr->m_size++;
+}
+}   // namespace f4m_141ec2100
+
+// @f4 0x141ec26c0
+// hclSimClothData::LandscapeCollisionData::LandscapeCollisionData   hclsimclothdata.cpp:58
+namespace f4m_141ec26d0 {
+// src: PC_PDB_2019 0x141ec26d0 (class layout from the same build; stand-in types are named after the
+// field types, their members after offsets)
+
+struct hkBool
+{
+    hkBool() : unk00(0) {}
+
+    uint8_t unk00;   // 00
+    uint8_t pad01[0x3];
+};
+
+struct hkBool_0C
+{
+    hkBool_0C() : unk00(0) {}
+
+    uint8_t unk00;   // 00
+};
+
+namespace hclSimClothData {
+class LandscapeCollisionData
+{
+public:
+    LandscapeCollisionData();
+
+    float m_landscapeRadius;   // 00
+    hkBool m_enableStuckParticleDetection;   // 04 hkBool
+    float m_stuckParticlesStretchFactorSq;   // 08
+    hkBool_0C m_pinchDetectionEnabled;   // 0C hkBool
+    char m_pinchDetectionPriority;   // 0D
+    float m_pinchDetectionRadius;   // 10
+};
+}
+
+
+hclSimClothData::LandscapeCollisionData::LandscapeCollisionData()
+    : m_landscapeRadius(0.0500000007f), m_enableStuckParticleDetection(), m_stuckParticlesStretchFactorSq(9.0f), m_pinchDetectionEnabled(), m_pinchDetectionPriority(0), m_pinchDetectionRadius(0.0f)
+{
+}
+}   // namespace f4m_141ec26d0
+
+// @f4 0x141ec2990
+// hclSimClothData::createInstance   hclsimclothdata.cpp:104
+namespace f4m_141ec29a0 {
+class DispatchInterface141ec29a0_28 {
+public:
+    virtual void ReservedSlot0() = 0;
+    virtual uint64_t Invoke(uint32_t) = 0;
+};
+uint64_t hclSimClothInstance_ctor(uint64_t, uint64_t, uint64_t);
+
+extern uint32_t hkMemoryRouter_s_memoryRouter;
+
+uint64_t hclSimClothData_createInstance(uint64_t arg1, uint64_t arg2)
+{
+    const uint32_t value1 = hkMemoryRouter_s_memoryRouter;
+    const uint64_t callResult1 = reinterpret_cast<uintptr_t>(TlsGetValue(static_cast<DWORD>(value1)));
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x58);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface141ec29a0_28*>(value3)->Invoke(0x1e0);
+    if (!(callResult2 == 0)) {
+        return hclSimClothInstance_ctor(callResult2, arg1, arg2);
+    }
+    return callResult2;
+}
+}   // namespace f4m_141ec29a0
+
+// @f4 0x141ec29f0
+// hclSimClothData::createPoseBuffer   hclsimclothdata.cpp:112
+namespace f4m_141ec2a00 {
+// src: PC_PDB_2019 0x141ec2a00 hclSimClothData::createPoseBuffer
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+
+class hkMemoryAllocator {
+public:
+    virtual void* Unknown0();
+    virtual void* blockAlloc(int nbytes) throw();
+};
+class hkMemoryRouter {
+public:
+    char pad[0x58];
+    hkMemoryAllocator* m_heap;
+};
+struct hkMatrix4f { __m128 c[4]; };
+extern hkMatrix4f DAT_143828620;
+
+class hclBuffer {
+public:
+    hclBuffer() throw();
+    static void* operator new(size_t, void* p) throw() { return p; }
+    static void operator delete(void*, void*) throw() {}
+    char pad10[0x10 - 0x0];
+    void* ptr10;
+    int i18;
+    unsigned char b1c;
+    char pad1d[3];
+    int i20;
+    char pad24[4];
+    void* ptr28;
+    int i30;
+    unsigned char b34;
+    unsigned char b35;
+    char pad36[2];
+    void* ptr38;
+    char pad40[0x40];
+    hkMatrix4f m80;
+    hkMatrix4f mc0;
+    char pad100[0x10];
+};
+struct Pose { char pad[0x18]; void* p18; int i20; };
+
+class hclSimClothData {
+public:
+    hclBuffer* createPoseBuffer(unsigned int poseIndex) const throw();
+    char pad[0x58];
+    void* tri;
+    int numTri;
+    char pad2[0xd8 - 0x64];
+    Pose** poses;
+};
+
+hclBuffer* hclSimClothData::createPoseBuffer(unsigned int poseIndex) const throw()
+{
+    Pose* pose = poses[(int)poseIndex];
+    hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    void* mem = router->m_heap->blockAlloc(0x110);
+    hclBuffer* b = mem ? new (mem) hclBuffer() : 0;
+    b->ptr10 = pose->p18;
+    b->i18 = pose->i20;
+    b->b1c = 0x10;
+    b->i20 = 1;
+    b->b35 = 0;
+    b->ptr28 = tri;
+    int third = numTri / 3;
+    b->b34 = 0xc;
+    b->ptr38 = 0;
+    b->i30 = third;
+    b->mc0 = DAT_143828620;
+    b->m80 = DAT_143828620;
+    return b;
+}
+}   // namespace f4m_141ec2a00
+
+// @f4 0x141ec2b10
+// hclSimClothData::OverridableSimulationInfo::OverridableSimulationInfo   hclsimclothdata.cpp:30
+namespace f4m_141ec2b20 {
+extern __m128 DAT_142e9cf40;
+
+struct OverridableSimulationInfo
+{
+    __m128 m_gravity;
+    float m_globalDampingPerSecond;
+    float m_collisionTolerance;
+    uint32_t m_subSteps;
+    uint8_t m_pinchDetectionEnabled;
+    uint8_t m_landscapeCollisionEnabled;
+    uint8_t m_transferMotionEnabled;
+};
+
+OverridableSimulationInfo* hclSimClothData_OverridableSimulationInfo_ctor(OverridableSimulationInfo* apArg1)
+{
+    __m128 gravity = DAT_142e9cf40;
+    apArg1->m_globalDampingPerSecond = 0.2f;
+    apArg1->m_collisionTolerance = 0.2f;
+    apArg1->m_subSteps = 0;
+    apArg1->m_pinchDetectionEnabled = 0;
+    apArg1->m_landscapeCollisionEnabled = 0;
+    apArg1->m_transferMotionEnabled = 0;
+    OverridableSimulationInfo* result = apArg1;
+    (&apArg1->m_gravity)[0] = gravity;
+    return result;
+}
+}   // namespace f4m_141ec2b20
+
+// @f4 0x141ec2b40
+// hclSimClothData::ParticleData::ParticleData   hclsimclothdata.cpp:43
+namespace f4m_141ec2b50 {
+#pragma pack(push, 1)
+struct Object
+{
+	unsigned int u0;
+	unsigned __int64 u4;
+	unsigned int uc;
+};
+#pragma pack(pop)
+
+Object* hclSimClothData_ParticleData_ctor(Object* apThis)
+{
+	apThis->u0 = 0x3f800000;
+	apThis->u4 = 0x3f800000;
+	apThis->uc = 0x3f000000;
+	return apThis;
+}
+}   // namespace f4m_141ec2b50
+
+// @f4 0x141ec2b90
+// hclSimClothData::CollidableTransformMap::CollidableTransformMap   hclsimclothdata.cpp:54
+namespace f4m_141ec2ba0 {
+struct Object
+{
+	volatile unsigned int u0;
+	char pad04[0x4];
+	volatile unsigned __int64 u8;
+	volatile unsigned int u10;
+	volatile unsigned int u14;
+	volatile unsigned __int64 u18;
+	volatile unsigned int u20;
+	volatile unsigned int u24;
+};
+
+
+Object* hclSimClothData_CollidableTransformMap_ctor(Object* apThis)
+{
+	apThis->u0 = 0xffffffff;
+	apThis->u14 = 0x80000000;
+	apThis->u8 = 0;
+	apThis->u10 = 0;
+	apThis->u18 = 0;
+	apThis->u20 = 0;
+	apThis->u24 = 0x80000000;
+	return apThis;
+}
+}   // namespace f4m_141ec2ba0
+
+// @f4 0x141ec2bc0
+// hclSimClothData::TransferMotionData::TransferMotionData   hclsimclothdata.cpp:64
+namespace f4m_141ec2bd0 {
+// Fills the record with its defaults (two scales of 1, everything else cleared) and returns it.
+char* hclSimClothData_TransferMotionData_ctor(char* record)
+{
+    *reinterpret_cast<void**>(record) = 0;
+    record[8] = 0;
+    *reinterpret_cast<uint32_t*>(record + 0xC) = 0;
+    *reinterpret_cast<uint32_t*>(record + 0x10) = 0;
+    *reinterpret_cast<uint32_t*>(record + 0x14) = 0;
+    *reinterpret_cast<float*>(record + 0x18) = 1.0f;
+    record[0x1C] = 0;
+    *reinterpret_cast<void**>(record + 0x20) = 0;
+    *reinterpret_cast<uint32_t*>(record + 0x28) = 0;
+    *reinterpret_cast<float*>(record + 0x2C) = 1.0f;
+    return record;
+}
+}   // namespace f4m_141ec2bd0
+
+// @f4 0x141ec2c00
+// hclSimClothData::enableTransferMotion   hclsimclothdata.cpp:319
+namespace f4m_141ec2c10 {
+struct CopyData
+{
+	int a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11;
+};
+
+struct Target
+{
+	char pad0[0x2e];
+	bool flag;
+	char pad1[0x150 - 0x2f];
+	CopyData data;
+};
+
+void hclSimClothData_enableTransferMotion(Target* self, const CopyData* src)
+{
+	self->flag = true;
+	self->data = *src;
+}
+}   // namespace f4m_141ec2c10
+
+// @f4 0x141ec2c80
+// hclSimClothData::disableTransferMotion   hclsimclothdata.cpp:325
+namespace f4m_141ec2c90 {
+// An object with a flag at +0x2e.  src: reasoned name
+struct Object {
+    char unknown000[0x2e];
+    bool flag;
+
+    void hclSimClothData_disableTransferMotion();
+};
+
+// Clears the flag if it is set.
+void Object::hclSimClothData_disableTransferMotion()
+{
+    if (flag)
+        flag = false;
+}
+}   // namespace f4m_141ec2c90

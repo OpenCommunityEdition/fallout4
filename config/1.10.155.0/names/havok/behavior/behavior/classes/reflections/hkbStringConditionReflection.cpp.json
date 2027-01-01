@@ -1,10 +1,6 @@
 {
-"1": {
+"2": {
 "??0hkStringPtr@f4m_141de76c0@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"??0hkStringPtr@f4m_141de7730@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"??0hkbStringCondition@f4m_141de7730@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkbStringCondition@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"??_7hkbStringCondition@f4m_141de7730@@6B@": "??_7hkbStringCondition@@6B@",
-"?DAT_142c4a7c0@f4m_141de7760@@3PAEA": "??_7hkBaseObject@@6B@",
 "?DAT_142e5e380@f4m_141de76c0@@3DA": "??_7hkbStringCondition@@6B@",
 "?DAT_146569838@f4m_142affd50@@3PEBDEB": "?hkbStringConditionTypeInfo@@3VhkTypeInfo@@B+0x8",
 "?DAT_146569840@f4m_142affd50@@3PEAXEA": "?hkbStringConditionTypeInfo@@3VhkTypeInfo@@B+0x10",
@@ -18,14 +14,9 @@
 "?finishLoadedObjecthkbStringCondition_f@f4m_142affd50@@YAXPEAX@Z": "finishLoadedObjecthkbStringCondition",
 "?getVtablehkbStringCondition_f@f4m_141de7700@@YAPEAXXZ": "getVtablehkbStringCondition",
 "?getVtablehkbStringCondition_f@f4m_142affd50@@YAPEAXXZ": "getVtablehkbStringCondition",
-"?hkMemoryRouter_s_memoryRouter@f4m_141de77a0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkStringPtr_ctor@f4m_141de7700@@YAXPEAXH@Z": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hkStringPtr_dtor@f4m_141de7760@@YAXPEAX@Z": "??1hkStringPtr@@QEAA@XZ",
 "?hkbStringConditionClass_f@f4m_141de76b0@@3PAEA": "?hkbStringConditionClass@@3VhkClass@@B",
 "?hkbStringConditionTypeInfo_f@f4m_142affd50@@3PEBDEB": "?hkbStringConditionTypeInfo@@3VhkTypeInfo@@B",
-"?hkbStringCondition_dtor@f4m_141de7760@@YAPEAXPEAUObject@1@@Z": "??1hkbStringCondition@@UEAA@XZ",
-"?hkbStringCondition_op_delete@f4m_141de77a0@@YAXPEAUGameObject@1@_K@Z": "??3hkbStringCondition@@SAXPEAX_K@Z",
-"?hkbStringCondition_scalar_deleting_destructor@f4m_141de77f0@@YAPEAXPEAUhkbStringCondition@1@I@Z": "??_EhkbStringCondition@@UEAAPEAXI@Z",
 "?hkbStringCondition_staticClass@f4m_141de76b0@@YAPEAXXZ": "?staticClass@hkbStringCondition@@SAAEBVhkClass@@XZ",
 "?init_hkbStringConditionTypeInfo@f4m_142affd50@@YAXXZ": "`dynamic initializer for 'hkbStringConditionTypeInfo''",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",

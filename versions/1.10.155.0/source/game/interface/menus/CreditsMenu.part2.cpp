@@ -278,19 +278,3 @@ IMenu* TMenuFactory<CreditsMenu, &g_pCreditsMenuName>::CreateMenu(UIMessage& mes
     return 0;
 }
 }   // namespace f4m_14126aa90
-
-// @f4 0x142ac7cc0
-// `dynamic initializer for 'sCreditsFile''   creditsmenu.cpp:23
-namespace f4m_142ac7cd0 {
-// src: PC_PDB_2019 0x142ac7cd0: sCreditsFile. One definition, two functions: its dynamic initializer 0x142ac7cd0 and its atexit
-// destructor 0x142bf1100.
-SettingT<INISettingCollection> sCreditsFile("sCreditsFile:Interface", "Interface/Credits.txt");
-}   // namespace f4m_142ac7cd0
-
-// @f4 0x142bf10f0
-// `dynamic atexit destructor for 'sCreditsFile''
-namespace f4m_142bf1100 {
-// src: PC_PDB_2019 0x142ac7cd0: sCreditsFile. One definition, two functions: its dynamic initializer 0x142ac7cd0 and its atexit
-// destructor 0x142bf1100.
-SettingT<INISettingCollection> sCreditsFile("sCreditsFile:Interface", "Interface/Credits.txt");
-}   // namespace f4m_142bf1100

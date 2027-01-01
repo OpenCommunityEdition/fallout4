@@ -1,11 +1,14 @@
 {
-"1": {
+"2": {
+"?IsEqual@f4m_141cd77f0@@YA_NPEAVBSBound@1@0@Z": "?IsEqual@BSBound@@UEAA_NPEAVNiObject@@@Z",
+"?NiExtraData_IsEqual@f4m_141cd77f0@@YA_NPEAVBSBound@1@0@Z": "?IsEqual@NiExtraData@@UEAA_NPEAVNiObject@@@Z"
+},
+"3": {
 "?BSBound_CopyMembers@f4m_141cd76f0@@YAXPEAUObject@1@PEAUArg1@1@@Z": "?CopyMembers@BSBound@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "?BSBound_CreateClone@f4m_141cd76e0@@YAPEAVBSBound@1@PEAV21@@Z": "?CreateClone@BSBound@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
 "?BSBound_CreateObject@f4m_141cd7880@@YAPEAXXZ": "?CreateObject@BSBound@@SAPEAVNiObject@@XZ",
 "?BSBound_CreateObject@f4m_141cd79a0@@YAXXZ": "?CreateObject@BSBound@@SAPEAVNiObject@@XZ",
 "?BSBound_Find@f4m_141cd7920@@YAPEAUListOwner@1@PEAUNiObjectNET@1@@Z": "?Find@BSBound@@SAPEAV1@PEBVNiObjectNET@@@Z",
-"?BSBound_KeepForExport@f4m_141cd7ad0@@YA_NPEBVBSBound@1@@Z": "?KeepForExport@BSBound@@UEBA_NXZ",
 "?BSBound_LinkObject@f4m_141cd7780@@YAXXZ": "?LinkObject@BSBound@@UEAAXAEAVNiStream@@@Z",
 "?BSBound_LoadBinary@BSBound@f4m_141cd7740@@QEAAXAEAVNiStream@2@@Z": "?LoadBinary@BSBound@@UEAAXAEAVNiStream@@@Z",
 "?BSBound_RegisterStreamables@f4m_141cd7790@@YA_NXZ": "?RegisterStreamables@BSBound@@UEAA_NAEAVNiStream@@@Z",
@@ -16,13 +19,11 @@
 "?BSBound_ctor@f4m_141cd7880@@YAPEAXPEAX@Z": "??0BSBound@@QEAA@XZ",
 "?BSBound_ctor@f4m_141cd79b0@@YAPEAUBSBound@1@PEAU21@@Z": "??0BSBound@@QEAA@XZ",
 "?BSBound_ms_RTTI@f4m_141cd7920@@3URTTIEntry@1@A": "?ms_RTTI@BSBound@@2VNiRTTI@@B",
-"?BSBound_ms_RTTI@f4m_141cd7ac0@@3UNiRTTI@1@B": "?ms_RTTI@BSBound@@2VNiRTTI@@B",
 "?BSBound_ms_RTTI@f4m_142af4db0@@3UTypeRegistration@1@A": "?ms_RTTI@BSBound@@2VNiRTTI@@B",
 "?BSBound_scalar_deleting_destructor@f4m_141cd7a40@@YAPEAXPEAXH@Z": "??_EBSBound@@UEAAPEAXI@Z",
 "?BSFixedString_ctor@f4m_141cd7880@@YAPEAXPEAX0@Z": "??0BSFixedString@@QEAA@PEBD@Z",
 "?BSFixedString_ctor@f4m_142af4d80@@YAPEAVBSFixedString@1@PEAV21@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
 "?BSFixedString_dtor@f4m_142bfe730@@YAXPEAX@Z": "??1BSFixedString@@QEAA@XZ",
-"?CopyDword0To24And4To28And8To2C@f4m_141cd7b00@@YAXPEAIPEBI@Z": "?SetExtents@BSBound@@QEAAXAEBVNiPoint3@@@Z",
 "?CreateNS_BSBound_Create@f4m_141cd79a0@@YAXXZ": "?Create@CreateNS_BSBound@@YAPEAVNiObject@@XZ",
 "?DAT_142c4bb83@f4m_141cd7880@@3PAEA": "??_C@_00CNPNBAHC@?$AA@",
 "?DAT_1438cc980@f4m_141cd7880@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
@@ -31,7 +32,6 @@
 "?DAT_1438cce00@f4m_141cd7a40@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_1458d4170@f4m_141cd7880@@3PAEA": "?empty@?1??QEmptyString@BSFixedString@@SAAEBV2@XZ@4V2@A",
 "?DAT_1458d4178@f4m_141cd7880@@3HA": "??_B?1??QEmptyString@BSFixedString@@SAAEBV1@XZ@51",
-"?GetRTTI@BSBound@f4m_141cd7ac0@@UEBAPEBUNiRTTI@2@XZ": "?GetRTTI@BSBound@@UEBAPEBVNiRTTI@@XZ",
 "?InitializeBBXFixedString@f4m_142af4d80@@YAXXZ": "`dynamic initializer for 'BSBound::TagS''",
 "?LoadBinary@NiExtraData@f4m_141cd7740@@QEAAXAEAVNiStream@2@@Z": "?LoadBinary@NiExtraData@@UEAAXAEAVNiStream@@@Z",
 "?MemoryManager_Allocate@f4m_141cd7880@@YAPEAXPEAXHHH@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
@@ -62,9 +62,5 @@
 "DAT_145c08da4": "?ZERO@NiPoint3@@2V1@B+0x4",
 "DAT_145c08da8": "?ZERO@NiPoint3@@2V1@B+0x8",
 "NiPoint3_ZERO": "?ZERO@NiPoint3@@2V1@B"
-},
-"2": {
-"?IsEqual@f4m_141cd77f0@@YA_NPEAVBSBound@1@0@Z": "?IsEqual@BSBound@@UEAA_NPEAVNiObject@@@Z",
-"?NiExtraData_IsEqual@f4m_141cd77f0@@YA_NPEAVBSBound@1@0@Z": "?IsEqual@NiExtraData@@UEAA_NPEAVNiObject@@@Z"
 }
 }

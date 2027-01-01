@@ -1,5 +1,23 @@
 {
-"1": {
+"2": {
+"?AITimer_fTimer@f4m_14123cea0@@3MA": "?fTimer@AITimer@@1MA",
+"?CombatAIFormulas_CalcActiveCoverRanges@f4m_14123cc10@@YAXPEAURangeSource@1@PEAXPEAUFloatPair@1@@Z": "?CalcActiveCoverRanges@CombatAIFormulas@@SAXPEAVActor@@AEBVNiPoint3@@AEAVCombatRange@@@Z",
+"?CombatAIFormulas_CalcActiveOptimalRanges@f4m_14123cc10@@YAXPEAURangeSource@1@PEAXPEAUFloatPair@1@@Z": "?CalcActiveOptimalRanges@CombatAIFormulas@@SAXPEAVActor@@AEBVNiPoint3@@AEAVCombatRange@@@Z",
+"?CombatAIFormulas_CalcCoverBlindFireChance@Scored14123cea0@f4m_14123cea0@@QEAAMXZ": "?CalcCoverBlindFireChance@CombatAIFormulas@@SAMPEAVActor@@@Z",
+"?CombatAIFormulas_CalcDefensiveMultOffset@Scored14123cea0@f4m_14123cea0@@QEAAMXZ": "?CalcDefensiveMultOffset@CombatAIFormulas@@SAMPEAVActor@@@Z",
+"?CombatAIFormulas_Interpolate@f4m_14123cea0@@YAMMMMM@Z": "?Interpolate@CombatAIFormulas@@SAMMMMM@Z",
+"?DAT_1437206a8@f4m_14123cc10@@3MB": "?fCombatCoverActiveRangeMultMin@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
+"?DAT_1437206c0@f4m_14123cc10@@3MB": "?fCombatCoverActiveRangeMultMax@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
+"?DAT_1437206d8@f4m_14123cc10@@3MB": "?fCombatCoverActiveRangeOffsetMin@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
+"?DAT_1437206f0@f4m_14123cc10@@3MB": "?fCombatCoverActiveRangeOffsetMax@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
+"?DAT_143720738@f4m_14123cc10@@3MB": "?fCombatCoverMinimumActiveRange@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
+"?DAT_143720b88@f4m_14123cea0@@3MA": "?fCombatCoverBlindFireChanceMin@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
+"?DAT_143720ba0@f4m_14123cea0@@3MA": "?fCombatCoverBlindFireChanceMid@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
+"?DAT_143720bb8@f4m_14123cea0@@3MA": "?fCombatCoverBlindFireChanceMax@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
+"?DAT_143720bd0@f4m_14123cea0@@3MA": "?fCombatCoverBlindFireChanceBonusLastAttackedTime@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
+"?DAT_143720be8@f4m_14123cea0@@3MA": "?fCombatCoverBlindFireChanceBonusMult@@3V?$SettingT@VGameSettingCollection@@@@A+0x8"
+},
+"3": {
 "?Actor_GetCombatStyle@f4m_14123ccd0@@YA_KXZ": "?GetCombatStyle@Actor@@QEBAPEAVTESCombatStyle@@XZ",
 "?Actor_GetHealthPercentage@f4m_14123cdf0@@YAMPEAUObj_14123cdf0@1@M@Z": "?GetHealthPercentage@Actor@@QEBAMM@Z",
 "?BSPointerHandleManager_HandleManagerLock@f4m_142ac1ad0@@3PAEA": "?HandleManagerLock@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1VBSReadWriteLock@@A",
@@ -140,23 +158,5 @@
 "CombatAIFormulas_CalcOffensiveMultOffset": "?CalcOffensiveMultOffset@CombatAIFormulas@@SAMPEAVActor@@@Z",
 "CombatAIFormulas_Interpolate_2": "?Interpolate@CombatAIFormulas@@SAMMMMM@Z",
 "DAT_143720d80": "?fCombatCoverChangeStanceChance@@3V?$SettingT@VGameSettingCollection@@@@A+0x8"
-},
-"2": {
-"?AITimer_fTimer@f4m_14123cea0@@3MA": "?fTimer@AITimer@@1MA",
-"?CombatAIFormulas_CalcActiveCoverRanges@f4m_14123cc10@@YAXPEAURangeSource@1@PEAXPEAUFloatPair@1@@Z": "?CalcActiveCoverRanges@CombatAIFormulas@@SAXPEAVActor@@AEBVNiPoint3@@AEAVCombatRange@@@Z",
-"?CombatAIFormulas_CalcActiveOptimalRanges@f4m_14123cc10@@YAXPEAURangeSource@1@PEAXPEAUFloatPair@1@@Z": "?CalcActiveOptimalRanges@CombatAIFormulas@@SAXPEAVActor@@AEBVNiPoint3@@AEAVCombatRange@@@Z",
-"?CombatAIFormulas_CalcCoverBlindFireChance@Scored14123cea0@f4m_14123cea0@@QEAAMXZ": "?CalcCoverBlindFireChance@CombatAIFormulas@@SAMPEAVActor@@@Z",
-"?CombatAIFormulas_CalcDefensiveMultOffset@Scored14123cea0@f4m_14123cea0@@QEAAMXZ": "?CalcDefensiveMultOffset@CombatAIFormulas@@SAMPEAVActor@@@Z",
-"?CombatAIFormulas_Interpolate@f4m_14123cea0@@YAMMMMM@Z": "?Interpolate@CombatAIFormulas@@SAMMMMM@Z",
-"?DAT_1437206a8@f4m_14123cc10@@3MB": "?fCombatCoverActiveRangeMultMin@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
-"?DAT_1437206c0@f4m_14123cc10@@3MB": "?fCombatCoverActiveRangeMultMax@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
-"?DAT_1437206d8@f4m_14123cc10@@3MB": "?fCombatCoverActiveRangeOffsetMin@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
-"?DAT_1437206f0@f4m_14123cc10@@3MB": "?fCombatCoverActiveRangeOffsetMax@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
-"?DAT_143720738@f4m_14123cc10@@3MB": "?fCombatCoverMinimumActiveRange@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
-"?DAT_143720b88@f4m_14123cea0@@3MA": "?fCombatCoverBlindFireChanceMin@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
-"?DAT_143720ba0@f4m_14123cea0@@3MA": "?fCombatCoverBlindFireChanceMid@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
-"?DAT_143720bb8@f4m_14123cea0@@3MA": "?fCombatCoverBlindFireChanceMax@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
-"?DAT_143720bd0@f4m_14123cea0@@3MA": "?fCombatCoverBlindFireChanceBonusLastAttackedTime@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
-"?DAT_143720be8@f4m_14123cea0@@3MA": "?fCombatCoverBlindFireChanceBonusMult@@3V?$SettingT@VGameSettingCollection@@@@A+0x8"
 }
 }

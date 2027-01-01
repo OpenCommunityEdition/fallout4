@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?ClassifyHttpResult@f4m_142677590@@YA_KHH@Z": "?CodeToHttpErrorCategory@?A0x26893731@bnet@@YA?AW4BNetError@2@HH@Z",
 "?ClassifyHttpResult@f4m_1426779a0@@YA_KHH@Z": "?CodeToHttpErrorCategory@?A0x26893731@bnet@@YA?AW4BNetError@2@HH@Z",
 "?ClassifyHttpResultThunk@f4m_1426779a0@@YA_KHH@Z": "?StatusCodeToCustomHttpRequestError@bnet@@YA?AW4BNetError@1@HH@Z",

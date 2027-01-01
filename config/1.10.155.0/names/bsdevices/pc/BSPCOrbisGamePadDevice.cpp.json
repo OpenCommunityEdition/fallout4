@@ -1,22 +1,4 @@
 {
-"1": {
-"?BSGamepadDevice_FLerp@f4m_141b33d60@@YAMMMMMM@Z": "?FLerp@BSGamepadDevice@@KAMMMMMM@Z",
-"?BSPCOrbisGamepadDevice_NormalizeThumbstickValue@f4m_141b33d60@@YAXPEAVBSPCOrbisGamepadDevice@1@HHPEAM1@Z": "?NormalizeThumbstickValue@BSPCOrbisGamepadDevice@@MEBAXHHAEAM0@Z",
-"?BSPCOrbisGamepadDevice_ResetDeviceLight@HandleOwner@f4m_141b33d50@@QEAAHXZ": "?ResetDeviceLight@BSPCOrbisGamepadDevice@@UEAAXXZ",
-"?BSPCOrbisGamepadDevice_SetDeviceLight@BSPCOrbisGamepadDevice@f4m_141b33d10@@QEAAXPEBUColorInput@2@@Z": "?SetDeviceLight@BSPCOrbisGamepadDevice@@UEAAXAEAY02$$CBI@Z",
-"?BSPCOrbisGamepadDevice_Shutdown@f4m_141b33c40@@YAXPEBUObject_141b33c40@1@@Z": "?Shutdown@BSPCOrbisGamepadDevice@@UEAAXXZ",
-"?ClearInputState@BSPCOrbisGamepadDevice@f4m_141b33c60@@QEAAXXZ": "?ClearInputState@BSPCOrbisGamepadDevice@@UEAAXXZ",
-"?memset@f4m_141b33c60@@YA_J_JHH@Z": "memset",
-"?scePadClose@f4m_141b33c40@@YAXH@Z": "scePadClose",
-"?scePadResetLightBar@f4m_141b33d50@@YAHI@Z": "scePadResetLightBar",
-"?scePadSetLightBar@f4m_141b33d10@@YAXHPEAUPadColor@1@@Z": "scePadSetLightBar",
-"BSInputDevice_LoadButtonInfoFromStream": "?LoadButtonInfoFromStream@BSInputDevice@@IEAA_NAEAVNiBinaryStream@@@Z",
-"BSPCOrbisGamepadDevice_Initialize": "?Initialize@BSPCOrbisGamepadDevice@@UEAAXXZ",
-"ControlMap_SwitchGamepadBindings": "?SwitchGamepadBindings@ControlMap@@QEAAXW4PC_GAMEPAD_TYPE@@@Z",
-"DAT_1459da210": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VControlMap@@U?$BSTSingletonSDMOpStaticBuffer@VControlMap@@@@@@@@CAAEAPEAVControlMap@@XZ@4PEAV3@EA",
-"NiMemStream_ctor": "??0NiMemStream@@QEAA@PEBX_K@Z",
-"NiMemStream_dtor": "??1NiMemStream@@UEAA@XZ"
-},
 "2": {
 "?BSGamepadDevice_NormalizeTriggerValue@f4m_141b33890@@YAMPEBVBSGamepadDevice@1@HM@Z": "?NormalizeTriggerValue@BSGamepadDevice@@IEBAMHM@Z",
 "?BSGamepadDevice_ProcessThumbstickValue@f4m_141b33890@@YAXPEAVBSGamepadDevice@1@HHMMAEAM1@Z": "?ProcessThumbstickValue@BSGamepadDevice@@IEAAXHHMMAEAM0@Z",
@@ -38,5 +20,23 @@
 "?scePadClose@f4m_141b33890@@YAXH@Z": "scePadClose",
 "?scePadReadState@f4m_141b33890@@YAHHPEAUPadState@1@@Z": "scePadReadState",
 "?scePadSetVibration@f4m_141b33ca0@@YAXIPEAURumble_141b33ca0@1@@Z": "scePadSetVibration"
+},
+"3": {
+"?BSGamepadDevice_FLerp@f4m_141b33d60@@YAMMMMMM@Z": "?FLerp@BSGamepadDevice@@KAMMMMMM@Z",
+"?BSPCOrbisGamepadDevice_NormalizeThumbstickValue@f4m_141b33d60@@YAXPEAVBSPCOrbisGamepadDevice@1@HHPEAM1@Z": "?NormalizeThumbstickValue@BSPCOrbisGamepadDevice@@MEBAXHHAEAM0@Z",
+"?BSPCOrbisGamepadDevice_ResetDeviceLight@HandleOwner@f4m_141b33d50@@QEAAHXZ": "?ResetDeviceLight@BSPCOrbisGamepadDevice@@UEAAXXZ",
+"?BSPCOrbisGamepadDevice_SetDeviceLight@BSPCOrbisGamepadDevice@f4m_141b33d10@@QEAAXPEBUColorInput@2@@Z": "?SetDeviceLight@BSPCOrbisGamepadDevice@@UEAAXAEAY02$$CBI@Z",
+"?BSPCOrbisGamepadDevice_Shutdown@f4m_141b33c40@@YAXPEBUObject_141b33c40@1@@Z": "?Shutdown@BSPCOrbisGamepadDevice@@UEAAXXZ",
+"?ClearInputState@BSPCOrbisGamepadDevice@f4m_141b33c60@@QEAAXXZ": "?ClearInputState@BSPCOrbisGamepadDevice@@UEAAXXZ",
+"?memset@f4m_141b33c60@@YA_J_JHH@Z": "memset",
+"?scePadClose@f4m_141b33c40@@YAXH@Z": "scePadClose",
+"?scePadResetLightBar@f4m_141b33d50@@YAHI@Z": "scePadResetLightBar",
+"?scePadSetLightBar@f4m_141b33d10@@YAXHPEAUPadColor@1@@Z": "scePadSetLightBar",
+"BSInputDevice_LoadButtonInfoFromStream": "?LoadButtonInfoFromStream@BSInputDevice@@IEAA_NAEAVNiBinaryStream@@@Z",
+"BSPCOrbisGamepadDevice_Initialize": "?Initialize@BSPCOrbisGamepadDevice@@UEAAXXZ",
+"ControlMap_SwitchGamepadBindings": "?SwitchGamepadBindings@ControlMap@@QEAAXW4PC_GAMEPAD_TYPE@@@Z",
+"DAT_1459da210": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VControlMap@@U?$BSTSingletonSDMOpStaticBuffer@VControlMap@@@@@@@@CAAEAPEAVControlMap@@XZ@4PEAV3@EA",
+"NiMemStream_ctor": "??0NiMemStream@@QEAA@PEBX_K@Z",
+"NiMemStream_dtor": "??1NiMemStream@@UEAA@XZ"
 }
 }

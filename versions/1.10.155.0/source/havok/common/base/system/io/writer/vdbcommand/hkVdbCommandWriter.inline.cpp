@@ -1,0 +1,12 @@
+// The inline functions and templates of headers that the original's compiler wrote out for hkVdbCommandWriter.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkVdbCommandWriter;
+struct __declspec(dllexport) hkContainerDebugAllocator;
+
+#include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/system/io/writer/vdbcommand/hkvdbcommandwriter.h"
+#include "havok/source/common/base/container/array/hkarray.h"
+
+template hkArray<char, hkContainerDebugAllocator>::~hkArray<char, hkContainerDebugAllocator>();
+template void hkArrayBase<char>::_setDataUnchecked(char *, int, int);
+template void hkArray<char, hkContainerDebugAllocator>::clearAndDeallocate();

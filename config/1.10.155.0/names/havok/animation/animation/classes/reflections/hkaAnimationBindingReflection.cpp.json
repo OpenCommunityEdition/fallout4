@@ -1,5 +1,10 @@
 {
-"1": {
+"2": {
+"??0hkStringPtr@f4m_1418b8cd0@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"??0hkaAnimationBinding@f4m_1418b8cd0@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkaAnimationBinding@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"??_7hkaAnimationBinding@f4m_1418b8cd0@@6B@": "??_7hkaAnimationBinding@@6B@"
+},
+"3": {
 "?DAT_142dce238@f4m_1418b8c20@@3PAEA": "??_7hkaAnimationBinding@@6B@",
 "?DAT_142dce238@f4m_1418b8c60@@3PEAXEA": "??_7hkaAnimationBinding@@6B@",
 "?DAT_1438320b8@f4m_142ae22d0@@3_KA": "hkaAnimationBindingClass_Members+0xd8",
@@ -27,10 +32,5 @@
 "?init_hkaAnimationBindingClass@f4m_142ae2250@@YAXXZ": "`dynamic initializer for 'hkaAnimationBindingClass''",
 "?init_hkaAnimationBindingClass_Members@f4m_142ae22d0@@YAXXZ": "`dynamic initializer for 'hkaAnimationBindingClass_Members''",
 "?init_hkaAnimationBindingTypeInfo@f4m_142ae22e0@@YAXXZ": "`dynamic initializer for 'hkaAnimationBindingTypeInfo''"
-},
-"2": {
-"??0hkStringPtr@f4m_1418b8cd0@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"??0hkaAnimationBinding@f4m_1418b8cd0@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkaAnimationBinding@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"??_7hkaAnimationBinding@f4m_1418b8cd0@@6B@": "??_7hkaAnimationBinding@@6B@"
 }
 }

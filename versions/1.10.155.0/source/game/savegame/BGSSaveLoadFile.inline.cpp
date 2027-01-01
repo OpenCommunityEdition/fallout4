@@ -1,0 +1,9 @@
+// The inline functions and templates of headers that the original's compiler wrote out for BGSSaveLoadFile.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BGSSaveLoadFileEntry;
+class __declspec(dllexport) BGSSaveLoadManager;
+
+#include "game/savegame/bgssaveloadfile.h"
+#include "game/savegame/bgssaveloadmanager.h"
+
+

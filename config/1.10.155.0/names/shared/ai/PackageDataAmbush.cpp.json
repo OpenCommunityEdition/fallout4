@@ -1,5 +1,10 @@
 {
-"1": {
+"2": {
+"??1TESAmbushPackageData@f4m_14071fa40@@UEAA@XZ": "??1TESAmbushPackageData@@UEAA@XZ",
+"??_7TESAmbushPackageData@f4m_14071fa40@@6B@": "??_7TESAmbushPackageData@@6B@",
+"??_7TESPackageData@f4m_14071fa40@@6B@": "??_7TESPackageData@@6B@"
+},
+"3": {
 "??_7TESAmbushPackageData@f4m_14071fd00@@6B@": "??_7TESAmbushPackageData@@6B@",
 "??_7TESPackageData@f4m_14071fd00@@6B@": "??_7TESPackageData@@6B@",
 "??_7TESPackageData@f4m_14071fd80@@6B@": "??_7TESPackageData@@6B@",
@@ -34,11 +39,6 @@
 "?TESAmbushPackageData_LoadGame@f4m_14071fc50@@YAXPEAUHolder@1@PEAX@Z": "?LoadGame@TESAmbushPackageData@@UEAAXPEAVBGSLoadFormBuffer@@@Z",
 "?TESAmbushPackageData_ctor@f4m_14071fa20@@YAPEAPEAXPEAPEAX@Z": "??0TESAmbushPackageData@@QEAA@XZ",
 "?TESAmbushPackageData_scalar_deleting_destructor@TESAmbushPackageData@f4m_14071fd00@@QEAAPEAV12@I@Z": "??_ETESAmbushPackageData@@UEAAPEAXI@Z",
-"?TESPackageData_Compare@f4m_14071fdd0@@YA_NPEBVTESPackageData@1@@Z": "?Compare@TESPackageData@@UEAA_NPEAV1@@Z",
-"?TESPackageData_Copy@f4m_14071fde0@@YAXXZ": "?Copy@TESPackageData@@UEAAXPEAV1@PEAVTESForm@@@Z",
-"?TESPackageData_InitItem@f4m_14071fdf0@@YAXXZ": "?InitItem@TESPackageData@@UEAAXPEAVTESForm@@@Z",
-"?TESPackageData_LoadGame@TESPackageData@f4m_14071fe00@@UEAAXXZ": "?LoadGame@TESPackageData@@UEAAXPEAVBGSLoadFormBuffer@@@Z",
-"?TESPackageData_SaveGame@TESPackageData@f4m_14071fe10@@UEAAXXZ": "?SaveGame@TESPackageData@@UEAAXPEAVBGSSaveFormBuffer@@@Z",
 "?TESPackageData_scalar_deleting_destructor@TESPackageData@f4m_14071fd80@@QEAAPEAV12@I@Z": "??_ETESPackageData@@UEAAPEAXI@Z",
 "BGSLoadGameBuffer_LoadDataEndian": "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
 "DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
@@ -46,10 +46,5 @@
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "PackageLocation_LoadGame": "?LoadGame@PackageLocation@@QEAAXPEAVBGSLoadFormBuffer@@@Z",
 "PackageLocation_ctor": "??0PackageLocation@@QEAA@XZ"
-},
-"2": {
-"??1TESAmbushPackageData@f4m_14071fa40@@UEAA@XZ": "??1TESAmbushPackageData@@UEAA@XZ",
-"??_7TESAmbushPackageData@f4m_14071fa40@@6B@": "??_7TESAmbushPackageData@@6B@",
-"??_7TESPackageData@f4m_14071fa40@@6B@": "??_7TESPackageData@@6B@"
 }
 }

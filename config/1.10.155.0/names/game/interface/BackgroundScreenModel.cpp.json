@@ -1,5 +1,27 @@
 {
-"1": {
+"2": {
+"??0NiNode@f4m_1409e5c90@@QEAA@I@Z": "??0NiNode@@QEAA@I@Z",
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?GetByName@Renderer@Interface3D@f4m_1409e5c90@@SAPEAV123@AEBVBSFixedString@@@Z": "?GetByName@Renderer@Interface3D@@SAPEAV12@AEBVBSFixedString@@@Z",
+"?InitModels@BackgroundScreenModel@f4m_1409e5c90@@IEAAXXZ": "?InitModels@BackgroundScreenModel@@IEAAXXZ",
+"?MainScreen_EnableScreenAttached3DMasking@Renderer@Interface3D@f4m_1409e5c90@@QEAAXPEBD0@Z": "?MainScreen_EnableScreenAttached3DMasking@Renderer@Interface3D@@QEAAXPEBD0@Z",
+"?MainScreen_SetScreenAttached3D@Renderer@Interface3D@f4m_1409e5c90@@QEAAXPEAVNiAVObject@3@@Z": "?MainScreen_SetScreenAttached3D@Renderer@Interface3D@@QEAAXPEAVNiAVObject@@@Z",
+"?Offscreen_SetDisplayMode@Renderer@Interface3D@f4m_1409e5c90@@QEAAXW4ScreenMode@23@PEBD1@Z": "?Offscreen_SetDisplayMode@Renderer@Interface3D@@QEAAXW4ScreenMode@2@PEBD1@Z",
+"?Offscreen_SetPostEffect@Renderer@Interface3D@f4m_1409e5c90@@QEAAXW4PostEffect@23@@Z": "?Offscreen_SetPostEffect@Renderer@Interface3D@@QEAAXW4PostEffect@2@@Z",
+"?QBackgroundScreenModel@InterfaceStrings@f4m_1409e5c90@@YAAEBVBSFixedString@@XZ": "?QBackgroundScreenModel@InterfaceStrings@@YAAEBVBSFixedString@@XZ",
+"?Update@NiAVObject@f4m_1409e5c90@@QEAAXAEAVNiUpdateData@2@@Z": "?Update@NiAVObject@@QEAAXAEAVNiUpdateData@@@Z",
+"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
+"DAT_142d11a10": "??_C@_0CC@MGLNPEDM@Materials?2Interface?2HUDGlass?4BGE@",
+"DAT_142d11a38": "??_C@_0CK@NFHCKHJI@Materials?2Interface?2LoadScreenSh@",
+"DAT_142d11a68": "??_C@_0BB@ELLBODNI@LoadScreenShadow?$AA@",
+"DAT_1437596e0": "?fUIBackgroundModel_TranslateX@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
+"DAT_1437596f8": "?fUIBackgroundModel_TranslateY@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
+"DAT_143759710": "?fUIBackgroundModel_TranslateZ@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
+"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
+},
+"4": {
 "??1BackgroundScreenModel@f4m_1409e5a10@@QEAA@XZ": "??1BackgroundScreenModel@@QEAA@XZ",
 "?BSModelDB_Demand@f4m_1409e5950@@YAXPEBDPEAPEAXPEAULoadOptions_1409e5950@1@@Z": "?Demand@BSModelDB@@YA?AW4ErrorCode@BSResource@@PEBDAEAV?$RHandleType@V?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSModelDB@@@2@@3@AEBUArgsType@DBTraits@1@@Z",
 "?BackgroundScreenModel_GetRenderer@f4m_1409e5b00@@YAXPEAX@Z": "?GetRenderer@BackgroundScreenModel@@QEAAPEAVRenderer@Interface3D@@XZ",
@@ -31,42 +53,5 @@
 "Interface3D_Renderer_GetByName": "?GetByName@Renderer@Interface3D@@SAPEAV12@AEBVBSFixedString@@@Z",
 "Interface3D_Renderer_Release": "?Release@Renderer@Interface3D@@QEAAXXZ",
 "InterfaceStrings_QBackgroundScreenModel": "?QBackgroundScreenModel@InterfaceStrings@@YAAEBVBSFixedString@@XZ"
-},
-"2": {
-"??0NiNode@f4m_1409e5c90@@QEAA@I@Z": "??0NiNode@@QEAA@I@Z",
-"??__FfUIBackgroundModel_TranslateX@f4m_142bc6cd0@@YAXXZ": "`dynamic atexit destructor for 'fUIBackgroundModel_TranslateX''",
-"??__FfUIBackgroundModel_TranslateY@f4m_142bc6d10@@YAXXZ": "`dynamic atexit destructor for 'fUIBackgroundModel_TranslateY''",
-"??__FfUIBackgroundModel_TranslateZ@f4m_142bc6d50@@YAXXZ": "`dynamic atexit destructor for 'fUIBackgroundModel_TranslateZ''",
-"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?GetByName@Renderer@Interface3D@f4m_1409e5c90@@SAPEAV123@AEBVBSFixedString@@@Z": "?GetByName@Renderer@Interface3D@@SAPEAV12@AEBVBSFixedString@@@Z",
-"?InitModels@BackgroundScreenModel@f4m_1409e5c90@@IEAAXXZ": "?InitModels@BackgroundScreenModel@@IEAAXXZ",
-"?MainScreen_EnableScreenAttached3DMasking@Renderer@Interface3D@f4m_1409e5c90@@QEAAXPEBD0@Z": "?MainScreen_EnableScreenAttached3DMasking@Renderer@Interface3D@@QEAAXPEBD0@Z",
-"?MainScreen_SetScreenAttached3D@Renderer@Interface3D@f4m_1409e5c90@@QEAAXPEAVNiAVObject@3@@Z": "?MainScreen_SetScreenAttached3D@Renderer@Interface3D@@QEAAXPEAVNiAVObject@@@Z",
-"?Offscreen_SetDisplayMode@Renderer@Interface3D@f4m_1409e5c90@@QEAAXW4ScreenMode@23@PEBD1@Z": "?Offscreen_SetDisplayMode@Renderer@Interface3D@@QEAAXW4ScreenMode@2@PEBD1@Z",
-"?Offscreen_SetPostEffect@Renderer@Interface3D@f4m_1409e5c90@@QEAAXW4PostEffect@23@@Z": "?Offscreen_SetPostEffect@Renderer@Interface3D@@QEAAXW4PostEffect@2@@Z",
-"?QBackgroundScreenModel@InterfaceStrings@f4m_1409e5c90@@YAAEBVBSFixedString@@XZ": "?QBackgroundScreenModel@InterfaceStrings@@YAAEBVBSFixedString@@XZ",
-"?Update@NiAVObject@f4m_1409e5c90@@QEAAXAEAVNiUpdateData@2@@Z": "?Update@NiAVObject@@QEAAXAEAVNiUpdateData@@@Z",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?fUIBackgroundModel_TranslateX@f4m_142bc6cd0@@3V?$SettingT@VINISettingCollection@@@@A": "?fUIBackgroundModel_TranslateX@@3V?$SettingT@VINISettingCollection@@@@A",
-"?fUIBackgroundModel_TranslateY@f4m_142bc6d10@@3V?$SettingT@VINISettingCollection@@@@A": "?fUIBackgroundModel_TranslateY@@3V?$SettingT@VINISettingCollection@@@@A",
-"?fUIBackgroundModel_TranslateZ@f4m_142bc6d50@@3V?$SettingT@VINISettingCollection@@@@A": "?fUIBackgroundModel_TranslateZ@@3V?$SettingT@VINISettingCollection@@@@A",
-"DAT_142d11a10": "??_C@_0CC@MGLNPEDM@Materials?2Interface?2HUDGlass?4BGE@",
-"DAT_142d11a38": "??_C@_0CK@NFHCKHJI@Materials?2Interface?2LoadScreenSh@",
-"DAT_142d11a68": "??_C@_0BB@ELLBODNI@LoadScreenShadow?$AA@",
-"DAT_1437596e0": "?fUIBackgroundModel_TranslateX@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
-"DAT_1437596f8": "?fUIBackgroundModel_TranslateY@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
-"DAT_143759710": "?fUIBackgroundModel_TranslateZ@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
-"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
-},
-"3": {
-"??__EfUIBackgroundModel_TranslateX@f4m_142a75550@@YAXXZ": "`dynamic initializer for 'fUIBackgroundModel_TranslateX''",
-"??__EfUIBackgroundModel_TranslateY@f4m_142a755c0@@YAXXZ": "`dynamic initializer for 'fUIBackgroundModel_TranslateY''",
-"??__EfUIBackgroundModel_TranslateZ@f4m_142a75630@@YAXXZ": "`dynamic initializer for 'fUIBackgroundModel_TranslateZ''",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?fUIBackgroundModel_TranslateX@f4m_142a75550@@3V?$SettingT@VINISettingCollection@@@@A": "?fUIBackgroundModel_TranslateX@@3V?$SettingT@VINISettingCollection@@@@A",
-"?fUIBackgroundModel_TranslateY@f4m_142a755c0@@3V?$SettingT@VINISettingCollection@@@@A": "?fUIBackgroundModel_TranslateY@@3V?$SettingT@VINISettingCollection@@@@A",
-"?fUIBackgroundModel_TranslateZ@f4m_142a75630@@3V?$SettingT@VINISettingCollection@@@@A": "?fUIBackgroundModel_TranslateZ@@3V?$SettingT@VINISettingCollection@@@@A"
 }
 }

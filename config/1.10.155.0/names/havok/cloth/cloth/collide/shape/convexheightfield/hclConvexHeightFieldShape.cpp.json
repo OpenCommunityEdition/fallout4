@@ -1,5 +1,10 @@
 {
-"1": {
+"2": {
+"?_getClosestPointWithDist@hclConvexHeightFieldShape@f4m_141f84130@@IEBAXAEBVhkVector4f@@MAEAV3@1@Z": "?_getClosestPointWithDist@hclConvexHeightFieldShape@@IEBAXAEBVhkVector4f@@MAEAV2@1@Z",
+"?_resolve@hclConvexHeightFieldShape@f4m_141f84130@@IEBAXAEBVhkVector4f@@AEAI11AEAM2@Z": "?_resolve@hclConvexHeightFieldShape@@IEBAXAEBVhkVector4f@@AEAI11AEAM2@Z",
+"hkVector4fComparison_maskToComparison_3": "hkVector4fComparison_maskToComparison"
+},
+"3": {
 "?DAT_142c4a7c0@f4m_141f83ce0@@3_KA": "??_7hkBaseObject@@6B@",
 "?DAT_142c68f70@f4m_141f84710@@3T__m128@@B": "__xmm@3f0000003f0000003f0000003f000000",
 "?DAT_142e880c8@f4m_141f83ce0@@3_KA": "??_7hclConvexHeightFieldShape@@6B@",
@@ -18,10 +23,5 @@
 "hclConvexHeightFieldShape_getClosestPoint": "?getClosestPoint@hclConvexHeightFieldShape@@QEBAXAEBVhkVector4f@@AEBVhkSimdFloat32@@GAEAV2@2AEAV3@@Z",
 "hkString_memCpy": "?memCpy@hkString@@YAXPEAXPEBXH@Z",
 "hkTransformf_setMulMulInverse": "?setMulMulInverse@hkTransformf@@QEAAXAEBV1@0@Z"
-},
-"2": {
-"?_getClosestPointWithDist@hclConvexHeightFieldShape@f4m_141f84130@@IEBAXAEBVhkVector4f@@MAEAV3@1@Z": "?_getClosestPointWithDist@hclConvexHeightFieldShape@@IEBAXAEBVhkVector4f@@MAEAV2@1@Z",
-"?_resolve@hclConvexHeightFieldShape@f4m_141f84130@@IEBAXAEBVhkVector4f@@AEAI11AEAM2@Z": "?_resolve@hclConvexHeightFieldShape@@IEBAXAEBVhkVector4f@@AEAI11AEAM2@Z",
-"hkVector4fComparison_maskToComparison_3": "hkVector4fComparison_maskToComparison"
 }
 }

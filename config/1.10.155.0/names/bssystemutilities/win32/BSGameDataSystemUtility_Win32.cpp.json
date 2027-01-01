@@ -1,5 +1,14 @@
 {
-"1": {
+"2": {
+"??0BSFixedString@f4m_14292cb10@@QEAA@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
+"??1BSFixedString@f4m_14292cb10@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
+"?BSTArray_Add@f4m_14292cb10@@YAIPEAXAEBVBSFixedString@1@@Z": "?Add@?$BSTArray@VBSFixedString@@VBSTArrayHeapAllocator@@@@QEAAIAEBVBSFixedString@@@Z",
+"?BSsprintf@f4m_14292cb10@@YAHPEAD_KPEBDZZ": "?BSsprintf@@YAHPEAD_KPEBDZZ",
+"?EnumerateDLCPackages@BSWin32GameDataSystemUtility@f4m_14292cb10@@UEAAX_N@Z": "?EnumerateDLCPackages@BSWin32GameDataSystemUtility@@UEAAX_N@Z",
+"?GetDLCMasterFile@BSGameDataSystemUtility@f4m_14292cb10@@SAPEBDI@Z": "?GetDLCMasterFile@BSGameDataSystemUtility@@SAPEBDI@Z",
+"?lambda_c2bc3470_op_call@f4m_14292cb10@@YAHPEAUEnumerateDLCClosure@1@PEAVBSFixedString@1@@Z": "<lambda_c2bc34709639fb47a42d508d7cb786f6>::operator()"
+},
+"3": {
 "??_7BSWin32GameDataSystemUtility@f4m_14292ceb0@@6B@": "??_7BSWin32GameDataSystemUtility@@6B@",
 "?BSGameDataSystemUtility_QInstance@f4m_14292ca40@@YAPEAXXZ": "?QInstance@BSGameDataSystemUtility@@SAAEAV1@XZ",
 "?BSGameDataSystemUtility_ctor@f4m_14292ca40@@YAXPEAX@Z": "??0BSGameDataSystemUtility@@IEAA@XZ",
@@ -35,14 +44,5 @@
 "BSTArray_Add": "?Add@?$BSTArray@VBSFixedString@@VBSTArrayHeapAllocator@@@@QEAAIAEBVBSFixedString@@@Z",
 "BSsprintf_f": "?BSsprintf@@YAHPEAD_KPEBDZZ",
 "FilePathUtilities_SplitExt": "?SplitExt@FilePathUtilities@@YA_NPEBDAEAV?$BSStaticStringT@$0BAE@@@1@Z"
-},
-"2": {
-"??0BSFixedString@f4m_14292cb10@@QEAA@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
-"??1BSFixedString@f4m_14292cb10@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
-"?BSTArray_Add@f4m_14292cb10@@YAIPEAXAEBVBSFixedString@1@@Z": "?Add@?$BSTArray@VBSFixedString@@VBSTArrayHeapAllocator@@@@QEAAIAEBVBSFixedString@@@Z",
-"?BSsprintf@f4m_14292cb10@@YAHPEAD_KPEBDZZ": "?BSsprintf@@YAHPEAD_KPEBDZZ",
-"?EnumerateDLCPackages@BSWin32GameDataSystemUtility@f4m_14292cb10@@UEAAX_N@Z": "?EnumerateDLCPackages@BSWin32GameDataSystemUtility@@UEAAX_N@Z",
-"?GetDLCMasterFile@BSGameDataSystemUtility@f4m_14292cb10@@SAPEBDI@Z": "?GetDLCMasterFile@BSGameDataSystemUtility@@SAPEBDI@Z",
-"?lambda_c2bc3470_op_call@f4m_14292cb10@@YAHPEAUEnumerateDLCClosure@1@PEAVBSFixedString@1@@Z": "<lambda_c2bc34709639fb47a42d508d7cb786f6>::operator()"
 }
 }

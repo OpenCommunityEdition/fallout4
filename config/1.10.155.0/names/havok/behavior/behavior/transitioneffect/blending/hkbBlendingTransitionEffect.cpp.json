@@ -1,5 +1,14 @@
 {
-"1": {
+"2": {
+"??0hkbGeneratorSyncInfo@f4m_141ecd550@@QEAA@XZ": "??0hkbGeneratorSyncInfo@@QEAA@XZ",
+"?getNodeClone@hkbBehaviorGraph@f4m_141ecd770@@QEBAPEAVhkbNode@2@PEAV32@@Z": "?getNodeClone@hkbBehaviorGraph@@QEBAPEAVhkbNode@@PEAV2@@Z",
+"?hkbBlendingTransitionEffect_hasToGeneratorBeenActivatedInThisFrame@f4m_141ecd810@@YA_NPEBUhkbBlendingTransitionEffect@1@@Z": "?hasToGeneratorBeenActivatedInThisFrame@hkbBlendingTransitionEffect@@MEBA_NXZ",
+"?isDone@hkbBlendingTransitionEffect@f4m_141ecca80@@UEAA_NXZ": "?isDone@hkbBlendingTransitionEffect@@UEAA_NXZ",
+"?isSyncable@hkbBlendingTransitionEffect@f4m_141ecd770@@MEAA_NAEAVhkbBehaviorGraph@2@@Z": "?isSyncable@hkbBlendingTransitionEffect@@MEAA_NAEAVhkbBehaviorGraph@@@Z",
+"?update@hkbBlendingTransitionEffect@f4m_141ecd550@@QEAAXAEBVhkbContext@2@MPEBVhkbGenerator@2@@Z": "?update@hkbBlendingTransitionEffect@@QEAAXAEBVhkbContext@@MPEBVhkbGenerator@@@Z",
+"?updateTimeRemaining@hkbBlendingTransitionEffect@f4m_141ecd6b0@@IEAAXMAEBVhkbGeneratorSyncInfo@2@@Z": "?updateTimeRemaining@hkbBlendingTransitionEffect@@IEAAXMAEBVhkbGeneratorSyncInfo@@@Z"
+},
+"5": {
 "??0hkbBlendingTransitionEffect@f4m_141ecc500@@QEAA@XZ": "??0hkbBlendingTransitionEffect@@QEAA@XZ",
 "??0hkbBlendingTransitionEffect@f4m_141ecc580@@QEAA@AEBV01@@Z": "??0hkbBlendingTransitionEffect@@IEAA@AEBV0@@Z",
 "??0hkbTransitionEffect@f4m_141ecc500@@QEAA@W4hkbNodeType@1@@Z": "??0hkbTransitionEffect@@QEAA@W4hkbNodeType@@@Z",
@@ -40,14 +49,5 @@
 "hkbBlendingTransitionEffect_dtor": "??1hkbBlendingTransitionEffect@@UEAA@XZ",
 "hkbGeneratorPartitionInfo_ctor": "??0hkbGeneratorPartitionInfo@@QEAA@XZ",
 "hkbNode_ctor": "??0hkbNode@@QEAA@VhkFinishLoadedObjectFlag@@@Z"
-},
-"2": {
-"??0hkbGeneratorSyncInfo@f4m_141ecd550@@QEAA@XZ": "??0hkbGeneratorSyncInfo@@QEAA@XZ",
-"?getNodeClone@hkbBehaviorGraph@f4m_141ecd770@@QEBAPEAVhkbNode@2@PEAV32@@Z": "?getNodeClone@hkbBehaviorGraph@@QEBAPEAVhkbNode@@PEAV2@@Z",
-"?hkbBlendingTransitionEffect_hasToGeneratorBeenActivatedInThisFrame@f4m_141ecd810@@YA_NPEBUhkbBlendingTransitionEffect@1@@Z": "?hasToGeneratorBeenActivatedInThisFrame@hkbBlendingTransitionEffect@@MEBA_NXZ",
-"?isDone@hkbBlendingTransitionEffect@f4m_141ecca80@@UEAA_NXZ": "?isDone@hkbBlendingTransitionEffect@@UEAA_NXZ",
-"?isSyncable@hkbBlendingTransitionEffect@f4m_141ecd770@@MEAA_NAEAVhkbBehaviorGraph@2@@Z": "?isSyncable@hkbBlendingTransitionEffect@@MEAA_NAEAVhkbBehaviorGraph@@@Z",
-"?update@hkbBlendingTransitionEffect@f4m_141ecd550@@QEAAXAEBVhkbContext@2@MPEBVhkbGenerator@2@@Z": "?update@hkbBlendingTransitionEffect@@QEAAXAEBVhkbContext@@MPEBVhkbGenerator@@@Z",
-"?updateTimeRemaining@hkbBlendingTransitionEffect@f4m_141ecd6b0@@IEAAXMAEBVhkbGeneratorSyncInfo@2@@Z": "?updateTimeRemaining@hkbBlendingTransitionEffect@@IEAAXMAEBVhkbGeneratorSyncInfo@@@Z"
 }
 }

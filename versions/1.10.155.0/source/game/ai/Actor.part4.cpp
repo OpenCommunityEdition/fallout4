@@ -1,312 +1,306 @@
 #include "f4_common.h"
+#include "NiPoint3.h"
+#include "BSSpinLock.h"
+#include "BSTArray.h"
+#include <intrin.h>
+#include <new>
+#include "TESObjectREFR.h"
+#include "TESForm.h"
+#include <string.h>
+#include "BSSimpleList.h"
 #include "Setting.h"
+#include <type_traits>
+#include <stddef.h>
+#include <stdint.h>
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
+#include <xmmintrin.h>
+#include <algorithm>
+#include "BSFixedString.h"
+#include "BSScrapArray.h"
+#include <emmintrin.h>
+#include <atomic>
+#include "MemoryManager.h"
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
+#include "BSExtraData.h"
+#include "Actor.h"
+#include <float.h>
+#include "BSPathingLocation.h"
+#include "NiPoint3A.h"
+#include <math.h>
+#include "IMovementState.h"
+#include "WEAPON_STATE.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "IPostAnimationChannelUpdateFunctor.h"
+#include "MagicTarget.h"
+#include "AIProcess.h"
+#include <DirectXMath.h>
+#include "NiObject.h"
+#include <cstdint>
+#include <stdlib.h>
 
-// @f4 0x142aa59f0
-// `anonymous namespace'::`dynamic initializer for 'fDecapInitialSpeed''   actor.cpp:35067
-namespace f4m_142aa5a00 {
-extern "C" __declspec(thread) uint32_t etMemContextS;
-extern "C" void SettingT_InitCollection();
-extern "C" int atexit_f(void (*fn)());
-extern "C" void __cdecl destroy_fDecapInitialSpeed();
-extern "C" uint8_t DAT_143792c08[];
-extern "C" void** SettingT_pCollection;
+// @f4 0x140dd05c0
+// AllocateSufficient<SpellItem *,BSTSmallArrayHeapAllocator<8> >   bstarrayalg.h:162
+namespace f4m_140dd05d0 {
+uint64_t BSTArrayBase_SetAllocSize(uint64_t, uint64_t, uint32_t, uint32_t, uint32_t);
 
-// Initializes and registers the static INISetting entry.
-// src: reasoned name
-void RegisterINISetting_142aa5a00() {
-    uint32_t prev = etMemContextS;
-    etMemContextS = 0x63;
-    SettingT_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_pCollection[0])[1])(SettingT_pCollection, &DAT_143792c08);
-    etMemContextS = prev;
-    atexit_f(destroy_fDecapInitialSpeed);
-}
-}   // namespace f4m_142aa5a00
+extern unsigned char DAT_142c4b9d0[];
 
-// @f4 0x142aa5a90
-// `dynamic initializer for 'fElevatorFadeStartTime''   actor.cpp:367
-namespace f4m_142aa5aa0 {
-// src: PC_PDB_2019 0x142aa5aa0: fElevatorFadeStartTime. One definition, two functions: its dynamic initializer 0x142aa5aa0 and its atexit
-// destructor 0x142bdded0.
-SettingT<INISettingCollection> fElevatorFadeStartTime("fElevatorFadeStartTime:General", 4.0f);
-}   // namespace f4m_142aa5aa0
-
-// @f4 0x142aa5b00
-// `dynamic initializer for 'fFXPickMaxDistance''   actor.cpp:37603
-namespace f4m_142aa5b10 {
-extern "C" __declspec(thread) uint32_t etMemContextS;
-extern "C" void SettingT_InitCollection();
-extern "C" int atexit_f(void (*fn)());
-extern "C" void __cdecl destroy_fFXPickMaxDistance();
-extern "C" uint8_t fFXPickMaxDistance_f[];
-extern "C" void** SettingT_pCollection;
-
-// Initializes and registers the static INISetting entry.
-// src: reasoned name
-void RegisterINISetting_142aa5b10() {
-    uint32_t prev = etMemContextS;
-    etMemContextS = 0x63;
-    SettingT_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_pCollection[0])[1])(SettingT_pCollection, &fFXPickMaxDistance_f);
-    etMemContextS = prev;
-    atexit_f(destroy_fFXPickMaxDistance);
-}
-}   // namespace f4m_142aa5b10
-
-// @f4 0x142aa5b70
-// `anonymous namespace'::`dynamic initializer for 'fFollowerTeleportOffsetFudgeSC''   actor.cpp:965
-namespace f4m_142aa5b80 {
-extern __declspec(thread) int32_t etMemContextS;  // allocation context
-
-class SettingCollection
+void AllocateSufficient_f(uint64_t arg1, uint64_t arg2)
 {
-public:
-	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+    struct LocalHelperState1 {
+        uint64_t value1;
+        uint64_t value2;
+    };
+    LocalHelperState1 localState1;
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1);
+    if ((value1 + static_cast<uint32_t>(arg2)) <= (value2 & ~(1u << 31))) {
+        return;
+    }
+    localState1.value2 = arg1;
+    localState1.value1 = reinterpret_cast<uintptr_t>(DAT_142c4b9d0);
+    BSTArrayBase_SetAllocSize((arg1 + 16), reinterpret_cast<uintptr_t>(&localState1), (value2 & ~(1u << 31)), (value1 + static_cast<uint32_t>(arg2)), 8);
+    return;
+}
+}   // namespace f4m_140dd05d0
+
+// @f4 0x140de0840
+// BSTArray<SpellItem *,BSTSmallArrayHeapAllocator<8> >::BSTArray<SpellItem *,BSTSmallArrayHeapAllocator<8> >   bstarray.inl:43
+namespace f4m_140de0850 {
+void BSTArrayBase_ctor(void*);
+
+void* BSTArray_ctor_15(void* apArg1)
+{
+    *(int*)apArg1 = 0x80000000;
+    BSTArrayBase_ctor((char*)apArg1 + 0x10);
+    return apArg1;
+}
+}   // namespace f4m_140de0850
+
+// @f4 0x140de1660
+// BSTSmallArray<SpellItem *,1>::BSTSmallArray<SpellItem *,1>   bstsmallarray.inl:129
+namespace f4m_140de1670 {
+void BSTArrayBase_ctor(void*);
+
+void* BSTSmallArray_ctor(void* apArg1)
+{
+    *(int*)apArg1 = 0x80000000;
+    BSTArrayBase_ctor((char*)apArg1 + 0x10);
+    return apArg1;
+}
+}   // namespace f4m_140de1670
+
+// @f4 0x140de3340
+// BSTArray<SpellItem *,BSTSmallArrayHeapAllocator<8> >::~BSTArray<SpellItem *,BSTSmallArrayHeapAllocator<8> >   bstarray.inl:155
+namespace f4m_140de3350 {
+// An array that keeps a few items inline: the top bit of the first word says which storage is live.  src: modding community (BSTSmallArray)
+struct SmallArray {
+    uint32_t capacity;
+    uint32_t unknown004;
+    union {
+        void* heap;
+        char local[8];
+    } storage;
+    BSTArrayBase base;
+
+    void BSTArray_dtor_13();
 };
 
-extern SettingCollection* SettingT_pCollection;
-extern uint8_t DAT_143792b78;
+void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallArray* array);
+// The count's destructor.  src: BSTArray.h note
+void BSTArrayBase_dtor(BSTArrayBase* base);
 
-void SettingT_InitCollection();
-void DestroyINISetting_fFollowerTeleportOffsetFudge_Pathfinding();  // src: symbol name
-int atexit_f(void (*a_func)());
-
-// src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fFollowerTeleportOffsetFudgeSC()
+// Frees the storage if there is any, empties the array and destroys the count.
+void SmallArray::BSTArray_dtor_13()
 {
-	int32_t saved = etMemContextS;
-	etMemContextS = 99;
-	SettingT_InitCollection();
-	SettingT_pCollection->Register(&DAT_143792b78);
-	etMemContextS = saved;
-	return atexit_f(DestroyINISetting_fFollowerTeleportOffsetFudge_Pathfinding);
+    void* data = (capacity & 0x80000000) ? storage.local : storage.heap;
+    if (data) {
+        BSTSmallArrayHeapAllocatorCore_Deallocate(this);
+        base.size = 0;
+    }
+    BSTArrayBase_dtor(&base);
 }
-}   // namespace f4m_142aa5b80
+}   // namespace f4m_140de3350
 
-// @f4 0x142aa5be0
-// `dynamic initializer for 'fFootIKDistance''   actor.cpp:882
-namespace f4m_142aa5bf0 {
-// src: PC_PDB_2019 0x142aa5bf0: fFootIKDistance. One definition, two functions: its dynamic initializer 0x142aa5bf0 and its atexit
-// destructor 0x142bddf90.
-SettingT<INISettingCollection> fFootIKDistance("fFootIKDistance:GamePlay", 1024.0f);
-}   // namespace f4m_142aa5bf0
-
-// @f4 0x142aa5c50
-// `dynamic initializer for 'fHardLandingDamageThreshold''   actor.cpp:906
-namespace f4m_142aa5c60 {
-// src: PC_PDB_2019 0x142aa5c60: fHardLandingDamageThreshold. One definition, two functions: its dynamic initializer 0x142aa5c60 and its atexit
-// destructor 0x142bddfd0.
-SettingT<INISettingCollection> fHardLandingDamageThreshold("fHardLandingDamageThreshold:Audio", 500.0f);
-}   // namespace f4m_142aa5c60
-
-// @f4 0x142aa5cc0
-// `dynamic initializer for 'fHitEffectThresholdMod''   actor.cpp:889
-namespace f4m_142aa5cd0 {
-// src: PC_PDB_2019 0x142aa5cd0: fHitEffectThresholdMod. One definition, two functions: its dynamic initializer 0x142aa5cd0 and its atexit
-// destructor 0x142bde010.
-SettingT<INISettingCollection> fHitEffectThresholdMod("fHitEffectThresholdMod:Combat", 0.04f);
-}   // namespace f4m_142aa5cd0
-
-// @f4 0x142aa5d30
-// `dynamic initializer for 'fHitEffectThresholdSevere''   actor.cpp:888
-namespace f4m_142aa5d40 {
-// src: PC_PDB_2019 0x142aa5d40: fHitEffectThresholdSevere. One definition, two functions: its dynamic initializer 0x142aa5d40 and its atexit
-// destructor 0x142bde050.
-SettingT<INISettingCollection> fHitEffectThresholdSevere("fHitEffectThresholdSevere:Combat", 0.043f);
-}   // namespace f4m_142aa5d40
-
-// @f4 0x142aa5da0
-// `dynamic initializer for 'fHitVectorDelay''   actor.cpp:877
-namespace f4m_142aa5db0 {
-// src: PC_PDB_2019 0x142aa5db0: fHitVectorDelay. One definition, two functions: its dynamic initializer 0x142aa5db0 and its atexit
-// destructor 0x142bde090.
-SettingT<INISettingCollection> fHitVectorDelay("fHitVectorDelay:Combat", 0.4f);
-}   // namespace f4m_142aa5db0
-
-// @f4 0x142aa5e10
-// `dynamic initializer for 'fJumpAnimDelay''   actor.cpp:880
-namespace f4m_142aa5e20 {
-// src: PC_PDB_2019 0x142aa5e20: fJumpAnimDelay. One definition, two functions: its dynamic initializer 0x142aa5e20 and its atexit
-// destructor 0x142bde0d0.
-SettingT<INISettingCollection> fJumpAnimDelay("fJumpAnimDelay:HAVOK", 0.75f);
-}   // namespace f4m_142aa5e20
-
-// @f4 0x142aa5e80
-// `dynamic initializer for 'fLookAtPointZOffsetS''   actor.cpp:365
-namespace f4m_142aa5e90 {
-// src: PC_PDB_2019 0x142aa5e90: fLookAtPointZOffsetS. One definition, two functions: its dynamic initializer 0x142aa5e90 and its atexit
-// destructor 0x142bde110.
-SettingT<INISettingCollection> fLookAtPointZOffsetS("fLookAtPointZOffset:Pathfinding", 30.0f);
-}   // namespace f4m_142aa5e90
-
-// @f4 0x142aa5f30
-// `dynamic initializer for 'fMaxFrameCounterDifferenceToConsiderVisibleS''   actor.cpp:949
-namespace f4m_142aa5f40 {
-// src: PC_PDB_2019 0x142aa5f40: fMaxFrameCounterDifferenceToConsiderVisibleS. One definition, two functions: its dynamic initializer 0x142aa5f40 and its atexit
-// destructor 0x142bde150.
-SettingT<INISettingCollection> fMaxFrameCounterDifferenceToConsiderVisibleS("fMaxFrameCounterDifferenceToConsiderVisible:Animation", 0.06666667f);
-}   // namespace f4m_142aa5f40
-
-// @f4 0x142aa5fa0
-// `dynamic initializer for 'fMaxPathLookAtPointDistSC''   actor.cpp:903
-namespace f4m_142aa5fb0 {
-// src: PC_PDB_2019 0x142aa5fb0: fMaxPathLookAtPointDistSC. One definition, two functions: its dynamic initializer 0x142aa5fb0 and its atexit
-// destructor 0x142bde190.
-SettingT<INISettingCollection> fMaxPathLookAtPointDistSC("fMaxPathLookAtPointDist:HeadTracking", 512.0f);
-}   // namespace f4m_142aa5fb0
-
-// @f4 0x142aa6010
-// `dynamic initializer for 'fMaxSpeedPercentageDifferenceToAttemptFootSyncS''   actor.cpp:366
-namespace f4m_142aa6020 {
-// src: PC_PDB_2019 0x142aa6020: fMaxSpeedPercentageDifferenceToAttemptFootSyncS. One definition, two functions: its dynamic initializer 0x142aa6020 and its atexit
-// destructor 0x142bde1d0.
-SettingT<INISettingCollection> fMaxSpeedPercentageDifferenceToAttemptFootSyncS("fMaxSpeedPercentageDifferenceToAttemptFootSync:Pathfinding", 0.05f);
-}   // namespace f4m_142aa6020
-
-// @f4 0x142aa6080
-// `dynamic initializer for 'fMinBloodDamage''   actor.cpp:878
-namespace f4m_142aa6090 {
-// src: PC_PDB_2019 0x142aa6090: fMinBloodDamage. One definition, two functions: its dynamic initializer 0x142aa6090 and its atexit
-// destructor 0x142bde210.
-SettingT<INISettingCollection> fMinBloodDamage("fMinBloodDamage:Combat", 1.0f);
-}   // namespace f4m_142aa6090
-
-// @f4 0x142aa60f0
-// `dynamic initializer for 'fMinPathLookAtPointDistSC''   actor.cpp:902
-namespace f4m_142aa6100 {
-// src: PC_PDB_2019 0x142aa6100: fMinPathLookAtPointDistSC. One definition, two functions: its dynamic initializer 0x142aa6100 and its atexit
-// destructor 0x142bde250.
-SettingT<INISettingCollection> fMinPathLookAtPointDistSC("fMinPathLookAtPointDist:HeadTracking", 128.0f);
-}   // namespace f4m_142aa6100
-
-// @f4 0x142aa6160
-// NavMeshMovement::`dynamic initializer for 'fNotVisibleNavmeshMoveDist''   actor.cpp:16705
-namespace f4m_142aa6170 {
-extern __declspec(thread) int32_t etMemContextS;  // allocation context
-
-class SettingCollection
-{
-public:
-	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+// @f4 0x140de5020
+// BSTSmartPointer<bhkRagdollPenetrationUtil,BSTSmartPointerIntrusiveRefCount>::operator=   bstsmartpointer.h:175
+namespace f4m_140de5030 {
+// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
+struct RefObject {
+    virtual ~RefObject();
+    volatile long refCount;
 };
 
-extern SettingCollection* SettingT_pCollection;
-extern uint8_t NavMeshMovement_fNotVisibleNavmeshMoveDist;
+// A counted pointer.  src: modding community (BSTSmartPointer)
+struct RefPtr {
+    RefObject* object;
 
-void SettingT_InitCollection();
-void DestroyINISetting_fNotVisibleNavmeshMoveDist_Actor();  // src: symbol name
-int atexit_f(void (*a_func)());
+    RefPtr* BSTSmartPointer_op_assign_7(RefObject* other);
+};
 
-// src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int NavMeshMovement_init_fNotVisibleNavmeshMoveDist()
+// Takes a reference to the new object and releases the old one.
+RefPtr* RefPtr::BSTSmartPointer_op_assign_7(RefObject* other)
 {
-	int32_t saved = etMemContextS;
-	etMemContextS = 99;
-	SettingT_InitCollection();
-	SettingT_pCollection->Register(&NavMeshMovement_fNotVisibleNavmeshMoveDist);
-	etMemContextS = saved;
-	return atexit_f(DestroyINISetting_fNotVisibleNavmeshMoveDist_Actor);
+    RefObject* old = object;
+    if (other != old) {
+        if (other)
+            _InterlockedIncrement(&other->refCount);
+        object = other;
+        if (old && _InterlockedDecrement(&old->refCount) == 0)
+            delete old;
+    }
+    return this;
 }
-}   // namespace f4m_142aa6170
+}   // namespace f4m_140de5030
 
-// @f4 0x142aa61d0
-// `dynamic initializer for 'fPathLookAtPointTimeSC''   actor.cpp:904
-namespace f4m_142aa61e0 {
-// src: PC_PDB_2019 0x142aa61e0: fPathLookAtPointTimeSC. One definition, two functions: its dynamic initializer 0x142aa61e0 and its atexit
-// destructor 0x142bde2d0.
-SettingT<INISettingCollection> fPathLookAtPointTimeSC("fPathLookAtPointTime:HeadTracking", 2.0f);
-}   // namespace f4m_142aa61e0
+// @f4 0x140de8990
+// BSTArray<SpellItem *,BSTSmallArrayHeapAllocator<8> >::Add   bstarray.inl:584
+namespace f4m_140de89a0 {
+// The allocator of a small array: the capacity in the top bit of the first word, then either the inline
+// storage or the heap block the entries were moved to.
+// src: RTTI (BSTSmallArrayHeapAllocator class template)
+template <int InlineBytes>
+class BSTSmallArrayHeapAllocator
+{
+public:
+    uint32_t capacityAndStorage;  // 0x00, bit 31 set while the entries are still inline
+    union
+    {
+        void* inlineEntries[InlineBytes / sizeof(void*)];  // 0x08
+        void** heapEntries;                                // 0x08
+    };
+};
 
-// @f4 0x142aa6240
-// `dynamic initializer for 'fPlayerFlyingMountBaseTargetSpeed''   actor.cpp:672
-namespace f4m_142aa6250 {
-// src: PC_PDB_2019 0x142aa6250: fPlayerFlyingMountBaseTargetSpeed. One definition, two functions: its dynamic initializer 0x142aa6250 and its atexit
-// destructor 0x142bde310.
-SettingT<INISettingCollection> fPlayerFlyingMountBaseTargetSpeed("fPlayerFlyingMountBaseTargetSpeed:GENERAL", 700.0f);
-}   // namespace f4m_142aa6250
+typedef BSTSmallArrayHeapAllocator<8> SmallPointerStorage_140de89a0;
+typedef BSTArrayAllocatorFunctor<SmallPointerStorage_140de89a0> SmallPointerAllocator_140de89a0;
 
-// @f4 0x142aa62b0
-// `dynamic initializer for 'fPlayerMaxLookDown''   actor.cpp:919
-namespace f4m_142aa62c0 {
-// src: PC_PDB_2019 0x142aa62c0: fPlayerMaxLookDown. One definition, two functions: its dynamic initializer 0x142aa62c0 and its atexit
-// destructor 0x142bde350.
-SettingT<INISettingCollection> fPlayerMaxLookDown("fPlayerMaxLookDown:Controls", -80.0f);
-}   // namespace f4m_142aa62c0
+// An array of up to 1 pointers held inline, growing to a heap block as needed.
+class SmallPointerArray_140de89a0 : public SmallPointerStorage_140de89a0
+{
+public:
+    BSTArrayBase base;  // 0x10
+};
 
-// @f4 0x142aa6320
-// `dynamic initializer for 'fPlayerMaxLookUp''   actor.cpp:918
-namespace f4m_142aa6330 {
-// src: PC_PDB_2019 0x142aa6330: fPlayerMaxLookUp. One definition, two functions: its dynamic initializer 0x142aa6330 and its atexit
-// destructor 0x142bde390.
-SettingT<INISettingCollection> fPlayerMaxLookUp("fPlayerMaxLookUp:Controls", 80.0f);
-}   // namespace f4m_142aa6330
-
-// @f4 0x142aa6390
-// `dynamic initializer for 'fQuadrupedPitchMult''   actor.cpp:670
-namespace f4m_142aa63a0 {
-// src: PC_PDB_2019 0x142aa63a0: fQuadrupedPitchMult. One definition, two functions: its dynamic initializer 0x142aa63a0 and its atexit
-// destructor 0x142bde3d0.
-SettingT<INISettingCollection> fQuadrupedPitchMult("fQuadrupedPitchMult:HAVOK", 5.7f);
-}   // namespace f4m_142aa63a0
-
-// @f4 0x142aa6400
-// `dynamic initializer for 'fRotSpeedCondScaleMinSC''   actor.cpp:925
-namespace f4m_142aa6410 {
-// src: PC_PDB_2019 0x142aa6410: fRotSpeedCondScaleMinSC. One definition, two functions: its dynamic initializer 0x142aa6410 and its atexit
-// destructor 0x142bde410.
-SettingT<INISettingCollection> fRotSpeedCondScaleMinSC("fRotSpeedCondScaleMin:Pathfinding", 0.5f);
-}   // namespace f4m_142aa6410
-
-// @f4 0x142aa64b0
-// `dynamic initializer for 'fUpdateDelaySecondsMax''   actor.cpp:900
-namespace f4m_142aa64c0 {
-// src: PC_PDB_2019 0x142aa64c0: fUpdateDelaySecondsMax. One definition, two functions: its dynamic initializer 0x142aa64c0 and its atexit
-// destructor 0x142bde450.
-SettingT<INISettingCollection> fUpdateDelaySecondsMax("fUpdateDelaySecondsMax:HeadTracking", 1.5f);
-}   // namespace f4m_142aa64c0
-
-// @f4 0x142aa6520
-// `dynamic initializer for 'fUpdateDelaySecondsMin''   actor.cpp:899
-namespace f4m_142aa6530 {
-extern "C" __declspec(thread) uint32_t etMemContextS;
-extern "C" void SettingT_InitCollection();
-extern "C" int atexit_f(void (*fn)());
-extern "C" void __cdecl destroy_fUpdateDelaySecondsMin();
-extern "C" uint8_t fUpdateDelaySecondsMin_f[];
-extern "C" void** SettingT_pCollection;
-
-// Initializes and registers the static INISetting entry.
-// src: reasoned name
-void RegisterINISetting_142aa6530() {
-    uint32_t prev = etMemContextS;
-    etMemContextS = 0x63;
-    SettingT_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_pCollection[0])[1])(SettingT_pCollection, &fUpdateDelaySecondsMin_f);
-    etMemContextS = prev;
-    atexit_f(destroy_fUpdateDelaySecondsMin);
+// Appends the pointer, growing the block when it is full, and returns its index.
+uint32_t BSTArray_Add_36(SmallPointerArray_140de89a0* array, void* const& entry)
+{
+    const uint32_t capacity = array->capacityAndStorage & 0x7fffffff;
+    SmallPointerAllocator_140de89a0 allocator(array);
+    const uint32_t index = array->base.AddUninitialized(allocator, capacity, sizeof(void*));
+    if (index != uint32_t(-1))
+    {
+        void** entries = array->capacityAndStorage & 0x80000000 ? array->inlineEntries : array->heapEntries;
+        new (entries + index) void*(entry);
+    }
+    return index;
 }
-}   // namespace f4m_142aa6530
+}   // namespace f4m_140de89a0
 
-// @f4 0x142aa6590
-// NavMeshMovement::`dynamic initializer for 'fVisibleNavmeshMoveDist''   actor.cpp:16706
-namespace f4m_142aa65a0 {
-extern "C" __declspec(thread) uint32_t etMemContextS;
-extern "C" void SettingT_InitCollection();
-extern "C" int atexit_f(void (*fn)());
-extern "C" void __cdecl NavMeshMovement_destroy_fVisibleNavmeshMoveDist();
-extern "C" uint8_t NavMeshMovement_fVisibleNavmeshMoveDist[];
-extern "C" void** SettingT_pCollection;
+// @f4 0x140de8ec0
+// BSTArray<SpellItem *,BSTSmallArrayHeapAllocator<8> >::AddUninitialized   bstarray.inl:731
+namespace f4m_140de8ed0 {
+template <unsigned int N>
+class BSTSmallArrayHeapAllocator
+{
+public:
+	uint32_t capacity;
+	char pad04[4];
+	char local[N];
+};
 
-// Initializes and registers the static INISetting entry.
-// src: reasoned name
-void RegisterINISetting_142aa65a0() {
-    uint32_t prev = etMemContextS;
-    etMemContextS = 0x63;
-    SettingT_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_pCollection[0])[1])(SettingT_pCollection, &NavMeshMovement_fVisibleNavmeshMoveDist);
-    etMemContextS = prev;
-    atexit_f(NavMeshMovement_destroy_fVisibleNavmeshMoveDist);
+struct SmallArray
+{
+	BSTSmallArrayHeapAllocator<8> kAlloc;
+	BSTArrayBase kBase;
+};
+
+uint32_t BSTArray_AddUninitialized_2(SmallArray* apThis)
+{
+	BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8> > kFunctor(&apThis->kAlloc);
+	return apThis->kBase.AddUninitialized(kFunctor, apThis->kAlloc.capacity & 0x7fffffff, 8);
 }
-}   // namespace f4m_142aa65a0
+}   // namespace f4m_140de8ed0
+
+// @f4 0x140de94d0
+// BSTArray<SpellItem *,BSTSmallArrayHeapAllocator<8> >::Clear   bstarray.inl:1188
+namespace f4m_140de94e0 {
+// BSTArray_Clear_4: empties a small array that has a block: frees the block when asked, and zeroes the count.
+// src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
+
+// The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
+struct SmallArrayAllocator_140de94e0 {
+    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
+
+    uint32_t flags;  // 00
+    uint32_t unk04;  // 04
+    union {
+        void*    heap;   // 08
+        uint64_t local;  // 08, the start of the inline buffer
+    };
+};
+
+struct SmallArray_140de94e0 {
+    void BSTArray_Clear_4(bool a_freeMemory);
+
+    SmallArrayAllocator_140de94e0 allocator;  // 00
+    BSTArrayBase              base;       // 10
+};
+
+void SmallArray_140de94e0::BSTArray_Clear_4(bool a_freeMemory)
+{
+    if (allocator.Data()) {
+        if (a_freeMemory) {
+            allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
+        }
+        base.size = 0;
+    }
+}
+}   // namespace f4m_140de94e0
+
+// @f4 0x140dea470
+// BSTArray<SpellItem *,BSTSmallArrayHeapAllocator<8> >::DestructItems   bstarray.inl:1452
+namespace f4m_140dea480 {
+// Does nothing (an empty override or callback).
+void BSTArray_DestructItems_11()
+{
+}
+}   // namespace f4m_140dea480
+
+// @f4 0x140df2ad0
+// BSTArray<SpellItem *,BSTSmallArrayHeapAllocator<8> >::SetAllocSize   bstarray.inl:451
+namespace f4m_140df2ae0 {
+struct SpellItem;  // SpellItem
+
+// A BSTArray block that keeps up to LocalSize bytes in the object itself.  src: RTTI
+template <uint32_t LocalSize>
+class BSTSmallArrayHeapAllocator {
+public:
+    // The capacity without the "items are local" flag (the top bit).  src: reasoned
+    uint32_t GetCapacity() const { return capacityAndFlag & 0x7FFFFFFF; }
+
+    uint32_t capacityAndFlag;
+    union {
+        void* heapData;
+        uint8_t localData[LocalSize];
+    };
+};
+// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
+void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
+
+// BSTArray<SpellItem*, BSTSmallArrayHeapAllocator<8>>
+struct SpellItemPtrArraySmall8 : BSTSmallArrayHeapAllocator<8>, BSTArrayBase {
+    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
+};
+
+// Grows or shrinks the block to room for newSize items.
+void SpellItemPtrArraySmall8::SetAllocSize(uint32_t newSize)
+{
+    uint32_t currentCapacity = GetCapacity();
+    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8>> allocator(this);
+    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, newSize, sizeof(SpellItem*));
+}
+}   // namespace f4m_140df2ae0

@@ -1,5 +1,9 @@
 {
-"1": {
+"2": {
+"?getRandReal01@hkPseudoRandomGenerator@f4m_141891cf0@@QEAAMXZ": "?getRandReal01@hkPseudoRandomGenerator@@QEAAMXZ",
+"?getRandomRotation@hkPseudoRandomGenerator@f4m_141891cf0@@QEAAXAEAVhkRotationf@@@Z": "?getRandomRotation@hkPseudoRandomGenerator@@QEAAXAEAVhkRotationf@@@Z"
+},
+"3": {
 "?DAT_142c48d60@f4m_141892240@@3MB": "__real@3f800000",
 "?DAT_142c49180@f4m_141892240@@3MB": "__real@40000000",
 "?DAT_142dcb030@f4m_141891cc0@@3MA": "__real@2f800000",
@@ -19,9 +23,5 @@
 "?hkPseudoRandomGenerator_getRandReal01@f4m_141892040@@YAMPEAX@Z": "?getRandReal01@hkPseudoRandomGenerator@@QEAAMXZ",
 "?hkPseudoRandomGenerator_getRandomVector01@f4m_141892040@@YAXPEAXPEAUVector4_141892040@1@@Z": "?getRandomVector01@hkPseudoRandomGenerator@@QEAAXAEAVhkVector4f@@@Z",
 "?hkPseudoRandomGenerator_getRandomVectorRange@hkPseudoRandomGenerator@f4m_1418920a0@@QEAAXAEBVhkVector4f@2@0AEAV32@@Z": "?getRandomVectorRange@hkPseudoRandomGenerator@@QEAAXAEBVhkVector4f@@0AEAV2@@Z"
-},
-"2": {
-"?getRandReal01@hkPseudoRandomGenerator@f4m_141891cf0@@QEAAMXZ": "?getRandReal01@hkPseudoRandomGenerator@@QEAAMXZ",
-"?getRandomRotation@hkPseudoRandomGenerator@f4m_141891cf0@@QEAAXAEAVhkRotationf@@@Z": "?getRandomRotation@hkPseudoRandomGenerator@@QEAAXAEAVhkRotationf@@@Z"
 }
 }

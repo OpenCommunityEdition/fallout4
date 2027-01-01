@@ -4057,19 +4057,3 @@ bool LatentPlayerMover::TryMovePlayer(const BSFixedString& astrDest, MOVE_TYPE a
 }
 } // namespace GameScript
 }   // namespace f4m_1413bebb0
-
-// @f4 0x142ad8840
-// `dynamic initializer for 'bVMEnableTrace''   bgsdebugbindings.cpp:40
-namespace f4m_142ad8850 {
-// src: PC_PDB_2019 0x142ad8850: bVMEnableTrace. One definition, two functions: its dynamic initializer 0x142ad8850 and its atexit
-// destructor 0x142bf9440.
-SettingT<INISettingCollection> bVMEnableTrace("bEnableTrace:Papyrus", false);
-}   // namespace f4m_142ad8850
-
-// @f4 0x142bf9430
-// `dynamic atexit destructor for 'bVMEnableTrace''
-namespace f4m_142bf9440 {
-// src: PC_PDB_2019 0x142ad8850: bVMEnableTrace. One definition, two functions: its dynamic initializer 0x142ad8850 and its atexit
-// destructor 0x142bf9440.
-SettingT<INISettingCollection> bVMEnableTrace("bEnableTrace:Papyrus", false);
-}   // namespace f4m_142bf9440

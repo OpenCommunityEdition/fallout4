@@ -3297,19 +3297,3 @@ int lambda_306420c5eee27fd4f6ba5b54c687ec85::operator()(bhkNPCollisionObject *ap
     return 0;
 }
 }   // namespace f4m_140fb2ee0
-
-// @f4 0x142ab4ef0
-// `dynamic initializer for 'iExplosionDebug''   explosion.cpp:129
-namespace f4m_142ab4f00 {
-// src: PC_PDB_2019 0x142ab4f00: iExplosionDebug. One definition, two functions: its dynamic initializer 0x142ab4f00 and its atexit
-// destructor 0x142be86a0.
-SettingT<GameSettingCollection> iExplosionDebug("iExplosionDebug", 0);
-}   // namespace f4m_142ab4f00
-
-// @f4 0x142be8690
-// `dynamic atexit destructor for 'iExplosionDebug''
-namespace f4m_142be86a0 {
-// src: PC_PDB_2019 0x142ab4f00: iExplosionDebug. One definition, two functions: its dynamic initializer 0x142ab4f00 and its atexit
-// destructor 0x142be86a0.
-SettingT<GameSettingCollection> iExplosionDebug("iExplosionDebug", 0);
-}   // namespace f4m_142be86a0

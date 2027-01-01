@@ -3732,62 +3732,6 @@ void HandleSightedStageChangeEvent(Actor& arActor, const BSFixedString& arPayloa
 }
 }   // namespace f4m_140f70c00
 
-// @f4 0x140f71af0
-// BSAnimationGraphManager::ForEachAnimationGraph<RagdollSystemUtils::GetRagdollPhysicsWorldFunctor>   bsanimationgraphmanager.h:157
-namespace f4m_140f71b00 {
-struct Element { void* item; };
-
-struct ElementList {
-    uint32_t capacityFlags;
-    Element* heapData;
-    BSTArrayBase base;
-
-    Element* begin() { return (capacityFlags & 0x80000000) ? reinterpret_cast<Element*>(&heapData) : heapData; }
-};
-
-struct Container {
-    char field_00[0x40];
-    ElementList list;
-    char field_58[0x70];
-    BSSpinLock lock;
-};
-
-extern __declspec(thread) uint32_t etMemContextS;
-
-void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spins);
-uint32_t RagdollSystemUtils_GetRagdollPhysicsWorldFunctor_op_call(void* context, Element* element);
-
-struct AutoLock {
-    BSSpinLock* lock;
-
-    AutoLock(BSSpinLock* target) : lock(target) { BSSpinLock_Lock(lock, 0); }
-    ~AutoLock()
-    {
-        if (lock) {
-            lock->Unlock();
-        }
-    }
-};
-
-struct TagScope {
-    uint32_t previous;
-    TagScope(uint32_t value) { previous = etMemContextS; etMemContextS = value; }
-    ~TagScope() { etMemContextS = previous; }
-};
-
-// Visits each element of a locked list until a visit reports failure.
-void BSAnimationGraphManager_ForEachAnimationGraph(Container* container, void* context)
-{
-    TagScope tag(0x73);
-    {
-        AutoLock guard(&container->lock);
-        uint32_t result = 1;
-        for (uint32_t index = 0; index < container->list.base.size && result == 1; ++index)
-            result = RagdollSystemUtils_GetRagdollPhysicsWorldFunctor_op_call(context, &container->list.begin()[index]);
-    }
-}
-}   // namespace f4m_140f71b00
-
 // @f4 0x140f71d90
 // AIProcess::ForEachEquippedItem<<lambda_75e11f0a6a2ca080d1772398d98f7f80> >   aiprocess.h:1438
 namespace f4m_140f71da0 {
@@ -4128,27 +4072,3 @@ bool CombatEventSource_NotifyInternal(CallbackTable* table, void* argument)
     return called;
 }
 }   // namespace f4m_140f72280
-
-// @f4 0x142ab3650
-// `dynamic initializer for 'sDragonCrashEffectModel''   animationeventhandlers.cpp:137
-namespace f4m_142ab3660 {
-// src: PC_PDB_2019 0x142ab3660: sDragonCrashEffectModel. One definition, two functions: its dynamic initializer 0x142ab3660 and its atexit
-// destructor 0x142be7d10.
-SettingT<GameSettingCollection> sDragonCrashEffectModel("sDragonCrashEffectModel", "effects/dragoncrash/fxdragoncrashfurrow01.nif");
-}   // namespace f4m_142ab3660
-
-// @f4 0x142be7470
-// `dynamic atexit destructor for 'fKnockdownTargetMagnitude''
-namespace f4m_142be7480 {
-// src: PC_PDB_2019 0x142ab3570: fKnockdownTargetMagnitude. One definition, two functions: its dynamic initializer 0x142ab3570 and its atexit
-// destructor 0x142be7480.
-SettingT<INISettingCollection> fKnockdownTargetMagnitude("fKnockdownTargetMagnitude:Gameplay", 100.0f);
-}   // namespace f4m_142be7480
-
-// @f4 0x142be7d00
-// `dynamic atexit destructor for 'sDragonCrashEffectModel''
-namespace f4m_142be7d10 {
-// src: PC_PDB_2019 0x142ab3660: sDragonCrashEffectModel. One definition, two functions: its dynamic initializer 0x142ab3660 and its atexit
-// destructor 0x142be7d10.
-SettingT<GameSettingCollection> sDragonCrashEffectModel("sDragonCrashEffectModel", "effects/dragoncrash/fxdragoncrashfurrow01.nif");
-}   // namespace f4m_142be7d10

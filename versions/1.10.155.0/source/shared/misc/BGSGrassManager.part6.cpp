@@ -1,32 +1,37 @@
-// @f4 0x140194630
-// BSTArray<NiPointer<BSInstanceTriShape>,BSTArrayHeapAllocator>::BSTArray<NiPointer<BSInstanceTriShape>,BSTArrayHeapAllocator>   bstarray.inl:56
 #include "f4_common.h"
 #include "BSTArray.h"
-struct BSTArrayBase;
-struct IAllocatorFunctor;
+#include <intrin.h>
+#include <new>
+#include <stdint.h>
+#include <string.h>
+#include <type_traits>
+#include <emmintrin.h>
+#include "NiPoint3.h"
 
-// One element of the pointer array: a single word.  src: reasoned name
-struct PointerEntry
-{
-    void* value;
+// @f4 0x140196480
+// BSTArray<BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,2>::HandleEntry,BSTSmallArrayHeapAllocator<48> >::AddUninitialized   bstarray.inl:731
+namespace f4m_140196490 {
+// The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
+// src: RTTI (class key and template argument); layout: modding community
+template <uint32_t N>
+class BSTSmallArrayHeapAllocator {
+public:
+    uint32_t capacity;
+    uint32_t unknown004;
+    char storage[N];
 };
 
-// BSTArray<PointerEntry, BSTArrayHeapAllocator>
-struct PointerEntryArray : BSTArrayHeapAllocator
-{
-    BSTArrayBase count;
+// src: modding community (BSTSmallArray layout)
+class Array : public BSTSmallArrayHeapAllocator<0x30>, public BSTArrayBase {
+public:
+    uint32_t BSTArray_AddUninitialized();
 };
 
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void* BSTArrayBase_ctor(uint32_t*);
-bool BSTArrayBase_InitialReserve(uint32_t*,BSTArrayBase::IAllocatorFunctor*,uint32_t,uint32_t);
-
-// Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray* BSTArray_ctor(PointerEntryArray* array, uint32_t capacity)
+// Makes room for one more item; returns its index.
+uint32_t Array::BSTArray_AddUninitialized()
 {
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor((uint32_t*)&array->count);
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(array);
-    BSTArrayBase_InitialReserve((uint32_t*)&array->count, &reserve, capacity, sizeof(PointerEntry));
-    return array;
+    uint32_t oldCapacity = capacity & 0x7fffffff;
+    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x30> > functor(this);
+    return AddUninitialized(functor, oldCapacity, 24);
 }
+}   // namespace f4m_140196490

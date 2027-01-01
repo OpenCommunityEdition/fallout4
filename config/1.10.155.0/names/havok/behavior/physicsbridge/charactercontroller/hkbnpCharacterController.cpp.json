@@ -1,27 +1,4 @@
 {
-"1": {
-"??0hkbnpCharacterController@f4m_141a6b7d0@@QEAA@AEBVhkbnpPhysicsInterface@1@@Z": "??0hkbnpCharacterController@@QEAA@AEBVhkbnpPhysicsInterface@@@Z",
-"??_7hkbnpCharacterController@f4m_141a6b7d0@@6B@": "??_7hkbnpCharacterController@@6B@",
-"?DAT_142c4a7c0@f4m_141a6b810@@3PAEA": "??_7hkBaseObject@@6B@",
-"?hkMath_hkSse_floatHalf@f4m_141a6b760@@3T__m128@@A": "?hkSse_floatHalf@hkMath@@3QBHB",
-"?hkMath_hkSse_floatThree@f4m_141a6b760@@3T__m128@@A": "?hkSse_floatThree@hkMath@@3QBHB",
-"?hkMath_isFinite@f4m_141a6b7b0@@YA_NM@Z": "hkMath::isFinite",
-"?hkMath_quadFabs@f4m_141a6b790@@YA?AT__m128@@AEBT2@@Z": "hkMath::quadFabs",
-"?hkMath_quadReciprocal@f4m_141a6b740@@YA?AT__m128@@PEBT2@@Z": "hkMath::quadReciprocal",
-"?hkMath_quadReciprocalSquareRoot@f4m_141a6b760@@YA?AT__m128@@AEBT2@@Z": "hkMath::quadReciprocalSquareRoot",
-"?hkMemoryRouter_s_memoryRouter@f4m_141a6be90@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141a6bee0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkbCharacterController_op_delete@f4m_141a6be90@@YAXPEAUGameObject@1@_K@Z": "??3hkbCharacterController@@SAXPEAX_K@Z",
-"?hkbnpCharacterController_dtor@f4m_141a6b810@@YAPEAXPEAUObject@1@@Z": "??1hkbnpCharacterController@@UEAA@XZ",
-"?hkbnpCharacterController_op_delete@f4m_141a6bee0@@YAXPEAUGameObject@1@_K@Z": "??3hkbnpCharacterController@@SAXPEAX_K@Z",
-"?hkbnpCharacterController_setCollisionFilterInfo@f4m_141a6bcc0@@YAXPEA_JI@Z": "?setCollisionFilterInfo@hkbnpCharacterController@@UEAAXI@Z",
-"?hknpWorld_setBodyCollisionFilterInfo@f4m_141a6bcc0@@YAX_KII0@Z": "?setBodyCollisionFilterInfo@hknpWorld@@QEAAXUhknpBodyId@@IW4RebuildCachesMode@1@@Z",
-"?target_141a6bf60@f4m_141a6bf60@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkbCharacterController@@UEAAPEAXI@Z",
-"?target_141a6bfc0@f4m_141a6bfc0@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkbnpCharacterController@@UEAAPEAXI@Z",
-"DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
-"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"hkbnpCharacterController_dtor": "??1hkbnpCharacterController@@UEAA@XZ"
-},
 "2": {
 "?acquireReadAccess@hknpThreadSafetyCheck@f4m_141a6bd10@@QEAAXXZ": "?acquireReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
 "?isInWorld@hkbnpCharacterController@f4m_141a6bd10@@QEBA_NXZ": "?isInWorld@hkbnpCharacterController@@QEBA_NXZ",
@@ -31,5 +8,25 @@
 "?hkQsTransformf_identityStorage_f@@3VhkQsTransformf@@B": "?hkQsTransformf_identityStorage@@3PAMA",
 "?hkbContext_getPhysicsInterface@@YAPEAVhkbPhysicsInterface@@PEBVhkbContext@@@Z": "?getPhysicsInterface@hkbContext@@QEBAPEAVhkbPhysicsInterface@@XZ",
 "?hkbContext_getWorldUpWS@@YAAEBVhkVector4f@@PEBVhkbContext@@@Z": "?getWorldUpWS@hkbContext@@QEBAAEBVhkVector4f@@XZ"
+},
+"4": {
+"??0hkbnpCharacterController@f4m_141a6b7d0@@QEAA@AEBVhkbnpPhysicsInterface@1@@Z": "??0hkbnpCharacterController@@QEAA@AEBVhkbnpPhysicsInterface@@@Z",
+"??_7hkbnpCharacterController@f4m_141a6b7d0@@6B@": "??_7hkbnpCharacterController@@6B@",
+"?DAT_142c4a7c0@f4m_141a6b810@@3PAEA": "??_7hkBaseObject@@6B@",
+"?hkMath_hkSse_floatHalf@f4m_141a6b760@@3T__m128@@A": "?hkSse_floatHalf@hkMath@@3QBHB",
+"?hkMath_hkSse_floatThree@f4m_141a6b760@@3T__m128@@A": "?hkSse_floatThree@hkMath@@3QBHB",
+"?hkMath_isFinite@f4m_141a6b7b0@@YA_NM@Z": "hkMath::isFinite",
+"?hkMath_quadFabs@f4m_141a6b790@@YA?AT__m128@@AEBT2@@Z": "hkMath::quadFabs",
+"?hkMath_quadReciprocal@f4m_141a6b740@@YA?AT__m128@@PEBT2@@Z": "hkMath::quadReciprocal",
+"?hkMath_quadReciprocalSquareRoot@f4m_141a6b760@@YA?AT__m128@@AEBT2@@Z": "hkMath::quadReciprocalSquareRoot",
+"?hkMemoryRouter_s_memoryRouter@f4m_141a6bee0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkbnpCharacterController_dtor@f4m_141a6b810@@YAPEAXPEAUObject@1@@Z": "??1hkbnpCharacterController@@UEAA@XZ",
+"?hkbnpCharacterController_op_delete@f4m_141a6bee0@@YAXPEAUGameObject@1@_K@Z": "??3hkbnpCharacterController@@SAXPEAX_K@Z",
+"?hkbnpCharacterController_setCollisionFilterInfo@f4m_141a6bcc0@@YAXPEA_JI@Z": "?setCollisionFilterInfo@hkbnpCharacterController@@UEAAXI@Z",
+"?hknpWorld_setBodyCollisionFilterInfo@f4m_141a6bcc0@@YAX_KII0@Z": "?setBodyCollisionFilterInfo@hknpWorld@@QEAAXUhknpBodyId@@IW4RebuildCachesMode@1@@Z",
+"?target_141a6bfc0@f4m_141a6bfc0@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkbnpCharacterController@@UEAAPEAXI@Z",
+"DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
+"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"hkbnpCharacterController_dtor": "??1hkbnpCharacterController@@UEAA@XZ"
 }
 }

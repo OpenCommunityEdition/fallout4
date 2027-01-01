@@ -1,5 +1,17 @@
 {
-"1": {
+"2": {
+"?DAT_1438cc980@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?MemoryManager_Allocate@@YAPEAXPEAVMemoryManager@@_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?MemoryManager_GetThreadScrapHeap@@YAPEAVScrapHeap@@PEAVMemoryManager@@@Z": "?GetThreadScrapHeap@MemoryManager@@QEAAPEAVScrapHeap@@XZ",
+"?MemoryManager_UpdateInitState@@YAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?ScrapHeap_Allocate@@YAPEAXPEAVScrapHeap@@_K1@Z": "?Allocate@ScrapHeap@@QEAAPEAX_K0@Z",
+"?ScrapHeap_Deallocate@@YAXPEAVScrapHeap@@PEAX@Z": "?Deallocate@ScrapHeap@@QEAAXPEAX@Z",
+"?TESFile_GetChunkData@@YA_NPEAVTESFile@@PEAXI@Z": "?GetChunkData@TESFile@@QEAA_NPEAXI@Z",
+"?TESFile_NextChunk@@YA_NPEAVTESFile@@@Z": "?NextChunk@TESFile@@QEAA_NXZ",
+"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+},
+"3": {
 "??_7IKeywordFormBase@f4m_140141fe0@@6B@": "??_7IKeywordFormBase@@6B@",
 "??_R0?AVBGSKeywordForm@f4m_140140fd0@@@8": "??_R0?AVBGSKeywordForm@@@8",
 "??_R0?AVBaseFormComponent@f4m_140140fd0@@@8": "??_R0?AVBaseFormComponent@@@8",
@@ -128,17 +140,5 @@
 "BGSKeywordForm_RemoveKeyword": "?RemoveKeyword@BGSKeywordForm@@QEAAXPEAVBGSKeyword@@@Z",
 "KeywordIndex_f": "?KeywordIndex@?A0x8c8fba11@@YAIAEBVBGSKeywordForm@@PEBVBGSKeyword@@@Z",
 "__ImageBase": "_sub_140000000"
-},
-"2": {
-"?DAT_1438cc980@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_Allocate@@YAPEAXPEAVMemoryManager@@_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?MemoryManager_GetThreadScrapHeap@@YAPEAVScrapHeap@@PEAVMemoryManager@@@Z": "?GetThreadScrapHeap@MemoryManager@@QEAAPEAVScrapHeap@@XZ",
-"?MemoryManager_UpdateInitState@@YAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?ScrapHeap_Allocate@@YAPEAXPEAVScrapHeap@@_K1@Z": "?Allocate@ScrapHeap@@QEAAPEAX_K0@Z",
-"?ScrapHeap_Deallocate@@YAXPEAVScrapHeap@@PEAX@Z": "?Deallocate@ScrapHeap@@QEAAXPEAX@Z",
-"?TESFile_GetChunkData@@YA_NPEAVTESFile@@PEAXI@Z": "?GetChunkData@TESFile@@QEAA_NPEAXI@Z",
-"?TESFile_NextChunk@@YA_NPEAVTESFile@@@Z": "?NextChunk@TESFile@@QEAA_NXZ",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 }
 }

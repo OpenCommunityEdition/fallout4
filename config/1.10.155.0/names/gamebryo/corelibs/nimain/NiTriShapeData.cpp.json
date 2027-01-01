@@ -1,5 +1,15 @@
 {
-"1": {
+"2": {
+"??0NiTriBasedGeomData@f4m_141bd5e70@@IEAA@XZ": "??0NiTriBasedGeomData@@IEAA@XZ",
+"??_7NiTriShapeData@f4m_141bd5e70@@6B@": "??_7NiTriShapeData@@6B@",
+"?CreateObject@NiTriShapeData@f4m_141bd5e70@@SAPEAVNiObject@@XZ": "?CreateObject@NiTriShapeData@@SAPEAVNiObject@@XZ",
+"?DAT_1438cc980@f4m_141bd5e70@@3VMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_141bd5e70@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?MemoryManager_Allocate@MemoryManager@f4m_141bd5e70@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?MemoryManager_UpdateInitState@MemoryManager@f4m_141bd5e70@@SAXPEAV12@PEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?etMemContextS@f4m_141bd5e70@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+},
+"3": {
 "??0NiTriBasedGeomData@f4m_141bd5f40@@IEAA@GV?$TPtrAllocation@VNiPoint3@f4m_141bd5f40@@@NiGeometryData@1@0V?$TPtrAllocation@VNiColorA@f4m_141bd5f40@@@31@V?$TPtrAllocation@VNiPoint2@f4m_141bd5f40@@@31@GW4DataFlags@31@G@Z": "??0NiTriBasedGeomData@@IEAA@GV?$TPtrAllocation@VNiPoint3@@@NiGeometryData@@0V?$TPtrAllocation@VNiColorA@@@2@V?$TPtrAllocation@VNiPoint2@@@2@GW4DataFlags@2@G@Z",
 "??0NiTriBasedGeomData@f4m_141bd5fd0@@IEAA@GV?$TPtrAllocation@VNiPoint3@f4m_141bd5fd0@@@NiGeometryData@1@0V?$TPtrAllocation@VNiColorA@f4m_141bd5fd0@@@31@V?$TPtrAllocation@VNiPoint2@f4m_141bd5fd0@@@31@GW4DataFlags@31@G@Z": "??0NiTriBasedGeomData@@IEAA@GV?$TPtrAllocation@VNiPoint3@@@NiGeometryData@@0V?$TPtrAllocation@VNiColorA@@@2@V?$TPtrAllocation@VNiPoint2@@@2@GW4DataFlags@2@G@Z",
 "??0NiTriBasedGeomData@f4m_141bd6060@@IEAA@GV?$TPtrAllocation@VNiPoint3@f4m_141bd6060@@@NiGeometryData@1@0V?$TPtrAllocation@VNiColorA@f4m_141bd6060@@@31@V?$TPtrAllocation@VNiPoint2@f4m_141bd6060@@@31@GW4DataFlags@31@G@Z": "??0NiTriBasedGeomData@@IEAA@GV?$TPtrAllocation@VNiPoint3@@@NiGeometryData@@0V?$TPtrAllocation@VNiColorA@@@2@V?$TPtrAllocation@VNiPoint2@@@2@GW4DataFlags@2@G@Z",
@@ -29,7 +39,6 @@
 "?DAT_142e1ad28@f4m_141bd64e0@@3PAEA": "??_7NiTriShapeData@@6B@",
 "?DAT_1438cc980@f4m_141bd64e0@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_141bd64e0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?GetRTTI@NiTriShapeData@f4m_141bd6570@@UEBAPEBUNiRTTI@2@XZ": "?GetRTTI@NiTriShapeData@@UEBAPEBVNiRTTI@@XZ",
 "?LoadBinary@NiTriBasedGeomData@f4m_141bd5be0@@UEAAXAEAVNiStream@2@@Z": "?LoadBinary@NiTriBasedGeomData@@UEAAXAEAVNiStream@@@Z",
 "?LoadBinary@NiTriShapeData@f4m_141bd5be0@@UEAAXAEAVNiStream@2@@Z": "?LoadBinary@NiTriShapeData@@UEAAXAEAVNiStream@@@Z",
 "?MemoryManager_Deallocate@f4m_141bd64e0@@YAPEAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
@@ -37,11 +46,9 @@
 "?NiFree@f4m_141bd6430@@YAXPEAX@Z": "?_NiFree@@YAXPEAX@Z",
 "?NiFree_f@f4m_141bd64e0@@YAPEAXPEAXH@Z": "?_NiFree@@YAXPEAX@Z",
 "?NiRTTI_ctor@f4m_142af0170@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
-"?NiTriBasedGeomData_GetActiveTriangleCount@f4m_141bd6560@@YAIPEAUUnkObject@1@@Z": "?GetActiveTriangleCount@NiTriBasedGeomData@@UEBAGXZ",
 "?NiTriBasedGeomData_IsEqual@NiTriShapeData@f4m_141bd5e00@@QEAA_NPEAV12@@Z": "?IsEqual@NiTriBasedGeomData@@UEAA_NPEAVNiObject@@@Z",
 "?NiTriBasedGeomData_LinkObject@f4m_141bd5d10@@YAXXZ": "?LinkObject@NiTriBasedGeomData@@UEAAXAEAVNiStream@@@Z",
 "?NiTriBasedGeomData_RegisterStreamables@f4m_141bd5d20@@YAXXZ": "?RegisterStreamables@NiTriBasedGeomData@@UEAA_NAEAVNiStream@@@Z",
-"?NiTriBasedGeomData_SetActiveTriangleCount@f4m_141bd6590@@YAXPEAVNiTriShapeData@1@@Z": "?SetActiveTriangleCount@NiTriBasedGeomData@@UEAAXG@Z",
 "?NiTriBasedGeomData_ctor@f4m_141bd6350@@YAXPEAUObject@1@@Z": "??0NiTriBasedGeomData@@IEAA@XZ",
 "?NiTriBasedGeomData_dtor@f4m_141bd64e0@@YAPEAXPEAX@Z": "??1NiTriBasedGeomData@@UEAA@XZ",
 "?NiTriBasedGeomData_ms_RTTI@f4m_142af0170@@3UTypeInfo@1@A": "?ms_RTTI@NiTriBasedGeomData@@2VNiRTTI@@B",
@@ -49,12 +56,10 @@
 "?NiTriShapeData_GetStripData@NiTriShapeData@f4m_141bd64a0@@QEAAXAEAGPEAPEAX1PEAI@Z": "?GetStripData@NiTriShapeData@@UEBAXAEAGAEAPEBG1AEAI@Z",
 "?NiTriShapeData_GetTriangleIndices@NiTriShapeData@f4m_141bd63f0@@QEBAXGAEAG00@Z": "?GetTriangleIndices@NiTriShapeData@@UEBAXGAEAG00@Z",
 "?NiTriShapeData_IsEqual@NiTriShapeData@f4m_141bd5e00@@QEAA_NPEAV12@@Z": "?IsEqual@NiTriShapeData@@UEAA_NPEAVNiObject@@@Z",
-"?NiTriShapeData_IsTriShapeData@f4m_141bd6580@@YAPEAVNiTriShapeData@1@PEAV21@@Z": "?IsTriShapeData@NiTriShapeData@@UEAAPEAV1@XZ",
 "?NiTriShapeData_LinkObject@f4m_141bd5d10@@YAXXZ": "?LinkObject@NiTriShapeData@@UEAAXAEAVNiStream@@@Z",
 "?NiTriShapeData_RegisterStreamables@f4m_141bd5d20@@YAXXZ": "?RegisterStreamables@NiTriShapeData@@UEAA_NAEAVNiStream@@@Z",
 "?NiTriShapeData_Replace@f4m_141bd6430@@YAXPEAUObject@1@IPEAX@Z": "?Replace@NiTriShapeData@@QEAAXIPEAG@Z",
 "?NiTriShapeData_ctor@f4m_141bd6350@@YAPEAUObject@1@PEAU21@@Z": "??0NiTriShapeData@@QEAA@XZ",
-"?NiTriShapeData_ms_RTTI@f4m_141bd6570@@3UNiRTTI@1@B": "?ms_RTTI@NiTriShapeData@@2VNiRTTI@@B",
 "?NiTriShapeData_ms_RTTI@f4m_142af0170@@3UTypeRegistration@1@A": "?ms_RTTI@NiTriShapeData@@2VNiRTTI@@B",
 "?NiTriShapeData_scalar_deleting_destructor@f4m_141bd64e0@@YAPEAXPEAUObject@1@H@Z": "??_ENiTriShapeData@@UEAAPEAXI@Z",
 "?SaveBinary@NiTriBasedGeomData@f4m_141bd5d30@@UEAAXAEAVNiStream@2@@Z": "?SaveBinary@NiTriBasedGeomData@@UEAAXAEAVNiStream@@@Z",
@@ -65,15 +70,5 @@
 "NiMalloc": "?_NiMalloc@@YAPEAX_K@Z",
 "NiTriBasedGeomData_dtor": "??1NiTriBasedGeomData@@UEAA@XZ",
 "NiTriShapeData_dtor": "??1NiTriShapeData@@UEAA@XZ"
-},
-"2": {
-"??0NiTriBasedGeomData@f4m_141bd5e70@@IEAA@XZ": "??0NiTriBasedGeomData@@IEAA@XZ",
-"??_7NiTriShapeData@f4m_141bd5e70@@6B@": "??_7NiTriShapeData@@6B@",
-"?CreateObject@NiTriShapeData@f4m_141bd5e70@@SAPEAVNiObject@@XZ": "?CreateObject@NiTriShapeData@@SAPEAVNiObject@@XZ",
-"?DAT_1438cc980@f4m_141bd5e70@@3VMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141bd5e70@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_Allocate@MemoryManager@f4m_141bd5e70@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?MemoryManager_UpdateInitState@MemoryManager@f4m_141bd5e70@@SAXPEAV12@PEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?etMemContextS@f4m_141bd5e70@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 }
 }

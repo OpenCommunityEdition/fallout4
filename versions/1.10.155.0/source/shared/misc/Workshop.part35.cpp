@@ -83,26 +83,6 @@ void Array::BSTArray_SetAllocSize_4(uint32_t count)
 }
 }   // namespace f4m_14024c180
 
-// @f4 0x14024c1b0
-// BSTArray<BSTTuple<TESBoundObject *,unsigned int>,BSTArrayHeapAllocator>::SetAllocSize   bstarray.inl:451
-namespace f4m_14024c1c0 {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_SetAllocSize_5(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_5(uint32_t count)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 16);
-}
-}   // namespace f4m_14024c1c0
-
 // @f4 0x14024c220
 // BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,BSTSet<PowerUtils::GridConnection,BSTScatterTableDefaultHashPolicy> *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned   bstscattertable.h:370
 namespace f4m_14024c230 {
@@ -560,96 +540,6 @@ bool BSTArray_SetSize_2(PointerArray_14024cba0* array, uint32_t count)
     return ok;
 }
 }   // namespace f4m_14024cba0
-
-// @f4 0x14024cc20
-// BSTArray<hknpShape *,BSTArrayHeapAllocator>::SetSize   bstarray.inl:380
-namespace f4m_14024cc30 {
-struct PointerStorage
-{
-    void** entries;
-    uint32_t capacity;
-};
-
-bool BSTArrayHeapAllocator_Allocate(PointerStorage* storage, uint32_t capacity, uint32_t entrySize);
-bool BSTArrayHeapAllocator_Reallocate(PointerStorage* storage, uint32_t capacity, uint32_t count,
-                   uint32_t firstMovedEntry, uint32_t firstNewEntry, uint32_t entrySize);
-
-struct PointerArray
-{
-    PointerStorage storage;
-    uint32_t count;
-
-    void Clear()
-    {
-        if (storage.entries)
-            count = 0;
-    }
-
-    bool BSTArray_SetSize_3(uint32_t newCount);
-};
-
-bool PointerArray::BSTArray_SetSize_3(uint32_t newCount)
-{
-    bool resized = true;
-    if (newCount == 0)
-    {
-        Clear();
-    }
-    else if (newCount == count)
-    {
-        resized = newCount == count;
-    }
-    else if (newCount > storage.capacity)
-    {
-        resized = storage.capacity == 0
-            ? BSTArrayHeapAllocator_Allocate(&storage, newCount, sizeof(void*))
-            : BSTArrayHeapAllocator_Reallocate(&storage, newCount, count, 0, 0, sizeof(void*));
-    }
-
-    if (resized)
-        count = newCount;
-    return resized;
-}
-}   // namespace f4m_14024cc30
-
-// @f4 0x14024ccb0
-// BSTArray<BSTTuple<TESBoundObject *,unsigned int>,BSTArrayHeapAllocator>::SetSize   bstarray.inl:380
-namespace f4m_14024ccc0 {
-struct BSTTupleTESBoundObjectUint;  // BSTTuple<TESBoundObject*,uint>
-// BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSTArrayHeapAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<BSTTuple<TESBoundObject*,uint>, BSTArrayHeapAllocator>
-struct BSTTupleTESBoundObjectUintArray : BSTArrayHeapAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool BSTTupleTESBoundObjectUintArray::SetSize(uint32_t newSize)
-{
-    bool result = true;
-    if (newSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (newSize == size) {
-        result = true;
-    } else if (newSize > capacity) {
-        if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, newSize, 16  /* sizeof(BSTTuple<TESBoundObject*,uint>) */);
-        } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, 16  /* sizeof(BSTTuple<TESBoundObject*,uint>) */);
-        }
-    }
-    if (result) {
-        size = newSize;
-    }
-    return result;
-}
-}   // namespace f4m_14024ccc0
 
 // @f4 0x14024cd40
 // BSTArray<PowerUtils::GridSaveLoadData,BSTArrayHeapAllocator>::SetSize   bstarray.inl:380

@@ -97,24 +97,6 @@ void BSImagespaceShaderNoiseScrollAndBlend::PreRender()
 }
 }   // namespace f4m_142804080
 
-// @f4 0x1428040c0
-// BSTArray<char const *,BSTArrayHeapAllocator>::QAllocSize   bstarray.inl:367
-namespace f4m_1428040d0 {
-// Reader of a 32-bit field at offset 8 of the object in rcx.
-class Object
-{
-public:
-    int32_t unk00;
-    int32_t unk04;
-    int32_t value;
-};
-
-int32_t BSTArray_QAllocSize(Object *self)
-{
-    return self->value;
-}
-}   // namespace f4m_1428040d0
-
 // @f4 0x1428040d0
 // BSShadowLight::QClipPlanes   bsshadowlight.h:170
 namespace f4m_1428040e0 {
@@ -167,40 +149,6 @@ void BSShadowLight::QClipPlanes(unsigned int auiMapIndex, NiFrustumPlanes& akPla
 }
 }   // namespace f4m_1428040e0
 
-// @f4 0x142804220
-// BSLight::QCosSpotlightAngle   bslight.h:453
-namespace f4m_142804230 {
-float BSLight_QCosSpotlightAngle(const void* self)
-{
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0xa4);
-}
-}   // namespace f4m_142804230
-
-// @f4 0x142804230
-// NiColor::QFloatPtr   nicolor.h:186
-namespace f4m_142804240 {
-void* NiColor_QFloatPtr(void* self) {
-    return self;
-}
-}   // namespace f4m_142804240
-
-// @f4 0x142804240
-// BSShadowFrustumLight::QNearAndFarClip   bsshadowfrustumlight.h:62
-namespace f4m_142804250 {
-struct Object_142804250 {
-    char pad00[0x200];
-    uint32_t width;   // 200
-    uint32_t height;  // 204
-};
-
-// Reads the two values at +0x200 and +0x204.
-void BSShadowFrustumLight_QNearAndFarClip(Object_142804250* object, uint32_t* width, uint32_t* height)
-{
-    *width = object->width;
-    *height = object->height;
-}
-}   // namespace f4m_142804250
-
 // @f4 0x142804260
 // ImageSpaceManager::QScreenTriShape   imagespacemanager.h:555
 namespace f4m_142804270 {
@@ -219,29 +167,6 @@ void* ImageSpaceManager_QScreenTriShape(SlotRef28* self)
     return self->ptr28;
 }
 }   // namespace f4m_142804270
-
-// @f4 0x142804270
-// NiTArray<ImageSpaceEffect *,NiTMallocInterface<ImageSpaceEffect *> >::RemoveAll   nitarray.inl:362
-namespace f4m_142804280 {
-struct EntryArray
-{
-    uint8_t unknown000[0x8];
-    void** entries;
-    uint8_t unknown010[0x2];
-    uint16_t count;
-    uint16_t unknown014;
-};
-
-void NiTArray_RemoveAll(EntryArray* object)
-{
-    for (uint16_t index = 0; index < object->count; ++index)
-    {
-        object->entries[index] = 0;
-    }
-    object->count = 0;
-    object->unknown014 = 0;
-}
-}   // namespace f4m_142804280
 
 // @f4 0x1428042a0
 // BSImagespaceShaderCopyShadowMapToArray::Render   bsimagespaceshadercopy.h:465

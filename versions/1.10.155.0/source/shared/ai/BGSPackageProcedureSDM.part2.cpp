@@ -136,45 +136,6 @@ BGSProcedureTreeSimultaneous::BGSProcedureTreeSimultaneous() : pFlagOverrides(0)
 }
 }   // namespace f4m_1406b8820
 
-// @f4 0x1406b9750
-// BGSProcedureTreeSimultaneousExecState::~BGSProcedureTreeSimultaneousExecState   bgsproceduretree.h:394
-namespace f4m_1406b9760 {
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState() {}
-};
-
-extern void BSTArrayBase_dtor(BSTArrayBase* elements);
-extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-struct ChildArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase elements;
-    ~ChildArray() {
-        if (allocator.data) {
-            allocator.Deallocate();
-            elements.size = 0;
-        }
-        BSTArrayBase_dtor(&elements);
-        BSTArrayHeapAllocator_dtor(&allocator);
-    }
-};
-
-class BGSProcedureTreeSimultaneousExecState : public IProcedureTreeExecState {
-public:
-    virtual ~BGSProcedureTreeSimultaneousExecState();
-    virtual void RecycleChildren();
-
-    ChildArray children;
-};
-
-// src: PC_PDB_2019 0x1406b9760
-BGSProcedureTreeSimultaneousExecState::~BGSProcedureTreeSimultaneousExecState()
-{
-    RecycleChildren();
-}
-}   // namespace f4m_1406b9760
-
 // @f4 0x1406bd600
 // BSTDerivedCreator<BGSProcedureDialogueExecState,IProcedureTreeExecState>::Create   bstcreatefactory.h:110
 namespace f4m_1406bd610 {

@@ -446,19 +446,3 @@ void CloakEffect::FindTargets(float afSecondsElapsed) {
   }
 }
 }   // namespace f4m_140c57280
-
-// @f4 0x142a949e0
-// `dynamic initializer for 'fCloakEffectUpdateInterval''   cloakeffect.cpp:32
-namespace f4m_142a949f0 {
-// src: PC_PDB_2019 0x142a949f0: fCloakEffectUpdateInterval. One definition, two functions: its dynamic initializer 0x142a949f0 and its atexit
-// destructor 0x142bd4aa0.
-SettingT<INISettingCollection> fCloakEffectUpdateInterval("fCloakEffectUpdateInterval:General", 0.5f);
-}   // namespace f4m_142a949f0
-
-// @f4 0x142bd4a90
-// `dynamic atexit destructor for 'fCloakEffectUpdateInterval''
-namespace f4m_142bd4aa0 {
-// src: PC_PDB_2019 0x142a949f0: fCloakEffectUpdateInterval. One definition, two functions: its dynamic initializer 0x142a949f0 and its atexit
-// destructor 0x142bd4aa0.
-SettingT<INISettingCollection> fCloakEffectUpdateInterval("fCloakEffectUpdateInterval:General", 0.5f);
-}   // namespace f4m_142bd4aa0

@@ -468,11 +468,3 @@ void BSPathSmootherPOVSearch::AddPOVsFromStaticAvoidNodes()
     }
 }
 }   // namespace f4m_1424ce180
-
-// @f4 0x142c021d0
-// `dynamic atexit destructor for 'fPOVSmootherAvoidNodeCost''
-namespace f4m_142c021e0 {
-// src: PC_PDB_2019 0x142b392c0: fPOVSmootherAvoidNodeCost. One definition, two functions: its dynamic initializer 0x142b392c0 and its atexit
-// destructor 0x142c021e0.
-SettingT<INISettingCollection> fPOVSmootherAvoidNodeCost("fPOVSmootherAvoidNodeCost:Pathfinding", 7.0f);
-}   // namespace f4m_142c021e0

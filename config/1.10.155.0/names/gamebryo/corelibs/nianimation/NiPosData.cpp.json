@@ -1,5 +1,12 @@
 {
-"1": {
+"2": {
+"??1NiPosData@f4m_141c2fea0@@UEAA@XZ": "??1NiPosData@@UEAA@XZ",
+"??_7NiPosData@f4m_141c2fea0@@6B@": "??_7NiPosData@@6B@",
+"??_7NiRefObject@f4m_141c2fea0@@6B@": "??_7NiRefObject@@6B@",
+"?DAT_145c0b390@f4m_141c2fea0@@3PAP6AXPEAX@ZA": "?ms_deletes@NiAnimationKey@@1PAP6AXPEAV1@@ZA+0x30",
+"?NiRefObject_ms_uiObjects@f4m_141c2fea0@@3JC": "?ms_uiObjects@NiRefObject@@0IA"
+},
+"3": {
 "?Allocate@MemoryManager@f4m_141c2fde0@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?CreateNS_NiPosData_Create@f4m_141c30140@@YAXXZ": "?Create@CreateNS_NiPosData@@YAPEAVNiObject@@XZ",
 "?DAT_142e1d818@f4m_141c2fde0@@3PADA": "??_7NiPosData@@6B@",
@@ -23,7 +30,6 @@
 "?NiObject_SaveBinary@f4m_141c2fc90@@YAXPEAUNiPosDataSaveView@1@AEAUPairStream@1@@Z": "?SaveBinary@NiObject@@UEAAXAEAVNiStream@@@Z",
 "?NiObject_ctor@f4m_141c2fde0@@YAXPEAX@Z": "??0NiObject@@IEAA@XZ",
 "?NiObject_ms_RTTI@f4m_142af1430@@3UTypeInfo@1@A": "?ms_RTTI@NiObject@@2VNiRTTI@@B",
-"?NiPointer_op_assign@f4m_141c30150@@YAPEAPEAVOwnedRef@1@PEAPEAV21@PEBQEAV21@@Z": "??4?$NiPointer@VNiPosData@@@@QEAAAEAV0@AEBV0@@Z",
 "?NiPosData_CreateObject@f4m_141c2fde0@@YAPEAXXZ": "?CreateObject@NiPosData@@SAPEAVNiObject@@XZ",
 "?NiPosData_CreateObject@f4m_141c30140@@YAXXZ": "?CreateObject@NiPosData@@SAPEAVNiObject@@XZ",
 "?NiPosData_GetSequenceData@f4m_141c30010@@YAXPEAUObject2@1@MMPEAUObject3@1@@Z": "?GetSequenceData@NiPosData@@QEAAXMMAEAV?$NiPointer@VNiPosData@@@@@Z",
@@ -41,12 +47,5 @@
 "?etMemContextS@f4m_141c2fde0@@3HA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "?init_ms_RTTI@f4m_142af1430@@YAXXZ": "`dynamic initializer for 'NiPosData::ms_RTTI''",
 "__ImageBase": "_sub_140000000"
-},
-"2": {
-"??1NiPosData@f4m_141c2fea0@@UEAA@XZ": "??1NiPosData@@UEAA@XZ",
-"??_7NiPosData@f4m_141c2fea0@@6B@": "??_7NiPosData@@6B@",
-"??_7NiRefObject@f4m_141c2fea0@@6B@": "??_7NiRefObject@@6B@",
-"?DAT_145c0b390@f4m_141c2fea0@@3PAP6AXPEAX@ZA": "?ms_deletes@NiAnimationKey@@1PAP6AXPEAV1@@ZA+0x30",
-"?NiRefObject_ms_uiObjects@f4m_141c2fea0@@3JC": "?ms_uiObjects@NiRefObject@@0IA"
 }
 }

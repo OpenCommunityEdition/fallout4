@@ -1,5 +1,26 @@
 {
-"1": {
+"2": {
+"?BSSmallBlockAllocator_PopUnusedBlockPages@f4m_141b1c3a0@@YAXPEAX@Z": "?PopUnusedBlockPages@BSSmallBlockAllocator@@AEAAXXZ",
+"?BSSmallBlockAllocator_RequestDecommit@f4m_141b1c3a0@@YAXPEAUHeap_141b1c3a0@1@@Z": "?RequestDecommit@BSSmallBlockAllocator@@QEAAXXZ"
+},
+"3": {
+"??0BSSmallBlockAllocator@f4m_141b1bec0@@QEAA@II@Z": "??0BSSmallBlockAllocator@@QEAA@II@Z",
+"??_7BSSmallBlockAllocator@f4m_141b1bec0@@6B@": "??_7BSSmallBlockAllocator@@6B@",
+"?IMemoryStore_ctor@f4m_141b1bec0@@YAXPEAUIMemoryStore@1@@Z": "??0IMemoryStore@@QEAA@XZ"
+},
+"4": {
+"BSSmallBlockAllocator_dtor": "??1BSSmallBlockAllocator@@UEAA@XZ",
+"DAT_142e0b3a8": "??_7BSSmallBlockAllocator@@6B@",
+"IMemoryStore_dtor": "??1IMemoryStore@@UEAA@XZ",
+"imp_DeleteCriticalSection": "__imp_DeleteCriticalSection",
+"imp_VirtualFree": "__imp_VirtualFree"
+},
+"5": {
+"?AllocateFromPool@BSSmallBlockAllocator@@IEAAPEAXAEAUPool@BSSmallBlockAllocatorUtil@@_N@Z": "?AllocateFromPool@BSSmallBlockAllocator@@AEAAPEAXAEAUPool@BSSmallBlockAllocatorUtil@@_N@Z",
+"?imp_EnterCriticalSection@@3PEAXEA": "__imp_EnterCriticalSection",
+"?imp_LeaveCriticalSection@@3PEAXEA": "__imp_LeaveCriticalSection"
+},
+"6": {
 "??0UserPoolBase@BSSmallBlockAllocatorUtil@f4m_141b1be00@@QEAA@PEAVBSSmallBlockAllocator@2@_KI@Z": "??0UserPoolBase@BSSmallBlockAllocatorUtil@@IEAA@PEAVBSSmallBlockAllocator@@_KI@Z",
 "??1UserPoolBase@BSSmallBlockAllocatorUtil@f4m_141b1be60@@UEAA@XZ": "??1UserPoolBase@BSSmallBlockAllocatorUtil@@MEAA@XZ",
 "??_7UserPoolBase@BSSmallBlockAllocatorUtil@f4m_141b1be00@@6B@": "??_7UserPoolBase@BSSmallBlockAllocatorUtil@@6B@",
@@ -61,26 +82,5 @@
 "BSSmallBlockAllocatorUtil_Pool_ctor": "??0Pool@BSSmallBlockAllocatorUtil@@QEAA@XZ",
 "BSSmallBlockAllocator_ContainsBlockImpl": "?ContainsBlockImpl@BSSmallBlockAllocator@@EEBA_NPEBX@Z",
 "BSSmallBlockAllocator_QBlockInStore": "?QBlockInStore@BSSmallBlockAllocator@@QEBA_NPEBX@Z"
-},
-"2": {
-"?BSSmallBlockAllocator_PopUnusedBlockPages@f4m_141b1c3a0@@YAXPEAX@Z": "?PopUnusedBlockPages@BSSmallBlockAllocator@@AEAAXXZ",
-"?BSSmallBlockAllocator_RequestDecommit@f4m_141b1c3a0@@YAXPEAUHeap_141b1c3a0@1@@Z": "?RequestDecommit@BSSmallBlockAllocator@@QEAAXXZ"
-},
-"3": {
-"??0BSSmallBlockAllocator@f4m_141b1bec0@@QEAA@II@Z": "??0BSSmallBlockAllocator@@QEAA@II@Z",
-"??_7BSSmallBlockAllocator@f4m_141b1bec0@@6B@": "??_7BSSmallBlockAllocator@@6B@",
-"?IMemoryStore_ctor@f4m_141b1bec0@@YAXPEAUIMemoryStore@1@@Z": "??0IMemoryStore@@QEAA@XZ"
-},
-"4": {
-"BSSmallBlockAllocator_dtor": "??1BSSmallBlockAllocator@@UEAA@XZ",
-"DAT_142e0b3a8": "??_7BSSmallBlockAllocator@@6B@",
-"IMemoryStore_dtor": "??1IMemoryStore@@UEAA@XZ",
-"imp_DeleteCriticalSection": "__imp_DeleteCriticalSection",
-"imp_VirtualFree": "__imp_VirtualFree"
-},
-"5": {
-"?AllocateFromPool@BSSmallBlockAllocator@@IEAAPEAXAEAUPool@BSSmallBlockAllocatorUtil@@_N@Z": "?AllocateFromPool@BSSmallBlockAllocator@@AEAAPEAXAEAUPool@BSSmallBlockAllocatorUtil@@_N@Z",
-"?imp_EnterCriticalSection@@3PEAXEA": "__imp_EnterCriticalSection",
-"?imp_LeaveCriticalSection@@3PEAXEA": "__imp_LeaveCriticalSection"
 }
 }

@@ -1,5 +1,15 @@
 {
-"1": {
+"2": {
+"?_calculateWorldDelta@hclCharacterUtils@f4m_141dde820@@CAXAEAVhkQsTransformf@@0MM0@Z": "?_calculateWorldDelta@hclCharacterUtils@@CAXAEAVhkQsTransformf@@0MM0@Z",
+"?_calculateWorldDelta@hclCharacterUtils@f4m_141dded60@@SAXAEBVhkQsTransformf@@0AEAV3@@Z": "?_calculateWorldDelta@hclCharacterUtils@@CAXAEBVhkQsTransformf@@0AEAV2@@Z"
+},
+"3": {
+"?DAT_142e45fa0@f4m_141dde680@@3QBDB": "??_C@_0CK@KDPLOPE@Utilities?2Character?2hclCharacter@",
+"?DAT_142e45fd0@f4m_141dde680@@3QBDB": "??_C@_0JC@OADKFEJP@Did?5not?5get?5the?5cloth?5instance?8s@",
+"?getTransformSetTransformUsage@hclCharacterUtils@f4m_141dde680@@SA?AVhkBool@@PEBVhclClothState@2@IAEAVhkBitField@2@11@Z": "?getTransformSetTransformUsage@hclCharacterUtils@@SA?AVhkBool@@PEBVhclClothState@@IAEAVhkBitField@@11@Z",
+"?hkError_messageWarning@f4m_141dde680@@YAHHPEBD0H@Z": "?messageWarning@hkError@@SAHHPEBD0H@Z"
+},
+"4": {
 "?CombineIntArrays@f4m_141ddf130@@YAXAEAUIntArray@1@AEBU21@P6AHHH@Z@Z": "hkBitFieldImpl::inplaceBitwiseOp<hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> >,hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> >,unsigned int (__cdecl*)(unsigned int,unsigned int)>",
 "?DAT_142e45f50@f4m_141dde3d0@@3PADA": "??_C@_0EJ@POELGCJC@Did?5not?5set?5the?5previous?5transfe@",
 "?DAT_142e45f50@f4m_141dde490@@3QBDB": "??_C@_0EJ@POELGCJC@Did?5not?5set?5the?5previous?5transfe@",
@@ -42,15 +52,5 @@
 "?teleport@hclCharacterUtils@f4m_141dde5e0@@SAXPEAVhclSimClothInstance@2@AEBVhkQsTransformf@2@1VhkBool@2@@Z": "?teleport@hclCharacterUtils@@SAXPEAVhclSimClothInstance@@AEBVhkQsTransformf@@1VhkBool@@@Z",
 "hclCharacterUtils_repositionPerInstanceCollidables": "?repositionPerInstanceCollidables@hclCharacterUtils@@SAXPEAVhclClothInstance@@PEAVhclSimClothInstance@@@Z",
 "hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
-},
-"2": {
-"?_calculateWorldDelta@hclCharacterUtils@f4m_141dde820@@CAXAEAVhkQsTransformf@@0MM0@Z": "?_calculateWorldDelta@hclCharacterUtils@@CAXAEAVhkQsTransformf@@0MM0@Z",
-"?_calculateWorldDelta@hclCharacterUtils@f4m_141dded60@@SAXAEBVhkQsTransformf@@0AEAV3@@Z": "?_calculateWorldDelta@hclCharacterUtils@@CAXAEBVhkQsTransformf@@0AEAV2@@Z"
-},
-"3": {
-"?DAT_142e45fa0@f4m_141dde680@@3QBDB": "??_C@_0CK@KDPLOPE@Utilities?2Character?2hclCharacter@",
-"?DAT_142e45fd0@f4m_141dde680@@3QBDB": "??_C@_0JC@OADKFEJP@Did?5not?5get?5the?5cloth?5instance?8s@",
-"?getTransformSetTransformUsage@hclCharacterUtils@f4m_141dde680@@SA?AVhkBool@@PEBVhclClothState@2@IAEAVhkBitField@2@11@Z": "?getTransformSetTransformUsage@hclCharacterUtils@@SA?AVhkBool@@PEBVhclClothState@@IAEAVhkBitField@@11@Z",
-"?hkError_messageWarning@f4m_141dde680@@YAHHPEBD0H@Z": "?messageWarning@hkError@@SAHHPEBD0H@Z"
 }
 }

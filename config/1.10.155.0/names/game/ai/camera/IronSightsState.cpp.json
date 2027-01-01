@@ -1,5 +1,11 @@
 {
-"1": {
+"2": {
+"?GetCameraRoot@TESCamera@f4m_141248500@@QEAA_NAEAV?$NiPointer@VNiNode@f4m_141248500@@@2@@Z": "?GetCameraRoot@TESCamera@@QEAA_NAEAV?$NiPointer@VNiNode@@@@@Z",
+"?ToRotation@NiQuaternion@f4m_141248500@@QEBAXAEAVNiMatrix3@2@@Z": "?ToRotation@NiQuaternion@@QEBAXAEAVNiMatrix3@@@Z",
+"?Update@IronSightsState@f4m_141248500@@UEAAXAEAV?$BSTSmartPointer@VTESCameraState@f4m_141248500@@UBSTSmartPointerIntrusiveRefCount@2@@2@@Z": "?Update@IronSightsState@@UEAAXAEAV?$BSTSmartPointer@VTESCameraState@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+"?Update@NiAVObject@f4m_141248500@@QEAAXAEAVNiUpdateData@2@@Z": "?Update@NiAVObject@@QEAAXAEAVNiUpdateData@@@Z"
+},
+"3": {
 "??_7BSInputEventUser@f4m_1412484c0@@6B@": "??_7BSInputEventUser@@6B@",
 "?BSPointerHandleManager_HandleManagerLock@f4m_142ac4390@@3PAEA": "?HandleManagerLock@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1VBSReadWriteLock@@A",
 "?BSReadWriteLock_ctor@f4m_142ac4390@@YAXPEAX@Z": "??0BSReadWriteLock@@QEAA@XZ",
@@ -93,11 +99,5 @@
 "?pPlayer@f4m_1412484e0@@3PEAXEA": "?pPlayer@@3V?$NiPointer@VPlayerCharacter@@@@A",
 "?vBS2HkScaleSC_f@f4m_142ac44a0@@3MA": "vBS2HkScaleSC",
 "?vHk2BSScaleSC_f@f4m_142ac44d0@@3MA": "vHk2BSScaleSC"
-},
-"2": {
-"?GetCameraRoot@TESCamera@f4m_141248500@@QEAA_NAEAV?$NiPointer@VNiNode@f4m_141248500@@@2@@Z": "?GetCameraRoot@TESCamera@@QEAA_NAEAV?$NiPointer@VNiNode@@@@@Z",
-"?ToRotation@NiQuaternion@f4m_141248500@@QEBAXAEAVNiMatrix3@2@@Z": "?ToRotation@NiQuaternion@@QEBAXAEAVNiMatrix3@@@Z",
-"?Update@IronSightsState@f4m_141248500@@UEAAXAEAV?$BSTSmartPointer@VTESCameraState@f4m_141248500@@UBSTSmartPointerIntrusiveRefCount@2@@2@@Z": "?Update@IronSightsState@@UEAAXAEAV?$BSTSmartPointer@VTESCameraState@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
-"?Update@NiAVObject@f4m_141248500@@QEAAXAEAVNiUpdateData@2@@Z": "?Update@NiAVObject@@QEAAXAEAVNiUpdateData@@@Z"
 }
 }

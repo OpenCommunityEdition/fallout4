@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?ActorValueInfo_ClampActorValue@f4m_1406a1f70@@YAXPEAUFUN_1406a1f70_Target@1@M@Z": "?ClampActorValue@ActorValueInfo@@QEBAMM@Z",
 "?ActorValueOwner_GetClampedActorValue@FUN_1406a1f70_Object@f4m_1406a1f70@@QEAAXPEAUFUN_1406a1f70_Target@2@@Z": "?GetClampedActorValue@ActorValueOwner@@QEBAMAEBVActorValueInfo@@@Z",
 "?ActorValueOwner_GetIsPlayerOwner@f4m_1406a1f60@@YA_NPEBVActorValueOwner@1@@Z": "?GetIsPlayerOwner@ActorValueOwner@@UEBA_NXZ",

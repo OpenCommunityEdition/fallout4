@@ -1,0 +1,1135 @@
+#include "f4_common.h"
+#include <xmmintrin.h>
+#include <intrin.h>
+#include <cstdint>
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
+#include "hkbContext.h"
+#include <stdint.h>
+
+// @f4 0x141ee5bb0
+// hkbJigglerModifier::hkbJigglerModifier   hkbjigglermodifier.cpp:26
+namespace f4m_141ee5bc0 {
+struct hkContainerHeapAllocator;
+
+template <typename T>
+class hkArrayBase {
+public:
+    enum { DONT_DEALLOCATE_FLAG = 0x80000000 };
+
+    hkArrayBase() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
+
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+template <typename T, typename Allocator>
+class hkArray : public hkArrayBase<T> {
+};
+
+template <typename ENUM, typename STORAGE>
+class hkEnum {
+public:
+    hkEnum(ENUM e) { m_storage = static_cast<STORAGE>(e); }
+
+    STORAGE m_storage;
+};
+
+class hkBool {
+public:
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+
+    char m_bool;
+};
+
+struct hkVector4f {
+    float v[4];
+};
+
+enum hkbNodeType {
+    HKB_NODE_TYPE_JIGGLER_MODIFIER = 0x60,
+};
+
+class hkbBehaviorGraph;
+
+class hkbNode {
+public:
+    hkbNode(hkbNodeType nodeType);
+    virtual ~hkbNode();
+    virtual hkbNode* cloneNode(hkbBehaviorGraph& rootBehavior) const = 0;
+
+    char m_bindableAndNode[0x48];
+};
+
+class hkbModifier : public hkbNode {
+public:
+    hkbModifier(hkbNodeType nodeType) : hkbNode(nodeType), m_enable(true) {}
+
+    hkBool m_enable;
+    char m_padModifier[7];
+};
+
+struct hkbJigglerGroup;
+
+// src: PC_PDB_2019 (152 bytes)
+class hkbJigglerModifier : public hkbModifier {
+public:
+    enum JiggleCoordinates {
+        JIGGLE_IN_WORLD_COORDINATES = 0,
+        JIGGLE_IN_MODEL_COORDINATES = 1,
+    };
+
+    hkbJigglerModifier();
+
+    virtual hkbNode* cloneNode(hkbBehaviorGraph& rootBehavior) const;
+
+    hkArray<hkbJigglerGroup*, hkContainerHeapAllocator> m_jigglerGroups;
+    hkEnum<JiggleCoordinates, signed char> m_jiggleCoordinates;
+    hkArray<hkVector4f, hkContainerHeapAllocator> m_currentVelocitiesWS;
+    hkArray<hkVector4f, hkContainerHeapAllocator> m_currentPositions;
+    float m_timeStep;
+    hkBool m_initNextModify;
+};
+
+// src: PC_PDB_2019 0x141ee5bc0
+hkbJigglerModifier::hkbJigglerModifier()
+    : hkbModifier(HKB_NODE_TYPE_JIGGLER_MODIFIER)
+    , m_jiggleCoordinates(JIGGLE_IN_WORLD_COORDINATES)
+    , m_timeStep(0.0f)
+    , m_initNextModify(false)
+{
+}
+}   // namespace f4m_141ee5bc0
+
+// @f4 0x141ee5f30
+// hkbJigglerModifier::collectBindables   hkbjigglermodifier.cpp:76
+namespace f4m_141ee5f40 {
+struct Visitor_141ee5f40 {
+    virtual void unk00(void* target);
+};
+
+struct Element_141ee5f40 {
+    virtual void unk00();
+    virtual void unk08();
+    virtual void unk10();
+    virtual void unk18();
+    virtual void unk20(Visitor_141ee5f40* visitor);
+};
+
+struct Container_141ee5f40 {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint64_t unk50;
+    Element_141ee5f40** elements;
+    int32_t count;
+};
+
+void hkbJigglerModifier_collectBindables(Container_141ee5f40* container, Visitor_141ee5f40* visitor)
+{
+    visitor->unk00(container);
+
+    int64_t count = container->count;
+    for (int64_t i = 0; i < count; ++i) {
+        container->elements[i]->unk20(visitor);
+    }
+}
+}   // namespace f4m_141ee5f40
+
+// @f4 0x141ee5fa0
+// hkbJigglerModifier::activate   hkbjigglermodifier.cpp:90
+#pragma push_macro("g_vectorfConstants")
+namespace f4m_141ee5fb0 {
+#define g_vectorfConstants g_vectorfConstants_f
+
+class hkbContext;
+
+class hkbBoneIndexArray
+{
+public:
+    char m_pad[0x30];
+    hkArray<hkInt16> m_boneIndices;
+};
+
+class hkbJigglerGroup
+{
+public:
+    char m_pad[0x30];
+    hkbBoneIndexArray* m_boneIndices;
+};
+
+class hkbJigglerModifier
+{
+public:
+    virtual void activate(const hkbContext& context);
+
+    char m_pad0[0x58 - 8];
+    hkArray<hkbJigglerGroup*> m_jigglerGroups;
+    char m_pad1[0x70 - 0x68];
+    hkArray<hkVector4f> m_currentVelocitiesWS;
+    hkArray<hkVector4f> m_currentPositions;
+    float m_timeStep;
+    hkBool m_initNextModify;
+};
+
+// src: PC_PDB_2019 0x141ee5fb0
+void hkbJigglerModifier::activate(const hkbContext& context)
+{
+    int numBones = 0;
+    for (int i = 0; i < m_jigglerGroups.getSize(); i++)
+    {
+        const hkbBoneIndexArray* boneIndices = m_jigglerGroups[i]->m_boneIndices;
+        numBones += !boneIndices ? 0 : boneIndices->m_boneIndices.getSize();
+    }
+
+    m_currentVelocitiesWS.setSize(0);
+    m_currentVelocitiesWS.reserveExactly(numBones);
+    m_currentVelocitiesWS.setSize(numBones, hkVector4f::getZero());
+    m_currentPositions.reserveExactly(numBones);
+    m_currentPositions.setSize(numBones);
+    m_timeStep = 0.0f;
+    m_initNextModify = true;
+}
+}   // namespace f4m_141ee5fb0
+#pragma pop_macro("g_vectorfConstants")
+
+// @f4 0x141ee6150
+// hkbJigglerModifier::update   hkbjigglermodifier.cpp:443
+namespace f4m_141ee6160 {
+struct Object_141ee6160
+{
+    uint8_t unk00[0x90];   
+    float value;           
+};
+
+void hkbJigglerModifier_update(Object_141ee6160* object, float unused, float delta)
+{
+    object->value += delta;
+}
+}   // namespace f4m_141ee6160
+
+// @f4 0x141ee6170
+// hkbJigglerModifier::isValid   hkbjigglermodifier.cpp:448
+namespace f4m_141ee6180 {
+// hkbJigglerModifier::isValid
+// src: PC_PDB_2019 0x141ee6180
+
+class hkbCharacter;
+
+class hkbVariableBindingSet {
+public:
+    struct Binding;
+    const Binding* findBindingByMemberPath(const char* memberPath) const;
+};
+
+class hkbBindable : public hkReferencedObject {
+public:
+    hkbVariableBindingSet* getVariableBindingSet() const { return m_variableBindingSet.val(); }
+
+    hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;  // 10
+    char                   pad18[0x18];
+};
+
+class hkbBoneIndexArray : public hkbBindable {
+public:
+    hkArray<hkInt16> m_boneIndices;  // 30
+};
+
+class hkbJigglerGroup : public hkbBindable {
+public:
+    hkRefPtr<hkbBoneIndexArray> m_boneIndices;  // 30
+};
+
+class hkbJigglerModifier {
+public:
+    virtual bool isValid(const hkbCharacter* character, hkStringPtr& errorString) const;
+
+    char                       pad08[0x50];
+    hkArray<hkbJigglerGroup*>  m_jigglerGroups;  // 58
+};
+
+bool hkbJigglerModifier::isValid(const hkbCharacter* character, hkStringPtr& errorString) const
+{
+    if (m_jigglerGroups.getSize() == 0) {
+        errorString = "No jiggler groups present.";
+        return false;
+    }
+    for (int i = 0; i < m_jigglerGroups.getSize(); i++) {
+        const hkbJigglerGroup* group = m_jigglerGroups[i];
+        const hkbVariableBindingSet* bindings = group->getVariableBindingSet();
+        if (group->m_boneIndices != 0 && group->m_boneIndices->m_boneIndices.getSize() == 0) {
+            errorString = "No bone indices found.";
+            return false;
+        }
+        if (group->m_boneIndices == 0 && bindings->findBindingByMemberPath("boneIndices") == 0) {
+            errorString = "No bone indices found.";
+            return false;
+        }
+    }
+    return true;
+}
+}   // namespace f4m_141ee6180
+
+// @f4 0x141ee6230
+// hkbJigglerModifier::cloneNode   hkbjigglermodifier.cpp:475
+namespace f4m_141ee6240 {
+typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
+extern uint32_t hkMemoryRouter_s_memoryRouter;
+extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
+extern void hkbJigglerModifier_ctor(uint64_t, uint64_t);
+
+void hkbJigglerModifier_cloneNode(uint64_t argument1)
+{
+  int64_t value1;
+
+  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x98));
+  if (value1 == 0) {
+    return;
+  }
+  hkbJigglerModifier_ctor((uint64_t)(value1), (uint64_t)(argument1));
+  return;
+}
+}   // namespace f4m_141ee6240
+
+// @f4 0x141ee6280
+// hkbJigglerModifier::modify   hkbjigglermodifier.cpp:112
+namespace f4m_141ee6290 {
+struct hkbGeneratorOutput
+{
+    void*  m_tracks;      // 0x00
+    bool   m_deleteTracks; // 0x08
+};
+
+struct hkbJigglerModifier
+{
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void modify(hkbContext const& context, hkbGeneratorOutput& inOut);
+    virtual void v24(hkbContext const& context, hkbGeneratorOutput& inOut, float timeStep);
+    virtual void v25();
+    virtual void v26();
+};
+
+// src: PC_PDB_2019 0x141ee6290
+void hkbJigglerModifier::modify(hkbContext const& context, hkbGeneratorOutput& inOut)
+{
+    v24(context, inOut, 0.0f);
+}
+}   // namespace f4m_141ee6290
+
+// @f4 0x141ee7320
+// hkbJigglerModifier::addJigglerGroup   hkbjigglermodifier.cpp:480
+namespace f4m_141ee7330 {
+class hkMemoryAllocator
+{
+public:
+    virtual void Slot0();
+};
+
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+
+class hkArrayUtil
+{
+public:
+    static void _reserveMore(hkMemoryAllocator& allocator, void* arrayPtr, int elementSize);
+};
+
+class hkReferencedObject
+{
+public:
+    virtual ~hkReferencedObject();
+
+    void addReference()
+    {
+        if (m_memSizeAndFlags)
+        {
+            long expected;
+            long updated;
+            do
+            {
+                expected = m_refAndSize;
+                updated = (((expected + 1) ^ expected) & 0xffff) ^ expected;
+            } while (_InterlockedCompareExchange(&m_refAndSize, updated, expected) != expected);
+        }
+    }
+
+    union
+    {
+        volatile long m_refAndSize;
+        struct
+        {
+            uint16_t m_referenceCount;
+            uint16_t m_memSizeAndFlags;
+        };
+    };
+};
+
+class hkbJigglerGroup : public hkReferencedObject
+{
+};
+
+struct hkArrayJiggler
+{
+    hkbJigglerGroup** m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+class hkbJigglerModifier
+{
+public:
+    void addJigglerGroup(hkbJigglerGroup* jigglerGroup);
+
+    char pad[0x58];
+    hkArrayJiggler m_jigglerGroups;
+};
+
+// src: PC_PDB_2019 0x141ee7330
+void hkbJigglerModifier::addJigglerGroup(hkbJigglerGroup* jigglerGroup)
+{
+    hkArrayJiggler& a = m_jigglerGroups;
+    if (a.m_size == (a.m_capacityAndFlags & 0x3fffffff))
+        hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, &a, 8);
+    a.m_data[a.m_size] = jigglerGroup;
+    a.m_size++;
+    jigglerGroup->addReference();
+}
+}   // namespace f4m_141ee7330
+
+// @f4 0x141ee73a0
+// hkbJigglerModifier::initialize   hkbjigglermodifier.cpp:486
+namespace f4m_141ee73b0 {
+class hkaSkeleton;
+class hkaPose {
+public:
+  enum BoneFlag { LOCAL_DIRTY = 1, MODEL_DIRTY = 2 };
+  const hkaSkeleton *m_skeleton;
+  mutable hkArray<hkQsTransformf> m_localPose, m_modelPose;
+  mutable hkArray<unsigned> m_boneFlags;
+  const hkQsTransformf &getBoneModelSpace(int bone) const {
+    return !(m_boneFlags[bone] & MODEL_DIRTY) ? m_modelPose[bone] : calculateBoneModelSpace(bone);
+  }
+
+private:
+  const hkQsTransformf &calculateBoneModelSpace(int bone) const;
+};
+
+class hkbBoneIndexArray {
+public:
+  char m_pad[0x30];
+  hkArray<hkInt16> m_boneIndices;
+};
+
+class hkbJigglerGroup {
+public:
+  char m_pad[0x30];
+  hkbBoneIndexArray *m_boneIndices;
+};
+
+class hkbGeneratorOutput {
+public:
+  enum { TRACK_WORLD_FROM_MODEL = 0, TRACK_POSE = 2 };
+  enum { TRACK_FLAG_SPARSE = 1 << 4 };
+  struct TrackHeader {
+    hkInt16 m_capacity;
+    hkInt16 m_numData;
+    hkInt16 m_dataOffset;
+    hkInt16 m_elementSizeBytes;
+    hkReal m_onFraction;
+    hkInt8 m_flags;
+    hkInt8 m_type;
+  };
+  struct Tracks {
+    hkInt32 m_numBytes;
+    hkInt32 m_numTracks;
+    hkInt8 m_unused[8];
+    TrackHeader m_trackHeaders[1];
+  };
+  bool trackExists(int trackId) const { return m_tracks->m_numTracks > trackId; }
+  const TrackHeader &getTrackHeader(int trackId) const { return m_tracks->m_trackHeaders[trackId]; }
+  __forceinline int getNumPoseLocal() const {
+    return (trackExists(TRACK_POSE) && ((~((unsigned)getTrackHeader(TRACK_POSE).m_flags >> 4)) & 1))
+               ? getTrackHeader(TRACK_POSE).m_numData
+               : 0;
+  }
+  const hkQsTransformf &getWorldFromModel() const {
+    return *reinterpret_cast<const hkQsTransformf *>(reinterpret_cast<const char *>(m_tracks) +
+                                                     m_tracks->m_trackHeaders[TRACK_WORLD_FROM_MODEL].m_dataOffset);
+  }
+  Tracks *m_tracks;
+};
+
+class hkbJigglerModifier {
+public:
+  char m_pad0[0x58];
+  hkArray<hkbJigglerGroup *> m_jigglerGroups;
+  hkBool m_jiggleCoordinates;
+  char m_pad1[0x80 - 0x69];
+  hkArray<hkVector4f> m_currentPositions;
+  float m_timeStep;
+  hkBool m_initNextModify;
+
+private:
+  void initialize(const hkaPose &pose, const hkbGeneratorOutput &inOut);
+};
+
+// src: PC_PDB_2019 0x141ee73b0
+void hkbJigglerModifier::initialize(const hkaPose &pose, const hkbGeneratorOutput &inOut) {
+  bool initNext = false;
+  int index = 0;
+  for (int g = 0; g < m_jigglerGroups.getSize(); ++g) {
+    const hkbJigglerGroup &group = *m_jigglerGroups[g];
+    const int numBones = group.m_boneIndices ? group.m_boneIndices->m_boneIndices.getSize() : 0;
+    for (int i = 0; i < numBones; ++i) {
+      const hkInt16 boneIndex = group.m_boneIndices->m_boneIndices[i];
+      if (boneIndex < 0 || boneIndex >= inOut.getNumPoseLocal()) {
+        initNext = true;
+      } else {
+        if (!m_jiggleCoordinates) {
+          const hkQsTransformf &modelFromBone = pose.getBoneModelSpace(boneIndex);
+          m_currentPositions[index].setTransformedPos(inOut.getWorldFromModel(), modelFromBone.m_translation);
+        } else {
+          const hkQsTransformf &modelFromBone = pose.getBoneModelSpace(boneIndex);
+          m_currentPositions[index] = modelFromBone.m_translation;
+        }
+      }
+      ++index;
+    }
+  }
+  m_initNextModify = initNext;
+  m_timeStep = 0.0f;
+}
+}   // namespace f4m_141ee73b0
+
+// @f4 0x141ee7580
+// hkbJigglerModifier::jiggleBone   hkbjigglermodifier.cpp:542
+#pragma push_macro("g_vectorfConstants")
+namespace f4m_141ee7590 {
+#define g_vectorfConstants g_vectorfConstants_f
+
+class hkbJigglerGroup
+{
+public:
+    char groupProperties[0x38];
+    float m_mass;
+    float m_stiffness;
+    float m_damping;
+};
+
+class hkbJigglerModifier
+{
+    char pad[0x90];
+    float m_timeStep;
+    void jiggleBone(
+        const hkVector4f& desiredPositionWS,
+        const hkbJigglerGroup& jigglerGroup,
+        hkVector4f& currentVelocityWS,
+        hkVector4f& currentPositionWS);
+};
+
+// src: PC_PDB_2019 0x141ee7590
+void hkbJigglerModifier::jiggleBone(
+    const hkVector4f& desiredPositionWS,
+    const hkbJigglerGroup& jigglerGroup,
+    hkVector4f& currentVelocityWS,
+    hkVector4f& currentPositionWS)
+{
+    const float timeStepSq = m_timeStep * m_timeStep;
+    hkVector4f force;
+    force.setSub(currentPositionWS, desiredPositionWS);
+    hkVector4f vk;
+    vk.setAll(-jigglerGroup.m_stiffness);
+    force.mul(vk);
+    hkVector4f vd;
+    vd.setAll(-jigglerGroup.m_damping);
+    force.addMul(vd, currentVelocityWS);
+    hkVector4f vdt;
+    vdt.setAll(m_timeStep);
+    force.mul(vdt);
+    hkVector4f vkdt2;
+    vkdt2.setAll(jigglerGroup.m_stiffness * timeStepSq);
+    force.subMul(vkdt2, currentVelocityWS);
+    hkVector4f vinv;
+    vinv.setAll(1.0f / (jigglerGroup.m_mass + jigglerGroup.m_damping * m_timeStep + jigglerGroup.m_stiffness * timeStepSq));
+    force.mul(vinv);
+    currentVelocityWS.add(force);
+    hkVector4f vt;
+    vt.setAll(m_timeStep);
+    currentPositionWS.addMul(vt, currentVelocityWS);
+}
+}   // namespace f4m_141ee7590
+#pragma pop_macro("g_vectorfConstants")
+
+// @f4 0x141ee7650
+// hkbJigglerModifier::preserveBoneLength   hkbjigglermodifier.cpp:591
+namespace f4m_141ee7660 {
+class hkbBindable : public hkReferencedObject
+{
+public:
+	uint64_t uiUnknown10;   // meaning unknown
+	uint64_t uiUnknown18;   // meaning unknown
+	uint64_t uiUnknown20;   // meaning unknown
+	uint64_t uiUnknown28;   // meaning unknown
+};
+
+class hkbBoneIndexArray;
+
+class hkbJigglerGroup : public hkbBindable
+{
+public:
+	hkRefPtr<hkbBoneIndexArray> m_boneIndices;   // +0x30
+	float m_mass;                                // +0x38
+	float m_stiffness;                           // +0x3C
+	float m_damping;                             // +0x40
+	float m_maxElongation;                       // +0x44
+	float m_maxCompression;                      // +0x48
+	hkBool m_propagateToChildren;                // +0x4C
+	hkBool m_affectSiblings;                     // +0x4D
+	hkBool m_rotateBonesForSkinning;             // +0x4E
+};
+
+class hkbJigglerModifier
+{
+private:
+	void preserveBoneLength(float nativeBoneLength, const hkVector4f& positionOfParentWS,
+	                        const hkbJigglerGroup& jigglerGroup, hkVector4f& positionOfChildWS);
+};
+
+// src: PC_PDB_2019 0x141ee7660
+void hkbJigglerModifier::preserveBoneLength(float nativeBoneLength, const hkVector4f& positionOfParentWS,
+                                            const hkbJigglerGroup& jigglerGroup, hkVector4f& positionOfChildWS)
+{
+	// keep the bone between its compressed and elongated lengths
+	const float minLength = nativeBoneLength * (1.0f - jigglerGroup.m_maxCompression);
+	const float maxLength = nativeBoneLength * (1.0f + jigglerGroup.m_maxElongation);
+
+	hkVector4f bone;
+	bone.setSub(positionOfChildWS, positionOfParentWS);
+
+	const float length = hkMath::clamp(bone.length<3>().getReal(), minLength, maxLength);
+
+	bone.normalize<3>();
+	positionOfChildWS.setAddMul(positionOfParentWS, bone, length);
+}
+}   // namespace f4m_141ee7660
+
+// @f4 0x141ee77b0
+// hkbJigglerModifier::computeJiggleBoneTransform   hkbjigglermodifier.cpp:615
+namespace f4m_141ee77c0 {
+class hkbJigglerGroup;
+class hkbJigglerModifier {
+    void computeJiggleBoneOrientation(const hkQsTransformf&, const hkQsTransformf&,
+        const hkQsTransformf&, const hkQsTransformf&, hkQuaternionf&);
+    void computeJiggleBoneTransform(const hkQsTransformf&, const hkbJigglerGroup&,
+        const hkQuaternionf&, const hkQsTransformf*, const hkQsTransformf*, hkQsTransformf&);
+};
+
+// src: PC_PDB_2019 0x141ee77c0
+void hkbJigglerModifier::computeJiggleBoneTransform(const hkQsTransformf& worldFromModel,
+    const hkbJigglerGroup& jigglerGroup, const hkQuaternionf& rotationWS,
+    const hkQsTransformf* actualChildModelFromBone, const hkQsTransformf* desiredChildModelFromBone,
+    hkQsTransformf& modelFromBone) {
+    hkQsTransformf worldFromBone;
+    worldFromBone.setMul(worldFromModel, modelFromBone);
+    hkQuaternionf newWorldFromBoneOrientation;
+    computeJiggleBoneOrientation(worldFromModel, worldFromBone, *actualChildModelFromBone,
+        *desiredChildModelFromBone, newWorldFromBoneOrientation);
+
+    hkQsTransformf inverse;
+    inverse.m_translation.setRotatedInverseDir(worldFromModel.m_rotation, worldFromModel.m_translation);
+    inverse.m_translation.setNeg<4>(inverse.m_translation);
+
+    worldFromBone.setRotation(newWorldFromBoneOrientation);
+    const hkVector4f scaleWS = worldFromBone.m_scale;
+    inverse.m_rotation.setInverse(worldFromModel.m_rotation);
+    inverse.m_scale.setReciprocal(worldFromModel.m_scale);
+    inverse.m_scale.zeroComponent<3>();
+
+    hkVector4f offset;
+    offset._setRotatedDir(inverse.m_rotation, worldFromBone.m_translation);
+    modelFromBone.m_translation.setAdd(inverse.m_translation, offset);
+    hkQuaternionf modelRotation;
+    modelRotation.setMul(inverse.m_rotation, worldFromBone.m_rotation);
+    hkVector4f modelScale;
+    modelScale.setMul(inverse.m_scale, scaleWS);
+    modelFromBone.m_rotation = modelRotation;
+    modelFromBone.m_scale = modelScale;
+}
+}   // namespace f4m_141ee77c0
+
+// @f4 0x141ee7a70
+// hkbJigglerModifier::computeJiggleBoneTransformIgnoreSiblings   hkbjigglermodifier.cpp:660
+#pragma push_macro("g_vectorfConstants")
+#pragma push_macro("hkSse_floatTwo")
+namespace f4m_141ee7a80 {
+#define hkSse_floatTwo hkMath_hkSse_floatTwo
+#define g_vectorfConstants g_vectorfConstants_f
+
+class hkbJigglerGroup {
+public:
+    char groupProperties[0x4c];
+    hkBool m_propagateToChildren;
+};
+class hkbJigglerModifier {
+    void computeJiggleBoneTransformIgnoreSiblings(const hkQsTransformf& worldFromModel, const hkbJigglerGroup& jigglerGroup,
+                                                   const hkQuaternionf& rotationWS, bool hasChildBones,
+                                                   hkQsTransformf& modelFromBone, bool& propagetOrNot);
+};
+
+// src: PC_PDB_2019 0x141ee7a80
+void hkbJigglerModifier::computeJiggleBoneTransformIgnoreSiblings(const hkQsTransformf& worldFromModel,
+    const hkbJigglerGroup& jigglerGroup, const hkQuaternionf& rotationWS, bool hasChildBones,
+    hkQsTransformf& modelFromBone, bool& propagetOrNot) {
+    hkQsTransformf worldFromBone;
+    worldFromBone.setMul(worldFromModel, modelFromBone);
+    if (!jigglerGroup.m_propagateToChildren && !hasChildBones) {
+        worldFromBone.m_rotation.setMul(rotationWS, worldFromBone.m_rotation);
+        propagetOrNot = false;
+    } else {
+        worldFromBone.m_rotation.setMul(rotationWS, worldFromBone.m_rotation);
+        propagetOrNot = true;
+    }
+    modelFromBone.setMulInverseMul(worldFromModel, worldFromBone);
+}
+}   // namespace f4m_141ee7a80
+#pragma pop_macro("g_vectorfConstants")
+#pragma pop_macro("hkSse_floatTwo")
+
+// @f4 0x141ee7da0
+// hkbJigglerModifier::computeJiggleBoneOrientation   hkbjigglermodifier.cpp:639
+#pragma push_macro("g_vectorfConstants")
+namespace f4m_141ee7db0 {
+#define g_vectorfConstants g_vectorfConstants_f
+
+class hkbJigglerModifier {
+    void computeRotation(const hkVector4f&, const hkVector4f&, const hkVector4f&, hkQuaternionf&);
+    void computeJiggleBoneOrientation(const hkQsTransformf&, const hkQsTransformf&, const hkQsTransformf&,
+                                      const hkQsTransformf&, hkQuaternionf&);
+};
+
+// src: PC_PDB_2019 0x141ee7db0
+void hkbJigglerModifier::computeJiggleBoneOrientation(const hkQsTransformf& modelFromParent, const hkQsTransformf& modelFromBone,
+    const hkQsTransformf& initialChild, const hkQsTransformf& jiggleChild, hkQuaternionf& orientation) {
+    hkQsTransformf initialModel, jiggleModel;
+    initialModel.setMul(modelFromParent, initialChild);
+    jiggleModel.setMul(modelFromParent, jiggleChild);
+    hkQuaternionf delta;
+    computeRotation(modelFromBone.m_translation, initialModel.m_translation, jiggleModel.m_translation, delta);
+    orientation.setMul(delta, modelFromBone.m_rotation);
+}
+}   // namespace f4m_141ee7db0
+#pragma pop_macro("g_vectorfConstants")
+
+// @f4 0x141ee8070
+// hkbJigglerModifier::computeRotation   hkbjigglermodifier.cpp:692
+#pragma push_macro("g_vectorfConstants")
+#pragma push_macro("hkSse_floatHalf")
+#pragma push_macro("hkSse_floatThree")
+namespace f4m_141ee8080 {
+#define hkSse_floatThree hkMath_hkSse_floatThree
+#define hkSse_floatHalf hkMath_hkSse_floatHalf
+#define g_vectorfConstants g_vectorfConstants_f
+
+class hkbJigglerModifier {
+    void computeRotation(const hkVector4f &a, const hkVector4f &b, const hkVector4f &c,
+                         hkQuaternionf &rotation);
+};
+// src: PC_PDB_2019 0x141ee8080
+void hkbJigglerModifier::computeRotation(const hkVector4f &a, const hkVector4f &b,
+                                         const hkVector4f &c, hkQuaternionf &rotation) {
+    hkVector4f aTob, aToc;
+    aTob.setSub(b, a);
+    aTob.normalize<3>();
+    aToc.setSub(c, a);
+    aToc.normalize<3>();
+    hkQuaternionUtilImpl<float>::_computeShortestRotation(aTob, aToc, rotation);
+}
+}   // namespace f4m_141ee8080
+#pragma pop_macro("g_vectorfConstants")
+#pragma pop_macro("hkSse_floatHalf")
+#pragma pop_macro("hkSse_floatThree")
+
+// @f4 0x141ee8340
+// hkbJigglerModifier::rotateModelFromBone   hkbjigglermodifier.cpp:707
+#pragma push_macro("g_vectorfConstants")
+#pragma push_macro("hkSse_floatTwo")
+namespace f4m_141ee8350 {
+#define g_vectorfConstants g_vectorfConstants_f
+#define hkSse_floatTwo hkMath_hkSse_floatTwo
+
+class hkbJigglerModifier {
+    void rotateModelFromBone(const hkQuaternionf& rotation, const hkQsTransformf& modelFromParent,
+                             hkQsTransformf& parentFromBone);
+};
+
+// src: PC_PDB_2019 0x141ee8350
+void hkbJigglerModifier::rotateModelFromBone(const hkQuaternionf& rotation, const hkQsTransformf& modelFromParent,
+                                           hkQsTransformf& parentFromBone) {
+    hkQsTransformf modelFromBone;
+    modelFromBone.setMul(modelFromParent, parentFromBone);
+    hkQuaternionf rotated;
+    rotated.setMul(rotation, modelFromBone.m_rotation);
+    modelFromBone.m_rotation = rotated;
+    parentFromBone.setMulInverseMul(modelFromParent, modelFromBone);
+}
+}   // namespace f4m_141ee8350
+#pragma pop_macro("g_vectorfConstants")
+#pragma pop_macro("hkSse_floatTwo")
+
+// @f4 0x141ee8630
+// hkbJigglerModifier::hkbJigglerModifier   hkbjigglermodifier.cpp:60
+namespace f4m_141ee8640 {
+// src: PC_PDB_2019 0x141ee8640
+
+// Passed by value to constructors of Havok objects that are being read from a
+// file, so that they can tell loading from ordinary construction.
+class hkFinishLoadedObjectFlag
+{
+public:
+    int m_finishing;
+};
+
+// Tells the behavior graph which kind of node this is.
+enum hkbNodeType : unsigned char
+{
+    HKB_NODE_TYPE_LOOK_AT_MODIFIER = 0x50,
+    HKB_NODE_TYPE_JIGGLER_MODIFIER = 0x60
+};
+
+class hkStringPtr
+{
+public:
+    hkStringPtr(hkFinishLoadedObjectFlag flag);
+
+    void* m_data;
+};
+
+class hkReferencedObject
+{
+public:
+    virtual ~hkReferencedObject();
+    virtual void getClassType();
+
+    unsigned int m_referenceCount;    // 0x08
+    unsigned int m_memSizeAndFlags;   // 0x0c
+};
+
+class hkbBindable : public hkReferencedObject
+{
+public:
+    void* m_variableBindingSet;        // 0x10
+    void* m_bindingData;               // 0x18
+    int m_numBindings;                 // 0x20
+    int m_bindingCapacityAndFlags;     // 0x24
+    bool m_areBindingsFinalized;       // 0x28
+};
+
+class hkbNode : public hkbBindable
+{
+public:
+    hkbNode(hkFinishLoadedObjectFlag flag);
+
+    unsigned __int64 m_userData;       // 0x30
+    hkStringPtr m_name;                // 0x38
+    unsigned short m_id;               // 0x40
+    signed char m_cloneState;          // 0x42
+    hkbNodeType m_type;                // 0x43
+    void* m_nodeInfo;                  // 0x48
+};
+
+class hkbModifier : public hkbNode
+{
+public:
+    hkbModifier(hkFinishLoadedObjectFlag flag) : hkbNode(flag) {}
+
+    bool m_enable;                     // 0x50
+};
+
+class hkbJigglerModifier : public hkbModifier
+{
+public:
+    hkbJigglerModifier(hkFinishLoadedObjectFlag flag);
+
+    void* m_jigglerGroupsData;         // 0x58
+    int m_jigglerGroupsSize;           // 0x60
+    int m_jigglerGroupsCapacity;       // 0x64
+    signed char m_jiggleCoordinates;   // 0x68
+    void* m_currentVelocitiesData;     // 0x70
+    int m_currentVelocitiesSize;       // 0x78
+    int m_currentVelocitiesCapacity;   // 0x7c
+    void* m_currentPositionsData;      // 0x80
+    int m_currentPositionsSize;        // 0x88
+    int m_currentPositionsCapacity;    // 0x8c
+    float m_timeStep;                  // 0x90
+    bool m_initNextModify;             // 0x94
+};
+
+hkbJigglerModifier::hkbJigglerModifier(hkFinishLoadedObjectFlag flag)
+    : hkbModifier(flag)
+{
+    // A loaded modifier has to be tagged with its type again.
+    if (flag.m_finishing)
+        m_type = HKB_NODE_TYPE_JIGGLER_MODIFIER;
+}
+}   // namespace f4m_141ee8640
+
+// @f4 0x141ee8790
+// hkbJigglerGroup::operator new   hkbjigglergroup.h:24
+namespace f4m_141ee87a0 {
+// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+
+typedef unsigned int uint32_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
+
+class Handler
+{
+public:
+    virtual void FirstFunction();  // slot 0, not used here
+    virtual void Handle(uint32_t value);
+};
+
+struct ThreadData
+{
+    unsigned char unknown000[0x58];
+    Handler* handler;
+};
+
+void hkbJigglerGroup_op_new(unsigned long long value)
+{
+    ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    data->handler->Handle(static_cast<uint32_t>(value));
+}
+}   // namespace f4m_141ee87a0
+
+// @f4 0x141ee87c0
+// hkbJigglerModifier::operator new   hkbjigglermodifier.h:25
+namespace f4m_141ee87d0 {
+// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+
+typedef unsigned int uint32_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
+
+class Handler
+{
+public:
+    virtual void FirstFunction();  // slot 0, not used here
+    virtual void Handle(uint32_t value);
+};
+
+struct ThreadData
+{
+    unsigned char unknown000[0x58];
+    Handler* handler;
+};
+
+void hkbJigglerModifier_op_new(unsigned long long value)
+{
+    ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    data->handler->Handle(static_cast<uint32_t>(value));
+}
+}   // namespace f4m_141ee87d0
+
+// @f4 0x141ee87f0
+// hkbJigglerModifier::operator delete   hkbjigglermodifier.h:25
+namespace f4m_141ee8800 {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+
+struct GameObject
+{
+    uint8_t unknown000[0xa];
+    uint16_t storedIndex;
+};
+
+struct Handler;
+
+struct ThreadData
+{
+    uint8_t unknown000[0x58];
+    Handler* handler;
+};
+
+struct Handler
+{
+    virtual void unknown000();
+    virtual void unknown008();
+    virtual void unknown010(GameObject* object, unsigned int index);
+};
+
+void hkbJigglerModifier_op_delete(GameObject* object, uint64_t index)
+{
+    uint16_t stored = object->storedIndex;
+    if (stored != 0xffff)
+        index = stored;
+    ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    Handler* handler = data->handler;
+    handler->unknown010(object, (unsigned int)index);
+}
+}   // namespace f4m_141ee8800
+
+// @f4 0x141ee8860
+// hkbJigglerModifier::`scalar deleting destructor'
+namespace f4m_141ee8870 {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
+extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
+extern "C" void hkbJigglerModifier_dtor(void* self);
+
+struct Allocator {
+    virtual void v0();
+    virtual void v1();
+    virtual void Free(void* p, uint32_t size);
+};
+
+struct TlsBlock {
+    uint8_t unk00[0x58];
+    Allocator* alloc58;
+};
+
+struct hkObj {
+    void* vtbl;
+    uint16_t unk08;
+    uint16_t memSizeAndFlags;
+};
+
+hkObj* target_141ee8870(hkObj* self, uint32_t flags) {
+    hkbJigglerModifier_dtor(self);
+    if (flags & 1) {
+        uint16_t sz = self->memSizeAndFlags;
+        uint32_t allocSize = (sz == 0xffff) ? 0x98 : sz;
+        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+        tls->alloc58->Free(self, allocSize);
+    }
+    return self;
+}
+}   // namespace f4m_141ee8870
+
+// @f4 0x141ee8970
+// hkArrayBase<hkQsTransformf>::_pushBack   hkarray.inl:274
+namespace f4m_141ee8980 {
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+};
+
+class hkArrayUtil
+{
+public:
+    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
+};
+
+class hkVector4f
+{
+public:
+    void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
+
+    __m128 m_quad;
+};
+
+class hkQuaternionf
+{
+public:
+    hkVector4f m_vec;
+};
+
+class hkQsTransformf
+{
+public:
+    hkVector4f    m_translation;
+    hkQuaternionf m_rotation;
+    hkVector4f    m_scale;
+};
+
+template<typename T>
+class hkArrayBase
+{
+public:
+    enum { CAPACITY_MASK = 0x3FFFFFFF };
+
+    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+
+    // src: PC_PDB_2019 0x141ee8980
+    void _pushBack(hkMemoryAllocator& alloc, const T& t)
+    {
+        if (m_size == getCapacity())
+        {
+            hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
+        }
+        m_data[m_size] = t;
+        m_size++;
+    }
+
+    T*  m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+template void hkArrayBase<hkQsTransformf>::_pushBack(hkMemoryAllocator& alloc, const hkQsTransformf& t);
+}   // namespace f4m_141ee8980
+
+// @f4 0x141ee8ad0
+// hkArray<hkQsTransformf,hkContainerHeapAllocator>::pushBack   hkarray.h:345
+namespace f4m_141ee8ae0 {
+struct Object;
+
+struct Object
+{
+    void* m0;
+    int m8;
+    int mc;
+};
+
+extern unsigned char hkContainerHeapAllocator_s_alloc[];
+void hkArrayUtil_reserveMore(void*, Object*, int);
+
+void hkArray_pushBack_2(Object* apArg1, const __m128* apArg2)
+{
+    if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
+    {
+        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, apArg1, 0x30);
+    }
+    __int64 index = (__int64)apArg1->m8 * 48;
+    void* target = (uint8_t*)apArg1->m0 + index;
+    _mm_store_ps((float*)target, *apArg2);
+    _mm_store_ps((float*)((uint8_t*)target + 0x10), *(apArg2 + 1));
+    _mm_store_ps((float*)((uint8_t*)target + 0x20), *(apArg2 + 2));
+    apArg1->m8 = apArg1->m8 + 1;
+}
+}   // namespace f4m_141ee8ae0

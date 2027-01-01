@@ -2260,19 +2260,3 @@ bool BSResource::Streamer<BSResource::TreeHandle, 1024>::Request(Entry<BGSDistan
     return bResult;
 }
 }   // namespace f4m_1407b75f0
-
-// @f4 0x142a67210
-// `dynamic initializer for 'uDistantTreeBlockCacheSizePerCell''   bgsdistanttreeblock.cpp:43
-namespace f4m_142a67220 {
-// src: PC_PDB_2019 0x142a67220: uDistantTreeBlockCacheSizePerCell. One definition, two functions: its dynamic initializer 0x142a67220 and its atexit
-// destructor 0x142bbe9c0.
-SettingT<INISettingCollection> uDistantTreeBlockCacheSizePerCell("uDistantTreeBlockCacheSizePerCell:TerrainManager", 1u);
-}   // namespace f4m_142a67220
-
-// @f4 0x142bbe9b0
-// `dynamic atexit destructor for 'uDistantTreeBlockCacheSizePerCell''
-namespace f4m_142bbe9c0 {
-// src: PC_PDB_2019 0x142a67220: uDistantTreeBlockCacheSizePerCell. One definition, two functions: its dynamic initializer 0x142a67220 and its atexit
-// destructor 0x142bbe9c0.
-SettingT<INISettingCollection> uDistantTreeBlockCacheSizePerCell("uDistantTreeBlockCacheSizePerCell:TerrainManager", 1u);
-}   // namespace f4m_142bbe9c0

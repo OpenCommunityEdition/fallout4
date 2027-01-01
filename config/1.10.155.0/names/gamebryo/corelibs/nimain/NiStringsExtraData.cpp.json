@@ -1,5 +1,16 @@
 {
-"1": {
+"2": {
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?DAT_142e1aa38@f4m_141bd4b10@@3PEAXEA": "??_7NiStringsExtraData@@6B@",
+"?DAT_1438cc980@f4m_141bd4b10@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_141bd4b10@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?MemoryManager_UpdateInitState@f4m_141bd4b10@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?NiExtraData_ctor@f4m_141bd4b10@@YAXPEAUNiStringsExtraData@1@@Z": "??0NiExtraData@@QEAA@XZ",
+"?NiStringsExtraData_CopyMembers@f4m_141bd4b10@@YAXPEAUNiStringsExtraData@1@0PEAX@Z": "?CopyMembers@NiStringsExtraData@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
+"?NiStringsExtraData_CreateClone@NiStringsExtraData@f4m_141bd4b10@@QEAAPEAU12@PEAX@Z": "?CreateClone@NiStringsExtraData@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
+"?etMemContextS@f4m_141bd4b10@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+},
+"3": {
 "??_7NiStringsExtraData@f4m_141bd52e0@@6B@": "??_7NiStringsExtraData@@6B@",
 "?DAT_142e1aa38@f4m_141bd4f40@@3PAPEAXA": "??_7NiStringsExtraData@@6B@",
 "?DAT_142e1aa38@f4m_141bd5000@@3PAPEAXA": "??_7NiStringsExtraData@@6B@",
@@ -9,7 +20,6 @@
 "?DAT_1438cc980@f4m_141bd52e0@@3UMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_141bd4f40@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_1438cce00@f4m_141bd52e0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?GetRTTI@NiStringsExtraData@f4m_141bd5390@@UEBAPEBUNiRTTI@2@XZ": "?GetRTTI@NiStringsExtraData@@UEBAPEBVNiRTTI@@XZ",
 "?MemoryManager_Allocate@f4m_141bd4f40@@YAPEAXPEAUMemoryManager@1@_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?MemoryManager_Deallocate@f4m_141bd52e0@@YAXPEAUMemoryManager@1@PEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_141bd4f40@@YAXPEAUMemoryManager@1@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
@@ -47,23 +57,11 @@
 "?NiStringsExtraData_ctor@f4m_141bd5000@@YAPEAUObject@1@PEAU21@I_K@Z": "??0NiStringsExtraData@@QEAA@IPEBQEBD@Z",
 "?NiStringsExtraData_ctor_2@Object@f4m_141bd5250@@QEAAPEAU12@XZ": "??0NiStringsExtraData@@IEAA@XZ",
 "?NiStringsExtraData_dtor@NiStringsExtraData@f4m_141bd5280@@QEAAXXZ": "??1NiStringsExtraData@@UEAA@XZ",
-"?NiStringsExtraData_ms_RTTI@f4m_141bd5390@@3UNiRTTI@1@B": "?ms_RTTI@NiStringsExtraData@@2VNiRTTI@@B",
 "?NiStringsExtraData_ms_RTTI@f4m_142af0130@@3UTypeRegistration@1@A": "?ms_RTTI@NiStringsExtraData@@2VNiRTTI@@B",
 "?NiStringsExtraData_scalar_deleting_destructor@NiStringsExtraData@f4m_141bd52e0@@QEAAPEAV12@I@Z": "??_ENiStringsExtraData@@UEAAPEAXI@Z",
 "?Save@ObjectList141bd4dd0@f4m_141bd4dd0@@QEAAXPEAUSaveContext141bd4dd0@2@@Z": "?SaveBinary@NiStringsExtraData@@UEAAXAEAVNiStream@@@Z",
 "?SetArray@NiStringsExtraData@f4m_141bd5060@@QEAAXIPEAPEBD@Z": "?SetArray@NiStringsExtraData@@QEAAXIPEBQEBD@Z",
 "?etMemContextS@f4m_141bd4f40@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "?init_ms_RTTI@f4m_142af0130@@YAXXZ": "`dynamic initializer for 'NiStringsExtraData::ms_RTTI''"
-},
-"2": {
-"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?DAT_142e1aa38@f4m_141bd4b10@@3PEAXEA": "??_7NiStringsExtraData@@6B@",
-"?DAT_1438cc980@f4m_141bd4b10@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141bd4b10@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_UpdateInitState@f4m_141bd4b10@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?NiExtraData_ctor@f4m_141bd4b10@@YAXPEAUNiStringsExtraData@1@@Z": "??0NiExtraData@@QEAA@XZ",
-"?NiStringsExtraData_CopyMembers@f4m_141bd4b10@@YAXPEAUNiStringsExtraData@1@0PEAX@Z": "?CopyMembers@NiStringsExtraData@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
-"?NiStringsExtraData_CreateClone@NiStringsExtraData@f4m_141bd4b10@@QEAAPEAU12@PEAX@Z": "?CreateClone@NiStringsExtraData@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
-"?etMemContextS@f4m_141bd4b10@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 }
 }

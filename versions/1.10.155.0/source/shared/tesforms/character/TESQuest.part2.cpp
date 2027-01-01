@@ -5943,22 +5943,6 @@ void QueuedPromoteQuestTask::AddReference(uint32_t aiFormID, BGSLocation* apLoca
 }
 }   // namespace f4m_1405f1b00
 
-// @f4 0x1429d7440
-// `dynamic initializer for 'sInvalidTagString''   tesquest.cpp:177
-namespace f4m_1429d7450 {
-// src: PC_PDB_2019 0x1429d7450: sInvalidTagString. One definition, two functions: its dynamic initializer 0x1429d7450 and its atexit
-// destructor 0x142b6f1d0.
-SettingT<GameSettingCollection> sInvalidTagString("sInvalidTagString", "[...]");
-}   // namespace f4m_1429d7450
-
-// @f4 0x142b6f1c0
-// `dynamic atexit destructor for 'sInvalidTagString''
-namespace f4m_142b6f1d0 {
-// src: PC_PDB_2019 0x1429d7450: sInvalidTagString. One definition, two functions: its dynamic initializer 0x1429d7450 and its atexit
-// destructor 0x142b6f1d0.
-SettingT<GameSettingCollection> sInvalidTagString("sInvalidTagString", "[...]");
-}   // namespace f4m_142b6f1d0
-
 // @f4 0x142b6f200
 // `anonymous namespace'::`dynamic atexit destructor for 'sQuestFactory''
 namespace f4m_142b6f210 {

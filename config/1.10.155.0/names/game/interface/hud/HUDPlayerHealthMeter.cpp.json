@@ -1,5 +1,35 @@
 {
-"1": {
+"2": {
+"??0?$EventSource@UCurrentRadsPercentOfLethal@f4m_140a825a0@@@BSTGlobalEvent@f4m_140a825a0@@QEAA@PEAX@Z": "??0?$EventSource@UCurrentRadsPercentOfLethal@@@BSTGlobalEvent@@QEAA@PEAVKillSDMEventSource@1@@Z",
+"??0?$EventSource@V?$BSTValueRequestEvent@UCurrentRadsPercentOfLethal@f4m_140a82650@@@f4m_140a82650@@@BSTGlobalEvent@f4m_140a82650@@QEAA@PEAX@Z": "??0?$EventSource@V?$BSTValueRequestEvent@UCurrentRadsPercentOfLethal@@@@@BSTGlobalEvent@@QEAA@PEAVKillSDMEventSource@1@@Z",
+"??_7?$BSTEventSink@UKillSDMEvent@BSTGlobalEvent@f4m_140a825a0@@@f4m_140a825a0@@6B@": "??_7?$BSTEventSink@UKillSDMEvent@BSTGlobalEvent@@@@6B@",
+"??_7?$BSTEventSink@UKillSDMEvent@BSTGlobalEvent@f4m_140a82650@@@f4m_140a82650@@6B@": "??_7?$BSTEventSink@UKillSDMEvent@BSTGlobalEvent@@@@6B@",
+"??_7?$EventSource@UCurrentRadsPercentOfLethal@f4m_140a825a0@@@BSTGlobalEvent@f4m_140a825a0@@6B@": "??_7?$EventSource@UCurrentRadsPercentOfLethal@@@BSTGlobalEvent@@6B@",
+"??_7?$EventSource@V?$BSTValueRequestEvent@UCurrentRadsPercentOfLethal@f4m_140a82650@@@f4m_140a82650@@@BSTGlobalEvent@f4m_140a82650@@6B@": "??_7?$EventSource@V?$BSTValueRequestEvent@UCurrentRadsPercentOfLethal@@@@@BSTGlobalEvent@@6B@",
+"?BSTArrayBase_ctor@f4m_140a825a0@@YAXPEAUBSTArrayBase@@@Z": "??0BSTArrayBase@@QEAA@XZ",
+"?BSTArrayBase_ctor@f4m_140a82650@@YAXPEAUBSTArrayBase@@@Z": "??0BSTArrayBase@@QEAA@XZ",
+"?BSTArrayHeapAllocator_ctor@f4m_140a825a0@@YAXPEAVBSTArrayHeapAllocator@@@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ",
+"?BSTArrayHeapAllocator_ctor@f4m_140a82650@@YAXPEAVBSTArrayHeapAllocator@@@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ",
+"?BSTEventSource_RegisterSink@f4m_140a825a0@@YAXPEAX0@Z": "?RegisterSink@?$BSTEventSource@UKillSDMEvent@BSTGlobalEvent@@@@QEAAXPEAV?$BSTEventSink@UKillSDMEvent@BSTGlobalEvent@@@@@Z",
+"?BSTEventSource_RegisterSink@f4m_140a82650@@YAXPEAX0@Z": "?RegisterSink@?$BSTEventSource@UKillSDMEvent@BSTGlobalEvent@@@@QEAAXPEAV?$BSTEventSink@UKillSDMEvent@BSTGlobalEvent@@@@@Z",
+"?DAT_145a65610@f4m_140a82650@@3PEAV?$EventSource@V?$BSTValueRequestEvent@UCurrentRadsPercentOfLethal@f4m_140a82650@@@f4m_140a82650@@@BSTGlobalEvent@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EventSource@V?$BSTValueRequestEvent@UCurrentRadsPercentOfLethal@@@@@BSTGlobalEvent@@U?$BSTSingletonSDMOpStaticBuffer@V?$EventSource@V?$BSTValueRequestEvent@UCurrentRadsPercentOfLethal@@@@@BSTGlobalEvent@@@@@@@@CAAEAPEAV?$EventSource@V?$BSTValueRequestEvent@UCurrentRadsPercentOfLethal@@@@@BSTGlobalEvent@@XZ@4PEAV34@EA",
+"?DAT_145a65618@f4m_140a825a0@@3PEAV?$EventSource@UCurrentRadsPercentOfLethal@f4m_140a825a0@@@BSTGlobalEvent@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EventSource@UCurrentRadsPercentOfLethal@@@BSTGlobalEvent@@U?$BSTSingletonSDMOpStaticBuffer@V?$EventSource@UCurrentRadsPercentOfLethal@@@BSTGlobalEvent@@@@@@@@CAAEAPEAV?$EventSource@UCurrentRadsPercentOfLethal@@@BSTGlobalEvent@@XZ@4PEAV34@EA",
+"?SetMemberFloat@BSGFxObject@f4m_140a81ac0@@QEAAXPEBDM@Z": "?SetMemberFloat@BSGFxObject@@QEAAXPEBDM@Z",
+"?UpdateRadsBar@HUDPlayerHealthMeter@f4m_140a81ac0@@QEAAXXZ": "?UpdateRadsBar@HUDPlayerHealthMeter@@AEAAXXZ"
+},
+"3": {
+"?BSTSingletonImplicit_QInstance@f4m_140a81740@@YAPEAULevelSource@1@XZ": "?QInstance@?$BSTSingletonImplicit@VActorValue@@@@SAAEAVActorValue@@XZ",
+"?HUDMenuUtils_CalculatePercentRelativeToAdjustedMaximumValue@f4m_140a81740@@YAMPEAX@Z": "?CalculatePercentRelativeToAdjustedMaximumValue@HUDMenuUtils@@YAMAEBVActorValueInfo@@@Z",
+"?HUDMenuUtils_ShouldShowHealthBar@f4m_140a81740@@YA_NXZ": "?ShouldShowHealthBar@HUDMenuUtils@@YA_NXZ"
+},
+"4": {
+"?BSTEventSource_RegisterSink@?$BSTEventSource@UCurrentRadsPercentOfLethal@@@@QEAAXPEAV?$BSTEventSink@UCurrentRadsPercentOfLethal@@@@@Z": "?RegisterSink@?$BSTEventSource@UCurrentRadsPercentOfLethal@@@@QEAAXPEAV?$BSTEventSink@UCurrentRadsPercentOfLethal@@@@@Z",
+"?BSTGlobalEvent_EventSource_ctor@@YAPEAV?$EventSource@UCurrentRadsPercentOfLethal@@@BSTGlobalEvent@@PEAXPEAVKillSDMEventSource@2@@Z": "??0?$EventSource@UCurrentRadsPercentOfLethal@@@BSTGlobalEvent@@QEAA@PEAVKillSDMEventSource@1@@Z",
+"?g_1458cec18@@3PEAVBSTGlobalEvent@@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VBSTGlobalEvent@@U?$BSTSingletonSDMOpStaticBuffer@VBSTGlobalEvent@@@@@@@@CAAEAPEAVBSTGlobalEvent@@XZ@4PEAV3@EA",
+"?g_145a65618@@3PEAV?$EventSource@UCurrentRadsPercentOfLethal@@@BSTGlobalEvent@@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EventSource@UCurrentRadsPercentOfLethal@@@BSTGlobalEvent@@U?$BSTSingletonSDMOpStaticBuffer@V?$EventSource@UCurrentRadsPercentOfLethal@@@BSTGlobalEvent@@@@@@@@CAAEAPEAV?$EventSource@UCurrentRadsPercentOfLethal@@@BSTGlobalEvent@@XZ@4PEAV34@EA",
+"?g_145a65690@@3PA_KA": "?cBuffer@?1??QBuffer@?$BSTSingletonSDMOpStaticBuffer@V?$EventSource@UCurrentRadsPercentOfLethal@@@BSTGlobalEvent@@@@SAPEAXXZ@4PADA"
+},
+"5": {
 "??0?$BSTValueEventSink@UCurrentRadsPercentOfLethal@f4m_140a824e0@@@f4m_140a824e0@@QEAA@XZ": "??0?$BSTValueEventSink@UCurrentRadsPercentOfLethal@@@@QEAA@XZ",
 "??0HUDPlayerHealthMeter@f4m_140a81770@@QEAA@PEBUGFxValue@1@PEBD@Z": "??0HUDPlayerHealthMeter@@QEAA@AEBVValue@GFx@Scaleform@@PEBD@Z",
 "??0LockedLists140A82300@f4m_140a82300@@QEAA@XZ": "??0?$BSTEventSource@UCurrentRadsPercentOfLethal@@@@QEAA@XZ",
@@ -276,35 +306,5 @@
 "HUDMeterBase_dtor": "??1HUDMeterBase@@UEAA@XZ",
 "Value_ObjectInterface_ObjectRelease": "?ObjectRelease@ObjectInterface@Value@GFx@Scaleform@@QEAAXPEAV234@PEAX@Z",
 "nsHUDModes_QHealthMeterModesA": "?QHealthMeterModesA@nsHUDModes@@YAAEBUHUDModeInitParams@@XZ"
-},
-"2": {
-"??0?$EventSource@UCurrentRadsPercentOfLethal@f4m_140a825a0@@@BSTGlobalEvent@f4m_140a825a0@@QEAA@PEAX@Z": "??0?$EventSource@UCurrentRadsPercentOfLethal@@@BSTGlobalEvent@@QEAA@PEAVKillSDMEventSource@1@@Z",
-"??0?$EventSource@V?$BSTValueRequestEvent@UCurrentRadsPercentOfLethal@f4m_140a82650@@@f4m_140a82650@@@BSTGlobalEvent@f4m_140a82650@@QEAA@PEAX@Z": "??0?$EventSource@V?$BSTValueRequestEvent@UCurrentRadsPercentOfLethal@@@@@BSTGlobalEvent@@QEAA@PEAVKillSDMEventSource@1@@Z",
-"??_7?$BSTEventSink@UKillSDMEvent@BSTGlobalEvent@f4m_140a825a0@@@f4m_140a825a0@@6B@": "??_7?$BSTEventSink@UKillSDMEvent@BSTGlobalEvent@@@@6B@",
-"??_7?$BSTEventSink@UKillSDMEvent@BSTGlobalEvent@f4m_140a82650@@@f4m_140a82650@@6B@": "??_7?$BSTEventSink@UKillSDMEvent@BSTGlobalEvent@@@@6B@",
-"??_7?$EventSource@UCurrentRadsPercentOfLethal@f4m_140a825a0@@@BSTGlobalEvent@f4m_140a825a0@@6B@": "??_7?$EventSource@UCurrentRadsPercentOfLethal@@@BSTGlobalEvent@@6B@",
-"??_7?$EventSource@V?$BSTValueRequestEvent@UCurrentRadsPercentOfLethal@f4m_140a82650@@@f4m_140a82650@@@BSTGlobalEvent@f4m_140a82650@@6B@": "??_7?$EventSource@V?$BSTValueRequestEvent@UCurrentRadsPercentOfLethal@@@@@BSTGlobalEvent@@6B@",
-"?BSTArrayBase_ctor@f4m_140a825a0@@YAXPEAUBSTArrayBase@@@Z": "??0BSTArrayBase@@QEAA@XZ",
-"?BSTArrayBase_ctor@f4m_140a82650@@YAXPEAUBSTArrayBase@@@Z": "??0BSTArrayBase@@QEAA@XZ",
-"?BSTArrayHeapAllocator_ctor@f4m_140a825a0@@YAXPEAVBSTArrayHeapAllocator@@@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ",
-"?BSTArrayHeapAllocator_ctor@f4m_140a82650@@YAXPEAVBSTArrayHeapAllocator@@@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ",
-"?BSTEventSource_RegisterSink@f4m_140a825a0@@YAXPEAX0@Z": "?RegisterSink@?$BSTEventSource@UKillSDMEvent@BSTGlobalEvent@@@@QEAAXPEAV?$BSTEventSink@UKillSDMEvent@BSTGlobalEvent@@@@@Z",
-"?BSTEventSource_RegisterSink@f4m_140a82650@@YAXPEAX0@Z": "?RegisterSink@?$BSTEventSource@UKillSDMEvent@BSTGlobalEvent@@@@QEAAXPEAV?$BSTEventSink@UKillSDMEvent@BSTGlobalEvent@@@@@Z",
-"?DAT_145a65610@f4m_140a82650@@3PEAV?$EventSource@V?$BSTValueRequestEvent@UCurrentRadsPercentOfLethal@f4m_140a82650@@@f4m_140a82650@@@BSTGlobalEvent@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EventSource@V?$BSTValueRequestEvent@UCurrentRadsPercentOfLethal@@@@@BSTGlobalEvent@@U?$BSTSingletonSDMOpStaticBuffer@V?$EventSource@V?$BSTValueRequestEvent@UCurrentRadsPercentOfLethal@@@@@BSTGlobalEvent@@@@@@@@CAAEAPEAV?$EventSource@V?$BSTValueRequestEvent@UCurrentRadsPercentOfLethal@@@@@BSTGlobalEvent@@XZ@4PEAV34@EA",
-"?DAT_145a65618@f4m_140a825a0@@3PEAV?$EventSource@UCurrentRadsPercentOfLethal@f4m_140a825a0@@@BSTGlobalEvent@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EventSource@UCurrentRadsPercentOfLethal@@@BSTGlobalEvent@@U?$BSTSingletonSDMOpStaticBuffer@V?$EventSource@UCurrentRadsPercentOfLethal@@@BSTGlobalEvent@@@@@@@@CAAEAPEAV?$EventSource@UCurrentRadsPercentOfLethal@@@BSTGlobalEvent@@XZ@4PEAV34@EA",
-"?SetMemberFloat@BSGFxObject@f4m_140a81ac0@@QEAAXPEBDM@Z": "?SetMemberFloat@BSGFxObject@@QEAAXPEBDM@Z",
-"?UpdateRadsBar@HUDPlayerHealthMeter@f4m_140a81ac0@@QEAAXXZ": "?UpdateRadsBar@HUDPlayerHealthMeter@@AEAAXXZ"
-},
-"3": {
-"?BSTSingletonImplicit_QInstance@f4m_140a81740@@YAPEAULevelSource@1@XZ": "?QInstance@?$BSTSingletonImplicit@VActorValue@@@@SAAEAVActorValue@@XZ",
-"?HUDMenuUtils_CalculatePercentRelativeToAdjustedMaximumValue@f4m_140a81740@@YAMPEAX@Z": "?CalculatePercentRelativeToAdjustedMaximumValue@HUDMenuUtils@@YAMAEBVActorValueInfo@@@Z",
-"?HUDMenuUtils_ShouldShowHealthBar@f4m_140a81740@@YA_NXZ": "?ShouldShowHealthBar@HUDMenuUtils@@YA_NXZ"
-},
-"4": {
-"?BSTEventSource_RegisterSink@?$BSTEventSource@UCurrentRadsPercentOfLethal@@@@QEAAXPEAV?$BSTEventSink@UCurrentRadsPercentOfLethal@@@@@Z": "?RegisterSink@?$BSTEventSource@UCurrentRadsPercentOfLethal@@@@QEAAXPEAV?$BSTEventSink@UCurrentRadsPercentOfLethal@@@@@Z",
-"?BSTGlobalEvent_EventSource_ctor@@YAPEAV?$EventSource@UCurrentRadsPercentOfLethal@@@BSTGlobalEvent@@PEAXPEAVKillSDMEventSource@2@@Z": "??0?$EventSource@UCurrentRadsPercentOfLethal@@@BSTGlobalEvent@@QEAA@PEAVKillSDMEventSource@1@@Z",
-"?g_1458cec18@@3PEAVBSTGlobalEvent@@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VBSTGlobalEvent@@U?$BSTSingletonSDMOpStaticBuffer@VBSTGlobalEvent@@@@@@@@CAAEAPEAVBSTGlobalEvent@@XZ@4PEAV3@EA",
-"?g_145a65618@@3PEAV?$EventSource@UCurrentRadsPercentOfLethal@@@BSTGlobalEvent@@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EventSource@UCurrentRadsPercentOfLethal@@@BSTGlobalEvent@@U?$BSTSingletonSDMOpStaticBuffer@V?$EventSource@UCurrentRadsPercentOfLethal@@@BSTGlobalEvent@@@@@@@@CAAEAPEAV?$EventSource@UCurrentRadsPercentOfLethal@@@BSTGlobalEvent@@XZ@4PEAV34@EA",
-"?g_145a65690@@3PA_KA": "?cBuffer@?1??QBuffer@?$BSTSingletonSDMOpStaticBuffer@V?$EventSource@UCurrentRadsPercentOfLethal@@@BSTGlobalEvent@@@@SAPEAXXZ@4PADA"
 }
 }

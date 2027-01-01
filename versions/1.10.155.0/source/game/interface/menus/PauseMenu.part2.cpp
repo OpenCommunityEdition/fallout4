@@ -1679,27 +1679,3 @@ IMenu* TMenuFactory<PauseMenu, &g_pPauseMenuName>::CreateMenu(UIMessage& message
     return 0;
 }
 }   // namespace f4m_140b819c0
-
-// @f4 0x142a86a10
-// `dynamic initializer for 'bSaveGameOnQuitToMainMenu''   pausemenu.cpp:79
-namespace f4m_142a86a20 {
-// src: PC_PDB_2019 0x142a86a20: bSaveGameOnQuitToMainMenu. One definition, two functions: its dynamic initializer 0x142a86a20 and its atexit
-// destructor 0x142bce4b0.
-SettingT<INISettingCollection> bSaveGameOnQuitToMainMenu("bSaveGameOnQuitToMainMenu:General", true);
-}   // namespace f4m_142a86a20
-
-// @f4 0x142bce4a0
-// `dynamic atexit destructor for 'bSaveGameOnQuitToMainMenu''
-namespace f4m_142bce4b0 {
-// src: PC_PDB_2019 0x142a86a20: bSaveGameOnQuitToMainMenu. One definition, two functions: its dynamic initializer 0x142a86a20 and its atexit
-// destructor 0x142bce4b0.
-SettingT<INISettingCollection> bSaveGameOnQuitToMainMenu("bSaveGameOnQuitToMainMenu:General", true);
-}   // namespace f4m_142bce4b0
-
-// @f4 0x142bce4e0
-// `dynamic atexit destructor for 'fLoadGameFadeSecs''
-namespace f4m_142bce4f0 {
-// src: PC_PDB_2019 0x142a86aa0: fLoadGameFadeSecs. One definition, two functions: its dynamic initializer 0x142a86aa0 and its atexit
-// destructor 0x142bce4f0.
-SettingT<INISettingCollection> fLoadGameFadeSecs("fLoadGameFadeSecs:General", 1.0f);
-}   // namespace f4m_142bce4f0

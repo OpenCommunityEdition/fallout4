@@ -1,11 +1,4 @@
 {
-"1": {
-"?BSPathingAvoidNode_Write@f4m_142562240@@YAXPEAUBSPathingAvoidNode@1@PEAUBSPathingStreamWrite@1@@Z": "?Write@BSPathingAvoidNode@@QEBAXAEAVBSPathingStreamWrite@@@Z",
-"?BSPathingRestrictions_Write@f4m_142562240@@YAXPEAUBSPathingRestrictions@1@PEAUBSPathingStreamWrite@1@@Z": "?Write@BSPathingRestrictions@@QEBAXAEAVBSPathingStreamWrite@@@Z",
-"?BSPathingSearchAreaRestrictions_Write@f4m_142562240@@YAXPEAUBSPathingSearchAreaRestrictions@1@PEAUBSPathingStreamWrite@1@@Z": "?Write@BSPathingSearchAreaRestrictions@@QEBAXAEAVBSPathingStreamWrite@@@Z",
-"?BSTArrayRefCounted_DecRefCount@f4m_1425623e0@@YAXPEAUCounted_1425623e0@1@@Z": "?DecRefCount@?$BSTArrayRefCounted@VBSPathingAvoidNode@@VBSTArrayHeapAllocator@@@@QEAAXXZ",
-"?NiPointer_op_assign@f4m_1425623e0@@YAPEAPEAUCounted_1425623e0@1@PEAPEAU21@PEAU21@@Z": "??4?$NiPointer@VBSPathingAvoidNodeArray@@@@QEAAAEAV0@PEAVBSPathingAvoidNodeArray@@@Z"
-},
 "2": {
 "?Allocate@MemoryManager@f4m_1425622d0@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?BSTArrayBase_ctor@f4m_1425622d0@@YAXPEAX@Z": "??0BSTArrayBase@@QEAA@XZ",
@@ -18,5 +11,12 @@
 "?Read@BSPathingSearchAreaRestrictions@f4m_1425622d0@@QEAAXAEAVBSPathingStreamRead@2@@Z": "?Read@BSPathingSearchAreaRestrictions@@QEAAXAEAVBSPathingStreamRead@@@Z",
 "?SetSize@BSPathingAvoidNodeArray@f4m_1425622d0@@QEAA_NI@Z": "?SetSize@?$BSTArray@VBSPathingAvoidNode@@VBSTArrayHeapAllocator@@@@QEAA_NI@Z",
 "?UpdateInitState@MemoryManager@f4m_1425622d0@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
+},
+"3": {
+"?BSPathingAvoidNode_Write@f4m_142562240@@YAXPEAUBSPathingAvoidNode@1@PEAUBSPathingStreamWrite@1@@Z": "?Write@BSPathingAvoidNode@@QEBAXAEAVBSPathingStreamWrite@@@Z",
+"?BSPathingRestrictions_Write@f4m_142562240@@YAXPEAUBSPathingRestrictions@1@PEAUBSPathingStreamWrite@1@@Z": "?Write@BSPathingRestrictions@@QEBAXAEAVBSPathingStreamWrite@@@Z",
+"?BSPathingSearchAreaRestrictions_Write@f4m_142562240@@YAXPEAUBSPathingSearchAreaRestrictions@1@PEAUBSPathingStreamWrite@1@@Z": "?Write@BSPathingSearchAreaRestrictions@@QEBAXAEAVBSPathingStreamWrite@@@Z",
+"?BSTArrayRefCounted_DecRefCount@f4m_1425623e0@@YAXPEAUCounted_1425623e0@1@@Z": "?DecRefCount@?$BSTArrayRefCounted@VBSPathingAvoidNode@@VBSTArrayHeapAllocator@@@@QEAAXXZ",
+"?NiPointer_op_assign@f4m_1425623e0@@YAPEAPEAUCounted_1425623e0@1@PEAPEAU21@PEAU21@@Z": "??4?$NiPointer@VBSPathingAvoidNodeArray@@@@QEAAAEAV0@PEAVBSPathingAvoidNodeArray@@@Z"
 }
 }

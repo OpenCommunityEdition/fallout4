@@ -1261,35 +1261,3 @@ IMenu* TMenuFactory<PromptMenu, &g_pPromptMenuName>::CreateMenu(UIMessage& messa
     return 0;
 }
 }   // namespace f4m_140ba9db0
-
-// @f4 0x142a8a170
-// `dynamic initializer for 'fPrompt_DurationSecs''   promptmenu.cpp:26
-namespace f4m_142a8a180 {
-// src: PC_PDB_2019 0x142a8a180: fPrompt_DurationSecs. One definition, two functions: its dynamic initializer 0x142a8a180 and its atexit
-// destructor 0x142bcfc40.
-SettingT<INISettingCollection> fPrompt_DurationSecs("fPrompt_DurationSecs:Interface", 20.0f);
-}   // namespace f4m_142a8a180
-
-// @f4 0x142a8a1e0
-// `dynamic initializer for 'fPrompt_HoldDownSecs''   promptmenu.cpp:25
-namespace f4m_142a8a1f0 {
-// src: PC_PDB_2019 0x142a8a1f0: fPrompt_HoldDownSecs. One definition, two functions: its dynamic initializer 0x142a8a1f0 and its atexit
-// destructor 0x142bcfc80.
-SettingT<INISettingCollection> fPrompt_HoldDownSecs("fPrompt_HoldDownSecs:Interface", 0.3f);
-}   // namespace f4m_142a8a1f0
-
-// @f4 0x142bcfc30
-// `dynamic atexit destructor for 'fPrompt_DurationSecs''
-namespace f4m_142bcfc40 {
-// src: PC_PDB_2019 0x142a8a180: fPrompt_DurationSecs. One definition, two functions: its dynamic initializer 0x142a8a180 and its atexit
-// destructor 0x142bcfc40.
-SettingT<INISettingCollection> fPrompt_DurationSecs("fPrompt_DurationSecs:Interface", 20.0f);
-}   // namespace f4m_142bcfc40
-
-// @f4 0x142bcfc70
-// `dynamic atexit destructor for 'fPrompt_HoldDownSecs''
-namespace f4m_142bcfc80 {
-// src: PC_PDB_2019 0x142a8a1f0: fPrompt_HoldDownSecs. One definition, two functions: its dynamic initializer 0x142a8a1f0 and its atexit
-// destructor 0x142bcfc80.
-SettingT<INISettingCollection> fPrompt_HoldDownSecs("fPrompt_HoldDownSecs:Interface", 0.3f);
-}   // namespace f4m_142bcfc80

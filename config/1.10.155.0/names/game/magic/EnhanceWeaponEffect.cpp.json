@@ -1,5 +1,16 @@
 {
-"1": {
+"2": {
+"??0DualValueModifierEffect@f4m_140d23cd0@@QEAA@PEAVActor@1@PEAVMagicItem@1@PEAVEffectItem@1@@Z": "??0DualValueModifierEffect@@QEAA@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z",
+"??_7EnhanceWeaponEffect@f4m_140d23cd0@@6B?$BSTEventSink@UActorInventoryEvent@f4m_140d23cd0@@@1@@": "??_7EnhanceWeaponEffect@@6B?$BSTEventSink@UActorInventoryEvent@@@@@",
+"??_7EnhanceWeaponEffect@f4m_140d23cd0@@6BDualValueModifierEffect@1@@": "??_7EnhanceWeaponEffect@@6BDualValueModifierEffect@@@",
+"?DAT_1438cc980@f4m_140d23cd0@@3UHeap@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_140d23cd0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?Instantiate@EnhanceWeaponEffect@f4m_140d23cd0@@SAPEAVActiveEffect@2@PEAVActor@2@PEAVMagicItem@2@PEAVEffectItem@2@@Z": "?Instantiate@EnhanceWeaponEffect@@SAPEAVActiveEffect@@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z",
+"?MemoryManager_Allocate@Heap@f4m_140d23cd0@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?MemoryManager_UpdateInitState@Heap@f4m_140d23cd0@@QEAAXPEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?etMemContextS@f4m_140d23cd0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+},
+"3": {
 "??_7?$BSTEventSink@UActorInventoryEvent@f4m_140d23880@@@f4m_140d23880@@6B@": "??_7?$BSTEventSink@UActorInventoryEvent@@@@6B@",
 "?AIProcess_ForEachEquippedItem@f4m_140d233f0@@YAIPEAXUFlagValue@1@0@Z": "??$ForEachEquippedItem@V<lambda_46c95da931c95f837b881d834a372dc9>@@@AIProcess@@QEBA?AW4ForEachResult@BSContainer@@EAEBV<lambda_46c95da931c95f837b881d834a372dc9>@@@Z",
 "?AIProcess_ForEachEquippedItem_2@f4m_140d23300@@YA?AW4ForEachResult_140d23300@BSContainer@1@PEAUAIProcess_140d23300@1@EAEBULambda_46c95da931c95f837b881d834a372dc9_140d23300@1@@Z": "??$ForEachEquippedItem@V<lambda_24ea6ca675f1b74eb662e35cc0ab39ee>@@@AIProcess@@QEBA?AW4ForEachResult@BSContainer@@EAEBV<lambda_24ea6ca675f1b74eb662e35cc0ab39ee>@@@Z",
@@ -256,16 +267,5 @@
 "lambda_76cad91b_op_call": "<lambda_76cad91b02cd94bdcb604ac7f6bb98ce>::operator()",
 "lambda_83504d80_op_call": "<lambda_83504d803cd5e6855b7984860ab5a0a9>::operator()",
 "lambda_af7db0ed_op_call": "<lambda_af7db0ed79c4f859b9c78259fbe55e53>::operator()"
-},
-"2": {
-"??0DualValueModifierEffect@f4m_140d23cd0@@QEAA@PEAVActor@1@PEAVMagicItem@1@PEAVEffectItem@1@@Z": "??0DualValueModifierEffect@@QEAA@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z",
-"??_7EnhanceWeaponEffect@f4m_140d23cd0@@6B?$BSTEventSink@UActorInventoryEvent@f4m_140d23cd0@@@1@@": "??_7EnhanceWeaponEffect@@6B?$BSTEventSink@UActorInventoryEvent@@@@@",
-"??_7EnhanceWeaponEffect@f4m_140d23cd0@@6BDualValueModifierEffect@1@@": "??_7EnhanceWeaponEffect@@6BDualValueModifierEffect@@@",
-"?DAT_1438cc980@f4m_140d23cd0@@3UHeap@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_140d23cd0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?Instantiate@EnhanceWeaponEffect@f4m_140d23cd0@@SAPEAVActiveEffect@2@PEAVActor@2@PEAVMagicItem@2@PEAVEffectItem@2@@Z": "?Instantiate@EnhanceWeaponEffect@@SAPEAVActiveEffect@@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z",
-"?MemoryManager_Allocate@Heap@f4m_140d23cd0@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?MemoryManager_UpdateInitState@Heap@f4m_140d23cd0@@QEAAXPEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?etMemContextS@f4m_140d23cd0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 }
 }

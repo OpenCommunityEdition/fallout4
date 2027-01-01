@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?BSPathingLocation_Read@f4m_1425620e0@@YAXPEAX0@Z": "?Read@BSPathingLocation@@QEAAXAEAVBSPathingStreamRead@@@Z",
 "?BSPathingLocation_Write@f4m_1425620a0@@YAXPEAX0@Z": "?Write@BSPathingLocation@@QEBAXAEAVBSPathingStreamWrite@@@Z",
 "?BSPathingStart_Read@f4m_1425620e0@@YAXPEADPEAUTarget_1425620e0@1@@Z": "?Read@BSPathingStart@@QEAAXAEAVBSPathingStreamRead@@@Z",

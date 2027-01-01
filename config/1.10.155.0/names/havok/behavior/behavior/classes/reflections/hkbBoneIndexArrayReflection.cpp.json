@@ -1,5 +1,11 @@
 {
-"1": {
+"2": {
+"??1hkbBindable@f4m_141de08c0@@UEAA@XZ": "??1hkbBindable@@UEAA@XZ",
+"?hkContainerHeapAllocator_s_alloc@f4m_141de08c0@@3VAllocator@hkContainerHeapAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_141de08c0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkbBoneIndexArray_scalar_deleting_destructor@hkbBoneIndexArray@f4m_141de08c0@@QEAAPEAXI@Z": "??_EhkbBoneIndexArray@@UEAAPEAXI@Z"
+},
+"3": {
 "?DAT_142e49748@f4m_141de0790@@3PAEA": "??_7hkbBoneIndexArray@@6B@",
 "?DAT_142e49748@f4m_141de07d0@@3PAEA": "??_7hkbBoneIndexArray@@6B@",
 "?DAT_142e49748@f4m_141de07e0@@3PAEA": "??_7hkbBoneIndexArray@@6B@",
@@ -27,11 +33,5 @@
 "?hkbBoneIndexArray_op_delete@f4m_141de0870@@YAXPEAUGameObject@1@_K@Z": "??3hkbBoneIndexArray@@SAXPEAX_K@Z",
 "?init_hkbBoneIndexArrayClass@f4m_142afa050@@YAXXZ": "`dynamic initializer for 'hkbBoneIndexArrayClass''",
 "?init_hkbBoneIndexArrayTypeInfo@f4m_142afa0c0@@YAXXZ": "`dynamic initializer for 'hkbBoneIndexArrayTypeInfo''"
-},
-"2": {
-"??1hkbBindable@f4m_141de08c0@@UEAA@XZ": "??1hkbBindable@@UEAA@XZ",
-"?hkContainerHeapAllocator_s_alloc@f4m_141de08c0@@3VAllocator@hkContainerHeapAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141de08c0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkbBoneIndexArray_scalar_deleting_destructor@hkbBoneIndexArray@f4m_141de08c0@@QEAAPEAXI@Z": "??_EhkbBoneIndexArray@@UEAAPEAXI@Z"
 }
 }

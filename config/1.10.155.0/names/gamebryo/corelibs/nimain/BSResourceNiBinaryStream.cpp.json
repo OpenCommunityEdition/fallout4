@@ -1,5 +1,22 @@
 {
-"1": {
+"2": {
+"??0BSResourceNiBinaryStream@f4m_141b93840@@QEAA@AEBV?$BSTSmartPointer@VStream@BSResource@f4m_141b93840@@UBSTSmartPointerIntrusiveRefCount@3@@1@_N1@Z": "??0BSResourceNiBinaryStream@@QEAA@AEBV?$BSTSmartPointer@VStream@BSResource@@UBSTSmartPointerIntrusiveRefCount@@@@_N1@Z",
+"??0NiBinaryStream@f4m_141b93840@@QEAA@XZ": "??0NiBinaryStream@@QEAA@XZ",
+"??1BSResourceNiBinaryStream@f4m_141b93a00@@UEAA@XZ": "??1BSResourceNiBinaryStream@@UEAA@XZ",
+"??1NiBinaryStream@f4m_141b93a00@@UEAA@XZ": "??1NiBinaryStream@@UEAA@XZ",
+"??_7BSResourceNiBinaryStream@f4m_141b93840@@6B@": "??_7BSResourceNiBinaryStream@@6B@",
+"??_7BSResourceNiBinaryStream@f4m_141b93a00@@6B@": "??_7BSResourceNiBinaryStream@@6B@",
+"?Allocate@ReadBuffer@BSResource@f4m_141b93840@@YAPEAX_K@Z": "?Allocate@ReadBuffer@BSResource@@YAPEAX_K@Z",
+"?Contains@ReadBuffer@BSResource@f4m_141b93a00@@YA_NPEAX@Z": "?Contains@ReadBuffer@BSResource@@YA_NPEAX@Z",
+"?Deallocate@MemoryManager@f4m_141b93a00@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?Deallocate@ReadBuffer@BSResource@f4m_141b93a00@@YAXPEAX@Z": "?Deallocate@ReadBuffer@BSResource@@YAXPEAX@Z",
+"?UpdateInitState@MemoryManager@f4m_141b93a00@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
+"?ourMalloc@f4m_141b93840@@YAPEAX_K@Z": "?ourMalloc@@YAPEAX_K@Z",
+"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA"
+},
+"3": {
 "?BSResourceNiBinaryStream_BufferType_scalar_deleting_destructor@Buffer_141b93f80@f4m_141b93f80@@QEAAPEAXI@Z": "??_GBufferType@BSResourceNiBinaryStream@@QEAAPEAXI@Z",
 "?BSResourceNiBinaryStream_DoRead@BSResourceNiBinaryStream_141b93d00@f4m_141b93d00@@UEAAXPEAX_K@Z": "?DoRead@BSResourceNiBinaryStream@@EEAA_KPEAX_K@Z",
 "?BSResourceNiBinaryStream_GetBufferInfo@BSResourceNiBinaryStream_141b93ba0@f4m_141b93ba0@@UEAAXAEAUBufferInfo_141b93ba0@2@@Z": "?GetBufferInfo@BSResourceNiBinaryStream@@UEAAXAEAUBufferInfo@NiBinaryStream@@@Z",
@@ -36,22 +53,5 @@
 "BSResourceNiBinaryStream_BufferType_dtor": "??1BufferType@BSResourceNiBinaryStream@@QEAA@XZ",
 "BSResourceNiBinaryStream_GetLine": "?GetLine@BSResourceNiBinaryStream@@QEAAIPEADIH@Z",
 "BSResource_StreamBuffer_WriteAt": "?WriteAt@?$StreamBuffer@USBTraits@BSResourceNiBinaryStreamPrivate@@@BSResource@@QEAA?AW4ErrorCode@2@PEBX_K1AEA_K@Z"
-},
-"2": {
-"??0BSResourceNiBinaryStream@f4m_141b93840@@QEAA@AEBV?$BSTSmartPointer@VStream@BSResource@f4m_141b93840@@UBSTSmartPointerIntrusiveRefCount@3@@1@_N1@Z": "??0BSResourceNiBinaryStream@@QEAA@AEBV?$BSTSmartPointer@VStream@BSResource@@UBSTSmartPointerIntrusiveRefCount@@@@_N1@Z",
-"??0NiBinaryStream@f4m_141b93840@@QEAA@XZ": "??0NiBinaryStream@@QEAA@XZ",
-"??1BSResourceNiBinaryStream@f4m_141b93a00@@UEAA@XZ": "??1BSResourceNiBinaryStream@@UEAA@XZ",
-"??1NiBinaryStream@f4m_141b93a00@@UEAA@XZ": "??1NiBinaryStream@@UEAA@XZ",
-"??_7BSResourceNiBinaryStream@f4m_141b93840@@6B@": "??_7BSResourceNiBinaryStream@@6B@",
-"??_7BSResourceNiBinaryStream@f4m_141b93a00@@6B@": "??_7BSResourceNiBinaryStream@@6B@",
-"?Allocate@ReadBuffer@BSResource@f4m_141b93840@@YAPEAX_K@Z": "?Allocate@ReadBuffer@BSResource@@YAPEAX_K@Z",
-"?Contains@ReadBuffer@BSResource@f4m_141b93a00@@YA_NPEAX@Z": "?Contains@ReadBuffer@BSResource@@YA_NPEAX@Z",
-"?Deallocate@MemoryManager@f4m_141b93a00@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?Deallocate@ReadBuffer@BSResource@f4m_141b93a00@@YAXPEAX@Z": "?Deallocate@ReadBuffer@BSResource@@YAXPEAX@Z",
-"?UpdateInitState@MemoryManager@f4m_141b93a00@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?ourMalloc@f4m_141b93840@@YAPEAX_K@Z": "?ourMalloc@@YAPEAX_K@Z",
-"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA"
 }
 }

@@ -1,5 +1,15 @@
 {
-"1": {
+"3": {
+"??0NiParticles@f4m_141bd41f0@@IEAA@XZ": "??0NiParticles@@IEAA@XZ",
+"??_7NiParticleMeshes@f4m_141bd41f0@@6B@": "??_7NiParticleMeshes@@6B@",
+"?CreateObject@NiParticleMeshes@f4m_141bd41f0@@SAPEAVNiObject@@XZ": "?CreateObject@NiParticleMeshes@@SAPEAVNiObject@@XZ",
+"?DAT_1438cc980@f4m_141bd41f0@@3VMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_141bd41f0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?MemoryManager_Allocate@MemoryManager@f4m_141bd41f0@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?MemoryManager_UpdateInitState@MemoryManager@f4m_141bd41f0@@SAXPEAV12@PEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?etMemContextS@f4m_141bd41f0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+},
+"4": {
 "??0NiParticles@f4m_141bd40b0@@IEAA@XZ": "??0NiParticles@@IEAA@XZ",
 "??_7NiParticleMeshes@f4m_141bd40b0@@6B@": "??_7NiParticleMeshes@@6B@",
 "?Allocate@MemoryManager@f4m_141bd40b0@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
@@ -12,7 +22,6 @@
 "?DAT_1438cc980@f4m_141bd4560@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_141bd40b0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_1438cce00@f4m_141bd4560@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?GetRTTI@NiParticleMeshes@f4m_141bd45d0@@UEBAPEBUNiRTTI@2@XZ": "?GetRTTI@NiParticleMeshes@@UEBAPEBVNiRTTI@@XZ",
 "?MemoryManager_Deallocate@f4m_141bd4560@@YAXPEAX0E@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_141bd4560@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiParticleMeshes_IsEqual@f4m_141bd41e0@@YAXXZ": "?IsEqual@NiParticleMeshes@@UEAA_NPEAVNiObject@@@Z",
@@ -25,7 +34,6 @@
 "?NiParticleMeshes_UpdateDownwardPass@f4m_141bd42f0@@YAXPEAX0@Z": "?UpdateDownwardPass@NiParticleMeshes@@UEAAXAEAVNiUpdateData@@I@Z",
 "?NiParticleMeshes_UpdateRigidDownwardPass@f4m_141bd4330@@YAXPEAXPEBI@Z": "?UpdateRigidDownwardPass@NiParticleMeshes@@UEAAXAEAVNiUpdateData@@I@Z",
 "?NiParticleMeshes_UpdateSelectedDownwardPass@f4m_141bd4310@@YAXPEAUMesh@1@AEBI@Z": "?UpdateSelectedDownwardPass@NiParticleMeshes@@UEAAXAEAVNiUpdateData@@I@Z",
-"?NiParticleMeshes_ms_RTTI@f4m_141bd45d0@@3UNiRTTI@1@B": "?ms_RTTI@NiParticleMeshes@@2VNiRTTI@@B",
 "?NiParticleMeshes_ms_RTTI@f4m_142af0050@@3UTypeRegistration@1@A": "?ms_RTTI@NiParticleMeshes@@2VNiRTTI@@B",
 "?NiParticleMeshes_scalar_deleting_destructor@f4m_141bd4560@@YAPEAXPEAXH@Z": "??_ENiParticleMeshes@@UEAAPEAXI@Z",
 "?NiParticles_IsEqual@f4m_141bd41e0@@YAXXZ": "?IsEqual@NiParticles@@UEAA_NPEAVNiObject@@@Z",
@@ -35,7 +43,6 @@
 "?NiParticles_SaveBinary@f4m_141bd41d0@@YAXXZ": "?SaveBinary@NiParticles@@UEAAXAEAVNiStream@@@Z",
 "?NiParticles_dtor@f4m_141bd4560@@YAXPEAXH@Z": "??1NiParticles@@UEAA@XZ",
 "?NiParticles_ms_RTTI@f4m_142af0050@@3UTypeInfo@1@A": "?ms_RTTI@NiParticles@@2VNiRTTI@@B",
-"?NiPointer_getPtr@f4m_141bd45e0@@YA_JPEB_J@Z": "?getPtr@?$NiPointer@VNiParticlesData@@@@QEBAPEAVNiParticlesData@@XZ",
 "?NiRTTI_ctor@f4m_142af0050@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
 "?UpdateInitState@MemoryManager@f4m_141bd40b0@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?UpdateParticles@NiParticleMeshesData@f4m_141bd4350@@QEAAXXZ": "?UpdateParticles@NiParticleMeshesData@@QEAAXXZ",
@@ -49,24 +56,5 @@
 "NiParticleMeshes_ctor_2": "??0NiParticleMeshes@@IEAA@XZ",
 "NiParticles_ctor": "??0NiParticles@@QEAA@PEAVNiParticlesData@@@Z",
 "NiParticles_ctor_2": "??0NiParticles@@IEAA@XZ"
-},
-"2": {
-"?init_ISQRT_ADDITIVE_CONSTANT@f4m_142af0070@@YAXXZ": "`dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''",
-"?init_ISQRT_FACTOR@f4m_142af0090@@YAXXZ": "`dynamic initializer for 'ISQRT_FACTOR''",
-"DAT_142c5d278": "__real@bf000000",
-"DAT_142d055b0": "__real@3f758559",
-"DAT_142d055b4": "__real@3f800a31",
-"ISQRT_ADDITIVE_CONSTANT_f": "ISQRT_ADDITIVE_CONSTANT",
-"ISQRT_FACTOR_f": "ISQRT_FACTOR"
-},
-"3": {
-"??0NiParticles@f4m_141bd41f0@@IEAA@XZ": "??0NiParticles@@IEAA@XZ",
-"??_7NiParticleMeshes@f4m_141bd41f0@@6B@": "??_7NiParticleMeshes@@6B@",
-"?CreateObject@NiParticleMeshes@f4m_141bd41f0@@SAPEAVNiObject@@XZ": "?CreateObject@NiParticleMeshes@@SAPEAVNiObject@@XZ",
-"?DAT_1438cc980@f4m_141bd41f0@@3VMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141bd41f0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_Allocate@MemoryManager@f4m_141bd41f0@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?MemoryManager_UpdateInitState@MemoryManager@f4m_141bd41f0@@SAXPEAV12@PEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?etMemContextS@f4m_141bd41f0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 }
 }

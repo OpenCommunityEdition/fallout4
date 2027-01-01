@@ -1,5 +1,9 @@
 {
-"1": {
+"2": {
+"??0hkBufferedStreamWriter@f4m_141897170@@QEAA@PEAVhkStreamWriter@@H@Z": "??0hkBufferedStreamWriter@@QEAA@PEAVhkStreamWriter@@H@Z",
+"??_7hkBufferedStreamWriter@f4m_141897170@@6B@": "??_7hkBufferedStreamWriter@@6B@"
+},
+"3": {
 "??0hkBufferedStreamWriter@f4m_141897210@@QEAA@PEAXHVhkBool@1@@Z": "??0hkBufferedStreamWriter@@QEAA@PEAXHVhkBool@@@Z",
 "??1hkBufferedStreamWriter@f4m_141897270@@UEAA@XZ": "??1hkBufferedStreamWriter@@UEAA@XZ",
 "??_7hkBaseObject@f4m_141897270@@6B@": "??_7hkBaseObject@@6B@",
@@ -17,23 +21,16 @@
 "?hkBufferedStreamWriter_getClassType@f4m_1418976c0@@YAPEAXXZ": "?getClassType@hkBufferedStreamWriter@@UEBAPEBVhkClass@@XZ",
 "?hkBufferedStreamWriter_isBuffered@f4m_141897590@@YAPEAEPEBXPEAE@Z": "?isBuffered@hkBufferedStreamWriter@@UEBA?AVhkBool@@XZ",
 "?hkBufferedStreamWriter_isOk@f4m_1418973f0@@YAPEAEPEAUContainer_1418973f0@1@PEAE@Z": "?isOk@hkBufferedStreamWriter@@UEBA?AVhkBool@@XZ",
-"?hkBufferedStreamWriter_op_delete@f4m_141897610@@YAXPEAUGameObject@1@_K@Z": "??3hkBufferedStreamWriter@@SAXPEAX_K@Z",
 "?hkBufferedStreamWriter_seekTellSupported@f4m_141897450@@YAPEA_NPEAUHolder_141897450@1@PEA_N@Z": "?seekTellSupported@hkBufferedStreamWriter@@UEBA?AVhkBool@@XZ",
 "?hkBufferedStreamWriter_tell@f4m_141897550@@YAHPEAUOwner_141897550@1@@Z": "?tell@hkBufferedStreamWriter@@UEBAHXZ",
 "?hkBufferedStreamWriter_write@f4m_141897310@@YAHPEAUObject_141897310@1@PEBEH@Z": "?write@hkBufferedStreamWriter@@UEAAHPEBXH@Z",
 "?hkClass_ctor@f4m_142ae21d0@@YAXPEAXPEBDHI_JH2H2H22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkMemoryRouter_s_memoryRouter@f4m_141897270@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141897610@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkString_memCpy@f4m_141897310@@YAXPEAXPEBXI@Z": "?memCpy@hkString@@YAXPEAXPEBXH@Z",
 "?hkString_memSet@f4m_141897210@@YAXPEAXHH@Z": "?memSet@hkString@@YAXPEAXHH@Z",
 "?init_hkBufferedStreamWriterClass@f4m_142ae21d0@@YAXXZ": "`dynamic initializer for 'hkBufferedStreamWriterClass''",
 "?seek@hkBufferedStreamWriter@f4m_1418974a0@@UEAA?AUhkResult@2@HW4SeekWhence@hkStreamWriter@2@@Z": "?seek@hkBufferedStreamWriter@@UEAA?AUhkResult@@HW4SeekWhence@hkStreamWriter@@@Z",
-"?target_141897660@f4m_141897660@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkBufferedStreamWriter@@UEAAPEAXI@Z",
 "hkBufferedStreamWriter_dtor": "??1hkBufferedStreamWriter@@UEAA@XZ",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
-},
-"2": {
-"??0hkBufferedStreamWriter@f4m_141897170@@QEAA@PEAVhkStreamWriter@@H@Z": "??0hkBufferedStreamWriter@@QEAA@PEAVhkStreamWriter@@H@Z",
-"??_7hkBufferedStreamWriter@f4m_141897170@@6B@": "??_7hkBufferedStreamWriter@@6B@"
 }
 }

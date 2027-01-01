@@ -1,5 +1,23 @@
 {
-"1": {
+"2": {
+"??0BSFixedString@f4m_1401e1660@@QEAA@AEBV01@@Z": "??0BSFixedString@@QEAA@AEBV0@@Z",
+"??0BSFixedString@f4m_1401e1660@@QEAA@XZ": "??0BSFixedString@@QEAA@XZ",
+"??1BSFixedString@f4m_1401e1130@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
+"??1BSFixedString@f4m_1401e1660@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
+"??4BSFixedString@f4m_1401e1660@@QEAAAEAV01@AEBV01@@Z": "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z",
+"??4BSFixedString@f4m_1401e1660@@QEAAAEAV01@PEBD@Z": "??6BSFixedString@@QEAAAEAV0@PEBD@Z",
+"?AddStatPriv@f4m_1401e1660@@YA_NIAEBVBSFixedString@1@PEBDH_N2@Z": "?AddStatPriv@?A0x538faa77@@YA_NW4MISC_STAT_TYPE@MiscStatManager@@AEBVBSFixedString@@PEBDH_N3@Z",
+"?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
+"?DAT_142c496c8@f4m_1401e1660@@3PAPEBXA": "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+"?DAT_142c4a948@f4m_1401e1660@@3PAPEBXA": "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+"?DAT_1458de820@f4m_1401e1130@@3_NA": "?bMiscStatsInitialized@?A0x538faa77@@3_NA",
+"?DAT_1458de838@f4m_1401e1130@@3V?$BSTArray@UMiscStat@MiscStatManager@f4m_1401e1130@@VBSTArrayHeapAllocator@@@1@A": "?MiscStatsA@?A0x538faa77@@3V?$BSTArray@UMiscStat@?A0x538faa77@@VBSTArrayHeapAllocator@@@@A",
+"?DAT_1458de838@f4m_1401e1660@@3VUnknown1401e1660Array@1@A": "?MiscStatsA@?A0x538faa77@@3V?$BSTArray@UMiscStat@?A0x538faa77@@VBSTArrayHeapAllocator@@@@A",
+"?KillSDM@MiscStatManager@f4m_1401e1130@@YAXXZ": "?KillSDM@MiscStatManager@@YAXXZ",
+"?etMemContextS@f4m_1401e1130@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
+"?etMemContextS@f4m_1401e1660@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+},
+"3": {
 "??$ConstructItems@AEBUMiscStat@?A0x@f4m_1401e1a70@@@?$BSTArray@UMiscStat@?A0x@f4m_1401e1a70@@VBSTArrayHeapAllocator@@@f4m_1401e1a70@@AEAAXIIAEBUMiscStat@?A0x@1@@Z": "??$ConstructItems@AEBUMiscStat@?A0x538faa77@@@?$BSTArray@UMiscStat@?A0x538faa77@@VBSTArrayHeapAllocator@@@@AEAAXIIAEBUMiscStat@?A0x538faa77@@@Z",
 "??1BSFixedString@f4m_1401e1d50@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
 "??1BSFixedString@f4m_1401e1f40@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
@@ -130,23 +148,5 @@
 "fBS2HkScaleSC_f": "fBS2HkScaleSC",
 "vBS2HkScaleSC_f": "vBS2HkScaleSC",
 "vHk2BSScaleSC_f": "vHk2BSScaleSC"
-},
-"2": {
-"??0BSFixedString@f4m_1401e1660@@QEAA@AEBV01@@Z": "??0BSFixedString@@QEAA@AEBV0@@Z",
-"??0BSFixedString@f4m_1401e1660@@QEAA@XZ": "??0BSFixedString@@QEAA@XZ",
-"??1BSFixedString@f4m_1401e1130@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
-"??1BSFixedString@f4m_1401e1660@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
-"??4BSFixedString@f4m_1401e1660@@QEAAAEAV01@AEBV01@@Z": "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z",
-"??4BSFixedString@f4m_1401e1660@@QEAAAEAV01@PEBD@Z": "??6BSFixedString@@QEAAAEAV0@PEBD@Z",
-"?AddStatPriv@f4m_1401e1660@@YA_NIAEBVBSFixedString@1@PEBDH_N2@Z": "?AddStatPriv@?A0x538faa77@@YA_NW4MISC_STAT_TYPE@MiscStatManager@@AEBVBSFixedString@@PEBDH_N3@Z",
-"?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
-"?DAT_142c496c8@f4m_1401e1660@@3PAPEBXA": "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
-"?DAT_142c4a948@f4m_1401e1660@@3PAPEBXA": "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
-"?DAT_1458de820@f4m_1401e1130@@3_NA": "?bMiscStatsInitialized@?A0x538faa77@@3_NA",
-"?DAT_1458de838@f4m_1401e1130@@3V?$BSTArray@UMiscStat@MiscStatManager@f4m_1401e1130@@VBSTArrayHeapAllocator@@@1@A": "?MiscStatsA@?A0x538faa77@@3V?$BSTArray@UMiscStat@?A0x538faa77@@VBSTArrayHeapAllocator@@@@A",
-"?DAT_1458de838@f4m_1401e1660@@3VUnknown1401e1660Array@1@A": "?MiscStatsA@?A0x538faa77@@3V?$BSTArray@UMiscStat@?A0x538faa77@@VBSTArrayHeapAllocator@@@@A",
-"?KillSDM@MiscStatManager@f4m_1401e1130@@YAXXZ": "?KillSDM@MiscStatManager@@YAXXZ",
-"?etMemContextS@f4m_1401e1130@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?etMemContextS@f4m_1401e1660@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 }
 }

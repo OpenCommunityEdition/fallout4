@@ -1,5 +1,14 @@
 {
-"1": {
+"2": {
+"?BGSEntryPoint_HandleEntryPoint@@YA_NHPEAVActor@@ZZ": "?HandleEntryPoint@BGSEntryPoint@@SA_NW4ENTRY_POINT@1@PEAVActor@@ZZ",
+"?BSPointerHandleManager_HandleEntries@@3PAUEntry@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@A": "?HandleEntries@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1PAVEntry@1@A",
+"?BSRandom_Float@@YAMMM@Z": "?Float@BSRandom@@YAMMM@Z",
+"?Main_iSceneIsComplex@@3IA": "?iSceneIsComplex@Main@@1HA",
+"?TESObjectREFR_QuickRelease@@YAXPEAVTESObjectREFR@@PEAVMagicItem@@0PEAX@Z": "?QuickRelease@TESObjectREFR@@QEAAXPEAVMagicItem@@PEAV1@PEAVTESBoundObject@@@Z",
+"?TaskQueueInterface_QueueAttackedBy@@YAXPEAVTaskQueueInterface@@AEAVActor@@1PEBXPEAX@Z": "?QueueAttackedBy@TaskQueueInterface@@QEAAXAEAVActor@@0PEBV?$BGSObjectInstanceT@VTESObjectWEAP@@@@PEAVEffectItem@@@Z",
+"?TaskQueueInterface_pInstance@@3PEAVTaskQueueInterface@@EA": "?pInstance@TaskQueueInterface@@0PEAV1@EA"
+},
+"3": {
 "??0ArrowProjectile@f4m_140fa20c0@@QEAA@AEBVProjectileLaunchData@1@@Z": "??0ArrowProjectile@@QEAA@AEBVProjectileLaunchData@@@Z",
 "??0MissileProjectile@f4m_140fa20c0@@QEAA@AEBVProjectileLaunchData@1@@Z": "??0MissileProjectile@@QEAA@AEBVProjectileLaunchData@@@Z",
 "??_R0?AVAlchemyItem@f4m_140fa2530@@@8": "??_R0?AVAlchemyItem@@@8",
@@ -74,13 +83,9 @@
 "?DAT_145ad6bb8@f4m_142ab4720@@3MA": "vHk2BSScaleSC+0x8",
 "?DAT_145ad6bc4@f4m_142ab46f0@@3MA": "vBS2HkScaleSC+0x4",
 "?DAT_145ad6bc8@f4m_142ab46f0@@3MA": "vBS2HkScaleSC+0x8",
-"?DEG_15_f@f4m_142ab4620@@3MA": "DEG_15",
 "?DEG_15_f@f4m_142ab4690@@3MA": "DEG_15",
-"?DEG_1_f@f4m_142ab4620@@3MA": "DEG_1",
-"?DEG_1_f@f4m_142ab4640@@3MA": "DEG_1",
 "?DEG_1_f@f4m_142ab46b0@@3MA": "DEG_1",
 "?DEG_1_f@f4m_142ab46d0@@3MA": "DEG_1",
-"?DEG_TO_RAD@f4m_142ab4640@@3MA": "DEG_TO_RAD",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?DestroyNiPtrArray_142be8270@f4m_142be8270@@YAXXZ": "`dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
 "?EmptyIdentifierSC_f@f4m_142ab4660@@3PAEA": "EmptyIdentifierSC",
@@ -132,8 +137,6 @@
 "?fMaxAngleToConsiderForwardC_f@f4m_142ab4690@@3MA": "fMaxAngleToConsiderForwardC",
 "?fSmallAngleS_f@f4m_142ab46b0@@3MA": "fSmallAngleS",
 "?fSmallAngleSpeedS_f@f4m_142ab46d0@@3MA": "fSmallAngleSpeedS",
-"?init_DEG_15@f4m_142ab4620@@YAXXZ": "`dynamic initializer for 'DEG_15''",
-"?init_DEG_1@f4m_142ab4640@@YAXXZ": "`dynamic initializer for 'DEG_1''",
 "?init_HandleEntries@f4m_142ab45b0@@YAXXZ": "`dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
 "?init_HandleManagerLock@f4m_142ab45e0@@YAXXZ": "`dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''",
 "?init_MaxKeyValue@f4m_142ab45f0@@YAXXZ": "`dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer * __ptr64,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >,16384>::MaxKeyValue''",
@@ -172,14 +175,5 @@
 "TESForm_IsCreated": "?IsCreated@TESForm@@QEBA_NXZ",
 "TESObjectREFR_pPlayerRefr": "?pPlayerRefr@TESObjectREFR@@0PEAV1@EA",
 "pSaveLoadGame": "?pSaveLoadGame@@3PEAVBGSSaveLoadGame@@EA"
-},
-"2": {
-"?BGSEntryPoint_HandleEntryPoint@@YA_NHPEAVActor@@ZZ": "?HandleEntryPoint@BGSEntryPoint@@SA_NW4ENTRY_POINT@1@PEAVActor@@ZZ",
-"?BSPointerHandleManager_HandleEntries@@3PAUEntry@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@A": "?HandleEntries@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1PAVEntry@1@A",
-"?BSRandom_Float@@YAMMM@Z": "?Float@BSRandom@@YAMMM@Z",
-"?Main_iSceneIsComplex@@3IA": "?iSceneIsComplex@Main@@1HA",
-"?TESObjectREFR_QuickRelease@@YAXPEAVTESObjectREFR@@PEAVMagicItem@@0PEAX@Z": "?QuickRelease@TESObjectREFR@@QEAAXPEAVMagicItem@@PEAV1@PEAVTESBoundObject@@@Z",
-"?TaskQueueInterface_QueueAttackedBy@@YAXPEAVTaskQueueInterface@@AEAVActor@@1PEBXPEAX@Z": "?QueueAttackedBy@TaskQueueInterface@@QEAAXAEAVActor@@0PEBV?$BGSObjectInstanceT@VTESObjectWEAP@@@@PEAVEffectItem@@@Z",
-"?TaskQueueInterface_pInstance@@3PEAVTaskQueueInterface@@EA": "?pInstance@TaskQueueInterface@@0PEAV1@EA"
 }
 }

@@ -1,6 +1,5 @@
 {
-"1": {
-"?DAT_142c4a7c0@f4m_141dfecc0@@3PAPEAXA": "??_7hkBaseObject@@6B@",
+"2": {
 "?DAT_142e89f08@f4m_141dfec00@@3PAPEAXA": "??_7hkpVehicleFrictionDescription@@6B@",
 "?DAT_142e89f08@f4m_141dfec30@@3PAEA": "??_7hkpVehicleFrictionDescription@@6B@",
 "?DAT_142e89f08@f4m_141dfeca0@@3QBDB": "??_7hkpVehicleFrictionDescription@@6B@",
@@ -27,7 +26,6 @@
 "?hkClass_ctor@f4m_142b0d270@@YAXPEAVhkClass@1@PEBDPEBV21@HPEAPEBV21@HPEBXHPEBVhkClassMember@1@H44II@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkClass_ctor@f4m_142b0d340@@YAXPEAXPEBDHI_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkClass_ctor@f4m_142b0d3a0@@YAXPEAXPEBDHI_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141dfed00@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_141dfed00@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkReferencedObjectClass_f@f4m_142b0d270@@3VhkClass@1@A": "?hkReferencedObjectClass@@3VhkClass@@B",
 "?hkpVehicleFrictionDescriptionAxisDescriptionClass_f@f4m_142b0d210@@3PAEA": "?hkpVehicleFrictionDescriptionAxisDescriptionClass@@3VhkClass@@B",
 "?hkpVehicleFrictionDescriptionClass_Members@f4m_142b0d270@@3QBVhkClassMember@1@B": "hkpVehicleFrictionDescriptionClass_Members",
@@ -35,9 +33,6 @@
 "?hkpVehicleFrictionDescriptionTypeInfo_f@f4m_142b0d2e0@@3PEBXEB": "?hkpVehicleFrictionDescriptionTypeInfo@@3VhkTypeInfo@@B",
 "?hkpVehicleFrictionDescription_AxisDescriptionClass_Members@f4m_142b0d210@@3PAEA": "hkpVehicleFrictionDescription_AxisDescriptionClass_Members",
 "?hkpVehicleFrictionDescription_ctor@f4m_141dfeca0@@YAPEAUDispatchObject141dfeca0@1@PEAU21@@Z": "??0hkpVehicleFrictionDescription@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hkpVehicleFrictionDescription_dtor@f4m_141dfecc0@@YAXPEAPEAX@Z": "??1hkpVehicleFrictionDescription@@UEAA@XZ",
-"?hkpVehicleFrictionDescription_op_delete@f4m_141dfed00@@YAXPEAX_K@Z": "??3hkpVehicleFrictionDescription@@SAXPEAX_K@Z",
-"?hkpVehicleFrictionDescription_op_new@f4m_141dfece0@@YAPEAXPEAX0@Z": "??2hkpVehicleFrictionDescription@@SAPEAX_KPEAX@Z",
 "?hkpVehicleFrictionStatusAxisStatusClass_f@f4m_142b0d340@@3PAEA": "?hkpVehicleFrictionStatusAxisStatusClass@@3VhkClass@@B",
 "?hkpVehicleFrictionStatusClass_Members@f4m_142b0d3a0@@3PAEA": "hkpVehicleFrictionStatusClass_Members",
 "?hkpVehicleFrictionStatusClass_f@f4m_142b0d3a0@@3PAEA": "?hkpVehicleFrictionStatusClass@@3VhkClass@@B",
@@ -46,11 +41,20 @@
 "?hkpVehicleFrictionStatus_AxisStatus_ctor_2@f4m_141dfec90@@YAPEAXPEAX@Z": "??0AxisStatus@hkpVehicleFrictionStatus@@QEAA@XZ",
 "?hkpVehicleFrictionStatus_AxisStatus_op_new@f4m_141dfecd0@@YAPEAXPEBXPEAX@Z": "??2AxisStatus@hkpVehicleFrictionStatus@@SAPEAX_KPEAX@Z",
 "?hkpVehicleFrictionStatus_ctor@f4m_141dfecb0@@YAPEAXPEAX@Z": "??0hkpVehicleFrictionStatus@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hkpVehicleFrictionStatus_op_new@f4m_141dfecf0@@YAPEAXPEBXPEAX@Z": "??2hkpVehicleFrictionStatus@@SAPEAX_KPEAX@Z",
 "?init_hkpVehicleFrictionDescriptionAxisDescriptionClass@f4m_142b0d210@@YAXXZ": "`dynamic initializer for 'hkpVehicleFrictionDescriptionAxisDescriptionClass''",
 "?init_hkpVehicleFrictionDescriptionTypeInfo@f4m_142b0d2e0@@YAXXZ": "`dynamic initializer for 'hkpVehicleFrictionDescriptionTypeInfo''",
 "?init_hkpVehicleFrictionStatusAxisStatusClass@f4m_142b0d340@@YAXXZ": "`dynamic initializer for 'hkpVehicleFrictionStatusAxisStatusClass''",
 "?init_hkpVehicleFrictionStatusClass@f4m_142b0d3a0@@YAXXZ": "`dynamic initializer for 'hkpVehicleFrictionStatusClass''",
+"DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
+"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
+},
+"3": {
+"?DAT_142c4a7c0@f4m_141dfecc0@@3PAPEAXA": "??_7hkBaseObject@@6B@",
+"?hkMemoryRouter_s_memoryRouter@f4m_141dfed00@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_141dfed00@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkpVehicleFrictionDescription_dtor@f4m_141dfecc0@@YAXPEAPEAX@Z": "??1hkpVehicleFrictionDescription@@UEAA@XZ",
+"?hkpVehicleFrictionDescription_op_delete@f4m_141dfed00@@YAXPEAX_K@Z": "??3hkpVehicleFrictionDescription@@SAXPEAX_K@Z",
+"?hkpVehicleFrictionDescription_op_new@f4m_141dfece0@@YAPEAXPEAX0@Z": "??2hkpVehicleFrictionDescription@@SAPEAX_KPEAX@Z",
+"?hkpVehicleFrictionStatus_op_new@f4m_141dfecf0@@YAPEAXPEBXPEAX@Z": "??2hkpVehicleFrictionStatus@@SAPEAX_KPEAX@Z",
 "?target_141dfed50@f4m_141dfed50@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkpVehicleFrictionDescription@@UEAAPEAXI@Z",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"

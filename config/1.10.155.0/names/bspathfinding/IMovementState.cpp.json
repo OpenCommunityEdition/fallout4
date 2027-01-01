@@ -1,5 +1,16 @@
 {
-"1": {
+"2": {
+"?DAT_142c48d60@f4m_1424cb880@@3MA": "__real@3f800000",
+"?DAT_142c4b1f0@f4m_1424cb880@@3MA": "__real@bf800000",
+"?DAT_142c54430@f4m_1424cb880@@3MA": "__real@40c90fdb",
+"?DAT_142c97374@f4m_1424cb880@@3MA": "__real@3f490fdb",
+"?DAT_142c97378@f4m_1424cb880@@3MA": "__real@4016cbe4",
+"?DAT_14302e750@f4m_1424cb880@@3MA": "__real@407b53d2",
+"?DAT_14302e754@f4m_1424cb880@@3MA": "__real@40afede0",
+"?DAT_14302e758@f4m_1424cb880@@3MA": "__real@bf490fdb",
+"?IMovementState_GetCurrentWalkRunPercent@f4m_1424cb880@@YA_NPEAVIMovementState@1@AEAM1@Z": "?GetCurrentWalkRunPercent@IMovementState@@QEBA_NAEAM0@Z"
+},
+"3": {
 "?BSIntrusiveRefCounted_dtor@f4m_142c021c0@@YAXPEAX@Z": "??1BSIntrusiveRefCounted@@IEAA@XZ",
 "?BSPathingLocation_SetLocation@f4m_1424cc450@@YAXPEAULocation@1@PEBUPosition@1@@Z": "?SetLocation@BSPathingLocation@@QEAAXAEBVNiPoint3@@@Z",
 "?CanMoveBackwards@IMovementState@f4m_1424cbb00@@QEBA_NXZ": "?CanMoveBackwards@IMovementState@@QEBA_NXZ",
@@ -147,16 +158,5 @@
 "MovementUtils_CanStrafe": "?CanStrafe@MovementUtils@@YA_NAEBUMaxSpeeds@Movement@@@Z",
 "MovementUtils_ComputeDirectionVector": "?ComputeDirectionVector@MovementUtils@@YAXAEBVNiPoint3@@0AEAV2@_N@Z",
 "NiPoint3_ZERO": "?ZERO@NiPoint3@@2V1@B"
-},
-"2": {
-"?DAT_142c48d60@f4m_1424cb880@@3MA": "__real@3f800000",
-"?DAT_142c4b1f0@f4m_1424cb880@@3MA": "__real@bf800000",
-"?DAT_142c54430@f4m_1424cb880@@3MA": "__real@40c90fdb",
-"?DAT_142c97374@f4m_1424cb880@@3MA": "__real@3f490fdb",
-"?DAT_142c97378@f4m_1424cb880@@3MA": "__real@4016cbe4",
-"?DAT_14302e750@f4m_1424cb880@@3MA": "__real@407b53d2",
-"?DAT_14302e754@f4m_1424cb880@@3MA": "__real@40afede0",
-"?DAT_14302e758@f4m_1424cb880@@3MA": "__real@bf490fdb",
-"?IMovementState_GetCurrentWalkRunPercent@f4m_1424cb880@@YA_NPEAVIMovementState@1@AEAM1@Z": "?GetCurrentWalkRunPercent@IMovementState@@QEBA_NAEAM0@Z"
 }
 }

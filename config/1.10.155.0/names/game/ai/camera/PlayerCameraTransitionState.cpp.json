@@ -1,5 +1,14 @@
 {
-"1": {
+"2": {
+"?DAT_145b5b6d8@f4m_1412506c0@@3_KA": "?appTimer@@3VBSTimer@@A+0x18",
+"?NiQuaternion_Slerp@NiQuaternion@f4m_1412506c0@@QEAAXMAEBU12@0@Z": "?Slerp@NiQuaternion@@QEAAXMAEBV1@0@Z",
+"?NiQuaternion_ToRotation@NiQuaternion@f4m_1412506c0@@QEBAXPEAY03M@Z": "?ToRotation@NiQuaternion@@QEBAXAEAVNiMatrix3@@@Z",
+"?ProcessForwardableRequest@f4m_1412506c0@@YAXPEAX0@Z": "?Update@NiAVObject@@QEAAXAEAVNiUpdateData@@@Z",
+"?TESCamera_GetCameraRoot@f4m_1412506c0@@YA_NPEAXAEAUCameraRoot@1@@Z": "?GetCameraRoot@TESCamera@@QEAA_NAEAV?$NiPointer@VNiNode@@@@@Z",
+"?TransitionState_CorrectQuaternion@f4m_1412506c0@@YAXAEAUNiQuaternion@1@0@Z": "?CorrectQuaternion@TransitionState@@SAXAEAVNiQuaternion@@AEBV2@@Z",
+"?Update@PlayerCameraTransitionState@f4m_1412506c0@@MEAAXAEAV?$BSTSmartPointer@VTESCameraState@f4m_1412506c0@@UBSTSmartPointerIntrusiveRefCount@2@@2@@Z": "?Update@PlayerCameraTransitionState@@MEAAXAEAV?$BSTSmartPointer@VTESCameraState@@UBSTSmartPointerIntrusiveRefCount@@@@@Z"
+},
+"3": {
 "?DAT_143848c04@f4m_1412505b0@@3IA": "?IDENTITY@NiQuaternion@@2V1@B+0x4",
 "?DAT_143848c08@f4m_1412505b0@@3IA": "?IDENTITY@NiQuaternion@@2V1@B+0x8",
 "?DAT_143848c0c@f4m_1412505b0@@3IA": "?IDENTITY@NiQuaternion@@2V1@B+0xc",
@@ -15,14 +24,5 @@
 "NiPoint3_ZERO": "?ZERO@NiPoint3@@2V1@B",
 "PlayerCameraTransitionState_GetTranslation": "?GetTranslation@PlayerCameraTransitionState@@UEBAXAEAVNiPoint3@@@Z",
 "TESCamera_GetCameraRoot": "?GetCameraRoot@TESCamera@@QEAA_NAEAV?$NiPointer@VNiNode@@@@@Z"
-},
-"2": {
-"?DAT_145b5b6d8@f4m_1412506c0@@3_KA": "?appTimer@@3VBSTimer@@A+0x18",
-"?NiQuaternion_Slerp@NiQuaternion@f4m_1412506c0@@QEAAXMAEBU12@0@Z": "?Slerp@NiQuaternion@@QEAAXMAEBV1@0@Z",
-"?NiQuaternion_ToRotation@NiQuaternion@f4m_1412506c0@@QEBAXPEAY03M@Z": "?ToRotation@NiQuaternion@@QEBAXAEAVNiMatrix3@@@Z",
-"?ProcessForwardableRequest@f4m_1412506c0@@YAXPEAX0@Z": "?Update@NiAVObject@@QEAAXAEAVNiUpdateData@@@Z",
-"?TESCamera_GetCameraRoot@f4m_1412506c0@@YA_NPEAXAEAUCameraRoot@1@@Z": "?GetCameraRoot@TESCamera@@QEAA_NAEAV?$NiPointer@VNiNode@@@@@Z",
-"?TransitionState_CorrectQuaternion@f4m_1412506c0@@YAXAEAUNiQuaternion@1@0@Z": "?CorrectQuaternion@TransitionState@@SAXAEAVNiQuaternion@@AEBV2@@Z",
-"?Update@PlayerCameraTransitionState@f4m_1412506c0@@MEAAXAEAV?$BSTSmartPointer@VTESCameraState@f4m_1412506c0@@UBSTSmartPointerIntrusiveRefCount@2@@2@@Z": "?Update@PlayerCameraTransitionState@@MEAAXAEAV?$BSTSmartPointer@VTESCameraState@@UBSTSmartPointerIntrusiveRefCount@@@@@Z"
 }
 }

@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?BSDebrisNode_CreateObject@f4m_141cc0670@@YAPEAUResult1@1@XZ": "?CreateObject@BSDebrisNode@@SAPEAVNiObject@@XZ",
 "?BSDebrisNode_CreateObject@f4m_141cc06e0@@YAXXZ": "?CreateObject@BSDebrisNode@@SAPEAVNiObject@@XZ",
@@ -9,7 +9,6 @@
 "?BSDebrisNode_RegisterStreamables@f4m_141cc0630@@YA_NXZ": "?RegisterStreamables@BSDebrisNode@@UEAA_NAEAVNiStream@@@Z",
 "?BSDebrisNode_SaveBinary@f4m_141cc0650@@YAXXZ": "?SaveBinary@BSDebrisNode@@UEAAXAEAVNiStream@@@Z",
 "?BSDebrisNode_ctor@CombatInventoryItem@f4m_141cc06f0@@QEAAPEAU12@XZ": "??0BSDebrisNode@@QEAA@XZ",
-"?BSDebrisNode_ms_RTTI@f4m_141cc0790@@3UNiRTTI@1@B": "?ms_RTTI@BSDebrisNode@@2VNiRTTI@@B",
 "?BSDebrisNode_ms_RTTI@f4m_142af48a0@@3UTypeRegistration@1@A": "?ms_RTTI@BSDebrisNode@@2VNiRTTI@@B",
 "?BSDebrisNode_scalar_deleting_destructor@f4m_141cc0730@@YAPEAXPEAXH@Z": "??_EBSDebrisNode@@UEAAPEAXI@Z",
 "?BSNiNode_dtor@f4m_141cc0730@@YAXPEAXH@Z": "??1BSNiNode@@UEAA@XZ",
@@ -28,7 +27,6 @@
 "?DAT_1438cc980@f4m_141cc0730@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_141cc0670@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_1438cce00@f4m_141cc0730@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?GetRTTI@BSDebrisNode@f4m_141cc0790@@UEBAPEBUNiRTTI@2@XZ": "?GetRTTI@BSDebrisNode@@UEBAPEBVNiRTTI@@XZ",
 "?MemoryManager_Deallocate@f4m_141cc0730@@YAXPEAX0E@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_141cc0670@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?MemoryManager_UpdateInitState@f4m_141cc0730@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",

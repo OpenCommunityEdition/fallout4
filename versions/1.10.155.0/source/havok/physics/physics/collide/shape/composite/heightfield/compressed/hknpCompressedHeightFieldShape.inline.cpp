@@ -1,0 +1,23 @@
+// The inline functions and templates of headers that the original's compiler wrote out for hknpCompressedHeightFieldShape.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#include "havok/common/base/container/array/hkarrayutil.h"
+#include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hktrait.h"
+#include "havok/source/common/base/container/array/hkarray.h"
+
+template unsigned short * hkMemoryAllocator::_bufAlloc<unsigned short>(int &);
+template void hkMemoryAllocator::_bufFree<unsigned short>(void *, int);
+template void hkArrayUtil::construct<unsigned short>(unsigned short *, int, hkTrait::TraitBool<1>);
+template hkArray<unsigned short, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
+template hkArrayBase<unsigned short>::hkArrayBase(hkFinishLoadedObjectFlag);
+template hkArray<unsigned short, hkContainerHeapAllocator> & hkArray<unsigned short, hkContainerHeapAllocator>::operator=(hkArray<unsigned short, hkContainerHeapAllocator> const &);
+template unsigned short & hkArrayBase<unsigned short>::operator[](int);
+template float const & hkArrayBase<float>::operator[](int) const;
+template void hkArrayBase<unsigned short>::_setSize(hkMemoryAllocator &, int);
+template void hkArrayBase<unsigned short>::copy(unsigned short *, unsigned short const *, int);
+template hkArrayBase<unsigned short> & hkArrayBase<unsigned short>::copyFromArray(hkMemoryAllocator &, hkArrayBase<unsigned short> const &, hkTrait::TraitBool<1>);
+template int hkArrayBase<unsigned short>::getSize() const;
+template hkBool hkArrayBase<unsigned short>::isEmpty() const;
+template void hkArray<unsigned short, hkContainerHeapAllocator>::setSize(int);

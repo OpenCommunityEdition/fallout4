@@ -1,5 +1,16 @@
 {
-"1": {
+"2": {
+"??RFindActorToWarn@GuardUtils@f4m_1406a23e0@@QEAA?AW4ForEachResult@BSContainer@2@IAEBV?$NiPointer@VActorKnowledge@f4m_1406a23e0@@@2@@Z": "??RFindActorToWarn@GuardUtils@@QEAA?AW4ForEachResult@BSContainer@@IAEBV?$NiPointer@VActorKnowledge@@@@@Z",
+"?CheckSuspicions@FindActorToWarn@GuardUtils@f4m_1406a23e0@@QEAA_NPEAVActor@3@@Z": "?CheckSuspicions@FindActorToWarn@GuardUtils@@QEAA_NPEAVActor@@@Z",
+"?GetShouldAttackActor@Actor@f4m_1406a23e0@@QEAA_NPEAV12@D@Z": "?GetShouldAttackActor@Actor@@QEAA_NPEAV1@D@Z",
+"?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@f4m_1406a23e0@@VHandleManager@2@@f4m_1406a23e0@@SA_NAEBV?$BSPointerHandle@VActor@f4m_1406a23e0@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@AEAV?$NiPointer@VActor@f4m_1406a23e0@@@2@@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@VHandleManager@@@@SA_NAEBV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VActor@@@@@Z",
+"?IsAnOwner@TESObjectREFR@f4m_1406a23e0@@QEBA_NPEBVActor@2@_N1@Z": "?IsAnOwner@TESObjectREFR@@QEBA_NPEBVActor@@_N1@Z",
+"?IsKnockedOut@Actor@f4m_1406a23e0@@QEBA_NXZ": "?IsKnockedOut@Actor@@QEBA_NXZ",
+"?RequestDetectionState@ActorKnowledge@f4m_1406a23e0@@QEAAPEAVDetectionState@2@W4DETECTION_PRIORITY@2@@Z": "?RequestDetectionState@ActorKnowledge@@QEAAPEAVDetectionState@@W4DETECTION_PRIORITY@@@Z",
+"AITimer_fTimer": "?fTimer@AITimer@@1MA",
+"DAT_143719450": "?fWarningTimer@@3V?$SettingT@VGameSettingCollection@@@@A+0x8"
+},
+"3": {
 "??0FindActorToWarn@GuardUtils@f4m_1406a2310@@QEAA@AEAVActor@2@PEAVTESQuest@2@PEAVTESObjectREFR@2@PEAVPackageTarget@2@PEAV32@PEBVIAIWorldLocation@2@55@Z": "??0FindActorToWarn@GuardUtils@@QEAA@AEAVActor@@PEAVTESQuest@@PEAVTESObjectREFR@@PEAVPackageTarget@@PEAV2@PEBVIAIWorldLocation@@55@Z",
 "?AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC@f4m_142a55b80@@YAXXZ": "AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''",
 "?BGSListForm_ForEachInList@BGSListForm@f4m_1406a2b30@@QEAAXAEAUCheckSuspicionsVsFormList@GuardUtils@2@@Z": "??$ForEachInList@UCheckSuspicionsVsFormList@GuardUtils@@@BGSListForm@@QEAAXAEAUCheckSuspicionsVsFormList@GuardUtils@@@Z",
@@ -114,16 +125,5 @@
 "PackageTarget_GetTargKeyword": "?GetTargKeyword@PackageTarget@@QEBAPEAVBGSKeyword@@XZ",
 "PackageTarget_GetTargObject": "?GetTargObject@PackageTarget@@QEBAPEAVTESForm@@XZ",
 "__ImageBase": "_sub_140000000"
-},
-"2": {
-"??RFindActorToWarn@GuardUtils@f4m_1406a23e0@@QEAA?AW4ForEachResult@BSContainer@2@IAEBV?$NiPointer@VActorKnowledge@f4m_1406a23e0@@@2@@Z": "??RFindActorToWarn@GuardUtils@@QEAA?AW4ForEachResult@BSContainer@@IAEBV?$NiPointer@VActorKnowledge@@@@@Z",
-"?CheckSuspicions@FindActorToWarn@GuardUtils@f4m_1406a23e0@@QEAA_NPEAVActor@3@@Z": "?CheckSuspicions@FindActorToWarn@GuardUtils@@QEAA_NPEAVActor@@@Z",
-"?GetShouldAttackActor@Actor@f4m_1406a23e0@@QEAA_NPEAV12@D@Z": "?GetShouldAttackActor@Actor@@QEAA_NPEAV1@D@Z",
-"?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@f4m_1406a23e0@@VHandleManager@2@@f4m_1406a23e0@@SA_NAEBV?$BSPointerHandle@VActor@f4m_1406a23e0@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@AEAV?$NiPointer@VActor@f4m_1406a23e0@@@2@@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@VHandleManager@@@@SA_NAEBV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VActor@@@@@Z",
-"?IsAnOwner@TESObjectREFR@f4m_1406a23e0@@QEBA_NPEBVActor@2@_N1@Z": "?IsAnOwner@TESObjectREFR@@QEBA_NPEBVActor@@_N1@Z",
-"?IsKnockedOut@Actor@f4m_1406a23e0@@QEBA_NXZ": "?IsKnockedOut@Actor@@QEBA_NXZ",
-"?RequestDetectionState@ActorKnowledge@f4m_1406a23e0@@QEAAPEAVDetectionState@2@W4DETECTION_PRIORITY@2@@Z": "?RequestDetectionState@ActorKnowledge@@QEAAPEAVDetectionState@@W4DETECTION_PRIORITY@@@Z",
-"AITimer_fTimer": "?fTimer@AITimer@@1MA",
-"DAT_143719450": "?fWarningTimer@@3V?$SettingT@VGameSettingCollection@@@@A+0x8"
 }
 }

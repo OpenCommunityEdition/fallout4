@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "??1DelayFunctor@GameScript@f4m_1412d45e0@@UEAA@XZ": "??1DelayFunctor@GameScript@@UEAA@XZ",
 "??1DelayFunctorFactory@GameScript@f4m_1412d48a0@@UEAA@XZ": "??1DelayFunctorFactory@GameScript@@UEAA@XZ",
 "??_7DelayFunctor@GameScript@f4m_1412d45e0@@6B@": "??_7DelayFunctor@GameScript@@6B@",
@@ -32,7 +32,6 @@
 "?BSScript_Constants_init_sStateVarNameC@f4m_142ad2570@@YAHXZ": "BSScript::Constants::`dynamic initializer for 'sStateVarNameC''",
 "?BSScript_Constants_init_sUngroupedPropertyGroupNameC@f4m_142ad25a0@@YAXXZ": "BSScript::Constants::`dynamic initializer for 'sUngroupedPropertyGroupNameC''",
 "?BSStorage_PrepareStreamBuffer@Buffer_1412d4610@f4m_1412d4610@@QEAAII@Z": "?PrepareStreamBuffer@BSStorage@@IEAA?AW4ErrorCode@BSStorageDefs@@_K@Z",
-"?BSTSmartPointer_op_assign@RefPtr@f4m_1412d49d0@@QEAAPEAU12@PEAURefObject@2@@Z": "??4?$BSTSmartPointer@VDelayFunctor@GameScript@@UBSTSmartPointerIntrusiveRefCount@@@@QEAAAEBV0@PEAVDelayFunctor@GameScript@@@Z",
 "?DAT_142c4bb83@f4m_142ad2510@@3PAEA": "??_C@_00CNPNBAHC@?$AA@",
 "?DAT_142c4bb83@f4m_142ad25a0@@3PAEA": "??_C@_00CNPNBAHC@?$AA@",
 "?DAT_1438cc980@f4m_1412d4a40@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",

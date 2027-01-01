@@ -1,5 +1,31 @@
 {
-"1": {
+"2": {
+"??0BSMasterParticleSystem@f4m_141cf9cb0@@QEAA@XZ": "??0BSMasterParticleSystem@@QEAA@XZ",
+"?BSMasterParticleSystem_ctor@BSMasterParticleSystem@f4m_141cf9fe0@@QEAAPEAV12@XZ": "??0BSMasterParticleSystem@@QEAA@XZ",
+"?BSTArray_ConditionalRemove@f4m_141cfa180@@YAXPEAV?$BSTArray@V?$NiPointer@VNiAVObject@f4m_141cfa180@@@f4m_141cfa180@@VBSTArrayHeapAllocator@@@1@AEBUEmitterObjectExpired@1@_N@Z": "??$ConditionalRemove@V<lambda_48f64aaa8886ad596a48d9470fb6450f>@@@?$BSTArray@V?$NiPointer@VNiAVObject@@@@VBSTArrayHeapAllocator@@@@QEAAXAEAV<lambda_48f64aaa8886ad596a48d9470fb6450f>@@_N@Z",
+"?ChildHasActiveParticles@BSMasterParticleSystem@f4m_141cfa180@@IEBA_NXZ": "?ChildHasActiveParticles@BSMasterParticleSystem@@IEBA_NXZ",
+"?CreateClone@BSMasterParticleSystem@f4m_141cf9cb0@@UEAAPEAVNiObject@2@AEAVNiCloningProcess@2@@Z": "?CreateClone@BSMasterParticleSystem@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
+"?CreateObject@BSMasterParticleSystem@f4m_141cf9fe0@@SAPEAVNiObject@@XZ": "?CreateObject@BSMasterParticleSystem@@SAPEAVNiObject@@XZ",
+"?DAT_1438cc980@f4m_141cf9fe0@@3VMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_141cf9fe0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?MemoryManager_Allocate@MemoryManager@f4m_141cf9fe0@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?MemoryManager_UpdateInitState@MemoryManager@f4m_141cf9fe0@@SAXPEAV12@PEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?NiNode_CopyMembers@NiObject@f4m_141cf9cb0@@QEAAXPEAV12@AEAVNiCloningProcess@2@@Z": "?CopyMembers@NiNode@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
+"?UpdateDownwardPass@BSMasterParticleSystem@f4m_141cfa180@@UEAAXAEAVNiUpdateData@2@I@Z": "?UpdateDownwardPass@BSMasterParticleSystem@@UEAAXAEAVNiUpdateData@@I@Z",
+"?UpdateDownwardPass@NiNode@f4m_141cfa180@@UEAAXAEAVNiUpdateData@2@I@Z": "?UpdateDownwardPass@NiNode@@UEAAXAEAVNiUpdateData@@I@Z",
+"?etMemContextS@f4m_141cf9cb0@@3HA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
+"?etMemContextS@f4m_141cf9fe0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
+"?etMemContextS@f4m_141cfa180@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+},
+"3": {
+"??0BSMasterParticleSystem@f4m_141cfa070@@QEAA@XZ": "??0BSMasterParticleSystem@@QEAA@XZ",
+"??0NiNode@f4m_141cfa070@@QEAA@I@Z": "??0NiNode@@QEAA@I@Z",
+"??_7BSMasterParticleSystem@f4m_141cfa070@@6B@": "??_7BSMasterParticleSystem@@6B@"
+},
+"4": {
+"??RSortFunctor@?A0x@f4m_141cfb120@@QEBAHPEBVNiAVObject@2@0@Z": "??RSortFunctor@?A0x009b7354@@QEBAHPEBVNiAVObject@@0@Z"
+},
+"5": {
 "??$ArrayPartitionRecursive@V?$NiPointer@VNiAVObject@f4m_141cfab20@@@f4m_141cfab20@@USortFunctor@?A0x@2@VBSTArrayHeapAllocator@@@f4m_141cfab20@@YAIAEAV?$BSTArray@V?$NiPointer@VNiAVObject@f4m_141cfab20@@@f4m_141cfab20@@VBSTArrayHeapAllocator@@@0@AEBUSortFunctor@?A0x@0@II@Z": "??$ArrayPartitionRecursive@V?$NiPointer@VNiAVObject@@@@USortFunctor@?A0x009b7354@@VBSTArrayHeapAllocator@@@@YAIAEAV?$BSTArray@V?$NiPointer@VNiAVObject@@@@VBSTArrayHeapAllocator@@@@AEBUSortFunctor@?A0x009b7354@@II@Z",
 "??1BSMasterParticleSystem@f4m_141cfa100@@UEAA@XZ": "??1BSMasterParticleSystem@@UEAA@XZ",
 "??1BSTArrayBase_BSTArrayBase_dtor@f4m_141cfa100@@QEAA@XZ": "??1BSTArrayBase@@IEAA@XZ",
@@ -9,7 +35,6 @@
 "??RFindNiParticlesFunctor@?A0x@f4m_141cfb0a0@@QEAA?AW4BSVisitControl@BSVisit@2@PEAVNiAVObject@2@@Z": "??RFindNiParticlesFunctor@?A0x009b7354@@QEAA?AW4BSVisitControl@BSVisit@@PEAVNiAVObject@@@Z",
 "??_7BSMasterParticleSystem@f4m_141cfa100@@6B@": "??_7BSMasterParticleSystem@@6B@",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
-"?AddUninitialized@NiParticlesPtrArray@f4m_141cfb2c0@@QEAAIXZ": "?AddUninitialized@?$BSTArray@PEAVNiParticles@@VBSTArrayHeapAllocator@@@@AEAAIXZ",
 "?ArrayPartitionRecursive_f@ObjectArray@f4m_141cfa5a0@@QEAAIAEBUNiPoint3@2@II@Z": "??$ArrayPartitionRecursive@V?$NiPointer@VNiAVObject@@@@USortFunctor@?A0x009b7354@@VBSTArrayHeapAllocator@@@@YAIAEAV?$BSTArray@V?$NiPointer@VNiAVObject@@@@VBSTArrayHeapAllocator@@@@AEBUSortFunctor@?A0x009b7354@@II@Z",
 "?ArrayPartitionRecursive_f@f4m_141cfac30@@YAIPEAUSortedRange@1@PEAXII@Z": "??$ArrayPartitionRecursive@V?$NiPointer@VNiAVObject@@@@USortFunctor@?A0x009b7354@@VBSTArrayHeapAllocator@@@@YAIAEAV?$BSTArray@V?$NiPointer@VNiAVObject@@@@VBSTArrayHeapAllocator@@@@AEBUSortFunctor@?A0x009b7354@@II@Z",
 "?ArrayPartitionRecursive_f@f4m_141cfae20@@YAIPEAUCountedList@1@PEAXII@Z": "??$ArrayPartitionRecursive@V?$NiPointer@VNiAVObject@@@@USortFunctor@?A0x009b7354@@VBSTArrayHeapAllocator@@@@YAIAEAV?$BSTArray@V?$NiPointer@VNiAVObject@@@@VBSTArrayHeapAllocator@@@@AEBUSortFunctor@?A0x009b7354@@II@Z",
@@ -44,26 +69,17 @@
 "?BSShaderManager_spMainCamera@f4m_141cfa5a0@@3PEAUSceneObject@1@EA": "?spMainCamera@BSShaderManager@@2V?$NiPointer@VNiCamera@@@@A",
 "?BSTArrayBase_AddUninitialized@f4m_141cfa3f0@@YAIPEAX0II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?BSTArrayBase_MoveItems@f4m_141cfb4f0@@YAXPEAIPEAUEntryReference@1@IIII@Z": "?MoveItems@BSTArrayBase@@QEAAXPEAXIIII@Z",
-"?BSTArrayBase_dtor@f4m_141cfb010@@YAXPEAUBSTArrayBase@@@Z": "??1BSTArrayBase@@IEAA@XZ",
-"?BSTArrayHeapAllocator_Allocate@f4m_141cfb5c0@@YA_NPEAVBSTArrayHeapAllocator@@II@Z": "?Allocate@BSTArrayHeapAllocator@@QEAA_NII@Z",
 "?BSTArrayHeapAllocator_Deallocate@f4m_141cfa4a0@@YAXPEAUObject2@1@@Z": "?Deallocate@BSTArrayHeapAllocator@@QEAAXXZ",
-"?BSTArrayHeapAllocator_Reallocate@f4m_141cfb5c0@@YA_NPEAVBSTArrayHeapAllocator@@IIIII@Z": "?Reallocate@BSTArrayHeapAllocator@@QEAA_NIIIII@Z",
-"?BSTArrayHeapAllocator_dtor@f4m_141cfb010@@YAXPEAVBSTArrayHeapAllocator@@@Z": "??1BSTArrayHeapAllocator@@IEAA@XZ",
-"?BSTArray_Add@f4m_141cfb260@@YAIPEAUKeywordPointerArray@1@AEBQEAUKeyword@1@@Z": "?Add@?$BSTArray@PEAVNiParticles@@VBSTArrayHeapAllocator@@@@QEAAI$$QEAPEAVNiParticles@@@Z",
 "?BSTArray_ConditionalRemove@f4m_141cfa270@@YAXPEAX0_N@Z": "??$ConditionalRemove@V<lambda_48f64aaa8886ad596a48d9470fb6450f>@@@?$BSTArray@V?$NiPointer@VNiAVObject@@@@VBSTArrayHeapAllocator@@@@QEAAXAEAV<lambda_48f64aaa8886ad596a48d9470fb6450f>@@_N@Z",
 "?BSTArray_ConditionalRemove@f4m_141cfa320@@YAXPEAXPEBUStalePredicate_141cfacc0@1@_N@Z": "??$ConditionalRemove@V<lambda_48f64aaa8886ad596a48d9470fb6450f>@@@?$BSTArray@V?$NiPointer@VNiAVObject@@@@VBSTArrayHeapAllocator@@@@QEAAXAEAV<lambda_48f64aaa8886ad596a48d9470fb6450f>@@_N@Z",
 "?BSTArray_ConditionalRemove@f4m_141cfacc0@@YAXPEAV?$BSTArray@V?$NiPointer@VNiAVObject@f4m_141cfacc0@@@f4m_141cfacc0@@VBSTArrayHeapAllocator@@@1@AEBUUnusedObjectPredicate@1@_N@Z": "??$ConditionalRemove@V<lambda_48f64aaa8886ad596a48d9470fb6450f>@@@?$BSTArray@V?$NiPointer@VNiAVObject@@@@VBSTArrayHeapAllocator@@@@QEAAXAEAV<lambda_48f64aaa8886ad596a48d9470fb6450f>@@_N@Z",
 "?BSTArray_RemoveFast@ReferenceArray@f4m_141cfb4f0@@QEAA?AUEntryIterator@2@AEBU32@@Z": "?RemoveFast@?$BSTArray@V?$NiPointer@VNiAVObject@@@@VBSTArrayHeapAllocator@@@@QEAA?AV?$BSTArrayIterator@V?$NiPointer@VNiAVObject@@@@@@V2@@Z",
 "?BSTArray_SetSize@f4m_141cf9e20@@YAXPEAUPtrArray_141cf9e20@1@I@Z": "?SetSize@?$BSTArray@PEAVNiParticles@@VBSTArrayHeapAllocator@@@@QEAA_NI@Z",
-"?BSTArray_SetSize@f4m_141cfb5c0@@YA_NPEAUPointerArray_141cfb5c0@1@I@Z": "?SetSize@?$BSTArray@PEAVNiParticles@@VBSTArrayHeapAllocator@@@@QEAA_NI@Z",
-"?BSTArray_ctor@f4m_141cfaf80@@YAPEAXPEAX@Z": "??0?$BSTArray@PEAVNiParticles@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
-"?BSTArray_dtor@NiParticlesPtrArray@f4m_141cfb010@@QEAAXXZ": "??1?$BSTArray@PEAVNiParticles@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
 "?BSValueNode_GetUsePlayerAdjust@Flags@f4m_141cfb380@@QEBAIXZ": "?GetUsePlayerAdjust@BSValueNode@@QEAA_NXZ",
 "?BSValueNode_ms_RTTI@f4m_141cfa5a0@@3UNiRTTI@1@A": "?ms_RTTI@BSValueNode@@2VNiRTTI@@B",
 "?BSVisit_TraverseScenegraphAVObjects@f4m_141cfa560@@YAXPEAUOwner_141cfa560@1@PEAPEAUSlot_141cfa560@1@@Z": "??$TraverseScenegraphAVObjects@VFindNiParticlesFunctor@?A0x009b7354@@@BSVisit@@YA?AW4BSVisitControl@0@PEAVNiAVObject@@AEAVFindNiParticlesFunctor@?A0x009b7354@@@Z",
 "?BSVisit_TraverseScenegraphAVObjects@f4m_141cfaea0@@YAHPEAUTraversalNode@1@PEAUTraversalVisitor@1@@Z": "??$TraverseScenegraphAVObjects@VFindNiParticlesFunctor@?A0x009b7354@@@BSVisit@@YA?AW4BSVisitControl@0@PEAVNiAVObject@@AEAVFindNiParticlesFunctor@?A0x009b7354@@@Z",
 "?ChildHasActiveParticles@BSMasterParticleSystem@f4m_141cfa320@@IEBA_NXZ": "?ChildHasActiveParticles@BSMasterParticleSystem@@IEBA_NXZ",
-"?Clear@NiParticlesPtrArray@f4m_141cfb300@@QEAAX_N@Z": "?Clear@?$BSTArray@PEAVNiParticles@@VBSTArrayHeapAllocator@@@@QEAAX_N@Z",
 "?CreateNS_BSMasterParticleSystem_Create@f4m_141cfab10@@YAXXZ": "?Create@CreateNS_BSMasterParticleSystem@@YAPEAVNiObject@@XZ",
 "?DAT_142c4a948@f4m_141cfa3f0@@3PEAXEA": "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
 "?DAT_1438cc980@f4m_141cfb200@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
@@ -100,31 +116,5 @@
 "BSTArrayBase_ctor": "??0BSTArrayBase@@QEAA@XZ",
 "BSTArrayHeapAllocator_ctor": "??0BSTArrayHeapAllocator@@QEAA@XZ",
 "BSTArray_ConditionalRemove": "??$ConditionalRemove@V<lambda_48f64aaa8886ad596a48d9470fb6450f>@@@?$BSTArray@V?$NiPointer@VNiAVObject@@@@VBSTArrayHeapAllocator@@@@QEAAXAEAV<lambda_48f64aaa8886ad596a48d9470fb6450f>@@_N@Z"
-},
-"2": {
-"??0BSMasterParticleSystem@f4m_141cf9cb0@@QEAA@XZ": "??0BSMasterParticleSystem@@QEAA@XZ",
-"?BSMasterParticleSystem_ctor@BSMasterParticleSystem@f4m_141cf9fe0@@QEAAPEAV12@XZ": "??0BSMasterParticleSystem@@QEAA@XZ",
-"?BSTArray_ConditionalRemove@f4m_141cfa180@@YAXPEAV?$BSTArray@V?$NiPointer@VNiAVObject@f4m_141cfa180@@@f4m_141cfa180@@VBSTArrayHeapAllocator@@@1@AEBUEmitterObjectExpired@1@_N@Z": "??$ConditionalRemove@V<lambda_48f64aaa8886ad596a48d9470fb6450f>@@@?$BSTArray@V?$NiPointer@VNiAVObject@@@@VBSTArrayHeapAllocator@@@@QEAAXAEAV<lambda_48f64aaa8886ad596a48d9470fb6450f>@@_N@Z",
-"?ChildHasActiveParticles@BSMasterParticleSystem@f4m_141cfa180@@IEBA_NXZ": "?ChildHasActiveParticles@BSMasterParticleSystem@@IEBA_NXZ",
-"?CreateClone@BSMasterParticleSystem@f4m_141cf9cb0@@UEAAPEAVNiObject@2@AEAVNiCloningProcess@2@@Z": "?CreateClone@BSMasterParticleSystem@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
-"?CreateObject@BSMasterParticleSystem@f4m_141cf9fe0@@SAPEAVNiObject@@XZ": "?CreateObject@BSMasterParticleSystem@@SAPEAVNiObject@@XZ",
-"?DAT_1438cc980@f4m_141cf9fe0@@3VMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141cf9fe0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_Allocate@MemoryManager@f4m_141cf9fe0@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?MemoryManager_UpdateInitState@MemoryManager@f4m_141cf9fe0@@SAXPEAV12@PEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?NiNode_CopyMembers@NiObject@f4m_141cf9cb0@@QEAAXPEAV12@AEAVNiCloningProcess@2@@Z": "?CopyMembers@NiNode@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
-"?UpdateDownwardPass@BSMasterParticleSystem@f4m_141cfa180@@UEAAXAEAVNiUpdateData@2@I@Z": "?UpdateDownwardPass@BSMasterParticleSystem@@UEAAXAEAVNiUpdateData@@I@Z",
-"?UpdateDownwardPass@NiNode@f4m_141cfa180@@UEAAXAEAVNiUpdateData@2@I@Z": "?UpdateDownwardPass@NiNode@@UEAAXAEAVNiUpdateData@@I@Z",
-"?etMemContextS@f4m_141cf9cb0@@3HA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?etMemContextS@f4m_141cf9fe0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?etMemContextS@f4m_141cfa180@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
-"3": {
-"??0BSMasterParticleSystem@f4m_141cfa070@@QEAA@XZ": "??0BSMasterParticleSystem@@QEAA@XZ",
-"??0NiNode@f4m_141cfa070@@QEAA@I@Z": "??0NiNode@@QEAA@I@Z",
-"??_7BSMasterParticleSystem@f4m_141cfa070@@6B@": "??_7BSMasterParticleSystem@@6B@"
-},
-"4": {
-"??RSortFunctor@?A0x@f4m_141cfb120@@QEBAHPEBVNiAVObject@2@0@Z": "??RSortFunctor@?A0x009b7354@@QEBAHPEBVNiAVObject@@0@Z"
 }
 }

@@ -1,5 +1,13 @@
 {
-"1": {
+"2": {
+"??0BSShaderProperty@f4m_142831a00@@QEAA@XZ": "??0BSShaderProperty@@QEAA@XZ",
+"??0BSWaterShaderProperty@f4m_142831a00@@QEAA@XZ": "??0BSWaterShaderProperty@@QEAA@XZ",
+"??0NiPlane@f4m_142831a00@@QEAA@XZ": "??0NiPlane@@QEAA@XZ",
+"??_7BSWaterShaderProperty@f4m_142831a00@@6B@": "??_7BSWaterShaderProperty@@6B@",
+"?BSTArrayBase_ctor@f4m_142831a00@@YAXPEAUBSTArrayBase@@@Z": "??0BSTArrayBase@@QEAA@XZ",
+"?BSTArrayHeapAllocator_ctor@f4m_142831a00@@YAXPEAVBSTArrayHeapAllocator@@@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ"
+},
+"3": {
 "??1BSShaderProperty_FUN_1427bb9d0@f4m_142831a80@@UEAA@XZ": "??1BSShaderProperty@@UEAA@XZ",
 "??1BSWaterShaderProperty@f4m_142831a80@@UEAA@XZ": "??1BSWaterShaderProperty@@UEAA@XZ",
 "??_7BSWaterShaderProperty@f4m_142831a80@@6B@": "??_7BSWaterShaderProperty@@6B@",
@@ -37,7 +45,6 @@
 "?BSWaterShaderProperty_CreateObject@f4m_1428324f0@@YAXXZ": "?CreateObject@BSWaterShaderProperty@@SAPEAVNiObject@@XZ",
 "?BSWaterShaderProperty_DoClearRenderPasses@f4m_1428324c0@@YAXPEAUObject@1@@Z": "?DoClearRenderPasses@BSWaterShaderProperty@@EEAAXXZ",
 "?BSWaterShaderProperty_ForEachTexture@f4m_142832300@@YAHPEAUBSWaterShaderProperty@1@PEAVTextureVisitor@1@@Z": "?ForEachTexture@BSWaterShaderProperty@@UEAAHAEAVForEachVisitor@BSShaderProperty@@@Z",
-"?BSWaterShaderProperty_GetMaterialType@f4m_142832560@@YAIPEBVBSWaterShaderProperty@1@@Z": "?GetMaterialType@BSWaterShaderProperty@@MEBAIXZ",
 "?BSWaterShaderProperty_GetRenderPasses@BSWaterShaderProperty@f4m_142831b10@@QEAAPEAUBSRenderPassList@2@PEAXHPEAUBSShaderAccumulatorW@2@@Z": "?GetRenderPasses@BSWaterShaderProperty@@UEAAPEAVRenderPassArray@BSShaderProperty@@PEAVBSGeometry@@IPEAVBSShaderAccumulator@@@Z",
 "?BSWaterShaderProperty_GetRenderPasses_LocalMap@f4m_1428320f0@@YAPEAPEAUMaterial_1428320f0@1@PEAUProperty_1428320f0@1@PEAUGeometry_1428320f0@1@@Z": "?GetRenderPasses_LocalMap@BSWaterShaderProperty@@UEAAPEAVRenderPassArray@BSShaderProperty@@PEAVBSGeometry@@IPEAVBSShaderAccumulator@@@Z",
 "?BSWaterShaderProperty_GetSimpleRenderPassArray@f4m_142831b10@@YAPEAUBSRenderPassList@1@PEAUBSWaterShaderProperty@1@PEAXHPEAUBSShaderAccumulatorW@1@@Z": "?GetSimpleRenderPassArray@BSWaterShaderProperty@@QEAAPEAVRenderPassArray@BSShaderProperty@@PEAVBSGeometry@@@Z",
@@ -57,7 +64,6 @@
 "?BSWaterShaderProperty_bForceLowDetailWater@f4m_142c093b0@@3PEAXEA": "?bForceLowDetailWater@BSWaterShaderProperty@@2V?$SettingT@VINISettingCollection@@@@A",
 "?BSWaterShaderProperty_ctor@f4m_1428316e0@@YAPEAVBSWaterShaderProperty@1@PEAX@Z": "??0BSWaterShaderProperty@@QEAA@XZ",
 "?BSWaterShaderProperty_dtor@f4m_142832500@@YAXPEAXH@Z": "??1BSWaterShaderProperty@@UEAA@XZ",
-"?BSWaterShaderProperty_ms_RTTI@f4m_142832580@@3UNiRTTI@1@B": "?ms_RTTI@BSWaterShaderProperty@@2VNiRTTI@@B",
 "?BSWaterShaderProperty_ms_RTTI@f4m_142b4bc80@@3UTypeRegistration@1@A": "?ms_RTTI@BSWaterShaderProperty@@2VNiRTTI@@B",
 "?BSWaterShaderProperty_scalar_deleting_destructor@f4m_142832500@@YAPEAXPEAXH@Z": "??_EBSWaterShaderProperty@@UEAAPEAXI@Z",
 "?BSWaterShaderUniqueFeatures_GetNumSpecularLightsMask@f4m_142832570@@YAII@Z": "?GetNumSpecularLightsMask@BSWaterShaderUniqueFeatures@@YAII@Z",
@@ -89,7 +95,6 @@
 "?DestroyINISetting_bForceLowDetailWater_Water@f4m_142c093b0@@YAXXZ": "`dynamic atexit destructor for 'BSWaterShaderProperty::bForceLowDetailWater''",
 "?GetDebugRenderPasses@BSWaterShaderProperty@f4m_1428321d0@@QEAAPEAVRenderPassArray@BSShaderProperty@2@PEAVBSGeometry@2@@Z": "?GetDebugRenderPasses@BSWaterShaderProperty@@QEAAPEAVRenderPassArray@BSShaderProperty@@PEAVBSGeometry@@@Z",
 "?GetDepthPasses@f4m_142832030@@YAPEAUBloodSplatterPassList@1@PEAUWaterShaderPropertyView@1@PEAXI1@Z": "?GetRenderPasses_ShadowMapOrMask@BSWaterShaderProperty@@UEAAPEAVRenderPassArray@BSShaderProperty@@PEAVBSGeometry@@IPEAVBSShaderAccumulator@@@Z",
-"?GetRTTI@BSWaterShaderProperty@f4m_142832580@@UEBAPEBUNiRTTI@2@XZ": "?GetRTTI@BSWaterShaderProperty@@UEBAPEBVNiRTTI@@XZ",
 "?InitINISetting_bForceLowDetailWater_Water@f4m_142b4bc20@@YAXXZ": "`dynamic initializer for 'BSWaterShaderProperty::bForceLowDetailWater''",
 "?MemoryManager_Deallocate@f4m_142832500@@YAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_GetThreadScrapHeap@f4m_142831870@@YA_K_K@Z": "?GetThreadScrapHeap@MemoryManager@@QEAAPEAVScrapHeap@@XZ",
@@ -124,13 +129,5 @@
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "ScrapHeap_Allocate": "?Allocate@ScrapHeap@@QEAAPEAX_K0@Z",
 "etMemContextS": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
-"2": {
-"??0BSShaderProperty@f4m_142831a00@@QEAA@XZ": "??0BSShaderProperty@@QEAA@XZ",
-"??0BSWaterShaderProperty@f4m_142831a00@@QEAA@XZ": "??0BSWaterShaderProperty@@QEAA@XZ",
-"??0NiPlane@f4m_142831a00@@QEAA@XZ": "??0NiPlane@@QEAA@XZ",
-"??_7BSWaterShaderProperty@f4m_142831a00@@6B@": "??_7BSWaterShaderProperty@@6B@",
-"?BSTArrayBase_ctor@f4m_142831a00@@YAXPEAUBSTArrayBase@@@Z": "??0BSTArrayBase@@QEAA@XZ",
-"?BSTArrayHeapAllocator_ctor@f4m_142831a00@@YAXPEAVBSTArrayHeapAllocator@@@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ"
 }
 }

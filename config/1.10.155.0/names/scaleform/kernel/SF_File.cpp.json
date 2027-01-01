@@ -1,5 +1,8 @@
 {
-"1": {
+"2": {
+"?CopyFromStream@BufferedFile@Scaleform@f4m_14239db40@@UEAAHPEAVFile@23@H@Z": "?CopyFromStream@BufferedFile@Scaleform@@UEAAHPEAVFile@2@H@Z"
+},
+"3": {
 "??0BufferedFile@Scaleform@f4m_14239d910@@QEAA@PEAVFile@12@@Z": "??0BufferedFile@Scaleform@@QEAA@PEAVFile@1@@Z",
 "?BufferedWrite@BufferedStream@f4m_14239e210@@QEAAHPEBXH@Z": "?Write@BufferedFile@Scaleform@@UEAAHPEBEH@Z",
 "?DAT_142d274a0@f4m_14239d8a0@@3PAEA": "??_7RefCountImplCore@Scaleform@@6B@",
@@ -46,8 +49,5 @@
 "Scaleform_Memory_pGlobalHeap": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "Scaleform_RefCountImplCore_dtor": "??1RefCountImplCore@Scaleform@@UEAA@XZ",
 "Scaleform_RefCountImpl_Release": "?Release@RefCountImpl@Scaleform@@QEAAXXZ"
-},
-"2": {
-"?CopyFromStream@BufferedFile@Scaleform@f4m_14239db40@@UEAAHPEAVFile@23@H@Z": "?CopyFromStream@BufferedFile@Scaleform@@UEAAHPEAVFile@2@H@Z"
 }
 }

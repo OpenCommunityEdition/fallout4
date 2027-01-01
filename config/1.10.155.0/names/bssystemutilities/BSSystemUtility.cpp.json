@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "??1BSSystemUtility@f4m_14292c470@@UEAA@XZ": "??1BSSystemUtility@@UEAA@XZ",
 "??_7BSSystemUtility@f4m_14292c470@@6B@": "??_7BSSystemUtility@@6B@",
 "?BSCacheDriveSystemUtility_Destroy@f4m_14292c5f0@@YAXPEAUPool_14292c5f0@1@@Z": "?Destroy@BSCacheDriveSystemUtility@@QEAAXXZ",
@@ -26,20 +26,10 @@
 "?BSSystemUtility_DisplayMarketplaceDialog@f4m_14292c740@@YAX_J@Z": "?DisplayMarketplaceDialog@BSSystemUtility@@QEAAXI@Z",
 "?BSSystemUtility_DisplayNoUserWarningDialog@f4m_14292c730@@YAX_J@Z": "?DisplayNoUserWarningDialog@BSSystemUtility@@QEAAXXZ",
 "?BSSystemUtility_DisplaySelectUserDialogAsync@f4m_14292c720@@YAX_J@Z": "?DisplaySelectUserDialogAsync@BSSystemUtility@@QEAAXP6AX_N@Z@Z",
-"?BSSystemUtility_DoAuthenticateUser@f4m_14292c9a0@@YAXPEAVBSSystemUtility@1@@Z": "?DoAuthenticateUser@BSSystemUtility@@EEAAXXZ",
-"?BSSystemUtility_DoDestroy@f4m_14292c9b0@@YAXPEAVBSSystemUtility@1@@Z": "?DoDestroy@BSSystemUtility@@EEAAXXZ",
-"?BSSystemUtility_DoDisplayMarketplaceDialog@f4m_14292c9c0@@YAXPEAVBSSystemUtility@1@@Z": "?DoDisplayMarketplaceDialog@BSSystemUtility@@EEAAXI@Z",
-"?BSSystemUtility_DoGetAdditionalContentIsAvailable@f4m_14292c9d0@@YA_NPEBVBSSystemUtility@1@@Z": "?DoGetAdditionalContentIsAvailable@BSSystemUtility@@EEBA_NI@Z",
-"?BSSystemUtility_DoGetAdditionalContentIsDownloaded@f4m_14292c9e0@@YA_NPEBVBSSystemUtility@1@@Z": "?DoGetAdditionalContentIsDownloaded@BSSystemUtility@@EEBA_NI@Z",
-"?BSSystemUtility_DoGetAdditionalContentIsInstalled@f4m_14292c9f0@@YA_NPEBVBSSystemUtility@1@@Z": "?DoGetAdditionalContentIsInstalled@BSSystemUtility@@EEBA_NI@Z",
-"?BSSystemUtility_DoGetAdditionalContentIsOwned@f4m_14292ca00@@YA_NPEBVBSSystemUtility@1@@Z": "?DoGetAdditionalContentIsOwned@BSSystemUtility@@EEBA_NI@Z",
-"?BSSystemUtility_DoInitialize@f4m_14292ca10@@YAXPEAVBSSystemUtility@1@@Z": "?DoInitialize@BSSystemUtility@@EEAAXPEBD0I_N1@Z",
-"?BSSystemUtility_DoUpdate@f4m_14292ca20@@YAXPEAVBSSystemUtility@1@@Z": "?DoUpdate@BSSystemUtility@@EEAAXXZ",
 "?BSSystemUtility_GetAdditionalContentDataPrefix@f4m_14292c7a0@@YAXPEAUObject@1@@Z": "?GetAdditionalContentDataPrefix@BSSystemUtility@@QEBAPEBDI@Z",
 "?BSSystemUtility_GetAdditionalContentIsAvailable@f4m_14292c760@@YAX_J@Z": "?GetAdditionalContentIsAvailable@BSSystemUtility@@QEBA_NI@Z",
 "?BSSystemUtility_GetAdditionalContentIsDownloaded@f4m_14292c780@@YAXPEAUObject@1@@Z": "?GetAdditionalContentIsDownloaded@BSSystemUtility@@QEBA_NI@Z",
 "?BSSystemUtility_GetAdditionalContentIsOwned@f4m_14292c750@@YAX_J@Z": "?GetAdditionalContentIsOwned@BSSystemUtility@@QEBA_NI@Z",
-"?BSSystemUtility_GetAuthenticationInfo@f4m_14292ca30@@YAXPEAVBSSystemUtility@1@@Z": "?GetAuthenticationInfo@BSSystemUtility@@UEAAXAEAPEADAEA_K@Z",
 "?BSSystemUtility_GetUserIcon@f4m_14292c6f0@@YAX_J@Z": "?GetUserIcon@BSSystemUtility@@QEBA_NAEAUAutoScrapBuffer@MemoryManager@@AEAH1@Z",
 "?BSSystemUtility_GetUserNameA@f4m_14292c6e0@@YAX_J@Z": "?GetUserNameA@BSSystemUtility@@QEBAXPEAD_K@Z",
 "?BSSystemUtility_GetUserSignedIn@f4m_14292c6d0@@YAX_J@Z": "?GetUserSignedIn@BSSystemUtility@@QEBA_NXZ",

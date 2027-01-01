@@ -1,23 +1,14 @@
 {
-"1": {
-"??0?$AutoRegisterCreator@VBShkVisibilityController@f4m_14171c1c0@@V?$BSTCreateFactoryManager@VBSFixedString@f4m_14171c1c0@@VBShkNonTransformController@2@$0CA@@2@@f4m_14171c1c0@@QEAA@AEAVBSFixedString@1@@Z": "??0?$AutoRegisterCreator@VBShkVisibilityController@@V?$BSTCreateFactoryManager@VBSFixedString@@VBShkNonTransformController@@$0CA@@@@@QEAA@AEBVBSFixedString@@@Z",
-"??0?$AutoRegisterFactory@U?$BSTDerivedCreator@VBShkVisibilityController@f4m_14171c210@@VBShkNonTransformController@2@@f4m_14171c210@@V?$BSTCreateFactoryManager@VBSFixedString@f4m_14171c210@@VBShkNonTransformController@2@$0CA@@2@@f4m_14171c210@@QEAA@AEAVBSFixedString@1@@Z": "??0?$AutoRegisterFactory@U?$BSTDerivedCreator@VBShkVisibilityController@@VBShkNonTransformController@@@@V?$BSTCreateFactoryManager@VBSFixedString@@VBShkNonTransformController@@$0CA@@@@@QEAA@AEBVBSFixedString@@@Z",
-"??_7?$AutoRegisterCreator@VBShkVisibilityController@f4m_14171c1c0@@V?$BSTCreateFactoryManager@VBSFixedString@f4m_14171c1c0@@VBShkNonTransformController@2@$0CA@@2@@f4m_14171c1c0@@6B@": "??_7?$AutoRegisterCreator@VBShkVisibilityController@@V?$BSTCreateFactoryManager@VBSFixedString@@VBShkNonTransformController@@$0CA@@@@@6B@",
-"??_7?$AutoRegisterFactory@U?$BSTDerivedCreator@VBShkVisibilityController@f4m_14171c1c0@@VBShkNonTransformController@2@@f4m_14171c1c0@@V?$BSTCreateFactoryManager@VBSFixedString@f4m_14171c1c0@@VBShkNonTransformController@2@$0CA@@2@@f4m_14171c1c0@@6B@": "??_7?$AutoRegisterFactory@U?$BSTDerivedCreator@VBShkVisibilityController@@VBShkNonTransformController@@@@V?$BSTCreateFactoryManager@VBSFixedString@@VBShkNonTransformController@@$0CA@@@@@6B@",
-"??_7?$AutoRegisterFactory@U?$BSTDerivedCreator@VBShkVisibilityController@f4m_14171c210@@VBShkNonTransformController@2@@f4m_14171c210@@V?$BSTCreateFactoryManager@VBSFixedString@f4m_14171c210@@VBShkNonTransformController@2@$0CA@@2@@f4m_14171c210@@6B@": "??_7?$AutoRegisterFactory@U?$BSTDerivedCreator@VBShkVisibilityController@@VBShkNonTransformController@@@@V?$BSTCreateFactoryManager@VBSFixedString@@VBShkNonTransformController@@$0CA@@@@@6B@",
-"??_7?$IBSTCreator@VBShkNonTransformController@f4m_14171c2f0@@@f4m_14171c2f0@@6B@": "??_7?$IBSTCreator@VBShkNonTransformController@@@@6B@",
-"??_7?$IBSTCreator@VBShkNonTransformController@f4m_14171c340@@@f4m_14171c340@@6B@": "??_7?$IBSTCreator@VBShkNonTransformController@@@@6B@",
-"??_7?$IBSTCreator@VBShkNonTransformController@f4m_14171c390@@@f4m_14171c390@@6B@": "??_7?$IBSTCreator@VBShkNonTransformController@@@@6B@",
+"2": {
+"?BShkFloatController_GetRawValue@f4m_14171c160@@YAMXZ": "?GetRawValue@BShkFloatController@@QEBAMAEBVhkbGeneratorOutput@@@Z",
+"?EnableOwner14171c160_Sync@f4m_14171c160@@YAXPEAUEnableOwner14171c160@1@@Z": "?Sync@BShkVisibilityController@@UEAAXAEBVhkbGeneratorOutput@@@Z"
+},
+"3": {
 "??_7BShkVisibilityController@f4m_14171c450@@6B@": "??_7BShkVisibilityController@@6B@",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?BSFixedString_ctor@f4m_142ae1290@@YAPEAXPEAXPEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
 "?BSFixedString_dtor@f4m_142ae1290@@YAPEAXPEAX@Z": "??1BSFixedString@@QEAA@XZ",
-"?BSTDerivedCreator_Destroy@f4m_14171c4b0@@YAXPEAXPEAVBShkNonTransformController@1@@Z": "?Destroy@?$BSTDerivedCreator@VBShkVisibilityController@@VBShkNonTransformController@@@@UEBAXPEBVBShkNonTransformController@@@Z",
-"?BSTScatterTableBase_SetAtImpl@CreatorMap@f4m_14171c1c0@@QEAA_NAEAVBSFixedString@2@AEAPEAV?$IBSTCreator@VBShkNonTransformController@f4m_14171c1c0@@@2@@Z": "?SetAtImpl@?$BSTScatterTableBase@U?$BSTScatterTableTraits@VBSFixedString@@PEBU?$IBSTCreator@VBShkNonTransformController@@@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@VBSFixedString@@@@U?$Allocator@U?$BSTScatterTableEntry@VBSFixedString@@PEBU?$IBSTCreator@VBShkNonTransformController@@@@UBSTScatterTableDefaultKVStorage@@@@@?$BSTStaticHashMapBase@VBSFixedString@@PEBU?$IBSTCreator@VBShkNonTransformController@@@@$0CA@UBSTScatterTableDefaultHashPolicy@@@@$0CA@@@@@IEAA_NAEBVBSFixedString@@AEBQEBU?$IBSTCreator@VBShkNonTransformController@@@@@Z",
-"?BSTScatterTableBase_SetAtImpl@CreatorMap@f4m_14171c210@@QEAA_NAEAVBSFixedString@2@AEAPEAV?$IBSTCreator@VBShkNonTransformController@f4m_14171c210@@@2@@Z": "?SetAtImpl@?$BSTScatterTableBase@U?$BSTScatterTableTraits@VBSFixedString@@PEBU?$IBSTCreator@VBShkNonTransformController@@@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@VBSFixedString@@@@U?$Allocator@U?$BSTScatterTableEntry@VBSFixedString@@PEBU?$IBSTCreator@VBShkNonTransformController@@@@UBSTScatterTableDefaultKVStorage@@@@@?$BSTStaticHashMapBase@VBSFixedString@@PEBU?$IBSTCreator@VBShkNonTransformController@@@@$0CA@UBSTScatterTableDefaultHashPolicy@@@@$0CA@@@@@IEAA_NAEBVBSFixedString@@AEBQEBU?$IBSTCreator@VBShkNonTransformController@@@@@Z",
 "?BSTScatterTableBase_SetAtImpl@f4m_142ae1290@@YAPEAXPEAX00@Z": "?SetAtImpl@?$BSTScatterTableBase@U?$BSTScatterTableTraits@VBSFixedString@@PEBU?$IBSTCreator@VBShkNonTransformController@@@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@VBSFixedString@@@@U?$Allocator@U?$BSTScatterTableEntry@VBSFixedString@@PEBU?$IBSTCreator@VBShkNonTransformController@@@@UBSTScatterTableDefaultKVStorage@@@@@?$BSTStaticHashMapBase@VBSFixedString@@PEBU?$IBSTCreator@VBShkNonTransformController@@@@$0CA@UBSTScatterTableDefaultHashPolicy@@@@$0CA@@@@@IEAA_NAEBVBSFixedString@@AEBQEBU?$IBSTCreator@VBShkNonTransformController@@@@@Z",
-"?BSTSingletonImplicit_QInstance@f4m_14171c1c0@@YAPEAUFactoryManager@1@XZ": "?QInstance@?$BSTSingletonImplicit@V?$BSTFactoryManager@VBSFixedString@@U?$IBSTCreator@VBShkNonTransformController@@@@$0CA@VBSTSingletonImplicit@@@@@@SAAEAV?$BSTFactoryManager@VBSFixedString@@U?$IBSTCreator@VBShkNonTransformController@@@@$0CA@VBSTSingletonImplicit@@@@XZ",
-"?BSTSingletonImplicit_QInstance@f4m_14171c210@@YAPEAUFactoryManager@1@XZ": "?QInstance@?$BSTSingletonImplicit@V?$BSTFactoryManager@VBSFixedString@@U?$IBSTCreator@VBShkNonTransformController@@@@$0CA@VBSTSingletonImplicit@@@@@@SAAEAV?$BSTFactoryManager@VBSFixedString@@U?$IBSTCreator@VBShkNonTransformController@@@@$0CA@VBSTSingletonImplicit@@@@XZ",
 "?BSTSingletonImplicit_QInstance@f4m_142ae1290@@YAPEAUObject_142ae1290@1@XZ": "?QInstance@?$BSTSingletonImplicit@V?$BSTFactoryManager@VBSFixedString@@U?$IBSTCreator@VBShkNonTransformController@@@@$0CA@VBSTSingletonImplicit@@@@@@SAAEAV?$BSTFactoryManager@VBSFixedString@@U?$IBSTCreator@VBShkNonTransformController@@@@$0CA@VBSTSingletonImplicit@@@@XZ",
 "?BShkVisibilityControllerForceRef@f4m_14171c1b0@@YAXXZ": "?BShkVisibilityControllerForceRef@@YAXXZ",
 "?BShkVisibilityController_QAVObjectTarget@f4m_14171c4d0@@YAPEAXPEAUUnkObject@1@@Z": "?QAVObjectTarget@BShkVisibilityController@@QEBAPEAVNiAVObject@@XZ",
@@ -27,34 +18,18 @@
 "?DAT_142ce9a90@f4m_142bfc9c0@@3DA": "??_7?$IBSTCreator@VBShkNonTransformController@@@@6B@",
 "?DAT_142dc2110@f4m_142ae1290@@3PAEA": "??_7?$AutoRegisterFactory@U?$BSTDerivedCreator@VBShkVisibilityController@@VBShkNonTransformController@@@@V?$BSTCreateFactoryManager@VBSFixedString@@VBShkNonTransformController@@$0CA@@@@@6B@",
 "?DAT_142dc2130@f4m_142ae1290@@3PAEA": "??_7?$AutoRegisterCreator@VBShkVisibilityController@@V?$BSTCreateFactoryManager@VBSFixedString@@VBShkNonTransformController@@$0CA@@@@@6B@",
-"?DAT_1438cc980@f4m_14171c2f0@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cc980@f4m_14171c340@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cc980@f4m_14171c390@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cc980@f4m_14171c3e0@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cc980@f4m_14171c450@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_14171c2f0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?DAT_1438cce00@f4m_14171c340@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?DAT_1438cce00@f4m_14171c390@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_1438cce00@f4m_14171c3e0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_1438cce00@f4m_14171c450@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_UpdateInitState@f4m_14171c2f0@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?MemoryManager_UpdateInitState@f4m_14171c340@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?MemoryManager_UpdateInitState@f4m_14171c390@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?MemoryManager_UpdateInitState@f4m_14171c3e0@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?MemoryManager_UpdateInitState@f4m_14171c450@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?ScalarDeletingDestructor@f4m_14171c2f0@@YAPEAXPEAU?$AutoRegisterCreator@VBShkVisibilityController@f4m_14171c2f0@@V?$BSTCreateFactoryManager@VBSFixedString@f4m_14171c2f0@@VBShkNonTransformController@2@$0CA@@2@@1@I@Z": "??_E?$AutoRegisterCreator@VBShkVisibilityController@@V?$BSTCreateFactoryManager@VBSFixedString@@VBShkNonTransformController@@$0CA@@@@@UEAAPEAXI@Z",
-"?ScalarDeletingDestructor@f4m_14171c340@@YAPEAXPEAV?$AutoRegisterFactory@U?$BSTDerivedCreator@VBShkVisibilityController@f4m_14171c340@@VBShkNonTransformController@2@@f4m_14171c340@@V?$BSTCreateFactoryManager@VBSFixedString@f4m_14171c340@@VBShkNonTransformController@2@$0CA@@2@@1@I@Z": "??_E?$AutoRegisterFactory@U?$BSTDerivedCreator@VBShkVisibilityController@@VBShkNonTransformController@@@@V?$BSTCreateFactoryManager@VBSFixedString@@VBShkNonTransformController@@$0CA@@@@@UEAAPEAXI@Z",
-"?ScalarDeletingDestructor@f4m_14171c390@@YAPEAXPEAU?$BSTDerivedCreator@VBShkVisibilityController@f4m_14171c390@@VBShkNonTransformController@2@@1@I@Z": "??_E?$BSTDerivedCreator@VBShkVisibilityController@@VBShkNonTransformController@@@@UEAAPEAXI@Z",
 "?atexit_f@f4m_142ae1290@@YAXPEAI@Z": "atexit",
 "?destroy_registerVisController@f4m_142ae1290@@YAXXZ": "`dynamic atexit destructor for 'registerVisController''",
 "?destroy_registerVisController@f4m_142bfc9c0@@YAXXZ": "`dynamic atexit destructor for 'registerVisController''",
 "?init_registerVisController@f4m_142ae1290@@YAXXZ": "`dynamic initializer for 'registerVisController''",
 "?registerVisController_f@f4m_142ae1290@@3PEAXEA": "registerVisController",
 "?registerVisController_f@f4m_142bfc9c0@@3PEAXEA": "registerVisController"
-},
-"2": {
-"?BShkFloatController_GetRawValue@f4m_14171c160@@YAMXZ": "?GetRawValue@BShkFloatController@@QEBAMAEBVhkbGeneratorOutput@@@Z",
-"?EnableOwner14171c160_Sync@f4m_14171c160@@YAXPEAUEnableOwner14171c160@1@@Z": "?Sync@BShkVisibilityController@@UEAAXAEBVhkbGeneratorOutput@@@Z"
 }
 }

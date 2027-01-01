@@ -1,0 +1,12 @@
+// The inline functions and templates of headers that the original's compiler wrote out for BSFaceGenMorph.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSGeometry;
+struct __declspec(dllexport) FffTriDiffMorphS;
+struct __declspec(dllexport) FffTriStatMorphS;
+struct __declspec(dllexport) FffTriMorphS;
+
+#include "bscore/bstarray.h"
+#include "facegen/trifileio.hpp"
+#include "gamebryo/corelibs/nimain/bsgeometry.h"
+
+template short const & BSTArray<short, BSTArrayHeapAllocator>::operator[](unsigned int) const;

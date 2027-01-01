@@ -81,11 +81,3 @@ int InitMovementTweenerAgentFixedDeltaCreator_142b3a380() {
     return atexit(destroy_autoRegisterMovementTweenerAgentFixedDelta);
 }
 }   // namespace f4m_142b3a380
-
-// @f4 0x142c02660
-// `dynamic atexit destructor for 'fTweenerAnimDurationOffsetS''
-namespace f4m_142c02670 {
-// src: PC_PDB_2019 0x142b3a500: fTweenerAnimDurationOffsetS. One definition, two functions: its dynamic initializer 0x142b3a500 and its atexit
-// destructor 0x142c02670.
-SettingT<INISettingCollection> fTweenerAnimDurationOffsetS("fTweenerAnimDurationOffset:Pathfinding", 0.1f);
-}   // namespace f4m_142c02670

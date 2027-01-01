@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "??0SessionExternalAuthRequest@bnet@f4m_1426c3650@@QEAA@PEBXAEBUExternalCredentials@2@PEBD0UOptionalLanguage@2@AEBUCbBase_1426d9e70@2@@Z": "??0SessionExternalAuthRequest@bnet@@QEAA@AEBVGlobalInfo@1@AEBUExternalAuthInfo@1@PEBDW4Platform@1@V?$Optional@W4Language@bnet@@$00@1@AEBV?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@1@@Z",
 "??0SessionTokenRequest@bnet@f4m_1426c3650@@QEAA@PEBX0AEBUCbBase_1426d9e70@2@@Z": "??0SessionTokenRequest@bnet@@IEAA@AEBVGlobalInfo@1@PEBDAEBV?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@1@@Z",
 "??1Base_1426c3810@f4m_1426c3810@@UEAA@XZ": "??1BaseHttpRequest@bnet@@UEAA@XZ",

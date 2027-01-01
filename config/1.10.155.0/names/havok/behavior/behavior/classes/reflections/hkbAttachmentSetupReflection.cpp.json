@@ -1,10 +1,7 @@
 {
-"1": {
-"??0hkEnum_ctor@f4m_141ddfbe0@@QEAA@XZ": "??0?$hkEnum@W4AttachmentType@hkbAttachmentSetup@@C@@QEAA@XZ",
-"?DAT_142c4a7c0@f4m_141ddfc00@@3PAEA": "??_7hkBaseObject@@6B@",
+"2": {
 "?DAT_142e48b20@f4m_141ddfba0@@3EA": "??_7hkbAttachmentSetup@@6B@",
 "?DAT_142e48b20@f4m_141ddfbd0@@3PAEA": "??_7hkbAttachmentSetup@@6B@",
-"?DAT_142e48b20@f4m_141ddfbf0@@3PAEA": "??_7hkbAttachmentSetup@@6B@",
 "?DAT_143856198@f4m_142af9a40@@3_KA": "hkbAttachmentSetupClass_Members+0x128",
 "?DAT_146565a68@f4m_142af9a50@@3PEBDEB": "?hkbAttachmentSetupTypeInfo@@3VhkTypeInfo@@B+0x8",
 "?DAT_146565a70@f4m_142af9a50@@3PEAXEA": "?hkbAttachmentSetupTypeInfo@@3VhkTypeInfo@@B+0x10",
@@ -18,7 +15,6 @@
 "?getVtablehkbAttachmentSetup_f@f4m_141ddfbd0@@YAPEAXXZ": "getVtablehkbAttachmentSetup",
 "?getVtablehkbAttachmentSetup_f@f4m_142af9a50@@YAPEAXXZ": "getVtablehkbAttachmentSetup",
 "?hkClass_ctor@f4m_142af99c0@@YAXPEAXPEBD0I_JH0I0I02HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141ddfc20@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkReferencedObjectClass_f@f4m_142af99c0@@3PAEA": "?hkReferencedObjectClass@@3VhkClass@@B",
 "?hkbAttachmentSetupAttachmentTypeEnum@f4m_142af9a40@@3_KA": "?hkbAttachmentSetupAttachmentTypeEnum@@3PEBVhkClassEnum@@EB",
 "?hkbAttachmentSetupClass_Members_f@f4m_142af99c0@@3PAEA": "hkbAttachmentSetupClass_Members",
@@ -26,14 +22,9 @@
 "?hkbAttachmentSetupEnums@f4m_142af99c0@@3PAEA": "hkbAttachmentSetupEnums",
 "?hkbAttachmentSetupTypeInfo_f@f4m_142af9a50@@3PEBDEB": "?hkbAttachmentSetupTypeInfo@@3VhkTypeInfo@@B",
 "?hkbAttachmentSetup_Default@f4m_142af99c0@@3PAEA": "hkbAttachmentSetup_Default",
-"?hkbAttachmentSetup_ctor@f4m_141ddfbf0@@YAPEAUObject@1@PEAU21@@Z": "??0hkbAttachmentSetup@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hkbAttachmentSetup_dtor@f4m_141ddfc00@@YAPEAXPEAUObject@1@@Z": "??1hkbAttachmentSetup@@UEAA@XZ",
-"?hkbAttachmentSetup_op_delete@f4m_141ddfc20@@YAXPEAUGameObject@1@_K@Z": "??3hkbAttachmentSetup@@SAXPEAX_K@Z",
-"?hkbAttachmentSetup_op_new@f4m_141ddfc10@@YAPEAX_KPEAX@Z": "??2hkbAttachmentSetup@@SAPEAX_KPEAX@Z",
 "?init_hkbAttachmentSetupClass@f4m_142af99c0@@YAXXZ": "`dynamic initializer for 'hkbAttachmentSetupClass''",
 "?init_hkbAttachmentSetupClass_Members@f4m_142af9a40@@YAXXZ": "`dynamic initializer for 'hkbAttachmentSetupClass_Members''",
 "?init_hkbAttachmentSetupTypeInfo@f4m_142af9a50@@YAXXZ": "`dynamic initializer for 'hkbAttachmentSetupTypeInfo''",
-"?target_141ddfc70@f4m_141ddfc70@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkbAttachmentSetup@@UEAAPEAXI@Z",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
 }

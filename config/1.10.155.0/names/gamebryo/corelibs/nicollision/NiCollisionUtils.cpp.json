@@ -1,5 +1,8 @@
 {
-"1": {
+"2": {
+"?NiCollisionUtils_IntersectTriangle@f4m_141be2060@@YA_NAEBUNiPoint3@1@0000_NAEAU21@AEAM33@Z": "?IntersectTriangle@NiCollisionUtils@@YA_NAEBVNiPoint3@@0000_NAEAV2@AEAM33@Z"
+},
+"3": {
 "??0NiTriIntersect@f4m_141be1580@@QEAA@QEAPEAVNiPoint3@@AEBV2@01@Z": "??0NiTriIntersect@@QEAA@QEAPEAVNiPoint3@@AEBV1@01@Z",
 "??0NiTriIntersect@f4m_141be16f0@@QEAA@QEAPEAVNiPoint3@@AEBV2@01@Z": "??0NiTriIntersect@@QEAA@QEAPEAVNiPoint3@@AEBV1@01@Z",
 "?BoundingVolumeTestIntersect@NiCollisionUtils@f4m_141be1240@@YA_NMPEAVNiAVObject@2@0@Z": "?BoundingVolumeTestIntersect@NiCollisionUtils@@YA_NMPEAVNiAVObject@@0@Z",
@@ -30,8 +33,5 @@
 "?TestIntersect@NiBoundingVolume@f4m_141be1240@@SA_NMAEBV12@AEBVNiPoint3@@01@Z": "?TestIntersect@NiBoundingVolume@@SA_NMAEBV1@AEBVNiPoint3@@01@Z",
 "?TriTriFindIntersect@NiCollisionUtils@f4m_141be16f0@@YAHMPEAVNiAVObject@2@0_NAEAVIntersect@NiCollisionGroup@2@AEA_N@Z": "?TriTriFindIntersect@NiCollisionUtils@@YAHMPEAVNiAVObject@@0_NAEAVIntersect@NiCollisionGroup@@AEA_N@Z",
 "?TriTriTestIntersect@NiCollisionUtils@f4m_141be1580@@YAHMPEAVNiAVObject@2@0AEA_N@Z": "?TriTriTestIntersect@NiCollisionUtils@@YAHMPEAVNiAVObject@@0AEA_N@Z"
-},
-"2": {
-"?NiCollisionUtils_IntersectTriangle@f4m_141be2060@@YA_NAEBUNiPoint3@1@0000_NAEAU21@AEAM33@Z": "?IntersectTriangle@NiCollisionUtils@@YA_NAEBVNiPoint3@@0000_NAEAV2@AEAM33@Z"
 }
 }

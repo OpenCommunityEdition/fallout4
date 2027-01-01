@@ -756,37 +756,3 @@ bool ControlMap::DoRemapButton(const BSFixedString& aEventID, INPUT_DEVICE aeDev
     return bResult;
 }
 }   // namespace f4m_141b29e90
-
-// @f4 0x141b2a910
-// BSTArray<ControlMap::UserEventMapping,BSTArrayHeapAllocator>::ConstructItems<ControlMap::UserEventMapping const &>   bstarray.inl:1352
-namespace f4m_141b2a920 {
-// An interned string handle.  src: modding community (BSFixedString)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    void* data;
-};
-
-struct NamedSetting {
-    BSFixedString name;
-    uint32_t value;
-    uint8_t flagA;
-    uint8_t flagB;
-    uint8_t flagC;
-    uint32_t extra;
-};
-
-struct NamedSettingArray {
-    NamedSetting* data;
-};
-
-// Copy-constructs count settings from the template, starting at index.
-void BSTArray_ConstructItems(NamedSettingArray* array, uint32_t index, uint32_t count, const NamedSetting& value) {
-    NamedSetting* slot = array->data + index;
-    for (uint32_t i = 0; i < count; ++i, ++slot) {
-        new (slot) NamedSetting(value);
-    }
-}
-}   // namespace f4m_141b2a920

@@ -132,19 +132,3 @@ Precipitation::~Precipitation()
     spLastPrecip = 0;
 }
 }   // namespace f4m_140649190
-
-// @f4 0x1429da490
-// `dynamic initializer for 'fPrecipWindMult''   precipitation.cpp:74
-namespace f4m_1429da4a0 {
-// src: PC_PDB_2019 0x1429da4a0: fPrecipWindMult. One definition, two functions: its dynamic initializer 0x1429da4a0 and its atexit
-// destructor 0x142b70a80.
-SettingT<GameSettingCollection> fPrecipWindMult("fPrecipWindMult", 500.0f);
-}   // namespace f4m_1429da4a0
-
-// @f4 0x142b70a70
-// `dynamic atexit destructor for 'fPrecipWindMult''
-namespace f4m_142b70a80 {
-// src: PC_PDB_2019 0x1429da4a0: fPrecipWindMult. One definition, two functions: its dynamic initializer 0x1429da4a0 and its atexit
-// destructor 0x142b70a80.
-SettingT<GameSettingCollection> fPrecipWindMult("fPrecipWindMult", 500.0f);
-}   // namespace f4m_142b70a80

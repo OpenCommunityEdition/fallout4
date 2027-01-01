@@ -1,8 +1,16 @@
 {
-"1": {
+"2": {
+"?BGSPropertySheet_SetPropertyValue@BGSPropertySheet@f4m_1405a26e0@@QEAAXAEBVActorValueInfo@2@M@Z": "?SetPropertyValue@BGSPropertySheet@@QEAAXAEBVActorValueInfo@@M@Z",
+"?BSTSingletonImplicit_QInstance@f4m_1405a26e0@@YAAEAVActorValue@1@XZ": "?QInstance@?$BSTSingletonImplicit@VActorValue@@@@SAAEAVActorValue@@XZ",
+"?SetBaseActorValue@TESActorBase@f4m_1405a26e0@@UEAAXAEBVActorValueInfo@2@M@Z": "?SetBaseActorValue@TESActorBase@@UEAAXAEBVActorValueInfo@@M@Z",
+"?TESAIForm_SetAggression@TESAIForm@f4m_1405a26e0@@QEAAXE_N@Z": "?SetAggression@TESAIForm@@QEAAXE_N@Z",
+"?TESAIForm_SetAssistance@TESAIForm@f4m_1405a26e0@@QEAAXE@Z": "?SetAssistance@TESAIForm@@QEAAXE@Z",
+"?TESAIForm_SetConfidence@TESAIForm@f4m_1405a26e0@@QEAAXE_N@Z": "?SetConfidence@TESAIForm@@QEAAXE_N@Z",
+"?TESAIForm_SetEnergy@TESAIForm@f4m_1405a26e0@@QEAAXE_N@Z": "?SetEnergy@TESAIForm@@QEAAXE_N@Z",
+"?TESAIForm_SetMorality@TESAIForm@f4m_1405a26e0@@QEAAXE_N@Z": "?SetMorality@TESAIForm@@QEAAXE_N@Z"
+},
+"3": {
 "?AIProcess_Set3DUpdateFlag@f4m_1405a3050@@YA_K_KI00@Z": "?Set3DUpdateFlag@AIProcess@@QEAAXW4RESET_3D_FLAGS@@@Z",
-"?ActorValue_QASSISTANCE@f4m_1405a3080@@YAPEAXXZ": "?QASSISTANCE@ActorValue@@SAAEBVActorValueInfo@@XZ",
-"?ActorValue_QENERGY@f4m_1405a30a0@@YAPEAXXZ": "?QENERGY@ActorValue@@SAAEBVActorValueInfo@@XZ",
 "?AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC@f4m_1429d5870@@YAXXZ": "AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''",
 "?BGSLoadGameBuffer_LoadStringA@f4m_1405a2ac0@@YAXPEAUSourceFile1405a2ac0@1@PEAD@Z": "?LoadStringA@BGSLoadGameBuffer@@QEAAPEADPEAD@Z",
 "?BGSLocalizedString_SetString@f4m_1405a2ac0@@YAXPEAXPEAD@Z": "?SetString@BGSLocalizedString@@QEAAXPEBD@Z",
@@ -23,9 +31,7 @@
 "?BSTArray_Add_2@f4m_1405a2f50@@YAXPEAX@Z": "?Add@?$BSTArray@VEquippedWeapon@@VBSScrapArrayAllocator@@@@QEAAIAEBVEquippedWeapon@@@Z",
 "?BSTArray_Add_2@f4m_1405a2f90@@YAXPEAXPEAPEAUForm_1405a2f90@1@@Z": "?Add@?$BSTArray@VEquippedWeapon@@VBSScrapArrayAllocator@@@@QEAAIAEBVEquippedWeapon@@@Z",
 "?BSTSingletonImplicit_QInstance@f4m_1405a25d0@@YAPEAUActorValues1405a25d0@1@XZ": "?QInstance@?$BSTSingletonImplicit@VActorValue@@@@SAAEAVActorValue@@XZ",
-"?BSTSingletonImplicit_QInstance@f4m_1405a30a0@@YAPEAUInner_1405a30a0@1@XZ": "?QInstance@?$BSTSingletonImplicit@VActorValue@@@@SAAEAVActorValue@@XZ",
 "?CollectMatchingFormType_1405a2f10@f4m_1405a2f10@@YAHPEAUFormTypeCollector1405a2f10@1@AEBUFormEntry1405a2f10@1@@Z": "<lambda_dde97562af1ad477ecd5d941e6877240>::operator()",
-"?DAT_142c494e8@f4m_1429d57e0@@3MA": "__real@41700000",
 "?DAT_142c9c130@f4m_1405a3000@@3DA": "??_7MobIterOperator@@6B@",
 "?DAT_1438cc980@f4m_1405a3000@@3EA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_1405a3000@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
@@ -42,14 +48,10 @@
 "?DAT_1459dac28@f4m_1429d5900@@3MA": "vHk2BSScaleSC+0x8",
 "?DAT_1459dac34@f4m_1429d58d0@@3MA": "vBS2HkScaleSC+0x4",
 "?DAT_1459dac38@f4m_1429d58d0@@3MA": "vBS2HkScaleSC+0x8",
-"?DEG_15_f@f4m_1429d57e0@@3MA": "DEG_15",
 "?DEG_15_f@f4m_1429d5850@@3MA": "DEG_15",
 "?DEG_15_f@f4m_1429d5870@@3MA": "DEG_15",
-"?DEG_1_f@f4m_1429d57e0@@3MA": "DEG_1",
-"?DEG_1_f@f4m_1429d5800@@3MA": "DEG_1",
 "?DEG_1_f@f4m_1429d5890@@3MA": "DEG_1",
 "?DEG_1_f@f4m_1429d58b0@@3MA": "DEG_1",
-"?DEG_TO_RAD@f4m_1429d5800@@3MA": "DEG_TO_RAD",
 "?DestroyNiPtrArray_142b6e170@f4m_142b6e170@@YAXXZ": "`dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
 "?EmptyIdentifierSC_f@f4m_1429d5820@@3PAEA": "EmptyIdentifierSC",
 "?GetChange@BGSSaveLoadGame@f4m_1405a2850@@QEBA_NPEAVTESForm@@VBGSChangeFlags@2@@Z": "?GetChange@BGSSaveLoadGame@@QEBA_NPEAVTESForm@@VBGSChangeFlags@@@Z",
@@ -100,8 +102,6 @@
 "?fMaxDirectionAngleDifferenceToDetermineAlignedSC_f@f4m_1429d5870@@3MA": "fMaxDirectionAngleDifferenceToDetermineAlignedSC",
 "?fSmallAngleS_f@f4m_1429d5890@@3MA": "fSmallAngleS",
 "?fSmallAngleSpeedS_f@f4m_1429d58b0@@3MA": "fSmallAngleSpeedS",
-"?init_DEG_15@f4m_1429d57e0@@YAXXZ": "`dynamic initializer for 'DEG_15''",
-"?init_DEG_1@f4m_1429d5800@@YAXXZ": "`dynamic initializer for 'DEG_1''",
 "?lambda_085ea737@f4m_1405a2dd0@@YA_NAEBQEAX@Z": "<lambda_085ea7375cbbfec9c4fcb2d2709d7ced>::<helper_func_cdecl>",
 "?lambda_085ea737_op_call@f4m_1405a2db0@@YA_NPEAX0@Z": "<lambda_085ea7375cbbfec9c4fcb2d2709d7ced>::operator()",
 "?lambda_0ca6ef30_op_call@f4m_1405a2f50@@YAHPEAX@Z": "<lambda_0ca6ef309bb3c15bbeccbb5bba68b877>::operator()",
@@ -135,15 +135,5 @@
 "TESForm_RemoveChange": "?RemoveChange@TESForm@@UEAAXH@Z",
 "pPlayer": "?pPlayer@@3V?$NiPointer@VPlayerCharacter@@@@A",
 "pSaveLoadGame": "?pSaveLoadGame@@3PEAVBGSSaveLoadGame@@EA"
-},
-"2": {
-"?BGSPropertySheet_SetPropertyValue@BGSPropertySheet@f4m_1405a26e0@@QEAAXAEBVActorValueInfo@2@M@Z": "?SetPropertyValue@BGSPropertySheet@@QEAAXAEBVActorValueInfo@@M@Z",
-"?BSTSingletonImplicit_QInstance@f4m_1405a26e0@@YAAEAVActorValue@1@XZ": "?QInstance@?$BSTSingletonImplicit@VActorValue@@@@SAAEAVActorValue@@XZ",
-"?SetBaseActorValue@TESActorBase@f4m_1405a26e0@@UEAAXAEBVActorValueInfo@2@M@Z": "?SetBaseActorValue@TESActorBase@@UEAAXAEBVActorValueInfo@@M@Z",
-"?TESAIForm_SetAggression@TESAIForm@f4m_1405a26e0@@QEAAXE_N@Z": "?SetAggression@TESAIForm@@QEAAXE_N@Z",
-"?TESAIForm_SetAssistance@TESAIForm@f4m_1405a26e0@@QEAAXE@Z": "?SetAssistance@TESAIForm@@QEAAXE@Z",
-"?TESAIForm_SetConfidence@TESAIForm@f4m_1405a26e0@@QEAAXE_N@Z": "?SetConfidence@TESAIForm@@QEAAXE_N@Z",
-"?TESAIForm_SetEnergy@TESAIForm@f4m_1405a26e0@@QEAAXE_N@Z": "?SetEnergy@TESAIForm@@QEAAXE_N@Z",
-"?TESAIForm_SetMorality@TESAIForm@f4m_1405a26e0@@QEAAXE_N@Z": "?SetMorality@TESAIForm@@QEAAXE_N@Z"
 }
 }

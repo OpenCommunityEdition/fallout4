@@ -1,5 +1,11 @@
 {
-"1": {
+"2": {
+"?IAnimationClipLoaderSingleton_pInstance@f4m_141f70320@@3PEAVBSClipBindingListener@1@EA": "?pInstance@IAnimationClipLoaderSingleton@@0PEAV1@EA",
+"?SampleOffsetData@BSOffsetAnimationGenerator@f4m_141f70320@@AEAA?AVhkBool@@AEBVhkaAnimationBinding@2@AEBVhkaAnimation@2@M@Z": "?SampleOffsetData@BSOffsetAnimationGenerator@@AEAA?AVhkBool@@AEBVhkaAnimationBinding@@AEBVhkaAnimation@@M@Z",
+"?SetupOffset@BSOffsetAnimationGenerator@f4m_141f70320@@AEAAXAEBVhkbContext@2@@Z": "?SetupOffset@BSOffsetAnimationGenerator@@AEAAXAEBVhkbContext@@@Z",
+"?hkSingleton_s_instance@f4m_141f70320@@3PEAVhkError@@EA": "?s_instance@?$hkSingleton@VhkError@@@@2PEAVhkError@@EA"
+},
+"3": {
 "??0BSOffsetAnimationGenerator@f4m_141f6fd90@@QEAA@XZ": "??0BSOffsetAnimationGenerator@@QEAA@XZ",
 "??0BSOffsetAnimationGenerator@f4m_141f70a80@@AEAA@AEBV01@@Z": "??0BSOffsetAnimationGenerator@@AEAA@AEBV0@@Z",
 "??0hkbGeneratorPartitionInfo@f4m_141f70a80@@QEAA@XZ": "??0hkbGeneratorPartitionInfo@@QEAA@XZ",
@@ -55,11 +61,5 @@
 "hkbBehaviorGraph_getNodeClone": "?getNodeClone@hkbBehaviorGraph@@QEBAPEAVhkbNode@@PEAV2@@Z",
 "hkbGeneratorSyncInfo_ctor": "??0hkbGeneratorSyncInfo@@QEAA@XZ",
 "hkbGenerator_updateSync": "?updateSync@hkbGenerator@@UEAAXAEBVhkbContext@@@Z"
-},
-"2": {
-"?IAnimationClipLoaderSingleton_pInstance@f4m_141f70320@@3PEAVBSClipBindingListener@1@EA": "?pInstance@IAnimationClipLoaderSingleton@@0PEAV1@EA",
-"?SampleOffsetData@BSOffsetAnimationGenerator@f4m_141f70320@@AEAA?AVhkBool@@AEBVhkaAnimationBinding@2@AEBVhkaAnimation@2@M@Z": "?SampleOffsetData@BSOffsetAnimationGenerator@@AEAA?AVhkBool@@AEBVhkaAnimationBinding@@AEBVhkaAnimation@@M@Z",
-"?SetupOffset@BSOffsetAnimationGenerator@f4m_141f70320@@AEAAXAEBVhkbContext@2@@Z": "?SetupOffset@BSOffsetAnimationGenerator@@AEAAXAEBVhkbContext@@@Z",
-"?hkSingleton_s_instance@f4m_141f70320@@3PEAVhkError@@EA": "?s_instance@?$hkSingleton@VhkError@@@@2PEAVhkError@@EA"
 }
 }

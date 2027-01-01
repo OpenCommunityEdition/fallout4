@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?DAT_143828470@f4m_1418eb170@@3T__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x20",
 "?acquireReadAccess@hknpThreadSafetyCheck@f4m_1418eb170@@QEAAXXZ": "?acquireReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
 "?allocateProperty@hknpManifoldCollisionCache@f4m_1418eb650@@QEAAPEAXW4PropertyKey@12@II@Z": "?allocateProperty@hknpManifoldCollisionCache@@QEAAPEAXW4PropertyKey@1@II@Z",
@@ -12,7 +12,6 @@
 "?getPointIds@hknpConvexConvexManifoldCollisionCache@f4m_1418eb7b0@@QEBAXPEAI@Z": "?getPointIds@hknpConvexConvexManifoldCollisionCache@@QEBAXPEAI@Z",
 "?getPointIds@hknpManifoldCollisionCache@f4m_1418eb610@@QEBAXPEAI@Z": "?getPointIds@hknpManifoldCollisionCache@@QEBAXPEAI@Z",
 "?getPointIds@hknpSignedDistanceFieldChildCollisionCache@f4m_1418eb950@@QEBAXPEAI@Z": "?getPointIds@hknpSignedDistanceFieldChildCollisionCache@@QEBAXPEAI@Z",
-"?hkAddByteOffset_f@f4m_1418eb870@@YAPEADPEAD_K@Z": "??$hkAddByteOffset@UhknpContactPointSolverProperties@@@@YAPEAUhknpContactPointSolverProperties@@PEAU0@_J@Z",
 "?hkBlockStreamBase_Writer_allocateAndAccessNewBlock@f4m_1418eb170@@YAPEAXPEAX@Z": "?allocateAndAccessNewBlock@Writer@hkBlockStreamBase@@IEAAPEAXXZ",
 "?hkString_memCpy16Backwards_f@f4m_1418eb980@@YAXPEAUEntry_1418eb980@1@0H@Z": "?hkString_memCpy16Backwards@@YAXPEAXPEBXH@Z",
 "?hknpCollisionCacheUtils_checkConsistency@Obj_1418eb880@f4m_1418eb880@@QEAAXXZ": "?checkConsistency@hknpCollisionCacheUtils@@YAXPEBUhknpCollisionCache@@@Z",
@@ -22,5 +21,8 @@
 "?relocate@hknpContactPointSolverProperties@f4m_1418eb650@@QEAAXHH@Z": "?relocate@hknpContactPointSolverProperties@@QEAAXHH@Z",
 "?relocate@hknpContactPointSolverProperties@f4m_1418eb820@@QEAAXHH@Z": "?relocate@hknpContactPointSolverProperties@@QEAAXHH@Z",
 "?setFrictionAndRestitution@hknpManifoldCollisionCache@f4m_1418eb400@@QEAAXAEBVhknpMaterial@2@0@Z": "?setFrictionAndRestitution@hknpManifoldCollisionCache@@QEAAXAEBVhknpMaterial@@0@Z"
+},
+"3": {
+"?hkAddByteOffset_f@f4m_1418eb870@@YAPEADPEAD_K@Z": "??$hkAddByteOffset@UhknpContactPointSolverProperties@@@@YAPEAUhknpContactPointSolverProperties@@PEAU0@_J@Z"
 }
 }

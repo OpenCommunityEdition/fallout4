@@ -361,22 +361,6 @@ bool NavMesh::UpdateNavMeshInfo()
 }
 }   // namespace f4m_14073e3f0
 
-// @f4 0x142a64710
-// `dynamic initializer for 'bFixPortalEdgeindices''   navmesh.cpp:40
-namespace f4m_142a64720 {
-// src: PC_PDB_2019 0x142a64720: bFixPortalEdgeindices. One definition, two functions: its dynamic initializer 0x142a64720 and its atexit
-// destructor 0x142bbd880.
-SettingT<INISettingCollection> bFixPortalEdgeindices("bFixPortalEdgeindices:NavMeshGeneration", false);
-}   // namespace f4m_142a64720
-
-// @f4 0x142bbd870
-// `dynamic atexit destructor for 'bFixPortalEdgeindices''
-namespace f4m_142bbd880 {
-// src: PC_PDB_2019 0x142a64720: bFixPortalEdgeindices. One definition, two functions: its dynamic initializer 0x142a64720 and its atexit
-// destructor 0x142bbd880.
-SettingT<INISettingCollection> bFixPortalEdgeindices("bFixPortalEdgeindices:NavMeshGeneration", false);
-}   // namespace f4m_142bbd880
-
 // @f4 0x142bbd8b0
 // `anonymous namespace'::`dynamic atexit destructor for 'sNavMeshFactory''
 namespace f4m_142bbd8c0 {

@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?DAT_142c54c78@f4m_1422ef040@@3PAEA": "??_7SysAllocBase@Scaleform@@6B@",
 "?DAT_142ee8b90@f4m_1422eef60@@3PAEA": "??_7SysAllocMapper@Scaleform@@6B@",
 "?FindFreeSize@BitSet1@HeapPT@Scaleform@f4m_1422ef100@@SA_KPEBK_K@Z": "?FindFreeSize@BitSet1@HeapPT@Scaleform@@SA_KPEBK_K@Z",
@@ -9,7 +9,6 @@
 "?FindLastUsedInWord@BitSet1@HeapPT@Scaleform@f4m_1422ef2a0@@SA_KK@Z": "?FindLastUsedInWord@BitSet1@HeapPT@Scaleform@@SA_KK@Z",
 "?FindLastUsedInWord@BitSet1@HeapPT@Scaleform@f4m_1422ef310@@SA_KK@Z": "?FindLastUsedInWord@BitSet1@HeapPT@Scaleform@@SA_KK@Z",
 "?FindUsedSize@BitSet1@HeapPT@Scaleform@f4m_1422ef310@@SA_KPEBK_K1@Z": "?FindUsedSize@BitSet1@HeapPT@Scaleform@@SA_KPEBK_K1@Z",
-"?GetUsedSpace@SysAllocMapper@Scaleform@f4m_1422ef400@@UEBA_KXZ": "?GetFootprint@SysAllocMapper@Scaleform@@UEBA_KXZ",
 "?GetValue@BitSet1@HeapPT@Scaleform@f4m_1422ef450@@SAIPEBK_K@Z": "?GetValue@BitSet1@HeapPT@Scaleform@@SAIPEBK_K@Z",
 "?HeapPT_BitSet1_HeadFreeTable@HeapPT@Scaleform@f4m_1422ef100@@3QBKB": "?HeadFreeTable@BitSet1@HeapPT@Scaleform@@0QBKB",
 "?HeapPT_BitSet1_HeadFreeTable@Scaleform@f4m_1422ef5e0@@3QBKB": "?HeadFreeTable@BitSet1@HeapPT@Scaleform@@0QBKB",
@@ -28,7 +27,6 @@
 "?Scaleform_SysAllocMapper_Free@f4m_1422ef390@@YA_NPEAUTable_1422ef390@1@PEAX_K2@Z": "?Free@SysAllocMapper@Scaleform@@UEAA_NPEAX_K1@Z",
 "?Scaleform_SysAllocMapper_GetBase@f4m_1422ef3e0@@YAPEAXPEAUObject@1@@Z": "?GetBase@SysAllocMapper@Scaleform@@UEBA_KXZ",
 "?Scaleform_SysAllocMapper_GetInfo@f4m_1422ef410@@YAXPEAUSource_1422ef410@1@PEAUDest_1422ef410@1@@Z": "?GetInfo@SysAllocMapper@Scaleform@@UEBAXPEAUInfo@SysAllocPaged@2@@Z",
-"?Scaleform_SysAllocMapper_GetUsedSpace@Obj_1422ef440@f4m_1422ef440@@QEAA_JXZ": "?GetUsedSpace@SysAllocMapper@Scaleform@@UEBA_KXZ",
 "?Scaleform_SysAllocMapper_allocMem@f4m_1422ef070@@YA_K_K00@Z": "?allocMem@SysAllocMapper@Scaleform@@AEAAPEAX_K0@Z",
 "?Scaleform_SysAllocMapper_allocMem@f4m_1422efac0@@YAPEAXPEAUContainer_1422efac0@1@PEAX1@Z": "?allocMem@SysAllocMapper@Scaleform@@AEAAPEAX_K0@Z",
 "?Scaleform_SysAllocMapper_allocMem_2@f4m_1422efac0@@YAPEAXPEAUContainer_1422efac0@1@_KPEAX2@Z": "?allocMem@SysAllocMapper@Scaleform@@AEAAPEAX_K00@Z",

@@ -1,26 +1,23 @@
 {
-"1": {
-"?BSPathingStreamRead_ReadEnum@f4m_1424f3ab0@@YAPEAXPEAUSource1424f3ab0@1@PEAI@Z": "??$ReadEnum@W4FROM_DIRECTION@MovementLargeDelta@@@BSPathingStreamRead@@QEAA_NAEAW4FROM_DIRECTION@MovementLargeDelta@@@Z",
-"?BSPathingStreamRead_ReadEnum_2@f4m_1424f3ad0@@YAPEAXPEAUSource1424f3ad0@1@PEAI@Z": "??$ReadEnum@W4SPEED@MovementLargeDelta@@@BSPathingStreamRead@@QEAA_NAEAW4SPEED@MovementLargeDelta@@@Z",
-"?BSPathingStreamRead_ReadEnum_3@f4m_1424f3af0@@YAHPEAUValueReader@1@AEAI@Z": "??$ReadEnum@W4TO_DIRECTION@MovementLargeDelta@@@BSPathingStreamRead@@QEAA_NAEAW4TO_DIRECTION@MovementLargeDelta@@@Z",
+"2": {
+"?DEG_135_f@f4m_1424f34f0@@3MB": "DEG_135",
+"?DirectX_g_XMInfinity@f4m_1424f34f0@@3T__m128@@B": "?g_XMInfinity@DirectX@@3UXMVECTORI32@1@B",
+"?GenerateIdleSelectionEnums@MovementLargeDelta@f4m_1424f34f0@@YAXAEBUIdleSelectionMovementData@2@AEAUIdleSelectionData@12@@Z": "?GenerateIdleSelectionEnums@MovementLargeDelta@@YAXAEBUIdleSelectionMovementData@@AEAUIdleSelectionData@1@@Z",
+"?NiPoint3_GetZAngleFromVector@f4m_1424f34f0@@YAMPEBVNiPoint3@@@Z": "?GetZAngleFromVector@NiPoint3@@QEBAMXZ",
+"?fMaxAngleToConsiderForwardC_f@f4m_1424f34f0@@3MB": "fMaxAngleToConsiderForwardC",
+"?fMaxForwardAngleSC_f@f4m_1424f34f0@@3MB": "fMaxForwardAngleSC"
+},
+"3": {
 "?BSsprintf@f4m_1424f3830@@YAHPEAD_KPEBDZZ": "?BSsprintf@@YAHPEAD_KPEBDZZ",
 "?BSsprintf@f4m_1424f38b0@@YAHPEAD_KPEBDZZ": "?BSsprintf@@YAHPEAD_KPEBDZZ",
-"?DAT_142c494e8@f4m_142b39a20@@3MA": "__real@41700000",
 "?DAT_142c494e8@f4m_142b39a80@@3MA": "__real@41700000",
 "?DAT_142c4bb83@f4m_1424f3830@@3QBDB": "??_C@_00CNPNBAHC@?$AA@",
 "?DAT_142c5cf1c@f4m_1424f3830@@3QBDB": "??_C@_01IDAFKMJL@_?$AA@",
-"?DAT_142d39f80@f4m_142b39a00@@3MA": "__real@43070000",
 "?DAT_1438a4818@f4m_1424f38b0@@3QBQEBDB": "?SpeedNames@?A0x3ca17173@@3PAPEBDA",
 "?DAT_1438a4850@f4m_1424f38b0@@3QBQEBDB": "?ToDirectionNames@?A0x3ca17173@@3PAPEBDA",
-"?DEG_135_f@f4m_142b39a00@@3MA": "DEG_135",
-"?DEG_15_f@f4m_142b39a20@@3MA": "DEG_15",
 "?DEG_15_f@f4m_142b39a60@@3MA": "DEG_15",
-"?DEG_1_f@f4m_142b39a00@@3MA": "DEG_1",
-"?DEG_1_f@f4m_142b39a20@@3MA": "DEG_1",
-"?DEG_1_f@f4m_142b39a40@@3MA": "DEG_1",
 "?DEG_1_f@f4m_142b39aa0@@3MA": "DEG_1",
 "?DEG_1_f@f4m_142b39ac0@@3MA": "DEG_1",
-"?DEG_TO_RAD@f4m_142b39a40@@3MA": "DEG_TO_RAD",
 "?DEG_TO_RAD@f4m_142b39a80@@3MA": "DEG_TO_RAD",
 "?ForEachPossibleToState@MovementLargeDelta@f4m_1424f39f0@@YAXAEAUIEnumVisitor@12@@Z": "?ForEachPossibleToState@MovementLargeDelta@@YAXAEAUIEnumVisitor@1@@Z",
 "?GenerateIdleSelectionString@MovementLargeDelta@f4m_1424f3830@@SAXAEBUCurrentState@12@PEADI@Z": "?GenerateIdleSelectionString@MovementLargeDelta@@YAXAEBUCurrentState@1@PEADI@Z",
@@ -40,9 +37,6 @@
 "?fMaxForwardAngleSC_f@f4m_142b39a80@@3MA": "fMaxForwardAngleSC",
 "?fSmallAngleS_f@f4m_142b39aa0@@3MA": "fSmallAngleS",
 "?fSmallAngleSpeedS_f@f4m_142b39ac0@@3MA": "fSmallAngleSpeedS",
-"?init_DEG_135@f4m_142b39a00@@YAXXZ": "`dynamic initializer for 'DEG_135''",
-"?init_DEG_15@f4m_142b39a20@@YAXXZ": "`dynamic initializer for 'DEG_15''",
-"?init_DEG_1@f4m_142b39a40@@YAXXZ": "`dynamic initializer for 'DEG_1''",
 "?init_fMaxForwardAngleSC@f4m_142b39a80@@YAXXZ": "`anonymous namespace'::`dynamic initializer for 'fMaxForwardAngleSC''",
 "DAT_142c980d8": "??_7IEnumVisitor@MovementLargeDelta@@6B@",
 "MovementLargeDelta_CurrentState_LoadGame": "?LoadGame@CurrentState@MovementLargeDelta@@QEAAXAEAVBSPathingStreamRead@@@Z",
@@ -50,13 +44,5 @@
 "MovementLargeDelta_DesiredState_LoadGame": "?LoadGame@DesiredState@MovementLargeDelta@@QEAAXAEAVBSPathingStreamRead@@@Z",
 "MovementLargeDelta_DesiredState_SaveGame": "?SaveGame@DesiredState@MovementLargeDelta@@QEBAXAEAVBSPathingStreamWrite@@@Z",
 "__ImageBase": "_sub_140000000"
-},
-"2": {
-"?DEG_135_f@f4m_1424f34f0@@3MB": "DEG_135",
-"?DirectX_g_XMInfinity@f4m_1424f34f0@@3T__m128@@B": "?g_XMInfinity@DirectX@@3UXMVECTORI32@1@B",
-"?GenerateIdleSelectionEnums@MovementLargeDelta@f4m_1424f34f0@@YAXAEBUIdleSelectionMovementData@2@AEAUIdleSelectionData@12@@Z": "?GenerateIdleSelectionEnums@MovementLargeDelta@@YAXAEBUIdleSelectionMovementData@@AEAUIdleSelectionData@1@@Z",
-"?NiPoint3_GetZAngleFromVector@f4m_1424f34f0@@YAMPEBVNiPoint3@@@Z": "?GetZAngleFromVector@NiPoint3@@QEBAMXZ",
-"?fMaxAngleToConsiderForwardC_f@f4m_1424f34f0@@3MB": "fMaxAngleToConsiderForwardC",
-"?fMaxForwardAngleSC_f@f4m_1424f34f0@@3MB": "fMaxForwardAngleSC"
 }
 }

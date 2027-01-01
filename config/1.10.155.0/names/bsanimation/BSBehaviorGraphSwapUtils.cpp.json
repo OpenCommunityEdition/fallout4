@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "??0GraphInspectionFunctor@BShkbUtils@f4m_1416fd200@@QEAA@I@Z": "??_EBehaviorGraphSwapInstanceInitializationFunctor@?A0x5297cfcc@@UEAAPEAXI@Z",
 "??_7GraphInspectionFunctor@BShkbUtils@f4m_1416fd200@@6B@": "??_7GraphInspectionFunctor@BShkbUtils@@6B@",
 "??_7GraphInspectionFunctor@BShkbUtils@f4m_1416fd2a0@@6B@": "??_7GraphInspectionFunctor@BShkbUtils@@6B@",
@@ -60,7 +60,6 @@
 "?DAT_145b04550@f4m_1416fd3a0@@3PAEA": "?cBuffer@?1??QBuffer@?$BSTSingletonSDMOpStaticBuffer@UStateMachineDefaultConstruction@?A0x5297cfcc@@@@SAPEAXXZ@4PADA",
 "?DAT_145b04550@f4m_1416fd3d0@@3PAEA": "?cBuffer@?1??QBuffer@?$BSTSingletonSDMOpStaticBuffer@UStateMachineDefaultConstruction@?A0x5297cfcc@@@@SAPEAXXZ@4PADA",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?EmptyIdentifierSC_f@f4m_142ae0fe0@@3PAEA": "EmptyIdentifierSC",
 "?GetIDForContext@BSBehaviorGraphSwapUtils@f4m_1416fcd20@@YA_NAEBUhkbContext@2@AEAUSubgraphIdentifier@2@@Z": "?GetIDForContext@BSBehaviorGraphSwapUtils@@YA_NAEBVhkbContext@@AEAUSubgraphIdentifier@@@Z",
 "?MemoryManager_Deallocate@f4m_1416fd200@@YAXPEAX0I@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_Deallocate@f4m_1416fd2f0@@YAPEAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
@@ -74,10 +73,8 @@
 "?StateMachineDefaultConstruction_ctor@f4m_1416fd3d0@@YAPEAXPEAX@Z": "??0StateMachineDefaultConstruction@?A0x5297cfcc@@QEAA@XZ",
 "?StateMachineDefaultConstruction_dtor@f4m_1416fd130@@YAXPEAUObject@1@@Z": "??1StateMachineDefaultConstruction@?A0x5297cfcc@@QEAA@XZ",
 "?StateMachineDefaultConstruction_scalar_deleting_destructor@f4m_1416fd2f0@@YAPEAXPEAUObject@1@H@Z": "??_GStateMachineDefaultConstruction@?A0x5297cfcc@@QEAAPEAXI@Z",
-"?SubgraphDataUtils_init_EmptyIdentifierSC@f4m_142ae0fe0@@YAXXZ": "SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''",
 "?SubgraphHandle_ctor@f4m_1416fcde0@@YAPEAUSubgraphHandle@1@PEAU21@_K@Z": "??0SubgraphHandle@@QEAA@_K@Z",
 "?SubgraphIdentifier_ctor@f4m_1416fce30@@YAPEAUHandle_1416fce30@1@PEAU21@_K@Z": "??0SubgraphIdentifier@@QEAA@_K@Z",
-"?SubgraphIdentifier_ctor@f4m_142ae0fe0@@YAXPEAXH@Z": "??0SubgraphIdentifier@@QEAA@_K@Z",
 "?atexit_f@f4m_142ae0fd0@@YAXP6AXXZ@Z": "atexit",
 "?destroy_MaxKeyValue@f4m_142ae0fd0@@YAXXZ": "`dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData * __ptr64,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTraits> >::CArgs>,BSResource::EntryDB<BShkbHkxDB::DBTraits> >,1024>::MaxKeyValue''",
 "?destroy_MaxKeyValue@f4m_142bfc880@@YAXXZ": "`dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData * __ptr64,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTraits> >::CArgs>,BSResource::EntryDB<BShkbHkxDB::DBTraits> >,1024>::MaxKeyValue''",

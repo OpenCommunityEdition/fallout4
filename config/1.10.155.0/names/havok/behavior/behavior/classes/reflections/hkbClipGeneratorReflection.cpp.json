@@ -1,7 +1,5 @@
 {
-"1": {
-"??0hkArrayBase_ctor@f4m_1418e1dc0@@QEAA@XZ": "??0?$hkArrayBase@VhkbClipTrigger@@@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"??0hkArray_ctor@f4m_1418e1db0@@QEAA@XZ": "??0?$hkArray@VhkbClipTrigger@@UhkContainerHeapAllocator@@@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"2": {
 "??0hkbClipGenerator_Echo_ctor@f4m_1418e1dd0@@QEAA@XZ": "??0Echo@hkbClipGenerator@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?DAT_142dce260@f4m_1418e1d70@@3EA": "??_7hkbClipTriggerArray@@6B@",
 "?DAT_142dce260@f4m_1418e1da0@@3PAEA": "??_7hkbClipTriggerArray@@6B@",
@@ -68,5 +66,9 @@
 "?init_hkbClipTriggerArrayTypeInfo@f4m_142ae2d00@@YAXXZ": "`dynamic initializer for 'hkbClipTriggerArrayTypeInfo''",
 "?init_hkbClipTriggerClass@f4m_142ae2d60@@YAXXZ": "`dynamic initializer for 'hkbClipTriggerClass''",
 "?target_1418e1d00@f4m_1418e1d00@@YAXPEAUhkbClipTrigger_1418e1d00@1@@Z": "cleanupLoadedObjecthkbClipTrigger"
+},
+"3": {
+"??0hkArrayBase_ctor@f4m_1418e1dc0@@QEAA@XZ": "??0?$hkArrayBase@VhkbClipTrigger@@@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"??0hkArray_ctor@f4m_1418e1db0@@QEAA@XZ": "??0?$hkArray@VhkbClipTrigger@@UhkContainerHeapAllocator@@@@QEAA@VhkFinishLoadedObjectFlag@@@Z"
 }
 }

@@ -1,130 +1,86 @@
 #include "f4_common.h"
+#include <intrin.h>
+#include "TESForm.h"
+#include "Setting.h"
+#include "TESObjectREFR.h"
+#include <math.h>
+#include <string.h>
+#include <new>
 
-
-// @f4 0x142a9bde0
-// `anonymous namespace'::`dynamic initializer for 'fRadioMinSignalLevel''   radiomanager.cpp:342
-namespace f4m_142a9bdf0 {
-extern __declspec(thread) int32_t etMemContextS;  // allocation context
-
-class SettingCollection
-{
-public:
-	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+// @f4 0x140ccc2c0
+// BSTScatterTableKernel<BSTScatterTableTraits<float,int,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<float>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<float,int,BSTScatterTabl   bstscattertable.h:438
+namespace f4m_140ccc2d0 {
+struct ScatterEntry_140ccc2d0 {
+    float key;
+    uint32_t val;
+    ScatterEntry_140ccc2d0* next;
+    __forceinline ScatterEntry_140ccc2d0(float k, const uint32_t& v, ScatterEntry_140ccc2d0* n)
+        : key(k), val(v), next(n) {}
 };
 
-extern SettingCollection* SettingT_pCollection;
-extern uint8_t DAT_143789588;
-
-void SettingT_InitCollection();
-void SettingDestructor_fRadioMinSignalLevel_General();  // src: symbol name
-int atexit_f(void (*a_func)());
-
-// src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fRadioMinSignalLevel()
-{
-	int32_t saved = etMemContextS;
-	etMemContextS = 99;
-	SettingT_InitCollection();
-	SettingT_pCollection->Register(&DAT_143789588);
-	etMemContextS = saved;
-	return atexit_f(SettingDestructor_fRadioMinSignalLevel_General);
+extern "C" {
+    ScatterEntry_140ccc2d0* BSTScatterTableKernel_GetNewEntry(void* table, ScatterEntry_140ccc2d0* entries);
+    void BSCRC32_GenerateCRC(uint32_t* outHash, uint32_t keyBits, uint32_t seed);
 }
-}   // namespace f4m_142a9bdf0
 
-// @f4 0x142a9be50
-// `anonymous namespace'::`dynamic initializer for 'fRadioPathSearchFailTimeMult''   radiomanager.cpp:344
-namespace f4m_142a9be60 {
-extern "C" __declspec(thread) uint32_t etMemContextS;
-extern "C" void SettingT_InitCollection();
-extern "C" int atexit_f(void (*fn)());
-extern "C" void __cdecl destroy_fRadioPathSearchFailTimeMult();
-extern "C" uint8_t DAT_1437895b8[];
-extern "C" void** SettingT_pCollection;
+struct ScatterTable_140ccc2d0 {
+    uint32_t pad00;
+    uint32_t capacity;
+    uint32_t freeCount;
+    uint32_t pad0c;
+    ScatterEntry_140ccc2d0* sentinel;
 
-// Initializes and registers the static INISetting entry.
-// src: reasoned name
-void RegisterINISetting_142a9be60() {
-    uint32_t prev = etMemContextS;
-    etMemContextS = 0x63;
-    SettingT_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_pCollection[0])[1])(SettingT_pCollection, &DAT_1437895b8);
-    etMemContextS = prev;
-    atexit_f(destroy_fRadioPathSearchFailTimeMult);
-}
-}   // namespace f4m_142a9be60
-
-// @f4 0x142a9bec0
-// `anonymous namespace'::`dynamic initializer for 'fRadioPathSearchInterval''   radiomanager.cpp:339
-namespace f4m_142a9bed0 {
-extern __declspec(thread) int32_t etMemContextS;  // allocation context
-
-class SettingCollection
-{
-public:
-	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+    // Inserts or updates a float-keyed entry in the scatter table, resolving bucket collisions.
+    // src: PC_PDB_2019 0x140ccc2d0
+    bool SetAt(ScatterEntry_140ccc2d0* entries, uint32_t hash, const float& key, const uint32_t& val, void* functor);
 };
 
-extern SettingCollection* SettingT_pCollection;
-extern uint8_t DAT_143789540;
-
-void SettingT_InitCollection();
-void SettingDestructor_fRadioPathSearchInterval_General();  // src: symbol name
-int atexit_f(void (*a_func)());
-
-// src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fRadioPathSearchInterval()
-{
-	int32_t saved = etMemContextS;
-	etMemContextS = 99;
-	SettingT_InitCollection();
-	SettingT_pCollection->Register(&DAT_143789540);
-	etMemContextS = saved;
-	return atexit_f(SettingDestructor_fRadioPathSearchInterval_General);
+bool ScatterTable_140ccc2d0::SetAt(ScatterEntry_140ccc2d0* entries, uint32_t hash, const float& key, const uint32_t& val, void* functor) {
+    (void)functor;
+    bool inserted = false;
+    if (entries) {
+        ScatterEntry_140ccc2d0* slot = &entries[(capacity - 1) & hash];
+        if (!slot->next) {
+            new (slot) ScatterEntry_140ccc2d0(key, val, sentinel);
+            --freeCount;
+            inserted = true;
+        } else {
+            ScatterEntry_140ccc2d0* cur = slot;
+            float k = key;
+            bool found = false;
+            do {
+                if (cur->key == k) {
+                    cur->val = val;
+                    found = true;
+                    break;
+                }
+                cur = cur->next;
+            } while (cur != sentinel);
+            if (found) {
+                inserted = true;
+            } else {
+                ScatterEntry_140ccc2d0* spare = BSTScatterTableKernel_GetNewEntry(this, entries);
+                if (spare) {
+                    uint32_t homeHash;
+                    BSCRC32_GenerateCRC(&homeHash, *reinterpret_cast<const uint32_t*>(&slot->key), 0);
+                    ScatterEntry_140ccc2d0* home = &entries[(capacity - 1) & homeHash];
+                    if (slot == home) {
+                        new (spare) ScatterEntry_140ccc2d0(key, val, slot->next);
+                        slot->next = spare;
+                    } else {
+                        ScatterEntry_140ccc2d0* prev = home;
+                        while (prev->next != slot) {
+                            prev = prev->next;
+                        }
+                        memcpy_s(spare, sizeof(ScatterEntry_140ccc2d0), slot, sizeof(ScatterEntry_140ccc2d0));
+                        prev->next = spare;
+                        new (slot) ScatterEntry_140ccc2d0(key, val, sentinel);
+                    }
+                    inserted = true;
+                }
+            }
+        }
+    }
+    return inserted;
 }
-}   // namespace f4m_142a9bed0
-
-// @f4 0x142a9bf30
-// `anonymous namespace'::`dynamic initializer for 'fRadioRadiusCheckInterval''   radiomanager.cpp:340
-namespace f4m_142a9bf40 {
-extern "C" __declspec(thread) uint32_t etMemContextS;
-extern "C" void SettingT_InitCollection();
-extern "C" int atexit_f(void (*fn)());
-extern "C" void __cdecl destroy_fRadioRadiusCheckInterval();
-extern "C" uint8_t DAT_143789558[];
-extern "C" void** SettingT_pCollection;
-
-// Initializes and registers the static INISetting entry.
-// src: reasoned name
-void RegisterINISetting_142a9bf40() {
-    uint32_t prev = etMemContextS;
-    etMemContextS = 0x63;
-    SettingT_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_pCollection[0])[1])(SettingT_pCollection, &DAT_143789558);
-    etMemContextS = prev;
-    atexit_f(destroy_fRadioRadiusCheckInterval);
-}
-}   // namespace f4m_142a9bf40
-
-// @f4 0x142a9bfa0
-// `anonymous namespace'::`dynamic initializer for 'fRadioStaleLocInterval''   radiomanager.cpp:341
-namespace f4m_142a9bfb0 {
-extern "C" __declspec(thread) uint32_t etMemContextS;
-extern "C" void SettingT_InitCollection();
-extern "C" int atexit_f(void (*fn)());
-extern "C" void __cdecl destroy_fRadioStaleLocInterval();
-extern "C" uint8_t DAT_143789570[];
-extern "C" void** SettingT_pCollection;
-
-// Initializes and registers the static INISetting entry.
-// src: reasoned name
-void RegisterINISetting_142a9bfb0() {
-    uint32_t prev = etMemContextS;
-    etMemContextS = 0x63;
-    SettingT_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_pCollection[0])[1])(SettingT_pCollection, &DAT_143789570);
-    etMemContextS = prev;
-    atexit_f(destroy_fRadioStaleLocInterval);
-}
-}   // namespace f4m_142a9bfb0
+}   // namespace f4m_140ccc2d0

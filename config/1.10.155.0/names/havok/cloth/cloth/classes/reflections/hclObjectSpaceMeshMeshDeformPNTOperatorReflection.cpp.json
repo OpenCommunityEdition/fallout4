@@ -1,5 +1,15 @@
 {
-"1": {
+"2": {
+"??_7hclObjectSpaceMeshMeshDeformPNTOperator@f4m_141dfe040@@6B@": "??_7hclObjectSpaceMeshMeshDeformPNTOperator@@6B@",
+"??_7hclObjectSpaceMeshMeshDeformPNTOperator@f4m_141dfe090@@6B@": "??_7hclObjectSpaceMeshMeshDeformPNTOperator@@6B@",
+"??_7hclOperator@f4m_141dfe040@@6B@": "??_7hclOperator@@6B@",
+"??_7hclOperator@f4m_141dfe090@@6B@": "??_7hclOperator@@6B@",
+"?finishLoadedObjecthclObjectSpaceMeshMeshDeformPNTOperator_f@f4m_141dfe040@@YAXPEAXI@Z": "finishLoadedObjecthclObjectSpaceMeshMeshDeformPNTOperator",
+"?getVtablehclObjectSpaceMeshMeshDeformPNTOperator_f@f4m_141dfe090@@YAPEBXXZ": "getVtablehclObjectSpaceMeshMeshDeformPNTOperator",
+"?hkStringPtr_ctor@NameString_141dfe040@f4m_141dfe040@@QEAAXI@Z": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?hkStringPtr_ctor@NameString_141dfe090@f4m_141dfe090@@QEAAXI@Z": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z"
+},
+"3": {
 "??0hclObjectSpaceMeshMeshDeformPNTOperator@f4m_141dfe120@@QEAA@XZ": "??0hclObjectSpaceMeshMeshDeformPNTOperator@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "??_7hclObjectSpaceMeshMeshDeformPNTOperator@f4m_141dfe120@@6B@": "??_7hclObjectSpaceMeshMeshDeformPNTOperator@@6B@",
 "??_7hclOperator@f4m_141dfe120@@6B@": "??_7hclOperator@@6B@",
@@ -11,7 +21,6 @@
 "?DAT_146572240@f4m_142b0d010@@3PEAXEA": "?hclObjectSpaceMeshMeshDeformPNTOperatorTypeInfo@@3VhkTypeInfo@@B+0x20",
 "?DAT_146572248@f4m_142b0d010@@3_KA": "?hclObjectSpaceMeshMeshDeformPNTOperatorTypeInfo@@3VhkTypeInfo@@B+0x28",
 "?DeletehclObjectSpaceMeshMeshDeformPNTOperator@f4m_141dfe2a0@@YAPEAXPEAXI@Z": "??_EhclObjectSpaceMeshMeshDeformPNTOperator@@UEAAPEAXI@Z",
-"?_clearAndDeallocate@?$hkArrayBase@ULocalBlockUnpackedPNT@hclObjectSpaceDeformer@f4m_141dfe350@@@f4m_141dfe350@@QEAAXAEAVhkMemoryAllocator@2@@Z": "?_clearAndDeallocate@?$hkArrayBase@ULocalBlockUnpackedPNT@hclObjectSpaceDeformer@@@@QEAAXAEAVhkMemoryAllocator@@@Z",
 "?cleanupLoadedObjecthclObjectSpaceMeshMeshDeformPNTOperator_f@f4m_141dfe080@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthclObjectSpaceMeshMeshDeformPNTOperator",
 "?cleanupLoadedObjecthclObjectSpaceMeshMeshDeformPNTOperator_f@f4m_142b0d010@@YAXXZ": "cleanupLoadedObjecthclObjectSpaceMeshMeshDeformPNTOperator",
 "?finishLoadedObjecthclObjectSpaceMeshMeshDeformPNTOperator@f4m_142b0d010@@YAXXZ": "finishLoadedObjecthclObjectSpaceMeshMeshDeformPNTOperator",
@@ -22,11 +31,6 @@
 "?hclObjectSpaceMeshMeshDeformPNTOperatorTypeInfo_f@f4m_142b0d010@@3PEBXEB": "?hclObjectSpaceMeshMeshDeformPNTOperatorTypeInfo@@3VhkTypeInfo@@B",
 "?hclObjectSpaceMeshMeshDeformPNTOperator_dtor@f4m_141dfe2a0@@YAXPEAX@Z": "??1hclObjectSpaceMeshMeshDeformPNTOperator@@UEAA@XZ",
 "?hclObjectSpaceMeshMeshDeformPNTOperator_op_delete@f4m_141dfe250@@YAXPEAX_K@Z": "??3hclObjectSpaceMeshMeshDeformPNTOperator@@SAXPEAX_K@Z",
-"?hkArrayBase_clearAndDeallocate@f4m_141dfe300@@YAXPEAUFUN_141dfe300_Buffer@1@PEAVFUN_141dfe300_Allocator@1@@Z": "?_clearAndDeallocate@?$hkArrayBase@ULocalBlockPNT@hclObjectSpaceDeformer@@@@QEAAXAEAVhkMemoryAllocator@@@Z",
-"?hkArray_clearAndDeallocate@f4m_141dfe3c0@@YAXPEAUhkArray48@1@@Z": "?clearAndDeallocate@?$hkArray@ULocalBlockPNT@hclObjectSpaceDeformer@@UhkContainerHeapAllocator@@@@QEAAXXZ",
-"?hkArray_clearAndDeallocate_2@f4m_141dfe420@@YAXPEAUhkArray48@1@@Z": "?clearAndDeallocate@?$hkArray@ULocalBlockUnpackedPNT@hclObjectSpaceDeformer@@UhkContainerHeapAllocator@@@@QEAAXXZ",
-"?hkArray_dtor@f4m_141dfe160@@YAXPEAUhkArray48@1@@Z": "??1?$hkArray@ULocalBlockPNT@hclObjectSpaceDeformer@@UhkContainerHeapAllocator@@@@QEAA@XZ",
-"?hkArray_dtor_2@f4m_141dfe1c0@@YAXPEAUhkArray48@1@@Z": "??1?$hkArray@ULocalBlockUnpackedPNT@hclObjectSpaceDeformer@@UhkContainerHeapAllocator@@@@QEAA@XZ",
 "?hkClass_ctor@f4m_142b0cfa0@@YAXPEAXPEBD0I_JH2H1I22HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkMemoryRouter_s_memoryRouter@f4m_141dfe250@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_141dfe250@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkMemoryRouter_s_memoryRouter@f4m_141dfe2a0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
@@ -35,14 +39,13 @@
 "?init_hclObjectSpaceMeshMeshDeformPNTOperatorTypeInfo@f4m_142b0d010@@YAXXZ": "`dynamic initializer for 'hclObjectSpaceMeshMeshDeformPNTOperatorTypeInfo''",
 "hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
 },
-"2": {
-"??_7hclObjectSpaceMeshMeshDeformPNTOperator@f4m_141dfe040@@6B@": "??_7hclObjectSpaceMeshMeshDeformPNTOperator@@6B@",
-"??_7hclObjectSpaceMeshMeshDeformPNTOperator@f4m_141dfe090@@6B@": "??_7hclObjectSpaceMeshMeshDeformPNTOperator@@6B@",
-"??_7hclOperator@f4m_141dfe040@@6B@": "??_7hclOperator@@6B@",
-"??_7hclOperator@f4m_141dfe090@@6B@": "??_7hclOperator@@6B@",
-"?finishLoadedObjecthclObjectSpaceMeshMeshDeformPNTOperator_f@f4m_141dfe040@@YAXPEAXI@Z": "finishLoadedObjecthclObjectSpaceMeshMeshDeformPNTOperator",
-"?getVtablehclObjectSpaceMeshMeshDeformPNTOperator_f@f4m_141dfe090@@YAPEBXXZ": "getVtablehclObjectSpaceMeshMeshDeformPNTOperator",
-"?hkStringPtr_ctor@NameString_141dfe040@f4m_141dfe040@@QEAAXI@Z": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hkStringPtr_ctor@NameString_141dfe090@f4m_141dfe090@@QEAAXI@Z": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z"
+"4": {
+"?_clearAndDeallocate@?$hkArrayBase@ULocalBlockUnpackedPNT@hclObjectSpaceDeformer@f4m_141dfe350@@@f4m_141dfe350@@QEAAXAEAVhkMemoryAllocator@2@@Z": "?_clearAndDeallocate@?$hkArrayBase@ULocalBlockUnpackedPNT@hclObjectSpaceDeformer@@@@QEAAXAEAVhkMemoryAllocator@@@Z",
+"?hkArrayBase_clearAndDeallocate@f4m_141dfe300@@YAXPEAUFUN_141dfe300_Buffer@1@PEAVFUN_141dfe300_Allocator@1@@Z": "?_clearAndDeallocate@?$hkArrayBase@ULocalBlockPNT@hclObjectSpaceDeformer@@@@QEAAXAEAVhkMemoryAllocator@@@Z",
+"?hkArray_clearAndDeallocate@f4m_141dfe3c0@@YAXPEAUhkArray48@1@@Z": "?clearAndDeallocate@?$hkArray@ULocalBlockPNT@hclObjectSpaceDeformer@@UhkContainerHeapAllocator@@@@QEAAXXZ",
+"?hkArray_clearAndDeallocate_2@f4m_141dfe420@@YAXPEAUhkArray48@1@@Z": "?clearAndDeallocate@?$hkArray@ULocalBlockUnpackedPNT@hclObjectSpaceDeformer@@UhkContainerHeapAllocator@@@@QEAAXXZ",
+"?hkArray_dtor@f4m_141dfe160@@YAXPEAUhkArray48@1@@Z": "??1?$hkArray@ULocalBlockPNT@hclObjectSpaceDeformer@@UhkContainerHeapAllocator@@@@QEAA@XZ",
+"?hkArray_dtor_2@f4m_141dfe1c0@@YAXPEAUhkArray48@1@@Z": "??1?$hkArray@ULocalBlockUnpackedPNT@hclObjectSpaceDeformer@@UhkContainerHeapAllocator@@@@QEAA@XZ",
+"hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
 }
 }

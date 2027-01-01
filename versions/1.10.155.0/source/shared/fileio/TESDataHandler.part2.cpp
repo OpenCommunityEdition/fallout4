@@ -6390,107 +6390,6 @@ BSContainer::ForEachResult BSTArray_ForEach(const BSTArray<BSPointerHandle<Actor
 }
 }   // namespace f4m_1401205e0
 
-// @f4 0x140122120
-// BSTScatterTableBase<BSTScatterTableTraits<BSFixedString,BSTSmartPointer<BSResource::Stream,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedStr   bstscattertable.h:962
-namespace f4m_140122130 {
-extern void BSFixedString_dtor(void* str);
-extern void MemoryManager_UpdateInitState(void* mgr, uint32_t* initState);
-extern void MemoryManager_Deallocate(void* mgr, void* ptr, bool aligned);
-
-extern uint8_t DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-
-__forceinline void BSFree_140122130(void* p) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, p, false);
-}
-
-struct FixedStr_140122130 {
-    uint64_t data;
-    __forceinline ~FixedStr_140122130() {
-        BSFixedString_dtor(this);
-    }
-};
-
-struct StreamObj_140122130 {
-    virtual ~StreamObj_140122130();
-    uint32_t unk08;
-    volatile long refFlags;
-};
-
-struct StreamPtr_140122130 {
-    StreamObj_140122130* ptr;
-
-    __forceinline ~StreamPtr_140122130() {
-        StreamObj_140122130* p = ptr;
-        if (p) {
-            long cur = p->refFlags;
-            long prev;
-            long nextVal;
-            do {
-                prev = cur;
-                nextVal = cur - 0x1000;
-                cur = _InterlockedCompareExchange(&p->refFlags, nextVal, cur);
-            } while (cur != prev);
-            if ((nextVal & 0xFFFFF000) == 0) {
-                delete p;
-            }
-        }
-    }
-};
-
-struct ScatterEntry_140122130 {
-    FixedStr_140122130 key;
-    StreamPtr_140122130 value;
-    ScatterEntry_140122130* next;
-
-    __forceinline ~ScatterEntry_140122130() {
-        next = 0;
-    }
-};
-
-typedef void (*Callback_140122130)(const FixedStr_140122130&, const StreamPtr_140122130&);
-
-struct ScatterTableBase_140122130 {
-    uint32_t flagsOrReserved;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFreeIndex;
-    ScatterEntry_140122130* sentinel;
-    uint64_t unk18;
-    ScatterEntry_140122130* entries;
-
-    void KillTable(Callback_140122130 fn, bool freeMem);
-};
-
-// src: PC_PDB_2019 0x140122130
-void ScatterTableBase_140122130::KillTable(Callback_140122130 fn, bool freeMem) {
-    ScatterEntry_140122130* cur = entries;
-    if (cur) {
-        uint32_t rem = capacity;
-        while (rem) {
-            --rem;
-            if (cur->next) {
-                fn(cur->key, cur->value);
-                cur->~ScatterEntry_140122130();
-            }
-            ++cur;
-        }
-        if (freeMem) {
-            BSFree_140122130(entries);
-            capacity = 0;
-            entries = 0;
-        }
-    } else {
-        capacity = 0;
-    }
-    freeCount = capacity;
-    lastFreeIndex = capacity;
-}
-}   // namespace f4m_140122130
-
 // @f4 0x140123f20
 // BGSStoryManagerBranchNode::BGSStoryManagerBranchNode   bgsstorymanagerbranchnode.h:22
 namespace f4m_140123f30 {
@@ -6961,86 +6860,6 @@ void BSLensFlareRenderData::LoadTextures()
 }
 }   // namespace f4m_140129a20
 
-// @f4 0x1429a9bb0
-// `dynamic initializer for 'bDisableDuplicateReferenceCheck_G''   tesdatahandler.cpp:305
-namespace f4m_1429a9bc0 {
-// src: PC_PDB_2019 0x1429a9bc0: bDisableDuplicateReferenceCheck_G. One definition, two functions: its dynamic initializer 0x1429a9bc0 and its atexit
-// destructor 0x142b56a40.
-SettingT<INISettingCollection> bDisableDuplicateReferenceCheck_G("bDisableDuplicateReferenceCheck:General", true);
-}   // namespace f4m_1429a9bc0
-
-// @f4 0x1429a9c10
-// `dynamic initializer for 'bFileCheckModelCollision''   tesdatahandler.cpp:336
-namespace f4m_1429a9c20 {
-// src: PC_PDB_2019 0x1429a9c20: bFileCheckModelCollision. One definition, two functions: its dynamic initializer 0x1429a9c20 and its atexit
-// destructor 0x142b56a80.
-SettingT<INISettingCollection> bFileCheckModelCollision("bFileCheckModelCollision:TestAllCells", false);
-}   // namespace f4m_1429a9c20
-
-// @f4 0x1429a9c70
-// `dynamic initializer for 'bFileGoneMessage''   tesdatahandler.cpp:337
-namespace f4m_1429a9c80 {
-// src: PC_PDB_2019 0x1429a9c80: bFileGoneMessage. One definition, two functions: its dynamic initializer 0x1429a9c80 and its atexit
-// destructor 0x142b56ac0.
-SettingT<INISettingCollection> bFileGoneMessage("bFileGoneMessage:TestAllCells", true);
-}   // namespace f4m_1429a9c80
-
-// @f4 0x1429a9cd0
-// `dynamic initializer for 'bFileNeededMessage''   tesdatahandler.cpp:338
-namespace f4m_1429a9ce0 {
-// src: PC_PDB_2019 0x1429a9ce0: bFileNeededMessage. One definition, two functions: its dynamic initializer 0x1429a9ce0 and its atexit
-// destructor 0x142b56b00.
-SettingT<INISettingCollection> bFileNeededMessage("bFileNeededMessage:TestAllCells", true);
-}   // namespace f4m_1429a9ce0
-
-// @f4 0x1429a9d30
-// `dynamic initializer for 'bFileShowIcons''   tesdatahandler.cpp:343
-namespace f4m_1429a9d40 {
-// src: PC_PDB_2019 0x1429a9d40: bFileShowIcons. One definition, two functions: its dynamic initializer 0x1429a9d40 and its atexit
-// destructor 0x142b56b40.
-SettingT<INISettingCollection> bFileShowIcons("bFileShowIcons:TestAllCells", true);
-}   // namespace f4m_1429a9d40
-
-// @f4 0x1429a9d90
-// `dynamic initializer for 'bFileShowTextures''   tesdatahandler.cpp:344
-namespace f4m_1429a9da0 {
-// src: PC_PDB_2019 0x1429a9da0: bFileShowTextures. One definition, two functions: its dynamic initializer 0x1429a9da0 and its atexit
-// destructor 0x142b56b80.
-SettingT<INISettingCollection> bFileShowTextures("bFileShowTextures:TestAllCells", true);
-}   // namespace f4m_1429a9da0
-
-// @f4 0x1429a9df0
-// `dynamic initializer for 'bFileSkipIconChecks''   tesdatahandler.cpp:342
-namespace f4m_1429a9e00 {
-// src: PC_PDB_2019 0x1429a9e00: bFileSkipIconChecks. One definition, two functions: its dynamic initializer 0x1429a9e00 and its atexit
-// destructor 0x142b56bc0.
-SettingT<INISettingCollection> bFileSkipIconChecks("bFileSkipIconChecks:TestAllCells", false);
-}   // namespace f4m_1429a9e00
-
-// @f4 0x1429a9e50
-// `dynamic initializer for 'bFileSkipModelChecks''   tesdatahandler.cpp:335
-namespace f4m_1429a9e60 {
-// src: PC_PDB_2019 0x1429a9e60: bFileSkipModelChecks. One definition, two functions: its dynamic initializer 0x1429a9e60 and its atexit
-// destructor 0x142b56c00.
-SettingT<INISettingCollection> bFileSkipModelChecks("bFileSkipModelChecks:TestAllCells", false);
-}   // namespace f4m_1429a9e60
-
-// @f4 0x1429a9eb0
-// `dynamic initializer for 'bFileTestLoad''   tesdatahandler.cpp:339
-namespace f4m_1429a9ec0 {
-// src: PC_PDB_2019 0x1429a9ec0: bFileTestLoad. One definition, two functions: its dynamic initializer 0x1429a9ec0 and its atexit
-// destructor 0x142b56c40.
-SettingT<INISettingCollection> bFileTestLoad("bFileTestLoad:TestAllCells", false);
-}   // namespace f4m_1429a9ec0
-
-// @f4 0x1429a9f10
-// `dynamic initializer for 'bFileUnusedObject''   tesdatahandler.cpp:340
-namespace f4m_1429a9f20 {
-// src: PC_PDB_2019 0x1429a9f20: bFileUnusedObject. One definition, two functions: its dynamic initializer 0x1429a9f20 and its atexit
-// destructor 0x142b56c80.
-SettingT<INISettingCollection> bFileUnusedObject("bFileUnusedObject:TestAllCells", false);
-}   // namespace f4m_1429a9f20
-
 // @f4 0x1429a9f70
 // `dynamic initializer for 'bKeepPlugin''   tesdatahandler.cpp:6238
 namespace f4m_1429a9f80 {
@@ -7057,22 +6876,6 @@ namespace f4m_1429a9fe0 {
 SettingT<INISettingCollection> bLoadTheMap("bCreate Maps Enable:General", false);
 }   // namespace f4m_1429a9fe0
 
-// @f4 0x1429aa130
-// `dynamic initializer for 'iUpdateESMVersion''   tesdatahandler.cpp:346
-namespace f4m_1429aa140 {
-// src: PC_PDB_2019 0x1429aa140: iUpdateESMVersion. One definition, two functions: its dynamic initializer 0x1429aa140 and its atexit
-// destructor 0x142b56d80.
-SettingT<GameSettingCollection> iUpdateESMVersion("iUpdateESMVersion", 0);
-}   // namespace f4m_1429aa140
-
-// @f4 0x1429aa1c0
-// `dynamic initializer for 'sDLCDefaultVoiceSuffix''   tesdatahandler.cpp:292
-namespace f4m_1429aa1d0 {
-// src: PC_PDB_2019 0x1429aa1d0: sDLCDefaultVoiceSuffix. One definition, two functions: its dynamic initializer 0x1429aa1d0 and its atexit
-// destructor 0x142b56df0.
-SettingT<INISettingCollection> sDLCDefaultVoiceSuffix("sDLCDefaultVoiceSuffix:Archive", "en");
-}   // namespace f4m_1429aa1d0
-
 // @f4 0x1429aa250
 // `dynamic initializer for 'sGMMismatch''   tesdatahandler.cpp:332
 namespace f4m_1429aa260 {
@@ -7081,22 +6884,6 @@ namespace f4m_1429aa260 {
 SettingT<INISettingCollection> sGMMismatch("sGeneralMasterMismatchWarning:GeneralWarnings", "One or more plugins could not find the correct versions of the master files they depend on. Errors may occur during load or game play. Check the \"Warnings.txt\" file for more information.\015\n");
 }   // namespace f4m_1429aa260
 
-// @f4 0x1429aa2b0
-// `dynamic initializer for 'sLocalMasterPath''   tesdatahandler.cpp:328
-namespace f4m_1429aa2c0 {
-// src: PC_PDB_2019 0x1429aa2c0: sLocalMasterPath. One definition, two functions: its dynamic initializer 0x1429aa2c0 and its atexit
-// destructor 0x142b56e80.
-SettingT<INISettingCollection> sLocalMasterPath("sLocalMasterPath:General", "Data\\");
-}   // namespace f4m_1429aa2c0
-
-// @f4 0x1429aa310
-// `dynamic initializer for 'sLocalSavePath''   tesdatahandler.cpp:329
-namespace f4m_1429aa320 {
-// src: PC_PDB_2019 0x1429aa320: sLocalSavePath. One definition, two functions: its dynamic initializer 0x1429aa320 and its atexit
-// destructor 0x142b56ec0.
-SettingT<INISettingCollection> sLocalSavePath("sLocalSavePath:General", "Saves\\");
-}   // namespace f4m_1429aa320
-
 // @f4 0x1429aa370
 // `dynamic initializer for 'sMasterMismatch''   tesdatahandler.cpp:331
 namespace f4m_1429aa380 {
@@ -7104,94 +6891,6 @@ namespace f4m_1429aa380 {
 // destructor 0x142b56f00.
 SettingT<INISettingCollection> sMasterMismatch("sMasterMismatchWarning:GeneralWarnings", "One of the files that \"%s\" is dependent on has changed since the last save.");
 }   // namespace f4m_1429aa380
-
-// @f4 0x1429aa3d0
-// `dynamic initializer for 'sResourcePrefixList''   tesdatahandler.cpp:291
-namespace f4m_1429aa3e0 {
-// src: PC_PDB_2019 0x1429aa3e0: sResourcePrefixList. One definition, two functions: its dynamic initializer 0x1429aa3e0 and its atexit
-// destructor 0x142b56f40.
-SettingT<INISettingCollection> sResourcePrefixList("sResourcePrefixList:Archive", "TEXTURES\\, MESHES\\, FACEGEN\\, INTERFACE\\ , MUSIC\\, SOUND\\, SCRIPTS\\, MAXHEIGHTS\\, VIS\\, GRASS\\, STRINGS\\, MATERIALS\\, LODSETTINGS\\, MISC\\, SHADERSFX\\, PROGRAMS\\");
-}   // namespace f4m_1429aa3e0
-
-// @f4 0x142b56a30
-// `dynamic atexit destructor for 'bDisableDuplicateReferenceCheck_G''
-namespace f4m_142b56a40 {
-// src: PC_PDB_2019 0x1429a9bc0: bDisableDuplicateReferenceCheck_G. One definition, two functions: its dynamic initializer 0x1429a9bc0 and its atexit
-// destructor 0x142b56a40.
-SettingT<INISettingCollection> bDisableDuplicateReferenceCheck_G("bDisableDuplicateReferenceCheck:General", true);
-}   // namespace f4m_142b56a40
-
-// @f4 0x142b56a70
-// `dynamic atexit destructor for 'bFileCheckModelCollision''
-namespace f4m_142b56a80 {
-// src: PC_PDB_2019 0x1429a9c20: bFileCheckModelCollision. One definition, two functions: its dynamic initializer 0x1429a9c20 and its atexit
-// destructor 0x142b56a80.
-SettingT<INISettingCollection> bFileCheckModelCollision("bFileCheckModelCollision:TestAllCells", false);
-}   // namespace f4m_142b56a80
-
-// @f4 0x142b56ab0
-// `dynamic atexit destructor for 'bFileGoneMessage''
-namespace f4m_142b56ac0 {
-// src: PC_PDB_2019 0x1429a9c80: bFileGoneMessage. One definition, two functions: its dynamic initializer 0x1429a9c80 and its atexit
-// destructor 0x142b56ac0.
-SettingT<INISettingCollection> bFileGoneMessage("bFileGoneMessage:TestAllCells", true);
-}   // namespace f4m_142b56ac0
-
-// @f4 0x142b56af0
-// `dynamic atexit destructor for 'bFileNeededMessage''
-namespace f4m_142b56b00 {
-// src: PC_PDB_2019 0x1429a9ce0: bFileNeededMessage. One definition, two functions: its dynamic initializer 0x1429a9ce0 and its atexit
-// destructor 0x142b56b00.
-SettingT<INISettingCollection> bFileNeededMessage("bFileNeededMessage:TestAllCells", true);
-}   // namespace f4m_142b56b00
-
-// @f4 0x142b56b30
-// `dynamic atexit destructor for 'bFileShowIcons''
-namespace f4m_142b56b40 {
-// src: PC_PDB_2019 0x1429a9d40: bFileShowIcons. One definition, two functions: its dynamic initializer 0x1429a9d40 and its atexit
-// destructor 0x142b56b40.
-SettingT<INISettingCollection> bFileShowIcons("bFileShowIcons:TestAllCells", true);
-}   // namespace f4m_142b56b40
-
-// @f4 0x142b56b70
-// `dynamic atexit destructor for 'bFileShowTextures''
-namespace f4m_142b56b80 {
-// src: PC_PDB_2019 0x1429a9da0: bFileShowTextures. One definition, two functions: its dynamic initializer 0x1429a9da0 and its atexit
-// destructor 0x142b56b80.
-SettingT<INISettingCollection> bFileShowTextures("bFileShowTextures:TestAllCells", true);
-}   // namespace f4m_142b56b80
-
-// @f4 0x142b56bb0
-// `dynamic atexit destructor for 'bFileSkipIconChecks''
-namespace f4m_142b56bc0 {
-// src: PC_PDB_2019 0x1429a9e00: bFileSkipIconChecks. One definition, two functions: its dynamic initializer 0x1429a9e00 and its atexit
-// destructor 0x142b56bc0.
-SettingT<INISettingCollection> bFileSkipIconChecks("bFileSkipIconChecks:TestAllCells", false);
-}   // namespace f4m_142b56bc0
-
-// @f4 0x142b56bf0
-// `dynamic atexit destructor for 'bFileSkipModelChecks''
-namespace f4m_142b56c00 {
-// src: PC_PDB_2019 0x1429a9e60: bFileSkipModelChecks. One definition, two functions: its dynamic initializer 0x1429a9e60 and its atexit
-// destructor 0x142b56c00.
-SettingT<INISettingCollection> bFileSkipModelChecks("bFileSkipModelChecks:TestAllCells", false);
-}   // namespace f4m_142b56c00
-
-// @f4 0x142b56c30
-// `dynamic atexit destructor for 'bFileTestLoad''
-namespace f4m_142b56c40 {
-// src: PC_PDB_2019 0x1429a9ec0: bFileTestLoad. One definition, two functions: its dynamic initializer 0x1429a9ec0 and its atexit
-// destructor 0x142b56c40.
-SettingT<INISettingCollection> bFileTestLoad("bFileTestLoad:TestAllCells", false);
-}   // namespace f4m_142b56c40
-
-// @f4 0x142b56c70
-// `dynamic atexit destructor for 'bFileUnusedObject''
-namespace f4m_142b56c80 {
-// src: PC_PDB_2019 0x1429a9f20: bFileUnusedObject. One definition, two functions: its dynamic initializer 0x1429a9f20 and its atexit
-// destructor 0x142b56c80.
-SettingT<INISettingCollection> bFileUnusedObject("bFileUnusedObject:TestAllCells", false);
-}   // namespace f4m_142b56c80
 
 // @f4 0x142b56cb0
 // `dynamic atexit destructor for 'bKeepPlugin''
@@ -7209,22 +6908,6 @@ namespace f4m_142b56d00 {
 SettingT<INISettingCollection> bLoadTheMap("bCreate Maps Enable:General", false);
 }   // namespace f4m_142b56d00
 
-// @f4 0x142b56d70
-// `dynamic atexit destructor for 'iUpdateESMVersion''
-namespace f4m_142b56d80 {
-// src: PC_PDB_2019 0x1429aa140: iUpdateESMVersion. One definition, two functions: its dynamic initializer 0x1429aa140 and its atexit
-// destructor 0x142b56d80.
-SettingT<GameSettingCollection> iUpdateESMVersion("iUpdateESMVersion", 0);
-}   // namespace f4m_142b56d80
-
-// @f4 0x142b56de0
-// `dynamic atexit destructor for 'sDLCDefaultVoiceSuffix''
-namespace f4m_142b56df0 {
-// src: PC_PDB_2019 0x1429aa1d0: sDLCDefaultVoiceSuffix. One definition, two functions: its dynamic initializer 0x1429aa1d0 and its atexit
-// destructor 0x142b56df0.
-SettingT<INISettingCollection> sDLCDefaultVoiceSuffix("sDLCDefaultVoiceSuffix:Archive", "en");
-}   // namespace f4m_142b56df0
-
 // @f4 0x142b56e30
 // `dynamic atexit destructor for 'sGMMismatch''
 namespace f4m_142b56e40 {
@@ -7233,22 +6916,6 @@ namespace f4m_142b56e40 {
 SettingT<INISettingCollection> sGMMismatch("sGeneralMasterMismatchWarning:GeneralWarnings", "One or more plugins could not find the correct versions of the master files they depend on. Errors may occur during load or game play. Check the \"Warnings.txt\" file for more information.\015\n");
 }   // namespace f4m_142b56e40
 
-// @f4 0x142b56e70
-// `dynamic atexit destructor for 'sLocalMasterPath''
-namespace f4m_142b56e80 {
-// src: PC_PDB_2019 0x1429aa2c0: sLocalMasterPath. One definition, two functions: its dynamic initializer 0x1429aa2c0 and its atexit
-// destructor 0x142b56e80.
-SettingT<INISettingCollection> sLocalMasterPath("sLocalMasterPath:General", "Data\\");
-}   // namespace f4m_142b56e80
-
-// @f4 0x142b56eb0
-// `dynamic atexit destructor for 'sLocalSavePath''
-namespace f4m_142b56ec0 {
-// src: PC_PDB_2019 0x1429aa320: sLocalSavePath. One definition, two functions: its dynamic initializer 0x1429aa320 and its atexit
-// destructor 0x142b56ec0.
-SettingT<INISettingCollection> sLocalSavePath("sLocalSavePath:General", "Saves\\");
-}   // namespace f4m_142b56ec0
-
 // @f4 0x142b56ef0
 // `dynamic atexit destructor for 'sMasterMismatch''
 namespace f4m_142b56f00 {
@@ -7256,11 +6923,3 @@ namespace f4m_142b56f00 {
 // destructor 0x142b56f00.
 SettingT<INISettingCollection> sMasterMismatch("sMasterMismatchWarning:GeneralWarnings", "One of the files that \"%s\" is dependent on has changed since the last save.");
 }   // namespace f4m_142b56f00
-
-// @f4 0x142b56f30
-// `dynamic atexit destructor for 'sResourcePrefixList''
-namespace f4m_142b56f40 {
-// src: PC_PDB_2019 0x1429aa3e0: sResourcePrefixList. One definition, two functions: its dynamic initializer 0x1429aa3e0 and its atexit
-// destructor 0x142b56f40.
-SettingT<INISettingCollection> sResourcePrefixList("sResourcePrefixList:Archive", "TEXTURES\\, MESHES\\, FACEGEN\\, INTERFACE\\ , MUSIC\\, SOUND\\, SCRIPTS\\, MAXHEIGHTS\\, VIS\\, GRASS\\, STRINGS\\, MATERIALS\\, LODSETTINGS\\, MISC\\, SHADERSFX\\, PROGRAMS\\");
-}   // namespace f4m_142b56f40

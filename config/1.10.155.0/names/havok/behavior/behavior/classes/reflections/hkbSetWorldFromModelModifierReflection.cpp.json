@@ -1,5 +1,9 @@
 {
-"1": {
+"2": {
+"??0hkbSetWorldFromModelModifier@f4m_141de7100@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkbSetWorldFromModelModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?finishLoadedObjecthkbSetWorldFromModelModifier@f4m_141de7100@@YAXPEAX_N@Z": "finishLoadedObjecthkbSetWorldFromModelModifier"
+},
+"3": {
 "??0hkbSetWorldFromModelModifier@f4m_141de7130@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkbSetWorldFromModelModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?DAT_142e5c7f0@f4m_142aff3a0@@3PADA": "??_C@_0BN@FCKOKPOE@hkbSetWorldFromModelModifier?$AA@",
 "?DAT_142e5c810@f4m_142aff3a0@@3PADA": "??_C@_0BO@IEEGMPHL@?$CBhkbSetWorldFromModelModifier?$AA@",
@@ -23,9 +27,5 @@
 "?hkbSetWorldFromModelModifier_staticClass@f4m_141de70f0@@YAPEAXXZ": "?staticClass@hkbSetWorldFromModelModifier@@SAAEBVhkClass@@XZ",
 "?init_hkbSetWorldFromModelModifierClass@f4m_142aff330@@YAXXZ": "`dynamic initializer for 'hkbSetWorldFromModelModifierClass''",
 "?init_hkbSetWorldFromModelModifierTypeInfo@f4m_142aff3a0@@YAXXZ": "`dynamic initializer for 'hkbSetWorldFromModelModifierTypeInfo''"
-},
-"2": {
-"??0hkbSetWorldFromModelModifier@f4m_141de7100@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkbSetWorldFromModelModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?finishLoadedObjecthkbSetWorldFromModelModifier@f4m_141de7100@@YAXPEAX_N@Z": "finishLoadedObjecthkbSetWorldFromModelModifier"
 }
 }

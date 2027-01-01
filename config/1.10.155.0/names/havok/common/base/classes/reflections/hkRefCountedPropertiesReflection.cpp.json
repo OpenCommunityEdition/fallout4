@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "??0hkRefCountedProperties_Entry_ctor@f4m_1417b9e60@@QEAA@XZ": "??0Entry@hkRefCountedProperties@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "??1hkRefPtr_1417b9dc0@f4m_1417b9dc0@@QEAA@XZ": "cleanupLoadedObjecthkRefCountedPropertiesEntry",
 "?cleanupLoadedObjecthkRefCountedProperties_f@f4m_1417b9e50@@YAXXZ": "cleanupLoadedObjecthkRefCountedProperties",

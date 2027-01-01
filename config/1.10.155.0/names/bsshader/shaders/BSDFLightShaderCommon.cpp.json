@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?BSDFLightShaderCommonFeatures_ConvertFilterSettingToFeature@f4m_1428db980@@YAII@Z": "?ConvertFilterSettingToFeature@BSDFLightShaderCommonFeatures@@YAII@Z",
 "?BSDFLightShaderMacros_GetShaderVersion@f4m_1428dbff0@@YAHH@Z": "?GetShaderVersion@BSDFLightShaderMacros@@YAIXZ",
 "?BSDFLightShaderMacros_GetVertexShaderID@f4m_1428dbfb0@@YAHXZ": "?GetVertexShaderID@BSDFLightShaderMacros@@YAII@Z",

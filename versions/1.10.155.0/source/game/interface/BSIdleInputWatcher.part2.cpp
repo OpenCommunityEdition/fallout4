@@ -55,11 +55,3 @@ inline IdleSingleton::IdleSingleton() {DAT_145a59238=static_cast<BSIdleInputWatc
 // src: PC_PDB_2019 0x1409e5f40
 BSIdleInputWatcher::BSIdleInputWatcher() : uiLastInputTime(~static_cast<unsigned __int64>(0)), byDisableCount(0), bIsInputIdle(false) {}
 }   // namespace f4m_1409e5f40
-
-// @f4 0x142bc6d80
-// `dynamic atexit destructor for 'fSecsBeforeIdle''
-namespace f4m_142bc6d90 {
-// src: PC_PDB_2019 0x142a756f0: fSecsBeforeIdle. One definition, two functions: its dynamic initializer 0x142a756f0 and its atexit
-// destructor 0x142bc6d90.
-SettingT<INISettingCollection> fSecsBeforeIdle("fSecsBeforeIdle:General", 120.0f);
-}   // namespace f4m_142bc6d90

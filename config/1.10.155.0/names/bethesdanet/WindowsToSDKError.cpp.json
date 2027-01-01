@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?bnet_WindowsToSDKError_GetError@f4m_142642c50@@YA_KI@Z": "?GetError@WindowsToSDKError@bnet@@SA?AW4BNetError@2@K@Z",
 "?bnet_WindowsToSDKError_GetError@f4m_142643170@@YAXI@Z": "?GetError@WindowsToSDKError@bnet@@SA?AW4BNetError@2@K@Z",
 "?bnet_WindowsToSDKError_GetLastError@f4m_142643170@@YAXXZ": "?GetLastError@WindowsToSDKError@bnet@@SA?AW4BNetError@2@XZ",

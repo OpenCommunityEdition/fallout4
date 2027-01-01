@@ -1396,19 +1396,3 @@ CombatTargetSelectorData::CombatTargetSelectorData(Actor* apAttacker, CombatCont
         && OutdamagesHealth(sptarget, apAttacker);
 }
 }   // namespace f4m_1410a5040
-
-// @f4 0x142abae30
-// `dynamic initializer for 'bEncounterZoneTargetRestrict''   combattargetselector.cpp:88
-namespace f4m_142abae40 {
-// src: PC_PDB_2019 0x142abae40: bEncounterZoneTargetRestrict. One definition, two functions: its dynamic initializer 0x142abae40 and its atexit
-// destructor 0x142beae80.
-SettingT<INISettingCollection> bEncounterZoneTargetRestrict("bEncounterZoneTargetRestrict:Combat", true);
-}   // namespace f4m_142abae40
-
-// @f4 0x142beae70
-// `dynamic atexit destructor for 'bEncounterZoneTargetRestrict''
-namespace f4m_142beae80 {
-// src: PC_PDB_2019 0x142abae40: bEncounterZoneTargetRestrict. One definition, two functions: its dynamic initializer 0x142abae40 and its atexit
-// destructor 0x142beae80.
-SettingT<INISettingCollection> bEncounterZoneTargetRestrict("bEncounterZoneTargetRestrict:Combat", true);
-}   // namespace f4m_142beae80

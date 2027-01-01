@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?BSKeyboardDevice_ctor@f4m_141b32460@@YAXPEAUDispatchObject141b32460@1@@Z": "??0BSKeyboardDevice@@QEAA@XZ",
 "?BSVirtualKeyboardDevice_ctor@f4m_141b32460@@YAPEAUDispatchObject141b32460@1@PEAU21@@Z": "??0BSVirtualKeyboardDevice@@QEAA@XZ",
 "?BSVirtualKeyboardDevice_scalar_deleting_destructor@f4m_141b32490@@YAPEAUObj@1@PEAU21@I@Z": "??_EBSVirtualKeyboardDevice@@UEAAPEAXI@Z",

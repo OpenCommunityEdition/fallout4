@@ -1,23 +1,22 @@
 {
-"1": {
-"??0?$hkEnum@W4TextureUsageType@hkMeshTexture@f4m_141f5d7b0@@C@f4m_141f5d7b0@@QEAA@W4TextureUsageType@hkMeshTexture@1@@Z": "??0?$hkEnum@W4FilterMode@hkMeshTexture@@C@@QEAA@W4FilterMode@hkMeshTexture@@@Z",
+"2": {
+"??0hkMemoryMeshTexture@f4m_141f5d460@@QEAA@XZ": "??0hkMemoryMeshTexture@@QEAA@XZ",
+"??0hkStringPtr@f4m_141f5d460@@QEAA@XZ": "??0hkStringPtr@@QEAA@XZ",
+"??_7hkMemoryMeshTexture@f4m_141f5d460@@6B@": "??_7hkMemoryMeshTexture@@6B@"
+},
+"3": {
 "??1hkStringPtr@f4m_141f5d950@@QEAA@XZ": "??1hkStringPtr@@QEAA@XZ",
 "?DAT_142c4a7c0@f4m_141f5d800@@3PAEA": "??_7hkBaseObject@@6B@",
 "?DAT_142c4a7c0@f4m_141f5d950@@3PAPEBXA": "??_7hkBaseObject@@6B@",
 "?DAT_142e739d8@f4m_141f5d7e0@@3PAEA": "??_7hkMeshTexture@@6B@",
 "?DAT_142ea3ce8@f4m_141f5d420@@3PAEA": "??_7Sampler@hkMemoryMeshTexture@@6B@",
 "?_append@?$hkArrayBase@E@f4m_141f5d4d0@@QEAAXAEAVhkMemoryAllocator@2@PEBEH@Z": "?_append@?$hkArrayBase@E@@QEAAXAEAVhkMemoryAllocator@@PEBEH@Z",
-"?_append@?$hkArrayBase@E@f4m_141f5d9c0@@QEAAXAEAVhkMemoryAllocator@2@PEBEH@Z": "?_append@?$hkArrayBase@E@@QEAAXAEAVhkMemoryAllocator@@PEBEH@Z",
 "?_reserve@hkArrayUtil@f4m_141f5d4d0@@SA?AUhkResult@2@AEAVhkMemoryAllocator@2@PEAXHH@Z": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
-"?_reserve@hkArrayUtil@f4m_141f5d9c0@@SA?AUhkResult@2@AEAVhkMemoryAllocator@2@PEAXHH@Z": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
 "?equals@hkClass@f4m_141f5d670@@QEBA_NPEBV12@@Z": "?equals@hkClass@@QEBA_NPEBV1@@Z",
 "?equals@hkMemoryMeshTexture@f4m_141f5d670@@UEBA_NPEBVhkMeshTexture@2@@Z": "?equals@hkMemoryMeshTexture@@UEBA_NPEBVhkMeshTexture@@@Z",
 "?getImage@Sampler@hkMemoryMeshTexture@f4m_141f5d400@@UEBAPEAVhkImage@3@H@Z": "?getImage@Sampler@hkMemoryMeshTexture@@UEBAPEAVhkImage@@H@Z",
 "?getTextureCoordChannel@hkMemoryMeshTexture@f4m_141f5d600@@UEBAHXZ": "?getTextureCoordChannel@hkMemoryMeshTexture@@UEBAHXZ",
-"?hkArrayUtil_constructWithArray@f4m_141f5d780@@YAXPEAEH_J@Z": "??$constructWithArray@E@hkArrayUtil@@SAXPEAEHPEBEU?$TraitBool@$00@hkTrait@@@Z",
 "?hkContainerHeapAllocator_s_alloc@f4m_141f5d4d0@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkEnum_ctor@f4m_141f5d7c0@@YAPEAEPEAEE@Z": "??0?$hkEnum@W4Format@hkMeshTexture@@C@@QEAA@W4Format@hkMeshTexture@@@Z",
-"?hkEnum_ctor_2@f4m_141f5d7d0@@YAPEAEPEAEE@Z": "??0?$hkEnum@W4TextureUsageType@hkMeshTexture@@C@@QEAA@W4TextureUsageType@hkMeshTexture@@@Z",
 "?hkMemoryMeshTextureClass_f@f4m_141f5d670@@3VhkClass@1@B": "?hkMemoryMeshTextureClass@@3VhkClass@@B",
 "?hkMemoryMeshTextureClass_f@f4m_141f5d770@@3PAEA": "?hkMemoryMeshTextureClass@@3VhkClass@@B",
 "?hkMemoryMeshTexture_Sampler_ctor@f4m_141f5d420@@YAPEA_KPEA_K_K@Z": "??0Sampler@hkMemoryMeshTexture@@QEAA@AEBVhkStringPtr@@@Z",
@@ -53,10 +52,5 @@
 "?memCmp@hkString@f4m_141f5d670@@SAHPEBX0H@Z": "?memCmp@hkString@@YAHPEBX0H@Z",
 "?setData@hkMemoryMeshTexture@f4m_141f5d4d0@@UEAAXPEAEHW4Format@hkMeshTexture@2@@Z": "?setData@hkMemoryMeshTexture@@UEAAXPEAEHW4Format@hkMeshTexture@@@Z",
 "?setTextureCoordChannel@hkMemoryMeshTexture@f4m_141f5d610@@UEAAXH@Z": "?setTextureCoordChannel@hkMemoryMeshTexture@@UEAAXH@Z"
-},
-"2": {
-"??0hkMemoryMeshTexture@f4m_141f5d460@@QEAA@XZ": "??0hkMemoryMeshTexture@@QEAA@XZ",
-"??0hkStringPtr@f4m_141f5d460@@QEAA@XZ": "??0hkStringPtr@@QEAA@XZ",
-"??_7hkMemoryMeshTexture@f4m_141f5d460@@6B@": "??_7hkMemoryMeshTexture@@6B@"
 }
 }

@@ -1,5 +1,24 @@
 {
-"1": {
+"2": {
+"?DAT_1438cc980@MemoryManager@f4m_1412b5300@@1V12@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@MemoryManager@f4m_1412b5300@@1IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?Deallocate@MemoryManager@f4m_1412b5300@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?Get@TESDescription@f4m_1412b5300@@QEAAXPEAVBSString@2@PEAVTESForm@2@@Z": "?GetDescription@TESDescription@@QEBAXAEAV?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@PEBVTESForm@@@Z",
+"?GetMember@ObjectInterface@Value@GFx@Scaleform@f4m_1412b5300@@QEBA_NPEAXPEBDPEAV2345@_N@Z": "?GetMember@ObjectInterface@Value@GFx@Scaleform@@QEBA_NPEAXPEBDPEAV234@_N@Z",
+"?Invoke@ObjectInterface@Value@GFx@Scaleform@f4m_1412b5300@@QEAA_NPEAXPEAV2345@PEBDPEBV2345@_K_N@Z": "?Invoke@ObjectInterface@Value@GFx@Scaleform@@QEAA_NPEAXPEAV234@PEBDPEBV234@_K_N@Z",
+"?ObjectRelease@ObjectInterface@Value@GFx@Scaleform@f4m_1412b5300@@QEAAXPEAV2345@PEAX@Z": "?ObjectRelease@ObjectInterface@Value@GFx@Scaleform@@QEAAXPEAV234@PEAX@Z",
+"?ProcessMessage@IMenu@f4m_1412b5300@@UEAA?AW4UI_MESSAGE_RESULTS@2@AEAVUIMessage@2@@Z": "?ProcessMessage@IMenu@@UEAA?AW4UI_MESSAGE_RESULTS@@AEAVUIMessage@@@Z",
+"?ProcessMessage@TutorialMenu@f4m_1412b5300@@UEAA?AW4UI_MESSAGE_RESULTS@2@AEAVUIMessage@2@@Z": "?ProcessMessage@TutorialMenu@@UEAA?AW4UI_MESSAGE_RESULTS@@AEAVUIMessage@@@Z",
+"?SetMember@ObjectInterface@Value@GFx@Scaleform@f4m_1412b5300@@QEAA_NPEAXPEBDAEBV2345@_N@Z": "?SetMember@ObjectInterface@Value@GFx@Scaleform@@QEAA_NPEAXPEBDAEBV234@_N@Z",
+"?UpdateInitState@MemoryManager@f4m_1412b5300@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+},
+"3": {
+"?LoadDataEndian@BGSLoadGameBuffer@f4m_1412b56f0@@QEAAXPEAXII@Z": "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
+"?LoadGame@TutorialMenu@f4m_1412b56f0@@SAXPEAVBGSLoadGameBuffer@2@@Z": "?LoadGame@TutorialMenu@@SAXPEAVBGSLoadGameBuffer@@@Z",
+"?TutorialMenu_TutorialsShownA@f4m_1412b56f0@@3V?$BSTArray@HVBSTArrayHeapAllocator@@@1@A": "?TutorialsShownA@TutorialMenu@@1V?$BSTArray@W4DEFAULT_OBJECT@@VBSTArrayHeapAllocator@@@@A"
+},
+"4": {
 "??$FindFirstGreaterEqualSorted@W4DEFAULT_OBJECT@f4m_1412b5b00@@U?$ArrayQuickSortFunctor@W4DEFAULT_OBJECT@f4m_1412b5b00@@@2@VBSTArrayHeapAllocator@@W412@@f4m_1412b5b00@@YAIAEBV?$BSTArray@W4DEFAULT_OBJECT@f4m_1412b5b00@@VBSTArrayHeapAllocator@@@0@AEBW4DEFAULT_OBJECT@0@AEBU?$ArrayQuickSortFunctor@W4DEFAULT_OBJECT@f4m_1412b5b00@@@0@@Z": "??$FindFirstGreaterEqualSorted@W4DEFAULT_OBJECT@@U?$ArrayQuickSortFunctor@W4DEFAULT_OBJECT@@@@VBSTArrayHeapAllocator@@W41@@@YAIAEBV?$BSTArray@W4DEFAULT_OBJECT@@VBSTArrayHeapAllocator@@@@AEBW4DEFAULT_OBJECT@@AEBU?$ArrayQuickSortFunctor@W4DEFAULT_OBJECT@@@@@Z",
 "??$FindFirstGreaterEqualSorted@W4DEFAULT_OBJECT@f4m_1412b5b80@@U?$ArrayQuickSortFunctor@W4DEFAULT_OBJECT@f4m_1412b5b80@@@2@VBSTArrayHeapAllocator@@W412@@f4m_1412b5b80@@YAIAEBV?$BSTArray@W4DEFAULT_OBJECT@f4m_1412b5b80@@VBSTArrayHeapAllocator@@@0@AEBW4DEFAULT_OBJECT@0@AEBU?$ArrayQuickSortFunctor@W4DEFAULT_OBJECT@f4m_1412b5b80@@@0@AEA_N@Z": "??$FindFirstGreaterEqualSorted@W4DEFAULT_OBJECT@@U?$ArrayQuickSortFunctor@W4DEFAULT_OBJECT@@@@VBSTArrayHeapAllocator@@W41@@@YAIAEBV?$BSTArray@W4DEFAULT_OBJECT@@VBSTArrayHeapAllocator@@@@AEBW4DEFAULT_OBJECT@@AEBU?$ArrayQuickSortFunctor@W4DEFAULT_OBJECT@@@@AEA_N@Z",
 "?BSResource_EntryDBBase_ForceLoadEntry@f4m_1412b59b0@@YAXPEAXPEAUManagedObject@1@@Z": "?ForceLoadEntry@?$EntryDBBase@U?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@BSResource@@IEAAXPEAV?$Entry@PEAVBSAnimationDBData@@UCArgs@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@2@@Z",
@@ -9,24 +28,14 @@
 "?BSResource_Streamer_RescheduleEntry@f4m_1412b58a0@@YAXPEAX0I@Z": "?RescheduleEntry@?$Streamer@V?$RHandleType@V?$Entry@PEAVBSAnimationDBData@@UCArgs@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@2@@BSResource@@$0EAA@@BSResource@@QEAAXPEAV?$Entry@PEAVBSAnimationDBData@@UCArgs@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@2@I@Z",
 "?BSResource_Streamer_RescheduleEntry_2@f4m_1412b5920@@YAXPEAX0I@Z": "?RescheduleEntry@?$Streamer@V?$RHandleType@V?$Entry@PEAUCpuBuffer@BSStaticTriShapeDB@@UCArgs@?$EntryDBTraits@UDBTraits@BSStaticTriShapeDB@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@2@@BSResource@@$0EAAA@@BSResource@@QEAAXPEAV?$Entry@PEAUCpuBuffer@BSStaticTriShapeDB@@UCArgs@?$EntryDBTraits@UDBTraits@BSStaticTriShapeDB@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@BSResource@@@2@I@Z",
 "?BSScaleformManager_LoadMovie@f4m_1412b5260@@YA_NPEAUUI@1@PEAUTutorialMenu@1@PEAPEAUMovieView@1@PEBD3IM@Z": "?LoadMovie@BSScaleformManager@@QEAA_NAEAVIMenu@@AEAV?$Ptr@VMovie@GFx@Scaleform@@@Scaleform@@PEBD2W4ScaleModeType@Movie@GFx@4@M@Z",
-"?BSTArrayBase_InsertUninitialized@f4m_1412b5f20@@YA_NPEAUBSTArrayBase@@AEAUIAllocatorFunctor@2@PEAXIII@Z": "?InsertUninitialized@BSTArrayBase@@QEAA_NAEBUIAllocatorFunctor@1@PEAXIII@Z",
-"?BSTArrayBase_InsertUninitialized@f4m_1412b5f90@@YAXPEAUBSTArrayBase@@AEAUIAllocatorFunctor@2@PEAXIII@Z": "?InsertUninitialized@BSTArrayBase@@QEAA_NAEBUIAllocatorFunctor@1@PEAXIII@Z",
 "?BSTArrayBase_ctor@f4m_142acf3d0@@YAXPEAX@Z": "??0BSTArrayBase@@QEAA@XZ",
-"?BSTArrayBase_dtor@f4m_1412b5d80@@YAXPEAUBSTArrayBase@@@Z": "??1BSTArrayBase@@IEAA@XZ",
 "?BSTArrayBase_dtor@f4m_142bf5720@@YAXPEAI@Z": "??1BSTArrayBase@@IEAA@XZ",
 "?BSTArrayHeapAllocator_Deallocate@f4m_142bf5720@@YAXPEAUArrayStorage@1@@Z": "?Deallocate@BSTArrayHeapAllocator@@QEAAXXZ",
 "?BSTArrayHeapAllocator_ctor@f4m_142acf3d0@@YAXPEAX@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ",
-"?BSTArrayHeapAllocator_dtor@f4m_1412b5d80@@YAXPEAVBSTArrayHeapAllocator@@@Z": "??1BSTArrayHeapAllocator@@IEAA@XZ",
 "?BSTArrayHeapAllocator_dtor@f4m_142bf5720@@YAXPEAUArrayStorage@1@@Z": "??1BSTArrayHeapAllocator@@IEAA@XZ",
-"?BSTArray_DestructItems@f4m_1412b5f10@@YAXXZ": "?DestructItems@?$BSTArray@W4DEFAULT_OBJECT@@VBSTArrayHeapAllocator@@@@AEAAXII@Z",
 "?BSTArray_DestructItems@f4m_142bf5720@@YAXPEAUArrayStorage@1@II@Z": "?DestructItems@?$BSTArray@W4DEFAULT_OBJECT@@VBSTArrayHeapAllocator@@@@AEAAXII@Z",
 "?BSTArray_Insert@f4m_1412b5c20@@YAXPEAVSortedPointerArray@1@IAEBQEAVArrayEntry@1@@Z": "?Insert@?$BSTArray@W4DEFAULT_OBJECT@@VBSTArrayHeapAllocator@@@@QEAA_NIAEBW4DEFAULT_OBJECT@@@Z",
 "?BSTArray_Insert@f4m_1412b5c60@@YAXPEAUSortedIntArray_X@1@HPEBH@Z": "?Insert@?$BSTArray@W4DEFAULT_OBJECT@@VBSTArrayHeapAllocator@@@@QEAA_NIAEBW4DEFAULT_OBJECT@@@Z",
-"?BSTArray_Insert@f4m_1412b5f20@@YA_NPEAUBSTArrayInt_1412b5f20@1@IPEBH@Z": "?Insert@?$BSTArray@W4DEFAULT_OBJECT@@VBSTArrayHeapAllocator@@@@QEAA_NIAEBW4DEFAULT_OBJECT@@@Z",
-"?BSTArray_InsertUninitialized@Array@f4m_1412b5f90@@QEAAXI@Z": "?InsertUninitialized@?$BSTArray@W4DEFAULT_OBJECT@@VBSTArrayHeapAllocator@@@@AEAA_NI@Z",
-"?BSTArray_ctor@f4m_1412b5d00@@YAPEAXPEAX@Z": "??0?$BSTArray@W4DEFAULT_OBJECT@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
-"?BSTArray_dtor@DEFAULT_OBJECTArray@f4m_1412b5d80@@QEAAXXZ": "??1?$BSTArray@W4DEFAULT_OBJECT@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
-"?Clear@DEFAULT_OBJECTArray@f4m_1412b5e60@@QEAAX_N@Z": "?Clear@?$BSTArray@W4DEFAULT_OBJECT@@VBSTArrayHeapAllocator@@@@QEAAX_N@Z",
 "?DAT_142d8c7b8@f4m_1412b5260@@3PAPEBXA": "??_7TutorialMenu@@6BSWFToCodeFunctionHandler@@@",
 "?DAT_142d8c7b8@f4m_1412b5e10@@3QBQEBXB": "??_7TutorialMenu@@6BSWFToCodeFunctionHandler@@@",
 "?DAT_142d8c868@f4m_1412b5260@@3PAPEBXA": "??_7TutorialMenu@@6BBSInputEventUser@@@",
@@ -91,28 +100,5 @@
 "DAT_1458cd038": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPathing@@U?$BSTSingletonSDMOpStaticBuffer@VPathing@@@@@@@@CAAEAPEAVPathing@@XZ@4PEAV3@EA",
 "DAT_145adc508": "?TutorialsShownA@TutorialMenu@@1V?$BSTArray@W4DEFAULT_OBJECT@@VBSTArrayHeapAllocator@@@@A+0x10",
 "TutorialMenu_TutorialsShownA": "?TutorialsShownA@TutorialMenu@@1V?$BSTArray@W4DEFAULT_OBJECT@@VBSTArrayHeapAllocator@@@@A"
-},
-"2": {
-"??__EbShowTutorials@f4m_142acf410@@YAXXZ": "`dynamic initializer for 'bShowTutorials''",
-"??__FbShowTutorials@f4m_142bf5780@@YAXXZ": "`dynamic atexit destructor for 'bShowTutorials''",
-"?DAT_1438cc980@MemoryManager@f4m_1412b5300@@1V12@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@MemoryManager@f4m_1412b5300@@1IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?Deallocate@MemoryManager@f4m_1412b5300@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?Get@TESDescription@f4m_1412b5300@@QEAAXPEAVBSString@2@PEAVTESForm@2@@Z": "?GetDescription@TESDescription@@QEBAXAEAV?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@PEBVTESForm@@@Z",
-"?GetMember@ObjectInterface@Value@GFx@Scaleform@f4m_1412b5300@@QEBA_NPEAXPEBDPEAV2345@_N@Z": "?GetMember@ObjectInterface@Value@GFx@Scaleform@@QEBA_NPEAXPEBDPEAV234@_N@Z",
-"?Invoke@ObjectInterface@Value@GFx@Scaleform@f4m_1412b5300@@QEAA_NPEAXPEAV2345@PEBDPEBV2345@_K_N@Z": "?Invoke@ObjectInterface@Value@GFx@Scaleform@@QEAA_NPEAXPEAV234@PEBDPEBV234@_K_N@Z",
-"?ObjectRelease@ObjectInterface@Value@GFx@Scaleform@f4m_1412b5300@@QEAAXPEAV2345@PEAX@Z": "?ObjectRelease@ObjectInterface@Value@GFx@Scaleform@@QEAAXPEAV234@PEAX@Z",
-"?ProcessMessage@IMenu@f4m_1412b5300@@UEAA?AW4UI_MESSAGE_RESULTS@2@AEAVUIMessage@2@@Z": "?ProcessMessage@IMenu@@UEAA?AW4UI_MESSAGE_RESULTS@@AEAVUIMessage@@@Z",
-"?ProcessMessage@TutorialMenu@f4m_1412b5300@@UEAA?AW4UI_MESSAGE_RESULTS@2@AEAVUIMessage@2@@Z": "?ProcessMessage@TutorialMenu@@UEAA?AW4UI_MESSAGE_RESULTS@@AEAVUIMessage@@@Z",
-"?SetMember@ObjectInterface@Value@GFx@Scaleform@f4m_1412b5300@@QEAA_NPEAXPEBDAEBV2345@_N@Z": "?SetMember@ObjectInterface@Value@GFx@Scaleform@@QEAA_NPEAXPEBDAEBV234@_N@Z",
-"?UpdateInitState@MemoryManager@f4m_1412b5300@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?bShowTutorials@f4m_142acf410@@3V?$SettingT@VINISettingCollection@@@@A": "?bShowTutorials@@3V?$SettingT@VINISettingCollection@@@@A",
-"?bShowTutorials@f4m_142bf5780@@3V?$SettingT@VINISettingCollection@@@@A": "?bShowTutorials@@3V?$SettingT@VINISettingCollection@@@@A",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
-"3": {
-"?LoadDataEndian@BGSLoadGameBuffer@f4m_1412b56f0@@QEAAXPEAXII@Z": "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
-"?LoadGame@TutorialMenu@f4m_1412b56f0@@SAXPEAVBGSLoadGameBuffer@2@@Z": "?LoadGame@TutorialMenu@@SAXPEAVBGSLoadGameBuffer@@@Z",
-"?TutorialMenu_TutorialsShownA@f4m_1412b56f0@@3V?$BSTArray@HVBSTArrayHeapAllocator@@@1@A": "?TutorialsShownA@TutorialMenu@@1V?$BSTArray@W4DEFAULT_OBJECT@@VBSTArrayHeapAllocator@@@@A"
 }
 }

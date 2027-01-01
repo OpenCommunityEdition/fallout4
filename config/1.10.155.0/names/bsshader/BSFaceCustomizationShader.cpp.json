@@ -1,5 +1,13 @@
 {
-"1": {
+"2": {
+"??0BSFaceCustomizationShader@f4m_1428839a0@@QEAA@XZ": "??0BSFaceCustomizationShader@@QEAA@XZ",
+"??0BSShader@f4m_1428839a0@@QEAA@PEBD@Z": "??0BSShader@@QEAA@PEBD@Z",
+"??_7BSFaceCustomizationShader@f4m_1428839a0@@6BBSReloadShaderI@1@@": "??_7BSFaceCustomizationShader@@6BBSReloadShaderI@@@",
+"??_7BSFaceCustomizationShader@f4m_1428839a0@@6BNiRefObject@1@@": "??_7BSFaceCustomizationShader@@6BNiRefObject@@@",
+"?BSFaceCustomizationShader_pInstance@f4m_1428839a0@@3PEAVBSFaceCustomizationShader@1@EA": "?pInstance@BSFaceCustomizationShader@@2PEAV1@EA",
+"?BSGraphics_Utility_CreateTriShape@f4m_1428839a0@@YAPEAVBSTriShape@1@IPEAGIPEAVNiPoint3@1@PEAVNiPoint2@1@PEAVNiColorA@1@11133PEAE33PEAM_N@Z": "?CreateTriShape@Utility@BSGraphics@@YAPEAVBSTriShape@@IPEAGIPEAVNiPoint3@@PEAVNiPoint2@@PEAVNiColorA@@11133PEAE33PEAM_N@Z"
+},
+"3": {
 "?BSFaceCustomizationShaderMacros_GetPixelShaderID@f4m_142883b80@@YAII@Z": "?GetPixelShaderID@BSFaceCustomizationShaderMacros@@YAII@Z",
 "?BSFaceCustomizationShaderMacros_GetVertexShaderID@f4m_142883b80@@YAII@Z": "?GetVertexShaderID@BSFaceCustomizationShaderMacros@@YAII@Z",
 "?BSFaceCustomizationShader_GetShaderDeclFromID@f4m_142884400@@YAHXZ": "?GetShaderDeclFromID@BSFaceCustomizationShader@@QEAAII@Z",
@@ -50,13 +58,5 @@
 "?RestoreMaterial@BSFaceCustomizationShader@f4m_1428840a0@@UEAAXPEBVBSShaderMaterial@2@@Z": "?RestoreMaterial@BSFaceCustomizationShader@@UEAAXPEBVBSShaderMaterial@@@Z",
 "?SetupMaterial@BSFaceCustomizationShader@f4m_142884090@@UEAAXPEBVBSShaderMaterial@2@@Z": "?SetupMaterial@BSFaceCustomizationShader@@UEAAXPEBVBSShaderMaterial@@@Z",
 "?SetupTechnique@BSFaceCustomizationShader@f4m_142883b80@@QEAA_NI@Z": "?SetupTechnique@BSFaceCustomizationShader@@UEAA_NI@Z"
-},
-"2": {
-"??0BSFaceCustomizationShader@f4m_1428839a0@@QEAA@XZ": "??0BSFaceCustomizationShader@@QEAA@XZ",
-"??0BSShader@f4m_1428839a0@@QEAA@PEBD@Z": "??0BSShader@@QEAA@PEBD@Z",
-"??_7BSFaceCustomizationShader@f4m_1428839a0@@6BBSReloadShaderI@1@@": "??_7BSFaceCustomizationShader@@6BBSReloadShaderI@@@",
-"??_7BSFaceCustomizationShader@f4m_1428839a0@@6BNiRefObject@1@@": "??_7BSFaceCustomizationShader@@6BNiRefObject@@@",
-"?BSFaceCustomizationShader_pInstance@f4m_1428839a0@@3PEAVBSFaceCustomizationShader@1@EA": "?pInstance@BSFaceCustomizationShader@@2PEAV1@EA",
-"?BSGraphics_Utility_CreateTriShape@f4m_1428839a0@@YAPEAVBSTriShape@1@IPEAGIPEAVNiPoint3@1@PEAVNiPoint2@1@PEAVNiColorA@1@11133PEAE33PEAM_N@Z": "?CreateTriShape@Utility@BSGraphics@@YAPEAVBSTriShape@@IPEAGIPEAVNiPoint3@@PEAVNiPoint2@@PEAVNiColorA@@11133PEAE33PEAM_N@Z"
 }
 }

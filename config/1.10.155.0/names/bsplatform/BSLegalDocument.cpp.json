@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "??0BSLegalDocument@BSPlatform@f4m_14256c220@@QEAA@XZ": "??0BSLegalDocument@BSPlatform@@QEAA@XZ",
 "??0BSLegalDocument@BSPlatform@f4m_14256c2b0@@QEAA@AEBVLegalDocument@bnet@2@@Z": "??0BSLegalDocument@BSPlatform@@QEAA@AEBVLegalDocument@bnet@@@Z",
 "??0BSLegalDocument@BSPlatform@f4m_14256c360@@QEAA@AEBV012@@Z": "??0BSLegalDocument@BSPlatform@@QEAA@AEBV01@@Z",
@@ -64,12 +64,6 @@
 "?init_DEG_75@f4m_142b40f60@@YAXXZ": "`dynamic initializer for 'DEG_75''",
 "?init_DEG_90@f4m_142b40f80@@YAXXZ": "`dynamic initializer for 'DEG_90''",
 "?op_delete_array@f4m_14256c630@@YAPEAXPEAXPEAUObject3@1@0@Z": "??_V@YAXPEAX@Z",
-"?op_delete_array@f4m_14256ca60@@YAXPEAX@Z": "??_V@YAXPEAX@Z",
-"?op_delete_array@f4m_14256cbf0@@YAXPEAX@Z": "??_V@YAXPEAX@Z",
-"?op_delete_array@f4m_14256cc20@@YAXPEAX@Z": "??_V@YAXPEAX@Z",
-"?std_unique_ptr_op_assign@f4m_14256ca60@@YAPEAPEAXPEAPEAX0@Z": "??4?$unique_ptr@$$BY0A@DU?$default_delete@$$BY0A@D@std@@@std@@QEAAAEAV01@$$QEAV01@@Z",
-"?std_unique_ptr_reset@f4m_14256cbf0@@YAXPEAPEAX@Z": "?reset@?$unique_ptr@$$BY0A@DU?$default_delete@$$BY0A@D@std@@@std@@QEAAX$$T@Z",
-"?std_unique_ptr_reset_2@f4m_14256cc20@@YAXPEAPEAXPEAX@Z": "?reset@?$unique_ptr@$$BY0A@DU?$default_delete@$$BY0A@D@std@@@std@@QEAAXPEAD@Z",
 "BSPlatform_BSLegalDocument_GetDocumentType": "?GetDocumentType@BSLegalDocument@BSPlatform@@AEBA?AW4DocumentType@12@PEBD@Z",
 "BSStringT_Set": "?Set@?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@QEAA_NPEBD_K@Z",
 "DAT_143036c30": "??_C@_03EIMJDKJM@ToS?$AA@",

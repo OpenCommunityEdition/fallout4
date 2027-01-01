@@ -1,5 +1,31 @@
 {
-"1": {
+"2": {
+"?BSBloodSplatterShader_ComputeScreenSpaceLightLoc@f4m_1428334b0@@YAXPEAUCamera@1@@Z": "?ComputeScreenSpaceLightLoc@BSBloodSplatterShader@@SAXPEAVNiCamera@@@Z",
+"?BSBloodSplatterShader_LightLoc@f4m_1428334b0@@3UScreenPoint@1@A": "?LightLoc@BSBloodSplatterShader@@1VNiColorA@@A",
+"?BSBloodSplatterShader_fAlpha@f4m_1428334b0@@3MA": "?fAlpha@BSBloodSplatterShader@@1MA",
+"?BSBloodSplatterShader_iAdaptedLightRenderTarget@f4m_1428334b0@@3IA": "?iAdaptedLightRenderTarget@BSBloodSplatterShader@@1HA",
+"?BSShaderManager_St@f4m_1428334b0@@3PEAULightState@1@EA": "?St@BSShaderManager@@0UState@1@A",
+"?ImageSpaceEffectHDR_spAdaptedLight@f4m_1428334b0@@3UQuery@1@A": "?spAdaptedLight@ImageSpaceEffectHDR@@2VImageSpaceTexture@@A",
+"?ImageSpaceTexture_GetRenderTarget@f4m_1428334b0@@YAIPEAUQuery@1@@Z": "?GetRenderTarget@ImageSpaceTexture@@QEBAHXZ",
+"?NiCamera_WorldPtToScreenPt3@f4m_1428334b0@@YA_NPEAUCamera@1@AEBUPoint@1@AEAM22M@Z": "?WorldPtToScreenPt3@NiCamera@@QEBA_NAEBVNiPoint3@@AEAM11M@Z",
+"?NiPoint3_ZERO@f4m_1428334b0@@3UPoint@1@A": "?ZERO@NiPoint3@@2V1@B"
+},
+"3": {
+"?BSBloodSplatterShader_LightLoc@@3UShaderVector@@A": "?LightLoc@BSBloodSplatterShader@@1VNiColorA@@A",
+"?BSBloodSplatterShader_fAlpha@@3MA": "?fAlpha@BSBloodSplatterShader@@1MA",
+"?BSBloodSplatterShader_fFlareMult@@3MA": "?fFlareMult@BSBloodSplatterShader@@1MA",
+"?BSBloodSplatterShader_fFlareOffsetScale@@3MA": "?fFlareOffsetScale@BSBloodSplatterShader@@1MA",
+"?BSBloodSplatterShader_fGlobalAlpha@@3MA": "?fGlobalAlpha@BSBloodSplatterShader@@1MA",
+"?BSGraphics_pContext@@3PEAUDeviceContext@BSGraphics@@EA": "?pContext@BSGraphics@@3PEAUID3D11DeviceContext@@EA",
+"?BSGraphics_pCurContext@@3PEAVContext@BSGraphics@@EA": "?pCurContext@BSGraphics@@3PEAVContext@1@EA",
+"?BSGraphics_pDefaultContext@@3PEAVContext@BSGraphics@@EA": "?pDefaultContext@BSGraphics@@3PEAVContext@1@EA",
+"?BSShader_pCurrentPixelShader@@3PEAVPixelShader@BSGraphics@@EA": "?pCurrentPixelShader@BSShader@@1PEAVPixelShader@BSGraphics@@EA",
+"?BSShader_pCurrentVertexShader@@3PEAVVertexShader@BSGraphics@@EA": "?pCurrentVertexShader@BSShader@@1PEAVVertexShader@BSGraphics@@EA",
+"?DAT_146722200@@3PAMA": "?tmp@?5??GetShaderConstantPointer@Renderer@BSGraphics@@QEAAPEAMPEAVVertexShader@3@PEAVConstantGroup@3@II@Z@4PAMA",
+"?DAT_146722240@@3MA": "?tmp@?5??GetShaderConstantPointer@Renderer@BSGraphics@@QEAAPEAMPEAVPixelShader@3@PEAVConstantGroup@3@II@Z@4PAMA",
+"?DirectX_g_XMOne@@3T__m128@@B": "?g_XMOne@DirectX@@3UXMVECTORF32@1@B"
+},
+"4": {
 "??0BSBloodSplatterShader@f4m_142832b20@@QEAA@XZ": "??0BSBloodSplatterShader@@QEAA@XZ",
 "??0BSShader@f4m_142832b20@@QEAA@PEBD@Z": "??0BSShader@@QEAA@PEBD@Z",
 "??_7BSBloodSplatterShader@f4m_142832b20@@6BBSReloadShaderI@1@@": "??_7BSBloodSplatterShader@@6BBSReloadShaderI@@@",
@@ -72,31 +98,5 @@
 "BSShader_dtor": "??1BSShader@@UEAA@XZ",
 "DAT_143096f28": "??_7BSBloodSplatterShader@@6BNiRefObject@@@",
 "DAT_143096f98": "??_7BSBloodSplatterShader@@6BBSReloadShaderI@@@"
-},
-"2": {
-"?BSBloodSplatterShader_ComputeScreenSpaceLightLoc@f4m_1428334b0@@YAXPEAUCamera@1@@Z": "?ComputeScreenSpaceLightLoc@BSBloodSplatterShader@@SAXPEAVNiCamera@@@Z",
-"?BSBloodSplatterShader_LightLoc@f4m_1428334b0@@3UScreenPoint@1@A": "?LightLoc@BSBloodSplatterShader@@1VNiColorA@@A",
-"?BSBloodSplatterShader_fAlpha@f4m_1428334b0@@3MA": "?fAlpha@BSBloodSplatterShader@@1MA",
-"?BSBloodSplatterShader_iAdaptedLightRenderTarget@f4m_1428334b0@@3IA": "?iAdaptedLightRenderTarget@BSBloodSplatterShader@@1HA",
-"?BSShaderManager_St@f4m_1428334b0@@3PEAULightState@1@EA": "?St@BSShaderManager@@0UState@1@A",
-"?ImageSpaceEffectHDR_spAdaptedLight@f4m_1428334b0@@3UQuery@1@A": "?spAdaptedLight@ImageSpaceEffectHDR@@2VImageSpaceTexture@@A",
-"?ImageSpaceTexture_GetRenderTarget@f4m_1428334b0@@YAIPEAUQuery@1@@Z": "?GetRenderTarget@ImageSpaceTexture@@QEBAHXZ",
-"?NiCamera_WorldPtToScreenPt3@f4m_1428334b0@@YA_NPEAUCamera@1@AEBUPoint@1@AEAM22M@Z": "?WorldPtToScreenPt3@NiCamera@@QEBA_NAEBVNiPoint3@@AEAM11M@Z",
-"?NiPoint3_ZERO@f4m_1428334b0@@3UPoint@1@A": "?ZERO@NiPoint3@@2V1@B"
-},
-"3": {
-"?BSBloodSplatterShader_LightLoc@@3UShaderVector@@A": "?LightLoc@BSBloodSplatterShader@@1VNiColorA@@A",
-"?BSBloodSplatterShader_fAlpha@@3MA": "?fAlpha@BSBloodSplatterShader@@1MA",
-"?BSBloodSplatterShader_fFlareMult@@3MA": "?fFlareMult@BSBloodSplatterShader@@1MA",
-"?BSBloodSplatterShader_fFlareOffsetScale@@3MA": "?fFlareOffsetScale@BSBloodSplatterShader@@1MA",
-"?BSBloodSplatterShader_fGlobalAlpha@@3MA": "?fGlobalAlpha@BSBloodSplatterShader@@1MA",
-"?BSGraphics_pContext@@3PEAUDeviceContext@BSGraphics@@EA": "?pContext@BSGraphics@@3PEAUID3D11DeviceContext@@EA",
-"?BSGraphics_pCurContext@@3PEAVContext@BSGraphics@@EA": "?pCurContext@BSGraphics@@3PEAVContext@1@EA",
-"?BSGraphics_pDefaultContext@@3PEAVContext@BSGraphics@@EA": "?pDefaultContext@BSGraphics@@3PEAVContext@1@EA",
-"?BSShader_pCurrentPixelShader@@3PEAVPixelShader@BSGraphics@@EA": "?pCurrentPixelShader@BSShader@@1PEAVPixelShader@BSGraphics@@EA",
-"?BSShader_pCurrentVertexShader@@3PEAVVertexShader@BSGraphics@@EA": "?pCurrentVertexShader@BSShader@@1PEAVVertexShader@BSGraphics@@EA",
-"?DAT_146722200@@3PAMA": "?tmp@?5??GetShaderConstantPointer@Renderer@BSGraphics@@QEAAPEAMPEAVVertexShader@3@PEAVConstantGroup@3@II@Z@4PAMA",
-"?DAT_146722240@@3MA": "?tmp@?5??GetShaderConstantPointer@Renderer@BSGraphics@@QEAAPEAMPEAVPixelShader@3@PEAVConstantGroup@3@II@Z@4PAMA",
-"?DirectX_g_XMOne@@3T__m128@@B": "?g_XMOne@DirectX@@3UXMVECTORF32@1@B"
 }
 }

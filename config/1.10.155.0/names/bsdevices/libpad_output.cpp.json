@@ -1,18 +1,4 @@
 {
-"1": {
-"?getDeviceByHandle@f4m_141b33e40@@YAPEAXPEAXE@Z": "?getDeviceByHandle@@YAPEAUDevice@@H_N@Z",
-"?getDeviceByHandle@f4m_141b33f30@@YAPEAUHidDeviceHandle@1@PEAUHidDeviceContext@1@_N@Z": "?getDeviceByHandle@@YAPEAUDevice@@H_N@Z",
-"?getDeviceByHandle@f4m_141b341c0@@YAPEAUPadDeviceSlot@1@I_N@Z": "?getDeviceByHandle@@YAPEAUDevice@@H_N@Z",
-"?getDeviceByHandle@f4m_141b34260@@YAPEAUDeviceConnection@1@PEAUDeviceManager@1@_N@Z": "?getDeviceByHandle@@YAPEAUDevice@@H_N@Z",
-"?libpadGetHostBdAddr@f4m_141b33e40@@YAIPEAXPEAE@Z": "?_libpadGetHostBdAddr@@YAHHPEAUScePadBdAddr@@@Z",
-"?libpadGetPadBdAddr@f4m_141b33f30@@YAHPEAUHidDeviceContext@1@PEAE@Z": "?_libpadGetPadBdAddr@@YAHHPEAUScePadBdAddr@@@Z",
-"?libpadReceiveFeatureReport@f4m_141b33e40@@YAHIPEAXI@Z": "?_libpadReceiveFeatureReport@@YAHHPEAEG@Z",
-"?libpadReceiveFeatureReport@f4m_141b33f30@@YAHIPEAEI@Z": "?_libpadReceiveFeatureReport@@YAHHPEAEG@Z",
-"?libpadSendFeatureReport@f4m_141b341c0@@YAHIPEBXI@Z": "?_libpadSendFeatureReport@@YAHHPEAEG@Z",
-"?libpadSendFeatureReport@f4m_141b34260@@YAHIPEBEI@Z": "?_libpadSendFeatureReport@@YAHHPEAEG@Z",
-"?libpadSetAudioOutPath@f4m_141b341c0@@YAIII@Z": "?_libpadSetAudioOutPath@@YAHHW4ScePadAudioOutPath@@@Z",
-"?libpadSetHostBdAddr@f4m_141b34260@@YAHPEAUDeviceManager@1@PEBUDeviceKeyRecord@1@@Z": "?_libpadSetHostBdAddr@@YAHHPEAUScePadBdAddr@@@Z"
-},
 "2": {
 "?DAT_142e0e950@f4m_141b34490@@3QBEB": "data_142e0e950",
 "?DAT_142e0e9d0@f4m_141b34490@@3QBEB": "data_142e0e9d0",
@@ -35,5 +21,19 @@
 "libpadGetSystemTime": "?_libpadGetSystemTime@@YA_KXZ",
 "libpadRumbleStartDualShockEffect2": "?_libpadRumbleStartDualShockEffect2@@YAHHEE@Z",
 "libpadSendOutputReportAsync": "?_libpadSendOutputReportAsync@@YAHHPEAEGP6AXHHH@Z@Z"
+},
+"3": {
+"?getDeviceByHandle@f4m_141b33e40@@YAPEAXPEAXE@Z": "?getDeviceByHandle@@YAPEAUDevice@@H_N@Z",
+"?getDeviceByHandle@f4m_141b33f30@@YAPEAUHidDeviceHandle@1@PEAUHidDeviceContext@1@_N@Z": "?getDeviceByHandle@@YAPEAUDevice@@H_N@Z",
+"?getDeviceByHandle@f4m_141b341c0@@YAPEAUPadDeviceSlot@1@I_N@Z": "?getDeviceByHandle@@YAPEAUDevice@@H_N@Z",
+"?getDeviceByHandle@f4m_141b34260@@YAPEAUDeviceConnection@1@PEAUDeviceManager@1@_N@Z": "?getDeviceByHandle@@YAPEAUDevice@@H_N@Z",
+"?libpadGetHostBdAddr@f4m_141b33e40@@YAIPEAXPEAE@Z": "?_libpadGetHostBdAddr@@YAHHPEAUScePadBdAddr@@@Z",
+"?libpadGetPadBdAddr@f4m_141b33f30@@YAHPEAUHidDeviceContext@1@PEAE@Z": "?_libpadGetPadBdAddr@@YAHHPEAUScePadBdAddr@@@Z",
+"?libpadReceiveFeatureReport@f4m_141b33e40@@YAHIPEAXI@Z": "?_libpadReceiveFeatureReport@@YAHHPEAEG@Z",
+"?libpadReceiveFeatureReport@f4m_141b33f30@@YAHIPEAEI@Z": "?_libpadReceiveFeatureReport@@YAHHPEAEG@Z",
+"?libpadSendFeatureReport@f4m_141b341c0@@YAHIPEBXI@Z": "?_libpadSendFeatureReport@@YAHHPEAEG@Z",
+"?libpadSendFeatureReport@f4m_141b34260@@YAHIPEBEI@Z": "?_libpadSendFeatureReport@@YAHHPEAEG@Z",
+"?libpadSetAudioOutPath@f4m_141b341c0@@YAIII@Z": "?_libpadSetAudioOutPath@@YAHHW4ScePadAudioOutPath@@@Z",
+"?libpadSetHostBdAddr@f4m_141b34260@@YAHPEAUDeviceManager@1@PEBUDeviceKeyRecord@1@@Z": "?_libpadSetHostBdAddr@@YAHHPEAUScePadBdAddr@@@Z"
 }
 }

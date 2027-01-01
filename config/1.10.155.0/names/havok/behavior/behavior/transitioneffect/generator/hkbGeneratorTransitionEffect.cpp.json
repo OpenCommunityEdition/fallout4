@@ -1,5 +1,32 @@
 {
-"1": {
+"2": {
+"??0hkbGeneratorSyncInfo@f4m_1418d38f0@@QEAA@XZ": "??0hkbGeneratorSyncInfo@@QEAA@XZ",
+"?SetTimeInTransition@hkbGeneratorTransitionEffect@f4m_1418d3bb0@@QEAAXM@Z": "?SetTimeInTransition@hkbGeneratorTransitionEffect@@QEAAXM@Z",
+"?activate@hkbGeneratorTransitionEffect@f4m_1418d32a0@@UEAAXAEBVhkbContext@2@@Z": "?activate@hkbGeneratorTransitionEffect@@UEAAXAEBVhkbContext@@@Z",
+"?computeSelfTransitionMode@hkbTransitionEffect@f4m_1418d32a0@@IEAA?AW4SelfTransitionMode@12@AEBVhkbContext@2@PEAVhkbGenerator@2@@Z": "?computeSelfTransitionMode@hkbTransitionEffect@@IEAA?AW4SelfTransitionMode@1@AEBVhkbContext@@PEAVhkbGenerator@@@Z",
+"?computeStage@hkbGeneratorTransitionEffect@f4m_1418d4100@@IEAAXXZ": "?computeStage@hkbGeneratorTransitionEffect@@IEAAXXZ",
+"?getCappedBlendInAndBlendOutDuration@hkbGeneratorTransitionEffectUtils@f4m_1418d32a0@@SAXAEBVhkbGeneratorTransitionEffect@2@AEAM1@Z": "?getCappedBlendInAndBlendOutDuration@hkbGeneratorTransitionEffectUtils@@SAXAEBVhkbGeneratorTransitionEffect@@AEAM1@Z",
+"?getCappedBlendInAndBlendOutDuration@hkbGeneratorTransitionEffectUtils@f4m_1418d33d0@@SAXAEBVhkbGeneratorTransitionEffect@2@AEAM1@Z": "?getCappedBlendInAndBlendOutDuration@hkbGeneratorTransitionEffectUtils@@SAXAEBVhkbGeneratorTransitionEffect@@AEAM1@Z",
+"?getCappedBlendInAndBlendOutDuration@hkbGeneratorTransitionEffectUtils@f4m_1418d38f0@@SAXAEBVhkbGeneratorTransitionEffect@2@AEAM1@Z": "?getCappedBlendInAndBlendOutDuration@hkbGeneratorTransitionEffectUtils@@SAXAEBVhkbGeneratorTransitionEffect@@AEAM1@Z",
+"?getCappedBlendInAndBlendOutDuration@hkbGeneratorTransitionEffectUtils@f4m_1418d3bb0@@SAXAEBVhkbGeneratorTransitionEffect@2@AEAM1@Z": "?getCappedBlendInAndBlendOutDuration@hkbGeneratorTransitionEffectUtils@@SAXAEBVhkbGeneratorTransitionEffect@@AEAM1@Z",
+"?getCappedBlendInAndBlendOutDuration@hkbGeneratorTransitionEffectUtils@f4m_1418d4100@@SAXAEBVhkbGeneratorTransitionEffect@2@AEAM1@Z": "?getCappedBlendInAndBlendOutDuration@hkbGeneratorTransitionEffectUtils@@SAXAEBVhkbGeneratorTransitionEffect@@AEAM1@Z",
+"?hkString_memCpy@f4m_1418d38f0@@YAXPEAXPEBXH@Z": "?memCpy@hkString@@YAXPEAXPEBXH@Z",
+"?hkbBehaviorGraph_getNodeClone@f4m_1418d38f0@@YAPEAVhkbNode@1@PEBVhkbBehaviorGraph@1@PEAV21@@Z": "?getNodeClone@hkbBehaviorGraph@@QEBAPEAVhkbNode@@PEAV2@@Z",
+"?hkbBehaviorGraph_setActiveGeneratorLocalTime@f4m_1418d38f0@@YAXPEAVhkbBehaviorGraph@1@AEBVhkbContext@1@PEAVhkbGenerator@1@M@Z": "?setActiveGeneratorLocalTime@hkbBehaviorGraph@@QEAAXAEBVhkbContext@@PEAVhkbGenerator@@M@Z",
+"?hkbBehaviorGraph_startEchoOnSubgraph@f4m_1418d38f0@@YA_NPEAVhkbBehaviorGraph@1@MPEAVhkbGenerator@1@@Z": "?startEchoOnSubgraph@hkbBehaviorGraph@@QEAA_NMPEAVhkbGenerator@@@Z",
+"?hkbGeneratorTransitionEffect_isDone@f4m_1418d3b50@@YAE_J@Z": "?isDone@hkbGeneratorTransitionEffect@@UEAA_NXZ",
+"?requestUpdateActiveNodes@hkbBehaviorGraph@f4m_1418d33d0@@QEAAXAEBVhkbContext@2@PEAVhkbNode@2@_N@Z": "?requestUpdateActiveNodes@hkbBehaviorGraph@@QEAAXAEBVhkbContext@@PEAVhkbNode@@_N@Z",
+"?update@hkbGeneratorTransitionEffect@f4m_1418d33d0@@UEAAXAEBVhkbContext@2@M@Z": "?update@hkbGeneratorTransitionEffect@@UEAAXAEBVhkbContext@@M@Z",
+"?updateInternal@hkbGeneratorTransitionEffect@f4m_1418d33d0@@AEAAXAEBVhkbContext@2@@Z": "?updateInternal@hkbGeneratorTransitionEffect@@AEAAXAEBVhkbContext@@@Z",
+"?updateInternal@hkbGeneratorTransitionEffect@f4m_1418d38f0@@AEAAXAEBVhkbContext@2@@Z": "?updateInternal@hkbGeneratorTransitionEffect@@AEAAXAEBVhkbContext@@@Z",
+"?updateSync@hkbGeneratorTransitionEffect@f4m_1418d38f0@@UEAAXAEBVhkbContext@2@@Z": "?updateSync@hkbGeneratorTransitionEffect@@UEAAXAEBVhkbContext@@@Z"
+},
+"3": {
+"??1hkbGenerator@f4m_1418d4050@@UEAA@XZ": "??1hkbGenerator@@UEAA@XZ",
+"?hkMemoryRouter_s_memoryRouter@f4m_1418d4050@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkbTransitionEffect_scalar_deleting_destructor@hkbTransitionEffect@f4m_1418d4050@@QEAAPEAXI@Z": "??_EhkbTransitionEffect@@UEAAPEAXI@Z"
+},
+"4": {
 "??0hkbGeneratorPartitionInfo@f4m_1418d3cf0@@QEAA@XZ": "??0hkbGeneratorPartitionInfo@@QEAA@XZ",
 "??0hkbGeneratorTransitionEffect@f4m_1418d3000@@QEAA@XZ": "??0hkbGeneratorTransitionEffect@@QEAA@XZ",
 "??0hkbGeneratorTransitionEffect@f4m_1418d3070@@QEAA@AEBV01@@Z": "??0hkbGeneratorTransitionEffect@@IEAA@AEBV0@@Z",
@@ -50,32 +77,5 @@
 "DAT_142dd1448": "??_7hkbTransitionEffect@@6B@",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hkbGeneratorTransitionEffect_dtor": "??1hkbGeneratorTransitionEffect@@UEAA@XZ"
-},
-"2": {
-"??0hkbGeneratorSyncInfo@f4m_1418d38f0@@QEAA@XZ": "??0hkbGeneratorSyncInfo@@QEAA@XZ",
-"?SetTimeInTransition@hkbGeneratorTransitionEffect@f4m_1418d3bb0@@QEAAXM@Z": "?SetTimeInTransition@hkbGeneratorTransitionEffect@@QEAAXM@Z",
-"?activate@hkbGeneratorTransitionEffect@f4m_1418d32a0@@UEAAXAEBVhkbContext@2@@Z": "?activate@hkbGeneratorTransitionEffect@@UEAAXAEBVhkbContext@@@Z",
-"?computeSelfTransitionMode@hkbTransitionEffect@f4m_1418d32a0@@IEAA?AW4SelfTransitionMode@12@AEBVhkbContext@2@PEAVhkbGenerator@2@@Z": "?computeSelfTransitionMode@hkbTransitionEffect@@IEAA?AW4SelfTransitionMode@1@AEBVhkbContext@@PEAVhkbGenerator@@@Z",
-"?computeStage@hkbGeneratorTransitionEffect@f4m_1418d4100@@IEAAXXZ": "?computeStage@hkbGeneratorTransitionEffect@@IEAAXXZ",
-"?getCappedBlendInAndBlendOutDuration@hkbGeneratorTransitionEffectUtils@f4m_1418d32a0@@SAXAEBVhkbGeneratorTransitionEffect@2@AEAM1@Z": "?getCappedBlendInAndBlendOutDuration@hkbGeneratorTransitionEffectUtils@@SAXAEBVhkbGeneratorTransitionEffect@@AEAM1@Z",
-"?getCappedBlendInAndBlendOutDuration@hkbGeneratorTransitionEffectUtils@f4m_1418d33d0@@SAXAEBVhkbGeneratorTransitionEffect@2@AEAM1@Z": "?getCappedBlendInAndBlendOutDuration@hkbGeneratorTransitionEffectUtils@@SAXAEBVhkbGeneratorTransitionEffect@@AEAM1@Z",
-"?getCappedBlendInAndBlendOutDuration@hkbGeneratorTransitionEffectUtils@f4m_1418d38f0@@SAXAEBVhkbGeneratorTransitionEffect@2@AEAM1@Z": "?getCappedBlendInAndBlendOutDuration@hkbGeneratorTransitionEffectUtils@@SAXAEBVhkbGeneratorTransitionEffect@@AEAM1@Z",
-"?getCappedBlendInAndBlendOutDuration@hkbGeneratorTransitionEffectUtils@f4m_1418d3bb0@@SAXAEBVhkbGeneratorTransitionEffect@2@AEAM1@Z": "?getCappedBlendInAndBlendOutDuration@hkbGeneratorTransitionEffectUtils@@SAXAEBVhkbGeneratorTransitionEffect@@AEAM1@Z",
-"?getCappedBlendInAndBlendOutDuration@hkbGeneratorTransitionEffectUtils@f4m_1418d4100@@SAXAEBVhkbGeneratorTransitionEffect@2@AEAM1@Z": "?getCappedBlendInAndBlendOutDuration@hkbGeneratorTransitionEffectUtils@@SAXAEBVhkbGeneratorTransitionEffect@@AEAM1@Z",
-"?hkString_memCpy@f4m_1418d38f0@@YAXPEAXPEBXH@Z": "?memCpy@hkString@@YAXPEAXPEBXH@Z",
-"?hkbBehaviorGraph_getNodeClone@f4m_1418d38f0@@YAPEAVhkbNode@1@PEBVhkbBehaviorGraph@1@PEAV21@@Z": "?getNodeClone@hkbBehaviorGraph@@QEBAPEAVhkbNode@@PEAV2@@Z",
-"?hkbBehaviorGraph_setActiveGeneratorLocalTime@f4m_1418d38f0@@YAXPEAVhkbBehaviorGraph@1@AEBVhkbContext@1@PEAVhkbGenerator@1@M@Z": "?setActiveGeneratorLocalTime@hkbBehaviorGraph@@QEAAXAEBVhkbContext@@PEAVhkbGenerator@@M@Z",
-"?hkbBehaviorGraph_startEchoOnSubgraph@f4m_1418d38f0@@YA_NPEAVhkbBehaviorGraph@1@MPEAVhkbGenerator@1@@Z": "?startEchoOnSubgraph@hkbBehaviorGraph@@QEAA_NMPEAVhkbGenerator@@@Z",
-"?hkbGeneratorTransitionEffect_isDone@f4m_1418d3b50@@YAE_J@Z": "?isDone@hkbGeneratorTransitionEffect@@UEAA_NXZ",
-"?requestUpdateActiveNodes@hkbBehaviorGraph@f4m_1418d33d0@@QEAAXAEBVhkbContext@2@PEAVhkbNode@2@_N@Z": "?requestUpdateActiveNodes@hkbBehaviorGraph@@QEAAXAEBVhkbContext@@PEAVhkbNode@@_N@Z",
-"?update@hkbGeneratorTransitionEffect@f4m_1418d33d0@@UEAAXAEBVhkbContext@2@M@Z": "?update@hkbGeneratorTransitionEffect@@UEAAXAEBVhkbContext@@M@Z",
-"?updateInternal@hkbGeneratorTransitionEffect@f4m_1418d33d0@@AEAAXAEBVhkbContext@2@@Z": "?updateInternal@hkbGeneratorTransitionEffect@@AEAAXAEBVhkbContext@@@Z",
-"?updateInternal@hkbGeneratorTransitionEffect@f4m_1418d38f0@@AEAAXAEBVhkbContext@2@@Z": "?updateInternal@hkbGeneratorTransitionEffect@@AEAAXAEBVhkbContext@@@Z",
-"?updateSync@hkbGeneratorTransitionEffect@f4m_1418d38f0@@UEAAXAEBVhkbContext@2@@Z": "?updateSync@hkbGeneratorTransitionEffect@@UEAAXAEBVhkbContext@@@Z"
-},
-"3": {
-"??1hkbGenerator@f4m_1418d4050@@UEAA@XZ": "??1hkbGenerator@@UEAA@XZ",
-"?hkMemoryRouter_s_memoryRouter@f4m_1418d4050@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkbTransitionEffect_scalar_deleting_destructor@hkbTransitionEffect@f4m_1418d4050@@QEAAPEAXI@Z": "??_EhkbTransitionEffect@@UEAAPEAXI@Z"
 }
 }

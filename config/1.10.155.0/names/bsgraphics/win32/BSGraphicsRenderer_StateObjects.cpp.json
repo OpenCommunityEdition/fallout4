@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "??0SettingInit@?1??BSGraphics_init_iMaxAnisotropy@f4m_142af7290@@YAHXZ@QEAA@XZ": "BSGraphics::`dynamic initializer for 'iMaxAnisotropy''",
 "?BSGraphics_AlphaBlendStateObject@f4m_141d4fe40@@3PAY11N@PEAUID3D11BlendState@1@A": "?AlphaBlendStateObject@BSGraphics@@3PAY11N@PEAUID3D11BlendState@@A",
 "?BSGraphics_CreateAlphaBlendStateObjects@f4m_141d4fe40@@YAXXZ": "?CreateAlphaBlendStateObjects@BSGraphics@@YAXXZ",

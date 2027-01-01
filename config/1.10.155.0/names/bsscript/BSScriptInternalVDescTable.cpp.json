@@ -1,5 +1,20 @@
 {
-"1": {
+"2": {
+"??0EntryTable@f4m_142793fb0@@QEAA@GG@Z": "??0VDescTable@Internal@BSScript@@QEAA@II@Z",
+"?BSFixedString_ctor@f4m_142793fb0@@YAXPEAUCachedString@1@@Z": "??0BSFixedString@@QEAA@XZ",
+"?DAT_1438cc980@f4m_142793fb0@@3DA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_142793fb0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?MemoryManager_Allocate@f4m_142793fb0@@YAPEAXPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?MemoryManager_UpdateInitState@f4m_142793fb0@@YAXPEAXPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
+},
+"3": {
+"?BSFixedString_QString@@YAPEBDPEBVBSFixedString@@@Z": "?QString@BSFixedString@@QEBAPEBDXZ",
+"?BSFixedString_ctor@@YAXPEAVBSFixedString@@@Z": "??0BSFixedString@@QEAA@XZ",
+"?DAT_14671e6e8@Internal@BSScript@@3UNameTypeEntry@12@A": "?instance@?1??QEmpty@VDescTable@Internal@BSScript@@CAAEBU?$BSTTuple@VBSFixedString@@VTypeInfo@BSScript@@@@XZ@4U5@A",
+"?DAT_14671e6f8@Internal@BSScript@@3IA": "??_B?1??QEmpty@VDescTable@Internal@BSScript@@CAAEBU?$BSTTuple@VBSFixedString@@VTypeInfo@BSScript@@@@XZ@51",
+"?QEmpty_2_destroy_instance@Internal@BSScript@@YAXXZ": "??__Finstance@?1??QEmpty@VDescTable@Internal@BSScript@@CAAEBU?$BSTTuple@VBSFixedString@@VTypeInfo@BSScript@@@@XZ@YAXXZ"
+},
+"4": {
 "??0BSFixedString@f4m_1427943f0@@QEAA@XZ": "??0BSFixedString@@QEAA@XZ",
 "??1BSFixedString@f4m_142794100@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
 "?BSCRC32_GenerateCRC@f4m_1427946e0@@YAXPEAIPEAXII@Z": "?GenerateCRC@BSCRC32@@YAIAEAIPEIBDW4ForceCaseMode@1@I@Z",
@@ -80,20 +95,5 @@
 "MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "QEmpty_2_destroy_instance": "??__Finstance@?1??QEmpty@VDescTable@Internal@BSScript@@CAAEBU?$BSTTuple@VBSFixedString@@VTypeInfo@BSScript@@@@XZ@YAXXZ"
-},
-"2": {
-"??0EntryTable@f4m_142793fb0@@QEAA@GG@Z": "??0VDescTable@Internal@BSScript@@QEAA@II@Z",
-"?BSFixedString_ctor@f4m_142793fb0@@YAXPEAUCachedString@1@@Z": "??0BSFixedString@@QEAA@XZ",
-"?DAT_1438cc980@f4m_142793fb0@@3DA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_142793fb0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_Allocate@f4m_142793fb0@@YAPEAXPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?MemoryManager_UpdateInitState@f4m_142793fb0@@YAXPEAXPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
-},
-"3": {
-"?BSFixedString_QString@@YAPEBDPEBVBSFixedString@@@Z": "?QString@BSFixedString@@QEBAPEBDXZ",
-"?BSFixedString_ctor@@YAXPEAVBSFixedString@@@Z": "??0BSFixedString@@QEAA@XZ",
-"?DAT_14671e6e8@Internal@BSScript@@3UNameTypeEntry@12@A": "?instance@?1??QEmpty@VDescTable@Internal@BSScript@@CAAEBU?$BSTTuple@VBSFixedString@@VTypeInfo@BSScript@@@@XZ@4U5@A",
-"?DAT_14671e6f8@Internal@BSScript@@3IA": "??_B?1??QEmpty@VDescTable@Internal@BSScript@@CAAEBU?$BSTTuple@VBSFixedString@@VTypeInfo@BSScript@@@@XZ@51",
-"?QEmpty_2_destroy_instance@Internal@BSScript@@YAXXZ": "??__Finstance@?1??QEmpty@VDescTable@Internal@BSScript@@CAAEBU?$BSTTuple@VBSFixedString@@VTypeInfo@BSScript@@@@XZ@YAXXZ"
 }
 }

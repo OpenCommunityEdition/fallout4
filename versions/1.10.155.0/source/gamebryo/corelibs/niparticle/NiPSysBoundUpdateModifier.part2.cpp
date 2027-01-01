@@ -392,37 +392,3 @@ void NiPSysBoundUpdateModifier::UpdateStripBounds(float, BSStripPSysData *pkStri
         m_usUpdateCount = 0;
 }
 }   // namespace f4m_141c6c0e0
-
-// @f4 0x142af3000
-// `dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''   niquaternion.inl:220
-namespace f4m_142af3010 {
-extern "C" float DAT_142d055b0;
-extern "C" float DAT_142d055b4;
-extern "C" float ISQRT_ADDITIVE_CONSTANT_f;
-
-void init_ISQRT_ADDITIVE_CONSTANT()
-{
-    float val1 = DAT_142d055b0;
-    float val2 = DAT_142d055b4;
-    
-    float sqrt_val = std::sqrt(val1);
-    float result = val2 / sqrt_val;
-
-    ISQRT_ADDITIVE_CONSTANT_f = result;
-}
-}   // namespace f4m_142af3010
-
-// @f4 0x142af3020
-// `dynamic initializer for 'ISQRT_FACTOR''   niquaternion.inl:222
-namespace f4m_142af3030 {
-extern const float DAT_142d055b0;
-extern const float DAT_142c5d278;
-extern const float DAT_142d055b4;
-extern float       ISQRT_FACTOR_f;
-
-// Static initialiser: scale / (base * sqrt(base)) * factor.
-void init_ISQRT_FACTOR()
-{
-    ISQRT_FACTOR_f = DAT_142c5d278 / (sqrtf(DAT_142d055b0) * DAT_142d055b0) * DAT_142d055b4;
-}
-}   // namespace f4m_142af3030

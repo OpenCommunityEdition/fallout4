@@ -1,5 +1,18 @@
 {
-"1": {
+"2": {
+"??0ImageSpaceShaderParam@f4m_1428d4ea0@@QEAA@XZ": "??0ImageSpaceShaderParam@@QEAA@XZ",
+"?Allocate@MemoryManager@f4m_1428d4ea0@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?DAT_1438cc980@f4m_1428d4ea0@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_1428d4ea0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?ResizeConstantGroup@ImageSpaceShaderParam@f4m_1428d4ea0@@QEAAXHH@Z": "?ResizeConstantGroup@ImageSpaceShaderParam@@QEAAXHH@Z",
+"?SetEffect@ImageSpaceEffect@f4m_1428d4ea0@@QEAAXHPEAV12@PEAVImageSpaceEffectParam@2@H@Z": "?SetEffect@ImageSpaceEffect@@QEAAXHPEAV1@PEAVImageSpaceEffectParam@@H@Z",
+"?SetEffectCount@ImageSpaceEffect@f4m_1428d4ea0@@QEAAXI@Z": "?SetEffectCount@ImageSpaceEffect@@QEAAXH@Z",
+"?SetEffectInputs@ImageSpaceEffect@f4m_1428d4ea0@@QEAAXHHW4TextureFilterMode@BSGraphics@2@@Z": "?SetEffectInputs@ImageSpaceEffect@@QEAAXHHW4TextureFilterMode@BSGraphics@@@Z",
+"?SetSize@?$NiTArray@PEAVImageSpaceTexture@f4m_1428d4ea0@@V?$NiTMallocInterface@PEAVImageSpaceTexture@f4m_1428d4ea0@@@2@@f4m_1428d4ea0@@QEAAXI@Z": "?SetSize@?$NiTArray@PEAVImageSpaceTexture@@V?$NiTMallocInterface@PEAVImageSpaceTexture@@@@@@QEAAXI@Z",
+"?Setup@ImageSpaceEffectMap@f4m_1428d4ea0@@UEAAXPEAVImageSpaceManager@2@PEAVImageSpaceEffectParam@2@@Z": "?Setup@ImageSpaceEffectMap@@UEAAXPEAVImageSpaceManager@@PEAVImageSpaceEffectParam@@@Z",
+"?UpdateInitState@MemoryManager@f4m_1428d4ea0@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
+},
+"3": {
 "?DAT_14309e0b8@f4m_1428d4e00@@3PAPEAXA": "??_7ImageSpaceEffectMap@@6B@",
 "?DAT_14309e0b8@f4m_1428d4e30@@3QBQEBXB": "??_7ImageSpaceEffectMap@@6B@",
 "?DAT_1438cc980@f4m_1428d5050@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
@@ -16,18 +29,5 @@
 "?ImageSpaceTexture_GetDimensions@f4m_1428d4fe0@@YAXPEAXPEAH1@Z": "?GetDimensions@ImageSpaceTexture@@QEBAXAEAH0@Z",
 "?MemoryManager_Deallocate@f4m_1428d5050@@YAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_1428d5050@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
-},
-"2": {
-"??0ImageSpaceShaderParam@f4m_1428d4ea0@@QEAA@XZ": "??0ImageSpaceShaderParam@@QEAA@XZ",
-"?Allocate@MemoryManager@f4m_1428d4ea0@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?DAT_1438cc980@f4m_1428d4ea0@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_1428d4ea0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?ResizeConstantGroup@ImageSpaceShaderParam@f4m_1428d4ea0@@QEAAXHH@Z": "?ResizeConstantGroup@ImageSpaceShaderParam@@QEAAXHH@Z",
-"?SetEffect@ImageSpaceEffect@f4m_1428d4ea0@@QEAAXHPEAV12@PEAVImageSpaceEffectParam@2@H@Z": "?SetEffect@ImageSpaceEffect@@QEAAXHPEAV1@PEAVImageSpaceEffectParam@@H@Z",
-"?SetEffectCount@ImageSpaceEffect@f4m_1428d4ea0@@QEAAXI@Z": "?SetEffectCount@ImageSpaceEffect@@QEAAXH@Z",
-"?SetEffectInputs@ImageSpaceEffect@f4m_1428d4ea0@@QEAAXHHW4TextureFilterMode@BSGraphics@2@@Z": "?SetEffectInputs@ImageSpaceEffect@@QEAAXHHW4TextureFilterMode@BSGraphics@@@Z",
-"?SetSize@?$NiTArray@PEAVImageSpaceTexture@f4m_1428d4ea0@@V?$NiTMallocInterface@PEAVImageSpaceTexture@f4m_1428d4ea0@@@2@@f4m_1428d4ea0@@QEAAXI@Z": "?SetSize@?$NiTArray@PEAVImageSpaceTexture@@V?$NiTMallocInterface@PEAVImageSpaceTexture@@@@@@QEAAXI@Z",
-"?Setup@ImageSpaceEffectMap@f4m_1428d4ea0@@UEAAXPEAVImageSpaceManager@2@PEAVImageSpaceEffectParam@2@@Z": "?Setup@ImageSpaceEffectMap@@UEAAXPEAVImageSpaceManager@@PEAVImageSpaceEffectParam@@@Z",
-"?UpdateInitState@MemoryManager@f4m_1428d4ea0@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
 }
 }

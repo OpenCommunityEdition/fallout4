@@ -1,0 +1,35 @@
+// The inline functions and templates of headers that the original's compiler wrote out for BGSDualCastData.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) TESObject;
+class __declspec(dllexport) TESForm;
+
+#include "shared/formcomponents/tesform.h"
+#include "shared/formcomponents/tesformdef.h"
+#include "shared/magic/bgsdualcastdata.h"
+#include "shared/tesforms/gameplay/bgsimpactdataset.h"
+#include "shared/tesforms/objects/bgsprojectile.h"
+#include "shared/tesforms/objects/teseffectshader.h"
+#include "shared/tesforms/objects/tesobject.h"
+#include "shared/tesforms/objects/tesobjectdef.h"
+
+template bool TESForm::InitItemT<BGSImpactDataSet>(BGSImpactDataSet *&, unsigned int &);
+template bool TESForm::InitItemT<BGSImpactDataSet>(BGSImpactDataSet *&, unsigned int &, TESForm *);
+template bool TESForm::InitItemT<BGSProjectile>(BGSProjectile *&, unsigned int &);
+template bool TESForm::InitItemT<BGSProjectile>(BGSProjectile *&, unsigned int &, TESForm *);
+template bool TESForm::InitItemT<TESEffectShader>(TESEffectShader *&, unsigned int &);
+template bool TESForm::InitItemT<TESEffectShader>(TESEffectShader *&, unsigned int &, TESForm *);
+template bool TESForm::InitItemTT<BGSImpactDataSet, TESForm::DefaultFormIDResolver<BGSImpactDataSet>>(BGSImpactDataSet *&, unsigned int &, TESForm *);
+template bool TESForm::InitItemTT<BGSProjectile, TESForm::DefaultFormIDResolver<BGSProjectile>>(BGSProjectile *&, unsigned int &, TESForm *);
+template bool TESForm::InitItemTT<TESEffectShader, TESForm::DefaultFormIDResolver<TESEffectShader>>(TESEffectShader *&, unsigned int &, TESForm *);
+template ConcreteFormFactory<BGSDualCastData, 133>::ConcreteFormFactory(char const *);
+template ConcreteObjectFormFactory<BGSDualCastData, 133, 95, 2>::ConcreteObjectFormFactory(char const *);
+template ConcreteFormFactory<BGSDualCastData, 133>::~ConcreteFormFactory<BGSDualCastData, 133>();
+template ConcreteObjectFormFactory<BGSDualCastData, 133, 95, 2>::~ConcreteObjectFormFactory<BGSDualCastData, 133, 95, 2>();
+template BGSImpactDataSet * TESForm::DefaultFormIDResolver<BGSImpactDataSet>::operator()(unsigned int &);
+template BGSProjectile * TESForm::DefaultFormIDResolver<BGSProjectile>::operator()(unsigned int &);
+template TESEffectShader * TESForm::DefaultFormIDResolver<TESEffectShader>::operator()(unsigned int &);
+template ENUM_FORM_ID ConcreteFormFactory<BGSDualCastData, 133>::GetFormID() const;
+template char const * ConcreteFormFactory<BGSDualCastData, 133>::GetFormName() const;
+template OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory<BGSDualCastData, 133, 95, 2>::GetObjectCategory() const;
+template char const * ConcreteObjectFormFactory<BGSDualCastData, 133, 95, 2>::GetObjectName() const;
+template OBJECT_TYPE ConcreteObjectFormFactory<BGSDualCastData, 133, 95, 2>::GetObjectType() const;

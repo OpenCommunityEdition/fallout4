@@ -1,5 +1,48 @@
 {
-"1": {
+"2": {
+"??0LibPNGInput@PNG@Render@Scaleform@f4m_142421d40@@QEAA@PEAVFile@34@@Z": "??0LibPNGInput@PNG@Render@Scaleform@@QEAA@PEAVFile@3@@Z",
+"??0LibPNGInput@PNG@Render@Scaleform@f4m_142422180@@QEAA@PEAVFile@34@@Z": "??0LibPNGInput@PNG@Render@Scaleform@@QEAA@PEAVFile@3@@Z",
+"??0String@Scaleform@f4m_142421d40@@QEAA@AEBV012@@Z": "??0String@Scaleform@@QEAA@AEBV01@@Z",
+"??1RefCountImplCore@Scaleform@f4m_142421d40@@UEAA@XZ": "??1RefCountImplCore@Scaleform@@UEAA@XZ",
+"??_7MemoryFile@Scaleform@f4m_142421d40@@6B@": "??_7MemoryFile@Scaleform@@6B@",
+"??_7RefCountImplCore@Scaleform@f4m_142421d40@@6B@": "??_7RefCountImplCore@Scaleform@@6B@",
+"?Decode@MemoryBufferImage@PNG@Render@Scaleform@f4m_142421d40@@UEBA_NPEAVImageData@345@P6AXPEAEPEBE_KPEAVPalette@345@PEAX@Z5@Z": "?Decode@MemoryBufferImage@PNG@Render@Scaleform@@UEBA_NPEAVImageData@34@P6AXPEAEPEBE_KPEAVPalette@34@PEAX@Z5@Z",
+"?ReadHeader@PNGFileImageSource@PNG@Render@Scaleform@f4m_142422180@@QEAA_NXZ": "?ReadHeader@PNGFileImageSource@PNG@Render@Scaleform@@QEAA_NXZ",
+"?Scaleform_Memory_pGlobalHeap@f4m_142421d40@@3PEAVMemoryHeap@Scaleform@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
+"?Scaleform_Memory_pGlobalHeap@f4m_142422180@@3PEAVMemoryHeap@Scaleform@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA"
+},
+"3": {
+"??0FileHeaderReaderImpl@Render@Scaleform@f4m_1424220f0@@QEAA@PEAVFile@23@PEAE_K1E@Z": "??0FileHeaderReaderImpl@Render@Scaleform@@QEAA@PEAVFile@2@PEAE_K1E@Z",
+"?DAT_142f1aa90@f4m_1424210b0@@3PAEA": "??_7LibPNGInput@PNG@Render@Scaleform@@6B@",
+"?MatchFormat@FileReader@PNG@Render@Scaleform@f4m_1424220f0@@UEBA_NPEAVFile@45@PEAE_K@Z": "?MatchFormat@FileReader@PNG@Render@Scaleform@@UEBA_NPEAVFile@4@PEAE_K@Z",
+"?PNG_LibPNGInput_StartImage@f4m_1424210b0@@YAPEAXPEAX@Z": "?StartImage@LibPNGInput@PNG@Render@Scaleform@@QEAA_NXZ",
+"?PNG_LibPNGInput_ctor@f4m_1424210b0@@YAPEAXPEAUObject@1@PEAUObject2@1@@Z": "??0LibPNGInput@PNG@Render@Scaleform@@QEAA@PEAVFile@3@@Z",
+"?Scaleform_RefCountImpl_AddRef@f4m_1424210b0@@YAPEAXPEAX@Z": "?AddRef@RefCountImpl@Scaleform@@QEAAXXZ",
+"?memset@f4m_1424210b0@@YAPEAXPEAXHH@Z": "memset",
+"?png_sig_cmp_f@Render@Scaleform@f4m_1424220f0@@YAHPEAE_K1@Z": "png_sig_cmp",
+"?png_sig_cmp_f@f4m_1424210b0@@YAHPEAXHH@Z": "png_sig_cmp",
+"?strcpy_s@f4m_1424210b0@@YAPEAXPEAXH0@Z": "strcpy_s"
+},
+"4": {
+"??0ImageScanlineBufferImpl@Render@Scaleform@f4m_142421810@@QEAA@W4ImageFormat@123@I0PEAE_K@Z": "??0ImageScanlineBufferImpl@Render@Scaleform@@QEAA@W4ImageFormat@12@I0PEAE_K@Z",
+"??1ImageScanlineBufferImpl@Render@Scaleform@f4m_142421810@@QEAA@XZ": "??1ImageScanlineBufferImpl@Render@Scaleform@@QEAA@XZ",
+"?ConvertReadBuffer@ImageScanlineBufferImpl@Render@Scaleform@f4m_142421810@@QEAAXPEAEPEAVPalette@234@P6AX0PEBE_K1PEAX@Z4@Z": "?ConvertReadBuffer@ImageScanlineBufferImpl@Render@Scaleform@@QEAAXPEAEPEAVPalette@23@P6AX0PEBE_K1PEAX@Z4@Z",
+"?Decode@LibPNGInput@PNG@Render@Scaleform@f4m_142421810@@UEAA_NW4ImageFormat@345@PEAVImageData@345@P6AXPEAEPEBE_KPEAVPalette@345@PEAX@Z6@Z": "?Decode@LibPNGInput@PNG@Render@Scaleform@@UEAA_NW4ImageFormat@34@PEAVImageData@34@P6AXPEAEPEBE_KPEAVPalette@34@PEAX@Z6@Z",
+"?GetPixelInScanline@ImageData@Render@Scaleform@f4m_142421810@@QEBA?AVColor@234@PEBEI@Z": "?GetPixelInScanline@ImageData@Render@Scaleform@@QEBA?AVColor@23@PEBEI@Z",
+"?Scaleform_Memory_pGlobalHeap@Memory@Scaleform@f4m_142421810@@2PEAVMemoryHeap@23@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
+"?SetPixelInScanline@ImageData@Render@Scaleform@f4m_142421810@@QEAAXPEAEIK@Z": "?SetPixelInScanline@ImageData@Render@Scaleform@@QEAAXPEAEIK@Z",
+"?StartImage@LibPNGInput@PNG@Render@Scaleform@f4m_142421810@@QEAA_NXZ": "?StartImage@LibPNGInput@PNG@Render@Scaleform@@QEAA_NXZ"
+},
+"5": {
+"?Write@FileWriter@PNG@Render@Scaleform@f4m_142422410@@UEBA_NPEAVFile@45@AEBVImageData@345@PEBUImageWriteArgs@345@@Z": "?Write@FileWriter@PNG@Render@Scaleform@@UEBA_NPEAVFile@4@AEBVImageData@34@PEBUImageWriteArgs@34@@Z",
+"Render_PNG_png_error_handler": "Scaleform::Render::PNG::png_error_handler",
+"Render_PNG_png_write_data": "Scaleform::Render::PNG::png_write_data",
+"Scaleform_Memory_pGlobalHeap": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA"
+},
+"6": {
+"?Scaleform_Memory_pGlobalHeap@@3PEAVMemoryHeap@Scaleform@@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA"
+},
+"7": {
 "?CopyDword18To0And1CTo4@f4m_1424220c0@@YAPEAIPEBIPEAI@Z": "?GetSize@LibPNGInput@PNG@Render@Scaleform@@UEBA?AV?$Size@K@34@XZ",
 "?DAT_142d274a0@f4m_1424211e0@@3PAEA": "??_7RefCountImplCore@Scaleform@@6B@",
 "?DAT_142eb9618@f4m_1424211e0@@3PA_NA": "??_7MemoryFile@Scaleform@@6B@",
@@ -24,11 +67,9 @@
 "?FreeDefaultAlignedAllocation@f4m_142421490@@YAXPEAX@Z": "??3@YAXPEAX@Z",
 "?FreeDefaultAlignedAllocation@f4m_1424214c0@@YAXPEAX@Z": "??3@YAXPEAX@Z",
 "?PNG_FileReader_CreateInput@SomeClass@f4m_1424217a0@@QEAAPEAXPEAUArgType@2@@Z": "?CreateInput@FileReader@PNG@Render@Scaleform@@UEBAPEAVInput@234@PEAVFile@4@@Z",
-"?PNG_FileReader_GetFormat@f4m_142422080@@YAHXZ": "?GetFormat@FileReader@PNG@Render@Scaleform@@UEBA?AW4ImageFileFormat@34@XZ",
 "?PNG_FileReader_Instance@f4m_142c01bb0@@3PEAXEA": "?Instance@FileReader@PNG@Render@Scaleform@@2V1234@A",
 "?PNG_FileReader_ReadImageSource@f4m_142422230@@YA_J_J00@Z": "?ReadImageSource@FileReader@PNG@Render@Scaleform@@UEBAPEAVImageSource@34@PEAVFile@4@AEBUImageCreateArgs@34@@Z",
 "?PNG_FileReader_scalar_deleting_destructor@f4m_142421460@@YAPEAPEAXPEAPEAXI@Z": "??_EFileReader@PNG@Render@Scaleform@@UEAAPEAXI@Z",
-"?PNG_FileWriter_GetFormat@f4m_142422090@@YAHXZ": "?GetFormat@FileWriter@PNG@Render@Scaleform@@UEBA?AW4ImageFileFormat@34@XZ",
 "?PNG_FileWriter_Instance@f4m_142c01bc0@@3PEAXEA": "?Instance@FileWriter@PNG@Render@Scaleform@@2V1234@A",
 "?PNG_FileWriter_scalar_deleting_destructor@f4m_142421490@@YAPEAPEAXPEAPEAXI@Z": "??_EFileWriter@PNG@Render@Scaleform@@UEAAPEAXI@Z",
 "?PNG_LibPNGInput_ReadData@f4m_142422160@@YAHPEAUOwnerHolder@1@@Z": "?ReadData@LibPNGInput@PNG@Render@Scaleform@@UEAAHPEAPEAX@Z",
@@ -53,7 +94,6 @@
 "?Render_FileImageSource_dtor@f4m_1424213b0@@YAXPEAUObject@1@@Z": "??1FileImageSource@Render@Scaleform@@UEAA@XZ",
 "?Render_FileImageSource_dtor@f4m_142421620@@YAXPEAUObj142421620@1@@Z": "??1FileImageSource@Render@Scaleform@@UEAA@XZ",
 "?Render_ImageFileReader_Mixin_scalar_deleting_destructor@f4m_142421400@@YAPEAPEAXPEAPEAXI@Z": "??_E?$ImageFileReader_Mixin@VFileReader@PNG@Render@Scaleform@@VImageFileReader@34@@Render@Scaleform@@UEAAPEAXI@Z",
-"?Render_ImageFileWriter_IsWriter@f4m_1424220e0@@YA_NXZ": "?IsWriter@ImageFileWriter@Render@Scaleform@@UEBA_NXZ",
 "?Render_ImageFileWriter_Mixin_scalar_deleting_destructor@f4m_142421430@@YAPEAPEAXPEAPEAXI@Z": "??_E?$ImageFileWriter_Mixin@VFileWriter@PNG@Render@Scaleform@@VImageFileWriter@34@@Render@Scaleform@@UEAAPEAXI@Z",
 "?Render_ImageFileWriter_scalar_deleting_destructor@f4m_1424214c0@@YAPEAPEAXPEAPEAXI@Z": "??_EImageFileWriter@Render@Scaleform@@UEAAPEAXI@Z",
 "?Render_Image_dtor@f4m_142421360@@YA_K_K@Z": "??1Image@Render@Scaleform@@UEAA@XZ",
@@ -118,48 +158,5 @@
 "Render_MemoryBufferImage_ctor": "??0MemoryBufferImage@Render@Scaleform@@QEAA@W4ImageFormat@12@AEBV?$Size@K@12@IPEAVImageUpdateSync@12@PEAVFile@2@_J_K@Z",
 "Scaleform_Memory_pGlobalHeap": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "Scaleform_RefCountImpl_Release": "?Release@RefCountImpl@Scaleform@@QEAAXXZ"
-},
-"2": {
-"??0LibPNGInput@PNG@Render@Scaleform@f4m_142421d40@@QEAA@PEAVFile@34@@Z": "??0LibPNGInput@PNG@Render@Scaleform@@QEAA@PEAVFile@3@@Z",
-"??0LibPNGInput@PNG@Render@Scaleform@f4m_142422180@@QEAA@PEAVFile@34@@Z": "??0LibPNGInput@PNG@Render@Scaleform@@QEAA@PEAVFile@3@@Z",
-"??0String@Scaleform@f4m_142421d40@@QEAA@AEBV012@@Z": "??0String@Scaleform@@QEAA@AEBV01@@Z",
-"??1RefCountImplCore@Scaleform@f4m_142421d40@@UEAA@XZ": "??1RefCountImplCore@Scaleform@@UEAA@XZ",
-"??_7MemoryFile@Scaleform@f4m_142421d40@@6B@": "??_7MemoryFile@Scaleform@@6B@",
-"??_7RefCountImplCore@Scaleform@f4m_142421d40@@6B@": "??_7RefCountImplCore@Scaleform@@6B@",
-"?Decode@MemoryBufferImage@PNG@Render@Scaleform@f4m_142421d40@@UEBA_NPEAVImageData@345@P6AXPEAEPEBE_KPEAVPalette@345@PEAX@Z5@Z": "?Decode@MemoryBufferImage@PNG@Render@Scaleform@@UEBA_NPEAVImageData@34@P6AXPEAEPEBE_KPEAVPalette@34@PEAX@Z5@Z",
-"?ReadHeader@PNGFileImageSource@PNG@Render@Scaleform@f4m_142422180@@QEAA_NXZ": "?ReadHeader@PNGFileImageSource@PNG@Render@Scaleform@@QEAA_NXZ",
-"?Scaleform_Memory_pGlobalHeap@f4m_142421d40@@3PEAVMemoryHeap@Scaleform@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"?Scaleform_Memory_pGlobalHeap@f4m_142422180@@3PEAVMemoryHeap@Scaleform@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA"
-},
-"3": {
-"??0FileHeaderReaderImpl@Render@Scaleform@f4m_1424220f0@@QEAA@PEAVFile@23@PEAE_K1E@Z": "??0FileHeaderReaderImpl@Render@Scaleform@@QEAA@PEAVFile@2@PEAE_K1E@Z",
-"?DAT_142f1aa90@f4m_1424210b0@@3PAEA": "??_7LibPNGInput@PNG@Render@Scaleform@@6B@",
-"?MatchFormat@FileReader@PNG@Render@Scaleform@f4m_1424220f0@@UEBA_NPEAVFile@45@PEAE_K@Z": "?MatchFormat@FileReader@PNG@Render@Scaleform@@UEBA_NPEAVFile@4@PEAE_K@Z",
-"?PNG_LibPNGInput_StartImage@f4m_1424210b0@@YAPEAXPEAX@Z": "?StartImage@LibPNGInput@PNG@Render@Scaleform@@QEAA_NXZ",
-"?PNG_LibPNGInput_ctor@f4m_1424210b0@@YAPEAXPEAUObject@1@PEAUObject2@1@@Z": "??0LibPNGInput@PNG@Render@Scaleform@@QEAA@PEAVFile@3@@Z",
-"?Scaleform_RefCountImpl_AddRef@f4m_1424210b0@@YAPEAXPEAX@Z": "?AddRef@RefCountImpl@Scaleform@@QEAAXXZ",
-"?memset@f4m_1424210b0@@YAPEAXPEAXHH@Z": "memset",
-"?png_sig_cmp_f@Render@Scaleform@f4m_1424220f0@@YAHPEAE_K1@Z": "png_sig_cmp",
-"?png_sig_cmp_f@f4m_1424210b0@@YAHPEAXHH@Z": "png_sig_cmp",
-"?strcpy_s@f4m_1424210b0@@YAPEAXPEAXH0@Z": "strcpy_s"
-},
-"4": {
-"??0ImageScanlineBufferImpl@Render@Scaleform@f4m_142421810@@QEAA@W4ImageFormat@123@I0PEAE_K@Z": "??0ImageScanlineBufferImpl@Render@Scaleform@@QEAA@W4ImageFormat@12@I0PEAE_K@Z",
-"??1ImageScanlineBufferImpl@Render@Scaleform@f4m_142421810@@QEAA@XZ": "??1ImageScanlineBufferImpl@Render@Scaleform@@QEAA@XZ",
-"?ConvertReadBuffer@ImageScanlineBufferImpl@Render@Scaleform@f4m_142421810@@QEAAXPEAEPEAVPalette@234@P6AX0PEBE_K1PEAX@Z4@Z": "?ConvertReadBuffer@ImageScanlineBufferImpl@Render@Scaleform@@QEAAXPEAEPEAVPalette@23@P6AX0PEBE_K1PEAX@Z4@Z",
-"?Decode@LibPNGInput@PNG@Render@Scaleform@f4m_142421810@@UEAA_NW4ImageFormat@345@PEAVImageData@345@P6AXPEAEPEBE_KPEAVPalette@345@PEAX@Z6@Z": "?Decode@LibPNGInput@PNG@Render@Scaleform@@UEAA_NW4ImageFormat@34@PEAVImageData@34@P6AXPEAEPEBE_KPEAVPalette@34@PEAX@Z6@Z",
-"?GetPixelInScanline@ImageData@Render@Scaleform@f4m_142421810@@QEBA?AVColor@234@PEBEI@Z": "?GetPixelInScanline@ImageData@Render@Scaleform@@QEBA?AVColor@23@PEBEI@Z",
-"?Scaleform_Memory_pGlobalHeap@Memory@Scaleform@f4m_142421810@@2PEAVMemoryHeap@23@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"?SetPixelInScanline@ImageData@Render@Scaleform@f4m_142421810@@QEAAXPEAEIK@Z": "?SetPixelInScanline@ImageData@Render@Scaleform@@QEAAXPEAEIK@Z",
-"?StartImage@LibPNGInput@PNG@Render@Scaleform@f4m_142421810@@QEAA_NXZ": "?StartImage@LibPNGInput@PNG@Render@Scaleform@@QEAA_NXZ"
-},
-"5": {
-"?Write@FileWriter@PNG@Render@Scaleform@f4m_142422410@@UEBA_NPEAVFile@45@AEBVImageData@345@PEBUImageWriteArgs@345@@Z": "?Write@FileWriter@PNG@Render@Scaleform@@UEBA_NPEAVFile@4@AEBVImageData@34@PEBUImageWriteArgs@34@@Z",
-"Render_PNG_png_error_handler": "Scaleform::Render::PNG::png_error_handler",
-"Render_PNG_png_write_data": "Scaleform::Render::PNG::png_write_data",
-"Scaleform_Memory_pGlobalHeap": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA"
-},
-"6": {
-"?Scaleform_Memory_pGlobalHeap@@3PEAVMemoryHeap@Scaleform@@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA"
 }
 }

@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "??0hkpConstraintData@f4m_141df31b0@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkpConstraintData@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "??_7hkpRotationalConstraintData@f4m_141df31b0@@6B@": "??_7hkpRotationalConstraintData@@6B@",
 "?DAT_142e7fea8@f4m_141df3170@@3PAEA": "??_7hkpRotationalConstraintData@@6B@",
@@ -21,7 +21,6 @@
 "?getVtablehkpRotationalConstraintData_f@f4m_142b09540@@YAPEAXXZ": "getVtablehkpRotationalConstraintData",
 "?hkClass_ctor@f4m_142b09470@@YAXPEAXPEBDHI_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkClass_ctor@f4m_142b094d0@@YAXPEAXPEBD0I_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141df3250@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkpConstraintDataClass@f4m_142b094d0@@3PAEA": "?hkpConstraintDataClass@@3VhkClass@@B",
 "?hkpConstraintData_ctor@f4m_141df3170@@YAXXZ": "??0hkpConstraintData@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hkpConstraintData_ctor@f4m_141df31f0@@YAXPEAX@Z": "??0hkpConstraintData@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
@@ -31,11 +30,16 @@
 "?hkpRotationalConstraintDataTypeInfo_f@f4m_142b09540@@3PEBXEB": "?hkpRotationalConstraintDataTypeInfo@@3VhkTypeInfo@@B",
 "?hkpRotationalConstraintData_AtomsClass_Members@f4m_142b09470@@3PAEA": "hkpRotationalConstraintData_AtomsClass_Members",
 "?hkpRotationalConstraintData_ctor@f4m_141df31f0@@YAPEAXPEAUObject@1@@Z": "??0hkpRotationalConstraintData@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hkpRotationalConstraintData_op_delete@f4m_141df3250@@YAXPEAUGameObject@1@_K@Z": "??3hkpRotationalConstraintData@@SAXPEAX_K@Z",
 "?init_hkpRotationalConstraintDataAtomsClass@f4m_142b09470@@YAXXZ": "`dynamic initializer for 'hkpRotationalConstraintDataAtomsClass''",
 "?init_hkpRotationalConstraintDataClass@f4m_142b094d0@@YAXXZ": "`dynamic initializer for 'hkpRotationalConstraintDataClass''",
 "?init_hkpRotationalConstraintDataTypeInfo@f4m_142b09540@@YAXXZ": "`dynamic initializer for 'hkpRotationalConstraintDataTypeInfo''",
 "?target_141df32a0@f4m_141df32a0@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkpRotationalConstraintData@@UEAAPEAXI@Z",
+"DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
+"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
+},
+"3": {
+"?hkMemoryRouter_s_memoryRouter@f4m_141df3250@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkpRotationalConstraintData_op_delete@f4m_141df3250@@YAXPEAUGameObject@1@_K@Z": "??3hkpRotationalConstraintData@@SAXPEAX_K@Z",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
 }

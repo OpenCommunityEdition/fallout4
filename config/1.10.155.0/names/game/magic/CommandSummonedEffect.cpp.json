@@ -1,5 +1,13 @@
 {
-"1": {
+"2": {
+"?CheckCommandSummonedTarget@?A0x@f4m_140c58b80@@YA_NAEAUCheckTargetArgs@ActiveEffectFactory@2@@Z": "?CheckCommandSummonedTarget@?A0x029ecc21@@YA_NAEAUCheckTargetArgs@ActiveEffectFactory@@@Z",
+"?CheckTargetLevelMagnitude@ActiveEffectFactory@f4m_140c58b80@@YA_NHAEAUCheckTargetArgs@12@@Z": "?CheckTargetLevelMagnitude@ActiveEffectFactory@@YA_NHAEAUCheckTargetArgs@1@@Z",
+"?GetCommandingActor@Actor@f4m_140c58b80@@QEBA?AV?$BSPointerHandle@VActor@f4m_140c58b80@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@XZ": "?GetCommandingActor@Actor@@QEBA?AV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@XZ",
+"?GetLevel@Actor@f4m_140c58b80@@QEBAGXZ": "?GetLevel@Actor@@QEBAGXZ",
+"?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@f4m_140c58b80@@VHandleManager@2@@f4m_140c58b80@@SA_NAEBV?$BSPointerHandle@VActor@f4m_140c58b80@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@AEAV?$NiPointer@VActor@f4m_140c58b80@@@2@@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@VHandleManager@@@@SA_NAEBV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VActor@@@@@Z",
+"?GetTargetAsActor@MagicTarget@f4m_140c58b80@@QEAAPEAVActor@2@XZ": "?GetTargetAsActor@MagicTarget@@QEAAPEAVActor@@XZ"
+},
+"3": {
 "?ActiveEffectFactory_AutoAERegistrar_ctor@f4m_142a94d80@@YAXPEAXIP6AXXZH1@Z": "??0AutoAERegistrar@ActiveEffectFactory@@QEAA@W4ArchetypeID@EffectArchetypes@@P6APEAVActiveEffect@@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@ZP6A_NPEAVMagicCaster@@23AEAI@ZP6A_NAEAUCheckTargetArgs@1@@Z@Z",
 "?ActiveEffect_ctor@f4m_140c58a10@@YAXPEAUConstructedObject@1@@Z": "??0ActiveEffect@@QEAA@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z",
 "?ActiveEffect_dtor@f4m_140c58e90@@YAXPEAVCommandSummonedEffect@1@@Z": "??1ActiveEffect@@UEAA@XZ",
@@ -103,13 +111,5 @@
 "MemoryManager_Allocate": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "etMemContextS": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
-"2": {
-"?CheckCommandSummonedTarget@?A0x@f4m_140c58b80@@YA_NAEAUCheckTargetArgs@ActiveEffectFactory@2@@Z": "?CheckCommandSummonedTarget@?A0x029ecc21@@YA_NAEAUCheckTargetArgs@ActiveEffectFactory@@@Z",
-"?CheckTargetLevelMagnitude@ActiveEffectFactory@f4m_140c58b80@@YA_NHAEAUCheckTargetArgs@12@@Z": "?CheckTargetLevelMagnitude@ActiveEffectFactory@@YA_NHAEAUCheckTargetArgs@1@@Z",
-"?GetCommandingActor@Actor@f4m_140c58b80@@QEBA?AV?$BSPointerHandle@VActor@f4m_140c58b80@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@XZ": "?GetCommandingActor@Actor@@QEBA?AV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@XZ",
-"?GetLevel@Actor@f4m_140c58b80@@QEBAGXZ": "?GetLevel@Actor@@QEBAGXZ",
-"?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@f4m_140c58b80@@VHandleManager@2@@f4m_140c58b80@@SA_NAEBV?$BSPointerHandle@VActor@f4m_140c58b80@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@AEAV?$NiPointer@VActor@f4m_140c58b80@@@2@@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@VHandleManager@@@@SA_NAEBV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VActor@@@@@Z",
-"?GetTargetAsActor@MagicTarget@f4m_140c58b80@@QEAAPEAVActor@2@XZ": "?GetTargetAsActor@MagicTarget@@QEAAPEAVActor@@XZ"
 }
 }

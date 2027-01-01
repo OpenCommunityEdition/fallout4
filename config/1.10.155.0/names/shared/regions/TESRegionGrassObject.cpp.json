@@ -1,5 +1,19 @@
 {
-"1": {
+"2": {
+"??0TESRegionPoint@f4m_140290fa0@@QEAA@XZ": "??0TESRegionPoint@@QEAA@XZ",
+"?DAT_1458cf080@f4m_140290fa0@@3PEAVTESDataHandler@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VTESDataHandler@@U?$BSTSingletonSDMOpStaticBuffer@VTESDataHandler@@@@@@@@CAAEAPEAVTESDataHandler@@XZ@4PEAV3@EA",
+"?GetGenerateChance@TESRegionGrassObject@f4m_140290fa0@@UEAAMAEBVNiPoint3@@PEAVTESWorldSpace@2@_N@Z": "?GetGenerateChance@TESRegionGrassObject@@UEAAMAEBVNiPoint3@@PEAVTESWorldSpace@@_N@Z",
+"?TESDataHandler_GetCellFromWorldCoord@f4m_140290fa0@@YAPEAVTESObjectCELL@1@PEAVTESDataHandler@1@MMPEAVTESWorldSpace@1@_N@Z": "?GetCellFromWorldCoord@TESDataHandler@@QEAAPEAVTESObjectCELL@@MMPEAVTESWorldSpace@@_N@Z",
+"?TESObjectCELL_GetExteriorWaterHeight@f4m_140290fa0@@YAMPEAVTESObjectCELL@1@@Z": "?GetExteriorWaterHeight@TESObjectCELL@@QEAAMXZ",
+"?TESObjectCELL_GetLand@f4m_140290fa0@@YAPEAVTESObjectLAND@1@PEAVTESObjectCELL@1@@Z": "?GetLand@TESObjectCELL@@QEAAPEAVTESObjectLAND@@XZ",
+"?TESObjectCELL_GetScaleBasedOnLocation@f4m_140290fa0@@YAMPEAVTESObjectCELL@1@PEAVTESRegionPoint@1@HPEAVTESRegionGrassObject@1@@Z": "?GetScaleBasedOnLocation@TESObjectCELL@@QEAAMPEAVTESRegionPoint@@W4REGION_DATA_ID@@PEAVTESRegionObjectBase@@@Z",
+"?TESObjectLAND_GetLandHeight@f4m_140290fa0@@YA_NPEAVTESObjectLAND@1@AEBVNiPoint3@@AEAM@Z": "?GetLandHeight@TESObjectLAND@@QEAA_NAEBVNiPoint3@@AEAM@Z",
+"?TESObjectLAND_GetLandNormal@f4m_140290fa0@@YA_NPEAVTESObjectLAND@1@AEBVNiPoint3@@AEAV3@2@Z": "?GetLandNormal@TESObjectLAND@@QEAA_NAEBVNiPoint3@@AEAV2@1@Z",
+"?TESObjectLAND_GetMainTexture@f4m_140290fa0@@YAPEAVTESLandTexture@1@PEAVTESObjectLAND@1@AEBVNiPoint3@@@Z": "?GetMainTexture@TESObjectLAND@@QEAAPEAVTESLandTexture@@AEBVNiPoint3@@@Z",
+"?TESRegionObject_ConvertNormalToAngle@f4m_140290fa0@@YAMAEBVNiPoint3@@@Z": "?ConvertNormalToAngle@TESRegionObject@@SAMVNiPoint3@@@Z",
+"__ImageBase": "_sub_140000000"
+},
+"3": {
 "??_7TESRegionGrassObject@f4m_140290d70@@6B@": "??_7TESRegionGrassObject@@6B@",
 "?BSFixedString_QLength@f4m_1402912b0@@YA_K_K@Z": "?QLength@BSFixedString@@QEBAIXZ",
 "?BSResource_EntryDB_Force@f4m_1402913a0@@YAXPEAX0@Z": "?Force@?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@QEAA?AW4ErrorCode@2@AEBV?$RHandleType@V?$Entry@PEAUCpuBuffer@BSStaticTriShapeDB@@UCArgs@?$EntryDBTraits@UDBTraits@BSStaticTriShapeDB@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@2@@2@@Z",
@@ -23,10 +37,7 @@
 "?TESForm_GetFile@f4m_140290d70@@YAPEAXPEAUSourceFile@1@H@Z": "?GetFile@TESForm@@QEBAPEAVTESFile@@H@Z",
 "?TESForm_GetFormByNumericID@f4m_140290d70@@YAPEAUForm@1@I@Z": "?GetFormByNumericID@TESForm@@SAPEAV1@I@Z",
 "?TESRegionGrassObject_Copy@f4m_140290ef0@@YAPEAXPEAVRegionSource_140290ef0@1@PEAX@Z": "?Copy@TESRegionGrassObject@@UEBAPEAV1@PEAV1@@Z",
-"?TESRegionGrassObject_GetID@f4m_1402914f0@@YAIPEBVTESRegionGrassObject@1@@Z": "?GetID@TESRegionGrassObject@@UEBA?AW4REGION_OBJECT_ID@@XZ",
 "?TESRegionGrassObject_GetObjectA@f4m_140291500@@YAPEAXPEAUUnkObject@1@@Z": "?GetObjectA@TESRegionGrassObject@@UEBAPEAVTESForm@@XZ",
-"?TESRegionGrassObject_GetParentTexture@f4m_140291510@@YAPEAXPEAUUnkObject@1@@Z": "?GetParentTexture@TESRegionGrassObject@@UEBAPEAVTESLandTexture@@XZ",
-"?TESRegionGrassObject_SetParentTexture@f4m_140291520@@YAXPEAUUnkObject@1@PEAX@Z": "?SetParentTexture@TESRegionGrassObject@@UEAAXPEAVTESLandTexture@@@Z",
 "?TESRegionGrassObject_ValidObject@f4m_1402912b0@@YAI_K@Z": "?ValidObject@TESRegionGrassObject@@SA?AW4REGION_GRASS_OBJECT_VALID@1@PEAVTESGrass@@@Z",
 "?TESRegionGrassObject_ctor@TESRegionGrassObject@f4m_140290d70@@QEAAPEAV12@PEBURegionGrassData@2@@Z": "??0TESRegionGrassObject@@QEAA@PEAUREGION_GRASS_OBJECT_FILE_DATA@0@@Z",
 "?TESRegionGrassObject_scalar_deleting_destructor@f4m_140291450@@YAPEAXPEAUPolymorphicObject@1@I@Z": "??_ETESRegionGrassObject@@UEAAPEAXI@Z",
@@ -41,19 +52,5 @@
 "DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "MemoryManager_Allocate": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
-},
-"2": {
-"??0TESRegionPoint@f4m_140290fa0@@QEAA@XZ": "??0TESRegionPoint@@QEAA@XZ",
-"?DAT_1458cf080@f4m_140290fa0@@3PEAVTESDataHandler@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VTESDataHandler@@U?$BSTSingletonSDMOpStaticBuffer@VTESDataHandler@@@@@@@@CAAEAPEAVTESDataHandler@@XZ@4PEAV3@EA",
-"?GetGenerateChance@TESRegionGrassObject@f4m_140290fa0@@UEAAMAEBVNiPoint3@@PEAVTESWorldSpace@2@_N@Z": "?GetGenerateChance@TESRegionGrassObject@@UEAAMAEBVNiPoint3@@PEAVTESWorldSpace@@_N@Z",
-"?TESDataHandler_GetCellFromWorldCoord@f4m_140290fa0@@YAPEAVTESObjectCELL@1@PEAVTESDataHandler@1@MMPEAVTESWorldSpace@1@_N@Z": "?GetCellFromWorldCoord@TESDataHandler@@QEAAPEAVTESObjectCELL@@MMPEAVTESWorldSpace@@_N@Z",
-"?TESObjectCELL_GetExteriorWaterHeight@f4m_140290fa0@@YAMPEAVTESObjectCELL@1@@Z": "?GetExteriorWaterHeight@TESObjectCELL@@QEAAMXZ",
-"?TESObjectCELL_GetLand@f4m_140290fa0@@YAPEAVTESObjectLAND@1@PEAVTESObjectCELL@1@@Z": "?GetLand@TESObjectCELL@@QEAAPEAVTESObjectLAND@@XZ",
-"?TESObjectCELL_GetScaleBasedOnLocation@f4m_140290fa0@@YAMPEAVTESObjectCELL@1@PEAVTESRegionPoint@1@HPEAVTESRegionGrassObject@1@@Z": "?GetScaleBasedOnLocation@TESObjectCELL@@QEAAMPEAVTESRegionPoint@@W4REGION_DATA_ID@@PEAVTESRegionObjectBase@@@Z",
-"?TESObjectLAND_GetLandHeight@f4m_140290fa0@@YA_NPEAVTESObjectLAND@1@AEBVNiPoint3@@AEAM@Z": "?GetLandHeight@TESObjectLAND@@QEAA_NAEBVNiPoint3@@AEAM@Z",
-"?TESObjectLAND_GetLandNormal@f4m_140290fa0@@YA_NPEAVTESObjectLAND@1@AEBVNiPoint3@@AEAV3@2@Z": "?GetLandNormal@TESObjectLAND@@QEAA_NAEBVNiPoint3@@AEAV2@1@Z",
-"?TESObjectLAND_GetMainTexture@f4m_140290fa0@@YAPEAVTESLandTexture@1@PEAVTESObjectLAND@1@AEBVNiPoint3@@@Z": "?GetMainTexture@TESObjectLAND@@QEAAPEAVTESLandTexture@@AEBVNiPoint3@@@Z",
-"?TESRegionObject_ConvertNormalToAngle@f4m_140290fa0@@YAMAEBVNiPoint3@@@Z": "?ConvertNormalToAngle@TESRegionObject@@SAMVNiPoint3@@@Z",
-"__ImageBase": "_sub_140000000"
 }
 }

@@ -141,84 +141,6 @@ void BSSimpleList_dtor(Owner* self)
 }
 }   // namespace f4m_140106170
 
-// @f4 0x140106220
-// BSTArray<BSTEventSink<CellAttachDetachEvent> *,BSTArrayHeapAllocator>::~BSTArray<BSTEventSink<CellAttachDetachEvent> *,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_140106230 {
-struct BSTEventSinkCellAttachDetachEvent;  // BSTEventSink<CellAttachDetachEvent>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<CellAttachDetachEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkCellAttachDetachEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkCellAttachDetachEventPtrArray::BSTArray_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace f4m_140106230
-
-// @f4 0x140106260
-// BSTArray<BSTEventSink<LoadingStatusChanged::Event> *,BSTArrayHeapAllocator>::~BSTArray<BSTEventSink<LoadingStatusChanged::Event> *,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_140106270 {
-struct BSTEventSinkLoadingStatusChanged_Event;  // BSTEventSink<LoadingStatusChanged::Event>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<LoadingStatusChanged::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkLoadingStatusChanged_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_2();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkLoadingStatusChanged_EventPtrArray::BSTArray_dtor_2()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace f4m_140106270
-
-// @f4 0x1401062a0
-// BSTArray<BGSDefaultObject *,BSTArrayHeapAllocator>::~BSTArray<BGSDefaultObject *,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_1401062b0 {
-struct BGSDefaultObject;  // BGSDefaultObject
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BGSDefaultObject*, BSTArrayHeapAllocator>
-struct BGSDefaultObjectPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_3();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BGSDefaultObjectPtrArray::BSTArray_dtor_3()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace f4m_1401062b0
-
 // @f4 0x1401062e0
 // BSTArray<TESObjectCELL *,BSScrapArrayAllocator>::~BSTArray<TESObjectCELL *,BSScrapArrayAllocator>   bstarray.inl:155
 namespace f4m_1401062f0 {
@@ -303,32 +225,6 @@ void TESObjectREFRPtrArray::BSTArray_dtor_6()
 }
 }   // namespace f4m_140106360
 
-// @f4 0x140106390
-// BSTArray<BSTTuple<TESActorBase *,unsigned short>,BSTArrayHeapAllocator>::~BSTArray<BSTTuple<TESActorBase *,unsigned short>,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_1401063a0 {
-struct BSTTupleTESActorBaseUshort;  // BSTTuple<TESActorBase*,ushort>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTTuple<TESActorBase*,ushort>, BSTArrayHeapAllocator>
-struct BSTTupleTESActorBaseUshortArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_7();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTTupleTESActorBaseUshortArray::BSTArray_dtor_7()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace f4m_1401063a0
-
 // @f4 0x1401063d0
 // BSTArray<NiPointer<TESObjectREFR>,BSScrapArrayAllocator>::~BSTArray<NiPointer<TESObjectREFR>,BSScrapArrayAllocator>   bstarray.inl:155
 namespace f4m_1401063e0 {
@@ -389,67 +285,6 @@ void BSTArray_dtor_8(ReferenceArray* array)
     BSTArrayBase_dtor(&array->count);
 }
 }   // namespace f4m_1401063e0
-
-// @f4 0x140106510
-// BSTEventSource<CellAttachDetachEvent>::~BSTEventSource<CellAttachDetachEvent>
-namespace f4m_140106520 {
-struct CellAttachDetachEventSink;  // BSTEventSink<CellAttachDetachEvent>
-
-// BSTArrayHeapAllocator: the heap block of a BSTArray.
-struct BSTArrayHeapAllocator {
-    void* data;
-    uint32_t capacity;
-
-    void BSTArrayHeapAllocator_Deallocate();  // BSTArrayHeapAllocator::Deallocate  // src: modding community (Buffout 4 PDB)
-    void BSTArrayHeapAllocator_dtor();  // BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-};
-
-// BSTArrayBase: the element count of a BSTArray.
-struct BSTArrayBase {
-    uint32_t size;
-
-    void BSTArrayBase_dtor();  // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-};
-
-// BSTArray<BSTEventSink<CellAttachDetachEvent>*, BSTArrayHeapAllocator>
-struct CellAttachDetachEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    // ~BSTArray: frees the block, then runs the base destructors.
-    void Destroy()
-    {
-        if (data) {
-            BSTArrayHeapAllocator_Deallocate();
-            size = 0;
-        }
-        BSTArrayBase_dtor();
-        BSTArrayHeapAllocator_dtor();
-    }
-};
-
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
-
-// BSTEventSource<CellAttachDetachEvent>
-struct CellAttachDetachEventSource {
-    BSSpinLock lock;
-    CellAttachDetachEventSinkPtrArray sinks;
-    CellAttachDetachEventSinkPtrArray pendingRegisters;
-    CellAttachDetachEventSinkPtrArray pendingUnregisters;
-    bool notifying;
-
-    void BSTEventSource_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the three sink lists in reverse order of declaration.
-void CellAttachDetachEventSource::BSTEventSource_dtor()
-{
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
-}
-}   // namespace f4m_140106520
 
 // @f4 0x1401065b0
 // BSTEventSource<LoadingStatusChanged::Event>::~BSTEventSource<LoadingStatusChanged::Event>
@@ -512,112 +347,11 @@ void LoadingStatusChanged_EventSource::BSTEventSource_dtor_2()
 }
 }   // namespace f4m_1401065c0
 
-// @f4 0x1401066d0
-// NiPointer<ImageSpaceModifierInstance>::~NiPointer<ImageSpaceModifierInstance>   nismartpointer.h:119
-namespace f4m_1401066e0 {
-// A reference-counted object that deletes itself through its second virtual function.
-struct RefObject1401066e0 {
-    virtual void Unknown00();
-    virtual void DeleteThis();
-
-    long refCount;
-};
-
-// A counted reference; dropping the last one deletes the object.
-struct RefPointer1401066e0 {
-    ~RefPointer1401066e0();
-
-    RefObject1401066e0* object;
-};
-
-RefPointer1401066e0::~RefPointer1401066e0()
-{
-    RefObject1401066e0* released = object;
-    if (released && _InterlockedDecrement(&released->refCount) == 0)
-        released->DeleteThis();
-}
-}   // namespace f4m_1401066e0
-
 // @f4 0x1401066f0
 // NiPointer<LoadedAreaBound>::~NiPointer<LoadedAreaBound>   nismartpointer.h:119
 namespace f4m_140106700 {
 struct Ref { virtual void slot0();virtual void DeleteThis();long count; }; struct Handle { Ref* object;void NiPointer_dtor(); };void Handle::NiPointer_dtor(){ Ref* current=object; if(current && _InterlockedDecrement(&current->count)==0) current->DeleteThis(); }
 }   // namespace f4m_140106700
-
-// @f4 0x140106710
-// NiPointer<NiDirectionalLight>::~NiPointer<NiDirectionalLight>   nismartpointer.h:119
-namespace f4m_140106720 {
-// Release a reference and delete the object when its count reaches zero.
-struct RefObject271 {
-    virtual void Slot00();
-    virtual void DeleteThis();
-    volatile long refCount;
-};
-
-struct Pointer271 {
-    RefObject271* ptr;
-    void NiPointer_dtor_2();
-};
-
-void Pointer271::NiPointer_dtor_2()
-{
-    RefObject271* object = ptr;
-    if (object && !InterlockedDecrement(&object->refCount))
-        object->DeleteThis();
-}
-}   // namespace f4m_140106720
-
-// @f4 0x140106730
-// NiPointer<NiTexture>::~NiPointer<NiTexture>   nismartpointer.h:119
-namespace f4m_140106740 {
-struct RefCounted
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long iRefCount;
-};
-
-void NiPointer_dtor_3(RefCounted** apObject)
-{
-	RefCounted* pObject = *apObject;
-	if (pObject && _InterlockedDecrement(&pObject->iRefCount) == 0)
-		pObject->DeleteThis();
-}
-}   // namespace f4m_140106740
-
-// @f4 0x140106750
-// SettingT<INIPrefSettingCollection>::~SettingT<INIPrefSettingCollection>   setting.h:1033
-namespace f4m_140106760 {
-struct Object;
-class Type_145b5be58;
-
-struct Object
-{
-	void** pVtable;
-};
-
-class Type_145b5be58
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2(Object*);
-};
-
-extern Type_145b5be58* SettingT_pCollection;
-extern void* DAT_142c556f0[];
-void SettingT_InitCollection();
-void Setting_dtor(Object*);
-
-void SettingT_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_142c556f0;
-	SettingT_InitCollection();
-	SettingT_pCollection->V2(apThis);
-	Setting_dtor(apThis);
-}
-}   // namespace f4m_140106760
 
 // @f4 0x1401067d0
 // `anonymous namespace'::GatherQueuedRefFunctor::~GatherQueuedRefFunctor
@@ -801,71 +535,6 @@ RefPtr* RefPtr::BSTSmartPointer_op_assign(RefObject* other)
 }
 }   // namespace f4m_1401069a0
 
-// @f4 0x1401069d0
-// NiPointer<BSFadeNode>::operator=   nismartpointer.h:155
-namespace f4m_1401069e0 {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
-};
-
-struct RefCell42a {
-    RefCounted42a* held;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_op_assign(RefCell42a* self, RefCounted42a* next)
-{
-    RefCounted42a* prev = self->held;
-
-    if (prev != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
-        }
-        self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace f4m_1401069e0
-
-// @f4 0x140106a10
-// NiPointer<ImageSpaceModifierInstance>::operator=   nismartpointer.h:143
-namespace f4m_140106a20 {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_op_assign_2(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
-        }
-    }
-    return destination;
-}
-}   // namespace f4m_140106a20
-
 // @f4 0x140106a50
 // NiPointer<LoadedAreaBound>::operator=   nismartpointer.h:155
 namespace f4m_140106a60 {
@@ -903,71 +572,6 @@ RefCell42a* NiPointer_op_assign_3(RefCell42a* self, RefCounted42a* next)
     return self;
 }
 }   // namespace f4m_140106a60
-
-// @f4 0x140106a90
-// NiPointer<NiAVObject>::operator=   nismartpointer.h:143
-namespace f4m_140106aa0 {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_op_assign_4(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
-        }
-    }
-    return destination;
-}
-}   // namespace f4m_140106aa0
-
-// @f4 0x140106ad0
-// NiPointer<NiTexture>::operator=   nismartpointer.h:155
-namespace f4m_140106ae0 {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
-};
-
-struct RefCell42a {
-    RefCounted42a* held;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_op_assign_5(RefCell42a* self, RefCounted42a* next)
-{
-    RefCounted42a* prev = self->held;
-
-    if (prev != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
-        }
-        self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace f4m_140106ae0
 
 // @f4 0x140106b10
 // SettingT<INIPrefSettingCollection>::operator=   setting.h:1055

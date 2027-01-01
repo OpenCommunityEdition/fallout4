@@ -1,6 +1,11 @@
 {
-"1": {
-"?DAT_142c4a7c0@f4m_141e08960@@3PAEA": "??_7hkBaseObject@@6B@",
+"2": {
+"??_7hkBaseObject@f4m_141e08a80@@6B@": "??_7hkBaseObject@@6B@",
+"?hkContainerHeapAllocator_s_alloc@f4m_141e08a80@@3VAllocator@hkContainerHeapAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_141e08a80@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hknpVehicleDefaultSteering_scalar_deleting_destructor@hknpVehicleDefaultSteering@f4m_141e08a80@@QEAAPEAXI@Z": "??_EhknpVehicleDefaultSteering@@UEAAPEAXI@Z"
+},
+"3": {
 "?DAT_142e93938@f4m_141e08950@@3PAEA": "??_7hknpVehicleSteering@@6B@",
 "?DAT_142e93968@f4m_141e08900@@3EA": "??_7hknpVehicleDefaultSteering@@6B@",
 "?DAT_142e93968@f4m_141e08930@@3PAEA": "??_7hknpVehicleDefaultSteering@@6B@",
@@ -17,28 +22,15 @@
 "?getVtablehknpVehicleDefaultSteering_f@f4m_141e08930@@YAPEAXXZ": "getVtablehknpVehicleDefaultSteering",
 "?getVtablehknpVehicleDefaultSteering_f@f4m_142b12370@@YAPEAXXZ": "getVtablehknpVehicleDefaultSteering",
 "?hkClass_ctor@f4m_142b12300@@YAXPEAXPEBD0I_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkContainerHeapAllocator_s_alloc@f4m_141e08960@@3PAEA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141e089e0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141e08a30@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hknpVehicleDefaultSteeringClass_Members@f4m_142b12300@@3PAEA": "hknpVehicleDefaultSteeringClass_Members",
 "?hknpVehicleDefaultSteeringClass_f@f4m_142b12300@@3PAEA": "?hknpVehicleDefaultSteeringClass@@3VhkClass@@B",
 "?hknpVehicleDefaultSteeringTypeInfo_f@f4m_142b12370@@3PEBDEB": "?hknpVehicleDefaultSteeringTypeInfo@@3VhkTypeInfo@@B",
 "?hknpVehicleDefaultSteering_ctor@f4m_141e08940@@YAPEAUObject@1@PEAU21@@Z": "??0hknpVehicleDefaultSteering@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hknpVehicleDefaultSteering_dtor@f4m_141e08960@@YAPEAXPEAUObject@1@@Z": "??1hknpVehicleDefaultSteering@@UEAA@XZ",
-"?hknpVehicleDefaultSteering_op_delete@f4m_141e089e0@@YAXPEAUGameObject@1@_K@Z": "??3hknpVehicleDefaultSteering@@SAXPEAX_K@Z",
 "?hknpVehicleSteeringClass@f4m_142b12300@@3PAEA": "?hknpVehicleSteeringClass@@3VhkClass@@B",
 "?hknpVehicleSteering_ctor@f4m_141e08950@@YAPEAUObject@1@PEAU21@@Z": "??0hknpVehicleSteering@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hknpVehicleSteering_op_delete@f4m_141e08a30@@YAXPEAUGameObject@1@_K@Z": "??3hknpVehicleSteering@@SAXPEAX_K@Z",
 "?init_hknpVehicleDefaultSteeringClass@f4m_142b12300@@YAXXZ": "`dynamic initializer for 'hknpVehicleDefaultSteeringClass''",
 "?init_hknpVehicleDefaultSteeringTypeInfo@f4m_142b12370@@YAXXZ": "`dynamic initializer for 'hknpVehicleDefaultSteeringTypeInfo''",
-"?target_141e08b20@f4m_141e08b20@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhknpVehicleSteering@@UEAAPEAXI@Z",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
-},
-"2": {
-"??_7hkBaseObject@f4m_141e08a80@@6B@": "??_7hkBaseObject@@6B@",
-"?hkContainerHeapAllocator_s_alloc@f4m_141e08a80@@3VAllocator@hkContainerHeapAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141e08a80@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hknpVehicleDefaultSteering_scalar_deleting_destructor@hknpVehicleDefaultSteering@f4m_141e08a80@@QEAAPEAXI@Z": "??_EhknpVehicleDefaultSteering@@UEAAPEAXI@Z"
 }
 }

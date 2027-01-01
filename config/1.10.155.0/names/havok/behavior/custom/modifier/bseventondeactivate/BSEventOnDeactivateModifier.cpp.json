@@ -1,5 +1,12 @@
 {
-"1": {
+"2": {
+"??0BSEventOnDeactivateModifier@f4m_141f67130@@QEAA@AEBV01@@Z": "??0BSEventOnDeactivateModifier@@IEAA@AEBV0@@Z",
+"??0hkbNode_FUN_1418bb5a0@f4m_141f67130@@QEAA@AEBV01@@Z": "??0hkbNode@@IEAA@AEBV0@@Z",
+"??_7BSEventOnDeactivateModifier@f4m_141f67130@@6B@": "??_7BSEventOnDeactivateModifier@@6B@",
+"??_7hkbModifier@f4m_141f67130@@6B@": "??_7hkbModifier@@6B@",
+"?Or@Flags@hkbNode_FUN_1418bb5a0@f4m_141f67130@@QEAAX_K@Z": "??0hkbNode@@IEAA@AEBV0@@Z"
+},
+"4": {
 "??1hkbNode@f4m_141f672d0@@UEAA@XZ": "??1hkbNode@@UEAA@XZ",
 "?AllocAndConstruct_141f670a0@f4m_141f670a0@@YAPEAXPEAX@Z": "?cloneNode@BSEventOnDeactivateModifier@@UEBAPEAVhkbNode@@AEAVhkbBehaviorGraph@@@Z",
 "?BSEventOnDeactivateModifier_ctor@f4m_141f66fa0@@YAPEAXPEAUObject@1@@Z": "??0BSEventOnDeactivateModifier@@QEAA@XZ",
@@ -20,12 +27,5 @@
 "?hkbNode_dtor@HavokHolder@f4m_141f671f0@@QEAAXXZ": "??1hkbNode@@UEAA@XZ",
 "BSEventOnDeactivateModifier_ctor_3": "??0BSEventOnDeactivateModifier@@IEAA@AEBV0@@Z",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
-},
-"2": {
-"??0BSEventOnDeactivateModifier@f4m_141f67130@@QEAA@AEBV01@@Z": "??0BSEventOnDeactivateModifier@@IEAA@AEBV0@@Z",
-"??0hkbNode_FUN_1418bb5a0@f4m_141f67130@@QEAA@AEBV01@@Z": "??0hkbNode@@IEAA@AEBV0@@Z",
-"??_7BSEventOnDeactivateModifier@f4m_141f67130@@6B@": "??_7BSEventOnDeactivateModifier@@6B@",
-"??_7hkbModifier@f4m_141f67130@@6B@": "??_7hkbModifier@@6B@",
-"?Or@Flags@hkbNode_FUN_1418bb5a0@f4m_141f67130@@QEAAX_K@Z": "??0hkbNode@@IEAA@AEBV0@@Z"
 }
 }

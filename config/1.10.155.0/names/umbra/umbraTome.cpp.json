@@ -1,13 +1,13 @@
 {
-"1": {
+"2": {
+"?getPortalDataSize@ImpTile@Umbra@f4m_1428e3f90@@SAIPEBV123@@Z": "?getPortalDataSize@ImpTile@Umbra@@SAIPEBV12@@Z"
+},
+"3": {
 "?Umbra_BitDataArray_getElem@BitDataArray@Umbra@f4m_1428e3dc0@@QEBAIHH@Z": "?getElem@BitDataArray@Umbra@@QEBAIHH@Z",
 "?Umbra_KDTree_getLUTSize@Umbra@f4m_1428e4530@@YAHH@Z": "?getLUTSize@KDTree@Umbra@@SAHH@Z",
 "?Umbra_Portal_getQuad@f4m_1428e4310@@YAXAEBUPackedQuad@1@AEBUQuadPoint@1@1MAEAU31@222@Z": "?getQuad@Portal@Umbra@@QEBAXAEBVVector3@2@0MAEAV32@111@Z",
 "?Umbra_g_intScale@f4m_1428e4310@@3T__m128@@A": "?g_intScale@Umbra@@3T__m128@@B",
 "?getCellMap@ImpTile@Umbra@f4m_1428e3d50@@AEBA?AVBitDataArray@23@XZ": "?getCellMap@ImpTile@Umbra@@AEBA?AVBitDataArray@2@XZ",
 "?getViewTreeDataSize@ImpTile@Umbra@f4m_1428e4530@@SAIPEBV123@@Z": "?getViewTreeDataSize@ImpTile@Umbra@@SAIPEBV12@@Z"
-},
-"2": {
-"?getPortalDataSize@ImpTile@Umbra@f4m_1428e3f90@@SAIPEBV123@@Z": "?getPortalDataSize@ImpTile@Umbra@@SAIPEBV12@@Z"
 }
 }

@@ -1571,35 +1571,3 @@ int BodyLeftFunctor::operator()(BSPointerHandle<TESObjectREFR>& ahTrigger) const
     return 1;
 }
 }   // namespace f4m_1406423b0
-
-// @f4 0x1429d9f20
-// `dynamic initializer for 'fTrapHitEventDelayMS''   testraplistener.cpp:54
-namespace f4m_1429d9f30 {
-// src: PC_PDB_2019 0x1429d9f30: fTrapHitEventDelayMS. One definition, two functions: its dynamic initializer 0x1429d9f30 and its atexit
-// destructor 0x142b70760.
-SettingT<INISettingCollection> fTrapHitEventDelayMS("fTrapHitEventDelayMS:Havok", 500.0f);
-}   // namespace f4m_1429d9f30
-
-// @f4 0x1429d9f90
-// `dynamic initializer for 'fTriggerEventDelayMS''   testraplistener.cpp:55
-namespace f4m_1429d9fa0 {
-// src: PC_PDB_2019 0x1429d9fa0: fTriggerEventDelayMS. One definition, two functions: its dynamic initializer 0x1429d9fa0 and its atexit
-// destructor 0x142b707a0.
-SettingT<INISettingCollection> fTriggerEventDelayMS("fTriggerEventDelayMS:Havok", 500.0f);
-}   // namespace f4m_1429d9fa0
-
-// @f4 0x142b70750
-// `dynamic atexit destructor for 'fTrapHitEventDelayMS''
-namespace f4m_142b70760 {
-// src: PC_PDB_2019 0x1429d9f30: fTrapHitEventDelayMS. One definition, two functions: its dynamic initializer 0x1429d9f30 and its atexit
-// destructor 0x142b70760.
-SettingT<INISettingCollection> fTrapHitEventDelayMS("fTrapHitEventDelayMS:Havok", 500.0f);
-}   // namespace f4m_142b70760
-
-// @f4 0x142b70790
-// `dynamic atexit destructor for 'fTriggerEventDelayMS''
-namespace f4m_142b707a0 {
-// src: PC_PDB_2019 0x1429d9fa0: fTriggerEventDelayMS. One definition, two functions: its dynamic initializer 0x1429d9fa0 and its atexit
-// destructor 0x142b707a0.
-SettingT<INISettingCollection> fTriggerEventDelayMS("fTriggerEventDelayMS:Havok", 500.0f);
-}   // namespace f4m_142b707a0

@@ -1,6 +1,5 @@
 {
-"1": {
-"??2hkbHandIkControlData@f4m_141de9260@@SAPEAX_KPEAX@Z": "??2hkbHandIkControlData@@SAPEAX_KPEAX@Z",
+"2": {
 "?DAT_14385a6c0@f4m_142b012e0@@3PEAXEA": "hkbHandIkControlDataClass_Members+0x1a0",
 "?cleanupLoadedObjecthkbHandIkControlData_f@f4m_141de9250@@YAXXZ": "cleanupLoadedObjecthkbHandIkControlData",
 "?finishLoadedObjecthkbHandIkControlData_f@f4m_141de9240@@YAXXZ": "finishLoadedObjecthkbHandIkControlData",
@@ -12,5 +11,8 @@
 "?hkbHandIkControlData_Default@f4m_142b01260@@3QBDB": "hkbHandIkControlData_Default",
 "?init_hkbHandIkControlDataClass@f4m_142b01260@@YAXXZ": "`dynamic initializer for 'hkbHandIkControlDataClass''",
 "?init_hkbHandIkControlDataClass_Members@f4m_142b012e0@@YAPEAXXZ": "`dynamic initializer for 'hkbHandIkControlDataClass_Members''"
+},
+"3": {
+"??2hkbHandIkControlData@f4m_141de9260@@SAPEAX_KPEAX@Z": "??2hkbHandIkControlData@@SAPEAX_KPEAX@Z"
 }
 }

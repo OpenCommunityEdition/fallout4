@@ -1,5 +1,17 @@
 {
-"1": {
+"2": {
+"??0hkBufferedStreamWriter@f4m_1417c5700@@QEAA@PEAXHVhkBool@1@@Z": "??0hkBufferedStreamWriter@@QEAA@PEAXHVhkBool@@@Z",
+"??0hkOArchive@f4m_1417c5660@@QEAA@PEBDVhkBool@@@Z": "??0hkOArchive@@QEAA@PEBDVhkBool@@@Z",
+"??0hkOArchive@f4m_1417c5700@@QEAA@PEAXHVhkBool@1@@Z": "??0hkOArchive@@QEAA@PEAXHVhkBool@@@Z",
+"??1hkOArchive@f4m_1417c58a0@@UEAA@XZ": "??1hkOArchive@@UEAA@XZ",
+"??_7hkBaseObject@f4m_1417c58a0@@6B@": "??_7hkBaseObject@@6B@",
+"??_7hkOArchive@f4m_1417c5660@@6B@": "??_7hkOArchive@@6B@",
+"??_7hkOArchive@f4m_1417c5700@@6B@": "??_7hkOArchive@@6B@",
+"??_7hkOArchive@f4m_1417c58a0@@6B@": "??_7hkOArchive@@6B@",
+"?hkMemoryRouter_s_memoryRouter@f4m_1417c5700@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkSingleton_s_instance@f4m_1417c5660@@3PEAVhkFileSystem@1@EA": "?s_instance@?$hkSingleton@VhkFileSystem@@@@2PEAVhkFileSystem@@EA"
+},
+"3": {
 "??0hkOArchive@f4m_1417c5600@@QEAA@PEAVhkStreamWriter@@VhkBool@@@Z": "??0hkOArchive@@QEAA@PEAVhkStreamWriter@@VhkBool@@@Z",
 "??_7hkOArchive@f4m_1417c5600@@6B@": "??_7hkOArchive@@6B@",
 "?DAT_142dc75a8@f4m_1417c57e0@@3PAEA": "??_7hkOArchive@@6B@",
@@ -51,17 +63,5 @@
 "?writeArrayGeneric@hkOArchive@f4m_1417c5a40@@QEAAXPEBXHH@Z": "?writeArrayGeneric@hkOArchive@@QEAAXPEBXHH@Z",
 "?writeArrayGeneric@hkOArchive@f4m_1417c5a70@@QEAAXPEBXHH@Z": "?writeArrayGeneric@hkOArchive@@QEAAXPEBXHH@Z",
 "?writeArrayGeneric@hkOArchive@f4m_1417c5ca0@@QEAAXPEBXHH@Z": "?writeArrayGeneric@hkOArchive@@QEAAXPEBXHH@Z"
-},
-"2": {
-"??0hkBufferedStreamWriter@f4m_1417c5700@@QEAA@PEAXHVhkBool@1@@Z": "??0hkBufferedStreamWriter@@QEAA@PEAXHVhkBool@@@Z",
-"??0hkOArchive@f4m_1417c5660@@QEAA@PEBDVhkBool@@@Z": "??0hkOArchive@@QEAA@PEBDVhkBool@@@Z",
-"??0hkOArchive@f4m_1417c5700@@QEAA@PEAXHVhkBool@1@@Z": "??0hkOArchive@@QEAA@PEAXHVhkBool@@@Z",
-"??1hkOArchive@f4m_1417c58a0@@UEAA@XZ": "??1hkOArchive@@UEAA@XZ",
-"??_7hkBaseObject@f4m_1417c58a0@@6B@": "??_7hkBaseObject@@6B@",
-"??_7hkOArchive@f4m_1417c5660@@6B@": "??_7hkOArchive@@6B@",
-"??_7hkOArchive@f4m_1417c5700@@6B@": "??_7hkOArchive@@6B@",
-"??_7hkOArchive@f4m_1417c58a0@@6B@": "??_7hkOArchive@@6B@",
-"?hkMemoryRouter_s_memoryRouter@f4m_1417c5700@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkSingleton_s_instance@f4m_1417c5660@@3PEAVhkFileSystem@1@EA": "?s_instance@?$hkSingleton@VhkFileSystem@@@@2PEAVhkFileSystem@@EA"
 }
 }

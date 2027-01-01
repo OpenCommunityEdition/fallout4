@@ -1,5 +1,11 @@
 {
-"1": {
+"2": {
+"??0BGSSceneActionPackage@f4m_140597dd0@@QEAA@XZ": "??0BGSSceneActionPackage@@QEAA@XZ",
+"??_7BGSSceneActionPackage@f4m_140597dd0@@6B@": "??_7BGSSceneActionPackage@@6B@",
+"?BSTArrayBase_ctor@f4m_140597dd0@@YAXPEAUBSTArrayBase@@@Z": "??0BSTArrayBase@@QEAA@XZ",
+"?BSTArrayHeapAllocator_ctor@f4m_140597dd0@@YAXPEAVBSTArrayHeapAllocator@@@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ"
+},
+"3": {
 "??0BGSSceneActionConversationBase@f4m_140597410@@QEAA@XZ": "??0BGSSceneActionConversationBase@@QEAA@XZ",
 "??0BGSSceneActionDialogue@f4m_140597410@@QEAA@XZ": "??0BGSSceneActionDialogue@@QEAA@XZ",
 "??0BGSSceneActionDialogue@f4m_140597d10@@QEAA@XZ": "??0BGSSceneActionDialogue@@QEAA@XZ",
@@ -57,7 +63,6 @@
 "?BSTArrayHeapAllocator_dtor@f4m_1405981c0@@YAPEAXPEAX@Z": "??1BSTArrayHeapAllocator@@IEAA@XZ",
 "?BSTHashMapBase_Remove@f4m_1405982d0@@YAXPEAUUnkOwner_1405982d0@1@PEA_K@Z": "?Remove@?$BSTHashMapBase@U?$BSTHashMapTraits@PEAVBGSSceneActionDialogue@@UFOVDATA@@U?$BSTDefaultScatterTable@PEAVBGSSceneActionDialogue@@UFOVDATA@@@@@@@@QEAA_NAEBQEAVBGSSceneActionDialogue@@@Z",
 "?BSTScatterTableBase_RemoveImpl@f4m_140598340@@YA_NPEAUHashMap_140598340@1@PEAPEAX@Z": "?RemoveImpl@?$BSTScatterTableBase@U?$BSTScatterTableTraits@PEAVBGSSceneActionDialogue@@UFOVDATA@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@PEAVBGSSceneActionDialogue@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEAVBGSSceneActionDialogue@@UFOVDATA@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@IEAA_NAEBQEAVBGSSceneActionDialogue@@@Z",
-"?BSTScatterTableEntry_scalar_deleting_destructor@LinkedObject@f4m_140598080@@QEAAPEAU12@I@Z": "??_G?$BSTScatterTableEntry@PEAVBGSSceneActionDialogue@@UFOVDATA@@UBSTScatterTableDefaultKVStorage@@@@QEAAPEAXI@Z",
 "?BSTScatterTableKernel_ConditionalRemoveAt@f4m_1405982d0@@YAXPEAUUnkTable_1405982d0@1@PEAXIPEA_KPEA_N@Z": "??$ConditionalRemoveAt@UAlwaysMatchFunctor@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@PEAVBGSSceneActionDialogue@@UFOVDATA@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@PEAVBGSSceneActionDialogue@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEAVBGSSceneActionDialogue@@UFOVDATA@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@PEAVBGSSceneActionDialogue@@UFOVDATA@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@PEAVBGSSceneActionDialogue@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEAVBGSSceneActionDialogue@@UFOVDATA@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@QEAA_NPEAU?$BSTScatterTableEntry@PEAVBGSSceneActionDialogue@@UFOVDATA@@UBSTScatterTableDefaultKVStorage@@@@IAEBQEAVBGSSceneActionDialogue@@AEAUAlwaysMatchFunctor@0@@Z",
 "?BSTScatterTableKernel_ConditionalRemoveAt@f4m_140598320@@YA_KPEAX0000@Z": "??$ConditionalRemoveAt@UAlwaysMatchFunctor@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@PEAVBGSSceneActionDialogue@@UFOVDATA@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@PEAVBGSSceneActionDialogue@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEAVBGSSceneActionDialogue@@UFOVDATA@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@PEAVBGSSceneActionDialogue@@UFOVDATA@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@PEAVBGSSceneActionDialogue@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEAVBGSSceneActionDialogue@@UFOVDATA@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@QEAA_NPEAU?$BSTScatterTableEntry@PEAVBGSSceneActionDialogue@@UFOVDATA@@UBSTScatterTableDefaultKVStorage@@@@IAEBQEAVBGSSceneActionDialogue@@AEAUAlwaysMatchFunctor@0@@Z",
 "?BSTScatterTableKernel_ConditionalRemoveAt@f4m_140598340@@YA_NPEAUHashMap_140598340@1@PEAXIPEAPEAXPEA_N@Z": "??$ConditionalRemoveAt@UAlwaysMatchFunctor@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@PEAVBGSSceneActionDialogue@@UFOVDATA@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@PEAVBGSSceneActionDialogue@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEAVBGSSceneActionDialogue@@UFOVDATA@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@PEAVBGSSceneActionDialogue@@UFOVDATA@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@PEAVBGSSceneActionDialogue@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEAVBGSSceneActionDialogue@@UFOVDATA@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@QEAA_NPEAU?$BSTScatterTableEntry@PEAVBGSSceneActionDialogue@@UFOVDATA@@UBSTScatterTableDefaultKVStorage@@@@IAEBQEAVBGSSceneActionDialogue@@AEAUAlwaysMatchFunctor@0@@Z",
@@ -73,12 +78,10 @@
 "?DAT_143714990@f4m_140597e90@@3_KA": "?PlayerDialogueFOVOverrideMap@BGSSceneActionDialogue@@1V?$BSTHashMap@PEAVBGSSceneActionDialogue@@UFOVDATA@@UBSTDefaultScatterTable@@@@A+0x18",
 "?DAT_1437149a0@f4m_140597e90@@3_KA": "?PlayerDialogueFOVOverrideMap@BGSSceneActionDialogue@@1V?$BSTHashMap@PEAVBGSSceneActionDialogue@@UFOVDATA@@UBSTDefaultScatterTable@@@@A+0x28",
 "?DAT_1438cc980@f4m_140597e90@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cc980@f4m_140598080@@3UMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cc980@f4m_1405980d0@@3EA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cc980@f4m_1405981c0@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cc980@f4m_140598250@@3EA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_140597e90@@3PAEA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?DAT_1438cce00@f4m_140598080@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_1438cce00@f4m_1405980d0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_1438cce00@f4m_1405981c0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_1438cce00@f4m_140598250@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
@@ -92,12 +95,10 @@
 "?ExpandBuffer@BGSSaveGameBuffer@f4m_140597830@@IEAAXI@Z": "?ExpandBuffer@BGSSaveGameBuffer@@IEAAXI@Z",
 "?Load@BGSSceneAction@f4m_1405975e0@@UEAA_NPEAVTESFile@2@@Z": "?Load@BGSSceneAction@@UEAA_NPEAVTESFile@@@Z",
 "?MemoryManager_Deallocate@f4m_140597e90@@YAXPEAE0_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_Deallocate@f4m_140598080@@YAXPEAUMemoryManager@1@PEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_Deallocate@f4m_1405980d0@@YAXPEAX0I@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_Deallocate@f4m_1405981c0@@YAPEAXPEAXPEAUObject@1@H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_Deallocate@f4m_140598250@@YAXPEAX0I@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_140597e90@@YAXPEAE0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?MemoryManager_UpdateInitState@f4m_140598080@@YAXPEAUMemoryManager@1@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?MemoryManager_UpdateInitState@f4m_1405980d0@@YAXPEAXPEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?MemoryManager_UpdateInitState@f4m_1405981c0@@YAPEAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?MemoryManager_UpdateInitState@f4m_140598250@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
@@ -135,11 +136,5 @@
 "MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "__ImageBase": "_sub_140000000"
-},
-"2": {
-"??0BGSSceneActionPackage@f4m_140597dd0@@QEAA@XZ": "??0BGSSceneActionPackage@@QEAA@XZ",
-"??_7BGSSceneActionPackage@f4m_140597dd0@@6B@": "??_7BGSSceneActionPackage@@6B@",
-"?BSTArrayBase_ctor@f4m_140597dd0@@YAXPEAUBSTArrayBase@@@Z": "??0BSTArrayBase@@QEAA@XZ",
-"?BSTArrayHeapAllocator_ctor@f4m_140597dd0@@YAXPEAVBSTArrayHeapAllocator@@@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ"
 }
 }

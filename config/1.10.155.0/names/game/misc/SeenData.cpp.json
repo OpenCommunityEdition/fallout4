@@ -1,5 +1,14 @@
 {
-"1": {
+"2": {
+"?DAT_1436e9b28@f4m_140d56cd0@@3MA": "?fSeenDataUpdateRadius@TESObjectCELL@@0V?$SettingT@VGameSettingCollection@@@@A+0x8",
+"?DAT_143790568@f4m_140d56cd0@@3HA": "?iNumBitsForFullySeen@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
+"?SeenData_fPosSize@f4m_140d56cd0@@3MA": "?fPosSize@SeenData@@1MB",
+"?SeenData_fPosSize@f4m_140d56e80@@3MA": "?fPosSize@SeenData@@1MB",
+"?SeenData_iTotalBitCount@f4m_140d56cd0@@3IA": "?iTotalBitCount@SeenData@@1IA",
+"?ShiftCoordToSeenPos@SeenData@f4m_140d56e80@@SAXAEAVNiPoint3@@@Z": "?ShiftCoordToSeenPos@SeenData@@SAXAEAVNiPoint3@@@Z",
+"?UpdateSeenData@SeenData@f4m_140d56cd0@@QEAA_NAEBVNiPoint3@@0@Z": "?UpdateSeenData@SeenData@@QEAA_NAEBVNiPoint3@@0@Z"
+},
+"4": {
 "??0IntSeenData@f4m_140d57110@@QEAA@DD@Z": "??0IntSeenData@@QEAA@DD@Z",
 "??1SeenData@f4m_140d56ba0@@UEAA@XZ": "??1SeenData@@UEAA@XZ",
 "??_7IntSeenData@f4m_140d57110@@6B@": "??_7IntSeenData@@6B@",
@@ -46,21 +55,5 @@
 "BGSLoadGameBuffer_LoadDataEndian": "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
 "BGSLoadGameBuffer_LoadVariableSizedValue": "?LoadVariableSizedValue@BGSLoadGameBuffer@@QEAAIXZ",
 "SeenData_fPosSize": "?fPosSize@SeenData@@1MB"
-},
-"2": {
-"?DAT_1436e9b28@f4m_140d56cd0@@3MA": "?fSeenDataUpdateRadius@TESObjectCELL@@0V?$SettingT@VGameSettingCollection@@@@A+0x8",
-"?DAT_143790568@f4m_140d56cd0@@3HA": "?iNumBitsForFullySeen@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
-"?SeenData_fPosSize@f4m_140d56cd0@@3MA": "?fPosSize@SeenData@@1MB",
-"?SeenData_fPosSize@f4m_140d56e80@@3MA": "?fPosSize@SeenData@@1MB",
-"?SeenData_iTotalBitCount@f4m_140d56cd0@@3IA": "?iTotalBitCount@SeenData@@1IA",
-"?ShiftCoordToSeenPos@SeenData@f4m_140d56e80@@SAXAEAVNiPoint3@@@Z": "?ShiftCoordToSeenPos@SeenData@@SAXAEAVNiPoint3@@@Z",
-"?UpdateSeenData@SeenData@f4m_140d56cd0@@QEAA_NAEBVNiPoint3@@0@Z": "?UpdateSeenData@SeenData@@QEAA_NAEBVNiPoint3@@0@Z"
-},
-"3": {
-"??__EiNumBitsForFullySeen@f4m_142aa3b40@@YAXXZ": "`dynamic initializer for 'iNumBitsForFullySeen''",
-"??__FiNumBitsForFullySeen@f4m_142bdc620@@YAXXZ": "`dynamic atexit destructor for 'iNumBitsForFullySeen''",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?iNumBitsForFullySeen@f4m_142aa3b40@@3V?$SettingT@VINISettingCollection@@@@A": "?iNumBitsForFullySeen@@3V?$SettingT@VINISettingCollection@@@@A",
-"?iNumBitsForFullySeen@f4m_142bdc620@@3V?$SettingT@VINISettingCollection@@@@A": "?iNumBitsForFullySeen@@3V?$SettingT@VINISettingCollection@@@@A"
 }
 }

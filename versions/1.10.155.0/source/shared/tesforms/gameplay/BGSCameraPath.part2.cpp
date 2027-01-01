@@ -505,22 +505,6 @@ BGSCameraPath* BGSCameraPath::GetCameraPathToPlay(TESObjectREFR* apActionRef, TE
 }
 }   // namespace f4m_1404a0420
 
-// @f4 0x1429cf5d0
-// `dynamic initializer for 'bDebugCameraPathSelection''   bgscamerapath.cpp:32
-namespace f4m_1429cf5e0 {
-// src: PC_PDB_2019 0x1429cf5e0: bDebugCameraPathSelection. One definition, two functions: its dynamic initializer 0x1429cf5e0 and its atexit
-// destructor 0x142b6b4f0.
-SettingT<INISettingCollection> bDebugCameraPathSelection("bDebugCameraPathSelection:Camera", false);
-}   // namespace f4m_1429cf5e0
-
-// @f4 0x142b6b4e0
-// `dynamic atexit destructor for 'bDebugCameraPathSelection''
-namespace f4m_142b6b4f0 {
-// src: PC_PDB_2019 0x1429cf5e0: bDebugCameraPathSelection. One definition, two functions: its dynamic initializer 0x1429cf5e0 and its atexit
-// destructor 0x142b6b4f0.
-SettingT<INISettingCollection> bDebugCameraPathSelection("bDebugCameraPathSelection:Camera", false);
-}   // namespace f4m_142b6b4f0
-
 // @f4 0x142b6b520
 // `anonymous namespace'::`dynamic atexit destructor for 'sCameraPathFactory''
 namespace f4m_142b6b530 {

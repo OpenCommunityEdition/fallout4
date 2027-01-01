@@ -1,5 +1,19 @@
 {
-"1": {
+"2": {
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?BSSimpleList_Remove@f4m_140165850@@YAXPEAXAEBQEAUGROUP_REACTION@@00@Z": "?Remove@?$BSSimpleList@PEAUGROUP_REACTION@@@@QEAAXAEBQEAUGROUP_REACTION@@P6AXPEAV1@PEAX@Z2@Z",
+"?BSSimpleList_RemoveAll@ReactionList_140165600@f4m_140165600@@QEAAXPEAX0@Z": "?RemoveAll@?$BSSimpleList@PEAUGROUP_REACTION@@@@QEAAXP6AXPEAV1@PEAX@Z1@Z",
+"?DAT_1438cc980@f4m_140165600@@3DA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_140165600@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?MemoryManager_Deallocate@f4m_140165600@@YAXPEADPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?MemoryManager_UpdateInitState@f4m_140165600@@YAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?SetReaction@TESReactionForm@f4m_140165850@@QEAAXPEAVTESForm@2@H@Z": "?SetReaction@TESReactionForm@@QEAAXPEAVTESForm@@H@Z",
+"?TESReactionForm_FreeReactionList@TESReactionForm_140165600@f4m_140165600@@QEAAXXZ": "?FreeReactionList@TESReactionForm@@QEAAXXZ",
+"?etMemContextS@f4m_140165600@@3HA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
+"?etMemContextS@f4m_140165850@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
+"?op_delete@f4m_140165850@@YAXPEAX@Z": "??3@YAXPEAX@Z"
+},
+"3": {
 "??_7BaseFormComponent@f4m_1401661f0@@6B@": "??_7BaseFormComponent@@6B@",
 "??_7TESReactionForm@f4m_140165250@@6B@": "??_7TESReactionForm@@6B@",
 "??_7TESReactionForm@f4m_1401661f0@@6B@": "??_7TESReactionForm@@6B@",
@@ -110,19 +124,5 @@
 "TESForm_GetFormByNumericID": "?GetFormByNumericID@TESForm@@SAPEAV1@I@Z",
 "TESReactionForm_FreeReactionList": "?FreeReactionList@TESReactionForm@@QEAAXXZ",
 "op_delete": "??3@YAXPEAX@Z"
-},
-"2": {
-"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?BSSimpleList_Remove@f4m_140165850@@YAXPEAXAEBQEAUGROUP_REACTION@@00@Z": "?Remove@?$BSSimpleList@PEAUGROUP_REACTION@@@@QEAAXAEBQEAUGROUP_REACTION@@P6AXPEAV1@PEAX@Z2@Z",
-"?BSSimpleList_RemoveAll@ReactionList_140165600@f4m_140165600@@QEAAXPEAX0@Z": "?RemoveAll@?$BSSimpleList@PEAUGROUP_REACTION@@@@QEAAXP6AXPEAV1@PEAX@Z1@Z",
-"?DAT_1438cc980@f4m_140165600@@3DA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_140165600@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_Deallocate@f4m_140165600@@YAXPEADPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_UpdateInitState@f4m_140165600@@YAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?SetReaction@TESReactionForm@f4m_140165850@@QEAAXPEAVTESForm@2@H@Z": "?SetReaction@TESReactionForm@@QEAAXPEAVTESForm@@H@Z",
-"?TESReactionForm_FreeReactionList@TESReactionForm_140165600@f4m_140165600@@QEAAXXZ": "?FreeReactionList@TESReactionForm@@QEAAXXZ",
-"?etMemContextS@f4m_140165600@@3HA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?etMemContextS@f4m_140165850@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?op_delete@f4m_140165850@@YAXPEAX@Z": "??3@YAXPEAX@Z"
 }
 }

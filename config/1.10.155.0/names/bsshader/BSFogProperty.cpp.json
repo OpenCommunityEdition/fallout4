@@ -1,13 +1,11 @@
 {
-"1": {
+"2": {
 "??_7BSFogProperty@f4m_14289a7f0@@6B@": "??_7BSFogProperty@@6B@",
 "?BSFogProperty_CreateClone@Owner_14289a650@f4m_14289a650@@QEAAPEAUNode_14289a650@2@PEAX@Z": "?CreateClone@BSFogProperty@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
 "?BSFogProperty_GetFog@f4m_14289a7e0@@YA_NXZ": "?GetFog@BSFogProperty@@QEBA_NXZ",
-"?BSFogProperty_GetRTTI@f4m_14289a850@@YAPEBVNiRTTI@1@PEBVBSFogProperty@1@@Z": "?GetRTTI@BSFogProperty@@UEBAPEBVNiRTTI@@XZ",
 "?BSFogProperty_SetDepth@f4m_14289a7b0@@YAXPEAUObject@1@M@Z": "?SetDepth@BSFogProperty@@QEAAXM@Z",
 "?BSFogProperty_ctor@f4m_14289a650@@YAPEAUNode_14289a650@1@PEAU21@@Z": "??0BSFogProperty@@QEAA@XZ",
 "?BSFogProperty_ctor@f4m_14289a6f0@@YAPEAXPEAUObject@1@@Z": "??0BSFogProperty@@QEAA@XZ",
-"?BSFogProperty_ms_RTTI@f4m_14289a850@@3VNiRTTI@1@B": "?ms_RTTI@BSFogProperty@@2VNiRTTI@@B",
 "?BSFogProperty_ms_RTTI@f4m_142b4f500@@3UTypeRegistration@1@A": "?ms_RTTI@BSFogProperty@@2VNiRTTI@@B",
 "?BSFogProperty_scalar_deleting_destructor@BSFogProperty@f4m_14289a7f0@@QEAAPEAXI@Z": "??_EBSFogProperty@@UEAAPEAXI@Z",
 "?DAT_14309a8c8@f4m_14289a6f0@@3PAEA": "??_7BSFogProperty@@6B@",

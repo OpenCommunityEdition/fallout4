@@ -1,5 +1,26 @@
 {
-"1": {
+"2": {
+"??0Handle@@QEAA@PEAUSource@@@Z": "??0AsyncOperationProxy@bnet@@QEAA@PEAV?$Observable@VAsyncOperation@_impl@bnet@@W4BNetError@3@@_impl@1@@Z",
+"??0JobPtr@impl_UniquePtrFactory_Create@@QEAA@PEAVListLegalDocumentsFlow@bnet@@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
+"??0ListLegalDocumentsFlow@bnet@@QEAA@PEAXH_NAEBQEBXAEBUCompletion@1@@Z": "??0ListLegalDocumentsFlow@bnet@@QEAA@AEBVGlobalInfo@1@W4Country@1@_NAEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@V?$FixedVector@VLegalDocument@bnet@@$04$00V?$StdAllocator@VLegalDocument@bnet@@@_impl@2@@_impl@bnet@@@bnet@@VHttpResponseInfo@2@@1@@Z",
+"?Enqueue@JobPtr@impl_UniquePtrFactory_Create@@QEBAXAEAVJobRunner@@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
+"?bnet_Legal_ListLegalDocuments@@YA?AUHandle@@H_NAEBUCompletion@bnet@@@Z": "?ListLegalDocuments@Legal@bnet@@YA?AVAsyncOperationProxy@2@W4Country@2@_NAEBV?$Callback@V?$UniquePtr@V?$FixedVector@VLegalDocument@bnet@@$04$00V?$StdAllocator@VLegalDocument@bnet@@@_impl@2@@_impl@bnet@@@bnet@@VHttpResponseInfo@2@@2@@Z",
+"?bnet_g_bnet@@3PEAUBNetClient@@EA": "?g_bnet@bnet@@3PEAVInternalBNet@1@EA",
+"?dtor$0@?0??bnet_Legal_ListLegalDocuments@@YA?AUHandle@@H_NAEBUCompletion@bnet@@@Z@4HA": "?ListLegalDocuments@Legal@bnet@@YA?AVAsyncOperationProxy@2@W4Country@2@_NAEBV?$Callback@V?$UniquePtr@V?$FixedVector@VLegalDocument@bnet@@$04$00V?$StdAllocator@VLegalDocument@bnet@@@_impl@2@@_impl@bnet@@@bnet@@VHttpResponseInfo@2@@2@@Z",
+"?impl_Memory_s_allocator@@3P6APEAX_K@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A"
+},
+"3": {
+"??0Handle@@QEAA@PEAUSource@@@Z": "??0AsyncOperationProxy@bnet@@QEAA@PEAV?$Observable@VAsyncOperation@_impl@bnet@@W4BNetError@3@@_impl@1@@Z",
+"??0JobPtr@impl_UniquePtrFactory_Create@@QEAA@PEAVListLegalDocumentsFlow@bnet_ListLegalDocumentsFlow_ctor@@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
+"??0ListLegalDocumentsFlow@bnet_ListLegalDocumentsFlow_ctor@@QEAA@PEBXIPEBDI_NAEBQEAXPEAX@Z": "??0ListLegalDocumentsFlow@bnet@@QEAA@AEBVGlobalInfo@1@W4Language@1@AEBVDocumentFormat@Legal@1@W4Country@1@_NAEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@V?$FixedVector@VLegalDocument@bnet@@$04$00V?$StdAllocator@VLegalDocument@bnet@@@_impl@2@@_impl@bnet@@@bnet@@VHttpResponseInfo@2@@1@@Z",
+"??2ListLegalDocumentsFlow@bnet_ListLegalDocumentsFlow_ctor@@SAPEAX_KPEAX@Z": "??0ListLegalDocumentsFlow@bnet@@QEAA@AEBVGlobalInfo@1@W4Language@1@AEBVDocumentFormat@Legal@1@W4Country@1@_NAEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@V?$FixedVector@VLegalDocument@bnet@@$04$00V?$StdAllocator@VLegalDocument@bnet@@@_impl@2@@_impl@bnet@@@bnet@@VHttpResponseInfo@2@@1@@Z",
+"?Enqueue@JobPtr@impl_UniquePtrFactory_Create@@QEBAXAEAVJobRunner@@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
+"?bnet_Legal_ListLegalDocuments@@YA?AUHandle@@IPEBDI_NPEAX@Z": "?ListLegalDocuments@Legal@bnet@@YA?AVAsyncOperationProxy@2@W4Language@2@AEBVDocumentFormat@12@W4Country@2@_NAEBV?$Callback@V?$UniquePtr@V?$FixedVector@VLegalDocument@bnet@@$04$00V?$StdAllocator@VLegalDocument@bnet@@@_impl@2@@_impl@bnet@@@bnet@@VHttpResponseInfo@2@@2@@Z",
+"?bnet_g_bnet@@3PEAUBNetClient@@EA": "?g_bnet@bnet@@3PEAVInternalBNet@1@EA",
+"?dtor$0@?0??bnet_Legal_ListLegalDocuments@@YA?AUHandle@@IPEBDI_NPEAX@Z@4HA": "?ListLegalDocuments@Legal@bnet@@YA?AVAsyncOperationProxy@2@W4Language@2@AEBVDocumentFormat@12@W4Country@2@_NAEBV?$Callback@V?$UniquePtr@V?$FixedVector@VLegalDocument@bnet@@$04$00V?$StdAllocator@VLegalDocument@bnet@@@_impl@2@@_impl@bnet@@@bnet@@VHttpResponseInfo@2@@2@@Z",
+"?impl_Memory_s_allocator@@3P6APEAX_K@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A"
+},
+"4": {
 "??0FlowOwner_impl_UniquePtrFactory_Create_2@f4m_1426010d0@@QEAA@PEAURequestFlow_FUN_14264e830@1@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
 "??0FlowOwner_impl_UniquePtrFactory_Create_2@f4m_1426011d0@@QEAA@PEAURequestFlow_FUN_14264ea90@1@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
 "??0Handle@f4m_142600ef0@@QEAA@PEAUSource@1@@Z": "??0AsyncOperationProxy@bnet@@QEAA@PEAV?$Observable@VAsyncOperation@_impl@bnet@@W4BNetError@3@@_impl@1@@Z",
@@ -70,26 +91,5 @@
 "?impl_UniquePtrFactory_Create_2@f4m_142600ef0@@YA?AUPendingRequest@1@PEAVRequest_bnet_ListLegalDocumentsFlow_ctor@1@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
 "?impl_UniquePtrFactory_Create_2@f4m_142600fe0@@YA?AUPendingRequest@1@PEAVRequest_FUN_14264e5f0@1@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
 "impl_Memory_s_allocator": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A"
-},
-"2": {
-"??0Handle@@QEAA@PEAUSource@@@Z": "??0AsyncOperationProxy@bnet@@QEAA@PEAV?$Observable@VAsyncOperation@_impl@bnet@@W4BNetError@3@@_impl@1@@Z",
-"??0JobPtr@impl_UniquePtrFactory_Create@@QEAA@PEAVListLegalDocumentsFlow@bnet@@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
-"??0ListLegalDocumentsFlow@bnet@@QEAA@PEAXH_NAEBQEBXAEBUCompletion@1@@Z": "??0ListLegalDocumentsFlow@bnet@@QEAA@AEBVGlobalInfo@1@W4Country@1@_NAEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@V?$FixedVector@VLegalDocument@bnet@@$04$00V?$StdAllocator@VLegalDocument@bnet@@@_impl@2@@_impl@bnet@@@bnet@@VHttpResponseInfo@2@@1@@Z",
-"?Enqueue@JobPtr@impl_UniquePtrFactory_Create@@QEBAXAEAVJobRunner@@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
-"?bnet_Legal_ListLegalDocuments@@YA?AUHandle@@H_NAEBUCompletion@bnet@@@Z": "?ListLegalDocuments@Legal@bnet@@YA?AVAsyncOperationProxy@2@W4Country@2@_NAEBV?$Callback@V?$UniquePtr@V?$FixedVector@VLegalDocument@bnet@@$04$00V?$StdAllocator@VLegalDocument@bnet@@@_impl@2@@_impl@bnet@@@bnet@@VHttpResponseInfo@2@@2@@Z",
-"?bnet_g_bnet@@3PEAUBNetClient@@EA": "?g_bnet@bnet@@3PEAVInternalBNet@1@EA",
-"?dtor$0@?0??bnet_Legal_ListLegalDocuments@@YA?AUHandle@@H_NAEBUCompletion@bnet@@@Z@4HA": "?ListLegalDocuments@Legal@bnet@@YA?AVAsyncOperationProxy@2@W4Country@2@_NAEBV?$Callback@V?$UniquePtr@V?$FixedVector@VLegalDocument@bnet@@$04$00V?$StdAllocator@VLegalDocument@bnet@@@_impl@2@@_impl@bnet@@@bnet@@VHttpResponseInfo@2@@2@@Z",
-"?impl_Memory_s_allocator@@3P6APEAX_K@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A"
-},
-"3": {
-"??0Handle@@QEAA@PEAUSource@@@Z": "??0AsyncOperationProxy@bnet@@QEAA@PEAV?$Observable@VAsyncOperation@_impl@bnet@@W4BNetError@3@@_impl@1@@Z",
-"??0JobPtr@impl_UniquePtrFactory_Create@@QEAA@PEAVListLegalDocumentsFlow@bnet_ListLegalDocumentsFlow_ctor@@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
-"??0ListLegalDocumentsFlow@bnet_ListLegalDocumentsFlow_ctor@@QEAA@PEBXIPEBDI_NAEBQEAXPEAX@Z": "??0ListLegalDocumentsFlow@bnet@@QEAA@AEBVGlobalInfo@1@W4Language@1@AEBVDocumentFormat@Legal@1@W4Country@1@_NAEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@V?$FixedVector@VLegalDocument@bnet@@$04$00V?$StdAllocator@VLegalDocument@bnet@@@_impl@2@@_impl@bnet@@@bnet@@VHttpResponseInfo@2@@1@@Z",
-"??2ListLegalDocumentsFlow@bnet_ListLegalDocumentsFlow_ctor@@SAPEAX_KPEAX@Z": "??0ListLegalDocumentsFlow@bnet@@QEAA@AEBVGlobalInfo@1@W4Language@1@AEBVDocumentFormat@Legal@1@W4Country@1@_NAEBVOnOperationCompleted@1@AEBV?$Callback@V?$UniquePtr@V?$FixedVector@VLegalDocument@bnet@@$04$00V?$StdAllocator@VLegalDocument@bnet@@@_impl@2@@_impl@bnet@@@bnet@@VHttpResponseInfo@2@@1@@Z",
-"?Enqueue@JobPtr@impl_UniquePtrFactory_Create@@QEBAXAEAVJobRunner@@@Z": "??$Create@VJob@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VJob@bnet@@@2@PEAVJob@2@@Z",
-"?bnet_Legal_ListLegalDocuments@@YA?AUHandle@@IPEBDI_NPEAX@Z": "?ListLegalDocuments@Legal@bnet@@YA?AVAsyncOperationProxy@2@W4Language@2@AEBVDocumentFormat@12@W4Country@2@_NAEBV?$Callback@V?$UniquePtr@V?$FixedVector@VLegalDocument@bnet@@$04$00V?$StdAllocator@VLegalDocument@bnet@@@_impl@2@@_impl@bnet@@@bnet@@VHttpResponseInfo@2@@2@@Z",
-"?bnet_g_bnet@@3PEAUBNetClient@@EA": "?g_bnet@bnet@@3PEAVInternalBNet@1@EA",
-"?dtor$0@?0??bnet_Legal_ListLegalDocuments@@YA?AUHandle@@IPEBDI_NPEAX@Z@4HA": "?ListLegalDocuments@Legal@bnet@@YA?AVAsyncOperationProxy@2@W4Language@2@AEBVDocumentFormat@12@W4Country@2@_NAEBV?$Callback@V?$UniquePtr@V?$FixedVector@VLegalDocument@bnet@@$04$00V?$StdAllocator@VLegalDocument@bnet@@@_impl@2@@_impl@bnet@@@bnet@@VHttpResponseInfo@2@@2@@Z",
-"?impl_Memory_s_allocator@@3P6APEAX_K@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A"
 }
 }

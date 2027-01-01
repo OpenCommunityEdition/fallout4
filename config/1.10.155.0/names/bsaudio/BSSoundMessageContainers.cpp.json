@@ -1,5 +1,10 @@
 {
-"1": {
+"2": {
+"?Add@NiObjectGarbage@f4m_141aee6c0@@SA_NAEBV?$NiPointer@VNiRefObject@@@2@@Z": "?Add@NiObjectGarbage@@SA_NAEBV?$NiPointer@VNiRefObject@@@@@Z",
+"?Clear@SoundMessageList@f4m_141aee6c0@@QEAAXXZ": "?Clear@SoundMessageList@@QEAAXXZ",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z"
+},
+"3": {
 "?Allocate@MemoryManager@f4m_141aee890@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?BSSoundMessage_dtor@f4m_141aee7d0@@YAXPEAX@Z": "??1BSSoundMessage@@QEAA@XZ",
 "?BSSoundMessage_dtor@f4m_141aeea60@@YAXPEAXH@Z": "??1BSSoundMessage@@QEAA@XZ",
@@ -33,10 +38,5 @@
 "?UpdateInitState@MemoryManager@f4m_141aee890@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA"
-},
-"2": {
-"?Add@NiObjectGarbage@f4m_141aee6c0@@SA_NAEBV?$NiPointer@VNiRefObject@@@2@@Z": "?Add@NiObjectGarbage@@SA_NAEBV?$NiPointer@VNiRefObject@@@@@Z",
-"?Clear@SoundMessageList@f4m_141aee6c0@@QEAAXXZ": "?Clear@SoundMessageList@@QEAAXXZ",
-"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z"
 }
 }

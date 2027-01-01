@@ -1,5 +1,14 @@
 {
-"1": {
+"2": {
+"?init_ISQRT_ADDITIVE_CONSTANT@f4m_142af1ed0@@YAXXZ": "`dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''",
+"?init_ISQRT_FACTOR@f4m_142af1ef0@@YAXXZ": "`dynamic initializer for 'ISQRT_FACTOR''",
+"DAT_142c5d278": "__real@bf000000",
+"DAT_142d055b0": "__real@3f758559",
+"DAT_142d055b4": "__real@3f800a31",
+"ISQRT_ADDITIVE_CONSTANT_f": "ISQRT_ADDITIVE_CONSTANT",
+"ISQRT_FACTOR_f": "ISQRT_FACTOR"
+},
+"3": {
 "?BSFrustumFOVController_CreateObject@f4m_141c4ab00@@YAXXZ": "?CreateObject@BSFrustumFOVController@@SAPEAVNiObject@@XZ",
 "?BSFrustumFOVController_GetTargetFloatValue@f4m_141c4aac0@@YAXPEAUBSFrustumFOVController@1@PEAM@Z": "?GetTargetFloatValue@BSFrustumFOVController@@MEAAXAEAM@Z",
 "?BSFrustumFOVController_InterpTargetIsCorrectType@f4m_141c4aa70@@YA_NPEAXPEAUObj141c4aa70@1@@Z": "?InterpTargetIsCorrectType@BSFrustumFOVController@@MEBA_NPEAVNiObjectNET@@@Z",
@@ -47,14 +56,5 @@
 "NiFloatInterpController_CopyMembers": "?CopyMembers@NiFloatInterpController@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "NiFloatInterpController_ctor": "??0NiFloatInterpController@@IEAA@XZ",
 "etMemContextS": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
-"2": {
-"?init_ISQRT_ADDITIVE_CONSTANT@f4m_142af1ed0@@YAXXZ": "`dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''",
-"?init_ISQRT_FACTOR@f4m_142af1ef0@@YAXXZ": "`dynamic initializer for 'ISQRT_FACTOR''",
-"DAT_142c5d278": "__real@bf000000",
-"DAT_142d055b0": "__real@3f758559",
-"DAT_142d055b4": "__real@3f800a31",
-"ISQRT_ADDITIVE_CONSTANT_f": "ISQRT_ADDITIVE_CONSTANT",
-"ISQRT_FACTOR_f": "ISQRT_FACTOR"
 }
 }

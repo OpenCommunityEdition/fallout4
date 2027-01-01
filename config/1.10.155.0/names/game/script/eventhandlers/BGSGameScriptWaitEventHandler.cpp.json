@@ -1,5 +1,113 @@
 {
-"1": {
+"2": {
+"?Allocate@ScrapHeap@f4m_14147fa60@@QEAAPEAX_K0@Z": "?Allocate@ScrapHeap@@QEAAPEAX_K0@Z",
+"?Allocate@ScrapHeap@f4m_14147fb50@@QEAAPEAX_K0@Z": "?Allocate@ScrapHeap@@QEAAPEAX_K0@Z",
+"?Broadcast@BroadcastEventManager@Internal@GameScript@f4m_14147fa60@@QEBAXAEAVIVirtualMachine@BSScript@4@AEBVBSFixedString@4@AEBV?$BSTThreadScrapFunction@$$A6A_NAEAV?$BSScrapArray@VVariable@BSScript@f4m_14147fa60@@@f4m_14147fa60@@@Z@4@AEBV?$BSTSmartPointer@VIStackCallbackFunctor@BSScript@f4m_14147fa60@@UBSTSmartPointerIntrusiveRefCount@3@@4@@Z": "?Broadcast@BroadcastEventManager@Internal@GameScript@@QEBAXAEAVIVirtualMachine@BSScript@@AEBVBSFixedString@@AEBV?$BSTThreadScrapFunction@$$A6A_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z@@AEBV?$BSTSmartPointer@VIStackCallbackFunctor@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+"?Broadcast@BroadcastEventManager@Internal@GameScript@f4m_14147fb50@@QEBAXAEAVIVirtualMachine@BSScript@4@AEBVBSFixedString@4@AEBV?$BSTThreadScrapFunction@$$A6A_NAEAV?$BSScrapArray@VVariable@BSScript@f4m_14147fb50@@@f4m_14147fb50@@@Z@4@AEBV?$BSTSmartPointer@VIStackCallbackFunctor@BSScript@f4m_14147fb50@@UBSTSmartPointerIntrusiveRefCount@3@@4@@Z": "?Broadcast@BroadcastEventManager@Internal@GameScript@@QEBAXAEAVIVirtualMachine@BSScript@@AEBVBSFixedString@@AEBV?$BSTThreadScrapFunction@$$A6A_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z@@AEBV?$BSTSmartPointer@VIStackCallbackFunctor@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+"?Cleanup@Variable@BSScript@f4m_14147fd60@@AEAAXXZ": "?Cleanup@Variable@BSScript@@AEAAXXZ",
+"?Cleanup@Variable@BSScript@f4m_14147fea0@@AEAAXXZ": "?Cleanup@Variable@BSScript@@AEAAXXZ",
+"?DAT_142db61b8@f4m_14147fa60@@3PEBXEB": "??_7?$_Func_impl@U?$_Callable_obj@V<lambda_4d6e63e22afb2d37e36510106c6a6393>@@$0A@@std@@V?$BSTThreadScrapSTLAllocator@X@@_NAEAV?$BSScrapArray@VVariable@BSScript@@@@U_Nil@2@U52@U52@U52@U52@U52@@std@@6B@",
+"?DAT_142db61f8@f4m_14147fb50@@3PEBXEB": "??_7?$_Func_impl@U?$_Callable_obj@V<lambda_4c3a9600039c37368088ffe3a15909dc>@@$0A@@std@@V?$BSTThreadScrapSTLAllocator@X@@_NAEAV?$BSScrapArray@VVariable@BSScript@@@@U_Nil@2@U52@U52@U52@U52@U52@@std@@6B@",
+"?DAT_1438cc980@f4m_14147fa60@@3VMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cc980@f4m_14147fb50@@3VMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_14147fa60@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?DAT_1438cce00@f4m_14147fb50@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?GetRawType@TypeInfo@BSScript@f4m_14147fd60@@QEBA?AW4RawType@123@XZ": "?GetRawType@TypeInfo@BSScript@@QEBA?AW4RawType@12@XZ",
+"?GetRawType@TypeInfo@BSScript@f4m_14147fea0@@QEBA?AW4RawType@123@XZ": "?GetRawType@TypeInfo@BSScript@@QEBA?AW4RawType@12@XZ",
+"?GetThreadScrapHeap@MemoryManager@f4m_14147fa60@@QEAAPEAVScrapHeap@2@XZ": "?GetThreadScrapHeap@MemoryManager@@QEAAPEAVScrapHeap@@XZ",
+"?GetThreadScrapHeap@MemoryManager@f4m_14147fb50@@QEAAPEAVScrapHeap@2@XZ": "?GetThreadScrapHeap@MemoryManager@@QEAAPEAVScrapHeap@@XZ",
+"?ProcessEvent@WaitEventHandler@GameScript@f4m_14147fa60@@UEAA?AW4BSEventNotifyControl@3@AEBUTESWaitStartEvent@3@PEAV?$BSTEventSource@UTESWaitStartEvent@f4m_14147fa60@@@3@@Z": "?ProcessEvent@WaitEventHandler@GameScript@@UEAA?AW4BSEventNotifyControl@@AEBUTESWaitStartEvent@@PEAV?$BSTEventSource@UTESWaitStartEvent@@@@@Z",
+"?ProcessEvent@WaitEventHandler@GameScript@f4m_14147fb50@@UEAA?AW4BSEventNotifyControl@3@AEBUTESWaitStopEvent@3@PEAV?$BSTEventSource@UTESWaitStopEvent@f4m_14147fb50@@@3@@Z": "?ProcessEvent@WaitEventHandler@GameScript@@UEAA?AW4BSEventNotifyControl@@AEBUTESWaitStopEvent@@PEAV?$BSTEventSource@UTESWaitStopEvent@@@@@Z",
+"?SetSize@?$BSTArray@VVariable@BSScript@f4m_14147fd60@@VBSScrapArrayAllocator@@@f4m_14147fd60@@QEAA_NI@Z": "?SetSize@?$BSTArray@VVariable@BSScript@@VBSScrapArrayAllocator@@@@QEAA_NI@Z",
+"?SetSize@?$BSTArray@VVariable@BSScript@f4m_14147fea0@@VBSScrapArrayAllocator@3@@f4m_14147fea0@@QEAA_NI@Z": "?SetSize@?$BSTArray@VVariable@BSScript@@VBSScrapArrayAllocator@@@@QEAA_NI@Z",
+"?UpdateInitState@MemoryManager@f4m_14147fa60@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?UpdateInitState@MemoryManager@f4m_14147fb50@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?lambda_4c3a9600_op_call@WaitEventPackLambda_14147fea0@f4m_14147fea0@@QEBA_NAEAV?$BSTArray@VVariable@BSScript@f4m_14147fea0@@VBSScrapArrayAllocator@3@@2@@Z": "<lambda_4c3a9600039c37368088ffe3a15909dc>::operator()",
+"?lambda_4d6e63e2_op_call@WaitEventArgsFunctor@f4m_14147fd60@@QEBA_NAEAV?$BSTArray@VVariable@BSScript@f4m_14147fd60@@VBSScrapArrayAllocator@@@2@@Z": "<lambda_4d6e63e22afb2d37e36510106c6a6393>::operator()",
+"?sOnPlayerWaitStartEventC@f4m_14147fa60@@3VBSFixedString@1@A": "sOnPlayerWaitStartEventC",
+"?sOnPlayerWaitStopEventC@f4m_14147fb50@@3VBSFixedString@1@A": "sOnPlayerWaitStopEventC"
+},
+"3": {
+"?BSTThreadScrapFunction_ctor@@YAPEAXPEADPEBULambda@@@Z": "??$?0V<lambda_4c3a9600039c37368088ffe3a15909dc>@@@?$BSTThreadScrapFunction@$$A6A_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z@@QEAA@$$QEAV<lambda_4c3a9600039c37368088ffe3a15909dc>@@@Z",
+"?DAT_142db61f8@@3PAPEAXA": "??_7?$_Func_impl@U?$_Callable_obj@V<lambda_4c3a9600039c37368088ffe3a15909dc>@@$0A@@std@@V?$BSTThreadScrapSTLAllocator@X@@_NAEAV?$BSScrapArray@VVariable@BSScript@@@@U_Nil@2@U52@U52@U52@U52@U52@@std@@6B@",
+"?DAT_1438cc980@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?MemoryManager_UpdateInitState@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?ScrapHeap_Allocate@@YAPEAXPEAVScrapHeap@@II@Z": "?Allocate@ScrapHeap@@QEAAPEAX_K0@Z"
+},
+"4": {
+"?DAT_142db61f8@@3PAPEAXA": "??_7?$_Func_impl@U?$_Callable_obj@V<lambda_4c3a9600039c37368088ffe3a15909dc>@@$0A@@std@@V?$BSTThreadScrapSTLAllocator@X@@_NAEAV?$BSScrapArray@VVariable@BSScript@@@@U_Nil@2@U52@U52@U52@U52@U52@@std@@6B@",
+"?DAT_1438cc980@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?MemoryManager_UpdateInitState@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?ScrapHeap_Allocate@@YAPEAXPEAVScrapHeap@@II@Z": "?Allocate@ScrapHeap@@QEAAPEAX_K0@Z",
+"?std_function_ctor@@YAPEAXPEADPEAX1PEBULambda@@@Z": "??$?0V<lambda_4c3a9600039c37368088ffe3a15909dc>@@V?$BSTThreadScrapSTLAllocator@X@@@?$function@$$A6A_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z@std@@QEAA@Uallocator_arg_t@1@AEBV?$BSTThreadScrapSTLAllocator@X@@V<lambda_4c3a9600039c37368088ffe3a15909dc>@@@Z"
+},
+"5": {
+"?BSTThreadScrapFunction_ctor@@YAPEAXPEADPEBULambda@@@Z": "??$?0V<lambda_4d6e63e22afb2d37e36510106c6a6393>@@@?$BSTThreadScrapFunction@$$A6A_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z@@QEAA@$$QEAV<lambda_4d6e63e22afb2d37e36510106c6a6393>@@@Z",
+"?DAT_142db61b8@@3PAPEAXA": "??_7?$_Func_impl@U?$_Callable_obj@V<lambda_4d6e63e22afb2d37e36510106c6a6393>@@$0A@@std@@V?$BSTThreadScrapSTLAllocator@X@@_NAEAV?$BSScrapArray@VVariable@BSScript@@@@U_Nil@2@U52@U52@U52@U52@U52@@std@@6B@",
+"?DAT_1438cc980@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?MemoryManager_UpdateInitState@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?ScrapHeap_Allocate@@YAPEAXPEAVScrapHeap@@II@Z": "?Allocate@ScrapHeap@@QEAAPEAX_K0@Z"
+},
+"6": {
+"?DAT_142db61b8@@3PAPEAXA": "??_7?$_Func_impl@U?$_Callable_obj@V<lambda_4d6e63e22afb2d37e36510106c6a6393>@@$0A@@std@@V?$BSTThreadScrapSTLAllocator@X@@_NAEAV?$BSScrapArray@VVariable@BSScript@@@@U_Nil@2@U52@U52@U52@U52@U52@@std@@6B@",
+"?DAT_1438cc980@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?MemoryManager_UpdateInitState@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?ScrapHeap_Allocate@@YAPEAXPEAVScrapHeap@@II@Z": "?Allocate@ScrapHeap@@QEAAPEAX_K0@Z",
+"?std_function_ctor@@YAPEAXPEADPEAX1PEBULambda@@@Z": "??$?0V<lambda_4d6e63e22afb2d37e36510106c6a6393>@@V?$BSTThreadScrapSTLAllocator@X@@@?$function@$$A6A_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z@std@@QEAA@Uallocator_arg_t@1@AEBV?$BSTThreadScrapSTLAllocator@X@@V<lambda_4d6e63e22afb2d37e36510106c6a6393>@@@Z"
+},
+"7": {
+"?BSCore_CreateThreadScrapFunction@@YAPEAXPEADPEBULambda@@@Z": "??$CreateThreadScrapFunction@$$A6A_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@ZV<lambda_4c3a9600039c37368088ffe3a15909dc>@@@BSCore@@YA?AV?$function@$$A6A_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z@std@@$$QEAV<lambda_4c3a9600039c37368088ffe3a15909dc>@@@Z",
+"?DAT_142db61f8@@3PAPEAXA": "??_7?$_Func_impl@U?$_Callable_obj@V<lambda_4c3a9600039c37368088ffe3a15909dc>@@$0A@@std@@V?$BSTThreadScrapSTLAllocator@X@@_NAEAV?$BSScrapArray@VVariable@BSScript@@@@U_Nil@2@U52@U52@U52@U52@U52@@std@@6B@",
+"?DAT_1438cc980@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?MemoryManager_UpdateInitState@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?ScrapHeap_Allocate@@YAPEAXPEAVScrapHeap@@II@Z": "?Allocate@ScrapHeap@@QEAAPEAX_K0@Z"
+},
+"8": {
+"?BSCore_CreateThreadScrapFunction@@YAPEAXPEADPEBULambda@@@Z": "??$CreateThreadScrapFunction@$$A6A_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@ZV<lambda_4d6e63e22afb2d37e36510106c6a6393>@@@BSCore@@YA?AV?$function@$$A6A_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z@std@@$$QEAV<lambda_4d6e63e22afb2d37e36510106c6a6393>@@@Z",
+"?DAT_142db61b8@@3PAPEAXA": "??_7?$_Func_impl@U?$_Callable_obj@V<lambda_4d6e63e22afb2d37e36510106c6a6393>@@$0A@@std@@V?$BSTThreadScrapSTLAllocator@X@@_NAEAV?$BSScrapArray@VVariable@BSScript@@@@U_Nil@2@U52@U52@U52@U52@U52@@std@@6B@",
+"?DAT_1438cc980@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?MemoryManager_UpdateInitState@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?ScrapHeap_Allocate@@YAPEAXPEAVScrapHeap@@II@Z": "?Allocate@ScrapHeap@@QEAAPEAX_K0@Z"
+},
+"9": {
+"?DAT_142db61f8@@3PAPEAXA": "??_7?$_Func_impl@U?$_Callable_obj@V<lambda_4c3a9600039c37368088ffe3a15909dc>@@$0A@@std@@V?$BSTThreadScrapSTLAllocator@X@@_NAEAV?$BSScrapArray@VVariable@BSScript@@@@U_Nil@2@U52@U52@U52@U52@U52@@std@@6B@",
+"?DAT_1438cc980@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?MemoryManager_UpdateInitState@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?ScrapHeap_Allocate@@YAPEAXPEAVScrapHeap@@II@Z": "?Allocate@ScrapHeap@@QEAAPEAX_K0@Z",
+"?std_Func_class_Do_alloc@@YAXPEADPEBULambda@@@Z": "??$_Do_alloc@V?$_Func_impl@U?$_Callable_obj@V<lambda_4c3a9600039c37368088ffe3a15909dc>@@$0A@@std@@V?$BSTThreadScrapSTLAllocator@X@@_NAEAV?$BSScrapArray@VVariable@BSScript@@@@U_Nil@2@U52@U52@U52@U52@U52@@std@@AEAV<lambda_4c3a9600039c37368088ffe3a15909dc>@@V?$BSTThreadScrapSTLAllocator@X@@@?$_Func_class@_NAEAV?$BSScrapArray@VVariable@BSScript@@@@U_Nil@std@@U23@U23@U23@U23@U23@@std@@AEAAXAEAV<lambda_4c3a9600039c37368088ffe3a15909dc>@@V?$BSTThreadScrapSTLAllocator@X@@@Z"
+},
+"10": {
+"?DAT_142db61b8@@3PAPEAXA": "??_7?$_Func_impl@U?$_Callable_obj@V<lambda_4d6e63e22afb2d37e36510106c6a6393>@@$0A@@std@@V?$BSTThreadScrapSTLAllocator@X@@_NAEAV?$BSScrapArray@VVariable@BSScript@@@@U_Nil@2@U52@U52@U52@U52@U52@@std@@6B@",
+"?DAT_1438cc980@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?MemoryManager_UpdateInitState@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?ScrapHeap_Allocate@@YAPEAXPEAVScrapHeap@@II@Z": "?Allocate@ScrapHeap@@QEAAPEAX_K0@Z",
+"?std_Func_class_Do_alloc@@YAXPEADPEBULambda@@@Z": "??$_Do_alloc@V?$_Func_impl@U?$_Callable_obj@V<lambda_4d6e63e22afb2d37e36510106c6a6393>@@$0A@@std@@V?$BSTThreadScrapSTLAllocator@X@@_NAEAV?$BSScrapArray@VVariable@BSScript@@@@U_Nil@2@U52@U52@U52@U52@U52@@std@@AEAV<lambda_4d6e63e22afb2d37e36510106c6a6393>@@V?$BSTThreadScrapSTLAllocator@X@@@?$_Func_class@_NAEAV?$BSScrapArray@VVariable@BSScript@@@@U_Nil@std@@U23@U23@U23@U23@U23@@std@@AEAAXAEAV<lambda_4d6e63e22afb2d37e36510106c6a6393>@@V?$BSTThreadScrapSTLAllocator@X@@@Z"
+},
+"11": {
+"?DAT_142db61f8@@3PAPEAXA": "??_7?$_Func_impl@U?$_Callable_obj@V<lambda_4c3a9600039c37368088ffe3a15909dc>@@$0A@@std@@V?$BSTThreadScrapSTLAllocator@X@@_NAEAV?$BSScrapArray@VVariable@BSScript@@@@U_Nil@2@U52@U52@U52@U52@U52@@std@@6B@",
+"?DAT_1438cc980@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?MemoryManager_UpdateInitState@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?ScrapHeap_Allocate@@YAPEAXPEAVScrapHeap@@II@Z": "?Allocate@ScrapHeap@@QEAAPEAX_K0@Z",
+"?std_Func_class_Reset_alloc@@YAXPEADPEBULambda@@@Z": "??$_Reset_alloc@AEAV<lambda_4c3a9600039c37368088ffe3a15909dc>@@V?$BSTThreadScrapSTLAllocator@X@@@?$_Func_class@_NAEAV?$BSScrapArray@VVariable@BSScript@@@@U_Nil@std@@U23@U23@U23@U23@U23@@std@@IEAAXAEAV<lambda_4c3a9600039c37368088ffe3a15909dc>@@V?$BSTThreadScrapSTLAllocator@X@@@Z"
+},
+"12": {
+"?DAT_142db61b8@@3PAPEAXA": "??_7?$_Func_impl@U?$_Callable_obj@V<lambda_4d6e63e22afb2d37e36510106c6a6393>@@$0A@@std@@V?$BSTThreadScrapSTLAllocator@X@@_NAEAV?$BSScrapArray@VVariable@BSScript@@@@U_Nil@2@U52@U52@U52@U52@U52@@std@@6B@",
+"?DAT_1438cc980@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?MemoryManager_UpdateInitState@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?ScrapHeap_Allocate@@YAPEAXPEAVScrapHeap@@II@Z": "?Allocate@ScrapHeap@@QEAAPEAX_K0@Z",
+"?std_Func_class_Reset_alloc@@YAXPEADPEBULambda@@@Z": "??$_Reset_alloc@AEAV<lambda_4d6e63e22afb2d37e36510106c6a6393>@@V?$BSTThreadScrapSTLAllocator@X@@@?$_Func_class@_NAEAV?$BSScrapArray@VVariable@BSScript@@@@U_Nil@std@@U23@U23@U23@U23@U23@@std@@IEAAXAEAV<lambda_4d6e63e22afb2d37e36510106c6a6393>@@V?$BSTThreadScrapSTLAllocator@X@@@Z"
+},
+"13": {
 "??0BSFixedString@f4m_141480e60@@QEAA@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
 "??4BSFixedString@f4m_14147ff60@@QEAAAEAV01@PEBD@Z": "??6BSFixedString@@QEAAAEAV0@PEBD@Z",
 "??4BSFixedString@f4m_141480e60@@QEAAAEAV01@AEBV01@@Z": "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z",
@@ -267,113 +375,5 @@
 "?vBS2HkScaleSC_f@f4m_142adf3f0@@3MA": "vBS2HkScaleSC",
 "?vHk2BSScaleSC_f@f4m_142adf420@@3MA": "vHk2BSScaleSC",
 "BSTSmartPointerPrivate_IfHelperDummy": "?IfHelperDummy@BSTSmartPointerPrivate@@YAXXZ"
-},
-"2": {
-"?Allocate@ScrapHeap@f4m_14147fa60@@QEAAPEAX_K0@Z": "?Allocate@ScrapHeap@@QEAAPEAX_K0@Z",
-"?Allocate@ScrapHeap@f4m_14147fb50@@QEAAPEAX_K0@Z": "?Allocate@ScrapHeap@@QEAAPEAX_K0@Z",
-"?Broadcast@BroadcastEventManager@Internal@GameScript@f4m_14147fa60@@QEBAXAEAVIVirtualMachine@BSScript@4@AEBVBSFixedString@4@AEBV?$BSTThreadScrapFunction@$$A6A_NAEAV?$BSScrapArray@VVariable@BSScript@f4m_14147fa60@@@f4m_14147fa60@@@Z@4@AEBV?$BSTSmartPointer@VIStackCallbackFunctor@BSScript@f4m_14147fa60@@UBSTSmartPointerIntrusiveRefCount@3@@4@@Z": "?Broadcast@BroadcastEventManager@Internal@GameScript@@QEBAXAEAVIVirtualMachine@BSScript@@AEBVBSFixedString@@AEBV?$BSTThreadScrapFunction@$$A6A_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z@@AEBV?$BSTSmartPointer@VIStackCallbackFunctor@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
-"?Broadcast@BroadcastEventManager@Internal@GameScript@f4m_14147fb50@@QEBAXAEAVIVirtualMachine@BSScript@4@AEBVBSFixedString@4@AEBV?$BSTThreadScrapFunction@$$A6A_NAEAV?$BSScrapArray@VVariable@BSScript@f4m_14147fb50@@@f4m_14147fb50@@@Z@4@AEBV?$BSTSmartPointer@VIStackCallbackFunctor@BSScript@f4m_14147fb50@@UBSTSmartPointerIntrusiveRefCount@3@@4@@Z": "?Broadcast@BroadcastEventManager@Internal@GameScript@@QEBAXAEAVIVirtualMachine@BSScript@@AEBVBSFixedString@@AEBV?$BSTThreadScrapFunction@$$A6A_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z@@AEBV?$BSTSmartPointer@VIStackCallbackFunctor@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
-"?Cleanup@Variable@BSScript@f4m_14147fd60@@AEAAXXZ": "?Cleanup@Variable@BSScript@@AEAAXXZ",
-"?Cleanup@Variable@BSScript@f4m_14147fea0@@AEAAXXZ": "?Cleanup@Variable@BSScript@@AEAAXXZ",
-"?DAT_142db61b8@f4m_14147fa60@@3PEBXEB": "??_7?$_Func_impl@U?$_Callable_obj@V<lambda_4d6e63e22afb2d37e36510106c6a6393>@@$0A@@std@@V?$BSTThreadScrapSTLAllocator@X@@_NAEAV?$BSScrapArray@VVariable@BSScript@@@@U_Nil@2@U52@U52@U52@U52@U52@@std@@6B@",
-"?DAT_142db61f8@f4m_14147fb50@@3PEBXEB": "??_7?$_Func_impl@U?$_Callable_obj@V<lambda_4c3a9600039c37368088ffe3a15909dc>@@$0A@@std@@V?$BSTThreadScrapSTLAllocator@X@@_NAEAV?$BSScrapArray@VVariable@BSScript@@@@U_Nil@2@U52@U52@U52@U52@U52@@std@@6B@",
-"?DAT_1438cc980@f4m_14147fa60@@3VMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cc980@f4m_14147fb50@@3VMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_14147fa60@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?DAT_1438cce00@f4m_14147fb50@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?GetRawType@TypeInfo@BSScript@f4m_14147fd60@@QEBA?AW4RawType@123@XZ": "?GetRawType@TypeInfo@BSScript@@QEBA?AW4RawType@12@XZ",
-"?GetRawType@TypeInfo@BSScript@f4m_14147fea0@@QEBA?AW4RawType@123@XZ": "?GetRawType@TypeInfo@BSScript@@QEBA?AW4RawType@12@XZ",
-"?GetThreadScrapHeap@MemoryManager@f4m_14147fa60@@QEAAPEAVScrapHeap@2@XZ": "?GetThreadScrapHeap@MemoryManager@@QEAAPEAVScrapHeap@@XZ",
-"?GetThreadScrapHeap@MemoryManager@f4m_14147fb50@@QEAAPEAVScrapHeap@2@XZ": "?GetThreadScrapHeap@MemoryManager@@QEAAPEAVScrapHeap@@XZ",
-"?ProcessEvent@WaitEventHandler@GameScript@f4m_14147fa60@@UEAA?AW4BSEventNotifyControl@3@AEBUTESWaitStartEvent@3@PEAV?$BSTEventSource@UTESWaitStartEvent@f4m_14147fa60@@@3@@Z": "?ProcessEvent@WaitEventHandler@GameScript@@UEAA?AW4BSEventNotifyControl@@AEBUTESWaitStartEvent@@PEAV?$BSTEventSource@UTESWaitStartEvent@@@@@Z",
-"?ProcessEvent@WaitEventHandler@GameScript@f4m_14147fb50@@UEAA?AW4BSEventNotifyControl@3@AEBUTESWaitStopEvent@3@PEAV?$BSTEventSource@UTESWaitStopEvent@f4m_14147fb50@@@3@@Z": "?ProcessEvent@WaitEventHandler@GameScript@@UEAA?AW4BSEventNotifyControl@@AEBUTESWaitStopEvent@@PEAV?$BSTEventSource@UTESWaitStopEvent@@@@@Z",
-"?SetSize@?$BSTArray@VVariable@BSScript@f4m_14147fd60@@VBSScrapArrayAllocator@@@f4m_14147fd60@@QEAA_NI@Z": "?SetSize@?$BSTArray@VVariable@BSScript@@VBSScrapArrayAllocator@@@@QEAA_NI@Z",
-"?SetSize@?$BSTArray@VVariable@BSScript@f4m_14147fea0@@VBSScrapArrayAllocator@3@@f4m_14147fea0@@QEAA_NI@Z": "?SetSize@?$BSTArray@VVariable@BSScript@@VBSScrapArrayAllocator@@@@QEAA_NI@Z",
-"?UpdateInitState@MemoryManager@f4m_14147fa60@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?UpdateInitState@MemoryManager@f4m_14147fb50@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?lambda_4c3a9600_op_call@WaitEventPackLambda_14147fea0@f4m_14147fea0@@QEBA_NAEAV?$BSTArray@VVariable@BSScript@f4m_14147fea0@@VBSScrapArrayAllocator@3@@2@@Z": "<lambda_4c3a9600039c37368088ffe3a15909dc>::operator()",
-"?lambda_4d6e63e2_op_call@WaitEventArgsFunctor@f4m_14147fd60@@QEBA_NAEAV?$BSTArray@VVariable@BSScript@f4m_14147fd60@@VBSScrapArrayAllocator@@@2@@Z": "<lambda_4d6e63e22afb2d37e36510106c6a6393>::operator()",
-"?sOnPlayerWaitStartEventC@f4m_14147fa60@@3VBSFixedString@1@A": "sOnPlayerWaitStartEventC",
-"?sOnPlayerWaitStopEventC@f4m_14147fb50@@3VBSFixedString@1@A": "sOnPlayerWaitStopEventC"
-},
-"3": {
-"?BSTThreadScrapFunction_ctor@@YAPEAXPEADPEBULambda@@@Z": "??$?0V<lambda_4c3a9600039c37368088ffe3a15909dc>@@@?$BSTThreadScrapFunction@$$A6A_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z@@QEAA@$$QEAV<lambda_4c3a9600039c37368088ffe3a15909dc>@@@Z",
-"?DAT_142db61f8@@3PAPEAXA": "??_7?$_Func_impl@U?$_Callable_obj@V<lambda_4c3a9600039c37368088ffe3a15909dc>@@$0A@@std@@V?$BSTThreadScrapSTLAllocator@X@@_NAEAV?$BSScrapArray@VVariable@BSScript@@@@U_Nil@2@U52@U52@U52@U52@U52@@std@@6B@",
-"?DAT_1438cc980@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_UpdateInitState@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?ScrapHeap_Allocate@@YAPEAXPEAVScrapHeap@@II@Z": "?Allocate@ScrapHeap@@QEAAPEAX_K0@Z"
-},
-"4": {
-"?DAT_142db61f8@@3PAPEAXA": "??_7?$_Func_impl@U?$_Callable_obj@V<lambda_4c3a9600039c37368088ffe3a15909dc>@@$0A@@std@@V?$BSTThreadScrapSTLAllocator@X@@_NAEAV?$BSScrapArray@VVariable@BSScript@@@@U_Nil@2@U52@U52@U52@U52@U52@@std@@6B@",
-"?DAT_1438cc980@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_UpdateInitState@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?ScrapHeap_Allocate@@YAPEAXPEAVScrapHeap@@II@Z": "?Allocate@ScrapHeap@@QEAAPEAX_K0@Z",
-"?std_function_ctor@@YAPEAXPEADPEAX1PEBULambda@@@Z": "??$?0V<lambda_4c3a9600039c37368088ffe3a15909dc>@@V?$BSTThreadScrapSTLAllocator@X@@@?$function@$$A6A_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z@std@@QEAA@Uallocator_arg_t@1@AEBV?$BSTThreadScrapSTLAllocator@X@@V<lambda_4c3a9600039c37368088ffe3a15909dc>@@@Z"
-},
-"5": {
-"?BSTThreadScrapFunction_ctor@@YAPEAXPEADPEBULambda@@@Z": "??$?0V<lambda_4d6e63e22afb2d37e36510106c6a6393>@@@?$BSTThreadScrapFunction@$$A6A_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z@@QEAA@$$QEAV<lambda_4d6e63e22afb2d37e36510106c6a6393>@@@Z",
-"?DAT_142db61b8@@3PAPEAXA": "??_7?$_Func_impl@U?$_Callable_obj@V<lambda_4d6e63e22afb2d37e36510106c6a6393>@@$0A@@std@@V?$BSTThreadScrapSTLAllocator@X@@_NAEAV?$BSScrapArray@VVariable@BSScript@@@@U_Nil@2@U52@U52@U52@U52@U52@@std@@6B@",
-"?DAT_1438cc980@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_UpdateInitState@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?ScrapHeap_Allocate@@YAPEAXPEAVScrapHeap@@II@Z": "?Allocate@ScrapHeap@@QEAAPEAX_K0@Z"
-},
-"6": {
-"?DAT_142db61b8@@3PAPEAXA": "??_7?$_Func_impl@U?$_Callable_obj@V<lambda_4d6e63e22afb2d37e36510106c6a6393>@@$0A@@std@@V?$BSTThreadScrapSTLAllocator@X@@_NAEAV?$BSScrapArray@VVariable@BSScript@@@@U_Nil@2@U52@U52@U52@U52@U52@@std@@6B@",
-"?DAT_1438cc980@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_UpdateInitState@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?ScrapHeap_Allocate@@YAPEAXPEAVScrapHeap@@II@Z": "?Allocate@ScrapHeap@@QEAAPEAX_K0@Z",
-"?std_function_ctor@@YAPEAXPEADPEAX1PEBULambda@@@Z": "??$?0V<lambda_4d6e63e22afb2d37e36510106c6a6393>@@V?$BSTThreadScrapSTLAllocator@X@@@?$function@$$A6A_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z@std@@QEAA@Uallocator_arg_t@1@AEBV?$BSTThreadScrapSTLAllocator@X@@V<lambda_4d6e63e22afb2d37e36510106c6a6393>@@@Z"
-},
-"7": {
-"?BSCore_CreateThreadScrapFunction@@YAPEAXPEADPEBULambda@@@Z": "??$CreateThreadScrapFunction@$$A6A_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@ZV<lambda_4c3a9600039c37368088ffe3a15909dc>@@@BSCore@@YA?AV?$function@$$A6A_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z@std@@$$QEAV<lambda_4c3a9600039c37368088ffe3a15909dc>@@@Z",
-"?DAT_142db61f8@@3PAPEAXA": "??_7?$_Func_impl@U?$_Callable_obj@V<lambda_4c3a9600039c37368088ffe3a15909dc>@@$0A@@std@@V?$BSTThreadScrapSTLAllocator@X@@_NAEAV?$BSScrapArray@VVariable@BSScript@@@@U_Nil@2@U52@U52@U52@U52@U52@@std@@6B@",
-"?DAT_1438cc980@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_UpdateInitState@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?ScrapHeap_Allocate@@YAPEAXPEAVScrapHeap@@II@Z": "?Allocate@ScrapHeap@@QEAAPEAX_K0@Z"
-},
-"8": {
-"?BSCore_CreateThreadScrapFunction@@YAPEAXPEADPEBULambda@@@Z": "??$CreateThreadScrapFunction@$$A6A_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@ZV<lambda_4d6e63e22afb2d37e36510106c6a6393>@@@BSCore@@YA?AV?$function@$$A6A_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z@std@@$$QEAV<lambda_4d6e63e22afb2d37e36510106c6a6393>@@@Z",
-"?DAT_142db61b8@@3PAPEAXA": "??_7?$_Func_impl@U?$_Callable_obj@V<lambda_4d6e63e22afb2d37e36510106c6a6393>@@$0A@@std@@V?$BSTThreadScrapSTLAllocator@X@@_NAEAV?$BSScrapArray@VVariable@BSScript@@@@U_Nil@2@U52@U52@U52@U52@U52@@std@@6B@",
-"?DAT_1438cc980@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_UpdateInitState@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?ScrapHeap_Allocate@@YAPEAXPEAVScrapHeap@@II@Z": "?Allocate@ScrapHeap@@QEAAPEAX_K0@Z"
-},
-"9": {
-"?DAT_142db61f8@@3PAPEAXA": "??_7?$_Func_impl@U?$_Callable_obj@V<lambda_4c3a9600039c37368088ffe3a15909dc>@@$0A@@std@@V?$BSTThreadScrapSTLAllocator@X@@_NAEAV?$BSScrapArray@VVariable@BSScript@@@@U_Nil@2@U52@U52@U52@U52@U52@@std@@6B@",
-"?DAT_1438cc980@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_UpdateInitState@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?ScrapHeap_Allocate@@YAPEAXPEAVScrapHeap@@II@Z": "?Allocate@ScrapHeap@@QEAAPEAX_K0@Z",
-"?std_Func_class_Do_alloc@@YAXPEADPEBULambda@@@Z": "??$_Do_alloc@V?$_Func_impl@U?$_Callable_obj@V<lambda_4c3a9600039c37368088ffe3a15909dc>@@$0A@@std@@V?$BSTThreadScrapSTLAllocator@X@@_NAEAV?$BSScrapArray@VVariable@BSScript@@@@U_Nil@2@U52@U52@U52@U52@U52@@std@@AEAV<lambda_4c3a9600039c37368088ffe3a15909dc>@@V?$BSTThreadScrapSTLAllocator@X@@@?$_Func_class@_NAEAV?$BSScrapArray@VVariable@BSScript@@@@U_Nil@std@@U23@U23@U23@U23@U23@@std@@AEAAXAEAV<lambda_4c3a9600039c37368088ffe3a15909dc>@@V?$BSTThreadScrapSTLAllocator@X@@@Z"
-},
-"10": {
-"?DAT_142db61b8@@3PAPEAXA": "??_7?$_Func_impl@U?$_Callable_obj@V<lambda_4d6e63e22afb2d37e36510106c6a6393>@@$0A@@std@@V?$BSTThreadScrapSTLAllocator@X@@_NAEAV?$BSScrapArray@VVariable@BSScript@@@@U_Nil@2@U52@U52@U52@U52@U52@@std@@6B@",
-"?DAT_1438cc980@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_UpdateInitState@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?ScrapHeap_Allocate@@YAPEAXPEAVScrapHeap@@II@Z": "?Allocate@ScrapHeap@@QEAAPEAX_K0@Z",
-"?std_Func_class_Do_alloc@@YAXPEADPEBULambda@@@Z": "??$_Do_alloc@V?$_Func_impl@U?$_Callable_obj@V<lambda_4d6e63e22afb2d37e36510106c6a6393>@@$0A@@std@@V?$BSTThreadScrapSTLAllocator@X@@_NAEAV?$BSScrapArray@VVariable@BSScript@@@@U_Nil@2@U52@U52@U52@U52@U52@@std@@AEAV<lambda_4d6e63e22afb2d37e36510106c6a6393>@@V?$BSTThreadScrapSTLAllocator@X@@@?$_Func_class@_NAEAV?$BSScrapArray@VVariable@BSScript@@@@U_Nil@std@@U23@U23@U23@U23@U23@@std@@AEAAXAEAV<lambda_4d6e63e22afb2d37e36510106c6a6393>@@V?$BSTThreadScrapSTLAllocator@X@@@Z"
-},
-"11": {
-"?DAT_142db61f8@@3PAPEAXA": "??_7?$_Func_impl@U?$_Callable_obj@V<lambda_4c3a9600039c37368088ffe3a15909dc>@@$0A@@std@@V?$BSTThreadScrapSTLAllocator@X@@_NAEAV?$BSScrapArray@VVariable@BSScript@@@@U_Nil@2@U52@U52@U52@U52@U52@@std@@6B@",
-"?DAT_1438cc980@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_UpdateInitState@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?ScrapHeap_Allocate@@YAPEAXPEAVScrapHeap@@II@Z": "?Allocate@ScrapHeap@@QEAAPEAX_K0@Z",
-"?std_Func_class_Reset_alloc@@YAXPEADPEBULambda@@@Z": "??$_Reset_alloc@AEAV<lambda_4c3a9600039c37368088ffe3a15909dc>@@V?$BSTThreadScrapSTLAllocator@X@@@?$_Func_class@_NAEAV?$BSScrapArray@VVariable@BSScript@@@@U_Nil@std@@U23@U23@U23@U23@U23@@std@@IEAAXAEAV<lambda_4c3a9600039c37368088ffe3a15909dc>@@V?$BSTThreadScrapSTLAllocator@X@@@Z"
-},
-"12": {
-"?DAT_142db61b8@@3PAPEAXA": "??_7?$_Func_impl@U?$_Callable_obj@V<lambda_4d6e63e22afb2d37e36510106c6a6393>@@$0A@@std@@V?$BSTThreadScrapSTLAllocator@X@@_NAEAV?$BSScrapArray@VVariable@BSScript@@@@U_Nil@2@U52@U52@U52@U52@U52@@std@@6B@",
-"?DAT_1438cc980@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_UpdateInitState@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?ScrapHeap_Allocate@@YAPEAXPEAVScrapHeap@@II@Z": "?Allocate@ScrapHeap@@QEAAPEAX_K0@Z",
-"?std_Func_class_Reset_alloc@@YAXPEADPEBULambda@@@Z": "??$_Reset_alloc@AEAV<lambda_4d6e63e22afb2d37e36510106c6a6393>@@V?$BSTThreadScrapSTLAllocator@X@@@?$_Func_class@_NAEAV?$BSScrapArray@VVariable@BSScript@@@@U_Nil@std@@U23@U23@U23@U23@U23@@std@@IEAAXAEAV<lambda_4d6e63e22afb2d37e36510106c6a6393>@@V?$BSTThreadScrapSTLAllocator@X@@@Z"
 }
 }

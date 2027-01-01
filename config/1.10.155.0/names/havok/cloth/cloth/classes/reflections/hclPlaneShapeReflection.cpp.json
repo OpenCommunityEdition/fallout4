@@ -1,5 +1,17 @@
 {
-"1": {
+"2": {
+"??0hclPlaneShape@f4m_141dff570@@QEAA@AEBVhkVector4f@@@Z": "??0hclPlaneShape@@QEAA@AEBVhkVector4f@@@Z",
+"??0hclPlaneShape@f4m_141dff610@@QEAA@AEBVhkVector4f@@@Z": "??0hclPlaneShape@@QEAA@AEBVhkVector4f@@@Z",
+"?hclPlaneShape_createTransformedShape@Obj_141dff570@f4m_141dff570@@QEBAPEAVhclPlaneShape@2@AEBVhkTransformf@@PEAX@Z": "?createTransformedShape@hclPlaneShape@@QEBAPEAV1@AEBVhkTransformf@@AEAUhclShapeBufferStorage@hclShape@@@Z",
+"?hclPlaneShape_createTransformedShape@Obj_141dff570@f4m_141dff610@@QEBAPEAVhclPlaneShape@2@AEBVhkTransformf@@PEAX@Z": "?createTransformedShapeVirtual@hclPlaneShape@@UEBAPEAVhclShape@@AEBVhkTransformf@@AEAUhclShapeBufferStorage@2@@Z",
+"hkVector4fComparison_maskToComparison_f": "hkVector4fComparison_maskToComparison"
+},
+"3": {
+"?getClosestPoint4@hclPlaneShape@f4m_141dff6b0@@QEBAXQEBVhkVector4f@@AEBV3@QEBGQEAV3@3AEAV3@@Z": "?getClosestPoint4@hclPlaneShape@@QEBAXQEBVhkVector4f@@AEBV2@QEBGQEAV2@3AEAV2@@Z",
+"?getClosestPoint4Virtual@hclPlaneShape@f4m_141dff870@@UEBAXQEBVhkVector4f@@AEBV3@QEBGQEAV3@3AEAV3@@Z": "?getClosestPoint4Virtual@hclPlaneShape@@UEBAXQEBVhkVector4f@@AEBV2@QEBGQEAV2@3AEAV2@@Z",
+"hkVector4fComparison_maskToComparison_f": "hkVector4fComparison_maskToComparison"
+},
+"4": {
 "??_7hclPlaneShape@f4m_141dff440@@6B@": "??_7hclPlaneShape@@6B@",
 "??_7hkBaseObject@f4m_141dff4d0@@6B@": "??_7hkBaseObject@@6B@",
 "?DAT_142c4a7c0@f4m_141dff460@@3PAPEAXA": "??_7hkBaseObject@@6B@",
@@ -22,26 +34,16 @@
 "?hclPlaneShape_ctor@f4m_141dff440@@YAPEAXPEAX@Z": "??0hclPlaneShape@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hclPlaneShape_dtor@f4m_141dff460@@YAXPEAPEAX@Z": "??1hclPlaneShape@@UEAA@XZ",
 "?hclPlaneShape_getClosestPointVirtual@f4m_141dffa90@@YAXPEAUObject@1@PEBT__m128@@PEAX2PEAM33@Z": "?getClosestPointVirtual@hclPlaneShape@@UEBAXAEBVhkVector4f@@AEBVhkSimdFloat32@@GAEAV2@2AEAV3@@Z",
-"?hclPlaneShape_op_delete@f4m_141dff480@@YAXPEAX_K@Z": "??3hclPlaneShape@@SAXPEAX_K@Z",
-"?hclPlaneShape_op_new@f4m_141dff470@@YAPEAXPEBXPEAX@Z": "??2hclPlaneShape@@SAPEAX_KPEAX@Z",
 "?hclPlaneShape_scalar_deleting_destructor@f4m_141dff4d0@@YAPEAUPhysicsObject@1@PEAU21@I@Z": "??_EhclPlaneShape@@UEAAPEAXI@Z",
 "?hclShapeClass@f4m_142b0d740@@3PAEA": "?hclShapeClass@@3VhkClass@@B",
 "?hkClass_ctor@f4m_142b0d740@@YAXPEAXPEBD0I_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141dff480@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_141dff480@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkMemoryRouter_s_memoryRouter@f4m_141dff4d0@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?init_hclPlaneShapeClass@f4m_142b0d740@@YAXXZ": "`dynamic initializer for 'hclPlaneShapeClass''",
 "?init_hclPlaneShapeTypeInfo@f4m_142b0d7b0@@YAXXZ": "`dynamic initializer for 'hclPlaneShapeTypeInfo''"
 },
-"2": {
-"??0hclPlaneShape@f4m_141dff570@@QEAA@AEBVhkVector4f@@@Z": "??0hclPlaneShape@@QEAA@AEBVhkVector4f@@@Z",
-"??0hclPlaneShape@f4m_141dff610@@QEAA@AEBVhkVector4f@@@Z": "??0hclPlaneShape@@QEAA@AEBVhkVector4f@@@Z",
-"?hclPlaneShape_createTransformedShape@Obj_141dff570@f4m_141dff570@@QEBAPEAVhclPlaneShape@2@AEBVhkTransformf@@PEAX@Z": "?createTransformedShape@hclPlaneShape@@QEBAPEAV1@AEBVhkTransformf@@AEAUhclShapeBufferStorage@hclShape@@@Z",
-"?hclPlaneShape_createTransformedShape@Obj_141dff570@f4m_141dff610@@QEBAPEAVhclPlaneShape@2@AEBVhkTransformf@@PEAX@Z": "?createTransformedShapeVirtual@hclPlaneShape@@UEBAPEAVhclShape@@AEBVhkTransformf@@AEAUhclShapeBufferStorage@2@@Z",
-"hkVector4fComparison_maskToComparison_f": "hkVector4fComparison_maskToComparison"
-},
-"3": {
-"?getClosestPoint4@hclPlaneShape@f4m_141dff6b0@@QEBAXQEBVhkVector4f@@AEBV3@QEBGQEAV3@3AEAV3@@Z": "?getClosestPoint4@hclPlaneShape@@QEBAXQEBVhkVector4f@@AEBV2@QEBGQEAV2@3AEAV2@@Z",
-"?getClosestPoint4Virtual@hclPlaneShape@f4m_141dff870@@UEBAXQEBVhkVector4f@@AEBV3@QEBGQEAV3@3AEAV3@@Z": "?getClosestPoint4Virtual@hclPlaneShape@@UEBAXQEBVhkVector4f@@AEBV2@QEBGQEAV2@3AEAV2@@Z",
-"hkVector4fComparison_maskToComparison_f": "hkVector4fComparison_maskToComparison"
+"5": {
+"?hclPlaneShape_op_delete@f4m_141dff480@@YAXPEAX_K@Z": "??3hclPlaneShape@@SAXPEAX_K@Z",
+"?hclPlaneShape_op_new@f4m_141dff470@@YAPEAXPEBXPEAX@Z": "??2hclPlaneShape@@SAPEAX_KPEAX@Z",
+"?hkMemoryRouter_s_memoryRouter@f4m_141dff480@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_141dff480@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
 }
 }

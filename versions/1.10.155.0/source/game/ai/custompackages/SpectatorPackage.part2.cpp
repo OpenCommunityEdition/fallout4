@@ -1176,19 +1176,3 @@ void BSTArray<SpectatorThreatInfo, BSTArrayHeapAllocator>::DestructItems(
         next->~SpectatorThreatInfo();
 }
 }   // namespace f4m_140f5b6a0
-
-// @f4 0x142ab2340
-// `dynamic initializer for 'bDebugSpectatorThreats''   spectatorpackage.cpp:52
-namespace f4m_142ab2350 {
-// src: PC_PDB_2019 0x142ab2350: bDebugSpectatorThreats. One definition, two functions: its dynamic initializer 0x142ab2350 and its atexit
-// destructor 0x142be6a50.
-SettingT<INISettingCollection> bDebugSpectatorThreats("bDebugSpectatorThreats:General", false);
-}   // namespace f4m_142ab2350
-
-// @f4 0x142be6a40
-// `dynamic atexit destructor for 'bDebugSpectatorThreats''
-namespace f4m_142be6a50 {
-// src: PC_PDB_2019 0x142ab2350: bDebugSpectatorThreats. One definition, two functions: its dynamic initializer 0x142ab2350 and its atexit
-// destructor 0x142be6a50.
-SettingT<INISettingCollection> bDebugSpectatorThreats("bDebugSpectatorThreats:General", false);
-}   // namespace f4m_142be6a50

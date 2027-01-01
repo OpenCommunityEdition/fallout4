@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?hclCapsuleShape_ctor@f4m_141f807e0@@YAPEAUhclCapsuleShape@1@PEAU21@PEAX1M@Z": "??0hclCapsuleShape@@QEAA@AEBVhkVector4f@@0M@Z",
 "?hkMath_quadReciprocalSquareRoot@f4m_141f807b0@@YA?AT__m128@@T2@@Z": "hkMath::quadReciprocalSquareRoot",
 "?init@hclCapsuleShape@f4m_141f80820@@IEAAXAEBVhkVector4f@@0M@Z": "?init@hclCapsuleShape@@IEAAXAEBVhkVector4f@@0M@Z",

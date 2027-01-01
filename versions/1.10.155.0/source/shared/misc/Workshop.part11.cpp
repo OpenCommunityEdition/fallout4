@@ -3,42 +3,6 @@
 #include "BSScrapArray.h"
 #include <stdint.h>
 
-// @f4 0x14023f020
-// BSTObjectArena<hknpBodyId,BSTObjectArenaScrapAlloc,32>::Add   bstobjectarena.h:185
-namespace f4m_14023f030 {
-void* BSTObjectArena_Reserve(void*, void*);
-
-int BSTObjectArena_Add(void* apArg1, void* apArg2)
-{
-    void* result = BSTObjectArena_Reserve(apArg1, apArg2);
-    if (result != 0)
-    {
-        *(int*)result = *(int*)apArg2;
-    }
-    int value = *(int*)((uint8_t*)apArg1 + 0x38);
-    value--;
-    return value;
-}
-}   // namespace f4m_14023f030
-
-// @f4 0x14023f050
-// BSTObjectArena<hknpBodyId,BSTObjectArenaScrapAlloc,32>::Add   bstobjectarena.h:176
-namespace f4m_14023f060 {
-void* BSTObjectArena_Reserve(void*, void*);
-
-int BSTObjectArena_Add_2(void* apArg1, void* apArg2)
-{
-    void* result = BSTObjectArena_Reserve(apArg1, apArg2);
-    if (result != 0)
-    {
-        *(int*)result = *(int*)apArg2;
-    }
-    int value = *(int*)((uint8_t*)apArg1 + 0x38);
-    value--;
-    return value;
-}
-}   // namespace f4m_14023f060
-
 // @f4 0x14023f080
 // PowerUtils::PowerGrid::AddEdge   workshop.cpp:2273
 namespace f4m_14023f090 {
@@ -104,34 +68,6 @@ void PowerUtils_PowerGrid_AddEdge_2(unsigned __int64 auiArg0, Arg1* apArg1, Arg2
 	}
 }
 }   // namespace f4m_14023f0e0
-
-// @f4 0x14023f440
-// BSTArray<unsigned int,BSTSmallArrayHeapAllocator<16> >::AddUninitialized   bstarray.inl:731
-namespace f4m_14023f450 {
-// The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
-// src: RTTI (class key and template argument); layout: modding community
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacity;
-    uint32_t unknown004;
-    char storage[N];
-};
-
-// src: modding community (BSTSmallArray layout)
-class Array : public BSTSmallArrayHeapAllocator<0x10>, public BSTArrayBase {
-public:
-    uint32_t BSTArray_AddUninitialized();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_AddUninitialized()
-{
-    uint32_t oldCapacity = capacity & 0x7fffffff;
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x10> > functor(this);
-    return AddUninitialized(functor, oldCapacity, 4);
-}
-}   // namespace f4m_14023f450
 
 // @f4 0x14023f480
 // BSTArray<Workshop::DeletedItemInfo *,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
@@ -304,25 +240,6 @@ uint32_t BSTEventSinkWorkshop_ItemScrappedEventPtrArray::AddUninitialized()
 }
 }   // namespace f4m_14023f690
 
-// @f4 0x14023f6c0
-// BSTArray<BSTEventSink<PickRefUpdateEvent> *,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_14023f6d0 {
-struct BSTEventSinkPickRefUpdateEvent;  // BSTEventSink<PickRefUpdateEvent>
-
-// BSTArray<BSTEventSink<PickRefUpdateEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPickRefUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkPickRefUpdateEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkPickRefUpdateEvent*));
-}
-}   // namespace f4m_14023f6d0
-
 // @f4 0x14023f700
 // BSTArray<BSTEventSink<Workshop::PlacementStatusEvent> *,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
 namespace f4m_14023f710 {
@@ -494,65 +411,6 @@ uint32_t BSTTuple3TESObjectREFRFloatUintArray::AddUninitialized()
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 24  /* sizeof(BSTTuple3<TESObjectREFR*,float,uint>) */);
 }
 }   // namespace f4m_14023f910
-
-// @f4 0x14023f940
-// BSTArray<BSTTuple<TESBoundObject *,unsigned int>,BSScrapArrayAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_14023f950 {
-struct BSTTupleTESBoundObjectUint;  // BSTTuple<TESBoundObject*,uint>
-class ScrapHeap;
-
-// BSTArray<BSTTuple<TESBoundObject*,uint>, BSScrapArrayAllocator>
-struct BSTTupleTESBoundObjectUintArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTupleTESBoundObjectUintArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSTTuple<TESBoundObject*,uint>) */);
-}
-}   // namespace f4m_14023f950
-
-// @f4 0x14023f980
-// BSTArray<BSTTuple<TESBoundObject *,unsigned int>,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_14023f990 {
-struct BSTTupleTESBoundObjectUint;  // BSTTuple<TESBoundObject*,uint>
-
-// BSTArray<BSTTuple<TESBoundObject*,uint>, BSTArrayHeapAllocator>
-struct BSTTupleTESBoundObjectUintArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTupleTESBoundObjectUintArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSTTuple<TESBoundObject*,uint>) */);
-}
-}   // namespace f4m_14023f990
-
-// @f4 0x14023f9c0
-// BSTArray<BSTTuple<TESForm *,unsigned int>,BSScrapArrayAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_14023f9d0 {
-struct BSTTupleTESFormUint;  // BSTTuple<TESForm*,uint>
-class ScrapHeap;
-
-// BSTArray<BSTTuple<TESForm*,uint>, BSScrapArrayAllocator>
-struct BSTTupleTESFormUintArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTupleTESFormUintArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSTTuple<TESForm*,uint>) */);
-}
-}   // namespace f4m_14023f9d0
 
 // @f4 0x14023fa00
 // BSTArray<PowerUtils::GridConnection,BSScrapArrayAllocator>::AddUninitialized   bstarray.inl:731
@@ -865,33 +723,3 @@ uint64_t* BuildChunkIteratorAtBoundary180(const uintptr_t* fields, uint64_t* res
     return result;
 }
 }   // namespace f4m_14023ff20
-
-// @f4 0x14023ff80
-// BSTObjectArena<hknpBodyId,BSTObjectArenaScrapAlloc,32>::Begin   bstobjectarena.h:554
-namespace f4m_14023ff90 {
-// src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BuildChunkIteratorAtBoundary80(const uintptr_t* fields, uint64_t* result) {
-    const uintptr_t end = fields[6];
-    uintptr_t current = fields[5];
-    uint64_t empty[2];
-    uint64_t occupied[2];
-    const uint64_t* selected;
-    if (end == current) {
-        const uintptr_t chunk = fields[3];
-        if (chunk && current >= chunk + 0x80) {
-            const uintptr_t next = *reinterpret_cast<const uintptr_t*>(chunk + 0x80);
-            current = next ? next : current;
-        }
-        empty[0] = current;
-        empty[1] = 0;
-        selected = empty;
-    } else {
-        occupied[1] = fields[1];
-        occupied[0] = occupied[1] ? end : 0;
-        selected = occupied;
-    }
-    result[0] = selected[0];
-    result[1] = selected[1];
-    return result;
-}
-}   // namespace f4m_14023ff90

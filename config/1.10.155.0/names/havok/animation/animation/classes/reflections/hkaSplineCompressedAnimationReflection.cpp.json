@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?DAT_142de4248@f4m_141ddf430@@3QBDB": "??_7hkaAnimation@@6B@",
 "?DAT_142e46528@f4m_141ddf3c0@@3PAPEAXA": "??_7hkaSplineCompressedAnimation@@6B@",
 "?DAT_142e46528@f4m_141ddf3f0@@3PAEA": "??_7hkaSplineCompressedAnimation@@6B@",
@@ -21,13 +21,9 @@
 "?finishLoadedObjecthkaSplineCompressedAnimation_f@f4m_142af94c0@@YAXPEAX@Z": "finishLoadedObjecthkaSplineCompressedAnimation",
 "?getVtablehkaSplineCompressedAnimation_f@f4m_141ddf3f0@@YAPEAXXZ": "getVtablehkaSplineCompressedAnimation",
 "?getVtablehkaSplineCompressedAnimation_f@f4m_142af94c0@@YAPEAXXZ": "getVtablehkaSplineCompressedAnimation",
-"?hkArrayBase_ctor@ObjectView@f4m_141ddf410@@QEAAPEAU12@XZ": "??0?$hkArrayBase@VhkaAnnotationTrack@@@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hkArray_ctor@f4m_141ddf400@@YAPEAXPEAX@Z": "??0?$hkArray@VhkaAnnotationTrack@@UhkContainerHeapAllocator@@@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hkClass_ctor@f4m_142af9380@@YAXPEAXPEBDHI_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkClass_ctor@f4m_142af93e0@@YAXPEAXPEBD0H_KI2I0I22II@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkClass_ctor@f4m_142af9450@@YAPEAUHkClass@1@PEAU21@PEBDPEBU21@HPEBUHkClassInterface@1@HPEBUHkClassEnum@1@HPEBUHkClassMember@1@HPEBXPEBUHkCustomAttributes@1@IH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141ddf480@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_141ddf480@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkRefPtr_ctor@f4m_141ddf420@@YAPEAXPEAX@Z": "??0?$hkRefPtr@$$CBVhkaAnimatedReferenceFrame@@@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hkaAnimationClass@f4m_142af93e0@@3DA": "?hkaAnimationClass@@3VhkClass@@B",
 "?hkaAnimation_ctor@f4m_141ddf430@@YAPEAUDispatchObject141ddf430@1@PEAU21@@Z": "??0hkaAnimation@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hkaSplineCompressedAnimationAnimationCompressionParamsClass_f@f4m_142af9380@@3PAEA": "?hkaSplineCompressedAnimationAnimationCompressionParamsClass@@3VhkClass@@B",
@@ -43,13 +39,18 @@
 "?hkaSplineCompressedAnimation_ctor@f4m_141ddf440@@YA_K_K0@Z": "??0hkaSplineCompressedAnimation@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hkaSplineCompressedAnimation_handleEndian@f4m_141ddf3c0@@YAXPEAUhkaSplineCompressedAnimation_141ddf3c0@1@H@Z": "?handleEndian@hkaSplineCompressedAnimation@@AEAAXXZ",
 "?hkaSplineCompressedAnimation_handleEndian@f4m_141ddf440@@YA_KXZ": "?handleEndian@hkaSplineCompressedAnimation@@AEAAXXZ",
-"?hkaSplineCompressedAnimation_op_delete@f4m_141ddf480@@YAXPEAX_K@Z": "??3hkaSplineCompressedAnimation@@SAXPEAX_K@Z",
 "?init_hkaSplineCompressedAnimationAnimationCompressionParamsClass@f4m_142af9380@@YAXXZ": "`dynamic initializer for 'hkaSplineCompressedAnimationAnimationCompressionParamsClass''",
 "?init_hkaSplineCompressedAnimationClass@f4m_142af93e0@@YAXXZ": "`dynamic initializer for 'hkaSplineCompressedAnimationClass''",
 "?init_hkaSplineCompressedAnimationTrackCompressionParamsClass@f4m_142af9450@@YAXXZ": "`dynamic initializer for 'hkaSplineCompressedAnimationTrackCompressionParamsClass''",
 "?init_hkaSplineCompressedAnimationTypeInfo@f4m_142af94c0@@YAXXZ": "`dynamic initializer for 'hkaSplineCompressedAnimationTypeInfo''",
 "?init_hkaSplineCompressedAnimation_TrackCompressionParamsClass_Members@f4m_142af9520@@YAPEAXXZ": "`dynamic initializer for 'hkaSplineCompressedAnimation_TrackCompressionParamsClass_Members''",
 "?target_141ddf4d0@f4m_141ddf4d0@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkaSplineCompressedAnimation@@UEAAPEAXI@Z",
+"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"hkaSplineCompressedAnimation_dtor": "??1hkaSplineCompressedAnimation@@UEAA@XZ"
+},
+"3": {
+"?hkMemoryRouter_s_memoryRouter@f4m_141ddf480@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_141ddf480@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkaSplineCompressedAnimation_op_delete@f4m_141ddf480@@YAXPEAX_K@Z": "??3hkaSplineCompressedAnimation@@SAXPEAX_K@Z",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hkaSplineCompressedAnimation_dtor": "??1hkaSplineCompressedAnimation@@UEAA@XZ"
 }

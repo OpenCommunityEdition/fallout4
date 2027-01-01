@@ -1,5 +1,13 @@
 {
-"1": {
+"2": {
+"?DirectX_SaveToTGAMemory@@YAJAEBUImage@DirectX@@AEAVBlob@2@@Z": "?SaveToTGAMemory@DirectX@@YAJAEBUImage@1@AEAVBlob@1@@Z",
+"?_EncodeTGAHeader@DirectX@@YAHAEBUImage@@AEAUTGA_HEADER@@AEAI@Z": "DirectX::_EncodeTGAHeader"
+},
+"3": {
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?DirectX_Copy24bppScanline@DirectX@@YAXPEAX_KPEBX1@Z": "DirectX::_Copy24bppScanline"
+},
+"4": {
 "?ComputePitch@DirectX@f4m_141d3c360@@YAXW4DXGI_FORMAT@2@_K1AEA_K2K@Z": "?ComputePitch@DirectX@@YAXW4DXGI_FORMAT@@_K1AEA_K2K@Z",
 "?ComputePitch@DirectX@f4m_141d3c910@@YAXW4DXGI_FORMAT@2@_K1AEA_K2K@Z": "?ComputePitch@DirectX@@YAXW4DXGI_FORMAT@@_K1AEA_K2K@Z",
 "?DirectX_Blob_Release@f4m_141d3ce00@@YAXXZ": "?Release@Blob@DirectX@@QEAAXXZ",
@@ -31,13 +39,5 @@
 "DirectX_CopyScanline": "?_CopyScanline@DirectX@@YAXPEAX_KPEBX1W4DXGI_FORMAT@@K@Z",
 "ResetTypedArrayElements": "DirectX::_SetAlphaChannelToOpaque",
 "__ImageBase": "_sub_140000000"
-},
-"2": {
-"?DirectX_SaveToTGAMemory@@YAJAEBUImage@DirectX@@AEAVBlob@2@@Z": "?SaveToTGAMemory@DirectX@@YAJAEBUImage@1@AEAVBlob@1@@Z",
-"?_EncodeTGAHeader@DirectX@@YAHAEBUImage@@AEAUTGA_HEADER@@AEAI@Z": "DirectX::_EncodeTGAHeader"
-},
-"3": {
-"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?DirectX_Copy24bppScanline@DirectX@@YAXPEAX_KPEBX1@Z": "DirectX::_Copy24bppScanline"
 }
 }

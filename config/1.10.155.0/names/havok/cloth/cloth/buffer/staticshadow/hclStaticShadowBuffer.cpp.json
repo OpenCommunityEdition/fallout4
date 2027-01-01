@@ -1,12 +1,14 @@
 {
-"1": {
+"2": {
 "?DAT_142eaa888@f4m_141fae280@@3PAPEAXA": "??_7hclStaticShadowBuffer@@6B@",
 "?DAT_142eaa888@f4m_141fae340@@3QBDB": "??_7hclStaticShadowBuffer@@6B@",
-"?DeletehclStaticShadowBuffer@f4m_141fae3a0@@YAPEAXPEAXI@Z": "??_EhclStaticShadowBuffer@@UEAAPEAXI@Z",
 "?hclBuffer_ctor@f4m_141fae280@@YAXXZ": "??0hclBuffer@@QEAA@XZ",
 "?hclBuffer_dtor@f4m_141fae340@@YAXPEAUDispatchObject141fae340@1@@Z": "??1hclBuffer@@UEAA@XZ",
 "?hclStaticShadowBuffer_ctor@f4m_141fae280@@YAPEAUObject@1@PEAU21@PEAUArg1@1@@Z": "??0hclStaticShadowBuffer@@QEAA@PEBVhclStaticShadowBufferDefinition@@@Z",
-"?hclStaticShadowBuffer_dtor@f4m_141fae340@@YAXPEAUDispatchObject141fae340@1@@Z": "??1hclStaticShadowBuffer@@UEAA@XZ",
+"?hclStaticShadowBuffer_dtor@f4m_141fae340@@YAXPEAUDispatchObject141fae340@1@@Z": "??1hclStaticShadowBuffer@@UEAA@XZ"
+},
+"3": {
+"?DeletehclStaticShadowBuffer@f4m_141fae3a0@@YAPEAXPEAXI@Z": "??_EhclStaticShadowBuffer@@UEAAPEAXI@Z",
 "?hclStaticShadowBuffer_dtor@f4m_141fae3a0@@YAXPEAX@Z": "??1hclStaticShadowBuffer@@UEAA@XZ",
 "?hclStaticShadowBuffer_op_delete@f4m_141fae350@@YAXPEAX_K@Z": "??3hclStaticShadowBuffer@@SAXPEAX_K@Z",
 "?hkMemoryRouter_s_memoryRouter@f4m_141fae350@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_141fae350@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",

@@ -129,26 +129,6 @@ void* ImageSpaceLUTData_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_142801990
 
-// @f4 0x1428019e0
-// BSTArray<char const *,BSTArrayHeapAllocator>::Add   bstarray.inl:584
-namespace f4m_1428019f0 {
-// BSTArray<char*, BSTArrayHeapAllocator>
-struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(char* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t CharPtrArray::Add(char* const& item)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(char*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<char**>(data)[index]) char*(item);
-    }
-    return index;
-}
-}   // namespace f4m_1428019f0
-
 // @f4 0x142801a60
 // BSGraphics::Renderer::ApplyConstantGroupPS   bsgraphicsrenderer.inl:1731
 namespace f4m_142801a70 {
@@ -342,16 +322,6 @@ void Renderer::ApplyConstantGroupVSPS(ConstantGroup* apConstantGroupVS, Constant
 
 }   // namespace BSGraphics
 }   // namespace f4m_142801b10
-
-// @f4 0x142801c40
-// ImageSpaceEffect::BorrowTextures   imagespaceeffect.h:59
-namespace f4m_142801c50 {
-class BSImagespaceShaderVatsTargetDebug;
-
-void ImageSpaceEffect_BorrowTextures(BSImagespaceShaderVatsTargetDebug*)
-{
-}
-}   // namespace f4m_142801c50
 
 // @f4 0x142801c50
 // BSGraphics::Renderer::ClearTextureStencil   bsgraphicsrenderer.inl:1336

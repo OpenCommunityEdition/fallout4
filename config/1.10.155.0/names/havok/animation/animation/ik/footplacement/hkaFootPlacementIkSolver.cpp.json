@@ -1,23 +1,4 @@
 {
-"1": {
-"??0Input@hkaFootPlacementIkSolver@f4m_14171ec00@@QEAA@XZ": "??0Input@hkaFootPlacementIkSolver@@QEAA@XZ",
-"??0Setup@hkaFootPlacementIkSolver@f4m_14171eb80@@QEAA@XZ": "??0Setup@hkaFootPlacementIkSolver@@QEAA@XZ",
-"??0Setup@hkaTwoJointsIkSolver@f4m_1417201c0@@QEAA@XZ": "??0Setup@hkaTwoJointsIkSolver@@QEAA@XZ",
-"?DAT_142c4a7c0@f4m_141720240@@3PAEA": "??_7hkBaseObject@@6B@",
-"?DAT_143828470@f4m_14171eb80@@3UhkVector4f@1@B": "?g_vectorfConstants@@3QBT__m128@@B+0x20",
-"?hkMemoryRouter_s_memoryRouter@f4m_141720250@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkaFootPlacementIkSolver_castRay@f4m_141720310@@YA_NPEAXPEAUObject@1@_K222@Z": "?castRay@hkaFootPlacementIkSolver@@AEBA_NAEBUInput@1@AEBVhkVector4f@@1AEAMAEAV3@@Z",
-"?hkaFootPlacementIkSolver_dtor@f4m_141720240@@YAPEAXPEAUObject@1@@Z": "??1hkaFootPlacementIkSolver@@UEAA@XZ",
-"?hkaFootPlacementIkSolver_op_delete@f4m_141720250@@YAXPEAUGameObject@1@_K@Z": "??3hkaFootPlacementIkSolver@@SAXPEAX_K@Z",
-"?hkaRaycastInterface_castRay@f4m_14171eb60@@YAPEAEPEBXPEAE@Z": "?castRay@hkaRaycastInterface@@UEAA?AVhkBool@@AEBVhkVector4f@@0AEAMAEAV3@@Z",
-"?hkaRaycastInterface_castRay_2@f4m_14171eb70@@YAPEADPEAXPEAD@Z": "?castRay@hkaRaycastInterface@@UEAA?AVhkBool@@AEBVhkVector4f@@0IAEAMAEAV3@@Z",
-"?setFootNotPlanted@hkaFootPlacementIkSolver@f4m_141720130@@AEAAXAEBVhkVector4f@2@AEBVhkSimdFloat32@2@AEBVhkQsTransformf@2@0AEAUOutput@12@AEA_NAEAV42@5AEAV32@6@Z": "?setFootNotPlanted@hkaFootPlacementIkSolver@@AEAAXAEBVhkVector4f@@AEBVhkSimdFloat32@@AEBVhkQsTransformf@@0AEAUOutput@1@AEA_NAEAV3@5AEAV2@6@Z",
-"?target_1417202b0@f4m_1417202b0@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkaFootPlacementIkSolver@@UEAAPEAXI@Z",
-"DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
-"DAT_143828470": "?g_vectorfConstants@@3QBT__m128@@B+0x20",
-"DAT_143828650": "?g_vectorfConstants@@3QBT__m128@@B+0x200",
-"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
-},
 "2": {
 "??0hkaFootPlacementIkSolver@f4m_14171ec60@@QEAA@AEBUSetup@01@@Z": "??0hkaFootPlacementIkSolver@@QEAA@AEBUSetup@0@@Z",
 "??_7hkaFootPlacementIkSolver@f4m_14171ec60@@6B@": "??_7hkaFootPlacementIkSolver@@6B@",
@@ -41,5 +22,30 @@
 },
 "4": {
 "?calcBlendedGroundHeight@hkaFootPlacementIkSolver@f4m_141720020@@AEAAXAEBVhkSimdFloat32@@0AEBUInput@12@AEAV3@@Z": "?calcBlendedGroundHeight@hkaFootPlacementIkSolver@@AEAAXAEBVhkSimdFloat32@@0AEBUInput@1@AEAV2@@Z"
+},
+"5": {
+"??0Input@hkaFootPlacementIkSolver@f4m_14171ec00@@QEAA@XZ": "??0Input@hkaFootPlacementIkSolver@@QEAA@XZ",
+"??0Setup@hkaFootPlacementIkSolver@f4m_14171eb80@@QEAA@XZ": "??0Setup@hkaFootPlacementIkSolver@@QEAA@XZ",
+"??0Setup@hkaTwoJointsIkSolver@f4m_1417201c0@@QEAA@XZ": "??0Setup@hkaTwoJointsIkSolver@@QEAA@XZ",
+"?DAT_143828470@f4m_14171eb80@@3UhkVector4f@1@B": "?g_vectorfConstants@@3QBT__m128@@B+0x20",
+"?hkaFootPlacementIkSolver_castRay@f4m_141720310@@YA_NPEAXPEAUObject@1@_K222@Z": "?castRay@hkaFootPlacementIkSolver@@AEBA_NAEBUInput@1@AEBVhkVector4f@@1AEAMAEAV3@@Z",
+"?hkaRaycastInterface_castRay@f4m_14171eb60@@YAPEAEPEBXPEAE@Z": "?castRay@hkaRaycastInterface@@UEAA?AVhkBool@@AEBVhkVector4f@@0AEAMAEAV3@@Z",
+"?hkaRaycastInterface_castRay_2@f4m_14171eb70@@YAPEADPEAXPEAD@Z": "?castRay@hkaRaycastInterface@@UEAA?AVhkBool@@AEBVhkVector4f@@0IAEAMAEAV3@@Z",
+"?setFootNotPlanted@hkaFootPlacementIkSolver@f4m_141720130@@AEAAXAEBVhkVector4f@2@AEBVhkSimdFloat32@2@AEBVhkQsTransformf@2@0AEAUOutput@12@AEA_NAEAV42@5AEAV32@6@Z": "?setFootNotPlanted@hkaFootPlacementIkSolver@@AEAAXAEBVhkVector4f@@AEBVhkSimdFloat32@@AEBVhkQsTransformf@@0AEAUOutput@1@AEA_NAEAV3@5AEAV2@6@Z",
+"DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
+"DAT_143828470": "?g_vectorfConstants@@3QBT__m128@@B+0x20",
+"DAT_143828650": "?g_vectorfConstants@@3QBT__m128@@B+0x200",
+"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
+},
+"6": {
+"?DAT_142c4a7c0@f4m_141720240@@3PAEA": "??_7hkBaseObject@@6B@",
+"?hkMemoryRouter_s_memoryRouter@f4m_141720250@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkaFootPlacementIkSolver_dtor@f4m_141720240@@YAPEAXPEAUObject@1@@Z": "??1hkaFootPlacementIkSolver@@UEAA@XZ",
+"?hkaFootPlacementIkSolver_op_delete@f4m_141720250@@YAXPEAUGameObject@1@_K@Z": "??3hkaFootPlacementIkSolver@@SAXPEAX_K@Z",
+"?target_1417202b0@f4m_1417202b0@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkaFootPlacementIkSolver@@UEAAPEAXI@Z",
+"DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
+"DAT_143828470": "?g_vectorfConstants@@3QBT__m128@@B+0x20",
+"DAT_143828650": "?g_vectorfConstants@@3QBT__m128@@B+0x200",
+"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
 }
 }

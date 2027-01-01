@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?BSResourceNiBinaryStream_dtor@f4m_142977150@@YAXPEAUObject@1@@Z": "??1BSResourceNiBinaryStream@@UEAA@XZ",
 "?BSResourceStreamParser_End@f4m_1429771a0@@YAXPEAVBSResourceStreamParser@1@@Z": "?End@BSResourceStreamParser@@UEAAXXZ",
 "?BSResourceStreamParser_GetStream@f4m_1429771b0@@YAPEAXPEAX@Z": "?GetStream@BSResourceStreamParser@@UEBAPEAVNiBinaryStream@@XZ",

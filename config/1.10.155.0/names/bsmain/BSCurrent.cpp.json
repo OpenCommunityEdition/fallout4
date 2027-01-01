@@ -1,5 +1,12 @@
 {
-"1": {
+"2": {
+"?BSCurrent_Action_Size@@3IA": "?Size@Action@BSCurrent@@0PAIA",
+"?DAT_1438cc980@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?MemoryManager_Allocate@@YAPEAXPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?MemoryManager_UpdateInitState@@YAXPEAXPEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
+},
+"3": {
 "??0Action@BSCurrent@f4m_141ca8fe0@@QEAA@AEBVVelocities@12@AEBT__m128@@1W4TYPE@012@@Z": "??0Action@BSCurrent@@QEAA@AEBVVelocities@1@AEBT__m128@@1W4TYPE@01@@Z",
 "??0ActionArray@BSCurrent@f4m_141ca97f0@@QEAA@PEAT__m128@@II@Z": "??0ActionArray@BSCurrent@@QEAA@PEAT__m128@@II@Z",
 "?Add@ActionArray@BSCurrent@f4m_141ca9a90@@QEAAPEAVAction@23@AEBT__m128@@0@Z": "?Add@ActionArray@BSCurrent@@QEAAPEAVAction@2@AEBT__m128@@0@Z",
@@ -74,12 +81,5 @@
 "ZeroC_f": "ZeroC",
 "x0y0z1w0C_f": "x0y0z1w0C",
 "x1y1z0w0C_f": "x1y1z0w0C"
-},
-"2": {
-"?BSCurrent_Action_Size@@3IA": "?Size@Action@BSCurrent@@0PAIA",
-"?DAT_1438cc980@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_Allocate@@YAPEAXPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?MemoryManager_UpdateInitState@@YAXPEAXPEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
 }
 }

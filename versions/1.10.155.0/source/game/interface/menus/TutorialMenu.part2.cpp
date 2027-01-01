@@ -372,19 +372,3 @@ UI_MESSAGE_RESULTS TutorialMenu::ProcessMessage(UIMessage& message)
 }
 }   // namespace f4m_1412b5300
 #pragma pop_macro("SF_INLINE")
-
-// @f4 0x142acf400
-// `dynamic initializer for 'bShowTutorials''   tutorialmenu.cpp:28
-namespace f4m_142acf410 {
-// src: PC_PDB_2019 0x142acf410: bShowTutorials. One definition, two functions: its dynamic initializer 0x142acf410 and its atexit
-// destructor 0x142bf5780.
-SettingT<INISettingCollection> bShowTutorials("bShowTutorials:Interface", true);
-}   // namespace f4m_142acf410
-
-// @f4 0x142bf5770
-// `dynamic atexit destructor for 'bShowTutorials''
-namespace f4m_142bf5780 {
-// src: PC_PDB_2019 0x142acf410: bShowTutorials. One definition, two functions: its dynamic initializer 0x142acf410 and its atexit
-// destructor 0x142bf5780.
-SettingT<INISettingCollection> bShowTutorials("bShowTutorials:Interface", true);
-}   // namespace f4m_142bf5780

@@ -1,0 +1,30 @@
+// The inline functions and templates of headers that the original's compiler wrote out for TESSpellList.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#include "bscore/bsscraparray.h"
+#include "bscore/bstarray.h"
+#include "game/savegame/buffers/bgsloadgamebuffer.h"
+#include "shared/tesforms/gameplay/tesshout.h"
+#include "shared/tesforms/objects/teslevspell.h"
+
+template void BSTArray<TESLevSpell *, BSScrapArrayAllocator>::ConstructItems<TESLevSpell *const &>(unsigned int, unsigned int, TESLevSpell *const &);
+template void BSTArray<TESShout *, BSScrapArrayAllocator>::ConstructItems<TESShout *const &>(unsigned int, unsigned int, TESShout *const &);
+template bool BGSLoadGameBuffer::LoadFormID<TESLevSpell>(TESLevSpell *&);
+template bool BGSLoadGameBuffer::LoadFormID<TESShout>(TESShout *&);
+template BSScrapArray<TESLevSpell *>::BSScrapArray(unsigned int);
+template BSScrapArray<TESShout *>::BSScrapArray(unsigned int);
+template BSTArray<TESLevSpell *, BSScrapArrayAllocator>::BSTArray(unsigned int);
+template BSTArray<TESShout *, BSScrapArrayAllocator>::BSTArray(unsigned int);
+template BSTArray<TESLevSpell *, BSScrapArrayAllocator>::~BSTArray<TESLevSpell *, BSScrapArrayAllocator>();
+template BSTArray<TESShout *, BSScrapArrayAllocator>::~BSTArray<TESShout *, BSScrapArrayAllocator>();
+template TESLevSpell *& BSTArray<TESLevSpell *, BSScrapArrayAllocator>::operator[](unsigned int);
+template TESShout *& BSTArray<TESShout *, BSScrapArrayAllocator>::operator[](unsigned int);
+template unsigned int BSTArray<TESLevSpell *, BSScrapArrayAllocator>::Add(TESLevSpell *const &);
+template unsigned int BSTArray<TESShout *, BSScrapArrayAllocator>::Add(TESShout *const &);
+template unsigned int BSTArray<TESLevSpell *, BSScrapArrayAllocator>::AddUninitialized();
+template unsigned int BSTArray<TESShout *, BSScrapArrayAllocator>::AddUninitialized();
+template void BSTArray<TESLevSpell *, BSScrapArrayAllocator>::Clear(bool);
+template void BSTArray<TESShout *, BSScrapArrayAllocator>::Clear(bool);
+template void BSTArray<TESLevSpell *, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<TESShout *, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
+template bool BSTArray<TESLevSpell *, BSScrapArrayAllocator>::InitialReserve(unsigned int);
+template bool BSTArray<TESShout *, BSScrapArrayAllocator>::InitialReserve(unsigned int);

@@ -1,5 +1,40 @@
 {
-"1": {
+"2": {
+"??1?$BSTArray@V?$NiPointer@VNiExtraData@f4m_1401cdd00@@@f4m_1401cdd00@@VBSTArrayHeapAllocator@@@f4m_1401cdd00@@QEAA@XZ": "??1?$BSTArray@V?$NiPointer@VNiExtraData@@@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
+"??1BSMagicShaderParticles@f4m_1401cc5b0@@QEAA@XZ": "??1BSMagicShaderParticles@@QEAA@XZ",
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?BSReadWriteLock_LockForWrite@f4m_1401cd540@@YAXPEAVBSReadWriteLock@1@@Z": "?LockForWrite@BSReadWriteLock@@QEAAXXZ",
+"?BSTArray_Add@f4m_1401cd540@@YAXPEAUMap_1401cd540@1@PEAUEntry_1401cd540@1@@Z": "??$Add@PEAVNiExtraData@@@?$BSTArray@V?$NiPointer@VNiExtraData@@@@VBSTArrayHeapAllocator@@@@QEAAIPEAVNiExtraData@@@Z",
+"?BSXFlags_ctor@f4m_1401cd540@@YAPEAXPEAX@Z": "??0BSXFlags@@QEAA@XZ",
+"?DAT_1438cc980@f4m_1401cd540@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_1401cd540@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?Deallocate@MemoryManager@f4m_1401cdd00@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?LockForWrite@BSReadWriteLock@f4m_1401cdd00@@QEAAXXZ": "?LockForWrite@BSReadWriteLock@@QEAAXXZ",
+"?MemoryManager_UpdateInitState@f4m_1401cd540@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?NiExtraDataContainer_CheckLargeSize@f4m_1401cd540@@YAXPEAUMap_1401cd540@1@@Z": "?CheckLargeSize@NiExtraDataContainer@@AEBAXXZ",
+"?NiExtraDataContainer_FindIndex@f4m_1401cd540@@YAHPEAUMap_1401cd540@1@PEBX@Z": "?FindIndex@NiExtraDataContainer@@IEBAHAEBVBSFixedString@@@Z",
+"?NiExtraDataContainer_GetOrCreate@Map_1401cd540@f4m_1401cd540@@QEAAPEAUEntry_1401cd540@2@PEBX@Z": "??$GetOrCreate@V<lambda_13df97d2808a438f42315f1cb1588cd9>@@@NiExtraDataContainer@@IEAAPEAVNiExtraData@@AEBVBSFixedString@@AEBV<lambda_13df97d2808a438f42315f1cb1588cd9>@@@Z",
+"?NiExtraDataContainer_scalar_deleting_destructor@f4m_1401cdd00@@YAPEAUExtraDataHolder@1@PEAU21@I@Z": "??_GNiExtraDataContainer@@IEAAPEAXI@Z",
+"?Push@?$EntryQueue@V?$Entry@V?$NiPointer@VNiNode@f4m_1401cc5b0@@@f4m_1401cc5b0@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@f4m_1401cc5b0@@V?$EntryDB@UDBTraits@BSModelDB@f4m_1401cc5b0@@@BSResource@3@@BSResource@2@@BSResource@f4m_1401cc5b0@@@BSResource@f4m_1401cc5b0@@QEAAXPEAV?$Entry@V?$NiPointer@VNiNode@f4m_1401cc5b0@@@f4m_1401cc5b0@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@f4m_1401cc5b0@@V?$EntryDB@UDBTraits@BSModelDB@f4m_1401cc5b0@@@BSResource@3@@BSResource@2@@23@@Z": "?Push@?$EntryQueue@V?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@BSResource@@@BSResource@@QEAAXPEAV?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@2@@Z",
+"?ReleaseEntryAction@EntryDBBaseUtil@BSResource@f4m_1401cc5b0@@SA_NPEAUEntryBase@23@@Z": "?ReleaseEntryAction@EntryDBBaseUtil@BSResource@@SA_NPEAUEntryBase@2@@Z",
+"?Remove@BSMagicShaderParticles@f4m_1401cc5b0@@QEAAXXZ": "?Remove@BSMagicShaderParticles@@QEAAXXZ",
+"?UnlockWrite@BSReadWriteLock@f4m_1401cd540@@QEAAXXZ": "?UnlockWrite@BSReadWriteLock@@QEAAXXZ",
+"?UnlockWrite@BSReadWriteLock@f4m_1401cdd00@@QEAAXXZ": "?UnlockWrite@BSReadWriteLock@@QEAAXXZ",
+"?UpdateInitState@MemoryManager@f4m_1401cdd00@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"DAT_1458cd0a0": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@XZ@4PEAV34@EA"
+},
+"3": {
+"?BSMagicShaderParticles_Apply@f4m_1401cc790@@YAXPEAE0I@Z": "?Apply@BSMagicShaderParticles@@QEAAXPEAVNiNode@@I@Z",
+"?BSMagicShaderParticles_Update3D@f4m_1401cc790@@YAXPEAE0@Z": "?Update3D@BSMagicShaderParticles@@QEAAXAEAVNiNode@@@Z",
+"?BSXFlags_TagS@f4m_1401cc790@@3EA": "?TagS@BSXFlags@@1VBSFixedString@@B",
+"?MSParticleRootName@f4m_1401cc790@@3EA": "MSParticleRootName",
+"?NiObjectNET_GetOrCreateExtraData@f4m_1401cc790@@YA_JPEAE00@Z": "??$GetOrCreateExtraData@V<lambda_13df97d2808a438f42315f1cb1588cd9>@@@NiObjectNET@@QEAAPEAVNiExtraData@@AEBVBSFixedString@@AEBV<lambda_13df97d2808a438f42315f1cb1588cd9>@@@Z",
+"?NiObjectNET_SetName@f4m_1401cc790@@YAE_KPEA_K@Z": "?SetName@NiObjectNET@@QEAAXAEBVBSFixedString@@@Z",
+"?NiObject_Clone@f4m_1401cc790@@YAPEAEPEAE@Z": "?Clone@NiObject@@QEAAPEAV1@XZ"
+},
+"4": {
 "??0BSSpinLock_BSReadWriteLock_ctor@f4m_1401cdab0@@QEAA@XZ": "??0BSReadWriteLock@@QEAA@XZ",
 "?AddExtraData@NiObjectNET@f4m_1401ccbb0@@QEAA_NPEAVNiExtraData@2@@Z": "?AddExtraData@NiObjectNET@@QEAA_NPEAVNiExtraData@@@Z",
 "?AddGeometryEmitter@NiPSysMeshEmitter@f4m_1401ccbb0@@QEAAXPEAVBSTriShape@2@@Z": "?AddGeometryEmitter@NiPSysMeshEmitter@@QEAAXPEAVBSTriShape@@@Z",
@@ -145,40 +180,5 @@
 "etMemContextS": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "lambda_6d1d8229": "<lambda_6d1d82296ab41060a96e678664849226>::<helper_func_cdecl>",
 "lambda_6d1d8229_op_call": "<lambda_6d1d82296ab41060a96e678664849226>::operator()"
-},
-"2": {
-"??1?$BSTArray@V?$NiPointer@VNiExtraData@f4m_1401cdd00@@@f4m_1401cdd00@@VBSTArrayHeapAllocator@@@f4m_1401cdd00@@QEAA@XZ": "??1?$BSTArray@V?$NiPointer@VNiExtraData@@@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
-"??1BSMagicShaderParticles@f4m_1401cc5b0@@QEAA@XZ": "??1BSMagicShaderParticles@@QEAA@XZ",
-"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?BSReadWriteLock_LockForWrite@f4m_1401cd540@@YAXPEAVBSReadWriteLock@1@@Z": "?LockForWrite@BSReadWriteLock@@QEAAXXZ",
-"?BSTArray_Add@f4m_1401cd540@@YAXPEAUMap_1401cd540@1@PEAUEntry_1401cd540@1@@Z": "??$Add@PEAVNiExtraData@@@?$BSTArray@V?$NiPointer@VNiExtraData@@@@VBSTArrayHeapAllocator@@@@QEAAIPEAVNiExtraData@@@Z",
-"?BSXFlags_ctor@f4m_1401cd540@@YAPEAXPEAX@Z": "??0BSXFlags@@QEAA@XZ",
-"?DAT_1438cc980@f4m_1401cd540@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_1401cd540@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?Deallocate@MemoryManager@f4m_1401cdd00@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?LockForWrite@BSReadWriteLock@f4m_1401cdd00@@QEAAXXZ": "?LockForWrite@BSReadWriteLock@@QEAAXXZ",
-"?MemoryManager_UpdateInitState@f4m_1401cd540@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?NiExtraDataContainer_CheckLargeSize@f4m_1401cd540@@YAXPEAUMap_1401cd540@1@@Z": "?CheckLargeSize@NiExtraDataContainer@@AEBAXXZ",
-"?NiExtraDataContainer_FindIndex@f4m_1401cd540@@YAHPEAUMap_1401cd540@1@PEBX@Z": "?FindIndex@NiExtraDataContainer@@IEBAHAEBVBSFixedString@@@Z",
-"?NiExtraDataContainer_GetOrCreate@Map_1401cd540@f4m_1401cd540@@QEAAPEAUEntry_1401cd540@2@PEBX@Z": "??$GetOrCreate@V<lambda_13df97d2808a438f42315f1cb1588cd9>@@@NiExtraDataContainer@@IEAAPEAVNiExtraData@@AEBVBSFixedString@@AEBV<lambda_13df97d2808a438f42315f1cb1588cd9>@@@Z",
-"?NiExtraDataContainer_scalar_deleting_destructor@f4m_1401cdd00@@YAPEAUExtraDataHolder@1@PEAU21@I@Z": "??_GNiExtraDataContainer@@IEAAPEAXI@Z",
-"?Push@?$EntryQueue@V?$Entry@V?$NiPointer@VNiNode@f4m_1401cc5b0@@@f4m_1401cc5b0@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@f4m_1401cc5b0@@V?$EntryDB@UDBTraits@BSModelDB@f4m_1401cc5b0@@@BSResource@3@@BSResource@2@@BSResource@f4m_1401cc5b0@@@BSResource@f4m_1401cc5b0@@QEAAXPEAV?$Entry@V?$NiPointer@VNiNode@f4m_1401cc5b0@@@f4m_1401cc5b0@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@f4m_1401cc5b0@@V?$EntryDB@UDBTraits@BSModelDB@f4m_1401cc5b0@@@BSResource@3@@BSResource@2@@23@@Z": "?Push@?$EntryQueue@V?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@BSResource@@@BSResource@@QEAAXPEAV?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@2@@Z",
-"?ReleaseEntryAction@EntryDBBaseUtil@BSResource@f4m_1401cc5b0@@SA_NPEAUEntryBase@23@@Z": "?ReleaseEntryAction@EntryDBBaseUtil@BSResource@@SA_NPEAUEntryBase@2@@Z",
-"?Remove@BSMagicShaderParticles@f4m_1401cc5b0@@QEAAXXZ": "?Remove@BSMagicShaderParticles@@QEAAXXZ",
-"?UnlockWrite@BSReadWriteLock@f4m_1401cd540@@QEAAXXZ": "?UnlockWrite@BSReadWriteLock@@QEAAXXZ",
-"?UnlockWrite@BSReadWriteLock@f4m_1401cdd00@@QEAAXXZ": "?UnlockWrite@BSReadWriteLock@@QEAAXXZ",
-"?UpdateInitState@MemoryManager@f4m_1401cdd00@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"DAT_1458cd0a0": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@XZ@4PEAV34@EA"
-},
-"3": {
-"?BSMagicShaderParticles_Apply@f4m_1401cc790@@YAXPEAE0I@Z": "?Apply@BSMagicShaderParticles@@QEAAXPEAVNiNode@@I@Z",
-"?BSMagicShaderParticles_Update3D@f4m_1401cc790@@YAXPEAE0@Z": "?Update3D@BSMagicShaderParticles@@QEAAXAEAVNiNode@@@Z",
-"?BSXFlags_TagS@f4m_1401cc790@@3EA": "?TagS@BSXFlags@@1VBSFixedString@@B",
-"?MSParticleRootName@f4m_1401cc790@@3EA": "MSParticleRootName",
-"?NiObjectNET_GetOrCreateExtraData@f4m_1401cc790@@YA_JPEAE00@Z": "??$GetOrCreateExtraData@V<lambda_13df97d2808a438f42315f1cb1588cd9>@@@NiObjectNET@@QEAAPEAVNiExtraData@@AEBVBSFixedString@@AEBV<lambda_13df97d2808a438f42315f1cb1588cd9>@@@Z",
-"?NiObjectNET_SetName@f4m_1401cc790@@YAE_KPEA_K@Z": "?SetName@NiObjectNET@@QEAAXAEBVBSFixedString@@@Z",
-"?NiObject_Clone@f4m_1401cc790@@YAPEAEPEAE@Z": "?Clone@NiObject@@QEAAPEAV1@XZ"
 }
 }

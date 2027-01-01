@@ -1,5 +1,20 @@
 {
-"1": {
+"2": {
+"??0?$ConcreteObjectFormFactory@VBGSSoundDescriptorForm@f4m_1404bf420@@$0IE@$0FO@$07@f4m_1404bf420@@QEAA@PEBD@Z": "??0?$ConcreteObjectFormFactory@VBGSSoundDescriptorForm@@$0IE@$0FO@$07@@QEAA@PEBD@Z",
+"??_7?$ConcreteFormFactory@VBGSSoundDescriptorForm@f4m_1404bf420@@$0IE@@f4m_1404bf420@@6B@": "??_7?$ConcreteFormFactory@VBGSSoundDescriptorForm@@$0IE@@@6B@",
+"??_7?$ConcreteFormFactory@VBGSSoundDescriptorForm@f4m_1404bf4b0@@$0IE@@f4m_1404bf4b0@@6B@": "??_7?$ConcreteFormFactory@VBGSSoundDescriptorForm@@$0IE@@@6B@",
+"??_7?$ConcreteFormFactory@VBGSSoundDescriptorForm@f4m_142b6bf80@@$0IE@@f4m_142b6bf80@@6B@": "??_7?$ConcreteFormFactory@VBGSSoundDescriptorForm@@$0IE@@@6B@",
+"??_7?$ConcreteObjectFormFactory@VBGSSoundDescriptorForm@f4m_1404bf420@@$0IE@$0FO@$07@f4m_1404bf420@@6B@": "??_7?$ConcreteObjectFormFactory@VBGSSoundDescriptorForm@@$0IE@$0FO@$07@@6B@",
+"?ConcreteObjectFormFactory_dtor@?$ConcreteFormFactory@VBGSSoundDescriptorForm@f4m_1404bf4b0@@$0IE@@f4m_1404bf4b0@@QEAAXXZ": "??1?$ConcreteObjectFormFactory@VBGSSoundDescriptorForm@@$0IE@$0FO@$07@@UEAA@XZ",
+"?IFormFactory_RegisterFormFactory@f4m_1404bf420@@YAXEPEAVIFormFactory_1404bf420@1@@Z": "?RegisterFormFactory@IFormFactory@@SAXEPEAV1@@Z",
+"?IFormFactory_UnregisterFormFactory@f4m_1404bf4b0@@YAXE@Z": "?UnregisterFormFactory@IFormFactory@@SAXE@Z",
+"?IFormFactory_UnregisterFormFactory@f4m_142b6bf80@@YAXE@Z": "?UnregisterFormFactory@IFormFactory@@SAXE@Z",
+"?IFormFactory_dtor@FormFactoryBase_1404bf4b0@f4m_1404bf4b0@@QEAAXXZ": "??1IFormFactory@@UEAA@XZ",
+"?IFormFactory_dtor@FormFactoryBase_142b6bf80@f4m_142b6bf80@@QEAAXXZ": "??1IFormFactory@@UEAA@XZ",
+"?destroy_sSoundDescriptorFactory@f4m_142b6bf80@@YAXXZ": "`anonymous namespace'::`dynamic atexit destructor for 'sSoundDescriptorFactory''",
+"?sSoundDescriptorFactory_f@f4m_142b6bf80@@3V?$ConcreteFormFactory@VBGSSoundDescriptorForm@f4m_142b6bf80@@$0IE@@1@A": "sSoundDescriptorFactory"
+},
+"3": {
 "??0?$ConcreteFormFactory@VBGSSoundDescriptorForm@f4m_1404bf3f0@@$0IE@@f4m_1404bf3f0@@QEAA@PEBD@Z": "??0?$ConcreteFormFactory@VBGSSoundDescriptorForm@@$0IE@@@QEAA@PEBD@Z",
 "??0BGSSoundDescriptorForm@f4m_1404bea90@@QEAA@XZ": "??0BGSSoundDescriptorForm@@QEAA@XZ",
 "??1?$ConcreteFormFactory@VBGSSoundDescriptorForm@f4m_1404bf480@@$0IE@@f4m_1404bf480@@UEAA@XZ": "??1?$ConcreteFormFactory@VBGSSoundDescriptorForm@@$0IE@@@UEAA@XZ",
@@ -159,20 +174,5 @@
 "TESForm_GetFormByNumericID": "?GetFormByNumericID@TESForm@@SAPEAV1@I@Z",
 "TESForm_SetInitialized": "?SetInitialized@TESForm@@QEAAX_N@Z",
 "TESForm_ctor": "??0TESForm@@QEAA@XZ"
-},
-"2": {
-"??0?$ConcreteObjectFormFactory@VBGSSoundDescriptorForm@f4m_1404bf420@@$0IE@$0FO@$07@f4m_1404bf420@@QEAA@PEBD@Z": "??0?$ConcreteObjectFormFactory@VBGSSoundDescriptorForm@@$0IE@$0FO@$07@@QEAA@PEBD@Z",
-"??_7?$ConcreteFormFactory@VBGSSoundDescriptorForm@f4m_1404bf420@@$0IE@@f4m_1404bf420@@6B@": "??_7?$ConcreteFormFactory@VBGSSoundDescriptorForm@@$0IE@@@6B@",
-"??_7?$ConcreteFormFactory@VBGSSoundDescriptorForm@f4m_1404bf4b0@@$0IE@@f4m_1404bf4b0@@6B@": "??_7?$ConcreteFormFactory@VBGSSoundDescriptorForm@@$0IE@@@6B@",
-"??_7?$ConcreteFormFactory@VBGSSoundDescriptorForm@f4m_142b6bf80@@$0IE@@f4m_142b6bf80@@6B@": "??_7?$ConcreteFormFactory@VBGSSoundDescriptorForm@@$0IE@@@6B@",
-"??_7?$ConcreteObjectFormFactory@VBGSSoundDescriptorForm@f4m_1404bf420@@$0IE@$0FO@$07@f4m_1404bf420@@6B@": "??_7?$ConcreteObjectFormFactory@VBGSSoundDescriptorForm@@$0IE@$0FO@$07@@6B@",
-"?ConcreteObjectFormFactory_dtor@?$ConcreteFormFactory@VBGSSoundDescriptorForm@f4m_1404bf4b0@@$0IE@@f4m_1404bf4b0@@QEAAXXZ": "??1?$ConcreteObjectFormFactory@VBGSSoundDescriptorForm@@$0IE@$0FO@$07@@UEAA@XZ",
-"?IFormFactory_RegisterFormFactory@f4m_1404bf420@@YAXEPEAVIFormFactory_1404bf420@1@@Z": "?RegisterFormFactory@IFormFactory@@SAXEPEAV1@@Z",
-"?IFormFactory_UnregisterFormFactory@f4m_1404bf4b0@@YAXE@Z": "?UnregisterFormFactory@IFormFactory@@SAXE@Z",
-"?IFormFactory_UnregisterFormFactory@f4m_142b6bf80@@YAXE@Z": "?UnregisterFormFactory@IFormFactory@@SAXE@Z",
-"?IFormFactory_dtor@FormFactoryBase_1404bf4b0@f4m_1404bf4b0@@QEAAXXZ": "??1IFormFactory@@UEAA@XZ",
-"?IFormFactory_dtor@FormFactoryBase_142b6bf80@f4m_142b6bf80@@QEAAXXZ": "??1IFormFactory@@UEAA@XZ",
-"?destroy_sSoundDescriptorFactory@f4m_142b6bf80@@YAXXZ": "`anonymous namespace'::`dynamic atexit destructor for 'sSoundDescriptorFactory''",
-"?sSoundDescriptorFactory_f@f4m_142b6bf80@@3V?$ConcreteFormFactory@VBGSSoundDescriptorForm@f4m_142b6bf80@@$0IE@@1@A": "sSoundDescriptorFactory"
 }
 }

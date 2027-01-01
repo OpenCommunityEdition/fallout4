@@ -1,5 +1,12 @@
 {
-"1": {
+"2": {
+"?DAT_143786290@@3EA": "??_R0?AVActiveEffect@@@8",
+"?DAT_143786f28@@3EA": "??_R0?AVLightEffect@@@8",
+"?LightEffect_AttachBestLightVisitor_op_call@@YAIPEAE0@Z": "??RAttachBestLightVisitor@LightEffect@@QEAA?AW4ForEachResult@BSContainer@@AEBV?$BSTSmartPointer@VActiveEffect@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+"?LightEffect_DetachLight@@YAXPEAE@Z": "?DetachLight@LightEffect@@IEAAXXZ",
+"?RTDynamicCast@@YA_K_J_KPEAPEAE2I@Z": "__RTDynamicCast"
+},
+"3": {
 "??4?$NiPointer@VNiLight@f4m_140c61c60@@@f4m_140c61c60@@QEAAAEAV01@PEAVNiLight@1@@Z": "??4?$NiPointer@VNiLight@@@@QEAAAEAV0@PEAVNiLight@@@Z",
 "??RAttachLightHitEffectVisitor@?A0x@f4m_140c625b0@@UEAA?AW4ForEachResult@BSContainer@2@AEAVReferenceEffect@2@@Z": "??RAttachLightHitEffectVisitor@?A0x5d05cd21@@UEAA?AW4ForEachResult@BSContainer@@AEAVReferenceEffect@@@Z",
 "??_7ForEachHitEffectVisitor@ActiveEffect@f4m_140c62630@@6B@": "??_7ForEachHitEffectVisitor@ActiveEffect@@6B@",
@@ -34,7 +41,6 @@
 "?BSResource_Streamer_RescheduleEntry_3@f4m_140c62190@@YAXPEAX0I@Z": "?RescheduleEntry@?$Streamer@V?$RHandleType@V?$Entry@PEAUCpuBuffer@BSStaticTriShapeDB@@UCArgs@?$EntryDBTraits@UDBTraits@BSStaticTriShapeDB@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@2@@BSResource@@$0EAAA@@BSResource@@QEAAXPEAV?$Entry@PEAUCpuBuffer@BSStaticTriShapeDB@@UCArgs@?$EntryDBTraits@UDBTraits@BSStaticTriShapeDB@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@BSResource@@@2@I@Z",
 "?BSShaderManager_St@f4m_140c61b70@@3PEAVLightManager@1@EA": "?St@BSShaderManager@@0UState@1@A",
 "?BSShaderManager_St@f4m_140c61d70@@3PAEA": "?St@BSShaderManager@@0UState@1@A",
-"?BSTArray_ForEach@f4m_140c62470@@YAHPEAUElementList@1@PEAX@Z": "??$ForEach@UAttachBestLightVisitor@LightEffect@@@?$BSTArray@V?$BSTSmartPointer@VActiveEffect@@UBSTSmartPointerIntrusiveRefCount@@@@VBSTArrayHeapAllocator@@@@QEAA?AW4ForEachResult@BSContainer@@AEAUAttachBestLightVisitor@LightEffect@@@Z",
 "?BSTArray_ForEach@f4m_140c624e0@@YAXPEAVTESObjectREFR@1@@Z": "??$ForEach@UAttachBestLightVisitor@LightEffect@@@?$BSTArray@V?$BSTSmartPointer@VActiveEffect@@UBSTSmartPointerIntrusiveRefCount@@@@VBSTArrayHeapAllocator@@@@QEAA?AW4ForEachResult@BSContainer@@AEAUAttachBestLightVisitor@LightEffect@@@Z",
 "?BSTArray_ForEach@f4m_140c62500@@YAXPEAUNode@1@PEAUArg@1@@Z": "??$ForEach@UAttachBestLightVisitor@LightEffect@@@?$BSTArray@V?$BSTSmartPointer@VActiveEffect@@UBSTSmartPointerIntrusiveRefCount@@@@VBSTArrayHeapAllocator@@@@QEAA?AW4ForEachResult@BSContainer@@AEAUAttachBestLightVisitor@LightEffect@@@Z",
 "?CheckLightTarget_f@f4m_140c61fd0@@YA_NAEAUCheckTargetArgs_140c61fd0@1@@Z": "?CheckLightTarget@?A0x5d05cd21@@YA_NAEAUCheckTargetArgs@ActiveEffectFactory@@@Z",
@@ -83,7 +89,6 @@
 "?HasSpellEffectLight@TESObjectREFR@f4m_140c61c60@@QEBA_NXZ": "?HasSpellEffectLight@TESObjectREFR@@QEBA_NXZ",
 "?LightEffect_AttachBestLightEffect@f4m_140c61b70@@YAXPEAX@Z": "?AttachBestLightEffect@LightEffect@@KAXPEAVMagicTarget@@@Z",
 "?LightEffect_AttachBestLightEffect@f4m_140c61c00@@YAXPEAX@Z": "?AttachBestLightEffect@LightEffect@@KAXPEAVMagicTarget@@@Z",
-"?LightEffect_AttachBestLightVisitor_op_call@f4m_140c62470@@YAHPEAXPEAPEAX@Z": "??RAttachBestLightVisitor@LightEffect@@QEAA?AW4ForEachResult@BSContainer@@AEBV?$BSTSmartPointer@VActiveEffect@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
 "?LightEffect_AttachLight@f4m_140c61e30@@YAXPEAVLightEffect@1@@Z": "?AttachLight@LightEffect@@IEAAXXZ",
 "?LightEffect_DetachLight@f4m_140c61c00@@YAXXZ": "?DetachLight@LightEffect@@IEAAXXZ",
 "?LightEffect_DetachLight@f4m_140c61d70@@YAX_J00E@Z": "?DetachLight@LightEffect@@IEAAXXZ",
@@ -182,11 +187,18 @@
 "MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
 },
-"2": {
-"?DAT_143786290@@3EA": "??_R0?AVActiveEffect@@@8",
-"?DAT_143786f28@@3EA": "??_R0?AVLightEffect@@@8",
-"?LightEffect_AttachBestLightVisitor_op_call@@YAIPEAE0@Z": "??RAttachBestLightVisitor@LightEffect@@QEAA?AW4ForEachResult@BSContainer@@AEBV?$BSTSmartPointer@VActiveEffect@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
-"?LightEffect_DetachLight@@YAXPEAE@Z": "?DetachLight@LightEffect@@IEAAXXZ",
-"?RTDynamicCast@@YA_K_J_KPEAPEAE2I@Z": "__RTDynamicCast"
+"4": {
+"?BSTArray_ForEach@f4m_140c62470@@YAHPEAUElementList@1@PEAX@Z": "??$ForEach@UAttachBestLightVisitor@LightEffect@@@?$BSTArray@V?$BSTSmartPointer@VActiveEffect@@UBSTSmartPointerIntrusiveRefCount@@@@VBSTArrayHeapAllocator@@@@QEAA?AW4ForEachResult@BSContainer@@AEAUAttachBestLightVisitor@LightEffect@@@Z",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?LightEffect_AttachBestLightVisitor_op_call@f4m_140c62470@@YAHPEAXPEAPEAX@Z": "??RAttachBestLightVisitor@LightEffect@@QEAA?AW4ForEachResult@BSContainer@@AEBV?$BSTSmartPointer@VActiveEffect@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+"ActiveEffect_ForEachHitEffect": "?ForEachHitEffect@ActiveEffect@@QEAAXAEAVForEachHitEffectVisitor@1@@Z",
+"ActiveEffect_dtor": "??1ActiveEffect@@UEAA@XZ",
+"DAT_142d2fe98": "??_7AttachLightHitEffectVisitor@?A0x5d05cd21@@6B@",
+"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"DAT_1458cd038": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPathing@@U?$BSTSingletonSDMOpStaticBuffer@VPathing@@@@@@@@CAAEAPEAVPathing@@XZ@4PEAV3@EA",
+"FindAttachNode_f": "?FindAttachNode@?A0x5d05cd21@@YAPEAVNiAVObject@@AEAVLightEffect@@PEAV2@@Z",
+"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
 }
 }

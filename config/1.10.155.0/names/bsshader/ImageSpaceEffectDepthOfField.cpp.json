@@ -1,14 +1,20 @@
 {
-"1": {
+"2": {
+"?DAT_1438c9c90@f4m_1428d0e10@@3_NA": "?bScreenSpaceBokeh@@3V?$SettingT@VINIPrefSettingCollection@@@@A+0x8",
+"?DAT_1438cb7e8@f4m_1428d0e10@@3_NA": "?bDoDepthOfField@@3V?$SettingT@VINIPrefSettingCollection@@@@A+0x8",
+"?DAT_146721ccc@f4m_1428d0e10@@3IA": "?St@BSShaderManager@@0UState@1@A+0x15c",
+"?ImageSpaceEffectDepthOfField_DoDepth@f4m_1428d0e90@@YA_NXZ": "?DoDepth@ImageSpaceEffectDepthOfField@@QEBA_NXZ",
+"?ImageSpaceEffectHDR_UsePipboyScreenMask@f4m_1428d0e10@@3_NA": "?UsePipboyScreenMask@ImageSpaceEffectHDR@@2_NA",
+"?ImageSpaceManager_pInstance@f4m_1428d0e10@@3PEAVImageSpaceManager@1@EA": "?pInstance@ImageSpaceManager@@2PEAV1@EA",
+"?ImageSpaceManager_pInstance@f4m_1428d0e90@@3PEAUTimedState@1@EA": "?pInstance@ImageSpaceManager@@2PEAV1@EA",
+"?IsActive@ImageSpaceEffectDepthOfField@f4m_1428d0e10@@UEBA_NXZ": "?IsActive@ImageSpaceEffectDepthOfField@@UEBA_NXZ"
+},
+"3": {
 "??0ImageSpaceEffect@f4m_1428d0750@@QEAA@XZ": "??0ImageSpaceEffect@@QEAA@XZ",
 "??0ImageSpaceEffectDepthOfField@f4m_1428d0750@@QEAA@XZ": "??0ImageSpaceEffectDepthOfField@@QEAA@XZ",
 "??0ImageSpaceShaderParam@f4m_1428d0a40@@QEAA@XZ": "??0ImageSpaceShaderParam@@QEAA@XZ",
 "??_7?$NiTPrimitiveArray@_N@f4m_1428d0750@@6B@": "??_7?$NiTPrimitiveArray@_N@@6B@",
 "??_7ImageSpaceEffectDepthOfField@f4m_1428d0750@@6B@": "??_7ImageSpaceEffectDepthOfField@@6B@",
-"??__EbDoDepthOfField@f4m_142b4ff70@@YAXXZ": "`dynamic initializer for 'bDoDepthOfField''",
-"??__EfRenderDepthMaxDepth@f4m_142b4ffd0@@YAXXZ": "`dynamic initializer for 'fRenderDepthMaxDepth''",
-"??__FbDoDepthOfField@f4m_142c0b9f0@@YAXXZ": "`dynamic atexit destructor for 'bDoDepthOfField''",
-"??__FfRenderDepthMaxDepth@f4m_142c0ba30@@YAXXZ": "`dynamic atexit destructor for 'fRenderDepthMaxDepth''",
 "?Allocate@MemoryManager@f4m_1428d0a40@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?BSShaderManager_spCamera@f4m_1428d0eb0@@3PEAUCamera@1@EA": "?spCamera@BSShaderManager@@2PEAVNiCamera@@EA",
 "?BSWaterShaderProperty_WaterColorMult@f4m_1428d0eb0@@3UColor@1@A": "?WaterColorMult@BSWaterShaderProperty@@2VNiColorA@@A",
@@ -56,23 +62,9 @@
 "?SetSize@?$NiTArray@PEAVImageSpaceTexture@f4m_1428d0750@@V?$NiTMallocInterface@PEAVImageSpaceTexture@f4m_1428d0750@@@2@@f4m_1428d0750@@QEAAXI@Z": "?SetSize@?$NiTArray@PEAVImageSpaceTexture@@V?$NiTMallocInterface@PEAVImageSpaceTexture@@@@@@QEAAXI@Z",
 "?SetSize@?$NiTArray@_NV?$NiTMallocInterface@_N@f4m_1428d0750@@@f4m_1428d0750@@QEAAXI@Z": "?SetSize@?$NiTArray@_NV?$NiTMallocInterface@_N@@@@QEAAXI@Z",
 "?Setup@ImageSpaceEffectDepthOfField@f4m_1428d0a40@@UEAAXPEAVImageSpaceManager@2@PEAVImageSpaceEffectParam@2@@Z": "?Setup@ImageSpaceEffectDepthOfField@@UEAAXPEAVImageSpaceManager@@PEAVImageSpaceEffectParam@@@Z",
-"?bDoDepthOfField@f4m_142b4ff70@@3V?$SettingT@VINIPrefSettingCollection@@@@A": "?bDoDepthOfField@@3V?$SettingT@VINIPrefSettingCollection@@@@A",
-"?bDoDepthOfField@f4m_142c0b9f0@@3V?$SettingT@VINIPrefSettingCollection@@@@A": "?bDoDepthOfField@@3V?$SettingT@VINIPrefSettingCollection@@@@A",
 "?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "?fDownSample1024@f4m_1428d0a40@@3PAMA": "?fDownSample1024@@3PAMA",
-"?fRenderDepthMaxDepth@f4m_142b4ffd0@@3V?$SettingT@VINISettingCollection@@@@A": "?fRenderDepthMaxDepth@@3V?$SettingT@VINISettingCollection@@@@A",
-"?fRenderDepthMaxDepth@f4m_142c0ba30@@3V?$SettingT@VINISettingCollection@@@@A": "?fRenderDepthMaxDepth@@3V?$SettingT@VINISettingCollection@@@@A",
 "ImageSpaceTexture_SetTextureDepthBuffer": "?SetTextureDepthBuffer@ImageSpaceTexture@@QEAAXH@Z",
 "ImageSpaceTexture_SetTextureRenderTarget": "?SetTextureRenderTarget@ImageSpaceTexture@@QEAAXH@Z"
-},
-"2": {
-"?DAT_1438c9c90@f4m_1428d0e10@@3_NA": "?bScreenSpaceBokeh@@3V?$SettingT@VINIPrefSettingCollection@@@@A+0x8",
-"?DAT_1438cb7e8@f4m_1428d0e10@@3_NA": "?bDoDepthOfField@@3V?$SettingT@VINIPrefSettingCollection@@@@A+0x8",
-"?DAT_146721ccc@f4m_1428d0e10@@3IA": "?St@BSShaderManager@@0UState@1@A+0x15c",
-"?ImageSpaceEffectDepthOfField_DoDepth@f4m_1428d0e90@@YA_NXZ": "?DoDepth@ImageSpaceEffectDepthOfField@@QEBA_NXZ",
-"?ImageSpaceEffectHDR_UsePipboyScreenMask@f4m_1428d0e10@@3_NA": "?UsePipboyScreenMask@ImageSpaceEffectHDR@@2_NA",
-"?ImageSpaceManager_pInstance@f4m_1428d0e10@@3PEAVImageSpaceManager@1@EA": "?pInstance@ImageSpaceManager@@2PEAV1@EA",
-"?ImageSpaceManager_pInstance@f4m_1428d0e90@@3PEAUTimedState@1@EA": "?pInstance@ImageSpaceManager@@2PEAV1@EA",
-"?IsActive@ImageSpaceEffectDepthOfField@f4m_1428d0e10@@UEBA_NXZ": "?IsActive@ImageSpaceEffectDepthOfField@@UEBA_NXZ"
 }
 }

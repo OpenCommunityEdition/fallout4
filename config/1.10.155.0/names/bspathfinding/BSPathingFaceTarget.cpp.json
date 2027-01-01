@@ -1,34 +1,4 @@
 {
-"1": {
-"?BSPathingFaceTarget_ComputeTargetAngle@f4m_1425346d0@@YAXPEAX00000_N@Z": "?ComputeTargetAngle@BSPathingFaceTarget@@QEBAXAEBVNiPoint3A@@000AEAVNiPoint3@@_N@Z",
-"?BSPathingFaceTarget_ComputeTargetAngle_2@f4m_1425346d0@@YAXPEAXPEAUSource_1425346d0@1@0@Z": "?ComputeTargetAngle@BSPathingFaceTarget@@QEBAXAEBUIMovementState@@AEAVNiPoint3@@@Z",
-"?BSPathingFaceTarget_HasFaceTarget@Object_1425346c0@f4m_1425346c0@@QEBA_NXZ": "?HasFaceTarget@BSPathingFaceTarget@@QEBA_NXZ",
-"?BSPathingFaceTarget_Write@f4m_1425345b0@@YA_K_K0@Z": "?Write@BSPathingFaceTarget@@QEBAXAEAVBSPathingStreamWrite@@@Z",
-"?DAT_142c494e8@f4m_142b3c2b0@@3MA": "__real@41700000",
-"?DEG_15_f@f4m_142b3c2b0@@3MA": "DEG_15",
-"?DEG_15_f@f4m_142b3c2f0@@3MA": "DEG_15",
-"?DEG_1_f@f4m_142b3c2b0@@3MA": "DEG_1",
-"?DEG_1_f@f4m_142b3c2d0@@3MA": "DEG_1",
-"?DEG_1_f@f4m_142b3c380@@3MA": "DEG_1",
-"?DEG_1_f@f4m_142b3c3a0@@3MA": "DEG_1",
-"?DEG_TO_RAD@f4m_142b3c2d0@@3MA": "DEG_TO_RAD",
-"?Movement_Constants_init_fMaxAngleToConsiderForwardC@f4m_142b3c2f0@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''",
-"?Movement_Constants_init_fSmallAngleS@f4m_142b3c380@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fSmallAngleS''",
-"?Movement_Constants_init_fSmallAngleSpeedS@f4m_142b3c3a0@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''",
-"?Read@BSPathingFaceTarget@f4m_142534630@@QEAAXAEAVBSPathingStreamRead@2@@Z": "?Read@BSPathingFaceTarget@@QEAAXAEAVBSPathingStreamRead@@@Z",
-"?fMaxAngleToConsiderForwardC_f@f4m_142b3c2f0@@3MA": "fMaxAngleToConsiderForwardC",
-"?fSmallAngleS_f@f4m_142b3c380@@3MA": "fSmallAngleS",
-"?fSmallAngleSpeedS_f@f4m_142b3c3a0@@3MA": "fSmallAngleSpeedS",
-"?init_DEG_15@f4m_142b3c2b0@@YAXXZ": "`dynamic initializer for 'DEG_15''",
-"?init_DEG_1@f4m_142b3c2d0@@YAXXZ": "`dynamic initializer for 'DEG_1''"
-},
-"2": {
-"??__EfPathingFaceTargetLenToSourcePadScaleSC@f4m_142b3c310@@YAXXZ": "`dynamic initializer for 'fPathingFaceTargetLenToSourcePadScaleSC''",
-"??__FfPathingFaceTargetLenToSourcePadScaleSC@f4m_142c03120@@YAXXZ": "`dynamic atexit destructor for 'fPathingFaceTargetLenToSourcePadScaleSC''",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?fPathingFaceTargetLenToSourcePadScaleSC@f4m_142b3c310@@3V?$SettingT@VINISettingCollection@@@@A": "?fPathingFaceTargetLenToSourcePadScaleSC@@3V?$SettingT@VINISettingCollection@@@@A",
-"?fPathingFaceTargetLenToSourcePadScaleSC@f4m_142c03120@@3V?$SettingT@VINISettingCollection@@@@A": "?fPathingFaceTargetLenToSourcePadScaleSC@@3V?$SettingT@VINISettingCollection@@@@A"
-},
 "3": {
 "?BSWrap@f4m_142534790@@YAXAEAMMM@Z": "?BSWrap@@YAXAEAMMM@Z",
 "?ComputeTargetAngle@BSPathingFaceTarget@f4m_142534790@@QEBAXAEBVNiPoint3A@@000AEAVNiPoint3@@_N@Z": "?ComputeTargetAngle@BSPathingFaceTarget@@QEBAXAEBVNiPoint3A@@000AEAVNiPoint3@@_N@Z",
@@ -43,5 +13,21 @@
 "?DAT_142c49dd8@f4m_142534a00@@3MA": "__real@40490fdb",
 "?DAT_142c49ddc@f4m_142534a00@@3MA": "__real@c0490fdb",
 "?DAT_142c54430@f4m_142534a00@@3MA": "__real@40c90fdb"
+},
+"5": {
+"?BSPathingFaceTarget_ComputeTargetAngle@f4m_1425346d0@@YAXPEAX00000_N@Z": "?ComputeTargetAngle@BSPathingFaceTarget@@QEBAXAEBVNiPoint3A@@000AEAVNiPoint3@@_N@Z",
+"?BSPathingFaceTarget_ComputeTargetAngle_2@f4m_1425346d0@@YAXPEAXPEAUSource_1425346d0@1@0@Z": "?ComputeTargetAngle@BSPathingFaceTarget@@QEBAXAEBUIMovementState@@AEAVNiPoint3@@@Z",
+"?BSPathingFaceTarget_HasFaceTarget@Object_1425346c0@f4m_1425346c0@@QEBA_NXZ": "?HasFaceTarget@BSPathingFaceTarget@@QEBA_NXZ",
+"?BSPathingFaceTarget_Write@f4m_1425345b0@@YA_K_K0@Z": "?Write@BSPathingFaceTarget@@QEBAXAEAVBSPathingStreamWrite@@@Z",
+"?DEG_15_f@f4m_142b3c2f0@@3MA": "DEG_15",
+"?DEG_1_f@f4m_142b3c380@@3MA": "DEG_1",
+"?DEG_1_f@f4m_142b3c3a0@@3MA": "DEG_1",
+"?Movement_Constants_init_fMaxAngleToConsiderForwardC@f4m_142b3c2f0@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''",
+"?Movement_Constants_init_fSmallAngleS@f4m_142b3c380@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fSmallAngleS''",
+"?Movement_Constants_init_fSmallAngleSpeedS@f4m_142b3c3a0@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''",
+"?Read@BSPathingFaceTarget@f4m_142534630@@QEAAXAEAVBSPathingStreamRead@2@@Z": "?Read@BSPathingFaceTarget@@QEAAXAEAVBSPathingStreamRead@@@Z",
+"?fMaxAngleToConsiderForwardC_f@f4m_142b3c2f0@@3MA": "fMaxAngleToConsiderForwardC",
+"?fSmallAngleS_f@f4m_142b3c380@@3MA": "fSmallAngleS",
+"?fSmallAngleSpeedS_f@f4m_142b3c3a0@@3MA": "fSmallAngleSpeedS"
 }
 }

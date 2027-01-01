@@ -1,6 +1,5 @@
 {
-"1": {
-"??2hknpBSMaterialProperties@f4m_141e12650@@SAPEAX_KPEAX@Z": "??2hknpBSMaterial@@SAPEAX_KPEAX@Z",
+"2": {
 "?DAT_142c86148@f4m_141e125d0@@3EA": "??_7hknpBSMaterialProperties@@6B@",
 "?DAT_142c86148@f4m_141e12600@@3PAEA": "??_7hknpBSMaterialProperties@@6B@",
 "?DAT_142c86148@f4m_141e12640@@3PAEA": "??_7hknpBSMaterialProperties@@6B@",
@@ -25,8 +24,6 @@
 "?getVtablehknpBSMaterialProperties_f@f4m_142b13ab0@@YAPEAXXZ": "getVtablehknpBSMaterialProperties",
 "?getVtablehknpBSMaterial_f@f4m_141e125c0@@YAPEAXXZ": "getVtablehknpBSMaterial",
 "?getVtablehknpBSMaterial_f@f4m_142b13b10@@YAPEBXXZ": "getVtablehknpBSMaterial",
-"?hkArrayBase_ctor@Obj_141e12620@f4m_141e12620@@QEAAPEAXXZ": "??0?$hkArrayBase@VhknpBSMaterial@@@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hkArray_ctor@Obj_141e12610@f4m_141e12610@@QEAAPEAXXZ": "??0?$hkArray@VhknpBSMaterial@@UhkContainerHeapAllocator@@@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hkClass_ctor@f4m_142b139d0@@YAXPEAXPEBD0I_KI2IPEBXI22II@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkClass_ctor@f4m_142b13a40@@YAXPEAXPEBD0I_JH2H0I20HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkReferencedObjectClass_f@f4m_142b139d0@@3PAEA": "?hkReferencedObjectClass@@3VhkClass@@B",
@@ -40,7 +37,6 @@
 "?hknpBSMaterialPropertiesTypeInfo_f@f4m_142b13ab0@@3PEBDEB": "?hknpBSMaterialPropertiesTypeInfo@@3VhkTypeInfo@@B",
 "?hknpBSMaterialProperties_Attributes@f4m_142b13a40@@3PAEA": "hknpBSMaterialProperties_Attributes",
 "?hknpBSMaterialProperties_ctor@f4m_141e12640@@YAPEAUObject@1@PEAU21@@Z": "??0hknpBSMaterialProperties@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hknpBSMaterialProperties_op_new@f4m_141e12660@@YAPEAX_JPEAX@Z": "??2hknpBSMaterialProperties@@SAPEAX_KPEAX@Z",
 "?hknpBSMaterialProperties_postFinish@f4m_141e12540@@YAX_J@Z": "?postFinish@hknpBSMaterialProperties@@SAXPEAX@Z",
 "?hknpBSMaterialProperties_staticClass@f4m_141e12580@@YAPEAXXZ": "?staticClass@hknpBSMaterialProperties@@SAAEBVhkClass@@XZ",
 "?hknpBSMaterialTypeInfo_f@f4m_142b13b10@@3UHavokTypeInfo@1@A": "?hknpBSMaterialTypeInfo@@3VhkTypeInfo@@B",

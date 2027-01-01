@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?ArchiveManager_TrimFileName@f4m_141b69ae0@@YAPEBDPEBD@Z": "?TrimFileName@ArchiveManager@@SAPEBDPEBD@Z",
 "?Archive_FindDirectory@f4m_141b69b40@@YA_NPEAUObject_141b69b40@1@AEAUHash_141b69b40@1@AEA_KPEBD@Z": "?FindDirectory@Archive@@QEAA_NAEAVBSHash@@AEA_KPEBD@Z",
 "?Archive_InvalidateFile@f4m_141b69b40@@YA_NPEAUObject_141b69b40@1@_KAEAUHash_141b69b40@1@PEBD@Z": "?InvalidateFile@Archive@@QEAA_N_KAEAVBSHash@@PEBD@Z",

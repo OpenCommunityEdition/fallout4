@@ -29,13 +29,3 @@ float GetAngleDelta_f(float a, float b, float* sign) {
     return x;
 }
 }   // namespace f4m_1400119b0
-
-// @f4 0x140012970
-// abs   math.h:499
-namespace f4m_140012970 {
-// Absolute value of a float.
-float abs_f(float value)
-{
-    return fabsf(value);
-}
-}   // namespace f4m_140012970

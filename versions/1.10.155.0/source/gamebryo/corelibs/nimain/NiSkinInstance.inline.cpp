@@ -1,0 +1,26 @@
+// The inline functions and templates of headers that the original's compiler wrote out for NiSkinInstance.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) NiSkinInstance;
+class __declspec(dllexport) NiSkinData;
+class __declspec(dllexport) NiBound;
+
+#include "gamebryo/corelibs/nimain/nibound.h"
+#include "gamebryo/corelibs/nimain/niskindata.h"
+#include "gamebryo/corelibs/nimain/niskininstance.h"
+#include "gamebryo/corelibs/nimain/niskinpartition.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+
+template NiPointer<NiSkinData>::NiPointer(NiSkinData *);
+template NiPointer<NiSkinPartition>::NiPointer<NiSkinPartition>();
+template NiPointer<NiSkinData>::~NiPointer<NiSkinData>();
+template NiPointer<NiSkinPartition>::~NiPointer<NiSkinPartition>();
+template NiPointer<NiSkinData> & NiPointer<NiSkinData>::operator=(NiPointer<NiSkinData> const &);
+template NiPointer<NiSkinData> & NiPointer<NiSkinData>::operator=(NiSkinData *);
+template NiPointer<NiSkinPartition> & NiPointer<NiSkinPartition>::operator=(NiPointer<NiSkinPartition> const &);
+template NiPointer<NiSkinPartition> & NiPointer<NiSkinPartition>::operator=(NiSkinPartition *);
+template NiSkinData * NiPointer<NiSkinData>::operator->() const;
+template NiSkinPartition * NiPointer<NiSkinPartition>::operator->() const;
+template NiSkinData * NiPointer<NiSkinData>::Acquire(NiSkinData *);
+template NiSkinPartition * NiPointer<NiSkinPartition>::Acquire(NiSkinPartition *);
+template void NiPointer<NiSkinData>::Release(NiSkinData *);
+template void NiPointer<NiSkinPartition>::Release(NiSkinPartition *);

@@ -1,51 +1,6 @@
 #include "f4_common.h"
 #include "Setting.h"
 
-// @f4 0x1429c69b0
-// `dynamic initializer for 'f3PArrowTiltUpAngle''   tesobjectweap.cpp:128
-namespace f4m_1429c69c0 {
-struct SettingMgr_1429c69c0 {
-    virtual void v0();
-    virtual void Register(void* setting);
-};
-
-extern "C" {
-extern __declspec(thread) uint32_t etMemContextS;
-extern SettingMgr_1429c69c0* SettingT_pCollection;
-extern uint8_t f3PArrowTiltUpAngle_f;
-void SettingT_InitCollection();
-void destroy_f3PArrowTiltUpAngle();
-int atexit_f(void (*fn)());
-}
-
-// Initializes and registers an INI setting under TLS context 0x63.
-// src: reasoned name
-int init_f3PArrowTiltUpAngle() {
-    uint32_t prev = etMemContextS;
-    etMemContextS = 0x63;
-    SettingT_InitCollection();
-    SettingT_pCollection->Register(&f3PArrowTiltUpAngle_f);
-    etMemContextS = prev;
-    return atexit_f(destroy_f3PArrowTiltUpAngle);
-}
-}   // namespace f4m_1429c69c0
-
-// @f4 0x1429c6c70
-// `dynamic initializer for 'fCombatSneak2HSwordMult''   tesobjectweap.cpp:637
-namespace f4m_1429c6c80 {
-// src: PC_PDB_2019 0x1429c6c80: fCombatSneak2HSwordMult. One definition, two functions: its dynamic initializer 0x1429c6c80 and its atexit
-// destructor 0x142b659d0.
-SettingT<GameSettingCollection> fCombatSneak2HSwordMult("fCombatSneak2HSwordMult", 1.0f);
-}   // namespace f4m_1429c6c80
-
-// @f4 0x1429c6ce0
-// `dynamic initializer for 'fCombatSneakBowMult''   tesobjectweap.cpp:639
-namespace f4m_1429c6cf0 {
-// src: PC_PDB_2019 0x1429c6cf0: fCombatSneakBowMult. One definition, two functions: its dynamic initializer 0x1429c6cf0 and its atexit
-// destructor 0x142b65a10.
-SettingT<GameSettingCollection> fCombatSneakBowMult("fCombatSneakBowMult", 2.0f);
-}   // namespace f4m_1429c6cf0
-
 // @f4 0x1429c6fc0
 // WeaponProperties::`dynamic initializer for 'fPropModScaleWeapcAccuracyBonus''   tesobjectweapbridge.cxx:611
 namespace f4m_1429c6fd0 {

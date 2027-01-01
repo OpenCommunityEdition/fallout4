@@ -1,18 +1,4 @@
 {
-"1": {
-"?BSCRC32_GenerateCRC@f4m_1414b00b0@@YAPEAXPEAX000I@Z": "?GenerateCRC@BSCRC32@@YAIAEAIPEIBD_KW4ForceCaseMode@1@I@Z",
-"?BSCRC32_GenerateCRC_2@f4m_1414b00b0@@YAPEAXPEAX000@Z": "?GenerateCRC@BSCRC32@@YAIAEAIPEIBD_KW4ForceCaseMode@1@@Z",
-"?BSStaticStringT_ctor@f4m_1414b0050@@YAPEAUObject@1@PEAU21@_K@Z": "??0?$BSStaticStringT@$0EAA@@@QEAA@PEBD@Z",
-"?BSStringT_Set@f4m_1414b0050@@YAXPEAUObject@1@_KI@Z": "?Set@?$BSStringT@D$0EAA@VFixedLengthMemoryManagementPol@@@@QEAA_NPEBD_K@Z",
-"?BSStringT_Set@f4m_1414b0080@@YAXPEAUObject@1@_KI@Z": "?Set@?$BSStringT@D$0EAA@VFixedLengthMemoryManagementPol@@@@QEAA_NPEBD_K@Z",
-"?BSStringT_ctor@f4m_1414b0080@@YAPEAUObject@1@PEAU21@_K@Z": "??0?$BSStringT@D$0EAA@VFixedLengthMemoryManagementPol@@@@QEAA@PEBD@Z",
-"?BSSubBehaviorUtils_DoesBehaviorWrap@f4m_1414b0030@@YA_NPEAX@Z": "?DoesBehaviorWrap@BSSubBehaviorUtils@@YA_NPEBD@Z",
-"?BSSubBehaviorUtils_IDValidForSubGraphData@f4m_1414b0010@@YA_NPEBUPair_1414b0010@1@@Z": "?IDValidForSubGraphData@BSSubBehaviorUtils@@YA_NAEBUSubgraphIdentifier@@@Z",
-"?BSstristr@f4m_1414b0030@@YAPEAXPEAXPEBD@Z": "?BSstristr@@YAPEBDPEBD0@Z",
-"?EmptyIdentifierSC_f@f4m_142adfc10@@3PAEA": "EmptyIdentifierSC",
-"?SubgraphDataUtils_init_EmptyIdentifierSC@f4m_142adfc10@@YAXXZ": "SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''",
-"?SubgraphIdentifier_ctor@f4m_142adfc10@@YAXPEAXH@Z": "??0SubgraphIdentifier@@QEAA@_K@Z"
-},
 "2": {
 "??0BSFixedString@f4m_1414afc10@@QEAA@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
 "??0BSFixedString@f4m_1414afeb0@@QEAA@XZ": "??0BSFixedString@@QEAA@XZ",
@@ -33,5 +19,15 @@
 "?QString@BSFixedString@f4m_1414afeb0@@QEBAPEBDXZ": "?QString@BSFixedString@@QEBAPEBDXZ",
 "?Set@?$BSStringT@D$0BAE@VFixedLengthMemoryManagementPol@f4m_1414afeb0@@@f4m_1414afeb0@@QEAA_NPEBD_K@Z": "?Set@?$BSStringT@D$0BAE@VFixedLengthMemoryManagementPol@@@@QEAA_NPEBD_K@Z",
 "?Set@?$BSStringT@D$0EAA@VFixedLengthMemoryManagementPol@f4m_1414afc10@@@f4m_1414afc10@@QEAA_NPEBD_K@Z": "?Set@?$BSStringT@D$0EAA@VFixedLengthMemoryManagementPol@@@@QEAA_NPEBD_K@Z"
+},
+"3": {
+"?BSCRC32_GenerateCRC@f4m_1414b00b0@@YAPEAXPEAX000I@Z": "?GenerateCRC@BSCRC32@@YAIAEAIPEIBD_KW4ForceCaseMode@1@I@Z",
+"?BSCRC32_GenerateCRC_2@f4m_1414b00b0@@YAPEAXPEAX000@Z": "?GenerateCRC@BSCRC32@@YAIAEAIPEIBD_KW4ForceCaseMode@1@@Z",
+"?BSSubBehaviorUtils_DoesBehaviorWrap@f4m_1414b0030@@YA_NPEAX@Z": "?DoesBehaviorWrap@BSSubBehaviorUtils@@YA_NPEBD@Z",
+"?BSSubBehaviorUtils_IDValidForSubGraphData@f4m_1414b0010@@YA_NPEBUPair_1414b0010@1@@Z": "?IDValidForSubGraphData@BSSubBehaviorUtils@@YA_NAEBUSubgraphIdentifier@@@Z",
+"?BSstristr@f4m_1414b0030@@YAPEAXPEAXPEBD@Z": "?BSstristr@@YAPEBDPEBD0@Z",
+"?EmptyIdentifierSC_f@f4m_142adfc10@@3PAEA": "EmptyIdentifierSC",
+"?SubgraphDataUtils_init_EmptyIdentifierSC@f4m_142adfc10@@YAXXZ": "SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''",
+"?SubgraphIdentifier_ctor@f4m_142adfc10@@YAXPEAXH@Z": "??0SubgraphIdentifier@@QEAA@_K@Z"
 }
 }

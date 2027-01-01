@@ -1,14 +1,4 @@
 {
-"1": {
-"??$ReadBlurFilter@UStreamContext@GFx@Scaleform@f4m_14242b510@@@GFx@Scaleform@f4m_14242b510@@YAXPEAUStreamContext@012@PEAUBlurFilterParams@Render@12@PEAM2IW4FilterType@512@I@Z": "??$ReadBlurFilter@UStreamContext@GFx@Scaleform@@@GFx@Scaleform@@YAXPEAUStreamContext@01@PEAUBlurFilterParams@Render@1@PEAM2IW4FilterType@41@I@Z",
-"??$ReadBlurFilter@VStream@GFx@Scaleform@f4m_14242b8b0@@@GFx@Scaleform@f4m_14242b8b0@@YAXPEAVStream@012@PEAUBlurFilterParams@Render@12@PEAM2IW4FilterType@512@I@Z": "??$ReadBlurFilter@VStream@GFx@Scaleform@@@GFx@Scaleform@@YAXPEAVStream@01@PEAUBlurFilterParams@Render@1@PEAM2IW4FilterType@41@I@Z",
-"?PopulateBuffer1@Stream@GFx@Scaleform@f4m_14242b8b0@@AEAA_NXZ": "?PopulateBuffer1@Stream@GFx@Scaleform@@AEAA_NXZ",
-"?PopulateBuffer@Stream@GFx@Scaleform@f4m_14242b8b0@@AEAA_NH@Z": "?PopulateBuffer@Stream@GFx@Scaleform@@AEAA_NH@Z",
-"?ReadRgba@Stream@GFx@Scaleform@f4m_14242b8b0@@QEAAXPEAVColor@Render@34@@Z": "?ReadRgba@Stream@GFx@Scaleform@@QEAAXPEAVColor@Render@3@@Z",
-"?Scaleform_Ptr_op_assign@f4m_14242a670@@YAPEAUObjectSlot@1@PEAU21@0@Z": "??$?4VColorMatrixFilter@Render@Scaleform@@@?$Ptr@VFilter@Render@Scaleform@@@Scaleform@@QEAAAEBV01@AEBV?$Ptr@VColorMatrixFilter@Render@Scaleform@@@1@@Z",
-"?Scaleform_RefCountImpl_AddRef@f4m_14242a670@@YAXPEAX@Z": "?AddRef@RefCountImpl@Scaleform@@QEAAXXZ",
-"?Scaleform_RefCountImpl_Release@f4m_14242a670@@YAXPEAX@Z": "?Release@RefCountImpl@Scaleform@@QEAAXXZ"
-},
 "2": {
 "??$LoadFilters@UStreamContext@GFx@Scaleform@f4m_14242a6b0@@@GFx@Scaleform@f4m_14242a6b0@@YAIPEAUStreamContext@012@PEAVFilterSet@Render@12@@Z": "??$LoadFilters@UStreamContext@GFx@Scaleform@@@GFx@Scaleform@@YAIPEAUStreamContext@01@PEAVFilterSet@Render@1@@Z",
 "??$LoadFilters@VStream@GFx@Scaleform@f4m_14242af30@@@GFx@Scaleform@f4m_14242af30@@YAIPEAVStream@012@PEAVFilterSet@Render@12@@Z": "??$LoadFilters@VStream@GFx@Scaleform@@@GFx@Scaleform@@YAIPEAVStream@01@PEAVFilterSet@Render@1@@Z",
@@ -39,5 +29,12 @@
 "?Scaleform_Memory_pGlobalHeap@f4m_14242af30@@3PEAVMemoryHeap@Scaleform@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?pGlobalHeap@Memory@Scaleform@f4m_14242a6b0@@2PEAVMemoryHeap@23@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "__ImageBase": "_sub_140000000"
+},
+"3": {
+"??$ReadBlurFilter@UStreamContext@GFx@Scaleform@f4m_14242b510@@@GFx@Scaleform@f4m_14242b510@@YAXPEAUStreamContext@012@PEAUBlurFilterParams@Render@12@PEAM2IW4FilterType@512@I@Z": "??$ReadBlurFilter@UStreamContext@GFx@Scaleform@@@GFx@Scaleform@@YAXPEAUStreamContext@01@PEAUBlurFilterParams@Render@1@PEAM2IW4FilterType@41@I@Z",
+"??$ReadBlurFilter@VStream@GFx@Scaleform@f4m_14242b8b0@@@GFx@Scaleform@f4m_14242b8b0@@YAXPEAVStream@012@PEAUBlurFilterParams@Render@12@PEAM2IW4FilterType@512@I@Z": "??$ReadBlurFilter@VStream@GFx@Scaleform@@@GFx@Scaleform@@YAXPEAVStream@01@PEAUBlurFilterParams@Render@1@PEAM2IW4FilterType@41@I@Z",
+"?PopulateBuffer1@Stream@GFx@Scaleform@f4m_14242b8b0@@AEAA_NXZ": "?PopulateBuffer1@Stream@GFx@Scaleform@@AEAA_NXZ",
+"?PopulateBuffer@Stream@GFx@Scaleform@f4m_14242b8b0@@AEAA_NH@Z": "?PopulateBuffer@Stream@GFx@Scaleform@@AEAA_NH@Z",
+"?ReadRgba@Stream@GFx@Scaleform@f4m_14242b8b0@@QEAAXPEAVColor@Render@34@@Z": "?ReadRgba@Stream@GFx@Scaleform@@QEAAXPEAVColor@Render@3@@Z"
 }
 }

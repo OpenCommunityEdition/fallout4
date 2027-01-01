@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "??0Slot@hclBufferLayout@f4m_141e07110@@QEAA@VhkFinishLoadedObjectFlag@2@@Z": "??0Slot@hclBufferLayout@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "??2Slot@hclBufferLayout@f4m_141e07130@@SAPEAX_KPEAX@Z": "??2Slot@hclBufferLayout@@SAPEAX_KPEAX@Z",
 "??2hclBufferLayout@f4m_141e07120@@SAPEAX_KPEAX@Z": "??2BufferElement@hclBufferLayout@@SAPEAX_KPEAX@Z",
@@ -22,7 +22,6 @@
 "?hclBufferLayout_BufferElementClass_Members_f@f4m_142b11990@@3PAEA": "hclBufferLayout_BufferElementClass_Members",
 "?hclBufferLayout_BufferElement_ctor@Obj_141e07100@f4m_141e07100@@QEAAPEAXXZ": "??0BufferElement@hclBufferLayout@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hclBufferLayout_SlotClass_Members_f@f4m_142b11a70@@3PAEA": "hclBufferLayout_SlotClass_Members",
-"?hclBufferLayout_op_new@f4m_141e07140@@YAPEAX_JPEAX@Z": "??2hclBufferLayout@@SAPEAX_KPEAX@Z",
 "?hclRuntimeConversionInfoVectorConversionEnum@f4m_142b11ad0@@3_KA": "?hclRuntimeConversionInfoVectorConversionEnum@@3PEBVhkClassEnum@@EB",
 "?hkClass_ctor@f4m_142b11990@@YAXPEAXPEBDHI_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkClass_ctor@f4m_142b119f0@@YAXPEAXPEBDHI_JH0I0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",

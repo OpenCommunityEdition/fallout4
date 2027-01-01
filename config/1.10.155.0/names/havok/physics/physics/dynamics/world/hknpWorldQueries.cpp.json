@@ -1,5 +1,29 @@
 {
-"1": {
+"2": {
+"?DAT_142c630d0@f4m_14151fc50@@3QBDB": "??_C@_02DNLMNFDE@Et?$AA@",
+"?acquireReadAccess@hknpThreadSafetyCheck@f4m_14151fc50@@QEAAXXZ": "?acquireReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
+"?acquireWriteAccess@hknpThreadSafetyCheck@f4m_14151f340@@QEAAXXZ": "?acquireWriteAccess@hknpThreadSafetyCheck@@QEAAXXZ",
+"?castRay@hknpWorld@f4m_14151fc50@@QEBAXAEBUhknpRayCastQuery@2@PEAVhknpCollisionQueryCollector@2@@Z": "?castRay@hknpWorld@@QEBAXAEBUhknpRayCastQuery@@PEAVhknpCollisionQueryCollector@@@Z",
+"?hkMonitorStream_m_instance@f4m_14151fc50@@3KA": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",
+"?releaseReadAccess@hknpThreadSafetyCheck@f4m_14151fc50@@QEAAXXZ": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
+"?releaseWriteAccess@hknpThreadSafetyCheck@f4m_14151f340@@QEAAXXZ": "?releaseWriteAccess@hknpThreadSafetyCheck@@QEAAXXZ",
+"?setShapeTagCodec@hknpWorld@f4m_14151f340@@QEAAXPEAVhknpShapeTagCodec@2@@Z": "?setShapeTagCodec@hknpWorld@@QEAAXPEAVhknpShapeTagCodec@@@Z"
+},
+"3": {
+"?getClosestPoint@hkcdGsk@f4m_1415210b0@@YA?AW4GetClosestPointStatus@12@PEBVhkcdVertex@2@H0HAEBUGetClosestPointInput@12@PEIAUCache@12@AEAUGetClosestPointOutput@12@@Z": "?getClosestPoint@hkcdGsk@@YA?AW4GetClosestPointStatus@1@PEBVhkcdVertex@@H0HAEBUGetClosestPointInput@1@PEIAUCache@1@AEAUGetClosestPointOutput@1@@Z",
+"?hknpCastShapeFuncs_castShapeConvex@f4m_1415210b0@@YAXPEAVhknpCollisionQueryContext@1@AEBUhknpShapeCastQuery@1@AEBUhknpShapeQueryInfo@1@PEBVhknpConvexShape@1@AEBUhknpQueryFilterData@1@2AEBVhkTransformf@@_NPEAVhknpCollisionQueryCollector@1@7@Z": "?castShapeConvex@hknpCastShapeFuncs@?A0x13c3f53c@@YAXPEAUhknpCollisionQueryContext@@AEBUhknpShapeCastQuery@@AEBUhknpShapeQueryInfo@@PEBVhknpShape@@AEBUhknpQueryFilterData@@2AEBVhkTransformf@@_NPEAVhknpCollisionQueryCollector@@7@Z",
+"?transformAabbIntoLocalSpace@hkAabbUtil@f4m_141522060@@YAXAEBVhkTransformf@@AEBVhkAabb@@AEAV4@@Z": "?transformAabbIntoLocalSpace@hkAabbUtil@@YAXAEBVhkTransformf@@AEBVhkAabb@@AEAV3@@Z",
+"hkMath_hkSse_floatHalf": "?hkSse_floatHalf@hkMath@@3QBHB",
+"hkMath_hkSse_floatThree": "?hkSse_floatThree@hkMath@@3QBHB"
+},
+"4": {
+"?acquireReadAccess@hknpThreadSafetyCheck@f4m_14151f5f0@@QEAAXXZ": "?acquireReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
+"?hkIntSpaceUtil_s_aabb16Max@f4m_14151f5f0@@3T__m128@@B": "?s_aabb16Max@hkIntSpaceUtil@@2T__m128@@B",
+"?hkMonitorStream__m_instance@f4m_14151f5f0@@3V?$hkThreadLocalData@PEAVhkMonitorStream@f4m_14151f5f0@@@@A": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",
+"?queryAabb@hknpWorld@f4m_14151f5f0@@QEBAXAEBUhknpAabbQuery@2@PEAVhknpCollisionQueryCollector@2@@Z": "?queryAabb@hknpWorld@@QEBAXAEBUhknpAabbQuery@@PEAVhknpCollisionQueryCollector@@@Z",
+"?releaseReadAccess@hknpThreadSafetyCheck@f4m_14151f5f0@@QEAAXXZ": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ"
+},
+"5": {
 "??_7hknpFlippedGetClosestPointsQueryCollector@f4m_141521c70@@6B@": "??_7hknpFlippedGetClosestPointsQueryCollector@@6B@",
 "?DAT_142c630d0@f4m_14151f470@@3QBDB": "??_C@_02DNLMNFDE@Et?$AA@",
 "?DAT_142c630d0@f4m_141521f30@@3QBDB": "??_C@_02DNLMNFDE@Et?$AA@",
@@ -12,8 +36,6 @@
 "?acquireReadAccess@hknpThreadSafetyCheck@f4m_14151f470@@QEAAXXZ": "?acquireReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
 "?convexVsConvex@hknpClosestPointFuncs@anon_141520060@f4m_141520060@@YAXPEAUhknpCollisionQueryContext@3@AEBUhknpClosestPointsQuery@3@AEBUhknpShapeQueryInfo@3@PEBVhknpShape@3@AEBUhknpQueryFilterData@3@2AEBVhkTransformf@@_NPEAVhknpCollisionQueryCollector@3@@Z": "?convexVsConvex@hknpClosestPointFuncs@?A0x13c3f53c@@YAXPEAUhknpCollisionQueryContext@@AEBUhknpClosestPointsQuery@@AEBUhknpShapeQueryInfo@@PEBVhknpShape@@AEBUhknpQueryFilterData@@2AEBVhkTransformf@@_NPEAVhknpCollisionQueryCollector@@@Z",
 "?getClosestPoint@hkcdGsk@f4m_141520060@@YA?AW4GetClosestPointStatus@12@PEBVhkcdVertex@2@H0HAEBUGetClosestPointInput@12@PEIAUCache@12@AEAUGetClosestPointOutput@12@@Z": "?getClosestPoint@hkcdGsk@@YA?AW4GetClosestPointStatus@1@PEBVhkcdVertex@@H0HAEBUGetClosestPointInput@1@PEIAUCache@1@AEAUGetClosestPointOutput@1@@Z",
-"?hkContainerHeapAllocator_s_alloc@f4m_141521ec0@@3VAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkInplaceArray_dtor@f4m_141521ec0@@YAXPEAUValueBuffer@1@@Z": "??1?$hkInplaceArray@UhknpBodyId@@$0BAA@UhkContainerHeapAllocator@@@@QEAA@XZ",
 "?hkIntSpaceUtil_s_aabb16Max@f4m_14151f470@@3T__m128@@B": "?s_aabb16Max@hkIntSpaceUtil@@2T__m128@@B",
 "?hkMonitorStream_m_instance@f4m_14151f470@@3KA": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",
 "?hkMonitorStream_m_instance@f4m_14151fd40@@3HA": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",
@@ -54,29 +76,5 @@
 "hkMath_hkSse_floatThree": "?hkSse_floatThree@hkMath@@3QBHB",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hknpClosestPointFuncs_compoundVsShape": "?compoundVsShape@hknpClosestPointFuncs@?A0x13c3f53c@@YAXPEAUhknpCollisionQueryContext@@AEBUhknpClosestPointsQuery@@AEBUhknpShapeQueryInfo@@PEBVhknpShape@@AEBUhknpQueryFilterData@@2AEBVhkTransformf@@_NPEAVhknpCollisionQueryCollector@@@Z"
-},
-"2": {
-"?DAT_142c630d0@f4m_14151fc50@@3QBDB": "??_C@_02DNLMNFDE@Et?$AA@",
-"?acquireReadAccess@hknpThreadSafetyCheck@f4m_14151fc50@@QEAAXXZ": "?acquireReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
-"?acquireWriteAccess@hknpThreadSafetyCheck@f4m_14151f340@@QEAAXXZ": "?acquireWriteAccess@hknpThreadSafetyCheck@@QEAAXXZ",
-"?castRay@hknpWorld@f4m_14151fc50@@QEBAXAEBUhknpRayCastQuery@2@PEAVhknpCollisionQueryCollector@2@@Z": "?castRay@hknpWorld@@QEBAXAEBUhknpRayCastQuery@@PEAVhknpCollisionQueryCollector@@@Z",
-"?hkMonitorStream_m_instance@f4m_14151fc50@@3KA": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",
-"?releaseReadAccess@hknpThreadSafetyCheck@f4m_14151fc50@@QEAAXXZ": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
-"?releaseWriteAccess@hknpThreadSafetyCheck@f4m_14151f340@@QEAAXXZ": "?releaseWriteAccess@hknpThreadSafetyCheck@@QEAAXXZ",
-"?setShapeTagCodec@hknpWorld@f4m_14151f340@@QEAAXPEAVhknpShapeTagCodec@2@@Z": "?setShapeTagCodec@hknpWorld@@QEAAXPEAVhknpShapeTagCodec@@@Z"
-},
-"3": {
-"?getClosestPoint@hkcdGsk@f4m_1415210b0@@YA?AW4GetClosestPointStatus@12@PEBVhkcdVertex@2@H0HAEBUGetClosestPointInput@12@PEIAUCache@12@AEAUGetClosestPointOutput@12@@Z": "?getClosestPoint@hkcdGsk@@YA?AW4GetClosestPointStatus@1@PEBVhkcdVertex@@H0HAEBUGetClosestPointInput@1@PEIAUCache@1@AEAUGetClosestPointOutput@1@@Z",
-"?hknpCastShapeFuncs_castShapeConvex@f4m_1415210b0@@YAXPEAVhknpCollisionQueryContext@1@AEBUhknpShapeCastQuery@1@AEBUhknpShapeQueryInfo@1@PEBVhknpConvexShape@1@AEBUhknpQueryFilterData@1@2AEBVhkTransformf@@_NPEAVhknpCollisionQueryCollector@1@7@Z": "?castShapeConvex@hknpCastShapeFuncs@?A0x13c3f53c@@YAXPEAUhknpCollisionQueryContext@@AEBUhknpShapeCastQuery@@AEBUhknpShapeQueryInfo@@PEBVhknpShape@@AEBUhknpQueryFilterData@@2AEBVhkTransformf@@_NPEAVhknpCollisionQueryCollector@@7@Z",
-"?transformAabbIntoLocalSpace@hkAabbUtil@f4m_141522060@@YAXAEBVhkTransformf@@AEBVhkAabb@@AEAV4@@Z": "?transformAabbIntoLocalSpace@hkAabbUtil@@YAXAEBVhkTransformf@@AEBVhkAabb@@AEAV3@@Z",
-"hkMath_hkSse_floatHalf": "?hkSse_floatHalf@hkMath@@3QBHB",
-"hkMath_hkSse_floatThree": "?hkSse_floatThree@hkMath@@3QBHB"
-},
-"4": {
-"?acquireReadAccess@hknpThreadSafetyCheck@f4m_14151f5f0@@QEAAXXZ": "?acquireReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
-"?hkIntSpaceUtil_s_aabb16Max@f4m_14151f5f0@@3T__m128@@B": "?s_aabb16Max@hkIntSpaceUtil@@2T__m128@@B",
-"?hkMonitorStream__m_instance@f4m_14151f5f0@@3V?$hkThreadLocalData@PEAVhkMonitorStream@f4m_14151f5f0@@@@A": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",
-"?queryAabb@hknpWorld@f4m_14151f5f0@@QEBAXAEBUhknpAabbQuery@2@PEAVhknpCollisionQueryCollector@2@@Z": "?queryAabb@hknpWorld@@QEBAXAEBUhknpAabbQuery@@PEAVhknpCollisionQueryCollector@@@Z",
-"?releaseReadAccess@hknpThreadSafetyCheck@f4m_14151f5f0@@QEAAXXZ": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ"
 }
 }

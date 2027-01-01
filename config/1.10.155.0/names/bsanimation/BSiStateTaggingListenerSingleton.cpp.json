@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?BSResource_EntryDBBase_ForceLoadEntry@f4m_1416fd6a0@@YAXPEAXPEAUManagedObject@1@@Z": "?ForceLoadEntry@?$EntryDBBase@U?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@BSResource@@IEAAXPEAV?$Entry@PEAVBSAnimationDBData@@UCArgs@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@2@@Z",
 "?BSResource_EntryDBBase_ForceLoadEntry@f4m_1416fd6f0@@YAXPEAXPEAUManagedObject@1@@Z": "?ForceLoadEntry@?$EntryDBBase@U?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@BSResource@@IEAAXPEAV?$Entry@PEAVBSAnimationDBData@@UCArgs@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@2@@Z",
 "?BSResource_Streamer_RescheduleEntry@f4m_1416fd610@@YAXPEAX0I@Z": "?RescheduleEntry@?$Streamer@V?$RHandleType@V?$Entry@PEAVBSAnimationDBData@@UCArgs@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@2@@BSResource@@$0EAA@@BSResource@@QEAAXPEAV?$Entry@PEAVBSAnimationDBData@@UCArgs@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@2@I@Z",
@@ -10,8 +10,6 @@
 "?BSiStateTaggingListenerSingleton_ctor@f4m_1416fd500@@YAPEAUBSiStateTaggingListenerSingleton@1@PEAU21@@Z": "??0BSiStateTaggingListenerSingleton@@QEAA@XZ",
 "?BSiStateTaggingListenerSingleton_dtor@f4m_1416fd550@@YAXPEAUObject@1@@Z": "??1BSiStateTaggingListenerSingleton@@UEAA@XZ",
 "?DAT_142dc1a60@f4m_1416fd550@@3PAPEAXA": "??_7BSiStateTaggingListenerSingleton@@6B@",
-"?DAT_1438cc980@f4m_1416fd870@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_1416fd870@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_1438ccfd0@f4m_1416fd610@@3PEAEEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@XZ@4PEAV34@EA",
 "?DAT_1438ccfd0@f4m_1416fd6a0@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@XZ@4PEAV34@EA",
 "?DAT_1438ccfd0@f4m_1416fd6f0@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@XZ@4PEAV34@EA",
@@ -19,10 +17,6 @@
 "?DestroySingleton@f4m_1416fd800@@YAPEAUBSiStateTaggingListenerSingleton@1@PEAU21@I@Z": "??_EBSiStateTaggingListenerSingleton@@UEAAPEAXI@Z",
 "?EmptyIdentifierSC_f@f4m_142ae1000@@3PAEA": "EmptyIdentifierSC",
 "?IiStateTaggingListenerSingleton_dtor@f4m_1416fd550@@YA_KXZ": "??1IiStateTaggingListenerSingleton@@MEAA@XZ",
-"?IiStateTaggingListenerSingleton_dtor@f4m_1416fd870@@YAXPEAXH@Z": "??1IiStateTaggingListenerSingleton@@MEAA@XZ",
-"?IiStateTaggingListenerSingleton_scalar_deleting_destructor@f4m_1416fd870@@YAPEAXPEAXH@Z": "??_EIiStateTaggingListenerSingleton@@MEAAPEAXI@Z",
-"?MemoryManager_Deallocate@f4m_1416fd870@@YAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_UpdateInitState@f4m_1416fd870@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?SubgraphDataUtils_init_EmptyIdentifierSC@f4m_142ae1000@@YAXXZ": "SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''",
 "?SubgraphIdentifier_ctor@f4m_142ae1000@@YAXPEAXH@Z": "??0SubgraphIdentifier@@QEAA@_K@Z",
 "?atexit_f@f4m_142ae0ff0@@YAXP6AXXZ@Z": "atexit",

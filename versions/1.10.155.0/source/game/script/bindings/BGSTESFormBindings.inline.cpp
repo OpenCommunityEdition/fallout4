@@ -1,0 +1,31 @@
+// The inline functions and templates of headers that the original's compiler wrote out for BGSTESFormBindings.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#include "bscore/bstobjectarena.h"
+#include "bsscript/bsscripttypetraits.h"
+#include "shared/formcomponents/tesform.h"
+#include "shared/tesforms/character/bgskeyword.h"
+
+template unsigned int BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::Add<BGSKeyword *>(BGSKeyword *);
+template BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>();
+template BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BGSKeyword const **, BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::Page *);
+template BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::Iterator const &);
+template BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::Page::Page(BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::Page **&);
+template BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>();
+template bool BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator==(BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
+template bool BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator!=(BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
+template BGSKeyword const *& BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
+template BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
+template unsigned int BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::Add(BGSKeyword const *&&);
+template BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::Begin() const;
+template void BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
+template BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::End() const;
+template bool BSScript::SelfTraits<TESForm>::IsValid(TESForm *&);
+template char const * BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::PageEnd(BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::Page const *);
+template BGSKeyword const *const * BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::PageEndT(BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::Page const *);
+template bool BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::QEmpty() const;
+template unsigned int BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::QSize() const;
+template void BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
+template void * BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::Reserve();
+template TESForm * BSScript::SelfTraits<TESForm>::TypeToPointer(TESForm *&);
+template BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::begin() const;
+template BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::end() const;

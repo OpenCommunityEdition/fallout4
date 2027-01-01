@@ -1,5 +1,15 @@
 {
-"1": {
+"2": {
+"??0BSSystemFile@f4m_141b3e7e0@@QEAA@PEBDW4AccessMode@01@W4OpenMode@01@_N_K3@Z": "??0BSSystemFile@@QEAA@PEBDW4AccessMode@0@W4OpenMode@0@_N_K3@Z",
+"??0BSSystemFile@f4m_141b3e7e0@@QEAA@XZ": "??0BSSystemFile@@QEAA@XZ",
+"??0NiBinaryStream_NiBinaryStream_ctor@f4m_141b3e7e0@@QEAA@XZ": "??0NiBinaryStream@@QEAA@XZ",
+"??0NiFile@f4m_141b3e7e0@@QEAA@PEBDW4OpenMode@01@_K@Z": "??0NiFile@@QEAA@PEBDW4OpenMode@0@_K@Z",
+"??1BSSystemFile@f4m_141b3e7e0@@QEAA@XZ": "??1BSSystemFile@@QEAA@XZ",
+"??4BSSystemFile@f4m_141b3e7e0@@QEAAAEAV01@AEAV01@@Z": "??4BSSystemFile@@QEAAAEAV0@AEAV0@@Z",
+"??_7NiFile@f4m_141b3e7e0@@6B@": "??_7NiFile@@6B@",
+"?NiMalloc@f4m_141b3e7e0@@YAPEAX_K@Z": "?_NiMalloc@@YAPEAX_K@Z"
+},
+"3": {
 "?BSSystemDir_ctor@f4m_141b3ede0@@YAXPEAX0@Z": "??0BSSystemDir@@QEAA@PEBD@Z",
 "?BSSystemDir_dtor@f4m_141b3ede0@@YAXPEAX@Z": "??1BSSystemDir@@QEAA@XZ",
 "?BSSystemFile_DoGetSize@f4m_141b3ea00@@YA_K_K0@Z": "?DoGetSize@BSSystemFile@@AEBA?AW4ErrorCode@1@AEA_K@Z",
@@ -44,15 +54,5 @@
 "NiFile_GetActualFilePosition": "?GetActualFilePosition@NiFile@@QEAA_KXZ",
 "NiFile_dtor": "??1NiFile@@UEAA@XZ",
 "NiFree": "?_NiFree@@YAXPEAX@Z"
-},
-"2": {
-"??0BSSystemFile@f4m_141b3e7e0@@QEAA@PEBDW4AccessMode@01@W4OpenMode@01@_N_K3@Z": "??0BSSystemFile@@QEAA@PEBDW4AccessMode@0@W4OpenMode@0@_N_K3@Z",
-"??0BSSystemFile@f4m_141b3e7e0@@QEAA@XZ": "??0BSSystemFile@@QEAA@XZ",
-"??0NiBinaryStream_NiBinaryStream_ctor@f4m_141b3e7e0@@QEAA@XZ": "??0NiBinaryStream@@QEAA@XZ",
-"??0NiFile@f4m_141b3e7e0@@QEAA@PEBDW4OpenMode@01@_K@Z": "??0NiFile@@QEAA@PEBDW4OpenMode@0@_K@Z",
-"??1BSSystemFile@f4m_141b3e7e0@@QEAA@XZ": "??1BSSystemFile@@QEAA@XZ",
-"??4BSSystemFile@f4m_141b3e7e0@@QEAAAEAV01@AEAV01@@Z": "??4BSSystemFile@@QEAAAEAV0@AEAV0@@Z",
-"??_7NiFile@f4m_141b3e7e0@@6B@": "??_7NiFile@@6B@",
-"?NiMalloc@f4m_141b3e7e0@@YAPEAX_K@Z": "?_NiMalloc@@YAPEAX_K@Z"
 }
 }

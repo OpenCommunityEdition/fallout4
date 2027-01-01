@@ -1,82 +1,64 @@
 #include "f4_common.h"
+#include "MemoryManager.h"
+#include <stdint.h>
+#include "BSTArray.h"
+#include <new>
+#include "NiPoint3.h"
 #include "Setting.h"
+#include "BSSpinLock.h"
+#include <intrin.h>
+#include "BSFixedString.h"
 
-// @f4 0x142a87250
-// `dynamic initializer for 'fLocalCompanionMapLoadedAreaRadius''   pipboymapmenu.cpp:63
-namespace f4m_142a87260 {
-// src: PC_PDB_2019 0x142a87260: fLocalCompanionMapLoadedAreaRadius. One definition, two functions: its dynamic initializer 0x142a87260 and its atexit
-// destructor 0x142bcea30.
-SettingT<INISettingCollection> fLocalCompanionMapLoadedAreaRadius("fLocalCompanionMapLoadedAreaRadius:MapMenu", 4096.0f);
-}   // namespace f4m_142a87260
+// @f4 0x140b8bd50
+// BSTScatterTableBase<BSTScatterTableTraits<MapMarkerData const *,PipboyObject *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<MapMarkerData const *>,BSTScatterTableHeapAllocator<BSTS   bstscattertable.h:1340
+namespace f4m_140b8bd60 {
+struct TargetObject {
+    uint32_t unk_field_1;
+    uint32_t field_0x04;
+    uint64_t unk_field_2;
+    void* field_0x10;
+    uint64_t unk_field_3;
+    void* field_0x20;
+};
 
-// @f4 0x142a872c0
-// `dynamic initializer for 'fLocalCompanionMapLoadedAreaRadius_Interior''   pipboymapmenu.cpp:64
-namespace f4m_142a872d0 {
-// src: PC_PDB_2019 0x142a872d0: fLocalCompanionMapLoadedAreaRadius_Interior. One definition, two functions: its dynamic initializer 0x142a872d0 and its atexit
-// destructor 0x142bcea70.
-SettingT<INISettingCollection> fLocalCompanionMapLoadedAreaRadius_Interior("fLocalCompanionMapLoadedAreaRadius_Interior:MapMenu", 4096.0f);
-}   // namespace f4m_142a872d0
+extern "C" void* BSTScatterTableBase_EndImpl(TargetObject* this_ptr, void** out_ptr_pair) {
+    void* base_ptr = this_ptr->field_0x20;
 
-// @f4 0x142a87330
-// `dynamic initializer for 'fLocalCompanionMapMinFrustumWidth_G''   pipboymapmenu.cpp:65
-namespace f4m_142a87340 {
-// src: PC_PDB_2019 0x142a87340: fLocalCompanionMapMinFrustumWidth_G. One definition, two functions: its dynamic initializer 0x142a87340 and its atexit
-// destructor 0x142bceab0.
-SettingT<INISettingCollection> fLocalCompanionMapMinFrustumWidth_G("fLocalCompanionMapMinFrustumWidth:MapMenu", 4096.0f);
-}   // namespace f4m_142a87340
+    if (base_ptr != nullptr) {
+        uint32_t index = this_ptr->field_0x04;
+        
+        
+        void* calculated_ptr = (void*)((uint8_t*)base_ptr + (uintptr_t)index * 24);
+        
+        out_ptr_pair[0] = calculated_ptr;
+        out_ptr_pair[1] = calculated_ptr;
+        return out_ptr_pair;
+    }
 
-// @f4 0x142a873a0
-// `dynamic initializer for 'fLocalCompanionMapMinFrustumWidth_Interior_G''   pipboymapmenu.cpp:66
-namespace f4m_142a873b0 {
-// src: PC_PDB_2019 0x142a873b0: fLocalCompanionMapMinFrustumWidth_Interior_G. One definition, two functions: its dynamic initializer 0x142a873b0 and its atexit
-// destructor 0x142bceaf0.
-SettingT<INISettingCollection> fLocalCompanionMapMinFrustumWidth_Interior_G("fLocalCompanionMapMinFrustumWidth_Interior:MapMenu", 4096.0f);
-}   // namespace f4m_142a873b0
+    out_ptr_pair[0] = nullptr;
+    out_ptr_pair[1] = nullptr;
+    return out_ptr_pair;
+}
+}   // namespace f4m_140b8bd60
 
-// @f4 0x142a87410
-// `dynamic initializer for 'fLocalCompanionMapRatio''   pipboymapmenu.cpp:61
-namespace f4m_142a87420 {
-// src: PC_PDB_2019 0x142a87420: fLocalCompanionMapRatio. One definition, two functions: its dynamic initializer 0x142a87420 and its atexit
-// destructor 0x142bceb30.
-SettingT<INISettingCollection> fLocalCompanionMapRatio("fLocalCompanionMapRatio:MapMenu", 0.63f);
-}   // namespace f4m_142a87420
+// @f4 0x140b8bdc0
+// BSTScatterTableKernel<BSTScatterTableTraits<MapMarkerData const *,PipboyObject *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<MapMarkerData const *>,BSTScatterTableHeapAllocator<BS   bstscattertable.h:171
+namespace f4m_140b8bdd0 {
+// addr: 0x140cd2190
+// src: reasoned name
 
-// @f4 0x142a87480
-// `dynamic initializer for 'fLocalMapLoadedAreaRadius''   pipboymapmenu.cpp:49
-namespace f4m_142a87490 {
-// src: PC_PDB_2019 0x142a87490: fLocalMapLoadedAreaRadius. One definition, two functions: its dynamic initializer 0x142a87490 and its atexit
-// destructor 0x142bceb70.
-SettingT<INISettingCollection> fLocalMapLoadedAreaRadius("fLocalMapLoadedAreaRadius:MapMenu", 4096.0f);
-}   // namespace f4m_142a87490
+struct Node140cd2190 {
+    char pad[0x10];
+    void* field10;
+};
 
-// @f4 0x142a874f0
-// `dynamic initializer for 'fLocalMapLoadedAreaRadius_Interior''   pipboymapmenu.cpp:50
-namespace f4m_142a87500 {
-// src: PC_PDB_2019 0x142a87500: fLocalMapLoadedAreaRadius_Interior. One definition, two functions: its dynamic initializer 0x142a87500 and its atexit
-// destructor 0x142bcebb0.
-SettingT<INISettingCollection> fLocalMapLoadedAreaRadius_Interior("fLocalMapLoadedAreaRadius_Interior:MapMenu", 4096.0f);
-}   // namespace f4m_142a87500
-
-// @f4 0x142a87560
-// `dynamic initializer for 'fLocalMapMinFrustumWidth_G''   pipboymapmenu.cpp:51
-namespace f4m_142a87570 {
-// src: PC_PDB_2019 0x142a87570: fLocalMapMinFrustumWidth_G. One definition, two functions: its dynamic initializer 0x142a87570 and its atexit
-// destructor 0x142bcebf0.
-SettingT<INISettingCollection> fLocalMapMinFrustumWidth_G("fLocalMapMinFrustumWidth:MapMenu", 4096.0f);
-}   // namespace f4m_142a87570
-
-// @f4 0x142a875d0
-// `dynamic initializer for 'fLocalMapMinFrustumWidth_Interior_G''   pipboymapmenu.cpp:52
-namespace f4m_142a875e0 {
-// src: PC_PDB_2019 0x142a875e0: fLocalMapMinFrustumWidth_Interior_G. One definition, two functions: its dynamic initializer 0x142a875e0 and its atexit
-// destructor 0x142bcec30.
-SettingT<INISettingCollection> fLocalMapMinFrustumWidth_Interior_G("fLocalMapMinFrustumWidth_Interior:MapMenu", 4096.0f);
-}   // namespace f4m_142a875e0
-
-// @f4 0x142a87640
-// `dynamic initializer for 'fMapMoveSpeedMult_G''   pipboymapmenu.cpp:68
-namespace f4m_142a87650 {
-// src: PC_PDB_2019 0x142a87650: fMapMoveSpeedMult_G. One definition, two functions: its dynamic initializer 0x142a87650 and its atexit
-// destructor 0x142bcec70.
-SettingT<INISettingCollection> fMapMoveSpeedMult_G("fMapMoveSpeedMult_G:MapMenu", 65.0f);
-}   // namespace f4m_142a87650
+Node140cd2190* BSTScatterTableKernel_GetOccupied(Node140cd2190* cur, Node140cd2190* end)
+{
+    auto keepGoing = [](Node140cd2190* c, Node140cd2190* e) {
+        return c < e && c->field10 == nullptr;
+    };
+    while (keepGoing(cur, end))
+        cur = (Node140cd2190*)((char*)cur + 0x18);
+    return cur;
+}
+}   // namespace f4m_140b8bdd0

@@ -1,5 +1,13 @@
 {
-"1": {
+"2": {
+"?BSNavmesh_ComputeTriangleZForLocation@BSNavmesh@f4m_14074baa0@@QEAA_NGAEBVNiPoint3@2@AEAM@Z": "?ComputeTriangleZForLocation@BSNavmesh@@QEBA_NGAEBVNiPoint3@@AEAM@Z",
+"?BSNavmesh_FindClosestTriangleForLocation@BSNavmesh@f4m_14074baa0@@QEAA_NAEBVNiPoint3@2@AEAGAEA_NPEAX@Z": "?FindClosestTriangleForLocation@BSNavmesh@@QEBA_NAEBVNiPoint3@@AEAGAEA_NPEAM@Z",
+"?BSReadWriteLock_LockForRead@ReferenceLock@f4m_14074baa0@@QEAAXXZ": "?LockForRead@BSReadWriteLock@@QEAAXXZ",
+"?BSReadWriteLock_UnlockRead@ReferenceLock@f4m_14074baa0@@QEAAXXZ": "?UnlockRead@BSReadWriteLock@@QEAAXXZ",
+"?FindClosestNavmeshAndTriangleForPoint@NavMeshArray@f4m_14074baa0@@QEAA_NAEBVNiPoint3@2@AEAV?$BSTSmartPointer@VNavMesh@f4m_14074baa0@@UBSTSmartPointerIntrusiveRefCount@2@@2@AEAG@Z": "?FindClosestNavmeshAndTriangleForPoint@NavMeshArray@@QEAA_NAEBVNiPoint3@@AEAV?$BSTSmartPointer@VNavMesh@@UBSTSmartPointerIntrusiveRefCount@@@@AEAG@Z",
+"?NavMeshArray_ArrayAccessLock@f4m_14074baa0@@3UReferenceLock@1@A": "?ArrayAccessLock@NavMeshArray@@0VBSReadWriteLock@@A"
+},
+"4": {
 "?AddExpiredNavmesh@BSPathing@f4m_14074b700@@QEAAXPEAVBSNavmesh@2@@Z": "?AddExpiredNavmesh@BSPathing@@QEAAXPEAVBSNavmesh@@@Z",
 "?BSNavmesh_FindTriangleForLocation@f4m_14074b9a0@@YAGPEAUSub_14074b9a0@1@PEAX@Z": "?FindTriangleForLocation@BSNavmesh@@QEBAGAEBVNiPoint3@@@Z",
 "?BSNavmesh_IsPointInsideNavmesh@f4m_14074b8f0@@YA_NPEBQEBDPEBD@Z": "?IsPointInsideNavmesh@BSNavmesh@@QEAA_NAEBVNiPoint3@@@Z",
@@ -21,19 +29,13 @@
 "?BSReadWriteLock_UnlockWrite@f4m_14074b6b0@@YAXPEAX@Z": "?UnlockWrite@BSReadWriteLock@@QEAAXXZ",
 "?BSReadWriteLock_ctor@f4m_142a64ae0@@YAXPEAX@Z": "??0BSReadWriteLock@@QEAA@XZ",
 "?BSTArray_ForEach@ItemArray@f4m_14074be80@@QEAAIXZ": "??$ForEach@V<lambda_6350d609f5e3a8f95d94ac68ceed0b37>@@@?$BSTArray@V?$BSTSmartPointer@VNavMesh@@UBSTSmartPointerIntrusiveRefCount@@@@VBSTArrayHeapAllocator@@@@QEAA?AW4ForEachResult@BSContainer@@AEBV<lambda_6350d609f5e3a8f95d94ac68ceed0b37>@@@Z",
-"?BSTArray_MoveItems@f4m_14074c030@@YAXPEAUCharPtrArray@1@III@Z": "?MoveItems@?$BSTArray@V?$BSTSmartPointer@VNavMesh@@UBSTSmartPointerIntrusiveRefCount@@@@VBSTArrayHeapAllocator@@@@AEAAXIII@Z",
 "?BSTArray_Remove@f4m_14074bcd0@@YAXPEAUObject@1@II@Z": "?Remove@?$BSTArray@V?$BSTSmartPointer@VNavMesh@@UBSTSmartPointerIntrusiveRefCount@@@@VBSTArrayHeapAllocator@@@@QEAAXII@Z",
-"?BSTArray_Remove@f4m_14074c060@@YAXPEAUArr_14074c060@1@II@Z": "?Remove@?$BSTArray@V?$BSTSmartPointer@VNavMesh@@UBSTSmartPointerIntrusiveRefCount@@@@VBSTArrayHeapAllocator@@@@QEAAXII@Z",
 "?ClearAllMeshes@NavMeshArray@f4m_14074b700@@QEAAXXZ": "?ClearAllMeshes@NavMeshArray@@QEAAXXZ",
 "?DAT_1458cd038@f4m_14074b700@@3PEAVBSPathing@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPathing@@U?$BSTSingletonSDMOpStaticBuffer@VPathing@@@@@@@@CAAEAPEAVPathing@@XZ@4PEAV3@EA",
 "?DAT_1458cd038@f4m_14074bcd0@@3_KA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPathing@@U?$BSTSingletonSDMOpStaticBuffer@VPathing@@@@@@@@CAAEAPEAVPathing@@XZ@4PEAV3@EA",
 "?DAT_1458cd038@f4m_14074bd60@@3_KA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPathing@@U?$BSTSingletonSDMOpStaticBuffer@VPathing@@@@@@@@CAAEAPEAVPathing@@XZ@4PEAV3@EA",
 "?DAT_1458cd038@f4m_14074bd90@@3_KA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPathing@@U?$BSTSingletonSDMOpStaticBuffer@VPathing@@@@@@@@CAAEAPEAVPathing@@XZ@4PEAV3@EA",
 "?DAT_1458cd038@f4m_14074be80@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPathing@@U?$BSTSingletonSDMOpStaticBuffer@VPathing@@@@@@@@CAAEAPEAVPathing@@XZ@4PEAV3@EA",
-"?Find_2@f4m_14074be30@@YAHPEAUPointerArray@1@AEBQEAX@Z": "??$Find@V?$BSTSmartPointer@VNavMesh@@UBSTSmartPointerIntrusiveRefCount@@@@VBSTArrayHeapAllocator@@V1@@@YAIAEBV?$BSTArray@V?$BSTSmartPointer@VNavMesh@@UBSTSmartPointerIntrusiveRefCount@@@@VBSTArrayHeapAllocator@@@@AEBV?$BSTSmartPointer@VNavMesh@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
-"?Find_f@f4m_14074bde0@@YAHPEAUBSTPointerArray@1@PEBQEAXI@Z": "??$Find@V?$BSTSmartPointer@VNavMesh@@UBSTSmartPointerIntrusiveRefCount@@@@U?$ArrayEqualFunctor@V?$BSTSmartPointer@VNavMesh@@UBSTSmartPointerIntrusiveRefCount@@@@V1@@@VBSTArrayHeapAllocator@@V1@@@YAIAEBV?$BSTArray@V?$BSTSmartPointer@VNavMesh@@UBSTSmartPointerIntrusiveRefCount@@@@VBSTArrayHeapAllocator@@@@AEBV?$BSTSmartPointer@VNavMesh@@UBSTSmartPointerIntrusiveRefCount@@@@IAEBU?$ArrayEqualFunctor@V?$BSTSmartPointer@VNavMesh@@UBSTSmartPointerIntrusiveRefCount@@@@V1@@@@Z",
-"?GetNavMeshIndex@NavMeshArray@f4m_14074bf10@@QEAAII@Z": "?GetNavMeshIndex@NavMeshArray@@IEAAII@Z",
-"?LockForRead@BSReadWriteLock@f4m_14074bf10@@QEAAXXZ": "?LockForRead@BSReadWriteLock@@QEAAXXZ",
 "?LockForWrite@BSReadWriteLock@f4m_14074b700@@QEAAXXZ": "?LockForWrite@BSReadWriteLock@@QEAAXXZ",
 "?LockForWrite@BSReadWriteLock@f4m_14074b850@@QEAAXXZ": "?LockForWrite@BSReadWriteLock@@QEAAXXZ",
 "?NavMeshArray_ArrayAccessLock@f4m_14074b4e0@@3UBSReadWriteLock@1@A": "?ArrayAccessLock@NavMeshArray@@0VBSReadWriteLock@@A",
@@ -43,7 +45,6 @@
 "?NavMeshArray_ArrayAccessLock@f4m_14074b850@@3VBSReadWriteLock@1@A": "?ArrayAccessLock@NavMeshArray@@0VBSReadWriteLock@@A",
 "?NavMeshArray_ArrayAccessLock@f4m_14074b8f0@@3USpinLock@1@A": "?ArrayAccessLock@NavMeshArray@@0VBSReadWriteLock@@A",
 "?NavMeshArray_ArrayAccessLock@f4m_14074b9a0@@3UBSReadWriteLock_14074b9a0@1@A": "?ArrayAccessLock@NavMeshArray@@0VBSReadWriteLock@@A",
-"?NavMeshArray_ArrayAccessLock@f4m_14074bf10@@3UBSReadWriteLock@1@A": "?ArrayAccessLock@NavMeshArray@@0VBSReadWriteLock@@A",
 "?NavMeshArray_ArrayAccessLock@f4m_142a64ae0@@3DA": "?ArrayAccessLock@NavMeshArray@@0VBSReadWriteLock@@A",
 "?NavMeshArray_FindClosestNavmeshAndTriangleForPoint@f4m_14074ba80@@YAXPEAX000@Z": "?FindClosestNavmeshAndTriangleForPoint@NavMeshArray@@QEAA_NAEBVNiPoint3@@AEAV?$BSTSmartPointer@VNavMesh@@UBSTSmartPointerIntrusiveRefCount@@@@AEAG@Z",
 "?NavMeshArray_FindClosestNavmeshForPoint@f4m_14074ba80@@YAXPEAX00@Z": "?FindClosestNavmeshForPoint@NavMeshArray@@QEAA_NAEBVNiPoint3@@AEAV?$BSTSmartPointer@VNavMesh@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
@@ -60,7 +61,6 @@
 "?RemoveMeshPointer@NavMeshArray@f4m_14074b850@@QEAAXUBSTSmartPointer_NavMesh@2@@Z": "?RemoveMeshPointer@NavMeshArray@@QEAAXV?$BSTSmartPointer@VNavMesh@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
 "?RemoveNavMeshByIndexInternal@NavMeshArray@f4m_14074b850@@AEAAXI@Z": "?RemoveNavMeshByIndexInternal@NavMeshArray@@AEAAXI@Z",
 "?UnlockExpiredNavMeshesForWrite@BSPathing@f4m_14074b700@@QEAAXXZ": "?UnlockExpiredNavMeshesForWrite@BSPathing@@QEAAXXZ",
-"?UnlockRead@BSReadWriteLock@f4m_14074bf10@@QEAAXXZ": "?UnlockRead@BSReadWriteLock@@QEAAXXZ",
 "?UnlockWrite@BSReadWriteLock@f4m_14074b700@@QEAAXXZ": "?UnlockWrite@BSReadWriteLock@@QEAAXXZ",
 "?UnlockWrite@BSReadWriteLock@f4m_14074b850@@QEAAXXZ": "?UnlockWrite@BSReadWriteLock@@QEAAXXZ",
 "?init_ArrayAccessLock@f4m_142a64ae0@@YAXXZ": "`dynamic initializer for 'NavMeshArray::ArrayAccessLock''",
@@ -73,19 +73,5 @@
 "BSReadWriteLock_UnlockWrite": "?UnlockWrite@BSReadWriteLock@@QEAAXXZ",
 "NavMeshArray_ArrayAccessLock": "?ArrayAccessLock@NavMeshArray@@0VBSReadWriteLock@@A",
 "NavMeshArray_RemoveNavMeshByIndexInternal": "?RemoveNavMeshByIndexInternal@NavMeshArray@@AEAAXI@Z"
-},
-"2": {
-"?BSNavmesh_ComputeTriangleZForLocation@BSNavmesh@f4m_14074baa0@@QEAA_NGAEBVNiPoint3@2@AEAM@Z": "?ComputeTriangleZForLocation@BSNavmesh@@QEBA_NGAEBVNiPoint3@@AEAM@Z",
-"?BSNavmesh_FindClosestTriangleForLocation@BSNavmesh@f4m_14074baa0@@QEAA_NAEBVNiPoint3@2@AEAGAEA_NPEAX@Z": "?FindClosestTriangleForLocation@BSNavmesh@@QEBA_NAEBVNiPoint3@@AEAGAEA_NPEAM@Z",
-"?BSReadWriteLock_LockForRead@ReferenceLock@f4m_14074baa0@@QEAAXXZ": "?LockForRead@BSReadWriteLock@@QEAAXXZ",
-"?BSReadWriteLock_UnlockRead@ReferenceLock@f4m_14074baa0@@QEAAXXZ": "?UnlockRead@BSReadWriteLock@@QEAAXXZ",
-"?FindClosestNavmeshAndTriangleForPoint@NavMeshArray@f4m_14074baa0@@QEAA_NAEBVNiPoint3@2@AEAV?$BSTSmartPointer@VNavMesh@f4m_14074baa0@@UBSTSmartPointerIntrusiveRefCount@2@@2@AEAG@Z": "?FindClosestNavmeshAndTriangleForPoint@NavMeshArray@@QEAA_NAEBVNiPoint3@@AEAV?$BSTSmartPointer@VNavMesh@@UBSTSmartPointerIntrusiveRefCount@@@@AEAG@Z",
-"?NavMeshArray_ArrayAccessLock@f4m_14074baa0@@3UReferenceLock@1@A": "?ArrayAccessLock@NavMeshArray@@0VBSReadWriteLock@@A"
-},
-"3": {
-"?GetNavMeshIndex@NavMeshArray@f4m_14074bf80@@QEAAIV?$BSTSmartPointer@VNavMesh@f4m_14074bf80@@UBSTSmartPointerIntrusiveRefCount@2@@2@@Z": "?GetNavMeshIndex@NavMeshArray@@IEAAIV?$BSTSmartPointer@VNavMesh@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
-"?LockForRead@BSReadWriteLock@f4m_14074bf80@@QEAAXXZ": "?LockForRead@BSReadWriteLock@@QEAAXXZ",
-"?NavMeshArray_ArrayAccessLock@f4m_14074bf80@@3VBSReadWriteLock@1@A": "?ArrayAccessLock@NavMeshArray@@0VBSReadWriteLock@@A",
-"?UnlockRead@BSReadWriteLock@f4m_14074bf80@@QEAAXXZ": "?UnlockRead@BSReadWriteLock@@QEAAXXZ"
 }
 }

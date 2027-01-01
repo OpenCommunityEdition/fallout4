@@ -36,7 +36,7 @@ if not WINDOWS:  # runs cl.exe without Wine
     TOOLS["wibo"] = (f"{GITHUB}/decompals/wibo/releases/download/1.3.0/wibo-i686",
                      "0c84510f18d3236771d31865900b3cf99911541f1c2cda2895f9be287cabe191")
 COMPILERS = {"17.00.61030": Path("build/compilers/vc110-17.00.61030")}  # Visual C++ 2012 Update 5: tools/get_compiler.py
-PART = re.compile(r"\.part\d+(?=\.\w+$)")
+PART = re.compile(r"\.(part\d+|inline)(?=\.\w+$)")
 
 
 def load_json(path):
@@ -94,10 +94,11 @@ def find_source(version, name):
 
 
 def parts(source):
-    """A source file and those that go on where it cannot yet: FILE.part2.cpp and so on have other flags or other headers."""
+    """A source file and those that go on where it cannot yet: FILE.part2.cpp and so on have other headers, and FILE.inline.cpp asks for the inline
+    functions and templates of the original's headers."""
     path = ROOT / source
     more = sorted(path.parent.glob(f"{glob_escape(path.stem)}.part*{path.suffix}"), key=lambda p: int(re.search(r"\.part(\d+)\.", p.name)[1]))
-    return [p.relative_to(ROOT).as_posix() for p in [path, *more] if p.exists()]
+    return [p.relative_to(ROOT).as_posix() for p in [path, *more, path.with_name(path.stem + ".inline.cpp")] if p.exists()]
 
 
 def glob_escape(text):
@@ -121,11 +122,18 @@ def flags_of(config, name):
     return (flags_of(config, entry["base"]) if "base" in entry else []) + entry["flags"]
 
 
+def flags_name(config, library, source):
+    """The name of the flags of a file: its own, or those of its library. The parts are older code, with flags of their own."""
+    if source in config["source_cflags"]:
+        return config["source_cflags"][source]
+    return library["part_cflags"] if ".part" in source.rsplit("/", 1)[1] else library["cflags"]
+
+
 def command(config, build, flags):
     """The compiler and its flags, without the source file."""
     folder = ROOT / COMPILERS[config["compiler"]]
     native = lambda p: str(p) if WINDOWS else "Z:" + str(p).replace("/", "\\")
-    include = [ROOT / "versions" / build / "include", folder / "include", folder / "sdk/shared", folder / "sdk/um"]
+    include = [ROOT / "versions" / build / "source", ROOT / "versions" / build / "include", folder / "include", folder / "sdk/shared", folder / "sdk/um"]
     return [*([] if WINDOWS else [str(ROOT / TOOLS_DIR / "wibo")]), str(folder / "bin/cl.exe"), "/nologo", "/c", "/Gy", *flags,
             *("/I" + native(p) for p in include)]
 
@@ -229,7 +237,7 @@ def generate(chosen):
                 count += 1
                 found = parts(source)
                 listed.update(found)
-                cflags = {part: config["source_cflags"].get(part, entry["cflags"]) for part in found}
+                cflags = {part: flags_name(config, entry, part) for part in found}
                 other.update(part for part in found if config["cflags"][cflags[part]].get("compiler", config["compiler"]) not in COMPILERS)
                 found = [part for part in found if part not in other]
                 unit = {"name": f"{version}/{library}/{source.split('/source/', 1)[1].rsplit('.', 1)[0]}",
@@ -256,9 +264,9 @@ def generate(chosen):
                 units.append(unit)
         ninja += [f"build {escape(version)}: phony {' '.join(map(escape, objects))}", ""]
         builds.setdefault(build, []).append(version)
-        known = {s for v in versions() if v.startswith(build + "/") for s in sources(v)}
+        known = {s.rsplit(".", 1)[0] for v in versions() if v.startswith(build + "/") for s in sources(v)}
         unlisted.update(p.relative_to(ROOT).as_posix() for p in (ROOT / "versions" / build / "source").rglob("*.c*")
-                        if PART.sub("", p.relative_to(ROOT).as_posix()) not in known)
+                        if PART.sub("", p.relative_to(ROOT).as_posix()).rsplit(".", 1)[0] not in known)
         print(f"{version}: {count} objects, {len(objects)} with source")
     for build, found in builds.items():
         ninja += [f"build {escape(build)}: phony {' '.join(map(escape, found))}", ""]

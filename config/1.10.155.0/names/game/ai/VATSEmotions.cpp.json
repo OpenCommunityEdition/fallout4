@@ -1,5 +1,18 @@
 {
-"1": {
+"2": {
+"??0BSFixedString@f4m_1409dd880@@QEAA@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
+"??1BSFixedString@f4m_1409dd880@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
+"?BSsprintf@f4m_1409dd880@@YAHPEAD_KPEBDZZ": "?BSsprintf@@YAHPEAD_KPEBDZZ",
+"?GetSex@Actor@f4m_1409dd880@@QEBA?AW4SEX@2@XZ": "?GetSex@Actor@@QEBA?AW4SEX@@XZ",
+"?ProcessEvent@VATSFaceEmotionManager@?A0x@f4m_1409dd880@@UEAA?AW4BSEventNotifyControl@3@AEBVVATSCommand@3@PEAV?$BSTEventSource@VVATSCommand@f4m_1409dd880@@@3@@Z": "?ProcessEvent@VATSFaceEmotionManager@?A0x75b4a19e@@UEAA?AW4BSEventNotifyControl@@AEBVVATSCommand@@PEAV?$BSTEventSource@VVATSCommand@@@@@Z",
+"?QString@BSFixedString@f4m_1409dd880@@QEBAPEBDXZ": "?QString@BSFixedString@@QEBAPEBDXZ",
+"?TransitionToExpression@AIProcess@f4m_1409dd880@@QEAA_NAEAVActor@2@AEBVBSFixedString@2@@Z": "?TransitionToExpression@AIProcess@@QEAA_NAEAVActor@@AEBVBSFixedString@@@Z",
+"DAT_1437152b8": "?sexName@@3PAPEBDA+0x8",
+"DAT_1458e2a30": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VVATS@@U?$BSTSingletonSDMOpStaticBuffer@VVATS@@@@@@@@CAAEAPEAVVATS@@XZ@4PEAV3@EA",
+"sShooting_f": "sShooting",
+"sSighting_f": "sSighting"
+},
+"3": {
 "??_7?$BSTEventSink@UModeChange@VATSEvents@f4m_142bc67f0@@@f4m_142bc67f0@@6B@": "??_7?$BSTEventSink@UModeChange@VATSEvents@@@@6B@",
 "??_7?$BSTEventSink@VVATSCommand@f4m_1409dd750@@@f4m_1409dd750@@6B@": "??_7?$BSTEventSink@VVATSCommand@@@@6B@",
 "??_7?$BSTEventSink@VVATSCommand@f4m_142bc67f0@@@f4m_142bc67f0@@6B@": "??_7?$BSTEventSink@VVATSCommand@@@@6B@",
@@ -149,18 +162,5 @@
 "DAT_1458cd038": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPathing@@U?$BSTSingletonSDMOpStaticBuffer@VPathing@@@@@@@@CAAEAPEAVPathing@@XZ@4PEAV3@EA",
 "MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
-},
-"2": {
-"??0BSFixedString@f4m_1409dd880@@QEAA@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
-"??1BSFixedString@f4m_1409dd880@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
-"?BSsprintf@f4m_1409dd880@@YAHPEAD_KPEBDZZ": "?BSsprintf@@YAHPEAD_KPEBDZZ",
-"?GetSex@Actor@f4m_1409dd880@@QEBA?AW4SEX@2@XZ": "?GetSex@Actor@@QEBA?AW4SEX@@XZ",
-"?ProcessEvent@VATSFaceEmotionManager@?A0x@f4m_1409dd880@@UEAA?AW4BSEventNotifyControl@3@AEBVVATSCommand@3@PEAV?$BSTEventSource@VVATSCommand@f4m_1409dd880@@@3@@Z": "?ProcessEvent@VATSFaceEmotionManager@?A0x75b4a19e@@UEAA?AW4BSEventNotifyControl@@AEBVVATSCommand@@PEAV?$BSTEventSource@VVATSCommand@@@@@Z",
-"?QString@BSFixedString@f4m_1409dd880@@QEBAPEBDXZ": "?QString@BSFixedString@@QEBAPEBDXZ",
-"?TransitionToExpression@AIProcess@f4m_1409dd880@@QEAA_NAEAVActor@2@AEBVBSFixedString@2@@Z": "?TransitionToExpression@AIProcess@@QEAA_NAEAVActor@@AEBVBSFixedString@@@Z",
-"DAT_1437152b8": "?sexName@@3PAPEBDA+0x8",
-"DAT_1458e2a30": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VVATS@@U?$BSTSingletonSDMOpStaticBuffer@VVATS@@@@@@@@CAAEAPEAVVATS@@XZ@4PEAV3@EA",
-"sShooting_f": "sShooting",
-"sSighting_f": "sSighting"
 }
 }

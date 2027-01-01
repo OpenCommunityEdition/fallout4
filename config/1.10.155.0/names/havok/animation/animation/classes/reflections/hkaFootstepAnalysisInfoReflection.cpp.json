@@ -1,9 +1,6 @@
 {
-"1": {
-"??$hkArrayUtil_destruct@V?$hkRefPtr@VhkReferencedObject@f4m_141e12c10@@@f4m_141e12c10@@@hkArrayUtil@f4m_141e12c10@@SAXPEAV?$hkRefPtr@VhkReferencedObject@f4m_141e12c10@@@1@H@Z": "??$destruct@V?$hkRefPtr@VhkaFootstepAnalysisInfo@@@@@hkArrayUtil@@SAXPEAV?$hkRefPtr@VhkaFootstepAnalysisInfo@@@@HU?$TraitBool@$0A@@hkTrait@@@Z",
+"2": {
 "??0hkaFootstepAnalysisInfo@f4m_141e12ba0@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkaFootstepAnalysisInfo@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"??1?$hkArray@V?$hkRefPtr@VhkaFootstepAnalysisInfo@f4m_141e12cc0@@@f4m_141e12cc0@@UhkContainerHeapAllocator@2@@f4m_141e12cc0@@QEAA@XZ": "??1?$hkArray@V?$hkRefPtr@VhkaFootstepAnalysisInfo@@@@UhkContainerHeapAllocator@@@@QEAA@XZ",
-"??1hkRefPtr_141e12da0@f4m_141e12da0@@QEAA@XZ": "??1?$hkRefPtr@VhkaFootstepAnalysisInfo@@@@QEAA@XZ",
 "?DAT_142e98830@f4m_141e12bd0@@3EA": "??_7hkaFootstepAnalysisInfoContainer@@6B@",
 "?DAT_142e98830@f4m_141e12c00@@3PAEA": "??_7hkaFootstepAnalysisInfoContainer@@6B@",
 "?DAT_142e98850@f4m_142b140c0@@3PADA": "??_C@_0BI@FIBDKHEC@hkaFootstepAnalysisInfo?$AA@",
@@ -18,13 +15,10 @@
 "?DAT_146576e68@f4m_142b14060@@3PEAXEA": "?hkaFootstepAnalysisInfoContainerTypeInfo@@3VhkTypeInfo@@B+0x18",
 "?DAT_146576e70@f4m_142b14060@@3PEAXEA": "?hkaFootstepAnalysisInfoContainerTypeInfo@@3VhkTypeInfo@@B+0x20",
 "?DAT_146576e78@f4m_142b14060@@3_KA": "?hkaFootstepAnalysisInfoContainerTypeInfo@@3VhkTypeInfo@@B+0x28",
-"?_clearAndDeallocate@hkArrayBase_141e12f50@f4m_141e12f50@@QEAAXAEAUhkMemoryAllocator_141e12f50@2@@Z": "?_clearAndDeallocate@?$hkArrayBase@V?$hkRefPtr@VhkaFootstepAnalysisInfo@@@@@@QEAAXAEAVhkMemoryAllocator@@@Z",
 "?cleanupLoadedObjecthkaFootstepAnalysisInfoContainer_f@f4m_141e12bf0@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthkaFootstepAnalysisInfoContainer",
 "?cleanupLoadedObjecthkaFootstepAnalysisInfoContainer_f@f4m_142b14060@@YAXPEAX@Z": "cleanupLoadedObjecthkaFootstepAnalysisInfoContainer",
 "?cleanupLoadedObjecthkaFootstepAnalysisInfo_f@f4m_141e12b90@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthkaFootstepAnalysisInfo",
 "?cleanupLoadedObjecthkaFootstepAnalysisInfo_f@f4m_142b140c0@@YAXXZ": "cleanupLoadedObjecthkaFootstepAnalysisInfo",
-"?clear@hkArrayBase_141e13020@f4m_141e13020@@QEAAXXZ": "?clear@?$hkArrayBase@V?$hkRefPtr@VhkaFootstepAnalysisInfo@@@@@@QEAAXXZ",
-"?clearAndDeallocate@?$hkArray@V?$hkRefPtr@VhkaFootstepAnalysisInfo@f4m_141e130d0@@@f4m_141e130d0@@UhkContainerHeapAllocator@2@@f4m_141e130d0@@QEAAXXZ": "?clearAndDeallocate@?$hkArray@V?$hkRefPtr@VhkaFootstepAnalysisInfo@@@@UhkContainerHeapAllocator@@@@QEAAXXZ",
 "?finishLoadedObjecthkaFootstepAnalysisInfoContainer_f@f4m_141e12bd0@@YAXPEAX@Z": "finishLoadedObjecthkaFootstepAnalysisInfoContainer",
 "?finishLoadedObjecthkaFootstepAnalysisInfoContainer_f@f4m_142b14060@@YAXPEAX@Z": "finishLoadedObjecthkaFootstepAnalysisInfoContainer",
 "?finishLoadedObjecthkaFootstepAnalysisInfo_f@f4m_141e12b70@@YAXPEAX@Z": "finishLoadedObjecthkaFootstepAnalysisInfo",
@@ -35,10 +29,6 @@
 "?getVtablehkaFootstepAnalysisInfo_f@f4m_142b140c0@@YAPEAXXZ": "getVtablehkaFootstepAnalysisInfo",
 "?hkClass_ctor@f4m_142b13f80@@YAXPEAXPEBD0I_JH2H0I22HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkClass_ctor@f4m_142b13ff0@@YAXPEAXPEBD0I_JH2H0I22HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkContainerHeapAllocator_s_alloc@f4m_141e12cc0@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkContainerHeapAllocator_s_alloc@f4m_141e130d0@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141e12e30@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141e12ef0@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_141e12ef0@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkReferencedObjectClass_f@f4m_142b13f80@@3PAEA": "?hkReferencedObjectClass@@3VhkClass@@B",
 "?hkReferencedObjectClass_f@f4m_142b13ff0@@3PAEA": "?hkReferencedObjectClass@@3VhkClass@@B",
 "?hkaFootstepAnalysisInfoClass_Members@f4m_142b13f80@@3PAEA": "hkaFootstepAnalysisInfoClass_Members",
@@ -46,15 +36,11 @@
 "?hkaFootstepAnalysisInfoContainerClass_Members@f4m_142b13ff0@@3PAEA": "hkaFootstepAnalysisInfoContainerClass_Members",
 "?hkaFootstepAnalysisInfoContainerClass_f@f4m_142b13ff0@@3PAEA": "?hkaFootstepAnalysisInfoContainerClass@@3VhkClass@@B",
 "?hkaFootstepAnalysisInfoContainerTypeInfo_f@f4m_142b14060@@3PEBDEB": "?hkaFootstepAnalysisInfoContainerTypeInfo@@3VhkTypeInfo@@B",
-"?hkaFootstepAnalysisInfoContainer_dtor@f4m_141e12ef0@@YAXPEAVhkReferencedObject@1@@Z": "??1hkaFootstepAnalysisInfoContainer@@UEAA@XZ",
-"?hkaFootstepAnalysisInfoContainer_op_delete@f4m_141e12e30@@YAXPEAUGameObject@1@_K@Z": "??3hkaFootstepAnalysisInfoContainer@@SAXPEAX_K@Z",
-"?hkaFootstepAnalysisInfoContainer_scalar_deleting_destructor@f4m_141e12ef0@@YAPEAXPEAVhkReferencedObject@1@I@Z": "??_EhkaFootstepAnalysisInfoContainer@@UEAAPEAXI@Z",
 "?hkaFootstepAnalysisInfoTypeInfo_f@f4m_142b140c0@@3PEBXEB": "?hkaFootstepAnalysisInfoTypeInfo@@3VhkTypeInfo@@B",
 "?hkaFootstepAnalysisInfo_ctor@f4m_141e12b70@@YAXPEAX@Z": "??0hkaFootstepAnalysisInfo@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?init_hkaFootstepAnalysisInfoClass@f4m_142b13f80@@YAXXZ": "`dynamic initializer for 'hkaFootstepAnalysisInfoClass''",
 "?init_hkaFootstepAnalysisInfoContainerClass@f4m_142b13ff0@@YAXXZ": "`dynamic initializer for 'hkaFootstepAnalysisInfoContainerClass''",
 "?init_hkaFootstepAnalysisInfoContainerTypeInfo@f4m_142b14060@@YAXXZ": "`dynamic initializer for 'hkaFootstepAnalysisInfoContainerTypeInfo''",
-"?init_hkaFootstepAnalysisInfoTypeInfo@f4m_142b140c0@@YAXXZ": "`dynamic initializer for 'hkaFootstepAnalysisInfoTypeInfo''",
-"?target_141e12e80@f4m_141e12e80@@YAPEAUhkRefPtr_141e12e80@1@PEAU21@@Z": "??_G?$hkRefPtr@VhkaFootstepAnalysisInfo@@@@QEAAPEAXI@Z"
+"?init_hkaFootstepAnalysisInfoTypeInfo@f4m_142b140c0@@YAXXZ": "`dynamic initializer for 'hkaFootstepAnalysisInfoTypeInfo''"
 }
 }

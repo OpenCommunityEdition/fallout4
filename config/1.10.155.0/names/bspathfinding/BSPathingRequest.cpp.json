@@ -1,5 +1,10 @@
 {
-"1": {
+"2": {
+"??$ConditionalRemove@UMatchAvoidNodeID@f4m_1424c2c20@@@?$BSTArray@UBSPathingAvoidNode@f4m_1424c2c20@@VBSTArrayHeapAllocator@@@f4m_1424c2c20@@QEAAXAEBUMatchAvoidNodeID@1@_N@Z": "??$ConditionalRemove@V<lambda_6dea40ebe2a50bbfd9f32aa12563b9ac>@@@?$BSTArray@VBSPathingAvoidNode@@VBSTArrayHeapAllocator@@@@QEAAXAEBV<lambda_6dea40ebe2a50bbfd9f32aa12563b9ac>@@_N@Z",
+"?DecRefCount@?$BSTArrayRefCounted@VBSPathingAvoidNode@f4m_1424c2730@@VBSTArrayHeapAllocator@@@f4m_1424c2730@@QEAAXXZ": "?DecRefCount@?$BSTArrayRefCounted@VBSPathingAvoidNode@@VBSTArrayHeapAllocator@@@@QEAAXXZ",
+"?RemoveAvoidNodes@BSPathingRequest@f4m_1424c2730@@QEAAXW4AVOID_NODE_TYPE@BSPathingAvoidNode@2@@Z": "?RemoveAvoidNodes@BSPathingRequest@@QEAAXW4AVOID_NODE_TYPE@BSPathingAvoidNode@@@Z"
+},
+"3": {
 "??$ConstructItems@AEBVBSPathingStart@f4m_1424c2db0@@@?$BSTArray@VBSPathingStart@f4m_1424c2db0@@VBSTArrayHeapAllocator@@@f4m_1424c2db0@@AEAAXIIAEBVBSPathingStart@1@@Z": "??$ConstructItems@AEBVBSPathingStart@@@?$BSTArray@VBSPathingStart@@VBSTArrayHeapAllocator@@@@AEAAXIIAEBVBSPathingStart@@@Z",
 "??$CopyTo@VBSPathingStart@f4m_1424c2e10@@VBSTArrayHeapAllocator@@@?$BSTArray@VBSPathingStart@f4m_1424c2e10@@VBSTArrayHeapAllocator@@@f4m_1424c2e10@@QEBA_NAEAV01@@Z": "??$CopyTo@VBSPathingStart@@VBSTArrayHeapAllocator@@@?$BSTArray@VBSPathingStart@@VBSTArrayHeapAllocator@@@@QEBA_NAEAV0@@Z",
 "??0?$AutoRegisterCreator@VBSPathingRequest@f4m_1424c2fd0@@V?$BSTSmartPointerPathingFactoryManager@VBSPathingRequest@f4m_1424c2fd0@@$0EA@@2@@f4m_1424c2fd0@@QEAA@AEAI@Z": "??0?$AutoRegisterCreator@VBSPathingRequest@@V?$BSTSmartPointerPathingFactoryManager@VBSPathingRequest@@$0EA@@@@@QEAA@AEBI@Z",
@@ -117,7 +122,6 @@
 "?BSTSingletonImplicit_QInstance@f4m_1424c3070@@YAPEAUFactoryInstance@1@XZ": "?QInstance@?$BSTSingletonImplicit@V?$BSTFactoryManager@IU?$IBSTCreator@VBSPathingRequest@@@@$0EA@VBSTSingletonImplicit@@@@@@SAAEAV?$BSTFactoryManager@IU?$IBSTCreator@VBSPathingRequest@@@@$0EA@VBSTSingletonImplicit@@@@XZ",
 "?BSTSingletonImplicit_QInstance_2@f4m_1424c3a40@@YAPEAVFactoryManager_1424c3a40@1@XZ": "?QInstance@?$BSTSingletonImplicit@V?$BSTFactoryManager@IU?$IBSTCreator@VIMovementParameters@@@@$0EA@VBSTSingletonImplicit@@@@@@SAAEAV?$BSTFactoryManager@IU?$IBSTCreator@VIMovementParameters@@@@$0EA@VBSTSingletonImplicit@@@@XZ",
 "?BSTSingletonImplicit_QInstance_3@f4m_1424c3d40@@YAPEAUStaticObject@1@XZ": "?QInstance@?$BSTSingletonImplicit@VNullPathBuilderTracker@@@@SAAEAVNullPathBuilderTracker@@XZ",
-"?BSTSmartPointer_op_assign@SmartPointer1424c3460@f4m_1424c3460@@QEAAPEAU12@AEBU12@@Z": "??4?$BSTSmartPointer@VBSPathingLockData@@UBSTSmartPointerIntrusiveRefCount@@@@QEAAAEBV0@AEBV0@@Z",
 "?ConstructDefaultItems@?$BSTArray@VBSPathingStart@f4m_1424c41d0@@VBSTArrayHeapAllocator@@@f4m_1424c41d0@@AEAAXII@Z": "?ConstructDefaultItems@?$BSTArray@VBSPathingStart@@VBSTArrayHeapAllocator@@@@AEAAXII@Z",
 "?CopyTo@BSPathingRequest@f4m_1424c22b0@@UEBAXPEAV12@@Z": "?CopyTo@BSPathingRequest@@UEBAXPEAV1@@Z",
 "?CopyTo@MovementActorAvoidanceParameters@f4m_1424c22b0@@QEBAXAEAV12@@Z": "?CopyTo@MovementActorAvoidanceParameters@@QEBAXAEAV1@@Z",
@@ -238,10 +242,5 @@
 "BSTArrayRefCounted_DecRefCount": "?DecRefCount@?$BSTArrayRefCounted@VBSPathingAvoidNode@@VBSTArrayHeapAllocator@@@@QEAAXXZ",
 "BSTArray_Add": "?Add@?$BSTArray@VBSPathingStart@@VBSTArrayHeapAllocator@@@@QEAAIXZ",
 "BSTSingletonImplicit_QInstance_2": "?QInstance@?$BSTSingletonImplicit@V?$BSTFactoryManager@IU?$IBSTCreator@VIMovementParameters@@@@$0EA@VBSTSingletonImplicit@@@@@@SAAEAV?$BSTFactoryManager@IU?$IBSTCreator@VIMovementParameters@@@@$0EA@VBSTSingletonImplicit@@@@XZ"
-},
-"2": {
-"??$ConditionalRemove@UMatchAvoidNodeID@f4m_1424c2c20@@@?$BSTArray@UBSPathingAvoidNode@f4m_1424c2c20@@VBSTArrayHeapAllocator@@@f4m_1424c2c20@@QEAAXAEBUMatchAvoidNodeID@1@_N@Z": "??$ConditionalRemove@V<lambda_6dea40ebe2a50bbfd9f32aa12563b9ac>@@@?$BSTArray@VBSPathingAvoidNode@@VBSTArrayHeapAllocator@@@@QEAAXAEBV<lambda_6dea40ebe2a50bbfd9f32aa12563b9ac>@@_N@Z",
-"?DecRefCount@?$BSTArrayRefCounted@VBSPathingAvoidNode@f4m_1424c2730@@VBSTArrayHeapAllocator@@@f4m_1424c2730@@QEAAXXZ": "?DecRefCount@?$BSTArrayRefCounted@VBSPathingAvoidNode@@VBSTArrayHeapAllocator@@@@QEAAXXZ",
-"?RemoveAvoidNodes@BSPathingRequest@f4m_1424c2730@@QEAAXW4AVOID_NODE_TYPE@BSPathingAvoidNode@2@@Z": "?RemoveAvoidNodes@BSPathingRequest@@QEAAXW4AVOID_NODE_TYPE@BSPathingAvoidNode@@@Z"
 }
 }

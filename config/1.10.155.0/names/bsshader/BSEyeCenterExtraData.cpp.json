@@ -1,13 +1,11 @@
 {
-"1": {
+"2": {
 "??_7BSEyeCenterExtraData@f4m_1428a2a20@@6B@": "??_7BSEyeCenterExtraData@@6B@",
 "?BSEyeCenterExtraData_Construct@f4m_1428a2a20@@YAPEAVBSEyeCenterExtraData@1@PEAV21@AEBVNiPoint3@@1@Z": "??0BSEyeCenterExtraData@@QEAA@PEBVNiPoint3@@0@Z",
 "?BSEyeCenterExtraData_CopyMembers@f4m_1428a2900@@YAXXZ": "?CopyMembers@BSEyeCenterExtraData@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "?BSEyeCenterExtraData_CreateClone@f4m_1428a28f0@@YAPEAVBSEyeCenterExtraData@1@PEAV21@@Z": "?CreateClone@BSEyeCenterExtraData@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
 "?BSEyeCenterExtraData_CreateObject@f4m_1428a2960@@YAPEAUEyeCenterExtraData@1@XZ": "?CreateObject@BSEyeCenterExtraData@@SAPEAVNiObject@@XZ",
 "?BSEyeCenterExtraData_CreateObject@f4m_1428a2ac0@@YAXXZ": "?CreateObject@BSEyeCenterExtraData@@SAPEAVNiObject@@XZ",
-"?BSEyeCenterExtraData_GetRTTI@f4m_1428a2bc0@@YAPEBVNiRTTI@1@PEBVBSEyeCenterExtraData@1@@Z": "?GetRTTI@BSEyeCenterExtraData@@UEBAPEBVNiRTTI@@XZ",
-"?BSEyeCenterExtraData_KeepForExport@f4m_1428a2bd0@@YA_NPEBVBSEyeCenterExtraData@1@@Z": "?KeepForExport@BSEyeCenterExtraData@@UEBA_NXZ",
 "?BSEyeCenterExtraData_Key@f4m_142b4f660@@3VBSFixedString@1@A": "?Key@BSEyeCenterExtraData@@2VBSFixedString@@A",
 "?BSEyeCenterExtraData_Key@f4m_142c0b6d0@@3DA": "?Key@BSEyeCenterExtraData@@2VBSFixedString@@A",
 "?BSEyeCenterExtraData_LinkObject@f4m_1428a2920@@YAXXZ": "?LinkObject@BSEyeCenterExtraData@@UEAAXAEAVNiStream@@@Z",
@@ -16,7 +14,6 @@
 "?BSEyeCenterExtraData_SaveBinary@f4m_1428a2940@@YAXXZ": "?SaveBinary@BSEyeCenterExtraData@@UEAAXAEAVNiStream@@@Z",
 "?BSEyeCenterExtraData_ctor@f4m_1428a2ad0@@YAPEAUObject@1@PEAU21@@Z": "??0BSEyeCenterExtraData@@QEAA@XZ",
 "?BSEyeCenterExtraData_dtor@f4m_1428a2b00@@YA_K_K@Z": "??1BSEyeCenterExtraData@@UEAA@XZ",
-"?BSEyeCenterExtraData_ms_RTTI@f4m_1428a2bc0@@3VNiRTTI@1@B": "?ms_RTTI@BSEyeCenterExtraData@@2VNiRTTI@@B",
 "?BSEyeCenterExtraData_ms_RTTI@f4m_142b4f690@@3UTypeRegistration@1@A": "?ms_RTTI@BSEyeCenterExtraData@@2VNiRTTI@@B",
 "?BSEyeCenterExtraData_scalar_deleting_destructor@f4m_1428a2b40@@YAPEAXPEAUObject@1@H@Z": "??_EBSEyeCenterExtraData@@UEAAPEAXI@Z",
 "?BSFixedString_ctor@f4m_142b4f660@@YAPEAVBSFixedString@1@PEAV21@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",

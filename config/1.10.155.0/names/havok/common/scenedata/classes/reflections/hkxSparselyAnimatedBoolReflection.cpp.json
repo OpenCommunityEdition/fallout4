@@ -1,9 +1,6 @@
 {
-"1": {
-"??0hkArrayBase_ctor@f4m_141ab8670@@QEAA@XZ": "??0?$hkArrayBase@VhkBool@@@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"??0hkArray_ctor@f4m_141ab8660@@QEAA@XZ": "??0?$hkArray@VhkBool@@UhkContainerHeapAllocator@@@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"2": {
 "??1hkxSparselyAnimatedBool@f4m_141ab8780@@UEAA@XZ": "??1hkxSparselyAnimatedBool@@UEAA@XZ",
-"?DAT_142c4a7c0@f4m_141ab8690@@3PAEA": "??_7hkBaseObject@@6B@",
 "?DAT_142e07268@f4m_141ab8620@@3EA": "??_7hkxSparselyAnimatedBool@@6B@",
 "?DAT_142e07268@f4m_141ab8650@@3PAEA": "??_7hkxSparselyAnimatedBool@@6B@",
 "?DAT_142e07268@f4m_141ab8680@@3PAEA": "??_7hkxSparselyAnimatedBool@@6B@",
@@ -11,8 +8,6 @@
 "?finishLoadedObjecthkxSparselyAnimatedBool_f@f4m_141ab8620@@YAXPEAX@Z": "finishLoadedObjecthkxSparselyAnimatedBool",
 "?getVtablehkxSparselyAnimatedBool_f@f4m_141ab8650@@YAPEAXXZ": "getVtablehkxSparselyAnimatedBool",
 "?hkClass_ctor@f4m_142aea680@@YAXPEAXPEBD0I_JH2H0I22HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkContainerHeapAllocator_s_alloc@f4m_141ab8690@@3PAEA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141ab8730@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkMemoryRouter_s_memoryRouter@f4m_141ab8780@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkReferencedObjectClass_f@f4m_142aea680@@3PAEA": "?hkReferencedObjectClass@@3VhkClass@@B",
 "?hkxSparselyAnimatedBoolClass_Members@f4m_142aea680@@3PAEA": "hkxSparselyAnimatedBoolClass_Members",
@@ -20,8 +15,6 @@
 "?hkxSparselyAnimatedBoolTypeInfo_f@f4m_142aea6f0@@3UhkClassDescription@1@A": "?hkxSparselyAnimatedBoolTypeInfo@@3VhkTypeInfo@@B",
 "?hkxSparselyAnimatedBool_Register@f4m_142aea6f0@@YAXXZ": "`dynamic initializer for 'hkxSparselyAnimatedBoolTypeInfo''",
 "?hkxSparselyAnimatedBool_ctor@f4m_141ab8680@@YAPEAUObject@1@PEAU21@@Z": "??0hkxSparselyAnimatedBool@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hkxSparselyAnimatedBool_dtor@f4m_141ab8690@@YAPEAXPEAUObject@1@@Z": "??1hkxSparselyAnimatedBool@@UEAA@XZ",
-"?hkxSparselyAnimatedBool_op_delete@f4m_141ab8730@@YAXPEAUGameObject@1@_K@Z": "??3hkxSparselyAnimatedBool@@SAXPEAX_K@Z",
 "?hkxSparselyAnimatedBool_scalar_deleting_destructor@hkxSparselyAnimatedBool@f4m_141ab8780@@QEAAPEAXI@Z": "??_EhkxSparselyAnimatedBool@@UEAAPEAXI@Z",
 "?init_hkxSparselyAnimatedBoolClass@f4m_142aea680@@YAXXZ": "`dynamic initializer for 'hkxSparselyAnimatedBoolClass''",
 "cleanupLoadedObjecthkxSparselyAnimatedBool_2": "cleanupLoadedObjecthkxSparselyAnimatedBool",

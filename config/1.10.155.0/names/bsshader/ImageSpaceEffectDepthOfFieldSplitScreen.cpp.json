@@ -1,5 +1,20 @@
 {
-"1": {
+"2": {
+"??0ImageSpaceEffect@f4m_1428d1680@@QEAA@XZ": "??0ImageSpaceEffect@@QEAA@XZ",
+"??0ImageSpaceEffectDepthOfFieldSplitScreen@f4m_1428d1680@@QEAA@XZ": "??0ImageSpaceEffectDepthOfFieldSplitScreen@@QEAA@XZ",
+"??_7?$NiTPrimitiveArray@_N@f4m_1428d1680@@6B@": "??_7?$NiTPrimitiveArray@_N@@6B@",
+"??_7ImageSpaceEffectDepthOfFieldSplitScreen@f4m_1428d1680@@6B@": "??_7ImageSpaceEffectDepthOfFieldSplitScreen@@6B@",
+"?DoStandard@ImageSpaceEffectDepthOfFieldSplitScreen@f4m_1428d1680@@QEAAXXZ": "?DoStandard@ImageSpaceEffectDepthOfFieldSplitScreen@@QEAAXXZ",
+"?SetSize@?$NiTArray@PEAVImageSpaceTexture@f4m_1428d1680@@V?$NiTMallocInterface@PEAVImageSpaceTexture@f4m_1428d1680@@@2@@f4m_1428d1680@@QEAAXI@Z": "?SetSize@?$NiTArray@PEAVImageSpaceTexture@@V?$NiTMallocInterface@PEAVImageSpaceTexture@@@@@@QEAAXI@Z",
+"?SetSize@?$NiTArray@_NV?$NiTMallocInterface@_N@f4m_1428d1680@@@f4m_1428d1680@@QEAAXI@Z": "?SetSize@?$NiTArray@_NV?$NiTMallocInterface@_N@@@@QEAAXI@Z"
+},
+"3": {
+"?DAT_1438cb7e8@f4m_1428d1f80@@3_NA": "?bDoDepthOfField@@3V?$SettingT@VINIPrefSettingCollection@@@@A+0x8",
+"?DAT_146721ccc@f4m_1428d1f80@@3IA": "?St@BSShaderManager@@0UState@1@A+0x15c",
+"?ImageSpaceEffectDepthOfFieldSplitScreen_IsActive@f4m_1428d1f80@@YA_NPEAURenderPasses@1@@Z": "?IsActive@ImageSpaceEffectDepthOfFieldSplitScreen@@UEBA_NXZ",
+"?ImageSpaceManager_pInstance@f4m_1428d1f80@@3PEAUEffectState@1@EA": "?pInstance@ImageSpaceManager@@2PEAV1@EA"
+},
+"4": {
 "?BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget@f4m_1428d2a80@@YAX_JHHH_N@Z": "?SetCurrentDepthStencilTarget@RenderTargetManager@BSGraphics@@QEAAXHW4SetRenderTargetMode@2@H_N@Z",
 "?BSGraphics_gRenderTargetManager@f4m_1428d2a80@@3PAEA": "?gRenderTargetManager@BSGraphics@@3VRenderTargetManager@1@A",
 "?BSGraphics_gRenderTargetManager@f4m_1428d2b30@@3VRenderTargetManager@BSGraphics@1@A": "?gRenderTargetManager@BSGraphics@@3VRenderTargetManager@1@A",
@@ -58,20 +73,5 @@
 "?SetCurrentDepthStencilTarget@RenderTargetManager@BSGraphics@f4m_1428d2b30@@QEAAXHW4SetRenderTargetMode@23@H_N@Z": "?SetCurrentDepthStencilTarget@RenderTargetManager@BSGraphics@@QEAAXHW4SetRenderTargetMode@2@H_N@Z",
 "?SetRenderStates@ImageSpaceEffectDepthOfFieldSplitScreen@f4m_1428d2a80@@UEAA_NPEAUImageSpaceEffectParam@2@@Z": "?SetRenderStates@ImageSpaceEffectDepthOfFieldSplitScreen@@UEAA_NPEAVImageSpaceEffectParam@@@Z",
 "?fDownSample1024@f4m_1428d19f0@@3PAMA": "?fDownSample1024@@3PAMA"
-},
-"2": {
-"??0ImageSpaceEffect@f4m_1428d1680@@QEAA@XZ": "??0ImageSpaceEffect@@QEAA@XZ",
-"??0ImageSpaceEffectDepthOfFieldSplitScreen@f4m_1428d1680@@QEAA@XZ": "??0ImageSpaceEffectDepthOfFieldSplitScreen@@QEAA@XZ",
-"??_7?$NiTPrimitiveArray@_N@f4m_1428d1680@@6B@": "??_7?$NiTPrimitiveArray@_N@@6B@",
-"??_7ImageSpaceEffectDepthOfFieldSplitScreen@f4m_1428d1680@@6B@": "??_7ImageSpaceEffectDepthOfFieldSplitScreen@@6B@",
-"?DoStandard@ImageSpaceEffectDepthOfFieldSplitScreen@f4m_1428d1680@@QEAAXXZ": "?DoStandard@ImageSpaceEffectDepthOfFieldSplitScreen@@QEAAXXZ",
-"?SetSize@?$NiTArray@PEAVImageSpaceTexture@f4m_1428d1680@@V?$NiTMallocInterface@PEAVImageSpaceTexture@f4m_1428d1680@@@2@@f4m_1428d1680@@QEAAXI@Z": "?SetSize@?$NiTArray@PEAVImageSpaceTexture@@V?$NiTMallocInterface@PEAVImageSpaceTexture@@@@@@QEAAXI@Z",
-"?SetSize@?$NiTArray@_NV?$NiTMallocInterface@_N@f4m_1428d1680@@@f4m_1428d1680@@QEAAXI@Z": "?SetSize@?$NiTArray@_NV?$NiTMallocInterface@_N@@@@QEAAXI@Z"
-},
-"3": {
-"?DAT_1438cb7e8@f4m_1428d1f80@@3_NA": "?bDoDepthOfField@@3V?$SettingT@VINIPrefSettingCollection@@@@A+0x8",
-"?DAT_146721ccc@f4m_1428d1f80@@3IA": "?St@BSShaderManager@@0UState@1@A+0x15c",
-"?ImageSpaceEffectDepthOfFieldSplitScreen_IsActive@f4m_1428d1f80@@YA_NPEAURenderPasses@1@@Z": "?IsActive@ImageSpaceEffectDepthOfFieldSplitScreen@@UEBA_NXZ",
-"?ImageSpaceManager_pInstance@f4m_1428d1f80@@3PEAUEffectState@1@EA": "?pInstance@ImageSpaceManager@@2PEAV1@EA"
 }
 }

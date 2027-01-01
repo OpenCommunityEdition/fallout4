@@ -1,5 +1,19 @@
 {
-"1": {
+"2": {
+"??0ImageSpaceShaderParam@f4m_1428a0e80@@QEAA@XZ": "??0ImageSpaceShaderParam@@QEAA@XZ",
+"?Allocate@MemoryManager@f4m_1428a0e80@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?DAT_1438cc980@f4m_1428a0e80@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_1428a0e80@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?NiTArray_SetSize@f4m_1428a0e80@@YAXPEAXI@Z": "?SetSize@?$NiTArray@PEAVImageSpaceTexture@@V?$NiTMallocInterface@PEAVImageSpaceTexture@@@@@@QEAAXI@Z",
+"?ResizeConstantGroup@ImageSpaceShaderParam@f4m_1428a0e80@@QEAAXHH@Z": "?ResizeConstantGroup@ImageSpaceShaderParam@@QEAAXHH@Z",
+"?SetEffect@ImageSpaceEffect@f4m_1428a0e80@@QEAAXHPEAV12@PEAVImageSpaceEffectParam@2@H@Z": "?SetEffect@ImageSpaceEffect@@QEAAXHPEAV1@PEAVImageSpaceEffectParam@@H@Z",
+"?SetEffectCount@ImageSpaceEffect@f4m_1428a0e80@@QEAAXI@Z": "?SetEffectCount@ImageSpaceEffect@@QEAAXH@Z",
+"?SetEffectInputs@ImageSpaceEffect@f4m_1428a0e80@@QEAAXHHW4TextureFilterMode@BSGraphics@2@@Z": "?SetEffectInputs@ImageSpaceEffect@@QEAAXHHW4TextureFilterMode@BSGraphics@@@Z",
+"?SetPixelConstant@ImageSpaceShaderParam@f4m_1428a0e80@@QEAAXHMMMM@Z": "?SetPixelConstant@ImageSpaceShaderParam@@QEAAXHMMMM@Z",
+"?Setup@ImageSpaceEffectFullScreenColor@f4m_1428a0e80@@UEAAXPEAVImageSpaceManager@2@PEAVImageSpaceEffectParam@2@@Z": "?Setup@ImageSpaceEffectFullScreenColor@@UEAAXPEAVImageSpaceManager@@PEAVImageSpaceEffectParam@@@Z",
+"?UpdateInitState@MemoryManager@f4m_1428a0e80@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
+},
+"3": {
 "?DAT_14309abe8@f4m_1428a0de0@@3PAPEAXA": "??_7ImageSpaceEffectFullScreenColor@@6B@",
 "?DAT_14309abe8@f4m_1428a0e10@@3QBQEBXB": "??_7ImageSpaceEffectFullScreenColor@@6B@",
 "?DAT_1438cc980@f4m_1428a1070@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
@@ -20,19 +34,5 @@
 "ImageSpaceEffectFullScreenColor_UpdateParams": "?UpdateParams@ImageSpaceEffectFullScreenColor@@UEAA_NPEAVImageSpaceEffectParam@@@Z",
 "ImageSpaceShaderParam_SetPixelConstant": "?SetPixelConstant@ImageSpaceShaderParam@@QEAAXHMMMM@Z",
 "ImageSpaceTexture_SetFilterMode": "?SetFilterMode@ImageSpaceTexture@@QEAAXW4TextureFilterMode@BSGraphics@@@Z"
-},
-"2": {
-"??0ImageSpaceShaderParam@f4m_1428a0e80@@QEAA@XZ": "??0ImageSpaceShaderParam@@QEAA@XZ",
-"?Allocate@MemoryManager@f4m_1428a0e80@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?DAT_1438cc980@f4m_1428a0e80@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_1428a0e80@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?NiTArray_SetSize@f4m_1428a0e80@@YAXPEAXI@Z": "?SetSize@?$NiTArray@PEAVImageSpaceTexture@@V?$NiTMallocInterface@PEAVImageSpaceTexture@@@@@@QEAAXI@Z",
-"?ResizeConstantGroup@ImageSpaceShaderParam@f4m_1428a0e80@@QEAAXHH@Z": "?ResizeConstantGroup@ImageSpaceShaderParam@@QEAAXHH@Z",
-"?SetEffect@ImageSpaceEffect@f4m_1428a0e80@@QEAAXHPEAV12@PEAVImageSpaceEffectParam@2@H@Z": "?SetEffect@ImageSpaceEffect@@QEAAXHPEAV1@PEAVImageSpaceEffectParam@@H@Z",
-"?SetEffectCount@ImageSpaceEffect@f4m_1428a0e80@@QEAAXI@Z": "?SetEffectCount@ImageSpaceEffect@@QEAAXH@Z",
-"?SetEffectInputs@ImageSpaceEffect@f4m_1428a0e80@@QEAAXHHW4TextureFilterMode@BSGraphics@2@@Z": "?SetEffectInputs@ImageSpaceEffect@@QEAAXHHW4TextureFilterMode@BSGraphics@@@Z",
-"?SetPixelConstant@ImageSpaceShaderParam@f4m_1428a0e80@@QEAAXHMMMM@Z": "?SetPixelConstant@ImageSpaceShaderParam@@QEAAXHMMMM@Z",
-"?Setup@ImageSpaceEffectFullScreenColor@f4m_1428a0e80@@UEAAXPEAVImageSpaceManager@2@PEAVImageSpaceEffectParam@2@@Z": "?Setup@ImageSpaceEffectFullScreenColor@@UEAAXPEAVImageSpaceManager@@PEAVImageSpaceEffectParam@@@Z",
-"?UpdateInitState@MemoryManager@f4m_1428a0e80@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
 }
 }

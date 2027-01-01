@@ -1,5 +1,10 @@
 {
-"1": {
+"2": {
+"?BSTPoint2_ZERO@f4m_14082e820@@3V?$BSTPoint2@M@1@A": "?ZERO@?$BSTPoint2@MV?$BSTPointDefaultOps@M@@@@2V1@B",
+"?BSTPoint3_ZERO@f4m_14082e820@@3V?$BSTPoint3@M@1@A": "?ZERO@?$BSTPoint3@MV?$BSTPointDefaultOps@M@@@@2V1@B",
+"?Update@TESCamera@f4m_14082e820@@UEAAXXZ": "?Update@TESCamera@@UEAAXXZ"
+},
+"3": {
 "??0TESCamera@f4m_14082e640@@QEAA@XZ": "??0TESCamera@@QEAA@XZ",
 "??_7TESCamera@f4m_14082e640@@6B@": "??_7TESCamera@@6B@",
 "?BSTPoint2_ZERO@f4m_14082e640@@3MA": "?ZERO@?$BSTPoint2@MV?$BSTPointDefaultOps@M@@@@2V1@B",
@@ -20,10 +25,5 @@
 "?TESCamera_scalar_deleting_destructor@f4m_14082ea60@@YAPEAXPEAUObject@1@H@Z": "??_ETESCamera@@UEAAPEAXI@Z",
 "TESCamera_GetCameraRoot": "?GetCameraRoot@TESCamera@@QEAA_NAEAV?$NiPointer@VNiNode@@@@@Z",
 "TESCamera_SetCameraRoot": "?SetCameraRoot@TESCamera@@UEAAXPEAVNiNode@@@Z"
-},
-"2": {
-"?BSTPoint2_ZERO@f4m_14082e820@@3V?$BSTPoint2@M@1@A": "?ZERO@?$BSTPoint2@MV?$BSTPointDefaultOps@M@@@@2V1@B",
-"?BSTPoint3_ZERO@f4m_14082e820@@3V?$BSTPoint3@M@1@A": "?ZERO@?$BSTPoint3@MV?$BSTPointDefaultOps@M@@@@2V1@B",
-"?Update@TESCamera@f4m_14082e820@@UEAAXXZ": "?Update@TESCamera@@UEAAXXZ"
 }
 }

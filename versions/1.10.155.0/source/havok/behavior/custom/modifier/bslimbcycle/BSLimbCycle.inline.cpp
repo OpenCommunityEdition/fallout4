@@ -1,0 +1,25 @@
+// The inline functions and templates of headers that the original's compiler wrote out for BSLimbCycle.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#include "havok/common/base/container/array/hkarrayutil.h"
+#include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hktrait.h"
+#include "havok/source/common/base/container/array/hkarray.h"
+
+template void hkArrayUtil::construct<hkArray<short, hkContainerHeapAllocator>>(hkArray<short, hkContainerHeapAllocator> *, int, hkTrait::TraitBool<0>);
+template void hkArrayUtil::destruct<hkArray<short, hkContainerHeapAllocator>>(hkArray<short, hkContainerHeapAllocator> *, int, hkTrait::TraitBool<0>);
+template hkArray<hkArray<short, hkContainerHeapAllocator>, hkContainerHeapAllocator>::hkArray<hkArray<short, hkContainerHeapAllocator>, hkContainerHeapAllocator>();
+template hkArrayBase<hkArray<short, hkContainerHeapAllocator>>::hkArrayBase<hkArray<short, hkContainerHeapAllocator>>();
+template hkArray<hkArray<short, hkContainerHeapAllocator>, hkContainerHeapAllocator>::~hkArray<hkArray<short, hkContainerHeapAllocator>, hkContainerHeapAllocator>();
+template hkArrayBase<hkArray<short, hkContainerHeapAllocator>>::~hkArrayBase<hkArray<short, hkContainerHeapAllocator>>();
+template void hkArrayBase<short>::operator delete(void *, unsigned __int64);
+template hkArray<short, hkContainerHeapAllocator> & hkArrayBase<hkArray<short, hkContainerHeapAllocator>>::operator[](int);
+template void hkArrayBase<hkArray<short, hkContainerHeapAllocator>>::_clearAndDeallocate(hkMemoryAllocator &);
+template hkResult hkArrayBase<hkArray<short, hkContainerHeapAllocator>>::_reserve(hkMemoryAllocator &, int);
+template void hkArrayBase<hkArray<short, hkContainerHeapAllocator>>::_setSize(hkMemoryAllocator &, int);
+template void hkArrayBase<hkArray<short, hkContainerHeapAllocator>>::clear();
+template void hkArray<hkArray<short, hkContainerHeapAllocator>, hkContainerHeapAllocator>::clearAndDeallocate();
+template int hkArrayBase<hkArray<short, hkContainerHeapAllocator>>::getCapacity() const;
+template int hkArrayBase<hkArray<short, hkContainerHeapAllocator>>::getSize() const;
+template void hkArray<hkArray<short, hkContainerHeapAllocator>, hkContainerHeapAllocator>::setSize(int);

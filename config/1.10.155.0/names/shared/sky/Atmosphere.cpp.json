@@ -1,5 +1,27 @@
 {
-"1": {
+"2": {
+"?BSModelDB_Demand@f4m_140644a50@@YAHPEBDAEAVModelHandle@1@AEBUArgsType@BSModelDB@1@@Z": "?Demand@BSModelDB@@YA?AW4ErrorCode@BSResource@@PEBDAEAV?$RHandleType@V?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSModelDB@@@2@@3@AEBUArgsType@DBTraits@1@@Z",
+"?BSResource_EntryQueue_Push@f4m_140644a50@@YAXPEAUModelEntryQueue@1@PEAUEntryBase@BSResource@1@@Z": "?Push@?$EntryQueue@V?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@BSResource@@@BSResource@@QEAAXPEAV?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@2@@Z",
+"?BSTriShape_ms_RTTI@f4m_140644a50@@3UNiRTTI@1@B": "?ms_RTTI@BSTriShape@@2VNiRTTI@@B",
+"?DAT_1458cd0a0@f4m_140644a50@@3PEAUModelEntryDB@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@XZ@4PEAV34@EA",
+"?Init@Atmosphere@f4m_140644a50@@QEAAXPEAVNiNode@2@PEAVBSFogProperty@2@@Z": "?Init@Atmosphere@@QEAAXPEAVNiNode@@PEAVBSFogProperty@@@Z",
+"?InitSkyObj@SkyObject@f4m_140644a50@@QEAAXPEAVNiNode@2@@Z": "?InitSkyObj@SkyObject@@QEAAXPEAVNiNode@@@Z",
+"?ReleaseEntryAction@EntryDBBaseUtil@BSResource@f4m_140644a50@@SA_NPEAUEntryBase@23@@Z": "?ReleaseEntryAction@EntryDBBaseUtil@BSResource@@SA_NPEAUEntryBase@2@@Z",
+"?SetFogProperty@BSShaderManager@f4m_140644a50@@SAXHPEAVBSFogProperty@2@@Z": "?SetFogProperty@BSShaderManager@@SAXHPEAVBSFogProperty@@@Z"
+},
+"3": {
+"?Atmosphere_bOverrideFogDistance@f4m_140644bd0@@3_NA": "?bOverrideFogDistance@Atmosphere@@2_NA",
+"?BSGraphics_gState@f4m_140644bd0@@3VState@BSGraphics@1@A": "?gState@BSGraphics@@3VState@1@A",
+"?BSSkyShader_pSkyColor@f4m_140644bd0@@3PAVNiColorA@1@A": "?pSkyColor@BSSkyShader@@2PAVNiColorA@@A",
+"?GetFogProperty@BSShaderManager@f4m_140644bd0@@SAPEAVBSFogProperty@2@H@Z": "?GetFogProperty@BSShaderManager@@SAPEAVBSFogProperty@@H@Z",
+"?Main_iSceneIsComplex@f4m_140644bd0@@3HA": "?iSceneIsComplex@Main@@1HA",
+"?Main_spWorldRoot@f4m_140644bd0@@3PEAVSceneGraph@1@EA": "?spWorldRoot@Main@@1V?$NiPointer@VSceneGraph@@@@A",
+"?SetFogProperty@BSShaderManager@f4m_140644bd0@@SAXHPEAVBSFogProperty@2@@Z": "?SetFogProperty@BSShaderManager@@SAXHPEAVBSFogProperty@@@Z",
+"?SetViewFrustum@NiCamera@f4m_140644bd0@@QEAAXAEBVNiFrustum@2@@Z": "?SetViewFrustum@NiCamera@@QEAAXAEBVNiFrustum@@@Z",
+"?Update@Atmosphere@f4m_140644bd0@@UEAAXPEAVSky@2@M@Z": "?Update@Atmosphere@@UEAAXPEAVSky@@M@Z",
+"?Update@SkyObject@f4m_140644bd0@@UEAAXPEAVSky@2@M@Z": "?Update@SkyObject@@UEAAXPEAVSky@@M@Z"
+},
+"4": {
 "??0Atmosphere@f4m_140644860@@QEAA@XZ": "??0Atmosphere@@QEAA@XZ",
 "??0Base_FUN_140658b80@f4m_140644860@@QEAA@XZ": "??0SkyObject@@QEAA@XZ",
 "??_7Atmosphere@f4m_140644860@@6B@": "??_7Atmosphere@@6B@",
@@ -126,27 +148,5 @@
 "?vHk2BSScaleSC_f@f4m_1429da200@@3MA": "vHk2BSScaleSC",
 "BSTSmartPointerPrivate_IfHelperDummy": "?IfHelperDummy@BSTSmartPointerPrivate@@YAXXZ",
 "DAT_1458cd038": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPathing@@U?$BSTSingletonSDMOpStaticBuffer@VPathing@@@@@@@@CAAEAPEAVPathing@@XZ@4PEAV3@EA"
-},
-"2": {
-"?BSModelDB_Demand@f4m_140644a50@@YAHPEBDAEAVModelHandle@1@AEBUArgsType@BSModelDB@1@@Z": "?Demand@BSModelDB@@YA?AW4ErrorCode@BSResource@@PEBDAEAV?$RHandleType@V?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSModelDB@@@2@@3@AEBUArgsType@DBTraits@1@@Z",
-"?BSResource_EntryQueue_Push@f4m_140644a50@@YAXPEAUModelEntryQueue@1@PEAUEntryBase@BSResource@1@@Z": "?Push@?$EntryQueue@V?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@BSResource@@@BSResource@@QEAAXPEAV?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@2@@Z",
-"?BSTriShape_ms_RTTI@f4m_140644a50@@3UNiRTTI@1@B": "?ms_RTTI@BSTriShape@@2VNiRTTI@@B",
-"?DAT_1458cd0a0@f4m_140644a50@@3PEAUModelEntryDB@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@XZ@4PEAV34@EA",
-"?Init@Atmosphere@f4m_140644a50@@QEAAXPEAVNiNode@2@PEAVBSFogProperty@2@@Z": "?Init@Atmosphere@@QEAAXPEAVNiNode@@PEAVBSFogProperty@@@Z",
-"?InitSkyObj@SkyObject@f4m_140644a50@@QEAAXPEAVNiNode@2@@Z": "?InitSkyObj@SkyObject@@QEAAXPEAVNiNode@@@Z",
-"?ReleaseEntryAction@EntryDBBaseUtil@BSResource@f4m_140644a50@@SA_NPEAUEntryBase@23@@Z": "?ReleaseEntryAction@EntryDBBaseUtil@BSResource@@SA_NPEAUEntryBase@2@@Z",
-"?SetFogProperty@BSShaderManager@f4m_140644a50@@SAXHPEAVBSFogProperty@2@@Z": "?SetFogProperty@BSShaderManager@@SAXHPEAVBSFogProperty@@@Z"
-},
-"3": {
-"?Atmosphere_bOverrideFogDistance@f4m_140644bd0@@3_NA": "?bOverrideFogDistance@Atmosphere@@2_NA",
-"?BSGraphics_gState@f4m_140644bd0@@3VState@BSGraphics@1@A": "?gState@BSGraphics@@3VState@1@A",
-"?BSSkyShader_pSkyColor@f4m_140644bd0@@3PAVNiColorA@1@A": "?pSkyColor@BSSkyShader@@2PAVNiColorA@@A",
-"?GetFogProperty@BSShaderManager@f4m_140644bd0@@SAPEAVBSFogProperty@2@H@Z": "?GetFogProperty@BSShaderManager@@SAPEAVBSFogProperty@@H@Z",
-"?Main_iSceneIsComplex@f4m_140644bd0@@3HA": "?iSceneIsComplex@Main@@1HA",
-"?Main_spWorldRoot@f4m_140644bd0@@3PEAVSceneGraph@1@EA": "?spWorldRoot@Main@@1V?$NiPointer@VSceneGraph@@@@A",
-"?SetFogProperty@BSShaderManager@f4m_140644bd0@@SAXHPEAVBSFogProperty@2@@Z": "?SetFogProperty@BSShaderManager@@SAXHPEAVBSFogProperty@@@Z",
-"?SetViewFrustum@NiCamera@f4m_140644bd0@@QEAAXAEBVNiFrustum@2@@Z": "?SetViewFrustum@NiCamera@@QEAAXAEBVNiFrustum@@@Z",
-"?Update@Atmosphere@f4m_140644bd0@@UEAAXPEAVSky@2@M@Z": "?Update@Atmosphere@@UEAAXPEAVSky@@M@Z",
-"?Update@SkyObject@f4m_140644bd0@@UEAAXPEAVSky@2@M@Z": "?Update@SkyObject@@UEAAXPEAVSky@@M@Z"
 }
 }

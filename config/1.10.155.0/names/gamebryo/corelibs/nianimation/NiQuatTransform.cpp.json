@@ -1,5 +1,17 @@
 {
-"1": {
+"2": {
+"?NiPoint3_LoadBinary@f4m_141c1c000@@YA_KXZ": "?LoadBinary@NiPoint3@@QEAAXAEAVNiStream@@@Z",
+"?NiPoint3_SaveBinary@f4m_141c1c050@@YAXPEAUPosition@1@PEAULoadContext@1@@Z": "?SaveBinary@NiPoint3@@QEBAXAEAVNiStream@@@Z",
+"?NiQuatTransform_LoadBinary@f4m_141c1c000@@YA_K_K0@Z": "?LoadBinary@NiQuatTransform@@QEAAXAEAVNiStream@@@Z",
+"?NiQuatTransform_SaveBinary@f4m_141c1c050@@YAXPEAUTransform@1@PEAULoadContext@1@@Z": "?SaveBinary@NiQuatTransform@@QEAAXAEAVNiStream@@@Z",
+"?NiQuaternion_LoadBinary@f4m_141c1c000@@YA_K_K0@Z": "?LoadBinary@NiQuaternion@@QEAAXAEAVNiStream@@@Z",
+"?NiQuaternion_SaveBinary@f4m_141c1c050@@YAXPEAURotation@1@PEAULoadContext@1@@Z": "?SaveBinary@NiQuaternion@@QEAAXAEAVNiStream@@@Z",
+"?init_INVALID_ROTATE@f4m_142af0930@@YAXXZ": "`dynamic initializer for 'NiQuatTransform::INVALID_ROTATE''",
+"DAT_142c4b1f4": "__real@ff7fffff",
+"NiQuatTransform_INVALID_ROTATE": "?INVALID_ROTATE@NiQuatTransform@@2VNiQuaternion@@B",
+"NiQuaternion_ctor": "??0NiQuaternion@@QEAA@MMMM@Z"
+},
+"3": {
 "??DNiQuatTransform@f4m_141c1b8e0@@QEBA?AV01@AEBV01@@Z": "??DNiQuatTransform@@QEBA?AV0@AEBV0@@Z",
 "??XNiQuaternion@f4m_141c1b8e0@@QEAAAEAV01@AEBV01@@Z": "??XNiQuaternion@@QEAAAEAV0@AEBV0@@Z",
 "?DAT_142c4b1f4@f4m_141c1baa0@@3MB": "__real@ff7fffff",
@@ -24,17 +36,5 @@
 "DAT_142d055b4": "__real@3f800a31",
 "ISQRT_ADDITIVE_CONSTANT_f": "ISQRT_ADDITIVE_CONSTANT",
 "ISQRT_FACTOR_f": "ISQRT_FACTOR"
-},
-"2": {
-"?NiPoint3_LoadBinary@f4m_141c1c000@@YA_KXZ": "?LoadBinary@NiPoint3@@QEAAXAEAVNiStream@@@Z",
-"?NiPoint3_SaveBinary@f4m_141c1c050@@YAXPEAUPosition@1@PEAULoadContext@1@@Z": "?SaveBinary@NiPoint3@@QEBAXAEAVNiStream@@@Z",
-"?NiQuatTransform_LoadBinary@f4m_141c1c000@@YA_K_K0@Z": "?LoadBinary@NiQuatTransform@@QEAAXAEAVNiStream@@@Z",
-"?NiQuatTransform_SaveBinary@f4m_141c1c050@@YAXPEAUTransform@1@PEAULoadContext@1@@Z": "?SaveBinary@NiQuatTransform@@QEAAXAEAVNiStream@@@Z",
-"?NiQuaternion_LoadBinary@f4m_141c1c000@@YA_K_K0@Z": "?LoadBinary@NiQuaternion@@QEAAXAEAVNiStream@@@Z",
-"?NiQuaternion_SaveBinary@f4m_141c1c050@@YAXPEAURotation@1@PEAULoadContext@1@@Z": "?SaveBinary@NiQuaternion@@QEAAXAEAVNiStream@@@Z",
-"?init_INVALID_ROTATE@f4m_142af0930@@YAXXZ": "`dynamic initializer for 'NiQuatTransform::INVALID_ROTATE''",
-"DAT_142c4b1f4": "__real@ff7fffff",
-"NiQuatTransform_INVALID_ROTATE": "?INVALID_ROTATE@NiQuatTransform@@2VNiQuaternion@@B",
-"NiQuaternion_ctor": "??0NiQuaternion@@QEAA@MMMM@Z"
 }
 }

@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?BSDamageStage_CreateClone@f4m_141cc07a0@@YAPEAUResult1@1@_K0@Z": "?CreateClone@BSDamageStage@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
 "?BSDamageStage_CreateObject@f4m_141cc08a0@@YAPEAUResult1@1@XZ": "?CreateObject@BSDamageStage@@SAPEAVNiObject@@XZ",
@@ -12,7 +12,6 @@
 "?BSDamageStage_UpdateDownwardPass@f4m_141cc0910@@YAXPEAUObject_141cc0910@1@@Z": "?UpdateDownwardPass@BSDamageStage@@UEAAXAEAVNiUpdateData@@I@Z",
 "?BSDamageStage_UpdateRigidDownwardPass@f4m_141cc0950@@YAXPEAUObject_141cc0950@1@@Z": "?UpdateRigidDownwardPass@BSDamageStage@@UEAAXAEAVNiUpdateData@@I@Z",
 "?BSDamageStage_ctor@CombatInventoryItem@f4m_141cc0980@@QEAAPEAU12@XZ": "??0BSDamageStage@@QEAA@XZ",
-"?BSDamageStage_ms_RTTI@f4m_141cc0a20@@3UNiRTTI@1@B": "?ms_RTTI@BSDamageStage@@2VNiRTTI@@B",
 "?BSDamageStage_ms_RTTI@f4m_142af48c0@@3UTypeRegistration@1@A": "?ms_RTTI@BSDamageStage@@2VNiRTTI@@B",
 "?BSDamageStage_scalar_deleting_destructor@f4m_141cc09c0@@YAPEAXPEAXH@Z": "??_EBSDamageStage@@UEAAPEAXI@Z",
 "?BSNiNode_dtor@f4m_141cc09c0@@YAXPEAXH@Z": "??1BSNiNode@@UEAA@XZ",
@@ -36,7 +35,6 @@
 "?DAT_1438cce00@f4m_141cc07a0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_1438cce00@f4m_141cc08a0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_1438cce00@f4m_141cc09c0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?GetRTTI@BSDamageStage@f4m_141cc0a20@@UEBAPEBUNiRTTI@2@XZ": "?GetRTTI@BSDamageStage@@UEBAPEBVNiRTTI@@XZ",
 "?MemoryManager_Deallocate@f4m_141cc09c0@@YAXPEAX0E@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_141cc07a0@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?MemoryManager_UpdateInitState@f4m_141cc08a0@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",

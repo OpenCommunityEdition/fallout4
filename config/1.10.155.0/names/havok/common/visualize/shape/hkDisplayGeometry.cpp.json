@@ -1,8 +1,12 @@
 {
-"1": {
+"2": {
 "?DAT_142c4a7c0@f4m_141927fd0@@3PAEA": "??_7hkBaseObject@@6B@",
 "?DAT_142dd50d8@f4m_141927fd0@@3PAEA": "??_7hkDisplayGeometry@@6B@",
 "?hkDisplayGeometry_dtor@f4m_141927fd0@@YAPEAXPEAUObject@1@@Z": "??1hkDisplayGeometry@@UEAA@XZ",
+"hkDisplayGeometry_dtor": "??1hkDisplayGeometry@@UEAA@XZ",
+"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
+},
+"3": {
 "?hkDisplayGeometry_op_delete@f4m_141928010@@YAXPEAUGameObject@1@_K@Z": "??3hkDisplayGeometry@@SAXPEAX_K@Z",
 "?hkMemoryRouter_s_memoryRouter@f4m_141928010@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?target_141928060@f4m_141928060@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkDisplayGeometry@@UEAAPEAXI@Z",

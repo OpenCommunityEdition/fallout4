@@ -1,6 +1,5 @@
 {
-"1": {
-"??2hkcdFourAabb@f4m_141dee330@@SAPEAX_KPEAX@Z": "??2hkcdFourAabb@@SAPEAX_KPEAX@Z",
+"2": {
 "?cleanupLoadedObjecthkcdFourAabb_f@f4m_141dee320@@YAXXZ": "cleanupLoadedObjecthkcdFourAabb",
 "?finishLoadedObjecthkcdFourAabb_f@f4m_141dee310@@YAXXZ": "finishLoadedObjecthkcdFourAabb",
 "?hkClass_ctor@f4m_142b046e0@@YAXPEAXPEBDHI_JH0I0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
@@ -8,5 +7,8 @@
 "?hkcdFourAabbClass_f@f4m_142b046e0@@3PAEA": "?hkcdFourAabbClass@@3VhkClass@@B",
 "?hkcdFourAabbEnums@f4m_142b046e0@@3PAEA": "hkcdFourAabbEnums",
 "?init_hkcdFourAabbClass@f4m_142b046e0@@YAXXZ": "`dynamic initializer for 'hkcdFourAabbClass''"
+},
+"3": {
+"??2hkcdFourAabb@f4m_141dee330@@SAPEAX_KPEAX@Z": "??2hkcdFourAabb@@SAPEAX_KPEAX@Z"
 }
 }

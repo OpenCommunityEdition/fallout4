@@ -688,58 +688,6 @@ void BSQueuedResourceCollection<BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>,
 }
 }   // namespace f4m_140671e50
 
-// @f4 0x1406725d0
-// BSTArray<FffTriStatMorphS,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_1406725e0 {
-// A pooled, case-insensitive string handle.  src: modding community
-class BSFixedString {
-public:
-    ~BSFixedString();
-    const char* data;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-struct EntryList : BSTArrayHeapAllocator, BSTArrayBase {
-    ~EntryList() {
-        if (data) {
-            Deallocate();
-            size = 0;
-        }
-        BSTArrayBase_dtor(this);
-        BSTArrayHeapAllocator_dtor(this);
-    }
-};
-
-// A named entry with a list of its own.
-struct NamedEntry {
-    BSFixedString name;
-    uint64_t unk08;
-    uint64_t unk10;
-    EntryList list;
-};
-
-struct NamedEntryArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Destroys every entry; frees the array's block too when release is set.
-void BSTArray_Clear(NamedEntryArray* array, bool release) {
-    NamedEntry* entries = static_cast<NamedEntry*>(array->data);
-    if (entries) {
-        uint32_t count = array->size;
-        for (uint32_t i = 0; i < count; ++i) {
-            entries->~NamedEntry();
-            ++entries;
-        }
-        if (release) {
-            array->Deallocate();
-        }
-        array->size = 0;
-    }
-}
-}   // namespace f4m_1406725e0
-
 // @f4 0x140672c70
 // BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSFaceGenDB::FG::CoordData,BSTSmartPointerIntrusiveRefCount>,BSResource::EntryDBTraits<BSFaceGenDB::FG::DBTraits,BSResour   bsresourcestreamer.h:380
 namespace f4m_140672c80 {

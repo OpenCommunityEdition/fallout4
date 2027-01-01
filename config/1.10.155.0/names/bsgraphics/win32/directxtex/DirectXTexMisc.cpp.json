@@ -1,5 +1,5 @@
 {
-"1": {
+"2": {
 "?Allocate@MemoryManager@f4m_141d473a0@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?BitsPerPixel@DirectX@f4m_141d46da0@@YA_KW4DXGI_FORMAT@@@Z": "?BitsPerPixel@DirectX@@YA_KW4DXGI_FORMAT@@@Z",
 "?ComputeMSE@DirectX@f4m_141d47120@@YAJAEBUImage@12@0AEAMPEAM@Z": "?ComputeMSE@DirectX@@YAJAEBUImage@1@0AEAMPEAM@Z",

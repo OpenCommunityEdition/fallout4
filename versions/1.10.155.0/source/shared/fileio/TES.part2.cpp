@@ -829,44 +829,6 @@ int lambda_df65ca84_op_call(TypeMatcher* matcher, Form** slot)
 }
 }   // namespace f4m_140101e30
 
-// @f4 0x140101f80
-// BSTArray<BSTTuple<TESActorBase *,unsigned short>,BSTArrayHeapAllocator>::Add<TESActorBase *,unsigned short>   bstarray.inl:641
-namespace f4m_140101f90 {
-struct TESActorBase;
-
-// BSTTuple<TESActorBase *,unsigned short>  // src: PDB 1.10.155
-struct ActorBaseTuple
-{
-    TESActorBase* actorBase;    // +0x00
-    unsigned short slot;        // +0x08
-};
-
-// BSTArray<BSTTuple<TESActorBase *,unsigned short>,BSTArrayHeapAllocator>  // src: PDB 1.10.155
-struct ActorBaseTupleArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    unsigned int BSTArray_Add_3(TESActorBase* actorBase, unsigned short slot);
-};
-
-// BSTArray<BSTTuple<TESActorBase *,unsigned short>,BSTArrayHeapAllocator>::Add<TESActorBase *,unsigned short>  // src: PDB 1.10.155
-unsigned int ActorBaseTupleArray::BSTArray_Add_3(TESActorBase* actorBase, unsigned short slot)
-{
-    uint32_t allocSize = this->capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(functor, allocSize, sizeof(ActorBaseTuple));
-    if (index != 0xFFFFFFFFu)
-    {
-        ActorBaseTuple* element =
-            (ActorBaseTuple*)((char*)this->data + (uint64_t)index * sizeof(ActorBaseTuple));
-        if (element != nullptr)
-        {
-            element->actorBase = actorBase;
-            element->slot = slot;
-        }
-    }
-    return index;
-}
-}   // namespace f4m_140101f90
-
 // @f4 0x142b554b0
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
 namespace f4m_142b554c0 {
@@ -1230,33 +1192,3 @@ void DestroyINISetting_fAlphaReduce_Weather()
     fAlphReduce_f.~SettingT();
 }
 }   // namespace f4m_142b55af0
-
-// @f4 0x142b55d60
-// `dynamic atexit destructor for 'fGetMaterialPickHeightOffset''
-namespace f4m_142b55d70 {
-extern "C" void SettingT_InitCollection_2();
-extern "C" void Setting_dtor(void *setting);
-extern "C" char DAT_142c4a918;
-
-struct LoggerStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void AddSetting(void *setting);
-};
-extern "C" LoggerStub *SettingT_pCollection_2;
-
-// src: STRING "fGetMaterialPickHeightOffset" - the setting object's key; resets its vptr, removes it from its collection
-// and tail-calls the setting destructor.
-extern "C" void *fGetMaterialPickHeightOffset_f;
-
-void SettingDestructor_fGetMaterialPickHeightOffset()
-{
-    fGetMaterialPickHeightOffset_f = &DAT_142c4a918;
-
-    SettingT_InitCollection_2();
-    SettingT_pCollection_2->AddSetting(&fGetMaterialPickHeightOffset_f);
-
-    Setting_dtor(&fGetMaterialPickHeightOffset_f);
-}
-}   // namespace f4m_142b55d70

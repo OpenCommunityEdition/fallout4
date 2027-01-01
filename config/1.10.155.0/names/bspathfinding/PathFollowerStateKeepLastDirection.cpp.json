@@ -1,5 +1,10 @@
 {
-"1": {
+"2": {
+"?DAT_142c48d60@f4m_142569090@@3MB": "__real@3f800000",
+"?NiPoint3_INFINITY_POINT3@f4m_142569090@@3VNiPoint3@@B": "?INFINITY_POINT3@NiPoint3@@2V1@B",
+"?Update@PathFollowerStateKeepLastDirection@f4m_142569090@@UEAA?AW4PATH_FOLLOWER_STATE_RESULT@IPathFollowerState@2@AEBUPathFollowerStateUpdateData@2@AEAVMovementPlannerAgentReturnDataSmallDelta@2@AEAUMovementTweenerAgentOutputData@2@@Z": "?Update@PathFollowerStateKeepLastDirection@@UEAA?AW4PATH_FOLLOWER_STATE_RESULT@IPathFollowerState@@AEBUPathFollowerStateUpdateData@@AEAVMovementPlannerAgentReturnDataSmallDelta@@AEAUMovementTweenerAgentOutputData@@@Z"
+},
+"3": {
 "??_7PathFollowerStateKeepLastDirection@f4m_142569320@@6B@": "??_7PathFollowerStateKeepLastDirection@@6B@",
 "?DAT_1430367b8@f4m_142568fe0@@3PAEA": "??_7PathFollowerStateKeepLastDirection@@6B@",
 "?DAT_1430367b8@f4m_142569040@@3QBDB": "??_7PathFollowerStateKeepLastDirection@@6B@",
@@ -35,10 +40,5 @@
 "?fSmallAngleSpeedS_f@f4m_142b40960@@3MA": "fSmallAngleSpeedS",
 "?init_DEG_15@f4m_142b408e0@@YAXXZ": "`dynamic initializer for 'DEG_15''",
 "?init_DEG_1@f4m_142b40900@@YAXXZ": "`dynamic initializer for 'DEG_1''"
-},
-"2": {
-"?DAT_142c48d60@f4m_142569090@@3MB": "__real@3f800000",
-"?NiPoint3_INFINITY_POINT3@f4m_142569090@@3VNiPoint3@@B": "?INFINITY_POINT3@NiPoint3@@2V1@B",
-"?Update@PathFollowerStateKeepLastDirection@f4m_142569090@@UEAA?AW4PATH_FOLLOWER_STATE_RESULT@IPathFollowerState@2@AEBUPathFollowerStateUpdateData@2@AEAVMovementPlannerAgentReturnDataSmallDelta@2@AEAUMovementTweenerAgentOutputData@2@@Z": "?Update@PathFollowerStateKeepLastDirection@@UEAA?AW4PATH_FOLLOWER_STATE_RESULT@IPathFollowerState@@AEBUPathFollowerStateUpdateData@@AEAVMovementPlannerAgentReturnDataSmallDelta@@AEAUMovementTweenerAgentOutputData@@@Z"
 }
 }

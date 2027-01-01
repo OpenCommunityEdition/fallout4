@@ -1187,19 +1187,3 @@ IMenu* TMenuFactory<SleepWaitMenu, &g_pSleepWaitMenuName>::CreateMenu(UIMessage&
     return 0;
 }
 }   // namespace f4m_1412b2340
-
-// @f4 0x142acee60
-// `dynamic initializer for 'iDefaultWaitHours''   sleepwaitmenu.cpp:35
-namespace f4m_142acee70 {
-// src: PC_PDB_2019 0x142acee70: iDefaultWaitHours. One definition, two functions: its dynamic initializer 0x142acee70 and its atexit
-// destructor 0x142bf5500.
-SettingT<INISettingCollection> iDefaultWaitHours("iDefaultWaitHours:Interface", 1);
-}   // namespace f4m_142acee70
-
-// @f4 0x142bf54f0
-// `dynamic atexit destructor for 'iDefaultWaitHours''
-namespace f4m_142bf5500 {
-// src: PC_PDB_2019 0x142acee70: iDefaultWaitHours. One definition, two functions: its dynamic initializer 0x142acee70 and its atexit
-// destructor 0x142bf5500.
-SettingT<INISettingCollection> iDefaultWaitHours("iDefaultWaitHours:Interface", 1);
-}   // namespace f4m_142bf5500

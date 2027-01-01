@@ -1,6 +1,38 @@
 {
-"1": {
-"??_7?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$0BI@@f4m_1404c2b40@@@@6B@": "??_7?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$0BI@@@@@6B@",
+"2": {
+"??0BGSStandardSoundDef@f4m_1404c1a40@@QEAA@XZ": "??0BGSStandardSoundDef@@QEAA@XZ",
+"??_7BGSStandardSoundDef@f4m_1404c1a40@@6B@": "??_7BGSStandardSoundDef@@6B@",
+"??_7SoundPlaybackCharacteristics@BGSStandardSoundDef@f4m_1404c1a40@@6B@": "??_7SoundPlaybackCharacteristics@BGSStandardSoundDef@@6B@",
+"?BSTArrayBase_ctor@f4m_1404c1a40@@YAXPEAUBSTArrayBase@@@Z": "??0BSTArrayBase@@QEAA@XZ",
+"?BSTArrayHeapAllocator_ctor@f4m_1404c1a40@@YAXPEAVBSTArrayHeapAllocator@@@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ"
+},
+"3": {
+"??0ID@BSResource@f4m_1404c1c10@@QEAA@PEBD@Z": "??0ID@BSResource@@QEAA@PEIBD@Z",
+"??0TESCondition@f4m_1404c1c10@@QEAA@XZ": "??0TESCondition@@QEAA@XZ",
+"?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?GetChunkData@TESFile@f4m_1404c1c10@@QEAA_NPEAXI@Z": "?GetChunkData@TESFile@@QEAA_NPEAXI@Z",
+"?GetTESChunk@TESFile@f4m_1404c1c10@@QEAA?AW4CHUNK_ID@@XZ": "?GetTESChunk@TESFile@@QEAA?AW4CHUNK_ID@@XZ",
+"?Load@BGSSoundDescriptor@f4m_1404c1c10@@UEAAXPEAVTESFile@2@@Z": "?Load@BGSSoundDescriptor@@UEAAXPEAVTESFile@@@Z",
+"?Load@BGSStandardSoundDef@f4m_1404c1c10@@UEAAXPEAVTESFile@2@@Z": "?Load@BGSStandardSoundDef@@UEAAXPEAVTESFile@@@Z",
+"?Load@TESCondition@f4m_1404c1c10@@QEAAXPEAVTESFile@2@@Z": "?Load@TESCondition@@QEAAXPEAVTESFile@@@Z",
+"?NextChunk@TESFile@f4m_1404c1c10@@QEAA_NXZ": "?NextChunk@TESFile@@QEAA_NXZ",
+"?PrepareName@BSResource@f4m_1404c1c10@@YAPEBDPEADIPEBD1@Z": "?PrepareName@BSResource@@YAPEBDPEADIPEBD1@Z",
+"__ImageBase": "_sub_140000000"
+},
+"4": {
+"??_7?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$0BI@@f4m_1404c2080@@@@6B@": "??_7?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$0BI@@@@@6B@",
+"?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
+"?BGSAudioMonitors_QSidechainMonitor@f4m_1404c2080@@YAIXZ": "?QSidechainMonitor@BGSAudioMonitors@@YAIXZ",
+"?BGSAudioMonitors_QSmallRumbleMonitor@f4m_1404c2080@@YAIXZ": "?QSmallRumbleMonitor@BGSAudioMonitors@@YAIXZ",
+"?DoResolve@BGSStandardSoundDef@f4m_1404c2080@@MEBA_NAEAUResolution@BSISoundDescriptor@2@MPEAUExtraResolutionData@42@@Z": "?DoResolve@BGSStandardSoundDef@@MEBA_NAEAUResolution@BSISoundDescriptor@@MPEAUExtraResolutionData@3@@Z",
+"?Int@BSRandom@f4m_1404c2080@@YAHHH@Z": "?Int@BSRandom@@YAHHH@Z",
+"?IsTrue@TESCondition@f4m_1404c2080@@QEBA_NPEAVTESObjectREFR@2@0@Z": "?IsTrue@TESCondition@@QEBA_NPEAVTESObjectREFR@@0@Z",
+"?QAudioRumbleEnabled@BGSAudioMonitors@f4m_1404c2080@@YA_NXZ": "?QAudioRumbleEnabled@BGSAudioMonitors@@YA_NXZ",
+"?QBigRumbleMonitor@BGSAudioMonitors@f4m_1404c2080@@YAIXZ": "?QBigRumbleMonitor@BGSAudioMonitors@@YAIXZ",
+"?pPlayer@f4m_1404c2080@@3PEAVTESObjectREFR@1@EA": "?pPlayer@@3V?$NiPointer@VPlayerCharacter@@@@A"
+},
+"5": {
 "??_7?$IBSTCreator@VBGSSoundDescriptor@f4m_1404c28e0@@@f4m_1404c28e0@@6B@": "??_7?$IBSTCreator@VBGSSoundDescriptor@@@@6B@",
 "??_7?$IBSTCreator@VBGSSoundDescriptor@f4m_1404c2930@@@f4m_1404c2930@@6B@": "??_7?$IBSTCreator@VBGSSoundDescriptor@@@@6B@",
 "??_7?$IBSTCreator@VBGSSoundDescriptor@f4m_1404c2980@@@f4m_1404c2980@@6B@": "??_7?$IBSTCreator@VBGSSoundDescriptor@@@@6B@",
@@ -53,8 +85,6 @@
 "?BSTArrayBase_dtor@f4m_1404c1ac0@@YAPEAXPEAX@Z": "??1BSTArrayBase@@IEAA@XZ",
 "?BSTArrayHeapAllocator_Deallocate@f4m_1404c1ac0@@YAPEAXPEAX@Z": "?Deallocate@BSTArrayHeapAllocator@@QEAAXXZ",
 "?BSTArrayHeapAllocator_dtor@f4m_1404c1ac0@@YAPEAXPEAX@Z": "??1BSTArrayHeapAllocator@@IEAA@XZ",
-"?BSTArray_Add@f4m_1404c2ad0@@YAIPEAUIDArray@1@PEAUID@BSResource@1@@Z": "?Add@?$BSTArray@UID@BSResource@@VBSTArrayHeapAllocator@@@@QEAAI$$QEAUID@BSResource@@@Z",
-"?BSTArray_Add_2@FormSmallArray@f4m_1404c2b40@@QEAAIAEBQEAVTESForm@2@@Z": "?Add@?$BSTArray@VRequest@BSAudioMonitor@@V?$BSTSmallArrayHeapAllocator@$0BI@@@@@QEAAI$$QEAVRequest@BSAudioMonitor@@@Z",
 "?BSTDerivedCreator_BGSStandardSoundDef_ScalarDeletingDestructor@f4m_1404c2980@@YAPEAV?$IBSTCreator@VBGSSoundDescriptor@f4m_1404c2980@@@1@PEAV21@I@Z": "??_E?$BSTDerivedCreator@VBGSStandardSoundDef@@VBGSSoundDescriptor@@@@UEAAPEAXI@Z",
 "?BSTDerivedCreator_Destroy@BGSStandardSoundDefCreator@f4m_1404c2c00@@QEAAXPEAVBGSStandardSoundDef@2@@Z": "?Destroy@?$BSTDerivedCreator@VBGSStandardSoundDef@@VBGSSoundDescriptor@@@@UEBAXPEBVBGSSoundDescriptor@@@Z",
 "?BSTScatterTableBase_Rehash@f4m_1429d0a10@@YAXPEAURegistry@1@@Z": "?Rehash@?$BSTScatterTableBase@U?$BSTScatterTableTraits@IPEBU?$IBSTCreator@VBGSSoundDescriptor@@@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@I@@U?$Allocator@U?$BSTScatterTableEntry@IPEBU?$IBSTCreator@VBGSSoundDescriptor@@@@UBSTScatterTableDefaultKVStorage@@@@@?$BSTStaticHashMapBase@IPEBU?$IBSTCreator@VBGSSoundDescriptor@@@@$07UBSTScatterTableDefaultHashPolicy@@@@$07@@@@AEAAXXZ",
@@ -68,7 +98,6 @@
 "?DAT_142c48d68@f4m_1404c1f90@@3MA": "__real@7f7fffff",
 "?DAT_142c48d68@f4m_1404c2c30@@3MA": "__real@7f7fffff",
 "?DAT_142c494e8@f4m_1429d0940@@3MA": "__real@41700000",
-"?DAT_142c4a948@f4m_1404c2ad0@@3QBEB": "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
 "?DAT_142c6c318@f4m_142b6c080@@3DA": "??_7?$IBSTCreator@VBGSSoundDescriptor@@@@6B@",
 "?DAT_142c92ae8@f4m_1404c1ac0@@3PAEA": "??_7BSIPlaybackCharacteristics@BSISoundDescriptor@@6B@",
 "?DAT_142c92ae8@f4m_1404c2a30@@3DA": "??_7BSIPlaybackCharacteristics@BSISoundDescriptor@@6B@",
@@ -183,37 +212,20 @@
 "vBS2HkScaleSC_f": "vBS2HkScaleSC",
 "vHk2BSScaleSC_f": "vHk2BSScaleSC"
 },
-"2": {
-"??0BGSStandardSoundDef@f4m_1404c1a40@@QEAA@XZ": "??0BGSStandardSoundDef@@QEAA@XZ",
-"??_7BGSStandardSoundDef@f4m_1404c1a40@@6B@": "??_7BGSStandardSoundDef@@6B@",
-"??_7SoundPlaybackCharacteristics@BGSStandardSoundDef@f4m_1404c1a40@@6B@": "??_7SoundPlaybackCharacteristics@BGSStandardSoundDef@@6B@",
-"?BSTArrayBase_ctor@f4m_1404c1a40@@YAXPEAUBSTArrayBase@@@Z": "??0BSTArrayBase@@QEAA@XZ",
-"?BSTArrayHeapAllocator_ctor@f4m_1404c1a40@@YAXPEAVBSTArrayHeapAllocator@@@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ"
-},
-"3": {
-"??0ID@BSResource@f4m_1404c1c10@@QEAA@PEBD@Z": "??0ID@BSResource@@QEAA@PEIBD@Z",
-"??0TESCondition@f4m_1404c1c10@@QEAA@XZ": "??0TESCondition@@QEAA@XZ",
+"6": {
+"??_7?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$0BI@@f4m_1404c2b40@@@@6B@": "??_7?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$0BI@@@@@6B@",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
-"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?GetChunkData@TESFile@f4m_1404c1c10@@QEAA_NPEAXI@Z": "?GetChunkData@TESFile@@QEAA_NPEAXI@Z",
-"?GetTESChunk@TESFile@f4m_1404c1c10@@QEAA?AW4CHUNK_ID@@XZ": "?GetTESChunk@TESFile@@QEAA?AW4CHUNK_ID@@XZ",
-"?Load@BGSSoundDescriptor@f4m_1404c1c10@@UEAAXPEAVTESFile@2@@Z": "?Load@BGSSoundDescriptor@@UEAAXPEAVTESFile@@@Z",
-"?Load@BGSStandardSoundDef@f4m_1404c1c10@@UEAAXPEAVTESFile@2@@Z": "?Load@BGSStandardSoundDef@@UEAAXPEAVTESFile@@@Z",
-"?Load@TESCondition@f4m_1404c1c10@@QEAAXPEAVTESFile@2@@Z": "?Load@TESCondition@@QEAAXPEAVTESFile@@@Z",
-"?NextChunk@TESFile@f4m_1404c1c10@@QEAA_NXZ": "?NextChunk@TESFile@@QEAA_NXZ",
-"?PrepareName@BSResource@f4m_1404c1c10@@YAPEBDPEADIPEBD1@Z": "?PrepareName@BSResource@@YAPEBDPEADIPEBD1@Z",
-"__ImageBase": "_sub_140000000"
-},
-"4": {
-"??_7?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$0BI@@f4m_1404c2080@@@@6B@": "??_7?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$0BI@@@@@6B@",
-"?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
-"?BGSAudioMonitors_QSidechainMonitor@f4m_1404c2080@@YAIXZ": "?QSidechainMonitor@BGSAudioMonitors@@YAIXZ",
-"?BGSAudioMonitors_QSmallRumbleMonitor@f4m_1404c2080@@YAIXZ": "?QSmallRumbleMonitor@BGSAudioMonitors@@YAIXZ",
-"?DoResolve@BGSStandardSoundDef@f4m_1404c2080@@MEBA_NAEAUResolution@BSISoundDescriptor@2@MPEAUExtraResolutionData@42@@Z": "?DoResolve@BGSStandardSoundDef@@MEBA_NAEAUResolution@BSISoundDescriptor@@MPEAUExtraResolutionData@3@@Z",
-"?Int@BSRandom@f4m_1404c2080@@YAHHH@Z": "?Int@BSRandom@@YAHHH@Z",
-"?IsTrue@TESCondition@f4m_1404c2080@@QEBA_NPEAVTESObjectREFR@2@0@Z": "?IsTrue@TESCondition@@QEBA_NPEAVTESObjectREFR@@0@Z",
-"?QAudioRumbleEnabled@BGSAudioMonitors@f4m_1404c2080@@YA_NXZ": "?QAudioRumbleEnabled@BGSAudioMonitors@@YA_NXZ",
-"?QBigRumbleMonitor@BGSAudioMonitors@f4m_1404c2080@@YAIXZ": "?QBigRumbleMonitor@BGSAudioMonitors@@YAIXZ",
-"?pPlayer@f4m_1404c2080@@3PEAVTESObjectREFR@1@EA": "?pPlayer@@3V?$NiPointer@VPlayerCharacter@@@@A"
+"?BSTArray_Add@f4m_1404c2ad0@@YAIPEAUIDArray@1@PEAUID@BSResource@1@@Z": "?Add@?$BSTArray@UID@BSResource@@VBSTArrayHeapAllocator@@@@QEAAI$$QEAUID@BSResource@@@Z",
+"?BSTArray_Add_2@FormSmallArray@f4m_1404c2b40@@QEAAIAEBQEAVTESForm@2@@Z": "?Add@?$BSTArray@VRequest@BSAudioMonitor@@V?$BSTSmallArrayHeapAllocator@$0BI@@@@@QEAAI$$QEAVRequest@BSAudioMonitor@@@Z",
+"?DAT_142c4a948@f4m_1404c2ad0@@3QBEB": "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+"BSTArray_SetSize": "?SetSize@?$BSTArray@UResolution@BSISoundDescriptor@@VBSScrapArrayAllocator@@@@QEAA_NI@Z",
+"DAT_1458cd038": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPathing@@U?$BSTSingletonSDMOpStaticBuffer@VPathing@@@@@@@@CAAEAPEAVPathing@@XZ@4PEAV3@EA",
+"DAT_1459d9c64": "vHk2BSScaleSC+0x4",
+"DAT_1459d9c68": "vHk2BSScaleSC+0x8",
+"DAT_1459d9c74": "vBS2HkScaleSC+0x4",
+"DAT_1459d9c78": "vBS2HkScaleSC+0x8",
+"fBS2HkScaleSC_f": "fBS2HkScaleSC",
+"vBS2HkScaleSC_f": "vBS2HkScaleSC",
+"vHk2BSScaleSC_f": "vHk2BSScaleSC"
 }
 }

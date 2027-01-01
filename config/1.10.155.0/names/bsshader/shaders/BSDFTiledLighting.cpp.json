@@ -1,22 +1,4 @@
 {
-"1": {
-"?BSComputeShader_FreeComputeShaders@f4m_14286dea0@@YAXPEAX@Z": "?FreeComputeShaders@BSComputeShader@@QEAAXXZ",
-"?BSComputeShader_FreeComputeShaders@f4m_14286dec0@@YAXPEAX@Z": "?FreeComputeShaders@BSComputeShader@@QEAAXXZ",
-"?BSDFTiledLighting_AddLight@f4m_14286dbd0@@YAXHPEBUVec3_14286dbd0@1@M00_N111@Z": "?AddLight@BSDFTiledLighting@@YAXIAEBVNiPoint3@@MAEBVNiColor@@0_N222@Z",
-"?BSDFTiledLighting_Free@f4m_14286dec0@@YAXXZ": "?Free@BSDFTiledLighting@@YAXXZ",
-"?BSDFTiledLighting_ReloadShaders@f4m_14286dea0@@YAXXZ": "?ReloadShaders@BSDFTiledLighting@@YAXXZ",
-"?BSDFTiledLighting_pDFTLCS@f4m_14286dea0@@3PEAXEA": "?pDFTLCS@BSDFTiledLighting@@3PEAVBSComputeShader@@EA",
-"?BSDFTiledLighting_pDFTLCS@f4m_14286dec0@@3PEAXEA": "?pDFTLCS@BSDFTiledLighting@@3PEAVBSComputeShader@@EA",
-"?BSDFTiledLighting_pLightDataList@f4m_14286dbd0@@3PAY0CHB@URecord_14286dbd0@1@A": "?pLightDataList@BSDFTiledLighting@@3PAY0CHB@ULightData@1@A",
-"?BSDFTiledLighting_pSBDepthBound@f4m_14286dec0@@3PEAXEA": "?pSBDepthBound@BSDFTiledLighting@@3PEAVStructuredBuffer@BSGraphics@@EA",
-"?BSDFTiledLighting_pSBLightData@f4m_14286dec0@@3PEAXEA": "?pSBLightData@BSDFTiledLighting@@3PAPEAVStructuredBuffer@BSGraphics@@A",
-"?BSDFTiledLighting_pSBLightIndices@f4m_14286dec0@@3PEAXEA": "?pSBLightIndices@BSDFTiledLighting@@3PEAVStructuredBuffer@BSGraphics@@EA",
-"?BSDFTiledLighting_uiBuffer@f4m_14286dbd0@@3IA": "?uiBuffer@BSDFTiledLighting@@3IA",
-"?BSDFTiledLighting_uiNumLights@f4m_14286dbd0@@3PAIA": "?uiNumLights@BSDFTiledLighting@@3PAIA",
-"?BSGraphics_Renderer_DecRef@f4m_14286dec0@@YAXPEAX0@Z": "?DecRef@Renderer@BSGraphics@@QEAAXPEAVStructuredBuffer@2@@Z",
-"?BSGraphics_gRenderer@f4m_14286dec0@@3DA": "?gRenderer@BSGraphics@@3VRenderer@1@A",
-"?DAT_146723c08@f4m_14286dec0@@3PEAXEA": "?pSBLightData@BSDFTiledLighting@@3PAPEAVStructuredBuffer@BSGraphics@@A+0x8"
-},
 "2": {
 "??0BSComputeShader@f4m_14286dc90@@QEAA@PEBD@Z": "??0BSComputeShader@@QEAA@PEBD@Z",
 "?Allocate@MemoryManager@f4m_14286dc90@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
@@ -43,5 +25,23 @@
 "?SettingUpdated@SettingHandlerMap@f4m_14286dc90@@YAXAEBVSetting@@@Z": "?SettingUpdated@SettingHandlerMap@@YAXAEBVSetting@@@Z",
 "?UpdateInitState@MemoryManager@f4m_14286dc90@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?bComputeShaderDeferredTiledLighting@f4m_14286dc90@@3V?$SettingT@VINIPrefSettingCollection@@@@A": "?bComputeShaderDeferredTiledLighting@@3V?$SettingT@VINIPrefSettingCollection@@@@A"
+},
+"3": {
+"?BSComputeShader_FreeComputeShaders@f4m_14286dea0@@YAXPEAX@Z": "?FreeComputeShaders@BSComputeShader@@QEAAXXZ",
+"?BSComputeShader_FreeComputeShaders@f4m_14286dec0@@YAXPEAX@Z": "?FreeComputeShaders@BSComputeShader@@QEAAXXZ",
+"?BSDFTiledLighting_AddLight@f4m_14286dbd0@@YAXHPEBUVec3_14286dbd0@1@M00_N111@Z": "?AddLight@BSDFTiledLighting@@YAXIAEBVNiPoint3@@MAEBVNiColor@@0_N222@Z",
+"?BSDFTiledLighting_Free@f4m_14286dec0@@YAXXZ": "?Free@BSDFTiledLighting@@YAXXZ",
+"?BSDFTiledLighting_ReloadShaders@f4m_14286dea0@@YAXXZ": "?ReloadShaders@BSDFTiledLighting@@YAXXZ",
+"?BSDFTiledLighting_pDFTLCS@f4m_14286dea0@@3PEAXEA": "?pDFTLCS@BSDFTiledLighting@@3PEAVBSComputeShader@@EA",
+"?BSDFTiledLighting_pDFTLCS@f4m_14286dec0@@3PEAXEA": "?pDFTLCS@BSDFTiledLighting@@3PEAVBSComputeShader@@EA",
+"?BSDFTiledLighting_pLightDataList@f4m_14286dbd0@@3PAY0CHB@URecord_14286dbd0@1@A": "?pLightDataList@BSDFTiledLighting@@3PAY0CHB@ULightData@1@A",
+"?BSDFTiledLighting_pSBDepthBound@f4m_14286dec0@@3PEAXEA": "?pSBDepthBound@BSDFTiledLighting@@3PEAVStructuredBuffer@BSGraphics@@EA",
+"?BSDFTiledLighting_pSBLightData@f4m_14286dec0@@3PEAXEA": "?pSBLightData@BSDFTiledLighting@@3PAPEAVStructuredBuffer@BSGraphics@@A",
+"?BSDFTiledLighting_pSBLightIndices@f4m_14286dec0@@3PEAXEA": "?pSBLightIndices@BSDFTiledLighting@@3PEAVStructuredBuffer@BSGraphics@@EA",
+"?BSDFTiledLighting_uiBuffer@f4m_14286dbd0@@3IA": "?uiBuffer@BSDFTiledLighting@@3IA",
+"?BSDFTiledLighting_uiNumLights@f4m_14286dbd0@@3PAIA": "?uiNumLights@BSDFTiledLighting@@3PAIA",
+"?BSGraphics_Renderer_DecRef@f4m_14286dec0@@YAXPEAX0@Z": "?DecRef@Renderer@BSGraphics@@QEAAXPEAVStructuredBuffer@2@@Z",
+"?BSGraphics_gRenderer@f4m_14286dec0@@3DA": "?gRenderer@BSGraphics@@3VRenderer@1@A",
+"?DAT_146723c08@f4m_14286dec0@@3PEAXEA": "?pSBLightData@BSDFTiledLighting@@3PAPEAVStructuredBuffer@BSGraphics@@A+0x8"
 }
 }
