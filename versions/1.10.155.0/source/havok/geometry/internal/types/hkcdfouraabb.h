@@ -18,8 +18,8 @@ struct hkcdFourAabb {
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkcdFourAabb);
     static const hkClass &staticClass();
-    hkcdFourAabb(hkFinishLoadedObjectFlag);
-    hkcdFourAabb();
+    hkcdFourAabb(hkFinishLoadedObjectFlag) {}
+    hkcdFourAabb() {}
     void setEmpty();
     void getAabb(int index, hkAabb *aabb) const;
     void getCompoundAabb(hkAabb *aabb) const;

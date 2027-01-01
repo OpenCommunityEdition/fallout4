@@ -38,7 +38,11 @@ public:
     virtual void Render(BSTriShape * apGeometry, ImageSpaceEffectParam * apParam);
     virtual bool UpdateParams(ImageSpaceEffectParam *);
     bool UpdateGeometry(BSDynamicTriShape * apGeom);
-    BSDynamicTriShape * QGeometry();
+    BSDynamicTriShape * QGeometry() {
+        if (UsedQuads)
+            return pGeometry[uiCurrentGeoemtry];
+        return 0;
+    }
     void SetUIFXInfoArrays(const BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator> * apShaderArray) {
         pUIShaderFXInfoArray = apShaderArray;
     }

@@ -22,7 +22,7 @@ public:
     virtual ~ImageSpaceEffectRadialBlur();
     virtual void Setup(ImageSpaceManager *, ImageSpaceEffectParam *);
     virtual bool IsActive() const;
-    static void SetEnabled(bool abEnabled);
+    static void SetEnabled(bool abEnabled) { bDisable = !abEnabled; }
     virtual bool UpdateParams(ImageSpaceEffectParam *);
     static void GetBoundParams(const NiBound & aBound, NiPoint2 & aCenter, float & afStartBias);
     static NiCamera * pWorldCamera;

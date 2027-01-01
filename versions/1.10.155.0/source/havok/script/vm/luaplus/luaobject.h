@@ -14,9 +14,9 @@ public:
     LuaObject(hkbInternal::LuaPlus::LuaState *, int);
     LuaObject(const hkbInternal::LuaPlus::LuaStackObject &);
     LuaObject(hkbInternal::LuaPlus::LuaState *);
-    LuaObject();
+    LuaObject() : m_state(0), m_next(0) {}
     ~LuaObject();
-    hkbInternal::lua_State * GetCState() const;
+    hkbInternal::lua_State * GetCState() const { return reinterpret_cast<hkbInternal::lua_State *>(m_state); }
     hkbInternal::LuaPlus::LuaState * GetState() const { return m_state; }
     hkbInternal::LuaPlus::LuaObject & operator=(const hkbInternal::LuaPlus::LuaObject &);
     bool operator==(const hkbInternal::LuaPlus::LuaObject &);
@@ -50,7 +50,7 @@ public:
     void AssignString(hkbInternal::LuaPlus::LuaState *, const char *);
     void AssignThread(hkbInternal::LuaPlus::LuaState *);
     hkbInternal::LuaPlus::LuaObject GetMetaTable() const;
-    int Type() const;
+    int Type() const { return (m_object.t & 0xF) - 9 > 1 ? m_object.t & 0xF : 6; }
     const char * TypeName() const;
     bool GetBoolean() const;
     int GetInteger() const;
@@ -70,8 +70,8 @@ public:
     bool IsUserData() const;
     bool IsCFunction() const;
     bool IsInteger() const;
-    bool IsNumber() const;
-    bool IsString() const;
+    bool IsNumber() const { return ((m_object.t & 0xF) - 9 > 1 ? m_object.t & 0xF : 6) == 3; }
+    bool IsString() const { return ((m_object.t & 0xF) - 9 > 1 ? m_object.t & 0xF : 6) == 4; }
     bool IsConvertibleToInteger() const;
     bool IsConvertibleToNumber() const;
     bool IsConvertibleToString() const;

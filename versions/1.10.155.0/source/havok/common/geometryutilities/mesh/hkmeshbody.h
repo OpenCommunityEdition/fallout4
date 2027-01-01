@@ -26,18 +26,18 @@ public:
     virtual void setIndexedTransforms(int, const hkMatrix4f *, int) = 0;
     virtual void getIndexedTransforms(int, hkMatrix4f *, int) = 0;
     virtual void getIndexedInverseTransforms(int, hkMatrix4f *, int) = 0;
-    virtual const short *getIndexTransformsOrder() const;
-    virtual const hkStringPtr *getIndexTransformNames() const;
-    virtual const hkMeshBoneIndexMapping *getIndexMappings() const;
+    virtual const short *getIndexTransformsOrder() const { return 0; }
+    virtual const hkStringPtr *getIndexTransformNames() const { return 0; }
+    virtual const hkMeshBoneIndexMapping *getIndexMappings() const { return 0; }
     virtual int getNumIndexMappings() const { return 0; }
-    virtual hkResult setPickingData(int, void *);
+    virtual hkResult setPickingData(int, void *) { return hkResult(HK_SUCCESS); }
     virtual void completeUpdate() = 0;
     virtual void completeUpdate(const hkMatrix4f &) = 0;
-    virtual const char *getName() const;
+    virtual const char *getName() const { return 0; }
     virtual void setName(const char *) {}
     static const hkClass &staticClass();
     HK_DECLARE_CLASS_ALLOCATOR(hkMeshBody);
     hkMeshBody(hkFinishLoadedObjectFlag);
-    hkMeshBody();
+    hkMeshBody() {}
     static const hkInternalClassMember Members[];
 };

@@ -81,7 +81,7 @@ public:
     ASMovieRootBase(Scaleform::GFx::ASSupport *);
     virtual ~ASMovieRootBase();
     int GetAVMVersion() const { return AVMVersion; }
-    Scaleform::GFx::ASSupport * GetASSupport() const;
+    Scaleform::GFx::ASSupport * GetASSupport() const { return pASSupport; }
     Scaleform::GFx::MovieImpl * GetMovieImpl() const { return pMovieImpl; }
 protected:
     Scaleform::GFx::MovieImpl * pMovieImpl;  // 0x10

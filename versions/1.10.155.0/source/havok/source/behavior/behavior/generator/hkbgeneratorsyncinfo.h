@@ -15,7 +15,10 @@ public:
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(SyncPoint);
         static const hkClass & staticClass();
         SyncPoint() {}
-        void init();
+        void init() {
+            m_id = -1;
+            m_time = 0.0f;
+        }
         static const hkInternalClassMember Members[0];
         int m_id;  // 0x0
         float m_time;  // 0x4
@@ -25,7 +28,7 @@ public:
         static const hkClass & staticClass();
         ActiveInterval(hkFinishLoadedObjectFlag flag) {}
         ActiveInterval();
-        bool isValid() const;
+        bool isValid() const { return -1.0f != m_fraction; }
         void reset() { m_fraction = -1.0f; }
         static const hkInternalClassMember Members[0];
         hkbGeneratorSyncInfo::SyncPoint m_syncPoints[2];  // 0x0
@@ -38,7 +41,7 @@ public:
     hkbGeneratorSyncInfo();
     void operator=(const hkbGeneratorSyncInfo &);
     void setUnsyncable();
-    bool canSync() const;
+    bool canSync() const { return 0.0f != m_duration; }
     bool isAdditive() const;
     float getDuration() const { return m_duration; }
     void mirrorSyncInfo(const hkbContext &);
@@ -63,6 +66,7 @@ public:
     hkBool m_isMirrored;  // 0x8e
     hkBool m_isAdditive;  // 0x8f
     hkbGeneratorSyncInfo::ActiveInterval m_activeInterval;  // 0x90
+    float m_nativePlaybackSpeed;  // 0xa4
 };
 
 class hkbReferencedGeneratorSyncInfo : public hkReferencedObject {

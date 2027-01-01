@@ -13,7 +13,7 @@ public:
     static hkProcess *create(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     static void registerProcess();
     virtual int getProcessTag() { return m_tag; }
-    static const char *getName();
+    static const char *getName() { return "Statistics"; }
     virtual void step(float);
 protected:
     hkStatisticsProcess(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);

@@ -96,7 +96,7 @@ public:
         bool canCrossEdge(hkgpMesh *, const hkgpMeshBase::Edge &) const;
     };
     struct FloodFillDetachedPartsPolicy {
-        bool canCrossEdge(hkgpMesh *, const hkgpMeshBase::Edge &) const;
+        bool canCrossEdge(hkgpMesh *, const hkgpMeshBase::Edge &) const { return true; }
     };
     struct FloodFillDetachedOrMaterialBoundariesPartsPolicy {
         bool canCrossEdge(hkgpMesh *, const hkgpMeshBase::Edge &) const;

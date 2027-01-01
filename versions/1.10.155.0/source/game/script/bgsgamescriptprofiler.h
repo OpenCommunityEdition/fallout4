@@ -49,7 +49,7 @@ public:
 private:
     Profiler(const Profiler &);
 public:
-    Profiler() {  }
+    Profiler() : pGlobalProfilingLog(0) {}
     virtual ~Profiler();
     void DropAllRunningData();
     void GlobalProfiling(bool abProfile);

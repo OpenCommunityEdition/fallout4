@@ -519,7 +519,7 @@ bool EntryDBBase<Traits>::LoadEntryFromQueue(EntryType *apEntry, const CArgsType
         QueueRelease(apEntry);
     } else if (eaction == LFQA_LOAD) {
         BSFixedString streamName;
-        if (!pnameText &&pcurr->GetName(streamName))
+        if (!pnameText && pcurr->GetName(streamName))
             pnameText = streamName;
         CallFactoryCreate(pcurr, pnameText, arArgs.UserArgs, apEntry, BSIntToType<FactorySetsFlags<FactoryType>::Value>());
         if (PostLoadEntryFromQueueAction(apEntry) == LFQA_RELEASE)
@@ -537,7 +537,7 @@ ErrorCode EntryDBBase<Traits>::RequestEntry(const char *apNameText, EntryType *a
     arResult = apEntry;
     if (eaction == RA_LOAD)
         eresult = QueueToStreamer(apNameText, apEntry, aPriority, arUserArgs);
-    BSASSERT(705, (apEntry->QCtrl() & RS_REQUEST_COUNT_MASK) != 0, "Invalid refcount");
+    BSASSERT(705, (apEntry->QCtrl() & RS_REQUEST_COUNT_MASK) > 0, "Invalid refcount");
     return eresult;
 }
 

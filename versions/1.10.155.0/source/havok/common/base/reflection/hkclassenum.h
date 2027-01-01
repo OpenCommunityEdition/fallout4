@@ -21,8 +21,8 @@ public:
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Item);
         static const hkClass &staticClass();
         Item(int, const char *);
-        const char *getName() const;
-        int getValue() const;
+        const char *getName() const { return m_name; }
+        int getValue() const { return m_value; }
         static const hkInternalClassMember Members[];
     private:
         int m_value;

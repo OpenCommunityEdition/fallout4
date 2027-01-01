@@ -62,7 +62,7 @@ public:
     BGSMod::Template::Item::Data &GetData(BGSMod::Template::Item::Data &arDest) const;
     bool HasNameKeyword(const BGSKeyword *apKeyword) const;
     void SetFullNameEditorOnly(bool abTF);
-    bool QFullNameEditorOnly() const;
+    bool QFullNameEditorOnly() const { return bFullNameEditorOnly; }
     bool PassesFilter(const INSTANCE_FILTER &arFilter) const;
     void SetName(BGSMod::Template::Item::Data &arData);
     void ClearName();
@@ -81,7 +81,7 @@ public:
     unsigned char QTierStartLevel() const { return cTierStartLevel; }
     unsigned char QAltLevelsPerTier() const { return cAltLevelsPerTier; }
     void SetDefault(bool abTF) { bDefault = abTF; }
-    bool QDefault() const;
+    bool QDefault() const { return bDefault; }
     unsigned char QKeywordCount() const { return cKeywords; }
     void Set(BGSMod::Template::Item::Data &arData);
     bool Compare(const BGSMod::Template::Item &) const;

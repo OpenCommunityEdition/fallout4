@@ -14,7 +14,7 @@ public:
     Viewport(int, int, int, int, int, int, int, int, int, int, unsigned int);
     Viewport();
     void SetScissorRect(int, int, int, int);
-    bool IsValid() const;
+    bool IsValid() const { return BufferWidth != 0 && BufferHeight != 0; }
     bool GetCullRectF(Scaleform::Render::Rect<float> *, bool) const;
     static float scaleX(int, int, float);
     static float scaleY(int, int, float);

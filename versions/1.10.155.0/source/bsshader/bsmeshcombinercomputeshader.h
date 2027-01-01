@@ -28,7 +28,7 @@ public:
     static void ClearShaders();
     static unsigned int QThreadsExponentPerGroup() { return Threads2ExponentS; }
     static void SetThreadsPerGroup(unsigned int a2Exponent);
-    static unsigned int QThreadsPerGroup();
+    static unsigned int QThreadsPerGroup() { return 1 << Threads2ExponentS; }
     static void PrepareMeshCombinerMacros(unsigned int aTechnique, BSGraphics::ShaderMacro * apMacros, unsigned int aMacroSize);
     static void PrepareVertexBufferCopyMacros(unsigned int aTechnique, BSGraphics::ShaderMacro * apMacros, unsigned int aMacroSize);
     static void PrepareIndexBufferCopyMacros(unsigned int aTechnique, BSGraphics::ShaderMacro * apMacros, unsigned int aMacroSize);

@@ -19,14 +19,14 @@ namespace Scaleform {
 namespace Render {
 
 class Renderer2DImpl : public Scaleform::NewOverrideBase<65>, public Scaleform::Render::ContextImpl::RenderNotify, public Scaleform::Render::HALNotify {
-    void * getThis();
+    void * getThis() { return this; }
 public:
     Renderer2DImpl(Scaleform::Render::HAL *);
     virtual ~Renderer2DImpl();
-    Scaleform::Render::HAL * GetHAL() const;
+    Scaleform::Render::HAL * GetHAL() const { return pHal; }
     Scaleform::Render::MeshGenerator * GetMeshGen() { return &MeshGen; }
-    Scaleform::Render::MeshKeyManager * GetMeshKeyManager() const;
-    Scaleform::Render::GlyphCache * GetGlyphCache() const;
+    Scaleform::Render::MeshKeyManager * GetMeshKeyManager() const { return pMeshKeyManager; }
+    Scaleform::Render::GlyphCache * GetGlyphCache() const { return pGlyphCache; }
     Scaleform::Render::StrokeGenerator * GetStrokeGen();
     const Scaleform::Render::ToleranceParams & GetToleranceParams() const { return Tolerances; }
     void SetToleranceParams(const Scaleform::Render::ToleranceParams &);
@@ -35,8 +35,8 @@ public:
     bool BeginFrame();
     void EndFrame();
     void FinishFrame();
-    bool BeginScene();
-    void EndScene();
+    bool BeginScene() { return pHal->BeginScene(); }
+    void EndScene() { pHal->EndScene(); }
     void BeginDisplay(Scaleform::Render::Color, const Scaleform::Render::Viewport &);
     void EndDisplay();
     void Draw(Scaleform::Render::TreeRoot *);

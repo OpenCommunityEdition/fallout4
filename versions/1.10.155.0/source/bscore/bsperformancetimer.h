@@ -2,7 +2,7 @@
 
 class BSPerformanceTimer {
 public:
-    BSPerformanceTimer(const char *, const char *, bool, bool);
+    BSPerformanceTimer(const char *, const char *, bool, bool) {}
     BSPerformanceTimer();
     void SetName(const char *, const char *, bool, bool);
     void Start() {}

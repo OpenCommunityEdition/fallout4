@@ -40,17 +40,21 @@ public:
     void CreateDepthStencilTarget(int aIndex, const BSGraphics::DepthStencilTargetProperties & arProperties, BSGraphics::RenderTargetManager::TARGET_PERSISTENCY aPersistent);
     void CreateCubeMapRenderTarget(int aIndex, const BSGraphics::CubeMapRenderTargetProperties & arProperties, BSGraphics::RenderTargetManager::TARGET_PERSISTENCY aPersistent);
     void SetRenderTargetPersistency(int aIndex, bool aPersistent);
-    unsigned int QRenderTargetTextureWidth(int aIndex) const;
-    unsigned int QRenderTargetTextureHeight(int aIndex) const;
-    unsigned int QRenderTargetRenderingWidth(int aiIndex) const;
-    unsigned int QRenderTargetRenderingHeight(int aiIndex) const;
+    unsigned int QRenderTargetTextureWidth(int aIndex) const { return pRenderTargetDataA[aIndex].uiWidth; }
+    unsigned int QRenderTargetTextureHeight(int aIndex) const { return pRenderTargetDataA[aIndex].uiHeight; }
+    unsigned int QRenderTargetRenderingWidth(int aiIndex) const {
+        return static_cast<__int64>(static_cast<float>(pRenderTargetDataA[aiIndex].uiWidth) * fDynamicWidthRatio);
+    }
+    unsigned int QRenderTargetRenderingHeight(int aiIndex) const {
+        return static_cast<__int64>(static_cast<float>(pRenderTargetDataA[aiIndex].uiHeight) * fDynamicHeightRatio);
+    }
     unsigned int QCurrentRenderTargetWidth() const;
     unsigned int QCurrentRenderTargetHeight() const;
     const BSGraphics::RenderTargetProperties * QRenderTargetProperties(int);
     int QCurrentRenderTarget() const;
     int QCurrentPlatformRenderTarget() const;
-    unsigned int QDepthStencilTargetWidth(int aIndex) const;
-    unsigned int QDepthStencilTargetHeight(int aIndex) const;
+    unsigned int QDepthStencilTargetWidth(int aIndex) const { return pDepthStencilTargetDataA[aIndex].uiWidth; }
+    unsigned int QDepthStencilTargetHeight(int aIndex) const { return pDepthStencilTargetDataA[aIndex].uiHeight; }
     int QCurrentDepthStencilTarget() const;
     int QCurrentPlatformDepthStencilTarget() const;
     unsigned int QShadowMapArrayDepthStencil();
@@ -78,7 +82,7 @@ public:
     void SetLowestHeightRatio(float afLowestHeightRatio) { fLowestHeightRatio = afLowestHeightRatio; }
     void SetFreezeDynamicResolution(bool abFreezeDynamicResolution) { bFreezeResolution = abFreezeDynamicResolution; }
     bool QGetFreezeDynamicResolution() { return bFreezeResolution; }
-    bool QGetEnableDynamicResolution();
+    bool QGetEnableDynamicResolution() { return uiDynamicResolutionDisabled.Get() == 0; }
     void SetEnableDynamicResolution(bool abEnableDynamicResolution);
     float QIncreaseSpeed() { return fRatioIncreasePerSeconds; }
     float QDecreaseSpeed() { return fRatioDecreasePerSeconds; }
@@ -128,7 +132,11 @@ public:
     unsigned int GetPlatformTargetFromRenderTarget(int aTarget);
     unsigned int GetPlatformTargetFromDepthStencilTarget(int aTarget);
     void SetRecreateRenderTargetsCallback(void (*apFunc)()) { Create = apFunc; }
-    void RecreateRenderTargets();
+    void RecreateRenderTargets() {
+        DestroyRenderTargets();
+        if (Create)
+            Create();
+    }
 private:
     bool MustBeKept(BSGraphics::RenderTargetManager::Persistency aPersistency);
     void InitializeTargets();

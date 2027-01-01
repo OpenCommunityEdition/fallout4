@@ -16,7 +16,22 @@ namespace BGSMod { namespace Template { class Item; }}
 struct ConditionCheckParams {
     ConditionCheckParams(TESObjectREFR * arRhs);
     ConditionCheckParams(TESObjectREFR * apActionRef, TESObjectREFR * apTargetRef, const TESForm * apScopeForm);
-    ConditionCheckParams(const ConditionCheckParams & arRhs);
+    ConditionCheckParams(const ConditionCheckParams & arRhs) :
+        pActionRef(arRhs.pActionRef),
+        pTargetRef(arRhs.pTargetRef),
+        pScopeQuest(arRhs.pScopeQuest),
+        pScopeEvent(arRhs.pScopeEvent),
+        pScopeActor(arRhs.pScopeActor),
+        pRunningPackageData(arRhs.pRunningPackageData),
+        pObjectTemplateItem(arRhs.pObjectTemplateItem),
+        uiExtraFormCount(arRhs.uiExtraFormCount),
+        bOutDispFailure(arRhs.bOutDispFailure) {
+        pExtraForms[0] = arRhs.pExtraForms[0];
+        pExtraForms[1] = arRhs.pExtraForms[1];
+        pExtraForms[2] = arRhs.pExtraForms[2];
+        pExtraForms[3] = arRhs.pExtraForms[3];
+        pExtraForms[4] = arRhs.pExtraForms[4];
+    }
     ConditionCheckParams();
     void InitFromForm(const TESForm * apScopeForm);
     void Clear();

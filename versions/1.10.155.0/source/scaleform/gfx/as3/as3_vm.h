@@ -168,7 +168,7 @@ public:
     Scaleform::GFx::ASString GetInternedString(unsigned __int64);
     Scaleform::GFx::AS3::InstanceTraits::Traits & GetActivationInstanceTraits(const Scaleform::GFx::AS3::Abc::MbiInd);
     void RegisterLoadedClass(const Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::ClassTraits::Traits> &);
-    Scaleform::GFx::AS3::VMAppDomain & GetAppDomain() const;
+    Scaleform::GFx::AS3::VMAppDomain & GetAppDomain() const { return *AppDomain; }
     Scaleform::GFx::AS3::VM & GetVM() const { return VMRef; }
 protected:
     void Clear();
@@ -188,7 +188,7 @@ private:
 };
 
 struct MethodInfo {
-    MethodInfo();
+    MethodInfo() : MaxOpStackSize(0) {}
     unsigned __int64 MaxOpStackSize;  // 0x0
     Scaleform::ArrayLH_POD<unsigned __int64, 338, Scaleform::ArrayDefaultPolicy> OpCode;  // 0x8
     Scaleform::GFx::AS3::Abc::MethodBodyInfo::Exception Exception;  // 0x20
@@ -206,13 +206,13 @@ public:
     Scaleform::GFx::AS3::Value GetDetailValue(const Scaleform::GFx::AS3::Abc::ValueDetail &);
     Scaleform::GFx::AS3::InstanceTraits::Function & GetFunctionInstanceTraits(Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript &, unsigned long);
     virtual const Scaleform::GFx::AS3::Abc::Multiname & GetMultiname(unsigned __int64) const;
-    const Scaleform::GFx::AS3::Abc::File & GetAbcFile() const;
-    const Scaleform::GFx::AS3::Abc::ConstPool & GetConstPool() const;
-    const Scaleform::GFx::AS3::Abc::MethodTable & GetMethods() const;
-    const Scaleform::GFx::AS3::Abc::ClassTable & GetClasses() const;
-    const Scaleform::GFx::AS3::Abc::MetadataTable & GetMetadata() const;
-    const Scaleform::GFx::AS3::Abc::TraitTable & GetTraits() const;
-    const Scaleform::GFx::AS3::Abc::MethodBodyTable & GetMethodBody() const;
+    const Scaleform::GFx::AS3::Abc::File & GetAbcFile() const { return *File; }
+    const Scaleform::GFx::AS3::Abc::ConstPool & GetConstPool() const { return File->GetConstPool(); }
+    const Scaleform::GFx::AS3::Abc::MethodTable & GetMethods() const { return File->GetMethods(); }
+    const Scaleform::GFx::AS3::Abc::ClassTable & GetClasses() const { return File->GetClasses(); }
+    const Scaleform::GFx::AS3::Abc::MetadataTable & GetMetadata() const { return File->GetMetadata(); }
+    const Scaleform::GFx::AS3::Abc::TraitTable & GetTraits() const { return File->GetTraits(); }
+    const Scaleform::GFx::AS3::Abc::MethodBodyTable & GetMethodBody() const { return File->GetMethodBodyTable(); }
     const Scaleform::GFx::AS3::Abc::MethodInfo & GetMethodInfo(Scaleform::GFx::AS3::Abc::MiInd) const;
     Scaleform::GFx::AS3::Abc::MbiInd GetMethodBodyInfoInd(Scaleform::GFx::AS3::Abc::MiInd) const;
     const Scaleform::GFx::AS3::Abc::MethodBodyInfo & GetMethodBodyInfo(Scaleform::GFx::AS3::Abc::MiInd) const;
@@ -249,7 +249,7 @@ public:
     CallFrame(const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::VMAbcFile &, Scaleform::GFx::AS3::Abc::MbiInd, bool, const Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> &, const Scaleform::GFx::AS3::Traits &);
     Scaleform::GFx::AS3::CallFrame & operator=(const Scaleform::GFx::AS3::CallFrame &);
     ~CallFrame();
-    Scaleform::GFx::AS3::Abc::MbiInd GetMethodBodyInd() const;
+    Scaleform::GFx::AS3::Abc::MbiInd GetMethodBodyInd() const { return Scaleform::GFx::AS3::Abc::MbiInd(MBIIndex.Get()); }
     const Scaleform::GFx::AS3::Abc::MethodBodyInfo & GetMethodBodyInfo() const;
     const Scaleform::GFx::AS3::Abc::MethodBodyInfo::Exception & GetException() const;
     const Scaleform::GFx::AS3::Abc::Multiname & GetReturnType() const;
@@ -264,7 +264,7 @@ public:
     Scaleform::GFx::AS3::VM & GetVM() const;
     Scaleform::GFx::AS3::VMAbcFile & GetFile() const { return *pFile; }
     const Scaleform::GFx::AS3::Value & GetInvoker() const { return Invoker; }
-    Scaleform::GFx::AS3::Instances::fl::Namespace * GetDefXMLNamespace() const;
+    Scaleform::GFx::AS3::Instances::fl::Namespace * GetDefXMLNamespace() const { return DefXMLNamespace; }
     Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript * GetGlobalObject() const;
     void ClearOpStack();
     void ClearScopeStack();
@@ -879,58 +879,60 @@ public:
     bool IsClassClass(const Scaleform::GFx::AS3::ClassTraits::Traits &) const;
     bool IsObject(const Scaleform::GFx::AS3::ClassTraits::Traits &) const;
     Scaleform::GFx::AS3::Classes::ClassClass & GetClassClass() const;
-    const Scaleform::GFx::AS3::ClassTraits::ClassClass & GetClassTraitsClassClass() const;
+    const Scaleform::GFx::AS3::ClassTraits::ClassClass & GetClassTraitsClassClass() const { return *TraitsClassClass; }
     Scaleform::GFx::AS3::InstanceTraits::Traits & GetITraitsClass() const;
     Scaleform::GFx::AS3::Classes::fl::Object & GetClassObject() const;
-    Scaleform::GFx::AS3::ClassTraits::fl::Object & GetClassTraitsObject() const;
+    Scaleform::GFx::AS3::ClassTraits::fl::Object & GetClassTraitsObject() const { return *TraitsObject; }
     Scaleform::GFx::AS3::InstanceTraits::Traits & GetITraitsObject() const;
     Scaleform::GFx::AS3::Classes::fl::Namespace & GetClassNamespace() const;
-    const Scaleform::GFx::AS3::ClassTraits::fl::Namespace & GetClassTraitsNamespace() const;
+    const Scaleform::GFx::AS3::ClassTraits::fl::Namespace & GetClassTraitsNamespace() const { return *TraitsNamespace; }
     Scaleform::GFx::AS3::InstanceTraits::Traits & GetITraitsNamespace() const;
     Scaleform::GFx::AS3::Classes::Function & GetClassFunction() const;
-    const Scaleform::GFx::AS3::ClassTraits::Function & GetClassTraitsFunction() const;
+    const Scaleform::GFx::AS3::ClassTraits::Function & GetClassTraitsFunction() const { return *TraitsFunction; }
     Scaleform::GFx::AS3::InstanceTraits::Traits & GetITraitsFunction() const;
     Scaleform::GFx::AS3::Classes::fl::Boolean & GetClassBoolean() const;
-    const Scaleform::GFx::AS3::ClassTraits::fl::Boolean & GetClassTraitsBoolean() const;
+    const Scaleform::GFx::AS3::ClassTraits::fl::Boolean & GetClassTraitsBoolean() const { return *TraitsBoolean; }
     Scaleform::GFx::AS3::InstanceTraits::Traits & GetITraitsBoolean() const;
     Scaleform::GFx::AS3::Classes::fl::Number & GetClassNumber() const;
-    const Scaleform::GFx::AS3::ClassTraits::fl::Number & GetClassTraitsNumber() const;
+    const Scaleform::GFx::AS3::ClassTraits::fl::Number & GetClassTraitsNumber() const { return *TraitsNumber; }
     Scaleform::GFx::AS3::InstanceTraits::Traits & GetITraitsNumber() const;
     Scaleform::GFx::AS3::Classes::fl::int_ & GetClassSInt() const;
-    const Scaleform::GFx::AS3::ClassTraits::fl::int_ & GetClassTraitsSInt() const;
+    const Scaleform::GFx::AS3::ClassTraits::fl::int_ & GetClassTraitsSInt() const { return *TraitsInt; }
     Scaleform::GFx::AS3::InstanceTraits::Traits & GetITraitsSInt() const;
     Scaleform::GFx::AS3::Classes::fl::uint & GetClassUInt() const;
-    const Scaleform::GFx::AS3::ClassTraits::fl::uint & GetClassTraitsUInt() const;
+    const Scaleform::GFx::AS3::ClassTraits::fl::uint & GetClassTraitsUInt() const { return *TraitsUint; }
     Scaleform::GFx::AS3::InstanceTraits::Traits & GetITraitsUInt() const;
     Scaleform::GFx::AS3::Classes::fl::String & GetClassString() const;
-    const Scaleform::GFx::AS3::ClassTraits::fl::String & GetClassTraitsString() const;
+    const Scaleform::GFx::AS3::ClassTraits::fl::String & GetClassTraitsString() const { return *TraitsString; }
     Scaleform::GFx::AS3::InstanceTraits::Traits & GetITraitsString() const;
     Scaleform::GFx::AS3::Classes::fl::Array & GetClassArray() const;
-    const Scaleform::GFx::AS3::ClassTraits::fl::Array & GetClassTraitsArray() const;
+    const Scaleform::GFx::AS3::ClassTraits::fl::Array & GetClassTraitsArray() const { return *TraitsArray; }
     Scaleform::GFx::AS3::InstanceTraits::Traits & GetITraitsArray() const;
     Scaleform::GFx::AS3::Classes::fl::QName & GetClassQName() const;
-    const Scaleform::GFx::AS3::ClassTraits::fl::QName & GetClassTraitsQName() const;
+    const Scaleform::GFx::AS3::ClassTraits::fl::QName & GetClassTraitsQName() const { return *TraitsQName; }
     const Scaleform::GFx::AS3::ClassTraits::fl::Catch & GetClassTraitsCatch() const;
     Scaleform::GFx::AS3::Classes::fl_vec::Vector & GetClassVector() const;
-    const Scaleform::GFx::AS3::ClassTraits::fl_vec::Vector & GetClassTraitsVector() const;
+    const Scaleform::GFx::AS3::ClassTraits::fl_vec::Vector & GetClassTraitsVector() const { return *TraitsVector; }
     Scaleform::GFx::AS3::Classes::fl_vec::Vector_int & GetClassVectorSInt() const;
-    const Scaleform::GFx::AS3::ClassTraits::fl_vec::Vector_int & GetClassTraitsVectorSInt() const;
+    const Scaleform::GFx::AS3::ClassTraits::fl_vec::Vector_int & GetClassTraitsVectorSInt() const { return *TraitsVector_int; }
     Scaleform::GFx::AS3::InstanceTraits::Traits & GetITraitsVectorSInt() const;
     Scaleform::GFx::AS3::Classes::fl_vec::Vector_uint & GetClassVectorUInt() const;
-    const Scaleform::GFx::AS3::ClassTraits::fl_vec::Vector_uint & GetClassTraitsVectorUInt() const;
+    const Scaleform::GFx::AS3::ClassTraits::fl_vec::Vector_uint & GetClassTraitsVectorUInt() const { return *TraitsVector_uint; }
     Scaleform::GFx::AS3::InstanceTraits::Traits & GetITraitsVectorUInt() const;
     Scaleform::GFx::AS3::Classes::fl_vec::Vector_double & GetClassVectorNumber() const;
-    const Scaleform::GFx::AS3::ClassTraits::fl_vec::Vector_double & GetClassTraitsVectorNumber() const;
+    const Scaleform::GFx::AS3::ClassTraits::fl_vec::Vector_double & GetClassTraitsVectorNumber() const { return *TraitsVector_Number; }
     Scaleform::GFx::AS3::InstanceTraits::Traits & GetITraitsVectorNumber() const;
     Scaleform::GFx::AS3::Classes::fl_vec::Vector_String & GetClassVectorString() const;
-    const Scaleform::GFx::AS3::ClassTraits::fl_vec::Vector_String & GetClassTraitsVectorString() const;
+    const Scaleform::GFx::AS3::ClassTraits::fl_vec::Vector_String & GetClassTraitsVectorString() const { return *TraitsVector_String; }
     Scaleform::GFx::AS3::InstanceTraits::Traits & GetITraitsVectorString() const;
-    const Scaleform::GFx::AS3::ClassTraits::fl_system::ApplicationDomain & GetClassApplicationDomain() const;
+    const Scaleform::GFx::AS3::ClassTraits::fl_system::ApplicationDomain & GetClassApplicationDomain() const {
+        return *TraitsApplicationDomain;
+    }
     Scaleform::GFx::AS3::InstanceTraits::Traits & GetITraitsApplicationDomain() const;
-    const Scaleform::GFx::AS3::ClassTraits::fl::Domain & GetClassDomain() const;
+    const Scaleform::GFx::AS3::ClassTraits::fl::Domain & GetClassDomain() const { return *TraitsDomain; }
     Scaleform::GFx::AS3::InstanceTraits::Traits & GetITraitsDomain() const;
-    Scaleform::GFx::AS3::InstanceTraits::Traits & GetITraitsNull() const;
-    Scaleform::GFx::AS3::InstanceTraits::Traits & GetITraitsVoid() const;
+    Scaleform::GFx::AS3::InstanceTraits::Traits & GetITraitsNull() const { return *TraitsNull; }
+    Scaleform::GFx::AS3::InstanceTraits::Traits & GetITraitsVoid() const { return *TraitsVoid; }
     bool IsFixedNumType(const Scaleform::GFx::AS3::Traits &) const;
     bool IsFixedNumType(const Scaleform::GFx::AS3::ClassTraits::Traits &) const;
     bool IsFixedNumType(const Scaleform::GFx::AS3::InstanceTraits::Traits &) const;
@@ -981,16 +983,16 @@ public:
     Scaleform::GFx::AS3::Instances::fl::Namespace & GetInternedNamespace(Scaleform::GFx::AS3::Abc::NamespaceKind, const Scaleform::StringDataPtr &) const;
     Scaleform::GFx::AS3::Instances::fl::Namespace & GetInternedNamespace(Scaleform::GFx::AS3::Abc::NamespaceKind, const Scaleform::GFx::ASString &) const;
     Scaleform::GFx::AS3::Instances::fl::Namespace & GetInternedNamespace(Scaleform::GFx::AS3::Abc::NamespaceKind, const char *) const;
-    Scaleform::GFx::AS3::Instances::fl::Namespace & GetPublicNamespace() const;
+    Scaleform::GFx::AS3::Instances::fl::Namespace & GetPublicNamespace() const { return *PublicNamespace; }
     Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::Namespace> MakePublicNamespace() const;
-    Scaleform::GFx::AS3::Instances::fl::Namespace & GetAS3Namespace() const;
-    Scaleform::GFx::AS3::Instances::fl::Namespace & GetVectorNamespace() const;
-    Scaleform::GFx::AS3::Instances::fl::Namespace & GetProxyNamespace() const;
-    Scaleform::GFx::AS3::Instances::fl::Namespace & GetXMLNamespace() const;
-    Scaleform::GFx::AS3::Instances::fl::Namespace * GetDefXMLNamespace() const;
+    Scaleform::GFx::AS3::Instances::fl::Namespace & GetAS3Namespace() const { return *AS3Namespace; }
+    Scaleform::GFx::AS3::Instances::fl::Namespace & GetVectorNamespace() const { return *VectorNamespace; }
+    Scaleform::GFx::AS3::Instances::fl::Namespace & GetProxyNamespace() const { return *ProxyNamespace; }
+    Scaleform::GFx::AS3::Instances::fl::Namespace & GetXMLNamespace() const { return *XMLNamespace; }
+    Scaleform::GFx::AS3::Instances::fl::Namespace * GetDefXMLNamespace() const { return DefXMLNamespace; }
     void SetDefXMLNamespace(const Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace> &);
     Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript * GetGlobalObject() const;
-    Scaleform::GFx::AS3::Instances::fl::GlobalObjectCPP & GetGlobalObjectCPP();
+    Scaleform::GFx::AS3::Instances::fl::GlobalObjectCPP & GetGlobalObjectCPP() { return *GlobalObject; }
     const Scaleform::GFx::AS3::Instances::fl::GlobalObjectCPP & GetGlobalObjectCPP() const;
     Scaleform::GFx::AS3::Class * GetClass(const Scaleform::StringDataPtr &, Scaleform::GFx::AS3::VMAppDomain &);
     bool GetClassUnsafe(const Scaleform::StringDataPtr &, Scaleform::GFx::AS3::VMAppDomain &, Scaleform::GFx::AS3::Value &);
@@ -1048,9 +1050,9 @@ public:
     unsigned __int64 GetAllLoadedAbcFiles(Scaleform::Array<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>, 2, Scaleform::ArrayDefaultPolicy> *) const;
     void UnregisterAllAbcFiles();
     void EnableXMLSupport();
-    const Scaleform::GFx::AS3::XMLSupport & GetXMLSupport() const;
-    Scaleform::GFx::AS3::VMAppDomain & GetCurrentAppDomain() const;
-    Scaleform::GFx::AS3::VMAppDomain & GetSystemAppDomain() const;
+    const Scaleform::GFx::AS3::XMLSupport & GetXMLSupport() const { return *XMLSupport_; }
+    Scaleform::GFx::AS3::VMAppDomain & GetCurrentAppDomain() const { return *CurrentDomain; }
+    Scaleform::GFx::AS3::VMAppDomain & GetSystemAppDomain() const { return *SystemDomain; }
     Scaleform::GFx::AS3::VMAppDomain & GetFrameAppDomain() const;
     bool RemoveAppDomain(Scaleform::GFx::AS3::VMAppDomain &);
 private:

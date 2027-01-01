@@ -10,14 +10,14 @@ class hkpVelocityAccumulator;
 class hkp2AngJacobian {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkp2AngJacobian);
-    float getEffMass() const;
+    float getEffMass() const { return m_angular[0].m_quad.m128_f32[3]; }
     hkSimdFloat32 getEffMassSr() const;
     void setEffMass(const hkSimdFloat32 &v);
-    void setEffMass(float v);
+    void setEffMass(float v) { m_angular[0].m_quad.m128_f32[3] = v; }
     void setAngularRhs(const hkSimdFloat32 &v);
-    void setAngularRhs(float v);
-    float getAngularRhs() const;
-    float &getAngularRhs();
+    void setAngularRhs(float v) { m_angular[1].m_quad.m128_f32[3] = v; }
+    float getAngularRhs() const { return m_angular[1].m_quad.m128_f32[3]; }
+    float &getAngularRhs() { return m_angular[1].m_quad.m128_f32[3]; }
     hkSimdFloat32 getAngularRhsSr() const;
     const hkSimdFloat32 getRhsSr() const;
     hkSimdFloat32 getAngularDiag(const hkpVelocityAccumulator &mA, const hkpVelocityAccumulator &mB) const;
@@ -35,17 +35,17 @@ public:
     hkp2AngJacobian &as2AngJacobian_internal();
     void setRHS(const hkSimdFloat32 &v);
     void setRHS(float v) { m_linear0.m_quad.m128_f32[3] = v; }
-    const float &getRHS() const;
-    float &getRHS();
+    const float &getRHS() const { return m_linear0.m_quad.m128_f32[3]; }
+    float &getRHS() { return m_linear0.m_quad.m128_f32[3]; }
     const hkSimdFloat32 getRhsSr() const;
-    float getEffMass() const;
+    float getEffMass() const { return m_angular[0].m_quad.m128_f32[3]; }
     hkSimdFloat32 getEffMassSr() const;
     void setEffMass(const hkSimdFloat32 &v);
-    void setEffMass(float v);
-    float getUserValue() const;
+    void setEffMass(float v) { m_angular[0].m_quad.m128_f32[3] = v; }
+    float getUserValue() const { return m_angular[1].m_quad.m128_f32[3]; }
     hkSimdFloat32 getUserValueSr() const;
     void setUserValue(const hkSimdFloat32 &v);
-    void setUserValue(float v);
+    void setUserValue(float v) { m_angular[1].m_quad.m128_f32[3] = v; }
     hkSimdFloat32 getDiag(const hkpVelocityAccumulator &mA, const hkpVelocityAccumulator &mB) const;
     hkSimdFloat32 getNonDiag(const hkpVelocityAccumulator &, const hkpVelocityAccumulator &, const hkp1Lin2AngJacobian &) const;
     hkSimdFloat32 getNonDiagSameObjects(const hkpVelocityAccumulator &, const hkpVelocityAccumulator &, const hkp1Lin2AngJacobian &) const;

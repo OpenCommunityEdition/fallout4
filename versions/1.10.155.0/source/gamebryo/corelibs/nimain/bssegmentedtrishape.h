@@ -34,7 +34,7 @@ public:
     virtual ~BSSegmentedTriShape();
     virtual void OnVisible(NiCullingProcess &kCuller);
     virtual BSSegmentedTriShape *IsSegmentedTriShape() { return this; }
-    static void SetSystemDisabled(bool abDisable);
+    static void SetSystemDisabled(bool abDisable) { bDisableSegmentedTriShapes = abDisable; }
     static bool QSystemDisabled();
     BSGeometrySegmentData &GetSegmentData() { return SegmentData; }
     static const NiRTTI ms_RTTI;

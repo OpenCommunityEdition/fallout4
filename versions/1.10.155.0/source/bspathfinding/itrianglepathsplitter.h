@@ -39,7 +39,7 @@ struct ITrianglePathSplitter {
 private:
     ITrianglePathSplitter(const ITrianglePathSplitter &);
 public:
-    ITrianglePathSplitter();
+    ITrianglePathSplitter() {}
 private:
     const ITrianglePathSplitter & operator=(const ITrianglePathSplitter &);
 };

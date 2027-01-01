@@ -169,7 +169,7 @@ public:
     const TESTexture *GetCloudTexture(int aiLayer) const { return &cloudTexture[aiLayer]; }
     float GetFogData(TESWeather::FogData aType) const { return fFogData[aType]; }
     const TESWeather::WeatherSoundList *GetSoundList() const { return &soundList; }
-    bool GetCloudLayerEnabled(unsigned int auiLayer) const;
+    bool GetCloudLayerEnabled(unsigned int auiLayer) const { return (uiCloudLayerDisabledBits & (1 << auiLayer)) == 0; }
     void SetCloudLayerEnabled(unsigned int, bool);
     void ForEachSkyStatic(TESWeather::SkyStaticFunctor &arFunctor) const {
         SkyStaticsA.ForEach<struct TESWeather::SkyStaticFunctor>(arFunctor);
@@ -190,7 +190,9 @@ public:
     float GetCloudAlpha(unsigned int auiLayer, TESWeather::ColorTime aeColorTime) const;
     unsigned int GetDirectionalAmbientLightingColor(TESWeather::ColorTime aeColorTime, BGSDirectionalAmbientLightingColors::ColorIndex aeAxis) const;
     void SetDirectionalAmbientLightingColor(TESWeather::ColorTime, BGSDirectionalAmbientLightingColors::ColorIndex, unsigned int);
-    float GetAmbientFresnelPower(TESWeather::ColorTime aeColorTime) const;
+    float GetAmbientFresnelPower(TESWeather::ColorTime aeColorTime) const {
+        return DirectionalAmbientLightingColors[aeColorTime].QFresnel();
+    }
     const BGSShaderParticleGeometryData *QPrecipitationData() const { return pPrecipitationData; }
     BGSReferenceEffect *QReferenceEffect() const { return pReferenceEffect; }
     bool IsPleasant() const { return ucWeatherData[11] & 1; }

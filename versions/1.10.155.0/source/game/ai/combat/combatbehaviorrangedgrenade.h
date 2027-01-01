@@ -4,6 +4,7 @@
 #include "game/ai/combat/combataimcontroller.h"
 #include "game/ai/combat/combatbehaviorcontext.h"
 #include "game/ai/combat/combatbehaviorflowcontrol.h"
+#include "game/ai/combat/combatevents.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/tesforms/character/bgsequipindex.h"
 #include "shared/tesforms/objects/bgsobjectinstance.h"

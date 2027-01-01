@@ -17,11 +17,11 @@ public:
     virtual bool IsEqual(NiObject *apObject);
     static NiObject *CreateObject();
 protected:
-    BSReference(const char *apName);
-    BSReference();
+    BSReference(const char *apName) : pName(0) { SetName(apName); }
+    BSReference() : pName(0) {}
     virtual ~BSReference();
     void SetName(const char *apName);
-    const char *GetName();
+    const char *GetName() { return pName; }
 public:
     static const NiRTTI ms_RTTI;
 protected:
@@ -38,7 +38,7 @@ public:
     virtual bool IsEqual(NiObject *);
     static NiObject *CreateObject();
 protected:
-    BSNodeReferences();
+    BSNodeReferences() {}
     virtual ~BSNodeReferences();
     bool AddParentRef(BSStream &arStream, NiObject *apObject);
 public:

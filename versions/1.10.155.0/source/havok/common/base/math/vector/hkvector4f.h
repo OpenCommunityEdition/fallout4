@@ -305,10 +305,14 @@ public:
     template <hkMathAccuracyMode A, hkMathDivByZeroMode D> void div(const hkVector4f &a);
     template <int N, hkMathIoMode A> void load(const float *p);
     template <int N> void load(const float *p);
+    template <int N, hkMathIoMode A> void load(const double *p);
+    template <int N> void load(const double *p);
     template <int N, hkMathIoMode A> void load(const hkHalf *p);
     template <int N> void load(const hkHalf *p);
     template <int N, hkMathIoMode A> void store(float *p) const;
     template <int N> void store(float *p) const;
+    template <int N, hkMathIoMode A> void store(double *p) const;
+    template <int N> void store(double *p) const;
     template <int N, hkMathIoMode A> void store(hkHalf *p) const;
     template <int N> void store(hkHalf *p) const;
     template <int N, hkMathIoMode A, hkMathRoundingMode R> void store(hkHalf *p) const;

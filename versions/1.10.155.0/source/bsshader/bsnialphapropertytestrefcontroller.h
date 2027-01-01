@@ -11,7 +11,7 @@ class NiUpdateData;
 
 class BSNiAlphaPropertyTestRefController : public NiFloatInterpController {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess & kCloning);
     void CopyMembers(BSNiAlphaPropertyTestRefController * apDest, NiCloningProcess & arCloning);
     virtual void LoadBinary(NiStream & arStream);
@@ -20,7 +20,7 @@ public:
     virtual void SaveBinary(NiStream & arStream);
     virtual bool IsEqual(NiObject * apObject);
     static NiObject * CreateObject();
-    BSNiAlphaPropertyTestRefController();
+    BSNiAlphaPropertyTestRefController() {}
     virtual void Update(NiUpdateData & arUpdateData);
 protected:
     virtual bool InterpTargetIsCorrectType(NiObjectNET * apTarget) const;

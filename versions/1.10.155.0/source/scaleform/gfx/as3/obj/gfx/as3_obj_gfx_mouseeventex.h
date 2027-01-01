@@ -32,9 +32,9 @@ protected:
     virtual Scaleform::GFx::AS3::Object * GetEventClass() const;
     virtual Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_events::Event> Clone() const;
 public:
-    void SetMouseIdx(unsigned int);
-    void SetButtonIdx(unsigned int);
-    void SetNestingIdx(unsigned int);
+    void SetMouseIdx(unsigned int value) { mouseIdx = value; }
+    void SetButtonIdx(unsigned int value) { buttonIdx = value; }
+    void SetNestingIdx(unsigned int value) { nestingIdx = value; }
     unsigned long mouseIdx;  // 0x88
     unsigned long buttonIdx;  // 0x8c
     unsigned long nestingIdx;  // 0x90

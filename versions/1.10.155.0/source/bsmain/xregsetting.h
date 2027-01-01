@@ -10,6 +10,6 @@ public:
     virtual bool WriteSetting(Setting &arSetting);
     virtual bool ReadSetting(Setting &arSetting);
     virtual bool Close();
-    HKEY__ *Handle();
+    HKEY__ *Handle() { return static_cast<HKEY__ *>(pHandle); }
     static unsigned int GetType(Setting &arSetting);
 };

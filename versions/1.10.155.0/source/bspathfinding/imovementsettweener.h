@@ -11,9 +11,9 @@ public:
     virtual void ClearTweenerData() = 0;
     virtual void InitTweeningCorrection() = 0;
 protected:
-    IMovementSetTweener();
+    IMovementSetTweener() {}
 public:
-    virtual ~IMovementSetTweener();
+    virtual ~IMovementSetTweener() {}
     static const BSFixedString & QClassType() { return TypeString; }
     static const BSFixedString TypeString;
 };

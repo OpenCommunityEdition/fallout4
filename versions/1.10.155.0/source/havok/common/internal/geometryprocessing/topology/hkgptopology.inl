@@ -27,12 +27,15 @@ __forceinline void hkgpTopology::Edge<EDGE, VERTEX, TRIANGLE, MVERTEX>::bind(con
 
 template <class EDGE, class VERTEX, class TRIANGLE, class MVERTEX>
 __forceinline void hkgpTopology::Edge<EDGE, VERTEX, TRIANGLE, MVERTEX>::bindSides() const {
-    const EDGE n = next().link();
-    const EDGE p = prev().link();
-    if (n.isValid()) {
-        n.bind(p);
-    } else if (p.isValid()) {
-        p.bind(n);
+    EDGE a = next().link();
+    EDGE b = prev().link();
+    if (b.isValid()) {
+        hkAlgorithm::swap(a, b);
+    }
+    if (a.isValid()) {
+        a.bind(b);
+        next().bind(null());
+        prev().bind(null());
     }
 }
 
@@ -45,6 +48,20 @@ __forceinline void hkgpTopology::Edge<EDGE, VERTEX, TRIANGLE, MVERTEX>::unbind()
         triangle->link(static_cast<int>(index)) = nullUid();
     }
     m_triangle->link(m_index) = nullUid();
+}
+
+// Turns the edge in the square that the two triangles make.
+template <class EDGE, class VERTEX, class TRIANGLE, class MVERTEX>
+__forceinline EDGE hkgpTopology::Edge<EDGE, VERTEX, TRIANGLE, MVERTEX>::flip() const {
+    const EDGE e = link();
+    const EDGE p = prev();
+    const EDGE q = e.prev();
+    start() = q.start();
+    e.start() = p.start();
+    e.bind(p.link());
+    bind(q.link());
+    p.bind(q);
+    return next();
 }
 
 // Visits the edges around the start vertex: clockwise from this one, and the other way if there is a border. Stops if the visitor

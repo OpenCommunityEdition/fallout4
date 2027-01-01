@@ -31,7 +31,10 @@ public:
     NiAVObject *GetColliderObj() const;
     void SetColliderObj(NiAVObject *);
     float GetRadius() const;
-    void SetRadius(float fRadius);
+    void SetRadius(float fRadius) {
+        if (fRadius >= 0.0f)
+            m_fRadius = fRadius;
+    }
     virtual void ProcessClone(NiCloningProcess &kCloning);
     static const NiRTTI ms_RTTI;
 protected:

@@ -22,7 +22,7 @@ public:
     void SetInstance(unsigned int auiIndex, const BSDistantObjectInstanceDataBlock::Instance &aData, unsigned int auiID);
     unsigned int QObject() const { return uiObject; }
     unsigned int QInstanceCount() const { return uiInstanceCount; }
-    unsigned short *QInstanceData();
+    unsigned short *QInstanceData() { return reinterpret_cast<unsigned short *>(pData); }
     unsigned int * QIDs() { return pIDs; }
     virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject *CreateClone(NiCloningProcess &kCloning);

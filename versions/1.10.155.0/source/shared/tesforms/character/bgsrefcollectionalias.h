@@ -15,8 +15,21 @@ public:
     virtual ~BGSRefCollectionAlias();
     unsigned char QMaxInitialCount() const { return ucMaxInitialCount; }
     virtual const BSFixedString &QType() const { return BGSRefAlias::CollType; }
-    static const BGSRefCollectionAlias *IsRefCollectionAlias(const BGSBaseAlias *apBase);
-    static BGSRefCollectionAlias *IsRefCollectionAlias(BGSBaseAlias *apBase);
+
+    static const BGSRefCollectionAlias *IsRefCollectionAlias(const BGSBaseAlias *apBase) {
+        const BGSRefCollectionAlias *palias = 0;
+        if (apBase && apBase->QType() == CollType)
+            palias = static_cast<const BGSRefCollectionAlias *>(apBase);
+        return palias;
+    }
+
+    static BGSRefCollectionAlias *IsRefCollectionAlias(BGSBaseAlias *apBase) {
+        BGSRefCollectionAlias *palias = 0;
+        if (apBase && apBase->QType() == CollType)
+            palias = static_cast<BGSRefCollectionAlias *>(apBase);
+        return palias;
+    }
+
     virtual bool Load(TESFile *apFile);
     virtual void UpdateFromExternalAlias() const;
     static const unsigned int uiTypeID = 165;

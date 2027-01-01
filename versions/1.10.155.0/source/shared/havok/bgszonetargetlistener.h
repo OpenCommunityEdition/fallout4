@@ -23,15 +23,20 @@ public:
     BHK_DECLARE_ALIGNED_ALLOCATOR();
     TargetEntry(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, hknpBodyId aBodyId);
     const TargetEntry *QNextEntry() const;
-    TargetEntry *QNextEntry();
+    TargetEntry *QNextEntry() { return static_cast<TargetEntry *>(pNext); }
     const TargetEntry *GetTargetEntry(hknpBodyId ahTarget) const;
     TargetEntry *GetTargetEntry(hknpBodyId ahTarget);
     const TargetEntry *GetTargetEntry(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget) const;
     TargetEntry *GetTargetEntry(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget);
-    void SetHit(bool abTF);
+    void SetHit(bool abTF) {
+        if (abTF)
+            uiFlags |= 1;
+        else
+            uiFlags &= ~0x1;
+    }
     bool QHit() const { return uiFlags & 1; }
-    void SetPositionAtHit(const hkVector4f &arPos);
-    void SetVelocityAtHit(const hkVector4f &arVel);
+    void SetPositionAtHit(const hkVector4f &arPos) { PositionAtHit = arPos; }
+    void SetVelocityAtHit(const hkVector4f &arVel) { VelocityAtHit = arVel; }
     void SetMaterialAtHit(const unsigned int aeMat);
     const hkVector4f &QPositionAtHit() const { return PositionAtHit; }
     const hkVector4f &QVelocityAtHit() const { return VelocityAtHit; }
@@ -50,7 +55,7 @@ public:
     virtual ~ZoneEntry();
     void RemoveTarget(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget);
     TargetEntry *AddTrapTarget(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget, hknpBodyId aBodyId, unsigned int aiFlags, bool &arbAdded);
-    ZoneEntry *QNextEntry();
+    ZoneEntry *QNextEntry() { return static_cast<ZoneEntry *>(pNext); }
     ZoneEntry *GetZoneEntry(hknpBodyId aZoneBodyId);
     ZoneEntry *GetZoneEntry(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > aZoneBodyId);
     TargetEntry *GetTargetEntry(hknpBodyId ahTarget);

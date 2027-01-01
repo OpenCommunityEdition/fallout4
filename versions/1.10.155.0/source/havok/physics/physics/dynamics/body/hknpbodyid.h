@@ -20,11 +20,13 @@ struct hknpBodyId : public hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDisc
         PRESET_WORLD = 0,
         NUM_PRESETS,
     };
-    hknpBodyId(const hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant> &i);
-    hknpBodyId(Preset i);
-    hknpBodyId(int i);
-    hknpBodyId(hkFinishLoadedObjectFlag i);
-    hknpBodyId();
+    hknpBodyId(const hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant> &i) : hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>(i) {
+
+    }
+    hknpBodyId(Preset i) : hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>(i) {}
+    hknpBodyId(int i) : hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>(i) {}
+    hknpBodyId(hkFinishLoadedObjectFlag i) : hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>(i) {}
+    hknpBodyId() {}
 };
 
 class hknpBodyReference : public hkReferencedObject {
@@ -38,9 +40,13 @@ public:
 };
 
 struct hknpBodyIdPair {
-    bool operator==(const hknpBodyIdPair &) const;
+    bool operator==(const hknpBodyIdPair &other) const {
+        return reinterpret_cast<const unsigned __int64 &>(*this) == reinterpret_cast<const unsigned __int64 &>(other);
+    }
     char operator==(const hkTrait::TraitBool<1> &) const;
-    bool operator<(const hknpBodyIdPair &) const;
+    bool operator<(const hknpBodyIdPair &other) const {
+        return reinterpret_cast<const unsigned __int64 &>(*this) < reinterpret_cast<const unsigned __int64 &>(other);
+    }
     hknpBodyId m_bodyA;
     hknpBodyId m_bodyB;
 };

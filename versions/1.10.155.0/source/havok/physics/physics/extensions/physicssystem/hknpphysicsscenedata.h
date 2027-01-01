@@ -23,7 +23,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hknpRefWorldCinfo);
     static const hkClass &staticClass();
     hknpRefWorldCinfo(hkFinishLoadedObjectFlag);
-    hknpRefWorldCinfo();
+    hknpRefWorldCinfo() {}
     static const hkInternalClassMember Members[];
     hknpWorldCinfo m_info;
 };

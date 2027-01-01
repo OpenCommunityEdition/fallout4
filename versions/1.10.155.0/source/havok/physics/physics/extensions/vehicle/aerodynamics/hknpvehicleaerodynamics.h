@@ -19,7 +19,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hknpVehicleAerodynamics);
     static const hkClass &staticClass();
 protected:
-    hknpVehicleAerodynamics();
+    hknpVehicleAerodynamics() {}
 public:
     hknpVehicleAerodynamics(hkFinishLoadedObjectFlag);
     static const hkInternalClassMember Members[];

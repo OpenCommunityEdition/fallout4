@@ -141,10 +141,10 @@ public:
     virtual void InitItemImpl();
     virtual bool FindInFileFast(TESFile *apFile);
     BGSLocation *QParentLoc() const { return pParentLoc; }
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QWorldLocaMarkerRef() const;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QWorldLocaMarkerRef() const { return hWorldLocMarker; }
     float QWorldLocaMarkerRadius() const { return fWorldLocRadius; }
     float QActorFadeMult() const { return fActorFadeMult; }
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QHorseLocaMarkerRef() const;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QHorseLocaMarkerRef() const { return hHorseLocMarker; }
     BGSEncounterZone *GetEncounterZone(bool abCheckParents) const;
     void SetEncounterZone(BGSEncounterZone *apZone) { pZone = apZone; }
     BGSLocation *FindLocationWithKeyword(const BGSKeyword *apKeyword);

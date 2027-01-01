@@ -34,7 +34,7 @@ public:
     __m128 GetWorldDirectionXM() const;
     __m128 GetWorldUpVectorXM() const;
     __m128 GetWorldRightVectorXM() const;
-    const float *GetWorldToCameraMatrix() const;
+    const float *GetWorldToCameraMatrix() const { return &m_aafWorldToCam[0][0]; }
     void SetViewFrustum(const NiFrustum &kFrustum);
     const NiFrustum &GetViewFrustum() const { return m_kViewFrustum; }
     void SetMinNearPlaneDist(float fMin) { m_fMinNearPlaneDist = fMin; }

@@ -98,7 +98,7 @@ public:
     void SetRadius(float afVal) { fRadius = afVal; }
     float QMagnitude() const { return fMagnitude; }
     void SetMagnitude(float afVal) { fMagnitude = afVal; }
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QOwnerActor() const;
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QOwnerActor() const { return hOwnerActor; }
     virtual void SetActorCause(ActorCause * apActorCause);
     void AttachLight();
     void UpdateLight(float afDelta);
@@ -108,7 +108,12 @@ public:
     void HandleExpiredReference();
     void HandleInitializeHazard3D();
     bool IsFlagSet(Hazard::Flags aeFlag) const { return (uiFlags & aeFlag) != 0; }
-    void SetFlag(Hazard::Flags aeFlag, bool abValue);
+    void SetFlag(Hazard::Flags aeFlag, bool abValue) {
+        if (abValue)
+            uiFlags |= aeFlag;
+        else
+            uiFlags &= ~aeFlag;
+    }
     static void QueuedClear(const BSPackedTask & arTask);
     virtual bool OnAddCellPerformQueueReference(TESObjectCELL &) const;
 protected:

@@ -30,21 +30,35 @@ public:
     };
     BSPathingGoal(const BSPathingGoal & arGoal);
     BSPathingGoal();
-    ~BSPathingGoal();
-    const BSPathingGoal & operator=(const BSPathingGoal & arGoal);
-    BSPathingGoal::GOAL_RADIUS_TYPE QRadiusType() const;
+    ~BSPathingGoal() {}
+    const BSPathingGoal & operator=(const BSPathingGoal & arGoal) {
+        Location = arGoal.Location;
+        fZDelta = arGoal.fZDelta;
+        fGoalRadius = arGoal.fGoalRadius;
+        TargetPoint.x = arGoal.TargetPoint.x;
+        TargetPoint.y = arGoal.TargetPoint.y;
+        TargetPoint.z = arGoal.TargetPoint.z;
+        fTargetAngleTolerance = arGoal.fTargetAngleTolerance;
+        fNormalizedSpeedAtGoal = arGoal.fNormalizedSpeedAtGoal;
+        return *this;
+    }
+    BSPathingGoal::GOAL_RADIUS_TYPE QRadiusType() const { return static_cast<BSPathingGoal::GOAL_RADIUS_TYPE>(Location.QClientByte() & 3); }
     void SetRadiusType(BSPathingGoal::GOAL_RADIUS_TYPE aeType);
     void SetGoalRadius(float afRadius, BSPathingGoal::GOAL_RADIUS_TYPE aeType);
     void SetGoalRadius(float afRadius);
     float QGoalRadius() const { return fGoalRadius; }
-    BSPathingGoal::GOAL_HEIGHT_TYPE QHeightType() const;
+    BSPathingGoal::GOAL_HEIGHT_TYPE QHeightType() const {
+        return static_cast<BSPathingGoal::GOAL_HEIGHT_TYPE>(Location.QClientByte() & 0x10);
+    }
     void SetHeightType(BSPathingGoal::GOAL_HEIGHT_TYPE aeType);
-    BSPathingGoal::FACE_TARGET_TYPE QTargetType() const;
-    void SetTargetType(BSPathingGoal::FACE_TARGET_TYPE aeType);
-    bool HasFaceTarget() const;
-    bool HasGoalAngle() const;
-    void ClearFaceTarget();
-    float GetGoalAngleToFace(float afOnFailureValue) const;
+    BSPathingGoal::FACE_TARGET_TYPE QTargetType() const {
+        return static_cast<BSPathingGoal::FACE_TARGET_TYPE>(Location.QClientByte() & 0xC);
+    }
+    void SetTargetType(BSPathingGoal::FACE_TARGET_TYPE aeType) { Location.SetClientByteMasked(aeType, 0xC); }
+    bool HasFaceTarget() const { return (Location.QClientByte() & 0xC) != 0; }
+    bool HasGoalAngle() const { return (Location.QClientByte() & 0xC) == 4; }
+    void ClearFaceTarget() { Location.SetClientByteMasked(0, 0xC); }
+    float GetGoalAngleToFace(float afOnFailureValue) const { return GetZAngle(Location.GetLocation(), afOnFailureValue); }
     void SetFaceTarget(const BSPathingFaceTarget & arTarget);
     float GetZAngle(const NiPoint3 & arLocation, float afOnFailureValue) const;
     void ComputeTargetAngle(const NiPoint3 & arLocation, const NiPoint3 & arEuler, float afLookingHeight, NiPoint3 & arRetAngle) const;

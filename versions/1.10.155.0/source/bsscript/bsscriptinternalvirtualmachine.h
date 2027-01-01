@@ -112,7 +112,7 @@ public:
         SetLoadedFromDisk(abLoaded);
     }
 
-    AttachedScript() {  }
+    AttachedScript() {}
     void SetLoadedFromDisk(bool abLoaded) { SetFlag(0, abLoaded); }
     bool QLoadedFromDisk() const { return QFlag(0); }
 };
@@ -120,7 +120,7 @@ public:
 struct SuspendedStack {
     SuspendedStack(const SuspendedStack &arOther) : pStack(arOther.pStack), pFuncCallQuery(arOther.pFuncCallQuery) {}
     SuspendedStack(Stack *apStack, const BSTSmartPointer<IFuncCallQuery> &apQuery) : pStack(apStack), pFuncCallQuery(apQuery) {}
-    SuspendedStack() {  }
+    SuspendedStack() {}
 
     SuspendedStack &operator=(const SuspendedStack &arOther) {
         pStack = arOther.pStack;

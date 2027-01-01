@@ -25,30 +25,43 @@ public:
     bool Matches(const char *, int) const;
     void Init(const char *, int);
     int isNew();
-    int isEnabled();
-    void setEnabled();
-    void setDisabled();
+    int isEnabled() { return m_bpState == ENABLED; }
+    void setEnabled() { m_bpState = ENABLED; }
+    void setDisabled() { m_bpState = DISABLED; }
     static hkbInternal::hks::Breakpoint * Create(hkbInternal::hks::Debugger *, const char *, int);
     void Destroy(hkbInternal::hks::Debugger *);
     void setExpression(const char *);
     void setHitCountExpression(int, int);
     void getHitCountExpAndTarget(int &, int &);
-    void incrementHitCount();
-    int hitCountMatch();
+    void incrementHitCount() { ++m_hitCount; }
+    int hitCountMatch() {
+        if (m_hitCountExpression != HITCOUNT_EXP_LT) {
+            if (m_hitCountExpression != HITCOUNT_EXP_EQ) {
+                if (m_hitCountExpression != HITCOUNT_EXP_GT)
+                    return m_hitCountExpression == HITCOUNT_DISABLED;
+                return m_hitCount > m_targetHitCount;
+            }
+            return m_hitCount == m_targetHitCount;
+        }
+        return m_hitCount < m_targetHitCount;
+    }
     int isHitCountExpActive();
     void setCoroutine(hkbInternal::lua_State *);
     const char * getExpression() const;
     const char * getFile() const;
-    int getLineNumber() const;
+    int getLineNumber() const { return m_line; }
     int getHitCount() const;
-    void setNext(hkbInternal::hks::Breakpoint *);
-    hkbInternal::hks::Breakpoint * getNext() const;
-    hkbInternal::lua_State * getCoroutine() const;
-    void setNextInChain(hkbInternal::hks::Breakpoint *);
-    hkbInternal::hks::Breakpoint * getNextInChain();
-    int getRefCount() const;
-    void addReference();
-    void removeReference();
+    void setNext(hkbInternal::hks::Breakpoint *value) { m_next = value; }
+    hkbInternal::hks::Breakpoint * getNext() const { return m_next; }
+    hkbInternal::lua_State * getCoroutine() const { return m_coroutine; }
+    void setNextInChain(hkbInternal::hks::Breakpoint *value) { m_nextInChain = value; }
+    hkbInternal::hks::Breakpoint * getNextInChain() { return m_nextInChain; }
+    int getRefCount() const { return m_refCount; }
+    void addReference() { ++m_refCount; }
+    void removeReference() {
+        if (m_refCount > 0)
+            m_refCount = m_refCount - 1;
+    }
     bool SameFileAs(const char *) const;
     int containedInMethod(hkbInternal::hks::Method *);
 private:

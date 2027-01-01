@@ -90,7 +90,9 @@ public:
     Scaleform::Render::Matrix3x4<float> * GetMatrix3DPtr();
     Scaleform::Render::Cxform * GetCxformPtr();
     Scaleform::Render::Matrix2x4<float> * GetTextureMatrixPtr(Scaleform::Render::MatrixPoolImpl::HMatrixConstants::ElementIndex);
-    const Scaleform::Render::MatrixPoolImpl::HMatrixConstants::ElementsInfo & GetElementInfo() const;
+    const Scaleform::Render::MatrixPoolImpl::HMatrixConstants::ElementsInfo & GetElementInfo() const {
+        return Scaleform::Render::MatrixPoolImpl::HMatrixConstants::MatrixElementSizeTable[Format & 0xF];
+    }
     bool FormatHasElement(Scaleform::Render::MatrixPoolImpl::HMatrixConstants::ElementIndex);
     unsigned int GetFormatBits() const { return Format; }
     Scaleform::Render::MatrixPoolImpl::DataPage * GetDataPage();
@@ -109,13 +111,16 @@ class HMatrix : public Scaleform::Render::MatrixPoolImpl::HMatrixConstants {
     static Scaleform::Render::MatrixPoolImpl::HMatrixConstants::ElementIndex toTextureElementIndex(unsigned int);
 public:
     HMatrix(const Scaleform::Render::MatrixPoolImpl::HMatrix &);
-    HMatrix();
+    HMatrix() : pHandle(&NullHandle) {}
 private:
     HMatrix(Scaleform::Render::MatrixPoolImpl::EntryHandle *);
 public:
-    ~HMatrix();
+    ~HMatrix() {
+        if (pHandle != &NullHandle)
+            pHandle->pHeader->Release();
+    }
     void Clear();
-    bool IsNull() const;
+    bool IsNull() const { return pHandle == &NullHandle; }
     void operator=(const Scaleform::Render::MatrixPoolImpl::HMatrix &);
     bool operator==(const Scaleform::Render::MatrixPoolImpl::HMatrix &) const;
     bool operator!=(const Scaleform::Render::MatrixPoolImpl::HMatrix &) const;

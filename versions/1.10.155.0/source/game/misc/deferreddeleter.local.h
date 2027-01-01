@@ -30,6 +30,7 @@ namespace {
 template <class QueuePolicy>
 class ProcessQueuePolicyBase {
     typedef typename QueuePolicy::ItemType ItemType;
+    enum { iProcessQueueSize = 2048 };
 
     virtual bool ProcessItemImpl(const ItemType &aItem, ItemType &arProcessedItem) = 0;
 
@@ -51,75 +52,75 @@ protected:
 private:
     ProcessQueuePolicyBase<QueuePolicy> &operator=(const ProcessQueuePolicyBase<QueuePolicy> &);
 
-    QueueWithOverflow<ItemType, QueuePolicy::iQueueSize> ItemQueue;
+    QueueWithOverflow<ItemType, iProcessQueueSize> ItemQueue;
 };
 
 struct AnimationQueuePolicy {
     typedef BSTSmartPointer<BSAnimationGraphManager> ItemType;
-    static const int iQueueSize = 64;
+    enum { iQueueSize = 64 };
 
     static const char *QName();
 };
 
 struct BaseObjectQueuePolicy {
     typedef TESBoundObject *ItemType;
-    static const int iQueueSize = 64;
+    enum { iQueueSize = 64 };
 
     static const char *QName();
 };
 
 struct ReferenceQueuePolicy {
     typedef BSPointerHandle<TESObjectREFR> ItemType;
-    static const int iQueueSize = 2048;
+    enum { iQueueSize = 64 };
 
     static const char *QName();
 };
 
 struct Actor3DQueuePolicy {
     typedef NiPointer<NiAVObject> ItemType;
-    static const int iQueueSize = 64;
+    enum { iQueueSize = 64 };
 
     static const char *QName();
 };
 
 struct BipedAnimQueuePolicy {
     typedef BSTSmartPointer<BipedAnim> ItemType;
-    static const int iQueueSize = 64;
+    enum { iQueueSize = 64 };
 
     static const char *QName();
 };
 
 struct TempEffectQueuePolicy {
     typedef NiPointer<BSTempEffect> ItemType;
-    static const int iQueueSize = 2048;
+    enum { iQueueSize = 16 };
 
     static const char *QName();
 };
 
 struct QueuedFileQueuePolicy {
     typedef NiPointer<QueuedFile> ItemType;
-    static const int iQueueSize = 64;
+    enum { iQueueSize = 64 };
 
     static const char *QName();
 };
 
 struct CloneReserverQueuePolicy {
     typedef NiPointer<BSCloneReserver> ItemType;
-    static const int iQueueSize = 64;
+    enum { iQueueSize = 64 };
 
     static const char *QName();
 };
 
 struct MuzzleFlashQueuePolicy {
     typedef const MuzzleFlash *ItemType;
-    static const int iQueueSize = 32;
+    enum { iQueueSize = 32 };
 
     static const char *QName();
 };
 
 struct MovieResourceQueuePolicy {
     typedef MovieResource ItemType;
-    static const int iQueueSize = 4;
+    enum { iQueueSize = 4 };
 
     static const char *QName();
 };

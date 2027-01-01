@@ -21,8 +21,13 @@ public:
     virtual bool IsEqual(NiObject *apObject);
     static NiObject *CreateObject();
     BSNonUniformScaleExtraData(const NiPoint3 &);
-    BSNonUniformScaleExtraData();
-    virtual ~BSNonUniformScaleExtraData();
+    BSNonUniformScaleExtraData() {
+        Scale.x = NiPoint3::UNIT_ALL.x;
+        Scale.y = NiPoint3::UNIT_ALL.y;
+        Scale.z = NiPoint3::UNIT_ALL.z;
+        SetName(TagS);
+    }
+    virtual ~BSNonUniformScaleExtraData() {}
     static const BSFixedString & QTag() { return TagS; }
     float QXScale() const;
     float QYScale() const;

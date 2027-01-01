@@ -78,7 +78,7 @@ public:
     static SettingT<GameSettingCollection> iIngredientUseEffectThreshold;
     static SettingT<GameSettingCollection> iIngredientAlchemyUses;
     static SettingT<GameSettingCollection> iIngredientWortcraftUses;
-    static const unsigned int uiTypeID;
+    static const unsigned int uiTypeID = INGR_ID;
 private:
     static float fSkillUseModifier;
     MagicItem::Data data;  // 0x178

@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bssemaphore.h"
 #include "bscore/bssimplelist.h"
@@ -14,6 +15,9 @@
 #include "shared/ai/packagedefs.h"
 #include "shared/misc/enums.h"
 #include "shared/misc/handlemanager.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_F4\\Code\\GameSln\\Game/AI/ProcessLists.h"
 
 class AIProcess;
 class Actor;
@@ -343,6 +347,7 @@ public:
     }
     template <class Functor>
     BSContainer::ForEachResult ForAllActorsInProcessLevel(const Functor &aVisitor, PROCESS_TYPE aeLevel) const {
+        BSASSERT(563, static_cast<unsigned int>(aeLevel) < 4, "Invalid process level passed to ForAllActorsInProcessLevel");
         return AllProcessArrays[aeLevel]->ForEach(aVisitor);
     }
     void ForEachMovementController(IMovementControllerNPCFunctor &arFunctor) const;

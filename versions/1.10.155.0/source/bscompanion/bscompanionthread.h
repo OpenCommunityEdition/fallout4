@@ -9,7 +9,7 @@ public:
     void Close();
     void Join();
 private:
-    virtual unsigned int ThreadProc();
+    virtual unsigned int ThreadProc() { return pThreadFuncCb(pThreadFuncArg); }
     unsigned int (*pThreadFuncCb)(void *);  // 0x50
     void * pThreadFuncArg;  // 0x58
 };

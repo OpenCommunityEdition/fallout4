@@ -30,7 +30,7 @@ public:
 protected:
     unsigned __int64 * QMemberArray();
     void SetMember(unsigned int auiMemberIndex, BGSKeyword * auiValue);
-    void SetMember(unsigned int auiMemberIndex, unsigned int auiValue);
+    void SetMember(unsigned int auiMemberIndex, unsigned int auiValue) { MemberArray[auiMemberIndex] = auiValue; }
     void SetMember(unsigned int auiMemberIndex, BGSLocation * auiValue);
     void SetMember(unsigned int auiMemberIndex, TESForm * auiValue);
     void SetMember(unsigned int auiMemberIndex, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > auiValue);

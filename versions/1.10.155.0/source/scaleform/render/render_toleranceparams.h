@@ -5,7 +5,26 @@ namespace Scaleform {
 namespace Render {
 
 struct ToleranceParams {
-    ToleranceParams();
+    ToleranceParams() :
+        Epsilon(1e-05f),
+        CurveTolerance(1.0f),
+        CollinearityTolerance(1.0f),
+        IntersectionEpsilon(0.001f),
+        FillLowerScale(0.7071f),
+        FillUpperScale(1.4142f),
+        FillAliasedLowerScale(0.5f),
+        FillAliasedUpperScale(2.0f),
+        StrokeLowerScale(0.99f),
+        StrokeUpperScale(1.01f),
+        HintedStrokeLowerScale(0.999f),
+        HintedStrokeUpperScale(1.001f),
+        Scale9LowerScale(0.995f),
+        Scale9UpperScale(1.005f),
+        EdgeAAScale(0.95f),
+        MorphTolerance(0.0001f),
+        MinDet3D(0.001f),
+        MinScale3D(0.05f) {
+    }
     float Epsilon;  // 0x0
     float CurveTolerance;  // 0x4
     float CollinearityTolerance;  // 0x8

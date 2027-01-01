@@ -215,7 +215,11 @@ private:
     RefCountBaseGC(const RefCountBaseGC<StatType> &);
     RefCountBaseGC<StatType> &operator=(const RefCountBaseGC<StatType> &);
 
-    void AddRef() const { RefCount = (RefCount + 1) & ~((Mask_State << Shift_State) | Flag_ToBeFinalized); }
+    void AddRef() const {
+        Increment();
+        RefCount &= ~((Mask_State << Shift_State) | Flag_ToBeFinalized);
+    }
+
     void Release() const;
 
     // The lowest two bits of the pointer are the generation.

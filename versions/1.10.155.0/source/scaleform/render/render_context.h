@@ -37,7 +37,7 @@ public:
     };
     RTHandle(const Scaleform::Render::ContextImpl::RTHandle & other);
     RTHandle(Scaleform::Render::ContextImpl::Entry * other);
-    RTHandle();
+    RTHandle() { pData = 0; }
     ~RTHandle();
     void operator=(const Scaleform::Render::ContextImpl::RTHandle &);
     bool operator==(const Scaleform::Render::ContextImpl::RTHandle &) const;
@@ -66,8 +66,11 @@ class Entry {
 public:
     struct PropagateNode : public Scaleform::ListNode<Scaleform::Render::ContextImpl::Entry::PropagateNode> {
         Scaleform::Render::ContextImpl::Entry * GetEntry();
-        bool IsAdded() const;
-        void Clear();
+        bool IsAdded() const { return pPrev != 0; }
+        void Clear() {
+            pNext = 0;
+            pPrev = 0;
+        }
     };
 protected:
     void destroyHelper();
@@ -84,17 +87,19 @@ public:
     const Scaleform::Render::ContextImpl::EntryData * GetReadOnlyDataBase() const;
     const Scaleform::Render::ContextImpl::EntryData * GetDisplayDataBase() const;
     void Init(Scaleform::Render::ContextImpl::EntryData *, Scaleform::Render::ContextImpl::EntryChange *);
-    Scaleform::Render::ContextImpl::EntryChange * GetChange() const;
+    Scaleform::Render::ContextImpl::EntryChange * GetChange() const {
+        return reinterpret_cast<Scaleform::Render::ContextImpl::EntryChange *>(pPrev);
+    }
     void SetChange(Scaleform::Render::ContextImpl::EntryChange *);
     Scaleform::Render::ContextImpl::EntryData * GetNative() const;
-    void ClearNative();
-    Scaleform::Render::TreeCacheNode * GetRenderData() const;
+    void ClearNative() { pNative = 0; }
+    Scaleform::Render::TreeCacheNode * GetRenderData() const { return pRenderer; }
     void SetRenderData(Scaleform::Render::TreeCacheNode *);
     Scaleform::Render::TreeCacheNode * GetRenderDataClean() const;
     void SetRenderDataAsBAD();
     unsigned int CalcDepth() const;
     void AddToPropagate();
-    Scaleform::Render::ContextImpl::Entry * GetParent() const;
+    Scaleform::Render::ContextImpl::Entry * GetParent() const { return pParent; }
     void SetParent(Scaleform::Render::ContextImpl::Entry *);
     void AddRef() { ++RefCount; }
     void Release() {
@@ -164,7 +169,7 @@ public:
 
 class EntryChange {
 public:
-    bool IsNewNode() const;
+    bool IsNewNode() const { return ChangeBits >> 31 != 0; }
     Scaleform::Render::ContextImpl::Entry * pNode;  // 0x0
     union {
         unsigned int ChangeBits;  // 0x8
@@ -197,7 +202,10 @@ public:
     Scaleform::Render::ContextImpl::RenderNotify * getThis() { return this; }
     void ReleaseAllContextData();
     void EndFrameContextNotify();
-    void PushRTServiceQueuesCommand();
+    void PushRTServiceQueuesCommand() {
+        if (pRTCommandQueue)
+            pRTCommandQueue->PushThreadCommand(&ServiceCommandInstance);
+    }
     Scaleform::List<Scaleform::Render::ContextImpl::RenderNotify::ContextNode, Scaleform::Render::ContextImpl::RenderNotify::ContextNode> ActiveContextSet;  // 0x8
     Scaleform::Render::ThreadCommandQueue * pRTCommandQueue;  // 0x18
     Scaleform::Render::ContextImpl::RenderNotify::ServiceCommand ServiceCommandInstance;  // 0x20
@@ -209,7 +217,7 @@ public:
     virtual void OnCapture() {}
     virtual void OnNextCapture(Scaleform::Render::ContextImpl::RenderNotify *) {}
     virtual void OnShutdown(bool) {}
-    ContextCaptureNotify();
+    ContextCaptureNotify() : pOwnedContext(0) {}
 private:
     Scaleform::Render::ContextImpl::Context * pOwnedContext;  // 0x18
 };
@@ -315,7 +323,7 @@ public:
     void ShutdownRendering(Scaleform::Render::ContextImpl::RenderNotify *);
 private:
     Scaleform::Render::ContextImpl::Context * getThis() { return this; }
-    Scaleform::Lock * getLock() const;
+    Scaleform::Lock * getLock() const { return &pCaptureLock->LockObject; }
     void endFrame() { NextCaptureCalledInFrame = false; }
     bool needRenderShutdown() const { return pShutdownEvent != 0; }
     Scaleform::Render::ContextImpl::Entry * createEntryHelper(Scaleform::Render::ContextImpl::EntryData *);

@@ -10,9 +10,9 @@ namespace BSGraphics { class IndexBuffer; class StructuredBuffer; class VertexBu
 
 struct MeshOffsetsEntry {
     MeshOffsetsEntry(const void *, unsigned short);
-    MeshOffsetsEntry(const MeshOffsetsEntry & arRhs);
-    MeshOffsetsEntry();
-    ~MeshOffsetsEntry();
+    MeshOffsetsEntry(const MeshOffsetsEntry & arRhs) : pKey(arRhs.pKey), usValue(arRhs.usValue) {}
+    MeshOffsetsEntry() : pKey(0), usValue(0) {}
+    ~MeshOffsetsEntry() {}
     void Set(const void * apKey, unsigned short ausValue) {
         pKey = apKey;
         usValue = ausValue;
@@ -77,7 +77,7 @@ public:
         AutoBuffer();
         ~AutoBuffer();
         const void * QPtr() const;
-        void * QPtr();
+        void * QPtr() { return pBuffer; }
     private:
         void * pBuffer;  // 0x0
     };

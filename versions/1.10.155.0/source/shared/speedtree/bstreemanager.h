@@ -57,7 +57,7 @@ public:
     float GetWindMagnitude() const;
     void SetWindMagnitude(float afWindStrength);
     void SetTreeFlexibility(TESObjectTREE * apBaseTree, float afValue, BSTreeManager::etTreePart aeTreePart);
-    unsigned int QLoadedTreeCount() const;
+    unsigned int QLoadedTreeCount() const { return kSkinnedTreeList.QSize(); }
     BSTreeNode * QTree(unsigned int aiTreeIdx) const;
     float QLastUpdateTime() const;
     float QLodDist() const;

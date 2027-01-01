@@ -20,7 +20,12 @@ public:
     NiRotData();
     virtual ~NiRotData();
     unsigned int GetNumKeys() const { return m_uiNumKeys; }
-    NiRotKey *GetAnim(unsigned int &iNumKeys, NiAnimationKey::KeyType &eType, unsigned char &ucSize) const;
+    NiRotKey *GetAnim(unsigned int &iNumKeys, NiAnimationKey::KeyType &eType, unsigned char &ucSize) const {
+        iNumKeys = m_uiNumKeys;
+        eType = m_eType;
+        ucSize = m_ucKeySize;
+        return m_pkKeys;
+    }
     void ReplaceAnim(NiRotKey *pkKeys, unsigned int uiNumKeys, NiAnimationKey::KeyType eType);
     void SetAnim(NiRotKey *pkKeys, unsigned int uiNumKeys, NiAnimationKey::KeyType eType);
     void GuaranteeKeysAtStartAndEnd(float fStartTime, float fEndTime);

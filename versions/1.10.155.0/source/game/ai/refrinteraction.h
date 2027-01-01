@@ -62,8 +62,8 @@ public:
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     void FinishLoadGame();
     void Revert();
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QActorHandle() const;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QTargetHandle() const;
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QActorHandle() const { return hActor; }
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QTargetHandle() const { return hTargetRefr; }
     bool GetTargetAsActor(NiPointer<Actor> & arspActor) const;
     bool GetActor(NiPointer<Actor> & arspActor) const;
     static bool BeginInteraction(Actor * apActor, BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount> & arspInteraction, bool abInstant);

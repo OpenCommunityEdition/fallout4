@@ -27,7 +27,13 @@ namespace GFx {
 class ExporterInfoImpl {
 public:
     ExporterInfoImpl(const Scaleform::GFx::ExporterInfoImpl &);
-    ExporterInfoImpl();
+    ExporterInfoImpl() {
+        SI.Format = Scaleform::GFx::FileTypeConstants::File_Unopened;
+        SI.pSWFName = 0;
+        SI.pPrefix = 0;
+        SI.ExportFlags = 0;
+        SI.Version = 0;
+    }
     const Scaleform::GFx::ExporterInfoImpl & operator=(const Scaleform::GFx::ExporterInfoImpl &);
     void SetData(unsigned short, Scaleform::GFx::FileTypeConstants::FileFormatType, const char *, const char *, unsigned int, const Scaleform::Array<unsigned long, 2, Scaleform::ArrayDefaultPolicy> *);
     const Scaleform::GFx::ExporterInfo * GetExporterInfo() const;
@@ -87,7 +93,7 @@ public:
     StateBagImpl(Scaleform::GFx::StateBagImpl *);
     virtual ~StateBagImpl();
     void SetDelegate(Scaleform::GFx::StateBagImpl *);
-    Scaleform::GFx::StateBagImpl * GetDelegate() const;
+    Scaleform::GFx::StateBagImpl * GetDelegate() const { return pDelegate; }
     void CopyStatesFrom(Scaleform::GFx::StateBagImpl *);
     virtual void SetState(Scaleform::GFx::State::StateType, Scaleform::GFx::State *);
     virtual Scaleform::GFx::State * GetStateAddRef(Scaleform::GFx::State::StateType) const;
@@ -143,7 +149,7 @@ public:
     static Scaleform::GFx::FileTypeConstants::FileFormatType DetectFileFormat(Scaleform::File *);
     static bool GetTagLoader(unsigned int, void (**)(Scaleform::GFx::LoadProcess *, const Scaleform::GFx::TagInfo &));
     bool CheckTagLoader(unsigned int) const;
-    Scaleform::GFx::ResourceWeakLib * GetWeakLib() const;
+    Scaleform::GFx::ResourceWeakLib * GetWeakLib() const { return pWeakResourceLib; }
     void RegisterLoadProcess(Scaleform::GFx::LoaderTask *);
     void UnRegisterLoadProcess(Scaleform::GFx::LoaderTask *);
     void CancelLoading();

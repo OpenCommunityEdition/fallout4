@@ -9,7 +9,7 @@ public:
         MS_FINISHING,
         MS_FINISHED,
     };
-    virtual ~BSIMusicTrack();
+    virtual ~BSIMusicTrack() {}
 protected:
     virtual void DoUpdate() = 0;
     virtual void DoPlay() = 0;
@@ -22,22 +22,22 @@ protected:
     virtual void DoSetDuckingAttenuation(unsigned short ausDucking) {}
     virtual void DoClearDucking() {}
 public:
-    BSIMusicTrack();
-    void Update();
-    void Play();
-    void Pause();
-    bool CanPlay() const;
-    void ApplyDuckingAttenuation(unsigned short ausDucking);
-    void ClearDucking();
-    void Finish(bool abImmediate, float afFadeTime);
-    float GetDuration() const;
-    unsigned int GetTrackType() const;
-    BSIMusicTrack::MUSIC_STATUS GetStatus() const;
+    BSIMusicTrack() : eTrackStatus(MS_INACTIVE) {}
+    void Update() { DoUpdate(); }
+    void Play() { DoPlay(); }
+    void Pause() { DoPause(); }
+    bool CanPlay() const { return TestCanPlay(); }
+    void ApplyDuckingAttenuation(unsigned short ausDucking) { DoSetDuckingAttenuation(ausDucking); }
+    void ClearDucking() { DoClearDucking(); }
+    void Finish(bool abImmediate, float afFadeTime) { DoFinish(abImmediate, afFadeTime); }
+    float GetDuration() const { return GetDurationImpl(); }
+    unsigned int GetTrackType() const { return GetType(); }
+    BSIMusicTrack::MUSIC_STATUS GetStatus() const { return GetMusicStatus(); }
     bool IsInactive() const;
-    bool IsPlaying() const;
-    bool IsPaused() const;
-    bool IsFinishing() const;
-    bool IsFinished() const;
+    bool IsPlaying() const { return GetMusicStatus() == MS_PLAYING; }
+    bool IsPaused() const { return GetMusicStatus() == MS_PAUSED; }
+    bool IsFinishing() const { return GetMusicStatus() == MS_FINISHING; }
+    bool IsFinished() const { return GetMusicStatus() == MS_FINISHED; }
 protected:
     void SetTrackStatus(BSIMusicTrack::MUSIC_STATUS aeNewStatus) { eTrackStatus = aeNewStatus; }
 private:

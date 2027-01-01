@@ -39,7 +39,9 @@ struct hknpShapeTagPathEntry {
 
 struct hknpCollisionQueryContext {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpCollisionQueryContext);
-    hknpCollisionQueryContext(hknpTriangleShape *queryTriangle, hknpTriangleShape *targetTriangle);
+    hknpCollisionQueryContext(hknpTriangleShape *queryTriangle, hknpTriangleShape *targetTriangle) : m_dispatcher(0), m_shapeTagCodec(0), m_queryTriangle(queryTriangle), m_targetTriangle(targetTriangle), m_externallyAllocatedTriangles(1) {
+
+    }
     hknpCollisionQueryContext();
     ~hknpCollisionQueryContext() {}
     void initializeFromWorld(hknpWorld *);
@@ -65,7 +67,7 @@ public:
         m_shapeKeyMask = 0;
         m_shapeIsScaled = 0;
         m_shapeScaleMode = 0;
-        m_shapeScale = hkVector4f::getConstant<HK_QUADREAL_1>();
+        m_shapeScale.setAll(1.0f);
         m_shapeScaleOffset.setZero();
         m_shapeConvexRadius = 0.0f;
     }
@@ -101,7 +103,10 @@ public:
 
 struct hknpCollisionQuery {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpCollisionQuery);
-    hknpCollisionQuery();
+    hknpCollisionQuery() {
+        m_filter = 0;
+        m_levelOfDetail = 0;
+    }
     hkPadSpu<hknpCollisionFilter *> m_filter;
     hknpQueryFilterData m_filterData;
     unsigned char m_levelOfDetail;
@@ -109,8 +114,11 @@ struct hknpCollisionQuery {
 
 struct hknpRayCastQuery : public hknpCollisionQuery {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpRayCastQuery);
-    hknpRayCastQuery(const hkVector4f &start, const hkVector4f &end);
-    hknpRayCastQuery();
+    hknpRayCastQuery(const hkVector4f &start, const hkVector4f &end) {
+        m_ray.setEndPoints(start, end, hkSimdFloat32::getConstant<HK_QUADREAL_1>());
+        m_flags = hkcdRayQueryFlags::NO_FLAGS;
+    }
+    hknpRayCastQuery() { m_flags = hkcdRayQueryFlags::NO_FLAGS; }
     hkcdRay m_ray;
     hkFlags<hkcdRayQueryFlags::Enum, unsigned int> m_flags;
 };
@@ -118,18 +126,35 @@ struct hknpRayCastQuery : public hknpCollisionQuery {
 struct hknpShapeCastQuery : public hknpCollisionQuery {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpShapeCastQuery);
     hknpShapeCastQuery(const hknpBody &body, const hkVector4f &end);
-    hknpShapeCastQuery(const hknpShape &shape, const hkVector4f &start, const hkVector4f &end);
-    hknpShapeCastQuery();
+    hknpShapeCastQuery(const hknpShape &shape, const hkVector4f &start, const hkVector4f &end) {
+        m_shape = &shape;
+        m_body = 0;
+        m_accuracy = 0.001f;
+        m_startTolerance = 0.0f;
+        m_hitTolerance = 0.0f;
+        m_ray.setEndPoints(start, end, hkSimdFloat32::getConstant<HK_QUADREAL_1>());
+    }
+    hknpShapeCastQuery() {
+        m_shape = 0;
+        m_body = 0;
+        m_accuracy = 0.001f;
+        m_startTolerance = 0.0f;
+        m_hitTolerance = 0.0f;
+    }
     hkPadSpu<const hknpShape *> m_shape;
     hkcdRay m_ray;
     hkPadSpu<float> m_accuracy;
     hkPadSpu<float> m_startTolerance;
+    hkPadSpu<float> m_hitTolerance;
     hkPadSpu<const hknpBody *> m_body;
 };
 
 struct hknpPointQuery : public hknpCollisionQuery {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpPointQuery);
-    hknpPointQuery();
+    hknpPointQuery() {
+        m_point.setZero();
+        m_maxDistance = 0.0f;
+    }
     hkVector4f m_point;
     hkPadSpu<float> m_maxDistance;
 };
@@ -137,8 +162,16 @@ struct hknpPointQuery : public hknpCollisionQuery {
 struct hknpClosestPointsQuery : public hknpCollisionQuery {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpClosestPointsQuery);
     hknpClosestPointsQuery(const hknpBody &body, float maxDistance);
-    hknpClosestPointsQuery(const hknpShape &body, float maxDistance);
-    hknpClosestPointsQuery();
+    hknpClosestPointsQuery(const hknpShape &body, float maxDistance) {
+        m_shape = &body;
+        m_maxDistance = maxDistance;
+        m_body = 0;
+    }
+    hknpClosestPointsQuery() {
+        m_shape = 0;
+        m_maxDistance = 0.0f;
+        m_body = 0;
+    }
     hkPadSpu<const hknpShape *> m_shape;
     hkPadSpu<float> m_maxDistance;
     hkPadSpu<const hknpBody *> m_body;
@@ -146,7 +179,7 @@ struct hknpClosestPointsQuery : public hknpCollisionQuery {
 
 struct hknpAabbQuery : public hknpCollisionQuery {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpAabbQuery);
-    hknpAabbQuery(const hkAabb &aabb);
-    hknpAabbQuery();
+    hknpAabbQuery(const hkAabb &aabb) { m_aabb = aabb; }
+    hknpAabbQuery() { m_aabb.setEmpty(); }
     hkAabb m_aabb;
 };

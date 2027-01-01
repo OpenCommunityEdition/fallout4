@@ -47,7 +47,7 @@ public:
     static const hkClass &staticClass();
     HK_DECLARE_CLASS_ALLOCATOR(hkpVehicleFrictionDescription);
     hkpVehicleFrictionDescription(hkFinishLoadedObjectFlag);
-    hkpVehicleFrictionDescription();
+    hkpVehicleFrictionDescription() {}
     static const hkInternalClassMember Members[];
     float m_wheelDistance;
     float m_chassisMassInv;
@@ -59,8 +59,18 @@ struct hkpVehicleFrictionStatus {
         static const hkClass &staticClass();
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(AxisStatus);
         AxisStatus(hkFinishLoadedObjectFlag);
-        AxisStatus();
-        void init();
+        AxisStatus() {}
+        void init() {
+            m_forward_slip_velocity = 0.0f;
+            m_side_slip_velocity = 0.0f;
+            m_skid_energy_density = 0.0f;
+            m_side_force = 0.0f;
+            m_delayed_forward_impulse = 0.0f;
+            m_sideRhs = 0.0f;
+            m_forwardRhs = 0.0f;
+            m_relativeSideForce = 0.0f;
+            m_relativeForwardForce = 0.0f;
+        }
         static const hkInternalClassMember Members[];
         float m_forward_slip_velocity;
         float m_side_slip_velocity;
@@ -74,8 +84,27 @@ struct hkpVehicleFrictionStatus {
     };
     static const hkClass &staticClass();
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpVehicleFrictionStatus);
-    hkpVehicleFrictionStatus(hkFinishLoadedObjectFlag);
-    hkpVehicleFrictionStatus();
+    hkpVehicleFrictionStatus(hkFinishLoadedObjectFlag) {}
+    hkpVehicleFrictionStatus() {
+        m_axis[0].m_forward_slip_velocity = 0.0f;
+        m_axis[0].m_side_slip_velocity = 0.0f;
+        m_axis[0].m_skid_energy_density = 0.0f;
+        m_axis[0].m_side_force = 0.0f;
+        m_axis[0].m_delayed_forward_impulse = 0.0f;
+        m_axis[0].m_sideRhs = 0.0f;
+        m_axis[0].m_forwardRhs = 0.0f;
+        m_axis[0].m_relativeSideForce = 0.0f;
+        m_axis[0].m_relativeForwardForce = 0.0f;
+        m_axis[1].m_forward_slip_velocity = 0.0f;
+        m_axis[1].m_side_slip_velocity = 0.0f;
+        m_axis[1].m_skid_energy_density = 0.0f;
+        m_axis[1].m_side_force = 0.0f;
+        m_axis[1].m_delayed_forward_impulse = 0.0f;
+        m_axis[1].m_sideRhs = 0.0f;
+        m_axis[1].m_forwardRhs = 0.0f;
+        m_axis[1].m_relativeSideForce = 0.0f;
+        m_axis[1].m_relativeForwardForce = 0.0f;
+    }
     static const hkInternalClassMember Members[];
     AxisStatus m_axis[2];
 };

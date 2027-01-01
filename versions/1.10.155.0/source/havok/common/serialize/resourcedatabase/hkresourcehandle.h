@@ -33,7 +33,7 @@ public:
     static const hkClass &staticClass();
     HK_DECLARE_CLASS_ALLOCATOR(hkResourceBase);
     hkResourceBase(hkFinishLoadedObjectFlag);
-    hkResourceBase();
+    hkResourceBase() {}
     static const hkInternalClassMember Members[];
 };
 
@@ -59,9 +59,9 @@ public:
     static const hkClass &staticClass();
     HK_DECLARE_CLASS_ALLOCATOR(hkResourceHandle);
     virtual hkResourceBase::Type getType() const { return hkResourceBase::TYPE_RESOURCE; }
-    virtual ~hkResourceHandle();
+    virtual ~hkResourceHandle() {}
 protected:
-    hkResourceHandle();
+    hkResourceHandle() {}
     hkResourceHandle(hkFinishLoadedObjectFlag);
 public:
     static const hkInternalClassMember Members[];
@@ -86,10 +86,10 @@ public:
     void findAllResourceRecursively(hkArray<hkResourceHandle *, hkContainerHeapAllocator> &);
     void findAllContainersRecursively(hkArray<hkResourceContainer *, hkContainerHeapAllocator> &);
     void getPath(hkStringBuf &);
-    virtual ~hkResourceContainer();
+    virtual ~hkResourceContainer() {}
 protected:
     hkResourceContainer(hkFinishLoadedObjectFlag);
-    hkResourceContainer();
+    hkResourceContainer() {}
 public:
     static const hkInternalClassMember Members[];
 };
@@ -98,11 +98,11 @@ class hkResourceMap {
 public:
     virtual void *findObjectByName(const char *, const hkClass **) const = 0;
 protected:
-    virtual ~hkResourceMap();
+    virtual ~hkResourceMap() {}
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkResourceMap);
 protected:
-    hkResourceMap();
+    hkResourceMap() {}
 };
 
 class hkMemoryResourceHandle : public hkResourceHandle {
@@ -146,10 +146,10 @@ public:
     virtual ~hkMemoryResourceContainer();
     virtual const char *getName(hkStringBuf &) const;
     virtual hkResourceHandle *createResource(const char *, void *, const hkClass *);
-    virtual int getNumResources();
+    virtual int getNumResources() { return m_resourceHandles.getSize(); }
     virtual hkResourceHandle *findResourceByName(const char *, const hkClass *, const hkResourceHandle *) const;
     virtual void destroyResource(hkResourceHandle *);
-    virtual hkResourceContainer *getParent();
+    virtual hkResourceContainer *getParent() { return m_parent; }
     virtual hkResourceContainer *createContainer(const char *);
     virtual void destroyContainer(hkResourceContainer *);
     virtual int getNumContainers();

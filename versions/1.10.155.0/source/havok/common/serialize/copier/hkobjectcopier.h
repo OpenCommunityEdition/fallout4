@@ -29,7 +29,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hkObjectCopier);
     hkObjectCopier(const hkStructureLayout &, const hkStructureLayout &, hkFlags<ObjectCopierFlagBits, unsigned int>);
     virtual ~hkObjectCopier();
-    const hkStructureLayout &getLayoutOut() const;
+    const hkStructureLayout &getLayoutOut() const { return m_layoutOut; }
     const hkStructureLayout &getLayoutIn() const;
 private:
     void writeZero(hkOArchive &, const hkClassMember &, hkLocalArray<char> &);

@@ -29,7 +29,7 @@ public:
     class EmptyFunctor {
     public:
         EmptyFunctor(hkVector4f &, const hkVector4f &);
-        void updateVelocity(const hkVector4f &);
+        void updateVelocity(const hkVector4f &) {}
     };
     virtual hkReferencedObject * createInstanceData(const hclSimClothInstance *) const;
     virtual hkBool spuSupported(const hclSimClothInstance *) const;

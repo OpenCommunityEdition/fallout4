@@ -86,7 +86,7 @@ class RenderTarget : public Scaleform::Render::RenderTarget, public Scaleform::R
 public:
     RenderTarget(Scaleform::Render::RBGenericImpl::RenderBufferManager *, Scaleform::Render::RenderBufferType, const Scaleform::Render::Size<unsigned long> &);
     Scaleform::Render::RBGenericImpl::RenderTarget * getThis() { return this; }
-    virtual Scaleform::Render::Texture * GetTexture() const;
+    virtual Scaleform::Render::Texture * GetTexture() const { return pTexture; }
     virtual Scaleform::Render::RenderTargetStatus GetStatus() const { return RTStatus; }
     virtual void SetInUse(Scaleform::Render::RenderTargetUse);
     void SetInUse(bool);
@@ -94,7 +94,9 @@ public:
     virtual void Release();
     void onEvict();
 protected:
-    Scaleform::Render::RBGenericImpl::RenderBufferManager * getManager() const;
+    Scaleform::Render::RBGenericImpl::RenderBufferManager * getManager() const {
+        return static_cast<Scaleform::Render::RBGenericImpl::RenderBufferManager *>(pManager);
+    }
     void initTexture(Scaleform::Render::Texture *);
     void initViewRect(const Scaleform::Render::Rect<int> &);
     Scaleform::Ptr<Scaleform::Render::Texture> pTexture;  // 0x68
@@ -105,13 +107,15 @@ class DepthStencilBuffer : public Scaleform::Render::DepthStencilBuffer, public 
 public:
     DepthStencilBuffer(Scaleform::Render::RBGenericImpl::RenderBufferManager *, const Scaleform::Render::Size<unsigned long> &, bool);
     Scaleform::Render::RBGenericImpl::DepthStencilBuffer * getThis() { return this; }
-    virtual Scaleform::Render::DepthStencilSurface * GetSurface() const;
+    virtual Scaleform::Render::DepthStencilSurface * GetSurface() const { return pSurface; }
     virtual void AddRef();
     virtual void Release();
     void onEvict();
 protected:
     void initSurface(Scaleform::Render::DepthStencilSurface *);
-    Scaleform::Render::RBGenericImpl::RenderBufferManager * getManager() const;
+    Scaleform::Render::RBGenericImpl::RenderBufferManager * getManager() const {
+        return static_cast<Scaleform::Render::RBGenericImpl::RenderBufferManager *>(pManager);
+    }
     Scaleform::Ptr<Scaleform::Render::DepthStencilSurface> pSurface;  // 0x58
 };
 

@@ -16,8 +16,8 @@ public:
         HAVE_CLIENT,
     };
     struct packetHeader {
-        packetHeader(__int64);
-        packetHeader();
+        packetHeader(__int64 length) : m_sentinel(0x6c6c6c6c6c6c6c6c), m_length(length) {}
+        packetHeader() {}
         void checkSentinel();
         static const unsigned __int64 s_sentinel;
         unsigned __int64 m_sentinel;  // 0x0
@@ -37,8 +37,8 @@ public:
     hkbInternal::hks::netTransport::Status getStatus() const;
     int DataAvailable() const;
 protected:
-    int sendFailed();
-    int recieveFailed();
+    int sendFailed() { return Disconnect(); }
+    int recieveFailed() { return Disconnect(); }
     void testBufferOverFlow(unsigned __int64, bool);
     hkbInternal::hks::Debugger * m_parent;  // 0x8
     hkbInternal::hks::netTransport::Status m_status;  // 0x10

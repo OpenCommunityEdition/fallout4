@@ -6,7 +6,14 @@ namespace BSSystemFileStreamer { struct AsyncParams; struct ID; }
 namespace BSSystemFileStreamer {
 
 struct AsyncParams {
-    AsyncParams(unsigned int aPriority, bool abCache, BSEventFlag *apEventFlag);
+    AsyncParams(unsigned int aPriority, bool abCache, BSEventFlag *apEventFlag) :
+        pEventFlag(apEventFlag),
+        uiRead(0),
+        uiSignal(0),
+        uiPriority(aPriority),
+        uiSignalsToWait(0),
+        bCache(abCache) {
+    }
     AsyncParams();
     ~AsyncParams();
     void Wait() const;
@@ -24,7 +31,7 @@ private:
 
 struct ID {
     ID(const ID &arRhs);
-    ID();
+    ID() : uiID(0xFFFFFFFF) {}
     ~ID();
     ID operator=(const ID &arRhs);
     operator unsigned int() const;

@@ -48,7 +48,7 @@ public:
     virtual ~BSGameSound();
     virtual bool IsSeeking() const = 0;
     virtual unsigned int GetCurrentPlaybackPosition() const = 0;
-    virtual bool PriorityTest(BSGameSound * apToCompare) const;
+    virtual bool PriorityTest(BSGameSound * apToCompare) const { return ucPriority < apToCompare->ucPriority; }
     virtual bool SyncOpen() = 0;
     virtual bool StartAsyncOpen() = 0;
     virtual bool TestAsyncOpenReady() = 0;
@@ -58,7 +58,7 @@ public:
     virtual void Copy(BSGameSound *, bool);
     virtual void UpdateEmitterPosition() = 0;
     virtual bool Update();
-    virtual void DoApplyFrequency();
+    virtual void DoApplyFrequency() {}
     virtual void Seek(unsigned int) = 0;
     virtual void WaitForSyncedSeek() = 0;
     virtual void SeekForClone(const BSGameSound &) = 0;
@@ -87,94 +87,202 @@ private:
 public:
     BSGameSound(const BSResource::ID & arFile);
     void QueueMessage(BSSoundMessage * apMsgToQueue);
-    SoundMessageList & GetMessageQueue();
+    SoundMessageList & GetMessageQueue() { return QueuedMessages; }
     bool HasQueuedMessages() const;
     const BSFixedString & QDebugIdentifier() const;
-    const char * QDebugIDCString() const;
-    void SetID(unsigned int aiNewID);
-    unsigned int GetID() const;
+    const char * QDebugIDCString() const { return ""; }
+    void SetID(unsigned int aiNewID) { uiSoundID = aiNewID; }
+    unsigned int GetID() const { return uiSoundID; }
     bool HasBeenOpened() const;
-    void SetOpened(bool abIn);
-    bool IsOpening() const;
-    void SetOpening(bool abIn);
+    void SetOpened(bool abIn) {
+        if (abIn)
+            uiStateFlags |= GSF_OPENED;
+        else
+            uiStateFlags &= ~GSF_OPENED;
+    }
+    bool IsOpening() const { return (uiStateFlags & GSF_OPENING) != 0; }
+    void SetOpening(bool abIn) {
+        if (abIn)
+            uiStateFlags |= GSF_OPENING;
+        else
+            uiStateFlags &= ~GSF_OPENING;
+    }
     bool IsAsyncOpening() const;
-    void SetAsyncOpening(bool abIn);
-    void OpenCanceled();
+    void SetAsyncOpening(bool abIn) {
+        if (abIn)
+            uiStateFlags |= GSF_ASYNC_OPENING;
+        else
+            uiStateFlags &= ~GSF_ASYNC_OPENING;
+    }
+    void OpenCanceled() { OpenResult(false); }
     bool IsPlayable() const;
-    void SetPlayable(bool abIn);
+    void SetPlayable(bool abIn) {
+        if (abIn)
+            uiStateFlags |= GSF_PREPARED;
+        else
+            uiStateFlags &= ~GSF_PREPARED;
+    }
     bool IsValid() const;
-    void SetValid(bool abIn);
+    void SetValid(bool abIn) {
+        if (abIn)
+            uiStateFlags |= GSF_VALID;
+        else
+            uiStateFlags &= ~GSF_VALID;
+    }
     bool IsPlaying() const;
-    void SetPlaying(bool abIn);
+    void SetPlaying(bool abIn) {
+        if (abIn)
+            uiStateFlags |= GSF_PLAYING;
+        else
+            uiStateFlags &= ~GSF_PLAYING;
+    }
     bool IsInDecay() const;
-    void SetIsInDecay(bool abIn);
+    void SetIsInDecay(bool abIn) {
+        if (abIn)
+            uiStateFlags |= GSF_DECAY;
+        else
+            uiStateFlags &= ~GSF_DECAY;
+    }
     bool QPositionSet() const;
-    void SetPositionSet(bool abIn);
+    void SetPositionSet(bool abIn) {
+        if (abIn)
+            uiStateFlags |= GSF_POSITION_SET;
+        else
+            uiStateFlags &= ~GSF_POSITION_SET;
+    }
     bool QFreqDirty() const;
-    void SetFreqDirty(bool abIn);
+    void SetFreqDirty(bool abIn) {
+        if (abIn)
+            uiStateFlags |= GSF_FREQ_DIRTY;
+        else
+            uiStateFlags &= ~GSF_FREQ_DIRTY;
+    }
     bool IsPaused() const;
-    void SetPaused(bool abIn);
-    float GetVolume() const;
+    void SetPaused(bool abIn) {
+        if (abIn)
+            uiStateFlags |= GSF_PAUSED;
+        else
+            uiStateFlags &= ~GSF_PAUSED;
+    }
+    float GetVolume() const { return fCurrentVolume; }
     bool IsInaudible() const;
-    void SetInaudible(bool abIn);
-    void VolumeChanged();
+    void SetInaudible(bool abIn) {
+        if (abIn)
+            uiStateFlags |= GSF_INAUDIBLE_STOP;
+        else
+            uiStateFlags &= ~GSF_INAUDIBLE_STOP;
+    }
+    void VolumeChanged() { SetVolume(fCurrentVolume); }
     bool IsFading() const;
-    void SetFading(bool abIn);
+    void SetFading(bool abIn) {
+        if (abIn)
+            uiStateFlags |= GSF_FADING;
+        else
+            uiStateFlags &= ~GSF_FADING;
+    }
     bool IsSoundFinished() const;
-    void SetSoundFinished(bool abIn);
-    void SetHasPlayed(bool abIn);
+    void SetSoundFinished(bool abIn) {
+        if (abIn)
+            uiStateFlags |= GSF_FINISHED;
+        else
+            uiStateFlags &= ~GSF_FINISHED;
+    }
+    void SetHasPlayed(bool abIn) {
+        if (abIn)
+            uiStateFlags |= GSF_HAS_PLAYED;
+        else
+            uiStateFlags &= ~GSF_HAS_PLAYED;
+    }
     bool HasPlayed() const;
     void SetStreamReading(bool);
-    bool QStreamReading() const;
-    void SetStreamInUse(bool abIn);
+    bool QStreamReading() const { return (uiStateFlags & GSF_STREAM_READING) != 0; }
+    void SetStreamInUse(bool abIn) {
+        if (abIn)
+            uiStateFlags |= GSF_STREAM_IN_USE;
+        else
+            uiStateFlags &= ~GSF_STREAM_IN_USE;
+    }
     bool QStreamInUse() const;
-    void SetOwnsStream(bool abIn);
+    void SetOwnsStream(bool abIn) {
+        if (abIn)
+            uiStateFlags |= GSF_OWNS_STREAM;
+        else
+            uiStateFlags &= ~GSF_OWNS_STREAM;
+    }
     bool QOwnsStream() const;
-    void SetExplicitPause(bool abIn);
+    void SetExplicitPause(bool abIn) {
+        if (abIn)
+            uiStateFlags |= GSF_EXPLICIT_PAUSE;
+        else
+            uiStateFlags &= ~GSF_EXPLICIT_PAUSE;
+    }
     bool QExplicitPause() const;
     unsigned int GetSize() const;
     bool IsSimpleLoop() const;
-    bool IsLoopingSound() const;
-    bool IsEnvelopeLoop() const;
+    bool IsLoopingSound() const {
+        return (uiSoundTypeFlags & GSF_FADING) != 0 || (uiSoundTypeFlags & GSF_INAUDIBLE_STOP) != 0 || (uiSoundTypeFlags & GSF_DECAY) != 0;
+    }
+    bool IsEnvelopeLoop() const { return (uiSoundTypeFlags & GSF_INAUDIBLE_STOP) != 0 || (uiSoundTypeFlags & GSF_DECAY) != 0; }
     bool IsEnvelopeLoopFast() const;
     bool IsEnvelopeLoopSlow() const;
     bool IsMusic() const;
     bool IsOneShot() const;
-    void MakeOneShot();
-    void SetFreqVariance(unsigned char aucVary);
-    unsigned char GetFreqVariance() const;
-    void SetForcedAtListener(bool abIn);
-    bool QForcedAtListener() const;
+    void MakeOneShot() { uiSoundTypeFlags |= GSF_PREPARED; }
+    void SetFreqVariance(unsigned char aucVary) { ucFreqVariance = aucVary; }
+    unsigned char GetFreqVariance() const { return ucFreqVariance; }
+    void SetForcedAtListener(bool abIn) {
+        if (abIn)
+            uiSoundTypeFlags |= GSF_FINISHED;
+        else
+            uiSoundTypeFlags &= ~GSF_FINISHED;
+    }
+    bool QForcedAtListener() const {
+        return (uiSoundTypeFlags & GSF_FINISHED) != 0 || ((uiSoundTypeFlags & GSF_ASYNC_OPENING) != 0 && (uiSoundTypeFlags & GSF_OPENED) == 0);
+    }
     bool QExternalLoad() const;
     bool QProtectedOutput() const;
     bool Is3DSound() const;
     bool Is2DRadiusSound() const;
-    unsigned int GetSoundType() const;
-    void SetSoundType(unsigned int aiNew);
-    void SetSourceID(unsigned int auiSourceID);
-    unsigned int QSourceID() const;
-    void SetAlternateID(unsigned int auiAlternateID);
-    unsigned int QAlternateID() const;
+    unsigned int GetSoundType() const { return uiSoundTypeFlags; }
+    void SetSoundType(unsigned int aiNew) { uiSoundTypeFlags = aiNew; }
+    void SetSourceID(unsigned int auiSourceID) { uiSourceID = auiSourceID; }
+    unsigned int QSourceID() const { return uiSourceID; }
+    void SetAlternateID(unsigned int auiAlternateID) { uiAlternateID = auiAlternateID; }
+    unsigned int QAlternateID() const { return uiAlternateID; }
     unsigned int GetDuration() const;
     unsigned int GetDecayMS() const;
-    void SetStaticAttenuation(unsigned short aiNewAtt);
-    unsigned short GetStaticAttenuation() const;
-    void SetLastPositionSetTime(unsigned __int64 auiLastTime);
-    unsigned __int64 QLastPositionSetTime() const;
-    void SetSystemAttenuation(unsigned short aiNewAtt);
-    unsigned short GetSystemAttenuation() const;
+    void SetStaticAttenuation(unsigned short aiNewAtt) {
+        usStaticAttenuation = aiNewAtt;
+        SetVolume(fCurrentVolume);
+    }
+    unsigned short GetStaticAttenuation() const { return usStaticAttenuation; }
+    void SetLastPositionSetTime(unsigned __int64 auiLastTime) { uiLastPositionSetTime = auiLastTime; }
+    unsigned __int64 QLastPositionSetTime() const { return uiLastPositionSetTime; }
+    void SetSystemAttenuation(unsigned short aiNewAtt) {
+        usSystemAttenuation = aiNewAtt;
+        SetVolume(fCurrentVolume);
+    }
+    unsigned short GetSystemAttenuation() const { return usSystemAttenuation; }
     void SetFaderAttenuation(unsigned short);
     unsigned short GetFaderAttenuation() const;
-    void SetDistanceAttenuation(unsigned short aiNewAtt);
+    void SetDistanceAttenuation(unsigned short aiNewAtt) {
+        usDistanceAttenuation = aiNewAtt;
+        SetVolume(fCurrentVolume);
+    }
     unsigned short GetDistanceAttenuation() const;
-    float GetLastDistanceToListener() const;
-    void SetDistanceToListener(float afnewDistance);
+    float GetLastDistanceToListener() const { return fDistanceToListener; }
+    void SetDistanceToListener(float afnewDistance) { fDistanceToListener = afnewDistance; }
     void SetBeamEnd(const NiPoint3 & arvIn);
-    const NiPoint3 & GetBeamEnd() const;
+    const NiPoint3 & GetBeamEnd() const { return vBeamEnd; }
     bool IsValidBeam() const;
-    void SetValidBeam(bool abIn);
-    void SetPriority(unsigned char aucNewPriority);
-    unsigned char GetPriority() const;
+    void SetValidBeam(bool abIn) {
+        if (abIn)
+            uiStateFlags |= GSF_BEAM_POINT_SET;
+        else
+            uiStateFlags &= ~GSF_BEAM_POINT_SET;
+    }
+    void SetPriority(unsigned char aucNewPriority) { ucPriority = aucNewPriority; }
+    unsigned char GetPriority() const { return ucPriority; }
     bool PriorityTest(unsigned char apToCompare) const;
     bool IsFinishedOneShot() const;
     void Play();
@@ -186,27 +294,41 @@ public:
     void SetVolume(float afNewVolume);
     void SetEmitterPosition(const NiPoint3 & arPosition);
     void GetEmitterPosition(NiPoint3 & arPosition) const;
-    void SaveBackupPosition(const NiPoint3 & arPosition);
-    const NiPoint3 & QBackupPosition() const;
-    void RecalcAttenuationCurve();
+    void SaveBackupPosition(const NiPoint3 & arPosition) {
+        BackupPosition.x = arPosition.x;
+        BackupPosition.y = arPosition.y;
+        BackupPosition.z = arPosition.z;
+    }
+    const NiPoint3 & QBackupPosition() const { return BackupPosition; }
+    void RecalcAttenuationCurve() { RecalcAttenuationCurveImpl(); }
     float GetMaxDistance() const;
     void SetFrequency(float afNewFrequency);
     float GetFrequency() const;
     void CalcInitialFrequency();
     bool IsInCategory(const BSISoundCategory * apCategory, bool abExclusive) const;
-    const BSISoundCategory * QCategory() const;
-    void SetCategory(const BSISoundCategory * apNewCategory);
-    const BSISoundOutputModel * QOutputModel() const;
+    const BSISoundCategory * QCategory() const { return pCategory; }
+    void SetCategory(const BSISoundCategory * apNewCategory) { pCategory = apNewCategory; }
+    const BSISoundOutputModel * QOutputModel() const { return pOutputModel; }
     void SetOutputModel(const BSISoundOutputModel * apNewModel);
-    const BSIAudioEffectChain * QEffectChain() const;
-    void SetEffectChain(const BSIAudioEffectChain * apEffectChain);
-    BSTSmallArray<BSAudioMonitor::Request, 3> & QMonitors();
-    const BSTSmallArray<BSAudioMonitor::Request, 3> & QMonitors() const;
+    const BSIAudioEffectChain * QEffectChain() const { return pEffectChain; }
+    void SetEffectChain(const BSIAudioEffectChain * apEffectChain) {
+        if (pEffectChain != apEffectChain) {
+            pEffectChain = apEffectChain;
+            DoApplyEffectChain();
+        }
+    }
+    BSTSmallArray<BSAudioMonitor::Request, 3> & QMonitors() { return MonitorsA; }
+    const BSTSmallArray<BSAudioMonitor::Request, 3> & QMonitors() const { return MonitorsA; }
     bool MatchesSoundHash(unsigned __int64 auiSoundHash) const;
     bool MatchesSoundHash(BSGameSound * auiSoundHash) const;
     unsigned __int64 GetSoundHash() const;
     unsigned short Calc2DAttenuation() const;
-    void SetReverbIndex(unsigned char aucReverbIndex);
+    void SetReverbIndex(unsigned char aucReverbIndex) {
+        if (ucReverbIndex != aucReverbIndex) {
+            ucReverbIndex = aucReverbIndex;
+            DoApplyReverbIndex();
+        }
+    }
 private:
     BSGameSound & operator=(const BSGameSound &);
 protected:

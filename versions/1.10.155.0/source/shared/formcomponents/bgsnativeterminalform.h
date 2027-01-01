@@ -13,7 +13,7 @@ public:
     virtual void InitComponent(TESForm *apForm);
     virtual void CopyComponent(BaseFormComponent *apCopyFC, TESForm *apOwner);
     virtual void CopyComponent(BaseFormComponent *apCopyFC);
-    const BGSTerminal *QTerminal() const;
+    const BGSTerminal *QTerminal() const { return pTerminal; }
     static const unsigned int uiComponentType = 'RTNC';
 protected:
     BGSTerminal *pTerminal;

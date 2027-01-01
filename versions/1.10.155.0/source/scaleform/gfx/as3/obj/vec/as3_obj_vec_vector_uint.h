@@ -72,7 +72,7 @@ public:
     void AppendCoerce(const Scaleform::GFx::AS3::Instances::fl::Array &);
     void PushBack(unsigned long);
     const Scaleform::GFx::AS3::ClassTraits::Traits & GetEnclosedClassTraits() const;
-    const Scaleform::GFx::AS3::ArrayBase & GetArrayBase() const;
+    const Scaleform::GFx::AS3::ArrayBase & GetArrayBase() const { return V; }
     virtual void AS3Constructor(unsigned int, const Scaleform::GFx::AS3::Value *);
     Scaleform::GFx::AS3::AbsoluteIndex GetNextArrayIndex(Scaleform::GFx::AS3::AbsoluteIndex) const;
     void GetNextValue(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::GlobalSlotIndex) const;
@@ -86,7 +86,11 @@ public:
     virtual void GetDynamicProperty(Scaleform::GFx::AS3::AbsoluteIndex, Scaleform::GFx::AS3::Value &);
     virtual Scaleform::GFx::AS3::CheckResult DeleteProperty(const Scaleform::GFx::AS3::Multiname &);
     virtual bool HasProperty(const Scaleform::GFx::AS3::Multiname &, bool);
-    unsigned long lengthGet();
+    unsigned long lengthGet() {
+        unsigned long ulValue;
+        lengthGet(ulValue);
+        return ulValue;
+    }
     void lengthGet(unsigned long &);
     void lengthSet(unsigned long);
     void lengthSet(const Scaleform::GFx::AS3::Value &, unsigned long);

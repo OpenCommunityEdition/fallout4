@@ -32,7 +32,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hknpGunProjectile);
     hknpGunProjectile(hknpProjectileGun *, hknpBodyId);
     virtual ~hknpGunProjectile();
-    bool isDestroyed() const;
+    bool isDestroyed() const { return (m_flags.get() & 1) != 0; }
     void destroy(hknpWorld *);
     bool wasHit() const;
     void clearHit();

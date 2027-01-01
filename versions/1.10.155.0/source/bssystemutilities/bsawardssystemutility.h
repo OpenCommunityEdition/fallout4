@@ -14,11 +14,14 @@ private:
     virtual bool DoGetUltimateAwardEarned() const;
 public:
     static BSAwardsSystemUtility & QInstance();
-    void Initialize();
-    void Destroy();
+    void Initialize() {
+        DoDestroy();
+        DoInitialize();
+    }
+    void Destroy() { DoDestroy(); }
     void ClearAward(int aiID);
-    void Register();
-    void UnlockAward(int aiID);
+    void Register() { DoRegister(); }
+    void UnlockAward(int aiID) { DoUnlockAward(aiID); }
     bool GetUltimateAwardEarned() const;
 protected:
     BSAwardsSystemUtility();

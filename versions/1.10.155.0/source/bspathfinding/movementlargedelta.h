@@ -35,13 +35,15 @@ enum TO_DIRECTION {
 
 struct CurrentState {
     CurrentState(const MovementLargeDelta::CurrentState &);
-    CurrentState();
+    CurrentState() : eFromSpeed(MovementLargeDelta::STANDING), eFromDirection(MovementLargeDelta::FROM_FACING_FORWARD) {}
     const MovementLargeDelta::CurrentState & operator=(const MovementLargeDelta::CurrentState & arEnums) {
         eFromSpeed = arEnums.eFromSpeed;
         eFromDirection = arEnums.eFromDirection;
         return *this;
     }
-    bool operator==(const MovementLargeDelta::CurrentState & arEnums) const;
+    bool operator==(const MovementLargeDelta::CurrentState & arEnums) const {
+        return eFromSpeed == arEnums.eFromSpeed && eFromDirection == arEnums.eFromDirection;
+    }
     bool operator!=(const MovementLargeDelta::CurrentState &) const;
     void Endian();
     void SaveGame(BSPathingStreamWrite & arStream) const;
@@ -52,13 +54,15 @@ struct CurrentState {
 
 struct DesiredState {
     DesiredState(const MovementLargeDelta::DesiredState &);
-    DesiredState();
+    DesiredState() : eToSpeed(MovementLargeDelta::STANDING), eToDirection(MovementLargeDelta::TO_FACING_FORWARD) {}
     const MovementLargeDelta::DesiredState & operator=(const MovementLargeDelta::DesiredState & arEnums) {
         eToSpeed = arEnums.eToSpeed;
         eToDirection = arEnums.eToDirection;
         return *this;
     }
-    bool operator==(const MovementLargeDelta::DesiredState & arEnums) const;
+    bool operator==(const MovementLargeDelta::DesiredState & arEnums) const {
+        return eToSpeed == arEnums.eToSpeed && eToDirection == arEnums.eToDirection;
+    }
     bool operator!=(const MovementLargeDelta::DesiredState &) const;
     void Endian();
     void Clear();
@@ -70,7 +74,7 @@ struct DesiredState {
 
 struct IdleSelectionData {
     IdleSelectionData(const MovementLargeDelta::IdleSelectionData &);
-    IdleSelectionData();
+    IdleSelectionData() {}
     const MovementLargeDelta::IdleSelectionData & operator=(const MovementLargeDelta::IdleSelectionData & arEnums) {
         FromState.eFromSpeed = arEnums.FromState.eFromSpeed;
         FromState.eFromDirection = arEnums.FromState.eFromDirection;
@@ -78,9 +82,11 @@ struct IdleSelectionData {
         ToState.eToDirection = arEnums.ToState.eToDirection;
         return *this;
     }
-    bool operator==(const MovementLargeDelta::IdleSelectionData & arEnums) const;
+    bool operator==(const MovementLargeDelta::IdleSelectionData & arEnums) const {
+        return FromState.eFromSpeed == arEnums.FromState.eFromSpeed && FromState.eFromDirection == arEnums.FromState.eFromDirection && ToState.eToSpeed == arEnums.ToState.eToSpeed && ToState.eToDirection == arEnums.ToState.eToDirection;
+    }
     bool operator!=(const MovementLargeDelta::IdleSelectionData & arEnums) const;
-    bool QHasChange() const;
+    bool QHasChange() const { return FromState.eFromSpeed != ToState.eToSpeed || FromState.eFromDirection != ToState.eToDirection; }
     void Endian();
     void Clear();
     void SaveGame(BSPathingStreamWrite & arStream) const;

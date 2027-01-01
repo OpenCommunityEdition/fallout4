@@ -27,7 +27,7 @@ public:
     virtual bool IsEqual(NiObject *pkObject);
     bool UpdateModifier(float fTime, NiPSysData *pkData, NiPoint3 *apVerts, NiPoint3 *apNormals, NiColorA *apColors);
     const BSFixedString &GetName() const { return m_kName; }
-    void SetName(const BSFixedString &kName);
+    void SetName(const BSFixedString &kName) { m_kName = kName; }
     unsigned int GetOrder() const { return m_uiOrder; }
     NiParticleSystem *GetSystemPointer() const { return m_pkTarget; }
     bool GetActive() const { return m_bActive; }

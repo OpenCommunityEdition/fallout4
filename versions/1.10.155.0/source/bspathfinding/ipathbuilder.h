@@ -12,7 +12,7 @@ public:
     virtual ~IPathBuilder();
     virtual bool BuildPath() = 0;
     virtual bool CheckSearchFinished() const = 0;
-    IPathBuilder();
+    IPathBuilder() {}
 };
 
 class IPathBuilderTracker {
@@ -23,7 +23,7 @@ private:
     virtual void TrackMessage(unsigned int, const char *, char *) = 0;
     virtual void TrackNavmeshSearchResult(const BSScrapArray<BSFastNavmeshTriLocation> &, const BSScrapArray<BSFastNavmeshEdgeHandle> &) = 0;
 public:
-    IPathBuilderTracker();
+    IPathBuilderTracker() {}
     void Message(const char * apFormatString, ...);
     void Warning(const char * apFormatString, ...);
     void Error(const char * apFormatString, ...);
@@ -33,7 +33,7 @@ public:
 
 class NullPathBuilderTracker : public IPathBuilderTracker, public BSTSingletonImplicit<NullPathBuilderTracker> {
 public:
-    NullPathBuilderTracker();
+    NullPathBuilderTracker() {}
     virtual ~NullPathBuilderTracker();
     virtual void TrackMessageWithPathingLocation(const BSPathingLocation &, unsigned int, const char *, char *);
     virtual void TrackMessage(unsigned int, const char *, char *);

@@ -52,7 +52,7 @@ public:
     int GetUnitsPerPixelX() const;
     int GetUnitsPerPixelY() const { return UnitsPerPixelY; }
     int GetSnappedHeight() const;
-    unsigned __int64 GetNumContours() const;
+    unsigned __int64 GetNumContours() const { return Contours.GetSize(); }
     const Scaleform::Render::GlyphFitter::ContourType & GetContour(unsigned int) const;
     const Scaleform::Render::GlyphFitter::VertexType & GetVertex(const Scaleform::Render::GlyphFitter::ContourType &, unsigned int) const;
     void SnapVertex(Scaleform::Render::GlyphFitter::VertexType &);

@@ -1,4 +1,6 @@
 #pragma once
+#include <limits.h>
+#include "bscore/bsassert.h"
 #include "bscore/bstarray.h"
 #include "bspathfinding/astarsearch.h"
 #include "bspathfinding/bsfastnavmeshlocation.h"
@@ -12,6 +14,9 @@
 #include "game/ai/combat/combatdefs.h"
 #include "game/ai/combat/combatpathingrequest.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\ai\\combat\\combatpathbuilder.h"
 
 class BSPathingLocation;
 class BSPathingNode;
@@ -206,7 +211,10 @@ public:
     unsigned short QUserData() const { return usUserData; }
     void SetUserData(unsigned short ausUserData) { usUserData = ausUserData; }
     unsigned char QGoalIndex() const { return ucGoalIndex; }
-    void IncrementGoalIndex() { ++ucGoalIndex; }
+    void IncrementGoalIndex() {
+        BSASSERT(276, ucGoalIndex < UCHAR_MAX, "Combat Path Goal Index is invalid");
+        ++ucGoalIndex;
+    }
 protected:
     CombatNavmeshSearchNode() : fDistance(0.0f), usUserData(0), ucGoalIndex(0), Flags(0) {}
     CombatNavmeshSearchNode(const BSFastNavmeshTriLocation &arSearchNode, float afDistance, unsigned short ausUserData,

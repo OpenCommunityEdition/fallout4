@@ -1,4 +1,5 @@
 #pragma once
+#include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/objects/tesobject.h"
 
 class BGSArtObject;
@@ -45,7 +46,7 @@ public:
     void SetEffectShader(TESEffectShader *);
     bool IsFlagSet(BGSDualCastData::Flags aeFlag) const { return (Data.uiFlags & aeFlag) != 0; }
     void SetFlag(BGSDualCastData::Flags, bool);
-    static const unsigned int uiTypeID;
+    static const unsigned int uiTypeID = DUAL_ID;
 private:
     BGSDualCastDataDEF Data;  // 0x68
 };

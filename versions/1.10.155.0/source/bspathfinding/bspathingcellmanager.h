@@ -27,7 +27,7 @@ public:
     virtual void FindConnectedNavmeshesForLocation(BSPathingLocation &, float, BSTArray<const BSNavmeshInfo *, BSTArrayHeapAllocator> &) const = 0;
     virtual void FindConnectedNavmeshesForLocation(BSPathingLocation &, float, BSScrapArray<const BSNavmeshInfo *> &) const = 0;
     virtual float GetWaterHeight(const BSPathingLocation &) const = 0;
-    virtual ~BSPathingCellManager();
+    virtual ~BSPathingCellManager() {}
 protected:
     BSPathingCellManager();
 };

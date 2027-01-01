@@ -138,9 +138,9 @@ public:
     char QPriority() const { return cPriority; }
     const BGSTypedKeywordValue<2> &QAttachPoint() const { return pAttachPoint; }
     bool QLegendaryMod() const { return (GetFormFlags() & 0x10) ? true : false; }
-    bool QOptional() const;
+    bool QOptional() const { return bOptional; }
     void SetOptional(bool abTF) { bOptional = abTF; }
-    bool QChildrenExclusive() const;
+    bool QChildrenExclusive() const { return bChildrenExclusive; }
     void SetChildrenExclusive(bool abTF);
     bool CanBeUsedOnForm(TESForm *apForm, const ExtraDataList &arExtra) const;
     bool HasAttachParent(BGSKeyword *apAttachPoint) const;

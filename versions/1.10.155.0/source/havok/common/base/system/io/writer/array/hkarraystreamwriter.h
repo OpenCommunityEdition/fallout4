@@ -22,10 +22,14 @@ public:
     void write(const void *, int);
     void unloadReadSectors();
     void appendByMove(hkMemoryTrack *);
-    int getSize() const;
-    int getAvailable() const;
+    int getSize() const { return (m_numSectorsUnloaded - 1 + m_sectors.getSize()) * m_numBytesPerSector + m_numBytesLastSector; }
+    int getAvailable() const {
+        return (m_numSectorsUnloaded - 1 + m_sectors.getSize()) * m_numBytesPerSector - m_numBytesRead + m_numBytesLastSector;
+    }
     int getNumBytesRead() const { return m_numBytesRead; }
-    bool hasReadAllData() const;
+    bool hasReadAllData() const {
+        return m_numBytesRead == (m_numSectorsUnloaded - 1 + m_sectors.getSize()) * m_numBytesPerSector + m_numBytesLastSector;
+    }
     void read(void *, int);
     int m_numBytesPerSector;
     int m_numBytesLastSector;
@@ -45,10 +49,12 @@ public:
     hkMemoryTrackStreamWriter(hkMemoryTrack *, TrackOwnership);
     virtual ~hkMemoryTrackStreamWriter();
     virtual int write(const void *, int);
-    virtual hkBool isOk() const;
+    virtual hkBool isOk() const { return hkBool(true); }
     virtual hkBool seekTellSupported() const;
-    virtual hkResult seek(int, hkStreamWriter::SeekWhence);
-    virtual int tell() const;
+    virtual hkResult seek(int, hkStreamWriter::SeekWhence) { return hkResult(HK_FAILURE); }
+    virtual int tell() const {
+        return (m_track->m_numSectorsUnloaded - 1 + m_track->m_sectors.getSize()) * m_track->m_numBytesPerSector + m_track->m_numBytesLastSector;
+    }
 protected:
     hkMemoryTrack *m_track;
     TrackOwnership m_ownerShip;
@@ -66,7 +72,9 @@ public:
     virtual ~hkMemoryTrackStreamReader();
     virtual int read(void *, int);
     virtual int skip(int);
-    virtual hkBool isOk() const;
+    virtual hkBool isOk() const {
+        return hkBool((m_track->m_numSectorsUnloaded - 1 + m_track->m_sectors.getSize()) * m_track->m_numBytesPerSector + m_track->m_numBytesLastSector > m_overflowOffset);
+    }
 protected:
     const hkMemoryTrack *m_track;
     int m_overflowOffset;
@@ -89,8 +97,8 @@ public:
     hkArrayStreamWriter(hkArray<char, hkContainerHeapAllocator> *, ArrayOwnership);
     virtual ~hkArrayStreamWriter();
     virtual int write(const void *, int);
-    virtual hkBool isOk() const;
-    virtual hkBool seekTellSupported() const;
+    virtual hkBool isOk() const { return hkBool(true); }
+    virtual hkBool seekTellSupported() const { return hkBool(true); }
     virtual hkResult seek(int, hkStreamWriter::SeekWhence);
     virtual int tell() const { return m_offset; }
     virtual const hkClass *getClassType() const;

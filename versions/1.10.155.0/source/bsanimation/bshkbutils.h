@@ -51,7 +51,7 @@ struct BSBoneLODSetting {
         : fDistanceSquared(afDistanceSquared), usBoneCount(ausBoneCount), bFootIKEnabled(abFootIKEnabled) {}
 
     bool operator<(const BSBoneLODSetting &) const;
-    bool operator>(const BSBoneLODSetting & arOther) const;
+    bool operator>(const BSBoneLODSetting & arOther) const { return arOther.fDistanceSquared < fDistanceSquared; }
     float fDistanceSquared;  // 0x0
     unsigned short usBoneCount;  // 0x4
     bool bFootIKEnabled;  // 0x6

@@ -80,7 +80,7 @@ class IRaceSubGraphDataFunctor {
     IRaceSubGraphDataFunctor(const IRaceSubGraphDataFunctor &);
 public:
     IRaceSubGraphDataFunctor() {}
-    BSContainer::ForEachResult operator()(const SubGraphData & arSubGraphData);
+    BSContainer::ForEachResult operator()(const SubGraphData & arSubGraphData) { return ForEachOperator(arSubGraphData); }
 private:
     IRaceSubGraphDataFunctor & operator=(const IRaceSubGraphDataFunctor &);
 };

@@ -34,7 +34,7 @@ namespace TESObjectACTIDefs {
 
 struct RadioReceiverData {
     RadioReceiverData(float afFreq, float afVolume, BGSSoundOutput *apOutputOverride, bool abActive, bool aNoStatic);
-    RadioReceiverData();
+    RadioReceiverData() : pOutputOverride(0), fFrequency(0.0f), fVolume(1.0f), bActive(true), NoStatic(false) {}
     bool operator==(const TESObjectACTIDefs::RadioReceiverData &arOther) const;
     bool operator!=(const TESObjectACTIDefs::RadioReceiverData &arOther) const;
     void LoadFrom(const BSStreamer::ScrapStreamer &arStreamer);

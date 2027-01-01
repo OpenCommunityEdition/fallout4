@@ -25,7 +25,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hknpVehicleTransmission);
     static const hkClass &staticClass();
 protected:
-    hknpVehicleTransmission();
+    hknpVehicleTransmission() {}
 public:
     hknpVehicleTransmission(hkFinishLoadedObjectFlag);
     static const hkInternalClassMember Members[];

@@ -113,7 +113,7 @@ protected:
     virtual void LoadChunkDataPostProcess(TESFile * apFile);
     virtual void CopyMagicItemData(MagicItem * apCopy);
 public:
-    static const unsigned int uiTypeID;
+    static const unsigned int uiTypeID = SPEL_ID;
 private:
     SpellItem::Data data;  // 0x108
 };

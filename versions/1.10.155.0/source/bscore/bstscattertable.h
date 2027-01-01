@@ -378,8 +378,12 @@ public:
 
     void InitializeTable(EntryType *apTable) {
         if (apTable) {
-            for (unsigned int ui = uiSize; ui; --ui, ++apTable)
-                apTable->pNext = nullptr;
+            EntryType *pEntry = apTable;
+            unsigned int uiEntries = uiSize;
+            while (uiEntries--) {
+                pEntry->pNext = nullptr;
+                ++pEntry;
+            }
         }
     }
 
@@ -486,12 +490,12 @@ private:
         InitializeTable(pTable);
         if (pOldTable) {
             EntryType *pEntry = pOldTable;
-            for (unsigned int ui = uiOldSize; ui; ++pEntry) {
-                --ui;
+            while (uiOldSize--) {
                 if (pEntry->pNext) {
-                    bool bSet = SetAt(pTable, Hash(pEntry->QKey()), pEntry);
-                    BSASSERT(941, bSet, "Should not require a rehash while rehashing.");
+                    bool bAdded = SetAt(pTable, Hash(pEntry->QKey()), pEntry);
+                    BSASSERT(941, bAdded, "Should not require a rehash while rehashing.");
                 }
+                ++pEntry;
             }
             Deallocate(pOldTable);
         }
@@ -500,14 +504,15 @@ private:
 
     template <class Functor>
     void KillTable(Functor &arFunctor, bool abFreeMemory) {
-        if (pTable) {
-            EntryType *pEntry = pTable;
-            for (unsigned int ui = uiSize; ui; ++pEntry) {
-                --ui;
+        EntryType *pEntry = pTable;
+        if (pEntry) {
+            unsigned int uiEntries = uiSize;
+            while (uiEntries--) {
                 if (pEntry->pNext) {
                     arFunctor(pEntry->QKey(), pEntry->QValue());
                     DestructEntry(pEntry);
                 }
+                ++pEntry;
             }
             if (abFreeMemory) {
                 Deallocate(pTable);
@@ -517,8 +522,7 @@ private:
         } else {
             uiSize = 0;
         }
-        uiFree = uiSize;
-        uiLastFree = uiSize;
+        uiLastFree = uiFree = uiSize;
         SCATTER_TABLE_DEBUG(++uiStamp;)
     }
 
@@ -829,8 +833,8 @@ struct BSTScatterTableHeapAllocator {
     BSTScatterTableHeapAllocator() {}
     ~BSTScatterTableHeapAllocator() {}
 
-    T *Allocate(unsigned int auiCount) const { return static_cast<T *>(MemoryManager::Instance().Allocate(sizeof(T) * auiCount)); }
-    void Deallocate(T *apBlock) const { MemoryManager::Instance().Deallocate(apBlock); }
+    T *Allocate(unsigned int auiCount) const { return static_cast<T *>(ourMalloc(sizeof(T) * auiCount)); }
+    void Deallocate(T *apBlock) const { ourFree(apBlock); }
 
     static const bool bAllocatorFreeMemoryOnClearC = true;
 };

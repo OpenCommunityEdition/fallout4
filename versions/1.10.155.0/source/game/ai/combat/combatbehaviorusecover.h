@@ -5,6 +5,7 @@
 #include "game/ai/combat/combatbehaviorcontext.h"
 #include "game/ai/combat/combatbehaviorflowcontrol.h"
 #include "game/ai/combat/combatcoverutilities.h"
+#include "game/ai/combat/combatevents.h"
 #include "game/ai/combat/combatpath.h"
 #include "game/ai/combat/combattacticalutilities.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"

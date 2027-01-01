@@ -66,7 +66,7 @@ public:
     void AppendCoerce(const Scaleform::GFx::AS3::Instances::fl::Array &);
     void PushBack(Scaleform::GFx::ASStringNode *);
     const Scaleform::GFx::AS3::ClassTraits::Traits & GetEnclosedClassTraits() const;
-    const Scaleform::GFx::AS3::ArrayBase & GetArrayBase() const;
+    const Scaleform::GFx::AS3::ArrayBase & GetArrayBase() const { return V; }
     virtual void AS3Constructor(unsigned int, const Scaleform::GFx::AS3::Value *);
     Scaleform::GFx::AS3::AbsoluteIndex GetNextArrayIndex(Scaleform::GFx::AS3::AbsoluteIndex) const;
     void GetNextValue(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::GlobalSlotIndex) const;

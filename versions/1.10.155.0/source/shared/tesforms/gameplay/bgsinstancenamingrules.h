@@ -32,7 +32,7 @@ public:
     public:
         RuleData(TESFile &arFile);
         RuleData();
-        void *SavePropertyDataChunkStart();
+        void *SavePropertyDataChunkStart() { return &fCompareVal; }
         unsigned int SavePropertyDataChunkSize() const { return 6; }
         void ClearPropertyData() {
             fCompareVal = 0.0f;

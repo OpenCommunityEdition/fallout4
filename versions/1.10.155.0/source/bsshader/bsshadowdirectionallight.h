@@ -22,7 +22,7 @@ public:
     virtual unsigned int GetPassExtraParam(unsigned int auiAccumFlag) const;
     virtual bool GetIsDirectionalLight() const { return true; }
     virtual bool GetNeedsClipPlanes() const { return true; }
-    float QSplit(unsigned int auisplit);
+    float QSplit(unsigned int auisplit) { return fsplits[auisplit]; }
     void AccumulateFromLists(BSCullingGroup & aFullCuller);
 protected:
     virtual bool UpdateCamerasI(const NiCamera * apViewCamera);

@@ -15,11 +15,15 @@ public:
     }
     int getSeed();
     int getCurrent();
-    unsigned int getRand32();
+    unsigned int getRand32() {
+        unsigned int uiM_current = m_current;
+        m_current = uiM_current * 0x19660D + 0x3C6EF35F;
+        return uiM_current * 0x19660D + 0x3C6EF35F;
+    }
     unsigned int getRandChar(int);
     unsigned int getRandInt16(int);
     float getRandReal01();
-    float getRandReal11();
+    float getRandReal11() { return getRandReal01() * 2.0f - 1.0f; }
     float getRandRange(float, float);
     void getRandomRotation(hkQuaternionf &);
     void getRandomRotation(hkRotationf &);

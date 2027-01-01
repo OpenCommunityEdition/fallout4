@@ -18,7 +18,7 @@ public:
     BSSceneGraph(const char *apSceneGraphName, bool abMenuSceneGraph, NiCamera *apCamera);
     virtual ~BSSceneGraph();
     NiNode *GetCameraRoot();
-    NiCamera *GetCamera();
+    NiCamera *GetCamera() { return spCamera; }
     void SetCameraScene();
     float GetCameraFOV() { return fCurrentFOV; }
     void SetCurrentFOV(float afFOV) { fCurrentFOV = afFOV; }

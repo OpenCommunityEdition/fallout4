@@ -85,27 +85,27 @@ __forceinline const hkSimdFloat32 hkSimdFloat32::operator*(const hkSimdFloat32 &
 }
 
 __forceinline bool hkSimdFloat32::operator<(const hkSimdFloat32 &a) const {
-    return _mm_ucomilt_ss(m_real, a.m_real) != 0;
+    return _mm_ucomilt_ss(m_real, a.m_real) ? true : false;
 }
 
 __forceinline bool hkSimdFloat32::operator<=(const hkSimdFloat32 &a) const {
-    return _mm_ucomile_ss(m_real, a.m_real) != 0;
+    return _mm_ucomile_ss(m_real, a.m_real) ? true : false;
 }
 
 __forceinline bool hkSimdFloat32::operator>(const hkSimdFloat32 &a) const {
-    return _mm_ucomigt_ss(m_real, a.m_real) != 0;
+    return _mm_ucomigt_ss(m_real, a.m_real) ? true : false;
 }
 
 __forceinline bool hkSimdFloat32::operator>=(const hkSimdFloat32 &a) const {
-    return _mm_ucomige_ss(m_real, a.m_real) != 0;
+    return _mm_ucomige_ss(m_real, a.m_real) ? true : false;
 }
 
 __forceinline bool hkSimdFloat32::operator==(const hkSimdFloat32 &a) const {
-    return _mm_ucomieq_ss(m_real, a.m_real) != 0;
+    return _mm_ucomieq_ss(m_real, a.m_real) ? true : false;
 }
 
 __forceinline bool hkSimdFloat32::operator!=(const hkSimdFloat32 &a) const {
-    return _mm_ucomineq_ss(m_real, a.m_real) != 0;
+    return _mm_ucomineq_ss(m_real, a.m_real) ? true : false;
 }
 
 __forceinline const hkSimdFloat32 hkSimdFloat32::operator-() const {

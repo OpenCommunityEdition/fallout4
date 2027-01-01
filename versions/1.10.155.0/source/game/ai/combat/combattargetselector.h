@@ -37,9 +37,9 @@ public:
     CombatTargetSelector(CombatController * apCombatController, CombatTargetSelector::PRIORITY aePriority);
     CombatTargetSelector();
     virtual ~CombatTargetSelector();
-    void Start();
+    void Start() { Update(); }
     unsigned int QPriority() const { return ePriority; }
-    bool QActive() const;
+    bool QActive() const { return (Flags.QFlags() & 1) != 0; }
     void Enable();
     void Disable();
     bool QEnabled() const;

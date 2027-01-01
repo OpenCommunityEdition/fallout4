@@ -8,7 +8,7 @@ namespace hks {
 
 class CompilerParseAcceptor {
 public:
-    virtual ~CompilerParseAcceptor();
+    virtual ~CompilerParseAcceptor() {}
     virtual void onParseStart() = 0;
     virtual void onParseEnd() = 0;
     virtual void onEnterBlock(const int) = 0;

@@ -66,7 +66,8 @@ public:
         StreamFinder(const StreamFinder<Finder, StreamPtr> &);
 
     public:
-        StreamFinder(const BSResource::ID &arName, StreamPtr &arspStream) : ErrCode(BSResource::EC_NOT_EXIST), rName(arName), rspStream(arspStream) {}
+        StreamFinder(const BSResource::ID &arName, StreamPtr &arspStream) : ErrCode(BSResource::EC_NOT_EXIST), rName(arName),
+                     rspStream(arspStream) {}
 
         BSContainer::ForEachResult operator()(const BSResource::ID &arExtID) {
             ErrCode = static_cast<Finder *>(this)->GetStream(BSResource::ID(rName.QDir(), rName.QFile(), arExtID.QExt()), rspStream);

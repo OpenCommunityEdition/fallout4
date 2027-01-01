@@ -90,16 +90,16 @@ public:
     virtual void propagate3DFlag(unsigned int);
     virtual void UpdateBundlePattern(unsigned int);
     virtual bool GetPatternChain(Scaleform::Render::BundleEntryRange *, unsigned int);
-    virtual bool IsPatternChainValid() const;
-    virtual void forceUpdateImages();
+    virtual bool IsPatternChainValid() const { return true; }
+    virtual void forceUpdateImages() {}
     TreeCacheNode(Scaleform::Render::TreeNode *, Scaleform::Render::Renderer2DImpl *, unsigned int);
-    unsigned int GetFlags() const;
+    unsigned int GetFlags() const { return Flags; }
     void SetFlags(unsigned int);
     void ApplyFlags(unsigned int, unsigned int);
     bool IsMaskNode() const { return (Flags >> 5) & 1; }
-    bool IsDrawn() const;
-    bool HasMask() const;
-    Scaleform::Render::TreeCacheNode * GetMask() const;
+    bool IsDrawn() const { return (Flags & 3) == 1 || (Flags & 0x40) != 0; }
+    bool HasMask() const { return pMask != 0; }
+    Scaleform::Render::TreeCacheNode * GetMask() const { return pMask; }
     void SetMask(Scaleform::Render::TreeCacheNode *);
     void ClearMask() {
         pMask = 0;
@@ -107,7 +107,7 @@ public:
     }
     static Scaleform::Render::EdgeAAMode CalcEdgeAAMode(const Scaleform::Render::TreeNode::NodeData *, Scaleform::Render::EdgeAAMode);
     static Scaleform::Render::EdgeAAMode CalcEdgeAAMode(const Scaleform::Render::TreeNode::NodeData *, Scaleform::Render::TreeCacheNode *);
-    Scaleform::Render::TreeNode * GetNode() const;
+    Scaleform::Render::TreeNode * GetNode() const { return pNode; }
     const Scaleform::Render::TreeNode::NodeData * GetNodeData() const;
     void SetParent(Scaleform::Render::TreeCacheNode *);
     Scaleform::Render::TreeCacheNode * GetParent() const { return pParent; }
@@ -153,7 +153,7 @@ class TreeCacheContainer : public Scaleform::Render::TreeCacheNode {
 public:
     TreeCacheContainer(Scaleform::Render::TreeNode *, Scaleform::Render::Renderer2DImpl *, unsigned int);
     virtual ~TreeCacheContainer();
-    Scaleform::Render::TreeContainer * GetNode() const;
+    Scaleform::Render::TreeContainer * GetNode() const { return static_cast<Scaleform::Render::TreeContainer *>(pNode); }
     const Scaleform::Render::TreeContainer::NodeData * GetNodeData() const;
     virtual void HandleChanges(unsigned int);
     virtual void HandleRemoveNode();
@@ -176,7 +176,7 @@ class TreeCacheRoot : public Scaleform::Render::TreeCacheContainer {
 public:
     TreeCacheRoot(Scaleform::Render::Renderer2DImpl *, Scaleform::Render::HAL *, unsigned int, Scaleform::Render::TreeRoot *);
     virtual ~TreeCacheRoot();
-    Scaleform::Render::TreeRoot * GetNode() const;
+    Scaleform::Render::TreeRoot * GetNode() const { return static_cast<Scaleform::Render::TreeRoot *>(pNode); }
     const Scaleform::Render::TreeRoot::NodeData * GetNodeData() const;
     Scaleform::Render::TreeCacheRoot * GetThis() { return this; }
     void ChainUpdatesByDepth();

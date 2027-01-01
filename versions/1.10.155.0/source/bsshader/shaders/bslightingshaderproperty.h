@@ -91,7 +91,7 @@ public:
     void SetSpecularColorScale(float afScale);
     void SetEmitColorScale(float afScale) { fEmitColorScale = afScale; }
     void SetRefractionPower(float afRefractionPower);
-    void SetRootName(const BSFixedString & afRootName);
+    void SetRootName(const BSFixedString & afRootName) { rootName = afRootName; }
     void SetParallaxOccMaxPasses(unsigned int);
     void SetParallaxOccScale(float);
     void SetLandBlendParams(const NiColorA &);

@@ -39,16 +39,29 @@ public:
     virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     void CopyMembers(BSPortal *, NiCloningProcess &);
-    BSPortal(const NiPoint3 &arCenter, const NiPoint2 &arHalfExtents, const NiMatrix3 &arRotation);
-    BSPortal();
+    BSPortal(const NiPoint3 &arCenter, const NiPoint2 &arHalfExtents, const NiMatrix3 &arRotation) :
+        BSOcclusionPlane(arCenter, arHalfExtents, arRotation) {
+        spSharedGeometry = 0;
+        bDirtyVertices = true;
+        kCullResult = BSMultiBoundShape::BS_CULL_UNTESTED;
+        pMultiBoundRoom[1] = 0;
+        pMultiBoundRoom[0] = 0;
+        spSharedGeometry = 0;
+    }
+    BSPortal() {
+        spSharedGeometry = 0;
+        pMultiBoundRoom[1] = 0;
+        pMultiBoundRoom[0] = 0;
+        spSharedGeometry = 0;
+    }
     bool AnyRoomsVisible() const;
     BSMultiBoundRoom * QMultiBoundRoomLeft() const { return pMultiBoundRoom[0]; }
     BSMultiBoundRoom * QMultiBoundRoomRight() const { return pMultiBoundRoom[1]; }
     void SetMultiBoundRoomLeft(BSMultiBoundRoom * apRoom) { pMultiBoundRoom[0] = apRoom; }
     void SetMultiBoundRoomRight(BSMultiBoundRoom * apRoom) { pMultiBoundRoom[1] = apRoom; }
     void SetMultiBoundRooms(BSMultiBoundRoom *, BSMultiBoundRoom *);
-    BSPortalSharedNode *QSharedGeometryNode();
-    void SetSharedGeometryNode(BSPortalSharedNode *apNode);
+    BSPortalSharedNode *QSharedGeometryNode() { return spSharedGeometry; }
+    void SetSharedGeometryNode(BSPortalSharedNode *apNode) { spSharedGeometry = apNode; }
     static const NiRTTI ms_RTTI;
 protected:
     BSMultiBoundRoom *pMultiBoundRoom[2];

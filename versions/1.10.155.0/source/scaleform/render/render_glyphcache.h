@@ -26,7 +26,7 @@ namespace Render {
 
 struct RasterGlyphVertex {
     RasterGlyphVertex(float, float, float, float, unsigned long);
-    RasterGlyphVertex();
+    RasterGlyphVertex() {}
     void Set(float, float, float, float, unsigned long);
     static Scaleform::Render::VertexElement Elements[4];
     static Scaleform::Render::VertexFormat Format;
@@ -59,7 +59,7 @@ public:
         NumGlyphsToUpdate = 0;
     }
     bool IsValid() const { return Valid; }
-    Scaleform::Render::PrimitiveFill * GetFill();
+    Scaleform::Render::PrimitiveFill * GetFill() { return pFill; }
     const Scaleform::Render::PrimitiveFill * GetFill() const;
     Scaleform::Render::Image * GetImage();
 private:
@@ -92,7 +92,11 @@ public:
     TextureUpdatePacker(unsigned int, unsigned int);
     unsigned int GetWidth() const;
     unsigned int GetHeight() const;
-    void Clear();
+    void Clear() {
+        LastX = 0;
+        LastY = 0;
+        LastMaxHeight = 0;
+    }
     bool Allocate(unsigned int, unsigned int, unsigned int *, unsigned int *);
 private:
     unsigned int Width;  // 0x0

@@ -20,10 +20,10 @@ public:
         sPreStep,
         sStep,
     };
-    virtual ~FlashUI();
+    virtual ~FlashUI() {}
     virtual void Output(Scaleform::GFx::AS3::FlashUI::OutputMessageType, const char *) = 0;
     virtual bool OnOpCode(unsigned __int64) = 0;
-    FlashUI();
+    FlashUI() : State(sError), NeedToCheck(false) {}
     void SetHandleBreakpoint();
     void SetHandleStep();
     void SetHandleError();

@@ -13,7 +13,7 @@ public:
     virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual NiObject *CreateClone(NiCloningProcess &);
     void CopyMembers(NiExtraData *, NiCloningProcess &);
-    BSDynPosData(char *apData);
+    BSDynPosData(char *apData) : NiExtraData(TagS), pBuffer(apData) {}
     virtual ~BSDynPosData() {
         delete[] pBuffer;
         pBuffer = nullptr;

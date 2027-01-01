@@ -28,10 +28,13 @@ namespace Umbra { class OcclusionBuffer; class ShadowCullerExt; class Tome; clas
 
 class BitBuffer {
 public:
-    BitBuffer();
+    BitBuffer() : pBuffer(0), CurrentBufferSize(0) {}
     ~BitBuffer();
     void SetSize(const int aSize);
-    void Clear();
+    void Clear() {
+        if (pBuffer)
+            memset(pBuffer, 0, CurrentBufferSize);
+    }
     bool TestBit(const int aBitIndex);
     void SetBit(const int aBitIndex);
 private:
@@ -48,7 +51,7 @@ public:
     CellVisibilityData();
     ~CellVisibilityData();
     void ClearData();
-    const Umbra::Tome * GetUmbraTome();
+    const Umbra::Tome * GetUmbraTome() { return pUmbraTome; }
     bool SetUmbraTome(unsigned char * apBuffer);
     void Save(const char * apFilename);
     bool CheckPointInTome(const NiPoint3 & arPoint) const;
@@ -66,7 +69,7 @@ class TomeCollection : public BSIntrusiveRefCounted {
 public:
     TomeCollection();
     ~TomeCollection();
-    Umbra::TomeCollection * Get() const;
+    Umbra::TomeCollection * Get() const { return pUmbraTomeCollection; }
     void SetCellVisibilityData(const BSTArray<BSPrecomputedVisibility::CellVisibilityDataRecord, BSTArrayHeapAllocator> & arCellVisibilityDataA);
     bool UsesCellVisibilityData(const unsigned int aCellID) const;
     bool Build(BSTSmartPointer<BSPrecomputedVisibility::TomeCollection, BSTSmartPointerIntrusiveRefCount> aspPreviousTomeCollection);
@@ -123,7 +126,7 @@ public:
     void Update(bool abImmediate);
     void Pause();
     void Resume();
-    bool QPaused() const;
+    bool QPaused() const { return bIsPaused; }
     bool IsCellVisibilityActive(const unsigned int aCellID) const;
     bool ExecuteDynamicObjectQuery(NiAVObject * ap3D, const NiCamera * apCamera, const Umbra::ShadowCullerExt * apUmbraObject, const bool abUpdateFadeNodes, const bool aUpdateTrackVisibility, BSTArray<BSPreCulledObjects::ObjectRecord, BSTArrayHeapAllocator> * apOUTVisibleObjects, BSTArray<Umbra::Vector3, BSTArrayHeapAllocator> * const apOUTDynamicObjectBoundsA);
     bool ExecuteDynamicObjectQuery(NiAVObject * ap3D, const NiCamera * apCamera, const Umbra::ShadowCullerExt * apUmbraObject, const bool abUpdateFadeNodes, const bool aUpdateTrackVisibility, BSTObjectArena<BSPreCulledObjects::ObjectRecord, BSTObjectArenaScrapAlloc, 512> * apOUTVisibleObjects, BSScrapArray<Umbra::Vector3> * const apOUTDynamicObjectBoundsA);

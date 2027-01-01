@@ -21,5 +21,5 @@ public:
     virtual MagicSystem::CastingType GetCastingType() const;
     virtual const ActorValueInfo * GetAssociatedSkill() const;
     virtual void LoadMagicItemChunk(TESFile * apFile, CHUNK_ID aeChunkID);
-    static const unsigned int uiTypeID;
+    static const unsigned int uiTypeID = SCRL_ID;
 };

@@ -67,7 +67,7 @@ namespace BSJobs { class JobList; }
 namespace QuestStatus {
 
 struct Event {
-    Event(const TESQuest *apQuest, QuestStatus::Status aeStatus);
+    Event(const TESQuest *apQuest, QuestStatus::Status aeStatus) : eStatus(aeStatus), pQuest(apQuest) {}
     QuestStatus::Status eStatus;
     const TESQuest *pQuest;
 };
@@ -77,7 +77,7 @@ struct Event {
 namespace TESQuestEvent {
 
 struct Event {
-    Event(TESQuestEvent::Type aChangeType, TESQuest *apQuest);
+    Event(TESQuestEvent::Type aChangeType, TESQuest *apQuest) : ChangeType(aChangeType), pQuest(apQuest) {}
     TESQuestEvent::Type ChangeType;
     TESQuest *pQuest;
 };
@@ -265,7 +265,7 @@ public:
         else
             data.usFlags &= ~0x80;
     }
-    bool QWaitingOnPromote() const;
+    bool QWaitingOnPromote() const { return spPromoteTask != 0; }
     bool QIsStarting() const { return QEnabled() && (QWaitingOnStage() || pStartEventData); }
     bool QIsStopping() const { return !QEnabled() && QWaitingOnStage(); }
     bool QIsStopped() const { return !QEnabled() && !QWaitingOnStage(); }

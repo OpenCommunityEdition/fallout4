@@ -43,7 +43,7 @@ struct ExtraData : public Scaleform::RefCountBase<Scaleform::Render::JPEG::Extra
     virtual bool IsTableHeader() const { return false; }
     ExtraData(Scaleform::MemoryHeap *, unsigned __int64);
     ExtraData();
-    virtual ~ExtraData();
+    virtual ~ExtraData() { Scaleform::Memory::pGlobalHeap->Free(Data); }
     void Allocate(Scaleform::MemoryHeap *, unsigned __int64);
     bool IsEmpty() const;
     unsigned char * Data;  // 0x10

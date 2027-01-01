@@ -61,7 +61,10 @@ public:
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatFlankingSearchData");
+        return uiclassType;
+    }
 protected:
     NiPoint3 StartLocation;  // 0x10
     NiPoint3 GoalLocation;  // 0x1c
@@ -85,7 +88,10 @@ public:
     bool GetGoalLocation(NiPoint3 & arGoalLocation);
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = GenerateClassType("CombatPathingGoalPolicyFlank");
+        return uiclassType;
+    }
 protected:
     NiPointer<CombatFlankingSearchData> spSearchData;  // 0x30
 };
@@ -104,7 +110,10 @@ public:
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     void operator=(const CombatPathingSearchPolicyFlank & arPolicy);
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = GenerateClassType("CombatPathingSearchPolicyFlank");
+        return uiclassType;
+    }
 protected:
     NiPointer<CombatFlankingSearchData> spSearchData;  // 0x18
     NiPointer<CombatTargetLocationSearch> spTargetLocationSearch;  // 0x20
@@ -121,7 +130,10 @@ public:
     void Setup(CombatNavmeshSearch * apSearch);
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = GenerateClassType("CombatPathingGoalPolicyFlankDistant");
+        return uiclassType;
+    }
 protected:
     NiPoint3 StartLocation;  // 0x8
     NiPoint3 GoalLocation;  // 0x14
@@ -138,7 +150,10 @@ public:
     bool GetGoalLocation(NiPoint3 & arGoalLocation) const;
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = GenerateClassType("CombatPathingGoalPolicyDistract");
+        return uiclassType;
+    }
 protected:
     NiPointer<CombatFlankingSearchData> spSearchData;  // 0x28
 };
@@ -149,5 +164,8 @@ public:
     CombatPathingSearchPolicyDistract() {}
     bool GetNodeConnections(const AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> * apNode, BSScrapArray<BSTTuple<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> > & arConnectionArray);
     void Setup(CombatNavmeshSearch * apSearch);
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = GenerateClassType("CombatPathingSearchPolicyDistract");
+        return uiclassType;
+    }
 };

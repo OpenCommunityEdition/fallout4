@@ -6,7 +6,7 @@ namespace NonMorphFaceManagement {
 
 struct InstanceData {
     InstanceData(NonMorphFaceManagement::InstanceData & arData);
-    InstanceData();
+    InstanceData() : pInstanceData(0) {}
     ~InstanceData();
     NonMorphFaceManagement::InstanceData & operator=(NonMorphFaceManagement::InstanceData & arData);
     bool IsValid() const { return pInstanceData != 0; }

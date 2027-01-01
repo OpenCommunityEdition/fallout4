@@ -11,7 +11,7 @@ public:
     hclBSClothParameterizedWindAction(const hkVector4f &windDirection);
     void setActive(bool abActive) { bActive = abActive; }
     void setNoiseFunction(float (*)(float));
-    virtual hkBool isActive() const;
+    virtual hkBool isActive() const { return hkBool(bActive); }
     virtual void step(float timestep);
 protected:
     void _updateAirVelocity();

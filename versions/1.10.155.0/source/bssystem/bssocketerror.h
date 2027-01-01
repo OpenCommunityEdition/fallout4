@@ -6,8 +6,8 @@ class BSSocketError {
 public:
     int QPlatformCode() const;
     static BSSocketError FromPlatformCode(int aiPlatformCode);
-    bool operator==(const BSSocketError &other) const;
-    bool operator!=(const BSSocketError &other) const;
+    bool operator==(const BSSocketError &other) const { return other.PlatformCode == PlatformCode; }
+    bool operator!=(const BSSocketError &other) const { return other.PlatformCode != PlatformCode; }
 private:
     BSSocketError(int aiPlatformCode);
 public:

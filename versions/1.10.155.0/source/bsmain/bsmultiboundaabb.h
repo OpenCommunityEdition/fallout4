@@ -31,7 +31,14 @@ public:
     static void *operator new(unsigned __int64 blocksize);
     static void operator delete(void *, void *);
     static void operator delete(void *ptr);
-    BSMultiBoundAABB(const NiPoint3 &arCenter, const NiPoint3 &arHalfExtents);
+    BSMultiBoundAABB(const NiPoint3 &arCenter, const NiPoint3 &arHalfExtents) {
+        Center.x = arCenter.x;
+        Center.y = arCenter.y;
+        Center.z = arCenter.z;
+        HalfExtents.x = arHalfExtents.x;
+        HalfExtents.y = arHalfExtents.y;
+        HalfExtents.z = arHalfExtents.z;
+    }
     BSMultiBoundAABB();
     virtual BSMultiBoundShape::BSMBShapeType QType() const;
     const NiPoint3A & QCenter() const { return Center; }

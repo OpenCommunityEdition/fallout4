@@ -33,13 +33,29 @@ public:
 
 class MemoryContext : public Scaleform::RefCountBase<Scaleform::GFx::MemoryContext, 2> {
 public:
-    virtual ~MemoryContext();
+    virtual ~MemoryContext() {}
 protected:
     MemoryContext();
 };
 
 struct MemoryParams {
-    MemoryParams(unsigned __int64 memoryArena);
+    MemoryParams(unsigned __int64 memoryArena) {
+        Desc.MinAlign = 16;
+        Desc.Granularity = 0x2000;
+        Desc.Flags = 0;
+        Desc.Limit = 0;
+        Desc.HeapId = 0;
+        Desc.Reserve = 0x2000;
+        Desc.Threshold = 0xFFFFFFFFFFFFFFFF;
+        Desc.Arena = memoryArena;
+        HeapLimitMultiplier = 0.25f;
+        MaxCollectionRoots = 0xFFFFFFFF;
+        FramesBetweenCollections = 0xFFFFFFFF;
+        InitialDynamicLimit = 0xFFFFFFFF;
+        RunsToUpgradeGen = 0xFFFFFFFF;
+        RunsToCollectYoung = 0xFFFFFFFF;
+        RunsToCollectOld = 0xFFFFFFFF;
+    }
     Scaleform::MemoryHeap::HeapDesc Desc;  // 0x0
     float HeapLimitMultiplier;  // 0x40
     unsigned int MaxCollectionRoots;  // 0x44
@@ -156,18 +172,18 @@ public:
         void SetScale(double, double);
         void Set(double, double, double, double, double, double, bool, double, double, double, double);
         void Set(double, double, double, double, double, double, bool);
-        double GetX() const;
-        double GetY() const;
-        double GetRotation() const;
-        double GetXScale() const;
-        double GetYScale() const;
-        double GetAlpha() const;
+        double GetX() const { return X; }
+        double GetY() const { return Y; }
+        double GetRotation() const { return Rotation; }
+        double GetXScale() const { return XScale; }
+        double GetYScale() const { return YScale; }
+        double GetAlpha() const { return Alpha; }
         bool GetVisible() const;
-        double GetZ() const;
-        double GetXRotation() const;
-        double GetYRotation() const;
-        double GetZScale() const;
-        double GetFOV() const;
+        double GetZ() const { return Z; }
+        double GetXRotation() const { return XRotation; }
+        double GetYRotation() const { return YRotation; }
+        double GetZScale() const { return ZScale; }
+        double GetFOV() const { return FOV; }
         const Scaleform::Render::Matrix4x4<float> * GetProjectionMatrix3D() const;
         const Scaleform::Render::Matrix3x4<float> * GetViewMatrix3D() const;
         Scaleform::Render::EdgeAAMode GetEdgeAAMode() const;
@@ -261,7 +277,7 @@ public:
         bool CreateObjectValue(Scaleform::GFx::Value *, void *, bool);
         Scaleform::AmpStats * GetAdvanceStats() const;
         bool IsSameContext(Scaleform::GFx::Value::ObjectInterface *);
-        Scaleform::GFx::MovieImpl * GetMovieImpl() const;
+        Scaleform::GFx::MovieImpl * GetMovieImpl() const { return pMovieRoot; }
     protected:
         Scaleform::GFx::MovieImpl * pMovieRoot;  // 0x8
     };
@@ -300,32 +316,32 @@ public:
     typedef Scaleform::GFx::Value::ObjectInterface::ObjVisitor ObjectVisitor;
     typedef Scaleform::GFx::Value::ObjectInterface::ArrVisitor ArrayVisitor;
     Value(const Scaleform::GFx::Value & v);
-    Value(const wchar_t * v);
-    Value(const char * v);
-    Value(bool v);
+    Value(const wchar_t * v) : pObjectInterface(0), Type(VT_StringW) { mValue.pString = reinterpret_cast<const char *>(v); }
+    Value(const char * v) : pObjectInterface(0), Type(VT_String) { mValue.pString = v; }
+    Value(bool v) : pObjectInterface(0), Type(VT_Boolean) { mValue.BValue = v; }
     Value(double v);
-    Value(unsigned long v);
-    Value(long v);
-    Value(Scaleform::GFx::Value::ValueType v);
-    Value();
+    Value(unsigned long v) : pObjectInterface(0), Type(VT_UInt) { mValue.IValue = v; }
+    Value(long v) : pObjectInterface(0), Type(VT_Int) { mValue.IValue = v; }
+    Value(Scaleform::GFx::Value::ValueType v) : pObjectInterface(0), Type(v) { mValue.pString = 0; }
+    Value() : pObjectInterface(0), Type(VT_Undefined) {}
     ~Value();
     const Scaleform::GFx::Value & operator=(const Scaleform::GFx::Value & src);
     bool operator==(const Scaleform::GFx::Value & other) const;
     Scaleform::String ToString() const;
     const wchar_t * ToStringW(wchar_t *, unsigned __int64) const;
     Scaleform::GFx::Value::ValueType GetType() const { return Scaleform::GFx::Value::ValueType(Type & 0x8F); }
-    bool IsUndefined() const;
-    bool IsNull() const;
-    bool IsBool() const;
-    bool IsInt() const;
-    bool IsUInt() const;
-    bool IsNumber() const;
+    bool IsUndefined() const { return (Type & VTC_TypeMask) == 0; }
+    bool IsNull() const { return (Type & VTC_TypeMask) == 1; }
+    bool IsBool() const { return (Type & VTC_TypeMask) == 2; }
+    bool IsInt() const { return (Type & VTC_TypeMask) == 3; }
+    bool IsUInt() const { return (Type & VTC_TypeMask) == 4; }
+    bool IsNumber() const { return (Type & VTC_TypeMask) == 5; }
     bool IsNumeric() const;
-    bool IsString() const;
+    bool IsString() const { return (Type & VTC_TypeMask) == 6; }
     bool IsStringW() const;
-    bool IsObject() const;
-    bool IsArray() const;
-    bool IsDisplayObject() const;
+    bool IsObject() const { return static_cast<unsigned int>((Type & VTC_TypeMask) - 8) <= 3; }
+    bool IsArray() const { return (Type & VTC_TypeMask) == 9; }
+    bool IsDisplayObject() const { return (Type & VTC_TypeMask) == 10; }
     bool IsClosure() const;
     bool IsOrphaned() const;
     bool GetBool() const { return mValue.BValue; }
@@ -333,7 +349,7 @@ public:
     unsigned long GetUInt() const { return mValue.IValue; }
     double GetNumber() const { return mValue.NValue; }
     const char * GetString() const;
-    const wchar_t * GetStringW() const;
+    const wchar_t * GetStringW() const { return reinterpret_cast<const wchar_t *>(mValue.pString); }
     void SetUndefined();
     void SetNull();
     void SetBoolean(bool v);
@@ -346,27 +362,47 @@ public:
     void SetConvertNumber();
     void SetConvertString();
     void SetConvertStringW();
-    bool HasMember(const char * name) const;
-    bool GetMember(const char * name, Scaleform::GFx::Value * pval) const;
-    bool SetMember(const char * name, const Scaleform::GFx::Value & val);
+    bool HasMember(const char * name) const {
+        return pObjectInterface->HasMember(const_cast<char *>(mValue.pString), name, (Type & VTC_TypeMask) == 10);
+    }
+    bool GetMember(const char * name, Scaleform::GFx::Value * pval) const {
+        return pObjectInterface->GetMember(const_cast<char *>(mValue.pString), name, pval, (Type & VTC_TypeMask) == 10);
+    }
+    bool SetMember(const char * name, const Scaleform::GFx::Value & val) {
+        return pObjectInterface->SetMember(const_cast<char *>(mValue.pString), name, val, (Type & VTC_TypeMask) == 10);
+    }
     bool InvokeSelf(Scaleform::GFx::Value *);
     bool InvokeSelf(Scaleform::GFx::Value *, const Scaleform::GFx::Value *, unsigned __int64);
-    bool Invoke(const char * name, Scaleform::GFx::Value * presult);
-    bool Invoke(const char * name, Scaleform::GFx::Value * presult, const Scaleform::GFx::Value * pargs, unsigned __int64 nargs);
+    bool Invoke(const char * name, Scaleform::GFx::Value * presult) {
+        return pObjectInterface->Invoke(const_cast<char *>(mValue.pString), presult, name, 0, 0, (Type & VTC_TypeMask) == 10);
+    }
+    bool Invoke(const char * name, Scaleform::GFx::Value * presult, const Scaleform::GFx::Value * pargs, unsigned __int64 nargs) {
+        return pObjectInterface->Invoke(const_cast<char *>(mValue.pString), presult, name, pargs, nargs, (Type & VTC_TypeMask) == 10);
+    }
     void VisitMembers(Scaleform::GFx::Value::ObjectInterface::ObjVisitor *) const;
     bool DeleteMember(const char *);
     void SetUserData(Scaleform::GFx::ASUserData *);
     Scaleform::GFx::ASUserData * GetUserData() const;
-    unsigned int GetArraySize() const;
-    bool SetArraySize(unsigned int sz);
-    bool GetElement(unsigned int idx, Scaleform::GFx::Value * pval) const;
-    bool SetElement(unsigned int idx, const Scaleform::GFx::Value & val);
-    void VisitElements(Scaleform::GFx::Value::ObjectInterface::ArrVisitor * visitor) const;
-    void VisitElements(Scaleform::GFx::Value::ObjectInterface::ArrVisitor * visitor, unsigned int idx, int count) const;
-    bool PushBack(const Scaleform::GFx::Value & val);
+    unsigned int GetArraySize() const { return pObjectInterface->GetArraySize(const_cast<char *>(mValue.pString)); }
+    bool SetArraySize(unsigned int sz) { return pObjectInterface->SetArraySize(const_cast<char *>(mValue.pString), sz); }
+    bool GetElement(unsigned int idx, Scaleform::GFx::Value * pval) const {
+        return pObjectInterface->GetElement(const_cast<char *>(mValue.pString), idx, pval);
+    }
+    bool SetElement(unsigned int idx, const Scaleform::GFx::Value & val) {
+        return pObjectInterface->SetElement(const_cast<char *>(mValue.pString), idx, val);
+    }
+    void VisitElements(Scaleform::GFx::Value::ObjectInterface::ArrVisitor * visitor) const {
+        pObjectInterface->VisitElements(const_cast<char *>(mValue.pString), visitor, 0, -1);
+    }
+    void VisitElements(Scaleform::GFx::Value::ObjectInterface::ArrVisitor * visitor, unsigned int idx, int count) const {
+        pObjectInterface->VisitElements(const_cast<char *>(mValue.pString), visitor, idx, count);
+    }
+    bool PushBack(const Scaleform::GFx::Value & val) { return pObjectInterface->PushBack(const_cast<char *>(mValue.pString), val); }
     bool PopBack(Scaleform::GFx::Value *);
-    bool RemoveElements(unsigned int idx, int count);
-    bool RemoveElement(unsigned int idx);
+    bool RemoveElements(unsigned int idx, int count) {
+        return pObjectInterface->RemoveElements(const_cast<char *>(mValue.pString), idx, count);
+    }
+    bool RemoveElement(unsigned int idx) { return pObjectInterface->RemoveElements(const_cast<char *>(mValue.pString), idx, 1); }
     bool ClearElements();
     bool IsInstanceOf(const char *) const;
     bool IsByteArray() const;
@@ -377,33 +413,48 @@ public:
     void * GetRawDataPtr();
     bool IsDisplayObjectActive() const;
     bool GetParent(Scaleform::GFx::Value *) const;
-    bool GetDisplayInfo(Scaleform::GFx::Value::DisplayInfo * pinfo) const;
-    bool SetDisplayInfo(const Scaleform::GFx::Value::DisplayInfo & info);
+    bool GetDisplayInfo(Scaleform::GFx::Value::DisplayInfo * pinfo) const {
+        return pObjectInterface->GetDisplayInfo(const_cast<char *>(mValue.pString), pinfo);
+    }
+    bool SetDisplayInfo(const Scaleform::GFx::Value::DisplayInfo & info) {
+        return pObjectInterface->SetDisplayInfo(const_cast<char *>(mValue.pString), info);
+    }
     bool GetWorldMatrix(Scaleform::Render::Matrix2x4<float> *) const;
     bool GetDisplayMatrix(Scaleform::Render::Matrix2x4<float> *) const;
     bool SetDisplayMatrix(const Scaleform::Render::Matrix2x4<float> &);
     bool GetMatrix3D(Scaleform::Render::Matrix3x4<float> *) const;
     bool SetMatrix3D(const Scaleform::Render::Matrix3x4<float> &);
-    bool GetColorTransform(Scaleform::Render::Cxform * pcx) const;
-    bool SetColorTransform(Scaleform::Render::Cxform & cx);
+    bool GetColorTransform(Scaleform::Render::Cxform * pcx) const {
+        return pObjectInterface->GetCxform(const_cast<char *>(mValue.pString), pcx);
+    }
+    bool SetColorTransform(Scaleform::Render::Cxform & cx) { return pObjectInterface->SetCxform(const_cast<char *>(mValue.pString), cx); }
     bool SetText(const wchar_t * ptext);
-    bool SetText(const char * ptext);
+    bool SetText(const char * ptext) { return pObjectInterface->SetText(const_cast<char *>(mValue.pString), ptext, false); }
     bool SetTextHTML(const wchar_t * phtml);
-    bool SetTextHTML(const char * phtml);
+    bool SetTextHTML(const char * phtml) { return pObjectInterface->SetText(const_cast<char *>(mValue.pString), phtml, true); }
     bool GetText(Scaleform::GFx::Value *) const;
     bool GetTextHTML(Scaleform::GFx::Value *) const;
     bool CreateEmptyMovieClip(Scaleform::GFx::Value *, const char *, long);
-    bool AttachMovie(Scaleform::GFx::Value * pmc, const char * symbolName, const char * instanceName, long depth, const Scaleform::GFx::MemberValueSet * initArgs);
-    bool GotoAndPlay(unsigned int frame);
-    bool GotoAndPlay(const char * frame);
-    bool GotoAndStop(unsigned int frame);
-    bool GotoAndStop(const char * frame);
+    bool AttachMovie(Scaleform::GFx::Value * pmc, const char * symbolName, const char * instanceName, long depth, const Scaleform::GFx::MemberValueSet * initArgs) {
+        return pObjectInterface->AttachMovie(const_cast<char *>(mValue.pString), pmc, symbolName, instanceName, depth, initArgs);
+    }
+    bool GotoAndPlay(unsigned int frame) { return pObjectInterface->GotoAndPlay(const_cast<char *>(mValue.pString), frame, false); }
+    bool GotoAndPlay(const char * frame) { return pObjectInterface->GotoAndPlay(const_cast<char *>(mValue.pString), frame, false); }
+    bool GotoAndStop(unsigned int frame) { return pObjectInterface->GotoAndPlay(const_cast<char *>(mValue.pString), frame, true); }
+    bool GotoAndStop(const char * frame) { return pObjectInterface->GotoAndPlay(const_cast<char *>(mValue.pString), frame, true); }
     Scaleform::GFx::Movie * GetMovie() const;
 protected:
     bool IsManagedValue() const;
     void ChangeType(Scaleform::GFx::Value::ValueType type);
-    void AcquireManagedValue(const Scaleform::GFx::Value & src);
-    void ReleaseManagedValue();
+    void AcquireManagedValue(const Scaleform::GFx::Value & src) {
+        Scaleform::GFx::Value::ObjectInterface * pObjectInterface2 = src.pObjectInterface;
+        pObjectInterface = pObjectInterface2;
+        pObjectInterface2->ObjectAddRef(this, const_cast<char *>(mValue.pString));
+    }
+    void ReleaseManagedValue() {
+        pObjectInterface->ObjectRelease(this, const_cast<char *>(mValue.pString));
+        pObjectInterface = 0;
+    }
     Scaleform::GFx::Value::ObjectInterface * pObjectInterface;  // 0x0
     Scaleform::GFx::Value::ValueType Type;  // 0x8
     Scaleform::GFx::Value::ValueUnion mValue;  // 0x10
@@ -444,7 +495,7 @@ public:
         void * pUserData;  // 0x30
     };
     virtual void Call(const Scaleform::GFx::FunctionHandler::Params &) = 0;
-    virtual ~FunctionHandler();
+    virtual ~FunctionHandler() {}
 };
 
 class VirtualKeyboardInterface : public Scaleform::GFx::State {

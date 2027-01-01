@@ -10,7 +10,7 @@ class CachedValues;
 
 class CachedValueData {
 public:
-    CachedValueData();
+    CachedValueData() : fValue(0.0f), bDirty(true) {}
     float QValue() const { return fValue; }
     void SetValue(float afValue) { fValue = afValue; }
     bool IsDirty() const { return bDirty; }
@@ -49,8 +49,13 @@ public:
         BCV_OWNER_IS_UNDEAD,
         BCV_OWNER_IS_IN_COMBATANT_FACTION,
     };
-    void SetBooleanValue(CachedValues::BooleanValue aeBoolean, bool abValue);
-    bool QBooleanValue(CachedValues::BooleanValue aeBoolean) const;
+    void SetBooleanValue(CachedValues::BooleanValue aeBoolean, bool abValue) {
+        if (abValue)
+            uiBooleanValues |= 1 << aeBoolean;
+        else
+            uiBooleanValues &= ~(1 << aeBoolean);
+    }
+    bool QBooleanValue(CachedValues::BooleanValue aeBoolean) const { return (uiBooleanValues & (1 << aeBoolean)) != 0; }
     CachedValues();
     ~CachedValues();
     void Copy(CachedValues * apSource);
@@ -59,7 +64,7 @@ public:
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
     void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
     void SetUpToDate(CachedValues::Flags aiFlag) { iFlags |= aiFlag; }
-    void SetDirty(CachedValues::Flags aiFlag);
+    void SetDirty(CachedValues::Flags aiFlag) { iFlags &= ~aiFlag; }
     bool IsDirty(CachedValues::Flags aiFlag) const { return (iFlags & aiFlag) == 0; }
     bool IsActorValueDirty(const ActorValueInfo & arInfo) const;
     void SetActorValueDirty(const ActorValueInfo & arInfo);
@@ -72,7 +77,12 @@ public:
     float GetCachedPermanentActorValue(const ActorValueInfo & arInfo);
     void SetCachedPermanentActorValue(const ActorValueInfo & arInfo, float afValue);
     void ClearCachedActorValues();
-    void SetFlag(CachedValues::Flags aiFlag, bool abSet);
+    void SetFlag(CachedValues::Flags aiFlag, bool abSet) {
+        if (abSet)
+            iFlags |= aiFlag;
+        else
+            iFlags &= ~aiFlag;
+    }
     bool IsFlagSet(CachedValues::Flags) const;
     float fCachedRadius;  // 0x0
     float fCachedWidth;  // 0x4

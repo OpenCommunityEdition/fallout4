@@ -22,7 +22,11 @@ public:
     ~NiCloningProcess() {}
     const NiPoint3 &QScale() const;
     float QScaleU() { return Scale.x; }
-    void SetScale(float afScale);
+    void SetScale(float afScale) {
+        Scale.z = afScale;
+        Scale.y = afScale;
+        Scale.x = afScale;
+    }
     void SetScale(NiPoint3 &afScale);
     bool QFull();
     BSTHashMap<NiObject *, NiObject *, TableType> m_kCloneMap;

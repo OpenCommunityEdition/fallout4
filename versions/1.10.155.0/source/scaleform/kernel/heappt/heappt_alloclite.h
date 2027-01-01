@@ -74,7 +74,7 @@ public:
     void Extend(Scaleform::HeapPT::TreeSeg *, unsigned __int64);
     bool TrimAt(Scaleform::HeapPT::TreeSeg *, unsigned char *);
     unsigned __int64 GetMinSize() const { return MinSize; }
-    unsigned __int64 GetFreeBytes() const;
+    unsigned __int64 GetFreeBytes() const { return FreeBlocks << MinShift; }
     void VisitMem(Scaleform::Heap::MemVisitor *, Scaleform::Heap::MemVisitor::Category) const;
     void VisitUnused(Scaleform::Heap::SegVisitor *, unsigned int) const;
 private:

@@ -80,7 +80,7 @@ public:
     void SetImpactDataSet(BGSImpactDataSet *);
     void SetSpell(MagicItem *);
     void SetSound(BGSSoundDescriptorForm *);
-    bool IsFlagSet(BGSHazard::BGSHazardFlags aeFlag);
+    bool IsFlagSet(BGSHazard::BGSHazardFlags aeFlag) { return (GetData()->uiFlags & aeFlag) != 0; }
     void SetFlag(BGSHazard::BGSHazardFlags aeFlag, bool abValue);
     BGSTextureSet *GetDecalTextureSet(unsigned int aehkMatType);
     BGSImpactData *GetImpactData(unsigned int aehkMatType);

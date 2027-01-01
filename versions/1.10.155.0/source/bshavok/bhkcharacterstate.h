@@ -9,7 +9,7 @@ struct hknpCharacterOutput;
 class bhkCharacterState : public hknpCharacterState {
 public:
     virtual void Update(bhkCharacterController &) = 0;
-    bhkCharacterState();
+    bhkCharacterState() {}
     virtual void update(hknpCharacterContext &, const hknpCharacterInput &, hknpCharacterOutput &);
     virtual void change(hknpCharacterContext &, const hknpCharacterInput &, hknpCharacterOutput &);
 };

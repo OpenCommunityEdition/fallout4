@@ -15,7 +15,7 @@ namespace PNG {
 
 class Input : public Scaleform::NewOverrideBase<2> {
 public:
-    virtual ~Input();
+    virtual ~Input() {}
     virtual int ReadData(void **) = 0;
     virtual int ReadScanline(unsigned char *) = 0;
     virtual bool Decode(Scaleform::Render::ImageFormat, Scaleform::Render::ImageData *, void (*)(unsigned char *, const unsigned char *, unsigned __int64, Scaleform::Render::Palette *, void *), void *) = 0;

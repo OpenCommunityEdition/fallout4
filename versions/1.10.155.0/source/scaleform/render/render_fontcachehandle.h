@@ -19,7 +19,7 @@ public:
         Font_List_Count,
     };
     FontCacheHandleManager(Scaleform::MemoryHeap *, Scaleform::Render::GlyphCache *);
-    virtual ~FontCacheHandleManager();
+    virtual ~FontCacheHandleManager() { DestroyAllFonts(); }
     void ProcessKillList();
     void DestroyAllFonts();
     Scaleform::Render::FontCacheHandle * RegisterFont(Scaleform::Render::Font *);

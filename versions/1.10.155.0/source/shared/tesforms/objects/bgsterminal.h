@@ -68,8 +68,16 @@ public:
         BGSTerminal *GetSubMenu() const { return (ucFlags & 0x4) ? unSelectionResult.pSubMenu : 0; }
         const char *GetDisplayText() const;
         BGSLocalizedString *GetDisplayText_BGSLS() const;
-        TESTexture *GetDisplayImage() const;
-        BGSNote *GetHolotape() const;
+        TESTexture *GetDisplayImage() const {
+            if ((ucFlags & 0x10) != 0)
+                return reinterpret_cast<TESTexture *>(unSelectionResult.pSubMenu);
+            return 0;
+        }
+        BGSNote *GetHolotape() const {
+            if ((ucFlags & 0x20) != 0)
+                return reinterpret_cast<BGSNote *>(unSelectionResult.pSubMenu);
+            return 0;
+        }
         BGSTerminal::MenuItem::Flag GetResultType(bool abSilent) const;
         void ClearExistingResult();
         void SetDisplayResult(BGSNote *apTerminal);

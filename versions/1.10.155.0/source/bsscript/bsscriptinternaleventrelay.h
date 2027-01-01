@@ -69,7 +69,7 @@ public:
 private:
     EventRelay(const EventRelay &);
 public:
-    EventRelay() {  }
+    EventRelay() {}
     void AddRelay(const BSFixedString &asEventName, const BSTSmartPointer<Object> &apDestObj);
     void RemoveRelay(const BSFixedString &asEventName, const BSTSmartPointer<Object> &apDestObj);
     void RemoveAllRelays(const BSTSmartPointer<Object> &apDestObj);

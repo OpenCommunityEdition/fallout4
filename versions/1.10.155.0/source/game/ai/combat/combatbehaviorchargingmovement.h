@@ -8,6 +8,7 @@
 #include "game/ai/combat/combatbehaviorcontext.h"
 #include "game/ai/combat/combatbehaviorflowcontrol.h"
 #include "game/ai/combat/combatbehaviormisc.h"
+#include "game/ai/combat/combatevents.h"
 #include "game/ai/combat/combatpath.h"
 #include "game/ai/combat/combattargetmap.h"
 #include "game/ai/combat/combattargetselector.h"
@@ -142,7 +143,8 @@ protected:
 
 class CombatBehaviorWithdraw : public CombatBehaviorContextAction<CombatBehaviorContextChargingMovement>, public CombatBehaviorEventSink<CombatBehaviorWithdraw, const CombatNonSupportContactEvent> {
 public:
-    CombatBehaviorWithdraw(CombatPath::SPEED aeSpeed, CombatPath::SPEED aeGoalSpeed, bool abRelentMode);
+    CombatBehaviorWithdraw(CombatPath::SPEED aeSpeed, CombatPath::SPEED aeGoalSpeed, bool abRelentMode = false)
+        : eSpeed(aeSpeed), eGoalSpeed(aeGoalSpeed), bRelentMode(abRelentMode) {}
     CombatBehaviorWithdraw() : eSpeed(CombatPath::SPEED_RUN), eGoalSpeed(CombatPath::SPEED_RUN), bRelentMode(false) {}
     void Enter();
     void Update();

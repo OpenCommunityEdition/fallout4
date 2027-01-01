@@ -33,7 +33,7 @@ public:
     Scaleform::LogMessageId & operator=(Scaleform::LogMessageId &);
     Scaleform::LogMessageId & operator=(int);
     operator int() const;
-    Scaleform::LogMessageType GetMessageType() const;
+    Scaleform::LogMessageType GetMessageType() const { return static_cast<Scaleform::LogMessageType>(Id & 0xF0000); }
     Scaleform::LogChannel GetChannel() const;
 private:
     int Id;  // 0x0

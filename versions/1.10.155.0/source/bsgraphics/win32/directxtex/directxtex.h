@@ -67,8 +67,8 @@ struct Image {
 class ScratchImage {
     ScratchImage(const DirectX::ScratchImage &);
 public:
-    ScratchImage();
-    ~ScratchImage();
+    ScratchImage() : _nimages(0), _size(0), _image(0), _memory(0) {}
+    ~ScratchImage() { Release(); }
     long Initialize(const DirectX::TexMetadata & mdata);
     long Initialize1D(DXGI_FORMAT fmt, unsigned __int64 length, unsigned __int64 arraySize, unsigned __int64 mipLevels);
     long Initialize2D(DXGI_FORMAT fmt, unsigned __int64 width, unsigned __int64 height, unsigned __int64 arraySize, unsigned __int64 mipLevels);
@@ -81,7 +81,7 @@ public:
     void Release();
     const DirectX::TexMetadata & GetMetadata() const { return _metadata; }
     const DirectX::Image * GetImage(unsigned __int64 mip, unsigned __int64 item, unsigned __int64 slice) const;
-    const DirectX::Image * GetImages() const;
+    const DirectX::Image * GetImages() const { return _image; }
     unsigned __int64 GetImageCount() const { return _nimages; }
     unsigned char * GetPixels() const { return _memory; }
     unsigned __int64 GetPixelsSize() const { return _size; }
@@ -97,8 +97,8 @@ private:
 class Blob {
     Blob(const DirectX::Blob &);
 public:
-    Blob();
-    ~Blob();
+    Blob() : _buffer(0), _size(0) {}
+    ~Blob() { Release(); }
     long Initialize(unsigned __int64 size);
     void Release();
     void * GetBufferPointer() const { return _buffer; }
@@ -143,7 +143,7 @@ enum TEX_COMPRESS_FLAGS {
 };
 
 struct Rect {
-    Rect(unsigned __int64 _x, unsigned __int64 _y, unsigned __int64 _w, unsigned __int64 _h);
+    Rect(unsigned __int64 _x, unsigned __int64 _y, unsigned __int64 _w, unsigned __int64 _h) : x(_x), y(_y), w(_w), h(_h) {}
     Rect();
     unsigned __int64 x;  // 0x0
     unsigned __int64 y;  // 0x8

@@ -33,13 +33,13 @@ public:
     void CopyTo(BSPathingLOSGridMap & arCopy) const;
     bool SetLOSMapFromSeenTriangles(BSTSmartPointer<BSPathingLOSMap, BSTSmartPointerIntrusiveRefCount> & aspLOSMap);
     bool SetSeenTrianglesFromLOSMap(BSTSmartPointer<BSPathingLOSMap, BSTSmartPointerIntrusiveRefCount> & aspLOSMap);
-    float GetSeenPercent() const;
-    void SetSightRadius(float afSightRadius);
-    bool IsValid();
+    float GetSeenPercent() const { return fPercentSeen; }
+    void SetSightRadius(float afSightRadius) { fSightRadius = afSightRadius; }
+    bool IsValid() { return 0.0f < fRadius; }
     const BSPathingLocation & GetCenter() const;
     NiPoint3 GetCenterPoint() const;
-    float GetRadius() const;
-    float GetSightRadius() const;
+    float GetRadius() const { return fRadius; }
+    float GetSightRadius() const { return fSightRadius; }
     bool IsLocationSeen(const BSPathingLocation & arLocation) const;
     bool SetLocationSeen(const BSPathingLocation & arLocation, bool abSeen);
     void IncRef();
@@ -61,8 +61,11 @@ public:
     virtual void Read(BSPathingStreamRead & aStream);
     virtual void Write(BSPathingStreamWrite & aStream) const;
     BSPathingLOSGrid(BSNavmeshInfo * aspNavMesh);
-    BSPathingLOSGrid(const BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> & aspNavMesh);
-    BSPathingLOSGrid();
+    BSPathingLOSGrid(const BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> & aspNavMesh) :
+        pNavMeshInfo(0) {
+        Setup(aspNavMesh);
+    }
+    BSPathingLOSGrid() : pNavMeshInfo(0) {}
     void Setup(const BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> & apNavMeshInfo);
     void Setup(BSNavmeshInfo * apNavMeshInfo);
     void CopyTo(BSPathingLOSGrid & arCopy) const;
@@ -78,7 +81,7 @@ private:
 
 class BSPathingLOSGridCell {
 public:
-    virtual ~BSPathingLOSGridCell();
+    virtual ~BSPathingLOSGridCell() {}
     virtual void Read(BSPathingStreamRead & aStream);
     virtual void Write(BSPathingStreamWrite & aStream) const;
     BSPathingLOSGridCell(BSNavmeshInfo * apNavMeshInfo, unsigned int aiGridIndex);

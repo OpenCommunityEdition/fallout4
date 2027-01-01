@@ -38,7 +38,7 @@ public:
     typedef void (*FINISHACCUMULATINGFUNC)(BSShaderAccumulator *);
     virtual void FinishAccumulatingPreResolveDepth();
     virtual void FinishAccumulatingPostResolveDepth();
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     BSShaderAccumulator(BATCHRENDERER_CREATION_MODE aeBatchRendererCreationType);
     virtual ~BSShaderAccumulator();
     virtual void StartAccumulating(const NiCamera * apCamera);
@@ -68,34 +68,37 @@ public:
     static void FinishAccumulating_VatsMaskDebug(BSShaderAccumulator * apAccumulator);
     static void FinishAccumulating_VatsQuery(BSShaderAccumulator * apAccumulator);
     static void FinishAccumulating_OcclusionMap(BSShaderAccumulator * apAccumulator);
-    void Set1stPerson(bool ab1stPerson);
-    bool Q1stPerson() const;
-    void SetRenderDecals(bool abRenderDecals);
-    bool QRenderDecals() const;
-    void SetZPrePass(bool abZPrePass);
-    bool QZPrePass() const;
+    void Set1stPerson(bool ab1stPerson) { b1stPerson = ab1stPerson; }
+    bool Q1stPerson() const { return b1stPerson; }
+    void SetRenderDecals(bool abRenderDecals) { bRenderDecals = abRenderDecals; }
+    bool QRenderDecals() const { return bRenderDecals; }
+    void SetZPrePass(bool abZPrePass) { bZPrePass = abZPrePass; }
+    bool QZPrePass() const { return bZPrePass; }
     void ClearDebugStats();
     void ClearRenderPasses();
     unsigned int GetRefractivePassCount();
     bool RenderNormals(NiCamera * ap1stPersonCamera, float af1stPersonNear, float af1stPersonFar, float afNear, float afFar);
     void ClearGroupPasses(int aeGroup, bool abFreePasses);
-    static void ToggleRefractionDebugTexture();
+    static void ToggleRefractionDebugTexture() { bShowRefractionDebugTexture = !bShowRefractionDebugTexture; }
     virtual void StartGroupingAlphas(const NiBound & aBound, bool abZPrePass);
     virtual void StopGroupingAlphas();
     bool IsGroupingAlphas();
     bool IsAlphaGroupZPrePass();
     void DoSunOcclusionQueury(BSGeometry * apSunGeometry, unsigned int aiTestNumber, NiCamera * apCamera);
     void ResetSunOcclusion();
-    float GetStoredSunOcclustionPercent();
+    float GetStoredSunOcclustionPercent() { return fPercentSunOccludedStored; }
     unsigned int GetSunOcclusionPixelCount();
     void ClearSunQueries();
     void ClearBloodSplatter();
     void ClearEffectPasses();
-    static void SetRunBoundingSphereTests(bool abEnable, bool abReset);
-    static void SetDisplayBoundingSpheres(bool abShow);
-    ShadowSceneNode * GetShadowSceneNode() const;
-    void SetShadowSceneNode(ShadowSceneNode * apShadowSceneNode);
-    const NiCamera * GetCamera() const;
+    static void SetRunBoundingSphereTests(bool abEnable, bool abReset) {
+        bRunBoundingSphereOcclusion = abEnable;
+        bResetBoundingSphereOcclusion = abReset;
+    }
+    static void SetDisplayBoundingSpheres(bool abShow) { bShowBoundingSpheres = abShow; }
+    ShadowSceneNode * GetShadowSceneNode() const { return pActiveShadowSceneNode; }
+    void SetShadowSceneNode(ShadowSceneNode * apShadowSceneNode) { pActiveShadowSceneNode = apShadowSceneNode; }
+    const NiCamera * GetCamera() const { return m_pkCamera; }
     void RenderAllBatches();
     void RenderBatches(int aiShader, bool abAlphaPass, int aeGroup);
     void RenderBatchesInOrder(int aiShader, bool abAlphaPass);
@@ -104,22 +107,37 @@ public:
     void SortAlphaPasses();
     bool QPassesWithinRange(int aiShader, unsigned int auiStartRange, unsigned int auiEndRange);
     bool GetPassesInGroup(int aiGroup);
-    BSShaderManager::etRenderMode GetRenderMode();
-    void SetRenderMode(BSShaderManager::etRenderMode aeRenderMode);
+    BSShaderManager::etRenderMode GetRenderMode() { return eRenderMode; }
+    void SetRenderMode(BSShaderManager::etRenderMode aeRenderMode) { eRenderMode = aeRenderMode; }
     void SetShadowLight(BSLight * apLight);
     BSLight * GetShadowLight();
-    NiColorA QSilhouetteColor();
-    void SetSilhouetteColor(const NiColorA & aColor);
-    static void SetSimpleWaterMode(bool abEnable);
-    static bool QSimpleWaterMode();
-    BSBatchRenderer * QBatchRenderer();
-    unsigned int QDepthPassIndex() const;
-    void SetDepthPassIndex(unsigned int auiIndex);
-    void GetDebugStats(unsigned int & auiGeom, unsigned int & auiTri, unsigned int & auiPass, unsigned int & auiPassTri, unsigned int & auiMemory);
+    NiColorA QSilhouetteColor() { return kSilhouetteColor; }
+    void SetSilhouetteColor(const NiColorA & aColor) {
+        kSilhouetteColor.r = aColor.r;
+        kSilhouetteColor.g = aColor.g;
+        kSilhouetteColor.b = aColor.b;
+        kSilhouetteColor.a = aColor.a;
+    }
+    static void SetSimpleWaterMode(bool abEnable) { bSimpleWaterMode = abEnable; }
+    static bool QSimpleWaterMode() { return bSimpleWaterMode; }
+    BSBatchRenderer * QBatchRenderer() { return &BatchRenderer; }
+    unsigned int QDepthPassIndex() const { return uiDepthPassIndex; }
+    void SetDepthPassIndex(unsigned int auiIndex) { uiDepthPassIndex = auiIndex; }
+    void GetDebugStats(unsigned int & auiGeom, unsigned int & auiTri, unsigned int & auiPass, unsigned int & auiPassTri, unsigned int & auiMemory) {
+        auiGeom = 0;
+        auiTri = 0;
+        auiPass = 0;
+        auiPassTri = 0;
+        auiMemory = 0;
+    }
     void GetGroupDebugStats(unsigned int & auiSkinnedTri, unsigned int & auiTreeTri, unsigned int & auiBlendedTri, unsigned int & auiDistantLODTri);
     void GetFadeNodeDebugStats(const BSFadeNode *, unsigned int &, unsigned int &);
-    void SetEyePosition(const NiPoint3 & aPosition);
-    const NiPoint3A & QEyePosition() const;
+    void SetEyePosition(const NiPoint3 & aPosition) {
+        kEyePosition.x = aPosition.x;
+        kEyePosition.y = aPosition.y;
+        kEyePosition.z = aPosition.z;
+    }
+    const NiPoint3A & QEyePosition() const { return kEyePosition; }
 protected:
     void EvaluateSunOcclusionResults(unsigned int aiTestNumber);
 public:

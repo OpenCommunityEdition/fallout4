@@ -93,7 +93,7 @@ public:
     void SetConfidence(unsigned char acConfidence, bool abAddChange);
     unsigned char GetEnergy() const;
     void SetEnergy(unsigned char acEnergy, bool abAddChange);
-    unsigned char QMorality() const;
+    unsigned char QMorality() const { return AIData.cMorality; }
     void SetMorality(unsigned char acMorality, bool abAddChange);
     void SetAIData(AIDATA *pAIData);
     bool HasAnAggroRadius() const;

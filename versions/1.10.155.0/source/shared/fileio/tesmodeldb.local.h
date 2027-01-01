@@ -10,13 +10,13 @@ namespace TESModelDB {
 namespace {
 
 class NameContext : public BSResource::NameContext {
-    NameContext(const TESModelDB::NameContext &);
+    NameContext(const NameContext &);
     NameContext();
 public:
     NameContext(const char *);
     ~NameContext();
 private:
-    TESModelDB::NameContext &operator=(const TESModelDB::NameContext &);
+    NameContext &operator=(const NameContext &);
 };
 
 class TESProcessor : public BSModelDB::BSModelProcessor {

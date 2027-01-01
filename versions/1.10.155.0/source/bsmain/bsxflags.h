@@ -29,7 +29,7 @@ public:
         CONVEYOR = 0x4000,
         SEARCHED_CONVEYOR = 0x8000,
     };
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual NiObject *CreateClone(NiCloningProcess &);
     void CopyMembers(BSXFlags *pDest, NiCloningProcess &arCloneData);
     virtual void LoadBinary(NiStream &arStream);
@@ -42,11 +42,16 @@ public:
     BSXFlags();
     virtual ~BSXFlags();
     static unsigned int GetFlags(NiObjectNET *apObject, unsigned int aiFlags);
-    unsigned int GetFlags(unsigned int aFlags) const;
-    void SetFlags(unsigned int aiFlags, bool abTF);
-    void ClearFlags(unsigned int aiFlags);
-    bool QFlags(unsigned int aFlags) const;
-    bool QAnimated() const;
+    unsigned int GetFlags(unsigned int aFlags) const { return m_iValue & aFlags; }
+    void SetFlags(unsigned int aiFlags, bool abTF) {
+        if (abTF)
+            m_iValue |= aiFlags;
+        else
+            m_iValue &= ~aiFlags;
+    }
+    void ClearFlags(unsigned int aiFlags) { m_iValue &= ~aiFlags; }
+    bool QFlags(unsigned int aFlags) const { return (m_iValue & aFlags) != 0; }
+    bool QAnimated() const { return (m_iValue & ANIMATED) != 0; }
     bool QNeedsTransformUpdates() const;
     bool QMagicShaderParticles() const;
     bool QHavok() const;
@@ -62,9 +67,9 @@ public:
     bool QSearchedBreakable() const;
     bool QConveyor() const;
     bool QSearchedConveyor() const;
-    static const BSFixedString &Tag();
+    static const BSFixedString &Tag() { return TagS; }
     static BSXFlags *Find(NiObjectNET *apObject);
-    virtual bool KeepForExport() const;
+    virtual bool KeepForExport() const { return true; }
 protected:
     void Init();
 public:

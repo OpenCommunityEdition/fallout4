@@ -4,7 +4,14 @@
 struct BSPathingSplineKey;
 
 struct BSPathingSplineKey {
-    BSPathingSplineKey(const NiPoint3 & aLocation, const NiPoint3 & aTangent);
+    BSPathingSplineKey(const NiPoint3 & aLocation, const NiPoint3 & aTangent) {
+        Location.x = aLocation.x;
+        Location.y = aLocation.y;
+        Location.z = aLocation.z;
+        Tangent.x = aTangent.x;
+        Tangent.y = aTangent.y;
+        Tangent.z = aTangent.z;
+    }
     BSPathingSplineKey(const BSPathingSplineKey &);
     BSPathingSplineKey();
     BSPathingSplineKey & operator=(const BSPathingSplineKey &);
@@ -24,9 +31,11 @@ public:
         const NiPoint3 & rPoint;  // 0x0
     };
     BSPathingSpline();
-    ~BSPathingSpline();
+    ~BSPathingSpline() {}
     void SetKeys(const NiPoint3 & arLocation1, const NiPoint3 & arTangent1, const NiPoint3 & arLocation2, const NiPoint3 & arTangent2, bool ab3DSpace);
-    void SetKeys(const BSPathingSplineKey & arKey1, const BSPathingSplineKey & arKey2, bool ab3DSpace);
+    void SetKeys(const BSPathingSplineKey & arKey1, const BSPathingSplineKey & arKey2, bool ab3DSpace) {
+        SetKeys(arKey1.Location, arKey1.Tangent, arKey2.Location, arKey2.Tangent, ab3DSpace);
+    }
     void Interpolate(float afParameter, NiPoint3 & arOutPoint);
     bool FindPointOnSpline(float afStartParameter, float afDistance, bool abForward, float & arfReturnParameter, NiPoint3 & arReturnPoint, float afEpsilon);
     void FindTangentOnSpline(float afParameter, NiPoint3 & arReturnTangent) const;

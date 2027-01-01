@@ -39,25 +39,39 @@ public:
     typedef BSTArray<BSPackedCombinedGeomDataExtra::GeomData, BSTAlignedHeapArrayAllocator<16>::Allocator> GeomDataArrayType;
     typedef BSTHashMap<BSStaticTriShapeDB::CpuBuffer *, unsigned int, BSTDefaultScatterTable> DataMapType;
     typedef BSTHashMap<BSGraphics::TriShape *, unsigned int, BSTDefaultScatterTable> SrcDataMapType;
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual void LoadBinary(NiStream & arStream);
     virtual void LinkObject(NiStream & arStream);
     virtual bool RegisterStreamables(NiStream & arStream);
     virtual void SaveBinary(NiStream & arStream);
     virtual bool IsEqual(NiObject * apObject);
     static NiObject * CreateObject();
-    BSPackedCombinedGeomDataExtra();
+    BSPackedCombinedGeomDataExtra() :
+        NiExtraData(TagS),
+        uiVertexDesc(0),
+        uiTotalVerts(0),
+        uiTotalPrims(0),
+        bOwnShapeData(true) {
+        fExtraLeafAnimDatas[0] = 0.0f;
+        fExtraLeafAnimDatas[1] = 0.0f;
+    }
     virtual ~BSPackedCombinedGeomDataExtra();
-    virtual bool KeepForExport() const;
+    virtual bool KeepForExport() const { return true; }
     void BuildTriShapeData(BSTriShape & arShape, BSFadeNode * apFadeNode) const;
     void BuildMergeInstancedTriShapeData(BSMergeInstancedTriShape & arShape, BSFadeNode * apFadeNode) const;
     void AddShape(BSTriShape * apShape);
-    void SetVertexDesc(unsigned __int64 auiDesc);
+    void SetVertexDesc(unsigned __int64 auiDesc) { uiVertexDesc = auiDesc; }
     unsigned __int64 QVertexDesc() const;
-    void SetLeafAnimParams(float afRefAmplitude, float afFrequency);
-    void QLeafAnimParams(float & arfRefAmplitude, float & arfFrequency) const;
+    void SetLeafAnimParams(float afRefAmplitude, float afFrequency) {
+        fExtraLeafAnimDatas[0] = afRefAmplitude;
+        fExtraLeafAnimDatas[1] = afFrequency;
+    }
+    void QLeafAnimParams(float & arfRefAmplitude, float & arfFrequency) const {
+        arfRefAmplitude = fExtraLeafAnimDatas[0];
+        arfFrequency = fExtraLeafAnimDatas[1];
+    }
     bool ShouldUseMergeInstancing() const;
-    static const BSFixedString & Tag();
+    static const BSFixedString & Tag() { return TagS; }
     const BSTArray<BSPackedCombinedGeomDataExtra::ShapeData, BSTArrayHeapAllocator> & QShapeDataA() const;
     unsigned int QShapeCount() const;
 protected:
@@ -96,7 +110,7 @@ private:
 
 class BSPackedCombinedSharedGeomDataExtra : public BSPackedCombinedGeomDataExtra {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual void LoadBinary(NiStream & arStream);
     virtual void LinkObject(NiStream & arStream);
     virtual bool RegisterStreamables(NiStream & arStream);

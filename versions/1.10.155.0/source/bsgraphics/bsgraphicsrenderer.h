@@ -275,6 +275,7 @@ public:
     BSGraphics::ConstantGroup * GetShaderConstantGroup(BSGraphics::HullShader * apShader, BSGraphics::ConstantGroupLevel aeLevel);
     BSGraphics::ConstantGroup * GetShaderConstantGroup(BSGraphics::VertexShader * apShader, BSGraphics::ConstantGroupLevel aeLevel);
     BSGraphics::ConstantGroup * GetCustomShaderConstantGroup(unsigned int auiNumRegisters, float ** apfData);
+    template <class T> bool IsShaderConstantUsed(T *apShader, unsigned int auiConstantIndex);
     float * GetShaderConstantPointer(BSGraphics::ComputeShader *, BSGraphics::ConstantGroup *, unsigned int, unsigned int);
     float * GetShaderConstantPointer(BSGraphics::PixelShader *, BSGraphics::ConstantGroup *, unsigned int, unsigned int);
     float * GetShaderConstantPointer(BSGraphics::DomainShader *, BSGraphics::ConstantGroup *, unsigned int, unsigned int);
@@ -437,3 +438,5 @@ private:
 };
 
 }  // namespace BSGraphics
+
+#include "bsgraphics/win32/bsgraphicsrenderer.inl"

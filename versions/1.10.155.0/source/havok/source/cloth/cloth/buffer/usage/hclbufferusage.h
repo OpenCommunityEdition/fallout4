@@ -25,7 +25,7 @@ struct hclBufferUsage {
     hkBool isComponentFullyWritten(hclBufferUsage::Component) const;
     hkBool isComponentReadBeforeWrite(hclBufferUsage::Component) const;
     hkBool isComponentUsed(hclBufferUsage::Component) const;
-    hkBool areTrianglesRead() const;
+    hkBool areTrianglesRead() const { return m_trianglesRead; }
     void clear();
     static const hkInternalClassMember Members[0];
     unsigned char m_perComponentFlags[4];  // 0x0

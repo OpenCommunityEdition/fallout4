@@ -32,7 +32,7 @@ public:
     virtual void Execute() = 0;
     virtual void OnAbandon(bool) {}
     Task(Scaleform::GFx::Task::TaskId);
-    virtual ~Task();
+    virtual ~Task() {}
     Scaleform::GFx::Task::TaskId GetTaskId() const;
     Scaleform::GFx::Task::TaskType GetTaskType() const;
     Scaleform::GFx::Task::TaskState GetTaskState() const;

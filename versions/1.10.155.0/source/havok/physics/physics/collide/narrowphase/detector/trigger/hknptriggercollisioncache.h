@@ -13,7 +13,7 @@ struct hknpTriggerCollisionCache : public hknpCollisionCache {
     };
     typedef unsigned char State;
     static void construct(const hknpWorld &, const hknpBody &, const hknpBody &, hknpCollisionCacheWriter *);
-    unsigned char getState() const;
+    unsigned char getState() const { return m_scratch.m_trigger.m_state; }
     void setState(unsigned char);
 protected:
     hknpTriggerCollisionCache();

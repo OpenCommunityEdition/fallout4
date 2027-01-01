@@ -7,7 +7,7 @@ template <class T, class Allocator> class hkArray;
 
 class hkProcessHandler {
 public:
-    virtual ~hkProcessHandler();
+    virtual ~hkProcessHandler() {}
     virtual hkResult registerProcess(const char *, int) = 0;
     virtual int getProcessId(const char *) = 0;
     virtual const char *getProcessName(int) = 0;

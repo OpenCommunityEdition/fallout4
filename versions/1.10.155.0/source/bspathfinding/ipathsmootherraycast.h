@@ -10,7 +10,7 @@ struct IPathSmootherRayCast {
 private:
     IPathSmootherRayCast(const IPathSmootherRayCast &);
 public:
-    IPathSmootherRayCast();
+    IPathSmootherRayCast() {}
 private:
     const IPathSmootherRayCast & operator=(const IPathSmootherRayCast &);
 };

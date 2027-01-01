@@ -63,7 +63,7 @@ public:
     unsigned short QIDLink() const { return usIDLink; }
     BGSCharacterTint::Template::Entry *QTemplate() const { return pTemplate; }
     void SetTemplate(BGSCharacterTint::Template::Entry *apTemplate) { pTemplate = apTemplate; }
-    void SetValue(float afValue);
+    void SetValue(float afValue) { cTintingValue = static_cast<__int64>(afValue * 100.0f); }
     void SetValue(unsigned char afValue);
     float GetValue() const { return static_cast<float>(cTintingValue) * 0.01f; }
     static BGSCharacterTint::Entry *CreateFromHeader(unsigned int auiHeader);
@@ -156,7 +156,11 @@ public:
     const char *QName() const { return Name.QString(); }
     void SetName(const char *apName) { Name.SetString(apName); }
     BGSCharacterTint::EntrySlot QSlot() const { return eSlot; }
-    BGSCharacterTint::EntryType GetType() const;
+    BGSCharacterTint::EntryType GetType() const {
+        if (eSlot >= BGSCharacterTint::Slot_Palettes_Start)
+            return eSlot >= BGSCharacterTint::Slot_Textures_Start ? BGSCharacterTint::Type_Texture : BGSCharacterTint::Type_Palette;
+        return BGSCharacterTint::Type_Mask;
+    }
     bool QOnOffOnly() const { return (cFlags & 0x1) > 0; }
     void SetOnOffOnly(bool);
     bool QIsChargenDetail() const { return (cFlags & 0x2) > 0; }
@@ -171,7 +175,7 @@ public:
 private:
     Entry(const BGSCharacterTint::Template::Entry &);
 protected:
-    Entry(BGSCharacterTint::EntrySlot aeSlot, unsigned short ausID);
+    Entry(BGSCharacterTint::EntrySlot aeSlot, unsigned short ausID) : eSlot(aeSlot), usUniqueID(ausID), cFlags(0) {}
 private:
     BGSCharacterTint::Template::Entry &operator=(const BGSCharacterTint::Template::Entry &);
 protected:
@@ -264,7 +268,7 @@ private:
 
 class Group {
 public:
-    Group();
+    Group() : ID(0xFFFFFFFF), ChargenIndex(0) {}
     void SetName(const char *apName) { Name.SetString(apName); }
     const char *QName() const { return Name.QString(); }
     void SetID(unsigned int);

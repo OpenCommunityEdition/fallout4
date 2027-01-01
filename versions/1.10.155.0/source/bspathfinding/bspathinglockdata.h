@@ -9,7 +9,7 @@ template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
 class BSPathingLockData : public BSIntrusiveRefCounted {
 public:
-    virtual ~BSPathingLockData();
+    virtual ~BSPathingLockData() {}
     virtual unsigned int GetType() const = 0;
     virtual bool CanTraverse(const BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> &) const = 0;
     virtual bool CanTraverse(const BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> &, float &) const = 0;
@@ -17,5 +17,5 @@ public:
     virtual void Write(BSPathingStreamWrite &) const = 0;
     virtual void Read(BSPathingStreamRead &) = 0;
 protected:
-    BSPathingLockData();
+    BSPathingLockData() {}
 };

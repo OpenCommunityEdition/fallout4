@@ -75,7 +75,9 @@ struct EditorNavMeshBoundsVertex {
 };
 
 struct EditorNavMeshBoundsTriangle {
-    bool HasVert(const EditorNavMeshBoundsVertex * apVert) const;
+    bool HasVert(const EditorNavMeshBoundsVertex * apVert) const {
+        return Vertices[0] == apVert || Vertices[1] == apVert || Vertices[2] == apVert;
+    }
     EditorNavMeshBoundsVertex * Vertices[3];  // 0x0
 };
 

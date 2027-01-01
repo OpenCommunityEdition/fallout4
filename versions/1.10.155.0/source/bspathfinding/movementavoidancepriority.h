@@ -6,18 +6,27 @@ class MovementAvoidancePriority;
 
 class MovementAvoidancePriority {
 public:
-    MovementAvoidancePriority(const MovementAvoidancePriority & arPriority);
-    MovementAvoidancePriority(unsigned int aiPriority, unsigned int aiTieBreaker);
-    MovementAvoidancePriority();
-    ~MovementAvoidancePriority();
-    const MovementAvoidancePriority & operator=(const MovementAvoidancePriority & arPriority);
+    MovementAvoidancePriority(const MovementAvoidancePriority & arPriority) :
+        iPriority(arPriority.iPriority),
+        iTieBreaker(arPriority.iTieBreaker) {
+    }
+    MovementAvoidancePriority(unsigned int aiPriority, unsigned int aiTieBreaker) : iPriority(aiPriority), iTieBreaker(aiTieBreaker) {}
+    MovementAvoidancePriority() : iPriority(0xFFFFFFFF), iTieBreaker(0) {}
+    ~MovementAvoidancePriority() {}
+    const MovementAvoidancePriority & operator=(const MovementAvoidancePriority & arPriority) {
+        iPriority = arPriority.iPriority;
+        iTieBreaker = arPriority.iTieBreaker;
+        return *this;
+    }
     void Set(unsigned int aiPriority, unsigned int aiTieBreaker) {
         iPriority = aiPriority;
         iTieBreaker = aiTieBreaker;
     }
     bool operator==(const MovementAvoidancePriority &) const;
     bool operator!=(const MovementAvoidancePriority &) const;
-    bool operator>(const MovementAvoidancePriority & arPriority) const;
+    bool operator>(const MovementAvoidancePriority & arPriority) const {
+        return iPriority > arPriority.iPriority || (iPriority == arPriority.iPriority && iTieBreaker > arPriority.iTieBreaker);
+    }
     bool operator<(const MovementAvoidancePriority &) const;
     void Write(BSPathingStreamWrite & arStream) const;
     void Read(BSPathingStreamRead & arStream);

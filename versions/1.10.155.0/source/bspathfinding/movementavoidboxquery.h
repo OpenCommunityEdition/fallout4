@@ -7,10 +7,15 @@ class MovementAvoidBoxQuery;
 
 class MovementAvoidBoxQuery {
 public:
-    MovementAvoidBoxQuery(const MovementAvoidBoxQuery & arAvoidBoxQuery);
+    MovementAvoidBoxQuery(const MovementAvoidBoxQuery & arAvoidBoxQuery) :
+        Location(arAvoidBoxQuery.Location),
+        fRadius(arAvoidBoxQuery.fRadius),
+        fHeightOffset(arAvoidBoxQuery.fHeightOffset),
+        fZAngle(arAvoidBoxQuery.fZAngle) {
+    }
     MovementAvoidBoxQuery(const BSPathingLocation &, float, float, float);
     MovementAvoidBoxQuery();
-    ~MovementAvoidBoxQuery();
+    ~MovementAvoidBoxQuery() {}
     const MovementAvoidBoxQuery & operator=(const MovementAvoidBoxQuery &);
     void Write(BSPathingStreamWrite & arStream) const;
     void Read(BSPathingStreamRead & arStream);

@@ -1,9 +1,13 @@
 #pragma once
 #include <string.h>
+#include "bscore/bsassert.h"
 #include "bscore/bstsmallarray.h"
 #include "game/ai/combat/combatdefs.h"
 #include "gamebryo/corelibs/nimain/nimatrix3.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\ai\\combat\\combatmathutilities.h"
 
 class Actor;
 class BGSLoadGameBuffer;
@@ -261,7 +265,9 @@ public:
 class AABB : public ShapeT<AABB> {
 public:
     AABB() : Min(NiPoint3::ZERO), Max(NiPoint3::ZERO) {}
-    AABB(const NiPoint3 &arMin, const NiPoint3 &arMax) : Min(arMin), Max(arMax) {}
+    AABB(const NiPoint3 &arMin, const NiPoint3 &arMax) : Min(arMin), Max(arMax) {
+        BSASSERT(258, Min.x <= Max.x && Min.y <= Max.y && Min.z <= Max.z, "Invalid AABB created");
+    }
 
     const NiPoint3 &QMin() const { return Min; }
     const NiPoint3 &QMax() const { return Max; }

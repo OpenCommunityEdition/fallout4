@@ -129,8 +129,18 @@ public:
     virtual bool IsBoundObject() const { return true; }
     void ApplyMods(BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> &arDest, const BGSMod::Property::Mod *aModA, unsigned int auiCount) const;
     void ApplyMods(BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> &arDest, const BGSObjectInstanceExtra *apExtra) const;
-    static const BGSMod::Property::BridgeI *GetPropertyBridge(unsigned char aucType);
-    const BGSMod::Property::BridgeI *GetPropertyBridge() const;
+    static const BGSMod::Property::BridgeI *GetPropertyBridge(unsigned char aucType) {
+        IFormFactory * pFormFactory = IFormFactory::GetFormFactory(aucType);
+        if (pFormFactory)
+            return pFormFactory->GetPropertyBridge();
+        return 0;
+    }
+    const BGSMod::Property::BridgeI *GetPropertyBridge() const {
+        IFormFactory * pFormFactory = IFormFactory::GetFormFactory(GetFormTypeAsChar());
+        if (pFormFactory)
+            return pFormFactory->GetPropertyBridge();
+        return 0;
+    }
     void SetBoundMinMax(NiAVObject *apData3D);
     void CopyBoundData(TESBoundObject *apCopy);
     bool CalcBoundingBox(NiAVObject *pObject, NiPoint3 *pMin, NiPoint3 *pMax, const NiPoint3 &rPos, const NiMatrix3 &rRot, const float &rfScale);

@@ -7,6 +7,7 @@
 #include "bspathfinding/imovementqueryanimdeltas.h"
 #include "bspathfinding/imovementselectidle.h"
 #include "bspathfinding/movementcontrollerai.h"
+#include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/movement/imovementdirectcontrol.h"
 #include "game/ai/movement/imovementplannerdirectcontrol.h"

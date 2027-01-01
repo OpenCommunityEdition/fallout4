@@ -49,7 +49,7 @@ protected:
     void ClearShadowMapData(unsigned int auiClearIndex);
 public:
     virtual bool GetIsShadowLight() const { return true; }
-    bool UpdateCameras(const NiCamera * apViewCamera);
+    bool UpdateCameras(const NiCamera * apViewCamera) { return UpdateCamerasI(apViewCamera); }
     void AccumulateShadowMap(BSShadowLight::ShadowMapData & aData, BSCullingGroup * apFullCuller);
     void RenderShadowMap(BSShadowLight::ShadowMapData & aData);
     unsigned int QMapCount() const { return uiShadowMapCount; }

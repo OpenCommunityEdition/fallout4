@@ -14,7 +14,7 @@ template <class T> class NiPointer;
 namespace BSStreamer { class ScrapStreamer; }
 
 struct TESObjectSTATData {
-    TESObjectSTATData();
+    TESObjectSTATData() : pMaterialObj(0), fMaterialThresholdAngle(90.0f), fLeafAmplitude(1.0f), fLeafFrequency(1.0f) {}
     void LoadFrom(const BSStreamer::ScrapStreamer &arStreamer);
     void Load(TESFile *);
     BGSMaterialObject *pMaterialObj;

@@ -12,7 +12,7 @@ public:
     static const hkClass &staticClass();
     hkSphere(const hkVector4f &pt, const hkSimdFloat32 &radius);
     hkSphere(const hkVector4f &pt, float radius);
-    hkSphere();
+    hkSphere() {}
     float getRadius() const { return m_pos.m_quad.m128_f32[3]; }
     hkSimdFloat32 getRadiusSimdReal() const;
     void setRadius(const hkSimdFloat32 &newRadius);

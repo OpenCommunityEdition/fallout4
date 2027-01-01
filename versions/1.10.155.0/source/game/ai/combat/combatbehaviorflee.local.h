@@ -16,7 +16,10 @@ public:
     CombatPathingGoalPolicyFlee(const NiPoint3 & arLocation, float afMinDistance);
     CombatPathingGoalPolicyFlee() {}
     bool IsGoal(const CombatNavmeshSearchNode & arNode);
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = GenerateClassType("CombatPathingGoalPolicyFlee");
+        return uiclassType;
+    }
 };
 
 class CombatBehaviorTreeHide : public CombatBehaviorTree {

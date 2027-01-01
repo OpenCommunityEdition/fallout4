@@ -12,11 +12,14 @@ namespace hkcdGsk {
 
 struct Cache {
     typedef unsigned char VertexId;
-    void setDims(int dimA, int dimB, int userData);
+    void setDims(int dimA, int dimB, int userData) { m_dimAb = static_cast<unsigned char>((((dimB << 4) | userData) << 2) | dimA); }
     int getDimA() const { return m_dimAb >> 6; }
     int getDimB() const { return m_dimAb & 3; }
     unsigned char dimBisNot3_orPenetrating();
-    void init();
+    void init() {
+        *reinterpret_cast<unsigned int *>(m_vertexIds) = 0;
+        setDims(1, 1, 0);
+    }
     void pack(int dimA, int dimB, int status, const hkcdVertex *verticesOfAinA, const hkcdVertex *verticesOfBinA);
     const unsigned char *getVertexIdsA() const { return m_vertexIds; }
     const unsigned char *getVertexIdsB() const;
@@ -27,7 +30,9 @@ protected:
 
 struct GetClosestPointInput {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(GetClosestPointInput);
-    GetClosestPointInput();
+    GetClosestPointInput() : m_handlePenetration(1), m_terminationGrowthRate(1.4f) {
+        m_coreCollisionTolerance = hkSimdFloat32::getConstant<HK_QUADREAL_MAX>();
+    }
     hkTransformf m_aTb;
     hkPadSpu<unsigned int> m_handlePenetration;
     hkSimdFloat32 m_coreCollisionTolerance;
@@ -36,7 +41,7 @@ struct GetClosestPointInput {
 
 struct GetClosestPointOutput {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(GetClosestPointOutput);
-    hkSimdFloat32 getDistance();
+    hkSimdFloat32 getDistance() { return m_distance; }
     hkSimdFloat32 m_distance;
     hkVector4f m_normalInA;
     hkVector4f m_pointAinA;

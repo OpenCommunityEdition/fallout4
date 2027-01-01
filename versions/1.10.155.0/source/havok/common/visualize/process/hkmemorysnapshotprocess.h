@@ -12,7 +12,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hkMemorySnapshotProcess);
     static hkProcess *create(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     static void registerProcess();
-    static const char *getName();
+    static const char *getName() { return "* Grab Memory Snapshot"; }
     virtual int getProcessTag() { return m_tag; }
     virtual void step(float);
 protected:

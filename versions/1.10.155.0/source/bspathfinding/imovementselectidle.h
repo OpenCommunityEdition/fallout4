@@ -22,8 +22,8 @@ private:
     virtual void SelectIdleResultIncRef();
     virtual unsigned int SelectIdleResultDecRef();
 public:
-    void IncRef();
-    unsigned int DecRef();
+    void IncRef() { SelectIdleResultIncRef(); }
+    unsigned int DecRef() { return SelectIdleResultDecRef(); }
 };
 
 struct ISelectIdleFilter {
@@ -63,7 +63,7 @@ public:
 private:
     IMovementSelectIdle(const IMovementSelectIdle &);
 public:
-    IMovementSelectIdle();
+    IMovementSelectIdle() {}
     virtual ~IMovementSelectIdle();
     static const BSFixedString & QClassType() { return TypeString; }
     void PlayIdle(const unsigned int aIdleFormIDC, const BSFixedString & arDynamicIdleNameC, const MovementCorrection & arCorrectionC);

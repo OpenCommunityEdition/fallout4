@@ -16,7 +16,7 @@ template <class T> class BSTEventSink;
 template <class T> struct BSTSingletonSDMOpStaticBuffer;
 
 struct BSSysMonFrameCaptured {
-    BSSysMonFrameCaptured(float aTime);
+    BSSysMonFrameCaptured(float aTime) : Time(aTime) {}
     float QFrameTimeMS() const;
 protected:
     float Time;  // 0x0

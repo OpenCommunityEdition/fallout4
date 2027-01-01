@@ -40,7 +40,7 @@ public:
     float GetRadius() const;
     unsigned int GetDiameter() const { return Diameter; }
     int GetStart() const { return Start; }
-    const short * GetWeightArray() const;
+    const short * GetWeightArray() const { return WeightArray.GetDataPtr(); }
     void Normalize();
 private:
     void reallocLut(float);

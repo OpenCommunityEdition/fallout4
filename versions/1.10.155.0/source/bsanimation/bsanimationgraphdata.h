@@ -7,8 +7,30 @@ namespace AnimationGraphData { struct WeightedClipData; }
 namespace AnimationGraphData {
 
 struct WeightedClipData {
-    WeightedClipData(const AnimationGraphData::WeightedClipData & arCopyClip);
-    WeightedClipData(const SubgraphIdentifier & arulIdentifier, const char * apClipGeneratorName, const char * apAnimationFilename, float afPlaybackSpeed, float afWeight, float afMotionWeight, float afTime, bool abMirrored, bool abClipInvalid, bool abDynamicallyLoaded);
+    WeightedClipData(const AnimationGraphData::WeightedClipData & arCopyClip) :
+        ulIdentifier(arCopyClip.ulIdentifier),
+        ClipGeneratorName(arCopyClip.ClipGeneratorName),
+        AnimationFilename(arCopyClip.AnimationFilename),
+        fPlaybackSpeed(arCopyClip.fPlaybackSpeed),
+        fWeight(arCopyClip.fWeight),
+        fMotionWeight(arCopyClip.fMotionWeight),
+        fTime(arCopyClip.fTime),
+        bMirroredAnimation(arCopyClip.bMirroredAnimation),
+        bClipInvalid(arCopyClip.bClipInvalid),
+        bDynamicallyLoaded(arCopyClip.bDynamicallyLoaded) {
+    }
+    WeightedClipData(const SubgraphIdentifier & arulIdentifier, const char * apClipGeneratorName, const char * apAnimationFilename, float afPlaybackSpeed, float afWeight, float afMotionWeight, float afTime, bool abMirrored, bool abClipInvalid, bool abDynamicallyLoaded) :
+        ulIdentifier(arulIdentifier),
+        ClipGeneratorName(apClipGeneratorName),
+        AnimationFilename(apAnimationFilename),
+        fPlaybackSpeed(afPlaybackSpeed),
+        fWeight(afWeight),
+        fMotionWeight(afMotionWeight),
+        fTime(afTime),
+        bMirroredAnimation(abMirrored),
+        bClipInvalid(abClipInvalid),
+        bDynamicallyLoaded(abDynamicallyLoaded) {
+    }
     WeightedClipData();
     AnimationGraphData::WeightedClipData & operator=(const AnimationGraphData::WeightedClipData &);
     SubgraphIdentifier ulIdentifier;  // 0x0

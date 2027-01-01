@@ -17,14 +17,14 @@ public:
         int m_numExpectedReturns;  // 0x14
     };
 private:
-    void scrubRecord(hkbInternal::hks::CallStack::ActivationRecord &);
+    void scrubRecord(hkbInternal::hks::CallStack::ActivationRecord &) {}
     hkbInternal::hks::CallStack::ActivationRecord & pushRecord(hkbInternal::lua_State *);
     void popRecord(hkbInternal::hks::CallStack::ActivationRecord *);
     hkbInternal::HksObject * adjustLuaParams(hkbInternal::lua_State *, hkbInternal::hks::HksClosure *, hkbInternal::HksObject *, hkbInternal::HksObject *);
     void grow(hkbInternal::lua_State *);
     void createArgTable(hkbInternal::lua_State *, hkbInternal::hks::HksClosure *, hkbInternal::HksObject *, hkbInternal::HksObject *);
 public:
-    void checkInvariants(hkbInternal::lua_State *) const;
+    void checkInvariants(hkbInternal::lua_State *) const {}
     void init(hkbInternal::lua_State *, hkbInternal::lua_State *);
     void initApiStack(hkbInternal::lua_State *, hkbInternal::lua_State *);
     void growApiStack(hkbInternal::lua_State *, int);
@@ -32,7 +32,7 @@ public:
     hkbInternal::HksObject * functionReturn(hkbInternal::lua_State *, int, hkbInternal::HksObject *, bool, hkbInternal::hks::HksClosure *&, const hkbInternal::hksInstruction *&);
     hkbInternal::HksObject * functionReturn(hkbInternal::lua_State *, int, hkbInternal::HksObject *, bool);
     void functionTailCall(hkbInternal::lua_State *, hkbInternal::HksObject *, hkbInternal::HksObject *);
-    void saveCurrentPC(const hkbInternal::hksInstruction *);
+    void saveCurrentPC(const hkbInternal::hksInstruction *) {}
     int getLevel() const { return static_cast<int>(m_current - m_records); }
     hkbInternal::hks::CallStack::ActivationRecord * getFirstRecord() const { return m_records; }
 
@@ -54,9 +54,12 @@ public:
     bool isCurrentLua(hkbInternal::lua_State *) const;
     hkbInternal::hks::HksClosure * getCurrentLuaFunction(hkbInternal::lua_State *) const;
     int getCurrentTailCallDepth() const;
-    int getCurrentNumVarArgs() const;
+    int getCurrentNumVarArgs() const { return m_current->m_numVarargs; }
     void beginCHook(const hkbInternal::hksInstruction *);
-    void endCHook();
+    void endCHook() {
+        m_hook_return_addr = 0;
+        m_hook_level = -2;
+    }
 private:
     hkbInternal::hks::CallStack::ActivationRecord * m_records;  // 0x0
     hkbInternal::hks::CallStack::ActivationRecord * m_lastrecord;  // 0x8

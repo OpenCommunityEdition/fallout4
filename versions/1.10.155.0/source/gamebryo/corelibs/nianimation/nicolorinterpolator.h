@@ -39,7 +39,7 @@ public:
     virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, NiColorA &kValue);
     virtual bool IsColorAValueSupported() const;
     NiColorData *GetColorData() const;
-    void SetColorData(NiColorData *pkColorData);
+    void SetColorData(NiColorData *pkColorData) { m_spColorData = pkColorData; }
     void SetPoseValue(NiColorA kPoseValue);
     NiColorKey *GetKeys(unsigned int &uiNumKeys, NiAnimationKey::KeyType &eType, unsigned char &ucSize) const;
     void ReplaceKeys(NiColorKey *, unsigned int, NiAnimationKey::KeyType);

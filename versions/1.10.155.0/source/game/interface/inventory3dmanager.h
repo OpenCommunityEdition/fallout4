@@ -234,7 +234,7 @@ public:
     NewInventoryMenuItemMaterialSwapTextureLoadTask(nsInventory3DManager::NewInventoryMenuItemLoadTask *apParent)
         : BSQueuedResourceCollection(IO_TASK_PRIORITY_MID, apParent, true) {}
 
-    void AddTexture(const char *apTextureName, bool asRGB) { TexturesToLoadA.Add(BSTTuple<BSFixedString, bool>(apTextureName, asRGB)); }
+    void AddTexture(const char *apTextureName, bool asRGB) { TexturesToLoadA.Add(BSTTuple<BSFixedString, bool>(BSFixedString(apTextureName), asRGB)); }
 protected:
     virtual void DoRequestHandles();
 private:

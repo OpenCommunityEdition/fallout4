@@ -130,7 +130,7 @@ public:
     virtual PERK_ENTRY_TYPE GetType() const { return PERK_ENTRY_TYPE_ENTRY_POINT; }
     virtual bool CheckConditionFilters(unsigned int aiNumFilterForms, BGSObjectInstance **apFilterForms, ConditionCheckParams &arConditionParams);
     virtual unsigned char GetFunction() { return Data.cFunction; }
-    virtual void *GetFunctionData();
+    virtual void *GetFunctionData() { return pFunctionData; }
     virtual void ClearData();
     virtual void InitItem(TESForm *apOwner);
     virtual bool Load(TESFile *apFile);
@@ -224,7 +224,7 @@ public:
     bool GetIsTrait() const;
     bool GetIsPlayable() const;
     char GetLevel() const { return Data.cLevel; }
-    bool HasRequirements() const;
+    bool HasRequirements() const { return PerkConditions.GetConditionItems() != 0; }
     bool IsPerkAvailable(TESObjectREFR *apActionRef) const { return PerkConditions.IsTrue(apActionRef, 0); }
     bool IsPerkAttainable(TESObjectREFR *apActionRef) const;
     bool IsPerkHidden() const { return Data.bHidden; }

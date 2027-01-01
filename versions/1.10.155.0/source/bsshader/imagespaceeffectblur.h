@@ -79,7 +79,7 @@ public:
     ImageSpaceEffectFullScreenBlur();
     virtual ~ImageSpaceEffectFullScreenBlur();
     virtual bool IsActive() const;
-    static void SetEnabled(bool abEnabled);
+    static void SetEnabled(bool abEnabled) { bDisable = !abEnabled; }
     virtual void Setup(ImageSpaceManager *, ImageSpaceEffectParam *);
     virtual void Render(BSTriShape * apGeometry, ImageSpaceEffectParam * apParam);
     virtual bool UpdateParams(ImageSpaceEffectParam *);

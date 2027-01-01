@@ -41,7 +41,7 @@ public:
 
 class BSOverdriveParams : public BSIAudioEffectParameters {
 public:
-    BSOverdriveParams();
+    BSOverdriveParams() : fInGain(1.0f), fOutGain(1.0f), fLowThresh(0.25f), fHighThresh(0.75f) {}
     virtual ~BSOverdriveParams();
     static unsigned int GetKeyS();
     virtual unsigned int GetKey() const;
@@ -75,7 +75,7 @@ public:
         FM_NOTCH,
         FILTER_MODE_COUNT,
     };
-    BSStateVariableFilterParams();
+    BSStateVariableFilterParams() : fCenterFreq(1000.0f), fQValue(1.0f), eFilterMode(FM_HIGHPASS) {}
     virtual ~BSStateVariableFilterParams();
     static const char * GetFilterModeName(BSAudioEffects::BSStateVariableFilterParams::FILTER_MODE aeMode);
     static float CalculateMaxCenterFreq(float afSampleRate, float afQValue);

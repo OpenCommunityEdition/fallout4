@@ -80,9 +80,16 @@ struct DBTraits {
     struct ArgsType {
         ArgsType(unsigned int aOffset, unsigned __int64 aVertexDesc, unsigned int aVertexCount, unsigned int aIndexCount, bool abCreateSRV);
         ArgsType(const BSStaticTriShapeDB::DBTraits::ArgsType &arRhs);
-        ArgsType();
-        ~ArgsType();
-        const BSStaticTriShapeDB::DBTraits::ArgsType & operator=(const BSStaticTriShapeDB::DBTraits::ArgsType & arRhs);
+        ArgsType() {}
+        ~ArgsType() {}
+        const BSStaticTriShapeDB::DBTraits::ArgsType & operator=(const BSStaticTriShapeDB::DBTraits::ArgsType & arRhs) {
+            VertexDesc = arRhs.VertexDesc;
+            Offset = arRhs.Offset;
+            VertexCount = arRhs.VertexCount;
+            IndexCount = arRhs.IndexCount;
+            bCreateSRV = arRhs.bCreateSRV;
+            return *this;
+        }
         unsigned __int64 VertexDesc;
         unsigned int Offset;
         unsigned int VertexCount;
@@ -139,7 +146,11 @@ public:
     struct DataList {
         DataList(const BSStaticTriShapeDB::Builder::DataList &aRhs);
         DataList();
-        const BSStaticTriShapeDB::Builder::DataList & operator=(const BSStaticTriShapeDB::Builder::DataList & aRhs);
+        const BSStaticTriShapeDB::Builder::DataList & operator=(const BSStaticTriShapeDB::Builder::DataList & aRhs) {
+            pList = aRhs.pList;
+            Count = aRhs.Count;
+            return *this;
+        }
         bool operator==(const BSStaticTriShapeDB::Builder::DataList &) const;
         BSStaticTriShapeDB::Builder::DataListElem *pList;
         unsigned int Count;
@@ -151,9 +162,12 @@ public:
         const BSStaticTriShapeDB::Builder::BTEntry & operator=(const BSStaticTriShapeDB::Builder::BTEntry & aRhs);
         void Set(const BSSHA1::Value &aKey, const BSStaticTriShapeDB::Builder::DataList &aValue);
         void SetKey(const BSSHA1::Value &);
-        void SetValue(const BSStaticTriShapeDB::Builder::DataList &aValue);
+        void SetValue(const BSStaticTriShapeDB::Builder::DataList &aValue) {
+            Value.pList = aValue.pList;
+            Value.Count = aValue.Count;
+        }
         const BSSHA1::Value &QKey() const;
-        const BSStaticTriShapeDB::Builder::DataList &QValue() const;
+        const BSStaticTriShapeDB::Builder::DataList &QValue() const { return Value; }
         BSSHA1::Value Key;
         BSStaticTriShapeDB::Builder::DataList Value;
     };
@@ -169,7 +183,7 @@ private:
 public:
     bool AddShape(BSStaticTriShapeDB::CpuBuffer *apShape, unsigned int aTotalVertexes, unsigned int aTotalIndexes, BSStaticTriShapeDB::ShapeID &aOutID);
     bool AddShape(BSGraphics::TriShape *apShape, unsigned int aTotalVertexes, unsigned int aTotalIndexes, BSStaticTriShapeDB::ShapeID &aOutID);
-    bool QReadOnly() const;
+    bool QReadOnly() const { return bReadOnly; }
 private:
     BSStaticTriShapeDB::Builder & operator=(const BSStaticTriShapeDB::Builder &);
 protected:

@@ -10,7 +10,7 @@ namespace Render {
 
 struct StrokeVertex {
     StrokeVertex(float, float);
-    StrokeVertex();
+    StrokeVertex() {}
     bool Distance(const Scaleform::Render::StrokeVertex &);
     float x;  // 0x0
     float y;  // 0x4
@@ -31,7 +31,7 @@ public:
     float GetLastY() const;
     void AddVertex(const Scaleform::Render::StrokeVertex &);
     bool ClosePath();
-    unsigned __int64 GetVertexCount() const;
+    unsigned __int64 GetVertexCount() const { return Path.GetSize(); }
     const Scaleform::Render::StrokeVertex & GetVertexPrev(unsigned __int64) const;
     Scaleform::Render::StrokeVertex & GetVertex(unsigned __int64);
     const Scaleform::Render::StrokeVertex & GetVertex(unsigned __int64) const;

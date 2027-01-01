@@ -14,15 +14,15 @@ protected:
     virtual float DoGetDensity() const = 0;
     virtual float DoGetHFReference() const = 0;
 public:
-    int GetRoomLevel() const;
-    int GetRoomHFLevel() const;
-    float GetDecayTime() const;
-    float GetDecayHFRatio() const;
-    int GetReflectionLevel() const;
-    float GetReflectionDelay() const;
-    int GetReverbLevel() const;
-    float GetReverbDelay() const;
-    float GetDiffusion() const;
-    float GetDensity() const;
-    float GetHFReference() const;
+    int GetRoomLevel() const { return DoGetRoomLevel(); }
+    int GetRoomHFLevel() const { return DoGetRoomHFLevel(); }
+    float GetDecayTime() const { return DoGetDecayTime(); }
+    float GetDecayHFRatio() const { return DoGetDecayHFRatio(); }
+    int GetReflectionLevel() const { return DoGetReflectionLevel(); }
+    float GetReflectionDelay() const { return DoGetReflectionDelay(); }
+    int GetReverbLevel() const { return DoGetReverbLevel(); }
+    float GetReverbDelay() const { return DoGetReverbDelay(); }
+    float GetDiffusion() const { return DoGetDiffusion(); }
+    float GetDensity() const { return DoGetDensity(); }
+    float GetHFReference() const { return DoGetHFReference(); }
 };

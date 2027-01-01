@@ -2,6 +2,6 @@
 
 class ImageSpaceEffectParam {
 public:
-    virtual ~ImageSpaceEffectParam();
-    ImageSpaceEffectParam();
+    virtual ~ImageSpaceEffectParam() {}
+    ImageSpaceEffectParam() {}
 };

@@ -28,7 +28,7 @@ public:
     static hkbRagdollInterface * requireRagdollInterface(const hkbRagdollInterface *);
     static hkbRagdollInterface * requireRagdollInterface(const hkbCharacter *);
     static hkbRagdollInterface * requireRagdollInterface(const hkbContext &);
-    static void requireCorrectBufferSize(hkbRagdollInterface *, int);
+    static void requireCorrectBufferSize(hkbRagdollInterface *, int) {}
     static void addCharacterPropertyToRagdollRigidBodies(hkbCharacter *, const unsigned int, int *, int);
     static void addCharacterPropertyToRagdollRigidBodies(hkbPhysicsInterface *, hkbCharacter *, unsigned short, int *, int);
     static void scaleCharacter(hkbCharacterSetup &, hkaRagdollInstance *, hkaSkeleton *, float, float);

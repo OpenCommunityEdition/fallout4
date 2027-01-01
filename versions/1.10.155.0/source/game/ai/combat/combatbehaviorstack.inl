@@ -1,10 +1,15 @@
 #include <new>
 #include <string.h>
+#include "bscore/bsassert.h"
 #include "bscore/bscoremath.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\ai\\combat\\combatbehaviorstack.inl"
 
 inline CombatBehaviorStack::CombatBehaviorStack() : pBuffer(0), uiBufferSize(0), uiSize(0) {}
 
 inline CombatBehaviorStack::~CombatBehaviorStack() {
+    BSASSERT(20, uiSize == 0, "Stack is being deleted with data still in it");
     delete[] pBuffer;
 }
 
@@ -83,6 +88,7 @@ void CombatBehaviorStack::RetrieveData(T &arData) {
 
 template <class T>
 T *CombatBehaviorStack::GetObjectA(unsigned int auiPosition) const {
+    BSASSERT(172, auiPosition + GetObjectSize<T>() <= uiSize, "auiPosition + GetObjectSize< T >() <= uiSize");
     T *pObject = reinterpret_cast<T *>(pBuffer + auiPosition);
     return pObject;
 }

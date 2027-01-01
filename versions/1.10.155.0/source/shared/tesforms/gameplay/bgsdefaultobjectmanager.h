@@ -433,7 +433,9 @@ public:
     void ClearAllData();
     virtual void InitItemImpl();
     TESForm *QDefaultObject(DEFAULT_OBJECT aeObject) { return pObjectArray[aeObject]; }
-    static TESForm *GetDefaultObject(DEFAULT_OBJECT aeObject);
+    static TESForm *GetDefaultObject(DEFAULT_OBJECT aeObject) {
+        return BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().pObjectArray[aeObject];
+    }
     static const DEFAULT_OBJECT_DATA &GetDefaultObjectData(unsigned int auiObject);
 protected:
     static DEFAULT_OBJECT GetDefaultObjectForUniqueID(unsigned int auiUniqueID);

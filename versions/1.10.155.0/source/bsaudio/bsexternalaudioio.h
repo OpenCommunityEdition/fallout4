@@ -17,12 +17,12 @@ struct ExternalLoad : public BSIntrusiveRefCounted {
 
 class ExternalIOInterface {
 public:
-    virtual ~ExternalIOInterface();
+    virtual ~ExternalIOInterface() {}
     virtual BSResource::ErrorCode Request(const BSResource::ID &, BSExternalAudioIO::ExternalLoad *&) const = 0;
 };
 
 struct LipVoiceHeader {
-    bool QValid() const;
+    bool QValid() const { return uiMagic == 0x455A5546 || uiMagic == 0x46555A45; }
     static const unsigned int uiMagicC;
     static const unsigned int uiMagicPreEndianC;
     unsigned int uiMagic;  // 0x0

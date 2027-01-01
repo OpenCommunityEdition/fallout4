@@ -16,7 +16,19 @@ struct MeshCacheParams {
     MeshCacheParams(const Scaleform::Render::MeshCacheParams &, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
     MeshCacheParams(const Scaleform::Render::MeshCacheParams &);
     MeshCacheParams(Scaleform::Render::MeshCacheParams::ConsoleDefaultsType);
-    MeshCacheParams(Scaleform::Render::MeshCacheParams::PCDefaultsType);
+    MeshCacheParams(Scaleform::Render::MeshCacheParams::PCDefaultsType) :
+        MemReserve(0x300000),
+        MemLimit(0x1000000),
+        MemGranularity(0x300000),
+        LRUTailSize(0xA00000),
+        StagingBufferSize(0x200000),
+        VBLockEvictSizeLimit(0x40000),
+        MaxBatchInstances(24),
+        InstancingThreshold(5),
+        NoBatchVerticesSizeThreshold(0x2000),
+        MaxVerticesSizeInBatch(0x4000),
+        MaxIndicesInBatch(0x1800) {
+    }
     unsigned __int64 MemReserve;  // 0x0
     unsigned __int64 MemLimit;  // 0x8
     unsigned __int64 MemGranularity;  // 0x10
@@ -32,7 +44,7 @@ struct MeshCacheParams {
 
 class MeshCacheConfig {
 public:
-    virtual ~MeshCacheConfig();
+    virtual ~MeshCacheConfig() {}
     virtual bool SetParams(const Scaleform::Render::MeshCacheParams &) = 0;
     virtual const Scaleform::Render::MeshCacheParams & GetParams() const = 0;
     virtual void ClearCache() = 0;

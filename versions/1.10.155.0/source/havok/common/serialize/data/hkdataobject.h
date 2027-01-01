@@ -2,19 +2,16 @@
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/common/serialize/data/hkdataobjectdeclarations.h"
+#include "havok/common/serialize/data/hkdataobjectimpl.h"
 #include "havok/common/serialize/typemanager/hktypemanager.h"
 
-class hkBool;
 class hkDataArray;
-class hkDataArrayImpl;
 class hkDataArray_Value;
 class hkDataClass;
-class hkDataClassImpl;
 class hkDataObject;
-class hkDataObjectImpl;
 class hkDataObject_Value;
 class hkDataWorld;
-class hkHalf;
 class hkMatrix3f;
 class hkMatrix4f;
 class hkQsTransformf;
@@ -23,15 +20,9 @@ class hkRotationf;
 class hkTransformf;
 class hkVector4f;
 struct _hkDataObject_MemberHandle;
-struct hkContainerHeapAllocator;
-struct hkContainerTempAllocator;
 struct hkDataClass_MemberInfo;
 struct hkDataObject_Handle;
-struct hkResult;
 struct hkStridedBasicArray;
-template <class ENUM, class STORAGE> class hkEnum;
-template <class T, class Allocator> class hkArray;
-template <class T> class hkArrayBase;
 
 class hkDataObject_Value {
 public:
@@ -68,14 +59,14 @@ public:
     hkTypeManager::Type *getType() const;
     void getMemberInfo(hkDataClass_MemberInfo &) const;
     void setVec(const float *, int);
-    const hkVector4f &asVector4() const;
-    const hkQuaternionf &asQuaternion() const;
-    const hkMatrix3f &asMatrix3() const;
-    const hkRotationf &asRotation() const;
-    const hkQsTransformf &asQsTransform() const;
-    const hkMatrix4f &asMatrix4() const;
-    const hkTransformf &asTransform() const;
-    hkDataObject_Value(hkDataObjectImpl *, const _hkDataObject_MemberHandle *);
+    const hkVector4f &asVector4() const { return reinterpret_cast<const hkVector4f &>(*asVec(4)); }
+    const hkQuaternionf &asQuaternion() const { return reinterpret_cast<const hkQuaternionf &>(*asVec(4)); }
+    const hkMatrix3f &asMatrix3() const { return reinterpret_cast<const hkMatrix3f &>(*asVec(12)); }
+    const hkRotationf &asRotation() const { return reinterpret_cast<const hkRotationf &>(*asVec(12)); }
+    const hkQsTransformf &asQsTransform() const { return reinterpret_cast<const hkQsTransformf &>(*asVec(12)); }
+    const hkMatrix4f &asMatrix4() const { return reinterpret_cast<const hkMatrix4f &>(*asVec(16)); }
+    const hkTransformf &asTransform() const { return reinterpret_cast<const hkTransformf &>(*asVec(16)); }
+    hkDataObject_Value(hkDataObjectImpl *impl, const _hkDataObject_MemberHandle *handle) : m_impl(impl), m_handle(handle) {}
     hkDataObjectImpl *m_impl;
     const _hkDataObject_MemberHandle *m_handle;
 };
@@ -98,8 +89,8 @@ public:
     const hkDataObject_Value operator[](const char *) const;
     hkDataObject_Value operator[](const char *);
     hkDataObject_Handle getHandle() const;
-    const hkDataObjectImpl *getImplementation() const;
-    hkDataObjectImpl *getImplementation();
+    const hkDataObjectImpl *getImplementation() const { return m_impl; }
+    hkDataObjectImpl *getImplementation() { return m_impl; }
     const hkDataClass getClass() const;
     unsigned int isNull() const { return m_impl == 0; }
     int getMemberIterator() const;
@@ -146,15 +137,16 @@ public:
     void clear();
     hkTypeManager::Type *getType() const;
     void setVec(const float *, int);
-    const hkVector4f &asVector4() const;
-    const hkQuaternionf &asQuaternion() const;
-    const hkMatrix3f &asMatrix3() const;
-    const hkRotationf &asRotation() const;
-    const hkQsTransformf &asQsTransform() const;
-    const hkMatrix4f &asMatrix4() const;
-    const hkTransformf &asTransform() const;
+    const hkVector4f &asVector4() const { return reinterpret_cast<const hkVector4f &>(*asVec(4)); }
+    const hkQuaternionf &asQuaternion() const { return reinterpret_cast<const hkQuaternionf &>(*asVec(4)); }
+    const hkMatrix3f &asMatrix3() const { return reinterpret_cast<const hkMatrix3f &>(*asVec(12)); }
+    const hkRotationf &asRotation() const { return reinterpret_cast<const hkRotationf &>(*asVec(12)); }
+    const hkQsTransformf &asQsTransform() const { return reinterpret_cast<const hkQsTransformf &>(*asVec(12)); }
+    const hkMatrix4f &asMatrix4() const { return reinterpret_cast<const hkMatrix4f &>(*asVec(16)); }
+    const hkTransformf &asTransform() const { return reinterpret_cast<const hkTransformf &>(*asVec(16)); }
 private:
-    hkDataArray_Value(hkDataArrayImpl *, int);
+    friend class hkDataArray;
+    hkDataArray_Value(hkDataArrayImpl *impl, int index) : m_impl(impl), m_index(index) {}
     hkDataArrayImpl *m_impl;
     int m_index;
 };
@@ -192,8 +184,8 @@ public:
     void setAll(const char *, int);
     void setAll(const hkBool *, int);
     hkDataWorld *getWorld() const;
-    const hkDataArrayImpl *getImplementation() const;
-    hkDataArrayImpl *getImplementation();
+    const hkDataArrayImpl *getImplementation() const { return m_impl; }
+    hkDataArrayImpl *getImplementation() { return m_impl; }
 private:
     hkDataArrayImpl *m_impl;
 };
@@ -203,7 +195,12 @@ public:
     struct Cinfo {
         struct Member {
             HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Member);
-            void set(const char *, hkTypeManager::Type *);
+
+            void set(const char *memberName, hkTypeManager::Type *memberType) {
+                name = memberName;
+                type = memberType;
+            }
+
             const char *name;
             hkTypeManager::Type *type;
             const void *valuePtr;
@@ -232,8 +229,8 @@ public:
     void getMemberInfo(int, hkDataClass_MemberInfo &) const;
     int getMemberIndexByName(const char *) const;
     void getAllMemberInfo(hkArrayBase<hkDataClass_MemberInfo> &) const;
-    hkDataClassImpl *getImplementation();
-    const hkDataClassImpl *getImplementation() const;
+    hkDataClassImpl *getImplementation() { return m_impl; }
+    const hkDataClassImpl *getImplementation() const { return m_impl; }
     void getCinfo(Cinfo &) const;
 private:
     hkDataClassImpl *m_impl;
@@ -268,4 +265,19 @@ public:
     virtual hkDataClassImpl *copyClassFromWorld(const char *, const hkDataWorld &);
     HK_DECLARE_CLASS_ALLOCATOR(hkDataWorld);
     void addClassMemberTypeExpression(hkDataClass &, const char *, const char *, const char *, const void *);
+};
+
+#include "havok/common/serialize/data/hkdataobject.inl"
+
+template <class KEY> struct hkMapOperations;
+
+template <>
+struct hkMapOperations<hkDataObject_Handle> {
+    static unsigned int hash(const hkDataObject_Handle &key, unsigned int mod) {
+        return (static_cast<unsigned int>(reinterpret_cast<unsigned __int64>(key.p0) >> 4) * 2654435761U) & mod;
+    }
+
+    static void invalidate(hkDataObject_Handle &key) { key.p0 = reinterpret_cast<void *>(-1); }
+    static unsigned int isValid(hkDataObject_Handle &key) { return key.p0 != reinterpret_cast<void *>(-1); }
+    static unsigned int equal(const hkDataObject_Handle &key0, const hkDataObject_Handle &key1) { return key0 == key1; }
 };

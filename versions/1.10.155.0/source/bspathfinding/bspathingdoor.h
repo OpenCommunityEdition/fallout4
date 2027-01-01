@@ -11,7 +11,7 @@ template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
 class BSPathingDoor : public BSIntrusiveRefCounted {
 public:
-    virtual ~BSPathingDoor();
+    virtual ~BSPathingDoor() {}
     virtual unsigned int GetType() const = 0;
     virtual unsigned int GetNumericID() const = 0;
     virtual void Write(BSPathingStreamWrite &) const = 0;
@@ -31,5 +31,5 @@ public:
     virtual bool IsEqual(const BSTSmartPointer<const BSPathingDoor, BSTSmartPointerIntrusiveRefCount> &) const = 0;
     virtual void PrintDebugText(char *, int) const = 0;
 protected:
-    BSPathingDoor();
+    BSPathingDoor() {}
 };

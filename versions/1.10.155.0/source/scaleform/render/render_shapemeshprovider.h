@@ -71,8 +71,8 @@ public:
     virtual unsigned int GetFillCount(unsigned int, unsigned int) const;
     virtual void GetFillData(Scaleform::Render::FillData *, unsigned int, unsigned int, unsigned int);
     virtual void GetFillMatrix(Scaleform::Render::MeshBase *, Scaleform::Render::Matrix2x4<float> *, unsigned int, unsigned int, unsigned int);
-    unsigned int GetFillStyleCount() const;
-    unsigned int GetStrokeStyleCount() const;
+    unsigned int GetFillStyleCount() const { return pShapeData->GetFillStyleCount(); }
+    unsigned int GetStrokeStyleCount() const { return pShapeData->GetStrokeStyleCount(); }
     void GetFillStyle(unsigned int, Scaleform::Render::FillStyleType *, float) const;
     void GetStrokeStyle(unsigned int, Scaleform::Render::StrokeStyleType *, float) const;
     unsigned int GetLayerStroke(unsigned int) const;
@@ -80,7 +80,7 @@ public:
     unsigned int GetStyleByFillIdx(unsigned int, unsigned int) const;
     bool HasGradientMorph() const;
     bool HasStrokes() const;
-    const Scaleform::Render::ShapeDataInterface * GetShapeData() const;
+    const Scaleform::Render::ShapeDataInterface * GetShapeData() const { return pShapeData; }
 private:
     void createMorphData();
     void acquireShapeData();

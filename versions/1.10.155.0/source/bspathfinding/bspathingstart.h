@@ -18,19 +18,26 @@ public:
         SELECTED = 4,
         STARTS_MOVING = 8,
     };
-    BSPathingStart(const BSPathingStart & arStart);
+    BSPathingStart(const BSPathingStart & arStart) : Location(arStart.Location), Tangent(arStart.Tangent) {}
     BSPathingStart(const BSPathingLocation & arLocation, BSPathingStart::START_TANGENT_TYPE aeType, float aTangent);
     BSPathingStart(BSPathingStart::START_TANGENT_TYPE aeType, float aTangent);
-    ~BSPathingStart();
+    ~BSPathingStart() {}
     const BSPathingStart & operator=(const BSPathingStart & arStart);
     void Write(BSPathingStreamWrite & arStream) const;
     void Read(BSPathingStreamRead & arStream);
-    void SetLocation(const BSPathingLocation & arDestination);
+    // The byte of the client stays: it holds the type of the tangent and the flags.
+    void SetLocation(const BSPathingLocation & arDestination) {
+        unsigned char ucClientByte = Location.QClientByte();
+        Location = arDestination;
+        Location.SetClientByte(ucClientByte);
+    }
     BSPathingLocation & QLocation() { return Location; }
     const BSPathingLocation & QLocation() const { return Location; }
     float QTangent() const { return Tangent; }
     void SetTangent(const float aTangent);
-    BSPathingStart::START_TANGENT_TYPE QTangentType() const;
+    BSPathingStart::START_TANGENT_TYPE QTangentType() const {
+        return static_cast<BSPathingStart::START_TANGENT_TYPE>(Location.QClientByte() & 3);
+    }
     void SetTangentType(BSPathingStart::START_TANGENT_TYPE aeType);
     bool QSelected() const;
     void SetSelected(bool aValue);

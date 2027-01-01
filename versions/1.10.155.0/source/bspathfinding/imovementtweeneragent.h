@@ -10,7 +10,7 @@ struct MovementTweenerAgentOutputData;
 struct IMovementTweenerAgent : public IPipelineStageInterface {
     virtual const BSFixedString & GetTweenerAgentType() const = 0;
     virtual void Update(const MovementHandlerOutputDataSmallDelta &, MovementTweenerAgentOutputData &) = 0;
-    static const BSFixedString & QPipelineStage();
+    static const BSFixedString & QPipelineStage() { return StageString; }
     static const BSFixedString StageString;
 };
 

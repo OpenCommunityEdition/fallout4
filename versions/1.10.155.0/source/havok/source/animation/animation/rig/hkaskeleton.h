@@ -32,13 +32,17 @@ public:
     struct Partition {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Partition);
         static const hkClass & staticClass();
-        Partition(const hkaSkeleton::Partition & partition);
+        Partition(const hkaSkeleton::Partition & partition) :
+            m_name(partition.m_name),
+            m_startBoneIndex(partition.m_startBoneIndex),
+            m_numBones(partition.m_numBones) {
+        }
         Partition(hkFinishLoadedObjectFlag flag) : m_name(flag) {}
         Partition(short startBoneIndex, short numBones) : m_startBoneIndex(startBoneIndex), m_numBones(numBones) {}
         Partition();
         void initWithoutName(short, short);
         unsigned int isBonePresentWithinPartition(short) const;
-        short getEndBoneIndex() const;
+        short getEndBoneIndex() const { return m_startBoneIndex - 1 + m_numBones; }
         static const hkInternalClassMember Members[0];
         hkStringPtr m_name;  // 0x0
         short m_startBoneIndex;  // 0x8

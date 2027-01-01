@@ -46,11 +46,20 @@ private:
     virtual void DoDestroy() {}
     virtual void DoUpdate() {}
     virtual bool DoGetUserSignedIn() const { return true; }
-    virtual void DoGetUserName(char * apBuffer, unsigned __int64 auiBufferSize) const;
+    virtual void DoGetUserName(char * apBuffer, unsigned __int64 auiBufferSize) const {
+        if (apBuffer) {
+            if (auiBufferSize != 0)
+                *apBuffer = 0;
+        }
+    }
     virtual bool DoGetUserIcon(MemoryManager::AutoScrapBuffer &, int &, int &) const { return false; }
     virtual void DoDisplaySelectUserDialog() {}
     virtual void DoDisplayNoUserWarningDialog() {}
-    virtual void DoDisplaySelectUserDialogAsync(void (*apfnValidateCB)(bool));
+    virtual void DoDisplaySelectUserDialogAsync(void (*apfnValidateCB)(bool)) {
+        bool bUserEngaged = UserEngaged;
+        UserEngaged = true;
+        apfnValidateCB(bUserEngaged);
+    }
     virtual void DoDisplayMarketplaceDialog(unsigned int) {}
     virtual bool DoGetAdditionalContentIsOwned(unsigned int) const { return false; }
     virtual bool DoGetAdditionalContentIsInstalled(unsigned int) const { return false; }
@@ -72,9 +81,13 @@ public:
     bool GetUserIcon(MemoryManager::AutoScrapBuffer & arImage, int & arWidth, int & arHeight) const;
     void AuthenticateUser();
     bool QUserEngaged() const { return UserEngaged; }
-    bool QUserDisengaged() const;
+    bool QUserDisengaged() const { return UserEngaged && !GetUserSignedIn(); }
     void DisengageUser() { UserEngaged = false; }
-    bool CheckAndClearDLCNewlyInstalled();
+    bool CheckAndClearDLCNewlyInstalled() {
+        bool bDLCNewlyInstalled = DLCNewlyInstalled;
+        DLCNewlyInstalled = false;
+        return bDLCNewlyInstalled;
+    }
     void DisplaySelectUserDialog();
     void DisplaySelectUserDialogAsync(void (*apfnValidateCB)(bool));
     void DisplayNoUserWarningDialog();

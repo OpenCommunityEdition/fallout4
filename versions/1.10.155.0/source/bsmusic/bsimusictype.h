@@ -14,25 +14,38 @@ protected:
     virtual void DoClearDucking() {}
     virtual void DoPrepare() {}
 public:
-    virtual ~BSIMusicType();
+    virtual ~BSIMusicType() {}
 protected:
     void SetTypeStatus(BSIMusicTrack::MUSIC_STATUS aeNewStatus) { eTypeStatus = aeNewStatus; }
     bool GetFlag(unsigned int auiFlag) const { return (uiFlags & auiFlag) != 0; }
-    void SetFlag(unsigned int auiFlag, bool abValue);
+    void SetFlag(unsigned int auiFlag, bool abValue) {
+        if (abValue)
+            uiFlags |= auiFlag;
+        else
+            uiFlags &= ~auiFlag;
+    }
     unsigned int GetFlags() const;
 public:
-    BSIMusicType();
+    BSIMusicType() :
+        uiFlags(0),
+        ucPriority(50),
+        ucPadding(0),
+        usDucksOtherMusicBy(0),
+        fFadeTime(0.0f),
+        uiCurrentTrackIndex(0),
+        eTypeStatus(BSIMusicTrack::MS_INACTIVE) {
+    }
     unsigned char QPriority() const { return ucPriority; }
     void SetPriority(unsigned char);
     unsigned short QDucksOtherMusicBy() const { return usDucksOtherMusicBy; }
     void SetDucksOtherMusicBy(unsigned short);
-    void Update();
-    void Prepare();
-    void Play();
-    void Pause();
-    void Finish(bool abImmediate);
-    void ApplyDuckingAttenuation(unsigned short ausDucking);
-    void ClearDucking();
+    void Update() { DoUpdate(); }
+    void Prepare() { DoPrepare(); }
+    void Play() { DoPlay(); }
+    void Pause() { DoPause(); }
+    void Finish(bool abImmediate) { DoFinish(abImmediate); }
+    void ApplyDuckingAttenuation(unsigned short ausDucking) { DoApplyDuckingAttenuation(ausDucking); }
+    void ClearDucking() { DoClearDucking(); }
     bool QInactive() const { return eTypeStatus == BSIMusicTrack::MS_INACTIVE; }
     bool QPlaying() const { return eTypeStatus == BSIMusicTrack::MS_PLAYING; }
     bool QPaused() const { return eTypeStatus == BSIMusicTrack::MS_PAUSED; }
@@ -49,7 +62,12 @@ public:
     void SetAbruptTransition(bool);
     void SetCycleTracks(bool);
     void SetUseTrackOrder(bool);
-    void SetRemovalQueued(bool aVal);
+    void SetRemovalQueued(bool aVal) {
+        if (aVal)
+            uiFlags |= 0x10;
+        else
+            uiFlags &= ~0x10;
+    }
     void SetPlaysOverCurrent(bool);
     void SetDoesntQueue(bool);
 protected:

@@ -27,7 +27,7 @@ struct hknpSolverSchedulerTaskData {
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpSolverSchedulerTaskData);
     hknpSolverSchedulerTaskData(ProcessType processType, unsigned char grid, unsigned char gridEntryIndex, unsigned char cellA, unsigned char cellB);
-    hknpSolverSchedulerTaskData();
+    hknpSolverSchedulerTaskData() {}
     hkEnum<ProcessType, unsigned char> m_processType;
     unsigned char m_grid;
     unsigned char m_gridEntryIndex;

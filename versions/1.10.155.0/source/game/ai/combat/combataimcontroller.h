@@ -116,7 +116,7 @@ public:
     BGSEquipIndex QEquipIndex() const;
     void Start();
     bool CheckShouldUpdate() const;
-    float QUpdateTime() const;
+    float QUpdateTime() const { return UpdateTimer.QStartTime(); }
     void SetUpdateTime(float afTime);
     void ForceUpdate();
     CombatHandlePtrProxy<Actor> GetAttacker() const;
@@ -327,7 +327,10 @@ public:
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatProjectileDebugData");
+        return uiclassType;
+    }
 protected:
     BSTArray<CombatProjectileDebugData::ProjectileData *, BSTArrayHeapAllocator> ProjectileArray;  // 0x10
     NiPoint3 AttackerLocation;  // 0x28

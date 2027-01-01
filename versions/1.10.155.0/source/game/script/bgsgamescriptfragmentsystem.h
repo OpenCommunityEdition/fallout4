@@ -82,7 +82,7 @@ public:
 private:
     FragmentSystem(const FragmentSystem &);
 public:
-    FragmentSystem() {  }
+    FragmentSystem() {}
     void SetQuestFragment(unsigned int auiQuestFormID, unsigned int auiStageID, unsigned int auiItemID, const BSFixedString &asObjectName,
                           const BSFixedString &asFunctionName);
     bool GetQuestFragment(unsigned int auiQuestFormID, unsigned int auiStageID, unsigned int auiItemID, BSFixedString &arsObjectName,

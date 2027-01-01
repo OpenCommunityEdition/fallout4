@@ -26,7 +26,7 @@ struct IMovementSetWarp : public IMovementInterface {
     virtual void OnCommandModeTravel() = 0;
     virtual void AllowPlayerDialogueWarping(bool) = 0;
     virtual void ResetStateToIdle() = 0;
-    IMovementSetWarp();
+    IMovementSetWarp() {}
     virtual ~IMovementSetWarp();
     static const BSFixedString & QClassType() { return TypeString; }
     static const BSFixedString TypeString;

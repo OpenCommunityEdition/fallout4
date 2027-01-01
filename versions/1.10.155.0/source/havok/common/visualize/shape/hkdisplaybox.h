@@ -15,7 +15,7 @@ public:
     void setParameters(const hkVector4f &, const hkTransformf &);
     virtual void buildGeometry();
     virtual void getWireframeGeometry(hkArrayBase<hkVector4f> &, hkMemoryAllocator &);
-    const hkVector4f &getHalfExtents();
+    const hkVector4f &getHalfExtents() { return m_halfExtents; }
 protected:
     hkVector4f m_halfExtents;
 };

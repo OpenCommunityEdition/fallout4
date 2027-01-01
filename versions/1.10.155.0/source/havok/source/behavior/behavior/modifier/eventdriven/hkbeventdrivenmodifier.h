@@ -33,7 +33,7 @@ public:
     virtual void modify(const hkbContext &, hkbGeneratorOutput &);
     virtual void predictiveModify(const hkbContext &, hkbGeneratorOutput &, float);
     virtual void modifySyncInfo(const hkbContext &, hkbGeneratorSyncInfo &);
-    hkBool QIsActive() const;
+    hkBool QIsActive() const { return m_isActive; }
     void SetIsActive(hkBool abIsActive) { m_isActive = abIsActive; }
     virtual hkReferencedObject * createInternalState();
     virtual void getInternalState(hkReferencedObject &) const;

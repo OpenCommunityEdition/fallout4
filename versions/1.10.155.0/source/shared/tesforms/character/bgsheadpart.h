@@ -49,8 +49,8 @@ public:
     virtual void InitItemImpl();
     bool IsPlayable();
     void SetPlayable(bool abVal);
-    TESModelTri *QMorph(BGSHeadPart::MorphIndex aeIndex);
-    const TESModelTri *QMorph(BGSHeadPart::MorphIndex aeIndex) const;
+    TESModelTri *QMorph(BGSHeadPart::MorphIndex aeIndex) { return &MorphsA[aeIndex]; }
+    const TESModelTri *QMorph(BGSHeadPart::MorphIndex aeIndex) const { return &MorphsA[aeIndex]; }
     void SetMorph(BGSHeadPart::MorphIndex, const char *);
     const char *GetChargenModel();
     BGSTextureSet *QTextureSet() const { return pTextureSet; }
@@ -65,8 +65,8 @@ public:
     static BGSHeadPart::HeadPartType GetUniqueHeadPartTypeAtIndex(unsigned int auiIndex);
     static const char *QHeadPartTypeName(BGSHeadPart::HeadPartType aeType);
     BGSHeadPart::HeadPartType QType() const { return eType; }
-    bool QCanBeMale() const;
-    bool QCanBeFemale() const;
+    bool QCanBeMale() const { return (~(static_cast<unsigned int>(cFlags) >> 2) & 1) != 0; }
+    bool QCanBeFemale() const { return (~(static_cast<unsigned int>(cFlags) >> 1) & 1) != 0; }
     void SetCanBeMale(bool);
     void SetCanBeFemale(bool);
     bool GetIsValidForSex(SEX aeSex);

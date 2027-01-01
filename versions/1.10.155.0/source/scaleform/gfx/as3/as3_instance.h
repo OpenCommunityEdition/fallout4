@@ -32,7 +32,7 @@ public:
     virtual void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;
     virtual Scaleform::GFx::ASString GetQualifiedName(Scaleform::GFx::AS3::Traits::QNameFormat) const;
     const Scaleform::GFx::AS3::InstanceTraits::Traits * GetParent() const;
-    const Scaleform::GFx::AS3::Instances::fl::Namespace & GetNamespace() const;
+    const Scaleform::GFx::AS3::Instances::fl::Namespace & GetNamespace() const { return *Ns; }
     bool IsParentTypeOf(const Scaleform::GFx::AS3::InstanceTraits::Traits &) const;
     bool IsOfType(const Scaleform::GFx::AS3::InstanceTraits::Traits &) const;
 private:

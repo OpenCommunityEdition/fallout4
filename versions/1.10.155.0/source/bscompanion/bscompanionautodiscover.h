@@ -16,7 +16,7 @@ public:
     BSCompanionAutodiscover();
     static void InitSDM();
     static void KillSDM();
-    bool QIsBusy() const;
+    bool QIsBusy() const { return bIsBusy; }
     static void SetIsBusy(bool aIsBusy);
 private:
     void Initialize();

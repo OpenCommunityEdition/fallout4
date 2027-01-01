@@ -39,9 +39,13 @@ public:
     bool IsPending(Scaleform::Render::FenceType) const;
     void WaitFence(Scaleform::Render::FenceType) const;
     bool operator>(const Scaleform::Render::Fence &);
-    const Scaleform::Render::FenceImpl * GetFencePtr() const;
+    const Scaleform::Render::FenceImpl * GetFencePtr() const {
+        if (HasData != 0)
+            return Data;
+        return 0;
+    }
     Fence(Scaleform::Render::FenceImpl *);
-    Fence();
+    Fence() : Data(0), RefCount(1), HasData(0) {}
     void AddRef() { ++RefCount; }
     void Release();
 private:
@@ -101,7 +105,7 @@ public:
 
 class FenceWrapperList {
 public:
-    virtual ~FenceWrapperList();
+    virtual ~FenceWrapperList() {}
     virtual void Initialize();
     virtual void Shutdown();
 protected:

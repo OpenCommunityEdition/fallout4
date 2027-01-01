@@ -75,7 +75,7 @@ public:
     float GetPointRadii(unsigned short ausParticle, unsigned short ausPoint) const;
     const NiPoint3 *GetPointVerts(unsigned short ausParticle, unsigned short ausPoint) const;
     const NiPoint3 *GetPointNorms(unsigned short ausParticle, unsigned short ausPoint) const;
-    int GetFirstIndex(unsigned short ausParticle) const;
+    int GetFirstIndex(unsigned short ausParticle) const { return pStripList[ausParticle].iFirstIndex; }
     int GetLastIndex(unsigned short) const;
     int GetNextIndex(unsigned short ausParicle, int aiIndex);
 protected:

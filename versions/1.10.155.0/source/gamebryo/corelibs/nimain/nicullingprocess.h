@@ -62,7 +62,7 @@ protected:
     virtual void Process(NiAVObject *pkObject);
     virtual void AppendVirtual(BSGeometry &);
 public:
-    bool IsExactKindOf(const NiRTTI *pkRTTI) const;
+    bool IsExactKindOf(const NiRTTI *pkRTTI) const { return GetRTTI() == pkRTTI; }
     static bool IsExactKindOf(const NiRTTI *pkRTTI, const NiCullingProcess *pkObject);
     bool IsKindOf(const NiRTTI *pkRTTI) const;
     static bool IsKindOf(const NiRTTI *pkRTTI, const NiCullingProcess *pkObject);

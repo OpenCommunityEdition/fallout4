@@ -52,7 +52,7 @@ public:
     static void ToggleDebugPages();
     static bool QDebugPagesShown();
     static void ToggleFullHelp();
-    static bool QFullHelpShown();
+    static bool QFullHelpShown() { return bFullHelp; }
     static void ResetDebugMenu();
     static float GetDebugTextFontHeight();
     virtual void Reset();
@@ -66,7 +66,7 @@ public:
     virtual int PrintXC(int aiX, const NiColorA & aColor, const char * apFormatString, ...);
     virtual int PrintLineC(const NiColorA & aColor, DEBUGTEXT_LOCATION aeLocation, DEBUGTEXT_JUSTIFY aeJustify, const char * apFormatString, ...);
     virtual int GetCurrentLine(DEBUGTEXT_LOCATION aeLocation);
-    virtual void SetCurrentLine(DEBUGTEXT_LOCATION aeLoc, int aiLine);
+    virtual void SetCurrentLine(DEBUGTEXT_LOCATION aeLoc, int aiLine) { iHeight[aeLoc] = aiLine; }
     virtual int GetLineHeight() const;
     virtual const char * GetText(DEBUGTEXT_LOCATION aeLocation, DEBUGTEXT_JUSTIFY aeJustify, int aiLine);
     virtual bool ClearText(int aiXPos, int aiYPos, DEBUGTEXT_JUSTIFY aeJustify);

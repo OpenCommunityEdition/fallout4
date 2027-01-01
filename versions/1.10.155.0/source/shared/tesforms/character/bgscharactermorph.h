@@ -29,7 +29,7 @@ struct Preset {
     enum Flags {
         Flag_Playable = 1,
     };
-    Preset(unsigned int auiID);
+    Preset(unsigned int auiID) : pTextureSet(0), cFlags(1), uiID(auiID) {}
     Preset();
     unsigned int QID() const { return uiID; }
     bool QPlayable() const { return cFlags & 1; }
@@ -60,7 +60,7 @@ private:
 
 struct Group {
     Group(const BGSCharacterMorph::Group &);
-    Group();
+    Group() : usPresetMaskID(0xFFFF) {}
     BSFixedString Name;
     BSTArray<BGSCharacterMorph::Preset, BSTArrayHeapAllocator> PresetsA;
     BSTArray<unsigned int, BSTArrayHeapAllocator> SlidersA;
@@ -68,7 +68,17 @@ struct Group {
 };
 
 struct Transform {
-    Transform();
+    Transform() {
+        kPosition.x = NiPoint3::ZERO.x;
+        kPosition.y = NiPoint3::ZERO.y;
+        kPosition.z = NiPoint3::ZERO.z;
+        kRotation.x = NiPoint3::ZERO.x;
+        kRotation.y = NiPoint3::ZERO.y;
+        kRotation.z = NiPoint3::ZERO.z;
+        kScale.x = NiPoint3::ZERO.x;
+        kScale.y = NiPoint3::ZERO.y;
+        kScale.z = NiPoint3::ZERO.z;
+    }
     void operator=(const BGSCharacterMorph::Transform &arCopy);
     bool operator==(const BGSCharacterMorph::Transform &arComp) const;
     void operator+=(const BGSCharacterMorph::Transform &arAddend);

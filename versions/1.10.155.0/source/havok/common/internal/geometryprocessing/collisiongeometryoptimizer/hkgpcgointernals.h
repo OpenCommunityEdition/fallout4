@@ -19,10 +19,10 @@ struct hkgpCgoInternal : public hkgpCgo {
     struct HTriangle {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(HTriangle);
         HTriangle(hkgpIndexedMeshDefinitions::Triangle *);
-        hkgpIndexedMeshDefinitions::Triangle *triangle() const;
+        hkgpIndexedMeshDefinitions::Triangle *triangle() const { return m_triangle; }
         bool operator<(const HTriangle &) const;
         bool operator==(const HTriangle &) const;
-        hkgpIndexedMeshDefinitions::Triangle *operator->() const;
+        hkgpIndexedMeshDefinitions::Triangle *operator->() const { return m_triangle; }
     private:
         hkgpIndexedMeshDefinitions::Triangle *m_triangle;
     };

@@ -15,8 +15,8 @@ public:
         STOP_MOVING_PATH_WILL_FAIL,
     };
     virtual IMovementSetPathFollowing::STOP_MOVING_RESULT StopMoving(IMovementSetPathFollowing::STOP_MOVING_PREFERENCE) = 0;
-    IMovementSetPathFollowing();
-    virtual ~IMovementSetPathFollowing();
+    IMovementSetPathFollowing() {}
+    virtual ~IMovementSetPathFollowing() {}
     static const BSFixedString & QClassType() { return TypeString; }
     static const BSFixedString TypeString;
 };

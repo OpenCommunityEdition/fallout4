@@ -12,7 +12,7 @@ public:
     void start();
     void stop();
     void reset();
-    hkBool isRunning() const;
+    hkBool isRunning() const { return m_running_flag; }
     const char *getName() const;
     float getElapsedSeconds() const;
     float getSplitSeconds();

@@ -10,7 +10,10 @@ struct MovementHandlerAgentUpdateDataSmallDelta {
 private:
     MovementHandlerAgentUpdateDataSmallDelta(const MovementHandlerAgentUpdateDataSmallDelta &);
 public:
-    MovementHandlerAgentUpdateDataSmallDelta(MovementHandlerUpdateDataSmallDelta & arUpdateData, MovementHandlerOutputDataSmallDelta & arOutputDataSoFar);
+    MovementHandlerAgentUpdateDataSmallDelta(MovementHandlerUpdateDataSmallDelta & arUpdateData, MovementHandlerOutputDataSmallDelta & arOutputDataSoFar) :
+        rUpdateData(arUpdateData),
+        rOutputDataSoFar(arOutputDataSoFar) {
+    }
 private:
     MovementHandlerAgentUpdateDataSmallDelta & operator=(const MovementHandlerAgentUpdateDataSmallDelta &);
 public:
@@ -22,7 +25,7 @@ struct MovementHandlerAgentUpdateDataLargeDelta {
 private:
     MovementHandlerAgentUpdateDataLargeDelta(const MovementHandlerAgentUpdateDataLargeDelta & arUpdateData);
 public:
-    MovementHandlerAgentUpdateDataLargeDelta(MovementHandlerUpdateDataLargeDelta & arUpdateData);
+    MovementHandlerAgentUpdateDataLargeDelta(MovementHandlerUpdateDataLargeDelta & arUpdateData) : rUpdateData(arUpdateData) {}
 private:
     MovementHandlerAgentUpdateDataLargeDelta & operator=(const MovementHandlerAgentUpdateDataLargeDelta &);
 public:

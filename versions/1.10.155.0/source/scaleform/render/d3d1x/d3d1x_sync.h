@@ -18,8 +18,8 @@ namespace D3D1x {
 class FenceWrapper : public Scaleform::Render::FenceWrapper {
 public:
     FenceWrapper(ID3D11Device *, ID3D11DeviceContext *);
-    void InsertFence();
-    bool IsFencePending();
+    void InsertFence() { pDeviceContext->End(pQuery); }
+    bool IsFencePending() { return pDeviceContext->GetData(pQuery, 0, 0, 1) != 0; }
     void WaitFence();
     Scaleform::Ptr<ID3D11DeviceContext> pDeviceContext;  // 0x20
     Scaleform::Ptr<ID3D11Query> pQuery;  // 0x28
@@ -42,7 +42,7 @@ public:
     bool SetDevice(ID3D11Device *, ID3D11DeviceContext *);
     virtual void BeginFrame();
     virtual bool EndFrame();
-    virtual void KickOffFences(Scaleform::Render::FenceType);
+    virtual void KickOffFences(Scaleform::Render::FenceType) {}
     void SetDeviceContext(ID3D11DeviceContext *);
 protected:
     virtual unsigned __int64 SetFence();

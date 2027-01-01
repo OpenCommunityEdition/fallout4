@@ -2,8 +2,8 @@
 #include <xmmintrin.h>
 
 inline void hkString::memCpy4(void *dst, const void *src, int numWords) {
-    unsigned int *d = static_cast<unsigned int *>(dst);
     const unsigned int *s = static_cast<const unsigned int *>(src);
+    unsigned int *d = static_cast<unsigned int *>(dst);
     for (int i = 0; i < numWords; ++i) {
         *d = *s;
         ++s;
@@ -12,8 +12,8 @@ inline void hkString::memCpy4(void *dst, const void *src, int numWords) {
 }
 
 inline void hkString::memCpy16(void *dst, const void *src, int numQuads) {
-    float *d = static_cast<float *>(dst);
     const float *s = static_cast<const float *>(src);
+    float *d = static_cast<float *>(dst);
     for (; numQuads; --numQuads) {
         _mm_store_ps(d, _mm_load_ps(s));
         s += 4;
@@ -22,8 +22,8 @@ inline void hkString::memCpy16(void *dst, const void *src, int numQuads) {
 }
 
 inline void hkString::memCpy16NonEmpty(void *dst, const void *src, int numQuads) {
-    float *d = static_cast<float *>(dst);
     const float *s = static_cast<const float *>(src);
+    float *d = static_cast<float *>(dst);
     do {
         _mm_store_ps(d, _mm_load_ps(s));
         s += 4;

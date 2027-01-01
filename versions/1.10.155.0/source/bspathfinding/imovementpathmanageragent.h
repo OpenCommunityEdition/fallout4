@@ -39,7 +39,7 @@ struct IMovementPathManagerAgent : public IPipelineStageInterface {
     virtual void AddRestrictionsForRepath(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> &);
     virtual void OnPathComplete(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> &);
     virtual void ClearPath() = 0;
-    static const BSFixedString & QPipelineStage();
+    static const BSFixedString & QPipelineStage() { return StageString; }
     static const BSFixedString StageString;
 };
 

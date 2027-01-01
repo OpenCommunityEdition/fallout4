@@ -20,8 +20,16 @@ public:
     public:
         AccumArrayItem();
         void ClearValues();
-        void LoadBinary(NiStream &kStream);
-        void SaveBinary(NiStream &kStream);
+        void LoadBinary(NiStream &kStream) {
+            m_kLastValue.LoadBinary(kStream);
+            m_kDeltaValue.LoadBinary(kStream);
+            m_kRefFrame.LoadBinary(kStream);
+        }
+        void SaveBinary(NiStream &kStream) {
+            m_kLastValue.SaveBinary(kStream);
+            m_kDeltaValue.SaveBinary(kStream);
+            m_kRefFrame.SaveBinary(kStream);
+        }
         float m_fLastTime;
         NiQuatTransform m_kLastValue;
         NiQuatTransform m_kDeltaValue;

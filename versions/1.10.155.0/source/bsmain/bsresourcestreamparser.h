@@ -6,7 +6,7 @@ class NiBinaryStream;
 
 class BSResourceStreamParser : protected BSResourceNiBinaryStream, public BSStreamParserData {
 public:
-    BSResourceStreamParser(const char *apFileName);
+    BSResourceStreamParser(const char *apFileName) : BSResourceNiBinaryStream(apFileName, false, 0, false) {}
     virtual ~BSResourceStreamParser();
     virtual bool Begin();
     virtual void End();

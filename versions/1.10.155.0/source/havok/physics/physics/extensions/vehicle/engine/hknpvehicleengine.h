@@ -20,7 +20,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hknpVehicleEngine);
     static const hkClass &staticClass();
 protected:
-    hknpVehicleEngine();
+    hknpVehicleEngine() {}
 public:
     hknpVehicleEngine(hkFinishLoadedObjectFlag);
     static const hkInternalClassMember Members[];

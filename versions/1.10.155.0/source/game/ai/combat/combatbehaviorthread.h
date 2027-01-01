@@ -1,8 +1,12 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "bscore/bstsmallarray.h"
 #include "bscore/bsttuple.h"
 #include "game/ai/combat/combatbehaviorstack.h"
 #include "game/ai/combat/combatdefs.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\ai\\combat\\combatbehaviorthread.h"
 
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
@@ -94,7 +98,10 @@ public:
     bool CheckRelated(const CombatBehaviorThread *apThread) const;
     unsigned int QThreadID() const { return uiThreadID; }
 
-    void Pause() { SetFlag(PAUSED, true); }
+    void Pause() {
+        BSASSERT(91, !QFlag(PAUSED), "Already paused");
+        SetFlag(PAUSED, true);
+    }
     void Resume();
     void Abort();
     void Suspend();

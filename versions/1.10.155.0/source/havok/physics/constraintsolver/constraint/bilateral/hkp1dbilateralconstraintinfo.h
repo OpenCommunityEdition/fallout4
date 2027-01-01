@@ -9,7 +9,7 @@ class hkpSolverResults;
 class hkp1dLinearBilateralConstraintInfo {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkp1dLinearBilateralConstraintInfo);
-    hkp1dLinearBilateralConstraintInfo();
+    hkp1dLinearBilateralConstraintInfo() {}
     hkVector4f m_pivotA;
     hkVector4f m_pivotB;
     hkVector4f m_constrainedDofW;
@@ -25,7 +25,7 @@ public:
 class hkp1dAngularBilateralConstraintInfo {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkp1dAngularBilateralConstraintInfo);
-    hkp1dAngularBilateralConstraintInfo();
+    hkp1dAngularBilateralConstraintInfo() {}
     hkVector4f m_zeroErrorAxisAinW;
     hkVector4f m_constrainedDofW;
     hkVector4f m_perpZeroErrorAxisBinW;

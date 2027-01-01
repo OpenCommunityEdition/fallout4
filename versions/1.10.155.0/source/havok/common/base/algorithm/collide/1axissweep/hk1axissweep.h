@@ -28,7 +28,7 @@ public:
         unsigned int &getUserData();
         bool operator<(const AabbInt &) const;
         void operator=(const AabbInt &);
-        void setEndMarker();
+        void setEndMarker() { m_min[0] = 0xFFFFFFFF; }
         void set(const hkAabb &, int);
         static unsigned int yzDisjoint(const AabbInt &, const AabbInt &);
     };

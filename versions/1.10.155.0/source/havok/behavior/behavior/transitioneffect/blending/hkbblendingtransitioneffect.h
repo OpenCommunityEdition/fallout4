@@ -69,11 +69,14 @@ public:
     virtual bool isDone();
     virtual float getFromGeneratorBlendOutTime();
     virtual float getToGeneratorBlendInTime();
-    float QDuration() const;
+    float QDuration() const { return m_timeInTransition + m_timeRemaining; }
     float QTimeInTransition() const { return m_timeInTransition; }
-    hkBool QApplySelfTransition() const;
+    hkBool QApplySelfTransition() const { return hkBool(m_toGeneratorSelfTranstitionMode.val() != 1); }
     void SetTransitionPercent(float);
-    void SetTimeInTransition(float afTimeInTransition);
+    void SetTimeInTransition(float afTimeInTransition) {
+        m_timeInTransition = afTimeInTransition;
+        m_timeRemaining = m_duration - afTimeInTransition;
+    }
     void SetApplySelfTransition(hkBool abApplySelfTransition);
     const hkbGenerator * QFromGenerator() const;
 protected:

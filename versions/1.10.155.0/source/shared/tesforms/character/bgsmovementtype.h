@@ -27,7 +27,7 @@ public:
     virtual void InitItemImpl();
     static void LoadMaxSpeeds(TESFile *apFile, Movement::MaxSpeeds &arSpeeds);
     const Movement::TypeData &QMovementTypeData() const;
-    const BSFixedString &QTypeName() const;
+    const BSFixedString &QTypeName() const { return MovementTypeData.TypeName; }
     const Movement::MaxSpeeds &QDefaultMaxSpeeds() const { return MovementTypeData.DefaultData; }
     float QFloatHeight() const { return MovementTypeData.fFloatHeight; }
     float QFlightAngleGain() const { return MovementTypeData.fFlightAngleGain; }

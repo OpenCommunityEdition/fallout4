@@ -28,7 +28,7 @@ struct GlyphCacheParams {
 
 class GlyphCacheConfig {
 public:
-    virtual ~GlyphCacheConfig();
+    virtual ~GlyphCacheConfig() {}
     virtual bool SetParams(const Scaleform::Render::GlyphCacheParams &) = 0;
     virtual const Scaleform::Render::GlyphCacheParams & GetParams() const = 0;
     virtual void ClearCache() = 0;

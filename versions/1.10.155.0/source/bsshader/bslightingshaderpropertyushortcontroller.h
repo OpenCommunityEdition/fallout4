@@ -11,7 +11,7 @@ class NiUpdateData;
 
 class BSLightingShaderPropertyUShortController : public NiFloatInterpController {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess & kCloning);
     void CopyMembers(BSLightingShaderPropertyUShortController * pkDest, NiCloningProcess & kCloning);
     virtual void LoadBinary(NiStream & kStream);
@@ -22,8 +22,8 @@ public:
     static NiObject * CreateObject();
     BSLightingShaderPropertyUShortController();
     virtual void Update(NiUpdateData &);
-    unsigned int QType() const;
-    void SetType(unsigned int auiType);
+    unsigned int QType() const { return uiType; }
+    void SetType(unsigned int auiType) { uiType = auiType; }
     static void InitSDM();
     virtual const char * GetCtlrID();
 protected:

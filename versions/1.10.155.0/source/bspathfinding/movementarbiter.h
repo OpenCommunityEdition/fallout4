@@ -50,8 +50,8 @@ private:
     MovementArbiter(const MovementArbiter &);
 public:
     MovementArbiter();
-    void SetMovementState(const IMovementState & arState);
-    const IMovementState & QMovementState() const;
+    void SetMovementState(const IMovementState & arState) { pMovementState = &arState; }
+    const IMovementState & QMovementState() const { return *pMovementState; }
     static void RegisterSaveType(unsigned char aucSaveType, const BSFixedString & asArbiterType);
     static bool GetTypeFromSaveType(unsigned char aucSaveType, BSFixedString & arsArbiterType);
 private:

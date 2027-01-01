@@ -15,8 +15,8 @@ public:
     virtual void ClearGoal() = 0;
     virtual void ForceRepath() = 0;
     virtual void ForcePathFailure() = 0;
-    IMovementSetGoal();
-    virtual ~IMovementSetGoal();
+    IMovementSetGoal() {}
+    virtual ~IMovementSetGoal() {}
     static const BSFixedString & QClassType() { return TypeString; }
     static const BSFixedString TypeString;
 };

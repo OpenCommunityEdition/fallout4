@@ -14,7 +14,7 @@ class hkaSkeleton;
 
 class hkaRaycastInterface {
 public:
-    virtual ~hkaRaycastInterface();
+    virtual ~hkaRaycastInterface() {}
     virtual hkBool castRay(const hkVector4f &, const hkVector4f &, float &, hkVector4f &);
     virtual hkBool castRay(const hkVector4f &, const hkVector4f &, unsigned int, float &, hkVector4f &);
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkaRaycastInterface);

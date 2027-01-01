@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstsingleton.h"
@@ -11,6 +12,9 @@
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/magic/effectarchetype.h"
 #include "shared/magic/magicitemtraversalfunctor.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\ai\\combat\\combatmagiccaster.h"
 
 class Actor;
 class ActorValueInfo;
@@ -63,7 +67,10 @@ protected:
 class CombatMagicEffectDataManager : public BSTSingletonSDM<CombatMagicEffectDataManager, BSTSingletonSDMOpStaticBuffer> {
 public:
     CombatMagicEffectDataManager();
-    void AddEffectData(unsigned __int64 auiKey, CombatMagicEffectData *apEffectData) { EffectDataMap.SetAt(auiKey, apEffectData); }
+    void AddEffectData(unsigned __int64 auiKey, CombatMagicEffectData *apEffectData) {
+        BSASSERT(78, !EffectDataMap.QContainsKey(auiKey), "Adding duplicate effect data to CombatMagicEffectDataManager");
+        EffectDataMap.SetAt(auiKey, apEffectData);
+    }
     bool GetEffectData(unsigned __int64 auiKey, CombatMagicEffectData *&arpEffectData) const {
         return EffectDataMap.GetAt(auiKey, arpEffectData);
     }

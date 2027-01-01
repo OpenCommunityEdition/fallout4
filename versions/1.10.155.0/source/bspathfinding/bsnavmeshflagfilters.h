@@ -8,7 +8,7 @@ struct BSNavmeshFlagFilters {
         float fDoesntHaveFlagCost;  // 0x8
         float fChangedFlagCost;  // 0xc
     };
-    BSNavmeshFlagFilters();
+    BSNavmeshFlagFilters() : uiMustHaveFlags(0), uiCantHaveFlags(0) {}
     void AddCantHaveFlag(unsigned int auiFlag) { uiCantHaveFlags |= auiFlag; }
     void AddMustHaveFlag(unsigned int);
     void AddFlag(unsigned int auiFlag, bool abMustHave, bool abCantHave, float afHasCost, float afDoesntHaveCost, float afChangeCost);

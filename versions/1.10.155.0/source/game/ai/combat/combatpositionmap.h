@@ -25,8 +25,13 @@ namespace CombatMathUtilities { class Capsule; }
 
 class CombatPosition {
 public:
-    CombatPosition(const NiPoint3 & arLocation, float afRadius);
-    CombatPosition();
+    CombatPosition(const NiPoint3 & arLocation, float afRadius) {
+        Location.x = arLocation.x;
+        Location.y = arLocation.y;
+        Location.z = arLocation.z;
+        fRadius = afRadius;
+    }
+    CombatPosition() {}
     const NiPoint3 & QLocation() const { return Location; }
     float QRadius() const { return fRadius; }
     bool CheckOverlap(const CombatPosition & arPosition) const;
@@ -47,7 +52,7 @@ public:
     class Key : public BSTTuple<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, CombatPositionMap::POSITION> {
     public:
         Key(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor, unsigned int auiPosition);
-        BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QActor() const;
+        BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QActor() const { return First; }
         CombatPositionMap::POSITION QPosition() const;
     };
     typedef BSTHashMap<CombatPositionMap::Key, CombatPosition, BSTDefaultScatterTable> PositionMap;

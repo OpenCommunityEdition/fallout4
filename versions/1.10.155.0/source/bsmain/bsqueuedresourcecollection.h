@@ -23,7 +23,7 @@ protected:
 public:
     BSQueuedResourceCollectionBase(IO_TASK_PRIORITY aePriority, QueuedFile *apParent, bool abPausable);
     BSQueuedResourceCollectionBase();
-    QueuedFile *QParent() const;
+    QueuedFile *QParent() const { return spParent; }
     virtual void Cancel(BS_TASK_STATE aePreviousState, void *apTaskOwner);
     virtual void Requeue(IO_TASK_PRIORITY aeNewPriority);
     void SetWarnOnError(bool abTF) { bWarnOnError = abTF; }

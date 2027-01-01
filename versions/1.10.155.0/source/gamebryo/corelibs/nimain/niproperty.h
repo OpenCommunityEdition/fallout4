@@ -19,6 +19,6 @@ public:
     virtual bool RegisterStreamables(NiStream &kStream);
     virtual void SaveBinary(NiStream &kStream);
     virtual bool IsEqual(NiObject *pkObject);
-    NiProperty();
+    NiProperty() {}
     static const NiRTTI ms_RTTI;
 };

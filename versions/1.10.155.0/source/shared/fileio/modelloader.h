@@ -68,7 +68,7 @@ public:
     QueuedReference(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, IO_TASK_PRIORITY aePriority);
     virtual ~QueuedReference();
     virtual bool Process();
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QReference() const;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QReference() const { return hRef; }
     NiAVObject *GetCloned3D() { return spCloned3D; }
     NiAVObject *GetRequestedHandle3D(unsigned int auiIndex) const;
     virtual bool GetDescription(char *apDescription, unsigned int auiBufferSize) const;
@@ -134,7 +134,7 @@ public:
     void Pause();
     void Resume();
     void AddTask(IOTask *apTask);
-    unsigned int GetTotalCount();
+    unsigned int GetTotalCount() { return iRunningCount + ProcessTaskQueue.GetCount(); }
 private:
     void SignalPause();
     void WaitPause();

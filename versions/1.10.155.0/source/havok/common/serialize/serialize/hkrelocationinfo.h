@@ -44,7 +44,7 @@ public:
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkRelocationInfo);
     hkRelocationInfo(const hkRelocationInfo &);
-    hkRelocationInfo();
+    hkRelocationInfo() : m_pool(0) {}
     ~hkRelocationInfo();
     void addLocal(int, int);
     void addGlobal(int, void *, const hkClass *, unsigned int);

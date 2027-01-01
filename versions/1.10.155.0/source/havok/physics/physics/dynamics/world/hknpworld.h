@@ -9,6 +9,7 @@
 #include "havok/common/base/types/geometry/intspaceutil/hkintspaceutil.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hkrefptr.h"
+#include "havok/physics/physics/base/threadsafetycheck/hknpthreadsafetycheck.h"
 #include "havok/physics/physics/dynamics/body/hknpbody.h"
 #include "havok/physics/physics/dynamics/body/hknpbodymanager.h"
 #include "havok/physics/physics/dynamics/constraint/hknpconstraintmanager.h"
@@ -323,4 +324,5 @@ protected:
     hkEnum<hknpWorldCinfo::SimulationType, unsigned char> m_simulationType;
     hkBool m_mergeEventsBeforeDispatch;
     hkEnum<hknpWorldCinfo::LeavingBroadPhaseBehavior, unsigned char> m_leavingBroadPhaseBehavior;
+    hknpThreadSafetyCheck m_threadSafetyCheck;
 };

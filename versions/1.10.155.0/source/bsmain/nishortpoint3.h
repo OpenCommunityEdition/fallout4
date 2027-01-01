@@ -58,8 +58,8 @@ protected:
 class NiNPShortPoint3 {
 public:
     NiNPShortPoint3(const NiNPShortPoint3 &);
-    NiNPShortPoint3(short asX, short asY, short asZ);
-    NiNPShortPoint3();
+    NiNPShortPoint3(short asX, short asY, short asZ) : x(asX), y(asY), z(asZ) {}
+    NiNPShortPoint3() {}
     short &operator[](int) const;
     NiNPShortPoint3 & operator=(const NiPoint3 & arPt);
     NiNPShortPoint3 & operator=(const NiNPShortPoint3 & arPt) {
@@ -69,12 +69,12 @@ public:
         return *this;
     }
     bool operator==(const NiPoint3 & arPt) const;
-    bool operator==(const NiNPShortPoint3 & arPt) const;
+    bool operator==(const NiNPShortPoint3 & arPt) const { return x == arPt.x && y == arPt.y && z == arPt.z; }
     bool operator!=(const NiPoint3 &) const;
     bool operator!=(const NiNPShortPoint3 &) const;
     NiNPShortPoint3 operator+(const NiNPShortPoint3 &) const;
     NiNPShortPoint3 operator-() const;
-    NiNPShortPoint3 operator-(const NiNPShortPoint3 &arPt) const;
+    NiNPShortPoint3 operator-(const NiNPShortPoint3 &arPt) const { return NiNPShortPoint3(x - arPt.x, y - arPt.y, z - arPt.z); }
     NiNPShortPoint3 operator*(float) const;
     short operator*(const NiNPShortPoint3 &) const;
     NiNPShortPoint3 operator/(float) const;
@@ -92,9 +92,9 @@ public:
     float GetFloatX() const;
     float GetFloatY() const;
     float GetFloatZ() const;
-    void SetFloatX(float afX);
-    void SetFloatY(float afY);
-    void SetFloatZ(float afZ);
+    void SetFloatX(float afX) { x = static_cast<int>(afX); }
+    void SetFloatY(float afY) { y = static_cast<int>(afY); }
+    void SetFloatZ(float afZ) { z = static_cast<int>(afZ); }
     static const NiNPShortPoint3 &GetZERO();
     static const NiNPShortPoint3 &GetUNIT_X();
     static const NiNPShortPoint3 &GetUNIT_Y();

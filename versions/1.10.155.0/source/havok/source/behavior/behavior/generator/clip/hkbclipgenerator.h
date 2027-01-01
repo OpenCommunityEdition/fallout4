@@ -128,7 +128,7 @@ public:
     void resetInternalStateAfterLoad();
     void setLocalLocalTime(float value);
     float getLocalLocalTime() const;
-    hkBool isActive() const;
+    hkBool isActive() const { return hkBool(m_binding != 0); }
     void setAnimationBindingIndex(short bindingIndex) { m_animationBindingIndex = bindingIndex; }
     short getAnimationBindingIndex() const { return m_animationBindingIndex; }
 private:

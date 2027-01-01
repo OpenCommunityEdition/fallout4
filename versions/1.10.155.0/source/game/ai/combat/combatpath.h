@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "bscore/bsreadwritelock.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
@@ -23,6 +24,9 @@
 #include "shared/sharedenums.h"
 #include "shared/tesforms/world/bgsworldlocation.h"
 
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\ai\\combat\\combatpath.h"
+
 class Actor;
 class BGSLoadGameBuffer;
 class BGSSaveGameBuffer;
@@ -36,6 +40,9 @@ class NiPoint3;
 class TESObjectREFR;
 
 class CombatPath : public CombatObject {
+    friend class CombatPathDestination;
+    friend class CombatPathUtilities;
+
 public:
     enum SPEED {
         SPEED_NONE,
@@ -126,7 +133,7 @@ public:
     bool QRequeuing() const { return eState == REQUEUING; }
     bool QBuilt() const { return eState == BUILT; }
     bool QPaused() const { return eState == PAUSED; }
-    bool QFinished() const { return eState - 5 <= 1; }
+    bool QFinished() const { return eState == COMPLETED || eState == FAILED; }
     bool QFinishedBuilding() const {
         return (eLastState == BUILDING || eLastState == QUEUED) && eState != BUILDING && eState != RETRYING
                && eState != QUEUED && eState != REQUEUING;
@@ -265,6 +272,7 @@ public:
     }
 
     T *CloneRequest() {
+        BSASSERT(295, spRequest, "CloneRequest was called when there is no request to clone");
         T *pNewRequest = new T;
         spRequest->CopyTo(pNewRequest);
         SetRequest(pNewRequest);
@@ -448,7 +456,12 @@ public:
         return this->GetRequest();
     }
 
-    CombatPathingRequestGeneric<T, U> *CloneRequest() { return RequestBase::CloneRequest(); }
+    CombatPathingRequestGeneric<T, U> *CloneRequest() {
+        CombatPathingRequestGeneric<T, U> *prequest = RequestBase::CloneRequest();
+        prequest->QGoalPolicy().Update(prequest);
+        prequest->QSearchPolicy().Update(prequest);
+        return prequest;
+    }
     T &QGoalPolicy() { return GoalData; }
     U &QSearchPolicy() { return SearchData; }
     T &QRequestGoalPolicy() { return this->GetRequest()->QGoalPolicy(); }
@@ -457,7 +470,7 @@ public:
     static const char *GetRequestType() { return "CombatPathRequestGeneric"; }
     static unsigned int GetClassType() {
         static unsigned int uiclassType =
-            CombatObjectBase::GenerateClassType("CombatPathRequestGeneric") ^ U::GetClassType() ^ T::GetClassType();
+            CombatObjectBase::GenerateClassType("CombatPathRequestGeneric") ^ T::GetClassType() ^ U::GetClassType();
         return uiclassType;
     }
 
@@ -476,7 +489,9 @@ public:
         FAILED,
         UPDATED,
     };
-    CombatPathDestination::UPDATE_RESULT Update(CombatPath *apPath);
+    UPDATE_RESULT Update(CombatPath *apPath) {
+        return apPath->QState() == CombatPath::FOLLOWING && apPath->QFlag(CombatPath::DESTINATION_UPDATED) ? UPDATED : NONE;
+    }
     void SaveGame(BGSSaveGameBuffer *) const {}
     void LoadGame(BGSLoadGameBuffer *) {}
 };

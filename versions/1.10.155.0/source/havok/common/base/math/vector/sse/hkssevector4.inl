@@ -360,12 +360,73 @@ struct unrollf_store {
 };
 
 template <int N, hkMathIoMode A>
+struct unrollf_load_D {
+    static __forceinline void apply(__m128 &self, const double *__restrict p) {
+        if (N == 1) {
+            self = _mm_cvtpd_ps(_mm_load_sd(p));
+            return;
+        }
+        const __m128 xy = _mm_cvtpd_ps(A < HK_IO_SIMD_ALIGNED ? _mm_loadu_pd(p) : _mm_load_pd(p));
+        if (N == 2) {
+            self = xy;
+        } else if (N == 3) {
+            self = _mm_movelh_ps(xy, _mm_cvtpd_ps(_mm_load_sd(p + 2)));
+        } else {
+            self = _mm_movelh_ps(xy, _mm_cvtpd_ps(A < HK_IO_SIMD_ALIGNED ? _mm_loadu_pd(p + 2) : _mm_load_pd(p + 2)));
+        }
+    }
+};
+
+template <int N, hkMathIoMode A>
+struct unrollf_store_D {
+    static __forceinline void apply(const __m128 &self, double *__restrict p) {
+        const __m128d xy = _mm_cvtps_pd(self);
+        const __m128d zw = _mm_cvtps_pd(_mm_movehl_ps(self, self));
+        if (N == 1) {
+            _mm_store_sd(p, xy);
+        } else if (A < HK_IO_SIMD_ALIGNED) {
+            _mm_storeu_pd(p, xy);
+            if (N == 4) {
+                _mm_storeu_pd(p + 2, zw);
+            }
+        } else {
+            _mm_store_pd(p, xy);
+            if (N == 4) {
+                _mm_store_pd(p + 2, zw);
+            }
+        }
+        if (N == 3) {
+            _mm_store_sd(p + 2, zw);
+        }
+    }
+};
+
+template <int N, hkMathIoMode A>
 struct unrollf_loadH;
 
 template <hkMathIoMode A>
 struct unrollf_loadH<1, A> {
     static __forceinline void apply(__m128 &self, const hkHalf *__restrict p) {
         self = _mm_castsi128_ps(_mm_cvtsi32_si128(p->getStorage() << 16));
+    }
+};
+
+template <hkMathIoMode A>
+struct unrollf_loadH<2, A> {
+    static __forceinline void apply(__m128 &self, const hkHalf *__restrict p) {
+        const __m128i h = _mm_castps_si128(_mm_load_ss(reinterpret_cast<const float *>(p)));
+        self = _mm_castsi128_ps(_mm_unpacklo_epi16(_mm_setzero_si128(), h));
+    }
+};
+
+template <hkMathIoMode A>
+struct unrollf_loadH<3, A> {
+    static __forceinline void apply(__m128 &self, const hkHalf *__restrict p) {
+        __m128 xy;
+        __m128 z;
+        unrollf_loadH<2, A>::apply(xy, p);
+        unrollf_loadH<1, A>::apply(z, p + 2);
+        self = _mm_movelh_ps(xy, z);
     }
 };
 
@@ -903,6 +964,26 @@ __forceinline void hkVector4f::load(const float *p) {
 template <int N>
 __forceinline void hkVector4f::load(const float *p) {
     hkVector4_AdvancedInterface::unrollf_load<N, HK_IO_SIMD_ALIGNED>::apply(m_quad, p);
+}
+
+template <int N, hkMathIoMode A>
+__forceinline void hkVector4f::load(const double *p) {
+    hkVector4_AdvancedInterface::unrollf_load_D<N, A>::apply(m_quad, p);
+}
+
+template <int N>
+__forceinline void hkVector4f::load(const double *p) {
+    hkVector4_AdvancedInterface::unrollf_load_D<N, HK_IO_SIMD_ALIGNED>::apply(m_quad, p);
+}
+
+template <int N, hkMathIoMode A>
+__forceinline void hkVector4f::store(double *p) const {
+    hkVector4_AdvancedInterface::unrollf_store_D<N, A>::apply(m_quad, p);
+}
+
+template <int N>
+__forceinline void hkVector4f::store(double *p) const {
+    hkVector4_AdvancedInterface::unrollf_store_D<N, HK_IO_SIMD_ALIGNED>::apply(m_quad, p);
 }
 
 template <int N, hkMathIoMode A>

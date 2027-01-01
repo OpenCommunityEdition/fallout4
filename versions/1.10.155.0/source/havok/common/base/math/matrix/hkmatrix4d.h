@@ -22,16 +22,20 @@ class hkMatrix4d {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkMatrix4d);
     HK_DECLARE_POD_TYPE();
-    hkVector4d &getColumn(int);
-    const hkVector4d &getColumn(int) const;
-    void setColumn(int, const hkVector4d &);
-    void getRow(int, hkVector4d &) const;
+    hkVector4d &getColumn(int i);
+    const hkVector4d &getColumn(int i) const;
+    template <int I> const hkVector4d &getColumn() const;
+    template <int I> void setColumn(const hkVector4d &c);
+    void setColumn(int i, const hkVector4d &c);
+    template <int ROW, int COL> const hkSimdDouble64 getElement() const;
+    template <int I> void getRow(hkVector4d &r) const;
+    void getRow(int i, hkVector4d &r) const;
     void setRow(int, const hkVector4d &);
     const double &operator()(int, int) const;
     double &operator()(int, int);
-    void setRows(const hkVector4d &, const hkVector4d &, const hkVector4d &, const hkVector4d &);
+    void setRows(const hkVector4d &r0, const hkVector4d &r1, const hkVector4d &r2, const hkVector4d &r3);
     void getRows(hkVector4d &, hkVector4d &, hkVector4d &, hkVector4d &) const;
-    void setCols(const hkVector4d &, const hkVector4d &, const hkVector4d &, const hkVector4d &);
+    void setCols(const hkVector4d &c0, const hkVector4d &c1, const hkVector4d &c2, const hkVector4d &c3);
     void getCols(hkVector4d &, hkVector4d &, hkVector4d &, hkVector4d &) const;
     void setZero();
     void setDiagonal(const hkVector4d &);
@@ -44,14 +48,14 @@ public:
     void set(const hkQTransformd &);
     void set(const hkTransformd &);
     void get(hkTransformd &) const;
-    void get4x4ColumnMajor(double *) const;
     void get4x4ColumnMajor(float *) const;
-    void set4x4ColumnMajor(const double *);
+    void get4x4ColumnMajor(double *) const;
     void set4x4ColumnMajor(const float *);
-    void get4x4RowMajor(double *) const;
+    void set4x4ColumnMajor(const double *);
     void get4x4RowMajor(float *) const;
-    void set4x4RowMajor(const double *);
+    void get4x4RowMajor(double *) const;
     void set4x4RowMajor(const float *);
+    void set4x4RowMajor(const double *);
     bool isApproximatelyEqual(const hkMatrix4d &, const hkSimdDouble64 &) const;
     unsigned int isApproximatelyIdentity(const hkSimdDouble64 &) const;
     hkResult setInverse(const hkMatrix4d &, const hkSimdDouble64 &);
@@ -80,3 +84,6 @@ protected:
     hkVector4d m_col2;
     hkVector4d m_col3;
 };
+
+#include "havok/common/base/math/matrix/hktransformd.h"
+#include "havok/common/base/math/matrix/hkmatrix4d.inl"

@@ -36,7 +36,12 @@ public:
     void SetSpeed(float afSpeed) { fSpeed = afSpeed; }
     void SetDirectionAndSpeed(const NiPoint3 & arDirectionAndSpeed);
     void SetDirectionAndSpeed(const NiPoint3 & arDirection, float afSpeed);
-    void SetEulerAnglesAndSpeed(float afPitch, float afRoll, float afHeading, float afSpeed);
+    void SetEulerAnglesAndSpeed(float afPitch, float afRoll, float afHeading, float afSpeed) {
+        EulerAngles.x = afPitch;
+        EulerAngles.y = afRoll;
+        fSpeed = afSpeed;
+        EulerAngles.z = afHeading;
+    }
     void SetEulerAnglesAndSpeed(const NiPoint3 & arEulerAngles, float afSpeed) {
         EulerAngles.x = arEulerAngles.x;
         EulerAngles.y = arEulerAngles.y;

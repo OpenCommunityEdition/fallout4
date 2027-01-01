@@ -26,11 +26,26 @@ enum FurnitureAnimationFilterTypes : unsigned int {
 
 class BSFurnitureMarker {
 public:
-    BSFurnitureMarker(const BSFurnitureMarker &aCopy);
+    BSFurnitureMarker(const BSFurnitureMarker &aCopy) {
+        Position.x = aCopy.Position.x;
+        Position.y = aCopy.Position.y;
+        Position.z = aCopy.Position.z;
+        pActorMustHaveKeyword = aCopy.pActorMustHaveKeyword;
+        Heading = aCopy.Heading;
+        AllowedAnimations = aCopy.AllowedAnimations;
+    }
     BSFurnitureMarker(const NiPoint3 &, float);
     BSFurnitureMarker();
-    ~BSFurnitureMarker();
-    const BSFurnitureMarker & operator=(const BSFurnitureMarker & aRhs);
+    ~BSFurnitureMarker() {}
+    const BSFurnitureMarker & operator=(const BSFurnitureMarker & aRhs) {
+        Position.x = aRhs.Position.x;
+        Position.y = aRhs.Position.y;
+        Position.z = aRhs.Position.z;
+        Heading = aRhs.Heading;
+        pActorMustHaveKeyword = aRhs.pActorMustHaveKeyword;
+        AllowedAnimations = aRhs.AllowedAnimations;
+        return *this;
+    }
     const NiPoint3 & QPosition() const { return Position; }
     void SetPosition(const NiPoint3 &aPosition) {
         Position.x = aPosition.x;
@@ -73,7 +88,7 @@ public:
     static NiObject *CreateObject();
     BSFurnitureMarkerNode();
     virtual ~BSFurnitureMarkerNode();
-    unsigned int QNumMarkers() const;
+    unsigned int QNumMarkers() const { return MarkersA.QSize(); }
     const BSFurnitureMarker &GetMarker(unsigned int auiMarker) const;
     void AddMarker(const BSFurnitureMarker &aMarker);
     static BSFurnitureMarkerNode *FindBSFurnitureMarkerNode(NiObjectNET *apObject);

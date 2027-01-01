@@ -28,11 +28,12 @@ public:
         float m_minAnkleHeightMS;  // 0x2c
         float m_maxKneeAngleDegrees;  // 0x30
         float m_minKneeAngleDegrees;  // 0x34
-        short m_hipIndex;  // 0x38
-        short m_hipSiblingIndex;  // 0x3a
-        short m_kneeIndex;  // 0x3c
-        short m_kneeSiblingIndex;  // 0x3e
-        short m_ankleIndex;  // 0x40
+        float m_maxAnkleAngleDegrees;  // 0x38
+        short m_hipIndex;  // 0x3c
+        short m_hipSiblingIndex;  // 0x3e
+        short m_kneeIndex;  // 0x40
+        short m_kneeSiblingIndex;  // 0x42
+        short m_ankleIndex;  // 0x44
     };
     HK_DECLARE_CLASS_ALLOCATOR(hkbFootIkDriverInfo);
     static const hkClass & staticClass();

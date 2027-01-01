@@ -12,7 +12,7 @@ public:
         NoInit,
     };
     Cxform(Scaleform::Render::Color);
-    Cxform(Scaleform::Render::Cxform::NoInitType);
+    Cxform(Scaleform::Render::Cxform::NoInitType) {}
     Cxform();
     void Append(const Scaleform::Render::Cxform &);
     void Append_NonOpt(const Scaleform::Render::Cxform &);
@@ -30,7 +30,7 @@ public:
     bool IsIdentity() const;
     bool operator==(const Scaleform::Render::Cxform &) const;
     bool operator!=(const Scaleform::Render::Cxform &) const;
-    bool RequiresBlend() const;
+    bool RequiresBlend() const { return 1.0f > M[0][3]; }
     static Scaleform::Render::Cxform Identity;
     float M[2][4];  // 0x0
 };

@@ -25,7 +25,7 @@ public:
     virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
     virtual void ClearData();
-    const BGSMaterialType *QParentType() const;
+    const BGSMaterialType *QParentType() const { return pParentType; }
     const BSFixedString &QMaterialName() const { return MaterialName; }
     unsigned int QMaterialID() const { return uiMaterialID; }
     const NiColor &QMaterialColor() const { return MaterialColor; }
@@ -37,7 +37,11 @@ public:
     const BSFixedString &GetModelForBreakableFX() const;
     BGSImpactDataSet *QHavokImpactDataSet() const { return pHavokImpactDataSet; }
     static BGSMaterialType *GetMaterialFromID(unsigned int auiID);
-    static unsigned int GetIDFromMaterial(BGSMaterialType *apMaterial);
+    static unsigned int GetIDFromMaterial(BGSMaterialType *apMaterial) {
+        if (apMaterial)
+            return apMaterial->uiMaterialID;
+        return 0;
+    }
     static const NiColor &GetColorByMaterial(unsigned int auiMaterialCRC);
     static bool GetIsStairs(unsigned int auiMaterialCRC);
     static bool GetMaterialName(unsigned int auiMaterialCRC, BSFixedString &arMaterialName);

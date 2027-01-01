@@ -1,5 +1,6 @@
 #pragma once
 #include "game/ai/combat/combatcoveredpath.h"
+#include "game/ai/combat/combatcoverutilities.h"
 #include "game/ai/combat/combatsharedpath.h"
 
 template <class GoalPolicy, class SearchPolicy, class Destination>

@@ -49,7 +49,11 @@ public:
         DynamicVertexBuffer,
     };
     struct BufferCreationRequest {
-        void Setup(const BSD3DResourceCreator::BufferCreationRequest & arRequest);
+        void Setup(const BSD3DResourceCreator::BufferCreationRequest & arRequest) {
+            TypeToCreate = arRequest.TypeToCreate;
+            DataSize = arRequest.DataSize;
+            bBypassHeap = arRequest.bBypassHeap;
+        }
         void Setup(BSD3DResourceCreator::ResourceType aTypeToCreate, unsigned int aDataSize);
         union {
             BSGraphics::Buffer * pBufferToProcess;  // 0x0
@@ -60,8 +64,24 @@ public:
         bool bBypassHeap;  // 0x10
     };
     struct StructuredBufferCreationRequest {
-        void Setup(const BSD3DResourceCreator::StructuredBufferCreationRequest & arRequest);
-        void Setup(unsigned int aElementSize, unsigned int aElementCount, bool aCreateUAV, bool aCPUReadback, bool aDynamic);
+        void Setup(const BSD3DResourceCreator::StructuredBufferCreationRequest & arRequest) {
+            pBufferToProcess = 0;
+            pSrcData = 0;
+            ElementSize = arRequest.ElementSize;
+            ElementCount = arRequest.ElementCount;
+            CreateUAV = arRequest.CreateUAV;
+            CPUReadback = arRequest.CPUReadback;
+            Dynamic = arRequest.Dynamic;
+        }
+        void Setup(unsigned int aElementSize, unsigned int aElementCount, bool aCreateUAV, bool aCPUReadback, bool aDynamic) {
+            ElementSize = aElementSize;
+            ElementCount = aElementCount;
+            pBufferToProcess = 0;
+            pSrcData = 0;
+            CPUReadback = aCPUReadback;
+            CreateUAV = aCreateUAV;
+            Dynamic = aDynamic;
+        }
         BSGraphics::StructuredBuffer * pBufferToProcess;  // 0x0
         void * pSrcData;  // 0x8
         unsigned int ElementSize;  // 0x10
@@ -71,8 +91,16 @@ public:
         bool Dynamic;  // 0x1a
     };
     struct TextureCreationRequest {
-        void Setup(const BSD3DResourceCreator::TextureCreationRequest & arRequest);
-        void Setup(BSGraphics::Texture * apTexture, D3D11_SUBRESOURCE_DATA * apSubResourceData, D3D11_TEXTURE2D_DESC * apDesc);
+        void Setup(const BSD3DResourceCreator::TextureCreationRequest & arRequest) {
+            pTexture = arRequest.pTexture;
+            pSubResourceData = arRequest.pSubResourceData;
+            pDesc = arRequest.pDesc;
+        }
+        void Setup(BSGraphics::Texture * apTexture, D3D11_SUBRESOURCE_DATA * apSubResourceData, D3D11_TEXTURE2D_DESC * apDesc) {
+            pTexture = apTexture;
+            pSubResourceData = apSubResourceData;
+            pDesc = apDesc;
+        }
         BSGraphics::Texture * pTexture;  // 0x0
         D3D11_SUBRESOURCE_DATA * pSubResourceData;  // 0x8
         D3D11_TEXTURE2D_DESC * pDesc;  // 0x10

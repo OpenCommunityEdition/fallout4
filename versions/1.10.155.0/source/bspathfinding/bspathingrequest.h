@@ -65,7 +65,7 @@ public:
     void SetAllowUnattachedCell(bool aAllowUnattachedCell);
     bool QMustQueue() const;
     void SetMustQueue(bool abRH);
-    void SetOrigin(const BSPathingLocation & arOrigin);
+    void SetOrigin(const BSPathingLocation & arOrigin) { Start.SetLocation(arOrigin); }
     BSPathingLocation & GetOrigin();
     const BSPathingLocation & GetOrigin() const;
     void ClearOriginTriangleData();
@@ -82,8 +82,8 @@ public:
     bool ResolveDestinationNavMeshInfo(FindTriangleForLocationFilter & arFilter);
     bool ResolveDestinationToClosestNavmeshAndTriangle();
     bool ResolveDestinationToClosestNavmeshAndTriangle(FindTriangleForLocationFilter & arFilter);
-    void SetActorRadius(float aRadius);
-    float GetActorRadius() const;
+    void SetActorRadius(float aRadius) { ActorAttributes.SetRadius(aRadius); }
+    float GetActorRadius() const { return ActorAttributes.QRadius(); }
     void SetActorHeight(float aHeight);
     float GetActorHeight() const;
     void SetActorFloatHeight(float afFloatHeight);
@@ -100,21 +100,21 @@ public:
     void SetGoalAngleToFace(float afTargetAngle, float afTolerance);
     void SetGoalPointToFace(const NiPoint3 & arPoint, float afTolerance) { Goal.SetPointToFace(arPoint, afTolerance); }
     void SetGoalAngleTolerance(float afTolerance) { Goal.fTargetAngleTolerance = afTolerance; }
-    void ClearGoalFaceTarget();
+    void ClearGoalFaceTarget() { Goal.ClearFaceTarget(); }
     bool GetFaceTargetAtGoal() const;
     float GetGoalAngleToFace(float afOnFailureValue) const;
     bool HasGoalAngleToFace() const;
-    void SetNormalizedSpeedAtGoal(float afSpeed);
-    float QNormalizedSpeedAtGoal() const;
+    void SetNormalizedSpeedAtGoal(float afSpeed) { Goal.SetNormalizedSpeedAtGoal(afSpeed); }
+    float QNormalizedSpeedAtGoal() const { return Goal.QNormalizedSpeedAtGoal(); }
     void SetStartsMoving(bool aStartsMoving);
     bool QStartsMoving() const;
     NiPointer<BSPathingAvoidNodeArray> & GetAvoidNodeArray();
     const NiPointer<BSPathingAvoidNodeArray> & GetAvoidNodeArray() const;
     void SetAvoidNodeArray(const NiPointer<BSPathingAvoidNodeArray> & aspAvoidNodeArray);
     void RemoveAvoidNodes(BSPathingAvoidNode::AVOID_NODE_TYPE aeType);
-    unsigned char QTraversalFlags() const;
+    unsigned char QTraversalFlags() const { return ActorAttributes.QTraversalFlags(); }
     void SetTraversalFlags(const unsigned char aucTraversalFlags);
-    bool GetAllowIncompletePath() const;
+    bool GetAllowIncompletePath() const { return SearchParameters.QFlag(BSPathingSearchParameters::ALLOW_INCOMPLETE_PATH); }
     void SetAllowIncompletePath(bool abAllow);
     bool QUsePreferredPath() const;
     void SetUsePreferredPath(bool abUsePreferredPath);

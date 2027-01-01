@@ -18,12 +18,14 @@ protected:
 public:
     BGSSoundDescriptor() : pCategory(0), uiAlternateID(0) {}
     virtual ~BGSSoundDescriptor();
-    const unsigned int GetType() const;
-    float GetMaxAudibleDistance() const;
-    bool GetIsLoop() const;
-    const BGSSoundCategory *QCategory() const;
+    const unsigned int GetType() const { return DoGetType(); }
+    float GetMaxAudibleDistance() const { return DoGetMaxAudibleDistance(); }
+    bool GetIsLoop() const { return DoGetIsLoop(); }
+    const BGSSoundCategory *QCategory() const { return pCategory; }
     void SetCategory(BGSSoundCategory *);
-    bool HasChildForm(const TESForm *apFormToLookFor, unsigned int auiRecursionLimit) const;
+    bool HasChildForm(const TESForm *apFormToLookFor, unsigned int auiRecursionLimit) const {
+        return DoHasChildForm(apFormToLookFor, auiRecursionLimit);
+    }
     unsigned int QAlternate() const { return uiAlternateID; }
 protected:
     static const CHUNK_ID CategoryChunkID = GNAM_ID;

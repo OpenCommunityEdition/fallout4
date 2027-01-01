@@ -12,8 +12,8 @@ public:
     hkDisplayCylinder(const hkVector4f &, const hkVector4f &, float, int, int);
     virtual void buildGeometry();
     virtual void getWireframeGeometry(hkArrayBase<hkVector4f> &, hkMemoryAllocator &);
-    const hkVector4f &getTop();
-    const hkVector4f &getBottom();
+    const hkVector4f &getTop() { return m_top; }
+    const hkVector4f &getBottom() { return m_bottom; }
     float getRadius() { return m_radius; }
     int getNumHeightSamples() { return m_numHeightSegments; }
     int getNumSides() { return m_numSides; }

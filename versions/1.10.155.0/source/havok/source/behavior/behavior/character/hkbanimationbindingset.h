@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/source/behavior/behavior/event/hkbevent.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/source/animation/animation/animation/hkaanimationbinding.h"
 #include "havok/source/behavior/utilities/utils/hkbassetloader.h"
@@ -17,7 +18,7 @@ class hkbAnimationBindingWithTriggers : public hkReferencedObject {
 public:
     struct Trigger {
         float m_time;  // 0x0
-        int m_eventId;  // 0x4
+        hkbEventProperty m_eventId;  // 0x8
     };
     HK_DECLARE_CLASS_ALLOCATOR(hkbAnimationBindingWithTriggers);
     virtual ~hkbAnimationBindingWithTriggers();

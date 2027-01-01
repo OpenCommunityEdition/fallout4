@@ -80,9 +80,9 @@ public:
     bool IsWaterLocation(bool aResolveIfNoTriangleInfo);
     bool IsTraversable(const unsigned char aActorTraversalFlagsC);
     unsigned char QClientByte() const { return uiClientData; }
-    unsigned char QClientByteMasked(unsigned char aucMask) const;
+    unsigned char QClientByteMasked(unsigned char aucMask) const { return uiClientData & aucMask; }
     void SetClientByte(unsigned char aiB) { uiClientData = aiB; }
-    void SetClientByteMasked(unsigned char aiB, unsigned char aucMask);
+    void SetClientByteMasked(unsigned char aiB, unsigned char aucMask) { uiClientData = (~aucMask & uiClientData) | aiB; }
     void Read(BSPathingStreamRead & aStream);
     void Write(BSPathingStreamWrite & aStream) const;
 private:

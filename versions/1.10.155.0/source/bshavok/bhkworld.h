@@ -82,7 +82,7 @@ namespace bhkWorldNS { struct ObjectRecData; }
 
 class hclBSWorld : public hclWorld {
 public:
-    hclBSWorld(const hclWorld::Options &options);
+    hclBSWorld(const hclWorld::Options &options) : hclWorld(options) {}
     void AddClothInstances(const BSTArray<hkRefPtr<hclClothInstance>, BSTArrayHeapAllocator> &arClothInstanceA);
     void RemoveClothInstances(const BSTArray<hkRefPtr<hclClothInstance>, BSTArrayHeapAllocator> &arClothInstanceA);
     void GetReadLock(BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> &arReadLock);
@@ -240,7 +240,9 @@ public:
     static bhkWorld *Getbhk(const hknpWorld *apWorld);
     static bhkWorld *Getbhk(const hknpBSWorld *apWorld);
     bool QAdded();
-    static void SetRecFunction(bhkWorldNS::OBJECTACTION aeAction, void (*apFunc)(bhkNPCollisionObject *, bhkWorldNS::ObjectRecData &));
+    static void SetRecFunction(bhkWorldNS::OBJECTACTION aeAction, void (*apFunc)(bhkNPCollisionObject *, bhkWorldNS::ObjectRecData &)) {
+        pRecFunctionA[aeAction] = apFunc;
+    }
     static void (*GetRecFunction(bhkWorldNS::OBJECTACTION aeAction))(bhkNPCollisionObject *, bhkWorldNS::ObjectRecData &);
 protected:
     static void DoObjects(NiAVObject *apObject, bhkWorldNS::ObjectRecData &arData);
@@ -267,7 +269,11 @@ public:
     static float QDebrisMaxVelocity();
     static void SetDebrisMinExtent(float af) { fDebrisMinExtent = af; }
     static float QDebrisMinExtent();
-    static float QMaxPickTime();
+    static float QMaxPickTime() {
+        if (bVatsReplay)
+            return fMaxPickTimeVATS;
+        return fMaxPickTime;
+    }
     static void SetMaxPickTimeNormal(float afTime) { fMaxPickTime = afTime; }
     static float QMaxPickTimeNormal();
     static void SetMaxPickTimeVATS(float afTime) { fMaxPickTimeVATS = afTime; }
@@ -280,8 +286,8 @@ public:
     static bool QPickTimeOverMax();
     void AddPhysicsStepListener(bhkIWorldStepListener &arListener);
     bool RemovePhysicsStepListener(bhkIWorldStepListener &arListener);
-    hknpBSWorld *AccessNPWorld() const;
-    const hknpBSWorld *GetNPWorld() const;
+    hknpBSWorld *AccessNPWorld() const { return spWorldNP; }
+    const hknpBSWorld *GetNPWorld() const { return spWorldNP; }
     bool RegisterCharacterForNextUpdate(bhkCharacterController &arCon);
     bool UnregisterCharacterForNextUpdate(bhkCharacterController &arCon);
     bool IsCharacterRegisteredForNextUpdate(bhkCharacterController &arCon);
@@ -289,7 +295,7 @@ public:
     void RemovePhysicsSystem(hknpPhysicsSystem &arPhysicsSystem);
     hknpPhysicsSystem *CreatePhysicsSystemInstance(hknpPhysicsSystemData &arPhysicsSystem, const hkTransformf &arInitialTransf);
     hknpRagdoll *CreateRagdollInstance(hknpRagdollData &arPhysicsSystem, const hkTransformf &arInitialTransf);
-    hkbnpPhysicsInterface *QPhysicsInterface() const;
+    hkbnpPhysicsInterface *QPhysicsInterface() const { return spBehaviorInterface; }
     static float QPrevUpdateTimeRemainder() { return fPrevFramePhysicsUpdateReminderS; }
     static float QUpdateTimeRemainder() { return fPhysicsUpdateRemainderS; }
     static float QUpdateTime() { return fPhysicsUpdateTimeS; }
@@ -298,7 +304,7 @@ public:
     static float QStepTime() { return fStepTimeS; }
     static float QDeltaTime() { return fDeltaTimeS; }
     static hclBSClothParameterizedWindAction *GetRandomWindActionFromPool();
-    hclBSWorld *QClothWorld();
+    hclBSWorld *QClothWorld() { return spClothWorld; }
     void SetBodyAdditionMode(hknpWorld::AdditionMode aeAdditionMode);
     void UpdateGlobalWindValues(const WindUpdateData &arUpdateData);
     void SetGlobalWindActivated(bool bActivated);
@@ -441,10 +447,12 @@ private:
     virtual void onBodyRemovedSignalImpl(hknpBSWorld *, hknpBodyId) = 0;
     virtual void onBodyAddedSignalImpl(hknpBSWorld *, hknpBodyId) = 0;
 public:
-    bhkTrapListener();
+    bhkTrapListener() : pWorld(0) {}
     void SetWorld(bhkWorld *apWorld) { pWorld = apWorld; }
-    void onBodyRemovedSignal(hknpWorld *apWorld, hknpBodyId aBodyID);
-    void onBodyAddedSignal(hknpWorld *apWorld, hknpBodyId aBodyID);
+    void onBodyRemovedSignal(hknpWorld *apWorld, hknpBodyId aBodyID) {
+        onBodyRemovedSignalImpl(static_cast<hknpBSWorld *>(apWorld), aBodyID);
+    }
+    void onBodyAddedSignal(hknpWorld *apWorld, hknpBodyId aBodyID) { onBodyAddedSignalImpl(static_cast<hknpBSWorld *>(apWorld), aBodyID); }
 protected:
     const bhkWorld *pWorld;
 };

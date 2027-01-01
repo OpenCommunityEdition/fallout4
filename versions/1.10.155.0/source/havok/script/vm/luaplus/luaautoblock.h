@@ -22,7 +22,7 @@ class LuaPluaApiStackCheck {
     hkbInternal::LuaPlus::LuaPluaApiStackCheck operator=(const hkbInternal::LuaPlus::LuaPluaApiStackCheck &);
 public:
     LuaPluaApiStackCheck(hkbInternal::lua_State *);
-    ~LuaPluaApiStackCheck();
+    ~LuaPluaApiStackCheck() {}
 private:
     hkbInternal::lua_State * m_state;  // 0x0
     const int m_top;  // 0x8

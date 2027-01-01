@@ -49,7 +49,7 @@ private:
 class ViewCasterUpdateEvent : public BSTValueEvent<ViewCasterUpdateData> {
 public:
     ViewCasterUpdateEvent(const ViewCasterUpdateData & arValue);
-    ViewCasterUpdateEvent(BSTValueEventFlag arValue);
+    ViewCasterUpdateEvent(BSTValueEventFlag arValue) {}
 };
 
 struct GrabObjectData {

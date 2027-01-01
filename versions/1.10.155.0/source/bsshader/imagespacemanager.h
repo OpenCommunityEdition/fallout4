@@ -303,17 +303,21 @@ public:
     static void Copy(int auiSrc, int auiDst);
     static void Gamma(int auiSrc, int auiDst, bool abResizeToFullResolution);
     void UpdateDynamicGeometry();
-    float QHDRParameterDataFloat(unsigned int auiData) const;
-    float QCinematicParameterDataFloat(unsigned int auiData) const;
-    float QTintParameterDataFloat(unsigned int auiData) const;
-    float QModParameterDataFloat(unsigned int auiData) const;
+    float QHDRParameterDataFloat(unsigned int auiData) const { return kCurrentEOFData.kBaseData.fHDRDataA[auiData]; }
+    float QCinematicParameterDataFloat(unsigned int auiData) const { return kCurrentEOFData.kBaseData.fCinematicDataA[auiData]; }
+    float QTintParameterDataFloat(unsigned int auiData) const { return kCurrentEOFData.kBaseData.fTintDataA[auiData]; }
+    float QModParameterDataFloat(unsigned int auiData) const { return kCurrentEOFData.kModData.fDataA[auiData]; }
     void SetBaseData(const ImageSpaceBaseData * apBaseData);
     void SetOverrideBaseData(const ImageSpaceBaseData * apBaseData);
     const ImageSpaceBaseData * QOverrideBaseData() const { return pOverRideBaseData; }
     void SetUnderwaterBaseData(const ImageSpaceBaseData * apBaseData);
     const ImageSpaceBaseData * QUnderwaterBaseData() const { return pUnderwaterBaseData; }
     ImageSpaceBaseData * GetConsoleBaseData();
-    const ImageSpaceBaseData * GetCurrentBaseData() const;
+    const ImageSpaceBaseData * GetCurrentBaseData() const {
+        if (!pOverRideBaseData)
+            return pBaseData;
+        return pOverRideBaseData;
+    }
     void ResetToBaseData();
     void PushEOFData();
     void RestoreEOFData();
@@ -322,7 +326,11 @@ public:
     void ApplyModDataLimited(const ImageSpaceModData & aModData);
     void FinishApplyModifiers();
     void SetLUTData(const ImageSpaceLUTData * apLUTData);
-    const ImageSpaceLUTData * GetLUTData() const;
+    const ImageSpaceLUTData * GetLUTData() const {
+        if (!pOverrideLUTData)
+            return &LUTData;
+        return pOverrideLUTData;
+    }
     void SetOverrideLUTData(const ImageSpaceLUTData * apLUTData);
     static void GetRadialBlurCenterFromWorldBound(const NiBound & aWorldBound, NiPoint2 & aCenter);
     static void GetDepthOfFieldParamsFromPoint(const NiPoint3 & aWorldPoint, NiPoint2 & aParams);
@@ -335,17 +343,22 @@ public:
     const NiColorA & GetRefractionTint() const { return kRefractionTint; }
     const ImageSpaceBaseData & QInitBaseData() { return kInitBaseData; }
     static BSReadWriteLock & QBaseDataLock() { return kBaseDataLock; }
-    BSTriShape * QScreenTriShape() const;
-    BSTriShape * QScreenTriShapeColors() const;
-    BSTriShape * QPartialScreenTriShape() const;
+    BSTriShape * QScreenTriShape() const { return spScreenTriShape; }
+    BSTriShape * QScreenTriShapeColors() const { return spScreenTriShapeColors; }
+    BSTriShape * QPartialScreenTriShape() const { return spPartialScreenTriShape; }
     void SetMotionBlurParams(float aIntensity, float aMaxBlur) {
         MotionBlurIntensity = aIntensity;
         MotionBlurMaxBlur = aMaxBlur;
     }
     float QMotionBlurIntensity() const;
     float QMotionBlurMaxBlur() const { return MotionBlurMaxBlur; }
-    bool QUseBokehDepthOfField() const;
-    void SetForceNoBokehDepthOfField(bool aBokeh);
+    bool QUseBokehDepthOfField() const { return UseBokehDepthOfField && ForceNoBokehDepthOfField == 0; }
+    void SetForceNoBokehDepthOfField(bool aBokeh) {
+        if (aBokeh)
+            ++ForceNoBokehDepthOfField;
+        else
+            --ForceNoBokehDepthOfField;
+    }
     NiPointer<BSTriShape> QDynamicScreenTriShape() const;
 protected:
     void InitEffects();

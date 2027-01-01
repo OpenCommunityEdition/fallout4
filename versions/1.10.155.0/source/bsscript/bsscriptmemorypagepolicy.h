@@ -66,7 +66,7 @@ struct IMemoryPagePolicy {
 protected:
     IMemoryPagePolicy(const IMemoryPagePolicy &);
 public:
-    IMemoryPagePolicy() {  }
+    IMemoryPagePolicy() {}
 protected:
     IMemoryPagePolicy &operator=(const IMemoryPagePolicy &);
 

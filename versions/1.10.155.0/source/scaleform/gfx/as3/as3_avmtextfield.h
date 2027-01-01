@@ -27,26 +27,26 @@ public:
     };
     Scaleform::GFx::AS3::AvmTextField::CSSHolder * GetCSSData() const;
     AvmTextField(Scaleform::GFx::TextField *);
-    virtual const char * GetDefaultASClassName() const;
+    virtual const char * GetDefaultASClassName() const { return "flash.text.TextField"; }
     virtual Scaleform::GFx::AvmInteractiveObjBase * ToAvmInteractiveObjBase();
-    virtual Scaleform::GFx::AvmSpriteBase * ToAvmSpriteBase();
-    virtual Scaleform::GFx::AvmButtonBase * ToAvmButttonBase();
+    virtual Scaleform::GFx::AvmSpriteBase * ToAvmSpriteBase() { return 0; }
+    virtual Scaleform::GFx::AvmButtonBase * ToAvmButttonBase() { return 0; }
     virtual Scaleform::GFx::AvmTextFieldBase * ToAvmTextFieldBase();
-    virtual Scaleform::GFx::AvmDisplayObjContainerBase * ToAvmDispContainerBase();
+    virtual Scaleform::GFx::AvmDisplayObjContainerBase * ToAvmDispContainerBase() { return 0; }
     virtual bool OnEvent(const Scaleform::GFx::EventId &);
     virtual void OnEventLoad();
     virtual void OnEventUnload();
-    virtual bool OnUnloading(bool);
-    virtual bool HasEventHandler(const Scaleform::GFx::EventId &) const;
-    virtual bool ActsAsButton() const;
-    virtual void CloneInternalData(const Scaleform::GFx::InteractiveObject *);
-    virtual void CopyPhysicalProperties(const Scaleform::GFx::InteractiveObject *);
+    virtual bool OnUnloading(bool) { return true; }
+    virtual bool HasEventHandler(const Scaleform::GFx::EventId &) const { return false; }
+    virtual bool ActsAsButton() const { return false; }
+    virtual void CloneInternalData(const Scaleform::GFx::InteractiveObject *) { }
+    virtual void CopyPhysicalProperties(const Scaleform::GFx::InteractiveObject *) { }
     virtual const char * GetAbsolutePath(Scaleform::String *) const;
-    virtual unsigned int GetCursorType() const;
+    virtual unsigned int GetCursorType() const { return 0; }
     virtual void OnFocus(Scaleform::GFx::InteractiveObject::FocusEventType, Scaleform::GFx::InteractiveObject *, unsigned int, Scaleform::GFx::FocusMovedType);
-    virtual void OnGettingKeyboardFocus(unsigned int, Scaleform::GFx::FocusMovedType);
+    virtual void OnGettingKeyboardFocus(unsigned int, Scaleform::GFx::FocusMovedType) { }
     virtual bool OnKeyEvent(const Scaleform::GFx::EventId &, int *);
-    virtual bool OnLosingKeyboardFocus(Scaleform::GFx::InteractiveObject *, unsigned int, Scaleform::GFx::FocusMovedType);
+    virtual bool OnLosingKeyboardFocus(Scaleform::GFx::InteractiveObject *, unsigned int, Scaleform::GFx::FocusMovedType) { return true; }
     virtual bool IsFocusEnabled(Scaleform::GFx::FocusMovedType) const;
     virtual bool IsTabable() const;
     virtual bool HasStyleSheet() const;
@@ -57,8 +57,8 @@ public:
     virtual void OnScroll();
     virtual bool OnEditorInsertingText(unsigned __int64, unsigned __int64, const wchar_t *, unsigned int);
     virtual bool OnEditorRemovingText(unsigned __int64, unsigned __int64, unsigned int);
-    virtual bool UpdateTextFromVariable();
-    virtual void UpdateVariable();
+    virtual bool UpdateTextFromVariable() { return false; }
+    virtual void UpdateVariable() { }
     virtual const Scaleform::GFx::Text::StyleManager * GetStyleSheet() const;
     Scaleform::GFx::TextField * GetTextField() const;
     Scaleform::GFx::TextFieldDef * GetTextFieldDef() const;

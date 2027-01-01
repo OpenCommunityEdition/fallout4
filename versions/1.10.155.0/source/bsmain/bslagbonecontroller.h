@@ -43,7 +43,7 @@ public:
     const NiPoint3 & QLocalPosition() const { return LocalPosition; }
     const NiQuaternion & QLocalRotation() const { return LocalRotation; }
     float QMaxDistance() const { return fMaxDistance; }
-    float GetMaxDistanceSqr() const;
+    float GetMaxDistanceSqr() const { return fMaxDistance * fMaxDistance; }
     virtual void Update(NiUpdateData &arUpdateData);
     virtual bool TargetIsRequiredType() const;
     virtual void SetTarget(NiObjectNET *apTarget);

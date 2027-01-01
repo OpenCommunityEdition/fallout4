@@ -61,7 +61,7 @@ public:
     virtual float getFromGeneratorBlendOutTime();
     virtual float getToGeneratorBlendInTime();
     float QTimeInTransition() const { return m_timeInTransition; }
-    hkBool QApplySelfTransition() const;
+    hkBool QApplySelfTransition() const { return hkBool(m_toGeneratorSelfTransitionMode.val() != 1); }
     void SetTimeInTransition(float);
     void SetApplySelfTransition(hkBool abApplySelfTransition);
 private:

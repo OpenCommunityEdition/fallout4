@@ -82,9 +82,17 @@ public:
     virtual hkReferencedObject * createInternalState();
     virtual void getInternalState(hkReferencedObject &) const;
     virtual void setInternalState(const hkReferencedObject &);
-    hkbLayer * getLayer(int index) const;
-    hkbLayerGenerator::LayerInternalState * getLayerInternalState(int index);
-    const hkbLayerGenerator::LayerInternalState * getLayerInternalState(int index) const;
+    hkbLayer * getLayer(int index) const { return m_layers.begin()[index]; }
+    hkbLayerGenerator::LayerInternalState * getLayerInternalState(int index) {
+        if (index >= 0 && index < m_layerInternalStates.getSize())
+            return &m_layerInternalStates.begin()[index];
+        return 0;
+    }
+    const hkbLayerGenerator::LayerInternalState * getLayerInternalState(int index) const {
+        if (index >= 0 && index < m_layerInternalStates.getSize())
+            return &m_layerInternalStates.begin()[index];
+        return 0;
+    }
     static const hkInternalClassMember Members[0];
     hkArray<hkbLayer *, hkContainerHeapAllocator> m_layers;  // 0x88
     short m_indexOfSyncMasterChild;  // 0x98

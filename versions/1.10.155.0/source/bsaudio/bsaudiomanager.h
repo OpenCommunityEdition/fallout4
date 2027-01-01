@@ -40,7 +40,7 @@ namespace BSResource { struct ID; }
 namespace BSAudioUtil {
 
 struct MasterVolumeChangedEvent {
-    MasterVolumeChangedEvent(float aNewVolume);
+    MasterVolumeChangedEvent(float aNewVolume) : NewVolume(aNewVolume) {}
     float NewVolume;  // 0x0
 };
 
@@ -75,7 +75,7 @@ public:
     void Initialize(BSAudioInit & arAudioInitializer);
     void Shutdown();
     bool IsAudioRunningDisabled() const;
-    bool IsAudioInitialized() const;
+    bool IsAudioInitialized() const { return (uiStateFlags & 1) != 0; }
     void SuspendAudioThread();
     void ResumeAudioThread();
     void SetAudioThreadSleepTime(unsigned int auiSleepMilliseconds);
@@ -140,7 +140,7 @@ public:
     float GetListenerDistance(const NiPoint3 & arEmitterPosition) const;
     float GetListenerDistanceSq(const NiPoint3 & arEmitterPosition) const;
     void ApplyReverbType(unsigned char aucReverbIndex, const BSIReverbType * apReverbType, unsigned __int64 auiTransitionMS);
-    float GetMasterVolume() const;
+    float GetMasterVolume() const { return fMasterVolume; }
     void SetMasterVolume(float afNewVol);
     void MasterVolumeChangedSinkRegistrar(bool aAdd, BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent> * apSink);
     void SetAudioCacheSize(unsigned int auiNewSize);
@@ -158,10 +158,14 @@ public:
     bool (*GetNumericIDCallback() const)(unsigned int, const BSISoundDescriptor *&);
     void SetNameIDCallback(bool (*)(const char *, const BSISoundDescriptor *&));
     bool (*GetNameIDCallback() const)(const char *, const BSISoundDescriptor *&);
-    void SetAudioCallbacks(BSAudioCallbacks aCallbacks);
+    void SetAudioCallbacks(BSAudioCallbacks aCallbacks) {
+        AudioCallbacks.pfnIDCallback = aCallbacks.pfnIDCallback;
+        AudioCallbacks.pfnNameCallback = aCallbacks.pfnNameCallback;
+        AudioCallbacks.pPostProcessCallback = aCallbacks.pPostProcessCallback;
+    }
     void SetSpeedOfSound(float afSpeedInUnitsPerSecond);
     static unsigned int OutstandingIOTasks();
-    const BSAudioInit & QInitSettings() const;
+    const BSAudioInit & QInitSettings() const { return InitSettings; }
     unsigned char QCurrentAsyncThreshold() const;
     void SetAsyncThreshold(unsigned char aucThreshold);
     void SignalSeekComplete(unsigned int auiSoundID);
@@ -198,9 +202,9 @@ protected:
     unsigned int GetMultisoundMasterID(unsigned int auiMultisoundID) const;
     void UpdateMultisounds();
     bool IsInitializationMessage(const SOUND_MSG aMsg) const;
-    bool GetFlag(unsigned int auiFlag) const;
-    void SetFlag(unsigned int auiFlag);
-    void ClearFlag(unsigned int auiFlag);
+    bool GetFlag(unsigned int auiFlag) const { return (uiStateFlags & auiFlag) != 0; }
+    void SetFlag(unsigned int auiFlag) { uiStateFlags |= auiFlag; }
+    void ClearFlag(unsigned int auiFlag) { uiStateFlags &= ~auiFlag; }
 private:
     static const unsigned int BSAM_MANAGER_INITIALIZED;
     static const unsigned int BSAM_PLATFORM_INITIALIZED;

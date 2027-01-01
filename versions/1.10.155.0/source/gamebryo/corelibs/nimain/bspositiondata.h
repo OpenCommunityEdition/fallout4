@@ -28,7 +28,7 @@ public:
     virtual bool IsEqual(NiObject *apObject);
     static NiObject *CreateObject();
     BSPositionData(unsigned int auiSize, unsigned int auiSkinningDataSize);
-    BSPositionData();
+    BSPositionData() : NiExtraData(TagS), pData(0), pSkinningData(0), uiSize(0), uiSkinningDataSize(0), uiUsers(1) {}
     virtual ~BSPositionData();
     const unsigned short *QData() const { return pData; }
     unsigned short *QDataForWrite() { return pData; }

@@ -16,18 +16,18 @@ public:
     int QDetectionLevel() const;
     int QVisualDetectionLevel() const;
     int QSoundDetectionLevel() const;
-    DetectionLevels QDetectionLevels() const;
-    DETECTION_TYPE QDetectionType() const;
-    bool QLOS() const;
-    bool Q360LOS() const;
-    ACTOR_LOS_LOCATION QLOSLocation() const;
-    AITimeStamp QLast360LOSTimeStamp() const;
+    DetectionLevels QDetectionLevels() const { return DetectionLevel; }
+    DETECTION_TYPE QDetectionType() const { return static_cast<DETECTION_TYPE>(nDetectionType); }
+    bool QLOS() const { return bLOS != 0; }
+    bool Q360LOS() const { return b360LOS != 0; }
+    ACTOR_LOS_LOCATION QLOSLocation() const { return static_cast<ACTOR_LOS_LOCATION>(nLOSLocation); }
+    AITimeStamp QLast360LOSTimeStamp() const { return fLast360LOSTimeStamp; }
     const NiPoint3 & QLast360LOSLocation() const { return Last360LOSLocation; }
     const NiPoint3 & QLastVisibleLocation() const { return LastVisibleLocation; }
-    AITimeStamp QLastDetectedTimeStamp() const;
+    AITimeStamp QLastDetectedTimeStamp() const { return fLastDetectedTimeStamp; }
     const NiPoint3 & QLastDetectedLocation() const { return LastDetectedLocation; }
-    AITimeStamp QDetectionRunTimeStamp() const;
-    NiPoint3 QDetectedEventLocation() const;
+    AITimeStamp QDetectionRunTimeStamp() const { return fDetectionRunTimeStamp; }
+    NiPoint3 QDetectedEventLocation() const { return DetectedEventLocation; }
     void SetDetectionData(DetectionLevels aDetectionLevel, DETECTION_TYPE aeDetectionType, bool abLOS, bool ab360LOS, ACTOR_LOS_LOCATION aeLOSLocation, const NiPoint3 & arTargetLocation, const NiPoint3 & arDetectedLocation, const NiPoint3 & arVisibleLocation);
     void SetDetectionTime(float afTime);
     void Clear();

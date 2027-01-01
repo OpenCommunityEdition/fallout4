@@ -48,7 +48,7 @@ struct PathBasic {
 
 class TessBase {
 public:
-    virtual ~TessBase();
+    virtual ~TessBase() {}
     virtual void Clear() = 0;
     virtual float GetLastX() const = 0;
     virtual float GetLastY() const = 0;
@@ -86,9 +86,9 @@ public:
     virtual void GetMesh(unsigned int, Scaleform::Render::TessMesh *) const {}
     virtual unsigned int GetVertices(Scaleform::Render::TessMesh *, Scaleform::Render::TessVertex *, unsigned int) const { return 0; }
     virtual void GetTrianglesI16(unsigned int, unsigned short *, unsigned int, unsigned int) const {}
-    unsigned __int64 GetNumPaths() const;
+    unsigned __int64 GetNumPaths() const { return Paths.GetSize(); }
     const Scaleform::Render::PathBasic & GetPath(unsigned int) const;
-    unsigned __int64 GetNumVertices() const;
+    unsigned __int64 GetNumVertices() const { return Vertices.GetSize(); }
     const Scaleform::Render::VertexBasic & GetVertex(unsigned int) const;
     void Scale(float, float);
 private:
@@ -99,7 +99,7 @@ private:
 
 class TransformerBase {
 public:
-    virtual ~TransformerBase();
+    virtual ~TransformerBase() {}
     virtual void Transform(float *, float *) const = 0;
     virtual float GetScale() const = 0;
     virtual float GetXScale() const = 0;

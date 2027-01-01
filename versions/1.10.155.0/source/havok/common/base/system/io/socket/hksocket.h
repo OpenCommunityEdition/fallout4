@@ -46,8 +46,8 @@ public:
     virtual hkSocket *pollForNewClient() = 0;
     virtual void getAddress(hkStringBuf &, int &) const;
     HK_DECLARE_CLASS_ALLOCATOR(hkSocket);
-    hkStreamReader &getReader();
-    hkStreamWriter &getWriter();
+    hkStreamReader &getReader() { return m_reader; }
+    hkStreamWriter &getWriter() { return m_writer; }
 protected:
     hkSocket();
 public:

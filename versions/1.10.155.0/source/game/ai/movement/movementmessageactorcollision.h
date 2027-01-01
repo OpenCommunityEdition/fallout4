@@ -18,7 +18,7 @@ public:
     virtual void Write(BSPathingStreamWrite &) const;
     virtual void Read(BSPathingStreamRead &);
     virtual void FixupNumericID(BSPathingNumericIDVisitor &);
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QOtherActor() const;
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QOtherActor() const { return hOtherActor; }
 private:
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hOtherActor;  // 0x10
 };

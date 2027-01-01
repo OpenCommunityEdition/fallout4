@@ -159,7 +159,10 @@ public:
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual void FinishLoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatAreaHoldPosition");
+        return uiclassType;
+    }
 protected:
     bool QActiveAreaValid() const { return iActiveAreaIndex >= 0; }
     CombatAreaHoldPosition::HOLD_AREA QActiveAreaType() const;

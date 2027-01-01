@@ -13,7 +13,7 @@ public:
         HK_PROCESS_TYPE_UNKNOWN = -1,
         HK_PROCESS_TYPE_BEHAVIOR = 1,
     };
-    virtual ~hkProcess();
+    virtual ~hkProcess() {}
     virtual int getProcessTag() = 0;
     virtual ProcessType getType() const;
     virtual void getConsumableCommands(unsigned char *&, int &);

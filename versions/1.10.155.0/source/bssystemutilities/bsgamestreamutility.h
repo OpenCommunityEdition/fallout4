@@ -14,9 +14,9 @@ protected:
 public:
     static BSGameStreamUtility & QInstance();
     void Initialize(bool aSkipStreamInstall, bool aFakeInstallEnabled, unsigned int aFakeInstallETA, unsigned int aFirstChunkId, unsigned int aLastChunkId, bool aSetHighInstallPriority, bool aEmulationMode);
-    void Destroy();
-    float GetInstallProgress();
-    bool IsAllGameDataAvailable();
+    void Destroy() { doDestroy(); }
+    float GetInstallProgress() { return doGetInstallProgress(); }
+    bool IsAllGameDataAvailable() { return doGetAllGameDataAvailable(); }
 protected:
     bool EmulationMode;  // 0x8
     bool SkipStreamInstall;  // 0x9

@@ -44,7 +44,9 @@ protected:
     void AddBlockToList(HeapBlock * apNewBlock);
     void AddBlockToFreeList(HeapBlock * apBlock);
     void RemoveBlockFromFreeList(HeapBlock * apBlock);
-    static unsigned __int64 GetSmallFreeListForSize(unsigned __int64 auiSize);
+    static unsigned __int64 GetSmallFreeListForSize(unsigned __int64 auiSize) {
+        return (auiSize + 15 >> 4 > 1 ? auiSize + 15 >> 4 : 1) - 1;
+    }
     static unsigned __int64 GetLargeFreeTreeForSize(unsigned __int64 auiSize);
     virtual void * AllocateAlignImpl(unsigned __int64 auiSize, unsigned int auiAlignment);
     virtual void * TryAllocateImpl(unsigned __int64 auiSize, unsigned int auiAlignment);

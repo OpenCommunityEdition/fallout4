@@ -32,11 +32,11 @@ public:
     hknpSpaceSplitter(SpaceSplitterType);
     virtual ~hknpSpaceSplitter() {}
     int getCellIdx(const hkVector4f &pos) const;
-    int getNumCells() const;
+    int getNumCells() const { return m_numGridCells.val(); }
     static int getLinkIdx(int cellIdx0, int cellIdx1);
-    static int isLinkFlipped(int cellIdx0, int cellIdx1);
+    static int isLinkFlipped(int cellIdx0, int cellIdx1) { return static_cast<unsigned int>(cellIdx1 - cellIdx0) >> 31; }
     static int getLinkIdxUnchecked(int, int);
-    int getNumLinks() const;
+    int getNumLinks() const { return m_numLinks.val(); }
     void islandActivated(int, const hkAabb &);
     void setNumCells(int);
     void applyThreadData(const hknpSpaceSplitterData *, int, const hkIntSpaceUtil *);

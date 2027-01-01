@@ -14,7 +14,7 @@ class NiPoint3InterpController : public NiSingleInterpController {
 protected:
     virtual void GetTargetPoint3Value(NiPoint3 &) = 0;
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     void CopyMembers(NiPoint3InterpController *pkDest, NiCloningProcess &kCloning);
     virtual void LoadBinary(NiStream &kStream);
     virtual void LinkObject(NiStream &kStream);

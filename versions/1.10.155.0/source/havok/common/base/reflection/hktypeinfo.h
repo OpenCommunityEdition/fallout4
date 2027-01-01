@@ -9,14 +9,14 @@ public:
     typedef void (*CleanupLoadedObjectFunction)(void *);
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkTypeInfo);
     hkTypeInfo(const char *, const char *, void (*)(void *, int), void (*)(void *), const void *, unsigned __int64);
-    const char *getTypeName() const;
+    const char *getTypeName() const { return m_typeName; }
     const char *getScopedName() const;
-    const void *getVtable() const;
+    const void *getVtable() const { return m_vtable; }
     void cleanupLoadedObject(void *) const;
     void finishLoadedObject(void *, int) const;
     void finishLoadedObjectWithoutTracker(void *, int) const;
-    hkBool hasFinishFunction() const;
-    hkBool hasCleanupFunction() const;
+    hkBool hasFinishFunction() const { return hkBool(m_finishLoadedObjectFunction != 0); }
+    hkBool hasCleanupFunction() const { return hkBool(m_cleanupLoadedObjectFunction != 0); }
     unsigned __int64 getSize() const;
     hkBool isVirtual() const;
 private:

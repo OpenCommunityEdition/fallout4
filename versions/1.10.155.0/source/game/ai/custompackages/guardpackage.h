@@ -43,7 +43,7 @@ public:
     virtual void LoadGame(ActorPackageLoadFormBuffer * apCustomLoadGameBuffer);
     virtual void InitLoadGame(ActorPackageLoadFormBuffer * apLoadGameBuffer);
     GuardActorPackageData::GUARD_STATE GetState() const { return eState; }
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > GetWarnedActor() const;
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > GetWarnedActor() const { return hGuardWarnedActor; }
     int GetWarningCount() const { return iWarningCount; }
     float GetWarningTimer() const { return fGuardTimer; }
     bool QInterruptMode() const { return bInterruptMode; }
@@ -56,7 +56,7 @@ public:
     void SetState(GuardActorPackageData::GUARD_STATE aeState) { eState = aeState; }
     void SetWarnedActor(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor);
     void IncWarningCount() { ++iWarningCount; }
-    void IncWarningTimer(float afTime);
+    void IncWarningTimer(float afTime) { fGuardTimer = afTime + fGuardTimer; }
     void ResetWarningTimer() { fGuardTimer = 0; }
     void ResetWarningCount() { iWarningCount = 0; }
     void SetInterruptMode(bool abmode) { bInterruptMode = abmode; }

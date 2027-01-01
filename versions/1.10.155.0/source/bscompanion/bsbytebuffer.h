@@ -8,8 +8,8 @@ public:
     BSByteBuffer(unsigned __int64 aCapacity, float aExpansionFactor, const BSFixedString & arName);
     unsigned __int64 QCapacity() const { return Capacity; }
     unsigned __int64 QLength() const { return Offset; }
-    unsigned __int64 QRemaining() const;
-    const unsigned char * QData() const;
+    unsigned __int64 QRemaining() const { return Capacity - Offset; }
+    const unsigned char * QData() const { return pData; }
     void Write(const void * aSource, unsigned __int64 aSize);
     bool Write(std::function<void __cdecl(unsigned char *,unsigned __int64,unsigned __int64 &)> aSource, unsigned __int64 aSize);
     void Clear();

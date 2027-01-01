@@ -10,7 +10,7 @@ namespace Scaleform { namespace GFx { class Event; }}
 
 class BSUIMessageData : public IUIMessageData {
 public:
-    BSUIMessageData();
+    BSUIMessageData() : pString(0), uiData(0) {}
     virtual ~BSUIMessageData();
     static void SendUIMessage(const BSFixedString & arMenuName, UI_MESSAGE_TYPE aeType, unsigned int auiData);
     static void SendUIStringMessage(const BSFixedString & arMenuName, UI_MESSAGE_TYPE aeType, const BSFixedString & arFixedString);
@@ -31,7 +31,7 @@ public:
 
 class BSUIScaleformData : public IUIMessageData {
 public:
-    BSUIScaleformData();
+    BSUIScaleformData() : pScaleformEvent(0) {}
     static void SendUIScaleformEvent(const BSFixedString & arMenuName, Scaleform::GFx::Event * apEvent);
     Scaleform::GFx::Event * pScaleformEvent;  // 0x18
 };

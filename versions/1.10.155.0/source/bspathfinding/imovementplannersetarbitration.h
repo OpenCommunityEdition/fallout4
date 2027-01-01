@@ -17,8 +17,8 @@ public:
     virtual void DoNotArbitrateNextFrame() = 0;
     virtual bool GetArbitrateNextFrame() const = 0;
     virtual float GetTimeSinceLastUnblockedTranslation() const = 0;
-    IMovementPlannerSetArbitration();
-    virtual ~IMovementPlannerSetArbitration();
+    IMovementPlannerSetArbitration() {}
+    virtual ~IMovementPlannerSetArbitration() {}
     static const BSFixedString & QClassType() { return TypeString; }
     static const BSFixedString TypeString;
 };

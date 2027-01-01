@@ -54,10 +54,13 @@ __forceinline void hkMatrix3f::setCols(const hkVector4f &c0, const hkVector4f &c
 }
 
 __forceinline void hkVector4f::_setRotatedDir(const hkMatrix3f &r, const hkVector4f &b) {
-    const __m128 x = _mm_mul_ps(r.getColumn<0>().m_quad, _mm_shuffle_ps(b.m_quad, b.m_quad, 0));
-    const __m128 y = _mm_mul_ps(r.getColumn<1>().m_quad, _mm_shuffle_ps(b.m_quad, b.m_quad, 0x55));
-    const __m128 z = _mm_mul_ps(r.getColumn<2>().m_quad, _mm_shuffle_ps(b.m_quad, b.m_quad, 0xaa));
-    m_quad = _mm_add_ps(_mm_add_ps(x, y), z);
+    const __m128 b0 = _mm_shuffle_ps(b.m_quad, b.m_quad, _MM_SHUFFLE(0, 0, 0, 0));
+    const __m128 b1 = _mm_shuffle_ps(b.m_quad, b.m_quad, _MM_SHUFFLE(1, 1, 1, 1));
+    const __m128 b2 = _mm_shuffle_ps(b.m_quad, b.m_quad, _MM_SHUFFLE(2, 2, 2, 2));
+    const __m128 r0 = _mm_mul_ps(r.getColumn<0>().m_quad, b0);
+    const __m128 r1 = _mm_mul_ps(r.getColumn<1>().m_quad, b1);
+    const __m128 r2 = _mm_mul_ps(r.getColumn<2>().m_quad, b2);
+    m_quad = _mm_add_ps(_mm_add_ps(r0, r1), r2);
 }
 
 __forceinline void hkVector4f::_setRotatedInverseDir(const hkMatrix3f &r, const hkVector4f &b) {
@@ -65,10 +68,13 @@ __forceinline void hkVector4f::_setRotatedInverseDir(const hkMatrix3f &r, const 
     hkVector4f c1 = r.getColumn<1>();
     hkVector4f c2 = r.getColumn<2>();
     HK_TRANSPOSE3f(c0, c1, c2);
-    const __m128 x = _mm_mul_ps(_mm_shuffle_ps(b.m_quad, b.m_quad, 0), c0.m_quad);
-    const __m128 y = _mm_mul_ps(_mm_shuffle_ps(b.m_quad, b.m_quad, 0x55), c1.m_quad);
-    const __m128 z = _mm_mul_ps(_mm_shuffle_ps(b.m_quad, b.m_quad, 0xaa), c2.m_quad);
-    m_quad = _mm_add_ps(_mm_add_ps(x, y), z);
+    const __m128 b0 = _mm_shuffle_ps(b.m_quad, b.m_quad, _MM_SHUFFLE(0, 0, 0, 0));
+    const __m128 b1 = _mm_shuffle_ps(b.m_quad, b.m_quad, _MM_SHUFFLE(1, 1, 1, 1));
+    const __m128 b2 = _mm_shuffle_ps(b.m_quad, b.m_quad, _MM_SHUFFLE(2, 2, 2, 2));
+    const __m128 r0 = _mm_mul_ps(b0, c0.m_quad);
+    const __m128 r1 = _mm_mul_ps(b1, c1.m_quad);
+    const __m128 r2 = _mm_mul_ps(b2, c2.m_quad);
+    m_quad = _mm_add_ps(_mm_add_ps(r0, r1), r2);
 }
 
 __forceinline void hkVector4f::setMul3(const hkMatrix3f &a, const hkVector4f &b) {

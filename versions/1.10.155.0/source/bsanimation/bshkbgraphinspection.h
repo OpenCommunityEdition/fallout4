@@ -36,7 +36,7 @@ struct StateRecursionData {
 
 class GraphInspectionFunctor {
 public:
-    virtual ~GraphInspectionFunctor();
+    virtual ~GraphInspectionFunctor() {}
     virtual bool operator()(const hkbContext &, hkbStateMachine &, BShkbUtils::RecursionParameters &, BSScrapArray<BShkbUtils::StateRecursionData> &);
     virtual bool operator()(const hkbContext &, float, hkbClipGenerator &, BShkbUtils::RecursionParameters &);
     virtual bool operator()(const hkbContext &, hkbModifier &, BShkbUtils::RecursionParameters &);

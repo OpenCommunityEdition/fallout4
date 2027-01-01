@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "bscore/bscoremath.h"
 #include "bscore/bscoremath.h"
 #include "bscore/bscoremath.h"
@@ -13,6 +14,9 @@
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bspointerhandlemanager.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\ai\\combat\\combatdefs.h"
 
 class Actor;
 class BGSLoadGameBuffer;
@@ -64,7 +68,10 @@ public:
             Flags &= ~aFlags;
     }
 
-    void SetValue(unsigned int auiOffset, T aMask, T aValue) { Flags = (Flags & ~(aMask << auiOffset)) | (aValue << auiOffset); }
+    void SetValue(unsigned int auiOffset, T aMask, T aValue) {
+        BSASSERT(45, (aMask & aValue) == aValue, "Invalid value being set on CombatFlags");
+        Flags = (Flags & ~(aMask << auiOffset)) | (aValue << auiOffset);
+    }
     void Clear() { Flags = 0; }
 
     // The flag of another set that stands for a flag of this one, when that is set.
@@ -79,11 +86,17 @@ protected:
 
 class CombatRange {
 public:
-    CombatRange(float afMinRange, float afMaxRange) : fMinRange(afMinRange), fMaxRange(afMaxRange) {}
+    CombatRange(float afMinRange, float afMaxRange) : fMinRange(afMinRange), fMaxRange(afMaxRange) {
+        BSASSERT(96, fMinRange <= fMaxRange, "Creating invalid CombatRange: %.2f / %.2f", fMinRange, fMaxRange);
+    }
     CombatRange(const CombatRange &arRange, float afMinRangeOffset, float afMaxRangeOffset)
-        : fMinRange(arRange.fMinRange + afMinRangeOffset), fMaxRange(arRange.fMaxRange + afMaxRangeOffset) {}
+        : fMinRange(arRange.fMinRange + afMinRangeOffset), fMaxRange(arRange.fMaxRange + afMaxRangeOffset) {
+        BSASSERT(97, fMinRange <= fMaxRange, "Creating invalid CombatRange: %.2f / %.2f", fMinRange, fMaxRange);
+    }
     CombatRange(float afMinRange, const CombatRange &arRange)
-        : fMinRange(BSMAX(arRange.QMinRange(), afMinRange)), fMaxRange(BSMAX(arRange.QMaxRange(), afMinRange)) {}
+        : fMinRange(BSMAX(arRange.QMinRange(), afMinRange)), fMaxRange(BSMAX(arRange.QMaxRange(), afMinRange)) {
+        BSASSERT(98, fMinRange <= fMaxRange, "Creating invalid CombatRange: %.2f / %.2f", fMinRange, fMaxRange);
+    }
     CombatRange(const CombatRange &arRange, float afMaxRange);
 
     float QMinRange() const { return fMinRange; }
@@ -91,9 +104,16 @@ public:
     float QMidRange() const { return (fMinRange + fMaxRange) * 0.5f; }
     float QSize() const { return fMaxRange - fMinRange; }
 
-    void SetMinRange(float afMinRange) { fMinRange = afMinRange; }
-    void SetMaxRange(float afMaxRange) { fMaxRange = afMaxRange; }
+    void SetMinRange(float afMinRange) {
+        BSASSERT(106, afMinRange <= fMaxRange, "Setting invalid min CombatRange to %.2f when the max is %.2f", afMinRange, fMaxRange);
+        fMinRange = afMinRange;
+    }
+    void SetMaxRange(float afMaxRange) {
+        BSASSERT(107, fMinRange <= afMaxRange, "Setting invalid max CombatRange to %.2f when the min is %.2f", afMaxRange, fMinRange);
+        fMaxRange = afMaxRange;
+    }
     void SetRanges(float afMinRange, float afMaxRange) {
+        BSASSERT(108, afMinRange <= afMaxRange, "Setting invalid CombatRange: %.2f / %.2f", afMinRange, afMaxRange);
         fMinRange = afMinRange;
         fMaxRange = afMaxRange;
     }

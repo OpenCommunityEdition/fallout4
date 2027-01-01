@@ -10,7 +10,7 @@ public:
     virtual const NiPoint3 & GetMovementDirection() const = 0;
     virtual const NiPoint3 & GetRotationSpeed() const = 0;
     virtual void GetPredictedLocation(NiPoint3 &) const = 0;
-    IMovementQueryDeltas();
+    IMovementQueryDeltas() {}
     virtual ~IMovementQueryDeltas();
     static const BSFixedString & QClassType() { return TypeString; }
     static const BSFixedString TypeString;
@@ -19,7 +19,7 @@ public:
 class IMovementDeltaStore : public IMovementInterface {
 public:
     virtual void StoreLastRequestedDelta(const NiPoint3 &) = 0;
-    IMovementDeltaStore();
+    IMovementDeltaStore() {}
     virtual ~IMovementDeltaStore();
     static const BSFixedString & QClassType() { return TypeString; }
     static const BSFixedString TypeString;

@@ -58,7 +58,8 @@ public:
     ~Entry() { BSASSERT(148, pNext == 0, "Entry still queued!"); }
 
     const T &QData() const {
-        BSASSERT(153, IsAvailable(QCtrl() & RS_MASK), "Accessing Data on unavailable resource!");
+        BSASSERT(153, (QCtrl() & RS_MASK) == RS_AVAILABLE || (QCtrl() & RS_MASK) == RS_RELEASING,
+                 "Accessing Data on unavailable resource!");
         return Data;
     }
 
@@ -86,7 +87,7 @@ public:
         MyType *pResult = 0;
         unsigned int uiCtrl = QCtrl();
         unsigned int uiState = uiCtrl & RS_MASK;
-        while (!pResult &&IsAvailable(uiState)) {
+        while (!pResult && IsAvailable(uiState)) {
             unsigned int uiSeen = CASCtrl(uiCtrl, uiCtrl + 1);
             if (uiSeen == uiCtrl)
                 pResult = this;
@@ -100,7 +101,7 @@ public:
         MyType *pResult = 0;
         unsigned int uiCtrl = QCtrl();
         unsigned int uiState = uiCtrl & RS_MASK;
-        while (!pResult &&IsAvailableOrBusy(uiState)) {
+        while (!pResult && IsAvailableOrBusy(uiState)) {
             unsigned int uiSeen = CASCtrl(uiCtrl, uiCtrl + 1);
             if (uiSeen == uiCtrl)
                 pResult = this;

@@ -18,7 +18,7 @@ enum FadeType {
 
 class BSISoundCategory {
 public:
-    virtual ~BSISoundCategory();
+    virtual ~BSISoundCategory() {}
     virtual bool Matches(const BSISoundCategory *, bool) const = 0;
     virtual float GetCategoryVolume() const = 0;
     virtual void SetCategoryVolume(float) = 0;

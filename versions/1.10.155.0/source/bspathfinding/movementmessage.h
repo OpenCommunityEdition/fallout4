@@ -10,7 +10,7 @@ struct IPathFollowerAction;
 class MovementMessage : public BSIntrusiveRefCounted {
 public:
     virtual ~MovementMessage();
-    virtual unsigned int GetMessageType() const;
+    virtual unsigned int GetMessageType() const { return GetType(); }
     virtual unsigned int GetType() const = 0;
     virtual void Write(BSPathingStreamWrite &) const = 0;
     virtual void Read(BSPathingStreamRead &) = 0;
@@ -19,7 +19,7 @@ public:
 private:
     MovementMessage(const MovementMessage &);
 public:
-    MovementMessage();
+    MovementMessage() {}
     static unsigned int GetClassType();
 private:
     const MovementMessage & operator=(const MovementMessage &);

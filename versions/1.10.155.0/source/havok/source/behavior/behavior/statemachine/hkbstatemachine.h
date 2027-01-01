@@ -84,8 +84,12 @@ public:
 
         TransitionInfo();
         bool operator==(const hkbStateMachine::TransitionInfo &);
-        bool isInitiateIntervalTimeBounded() const;
-        bool isTriggerIntervalTimeBounded() const;
+        bool isInitiateIntervalTimeBounded() const {
+            return (m_flags.get() & 2) != 0 && m_initiateInterval.m_enterEventId == -1 && m_initiateInterval.m_exitEventId == -1;
+        }
+        bool isTriggerIntervalTimeBounded() const {
+            return (m_flags.get() & 1) != 0 && m_triggerInterval.m_enterEventId == -1 && m_triggerInterval.m_exitEventId == -1;
+        }
         static const hkInternalClassMember Members[0];
         hkbStateMachine::TimeInterval m_triggerInterval;  // 0x0
         hkbStateMachine::TimeInterval m_initiateInterval;  // 0x10
@@ -103,8 +107,12 @@ public:
         static const hkClass & staticClass();
         TransitionInfoReference(hkFinishLoadedObjectFlag flag) {}
         TransitionInfoReference() : m_fromStateIndex(-2), m_transitionIndex(-1), m_stateMachineId(-1) {}
-        bool isValid() const;
-        void clear();
+        bool isValid() const { return m_transitionIndex >= 0; }
+        void clear() {
+            m_fromStateIndex = -2;
+            m_transitionIndex = -1;
+            m_stateMachineId = -1;
+        }
         static const hkInternalClassMember Members[0];
         static const short WILDCARD_STATE_INDEX;
         static const short SAME_STATE_MACHINE_ID;
@@ -178,7 +186,7 @@ public:
         void setGenerator(hkbGenerator *);
         hkbGenerator * getGenerator() const { return m_generator; }
         int getNumTransitions() const;
-        hkbStateMachine::TransitionInfo & getTransitionInfo(int index) const;
+        hkbStateMachine::TransitionInfo & getTransitionInfo(int index) const { return m_transitions->m_transitions.begin()[index]; }
         hkbStateMachine::TransitionInfoArray * getTransitions() const { return m_transitions; }
         int getStateId() const { return m_stateId; }
         void addListener(hkbStateListener *);
@@ -270,12 +278,16 @@ public:
     int getNumStates() const { return m_states.getSize(); }
     int getCurrentStateId(bool roundUp) const;
     int getCurrentStateId() const { return m_currentStateId; }
-    const hkbStateMachine::StateInfo & getStateInfoByIndex(int stateIndex) const;
-    hkbStateMachine::StateInfo & getStateInfoByIndex(int stateIndex);
+    const hkbStateMachine::StateInfo & getStateInfoByIndex(int stateIndex) const { return *m_states.begin()[stateIndex]; }
+    hkbStateMachine::StateInfo & getStateInfoByIndex(int stateIndex) { return *m_states.begin()[stateIndex]; }
     const hkbStateMachine::StateInfo & getStateInfoById(int stateId) const;
     hkbStateMachine::StateInfo & getStateInfoById(int stateId);
-    bool isInTransition() const;
-    hkArray<hkbStateMachine::TransitionInfo, hkContainerHeapAllocator> * getTransitionsFromAnyState() const;
+    bool isInTransition() const { return m_activeTransitions.getSize() > 0; }
+    hkArray<hkbStateMachine::TransitionInfo, hkContainerHeapAllocator> * getTransitionsFromAnyState() const {
+        if (!m_wildcardTransitions)
+            return 0;
+        return &m_wildcardTransitions->m_transitions;
+    }
     bool isActive() { return m_isActive; }
     const hkbStateMachine::ActiveTransitionInfo * getCurrentTransitionInfo() const;
     const hkArray<hkbStateMachine::ActiveTransitionInfo, hkContainerHeapAllocator> & getActiveTransitionInfo() {
@@ -363,4 +375,5 @@ protected:
     hkBool m_stateOrTransitionChanged;  // 0x140
     hkBool m_echoNextUpdate;  // 0x141
     hkBool m_hasEventlessWildcardTransitions;  // 0x142
+    unsigned short m_sCurrentStateIndexAndEntered;  // 0x144
 };

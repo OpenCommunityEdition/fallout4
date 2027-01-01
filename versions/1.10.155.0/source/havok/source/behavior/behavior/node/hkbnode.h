@@ -152,11 +152,11 @@ public:
     hkbNode(hkbNodeType type);
     void getActiveVariables(hkPointerMap<int, bool, hkContainerHeapAllocator> &) const;
     bool canBeTemplate() const;
-    bool canBeClone() const;
+    bool canBeClone() const { return m_cloneState.val() != 1; }
     hkbNodeType getType() const { return m_type; }
-    bool isGenerator() const;
-    bool isModifier() const;
-    bool isTransitionEffect() const;
+    bool isGenerator() const { return static_cast<unsigned char>(m_type.val() - 1) <= 62; }
+    bool isModifier() const { return m_type.val() >= 64; }
+    bool isTransitionEffect() const { return static_cast<unsigned char>(m_type.val() - 48) <= 15; }
     hkbNodeInfo & accessNodeInfo() { return *m_nodeInfo; }
     hkbNodeInfo & createAndAccessNodeInfo();
     const hkbNodeInfo & getNodeInfo() const { return *m_nodeInfo; }

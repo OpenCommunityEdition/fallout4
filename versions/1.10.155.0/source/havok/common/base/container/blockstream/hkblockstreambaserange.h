@@ -1,23 +1,23 @@
 #pragma once
+#include "havok/common/base/container/blockstream/hkblockstreambaseiterators.h"
+#include "havok/common/base/container/blockstream/hkblockstreambasestream.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
-
-class hkBool;
-namespace hkBlockStreamBase { class LinkedRange; class Range; class Stream; class Writer; struct Block; }
 
 namespace hkBlockStreamBase {
 
+// Some of the elements of a stream.
 class __declspec(align(16)) Range {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Range);
     Range();
     void clearRange();
     bool isEmpty() const;
-    int getNumElements() const;
-    void setStartPoint(const hkBlockStreamBase::Writer *);
+    int getNumElements() const { return m_numElements; }
+    void setStartPoint(const hkBlockStreamBase::Writer *__restrict writer);
     void setEndPoint(const hkBlockStreamBase::Writer *);
-    void setStartPointExclusive(hkBlockStreamBase::Writer *);
-    void setEndPointExclusive(hkBlockStreamBase::Writer *);
-    void setEntireStream(hkBlockStreamBase::Stream *);
+    void setStartPointExclusive(hkBlockStreamBase::Writer *__restrict writer);
+    void setEndPointExclusive(hkBlockStreamBase::Writer *__restrict writer);
+    void setEntireStream(hkBlockStreamBase::Stream *__restrict stream);
     static hkBool compareRange(const hkBlockStreamBase::Range &, const hkBlockStreamBase::Range &);
     hkBlockStreamBase::Block *m_startBlock;
     unsigned short m_startByteLocation;
@@ -30,7 +30,13 @@ public:
     LinkedRange();
     void clearRange();
     int getLinkedNumElements() const;
+
+    template <class RANGE>
+    void appendPersistentRange(RANGE *range);
+
     hkBlockStreamBase::LinkedRange *m_next;
 };
 
 }  // namespace hkBlockStreamBase
+
+#include "havok/common/base/container/blockstream/hkblockstreambaserange.inl"

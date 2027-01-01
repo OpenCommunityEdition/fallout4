@@ -63,7 +63,7 @@ public:
     void SetMarkerEnabled(unsigned int aiMarkerIndex, bool abVal);
     bool QDisablesActivation() const { return (iFurnFlags >> 25) & 1; }
     bool QIsPerch() const { return (iFurnFlags >> 26) & 1; }
-    bool QPlayAnimWhenFull() const;
+    bool QPlayAnimWhenFull() const { return (iFurnFlags & 0x1000000) != 0; }
     bool QEnterWithWeaponDrawn() const { return (iFurnFlags >> 23) & 1; }
     bool QAllowAwakeSound() const { return (iFurnFlags >> 22) & 1; }
     bool QDropStaticAvoidNode() const { return (iFurnFlags >> 28) & 1; }

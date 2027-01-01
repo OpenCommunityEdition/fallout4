@@ -60,8 +60,8 @@ public:
     struct REF_COL_DATA {
         REF_COL_DATA(int);
         REF_COL_DATA();
-        bool operator==(const BGSStaticCollection::REF_COL_DATA &data) const;
-        bool operator!=(const BGSStaticCollection::REF_COL_DATA &data) const;
+        bool operator==(const BGSStaticCollection::REF_COL_DATA &data) const { return memcmp(this, &data, 28) == 0; }
+        bool operator!=(const BGSStaticCollection::REF_COL_DATA &data) const { return memcmp(this, &data, 28) != 0; }
         NiPoint3 Location;
         NiPoint3 Angle;
         float fScale;

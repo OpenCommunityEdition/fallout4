@@ -14,7 +14,7 @@ public:
     typedef Scaleform::List<Scaleform::HeapMH::PageMH, Scaleform::HeapMH::PageMH> PageListType;
     AllocEngineMH(Scaleform::SysAlloc *, Scaleform::MemoryHeapMH *, unsigned __int64, unsigned __int64);
     ~AllocEngineMH();
-    bool IsValid() const;
+    bool IsValid() const { return true; }
     void FreeAll();
     unsigned __int64 SetLimit(unsigned __int64);
     void SetLimitHandler(void *);

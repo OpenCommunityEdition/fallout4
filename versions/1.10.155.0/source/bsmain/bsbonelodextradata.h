@@ -14,16 +14,20 @@ class NiStream;
 
 class BSBoneLODTuple {
 public:
-    BSBoneLODTuple(const BSBoneLODTuple &aBoneLOD);
+    BSBoneLODTuple(const BSBoneLODTuple &aBoneLOD) : uiDistance(aBoneLOD.uiDistance), BoneName(aBoneLOD.BoneName) {}
     BSBoneLODTuple(const unsigned int auiDistance, const BSFixedString &aBoneName);
-    BSBoneLODTuple();
-    ~BSBoneLODTuple();
-    const BSBoneLODTuple & operator=(const BSBoneLODTuple & arBoneLOD);
-    bool operator>(const BSBoneLODTuple &arBoneLOD) const;
+    BSBoneLODTuple() : uiDistance(0), BoneName("") {}
+    ~BSBoneLODTuple() {}
+    const BSBoneLODTuple & operator=(const BSBoneLODTuple & arBoneLOD) {
+        uiDistance = arBoneLOD.uiDistance;
+        BoneName = arBoneLOD.BoneName;
+        return *this;
+    }
+    bool operator>(const BSBoneLODTuple &arBoneLOD) const { return uiDistance > arBoneLOD.uiDistance; }
     void SetDistance(unsigned int);
     void SetBoneName(const BSFixedString &);
-    const unsigned int QDistance() const;
-    const BSFixedString &QBoneName() const;
+    const unsigned int QDistance() const { return uiDistance; }
+    const BSFixedString &QBoneName() const { return BoneName; }
     bool RegisterStreamables(NiStream &arStream) const;
     void SaveBinary(NiStream &arStream);
     void LoadBinary(NiStream &arStream);
@@ -34,7 +38,7 @@ protected:
 
 class BSBoneLODExtraData : public NiExtraData {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual NiObject *CreateClone(NiCloningProcess &);
     void CopyMembers(BSBoneLODExtraData *pDest, NiCloningProcess &arCloneData);
     virtual void LoadBinary(NiStream &arStream);
@@ -45,12 +49,12 @@ public:
     static NiObject *CreateObject();
     BSBoneLODExtraData();
     virtual ~BSBoneLODExtraData();
-    static const BSFixedString &QTag();
-    const unsigned int QNumBoneLOD() const;
+    static const BSFixedString &QTag() { return TagS; }
+    const unsigned int QNumBoneLOD() const { return BoneLODA.QSize(); }
     const BSBoneLODTuple &QBoneLOD(unsigned int auiIndex) const;
     void AddBoneLODData(const unsigned int auiDistance, const BSFixedString &aBoneName);
     void AddBoneLODData(const BSBoneLODTuple &arBoneLOD);
-    virtual bool KeepForExport() const;
+    virtual bool KeepForExport() const { return true; }
 protected:
     void Init();
 public:

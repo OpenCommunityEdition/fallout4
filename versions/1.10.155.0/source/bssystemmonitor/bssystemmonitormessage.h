@@ -548,7 +548,10 @@ public:
     BSSystemMonitorMessageTextureInfoSendPacket();
     unsigned int QNumInfo() const { return NumInfo; }
     void ClearInfo() { NumInfo = 0; }
-    void AddInfo(const BSSystemMonitorMessageTextureInfoSendPacket::TextureInfo & arInfo);
+    void AddInfo(const BSSystemMonitorMessageTextureInfoSendPacket::TextureInfo & arInfo) {
+        InfoA[NumInfo] = arInfo;
+        ++NumInfo;
+    }
     const BSSystemMonitorMessageTextureInfoSendPacket::TextureInfo & GetInfo(unsigned int) const;
     static const unsigned int MaxInfoSC;
 private:
@@ -589,7 +592,10 @@ public:
     BSSystemMonitorMessageModelInfoSendPacket();
     unsigned int QNumInfo() const { return NumInfo; }
     void ClearInfo() { NumInfo = 0; }
-    void AddInfo(const BSSystemMonitorMessageModelInfoSendPacket::ModelInfo & arInfo);
+    void AddInfo(const BSSystemMonitorMessageModelInfoSendPacket::ModelInfo & arInfo) {
+        InfoA[NumInfo] = arInfo;
+        ++NumInfo;
+    }
     const BSSystemMonitorMessageModelInfoSendPacket::ModelInfo & GetInfo(unsigned int) const;
     static const unsigned int MaxInfoSC;
 private:

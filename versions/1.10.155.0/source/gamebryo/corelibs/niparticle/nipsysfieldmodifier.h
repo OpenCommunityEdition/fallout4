@@ -30,7 +30,10 @@ public:
     bool GetUseMaxDistance() const;
     void SetUseMaxDistance(bool);
     float GetMaxDistance() const { return m_fMaxDistance; }
-    void SetMaxDistance(float fMaxDistance);
+    void SetMaxDistance(float fMaxDistance) {
+        m_fMaxDistance = fMaxDistance;
+        m_fMaxDistanceSqr = fMaxDistance * fMaxDistance;
+    }
     virtual void ProcessClone(NiCloningProcess &kCloning);
     static const NiRTTI ms_RTTI;
 protected:

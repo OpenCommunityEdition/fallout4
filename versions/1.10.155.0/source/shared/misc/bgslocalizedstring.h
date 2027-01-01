@@ -51,7 +51,7 @@ private:
 public:
     ScrapStringBuffer(BGSLocalizedStrings::ScrapStringBuffer && amBuffer);
     ScrapStringBuffer(unsigned __int64 aByteSize, const char * apText);
-    ScrapStringBuffer(unsigned __int64 amBuffer);
+    ScrapStringBuffer(unsigned __int64 amBuffer) : Buffer(amBuffer, 8), Offset(0) {}
     ScrapStringBuffer() : Offset(0) {}
 private:
     BGSLocalizedStrings::ScrapStringBuffer & operator=(const BGSLocalizedStrings::ScrapStringBuffer & amBuffer);

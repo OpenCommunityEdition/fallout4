@@ -88,7 +88,7 @@ public:
 
 class CounterStat : public Scaleform::Stat {
 public:
-    CounterStat(unsigned __int64);
+    CounterStat(unsigned __int64) {}
     CounterStat();
     void Init();
     Scaleform::CounterStat & operator+=(Scaleform::CounterStat &);
@@ -121,7 +121,7 @@ struct StatDesc {
     };
     static void InitChildTree();
     static const Scaleform::StatDesc * GetDesc(unsigned int);
-    StatDesc(Scaleform::Stat::StatType, unsigned char, unsigned int, const char *, unsigned int);
+    StatDesc(Scaleform::Stat::StatType, unsigned char, unsigned int, const char *, unsigned int) {}
     bool IsAutoSumGroup() const;
     const char * GetName() const;
     Scaleform::StatDesc::Iterator GetChildIterator() const;

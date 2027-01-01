@@ -18,10 +18,10 @@
 #include "game/interface/hud/hudradiationmodel.h"
 #include "game/interface/hud/hudrollovermodel.h"
 #include "game/interface/hud/hudtargethealthmodel.h"
+#include "game/interface/menus/fadermenu.h"
 
 class BSTimer;
 class ConditionBoyEvent;
-class FaderMenuDisplayState;
 class GameUIModel;
 class HUDDataModel;
 class InputEvent;

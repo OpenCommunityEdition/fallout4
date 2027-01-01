@@ -10,7 +10,7 @@ class NiStream;
 
 class BSBehaviorGraphExtraData : public NiExtraData {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual NiObject *CreateClone(NiCloningProcess &);
     void CopyMembers(BSBehaviorGraphExtraData *, NiCloningProcess &);
     virtual void LoadBinary(NiStream &arStream);
@@ -20,14 +20,14 @@ public:
     virtual bool IsEqual(NiObject *apObject);
     static NiObject *CreateObject();
 protected:
-    BSBehaviorGraphExtraData();
+    BSBehaviorGraphExtraData() {}
 public:
     BSBehaviorGraphExtraData(const BSFixedString &, bool);
     virtual ~BSBehaviorGraphExtraData();
-    static const BSFixedString &QTag();
-    const bool QControlsBaseSkel() const;
-    const BSFixedString &QGraphPath() const;
-    virtual bool KeepForExport() const;
+    static const BSFixedString &QTag() { return TagS; }
+    const bool QControlsBaseSkel() const { return bCtrlBaseSkel; }
+    const BSFixedString &QGraphPath() const { return GraphPath; }
+    virtual bool KeepForExport() const { return true; }
 protected:
     void Init();
 public:

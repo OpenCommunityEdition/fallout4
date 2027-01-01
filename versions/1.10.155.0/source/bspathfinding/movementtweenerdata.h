@@ -5,7 +5,14 @@ struct MovementTweenerOutputData;
 
 struct MovementTweenerOutputData {
     MovementTweenerOutputData(const MovementTweenerOutputData &);
-    MovementTweenerOutputData();
+    MovementTweenerOutputData() {
+        Velocity.x = NiPoint3::ZERO.x;
+        Velocity.y = NiPoint3::ZERO.y;
+        Velocity.z = NiPoint3::ZERO.z;
+        RotationSpeed.x = NiPoint3::ZERO.x;
+        RotationSpeed.y = NiPoint3::ZERO.y;
+        RotationSpeed.z = NiPoint3::ZERO.z;
+    }
     const MovementTweenerOutputData & operator=(const MovementTweenerOutputData & arData) {
         Velocity.x = arData.Velocity.x;
         Velocity.y = arData.Velocity.y;

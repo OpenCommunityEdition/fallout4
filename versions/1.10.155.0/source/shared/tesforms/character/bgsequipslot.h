@@ -20,7 +20,7 @@ public:
     bool QParentsOptional() const { return (uiFlags >> 1) & 1; }
     bool QItemSlot() const { return (uiFlags >> 2) & 1; }
     bool QHasMultipleSlots() const { return ParentSlotA.QSize() > 1 && !(uiFlags & 0x1); }
-    const ActorValueInfo *QConditionActorValue() const;
+    const ActorValueInfo *QConditionActorValue() const { return pConditionActorValue; }
     void SetConditionActorValue(ActorValueInfo *apInfo) { pConditionActorValue = apInfo; }
     bool CheckForSlotConflict(const BGSEquipSlot *apCheckSlot) const;
     bool UsesSlot(const BGSEquipSlot *apCheckSlot, bool abIgnoreOptional) const;

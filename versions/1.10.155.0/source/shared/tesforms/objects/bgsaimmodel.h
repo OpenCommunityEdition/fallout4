@@ -33,7 +33,7 @@ public:
     virtual void ClearData();
     virtual bool Load(TESFile *apFile);
     virtual void Copy(TESForm *apCopy);
-    void GetData(BGSAimModel::Data &arData) const;
+    void GetData(BGSAimModel::Data &arData) const { arData = AimModelData; }
     void SetData(const BGSAimModel::Data &arData) { AimModelData = arData; }
     const BGSAimModel::Data &QData() const { return AimModelData; }
 private:

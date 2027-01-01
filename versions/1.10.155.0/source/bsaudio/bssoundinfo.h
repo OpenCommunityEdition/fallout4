@@ -5,7 +5,17 @@ class BSSoundInfo;
 class BSSoundInfo {
     BSSoundInfo(const BSSoundInfo &);
 public:
-    BSSoundInfo();
+    BSSoundInfo() :
+        pNext(0),
+        uiDuration(0),
+        fFrequency(0.0f),
+        fVolume(0.0f),
+        iID(0),
+        uiSoundType(0),
+        uiPlaybackPositionMS(0),
+        bIsPlaying(false),
+        bIsPaused(false) {
+    }
     unsigned int GetID() const { return iID; }
     float GetFrequency() const;
     float GetVolume() const { return fVolume; }
@@ -16,7 +26,16 @@ public:
     unsigned int QPlaybackPositionMilliseconds() const { return uiPlaybackPositionMS; }
     bool IsClear() const;
     void Clear() { iID = 0; }
-    void Set(unsigned int aiID, float afFreq, float afVol, unsigned int auiType, unsigned int auiDuration, bool abIsPlaying, bool abIsPaused, unsigned int auiCurrentPlayPosition);
+    void Set(unsigned int aiID, float afFreq, float afVol, unsigned int auiType, unsigned int auiDuration, bool abIsPlaying, bool abIsPaused, unsigned int auiCurrentPlayPosition) {
+        fFrequency = afFreq;
+        fVolume = afVol;
+        uiSoundType = auiType;
+        iID = aiID;
+        uiDuration = auiDuration;
+        uiPlaybackPositionMS = auiCurrentPlayPosition;
+        bIsPlaying = abIsPlaying;
+        bIsPaused = abIsPaused;
+    }
     BSSoundInfo * GetNext() const { return pNext; }
     void SetNext(BSSoundInfo * apNext) { pNext = apNext; }
 private:

@@ -64,7 +64,7 @@ public:
     NiShadeProperty *QNiShadeProperty() const;
     BSShaderProperty *QShaderProperty() const;
     NiAlphaProperty *QAlphaProperty() const;
-    NiProperty *QProperty(unsigned int auiIndex) const;
+    NiProperty *QProperty(unsigned int auiIndex) const { return spProperties[auiIndex]; }
     virtual void AttachProperty(NiAlphaProperty *apProp);
     void AttachProperty(NiShadeProperty *apProp);
     void SetProperty(NiShadeProperty *apProp);
@@ -74,7 +74,9 @@ public:
     unsigned __int64 GetVertexDesc() const;
     static unsigned int CalculateVertexSize(unsigned __int64 auiVertexDesc) { return (auiVertexDesc & 0xF) << 2; }
     static unsigned int CalculateVertexSize1(unsigned __int64 auiVertexDesc) { return (auiVertexDesc >> 2) & 0x3C; }
-    static unsigned int CalculateVertexAttributeOffset(unsigned __int64 auiVertexDesc, int aiAttrib);
+    static unsigned int CalculateVertexAttributeOffset(unsigned __int64 auiVertexDesc, int aiAttrib) {
+        return auiVertexDesc >> aiAttrib * 4 + 2 & 0x3C;
+    }
     static unsigned int CalculateVertexAttributeStream(unsigned __int64 auiVertexDesc, int aiAttrib);
     static unsigned int CalculateVertexAttributeStreamExt(unsigned __int64 auiVertexDesc, int aiAttrib);
     static void SetVertexAttributeOffset(unsigned __int64 &auiVertexDesc, int aiAttrib, unsigned int auiOffset);
@@ -85,7 +87,7 @@ public:
         auiVertexDesc |= auiSize >> 2;
     }
     static void SetVertexSize1(unsigned __int64 &auiVertexDesc, unsigned int auiSize);
-    unsigned int GetVertexAttributeOffset(int aiAttrib);
+    unsigned int GetVertexAttributeOffset(int aiAttrib) { return uiVertexDesc >> aiAttrib * 4 + 2 & 0x3C; }
     unsigned int GetVertexSize() const;
     unsigned int GetVertexSize1() const;
     static bool HasVertexAttribute(unsigned __int64 auiVertexDesc, int aiAttrib);

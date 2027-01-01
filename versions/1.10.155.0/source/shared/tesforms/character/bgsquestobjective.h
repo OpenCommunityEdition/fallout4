@@ -57,9 +57,9 @@ public:
     void SetDisplayText(const char *);
     TESQuest *GetOwner() const { return pOwnerQuest; }
     void SetOwner(TESQuest *apQuest) { pOwnerQuest = apQuest; }
-    bool QOrWithPrevious() const;
+    bool QOrWithPrevious() const { return (uiFlags & 1) > 0; }
     void SetOrWithPrevious(bool);
-    bool QNoStatsTracking() const;
+    bool QNoStatsTracking() const { return (uiFlags & 2) > 0; }
     void SetNoStatsTracking(bool);
     void UpdateCurrentTargetList(BSScrapArray<TESQuestTarget *> &arTargetArray, bool abPath);
     void UpdateCurrentTargetList(QuestTargetArray &arTargetArray, bool abPath);

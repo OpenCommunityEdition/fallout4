@@ -175,9 +175,9 @@ public:
     void Create(const Scaleform::Render::TextLayout::Builder &);
     void SetBounds(const Scaleform::Render::Rect<float> &);
     void SetParam(const Scaleform::Render::TextFieldParam &);
-    const Scaleform::Render::Rect<float> & GetBounds() const;
-    const Scaleform::Render::Rect<float> & GetClipBox() const;
-    const Scaleform::Render::TextFieldParam & GetParam() const;
+    const Scaleform::Render::Rect<float> & GetBounds() const { return Bounds; }
+    const Scaleform::Render::Rect<float> & GetClipBox() const { return ClipBox; }
+    const Scaleform::Render::TextFieldParam & GetParam() const { return Param; }
     Scaleform::Render::TextLayout::RecordType GetRecordType(const Scaleform::Render::TextLayout::Record &) const;
     unsigned __int64 ReadNext(unsigned __int64, Scaleform::Render::TextLayout::Record *) const;
 private:

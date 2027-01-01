@@ -21,7 +21,7 @@ namespace BSConnectPoint { class ChildOrigin; class Children; class ConnectPoint
 namespace BSConnectPoint {
 
 struct ConnectData {
-    ConnectData();
+    ConnectData() : pParent(0), pChild(0), pSuffix(0), uiSourceFormID(0), bRec(false) {}
     NiNode *pParent;
     NiNode *pChild;
     const char *pSuffix;
@@ -41,9 +41,9 @@ public:
     virtual bool IsEqual(NiObject *apObject);
     static NiObject *CreateObject();
     Children(unsigned int auiPoints, const BSFixedString *apArray);
-    Children();
+    Children() : NiExtraData(TagS), bSkinned(false) {}
     void Add(const BSFixedString &);
-    unsigned int QNumPoints() const;
+    unsigned int QNumPoints() const { return ChildA.QSize(); }
     const BSFixedString QChild(unsigned int) const;
     static const BSFixedString &Tag() { return TagS; }
     static BSConnectPoint::Children *FindWritable(const NiAVObject *);
@@ -66,13 +66,13 @@ public:
     void LoadBinary(NiStream &arStream);
     bool RegisterStreamables(NiStream &);
     void LinkObject(NiStream &arStream);
-    void SetParent(const BSFixedString &arName);
+    void SetParent(const BSFixedString &arName) { ParentName = arName; }
     const BSFixedString &QParent() const { return ParentName; }
     NiNode *FindOrCreateNode(NiNode *apRoot, const char *apSuffix, NiNode *apAltSearchRoot, void (*aAttachFunc)(NiAVObject *, NiNode *)) const;
     NiNode *FindParent(NiNode *apRoot, const char *apSuffix, NiNode *apAltSearchRoot) const;
     const char *GetBaseName(BSFixedString &) const;
     void ConnectChild(const BSConnectPoint::ConnectData &arData, bool abSkinned) const;
-    void SetName(const BSFixedString &arName);
+    void SetName(const BSFixedString &arName) { Name = arName; }
     void SetRot(const NiQuaternion &arRot) {
         Rot.m_fW = arRot.m_fW;
         Rot.m_fX = arRot.m_fX;
@@ -113,7 +113,7 @@ public:
     Parents();
     void Add(const BSConnectPoint::Parents &arAddParents);
     void Add(BSConnectPoint::Parent *arAddParents);
-    unsigned int QNumParents() const;
+    unsigned int QNumParents() const { return pParentA.QSize(); }
     const BSTSmartPointer<BSConnectPoint::Parent, BSTSmartPointerIntrusiveRefCount> &&QParent(unsigned int auiIndex) const;
     BSTSmartPointer<BSConnectPoint::Parent, BSTSmartPointerIntrusiveRefCount> FindMatch(const BSConnectPoint::ConnectPointName &arName) const;
     BSTSmartPointer<BSConnectPoint::Parent, BSTSmartPointerIntrusiveRefCount> FindMatch(const BSFixedString &arName, const char *apSuffix) const;
@@ -132,7 +132,7 @@ public:
     virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual NiObject *CreateClone(NiCloningProcess &);
     void CopyMembers(BSConnectPoint::ChildOrigin *, NiCloningProcess &);
-    ChildOrigin();
+    ChildOrigin() : NiExtraData(TagS), WeakOrigin(true), pOrigin(0), uiID(0), cIndex(0), bKeptBones(false) {}
     virtual ~ChildOrigin() {}
     void SetOrigin(NiNode *apOrigin, bool aWeak);
     void SetID(unsigned int auiID) { uiID = auiID; }

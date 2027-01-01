@@ -18,8 +18,8 @@ public:
     };
     BGSDamageType();
     virtual ~BGSDamageType();
-    const ActorValueInfo *QResistance() const;
-    const MagicItem *QSpell() const;
+    const ActorValueInfo *QResistance() const { return kData.pResistance; }
+    const MagicItem *QSpell() const { return kData.pSpell; }
     void SetSpell(MagicItem *);
     virtual void InitializeData();
     virtual bool Load(TESFile *apFile);

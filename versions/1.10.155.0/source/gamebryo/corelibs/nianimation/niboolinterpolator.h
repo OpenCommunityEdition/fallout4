@@ -39,7 +39,7 @@ public:
     virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, bool &kValue);
     virtual bool IsBoolValueSupported() const;
     NiBoolData *GetBoolData() const;
-    void SetBoolData(NiBoolData *pkBoolData);
+    void SetBoolData(NiBoolData *pkBoolData) { m_spBoolData = pkBoolData; }
     void SetPoseValue(bool bPoseValue);
     NiBoolKey *GetKeys(unsigned int &uiNumKeys, NiAnimationKey::KeyType &eType, unsigned char &ucSize) const;
     void ReplaceKeys(NiBoolKey *pkKeys, NiAnimationKey::KeyType eType, unsigned int uiNumKeys);

@@ -22,8 +22,8 @@ public:
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbVariableInfo);
     static const hkClass & staticClass();
-    bool isWord() const;
-    bool isQuad() const;
+    bool isWord() const { return static_cast<unsigned char>(m_type.val()) <= 4; }
+    bool isQuad() const { return static_cast<unsigned char>(m_type.val() - 6) <= 2; }
     static const hkInternalClassMember Members[0];
     hkbRoleAttribute m_role;  // 0x0
     hkEnum<hkbVariableInfo::VariableType, signed char> m_type;  // 0x4

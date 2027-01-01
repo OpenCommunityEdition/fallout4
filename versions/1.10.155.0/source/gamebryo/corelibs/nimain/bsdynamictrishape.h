@@ -38,7 +38,7 @@ public:
     void UpdateDynamicLandTextureWeights(NiColorA *apTexWeights1, NiColorA *apTexWeights2);
     virtual BSDynamicTriShape *IsDynamicTriShape() { return this; }
     virtual BSGeometrySegmentData *GetSegmentData() const { return spSegments; }
-    virtual void SetSegmentData(BSGeometrySegmentData *apNewSegments);
+    virtual void SetSegmentData(BSGeometrySegmentData *apNewSegments) { spSegments = apNewSegments; }
     unsigned int QFrameCount() const { return uiFrameCount; }
     void SetFrameCount(unsigned int auiFrameCount) { uiFrameCount = auiFrameCount; }
     BSGraphics::DynamicTriShapeData &QDynamicData() { return DynamicData; }

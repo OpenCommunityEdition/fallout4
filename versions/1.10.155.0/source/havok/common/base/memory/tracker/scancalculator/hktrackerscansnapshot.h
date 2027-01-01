@@ -39,7 +39,7 @@ public:
     void findBlocksByType(const char *, hkArray<Block *, hkContainerHeapAllocator> &) const;
     hkTrackerLayoutCalculator *getLayoutCalculator() const;
     const hkArray<Block *, hkContainerHeapAllocator> &getBlocks() const;
-    const hkMemorySnapshot &getRawSnapshot() const;
+    const hkMemorySnapshot &getRawSnapshot() const { return m_rawSnapshot; }
     const hkArray<Block *, hkContainerHeapAllocator> &getReferences() const;
     hkArray<Block *, hkContainerHeapAllocator> &getReferences();
     Block *const *getBlockReferences(const Block *) const;

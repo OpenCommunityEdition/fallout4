@@ -30,23 +30,23 @@ public:
     virtual void ExecuteFrameTags(unsigned int);
     Stage(Scaleform::GFx::MovieDefImpl *, Scaleform::GFx::ASMovieRootBase *, Scaleform::GFx::InteractiveObject *, Scaleform::GFx::ResourceId);
     virtual ~Stage();
-    virtual unsigned int GetLoadingFrame() const;
-    virtual bool IsFocusEnabled(Scaleform::GFx::FocusMovedType) const;
+    virtual unsigned int GetLoadingFrame() const { return 1; }
+    virtual bool IsFocusEnabled(Scaleform::GFx::FocusMovedType) const { return false; }
     virtual void ExecuteFrame0Events();
     virtual void OnInsertionAsLevel(int);
     virtual unsigned int GetCurrentFrame() const;
     virtual bool GetLabeledFrame(const char *, unsigned int *, bool);
     virtual const Scaleform::String * GetFrameLabel(unsigned int, unsigned int *);
     virtual void GotoFrame(unsigned int);
-    void SetHasMouseCursorEventFlag();
-    void ClearHasMouseCursorEventFlag();
-    bool HasMouseCursorEvent() const;
+    void SetHasMouseCursorEventFlag() { ++MouseCursorEventCnt; }
+    void ClearHasMouseCursorEventFlag() { --MouseCursorEventCnt; }
+    bool HasMouseCursorEvent() const { return MouseCursorEventCnt != 0; }
     Scaleform::GFx::DisplayObjContainer * GetRoot() const;
     void SetRoot(Scaleform::GFx::DisplayObjContainer *);
     virtual void ForceShutdown();
     virtual Scaleform::GFx::InteractiveObject * GetTopParent(bool) const;
     void QueueFrameActions();
-    const Scaleform::GFx::ASString & GetCurrentStageOrientation() const;
+    const Scaleform::GFx::ASString & GetCurrentStageOrientation() const { return CurrentStageOrientation; }
     void SetOrientation(const Scaleform::GFx::ASString &);
 protected:
     virtual void PropagateMouseEvent(const Scaleform::GFx::EventId &);
@@ -65,8 +65,8 @@ public:
     virtual void OnEventLoad();
     virtual void OnEventUnload();
     virtual bool OnEvent(const Scaleform::GFx::EventId &);
-    virtual const char * GetDefaultASClassName() const;
-    virtual bool IsStage() const;
+    virtual const char * GetDefaultASClassName() const { return "flash.display.Stage"; }
+    virtual bool IsStage() const { return true; }
 };
 
 }  // namespace AS3

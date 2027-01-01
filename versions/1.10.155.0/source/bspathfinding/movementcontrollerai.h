@@ -2,6 +2,7 @@
 #include "bscore/bscoretypes.h"
 #include "bscore/bsreadwritelock.h"
 #include "bscore/bstsmallarray.h"
+#include "bscore/bsttuple.h"
 #include "bspathfinding/imovementregisteragent.h"
 #include "bssystem/bstpointerandflags.h"
 #include "bssystem/bstsmartpointer.h"
@@ -18,7 +19,6 @@ struct MovementControllerLoadedSetDescription;
 struct MovementHandlerOutputDataLargeDelta;
 struct MovementHandlerOutputDataSmallDelta;
 struct MovementTweenerOutputData;
-template <class T, class U> struct BSTTuple;
 template <class T> class BSScrapArray;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 

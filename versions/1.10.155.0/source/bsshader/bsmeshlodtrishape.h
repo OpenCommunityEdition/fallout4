@@ -26,8 +26,8 @@ public:
     virtual unsigned int GetRenderableTris(unsigned int auiLODMode);
     bool GetRenderable(unsigned int auiLODMode, unsigned int auiFadeLOD, bool abMeshLODFade);
     unsigned int GetNumPrimitivesAtLodMode(unsigned int auiLODMode) const;
-    unsigned int QNumPrimitivesAtLevel(unsigned int auiLevel) const;
-    void SetNumPrimitivesAtLevel(unsigned int auiNumPrimitives, unsigned int auiLevel);
+    unsigned int QNumPrimitivesAtLevel(unsigned int auiLevel) const { return uiNumPrimitivesA[auiLevel]; }
+    void SetNumPrimitivesAtLevel(unsigned int auiNumPrimitives, unsigned int auiLevel) { uiNumPrimitivesA[auiLevel] = auiNumPrimitives; }
     void SetNumPrimitives(const unsigned int *, unsigned int);
     unsigned int GetWhichLevel(unsigned int) const;
     virtual void OnVisible(NiCullingProcess & kCuller);

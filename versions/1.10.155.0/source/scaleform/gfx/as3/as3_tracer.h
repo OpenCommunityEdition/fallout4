@@ -56,7 +56,7 @@ public:
     Block(unsigned __int64);
     ~Block();
     void SetType(Scaleform::GFx::AS3::TR::Block::EType type) { Type |= type; }
-    bool IsInitializedBlock() const;
+    bool IsInitializedBlock() const { return IsInitialized != 0; }
     bool IsCatchBlock() const { return (Type >> 2) & 1; }
     void SetCatchBlock() {
         Type |= 4;
@@ -104,13 +104,13 @@ public:
     const Scaleform::GFx::AS3::Value & GetOpValue(unsigned __int64) const;
     Scaleform::GFx::AS3::Value & BackOpValue();
     const Scaleform::GFx::AS3::Value & BackOpValue() const;
-    Scaleform::GFx::AS3::Value & BackOp2ndValue();
+    Scaleform::GFx::AS3::Value & BackOp2ndValue() { return OpStack.GetDataPtr()[OpStack.GetSize() - 2]; }
     const Scaleform::GFx::AS3::Value & BackOp2ndValue() const;
     void SetBackOpValue(const Scaleform::GFx::AS3::Value &);
     void SetBackOp2ndValue(const Scaleform::GFx::AS3::Value &);
     void SetBackOpValueUnsafe(const Scaleform::GFx::AS3::Value &);
     void SetBackOp2ndValueUnsafe(const Scaleform::GFx::AS3::Value &);
-    Scaleform::GFx::AS3::Value PopOpValue();
+    Scaleform::GFx::AS3::Value PopOpValue() { return OpStack.Pop(); }
     void PopOp(unsigned __int64);
     void PushOp(Scaleform::GFx::AS3::ClassTraits::Traits &, Scaleform::GFx::AS3::Value::TraceNullType);
     void PushOp(Scaleform::GFx::AS3::InstanceTraits::Traits &, Scaleform::GFx::AS3::Value::TraceNullType);
@@ -450,7 +450,7 @@ public:
     virtual ~Tracer();
     void EmitCode();
     Scaleform::MemoryHeap * GetHeap() const { return Heap; }
-    const Scaleform::GFx::AS3::TR::Block & GetFirstBlock() const;
+    const Scaleform::GFx::AS3::TR::Block & GetFirstBlock() const { return *Blocks.GetFirst(); }
     const Scaleform::GFx::AS3::TR::Block & GetCurrBlock() const;
     Scaleform::GFx::AS3::VMAbcFile & GetFile() const;
     const Scaleform::GFx::AS3::Abc::MethodBodyInfo::Exception & GetException() const;

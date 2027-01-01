@@ -1,4 +1,6 @@
 #pragma once
+#include "havok/common/base/math/quaternion/hkquaternionf.h"
+#include "havok/source/common/base/container/bitfield/hkbitfield.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/object/hkreferencedobject.h"
@@ -46,8 +48,15 @@ private:
     float computeError(float);
     static void computeAxis(const float, const hkVector4f &, hkVector4f &);
     hkArray<hkbFootIkDriver::InternalLegData, hkContainerHeapAllocator> m_internalLegData;  // 0x10
-    float m_worldFromModelFeedback;  // 0x20
-    float m_prevIsFootIkEnabled;  // 0x24
-    hkBool m_isSetUp;  // 0x28
-    hkBool m_isGroundPositionValid;  // 0x29
+    hkVector4f m_errorOutTranslation;  // 0x20
+    hkQuaternionf m_alignWithGroundRotation;  // 0x30
+    hkArray<hkQuaternionf, hkContainerHeapAllocator> m_prevAnkleRotLSA;  // 0x40
+    hkBitField m_prevSetup;  // 0x50
+    float m_worldFromModelFeedback;  // 0x68
+    float m_prevIsFootIkEnabled;  // 0x6c
+    hkBool m_isSetUp;  // 0x70
+    hkBool m_isGroundPositionValid;  // 0x71
+    hkBool m_isDisabled;  // 0x72
+    float m_timeStep;  // 0x74
+    float m_worldFromModelFeedbackGainGain;  // 0x78
 };

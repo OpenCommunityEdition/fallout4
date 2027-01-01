@@ -43,7 +43,11 @@ public:
         return kResult;
     }
 
-    NiColor Linearize() const;
+    NiColor Linearize() const {
+        float fPowf = powf(r, 2.2f);
+        float fPowf2 = powf(g, 2.2f);
+        return NiColor(fPowf, fPowf2, powf(b, 2.2f));
+    }
     NiColor ApplyGamma() const;
 
     bool CloseEnough(const NiColor &aOther, float afDelta) const {
@@ -202,7 +206,11 @@ public:
         return kResult;
     }
 
-    NiColorA Linearize() const;
+    NiColorA Linearize() const {
+        float fPowf = powf(r, 2.2f);
+        float fPowf2 = powf(g, 2.2f);
+        return NiColorA(fPowf, fPowf2, powf(b, 2.2f), a);
+    }
     NiColorA ApplyGamma() const;
 
     bool CloseEnough(const NiColorA &aOther, float afDelta) const {

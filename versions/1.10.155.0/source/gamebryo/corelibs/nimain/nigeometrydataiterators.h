@@ -16,7 +16,12 @@ public:
 };
 
 struct NiBlendWeights {
-    NiBlendWeights(float f0, float f1, float f2, float f3);
+    NiBlendWeights(float f0, float f1, float f2, float f3) {
+        fWeights[0] = f0;
+        fWeights[1] = f1;
+        fWeights[3] = f3;
+        fWeights[2] = f2;
+    }
     NiBlendWeights();
     const float &operator[](int) const;
     float &operator[](int);

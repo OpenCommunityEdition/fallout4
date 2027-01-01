@@ -33,7 +33,7 @@ public:
     virtual void InitializeData();
     void SetIcon(BGSMenuIcon *apIcon) { pIcon = apIcon; }
     BGSMenuIcon *GetIcon() const;
-    bool IsFlagSet(BGSMessage::MessageFlag aeFlag) const;
+    bool IsFlagSet(BGSMessage::MessageFlag aeFlag) const { return (Flags & (1 << aeFlag)) != 0; }
     void SetFlag(BGSMessage::MessageFlag, bool);
     bool GetIsMessageBox() const { return Flags & 1; }
     void SetIsMessageBox(bool);

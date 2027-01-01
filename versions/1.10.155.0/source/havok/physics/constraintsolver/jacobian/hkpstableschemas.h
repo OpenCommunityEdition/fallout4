@@ -31,7 +31,10 @@ public:
 class hknpStableBallSocketSchema : public hkpStableBallSocketSchema {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpStableBallSocketSchema);
-    void initNpStableBallInSocketSchema();
+    void initNpStableBallInSocketSchema() {
+        m_data0.m_quad.m128_f32[0] = m_data0.m_quad.m128_f32[0] + 1.1920929e-07f;
+        m_data0.m_quad.m128_i8[0] = 17;
+    }
     hkVector4f m_comAinWorld;
     hkQuaternionf m_coreQworldA;
     hkVector4f m_comBinWorld;
@@ -43,7 +46,10 @@ public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpStableAngularSchema3d);
     void initStableAngularSchema3d();
     void setData(const hkSimdFloat32 &erp, const hkSimdFloat32 &maxAngImpulse);
-    void setPivots(const hkQuaternionf &lA, const hkQuaternionf &lB);
+    void setPivots(const hkQuaternionf &lA, const hkQuaternionf &lB) {
+        m_pivotA = lA;
+        m_pivotB = lB;
+    }
     hkSimdFloat32 getErp() const;
     hkSimdFloat32 getMaximumAngularImpulse() const;
     hkVector4f m_data;
@@ -54,7 +60,10 @@ public:
 class hknpStableAngularSchema3d : public hkpStableAngularSchema3d {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpStableAngularSchema3d);
-    void initNpStableAngularSchema3d();
+    void initNpStableAngularSchema3d() {
+        m_data.m_quad.m128_f32[0] = m_data.m_quad.m128_f32[0] + 1.1920929e-07f;
+        m_data.m_quad.m128_i8[0] = 33;
+    }
     hkVector4f m_worldComA;
     hkVector4f m_worldComB;
     hkQuaternionf m_coreFromWorldA;
@@ -66,7 +75,10 @@ public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpDeformableLinSchema);
     void initDeformableLinSchema();
     void setPivots(const hkVector4f &vArmA, const hkVector4f &vArmB);
-    void setOffsets(const hkVector4f &pivotOffsetA, const hkVector4f &pivotOffsetB);
+    void setOffsets(const hkVector4f &pivotOffsetA, const hkVector4f &pivotOffsetB) {
+        m_offsetA = pivotOffsetA;
+        m_offsetB = pivotOffsetB;
+    }
     void setData(const hkSimdFloat32 &erp, const hkSimdFloat32 &tau, const hkSimdFloat32 &initialDistance, const hkSimdFloat32 &maxDistance);
     void setStrength(const hkSimdFloat32 &timeStep, const hkSymmetricMatrix3Impl<float> &yieldStrength, const hkSymmetricMatrix3Impl<float> &ultimateStrength);
     const hkSimdFloat32 getErp() const;
@@ -94,7 +106,10 @@ protected:
 class hknpDeformableLinSchema : public hkpDeformableLinSchema {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpDeformableLinSchema);
-    void initNpDeformableLinSchema();
+    void initNpDeformableLinSchema() {
+        m_yieldStrengthDiag.m_quad.m128_f32[0] = m_yieldStrengthDiag.m_quad.m128_f32[0] + 1.1920929e-07f;
+        m_yieldStrengthDiag.m_quad.m128_i8[0] = 36;
+    }
     hkVector4f m_worldComA;
     hkVector4f m_worldComB;
     hkQuaternionf m_coreFromWorldA;
@@ -106,7 +121,10 @@ public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpDeformableAngSchema);
     void initDeformableAngSchema();
     void setPivots(const hkRotationf &pivotLocalA, const hkRotationf &pivotLocalB);
-    void setOffsets(const hkQuaternionf &pivotOffsetA, const hkQuaternionf &pivotOffsetB);
+    void setOffsets(const hkQuaternionf &pivotOffsetA, const hkQuaternionf &pivotOffsetB) {
+        m_pivotFromOffsetA = pivotOffsetA;
+        m_pivotFromOffsetB = pivotOffsetB;
+    }
     void setData(const hkSimdFloat32 &erp, const hkSimdFloat32 &tau, const hkSimdFloat32 &cosInitialAngle, const hkSimdFloat32 &cosMaxAngle);
     void setStrength(const hkSimdFloat32 &timeStep, const hkSymmetricMatrix3Impl<float> &yieldStrength, const hkSymmetricMatrix3Impl<float> &ultimateStrength);
     const hkSimdFloat32 getErp() const;
@@ -132,7 +150,10 @@ protected:
 class hknpDeformableAngSchema : public hkpDeformableAngSchema {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpDeformableAngSchema);
-    void initNpDeformableAngSchema();
+    void initNpDeformableAngSchema() {
+        m_yieldStrengthDiag.m_quad.m128_f32[0] = m_yieldStrengthDiag.m_quad.m128_f32[0] + 1.1920929e-07f;
+        m_yieldStrengthDiag.m_quad.m128_i8[0] = 37;
+    }
     hkVector4f m_worldComA;
     hkVector4f m_worldComB;
     hkQuaternionf m_coreFromWorldA;
@@ -159,7 +180,10 @@ public:
 class hknpStableStiffSpringSchema : public hkpStableStiffSpringSchema {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpStableStiffSpringSchema);
-    void initNpStableStiffSpringSchema();
+    void initNpStableStiffSpringSchema() {
+        m_data0.m_quad.m128_f32[0] = m_data0.m_quad.m128_f32[0] + 1.1920929e-07f;
+        m_data0.m_quad.m128_i8[0] = 19;
+    }
     hkVector4f m_comAinWorld;
     hkQuaternionf m_coreQworldA;
     hkVector4f m_comBinWorld;

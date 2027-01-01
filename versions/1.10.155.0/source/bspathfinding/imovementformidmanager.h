@@ -14,7 +14,7 @@ struct IMovementControllerFunctor {
 
 class IMovementFormIDManager : public BSTSingletonExplicit<IMovementFormIDManager> {
 public:
-    virtual ~IMovementFormIDManager();
+    virtual ~IMovementFormIDManager() {}
     virtual IMovementState * GetMovementState(unsigned int) const = 0;
     virtual void ForOneMovementController(unsigned int, IMovementControllerFunctor &) const = 0;
     virtual void ForEachMovementController(IMovementControllerFunctor &) const = 0;

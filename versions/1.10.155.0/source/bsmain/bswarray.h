@@ -11,7 +11,7 @@ class NiStream;
 
 class BSWArray : public NiIntegersExtraData {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual NiObject *CreateClone(NiCloningProcess &);
     void CopyMembers(BSWArray *pDest, NiCloningProcess &arCloneData);
     virtual void LoadBinary(NiStream &arStream);
@@ -23,7 +23,7 @@ public:
     BSWArray(const unsigned int aiSize, const int *apArray);
     BSWArray();
     virtual ~BSWArray();
-    static const BSFixedString &Tag();
+    static const BSFixedString &Tag() { return TagS; }
     static BSWArray *Find(NiObjectNET *apObject);
 protected:
     void Init();

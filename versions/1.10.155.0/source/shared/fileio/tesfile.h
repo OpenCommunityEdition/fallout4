@@ -311,7 +311,7 @@ private:
     unsigned int GetFlags() { return m_currentform.flags; }
     unsigned int GetVersionInfo();
 protected:
-    bool IsCurrentFormCompressed();
+    bool IsCurrentFormCompressed() { return m_currentform.form != formEnumString[2].iFormString && (m_currentform.flags & 0x40000) != 0; }
     unsigned int GetDecompressedBufferSize() { return iDecompressedFormBufferSize; }
     char *GetDecompressedBuffer();
     void FreeDecompressedBuffer();

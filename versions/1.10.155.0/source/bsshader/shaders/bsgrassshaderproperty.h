@@ -39,7 +39,7 @@ public:
     void SetPreviousTimer(float afPreviousTimer) { fPreviousTimer = afPreviousTimer; }
     static float * GetAlphaData() { return &*BSGrassShaderProperty::fGrassFadeParameters; }
     static void SetFadeParameters(float afLowMinFade, float afLowMin, float afLowMax, float afLowMaxFade);
-    void SetTextureFile(const BSFixedString & aFilename);
+    void SetTextureFile(const BSFixedString & aFilename) { TextureFilename = aFilename; }
     static const NiRTTI ms_RTTI;
 protected:
     static float fGrassFadeParameters[4];

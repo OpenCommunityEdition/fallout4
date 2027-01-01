@@ -14,8 +14,8 @@ public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbEventQueue);
     hkbEventQueue(int);
     hkbEventQueue() {}
-    bool isEmpty() const;
-    int getSize() const;
+    bool isEmpty() const { return m_queue.getSize() == 0; }
+    int getSize() const { return m_queue.getSize(); }
     void enqueueWithInternalId(const hkbEventProperty &, hkbNode *, const hkbSymbolIdMap *);
     void enqueueWithInternalId(hkbEvent, const hkbSymbolIdMap *);
     void enqueueWithExternalId(hkbEvent);

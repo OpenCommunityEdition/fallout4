@@ -95,11 +95,11 @@ public:
     Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::XMLList> MakeInstance(Scaleform::GFx::AS3::Instances::fl::Object &, const Scaleform::GFx::ASString &, Scaleform::GFx::AS3::Instances::fl::Namespace &);
     Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::XMLList> MakeInstance(const Scaleform::GFx::AS3::Multiname &);
     Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::XMLList> MakeInstance();
-    unsigned __int64 GetSize() const;
+    unsigned __int64 GetSize() const { return List.GetSize(); }
     unsigned long ForEachChild(const Scaleform::GFx::AS3::Multiname &, Scaleform::GFx::AS3::Instances::fl::XMLList::CallBack &);
     Scaleform::GFx::AS3::Instances::fl::Object * GetTargetObject() const;
     void SetTargetObject(Scaleform::GFx::AS3::Instances::fl::Object *);
-    Scaleform::GFx::ASStringNode * GetTargetProperty() const;
+    Scaleform::GFx::ASStringNode * GetTargetProperty() const { return TargetProperty; }
     void SetTargetProperty(Scaleform::GFx::ASStringNode *);
     Scaleform::GFx::AS3::Instances::fl::Namespace & GetTargetNamespace() const;
     void SetTargetNamespace(Scaleform::GFx::AS3::Instances::fl::Namespace &);

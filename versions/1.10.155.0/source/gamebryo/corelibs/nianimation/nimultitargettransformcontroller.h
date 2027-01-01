@@ -24,8 +24,13 @@ public:
     virtual void SaveBinary(NiStream &kStream);
     virtual bool IsEqual(NiObject *pkObject);
     static NiObject *CreateObject();
-    NiMultiTargetTransformController(unsigned short usCount);
-    NiMultiTargetTransformController();
+    NiMultiTargetTransformController(unsigned short usCount) :
+        m_pkBlendInterps(0),
+        m_ppkTargets(0),
+        m_usNumInterps(0) {
+        AllocateStorage(usCount);
+    }
+    NiMultiTargetTransformController() : m_pkBlendInterps(0), m_ppkTargets(0), m_usNumInterps(0) {}
     virtual ~NiMultiTargetTransformController();
     virtual void Update(NiUpdateData &UpdateData);
     unsigned short GetArrayCount();

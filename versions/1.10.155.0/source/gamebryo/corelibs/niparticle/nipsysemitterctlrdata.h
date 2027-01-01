@@ -18,10 +18,20 @@ public:
     static NiObject *CreateObject();
     virtual ~NiPSysEmitterCtlrData();
     unsigned int GetNumBirthRateKeys() const;
-    NiFloatKey *GetBirthRateKeys(unsigned int &uiNumKeys, NiAnimationKey::KeyType &eType, unsigned char &ucSize) const;
+    NiFloatKey *GetBirthRateKeys(unsigned int &uiNumKeys, NiAnimationKey::KeyType &eType, unsigned char &ucSize) const {
+        uiNumKeys = m_uiNumBirthRateKeys;
+        eType = m_eBirthRateKeyType;
+        ucSize = m_ucBirthRateSize;
+        return m_pkBirthRateKeys;
+    }
     void ReplaceBirthRateKeys(NiFloatKey *pkKeys, unsigned int uiNumKeys, NiAnimationKey::KeyType eType);
     unsigned int GetNumEmitterActiveKeys() const;
-    NiBoolKey *GetEmitterActiveKeys(unsigned int &uiNumKeys, NiAnimationKey::KeyType &eType, unsigned char &ucSize);
+    NiBoolKey *GetEmitterActiveKeys(unsigned int &uiNumKeys, NiAnimationKey::KeyType &eType, unsigned char &ucSize) {
+        uiNumKeys = m_uiNumEmitterActiveKeys;
+        eType = m_eEmitterActiveKeyType;
+        ucSize = m_ucEmitterActiveSize;
+        return m_pkEmitterActiveKeys;
+    }
     void ReplaceEmitterActiveKeys(NiBoolKey *pkKeys, unsigned int uiNumKeys, NiAnimationKey::KeyType eType);
     void SetBirthRateKeys(NiFloatKey *pkKeys, unsigned int uiNumKeys, NiAnimationKey::KeyType eType);
     void SetEmitterActiveKeys(NiBoolKey *pkKeys, unsigned int uiNumKeys, NiAnimationKey::KeyType eType);

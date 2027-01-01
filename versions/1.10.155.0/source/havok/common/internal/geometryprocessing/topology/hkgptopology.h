@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/algorithm/sort/hksort.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 // Triangles that know their neighbours. An edge is a triangle and one of its three sides; packed into an integer, the side is in
@@ -88,7 +89,7 @@ public:
         bool isMaster() const;
         __forceinline bool isNaked() const { return link().triangle() == 0; }
         __forceinline bool isBound() const { return link().triangle() != 0; }
-        __forceinline bool canBind(const Edge<EDGE, VERTEX, TRIANGLE, MVERTEX> &e) const { return e.isValid() && start() == e.end() && end() == e.start(); }
+        __forceinline bool canBind(const Edge<EDGE, VERTEX, TRIANGLE, MVERTEX> &e) const { return !e.isValid() || (start() == e.end() && end() == e.start()); }
 
         __forceinline bool tryBind(const Edge<EDGE, VERTEX, TRIANGLE, MVERTEX> &e) const {
             if (canBind(e)) {

@@ -17,11 +17,13 @@ struct hknpMaterialId : public hkHandle<unsigned short, 65535, hknpMaterialIdBas
         PRESET_CONTACT_SOLVER_TRIGGER,
         NUM_PRESETS,
     };
-    bool operator==(hknpMaterialId) const;
+    bool operator==(hknpMaterialId other) const { return m_value == other.m_value; }
     char operator==(const hkTrait::TraitBool<1> &) const;
-    hknpMaterialId(const hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant> &i);
-    hknpMaterialId(Preset i);
-    hknpMaterialId(int i);
-    hknpMaterialId();
-    bool operator!=(hknpMaterialId) const;
+    hknpMaterialId(const hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant> &i) : hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant>(i) {
+
+    }
+    hknpMaterialId(Preset i) : hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant>(i) {}
+    hknpMaterialId(int i) : hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant>(i) {}
+    hknpMaterialId() {}
+    bool operator!=(hknpMaterialId other) const { return m_value != other.m_value; }
 };

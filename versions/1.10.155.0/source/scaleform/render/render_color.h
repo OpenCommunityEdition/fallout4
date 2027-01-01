@@ -64,11 +64,11 @@ public:
     };
     Color(unsigned char, unsigned char, unsigned char, unsigned char);
     Color(unsigned long, unsigned char);
-    Color(unsigned long raw32);
+    Color(unsigned long raw32) : Raw(raw32) {}
     Color(const Scaleform::Render::Color &, Scaleform::Render::Color);
     Color(const Scaleform::Render::Color &, unsigned char);
-    Color(const Scaleform::Render::Color & raw32);
-    Color();
+    Color(const Scaleform::Render::Color & raw32) : Raw(raw32.Raw) {}
+    Color() {}
     void SetColor(unsigned char, unsigned char, unsigned char, unsigned char);
     void SetColor(unsigned long, unsigned char);
     void SetColor(unsigned long raw) { Raw = raw; }
@@ -77,7 +77,7 @@ public:
     void SetColor(const Scaleform::Render::Color & raw) { Raw = raw.Raw; }
     void SetColorRGB(const Scaleform::Render::Color & c);
     void SetColorAlpha(const Scaleform::Render::Color &);
-    Scaleform::Render::Color GetColorRGB() const;
+    Scaleform::Render::Color GetColorRGB() const { return Scaleform::Render::Color(Raw & 0xFFFFFF); }
     Scaleform::Render::Color GetColorAlpha() const;
     Scaleform::Render::Color GetColorGray() const;
     unsigned long ToColor32() const { return Raw; }
@@ -90,13 +90,22 @@ public:
     void GetRGB(unsigned char *, unsigned char *, unsigned char *) const;
     void SetRGBA(unsigned char, unsigned char, unsigned char, unsigned char);
     void GetRGBA(unsigned char *, unsigned char *, unsigned char *, unsigned char *) const;
-    void SetRGBFloat(float r, float g, float b);
+    void SetRGBFloat(float r, float g, float b) {
+        Channels.Red = static_cast<__int64>(r * 255.0f);
+        Channels.Green = static_cast<__int64>(g * 255.0f);
+        Channels.Blue = static_cast<__int64>(b * 255.0f);
+    }
     void GetRGBFloat(float *) const;
     void GetRGBFloat(float *, float *, float *) const;
-    void SetRGBAFloat(float r, float g, float b, float a);
+    void SetRGBAFloat(float r, float g, float b, float a) {
+        Channels.Red = static_cast<__int64>(r * 255.0f);
+        Channels.Green = static_cast<__int64>(g * 255.0f);
+        Channels.Blue = static_cast<__int64>(b * 255.0f);
+        Channels.Alpha = static_cast<__int64>(a * 255.0f);
+    }
     void GetRGBAFloat(float *) const;
     void GetRGBAFloat(float *, float *, float *, float *) const;
-    void SetAlphaFloat(float a);
+    void SetAlphaFloat(float a) { Channels.Alpha = static_cast<__int64>(a * 255.0f); }
     void GetAlphaFloat(float *) const;
     unsigned char GetAlpha() const { return Channels.Alpha; }
     unsigned char GetRed() const { return Channels.Red; }

@@ -84,7 +84,7 @@ public:
 
     NiObjectNET *GetObjectReference(const char *apString) {
         NiObjectNET *pobject = 0;
-        if (pObjectRefMap &&apString)
+        if (pObjectRefMap && apString)
             pObjectRefMap->GetAt(apString, pobject);
         return pobject;
     }

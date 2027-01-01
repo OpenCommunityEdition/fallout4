@@ -38,7 +38,7 @@ public:
         LM_Get,
         LM_Post,
     };
-    virtual ~LoadQueueEntry();
+    virtual ~LoadQueueEntry() {}
     void PConstruct(Scaleform::GFx::LoadQueueEntry::LoadType, const Scaleform::String &, Scaleform::GFx::LoadQueueEntry::LoadMethod, bool);
     LoadQueueEntry(const Scaleform::String &, Scaleform::GFx::LoadQueueEntry::LoadMethod, bool, bool);
     Scaleform::GFx::LoadQueueEntry * GetNext() const { return pNext; }

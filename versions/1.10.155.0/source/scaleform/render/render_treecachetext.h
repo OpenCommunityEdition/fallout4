@@ -16,7 +16,7 @@ public:
     virtual void UpdateDistanceFieldUniforms();
     TreeCacheText(Scaleform::Render::TreeText *, Scaleform::Render::Renderer2DImpl *, unsigned int);
     virtual ~TreeCacheText();
-    Scaleform::Render::TreeText * GetNode() const;
+    Scaleform::Render::TreeText * GetNode() const { return static_cast<Scaleform::Render::TreeText *>(pNode); }
     const Scaleform::Render::TreeText::NodeData * GetNodeData() const;
     void UpdateCache(Scaleform::Render::TreeCacheContainer *, unsigned short);
     virtual void UpdateChildSubtree(const Scaleform::Render::TreeNode::NodeData *, unsigned short);

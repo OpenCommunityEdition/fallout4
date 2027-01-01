@@ -15,7 +15,7 @@ public:
     virtual int write(const void *, int);
     virtual void flush();
     virtual hkBool isOk() const;
-    virtual hkBool seekTellSupported() const;
+    virtual hkBool seekTellSupported() const { return hkBool(true); }
     virtual hkResult seek(int, hkStreamWriter::SeekWhence);
     virtual int tell() const;
 protected:

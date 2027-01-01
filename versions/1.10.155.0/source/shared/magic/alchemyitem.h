@@ -93,7 +93,7 @@ protected:
     virtual void LoadMagicItemChunk(TESFile * apFile, CHUNK_ID apChunkID);
     virtual void CopyMagicItemData(MagicItem * apCopy);
 public:
-    static const unsigned int uiTypeID;
+    static const unsigned int uiTypeID = ALCH_ID;
 private:
     AlchemyItem::Data data;  // 0x1a8
     TESIcon MessageIcon;  // 0x1d0

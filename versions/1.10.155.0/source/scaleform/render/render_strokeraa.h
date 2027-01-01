@@ -142,7 +142,7 @@ public:
     virtual void Transform(const Scaleform::Render::Matrix2x4<float> &);
     virtual Scaleform::Render::Matrix2x4<float> StretchTo(float, float, float, float);
     virtual unsigned int GetVertexCount() const;
-    virtual unsigned int GetMeshCount() const;
+    virtual unsigned int GetMeshCount() const { return Triangles.GetSize() != 0; }
     virtual unsigned int GetMeshVertexCount(unsigned int) const;
     virtual unsigned int GetMeshTriangleCount(unsigned int) const;
     virtual void GetMesh(unsigned int, Scaleform::Render::TessMesh *) const;

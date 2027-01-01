@@ -36,7 +36,7 @@ public:
     virtual ~BSShaderDismembermentExtraData();
     void AddHitData(BSDismember::Blade & arHitData);
     const BSDismember::Blade & QHitData(unsigned int auiIndex) const;
-    const unsigned int QHitCount() const;
+    const unsigned int QHitCount() const { return kHitData.QSize(); }
     const bool QSeveredLimb() const;
     void ChangeHitBone(unsigned int auiIndex, NiNode * apBone);
     static const BSFixedString & Tag() { return sTag; }

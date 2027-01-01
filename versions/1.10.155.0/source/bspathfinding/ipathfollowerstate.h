@@ -74,7 +74,7 @@ struct ICheckEndReachedFunctorMapper {
 private:
     ICheckEndReachedFunctorMapper(const ICheckEndReachedFunctorMapper &);
 public:
-    ICheckEndReachedFunctorMapper();
+    ICheckEndReachedFunctorMapper() {}
 private:
     ICheckEndReachedFunctorMapper & operator=(const ICheckEndReachedFunctorMapper &);
 };

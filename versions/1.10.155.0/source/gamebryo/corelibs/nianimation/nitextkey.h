@@ -7,7 +7,7 @@ class NiTextKey;
 class NiTextKey {
 public:
     NiTextKey(float fTime, const BSFixedString &kText);
-    NiTextKey();
+    NiTextKey() {}
     ~NiTextKey();
     void SetTime(float fTime) { m_fTime = fTime; }
     float GetTime() const { return m_fTime; }

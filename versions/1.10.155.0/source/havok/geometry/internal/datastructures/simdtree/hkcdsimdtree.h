@@ -32,8 +32,8 @@ struct hkcdSimdTree : public hkBaseObject {
         bool isAllocated() const;
         void getLeavesCompoundAabb(hkAabb *) const;
         void setChild(int index, const hkAabb &aabb, unsigned int data);
-        void setChildData(int index, unsigned int data);
-        unsigned int getChildData(int index) const;
+        void setChildData(int index, unsigned int data) { m_data[index] = data; }
+        unsigned int getChildData(int index) const { return m_data[index]; }
         void getLeaveClusterData(int, int, int &, int &) const;
         int getFlags() const;
         int countChildren() const;
@@ -115,7 +115,7 @@ struct hkcdSimdTree : public hkBaseObject {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkcdSimdTree);
     static const hkClass &staticClass();
     hkcdSimdTree(hkFinishLoadedObjectFlag f);
-    hkcdSimdTree();
+    hkcdSimdTree() { clear(); }
     virtual ~hkcdSimdTree() {}
     void clear();
     int getMemoryFootPrint() const;

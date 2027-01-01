@@ -30,8 +30,8 @@ namespace BSMaterialDB {
 struct DBTraits {
     struct ArgsType {
         ArgsType(bool aIsEffectMaterial);
-        ArgsType();
-        bool QIsEffectMaterial() const;
+        ArgsType() : IsEffectMaterial(false) {}
+        bool QIsEffectMaterial() const { return IsEffectMaterial; }
         bool IsEffectMaterial;
     };
     typedef BSShaderData *StorageType;

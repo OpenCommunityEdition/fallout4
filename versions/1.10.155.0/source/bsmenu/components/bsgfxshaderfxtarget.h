@@ -73,7 +73,7 @@ public:
     void SetUseAlphaForDropshadow(bool aUseAlpha);
     bool ShouldProvideQuads() const;
     static void SetGameColors(const GameColorData & arGameColors);
-    HUDColorTypes QHUDColorType() const;
+    HUDColorTypes QHUDColorType() const { return eHUDColorType; }
     BackgroundColorTypes QBackgroundColorType() const;
 private:
     virtual BSEventNotifyControl ProcessEvent(const ApplyColorUpdateEvent &, BSTEventSource<ApplyColorUpdateEvent> *);

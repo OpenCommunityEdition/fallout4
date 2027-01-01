@@ -45,7 +45,21 @@ private:
 };
 
 struct MovementErrorFrame {
-    MovementErrorFrame(const MovementErrorFrame & arError);
+    MovementErrorFrame(const MovementErrorFrame & arError) {
+        PredictedLocation.x = arError.PredictedLocation.x;
+        PredictedLocation.y = arError.PredictedLocation.y;
+        PredictedLocation.z = arError.PredictedLocation.z;
+        ActualLocation.x = arError.ActualLocation.x;
+        ActualLocation.y = arError.ActualLocation.y;
+        ActualLocation.z = arError.ActualLocation.z;
+        PredictedDisplacement.x = arError.PredictedDisplacement.x;
+        PredictedDisplacement.y = arError.PredictedDisplacement.y;
+        PredictedDisplacement.z = arError.PredictedDisplacement.z;
+        ActualDisplacement.x = arError.ActualDisplacement.x;
+        ActualDisplacement.y = arError.ActualDisplacement.y;
+        ActualDisplacement.z = arError.ActualDisplacement.z;
+        fFrameDelta = arError.fFrameDelta;
+    }
     MovementErrorFrame(const NiPoint3 & arPredictedLocation, const NiPoint3 & arActualLocation, const NiPoint3 & arLastLocation, float afFrameDelta);
     MovementErrorFrame();
     const MovementErrorFrame & operator=(const MovementErrorFrame & arError) {
@@ -64,7 +78,14 @@ struct MovementErrorFrame {
         fFrameDelta = arError.fFrameDelta;
         return *this;
     }
-    void GetErrorDelta(NiPoint3 & arRetDelta) const;
+    void GetErrorDelta(NiPoint3 & arRetDelta) const {
+        arRetDelta.x = PredictedLocation.x;
+        arRetDelta.y = PredictedLocation.y;
+        arRetDelta.z = PredictedLocation.z;
+        arRetDelta.x = arRetDelta.x - ActualLocation.x;
+        arRetDelta.y = arRetDelta.y - ActualLocation.y;
+        arRetDelta.z = arRetDelta.z - ActualLocation.z;
+    }
     float GetErrorAmount() const;
     float GetErrorAmountXY() const;
     void Write(BSPathingStreamWrite & arStream) const;

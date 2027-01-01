@@ -105,7 +105,7 @@ public:
     CacheAsBitmapFilter();
     virtual Scaleform::Render::Filter * Clone(Scaleform::MemoryHeap *) const;
     Scaleform::Render::CacheAsBitmapFilter & operator=(const Scaleform::Render::CacheAsBitmapFilter &);
-    virtual bool IsContributing() const;
+    virtual bool IsContributing() const { return true; }
     virtual bool CanCacheAcrossTransform(bool, bool, bool) const;
 };
 
@@ -119,7 +119,7 @@ public:
         DisplacementMode_Count,
     };
     DisplacementMapFilter(Scaleform::Render::Image *, Scaleform::Render::Point<float>, Scaleform::Render::DrawableImage::ChannelBits, Scaleform::Render::DrawableImage::ChannelBits, Scaleform::Render::DisplacementMapFilter::DisplacementMode, float, float, Scaleform::Render::Color);
-    virtual bool IsContributing() const;
+    virtual bool IsContributing() const { return true; }
     virtual bool CanCacheAcrossTransform(bool, bool, bool) const;
     virtual Scaleform::Render::Filter * Clone(Scaleform::MemoryHeap *) const;
     Scaleform::Ptr<Scaleform::Render::Image> DisplacementMap;  // 0x18

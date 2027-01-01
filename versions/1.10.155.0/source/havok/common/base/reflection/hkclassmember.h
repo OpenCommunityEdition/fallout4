@@ -76,7 +76,7 @@ public:
     typedef hkFlags<FlagValues, unsigned short> Flags;
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkClassMember);
     static const hkClass &staticClass();
-    const char *getName() const;
+    const char *getName() const { return m_name; }
     Type getType() const;
     void setType(Type);
     Type getSubType() const;
@@ -87,16 +87,16 @@ public:
     hkBool isNotOwner() const;
     int getTypeName(char *, int) const;
     int getArrayMemberSize() const;
-    hkBool hasClass() const;
+    hkBool hasClass() const { return hkBool(m_class != 0); }
     const hkClass &getStructClass() const;
     const hkClass *getClass() const;
-    hkBool hasEnumClass() const;
+    hkBool hasEnumClass() const { return hkBool(m_enum != 0); }
     const hkClassEnum &getEnumClass() const;
     int getCstyleArraySize() const;
     const hkClassEnum &getEnumType() const;
     int getEnumValue(const void *) const;
     void setEnumValue(void *, int) const;
-    int getOffset() const;
+    int getOffset() const { return m_offset; }
     void setOffset(int);
     hkFlags<FlagValues, unsigned short> &getFlags();
     const hkFlags<FlagValues, unsigned short> &getFlags() const;

@@ -21,7 +21,7 @@ public:
 class hkRemoteObjectClientSideListener {
 public:
     typedef void (*SendObject)(hkReferencedObject *);
-    virtual ~hkRemoteObjectClientSideListener();
+    virtual ~hkRemoteObjectClientSideListener() {}
     virtual void receiveObjectCallback(hkReferencedObject *, const hkClass *) = 0;
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkRemoteObjectClientSideListener);
     hkRemoteObjectClientSideListener(void (*)(hkReferencedObject *));
@@ -48,7 +48,7 @@ public:
     virtual int getProcessTag() { return m_tag; }
     static hkProcess *create(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     static void registerProcess();
-    static const char *getName();
+    static const char *getName() { return "RemoteObject"; }
 protected:
     static int m_tag;
     hkArray<hkRemoteObjectServerSideListener *, hkContainerHeapAllocator> m_listeners;

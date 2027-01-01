@@ -47,7 +47,7 @@ struct TOPIC_INFO_QUESTSTAGEDATA {
 class ResponseListWrapper {
 public:
     ResponseListWrapper() : pHead(0) {}
-    ~ResponseListWrapper();
+    ~ResponseListWrapper() { ClearResponseList(); }
     TESResponse *QResponseList() const { return pHead; }
     void AddTail(TESResponse *apRes);
     void Remove(TESResponse *);
@@ -150,7 +150,7 @@ public:
     }
     float QTimeUntilReset() const;
     bool QHasTimeUntilReset() const { return m_Data.usTimeUntilReset != 0 || pResetGlobal; }
-    void SetTimeUntilReset(float afVal);
+    void SetTimeUntilReset(float afVal) { m_Data.usTimeUntilReset = static_cast<__int64>(afVal * 65535.0f); }
     TESGlobal *QResetGlobal() const { return pResetGlobal; }
     void SetResetGlobal(TESGlobal *apGlobal) { pResetGlobal = apGlobal; }
     bool QStartSceneOnEnd() const { return m_Data.usFlags & 1; }

@@ -11,7 +11,7 @@ public:
     ~FileChunk();
     BNetError GetNextChunk(unsigned char *, unsigned __int64);
     const unsigned char *GetBuffer() const { return m_buffer; }
-    unsigned char *GetBuffer();
+    unsigned char *GetBuffer() { return m_buffer; }
     unsigned __int64 GetBytesRead() const { return m_bytesRead; }
     unsigned __int64 GetBytesToRead() const;
     float GetProgress() const;

@@ -31,7 +31,10 @@ public:
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("DiveBombPathController");
+        return uiclassType;
+    }
 protected:
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hTarget;  // 0x18
 };

@@ -79,6 +79,6 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hkMeshTexture);
     static const hkClass &staticClass();
     hkMeshTexture(hkFinishLoadedObjectFlag);
-    hkMeshTexture();
+    hkMeshTexture() {}
     static const hkInternalClassMember Members[];
 };

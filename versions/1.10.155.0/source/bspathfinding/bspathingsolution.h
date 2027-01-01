@@ -1,6 +1,7 @@
 #pragma once
 #include "bscore/bstarray.h"
 #include "bscore/bstsmallarray.h"
+#include "bspathfinding/bspathingnode.h"
 #include "bspathfinding/bsvirtualpathingnode.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
@@ -9,7 +10,6 @@ class BSNavmeshInfo;
 class BSPathingCell;
 class BSPathingDoor;
 class BSPathingLocation;
-class BSPathingNode;
 class BSPathingRequest;
 class BSPathingSolution;
 class BSPathingSpline;
@@ -56,13 +56,33 @@ public:
     const BSVirtualPathingNode * GetLastLoadedVirtualNode() const;
     bool QFirstVirtualNodeLoaded() const;
     bool QLastVirtualNodeLoaded() const;
-    unsigned int GetNodeCount() const;
-    const BSPathingNode * GetNode(unsigned int aiIndex) const;
-    BSPathingNode * GetNode(unsigned int aiIndex);
-    const BSPathingNode * GetFirstNode() const;
-    BSPathingNode * GetFirstNode();
-    const BSPathingNode * GetLastNode() const;
-    BSPathingNode * GetLastNode();
+    unsigned int GetNodeCount() const { return CurrentPathingNodes.QSize(); }
+    const BSPathingNode * GetNode(unsigned int aiIndex) const { return &CurrentPathingNodes[aiIndex]; }
+    BSPathingNode * GetNode(unsigned int aiIndex) { return &CurrentPathingNodes[aiIndex]; }
+    const BSPathingNode * GetFirstNode() const {
+        if (CurrentPathingNodes.QSize() == 0)
+            return nullptr;
+        else
+            return &CurrentPathingNodes[0];
+    }
+    BSPathingNode * GetFirstNode() {
+        if (CurrentPathingNodes.QSize() == 0)
+            return nullptr;
+        else
+            return &CurrentPathingNodes[0];
+    }
+    const BSPathingNode * GetLastNode() const {
+        if (CurrentPathingNodes.QEmpty())
+            return nullptr;
+        else
+            return &CurrentPathingNodes[CurrentPathingNodes.QSize() - 1];
+    }
+    BSPathingNode * GetLastNode() {
+        if (CurrentPathingNodes.QSize() == 0)
+            return nullptr;
+        else
+            return &CurrentPathingNodes[CurrentPathingNodes.QSize() - 1];
+    }
     void SetLoadedVirtualNodeIndices(int aiFirst, int aiLast);
     int GetFirstLoadedVirtualNodeIndex() const;
     int GetLastLoadedVirtualNodeIndex() const;
@@ -88,7 +108,10 @@ public:
     bool FindClosestPointOnVirtualPath(BSPathingLocation & arLocation, BSPathingLocation & arRetClosestPoint, float & arfRetParameter);
     float GetSplineParametersFromPercentage(float afPathPercent, float afPathLength, unsigned int & ariOutNodeIndex) const;
     void GetPrevAndNextNodeIndex(float afParameter, int & airRetPrevIndex, int & airRetNextIndex) const;
-    void ComputeApproxLocationForDistance(float afDistanceTraveled, NiPoint3 & arRetPoint) const;
+    void ComputeApproxLocationForDistance(float afDistanceTraveled, NiPoint3 & arRetPoint) const {
+        float fParameter;
+        ComputeApproxLocationForDistance(0.0f, afDistanceTraveled, fParameter, arRetPoint);
+    }
     void ComputeApproxLocationForDistance(float afCurrentParameter, float afDistanceTraveled, float & arfNewParameter, NiPoint3 & arRetPoint) const;
     bool ComputeApproxLocationForParameter(float afParameter, BSPathingLocation & arRetLocation) const;
     bool FindPointOnVirtualPath(float afCurrentParameter, float afDist, bool abForward, float & arfOutNewParameter, BSPathingLocation & arOutLocation) const;

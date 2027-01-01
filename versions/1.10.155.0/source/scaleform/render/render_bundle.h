@@ -54,7 +54,7 @@ enum SortKeyTransition {
 };
 
 struct SortKeyInterface {
-    virtual ~SortKeyInterface();
+    virtual ~SortKeyInterface() {}
     virtual void AddRef(void *) {}
     virtual void Release(void *) {}
     virtual Scaleform::Render::SortKeyTransition GetRangeTransition(void *, const Scaleform::Render::SortKey &) {
@@ -84,8 +84,8 @@ struct SortKeyInterface_RefCountImpl : public Scaleform::Render::SortKeyInterfac
 
 class SortKey {
 protected:
-    void addRef() const;
-    void release() const;
+    void addRef() const { pImpl->AddRef(Data); }
+    void release() const { pImpl->Release(Data); }
     void initKey(Scaleform::Render::SortKeyInterface *, void *);
 public:
     SortKey(Scaleform::Render::SortKeyType, Scaleform::Render::UserDataState::Data *);
@@ -100,11 +100,11 @@ public:
     SortKey(const Scaleform::Render::SortKey &);
     SortKey(Scaleform::Render::SortKeyInterface *, void *);
     SortKey();
-    ~SortKey();
+    ~SortKey() { pImpl->Release(Data); }
     Scaleform::Render::SortKeyType GetType() const { return pImpl->Type; }
     unsigned int GetFlags() const { return pImpl->Flags; }
     void * GetData() const { return Data; }
-    Scaleform::Render::PrimitiveFill * GetPrimitiveFill() const;
+    Scaleform::Render::PrimitiveFill * GetPrimitiveFill() const { return static_cast<Scaleform::Render::PrimitiveFill *>(Data); }
     Scaleform::Render::MeshProvider * GetMeshProvider() const;
     Scaleform::Render::SortKey & operator=(const Scaleform::Render::SortKey &);
     bool operator==(const SortKey &other) const { return pImpl == other.pImpl && Data == other.Data; }
@@ -155,7 +155,14 @@ public:
     // TODO operator <type>: its parameters differ between instantiations
     Scaleform::Render::BundleEntry * GetEntry() const { return pFirst; }
     Scaleform::Render::Bundle * GetBundle() const;
-    void operator++(int);
+    void operator++(int) {
+        if (pFirst == pLast) {
+            pLast = 0;
+            pFirst = 0;
+        } else {
+            pFirst = pFirst->GetNextPattern();
+        }
+    }
 private:
     Scaleform::Render::BundleEntry * pFirst;  // 0x0
     Scaleform::Render::BundleEntry * pLast;  // 0x8
@@ -173,11 +180,11 @@ public:
     void Clear(Scaleform::Render::BundleRangeType);
     void Init(Scaleform::Render::BundleEntry *, Scaleform::Render::BundleEntry *, unsigned long);
     bool IsEmpty() const { return pFirst == 0; }
-    bool IsValid() const;
+    bool IsValid() const { return Length != 0x80000000; }
     unsigned int GetLength() const;
-    Scaleform::Render::BundleEntry * GetFirst() const;
-    Scaleform::Render::BundleEntry * GetLast() const;
-    Scaleform::Render::SortKey & GetFirstKey() const;
+    Scaleform::Render::BundleEntry * GetFirst() const { return pFirst; }
+    Scaleform::Render::BundleEntry * GetLast() const { return pLast; }
+    Scaleform::Render::SortKey & GetFirstKey() const { return pFirst->Key; }
     void SetToEntry(Scaleform::Render::BundleEntry *);
     void VerifyValidChildDepth();
     void StripChainsByDepth(unsigned int);

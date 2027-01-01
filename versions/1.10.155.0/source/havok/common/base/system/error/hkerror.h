@@ -24,7 +24,7 @@ public:
     virtual void setMinimumMessageLevel(Message msg);
     virtual Message getMinimumMessageLevel();
     virtual void enableAll() = 0;
-    virtual void sectionBegin(int id, const char *sectionName);
+    virtual void sectionBegin(int id, const char *sectionName) {}
     virtual void sectionEnd() {}
     HK_DECLARE_CLASS_ALLOCATOR(hkError);
     static int messageReport(int, const char *, const char *, int);
@@ -36,7 +36,7 @@ public:
 class hkDisableError {
 public:
     hkDisableError(int);
-    ~hkDisableError();
+    ~hkDisableError() { hkSingleton<hkError>::s_instance->setEnabled(m_id, m_wasEnabled); }
     int m_id;
     hkBool m_wasEnabled;
 };

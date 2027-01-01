@@ -19,7 +19,7 @@ struct hkbSyncVariableSetup;
 class hkbBindableCollector {
 public:
     virtual void collectBindable(hkbBindable *) = 0;
-    virtual ~hkbBindableCollector();
+    virtual ~hkbBindableCollector() {}
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbBindableCollector);
 };
 
@@ -44,7 +44,7 @@ public:
     virtual ~hkbBindable();
     void setVariableBindings(hkbVariableBindingSet *);
     hkbVariableBindingSet * getVariableBindings() const { return m_variableBindingSet; }
-    bool hasBindings() const;
+    bool hasBindings() const { return m_variableBindingSet != 0; }
     bool hasEnableChanged() const { return m_hasEnableChanged; }
     void orHasEnableChanged(bool);
     void clearHasEnableChanged() { m_hasEnableChanged = false; }

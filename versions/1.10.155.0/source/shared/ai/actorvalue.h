@@ -1,12 +1,17 @@
 #pragma once
 #include <functional>
+#include "bscore/bsassert.h"
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstsingleton.h"
 #include "shared/formcomponents/tesdescription.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/formcomponents/tesformdef.h"
 #include "shared/formcomponents/tesfullname.h"
 #include "shared/misc/bgslocalizedstring.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\ai\\ActorValue.h"
 
 class Actor;
 class ActorValue;
@@ -90,138 +95,152 @@ public:
     };
     ActorValue();
     ~ActorValue();
-    static const ActorValueInfo &QABSORB_CHANCE() { return *QInstance().pABSORB_CHANCE; }
-    static const ActorValueInfo &QACTION_POINTS() { return *QInstance().pACTION_POINTS; }
-    static const ActorValueInfo &QAGGRESSION() { return *QInstance().pAGGRESSION; }
-    static const ActorValueInfo &QAGILITY() { return *QInstance().pAGILITY; }
-    static const ActorValueInfo &QAIM_STABILITY() { return *QInstance().pAIM_STABILITY; }
-    static const ActorValueInfo &QALCHEMY() { return *QInstance().pALCHEMY; }
-    static const ActorValueInfo &QANIMATION_MULT() { return *QInstance().pANIMATION_MULT; }
-    static const ActorValueInfo &QARMOR_PERKS() { return *QInstance().pARMOR_PERKS; }
-    static const ActorValueInfo &QASSISTANCE() { return *QInstance().pASSISTANCE; }
-    static const ActorValueInfo &QATTACK_DAMAGE_MULT() { return *QInstance().pATTACK_DAMAGE_MULT; }
-    static const ActorValueInfo &QBLINDNESS() { return *QInstance().pBLINDNESS; }
-    static const ActorValueInfo &QBLOCK() { return *QInstance().pBLOCK; }
-    static const ActorValueInfo &QBLOODY_MESS() { return *QInstance().pBLOODY_MESS; }
-    static const ActorValueInfo &QBOW_SPEED_BONUS() { return *QInstance().pBOW_SPEED_BONUS; }
-    static const ActorValueInfo &QBOW_STAGGER_BONUS() { return *QInstance().pBOW_STAGGER_BONUS; }
-    static const ActorValueInfo &QBRAIN_CONDITION() { return *QInstance().pBRAIN_CONDITION; }
-    static const ActorValueInfo &QCARRY_WEIGHT() { return *QInstance().pCARRY_WEIGHT; }
-    static const ActorValueInfo &QCHARISMA() { return *QInstance().pCHARISMA; }
-    static const ActorValueInfo &QCOMBAT_HEALTH_REGEN_MULT() { return *QInstance().pCOMBAT_HEALTH_REGEN_MULT; }
-    static const ActorValueInfo &QCONFIDENCE() { return *QInstance().pCONFIDENCE; }
-    static const ActorValueInfo &QCRITICAL_CHANCE() { return *QInstance().pCRITICAL_CHANCE; }
-    static const ActorValueInfo &QDAMAGE_RESISTANCE() { return *QInstance().pDAMAGE_RESISTANCE; }
-    static const ActorValueInfo &QDEAFNESS() { return *QInstance().pDEAFNESS; }
-    static const ActorValueInfo &QENCHANTING() { return *QInstance().pENCHANTING; }
-    static const ActorValueInfo &QENDURANCE() { return *QInstance().pENDURANCE; }
-    static const ActorValueInfo &QENDURANCE_CONDITION() { return *QInstance().pENDURANCE_CONDITION; }
-    static const ActorValueInfo &QEXPERIENCE() { return *QInstance().pEXPERIENCE; }
-    static const ActorValueInfo &QHEALTH() { return *QInstance().pHEALTH; }
-    static const ActorValueInfo &QHEAL_RATE_MULT() { return *QInstance().pHEAL_RATE_MULT; }
-    static const ActorValueInfo &QIDLE_CHATTER_TIME_MIN() { return *QInstance().pIDLE_CHATTER_TIME_MIN; }
-    static const ActorValueInfo &QIDLE_CHATTER_TIME_MAX() { return *QInstance().pIDLE_CHATTER_TIME_MAX; }
-    static const ActorValueInfo &QIGNORE_CRIPPLED_LIMBS() { return *QInstance().pIGNORE_CRIPPLED_LIMBS; }
-    static const ActorValueInfo &QINTELLIGENCE() { return *QInstance().pINTELLIGENCE; }
-    static const ActorValueInfo &QINVISIBILITY() { return *QInstance().pINVISIBILITY; }
-    static const ActorValueInfo &QKARMA() { return *QInstance().pKARMA; }
-    static const ActorValueInfo &QLEFT_ATTACK_CONDITION() { return *QInstance().pLEFT_ATTACK_CONDITION; }
-    static const ActorValueInfo &QLEFT_ITEM_CHARGE() { return *QInstance().pLEFT_ITEM_CHARGE; }
-    static const ActorValueInfo &QLEFT_MOBILITY_CONDITION() { return *QInstance().pLEFT_MOBILITY_CONDITION; }
-    static const ActorValueInfo &QLEFT_WEAPON_SPEED_MULT() { return *QInstance().pLEFT_WEAPON_SPEED_MULT; }
-    static const ActorValueInfo &QLOCKPICKING() { return *QInstance().pLOCKPICKING; }
-    static const ActorValueInfo &QLUCK() { return *QInstance().pLUCK; }
-    static const ActorValueInfo &QMASS() { return *QInstance().pMASS; }
-    static const ActorValueInfo &QMELEE_DAMAGE() { return *QInstance().pMELEE_DAMAGE; }
-    static const ActorValueInfo &QMORALITY() { return *QInstance().pMORALITY; }
-    static const ActorValueInfo &QMOVEMENT_NOISE_MULT() { return *QInstance().pMOVEMENT_NOISE_MULT; }
-    static const ActorValueInfo &QNIGHT_EYE_BONUS() { return *QInstance().pNIGHT_EYE_BONUS; }
-    static const ActorValueInfo &QPERCEPTION() { return *QInstance().pPERCEPTION; }
-    static const ActorValueInfo &QPERCEPTION_CONDITION() { return *QInstance().pPERCEPTION_CONDITION; }
-    static const ActorValueInfo &QPICKPOCKET() { return *QInstance().pPICKPOCKET; }
-    static const ActorValueInfo &QPOISON_RESISTANCE() { return *QInstance().pPOISON_RESISTANCE; }
-    static const ActorValueInfo &QPOWER_ARMOR_BATTERY() { return *QInstance().pPOWER_ARMOR_BATTERY; }
-    static const ActorValueInfo &QPOWER_ARMOR_HEAD_CONDITION() { return *QInstance().pPOWER_ARMOR_HEAD_CONDITION; }
-    static const ActorValueInfo &QPOWER_ARMOR_TORSO_CONDITION() { return *QInstance().pPOWER_ARMOR_TORSO_CONDITION; }
-    static const ActorValueInfo &QPOWER_ARMOR_LEFT_ARM_CONDITION() { return *QInstance().pPOWER_ARMOR_LEFT_ARM_CONDITION; }
-    static const ActorValueInfo &QPOWER_ARMOR_RIGHT_ARM_CONDITION() { return *QInstance().pPOWER_ARMOR_RIGHT_ARM_CONDITION; }
-    static const ActorValueInfo &QPOWER_ARMOR_LEFT_LEG_CONDITION() { return *QInstance().pPOWER_ARMOR_LEFT_LEG_CONDITION; }
-    static const ActorValueInfo &QPOWER_ARMOR_RIGHT_LEG_CONDITION() { return *QInstance().pPOWER_ARMOR_RIGHT_LEG_CONDITION; }
-    static const ActorValueInfo &QRAD_HEALTH_MAX() { return *QInstance().pRAD_HEALTH_MAX; }
-    static const ActorValueInfo &QRADS() { return *QInstance().pRADS; }
-    static const ActorValueInfo &QFATIGUE_AP_MAX() { return *QInstance().pFATIGUE_AP_MAX; }
-    static const ActorValueInfo &QFATIGUE() { return *QInstance().pFATIGUE; }
-    static const ActorValueInfo &QREFLECT_DAMAGE() { return *QInstance().pREFLECT_DAMAGE; }
-    static const ActorValueInfo &QRESTORE_CONDITION_RATE() { return *QInstance().pRESTORE_CONDITION_RATE; }
-    static const ActorValueInfo &QRIGHT_ATTACK_CONDITION() { return *QInstance().pRIGHT_ATTACK_CONDITION; }
-    static const ActorValueInfo &QRIGHT_ITEM_CHARGE() { return *QInstance().pRIGHT_ITEM_CHARGE; }
-    static const ActorValueInfo &QRIGHT_MOBILITY_CONDITION() { return *QInstance().pRIGHT_MOBILITY_CONDITION; }
-    static const ActorValueInfo &QROTATION_SPEED_CONDITION() { return *QInstance().pROTATION_SPEED_CONDITION; }
-    static const ActorValueInfo &QSHIELD_PERKS() { return *QInstance().pSHIELD_PERKS; }
-    static const ActorValueInfo &QSHOUT_RECOVERY_MULT() { return *QInstance().pSHOUT_RECOVERY_MULT; }
-    static const ActorValueInfo &QSNEAK() { return *QInstance().pSNEAK; }
-    static const ActorValueInfo &QSPEECHCRAFT() { return *QInstance().pSPEECHCRAFT; }
-    static const ActorValueInfo &QSPEED_MULT() { return *QInstance().pSPEED_MULT; }
-    static const ActorValueInfo &QSTAMINA() { return *QInstance().pSTAMINA; }
-    static const ActorValueInfo &QSTRENGTH() { return *QInstance().pSTRENGTH; }
-    static const ActorValueInfo &QSUSPICIOUS() { return *QInstance().pSUSPICIOUS; }
-    static const ActorValueInfo &QTELEKINESIS() { return *QInstance().pTELEKINESIS; }
-    static const ActorValueInfo &QUNARMED_DAMAGE() { return *QInstance().pUNARMED_DAMAGE; }
-    static const ActorValueInfo &QVANS_PERK() { return *QInstance().pVANS_PERK; }
-    static const ActorValueInfo &QWARD_POWER() { return *QInstance().pWARD_POWER; }
-    static const ActorValueInfo &QWAITING_FOR_PLAYER() { return *QInstance().pWAITING_FOR_PLAYER; }
-    static const ActorValueInfo &QWATER_BREATHING() { return *QInstance().pWATER_BREATHING; }
-    static const ActorValueInfo &QWATER_WALKING() { return *QInstance().pWATER_WALKING; }
-    static const ActorValueInfo &QWEAPON_SPEED_MULT() { return *QInstance().pWEAPON_SPEED_MULT; }
-    static const ActorValueInfo &QWEAP_RELOAD_SPEED_MULT() { return *QInstance().pWEAP_RELOAD_SPEED_MULT; }
-    static const ActorValueInfo &QRESTORE_HEALTH_RATE() { return *QInstance().pRESTORE_HEALTH_RATE; }
-    static const ActorValueInfo &QRESTORE_AP_RATE() { return *QInstance().pRESTORE_AP_RATE; }
-    static const ActorValueInfo &QAP_RATE_MULT() { return *QInstance().pAP_RATE_MULT; }
-    static const ActorValueInfo &QRESTORE_RADS_RATE() { return *QInstance().pRESTORE_RADS_RATE; }
-    static const ActorValueInfo &QRADS_RATE_MULT() { return *QInstance().pRADS_RATE_MULT; }
-    static const ActorValueInfo &QRESTORE_FATIGUE_RATE() { return *QInstance().pRESTORE_FATIGUE_RATE; }
-    static const ActorValueInfo &QFATIGUE_RATE_MULT() { return *QInstance().pFATIGUE_RATE_MULT; }
-    static const ActorValueInfo &QCONDITION_RATE_MULT() { return *QInstance().pCONDITION_RATE_MULT; }
-    static const ActorValueInfo &QFIRE_RESISTANCE() { return *QInstance().pFIRE_RESISTANCE; }
-    static const ActorValueInfo &QELECTRICAL_RESISTANCE() { return *QInstance().pELECTRICAL_RESISTANCE; }
-    static const ActorValueInfo &QFROST_RESISTANCE() { return *QInstance().pFROST_RESISTANCE; }
-    static const ActorValueInfo &QMAGIC_RESISTANCE() { return *QInstance().pMAGIC_RESISTANCE; }
-    static const ActorValueInfo &QRAD_INGESTION_RESISTANCE() { return *QInstance().pRAD_INGESTION_RESISTANCE; }
-    static const ActorValueInfo &QRAD_EXPOSURE_RESISTANCE() { return *QInstance().pRAD_EXPOSURE_RESISTANCE; }
-    static const ActorValueInfo &QENERGY() { return *QInstance().pENERGY; }
-    static const ActorValueInfo &QENERGY_RESISTANCE() { return *QInstance().pENERGY_RESISTANCE; }
-    static const ActorValueInfo &QPARALYSIS() { return *QInstance().pPARALYSIS; }
-    static const ActorValueInfo &QATTACK_CONDITION_ALT1() { return *QInstance().pATTACK_CONDITION_ALT1; }
-    static const ActorValueInfo &QATTACK_CONDITION_ALT2() { return *QInstance().pATTACK_CONDITION_ALT2; }
-    static const ActorValueInfo &QATTACK_CONDITION_ALT3() { return *QInstance().pATTACK_CONDITION_ALT3; }
-    static const ActorValueInfo &QPOWER_GENERATED() { return *QInstance().pPOWER_GENERATED; }
-    static const ActorValueInfo &QPOWER_RADIATION() { return *QInstance().pPOWER_RADIATION; }
-    static const ActorValueInfo &QPOWER_REQUIRED() { return *QInstance().pPOWER_REQUIRED; }
-    static const ActorValueInfo &QRESOURCE_FOOD() { return *QInstance().pRESOURCE_FOOD; }
-    static const ActorValueInfo &QRESOURCE_WATER() { return *QInstance().pRESOURCE_WATER; }
-    static const ActorValueInfo &QRESOURCE_SAFETY() { return *QInstance().pRESOURCE_SAFETY; }
-    static const ActorValueInfo &QRESOURCE_BED() { return *QInstance().pRESOURCE_BED; }
-    static const ActorValueInfo &QRESOURCE_HAPPINESS() { return *QInstance().pRESOURCE_HAPPINESS; }
-    static const ActorValueInfo &QRESOURCE_ARTILLERY() { return *QInstance().pRESOURCE_ARTILLERY; }
-    static const ActorValueInfo &QWORKSHOP_ITEM_OVERLAP() { return *QInstance().pWORKSHOP_ITEM_OVERLAP; }
-    static const ActorValueInfo &QWORKSHOP_ITEM_CLAMP_DIRECTION() { return *QInstance().pWORKSHOP_ITEM_CLAMP_DIRECTION; }
-    static const ActorValueInfo &QWORKSHOP_ITEM_Z_OFFSET() { return *QInstance().pWORKSHOP_ITEM_Z_OFFSET; }
-    static const ActorValueInfo &QWORKSHOP_PLAYER_OWNED() { return *QInstance().pWORKSHOP_PLAYER_OWNED; }
-    static const ActorValueInfo &QWORKSHOP_ACTOR_WOUNDED() { return *QInstance().pWORKSHOP_ACTOR_WOUNDED; }
-    static const ActorValueInfo &QWORKSHOP_STACKABLE_ITEM() { return *QInstance().pWORKSHOP_STACKABLE_ITEM; }
-    static const ActorValueInfo &QWORKSHOP_SNAP_POINT_RADIUS() { return *QInstance().pWORKSHOP_SNAP_POINT_RADIUS; }
-    static const ActorValueInfo &QWORKSHOP_ANYTHING_IS_GROUND() { return *QInstance().pWORKSHOP_ANYTHING_IS_GROUND; }
-    static const ActorValueInfo &QWORKSHOP_MAX_TRIANGLES() { return *QInstance().pWORKSHOP_MAX_TRIANGLES; }
-    static const ActorValueInfo &QWORKSHOP_MAX_DRAWS() { return *QInstance().pWORKSHOP_MAX_DRAWS; }
-    static const ActorValueInfo &QWORKSHOP_CURRENT_TRIANGLES() { return *QInstance().pWORKSHOP_CURRENT_TRIANGLES; }
-    static const ActorValueInfo &QWORKSHOP_CURRENT_DRAWS() { return *QInstance().pWORKSHOP_CURRENT_DRAWS; }
-    static const ActorValueInfo &QWORKSHOP_IGNORE_SIMPLE_INTERSECTIONS() { return *QInstance().pWORKSHOP_IGNORE_SIMPLE_INTERSECTIONS; }
-    static const ActorValueInfo &QWORKSHOP_ALLOW_UNSUPPORTED_STACKING() { return *QInstance().pWORKSHOP_ALLOW_UNSUPPORTED_STACKING; }
-    static const ActorValueInfo &QWORKSHOP_SNAP_TRANSMITS_POWER() { return *QInstance().pWORKSHOP_SNAP_TRANSMITS_POWER; }
-    static const ActorValueInfo &QWORKSHOP_POWER_CONNECTION() { return *QInstance().pWORKSHOP_POWER_CONNECTION; }
-    static const ActorValueInfo &QLOGIC_OPERATION() { return *QInstance().pLOGIC_OPERATION; }
-    static const ActorValueInfo &QLOGIC_OUTPUT() { return *QInstance().pLOGIC_OUTPUT; }
-    static const ActorValueInfo &QIGNORE_PLAYER_WHILE_FRENZIED() { return *QInstance().pIGNORE_PLAYER_WHILE_FRENZIED; }
+    // A hardcoded actor value, by its name.
+#define HARDCODED_ACTOR_VALUE(line, name) \
+    static const ActorValueInfo &Q##name() { \
+        BSASSERT(line, QInstance().p##name, "Hard-Coded Actor Value not assigned in RegisterActorValue!"); \
+        return *QInstance().p##name; \
+    }
+
+    HARDCODED_ACTOR_VALUE(191, ABSORB_CHANCE)
+    HARDCODED_ACTOR_VALUE(192, ACTION_POINTS)
+    HARDCODED_ACTOR_VALUE(193, AGGRESSION)
+    HARDCODED_ACTOR_VALUE(194, AGILITY)
+    HARDCODED_ACTOR_VALUE(195, AIM_STABILITY)
+    HARDCODED_ACTOR_VALUE(196, ALCHEMY)
+    HARDCODED_ACTOR_VALUE(197, ANIMATION_MULT)
+    HARDCODED_ACTOR_VALUE(198, ARMOR_PERKS)
+    HARDCODED_ACTOR_VALUE(199, ASSISTANCE)
+    HARDCODED_ACTOR_VALUE(200, ATTACK_DAMAGE_MULT)
+    HARDCODED_ACTOR_VALUE(201, BLINDNESS)
+    HARDCODED_ACTOR_VALUE(202, BLOCK)
+    HARDCODED_ACTOR_VALUE(203, BLOODY_MESS)
+    HARDCODED_ACTOR_VALUE(204, BOW_SPEED_BONUS)
+    HARDCODED_ACTOR_VALUE(205, BOW_STAGGER_BONUS)
+    HARDCODED_ACTOR_VALUE(206, BRAIN_CONDITION)
+    HARDCODED_ACTOR_VALUE(207, CARRY_WEIGHT)
+    HARDCODED_ACTOR_VALUE(208, CHARISMA)
+    HARDCODED_ACTOR_VALUE(209, COMBAT_HEALTH_REGEN_MULT)
+    HARDCODED_ACTOR_VALUE(210, CONFIDENCE)
+    HARDCODED_ACTOR_VALUE(211, CRITICAL_CHANCE)
+    HARDCODED_ACTOR_VALUE(212, DAMAGE_RESISTANCE)
+    HARDCODED_ACTOR_VALUE(213, DEAFNESS)
+    HARDCODED_ACTOR_VALUE(214, ENCHANTING)
+    HARDCODED_ACTOR_VALUE(215, ENDURANCE)
+    HARDCODED_ACTOR_VALUE(216, ENDURANCE_CONDITION)
+    HARDCODED_ACTOR_VALUE(217, EXPERIENCE)
+    HARDCODED_ACTOR_VALUE(218, HEALTH)
+    HARDCODED_ACTOR_VALUE(219, HEAL_RATE_MULT)
+    HARDCODED_ACTOR_VALUE(220, IDLE_CHATTER_TIME_MIN)
+    HARDCODED_ACTOR_VALUE(221, IDLE_CHATTER_TIME_MAX)
+    HARDCODED_ACTOR_VALUE(222, IGNORE_CRIPPLED_LIMBS)
+    HARDCODED_ACTOR_VALUE(223, INTELLIGENCE)
+    HARDCODED_ACTOR_VALUE(224, INVISIBILITY)
+    HARDCODED_ACTOR_VALUE(225, KARMA)
+    HARDCODED_ACTOR_VALUE(226, LEFT_ATTACK_CONDITION)
+    HARDCODED_ACTOR_VALUE(227, LEFT_ITEM_CHARGE)
+    HARDCODED_ACTOR_VALUE(228, LEFT_MOBILITY_CONDITION)
+    HARDCODED_ACTOR_VALUE(229, LEFT_WEAPON_SPEED_MULT)
+    HARDCODED_ACTOR_VALUE(230, LOCKPICKING)
+    HARDCODED_ACTOR_VALUE(231, LUCK)
+    HARDCODED_ACTOR_VALUE(232, MASS)
+    HARDCODED_ACTOR_VALUE(233, MELEE_DAMAGE)
+    HARDCODED_ACTOR_VALUE(234, MORALITY)
+    HARDCODED_ACTOR_VALUE(235, MOVEMENT_NOISE_MULT)
+    HARDCODED_ACTOR_VALUE(236, NIGHT_EYE_BONUS)
+    HARDCODED_ACTOR_VALUE(237, PERCEPTION)
+    HARDCODED_ACTOR_VALUE(238, PERCEPTION_CONDITION)
+    HARDCODED_ACTOR_VALUE(239, PICKPOCKET)
+    HARDCODED_ACTOR_VALUE(240, POISON_RESISTANCE)
+    HARDCODED_ACTOR_VALUE(241, POWER_ARMOR_BATTERY)
+    HARDCODED_ACTOR_VALUE(242, POWER_ARMOR_HEAD_CONDITION)
+    HARDCODED_ACTOR_VALUE(243, POWER_ARMOR_TORSO_CONDITION)
+    HARDCODED_ACTOR_VALUE(244, POWER_ARMOR_LEFT_ARM_CONDITION)
+    HARDCODED_ACTOR_VALUE(245, POWER_ARMOR_RIGHT_ARM_CONDITION)
+    HARDCODED_ACTOR_VALUE(246, POWER_ARMOR_LEFT_LEG_CONDITION)
+    HARDCODED_ACTOR_VALUE(247, POWER_ARMOR_RIGHT_LEG_CONDITION)
+    HARDCODED_ACTOR_VALUE(248, RAD_HEALTH_MAX)
+    HARDCODED_ACTOR_VALUE(249, RADS)
+    HARDCODED_ACTOR_VALUE(250, FATIGUE_AP_MAX)
+    HARDCODED_ACTOR_VALUE(251, FATIGUE)
+    HARDCODED_ACTOR_VALUE(253, REFLECT_DAMAGE)
+    HARDCODED_ACTOR_VALUE(254, RESTORE_CONDITION_RATE)
+    HARDCODED_ACTOR_VALUE(255, RIGHT_ATTACK_CONDITION)
+    HARDCODED_ACTOR_VALUE(256, RIGHT_ITEM_CHARGE)
+    HARDCODED_ACTOR_VALUE(257, RIGHT_MOBILITY_CONDITION)
+    HARDCODED_ACTOR_VALUE(258, ROTATION_SPEED_CONDITION)
+    HARDCODED_ACTOR_VALUE(259, SHIELD_PERKS)
+    HARDCODED_ACTOR_VALUE(260, SHOUT_RECOVERY_MULT)
+    HARDCODED_ACTOR_VALUE(261, SNEAK)
+    HARDCODED_ACTOR_VALUE(262, SPEECHCRAFT)
+    HARDCODED_ACTOR_VALUE(263, SPEED_MULT)
+    HARDCODED_ACTOR_VALUE(264, STAMINA)
+    HARDCODED_ACTOR_VALUE(265, STRENGTH)
+    HARDCODED_ACTOR_VALUE(266, SUSPICIOUS)
+    HARDCODED_ACTOR_VALUE(267, TELEKINESIS)
+    HARDCODED_ACTOR_VALUE(268, UNARMED_DAMAGE)
+    HARDCODED_ACTOR_VALUE(269, VANS_PERK)
+    HARDCODED_ACTOR_VALUE(270, WARD_POWER)
+    HARDCODED_ACTOR_VALUE(271, WAITING_FOR_PLAYER)
+    HARDCODED_ACTOR_VALUE(272, WATER_BREATHING)
+    HARDCODED_ACTOR_VALUE(273, WATER_WALKING)
+    HARDCODED_ACTOR_VALUE(274, WEAPON_SPEED_MULT)
+    HARDCODED_ACTOR_VALUE(275, WEAP_RELOAD_SPEED_MULT)
+    HARDCODED_ACTOR_VALUE(276, RESTORE_HEALTH_RATE)
+    HARDCODED_ACTOR_VALUE(277, RESTORE_AP_RATE)
+    HARDCODED_ACTOR_VALUE(278, AP_RATE_MULT)
+    HARDCODED_ACTOR_VALUE(279, RESTORE_RADS_RATE)
+    HARDCODED_ACTOR_VALUE(280, RADS_RATE_MULT)
+    HARDCODED_ACTOR_VALUE(281, RESTORE_FATIGUE_RATE)
+    HARDCODED_ACTOR_VALUE(282, FATIGUE_RATE_MULT)
+    HARDCODED_ACTOR_VALUE(283, CONDITION_RATE_MULT)
+    HARDCODED_ACTOR_VALUE(284, FIRE_RESISTANCE)
+    HARDCODED_ACTOR_VALUE(285, ELECTRICAL_RESISTANCE)
+    HARDCODED_ACTOR_VALUE(286, FROST_RESISTANCE)
+    HARDCODED_ACTOR_VALUE(287, MAGIC_RESISTANCE)
+    HARDCODED_ACTOR_VALUE(288, RAD_INGESTION_RESISTANCE)
+    HARDCODED_ACTOR_VALUE(289, RAD_EXPOSURE_RESISTANCE)
+    HARDCODED_ACTOR_VALUE(290, ENERGY)
+    HARDCODED_ACTOR_VALUE(291, ENERGY_RESISTANCE)
+    HARDCODED_ACTOR_VALUE(292, PARALYSIS)
+    HARDCODED_ACTOR_VALUE(293, ATTACK_CONDITION_ALT1)
+    HARDCODED_ACTOR_VALUE(294, ATTACK_CONDITION_ALT2)
+    HARDCODED_ACTOR_VALUE(295, ATTACK_CONDITION_ALT3)
+    HARDCODED_ACTOR_VALUE(296, POWER_GENERATED)
+    HARDCODED_ACTOR_VALUE(297, POWER_RADIATION)
+    HARDCODED_ACTOR_VALUE(298, POWER_REQUIRED)
+    HARDCODED_ACTOR_VALUE(299, RESOURCE_FOOD)
+    HARDCODED_ACTOR_VALUE(300, RESOURCE_WATER)
+    HARDCODED_ACTOR_VALUE(301, RESOURCE_SAFETY)
+    HARDCODED_ACTOR_VALUE(302, RESOURCE_BED)
+    HARDCODED_ACTOR_VALUE(303, RESOURCE_HAPPINESS)
+    HARDCODED_ACTOR_VALUE(304, RESOURCE_ARTILLERY)
+    HARDCODED_ACTOR_VALUE(305, WORKSHOP_ITEM_OVERLAP)
+    HARDCODED_ACTOR_VALUE(306, WORKSHOP_ITEM_CLAMP_DIRECTION)
+    HARDCODED_ACTOR_VALUE(307, WORKSHOP_ITEM_Z_OFFSET)
+    HARDCODED_ACTOR_VALUE(308, WORKSHOP_PLAYER_OWNED)
+    HARDCODED_ACTOR_VALUE(309, WORKSHOP_ACTOR_WOUNDED)
+    HARDCODED_ACTOR_VALUE(310, WORKSHOP_STACKABLE_ITEM)
+    HARDCODED_ACTOR_VALUE(311, WORKSHOP_SNAP_POINT_RADIUS)
+    HARDCODED_ACTOR_VALUE(312, WORKSHOP_ANYTHING_IS_GROUND)
+    HARDCODED_ACTOR_VALUE(313, WORKSHOP_MAX_TRIANGLES)
+    HARDCODED_ACTOR_VALUE(314, WORKSHOP_MAX_DRAWS)
+    HARDCODED_ACTOR_VALUE(315, WORKSHOP_CURRENT_TRIANGLES)
+    HARDCODED_ACTOR_VALUE(316, WORKSHOP_CURRENT_DRAWS)
+    HARDCODED_ACTOR_VALUE(317, WORKSHOP_IGNORE_SIMPLE_INTERSECTIONS)
+    HARDCODED_ACTOR_VALUE(318, WORKSHOP_ALLOW_UNSUPPORTED_STACKING)
+    HARDCODED_ACTOR_VALUE(319, WORKSHOP_SNAP_TRANSMITS_POWER)
+    HARDCODED_ACTOR_VALUE(320, WORKSHOP_POWER_CONNECTION)
+    HARDCODED_ACTOR_VALUE(321, LOGIC_OPERATION)
+    HARDCODED_ACTOR_VALUE(322, LOGIC_OUTPUT)
+    HARDCODED_ACTOR_VALUE(323, IGNORE_PLAYER_WHILE_FRENZIED)
+
+#undef HARDCODED_ACTOR_VALUE
+
+    // Calls a functor for the actor values of a type, until it returns Stop.
+    template <class Functor>
+    static void ForEachActorValue(const Functor &arFunctor, AVType aeType);
+
     static void InitializeActorValues();
     static void AddHardcodedActorValuesToDataHandler();
     static const ActorValueInfo * FromFullCacheIndex(unsigned int auiIndex);
@@ -420,7 +439,7 @@ public:
 private:
     ActorValueInfo & operator=(const ActorValueInfo &);
 public:
-    static const unsigned int uiTypeID;
+    static const unsigned int uiTypeID = AVIF_ID;
 private:
     std::function<void __cdecl(Actor *,ActorValueInfo const &,float,float,Actor *)> pModifiedCallback;  // 0x48
     BSStringT<char, -1, DynamicMemoryManagementPol> cFormEditorID;  // 0x68
@@ -438,3 +457,18 @@ private:
     float fDefaultValue;  // 0x184
     unsigned int uiSortIndex;  // 0x188
 };
+
+template <class Functor>
+void ActorValue::ForEachActorValue(const Functor &arFunctor, AVType aeType) {
+    if (aeType == CONDITION) {
+        for (ActorValueInfo *pinfo : QInstance().ConditionActorValuesA) {
+            if (pinfo && arFunctor(pinfo) == BSContainer::Stop)
+                break;
+        }
+    } else {
+        TESDataHandler::QInstance().ForEachFormOfType(AVIF_ID, [&](TESForm *apForm) -> BSContainer::ForEachResult {
+            ActorValueInfo *pinfo = static_cast<ActorValueInfo *>(apForm);
+            return pinfo->QType() == aeType ? arFunctor(pinfo) : BSContainer::Continue;
+        });
+    }
+}

@@ -24,20 +24,24 @@ private:
     virtual void UpdateNoSimImpl();
     virtual void EnableNoSimImpl(bool);
 public:
-    void SetSize(bhkCharacterController &arCharCon, float afSize);
-    void CalculatePitchAndRoll(bhkCharacterController &arCharCon);
-    void UpdateSupportQueryLocations(bhkCharacterController &arCharCon);
-    int AdjustCastBasedOnSupport(bhkCharacterController &arCharCon, const hkVector4f &arContactPosC, hkVector4f &arCastFrom);
-    void AddToClosestSupport(const hkVector4f &arPosC);
+    void SetSize(bhkCharacterController &arCharCon, float afSize) { SetSizeImpl(arCharCon, afSize); }
+    void CalculatePitchAndRoll(bhkCharacterController &arCharCon) { CalculatePitchAndRollImpl(arCharCon); }
+    void UpdateSupportQueryLocations(bhkCharacterController &arCharCon) { UpdateSupportQueryLocationsImpl(arCharCon); }
+    int AdjustCastBasedOnSupport(bhkCharacterController &arCharCon, const hkVector4f &arContactPosC, hkVector4f &arCastFrom) {
+        return AdjustCastBasedOnSupportImpl(arCharCon, arContactPosC, arCastFrom);
+    }
+    void AddToClosestSupport(const hkVector4f &arPosC) { AddToClosestSupportImpl(arPosC); }
     void AdjustMovingBumpedObject(bhkCharacterController &arCharCon, const hkVector4f &arPosC, float afImpulseMag, hkVector4f &arImpulse);
-    void ApplyRotationForBumpedCharacter(bhkCharacterController &arCharCon, const hkContactPoint &arContactC, bhkCharacterController &arCharConHit);
+    void ApplyRotationForBumpedCharacter(bhkCharacterController &arCharCon, const hkContactPoint &arContactC, bhkCharacterController &arCharConHit) {
+        ApplyRotationForBumpedCharacterImpl(arCharCon, arContactC, arCharConHit);
+    }
     bool IsContactPointTooHigh(bhkCharacterController &arCharCon, float afStepHeightAdjust, float afHitz, int aiClosestIdx, bool &arbStairMaterialOnly);
-    void ResetSupport();
-    bool IsReleasable();
-    void UpdateSupported(bool &arSupported);
-    void SetWorld(bhkWorld *apWorld);
-    void UpdateNoSim();
-    void EnableNoSim(bool abNoSim);
+    void ResetSupport() { ResetSupportImpl(); }
+    bool IsReleasable() { return IsReleasableImpl(); }
+    void UpdateSupported(bool &arSupported) { UpdateSupportedImpl(arSupported); }
+    void SetWorld(bhkWorld *apWorld) { SetWorldImpl(apWorld); }
+    void UpdateNoSim() { UpdateNoSimImpl(); }
+    void EnableNoSim(bool abNoSim) { EnableNoSimImpl(abNoSim); }
 protected:
-    bhkICharOrientationController();
+    bhkICharOrientationController() {}
 };

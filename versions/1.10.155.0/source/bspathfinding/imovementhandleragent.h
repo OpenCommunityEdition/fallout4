@@ -11,7 +11,7 @@ struct IMovementHandlerAgent : public IPipelineStageInterface {
     virtual const BSFixedString & GetHandlerAgentType() const = 0;
     virtual void UpdateSmallDelta(MovementHandlerAgentUpdateDataSmallDelta &) = 0;
     virtual void UpdateLargeDelta(MovementHandlerAgentUpdateDataLargeDelta &) = 0;
-    static const BSFixedString & QPipelineStage();
+    static const BSFixedString & QPipelineStage() { return StageString; }
     static const BSFixedString StageString;
 };
 

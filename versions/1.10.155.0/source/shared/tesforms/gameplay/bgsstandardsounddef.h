@@ -47,7 +47,7 @@ public:
     virtual void InitItem(TESForm *apOwner);
     virtual void Load(TESFile *apFile);
     static unsigned int GetTypeS();
-    const BGSSoundOutput *QOutputModel() const;
+    const BGSSoundOutput *QOutputModel() const { return pOutputModel; }
     void SetOutputModel(BGSSoundOutput *);
     char GetFrequencyShift() const;
     void SetFrequencyShift(char);

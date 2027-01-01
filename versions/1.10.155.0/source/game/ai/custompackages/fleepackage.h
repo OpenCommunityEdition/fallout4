@@ -21,17 +21,17 @@ public:
     NiPoint3 CalculateFleePointExterior(Actor * apActor, TESObjectREFR * aptarget, bool abusedoor);
     bool FindTeleportDoor(Actor * apActor, TESObjectREFR * apThreat);
     float GetFleeTimer() { return fFleeTimer; }
-    void ModFleeTimer(float aftime);
+    void ModFleeTimer(float aftime) { fFleeTimer = aftime + fFleeTimer; }
     bool GetFleeSucceeded() { return bFleeSucceeded; }
     void SetFleeSucceeded(bool abflag) { bFleeSucceeded = abflag; }
     void UpdateAvoidedRefList(Actor & arActor);
-    bool IsFleeListEmpty();
+    bool IsFleeListEmpty() { return AvoidRefsA.QSize() == 0; }
     bool ShouldShutDown();
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetClosestAvoidedRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
     void AddAvoidedRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
     void RemoveAvoidedRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
     void FindGuardFriend(Actor * apActor);
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetRefFleeTo();
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetRefFleeTo() { return hRefFleeTo; }
     void SetRefFleeTo(TESObjectREFR * apRef);
     void SetCombatMode(bool abCombatMode) { bCombatMode = abCombatMode; }
     bool GetCombatMode() const { return bCombatMode; }
@@ -41,7 +41,7 @@ public:
     bool GetKnowsTarget() { return bknowstarget; }
     bool GetUseHorse();
     void SetUseHorse(bool);
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetTeleportDoor();
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetTeleportDoor() { return hTeleportDoor; }
     void SetTeleportDoor(TESObjectREFR * apdoor);
     void SetCalculatePoint(bool abflag) { bEvaluatePoint = abflag; }
     bool GetCalculatePoint() { return bEvaluatePoint; }

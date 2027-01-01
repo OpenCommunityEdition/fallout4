@@ -26,7 +26,11 @@ public:
     virtual void InitItemImpl();
     bool GetDisplaysOnMainMenu() const { return (GetFormFlags() >> 10) & 1; }
     void SetDisplaysOnMainMenu(bool abVal);
-    TESModel *QCameraPath() const;
+    TESModel *QCameraPath() const {
+        if (pLoadNIFData)
+            return &pLoadNIFData->CameraPath;
+        return 0;
+    }
     float QCameraMinRotationConstraint() const {
         return pLoadNIFData ? static_cast<float>(pLoadNIFData->pRotationConstraintsA[0]) : -180.0f;
     }

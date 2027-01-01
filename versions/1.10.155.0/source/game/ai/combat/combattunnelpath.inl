@@ -5,6 +5,18 @@
 
 extern SettingT<GameSettingCollection> fCombatPathingTunnelHavokSearchDistance;
 
+// Can an actor with these traversal flags be on a triangle with those?
+inline bool TraversalFlagsAreCompatible(const unsigned char aucActorFlags, const unsigned char aucNavmeshFlags) {
+    bool bactorCanSwim = (aucActorFlags >> 1) & 1;
+    bool bactorCanTraverseFloat = (aucActorFlags >> 3) & 1;
+    bool bactorCanTraverseNoLargeCreature = !((aucActorFlags >> 4) & 1);
+    bool bnavmeshIsNoLargeCreature = (aucNavmeshFlags >> 1) & 1;
+    bool bnavmeshIsWater = (aucNavmeshFlags >> 2) & 1;
+    bool bnavmeshIsFloat = (aucNavmeshFlags >> 4) & 1;
+    return (!bnavmeshIsFloat || bactorCanTraverseFloat) && (!bnavmeshIsNoLargeCreature || bactorCanTraverseNoLargeCreature) &&
+           (!bnavmeshIsWater || bactorCanSwim || bactorCanTraverseFloat);
+}
+
 template <class T>
 void CombatPathingSearchPolicyTunnel<T>::Setup(CombatNavmeshSearch *apSearch) {
     T::Setup(apSearch);
@@ -21,7 +33,7 @@ bool CombatPathingSearchPolicyTunnel<T>::GetNodeConnections(const AStarNode<Comb
         CombatPathingRequest *prequest = T::QRequest();
         if (!prequest->QRequiresHavok() || !prequest->GetDestination().QUnused()) {
             BSTObjectArena<BSTSmartPointer<BSNavmesh>, BSTObjectArenaScrapAlloc, 32> navmeshArray;
-            Pathing::QInstance()->GetAllLoadedNavmeshes(navmeshArray);
+            BSTSingletonSDM<Pathing, BSTSingletonSDMOpStaticBuffer>::QInstance().GetAllLoadedNavmeshes(navmeshArray);
             for (BSTSmartPointer<BSNavmesh> &rspnavmesh : navmeshArray) {
                 for (unsigned short ustriangle = 0; ustriangle < rspnavmesh->GetTriangleCount(); ++ustriangle) {
                     BSFastNavmeshTriHandle triangleHandle(rspnavmesh.GetPtr(), ustriangle);

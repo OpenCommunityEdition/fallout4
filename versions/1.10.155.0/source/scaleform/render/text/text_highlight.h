@@ -25,7 +25,12 @@ struct HighlightInfo : public Scaleform::NewOverrideBase<74> {
     };
     HighlightInfo(Scaleform::Render::Text::HighlightInfo::UnderlineStyle);
     HighlightInfo();
-    void Reset();
+    void Reset() {
+        TextColor.Raw = 0;
+        UnderlineColor.Raw = 0;
+        BackgroundColor.Raw = 0;
+        Flags = 0;
+    }
     void Append(const Scaleform::Render::Text::HighlightInfo &);
     void Prepend(const Scaleform::Render::Text::HighlightInfo &);
     bool IsEqualWithFlags(const Scaleform::Render::Text::HighlightInfo &, unsigned int);
@@ -41,9 +46,11 @@ struct HighlightInfo : public Scaleform::NewOverrideBase<74> {
     bool IsDitheredSingleUnderline() const;
     void SetDitheredThickUnderline();
     bool IsDitheredThickUnderline() const;
-    Scaleform::Render::Text::HighlightInfo::UnderlineStyle GetUnderlineStyle() const;
-    bool HasUnderlineStyle() const;
-    void ClearUnderlineStyle();
+    Scaleform::Render::Text::HighlightInfo::UnderlineStyle GetUnderlineStyle() const {
+        return static_cast<Scaleform::Render::Text::HighlightInfo::UnderlineStyle>(Flags & 7);
+    }
+    bool HasUnderlineStyle() const { return (Flags & 7) != 0; }
+    void ClearUnderlineStyle() { Flags &= ~0x7; }
     void SetUnderlineStyle(Scaleform::Render::Text::HighlightInfo::UnderlineStyle);
     void SetBackgroundColor(const Scaleform::Render::Color &);
     Scaleform::Render::Color GetBackgroundColor() const;
@@ -126,7 +133,10 @@ public:
     Scaleform::Render::Text::HighlighterPosIterator GetPosIterator(unsigned __int64, unsigned __int64) const;
     Scaleform::Render::Text::HighlighterRangeIterator GetRangeIterator(unsigned __int64, unsigned int) const;
     void UpdateGlyphIndices(const Scaleform::Render::Text::CompositionStringBase *);
-    void Invalidate();
+    void Invalidate() {
+        Valid = false;
+        HasUnderline = 0;
+    }
     void Validate() { Valid = true; }
     bool IsValid() const { return Valid; }
     bool HasUnderlineHighlight() const;

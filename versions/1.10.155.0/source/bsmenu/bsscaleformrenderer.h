@@ -9,7 +9,7 @@ namespace Scaleform { namespace Render { class HAL; class RenderTarget; class Re
 namespace Scaleform { namespace Render { namespace ContextImpl { template <class T> class DisplayHandle; }}}
 
 struct SFRendererInitializedEvent {
-    SFRendererInitializedEvent();
+    SFRendererInitializedEvent() {}
 };
 
 struct SFMeshCacheParams : public Scaleform::Render::MeshCacheParams {

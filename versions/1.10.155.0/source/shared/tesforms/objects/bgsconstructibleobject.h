@@ -56,7 +56,7 @@ public:
     static bool RequiredItemArrayHasItem(BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> *apRequiredItemA, unsigned int auiItemIndex, const BSScrapArray<BSTTuple<TESBoundObject *, unsigned int> > *apOutItemA, unsigned int *apiOutNeedsMore);
     static BGSConstructibleObject *FindRecipe(const TESForm *apForm);
     bool HasFilterKeyword(BGSKeyword *apKeyword) const { return FilterKeywordA.HasKeyword(apKeyword); }
-    bool QUnfiltered() const;
+    bool QUnfiltered() const { return FilterKeywordA.QSize() == 0; }
 
     template <class Functor>
     void ForEachRequiredItem(const Functor &arFunc) const { BGSTypedFormValuePair::ForEachPair(arFunc, pRequiredItemA); }

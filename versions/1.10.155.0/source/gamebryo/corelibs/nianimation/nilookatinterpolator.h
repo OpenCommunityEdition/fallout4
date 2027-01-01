@@ -54,11 +54,11 @@ public:
     void SetFlip(bool bFlip);
     Axis GetAxis() const;
     void SetAxis(Axis eAxis);
-    NiInterpolator *GetTranslateInterpolator();
+    NiInterpolator *GetTranslateInterpolator() { return m_aspInterpolators[0]; }
     void SetTranslateInterpolator(NiInterpolator *pkInterp);
-    NiInterpolator *GetRollInterpolator();
+    NiInterpolator *GetRollInterpolator() { return m_aspInterpolators[1]; }
     void SetRollInterpolator(NiInterpolator *pkInterp);
-    NiInterpolator *GetScaleInterpolator();
+    NiInterpolator *GetScaleInterpolator() { return m_aspInterpolators[2]; }
     void SetScaleInterpolator(NiInterpolator *pkInterp);
     virtual void Collapse();
     virtual void ProcessClone(NiCloningProcess &kCloning);

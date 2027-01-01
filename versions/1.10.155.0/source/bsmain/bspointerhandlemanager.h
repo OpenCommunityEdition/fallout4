@@ -247,7 +247,7 @@ typename BSPointerHandleManagerInterface<T, Manager>::H BSPointerHandleManagerIn
 template <class T, class Manager>
 typename BSPointerHandleManagerInterface<T, Manager>::H BSPointerHandleManagerInterface<T, Manager>::GetCurrentHandle(const T *apPtr) {
     H hHandle;
-    if (apPtr &&apPtr->IsHandleValid()) {
+    if (apPtr && apPtr->IsHandleValid()) {
         unsigned int iIndex = apPtr->QHandleEntryIndex();
         const EntryType &entry = Manager::HandleEntries[iIndex];
         hHandle.Set(iIndex, entry.QAge());

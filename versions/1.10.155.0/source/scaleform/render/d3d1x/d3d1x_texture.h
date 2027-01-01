@@ -30,10 +30,10 @@ struct TextureFormat : public Scaleform::Render::TextureFormat {
         void (*UncopyFunc)(unsigned char *, const unsigned char *, unsigned __int64, Scaleform::Render::Palette *, void *);  // 0x18
     };
     TextureFormat(const Scaleform::Render::D3D1x::TextureFormat::Mapping *, unsigned long);
-    virtual Scaleform::Render::ImageFormat GetImageFormat() const;
+    virtual Scaleform::Render::ImageFormat GetImageFormat() const { return pMapping->Format; }
     virtual Scaleform::Render::ImageBase::CopyScanlineFunc GetScanlineCopyFn() const;
     virtual Scaleform::Render::ImageBase::CopyScanlineFunc GetScanlineUncopyFn() const;
-    DXGI_FORMAT GetD3DFormat() const;
+    DXGI_FORMAT GetD3DFormat() const { return pMapping->D3DFormat; }
     const Scaleform::Render::D3D1x::TextureFormat::Mapping * pMapping;  // 0x8
     unsigned long D3DUsage;  // 0x10
 };
@@ -51,14 +51,16 @@ public:
     virtual ~Texture();
     virtual Scaleform::Render::Size<unsigned long> GetTextureSize(unsigned int) const;
     Scaleform::Render::D3D1x::TextureManager * GetManager() const;
-    virtual bool IsValid() const;
+    virtual bool IsValid() const { return pTextures != 0; }
     bool Initialize(ID3D11Texture2D *);
     virtual bool Initialize();
     virtual void ReleaseHWTextures(bool);
     virtual void ApplyTexture(unsigned int, const Scaleform::Render::ImageFillMode &);
-    virtual Scaleform::Render::Image * GetImage() const;
-    virtual Scaleform::Render::ImageFormat GetFormat() const;
-    const Scaleform::Render::D3D1x::TextureFormat * GetTextureFormat() const;
+    virtual Scaleform::Render::Image * GetImage() const { return static_cast<Scaleform::Render::Image *>(pImage); }
+    virtual Scaleform::Render::ImageFormat GetFormat() const { return GetImageFormat(); }
+    const Scaleform::Render::D3D1x::TextureFormat * GetTextureFormat() const {
+        return static_cast<const Scaleform::Render::D3D1x::TextureFormat *>(pFormat);
+    }
     const Scaleform::Render::D3D1x::TextureFormat::Mapping * GetTextureFormatMapping() const;
     virtual void GetUVGenMatrix(Scaleform::Render::Matrix2x4<float> *) const;
     virtual bool Update(const Scaleform::Render::Texture::UpdateDesc *, unsigned int, unsigned int);
@@ -95,7 +97,7 @@ public:
     virtual Scaleform::Render::DepthStencilSurface * CreateDepthStencilSurface(ID3D11Texture2D *);
 private:
     void initTextureFormats();
-    virtual Scaleform::Render::MappedTextureBase & getDefaultMappedTexture();
+    virtual Scaleform::Render::MappedTextureBase & getDefaultMappedTexture() { return MappedTexture0; }
     virtual Scaleform::Render::MappedTextureBase * createMappedTexture();
     virtual void processTextureKillList();
     virtual void processInitTextures();
@@ -109,9 +111,9 @@ public:
     virtual unsigned int GetTextureUseCaps(Scaleform::Render::ImageFormat);
     bool IsMultiThreaded() const;
     virtual Scaleform::Render::DepthStencilSurface * CreateDepthStencilSurface(const Scaleform::Render::Size<unsigned long> &, Scaleform::Render::MemoryManager *);
-    virtual bool IsDrawableImageFormat(Scaleform::Render::ImageFormat format) const;
-    ID3D11Device * GetDevice() const;
-    ID3D11DeviceContext * GetDeviceContext() const;
+    virtual bool IsDrawableImageFormat(Scaleform::Render::ImageFormat format) const { return static_cast<unsigned int>(format - 1) <= 1; }
+    ID3D11Device * GetDevice() const { return pDevice; }
+    ID3D11DeviceContext * GetDeviceContext() const { return pDeviceContext; }
     void SetDeviceContext(ID3D11DeviceContext *);
 private:
     static const unsigned int SamplerTypeCount;

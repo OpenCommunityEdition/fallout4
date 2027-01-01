@@ -35,7 +35,7 @@ public:
     static void SetWindNoise(float afNoise) { fWindNoise = afNoise; }
     float QPreviousTimer() const { return fPreviousTimer; }
     void SetPreviousTimer(float afPreviousTimer) { fPreviousTimer = afPreviousTimer; }
-    void Add(float afTime);
+    void Add(float afTime) { fRunningTime = afTime + fRunningTime; }
     static const NiRTTI ms_RTTI;
 protected:
     static float fWindNoise;

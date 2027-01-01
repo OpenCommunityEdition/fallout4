@@ -21,12 +21,18 @@ public:
     };
     BSPathingSearchParameters(const BSPathingSearchParameters &);
     BSPathingSearchParameters();
-    ~BSPathingSearchParameters();
-    const BSPathingSearchParameters & operator=(const BSPathingSearchParameters & arParameters);
+    ~BSPathingSearchParameters() {}
+    const BSPathingSearchParameters & operator=(const BSPathingSearchParameters & arParameters) {
+        fPreferredCostFactor = arParameters.fPreferredCostFactor;
+        fTangentSmoothingFactor = arParameters.fTangentSmoothingFactor;
+        uiRetryCount = arParameters.uiRetryCount;
+        uiFlags = arParameters.uiFlags;
+        return *this;
+    }
     unsigned short QFlags() const;
     bool QFlag(BSPathingSearchParameters::FLAGS aeFlag) const { return (aeFlag & uiFlags) != 0; }
     void SetFlag(BSPathingSearchParameters::FLAGS aeFlag) { uiFlags |= aeFlag; }
-    void ClearFlag(BSPathingSearchParameters::FLAGS aeFlag);
+    void ClearFlag(BSPathingSearchParameters::FLAGS aeFlag) { uiFlags &= ~aeFlag; }
     void Write(BSPathingStreamWrite & arStream) const;
     void Read(BSPathingStreamRead & arStream);
     float fPreferredCostFactor;  // 0x0

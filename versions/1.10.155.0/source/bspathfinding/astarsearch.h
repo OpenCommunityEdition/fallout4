@@ -147,7 +147,8 @@ public:
     }
 
     template <class Allocator>
-    void GetPathToNode(const AStarNode<T, U> *apFinalNode, BSTArray<T, Allocator> &arReturnArray, BSTArray<U, Allocator> &arReturnLinkArray) {
+    void GetPathToNode(const AStarNode<T, U> *apFinalNode, BSTArray<T, Allocator> &arReturnArray, BSTArray<U,
+                       Allocator> &arReturnLinkArray) {
         if (apFinalNode) {
             arReturnArray.Clear();
             arReturnLinkArray.Clear();

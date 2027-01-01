@@ -23,7 +23,7 @@ public:
     virtual bool Load(TESFile *apFile);
     bool GetSwapMaterial(const BSFixedString &arcBase, BSFixedString &arcSwap) const;
     void SetSwapMaterial(const BSFixedString &arcBaseMaterial, const char *apSwapMaterial);
-    bool QIsCustomSwap() const;
+    bool QIsCustomSwap() const { return (GetFormFlags() & 0x10000) > 0; }
     void SetIsCustomSwap(bool);
     float GetColorRemappingIndex(const BSFixedString &arcBaseMaterial) const;
     void SetColorRemappingIndex(const BSFixedString &arcBaseMaterial, float afIndex);

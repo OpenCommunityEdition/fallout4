@@ -48,12 +48,14 @@ public:
     bool WithinFrustumDistFirst(const NiFrustumPlanes &aPlanes, const NiPoint3 &aViewPos);
     bool TestIntersection(const NiBound &aBound);
     bool ViewerOnCorrectSide(const NiPoint3 &akViewPoint);
-    void SetLinkedPlane(BSOcclusionPlane::BSOP_LINK akConnection, BSOcclusionPlane *apPlane);
-    BSOcclusionPlane *GetLinkedPlane(BSOcclusionPlane::BSOP_LINK akConnection);
+    void SetLinkedPlane(BSOcclusionPlane::BSOP_LINK akConnection, BSOcclusionPlane *apPlane) { pLinkedPlanes[akConnection] = apPlane; }
+    BSOcclusionPlane *GetLinkedPlane(BSOcclusionPlane::BSOP_LINK akConnection) { return pLinkedPlanes[akConnection]; }
     BSOcclusionPlane::BSOP_LINKTYPE GetJoinedPlaneType();
-    BSOcclusionPlane::BSOP_LINK GetChildSide();
-    BSOcclusionPlane::BSOP_LINK GetParentSide();
-    int QEdgeVisibleState();
+    BSOcclusionPlane::BSOP_LINK GetChildSide() { return pLinkedPlanes[1] != 0 ? BSOP_LINK_XPOS : BSOP_LINK_ZPOS; }
+    BSOcclusionPlane::BSOP_LINK GetParentSide() { return pLinkedPlanes[0] != 0 ? BSOP_LINK_XNEG : BSOP_LINK_ZNEG; }
+    int QEdgeVisibleState() {
+        return ((!bDisabledPlanes[3] + !bDisabledPlanes[3] | !bDisabledPlanes[2]) + (!bDisabledPlanes[3] + !bDisabledPlanes[3] | !bDisabledPlanes[2]) | !bDisabledPlanes[1]) * 2 | !bDisabledPlanes[0];
+    }
     virtual bool GetIsPlane();
     virtual bool GetIsBox();
     static const NiRTTI ms_RTTI;

@@ -24,7 +24,7 @@ class BSMultiBoundRoom : public BSMultiBoundNode {
 public:
     typedef NiTPointerList<BSPortal *> PortalList;
     typedef NiTPointerList<BSOcclusionShape *> OccluderList;
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual NiObject *CreateClone(NiCloningProcess &);
     void CopyMembers(BSMultiBoundRoom *, NiCloningProcess &);
     virtual void LoadBinary(NiStream &);
@@ -37,21 +37,21 @@ public:
     virtual ~BSMultiBoundRoom();
     virtual void OnVisible(NiCullingProcess &kCuller);
     void OnOrderedVisible(NiCullingProcess &);
-    NiTPointerList<BSPortal *> &QPortalList();
+    NiTPointerList<BSPortal *> &QPortalList() { return kPortalList; }
     virtual BSMultiBoundRoom *GetMultiBoundRoom();
     void AddOccluder(BSOcclusionShape *apOccluder);
     void RemoveOccluder(BSOcclusionShape *apOccluder);
     void RemoveAllOccluders();
-    const NiTPointerList<BSOcclusionShape *> &GetOccluders();
+    const NiTPointerList<BSOcclusionShape *> &GetOccluders() { return lOccluderList; }
     void AddJoinedMultiBound(BSMultiBound *apJoinedShape);
     virtual bool QPointWithin(const NiPoint3 &aPoint);
     virtual BSMultiBoundShape::BSMBIntersectResult CheckBound(const BSMultiBound &aTargetBound);
     virtual BSMultiBoundShape::BSMBIntersectResult CheckBound(const NiBound &aTargetBound);
     virtual void UpdateWorldBound();
     virtual void UpdateDownwardPass(NiUpdateData &UpdateData, unsigned int uFlags);
-    NiTPointerList<NiPointer<BSMultiBound> > &QJoinedMultiBoundList();
-    const BSTArray<BSLight *, BSTArrayHeapAllocator> &QLights() const;
-    BSTArray<BSLight *, BSTArrayHeapAllocator> &QLights();
+    NiTPointerList<NiPointer<BSMultiBound> > &QJoinedMultiBoundList() { return kJoinedMultiBoundList; }
+    const BSTArray<BSLight *, BSTArrayHeapAllocator> &QLights() const { return kLights; }
+    BSTArray<BSLight *, BSTArrayHeapAllocator> &QLights() { return kLights; }
     void SetCullResult(BSMultiBoundShape::BSMBCullResult);
     void ResetCullResult();
     static const NiRTTI ms_RTTI;

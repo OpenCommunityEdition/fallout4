@@ -24,7 +24,7 @@ struct ISmoothingRayValidator {
 private:
     ISmoothingRayValidator(const ISmoothingRayValidator &);
 public:
-    ISmoothingRayValidator();
+    ISmoothingRayValidator() {}
 private:
     const ISmoothingRayValidator & operator=(const ISmoothingRayValidator &);
 };

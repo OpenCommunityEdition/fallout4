@@ -4,7 +4,7 @@
 class BSSearchPath : public NiSearchPath {
 public:
     virtual bool Access(char *);
-    BSSearchPath();
+    BSSearchPath() {}
     virtual bool GetNextSearchPath(char *, unsigned int);
     static NiSearchPath *GetBSSearchPath();
     static void InitCallback();

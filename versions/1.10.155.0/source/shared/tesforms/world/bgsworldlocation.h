@@ -13,7 +13,7 @@ class BGSWorldLocation {
 public:
     BGSWorldLocation(const BSPathingLocation &arPathingLocation);
     BGSWorldLocation(const NiPoint3 &arPoint, TESForm *apSpace) : Point(arPoint), pSpace(apSpace) {}
-    BGSWorldLocation();
+    BGSWorldLocation() : Point(NiPoint3::ZERO), pSpace(0) {}
     void Clear();
     void SetPoint(const NiPoint3 &arPoint) {
         Point.x = arPoint.x;

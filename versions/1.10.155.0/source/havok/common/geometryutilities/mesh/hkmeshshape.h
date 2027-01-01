@@ -39,7 +39,7 @@ public:
     static const hkClass &staticClass();
     HK_DECLARE_CLASS_ALLOCATOR(hkMeshMaterial);
     hkMeshMaterial(hkFinishLoadedObjectFlag);
-    hkMeshMaterial();
+    hkMeshMaterial() {}
     static const hkInternalClassMember Members[];
 };
 
@@ -98,11 +98,11 @@ public:
     virtual int getNumSections() const = 0;
     virtual void lockSection(int, unsigned char, hkMeshSection &) const = 0;
     virtual void unlockSection(const hkMeshSection &) const = 0;
-    virtual const char *getName() const;
+    virtual const char *getName() const { return 0; }
     virtual void setName(const char *) {}
     static const hkClass &staticClass();
     HK_DECLARE_CLASS_ALLOCATOR(hkMeshShape);
     hkMeshShape(hkFinishLoadedObjectFlag);
-    hkMeshShape();
+    hkMeshShape() {}
     static const hkInternalClassMember Members[];
 };

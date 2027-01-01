@@ -14,7 +14,7 @@ public:
         unsigned int Num;  // 0x0
         unsigned __int64 * Attrs;  // 0x8
     };
-    virtual ~FmtResource();
+    virtual ~FmtResource() {}
     virtual unsigned int Reflect(const Scaleform::FmtResource::TAttrs *&) const;
 };
 
@@ -51,13 +51,13 @@ protected:
     virtual void SetParentPos(unsigned char);
 public:
     Formatter(Scaleform::MsgFormat &);
-    Formatter();
+    Formatter() : pParentFmt(0), IsConverted(false) {}
     virtual ~Formatter();
     bool Converted() const { return IsConverted; }
 protected:
-    bool HasParent() const;
+    bool HasParent() const { return pParentFmt != 0; }
     const Scaleform::MsgFormat & GetParent() const;
-    Scaleform::MsgFormat & GetParent();
+    Scaleform::MsgFormat & GetParent() { return *pParentFmt; }
     void SetConverted(bool);
 private:
     Scaleform::Formatter & operator=(const Scaleform::Formatter &);
@@ -214,7 +214,7 @@ public:
         bool IsStrResource() const;
         const char * GetStrResource() const;
         unsigned __int64 GetLongResource() const;
-        const Scaleform::ResouceProvider * GetResouceProvider() const;
+        const Scaleform::ResouceProvider * GetResouceProvider() const { return RC_Provider; }
         void SetResouceProvider(const Scaleform::ResouceProvider *);
     private:
         Scaleform::ResourceFormatter::ValueType & operator=(const Scaleform::ResourceFormatter::ValueType &);
@@ -365,8 +365,8 @@ public:
     class fmt_record {
     public:
         fmt_record(Scaleform::MsgFormat::ERecType, const Scaleform::MsgFormat::fmt_value &);
-        Scaleform::MsgFormat::ERecType GetType() const;
-        const Scaleform::MsgFormat::fmt_value & GetValue() const;
+        Scaleform::MsgFormat::ERecType GetType() const { return RecType; }
+        const Scaleform::MsgFormat::fmt_value & GetValue() const { return RecValue; }
     private:
         Scaleform::MsgFormat::ERecType RecType;  // 0x0
         Scaleform::MsgFormat::fmt_value RecValue;  // 0x8
@@ -415,7 +415,7 @@ public:
     void Parse(const char *);
     void FormatF(const Scaleform::StringDataPtr &, char *);
     bool ReplaceFormatter(Scaleform::Formatter *, Scaleform::Formatter *, bool);
-    unsigned char GetFirstArgNum() const;
+    unsigned char GetFirstArgNum() const { return FirstArgNum; }
     void SetFirstArgNum(unsigned char);
     const Scaleform::LocaleProvider * GetLocaleProvider() const { return pLocaleProvider; }
     Scaleform::StackMemPool<512, 8, Scaleform::MemPoolImmediateFree> & GetMemoryPool() { return MemPool; }

@@ -11,10 +11,10 @@ class hclBuffer : public hkReferencedObject {
 public:
     virtual unsigned int _getRuntimeBufferSize() { return 0; }
     virtual void * _prepareRuntimeBuffers(void * buffer) { return buffer; }
-    virtual hkResult notifyBeginAccess(const hclBufferUsage &);
-    virtual hkResult notifyEndAccess();
-    virtual hkResult notifyActive();
-    virtual hkResult notifyInactive();
+    virtual hkResult notifyBeginAccess(const hclBufferUsage &) { return hkResult(HK_SUCCESS); }
+    virtual hkResult notifyEndAccess() { return hkResult(HK_SUCCESS); }
+    virtual hkResult notifyActive() { return hkResult(HK_SUCCESS); }
+    virtual hkResult notifyInactive() { return hkResult(HK_SUCCESS); }
     HK_DECLARE_CLASS_ALLOCATOR(hclBuffer);
     hclBuffer();
     virtual ~hclBuffer();

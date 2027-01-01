@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsscraparray.h"
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/bstpathingfactory.h"
 #include "bspathfinding/bstpathingfactory.h"

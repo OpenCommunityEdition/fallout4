@@ -8,7 +8,7 @@ struct BSExternalServerStatusInfo {
         Down,
         Unknown,
     };
-    BSExternalServerStatusInfo();
+    BSExternalServerStatusInfo() : eCreationClubStatus(Unknown), eModsStatus(Unknown) {}
     void Reset() {
         eCreationClubStatus = Unknown;
         eModsStatus = Unknown;

@@ -20,7 +20,7 @@ public:
     void AddVelocity(const NiPoint3 &arValue);
     float QAge() const { return m_fAge; }
     void SetAge(float aAge) { m_fAge = aAge; }
-    void AddAge(float aValue);
+    void AddAge(float aValue) { m_fAge = aValue + m_fAge; }
     float QLifeSpan() const { return m_fLifeSpan; }
     void SetLifeSpan(float aLifeSpan) { m_fLifeSpan = aLifeSpan; }
     float QLastUpdate() const { return m_fLastUpdate; }

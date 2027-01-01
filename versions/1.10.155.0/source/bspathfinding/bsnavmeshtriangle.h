@@ -7,7 +7,7 @@ struct BSNavmeshTriangle {
     void Clear();
     void Write(BSPathingStreamWrite & aStream) const;
     void Read(BSPathingStreamRead & aStream);
-    bool HasEdgeExtraInfo() const;
+    bool HasEdgeExtraInfo() const { return (TriangleFlags & 7) != 0; }
     unsigned char GetTraversalFlags() const { return ucTraversalFlags; }
     void SetTraversalFlags(const unsigned char aucTraversalFlags);
     void SetSingleTraversalFlag(const unsigned int auiTraversalFlag);
@@ -38,20 +38,30 @@ struct BSNavmeshTriangle {
     }
     bool GetFlag(unsigned int aFlag) const { return (TriangleFlags & aFlag) != 0; }
     void SetFlag(unsigned int aFlag) { TriangleFlags |= aFlag; }
-    void ClearFlag(unsigned int aFlag);
+    void ClearFlag(unsigned int aFlag) { TriangleFlags &= ~aFlag; }
     unsigned int GetTriangleFlags() const { return TriangleFlags; }
     void SetTriangleFlags(unsigned int aiFlags) { TriangleFlags = aiFlags; }
-    unsigned short GetVert(unsigned int aiVertIndex) const;
-    void SetVert(unsigned int aiVertIndex, unsigned short aiVertex);
-    unsigned short GetTri(unsigned int aiEdgeIndex) const;
-    void SetTri(unsigned int aiEdgeIndex, unsigned short aiTriangle);
-    bool EdgeHasExtraInfo(int aiEdgeIndex) const;
-    unsigned short GetEdgeExtraInfo(int aiEdgeIndex) const;
-    void SetEdgeExtraInfo(int aiEdgeIndex, unsigned short ausExtraInfoIndex);
-    void ClearEdgeExtraInfo(int aiEdgeIndex);
+    unsigned short GetVert(unsigned int aiVertIndex) const { return Vertices[aiVertIndex]; }
+    void SetVert(unsigned int aiVertIndex, unsigned short aiVertex) { Vertices[aiVertIndex] = aiVertex; }
+    unsigned short GetTri(unsigned int aiEdgeIndex) const { return Triangles[aiEdgeIndex]; }
+    void SetTri(unsigned int aiEdgeIndex, unsigned short aiTriangle) {
+        TriangleFlags &= ~(1 << aiEdgeIndex);
+        Triangles[static_cast<int>(aiEdgeIndex)] = 0xFFFF;
+        Triangles[aiEdgeIndex] = aiTriangle;
+    }
+    bool EdgeHasExtraInfo(int aiEdgeIndex) const { return (TriangleFlags & (1 << aiEdgeIndex)) != 0; }
+    unsigned short GetEdgeExtraInfo(int aiEdgeIndex) const { return Triangles[aiEdgeIndex]; }
+    void SetEdgeExtraInfo(int aiEdgeIndex, unsigned short ausExtraInfoIndex) {
+        TriangleFlags |= 1 << aiEdgeIndex;
+        Triangles[aiEdgeIndex] = ausExtraInfoIndex;
+    }
+    void ClearEdgeExtraInfo(int aiEdgeIndex) {
+        TriangleFlags &= ~(1 << aiEdgeIndex);
+        Triangles[aiEdgeIndex] = 0xFFFF;
+    }
     bool HasDoorPortal() const { return (TriangleFlags & 0x400) > 0; }
-    bool IsEdgeConnected(int aiEdgeIndex) const;
-    unsigned short GetTriOrExtraInfo(int aiEdgeIndex) const;
+    bool IsEdgeConnected(int aiEdgeIndex) const { return Triangles[aiEdgeIndex] != 0xFFFF; }
+    unsigned short GetTriOrExtraInfo(int aiEdgeIndex) const { return Triangles[aiEdgeIndex]; }
     void SetTriOrExtraInfo(int, unsigned short);
     unsigned short GetObjectCount() const { return (TriangleFlags >> 13) & 7; }
     void SetObjectCount(unsigned short aiCount);

@@ -39,10 +39,9 @@ __forceinline const hkVector4f &hkTransformf::getTranslation() const {
 }
 
 __forceinline void hkVector4f::_setTransformedPos(const hkTransformf &t, const hkVector4f &b) {
-    const __m128 x = _mm_mul_ps(t.getColumn<0>().m_quad, _mm_shuffle_ps(b.m_quad, b.m_quad, 0));
-    const __m128 y = _mm_mul_ps(t.getColumn<1>().m_quad, _mm_shuffle_ps(b.m_quad, b.m_quad, 0x55));
-    const __m128 z = _mm_mul_ps(t.getColumn<2>().m_quad, _mm_shuffle_ps(b.m_quad, b.m_quad, 0xaa));
-    m_quad = _mm_add_ps(_mm_add_ps(_mm_add_ps(x, y), z), t.getColumn<3>().m_quad);
+    hkVector4f tb;
+    tb._setRotatedDir(t.getRotation(), b);
+    setAdd(tb, t.getTranslation());
 }
 
 __forceinline void hkVector4f::_setTransformedInversePos(const hkTransformf &t, const hkVector4f &b) {

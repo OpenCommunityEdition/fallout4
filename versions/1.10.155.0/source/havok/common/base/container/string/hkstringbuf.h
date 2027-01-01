@@ -30,8 +30,8 @@ private:
     void setLength(int);
 public:
     operator const char *() const;
-    const char *cString() const;
-    int getLength() const;
+    const char *cString() const { return m_string.begin(); }
+    int getLength() const { return m_string.getSize() - 1; }
     char operator[](int) const;
     int indexOf(const char *, int, int) const;
     int indexOf(char, int, int) const;

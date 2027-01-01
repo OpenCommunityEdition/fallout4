@@ -56,7 +56,7 @@ public:
                     arsArrayOut[uiCurElement] = TypeTraits<T>::ExtractFromVariable(pArray->GetElementViaIndex(uiCurElement), arVM);
             }
         } else
-            arsArrayOut.Clear();
+            arsArrayOut.Clear(true);
     }
 
     template <class Allocator>

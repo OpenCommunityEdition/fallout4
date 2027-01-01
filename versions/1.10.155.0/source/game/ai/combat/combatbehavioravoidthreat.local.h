@@ -30,7 +30,10 @@ public:
     bool IsGoal(const CombatNavmeshSearchNode & arNode);
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = GenerateClassType("CombatPathingGoalPolicyAvoidThreat");
+        return uiclassType;
+    }
 protected:
     float fCurrentThreatScore;  // 0x8
     float fActorHealth;  // 0xc

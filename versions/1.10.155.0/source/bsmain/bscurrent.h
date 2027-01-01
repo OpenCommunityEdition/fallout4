@@ -7,10 +7,13 @@ namespace BSCurrent {
 
 class Velocities {
 public:
-    Velocities(const __m128 &arLinear, const __m128 &arAngular);
+    Velocities(const __m128 &arLinear, const __m128 &arAngular) : Linear(arLinear), Angular(arAngular) {}
     Velocities();
     void Set3(const __m128 &, const __m128 &);
-    void Set4(const __m128 &arLinear, const __m128 &arAngular);
+    void Set4(const __m128 &arLinear, const __m128 &arAngular) {
+        Linear = arLinear;
+        Angular = arAngular;
+    }
     void SetLinear3(const __m128 & arVel) { SetVel(arVel, Linear); }
     void SetAngular3(const __m128 & arVel) { SetVel(arVel, Angular); }
     void SetAngularWFloat(float);
@@ -67,7 +70,7 @@ public:
     Action(const BSCurrent::Velocities &arVelocities, const __m128 &arValue0, const __m128 &arValue1, BSCurrent::Action::TYPE aeType);
     Action(const BSCurrent::Velocities &arVelocities, const __m128 &arSphere);
     Action(const BSCurrent::Velocities &arVelocities);
-    static unsigned int QSize(BSCurrent::Action::TYPE aeType);
+    static unsigned int QSize(BSCurrent::Action::TYPE aeType) { return Size[aeType]; }
     unsigned int GetSize() const;
     void SetUseNormal(bool);
     void SetFalloff(float);
@@ -96,11 +99,11 @@ public:
     ActionArray(unsigned int auiSize);
     ~ActionArray();
     void Clear();
-    BSCurrent::Action *QFirst() const;
+    BSCurrent::Action *QFirst() const { return reinterpret_cast<BSCurrent::Action *>(pBuffer); }
     const BSCurrent::Action *GetNext(const BSCurrent::Action *apAction) const;
     BSCurrent::Action *GetAt(unsigned int auiSize) const;
     unsigned int QCount() const { return uiCount; }
-    const __m128 *QBase() const;
+    const __m128 *QBase() const { return pBuffer; }
     unsigned int QEffectiveSize() const { return uiEffectiveSize; }
 private:
     BSCurrent::Action *Add(unsigned int auiSize);

@@ -17,10 +17,15 @@ public:
     virtual void SaveBinary(NiStream &stream);
     virtual bool IsEqual(NiObject *pkObject);
     static NiObject *CreateObject();
-    NiPosData();
+    NiPosData() : m_uiNumKeys(0), m_pkKeys(0), m_eType(NiAnimationKey::NOINTERP), m_ucKeySize(0) {}
     virtual ~NiPosData();
     unsigned int GetNumKeys() const { return m_uiNumKeys; }
-    NiPosKey *GetAnim(unsigned int &iNumKeys, NiAnimationKey::KeyType &eType, unsigned char &ucSize) const;
+    NiPosKey *GetAnim(unsigned int &iNumKeys, NiAnimationKey::KeyType &eType, unsigned char &ucSize) const {
+        iNumKeys = m_uiNumKeys;
+        eType = m_eType;
+        ucSize = m_ucKeySize;
+        return m_pkKeys;
+    }
     void ReplaceAnim(NiPosKey *pkKeys, unsigned int uiNumKeys, NiAnimationKey::KeyType eType);
     void SetAnim(NiPosKey *pkKeys, unsigned int uiNumKeys, NiAnimationKey::KeyType eType);
     void GuaranteeKeysAtStartAndEnd(float fStartTime, float fEndTime);

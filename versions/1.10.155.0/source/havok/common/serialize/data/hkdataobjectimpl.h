@@ -1,14 +1,13 @@
 #pragma once
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/serialize/typemanager/hktypemanager.h"
 
-class hkBool;
 class hkDataArrayImpl;
 class hkDataClassImpl;
 class hkDataObjectImpl;
 class hkDataObject_Value;
 class hkDataWorld;
-class hkHalf;
 struct _hkDataObject_MemberHandle;
 struct hkDataClass_MemberInfo;
 struct hkDataObject_Handle;
@@ -16,19 +15,40 @@ struct hkResult;
 struct hkStridedBasicArray;
 template <class T> class hkArrayBase;
 
+// Counts the references from the handles outside (hkDataObject and the like) on their own as well.
 class hkDataRefCounted {
 public:
-    virtual ~hkDataRefCounted();
+    virtual ~hkDataRefCounted() {}
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkDataRefCounted);
-    hkDataRefCounted();
-    void addReference() const;
-    void removeReference() const;
-    int getReferenceCount() const;
-    void addExternalReference() const;
-    void removeExternalReference() const;
-    int getExternalReferenceCount() const;
-    unsigned int m_memSizeAndExternalCount;
-    int m_count;
+    hkDataRefCounted() : m_memSizeAndExternalCount(0xffff0000), m_count(0) {}
+    void addReference() const { ++m_count; }
+
+    void removeReference() const {
+        if (--m_count == 0) {
+            delete this;
+        }
+    }
+
+    int getReferenceCount() const { return m_count; }
+
+    void addExternalReference() const {
+        ++externalCount();
+        ++m_count;
+    }
+
+    void removeExternalReference() const {
+        --externalCount();
+        if (--m_count == 0) {
+            delete this;
+        }
+    }
+
+    int getExternalReferenceCount() const { return externalCount(); }
+    // the count is in the lower half
+    mutable unsigned int m_memSizeAndExternalCount;
+    mutable int m_count;
+private:
+    __forceinline unsigned short &externalCount() const { return reinterpret_cast<unsigned short &>(m_memSizeAndExternalCount); }
 };
 
 class hkDataArrayImpl : public hkDataRefCounted {
@@ -43,10 +63,10 @@ public:
     virtual hkDataWorld *getWorld() const = 0;
     virtual hkResult asStridedBasicArray(hkStridedBasicArray &) = 0;
     virtual int getUnderlyingIntegerSize() const { return 0; }
-    virtual hkDataArrayImpl *swizzleObjectMember(const char *) const;
-    virtual const float *asVec(int) const;
+    virtual hkDataArrayImpl *swizzleObjectMember(const char *) const { return 0; }
+    virtual const float *asVec(int) const { return 0; }
     virtual void setVec(int, const float *) {}
-    virtual const char *asString(int) const;
+    virtual const char *asString(int) const { return 0; }
     virtual void setString(int, const char *) {}
     virtual float asReal(int) const { return 0.0f; }
     virtual void setReal(int, float) {}
@@ -54,11 +74,15 @@ public:
     virtual void setInt(int, int) {}
     virtual __int64 asInt64(int) const { return 0; }
     virtual void setInt64(int, __int64) {}
-    virtual hkDataObjectImpl *asObject(int) const;
+    virtual hkDataObjectImpl *asObject(int) const { return 0; }
     virtual void setObject(int, hkDataObjectImpl *) {}
-    virtual hkDataArrayImpl *asArray(int) const;
+    virtual hkDataArrayImpl *asArray(int) const { return 0; }
     virtual void setArray(int, hkDataArrayImpl *) {}
-    virtual hkHalf asHalf(int) const;
+    virtual hkHalf asHalf(int) const {
+        hkHalf h;
+        return h;
+    }
+
     virtual void setHalf(int, hkHalf) {}
     virtual void setAll(const hkBool *, int) {}
     virtual void setAll(const char *, int) {}

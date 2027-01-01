@@ -22,7 +22,15 @@ public:
     virtual bool IsEqual(NiObject *apObject);
     static NiObject *CreateObject();
     BSBound(const NiPoint3 &, const NiPoint3 &);
-    BSBound();
+    BSBound() :
+        NiExtraData(TagS) {
+        Center.x = NiPoint3::ZERO.x;
+        Center.y = NiPoint3::ZERO.y;
+        Center.z = NiPoint3::ZERO.z;
+        Extents.x = NiPoint3::ZERO.x;
+        Extents.y = NiPoint3::ZERO.y;
+        Extents.z = NiPoint3::ZERO.z;
+    }
     void SetCenter(const NiPoint3 &arCenter) {
         Center.x = arCenter.x;
         Center.y = arCenter.y;
@@ -35,8 +43,22 @@ public:
     }
     const NiPoint3 & GetCenter() const { return Center; }
     const NiPoint3 & GetExtents() const { return Extents; }
-    void GetBoundMin(NiPoint3 &arPoint) const;
-    void GetBoundMax(NiPoint3 &arPoint) const;
+    void GetBoundMin(NiPoint3 &arPoint) const {
+        arPoint.x = Center.x;
+        arPoint.y = Center.y;
+        arPoint.z = Center.z;
+        arPoint.x = arPoint.x - Extents.x;
+        arPoint.y = arPoint.y - Extents.y;
+        arPoint.z = arPoint.z - Extents.z;
+    }
+    void GetBoundMax(NiPoint3 &arPoint) const {
+        arPoint.x = Center.x;
+        arPoint.y = Center.y;
+        arPoint.z = Center.z;
+        arPoint.x = Extents.x + arPoint.x;
+        arPoint.y = Extents.y + arPoint.y;
+        arPoint.z = Extents.z + arPoint.z;
+    }
     NiPoint3 &GetPoint(unsigned int, NiPoint3 &) const;
     NiPoint3 operator[](unsigned int);
     static BSBound *Find(const NiObjectNET *apObject);

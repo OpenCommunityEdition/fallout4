@@ -42,8 +42,8 @@ public:
     virtual bool IsPathing() const = 0;
     virtual bool IsPathValid() const = 0;
     virtual bool IsWaitingOnPath() const = 0;
-    IMovementQueryPathingState();
-    virtual ~IMovementQueryPathingState();
+    IMovementQueryPathingState() {}
+    virtual ~IMovementQueryPathingState() {}
     static const BSFixedString & QClassType() { return TypeString; }
     static const BSFixedString TypeString;
 };

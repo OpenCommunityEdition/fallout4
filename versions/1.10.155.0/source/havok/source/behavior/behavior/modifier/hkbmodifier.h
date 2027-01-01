@@ -13,10 +13,10 @@ struct hkInternalClassMember;
 
 class hkbModifier : public hkbNode {
 public:
-    virtual void modify(const hkbContext &, hkbGeneratorOutput &);
-    virtual void predictiveModify(const hkbContext &, hkbGeneratorOutput &, float);
-    virtual void modifySyncInfo(const hkbContext &, hkbGeneratorSyncInfo &);
-    virtual void modifyPartitionInfo(const hkbContext &, hkbGeneratorPartitionInfo &);
+    virtual void modify(const hkbContext &, hkbGeneratorOutput &) { m_userData |= 2; }
+    virtual void predictiveModify(const hkbContext &, hkbGeneratorOutput &, float) {}
+    virtual void modifySyncInfo(const hkbContext &, hkbGeneratorSyncInfo &) {}
+    virtual void modifyPartitionInfo(const hkbContext &, hkbGeneratorPartitionInfo &) {}
     HK_DECLARE_CLASS_ALLOCATOR(hkbModifier);
     static const hkClass & staticClass();
     hkbModifier(hkFinishLoadedObjectFlag flag) : hkbNode(flag) {}

@@ -11,10 +11,16 @@ class NiStream;
 
 class InvMarkerData {
 public:
-    InvMarkerData(const InvMarkerData &aMark);
-    InvMarkerData();
-    ~InvMarkerData();
-    const InvMarkerData & operator=(const InvMarkerData & aMark);
+    InvMarkerData(const InvMarkerData &aMark) : fScale(aMark.fScale), usXRot(aMark.usXRot), usYRot(aMark.usYRot), usZRot(aMark.usZRot) {}
+    InvMarkerData() : fScale(1.0f), usXRot(0), usYRot(0), usZRot(0) {}
+    ~InvMarkerData() {}
+    const InvMarkerData & operator=(const InvMarkerData & aMark) {
+        usXRot = aMark.usXRot;
+        usYRot = aMark.usYRot;
+        usZRot = aMark.usZRot;
+        fScale = aMark.fScale;
+        return *this;
+    }
     float QXRot() const;
     float QYRot() const;
     float QZRot() const;
@@ -35,7 +41,7 @@ protected:
 
 class BSInvMarker : public NiExtraData {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual NiObject *CreateClone(NiCloningProcess &);
     void CopyMembers(BSInvMarker *pDest, NiCloningProcess &arCloneData);
     virtual void LoadBinary(NiStream &arStream);
@@ -46,7 +52,7 @@ public:
     static NiObject *CreateObject();
     BSInvMarker();
     virtual ~BSInvMarker();
-    static const BSFixedString &Tag();
+    static const BSFixedString &Tag() { return TagS; }
     const InvMarkerData &QMark() const;
     void SetMark(const InvMarkerData &arMark);
 protected:

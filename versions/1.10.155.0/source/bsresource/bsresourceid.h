@@ -56,6 +56,9 @@ public:
     ID(const ID &aRhs) : FileID(aRhs), uiDir(aRhs.uiDir) {}
     ID(const char *__restrict aRhs);
     ID(const char *__restrict apDir, const char *__restrict apFile);
+#ifdef BETAVERSION
+    ~ID();
+#endif
 
     const ID &operator=(const ID &aRhs) {
         uiDir = aRhs.uiDir;

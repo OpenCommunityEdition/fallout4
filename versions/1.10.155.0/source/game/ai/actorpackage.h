@@ -23,7 +23,7 @@ public:
     void Clear(Actor & arActor);
     void NullOut();
     void InitFromPackage(TESPackage * apPackage, TESObjectREFR * apTarget, Actor & arActor);
-    const TESPackage * GetTESPackage() const;
+    const TESPackage * GetTESPackage() const { return pPackage; }
     TESPackage * GetTESPackage() { return pPackage; }
     ActorPackageData * GetInstanceData() { return pData; }
     const ActorPackageData * GetInstanceData() const;
@@ -42,7 +42,7 @@ public:
     void FinishLoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
     void Revert(BGSLoadFormBuffer *);
     void SetTarget(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget);
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetTarget() const;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetTarget() const { return hTarget; }
     unsigned char QPreferredSpeed() const { return ucPreferredSpeed; }
     bool GetPCContinue() const { return (iModifiedPackageFlag >> 9) & 1; }
     bool GetUsePrefSpeed() const { return (iModifiedPackageFlag >> 13) & 1; }
@@ -70,7 +70,12 @@ public:
     bool GetFOEnableWorldInteractions() const { return (iModifiedInterruptFlag >> 9) & 1; }
     bool GetFOEnableIdleChatterOffforScene() const { return (iModifiedInterruptFlag >> 10) & 1; }
     void SetPCContinue(bool);
-    void SetUseMaxSpeed(bool abVal);
+    void SetUseMaxSpeed(bool abVal) {
+        if (abVal)
+            iModifiedPackageFlag |= 0x2000;
+        else
+            iModifiedPackageFlag &= ~0x2000;
+    }
     void SetAlwaysSneak(bool);
     void SetAllowsSwim(bool);
     void SetServicesEnabled(bool);
@@ -78,21 +83,71 @@ public:
     void SetDrawWeaponFlag(bool);
     void SetForceUnequipWeapon(bool);
     void SetWearSleepOutfit(bool);
-    void SetIgnoreCombat(bool abVal);
+    void SetIgnoreCombat(bool abVal) {
+        if (abVal)
+            iModifiedPackageFlag |= 0x100000;
+        else
+            iModifiedPackageFlag &= ~0x100000;
+    }
     void SetMaintainSpeedThroughGoal(bool);
     void SetTreatAsPlayerFollower(bool);
     void SetRequestBlockIdles(bool);
     void SetLoadIntoFurniture(bool);
-    void SetFOEnableHellosToPlayer(bool abVal);
-    void SetFOEnableRandomConversations(bool abVal);
-    void SetFOEnableObserveCombatBehavior(bool abVal);
-    void SetFOEnableGreetCorpseBehavior(bool abVal);
-    void SetFOEnableReactionToPlayerActions(bool abVal);
-    void SetFOEnableFriendlyFireComments(bool abVal);
-    void SetFOEnableAggroRadiusBehavior(bool abVal);
+    void SetFOEnableHellosToPlayer(bool abVal) {
+        if (abVal)
+            iModifiedInterruptFlag |= 1;
+        else
+            iModifiedInterruptFlag &= ~0x1;
+    }
+    void SetFOEnableRandomConversations(bool abVal) {
+        if (abVal)
+            iModifiedInterruptFlag |= 2;
+        else
+            iModifiedInterruptFlag &= ~0x2;
+    }
+    void SetFOEnableObserveCombatBehavior(bool abVal) {
+        if (abVal)
+            iModifiedInterruptFlag |= 4;
+        else
+            iModifiedInterruptFlag &= ~0x4;
+    }
+    void SetFOEnableGreetCorpseBehavior(bool abVal) {
+        if (abVal)
+            iModifiedInterruptFlag |= 8;
+        else
+            iModifiedInterruptFlag &= ~0x8;
+    }
+    void SetFOEnableReactionToPlayerActions(bool abVal) {
+        if (abVal)
+            iModifiedInterruptFlag |= 0x10;
+        else
+            iModifiedInterruptFlag &= ~0x10;
+    }
+    void SetFOEnableFriendlyFireComments(bool abVal) {
+        if (abVal)
+            iModifiedInterruptFlag |= 0x20;
+        else
+            iModifiedInterruptFlag &= ~0x20;
+    }
+    void SetFOEnableAggroRadiusBehavior(bool abVal) {
+        if (abVal)
+            iModifiedInterruptFlag |= 0x40;
+        else
+            iModifiedInterruptFlag &= ~0x40;
+    }
     void SetFOEnableIdleChatterBehavior(bool);
-    void SetFOEnableAvoidRadiationBehavior(bool abVal);
-    void SetFOEnableWorldInteractions(bool abVal);
+    void SetFOEnableAvoidRadiationBehavior(bool abVal) {
+        if (abVal)
+            iModifiedInterruptFlag |= 0x100;
+        else
+            iModifiedInterruptFlag &= ~0x100;
+    }
+    void SetFOEnableWorldInteractions(bool abVal) {
+        if (abVal)
+            iModifiedInterruptFlag |= 0x200;
+        else
+            iModifiedInterruptFlag &= ~0x200;
+    }
     void SetFOEnableIdleChatterOffforScene(bool);
     void ResetFlagsFromBasePackage();
     void ApplyFlagOverrides(const BGSPackageFlagOverrides * apOverrides);
@@ -102,8 +157,13 @@ private:
     void ClearPackage(IProcedureTreeExecState * apOldExecState, BGSProcedureCleanUpContext & arOldContext);
     void OverwritePackage(TESPackage *);
     void SetPackageData(ActorPackageData * apNewData);
-    void SetFlag(ActorPackage::ACTOR_PACKAGE_FLAG aeFlag, bool abValue);
-    bool GetFlag(ActorPackage::ACTOR_PACKAGE_FLAG aeFlag);
+    void SetFlag(ActorPackage::ACTOR_PACKAGE_FLAG aeFlag, bool abValue) {
+        if (abValue)
+            ucActorPackageFlags |= 1 << aeFlag;
+        else
+            ucActorPackageFlags &= ~(1 << aeFlag);
+    }
+    bool GetFlag(ActorPackage::ACTOR_PACKAGE_FLAG aeFlag) { return ((1 << aeFlag) & ucActorPackageFlags) != 0; }
     BSSpinLock PackageLock;  // 0x0
     TESPackage * pPackage;  // 0x8
     ActorPackageData * pData;  // 0x10

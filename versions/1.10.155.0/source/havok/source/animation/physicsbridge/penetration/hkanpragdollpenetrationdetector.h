@@ -14,7 +14,7 @@ struct hkContainerHeapAllocator;
 
 class hkaNpRagdollRaycastInterface {
 public:
-    virtual ~hkaNpRagdollRaycastInterface();
+    virtual ~hkaNpRagdollRaycastInterface() {}
     virtual hkBool castRay(const hkVector4f &, const hkVector4f &, hkVector4f &, hkVector4f &) = 0;
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkaNpRagdollRaycastInterface);
 };

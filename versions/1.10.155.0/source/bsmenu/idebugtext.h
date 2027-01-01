@@ -6,7 +6,7 @@ class NiColorA;
 
 class IDebugText {
 public:
-    virtual ~IDebugText();
+    virtual ~IDebugText() {}
     virtual void Reset() = 0;
     virtual void SkipLine(DEBUGTEXT_LOCATION, int) = 0;
     virtual int PrintX(int, const char *, ...) = 0;

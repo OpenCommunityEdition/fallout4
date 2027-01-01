@@ -1,9 +1,13 @@
 #include <new>
 #include <string.h>
+#include "bscore/bsassert.h"
 #include "bscore/memorycontexttracker.h"
 #include "game/ai/combat/combatobject.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\ai\\combat\\combatblackboard.inl"
 
 template <class T>
 void CombatBlackboard::Set(const CombatBlackboardKey<T> &arKey, const T &arData) {
@@ -166,6 +170,7 @@ CombatStaticBlackboardMember<T, U>::CombatStaticBlackboardMember(const char *apN
 template <class T>
 template <class U>
 void CombatStaticBlackboardMemberArray<T>::AddMember(CombatStaticBlackboardMember<T, U> *apMember, unsigned int auiOffset) {
+    BSASSERT(542, !FindMember(apMember->QName()), "Duplicate member added to static blackboard");
     unsigned int uiEnd = uiMemberSize + auiOffset;
     unsigned int uiOffset = CombatBehaviorStackUtilities::AlignSize(uiEnd);
     apMember->SetOffset(uiOffset);

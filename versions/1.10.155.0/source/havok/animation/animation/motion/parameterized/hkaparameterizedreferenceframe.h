@@ -16,6 +16,6 @@ public:
     hkaParameterizedReferenceFrame(const hkaDefaultAnimatedReferenceFrame *);
     hkaParameterizedReferenceFrame(const hkaDefaultAnimatedReferenceFrame::MotionExtractionOptions &);
     hkaParameterizedReferenceFrame();
-    virtual ~hkaParameterizedReferenceFrame();
+    virtual ~hkaParameterizedReferenceFrame() {}
     static const hkInternalClassMember Members[0];
 };

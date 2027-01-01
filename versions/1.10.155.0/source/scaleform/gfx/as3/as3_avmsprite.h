@@ -24,28 +24,28 @@ public:
     virtual ~AvmSprite();
     virtual Scaleform::GFx::AvmInteractiveObjBase * ToAvmInteractiveObjBase();
     virtual Scaleform::GFx::AvmSpriteBase * ToAvmSpriteBase();
-    virtual Scaleform::GFx::AvmButtonBase * ToAvmButttonBase();
-    virtual Scaleform::GFx::AvmTextFieldBase * ToAvmTextFieldBase();
+    virtual Scaleform::GFx::AvmButtonBase * ToAvmButttonBase() { return 0; }
+    virtual Scaleform::GFx::AvmTextFieldBase * ToAvmTextFieldBase() { return 0; }
     virtual Scaleform::GFx::AvmDisplayObjContainerBase * ToAvmDispContainerBase();
     virtual bool OnEvent(const Scaleform::GFx::EventId &);
     virtual void OnEventLoad();
     virtual void OnEventUnload();
     virtual bool OnUnloading(bool);
-    virtual bool HasEventHandler(const Scaleform::GFx::EventId &) const;
-    virtual void CopyPhysicalProperties(const Scaleform::GFx::InteractiveObject *);
+    virtual bool HasEventHandler(const Scaleform::GFx::EventId &) const { return false; }
+    virtual void CopyPhysicalProperties(const Scaleform::GFx::InteractiveObject *) { }
     virtual const char * GetAbsolutePath(Scaleform::String *) const;
     virtual bool IsTabable() const;
     virtual void OnFocus(Scaleform::GFx::InteractiveObject::FocusEventType, Scaleform::GFx::InteractiveObject *, unsigned int, Scaleform::GFx::FocusMovedType);
-    virtual void OnGettingKeyboardFocus(unsigned int, Scaleform::GFx::FocusMovedType);
-    virtual bool OnKeyEvent(const Scaleform::GFx::EventId &, int *);
-    virtual bool OnLosingKeyboardFocus(Scaleform::GFx::InteractiveObject *, unsigned int, Scaleform::GFx::FocusMovedType);
+    virtual void OnGettingKeyboardFocus(unsigned int, Scaleform::GFx::FocusMovedType) { }
+    virtual bool OnKeyEvent(const Scaleform::GFx::EventId &, int *) { return false; }
+    virtual bool OnLosingKeyboardFocus(Scaleform::GFx::InteractiveObject *, unsigned int, Scaleform::GFx::FocusMovedType) { return true; }
     Scaleform::GFx::Sprite * GetSprite() const;
     Scaleform::GFx::SpriteDef * GetSpriteDef() const;
     Scaleform::GFx::TimelineDef * GetDef() const;
     Scaleform::GFx::MovieDefImpl * GetDefImpl() const;
     bool IsUnloaded() const;
     bool IsEnabledFlagSet() const;
-    virtual const char * GetDefaultASClassName() const;
+    virtual const char * GetDefaultASClassName() const { return "flash.display.Sprite"; }
     virtual void AdvanceFrame(bool, float);
     virtual Scaleform::GFx::DisplayObjectBase * AddDisplayObject(const Scaleform::GFx::CharPosInfo &, const Scaleform::GFx::ASString &, const Scaleform::ArrayLH<Scaleform::GFx::SwfEvent *, 260, Scaleform::ArrayDefaultPolicy> *, const void *, unsigned int, unsigned long, Scaleform::GFx::CharacterCreateInfo *, Scaleform::GFx::InteractiveObject *);
     virtual bool ActsAsButton() const;
@@ -64,11 +64,11 @@ public:
     bool HasFrameScript() const;
     unsigned int GetCurrentSprite() const;
     void SetButtonMode(bool);
-    bool IsButtonMode() const;
+    bool IsButtonMode() const { return Flags & 1; }
     void SetNeedExecuteFrameFlag(bool);
-    bool IsNeedExecuteFrameFlagSet() const;
+    bool IsNeedExecuteFrameFlagSet() const { return (Flags >> 1) & 1; }
     void CreateChildren();
-    bool IsChildrenCreatedFlagSet() const;
+    bool IsChildrenCreatedFlagSet() const { return (Flags >> 2) & 1; }
     virtual bool GetObjectsUnderPoint(Scaleform::ArrayDH<Scaleform::Ptr<Scaleform::GFx::DisplayObjectBase>, 2, Scaleform::ArrayDefaultPolicy> *, const Scaleform::Render::Point<float> &) const;
     Scaleform::GFx::DrawingContext * GetDrawingContext() const;
     bool HasDrawingContext() const;
@@ -80,7 +80,7 @@ class AvmMovieClip : public Scaleform::GFx::AS3::AvmSprite {
 public:
     AvmMovieClip(Scaleform::GFx::Sprite *);
     virtual ~AvmMovieClip();
-    virtual const char * GetDefaultASClassName() const;
+    virtual const char * GetDefaultASClassName() const { return "flash.display.MovieClip"; }
 };
 
 inline AvmSprite *ToAvmSprite(InteractiveObject *obj) {

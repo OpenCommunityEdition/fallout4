@@ -26,7 +26,7 @@ public:
     static unsigned int calcMotionIdsHashCode(hknpMotionId, hknpMotionId);
     int _getJacobianLocation(unsigned int bodyIdsHashCode, hknpMxContactJacobianBase<1> **jacOut, hknpMxContactJacobianBase<1> **jacOnPpuOut);
     int getJacobianLocation(unsigned int, hknpMxContactJacobianBase<1> **, hknpMxContactJacobianBase<1> **);
-    void hintUsingSameBodies();
+    void hintUsingSameBodies() { m_searchOffset = m_lastSearchHit + 1; }
     void resetHintUsingSameBodies() { m_searchOffset = 0; }
     void flush();
     void flushElementRange(int startIndex, int numElementsToFlush);

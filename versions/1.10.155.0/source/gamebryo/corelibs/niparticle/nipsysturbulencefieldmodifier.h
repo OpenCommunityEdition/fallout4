@@ -28,7 +28,13 @@ public:
     NiPSysTurbulenceFieldModifier(const char *pcName, NiAVObject *pkFieldObj, float fMagnitude, float fAttenuation, bool bUseMaxDistance, float fMaxDistance, float fFrequency);
     virtual bool Update(float, NiPSysData *, NiPoint3 *, NiPoint3 *, NiColorA *);
     const float GetFrequency() const;
-    void SetFrequency(float fFrequency);
+    void SetFrequency(float fFrequency) {
+        m_fFrequency = fFrequency;
+        if (fFrequency < 0.0001f)
+            m_fFrequencyUpdateTime = 10000.0f;
+        else
+            m_fFrequencyUpdateTime = 1.0f / fFrequency;
+    }
     virtual void ProcessClone(NiCloningProcess &kCloning);
 protected:
     void UpateNoAttenuationNoDistance(float, NiPSysData *);

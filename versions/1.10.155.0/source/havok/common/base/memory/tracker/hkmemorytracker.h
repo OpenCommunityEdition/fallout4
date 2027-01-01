@@ -57,15 +57,15 @@ public:
     virtual void addTypeDefinition(const TypeDefinition &) = 0;
     virtual void clearTypeDefinitions() = 0;
     virtual const TypeDefinition *findTypeDefinition(const char *) = 0;
-    virtual const hkClass *getClassType() const;
+    virtual const hkClass *getClassType() const { return 0; }
     virtual unsigned __int64 getTypeDefinitions(const TypeDefinition **) = 0;
-    virtual ~hkMemoryTracker();
+    virtual ~hkMemoryTracker() {}
     HK_DECLARE_PLACEMENT_ALLOCATOR();
     const TypeDefinition *findTypeDefinition(const hkSubString &);
     hkBool isBasicType(const hkSubString &);
     const ClassDefinition *findClassDefinition(const char *);
     const ClassDefinition *findClassDefinition(const hkSubString &);
-    static hkMemoryTracker *getInstancePtr();
+    static hkMemoryTracker *getInstancePtr() { return s_singleton; }
     static hkMemoryTracker &getInstance();
     static void setInstance(hkMemoryTracker *);
 protected:

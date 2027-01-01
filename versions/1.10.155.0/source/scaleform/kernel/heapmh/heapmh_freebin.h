@@ -15,8 +15,8 @@ struct BinNodeMH {
     void SetBytes(unsigned __int64);
     Scaleform::HeapMH::PageMH * GetPage();
     void SetPage(Scaleform::HeapMH::PageMH *);
-    Scaleform::HeapMH::BinNodeMH * GetPrev() const;
-    Scaleform::HeapMH::BinNodeMH * GetNext() const;
+    Scaleform::HeapMH::BinNodeMH * GetPrev() const { return reinterpret_cast<Scaleform::HeapMH::BinNodeMH *>(Prev & ~0xF); }
+    Scaleform::HeapMH::BinNodeMH * GetNext() const { return reinterpret_cast<Scaleform::HeapMH::BinNodeMH *>(Next & ~0xF); }
     void SetPrev(Scaleform::HeapMH::BinNodeMH *);
     void SetNext(Scaleform::HeapMH::BinNodeMH *);
     static Scaleform::HeapMH::BinNodeMH * MakeNode(unsigned char *, unsigned __int64, Scaleform::HeapMH::PageMH *);

@@ -13,7 +13,7 @@ public:
     void Renew();
     BSSocketError Accept(unsigned __int64 &arSocket) const;
 protected:
-    static int MsToUSecs(int aValueMs);
+    static int MsToUSecs(int aValueMs) { return aValueMs * 1000; }
     void Initialize();
     void Create();
     void SetOptions() const;

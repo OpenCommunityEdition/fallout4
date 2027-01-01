@@ -22,7 +22,7 @@ public:
     virtual float GetFrameRate() const;
     virtual Scaleform::Render::Rect<float> GetFrameRect() const;
     virtual unsigned int GetLoadingFrame() const { return LoadingFrame; }
-    virtual unsigned int GetSWFFlags() const;
+    virtual unsigned int GetSWFFlags() const { return pMovieDef->GetSWFFlags(); }
     virtual unsigned int GetTagCount() const { return 0; }
     virtual unsigned long GetFileBytes() const;
     virtual const char * GetFileURL() const;
@@ -33,7 +33,7 @@ public:
     void Read(Scaleform::GFx::LoadProcess *, Scaleform::GFx::ResourceId);
     virtual bool DefPointTestLocal(const Scaleform::Render::Point<float> &, bool, const Scaleform::GFx::DisplayObjectBase *) const;
     virtual unsigned int GetFrameCount() const { return FrameCount; }
-    virtual unsigned int GetVersion() const;
+    virtual unsigned int GetVersion() const { return pMovieDef->GetVersion(); }
     virtual bool GetLabeledFrame(const char * pstr, unsigned int * pint, bool value) const {
         return Scaleform::GFx::MovieDataDef::TranslateFrameString(NamedFrames, pstr, pint, value);
     }

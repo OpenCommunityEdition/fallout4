@@ -14,7 +14,7 @@ template <class T> class BSTEventSource;
 
 class BGSPlayerMusicChanger : public BSTEventSink<BGSActorCellEvent>, public BSTEventSink<BGSActorDeathEvent>, public BSTSingletonImplicit<BGSPlayerMusicChanger> {
 public:
-    BGSPlayerMusicChanger();
+    BGSPlayerMusicChanger() : pPlayer(0), pLastCellMusic(0) {}
     virtual BSEventNotifyControl ProcessEvent(const BGSActorDeathEvent &, BSTEventSource<BGSActorDeathEvent> *);
     virtual BSEventNotifyControl ProcessEvent(const BGSActorCellEvent &, BSTEventSource<BGSActorCellEvent> *);
     void SetPlayer(PlayerCharacter * apPlayer);

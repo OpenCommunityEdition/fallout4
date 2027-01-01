@@ -13,7 +13,7 @@ class NiUpdateData;
 
 class BSEffectShaderPropertyColorController : public NiPoint3InterpController {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess & kCloning);
     void CopyMembers(BSEffectShaderPropertyColorController * pkDest, NiCloningProcess & kCloning);
     virtual void LoadBinary(NiStream & kStream);
@@ -24,8 +24,8 @@ public:
     static NiObject * CreateObject();
     BSEffectShaderPropertyColorController();
     virtual void Update(NiUpdateData & UpdateData);
-    unsigned int QType() const;
-    void SetType(unsigned int auiType);
+    unsigned int QType() const { return uiType; }
+    void SetType(unsigned int auiType) { uiType = auiType; }
     static void InitSDM();
     virtual const char * GetCtlrID();
 protected:

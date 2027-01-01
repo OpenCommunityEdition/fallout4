@@ -44,7 +44,7 @@ public:
     unsigned int GetWidth() const;
     unsigned int GetHeight() const;
     const char * GetFileURL() const;
-    virtual Scaleform::GFx::ResourceKey GetKey();
+    virtual Scaleform::GFx::ResourceKey GetKey() { return Scaleform::GFx::ResourceKey(Key); }
     virtual unsigned int GetResourceTypeCode() const;
     static Scaleform::GFx::ResourceKey CreateImageFileKey(Scaleform::GFx::ImageFileInfo *, Scaleform::GFx::FileOpener *, Scaleform::GFx::ImageCreator *, Scaleform::MemoryHeap *);
 protected:

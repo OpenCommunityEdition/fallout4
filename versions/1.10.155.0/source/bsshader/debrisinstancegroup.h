@@ -36,7 +36,7 @@ private:
 public:
     BSShaderProperty::RenderPassArray * GetRenderPasses(unsigned int auiRenderMode, BSShaderAccumulator * apAccumulator);
     BSShaderProperty::RenderPassArray * GetRenderPasses_ShadowMapOrMask(unsigned int auiRenderMode, BSShaderAccumulator * apAccumulator);
-    bool QEmpty() const;
+    bool QEmpty() const { return m_instanceNodes.QSize() == 0; }
     static const NiRTTI ms_RTTI;
 private:
     NiPointer<NVFlex::DebrisInstanceData> m_visibleInstances;  // 0x180
@@ -55,7 +55,7 @@ public:
     void Render(BSShaderAccumulator * apAccumulator, unsigned int aeAccumHint);
     BSRenderPass * QRenderPass();
     const BSRenderPass * QRenderPass() const;
-    void SetVisibleInstances(NVFlex::DebrisInstanceData * instances);
+    void SetVisibleInstances(NVFlex::DebrisInstanceData * instances) { m_visibleInstances = instances; }
     NVFlex::DebrisInstanceData * QVisibleInstances();
 private:
     BSRenderPass * m_renderPass;  // 0x10

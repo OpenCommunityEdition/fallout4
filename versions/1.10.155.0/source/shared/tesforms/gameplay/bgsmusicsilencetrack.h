@@ -6,7 +6,7 @@ class TESFile;
 class BGSMusicSilenceTrack : public BGSMusicTrack {
 public:
     static unsigned int GetTrackTypeS();
-    BGSMusicSilenceTrack();
+    BGSMusicSilenceTrack() : fDuration(0.0f), uiPlayTime(0), uiPauseTime(0) {}
     virtual void Load(TESFile *apFile);
 private:
     virtual void DoUpdate();

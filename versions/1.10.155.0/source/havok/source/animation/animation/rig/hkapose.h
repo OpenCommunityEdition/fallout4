@@ -58,7 +58,7 @@ public:
     hkaPose & operator=(const hkaPose &);
 private:
     void init(hkaPose::PoseSpace, const hkaSkeleton *, const hkArrayBase<hkQsTransformf> &);
-    int isFlagOn(int boneIdx, unsigned int enumToCheck) const;
+    int isFlagOn(int boneIdx, unsigned int enumToCheck) const { return m_boneFlags.begin()[boneIdx] & enumToCheck; }
     void setFlag(int, unsigned int) const;
     void clearFlag(int, unsigned int) const;
     int isFlagOnExplicit(unsigned int, unsigned int) const;

@@ -82,7 +82,7 @@ public:
     unsigned int GetLayerGroup(COL_LAYER aeLayer) const { return uiLayerGroupA[aeLayer]; }
     bool IsCollisionEnabled(CFilter aInfoA, CFilter aInfoB) const;
     void GetDebugColor(CFilter aiFilter, NiColor &arColor) const;
-    unsigned __int64 GetCollisionFlags(COL_LAYER aeLayer) const;
+    unsigned __int64 GetCollisionFlags(COL_LAYER aeLayer) const { return iLayerFlagA[aeLayer]; }
     bool QIsTriggerVolume(COL_LAYER aeLayer) const { return (ulTriggerVolume & (1ULL << aeLayer)) != 0; }
     bool QIsSensor(COL_LAYER) const;
     const char *GetLayerName(COL_LAYER aeLayer) const;
@@ -102,7 +102,7 @@ protected:
     void SetPartCollision(BIPED_PART aeA, BIPED_PART aeB, bool abSet);
     void SetLayerCollision(COL_LAYER aeA, COL_LAYER aeB, bool abSet);
     void SetMultiLayerCollision(COL_LAYER aeA, unsigned __int64 auiLayerBits);
-    void SetLayerGroup(COL_LAYER aeLayer, unsigned int aiGroup);
+    void SetLayerGroup(COL_LAYER aeLayer, unsigned int aiGroup) { uiLayerGroupA[aeLayer] = aiGroup; }
     static const unsigned int uiMaxNumLayersS;
     unsigned int uiNextGroup;
     unsigned int uiPartFlagA[32];

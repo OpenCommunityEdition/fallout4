@@ -21,7 +21,7 @@ public:
     virtual bool IsEqual(NiObject *apObject);
     static NiObject *CreateObject();
     BSDamageStage(NiNode *);
-    BSDamageStage();
+    BSDamageStage() {}
     virtual void UpdateDownwardPass(NiUpdateData &UpdateData, unsigned int uFlags);
     virtual void UpdateSelectedDownwardPass(NiUpdateData &UpdateData, unsigned int uFlags);
     virtual void UpdateRigidDownwardPass(NiUpdateData &UpdateData, unsigned int uFlags);

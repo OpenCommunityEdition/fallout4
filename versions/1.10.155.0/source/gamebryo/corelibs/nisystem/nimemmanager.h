@@ -20,7 +20,7 @@ public:
     static const char *NiMemEventTypeToString(NiMemEventType);
 protected:
     NiMemManager(const NiMemManager &);
-    NiMemManager();
+    NiMemManager() : m_pkAllocator(0) {}
     static NiMemManager *ms_pkMemManager;
     NiAllocator *m_pkAllocator;
 };

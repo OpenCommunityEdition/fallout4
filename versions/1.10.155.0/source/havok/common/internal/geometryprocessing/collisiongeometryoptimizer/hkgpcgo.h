@@ -79,5 +79,5 @@ struct hkgpCgo {
     static void optimize(const Config &, hkGeometry &, IProgress *, hkArray<ClusterData, hkContainerHeapAllocator> *);
 protected:
     hkgpCgo(const hkgpCgo &);
-    hkgpCgo();
+    hkgpCgo() {}
 };

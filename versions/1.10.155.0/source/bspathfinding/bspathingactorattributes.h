@@ -89,3 +89,14 @@ private:
     unsigned int uiData;  // 0x18
     unsigned char ucTraversalFlags;  // 0x1c
 };
+
+// Whether an actor can go on a triangle with these flags: large creatures, water and ground for those that float are special.
+inline bool TraversalFlagsAreCompatible(unsigned char aucActorTraversalFlags, unsigned char aucNavmeshTraversalFlags) {
+    bool bActorCanSwim = (aucActorTraversalFlags & BSPathingActorAttributes::CAN_SWIM) != 0;
+    bool bActorCanTraverseNoLargeCreature = (aucActorTraversalFlags & BSPathingActorAttributes::IS_LARGE) == 0;
+    bool bActorCanTraverseFloat = (aucActorTraversalFlags & BSPathingActorAttributes::CAN_FLOAT) != 0;
+    bool bNavmeshIsNoLargeCreature = (aucNavmeshTraversalFlags & 1) != 0;
+    bool bNavmeshIsWater = (aucNavmeshTraversalFlags & 4) != 0;
+    return (!(aucNavmeshTraversalFlags & 16) || bActorCanTraverseFloat) && (!bNavmeshIsNoLargeCreature || bActorCanTraverseNoLargeCreature) &&
+           (!bNavmeshIsWater || bActorCanSwim || bActorCanTraverseFloat);
+}

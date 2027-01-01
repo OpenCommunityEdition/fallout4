@@ -84,12 +84,12 @@ public:
         ~RenderPassArray();
         void Clear();
         void ClearAfter(BSRenderPass * apStart);
-        bool IsEmpty() const;
+        bool IsEmpty() const { return !pPassList; }
         void AddHead(BSRenderPass * apPass);
         BSRenderPass * Add(BSShader * apShader, BSShaderProperty * apShaderProperty, BSGeometry * apGeometry, unsigned int auiPassEnum, unsigned char aucNumLights, BSLight * apSceneLight, BSLight * apSceneLight1, BSLight * apSceneLight2, BSLight * apSceneLight3);
         BSRenderPass * Replace(BSRenderPass * apPass, BSShader * apShader, BSShaderProperty * apShaderProperty, BSGeometry * apGeometry, unsigned int auiPassEnum);
         BSRenderPass * MoveHeadToOtherArray(BSShaderProperty::RenderPassArray * apOtherArray);
-        BSRenderPass * QHead() const;
+        BSRenderPass * QHead() const { return pPassList; }
         unsigned int CountSize() const;
     private:
         BSRenderPass * pPassList;  // 0x0
@@ -216,11 +216,11 @@ public:
     float GetFadeAlpha() const;
     float GetMeshLODFadeAlpha() const;
     void SetFadeNode(BSFadeNode * apFadeNode) { pFadeNode = apFadeNode; }
-    const BSFadeNode * QFadeNode() const;
+    const BSFadeNode * QFadeNode() const { return pFadeNode; }
     BSFadeNode * GetFadeNode() const;
     float GetFadeNodeLODLevel() const;
     void SetLODFade(float afLODFade) { fLODFade = afLODFade; }
-    const BSEffectShaderData * QEffectShaderData() const;
+    const BSEffectShaderData * QEffectShaderData() const { return pEffectData; }
     void SetEffectShaderData(BSEffectShaderData * apData);
     BSShaderPropertyLightData * QLightData();
     const BSShaderPropertyLightData * QLightData() const;
@@ -230,7 +230,7 @@ public:
     bool MakeUnique();
     void SetMaterial(BSShaderMaterial * apMaterial, bool abUnique);
     void SetPreRegisteredMaterial(BSShaderMaterial * apMaterial);
-    const BSShaderMaterial * QMaterial() const;
+    const BSShaderMaterial * QMaterial() const { return pMaterial; }
     BSShaderMaterial * GetWritableMaterial() { return pMaterial; }
     const NiPoint2 & QTexCoordOffset() const;
     void SetTexCoordOffset(const NiPoint2 & aOffset);
@@ -246,7 +246,9 @@ public:
     void SetMotionBlurred(bool abIsMotionBlurred);
     bool QCanBeAffectedByLight(BSLight * apLight) const;
 protected:
-    static int MakePassState(unsigned int auiShadowAccumFlags, unsigned int auiRenderMode);
+    static int MakePassState(unsigned int auiShadowAccumFlags, unsigned int auiRenderMode) {
+        return auiRenderMode << 8 | auiShadowAccumFlags;
+    }
     static bool ProcessFadingLODFeature(float afCurrentLod, float afPreviousLOD, float afFadeStart, float afFadeEnd, float & afFadeAmount, int & aiLastRenderPassState);
     static bool ProcessFadingLODFeature(float afCurrentLod, float afFadeStart, float afFadeEnd, float & afFadeAmount);
     static bool ProcessLODFeature(float afCurrentLod, float afPreviousLOD, float afEnd, int & aiLastRenderPassState);

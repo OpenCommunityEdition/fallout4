@@ -1,4 +1,5 @@
 #pragma once
+#include "game/ai/combat/combatarea.h"
 #include "game/ai/combat/combatbehaviortree.h"
 #include "game/ai/combat/combatpathingpolicy.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
@@ -30,7 +31,10 @@ public:
     bool IsGoal(const CombatNavmeshSearchNode & arNode);
     bool GetGoalLocation(NiPoint3 & arLocation);
     void Setup(CombatNavmeshSearch * apSearch);
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = GenerateClassType("CombatPathingGoalPolicyReturnToCombatArea");
+        return uiclassType;
+    }
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
 protected:
@@ -46,10 +50,13 @@ public:
 
 class CombatPathingGoalPolicyFindValidLocation : public CombatPathingGoalPolicy {
 public:
-    CombatPathingGoalPolicyFindValidLocation(unsigned char aucTraversalFlags);
+    CombatPathingGoalPolicyFindValidLocation(unsigned char aucTraversalFlags = 0) : ucTraversalFlags(aucTraversalFlags) {}
     bool IsGoal(const CombatNavmeshSearchNode & arNode);
     bool GetGoalLocation(NiPoint3 & arLocation) const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = GenerateClassType("CombatPathingGoalPolicyFindValidLocation");
+        return uiclassType;
+    }
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
 protected:

@@ -26,8 +26,22 @@ struct RiffMetaData {
 private:
     RiffMetaData(const RiffFile::RiffMetaData & arFormatData);
 public:
-    RiffMetaData(RiffFile::XAudio2CompatibleFormat & arFormatData);
-    void SetValid(bool abValid);
+    RiffMetaData(RiffFile::XAudio2CompatibleFormat & arFormatData) :
+        rFormatData(arFormatData),
+        uiDataIndex(0),
+        uiDataSize(0),
+        uiDPDSIndex(0),
+        uiDPDSPackets(0),
+        uiPCMLoopBegin(0),
+        uiPCMLoopEnd(0),
+        uiFlags(0) {
+    }
+    void SetValid(bool abValid) {
+        if (abValid)
+            uiFlags |= RF_VALID;
+        else
+            uiFlags &= ~RF_VALID;
+    }
     bool QValid() const { return uiFlags & 1; }
     void SetBaseRiffRead() { uiFlags |= 2; }
     bool QBaseRiffRead() const { return (uiFlags >> 1) & 1; }

@@ -31,22 +31,22 @@ public:
         void updateOriginalBoundState(const Scaleform::Render::Rect<float> &);
         virtual void ReleaseNodes() const;
         void SetVisible(bool);
-        bool IsVisible() const;
+        bool IsVisible() const { return (Flags & ET_Root) != 0; }
         bool IsMaskNode() const;
         bool HasMask() const;
         bool HasFilter() const;
         bool HasProjectionMatrix3D() const;
         bool HasViewMatrix3D() const;
         bool Is3D() const;
-        void Clear3D();
-        unsigned int GetFlags() const;
-        Scaleform::Render::EdgeAAMode GetEdgeAAMode() const;
+        void Clear3D() { Flags &= ~0x200; }
+        unsigned int GetFlags() const { return Flags; }
+        Scaleform::Render::EdgeAAMode GetEdgeAAMode() const { return static_cast<Scaleform::Render::EdgeAAMode>(Flags & 0xC); }
         void SetEdgeAAMode(Scaleform::Render::EdgeAAMode);
         Scaleform::Render::TreeNode * GetMaskOwner() const;
         Scaleform::Render::Matrix2x4<float> & M2D();
         const Scaleform::Render::Matrix2x4<float> & M2D() const;
         Scaleform::Render::Matrix3x4<float> & M3D();
-        const Scaleform::Render::Matrix3x4<float> & M3D() const;
+        const Scaleform::Render::Matrix3x4<float> & M3D() const { return M34; }
         void SetMatrix(const Scaleform::Render::Matrix2x4<float> &);
         void SetMatrix3D(const Scaleform::Render::Matrix3x4<float> &);
     private:
@@ -101,7 +101,7 @@ public:
     bool HasProjectionMatrix3D() const;
     bool HasViewMatrix3D() const;
     bool IsPartOfMask();
-    Scaleform::Render::TreeNode * GetParent() const;
+    Scaleform::Render::TreeNode * GetParent() const { return static_cast<Scaleform::Render::TreeNode *>(pParent); }
     const Scaleform::Render::Rect<float> & GetAproxLocalBounds() const;
     const Scaleform::Render::Rect<float> & GetAproxParentBounds() const;
     void SetRendererString(const char *);
@@ -142,7 +142,10 @@ public:
     unsigned __int64 calcRemoveCapacity(unsigned __int64, unsigned __int64);
     Scaleform::Render::TreeNodeArray::ArrayData * allocByCapacity(unsigned __int64, unsigned __int64);
     TreeNodeArray(const Scaleform::Render::TreeNodeArray &);
-    TreeNodeArray();
+    TreeNodeArray() {
+        pNodes[1] = 0;
+        pNodes[0] = 0;
+    }
     ~TreeNodeArray();
     void operator=(const Scaleform::Render::TreeNodeArray &);
     unsigned __int64 GetSize() const;
@@ -191,7 +194,7 @@ public:
     public:
         NodeData();
         Scaleform::Render::Color GetBackgroundColor() const;
-        bool HasViewport() const;
+        bool HasViewport() const { return VP.BufferWidth != 0 && VP.BufferHeight != 0; }
         Scaleform::Render::Viewport VP;  // 0xa0
         Scaleform::Render::Color BGColor;  // 0xcc
     };

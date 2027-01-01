@@ -26,7 +26,7 @@ public:
     virtual ~DebrisInstanceNode();
     static NiPointer<NVFlex::DebrisInstanceNode> Interpose(BSGeometry * geom);
     unsigned __int64 QKey() const { return m_key; }
-    BSGeometry * QGeom() const;
+    BSGeometry * QGeom() const { return m_geom; }
     const NVFlex::DebrisData & QData() const { return m_data; }
     virtual void UpdateDownwardPass(NiUpdateData & data, unsigned int flags);
     virtual void UpdateSelectedDownwardPass(NiUpdateData & data, unsigned int flags);

@@ -1,14 +1,18 @@
 #pragma once
 #include "bssystem/bstsmartpointer.h"
 
-template <class T, class U> class IHandlerFunctor;
-
+// Does something to an object when an event comes. Derived classes say what, in executeHandler.
 template <class T, class U>
 class IHandlerFunctor : public BSIntrusiveRefCounted {
-    // TODO ~IHandlerFunctor: DEPENDENT ~IHandlerFunctor()
-    // TODO executeHandler: DEPENDENT executeHandler(T &, const U &)
-    // TODO IHandlerFunctor: DEPENDENT IHandlerFunctor(const IHandlerFunctor<T, U> &)
-    // TODO IHandlerFunctor: DEPENDENT IHandlerFunctor()
-    // TODO operator(): DEPENDENT operator()(T &, const U &)
-    IHandlerFunctor<T, U> & operator=(IHandlerFunctor<T, U> &);
+public:
+    IHandlerFunctor() {}
+    virtual ~IHandlerFunctor() {}
+
+    bool operator()(T &arObject, const U &arEvent) { return executeHandler(arObject, arEvent); }
+
+private:
+    IHandlerFunctor(const IHandlerFunctor<T, U> &);
+    IHandlerFunctor<T, U> &operator=(IHandlerFunctor<T, U> &);
+
+    virtual bool executeHandler(T &arObject, const U &arEvent) = 0;
 };

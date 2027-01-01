@@ -24,8 +24,13 @@ public:
             FORCE_PRELOAD = 64,
         };
         typedef unsigned char OptionsList;
-        bool hasOptions(unsigned char aOption) const;
-        void toggleOptions(unsigned char aOptions, bool aEnable);
+        bool hasOptions(unsigned char aOption) const { return (Options & aOption) != 0; }
+        void toggleOptions(unsigned char aOptions, bool aEnable) {
+            if (aEnable)
+                Options |= aOptions;
+            else
+                Options &= ~aOptions;
+        }
         static Movie::PlaybackSettings Create(const char * apFilename, unsigned char aOptions, const char * apSuffix, unsigned int aPreferredAudioTrack);
         unsigned int PreferredAudioTrack;  // 0x0
         const char * pFilename;  // 0x8

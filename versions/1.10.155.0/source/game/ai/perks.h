@@ -11,15 +11,15 @@ struct ReferenceCountedPerk;
 template <class T, class U> class BSTArray;
 
 struct ReferenceCountedPerk {
-    ReferenceCountedPerk(BGSPerk * apPerk);
-    ReferenceCountedPerk();
+    ReferenceCountedPerk(BGSPerk * apPerk) : pPerk(apPerk), uiCount(1) {}
+    ReferenceCountedPerk() : pPerk(0), uiCount(0) {}
     BGSPerk * pPerk;  // 0x0
     unsigned int uiCount;  // 0x8
 };
 
 class Perks {
 public:
-    Perks();
+    Perks() : pPerkRankA(0), pPermanentPerksA(0), pTemporaryPerksA(0) {}
     ~Perks();
     void AddPerk(Actor & arOwner, BGSPerk * apPerk, unsigned char acRank);
     void RemovePerk(Actor & arOwner, BGSPerk * apPerk);

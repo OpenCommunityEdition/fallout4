@@ -47,7 +47,7 @@ struct BGSFootstepEvent : public BGSActorEvent {
 };
 
 struct BGSCombatImpactEvent {
-    BGSCombatImpactEvent(const HitData & arHitDescription);
+    BGSCombatImpactEvent(const HitData & arHitDescription) : rHitDescription(arHitDescription) {}
 private:
     const BGSCombatImpactEvent & operator=(const BGSCombatImpactEvent &);
 public:

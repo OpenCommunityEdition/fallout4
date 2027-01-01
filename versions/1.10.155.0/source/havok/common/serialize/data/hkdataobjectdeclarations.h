@@ -7,7 +7,7 @@ struct hkDataObject_Handle;
 
 struct hkDataClass_MemberInfo {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkDataClass_MemberInfo);
-    hkDataClass_MemberInfo();
+    hkDataClass_MemberInfo() : m_name(0), m_owner(0), m_type(0), m_valuePtr(0) {}
     const char *m_name;
     const hkDataClassImpl *m_owner;
     hkTypeManager::Type *m_type;
@@ -16,8 +16,8 @@ struct hkDataClass_MemberInfo {
 
 struct hkDataObject_Handle {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkDataObject_Handle);
-    unsigned int operator==(const hkDataObject_Handle &) const;
-    unsigned int operator!=(const hkDataObject_Handle &) const;
+    unsigned int operator==(const hkDataObject_Handle &h) const { return p0 == h.p0 && p1 == h.p1; }
+    unsigned int operator!=(const hkDataObject_Handle &h) const { return p0 != h.p0 || p1 != h.p1; }
     void *p0;
     void *p1;
 };

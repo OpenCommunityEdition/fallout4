@@ -12,7 +12,7 @@ public:
     virtual void ClearDataComponent();
     virtual void InitComponent(TESForm *apForm);
     virtual void CopyComponent(BaseFormComponent *apCopyFC);
-    const BGSInstanceNamingRules *QInstanceNamingRules() const;
+    const BGSInstanceNamingRules *QInstanceNamingRules() const { return pInstanceNamingRules; }
     static const unsigned int uiComponentType = 'RNIC';
 protected:
     BGSInstanceNamingRules *pInstanceNamingRules;

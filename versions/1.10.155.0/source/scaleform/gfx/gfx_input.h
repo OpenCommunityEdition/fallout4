@@ -59,10 +59,10 @@ public:
         QE_Status,
     };
     struct MouseEntry {
-        Scaleform::Render::Point<float> GetPosition() const;
+        Scaleform::Render::Point<float> GetPosition() const { return Scaleform::Render::Point<float>(PosX, PosY); }
         unsigned int GetMouseIndex() const;
         bool IsButtonsStateChanged() const { return ButtonsState != 0; }
-        bool IsAnyButtonPressed() const;
+        bool IsAnyButtonPressed() const { return (Flags & 0xC0) == 0 && ButtonsState != 0; }
         bool IsAnyButtonReleased() const;
         bool IsMoved() const;
         bool IsLeftButton() const { return ButtonsState & 1; }
@@ -160,22 +160,22 @@ public:
     bool IsAccelerometerEntry() const { return t == QE_Accelerometer; }
     bool IsGeolocationEntry() const { return t == QE_Geolocation; }
     bool IsStatusEntry() const { return t == QE_Status; }
-    const Scaleform::GFx::InputEventsQueueEntry::MouseEntry & GetMouseEntry() const;
-    Scaleform::GFx::InputEventsQueueEntry::MouseEntry & GetMouseEntry();
-    const Scaleform::GFx::InputEventsQueueEntry::KeyEntry & GetKeyEntry() const;
-    Scaleform::GFx::InputEventsQueueEntry::KeyEntry & GetKeyEntry();
+    const Scaleform::GFx::InputEventsQueueEntry::MouseEntry & GetMouseEntry() const { return u.mouseEntry; }
+    Scaleform::GFx::InputEventsQueueEntry::MouseEntry & GetMouseEntry() { return u.mouseEntry; }
+    const Scaleform::GFx::InputEventsQueueEntry::KeyEntry & GetKeyEntry() const { return u.keyEntry; }
+    Scaleform::GFx::InputEventsQueueEntry::KeyEntry & GetKeyEntry() { return u.keyEntry; }
     const Scaleform::GFx::InputEventsQueueEntry::TouchEntry & GetTouchEntry() const;
     Scaleform::GFx::InputEventsQueueEntry::TouchEntry & GetTouchEntry();
     const Scaleform::GFx::InputEventsQueueEntry::GestureEntry & GetGestureEntry() const;
     Scaleform::GFx::InputEventsQueueEntry::GestureEntry & GetGestureEntry();
-    const Scaleform::GFx::InputEventsQueueEntry::GamePadAnalogEntry & GetGamePadAnalogEntry() const;
-    Scaleform::GFx::InputEventsQueueEntry::GamePadAnalogEntry & GetGamePadAnalogEntry();
-    const Scaleform::GFx::InputEventsQueueEntry::AccelerometerEntry & GetAccelerometerEntry() const;
-    Scaleform::GFx::InputEventsQueueEntry::AccelerometerEntry & GetAccelerometerEntry();
-    const Scaleform::GFx::InputEventsQueueEntry::GeolocationEntry & GetGeolocationEntry() const;
-    Scaleform::GFx::InputEventsQueueEntry::GeolocationEntry & GetGeolocationEntry();
-    const Scaleform::GFx::InputEventsQueueEntry::StatusEntry & GetStatusEntry() const;
-    Scaleform::GFx::InputEventsQueueEntry::StatusEntry & GetStatusEntry();
+    const Scaleform::GFx::InputEventsQueueEntry::GamePadAnalogEntry & GetGamePadAnalogEntry() const { return u.gamepadAnalogEntry; }
+    Scaleform::GFx::InputEventsQueueEntry::GamePadAnalogEntry & GetGamePadAnalogEntry() { return u.gamepadAnalogEntry; }
+    const Scaleform::GFx::InputEventsQueueEntry::AccelerometerEntry & GetAccelerometerEntry() const { return u.accelerometerEntry; }
+    Scaleform::GFx::InputEventsQueueEntry::AccelerometerEntry & GetAccelerometerEntry() { return u.accelerometerEntry; }
+    const Scaleform::GFx::InputEventsQueueEntry::GeolocationEntry & GetGeolocationEntry() const { return u.geolocationEntry; }
+    Scaleform::GFx::InputEventsQueueEntry::GeolocationEntry & GetGeolocationEntry() { return u.geolocationEntry; }
+    const Scaleform::GFx::InputEventsQueueEntry::StatusEntry & GetStatusEntry() const { return u.statusEntry; }
+    Scaleform::GFx::InputEventsQueueEntry::StatusEntry & GetStatusEntry() { return u.statusEntry; }
     Scaleform::GFx::InputEventsQueueEntry::QueueEntryType t;  // 0x0
     Scaleform::GFx::InputEventsQueueEntry::Entry u;  // 0x8
 };
@@ -191,7 +191,7 @@ protected:
     bool IsAnyMouseMoved() const;
 public:
     InputEventsQueue();
-    bool IsQueueEmpty() const;
+    bool IsQueueEmpty() const { return UsedEntries == 0 && LastMousePosMask == 0; }
     const Scaleform::GFx::InputEventsQueueEntry * GetEntry();
     void ResetQueue();
     void AddMouseMove(unsigned int, const Scaleform::Render::Point<float> &);
@@ -234,7 +234,7 @@ public:
     MouseState();
     void ResetState();
     void UpdateState(const Scaleform::GFx::InputEventsQueueEntry &);
-    bool IsMouseMoved() const;
+    bool IsMouseMoved() const { return MouseMoved; }
     void SetCursorType(unsigned int);
     unsigned int GetCursorType() const { return CursorType; }
     void PresetCursorType(unsigned int value) {
@@ -242,7 +242,7 @@ public:
         CursorType = value;
     }
     unsigned int GetPresetCursorType() const { return mPresetCursorType; }
-    Scaleform::Render::Point<float> GetLastPosition() const;
+    Scaleform::Render::Point<float> GetLastPosition() const { return LastPosition; }
     unsigned int GetButtonsState() const { return CurButtonsState; }
     unsigned int GetPrevButtonsState() const { return PrevButtonsState; }
     Scaleform::Ptr<Scaleform::GFx::InteractiveObject> GetActiveEntity() const;
@@ -253,10 +253,13 @@ public:
     void SetMouseButtonDownEntity(unsigned int, Scaleform::GFx::InteractiveObject *);
     bool IsTopmostEntityChanged() const;
     void SetMouseInsideEntityLast(bool);
-    bool IsMouseInsideEntityLast() const;
-    bool IsActivated() const;
+    bool IsMouseInsideEntityLast() const { return MouseInsideEntityLast; }
+    bool IsActivated() const { return Activated; }
     void ResetPrevButtonsState() { PrevButtonsState = CurButtonsState; }
-    void ResetMouseMovedState();
+    void ResetMouseMovedState() {
+        MouseMoved = false;
+        WheelDelta = 0;
+    }
     int GetWheelDelta() const { return WheelDelta; }
 protected:
     Scaleform::WeakPtr<Scaleform::GFx::InteractiveObject> TopmostEntity;  // 0x0

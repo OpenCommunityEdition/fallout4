@@ -7,6 +7,7 @@
 #include "game/ai/combat/combataimcontroller.h"
 #include "game/ai/combat/combatbehaviorcontext.h"
 #include "game/ai/combat/combatbehaviorflowcontrol.h"
+#include "game/ai/combat/combatevents.h"
 #include "game/ai/combat/combatobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
@@ -160,7 +161,10 @@ public:
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatMeleeDebugData");
+        return uiclassType;
+    }
 protected:
     NiPoint3 AttackerLocation;  // 0x10
     NiPoint3 AttackerRotation;  // 0x1c

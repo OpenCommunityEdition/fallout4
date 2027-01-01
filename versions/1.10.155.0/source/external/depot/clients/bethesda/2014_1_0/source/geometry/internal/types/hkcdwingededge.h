@@ -79,8 +79,8 @@ public:
     Triangle * findTriangleNearestOrigin(Triangle * triangleOnNearestPlane);
     WingedEdgeStatus findVisibilityBoundaryEdges(Triangle * initialTriangle, const hkVector4f & pointOfView, hkPadSpu<int> & chainLength, hkPadSpu<Edge *> & edgeChain);
     WingedEdgeStatus patchInBoundaryToPointOfViewExpansion(int chainLength, Edge * edgeChain, Vertex * pointOfView);
-    hkBool hasFreeVertex();
-    int numFreeTriangles();
+    hkBool hasFreeVertex() { return hkBool(m_numVertices.val() < 55); }
+    int numFreeTriangles() { return m_numFreeTriangle.val() - m_numTriangles.val() + 100; }
     void draw(unsigned int);
     Vertex * allocateVertex();
     static void find2ClosestMultiTriangles(hkcdWingedEdge & we0, hkcdWingedEdge & we1, hkVector4f & directionOut, Triangle *& nearestTriangle0, Triangle *& nearestTriangle1);
@@ -90,7 +90,7 @@ protected:
     WingedEdgeStatus initializePolytopeExpansion(Triangle ** newTriangles, int numTriangles, Edge * edgeChain, Vertex *& v);
     void resetTriangleAndVertexStates();
     void addTetrahedron();
-    void validate();
+    void validate() {}
 public:
     hkPadSpu<float> m_toleranceBorder;  // 0x0
     hkPadSpu<float> m_previousMinimumDistance;  // 0x4

@@ -25,7 +25,7 @@ public:
     virtual void getConsumableCommands(unsigned char *&, int &);
     virtual void consumeCommand(unsigned char);
     virtual int getProcessTag() { return m_tag; }
-    static const char *getName();
+    static const char *getName() { return "ObjectInspection"; }
     virtual void step(float);
     virtual void init();
     int writeObject(const void *, const hkClass &, hkBool, hkPointerMap<const void *, const hkClass *, hkContainerHeapAllocator> &);

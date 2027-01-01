@@ -1,9 +1,10 @@
 #pragma once
+#include "havok/common/base/container/blockstream/hkblockstreambasestream.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
 
 class hkThreadLocalBlockStreamAllocator;
-namespace hkBlockStreamBase { class Range; class Stream; struct Block; }
+namespace hkBlockStreamBase { class Range; }
 
 namespace hkBlockStreamBase {
 
@@ -17,8 +18,14 @@ public:
     void setToStartOfStream(const hkBlockStreamBase::Stream *);
     void setToRange(const hkBlockStreamBase::Range *);
     int getBlockBytesLeft() const;
-    void initSpu(int dmaGroup, int numActiveBlocks, const char *what);
-    void exitSpu();
+    void initSpu(int dmaGroup, int numActiveBlocks, const char *what) {}
+    void exitSpu() {}
+
+    template <class T>
+    const T *spuToPpu(const T *pointerInReader) const {
+        return pointerInReader;
+    }
+
 protected:
     const void *advanceAndAccessNext(int thisElemSize);
     const void *access();
@@ -36,7 +43,7 @@ public:
     ~Writer();
     void setToStartOfStream(hkThreadLocalBlockStreamAllocator *, hkBlockStreamBase::Stream *);
     void setToEndOfStream(hkThreadLocalBlockStreamAllocator *, hkBlockStreamBase::Stream *);
-    void advance(int);
+    void advance(int numBytes);
     int getBlockBytesLeft() const;
     void batchReserveAndAdvance(int, int);
     void finalize();
@@ -45,11 +52,12 @@ public:
 protected:
     void setCurrentBlockFull();
 public:
-    void *reserveBytes(int);
+    void *reserveBytes(int numBytes);
 protected:
+    friend class Range;
     void *allocateAndAccessNewBlock();
-    void *advanceAndReserveNext(int, int);
-    void finalizeLastBlock(hkBlockStreamBase::Block *, hkBlockStreamBase::Block *, int, int);
+    void *advanceAndReserveNext(int thisElemSize, int maxBytesNext);
+    void finalizeLastBlock(hkBlockStreamBase::Block *__restrict currentBlock, hkBlockStreamBase::Block *__restrict nextBlock, int numElems, int bytesUsed);
 public:
     hkBlockStreamBase::Stream *m_blockStream;
 protected:
@@ -64,11 +72,11 @@ protected:
 class Consumer : public hkBlockStreamBase::Reader {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Consumer);
-    Consumer();
+    Consumer() {}
     void setToStartOfStream(hkThreadLocalBlockStreamAllocator *, hkBlockStreamBase::Stream *, hkBlockStreamBase::Stream *);
     void setToRange(hkThreadLocalBlockStreamAllocator *, hkBlockStreamBase::Stream *, hkBlockStreamBase::Stream *, const hkBlockStreamBase::Range *);
 protected:
-    const void *consumeAndAccessNext(int);
+    const void *consumeAndAccessNext(int thisElemSize);
     const void *freeAndAdvanceToNewBlock();
     hkBlockStreamBase::Block *getCurrentBlock();
     char *getCurrentByteLocation();
@@ -80,9 +88,18 @@ protected:
 class RandomAccessConsumer {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(RandomAccessConsumer);
-    RandomAccessConsumer(hkThreadLocalBlockStreamAllocator *, hkBlockStreamBase::Stream *);
-    ~RandomAccessConsumer();
-    void consume(hkBlockStreamBase::Block *, int);
+
+    RandomAccessConsumer(hkThreadLocalBlockStreamAllocator *allocator, hkBlockStreamBase::Stream *stream)
+        : m_blockStream(stream), m_allocator(allocator), m_currentBlock(0) {}
+
+    ~RandomAccessConsumer() {
+        if (m_currentBlock) {
+            consumeCurrentBlock();
+        }
+        m_currentBlock = 0;
+    }
+
+    void consume(hkBlockStreamBase::Block *block, int offset);
 protected:
     void consumeCurrentBlock();
     hkBlockStreamBase::Stream *m_blockStream;
@@ -95,7 +112,7 @@ protected:
 class Modifier : public hkBlockStreamBase::Reader {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Modifier);
-    Modifier();
+    Modifier() {}
     void setToStartOfStream(hkThreadLocalBlockStreamAllocator *, hkBlockStreamBase::Stream *, hkBlockStreamBase::Stream *);
     void setToRange(const hkBlockStreamBase::Range *range);
 protected:
@@ -109,3 +126,5 @@ protected:
 };
 
 }  // namespace hkBlockStreamBase
+
+#include "havok/common/base/container/blockstream/hkblockstreambaseiterators.inl"

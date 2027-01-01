@@ -165,7 +165,7 @@ public:
     void SetBoxNonShadow(bool);
     bool GetSpecular() const { return !((data.flags >> 15) & 1); }
     void SetSpecular(bool);
-    bool GetAttenuationOnly() const;
+    bool GetAttenuationOnly() const { return (data.flags & 0x10000) != 0; }
     void SetAttenuationOnly(bool);
     bool GetIgnoreRoughness() const { return (data.flags >> 18) & 1; }
     void SetIgnoreRoughness(bool);
@@ -193,7 +193,7 @@ public:
     void FixGravity(const NiPoint3 &);
     void Update(const NiPointer<NiLight> &arLightData, TESObjectREFR *apRequester, float afDeltaTime);
     void Update(const REFR_LIGHT &arLightData, TESObjectREFR *apRequester, float afDeltaTime);
-    const BSFixedString &QGoboTexture() const;
+    const BSFixedString &QGoboTexture() const { return kGoboTexture.GetTextureNameFS(); }
     virtual bool Activate(TESObjectREFR *apItemActivated, TESObjectREFR *apActionRef, TESBoundObject *apObjecttoGet, int aiCount);
     void InitializeGlowLight(Actor *);
     virtual NiAVObject *LoadGraphics(TESObjectREFR *apRef);

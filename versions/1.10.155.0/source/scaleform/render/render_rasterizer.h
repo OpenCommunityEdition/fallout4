@@ -31,7 +31,7 @@ public:
     void SetGamma1(float);
     float GetGamma1() const { return Gamma1; }
     void SetGamma2(float);
-    float GetGamma2() const;
+    float GetGamma2() const { return Gamma2; }
     virtual void Clear();
     void MoveTo(float, float);
     void LineTo(float, float);
@@ -53,7 +53,7 @@ public:
     int GetMinY() const { return MinY; }
     int GetMaxX() const { return MaxX; }
     int GetMaxY() const { return MaxY; }
-    unsigned __int64 GetNumScanlines() const;
+    unsigned __int64 GetNumScanlines() const { return SortedYs.GetSize(); }
     bool SortCells();
     void SweepScanline(unsigned int, unsigned char *, unsigned int, int) const;
     void SweepScanlineThreshold(unsigned int, unsigned char *, unsigned int, unsigned int) const;

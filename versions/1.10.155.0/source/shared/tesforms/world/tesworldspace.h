@@ -160,7 +160,7 @@ public:
     BGSEncounterZone *GetEncounterZone() const;
     void SetEncounterZone(BGSEncounterZone *apZone) { pEncounterZone = apZone; }
     const char *GetCanopyShadowTextureName();
-    const BSFixedString &GetWaterEnvMapName() const;
+    const BSFixedString &GetWaterEnvMapName() const { return WaterEnvMap.GetTextureNameFS(); }
     bool GetWaterHeight(const NiPoint3 &arPos, float &afHeight);
     void SetParentUseFlag(TESWorldSpace::PARENT_USE_FLAG aeFlag, bool abVal);
     bool GetParentUseFlag(TESWorldSpace::PARENT_USE_FLAG aeFlag) const;

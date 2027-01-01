@@ -12,7 +12,7 @@ template <int T, int U> class BSUntypedPointerHandle;
 class DialoguePackage : public TESPackage {
 public:
     DialoguePackage(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahAct, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahTarg, bool abCreated);
-    DialoguePackage();
+    DialoguePackage() : bActorHeadTrack(true), bCreatedPack(false), fEventWaitTimer(0.0f), fListenTimer(0.0f) {}
     virtual ~DialoguePackage();
     virtual void Copy(TESForm * apCopy);
     bool IsCreated();

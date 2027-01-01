@@ -37,14 +37,14 @@ public:
     int DebugPrintEvent(hkbInternal::lua_State *, int);
     void Pause();
     int Evaluate(const char *, int &, const int, int);
-    hkbInternal::lua_State * State() const;
+    hkbInternal::lua_State * State() const { return m_activeState; }
     hkbInternal::lua_State * MainState() const;
-    hkbInternal::hks::Debugger * GetParent();
+    hkbInternal::hks::Debugger * GetParent() { return m_owner; }
     void SaveStateForDebugging(hkbInternal::lua_State *, const hkbInternal::hksInstruction *);
     void RestoreStateAfterDebugging(hkbInternal::lua_State *);
 private:
     void SteppingCallHandler(hkbInternal::lua_State *);
-    void activeState(hkbInternal::lua_State *);
+    void activeState(hkbInternal::lua_State *value) { m_activeState = value; }
     void activePC(const hkbInternal::hksInstruction *);
     DebugInstance(hkbInternal::hks::Debugger *, hkbInternal::lua_State *);
     ~DebugInstance();
@@ -69,7 +69,7 @@ private:
 class DebugInstance_restorePC {
 public:
     DebugInstance_restorePC(hkbInternal::lua_State *);
-    ~DebugInstance_restorePC();
+    ~DebugInstance_restorePC() {}
     hkbInternal::lua_State * m_luaState;  // 0x0
     int m_callstackLevel;  // 0x8
     const hkbInternal::hksInstruction * m_savedPc;  // 0x10

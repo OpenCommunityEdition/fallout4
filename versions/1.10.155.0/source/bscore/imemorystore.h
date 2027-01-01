@@ -22,9 +22,16 @@ class IMemoryStore : public IMemoryStoreBase {
 public:
     IMemoryStore();
     virtual ~IMemoryStore();
-    void * AllocateAlign(IMemoryTracker * pTrack, bool bTrack, unsigned __int64 auiSize, unsigned int auiAlignment);
-    void * TryAllocate(IMemoryTracker * pTrack, bool bTrack, unsigned __int64 auiSize, unsigned int auiAlignment);
-    void DeallocateAlign(IMemoryTracker * pTrack, bool bTrack, void *& apFreeBlock);
+    void * AllocateAlign(IMemoryTracker * pTrack, bool bTrack, unsigned __int64 auiSize, unsigned int auiAlignment) {
+        return AllocateAlignImpl(auiSize, auiAlignment);
+    }
+    void * TryAllocate(IMemoryTracker * pTrack, bool bTrack, unsigned __int64 auiSize, unsigned int auiAlignment) {
+        return TryAllocateImpl(auiSize, auiAlignment);
+    }
+    void DeallocateAlign(IMemoryTracker * pTrack, bool bTrack, void *& apFreeBlock) {
+        DeallocateAlignImpl(apFreeBlock);
+        apFreeBlock = 0;
+    }
 private:
     virtual bool ContainsBlockImpl(const void *) const = 0;
 public:

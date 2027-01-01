@@ -25,7 +25,7 @@ public:
     static void registerProcess();
     virtual int getProcessTag() { return m_tag; }
     static int getProcessTagStatic() { return m_tag; }
-    static const char *getName();
+    static const char *getName() { return "Debug Display"; }
     virtual hkResult addGeometry(const hkArrayBase<hkDisplayGeometry *> &, const hkTransformf &, unsigned __int64, int, unsigned __int64, hkGeometry::GeometryType);
     virtual hkResult addGeometryInstance(unsigned __int64, const hkTransformf &, unsigned __int64, int, unsigned __int64);
     virtual hkResult setGeometryPickable(hkBool, unsigned __int64, int);

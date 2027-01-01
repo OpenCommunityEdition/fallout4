@@ -29,7 +29,7 @@ public:
         CSS_Class,
         CSS_None,
     };
-    virtual ~StyleManagerBase();
+    virtual ~StyleManagerBase() {}
     virtual const Scaleform::Render::Text::Style * GetStyle(Scaleform::Render::Text::StyleManagerBase::KeyType, const Scaleform::String &) const = 0;
     virtual const Scaleform::Render::Text::Style * GetStyle(Scaleform::Render::Text::StyleManagerBase::KeyType, const char *, unsigned __int64) const = 0;
     virtual const Scaleform::Render::Text::Style * GetStyle(Scaleform::Render::Text::StyleManagerBase::KeyType, const wchar_t *, unsigned __int64) const = 0;
@@ -45,7 +45,7 @@ public:
         TextBuffer(const Scaleform::Render::Text::Paragraph::TextBuffer &);
     public:
         ~TextBuffer();
-        wchar_t * ToWStr() const;
+        wchar_t * ToWStr() const { return pText; }
         unsigned __int64 GetSize() const;
         unsigned __int64 GetLength() const;
         const wchar_t * GetCharPtrAt(unsigned __int64) const;
@@ -53,7 +53,7 @@ public:
         void SetString(Scaleform::Render::Text::Allocator *, const char *, unsigned __int64);
         wchar_t * CreatePosition(Scaleform::Render::Text::Allocator *, unsigned __int64, unsigned __int64);
         void Remove(unsigned __int64, unsigned __int64);
-        void Clear();
+        void Clear() { Size = 0; }
         void Free(Scaleform::Render::Text::Allocator *);
         static __int64 StrChr(const wchar_t *, unsigned __int64, wchar_t);
         __int64 StrChr(wchar_t);
@@ -83,7 +83,7 @@ public:
         Scaleform::Render::Text::Paragraph::FormatRunIterator & operator=(const Scaleform::Render::Text::Paragraph::FormatRunIterator &);
         bool IsFinished() const;
         const Scaleform::Render::Text::Paragraph::StyledTextRun & operator*();
-        const Scaleform::Render::Text::Paragraph::StyledTextRun * operator->();
+        const Scaleform::Render::Text::Paragraph::StyledTextRun * operator->() { return &**this; }
         void operator++(int);
         void operator++();
         void SetTextPos(unsigned __int64);
@@ -111,12 +111,12 @@ public:
         const Scaleform::Render::Text::Paragraph::CharacterInfo & operator*() const;
         Scaleform::Render::Text::Paragraph::CharacterInfo & operator*();
         const Scaleform::Render::Text::Paragraph::CharacterInfo * operator->() const;
-        Scaleform::Render::Text::Paragraph::CharacterInfo * operator->();
+        Scaleform::Render::Text::Paragraph::CharacterInfo * operator->() { return &**this; }
         void operator++(int);
         void operator++();
         void operator+=(unsigned __int64);
         const wchar_t * GetRemainingTextPtr(unsigned __int64 *) const;
-        unsigned __int64 GetCurTextIndex() const;
+        unsigned __int64 GetCurTextIndex() const { return CurTextIndex; }
     private:
         Scaleform::Render::Text::Paragraph::CharacterInfo PlaceHolder;  // 0x0
         const Scaleform::RangeDataArray<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>, Scaleform::ArrayLH<Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat> >, 2, Scaleform::ArrayDefaultPolicy> > * pFormatInfo;  // 0x18
@@ -152,8 +152,8 @@ public:
     unsigned __int64 GetLength() const;
     unsigned __int64 GetSize() const;
     unsigned __int64 GetNextIndex() const;
-    wchar_t * GetText();
-    const wchar_t * GetText() const;
+    wchar_t * GetText() { return Text.ToWStr(); }
+    const wchar_t * GetText() const { return Text.ToWStr(); }
     wchar_t * CreatePosition(Scaleform::Render::Text::Allocator *, unsigned __int64, unsigned __int64);
     void InsertString(Scaleform::Render::Text::Allocator *, const wchar_t *, unsigned __int64, unsigned __int64);
     void InsertString(Scaleform::Render::Text::Allocator *, const wchar_t *, unsigned __int64, unsigned __int64, const Scaleform::Render::Text::TextFormat *);
@@ -166,7 +166,7 @@ public:
     void SetTextFormat(Scaleform::Render::Text::Allocator *, const Scaleform::Render::Text::TextFormat &, unsigned __int64, unsigned __int64);
     Scaleform::Render::Text::TextFormat GetTextFormat(unsigned __int64, unsigned __int64) const;
     void ClearTextFormat(unsigned __int64, unsigned __int64);
-    const Scaleform::Render::Text::ParagraphFormat * GetFormat() const;
+    const Scaleform::Render::Text::ParagraphFormat * GetFormat() const { return pFormat; }
     unsigned long GetId() const { return UniqueId; }
     unsigned short GetModCounter() const { return ModCounter; }
     void Copy(Scaleform::Render::Text::Allocator *, const Scaleform::Render::Text::Paragraph &, unsigned __int64, unsigned __int64, unsigned __int64);
@@ -188,14 +188,14 @@ public:
         ParagraphPtrWrapper(const Scaleform::Render::Text::StyledText::ParagraphPtrWrapper &);
         ParagraphPtrWrapper(const Scaleform::Render::Text::Paragraph *);
         ParagraphPtrWrapper(Scaleform::Render::Text::Paragraph *);
-        ParagraphPtrWrapper();
+        ParagraphPtrWrapper() : pPara(0) {}
         ~ParagraphPtrWrapper();
         const Scaleform::Render::Text::Paragraph & operator*() const;
         Scaleform::Render::Text::Paragraph & operator*();
         const Scaleform::Render::Text::Paragraph * operator->() const;
-        Scaleform::Render::Text::Paragraph * operator->();
-        const Scaleform::Render::Text::Paragraph * GetPtr() const;
-        Scaleform::Render::Text::Paragraph * GetPtr();
+        Scaleform::Render::Text::Paragraph * operator->() { return pPara; }
+        const Scaleform::Render::Text::Paragraph * GetPtr() const { return pPara; }
+        Scaleform::Render::Text::Paragraph * GetPtr() { return pPara; }
         // TODO operator <type>: its parameters differ between instantiations
         // TODO operator <type>: its parameters differ between instantiations
         Scaleform::Render::Text::StyledText::ParagraphPtrWrapper & operator=(const Scaleform::Render::Text::StyledText::ParagraphPtrWrapper &);
@@ -290,8 +290,8 @@ public:
     void SetDefaultTextFormat(const Scaleform::Render::Text::TextFormat *);
     void SetDefaultParagraphFormat(const Scaleform::Render::Text::ParagraphFormat &);
     void SetDefaultParagraphFormat(const Scaleform::Render::Text::ParagraphFormat *);
-    const Scaleform::Render::Text::TextFormat * GetDefaultTextFormat() const;
-    const Scaleform::Render::Text::ParagraphFormat * GetDefaultParagraphFormat() const;
+    const Scaleform::Render::Text::TextFormat * GetDefaultTextFormat() const { return pDefaultTextFormat; }
+    const Scaleform::Render::Text::ParagraphFormat * GetDefaultParagraphFormat() const { return pDefaultParagraphFormat; }
     const Scaleform::Render::Text::Paragraph * GetParagraph(unsigned int) const;
     unsigned int GetParagraphsCount() const;
     wchar_t * CreatePosition(unsigned __int64, unsigned __int64);
@@ -310,7 +310,7 @@ public:
     void SetNewLine0D() { RTFlags |= 2; }
     void ClearNewLine0D();
     bool IsNewLine0D() const { return (RTFlags >> 1) & 1; }
-    unsigned char NewLineChar() const;
+    unsigned char NewLineChar() const { return (RTFlags & 2) != 0 ? 13 : 10; }
     const char * NewLineStr() const;
     void CheckIntegrity() const {}
     Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy> >::Iterator GetParagraphByIndex(unsigned __int64, unsigned __int64 *) const;
@@ -327,7 +327,9 @@ protected:
     Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy> >::Iterator GetNearestParagraphByIndex(unsigned __int64, unsigned __int64 *) const;
     Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy> >::Iterator GetNearestParagraphByIndex(unsigned __int64, unsigned __int64 *);
     Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy> >::Iterator GetParagraphIterator() const;
-    Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy> >::Iterator GetParagraphIterator();
+    Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy> >::Iterator GetParagraphIterator() {
+        return Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy> >::Iterator(&Paragraphs, 0);
+    }
     Scaleform::Render::Text::Paragraph * AppendNewParagraph(const Scaleform::Render::Text::ParagraphFormat *);
     Scaleform::Render::Text::Paragraph * InsertNewParagraph(Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy> >::Iterator &, const Scaleform::Render::Text::ParagraphFormat *);
     Scaleform::Render::Text::Paragraph * AppendCopyOfParagraph(const Scaleform::Render::Text::Paragraph &);

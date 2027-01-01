@@ -48,8 +48,18 @@ public:
     void createConstraintsFromManifold(float timeTravelled, hkArray<hkSurfaceConstraintInfo, hkContainerHeapAllocator> &constraints);
     void setWorld(hknpBSWorld *apWorld);
     bool getSubscribedToWorld() const { return m_subscribedToWorld; }
-    void removeWorldSubscriptions();
-    void addWorldSubscriptions();
+    void removeWorldSubscriptions() {
+        if (m_world) {
+            if (m_subscribedToWorld)
+                m_subscribedToWorld = false;
+        }
+    }
+    void addWorldSubscriptions() {
+        if (m_world) {
+            if (!m_subscribedToWorld)
+                m_subscribedToWorld = true;
+        }
+    }
     void syncBody();
     void setCollisionFilterInfo(CFilter aiFilter);
     CFilter getCollisionFilterInfo() const;

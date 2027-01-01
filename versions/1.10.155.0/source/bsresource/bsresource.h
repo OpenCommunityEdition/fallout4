@@ -10,8 +10,12 @@ struct NameFoundEvent {
 private:
     NameFoundEvent(const BSResource::NameFoundEvent &);
 public:
-    NameFoundEvent(const char *apNameText, const BSResource::ID &arID, BSResource::Location &arLocation);
-    ~NameFoundEvent();
+    NameFoundEvent(const char *apNameText, const BSResource::ID &arID, BSResource::Location &arLocation) :
+        pNameText(apNameText),
+        rID(arID),
+        rLocation(arLocation) {
+    }
+    ~NameFoundEvent() {}
 private:
     BSResource::NameFoundEvent & operator=(const BSResource::NameFoundEvent &);
 public:
@@ -35,7 +39,7 @@ public:
 
 class ArchiveFoundStreamCB {
 public:
-    virtual ~ArchiveFoundStreamCB();
+    virtual ~ArchiveFoundStreamCB() {}
     virtual void operator()(const char *, const char *, const BSResource::ID &) = 0;
 };
 

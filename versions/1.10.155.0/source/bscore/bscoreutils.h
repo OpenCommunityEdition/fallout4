@@ -1,17 +1,28 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "bscore/bscoretypes.h"
+#include <utility>
 
-// A static_cast where the type is known. (The beta checks it.)
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\bscore\\BSCoreUtils.h"
+
+// A static_cast where the type is known. The beta checks it with a dynamic_cast.
 template <class To, class From>
 inline To BSBetaDyncast(From apObject) {
+#ifdef BETAVERSION
+    To result = dynamic_cast<To>(apObject);
+    BSASSERT(54, !apObject || result, "A dynamic cast failed; this would become a static cast and badness in release!");
+    return result;
+#else
     return static_cast<To>(apObject);
+#endif
 }
 
 template <class T>
 inline void BSSwap(T &a, T &b) {
-    T temp = b;
-    b = a;
-    a = temp;
+    T temp(std::move(b));
+    b = std::move(a);
+    a = std::move(temp);
 }
 
 namespace BSCoreUtils {

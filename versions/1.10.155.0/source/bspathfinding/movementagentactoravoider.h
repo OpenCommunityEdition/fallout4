@@ -30,9 +30,9 @@ class IMovementQueryActorAvoidance : public IMovementInterface {
 public:
     virtual bool AreActorsToAvoidCloseBy(float) const = 0;
     virtual bool GetSphereObstacles(BSTObjectArena<VelocityObstacle::ObstacleMovingSphere, BSTObjectArenaScrapAlloc, 32> &) const = 0;
-    IMovementQueryActorAvoidance();
+    IMovementQueryActorAvoidance() {}
     virtual ~IMovementQueryActorAvoidance();
-    static const BSFixedString & QClassType();
+    static const BSFixedString & QClassType() { return TypeString; }
     static const BSFixedString TypeString;
 };
 

@@ -10,7 +10,7 @@ public:
 private:
     virtual void DoPostAnimationChannelUpdate() = 0;
 public:
-    void PostAnimationChannelUpdate();
+    void PostAnimationChannelUpdate() { DoPostAnimationChannelUpdate(); }
 private:
     IPostAnimationChannelUpdateFunctor(const IPostAnimationChannelUpdateFunctor &);
 protected:

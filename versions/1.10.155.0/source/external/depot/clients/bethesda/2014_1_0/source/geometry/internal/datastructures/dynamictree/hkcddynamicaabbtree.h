@@ -50,7 +50,7 @@ public:
     int getMemoryFootPrint() const;
     int getNumLeaves() const;
     void * getTreePtr();
-    const void * getTreePtr() const;
+    const void * getTreePtr() const { return m_treePtr; }
     static const hkInternalClassMember Members[0];
     hkBool m_shouldDeleteTree;  // 0x10
 protected:

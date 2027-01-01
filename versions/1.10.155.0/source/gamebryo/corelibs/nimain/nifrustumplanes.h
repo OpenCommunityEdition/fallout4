@@ -14,15 +14,15 @@ public:
     NiFrustumPlanes();
     void Set(const NiFrustum &kFrust, const NiTransform &kXform);
     void Set(const NiCamera &kCam);
-    const NiPlane &GetPlane(unsigned int ePlane) const;
+    const NiPlane &GetPlane(unsigned int ePlane) const { return m_akCullingPlanes[ePlane]; }
     void SetPlane(unsigned int ePlane, const NiPlane &kPlane);
     bool IsPlaneActive(unsigned int ePlane) const;
     bool IsPlaneActivePreShifted(unsigned int ePlane) const { return (m_uiActivePlanes & ePlane) != 0; }
     bool IsAnyPlaneInSetActive(unsigned int) const;
     bool IsAnyPlaneActive() const;
     bool AreAllPlanesActive() const;
-    void EnablePlane(unsigned int ePlane);
-    void DisablePlane(unsigned int ePlane);
+    void EnablePlane(unsigned int ePlane) { m_uiActivePlanes |= 1 << ePlane; }
+    void DisablePlane(unsigned int ePlane) { m_uiActivePlanes &= ~(1 << ePlane); }
     void DisablePlanePreShifted(unsigned int);
     void EnableAllPlanes() { m_uiActivePlanes = 63; }
     void DisableAllPlanes() { m_uiActivePlanes = 0; }

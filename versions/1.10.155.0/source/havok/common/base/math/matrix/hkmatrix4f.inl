@@ -197,7 +197,9 @@ __forceinline unsigned int hkMatrix4f::isApproximatelyIdentity(const hkSimdFloat
     d0.setMax(d0, d1);
     d2.setMax(d2, d3);
     d0.setMax(d0, d2);
-    return hkVector4fComparison::convert(_mm_cmple_ps(d0.m_quad, epsilon.m_real)).allAreSet<hkVector4ComparisonMask::MASK_XYZW>();
+    hkVector4f epsilonV;
+    epsilonV.setAll(epsilon);
+    return d0.lessEqual(epsilonV).allAreSet<hkVector4ComparisonMask::MASK_XYZW>();
 }
 
 __forceinline void hkMatrix4f::setMul(const hkMatrix4f &a, const hkMatrix4f &b) {

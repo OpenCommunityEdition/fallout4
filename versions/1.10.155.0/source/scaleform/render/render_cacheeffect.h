@@ -13,7 +13,7 @@ namespace Render {
 class CacheEffect : public Scaleform::NewOverrideBase<71> {
 public:
     typedef Scaleform::Render::CacheEffect * (*CreateFunc)(Scaleform::Render::TreeCacheNode *, const Scaleform::Render::State *, Scaleform::Render::CacheEffect *);
-    virtual ~CacheEffect();
+    virtual ~CacheEffect() {}
     virtual Scaleform::Render::StateType GetType() const = 0;
     virtual Scaleform::Render::TreeCacheNode * GetSourceNode() const = 0;
     virtual bool Update(const Scaleform::Render::State *) = 0;
@@ -28,7 +28,7 @@ protected:
 
 class CacheEffectChain {
 public:
-    CacheEffectChain();
+    CacheEffectChain() : pEffect(0) {}
     ~CacheEffectChain();
     bool IsEmpty() const { return pEffect == 0; }
     bool UpdateEffects(Scaleform::Render::TreeCacheNode *, unsigned int);

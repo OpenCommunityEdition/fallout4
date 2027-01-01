@@ -23,7 +23,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hknpVehicleBrake);
     static const hkClass &staticClass();
 protected:
-    hknpVehicleBrake();
+    hknpVehicleBrake() {}
 public:
     hknpVehicleBrake(hkFinishLoadedObjectFlag);
     static const hkInternalClassMember Members[];

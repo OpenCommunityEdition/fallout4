@@ -82,7 +82,7 @@ class StringManager : public Scaleform::GFx::ASStringBuiltinManagerT<Scaleform::
 public:
     typedef Scaleform::GFx::ASStringBuiltinManagerT<Scaleform::GFx::AS3::BuiltinType, 65> Base;
     StringManager(Scaleform::GFx::ASStringManager *);
-    ~StringManager();
+    ~StringManager() {}
 };
 
 }  // namespace AS3

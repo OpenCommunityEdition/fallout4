@@ -52,7 +52,7 @@ struct SetPhysicsWorldFunctor {
 private:
     SetPhysicsWorldFunctor(const RagdollSystemUtils::SetPhysicsWorldFunctor & apWorld);
 public:
-    SetPhysicsWorldFunctor(bhkWorld * apWorld);
+    SetPhysicsWorldFunctor(bhkWorld * apWorld) : pWorld(apWorld), bSuccess(false) {}
     BSContainer::ForEachResult operator()(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> & aspGraph);
 private:
     RagdollSystemUtils::SetPhysicsWorldFunctor & operator=(const RagdollSystemUtils::SetPhysicsWorldFunctor &);
@@ -101,7 +101,7 @@ struct SetRagdollGraphSyncFunctor {
 private:
     SetRagdollGraphSyncFunctor(const RagdollSystemUtils::SetRagdollGraphSyncFunctor & abGraphSync);
 public:
-    SetRagdollGraphSyncFunctor(bool abGraphSync);
+    SetRagdollGraphSyncFunctor(bool abGraphSync) : bSuccess(false), bGraphSync(abGraphSync) {}
     BSContainer::ForEachResult operator()(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> & aspGraph);
 private:
     RagdollSystemUtils::SetRagdollGraphSyncFunctor & operator=(const RagdollSystemUtils::SetRagdollGraphSyncFunctor &);
@@ -114,7 +114,7 @@ struct ChangeMotionOnAttachments {
 private:
     ChangeMotionOnAttachments(const RagdollSystemUtils::ChangeMotionOnAttachments & aeType);
 public:
-    ChangeMotionOnAttachments(hknpMotionPropertiesId::Preset aeType);
+    ChangeMotionOnAttachments(hknpMotionPropertiesId::Preset aeType) : eType(aeType), bSuccess(false) {}
     BSContainer::ForEachResult operator()(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> & aspGraph);
 private:
     RagdollSystemUtils::ChangeMotionOnAttachments & operator=(const RagdollSystemUtils::ChangeMotionOnAttachments &);
@@ -151,7 +151,7 @@ struct EaseInRagdollConstraints {
 private:
     EaseInRagdollConstraints(const RagdollSystemUtils::EaseInRagdollConstraints & afDuration);
 public:
-    EaseInRagdollConstraints(float afDuration);
+    EaseInRagdollConstraints(float afDuration) : fDuration(afDuration), bSuccess(false) {}
     BSContainer::ForEachResult operator()(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> & aspGraph);
 private:
     RagdollSystemUtils::EaseInRagdollConstraints & operator=(const RagdollSystemUtils::EaseInRagdollConstraints &);
@@ -164,7 +164,7 @@ struct SetUnlockedBoneConstraintsEnabledFunctor {
 private:
     SetUnlockedBoneConstraintsEnabledFunctor(const RagdollSystemUtils::SetUnlockedBoneConstraintsEnabledFunctor & abEnabled);
 public:
-    SetUnlockedBoneConstraintsEnabledFunctor(bool abEnabled);
+    SetUnlockedBoneConstraintsEnabledFunctor(bool abEnabled) : bSuccess(false), bEnabled(abEnabled) {}
     BSContainer::ForEachResult operator()(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> & aspGraph);
 private:
     RagdollSystemUtils::SetUnlockedBoneConstraintsEnabledFunctor & operator=(const RagdollSystemUtils::SetUnlockedBoneConstraintsEnabledFunctor &);
@@ -189,7 +189,7 @@ struct GetRagdollPoseAABBFunctor {
 private:
     GetRagdollPoseAABBFunctor(const RagdollSystemUtils::GetRagdollPoseAABBFunctor & arRagdollPoseAABB);
 public:
-    GetRagdollPoseAABBFunctor(hkAabb & arRagdollPoseAABB);
+    GetRagdollPoseAABBFunctor(hkAabb & arRagdollPoseAABB) : rRagdollPoseAABB(arRagdollPoseAABB), bSuccess(false) {}
     BSContainer::ForEachResult operator()(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> & aspGraph);
 private:
     RagdollSystemUtils::GetRagdollPoseAABBFunctor & operator=(const RagdollSystemUtils::GetRagdollPoseAABBFunctor &);
@@ -229,7 +229,7 @@ struct SetRagdollInWorldCacheValue {
 private:
     SetRagdollInWorldCacheValue(const RagdollSystemUtils::SetRagdollInWorldCacheValue & aInWorld);
 public:
-    SetRagdollInWorldCacheValue(bool aInWorld);
+    SetRagdollInWorldCacheValue(bool aInWorld) : InWorld(aInWorld), bSuccess(false) {}
     BSContainer::ForEachResult operator()(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> & aspGraph);
 private:
     RagdollSystemUtils::SetRagdollInWorldCacheValue & operator=(const RagdollSystemUtils::SetRagdollInWorldCacheValue &);

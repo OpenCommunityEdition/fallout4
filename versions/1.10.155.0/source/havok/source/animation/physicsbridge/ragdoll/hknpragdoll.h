@@ -42,14 +42,16 @@ public:
     hknpRagdoll(const hknpRagdollData *, hknpWorld *, const hkTransformf &, hknpWorld::AdditionMode, hkFlags<hknpWorld::AdditionFlagsEnum, unsigned char>, hknpPhysicsSystem::Flags);
     virtual ~hknpRagdoll();
     const hknpRagdollData * getData() const;
-    int getNumBones() const;
+    int getNumBones() const { return m_skeleton->m_bones.getSize(); }
     hknpBodyId getBodyOfBone(int boneIdx) const;
     int getBoneIndexOfBody(hknpBodyId) const;
     hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant> getConstraintOfBone(int) const;
     const hkaSkeleton * getSkeleton() const { return m_skeleton; }
     int getParentOfBone(int) const;
     const hkArray<hknpBodyId, hkContainerHeapAllocator> & getBodyArray() const;
-    const hkArray<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>, hkContainerHeapAllocator> & getConstraintArray() const;
+    const hkArray<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>, hkContainerHeapAllocator> & getConstraintArray() const {
+        return m_constraintIds;
+    }
     hkBool hasNonRigidBodyBones() const;
     void getPoseWorldSpace(hkQsTransformf *, const hkQsTransformf &, const hkQsTransformf *) const;
     void getPoseWorldSpace(hkQsTransformf *) const;

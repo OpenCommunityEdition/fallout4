@@ -47,7 +47,12 @@ public:
     ~BGSTerrainManager();
     static void SetTreeNode(NiNode *apTreeNode) { spTreeNode = apTreeNode; }
     static void SetWaterNode(NiNode *apWaterNode) { spWaterNode = apWaterNode; }
-    static void DeallocateStaticNodes();
+    static void DeallocateStaticNodes() {
+        spTreeNode = 0;
+        spLODLandRoot = 0;
+        spLODObjectRoot = 0;
+        spWaterNode = 0;
+    }
     static bool QEnabled() { return bEnabled; }
     void Update(const NiPoint3 & aViewPos, const BGSTerrainManager::UPDATE_TYPE & aeUpdateType, bool abExteriorPreload);
     TESWorldSpace * GetWorld() { return pWorld; }

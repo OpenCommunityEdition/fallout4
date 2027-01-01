@@ -171,9 +171,13 @@ public:
     static bool GetRootBehaviorGraphName(const TESRace &arRace, SEX aeSex, BSFixedString &arOutFileName, bool abFirst);
     bool GetRootBehaviorGraphName(BSFixedString &arOutFileName) const;
     static void GetChargenModelName(char *apBuffer, unsigned int auiBufferLength, const char *apModelName, bool abFemale);
-    const BSTArray<TESBoundObject *, BSTArrayHeapAllocator> *GetForcedInventory(const TESNPC::InstanceData *apData) const;
+    const BSTArray<TESBoundObject *, BSTArrayHeapAllocator> *GetForcedInventory(const TESNPC::InstanceData *apData) const {
+        if (apData)
+            return apData->pForcedInventory;
+        return 0;
+    }
     short GetXPValue(const TESNPC::InstanceData *apData) const;
-    TESRace *GetRace() const;
+    TESRace *GetRace() const { return GetFormRace(); }
     void SetRace(TESRace *apRace);
     BGSListForm *QGiftFilter() const { return pGiftFilter; }
     TESFaction *QCrimeFaction() const { return pCrimeFaction; }
@@ -433,7 +437,10 @@ private:
 namespace TESNPCHelper {
 
 struct MergeHeadPartsFunctor {
-    MergeHeadPartsFunctor(BSScrapArray<BGSHeadPart *> &arHeadPartA, unsigned int &auiUsedFlags);
+    MergeHeadPartsFunctor(BSScrapArray<BGSHeadPart *> &arHeadPartA, unsigned int &auiUsedFlags) :
+        pHeadPartA(&arHeadPartA),
+        puiUsedFlags(&auiUsedFlags) {
+    }
     BSContainer::ForEachResult operator()(BGSHeadPart *apPart) const;
 private:
     TESNPCHelper::MergeHeadPartsFunctor &operator=(const TESNPCHelper::MergeHeadPartsFunctor &);

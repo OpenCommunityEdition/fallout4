@@ -13,7 +13,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hknpVehicleVelocityDamper);
     static const hkClass &staticClass();
 protected:
-    hknpVehicleVelocityDamper();
+    hknpVehicleVelocityDamper() {}
 public:
     hknpVehicleVelocityDamper(hkFinishLoadedObjectFlag);
     static const hkInternalClassMember Members[];

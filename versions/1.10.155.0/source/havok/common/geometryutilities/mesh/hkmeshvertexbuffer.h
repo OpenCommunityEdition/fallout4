@@ -59,7 +59,11 @@ struct hkVertexFormat {
         bool operator!=(const Element &) const;
         void set(ComponentUsage, ComponentType, int, int, int);
         int calculateAlignedSize() const;
-        int calculateSize() const;
+        int calculateSize() const {
+            if (m_dataType.val() == 8)
+                return 4;
+            return hkVertexFormat::s_dataTypeToSize[m_dataType.val()] * m_numValues;
+        }
         void getText(hkStringBuf &) const;
         static const hkInternalClassMember Members[];
         hkEnum<ComponentType, unsigned char> m_dataType;
@@ -73,8 +77,8 @@ struct hkVertexFormat {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkVertexFormat);
     hkVertexFormat(const hkVertexFormat &);
     hkVertexFormat();
-    hkVertexFormat(hkFinishLoadedObjectFlag);
-    ~hkVertexFormat();
+    hkVertexFormat(hkFinishLoadedObjectFlag) {}
+    ~hkVertexFormat() {}
     bool operator==(const hkVertexFormat &) const;
     bool operator!=(const hkVertexFormat &) const;
     void set(const hkVertexFormat &);
@@ -152,6 +156,6 @@ public:
     static const hkClass &staticClass();
     HK_DECLARE_CLASS_ALLOCATOR(hkMeshVertexBuffer);
     hkMeshVertexBuffer(hkFinishLoadedObjectFlag);
-    hkMeshVertexBuffer();
+    hkMeshVertexBuffer() {}
     static const hkInternalClassMember Members[];
 };

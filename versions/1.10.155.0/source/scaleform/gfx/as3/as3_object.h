@@ -34,7 +34,9 @@ public:
     typedef Scaleform::ArrayLH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace>, 2, Scaleform::ArrayDefaultPolicy> TContainer;
     NamespaceSet(Scaleform::GFx::AS3::VM &);
     bool Contains(const Scaleform::GFx::AS3::Instances::fl::Namespace &) const;
-    const Scaleform::ArrayLH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace>, 2, Scaleform::ArrayDefaultPolicy> & GetNamespaces() const;
+    const Scaleform::ArrayLH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace>, 2, Scaleform::ArrayDefaultPolicy> & GetNamespaces() const {
+        return Namespaces;
+    }
     void Add(Scaleform::GFx::AS3::Instances::fl::Namespace &);
     virtual void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;
 private:
@@ -52,9 +54,9 @@ public:
     Multiname(Scaleform::GFx::AS3::Instances::fl::Namespace &, const Scaleform::GFx::AS3::Value &);
     Multiname(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::Value &);
     Multiname(Scaleform::GFx::AS3::VM &);
-    Scaleform::GFx::AS3::Abc::MultinameKind GetKind() const;
+    Scaleform::GFx::AS3::Abc::MultinameKind GetKind() const { return Scaleform::GFx::AS3::Abc::MultinameKind(Kind); }
     bool isValidKind() const;
-    Scaleform::GFx::AS3::Abc::MultinameKindBits getNamespaceBits() const;
+    Scaleform::GFx::AS3::Abc::MultinameKindBits getNamespaceBits() const { return Scaleform::GFx::AS3::Abc::MultinameKindBits(Kind & 3); }
     bool IsNameLate() const;
     bool IsAttr() const;
     bool IsQName() const;
@@ -66,7 +68,7 @@ public:
     bool IsAnyType() const;
     bool IsAnyNamespace() const;
     bool ContainsNamespace(const Scaleform::GFx::AS3::Instances::fl::Namespace &) const;
-    const Scaleform::GFx::AS3::Value & GetName() const;
+    const Scaleform::GFx::AS3::Value & GetName() const { return Name; }
     Scaleform::GFx::AS3::Instances::fl::Namespace & GetNamespace() const;
     Scaleform::GFx::AS3::NamespaceSet & GetNamespaceSet() const;
     void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;
@@ -79,7 +81,7 @@ private:
     void SetFromQName(const Scaleform::GFx::AS3::Value &);
     void PostProcessName(const bool);
     void setNamespaceBits(Scaleform::GFx::AS3::Abc::MultinameKindBits);
-    void setKind(Scaleform::GFx::AS3::Abc::MultinameKind);
+    void setKind(Scaleform::GFx::AS3::Abc::MultinameKind kind) { Kind = kind; }
     Scaleform::GFx::AS3::Abc::MultinameKind Kind;  // 0x0
     Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::GASRefCountBase> Obj;  // 0x8
     Scaleform::GFx::AS3::Value Name;  // 0x10
@@ -167,8 +169,8 @@ public:
         };
         DynAttrsKey(const Scaleform::GFx::ASString &, unsigned long);
         bool operator==(const Scaleform::GFx::AS3::Object::DynAttrsKey &) const;
-        const Scaleform::GFx::ASString & GetName() const;
-        bool IsDoNotEnum() const;
+        const Scaleform::GFx::ASString & GetName() const { return Name; }
+        bool IsDoNotEnum() const { return Flags & 1; }
         void SetDoNotEnum(bool) const;
     private:
         unsigned long Flags;  // 0x0
@@ -192,7 +194,7 @@ public:
     virtual Scaleform::GFx::AS3::CheckResult ExecutePropertyUnsafe(const Scaleform::GFx::AS3::Multiname &, Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value *);
     virtual void AS3Constructor(unsigned int, const Scaleform::GFx::AS3::Value *);
     virtual void Construct(Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value *, bool) = 0;
-    virtual void InitInstance(bool);
+    virtual void InitInstance(bool) { }
     virtual void AddDynamicSlotValuePair(const Scaleform::GFx::AS3::Value &, const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::SlotInfo::Attribute);
     virtual void GetNextPropertyName(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::GlobalSlotIndex) const;
     virtual Scaleform::GFx::AS3::GlobalSlotIndex GetNextDynPropIndex(Scaleform::GFx::AS3::GlobalSlotIndex) const;
@@ -248,7 +250,9 @@ public:
     const Scaleform::GFx::AS3::SlotInfo * FindFixedSlot(const Scaleform::GFx::AS3::Multiname &, unsigned __int64 &);
     const Scaleform::GFx::AS3::SlotInfo * FindFixedSlot(const Scaleform::GFx::ASString &, const Scaleform::GFx::AS3::Instances::fl::Namespace &, unsigned __int64 &);
     const Scaleform::GFx::AS3::Value * FindDynamicSlot(const Scaleform::GFx::ASString &) const;
-    const Scaleform::HashLH<Scaleform::GFx::AS3::Object::DynAttrsKey, Scaleform::GFx::AS3::Value, Scaleform::GFx::AS3::Object::DynAttrsKey::HashFunctor, 2, Scaleform::HashNode<Scaleform::GFx::AS3::Object::DynAttrsKey, Scaleform::GFx::AS3::Value, Scaleform::GFx::AS3::Object::DynAttrsKey::HashFunctor>, Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::GFx::AS3::Object::DynAttrsKey, Scaleform::GFx::AS3::Value, Scaleform::GFx::AS3::Object::DynAttrsKey::HashFunctor>, Scaleform::HashNode<Scaleform::GFx::AS3::Object::DynAttrsKey, Scaleform::GFx::AS3::Value, Scaleform::GFx::AS3::Object::DynAttrsKey::HashFunctor>::NodeHashF> > * GetDynamicAttrs() const;
+    const Scaleform::HashLH<Scaleform::GFx::AS3::Object::DynAttrsKey, Scaleform::GFx::AS3::Value, Scaleform::GFx::AS3::Object::DynAttrsKey::HashFunctor, 2, Scaleform::HashNode<Scaleform::GFx::AS3::Object::DynAttrsKey, Scaleform::GFx::AS3::Value, Scaleform::GFx::AS3::Object::DynAttrsKey::HashFunctor>, Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::GFx::AS3::Object::DynAttrsKey, Scaleform::GFx::AS3::Value, Scaleform::GFx::AS3::Object::DynAttrsKey::HashFunctor>, Scaleform::HashNode<Scaleform::GFx::AS3::Object::DynAttrsKey, Scaleform::GFx::AS3::Value, Scaleform::GFx::AS3::Object::DynAttrsKey::HashFunctor>::NodeHashF> > * GetDynamicAttrs() const {
+        return &DynAttrs;
+    }
     Scaleform::GFx::ASUserData * GetUserData() const;
     void SetUserData(Scaleform::GFx::Movie *, Scaleform::GFx::ASUserData *, bool);
 protected:
@@ -270,7 +274,7 @@ public:
     virtual Scaleform::GFx::AS3::Class & ApplyTypeArgs(unsigned int, const Scaleform::GFx::AS3::Value *);
     virtual void InitPrototype(Scaleform::GFx::AS3::Object &) const;
     virtual Scaleform::Pickable<Scaleform::GFx::AS3::Object> MakePrototype() const;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl::ClassTI; }
     Class(Scaleform::GFx::AS3::ClassTraits::Traits &);
     virtual ~Class();
     virtual void Construct(Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value *, bool);

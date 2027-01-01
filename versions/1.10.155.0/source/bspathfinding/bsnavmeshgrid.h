@@ -19,12 +19,22 @@ struct BSNavmeshGrid {
     void GetTriangleDataForAABB(const NiPoint3 & aLocStart, const NiPoint3 & aLocEnd, BSTArray<unsigned short, BSTArrayHeapAllocator> & arReturnArray) const;
     void GetAllTriangleDataSorted(const NiPoint3 & aLocStart, BSTArray<const BSTArray<unsigned short, BSTArrayHeapAllocator> *, BSTArrayHeapAllocator> * apReturnArray) const;
 private:
-    BSTArray<unsigned short, BSTArrayHeapAllocator> * GetTriangleArray(unsigned int aiColumn, unsigned int aiRow);
+    BSTArray<unsigned short, BSTArrayHeapAllocator> * GetTriangleArray(unsigned int aiColumn, unsigned int aiRow) {
+        return &GridData[iGridSize * aiRow + aiColumn];
+    }
 public:
-    const BSTArray<unsigned short, BSTArrayHeapAllocator> * GetTriangleArray(unsigned int aiGridIndex) const;
-    const BSTArray<unsigned short, BSTArrayHeapAllocator> * GetTriangleArray(unsigned int aiColumn, unsigned int aiRow) const;
+    const BSTArray<unsigned short, BSTArrayHeapAllocator> * GetTriangleArray(unsigned int aiGridIndex) const {
+        if (aiGridIndex >= iGridSize * iGridSize)
+            return 0;
+        return &GridData[aiGridIndex];
+    }
+    const BSTArray<unsigned short, BSTArrayHeapAllocator> * GetTriangleArray(unsigned int aiColumn, unsigned int aiRow) const {
+        return &GridData[iGridSize * aiRow + aiColumn];
+    }
     bool IsTriangleInGridCell(unsigned short aiTriangle, unsigned int aiIndex) const;
-    bool IsTriangleInGridCell(unsigned short aiTriangle, unsigned int aiColumn, unsigned int aiRow) const;
+    bool IsTriangleInGridCell(unsigned short aiTriangle, unsigned int aiColumn, unsigned int aiRow) const {
+        return IsTriangleInGridCell(aiTriangle, iGridSize * aiRow + aiColumn);
+    }
     void GetMeshBounds(NiPoint3 & aMin, NiPoint3 & aMax) const {
         aMin.x = GridBoundsMin.x;
         aMin.y = GridBoundsMin.y;

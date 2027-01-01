@@ -24,8 +24,12 @@ public:
     const BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> &QInstanceDataPtr() const { return spInstanceData; }
     bool IsValid() const { return pObject != 0; }
     BGSObjectInstance &operator=(const BGSObjectInstance &arCopy);
-    bool operator==(const BGSObjectInstance &arObjectInstance) const;
-    bool operator!=(const BGSObjectInstance &arObjectInstance) const;
+    bool operator==(const BGSObjectInstance &arObjectInstance) const {
+        return arObjectInstance.pObject == pObject && arObjectInstance.spInstanceData == spInstanceData;
+    }
+    bool operator!=(const BGSObjectInstance &arObjectInstance) const {
+        return arObjectInstance.pObject != pObject || arObjectInstance.spInstanceData != spInstanceData;
+    }
     TESForm *operator->() const { return pObject; }
     const TESForm &operator*() const;
     operator void *() const;

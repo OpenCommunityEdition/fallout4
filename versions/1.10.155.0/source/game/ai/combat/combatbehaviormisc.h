@@ -7,6 +7,7 @@
 #include "game/ai/combat/combatarea.h"
 #include "game/ai/combat/combatbehavior.h"
 #include "game/ai/combat/combatbehaviorflowcontrol.h"
+#include "game/ai/combat/combatevents.h"
 #include "game/ai/combat/combatobject.h"
 #include "game/ai/combat/combatpath.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
@@ -100,6 +101,10 @@ public:
 class CombatBehaviorSetBlackboardData : public CombatBehaviorAction {
 public:
     CombatBehaviorSetBlackboardData() {}
+    template <class T, class U>
+    CombatBehaviorSetBlackboardData(const CombatBlackboardKey<T> *apKey, const U &arData) {
+        GetCombatBlackboard()->Set(*apKey, static_cast<T>(arData()));
+    }
 };
 
 class CombatBehaviorCheckUnreachableTarget : public CombatBehaviorAction, public CombatBehaviorEventSink<CombatBehaviorCheckUnreachableTarget, const CombatUnreachableTargetAddedEvent>, public CombatBehaviorEventSink<CombatBehaviorCheckUnreachableTarget, const CombatAreaChangedEvent> {

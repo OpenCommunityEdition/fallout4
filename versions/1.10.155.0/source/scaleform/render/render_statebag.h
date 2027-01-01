@@ -35,10 +35,10 @@ public:
         virtual void AddRef(void *, Scaleform::Render::StateData::Interface::RefBehaviour) = 0;
         virtual void Release(void *, Scaleform::Render::StateData::Interface::RefBehaviour) = 0;
     private:
-        Scaleform::Render::StateData::Interface * getThis();
+        Scaleform::Render::StateData::Interface * getThis() { return this; }
     public:
         Interface(Scaleform::Render::StateType);
-        Scaleform::Render::StateType GetType() const;
+        Scaleform::Render::StateType GetType() const { return Type; }
         static Scaleform::Render::StateData::Interface * FromStateType(Scaleform::Render::StateType);
     private:
         Scaleform::Render::StateType Type;  // 0x8
@@ -62,18 +62,18 @@ public:
         volatile int RefCount;  // 0x0
     };
 private:
-    ~StateData();
+    ~StateData() {}
 public:
     static void InitDefaultStates_ForceLink();
 protected:
     StateData(const Scaleform::Render::StateData &);
     StateData(Scaleform::Render::StateData::Interface *, void *);
     Scaleform::Render::StateData::Interface * getInterface() const;
-    Scaleform::Render::StateData::Interface * getInterface_Unsafe() const;
+    Scaleform::Render::StateData::Interface * getInterface_Unsafe() const { return pInterface; }
     void initSingleItem(Scaleform::Render::StateData::Interface *, void *);
     void initArrayItem(Scaleform::Render::StateData::Interface *, void *);
     void initArray(Scaleform::Render::StateData::ArrayData *, unsigned __int64);
-    bool isEmpty() const;
+    bool isEmpty() const { return !pInterface; }
     bool isSingleItem() const;
     unsigned __int64 getArraySize() const;
     void addRefBag_NotEmpty() const;
@@ -96,7 +96,7 @@ public:
         NoAddRef,
     };
     Scaleform::Render::StateData::Interface * GetInterface() const;
-    void * GetData() const;
+    void * GetData() const { return pData; }
     Scaleform::Render::StateType GetType() const;
     State(const Scaleform::Render::State &);
     State(Scaleform::Render::StateData::Interface *, void *);
@@ -115,7 +115,7 @@ public:
     void SetState(const Scaleform::Render::State &);
     void SetState(Scaleform::Render::StateData::Interface *, Scaleform::RefCountImpl *);
     bool RemoveState(Scaleform::Render::StateType);
-    bool IsEmpty() const;
+    bool IsEmpty() const { return !pInterface; }
     unsigned __int64 GetSize() const;
     const Scaleform::Render::State & GetAt(unsigned __int64) const;
     const Scaleform::Render::State & operator[](unsigned __int64) const;

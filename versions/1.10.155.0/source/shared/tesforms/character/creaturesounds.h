@@ -21,7 +21,7 @@ struct CREATURE_SOUND {
 
 class CreatureSounds {
 public:
-    CreatureSounds();
+    CreatureSounds() : StopLoopWhenUnconscious(false) {}
     bool LoadCreatureSoundV2(TESFile &arFile, bool &arbSkipChunkAdvance);
     void InitCreatureSounds(TESNPC *apOwner);
     void Copy(CreatureSounds *apCopy);

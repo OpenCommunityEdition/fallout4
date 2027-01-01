@@ -63,7 +63,7 @@ public:
     };
     static Scaleform::Render::StateType GetType_Static() { return Scaleform::Render::State_MaskNode; }
     MaskNodeState(Scaleform::Render::TreeNode *);
-    Scaleform::Render::TreeNode * GetNode() const;
+    Scaleform::Render::TreeNode * GetNode() const { return static_cast<Scaleform::Render::TreeNode *>(pData); }
     static Scaleform::Render::MaskNodeState::Interface InterfaceImpl;
 };
 
@@ -72,7 +72,9 @@ public:
     typedef Scaleform::Render::StateData::Interface_RefCountImpl Interface;
     static Scaleform::Render::StateType GetType_Static() { return Scaleform::Render::State_ViewMatrix3D; }
     ViewMatrix3DState(const Scaleform::Render::Matrix3x4Ref<float> *);
-    const Scaleform::Render::Matrix3x4Ref<float> * GetViewMatrix3D() const;
+    const Scaleform::Render::Matrix3x4Ref<float> * GetViewMatrix3D() const {
+        return static_cast<const Scaleform::Render::Matrix3x4Ref<float> *>(pData);
+    }
     static Scaleform::Render::StateData::Interface_RefCountImpl InterfaceImpl;
 };
 
@@ -81,7 +83,9 @@ public:
     typedef Scaleform::Render::StateData::Interface_RefCountImpl Interface;
     static Scaleform::Render::StateType GetType_Static() { return Scaleform::Render::State_ProjectionMatrix3D; }
     ProjectionMatrix3DState(const Scaleform::Render::Matrix4x4Ref<float> *);
-    const Scaleform::Render::Matrix4x4Ref<float> * GetProjectionMatrix3D() const;
+    const Scaleform::Render::Matrix4x4Ref<float> * GetProjectionMatrix3D() const {
+        return static_cast<const Scaleform::Render::Matrix4x4Ref<float> *>(pData);
+    }
     static Scaleform::Render::StateData::Interface_RefCountImpl InterfaceImpl;
 };
 
@@ -102,7 +106,7 @@ public:
     typedef Scaleform::Render::StateData::Interface_RefCountImpl Interface;
     static Scaleform::Render::StateType GetType_Static() { return Scaleform::Render::State_UserData; }
     UserDataState(const Scaleform::Render::UserDataState::Data *);
-    Scaleform::Render::UserDataState::Data * GetUserData() const;
+    Scaleform::Render::UserDataState::Data * GetUserData() const { return static_cast<Scaleform::Render::UserDataState::Data *>(pData); }
     static Scaleform::Render::StateData::Interface_RefCountImpl InterfaceImpl;
 };
 
@@ -116,7 +120,7 @@ public:
     };
     static Scaleform::Render::StateType GetType_Static() { return Scaleform::Render::State_OrigScale9Parent; }
     OrigScale9ParentState(const Scaleform::Render::TreeNode *);
-    Scaleform::Render::TreeNode * GetNode() const;
+    Scaleform::Render::TreeNode * GetNode() const { return static_cast<Scaleform::Render::TreeNode *>(pData); }
     static Scaleform::Render::OrigScale9ParentState::Interface InterfaceImpl;
 };
 
@@ -145,7 +149,7 @@ public:
     typedef Scaleform::Render::StateData::Interface_RefCountImpl Interface;
     static Scaleform::Render::StateType GetType_Static() { return Scaleform::Render::State_OrigNodeBounds; }
     OrigNodeBoundsState(const Scaleform::Render::RectRef<float> *);
-    const Scaleform::Render::RectRef<float> * GetBounds() const;
+    const Scaleform::Render::RectRef<float> * GetBounds() const { return static_cast<const Scaleform::Render::RectRef<float> *>(pData); }
     static Scaleform::Render::StateData::Interface_RefCountImpl InterfaceImpl;
 };
 

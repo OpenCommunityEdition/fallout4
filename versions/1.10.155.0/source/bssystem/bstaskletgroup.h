@@ -7,7 +7,7 @@ class BSTaskletGroupData;
 class BSTaskletGroup {
 public:
     BSTaskletGroup(const BSTaskletGroup &apGroupData);
-    BSTaskletGroup(BSTaskletGroupData *apGroupData);
+    BSTaskletGroup(BSTaskletGroupData *apGroupData) : pData(apGroupData) {}
     BSTaskletGroup();
     ~BSTaskletGroup() {}
     BSTaskletGroupData *QGroupData() { return pData; }

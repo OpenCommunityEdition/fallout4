@@ -20,7 +20,7 @@ public:
     void clear();
     int getNumCpuThreads() const { return m_numCpuThreads; }
     int getNumSpuThreads() const;
-    int getNumThreads() const;
+    int getNumThreads() const { return m_numSpuThreads + m_numCpuThreads; }
     hknpSimulationThreadContext *getThreadContext(int);
     hknpSimulationThreadContext *getThreadContext();
     void dispatchCommands(hkPrimaryCommandDispatcher *);

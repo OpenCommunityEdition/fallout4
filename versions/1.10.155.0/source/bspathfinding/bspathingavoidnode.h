@@ -19,11 +19,21 @@ public:
         AVOID_NODE_SPHERE_THREAT,
         AVOID_NODE_SPHERE_OBSTACLE,
     };
-    BSPathingAvoidNode(const BSPathingAvoidNode & aAvoidNode);
+    BSPathingAvoidNode(const BSPathingAvoidNode & aAvoidNode) {
+        Point1.x = aAvoidNode.Point1.x;
+        Point1.y = aAvoidNode.Point1.y;
+        Point1.z = aAvoidNode.Point1.z;
+        Point2.x = aAvoidNode.Point2.x;
+        Point2.y = aAvoidNode.Point2.y;
+        Point2.z = aAvoidNode.Point2.z;
+        fRadius = aAvoidNode.fRadius;
+        fCost = aAvoidNode.fCost;
+        eType = aAvoidNode.eType;
+    }
     BSPathingAvoidNode(const NiPoint3 & arPoint1, const NiPoint3 & arPoint2, float afRadius, float afCost);
     BSPathingAvoidNode(const NiPoint3 & arPoint1, float arPoint2, float afRadius, BSPathingAvoidNode::AVOID_NODE_TYPE afCost);
     BSPathingAvoidNode(const NiPoint3 & arPoint, float afRadius, float afCost);
-    BSPathingAvoidNode();
+    BSPathingAvoidNode() {}
     float GetCostForPoint(const NiPoint3 & arPoint) const;
     BSPathingAvoidNode::AVOID_NODE_TYPE GetType() const { return eType; }
     const NiPoint3 & GetPoint1() const { return Point1; }

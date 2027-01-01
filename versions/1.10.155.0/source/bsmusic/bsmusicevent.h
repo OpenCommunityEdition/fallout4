@@ -15,7 +15,11 @@ struct BSMusicEvent {
 private:
     BSMusicEvent(const BSMusicEvent &);
 public:
-    BSMusicEvent(BSIMusicType * apMusicType, BSMusicEvent::MUSIC_MESSAGE_TYPE aeMsgType, const char * apDebugMessage);
+    BSMusicEvent(BSIMusicType * apMusicType, BSMusicEvent::MUSIC_MESSAGE_TYPE aeMsgType, const char * apDebugMessage) :
+        pMusicType(apMusicType),
+        eMsgType(aeMsgType),
+        pDebugMessage(apDebugMessage) {
+    }
 private:
     BSMusicEvent & operator=(const BSMusicEvent &);
 public:

@@ -18,7 +18,7 @@ public:
         bool operator==(const Scaleform::Render::RenderQueue::Iterator &) const;
         bool operator!=(const Scaleform::Render::RenderQueue::Iterator &) const;
         void operator++();
-        Scaleform::Render::RenderQueueItem * GetItem() const;
+        Scaleform::Render::RenderQueueItem * GetItem() const { return &pQueue->pQueue[QueuePos]; }
         bool IsAtTail() const;
         bool IsAtHead() const;
     private:
@@ -31,7 +31,7 @@ public:
     void Shutdown();
     Scaleform::Render::RenderQueueItem * ReserveHead();
     void AdvanceHead();
-    Scaleform::Render::RenderQueueItem * GetTailItem();
+    Scaleform::Render::RenderQueueItem * GetTailItem() { return &pQueue[QueueTail]; }
     void AdvanceTail();
     Scaleform::Render::RenderQueue::Iterator GetHead();
     Scaleform::Render::RenderQueue::Iterator GetTail();
@@ -79,9 +79,9 @@ public:
     void BeginFrame();
     void Flush();
     void ProcessQueue(Scaleform::Render::RenderQueueProcessor::QueueProcessMode);
-    Scaleform::Render::RenderQueueProcessor::QueueProcessFilter GetQueuePrepareFilter() const;
+    Scaleform::Render::RenderQueueProcessor::QueueProcessFilter GetQueuePrepareFilter() const { return QueuePrepareFilter; }
     void SetQueuePrepareFilter(Scaleform::Render::RenderQueueProcessor::QueueProcessFilter);
-    Scaleform::Render::RenderQueueProcessor::QueueProcessFilter GetQueueEmitFilter() const;
+    Scaleform::Render::RenderQueueProcessor::QueueProcessFilter GetQueueEmitFilter() const { return QueueEmitFilter; }
     void SetQueueEmitFilter(Scaleform::Render::RenderQueueProcessor::QueueProcessFilter);
     Scaleform::Render::RQPrepareBuffer * GetPrepareItemBuffer() { return &PrepareItemBuffer; }
     Scaleform::Render::RQEmitBuffer * GetEmitItemBuffer() { return &EmitItemBuffer; }

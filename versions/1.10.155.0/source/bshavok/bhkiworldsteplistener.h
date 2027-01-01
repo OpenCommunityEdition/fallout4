@@ -22,17 +22,28 @@ private:
     virtual void AfterWholePhysicsUpdate_GenerateGraphImpl(int, hkTaskGraph *);
     virtual void AfterWholePhysicsUpdate_FinishImpl();
 public:
-    bhkIWorldStepListener();
-    void BeforeWholePhysicsUpdate_GenerateGraph(int aiNumThreads, hkTaskGraph *apTaskGraphOut, BSTArray<BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>, BSTArrayHeapAllocator> *apDeferredReleaseColObjs);
-    void BeforeWholePhysicsUpdate_Finish();
+    bhkIWorldStepListener() : pDeferredReleaseColObjs(0) {}
+    void BeforeWholePhysicsUpdate_GenerateGraph(int aiNumThreads, hkTaskGraph *apTaskGraphOut, BSTArray<BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>, BSTArrayHeapAllocator> *apDeferredReleaseColObjs) {
+        pDeferredReleaseColObjs = apDeferredReleaseColObjs;
+        BeforeWholePhysicsUpdate_GenerateGraphImpl(aiNumThreads, apTaskGraphOut);
+    }
+    void BeforeWholePhysicsUpdate_Finish() { BeforeWholePhysicsUpdate_FinishImpl(); }
     void BeforeAnyPhysicsStep_GenerateGraph(int aiNumThreads, hkTaskGraph *apTaskGraphOut, float afPctTotalStep, float afSubStepTime);
-    void BeforeAnyPhysicsStep_Finish(float afPctTotalStep, float afSubStepTime);
+    void BeforeAnyPhysicsStep_Finish(float afPctTotalStep, float afSubStepTime) {
+        BeforeAnyPhysicsStep_FinishImpl(afPctTotalStep, afSubStepTime);
+    }
     void BetweenPhysicsCollideAndSolve_GenerateGraph(int aiNumThreads, hkTaskGraph *apTaskGraphOut, hknpSolverData *apSolverData, float afPctTotalStep, float afSubStepTime);
-    void BetweenPhysicsCollideAndSolve_Finish(hknpSolverData *apSolverData, float afPctTotalStep, float afSubStepTime);
+    void BetweenPhysicsCollideAndSolve_Finish(hknpSolverData *apSolverData, float afPctTotalStep, float afSubStepTime) {
+        BetweenPhysicsCollideAndSolve_FinishImpl(apSolverData, afPctTotalStep, afSubStepTime);
+    }
     void AfterAnyPhysicsStep_GenerateGraph(int aiNumThreads, hkTaskGraph *apTaskGraphOut, float afPctTotalStep, float afSubStepTime);
-    void AfterAnyPhysicsStep_Finish(float afPctTotalStep, float afSubStepTime);
-    void AfterWholePhysicsUpdate_GenerateGraph(int aiNumThreads, hkTaskGraph *apTaskGraphOut);
-    void AfterWholePhysicsUpdate_Finish();
+    void AfterAnyPhysicsStep_Finish(float afPctTotalStep, float afSubStepTime) {
+        AfterAnyPhysicsStep_FinishImpl(afPctTotalStep, afSubStepTime);
+    }
+    void AfterWholePhysicsUpdate_GenerateGraph(int aiNumThreads, hkTaskGraph *apTaskGraphOut) {
+        AfterWholePhysicsUpdate_GenerateGraphImpl(aiNumThreads, apTaskGraphOut);
+    }
+    void AfterWholePhysicsUpdate_Finish() { AfterWholePhysicsUpdate_FinishImpl(); }
 protected:
     BSTArray<BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>, BSTArrayHeapAllocator> *pDeferredReleaseColObjs;
 };

@@ -26,7 +26,7 @@ public:
     typedef Scaleform::List<Scaleform::HeapPT::AllocEngine::TinyBlock, Scaleform::HeapPT::AllocEngine::TinyBlock> TinyListType;
     AllocEngine(Scaleform::SysAllocPaged *, Scaleform::MemoryHeapPT *, unsigned int, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
     ~AllocEngine();
-    bool IsValid() const;
+    bool IsValid() const { return Valid; }
     unsigned __int64 SetLimit(unsigned __int64);
     void SetLimitHandler(void *);
     void FreeAll();

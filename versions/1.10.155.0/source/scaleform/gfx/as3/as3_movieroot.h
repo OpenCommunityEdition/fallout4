@@ -240,7 +240,11 @@ public:
     };
     struct ActionQueueEntry {
         ActionQueueEntry();
-        void Reset();
+        void Reset() {
+            pInsertEntry = 0;
+            pLastEntry = 0;
+            pActionRoot = 0;
+        }
         Scaleform::GFx::AS3::MovieRoot::ActionEntry * pActionRoot;  // 0x0
         Scaleform::GFx::AS3::MovieRoot::ActionEntry * pInsertEntry;  // 0x8
         Scaleform::GFx::AS3::MovieRoot::ActionEntry * pLastEntry;  // 0x10
@@ -248,7 +252,7 @@ public:
     struct ActionQueueType {
         ActionQueueType(Scaleform::MemoryHeap *);
         ~ActionQueueType();
-        Scaleform::MemoryHeap * GetMovieHeap() const;
+        Scaleform::MemoryHeap * GetMovieHeap() const { return pHeap; }
         Scaleform::GFx::AS3::MovieRoot::ActionEntry * GetNewEntry();
         Scaleform::GFx::AS3::MovieRoot::ActionEntry * InsertEntry(Scaleform::GFx::AS3::MovieRoot::ActionLevel);
         Scaleform::GFx::AS3::MovieRoot::ActionEntry * PrependEntry(Scaleform::GFx::AS3::MovieRoot::ActionLevel);
@@ -290,7 +294,7 @@ public:
     virtual ~MovieRoot();
     Scaleform::GFx::MovieDefImpl * GetMovieDefImpl() const;
     void SetMovieDefImpl(Scaleform::GFx::MovieDefImpl *) const;
-    Scaleform::MemoryHeap * GetMovieHeap() const;
+    Scaleform::MemoryHeap * GetMovieHeap() const { return pMovieImpl->pHeap; }
     virtual Scaleform::GFx::ASStringManager * GetStringManager() const;
     Scaleform::GFx::AS3::StringManager * GetStringManager() { return &BuiltinsMgr; }
     Scaleform::Log * GetLog() const;

@@ -7,7 +7,16 @@ class NiTexture;
 class ImageSpaceTexture {
 public:
     ImageSpaceTexture(ImageSpaceTexture & aTex);
-    ImageSpaceTexture();
+    ImageSpaceTexture() :
+        bForceAniso(false),
+        pTexture(0),
+        iRenderTarget(-1),
+        iDepthBuffer(-1),
+        iStencilBuffer(-1),
+        iFilterMode(BSGraphics::TEXTURE_FILTER_MODE_NEAREST),
+        iClampMode(BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T),
+        AcquiredTarget(false) {
+    }
     ~ImageSpaceTexture();
     void SetTextureRenderTarget(int aiRenderTarget);
     void SetTextureDepthBuffer(int aiDepthBuffer);

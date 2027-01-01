@@ -70,7 +70,7 @@ public:
 
     void AddStackID(unsigned int auiStackID) {
         BSASSERT(75, auiStackID <= USHRT_MAX, "auiStackID<=USHRT_MAX");
-        if (!IsInSortedArray(usStackIndexA, static_cast<unsigned short>(auiStackID)))
+        if (SortedFind(usStackIndexA, static_cast<unsigned short>(auiStackID)) == UINT_MAX)
             SortedInsert(usStackIndexA, static_cast<unsigned short>(auiStackID));
     }
 

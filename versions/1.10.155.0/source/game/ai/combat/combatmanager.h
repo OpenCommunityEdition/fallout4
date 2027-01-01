@@ -68,7 +68,7 @@ public:
     void EndLoadGame();
     void Revert(BGSLoadGameBuffer *);
     unsigned int GetCombatGroupCount();
-    CombatGroup * GetCombatGroupByIndex(unsigned int auiIndex);
+    CombatGroup * GetCombatGroupByIndex(unsigned int auiIndex) { return CombatGroups.QBase()[auiIndex]; }
     CombatGroup * GetCombatGroup(unsigned int auiGroupID);
     CombatGroup * CreateCombatGroup();
     CombatGroup * SplitPlayerCombatGroup(Actor * apMember);

@@ -285,7 +285,7 @@ public:
     static unsigned int GetTotalIOTaskCount();
     unsigned char GetPriority() const { return GetPriorityFromKey(iKey); }
     void SetPriority(unsigned char acPriority) {
-        iKey = (iKey &0x00ffffffffffffffull) + (static_cast<unsigned __int64>(acPriority) << 56);
+        iKey = (iKey & 0x00ffffffffffffffull) + (static_cast<unsigned __int64>(acPriority) << 56);
     }
     IO_TASK_PRIORITY GetIOTaskPriority() const { return static_cast<IO_TASK_PRIORITY>(GetPriority()); }
     void SetIOTaskPriority(IO_TASK_PRIORITY aePriority) { SetPriority(static_cast<unsigned char>(aePriority)); }

@@ -14,7 +14,7 @@ struct hkDefaultMemoryTrackerAllocator;
 template <class T, class Allocator> class hkArray;
 
 struct hkDefaultMemoryTrackerAllocator {
-    hkMemoryAllocator &get(void *);
+    hkMemoryAllocator &get(void *) { return *s_allocator; }
     static hkMemoryAllocator *s_allocator;
 };
 

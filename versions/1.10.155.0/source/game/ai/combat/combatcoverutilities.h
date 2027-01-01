@@ -4,11 +4,15 @@
 #include "bscore/bstset.h"
 #include "bsmain/bspointerhandle.h"
 #include "bspathfinding/bsfastnavmeshhandles.h"
+#include "bspathfinding/bsnavmesh.h"
 #include "bspathfinding/bsnavmeshhandles.h"
+#include "game/ai/combat/combataimcontroller.h"
 #include "game/ai/combat/combatdefs.h"
 #include "game/ai/combat/combatobject.h"
 #include "game/ai/combat/combatpath.h"
 #include "game/ai/combat/combatpathingpolicy.h"
+#include "game/ai/combat/combatpathingrequest.h"
+#include "game/ai/combat/combatpathutilities.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/actordefshared.h"
@@ -635,7 +639,10 @@ public:
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatCoverSearchDebugData");
+        return uiclassType;
+    }
 protected:
     NiPointer<CombatCoverSearch> spCoverSearch;  // 0x10
     NiPointer<CombatPathingDebugData> spPathingDebugData;  // 0x18

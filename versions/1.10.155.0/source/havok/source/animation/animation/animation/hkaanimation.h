@@ -69,7 +69,7 @@ public:
     hkaAnimation::AnimationType getType() const { return m_type; }
     void sampleSingleTransformTrack(float, short, hkQsTransformf *) const;
     void sampleSingleFloatTrack(float, short, float *) const;
-    hkBool hasExtractedMotion() const;
+    hkBool hasExtractedMotion() const { return hkBool(m_extractedMotion != 0); }
     void setExtractedMotion(const hkaAnimatedReferenceFrame *);
     const hkaAnimatedReferenceFrame * getExtractedMotion() const { return m_extractedMotion; }
     void getFrameAndDelta(float, unsigned int &, float &) const;

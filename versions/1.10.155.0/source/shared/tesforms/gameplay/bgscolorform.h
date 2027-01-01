@@ -18,7 +18,7 @@ public:
     void SetRemappingIndex(float);
     bool QPlayable() const { return uiFlags & 1; }
     void SetPlayable(bool);
-    bool QIsRemappingIndex() const;
+    bool QIsRemappingIndex() const { return (uiFlags & 2) > 0; }
     bool QUsesExtendedLUT() const;
     void SetUsesExtendLUT(bool);
     const TESCondition &QConditions() const { return Conditions; }

@@ -16,7 +16,7 @@ class ControlMap : public BSTSingletonSDM<ControlMap, BSTSingletonSDMOpStaticBuf
 public:
     struct UserEventMapping {
         UserEventMapping();
-        int QInputKey() const;
+        int QInputKey() const { return iInputKey; }
         BSFixedString EventID;  // 0x0
         int iInputKey;  // 0x8
         unsigned char byIndexInContext;  // 0xc

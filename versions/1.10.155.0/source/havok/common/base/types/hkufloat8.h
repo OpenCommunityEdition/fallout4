@@ -15,7 +15,7 @@ public:
     HK_DECLARE_POD_TYPE();
     hkUFloat8(const double);
     hkUFloat8(const float);
-    hkUFloat8();
+    hkUFloat8() {}
     bool isZero() const;
     void setZero();
     bool isMax() const;

@@ -29,11 +29,11 @@ public:
             NEED_TEST,
         };
         Record(NiAVObject *pkRoot, NiAVObject *pkObject, int iMaxDepth, int iBinSize);
-        NiAVObject *GetRoot();
+        NiAVObject *GetRoot() { return m_pkRoot; }
         void SetAVObject(NiAVObject *);
-        NiAVObject *GetAVObject();
-        int GetMaxDepth();
-        int GetBinSize();
+        NiAVObject *GetAVObject() { return m_pkObject; }
+        int GetMaxDepth() { return m_iMaxDepth; }
+        int GetBinSize() { return m_iBinSize; }
         bool m_bLocked;
         IntersectCacheMode m_eIntersectCache;
     protected:

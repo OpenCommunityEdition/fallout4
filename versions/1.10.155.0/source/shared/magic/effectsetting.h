@@ -297,7 +297,7 @@ private:
     void SetFlags(unsigned int aiFlags) { data.iFlags = aiFlags; }
     void SetNumCounterEffects(short);
 public:
-    static const unsigned int uiTypeID;
+    static const unsigned int uiTypeID = MGEF_ID;
     bool (*pFilterValidationFunction)(EffectSetting *, void *);  // 0x60
     void * pFilterValidationItem;  // 0x68
 protected:

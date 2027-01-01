@@ -21,9 +21,13 @@ public:
         ASSUMED_STATE_STOPPED,
         ASSUMED_STATE_PAUSED,
     };
-    BSSoundHandle(unsigned int auiID);
-    BSSoundHandle();
-    void Clear();
+    BSSoundHandle(unsigned int auiID) : iSoundID(auiID), bAssumeSuccess(false), eState(0) {}
+    BSSoundHandle() : iSoundID(0xFFFFFFFF), bAssumeSuccess(false), eState(0) {}
+    void Clear() {
+        iSoundID = 0xFFFFFFFF;
+        bAssumeSuccess = false;
+        eState = 0;
+    }
     bool Play();
     bool PlayAfter(unsigned __int64 aiDelay);
     bool Pause();
@@ -55,7 +59,7 @@ public:
     unsigned int GetPlaybackPosition() const;
     void SetFollowsListener(bool abFollowsListener);
     void SetCompletionCallback(void (*apfnCallback)(void *, bool), void * apContext);
-    static void SetAddMovingSoundCallback(void (*apfnCallback)(NiAVObject *));
+    static void SetAddMovingSoundCallback(void (*apfnCallback)(NiAVObject *)) { pfnAddMovingSoundCallback = apfnCallback; }
     bool Release(bool abImmediate);
     bool NonForwardingRelease(bool abImmediate);
     bool FadeTo(unsigned short ausTargetAttenuation, unsigned short ausMilliseconds);
@@ -68,7 +72,7 @@ public:
     bool operator==(unsigned int) const;
     bool operator==(const BSSoundHandle &) const;
     bool operator!=(unsigned int aCmp);
-    bool operator!=(const BSSoundHandle & aCmp) const;
+    bool operator!=(const BSSoundHandle & aCmp) const { return aCmp.iSoundID != iSoundID; }
     static const BSSoundHandle NullHandle;
 protected:
     static void (*pfnAddMovingSoundCallback)(NiAVObject *);

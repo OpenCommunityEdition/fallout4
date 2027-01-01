@@ -20,7 +20,7 @@ private:
 public:
     MovementActorAvoidanceParameters();
     ~MovementActorAvoidanceParameters();
-    bool QAvoidAnyActors() const;
+    bool QAvoidAnyActors() const { return (uiFlags & 3) != 1; }
     bool ShouldAvoidActor(unsigned int aiThisActorID, const MovementAvoidancePriority & arThisActorPriority, unsigned int aiOtherActorID, const MovementAvoidancePriority & arOtherActorPriority) const;
     bool ShouldAvoidActor(unsigned int aiThisActorID, unsigned int aiOtherActorID) const;
     bool QSlowDownToAvoidActors() const;

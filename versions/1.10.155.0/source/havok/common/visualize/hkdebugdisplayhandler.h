@@ -19,7 +19,7 @@ template <class T> class hkArrayBase;
 class hkDebugDisplayHandler {
 public:
     typedef unsigned __int64 Hash;
-    virtual ~hkDebugDisplayHandler();
+    virtual ~hkDebugDisplayHandler() {}
     virtual hkResult addGeometry(hkDisplayGeometry *, unsigned __int64, int, unsigned __int64);
     virtual hkResult addGeometry(const hkArrayBase<hkDisplayGeometry *> &, const hkTransformf &, unsigned __int64, int, unsigned __int64, hkGeometry::GeometryType) = 0;
     virtual hkResult addGeometryInstance(unsigned __int64, const hkTransformf &, unsigned __int64, int, unsigned __int64) = 0;
@@ -44,8 +44,10 @@ public:
     virtual hkResult displayLine2d(const hkVector4f &, const hkVector4f &, unsigned int, int, int) = 0;
     virtual hkResult displayTriangle2d(const hkVector4f &, const hkVector4f &, const hkVector4f &, unsigned int, int, int) = 0;
     virtual hkResult displayText2d(const char *, const hkVector4f &, float, unsigned int, int, int) = 0;
-    virtual hkResult displayAnnotation(const char *, int, int);
-    virtual hkResult displayBone(const hkVector4f &, const hkVector4f &, const hkQuaternionf &, unsigned int, int);
+    virtual hkResult displayAnnotation(const char *, int, int) { return hkResult(HK_SUCCESS); }
+    virtual hkResult displayBone(const hkVector4f &, const hkVector4f &, const hkQuaternionf &, unsigned int, int) {
+        return hkResult(HK_SUCCESS);
+    }
     virtual hkResult displayGeometry(const hkArrayBase<hkDisplayGeometry *> &, const hkTransformf &, unsigned int, int, int) = 0;
     virtual hkResult displayGeometry(const hkArrayBase<hkDisplayGeometry *> &, unsigned int, int, int) = 0;
     virtual hkResult sendMemStatsDump(const char *, int) = 0;
@@ -54,8 +56,12 @@ public:
     virtual void unlockForUpdate() {}
     virtual hkResult addGeometryLazily(const hkReferencedObject *, hkDisplayGeometryBuilder *, const hkTransformf &, unsigned __int64, int, unsigned __int64);
     virtual hkBool doesSupportHashes() const;
-    virtual hkResult addGeometryHash(const hkReferencedObject *, hkDisplayGeometryBuilder *, const unsigned __int64 &, const hkAabb &, unsigned int, const hkTransformf &, unsigned __int64, int);
-    virtual hkResult updateGeometryVerts(unsigned __int64, const hkArray<hkVector4f, hkContainerHeapAllocator> &, int);
+    virtual hkResult addGeometryHash(const hkReferencedObject *, hkDisplayGeometryBuilder *, const unsigned __int64 &, const hkAabb &, unsigned int, const hkTransformf &, unsigned __int64, int) {
+        return hkResult(HK_FAILURE);
+    }
+    virtual hkResult updateGeometryVerts(unsigned __int64, const hkArray<hkVector4f, hkContainerHeapAllocator> &, int) {
+        return hkResult(HK_SUCCESS);
+    }
     hkResult updateGeometry(const hkQsTransformf &, unsigned __int64, int);
     hkResult skinGeometry(unsigned __int64 *, int, const hkQsTransformf *, int, const hkQsTransformf &, int);
     void displayFrame(const hkTransformf &, float, int, int);

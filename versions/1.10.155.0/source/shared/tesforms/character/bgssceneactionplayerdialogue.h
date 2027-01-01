@@ -53,7 +53,9 @@ public:
     virtual void SetInput();
     TESTopic *QNPCResponseTopic(SCENE_ACTION_PLAYER_RESPONSE_TYPE aeType) const { return pNPCResponseTopicsA[aeType]; }
     void SetNPCResponseTopic(SCENE_ACTION_PLAYER_RESPONSE_TYPE aeType, TESTopic *apTopic) { pNPCResponseTopicsA[aeType] = apTopic; }
-    bool QNPCResponseUsesSubtype(SCENE_ACTION_PLAYER_RESPONSE_TYPE aeType) const;
+    bool QNPCResponseUsesSubtype(SCENE_ACTION_PLAYER_RESPONSE_TYPE aeType) const {
+        return (iFlags & BGSSceneActionConversationBase::pResponseUsesSubtypeFlagA[aeType + 4]) != 0;
+    }
     void SetNPCResponseUsesSubType(SCENE_ACTION_PLAYER_RESPONSE_TYPE, bool);
     void SetNPCResponseSubtypeKeyword(SCENE_ACTION_PLAYER_RESPONSE_TYPE aeType, BGSKeyword *apKeyword) {
         pNPCResponseSubtypeKeywordsA[aeType] = apKeyword;

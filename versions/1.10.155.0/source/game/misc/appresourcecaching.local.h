@@ -6,6 +6,7 @@
 #include "bscore/bstset.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstsmallarray.h"
+#include "bscore/bsttuple.h"
 #include "bsresource/bsresourcecachedrive.h"
 #include "bsresource/bsresourceid.h"
 #include "bssystem/bstsmartpointer.h"
@@ -35,7 +36,7 @@ public:
     ~HPol();
     static unsigned int Hash(const T &aKey);
 private:
-    const AppResourceCaching::Internal::HPol<T> & operator=(const AppResourceCaching::Internal::HPol<T> &);
+    const AppResourceCaching::Internal::HPol<T> &operator=(const AppResourceCaching::Internal::HPol<T> &);
 };
 
 }  // namespace Internal
@@ -68,7 +69,7 @@ class Manager : public BSTEventSink<BSResource::NameFoundEvent>, public BSTEvent
     void AddESMOp(const char *, BSResource::Location &, unsigned int);
     void RegisterForEvents();
     void UnregisterForEvents();
-    Manager(const AppResourceCaching::Manager &);
+    Manager(const Manager &);
 public:
     Manager();
     virtual ~Manager();
@@ -82,7 +83,7 @@ public:
     virtual BSEventNotifyControl ProcessEvent(const BSResource::NameFoundEvent &, BSTEventSource<BSResource::NameFoundEvent> *);
     void AddPendingESM(const BSFixedString &, BSResource::LooseFileLocation *);
 private:
-    const AppResourceCaching::Manager & operator=(const AppResourceCaching::Manager &);
+    const Manager &operator=(const Manager &);
     BSTHashMap<unsigned int, unsigned int, NameSet::MPol> WildCardSet;
     BSTHashMap<BSResource::ID, unsigned int, NameSet::MPol> ArchiveSet;
     BSTSet<BSResource::ID> RegisteredArchives;

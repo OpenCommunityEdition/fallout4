@@ -46,7 +46,7 @@ public:
     unsigned int QStartPhase() const { return iStartPhase; }
     unsigned int QEndPhase() const { return iEndPhase; }
     unsigned int QActor() const { return iActorID; }
-    unsigned int QID() const;
+    unsigned int QID() const { return iUniqueID; }
     bool QDontSetComplete() const { return (iFlags & 0x2000) ? true : false; }
     void SetDontSetComplete(bool abComplete) {
         if (abComplete)
@@ -55,10 +55,10 @@ public:
             iFlags &= ~0x2000;
     }
     void SetActionCanEnd(bool);
-    bool QComplete();
+    bool QComplete() { return bActionComplete; }
     void SetActionComplete(bool abDone);
     bool GetInPhaseRange(unsigned int aiNum);
-    bool QActive() const;
+    bool QActive() const { return bActive; }
     void SetActive(bool abFlag) { bActive = abFlag; }
 protected:
     unsigned int iActorID;

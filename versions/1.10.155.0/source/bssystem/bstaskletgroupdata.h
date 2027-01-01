@@ -9,7 +9,7 @@ private:
     virtual void ForceProcess(float) = 0;
     virtual void SetMaxConcurrent(unsigned int);
 public:
-    BSTaskletGroupData();
+    BSTaskletGroupData() : bComplete(true) {}
 protected:
     bool QComplete() const { return bComplete; }
     bool bComplete;

@@ -10,6 +10,6 @@ struct LoadedBehavior {
     LoadedBehavior(const LoadedBehavior & apLoadedBehavior);
     LoadedBehavior(hkbBehaviorGraph * apLoadedBehavior);
     LoadedBehavior();
-    bool operator==(const LoadedBehavior & arLoadedBehavior) const;
+    bool operator==(const LoadedBehavior & arLoadedBehavior) const { return spLoadedBehavior == arLoadedBehavior.spLoadedBehavior; }
     BSTSmartPointer<hkbBehaviorGraph, BSTSmartPointerHavokRefCount> spLoadedBehavior;  // 0x0
 };

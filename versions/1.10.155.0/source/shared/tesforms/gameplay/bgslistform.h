@@ -17,7 +17,7 @@ public:
     virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
     int GetItemIndex(const TESForm *apForm) const;
-    bool ContainsItem(const TESForm *apForm) const;
+    bool ContainsItem(const TESForm *apForm) const { return GetItemIndex(apForm) >= 0; }
     const TESForm *GetItemAtIndex(unsigned int auiIndex) const;
     TESForm *GetItemAtIndex(unsigned int auiIndex);
     TESForm *GetItemAtFormListIndex(unsigned int auiIndex);

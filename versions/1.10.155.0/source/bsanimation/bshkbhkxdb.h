@@ -83,8 +83,12 @@ struct DBTraits {
     public:
         ArgsType(bool * apLoadedToken, const BSFixedString & arDBDataType);
         ArgsType() : pLoadedToken(0) {}
-        ~ArgsType();
-        const BShkbHkxDB::DBTraits::ArgsType & operator=(const BShkbHkxDB::DBTraits::ArgsType & aRhs);
+        ~ArgsType() {}
+        const BShkbHkxDB::DBTraits::ArgsType & operator=(const BShkbHkxDB::DBTraits::ArgsType & aRhs) {
+            pLoadedToken = aRhs.pLoadedToken;
+            DBDataType = aRhs.DBDataType;
+            return *this;
+        }
         void SetLoaded() const;
         const bool * QToken() const;
         const BSFixedString & QDBDataType() const { return DBDataType; }
@@ -168,7 +172,7 @@ class NameContext : public BSResource::NameContext {
     NameContext(const BShkbHkxDB::NameContext & apNameText);
 public:
     NameContext(const char * apNameText);
-    ~NameContext();
+    ~NameContext() {}
 private:
     BShkbHkxDB::NameContext & operator=(const BShkbHkxDB::NameContext &);
 };

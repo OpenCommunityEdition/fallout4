@@ -49,7 +49,7 @@ public:
     void GetActiveTimeRange(float &arBeginTime, float &arEndTime, bool aZeroRangeOnError) const;
 protected:
     NiInterpolator();
-    bool TimeHasChanged(float fTime);
+    bool TimeHasChanged(float fTime) { return fTime != m_fLastTime; }
 public:
     static const NiRTTI ms_RTTI;
     static const unsigned char INVALID_BOOL;

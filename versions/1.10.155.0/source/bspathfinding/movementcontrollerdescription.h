@@ -11,7 +11,12 @@ struct MovementControllerLoadedSetDescription {
 
 struct MovementControllerActiveSetDescription {
     struct Description {
-        Description(const MovementControllerActiveSetDescription::Description & arArbiterDesc);
+        Description(const MovementControllerActiveSetDescription::Description & arArbiterDesc) :
+            Identifier(arArbiterDesc.Identifier),
+            MovementState(arArbiterDesc.MovementState),
+            pInitBuffer(arArbiterDesc.pInitBuffer),
+            uiInitBufferSize(arArbiterDesc.uiInitBufferSize) {
+        }
         Description(const BSFixedString &, const BSFixedString &, const char *, unsigned int);
     private:
         const MovementControllerActiveSetDescription::Description & operator=(const MovementControllerActiveSetDescription::Description &);

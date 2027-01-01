@@ -30,11 +30,23 @@ public:
     };
     struct StreamPacket : public BSIntrusiveRefCounted {
         StreamPacket();
-        bool QLastPacket() const;
-        void SetLastPacket(bool abLast);
+        bool QLastPacket() const { return (uiFlags & 1) != 0; }
+        void SetLastPacket(bool abLast) {
+            if (abLast)
+                uiFlags |= 1;
+            else
+                uiFlags &= ~0x1;
+        }
         bool QInFlight() const;
-        void SetInFlight(bool abFlying);
-        bool QContainsByte(unsigned int auiQueryByte) const;
+        void SetInFlight(bool abFlying) {
+            if (abFlying)
+                uiFlags |= 2;
+            else
+                uiFlags &= ~0x2;
+        }
+        bool QContainsByte(unsigned int auiQueryByte) const {
+            return auiQueryByte >= uiDataOffset && auiQueryByte < uiDataOffset + uiPlaybackBufferUtilization;
+        }
         void QueueRelease();
         bool PerformRelease();
         static const unsigned int uiMaxWMAPacketCountC;
@@ -65,12 +77,12 @@ public:
     bool DoTestAsyncOpenReady();
     bool DoFinishAsyncOpen();
     bool InitWithExternalData(BSExternalAudioIO::ExternalLoad * apPayload);
-    const RiffFile::XAudio2CompatibleFormat & QFormat() const;
-    const RiffFile::RiffMetaData & QMetaData() const;
-    const BSXAudio2DataSrc::XAud2SoundBuffer & QBuffer() const;
-    unsigned int QSourceChannels() const;
-    unsigned int QDPDSPacketCount() const;
-    const unsigned int * QDPDSPacketArray() const;
+    const RiffFile::XAudio2CompatibleFormat & QFormat() const { return XA2Format; }
+    const RiffFile::RiffMetaData & QMetaData() const { return RiffData; }
+    const BSXAudio2DataSrc::XAud2SoundBuffer & QBuffer() const { return LeadBuff; }
+    unsigned int QSourceChannels() const { return XA2Format.WavFmt.Format.nChannels; }
+    unsigned int QDPDSPacketCount() const { return RiffData.uiDPDSPackets; }
+    const unsigned int * QDPDSPacketArray() const { return pDPDSArray; }
     void GetLoopPoints(unsigned int & arLoopStart, unsigned int & arLoopEnd) const;
     unsigned int GetTotalSamples() const;
     unsigned int GetPlayBegin() const;
@@ -109,7 +121,10 @@ struct BSXAudio2StreamEvent {
 private:
     BSXAudio2StreamEvent(const BSXAudio2StreamEvent &);
 public:
-    BSXAudio2StreamEvent(BSXAudio2DataSrc::StreamPacket & arPacket, BSXAudio2StreamEvent::EventType aeEventType);
+    BSXAudio2StreamEvent(BSXAudio2DataSrc::StreamPacket & arPacket, BSXAudio2StreamEvent::EventType aeEventType) :
+        rPacket(arPacket),
+        eType(aeEventType) {
+    }
 private:
     BSXAudio2StreamEvent & operator=(const BSXAudio2StreamEvent &);
 public:
@@ -123,21 +138,24 @@ public:
 private:
     BSXAudio2StreamState(const BSXAudio2StreamState &);
     BSXAudio2StreamState & operator=(const BSXAudio2StreamState &);
-    bool QSeeking();
-    void SetSeekDone();
-    void SetReadDone();
+    bool QSeeking() { return iDesiredDataOffset >= 0; }
+    void SetSeekDone() { iDesiredDataOffset = -1; }
+    void SetReadDone() { cActivePacketIndex = -1; }
     void OnPacketReady(BSXAudio2DataSrc::StreamPacket & arPacket);
 public:
     ~BSXAudio2StreamState();
-    bool QReadPending() const;
-    BSXAudio2LoopState QLoopState() const;
-    void SetLoopState(BSXAudio2LoopState aIn);
+    bool QReadPending() const { return cActivePacketIndex >= 0; }
+    BSXAudio2LoopState QLoopState() const { return LoopState; }
+    void SetLoopState(BSXAudio2LoopState aIn) { LoopState = aIn; }
     unsigned int GetActivePacketCount() const;
     void GetActivePackets(BSScrapArray<BSXAudio2DataSrc::StreamPacket *> & arOutArray) const;
     void RegisterForStreamEvents(BSTEventSink<BSXAudio2StreamEvent> * apSink);
     void UnregisterForStreamEvents(BSTEventSink<BSXAudio2StreamEvent> * apSink);
-    void Start();
-    void Stop();
+    void Start() { bStopped = false; }
+    void Stop() {
+        bResetQueued = false;
+        bStopped = true;
+    }
     void Update();
     void ResetStream();
     void Seek(unsigned int auiDataOffset);

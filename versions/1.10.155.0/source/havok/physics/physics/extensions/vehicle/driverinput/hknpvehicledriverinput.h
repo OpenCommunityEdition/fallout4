@@ -15,7 +15,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hknpVehicleDriverInputStatus);
     static const hkClass &staticClass();
     hknpVehicleDriverInputStatus(hkFinishLoadedObjectFlag);
-    hknpVehicleDriverInputStatus();
+    hknpVehicleDriverInputStatus() {}
     virtual ~hknpVehicleDriverInputStatus() {}
     static const hkInternalClassMember Members[];
 };
@@ -34,6 +34,6 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hknpVehicleDriverInput);
     static const hkClass &staticClass();
     hknpVehicleDriverInput(hkFinishLoadedObjectFlag);
-    hknpVehicleDriverInput();
+    hknpVehicleDriverInput() {}
     static const hkInternalClassMember Members[];
 };

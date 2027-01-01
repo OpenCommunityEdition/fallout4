@@ -20,7 +20,7 @@ class hkSerializeDeprecated : public hkReferencedObject, public hkSingleton<hkSe
 public:
     struct XmlPackfileHeader {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(XmlPackfileHeader);
-        bool supportsPredicates() const;
+        bool supportsPredicates() const { return m_classVersion >= 10; }
         int m_classVersion;
         hkStringPtr m_contentsVersion;
         hkStringPtr m_topLevelObject;
@@ -34,6 +34,6 @@ public:
     virtual hkObjectResource *loadOldPackfileOnHeap(hkStreamReader &, const hkSerializeUtil::FormatDetails &, hkSerializeUtil::ErrorDetails *);
     virtual hkResult readXmlPackfileHeader(hkStreamReader *, XmlPackfileHeader &, hkSerializeUtil::ErrorDetails *);
     HK_DECLARE_CLASS_ALLOCATOR(hkSerializeDeprecated);
-    hkSerializeDeprecated();
+    hkSerializeDeprecated() {}
     static void initDeprecated();
 };

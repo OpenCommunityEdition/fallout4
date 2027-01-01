@@ -266,7 +266,7 @@ bool Streamer<Handle, QUEUE_SIZE>::QProcessed(const EntryType *apEntry) {
 template <class Handle, int QUEUE_SIZE>
 typename Streamer<Handle, QUEUE_SIZE>::StreamRequest *Streamer<Handle, QUEUE_SIZE>::PruneHeadProcessed(StreamRequest **appDeadHead) {
     StreamRequest *preq = pLowest;
-    while (preq &&QProcessed(preq->pEntry)) {
+    while (preq && QProcessed(preq->pEntry)) {
         StreamRequest *pnext = SchedTree::GetSuccessor(preq);
         UnscheduleRequest(preq, pnext);
         TableRemove(preq);
@@ -478,7 +478,7 @@ typename Streamer<Handle, QUEUE_SIZE>::EntryType *Streamer<Handle, QUEUE_SIZE>::
             preq->pRight = pdead;
             pdead = preq;
         }
-    } while (!pentry &&ConsumeToSchedule(&pdead));
+    } while (!pentry && ConsumeToSchedule(&pdead));
     ReleaseRequestList(pdead);
     return pentry;
 }
@@ -499,7 +499,7 @@ typename Streamer<Handle, QUEUE_SIZE>::EntryType *Streamer<Handle, QUEUE_SIZE>::
             preq->pRight = pdead;
             pdead = preq;
         }
-    } while (!pentry &&ConsumeToSchedule(&pdead));
+    } while (!pentry && ConsumeToSchedule(&pdead));
     ReleaseRequestList(pdead);
     return pentry;
 }

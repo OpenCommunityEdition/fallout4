@@ -34,7 +34,7 @@ public:
     hkXmlStreamParser(hkStreamReader *);
     hkSubString getBlockName() const;
     Token getToken() const;
-    const hkArray<const char *, hkContainerHeapAllocator> &getKeys() const;
+    const hkArray<const char *, hkContainerHeapAllocator> &getKeys() const { return m_keys; }
     hkResult getValue(const char *, hkSubString &) const;
     hkResult getIntAttribute(const char *, int &) const;
     hkResult getRealAttribute(const char *, float &) const;

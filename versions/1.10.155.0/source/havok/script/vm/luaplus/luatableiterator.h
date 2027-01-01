@@ -10,11 +10,17 @@ namespace LuaPlus {
 class LuaTableIterator {
 public:
     LuaTableIterator(const hkbInternal::LuaPlus::LuaObject &);
-    ~LuaTableIterator();
-    void Reset();
+    ~LuaTableIterator() {}
+    void Reset() {
+        m_key.AssignNil(m_table.m_state);
+        Next();
+    }
     void Invalidate();
     void Next();
-    hkbInternal::LuaPlus::LuaTableIterator & operator++();
+    hkbInternal::LuaPlus::LuaTableIterator & operator++() {
+        Next();
+        return *this;
+    }
     bool IsValid() const { return m_finished; }
     operator bool() const;
     hkbInternal::LuaPlus::LuaObject & GetKey() { return m_key; }

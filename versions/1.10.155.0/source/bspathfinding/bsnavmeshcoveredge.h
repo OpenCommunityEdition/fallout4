@@ -37,20 +37,24 @@ public:
 class BSNavmeshCoverEdge : public BSNavmeshCoverEdgeBase {
 public:
     BSNavmeshCoverEdge(unsigned short ausLeftVertex, unsigned short ausRightVertex);
-    BSNavmeshCoverEdge();
-    unsigned short QVertex(unsigned int auiDirection) const;
+    BSNavmeshCoverEdge() {}
+    unsigned short QVertex(unsigned int auiDirection) const { return usVertexArray[auiDirection]; }
     unsigned short QVertexIndex(unsigned int auiDirection) const;
     float QVertexPosition(unsigned int auiDirection) const;
-    unsigned char QHeight() const;
+    unsigned char QHeight() const { return uiData & BSNavmeshCoverEdgeBase::HEIGHT_MASK.uiMask; }
     bool QLedgeCover() const;
     bool QMaxHeightCover() const;
     unsigned int QContinuous(unsigned int auiDirection) const;
-    unsigned int QContinuous() const;
+    unsigned int QContinuous() const {
+        return (BSNavmeshCoverEdgeBase::CONTINUOUS_MASK[0].uiMask | BSNavmeshCoverEdgeBase::CONTINUOUS_MASK[1].uiMask) & uiData;
+    }
     bool QConnected(unsigned int auiDirection) const;
     unsigned int QConnectedHeight(unsigned int auiDirection) const;
-    unsigned int QConnectedStart() const;
+    unsigned int QConnectedStart() const { return uiData & BSNavmeshCoverEdgeBase::CONNECTED_START_MASK.uiMask; }
     unsigned int QHasLOS(unsigned int auiDirection) const;
-    unsigned int QHasLOS() const;
+    unsigned int QHasLOS() const {
+        return (BSNavmeshCoverEdgeBase::LOS_MASK[0].uiMask | BSNavmeshCoverEdgeBase::LOS_MASK[1].uiMask) & uiData;
+    }
     unsigned int QLOSDistance(unsigned int auiDirection) const;
     unsigned int QExtendEdge(unsigned int auiDirection) const;
     static unsigned char GetCoverHeight(float afHeight, bool abRoundUp, bool abRoundDown);
@@ -58,15 +62,19 @@ public:
     void Write(BSPathingStreamWrite & arStream) const;
     void Read(BSPathingStreamRead & arStream);
 protected:
-    void SetVertex(unsigned int auiDirection, unsigned short ausVertex);
-    void SetVertexPosition(unsigned int auiDirection, float afPosition);
+    void SetVertex(unsigned int auiDirection, unsigned short ausVertex) { usVertexArray[auiDirection] = ausVertex; }
+    void SetVertexPosition(unsigned int auiDirection, float afPosition) {
+        usVertexArray[auiDirection] = GetVertexPositionIndex(afPosition);
+    }
     void SetHeight(unsigned int auiHeight);
     void SetConnectionData(bool abContinuousLeft, bool abContinuousRight, unsigned int auiConnectedHeightLeft, unsigned int auiConnectedHeightRight, bool abConnectedStart);
     void SetLOSDistance(float afLOSDistanceLeft, float afLOSDistanceRight);
     void SetExtendEdge(bool abExtendLeft, bool abExtendRight);
     void SetData(unsigned int auiData, const BSNavmeshCoverEdgeBase::BitMask & arBitMask);
-    unsigned int QData(const BSNavmeshCoverEdgeBase::BitMask & arBitMask) const;
-    unsigned int QDataShifted(const BSNavmeshCoverEdgeBase::BitMask & arBitMask) const;
+    unsigned int QData(const BSNavmeshCoverEdgeBase::BitMask & arBitMask) const { return uiData & arBitMask.uiMask; }
+    unsigned int QDataShifted(const BSNavmeshCoverEdgeBase::BitMask & arBitMask) const {
+        return (uiData & arBitMask.uiMask) >> arBitMask.uiShift;
+    }
     unsigned short usVertexArray[2];  // 0x0
     unsigned int uiData;  // 0x4
 };

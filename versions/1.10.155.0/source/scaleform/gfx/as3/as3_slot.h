@@ -58,14 +58,14 @@ public:
     ~SlotInfo();
     Scaleform::GFx::AS3::SlotInfo & operator=(const Scaleform::GFx::AS3::SlotInfo &);
     bool IsBound2Value() const;
-    bool IsReadonly() const;
-    bool IsDontEnum() const;
+    bool IsReadonly() const { return ReadOnly != 0; }
+    bool IsDontEnum() const { return DontEnum != 0; }
     void SetDontEnum(bool);
     bool IsDontDelete() const;
     bool IsInternal() const;
-    bool IsCppBinding() const;
+    bool IsCppBinding() const { return CppBinding != 0; }
     bool IsCode() const;
-    bool IsMethod() const;
+    bool IsMethod() const { return BindType == 11; }
     bool IsGetter() const;
     bool IsSetter() const;
     bool IsConst() const;
@@ -80,15 +80,15 @@ public:
     bool IsAnyType() const;
     bool IsClassType() const;
     const Scaleform::GFx::AS3::Abc::TraitInfo * GetTraitInfoPtr() const { return TI; }
-    const Scaleform::GFx::AS3::VMAbcFile * GetFilePtr() const;
+    const Scaleform::GFx::AS3::VMAbcFile * GetFilePtr() const { return File; }
     void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::Object &, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;
     void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;
 private:
     void Bind(Scaleform::GFx::AS3::SlotInfo::BindingType, Scaleform::GFx::AS3::AbsoluteIndex);
 public:
-    const Scaleform::GFx::AS3::Instances::fl::Namespace & GetNamespace() const;
+    const Scaleform::GFx::AS3::Instances::fl::Namespace & GetNamespace() const { return *pNs; }
     Scaleform::GFx::AS3::SlotInfo::BindingType GetBindingType() const;
-    long GetValueInd() const;
+    long GetValueInd() const { return ValueInd; }
     Scaleform::GFx::AS3::AbsoluteIndex GetAValueInd() const;
 private:
     void setNamespace(const Scaleform::GFx::AS3::Instances::fl::Namespace &);

@@ -111,7 +111,7 @@ public:
     void SetPrecutActivation(const unsigned int aPrecutID, BSNavmeshMath::OrientedBoundingBox & arOBB, const bool aIsActive);
     void ApplyActivePrecutsToNavmesh(const BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> & arspNavmesh);
     void ForceRebuild();
-    const BSTSet<unsigned int, BSTScatterTableDefaultHashPolicy> & QActivePrecuts() const;
+    const BSTSet<unsigned int, BSTScatterTableDefaultHashPolicy> & QActivePrecuts() const { return ActivePrecutIDsA; }
 private:
     void SubmitBuildTask();
     void PartitionNavmeshByNormal(const BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> & arspNavmesh, const float aMinPartitionCos, BSScrapArray<DynamicNavmesh::NavmeshPartition> & arOUTPartitions);

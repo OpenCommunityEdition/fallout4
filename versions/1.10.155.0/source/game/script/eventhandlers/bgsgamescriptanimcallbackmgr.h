@@ -92,12 +92,10 @@ public:
 
     void AddEvent(const BSTSmartPointer<BSScript::Object> &apTargetObj) {
         BSTSmartPointer<AnimationEventCallback> pTemp;
-        if (!kEventCallbacks.GetAt(apTargetObj.GetPtr(), pTemp)) {
-            AutoMemContext tempMemContext(MC_VM_SYSTEM, true, BS_FILE, 106);
-            kEventCallbacks.SetAt(apTargetObj.GetPtr(),
-                                  BSTSmartPointer<AnimationEventCallback>(new AnimationEventCallback(apTargetObj, uiSenderFormID,
-                                                                                              sEventName)));
-        }
+        kEventCallbacks.GetAt(apTargetObj.GetPtr(), pTemp);
+        AutoMemContext tempMemContext(MC_VM_SYSTEM, true, BS_FILE, 106);
+        kEventCallbacks.SetAt(apTargetObj.GetPtr(),
+                              BSTSmartPointer<AnimationEventCallback>(new AnimationEventCallback(apTargetObj, uiSenderFormID, sEventName)));
     }
 
     void RemoveEvent(const BSTSmartPointer<BSScript::Object> &apTargetObj) {
@@ -157,7 +155,7 @@ public:
         unsigned int uiFormID;
         BSFixedString sEventName;
     };
-    AnimCallbackMgr() {  }
+    AnimCallbackMgr() {}
     bool AddLatent(const BSTArray<AnimEvent> &akEvent, BSScript::IVirtualMachine *apVM, unsigned int auiStackID);
     bool AddLatent(const AnimEvent &akEvent, BSScript::IVirtualMachine *apVM, unsigned int auiStackID);
     bool AddEvent(const AnimEvent &akEvent, const BSTSmartPointer<BSScript::Object> &apTargetObj);

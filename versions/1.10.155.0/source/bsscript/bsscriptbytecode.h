@@ -236,7 +236,7 @@ public:
     private:
         InstructionFunctor(const InstructionFunctor &);
     public:
-        InstructionFunctor() {  }
+        InstructionFunctor() {}
     private:
         InstructionFunctor &operator=(const InstructionFunctor &);
     };

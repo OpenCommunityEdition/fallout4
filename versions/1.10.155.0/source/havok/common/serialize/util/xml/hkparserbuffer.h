@@ -21,9 +21,9 @@ public:
     char getChar();
     char getCharAt(int) const;
     const char *getLexemeStart() const;
-    const char *getLexemeEnd() const;
-    const char *getCurrentPosition() const;
-    int getLexemeStartIndex() const;
+    const char *getLexemeEnd() const { return m_pos; }
+    const char *getCurrentPosition() const { return m_pos; }
+    int getLexemeStartIndex() const { return m_lexemeStart - m_bufferStart; }
     int getLexemeEndIndex() const;
     hkSubString getLexeme(int, int) const;
     char nextChar();

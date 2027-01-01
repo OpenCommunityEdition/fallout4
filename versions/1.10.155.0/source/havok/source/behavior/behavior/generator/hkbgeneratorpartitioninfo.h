@@ -17,13 +17,13 @@ private:
 public:
     hkbGeneratorPartitionInfo(hkFinishLoadedObjectFlag flag) {}
     hkbGeneratorPartitionInfo();
-    ~hkbGeneratorPartitionInfo();
+    ~hkbGeneratorPartitionInfo() {}
     void initWithPartitionIndices(const hkaSkeleton &, const short *, int);
     void initWithAllPartitions(const hkaSkeleton &);
     void mirror(const hkaSkeleton &, const hkaMirroredSkeleton &);
     void setNumLodBones(const hkaSkeleton &, short);
     void mergePartitionInfos(const hkaSkeleton &, const hkbGeneratorPartitionInfo &);
-    bool hasPartitions() const;
+    bool hasPartitions() const { return m_numMaxPartitions > 0; }
     bool hasRootBone() const;
     bool hasPartitionIndex(const short) const;
     bool hasBoneIndex(const short) const;

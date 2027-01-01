@@ -28,7 +28,8 @@ public:
     AStarNode() : fCost(0.0f), fHeuristic(0.0f), iKey(0), pParentAStarNode(nullptr), ppPrevNode(nullptr), pNextNode(nullptr) {}
 
     AStarNode(const T &arNodeData)
-        : fCost(0.0f), fHeuristic(0.0f), NodeData(arNodeData), iKey(0), pParentAStarNode(nullptr), ppPrevNode(nullptr), pNextNode(nullptr) {}
+        : fCost(0.0f), fHeuristic(0.0f), NodeData(arNodeData), iKey(0), pParentAStarNode(nullptr), ppPrevNode(nullptr),
+                pNextNode(nullptr) {}
 
     ~AStarNode() {}
 

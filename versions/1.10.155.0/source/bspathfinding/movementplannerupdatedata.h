@@ -7,7 +7,7 @@ struct MovementPlannerUpdateDataSmallDelta {
 private:
     MovementPlannerUpdateDataSmallDelta(const MovementPlannerUpdateDataSmallDelta & afTimeDelta);
 public:
-    MovementPlannerUpdateDataSmallDelta(float afTimeDelta);
+    MovementPlannerUpdateDataSmallDelta(float afTimeDelta) : fTimeDelta(afTimeDelta) {}
     MovementPlannerUpdateDataSmallDelta();
 private:
     const MovementPlannerUpdateDataSmallDelta & operator=(const MovementPlannerUpdateDataSmallDelta &);
@@ -19,7 +19,7 @@ struct MovementPlannerUpdateDataLargeDelta {
 private:
     MovementPlannerUpdateDataLargeDelta(const MovementPlannerUpdateDataLargeDelta & afTimeDelta);
 public:
-    MovementPlannerUpdateDataLargeDelta(float afTimeDelta);
+    MovementPlannerUpdateDataLargeDelta(float afTimeDelta) : fTimeDelta(afTimeDelta) {}
     MovementPlannerUpdateDataLargeDelta();
 private:
     const MovementPlannerUpdateDataLargeDelta & operator=(const MovementPlannerUpdateDataLargeDelta &);

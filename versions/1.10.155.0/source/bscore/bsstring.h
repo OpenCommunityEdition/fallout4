@@ -187,7 +187,7 @@ public:
         T *pOldString = pString;
         if (auiMaxLen > QMaxLength()) {
             SetMaxLength(MemoryManagementType::Allocate(auiMaxLen, pString));
-#ifdef F4_BETA
+#ifdef BETAVERSION
             if (auiMaxLen > QMaxLength())
                 BSCoreMessage::Warning("BSString::Set(): Could not allocate full amount of memory asked for with aiMaxLen.");
 #endif

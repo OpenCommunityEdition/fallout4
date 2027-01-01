@@ -11,7 +11,7 @@ class BSCompanionDirectConnection : public BSCompanionConnection {
 public:
     BSCompanionDirectConnection(unsigned __int64 socket);
     virtual ~BSCompanionDirectConnection();
-    virtual bool IsConnected() const;
+    virtual bool IsConnected() const { return Socket.QConnected(); }
     virtual void RegisterOnDisconnect(BSTEventSink<OnCompanionDisconnected::Event> * apSink);
     virtual void UnregisterOnDisconnect(BSTEventSink<OnCompanionDisconnected::Event> * apSink);
 protected:

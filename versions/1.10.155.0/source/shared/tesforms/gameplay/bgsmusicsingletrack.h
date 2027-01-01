@@ -30,7 +30,7 @@ private:
     virtual void DoSetDuckingAttenuation(unsigned short ausDucking);
     virtual void DoClearDucking();
     virtual float GetDurationImpl() const;
-    bool ShouldPlayFinale() const;
+    bool ShouldPlayFinale() const { return CuePointsA.QSize() != 0 && FinaleID.QFile() != 0; }
     BSResource::ID TrackID;
     BSResource::ID FinaleID;
     BSTArray<float, BSTArrayHeapAllocator> CuePointsA;

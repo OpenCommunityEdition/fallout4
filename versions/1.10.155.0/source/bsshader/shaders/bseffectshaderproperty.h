@@ -83,7 +83,11 @@ public:
     unsigned int QBaseTextureIndex() const;
     static void SetBaseColorRecurse(NiAVObject * apObject, const NiColorA & aBaseColor);
     static void SetBaseColorAlphaRecurse(NiAVObject * apObject, const float afBaseColorAlpha);
-    void SetExternalEmitColor(const NiColor * apColor);
+    void SetExternalEmitColor(const NiColor * apColor) {
+        pExternalEmitColor = apColor;
+        SetFlag(62, !apColor);
+        iLastRenderPassState = 0x7FFFFFFF;
+    }
     void SetEnvCubeEmitter(BSParticleShaderCubeEmitter * apEmitter) { pEnvCubeEmitter = apEmitter; }
     BSParticleShaderCubeEmitter * QEnvCubeEmitter() const { return pEnvCubeEmitter; }
     const NiColor * QExternalEmitColor() const { return pExternalEmitColor; }

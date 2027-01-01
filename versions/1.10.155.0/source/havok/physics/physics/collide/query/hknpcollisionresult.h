@@ -33,9 +33,27 @@ struct hknpCollisionResult {
         hkPadSpu<unsigned __int64> m_shapeUserData;
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpCollisionResult);
-    hknpCollisionResult();
-    hkBool operator<(const hknpCollisionResult &) const;
-    void clear();
+    hknpCollisionResult() { clear(); }
+    hkBool operator<(const hknpCollisionResult &other) const { return m_fraction < other.m_fraction; }
+    void clear() {
+        m_queryType = hknpCollisionQueryType::UNDEFINED;
+        m_hitResult = 0;
+        m_position.setZero();
+        m_normal.setZero();
+        m_fraction = 3.40282e+38f;
+
+        m_queryBodyInfo.m_bodyId = hknpBodyId(hknpBodyId::INVALID);
+        m_queryBodyInfo.m_shapeKey = 0xFFFFFFFF;
+        m_queryBodyInfo.m_shapeMaterialId = hknpMaterialId(hknpMaterialId::INVALID);
+        m_queryBodyInfo.m_shapeCollisionFilterInfo = 0;
+        m_queryBodyInfo.m_shapeUserData = 0;
+
+        m_hitBodyInfo.m_bodyId = hknpBodyId(hknpBodyId::INVALID);
+        m_hitBodyInfo.m_shapeKey = 0xFFFFFFFF;
+        m_hitBodyInfo.m_shapeMaterialId = hknpMaterialId(hknpMaterialId::INVALID);
+        m_hitBodyInfo.m_shapeCollisionFilterInfo = 0;
+        m_hitBodyInfo.m_shapeUserData = 0;
+    }
     const hknpAabbQueryResult &asAabb() const;
     const hknpClosestPointsQueryResult &asClosestPoints() const;
     const hknpRayCastQueryResult &asRayCast() const;
@@ -52,58 +70,68 @@ struct hknpCollisionResult {
 struct hknpRayCastQueryResult : public hknpCollisionResult {
     const hkVector4f &getPosition() const { return m_position; }
     const hkVector4f &getSurfaceNormal() const { return m_normal; }
-    float getFraction(const hknpRayCastQuery &query) const;
-    float getDistance(const hknpRayCastQuery &query) const;
-    float getFractionRaw() const;
-    hknpBodyId getBodyId() const;
-    unsigned int getShapeKey() const;
-    hknpMaterialId getShapeMaterialId() const;
-    unsigned int getShapeCollisionFilterInfo() const;
-    unsigned __int64 getShapeUserData() const;
+    float getFraction(const hknpRayCastQuery &query) const {
+        hkSimdFloat32 fraction;
+        fraction.setFromFloat(m_fraction);
+        fraction.div<HK_ACC_23_BIT, HK_DIV_SET_ZERO>(query.m_ray.getFraction());
+        return fraction.getReal();
+    }
+    float getDistance(const hknpRayCastQuery &query) const { return m_fraction * query.m_ray.m_direction.length<3>().getReal(); }
+    float getFractionRaw() const { return m_fraction; }
+    hknpBodyId getBodyId() const { return m_hitBodyInfo.m_bodyId; }
+    unsigned int getShapeKey() const { return m_hitBodyInfo.m_shapeKey; }
+    hknpMaterialId getShapeMaterialId() const { return m_hitBodyInfo.m_shapeMaterialId; }
+    unsigned int getShapeCollisionFilterInfo() const { return m_hitBodyInfo.m_shapeCollisionFilterInfo; }
+    unsigned __int64 getShapeUserData() const { return m_hitBodyInfo.m_shapeUserData; }
 };
 
 struct hknpShapeCastQueryResult : public hknpCollisionResult {
     const hkVector4f &getContactPosition() const { return m_position; }
     const hkVector4f &getHitShapeContactNormal() const { return m_normal; }
     void getQueryShapeContactNormal(hkVector4f *) const;
-    float getFraction(const hknpShapeCastQuery &query) const;
-    float getDistance(const hknpShapeCastQuery &query) const;
-    float getFractionRaw() const;
-    hknpBodyId getQueryBodyId() const;
-    unsigned int getQueryShapeKey() const;
-    hknpMaterialId getQueryShapeMaterialId() const;
-    unsigned int getQueryShapeCollisionFilterInfo() const;
-    unsigned __int64 getQueryShapeUserData() const;
-    hknpBodyId getHitBodyId() const;
-    unsigned int getHitShapeKey() const;
-    hknpMaterialId getHitShapeMaterialId() const;
-    unsigned int getHitShapeCollisionFilterInfo() const;
-    unsigned __int64 getHitShapeUserData() const;
+    float getFraction(const hknpShapeCastQuery &query) const {
+        hkSimdFloat32 fraction;
+        fraction.setFromFloat(m_fraction);
+        fraction.div<HK_ACC_23_BIT, HK_DIV_SET_ZERO>(query.m_ray.getFraction());
+        return fraction.getReal();
+    }
+    float getDistance(const hknpShapeCastQuery &query) const { return m_fraction * query.m_ray.m_direction.length<3>().getReal(); }
+    float getFractionRaw() const { return m_fraction; }
+    hknpBodyId getQueryBodyId() const { return m_queryBodyInfo.m_bodyId; }
+    unsigned int getQueryShapeKey() const { return m_queryBodyInfo.m_shapeKey; }
+    hknpMaterialId getQueryShapeMaterialId() const { return m_queryBodyInfo.m_shapeMaterialId; }
+    unsigned int getQueryShapeCollisionFilterInfo() const { return m_queryBodyInfo.m_shapeCollisionFilterInfo; }
+    unsigned __int64 getQueryShapeUserData() const { return m_queryBodyInfo.m_shapeUserData; }
+    hknpBodyId getHitBodyId() const { return m_hitBodyInfo.m_bodyId; }
+    unsigned int getHitShapeKey() const { return m_hitBodyInfo.m_shapeKey; }
+    hknpMaterialId getHitShapeMaterialId() const { return m_hitBodyInfo.m_shapeMaterialId; }
+    unsigned int getHitShapeCollisionFilterInfo() const { return m_hitBodyInfo.m_shapeCollisionFilterInfo; }
+    unsigned __int64 getHitShapeUserData() const { return m_hitBodyInfo.m_shapeUserData; }
 };
 
 struct hknpClosestPointsQueryResult : public hknpCollisionResult {
     const hkVector4f &getClosestPointOnHitShape() const { return m_position; }
     void getClosestPointOnQueryShape(hkVector4f *) const;
     const hkVector4f &getSeparatingDirection() const { return m_normal; }
-    float getDistance() const;
-    hknpBodyId getQueryBodyId() const;
-    unsigned int getQueryShapeKey() const;
-    hknpMaterialId getQueryShapeMaterialId() const;
-    unsigned int getQueryShapeCollisionFilterInfo() const;
-    unsigned __int64 getQueryShapeUserData() const;
-    hknpBodyId getHitBodyId() const;
-    unsigned int getHitShapeKey() const;
-    hknpMaterialId getHitShapeMaterialId() const;
-    unsigned int getHitShapeCollisionFilterInfo() const;
-    unsigned __int64 getHitShapeUserData() const;
+    float getDistance() const { return m_fraction; }
+    hknpBodyId getQueryBodyId() const { return m_queryBodyInfo.m_bodyId; }
+    unsigned int getQueryShapeKey() const { return m_queryBodyInfo.m_shapeKey; }
+    hknpMaterialId getQueryShapeMaterialId() const { return m_queryBodyInfo.m_shapeMaterialId; }
+    unsigned int getQueryShapeCollisionFilterInfo() const { return m_queryBodyInfo.m_shapeCollisionFilterInfo; }
+    unsigned __int64 getQueryShapeUserData() const { return m_queryBodyInfo.m_shapeUserData; }
+    hknpBodyId getHitBodyId() const { return m_hitBodyInfo.m_bodyId; }
+    unsigned int getHitShapeKey() const { return m_hitBodyInfo.m_shapeKey; }
+    hknpMaterialId getHitShapeMaterialId() const { return m_hitBodyInfo.m_shapeMaterialId; }
+    unsigned int getHitShapeCollisionFilterInfo() const { return m_hitBodyInfo.m_shapeCollisionFilterInfo; }
+    unsigned __int64 getHitShapeUserData() const { return m_hitBodyInfo.m_shapeUserData; }
 };
 
 struct hknpAabbQueryResult : public hknpCollisionResult {
-    hknpBodyId getBodyId() const;
-    unsigned int getShapeKey() const;
-    hknpMaterialId getShapeMaterialId() const;
-    unsigned int getShapeCollisionFilterInfo() const;
-    unsigned __int64 getShapeUserData() const;
+    hknpBodyId getBodyId() const { return m_hitBodyInfo.m_bodyId; }
+    unsigned int getShapeKey() const { return m_hitBodyInfo.m_shapeKey; }
+    hknpMaterialId getShapeMaterialId() const { return m_hitBodyInfo.m_shapeMaterialId; }
+    unsigned int getShapeCollisionFilterInfo() const { return m_hitBodyInfo.m_shapeCollisionFilterInfo; }
+    unsigned __int64 getShapeUserData() const { return m_hitBodyInfo.m_shapeUserData; }
 };
 
 struct hknpAabbQueryUtil {

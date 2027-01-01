@@ -23,9 +23,20 @@ namespace BSGraphics {
 
 struct TextureHeader {
     TextureHeader(unsigned int auiWidth, unsigned int auiHeight, DXGI_FORMAT aeFormat, unsigned int auiMipCount, unsigned int auiFlags);
-    TextureHeader();
-    void Set(unsigned int auiWidth, unsigned int auiHeight, DXGI_FORMAT aeFormat, unsigned int auiMipCount, unsigned int auiFlags);
-    const BSGraphics::TextureHeader & operator=(const BSGraphics::TextureHeader & arRhs);
+    TextureHeader() : ui64(0) {}
+    void Set(unsigned int auiWidth, unsigned int auiHeight, DXGI_FORMAT aeFormat, unsigned int auiMipCount, unsigned int auiFlags) {
+        uiWidth = auiWidth;
+        uiHeight = auiHeight;
+        uiMipCount = auiMipCount;
+        uiFormat = aeFormat;
+        uiFlags = auiFlags;
+        uiTilemode = 0;
+    }
+    const BSGraphics::TextureHeader & operator=(const BSGraphics::TextureHeader & arRhs) {
+        ui64 = arRhs.ui64;
+        uiTilemode = 0;
+        return *this;
+    }
     union {
         unsigned __int64 ui64;  // 0x0
         struct {
@@ -176,8 +187,13 @@ struct ImmutableConstantBuffer {
 
 class TriShape {
 public:
-    TriShape(unsigned __int64 aVertexDesc, BSGraphics::VertexBuffer * apVB, BSGraphics::IndexBuffer * apIB, unsigned int aInitialRefcount);
-    TriShape();
+    TriShape(unsigned __int64 aVertexDesc, BSGraphics::VertexBuffer * apVB, BSGraphics::IndexBuffer * apIB, unsigned int aInitialRefcount) :
+        uiVertexDesc(aVertexDesc),
+        pVB(apVB),
+        pIB(apIB),
+        uiRefCount(aInitialRefcount) {
+    }
+    TriShape() : uiVertexDesc(0), pVB(0), pIB(0), uiRefCount(0) {}
     BSGraphics::VertexBuffer * QVertexBuffer() const;
     unsigned __int64 uiVertexDesc;  // 0x0
     BSGraphics::VertexBuffer * pVB;  // 0x8
@@ -187,14 +203,26 @@ public:
 
 class DynamicTriShape : public BSGraphics::TriShape {
 public:
-    DynamicTriShape(unsigned __int64 aVertexDesc, BSGraphics::VertexBuffer * apVB, BSGraphics::IndexBuffer * apIB, unsigned int aInitialRefcount, unsigned int aDynamicBufferSize);
-    DynamicTriShape();
+    DynamicTriShape(unsigned __int64 aVertexDesc, BSGraphics::VertexBuffer * apVB, BSGraphics::IndexBuffer * apIB, unsigned int aInitialRefcount, unsigned int aDynamicBufferSize) {
+        uiVertexDesc = aVertexDesc;
+        pVB = apVB;
+        uiRefCount = aInitialRefcount;
+        pIB = apIB;
+        uiDynamicBufferSize = aDynamicBufferSize;
+    }
+    DynamicTriShape() {
+        uiVertexDesc = 0;
+        pVB = 0;
+        pIB = 0;
+        uiRefCount = 0;
+        uiDynamicBufferSize = 0;
+    }
     unsigned int uiDynamicBufferSize;  // 0x20
 };
 
 class DynamicTriShapeDrawData {
 public:
-    DynamicTriShapeDrawData();
+    DynamicTriShapeDrawData() : pBuffer(0), Offset(0) {}
     ID3D11Buffer * pBuffer;  // 0x0
     unsigned int Offset;  // 0x8
 };
@@ -217,12 +245,25 @@ public:
 
 class LineShape : public BSGraphics::TriShape {
 public:
-    LineShape();
+    LineShape() {
+        uiVertexDesc = 0;
+        pVB = 0;
+        pIB = 0;
+        uiRefCount = 0;
+    }
 };
 
 class DynamicLineShape : public BSGraphics::LineShape {
 public:
-    DynamicLineShape();
+    DynamicLineShape() :
+        DynamicBufferIndex(0xFFFFFFFF) {
+        uiVertexDesc = 0;
+        pVB = 0;
+        pIB = 0;
+        uiRefCount = 0;
+        uiDynamicBufferOffset = 0;
+        uiDynamicBufferSize = 0;
+    }
     unsigned int uiDynamicBufferOffset;  // 0x20
     unsigned int uiDynamicBufferSize;  // 0x24
     unsigned int DynamicBufferIndex;  // 0x28
@@ -262,7 +303,7 @@ struct CommandBufferShaderResource {
 
 class OcclusionQuery {
 public:
-    OcclusionQuery();
+    OcclusionQuery() : pOcclusionQuery(0), uiInUse(1) {}
     ID3D11Query * pOcclusionQuery;  // 0x0
     unsigned int uiInUse;  // 0x8
 };
@@ -329,19 +370,24 @@ public:
 struct RendererShadowState {
     RendererShadowState();
     void Invalidate();
-    void SetDirty(int aiFlag);
-    void SetClean(int aiFlag);
-    void SetTextureDirty(int aiFlag);
-    void SetTextureStateDirty(int aiFlag);
-    void SetVSTextureDirty(int aiFlag);
-    void SetVSTextureStateDirty(int aiFlag);
-    void SetDSTextureDirty(int aiFlag);
-    void SetCSTextureDirty(int aiFlag);
-    void SetDSTextureStateDirty(int aiFlag);
-    void SetCSTextureStateDirty(int aiFlag);
-    void SetCSUAVDirty(int aiFlag);
-    int IsDirty(int aiFlag);
-    void Clean(bool abIsComputeShader);
+    void SetDirty(int aiFlag) { uiDirty |= 1 << aiFlag; }
+    void SetClean(int aiFlag) { uiDirty &= ~(1 << aiFlag); }
+    void SetTextureDirty(int aiFlag) { uiPSTextureDirty |= 1 << aiFlag; }
+    void SetTextureStateDirty(int aiFlag) { uiPSTextureStateDirty |= 1 << aiFlag; }
+    void SetVSTextureDirty(int aiFlag) { uiVSTextureDirty |= 1 << aiFlag; }
+    void SetVSTextureStateDirty(int aiFlag) { uiVSTextureStateDirty |= 1 << aiFlag; }
+    void SetDSTextureDirty(int aiFlag) { uiDSTextureDirty |= 1 << aiFlag; }
+    void SetCSTextureDirty(int aiFlag) { uiCSTextureDirty |= 1 << aiFlag; }
+    void SetDSTextureStateDirty(int aiFlag) { uiDSTextureStateDirty |= 1 << aiFlag; }
+    void SetCSTextureStateDirty(int aiFlag) { uiCSTextureStateDirty |= 1 << aiFlag; }
+    void SetCSUAVDirty(int aiFlag) { uiCSUAVDirty |= 1 << aiFlag; }
+    int IsDirty(int aiFlag) { return uiDirty & (1 << aiFlag); }
+    void Clean(bool abIsComputeShader) {
+        if (abIsComputeShader)
+            uiDirty &= ~0xFFFFFFDF;
+        else
+            uiDirty = 0;
+    }
     void CleanCSUAV();
     bool QSameStates(const BSGraphics::RendererShadowState & otherState);
     int uiDirty;  // 0x0
@@ -475,7 +521,19 @@ public:
 };
 
 struct RendererWindow {
-    RendererWindow();
+    RendererWindow() :
+        hWnd(0),
+        iWindowX(0),
+        iWindowY(0),
+        uiWindowWidth(0),
+        uiWindowHeight(0),
+        pSwapChain(0) {
+        SwapChainRenderTarget.pTexture = 0;
+        SwapChainRenderTarget.pCopyTexture = 0;
+        SwapChainRenderTarget.pRTView = 0;
+        SwapChainRenderTarget.pSRView = 0;
+        SwapChainRenderTarget.pCopySRView = 0;
+    }
     HWND__ * hWnd;  // 0x0
     int iWindowX;  // 0x8
     int iWindowY;  // 0xc
@@ -522,7 +580,7 @@ struct ScaleformRendererParameters {
 
 class DynamicTriShapeData {
 public:
-    DynamicTriShapeData();
+    DynamicTriShapeData() : pVB(0), DataStride(0) {}
     BSGraphics::VertexBuffer * pVB;  // 0x0
     unsigned int DataStride;  // 0x8
 };

@@ -16,7 +16,15 @@ class MovementTweenerAgentTargetPosAndVel : public MovementTweenerAgent, public 
 public:
     struct StateData {
         StateData();
-        void Init();
+        void Init() {
+            fCurrentTime = 0.0f;
+            PreviousLocation.x = NiPoint3::ZERO.x;
+            PreviousLocation.y = NiPoint3::ZERO.y;
+            PreviousLocation.z = NiPoint3::ZERO.z;
+            PreviousEuler.x = NiPoint3::ZERO.x;
+            PreviousEuler.y = NiPoint3::ZERO.y;
+            PreviousEuler.z = NiPoint3::ZERO.z;
+        }
         NiPoint3 PreviousLocation;  // 0x0
         NiPoint3 PreviousEuler;  // 0xc
         float fCurrentTime;  // 0x18

@@ -206,8 +206,8 @@ public:
     BSWaterShaderMaterial *QWaterMaterial() { return pWaterShaderMaterial; }
     TESImageSpace *QImageSpace() const { return pImageSpace; }
     void SetImageSpace(TESImageSpace *apMod) { pImageSpace = apMod; }
-    NiPoint3 QAngularVelocity() const;
-    NiPoint3 QLinearVelocity() const;
+    NiPoint3 QAngularVelocity() const { return kAngularVelocity; }
+    NiPoint3 QLinearVelocity() const { return kLinearVelocity; }
     virtual bool Activate(TESObjectREFR *, TESObjectREFR *, TESBoundObject *, int);
     static SettingT<INISettingCollection> iWaterNoiseResolution;
 protected:

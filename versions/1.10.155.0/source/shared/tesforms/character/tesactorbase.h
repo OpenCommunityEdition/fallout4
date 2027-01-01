@@ -27,7 +27,7 @@ public:
     virtual bool GetHasPLSpecTex() const { return false; }
     virtual TESCombatStyle *GetCombatStyle() { return 0; }
     virtual void SetCombatStyle(TESCombatStyle *) {}
-    virtual TESForm *GetAsForm();
+    virtual TESForm *GetAsForm() { return this; }
     SEX GetSex() const;
     virtual bool IsAutoCalc() const;
     virtual void SetAutoCalc(bool abAC);

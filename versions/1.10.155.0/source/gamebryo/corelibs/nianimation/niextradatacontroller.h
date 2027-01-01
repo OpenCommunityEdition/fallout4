@@ -33,7 +33,7 @@ protected:
     virtual bool InterpTargetIsCorrectType(NiObjectNET *pkTarget) const;
 private:
     void GetExtraDataPointerFromName();
-    void SetExtraDataName(const BSFixedString &kName);
+    void SetExtraDataName(const BSFixedString &kName) { m_kExtraDataName = kName; }
 public:
     static const NiRTTI ms_RTTI;
 protected:

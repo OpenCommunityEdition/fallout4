@@ -38,7 +38,7 @@ public:
     void InsertElement(unsigned int auiPos, Variable &&arNewValue) { ElementsA.Insert(auiPos, std::move(arNewValue)); }
     void RemoveElements(unsigned int auiPos, unsigned int auiCount) { ElementsA.Remove(auiPos, auiCount); }
     void RemoveLastElement() { ElementsA.RemoveLast(); }
-    void ClearElements() { ElementsA.Clear(); }
+    void ClearElements() { ElementsA.Clear(true); }
     void CastToString(char *asBuffer, unsigned int auiBufferSize, bool abObjectHandleOnly) const;
     void PreSave(IVMSaveLoadInterface &arSaveLoadInterface) const;
     bool SaveArray(BSStorage &arStorage, const IVMSaveLoadInterface &aSaveLoadInterface, const IVirtualMachine &aVM) const;

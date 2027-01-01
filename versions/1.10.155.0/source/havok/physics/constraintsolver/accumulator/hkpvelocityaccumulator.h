@@ -21,7 +21,7 @@ public:
         ACCUMULATOR_CONTEXT_SOLVER,
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpVelocityAccumulator);
-    void setCenterOfMassInWorld(const hkVector4f &worldCenterOfMass);
+    void setCenterOfMassInWorld(const hkVector4f &worldCenterOfMass) { m_scratch3 = worldCenterOfMass; }
     const hkVector4f &getCenterOfMassInWorld() const { return m_scratch3; }
     void setCoreFromWorldMatrix(const hkMatrix3f &rot);
     void setCoreFromWorldMatrixToIdentity();

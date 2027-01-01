@@ -25,7 +25,7 @@ public:
     virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
     float GetNumTiles(float afSplineLength) const { return (Data.usFlags & 0x1) ? afSplineLength * Data.fNumTiles : Data.fNumTiles; }
-    bool QNumTilesRelativeToLength() const;
+    bool QNumTilesRelativeToLength() const { return static_cast<unsigned short>(Data.usFlags & 1) > 0; }
     unsigned short QNumSlices() const { return Data.usNumSlices; }
     const NiColor &QColor() const { return Data.Color; }
     BGSTextureSet *QTextureSet() const { return pTextureSet; }

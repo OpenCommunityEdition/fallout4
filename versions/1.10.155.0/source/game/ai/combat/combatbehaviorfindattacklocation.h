@@ -1,9 +1,12 @@
 #pragma once
 #include "bscore/bsthashmap.h"
+#include "game/ai/actor.h"
 #include "game/ai/aitimer.h"
+#include "game/ai/combat/combataimcontroller.h"
 #include "game/ai/combat/combatbehavior.h"
 #include "game/ai/combat/combatbehaviorcontext.h"
 #include "game/ai/combat/combatdefs.h"
+#include "game/ai/combat/combatpath.h"
 #include "game/ai/combat/combatpathingpolicy.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"

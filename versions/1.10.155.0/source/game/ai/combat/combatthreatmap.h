@@ -62,14 +62,14 @@ public:
     const NiPoint3 & QThreatLinearVelocity() const { return CachedLinearVelocity; }
     float GetThreatSpeed() const;
     unsigned int QThreatID() const { return iThreatID; }
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QThreatRef() const;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QOwner() const;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QThreatRef() const { return hThreatRef; }
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QOwner() const { return hOwner; }
     float QRadius() const { return fRadius; }
     float QDamage() const { return fDamage; }
     float QLength() const;
     float QHeight() const;
     float QGravity() const { return fGravity; }
-    AITimeStamp QStartTime() const;
+    AITimeStamp QStartTime() const { return fStartTimeStamp; }
     AITimeStamp QEndTime() const;
     bool CheckActive(float afStartTime, float afEndTime) const;
     void GetThreatHeading(NiPoint3 & arThreatHeading) const;
@@ -169,7 +169,7 @@ public:
     float CalculateThreatScore(Actor * apActor, const NiPoint3 & arLocation, float afStartTime, float afEndTime, const CombatThreat * apIgnoreThreat) const;
     bool CheckLocationForThreats(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor, const NiPoint3 & arLocation, float afRadius, float afStartTime) const;
     void SetupPathingRequest(CombatPathingRequest * apRequest) const;
-    const AITimeStamp QLastThreatAddedTimeStamp() const;
+    const AITimeStamp QLastThreatAddedTimeStamp() const { return fLastThreatAddedTimeStamp; }
     void CreateDebugGeometry(BSGeometryConstructor & arConstructor) const;
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);

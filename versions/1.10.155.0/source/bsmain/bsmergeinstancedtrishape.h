@@ -47,7 +47,9 @@ public:
     void SetGeometryType(unsigned char aType) { ucType = aType; }
     virtual unsigned int GetRenderableTris(unsigned int auiLODMode) { return GetNumPrimitivesAtLodMode(auiLODMode); }
     const unsigned int QNumPrimitivesAtLevel(unsigned int) const;
-    void SetNumPrimitivesAtLevel(unsigned int auiNumPrimitives, unsigned int auiLevel);
+    void SetNumPrimitivesAtLevel(unsigned int auiNumPrimitives, unsigned int auiLevel) {
+        NumberOfPrimitivesInLodLevelA[auiLevel] = auiNumPrimitives;
+    }
     unsigned int GetStartIndex(unsigned int aLodLevel) const;
     unsigned int GetNumPrimitivesAtLodMode(unsigned int auiLODMode) const;
     void SetupVertexShaderConstants(unsigned __int64 aVertexDesc, unsigned int aIndexAlignment);

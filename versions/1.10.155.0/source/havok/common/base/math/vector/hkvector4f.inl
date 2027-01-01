@@ -15,14 +15,18 @@ __forceinline unsigned int hkVector4f::allEqual(const hkVector4f &a, const hkSim
     hkVector4f t;
     t.setSub(*this, a);
     t.setAbs(t);
-    return hkVector4fComparison::convert(_mm_cmple_ps(t.m_quad, epsilon.m_real)).allAreSet<(1 << N) - 1>();
+    hkVector4f epsilonV;
+    epsilonV.setAll(epsilon);
+    return t.lessEqual(epsilonV).allAreSet<(1 << N) - 1>();
 }
 
 template <int N>
 __forceinline unsigned int hkVector4f::allEqualZero(const hkSimdFloat32 &epsilon) const {
     hkVector4f t;
     t.setAbs(*this);
-    return hkVector4fComparison::convert(_mm_cmple_ps(t.m_quad, epsilon.m_real)).allAreSet<(1 << N) - 1>();
+    hkVector4f epsilonV;
+    epsilonV.setAll(epsilon);
+    return t.lessEqual(epsilonV).allAreSet<(1 << N) - 1>();
 }
 
 template <int N>
@@ -32,25 +36,27 @@ __forceinline unsigned int hkVector4f::allLess(const hkVector4f &a) const {
 
 template <int N>
 __forceinline unsigned int hkVector4f::allComponentsEqual() const {
-    return hkVector4fComparison::convert(_mm_cmpeq_ps(_mm_shuffle_ps(m_quad, m_quad, 0), m_quad)).allAreSet<(1 << N) - 1>();
+    hkVector4f x;
+    x.setBroadcast<0>(*this);
+    return equal(x).allAreSet<(1 << N) - 1>();
 }
 
 template <int I>
 __forceinline void hkVector4f::setBroadcast(const hkVector4f &v) {
-    m_quad = _mm_shuffle_ps(v.m_quad, v.m_quad, _MM_SHUFFLE(I, I, I, I));
+    setAll(v.getComponent<I>());
 }
 
 __forceinline void hkVector4f::setBroadcast(const int i, const hkVector4f &v) {
-    m_quad = v.getComponent(i).m_real;
+    setAll(v.getComponent(i));
 }
 
 template <int I>
 __forceinline void hkVector4f::broadcast() {
-    m_quad = _mm_shuffle_ps(m_quad, m_quad, _MM_SHUFFLE(I, I, I, I));
+    setAll(getComponent<I>());
 }
 
 __forceinline void hkVector4f::broadcast(int i) {
-    m_quad = getComponent(i).m_real;
+    setAll(getComponent(i));
 }
 
 __forceinline const hkSimdFloat32 hkVector4f::getW() const {
@@ -128,56 +134,59 @@ __forceinline void hkVector4f::operator=(const __m128 &v) {
 }
 
 __forceinline void hkVector4f::add(const hkVector4f &a) {
-    m_quad = _mm_add_ps(m_quad, a.m_quad);
+    setAdd(*this, a);
 }
 
 __forceinline void hkVector4f::sub(const hkVector4f &a) {
-    m_quad = _mm_sub_ps(m_quad, a.m_quad);
+    setSub(*this, a);
 }
 
 __forceinline void hkVector4f::mul(const hkVector4f &a) {
-    m_quad = _mm_mul_ps(m_quad, a.m_quad);
+    setMul(*this, a);
 }
 
 __forceinline void hkVector4f::mul(const hkSimdFloat32 &a) {
-    m_quad = _mm_mul_ps(m_quad, a.m_real);
+    setMul(*this, a);
 }
 
 __forceinline void hkVector4f::setMul(const hkSimdFloat32 &r, const hkVector4f &a) {
-    m_quad = _mm_mul_ps(a.m_quad, r.m_real);
+    setMul(a, r);
 }
 
 __forceinline void hkVector4f::addMul(const hkVector4f &x, const hkVector4f &y) {
-    m_quad = _mm_add_ps(m_quad, _mm_mul_ps(x.m_quad, y.m_quad));
+    setAddMul(*this, x, y);
 }
 
 __forceinline void hkVector4f::addMul(const hkSimdFloat32 &x, const hkVector4f &y) {
-    m_quad = _mm_add_ps(m_quad, _mm_mul_ps(x.m_real, y.m_quad));
+    setAddMul(*this, y, x);
 }
 
 __forceinline void hkVector4f::addMul(const hkVector4f &x, const hkSimdFloat32 &y) {
-    m_quad = _mm_add_ps(m_quad, _mm_mul_ps(x.m_quad, y.m_real));
+    setAddMul(*this, x, y);
 }
 
 __forceinline void hkVector4f::subMul(const hkVector4f &x, const hkVector4f &y) {
-    m_quad = _mm_sub_ps(m_quad, _mm_mul_ps(x.m_quad, y.m_quad));
+    setSubMul(*this, x, y);
 }
 
 __forceinline void hkVector4f::subMul(const hkSimdFloat32 &x, const hkVector4f &y) {
-    m_quad = _mm_sub_ps(m_quad, _mm_mul_ps(x.m_real, y.m_quad));
+    setSubMul(*this, y, x);
 }
 
 __forceinline void hkVector4f::subMul(const hkVector4f &x, const hkSimdFloat32 &y) {
-    m_quad = _mm_sub_ps(m_quad, _mm_mul_ps(x.m_quad, y.m_real));
+    setSubMul(*this, x, y);
 }
 
 __forceinline void hkVector4f::setInterpolate(const hkVector4f &v0, const hkVector4f &v1, const hkSimdFloat32 &t) {
-    m_quad = _mm_add_ps(v0.m_quad, _mm_mul_ps(t.m_real, _mm_sub_ps(v1.m_quad, v0.m_quad)));
+    hkVector4f diff;
+    diff.setSub(v1, v0);
+    setAddMul(v0, diff, t);
 }
 
 __forceinline void hkVector4f::setClamped(const hkVector4f &a, const hkVector4f &minVal, const hkVector4f &maxVal) {
-    const __m128 isLess = _mm_cmplt_ps(a.m_quad, maxVal.m_quad);
-    m_quad = _mm_max_ps(minVal.m_quad, _mm_or_ps(_mm_and_ps(a.m_quad, isLess), _mm_andnot_ps(isLess, maxVal.m_quad)));
+    hkVector4f notAbove;
+    notAbove.setSelect(a.less(maxVal), a, maxVal);
+    setMax(minVal, notAbove);
 }
 
 template <int N>
@@ -638,11 +647,21 @@ __forceinline hkBool hkVector4f::isOk4() const {
 }
 
 __forceinline unsigned int hkVector4f::equals3(const hkVector4f &a, float epsilon) const {
-    return allEqual<3>(a, hkSimdFloat32(_mm_set_ps1(epsilon)));
+    hkVector4f t;
+    t.setSub(*this, a);
+    t.setAbs(t);
+    hkVector4f epsilon_v;
+    epsilon_v.setAll(epsilon);
+    return t.lessEqual(epsilon_v).allAreSet<hkVector4ComparisonMask::MASK_XYZ>();
 }
 
 __forceinline unsigned int hkVector4f::equals4(const hkVector4f &a, float epsilon) const {
-    return allEqual<4>(a, hkSimdFloat32(_mm_set_ps1(epsilon)));
+    hkVector4f t;
+    t.setSub(*this, a);
+    t.setAbs(t);
+    hkVector4f epsilon_v;
+    epsilon_v.setAll(epsilon);
+    return t.lessEqual(epsilon_v).allAreSet<hkVector4ComparisonMask::MASK_XYZW>();
 }
 
 __forceinline float hkVector4f::dot3fpu(const hkVector4f &a) const {
@@ -653,7 +672,15 @@ __forceinline void hkVector4f::load3(const float *p) {
     load<3, HK_IO_NATIVE_ALIGNED>(p);
 }
 
+__forceinline void hkVector4f::load3(const double *p) {
+    load<3, HK_IO_NATIVE_ALIGNED>(p);
+}
+
 __forceinline void hkVector4f::store3(float *p) const {
+    store<3, HK_IO_NATIVE_ALIGNED>(p);
+}
+
+__forceinline void hkVector4f::store3(double *p) const {
     store<3, HK_IO_NATIVE_ALIGNED>(p);
 }
 
@@ -661,7 +688,15 @@ __forceinline void hkVector4f::load4(const float *p) {
     load<4, HK_IO_NATIVE_ALIGNED>(p);
 }
 
+__forceinline void hkVector4f::load4(const double *p) {
+    load<4, HK_IO_NATIVE_ALIGNED>(p);
+}
+
 __forceinline void hkVector4f::store4(float *p) const {
+    store<4, HK_IO_NATIVE_ALIGNED>(p);
+}
+
+__forceinline void hkVector4f::store4(double *p) const {
     store<4, HK_IO_NATIVE_ALIGNED>(p);
 }
 
@@ -669,7 +704,15 @@ __forceinline void hkVector4f::load4a(const float *p) {
     load<4, HK_IO_SIMD_ALIGNED>(p);
 }
 
+__forceinline void hkVector4f::load4a(const double *p) {
+    load<4, HK_IO_SIMD_ALIGNED>(p);
+}
+
 __forceinline void hkVector4f::store4a(float *p) const {
+    store<4, HK_IO_SIMD_ALIGNED>(p);
+}
+
+__forceinline void hkVector4f::store4a(double *p) const {
     store<4, HK_IO_SIMD_ALIGNED>(p);
 }
 
@@ -677,10 +720,16 @@ __forceinline void hkVector4f::storeX(float *p) const {
     store<1, HK_IO_NATIVE_ALIGNED>(p);
 }
 
+__forceinline void hkVector4f::storeX(double *p) const {
+    store<1, HK_IO_NATIVE_ALIGNED>(p);
+}
+
 template <int N>
 __forceinline int hkVector4f::findComponent(const hkSimdFloat32 &s) const {
-    const int mask = _mm_movemask_ps(_mm_cmpeq_ps(s.m_real, m_quad));
-    return mask & ((1 << N) - 1) ? hkVector4Comparison_maskToFirstIndex[mask] : -1;
+    hkVector4f v;
+    v.setAll(s);
+    const hkVector4fComparison isEqual = equal(v);
+    return isEqual.anyIsSet<(1 << N) - 1>() ? isEqual.getIndexOfFirstComponentSet() : -1;
 }
 
 // Returns the length, or 0 if it is too small: then the result is the x axis.

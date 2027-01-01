@@ -4,5 +4,5 @@ struct IPipelineStageInterface {
 protected:
     virtual ~IPipelineStageInterface();
 public:
-    IPipelineStageInterface();
+    IPipelineStageInterface() {}
 };

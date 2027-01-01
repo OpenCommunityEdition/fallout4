@@ -25,7 +25,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbSequencedData);
     static const hkClass & staticClass();
     hkbSequencedData(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
-    hkbSequencedData(const hkbSequencedData &);
+    hkbSequencedData(const hkbSequencedData &) {}
     hkbSequencedData() {}
     static const hkInternalClassMember Members[0];
 };

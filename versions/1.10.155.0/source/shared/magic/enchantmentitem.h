@@ -108,7 +108,7 @@ protected:
     virtual void InitFromChunk(TESFile * apFile);
     virtual void CopyMagicItemData(MagicItem * apCopy);
 public:
-    static const unsigned int uiTypeID;
+    static const unsigned int uiTypeID = ENCH_ID;
 private:
     EnchantmentItem::Data data;  // 0xd0
 };

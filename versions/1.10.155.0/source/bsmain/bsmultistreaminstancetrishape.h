@@ -75,7 +75,7 @@ public:
     void AddGroupQueued(const BSMultiStreamInstanceTriShape::GroupHeader &arGroupHeader, unsigned short *apfInstanceData, BSTArray<unsigned int, BSTArrayHeapAllocator> &arHandles);
     virtual void RemoveGroup(unsigned int auiIndex);
     void SaveGroup(unsigned int auiIndex, BSOStream *apOStream, unsigned int auiFloatsPerInstance, bool abEndianSwap);
-    unsigned int QGroupCount() const;
+    unsigned int QGroupCount() const { return GroupsA.QSize(); }
     unsigned int QActiveGroupCount() const { return uiActiveGroupCount; }
     unsigned int QNumTrianglesPerInstance() const;
     unsigned int QCurrentGroupInstanceCount() const;

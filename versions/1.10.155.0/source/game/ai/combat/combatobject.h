@@ -1,9 +1,13 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstsingleton.h"
 #include "bssystem/bstcreatefactory.h"
 #include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\ai\\combat\\combatobject.h"
 
 class BGSLoadFormBuffer;
 class BGSLoadGameBuffer;
@@ -69,7 +73,10 @@ public:
     CombatObjectSaveLoadManager() { pInstance = this; }
     ~CombatObjectSaveLoadManager() { pInstance = 0; }
 
-    static CombatObjectSaveLoadManager &QInstance() { return *pInstance; }
+    static CombatObjectSaveLoadManager &QInstance() {
+        BSASSERT(77, pInstance, "CombatObjectSaveLoadManager has not been initialized");
+        return *pInstance;
+    }
 
     void SetObject(unsigned __int64 auiCombatObjectID, CombatObjectBase *apCombatObject) { Map.SetAt(auiCombatObjectID, apCombatObject); }
     CombatObjectBase *GetObjectA(unsigned __int64 auiCombatObjectID) const {

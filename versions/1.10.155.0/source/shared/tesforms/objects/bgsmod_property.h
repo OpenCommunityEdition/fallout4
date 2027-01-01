@@ -113,7 +113,9 @@ public:
     unsigned int GetSaveSize() const { return 24; }
     void Save(BSStreamer::ScrapStreamer &arStream) const;
     void Load(BSStreamer::ScrapStreamer &arStream);
-    bool GetIsValid() const;
+    bool GetIsValid() const {
+        return eType != 0 || static_cast<unsigned int>(Data.mm.Min.i) < 0xFFFFFFFF || static_cast<unsigned int>(Data.mm.Max.i) < 0xFFFFFFFF;
+    }
     void SetInvalid();
     void ClearData();
 protected:

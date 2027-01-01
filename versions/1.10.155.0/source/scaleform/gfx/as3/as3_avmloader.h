@@ -13,13 +13,13 @@ namespace GFx {
 namespace AS3 {
 
 class AvmLoader : public Scaleform::GFx::DisplayObjContainer, public Scaleform::GFx::AS3::AvmDisplayObjContainer {
-    Scaleform::GFx::AS3::AvmLoader * GetThis();
+    Scaleform::GFx::AS3::AvmLoader * GetThis() { return this; }
 public:
     AvmLoader(Scaleform::GFx::ASMovieRootBase *, Scaleform::GFx::MovieDefImpl *, Scaleform::GFx::InteractiveObject *, Scaleform::GFx::ResourceId);
     virtual ~AvmLoader();
-    virtual const char * GetDefaultASClassName() const;
+    virtual const char * GetDefaultASClassName() const { return "flash.display.Loader"; }
     virtual Scaleform::String & GetASClassName(Scaleform::String *) const;
-    virtual Scaleform::GFx::CharacterDef * GetCharacterDef() const;
+    virtual Scaleform::GFx::CharacterDef * GetCharacterDef() const { return 0; }
     static void * operator new(unsigned __int64, Scaleform::MemAddressStub *, int, const char *, int);
     static void * operator new(unsigned __int64, Scaleform::MemoryHeap *, int, const char *, int);
     static void * operator new(unsigned __int64, int, const char *, int);

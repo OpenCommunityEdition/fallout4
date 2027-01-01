@@ -49,7 +49,7 @@ public:
     virtual Scaleform::Render::D3D1x::MeshBuffer::BufferType GetBufferType() const = 0;
     MeshBuffer(unsigned __int64, Scaleform::Render::MeshBuffer::AllocType, unsigned int);
     virtual ~MeshBuffer();
-    unsigned __int64 GetIndex() const;
+    unsigned __int64 GetIndex() const { return Index; }
     unsigned char * Lock(Scaleform::Render::D3D1x::MeshBuffer::LockList &, ID3D11DeviceContext *);
 protected:
     unsigned __int64 Index;  // 0x30
@@ -62,9 +62,9 @@ public:
     virtual Scaleform::Render::D3D1x::MeshBuffer * CreateBuffer(unsigned __int64, Scaleform::Render::MeshBuffer::AllocType, unsigned int, Scaleform::MemoryHeap *, ID3D11Device *) = 0;
     MeshBufferSet(Scaleform::MemoryHeap *, unsigned __int64);
     void SetGranularity(unsigned __int64);
-    Scaleform::AllocAddr & GetAllocator();
-    unsigned __int64 GetGranularity() const;
-    unsigned __int64 GetTotalSize() const;
+    Scaleform::AllocAddr & GetAllocator() { return Allocator; }
+    unsigned __int64 GetGranularity() const { return Granularity; }
+    unsigned __int64 GetTotalSize() const { return TotalSize; }
     void DestroyBuffers(Scaleform::Render::MeshBuffer::AllocType);
     static unsigned __int64 SizeToAllocatorUnit(unsigned __int64);
     void DestroyBuffer(Scaleform::Render::D3D1x::MeshBuffer *, bool);
@@ -101,19 +101,23 @@ class VertexBuffer : public Scaleform::Render::D3D1x::MeshBufferImpl<ID3D11Buffe
 public:
     VertexBuffer(unsigned __int64, Scaleform::Render::MeshBuffer::AllocType, unsigned int);
     virtual bool allocBuffer(ID3D11Device *);
-    virtual Scaleform::Render::D3D1x::MeshBuffer::BufferType GetBufferType() const;
+    virtual Scaleform::Render::D3D1x::MeshBuffer::BufferType GetBufferType() const {
+        return Scaleform::Render::D3D1x::MeshBuffer::Buffer_Vertex;
+    }
 };
 
 class IndexBuffer : public Scaleform::Render::D3D1x::MeshBufferImpl<ID3D11Buffer, Scaleform::Render::D3D1x::IndexBuffer> {
 public:
     IndexBuffer(unsigned __int64, Scaleform::Render::MeshBuffer::AllocType, unsigned int);
     virtual bool allocBuffer(ID3D11Device *);
-    virtual Scaleform::Render::D3D1x::MeshBuffer::BufferType GetBufferType() const;
+    virtual Scaleform::Render::D3D1x::MeshBuffer::BufferType GetBufferType() const {
+        return Scaleform::Render::D3D1x::MeshBuffer::Buffer_Index;
+    }
 };
 
 class MeshCache : public Scaleform::Render::MeshCache {
-    Scaleform::Render::D3D1x::MeshCache * getThis();
-    unsigned __int64 getTotalSize() const;
+    Scaleform::Render::D3D1x::MeshCache * getThis() { return this; }
+    unsigned __int64 getTotalSize() const { return IndexBuffers.TotalSize + VertexBuffers.TotalSize; }
     bool createStaticVertexBuffers(ID3D11Device *);
     bool createMaskEraseBatchVertexBuffer(ID3D11Device *);
     bool allocCacheBuffers(unsigned __int64, Scaleform::Render::MeshBuffer::AllocType, unsigned int);
@@ -127,14 +131,14 @@ public:
     virtual ~MeshCache();
     bool Initialize(ID3D11Device *, ID3D11DeviceContext *, Scaleform::Render::D3D1x::ShaderManager *);
     void Reset();
-    virtual Scaleform::Render::MeshCache::QueueMode GetQueueMode() const;
+    virtual Scaleform::Render::MeshCache::QueueMode GetQueueMode() const { return Scaleform::Render::MeshCache::QM_ExtendLocks; }
     virtual void ClearCache();
     virtual bool SetParams(const Scaleform::Render::MeshCacheParams &);
     virtual void BeginFrame();
     virtual void EndFrame();
     virtual bool LockBuffers();
     virtual void UnlockBuffers();
-    virtual bool AreBuffersLocked() const;
+    virtual bool AreBuffersLocked() const { return Locked; }
     virtual unsigned __int64 Evict(Scaleform::Render::MeshCacheItem *, Scaleform::AllocAddr *, Scaleform::Render::MeshBase *);
     virtual bool PreparePrimitive(Scaleform::Render::PrimitiveBatch *, Scaleform::Render::MeshCacheItem::MeshContent &, bool);
     virtual Scaleform::Render::MeshCache::AllocResult AllocCacheItem(Scaleform::Render::MeshCacheItem **, unsigned char **, unsigned short **, Scaleform::Render::MeshCacheItem::MeshType, Scaleform::Render::MeshCacheItem::MeshBaseContent &, unsigned __int64, unsigned int, unsigned int, bool, const Scaleform::Render::VertexFormat *);

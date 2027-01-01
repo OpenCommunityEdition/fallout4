@@ -51,7 +51,11 @@ public:
     static BGSAttractionRule *GetAttractionRuleForKeyword(const BGSKeyword *apAttractionKeyword);
     static unsigned short GetIndexForTypedKeyword(const BGSKeyword *apKeyword, BGSKeyword::KeywordType aeType);
     static BGSKeyword *GetTypedKeywordByIndex(BGSKeyword::KeywordType aeType, unsigned short aIndex);
-    static unsigned int QNumTypedKeywordsByIndex(BGSKeyword::KeywordType aeType);
+    static unsigned int QNumTypedKeywordsByIndex(BGSKeyword::KeywordType aeType) {
+        if (aeType < TYPE_COUNT)
+            return pTypedKeywordsA[aeType].QSize();
+        return 0;
+    }
     static void ClearTypedKeywordArrays();
     virtual bool SetFormEditorID(const char *);
     virtual const char *GetFormEditorID() const { return cFormEditorID.QString(); }

@@ -412,9 +412,23 @@ struct ApplicationWindowProperties {
 };
 
 struct RenderTargetProperties {
-    RenderTargetProperties(unsigned int auiWidth, unsigned int auiHeight, BSGraphics::Format aeFormat);
-    RenderTargetProperties();
-    bool operator==(const BSGraphics::RenderTargetProperties & arOther) const;
+    RenderTargetProperties(unsigned int auiWidth, unsigned int auiHeight, BSGraphics::Format aeFormat) :
+        uiWidth(auiWidth),
+        uiHeight(auiHeight),
+        eFormat(aeFormat),
+        uiMultiSample(0),
+        bCopyable(false),
+        bSupportUnorderedAccess(false),
+        bAllowMipGeneration(false),
+        bForceLinear(false),
+        iMipLevel(-1),
+        uiTextureTarget(0),
+        bEnableFastClear(false) {
+    }
+    RenderTargetProperties() {}
+    bool operator==(const BSGraphics::RenderTargetProperties & arOther) const {
+        return uiWidth == arOther.uiWidth && uiHeight == arOther.uiHeight && eFormat == arOther.eFormat && uiMultiSample == arOther.uiMultiSample && bCopyable == arOther.bCopyable && bSupportUnorderedAccess == arOther.bSupportUnorderedAccess && bAllowMipGeneration == arOther.bAllowMipGeneration && bForceLinear == arOther.bForceLinear && iMipLevel == arOther.iMipLevel && uiTextureTarget == arOther.uiTextureTarget && bEnableFastClear == arOther.bEnableFastClear;
+    }
     unsigned int uiWidth;  // 0x0
     unsigned int uiHeight;  // 0x4
     BSGraphics::Format eFormat;  // 0x8
@@ -429,9 +443,21 @@ struct RenderTargetProperties {
 };
 
 struct DepthStencilTargetProperties {
-    DepthStencilTargetProperties(unsigned int auiWidth, unsigned int auiHeight);
-    DepthStencilTargetProperties();
-    bool operator==(const BSGraphics::DepthStencilTargetProperties & arOther) const;
+    DepthStencilTargetProperties(unsigned int auiWidth, unsigned int auiHeight) :
+        uiWidth(auiWidth),
+        uiHeight(auiHeight),
+        uiArraySize(1),
+        uiMultiSample(0),
+        iAlias(0),
+        bSampleable(true),
+        bHTILE(false),
+        Stencil(true),
+        Use16BitsDepth(false) {
+    }
+    DepthStencilTargetProperties() {}
+    bool operator==(const BSGraphics::DepthStencilTargetProperties & arOther) const {
+        return uiWidth == arOther.uiWidth && uiHeight == arOther.uiHeight && uiArraySize == arOther.uiArraySize && uiMultiSample == arOther.uiMultiSample && iAlias == arOther.iAlias && bSampleable == arOther.bSampleable && bHTILE == arOther.bHTILE && Stencil == arOther.Stencil && Use16BitsDepth == arOther.Use16BitsDepth;
+    }
     unsigned int uiWidth;  // 0x0
     unsigned int uiHeight;  // 0x4
     unsigned int uiArraySize;  // 0x8
@@ -444,9 +470,21 @@ struct DepthStencilTargetProperties {
 };
 
 struct CubeMapRenderTargetProperties {
-    CubeMapRenderTargetProperties(unsigned int auiWidth, unsigned int auiHeight, BSGraphics::Format aeFormat, unsigned int auiMultiSample, bool abSampleable, int aiAlias, int ai360Alias);
-    CubeMapRenderTargetProperties();
-    bool operator==(const BSGraphics::CubeMapRenderTargetProperties & arOther) const;
+    CubeMapRenderTargetProperties(unsigned int auiWidth, unsigned int auiHeight, BSGraphics::Format aeFormat, unsigned int auiMultiSample, bool abSampleable, int aiAlias, int ai360Alias) :
+        uiWidth(auiWidth),
+        uiHeight(auiHeight),
+        eFormat(aeFormat),
+        uiMultiSample(auiMultiSample),
+        bSampleable(abSampleable),
+        iAlias(aiAlias),
+        i360Alias(ai360Alias),
+        i360Group(-1),
+        i360TileHeight(0) {
+    }
+    CubeMapRenderTargetProperties() {}
+    bool operator==(const BSGraphics::CubeMapRenderTargetProperties & arOther) const {
+        return uiWidth == arOther.uiWidth && uiHeight == arOther.uiHeight && eFormat == arOther.eFormat && uiMultiSample == arOther.uiMultiSample && bSampleable == arOther.bSampleable && iAlias == arOther.iAlias && i360Alias == arOther.i360Alias && i360Group == arOther.i360Group && i360TileHeight == arOther.i360TileHeight;
+    }
     unsigned int uiWidth;  // 0x0
     unsigned int uiHeight;  // 0x4
     BSGraphics::Format eFormat;  // 0x8

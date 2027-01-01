@@ -32,9 +32,9 @@ public:
     void Initialize(bool abEditor, int aiIssuerId);
     void Shutdown();
     void Update();
-    bool IsPlatformEnabled() const;
-    bool IsInitialized() const;
-    bool IsEditor() const;
+    bool IsPlatformEnabled() const { return bEnablePlatform; }
+    bool IsInitialized() const { return bInitialized; }
+    bool IsEditor() const { return bEditor; }
     bool IsLoggedIn(bool abValidateCDP) const;
     BSPlatform::BNetResult Login(const char * apUsername, const char * apPassword);
     unsigned __int64 LoginAsync(const char * apUsername, const char * apPassword, std::function<void __cdecl(enum BSPlatform::BNetResult,unsigned __int64)> aCallback);
@@ -176,7 +176,7 @@ public:
     static const char * GetBNetResultString(BSPlatform::BNetResult aeResult);
     static const char * GetBNetResultUserMessage(BSPlatform::BNetResult aeResult);
 private:
-    void SetInitialized(bool abInitialized);
+    void SetInitialized(bool abInitialized) { bInitialized = abInitialized; }
     void SetCountryCode(const char * apCountryCode);
     void SetLanguageCode(const char * apLanguage);
     bool AddRequest(unsigned __int64 auiRequestId, BSPlatform::BSAsyncRequestBase * apRequest);

@@ -11,7 +11,7 @@ template <class T> struct BSTSingletonSDMOpStaticBuffer;
 class MenuCursor : public BSTSingletonSDM<MenuCursor, BSTSingletonSDMOpStaticBuffer>, public BSInputEventSingleUser {
 public:
     MenuCursor();
-    virtual ~MenuCursor();
+    virtual ~MenuCursor() {}
     int QCursorX() const { return iCursorPosX; }
     int QCursorY() const { return iCursorPosY; }
     void CenterCursor();
@@ -19,7 +19,9 @@ public:
     void RefreshCursorPos();
     void ForceCursorPos(int aiX, int aiY);
     void ForceCenterCursor();
-    bool HasCursorConstraints() const;
+    bool HasCursorConstraints() const {
+        return 0.0f != fLeftConstraintPct || 0.0f != fRightConstraintPct || 0.0f != fTopConstraintPct || 0.0f != fBottomConstraintPct;
+    }
     void GetCursorConstraints(float & arLeftPct, float & arRightPct, float & arTopPct, float & arBottomPct);
     void SetCursorConstraints(float afLeftPct, float afRightPct, float afTopPct, float afBottomPct);
     void SetCursorConstraintsRaw(unsigned int auiTLX, unsigned int auiTLY, unsigned int auiWidth, unsigned int auiHeight);
@@ -30,7 +32,11 @@ public:
     void RegisterCursor();
     void UnregisterCursor();
     bool QCursorsRegistered() const { return uiRegisteredCursors > 0; }
-    bool GetShouldForceOSCursor();
+    bool GetShouldForceOSCursor() {
+        bool bForceOSCursorPos2 = bForceOSCursorPos;
+        bForceOSCursorPos = false;
+        return bForceOSCursorPos2;
+    }
     void SetGamepadCursorSpeed(float afCursorSpeed) { fGamepadCursorSpeed = afCursorSpeed; }
     void RestoreDefaultGamepadCursorSpeed();
     void EnableGamepadCursorOverride() { _AllowGamepadCursorOverride = true; }

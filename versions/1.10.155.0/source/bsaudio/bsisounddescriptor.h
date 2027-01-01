@@ -40,15 +40,19 @@ public:
         unsigned int uiTypeID;  // 0x0
         void * pPayload;  // 0x8
     };
-    virtual ~BSISoundDescriptor();
+    virtual ~BSISoundDescriptor() {}
 protected:
     virtual bool DoResolve(BSISoundDescriptor::Resolution &, float, BSISoundDescriptor::ExtraResolutionData *) const = 0;
     virtual bool DoMultiResolve(BSScrapArray<BSISoundDescriptor::Resolution> &, BSISoundDescriptor::ExtraResolutionData *) const = 0;
     virtual bool DoAudibilityTest(float) const = 0;
     virtual bool DoGetMultiResolves() const = 0;
 public:
-    bool Resolve(BSISoundDescriptor::Resolution & arResolution, float afDistance, BSISoundDescriptor::ExtraResolutionData * apData) const;
-    bool MultiResolve(BSScrapArray<BSISoundDescriptor::Resolution> & arResolutionA, BSISoundDescriptor::ExtraResolutionData * apData) const;
-    bool AudibilityTest(float afDistance) const;
-    bool GetMultiResolves() const;
+    bool Resolve(BSISoundDescriptor::Resolution & arResolution, float afDistance, BSISoundDescriptor::ExtraResolutionData * apData) const {
+        return DoResolve(arResolution, afDistance, apData);
+    }
+    bool MultiResolve(BSScrapArray<BSISoundDescriptor::Resolution> & arResolutionA, BSISoundDescriptor::ExtraResolutionData * apData) const {
+        return DoMultiResolve(arResolutionA, apData);
+    }
+    bool AudibilityTest(float afDistance) const { return DoAudibilityTest(afDistance); }
+    bool GetMultiResolves() const { return DoGetMultiResolves(); }
 };

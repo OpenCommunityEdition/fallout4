@@ -19,7 +19,7 @@ public:
         unsigned int m_contactIds[4];
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpRestitutionModifier);
-    hknpRestitutionModifier();
+    hknpRestitutionModifier() {}
     virtual int getEnabledFunctions() { return 5; }
     virtual void manifoldCreatedCallback(const hknpSimulationThreadContext &, const hknpModifierSharedData &, const hknpCdBody &, const hknpCdBody &, hknpModifier::ManifoldCreatedCallbackInput *);
     virtual void postContactJacobianSetup(const hknpSimulationThreadContext &, const hknpSolverInfo &, const hknpCdBodyBase &, const hknpCdBodyBase &, const hknpManifoldCollisionCache *, const hknpManifold *, hknpContactJacobian *, int);

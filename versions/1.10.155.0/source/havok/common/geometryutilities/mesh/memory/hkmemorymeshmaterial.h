@@ -37,11 +37,11 @@ public:
     virtual void setTexture(int, hkMeshTexture *);
     virtual void getColors(hkVector4f &, hkVector4f &, hkVector4f &, hkVector4f &) const;
     virtual void setColors(const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkVector4f &);
-    virtual unsigned __int64 getUserData() const;
+    virtual unsigned __int64 getUserData() const { return m_userData; }
     virtual void setUserData(unsigned __int64);
-    virtual float getTesselationFactor() const;
+    virtual float getTesselationFactor() const { return m_tesselationFactor; }
     virtual void setTesselationFactor(float);
-    virtual float getDisplacementAmount() const;
+    virtual float getDisplacementAmount() const { return m_displacementAmount; }
     virtual void setDisplacementAmount(float);
 protected:
     int reserveTextureSlot(hkMeshTexture *);

@@ -27,10 +27,14 @@ public:
     unsigned int QBoundFrameCount() { return uiBoundFrameCount; }
     void IncBoundFrameCount();
     BSMultiBoundShape::BSMBCullResult QCullResult();
-    BSMultiBoundShape *QShape() const;
-    void SetShape(BSMultiBoundShape *apShape);
+    BSMultiBoundShape *QShape() const { return spShape; }
+    void SetShape(BSMultiBoundShape *apShape) { spShape = apShape; }
     bool GetPointWithin(const NiPoint3 &aPoint) const;
-    float QMultiBoundRadius();
+    float QMultiBoundRadius() {
+        if (spShape)
+            return spShape->QMultiBoundRadius();
+        return 0.0f;
+    }
     static const NiRTTI ms_RTTI;
 protected:
     static unsigned int uiFrameCount;

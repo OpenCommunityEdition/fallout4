@@ -11,7 +11,7 @@ class LuaStackObject {
 public:
     LuaStackObject(const hkbInternal::LuaPlus::LuaStackObject &);
     LuaStackObject(hkbInternal::LuaPlus::LuaState &, int);
-    LuaStackObject(hkbInternal::LuaPlus::LuaState *, int);
+    LuaStackObject(hkbInternal::LuaPlus::LuaState *state, int stackIndex) : m_state(state), m_stackIndex(stackIndex) {}
     LuaStackObject();
     hkbInternal::LuaPlus::LuaState * GetState() const;
     hkbInternal::lua_State * GetCState() const;

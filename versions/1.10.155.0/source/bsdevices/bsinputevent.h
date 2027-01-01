@@ -36,16 +36,16 @@ public:
         HR_HANDLED_CONTINUE,
         HR_HANDLED_STOP,
     };
-    virtual ~InputEvent();
+    virtual ~InputEvent() {}
     virtual bool HasIDCode() const { return false; }
     virtual const BSFixedString & QUserEvent() const;
-    InputEvent();
+    InputEvent() : eDevice(ID_NONE), _DeviceID(0), eEventType(IET_NONE), pNext(0), uiTimeCode(0xFFFFFFFF), eHandled(HR_UNHANDLED) {}
     INPUT_DEVICE QDevice() const { return eDevice; }
     int QDeviceID() const { return _DeviceID; }
-    INPUT_EVENT_TYPE QEventType() const;
-    InputEvent * QNext() const;
+    INPUT_EVENT_TYPE QEventType() const { return eEventType; }
+    InputEvent * QNext() const { return pNext; }
     bool GetHandled() const;
-    bool QStopped() const;
+    bool QStopped() const { return eHandled == HR_HANDLED_STOP; }
     void SetHandled_Continue() const;
     void SetHandled_Stop() const;
 protected:
@@ -62,7 +62,7 @@ public:
     IDEvent();
     virtual const BSFixedString & QUserEvent() const;
     const BSFixedString & QRawUserEvent() const { return strUserEvent; }
-    void SetUserEvent(const BSFixedString & arstrEventName);
+    void SetUserEvent(const BSFixedString & arstrEventName) { strUserEvent = arstrEventName; }
     bool QDisabled() const { return bDisabled; }
     void SetDisabled(bool abFlag) { bDisabled = abFlag; }
     int QIDCode() const { return iIDCode; }
@@ -78,14 +78,14 @@ protected:
 class ButtonEvent : public IDEvent {
 public:
     ButtonEvent(const ButtonEvent & arCopyEvent);
-    ButtonEvent();
+    ButtonEvent() : fValue(0.0f), fHeldDownSecs(0.0f) { eEventType = IET_BUTTON; }
     void Init(INPUT_DEVICE aeDevice, int aDeviceID, int aiButtonID, float afValue, float afHeldDownSecs);
     float QAnalogValue() const { return fValue; }
     float QHeldDownSecs() const { return fHeldDownSecs; }
-    bool QJustPressed() const;
-    bool QHeldDown(float afNumHeldSecs) const;
-    bool QReleased(float afNumHeldSecs) const;
-    BSBUTTON_MAP GetBSButtonCode() const;
+    bool QJustPressed() const { return 0.0f != fValue && 0.0f == fHeldDownSecs; }
+    bool QHeldDown(float afNumHeldSecs) const { return 0.0f != fValue && afNumHeldSecs <= fHeldDownSecs; }
+    bool QReleased(float afNumHeldSecs) const { return 0.0f == fValue && afNumHeldSecs <= fHeldDownSecs; }
+    BSBUTTON_MAP GetBSButtonCode() const { return static_cast<BSBUTTON_MAP>((eDevice == ID_GAMEPAD ? 0x10000 : 0) | iIDCode); }
 protected:
     float fValue;  // 0x38
     float fHeldDownSecs;  // 0x3c
@@ -93,7 +93,13 @@ protected:
 
 class MouseMoveEvent : public IDEvent {
 public:
-    MouseMoveEvent();
+    MouseMoveEvent() {
+        eDevice = ID_MOUSE;
+        iMouseInputX = 0;
+        iMouseInputY = 0;
+        eEventType = IET_MOUSE_MOVE;
+        iIDCode = 2560;
+    }
     void Init(int aDeviceID, int aiInputX, int aiInputY);
     int QMouseInputX() const { return iMouseInputX; }
     int QMouseInputY() const { return iMouseInputY; }
@@ -105,7 +111,13 @@ protected:
 
 class CursorMoveEvent : public IDEvent {
 public:
-    CursorMoveEvent();
+    CursorMoveEvent() {
+        eDevice = ID_MOUSE;
+        iCursorPosX = 0;
+        iCursorPosY = 0;
+        eEventType = IET_CURSOR_MOVE;
+        iIDCode = 2560;
+    }
     void Init(int aDeviceID, int aiPosX, int aiPosY);
     int QCursorPosX() const { return iCursorPosX; }
     int QCursorPosY() const { return iCursorPosY; }
@@ -120,12 +132,27 @@ public:
         TI_LEFT = 11,
         TI_RIGHT,
     };
-    ThumbstickEvent();
+    ThumbstickEvent() {
+        eDevice = ID_GAMEPAD;
+        fXValue = 0.0f;
+        fYValue = 0.0f;
+        ePrevDir = DV_NONE;
+        eCurrDir = DV_NONE;
+        eEventType = IET_THUMBSTICK;
+    }
     void Init(int aDeviceID, ThumbstickEvent::THUMBSTICK_ID aeID, float afXValue, float afYValue, DIRECTION_VAL aePrevDirection, DIRECTION_VAL aeCurrentDir);
     float QXValue() const { return fXValue; }
     float QYValue() const { return fYValue; }
-    DIRECTION_VAL GetDirectionalPress() const;
-    DIRECTION_VAL GetDirectionalRelease() const;
+    DIRECTION_VAL GetDirectionalPress() const {
+        if (ePrevDir == DV_NONE && eCurrDir != DV_NONE)
+            return eCurrDir;
+        return DV_NONE;
+    }
+    DIRECTION_VAL GetDirectionalRelease() const {
+        if (ePrevDir != DV_NONE && eCurrDir == DV_NONE)
+            return ePrevDir;
+        return DV_NONE;
+    }
 protected:
     float fXValue;  // 0x38
     float fYValue;  // 0x3c
@@ -153,7 +180,10 @@ protected:
 
 class KinectEvent : public IDEvent {
 public:
-    KinectEvent();
+    KinectEvent() {
+        eDevice = ID_KINECT;
+        eEventType = IET_KINECT;
+    }
     void Init(const BSFixedString & astrEventName, const BSFixedString & astrHeard);
     const BSFixedString & QHeard() const;
 protected:
@@ -200,7 +230,7 @@ class BSInputEventReceiver {
 protected:
     virtual void PerformInputProcessing(const InputEvent *) = 0;
 public:
-    BSInputEventReceiver();
+    BSInputEventReceiver() : uiCurrInputTimeCount(0xFFFFFFFF) {}
 protected:
     unsigned int uiCurrInputTimeCount;  // 0x8
 };

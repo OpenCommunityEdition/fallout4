@@ -22,7 +22,7 @@ public:
         TCP_SELECTED_OFFSET = 4,
     };
     TweenMenuCameraState(TESCamera & arCamera, unsigned int auiID);
-    virtual ~TweenMenuCameraState();
+    virtual ~TweenMenuCameraState() {}
     virtual void Begin();
     virtual void End();
     virtual void Update(BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> &);

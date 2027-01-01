@@ -20,7 +20,7 @@ template <class T> class BSTEventSource;
 template <class T> struct BSTSingletonSDMOpStaticBuffer;
 
 struct StaticAvoidNodeArray {
-    StaticAvoidNodeArray(const BSNavmeshInfo & arNavmeshInfo);
+    StaticAvoidNodeArray(const BSNavmeshInfo & arNavmeshInfo) : rNavmeshInfo(arNavmeshInfo) {}
     BSTArray<StaticAvoidNode, BSTArrayHeapAllocator> AvoidNodes;  // 0x0
     const BSNavmeshInfo & rNavmeshInfo;  // 0x18
 };

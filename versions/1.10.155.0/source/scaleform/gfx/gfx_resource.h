@@ -38,7 +38,7 @@ public:
     };
     ResourceId(const Scaleform::GFx::ResourceId &);
     ResourceId(unsigned long);
-    ResourceId();
+    ResourceId() : Id(0x40000) {}
     Scaleform::GFx::ResourceId operator=(const Scaleform::GFx::ResourceId &);
     bool operator==(unsigned long value) const { return Id == value; }
     bool operator==(const Scaleform::GFx::ResourceId &) const;
@@ -122,7 +122,10 @@ public:
     ResourceKey(Scaleform::GFx::ResourceKey::KeyInterface *, void *);
     ResourceKey();
     Scaleform::GFx::ResourceKey & operator=(const Scaleform::GFx::ResourceKey &);
-    ~ResourceKey();
+    ~ResourceKey() {
+        if (pKeyInterface)
+            pKeyInterface->Release(hKeyData);
+    }
     Scaleform::GFx::ResourceKey::KeyType GetKeyType() const;
     const char * GetFileURL() const;
     bool operator==(const Scaleform::GFx::ResourceKey &) const;
@@ -167,16 +170,22 @@ public:
         Use_SoundSample,
         Use_TypeCode_Mask = 255,
     };
-    virtual ~Resource();
-    virtual Scaleform::GFx::ResourceKey GetKey();
+    virtual ~Resource() {}
+    virtual Scaleform::GFx::ResourceKey GetKey() { return Scaleform::GFx::ResourceKey(); }
     virtual unsigned int GetResourceTypeCode() const { return 0; }
     virtual Scaleform::GFx::ResourceReport * GetResourceReport() { return 0; }
     void AddRef();
     void Release();
     bool AddRef_NotZero();
     long GetRefCount() const;
-    Resource();
-    void PinResource();
+    Resource() {
+        RefCount.Value = 1;
+        pLib = 0;
+    }
+    void PinResource() {
+        if (pLib)
+            pLib->PinResource(this);
+    }
     void UnpinResource();
     void SetOwnerResourceLib(Scaleform::GFx::ResourceLibBase * plib) { pLib = plib; }
     Scaleform::GFx::Resource::ResourceType GetResourceType() const;
@@ -189,8 +198,8 @@ private:
 
 class ResourceReport {
 public:
-    virtual ~ResourceReport();
-    virtual Scaleform::String GetResourceName() const;
+    virtual ~ResourceReport() {}
+    virtual Scaleform::String GetResourceName() const { return Scaleform::String(); }
     virtual Scaleform::MemoryHeap * GetResourceHeap() const { return 0; }
     virtual void GetStats(Scaleform::StatBag *, bool) {}
 };
@@ -257,7 +266,7 @@ public:
     typedef Scaleform::HashSetUncached<Scaleform::GFx::Resource *, Scaleform::GFx::ResourceLib::ResourcePtrHashFunc, Scaleform::GFx::ResourceLib::ResourcePtrHashFunc, Scaleform::AllocatorGH<Scaleform::GFx::Resource *, 2> > PinHashSet;
     ResourceLib(bool);
     virtual ~ResourceLib();
-    Scaleform::GFx::ResourceWeakLib * GetWeakLib() const;
+    Scaleform::GFx::ResourceWeakLib * GetWeakLib() const { return pWeakLib; }
     Scaleform::GFx::Resource * GetResource(const Scaleform::GFx::ResourceKey &);
     Scaleform::GFx::ResourceLib::ResolveState BindResourceKey(Scaleform::GFx::ResourceLib::BindHandle *, const Scaleform::GFx::ResourceKey &);
     void GetResourceArray(Scaleform::Array<Scaleform::Ptr<Scaleform::GFx::Resource>, 2, Scaleform::ArrayDefaultPolicy> *);
@@ -298,7 +307,7 @@ public:
     virtual void UnpinResource(Scaleform::GFx::Resource *);
     void UnpinAll();
     void GetResourceArray(Scaleform::Array<Scaleform::Ptr<Scaleform::GFx::Resource>, 2, Scaleform::ArrayDefaultPolicy> *);
-    Scaleform::MemoryHeap * GetImageHeap() const;
+    Scaleform::MemoryHeap * GetImageHeap() const { return pImageHeap; }
     virtual void RemoveResourceOnRelease(Scaleform::GFx::Resource *);
     Scaleform::GFx::ResourceLib * GetResourceLib() const { return pStrongLib; }
 private:

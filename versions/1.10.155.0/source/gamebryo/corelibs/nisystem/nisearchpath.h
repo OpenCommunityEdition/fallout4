@@ -13,7 +13,7 @@ public:
     void SetReferencePath(const char *pcReferencePath);
     static void SetDefaultPath(const char *);
     static const char *GetDefaultPath();
-    static void SetSearchPathCreateCallback(NiSearchPath *(*pFunc)());
+    static void SetSearchPathCreateCallback(NiSearchPath *(*pFunc)()) { spSearchPathCreateCallback = pFunc; }
     static NiSearchPath *GetSearchPath();
 protected:
     static NiSearchPath *(*spSearchPathCreateCallback)();

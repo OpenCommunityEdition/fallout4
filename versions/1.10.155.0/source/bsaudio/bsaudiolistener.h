@@ -3,7 +3,7 @@
 
 class BSAudioListener {
 public:
-    virtual ~BSAudioListener();
+    virtual ~BSAudioListener() {}
     virtual void SetPosition(const NiPoint3 &) = 0;
     virtual void SetOrientation(const NiPoint3 &, const NiPoint3 &) = 0;
     BSAudioListener();

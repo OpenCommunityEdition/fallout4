@@ -2,6 +2,7 @@
 #include "bscore/bstarray.h"
 #include "bspathfinding/bspathingsolution.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/ai/combat/combatbehaviormovementrequest.h"
 #include "game/ai/aitimer.h"
 #include "game/ai/combat/combatdefs.h"
 #include "game/ai/combat/combatpath.h"
@@ -12,7 +13,6 @@ class BGSLoadGameBuffer;
 class BGSSaveGameBuffer;
 class BSPathingLocation;
 class BSPathingSolution;
-class CombatMovementRequest;
 
 namespace CombatSharedPath {
 

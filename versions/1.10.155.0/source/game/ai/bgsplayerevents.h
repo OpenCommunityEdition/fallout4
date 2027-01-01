@@ -14,7 +14,7 @@ struct PositionPlayerEvent {
         POST_POSITION_PLAYER,
         FINISH_POSITION_PLAYER,
     };
-    PositionPlayerEvent(PositionPlayerEvent::EVENT_TYPE aeType, bool abNoLoadScreen);
+    PositionPlayerEvent(PositionPlayerEvent::EVENT_TYPE aeType, bool abNoLoadScreen) : eType(aeType), bNoLoadScreen(abNoLoadScreen) {}
     PositionPlayerEvent::EVENT_TYPE QType() const { return eType; }
     bool QNoLoadScreen() const { return bNoLoadScreen; }
 private:

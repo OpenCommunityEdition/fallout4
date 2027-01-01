@@ -24,7 +24,7 @@ private:
     IAnimationEventDataForEachFunctor(const IAnimationEventDataForEachFunctor &);
 public:
     IAnimationEventDataForEachFunctor() {}
-    BSContainer::ForEachResult operator()(const ImportantEventData & arEventData);
+    BSContainer::ForEachResult operator()(const ImportantEventData & arEventData) { return AnimationEventDataOperator(arEventData); }
 private:
     IAnimationEventDataForEachFunctor & operator=(const IAnimationEventDataForEachFunctor &);
 };

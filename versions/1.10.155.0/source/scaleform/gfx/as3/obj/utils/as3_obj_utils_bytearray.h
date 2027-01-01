@@ -92,7 +92,7 @@ protected:
     void ThrowEOFError();
     void ThrowMemoryError();
     Scaleform::GFx::AS3::CheckResult EOFError();
-    unsigned long GetAvailableNum() const;
+    unsigned long GetAvailableNum() const { return Data.GetSize() - Position; }
     void Resize(unsigned long);
     static Scaleform::GFx::AS3::Instances::fl_utils::ByteArray::EndianType GetNativeEndian() { return endianLittle; }
     static Scaleform::GFx::AS3::Instances::fl_utils::ByteArray::EndianType GetDefaultEndian() { return endianBig; }
@@ -117,7 +117,7 @@ public:
     void Set(const void *, unsigned __int64);
     void Set(unsigned long, unsigned char);
     unsigned long GetLength() const { return Length; }
-    void * GetDataPtr();
+    void * GetDataPtr() { return Data.GetDataPtr(); }
     const void * GetDataPtr() const;
     virtual Scaleform::GFx::AS3::CheckResult SetProperty(const Scaleform::GFx::AS3::Multiname &, const Scaleform::GFx::AS3::Value &);
     virtual Scaleform::GFx::AS3::CheckResult GetProperty(const Scaleform::GFx::AS3::Multiname &, Scaleform::GFx::AS3::Value &);
@@ -166,7 +166,11 @@ public:
     void readShort(long &);
     unsigned long readUnsignedByte();
     void readUnsignedByte(unsigned long &);
-    unsigned long readUnsignedInt();
+    unsigned long readUnsignedInt() {
+        unsigned long ulValue;
+        readUnsignedInt(ulValue);
+        return ulValue;
+    }
     void readUnsignedInt(unsigned long &);
     unsigned long readUnsignedShort();
     void readUnsignedShort(unsigned long &);

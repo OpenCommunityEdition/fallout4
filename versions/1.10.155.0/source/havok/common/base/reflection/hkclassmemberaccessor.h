@@ -42,7 +42,7 @@ public:
     typedef char *Cstring;
     typedef Matrix3 Rotation;
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkClassMemberAccessor);
-    hkClassMemberAccessor();
+    hkClassMemberAccessor() {}
     hkClassMemberAccessor(void *, const hkClass &, const char *);
     hkClassMemberAccessor(const hkVariant &, const char *);
     hkClassMemberAccessor(void *, const hkClassMember *);
@@ -88,8 +88,8 @@ public:
     hkClassAccessor(void *, const hkClass *);
     hkClassMemberAccessor member(const hkClassMember *) const;
     hkClassMemberAccessor member(const char *) const;
-    const hkClass &getClass() const;
-    void *getAddress() const;
+    const hkClass &getClass() const { return *m_variant.m_class; }
+    void *getAddress() const { return m_variant.m_object; }
 private:
     hkVariant m_variant;
 };

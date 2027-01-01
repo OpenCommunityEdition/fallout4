@@ -62,9 +62,9 @@ public:
     unsigned int addTransformSetDefinition(const hclTransformSetDefinition *);
     const hclTransformSetDefinition * getTransformSetDefinition(unsigned int) const;
     unsigned int addOperator(const hclOperator *);
-    const hclOperator * getOperator(unsigned int index) const;
+    const hclOperator * getOperator(unsigned int index) const { return m_operators.begin()[static_cast<int>(index)]; }
     unsigned int addClothState(const hclClothState *);
-    const hclClothState * getClothState(unsigned int index) const;
+    const hclClothState * getClothState(unsigned int index) const { return m_clothStateDatas.begin()[static_cast<int>(index)]; }
     unsigned int addSimClothData(const hclSimClothData *);
     const hclSimClothData * getSimClothData(unsigned int) const;
     int findMeshBufferIndex(const char *, int, int) const;

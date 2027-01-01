@@ -37,7 +37,16 @@ public:
         FLAG_IGNORE_EXTERNAL_DAMAGE = 8,
         FLAG_BECOMES_DYNAMIC = 16,
     };
-    DestructibleObjectStage();
+    DestructibleObjectStage() :
+        cModelDamageStage(0),
+        cHealthPercentage(0),
+        cFlags(0),
+        iSelfDamagePerSecond(0),
+        pExplosion(0),
+        pDebris(0),
+        iDebrisCount(0),
+        pReplacementModel(0) {
+    }
     ~DestructibleObjectStage();
     void CreateReplacementModel();
     void Copy(DestructibleObjectStage *apCopy);

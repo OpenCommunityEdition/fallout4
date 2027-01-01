@@ -12,7 +12,7 @@ struct hkResult;
 class hclTransformSet : public hkReferencedObject {
 public:
     virtual hkResult notifyBeginAccess(const hclTransformSetUsage &);
-    virtual hkResult notifyEndAccess();
+    virtual hkResult notifyEndAccess() { return hkResult(HK_SUCCESS); }
     HK_DECLARE_CLASS_ALLOCATOR(hclTransformSet);
     void updateInverseTransposesOrthonormal(hkBitField &);
     void updateInverseTransposesOrthonormal();

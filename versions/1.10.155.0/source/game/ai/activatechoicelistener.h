@@ -7,8 +7,8 @@ struct PickRefUpdateEvent;
 
 class ActivateChoiceListener : public IMultiActivateUser {
 public:
-    ActivateChoiceListener();
-    virtual ~ActivateChoiceListener();
+    ActivateChoiceListener() : SkipDefaultChoice(0.0f) {}
+    virtual ~ActivateChoiceListener() {}
     virtual void UpdatePickRef(const PickRefUpdateEvent & arEvent);
     virtual void PopulateData(MultiActivateManager::BUTTON_INDEX aIndex, MultiActivateManager::ButtonInfo & aData);
     virtual void OnButtonRelease(MultiActivateManager::BUTTON_INDEX aIndex);

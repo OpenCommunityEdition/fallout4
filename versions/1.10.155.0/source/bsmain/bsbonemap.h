@@ -13,7 +13,7 @@ template <class T, class U> struct BSTDefaultScatterTable;
 
 class BSBoneMap : public NiExtraData {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     void CopyMembers(BSBoneMap *pDest, NiCloningProcess &arCloneData);
     virtual void LoadBinary(NiStream &arStream);
@@ -30,7 +30,7 @@ public:
     void AddBone(NiAVObject *ap3D);
     void RefreshMap(NiAVObject *ap3D);
     static void Create(NiAVObject *ap3D);
-    static const BSFixedString &QTag();
+    static const BSFixedString &QTag() { return TagS; }
 protected:
     void CreateBoneMap(NiAVObject *ap3D);
 public:

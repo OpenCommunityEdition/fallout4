@@ -33,7 +33,7 @@ public:
     unsigned short GetStripCount() const;
     unsigned short *GetStripLengths() const;
     unsigned short *GetStripLists() const;
-    unsigned short GetStripLengthSum() const;
+    unsigned short GetStripLengthSum() const { return m_usTriangles + m_usStrips * 2; }
     virtual NiTriStripsData *IsTriStripsData() { return this; }
     void SetData(unsigned short usStrips, unsigned short *pusStripLengths, unsigned short *pusStripLists);
     void Replace(unsigned short usStrips, unsigned short *pusStripLengths, unsigned short *pusStripLists);

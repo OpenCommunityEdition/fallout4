@@ -30,11 +30,11 @@ public:
     PackageNS::CRIME_TYPE GetCrimeType() const { return ecrime; }
     unsigned int GetRefCount() const;
     void SetCrimeTarget(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetCrimeTarget() const;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetCrimeTarget() const { return hCrimetarget; }
     void SetOwnershipCrime(TESForm *);
     TESForm * GetOwnershipCrime() const { return pOwnership; }
     void SetCriminal(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >);
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > GetCriminal() const;
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > GetCriminal() const { return hCriminal; }
     void SetReported(bool abflag) { breported = abflag; }
     bool GetReportedflag() const { return breported; }
     void SetCrimeGoldAdded(unsigned int aiAmount) { iCrimeGoldAdded = aiAmount; }
@@ -48,9 +48,9 @@ public:
     void AddtoActorKnowList(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor);
     void RemoveActorKnowList(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor);
     void ClearActorKnowList();
-    unsigned int QNumberActorsKnowList();
+    unsigned int QNumberActorsKnowList() { return pActorsknowofCrime.QSize(); }
     unsigned int GetCrimeNumber() { return iCrimeNumber; }
-    AITimeStamp GetCrimeStamp();
+    AITimeStamp GetCrimeStamp() { return fCrimeTimeStamp; }
     unsigned int GetCrimeDay() { return iCrimeDay; }
     bool ShouldCrimeBeRemoved();
     bool IsCrimeViolent();

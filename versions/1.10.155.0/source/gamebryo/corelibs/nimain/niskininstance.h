@@ -32,12 +32,12 @@ public:
     NiSkinInstance(NiSkinData *, NiAVObject *, NiAVObject **);
     virtual ~NiSkinInstance();
     NiSkinData *GetSkinData() const;
-    NiAVObject *GetRootParent() const;
+    NiAVObject *GetRootParent() const { return m_pkRootParent; }
     NiAVObject *const *GetBones() const;
     const NiTransform **GetBoneWorldTransforms() const;
     bool GetFlattenedBoneReference(unsigned int auiBone, BSFlattenedBoneRef &arOutBoneRef) const;
     void UseGlobalVB(bool abTF);
-    NiSkinPartition *GetSkinPartition() const;
+    NiSkinPartition *GetSkinPartition() const { return m_spSkinPartition; }
     bool GetGlobalVB() const;
     void UpdateModelBound(NiBound &kBound);
     void GetWorldToSkinTransform(NiTransform &) const;

@@ -15,7 +15,7 @@ public:
     virtual bool IsEqual(NiObject *pObject);
     static NiObject *CreateObject();
 protected:
-    NiSequenceStreamHelper();
+    NiSequenceStreamHelper() {}
 public:
     static const NiRTTI ms_RTTI;
 };

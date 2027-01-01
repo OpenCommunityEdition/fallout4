@@ -49,7 +49,7 @@ public:
     virtual NiBlendInterpolator *CreateBlendInterpolator(unsigned short, bool, bool, float, unsigned char) const;
     virtual void ProcessClone(NiCloningProcess &kCloning);
     static unsigned short QLimitParticles() { return sLimitParticlesS; }
-    static void SetParticlesLimit(unsigned short asLimit);
+    static void SetParticlesLimit(unsigned short asLimit) { sLimitParticlesS = asLimit; }
 protected:
     virtual bool InterpolatorIsCorrectType(NiInterpolator *pkInterp, unsigned short usIndex) const;
     virtual bool InterpTargetIsCorrectType(NiObjectNET *pkTarget) const;

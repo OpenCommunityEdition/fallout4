@@ -108,7 +108,7 @@ public:
 
 class StaticTextRecordList {
 public:
-    StaticTextRecordList();
+    StaticTextRecordList() {}
     ~StaticTextRecordList();
     void Clear();
     unsigned int GetSize() const;
@@ -127,7 +127,7 @@ public:
     void ClearHasInstances();
     bool HasInstances() const { return (Flags >> 1) & 1; }
     void Read(Scaleform::GFx::LoadProcess *, Scaleform::GFx::TagType);
-    virtual Scaleform::Render::Rect<float> GetBoundsLocal(float) const;
+    virtual Scaleform::Render::Rect<float> GetBoundsLocal(float) const { return TextRect; }
     virtual bool DefPointTestLocal(const Scaleform::Render::Point<float> &, bool, const Scaleform::GFx::DisplayObjectBase *) const;
     virtual unsigned int GetResourceTypeCode() const { return 0x8200; }
     Scaleform::Render::Rect<float> TextRect;  // 0x20

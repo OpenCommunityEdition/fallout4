@@ -18,8 +18,8 @@ public:
 private:
     IMovementMotionDrivenControl(const IMovementMotionDrivenControl &);
 public:
-    IMovementMotionDrivenControl();
-    virtual ~IMovementMotionDrivenControl();
+    IMovementMotionDrivenControl() {}
+    virtual ~IMovementMotionDrivenControl() {}
     static const BSFixedString & QClassType() { return TypeString; }
 private:
     const IMovementMotionDrivenControl & operator=(const IMovementMotionDrivenControl &);

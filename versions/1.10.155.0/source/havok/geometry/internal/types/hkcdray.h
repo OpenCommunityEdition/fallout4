@@ -3,21 +3,45 @@
 
 class hkSimdFloat32;
 class hkVector4fComparison;
+struct hkcdRay;
 struct hkcdRayCastResult;
 template <class T, class U> class hkFlags;
 
+void hkcdRay_setDirection(const hkVector4f &direction, const hkSimdFloat32 &fraction, hkcdRay *__restrict ray);
+
 struct hkcdRay {
-    void setEndPoints(const hkVector4f &start, const hkVector4f &end, const hkSimdFloat32 &fraction);
-    void setOriginDirection(const hkVector4f &origin, const hkVector4f &direction, const hkSimdFloat32 &fraction);
-    void getEndPoint(hkVector4f &vEndPoint) const;
+    void setEndPoints(const hkVector4f &start, const hkVector4f &end, const hkSimdFloat32 &fraction) {
+        hkVector4f direction;
+        direction.setSub(end, start);
+        hkcdRay_setDirection(direction, fraction, this);
+        m_origin = start;
+    }
+
+    void setOriginDirection(const hkVector4f &origin, const hkVector4f &direction, const hkSimdFloat32 &fraction) {
+        hkcdRay_setDirection(direction, fraction, this);
+        m_origin = origin;
+    }
+    void getEndPoint(hkVector4f &vEndPoint) const { vEndPoint.setAddMul(m_origin, m_direction, getFraction()); }
     const hkVector4f &getDirection() const { return m_direction; }
-    const hkVector4f &getInverseDirection() const;
-    hkSimdFloat32 getFraction() const;
-    void setFraction(const hkSimdFloat32 &fraction);
+    const hkVector4f &getInverseDirection() const { return m_invDirection; }
+    hkSimdFloat32 getFraction() const { return m_direction.getW(); }
+    void setFraction(const hkSimdFloat32 &fraction) { m_direction.setW(fraction); }
     hkVector4f m_origin;
     hkVector4f m_direction;
     hkVector4f m_invDirection;
 };
+
+// The signs of the direction are kept in w of the inverse direction.
+inline void hkcdRay_setDirection(const hkVector4f &direction, const hkSimdFloat32 &fraction, hkcdRay *__restrict ray) {
+    hkVector4f rayDirection;
+    rayDirection.setXYZ_W(direction, fraction);
+    rayDirection.zeroIfTrue(rayDirection.equalZero());
+    hkVector4f invDirection;
+    invDirection.setReciprocal<HK_ACC_23_BIT, HK_DIV_SET_MAX>(rayDirection);
+    invDirection.setInt24W(rayDirection.greaterEqualZero().getMask<hkVector4ComparisonMask::MASK_XYZ>());
+    ray->m_direction = rayDirection;
+    ray->m_invDirection = invDirection;
+}
 
 struct hkcdRayQueryFlags {
     enum Enum {
@@ -37,9 +61,9 @@ struct hkcdRayCastResult {
         FRONT_FACE_HIT,
         INSIDE_HIT = 4,
     };
-    hkcdRayCastResult(int i);
-    hkcdRayCastResult(Enum i);
-    hkcdRayCastResult();
+    hkcdRayCastResult(int i) : m_value(i) {}
+    hkcdRayCastResult(Enum i) : m_value(i) {}
+    hkcdRayCastResult() {}
     unsigned int isHit() const { return m_value; }
     unsigned int isInsideHit() const { return m_value & 4; }
     unsigned int isOutsideHit() const;

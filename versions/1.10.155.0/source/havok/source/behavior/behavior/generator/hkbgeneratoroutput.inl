@@ -118,17 +118,19 @@ inline void hkbGeneratorOutput::setValid(int trackId) {
 }
 
 inline bool hkbGeneratorOutput::isValid(int trackId) const {
-    return trackExists(trackId) && m_tracks->m_trackHeaders[trackId].m_onFraction > 0.0f;
+    if (!trackExists(trackId))
+        return false;
+    return m_tracks->m_trackHeaders[trackId].m_onFraction > 0.0f;
 }
 
 inline hkbGeneratorOutput::ConstTrack hkbGeneratorOutput::getTrack(int trackId) const {
-    TrackHeader * header = &m_tracks->m_trackHeaders[trackId];
-    return ConstTrack(header, reinterpret_cast<float *>(reinterpret_cast<char *>(m_tracks) + header->m_dataOffset));
+    return ConstTrack(&m_tracks->m_trackHeaders[trackId],
+                      reinterpret_cast<float *>(reinterpret_cast<char *>(m_tracks) + m_tracks->m_trackHeaders[trackId].m_dataOffset));
 }
 
 inline hkbGeneratorOutput::Track hkbGeneratorOutput::accessTrack(int trackId) {
-    TrackHeader * header = &m_tracks->m_trackHeaders[trackId];
-    return Track(header, reinterpret_cast<float *>(reinterpret_cast<char *>(m_tracks) + header->m_dataOffset));
+    return Track(&m_tracks->m_trackHeaders[trackId],
+                 reinterpret_cast<float *>(reinterpret_cast<char *>(m_tracks) + m_tracks->m_trackHeaders[trackId].m_dataOffset));
 }
 
 inline hkbGeneratorOutput::TrackHeader & hkbGeneratorOutput::accessTrackHeader(int trackId) {

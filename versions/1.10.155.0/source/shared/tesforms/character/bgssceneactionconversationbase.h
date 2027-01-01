@@ -36,7 +36,7 @@ public:
     void ComputeCurrentHeadtrackTarget(BGSScene *apParentScene, Actor *apActor);
     TESTopic *QResponseTopic(SCENE_ACTION_PLAYER_RESPONSE_TYPE aeType) const { return pResponseTopicsA[aeType]; }
     void SetResponseTopic(SCENE_ACTION_PLAYER_RESPONSE_TYPE aeType, TESTopic *apTopic) { pResponseTopicsA[aeType] = apTopic; }
-    bool QResponseUsesSubtype(SCENE_ACTION_PLAYER_RESPONSE_TYPE aeType) const;
+    bool QResponseUsesSubtype(SCENE_ACTION_PLAYER_RESPONSE_TYPE aeType) const { return (iFlags & pResponseUsesSubtypeFlagA[aeType]) != 0; }
     void SetResponseUsesSubType(SCENE_ACTION_PLAYER_RESPONSE_TYPE, bool);
     void SetResponseSubtypeKeyword(SCENE_ACTION_PLAYER_RESPONSE_TYPE aeType, BGSKeyword *apKeyword) {
         pResponseSubtypeKeywordsA[aeType] = apKeyword;

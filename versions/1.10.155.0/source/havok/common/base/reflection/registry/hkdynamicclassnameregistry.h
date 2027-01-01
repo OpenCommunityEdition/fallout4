@@ -16,7 +16,7 @@ public:
     virtual void merge(const hkClassNameRegistry &);
     HK_DECLARE_CLASS_ALLOCATOR(hkDynamicClassNameRegistry);
     hkDynamicClassNameRegistry(const char *);
-    virtual const char *getName() const;
+    virtual const char *getName() const { return m_name; }
     virtual const hkClass *getClassByName(const char *) const;
     virtual void getClasses(hkArray<const hkClass *, hkContainerHeapAllocator> &) const;
 protected:

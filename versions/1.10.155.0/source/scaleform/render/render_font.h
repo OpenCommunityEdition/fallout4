@@ -29,7 +29,7 @@ public:
     typedef Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy> ContainerType;
     GlyphShape();
     void Clear();
-    virtual bool IsEmpty() const;
+    virtual bool IsEmpty() const { return Data.GetSize() == 0; }
     void SetHintedSize(unsigned int);
     unsigned int GetHintedSize() const { return HintedSize; }
 private:
@@ -43,7 +43,7 @@ class FontCacheHandleRef {
     void releaseFont_NoNotify();
 public:
     FontCacheHandleRef();
-    ~FontCacheHandleRef();
+    ~FontCacheHandleRef() { releaseFont(); }
 private:
     Scaleform::AtomicPtr<Scaleform::Render::FontCacheHandleManager> pManager;  // 0x0
     Scaleform::Render::FontCacheHandle * volatile pFontHandle;  // 0x8
@@ -102,15 +102,15 @@ public:
     virtual int GetCharValue(unsigned int) const { return -1; }
     virtual unsigned int GetGlyphShapeCount() const { return 0; }
     virtual bool HasVectorOrRasterGlyphs() const { return true; }
-    virtual Scaleform::String GetCharRanges() const;
+    virtual Scaleform::String GetCharRanges() const { return Scaleform::String(""); }
     virtual float GetNominalGlyphWidth() const { return 512.0f; }
-    virtual float GetNominalGlyphHeight() const;
+    virtual float GetNominalGlyphHeight() const { return 1024.0f; }
     Font(const Scaleform::Render::Font &);
     Font(unsigned int);
-    virtual ~Font();
+    virtual ~Font() {}
     static bool IsMissingGlyph(unsigned int);
     bool MatchSubstituteFont(Scaleform::Render::Font *) const;
-    bool HasTextureGlyphs() const;
+    bool HasTextureGlyphs() const { return GetTextureGlyphData() != 0; }
     float GetLeading() const { return Leading; }
     float GetDescent() const { return Descent; }
     float GetAscent() const { return Ascent; }
@@ -122,13 +122,15 @@ public:
     bool IsDeviceFont() const;
     bool HasNativeHinting() const;
     bool IsRasterOnly() const;
-    Scaleform::Render::Font::FontFlags GetCodePage() const;
+    Scaleform::Render::Font::FontFlags GetCodePage() const {
+        return static_cast<Scaleform::Render::Font::FontFlags>(Flags & FF_CodePage_Mask);
+    }
     bool AreUnicodeChars() const;
     bool GlyphShapesStripped() const { return (Flags >> 12) & 1; }
     bool HasLayout() const { return (Flags >> 13) & 1; }
     bool AreWideCodes() const { return (Flags >> 14) & 1; }
     bool IsPixelAligned() const { return (Flags >> 15) & 1; }
-    bool IsResolved() const;
+    bool IsResolved() const { return (~(Flags >> 6) & 1) != 0; }
     void SetNotResolvedFlag() { Flags |= 0x40; }
     static bool MatchFontFlags_Static(unsigned int, unsigned int);
     bool IsCJK(unsigned short) const;

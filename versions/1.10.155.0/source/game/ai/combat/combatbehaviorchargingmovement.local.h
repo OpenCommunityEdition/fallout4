@@ -1,5 +1,6 @@
 #pragma once
 #include "bscore/bsthashmap.h"
+#include "game/ai/combat/combatbehaviorchargingmovement.h"
 #include "game/ai/combat/combatbehaviortree.h"
 #include "game/ai/combat/combatobject.h"
 #include "game/ai/combat/combatpathingpolicy.h"
@@ -62,7 +63,10 @@ public:
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatChargingSearchData");
+        return uiclassType;
+    }
 protected:
     NiPoint3 StartLocation;  // 0x10
     NiPoint3 GoalLocation;  // 0x1c
@@ -90,7 +94,10 @@ public:
     void Setup(CombatNavmeshSearch * apSearch);
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = GenerateClassType("CombatPathingGoalPolicyCharge");
+        return uiclassType;
+    }
 protected:
     NiPointer<CombatChargingSearchData> spSearchData;  // 0x30
 };
@@ -107,7 +114,10 @@ public:
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     void operator=(const CombatPathingSearchPolicyCharge & arPolicy);
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = GenerateClassType("CombatPathingSearchPolicyCharge");
+        return uiclassType;
+    }
 protected:
     NiPointer<CombatTargetLocationSearch> spTargetLocationSearch;  // 0x18
     NiPointer<CombatChargingSearchData> spSearchData;  // 0x20
@@ -122,7 +132,10 @@ public:
     void operator=(const CombatPathingSearchPolicyWithdraw & arPolicy);
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = GenerateClassType("CombatPathingSearchPolicyWithdraw");
+        return uiclassType;
+    }
 protected:
     float fGoalDirection;  // 0x18
 };
@@ -137,7 +150,10 @@ public:
     void Setup(CombatNavmeshSearch * apSearch);
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = GenerateClassType("CombatPathingGoalPolicyWithdraw");
+        return uiclassType;
+    }
 protected:
     NiPoint3 StartLocation;  // 0x8
     NiPoint3 GoalLocation;  // 0x14

@@ -9,7 +9,7 @@ namespace Scaleform {
 
 class MemoryHeapMH : public Scaleform::MemoryHeap {
     MemoryHeapMH();
-    virtual ~MemoryHeapMH();
+    virtual ~MemoryHeapMH() {}
 public:
     virtual void CreateArena(unsigned __int64, Scaleform::SysAllocPaged *);
     virtual void DestroyArena(unsigned __int64);

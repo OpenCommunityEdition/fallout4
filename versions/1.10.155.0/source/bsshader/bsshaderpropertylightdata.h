@@ -13,7 +13,7 @@ class ShadowSceneNode;
 class BSShaderPropertyLightData {
 public:
     typedef BSTArray<BSLight *, BSTArrayHeapAllocator> SceneLightList;
-    BSShaderPropertyLightData();
+    BSShaderPropertyLightData() : uiLightListFence(0xFFFFFFFF), uiShadowAccumFlags(0), uiLightListChanged(0) {}
     unsigned int QLightListChanged() const { return uiLightListChanged; }
     void SetLightListChanged(unsigned int auiChanged) { uiLightListChanged = auiChanged; }
     unsigned int QShadowAccumFlags() const { return uiShadowAccumFlags; }

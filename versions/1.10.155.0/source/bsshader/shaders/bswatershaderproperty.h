@@ -55,8 +55,13 @@ public:
     virtual int ForEachTexture(BSShaderProperty::ForEachVisitor & arVisitor);
     BSShaderProperty::RenderPassArray * GetSimpleRenderPassArray(BSGeometry * apGeometry);
     virtual void ClearUnusedMaterialValues();
-    bool GetWaterFlag(unsigned int aiFlag) const;
-    void SetWaterFlag(unsigned int aiFlag, bool abSetFlag);
+    bool GetWaterFlag(unsigned int aiFlag) const { return (uiWaterFlags & (1 << aiFlag)) > 0; }
+    void SetWaterFlag(unsigned int aiFlag, bool abSetFlag) {
+        if (abSetFlag)
+            uiWaterFlags |= 1 << aiFlag;
+        else
+            uiWaterFlags &= ~(1 << aiFlag);
+    }
     BSWaterShaderMaterial * QWaterShaderMaterial();
     const BSWaterShaderMaterial * QWaterShaderMaterial() const;
     bool QSSREnabled() const;

@@ -33,7 +33,7 @@ protected:
     virtual bool InterpTargetIsCorrectType(NiObjectNET *pkTarget) const;
 private:
     void GetModifierPointerFromName();
-    void SetModifierName(const BSFixedString &kName);
+    void SetModifierName(const BSFixedString &kName) { m_kModifierName = kName; }
 public:
     static const NiRTTI ms_RTTI;
 protected:

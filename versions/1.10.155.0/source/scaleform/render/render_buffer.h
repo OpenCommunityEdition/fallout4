@@ -33,7 +33,12 @@ public:
         unsigned __int64 CacheID;  // 0x18
     };
     RenderBuffer(Scaleform::Render::RenderBufferManager *, Scaleform::Render::RenderBufferType, const Scaleform::Render::Size<unsigned long> &);
-    virtual ~RenderBuffer();
+    virtual ~RenderBuffer() {
+        if (pRenderTargetData) {
+            delete pRenderTargetData;
+            pRenderTargetData = 0;
+        }
+    }
     virtual void AddRef() { InterlockedExchangeAdd((volatile long *)&RefCount, 1); }
     virtual void Release() {
         if (InterlockedDecrement((volatile long *)&RefCount) == 0)
@@ -45,7 +50,12 @@ public:
     const Scaleform::Render::Size<unsigned long> & GetBufferSize() const { return BufferSize; }
 protected:
     Scaleform::Render::RenderBufferManager * getManager() const;
-    void destroyRenderTargetData();
+    void destroyRenderTargetData() {
+        if (pRenderTargetData) {
+            delete pRenderTargetData;
+            pRenderTargetData = 0;
+        }
+    }
     void operator=(const Scaleform::Render::RenderBuffer &);
     const Scaleform::Render::RenderBufferType Type;  // 0x10
     Scaleform::Render::RenderBufferManager * pManager;  // 0x18
@@ -74,7 +84,9 @@ public:
     RenderTarget(Scaleform::Render::RenderBufferManager *, Scaleform::Render::RenderBufferType, const Scaleform::Render::Size<unsigned long> &);
     const Scaleform::Render::Rect<int> & GetRect() const { return ViewRect; }
     void SetRect(const Scaleform::Render::Rect<int> &);
-    const Scaleform::Render::Size<unsigned long> GetSize() const;
+    const Scaleform::Render::Size<unsigned long> GetSize() const {
+        return Scaleform::Render::Size<unsigned long>(ViewRect.x2 - ViewRect.x1, ViewRect.y2 - ViewRect.y1);
+    }
 protected:
     Scaleform::Render::Rect<int> ViewRect;  // 0x30
 };
@@ -95,7 +107,7 @@ public:
     virtual Scaleform::Render::RenderTarget * CreateRenderTarget(const Scaleform::Render::Size<unsigned long> &, Scaleform::Render::RenderBufferType, Scaleform::Render::ImageFormat, Scaleform::Render::Texture *) = 0;
     virtual Scaleform::Render::RenderTarget * CreateTempRenderTarget(const Scaleform::Render::Size<unsigned long> &) = 0;
     virtual Scaleform::Render::DepthStencilBuffer * CreateDepthStencilBuffer(const Scaleform::Render::Size<unsigned long> &, bool) = 0;
-    virtual ~RenderBufferManager();
+    virtual ~RenderBufferManager() {}
 };
 
 }  // namespace Render

@@ -76,6 +76,7 @@ bool CombatPathRequest<T>::Build(CombatPath *apPath) {
 template <class T>
 bool CombatPathRequestAdapter<T>::Start(CombatPath *apPath) {
     TAdaptedRequestSmartPtr spAdaptedRequest = GetAdaptedRequest();
+    GetRequest()->BSPathingRequest::CopyTo(spAdaptedRequest.GetPtr());
     bool bResult = true;
     CombatHandlePtr<Actor> spActor(apPath->QActor());
     if (!spActor || !spActor->SetPathfindingGoal(spAdaptedRequest))
@@ -86,12 +87,14 @@ bool CombatPathRequestAdapter<T>::Start(CombatPath *apPath) {
 template <class T>
 bool CombatPathRequestAdapter<T>::Queue(CombatPath *apPath) {
     TAdaptedRequestSmartPtr spAdaptedRequest = GetAdaptedRequest();
+    GetRequest()->BSPathingRequest::CopyTo(spAdaptedRequest.GetPtr());
     return CombatPathManager::QInstance().QueuePath(apPath, spAdaptedRequest);
 }
 
 template <class T>
 bool CombatPathRequestAdapter<T>::Build(CombatPath *apPath) {
     TAdaptedRequestSmartPtr spAdaptedRequest = GetAdaptedRequest();
+    GetRequest()->BSPathingRequest::CopyTo(spAdaptedRequest.GetPtr());
     BSTSmartPointer<BSPathingSolution> spPath = new BSPathingSolution;
     return BSPathing::QInstance().BuildPath(spAdaptedRequest, spPath) && CombatPathManager::QInstance().SetPath(apPath, spAdaptedRequest,
                                 spPath);
@@ -108,7 +111,7 @@ void CombatPathRequest<T>::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
     PathingStreamLoadGame pathingStream(apLoadGameBuffer);
     BSTSmartPointer<BSPathingRequest> spPathingRequest;
     pathingStream.Read(spPathingRequest);
-    spRequest = static_cast<CombatPathingRequest *>(spPathingRequest.GetPtr());
+    spRequest = BSTSmartPointer<CombatPathingRequest>(static_cast<CombatPathingRequest *>(spPathingRequest.GetPtr()));
 }
 
 template <class T, class U>

@@ -111,8 +111,8 @@ public:
     int QTotalDownloadCount() const { return iTotalDownloadCount; }
     int QWeekDownloadCount() const;
     const char * QPreviewImageURL() const;
-    unsigned __int64 QPreviewImageSize() const;
-    unsigned int QNumDetailedImages() const;
+    unsigned __int64 QPreviewImageSize() const { return PreviewImage.QSize(); }
+    unsigned int QNumDetailedImages() const { return DetailedImages.QSize(); }
     const char * GetDetailedImageURL(unsigned int auiImage) const;
     unsigned __int64 GetDetailedImageSize(unsigned int auiImage) const;
     unsigned int QNumReleaseNotes() const;
@@ -175,8 +175,8 @@ public:
     const char * QAuthorEmail() const;
     void SetAuthorEmail(const char *);
     const char * QPreviewImageURL() const;
-    unsigned __int64 QPreviewImageSize() const;
-    unsigned int QNumDetailedImages() const;
+    unsigned __int64 QPreviewImageSize() const { return PreviewImage.QSize(); }
+    unsigned int QNumDetailedImages() const { return DetailedImages.QSize(); }
     const char * GetDetailedImageURL(unsigned int auiImage) const;
     unsigned __int64 GetDetailedImageSize(unsigned int auiImage) const;
     BSPlatform::BNetPlatform QPlatform() const { return Platform; }
@@ -257,9 +257,9 @@ public:
     };
     BSSearchParams();
     int QPage() const { return iPage; }
-    void SetPage(int aiPage);
+    void SetPage(int aiPage) { iPage = aiPage > 0 ? aiPage : 1; }
     int QCount() const { return iCount; }
-    void SetCount(int aiCount);
+    void SetCount(int aiCount) { iCount = aiCount > 0 ? aiCount : 1; }
     BSPlatform::BSSearchParams::SearchOrder QSearchOrder() const { return eSearchOrder; }
     void SetSearchOrder(BSPlatform::BSSearchParams::SearchOrder aeSearchOrder) { eSearchOrder = aeSearchOrder; }
     const char * QSearchText() const;

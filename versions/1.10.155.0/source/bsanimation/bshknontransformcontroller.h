@@ -13,7 +13,11 @@ public:
     class ConstructionInfo {
     public:
         ConstructionInfo(const hkStringPtr &arName) : rName(arName) {}
-        void ClearStrings();
+        void ClearStrings() {
+            cTargetA[0] = 0;
+            cParamA[0] = 0;
+            cTypeA[0] = 0;
+        }
     protected:
         void ParseName();
         static bool SetString(char * apDest, const char * apSource, unsigned int auiCount, unsigned int auiSize);

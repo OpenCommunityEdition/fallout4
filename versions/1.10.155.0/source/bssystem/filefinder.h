@@ -41,7 +41,7 @@ public:
     static BSSimpleList<const char *> *BuildSingleFileList(const char *apSearchName, const char *apBaseFilename, BSSimpleList<const char *> *apFileList);
     static void DeleteFileNameList(BSSimpleList<const char *> *&apFilenameList);
     const char *Path(unsigned int aiIndex);
-    unsigned int NumPaths();
+    unsigned int NumPaths() { return PathA.QSize(); }
     void _RemovePath(unsigned int aiIndex);
     FILE_LOCATION Exist(const char *apName, char *apFilePath, unsigned int aiFlags, unsigned int aiArchiveType);
     void _AddPath(const char *apPath);

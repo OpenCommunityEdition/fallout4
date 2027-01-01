@@ -20,7 +20,13 @@ struct BSSplatterData {
 class BSSplatterExtraData : public NiExtraData {
 public:
     virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
-    BSSplatterExtraData(const BSSplatterData & aSplatterData);
+    BSSplatterExtraData(const BSSplatterData & aSplatterData) :
+        NiExtraData(sTag) {
+        SplatterData.fAge = aSplatterData.fAge;
+        SplatterData.fDuration = aSplatterData.fDuration;
+        SplatterData.fAlpha = aSplatterData.fAlpha;
+        SplatterData.uiCount = aSplatterData.uiCount;
+    }
     BSSplatterData & GetValue() { return SplatterData; }
     float * GetAlphaSource() { return &SplatterData.fAlpha; }
     static const BSFixedString & Tag() { return sTag; }

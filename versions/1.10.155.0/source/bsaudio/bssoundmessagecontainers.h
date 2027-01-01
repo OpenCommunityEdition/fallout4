@@ -5,7 +5,7 @@ class SoundMessageList;
 
 class SoundMessageList {
 public:
-    SoundMessageList();
+    SoundMessageList() : pHead(0), pTail(0) {}
     ~SoundMessageList();
     BSSoundMessage * RemoveHead();
     BSSoundMessage * GetHead() const;
@@ -14,7 +14,7 @@ public:
     BSSoundMessage * GetTail() const;
     void AddTail(BSSoundMessage * apMsg);
     void SwapContents(SoundMessageList & apSwapList);
-    bool IsEmpty() const;
+    bool IsEmpty() const { return !pHead && !pTail; }
     void Clear();
 protected:
     BSSoundMessage * pHead;  // 0x0
@@ -23,7 +23,7 @@ protected:
 
 class SoundMessageStack {
 public:
-    SoundMessageStack();
+    SoundMessageStack() : pTop(0), uiTimeLastAllocated(0), uiCount(0), bBottomless(false) {}
     ~SoundMessageStack();
     void Push(BSSoundMessage *& apMsg);
     BSSoundMessage * Pop();

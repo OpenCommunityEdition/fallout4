@@ -12,7 +12,7 @@ template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
 class BSPathingCell : public BSIntrusiveRefCounted {
 public:
-    virtual ~BSPathingCell();
+    virtual ~BSPathingCell() {}
     virtual unsigned int GetType() const = 0;
     virtual void Write(BSPathingStreamWrite &) const = 0;
     virtual void Read(BSPathingStreamRead &) = 0;
@@ -25,5 +25,5 @@ public:
     virtual bool QLoaded() const = 0;
     virtual bool IsInSameSpace(const BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> &) const = 0;
 protected:
-    BSPathingCell();
+    BSPathingCell() {}
 };

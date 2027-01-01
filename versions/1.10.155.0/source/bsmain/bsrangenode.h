@@ -31,7 +31,7 @@ public:
     void SetMax(unsigned char acVal) { cMax = acVal; }
     bool SetCurrent(unsigned char acVal);
     static void (*QVisibilityChangedCB())(NiNode *, bool);
-    static void SetVisibilityChangedCB(void (*apVisibilityChangedCB)(NiNode *, bool));
+    static void SetVisibilityChangedCB(void (*apVisibilityChangedCB)(NiNode *, bool)) { pVisibilityChangedCB = apVisibilityChangedCB; }
     static const NiRTTI ms_RTTI;
 protected:
     static void (*pVisibilityChangedCB)(NiNode *, bool);

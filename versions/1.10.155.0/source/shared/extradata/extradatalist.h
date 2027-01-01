@@ -441,7 +441,7 @@ public:
     typedef bool (*QualifyingFn)(const BSExtraData *);
     ExtraDataList();
     ~ExtraDataList();
-    bool IsExtraListEmpty() const;
+    bool IsExtraListEmpty() const { return !ExtraData.GetHead(); }
     void RemoveAll(bool abDelete) {
         BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> l(ExtraRWLock);
         ExtraData.RemoveAll(abDelete);
@@ -1204,7 +1204,7 @@ protected:
     void ClearLinkedRefs();
     void AddLinkedRefChildren(TESObjectREFR *apOwner);
 private:
-    BSExtraData *GetHead() const;
+    BSExtraData *GetHead() const { return ExtraData.GetHead(); }
     BaseExtraList ExtraData;
     mutable BSReadWriteLock ExtraRWLock;
 };

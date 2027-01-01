@@ -1,9 +1,13 @@
 #pragma once
 #include <float.h>
 #include <type_traits>
+#include "bscore/bsassert.h"
 #include "bscore/bstarrayalg.h"
 #include "bspathfinding/bsnavmesh.h"
 #include "shared/misc/xgamesetting.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\ai\\combat\\combatpathbuilder.inl"
 
 class CombatPathingGoalPolicyStandard;
 template <class T, class U> class CombatNavmeshSearchTunnel;
@@ -82,6 +86,9 @@ CombatNavmeshSearch *CombatPathBuilderT<T, U, V>::CreateNavmeshSearch() {
     case CombatPathingRequest::SEARCH_TUNNEL_RESTRICTED:
     case CombatPathingRequest::SEARCH_TUNNEL_EXIT:
         psearch = new CombatNavmeshSearchTunnel<U, V>(this, this->spRequest);
+        break;
+    default:
+        BSASSERT(172, false, "Invalid search type in CombatPathBuilderT::CreateSearch");
         break;
     }
     return psearch;
@@ -218,7 +225,7 @@ void CombatNavmeshSearchT<T, U>::FinishSearch() {
 
 template <class T, class U>
 bool CombatNavmeshSearchT<T, U>::GetNodeConnections(const Node *apNode, BSTSmallArray<Node *, 3> &arNodes) {
-    BSScrapArray<BSTTuple<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> > nodeArray(64);
+    BSScrapArray<BSTTuple<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> > nodeArray(3);
     if (!QCurrentNode().QNodeData().QFlag(CombatNavmeshSearchNode::PROCESSED) && !U::GetNodeConnections(apNode, nodeArray)) {
         BSFastNavmeshTriHandle hparentTriangle =
             apNode->QParentNode() ? BSFastNavmeshTriHandle(apNode->QParentNode()->QNodeData()) : BSFastNavmeshTriHandle(0, USHRT_MAX);

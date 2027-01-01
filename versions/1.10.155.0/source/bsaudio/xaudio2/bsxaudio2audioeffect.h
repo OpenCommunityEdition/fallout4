@@ -13,8 +13,8 @@ public:
 protected:
     virtual void DoApplyParams(const BSIAudioEffectParameters &) = 0;
 public:
-    BSCXAPOWrapper(const XAPO_REGISTRATION_PROPERTIES * apRegProps);
-    virtual ~BSCXAPOWrapper();
-    unsigned int QRefCount() const;
+    BSCXAPOWrapper(const XAPO_REGISTRATION_PROPERTIES * apRegProps) : CXAPOBase(apRegProps) {}
+    virtual ~BSCXAPOWrapper() {}
+    unsigned int QRefCount() const { return m_lReferenceCount; }
     void ApplyParams(const BSIAudioEffectParameters & arParams);
 };

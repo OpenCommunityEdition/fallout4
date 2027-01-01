@@ -21,7 +21,7 @@ protected:
     NiOBBNode();
 public:
     NiOBBNode(NiOBBRoot *pRoot, unsigned short usTriangles, const unsigned short *pTriList, const NiPoint3 *pVertex, const NiPoint3 *pWVertex, int iBinSize);
-    bool HasChildren();
+    bool HasChildren() { return m_pLeft != 0 || m_pRight != 0; }
     const NiOBBox &GetBox() const { return m_box; }
     NiOBBNode *GetLeft() { return m_pLeft; }
     NiOBBNode *GetRight() { return m_pRight; }

@@ -20,6 +20,6 @@ public:
     virtual bool IsEqual(NiObject *apObject);
     static NiObject *CreateObject();
     BSBlastNode(NiNode *);
-    BSBlastNode();
+    BSBlastNode() {}
     static const NiRTTI ms_RTTI;
 };

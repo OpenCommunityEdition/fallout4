@@ -50,13 +50,13 @@ public:
     bool IsShutdownRenderingComplete();
     bool CheckFlags(unsigned int auiFlags) const { return (uiMenuFlags & auiFlags) > 0; }
     void SetFlag(unsigned int auiFlag) { uiMenuFlags |= auiFlag; }
-    void ClearFlag(unsigned int auiFlag);
+    void ClearFlag(unsigned int auiFlag) { uiMenuFlags &= ~auiFlag; }
     void UpdateFlag(unsigned int auiFlag, bool aOn);
     unsigned int QMenuFlags() const { return uiMenuFlags; }
     void ReleaseMenu();
-    void Set3DRendererName(const BSFixedString & arName);
+    void Set3DRendererName(const BSFixedString & arName) { CustomRendererName = arName; }
     const BSFixedString & Get3DRendererName() const { return CustomRendererName; }
-    void SetMenuName(const BSFixedString & arMenuName);
+    void SetMenuName(const BSFixedString & arMenuName) { MenuName = arMenuName; }
     const BSFixedString & QMenuName() const { return MenuName; }
     void SetPassesTopMenuTest(bool abPassesTopMenuTest);
     bool QPassesTopMenuTest() const { return bPassesTopMenuTest; }

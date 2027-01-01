@@ -6,18 +6,22 @@ class hkbSpatialQueryInterface;
 
 class BSIFootIkRaycastInterfaceDB {
 protected:
-    virtual ~BSIFootIkRaycastInterfaceDB();
+    virtual ~BSIFootIkRaycastInterfaceDB() {}
 private:
     virtual hkbSpatialQueryInterface * RequestImpl(const hkbCharacter *) = 0;
     virtual float GetPhysicsToAnimConversionImpl() const = 0;
 public:
     static hkbSpatialQueryInterface * Request(const hkbCharacter *);
-    static float GetPhysicsToAnimConversion();
+    static float GetPhysicsToAnimConversion() {
+        if (pInstanceS)
+            return pInstanceS->GetPhysicsToAnimConversionImpl();
+        return 1.0f;
+    }
 private:
     BSIFootIkRaycastInterfaceDB(const BSIFootIkRaycastInterfaceDB &);
 protected:
     BSIFootIkRaycastInterfaceDB() {}
-    static void SetInstance(BSIFootIkRaycastInterfaceDB * apInstance);
+    static void SetInstance(BSIFootIkRaycastInterfaceDB * apInstance) { pInstanceS = apInstance; }
 private:
     BSIFootIkRaycastInterfaceDB & operator=(const BSIFootIkRaycastInterfaceDB &);
     static BSIFootIkRaycastInterfaceDB * pInstanceS;

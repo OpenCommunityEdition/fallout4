@@ -15,8 +15,8 @@ public:
     static void LoadMessageIcon(BGSMessageIcon *apIcon, TESFile *apFile);
     virtual void CopyComponent(BaseFormComponent *apCopyFC);
     TESIcon *GetIcon() { return &Icon; }
-    const char *GetMessageIconTextureName();
-    unsigned int GetMessageIconTextureNameLength() const;
+    const char *GetMessageIconTextureName() { return Icon.GetTextureNameFS().QString(); }
+    unsigned int GetMessageIconTextureNameLength() const { return Icon.GetTextureNameFS().QLength(); }
     void SetMessageIconTextureName(const char *apTexture);
     static const unsigned int uiComponentType = 'IBMC';
 private:

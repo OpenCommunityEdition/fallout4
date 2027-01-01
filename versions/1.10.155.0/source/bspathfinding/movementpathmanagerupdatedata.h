@@ -10,7 +10,10 @@ struct MovementPathManagerUpdateData {
 private:
     MovementPathManagerUpdateData(const MovementPathManagerUpdateData &);
 public:
-    MovementPathManagerUpdateData(float afTimeDelta, MovementPathManagerUpdateData::UPDATE_TYPE aeUpdateType);
+    MovementPathManagerUpdateData(float afTimeDelta, MovementPathManagerUpdateData::UPDATE_TYPE aeUpdateType) :
+        fTimeDelta(afTimeDelta),
+        eUpdateType(aeUpdateType) {
+    }
     MovementPathManagerUpdateData();
 private:
     const MovementPathManagerUpdateData & operator=(const MovementPathManagerUpdateData &);

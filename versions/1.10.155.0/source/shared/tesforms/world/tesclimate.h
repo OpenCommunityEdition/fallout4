@@ -30,7 +30,11 @@ public:
     virtual ~TESClimate();
     const TESTexture *GetTexture(TESClimate::TextureType aeTxType) const;
     const char *GetNightSkyModel() const;
-    unsigned char GetTransTime(TESClimate::TransTime aeTT) const;
+    unsigned char GetTransTime(TESClimate::TransTime aeTT) const {
+        if (static_cast<unsigned int>(aeTT) <= 3)
+            return ucData[aeTT];
+        return 0;
+    }
     unsigned char GetVolatilityIndex() const { return ucData[4]; }
     TESWeather *GetRandomWeather() { return weatherList.GetRandomWeather(); }
     TESWeather *GetWeatherOfType(unsigned int auiFlagNum) const { return weatherList.GetWeatherOfType(auiFlagNum); }

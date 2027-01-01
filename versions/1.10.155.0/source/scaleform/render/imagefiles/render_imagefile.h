@@ -32,7 +32,7 @@ struct ImageWriteArgs {
 
 class ImageFileHandler {
 public:
-    virtual ~ImageFileHandler();
+    virtual ~ImageFileHandler() {}
     virtual Scaleform::Render::ImageFileFormat GetFormat() const { return Scaleform::Render::ImageFile_Unknown; }
     virtual bool IsReader() const { return false; }
     virtual bool IsWriter() const { return false; }

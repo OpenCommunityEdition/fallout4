@@ -29,7 +29,12 @@ struct Event {
 private:
     Event(const ActorEquipManagerEvent::Event &);
 public:
-    Event(ActorEquipManagerEvent::Type aChangeType, Actor * apActorAffected, const BGSObjectInstance & apItem, unsigned int auiStackID);
+    Event(ActorEquipManagerEvent::Type aChangeType, Actor * apActorAffected, const BGSObjectInstance & apItem, unsigned int auiStackID) :
+        ChangeType(aChangeType),
+        pItemAffected(apItem),
+        pActorAffected(apActorAffected),
+        uiStackID(auiStackID) {
+    }
 private:
     ActorEquipManagerEvent::Event & operator=(const ActorEquipManagerEvent::Event &);
 public:
@@ -42,7 +47,18 @@ public:
 }  // namespace ActorEquipManagerEvent
 
 struct ObjectEquipParams {
-    ObjectEquipParams(unsigned int auiStackID, unsigned int auiNumber, const BGSEquipSlot * apEquipSlot, bool abQueueEquip, bool abForceEquip, bool abPlaySounds, bool abApplyNow, bool abLocked);
+    ObjectEquipParams(unsigned int auiStackID, unsigned int auiNumber, const BGSEquipSlot * apEquipSlot, bool abQueueEquip, bool abForceEquip, bool abPlaySounds, bool abApplyNow, bool abLocked) :
+        uiStackID(auiStackID),
+        uiNumber(auiNumber),
+        pEquipSlot(apEquipSlot),
+        pSlotBeingReplaced(0),
+        bQueueEquip(abQueueEquip),
+        bForceEquip(abForceEquip),
+        bPlayEquipSounds(abPlaySounds),
+        bApplyNow(abApplyNow),
+        bLocked(abLocked),
+        bExtraWasDeleted(false) {
+    }
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
     void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
     void Revert(BGSLoadFormBuffer *);

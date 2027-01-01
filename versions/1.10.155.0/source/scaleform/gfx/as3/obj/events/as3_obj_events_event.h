@@ -59,9 +59,9 @@ protected:
     virtual void AS3Constructor(unsigned int, const Scaleform::GFx::AS3::Value *);
 public:
     virtual ~Event();
-    bool IsPropagationStopped() const;
-    bool IsImmPropagationStopped() const;
-    bool IsDefaultPrevented() const;
+    bool IsPropagationStopped() const { return PropagationStopped || ImmPropagationStopped; }
+    bool IsImmPropagationStopped() const { return ImmPropagationStopped; }
+    bool IsDefaultPrevented() const { return DefaultPrevented; }
     virtual void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;
     bool NeedsCloning() const;
     bool bubblesGet();

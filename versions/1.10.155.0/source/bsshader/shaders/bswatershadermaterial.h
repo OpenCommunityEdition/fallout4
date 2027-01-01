@@ -18,8 +18,8 @@ public:
     virtual unsigned int GetType() const;
     static void CreateDefault();
     static void DestroyDefault();
-    NiTexture * QStaticReflectionTexture() const;
-    NiTexture * QNormalTexture01() const;
+    NiTexture * QStaticReflectionTexture() const { return spStaticReflectionMap; }
+    NiTexture * QNormalTexture01() const { return spNormalMap01; }
     NiTexture * QNormalTexture02() const;
     NiTexture * QNormalTexture03() const;
 private:

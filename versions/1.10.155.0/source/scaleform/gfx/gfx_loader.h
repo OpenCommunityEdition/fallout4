@@ -64,7 +64,7 @@ public:
         State_AS3Support,
     };
     State(Scaleform::GFx::State::StateType);
-    virtual ~State();
+    virtual ~State() {}
     Scaleform::GFx::State::StateType GetStateType() const { return SType; }
 protected:
     Scaleform::GFx::State::StateType SType;  // 0x10
@@ -124,7 +124,7 @@ public:
     virtual bool OnBidirectionalText(const wchar_t *, unsigned __int64, wchar_t *, unsigned int *, bool *);
     Translator(unsigned int);
     Translator();
-    bool CanReceiveHtml() const;
+    bool CanReceiveHtml() const { return (GetCaps() & 1) != 0; }
     bool NeedStripNewLines() const;
     bool HandlesCustomWordWrapping() const { return WWMode != 0; }
     bool HandlesBidirectionalText() const;
@@ -420,7 +420,7 @@ public:
     };
     struct KeyMapEntry {
         KeyMapEntry(Scaleform::GFx::TextKeyMap::KeyAction, unsigned int, unsigned char, Scaleform::GFx::TextKeyMap::KeyState);
-        KeyMapEntry();
+        KeyMapEntry() : KeyCode(0xFFFFFFFF) {}
         Scaleform::GFx::TextKeyMap::KeyAction Action;  // 0x0
         unsigned int KeyCode;  // 0x4
         unsigned int SpecKeysPressed;  // 0x8
@@ -507,7 +507,7 @@ class StateBag : public Scaleform::GFx::FileTypeConstants {
 protected:
     virtual Scaleform::GFx::StateBag * GetStateBagImpl() const { return 0; }
 public:
-    virtual ~StateBag();
+    virtual ~StateBag() {}
     virtual void SetState(Scaleform::GFx::State::StateType, Scaleform::GFx::State *);
     virtual Scaleform::GFx::State * GetStateAddRef(Scaleform::GFx::State::StateType) const;
     virtual void GetStatesAddRef(Scaleform::GFx::State **, const Scaleform::GFx::State::StateType *, unsigned int) const;
@@ -515,7 +515,7 @@ public:
     Scaleform::Ptr<Scaleform::Log> GetLog() const;
     void SetLogState(Scaleform::GFx::LogState *);
     Scaleform::Ptr<Scaleform::GFx::LogState> GetLogState() const;
-    void SetTranslator(Scaleform::GFx::Translator * ptr);
+    void SetTranslator(Scaleform::GFx::Translator * ptr) { SetState(Scaleform::GFx::State::State_Translator, ptr); }
     Scaleform::Ptr<Scaleform::GFx::Translator> GetTranslator() const;
     void SetImageFileHandlerRegistry(Scaleform::GFx::ImageFileHandlerRegistry *);
     Scaleform::Ptr<Scaleform::GFx::ImageFileHandlerRegistry> GetImageFileHandlerRegistry() const;
@@ -561,7 +561,7 @@ public:
     const char * GetDefaultFontLibName() const;
     void SetFontProvider(Scaleform::GFx::FontProvider *);
     Scaleform::Ptr<Scaleform::GFx::FontProvider> GetFontProvider() const;
-    void SetFontMap(Scaleform::GFx::FontMap * ptr);
+    void SetFontMap(Scaleform::GFx::FontMap * ptr) { SetState(Scaleform::GFx::State::State_FontMap, ptr); }
     Scaleform::Ptr<Scaleform::GFx::FontMap> GetFontMap() const;
     void SetImagePackParams(Scaleform::GFx::ImagePackParams *);
     Scaleform::Ptr<Scaleform::GFx::ImagePackParams> GetImagePackerParams() const;
@@ -585,7 +585,7 @@ public:
     Scaleform::Ptr<Scaleform::GFx::UrlNavigator> GetUrlNavigator() const;
     void SetAS2Support(Scaleform::GFx::ASSupport *);
     Scaleform::Ptr<Scaleform::GFx::ASSupport> GetAS2Support() const;
-    void SetAS3Support(Scaleform::GFx::ASSupport * ptr);
+    void SetAS3Support(Scaleform::GFx::ASSupport * ptr) { SetState(Scaleform::GFx::State::State_AS3Support, ptr); }
     Scaleform::Ptr<Scaleform::GFx::ASSupport> GetAS3Support() const;
 };
 
@@ -594,7 +594,17 @@ struct MovieInfo {
         SWF_Compressed = 1,
         SWF_Stripped = 16,
     };
-    void Clear();
+    void Clear() {
+        Version = 0;
+        Flags = 0;
+        Width = 0;
+        Height = 0;
+        FrameCount = 0;
+        TagCount = 0;
+        FPS = 0.0f;
+        ExporterVersion = 0;
+        ExporterFlags = 0;
+    }
     bool IsStripped() const;
     bool IsCompressed() const;
     unsigned int Version;  // 0x0
@@ -670,7 +680,10 @@ public:
     System(const Scaleform::MemoryHeap::HeapDesc &, Scaleform::SysAllocBase *);
     System(Scaleform::SysAllocBase *);
     ~System();
-    static void Init(Scaleform::SysAllocBase * psysAlloc);
+    static void Init(Scaleform::SysAllocBase * psysAlloc) {
+        Scaleform::MemoryHeap::HeapDesc kHeapDesc(0, 16, 0x4000, 0x4000, 0x40000, 0, 1, 0);
+        Init(kHeapDesc, psysAlloc);
+    }
     static void Init(const Scaleform::MemoryHeap::HeapDesc &, Scaleform::SysAllocBase *);
     static void Destroy();
 };

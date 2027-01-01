@@ -58,6 +58,9 @@ public:
         ArgsType() :
             eLODFadeMult(static_cast<ENUM_LOD_MULT>(0)),
             uiLoadLevel(0),
+#ifdef BETAVERSION
+            ucBetaVersionFlags(0),
+#endif
             bPrepareAfterLoad(true),
             bFaceGenModel(false),
             bUseErrorMarker(true),
@@ -68,6 +71,9 @@ public:
                  bool abUseErrorMarker, bool abPerformProcess, bool abCreateFadeNode, bool abLoadTextures) :
             eLODFadeMult(aeLODFadeMult),
             uiLoadLevel(auiTextureLoadLevel),
+#ifdef BETAVERSION
+            ucBetaVersionFlags(0),
+#endif
             bPrepareAfterLoad(abPrepareAfterLoad),
             bFaceGenModel(abFaceGenModel),
             bUseErrorMarker(abUseErrorMarker),
@@ -77,6 +83,9 @@ public:
         ArgsType(const ArgsType &aRhs) :
             eLODFadeMult(aRhs.eLODFadeMult),
             uiLoadLevel(aRhs.uiLoadLevel),
+#ifdef BETAVERSION
+            ucBetaVersionFlags(aRhs.ucBetaVersionFlags),
+#endif
             bPrepareAfterLoad(aRhs.bPrepareAfterLoad),
             bFaceGenModel(aRhs.bFaceGenModel),
             bUseErrorMarker(aRhs.bUseErrorMarker),
@@ -88,6 +97,9 @@ public:
         const ArgsType &operator=(const ArgsType &aRhs) {
             eLODFadeMult = aRhs.eLODFadeMult;
             uiLoadLevel = aRhs.uiLoadLevel;
+#ifdef BETAVERSION
+            ucBetaVersionFlags = aRhs.ucBetaVersionFlags;
+#endif
             bPrepareAfterLoad = aRhs.bPrepareAfterLoad;
             bFaceGenModel = aRhs.bFaceGenModel;
             bUseErrorMarker = aRhs.bUseErrorMarker;
@@ -97,8 +109,16 @@ public:
             return *this;
         }
 
+#ifdef BETAVERSION
+        void SetBVFlags(unsigned char aucFlags) { ucBetaVersionFlags = aucFlags; }
+        unsigned char QBVFlags() const { return ucBetaVersionFlags; }
+
+#endif
         ENUM_LOD_MULT eLODFadeMult;
         unsigned int uiLoadLevel;
+#ifdef BETAVERSION
+        unsigned char ucBetaVersionFlags : 4;
+#endif
         bool bPrepareAfterLoad : 1;
         bool bFaceGenModel : 1;
         bool bUseErrorMarker : 1;
@@ -178,7 +198,7 @@ public:
                 return !pres;
             };
             const HandleList *pcurr = this;
-            while (pcurr &&compare(*pcurr))
+            while (pcurr && compare(*pcurr))
                 pcurr = pcurr->pNext;
             return pres;
         }

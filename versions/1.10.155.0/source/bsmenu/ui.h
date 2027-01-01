@@ -32,7 +32,7 @@ struct BlurEvent {
         Increment,
         Decrement,
     };
-    BlurEvent(BlurEvent::BlurEventType aeEventType);
+    BlurEvent(BlurEvent::BlurEventType aeEventType) : eEventType(aeEventType) {}
     BlurEvent::BlurEventType eEventType;  // 0x0
 };
 
@@ -41,11 +41,11 @@ struct UIAdvanceMenusFunctionCompleteEvent {
 
 class MenuOpenCloseEvent {
 public:
-    MenuOpenCloseEvent(const BSFixedString & arName, bool abOpening);
+    MenuOpenCloseEvent(const BSFixedString & arName, bool abOpening) : MenuName(arName), bOpening(abOpening) {}
     MenuOpenCloseEvent();
     const BSFixedString & QMenuName() const;
-    bool QMenuOpening() const;
-    bool QMenuClosing() const;
+    bool QMenuOpening() const { return bOpening; }
+    bool QMenuClosing() const { return !bOpening; }
 protected:
     BSFixedString MenuName;  // 0x0
     bool bOpening;  // 0x8
@@ -53,9 +53,9 @@ protected:
 
 class TutorialEvent {
 public:
-    TutorialEvent(const BSFixedString & arName, const BGSMessage * apAssocMsg);
+    TutorialEvent(const BSFixedString & arName, const BGSMessage * apAssocMsg) : EventName(arName), pAssocMsg(apAssocMsg) {}
     const BSFixedString & QEventName() const;
-    const BGSMessage * QAssocMsg() const;
+    const BGSMessage * QAssocMsg() const { return pAssocMsg; }
 protected:
     BSFixedString EventName;  // 0x0
     const BGSMessage * pAssocMsg;  // 0x8
@@ -63,10 +63,10 @@ protected:
 
 class MenuModeChangeEvent {
 public:
-    MenuModeChangeEvent(const BSFixedString & arName, bool abEnteringMenuMode);
+    MenuModeChangeEvent(const BSFixedString & arName, bool abEnteringMenuMode) : MenuName(arName), bEnteringMenuMode(abEnteringMenuMode) {}
     const BSFixedString & QMenuName() const;
-    bool QEnteringMenuMode() const;
-    bool QExitingMenuMode() const;
+    bool QEnteringMenuMode() const { return bEnteringMenuMode; }
+    bool QExitingMenuMode() const { return !bEnteringMenuMode; }
 protected:
     BSFixedString MenuName;  // 0x0
     bool bEnteringMenuMode;  // 0x8
@@ -74,9 +74,9 @@ protected:
 
 class MenuModeCounterChangedEvent {
 public:
-    MenuModeCounterChangedEvent(const BSFixedString & arName, bool aIncrementing);
+    MenuModeCounterChangedEvent(const BSFixedString & arName, bool aIncrementing) : MenuName(arName), Incrementing(aIncrementing) {}
     const BSFixedString & QMenuName() const;
-    bool QIncrementing() const;
+    bool QIncrementing() const { return Incrementing; }
 protected:
     BSFixedString MenuName;  // 0x0
     bool Incrementing;  // 0x8
@@ -88,7 +88,7 @@ public:
     virtual ~UI();
     UI();
     void PreShutdown_ForceCloseAllMenus();
-    bool QMenuMode() const;
+    bool QMenuMode() const { return uiMenuMode > 0; }
     bool QItemMenuOpen() const;
     void OnEnterExitItemMenu(bool aEntered);
     unsigned int QMenuModeCount() const;
@@ -102,11 +102,11 @@ public:
     bool UseFreezeFrameMenuBackground() const;
     bool UseFreezeFrameDuringGamePause() const;
     bool GetSavingAllowed() const;
-    bool QCompanionDisabled() const;
+    bool QCompanionDisabled() const { return uiDisablesCompanion > 0; }
     bool QClosingAllMenus() const;
-    bool QPauseMenuDisabled() const;
+    bool QPauseMenuDisabled() const { return _PauseMenuDisableCt.Get() > 0; }
     bool QUseLargeCacheRenderMode() const;
-    bool QMovementToDirectional() const;
+    bool QMovementToDirectional() const { return MovementToDirectionalCount > 0; }
     void GetTopMenu(Scaleform::Ptr<IMenu> & aspMenu, UI_DEPTH_PRIORITY aeIgnorePriority);
     void ProcessMessages();
     void AdvanceMenus();
@@ -125,16 +125,21 @@ public:
     void UpdateControllerType();
     void CloseAllMenus();
     void UpdateMenuMode(const BSFixedString & aMenuName, bool abFlag);
-    void ToggleMenuSystemVisible();
-    void SetMenuSystemVisible(bool abVisible);
-    bool QMenuSystemVisible();
-    void EnableMovementToDirectional(bool abFlag);
+    void ToggleMenuSystemVisible() { bMenuSystemVisible = !bMenuSystemVisible; }
+    void SetMenuSystemVisible(bool abVisible) { bMenuSystemVisible = abVisible; }
+    bool QMenuSystemVisible() { return bMenuSystemVisible; }
+    void EnableMovementToDirectional(bool abFlag) {
+        if (abFlag)
+            ++MovementToDirectionalCount;
+        else if (MovementToDirectionalCount != 0)
+            MovementToDirectionalCount = MovementToDirectionalCount - 1;
+    }
     static void DisplayLoadingText(const char * apFormat, ...);
-    const BSTimer & QUITimer() const;
-    BSSpinLock & QProcessMessagesLock();
+    const BSTimer & QUITimer() const { return UITimer; }
+    BSSpinLock & QProcessMessagesLock() { return ProcessMessagesLock; }
     void RefreshCursor();
-    bool QFreezeFrameScreenshotReady() const;
-    void SetFreezeFrameScreenshotReady(bool abReady);
+    bool QFreezeFrameScreenshotReady() const { return bFreezeFrameScreenshotReady; }
+    void SetFreezeFrameScreenshotReady(bool abReady) { bFreezeFrameScreenshotReady = abReady; }
 protected:
     void AddToMenuStack(UIMenuEntry & menuEntry);
     bool RemoveFromMenuStack(Scaleform::Ptr<IMenu> spcurrMenu);

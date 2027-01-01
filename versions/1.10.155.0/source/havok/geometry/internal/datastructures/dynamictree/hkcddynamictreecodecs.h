@@ -132,7 +132,7 @@ struct Codec18 {
     char operator==(const hkTrait::TraitBool<1> &) const;
     static const hkClass &staticClass();
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Codec18);
-    Codec18(hkFinishLoadedObjectFlag f);
+    Codec18(hkFinishLoadedObjectFlag f) {}
     Codec18();
     void getAabb(hkAabb &) const;
     void setAabb(const hkAabb &);
@@ -164,7 +164,7 @@ struct CodecInt16 {
     char operator==(const hkTrait::TraitBool<1> &) const;
     static const hkClass &staticClass();
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(CodecInt16);
-    CodecInt16(hkFinishLoadedObjectFlag f);
+    CodecInt16(hkFinishLoadedObjectFlag f) {}
     CodecInt16();
     void getAabb(IntAabb &) const;
     void setAabb(const IntAabb &);

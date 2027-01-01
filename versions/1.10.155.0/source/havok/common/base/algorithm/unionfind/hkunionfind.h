@@ -14,7 +14,7 @@ public:
     typedef hkFixedArray<int> IntArray;
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkUnionFind);
     hkUnionFind(hkFixedArray<int> &, int);
-    ~hkUnionFind();
+    ~hkUnionFind() {}
     void clear();
     void beginAddEdges() { m_isCollapsed = 0; }
     void addEdge(int, int);

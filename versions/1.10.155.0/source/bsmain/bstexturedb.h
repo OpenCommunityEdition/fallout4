@@ -39,7 +39,7 @@ private:
     TextureIDs(const BSTextureDB::TextureIDs &);
 public:
     TextureIDs();
-    ~TextureIDs();
+    ~TextureIDs() {}
 private:
     const BSTextureDB::TextureIDs & operator=(const BSTextureDB::TextureIDs &);
 public:
@@ -54,16 +54,24 @@ struct DBTraits {
     public:
         ArgsType(const BSTextureDB::DBTraits::ArgsType &aRhs);
         ArgsType(unsigned int auiLoadLevel, bool abIsCubeMap, bool abReplicateCubeMap, bool abIsDDX, bool abIsSRGB, bool aAllowDegrade);
-        ArgsType();
-        ~ArgsType();
-        const BSTextureDB::DBTraits::ArgsType & operator=(const BSTextureDB::DBTraits::ArgsType & aRhs);
+        ArgsType() : uiLoadLevel(0), bIsCubeMap(false), bReplicateCubeMap(false), bIsDDX(false), bIsSRGB(false), AllowDegrade(true) {}
+        ~ArgsType() {}
+        const BSTextureDB::DBTraits::ArgsType & operator=(const BSTextureDB::DBTraits::ArgsType & aRhs) {
+            uiLoadLevel = aRhs.uiLoadLevel;
+            bIsCubeMap = aRhs.bIsCubeMap;
+            bReplicateCubeMap = aRhs.bReplicateCubeMap;
+            bIsDDX = aRhs.bIsDDX;
+            bIsSRGB = aRhs.bIsSRGB;
+            AllowDegrade = aRhs.AllowDegrade;
+            return *this;
+        }
         void SetIsDDX(bool);
-        unsigned int QLoadLevel() const;
+        unsigned int QLoadLevel() const { return uiLoadLevel; }
         bool QIsCubeMap() const;
         bool QReplicateCubeMap() const;
-        bool QIsDDX() const;
-        bool QIsSRGB() const;
-        bool QAllowDegrade() const;
+        bool QIsDDX() const { return bIsDDX; }
+        bool QIsSRGB() const { return bIsSRGB; }
+        bool QAllowDegrade() const { return AllowDegrade; }
     private:
         unsigned int uiLoadLevel;
         bool bIsCubeMap;
@@ -119,8 +127,15 @@ private:
 class QueuedHandlesWithCallback : public BSTextureDB::QueuedHandles {
     QueuedHandlesWithCallback(const BSTextureDB::QueuedHandlesWithCallback &);
 public:
-    QueuedHandlesWithCallback(IO_TASK_PRIORITY aePriority, QueuedFile *apParent);
-    void SetCallback(void *apArg, void (*apCallback)(void *));
+    QueuedHandlesWithCallback(IO_TASK_PRIORITY aePriority, QueuedFile *apParent) :
+        BSTextureDB::QueuedHandles(aePriority, apParent),
+        pArg(0),
+        pCallback(0) {
+    }
+    void SetCallback(void *apArg, void (*apCallback)(void *)) {
+        pArg = apArg;
+        pCallback = apCallback;
+    }
 protected:
     virtual void DoOnCollectionFinished();
 private:

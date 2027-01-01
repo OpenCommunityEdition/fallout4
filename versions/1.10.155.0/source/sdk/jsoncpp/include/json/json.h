@@ -435,7 +435,7 @@ public:
         virtual ~Factory();
         virtual Json::CharReader * newCharReader() const = 0;
     };
-    virtual ~CharReader();
+    virtual ~CharReader() {}
     virtual bool parse(const char *, const char *, Json::Value *, std::basic_string<char, std::char_traits<char>, std::allocator<char> > *) = 0;
 };
 

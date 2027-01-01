@@ -12,8 +12,8 @@ public:
 private:
     ITweenerNodeFollowerSetup(const ITweenerNodeFollowerSetup &);
 public:
-    ITweenerNodeFollowerSetup();
-    virtual ~ITweenerNodeFollowerSetup();
+    ITweenerNodeFollowerSetup() {}
+    virtual ~ITweenerNodeFollowerSetup() {}
     static const BSFixedString & QClassType() { return TypeString; }
 private:
     const ITweenerNodeFollowerSetup & operator=(const ITweenerNodeFollowerSetup &);

@@ -61,14 +61,17 @@ public:
     class StructResolutionChain {
     public:
         struct Entry {
-            Entry(const hkbInternal::hks::StructProto *, const hkbInternal::hks::StructSlot *, int);
+
+            Entry(const hkbInternal::hks::StructProto *proto, const hkbInternal::hks::StructSlot *slot, int isAbortOnNil)
+                : m_proto(proto), m_slot(slot), m_isAbortOnNil(isAbortOnNil) {}
+
             int operator==(const hkbInternal::hks::CodeGenerator::StructResolutionChain::Entry &) const;
             const hkbInternal::hks::StructProto * m_proto;  // 0x0
             const hkbInternal::hks::StructSlot * m_slot;  // 0x8
             int m_isAbortOnNil;  // 0x10
         };
         typedef hkbInternal::hks::HksStaticVector<hkbInternal::hks::CodeGenerator::StructResolutionChain::Entry, 15> Chain;
-        StructResolutionChain();
+        StructResolutionChain() : m_isConsistentTypes(1), m_resultType(hkbInternal::TNONE), m_resultProto(0) {}
         int m_isConsistentTypes;  // 0x0
         hkbInternal::HksObjectType m_resultType;  // 0x4
         const hkbInternal::hks::StructProto * m_resultProto;  // 0x8
@@ -81,16 +84,16 @@ public:
         ExpDescription(hkbInternal::hks::CodeGenerator::ExpressionKind, unsigned int, unsigned int, unsigned int);
         ExpDescription(hkbInternal::hks::CodeGenerator::ExpressionKind, int);
         ExpDescription(hkbInternal::hks::CodeGenerator::ExpressionKind);
-        ExpDescription();
+        ExpDescription() {}
         int getInfo() const;
-        int getAux() const;
-        float getNumericValue() const;
+        int getAux() const { return m_data.d.m_aux; }
+        float getNumericValue() const { return m_data.m_numericValue; }
         void setInfo(int);
         void setInfoABC(unsigned int, unsigned int, unsigned int);
         void setAux(int);
         void setNumericValue(float);
         void setProto(const hkbInternal::hks::StructProto *);
-        const hkbInternal::hks::StructProto * getProto() const;
+        const hkbInternal::hks::StructProto * getProto() const { return m_data.d.m_proto; }
         void setStructIndex(hkbInternal::HksObject &);
         hkbInternal::HksObject getStructIndex() const;
         hkbInternal::hks::CodeGenerator::ExpressionKind m_kind;  // 0x0
@@ -115,7 +118,11 @@ public:
     };
     class ConstructorState {
     public:
-        ConstructorState(hkbInternal::hks::CodeGenerator::ExpDescription *, unsigned int);
+
+        ConstructorState(hkbInternal::hks::CodeGenerator::ExpDescription *tableExp, unsigned int newtableInstruction)
+            : m_tableExp(tableExp), m_recordSize(0), m_arraySize(0), m_pendingArrayStores(0), m_newtableInstruction(newtableInstruction),
+              m_structProto(0) {}
+
         hkbInternal::hks::CodeGenerator::ExpDescription m_lastListItem;  // 0x0
         hkbInternal::hks::CodeGenerator::ExpDescription * m_tableExp;  // 0x70
         unsigned int m_recordSize;  // 0x78
@@ -129,7 +136,10 @@ public:
     };
     class BlockState {
     public:
-        BlockState(int, unsigned short);
+
+        BlockState(int isBreakable, unsigned short numActVars)
+            : m_breakList(-1), m_hasUpvals(0), m_isBreakable(isBreakable), m_numActVars(numActVars) {}
+
         int m_breakList;  // 0x0
         int m_hasUpvals;  // 0x4
         int m_isBreakable;  // 0x8
@@ -137,7 +147,10 @@ public:
     };
     class UpvalueDescription {
     public:
-        UpvalueDescription(hkbInternal::hks::InternString *, int, unsigned int);
+
+        UpvalueDescription(hkbInternal::hks::InternString *name, int isLocal, unsigned int index)
+            : m_name(name), m_index(index), m_isLocal(isLocal) {}
+
         hkbInternal::hks::InternString * m_name;  // 0x0
         unsigned int m_index;  // 0x8
         int m_isLocal;  // 0xc
@@ -150,7 +163,7 @@ public:
             REPEAT,
             IF,
         };
-        LoopState(hkbInternal::hks::CodeGenerator::LoopState::LoopKind);
+        LoopState(hkbInternal::hks::CodeGenerator::LoopState::LoopKind kind) : m_kind(kind), m_conditionalFalseJump(-1) {}
         hkbInternal::hks::CodeGenerator::LoopState::LoopKind m_kind;  // 0x0
         union {
             struct {
@@ -180,7 +193,10 @@ public:
             FIELD,
             SELF,
         };
-        NamePart(hkbInternal::hks::InternString *, const hkbInternal::hks::CodeGenerator::NamePart::Type);
+
+        NamePart(hkbInternal::hks::InternString *name, const hkbInternal::hks::CodeGenerator::NamePart::Type type)
+            : m_name(name), m_type(type) {}
+
     private:
         void operator=(hkbInternal::hks::CodeGenerator::NamePart &);
     public:
@@ -191,9 +207,9 @@ public:
     public:
         class TypeInfo {
         public:
-            TypeInfo(hkbInternal::HksObjectType);
-            TypeInfo(const hkbInternal::hks::StructProto *);
-            TypeInfo();
+            TypeInfo(hkbInternal::HksObjectType type) : m_type(type), m_proto(0), m_isStaticType(1) {}
+            TypeInfo(const hkbInternal::hks::StructProto *proto) : m_type(hkbInternal::TSTRUCT), m_proto(proto), m_isStaticType(1) {}
+            TypeInfo() : m_type(hkbInternal::TNONE), m_proto(0), m_isStaticType(0) {}
             hkbInternal::HksObjectType m_type;  // 0x0
             const hkbInternal::hks::StructProto * m_proto;  // 0x8
             int m_isStaticType;  // 0x10
@@ -413,8 +429,12 @@ public:
     virtual void onMkStructStart(hkbInternal::hks::InternString *);
     virtual void onMkStructEnd();
 protected:
-    hkbInternal::hks::HksDynamicDestructVector<hkbInternal::hks::CodeGenerator::ExpDescription, 4, 2> & getLHS() const;
-    hkbInternal::hks::HksDynamicDestructVector<hkbInternal::hks::CodeGenerator::LoopState, 4, 2> & getLoopStack() const;
+    hkbInternal::hks::HksDynamicDestructVector<hkbInternal::hks::CodeGenerator::ExpDescription, 4, 2> & getLHS() const {
+        return getTopFun().m_assignLHS;
+    }
+    hkbInternal::hks::HksDynamicDestructVector<hkbInternal::hks::CodeGenerator::LoopState, 4, 2> & getLoopStack() const {
+        return getTopFun().m_loopStack;
+    }
     hkbInternal::hks::HksDynamicDestructVector<hkbInternal::hks::CodeGenerator::ExpDescription, 8, 2> & getExpStack() const;
     hkbInternal::hks::CodeGenerator::FunctionGenerationState & getTopFun() const;
     hkbInternal::hks::CodeGenerator::BlockState & getTopBlock() const;

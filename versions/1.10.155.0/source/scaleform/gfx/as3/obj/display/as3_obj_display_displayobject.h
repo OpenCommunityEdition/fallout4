@@ -108,7 +108,7 @@ public:
     virtual ~DisplayObject();
     virtual void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;
     bool FindLibarySymbol(Scaleform::GFx::CharacterCreateInfo *, Scaleform::GFx::MovieDefImpl *) const;
-    bool HasDisplayObject() const;
+    bool HasDisplayObject() const { return pDispObj != 0; }
     void SetLoaderInfo(Scaleform::GFx::AS3::Instances::fl_display::LoaderInfo *);
     void SetLoaderInfo(const Scaleform::GFx::AS3::Instances::fl_display::Loader &);
     bool HasLoaderInfo() const;

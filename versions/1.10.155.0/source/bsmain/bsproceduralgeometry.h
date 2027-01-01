@@ -18,7 +18,7 @@ namespace BSProceduralGeometry {
 class Geometry {
 public:
     Geometry();
-    ~Geometry();
+    ~Geometry() { Clear(); }
     void Clear();
     void Initialize(unsigned short ausNumVerts, unsigned short ausNumTris, NiGeometryData::TPtrAllocation<NiPoint3> aVerts, NiGeometryData::TPtrAllocation<NiPoint2> aTexCoords, unsigned short *apTriIndices, NiGeometryData::TPtrAllocation<NiColorA> aVertColors, NiGeometryData::TPtrAllocation<NiPoint3> aNormals, bool abTangentSpace);
     unsigned short QNumVerts() const { return usNumVerts; }
@@ -27,7 +27,7 @@ public:
     const NiGeometryData::TPtrAllocation<NiPoint2> & QTexCoords() const { return TexCoords; }
     unsigned short * QTriIndices() const { return pTriIndices; }
     const NiGeometryData::TPtrAllocation<NiColorA> & QVertColors() const { return VertColors; }
-    const NiGeometryData::TPtrAllocation<NiPoint3> QNormals() const;
+    const NiGeometryData::TPtrAllocation<NiPoint3> QNormals() const { return Normals; }
     const NiBound & QBound() const { return Bound; }
     bool QTangentSpace() const { return bTangentSpace; }
     void SetBound(const NiBound &aBound);
@@ -81,14 +81,14 @@ public:
     };
     BSProceduralGeometry::Lightning::Instance & operator=(const BSProceduralGeometry::Lightning::Instance & arRHS);
     BSProceduralGeometry::Geometry & QGeometry() { return Resources; }
-    BSTArray<BSProceduralGeometry::Lightning::Instance::BranchInfo, BSTArrayHeapAllocator> &QBranches();
+    BSTArray<BSProceduralGeometry::Lightning::Instance::BranchInfo, BSTArrayHeapAllocator> &QBranches() { return Branches; }
 protected:
     BSProceduralGeometry::Geometry Resources;
     BSTArray<BSProceduralGeometry::Lightning::Instance::BranchInfo, BSTArrayHeapAllocator> Branches;
 };
 
 struct GenerationParams {
-    GenerationParams();
+    GenerationParams() : usSubdivisions(0), usNumBranches(0), usNumBranchesVar(0) {}
     void SaveBinary(NiStream &arStream);
     void LoadBinary(NiStream &arStream);
     unsigned short usSubdivisions;
@@ -97,7 +97,18 @@ struct GenerationParams {
 };
 
 struct ProcessParams {
-    ProcessParams();
+    ProcessParams() :
+        fLength(0.0f),
+        fLengthVar(0.0f),
+        fWidth(0.0f),
+        fChildWidthMultiplier(1.0f),
+        fArcOffset(0.0f),
+        fAnimatedArcScale(1.0f),
+        bFadeMainBolt(false),
+        bFadeChildBolts(false),
+        bAnimateArcOffset(false),
+        bGenerateRandomArcs(true) {
+    }
     void SaveBinary(NiStream &arStream);
     void LoadBinary(NiStream &arStream);
     float fLength;

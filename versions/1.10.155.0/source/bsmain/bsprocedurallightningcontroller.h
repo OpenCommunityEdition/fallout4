@@ -23,7 +23,7 @@ class NiUpdateData;
 
 class BSProceduralGeomEvent {
 public:
-    BSProceduralGeomEvent();
+    BSProceduralGeomEvent() : pChangedGeom(0) {}
     BSGeometry *pChangedGeom;
 };
 

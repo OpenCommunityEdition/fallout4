@@ -192,7 +192,11 @@ public:
     const BSTHashMap<BSFixedString, BGSCharacterMorph::BoneBaseScales *, BSTDefaultScatterTable> *GetBoneBaseScalesC(SEX) const;
     const NiPoint3 &GetWeight(SEX aeSex) const;
     RACE_DATA *GetData();
-    float GetHeight(SEX aeSex) const;
+    float GetHeight(SEX aeSex) const {
+        if (static_cast<unsigned int>(aeSex) <= 1)
+            return Data.fHeight[aeSex];
+        return 0.0f;
+    }
     float GetDefaultHeadHeight() const { return Data.fDefaultHeadHeight; }
     int GetRaceFlags() const;
     virtual bool GetPlayable(const TBO_InstanceData *) const { return Data.iFlags & 1; }
@@ -218,7 +222,7 @@ public:
     bool QFootIKUseWorldRaycasts() const { return (Data.iFlags & 0x20000) != 0; }
     bool QCollideWithRagdoll() const { return (Data.iFlags & 0x40000) != 0; }
     bool QRegenHPDuringCombat() const { return (Data.iFlags & 0x80000) != 0; }
-    bool QAlwaysUseProxyController() const;
+    bool QAlwaysUseProxyController() const { return (Data.iFlags & 0x1000000) != 0; }
     bool QCanPickupItems() const { return (Data.iFlags & 0x10000000) != 0; }
     bool QAllowMultipleShaderEffects() const { return (Data.iFlags & 0x20000000) != 0; }
     bool QCanDualWield() const;
@@ -238,7 +242,7 @@ public:
     bool QDeferKillInFlight() const { return (Data.uiFlags2 >> 13) & 1; }
     bool QCalcCCRotationCenter() const { return !((Data.uiFlags2 >> 14) & 1); }
     bool QAllowProceduralCrashLand() const { return (Data.uiFlags2 >> 15) & 1; }
-    bool QDisableWeaponCulling() const;
+    bool QDisableWeaponCulling() const { return (Data.uiFlags2 & 0x10000) != 0; }
     bool QUseOptimalSpeeds() const { return (Data.uiFlags2 >> 17) & 1; }
     bool QHasFacialRig() const { return (Data.uiFlags2 >> 18) & 1; }
     void SetHasFacialRig(bool);
@@ -284,7 +288,7 @@ public:
     BGSMovementType *GetBaseMovementType(BGSMovementType::BaseMoveType aeMoveType) const;
     bool QSpellAlignedWithNode() const { return (Data.iFlags & 0x10000) ? true : false; }
     void SetDefaultVoiceType(SEX aeSex, BGSVoiceType *apVoiceType);
-    bool UseBipedObjectFor1stPerson(BIPED_OBJECT aeBipedObject);
+    bool UseBipedObjectFor1stPerson(BIPED_OBJECT aeBipedObject) { return FillsBipedSlot(aeBipedObject); }
     float GetClampFaceGeoValue();
     float GetClampFaceGeoValue2();
     void SetClampFaceGeoValue(float);
@@ -300,9 +304,17 @@ public:
     void SetDefaultHeadPart(SEX aeSex, unsigned int auiIndex, BGSHeadPart *apHeadPart);
     void RemoveDefaultHeadPart(SEX aeSex, BGSHeadPart *apPart);
     bool GetHasDefaultHeadPart(SEX aeSex, BGSHeadPart *apPart);
-    BSTArray<BGSColorForm *, BSTArrayHeapAllocator> *QAvailableHairColors(SEX aeSex) const;
+    BSTArray<BGSColorForm *, BSTArrayHeapAllocator> *QAvailableHairColors(SEX aeSex) const {
+        if (pFaceRelatedData[aeSex])
+            return pFaceRelatedData[aeSex]->pAvailableHairColorsA;
+        return 0;
+    }
     void AddAvailableHairColor(SEX aeSex, BGSColorForm *apColor);
-    BSTArray<TESNPC *, BSTArrayHeapAllocator> *QAvailableHeadPresets(SEX aeSex) const;
+    BSTArray<TESNPC *, BSTArrayHeapAllocator> *QAvailableHeadPresets(SEX aeSex) const {
+        if (pFaceRelatedData[aeSex])
+            return pFaceRelatedData[aeSex]->pPresetNPCsA;
+        return 0;
+    }
     void AddPresetNPC(SEX aeSex, TESNPC *apNPC);
     BGSColorForm *QDefaultHairColor(SEX aeSex) { return pFaceRelatedData[aeSex] ? pFaceRelatedData[aeSex]->pDefaultHairColor : 0; }
     void SetDefaultHairColor(SEX aeSex, BGSColorForm *apCol);
@@ -451,7 +463,11 @@ public:
     static const BSFixedString &QUnnamedBipedObjectString();
     const ActorValueInfo *QBipedObjectCondition(BIPED_OBJECT aiIndex) const { return aiIndex < 32 ? pBipedObjectConditionA[aiIndex] : 0; }
     BGSTextureSet *GetFaceDetailsTextureSet(SEX aeSex, unsigned int auiIndex) const;
-    BSTArray<BGSTextureSet *, BSTArrayHeapAllocator> *QFaceDetailsTextureSets(SEX aeSex) const;
+    BSTArray<BGSTextureSet *, BSTArrayHeapAllocator> *QFaceDetailsTextureSets(SEX aeSex) const {
+        if (pFaceRelatedData[aeSex])
+            return pFaceRelatedData[aeSex]->pFaceDetailsTextureSetsA;
+        return 0;
+    }
     void SetFaceDetailsTextureSet(SEX aeSex, unsigned int auiIndex, BGSTextureSet *apTextureSet);
     void AddFaceDetailsTextureSet(SEX aeSex, BGSTextureSet *apTextureSet);
     bool GetIsVampire() const;

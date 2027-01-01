@@ -24,7 +24,7 @@ public:
     static void operator delete(void *ptr);
     BSOcclusionShape(const NiPoint3 &arCenter, const NiMatrix3 &arRotation);
     BSOcclusionShape();
-    const NiPoint3 &QCenter() const;
+    const NiPoint3 &QCenter() const { return kCenter; }
     const NiMatrix3 QRotation() const;
     void SetCenter(const NiPoint3 &arCenter);
     void SetRotation(const NiMatrix3 &arRotation);

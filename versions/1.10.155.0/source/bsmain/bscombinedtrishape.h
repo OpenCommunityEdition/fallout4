@@ -91,7 +91,7 @@ public:
     BSGraphics::StructuredBuffer * QMaterialDataBuffer() const { return pMaterialData; }
     void SetTextureFileName(unsigned int aType, unsigned int aIndex, const BSFixedString &arFileName);
     const NiTexture *GetNiTexture(BSCombinedTriShape::TexTypes aTexType) const;
-    NiTexture *GetNiTexture(BSCombinedTriShape::TexTypes aTexType);
+    NiTexture *GetNiTexture(BSCombinedTriShape::TexTypes aTexType) { return pStaticTextures[aTexType]; }
     void SetParentNode(const NiNode *aNode, unsigned int i);
     void SetModelBound(const NiBound &aBound, unsigned int i);
     const BSTArray<BSCombinedTriShape::WorldData, BSTArrayHeapAllocator> &QWorldDatas() const;
@@ -105,7 +105,7 @@ public:
     void UpdateCPUWorldBuffer();
     void SetupCombinedData();
     virtual void UpdateWorldBound();
-    void SetCubeMapIdx(unsigned int aObjectId, float aCubeMapId);
+    void SetCubeMapIdx(unsigned int aObjectId, float aCubeMapId) { pCombinedData[aObjectId].CubeMapIndex = aCubeMapId; }
     float QCubeMapIdx(unsigned int);
 protected:
     void UpdateTransformations(const NiTransform &arTransform, const NiTransform &arPreviousTransform, unsigned int aShapeId);

@@ -102,7 +102,7 @@ public:
     hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator> m_bodyLinks;
     hkArray<hknpBodyId, hkContainerHeapAllocator> m_bodiesMarkedForDeactivation;
     hkArray<hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant>, hkContainerHeapAllocator> m_islandsMarkedForActivation;
-    hknpDeactivatedIsland *m_newlyDeactivatedIsland;
+    hkArray<hknpDeactivatedIsland *, hkContainerHeapAllocator> m_newlyDeactivatedIslands;
     hkArray<hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant>, hkContainerHeapAllocator> m_inactiveIslands;
     int m_totalGarbage;
     int m_garbageIterator;

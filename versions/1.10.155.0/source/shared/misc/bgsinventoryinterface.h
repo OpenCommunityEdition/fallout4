@@ -30,7 +30,7 @@ public:
     Handle(const InventoryInterface::Handle & arhCopy);
     Handle(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahItemOwner, unsigned int auiInventoryIndex);
     Handle(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahItemOwner, TESBoundObject * auiInventoryIndex);
-    InventoryInterface::Handle & operator=(const InventoryInterface::Handle & arhAssignee);
+    InventoryInterface::Handle & operator=(const InventoryInterface::Handle & arhAssignee) { return *this = arhAssignee.uiID; }
     InventoryInterface::Handle & operator=(const unsigned int & arhAssignee);
     ~Handle();
     operator const unsigned int &() const;

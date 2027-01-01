@@ -3,10 +3,12 @@
 #include "havok/common/base/math/vector/hkvector4d.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 
+class hkClass;
 class hkFinishLoadedObjectFlag;
 class hkQTransformd;
 class hkSimdDouble64;
 class hkTransformd;
+struct hkInternalClassMember;
 
 class hkQTransformd {
 public:
@@ -16,15 +18,15 @@ public:
     hkQTransformd(const hkQuaterniond &, const hkVector4d &);
     hkQTransformd();
     void set(const hkTransformd &);
-    void set(const hkQuaterniond &, const hkVector4d &);
+    void set(const hkQuaterniond &q, const hkVector4d &t);
     void setIdentity();
     void setZero();
     void add(const hkQTransformd &);
     static const hkQTransformd &getIdentity();
     const hkVector4d &getTranslation() const;
-    void setTranslation(const hkVector4d &);
+    void setTranslation(const hkVector4d &t);
     const hkQuaterniond &getRotation() const;
-    void setRotation(const hkQuaterniond &);
+    void setRotation(const hkQuaterniond &q);
     void setInverse(const hkQTransformd &);
     void _setInverse(const hkQTransformd &);
     void setMul(const hkQTransformd &, const hkTransformd &);
@@ -46,3 +48,6 @@ public:
     hkQuaterniond m_rotation;
     hkVector4d m_translation;
 };
+
+#include "havok/common/base/math/matrix/hktransformd.h"
+#include "havok/common/base/math/qtransform/hkqtransformd.inl"

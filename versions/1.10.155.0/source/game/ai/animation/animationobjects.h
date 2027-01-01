@@ -55,7 +55,7 @@ public:
     bool Loaded(QueuedAnimationObject * apQueuedAnimObj, bool abFinishLoadGame);
     void CheckEvent(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, const BSFixedString & arTestEvent);
     void ShowDebugText(IDebugText * apDebugText, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
-    unsigned int QCount() const;
+    unsigned int QCount() const { return AnimObject.QSize(); }
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer);
     void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     void FinishLoadGame();

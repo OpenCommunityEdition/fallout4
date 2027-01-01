@@ -94,24 +94,24 @@ public:
     virtual hkResult notifyBeginAccess(const hclTransformSetUsage &);
     virtual hkResult notifyEndAccess();
     virtual void getDebugDisplayTransform(hkQsTransformf &arTransformOut) const;
-    const NiPoint3A &QSimulationOffset() const;
-    void SetSimulationOffset(const NiPoint3A &arSimOffset);
+    const NiPoint3A &QSimulationOffset() const { return SimulationOffset; }
+    void SetSimulationOffset(const NiPoint3A &arSimOffset) { SimulationOffset = arSimOffset; }
     const NiTransform &GetRootTransform() const;
-    const hkaSkeleton &QSkeleton() const;
-    const BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> &QBoneMap() const;
-    unsigned int QRootIdx() const;
-    BSClothUtils::BSClothLODLevel QTargetLODLevel() const;
-    void SetTargetLODLevel(BSClothUtils::BSClothLODLevel aeTargetLodLevel);
-    void SetFirstStepInSimulate();
-    int QTransitionToSimulateStage() const;
-    void SetTransitionToSimulateStage(int aTransitionToSimulateStage);
+    const hkaSkeleton &QSkeleton() const { return *spSkeleton; }
+    const BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> &QBoneMap() const { return BoneMap; }
+    unsigned int QRootIdx() const { return uiRootIdx; }
+    BSClothUtils::BSClothLODLevel QTargetLODLevel() const { return eTargetLodLevel; }
+    void SetTargetLODLevel(BSClothUtils::BSClothLODLevel aeTargetLodLevel) { eTargetLodLevel = aeTargetLodLevel; }
+    void SetFirstStepInSimulate() { bFirstStepInSimulate = true; }
+    int QTransitionToSimulateStage() const { return TransitionToSimulateStage; }
+    void SetTransitionToSimulateStage(int aTransitionToSimulateStage) { TransitionToSimulateStage = aTransitionToSimulateStage; }
     bool QClothSupportsLOD() const;
-    bool QSettleOnTransitionToSim() const;
-    void SetSettleOnTransitionToSim(bool aSettle);
-    bool QFirstFrame() const;
-    bool QFirstStep() const;
-    int QSimulateStateIndex() const;
-    int QAnimateStateIndex() const;
+    bool QSettleOnTransitionToSim() const { return bSettleOnTransitionToSim; }
+    void SetSettleOnTransitionToSim(bool aSettle) { bSettleOnTransitionToSim = aSettle; }
+    bool QFirstFrame() const { return bFirstFrame; }
+    bool QFirstStep() const { return bFirstStep; }
+    int QSimulateStateIndex() const { return SimulateStateIndex; }
+    int QAnimateStateIndex() const { return AnimateStateIndex; }
     void GatherDeformationBones(BSTObjectArena<NiAVObject *, BSTObjectArenaScrapAlloc, 32> &arClothDeformedBones);
 private:
     hkRefPtr<const hkaSkeleton> spSkeleton;

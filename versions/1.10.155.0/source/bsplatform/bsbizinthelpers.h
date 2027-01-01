@@ -15,7 +15,7 @@ public:
         ModsMenu,
         Count,
     };
-    BSBizIntEventManager();
+    BSBizIntEventManager() : eMenuTypeOn(Unknown), bDidInitialDauEvent(false) {}
     void HandleBNetInitialize();
     void HandleBNetShutdown();
     void HandleBNetLogin(const char * apAccountId);

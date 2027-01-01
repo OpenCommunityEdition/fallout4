@@ -2,6 +2,7 @@
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bsmain/bspointerhandle.h"
+#include "bspathfinding/bspathingsolution.h"
 #include "game/ai/aitimer.h"
 #include "game/ai/combat/combatevent.h"
 #include "game/gameenums.h"
@@ -60,8 +61,8 @@ public:
     void ChangeProcessLevel(PROCESS_TYPE aeOldLevel, PROCESS_TYPE aeNewLevel);
     CombatHandlePtrProxy<Actor> GetAttacker() const;
     CombatHandlePtrProxy<Actor> GetTarget() const;
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QAttackerHandle() const;
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QTargetHandle() const;
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QAttackerHandle() const { return hAttacker; }
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QTargetHandle() const { return hTarget; }
     void TakeHit(Actor *, EffectItem *);
     void AttackedBy(Actor * apAttacker);
     void Disarmed(Actor * apOpponent);
@@ -122,7 +123,7 @@ public:
     void ShutdownCombat();
     bool QInactive() const { return bInactive; }
     void SetInactive(bool abValue);
-    bool QActive() const;
+    bool QActive() const { return !bInactive && !bPaused; }
     AITimeStamp QCombatStartTimeStamp() const;
     void AddAimController(CombatAimController * apAimController);
     void RemoveAimController(CombatAimController * apAimController);
@@ -218,7 +219,10 @@ protected:
 };
 
 struct AutoCacheCombatActorHandles {
-    AutoCacheCombatActorHandles(CombatController * apCombatController);
-    ~AutoCacheCombatActorHandles();
+    AutoCacheCombatActorHandles(CombatController * apCombatController) :
+        pCombatController(apCombatController) {
+        apCombatController->CacheActorHandles();
+    }
+    ~AutoCacheCombatActorHandles() { pCombatController->UnCacheActorHandles(); }
     CombatController * pCombatController;  // 0x0
 };

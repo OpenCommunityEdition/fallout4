@@ -10,7 +10,7 @@ class Utf8FromWide {
 public:
     HK_DECLARE_PLACEMENT_ALLOCATOR();
     Utf8FromWide(const wchar_t *);
-    const char *cString() const;
+    const char *cString() const { return m_utf8.begin(); }
     operator const char *() const;
 private:
     hkArray<char, hkContainerTempAllocator> m_utf8;
@@ -20,7 +20,7 @@ class WideFromUtf8 {
 public:
     HK_DECLARE_PLACEMENT_ALLOCATOR();
     WideFromUtf8(const char *);
-    const wchar_t *cString() const;
+    const wchar_t *cString() const { return m_wide.begin(); }
     operator const wchar_t *() const;
     hkArray<wchar_t, hkContainerTempAllocator> &getArray();
 private:

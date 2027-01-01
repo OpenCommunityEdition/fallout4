@@ -68,46 +68,50 @@ public:
     virtual ~BSSaveDataSystemUtility();
     virtual void Initialize();
     virtual void Destroy();
-    virtual void FillPlayerIDNameMap(BSTHashMap<unsigned __int64, BSFixedString, BSTDefaultScatterTable> & arMap);
+    virtual void FillPlayerIDNameMap(BSTHashMap<unsigned __int64, BSFixedString, BSTDefaultScatterTable> & arMap) {}
     virtual BSSaveDataSystemUtilityFile * CreateUtilFile(const char *, NiFile::OpenMode);
-    virtual unsigned int GetSaveDataEntries(const char *, BSSaveDataSystemUtility::SaveDataEntry *, unsigned int);
-    virtual bool GetMostRecentSaveDataEntry(const char *, BSSaveDataSystemUtility::SaveDataEntry &, bool);
-    virtual void FormatSaveDataName(char *);
-    virtual void SaveData(BSSaveDataSystemUtilityFile * apSaveDataFile);
-    virtual void LoadData(BSSaveDataSystemUtilityFile * apSaveDataFile);
-    virtual void DeleteData(const char *);
-    virtual void AutoSaveData(BSSaveDataSystemUtilityFile * apSaveDataFile);
-    virtual void AutoLoadData(BSSaveDataSystemUtilityFile * apSaveDataFile);
-    virtual void QuickSaveData(BSSaveDataSystemUtilityFile * apSaveDataFile);
-    virtual void QuickLoadData(BSSaveDataSystemUtilityFile * apSaveDataFile);
-    virtual void SaveUserData(BSSaveDataSystemUtilityFile * apSaveDataFile);
-    virtual void LoadUserData(BSSaveDataSystemUtilityFile * apSaveDataFile);
-    virtual void CallPlatformSpecificUI();
-    virtual void WarnMinimumDiskSpaceNotMet();
+    virtual unsigned int GetSaveDataEntries(const char *, BSSaveDataSystemUtility::SaveDataEntry *, unsigned int) { return 0; }
+    virtual bool GetMostRecentSaveDataEntry(const char *, BSSaveDataSystemUtility::SaveDataEntry &, bool) { return false; }
+    virtual void FormatSaveDataName(char *) {}
+    virtual void SaveData(BSSaveDataSystemUtilityFile * apSaveDataFile) { pSaveDataFile = apSaveDataFile; }
+    virtual void LoadData(BSSaveDataSystemUtilityFile * apSaveDataFile) { pSaveDataFile = apSaveDataFile; }
+    virtual void DeleteData(const char *) {}
+    virtual void AutoSaveData(BSSaveDataSystemUtilityFile * apSaveDataFile) { pSaveDataFile = apSaveDataFile; }
+    virtual void AutoLoadData(BSSaveDataSystemUtilityFile * apSaveDataFile) { pSaveDataFile = apSaveDataFile; }
+    virtual void QuickSaveData(BSSaveDataSystemUtilityFile * apSaveDataFile) { pSaveDataFile = apSaveDataFile; }
+    virtual void QuickLoadData(BSSaveDataSystemUtilityFile * apSaveDataFile) { pSaveDataFile = apSaveDataFile; }
+    virtual void SaveUserData(BSSaveDataSystemUtilityFile * apSaveDataFile) { pSaveDataFile = apSaveDataFile; }
+    virtual void LoadUserData(BSSaveDataSystemUtilityFile * apSaveDataFile) { pSaveDataFile = apSaveDataFile; }
+    virtual void CallPlatformSpecificUI() {}
+    virtual void WarnMinimumDiskSpaceNotMet() {}
 protected:
-    virtual bool DoGetCanSave() const;
-    virtual bool DoValidateUser();
-    virtual bool DoValidateUserAsync(void (*apfnCallback)(bool));
-    virtual unsigned __int64 DoGetFreeSpaceSize() const;
+    virtual bool DoGetCanSave() const { return true; }
+    virtual bool DoValidateUser() { return true; }
+    virtual bool DoValidateUserAsync(void (*apfnCallback)(bool)) { return true; }
+    virtual unsigned __int64 DoGetFreeSpaceSize() const { return 0; }
 public:
     static BSSaveDataSystemUtility & QInstance();
     bool GetCanSave() const;
-    bool QActive() const;
-    void SetFilterPlayerID(unsigned __int64 aFilterID);
+    bool QActive() const { return bIsActive; }
+    void SetFilterPlayerID(unsigned __int64 aFilterID) { FilterID = aFilterID; }
     unsigned __int64 QFilterPlayerID() const;
-    void SetTranslateFileIDToPlayerIDFunc(unsigned __int64 (*apfnFunc)(const char *));
-    void SetTranslatePlayerIDToPlayerNameSuffixFunc(void (*apfnFunc)(unsigned __int64, BSFixedString &));
+    void SetTranslateFileIDToPlayerIDFunc(unsigned __int64 (*apfnFunc)(const char *)) { pfnTranslateFileIDToPlayerIDFunc = apfnFunc; }
+    void SetTranslatePlayerIDToPlayerNameSuffixFunc(void (*apfnFunc)(unsigned __int64, BSFixedString &)) {
+        pfnTranslatePlayerIDToPlayerNameSuffixFunc = apfnFunc;
+    }
     bool ValidateUser();
     bool ValidateUserAsync(void (*apfnCallback)(bool));
     unsigned __int64 GetFreeSpaceSize() const;
-    BSSaveDataSystemUtility::OPERATION QOperation();
+    BSSaveDataSystemUtility::OPERATION QOperation() { return eCurrentOperation; }
     bool GetMostRecentlyAccessedSaveDataEntry(BSSaveDataSystemUtility::SaveDataEntry & aEntry);
     void SetMostRecentlyAccessedSaveDataEntryName(const char * apEntryName);
-    BSSaveDataSystemUtility::RESULT QSaveResult();
-    BSSaveDataSystemUtility::RESULT QLoadResult();
+    BSSaveDataSystemUtility::RESULT QSaveResult() { return eSaveResult; }
+    BSSaveDataSystemUtility::RESULT QLoadResult() { return eLoadResult; }
     BSSaveDataSystemUtility::RESULT_FAILED_REASON QResultFailedReason();
-    void SetSaveDataEventCallback(void (*apCallback)(BSSaveDataSystemUtility::SAVE_DATA_EVENT));
-    void SetDeleteCompleteCallback(void (*apDeleteCompleteCallback)(BSSaveDataSystemUtility::RESULT));
+    void SetSaveDataEventCallback(void (*apCallback)(BSSaveDataSystemUtility::SAVE_DATA_EVENT)) { pSaveDataEventCallback = apCallback; }
+    void SetDeleteCompleteCallback(void (*apDeleteCompleteCallback)(BSSaveDataSystemUtility::RESULT)) {
+        pDeleteCompleteCallback = apDeleteCompleteCallback;
+    }
 protected:
     BSSaveDataSystemUtility();
     void (*pSaveDataEventCallback)(BSSaveDataSystemUtility::SAVE_DATA_EVENT);  // 0x8

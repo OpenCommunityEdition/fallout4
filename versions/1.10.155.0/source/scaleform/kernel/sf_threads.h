@@ -10,7 +10,7 @@ namespace Scaleform {
 
 class AcquireInterface {
 public:
-    virtual ~AcquireInterface();
+    virtual ~AcquireInterface() {}
     virtual bool CanAcquire();
     virtual bool TryAcquire();
     virtual bool TryAcquireCommit();
@@ -21,7 +21,7 @@ public:
 
 class DefaultAcquireInterface : public Scaleform::AcquireInterface {
 public:
-    virtual ~DefaultAcquireInterface();
+    virtual ~DefaultAcquireInterface() {}
     static Scaleform::DefaultAcquireInterface * GetDefaultAcquireInterface();
 };
 
@@ -214,7 +214,11 @@ public:
     static bool Sleep(unsigned int);
     static bool MSleep(unsigned int);
     virtual bool IsSignaled() const { return (ThreadFlags.Value >> 1) & 1; }
-    virtual Scaleform::AcquireInterface * GetAcquireInterface();
+    virtual Scaleform::AcquireInterface * GetAcquireInterface() {
+        if (this)
+            return this;
+        return 0;
+    }
     virtual bool CanAcquire();
     virtual bool TryAcquire();
 protected:

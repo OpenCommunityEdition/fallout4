@@ -42,12 +42,12 @@ enum ProfilerUniform {
 
 class ProfileModifier : public Scaleform::NewOverrideBase<65> {
 public:
-    virtual ~ProfileModifier();
+    virtual ~ProfileModifier() {}
     virtual Scaleform::Render::Color GetClearColor(Scaleform::Render::DrawModeType, Scaleform::Render::Color) const;
     virtual Scaleform::Render::BlendMode GetBlendMode(Scaleform::Render::DrawModeType, Scaleform::Render::BlendMode) const;
     virtual Scaleform::Render::PrimitiveFillType GetFillType(Scaleform::Render::DrawModeType, Scaleform::Render::PrimitiveFillType) const;
     virtual Scaleform::Render::Color GetColor(Scaleform::Render::DrawModeType, Scaleform::Render::Color) const;
-    virtual bool IsCxformChanged(Scaleform::Render::DrawModeType) const;
+    virtual bool IsCxformChanged(Scaleform::Render::DrawModeType) const { return true; }
     virtual Scaleform::Render::Cxform GetCxform(Scaleform::Render::DrawModeType, const Scaleform::Render::Cxform &) const;
     virtual void SetFillFlags(Scaleform::Render::DrawModeType, unsigned int);
     virtual void SetBatch(Scaleform::Render::DrawModeType, Scaleform::Render::HAL *, Scaleform::Render::Primitive *, unsigned int) {}
@@ -55,20 +55,20 @@ public:
     virtual bool ShouldDrawMaskVisible() const { return false; }
     virtual bool ShouldDrawCachedPrimArea() const { return false; }
     virtual void BeginScene() {}
-    ProfileModifier();
+    ProfileModifier() : FillFlags(0) {}
 protected:
     unsigned int FillFlags;  // 0x8
 };
 
 class ProfileViews : public Scaleform::NewOverrideBase<65> {
 public:
-    virtual ~ProfileViews();
+    virtual ~ProfileViews() {}
     virtual Scaleform::Render::DrawModeType GetDrawMode() const { return Scaleform::Render::DrawMode_Count; }
     virtual void SetDrawMode(Scaleform::Render::DrawModeType) {}
     virtual bool IsFilterCachingEnabled() const { return true; }
-    virtual bool IsBlendCachingEnabled() const;
-    virtual const Scaleform::Render::ProfileModifier & GetCurrentProfileModifier() const;
-    virtual Scaleform::Render::ProfileModifier & GetCurrentProfileModifier();
+    virtual bool IsBlendCachingEnabled() const { return true; }
+    virtual const Scaleform::Render::ProfileModifier & GetCurrentProfileModifier() const { return PMDefault; }
+    virtual Scaleform::Render::ProfileModifier & GetCurrentProfileModifier() { return PMDefault; }
     virtual Scaleform::Render::Color GetClearColor(Scaleform::Render::Color) const;
     virtual Scaleform::Render::BlendMode GetBlendMode(Scaleform::Render::BlendMode) const;
     virtual Scaleform::Render::PrimitiveFillType GetFillType(Scaleform::Render::PrimitiveFillType) const;

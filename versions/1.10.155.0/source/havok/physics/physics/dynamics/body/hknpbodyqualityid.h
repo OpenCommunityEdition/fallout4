@@ -25,8 +25,8 @@ struct hknpBodyQualityId : public hkHandle<unsigned char, 255, hknpBodyQualityId
         FIRST_USER_ID = 16,
         MAX_NUM_QUALITIES = 32,
     };
-    hknpBodyQualityId(const hkHandle<unsigned char, 255, hknpBodyQualityIdBaseDiscriminant> &p);
-    hknpBodyQualityId(Preset p);
-    hknpBodyQualityId(int p);
-    hknpBodyQualityId();
+    hknpBodyQualityId(const hkHandle<unsigned char, 255, hknpBodyQualityIdBaseDiscriminant> &i) : hkHandle<unsigned char, 255, hknpBodyQualityIdBaseDiscriminant>(i) {}
+    hknpBodyQualityId(Preset i) : hkHandle<unsigned char, 255, hknpBodyQualityIdBaseDiscriminant>(i) {}
+    hknpBodyQualityId(int i) : hkHandle<unsigned char, 255, hknpBodyQualityIdBaseDiscriminant>(i) {}
+    hknpBodyQualityId() {}
 };

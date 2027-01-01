@@ -12,8 +12,8 @@ public:
     AITimer(float afTargetTime) { Reset(afTargetTime); }
 
     void Reset(float afTargetTime) {
-        fTargetTime = afTargetTime;
         fStartTime = fTimer;
+        fTargetTime = afTargetTime;
     }
 
     void Extend(float afExtendTime) { fTargetTime = fTimer + afExtendTime - fStartTime; }
@@ -32,8 +32,8 @@ public:
     float QEndTime() const { return fStartTime + fTargetTime; }
     void SetTargetTime(float afTargetTime) { fTargetTime = afTargetTime; }
     void SetTargetTimeRemaining(float afTargetTime, float afRemainingTime) {
-        fTargetTime = afTargetTime;
         fStartTime = fTimer + afRemainingTime - afTargetTime;
+        fTargetTime = afTargetTime;
     }
 
     void ForceTrigger() { fTargetTime = -1.0f; }

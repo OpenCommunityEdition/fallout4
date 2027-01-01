@@ -13,7 +13,7 @@ public:
     virtual bool GetIsOpen() const = 0;
     virtual bool GetIsGood() const = 0;
     virtual bool GetIsEOS() const = 0;
-    IStore() {  }
+    IStore() {}
     virtual ~IStore() {  }
     virtual BSStorageDefs::ErrorCode Write(unsigned __int64, const unsigned char *) { return BSStorageDefs::NOTSUPPORTED; }
 };

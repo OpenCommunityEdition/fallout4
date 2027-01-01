@@ -38,7 +38,17 @@ struct OBJ_ARMA_OLD {
 };
 
 struct OBJ_ARMA {
-    OBJ_ARMA(OBJ_ARMA_OLD aOAO);
+    OBJ_ARMA(OBJ_ARMA_OLD aOAO) {
+        unsigned char ucPriority = aOAO.cPriority;
+        cPriorityA[1] = ucPriority;
+        cPriorityA[0] = ucPriority;
+        cModelRange[0] = aOAO.cModelRange[0];
+        cModelRange[1] = aOAO.cModelRange[1];
+        cUnused[0] = aOAO.cUnused[0];
+        cUnused[1] = aOAO.cUnused[1];
+        cSoundValue = aOAO.cSoundValue;
+        fWeaponAdjust = aOAO.fWeaponAdjust;
+    }
     OBJ_ARMA() {
         cPriorityA[0] = 0;
         cPriorityA[1] = 0;
@@ -75,8 +85,8 @@ public:
     void UpdateBipedFacebonesModel(SEX aSex, bool aSearchResources);
     bool ImportBoneScaleModifiers(SEX aeSex, bool aClearIfNotFound);
     void SetPriority(SEX, unsigned char);
-    unsigned char GetPriority(SEX aeSex) const;
-    const BSTHashMap<BSFixedString, NiPoint3, BSTDefaultScatterTable> *QScaleModifiers(SEX aeSex) const;
+    unsigned char GetPriority(SEX aeSex) const { return data.cPriorityA[aeSex]; }
+    const BSTHashMap<BSFixedString, NiPoint3, BSTDefaultScatterTable> *QScaleModifiers(SEX aeSex) const { return pScaleModifiers[aeSex]; }
     void SetWeaponAdjust(float);
     float QWeaponAdjust() const;
     void UpdateRangeValues();

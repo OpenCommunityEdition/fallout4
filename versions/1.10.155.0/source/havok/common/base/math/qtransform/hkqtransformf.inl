@@ -78,9 +78,9 @@ __forceinline bool hkQTransformf::_isApproximatelyEqual(const hkQTransformf &t, 
 }
 
 __forceinline void hkVector4f::_setTransformedPos(const hkQTransformf &a, const hkVector4f &b) {
-    hkVector4f temp;
-    temp._setRotatedDir(a.getRotation(), b);
-    setAdd(temp, a.getTranslation());
+    hkVector4f tb;
+    tb._setRotatedDir(a.getRotation(), b);
+    setAdd(tb, a.getTranslation());
 }
 
 __forceinline void hkVector4f::_setTransformedInversePos(const hkQTransformf &a, const hkVector4f &b) {

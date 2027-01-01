@@ -15,7 +15,7 @@ namespace BSResource { struct ID; }
 class AnimationStreamLoadGame : public IAnimationStreamRead {
     AnimationStreamLoadGame(const AnimationStreamLoadGame & arLoadBuffer);
 public:
-    AnimationStreamLoadGame(BGSLoadGameBuffer & arLoadBuffer);
+    AnimationStreamLoadGame(BGSLoadGameBuffer & arLoadBuffer) : apLoadGameBuffer(&arLoadBuffer) {}
     virtual ~AnimationStreamLoadGame();
 private:
     AnimationStreamLoadGame & operator=(const AnimationStreamLoadGame &);
@@ -40,7 +40,7 @@ private:
 class AnimationStreamSaveGame : public IAnimationStreamWrite {
     AnimationStreamSaveGame(const AnimationStreamSaveGame & arSaveBuffer);
 public:
-    AnimationStreamSaveGame(BGSSaveGameBuffer & arSaveBuffer);
+    AnimationStreamSaveGame(BGSSaveGameBuffer & arSaveBuffer) : apSaveGameBuffer(&arSaveBuffer) {}
     virtual ~AnimationStreamSaveGame();
 private:
     AnimationStreamSaveGame & operator=(const AnimationStreamSaveGame &);

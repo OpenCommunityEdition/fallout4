@@ -53,7 +53,7 @@ protected:
     void applySelfTransitionMode(const hkbContext &, hkbGenerator *, hkbTransitionEffect::SelfTransitionMode);
     int getEventMode();
 public:
-    bool isBorrowedTransitionEffect();
+    bool isBorrowedTransitionEffect() { return m_patchedBindingInfo != 0; }
     static const hkInternalClassMember Members[0];
     hkEnum<hkbTransitionEffect::SelfTransitionMode, signed char> m_selfTransitionMode;  // 0x88
     hkEnum<hkbTransitionEffect::EventMode, signed char> m_eventMode;  // 0x89

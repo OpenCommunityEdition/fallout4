@@ -1,5 +1,9 @@
 #include <type_traits>
+#include "bscore/bsassert.h"
 #include "bscore/bsautolock.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\ai\\combat\\combatevent.inl"
 
 namespace CombatEventUtilities {
 
@@ -15,6 +19,7 @@ unsigned int CombatEventT<T>::uiEventID = CombatEvent::GenerateEventID();
 
 inline unsigned int CombatEvent::GenerateEventID() {
     static unsigned int uiEventTypeCounter = 0;
+    BSASSERT(30, uiEventTypeCounter < 32, "Too many CombatEvents, size of uiRegisteredEvents needs to be increased");
     return uiEventTypeCounter++;
 }
 
@@ -49,16 +54,18 @@ inline void CombatEventSource::Register(unsigned int auiEventID, const CombatDel
 inline void CombatEventSource::Unregister(unsigned int auiEventID, const CombatPtr &arObjectPtr) {
     BSAutoLock<BSSpinLock, BSAutoLockDefaultPolicy> lock(Lock);
     DelegateArray *pArray = 0;
-    if (Map.GetAt(auiEventID, pArray) && pArray) {
-        unsigned int uiCount = RemoveAllEqual(*pArray, arObjectPtr);
-        if (uiCount > 0) {
-            if (pArray->QEmpty()) {
-                Map.Remove(auiEventID);
-                delete pArray;
-                uiRegisteredEvents &= ~(1 << auiEventID);
-            }
-            uiModifiedCount++;
+    unsigned int uiCount = 0;
+    if (Map.GetAt(auiEventID, pArray) && pArray)
+        uiCount = RemoveAllEqual(*pArray, arObjectPtr);
+
+    BSASSERT(101, uiCount > 0, "CombatEventSource::Unregister was called for an object that was not registered");
+    if (uiCount > 0) {
+        if (pArray->QEmpty()) {
+            Map.Remove(auiEventID);
+            delete pArray;
+            uiRegisteredEvents &= ~(1 << auiEventID);
         }
+        uiModifiedCount++;
     }
 }
 

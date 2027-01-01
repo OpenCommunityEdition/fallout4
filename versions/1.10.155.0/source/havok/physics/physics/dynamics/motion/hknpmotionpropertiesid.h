@@ -16,8 +16,8 @@ struct hknpMotionPropertiesId : public hkHandle<unsigned short, 65535, hknpMotio
         PRESET_DEBRIS,
         NUM_PRESETS,
     };
-    hknpMotionPropertiesId(const hkHandle<unsigned short, 65535, hknpMotionPropertiesIdBaseDiscriminant> &p);
-    hknpMotionPropertiesId(Preset p);
-    hknpMotionPropertiesId(int p);
-    hknpMotionPropertiesId();
+    hknpMotionPropertiesId(const hkHandle<unsigned short, 65535, hknpMotionPropertiesIdBaseDiscriminant> &i) : hkHandle<unsigned short, 65535, hknpMotionPropertiesIdBaseDiscriminant>(i) {}
+    hknpMotionPropertiesId(Preset i) : hkHandle<unsigned short, 65535, hknpMotionPropertiesIdBaseDiscriminant>(i) {}
+    hknpMotionPropertiesId(int i) : hkHandle<unsigned short, 65535, hknpMotionPropertiesIdBaseDiscriminant>(i) {}
+    hknpMotionPropertiesId() {}
 };

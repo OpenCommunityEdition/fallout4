@@ -20,7 +20,7 @@ class NiStream;
 
 class NiQuaternionInterpolator : public NiKeyBasedInterpolator {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual NiObject *CreateClone(NiCloningProcess &kCloning);
     void CopyMembers(NiQuaternionInterpolator *pkDest, NiCloningProcess &kCloning);
     virtual void LoadBinary(NiStream &kStream);
@@ -31,15 +31,25 @@ public:
     static NiObject *CreateObject();
     NiQuaternionInterpolator(NiQuaternion pkQuaternionData);
     NiQuaternionInterpolator(NiRotData *pkQuaternionData);
-    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, float &kValue);
-    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, NiColorA &kValue);
-    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, NiPoint3 &kValue);
-    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, NiQuatTransform &kValue);
-    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, bool &kValue);
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, float &kValue) {
+        return NiInterpolator::Update(fTime, pkInterpTarget, kValue);
+    }
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, NiColorA &kValue) {
+        return NiInterpolator::Update(fTime, pkInterpTarget, kValue);
+    }
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, NiPoint3 &kValue) {
+        return NiInterpolator::Update(fTime, pkInterpTarget, kValue);
+    }
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, NiQuatTransform &kValue) {
+        return NiInterpolator::Update(fTime, pkInterpTarget, kValue);
+    }
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, bool &kValue) {
+        return NiInterpolator::Update(fTime, pkInterpTarget, kValue);
+    }
     virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, NiQuaternion &kValue);
     virtual bool IsQuaternionValueSupported() const;
     NiRotData *GetQuaternionData() const;
-    void SetQuaternionData(NiRotData *pkQuaternionData);
+    void SetQuaternionData(NiRotData *pkQuaternionData) { m_spQuaternionData = pkQuaternionData; }
     void SetPoseValue(NiQuaternion kPoseValue);
     NiRotKey *GetKeys(unsigned int &uiNumKeys, NiAnimationKey::KeyType &eType, unsigned char &ucSize) const;
     void ReplaceKeys(NiRotKey *, unsigned int, NiAnimationKey::KeyType);

@@ -16,7 +16,10 @@ template <class T> struct BSTSmartPointerIntrusiveRefCount;
 class BSNavmeshRaycast {
     BSNavmeshRaycast(const BSNavmeshRaycast &);
 public:
-    BSNavmeshRaycast(const BSFastNavmeshEdgeLocation & arStartLocation, const NiPoint3 & arGoalLocation);
+    BSNavmeshRaycast(const BSFastNavmeshEdgeLocation & arStartLocation, const NiPoint3 & arGoalLocation) :
+        rStartLocation(arStartLocation),
+        rGoalLocation(arGoalLocation) {
+    }
 private:
     bool FindExitEdge(BSFastNavmeshEdgeLocation & arINOUTCurrentEdge, const NiPoint3 & arRayStart, const NiPoint3 & arRayEnd);
     const BSNavmeshRaycast & operator=(const BSNavmeshRaycast &);
@@ -30,7 +33,9 @@ private:
 class FindMatchingEdgeFunctorKeepSmartPointers {
     FindMatchingEdgeFunctorKeepSmartPointers(const FindMatchingEdgeFunctorKeepSmartPointers & arKeepMeshes);
 public:
-    FindMatchingEdgeFunctorKeepSmartPointers(BSScrapArray<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> > & arKeepMeshes);
+    FindMatchingEdgeFunctorKeepSmartPointers(BSScrapArray<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> > & arKeepMeshes) :
+        rKeepMeshes(arKeepMeshes) {
+    }
     bool operator()(const BSFastNavmeshEdgeHandle & arSource, BSFastNavmeshEdgeHandle & arDest);
 private:
     FindMatchingEdgeFunctorKeepSmartPointers & operator=(const FindMatchingEdgeFunctorKeepSmartPointers &);
@@ -40,7 +45,7 @@ private:
 class FindMatchingEdgeFunctorUseHandles {
     FindMatchingEdgeFunctorUseHandles(const FindMatchingEdgeFunctorUseHandles &);
 public:
-    FindMatchingEdgeFunctorUseHandles();
+    FindMatchingEdgeFunctorUseHandles() {}
     bool operator()(const BSFastNavmeshEdgeHandle & arSource, BSFastNavmeshEdgeHandle & arDest);
 private:
     FindMatchingEdgeFunctorUseHandles & operator=(const FindMatchingEdgeFunctorUseHandles &);
@@ -49,7 +54,7 @@ private:
 class NullEdgeTraversalFunctor {
     NullEdgeTraversalFunctor(const NullEdgeTraversalFunctor &);
 public:
-    NullEdgeTraversalFunctor();
+    NullEdgeTraversalFunctor() {}
     bool operator()(const BSFastNavmeshEdgeLocation &, const BSFastNavmeshEdgeHandle &, const EDGE_EXTRA_INFO_TYPE);
 private:
     const NullEdgeTraversalFunctor & operator=(const NullEdgeTraversalFunctor &);

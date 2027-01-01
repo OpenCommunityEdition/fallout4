@@ -30,7 +30,7 @@ struct hkDebugLineCommand : public hkDebugCommand {
 class hkDebugCommandProcessor : public hkSecondaryCommandDispatcher {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkDebugCommandProcessor);
-    hkDebugCommandProcessor();
+    hkDebugCommandProcessor() {}
     virtual void exec(const hkCommand &);
     virtual void print(const hkCommand &, hkOstream &) const;
 };

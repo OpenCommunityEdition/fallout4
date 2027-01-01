@@ -15,7 +15,7 @@ class MovementTweenerAgentFixedDelta : public MovementTweenerAgent, public IMove
 public:
     struct StateData {
         StateData();
-        void Init();
+        void Init() { fCurrentTime = 0.0f; }
         float fCurrentTime;  // 0x0
     };
     MovementTweenerAgentFixedDelta();

@@ -37,8 +37,11 @@ public:
 class BSShaderMaterialExtraData : public NiExtraData {
 public:
     virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
-    BSShaderMaterialExtraData(BSShaderMaterial * apShaderMaterial);
-    virtual ~BSShaderMaterialExtraData();
+    BSShaderMaterialExtraData(BSShaderMaterial * apShaderMaterial) : pSecondaryMaterial(apShaderMaterial) { SetName(TagS); }
+    virtual ~BSShaderMaterialExtraData() {
+        delete pSecondaryMaterial;
+        pSecondaryMaterial = 0;
+    }
     static const BSFixedString & Tag() { return TagS; }
     static const NiRTTI ms_RTTI;
 private:

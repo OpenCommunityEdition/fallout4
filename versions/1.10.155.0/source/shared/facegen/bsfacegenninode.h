@@ -116,7 +116,9 @@ public:
     bool QMorphLoaded(unsigned char auiWhich) const;
     void ResetFaceBaseMorphData();
     void ClearMorphingDataFromChildren();
-    void SetModelSource(BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > & aSource);
+    void SetModelSource(BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > & aSource) {
+        SourceModel = aSource;
+    }
 private:
     void UpdateMorphing(NiUpdateData & UpdateData);
 public:

@@ -54,10 +54,16 @@ public:
     virtual bool GetCurrentPathDirection(NiPoint3A &) const;
     virtual IMovementQueryPathFollowing::PATH_FOLLOWER_TURN_IN_PLACE_RESULT IsPathFollowerTurningInPlace() const;
     virtual void RecalculateNextActionNode(float aParameter) {}
-    IMovementQueryPathFollowing();
+    IMovementQueryPathFollowing() {}
     virtual ~IMovementQueryPathFollowing();
     static const BSFixedString & QClassType() { return TypeString; }
-    bool FindPointOnPath(float afDistance, NiPoint3A & arRetPoint, NiPoint3A & arRetTangent) const;
-    bool FindClosestPointOnPath(const NiPoint3A & arLocation, NiPoint3A & arRetPointOnPath, NiPoint3A & arRetTangent) const;
+    bool FindPointOnPath(float afDistance, NiPoint3A & arRetPoint, NiPoint3A & arRetTangent) const {
+        float fValue = -1.0f;
+        return FindPointOnPath(afDistance, arRetPoint, arRetTangent, fValue);
+    }
+    bool FindClosestPointOnPath(const NiPoint3A & arLocation, NiPoint3A & arRetPointOnPath, NiPoint3A & arRetTangent) const {
+        float fValue = 0.0f;
+        return FindClosestPointOnPath(arLocation, fValue, arRetPointOnPath, arRetTangent);
+    }
     static const BSFixedString TypeString;
 };

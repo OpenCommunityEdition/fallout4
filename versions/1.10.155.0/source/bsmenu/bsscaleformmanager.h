@@ -25,7 +25,7 @@ public:
     void SetTranslator(BSScaleformTranslator * apTranslator);
     BSScaleformRenderer * QRenderer() { return pRenderer; }
     void GetTextManager(Scaleform::Ptr<Scaleform::GFx::DrawTextManager> & aspTextManager);
-    BSScaleformImageLoader * QImageLoader();
+    BSScaleformImageLoader * QImageLoader() { return spImageLoader; }
     float GetScreenSafeX() const;
     float GetScreenSafeY() const;
     bool IsNameValid(const char * apName);

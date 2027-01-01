@@ -58,7 +58,7 @@ public:
     virtual int getNumParts() const = 0;
     virtual void getPart(int, Part &) const = 0;
     virtual void dbgOut() const;
-    virtual const char *getName() const;
+    virtual const char *getName() const { return 0; }
     virtual void setName(const char *) {}
     virtual void addBoneSection(hkMeshShape *, hkHandle<unsigned short, 65535, BoneSetIdDiscriminant>, short);
     virtual void addPart(const Part &);

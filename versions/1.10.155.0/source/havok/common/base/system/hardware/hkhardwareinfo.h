@@ -37,7 +37,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hkHardwareInfo);
     hkHardwareInfo();
     static bool hasFeatureSet(CpuFeature f0, CpuFeature f1, CpuFeature f2, CpuFeature f3);
-    static int getNumHardwareThreads();
+    static int getNumHardwareThreads() { return hkSingleton<hkHardwareInfo>::s_instance->m_numHardwareThreads; }
     static int calcNumHardwareThreads();
 protected:
     int m_numHardwareThreads;

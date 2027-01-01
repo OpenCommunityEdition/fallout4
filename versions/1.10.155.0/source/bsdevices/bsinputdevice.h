@@ -20,13 +20,13 @@ public:
     virtual void Initialize() = 0;
     virtual void Poll(float) = 0;
     virtual void Shutdown() = 0;
-    virtual bool IsConnected() const;
+    virtual bool IsConnected() const { return true; }
     virtual ~BSInputDevice();
     virtual void ClearInputState() = 0;
     bool GetButtonNameFromID(int aiButtonID, BSFixedStringCS & aOutName) const;
     unsigned int GetButtonIDFromName(const BSFixedStringCS & arButtonName) const;
     bool GetKeyCodeFromID(int aiButtonID, unsigned int & auiOutCode) const;
-    BSInputDevice();
+    BSInputDevice() : eDeviceType(ID_NONE), _DeviceID(0) {}
     INPUT_DEVICE QDeviceType() const;
     int QID() const;
 protected:

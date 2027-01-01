@@ -31,7 +31,7 @@ public:
     virtual bool RegisterStreamables(NiStream & kStream);
     virtual void SaveBinary(NiStream & kStream);
     virtual bool IsEqual(NiObject * pkObject);
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     void AttemptPrefetch(BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits> > * apOutHandles, const BSTextureSet::PrefetchArgs * apArgsA, unsigned int auiArgCount, unsigned int auiPriority) const;
     bool GetTextureFileID(BSShaderProperty::TextureTypeEnum aiType, BSResource::ID & arResult) const;
     static bool CompareTextureNames(const BSTextureSet * apLhs, const BSTextureSet * apRhs, BSShaderProperty::TextureTypeEnum aeType);
@@ -46,7 +46,7 @@ public:
     virtual void SaveBinary(NiStream & kStream);
     virtual bool IsEqual(NiObject *);
     static NiObject * CreateObject();
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual const BSFixedString & GetTextureFilenameFS(BSShaderProperty::TextureTypeEnum aiType) const;
     virtual const char * GetTextureFilename(BSShaderProperty::TextureTypeEnum aiType) const;
     virtual void GetTexture(BSShaderProperty::TextureTypeEnum aiType, NiPointer<NiTexture> & aspTexture, bool abSRGB) const;

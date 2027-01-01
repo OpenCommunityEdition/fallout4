@@ -186,7 +186,7 @@ struct BuildableAreaEvent {
 private:
     BuildableAreaEvent(const Workshop::BuildableAreaEvent & abExit);
 public:
-    BuildableAreaEvent(bool abExit);
+    BuildableAreaEvent(bool abExit) : bExit(abExit) {}
 private:
     Workshop::BuildableAreaEvent & operator=(const Workshop::BuildableAreaEvent &);
 public:
@@ -218,7 +218,7 @@ struct PlacementStatusEvent {
 private:
     PlacementStatusEvent(const Workshop::PlacementStatusEvent & aValue);
 public:
-    PlacementStatusEvent(Workshop::PlacementStatusValue aValue);
+    PlacementStatusEvent(Workshop::PlacementStatusValue aValue) : Value(aValue) {}
 private:
     Workshop::PlacementStatusEvent & operator=(const Workshop::PlacementStatusEvent &);
 public:
@@ -238,7 +238,17 @@ struct ContextData {
 
 class WorkshopMenuNode {
 public:
-    WorkshopMenuNode();
+    WorkshopMenuNode() :
+        pFilterKeyword(0),
+        pParent(0),
+        pRecipe(0),
+        pSourceFormListRecipe(0),
+        pForm(0),
+        uiUniqueID(0xFFFFFFFF),
+        uiRow(0),
+        uiColumn(0),
+        bSelected(false) {
+    }
     ~WorkshopMenuNode();
     void Clear();
     void AddFormList(BGSListForm & arList, unsigned short auiRow);

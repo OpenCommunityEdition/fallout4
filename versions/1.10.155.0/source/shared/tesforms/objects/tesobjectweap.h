@@ -372,14 +372,22 @@ public:
     BGSImpactData *GetImpactData(unsigned int aehkMatType, const TESObjectWEAP::InstanceData *apData) const;
     int GetDamagePerSecond(TESObjectWEAP::InstanceData *apData) const;
     float GetStaggerArmorRating() const;
-    const ActorValueInfo *QWeaponSkill(const TESObjectWEAP::InstanceData *apData) const;
-    const ActorValueInfo *QWeaponResistance(const TESObjectWEAP::InstanceData *apData) const;
+    const ActorValueInfo *QWeaponSkill(const TESObjectWEAP::InstanceData *apData) const {
+        if (apData)
+            return apData->pSkill;
+        return WeaponData.pSkill;
+    }
+    const ActorValueInfo *QWeaponResistance(const TESObjectWEAP::InstanceData *apData) const {
+        if (apData)
+            return apData->pResistance;
+        return WeaponData.pResistance;
+    }
     unsigned short QRank(const TESObjectWEAP::InstanceData *) const;
     WEAPON_TYPE QWeaponType() const { return static_cast<WEAPON_TYPE>(WeaponData.eType); }
     void SetWeaponType(WEAPON_TYPE aeType) { WeaponData.eType = aeType; }
     static bool IsTwoHandedWeapon(WEAPON_TYPE aeType);
     bool IsTwoHandedWeapon() const;
-    static bool IsOneHandedWeapon(WEAPON_TYPE aeType);
+    static bool IsOneHandedWeapon(WEAPON_TYPE aeType) { return static_cast<unsigned int>(aeType) <= 4 || aeType == WEAPON_STAFF; }
     bool IsOneHandedWeapon() const;
     static bool IsMeleeWeapon(WEAPON_TYPE aeType) {
         bool bresult = false;
@@ -400,7 +408,9 @@ public:
     bool IsMeleeWeapon() const { return IsMeleeWeapon(static_cast<WEAPON_TYPE>(WeaponData.eType)); }
     bool IsRangedWeapon() const { return WeaponData.eType == WEAPON_BOW || WeaponData.eType == WEAPON_STAFF || WeaponData.eType == WEAPON_GUN; }
     bool IsGunWeapon() const { return WeaponData.eType == WEAPON_BOW || WeaponData.eType == WEAPON_GUN; }
-    bool IsVariablePowerWeapon(const TESObjectWEAP::InstanceData *apData) const;
+    bool IsVariablePowerWeapon(const TESObjectWEAP::InstanceData *apData) const {
+        return WeaponData.eType == 7 || (apData != 0 ? apData->fFullPowerSeconds : WeaponData.fFullPowerSeconds) > 0.0f;
+    }
     bool IsThrownWeapon() const { return WeaponData.eType == WEAPON_GRENADE || WeaponData.eType == WEAPON_MINE; }
     bool GetIgnoreResist(const TESObjectWEAP::InstanceData *apData) const;
     void SetIgnoreResist(bool abVal);

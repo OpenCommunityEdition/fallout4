@@ -1,4 +1,6 @@
 #pragma once
+#include "bscore/bsassert.h"
+#include "bscore/bscoreutils.h"
 #include "bscore/bstarray.h"
 #include "bsmain/bspointerhandle.h"
 #include "shared/ai/bgspackagedata.h"
@@ -7,6 +9,9 @@
 #include "shared/ai/ipackagedata.h"
 #include "shared/ai/iprocedure.h"
 #include "shared/ai/iproceduretreeitem.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\ai\\BGSProcedure.h"
 
 class Actor;
 class BGSListForm;
@@ -136,7 +141,7 @@ public:
 
     template <class DataType>
     DataType *GetParam(BGSProcessContext &arContext, unsigned int auiParamIndex) const {
-        return static_cast<DataType *>(Parameters.GetParam(auiParamIndex, arContext.QPackageData()));
+        return BSBetaDyncast<DataType *>(Parameters.GetParam(auiParamIndex, arContext.QPackageData()));
     }
 
     // The value of a parameter, or a default if the package has none.
@@ -169,21 +174,25 @@ protected:
 
 template <class T, const BGSProcedureParamInfo *ParamTypes>
 const IPackageDataTypeCheck &BGSProcedureTyped<T, ParamTypes>::QExpectedParamType(unsigned int iparamIndex) const {
+    BSASSERT(337, iparamIndex < GetNumParamsExpected(), "BGSProcedureTyped<?>::QExpectedParamType() index out of range");
     return *ParamTypes[iparamIndex].pTypeCheck;
 }
 
 template <class T, const BGSProcedureParamInfo *ParamTypes>
 const char *BGSProcedureTyped<T, ParamTypes>::QExpectedParamName(unsigned int iparamIndex) const {
+    BSASSERT(343, iparamIndex < GetNumParamsExpected(), "BGSProcedureTyped<?>::QExpectedParamName() index out of range");
     return ParamTypes[iparamIndex].pParamName;
 }
 
 template <class T, const BGSProcedureParamInfo *ParamTypes>
 const BSFixedString &BGSProcedureTyped<T, ParamTypes>::QExpectedParamTypeName(unsigned int iparamIndex) const {
+    BSASSERT(349, iparamIndex < GetNumParamsExpected(), "BGSProcedureTyped<?>::QExpectedParamTypeName() index out of range");
     return ParamTypes[iparamIndex].pTypeCheck->GetTypeName();
 }
 
 template <class T, const BGSProcedureParamInfo *ParamTypes>
 bool BGSProcedureTyped<T, ParamTypes>::GetParamRequired(unsigned int iparamIndex) const {
+    BSASSERT(355, iparamIndex < GetNumParamsExpected(), "BGSProcedureTyped<?>::GetParamRequired() index out of range");
     return ParamTypes[iparamIndex].bRequired;
 }
 

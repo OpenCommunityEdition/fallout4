@@ -52,7 +52,7 @@ public:
     };
     virtual NiAVObject * GetBoundsObject() const;
     virtual bool Generate(bool, NiPoint3 &, NiPoint3 &) = 0;
-    BSParticleShaderEmitter::EMITTER_TYPE QType() const;
+    BSParticleShaderEmitter::EMITTER_TYPE QType() const { return static_cast<BSParticleShaderEmitter::EMITTER_TYPE>(uiEmitterType); }
     BSParticleShaderProperty * QProperty() const;
     void SetAlpha(float);
     float QAlpha() const;
@@ -135,29 +135,53 @@ private:
 
 class BSParticleShaderCubeEmitter : public BSParticleShaderEmitter {
 public:
-    const NiPoint3 & QOffsetVector() const;
-    void SetOffsetVector(const NiPoint3 & aOffsetVect);
-    const NiPoint3 & QCameraOffsetVector() const;
-    void SetCameraOffsetVector(const NiPoint3 & aOffsetVect);
-    const NiPoint3 & QCompositeOffsetVector() const;
-    void SetCompositeOffsetVector(const NiPoint3 & aOffsetVect);
-    const NiPoint3 & QFrameVelocityVector() const;
-    void SetFrameVelocityVector(const NiPoint3 & aVect);
-    float QRotation() const;
-    void SetRotation(float afRotation);
-    const NiPoint3 & QWindVelocity() const;
-    void SetWindVelocity(const NiPoint3 & aVelocity);
-    const NiPoint3 & QGravityVelocity() const;
-    void SetGravityVelocity(const NiPoint3 & aVelocity);
-    float QRotationVelocity() const;
-    void SetRotationVelocity(float afVelocity);
-    float QDensity() const;
+    const NiPoint3 & QOffsetVector() const { return kOffsetVector; }
+    void SetOffsetVector(const NiPoint3 & aOffsetVect) {
+        kOffsetVector.x = aOffsetVect.x;
+        kOffsetVector.y = aOffsetVect.y;
+        kOffsetVector.z = aOffsetVect.z;
+    }
+    const NiPoint3 & QCameraOffsetVector() const { return kCameraOffsetVector; }
+    void SetCameraOffsetVector(const NiPoint3 & aOffsetVect) {
+        kCameraOffsetVector.x = aOffsetVect.x;
+        kCameraOffsetVector.y = aOffsetVect.y;
+        kCameraOffsetVector.z = aOffsetVect.z;
+    }
+    const NiPoint3 & QCompositeOffsetVector() const { return kCompositeOffsetVector; }
+    void SetCompositeOffsetVector(const NiPoint3 & aOffsetVect) {
+        kCompositeOffsetVector.x = aOffsetVect.x;
+        kCompositeOffsetVector.y = aOffsetVect.y;
+        kCompositeOffsetVector.z = aOffsetVect.z;
+    }
+    const NiPoint3 & QFrameVelocityVector() const { return kFrameVelocityVector; }
+    void SetFrameVelocityVector(const NiPoint3 & aVect) {
+        kFrameVelocityVector.x = aVect.x;
+        kFrameVelocityVector.y = aVect.y;
+        kFrameVelocityVector.z = aVect.z;
+    }
+    float QRotation() const { return fRotation; }
+    void SetRotation(float afRotation) { fRotation = afRotation; }
+    const NiPoint3 & QWindVelocity() const { return kWindVelocity; }
+    void SetWindVelocity(const NiPoint3 & aVelocity) {
+        kWindVelocity.x = aVelocity.x;
+        kWindVelocity.y = aVelocity.y;
+        kWindVelocity.z = aVelocity.z;
+    }
+    const NiPoint3 & QGravityVelocity() const { return kGravityVelocity; }
+    void SetGravityVelocity(const NiPoint3 & aVelocity) {
+        kGravityVelocity.x = aVelocity.x;
+        kGravityVelocity.y = aVelocity.y;
+        kGravityVelocity.z = aVelocity.z;
+    }
+    float QRotationVelocity() const { return fRotationVelocity; }
+    void SetRotationVelocity(float afVelocity) { fRotationVelocity = afVelocity; }
+    float QDensity() const { return fDensity; }
     void SetDensity(float afDensity);
-    const NiPoint3 & QInstanceOffset(unsigned int aiIndex) const;
+    const NiPoint3 & QInstanceOffset(unsigned int aiIndex) const { return pInstanceOffset[aiIndex]; }
     void SetInstanceOffset(unsigned int aiIndex, const NiPoint3 & aOffset);
-    float QEnvCubeSize() const;
+    float QEnvCubeSize() const { return fEnvCubeSize; }
     void SetEnvCubeSize(const float afSize);
-    const DirectX::XMMATRIX & QOcclusionWorldViewProj() const;
+    const DirectX::XMMATRIX & QOcclusionWorldViewProj() const { return kOcclusionWorldViewProj; }
     void SetOcclusionWorldViewProj(const DirectX::XMMATRIX & aOcclusionWorldViewProj);
 protected:
     BSParticleShaderCubeEmitter(BSParticleShaderEmitter::EMITTER_TYPE aeType);
@@ -181,10 +205,10 @@ private:
 
 class BSParticleShaderRainEmitter : public BSParticleShaderCubeEmitter {
 public:
-    BSParticleShaderRainEmitter();
+    BSParticleShaderRainEmitter() : BSParticleShaderCubeEmitter(BSParticleShaderEmitter::EMIT_ENVCUBERAIN) {}
 };
 
 class BSParticleShaderSnowEmitter : public BSParticleShaderCubeEmitter {
 public:
-    BSParticleShaderSnowEmitter();
+    BSParticleShaderSnowEmitter() : BSParticleShaderCubeEmitter(BSParticleShaderEmitter::EMIT_ENVCUBESNOW) {}
 };

@@ -18,7 +18,11 @@ public:
 
 class BSBoxConstructor : public BSShapeConstructor {
 public:
-    BSBoxConstructor(const NiPoint3 &arExtents);
+    BSBoxConstructor(const NiPoint3 &arExtents) {
+        Extents.x = arExtents.x;
+        Extents.y = arExtents.y;
+        Extents.z = arExtents.z;
+    }
     virtual bool CreateTriangleData(BSScrapArray<NiPoint3> &arVertexArray, BSScrapArray<NiColorA> &arColorArray, BSScrapArray<unsigned short> &arIndicesArray);
     virtual bool CreateWireData(BSScrapArray<NiPoint3> &arVertexArray, BSScrapArray<NiColorA> &arColorArray, BSScrapArray<unsigned char> &arBoolArray);
 protected:
@@ -39,7 +43,7 @@ protected:
 
 class BSSphereConstructor : public BSShapeConstructor {
 public:
-    BSSphereConstructor(float afRadius, unsigned int auiIterations);
+    BSSphereConstructor(float afRadius, unsigned int auiIterations) : fRadius(afRadius), uiIterations(auiIterations) {}
     virtual bool CreateTriangleData(BSScrapArray<NiPoint3> &arVertexArray, BSScrapArray<NiColorA> &arColorArray, BSScrapArray<unsigned short> &arIndicesArray);
     void CreateVertexArray(BSScrapArray<NiPoint3> &arVertexArray);
 protected:
@@ -49,7 +53,13 @@ protected:
 
 class BSCylinderConstructor : public BSShapeConstructor {
 public:
-    BSCylinderConstructor(float afTopRadius, float afBottomRadius, float afHeight, bool abTube, unsigned int auiSlices);
+    BSCylinderConstructor(float afTopRadius, float afBottomRadius, float afHeight, bool abTube, unsigned int auiSlices) :
+        fTopRadius(afTopRadius),
+        fBottomRadius(afBottomRadius),
+        fHeight(afHeight),
+        uiSlices(auiSlices),
+        bTube(abTube) {
+    }
     virtual bool CreateTriangleData(BSScrapArray<NiPoint3> &arVertexArray, BSScrapArray<NiColorA> &arColorArray, BSScrapArray<unsigned short> &arIndicesArray);
     virtual bool CreateWireData(BSScrapArray<NiPoint3> &arVertexArray, BSScrapArray<NiColorA> &arColorArray, BSScrapArray<unsigned char> &arBoolArray);
 protected:
@@ -62,7 +72,11 @@ protected:
 
 class BSCapsuleConstructor : public BSShapeConstructor {
 public:
-    BSCapsuleConstructor(float afRadius, float afHeight, unsigned int auiSlices);
+    BSCapsuleConstructor(float afRadius, float afHeight, unsigned int auiSlices) :
+        fRadius(afRadius),
+        fHeight(afHeight),
+        uiSlices(auiSlices) {
+    }
     virtual bool CreateTriangleData(BSScrapArray<NiPoint3> &arVertexArray, BSScrapArray<NiColorA> &arColorArray, BSScrapArray<unsigned short> &arIndicesArray);
     virtual bool CreateWireData(BSScrapArray<NiPoint3> &arVertexArray, BSScrapArray<NiColorA> &arColorArray, BSScrapArray<unsigned char> &arBoolArray);
 protected:
@@ -82,7 +96,7 @@ protected:
 
 class BSCircleConstructor : public BSShapeConstructor {
 public:
-    BSCircleConstructor(float afRadius, unsigned int auiSlices);
+    BSCircleConstructor(float afRadius, unsigned int auiSlices) : fRadius(afRadius), uiSlices(auiSlices) {}
     virtual bool CreateWireData(BSScrapArray<NiPoint3> &arVertexArray, BSScrapArray<NiColorA> &arColorArray, BSScrapArray<unsigned char> &arBoolArray);
 protected:
     float fRadius;
@@ -91,7 +105,11 @@ protected:
 
 class BSRingConstructor : public BSShapeConstructor {
 public:
-    BSRingConstructor(float afInnerRadius, float afOuterRadius, unsigned int auiSlices);
+    BSRingConstructor(float afInnerRadius, float afOuterRadius, unsigned int auiSlices) :
+        fOuterRadius(afOuterRadius),
+        fInnerRadius(afInnerRadius),
+        uiSlices(auiSlices) {
+    }
     virtual bool CreateTriangleData(BSScrapArray<NiPoint3> &arVertexArray, BSScrapArray<NiColorA> &arColorArray, BSScrapArray<unsigned short> &arIndicesArray);
 protected:
     float fOuterRadius;
@@ -111,7 +129,7 @@ protected:
 
 class BSFlatQuadConstructor : public BSShapeConstructor {
 public:
-    BSFlatQuadConstructor(float afLength, float afWidth);
+    BSFlatQuadConstructor(float afLength, float afWidth) : fLength(afLength), fWidth(afWidth) {}
     virtual bool CreateTriangleData(BSScrapArray<NiPoint3> &arVertexArray, BSScrapArray<NiColorA> &arColorArray, BSScrapArray<unsigned short> &arIndicesArray);
 protected:
     float fLength;
@@ -120,8 +138,18 @@ protected:
 
 class BSDiskConstructor : public BSShapeConstructor {
 public:
-    BSDiskConstructor(float afRadius, float afStartAngle, float afEndAngle, unsigned int auiSlices);
-    BSDiskConstructor(float afRadius, unsigned int auiSlices);
+    BSDiskConstructor(float afRadius, float afStartAngle, float afEndAngle, unsigned int auiSlices) :
+        fRadius(afRadius),
+        fStartAngle(afStartAngle),
+        fEndAngle(afEndAngle),
+        uiSlices(auiSlices) {
+    }
+    BSDiskConstructor(float afRadius, unsigned int auiSlices) :
+        fRadius(afRadius),
+        fStartAngle(0.0f),
+        fEndAngle(DEG_360),
+        uiSlices(auiSlices) {
+    }
     virtual bool CreateTriangleData(BSScrapArray<NiPoint3> &arVertexArray, BSScrapArray<NiColorA> &arColorArray, BSScrapArray<unsigned short> &arIndicesArray);
 protected:
     float fRadius;
@@ -143,7 +171,7 @@ protected:
 
 class BSRoundedConeSupportFunctor {
 public:
-    BSRoundedConeSupportFunctor(float afHeight, float afAngle);
+    BSRoundedConeSupportFunctor(float afHeight, float afAngle) : fHeight(afHeight), fAngle(afAngle) {}
     void operator()(NiPoint3 &arVertex) const;
 protected:
     float fHeight;

@@ -49,9 +49,9 @@ public:
     CombatInventoryItem * GetItem(unsigned short ausSlots) const;
     CombatInventoryItem::TYPE GetItemType(unsigned short ausSlots) const;
     const NiPointer<CombatInventoryItem> & QItem(unsigned int) const;
-    bool CheckSlot(const CombatInventoryItemSlot & arSlot) const;
+    bool CheckSlot(const CombatInventoryItemSlot & arSlot) const { return (arSlot.QUsedSlots() & usUsedSlots) == 0; }
     void Clear();
-    unsigned int QItemCount() const;
+    unsigned int QItemCount() const { return ItemArray.QSize(); }
     float CalculateScore(unsigned short ausSlots, CombatInventoryItem::CATEGORY aeCategory);
     float QEquipmentScore() const { return fEquipmentScore; }
     float QEquipmentMaxRange() const { return fEquipmentMaxRange; }
@@ -72,7 +72,7 @@ protected:
 class CombatEquippedItem {
 public:
     CombatEquippedItem(CombatInventoryItem * apItem);
-    CombatEquippedItem();
+    CombatEquippedItem() { spItem = 0; }
     const NiPointer<CombatInventoryItem> & QItem() const { return spItem; }
     float QEquipTime() const;
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
@@ -112,7 +112,7 @@ public:
     CombatController * QCombatController() const { return pCombatController; }
     const CombatEquipment & QCurrentEquipment() const { return CurrentEquipment; }
     float QMaxRange() const { return fMaxRange; }
-    float QRawMaxRange() const;
+    float QRawMaxRange() const { return fMaxRange - fActorExtents; }
     float QOptimalMinRange() const { return fOptimalMinRange; }
     float QOptimalMaxRange() const { return fOptimalMaxRange; }
     float QAdjustedMaxRange() const;
@@ -132,10 +132,14 @@ public:
 protected:
     bool CheckMinimumRange(const CombatInventoryItem * afRange) const;
 public:
-    bool CheckMinimumRange(float afRange) const;
-    bool CheckMinimumOffensiveRange() const;
+    bool CheckMinimumRange(float afRange) const { return afRange + fActorExtents > fMinimumRange + 0.0001f; }
+    bool CheckMinimumOffensiveRange() const { return fMaximumOptimalOffensiveRange + fActorExtents > fMinimumRange + 0.0001f; }
     const BGSEquipSlot * GetEquipSlot(unsigned int auiIndex) const;
-    unsigned int GetEquipSlotCount() const;
+    unsigned int GetEquipSlotCount() const {
+        if (pEquipSlotArray)
+            return pEquipSlotArray->QSize();
+        return 1;
+    }
     unsigned int QItemCount(CombatInventoryItem::CATEGORY) const;
     CombatInventoryItem * GetItem(const BGSObjectInstance & arItem) const;
     CombatInventoryItem * GetItem(CombatInventoryItem::CATEGORY aeCategory, unsigned int auiIndex) const;

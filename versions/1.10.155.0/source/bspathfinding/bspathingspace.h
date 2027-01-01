@@ -11,7 +11,7 @@ public:
     virtual unsigned int GetType() const = 0;
     virtual bool IsEqual(const BSTSmartPointer<BSPathingSpace, BSTSmartPointerIntrusiveRefCount> &) const = 0;
     virtual bool GetFlightMaximumHeightAtPosition(const NiPoint3 &, float, float &) const = 0;
-    virtual ~BSPathingSpace();
+    virtual ~BSPathingSpace() {}
 protected:
-    BSPathingSpace();
+    BSPathingSpace() {}
 };

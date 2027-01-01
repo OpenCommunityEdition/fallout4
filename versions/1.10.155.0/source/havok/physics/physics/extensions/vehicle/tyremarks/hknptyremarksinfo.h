@@ -17,7 +17,7 @@ struct hknpTyremarkPoint;
 struct hknpTyremarkPoint {
     static const hkClass &staticClass();
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpTyremarkPoint);
-    hknpTyremarkPoint(hkFinishLoadedObjectFlag);
+    hknpTyremarkPoint(hkFinishLoadedObjectFlag) {}
     hknpTyremarkPoint();
     float getTyremarkStrength() const;
     static const hkInternalClassMember Members[];

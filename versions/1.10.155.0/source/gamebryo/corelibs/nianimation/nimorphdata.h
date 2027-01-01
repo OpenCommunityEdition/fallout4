@@ -15,7 +15,7 @@ public:
     public:
         MorphTarget();
         ~MorphTarget();
-        NiPoint3 *GetTargetVerts() const;
+        NiPoint3 *GetTargetVerts() const { return m_aTargetVerts; }
         NiPoint3 GetTargetVert(unsigned int uiIndex) const;
         void ReplaceTargetVerts(NiPoint3 *aTargetVerts);
         void SetName(const BSFixedString &kName);

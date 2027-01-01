@@ -33,7 +33,7 @@ public:
     void SetAge(float afAge) { fAge = afAge; }
     float QAge() const { return fAge; }
     void UpdateAge();
-    void SetTarget(NiAVObject *apTarget);
+    void SetTarget(NiAVObject *apTarget) { spTarget = apTarget; }
     NiAVObject *QTarget() const;
     void SetPermanent(bool abValue) {
         if (abValue)

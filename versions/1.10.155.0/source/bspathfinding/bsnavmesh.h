@@ -2,8 +2,11 @@
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstset.h"
+#include "bspathfinding/bsfastnavmeshhandles.h"
 #include "bspathfinding/bsnavmeshdef.h"
 #include "bspathfinding/bsnavmeshgrid.h"
+#include "bspathfinding/bsnavmeshtriangle.h"
+#include "bspathfinding/bsnavmeshvertex.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 
@@ -70,12 +73,12 @@ protected:
 public:
     const BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> & QParentCell() const;
     BSNavmeshInfo * QNavmeshInfo() const;
-    void ClearNavmeshInfo();
+    void ClearNavmeshInfo() { pNavmeshInfo = 0; }
     void DoClearNavMesh();
-    unsigned int GetVertexCount() const;
-    unsigned int GetTriangleCount() const;
-    unsigned int GetExtraEdgeInfoCount() const;
-    unsigned int GetDoorPortalCount() const;
+    unsigned int GetVertexCount() const { return Vertices.QSize(); }
+    unsigned int GetTriangleCount() const { return Triangles.QSize(); }
+    unsigned int GetExtraEdgeInfoCount() const { return ExtraEdgeInfo.QSize(); }
+    unsigned int GetDoorPortalCount() const { return DoorPortals.QSize(); }
     const BSNavmeshVertex * GetVertex(unsigned short asVertexIndex) const;
     BSNavmeshVertex * GetVertex(unsigned short asVertexIndex);
     static BSNavmeshTriangle * GetTriangle(const BSNavmeshTriHandle & ahTriangle);
@@ -116,8 +119,11 @@ public:
     unsigned short QCoverEdgeCount() const;
     const BSNavmeshCoverEdge & QCoverEdge(unsigned short ausCoverEdgeIndex) const;
     bool IsCoverEdgeDynamic(unsigned short ausCoverEdgeIndex) const;
-    static unsigned short GetEdgeKey(unsigned short ausTriIndex, int aiEdgeIndex);
-    static void GetEdgeKeyData(unsigned short ausEdgeKey, unsigned short & arusTriIndex, int & ariEdgeIndex);
+    static unsigned short GetEdgeKey(unsigned short ausTriIndex, int aiEdgeIndex) { return ausTriIndex << 2 | aiEdgeIndex; }
+    static void GetEdgeKeyData(unsigned short ausEdgeKey, unsigned short & arusTriIndex, int & ariEdgeIndex) {
+        arusTriIndex = ausEdgeKey >> 2;
+        ariEdgeIndex = ausEdgeKey & 2;
+    }
     bool GetEdgeVertices(unsigned short ausTriIndex, int aiEdgeIndex, NiPoint3 * arOutEdgeVert1, NiPoint3 * arOutEdgeVert2);
     BSNavmeshEdgeVertices GetEdgeVertices(unsigned short ausTriIndex, int aiEdgeIndex);
     bool GetEdgeVertices(unsigned short ausTriIndex, int aiEdgeIndex, unsigned short & arOutEdgeVert1, unsigned short & arOutEdgeVert2) const;
@@ -220,9 +226,9 @@ public:
     const BSTArray<unsigned short, BSTArrayHeapAllocator> * GetTrianglesForGridCell(unsigned int aiGridCellIndex) const;
     unsigned int GetGridIndex(const NiPoint3 & arLoc) const;
     unsigned int GetGridIndicesForTriangle(unsigned short ausTriangleIndex, BSScrapArray<unsigned int> & arGridCells) const;
-    const BSTArray<BSNavmeshVertex, BSTArrayHeapAllocator> & GetVertexArray() const;
+    const BSTArray<BSNavmeshVertex, BSTArrayHeapAllocator> & GetVertexArray() const { return Vertices; }
     const BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator> & GetTriangleArray() const;
-    const BSTArray<BSNavmeshEdgeExtraInfo, BSTArrayHeapAllocator> & GetEdgeExtraInfoArray() const;
+    const BSTArray<BSNavmeshEdgeExtraInfo, BSTArrayHeapAllocator> & GetEdgeExtraInfoArray() const { return ExtraEdgeInfo; }
     void SetEdgeExtraInfoArray(BSTArray<BSNavmeshEdgeExtraInfo, BSTArrayHeapAllocator> &);
     const BSTArray<BSNavmeshTriangleDoorPortal, BSTArrayHeapAllocator> & GetDoorPortalArray() const;
     void DeleteOrphanVertices();
@@ -231,7 +237,7 @@ public:
     void CoaleseWaypoints();
     void RemoveDisabledWaypoints();
     void ClipByPlane(const NiPoint3 & arPlaneNormal, const float afPlaneDistance, const float afVertWeldDistance);
-    BSTArray<BSNavmeshWaypoint, BSTArrayHeapAllocator> & QWaypoints();
+    BSTArray<BSNavmeshWaypoint, BSTArrayHeapAllocator> & QWaypoints() { return WaypointsA; }
     const BSTHashMap<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator> *, BSTDefaultScatterTable> & QPrecuts() const;
     void AddPrecut(const unsigned int aPrecutID, const unsigned short aTriangleIndex);
     void RemovePrecutsForTriangle(const unsigned short aTriangleIndex);
@@ -273,3 +279,5 @@ protected:
     BSNavmeshInfo * pNavmeshInfo;  // 0x1e8
     BSTArray<BSNavmeshWaypoint, BSTArrayHeapAllocator> WaypointsA;  // 0x1f0
 };
+
+#include "bspathfinding/bsnavmesh.inl"

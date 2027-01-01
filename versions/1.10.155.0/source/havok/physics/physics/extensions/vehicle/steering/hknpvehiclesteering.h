@@ -22,7 +22,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hknpVehicleSteering);
     static const hkClass &staticClass();
 protected:
-    hknpVehicleSteering();
+    hknpVehicleSteering() {}
 public:
     hknpVehicleSteering(hkFinishLoadedObjectFlag);
     static const hkInternalClassMember Members[];

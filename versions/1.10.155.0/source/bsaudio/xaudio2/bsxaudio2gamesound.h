@@ -40,14 +40,14 @@ public:
     unsigned int GetCurrentPlaybackSamples() const;
     virtual unsigned int GetCurrentPlaybackPosition() const;
     virtual BSEventNotifyControl ProcessEvent(const BSXAudio2StreamEvent &, BSTEventSource<BSXAudio2StreamEvent> *);
-    static void SetAudioImplementation(BSXAudio2Audio * apAudioImplementation);
-    static void SetXAudioListener(X3DAUDIO_LISTENER * apXAudioListener);
+    static void SetAudioImplementation(BSXAudio2Audio * apAudioImplementation) { pAudioImplementation = apAudioImplementation; }
+    static void SetXAudioListener(X3DAUDIO_LISTENER * apXAudioListener) { pXAudioListener = apXAudioListener; }
     static void SetupDefaultOutputMatrices();
     static void ClearDefaultOutputMatrices();
 private:
     void InitialSubmit();
     void SubmitStreamPacket(BSXAudio2DataSrc::StreamPacket & arPacket);
-    bool QSeeking() const;
+    bool QSeeking() const { return iSeekSampleOffset != -1; }
     bool QStreamDriver() const;
     virtual void PlayImpl();
     virtual void PauseImpl();

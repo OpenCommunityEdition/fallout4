@@ -27,7 +27,15 @@ struct SCRIPT_WORD {
 };
 
 struct SCRIPT_LINE {
-    SCRIPT_LINE();
+    SCRIPT_LINE() :
+        uiLineNumber(0),
+        uiSize(0),
+        uiOffset(0),
+        uiOutputSize(0),
+        eScriptError(ERROR_SCRIPT_NOERROR) {
+        memset(&pLine, 0, 512);
+        memset(&pOutput, 0, 512);
+    }
     unsigned int uiLineNumber;
     char pLine[512];
     unsigned int uiSize;

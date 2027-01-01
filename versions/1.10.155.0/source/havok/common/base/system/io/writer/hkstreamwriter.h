@@ -20,5 +20,5 @@ public:
     virtual int tell() const;
     virtual hkBool isBuffered() const;
     HK_DECLARE_CLASS_ALLOCATOR(hkStreamWriter);
-    hkStreamWriter();
+    hkStreamWriter() {}
 };

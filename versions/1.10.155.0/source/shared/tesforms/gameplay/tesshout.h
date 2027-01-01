@@ -42,12 +42,16 @@ public:
     SpellItem *GetSpell(TESShout::VariationID apWord) const;
     SpellItem *GetSpell(TESWordOfPower *apWord) const;
     bool UsesWord(TESWordOfPower *) const;
-    SpellItem *QSpell(TESShout::VariationID aeVariant) const;
+    SpellItem *QSpell(TESShout::VariationID aeVariant) const { return pVariationsA[aeVariant].pSpell; }
     TESWordOfPower *QWord(TESShout::VariationID) const;
-    SpellItem *GetHighestVariationSpell() const;
+    SpellItem *GetHighestVariationSpell() const { return pVariationsA[GetHighestVariation()].pSpell; }
     bool HasSpell(SpellItem *apSpell) const;
-    float GetRecoveryTime(TESShout::VariationID aeVariant) const;
-    float QRecoveryTime(TESShout::VariationID aeVariant) const;
+    float GetRecoveryTime(TESShout::VariationID aeVariant) const {
+        if (static_cast<unsigned int>(aeVariant) <= 3)
+            return pVariationsA[aeVariant].fRecoveryTime;
+        return 0.0f;
+    }
+    float QRecoveryTime(TESShout::VariationID aeVariant) const { return pVariationsA[aeVariant].fRecoveryTime; }
     virtual BGSEquipSlot *GetEquipSlot(const TBO_InstanceData *) const;
     virtual void SetEquipSlot(BGSEquipSlot *);
     void Preload();

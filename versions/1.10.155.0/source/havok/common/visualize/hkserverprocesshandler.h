@@ -30,7 +30,7 @@ public:
     virtual void step(float);
     virtual int getProcessTag() { return m_tag; }
     hkResult registerAllAvailableProcesss();
-    const hkArray<hkProcess *, hkContainerHeapAllocator> &getProcessList() const;
+    const hkArray<hkProcess *, hkContainerHeapAllocator> &getProcessList() const { return m_processList; }
 protected:
     int findProcessByTag(int);
     static int m_tag;

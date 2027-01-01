@@ -18,8 +18,8 @@ public:
     virtual bool GetWantSprinting() const = 0;
     virtual void SetCrippled(bool) = 0;
     virtual bool CanSprint() const = 0;
-    IMovementSetSprinting();
-    virtual ~IMovementSetSprinting();
+    IMovementSetSprinting() {}
+    virtual ~IMovementSetSprinting() {}
     static const BSFixedString & QClassType();
 };
 

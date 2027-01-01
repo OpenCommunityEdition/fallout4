@@ -60,7 +60,7 @@ public:
     void removeAllBindings();
     void removeBindingsByType(hkbVariableBindingSet::Binding::BindingType);
     int numBindings() { return m_bindings.getSize(); }
-    const hkbVariableBindingSet::Binding & getBinding(int index);
+    const hkbVariableBindingSet::Binding & getBinding(int index) { return m_bindings.begin()[index]; }
     const hkbVariableBindingSet::Binding * findBindingByMemberPath(const char *) const;
     int getIndexOfBindingToEnable() { return m_indexOfBindingToEnable; }
     unsigned int hasOutputBinding();

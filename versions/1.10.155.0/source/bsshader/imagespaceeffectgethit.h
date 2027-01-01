@@ -27,7 +27,7 @@ public:
     virtual void BorrowTextures(ImageSpaceEffectParam *);
     virtual void ReturnTextures();
     virtual bool IsActive() const;
-    static void SetEnabled(bool abEnabled);
+    static void SetEnabled(bool abEnabled) { bDisable = !abEnabled; }
     virtual bool UpdateParams(ImageSpaceEffectParam *);
     static const float DAMPING_CONST;
     static const float BLUR_DAMPING_CONSTANT;

@@ -10,9 +10,9 @@ struct hkInternalClassMember;
 
 class hkbStateListener : public hkReferencedObject {
 public:
-    virtual void onEnterImplementation(const hkbContext &, hkbStateMachine &);
-    virtual void onUpdateImplementation(const hkbContext &, float, hkbStateMachine &);
-    virtual void onExitImplementation(const hkbContext &, hkbStateMachine &);
+    virtual void onEnterImplementation(const hkbContext &, hkbStateMachine &) {}
+    virtual void onUpdateImplementation(const hkbContext &, float, hkbStateMachine &) {}
+    virtual void onExitImplementation(const hkbContext &, hkbStateMachine &) {}
     virtual hkbStateListener * clone();
     HK_DECLARE_CLASS_ALLOCATOR(hkbStateListener);
     static const hkClass & staticClass();

@@ -99,7 +99,7 @@ private:
 
 class ArrayFunc {
 public:
-    virtual ~ArrayFunc();
+    virtual ~ArrayFunc() {}
     virtual void operator()(unsigned long, const Scaleform::GFx::AS3::Value &) = 0;
 };
 
@@ -126,14 +126,17 @@ public:
     void RemoveMultipleAt(unsigned __int64, unsigned __int64, Scaleform::GFx::AS3::Impl::SparseArray::OP);
     void CutMultipleAt(unsigned __int64, unsigned __int64, Scaleform::GFx::AS3::Impl::SparseArray *);
     const Scaleform::GFx::AS3::Value & At(unsigned __int64) const;
-    const Scaleform::GFx::AS3::Value & Top() const;
+    const Scaleform::GFx::AS3::Value & Top() const { return At(Length - 1); }
     void Set(unsigned __int64, const Scaleform::GFx::AS3::Value &);
     void RemoveAt(unsigned __int64 value) { RemoveMultipleAt(value, 1, opRemove); }
-    void Pop();
+    void Pop() {
+        if (Length != 0)
+            RemoveMultipleAt(Length - 1, 1, opCut);
+    }
     void Reverse();
     void ShiftLeft();
     unsigned __int64 GetSize() const { return Length; }
-    bool IsSparse() const;
+    bool IsSparse() const { return Length > ValueA.GetSize(); }
     Scaleform::GFx::AS3::AbsoluteIndex GetNextArrayIndex(Scaleform::GFx::AS3::AbsoluteIndex) const;
     const Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & GetContiguousPart() const { return ValueA; }
     void ForEach(Scaleform::GFx::AS3::Impl::ArrayFunc &) const;
@@ -248,16 +251,21 @@ public:
     void RemoveMultipleAt(unsigned __int64, unsigned __int64);
     void CutMultipleAt(unsigned __int64, unsigned __int64, Scaleform::GFx::AS3::Instances::fl::Array *);
     const Scaleform::GFx::AS3::Value & At(unsigned __int64 value) const { return SA.At(value); }
-    const Scaleform::GFx::AS3::Value & Top() const;
+    const Scaleform::GFx::AS3::Value & Top() const { return SA.At(SA.GetSize() - 1); }
     void Set(unsigned __int64 value, const Scaleform::GFx::AS3::Value & value1) { SA.Set(value, value1); }
     void RemoveAt(unsigned __int64 value) { SA.RemoveMultipleAt(value, 1, Scaleform::GFx::AS3::Impl::SparseArray::opRemove); }
-    void Pop();
+    void Pop() {
+        if (SA.GetSize() != 0)
+            SA.RemoveMultipleAt(SA.GetSize() - 1, 1, Scaleform::GFx::AS3::Impl::SparseArray::opCut);
+    }
     void Reverse() { SA.Reverse(); }
     void ShiftLeft();
     bool IsSparse() const;
-    unsigned __int64 GetSize() const;
+    unsigned __int64 GetSize() const { return SA.GetSize(); }
     Scaleform::GFx::AS3::AbsoluteIndex GetNextArrayIndex(Scaleform::GFx::AS3::AbsoluteIndex) const;
-    const Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & GetContiguousPart() const;
+    const Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & GetContiguousPart() const {
+        return SA.GetContiguousPart();
+    }
 protected:
     virtual void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;
     virtual void AS3Constructor(unsigned int, const Scaleform::GFx::AS3::Value *);
@@ -274,7 +282,11 @@ public:
     virtual void GetDynamicProperty(Scaleform::GFx::AS3::AbsoluteIndex, Scaleform::GFx::AS3::Value &);
     virtual Scaleform::GFx::AS3::CheckResult DeleteProperty(const Scaleform::GFx::AS3::Multiname &);
     virtual bool HasProperty(const Scaleform::GFx::AS3::Multiname &, bool);
-    unsigned long lengthGet();
+    unsigned long lengthGet() {
+        unsigned long ulValue;
+        lengthGet(ulValue);
+        return ulValue;
+    }
     void lengthGet(unsigned long &);
     void lengthSet(unsigned long);
     void lengthSet(const Scaleform::GFx::AS3::Value &, unsigned long);

@@ -47,7 +47,7 @@ public:
     void LoadVolumeFromSettings(float aSettingValue);
     void SetMinFrequencyMult(float afMultiplier);
     float QRawCategoryVolume() const { return fVolumeMult; }
-    void SetStaticMultiplier(float afNewMult);
+    void SetStaticMultiplier(float afNewMult) { usStaticMult = static_cast<__int64>(afNewMult * 65535.0f); }
     void SetDefaultMenuValue(float);
     float QStaticMultiplier() const;
     float QDefaultMenuValue() const;

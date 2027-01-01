@@ -9,7 +9,7 @@ class hkThreadLocalBlockStreamAllocator {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkThreadLocalBlockStreamAllocator);
     hkThreadLocalBlockStreamAllocator(hkBlockStreamAllocator *, int);
-    ~hkThreadLocalBlockStreamAllocator();
+    ~hkThreadLocalBlockStreamAllocator() { clear(); }
     hkBlockStreamBase::Block *blockAlloc();
     void blockFree(hkBlockStreamBase::Block *);
     void blockFreeBatch(hkBlockStreamBase::Block **, int);

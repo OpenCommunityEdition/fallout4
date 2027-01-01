@@ -51,7 +51,7 @@ template <int T, int U> class BSUntypedPointerHandle;
 namespace SpellAttack {
 
 struct Event {
-    Event(MagicItem * apSpell);
+    Event(MagicItem * apSpell) : pAttackItem(apSpell) {}
     MagicItem * pAttackItem;  // 0x0
 };
 
@@ -80,7 +80,7 @@ private:
     PlayerInputHandler(const PlayerInputHandler & arData);
 public:
     PlayerInputHandler(PlayerControlsData & arData);
-    virtual ~PlayerInputHandler();
+    virtual ~PlayerInputHandler() {}
     void SetInQuickContainer(bool aInQuickContainer) { InQuickContainer = aInQuickContainer; }
     bool QInQuickContainer() const { return InQuickContainer; }
 private:
@@ -123,7 +123,7 @@ public:
     virtual BSEventNotifyControl ProcessEvent(const TESFurnitureEvent &, BSTEventSource<TESFurnitureEvent> *);
     virtual BSEventNotifyControl ProcessEvent(const MenuModeChangeEvent &, BSTEventSource<MenuModeChangeEvent> *);
     virtual BSEventNotifyControl ProcessEvent(const MenuOpenCloseEvent &, BSTEventSource<MenuOpenCloseEvent> *);
-    const NiPoint2 & QMoveInputVec() const;
+    const NiPoint2 & QMoveInputVec() const { return Data.MoveInputVec; }
     const NiPoint2 & QLookInputVec() const { return Data.LookInputVec; }
     const NiPoint2 & QLookInputVecNormalized() const { return Data.LookInputVecNormalized; }
     bool QTogglePOV() const { return Data.bTogglePOV; }
@@ -139,7 +139,7 @@ public:
     bool DoAction(DEFAULT_OBJECT aeAction, ActionInput::ACTIONPRIORITY aePriority);
     void SetupHeldStatesForForceRelease();
     void ForceReleaseHeldStateHandlers();
-    void ClearMovement();
+    void ClearMovement() { Data.MoveInputVec = NiPoint2::ZERO; }
     void ClearAutoMove() { Data.bAutoMove = false; }
     void ClearTogglePOV();
     void SetCameraAutoRotation(float aDirectionX, float aDirectionY);

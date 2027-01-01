@@ -15,7 +15,7 @@ public:
         float ActorRadius;  // 0x24
         float MovementSpeed;  // 0x28
     };
-    virtual ~IMovementAvoidanceManager();
+    virtual ~IMovementAvoidanceManager() {}
     virtual unsigned int GetNClosestActorsWithinRangeOfPoint(const NiPoint3 &, float, IMovementAvoidanceManager::AvoidanceData *, unsigned int) const = 0;
     virtual void GetAvoidancePriority(const unsigned int, MovementAvoidancePriority &) const = 0;
     virtual void GetAvoidancePriority(const unsigned int, const float, const float, MovementAvoidancePriority &) const = 0;

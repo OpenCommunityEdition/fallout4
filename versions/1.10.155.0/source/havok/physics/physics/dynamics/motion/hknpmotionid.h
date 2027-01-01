@@ -13,10 +13,12 @@ struct hknpMotionId : public hkHandle<unsigned int, 2147483647, hknpMotionIdBase
         PRESET_STATIC = 0,
         NUM_PRESETS,
     };
-    hknpMotionId(const hkHandle<unsigned int, 2147483647, hknpMotionIdBaseDiscriminant> &i);
-    hknpMotionId(Preset i);
-    hknpMotionId(int i);
-    hknpMotionId();
-    bool operator==(hknpMotionId) const;
-    bool operator!=(hknpMotionId) const;
+    hknpMotionId(const hkHandle<unsigned int, 2147483647, hknpMotionIdBaseDiscriminant> &i) : hkHandle<unsigned int, 2147483647, hknpMotionIdBaseDiscriminant>(i) {
+
+    }
+    hknpMotionId(Preset i) : hkHandle<unsigned int, 2147483647, hknpMotionIdBaseDiscriminant>(i) {}
+    hknpMotionId(int i) : hkHandle<unsigned int, 2147483647, hknpMotionIdBaseDiscriminant>(i) {}
+    hknpMotionId() {}
+    bool operator==(hknpMotionId other) const { return m_value == other.m_value; }
+    bool operator!=(hknpMotionId other) const { return m_value != other.m_value; }
 };

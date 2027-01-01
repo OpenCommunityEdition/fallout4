@@ -34,10 +34,10 @@ public:
     public:
         BSCompanionMessage(const unsigned char * apData, unsigned __int64 aLenght, BSCompanionConnection::MESSAGE_TYPE aType, bool aDeleteOnConsume);
         BSCompanionMessage();
-        const unsigned char * QData() const;
-        unsigned __int64 QLength() const;
-        BSCompanionConnection::MESSAGE_TYPE QType() const;
-        bool QDeleteOnConsume() const;
+        const unsigned char * QData() const { return pData; }
+        unsigned __int64 QLength() const { return Length; }
+        BSCompanionConnection::MESSAGE_TYPE QType() const { return Type; }
+        bool QDeleteOnConsume() const { return DeleteOnConsume; }
     private:
         const unsigned char * pData;  // 0x0
         unsigned __int64 Length;  // 0x8

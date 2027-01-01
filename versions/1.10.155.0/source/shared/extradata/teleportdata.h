@@ -24,7 +24,7 @@ public:
     };
     DoorTeleportData();
     ~DoorTeleportData();
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QLinkedDoor() const;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QLinkedDoor() const { return hLinkedDoor; }
     void GetLinkedDoorPtr(NiPointer<TESObjectREFR> &arDoor) const;
     const NiPoint3 &GetTeleportPosition();
     const NiPoint3 &GetTeleportRotation();

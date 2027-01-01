@@ -72,7 +72,8 @@ public:
 
     // The target of the function is the object itself.
     template <class T>
-    void AddFunction(T &arOwner, void (T::*pMemberFunc)(const Scaleform::GFx::FunctionHandler::Params &), const BSFixedStringCS &arFuncName) {
+    void AddFunction(T &arOwner, void (T::*pMemberFunc)(const Scaleform::GFx::FunctionHandler::Params &),
+                     const BSFixedStringCS &arFuncName) {
         pFunctionsA.Add(new BSTFunction<T>(arOwner, pMemberFunc, arFuncName, arOwner.AsGFxValue()));
     }
 

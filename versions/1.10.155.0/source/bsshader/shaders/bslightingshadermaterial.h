@@ -20,7 +20,7 @@ namespace BSTextureDB { struct DBTraits; }
 
 class BSLightingShaderMaterialBase : public BSShaderMaterial {
 public:
-    virtual const BSLightingShaderMaterialEnvmap * IsLightingShaderMaterialEnvmap() const;
+    virtual const BSLightingShaderMaterialEnvmap * IsLightingShaderMaterialEnvmap() const { return 0; }
     virtual void ClearTextures();
     virtual unsigned int GetTextures(NiTexture ** apTextures, unsigned int auiArraySize) const;
     virtual void SaveBinary(NiStream & kStream);
@@ -42,12 +42,12 @@ public:
     virtual unsigned int GetFeature() const;
     virtual unsigned int GetType() const;
     static BSLightingShaderMaterialBase * CreateOnScrapHeap(unsigned int auiFeature);
-    NiTexture * QDiffuseTexture() const;
-    NiTexture * QNormalTexture() const;
-    NiTexture * QRimLightingTexture() const;
-    NiTexture * QSoftLightingTexture() const;
-    NiTexture * QSmoothnessSpecMaskTexture() const;
-    NiTexture * QLookupTexture() const;
+    NiTexture * QDiffuseTexture() const { return spDiffuseTexture; }
+    NiTexture * QNormalTexture() const { return spNormalTexture; }
+    NiTexture * QRimLightingTexture() const { return spRimSoftLightingTexture; }
+    NiTexture * QSoftLightingTexture() const { return spRimSoftLightingTexture; }
+    NiTexture * QSmoothnessSpecMaskTexture() const { return spSmoothnessSpecMaskTexture; }
+    NiTexture * QLookupTexture() const { return spLookupTexture; }
 protected:
     void LoadBaseTextures(const BSTextureSet * apTextureSet, BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits> > * apInHandles);
     void LoadBaseTextures(const BSTextureSet * apTextureSet);
@@ -103,9 +103,9 @@ public:
     virtual unsigned int GetFeature() const;
     virtual void SaveBinary(NiStream & kStream);
     virtual void LoadBinary(NiStream & kStream);
-    virtual const BSLightingShaderMaterialEnvmap * IsLightingShaderMaterialEnvmap() const;
-    NiTexture * QEnvTexture() const;
-    NiTexture * QEnvMaskTexture() const;
+    virtual const BSLightingShaderMaterialEnvmap * IsLightingShaderMaterialEnvmap() const { return this; }
+    NiTexture * QEnvTexture() const { return spEnvTexture; }
+    NiTexture * QEnvMaskTexture() const { return spEnvMaskTexture; }
 private:
     virtual void OnPrefetchTextures(BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits> > * apOutHandles, const BSTextureSet * apTextureSet) const;
     virtual void OnLoadTextureSet(const BSTextureSet * apTextureSet, BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits> > * apInHandles);
@@ -131,8 +131,8 @@ public:
     virtual unsigned int GetFeature() const;
     virtual void SaveBinary(NiStream & kStream);
     virtual void LoadBinary(NiStream & kStream);
-    NiTexture * QEnvTexture() const;
-    NiTexture * QEnvMaskTexture() const;
+    NiTexture * QEnvTexture() const { return spEnvTexture; }
+    NiTexture * QEnvMaskTexture() const { return spEnvMaskTexture; }
 private:
     virtual void OnPrefetchTextures(BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits> > * apOutHandles, const BSTextureSet * apTextureSet) const;
     virtual void OnLoadTextureSet(const BSTextureSet * apTextureSet, BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits> > * apInHandles);
@@ -154,7 +154,7 @@ public:
     virtual void ClearTextures();
     virtual unsigned int GetTextures(NiTexture ** apTextures, unsigned int auiArraySize) const;
     virtual unsigned int GetFeature() const;
-    NiTexture * QGlowTexture() const;
+    NiTexture * QGlowTexture() const { return spGlowTexture; }
 private:
     virtual void OnLoadTextureSet(const BSTextureSet * apTextureSet, BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits> > * apInHandles);
     virtual void OnLoadTextureSet(const BSTextureSet * apTextureSet);
@@ -172,7 +172,7 @@ public:
     virtual void ClearTextures();
     virtual unsigned int GetTextures(NiTexture ** apTextures, unsigned int auiArraySize) const;
     virtual unsigned int GetFeature() const;
-    NiTexture * QHeightTexture() const;
+    NiTexture * QHeightTexture() const { return spHeightTexture; }
 private:
     virtual void OnPrefetchTextures(BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits> > * apOutHandles, const BSTextureSet * apTextureSet) const;
     virtual void OnLoadTextureSet(const BSTextureSet * apTextureSet, BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits> > * apInHandles);
@@ -193,7 +193,7 @@ public:
     virtual unsigned int GetFeature() const;
     virtual void SaveBinary(NiStream & kStream);
     virtual void LoadBinary(NiStream & kStream);
-    NiTexture * QHeightTexture() const;
+    NiTexture * QHeightTexture() const { return spHeightTexture; }
 private:
     virtual void OnPrefetchTextures(BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits> > * apOutHandles, const BSTextureSet * apTextureSet) const;
     virtual void OnLoadTextureSet(const BSTextureSet * apTextureSet, BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits> > * apInHandles);
@@ -216,7 +216,7 @@ public:
     virtual unsigned int GetFeature() const;
     virtual void SaveBinary(NiStream & kStream);
     virtual void LoadBinary(NiStream & kStream);
-    NiTexture * QDisplacementTexture() const;
+    NiTexture * QDisplacementTexture() const { return spDisplacementTexture; }
 private:
     virtual void OnPrefetchTextures(BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits> > * apOutHandles, const BSTextureSet * apTextureSet) const;
     virtual void OnLoadTextureSet(const BSTextureSet * apTextureSet, BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits> > * apInHandles);
@@ -235,7 +235,7 @@ public:
     virtual void ClearTextures();
     virtual unsigned int GetTextures(NiTexture ** apTextures, unsigned int auiArraySize) const;
     virtual unsigned int GetFeature() const;
-    NiTexture * QWrinkleTexture() const;
+    NiTexture * QWrinkleTexture() const { return spWrinklesTexture; }
 private:
     virtual void OnPrefetchTextures(BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits> > * apOutHandles, const BSTextureSet * apTextureSet) const;
     virtual void OnLoadTextureSet(const BSTextureSet * apTextureSet, BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits> > * apInHandles);
@@ -279,12 +279,12 @@ public:
     virtual unsigned int GetTextures(NiTexture ** apTextures, unsigned int auiArraySize) const;
     virtual unsigned int GetFeature() const;
     static void InitINISettings();
-    NiTexture * QLandscapeDiffuseTexture(unsigned int uiIndex) const;
-    NiTexture * QLandscapeNormalTexture(unsigned int uiIndex) const;
-    NiTexture * QLandscapeSmoothSpecTexture(unsigned int uiIndex) const;
-    NiTexture * QLandscapeLODBlendTexture() const;
-    NiTexture * QLandscapeNoiseTexture() const;
-    NiTexture * QLandscapeDetailNormalTexture() const;
+    NiTexture * QLandscapeDiffuseTexture(unsigned int uiIndex) const { return spLandscapeDiffuseTexture[uiIndex]; }
+    NiTexture * QLandscapeNormalTexture(unsigned int uiIndex) const { return spLandscapeNormalTexture[uiIndex]; }
+    NiTexture * QLandscapeSmoothSpecTexture(unsigned int uiIndex) const { return spLandscapeSmoothSpecTexture[uiIndex]; }
+    NiTexture * QLandscapeLODBlendTexture() const { return spLandscapeLODBlendTexture; }
+    NiTexture * QLandscapeNoiseTexture() const { return spLandscapeNoiseTexture; }
+    NiTexture * QLandscapeDetailNormalTexture() const { return spLandscapeDetailNormalTexture; }
     static const unsigned int NUM_LANDSCAPE_TEXTURES;
     static bool bCachedDefaultLandscape_WetnessControl_UseScreenSpaceReflections;
     static float fCachedDefaultLandscape_WetnessControl_SpecScale;
@@ -324,8 +324,8 @@ public:
     virtual unsigned int GetFeature() const;
     NiTexture * QParentDiffuseTexture() const;
     NiTexture * QParentNormalTexture() const;
-    NiTexture * QLandscapeNoiseTexture() const;
-    NiTexture * QLandscapeDetailNormalTexture() const;
+    NiTexture * QLandscapeNoiseTexture() const { return spLandscapeNoiseTexture; }
+    NiTexture * QLandscapeDetailNormalTexture() const { return spLandscapeDetailNormalTexture; }
     NiPointer<NiTexture> spParentDiffuseTexture;  // 0xc0
     NiPointer<NiTexture> spParentNormalTexture;  // 0xc8
     NiPointer<NiTexture> spLandscapeNoiseTexture;  // 0xd0

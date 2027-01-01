@@ -49,7 +49,7 @@ enum AbcKind {
 class NamespaceInfo {
 public:
     NamespaceInfo(Scaleform::GFx::AS3::Abc::NamespaceKind, const Scaleform::StringDataPtr &);
-    NamespaceInfo();
+    NamespaceInfo() : Kind(Scaleform::GFx::AS3::Abc::NS_Undefined) {}
     bool HasKind() const;
     Scaleform::GFx::AS3::Abc::NamespaceKind GetKind() const { return Kind; }
     bool IsUserDefined() const { return (Kind & 0xFFFFFFFB) == 0; }
@@ -101,9 +101,9 @@ public:
     bool IsNameLate() const;
     bool IsAttr() const;
     bool IsQName() const;
-    bool IsRunTime() const;
+    bool IsRunTime() const { return (Kind & 3) == 1; }
     bool IsCompileTime() const;
-    bool IsMultiname() const;
+    bool IsMultiname() const { return (Kind & 3) == 2; }
     bool IsTypename() const;
     long GetNameInd() const { return NameIndex; }
     Scaleform::StringDataPtr GetName(const Scaleform::GFx::AS3::Abc::ConstPool &) const;
@@ -113,7 +113,7 @@ public:
     long GetNamespaceSetInd() const { return Ind; }
     const Scaleform::GFx::AS3::Abc::Multiname & GetNextMultiname(const Scaleform::GFx::AS3::Abc::ConstPool &) const;
     long GetNextMultinameIndex() const { return NextIndex; }
-    bool IsAnyType() const;
+    bool IsAnyType() const { return Kind == Scaleform::GFx::AS3::Abc::MN_QName && NameIndex == 0 && Ind == 0; }
     bool IsAnyNamespace() const { return Ind == 0; }
     static const Scaleform::GFx::AS3::Abc::Multiname & GetAnyType() { return AnyType; }
     bool IsBoolean(const Scaleform::GFx::AS3::Abc::ConstPool &) const;
@@ -137,7 +137,7 @@ public:
 class StringView {
 public:
     StringView(const unsigned char *);
-    StringView();
+    StringView() : Data(&Empty) {}
     Scaleform::StringDataPtr ToStringDataPtr() const;
     operator Scaleform::StringDataPtr() const;
 private:

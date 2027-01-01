@@ -8,13 +8,33 @@ class BSPathingStreamRead;
 class BSPathingStreamWrite;
 
 struct CurrentMovementData {
-    CurrentMovementData();
+    CurrentMovementData() {
+        MovementSpeed.x = NiPoint3::ZERO.x;
+        MovementSpeed.y = NiPoint3::ZERO.y;
+        MovementSpeed.z = NiPoint3::ZERO.z;
+        RotationSpeed.x = NiPoint3::ZERO.x;
+        RotationSpeed.y = NiPoint3::ZERO.y;
+        RotationSpeed.z = NiPoint3::ZERO.z;
+    }
     NiPoint3A MovementSpeed;  // 0x0
     NiPoint3A RotationSpeed;  // 0x10
 };
 
 struct DesiredMovementData {
-    DesiredMovementData();
+    DesiredMovementData() {
+        Position.x = NiPoint3::ZERO.x;
+        Position.y = NiPoint3::ZERO.y;
+        Position.z = NiPoint3::ZERO.z;
+        Orientation.x = NiPoint3::ZERO.x;
+        Orientation.y = NiPoint3::ZERO.y;
+        Orientation.z = NiPoint3::ZERO.z;
+        MovementSpeed.x = NiPoint3::ZERO.x;
+        MovementSpeed.y = NiPoint3::ZERO.y;
+        MovementSpeed.z = NiPoint3::ZERO.z;
+        RotationSpeed.x = NiPoint3::ZERO.x;
+        RotationSpeed.y = NiPoint3::ZERO.y;
+        RotationSpeed.z = NiPoint3::ZERO.z;
+    }
     NiPoint3A Position;  // 0x0
     NiPoint3A Orientation;  // 0x10
     NiPoint3A MovementSpeed;  // 0x20
@@ -52,7 +72,7 @@ struct IdleMovementData {
 };
 
 struct IdleResultMovementData {
-    IdleResultMovementData();
+    IdleResultMovementData() : IdleFormID(0) {}
     void Write(BSPathingStreamWrite & arStream) const;
     void Read(BSPathingStreamRead & arStream);
     IdleMovementData MovementData;  // 0x0

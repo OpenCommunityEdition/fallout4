@@ -77,7 +77,7 @@ public:
     virtual ~DelayFunctorFactory();
     virtual void Create(BSTSmartPointer<DelayFunctor> &) const = 0;
     virtual DelayFunctor::FunctorType GetFunctorType() const = 0;
-    DelayFunctorFactory() {  }
+    DelayFunctorFactory() {}
     static DelayFunctorFactory *GetFactory(DelayFunctor::FunctorType aeType);
 protected:
     static void RegisterFactory(DelayFunctor::FunctorType aeType, DelayFunctorFactory *apFactory);

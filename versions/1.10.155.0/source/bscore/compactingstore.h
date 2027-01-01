@@ -61,7 +61,7 @@ public:
     void RequestFullCompact();
     void RequestCompactForSize(unsigned __int64 auiSize);
     void RequestStepMerge();
-    bool QAddressInStore(const void * apPtr) const;
+    bool QAddressInStore(const void * apPtr) const { return apPtr >= pAllocBase && apPtr <= pAllocEnd; }
     unsigned __int64 QSizePinned(const void * apPtr) const;
     virtual unsigned __int64 Size(const void * apBlock) const;
     virtual void GetMemoryStats(MemoryStats * apStats);

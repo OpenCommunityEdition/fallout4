@@ -1,4 +1,5 @@
 #pragma once
+#include "bsaudio/bssoundhandle.h"
 #include "bscore/bssimplelist.h"
 #include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"

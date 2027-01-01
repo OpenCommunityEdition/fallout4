@@ -45,7 +45,7 @@ public:
     bool IsNPCChild(TESNPC *) const;
     TESNPC *QNPC2() const { return pNPC2; }
     TESNPC *QNPC1() const;
-    const BGSAssociationType *QAssociationType() const;
+    const BGSAssociationType *QAssociationType() const { return pAssocType; }
     static BGSRelationship::RELATIONSHIP_LEVEL NumericValueToRelationship(int aiLevel);
     static int GetRelationshipLevelValue(const TESNPC *apNPC1, const TESNPC *apNPC2);
     static int GetRelationshipFavorPointsValue(const TESNPC *apNPC1, const TESNPC *apNPC2);

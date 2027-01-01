@@ -154,7 +154,7 @@ public:
     MergedBoundScript(const BSTSmartPointer<BoundScript> &apkChildScript, const BSTSmartPointer<BoundScript> &apkParentScript)
         : pkChildScript(apkChildScript), pkParentScript(apkParentScript) {}
 
-    MergedBoundScript() {  }
+    MergedBoundScript() {}
 
     MergedBoundScript &operator=(const MergedBoundScript &arkOther) {
         pkChildScript = arkOther.pkChildScript;

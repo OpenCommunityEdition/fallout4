@@ -22,11 +22,14 @@ enum BATCHRENDERER_CREATION_MODE {
 };
 
 struct PersistentPassList {
-    PersistentPassList();
+    PersistentPassList() : pHead(0), pTail(0) {}
     void RemoveHeadUnchecked();
     void AddFront(BSRenderPass * apRenderPass);
     void AddBack(BSRenderPass * apRenderPass);
-    void Clear();
+    void Clear() {
+        pHead = 0;
+        pTail = 0;
+    }
     void AlphaSort(const NiCamera * apCamera, bool abGetSortByClosestPoint);
     BSRenderPass * pHead;  // 0x0
     BSRenderPass * pTail;  // 0x8
@@ -70,13 +73,13 @@ public:
         ~PassGroup();
         void Clear(bool abReportNotEmpty, bool abFreePasses);
         void AddUnsorted(BSRenderPass * apRenderPass);
-        BSRenderPass * GetHead() const;
-        unsigned int QPassEnum() const;
-        void SetPassEnum(unsigned int auiPassEnum);
-        unsigned int QNextPassGroup() const;
-        void SetNextPassGroup(unsigned int ausNextPassGroup);
-        unsigned short QCommandBufferPasses() const;
-        void SetCommandBufferPasses(unsigned int ausPasses);
+        BSRenderPass * GetHead() const { return pPassHead; }
+        unsigned int QPassEnum() const { return uiPassEnum; }
+        void SetPassEnum(unsigned int auiPassEnum) { uiPassEnum = auiPassEnum; }
+        unsigned int QNextPassGroup() const { return usNextPassGroup; }
+        void SetNextPassGroup(unsigned int ausNextPassGroup) { usNextPassGroup = ausNextPassGroup; }
+        unsigned short QCommandBufferPasses() const { return usCommandBufferPasses; }
+        void SetCommandBufferPasses(unsigned int ausPasses) { usCommandBufferPasses = ausPasses; }
     private:
         BSRenderPass * pPassHead;  // 0x0
         unsigned int uiPassEnum;  // 0x8
@@ -126,17 +129,17 @@ public:
         ~GeometryGroup();
         bool GetFlag(unsigned int auiFlag);
         void SetFlag(unsigned int auiFlag, bool abSetFlag);
-        float QDepth() const;
-        void SetDepth(float afDepth);
-        unsigned int QCount() const;
+        float QDepth() const { return fDepth; }
+        void SetDepth(float afDepth) { fDepth = afDepth; }
+        unsigned int QCount() const { return uiCount; }
         void RegisterPass(BSRenderPass * apRenderPass, bool abAddToFront, bool abAutoClearPasses);
         void RemoveHead();
         void ClearPasses(int aiShader);
         void ClearAndFreePasses(int aiShader);
         void Render(bool abAlphaPass);
         BSGeometry * GetGeom();
-        PersistentPassList * GetPassList();
-        BSBatchRenderer * GetBatchRenderer();
+        PersistentPassList * GetPassList() { return &PassList; }
+        BSBatchRenderer * GetBatchRenderer() { return pBatchRenderer; }
         static const unsigned int NUM_FLAG_BITS;
         BSBatchRenderer * pBatchRenderer;  // 0x0
         PersistentPassList PassList;  // 0x8
@@ -181,8 +184,11 @@ public:
     static void RenderPersistentPassListImpl(PersistentPassList & arPassList, bool abAlphaPass);
     static void ResetShadowState();
     static void KillSDM();
-    bool QHasActivePasses(unsigned int aiShader) const;
-    void ClearActivePasses(unsigned int aiShader);
+    bool QHasActivePasses(unsigned int aiShader) const { return kActivePassIndexListA[aiShader][0] != 0xFFFF; }
+    void ClearActivePasses(unsigned int aiShader) {
+        kActivePassIndexListA[aiShader][1] = 0xFFFF;
+        kActivePassIndexListA[aiShader][0] = 0xFFFF;
+    }
     static void RenderPersistentPassList(PersistentPassList & arPassList, bool abAlphaPass);
     void RegisterPassGeometryGroup(BSRenderPass * apRenderPass, BSBatchRenderer::GEOMETRY_GROUP_ENUM aeGroup, bool abAddToFront);
     void RegisterAlphaPass(BSRenderPass * apRenderPass);
@@ -193,15 +199,17 @@ public:
     BSBatchRenderer::GeometryGroup * GetNextGroupingAlphasGroup();
     bool IsGroupingAlphas();
     bool IsAlphaGroupZPrePass();
-    void SetAutoClearPasses(bool abClear);
-    bool QAutoClearPasses() const;
-    void RenderGeometryGroup(BSBatchRenderer::GEOMETRY_GROUP_ENUM aeGroup, bool abAlphaPass);
+    void SetAutoClearPasses(bool abClear) { bAutoClearPasses = abClear; }
+    bool QAutoClearPasses() const { return bAutoClearPasses; }
+    void RenderGeometryGroup(BSBatchRenderer::GEOMETRY_GROUP_ENUM aeGroup, bool abAlphaPass) {
+        pGeometryGroupsA[aeGroup]->Render(abAlphaPass);
+    }
     void SortAlphaPasses(const NiCamera * apCamera, bool abGetSortByClosestPoint);
     float GetNextAlphaDepth(const NiPoint3 & arViewDir, float afRadiusMultiplier);
     void RenderNextAlpha(const NiPoint3 & arViewDir, float afRadiusMultiplier, float afStopDepth);
     void ClearAlphaLists();
-    int GetGroupCount(BSBatchRenderer::GEOMETRY_GROUP_ENUM aeGroup) const;
-    BSBatchRenderer::GeometryGroup * GetGroup(BSBatchRenderer::GEOMETRY_GROUP_ENUM aeGroup);
+    int GetGroupCount(BSBatchRenderer::GEOMETRY_GROUP_ENUM aeGroup) const { return pGeometryGroupsA[aeGroup]->uiCount; }
+    BSBatchRenderer::GeometryGroup * GetGroup(BSBatchRenderer::GEOMETRY_GROUP_ENUM aeGroup) { return pGeometryGroupsA[aeGroup]; }
     void RegisterPass(BSRenderPass * apRenderPass);
     void RegisterGeometryGroupPass(BSRenderPass * apRenderPass, BSBatchRenderer::GEOMETRY_GROUP_ENUM aGroup, BSBatchRenderer::GeometryGroup * apGeometryGroup, bool aAddToFront);
     static void SetGroupingAlphas(int aGroupingAlphas);

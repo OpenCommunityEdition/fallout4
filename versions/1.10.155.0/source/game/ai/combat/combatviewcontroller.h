@@ -42,7 +42,7 @@ public:
     void ClearView();
     const NiPoint3 & QViewLocation() const { return ViewLocation; }
     CombatViewController::PRIORITY QPriority() const { return ePriority; }
-    bool QActive() const;
+    bool QActive() const { return (Flags.QFlags() & 1) != 0; }
     void Enable();
     void Disable();
     bool QEnabled() const;

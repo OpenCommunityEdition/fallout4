@@ -20,7 +20,7 @@ public:
     virtual void InitLoadGame(ActorPackageLoadFormBuffer *) {}
     virtual void ResetPackData(TESPackage *) {}
 protected:
-    ActorPackageData();
+    ActorPackageData() {}
 public:
     static ActorPackageData * CreateActorPackageData(TESPackage * apPack);
     static ActorPackageData * CreateActorPackageDataFromType(PTYPE aeType);

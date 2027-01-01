@@ -18,31 +18,31 @@ class AvmButton : public Scaleform::GFx::AS3::AvmInteractiveObj, public Scalefor
 public:
     AvmButton(Scaleform::GFx::Button *);
     virtual Scaleform::GFx::AvmInteractiveObjBase * ToAvmInteractiveObjBase();
-    virtual Scaleform::GFx::AvmSpriteBase * ToAvmSpriteBase();
+    virtual Scaleform::GFx::AvmSpriteBase * ToAvmSpriteBase() { return 0; }
     virtual Scaleform::GFx::AvmButtonBase * ToAvmButttonBase();
-    virtual Scaleform::GFx::AvmTextFieldBase * ToAvmTextFieldBase();
-    virtual Scaleform::GFx::AvmDisplayObjContainerBase * ToAvmDispContainerBase();
+    virtual Scaleform::GFx::AvmTextFieldBase * ToAvmTextFieldBase() { return 0; }
+    virtual Scaleform::GFx::AvmDisplayObjContainerBase * ToAvmDispContainerBase() { return 0; }
     virtual bool OnEvent(const Scaleform::GFx::EventId &);
     virtual void OnEventLoad();
     virtual void OnEventUnload();
-    virtual bool OnUnloading(bool);
-    virtual bool HasEventHandler(const Scaleform::GFx::EventId &) const;
-    virtual bool ActsAsButton() const;
+    virtual bool OnUnloading(bool) { return true; }
+    virtual bool HasEventHandler(const Scaleform::GFx::EventId &) const { return false; }
+    virtual bool ActsAsButton() const { return true; }
     virtual const char * GetAbsolutePath(Scaleform::String *) const;
     virtual unsigned int GetCursorType() const;
-    virtual void CloneInternalData(const Scaleform::GFx::InteractiveObject *);
-    virtual void CopyPhysicalProperties(const Scaleform::GFx::InteractiveObject *);
+    virtual void CloneInternalData(const Scaleform::GFx::InteractiveObject *) { }
+    virtual void CopyPhysicalProperties(const Scaleform::GFx::InteractiveObject *) { }
     virtual void OnFocus(Scaleform::GFx::InteractiveObject::FocusEventType, Scaleform::GFx::InteractiveObject *, unsigned int, Scaleform::GFx::FocusMovedType);
-    virtual void OnGettingKeyboardFocus(unsigned int, Scaleform::GFx::FocusMovedType);
-    virtual bool OnKeyEvent(const Scaleform::GFx::EventId &, int *);
-    virtual bool OnLosingKeyboardFocus(Scaleform::GFx::InteractiveObject *, unsigned int, Scaleform::GFx::FocusMovedType);
-    virtual bool IsFocusEnabled(Scaleform::GFx::FocusMovedType) const;
+    virtual void OnGettingKeyboardFocus(unsigned int, Scaleform::GFx::FocusMovedType) { }
+    virtual bool OnKeyEvent(const Scaleform::GFx::EventId &, int *) { return false; }
+    virtual bool OnLosingKeyboardFocus(Scaleform::GFx::InteractiveObject *, unsigned int, Scaleform::GFx::FocusMovedType) { return true; }
+    virtual bool IsFocusEnabled(Scaleform::GFx::FocusMovedType) const { return true; }
     virtual bool IsTabable() const;
     virtual void CreateCharacters();
     virtual bool OnMouseEvent(const Scaleform::GFx::EventId &);
     virtual bool OnButtonKeyEvent(const Scaleform::GFx::EventId &, int *);
     virtual void SwitchState(Scaleform::GFx::ButtonRecord::MouseState);
-    virtual const char * GetDefaultASClassName() const;
+    virtual const char * GetDefaultASClassName() const { return "flash.display.SimpleButton"; }
     Scaleform::GFx::DisplayObject * GetUpStateObject() const;
     void SetUpStateObject(Scaleform::GFx::DisplayObject *);
     Scaleform::GFx::DisplayObject * GetOverStateObject() const;

@@ -8,7 +8,7 @@ class NiPoint3;
 
 class IMovementParameters : public BSIntrusiveRefCounted {
 public:
-    virtual ~IMovementParameters();
+    virtual ~IMovementParameters() {}
     virtual float GetMaxSpeed() const = 0;
     virtual float GetAcceleration() const = 0;
     virtual float GetDeceleration() const = 0;
@@ -20,7 +20,7 @@ public:
 private:
     IMovementParameters(const IMovementParameters &);
 public:
-    IMovementParameters();
+    IMovementParameters() {}
 private:
     IMovementParameters & operator=(const IMovementParameters &);
 };

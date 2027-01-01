@@ -70,18 +70,18 @@ public:
     struct Type {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Type);
         hkBool isClass(char *) const;
-        hkBool isClass() const;
-        hkBool isTuple() const;
+        hkBool isClass() const { return hkBool(m_subType == hkTypeManager::SUB_TYPE_CLASS); }
+        hkBool isTuple() const { return hkBool(m_subType == hkTypeManager::SUB_TYPE_TUPLE); }
         hkBool isVec() const;
-        hkBool isArray() const;
-        hkBool isVoid() const;
-        hkBool isPointer() const;
-        hkBool isInt() const;
-        hkBool isByte() const;
-        hkBool isReal() const;
-        hkBool isCstring() const;
+        hkBool isArray() const { return hkBool(m_subType == hkTypeManager::SUB_TYPE_ARRAY); }
+        hkBool isVoid() const { return hkBool(m_subType == hkTypeManager::SUB_TYPE_VOID); }
+        hkBool isPointer() const { return hkBool(m_subType == hkTypeManager::SUB_TYPE_POINTER); }
+        hkBool isInt() const { return hkBool(m_subType == hkTypeManager::SUB_TYPE_INT); }
+        hkBool isByte() const { return hkBool(m_subType == hkTypeManager::SUB_TYPE_BYTE); }
+        hkBool isReal() const { return hkBool(m_subType == hkTypeManager::SUB_TYPE_REAL); }
+        hkBool isCstring() const { return hkBool(m_subType == hkTypeManager::SUB_TYPE_CSTRING); }
         hkBool isClassPointer() const;
-        hkBool isValid() const;
+        hkBool isValid() const { return hkBool(m_subType != hkTypeManager::SUB_TYPE_INVALID); }
         hkBool isTerminal() const;
         Type *findTerminal();
         Type *getParent() const;

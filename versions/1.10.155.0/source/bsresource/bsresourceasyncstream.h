@@ -37,15 +37,27 @@ public:
     AsyncStream(unsigned int auiTotalSize, bool abWritable, unsigned int aMinPacketSize);
     AsyncStream(unsigned int auiTotalSize, bool abWritable, BSResource::Location *aMinPacketSize);
     AsyncStream(BSResource::Location *arRhs);
-    virtual ~AsyncStream();
-    void Clone(BSTSmartPointer<BSResource::AsyncStream, BSTSmartPointerIntrusiveRefCount> &aspResult) const;
+    virtual ~AsyncStream() {}
+    void Clone(BSTSmartPointer<BSResource::AsyncStream, BSTSmartPointerIntrusiveRefCount> &aspResult) const { DoClone(aspResult); }
     BSResource::ErrorCode Open();
-    BSResource::ErrorCode StartRead(void *apBuffer, unsigned __int64 auiBytes, unsigned __int64 auiOffset) const;
-    BSResource::ErrorCode StartPacketAlignedBufferedRead(BSResource::AsyncStream::PacketAlignedBuffer *apBuffer, unsigned __int64 auiBytes, unsigned __int64 auiOffset) const;
-    BSResource::ErrorCode StartWrite(const void *apBuffer, unsigned __int64 auiBytes, unsigned __int64 auiOffset) const;
+    BSResource::ErrorCode StartRead(void *apBuffer, unsigned __int64 auiBytes, unsigned __int64 auiOffset) const {
+        if ((QFlags() & 1) != 0)
+            return BSResource::EC_UNSUPPORTED;
+        return DoStartRead(apBuffer, auiBytes, auiOffset);
+    }
+    BSResource::ErrorCode StartPacketAlignedBufferedRead(BSResource::AsyncStream::PacketAlignedBuffer *apBuffer, unsigned __int64 auiBytes, unsigned __int64 auiOffset) const {
+        if ((QFlags() & 1) != 0)
+            return BSResource::EC_UNSUPPORTED;
+        return DoStartPacketAlignedBufferedRead(apBuffer, auiBytes, auiOffset);
+    }
+    BSResource::ErrorCode StartWrite(const void *apBuffer, unsigned __int64 auiBytes, unsigned __int64 auiOffset) const {
+        if ((QFlags() & 1) != 0)
+            return DoStartWrite(apBuffer, auiBytes, auiOffset);
+        return BSResource::EC_UNSUPPORTED;
+    }
     BSResource::ErrorCode PrefetchAt(unsigned __int64, unsigned __int64, unsigned int) const;
-    BSResource::ErrorCode Truncate(unsigned __int64 auiBytes) const;
-    BSResource::ErrorCode Wait(unsigned __int64 &auiTransferred, bool abBlock);
+    BSResource::ErrorCode Truncate(unsigned __int64 auiBytes) const { return DoTruncate(auiBytes); }
+    BSResource::ErrorCode Wait(unsigned __int64 &auiTransferred, bool abBlock) { return DoWait(auiTransferred, abBlock); }
     unsigned int QMinPacketSize() const { return uiMinPacketSize; }
 private:
     const BSResource::AsyncStream & operator=(const BSResource::AsyncStream &);

@@ -1,12 +1,12 @@
 #pragma once
 #include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/container/blockstream/hkblockstreambaseblock.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
 
 class hkBlockStreamAllocator;
 class hkThreadLocalBlockStreamAllocator;
-struct hkContainerHeapAllocator;
-namespace hkBlockStreamBase { class Range; class Stream; struct Block; }
+namespace hkBlockStreamBase { class Range; }
 
 namespace hkBlockStreamBase {
 
@@ -14,7 +14,7 @@ class Stream {
 public:
     typedef hkThreadLocalBlockStreamAllocator Allocator;
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Stream);
-    Stream();
+    Stream() {}
     Stream(hkThreadLocalBlockStreamAllocator *, bool);
     ~Stream();
     void initBlockStream(hkThreadLocalBlockStreamAllocator *, bool);
@@ -34,6 +34,12 @@ public:
     void checkConsistencyOfRange(const hkBlockStreamBase::Range &);
     void checkBlockOwnership(const hkBlockStreamBase::Block *) const;
 protected:
+    friend class Range;
+    friend class Reader;
+    friend class Writer;
+    friend class Consumer;
+    friend class RandomAccessConsumer;
+    friend class Modifier;
     const hkBlockStreamBase::Block *begin() const;
     const hkBlockStreamBase::Block *last() const;
     hkBlockStreamBase::Block *beginRw();
@@ -53,3 +59,5 @@ private:
 };
 
 }  // namespace hkBlockStreamBase
+
+#include "havok/common/base/container/blockstream/hkblockstreambasestream.inl"

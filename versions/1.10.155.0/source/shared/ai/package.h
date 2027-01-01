@@ -6,6 +6,7 @@
 #include "shared/ai/packageschedule.h"
 #include "shared/ai/tescondition.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/formcomponents/tesformdef.h"
 #include "shared/sharedenums.h"
 
 class Actor;
@@ -496,7 +497,7 @@ protected:
     bool GetFOEnableIdleChatterOffforScene() const { return (PackData.iFOBehaviorFlags & 0x400) ? true : false; }
     unsigned int GetSecondLocationRadius();
 public:
-    static const unsigned int uiTypeID;
+    static const unsigned int uiTypeID = PACK_ID;
 protected:
     static SettingT<GameSettingCollection> * pCrimeTypeNames[0];
     PACKAGE_DATA PackData;  // 0x20

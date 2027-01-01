@@ -14,8 +14,8 @@ public:
     virtual const MovementCorrection & GetCorrection() const = 0;
     virtual bool GetTweenerActive() const = 0;
     virtual float GetTweenerTimeRemaining() const = 0;
-    IMovementQueryTweener();
-    virtual ~IMovementQueryTweener();
+    IMovementQueryTweener() {}
+    virtual ~IMovementQueryTweener() {}
     static const BSFixedString & QClassType() { return TypeString; }
     static const BSFixedString TypeString;
 };

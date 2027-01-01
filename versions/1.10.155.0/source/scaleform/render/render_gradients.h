@@ -15,7 +15,7 @@ public:
     GradientRecord(unsigned char, Scaleform::Render::Color);
     GradientRecord();
     Scaleform::Render::GradientRecord LerpTo(const Scaleform::Render::GradientRecord &, float) const;
-    unsigned int GetHashValue() const;
+    unsigned int GetHashValue() const { return ColorV.Raw >> 16 ^ Ratio ^ ColorV.Raw; }
     bool operator==(const Scaleform::Render::GradientRecord &) const;
     bool operator!=(const Scaleform::Render::GradientRecord &) const;
     unsigned char Ratio;  // 0x0
@@ -33,10 +33,10 @@ public:
     GradientData(Scaleform::Render::GradientType, unsigned short, bool);
     virtual ~GradientData();
     void SetMorphTo(const Scaleform::Render::GradientData *);
-    const Scaleform::Render::GradientData * GetMorphTo() const;
+    const Scaleform::Render::GradientData * GetMorphTo() const { return pMorphTo; }
     bool SetRecordCount(unsigned short, bool);
-    unsigned short GetRecordCount() const;
-    const Scaleform::Render::GradientRecord * GetRecords() const;
+    unsigned short GetRecordCount() const { return RecordCount; }
+    const Scaleform::Render::GradientRecord * GetRecords() const { return pRecords; }
     void SetFocalRatio(float);
     float GetFocalRatio() const { return FocalRatio; }
     bool IsLinearRGB() const { return LinearRGB; }
@@ -79,15 +79,15 @@ public:
     virtual ~GradientImage();
     virtual Scaleform::Render::ImageBase::ImageType GetImageType() const { return Scaleform::Render::ImageBase::Type_GradientImage; }
     virtual Scaleform::Render::ImageFormat GetFormat() const { return Scaleform::Render::Image_R8G8B8A8; }
-    virtual Scaleform::Render::Size<unsigned long> GetSize() const;
+    virtual Scaleform::Render::Size<unsigned long> GetSize() const { return Size; }
     virtual unsigned int GetUse() const { return 0; }
     virtual unsigned int GetMipmapCount() const { return 1; }
     virtual bool Decode(Scaleform::Render::ImageData *, void (*)(unsigned char *, const unsigned char *, unsigned __int64, Scaleform::Render::Palette *, void *), void *) const;
     virtual Scaleform::Render::Texture * GetTexture(Scaleform::Render::TextureManager *);
-    const Scaleform::Render::GradientData * GetGradientData() const;
+    const Scaleform::Render::GradientData * GetGradientData() const { return pData; }
     float GetMorphRatio() const { return MorphRatio; }
     bool operator==(const Scaleform::Render::GradientImage &) const;
-    virtual Scaleform::Render::Image * GetAsImage();
+    virtual Scaleform::Render::Image * GetAsImage() { return this; }
     friend bool operator==(const GradientImage *a, const GradientKey &b);
 
 private:

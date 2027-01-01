@@ -29,7 +29,7 @@ public:
     static const hkClass & staticClass();
     hclOperator(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_name(flag) {}
     hclOperator(hclOperatorType type) : m_type(type) {}
-    virtual ~hclOperator();
+    virtual ~hclOperator() {}
     hclOperatorType getType() const { return m_type; }
     static const hkInternalClassMember Members[0];
     hkStringPtr m_name;  // 0x10

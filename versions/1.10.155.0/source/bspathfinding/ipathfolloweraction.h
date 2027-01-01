@@ -5,12 +5,12 @@ struct PathFollowerActionPrepareData;
 struct PathFollowerStateUpdateData;
 
 struct PathFollowerActionPrepareData {
-    PathFollowerActionPrepareData();
+    PathFollowerActionPrepareData() : fSpeedAtNode(0.0f) {}
     float fSpeedAtNode;  // 0x0
 };
 
 struct PathFollowerActionExecuteData {
-    PathFollowerActionExecuteData();
+    PathFollowerActionExecuteData() : fNextParameter(0.0f) {}
     float fNextParameter;  // 0x0
 };
 

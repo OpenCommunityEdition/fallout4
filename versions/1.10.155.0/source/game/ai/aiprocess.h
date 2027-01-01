@@ -12,6 +12,7 @@
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/iomanagerdef.h"
+#include "bsmain/queuedfiles.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "game/ai/actordef.h"
 #include "game/ai/detection/actorknowledge.h"
@@ -27,12 +28,14 @@
 #include "shared/ai/packagedefs.h"
 #include "shared/facegen/bsfacegenmanager.h"
 #include "shared/misc/bipedanimdef.h"
+#include "shared/misc/bsclonepool.h"
 #include "shared/misc/enums.h"
 #include "shared/misc/handlemanager.h"
 #include "shared/misc/lipsynchanimdb.h"
 #include "shared/sharedenums.h"
 #include "shared/tesforms/character/bgsbodypartdefs.h"
 #include "shared/tesforms/character/bgsequipindex.h"
+#include "shared/tesforms/character/tesidleform.h"
 #include "shared/tesforms/character/testopicdef.h"
 #include "shared/tesforms/gameplay/bgsdefaultobjectmanager.h"
 #include "shared/tesforms/gameplay/tesshout.h"
@@ -340,7 +343,11 @@ public:
     void ComputeLastTimeProcessed();
     bool IsWandering() const;
     void SetLastTimeProcessed(float afTime, bool aAffectMovement);
-    float GetLastTimeProcessed(bool aNegateTimeAdjustments) const;
+    float GetLastTimeProcessed(bool aNegateTimeAdjustments) const {
+        if (aNegateTimeAdjustments)
+            return fHourLastProcessed - fTimeAdjustmentsMade;
+        return fHourLastProcessed;
+    }
     unsigned int GetLastDateProcessed() const { return iDateLastProcessed; }
     void SetLastDateProcessed(unsigned int aiDate) { iDateLastProcessed = aiDate; }
     int GetProcessedDay() const;
@@ -565,7 +572,7 @@ public:
     ActorPackage & GetActorPackage() { return CurrentPackage; }
     const ActorPackage & GetActorPackage() const;
     const TESPackage * GetCurrentPackage() const;
-    TESPackage * GetCurrentPackage();
+    TESPackage * GetCurrentPackage() { return const_cast<TESPackage *>(CurrentPackage.GetTESPackage()); }
     void SetCurrentPackage(TESPackage * apNewPackage, Actor * apMob);
     void ClearCurrentPackage(Actor & arActor);
     void SetCurrentProcedureIndex(int aiNewIndex);
@@ -585,8 +592,12 @@ public:
     void SetActivationHeight(float afHeight);
     TESBoundObject * GetItemBeingUsed() { return pItemBeingUsed; }
     void ClearLastHeadTrackTarget();
-    ActorPackage * GetEditorActorPackage();
-    ActorPackageData * GetCurrentPackageInstanceData();
+    ActorPackage * GetEditorActorPackage() {
+        if (CurrentPackage.GetTESPackage())
+            return &CurrentPackage;
+        return 0;
+    }
+    ActorPackageData * GetCurrentPackageInstanceData() { return CurrentPackage.GetInstanceData(); }
     ActorPackageData * GetRunOncePackageInstanceData();
     ActorPackageData * GetInstanceDataThatIsRunning();
     ActorPackage * GetActorPackageThatIsRunning();
@@ -996,9 +1007,23 @@ public:
     CachedValues * QCachedValues() const { return pCachedValues; }
     bool HasCachedValues() const { return pCachedValues != 0; }
     void ClearCachedActorValues();
-    void SetCachedValueDirty(CachedValues::Flags aeWhich);
-    bool IsCachedValueFlagSet(CachedValues::Flags aeWhich) const;
-    void SetCachedValueFlag(CachedValues::Flags aeWhich, bool abSet);
+    void SetCachedValueDirty(CachedValues::Flags aeWhich) {
+        if (pCachedValues)
+            pCachedValues->iFlags &= ~aeWhich;
+    }
+    bool IsCachedValueFlagSet(CachedValues::Flags aeWhich) const {
+        if (pCachedValues)
+            return (pCachedValues->iFlags & aeWhich) != 0;
+        return pCachedValues != 0;
+    }
+    void SetCachedValueFlag(CachedValues::Flags aeWhich, bool abSet) {
+        if (pCachedValues) {
+            if (abSet)
+                pCachedValues->iFlags |= aeWhich;
+            else
+                pCachedValues->iFlags &= ~aeWhich;
+        }
+    }
     bool GetEquippedItem(BGSEquipIndex aEquipIndex, EquippedItem & arItem) const;
     BGSObjectInstance GetEquippedItem(const BGSEquipSlot * apSlot) const;
     void GetItemsInSlot(const BGSEquipSlot * apSlot, BSScrapArray<EquippedItem> & arReturnArray) const;

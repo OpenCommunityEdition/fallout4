@@ -7,7 +7,12 @@ struct BSPathingSearchAreaRestrictions;
 
 struct BSPathingSearchAreaRestrictions {
     BSPathingSearchAreaRestrictions(const BSPathingSearchAreaRestrictions &);
-    BSPathingSearchAreaRestrictions(const NiPoint3 & arCenter, float afRadius);
+    BSPathingSearchAreaRestrictions(const NiPoint3 & arCenter, float afRadius) {
+        Center.x = arCenter.x;
+        Center.y = arCenter.y;
+        Center.z = arCenter.z;
+        fRadius = afRadius;
+    }
     BSPathingSearchAreaRestrictions();
     const BSPathingSearchAreaRestrictions & operator=(const BSPathingSearchAreaRestrictions & arArea) {
         Center.x = arArea.Center.x;

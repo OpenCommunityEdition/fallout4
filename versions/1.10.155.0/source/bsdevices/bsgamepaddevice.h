@@ -10,7 +10,10 @@ struct ThumbstickDirectionHandler {
     void StartDebounce();
     float QShortRepeatRate() const;
     float QLongRepeatRate() const;
-    void SetRepeatRates(float afShortRepeatRate, float afLongRepeatRate);
+    void SetRepeatRates(float afShortRepeatRate, float afLongRepeatRate) {
+        fShortRepeatRate = afShortRepeatRate;
+        fLongRepeatRate = afLongRepeatRate;
+    }
 protected:
     bool ShouldSendRepeatEvent(float afHeldDownSecs);
     void ResetRepeat();
@@ -40,20 +43,20 @@ public:
     virtual void SetDirectionRepeatRates(float afRepeatShort, float afRepeatLong, bool abLeft);
     virtual void RestoreDirectionRepeatRates(bool abLeft);
     virtual void SetDeviceLight(const unsigned int (&aiColorA)[3]);
-    virtual void ResetDeviceLight();
-    virtual bool IsRemoteController();
+    virtual void ResetDeviceLight() {}
+    virtual bool IsRemoteController() { return false; }
 protected:
     virtual void NormalizeThumbstickValue(int aiXHardware, int aiYHardware, float & arfXOut, float & arfYOut) const;
 private:
-    virtual void DoEnableListeningMode();
+    virtual void DoEnableListeningMode() {}
 public:
     BSGamepadDevice();
     virtual void Initialize() = 0;
     virtual void Poll(float) = 0;
     virtual void Shutdown() = 0;
     virtual void ClearInputState() = 0;
-    virtual bool IsConnected() const;
-    void SetForceGamepadID(int aiValue);
+    virtual bool IsConnected() const { return bConnected && _DeviceID != -1; }
+    void SetForceGamepadID(int aiValue) { iForceGamepadID = aiValue; }
     void EnableListeningMode();
 protected:
     void ProcessThumbstickValue(int aiXHardware, int aiYHardware, float afMinDeadzone, float afMaxDeadzone, float & arfXOut, float & arfYOut);

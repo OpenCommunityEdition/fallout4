@@ -26,7 +26,13 @@ public:
         KF_GradientMorph = 256,
         KF_Degenerate = 0x8000,
     };
-    MeshKey();
+    MeshKey() :
+        pKeySet(0) {
+        pMesh = 0;
+        Size = 0;
+        Flags = 0;
+        UseCount = 1;
+    }
     static unsigned int GetKeySize(unsigned int);
     static bool CalcMatrixKey(const Scaleform::Render::Matrix2x4<float> &, float *, Scaleform::Render::Matrix2x4<float> *);
     static bool CalcMatrixKey_NonOpt(const Scaleform::Render::Matrix2x4<float> &, float *, Scaleform::Render::Matrix2x4<float> *);
@@ -48,7 +54,7 @@ class MeshKeySetHandle {
     void releaseCache_NoNotify();
 public:
     MeshKeySetHandle();
-    ~MeshKeySetHandle();
+    ~MeshKeySetHandle() { releaseCache(); }
     bool IsEmpty() const;
     bool HasKeySet() const;
 private:
@@ -75,11 +81,11 @@ public:
     void DestroyAllKeys();
     virtual void OnEvict(Scaleform::Render::MeshBase *);
     virtual bool GetData(Scaleform::Render::MeshBase *, Scaleform::Render::VertexOutput *, unsigned int);
-    virtual Scaleform::Render::Rect<float> GetIdentityBounds() const;
+    virtual Scaleform::Render::Rect<float> GetIdentityBounds() const { return pDelegate->GetIdentityBounds(); }
     virtual Scaleform::Render::Rect<float> GetBounds(const Scaleform::Render::Matrix2x4<float> &) const;
     virtual Scaleform::Render::Rect<float> GetCorrectBounds(const Scaleform::Render::Matrix2x4<float> &, float, Scaleform::Render::StrokeGenerator *, const Scaleform::Render::ToleranceParams *) const;
     virtual bool HitTestShape(const Scaleform::Render::Matrix2x4<float> &, float, float, float, Scaleform::Render::StrokeGenerator *, const Scaleform::Render::ToleranceParams *) const;
-    virtual unsigned int GetLayerCount() const;
+    virtual unsigned int GetLayerCount() const { return pDelegate->GetLayerCount(); }
     virtual unsigned int GetFillCount(unsigned int, unsigned int) const;
     virtual void GetFillData(Scaleform::Render::FillData *, unsigned int, unsigned int, unsigned int);
     virtual void GetFillMatrix(Scaleform::Render::MeshBase *, Scaleform::Render::Matrix2x4<float> *, unsigned int, unsigned int, unsigned int);
@@ -101,7 +107,7 @@ public:
         KeySet_List_Count,
     };
     MeshKeyManager(Scaleform::MemoryHeap *);
-    virtual ~MeshKeyManager();
+    virtual ~MeshKeyManager() { DestroyAllKeys(); }
     void ProcessKillList();
     void DestroyAllKeys();
     Scaleform::Render::MeshKey * CreateMatchingKey(Scaleform::Render::MeshKeySet *, unsigned int, unsigned int, const float *, const Scaleform::Render::ToleranceParams &);

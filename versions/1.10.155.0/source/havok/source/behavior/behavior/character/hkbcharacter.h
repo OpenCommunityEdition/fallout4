@@ -89,7 +89,7 @@ public:
     void setSetup(hkbCharacterSetup * setup);
     const hkbCharacterSetup * getSetup() const { return m_setup; }
     hkbCharacterSetup * accessSetup() const { return m_setup; }
-    void getOutputSetup(hkbGeneratorOutput::OutputSetup & setup) const;
+    void getOutputSetup(hkbGeneratorOutput::OutputSetup & setup) const { getOutputSetupInternal(setup); }
     void allocateOutput();
     hkbGeneratorOutput * getGeneratorOutput() const { return m_generatorOutput; }
     void setWorldFromModel(const hkQsTransformf &);
@@ -97,7 +97,11 @@ public:
     hkQsTransformf & accessWorldFromModel() const;
     const hkQsTransformf * getPoseLocal() const;
     hkQsTransformf * accessPoseLocal() const;
-    int getNumPoseLocal() const;
+    int getNumPoseLocal() const {
+        if (m_generatorOutput->getTracks()->m_masterHeader.m_numTracks > 2 && (m_generatorOutput->getTracks()[1].m_trackHeaders[0].m_flags.get() & 0x10) == 0)
+            return m_generatorOutput->getTracks()[1].m_trackHeaders[0].m_numData;
+        return 0;
+    }
     hkbRagdollDriver * getRagdollDriver() const { return m_ragdollDriver; }
     hkbCharacterControllerDriver * getCharacterControllerDriver() const { return m_characterControllerDriver; }
     hkbFootIkDriver * getFootIkDriver() const { return m_footIkDriver; }
@@ -106,7 +110,11 @@ public:
     hkbAiControlDriver * getAiControlDriver() const;
     void setAiControlDriver(hkbAiControlDriver *);
     float getWorldFromModelFeedback() const;
-    int getCapabilities() const;
+    int getCapabilities() const {
+        int iM_effectiveCapabilities = m_effectiveCapabilities;
+        clearUnsupportedBits(iM_effectiveCapabilities, false);
+        return iM_effectiveCapabilities;
+    }
     void setCapabilities(int);
     void optimizeCapabilities();
     bool isCapableOf(int) const;
@@ -115,7 +123,14 @@ public:
     hkbProjectAssetManager * getAssetManager() const { return m_assetManager; }
     void setProjectData(hkbProjectData * projectData);
     const hkbProjectData * getProjectData() const { return m_projectData; }
-    const hkbAnimationBindingSet * getAnimationBindingSet() const;
+    const hkbAnimationBindingSet * getAnimationBindingSet() const {
+        if (!m_animationBindingSet) {
+            if (m_setup)
+                return m_setup->m_animationBindingSet;
+            return 0;
+        }
+        return m_animationBindingSet;
+    }
     hkbAnimationBindingSet * accessAnimationBindingSet();
     void setAnimationBindingSet(hkbAnimationBindingSet *);
     void setRagdollInterface(hkbRagdollInterface *);

@@ -9,7 +9,7 @@ class hkbPhysicsInterface;
 
 class hkbPhysicsUtils {
 public:
-    static hkbPhysicsInterface * warnPhysicsInterface(hkbPhysicsInterface * context);
+    static hkbPhysicsInterface * warnPhysicsInterface(hkbPhysicsInterface * context) { return context; }
     static hkbPhysicsInterface * warnPhysicsInterface(const hkbContext & context);
     static hkbPhysicsInterface * requirePhysicsInterface(hkbPhysicsInterface *);
     static hkbPhysicsInterface * requirePhysicsInterface(const hkbContext &);

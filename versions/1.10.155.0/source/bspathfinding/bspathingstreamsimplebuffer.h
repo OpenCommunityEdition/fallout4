@@ -8,7 +8,11 @@ class BSPathingStreamSimpleBufferWrite;
 class BSPathingStreamSimpleBufferRead : public BSPathingStreamRead {
     BSPathingStreamSimpleBufferRead(const BSPathingStreamSimpleBufferRead &);
 public:
-    BSPathingStreamSimpleBufferRead(const char * apBuffer, unsigned int auiBufferSize);
+    BSPathingStreamSimpleBufferRead(const char * apBuffer, unsigned int auiBufferSize) :
+        pBuffer(apBuffer),
+        pPointer(apBuffer),
+        uiBufferSize(auiBufferSize) {
+    }
     virtual unsigned int GetType() const;
     static unsigned int GetClassType();
     const char * QPointer() const;

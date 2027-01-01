@@ -1,6 +1,9 @@
 #pragma once
 #include "bscore/bstarray.h"
 #include "bsmain/bspointerhandle.h"
+#include "bspathfinding/bspathingdoor.h"
+#include "bspathfinding/bspathinglosgridmap.h"
+#include "bspathfinding/bspathinglosmap.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/combat/combatbehaviortree.h"
 #include "game/ai/combat/combatcoverutilities.h"
@@ -42,7 +45,10 @@ public:
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     void operator=(const CombatPathingGoalPolicySearch & arPolicy);
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = GenerateClassType("CombatPathingGoalPolicySearch");
+        return uiclassType;
+    }
 protected:
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hActor;  // 0x8
     BSTSmartPointer<BSPathingLOSGridMap, BSTSmartPointerIntrusiveRefCount> spLOSGridMap;  // 0x10
@@ -70,7 +76,10 @@ public:
     void Setup(CombatNavmeshSearch * apSearch);
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = GenerateClassType("CombatPathingGoalPolicySearchWander");
+        return uiclassType;
+    }
 protected:
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hActor;  // 0x8
     BSTSmartPointer<BSPathingLOSGridMap, BSTSmartPointerIntrusiveRefCount> spLOSGridMap;  // 0x10
@@ -87,7 +96,10 @@ public:
     CombatPathingGoalPolicy::RESULT IsGoal(const CombatNavmeshSearchNode & arNode) const;
     float GetGoalHeuristic(const CombatNavmeshSearchNode & arNode) const;
     float GetHeuristic(const CombatNavmeshSearchNode & arNode) const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = GenerateClassType("CombatPathingGoalPolicyInvestigateLocation");
+        return uiclassType;
+    }
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     static const unsigned short usLOSNodeTagC;

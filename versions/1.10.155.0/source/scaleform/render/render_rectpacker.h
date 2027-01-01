@@ -35,7 +35,7 @@ public:
     void ClearAndRelease();
     void AddRect(unsigned int, unsigned int, unsigned int);
     void Pack();
-    unsigned __int64 GetNumPacks() const;
+    unsigned __int64 GetNumPacks() const { return Packs.GetSize(); }
     const Scaleform::Render::RectPacker::PackType & GetPack(unsigned __int64) const;
     const Scaleform::Render::RectPacker::RectType & GetRect(const Scaleform::Render::RectPacker::PackType &, unsigned int) const;
     unsigned __int64 GetNumFailed() const;

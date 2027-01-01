@@ -21,7 +21,7 @@ public:
     hkbHandle(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_rigidBody(flag) {}
     hkbHandle() {}
     void clear();
-    bool isValid() const;
+    bool isValid() const { return m_rigidBody != 0 || m_character != 0; }
     void getWorldFromHandleTransform(hkbPhysicsInterface *, hkTransformf &, const hkPointerMap<hkbCharacter *, hkbGeneratorOutput *, hkContainerHeapAllocator> *) const;
     void getExtrapolatedWorldFromHandle(hkbPhysicsInterface *, hkTransformf &, float) const;
     void operator=(const hkbHandle &);

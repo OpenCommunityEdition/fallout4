@@ -13,9 +13,9 @@ class VSBase {
 public:
     typedef Scaleform::GFx::AS3::Value ValueType;
     VSBase(Scaleform::GFx::AS3::Value *);
-    Scaleform::GFx::AS3::Value * GetCurrent() const;
+    Scaleform::GFx::AS3::Value * GetCurrent() const { return pCurrent; }
     unsigned __int64 GetSize() const;
-    Scaleform::GFx::AS3::Value & Top0() const;
+    Scaleform::GFx::AS3::Value & Top0() const { return *pCurrent; }
     Scaleform::GFx::AS3::Value & Top1() const;
     Scaleform::GFx::AS3::Value & TopN(unsigned short) const;
     Scaleform::GFx::AS3::Value & Back() { return *pCurrent; }

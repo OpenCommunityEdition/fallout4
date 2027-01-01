@@ -15,7 +15,7 @@ namespace BSAudioMonitor {
 class Receiver {
     BSAudioMonitor::Receiver & operator=(const BSAudioMonitor::Receiver &);
 public:
-    Receiver(const float & arfAmplitude);
+    Receiver(const float & arfAmplitude) : rfAmplitude(arfAmplitude) {}
     float QAmplitude() const { return rfAmplitude; }
     static BSAudioMonitor::Receiver NoMonitor;
 private:
@@ -25,7 +25,7 @@ private:
 class Request {
 public:
     Request(unsigned int auiID, float afSendLevel);
-    Request();
+    Request() : fSendLevel(0.0f), usMonitorID(0) {}
     float QSendLevel() const { return fSendLevel; }
     unsigned int QID() const { return usMonitorID; }
 private:
@@ -48,7 +48,7 @@ public:
     virtual void PostGameSoundUpdates();
     virtual unsigned int CreateMonitor(float) { return 0; }
     virtual void ReleaseMonitor(unsigned int) {}
-    virtual const BSAudioMonitor::Receiver GetReceiver(unsigned int);
+    virtual const BSAudioMonitor::Receiver GetReceiver(unsigned int) { return BSAudioMonitor::Receiver::NoMonitor; }
     virtual void GetDeviceInfo(BSStringT<char, -1, DynamicMemoryManagementPol> &);
     const BSAudioListener * GetListener() const;
     BSAudioListener * GetListener() { return pListener; }

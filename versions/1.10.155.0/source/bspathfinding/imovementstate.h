@@ -58,39 +58,43 @@ private:
     virtual bool DoGetSprinting() const = 0;
     virtual bool DoIsHovering() const = 0;
 public:
-    virtual ~IMovementState();
-    unsigned int GetNumericID() const;
-    float GetMovementRadius() const;
-    float GetMovementWidth() const;
-    float GetMovementLength() const;
-    float GetMovementHeight() const;
-    float GetMovementPitch() const;
-    float GetLookingHeight() const;
-    float GetPathingRadius() const;
-    bool GetUseVelocityObstacles() const;
-    unsigned int GetCollisionFilter() const;
-    void GetPathingLocation(BSPathingLocation & arRetLocation) const;
-    void GetLocation(NiPoint3 & arRetLocation) const;
-    void GetEulerAngles(NiPoint3 & arRetEulerAngles) const;
-    float GetMovementSpeed() const;
-    float GetAnimationSpeed() const;
-    float GetCurrentSpeed() const;
-    void GetRotationSpeed(NiPoint3 & arOutRotationSpeed) const;
-    void GetMovementRotation(NiPoint3 & arRetMovementRotation) const;
-    bool GetCurrentMaxSpeeds(Movement::MaxSpeeds & arRetMaxSpeeds) const;
-    bool MakeDefaultMovementParameters(BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount> & aspParameters) const;
-    const IMovementParameters & GetDefaultMovementParameters() const;
-    float GetFlightAngleGain() const;
-    IMovementState::CHARACTER_STATE GetCharacterState() const;
-    bool CanRotate() const;
-    bool UpdatePathingRequest(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> & arspRequest) const;
-    void GetFaceTargetSource(NiPoint3 & arLocation, NiPoint3 & arOrientation) const;
-    bool GetFaceTargetAllowRoll() const;
+    virtual ~IMovementState() {}
+    unsigned int GetNumericID() const { return DoGetNumericID(); }
+    float GetMovementRadius() const { return DoGetMovementRadius(); }
+    float GetMovementWidth() const { return DoGetMovementWidth(); }
+    float GetMovementLength() const { return DoGetMovementLength(); }
+    float GetMovementHeight() const { return DoGetMovementHeight(); }
+    float GetMovementPitch() const { return DoGetMovementPitch(); }
+    float GetLookingHeight() const { return DoGetLookingHeight(); }
+    float GetPathingRadius() const { return DoGetPathingRadius(); }
+    bool GetUseVelocityObstacles() const { return DoGetUseVelocityObstacles(); }
+    unsigned int GetCollisionFilter() const { return DoGetCollisionFilter(); }
+    void GetPathingLocation(BSPathingLocation & arRetLocation) const { DoGetPathingLocation(arRetLocation); }
+    void GetLocation(NiPoint3 & arRetLocation) const { DoGetLocation(arRetLocation); }
+    void GetEulerAngles(NiPoint3 & arRetEulerAngles) const { DoGetEulerAngles(arRetEulerAngles); }
+    float GetMovementSpeed() const { return DoGetMovementSpeed(); }
+    float GetAnimationSpeed() const { return DoGetAnimationSpeed(); }
+    float GetCurrentSpeed() const { return DoGetCurrentSpeed(); }
+    void GetRotationSpeed(NiPoint3 & arOutRotationSpeed) const { DoGetRotationSpeed(arOutRotationSpeed); }
+    void GetMovementRotation(NiPoint3 & arRetMovementRotation) const { DoGetMovementRotation(arRetMovementRotation); }
+    bool GetCurrentMaxSpeeds(Movement::MaxSpeeds & arRetMaxSpeeds) const { return DoGetCurrentMaxSpeeds(arRetMaxSpeeds); }
+    bool MakeDefaultMovementParameters(BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount> & aspParameters) const {
+        return DoMakeDefaultMovementParameters(aspParameters);
+    }
+    const IMovementParameters & GetDefaultMovementParameters() const { return DoGetDefaultMovementParameters(); }
+    float GetFlightAngleGain() const { return DoGetFlightAngleGain(); }
+    IMovementState::CHARACTER_STATE GetCharacterState() const { return DoGetCharacterState(); }
+    bool CanRotate() const { return DoCanRotate(); }
+    bool UpdatePathingRequest(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> & arspRequest) const {
+        return DoUpdatePathingRequest(arspRequest);
+    }
+    void GetFaceTargetSource(NiPoint3 & arLocation, NiPoint3 & arOrientation) const { DoGetFaceTargetSource(arLocation, arOrientation); }
+    bool GetFaceTargetAllowRoll() const { return DoGetFaceTargetAllowRoll(); }
     bool ShouldDecelerateToStop(const float afCurrentSpeedC, float & arfNonDecelerateStopDistance) const;
-    void GetMaxAngles(NiPoint3 & arMaxAngles) const;
-    void GetLookingLocation(NiPoint3 & arLocation) const;
-    bool GetSprinting() const;
-    bool IsHovering() const;
+    void GetMaxAngles(NiPoint3 & arMaxAngles) const { DoGetMaxAngles(arMaxAngles); }
+    void GetLookingLocation(NiPoint3 & arLocation) const { DoGetLookingLocation(arLocation); }
+    bool GetSprinting() const { return DoGetSprinting(); }
+    bool IsHovering() const { return DoIsHovering(); }
     void GetDirectionVector(NiPoint3 & arRetVector, bool abHeadingOnly) const;
     void GetDirectionAngles(NiPoint3 & arAngles, bool abHeadingOnly) const;
     float GetMovementHeading() const;

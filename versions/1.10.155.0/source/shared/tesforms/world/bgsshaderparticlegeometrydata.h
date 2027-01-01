@@ -49,7 +49,9 @@ public:
     virtual void InitItemImpl() { SetInitialized(true); }
     virtual void InitializeData();
     virtual void ClearData();
-    static bool IsFloatData(BGSShaderParticleGeometryData::DataID aeID);
+    static bool IsFloatData(BGSShaderParticleGeometryData::DataID aeID) {
+        return static_cast<unsigned int>(aeID) <= 6 || aeID == DATA_PARTICLE_DENSITY;
+    }
     static bool IsUIntData(BGSShaderParticleGeometryData::DataID aeID);
     static unsigned int QDefaultBoxSize() { return 0x1000; }
     void CreateShaderGeometry(float afWindMagnitude, float afWindAngle, NiPointer<BSGeometry> &aspOutGeom) const;

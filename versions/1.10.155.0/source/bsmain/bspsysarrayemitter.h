@@ -19,12 +19,12 @@ template <class T> class NiPointer;
 
 class PArrayPoint : public NiExtraData {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual NiObject *CreateClone(NiCloningProcess &);
     void CopyMembers(PArrayPoint *pDest, NiCloningProcess &arCloneData);
-    PArrayPoint();
+    PArrayPoint() : NiExtraData(TagS) {}
     static NiObject *CreateObject();
-    static const BSFixedString &Tag();
+    static const BSFixedString &Tag() { return TagS; }
     static const NiRTTI ms_RTTI;
 protected:
     static const BSFixedString TagS;
@@ -37,7 +37,7 @@ public:
         PAT_SPECIFICOBJS,
         PAT_NODES,
     };
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     void CopyMembers(BSPSysArrayEmitter *apDest, NiCloningProcess &arCloneData);
     virtual void LoadBinary(NiStream &arStream);
@@ -51,7 +51,7 @@ protected:
 public:
     BSPSysArrayEmitter(const char *apName, NiAVObject *apEmitter, BSPSysArrayEmitter::PARTICLEARRAYTYPE aeType, float afSpeed, float afSpeedV, float afDeclination, float afDeclinationV, float afPlanarAngle, float afPlanarAngleV, NiColorA aInitialColor, float afInitialRadius, float afLifeSpan, float afLifeSpanV, float afRadiusV);
     void SetArrayType(BSPSysArrayEmitter::PARTICLEARRAYTYPE);
-    BSPSysArrayEmitter::PARTICLEARRAYTYPE GetArrayType();
+    BSPSysArrayEmitter::PARTICLEARRAYTYPE GetArrayType() { return eType; }
     virtual void SetEmitterObj(NiAVObject *apEmitter);
     virtual void ProcessClone(NiCloningProcess &arCloneData);
     void SetupArray();

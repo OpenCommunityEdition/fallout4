@@ -27,7 +27,10 @@ class CombatFindCoverPathSpeedController : public CombatPathController {
 public:
     virtual void Update(CombatPath * apPath);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatFindCoverPathSpeedController");
+        return uiclassType;
+    }
 };
 
 class CombatPathingGoalPolicyFindFlankCover : public CombatPathingGoalPolicyFindCover {
@@ -36,7 +39,10 @@ public:
     CombatPathingGoalPolicyFindFlankCover() {}
     bool CheckAngle(const NiPoint3 & arLocation) const;
     CombatPathingGoalPolicy::RESULT IsGoal(const CombatNavmeshSearchNode & arNode) const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = GenerateClassType("CombatPathingGoalPolicyFindFlankCover");
+        return uiclassType;
+    }
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
 protected:
@@ -50,7 +56,10 @@ public:
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatChangePositionPathController");
+        return uiclassType;
+    }
 protected:
     unsigned int uiDirection;  // 0x18
 };

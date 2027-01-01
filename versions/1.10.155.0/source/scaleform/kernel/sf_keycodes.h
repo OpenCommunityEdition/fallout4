@@ -5,7 +5,7 @@ namespace Scaleform {
 class KeyModifiers {
 public:
     KeyModifiers(unsigned char);
-    KeyModifiers();
+    KeyModifiers() : States(0) {}
     void Reset();
     bool IsShiftPressed() const { return States & 1; }
     bool IsCtrlPressed() const { return (States >> 1) & 1; }

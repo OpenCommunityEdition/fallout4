@@ -67,7 +67,9 @@ public:
     void setRigidBodyLinearVelocity(hkReferencedObject *, const hkVector4f &) const;
     void getRigidBodyLinearVelocity(hkReferencedObject *, hkVector4f &) const;
     hkbRigidBodySetup::Type getRigidBodyType(hkReferencedObject *) const;
-    void setRigidBodyType(hkReferencedObject * rigidBody, hkbRigidBodySetup::Type type, hkbRagdollInterface * ragdollInterface) const;
+    void setRigidBodyType(hkReferencedObject * rigidBody, hkbRigidBodySetup::Type type, hkbRagdollInterface * ragdollInterface) const {
+        setRigidBodyTypeImpl(rigidBody, type, ragdollInterface);
+    }
     unsigned int getRigidBodyCollisionFilterInfo(hkReferencedObject *) const;
     void setRigidBodyCollisionFilterInfo(hkReferencedObject *, unsigned int) const;
     void disableRigidBodyCollision(hkReferencedObject *, hkReferencedObject *, int) const;

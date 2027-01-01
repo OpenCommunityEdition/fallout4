@@ -23,10 +23,10 @@ public:
     };
     BGSSoundKeywordMapping();
     virtual ~BGSSoundKeywordMapping();
-    const BGSSoundDescriptorForm *QDescriptor() const;
-    const BGSSoundDescriptorForm *QExteriorTail() const;
+    const BGSSoundDescriptorForm *QDescriptor() const { return pDescriptor; }
+    const BGSSoundDescriptorForm *QExteriorTail() const { return pExteriorTail; }
     const BSTSet<BGSKeyword *, BSTScatterTableDefaultHashPolicy> &QKeywordSet() const;
-    const BGSSoundDescriptorForm *QVATSDescriptor() const;
+    const BGSSoundDescriptorForm *QVATSDescriptor() const { return pVATSDescriptor; }
     float QVATSDescriptorThreshold() const { return fVATSDescThreshold; }
     const BGSSoundDescriptorForm *GetReverbDescriptor(unsigned int auiReverbClass) const;
     void GetSortedKeywordArray(BSScrapArray<const BGSKeyword *> &arOutputArray) const;

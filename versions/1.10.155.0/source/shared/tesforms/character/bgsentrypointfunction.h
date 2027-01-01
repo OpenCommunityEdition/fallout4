@@ -50,7 +50,9 @@ public:
         void (*pFunction)(TESObjectREFR *, BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE, unsigned char, void **, void *);
     };
     static void ExecuteFunction(BGSEntryPointFunction::ENTRY_POINT_FUNCTION aeFunction, TESObjectREFR *apPerkOwner, BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE aeFunctionType, unsigned char acArgumentCount, void **apFunctionArgument, void *apData);
-    static unsigned int GetArgumentCount(BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE aeFunctionType);
+    static unsigned int GetArgumentCount(BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE aeFunctionType) {
+        return EntryPointFunctionTypeArgumentCount[aeFunctionType];
+    }
     static const char *GetFunctionName(BGSEntryPointFunction::ENTRY_POINT_FUNCTION);
     static BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE GetFunctionType(BGSEntryPointFunction::ENTRY_POINT_FUNCTION);
 protected:
@@ -139,7 +141,7 @@ class BGSEntryPointFunctionDataAVAndValue : public BGSEntryPointFunctionData {
 public:
     BGSEntryPointFunctionDataAVAndValue(BGSPerk *apParent, unsigned short ausID);
     virtual BGSEntryPointFunctionData::ENTRY_POINT_FUNCTION_DATA GetType() const { return BGSEntryPointFunctionData::AV_AND_VALUE; }
-    const ActorValueInfo *QActorValue() const;
+    const ActorValueInfo *QActorValue() const { return pActorValue; }
     float QValue() { return fValue; }
     void SetActorValue(ActorValueInfo *apValue) { pActorValue = apValue; }
     void SetValue(float afValue) { fValue = afValue; }

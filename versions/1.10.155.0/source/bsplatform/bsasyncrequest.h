@@ -16,7 +16,7 @@ namespace BSPlatform {
 
 class BSAsyncRequestBase {
 public:
-    virtual ~BSAsyncRequestBase();
+    virtual ~BSAsyncRequestBase() {}
 private:
     BSAsyncRequestBase(const BSPlatform::BSAsyncRequestBase & rhs);
 public:
@@ -27,12 +27,12 @@ private:
 public:
     BSPlatform::BSAsyncRequestBase & operator=(BSPlatform::BSAsyncRequestBase && rhs);
     unsigned __int64 GetRequestId() const;
-    float GetRequestProgress() const;
-    void CancelRequest();
-    bnet::BNetError GetTerminationState() const;
-    __int64 GetCreateTime() const;
+    float GetRequestProgress() const { return asyncProxy.GetProgress(); }
+    void CancelRequest() { asyncProxy.Cancel(); }
+    bnet::BNetError GetTerminationState() const { return asyncProxy.GetTerminationState(); }
+    __int64 GetCreateTime() const { return iCreateTime; }
     const char * GetName() const;
-    unsigned int GetNameCrc32() const;
+    unsigned int GetNameCrc32() const { return uNameCrc32; }
 protected:
     void SetName(const char * apName);
     bnet::AsyncOperationProxy asyncProxy;  // 0x8

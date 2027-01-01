@@ -27,7 +27,7 @@ public:
         unsigned int uiIndex;
         bool bAlwaysLoaded;
     };
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual NiObject *CreateClone(NiCloningProcess &kCloning);
     void CopyMembers(BSParticleSystemManager *pDest, NiCloningProcess &arCloneData);
     BSParticleSystemManager();
@@ -53,9 +53,12 @@ public:
     void RemoveMasterParticleSystem(unsigned int auiIndex);
     void RemoveMasterParticleSystem(BSMasterParticleSystem *auiIndex);
     BSMasterParticleSystem *GetMasterParticleSystem(unsigned int auiIndex) const;
-    static BSParticleSystemManager *GetMasterParticleSystemManager();
-    static void SetMasterParticleSystemManager(BSParticleSystemManager *apInstance);
-    static void FreeMasterParticleSystemManager();
+    static BSParticleSystemManager *GetMasterParticleSystemManager() { return spInstance; }
+    static void SetMasterParticleSystemManager(BSParticleSystemManager *apInstance) { spInstance = apInstance; }
+    static void FreeMasterParticleSystemManager() {
+        spInstance->AttachParent(0);
+        spInstance = 0;
+    }
 protected:
     unsigned int FindChildIndex(NiAVObject *apChild);
     static bool ReplaceEmitterRecurse(NiAVObject *apObject, BSMasterParticleSystem *apMasterSystem);

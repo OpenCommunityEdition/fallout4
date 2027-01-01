@@ -15,7 +15,7 @@ public:
     virtual ~BSSaveDataSystemUtilityFile();
     void SetDirectoryName(const char * apcName);
     const char * QDirectoryName();
-    void SetSingleSave(bool abSingleSave);
+    void SetSingleSave(bool abSingleSave) { bSingleSave = abSingleSave; }
     bool QSingleSave();
     void SetSubTitle(const char * apcSubTitle);
     const char * QSubTitle();
@@ -25,21 +25,35 @@ public:
     const char * QCreateIconImagePath();
     void SetCreateIconImage(BSSaveDataSystemUtilityImage &);
     BSSaveDataSystemUtilityImage & QCreateIconImage();
-    void SetIconImage(BSSaveDataSystemUtilityImage & aImage);
+    void SetIconImage(BSSaveDataSystemUtilityImage & aImage) {
+        IconImage.iSize = aImage.iSize;
+        IconImage.iWidth = aImage.iWidth;
+        IconImage.iHeight = aImage.iHeight;
+        IconImage.pBuffer = aImage.pBuffer;
+    }
     BSSaveDataSystemUtilityImage & QIconImage();
     void SetIconImagePath(const char *);
     const char * QIconImagePath();
     void SetBackgroundImagePath(const char *);
     const char * QBackgroundImagePath();
-    void SetBackgroundImage(BSSaveDataSystemUtilityImage & aImage);
+    void SetBackgroundImage(BSSaveDataSystemUtilityImage & aImage) {
+        BackgroundImage.iSize = aImage.iSize;
+        BackgroundImage.iWidth = aImage.iWidth;
+        BackgroundImage.iHeight = aImage.iHeight;
+        BackgroundImage.pBuffer = aImage.pBuffer;
+    }
     BSSaveDataSystemUtilityImage & QBackgroundImage();
     void SetCurrentUserOwnsData(bool);
-    bool QCurrentUserOwnsData();
+    bool QCurrentUserOwnsData() { return bCurrentUserOwnsData; }
     void SetUpdateMostRecentEntry(bool);
     bool QUpdateMostRecentEntry();
-    void SetSaveCompleteCallback(void (*apSaveCompleteCallback)(BSSaveDataSystemUtility::RESULT, BSSaveDataSystemUtilityFile *&));
+    void SetSaveCompleteCallback(void (*apSaveCompleteCallback)(BSSaveDataSystemUtility::RESULT, BSSaveDataSystemUtilityFile *&)) {
+        pSaveCompleteCallback = apSaveCompleteCallback;
+    }
     void (*QSaveCompleteCallback())(BSSaveDataSystemUtility::RESULT, BSSaveDataSystemUtilityFile *&);
-    void SetLoadCompleteCallback(void (*apLoadCompleteCallback)(BSSaveDataSystemUtility::RESULT, BSSaveDataSystemUtilityFile *&));
+    void SetLoadCompleteCallback(void (*apLoadCompleteCallback)(BSSaveDataSystemUtility::RESULT, BSSaveDataSystemUtilityFile *&)) {
+        pLoadCompleteCallback = apLoadCompleteCallback;
+    }
     void (*QLoadCompleteCallback())(BSSaveDataSystemUtility::RESULT, BSSaveDataSystemUtilityFile *&);
     virtual bool Open(bool, bool) = 0;
     virtual void Seek(__int64, int) = 0;

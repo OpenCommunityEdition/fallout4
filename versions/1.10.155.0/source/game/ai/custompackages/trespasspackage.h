@@ -9,7 +9,7 @@ class TESForm;
 namespace Trespass {
 
 struct Event {
-    Event(const Actor * apTrespasser);
+    Event(const Actor * apTrespasser) : pTrespasser(apTrespasser) {}
     const Actor * pTrespasser;  // 0x0
 };
 
@@ -23,7 +23,7 @@ public:
     float GetWarningTimer() { return fwarningtimer; }
     int GetWarning() { return iwarning; }
     void ModWarning(int ainumb);
-    void ModWarningTimer(float aftime);
+    void ModWarningTimer(float aftime) { fwarningtimer = aftime + fwarningtimer; }
     TESForm * GetTrespassOwner() { return pOwner; }
     void SetTrespassOwner(TESForm *);
     void SetCrimeNumber(int ainumb) { iCrimeNumber = ainumb; }

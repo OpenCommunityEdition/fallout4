@@ -5,7 +5,7 @@ class BSSaveDataSystemUtilityImage;
 class BSSaveDataSystemUtilityImage {
 public:
     BSSaveDataSystemUtilityImage(const BSSaveDataSystemUtilityImage &);
-    BSSaveDataSystemUtilityImage();
+    BSSaveDataSystemUtilityImage() : iSize(0), iWidth(0), iHeight(0), pBuffer(0) {}
     BSSaveDataSystemUtilityImage & operator=(const BSSaveDataSystemUtilityImage & arRhs) {
         iSize = arRhs.iSize;
         iWidth = arRhs.iWidth;

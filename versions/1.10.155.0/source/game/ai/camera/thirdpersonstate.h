@@ -45,8 +45,11 @@ public:
     void GetRootOffset(NiPoint3 & arOffset);
     NiAVObject * QCameraNode() { return p3rdPersonCameraObj; }
     const NiPoint2 & QFreeRotation() const { return FreeRotation; }
-    void SetFreeRotation(const NiPoint2 & arRotation);
-    void ModFreeRotation(const NiPoint2 & arMod);
+    void SetFreeRotation(const NiPoint2 & arRotation) { FreeRotation = arRotation; }
+    void ModFreeRotation(const NiPoint2 & arMod) {
+        FreeRotation.x = arMod.x + FreeRotation.x;
+        FreeRotation.y = arMod.y + FreeRotation.y;
+    }
     virtual bool ShouldHandleEvent(const InputEvent * apEvent);
     virtual void HandleEvent(const ButtonEvent * apEvent);
     void SetPreserveFreeRotation(bool abFlag) { bPreserveRotation = abFlag; }

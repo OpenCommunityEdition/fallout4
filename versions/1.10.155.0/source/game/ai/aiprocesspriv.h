@@ -62,7 +62,7 @@ template <int T, int U> class BSUntypedPointerHandle;
 struct ObjectstoAcquire {
     ObjectstoAcquire(const ObjectstoAcquire & arOther);
     ObjectstoAcquire();
-    ~ObjectstoAcquire();
+    ~ObjectstoAcquire() {}
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRef;  // 0x0
     TESBoundObject * pObject;  // 0x8
     int iamount;  // 0x10
@@ -84,12 +84,18 @@ struct EvaluateForAcquire_Results {
 };
 
 struct MiddleLowProcessData {
-    MiddleLowProcessData();
+    MiddleLowProcessData() : iHourPackageEvaluated(0) {}
     int iHourPackageEvaluated;  // 0x0
 };
 
 struct SubGraphIdleRootData {
-    SubGraphIdleRootData(const SubgraphIdentifier & arSubGraphID, const BSFixedString & arIdleRoot, bool abForFirstPerson);
+    SubGraphIdleRootData(const SubgraphIdentifier & arSubGraphID, const BSFixedString & arIdleRoot, bool abForFirstPerson) :
+        SubGraphID(arSubGraphID),
+        IdleRootName(arIdleRoot),
+        cCount(0),
+        cActiveCount(0),
+        bForFirstPerson(abForFirstPerson) {
+    }
     SubgraphIdentifier SubGraphID;  // 0x0
     BSFixedString IdleRootName;  // 0x8
     unsigned char cCount;  // 0x10

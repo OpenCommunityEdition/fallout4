@@ -37,19 +37,19 @@ protected:
     virtual const char * DoGetDebugID() const = 0;
     virtual bool DoGetTryPlayThroughController() const = 0;
 public:
-    bool GetUsesHRTF() const;
-    bool GetHasSpeakerBias() const;
-    bool GetAttenuatesWithDistance() const;
-    bool GetUseDoppler() const;
-    bool GetUseSoSDelay() const;
-    bool GetAudibility(float afDistance) const;
+    bool GetUsesHRTF() const { return DoGetUsesHRTF(); }
+    bool GetHasSpeakerBias() const { return DoGetHasSpeakerBias(); }
+    bool GetAttenuatesWithDistance() const { return DoGetAttenuatesWithDistance(); }
+    bool GetUseDoppler() const { return DoGetUseDoppler(); }
+    bool GetUseSoSDelay() const { return DoGetUseSoSDelay(); }
+    bool GetAudibility(float afDistance) const { return DoGetAudibility(afDistance); }
     bool GetSpeakerBias(unsigned int auiSrcChannels, unsigned int auiChannel, float (&arLevelA)[8]) const;
-    const BSISoundOutputModel::BSIAttenuationCharacteristics * GetAttenuation() const;
+    const BSISoundOutputModel::BSIAttenuationCharacteristics * GetAttenuation() const { return DoGetAttenuation(); }
     unsigned int GetSupportedInputChannels() const;
-    float GetReverbSendLevel() const;
-    bool GetSupportsMonitor(unsigned int auiMonitorID) const;
-    unsigned short GetStaticAttenuation() const;
-    const BSIAudioEffectChain * GetEffectChain() const;
+    float GetReverbSendLevel() const { return DoGetReverbSendLevel(); }
+    bool GetSupportsMonitor(unsigned int auiMonitorID) const { return DoGetSupportsMonitor(auiMonitorID); }
+    unsigned short GetStaticAttenuation() const { return DoGetStaticAttenuation(); }
+    const BSIAudioEffectChain * GetEffectChain() const { return DoGetEffectChain(); }
     const char * GetDebugID() const;
     bool GetTryPlayThroughController() const;
     static const unsigned int uiSpeakerIndexFL;

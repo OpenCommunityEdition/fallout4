@@ -1,7 +1,12 @@
 #pragma once
+#include "bscore/bsassert.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\ai\\combat\\combatpathingrequestgeneric.inl"
 
 template <class T, class U>
 void CombatPathingRequestGeneric<T, U>::CopyTo(BSPathingRequest *apRequest) const {
+    BSASSERT(15, GetType() == apRequest->GetType(), "Request types do not match");
     CombatPathingRequest::CopyTo(apRequest);
     CombatPathingRequestGeneric *prequest = static_cast<CombatPathingRequestGeneric *>(apRequest);
     prequest->GoalData = GoalData;

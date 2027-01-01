@@ -22,9 +22,14 @@ struct UIShaderColors {
     bool HasBackgroundQuad() const { return EnabledStates & 1; }
     bool HasColorEffects() const;
     bool HasVerticalGradient() const;
-    void ClearFlag(unsigned int aFlags);
+    void ClearFlag(unsigned int aFlags) { EnabledStates &= ~aFlags; }
     void SetFlag(unsigned int aFlags) { EnabledStates |= aFlags; }
-    void UpdateFlag(unsigned int aFlags, bool aSet);
+    void UpdateFlag(unsigned int aFlags, bool aSet) {
+        if (aSet)
+            EnabledStates |= aFlags;
+        else
+            EnabledStates &= ~aFlags;
+    }
     bool HasFlag(unsigned int aFlags) const { return (EnabledStates & aFlags) != 0; }
     NiRect<float> BackgroundQuad;  // 0x0
     NiColorA BackgroundColor;  // 0x10

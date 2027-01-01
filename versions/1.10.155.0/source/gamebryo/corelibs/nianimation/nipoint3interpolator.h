@@ -20,7 +20,7 @@ class NiStream;
 
 class NiPoint3Interpolator : public NiKeyBasedInterpolator {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual NiObject *CreateClone(NiCloningProcess &kCloning);
     void CopyMembers(NiPoint3Interpolator *pkDest, NiCloningProcess &kCloning);
     virtual void LoadBinary(NiStream &kStream);
@@ -31,15 +31,25 @@ public:
     static NiObject *CreateObject();
     NiPoint3Interpolator(NiPoint3 pkPoint3Data);
     NiPoint3Interpolator(NiPosData *pkPoint3Data);
-    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, NiQuaternion &kValue);
-    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, NiColorA &kValue);
-    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, float &kValue);
-    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, NiQuatTransform &kValue);
-    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, bool &kValue);
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, NiQuaternion &kValue) {
+        return NiInterpolator::Update(fTime, pkInterpTarget, kValue);
+    }
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, NiColorA &kValue) {
+        return NiInterpolator::Update(fTime, pkInterpTarget, kValue);
+    }
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, float &kValue) {
+        return NiInterpolator::Update(fTime, pkInterpTarget, kValue);
+    }
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, NiQuatTransform &kValue) {
+        return NiInterpolator::Update(fTime, pkInterpTarget, kValue);
+    }
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, bool &kValue) {
+        return NiInterpolator::Update(fTime, pkInterpTarget, kValue);
+    }
     virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, NiPoint3 &kValue);
     virtual bool IsPoint3ValueSupported() const;
     NiPosData *GetPoint3Data() const;
-    void SetPoint3Data(NiPosData *pkPoint3Data);
+    void SetPoint3Data(NiPosData *pkPoint3Data) { m_spPoint3Data = pkPoint3Data; }
     void SetPoseValue(NiPoint3 kPoseValue);
     NiPosKey *GetKeys(unsigned int &uiNumKeys, NiAnimationKey::KeyType &eType, unsigned char &ucSize) const;
     void ReplaceKeys(NiPosKey *, unsigned int, NiAnimationKey::KeyType);

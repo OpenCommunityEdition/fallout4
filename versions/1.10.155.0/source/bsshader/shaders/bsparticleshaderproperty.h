@@ -24,54 +24,54 @@ public:
     virtual bool SetupGeometry(BSGeometry *);
     BSGeometry * QGeometry() const;
     virtual BSShaderProperty::RenderPassArray * GetRenderPasses(BSGeometry *, unsigned int, BSShaderAccumulator *);
-    BSParticleShaderCubeEmitter * GetEnvCube() const;
+    BSParticleShaderCubeEmitter * GetEnvCube() const { return pCubeEmitter; }
     BSParticleShaderSnowEmitter * GetEnvCubeSnow() const;
     BSParticleShaderRainEmitter * GetEnvCubeRain() const;
     virtual NiTexture * GetBaseTexture() const;
-    NiTexture * GetTexture() const;
+    NiTexture * GetTexture() const { return spBaseTexture; }
     void SetTexture(NiTexture *);
-    NiTexture * GetPaletteTexture() const;
+    NiTexture * GetPaletteTexture() const { return spPaletteTexture; }
     void SetPaletteTexture(NiTexture *);
     static float * GetWindData();
     static void SetWindData(NiPoint3, float);
     static float * GetInstanceIndex();
-    float GetLifetime() const;
-    float GetLifeVar() const;
-    float GetNormalSpeed() const;
-    float GetNormalSpeedVar() const;
-    float GetNormalAcceleration() const;
-    const NiPoint3 & GetVelocity() const;
-    const NiPoint3 & GetAcceleration() const;
-    float GetBirthOffset() const;
-    float GetBirthOffsetRange() const;
-    float GetRotate() const;
-    float GetRotateVar() const;
-    float GetRotateSpeed() const;
-    float GetRotateSpeedVar() const;
+    float GetLifetime() const { return fLifetime; }
+    float GetLifeVar() const { return fLifeVar; }
+    float GetNormalSpeed() const { return fNormalSpeed; }
+    float GetNormalSpeedVar() const { return fNormalSpeedVar; }
+    float GetNormalAcceleration() const { return fNormalAcceleration; }
+    const NiPoint3 & GetVelocity() const { return Velocity; }
+    const NiPoint3 & GetAcceleration() const { return Acceleration; }
+    float GetBirthOffset() const { return fBirthOffset; }
+    float GetBirthOffsetRange() const { return fBirthOffsetRange; }
+    float GetRotate() const { return fRotate; }
+    float GetRotateVar() const { return fRotateVar; }
+    float GetRotateSpeed() const { return fRotateSpeed; }
+    float GetRotateSpeedVar() const { return fRotateSpeedVar; }
     bool GetTextureAnimated() const;
-    unsigned int GetStartFrame() const;
-    unsigned int GetStartFrameVar() const;
-    unsigned int GetEndFrame() const;
-    unsigned int GetLoopStartFrame() const;
-    unsigned int GetLoopStartVar() const;
-    unsigned int GetFrameCount() const;
-    unsigned int GetFrameCountVar() const;
-    float GetColorScale() const;
-    const NiColorA & GetColor1() const;
-    const NiColorA & GetColor2() const;
-    const NiColorA & GetColor3() const;
-    float GetColorTime1() const;
-    float GetColorTime2() const;
-    float GetColorTime3() const;
-    float GetScale1() const;
-    float GetScale2() const;
-    float GetScaleTime1() const;
-    float GetScaleTime2() const;
-    bool GetWorldSpace() const;
-    unsigned int GetTextureCountX() const;
-    unsigned int GetTextureCountY() const;
-    const NiPoint3 & GetWindPoint() const;
-    float GetWindSpeed() const;
+    unsigned int GetStartFrame() const { return uiStartFrame; }
+    unsigned int GetStartFrameVar() const { return uiStartFrameVar; }
+    unsigned int GetEndFrame() const { return uiEndFrame; }
+    unsigned int GetLoopStartFrame() const { return uiLoopStartFrame; }
+    unsigned int GetLoopStartVar() const { return uiLoopStartVar; }
+    unsigned int GetFrameCount() const { return uiFrameCount; }
+    unsigned int GetFrameCountVar() const { return uiFrameCountVar; }
+    float GetColorScale() const { return fColorScale; }
+    const NiColorA & GetColor1() const { return Color1; }
+    const NiColorA & GetColor2() const { return Color2; }
+    const NiColorA & GetColor3() const { return Color3; }
+    float GetColorTime1() const { return ColorTime1; }
+    float GetColorTime2() const { return ColorTime2; }
+    float GetColorTime3() const { return ColorTime3; }
+    float GetScale1() const { return Scale1; }
+    float GetScale2() const { return Scale2; }
+    float GetScaleTime1() const { return ScaleTime1; }
+    float GetScaleTime2() const { return ScaleTime2; }
+    bool GetWorldSpace() const { return bWorldspace; }
+    unsigned int GetTextureCountX() const { return uiTextureCountX; }
+    unsigned int GetTextureCountY() const { return uiTextureCountY; }
+    const NiPoint3 & GetWindPoint() const { return WindPoint; }
+    float GetWindSpeed() const { return fWindSpeed; }
     void SetLifetime(float);
     void SetLifeVar(float);
     void SetNormalSpeed(float);

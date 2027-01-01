@@ -19,7 +19,7 @@ public:
     virtual bool WriteSetting(Setting & arSetting);
     virtual bool ReadSetting(Setting & arSetting);
     virtual bool Close();
-    TESFile * File();
+    TESFile * File() { return static_cast<TESFile *>(pHandle); }
     static void InstallReadWritePolicy(const GameSettingCollection::ReadWritePolicy & arRWPolicy);
     static unsigned int iMapSize;
 private:

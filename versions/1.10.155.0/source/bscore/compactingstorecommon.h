@@ -27,10 +27,13 @@ struct FreeBlock : public CompactingStore::BlockHeader {
 
 class HandleType {
 public:
-    HandleType(const CompactingStore::HandleType & aRhs);
-    HandleType();
-    ~HandleType();
-    CompactingStore::HandleType & operator=(const CompactingStore::HandleType & aRhs);
+    HandleType(const CompactingStore::HandleType & aRhs) : pStoreBlock(aRhs.pStoreBlock) {}
+    HandleType() : pStoreBlock(0) {}
+    ~HandleType() { pStoreBlock = 0; }
+    CompactingStore::HandleType & operator=(const CompactingStore::HandleType & aRhs) {
+        pStoreBlock = aRhs.pStoreBlock;
+        return *this;
+    }
     void Access(CompactingStore::Accessor & arAccess) const;
     bool operator==(const CompactingStore::HandleType &) const;
     bool operator!=(const CompactingStore::HandleType &) const;

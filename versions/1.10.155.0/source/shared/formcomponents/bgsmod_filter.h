@@ -55,7 +55,7 @@ union TypeUnion {
 
 class Value {
 public:
-    Value(unsigned int);
+    Value(unsigned int) : eOP(BGSMod::Filter::OP_NONE) { uValue.c = 0; }
     void CheckType(BGSMod::Filter::OP aeType) const {}
     void Set(BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> *aiValue) {
         eOP = BGSMod::Filter::OP_PAIRS;
