@@ -1,0 +1,32 @@
+#pragma once
+#include "shared/ai/tescondition.h"
+#include "shared/formcomponents/tesform.h"
+#include "shared/formcomponents/tesfullname.h"
+
+class TESFile;
+
+class BGSColorForm : public TESForm, public TESFullName {
+public:
+    BGSColorForm();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void InitItemImpl();
+    virtual bool Load(TESFile * apFile);
+    unsigned int QColor() const;
+    void SetColor(unsigned int);
+    float QRemappingIndex() const;
+    void SetRemappingIndex(float);
+    bool QPlayable() const;
+    void SetPlayable(bool);
+    bool QIsRemappingIndex() const;
+    bool QUsesExtendedLUT() const;
+    void SetUsesExtendLUT(bool);
+    const TESCondition & QConditions() const;
+protected:
+    union {
+        unsigned int uiColor;  // 0x30
+        float fRemappingIndex;  // 0x30
+    };
+    TESCondition Conditions;  // 0x38
+    unsigned int uiFlags;  // 0x40
+};

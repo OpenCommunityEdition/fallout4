@@ -1,0 +1,48 @@
+#pragma once
+#include "bsmain/bstarrayptr.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
+
+class BSPathingAvoidNode;
+class BSPathingAvoidNodeArray;
+class BSPathingStreamRead;
+class BSPathingStreamWrite;
+class BSTArrayHeapAllocator;
+class NiPoint3;
+
+class BSPathingAvoidNode {
+public:
+    enum AVOID_NODE_TYPE {
+        AVOID_NODE_SPHERE,
+        AVOID_NODE_CYLINDER,
+        AVOID_NODE_SPHERE_ACTOR,
+        AVOID_NODE_SPHERE_TARGET,
+        AVOID_NODE_SPHERE_THREAT,
+        AVOID_NODE_SPHERE_OBSTACLE,
+    };
+    BSPathingAvoidNode(const BSPathingAvoidNode & aAvoidNode);
+    BSPathingAvoidNode(const NiPoint3 & arPoint1, const NiPoint3 & arPoint2, float afRadius, float afCost);
+    BSPathingAvoidNode(const NiPoint3 & arPoint1, float arPoint2, float afRadius, BSPathingAvoidNode::AVOID_NODE_TYPE afCost);
+    BSPathingAvoidNode(const NiPoint3 & arPoint, float afRadius, float afCost);
+    BSPathingAvoidNode();
+    float GetCostForPoint(const NiPoint3 & arPoint) const;
+    BSPathingAvoidNode::AVOID_NODE_TYPE GetType() const;
+    const NiPoint3 & GetPoint1() const;
+    const NiPoint3 & GetPoint2() const;
+    float GetRadius() const;
+    float GetCost() const;
+    void Write(BSPathingStreamWrite & arStream) const;
+    void Read(BSPathingStreamRead & arStream);
+protected:
+    NiPoint3 Point1;  // 0x0
+    NiPoint3 Point2;  // 0xc
+    float fRadius;  // 0x18
+    float fCost;  // 0x1c
+    BSPathingAvoidNode::AVOID_NODE_TYPE eType;  // 0x20
+};
+
+class BSPathingAvoidNodeArray : public BSTArrayRefCounted<BSPathingAvoidNode, BSTArrayHeapAllocator> {
+public:
+    float GetCostForPoint(const NiPoint3 & arPoint) const;
+    float ComputeCenter(const NiPoint3 & arStartPoint, NiPoint3 & arCenter) const;
+    BSPathingAvoidNodeArray * Clone() const;
+};

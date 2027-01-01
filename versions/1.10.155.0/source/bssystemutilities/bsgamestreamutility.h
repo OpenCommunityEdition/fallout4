@@ -1,0 +1,26 @@
+#pragma once
+
+class BSGameStreamUtility;
+
+class BSGameStreamUtility {
+public:
+    virtual ~BSGameStreamUtility();
+    virtual bool IsChunkInstalled(unsigned int aChunkId);
+protected:
+    virtual void doInitialize(bool aSkipStreamInstall, bool aFakeInstallEnabled, unsigned int aFakeInstallETA, unsigned int aFirstChunkId, unsigned int aLastChunkId, bool aSetHighInstallPriority, bool aEmulationMode);
+    virtual void doDestroy();
+    virtual float doGetInstallProgress();
+    virtual bool doGetAllGameDataAvailable();
+public:
+    static BSGameStreamUtility & QInstance();
+    void Initialize(bool aSkipStreamInstall, bool aFakeInstallEnabled, unsigned int aFakeInstallETA, unsigned int aFirstChunkId, unsigned int aLastChunkId, bool aSetHighInstallPriority, bool aEmulationMode);
+    void Destroy();
+    float GetInstallProgress();
+    bool IsAllGameDataAvailable();
+protected:
+    bool EmulationMode;  // 0x8
+    bool SkipStreamInstall;  // 0x9
+    bool HighPriorityInstallation;  // 0xa
+    unsigned int FirstChunkId;  // 0xc
+    unsigned int LastChunkId;  // 0x10
+};

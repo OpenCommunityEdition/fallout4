@@ -1,0 +1,309 @@
+#pragma once
+#include "bscore/bssimplelist.h"
+#include "bscore/bstarray.h"
+#include "shared/ai/tescondition.h"
+#include "shared/formcomponents/bgskeywordform.h"
+#include "shared/formcomponents/bgsmenudisplayobject.h"
+#include "shared/formcomponents/tesform.h"
+#include "shared/formcomponents/tesformdef.h"
+#include "shared/formcomponents/tesfullname.h"
+#include "shared/magic/effectarchetype.h"
+#include "shared/magic/magicsystemdefs.h"
+#include "shared/misc/bgslocalizedstring.h"
+
+class ActorValueInfo;
+class BGSArtObject;
+class BGSDualCastData;
+class BGSExplosion;
+class BGSImpactData;
+class BGSImpactDataSet;
+class BGSKeyword;
+class BGSPerk;
+class BGSProjectile;
+class BGSReferenceEffect;
+class BGSSoundDescriptorForm;
+class BSTArrayHeapAllocator;
+class EffectSetting;
+class SpellItem;
+class TBO_InstanceData;
+class TESEffectShader;
+class TESFile;
+class TESImageSpaceModifier;
+class TESObjectLIGH;
+class TESObjectREFR;
+namespace BSStreamer { class ScrapStreamer; }
+
+class EffectSetting : public TESForm, public TESFullName, public BGSMenuDisplayObject, public BGSKeywordForm {
+public:
+    enum EffectFlag {
+        HOSTILE = 1,
+        RECOVER,
+        DETRIMENTAL = 4,
+        SNAP_TO_NAVMESH = 8,
+        NO_HIT_EVENT = 16,
+        DYNAMIC_RESTART = 32,
+        DISPEL_SAME_KEYWORD = 256,
+        NO_DURATION = 512,
+        NO_MAGNITUDE = 0x400,
+        NO_AREA = 0x800,
+        PERSIST = 0x1000,
+        CREATE_SPELLMAKING = 0x2000,
+        GORY_VISUALS = 0x4000,
+        HIDDEN = 0x8000,
+        NO_RECAST = 0x20000,
+        USE_ASSOCIATED_WEAPON = 0x40000,
+        DIFFICULTY_AFFECTS_MAGNITUDE = 0x80000,
+        DIFFICULTY_AFFECTS_DURATION = 0x100000,
+        POWER_AFFECTS_MAGNITUDE = 0x200000,
+        POWER_AFFECTS_DURATION = 0x400000,
+        DISABLED = 0x1000000,
+        BARRIER_EFFECT = 0x2000000,
+        PAINLESS = 0x4000000,
+        NO_HIT_EFFECT = 0x8000000,
+        NO_DEATH_DISPEL = 0x10000000,
+        HAVOK_EXPLOSION = 0x20000000,
+        ACCUMULATE = 0x40000000,
+    };
+    struct EffectSettingData {
+        EffectSettingData();
+        unsigned int iFlags;  // 0x0
+        float fBaseCost;  // 0x4
+        TESForm * pAssociatedForm;  // 0x8
+        ActorValueInfo * pAssociatedSkill;  // 0x10
+        ActorValueInfo * pResistVariable;  // 0x18
+        short iNumCounterEffects;  // 0x20
+        TESObjectLIGH * pLight;  // 0x28
+        float fTaperWeight;  // 0x30
+        TESEffectShader * pEffectShader;  // 0x38
+        TESEffectShader * pEnchantEffect;  // 0x40
+        int iMinimumSkill;  // 0x48
+        int iSpellmakingArea;  // 0x4c
+        float fSpellmakingChargeTime;  // 0x50
+        float fTaperCurve;  // 0x54
+        float fTaperDuration;  // 0x58
+        float fSecondaryAVWeight;  // 0x5c
+        EffectArchetypes::ArchetypeID eArchetype;  // 0x60
+        ActorValueInfo * pPrimaryAV;  // 0x68
+        BGSProjectile * pProjectileBase;  // 0x70
+        BGSExplosion * pExplosion;  // 0x78
+        MagicSystem::CastingType eCastingType;  // 0x80
+        MagicSystem::Delivery eDelivery;  // 0x84
+        ActorValueInfo * pSecondaryAV;  // 0x88
+        BGSArtObject * pCastingArt;  // 0x90
+        BGSArtObject * pHitEffectArt;  // 0x98
+        BGSImpactDataSet * pImpactDataSet;  // 0xa0
+        float fSkillUsageMult;  // 0xa8
+        BGSDualCastData * pDualCastData;  // 0xb0
+        float fDualCastScale;  // 0xb8
+        BGSArtObject * pEnchantEffectArt;  // 0xc0
+        BGSReferenceEffect * pHitVisuals;  // 0xc8
+        BGSReferenceEffect * pEnchantVisuals;  // 0xd0
+        SpellItem * pEquipAbility;  // 0xd8
+        TESImageSpaceModifier * pImageSpaceMod;  // 0xe0
+        BGSPerk * pPerk;  // 0xe8
+        SOUND_LEVEL eCastingSoundLevel;  // 0xf0
+        float fAIScore;  // 0xf4
+        float fAIDelayTime;  // 0xf8
+    };
+    struct SoundPair {
+        SoundPair(MagicSystem::SoundID aeID, BGSSoundDescriptorForm * apSound);
+        void LoadFrom(const BSStreamer::ScrapStreamer & arStreamer);
+        static unsigned int GetSaveSize();
+        bool operator==(const EffectSetting::SoundPair &) const;
+        MagicSystem::SoundID eID;  // 0x0
+        BGSSoundDescriptorForm * pSound;  // 0x8
+    };
+    EffectSetting();
+    virtual ~EffectSetting();
+    virtual bool Load(TESFile * apFile);
+    virtual void InitItemImpl();
+    virtual void Copy(TESForm * apCopy);
+    virtual void ClearData();
+    bool IsFlagSet(EffectSetting::EffectFlag aiFlag) const;
+    bool IsFlagSetAll(unsigned int aiFlags) const;
+    bool IsFlagSetAny(unsigned int aiFlags) const;
+    void SetFlag(EffectSetting::EffectFlag aiFlag, bool abValue);
+    void Disable();
+    void Enable();
+    bool IsDisabled() const;
+    bool ShouldNegateMagnitude(const ActorValueInfo & arActorValue);
+    bool IsAssociatedFormUsed();
+    bool IsAssociatedActorValueUsed() const;
+    bool IsSecondaryActorValueUsed() const;
+    bool IsKeywordUsed() const;
+    bool IsScriptEffect() const;
+    bool IsBarrierEffect() const;
+    bool CreatesProjectileOnLocation() const;
+    bool IsSummonCreatureEffect() const;
+    const BGSLocalizedString & GetEffectName() const;
+    void SetEffectName(const char * apEffectName);
+    float QBaseCost() const;
+    void SetBaseCost(float afBaseCost);
+    TESForm * QAssociatedForm() const;
+    void SetAssociatedForm(TESForm *);
+    const ActorValueInfo * QPrimaryAV() const;
+    void SetPrimaryAV(ActorValueInfo * apInfo);
+    const ActorValueInfo * QSecondaryAV() const;
+    void SetSecondaryAV(ActorValueInfo * apInfo);
+    float GetSecondaryAVWeight() const;
+    void SetSecondaryAVWeight(float afWeight);
+    bool QTaperEligible() const;
+    float GetTaperDuration() const;
+    void SetTaperDuration(float afDuration);
+    float GetTaperWeight() const;
+    void SetTaperWeight(float afWeight);
+    float GetTaperCurve() const;
+    void SetTaperCurve(float afCurve);
+    const ActorValueInfo * QAssociatedSkill() const;
+    void SetAssociatedSkill(ActorValueInfo * apSkill);
+    const BSSimpleList<EffectSetting *> & QCounterEffects() const;
+    int QNumCounterEffects() const;
+    void SetCounterEffects(const BSSimpleList<EffectSetting *> & arCounterEffects);
+    const ActorValueInfo * GetResistanceVariable() const;
+    static EffectSetting * CreateFilter();
+    bool FilterCompare(EffectSetting * apFilter, bool abAnyFlags, unsigned int aiFlagsNotSet);
+    TESObjectLIGH * QLight() const;
+    void SetLight(TESObjectLIGH *);
+    TESImageSpaceModifier * QImageSpaceMod() const;
+    void SetImageSpaceMod(TESImageSpaceModifier *);
+    TESEffectShader * QEffectShader() const;
+    void SetEffectShader(TESEffectShader *);
+    TESEffectShader * QEnchantEffectShader() const;
+    void SetEnchantEffectShader(TESEffectShader *);
+    BGSArtObject * QEnchantEffectArt() const;
+    void SetEnchantEffectArt(BGSArtObject *);
+    void SetProjectile(BGSProjectile * apProjectile);
+    BGSProjectile * QProjectile() const;
+    void SetExplosion(BGSExplosion *);
+    BGSExplosion * QExplosion() const;
+    EffectArchetypes::ArchetypeID QEffectArchetype() const;
+    void SetEffectArchetype(EffectArchetypes::ArchetypeID aeID);
+    void SetCastingType(MagicSystem::CastingType aeCastingType);
+    MagicSystem::CastingType QCastingType() const;
+    void SetDelivery(MagicSystem::Delivery aeDelivery);
+    MagicSystem::Delivery QDelivery() const;
+    virtual const char * GetObjectTypeName() const;
+    BGSArtObject * QCastingArt() const;
+    void SetCastingArt(BGSArtObject *);
+    BGSArtObject * QHitEffectArt() const;
+    void SetHitEffectArt(BGSArtObject *);
+    BGSReferenceEffect * QHitVisuals() const;
+    BGSReferenceEffect * QEnchantVisuals() const;
+    BGSImpactDataSet * QImpactDataSet() const;
+    void SetImpactDataSet(BGSImpactDataSet *);
+    BGSImpactData * GetImpactData(bool abDualCasting, unsigned int aehkMatType);
+    float QSkillUsageMult() const;
+    void SetSkillUsageMult(float afVal);
+    BGSKeyword * GetAssociatedKeyword() const;
+    virtual bool HasKeyword(const BGSKeyword * apKeyword, const TBO_InstanceData * apData) const;
+    BGSSoundDescriptorForm * GetSound(MagicSystem::SoundID aeID) const;
+    void SetSound(MagicSystem::SoundID aeID, BGSSoundDescriptorForm * apSound);
+    int QMinimumSkill() const;
+    void SetMinimumSkill(int aiValue);
+    int QSpellmakingArea() const;
+    void SetSpellmakingArea(int aiValue);
+    float QSpellmakingChargeTime() const;
+    void SetSpellmakingChargeTime(float afValue);
+    BGSDualCastData * QDualCastData() const;
+    void SetDualCastData(BGSDualCastData *);
+    float QDualCastScale() const;
+    void SetDualCastScale(float afValue);
+    SpellItem * QEquipAbility() const;
+    void SetEquipAbility(SpellItem *);
+    BGSProjectile * GetProjectile(bool abDualCasting);
+    BGSExplosion * GetExplosion(bool abDualCasting);
+    TESEffectShader * GetEffectShader(bool abDualCasting);
+    BGSArtObject * GetHitEffectArt(bool abDualCasting);
+    BGSImpactDataSet * GetImpactDataSet(bool abDualCasting);
+    BGSPerk * QPerk() const;
+    void SetPerk(BGSPerk *);
+    bool DoesExplosionHandleMagicFindTargets() const;
+    bool IsHitEffectArtScaleOverridden() const;
+    bool IsProjectileScaleOverridden() const;
+    bool IsExplosionScaleOverridden() const;
+    bool RewardsSkillUseWithoutTarget() const;
+    const char * QMagicItemDescription() const;
+    void SetMagicItemDescription(const char *);
+    bool CheckConditions(TESObjectREFR * apEffectTarget, TESObjectREFR * apSpellCaster);
+    bool HasConditions() const;
+    void SetCastingSoundLevel(SOUND_LEVEL aeLevel);
+    SOUND_LEVEL QCastingSoundLevel() const;
+    void SetAIScore(float afValue);
+    void SetAIDelayTime(float afValue);
+    float QAIScore() const;
+    float QAIDelayTime() const;
+    bool IsAssociatedItemLoaded();
+    bool IsAssociatedItemQueued();
+    int IncAssociatedItemLoadedCount();
+    int DecAssociatedItemLoadedCount();
+    int QueueAssociatedItem();
+    int QueueAssociatedItemFinished();
+    bool IsEffectLoaded();
+    bool IsEffectQueued();
+    int IncEffectLoadedCount();
+    int DecEffectLoadedCount();
+    int QueueEffect();
+    int QueueEffectFinished();
+private:
+    const ActorValueInfo * QResistanceVariable() const;
+    void SetResistanceVariable(ActorValueInfo * apInfo);
+    unsigned int QFlags();
+    void SetFlags(unsigned int aiFlags);
+    void SetNumCounterEffects(short);
+public:
+    static const unsigned int uiTypeID;
+    bool (*pFilterValidationFunction)(EffectSetting *, void *);  // 0x60
+    void * pFilterValidationItem;  // 0x68
+protected:
+    EffectSetting::EffectSettingData data;  // 0x70
+    BSSimpleList<EffectSetting *> counterEffects;  // 0x170
+    BSTArray<EffectSetting::SoundPair, BSTArrayHeapAllocator> EffectSounds;  // 0x180
+    BGSLocalizedString strMagicItemDescription;  // 0x198
+    int iEffectLoadedCount;  // 0x1a0
+    int iAssociatedItemLoadedCount;  // 0x1a4
+    TESCondition Conditions;  // 0x1a8
+};
+
+struct EffectSettingDataSaveStruct {
+    EffectSettingDataSaveStruct(EffectSetting::EffectSettingData * apData);
+    EffectSettingDataSaveStruct();
+    void CopyTo(EffectSetting::EffectSettingData * apData);
+    unsigned int iFlags;  // 0x0
+    float fBaseCost;  // 0x4
+    unsigned int uiAssociatedForm;  // 0x8
+    unsigned int uiAssociatedSkill;  // 0xc
+    unsigned int uiResistVariable;  // 0x10
+    short iNumCounterEffects;  // 0x14
+    unsigned int uiLight;  // 0x18
+    float fTaperWeight;  // 0x1c
+    unsigned int uiEffectShader;  // 0x20
+    unsigned int uiEnchantEffect;  // 0x24
+    int iMinimumSkill;  // 0x28
+    int iSpellmakingArea;  // 0x2c
+    float fSpellmakingChargeTime;  // 0x30
+    float fTaperCurve;  // 0x34
+    float fTaperDuration;  // 0x38
+    float fSecondaryAVWeight;  // 0x3c
+    EffectArchetypes::ArchetypeID eArchetype;  // 0x40
+    unsigned int uiPrimaryAV;  // 0x44
+    unsigned int uiProjectileBase;  // 0x48
+    unsigned int uiExplosion;  // 0x4c
+    MagicSystem::CastingType eCastingType;  // 0x50
+    MagicSystem::Delivery eDelivery;  // 0x54
+    unsigned int uiSecondaryAV;  // 0x58
+    unsigned int uiCastingArt;  // 0x5c
+    unsigned int uiHitEffectArt;  // 0x60
+    unsigned int uiImpactDataSet;  // 0x64
+    float fSkillUsageMult;  // 0x68
+    unsigned int uiDualCastData;  // 0x6c
+    float fDualCastScale;  // 0x70
+    unsigned int uiEnchantEffectArt;  // 0x74
+    unsigned int uiHitVisuals;  // 0x78
+    unsigned int uiEnchantVisuals;  // 0x7c
+    unsigned int uiEquipAbility;  // 0x80
+    unsigned int uiImageSpaceMod;  // 0x84
+    unsigned int uiPerk;  // 0x88
+    SOUND_LEVEL eCastingSoundLevel;  // 0x8c
+    float fAIScore;  // 0x90
+    float fAIDelayTime;  // 0x94
+};

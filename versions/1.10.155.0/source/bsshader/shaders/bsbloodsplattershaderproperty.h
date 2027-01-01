@@ -1,0 +1,39 @@
+#pragma once
+#include "bsgraphics/bsgraphicstypes.h"
+#include "bsshader/bsshaderproperty.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+
+class BSBloodSplatterShaderProperty;
+class BSGeometry;
+class BSShaderAccumulator;
+class NiAVObject;
+class NiCloningProcess;
+class NiObject;
+class NiRTTI;
+class NiTexture;
+
+class BSBloodSplatterShaderProperty : public BSShaderProperty {
+public:
+    virtual const NiRTTI * GetRTTI() const;
+    virtual NiObject * CreateClone(NiCloningProcess & arCloneData);
+    void CopyMembers(BSBloodSplatterShaderProperty * pDest, NiCloningProcess & arCloneData);
+    BSBloodSplatterShaderProperty();
+    virtual ~BSBloodSplatterShaderProperty();
+    virtual int QShader() const;
+    virtual BSShaderProperty::RenderPassArray * GetRenderPasses(BSGeometry * apGeom, unsigned int auiRenderMode, BSShaderAccumulator * apAccumulator);
+    virtual int ForEachTexture(BSShaderProperty::ForEachVisitor & arVisitor);
+    virtual NiTexture * GetBaseTexture() const;
+    void LoadTexture(unsigned int auiIndex, const char * apFilename);
+    BSGraphics::TextureAddressMode QClampMode() const;
+    void SetClampNI(BSGraphics::TextureAddressMode);
+    NiTexture * QTexture(unsigned int auiIndex) const;
+    void SetTexture(unsigned int auiIndex, NiTexture * apTex);
+    float GetAlpha() const;
+    void SetAlphaSource(float * pfAlphaSource);
+    static void SetFadeSourceRecurse(NiAVObject * apObject, float * apfAlphaSource);
+    static const NiRTTI ms_RTTI;
+protected:
+    NiPointer<NiTexture> spTexture[3];  // 0x70
+    BSGraphics::TextureAddressMode eTextureClampMode;  // 0x88
+    float * pfFadeAlpha;  // 0x90
+};

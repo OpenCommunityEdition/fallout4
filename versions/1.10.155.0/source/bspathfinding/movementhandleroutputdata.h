@@ -1,0 +1,39 @@
+#pragma once
+#include "bscore/bstarray.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
+
+class BSFixedString;
+class BSTArrayHeapAllocator;
+struct MovementData;
+struct MovementHandlerOutputDataLargeDelta;
+struct MovementHandlerOutputDataSmallDelta;
+
+struct MovementData {
+    MovementData(const MovementData & arData);
+    MovementData();
+    const MovementData & operator=(const MovementData & arData);
+    void Clear();
+    NiPoint3A MovementRotation;  // 0x0
+    NiPoint3A RotationSpeed;  // 0x10
+    float fMovementSpeed;  // 0x20
+};
+
+struct MovementHandlerOutputDataSmallDelta : public MovementData {
+    MovementHandlerOutputDataSmallDelta(const MovementHandlerOutputDataSmallDelta & afTimeDelta);
+    MovementHandlerOutputDataSmallDelta(float afTimeDelta);
+    MovementHandlerOutputDataSmallDelta();
+    const MovementHandlerOutputDataSmallDelta & operator=(const MovementHandlerOutputDataSmallDelta & arData);
+    void Clear();
+    float fTimeDelta;  // 0x30
+};
+
+struct MovementHandlerOutputDataLargeDelta {
+private:
+    MovementHandlerOutputDataLargeDelta(const MovementHandlerOutputDataLargeDelta &);
+public:
+    MovementHandlerOutputDataLargeDelta();
+private:
+    MovementHandlerOutputDataLargeDelta & operator=(const MovementHandlerOutputDataLargeDelta &);
+public:
+    BSTArray<BSFixedString, BSTArrayHeapAllocator> EventsA;  // 0x0
+};

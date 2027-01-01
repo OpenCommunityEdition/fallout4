@@ -1,0 +1,95 @@
+#pragma once
+#include "bscore/bstarray.h"
+#include "bscore/bstsmallarray.h"
+#include "bssystem/bstsmartpointer.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
+
+class BSCompressedNavmeshBounds;
+class BSNavmesh;
+class BSNavmeshBounds;
+class BSNavmeshInfo;
+class BSPathingCell;
+class BSPathingDoor;
+class BSPathingNumericIDVisitor;
+class BSPathingStreamRead;
+class BSPathingStreamWrite;
+class BSTArrayHeapAllocator;
+struct BSNavmeshArrayLock;
+template <class T, template <class> class U> class BSTSmartPointer;
+template <class T> class BSScrapArray;
+template <class T> struct BSTSmartPointerIntrusiveRefCount;
+
+enum NAVMESHINFO_FLAGS {
+    NAVMESHINFO_FLAG_BLOCKED = 2,
+    NAVMESHINFO_FLAG_HASROAD = 4,
+    NAVMESHINFO_FLAG_ONLYHASDOORPORTAL = 8,
+    NAVMESHINFO_FLAG_DISABLED = 16,
+    NAVMESHINFO_FLAG_HASBOUNDS = 32,
+    NAVMESHINFO_FLAG_HAS_PRECOMPUTED_PATHS = 64,
+    NAVMESHINFO_FLAG_TEMPORARY = 128,
+};
+
+class BSNavmeshInfo {
+public:
+    BSNavmeshInfo();
+    ~BSNavmeshInfo();
+    void Read(BSPathingStreamRead & arStream);
+    void Write(BSPathingStreamWrite & arStream);
+    void FixupNumericIDs(BSPathingNumericIDVisitor & arVisitor);
+    unsigned int GetNavMeshID() const;
+    void SetNavMeshID(unsigned int);
+    bool HasNavMesh() const;
+    bool GetNavMesh(BSNavmesh *& aReturnNavMeshPtr) const;
+    bool GetNavMesh(BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> & aReturnNavMeshPtr) const;
+    BSNavmesh * QNavMesh() const;
+    void SetNavMesh(BSNavmesh * apNavMesh);
+    bool HasBounds() const;
+    bool GetBounds(BSNavmeshBounds & arOutBounds) const;
+    void SetBounds(BSNavmeshBounds * apBounds);
+    float GetPreferredPercent() const;
+    void SetPreferredPercent(float afPercent);
+    const BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> & QCell() const;
+    bool IsLoaded() const;
+    bool IsAttached() const;
+    bool ContainsAdjacentMesh(unsigned int auiID) const;
+    unsigned short QAdjacentMeshCount() const;
+    unsigned int QAdjacentMesh(const unsigned short aIndex) const;
+    unsigned short QConnectedDoorCount() const;
+    const BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> & QConnectedDoor(unsigned short auiIndex) const;
+    bool IsPreferredByIndex(unsigned int auiIndex) const;
+    bool HasPrefferedConnections() const;
+    bool UnConnected() const;
+    void SetHasPrecomputedPaths(bool abSet);
+    bool QHasPrecomputedPaths() const;
+    void SetIsTemporary(const bool abIsTemporary);
+    bool QIsTemporary() const;
+    void AddAdjacentDynamicMesh(const unsigned int aNavmeshID);
+    void RemoveAdjacentDynamicMesh(const unsigned int aNavmeshID);
+    void RemoveAdjacentMeshByIndex(unsigned short auiIndex);
+    void PrintDebugText(char * apBuffer, unsigned int auiMaxSize) const;
+    unsigned int NavMeshID;  // 0x0
+    NiPoint3 ApproxLocation;  // 0x4
+protected:
+    BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> * pConnectedDoorsA;  // 0x10
+    unsigned int * pAdjacentMeshesA;  // 0x18
+    BSTArray<unsigned int, BSTArrayHeapAllocator> AdjacentDynamicMeshesA;  // 0x20
+    unsigned short usConnectedDoorCount;  // 0x38
+    unsigned short usAdjacentMeshCount;  // 0x3a
+    float fPreferredPercent;  // 0x3c
+    BSNavmesh * pNavMesh;  // 0x40
+    BSCompressedNavmeshBounds * pBounds;  // 0x48
+    BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> spCell;  // 0x50
+    unsigned short usPreferredStartIndex;  // 0x58
+    unsigned char uiFlags;  // 0x5a
+};
+
+struct BSNavmeshArrayLock {
+private:
+    BSNavmeshArrayLock(const BSNavmeshArrayLock & arNavmeshes);
+public:
+    BSNavmeshArrayLock(const BSScrapArray<const BSNavmeshInfo *> & arNavmeshes);
+private:
+    const BSNavmeshArrayLock & operator=(const BSNavmeshArrayLock &);
+    static const unsigned int uiDefaultArraySizeSC;
+    BSTSmallArray<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, 32> Navmeshes;  // 0x0
+};

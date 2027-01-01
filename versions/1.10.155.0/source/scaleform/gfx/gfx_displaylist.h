@@ -1,0 +1,120 @@
+#pragma once
+#include "scaleform/kernel/sf_array.h"
+#include "scaleform/kernel/sf_memory.h"
+
+namespace Scaleform { struct ArrayDefaultPolicy; }
+namespace Scaleform { namespace GFx { class ASString; class CharPosInfo; class DisplayObject; class DisplayObjectBase; class EventId; class InteractiveObject; class ResourceId; }}
+namespace Scaleform { namespace Render { template <class T> class Matrix2x4; template <class T> class Rect; }}
+
+namespace Scaleform {
+
+namespace GFx {
+
+class DisplayList : public Scaleform::NewOverrideBase<322> {
+public:
+    enum AddFlags {
+        Flags_ReplaceIfDepthIsOccupied = 1,
+        Flags_DeadOnArrival,
+        Flags_PlaceObject = 4,
+    };
+    class DisplayEntry {
+    public:
+        enum FrameFlags {
+            Flag_MarkedForRemove = 1,
+        };
+        DisplayEntry(const Scaleform::GFx::DisplayList::DisplayEntry &);
+        DisplayEntry();
+        ~DisplayEntry();
+        void operator=(const Scaleform::GFx::DisplayList::DisplayEntry &);
+        void SetDisplayObject(Scaleform::GFx::DisplayObjectBase *);
+        Scaleform::GFx::DisplayObjectBase * GetDisplayObject() const;
+        int GetDepth() const;
+        int GetClipDepth() const;
+        bool IsMarkedForRemove() const;
+        bool CanAdvanceChar() const;
+        void MarkForRemove(bool);
+        void ClearMarkForRemove();
+        bool IsInRenderTree() const;
+        bool IsMaskedTreeNode() const;
+    private:
+        Scaleform::GFx::DisplayObjectBase * pCharacter;  // 0x0
+    public:
+        unsigned int TreeIndex;  // 0x8
+        unsigned int MaskTreeIndex;  // 0xc
+    };
+    struct MemberVisitor {
+        virtual ~MemberVisitor();
+        virtual void Visit(const Scaleform::GFx::ASString &, Scaleform::GFx::InteractiveObject *) = 0;
+    };
+    struct DepthToIndexMapElem {
+        DepthToIndexMapElem(int, unsigned int);
+        int Depth;  // 0x0
+        unsigned int Index;  // 0x4
+    };
+    struct DepthToIndexContainer : public Scaleform::NewOverrideBase<322> {
+        void SetElement(unsigned __int64, int, unsigned int);
+        void SetSize(unsigned __int64);
+        const Scaleform::GFx::DisplayList::DepthToIndexMapElem & operator[](unsigned __int64) const;
+        Scaleform::GFx::DisplayList::DepthToIndexMapElem & operator[](unsigned __int64);
+        unsigned __int64 GetSize() const;
+        Scaleform::ArrayLH<Scaleform::GFx::DisplayList::DepthToIndexMapElem, 2, Scaleform::ArrayDefaultPolicy> Array;  // 0x0
+    };
+private:
+    static int DepthLess(const Scaleform::GFx::DisplayList::DisplayEntry &, int);
+    static int DepthLess1(const Scaleform::GFx::DisplayList::DepthToIndexMapElem &, int);
+    void CheckAndInvalidateDepthMappings();
+    void InsertIntoRenderTree(Scaleform::GFx::DisplayObjectBase *, unsigned __int64);
+    void RemoveFromRenderTree(Scaleform::GFx::DisplayObjectBase *, unsigned __int64);
+    void ReplaceRenderTreeNode(Scaleform::GFx::DisplayObjectBase *, unsigned __int64);
+    bool SwapRenderTreeNodes(Scaleform::GFx::DisplayObjectBase *, unsigned __int64, unsigned __int64);
+public:
+    DisplayList();
+    ~DisplayList();
+    void AddDisplayObject(Scaleform::GFx::DisplayObjectBase *, unsigned __int64, Scaleform::GFx::DisplayObjectBase *);
+    void AddDisplayObject(Scaleform::GFx::DisplayObjectBase *, const Scaleform::GFx::CharPosInfo &, Scaleform::GFx::DisplayObjectBase *, unsigned long);
+    void AddEntryAtIndex(Scaleform::GFx::DisplayObjectBase *, unsigned __int64, Scaleform::GFx::DisplayObjectBase *);
+    void MoveDisplayObject(Scaleform::GFx::DisplayObjectBase *, const Scaleform::GFx::CharPosInfo &);
+    void ReplaceDisplayObject(Scaleform::GFx::DisplayObjectBase *, const Scaleform::GFx::CharPosInfo &, Scaleform::GFx::DisplayObjectBase *);
+    void ReplaceDisplayObjectAtIndex(Scaleform::GFx::DisplayObjectBase *, unsigned __int64, Scaleform::GFx::DisplayObjectBase *);
+    bool RemoveDisplayObject(Scaleform::GFx::DisplayObjectBase *, const Scaleform::GFx::DisplayObjectBase *);
+    void RemoveDisplayObject(Scaleform::GFx::DisplayObjectBase *, int, Scaleform::GFx::ResourceId);
+    void RemoveEntryAtIndex(Scaleform::GFx::DisplayObjectBase *, unsigned __int64);
+    void Clear(Scaleform::GFx::DisplayObjectBase *);
+    bool UnloadAll(Scaleform::GFx::DisplayObjectBase *);
+    void MarkAllEntriesForRemoval(Scaleform::GFx::DisplayObjectBase *, unsigned int);
+    void UnloadMarkedObjects(Scaleform::GFx::DisplayObjectBase *);
+    bool UnloadDisplayObjectAtIndex(Scaleform::GFx::DisplayObjectBase *, unsigned __int64);
+    void PropagateMouseEvent(const Scaleform::GFx::EventId &);
+    void PropagateKeyEvent(const Scaleform::GFx::EventId &, int *);
+    __int64 FindDisplayIndex(const Scaleform::GFx::DisplayObjectBase *) const;
+    unsigned __int64 FindDisplayIndex(int) const;
+    unsigned __int64 GetDisplayIndex(int) const;
+    bool SwapDepths(Scaleform::GFx::DisplayObjectBase *, int, int, unsigned int);
+    bool SwapEntriesAtIndexes(Scaleform::GFx::DisplayObjectBase *, unsigned __int64, unsigned __int64);
+    int GetLargestDepthInUse() const;
+    unsigned __int64 GetCount() const;
+    Scaleform::GFx::DisplayObjectBase * GetDisplayObject(unsigned __int64) const;
+    Scaleform::GFx::DisplayObjectBase * GetCharacterAtDepth(int, Scaleform::GFx::ResourceId, unsigned __int64 *) const;
+    Scaleform::GFx::DisplayList::DisplayEntry & GetDisplayEntry(unsigned __int64);
+    const Scaleform::GFx::DisplayList::DisplayEntry & GetDisplayEntry(unsigned __int64) const;
+    Scaleform::GFx::DisplayObjectBase * GetDisplayObjectAtDepth(int, bool *) const;
+    Scaleform::GFx::DisplayObjectBase * GetDisplayObjectAtDepthAndUnmark(Scaleform::GFx::DisplayObjectBase *, int);
+    Scaleform::GFx::DisplayObject * GetDisplayObjectByName(const Scaleform::GFx::ASString &, bool) const;
+    void VisitMembers(Scaleform::GFx::DisplayList::MemberVisitor *) const;
+    void ResetCachedCharacter();
+    Scaleform::Render::Rect<float> GetBounds(const Scaleform::Render::Matrix2x4<float> &) const;
+    Scaleform::Render::Rect<float> GetRectBounds(const Scaleform::Render::Matrix2x4<float> &) const;
+    void InvalidateDepthMappings();
+    unsigned int GetCurModId() const;
+    void CheckConsistency(Scaleform::GFx::DisplayObjectBase *) const;
+private:
+    Scaleform::ArrayLH<Scaleform::GFx::DisplayList::DisplayEntry, 2, Scaleform::ArrayDefaultPolicy> DisplayObjectArray;  // 0x0
+    Scaleform::GFx::DisplayList::DepthToIndexContainer * DepthToIndexMap;  // 0x18
+    Scaleform::GFx::DisplayObject * pCachedChar;  // 0x20
+    unsigned short ModId;  // 0x28
+    unsigned char Flags;  // 0x2a
+};
+
+}  // namespace GFx
+
+}  // namespace Scaleform

@@ -1,0 +1,48 @@
+#pragma once
+#include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/nitarray.h"
+
+class BSStream;
+class NiAVObject;
+class NiRTTI;
+class NiStream;
+
+class BSReference : public NiObject {
+public:
+    virtual const NiRTTI * GetRTTI() const;
+    virtual void LoadBinary(NiStream & arStream);
+    virtual void LinkObject(NiStream &);
+    virtual bool RegisterStreamables(NiStream &);
+    virtual void SaveBinary(NiStream & arStream);
+    virtual bool IsEqual(NiObject * apObject);
+    static NiObject * CreateObject();
+protected:
+    BSReference(const char * apName);
+    BSReference();
+    virtual ~BSReference();
+    void SetName(const char * apName);
+    const char * GetName();
+public:
+    static const NiRTTI ms_RTTI;
+protected:
+    char * pName;  // 0x10
+};
+
+class BSNodeReferences : public NiObject {
+public:
+    virtual const NiRTTI * GetRTTI() const;
+    virtual void LoadBinary(NiStream & arStream);
+    virtual void LinkObject(NiStream & arStream);
+    virtual bool RegisterStreamables(NiStream & arStream);
+    virtual void SaveBinary(NiStream & arStream);
+    virtual bool IsEqual(NiObject *);
+    static NiObject * CreateObject();
+protected:
+    BSNodeReferences();
+    virtual ~BSNodeReferences();
+    bool AddParentRef(BSStream & arStream, NiObject * apObject);
+public:
+    static const NiRTTI ms_RTTI;
+protected:
+    NiTPrimitiveArray<NiAVObject *> RefNodeA;  // 0x10
+};

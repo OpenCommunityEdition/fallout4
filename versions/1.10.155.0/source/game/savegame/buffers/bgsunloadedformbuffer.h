@@ -1,0 +1,46 @@
+#pragma once
+#include "game/gameenums.h"
+#include "game/savegame/bgssaveloadstructs.h"
+#include "game/savegame/buffers/bgssaveloadbuffer.h"
+#include "shared/formcomponents/tesformdef.h"
+
+class BGSChangeFlags;
+class BGSLoadFormBuffer;
+class BGSSaveFormBuffer;
+class BGSSaveLoadBufferPointer;
+class BGSSaveLoadFile;
+class BGSUnloadedFormBuffer;
+
+struct BGSUnloadedFormBufferHeader {
+    BGSSaveLoadFormInfo FormInfo;  // 0x0
+    unsigned char cVersion;  // 0x1
+};
+
+class BGSUnloadedFormBuffer {
+public:
+    typedef BGSSaveLoadBuffer BufferType;
+    typedef BGSSaveLoadBufferPointer BufferPointer;
+    BGSUnloadedFormBuffer(const BGSUnloadedFormBuffer & arSrc);
+    BGSUnloadedFormBuffer();
+    void Save(BGSSaveLoadFile * apFile, unsigned int aiFormID, BGSChangeFlags aiChangeFlags);
+    void Load(BGSSaveLoadFile * apFile);
+    void SetBuffer(const BGSSaveLoadBuffer & arBuffer);
+    unsigned int CopyData(char * apBuffer, unsigned int auiSize) const;
+    void FillLoadFormBuffer(BGSLoadFormBuffer & arBuffer);
+    void Initialize(char * apBuffer, unsigned int auiBufferSize, ENUM_FORM_ID aeFormType, unsigned char aucVersion);
+    void Initialize(BGSSaveFormBuffer * apSaveGameBuffer);
+    bool CheckBuffer() const;
+    ENUM_FORM_ID GetFormType() const;
+    SIZE_TYPE GetSizeType() const;
+    unsigned char GetVersion() const;
+    unsigned int GetDataSize() const;
+    unsigned int GetUncompressedSize() const;
+    unsigned int GetOverhead() const;
+    void ReleaseBuffer();
+    void DeleteBuffer();
+    bool PageBuffer();
+    unsigned int QBufferOffset() const;
+    operator bool() const;
+protected:
+    BGSSaveLoadBuffer Buffer;  // 0x0
+};

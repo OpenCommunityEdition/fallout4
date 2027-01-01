@@ -1,0 +1,28 @@
+#pragma once
+#include "bsmusic/bsimusictype.h"
+#include "bssystem/bsfixedstring.h"
+#include "shared/formcomponents/tesform.h"
+
+class TESFile;
+
+class BGSMusicType : public TESForm, public BSIMusicType {
+    virtual void DoUpdate();
+    virtual void DoPrepare();
+    virtual void DoPlay();
+    virtual void DoPause();
+    virtual void DoFinish(bool abImmediate);
+    virtual void DoApplyDuckingAttenuation(unsigned short ausDucking);
+    virtual void DoClearDucking();
+public:
+    BGSMusicType();
+    virtual ~BGSMusicType();
+    virtual void ClearData();
+    virtual bool Load(TESFile * apFile);
+    virtual void InitItemImpl();
+    virtual unsigned int GetFormEditorIDLength() const;
+    virtual const char * GetFormEditorID() const;
+    virtual bool SetFormEditorID(const char *);
+    static const unsigned int uiTypeID;
+private:
+    BSFixedString cFormEditorID;  // 0x70
+};

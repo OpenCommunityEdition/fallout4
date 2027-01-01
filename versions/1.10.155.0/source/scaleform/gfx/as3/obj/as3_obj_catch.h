@@ -1,0 +1,100 @@
+#pragma once
+#include "scaleform/gfx/as3/abc/as3_abc.h"
+#include "scaleform/gfx/as3/as3_instance.h"
+#include "scaleform/gfx/as3/as3_object.h"
+#include "scaleform/gfx/as3/as3_traits.h"
+#include "scaleform/gfx/as3/obj/as3_obj_object.h"
+
+namespace Scaleform { template <class T> class Pickable; }
+namespace Scaleform { namespace GFx { namespace AS3 { class VM; class VMAbcFile; class Value; struct ClassInfo; struct TypeInfo; template <class T> class SPtr; }}}
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { class Traits; }}}}
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Classes { namespace fl { class Catch; }}}}}
+namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { class Traits; }}}}
+namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl { class Catch; }}}}}
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl { class Catch; }}}}}
+
+namespace Scaleform {
+
+namespace GFx {
+
+namespace AS3 {
+
+namespace Instances {
+
+namespace fl {
+
+class Catch : public Scaleform::GFx::AS3::Instances::fl::Object {
+public:
+    typedef Scaleform::GFx::AS3::Instances::fl::Catch SelfType;
+    typedef Scaleform::GFx::AS3::Classes::fl::Catch ClassType;
+    typedef Scaleform::GFx::AS3::InstanceTraits::fl::Catch TraitsType;
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+protected:
+    Catch(Scaleform::GFx::AS3::InstanceTraits::Traits &);
+};
+
+}  // namespace fl
+
+}  // namespace Instances
+
+namespace InstanceTraits {
+
+namespace fl {
+
+class Catch : public Scaleform::GFx::AS3::InstanceTraits::CTraits {
+public:
+    typedef Scaleform::GFx::AS3::Instances::fl::Catch InstanceType;
+    Catch(Scaleform::GFx::AS3::VMAbcFile &, Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::Abc::MethodBodyInfo::ExceptionInfo &);
+    Catch(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::Catch> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl::Catch &);
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Catch> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl::Catch &);
+    virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
+};
+
+}  // namespace fl
+
+}  // namespace InstanceTraits
+
+namespace ClassTraits {
+
+namespace fl {
+
+class Catch : public Scaleform::GFx::AS3::ClassTraits::Traits {
+public:
+    typedef Scaleform::GFx::AS3::Classes::fl::Catch ClassType;
+    typedef Scaleform::GFx::AS3::InstanceTraits::fl::Catch InstanceTraitsType;
+    typedef Scaleform::GFx::AS3::Instances::fl::Catch InstanceType;
+    Catch(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::ClassTraits::Traits> MakeClassTraits(Scaleform::GFx::AS3::VM &);
+};
+
+}  // namespace fl
+
+}  // namespace ClassTraits
+
+namespace Classes {
+
+namespace fl {
+
+class Catch : public Scaleform::GFx::AS3::Class {
+public:
+    typedef Scaleform::GFx::AS3::Classes::fl::Catch SelfType;
+    typedef Scaleform::GFx::AS3::Classes::fl::Catch ClassType;
+private:
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    Catch(Scaleform::GFx::AS3::ClassTraits::Traits &);
+    Scaleform::GFx::AS3::Classes::fl::Catch & GetSelf();
+public:
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::InstanceTraits::fl::Catch> MakeInstanceTraits(Scaleform::GFx::AS3::VMAbcFile &, const Scaleform::GFx::AS3::Abc::MethodBodyInfo::ExceptionInfo &);
+    Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::Catch> MakeInstance(Scaleform::GFx::AS3::VMAbcFile &, const Scaleform::GFx::AS3::Abc::MethodBodyInfo::ExceptionInfo &);
+};
+
+}  // namespace fl
+
+}  // namespace Classes
+
+}  // namespace AS3
+
+}  // namespace GFx
+
+}  // namespace Scaleform

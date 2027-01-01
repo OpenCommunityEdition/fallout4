@@ -1,0 +1,224 @@
+#pragma once
+#include "bscore/bstarray.h"
+#include "bscore/bsthashmap.h"
+#include "bsmain/bspointerhandle.h"
+#include "game/ai/aitimer.h"
+#include "game/ai/combat/combatevent.h"
+#include "game/gameenums.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/misc/enums.h"
+
+class AITimeStamp;
+class Actor;
+class ActorStance;
+class BGSLoadFormBuffer;
+class BGSSaveFormBuffer;
+class BGSWorldLocation;
+class BSFixedString;
+class BSGeometryConstructor;
+class BSPathingSolution;
+class BSTArrayHeapAllocator;
+class CombatAimController;
+class CombatArea;
+class CombatBehaviorController;
+class CombatBehaviorTree;
+class CombatBlackboard;
+class CombatController;
+class CombatDebugText;
+class CombatGroup;
+class CombatInventory;
+class CombatObject;
+class CombatPath;
+class CombatPathStartedEvent;
+class CombatPathStateChangeEvent;
+class CombatPathingRequest;
+class CombatState;
+class CombatTargetSelector;
+class CombatViewController;
+class EffectItem;
+class IAIWorldLocation;
+class NiPoint3;
+class Projectile;
+class TESBoundObject;
+class TESCombatStyle;
+class TESForm;
+class TESObjectREFR;
+class TESObjectWEAP;
+class TESPackage;
+template <class T, class U> struct BSTDefaultScatterTable;
+template <class T> class CombatFlagsT;
+template <class T> class CombatHandlePtrProxy;
+template <int T, int U> class BSUntypedPointerHandle;
+
+class CombatController : public CombatEventSource {
+public:
+    CombatController(Actor * apAttacker, CombatGroup * apCombatGroup);
+    ~CombatController();
+    bool CheckShouldUpdate();
+    void Update();
+    void UpdateLow();
+    void ChangeProcessLevel(PROCESS_TYPE aeOldLevel, PROCESS_TYPE aeNewLevel);
+    CombatHandlePtrProxy<Actor> GetAttacker() const;
+    CombatHandlePtrProxy<Actor> GetTarget() const;
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QAttackerHandle() const;
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QTargetHandle() const;
+    void TakeHit(Actor *, EffectItem *);
+    void AttackedBy(Actor * apAttacker);
+    void Disarmed(Actor * apOpponent);
+    void FiredProjectile(Projectile * apProjectile);
+    void ReloadingWeapon(TESObjectWEAP * apWeapon, bool abForced);
+    void PerformedMeleeAttack(Actor * apTarget);
+    void DamagedTarget(Actor *, float);
+    void DamagedByAttacker(Actor * apAttacker, float afDamage);
+    void ActivatedReference(TESObjectREFR * apRef, TESBoundObject * apObject, int aiCount, bool abActivatedScriptOnly);
+    void TargetChanged();
+    static bool ToggleCombatAI();
+    static void DisplayCombatDebugText(CombatDebugText & arDebugText, Actor * apAttacker);
+    void DisplayAttackerDebugText(const CombatDebugText & arDebugText) const;
+    void DisplayDebugText(CombatDebugText & arDebugText);
+    void DisplayBehaviorDebugText(CombatDebugText & arDebugText);
+    void AddTarget(Actor * apTarget);
+    void RemoveTarget(Actor * apActor);
+    bool IsActoraCombatTarget(Actor * apActor) const;
+    bool CheckValidTarget(TESObjectREFR & arRef) const;
+    void FirstUpdate();
+    bool IsFighting() const;
+    bool IsFleeing() const;
+    bool IsSearching() const;
+    bool ShouldStopCombat();
+    CombatState * GetCombatState() const;
+    CombatGroup * GetCombatGroup() const;
+    CombatInventory * QCombatInventory() const;
+    CombatBlackboard * QCombatBlackboard() const;
+    CombatBehaviorController * QCombatBehaviorController() const;
+    void SetCombatGroup(CombatGroup * apGroup);
+    void SetTarget(Actor * apTarget);
+    bool QTargetChanged() const;
+    bool CanChangeTarget() const;
+    void UpdateTarget();
+    void AddTargetSelector(CombatTargetSelector * apTargetSelector);
+    void RemoveTargetSelector(CombatTargetSelector * apTargetSelector);
+    void SetDefaultTargetSelector(CombatTargetSelector * apTargetSelector);
+    TESCombatStyle * GetCurrentCombatStyle();
+    void UpdateCurrentCombatStyle();
+    void UpdatePackageData(TESPackage * apCurrentPackage);
+    COMBAT_STANCE QStance() const;
+    COMBAT_STANCE QDesiredStance() const;
+    bool ChangeStance(COMBAT_STANCE aeStance);
+    void ForceStance(COMBAT_STANCE aeStance);
+    void ClearStance();
+    bool UpdateStance();
+    void ProcessEvent(const CombatPathStartedEvent & arEvent);
+    void ProcessEvent(const CombatPathStateChangeEvent & arEvent);
+    void SetInventoryDirty(bool abValue);
+    void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
+    void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
+    void InitLoadGame(BGSLoadFormBuffer *);
+    void FinishLoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
+    void ForceStopCombat();
+    void PauseCombat();
+    void UnPauseCombat();
+    bool QPaused() const;
+    void ShutdownCombat();
+    bool QInactive() const;
+    void SetInactive(bool abValue);
+    bool QActive() const;
+    AITimeStamp QCombatStartTimeStamp() const;
+    void AddAimController(CombatAimController * apAimController);
+    void RemoveAimController(CombatAimController * apAimController);
+    bool GetAimLocation(unsigned int auiOwnerID, NiPoint3 & arAimLocation) const;
+    bool GetAimLocation(NiPoint3 & arAimLocation) const;
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > GetAimTarget(unsigned int auiOwnerID) const;
+    CombatAimController * QActiveAimController() const;
+    CombatAimController * QCurrentAimController() const;
+    bool CheckAim(const ActorStance & arStance, const NiPoint3 & arLocation, const NiPoint3 & arTargetLocation) const;
+    bool CheckAim(const NiPoint3 & arStance, const NiPoint3 & arLocation) const;
+    bool CheckAim(const ActorStance & arStance, const NiPoint3 & arLocation) const;
+    bool CheckAim(const NiPoint3 & arLocation) const;
+    bool CheckLOS(const ActorStance & arStance, const NiPoint3 & arLocation, const NiPoint3 & arTargetLocation) const;
+    bool CheckLOS(const ActorStance & arStance, const NiPoint3 & arLocation) const;
+    CombatViewController * QActiveViewController() const;
+    void AddViewController(CombatViewController * apViewController);
+    void RemoveViewController(CombatViewController * apViewController);
+    bool GetViewLocation(NiPoint3 & arViewLocation) const;
+    CombatArea * QActiveCombatArea() const;
+    bool CheckCombatArea(Actor * apActor) const;
+    void ForceUpdateCombatArea();
+    void StartHoldPosition(TESPackage * apPackage, const IAIWorldLocation * apHoldLocation, const IAIWorldLocation * apHoldPreferredLocation, const IAIWorldLocation * apHoldUntilEngagedLocation);
+    void StopHoldPosition(TESPackage * apPackage);
+    void AddDebugCombatArea(TESObjectREFR * apRef, const BGSWorldLocation & arWorldLocation, float afRadius);
+    void RemoveDebugCombatArea();
+    void AddCombatObject(CombatObject * apObject);
+    void RemoveCombatObject(CombatObject * apObject);
+    bool CheckMovement(const BSPathingSolution & arPath) const;
+    bool CheckMovement(const BGSWorldLocation & arLocation, float afRadius) const;
+    bool CheckMovement(const NiPoint3 & arLocation, float afRadius) const;
+    bool CheckLocation(const NiPoint3 & arLocation, float afTime, CombatFlagsT<int> aFlags) const;
+    bool CheckStraightPath(NiPoint3 & arLocation, float afSpeed, float afMinDistance, CombatFlagsT<int> aFlags) const;
+    bool CheckTargetReachable(float afRadius) const;
+    bool IsTargetReachable(float afRadius) const;
+    bool SetupPath(CombatPath * apPath) const;
+    bool SetupPathingRequest(CombatPathingRequest * apRequest) const;
+    bool ChooseBestMovementDirection(const NiPoint3 & arDirection1, const NiPoint3 & arDirection2, float afDirectionWeight) const;
+    void CacheActorHandles();
+    void UnCacheActorHandles();
+    void UpdateCachedTarget(Actor * apTarget);
+    float QLowMovementDelta() const;
+    void SetLowMovementDelta(float afValue);
+    const CombatBehaviorTree * GetBehaviorTree(const BSFixedString & arTreeName) const;
+    void SetBehaviorTree(const BSFixedString & arTreeName, const CombatBehaviorTree * apTree);
+    void ClearBehaviorTree(const BSFixedString & arTreeName);
+    void CreateDebugGeometry(BSGeometryConstructor & arConstructor);
+protected:
+    void StartBehaviorController();
+    void UpdateAimControllers();
+    void UpdateActiveAimController();
+    void UpdateAimLocation();
+    void UpdateViewControllers();
+    void UpdateActiveViewController();
+    void UpdateCombatArea();
+    void UpdateActiveCombatArea();
+    void AddCombatArea(CombatArea * apCombatArea);
+    void RemoveCombatArea(unsigned int auiIndex);
+    void RemoveCombatArea(TESForm * apOwner, unsigned int auiCombatAreaType);
+    static bool bProcessCombat;
+    CombatGroup * pCombatGroup;  // 0x40
+    CombatState * pCombatState;  // 0x48
+    CombatInventory * pCombatInventory;  // 0x50
+    CombatBlackboard * pCombatBlackboard;  // 0x58
+    CombatBehaviorController * pBehaviorController;  // 0x60
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hAttacker;  // 0x68
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hTarget;  // 0x6c
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hLastTarget;  // 0x70
+    COMBAT_STANCE eCurrentStance;  // 0x74
+    COMBAT_STANCE eDesiredStance;  // 0x78
+    TESCombatStyle * pCurrentCombatStyle;  // 0x80
+    AITimer UpdateTimer;  // 0x88
+    float fLowMovementDelta;  // 0x90
+    BSTArray<CombatAimController *, BSTArrayHeapAllocator> AimControllerArray;  // 0x98
+    CombatAimController * pActiveAimController;  // 0xb0
+    CombatAimController * pCurrentAimController;  // 0xb8
+    BSTArray<CombatViewController *, BSTArrayHeapAllocator> ViewControllerArray;  // 0xc0
+    CombatViewController * pActiveViewController;  // 0xd8
+    BSTArray<NiPointer<CombatArea>, BSTArrayHeapAllocator> CombatAreaArray;  // 0xe0
+    CombatArea * pActiveCombatArea;  // 0xf8
+    BSTArray<CombatTargetSelector *, BSTArrayHeapAllocator> TargetSelectorArray;  // 0x100
+    NiPointer<CombatTargetSelector> spDefaultTargetSelector;  // 0x118
+    CombatTargetSelector * pActiveTargetSelector;  // 0x120
+    BSTArray<NiPointer<CombatObject>, BSTArrayHeapAllocator> CombatObjectArray;  // 0x128
+    BSTHashMap<BSFixedString, const CombatBehaviorTree *, BSTDefaultScatterTable> BehaviorTreeMap;  // 0x140
+    unsigned int uiCacheCount;  // 0x170
+    NiPointer<Actor> spCachedAttacker;  // 0x178
+    NiPointer<Actor> spCachedTarget;  // 0x180
+    bool bFirstUpdate;  // 0x188
+    bool bStopCombat;  // 0x189
+    bool bStoppingCombat;  // 0x18a
+    bool bPaused;  // 0x18b
+    bool bInactive;  // 0x18c
+};
+
+struct AutoCacheCombatActorHandles {
+    AutoCacheCombatActorHandles(CombatController * apCombatController);
+    ~AutoCacheCombatActorHandles();
+    CombatController * pCombatController;  // 0x0
+};

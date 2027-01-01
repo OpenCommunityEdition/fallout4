@@ -1,0 +1,41 @@
+#pragma once
+#include "bspathfinding/bsfastnavmeshhandles.h"
+#include "bspathfinding/bsnavmeshprimitives.h"
+
+struct BSPathSmootherPOV;
+
+struct BSPathSmootherPOV {
+    enum POV_TYPE {
+        POV_TYPE_INVALID = -1,
+        POV_TYPE_LEFT_VERTEX,
+        POV_TYPE_RIGHT_VERTEX,
+        POV_TYPE_START,
+        POV_TYPE_GOAL,
+        POV_TYPE_AVOIDNODE,
+        POV_TYPE_AVOIDNODE_ACTOR,
+        POV_TYPE_NAVMESH_START_EDGE_HELPER,
+        POV_TYPE_NAVMESH_GOAL_EDGE_HELPER,
+        POV_TYPE_AVOIDNODE_START_HELPER,
+        POV_TYPE_AVOIDNODE_GOAL_HELPER,
+    };
+    BSPathSmootherPOV();
+    bool QStart() const;
+    bool QGoal() const;
+    bool QLeftVert() const;
+    bool QRightVert() const;
+    bool QVert() const;
+    bool QAvoidNode() const;
+    bool QStartEdgeHelper() const;
+    bool QGoalEdgeHelper() const;
+    bool QAvoidActor() const;
+    bool QAvoidHelper() const;
+    bool QStartAvoidHelper() const;
+    bool QGoalAvoidHelper() const;
+    static void * operator new(unsigned __int64 aiSize);
+    static void operator delete(void * apPOV);
+    BSPathSmootherPOV::POV_TYPE eType;  // 0x0
+    Sphere SphereData;  // 0x4
+    BSFastNavmeshEdgeHandle EdgeHandle;  // 0x18
+    float fCostFactor;  // 0x30
+    BSPathSmootherPOV * pAvoidNode;  // 0x38
+};

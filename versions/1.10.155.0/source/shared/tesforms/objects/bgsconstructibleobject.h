@@ -1,0 +1,65 @@
+#pragma once
+#include "shared/ai/tescondition.h"
+#include "shared/formcomponents/bgspickupputdownsounds.h"
+#include "shared/formcomponents/tesdescription.h"
+#include "shared/formcomponents/tesform.h"
+#include "shared/tesforms/character/bgskeyword.h"
+
+class BGSArtObject;
+class BGSConstructibleObject;
+class BGSInventoryList;
+class BGSKeyword;
+class BSTArrayHeapAllocator;
+class TESBoundObject;
+class TESFile;
+class TESFurniture;
+class TESObjectREFR;
+template <class T, class U> class BSTArray;
+template <class T, class U> struct BSTTuple;
+template <class T> class BSScrapArray;
+namespace BGSTypedFormValuePair { union SharedVal; }
+
+class BGSConstructibleObject : public TESForm, public BGSPickupPutdownSounds, public TESDescription {
+public:
+    struct ConstructibleObjectData {
+        ConstructibleObjectData();
+        bool operator==(const BGSConstructibleObject::ConstructibleObjectData & arData);
+        unsigned short usNumConstructed;  // 0x0
+        unsigned short WorkshopPriority;  // 0x2
+    };
+    BGSConstructibleObject();
+    virtual ~BGSConstructibleObject();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual bool Load(TESFile * apFile);
+    virtual void InitItemImpl();
+    BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> * QRequiredItems() const;
+    const TESCondition & QConditions() const;
+    TESForm * QCreatedItem() const;
+    BGSKeyword * QBenchKeyword() const;
+    unsigned short QCreatedCount() const;
+    unsigned short QWorkshopPriority() const;
+    void SetWorkshopPriority(unsigned short);
+    BGSArtObject * GetMenuArt() const;
+    void SetMenuArt(BGSArtObject * apObj);
+    bool CanBeCreatedOnWorkbench(TESFurniture * apBench, bool abCheckConditions) const;
+    bool PlayerPassesConditions() const;
+    unsigned int CalcPlayerAptitudeForItem() const;
+    void CalcRequiredItemListForTier(BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> *& arpRequiredItemA, unsigned int auiTier) const;
+    bool RefHasRequiredItems(TESObjectREFR & arRef, BSScrapArray<BSTTuple<TESBoundObject *, unsigned int> > * apOutItemA, bool aRepairing) const;
+    static bool RefHasRequiredItems(BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> * apRequiredItemA, TESObjectREFR & arRef, BSScrapArray<BSTTuple<TESBoundObject *, unsigned int> > * apOutItemA, bool aRepairing);
+    static bool ListHasRequiredItems(BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> * apRequiredItemA, const BGSInventoryList & arList, BSScrapArray<BSTTuple<TESBoundObject *, unsigned int> > * apOutItemA, bool aRepairing);
+    bool RequiredItemArrayHasItem(unsigned int auiItemIndex, const BSScrapArray<BSTTuple<TESBoundObject *, unsigned int> > * apOutItemA, unsigned int * apiOutNeedsMore) const;
+    static bool RequiredItemArrayHasItem(BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> * apRequiredItemA, unsigned int auiItemIndex, const BSScrapArray<BSTTuple<TESBoundObject *, unsigned int> > * apOutItemA, unsigned int * apiOutNeedsMore);
+    static BGSConstructibleObject * FindRecipe(const TESForm * apForm);
+    bool HasFilterKeyword(BGSKeyword * apKeyword) const;
+    bool QUnfiltered() const;
+    static const unsigned int uiTypeID;
+protected:
+    BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> * pRequiredItemA;  // 0x50
+    TESCondition Conditions;  // 0x58
+    TESForm * pCreatedItem;  // 0x60
+    BGSKeyword * pBenchKeyword;  // 0x68
+    BGSConstructibleObject::ConstructibleObjectData Data;  // 0x70
+    BGSTypedKeywordValueArray<9> FilterKeywordA;  // 0x78
+};

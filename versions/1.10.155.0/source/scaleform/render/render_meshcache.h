@@ -1,0 +1,245 @@
+#pragma once
+#include "scaleform/kernel/sf_hash.h"
+#include "scaleform/kernel/sf_list.h"
+#include "scaleform/kernel/sf_memory.h"
+#include "scaleform/kernel/sf_refcount.h"
+#include "scaleform/render/render_containers.h"
+#include "scaleform/render/render_meshcacheconfig.h"
+#include "scaleform/render/render_primitive.h"
+
+namespace Scaleform { class AllocAddr; class MemoryHeap; template <class T, class U> class HashsetCachedEntry; }
+namespace Scaleform { namespace Render { class ComplexMesh; class Fence; class Mesh; class MeshBase; class MeshBuffer; class MeshCache; class MeshCacheItem; class MeshCacheListSet; class PrimitiveBatch; class RQCacheInterface; struct MeshCacheItemUseNode; struct MeshStagingNode; struct VertexFormat; }}
+
+namespace Scaleform {
+
+namespace Render {
+
+enum MeshCacheListType {
+    MCL_Uncached,
+    MCL_InFlight,
+    MCL_ThisFrame,
+    MCL_PrevFrame,
+    MCL_LRUTail,
+    MCL_PendingFree,
+    MCL_ItemCount,
+};
+
+class MeshCacheItem : public Scaleform::ListNode<Scaleform::Render::MeshCacheItem> {
+public:
+    enum MeshType {
+        Mesh_Regular,
+        Mesh_Complex,
+        Mesh_Destroyed,
+    };
+    struct MeshBaseContent {
+        MeshBaseContent(const Scaleform::Render::StrideArray<Scaleform::Render::MeshBase *> &);
+        MeshBaseContent(Scaleform::Render::MeshBase **, unsigned int);
+        unsigned int GetMeshCount() const;
+        Scaleform::Render::MeshBase * operator[](unsigned int) const;
+        Scaleform::Render::StrideArray<Scaleform::Render::MeshBase *> Meshes;  // 0x0
+        unsigned int HashKey;  // 0x18
+    };
+    struct MeshContent : public Scaleform::Render::MeshCacheItem::MeshBaseContent {
+        MeshContent(Scaleform::Render::PrimitiveBatch *);
+        MeshContent(Scaleform::Render::Mesh **, unsigned int);
+        Scaleform::Render::Mesh * operator[](unsigned int) const;
+        bool IsLargeMesh() const;
+    };
+    class HashFunctor {
+    public:
+        unsigned __int64 operator()(const Scaleform::Render::MeshCacheItem::MeshBaseContent &) const;
+        unsigned __int64 operator()(Scaleform::Render::MeshCacheItem *) const;
+    };
+    typedef Scaleform::Render::MeshCacheItem::MeshBaseContent AltLookupKey;
+private:
+    Scaleform::Render::MeshCache * GetCache() const;
+public:
+    static Scaleform::Render::MeshCacheItem * Create(Scaleform::Render::MeshCacheItem::MeshType, Scaleform::Render::MeshCacheListSet *, unsigned __int64, Scaleform::Render::MeshCacheItem::MeshBaseContent &, unsigned __int64, unsigned int, unsigned int);
+    void Destroy(Scaleform::Render::MeshBase *, bool);
+    static Scaleform::Render::MeshCacheItem * FindMeshSourceBatch(Scaleform::Render::Mesh *, unsigned int *, unsigned int *, Scaleform::Render::MeshCacheItem *);
+    void NotifyMeshRelease(Scaleform::Render::MeshBase *);
+    void MoveToCacheListFront(Scaleform::Render::MeshCacheListType);
+    Scaleform::Render::MeshUseStatus GetUseStatus() const;
+    Scaleform::Render::MeshCacheListType GetListType() const;
+    static unsigned __int64 CalcHashKey(const Scaleform::Render::StrideArray<Scaleform::Render::MeshBase *> &);
+    static unsigned __int64 CalcHashKey(Scaleform::Render::MeshBase **, unsigned int);
+    bool Equals(const Scaleform::Render::StrideArray<Scaleform::Render::MeshBase *> &);
+private:
+    Scaleform::Render::MeshCacheListSet * pCacheList;  // 0x10
+    Scaleform::Render::MeshCacheListType ListType;  // 0x18
+public:
+    Scaleform::Render::MeshCacheItem::MeshType Type;  // 0x1c
+    Scaleform::List<Scaleform::Render::MeshCacheItemUseNode, Scaleform::Render::MeshCacheItemUseNode> PrimitiveBatches;  // 0x20
+    unsigned int HashKey;  // 0x30
+    unsigned int MeshCount;  // 0x34
+    Scaleform::Render::MeshBase ** pMeshes;  // 0x38
+    unsigned __int64 AllocSize;  // 0x40
+    unsigned int VertexCount;  // 0x48
+    unsigned int IndexCount;  // 0x4c
+    Scaleform::Ptr<Scaleform::Render::Fence> GPUFence;  // 0x50
+};
+
+class MeshCacheListSet {
+public:
+    struct ListSlot : public Scaleform::List<Scaleform::Render::MeshCacheItem, Scaleform::Render::MeshCacheItem> {
+        ListSlot();
+        unsigned __int64 Size;  // 0x10
+    };
+    MeshCacheListSet(Scaleform::Render::MeshCache *);
+    ~MeshCacheListSet();
+    void PushFront(Scaleform::Render::MeshCacheListType, Scaleform::Render::MeshCacheItem *);
+    void RemoveNode(Scaleform::Render::MeshCacheItem *);
+    void PushListToFront(Scaleform::Render::MeshCacheListType, Scaleform::Render::MeshCacheListType);
+    Scaleform::Render::MeshCache * GetCache() const;
+    Scaleform::Render::MeshCacheListSet::ListSlot & GetSlot(Scaleform::Render::MeshCacheListType);
+    Scaleform::Render::MeshCacheListSet::ListSlot * GetSlots();
+    unsigned __int64 GetSlotSize(Scaleform::Render::MeshCacheListType) const;
+    bool EvictLRU(Scaleform::Render::MeshCacheListType, Scaleform::AllocAddr &, unsigned __int64);
+    bool EvictLRU(Scaleform::Render::MeshCacheListSet::ListSlot &, Scaleform::AllocAddr &, unsigned __int64);
+    bool EvictLRUTillLimit(Scaleform::Render::MeshCacheListType, Scaleform::AllocAddr &, unsigned __int64, unsigned __int64);
+    bool EvictLRUTillLimit(Scaleform::Render::MeshCacheListSet::ListSlot &, Scaleform::AllocAddr &, unsigned __int64, unsigned __int64);
+    bool EvictPendingFree(Scaleform::AllocAddr &);
+    void EvictAll();
+    void EndFrame();
+private:
+    Scaleform::Render::MeshCache * pCache;  // 0x0
+    Scaleform::Render::MeshCacheListSet::ListSlot Slots[6];  // 0x8
+};
+
+class MeshStagingBuffer {
+    bool AllocateBufferSpace(unsigned __int64 *, unsigned __int64);
+public:
+    MeshStagingBuffer();
+    ~MeshStagingBuffer();
+    bool Initialize(Scaleform::MemoryHeap *, unsigned __int64);
+    void Reset();
+    unsigned char * GetBuffer() const;
+    unsigned __int64 GetBufferSize() const;
+    bool IsCached(Scaleform::Render::MeshBase *);
+    void PinMesh(Scaleform::Render::MeshBase *);
+    void UnpinMesh(Scaleform::Render::MeshBase *);
+    bool AllocateMesh(Scaleform::Render::Mesh *, unsigned __int64, unsigned __int64, unsigned __int64);
+private:
+    unsigned char * pBuffer;  // 0x0
+    unsigned __int64 BufferSize;  // 0x8
+    unsigned __int64 TotalPinnedSize;  // 0x10
+    unsigned __int64 PinSizeLimit;  // 0x18
+    Scaleform::List<Scaleform::Render::MeshStagingNode, Scaleform::Render::MeshStagingNode> MeshList;  // 0x20
+};
+
+class MeshBuffer : public Scaleform::ListNode<Scaleform::Render::MeshBuffer>, public Scaleform::NewOverrideBase<2> {
+public:
+    enum AllocType {
+        AT_None,
+        AT_Reserve,
+        AT_Chunk,
+        AT_Direct,
+    };
+    virtual ~MeshBuffer();
+    MeshBuffer(unsigned __int64, Scaleform::Render::MeshBuffer::AllocType, unsigned int);
+    Scaleform::Render::MeshBuffer::AllocType GetType() const;
+    unsigned __int64 GetSize() const;
+    unsigned int GetArena() const;
+    unsigned int Arena;  // 0x18
+    Scaleform::Render::MeshBuffer::AllocType Type;  // 0x1c
+    unsigned __int64 Size;  // 0x20
+    void * pData;  // 0x28
+};
+
+class MeshCache : public Scaleform::Render::CacheBase, public Scaleform::Render::MeshCacheConfig {
+public:
+    enum AllocResult {
+        Alloc_Fail,
+        Alloc_Fail_TooBig,
+        Alloc_Fail_ThisFrame,
+        Alloc_Success,
+        Alloc_StateError,
+    };
+    enum QueueMode {
+        QM_WaitForFences,
+        QM_ExtendLocks,
+    };
+    class StagingBufferPrep {
+    public:
+        StagingBufferPrep(Scaleform::Render::MeshCache *, Scaleform::Render::MeshCacheItem::MeshContent &, const Scaleform::Render::VertexFormat *, bool);
+    private:
+        StagingBufferPrep(const Scaleform::Render::MeshCache::StagingBufferPrep &);
+        void operator=(Scaleform::Render::MeshCache::StagingBufferPrep &);
+    public:
+        void GenerateMeshes(Scaleform::Render::MeshCacheItem *);
+        ~StagingBufferPrep();
+    private:
+        Scaleform::Render::MeshCache * pCache;  // 0x0
+        Scaleform::Render::MeshCacheItem::MeshContent & MC;  // 0x8
+        bool CanCopyData;  // 0x10
+        bool PinMeshes;  // 0x11
+        const Scaleform::Render::VertexFormat * pVertexFormat;  // 0x18
+        bool PinnedFlagArray[256];  // 0x20
+    };
+    struct MeshResult {
+        enum ResultType {
+            Success_Staging,
+            Success_LargeMesh,
+            Fail_Staging_NoBuffer,
+            Fail_LargeMesh_NeedCache,
+            Fail_LargeMesh_TooBig = 5,
+            Fail_LargeMesh_ThisFrame = 7,
+            Fail_General = 6,
+        };
+        MeshResult(const Scaleform::Render::MeshCache::MeshResult &);
+        MeshResult(Scaleform::Render::MeshCache::MeshResult::ResultType);
+        bool operator==(Scaleform::Render::MeshCache::MeshResult::ResultType);
+        bool operator==(const Scaleform::Render::MeshCache::MeshResult &);
+        bool operator!=(Scaleform::Render::MeshCache::MeshResult::ResultType);
+        bool operator!=(const Scaleform::Render::MeshCache::MeshResult &);
+        bool IsLargeMesh() const;
+        bool Succeded() const;
+        Scaleform::Render::MeshCache::MeshResult::ResultType Value;  // 0x0
+    };
+    enum StatType {
+        MeshBuffer_Common,
+        MeshBuffer_Vertex,
+        MeshBuffer_Index,
+        MeshBuffer_GpuMem = 4,
+        MeshBuffer_StatCount = 7,
+    };
+    struct Stats {
+        Stats();
+        unsigned __int64 GetTotal(int) const;
+        unsigned __int64 GetUsed(int) const;
+        unsigned __int64 TotalSize[7];  // 0x0
+        unsigned __int64 UsedSize[7];  // 0x38
+    };
+    typedef Scaleform::HashSetLH<Scaleform::Render::MeshCacheItem *, Scaleform::Render::MeshCacheItem::HashFunctor, Scaleform::Render::MeshCacheItem::HashFunctor, 2, Scaleform::HashsetCachedEntry<Scaleform::Render::MeshCacheItem *, Scaleform::Render::MeshCacheItem::HashFunctor> > CacheItemHashType;
+    virtual Scaleform::Render::MeshCache::QueueMode GetQueueMode() const;
+    virtual void BeginFrame();
+    virtual void EndFrame() = 0;
+    virtual bool LockBuffers();
+    virtual bool AreBuffersLocked() const;
+    virtual Scaleform::Render::MeshUseStatus GetItemUseStatus(const Scaleform::Render::MeshCacheItem *);
+    virtual unsigned __int64 Evict(Scaleform::Render::MeshCacheItem *, Scaleform::AllocAddr *, Scaleform::Render::MeshBase *) = 0;
+    virtual bool PreparePrimitive(Scaleform::Render::PrimitiveBatch *, Scaleform::Render::MeshCacheItem::MeshContent &, bool) = 0;
+    virtual bool SetLargeMeshVertices(Scaleform::Render::MeshCacheItem *, const Scaleform::Render::VertexFormat *, unsigned __int64, unsigned char *, unsigned int, const Scaleform::Render::VertexFormat *, unsigned char *);
+    virtual bool SetLargeMeshIndices(Scaleform::Render::MeshCacheItem *, const Scaleform::Render::VertexFormat *, unsigned __int64, const unsigned short *, unsigned int, const Scaleform::Render::VertexFormat *, unsigned char *);
+    virtual Scaleform::Render::MeshCache::AllocResult AllocCacheItem(Scaleform::Render::MeshCacheItem **, unsigned char **, unsigned short **, Scaleform::Render::MeshCacheItem::MeshType, Scaleform::Render::MeshCacheItem::MeshBaseContent &, unsigned __int64, unsigned int, unsigned int, bool, const Scaleform::Render::VertexFormat *) = 0;
+    virtual void PostUpdateMesh(Scaleform::Render::MeshCacheItem *);
+    virtual void GetStats(Scaleform::Render::MeshCache::Stats *);
+    MeshCache(Scaleform::MemoryHeap *, const Scaleform::Render::MeshCacheParams &);
+    virtual ~MeshCache();
+    void SetRQCacheInterface(Scaleform::Render::RQCacheInterface *);
+    virtual const Scaleform::Render::MeshCacheParams & GetParams() const;
+    virtual void UnlockBuffers();
+    void MoveToCacheListFront(Scaleform::Render::MeshCacheListType, Scaleform::Render::MeshCacheItem *);
+    bool GetHashPrimitive(Scaleform::Render::PrimitiveBatch *, Scaleform::Render::MeshCacheItem::MeshContent &);
+    Scaleform::Render::MeshCache::MeshResult GenerateMesh(Scaleform::Render::Mesh *, const Scaleform::Render::VertexFormat *, const Scaleform::Render::VertexFormat *, const Scaleform::Render::VertexFormat *, bool);
+    bool PrepareComplexMesh(Scaleform::Render::ComplexMesh *, bool);
+    Scaleform::MemoryHeap * pHeap;  // 0x10
+    Scaleform::Render::RQCacheInterface * pRQCaches;  // 0x18
+    Scaleform::Render::MeshCacheParams Params;  // 0x20
+    Scaleform::Render::MeshStagingBuffer StagingBuffer;  // 0x68
+    Scaleform::HashSetLH<Scaleform::Render::MeshCacheItem *, Scaleform::Render::MeshCacheItem::HashFunctor, Scaleform::Render::MeshCacheItem::HashFunctor, 2, Scaleform::HashsetCachedEntry<Scaleform::Render::MeshCacheItem *, Scaleform::Render::MeshCacheItem::HashFunctor> > BatchCacheItemHash;  // 0x98
+};
+
+}  // namespace Render
+
+}  // namespace Scaleform

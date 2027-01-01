@@ -1,0 +1,16 @@
+#pragma once
+
+namespace PowerArmor {
+
+enum ArmorState {
+    ARMOR_STATE_NONE,
+    ARMOR_STATE_ENTERING,
+    ARMOR_STATE_IN,
+    ARMOR_STATE_EXIT_LOADING_FURNITURE,
+    ARMOR_STATE_EXIT_AWAITING_PRELOAD,
+    ARMOR_STATE_EXIT_LOADING_ACTOR,
+    ARMOR_STATE_EXITING,
+    ARMOR_STATE_COUNT,
+};
+
+}  // namespace PowerArmor

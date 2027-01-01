@@ -1,0 +1,40 @@
+#pragma once
+#include "gamebryo/corelibs/nianimation/nipoint3interpcontroller.h"
+
+class BSEffectShaderPropertyColorController;
+class NiCloningProcess;
+class NiColor;
+class NiObject;
+class NiObjectNET;
+class NiPoint3;
+class NiRTTI;
+class NiStream;
+class NiUpdateData;
+
+class BSEffectShaderPropertyColorController : public NiPoint3InterpController {
+public:
+    virtual const NiRTTI * GetRTTI() const;
+    virtual NiObject * CreateClone(NiCloningProcess & kCloning);
+    void CopyMembers(BSEffectShaderPropertyColorController * pkDest, NiCloningProcess & kCloning);
+    virtual void LoadBinary(NiStream & kStream);
+    virtual void LinkObject(NiStream & kStream);
+    virtual bool RegisterStreamables(NiStream & kStream);
+    virtual void SaveBinary(NiStream & kStream);
+    virtual bool IsEqual(NiObject * pkObject);
+    static NiObject * CreateObject();
+    BSEffectShaderPropertyColorController();
+    virtual void Update(NiUpdateData & UpdateData);
+    unsigned int QType() const;
+    void SetType(unsigned int auiType);
+    static void InitSDM();
+    virtual const char * GetCtlrID();
+protected:
+    virtual bool InterpTargetIsCorrectType(NiObjectNET * pkTarget) const;
+    virtual void GetTargetPoint3Value(NiPoint3 & kValue);
+    NiColor * QTarget() const;
+public:
+    static const NiRTTI ms_RTTI;
+protected:
+    static unsigned int uiOffsetTableA[1];
+    unsigned int uiType;  // 0x50
+};

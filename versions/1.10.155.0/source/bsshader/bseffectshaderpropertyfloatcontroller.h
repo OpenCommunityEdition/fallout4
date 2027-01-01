@@ -1,0 +1,38 @@
+#pragma once
+#include "gamebryo/corelibs/nianimation/nifloatinterpcontroller.h"
+
+class BSEffectShaderPropertyFloatController;
+class NiCloningProcess;
+class NiObject;
+class NiObjectNET;
+class NiRTTI;
+class NiStream;
+class NiUpdateData;
+
+class BSEffectShaderPropertyFloatController : public NiFloatInterpController {
+public:
+    virtual const NiRTTI * GetRTTI() const;
+    virtual NiObject * CreateClone(NiCloningProcess & kCloning);
+    void CopyMembers(BSEffectShaderPropertyFloatController * pkDest, NiCloningProcess & kCloning);
+    virtual void LoadBinary(NiStream & kStream);
+    virtual void LinkObject(NiStream & kStream);
+    virtual bool RegisterStreamables(NiStream & kStream);
+    virtual void SaveBinary(NiStream & kStream);
+    virtual bool IsEqual(NiObject * pkObject);
+    static NiObject * CreateObject();
+    BSEffectShaderPropertyFloatController();
+    virtual void Update(NiUpdateData & UpdateData);
+    unsigned int QType() const;
+    void SetType(unsigned int auiType);
+    static void InitSDM();
+    virtual const char * GetCtlrID();
+protected:
+    virtual bool InterpTargetIsCorrectType(NiObjectNET * pkTarget) const;
+    virtual void GetTargetFloatValue(float & fValue);
+    float * QTarget() const;
+public:
+    static const NiRTTI ms_RTTI;
+protected:
+    static unsigned int uiFloatOffsetTableA[10];
+    unsigned int uiType;  // 0x50
+};

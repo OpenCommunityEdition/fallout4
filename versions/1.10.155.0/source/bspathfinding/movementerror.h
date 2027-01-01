@@ -1,0 +1,62 @@
+#pragma once
+#include "bscore/bstarray.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
+
+class BSPathingStreamRead;
+class BSPathingStreamWrite;
+class BSTArrayHeapAllocator;
+class MovementErrorTracker;
+class NiPoint3;
+struct MovementErrorFrame;
+
+class MovementErrorTracker {
+    MovementErrorTracker(const MovementErrorTracker &);
+public:
+    MovementErrorTracker();
+    ~MovementErrorTracker();
+    void Reset(const NiPoint3 & arCurrentLocation, float afTimeWindow);
+    void AddFrame(const NiPoint3 & arPredictedLocation, const NiPoint3 & arActualLocation, float afFrameDelta);
+    bool IsActorStuck() const;
+    float QError() const;
+    float QErrorXY() const;
+    float QTime() const;
+    float QPredictedDisplacement() const;
+    float QActualDisplacement() const;
+    bool QBuffering() const;
+    unsigned int QNumFrames() const;
+    void Write(BSPathingStreamWrite & arStream) const;
+    void Read(BSPathingStreamRead & arStream);
+private:
+    void AddNewFrameInternal(MovementErrorFrame & aNewFrame);
+    void IncrementCurrentIndex();
+    void WriteFrameBuffer(BSPathingStreamWrite & arStream) const;
+    void PostReadInitDerivedData();
+    const MovementErrorTracker & operator=(const MovementErrorTracker &);
+    BSTArray<MovementErrorFrame, BSTArrayHeapAllocator> Frames;  // 0x0
+    float fTimeWindow;  // 0x18
+    float fTotalTime;  // 0x1c
+    float fTotalError;  // 0x20
+    float fTotalErrorXY;  // 0x24
+    float fTotalPredictedDisplacement;  // 0x28
+    float fTotalActualDisplacement;  // 0x2c
+    unsigned short ErrorBufferSize;  // 0x30
+    unsigned short ErrorFrameCurrentIndex;  // 0x32
+    bool Buffering;  // 0x34
+};
+
+struct MovementErrorFrame {
+    MovementErrorFrame(const MovementErrorFrame & arError);
+    MovementErrorFrame(const NiPoint3 & arPredictedLocation, const NiPoint3 & arActualLocation, const NiPoint3 & arLastLocation, float afFrameDelta);
+    MovementErrorFrame();
+    const MovementErrorFrame & operator=(const MovementErrorFrame & arError);
+    void GetErrorDelta(NiPoint3 & arRetDelta) const;
+    float GetErrorAmount() const;
+    float GetErrorAmountXY() const;
+    void Write(BSPathingStreamWrite & arStream) const;
+    void Read(BSPathingStreamRead & arStream);
+    NiPoint3 PredictedLocation;  // 0x0
+    NiPoint3 ActualLocation;  // 0xc
+    NiPoint3 PredictedDisplacement;  // 0x18
+    NiPoint3 ActualDisplacement;  // 0x24
+    float fFrameDelta;  // 0x30
+};

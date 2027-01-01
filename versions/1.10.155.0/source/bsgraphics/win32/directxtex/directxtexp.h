@@ -1,0 +1,32 @@
+#pragma once
+
+namespace DirectX {
+
+enum TEXP_SCANLINE_FLAGS {
+    TEXP_SCANLINE_NONE,
+    TEXP_SCANLINE_SETALPHA,
+    TEXP_SCANLINE_LEGACY,
+};
+
+enum CONVERT_FLAGS {
+    CONVF_FLOAT = 1,
+    CONVF_UNORM,
+    CONVF_UINT = 4,
+    CONVF_SNORM = 8,
+    CONVF_SINT = 16,
+    CONVF_DEPTH = 32,
+    CONVF_STENCIL = 64,
+    CONVF_SHAREDEXP = 128,
+    CONVF_BGR = 256,
+    CONVF_X2 = 512,
+    CONVF_PACKED = 0x400,
+    CONVF_BC = 0x800,
+    CONVF_R = 0x10000,
+    CONVF_G = 0x20000,
+    CONVF_B = 0x40000,
+    CONVF_A = 0x80000,
+    CONVF_RGB_MASK = 0x70000,
+    CONVF_RGBA_MASK = 0xf0000,
+};
+
+}  // namespace DirectX

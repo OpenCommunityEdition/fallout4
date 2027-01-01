@@ -1,0 +1,168 @@
+#pragma once
+#include "havok/common/base/container/string/hkstringptr.h"
+#include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/source/behavior/behavior/generator/hkbgeneratoroutput.h"
+#include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/types/hkrefptr.h"
+
+class hkClass;
+class hkFinishLoadedObjectFlag;
+class hkQsTransformf;
+class hkVector4f;
+class hkaBoneAttachment;
+class hkaRagdollInstance;
+class hkbAiControlDriver;
+class hkbAnimationBindingSet;
+class hkbBehaviorGraph;
+class hkbBehaviorGraphInternalState;
+class hkbCharacter;
+class hkbCharacterControllerDriver;
+class hkbCharacterSetup;
+class hkbContext;
+class hkbDockingDriver;
+class hkbEvent;
+class hkbEventQueue;
+class hkbFootIkDriver;
+class hkbHandIkDriver;
+class hkbPhysicsInterface;
+class hkbProjectAssetManager;
+class hkbProjectData;
+class hkbRagdollDriver;
+class hkbRagdollInterface;
+class hkbSpatialQueryInterface;
+class hkbWorld;
+class hkpWorld;
+struct hkContainerHeapAllocator;
+struct hkInternalClassMember;
+
+class hkbCharacter : public hkReferencedObject {
+public:
+    enum CapabilityTypes {
+        FULL_POSE = 1,
+        MIRRORING,
+        DOCKING = 4,
+        HAND_IK = 8,
+        CHARACTER_CONTROL = 16,
+        RAGDOLL = 32,
+        FOOT_IK = 64,
+        AI_CONTROL = 128,
+        BASIC_CAPABILITIES = 7,
+        PHYSICS_CAPABILITIES = 120,
+        STANDARD_CAPABILITIES = 127,
+    };
+    typedef int Capabilities;
+    virtual void getNearbyRigidBodies(const hkVector4f &, float, hkbPhysicsInterface *, hkArray<hkReferencedObject *, hkContainerHeapAllocator> &, unsigned int, bool, bool);
+    virtual void getNearbyCharacters(float, hkArray<hkbCharacter *, hkContainerHeapAllocator> &);
+    static const hkClass & staticClass();
+    static void * operator new(unsigned __int64, void *);
+    static void * operator new(unsigned __int64);
+    static void operator delete(void *, void *);
+    static void operator delete(void *, unsigned __int64);
+    static void * operator new[](unsigned __int64, void *);
+    static void operator delete[](void *, void *);
+    hkbCharacter(hkFinishLoadedObjectFlag);
+    hkbCharacter(int);
+    hkbCharacter();
+    virtual ~hkbCharacter();
+    hkStringPtr getName() const;
+    void setName(const char *);
+    void setSpatialQueryInterface(hkbSpatialQueryInterface *);
+    hkbSpatialQueryInterface * getSpatialQueryInterface() const;
+    void setWorld(hkbWorld *);
+    hkbWorld * getWorld() const;
+    void getNearbyRigidBodies(const hkVector4f &, float, hkpWorld *, hkArray<hkReferencedObject *, hkContainerHeapAllocator> &, unsigned int, bool, bool);
+    void setBehavior(hkbBehaviorGraph *);
+    hkbBehaviorGraph * getBehavior() const;
+    void activate();
+    void activateWithInternalState(const hkbBehaviorGraphInternalState &);
+    void deactivate(bool);
+    bool isActive() const;
+    void handleEvent(const hkbEvent);
+    hkbEventQueue * getEventQueue() const;
+    void setSetup(hkbCharacterSetup * setup);
+    const hkbCharacterSetup * getSetup() const;
+    hkbCharacterSetup * accessSetup() const;
+    void getOutputSetup(hkbGeneratorOutput::OutputSetup & setup) const;
+    void allocateOutput();
+    hkbGeneratorOutput * getGeneratorOutput() const;
+    void setWorldFromModel(const hkQsTransformf &);
+    const hkQsTransformf & getWorldFromModel() const;
+    hkQsTransformf & accessWorldFromModel() const;
+    const hkQsTransformf * getPoseLocal() const;
+    hkQsTransformf * accessPoseLocal() const;
+    int getNumPoseLocal() const;
+    hkbRagdollDriver * getRagdollDriver() const;
+    hkbCharacterControllerDriver * getCharacterControllerDriver() const;
+    hkbFootIkDriver * getFootIkDriver() const;
+    hkbHandIkDriver * getHandIkDriver() const;
+    hkbDockingDriver * getDockingDriver() const;
+    hkbAiControlDriver * getAiControlDriver() const;
+    void setAiControlDriver(hkbAiControlDriver *);
+    float getWorldFromModelFeedback() const;
+    int getCapabilities() const;
+    void setCapabilities(int);
+    void optimizeCapabilities();
+    bool isCapableOf(int) const;
+    void setLod(short, short);
+    void setAssetManager(hkbProjectAssetManager *);
+    hkbProjectAssetManager * getAssetManager() const;
+    void setProjectData(hkbProjectData * projectData);
+    const hkbProjectData * getProjectData() const;
+    const hkbAnimationBindingSet * getAnimationBindingSet() const;
+    hkbAnimationBindingSet * accessAnimationBindingSet();
+    void setAnimationBindingSet(hkbAnimationBindingSet *);
+    void setRagdollInterface(hkbRagdollInterface *);
+    hkbRagdollInterface * getRagdollInterface() const;
+    const hkArray<hkaBoneAttachment *, hkContainerHeapAllocator> & getBoneAttachments() const;
+    void * getLuaState() const;
+    void setLuaState(void *);
+    void clearLuaState();
+    void initializeLua();
+    void rebuildLuaScripts();
+    bool connectLuaDebugger();
+    void disconnectLuaDebugger();
+    bool isLuaDebuggerConnected() const;
+    hkStringPtr getFilenameFromFunction(const hkStringPtr &) const;
+    int getLineNumberFromFunction(const hkStringPtr &) const;
+    void setRagdoll(hkaRagdollInstance *);
+    hkaRagdollInstance * getRagdoll() const;
+private:
+    void initScriptFiles();
+    void clearUnsupportedBits(int &, bool) const;
+    void ensureDriversSupportCapabilities(int) const;
+    void getOutputSetupInternal(hkbGeneratorOutput::OutputSetup &) const;
+    void refreshOutput();
+    void filterRigidBodyResults(hkbPhysicsInterface *, hkArray<hkReferencedObject *, hkContainerHeapAllocator> &, bool, bool);
+    void computeOutputTracks(hkbGeneratorOutput::OutputSetup &) const;
+    void allocateOutputInternal(hkbGeneratorOutput::OutputSetup &);
+    void activateInternal(const hkbContext *);
+    void deactivateInternal(const hkbContext *);
+public:
+    static const hkInternalClassMember Members[0];
+    hkArray<hkbCharacter *, hkContainerHeapAllocator> m_nearbyCharacters;  // 0x10
+    unsigned __int64 m_userData;  // 0x20
+private:
+    short m_currentLod;  // 0x28
+    short m_numTracksInLod;  // 0x2a
+    hkbGeneratorOutput * m_generatorOutput;  // 0x30
+    hkStringPtr m_name;  // 0x38
+    hkRefPtr<hkbRagdollDriver> m_ragdollDriver;  // 0x40
+    hkRefPtr<hkbRagdollInterface> m_ragdollInterface;  // 0x48
+    hkRefPtr<hkbCharacterControllerDriver> m_characterControllerDriver;  // 0x50
+    hkRefPtr<hkbFootIkDriver> m_footIkDriver;  // 0x58
+    hkRefPtr<hkbHandIkDriver> m_handIkDriver;  // 0x60
+    hkRefPtr<hkbDockingDriver> m_dockingDriver;  // 0x68
+    hkRefPtr<hkReferencedObject> m_aiControlDriver;  // 0x70
+    hkRefPtr<hkbCharacterSetup> m_setup;  // 0x78
+    hkRefPtr<hkbBehaviorGraph> m_behaviorGraph;  // 0x80
+    hkRefPtr<hkbProjectData> m_projectData;  // 0x88
+    hkRefPtr<hkbAnimationBindingSet> m_animationBindingSet;  // 0x90
+    hkbSpatialQueryInterface * m_spatialQueryInterface;  // 0x98
+    hkbWorld * m_world;  // 0xa0
+    hkArray<hkaBoneAttachment *, hkContainerHeapAllocator> m_boneAttachments;  // 0xa8
+    hkbEventQueue * m_eventQueue;  // 0xb8
+    void * m_characterLuaState;  // 0xc0
+    hkbProjectAssetManager * m_assetManager;  // 0xc8
+    int m_capabilities;  // 0xd0
+    int m_effectiveCapabilities;  // 0xd4
+};

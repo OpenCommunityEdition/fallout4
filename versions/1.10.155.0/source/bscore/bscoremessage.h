@@ -1,0 +1,84 @@
+#pragma once
+
+namespace BSCoreMessage { struct Event; }
+
+enum WARNING_TYPES {
+    WARN_DEFAULT,
+    WARN_SYSTEM,
+    WARN_COMBAT,
+    WARN_ANIMATION,
+    WARN_AI,
+    WARN_SCRIPTS,
+    WARN_SAVELOAD,
+    WARN_DIALOGUE,
+    WARN_QUESTS,
+    WARN_PACKAGES,
+    WARN_EDITOR,
+    WARN_MODELS,
+    WARN_TEXTURES,
+    WARN_PLUGINS,
+    WARN_MASTERFILE,
+    WARN_FORMS,
+    WARN_MAGIC,
+    WARN_SHADERS,
+    WARN_RENDERING,
+    WARN_PATHFINDING,
+    WARN_MENUS,
+    WARN_AUDIO,
+    WARN_CELLS,
+    WARN_HAVOK,
+    WARN_FACEGEN,
+    WARN_WATER,
+    WARN_INGAME_MESSAGE,
+    WARN_MEMORY,
+    WARN_PERFORMANCE,
+    WARN_LOOTJOY,
+    WARN_VATS,
+    WARN_DISMEMBER,
+    WARN_COMPANION,
+    WARN_WORKSHOP,
+    MAX_WARNING_TYPES,
+};
+
+namespace BSCoreMessage {
+
+enum MessageEventType {
+    MET_ASSERT,
+    MET_WARNING,
+    MET_PROGFLOW,
+    MET_INITFLOW,
+    MET_DEBUGSTRING,
+    MET_CRASHTRACE,
+    MET_USER1,
+    MET_USER2,
+    MET_ERROR,
+    MET_CMD,
+    MET_COUNT,
+};
+
+struct Event {
+    union ParamType {
+        union {
+            unsigned __int64 ui;  // 0x0
+            const void * p;  // 0x0
+        };
+    };
+private:
+    Event(const BSCoreMessage::Event &);
+public:
+    Event(BSCoreMessage::MessageEventType aeType, const char * apMessage);
+    void SetParam(unsigned int auiIndex, const void * apValue);
+    void SetParam(unsigned int auiIndex, unsigned __int64 apValue);
+    BSCoreMessage::MessageEventType QType() const;
+    const char * QMessage() const;
+    void SetMessage(const char * apMessage);
+    unsigned __int64 QParam(unsigned int auiIndex) const;
+    const void * QParamAsVP(unsigned int auiIndex) const;
+private:
+    BSCoreMessage::Event & operator=(const BSCoreMessage::Event &);
+    const BSCoreMessage::MessageEventType eType;  // 0x0
+    const char * pMessage;  // 0x8
+    BSCoreMessage::Event::ParamType ParamA[3];  // 0x10
+};
+
+}  // namespace BSCoreMessage

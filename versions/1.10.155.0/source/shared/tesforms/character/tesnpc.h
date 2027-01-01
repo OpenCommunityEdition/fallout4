@@ -1,0 +1,425 @@
+#pragma once
+#include "bscore/bscoretypes.h"
+#include "bscore/bstevent.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "shared/formcomponents/bgsattachparentarray.h"
+#include "shared/formcomponents/bgsforcedlocreftype.h"
+#include "shared/formcomponents/bgsnativeterminalform.h"
+#include "shared/formcomponents/bgsoverridepackcollection.h"
+#include "shared/formcomponents/tesformdef.h"
+#include "shared/formcomponents/tesraceform.h"
+#include "shared/misc/bgslocalizedstring.h"
+#include "shared/sharedenums.h"
+#include "shared/tesforms/character/bgsheadpart.h"
+#include "shared/tesforms/character/tesactorbase.h"
+#include "shared/tesforms/character/tesnpcdef.h"
+#include "shared/tesforms/objects/tesobject.h"
+
+class Actor;
+class ActorValueInfo;
+class BGSAssociationType;
+class BGSColorForm;
+class BGSHeadPart;
+class BGSKeyword;
+class BGSKeywordForm;
+class BGSListForm;
+class BGSLoadFormBuffer;
+class BGSMaterialSwap;
+class BGSObjectInstance;
+class BGSOutfit;
+class BGSRelationship;
+class BGSSaveFormBuffer;
+class BGSSoundDescriptorForm;
+class BGSTextureSet;
+class BGSVoiceType;
+class BSFaceGenNiNode;
+class BSFixedString;
+class BSTArrayHeapAllocator;
+class BSTriShape;
+class BipedAnim;
+class CreatureSounds;
+class EnchantmentItem;
+class GameSettingCollection;
+class MenuOpenCloseEvent;
+class NiAVObject;
+class NiColorA;
+class NiNode;
+class TESBoundObject;
+class TESClass;
+class TESCombatStyle;
+class TESFaction;
+class TESFile;
+class TESForm;
+class TESFurniture;
+class TESNPC;
+class TESObjectARMO;
+class TESObjectREFR;
+class TESPackage;
+class TESRace;
+struct NPC_DATA;
+template <class T, class U, template <class, class> class V> class BSTHashMap;
+template <class T, class U> class BSPointerHandle;
+template <class T, class U> class BSTArray;
+template <class T, class U> struct BSTDefaultScatterTable;
+template <class T, int U, template <class, int> class V> class BSStringT;
+template <class T, int U> class DynamicMemoryManagementPol;
+template <class T, template <class> class U> class BSTSmartPointer;
+template <class T> class BSScrapArray;
+template <class T> class BSSimpleList;
+template <class T> class BSTEventSource;
+template <class T> class NiPointer;
+template <class T> class SettingT;
+template <class T> struct BSTSmartPointerIntrusiveRefCount;
+template <int T, int U> class BSUntypedPointerHandle;
+namespace BGSCharacterMorph { struct Preset; struct Transform; }
+namespace BGSCharacterTint { class Entries; class Entry; }
+namespace BGSCharacterTint { namespace Template { class Groups; }}
+namespace BSSkin { class Instance; }
+namespace BSStreamer { class BGSFormStreamer; }
+namespace TESNPCHelper { struct MergeHeadPartsFunctor; struct RemoveHeadPartsFunctor; }
+
+enum LINEAR_WEIGHT_VALUE {
+    LWV_THIN,
+    LWV_MUSCULAR = 50,
+    LWV_FAT = 100,
+};
+
+namespace HeadPart {
+
+struct HideHeadPartFunctor {
+    HideHeadPartFunctor(NiNode * apNode, unsigned int auiObjectNumber, bool abHide);
+    BSContainer::ForEachResult operator()(BGSHeadPart * apPart) const;
+    NiNode * pNode;  // 0x0
+    unsigned int uiObjectNumber;  // 0x8
+    bool bHide;  // 0xc
+};
+
+}  // namespace HeadPart
+
+struct NPC_DATA {
+    NPC_DATA();
+    short sAutoCalcHealth;  // 0x0
+    short sAutoCalcActionPoints;  // 0x2
+    unsigned short usFarDistance;  // 0x4
+    unsigned char cGearedUpWeapons;  // 0x6
+};
+
+class TESNPC : public TESActorBase, public TESRaceForm, public BGSOverridePackCollection, public BGSForcedLocRefType, public BGSNativeTerminalForm, public BSTEventSink<MenuOpenCloseEvent> {
+public:
+    class InstanceData : public TBO_InstanceData {
+        InstanceData();
+    public:
+        InstanceData(const TESNPC & arNPC);
+        virtual ~InstanceData();
+        const TESNPC::InstanceData & operator=(const TESNPC::InstanceData & arData);
+        virtual void PostAttach3D(NiAVObject * ap3D, TESObjectREFR * apRef) const;
+        virtual BGSKeywordForm * GetKeywordData() const;
+        virtual void CreateKeywordData();
+        virtual void DeleteKeywordData();
+        virtual BSTArray<EnchantmentItem *, BSTArrayHeapAllocator> * GetEnchantmentArray() const;
+        virtual void CreateEnchantmentArray();
+        virtual void DeleteEnchantmentArray();
+        virtual BSTArray<BGSMaterialSwap *, BSTArrayHeapAllocator> * GetMaterialSwapArray() const;
+        virtual void CreateMaterialSwapArray();
+        virtual void DeleteMaterialSwapArray();
+        virtual float GetColorRemappingIndex() const;
+        BSTArray<TESBoundObject *, BSTArrayHeapAllocator> * pForcedInventory;  // 0x10
+        BSTArray<EnchantmentItem *, BSTArrayHeapAllocator> * pEnchantments;  // 0x18
+        BSTArray<BGSMaterialSwap *, BSTArrayHeapAllocator> * pMaterialSwapA;  // 0x20
+        BGSKeywordForm * pKeywords;  // 0x28
+        float fColorRemappingIndex;  // 0x30
+        short sXPOffset;  // 0x34
+    };
+    struct MorphPreset {
+        const char * pPrefix;  // 0x0
+        SettingT<GameSettingCollection> * pCountSetting;  // 0x8
+    };
+    struct HeadRelatedData {
+        HeadRelatedData(const TESNPC::HeadRelatedData & arThat);
+        HeadRelatedData();
+        ~HeadRelatedData();
+        TESNPC::HeadRelatedData & operator=(const TESNPC::HeadRelatedData & arThat);
+        bool operator==(const TESNPC::HeadRelatedData & arOther) const;
+        BGSColorForm * pHairColor;  // 0x0
+        BGSColorForm * pFacialHairColor;  // 0x8
+        BGSTextureSet * pFaceDetails;  // 0x10
+    };
+    typedef BSScrapArray<BGSHeadPart *> ScrapHeadPartArray;
+    TESNPC();
+    virtual ~TESNPC();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual bool Load(TESFile * apFile);
+    virtual void Copy(TESForm * apCopy);
+    void CopyHeadData(const TESNPC * apNPC, bool abSetFaceNPC);
+    void ScaleFaceBones(BSSkin::Instance * apSkin) const;
+    void ScaleFaceBones(NiAVObject * apRoot, bool aUpdate3D) const;
+    void FillBoneScaleMap(NiAVObject * apRoot, BSTHashMap<BSFixedString, NiPoint3, BSTDefaultScatterTable> *& arpMap, const NiPoint3 * apWeight) const;
+    static void ScaleSkinBones(BSSkin::Instance * ahRequester, const BSTHashMap<BSFixedString, NiPoint3, BSTDefaultScatterTable> * apRoot, const BSTHashMap<BSFixedString, NiPoint3, BSTDefaultScatterTable> * apBoneScaleMap, const NiPoint3 * aFirstPerson);
+    void ScaleSkinBones(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRequester, NiAVObject * apRoot, const NiPoint3 * apWeight) const;
+    void ScaleSkinBones(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRequester, NiAVObject * apRoot, const BSTHashMap<BSFixedString, NiPoint3, BSTDefaultScatterTable> * apBoneScaleMap, bool aFirstPerson) const;
+    static void ScaleSkinBone(NiAVObject * apRoot, const char * apBoneName, NiPoint3 & arkScale);
+    virtual TBO_InstanceData * CreateInstanceData(const TBO_InstanceData * apCopyFrom) const;
+    virtual bool HasKeyword(const BGSKeyword * apKeyword, const TBO_InstanceData * apData) const;
+    virtual BGSSoundDescriptorForm * GetSoundForTag(const BSFixedString & arTag) const;
+    const char * GetModel(bool abChargen) const;
+    void GetBehaviorGraphName(BSFixedString & aOutFileName) const;
+    static bool GetRootBehaviorGraphName(const TESRace & arRace, SEX aeSex, BSFixedString & arOutFileName, bool abFirst);
+    bool GetRootBehaviorGraphName(BSFixedString & arOutFileName) const;
+    static void GetChargenModelName(char * apBuffer, unsigned int auiBufferLength, const char * apModelName, bool abFemale);
+    const BSTArray<TESBoundObject *, BSTArrayHeapAllocator> * GetForcedInventory(const TESNPC::InstanceData * apData) const;
+    short GetXPValue(const TESNPC::InstanceData * apData) const;
+    TESRace * GetRace() const;
+    void SetRace(TESRace * apRace);
+    BGSListForm * QGiftFilter() const;
+    TESFaction * QCrimeFaction() const;
+    void SetCrimeFaction(TESFaction * apFaction);
+    virtual bool SwitchRace(TESRace * apRace);
+    void CopyMorphAndHeadDataFromNPC(const TESNPC * apSource);
+    void SetFaceNPC(TESNPC * apNPC);
+    TESNPC * QFaceNPC() const;
+    const TESNPC * GetRootFaceNPC() const;
+    TESNPC * GetRootFaceNPC();
+    TESPackage * ComputeDefaultPackage(Actor * apActor);
+    TESPackage * ComputeSpectatorOverrideInteruptPackage(Actor * apActor);
+    TESPackage * ComputeCorpseOverrideInteruptPackage(Actor * apActor);
+    TESPackage * ComputeGuardWarnOverrideInteruptPackage(Actor * apActor);
+    TESPackage * ComputeEnterCombatOverrideInteruptPackage(Actor * apActor);
+    TESPackage * ComputeFollowerCommandPackage(Actor * apActor);
+    TESPackage * ComputePlayerOnElevatorOverridePackage(Actor * apActor);
+    void AddRelationship(BGSRelationship * apRel);
+    void RemoveRelationship(BGSRelationship * apRel);
+    bool HasAssociationType(BGSAssociationType * apType) const;
+    bool HasFamilyRelationship() const;
+    const BGSRelationship * GetBestRelationship() const;
+    const BGSRelationship * GetWorstRelationship() const;
+    void MakeFriendIntoEnemyofPlayer();
+    virtual BSEventNotifyControl ProcessEvent(const MenuOpenCloseEvent &, BSTEventSource<MenuOpenCloseEvent> *);
+    static void StoreUniqueActor(Actor * apActor);
+    static void ClearUniqueActor(Actor * apActor);
+    static Actor * GetUniqueActor(TESNPC * apNPC);
+    const char * GetShortName() const;
+    bool AddMorphPreset(unsigned int auiPresetID, float afValue);
+    BGSCharacterMorph::Preset * GetMorphPreset(const BSFixedString & arcGroupName, bool abUseDefaultIfNone) const;
+    void ResetMorphSliderValues();
+    float GetMorphSliderValue(unsigned int auiSliderID) const;
+    void SetMorphSliderValue(unsigned int auiSliderID, float afValue);
+    const char * GetMorphNameForSlider(unsigned int auiSliderID, float afVal) const;
+    void GetFacialBoneRegionTransform(unsigned int auiRegionID, BGSCharacterMorph::Transform & arTransform) const;
+    void SetFacialBoneRegionTransform(unsigned int auiRegionID, const BGSCharacterMorph::Transform & arTransform);
+    void CalcFacialBoneTransform(BGSCharacterMorph::Transform & arTransform, const BSFixedString & arcBone) const;
+    bool GetHasFacialBoneRegionData() const;
+    void SetFacialBoneMorphIntensity(float aIntensity);
+    float GetFacialBoneMorphIntensity() const;
+    void ResetFacialBoneValues();
+    const BSTHashMap<unsigned int, BGSCharacterMorph::Transform, BSTDefaultScatterTable> * QFacialBoneRegionSliderValues() const;
+    TESFurniture * QPowerArmorFurniture() const;
+    BGSOutfit * QDefaultOutfit() const;
+    void SetDefaultOutfit(BGSOutfit * apOutfit);
+    BGSOutfit * QSleepOutfit() const;
+    void SetSleepOutfit(BGSOutfit * apOutfit);
+    float QFarDistance() const;
+    void SetFarDistance(float);
+    unsigned char QGearedUpWeapons() const;
+    void SetGearedUpWeapons(unsigned char);
+    BGSListForm * GetDefaultPackList() const;
+    TESClass * GetClass() const;
+    void SetClass(TESClass * apClass);
+    TESObjectARMO * GetSkin() const;
+    TESObjectARMO * GetFarSkin() const;
+    NPC_DATA * GetData();
+    bool QDoesntBleed() const;
+    void SetDoesntBleed(bool);
+    bool QUseOppositeGenderAnimations() const;
+    void SetUseOppositeGenderAnimations(bool abVal);
+    bool QDiffuseAlphaTest() const;
+    void SetDiffuseAlphaTest(bool);
+    static float GetSexFaceOffset(SEX);
+    float GetSexFaceOffset();
+    BGSHeadPart * GetHeadPart(BGSHeadPart::HeadPartType aeType);
+    BGSHeadPart * GetHeadPart(BGSHeadPart::HeadPartType aeType) const;
+    BGSColorForm * QHairColor() const;
+    const BGSColorForm * GetHairColor() const;
+    void SetHairColor(BGSColorForm * apCol);
+    BGSColorForm * QFacialHairColor() const;
+    const BGSColorForm * GetFacialHairColor() const;
+    void SetFacialHairColor(BGSColorForm * apCol);
+    BGSTextureSet * QFaceDetails() const;
+    void SetFaceDetails(BGSTextureSet * apFaceDetails);
+    bool AddHeadPart(BGSHeadPart * apPart, bool abEnsureUnique, bool abIgnoreIfRaceDefault, bool abAddExtraParts);
+    void RemoveHeadPart(BGSHeadPart * apHeadPart, bool abRemoveExtraParts);
+    bool CanUseHeadPart(BGSHeadPart * apPart) const;
+    bool GetFaceCustomizationTextureFileName(char * apFileName, unsigned int aiSize, unsigned int auiTexType);
+    void CalculateBodyTintColor(NiColorA & arResult, BGSCharacterTint::Entry * apSkinToneTintingEntry, bool abForceCalculate, bool abAllowCheckout);
+    BGSTextureSet * GetBodyTextureSet() const;
+    void ApplyWeightFaceMorph(BSTriShape *) const;
+    void ApplyWeightFaceMorph(BSFaceGenNiNode *) const;
+    void ApplyAllCustomizationMorphs(BGSHeadPart * arHeadPartA, BSFaceGenNiNode * apHeadNode) const;
+    void ApplyAllCustomizationMorphs(const BSScrapArray<BGSHeadPart *> & arHeadPartA, BSFaceGenNiNode * apHeadNode) const;
+    virtual bool Activate(TESObjectREFR * apItemActivated, TESObjectREFR * apActionRef, TESBoundObject * apObjecttoGet, int aicount);
+    bool GetActivateOverrideText(BGSLocalizedString & arOutString) const;
+    virtual bool GetActivateText(TESObjectREFR * apItemActivated, BSStringT<char, -1, DynamicMemoryManagementPol> & arstrResultString);
+    virtual COMMAND_REFUSAL_TYPE CalculateDoFavor(Actor *, bool, TESObjectREFR *, float) const;
+    static void ClearStaticData();
+    virtual void InitItemImpl();
+    void UpdateAttachPointsFromRace(TESRace * apOldRace);
+    virtual void CopyFromTemplateForms(TESActorBase ** appForceTemplateA);
+    virtual void Clone3D(TESObjectREFR * apRef, NiPointer<NiAVObject> & arsp3d);
+    virtual void UnClone3D(TESObjectREFR * apRequester);
+    void InitValues(bool abPC);
+    void InitParts(TESObjectREFR * apRef, const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> & aspBipedAnim, bool abForceInitDefaultWorn);
+    bool GetFaceGenGeomFileName(char * apFileName) const;
+    void GenerateFlattenedHeadPartArray(BSScrapArray<BGSHeadPart *> & arScrapHeadPartA) const;
+    void GetHeadNodes(NiPointer<BSFaceGenNiNode> &) const;
+    void InitNaked(const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> & aspBipedAnim);
+    bool InitWornObject(const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> & aspBipedAnim, const BGSObjectInstance & arObject);
+    void ReplaceRefModel(TESObjectREFR * apRef);
+    bool IsHeadPartInArray(BGSHeadPart * apPart) const;
+    void ClearHeadParts(BGSHeadPart **& apHeadPartsA, unsigned int & auiNumHeadParts);
+    void ClearHeadParts();
+    void CopyHeadPartsFrom(const BSScrapArray<BGSHeadPart *> & arHeadParts);
+    void CopyHeadPartsFrom(BGSHeadPart * const * apHeadParts, unsigned int auiNumHeadParts);
+    void CopyHeadPartsFrom(const BSScrapArray<BGSHeadPart *> & arHeadParts, BGSHeadPart **& apToHeadPartsA, unsigned int & auiToNumHeadParts);
+    void CopyHeadPartsFrom(BGSHeadPart * const * apFromHeadPartsA, unsigned int auiFromNumHeadParts, BGSHeadPart **& apToHeadPartsA, unsigned int & auiToNumHeadParts);
+    unsigned int QHeadPartArraySize() const;
+    void AddUniqueHeadType(BGSHeadPart * apHeadPart);
+    void RemoveHeadType(BGSHeadPart::HeadPartType aeType);
+    virtual TESCombatStyle * GetCombatStyle();
+    SOUND_LEVEL QSoundLevel() const;
+    int GetSoundLevelValue();
+    void SetSoundLevel(SOUND_LEVEL aeValue);
+    const CreatureSounds * GetEffectiveCreatureSounds() const;
+    void RemoveInvalidHeadParts(bool abWarn, bool abReplaceWithDefaults, bool abAddRemoveExtraParts);
+    void ReplaceInvalidFacePresets(bool abWarn);
+    void RemoveInvalidSliderValues(bool abWarn);
+    static void FillCharGenPresetList(TESRace * apRace, SEX aeSex, BSScrapArray<TESNPC *> & arOutList);
+    float GetRaceHeight(const TESRace * apOverrideRace) const;
+    float GetHeight(const TESObjectREFR & arRef, const TESRace * apOverrideRace) const;
+    void SetHeight(float);
+    void SetHeightMax(float);
+    const NiPoint3 & GetWeight(const TESObjectREFR & arRef, NiPoint3 & arkWeight) const;
+    const NiPoint3 & QMorphWeight() const;
+    void SetMorphWeight(const NiPoint3 & arkWeight);
+    static void ConvertFloatToMorphWeight(float afWeight, NiPoint3 & arkWeight);
+    static const NiPoint3 & QDefaultMorphWeight();
+    virtual void SetObjectVoiceType(BGSVoiceType * apType);
+    virtual BGSVoiceType * GetObjectVoiceType() const;
+    void AutoCalcSkillsAttributes();
+    int ModAutoCalcActorValue(const ActorValueInfo & arInfo, int aiAmount, bool & abCapped);
+    virtual float GetActorValue(const ActorValueInfo & arInfo) const;
+    virtual void SetActorValue(const ActorValueInfo & arInfo, float afValue);
+    virtual const char * GetTextForParsedSubTag(const BSFixedString & aSubTag) const;
+    virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
+    virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
+    virtual void Revert(BGSLoadFormBuffer * apLoadGameBuffer);
+    void SaveSharedPlayerData(BSStreamer::BGSFormStreamer & arStreamer) const;
+    void LoadSharedPlayerData(const BSStreamer::BGSFormStreamer & arStreamer);
+    virtual bool FindInFileFast(TESFile * apFile);
+    unsigned int GetFileOffset();
+    void ApplyChangesToTemplatedNPCs() const;
+    TESPackage * ComputePackage(Actor * apActor, BGSListForm * apFormList);
+    const BGSCharacterTint::Entries * QTintingData() const;
+    void FreeTintingData(bool abOnlyIfUnused);
+    void SetTintingData(unsigned short ausID, float afValue, unsigned int auiColor);
+    const BGSCharacterTint::Template::Groups * GetTintingTemplate() const;
+    const BSTHashMap<unsigned int, float, BSTDefaultScatterTable> * QFaceMorphSliders() const;
+    void CopyMorphSlidersTo(BSTHashMap<unsigned int, float, BSTDefaultScatterTable> & arCopyTo) const;
+    void CopyMorphSlidersFrom(const BSTHashMap<unsigned int, float, BSTDefaultScatterTable> & arCopyFrom);
+    static void InitMorphRegionDefinitions();
+    float GetBodyMorphRegionValue(BGSCharacterMorph::BODY_MORPH_REGION arcBoneName) const;
+    float GetBodyMorphRegionValue(const BSFixedString & arcBoneName) const;
+    void SetBodyMorphRegionValue(BGSCharacterMorph::BODY_MORPH_REGION aeRegion, float afValue);
+    static void FreeDefaultNPC();
+    bool QUsingAlternateHeadPartList() const;
+    static BGSHeadPart ** GetAlternateHeadPartList(const TESNPC * apNPC);
+    static unsigned int GetAlternateHeadPartListSize(const TESNPC * apNPC);
+    static void SetAlternateHeadPartList(const TESNPC * apNPC, BGSHeadPart ** apList, unsigned int auiCount);
+    TESRace * QOriginalRace();
+    static void ClearThreadLocalStorage();
+    BGSAttachParentArray & QAttachParents();
+    void BakeChargenMorphs(NiNode * apDestFaceNode, NiNode * apSrcFaceNode, const BSTHashMap<BSFixedString, NiPoint3, BSTDefaultScatterTable> * apBoneScaleMap);
+protected:
+    virtual void SetCombatStyle(TESCombatStyle * apCombatStyle);
+    static TESNPC * GetDefaultNPC();
+    short QAutoCalcHealth() const;
+    void SetAutoCalcHealth(short asHealth);
+    short QAutoCalcActionPoints() const;
+    void SetAutoCalcActionPoints(short asActionPoints);
+    bool IsHeadRelatedDataRequired() const;
+    void IntegrityCheckForPackFormLists(BGSListForm *& arpFormList, const char * apListName);
+private:
+    void MorphFaceBone(NiAVObject * apObj, bool aUpdate3D) const;
+    bool ValidHead() const;
+    void ExportFaceTexture();
+    void ExportFaceGeometry(BSFaceGenNiNode *, BSFaceGenNiNode *, const BSTHashMap<BSFixedString, NiPoint3, BSTDefaultScatterTable> *);
+    TESNPC * QSoundCreature() const;
+    void SetSoundCreature(TESNPC * apCreature);
+    CreatureSounds * QCreatureSounds() const;
+    CreatureSounds * GetOrCreateCreatureSounds();
+public:
+    static const unsigned int uiTypeID;
+protected:
+    static SettingT<GameSettingCollection> fNPCGeneticVariation;
+    static BSSimpleList<TESNPC *> CharGenPresetFaceList;
+    static BSTHashMap<const TESNPC *, BSTArray<BGSHeadPart *, BSTArrayHeapAllocator> *, BSTDefaultScatterTable> AlternateHeadPartListMap;
+private:
+    static TESNPC * pDefaultNPC;
+protected:
+    BGSAttachParentArray AttachParents;  // 0x220
+    NPC_DATA data;  // 0x238
+    TESClass * pCl;  // 0x240
+    TESNPC::HeadRelatedData * pHeadRelatedData;  // 0x248
+    BGSListForm * pGiftFilter;  // 0x250
+    TESCombatStyle * pCombatStyle;  // 0x258
+    unsigned int iFileOffset;  // 0x260
+    TESRace * pOriginalRace;  // 0x268
+    TESNPC * pFaceNPC;  // 0x270
+    NiPoint3 MorphWeight;  // 0x278
+    float fHeight;  // 0x284
+    float fHeightMax;  // 0x288
+private:
+    union {
+        TESNPC * pSoundCreature;  // 0x290
+        CreatureSounds * pCreatureSounds;  // 0x290
+    };
+    BGSLocalizedString ShortName;  // 0x298
+    TESObjectARMO * pFarSkin;  // 0x2a0
+    TESFurniture * pPowerArmorFurn;  // 0x2a8
+    BGSOutfit * pDefOutfit;  // 0x2b0
+    BGSOutfit * pSleepOutfit;  // 0x2b8
+    BGSListForm * pDefaultPackList;  // 0x2c0
+    TESFaction * pCrimeFaction;  // 0x2c8
+    BGSHeadPart ** pHeadPartsA;  // 0x2d0
+    BSTArray<float, BSTArrayHeapAllocator> * pMorphRegionSliderValuesA;  // 0x2d8
+    BSTHashMap<unsigned int, BGSCharacterMorph::Transform, BSTDefaultScatterTable> * pFacialBoneRegionSliderValues;  // 0x2e0
+    unsigned char uiNumHeadParts;  // 0x2e8
+    unsigned char ucSoundLevel;  // 0x2e9
+    unsigned char uiBodyTintColorR;  // 0x2ea
+    unsigned char uiBodyTintColorG;  // 0x2eb
+    unsigned char uiBodyTintColorB;  // 0x2ec
+    unsigned char uiBodyTintColorA;  // 0x2ed
+    BSTArray<BGSRelationship *, BSTArrayHeapAllocator> * pRelationshipA;  // 0x2f0
+    BSTHashMap<unsigned int, float, BSTDefaultScatterTable> * pMorphSliderValues;  // 0x2f8
+    BGSCharacterTint::Entries * pTintingData;  // 0x300
+};
+
+namespace TESNPCHelper {
+
+struct MergeHeadPartsFunctor {
+    MergeHeadPartsFunctor(BSScrapArray<BGSHeadPart *> & arHeadPartA, unsigned int & auiUsedFlags);
+    BSContainer::ForEachResult operator()(BGSHeadPart * apPart) const;
+private:
+    TESNPCHelper::MergeHeadPartsFunctor & operator=(const TESNPCHelper::MergeHeadPartsFunctor &);
+    BSScrapArray<BGSHeadPart *> * pHeadPartA;  // 0x0
+    unsigned int * puiUsedFlags;  // 0x8
+};
+
+struct RemoveHeadPartsFunctor {
+    RemoveHeadPartsFunctor(BSScrapArray<BGSHeadPart *> &);
+    BSContainer::ForEachResult operator()(BGSHeadPart *) const;
+private:
+    TESNPCHelper::RemoveHeadPartsFunctor & operator=(const TESNPCHelper::RemoveHeadPartsFunctor &);
+    BSScrapArray<BGSHeadPart *> & rHeadPartA;  // 0x0
+};
+
+}  // namespace TESNPCHelper

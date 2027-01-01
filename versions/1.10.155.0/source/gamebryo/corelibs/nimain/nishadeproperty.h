@@ -1,0 +1,33 @@
+#pragma once
+#include "gamebryo/corelibs/nimain/niproperty.h"
+
+class BSGeometry;
+class NiCloningProcess;
+class NiObject;
+class NiRTTI;
+class NiShadeProperty;
+class NiStream;
+template <class T> class NiPointer;
+
+class NiShadeProperty : public NiProperty {
+public:
+    virtual bool SetupGeometry(BSGeometry *);
+    virtual const NiRTTI * GetRTTI() const;
+    virtual NiObject * CreateClone(NiCloningProcess & kCloning);
+    void CopyMembers(NiShadeProperty * pDest, NiCloningProcess & kCloning);
+    virtual void LoadBinary(NiStream & kStream);
+    virtual void LinkObject(NiStream & kStream);
+    virtual bool RegisterStreamables(NiStream & kStream);
+    virtual void SaveBinary(NiStream & kStream);
+    virtual bool IsEqual(NiObject * pkObject);
+    static NiObject * CreateObject();
+    NiShadeProperty();
+    virtual int Type() const;
+    static int GetType();
+    static NiShadeProperty * GetDefault();
+    static void _SDMInit();
+    static void _SDMShutdown();
+    static const NiRTTI ms_RTTI;
+protected:
+    static NiPointer<NiShadeProperty> ms_spDefault;
+};

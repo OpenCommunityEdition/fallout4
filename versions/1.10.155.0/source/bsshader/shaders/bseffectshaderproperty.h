@@ -1,0 +1,107 @@
+#pragma once
+#include "bsgraphics/bsgraphicstypes.h"
+#include "bsshader/bsshaderproperty.h"
+
+class BSEffectShaderMaterial;
+class BSEffectShaderProperty;
+class BSFixedString;
+class BSGeometry;
+class BSParticleShaderCubeEmitter;
+class BSRenderPass;
+class BSShaderAccumulator;
+class BSShaderNoLightingProperty;
+class NiAVObject;
+class NiAlphaProperty;
+class NiCloningProcess;
+class NiColor;
+class NiColorA;
+class NiObject;
+class NiRTTI;
+class NiStream;
+class NiTexture;
+
+class BSEffectShaderProperty : public BSShaderProperty {
+public:
+    virtual const NiRTTI * GetRTTI() const;
+    virtual NiObject * CreateClone(NiCloningProcess & arCloneData);
+    void CopyMembers(BSEffectShaderProperty * pDest, NiCloningProcess & arCloneData);
+    virtual void LoadBinary(NiStream & kStream);
+    virtual void LinkObject(NiStream & kStream);
+    virtual bool RegisterStreamables(NiStream & kStream);
+    virtual void SaveBinary(NiStream & kStream);
+    virtual bool IsEqual(NiObject * pkObject);
+    static NiObject * CreateObject();
+    virtual void PostLinkObject(NiStream & kStream);
+    BSEffectShaderProperty(BSShaderNoLightingProperty *);
+    BSEffectShaderProperty();
+    virtual ~BSEffectShaderProperty();
+    virtual int QShader() const;
+    virtual bool SetupGeometry(BSGeometry * apGeometry);
+    virtual BSShaderProperty::RenderPassArray * GetRenderPasses(BSGeometry * apGeom, unsigned int auiRenderMode, BSShaderAccumulator * apAccumulator);
+    virtual BSRenderPass * CreateVatsMaskRenderPass(BSGeometry * apGeom);
+    virtual void ClearUnusedMaterialValues();
+    virtual int ForEachTexture(BSShaderProperty::ForEachVisitor & arVisitor);
+    virtual NiTexture * GetBaseTexture() const;
+    void LoadTextures(bool abCheckHD);
+    NiTexture * QBaseTexture() const;
+    void SetBaseTexture(NiTexture *);
+    NiTexture * QEnvMap() const;
+    NiTexture * QEnvMapMask() const;
+    void SetEnvMap(NiTexture * apTex);
+    void SetEnvMapMask(NiTexture *);
+    void SetEnvmapTextureFilename(const BSFixedString & arFilename);
+    void SetEnvmapMaskTextureFilename(const BSFixedString & arFilename);
+    void SetNormalTextureFilename(const BSFixedString & arFilename);
+    NiTexture * QNormalMap();
+    void SetNormalMap(NiTexture * apTex);
+    void SetBaseTextureFilename(const BSFixedString & arFilename);
+    NiTexture * QGrayscaleTexture() const;
+    void SetGrayscaleTexture(NiTexture *);
+    void SetGrayscaleTextureFilename(const BSFixedString & arFilename);
+    BSGraphics::TextureAddressMode QClampMode() const;
+    void SetClampMode(BSGraphics::TextureAddressMode aeClampMode);
+    const NiColorA & QFalloffData() const;
+    void SetFalloffData(const NiColorA & aFalloffData);
+    const NiColorA & QBaseColor() const;
+    float QBaseColorScale() const;
+    NiColorA GetBaseColor() const;
+    float QEnvMapScale() const;
+    void SetEnvMapScale(const float afScale);
+    virtual float QMaterialAlpha() const;
+    void SetBaseColor(const NiColor & aBaseColor);
+    void SetBaseColor(const NiColorA & aBaseColor);
+    void SetBaseColorAlpha(const float afBaseColorAlpha);
+    void SetBaseColorScale(float afScale);
+    virtual void SetMaterialAlpha(float afAlpha);
+    void SetSharedMaterialAlpha(float afAlpha);
+    float QSoftFalloffDepth() const;
+    void SetSoftFalloffDepth(float afDepth);
+    void SetLightingInfluence(float afLightingInf);
+    void SetEnvmapMinLOD(unsigned int auiEnvmapMinLOD);
+    unsigned int QEnvmapMinLOD() const;
+    void SetBaseTextureIndex(unsigned int);
+    unsigned int QBaseTextureIndex() const;
+    static void SetBaseColorRecurse(NiAVObject * apObject, const NiColorA & aBaseColor);
+    static void SetBaseColorAlphaRecurse(NiAVObject * apObject, const float afBaseColorAlpha);
+    void SetExternalEmitColor(const NiColor * apColor);
+    void SetEnvCubeEmitter(BSParticleShaderCubeEmitter * apEmitter);
+    BSParticleShaderCubeEmitter * QEnvCubeEmitter() const;
+    const NiColor * QExternalEmitColor() const;
+    static void SetLightingEnabled(bool abLighting);
+    static bool QLightingEnabled();
+    static void SetShadowLightingEnabled(bool abShadowLighting);
+    static bool QShadowLightingEnabled();
+    unsigned int DetermineTechniqueID(BSGeometry * apGeom, NiAlphaProperty * apAlpha) const;
+protected:
+    BSEffectShaderMaterial * QEffectShaderMaterial();
+    const BSEffectShaderMaterial * QEffectShaderMaterial() const;
+    virtual unsigned int GetMaterialType() const;
+public:
+    static const NiRTTI ms_RTTI;
+protected:
+    static bool bLightingEnabled;
+    static bool bShadowLightingEnabled;
+    BSParticleShaderCubeEmitter * pEnvCubeEmitter;  // 0x70
+    const NiColor * pExternalEmitColor;  // 0x78
+    unsigned int uiBaseTextureIndex;  // 0x80
+};

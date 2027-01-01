@@ -1,0 +1,236 @@
+#pragma once
+#include "scaleform/render/render_containers.h"
+#include "scaleform/render/render_tessdefs.h"
+
+namespace Scaleform { namespace Render { class DashGenerator; class LinearHeap; class StrokePath; class StrokeScaler; class Stroker; class TransformerBase; struct DashArray; struct StrokeVertex; struct TessMesh; struct TessVertex; struct ToleranceParams; template <class T> class Matrix2x4; }}
+
+namespace Scaleform {
+
+namespace Render {
+
+struct StrokeVertex {
+    StrokeVertex(float, float);
+    StrokeVertex();
+    bool Distance(const Scaleform::Render::StrokeVertex &);
+    float x;  // 0x0
+    float y;  // 0x4
+    float dist;  // 0x8
+};
+
+class StrokePath {
+public:
+    typedef float CoordType;
+    typedef Scaleform::Render::ArrayPaged<Scaleform::Render::StrokeVertex, 4, 16> ContainerType;
+private:
+    StrokePath(const Scaleform::Render::StrokePath &);
+public:
+    StrokePath(Scaleform::Render::LinearHeap *);
+    void Clear();
+    void ClearAndRelease();
+    float GetLastX() const;
+    float GetLastY() const;
+    void AddVertex(const Scaleform::Render::StrokeVertex &);
+    bool ClosePath();
+    unsigned __int64 GetVertexCount() const;
+    const Scaleform::Render::StrokeVertex & GetVertexPrev(unsigned __int64) const;
+    Scaleform::Render::StrokeVertex & GetVertex(unsigned __int64);
+    const Scaleform::Render::StrokeVertex & GetVertex(unsigned __int64) const;
+    const Scaleform::Render::StrokeVertex & GetVertexNext(unsigned __int64) const;
+    const Scaleform::Render::StrokeVertex & GetVertexForw(unsigned __int64) const;
+private:
+    void operator=(Scaleform::Render::StrokePath &);
+    Scaleform::Render::ArrayPaged<Scaleform::Render::StrokeVertex, 4, 16> Path;  // 0x0
+};
+
+class StrokerTypes {
+public:
+    enum LineCapType {
+        ButtCap,
+        SquareCap,
+        RoundCap,
+    };
+    enum LineJoinType {
+        MiterJoin,
+        MiterBevelJoin,
+        RoundJoin,
+        BevelJoin,
+    };
+    enum EquidistantDir {
+        DirForward,
+        DirBackward,
+    };
+};
+
+class Stroker : public Scaleform::Render::StrokerTypes, public Scaleform::Render::TessBase {
+public:
+    typedef float CoordType;
+private:
+    Stroker(const Scaleform::Render::Stroker &);
+public:
+    Stroker(Scaleform::Render::LinearHeap *);
+    void SetToleranceParam(const Scaleform::Render::ToleranceParams &);
+    void SetWidth(float);
+    void SetLineJoin(Scaleform::Render::StrokerTypes::LineJoinType);
+    void SetLineCap(Scaleform::Render::StrokerTypes::LineCapType);
+    void SetStartLineCap(Scaleform::Render::StrokerTypes::LineCapType);
+    void SetEndLineCap(Scaleform::Render::StrokerTypes::LineCapType);
+    void SetMiterLimit(float);
+    virtual void Clear();
+    virtual float GetLastX() const;
+    virtual float GetLastY() const;
+    virtual void AddVertex(float, float);
+    virtual void ClosePath();
+    void GenerateStroke(Scaleform::Render::TessBase *);
+    virtual void FinalizePath(unsigned int, unsigned int, bool, bool);
+    virtual void Transform(const Scaleform::Render::Matrix2x4<float> &);
+    virtual Scaleform::Render::Matrix2x4<float> StretchTo(float, float, float, float);
+    virtual unsigned int GetVertexCount() const;
+    virtual unsigned int GetMeshCount() const;
+    virtual unsigned int GetMeshVertexCount(unsigned int) const;
+    virtual unsigned int GetMeshTriangleCount(unsigned int) const;
+    virtual void GetMesh(unsigned int, Scaleform::Render::TessMesh *) const;
+    virtual unsigned int GetVertices(Scaleform::Render::TessMesh *, Scaleform::Render::TessVertex *, unsigned int) const;
+    virtual void GetTrianglesI16(unsigned int, unsigned short *, unsigned int, unsigned int) const;
+    void CalcEquidistant(Scaleform::Render::TessBase *, Scaleform::Render::StrokerTypes::EquidistantDir);
+private:
+    void operator=(Scaleform::Render::Stroker &);
+    void generateStroke(Scaleform::Render::TessBase *, unsigned __int64, unsigned __int64, bool);
+    void calcArc(Scaleform::Render::TessBase *, float, float, float, float, float, float);
+    void calcMiter(Scaleform::Render::TessBase *, const Scaleform::Render::StrokeVertex &, const Scaleform::Render::StrokeVertex &, const Scaleform::Render::StrokeVertex &, float, float, float, float, Scaleform::Render::StrokerTypes::LineJoinType, float, float, float);
+    void calcCap(Scaleform::Render::TessBase *, const Scaleform::Render::StrokeVertex &, const Scaleform::Render::StrokeVertex &, float, Scaleform::Render::StrokerTypes::LineCapType);
+    void calcJoin(Scaleform::Render::TessBase *, const Scaleform::Render::StrokeVertex &, const Scaleform::Render::StrokeVertex &, const Scaleform::Render::StrokeVertex &, float, float);
+    Scaleform::Render::LinearHeap * pHeap;  // 0x8
+    Scaleform::Render::StrokePath Path;  // 0x10
+    float Width;  // 0x38
+    Scaleform::Render::StrokerTypes::LineJoinType LineJoin;  // 0x3c
+    Scaleform::Render::StrokerTypes::LineCapType StartLineCap;  // 0x40
+    Scaleform::Render::StrokerTypes::LineCapType EndLineCap;  // 0x44
+    float MiterLimit;  // 0x48
+    float CurveTolerance;  // 0x4c
+    float IntersectionEpsilon;  // 0x50
+    bool Closed;  // 0x54
+};
+
+class StrokeScaler : public Scaleform::Render::TessBase {
+public:
+    StrokeScaler(Scaleform::Render::Stroker &, float, float);
+    virtual void Clear();
+    virtual float GetLastX() const;
+    virtual float GetLastY() const;
+    virtual void AddVertex(float, float);
+    virtual void ClosePath();
+    virtual void FinalizePath(unsigned int, unsigned int, bool, bool);
+    virtual void Transform(const Scaleform::Render::Matrix2x4<float> &);
+    virtual Scaleform::Render::Matrix2x4<float> StretchTo(float, float, float, float);
+    virtual unsigned int GetVertexCount() const;
+    virtual unsigned int GetMeshCount() const;
+    virtual unsigned int GetMeshVertexCount(unsigned int) const;
+    virtual unsigned int GetMeshTriangleCount(unsigned int) const;
+    virtual void GetMesh(unsigned int, Scaleform::Render::TessMesh *) const;
+    virtual unsigned int GetVertices(Scaleform::Render::TessMesh *, Scaleform::Render::TessVertex *, unsigned int) const;
+    virtual void GetTrianglesI16(unsigned int, unsigned short *, unsigned int, unsigned int) const;
+private:
+    void operator=(Scaleform::Render::StrokeScaler &);
+    Scaleform::Render::Stroker & Str;  // 0x8
+    float ScaleX;  // 0x10
+    float ScaleY;  // 0x14
+    float LastX;  // 0x18
+    float LastY;  // 0x1c
+};
+
+class StrokeSorter : public Scaleform::Render::TessBase {
+public:
+    struct PathType {
+        unsigned int start;  // 0x0
+        unsigned int numVer;  // 0x4
+    };
+    struct SortedPathType {
+        float x;  // 0x0
+        float y;  // 0x4
+        Scaleform::Render::StrokeSorter::PathType * thisPath;  // 0x8
+    };
+    struct VertexType {
+        float x;  // 0x0
+        float y;  // 0x4
+        float Dist;  // 0x8
+        unsigned char segType;  // 0xc
+        bool snapX;  // 0xd
+        bool snapY;  // 0xe
+    };
+    typedef float CoordType;
+    typedef Scaleform::Render::ArrayPaged<Scaleform::Render::StrokeSorter::VertexType, 4, 16> VertexArrayType;
+    typedef Scaleform::Render::ArrayPaged<Scaleform::Render::StrokeSorter::PathType, 4, 16> PathArrayType;
+    StrokeSorter(Scaleform::Render::LinearHeap *);
+    virtual void Clear();
+    virtual float GetLastX() const;
+    virtual float GetLastY() const;
+    virtual void AddVertex(float, float);
+    virtual void FinalizePath(unsigned int, unsigned int, bool, bool);
+    virtual void ClosePath();
+    void Transform(const Scaleform::Render::TransformerBase *);
+    virtual void Transform(const Scaleform::Render::Matrix2x4<float> &);
+    virtual Scaleform::Render::Matrix2x4<float> StretchTo(float, float, float, float);
+    unsigned int GetVertexCount(unsigned int) const;
+    virtual unsigned int GetVertexCount() const;
+    virtual unsigned int GetMeshCount() const;
+    virtual unsigned int GetMeshVertexCount(unsigned int) const;
+    virtual unsigned int GetMeshTriangleCount(unsigned int) const;
+    virtual void GetMesh(unsigned int, Scaleform::Render::TessMesh *) const;
+    virtual unsigned int GetVertices(Scaleform::Render::TessMesh *, Scaleform::Render::TessVertex *, unsigned int) const;
+    virtual void GetTrianglesI16(unsigned int, unsigned short *, unsigned int, unsigned int) const;
+    void AddVertexNV(float, float, unsigned int);
+    void AddQuad(float, float, float, float);
+    void AddCubic(float, float, float, float, float, float);
+    void Sort();
+    void AddOffset(float, float);
+    void Snap(float, float);
+    void GenerateDashes(const Scaleform::Render::DashArray *, const Scaleform::Render::ToleranceParams &, float);
+    unsigned int GetPathCount() const;
+    bool IsClosed(unsigned int) const;
+    const Scaleform::Render::StrokeSorter::VertexType & GetVertex(unsigned int, unsigned int) const;
+private:
+    static bool cmpPaths(const Scaleform::Render::StrokeSorter::SortedPathType &, const Scaleform::Render::StrokeSorter::SortedPathType &);
+    void appendPath(Scaleform::Render::StrokeSorter::PathType *, Scaleform::Render::StrokeSorter::PathType *);
+    unsigned int findNext(const Scaleform::Render::StrokeSorter::PathType &) const;
+    Scaleform::Render::StrokeSorter::VertexType * getVertex(unsigned int, unsigned int);
+    Scaleform::Render::LinearHeap * pHeap;  // 0x8
+    Scaleform::Render::ArrayPaged<Scaleform::Render::StrokeSorter::VertexType, 4, 16> SrcVertices;  // 0x10
+    Scaleform::Render::ArrayPaged<Scaleform::Render::StrokeSorter::PathType, 4, 16> SrcPaths;  // 0x38
+    Scaleform::Render::ArrayUnsafe<Scaleform::Render::StrokeSorter::SortedPathType> SortedPaths;  // 0x60
+    Scaleform::Render::ArrayPaged<Scaleform::Render::StrokeSorter::VertexType, 4, 16> OutVertices;  // 0x78
+    Scaleform::Render::ArrayPaged<Scaleform::Render::StrokeSorter::PathType, 4, 16> OutPaths;  // 0xa0
+    unsigned int LastVertex;  // 0xc8
+};
+
+class DashGenerator {
+public:
+    enum DashStatus {
+        Status_Ready,
+        Status_Polyline,
+        Status_Stop,
+    };
+private:
+    DashGenerator(const Scaleform::Render::DashGenerator &);
+public:
+    DashGenerator(const float *, unsigned int, float, Scaleform::Render::StrokeSorter::VertexType *, unsigned int, bool);
+    unsigned int GetVertex(float *, float *);
+private:
+    const Scaleform::Render::DashGenerator & operator=(const Scaleform::Render::DashGenerator &);
+    const float * pDashArray;  // 0x0
+    unsigned int DashCount;  // 0x8
+    float DashStart;  // 0xc
+    unsigned int CurrDash;  // 0x10
+    float CurrRest;  // 0x14
+    float CurrDashStart;  // 0x18
+    Scaleform::Render::StrokeSorter::VertexType * Vertices;  // 0x20
+    unsigned int VerCount;  // 0x28
+    const Scaleform::Render::StrokeSorter::VertexType * Ver1;  // 0x30
+    const Scaleform::Render::StrokeSorter::VertexType * Ver2;  // 0x38
+    bool Closed;  // 0x40
+    Scaleform::Render::DashGenerator::DashStatus Status;  // 0x44
+    unsigned int SrcVertex;  // 0x48
+};
+
+}  // namespace Render
+
+}  // namespace Scaleform

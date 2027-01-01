@@ -1,0 +1,98 @@
+#pragma once
+#include "bscore/bstarray.h"
+#include "bscore/bstsmallarray.h"
+#include "bssystem/bstsmartpointer.h"
+#include "gamebryo/corelibs/nimain/bsgeometrysegmentdata.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+
+class BSGeometrySegmentData;
+class BSTArrayHeapAllocator;
+class NiAVObject;
+class NiCamera;
+class NiPoint3;
+class OldScreenEffectControl;
+class VatsEffectTarget;
+template <class T, class U> class BSTArray;
+template <class T, template <class> class U> class BSTSmartPointer;
+template <class T> class NiPointer;
+template <class T> struct BSTSmartPointerIntrusiveRefCount;
+namespace BSGraphics { class OcclusionQuery; }
+
+class VatsEffectTarget : public BSIntrusiveRefCounted {
+public:
+    enum QueryIndex {
+        OCC_QUERY_TOTAL,
+        OCC_QUERY_VISIBLE,
+        OCC_COUNT,
+    };
+    struct GeometrySegmentState {
+        NiPointer<BSGeometrySegmentData> spGeometrySegment;  // 0x0
+        BSGeometrySegmentFlagData SavedSegmentState;  // 0x8
+    };
+    typedef BSTSmallArray<NiPointer<NiAVObject>, 4> TargetObjectArray;
+    VatsEffectTarget(NiAVObject * apObject);
+    ~VatsEffectTarget();
+    void HighlightPart(const unsigned int auiPart, const unsigned int auiSubSegmentIndex);
+    void HighlightPart(unsigned int auiPart);
+    void HighlightAll();
+    void UnhighlightAll();
+    bool QPartLit(unsigned int auiPart) const;
+    bool QPartiallyLit() const;
+    const BSGeometrySegmentFlagData & QEnabledParts() const;
+    BSTSmallArray<NiPointer<NiAVObject>, 4> & QObjects();
+    void AddTargetObject(const NiPointer<NiAVObject> & aspObj);
+    void SetEnabledParts(const BSGeometrySegmentFlagData & arVisData);
+    void SetPartiallyLit(const bool abPartiallyLit);
+    BSTArray<VatsEffectTarget::GeometrySegmentState, BSTArrayHeapAllocator> & QSavedSegmentStates();
+    void CreateOcclusionQueries();
+    bool QHasOcclusionQueries() const;
+    BSGraphics::OcclusionQuery * QOcclusionQuery(VatsEffectTarget::QueryIndex aeIndex) const;
+    void RetrieveOcclusionResults();
+    unsigned int QOcclusionResult(VatsEffectTarget::QueryIndex aeIndex);
+private:
+    BSTSmallArray<NiPointer<NiAVObject>, 4> Objects;  // 0x8
+    BSGeometrySegmentFlagData Parts;  // 0x38
+    BSTArray<VatsEffectTarget::GeometrySegmentState, BSTArrayHeapAllocator> SavedSegmentStates;  // 0x70
+    BSGraphics::OcclusionQuery * OcclusionQueries[2];  // 0x88
+    unsigned int QueryResults[2];  // 0x98
+    bool bPartiallyLit;  // 0xa0
+};
+
+class VatsEffectControl {
+public:
+    static void InitSDM();
+    static void KillSDM();
+    static void Enable(bool abDebugMode, bool abDepthTestMask);
+    static void Disable(bool abClearTargets);
+    static void Update();
+    static bool QEnabled();
+    static void AddTarget(const BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount> & aspTarget);
+    static void AddOcclusionQuery(const BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount> & aspTarget);
+    static void RemoveTarget(const BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount> & arspTarget);
+    static void ClearTargets();
+    static void AddEffectOccluder(const NiPointer<NiAVObject> & aspOccluder);
+    static bool QHasTargets();
+    static bool QDepthTestMask();
+    static void FindAvailableParts(BSTArray<unsigned int, BSTArrayHeapAllocator> & auiParts_out, NiAVObject * apObject);
+    static void SetCustomCamera(NiCamera * apCamera);
+    static void SetAlwaysRenderMask(bool abValue);
+    static OldScreenEffectControl & QScreenEffects();
+    static void RenderQueriesAndMask(NiCamera * apCamera);
+    static void RenderMask(NiCamera * apCamera);
+    static void RenderDebugMask(NiCamera * apCamera);
+    static void RequestClearMask();
+private:
+    static unsigned int SetupVatsFlags(VatsEffectTarget & arTarget, bool bVatsEnabled);
+    static unsigned int EnableVatsSegments(VatsEffectTarget & arTarget, NiAVObject & arCurrentObject);
+    static unsigned int RestoreOriginalSegments(VatsEffectTarget & arTarget);
+    static BSTArray<BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> Targets;
+    static BSTArray<BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> OcclusionQueryTargets;
+    static BSTArray<BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> RenderedOcclusionTargets;
+    static BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> EffectOccluders;
+    static NiPoint3 PreviousVATSColor;
+    static bool bEffectEnabled;
+    static bool bDebugModeEnabled;
+    static bool bAlwaysRenderMask;
+    static bool bDepthTestMask;
+    static OldScreenEffectControl ScreenEffects;
+};

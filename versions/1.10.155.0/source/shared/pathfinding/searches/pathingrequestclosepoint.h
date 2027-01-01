@@ -1,0 +1,55 @@
+#pragma once
+#include "bspathfinding/bspathinglocation.h"
+#include "bssystem/bstsmartpointer.h"
+#include "shared/pathfinding/pathing/pathingrequest.h"
+
+class BSPathingLocation;
+class BSPathingRequest;
+class BSPathingStreamRead;
+class BSPathingStreamWrite;
+class IValidateGoalFunctor;
+class PathingRequestClosePoint;
+template <class T> struct BSTSmartPointerIntrusiveRefCount;
+
+class IValidateGoalFunctor : public BSIntrusiveRefCounted {
+public:
+    virtual ~IValidateGoalFunctor();
+    virtual bool ValidateGoalCandidate(const BSPathingLocation &, const BSPathingLocation &) const = 0;
+};
+
+class PathingRequestClosePoint : public PathingRequest {
+public:
+    PathingRequestClosePoint(const PathingRequestClosePoint & aRequest);
+    PathingRequestClosePoint();
+    virtual void CopyTo(BSPathingRequest * apDest) const;
+    void SetMinDistance(float afDistance);
+    void SetMaxDistance(float afDistance);
+    void SetPreferredTrisOnly(bool abPreferredTrisOnly);
+    void SetNonPreferredTrisOnly(bool aNonPreferredTrisOnly);
+    void SetMinDistanceLocation(const BSPathingLocation & arLoc);
+    void SetStochasticGoalSearch(bool abStochastic);
+    void SetSucceeded(bool abSucceeded);
+    void SetValidateGoalFunctor(const BSTSmartPointer<IValidateGoalFunctor, BSTSmartPointerIntrusiveRefCount> & aspFunctor);
+    float GetMinDistance() const;
+    float GetMaxDistance() const;
+    bool GetPreferredTrisOnly() const;
+    bool GetNonPreferredTrisOnly() const;
+    const BSPathingLocation & GetMinDistLoc() const;
+    bool QStochasticGoalSearch() const;
+    bool QSucceeded() const;
+    bool ValidateGoal(const BSPathingLocation & arOrigin, const BSPathingLocation & arPotentialGoal);
+    virtual unsigned int GetType() const;
+    static unsigned int GetClassType();
+    virtual void Write(BSPathingStreamWrite & arStream) const;
+    virtual void Read(BSPathingStreamRead & arStream);
+protected:
+    const PathingRequestClosePoint & operator=(const PathingRequestClosePoint &);
+    BSTSmartPointer<IValidateGoalFunctor, BSTSmartPointerIntrusiveRefCount> spValidGoalFunc;  // 0x140
+    BSPathingLocation MinDistLoc;  // 0x148
+    float fMinDistance;  // 0x178
+    float fMaxDistance;  // 0x17c
+    bool bPreferredTrisOnly;  // 0x180
+    bool NonPreferredTrisOnly;  // 0x181
+    bool bStochastic;  // 0x182
+    bool bSucceeded;  // 0x183
+};

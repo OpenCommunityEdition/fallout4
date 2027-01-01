@@ -1,0 +1,168 @@
+#pragma once
+#include "scaleform/kernel/sf_array.h"
+#include "scaleform/kernel/sf_atomic.h"
+#include "scaleform/kernel/sf_refcount.h"
+#include "scaleform/kernel/sf_string.h"
+#include "scaleform/render/render_shapedatapacked.h"
+#include "scaleform/render/render_types2d.h"
+
+namespace Scaleform { class String; struct ArrayDefaultPolicy; template <class T, class U> class StringHash; template <class T, int U> struct AllocatorGH; }
+namespace Scaleform { namespace Render { class Font; class FontCacheHandle; class FontCacheHandleManager; class FontProvider; class GlyphCache; class GlyphRaster; class GlyphShape; class ShapeDataInterface; struct TextureGlyph; template <class T> class Rect; }}
+
+namespace Scaleform {
+
+namespace Render {
+
+class GlyphRaster : public Scaleform::RefCountBaseNTS<Scaleform::Render::GlyphRaster, 75> {
+public:
+    GlyphRaster();
+    Scaleform::ArrayLH_POD<unsigned char, 75, Scaleform::ArrayDefaultPolicy> Raster;  // 0x10
+    unsigned int Width;  // 0x28
+    unsigned int Height;  // 0x2c
+    int OriginX;  // 0x30
+    int OriginY;  // 0x34
+    unsigned int HintedSize;  // 0x38
+};
+
+class GlyphShape : public Scaleform::Render::ShapeDataPacked<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy> > {
+public:
+    typedef Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy> ContainerType;
+    GlyphShape();
+    void Clear();
+    virtual bool IsEmpty() const;
+    void SetHintedSize(unsigned int);
+    unsigned int GetHintedSize() const;
+private:
+    Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy> Data;  // 0x60
+    unsigned int HintedSize;  // 0x78
+    Scaleform::Render::Rect<float> Bounds;  // 0x80
+};
+
+class FontCacheHandleRef {
+    void releaseFont();
+    void releaseFont_NoNotify();
+public:
+    FontCacheHandleRef();
+    ~FontCacheHandleRef();
+private:
+    Scaleform::AtomicPtr<Scaleform::Render::FontCacheHandleManager> pManager;  // 0x0
+    Scaleform::Render::FontCacheHandle * volatile pFontHandle;  // 0x8
+};
+
+class Font : public Scaleform::RefCountBase<Scaleform::Render::Font, 75> {
+public:
+    enum NativeHintingRange {
+        DontHint,
+        HintCJK,
+        HintAll,
+    };
+    enum FontFlags {
+        FF_Italic = 1,
+        FF_Bold,
+        FF_BoldItalic,
+        FF_Style_Mask = 3,
+        FF_DeviceFont = 16,
+        FF_NativeHinting = 32,
+        FF_NotResolved = 64,
+        FF_RasterOnly = 128,
+        FF_CodePage_Mask = 768,
+        FF_CodePage_Unicode = 0,
+        FF_CodePage_Ansi = 256,
+        FF_CodePage_ShiftJis = 512,
+        FF_CreateFont_Mask = 771,
+        FF_GlyphShapesStripped = 0x1000,
+        FF_HasLayout = 0x2000,
+        FF_WideCodes = 0x4000,
+        FF_PixelAligned = 0x8000,
+        FF_DistanceFieldAlpha = 0x10000,
+    };
+    struct NativeHintingType {
+        Scaleform::String Typeface;  // 0x0
+        Scaleform::Render::Font::NativeHintingRange RasterRange;  // 0x8
+        Scaleform::Render::Font::NativeHintingRange VectorRange;  // 0xc
+        unsigned int MaxRasterHintedSize;  // 0x10
+        unsigned int MaxVectorHintedSize;  // 0x14
+    };
+    virtual const char * GetName() const = 0;
+    virtual int GetGlyphIndex(unsigned short) = 0;
+    virtual float GetAdvance(unsigned int) const = 0;
+    virtual float GetKerningAdjustment(unsigned int, unsigned int) const = 0;
+    virtual float GetGlyphWidth(unsigned int) const = 0;
+    virtual float GetGlyphHeight(unsigned int) const = 0;
+    virtual Scaleform::Render::Rect<float> & GetGlyphBounds(unsigned int, Scaleform::Render::Rect<float> *) const = 0;
+    virtual bool IsHintedVectorGlyph(unsigned int, unsigned int) const;
+    virtual bool IsHintedRasterGlyph(unsigned int, unsigned int) const;
+    virtual const Scaleform::Render::TextureGlyph * GetTextureGlyph(unsigned int) const;
+    virtual void * GetTextureGlyphData() const;
+    virtual void SetTextureGlyphData(void *);
+    virtual float GetTextureGlyphHeight() const;
+    virtual const Scaleform::Render::ShapeDataInterface * GetPermanentGlyphShape(unsigned int) const = 0;
+    virtual bool GetTemporaryGlyphShape(unsigned int, unsigned int, Scaleform::Render::GlyphShape *);
+    virtual bool GetGlyphRaster(unsigned int, unsigned int, Scaleform::Render::GlyphRaster *);
+    virtual int GetCharValue(unsigned int) const;
+    virtual unsigned int GetGlyphShapeCount() const;
+    virtual bool HasVectorOrRasterGlyphs() const;
+    virtual Scaleform::String GetCharRanges() const;
+    virtual float GetNominalGlyphWidth() const;
+    virtual float GetNominalGlyphHeight() const;
+    Font(const Scaleform::Render::Font &);
+    Font(unsigned int);
+    virtual ~Font();
+    static bool IsMissingGlyph(unsigned int);
+    bool MatchSubstituteFont(Scaleform::Render::Font *) const;
+    bool HasTextureGlyphs() const;
+    float GetLeading() const;
+    float GetDescent() const;
+    float GetAscent() const;
+    unsigned int GetFontFlags() const;
+    unsigned int GetFontStyleFlags() const;
+    unsigned int GetCreateFontFlags() const;
+    bool IsItalic() const;
+    bool IsBold() const;
+    bool IsDeviceFont() const;
+    bool HasNativeHinting() const;
+    bool IsRasterOnly() const;
+    Scaleform::Render::Font::FontFlags GetCodePage() const;
+    bool AreUnicodeChars() const;
+    bool GlyphShapesStripped() const;
+    bool HasLayout() const;
+    bool AreWideCodes() const;
+    bool IsPixelAligned() const;
+    bool IsResolved() const;
+    void SetNotResolvedFlag();
+    static bool MatchFontFlags_Static(unsigned int, unsigned int);
+    bool IsCJK(unsigned short) const;
+    bool MatchFontFlags(unsigned int) const;
+    bool MatchFont(const char *, unsigned int) const;
+    unsigned short GetLowerCaseTop(Scaleform::Render::GlyphCache *);
+    unsigned short GetUpperCaseTop(Scaleform::Render::GlyphCache *);
+protected:
+    unsigned short calcTopBound(unsigned short);
+    void calcLowerUpperTop(Scaleform::Render::GlyphCache *);
+    void SetFontMetrics(float, float, float);
+    void SetItalic(bool);
+    void SetBold(bool);
+    void SetCodePage(Scaleform::Render::Font::FontFlags);
+    void SetGlyphShapesStripped();
+    void SetHasLayout(bool);
+    void SetWideCodes(bool);
+    void SetPixelAligned(bool);
+    float Ascent;  // 0x10
+    float Descent;  // 0x14
+    float Leading;  // 0x18
+    unsigned int Flags;  // 0x1c
+    short LowerCaseTop;  // 0x20
+    short UpperCaseTop;  // 0x22
+    Scaleform::Render::FontCacheHandleRef hRef;  // 0x28
+};
+
+class FontProvider : public Scaleform::RefCountBase<Scaleform::Render::FontProvider, 75> {
+public:
+    virtual Scaleform::Render::Font * CreateFontA(const char *, unsigned int) = 0;
+    virtual void LoadFontNames(Scaleform::StringHash<Scaleform::String, Scaleform::AllocatorGH<Scaleform::String, 2> > &) = 0;
+    virtual ~FontProvider();
+};
+
+}  // namespace Render
+
+}  // namespace Scaleform

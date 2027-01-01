@@ -1,0 +1,48 @@
+#pragma once
+#include "gamebryo/corelibs/nimain/niparticlesdata.h"
+
+class NiCloningProcess;
+class NiObject;
+class NiPSysData;
+class NiParticleInfo;
+class NiRTTI;
+class NiStream;
+
+class NiPSysData : public NiParticlesData {
+public:
+    virtual unsigned short AddParticle();
+    virtual void ResolveAddedParticles();
+    virtual const NiRTTI * GetRTTI() const;
+    virtual NiObject * CreateClone(NiCloningProcess & kCloning);
+    void CopyMembers(NiPSysData * pkDest, NiCloningProcess & kCloning);
+    virtual void LoadBinary(NiStream & kStream);
+    virtual void LinkObject(NiStream & kStream);
+    virtual bool RegisterStreamables(NiStream & kStream);
+    virtual void SaveBinary(NiStream & kStream);
+    virtual bool IsEqual(NiObject * pkObject);
+    static NiObject * CreateObject();
+protected:
+    NiPSysData();
+public:
+    NiPSysData(unsigned short, bool, bool);
+    virtual ~NiPSysData();
+    const NiParticleInfo * GetParticleInfo() const;
+    NiParticleInfo * GetParticleInfo();
+    void Replace(NiParticleInfo * pkParticleInfo);
+    const float * GetRotationSpeeds() const;
+    float * GetRotationSpeeds();
+    void ReplaceRotationSpeeds(float * pfRotationSpeeds);
+    virtual void RemoveParticle(unsigned short usParticle);
+    void ClearAllParticles();
+    unsigned short GetMaxNumParticles() const;
+    unsigned short GetNumParticles() const;
+    void SetData(NiParticleInfo *);
+    void SetRotationSpeedsData(float *);
+    static const NiRTTI ms_RTTI;
+    static const unsigned short INVALID_PARTICLE;
+protected:
+    NiParticleInfo * m_pkParticleInfo;  // 0x90
+    float * m_pfRotationSpeeds;  // 0x98
+    unsigned short m_usNumAddedParticles;  // 0xa0
+    unsigned short m_usAddedParticlesBase;  // 0xa2
+};

@@ -1,0 +1,67 @@
+#pragma once
+#include "bscore/bstarray.h"
+#include "sdk/directx/include/audiodefs.h"
+#include "sdk/directx/include/xma2defs.h"
+
+class BSTArrayHeapAllocator;
+namespace RiffFile { struct RiffMetaData; union XAudio2CompatibleFormat; }
+
+namespace RiffFile {
+
+union XAudio2CompatibleFormat {
+    union {
+        WAVEFORMATEXTENSIBLE WavFmt;  // 0x0
+        XMA2WAVEFORMATEX XMA2Fmt;  // 0x0
+    };
+};
+
+struct RiffMetaData {
+    enum RiffFlags {
+        RF_VALID = 1,
+        RF_READ_BASE_RIFF,
+        RF_READ_FORMAT = 4,
+        RF_FOUND_PCM_LOOP = 8,
+        RF_NEEDS_ENDIAN_CONVERSION = 16,
+    };
+private:
+    RiffMetaData(const RiffFile::RiffMetaData & arFormatData);
+public:
+    RiffMetaData(RiffFile::XAudio2CompatibleFormat & arFormatData);
+    void SetValid(bool abValid);
+    bool QValid() const;
+    void SetBaseRiffRead();
+    bool QBaseRiffRead() const;
+    void SetFormatRead();
+    bool QFormatRead() const;
+    void SetFoundPCMLoop();
+    bool QFoundPCMLoop() const;
+    bool QIsXMA2() const;
+    bool QIsxWMA() const;
+    void SetNeedsEndian(bool);
+    bool QNeedsEndian() const;
+    bool QAudioDataNeedsEndian() const;
+private:
+    RiffFile::RiffMetaData & operator=(const RiffFile::RiffMetaData &);
+public:
+    RiffFile::XAudio2CompatibleFormat & rFormatData;  // 0x0
+    BSTArray<unsigned int, BSTArrayHeapAllocator> CuePointsA;  // 0x8
+    unsigned int uiDataIndex;  // 0x20
+    unsigned int uiDataSize;  // 0x24
+    unsigned int uiDPDSIndex;  // 0x28
+    unsigned int uiDPDSPackets;  // 0x2c
+    unsigned int uiPCMLoopBegin;  // 0x30
+    unsigned int uiPCMLoopEnd;  // 0x34
+    unsigned int uiFlags;  // 0x38
+};
+
+struct WAVView {
+    WAVView(const unsigned char * apBuffer, unsigned __int64 auiBufSize);
+    unsigned __int64 uiDataOffset;  // 0x0
+    unsigned __int64 uiSampleCount;  // 0x8
+    unsigned int uiSampleRate;  // 0x10
+    unsigned short usBytesPerSample;  // 0x14
+    unsigned short usChannels;  // 0x16
+    bool bIsValid;  // 0x18
+};
+
+}  // namespace RiffFile

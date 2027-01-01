@@ -1,0 +1,183 @@
+#pragma once
+#include "scaleform/kernel/sf_list.h"
+#include "scaleform/kernel/sf_refcount.h"
+
+namespace Scaleform { class MemoryHeap; }
+namespace Scaleform { namespace Render { class Cxform; template <class T> class Matrix2x4; template <class T> class Matrix3x4; }}
+namespace Scaleform { namespace Render { namespace MatrixPoolImpl { class DataHeader; class HMatrix; class MatrixPool; struct DataPage; struct EntryHandle; struct HandlePage; struct HandlePageBase; }}}
+
+namespace Scaleform {
+
+namespace Render {
+
+namespace MatrixPoolImpl {
+
+class HMatrixConstants {
+public:
+    enum ElementIndex {
+        Element_Cxform,
+        Element_T0,
+        Element_T1,
+        Element_UserData,
+        Element_Matrix,
+        Element_Last_Index = 4,
+    };
+    enum FormatBits {
+        Has_Cxform = 1,
+        Has_T0,
+        Has_T1 = 4,
+        Has_UserData = 8,
+        Has_3D = 16,
+        Has_2D = 0,
+        Has_T0_T1 = 6,
+        Has_Cxform_T0 = 3,
+        Has_Cxform_T0_T1 = 7,
+        Has_Cxform_3D = 17,
+        Has_Cxform_T0_3D = 19,
+        Has_Cxform_T0_T1_3D = 23,
+    };
+    struct ElementsInfo {
+        unsigned char Offsets[5];  // 0x0
+    };
+    static unsigned int GetFormatDataSize(unsigned int);
+    static Scaleform::Render::MatrixPoolImpl::HMatrixConstants::ElementsInfo MatrixElementSizeTable[16];
+};
+
+struct EntryHandle {
+    void ReleaseHandle();
+    Scaleform::Render::MatrixPoolImpl::HandlePage * GetHandlePage();
+    void ReallocToFormat(unsigned int);
+    void ReallocAddElement(Scaleform::Render::MatrixPoolImpl::HMatrixConstants::ElementIndex);
+    void AddRef();
+    void Release();
+    void * GetData(Scaleform::Render::MatrixPoolImpl::HMatrixConstants::ElementIndex);
+    void * GetUserDataPtr();
+    Scaleform::Render::Matrix2x4<float> * GetMatrixPtr();
+    Scaleform::Render::Matrix3x4<float> * GetMatrix3DPtr();
+    Scaleform::Render::Cxform * GetCxformPtr();
+    Scaleform::Render::Matrix2x4<float> * GetTextureMatrixPtr(Scaleform::Render::MatrixPoolImpl::HMatrixConstants::ElementIndex);
+    bool FormatHasElement(Scaleform::Render::MatrixPoolImpl::HMatrixConstants::ElementIndex) const;
+    unsigned int GetFormatBits() const;
+    union {
+        Scaleform::Render::MatrixPoolImpl::DataHeader * pHeader;  // 0x0
+        Scaleform::Render::MatrixPoolImpl::EntryHandle * pNext;  // 0x0
+    };
+};
+
+class EntryHandleTable {
+    bool allocEntryPage();
+    void freeEntryPage(Scaleform::Render::MatrixPoolImpl::HandlePage *);
+public:
+    EntryHandleTable(Scaleform::MemoryHeap *, Scaleform::Render::MatrixPoolImpl::MatrixPool *);
+    ~EntryHandleTable();
+    Scaleform::Render::MatrixPoolImpl::EntryHandle * AllocEntry(Scaleform::Render::MatrixPoolImpl::DataHeader *);
+    void FreeEntry(Scaleform::Render::MatrixPoolImpl::EntryHandle *);
+private:
+    Scaleform::MemoryHeap * pHeap;  // 0x0
+    Scaleform::Render::MatrixPoolImpl::MatrixPool * pPool;  // 0x8
+    Scaleform::List<Scaleform::Render::MatrixPoolImpl::HandlePage, Scaleform::Render::MatrixPoolImpl::HandlePageBase> FullPages;  // 0x10
+    Scaleform::List<Scaleform::Render::MatrixPoolImpl::HandlePage, Scaleform::Render::MatrixPoolImpl::HandlePageBase> PartiallyFreePages;  // 0x20
+};
+
+class DataHeader : public Scaleform::Render::MatrixPoolImpl::HMatrixConstants {
+public:
+    void AddRef();
+    void Release();
+    unsigned char * GetDataStart();
+    void * GetData(Scaleform::Render::MatrixPoolImpl::HMatrixConstants::ElementIndex);
+    void * GetUserDataPtr();
+    Scaleform::Render::Matrix2x4<float> * GetMatrixPtr();
+    Scaleform::Render::Matrix3x4<float> * GetMatrix3DPtr();
+    Scaleform::Render::Cxform * GetCxformPtr();
+    Scaleform::Render::Matrix2x4<float> * GetTextureMatrixPtr(Scaleform::Render::MatrixPoolImpl::HMatrixConstants::ElementIndex);
+    const Scaleform::Render::MatrixPoolImpl::HMatrixConstants::ElementsInfo & GetElementInfo() const;
+    bool FormatHasElement(Scaleform::Render::MatrixPoolImpl::HMatrixConstants::ElementIndex);
+    unsigned int GetFormatBits() const;
+    Scaleform::Render::MatrixPoolImpl::DataPage * GetDataPage();
+    Scaleform::Render::MatrixPoolImpl::DataHeader * GetNextHeader(unsigned int);
+    Scaleform::Render::MatrixPoolImpl::EntryHandle * pHandle;  // 0x0
+    unsigned long RefCount;  // 0x8
+    short DataPageOffset;  // 0xc
+    unsigned char UnitSize;  // 0xe
+    unsigned char Format;  // 0xf
+};
+
+class HMatrix : public Scaleform::Render::MatrixPoolImpl::HMatrixConstants {
+    static Scaleform::Render::MatrixPoolImpl::HMatrixConstants::ElementIndex toTextureElementIndex(unsigned int);
+public:
+    HMatrix(const Scaleform::Render::MatrixPoolImpl::HMatrix &);
+    HMatrix();
+private:
+    HMatrix(Scaleform::Render::MatrixPoolImpl::EntryHandle *);
+public:
+    ~HMatrix();
+    void Clear();
+    bool IsNull() const;
+    void operator=(const Scaleform::Render::MatrixPoolImpl::HMatrix &);
+    bool operator==(const Scaleform::Render::MatrixPoolImpl::HMatrix &) const;
+    bool operator!=(const Scaleform::Render::MatrixPoolImpl::HMatrix &) const;
+    void SetMatrix2D(const Scaleform::Render::Matrix2x4<float> &);
+    void SetCxform(const Scaleform::Render::Cxform &);
+    void SetTextureMatrix(const Scaleform::Render::Matrix2x4<float> &, unsigned int);
+    void SetMatrix3D(const Scaleform::Render::Matrix3x4<float> &);
+    void SetUserData(const void *, unsigned __int64);
+    void SetUserDataFloat(const float *, unsigned __int64);
+    const Scaleform::Render::Matrix3x4<float> & GetMatrix3D() const;
+    const Scaleform::Render::Matrix2x4<float> & GetMatrix2D() const;
+    const Scaleform::Render::Cxform & GetCxform() const;
+    const Scaleform::Render::Matrix2x4<float> & GetTextureMatrix(unsigned int) const;
+    const void * GetUserData() const;
+    const float * GetUserDataFloat() const;
+    unsigned int GetFormatBits() const;
+    bool HasCxform() const;
+    bool HasTextureMatrix(unsigned int) const;
+    bool HasUserData() const;
+    bool Has3D() const;
+private:
+    static Scaleform::Render::MatrixPoolImpl::EntryHandle NullHandle;
+    Scaleform::Render::MatrixPoolImpl::EntryHandle * pHandle;  // 0x0
+};
+
+class MatrixPool : public Scaleform::RefCountBase<Scaleform::Render::MatrixPoolImpl::MatrixPool, 73>, public Scaleform::Render::MatrixPoolImpl::HMatrixConstants {
+public:
+    enum SqueezeType {
+        Squeeze_Incremental,
+        Squeeze_Full,
+        Squeeze_Force,
+    };
+    MatrixPool(Scaleform::MemoryHeap *);
+    virtual ~MatrixPool();
+    Scaleform::Render::MatrixPoolImpl::HMatrix CreateMatrix(const Scaleform::Render::Matrix3x4<float> &, const Scaleform::Render::Cxform &, unsigned int);
+    Scaleform::Render::MatrixPoolImpl::HMatrix CreateMatrix(const Scaleform::Render::Matrix2x4<float> &, const Scaleform::Render::Cxform &, unsigned int);
+    Scaleform::Render::MatrixPoolImpl::HMatrix CreateMatrix(const Scaleform::Render::Matrix3x4<float> &, unsigned int);
+    Scaleform::Render::MatrixPoolImpl::HMatrix CreateMatrix(const Scaleform::Render::Matrix2x4<float> &, unsigned int);
+    Scaleform::Render::MatrixPoolImpl::HMatrix CreateMatrix(unsigned int);
+    bool MemorySqueeze(Scaleform::Render::MatrixPoolImpl::MatrixPool::SqueezeType);
+    unsigned __int64 GetAllocatedSpace() const;
+private:
+    Scaleform::Render::MatrixPoolImpl::MatrixPool * getThis();
+    Scaleform::Render::MatrixPoolImpl::EntryHandle * createMatrixHelper(const Scaleform::Render::Matrix3x4<float> &, const Scaleform::Render::Cxform &, unsigned int);
+    Scaleform::Render::MatrixPoolImpl::EntryHandle * createMatrixHelper(const Scaleform::Render::Matrix2x4<float> &, const Scaleform::Render::Cxform &, unsigned int);
+    bool allocDataPage();
+    void freeDataPage(Scaleform::Render::MatrixPoolImpl::DataPage *);
+    bool ensureAllocSpace(unsigned __int64);
+    Scaleform::Render::MatrixPoolImpl::DataHeader * allocData(unsigned __int64, Scaleform::Render::MatrixPoolImpl::EntryHandle *);
+    Scaleform::Render::MatrixPoolImpl::EntryHandle * allocMatrixData(unsigned int);
+    bool reallocMatrixData(Scaleform::Render::MatrixPoolImpl::EntryHandle *, unsigned int);
+    bool squeezeMemoryRange(Scaleform::Render::MatrixPoolImpl::DataPage *, Scaleform::Render::MatrixPoolImpl::DataPage *, Scaleform::Render::MatrixPoolImpl::MatrixPool::SqueezeType);
+    Scaleform::MemoryHeap * pHeap;  // 0x10
+    unsigned __int64 AllocatedSpace;  // 0x18
+    unsigned __int64 DataPageCount;  // 0x20
+    unsigned __int64 FreedSpace;  // 0x28
+    Scaleform::Render::MatrixPoolImpl::EntryHandleTable HandleTable;  // 0x30
+    Scaleform::List<Scaleform::Render::MatrixPoolImpl::DataPage, Scaleform::Render::MatrixPoolImpl::DataPage> DataPages;  // 0x60
+    Scaleform::Render::MatrixPoolImpl::DataPage * pAllocPage;  // 0x70
+    Scaleform::Render::MatrixPoolImpl::DataPage * pSqueezePage;  // 0x78
+    Scaleform::Render::MatrixPoolImpl::DataPage * pLastFreedPage;  // 0x80
+};
+
+}  // namespace MatrixPoolImpl
+
+}  // namespace Render
+
+}  // namespace Scaleform

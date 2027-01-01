@@ -1,0 +1,39 @@
+#pragma once
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
+
+class NiCloningProcess;
+class NiColorA;
+class NiColorData;
+class NiObject;
+class NiPSysColorModifier;
+class NiPSysData;
+class NiPoint3;
+class NiRTTI;
+class NiStream;
+
+class NiPSysColorModifier : public NiPSysModifier {
+public:
+    virtual const NiRTTI * GetRTTI() const;
+    virtual NiObject * CreateClone(NiCloningProcess & kCloning);
+    void CopyMembers(NiPSysColorModifier * pkDest, NiCloningProcess & kCloning);
+    virtual void LoadBinary(NiStream & kStream);
+    virtual void LinkObject(NiStream & kStream);
+    virtual bool RegisterStreamables(NiStream & kStream);
+    virtual void SaveBinary(NiStream & kStream);
+    virtual bool IsEqual(NiObject * pkObject);
+    static NiObject * CreateObject();
+protected:
+    NiPSysColorModifier();
+public:
+    NiPSysColorModifier(const char * pcName, NiColorData * pkColorData);
+    virtual bool Update(float, NiPSysData *, NiPoint3 *, NiPoint3 *, NiColorA *);
+    NiColorData * GetColorData() const;
+    void SetColorData(NiColorData * pkColorData);
+    void ResetKeyTimeExtrema();
+    static const NiRTTI ms_RTTI;
+protected:
+    NiPointer<NiColorData> m_spColorData;  // 0x30
+    float m_fLoKeyTime;  // 0x38
+    float m_fHiKeyTime;  // 0x3c
+};

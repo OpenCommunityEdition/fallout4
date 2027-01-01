@@ -1,0 +1,18 @@
+#pragma once
+#include "bscore/bstsingleton.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+
+class ExteriorCellSingleton;
+class bhkWorldM;
+
+class ExteriorCellSingleton : public BSTSingletonExplicit<ExteriorCellSingleton> {
+    ExteriorCellSingleton(const ExteriorCellSingleton & apWorldToAdopt);
+    ExteriorCellSingleton();
+public:
+    ExteriorCellSingleton(bhkWorldM * apWorldToAdopt);
+    ~ExteriorCellSingleton();
+    bhkWorldM * QExteriorWorld() const;
+private:
+    ExteriorCellSingleton & operator=(const ExteriorCellSingleton &);
+    NiPointer<bhkWorldM> spExteriorWorld;  // 0x0
+};

@@ -1,0 +1,39 @@
+#pragma once
+#include "bscore/bsspinlock.h"
+#include "bscore/bsthashmap.h"
+#include "bscore/bstsingleton.h"
+
+class UniqueBehaviorServerHelper;
+class hkbBehaviorGraph;
+struct LoadedBehavior;
+template <class T, class U> struct BSTDefaultScatterTable;
+template <class T, int U> class BSTSmallArray;
+template <class T, template <class> class U> class BSTSmartPointer;
+template <class T> struct BSTSingletonSDMOpStaticBuffer;
+template <class T> struct BSTSmartPointerHavokRefCount;
+
+namespace `anonymous-namespace' {
+
+struct BehaviorGraphQueuePolicy {
+    typedef BSTSmartPointer<hkbBehaviorGraph, BSTSmartPointerHavokRefCount> ItemType;
+    static const char * QName();
+};
+
+}  // namespace `anonymous-namespace'
+
+class UniqueBehaviorServerHelper : public BSTSingletonSDM<UniqueBehaviorServerHelper, BSTSingletonSDMOpStaticBuffer> {
+public:
+    struct BehaviorGraphData {
+        BehaviorGraphData();
+        unsigned int uiUseCount : 31;  // 0x0
+        unsigned int bOriginalAvailable : 1;  // 0x0
+    };
+    UniqueBehaviorServerHelper();
+    ~UniqueBehaviorServerHelper();
+    void GetUniqueBehaviors(BSTSmallArray<LoadedBehavior, 1> & arBehaviorToMakeUniqueA);
+    void ReturnBehaviors(const BSTSmallArray<LoadedBehavior, 1> & arBehaviorToReturnA);
+private:
+    BSSpinLock InternalsLock;  // 0x4
+    BSTHashMap<hkbBehaviorGraph *, UniqueBehaviorServerHelper::BehaviorGraphData, BSTDefaultScatterTable> UniqueBehaviorMap;  // 0x10
+    BSTHashMap<hkbBehaviorGraph *, hkbBehaviorGraph *, BSTDefaultScatterTable> UniqueBehaviorToOriginalMap;  // 0x40
+};

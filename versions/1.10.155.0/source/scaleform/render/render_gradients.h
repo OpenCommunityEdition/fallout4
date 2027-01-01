@@ -1,0 +1,97 @@
+#pragma once
+#include "scaleform/kernel/sf_refcount.h"
+#include "scaleform/render/render_color.h"
+#include "scaleform/render/render_image.h"
+#include "scaleform/render/render_types2d.h"
+
+namespace Scaleform { namespace Render { class GradientData; class GradientImage; class GradientRecord; class ImageData; class Palette; class PrimitiveFillManager; class Texture; class TextureManager; struct GradientKey; }}
+
+namespace Scaleform {
+
+namespace Render {
+
+class GradientRecord {
+public:
+    GradientRecord(unsigned char, Scaleform::Render::Color);
+    GradientRecord();
+    Scaleform::Render::GradientRecord LerpTo(const Scaleform::Render::GradientRecord &, float) const;
+    unsigned int GetHashValue() const;
+    bool operator==(const Scaleform::Render::GradientRecord &) const;
+    bool operator!=(const Scaleform::Render::GradientRecord &) const;
+    unsigned char Ratio;  // 0x0
+    Scaleform::Render::Color ColorV;  // 0x4
+};
+
+enum GradientType {
+    GradientLinear,
+    GradientRadial,
+    GradientFocalPoint,
+};
+
+class GradientData : public Scaleform::RefCountBase<Scaleform::Render::GradientData, 257> {
+public:
+    GradientData(Scaleform::Render::GradientType, unsigned short, bool);
+    virtual ~GradientData();
+    void SetMorphTo(const Scaleform::Render::GradientData *);
+    const Scaleform::Render::GradientData * GetMorphTo() const;
+    bool SetRecordCount(unsigned short, bool);
+    unsigned short GetRecordCount() const;
+    const Scaleform::Render::GradientRecord * GetRecords() const;
+    void SetFocalRatio(float);
+    float GetFocalRatio() const;
+    bool IsLinearRGB() const;
+    void SetLinearRGB(bool);
+    Scaleform::Render::GradientType GetGradientType() const;
+    void SetLerp(const Scaleform::Render::GradientData *, const Scaleform::Render::GradientData *, float);
+    unsigned int CalcImageSize() const;
+    const Scaleform::Render::GradientRecord & At(unsigned int) const;
+    Scaleform::Render::GradientRecord & At(unsigned int);
+    unsigned __int64 GetHashValue(float) const;
+    bool operator==(const Scaleform::Render::GradientData &) const;
+private:
+    static const unsigned int ImageSizeTable[0];
+    bool LinearRGB;  // 0x10
+    unsigned char Type;  // 0x11
+    unsigned short RecordCount;  // 0x12
+    Scaleform::Render::GradientRecord * pRecords;  // 0x18
+    float FocalRatio;  // 0x20
+    const Scaleform::Render::GradientData * pMorphTo;  // 0x28
+};
+
+struct GradientKey {
+    GradientKey(const Scaleform::Render::GradientData *, float);
+    unsigned __int64 operator()() const;
+    bool operator==(const Scaleform::Render::GradientKey &);
+    const Scaleform::Render::GradientData * pData;  // 0x0
+    float MorphRatio;  // 0x8
+};
+
+class GradientImage : public Scaleform::Render::Image {
+public:
+    struct PtrHashFunctor {
+        unsigned __int64 operator()(const Scaleform::Render::GradientKey &) const;
+        unsigned __int64 operator()(const Scaleform::Render::GradientImage *) const;
+    };
+    GradientImage(Scaleform::Render::PrimitiveFillManager *, Scaleform::Render::GradientData *, float);
+    virtual ~GradientImage();
+    virtual Scaleform::Render::ImageBase::ImageType GetImageType() const;
+    virtual Scaleform::Render::ImageFormat GetFormat() const;
+    virtual Scaleform::Render::Size<unsigned long> GetSize() const;
+    virtual unsigned int GetUse() const;
+    virtual unsigned int GetMipmapCount() const;
+    virtual bool Decode(Scaleform::Render::ImageData *, void (*)(unsigned char *, const unsigned char *, unsigned __int64, Scaleform::Render::Palette *, void *), void *) const;
+    virtual Scaleform::Render::Texture * GetTexture(Scaleform::Render::TextureManager *);
+    const Scaleform::Render::GradientData * GetGradientData() const;
+    float GetMorphRatio() const;
+    bool operator==(const Scaleform::Render::GradientImage &) const;
+    virtual Scaleform::Render::Image * GetAsImage();
+private:
+    Scaleform::Render::PrimitiveFillManager * pManager;  // 0x28
+    Scaleform::Ptr<Scaleform::Render::GradientData> pData;  // 0x30
+    Scaleform::Render::Size<unsigned long> Size;  // 0x38
+    float MorphRatio;  // 0x40
+};
+
+}  // namespace Render
+
+}  // namespace Scaleform

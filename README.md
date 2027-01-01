@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="#progress"><img src="https://img.shields.io/badge/Programs_complete-0%20of%202-brightgreen?style=for-the-badge" alt="Programs complete"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-CC0--1.0-blue?style=for-the-badge" alt="License: CC0-1.0"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL--3.0-blue?style=for-the-badge" alt="License: AGPL-3.0"></a>
 </p>
 
 <p align="center">
@@ -69,6 +69,7 @@ The contributors of [f4decomp.com](https://f4decomp.com), who wrote this source 
 
 ## License
 
-[CC0 1.0](LICENSE), for the contributors' own work in this repository only; libpng, PCRE, expat and zlib keep their own licenses. It grants no rights in
-Fallout 4, its code, data or assets, or in the libraries linked into it. An unofficial fan project, not made or endorsed by Bethesda Softworks, ZeniMax or
-Microsoft. Fallout is a trademark of ZeniMax Media Inc. To have something changed or removed as its rights holder, write to contact@f4decomp.com.
+[AGPL-3.0](LICENSE), for the code in this repository only; libpng, PCRE, expat and zlib keep their own licenses. The source this began with was dedicated to
+the public domain (CC0 1.0) by the contributors of f4_decomp, and stays so in their repository. An unofficial fan project, not made or endorsed by Bethesda
+Softworks, ZeniMax or Microsoft. Fallout is a trademark of ZeniMax Media Inc. To have something changed or removed as its rights holder, write to
+contact@f4decomp.com.

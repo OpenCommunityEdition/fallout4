@@ -1,0 +1,826 @@
+#pragma once
+#include "bscore/bscoretypes.h"
+#include "bscore/bsspinlock.h"
+#include "bscore/bstarray.h"
+#include "bscore/bstset.h"
+#include "bsmain/bspointerhandle.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "bssystem/bstsmartpointer.h"
+#include "gamebryo/corelibs/nimain/nimatrix3.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/formcomponents/tesform.h"
+#include "shared/formcomponents/tesfullname.h"
+#include "shared/misc/bgsdirectionalambientlightingcolors.h"
+#include "shared/sharedenums.h"
+
+class Actor;
+class AddCellGrassTask;
+class BGSAcousticSpace;
+class BGSEncounterZone;
+class BGSGodRays;
+class BGSLightingTemplate;
+class BGSLoadFormBuffer;
+class BGSLocation;
+class BGSMusicType;
+class BGSSaveFormBuffer;
+class BGSTerrainVisibilityData;
+class BSFile;
+class BSFixedString;
+class BSInstanceTriShape;
+class BSMultiBoundNode;
+class BSNonReentrantSpinLock;
+class BSPortalGraph;
+class BSTArrayHeapAllocator;
+class CellHfCollision;
+class DECAL_CREATION_DATA;
+class ExtraDataList;
+class GameSettingCollection;
+class IntSeenData;
+class NavMesh;
+class NavMeshArray;
+class NiAVObject;
+class NiCamera;
+class NiColor;
+class NiColorA;
+class NiNode;
+class NiPoint3A;
+class SeenData;
+class TESActorBase;
+class TESFile;
+class TESGlobal;
+class TESImageSpace;
+class TESObject;
+class TESObjectCELL;
+class TESObjectLAND;
+class TESObjectREFR;
+class TESRegion;
+class TESRegionList;
+class TESRegionObjectBase;
+class TESRegionPoint;
+class TESWaterForm;
+class TESWorldSpace;
+class bhkPickData;
+class bhkWorld;
+struct BSTObjectArenaScrapAlloc;
+struct CellAttachDetachEvent;
+struct CellGrassData;
+struct EXTERIOR_DATA;
+struct FORM;
+struct FORM_GROUP;
+struct INTERIOR_DATA;
+struct ImageSpaceBaseData;
+struct ImageSpaceLUTData;
+struct LOADED_CELL_DATA;
+struct RunAnimationsParams;
+template <class T, class U, int V> class BSTObjectArena;
+template <class T, class U, template <class, class> class V> class BSTHashMap;
+template <class T, class U> class BSPointerHandle;
+template <class T, class U> class BSTScrapHashMap;
+template <class T, class U> struct BSTDefaultScatterTable;
+template <class T, int U, template <class, int> class V> class BSStringT;
+template <class T, int U> class DynamicMemoryManagementPol;
+template <class T> class BSScrapArray;
+template <class T> class BSScrapList;
+template <class T> class BSSimpleList;
+template <class T> class BSTScrapSet;
+template <class T> class NiPointer;
+template <class T> class SettingT;
+template <class T> struct BSTScatterTableDefaultHashPolicy;
+template <class T> struct BSTSmartPointerIntrusiveRefCount;
+template <int T, int U> class BSUntypedPointerHandle;
+namespace BGSWaterCollisionManager { class AutoWater; class BGSWaterUpdateI; }
+namespace BSJobs { class JobList; }
+namespace BSPrecomputedVisibility { class CellVisibilityData; }
+namespace BSPrecomputedVisibility { namespace BSVisDB { struct DBTraits; }}
+namespace BSResource { template <class T, class U> class Entry; template <class T> class EntryDB; }
+
+struct RunAnimationsParams {
+    RunAnimationsParams();
+    float fDeltaTime;  // 0x0
+    float fElapsedTime;  // 0x4
+    BSJobs::JobList * pAnimJobList;  // 0x8
+    BSJobs::JobList * pPostRenderJobList;  // 0x10
+};
+
+namespace CELLJobs {
+
+struct AnimatedRefJobData {
+    AnimatedRefJobData(float afTime, const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > aHandle, NiAVObject * ap3D, bool abAllowTransformUpdates);
+    NiPointer<NiAVObject> sp3D;  // 0x0
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRef;  // 0x8
+    float fTime;  // 0xc
+    unsigned int uiFlags;  // 0x10
+    bool bAllowTransformUpdates;  // 0x14
+};
+
+}  // namespace CELLJobs
+
+struct EXTERIOR_DATA {
+    EXTERIOR_DATA();
+    ~EXTERIOR_DATA();
+    int iCellX;  // 0x0
+    int iCellY;  // 0x4
+    unsigned char * pMaxHeightData;  // 0x8
+    BGSTerrainVisibilityData * pLODVisData;  // 0x10
+    float MaxHeight;  // 0x18
+    float fWorldX;  // 0x1c
+    float fWorldY;  // 0x20
+    char cLandHideFlags;  // 0x24
+};
+
+struct EXTERIOR_DATA_PERSIST {
+    EXTERIOR_DATA_PERSIST(const EXTERIOR_DATA & arData);
+    EXTERIOR_DATA_PERSIST();
+    int iCellX;  // 0x0
+    int iCellY;  // 0x4
+    char cLandHideFlags;  // 0x8
+};
+
+struct INTERIOR_DATA {
+    INTERIOR_DATA();
+    unsigned int iAmbient;  // 0x0
+    unsigned int iDirectional;  // 0x4
+    unsigned int iFogColorNear;  // 0x8
+    float fFogNear;  // 0xc
+    float fFogFar;  // 0x10
+    unsigned int iDirectionalXY;  // 0x14
+    unsigned int iDirectionalZ;  // 0x18
+    float fDirectionalFade;  // 0x1c
+    float fClipDist;  // 0x20
+    float fFogPower;  // 0x24
+    BGSDirectionalAmbientLightingColors DirectionalAmbientLightingColors;  // 0x28
+    unsigned int iFogColorFar;  // 0x48
+    float fFogClamp;  // 0x4c
+    float fLightFadeStart;  // 0x50
+    float fLightFadeEnd;  // 0x54
+    unsigned int uiLightingTemplateInheritanceFlags;  // 0x58
+    float fFogHeightMid;  // 0x5c
+    float fFogHeightRange;  // 0x60
+    unsigned int iFogColorHighNear;  // 0x64
+    unsigned int iFogColorHighFar;  // 0x68
+    float fFogHighDensityScale;  // 0x6c
+    float fFogNearColorScale;  // 0x70
+    float fFogFarColorScale;  // 0x74
+    float fFogHighNearColorScale;  // 0x78
+    float fFogHighFarColorScale;  // 0x7c
+    float fFogFarHeightMid;  // 0x80
+    float fFogFarHeightRange;  // 0x84
+    unsigned int iInteriorOffset;  // 0x88
+};
+
+class TESObjectCELL : public TESForm, public TESFullName {
+public:
+    enum QUAD_HIDE_STATE {
+        QUAD_NORMAL,
+        QUAD_CULLED,
+        QUAD_MISSING,
+        QH_COUNT,
+    };
+    enum MARKERNODECHILD {
+        MNC_LIGHT_MARKER,
+        MNC_SOUND_MARKER,
+    };
+    enum CELL_CULL_NODE {
+        CCN_ACTOR,
+        CCN_MARKER,
+        CCN_LAND,
+        CCN_STATIC,
+        CCN_DYNAMIC,
+        CCN_OCCLUSION_PLANE,
+        CCN_PORTAL,
+        CCN_MULTIBOUND,
+        CCN_COLLISION,
+        CCN_LIGHT_MARKER,
+        CCN_SOUND_MARKER,
+        CCN_WATER,
+        NUM_CCN,
+    };
+    struct IDecalRefFunctor {
+        virtual ~IDecalRefFunctor();
+        virtual BSContainer::ForEachResult operator()(TESObjectREFR * ahRef) const = 0;
+        BSContainer::ForEachResult operator()(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > & ahRef) const;
+    };
+    struct RENDER_DATA {
+        RENDER_DATA();
+        unsigned int uiGeometryCount;  // 0x0
+        unsigned int uiTriangleCount;  // 0x4
+        unsigned int uiNewRenderPassCount;  // 0x8
+        unsigned int uiActiveLights;  // 0xc
+        unsigned __int64 uiTotalTime;  // 0x10
+        unsigned int uiAccumulateTime;  // 0x18
+    };
+    struct RENDER_FAILURE_DATA {
+        TESObjectCELL::RENDER_DATA RenderData;  // 0x0
+        TESObjectCELL * pTestCell;  // 0x20
+        NiPoint3 TestPos;  // 0x28
+        NiMatrix3 TestRot;  // 0x40
+    };
+    struct RENDER_TEST_DATA {
+        RENDER_TEST_DATA();
+        TESObjectCELL::RENDER_DATA Thresholds;  // 0x0
+        void (*pFailureCallbackFunc)(TESObjectCELL::RENDER_FAILURE_DATA *, void *);  // 0x20
+        void * pFailureCallbackData;  // 0x28
+    };
+    enum CELLNODE {
+        CN_ACTOR,
+        CN_MARKER,
+        CN_LAND,
+        CN_STATIC,
+        CN_DYNAMIC,
+        CN_OCCLUSION_PLANE,
+        CN_PORTAL,
+        CN_MULTIBOUND,
+        CN_COLLISION,
+        CN_SMALL_OBJECTS,
+        CN_LIGHT_MARKER,
+        CN_SOUND_MARKER,
+    };
+    enum CELL_STATE {
+        CS_NOTLOADED,
+        CS_UNLOADING,
+        CS_LOADINGDATA,
+        CS_LOADING,
+        CS_LOADED,
+        CS_DETACHING,
+        CS_ATTACHQUEUED,
+        CS_ATTACHING,
+        CS_ATTACHED,
+    };
+    typedef void (*RENDERTEST_CALLBACK)(TESObjectCELL::RENDER_FAILURE_DATA *, void *);
+    typedef BSSimpleList<TESObjectCELL::RENDER_FAILURE_DATA *> RenderFailureList;
+    typedef BSTObjectArena<NiPointer<TESObjectREFR>, BSTObjectArenaScrapAlloc, 32> DetachHelperRefrContainerType;
+    TESObjectCELL();
+    virtual ~TESObjectCELL();
+    virtual void ClearData();
+    virtual TESForm * CreateDuplicateForm(bool, BSTHashMap<TESForm *, TESForm *, BSTDefaultScatterTable> *);
+    virtual bool Load(TESFile * apFile);
+    virtual void InitItemImpl();
+    void InitItem(BGSLoadFormBuffer & arBuffer);
+    virtual bool BelongsInGroup(FORM * apGroupFORM, bool abAllowParentGroups, bool abCurrentOnly);
+    virtual void CreateGroupData(FORM * apOutGroupFORM, FORM_GROUP * apParentGroup);
+    unsigned int GetGroupBlockKey();
+    unsigned int GetGroupSubBlockKey();
+    static unsigned int CalcExtGroupBlockKey(int aiX, int aiY);
+    static unsigned int CalcExtGroupSubBlockKey(int aiX, int aiY);
+    void UpdateManagedNodes(float afTime);
+    static void UpdateExteriorWorld(float);
+    void RunReferenceMovement(BSScrapArray<NiPointer<TESObjectREFR> > & arOutRefsToMoveToNewSpacesA);
+    void RunAnimations(const RunAnimationsParams & arParams) const;
+    virtual const char * GetFormEditorID() const;
+    virtual bool SetFormEditorID(const char *);
+    bool GetPersistentCell() const;
+    void SetPersistentCell(bool abVal);
+    BGSLocation * GetLocation();
+    void SetLowestProcessToMiddleLow(bool abFlag);
+    bool GetLowestProcessMiddleLow();
+    bool IsActorCellOwner(TESObjectREFR * apActor);
+    bool IsActorTrespassing(TESObjectREFR * apActor);
+    bool IsActorBaseCellOwner(TESActorBase * apActorBase);
+    static bool CheckOwnership(TESActorBase * apActorBase, TESForm * apOwner, int aiRank);
+    const char * GetCellName() const;
+    virtual void GetFormDetailedString(char * apDest, unsigned int auiSize) const;
+    static const char * GetDefaultCellName();
+    static void GetOverlappedCells(const NiPoint3 & arBoundsMin, const NiPoint3 & arBoundsMax, BSTObjectArena<TESObjectCELL *, BSTObjectArenaScrapAlloc, 32> & arOUTOverlappingCellsA);
+private:
+    const EXTERIOR_DATA * GetExteriorData() const;
+    EXTERIOR_DATA * GetExteriorData();
+    const INTERIOR_DATA * GetInteriorData() const;
+    INTERIOR_DATA * GetInteriorData();
+public:
+    void CreateCellData();
+    unsigned int GetDataAmbient();
+    void GetDataAmbientColor(NiColor & acolColor);
+    void SetDataAmbient(unsigned int aiVal);
+    unsigned int GetDataDirectional();
+    void GetDataDirectionalColor(NiColor & acolColor);
+    void SetDataDirectional(unsigned int aiVal);
+    unsigned int GetDataDirectionalXY();
+    void SetDataDirectionalXY(unsigned int aiVal);
+    unsigned int GetDataDirectionalZ();
+    void SetDataDirectionalZ(unsigned int aiVal);
+    float GetDataDirectionalFade();
+    void SetDataDirectionalFade(float afVal);
+    unsigned int GetDataFogNear();
+    unsigned int GetDataFogFar();
+    void GetDataFogNearColor(NiColor & acolColor);
+    void GetDataFogFarColor(NiColor & acolColor);
+    void SetDataFogNear(unsigned int aiVal);
+    void SetDataFogFar(unsigned int aiVal);
+    unsigned int GetDataFogHighNear();
+    unsigned int GetDataFogHighFar();
+    void GetDataFogHighNearColor(NiColor & acolColor);
+    void GetDataFogHighFarColor(NiColor & acolColor);
+    void SetDataFogHighNear(unsigned int aiVal);
+    void SetDataFogHighFar(unsigned int aiVal);
+    float GetDataFogNearColorScale();
+    float GetDataFogFarColorScale();
+    float GetDataFogHighNearColorScale();
+    float GetDataFogHighFarColorScale();
+    void SetDataFogNearColorScale(float afValue);
+    void SetDataFogFarColorScale(float afValue);
+    void SetDataFogHighNearColorScale(float afValue);
+    void SetDataFogHighFarColorScale(float afValue);
+    float GetDataFogNearPlane();
+    void SetDataFogNearPlane(float afVal);
+    float GetDataFogFarPlane();
+    void SetDataFogFarPlane(float afVal);
+    float GetDataFogHeightMid();
+    void SetDataFogHeightMid(float afVal);
+    float GetDataFogHeightRange();
+    void SetDataFogHeightRange(float afVal);
+    float GetDataFogFarHeightMid();
+    void SetDataFogFarHeightMid(float afVal);
+    float GetDataFogFarHeightRange();
+    void SetDataFogFarHeightRange(float afVal);
+    float GetDataFogPower();
+    void SetDataFogPower(float afVal);
+    float GetDataFogClamp();
+    void SetDataFogClamp(float afVal);
+    float GetDataFogHighDensityScale();
+    void SetDataFogHighDensityScale(float afVal);
+    float GetDataClipDist();
+    void SetDataClipDist(float afVal);
+    float GetDataLightFadeStart();
+    void SetDataLightFadeStart(float afVal);
+    float GetDataLightFadeEnd();
+    void SetDataLightFadeEnd(float afVal);
+    int GetDataX() const;
+    int GetDataY() const;
+    void GetDataXandY(int & arX, int & arY) const;
+    bool GetTransitionCell() const;
+    void SetTransitionCell(bool abVal);
+    float GetWorldX() const;
+    float GetWorldY() const;
+    void GetWorldXandY(float & arX, float & arY) const;
+    void SetDataCoord(int aiX, int aiY);
+    unsigned int GetDataDirectionalAmbientColor(BGSDirectionalAmbientLightingColors::ColorIndex aeAxis) const;
+    const BGSDirectionalAmbientLightingColors * GetDataDirectionalAmbientColors() const;
+    void GetDataDirectionalAmbientColors(NiColor (*aDAColors)[2], NiColor & arAmbSpecTint, float & arFresnel) const;
+    float GetDataAmbientFresnel() const;
+    const char * GetWaterEnvMapName();
+    TESObjectLAND * GetLand();
+    void SetLand(TESObjectLAND * apLand);
+    void ReleaseLand();
+    NavMeshArray * GetNavMeshArray();
+    void SetNavMeshArray(NavMeshArray * apNavMeshArray);
+    bool AddNavmesh(const BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> & arspNewMesh);
+    bool ReplaceNavmeshByID(const unsigned int auiOldNavmeshID, const BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> & arspNewMesh);
+    bool RemoveNavmesh(const BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> & arspOldMesh);
+    bool ReplaceNavmesh(const BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> & arspOldMesh, const BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> & arspNewMesh);
+    void AttachToWorld(NiNode * apRoot);
+    void AttachToPortalGraph();
+    NiNode * Load3D();
+    NiNode * Get3D() const;
+    void Clear3D();
+    TESForm * GetOwner() const;
+    TESGlobal * GetOwnershipGlobal() const;
+    int GetOwnershipRank();
+    unsigned int GetDetachTime();
+    void SetDetachTime();
+    void SetDetachTime(unsigned int aiTime, bool abForce);
+    void SetCellOwnership(TESForm * pform);
+    BGSEncounterZone * GetEncounterZone() const;
+    BGSEncounterZone * CalculateEncounterZone() const;
+    void SetEncounterZone(BGSEncounterZone * apZone);
+    void SetLockList(TESForm * apList);
+    static TESObjectREFR * IsCombinedObjectRef(unsigned int arRef);
+    bool IsCombinedObjectRef(const TESObjectREFR & arRef) const;
+    void ReAddCombinedObjectRefs();
+    bool HasLoadedCombinedObjects() const;
+    bool HasAttachedCombinedObjects() const;
+    bool GetHasLockList() const;
+    bool GetActorInLockList(Actor & arActor) const;
+    bool IsLastLockListActorLeaving(Actor & arActor);
+    void QueueCombinedObjectArt();
+    void AttachCombinedObjectArt();
+    void DetachCombinedObjectArt();
+    NiNode * GetAttachedTransitionCell(const BSFixedString & arName) const;
+    void AddAttachedTransitionCell(NiNode * apNode);
+    void RegisterCombinedObjectVisibility();
+    void UnregisterCombinedObjectVisibility();
+    bhkWorld * GetbhkWorld() const;
+    CellHfCollision * GetCellHfCollision() const;
+    void SetupCellHfCollision();
+    void FreeCellHfCollision();
+    NiAVObject * Pick(bhkPickData & arResult);
+    bool GetLandHeight(const NiPoint3 & arPos, float & arHeight);
+    TESRegionList * GetRegionList(bool abCreateIfNotFound);
+    void SetRegionList(TESRegionList * apList);
+    float GetExteriorWaterHeight();
+    bool GetWaterHeight(const NiPoint3 & arPos, float & arHeight, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > * aphOutWaterRef);
+    void SetWaterHeight(float afWaterHeight);
+    BGSMusicType * GetMusicType();
+    void SetMusicType(BGSMusicType * apType);
+    void SetAcousticSpace(BGSAcousticSpace * apSpace);
+    BGSAcousticSpace * GetAcousticSpace();
+    TESRegion * GetSkyRegion() const;
+    TESImageSpace * GetImageSpace() const;
+    void SetImageSpace(TESImageSpace * apImageSpace);
+    const ImageSpaceBaseData & GetImageSpaceBaseData();
+    const ImageSpaceLUTData * GetImageSpaceLUTData(ImageSpaceLUTData * apInteriorOut);
+    BGSGodRays * GetGodRays() const;
+    TESWaterForm * GetWaterType() const;
+    void SetWaterType(TESWaterForm * apWater);
+    bool IsSkyCell() const;
+    void SetSkyCell(bool abVal);
+    void CheckSkyCellActorsProcessLevel();
+    static float QSkyCellRefProcessDistanceMult();
+    bool GetInterior() const;
+    void SetInterior(bool abVal);
+    bool GetShowSky() const;
+    void SetShowSky(bool);
+    bool GetUseSkyLighting() const;
+    void SetUseSkyLighting(bool);
+    bool GetSkyLightShadows() const;
+    void SetSkyLightShadows(bool);
+    bool GetSkyLightDistantLODOnly() const;
+    void SetSkyLightDistantLODOnly(bool);
+    bool GetPublic();
+    void SetPublic(bool abVal);
+    bool GetTempPublic();
+    void SetTempPublic(bool abVal);
+    bool GetPublicState();
+    bool GetWarnToLeave() const;
+    void SetWarnToLeave(bool abVal);
+    bool GetFullySeen();
+    void SetFullySeen(bool abVal);
+    bool GetHidden() const;
+    void SetHidden(bool);
+    bool GetOffLimits();
+    void SetOffLimits(bool abVal);
+    bool HasWater();
+    void SetHasWater(bool abNewbool);
+    bool GetAutoWaterLoaded();
+    void SetAutoWaterLoaded(bool abVal);
+    bool GetCantWaitHere();
+    void SetCantWaitHere(bool abVal);
+    bool CantTravelFrom();
+    void SetCantTravelFrom(bool abVal);
+    bool PlayerFollowersCantWarpHere() const;
+    void SetPlayerFollowersCantWarpHere(bool abVal);
+    void SetHideLand(unsigned int aiQuad, TESObjectCELL::QUAD_HIDE_STATE aeState);
+    TESObjectCELL::QUAD_HIDE_STATE GetHideLand(const NiPoint3A & aiQuad) const;
+    TESObjectCELL::QUAD_HIDE_STATE GetHideLand(unsigned int aiQuad) const;
+    static bool CheckRefWants3D(const TESObjectCELL * apCell, const TESObjectREFR * apRef);
+    void QueueReferences(bool abHighPriorityOnly);
+    void UpdateFadeNodes();
+    const BSTSet<TESObjectREFR *, BSTScatterTableDefaultHashPolicy> * GetCombinedRefSet() const;
+    void ForEachDecalRef(TESObjectCELL::IDecalRefFunctor & arFunctor) const;
+    bool HasReferences() const;
+    bool HasUndeletedReferences() const;
+    int GetReferenceCount() const;
+    bool ContainsReference(const NiPointer<TESObjectREFR> & aspRef) const;
+    void CollectRefCounts(bool abCountDeleted, unsigned int & aiOutAll, unsigned int * apOutCounts);
+    void ClearRefList();
+    void RemoveReference(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > apRef);
+    void RemoveReference(TESObjectREFR * apRef);
+    void AddReference(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > apRef, bool abOnTop);
+    void AddReference(TESObjectREFR * apRef, bool abOnTop);
+    void AttachReference3D(TESObjectREFR * apRef, bool abOnTop, bool abQueueAttach);
+    bool QHasMaxHeightData() const;
+    bool GetMaxHeightAtPoint(const NiPoint3 & aPoint, float & afOutMaxHeight) const;
+    void FindQualifyingMaxHeightLocationsFromPoint(const NiPoint3 & arPointC, const float afRadiusMinC, const float afRadiusMaxC, const float afHeightMaxC, BSScrapArray<NiPoint3> & arLocationsA) const;
+    bool GetMaxHeight(float & arHeightOut) const;
+    void BuildCollectedObjectsForRefs();
+    void FillNodeToPortalGraphRefMap(BSTScrapHashMap<NiNode *, TESObjectREFR *> & arNodeToPortalGraphRefMap);
+    static unsigned int QNonOccluderCombinedObjectBit();
+    unsigned int CalcCollectedObjectKeyForRef(const TESObjectREFR & arRef, const BSTScrapHashMap<NiNode *, TESObjectREFR *> & arNodeToPortalGraphRefMap);
+    unsigned int GetCombinedObjectLevelsXY() const;
+    unsigned int GetCombinedObjectLevelsZ() const;
+    static void QueueAttachChild(TESObjectREFR * apRef, NiNode * apParent, bool aMultiboundTest);
+    static void UnqueueAttachChild(TESObjectREFR * apRef);
+    static void PerformQueuedChildAttaches();
+    static bool DispatchQueuedChildAttachesToJobs(BSJobs::JobList & arJobList);
+    static void QueueAnimatedRefOperation(TESObjectREFR * apRef, bool abAdd);
+    static void PerformQueuedLoadedRefArrayOperations();
+    static void QueueMovingRefOperation(TESObjectREFR * apRef, bool abAdd);
+    void AddAnimatedRef(TESObjectREFR * apRef);
+    void RemoveAnimatedRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, TESObjectREFR & arRef, bool abCheckQueue);
+    void KillRefVelocities(TESObjectREFR & arRef);
+    void UpdateAnimatedRefs(float) const;
+    void AddFlickeringLight(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
+    unsigned int GetNumAnimatedRefs() const;
+    void AddEmittanceRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
+    void RemoveEmittanceRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
+    void AddSkyActorRef(Actor * apActor);
+    void RemoveSkyActorRef(Actor * apActor);
+    void AddActivatingRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
+    void RemoveActivatingRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
+    void RemoveFlightAvoidArea(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
+    void AddWaterRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
+    void RemoveWaterRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
+    void RemoveAutoWaterFromWaterCollisionManager();
+    bool AddDecalRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
+    void RemoveDecalRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
+    void UpdateAllDecals();
+    void ApplyAllDecals();
+    BSSimpleList<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > * GetWaterRefList();
+    BSMultiBoundNode * AddMultiBoundRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, bool abIsOverlapped);
+    BSMultiBoundNode * GetMultiBoundNode(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
+    BSMultiBoundNode * FindParentMultiBoundNode(TESObjectREFR * apRef);
+    void AttachMultiBoundNodes();
+    void SetDecalsQueued(bool abQueued);
+    void AddObstaclesAndDoors();
+    void RemoveObstaclesAndDoors();
+    void RegisterAllWaterRefs();
+    void UnregisterAllWaterRefs();
+    void ChangeProcessLevel(bool abChangeLevel, bool abForceLastSeenTime);
+    void ProcessActorsAnimPose();
+    static TESObjectREFR * PickRandomTeleportDoorInSpace(TESForm * apDoorSpace, TESForm * apTargetSpace, TESObjectREFR ** appOutBackUp);
+    void SaveGameTest();
+    void ResetSounds();
+    BSSimpleList<TESObjectREFR *> * GetDestructibleObjectList();
+    NiAVObject * AddLocationMarker(const NiPoint3 & arLocation, const char * apName, const NiColorA * apColor);
+    void ClearLocationMarkers();
+    void AddWaterObject(BGSWaterCollisionManager::BGSWaterUpdateI & arWater);
+    void RemoveWaterObject(BGSWaterCollisionManager::BGSWaterUpdateI & arWater);
+    void SetAutoWater(BGSWaterCollisionManager::AutoWater * apWater);
+    BGSWaterCollisionManager::AutoWater * QAutoWater() const;
+    void SetWaterObjectsDisabled(bool abDisabled);
+    void ClearWaterObjects();
+    void ClearReference3D();
+    void AddMapMarkersToList(BSScrapArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > & arOutArray);
+    void AddMapMarkersToList(BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> & arOutArray);
+    void AttachLights(bool abAttach);
+    unsigned int GetLightCount();
+    void UpdateReferences3DandProcess();
+    void UpdateTrees();
+    void AttachModels(bool abSetupMopp);
+    void CalcRefCenterPoint(NiPoint3 & aOutCenter);
+    void UpdateActivateParents();
+    void AssignPersistentRefsToCellsInWorld(TESWorldSpace * apWorld);
+    void AssignPersistentRefsToCell(TESObjectCELL * apCell);
+    void AddFurnitureToList(BSSimpleList<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > *);
+    void AddReferenceSimple(TESObjectREFR * apRef);
+    static bool EnumReferencesCloseToPointFromInterior(TESObjectCELL * apStartInt, const NiPoint3 & aPoint1, float afRadius1, const NiPoint3 & aPoint2, float afRadius2, bool (*apfnEnumFunc)(TESObjectREFR *, __int64), __int64 aiEnumData);
+    bool EnumReferencesCloseToPoint(const NiPoint3 & aPoint1, float afRadius1, const NiPoint3 & aPoint2, float afRadius2, bool (*apfnEnumFunc)(TESObjectREFR *, __int64), __int64 aiEnumData);
+    void BuildTeleportDoorList(BSTObjectArena<TESObjectREFR *, BSTObjectArenaScrapAlloc, 32> & arOutArray);
+    unsigned int FindTeleportDoorsForLocation(const NiPoint3 & arLocation, float afRadius, BSTObjectArena<TESObjectREFR *, BSTObjectArenaScrapAlloc, 32> & arRetDoors);
+    void BuildLocalMapDoorList(BSScrapList<NiPointer<TESObjectREFR> > & arDoors);
+    TESObjectREFR * GetFirstRefr(TESObject * apObjectID, bool abSkipDeleted);
+    TESObjectREFR * GetFirstRefr(char * apObjectID, bool abSkipDeleted);
+    TESObjectREFR * GetFirstRefr();
+    TESObjectREFR * GetFirstRefrType(unsigned char aType, bool abSkipDeleted);
+    void GetCOCPlacementInfo(NiPoint3 & aOutPos, NiPoint3 & aOutRot, bool abAllowCellLoad);
+    void DetermineCOCPlacement(NiPoint3 & aOutPos, NiPoint3 & aOutRot);
+    void AddDecal(DECAL_CREATION_DATA & arDecalData, bool abForceAdd);
+    TESWorldSpace * GetWorldSpace() const;
+    void SetWorldSpace(TESWorldSpace * apWorld);
+    void ChangeWorldSpace(TESWorldSpace * apWorld);
+    unsigned int GetTempDataOffset(TESFile * apFile);
+    void SetTempDataOffset(TESFile * apFile, unsigned int auiOffset);
+    unsigned int GetInteriorOffset(TESFile * apFile);
+    void SetInteriorOffset(TESFile * apFile, unsigned int auiOffset);
+    void HandleExpiredReferences();
+    static unsigned int GetHoursToClearCorpses();
+    static unsigned int GetHoursToRespawnCell();
+    static unsigned int GetHoursToRespawnCellCleared();
+    bool GetLocationCleared();
+    static bool CheckShouldReset(unsigned int auiCurrentTime, unsigned int auiLastSeenTime, bool abCleared);
+    void GetLocalMapTexturePath(BSStringT<char, -1, DynamicMemoryManagementPol> & aString);
+    void GetExteriorLocalMapTextureName(BSStringT<char, -1, DynamicMemoryManagementPol> & aString);
+    void GetInteriorLocalMapTextureName(BSStringT<char, -1, DynamicMemoryManagementPol> & aString);
+    bool LineSegmentIntersectsCell(const NiPoint3 & aStartPt, const NiPoint3 & aEndPt);
+    float GetDistanceFromPoint(const NiPoint3 & aPos);
+    float GetScaleBasedOnLocation(TESRegionPoint * apTest, REGION_DATA_ID aID, TESRegionObjectBase * apObjectBase);
+    bool IsDefault();
+    int RemoveDuplicateReferences();
+    int RemoveDuplicateReferences(TESObjectREFR * apRefr1);
+    bool IsPointInCellExterior(const NiPoint3 & aPt);
+    virtual bool IsParentForm();
+    virtual bool IsFormTypeChild(unsigned char aeType);
+    static bool IsFormTypeCellChild(unsigned char aeType);
+    static bool IsFormCellChild(FORM * apFORM);
+    virtual void SetAltered(bool abAltered);
+    unsigned short QVisCalcDate() const;
+    unsigned short QPreCombineDate() const;
+    void ClearPreCalcedData();
+    bool QNoPreVis() const;
+    static bool FindReferenceInFile(TESFile * apFile, unsigned int aiRefID);
+    static bool FindLandDataInFile(TESFile * apFile);
+    static void ClearOptimizationDataForCell(TESObjectCELL * apCell);
+    TESObjectREFR * GetLootBag();
+    TESObjectREFR * CreateLootBagAtRef(TESObjectREFR * apRef);
+    void FillLootBag(TESObjectREFR * apBagRef);
+    static bool CheckNeedLootBag();
+    virtual bool FindInFileFast(TESFile * apFile);
+    bool LoadAllTempData();
+    bool LoadTempDataFromFile(TESFile * apFile);
+    void UnLoadAllTempData();
+    bool GetHasTempData();
+    void SetHasTempData(bool abVal);
+    void GetVisibilityFilename(char * apOutBuffer, unsigned int auiBufferSize) const;
+    void QueueVisibilityData();
+    void LoadAndAttachVisibilityData();
+    void UnloadVisibilityData();
+    void LoadedVisibleDistantRef(TESObjectREFR * apRef);
+    bool QReadyToHideLOD();
+    static void SkipVisibleDistantFadeForLoadedCells();
+    static bool GetLoadingTempData();
+    static void SetLoadingTempData(bool abVal);
+    static void RenderTestCell(TESObjectCELL * apCell, TESObjectCELL::RENDER_TEST_DATA * apTestData, NiPoint3 * apTestCoord);
+    static bool RenderTestPos(TESObjectCELL * apCell, const NiPoint3 & aTestPos, TESObjectCELL::RENDER_TEST_DATA * apTestData);
+    static bool RenderTestPosRot(TESObjectCELL * apCell, const NiPoint3 & aTestPos, const NiMatrix3 & aTestRot, TESObjectCELL::RENDER_TEST_DATA * apTestData);
+    static void DefaultRenderTestCallback(TESObjectCELL::RENDER_FAILURE_DATA *, void *);
+    static void SaveRenderFailureData(TESObjectCELL::RENDER_FAILURE_DATA * apFailureData);
+    static void LoadRenderFailureData(BSFile * apFile, BSSimpleList<TESObjectCELL::RENDER_FAILURE_DATA *> * apOutList);
+    static void SaveBetaCommentData(TESObjectREFR * apRef, const NiPoint3 & arCameraPosition, const NiPoint3 & arCameraOrientation, BSStringT<char, -1, DynamicMemoryManagementPol> & aComment);
+    NiNode * GetChildNode(TESObjectCELL::CELLNODE aeIndex) const;
+    NiNode * ActorNode() const;
+    NiNode * MarkerNode() const;
+    NiNode * StaticNode() const;
+    NiNode * DynamicNode() const;
+    NiNode * GetLandNode(unsigned int aiQuad) const;
+    NiNode * OcclusionPlaneNode() const;
+    NiNode * LightMarkerNode() const;
+    NiNode * SoundMarkerNode() const;
+    NiNode * CombinedObjectNode() const;
+    static bool IsNodeCulled(TESObjectCELL::CELL_CULL_NODE aiNode);
+    static void SetNodeCulled(TESObjectCELL::CELL_CULL_NODE aiNode, bool abVal);
+    void CullNonMarkerNodeMarkers(bool abCull);
+    void CullNonCollectibleRefs(bool);
+    void SetState(TESObjectCELL::CELL_STATE aeState);
+    TESObjectCELL::CELL_STATE GetState() const;
+    bool GetNotLoaded() const;
+    bool GetLoadingData() const;
+    bool GetLoading() const;
+    bool GetLoaded() const;
+    bool GetAttaching() const;
+    bool GetAttached() const;
+    bool GetDetaching() const;
+    bool GetUnloading() const;
+    bool QSafeForEnumeration() const;
+    bool GetCellDetached();
+    void Detach(bool abDetachHavok, bool abDetachingDuringCellUnload);
+    static BSSimpleList<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > * GetAutoWaterReflectList();
+    static BSNonReentrantSpinLock * GetAutoWaterListLock();
+    void InitHavok();
+    void UpdateHavokCamera(NiCamera * apCamera);
+    float GetNorthRotation();
+    virtual bool CheckSaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
+    virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
+    virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
+    virtual void Revert(BGSLoadFormBuffer * apLoadGameBuffer);
+    void ClearPersistentRef3D();
+    void AdjustCoordForNorthRotation(const NiPoint3 & aStartCoord, NiPoint3 & aOutCoord, bool abClockwise);
+    SeenData * GetSeenData() const;
+    void ClearSeenData();
+    static void UpdateSeenDataForPlayerLoc(const NiPoint3 & aWorldCoord, TESObjectCELL * apParentCell);
+    void UpdateSeenData(const NiPoint3 & aCoord);
+    IntSeenData * GetIntSeenSection(char acSectionX, char acSectionY, bool abCreate);
+    static float GetSeenDataUpdateRadius();
+    static int GetSeenValue(const NiPoint3 & aCoord);
+    bool IsRefListLocked();
+    void UpdateAllRefsLoaded();
+    bool GetAllRefsLoaded() const;
+    void SetAllRefsLoaded();
+    int GetQueuedRefCount() const;
+    void ClearQueuedRefCount();
+    void IncQueuedRefCount();
+    void DecQueuedRefCount();
+    int GetCriticalQueuedRefCount() const;
+    void ClearCriticalQueuedRefCount();
+    void IncCriticalQueuedRefCount();
+    void DecCriticalQueuedRefCount();
+    int GetQueuedDistantRefCount() const;
+    void ClearQueuedDistantRefCount();
+    void IncQueuedDistantRefCount(TESObjectREFR * apRef);
+    void DecQueuedDistantRefCount(TESObjectREFR * apRef);
+    void AttachObjectToMultibounds(TESObjectREFR * ahRef, bool aForceRoomTest, bool aMultipleRoomTest);
+    void AttachObjectToMultibounds(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, bool aForceRoomTest, bool aMultipleRoomTest);
+    void CullChildrenOfMultibounds(bool abCull, TESObjectCELL::CELL_CULL_NODE aeAsProxyForNode);
+    BSPortalGraph * GetPortalGraph() const;
+    void SetPortalGraph(BSPortalGraph * apPortalGraph);
+    BSPortalGraph * CreatePortalGraph();
+    void ClearPortalGraph();
+    BSTHashMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, NiPointer<BSMultiBoundNode>, BSTDefaultScatterTable> * GetMultiboundRefMap();
+    BSTHashMap<BSMultiBoundNode *, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTDefaultScatterTable> * GetRefMultiboundMap();
+    void SetLightingTemplate(BGSLightingTemplate * apTemplate);
+    BGSLightingTemplate * GetLightingTemplate() const;
+    unsigned int GetLightingTemplateInheritanceFlags();
+    bool GetLightingTemplateInheritanceFlag(unsigned int aiFlag) const;
+    void SetLightingTemplateInheritanceFlag(unsigned int aiFlag, bool abVal);
+    BGSTerrainVisibilityData * GetVisibilityData();
+    void GetPrecomputedVisibilityData(BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData, BSTSmartPointerIntrusiveRefCount> & arspOUTVisibilityData);
+    bool HasPrecomputedVisibilityData() const;
+    void ActivateAllSubmergedReferencesIslands();
+    unsigned int HasRootVisibilityCellID() const;
+    unsigned int GetRootVisibilityCellID() const;
+    void SetRootVisibilityCellID(const unsigned int);
+    void QueueGrassData();
+    bool LoadGrassData();
+    BSTArray<CellGrassData *, BSTArrayHeapAllocator> * GetGrassHandleArray(bool abCreate);
+    CellGrassData * GetGrassData(BSInstanceTriShape * apTriShape);
+    void ShowGrass(bool abShow);
+    void SetAddGrassTask(AddCellGrassTask * apAddGrassTask);
+    void GetAddGrassTask(NiPointer<AddCellGrassTask> & arTask);
+    NiPoint3 GetAutoWaterLinearVelocity();
+    NiPoint3 GetAutoWaterRotationalVelocity();
+    const ExtraDataList & QExtra() const;
+    ExtraDataList & QExtra();
+    static unsigned int QMaxHeightXYGranularity();
+    static void KillSDM();
+    void DetachHavokForReferences();
+    void DetachHavokForActors();
+private:
+    bool GetWaterHeightForLoadedData(LOADED_CELL_DATA * apLoadedData, bhkWorld * apWorld, const NiPoint3 & arPos, float & arHeight, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > * aphOutWaterRef) const;
+    LOADED_CELL_DATA * GetLoadedData();
+    void SaveReferences(TESFile *);
+    void AttachToWorldRefHelper(const NiPointer<TESObjectREFR> & arspRef, bool abPreLoading) const;
+    void DetachRefHelper(const NiPointer<TESObjectREFR> & arspRef, BSTObjectArena<NiPointer<TESObjectREFR>, BSTObjectArenaScrapAlloc, 32> & arOutObstaclesToRemove, BSTObjectArena<NiPointer<TESObjectREFR>, BSTObjectArenaScrapAlloc, 32> & arOutDoorsToRemove) const;
+    bool AttachObjectToRoom(TESObjectREFR * apRef, NiAVObject * apRef3D, TESObjectREFR * apBoundRef, bool & arFoundRoom, bool aMultipleRoomTest);
+    bool AttemptNearbyRoomAttach(TESObjectREFR * apRef, NiAVObject * apRef3D, BSTScrapSet<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > & arMultiboundsExamined, bool & arFoundRoom);
+    bool AttemptMultiboundRefMapAttach(TESObjectREFR * apRef, NiAVObject * apRef3D, bool aFindMultibound, bool aForceRoomTest, bool aMultipleRoomTest, BSTScrapSet<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > & arMultiboundsExamined, bool & arFoundRoom);
+    void PerformCellNodeAttach(TESObjectREFR * apRef, NiNode * apParent, bool aMultiboundTest);
+    static void PerformCellNodeAttachHelper(TESObjectREFR & aRef, NiNode * apParent, bool aMultiboundTest);
+    void AddMovingRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
+    void RemoveMovingRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
+    void CellRefLockEnter();
+    void CellRefLockLeave();
+    void CreateLoadedData();
+    void FreeLoadedData();
+    static void InitStatics();
+    static void KillStatics();
+    static void InitQueuedAttachSystem();
+    static void KillQueuedAttachSystem();
+    static bhkWorld * CreateWorld(NiPoint3 & arCenter, TESObjectCELL * apCell);
+    static void MoveExteriorWorld(const NiPoint3 & arCenter);
+    void DetachHavok(const NiPointer<TESObjectREFR> & arspRef) const;
+    void DetachHavok();
+    void ProcessAddonNodesForRefs(bool abAttach);
+    float GetMaxHeightBase() const;
+    const unsigned char * GetMaxHeightDeltas() const;
+public:
+    static const unsigned int uiTypeID;
+private:
+    static const TESObjectCELL * pOptWorldSearchCell;
+    static TESWorldSpace * pOptWorldFound;
+    static int iNodeCullFlags;
+    static SettingT<GameSettingCollection> sDefaultCellName;
+    static SettingT<GameSettingCollection> fSeenDataUpdateRadius;
+    static SettingT<GameSettingCollection> iHoursToClearCorpses;
+    static SettingT<GameSettingCollection> iHoursToRespawnCell;
+    static SettingT<GameSettingCollection> iHoursToRespawnCellCleared;
+    static SettingT<GameSettingCollection> fSkyCellRefProcessDistanceMult;
+    static SettingT<GameSettingCollection> sDefaultInteriorCubeMapName;
+    static float fLodFadeTime;
+    static float fLodFadeThreshold;
+    static float fLodFadeInThreshold;
+    static float fLodFadeOutThreshold;
+    static bool bLoadingTempData;
+    static BSSimpleList<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > AutoWaterReflectList;
+    static BSNonReentrantSpinLock AutoWaterListLock;
+    static const unsigned int uiMAX_CELL_NAME_LENGTH;
+    static const unsigned int sMaxHeightXYGranularity;
+public:
+    BSSpinLock GrassCreateLock;  // 0x30
+    BSSpinLock GrassTaskLock;  // 0x38
+private:
+    unsigned short sCellFlags;  // 0x40
+    unsigned short sCellGameFlags;  // 0x42
+    unsigned char cCellState;  // 0x44
+    bool bAutoWaterLoaded;  // 0x45
+    bool bCellDetached;  // 0x46
+    BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtraList;  // 0x48
+    union {
+        void * pCellData;  // 0x50
+        EXTERIOR_DATA * pCellDataExterior;  // 0x50
+        INTERIOR_DATA * pCellDataInterior;  // 0x50
+    };
+    TESObjectLAND * pCellLand;  // 0x58
+    float fWaterHeight;  // 0x60
+    NavMeshArray * pNavMeshes;  // 0x68
+    BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator> ReferencesA;  // 0x70
+    BSTSmartPointer<BGSWaterCollisionManager::AutoWater, BSTSmartPointerIntrusiveRefCount> spAutoWater;  // 0x88
+    BSTSet<BSTSmartPointer<BGSWaterCollisionManager::BGSWaterUpdateI, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultHashPolicy> WaterSet;  // 0x90
+    BSSpinLock kSpinLock;  // 0xc0
+    union {
+        TESWorldSpace * pWorldSpace;  // 0xc8
+        unsigned int iTempDataOffset;  // 0xc8
+    };
+    LOADED_CELL_DATA * pLoadedData;  // 0xd0
+    BGSLightingTemplate * pLightingTemplate;  // 0xd8
+    BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData, BSTSmartPointerIntrusiveRefCount>, BSResource::EntryDBTraits<BSPrecomputedVisibility::BSVisDB::DBTraits, BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits> > hVisibilityData;  // 0xe0
+    unsigned int RootVisibilityCellID;  // 0xe8
+    unsigned short usVisCalcDate;  // 0xec
+    unsigned short usPreCombineDate;  // 0xee
+};
+
+struct CellAttachDetachEvent {
+    enum EVENT_TYPE {
+        PRE_CELL_ATTACH,
+        POST_CELL_ATTACH,
+        PRE_CELL_DETACH,
+        POST_CELL_DETACH,
+    };
+private:
+    CellAttachDetachEvent(const CellAttachDetachEvent &);
+public:
+    CellAttachDetachEvent(TESObjectCELL & arCell, CellAttachDetachEvent::EVENT_TYPE aeType);
+private:
+    const CellAttachDetachEvent & operator=(const CellAttachDetachEvent &);
+public:
+    TESObjectCELL & rCell;  // 0x0
+    CellAttachDetachEvent::EVENT_TYPE eType;  // 0x8
+};

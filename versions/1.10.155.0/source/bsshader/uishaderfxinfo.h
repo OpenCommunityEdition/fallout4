@@ -1,0 +1,42 @@
+#pragma once
+#include "gamebryo/corelibs/nimain/nicolor.h"
+#include "gamebryo/corelibs/nimain/nirect.h"
+
+struct UIShaderColors;
+
+struct ColorUpdateEvent {
+};
+
+struct ApplyColorUpdateEvent {
+};
+
+struct UIShaderColors {
+    enum Flags {
+        F_BackgroundQuad = 1,
+        F_ColorMultiplier,
+        F_VerticalGradient = 4,
+        F_UseAlphaForDropshadow = 8,
+    };
+    UIShaderColors();
+    bool HasAnyFXEnabled() const;
+    bool HasBackgroundQuad() const;
+    bool HasColorEffects() const;
+    bool HasVerticalGradient() const;
+    void ClearFlag(unsigned int aFlags);
+    void SetFlag(unsigned int aFlags);
+    void UpdateFlag(unsigned int aFlags, bool aSet);
+    bool HasFlag(unsigned int aFlags) const;
+    NiRect<float> BackgroundQuad;  // 0x0
+    NiColorA BackgroundColor;  // 0x10
+    NiColorA ColorMultipliers;  // 0x20
+    float ColorBrightness;  // 0x30
+    int EnabledStates;  // 0x34
+};
+
+struct UIShaderFXInfo {
+    UIShaderFXInfo(const NiRect<float> & arRenderQuad, const UIShaderColors & arShaderFX);
+    UIShaderFXInfo();
+    NiRect<float> QScreenSpaceBackgroundRect() const;
+    NiRect<float> RenderQuad;  // 0x0
+    UIShaderColors ShaderFX;  // 0x10
+};

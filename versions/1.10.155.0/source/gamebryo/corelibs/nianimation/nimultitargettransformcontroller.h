@@ -1,0 +1,63 @@
+#pragma once
+#include "gamebryo/corelibs/nianimation/niinterpcontroller.h"
+
+class BSFixedString;
+class NiAVObject;
+class NiBlendInterpolator;
+class NiBlendTransformInterpolator;
+class NiCloningProcess;
+class NiInterpolator;
+class NiMultiTargetTransformController;
+class NiObject;
+class NiRTTI;
+class NiStream;
+class NiUpdateData;
+
+class NiMultiTargetTransformController : public NiInterpController {
+public:
+    virtual const NiRTTI * GetRTTI() const;
+    virtual NiObject * CreateClone(NiCloningProcess & kCloning);
+    void CopyMembers(NiMultiTargetTransformController * pkDest, NiCloningProcess & kCloning);
+    virtual void LoadBinary(NiStream & kStream);
+    virtual void LinkObject(NiStream & kStream);
+    virtual bool RegisterStreamables(NiStream & kStream);
+    virtual void SaveBinary(NiStream & kStream);
+    virtual bool IsEqual(NiObject * pkObject);
+    static NiObject * CreateObject();
+    NiMultiTargetTransformController(unsigned short usCount);
+    NiMultiTargetTransformController();
+    virtual ~NiMultiTargetTransformController();
+    virtual void Update(NiUpdateData & UpdateData);
+    unsigned short GetArrayCount();
+    NiBlendTransformInterpolator * GetBlendInterpolator(unsigned short usIndex);
+    NiAVObject * GetInterpolatorTarget(unsigned short usIndex);
+    void SetInterpolatorTarget(unsigned short usIndex, NiAVObject * pkTarget);
+    unsigned short GetInterpolatorTargetIndex(const NiAVObject * pkObj) const;
+    unsigned short AddInterpolatorTarget(NiAVObject * pkTarget);
+    virtual unsigned short GetInterpolatorCount() const;
+    virtual const char * GetInterpolatorID(unsigned short usIndex);
+    virtual unsigned short GetInterpolatorIndex(const char * pcID) const;
+    virtual unsigned short GetInterpolatorIndexFx(const BSFixedString & arName) const;
+    virtual NiInterpolator * GetInterpolator(unsigned short usIndex) const;
+    virtual void SetInterpolator(NiInterpolator * pkInterpolator, unsigned short usIndex);
+    virtual void ResetTimeExtrema();
+    void ClearInterpolators();
+    bool GetForceScale();
+    void SetForceScale(bool);
+    virtual NiInterpolator * CreatePoseInterpolator(unsigned short usIndex);
+    virtual void SynchronizePoseInterpolator(NiInterpolator * pkMultiTransform, unsigned short usIndex);
+    virtual NiBlendInterpolator * CreateBlendInterpolator(unsigned short usIndex, bool bManagerControlled, bool bAccumulateAnimations, float fWeightThreshold, unsigned char ucArraySize) const;
+    virtual void GuaranteeTimeRange(float fStartTime, float fEndTime);
+    virtual bool TargetIsRequiredType() const;
+    virtual void ProcessClone(NiCloningProcess & kCloning);
+    void ReAllocateStorage(unsigned short usCount);
+protected:
+    virtual bool InterpolatorIsCorrectType(NiInterpolator * pkInterpolator, unsigned short usIndex) const;
+    void AllocateStorage(unsigned short usCount);
+public:
+    static const NiRTTI ms_RTTI;
+protected:
+    NiBlendTransformInterpolator * m_pkBlendInterps;  // 0x48
+    NiAVObject ** m_ppkTargets;  // 0x50
+    unsigned short m_usNumInterps;  // 0x58
+};

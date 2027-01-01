@@ -1,0 +1,60 @@
+#pragma once
+#include "shared/formcomponents/bgsequiptype.h"
+#include "shared/formcomponents/bgsmenudisplayobject.h"
+#include "shared/formcomponents/tesdescription.h"
+#include "shared/formcomponents/tesform.h"
+#include "shared/formcomponents/tesfullname.h"
+
+class BGSEquipSlot;
+class SpellItem;
+class TBO_InstanceData;
+class TESFile;
+class TESWordOfPower;
+namespace BSStreamer { class ScrapStreamer; }
+
+class TESShout : public TESForm, public TESFullName, public BGSMenuDisplayObject, public BGSEquipType, public TESDescription {
+public:
+    enum VariationID {
+        SHOUT_VARIATION_NONE = -1,
+        SHOUT_VARIATION_ONE,
+        SHOUT_VARIATION_TWO,
+        SHOUT_VARIATION_THREE,
+        SHOUT_VARIATION_COUNT,
+    };
+    struct Variation {
+        Variation();
+        void LoadFrom(const BSStreamer::ScrapStreamer & arStreamer);
+        bool IsValid() const;
+        TESWordOfPower * pWord;  // 0x0
+        SpellItem * pSpell;  // 0x8
+        float fRecoveryTime;  // 0x10
+    };
+    TESShout();
+    virtual ~TESShout();
+    virtual bool Load(TESFile * apFile);
+    virtual void InitItemImpl();
+    TESShout::VariationID GetHighestKnownVariation() const;
+    TESShout::VariationID GetHighestUnlockedVariation() const;
+    TESShout::VariationID GetHighestVariation() const;
+    TESShout::VariationID GetLowestVariation() const;
+    virtual bool GetKnown() const;
+    bool BuildWordDisplayString(char * apDisplayString, unsigned int uiLength);
+    SpellItem * GetSpell(TESShout::VariationID apWord) const;
+    SpellItem * GetSpell(TESWordOfPower * apWord) const;
+    bool UsesWord(TESWordOfPower *) const;
+    SpellItem * QSpell(TESShout::VariationID aeVariant) const;
+    TESWordOfPower * QWord(TESShout::VariationID) const;
+    SpellItem * GetHighestVariationSpell() const;
+    bool HasSpell(SpellItem * apSpell) const;
+    float GetRecoveryTime(TESShout::VariationID aeVariant) const;
+    float QRecoveryTime(TESShout::VariationID aeVariant) const;
+    virtual BGSEquipSlot * GetEquipSlot(const TBO_InstanceData *) const;
+    virtual void SetEquipSlot(BGSEquipSlot *);
+    void Preload();
+    void Unload();
+    static void Rumble(TESShout::VariationID aeVariation);
+    const char * GetWordText(TESShout::VariationID aeVariation, unsigned int * apStringLength) const;
+    static const unsigned int uiTypeID;
+protected:
+    TESShout::Variation pVariationsA[3];  // 0x68
+};

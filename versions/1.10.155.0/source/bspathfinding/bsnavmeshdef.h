@@ -1,0 +1,22 @@
+#pragma once
+
+enum EDGE_EXTRA_INFO_TYPE {
+    EIT_INVALID = -1,
+    EIT_PORTAL,
+    EIT_LEDGE_UP,
+    EIT_LEDGE_DOWN,
+    EIT_ENABLE_DISABLE_PORTAL,
+};
+
+enum RAYCASTPATH_RESULT {
+    RCP_NONE,
+    RCP_SUCCESS,
+    RCP_FAILED,
+};
+
+enum ANGLE_DIRECTION {
+    AD_NONE = -1,
+    AD_CCW,
+    AD_CW,
+    AD_COUNT,
+};

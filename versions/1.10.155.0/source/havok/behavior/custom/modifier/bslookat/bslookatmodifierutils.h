@@ -1,0 +1,39 @@
+#pragma once
+
+class BSLookAtModifier;
+class hkBool;
+class hkQsTransformf;
+class hkVector4f;
+class hkaPose;
+class hkaSkeleton;
+class hkbContext;
+class hkbGeneratorOutput;
+struct BSLookAtModifierBoneData;
+
+class BSLookAtModifierUtils {
+public:
+    struct LimitAngles {
+        LimitAngles();
+        void Reset();
+        float Total;  // 0x0
+        float FwdNeg;  // 0x4
+        float FwdPos;  // 0x8
+        float VertNeg;  // 0xc
+        float VertPos;  // 0x10
+    };
+    struct TargetAngles {
+        TargetAngles();
+        void Reset();
+        float ForwardPlane;  // 0x0
+        float VerticalPlane;  // 0x4
+    };
+    static void modifyInternal(BSLookAtModifier &, hkaPose &, hkbGeneratorOutput &, const hkbContext *);
+    static void ComputeRefPoseBoneModelSpaceTransform(const hkaSkeleton &, const BSLookAtModifierBoneData &, hkQsTransformf &);
+    static void GetBoneAngleOffsetFwd(const BSLookAtModifierBoneData &, const hkQsTransformf &, const BSLookAtModifierBoneData &, const hkQsTransformf &, float &);
+    static void GetBoneAngleOffsetVert(const BSLookAtModifierBoneData &, const hkQsTransformf &, const BSLookAtModifierBoneData &, const hkQsTransformf &, float &);
+protected:
+    static void ApplyLookToBone(BSLookAtModifier &, const hkQsTransformf &, BSLookAtModifierBoneData &, hkQsTransformf &, hkaPose &, hkBool, const hkVector4f &, BSLookAtModifierUtils::TargetAngles &, hkBool &);
+    static void DrawDebugTargetLocation(const hkVector4f &);
+    static void DrawDebugBoneAxis(const hkQsTransformf &, const hkQsTransformf &, const hkVector4f &, int);
+    static void DrawDebugBoneLimitCone(const hkQsTransformf &, const hkQsTransformf &, const hkVector4f &, const hkVector4f &, float);
+};

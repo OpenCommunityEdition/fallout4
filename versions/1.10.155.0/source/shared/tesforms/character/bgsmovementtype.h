@@ -1,0 +1,38 @@
+#pragma once
+#include "bspathfinding/movementdefines.h"
+#include "shared/formcomponents/tesform.h"
+
+class BGSMovementType;
+class BSFixedString;
+class TESFile;
+template <class T, class U, template <class, class> class V> class BSTHashMap;
+template <class T, class U> struct BSTDefaultScatterTable;
+namespace Movement { struct MaxSpeeds; }
+
+class BGSMovementType : public TESForm {
+public:
+    enum BaseMoveType {
+        DEFAULT,
+        SWIM,
+        FLY,
+        SNEAK,
+        BMT_COUNT,
+    };
+    BGSMovementType();
+    virtual ~BGSMovementType();
+    virtual void InitializeData();
+    virtual bool Load(TESFile * apFile);
+    virtual void InitItemImpl();
+    static void LoadMaxSpeeds(TESFile * apFile, Movement::MaxSpeeds & arSpeeds);
+    const Movement::TypeData & QMovementTypeData() const;
+    const BSFixedString & QTypeName() const;
+    const Movement::MaxSpeeds & QDefaultMaxSpeeds() const;
+    float QFloatHeight() const;
+    float QFlightAngleGain() const;
+    static BGSMovementType * GetMovementTypeFromID(const BSFixedString & aTypeName);
+    static BGSMovementType * GetDefaultMovementType(BGSMovementType::BaseMoveType aeType);
+    static const char * pBaseMoveTypeNames[4];
+protected:
+    static BSTHashMap<BSFixedString, BGSMovementType *, BSTDefaultScatterTable> MovementTypeMap;
+    Movement::TypeData MovementTypeData;  // 0x20
+};

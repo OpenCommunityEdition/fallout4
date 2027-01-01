@@ -1,0 +1,154 @@
+#pragma once
+#include "scaleform/kernel/sf_refcount.h"
+#include "scaleform/kernel/sf_string.h"
+#include "scaleform/render/render_statebag.h"
+
+namespace Scaleform { namespace Render { class Filter; class FilterSet; class TreeNode; struct Scale9GridRect; template <class T> class Matrix3x4Ref; template <class T> class Matrix4x4Ref; template <class T> class Rect; template <class T> class RectRef; }}
+
+namespace Scaleform {
+
+namespace Render {
+
+enum BlendMode {
+    Blend_None,
+    Blend_Normal,
+    Blend_Layer,
+    Blend_Multiply,
+    Blend_Screen,
+    Blend_Lighten,
+    Blend_Darken,
+    Blend_Difference,
+    Blend_Add,
+    Blend_Subtract,
+    Blend_Invert,
+    Blend_Alpha,
+    Blend_Erase,
+    Blend_Overlay,
+    Blend_HardLight,
+    Blend_Overwrite,
+    Blend_OverwriteAll,
+    Blend_FullAdditive,
+    Blend_FilterBlend,
+    Blend_Ignore,
+    Blend_Count,
+    Blend_Invalid,
+};
+
+class BlendState : public Scaleform::Render::State {
+public:
+    typedef Scaleform::Render::StateData::Interface_Value Interface;
+    static Scaleform::Render::StateType GetType_Static();
+    BlendState(Scaleform::Render::BlendMode);
+    Scaleform::Render::BlendMode GetBlendMode() const;
+    static bool IsTargetAllocationNeededForBlendMode(Scaleform::Render::BlendMode);
+    static Scaleform::Render::StateData::Interface_Value InterfaceImpl;
+};
+
+class Scale9State : public Scaleform::Render::State {
+public:
+    typedef Scaleform::Render::StateData::Interface_RefCountImpl Interface;
+    static Scaleform::Render::StateType GetType_Static();
+    Scale9State(Scaleform::Render::Scale9GridRect *);
+    Scaleform::Render::Rect<float> GetRect() const;
+    static Scaleform::Render::StateData::Interface_RefCountImpl InterfaceImpl;
+};
+
+class MaskNodeState : public Scaleform::Render::State {
+public:
+    class Interface : public Scaleform::Render::StateData::Interface {
+    public:
+        Interface();
+        virtual void AddRef(void *, Scaleform::Render::StateData::Interface::RefBehaviour);
+        virtual void Release(void *, Scaleform::Render::StateData::Interface::RefBehaviour);
+    };
+    static Scaleform::Render::StateType GetType_Static();
+    MaskNodeState(Scaleform::Render::TreeNode *);
+    Scaleform::Render::TreeNode * GetNode() const;
+    static Scaleform::Render::MaskNodeState::Interface InterfaceImpl;
+};
+
+class ViewMatrix3DState : public Scaleform::Render::State {
+public:
+    typedef Scaleform::Render::StateData::Interface_RefCountImpl Interface;
+    static Scaleform::Render::StateType GetType_Static();
+    ViewMatrix3DState(const Scaleform::Render::Matrix3x4Ref<float> *);
+    const Scaleform::Render::Matrix3x4Ref<float> * GetViewMatrix3D() const;
+    static Scaleform::Render::StateData::Interface_RefCountImpl InterfaceImpl;
+};
+
+class ProjectionMatrix3DState : public Scaleform::Render::State {
+public:
+    typedef Scaleform::Render::StateData::Interface_RefCountImpl Interface;
+    static Scaleform::Render::StateType GetType_Static();
+    ProjectionMatrix3DState(const Scaleform::Render::Matrix4x4Ref<float> *);
+    const Scaleform::Render::Matrix4x4Ref<float> * GetProjectionMatrix3D() const;
+    static Scaleform::Render::StateData::Interface_RefCountImpl InterfaceImpl;
+};
+
+class UserDataState : public Scaleform::Render::State {
+public:
+    struct Data : public Scaleform::RefCountBase<Scaleform::Render::UserDataState::Data, 2> {
+        enum DataFlags {
+            Data_String = 1,
+            Data_Float,
+            Data_Batching = 4,
+        };
+        Data();
+        Scaleform::StringLH RendererString;  // 0x10
+        float RendererFloat;  // 0x18
+        bool BatchingDisabled;  // 0x1c
+        unsigned int Flags;  // 0x20
+    };
+    typedef Scaleform::Render::StateData::Interface_RefCountImpl Interface;
+    static Scaleform::Render::StateType GetType_Static();
+    UserDataState(const Scaleform::Render::UserDataState::Data *);
+    Scaleform::Render::UserDataState::Data * GetUserData() const;
+    static Scaleform::Render::StateData::Interface_RefCountImpl InterfaceImpl;
+};
+
+class OrigScale9ParentState : public Scaleform::Render::State {
+public:
+    class Interface : public Scaleform::Render::StateData::Interface {
+    public:
+        Interface();
+        virtual void AddRef(void *, Scaleform::Render::StateData::Interface::RefBehaviour);
+        virtual void Release(void *, Scaleform::Render::StateData::Interface::RefBehaviour);
+    };
+    static Scaleform::Render::StateType GetType_Static();
+    OrigScale9ParentState(const Scaleform::Render::TreeNode *);
+    Scaleform::Render::TreeNode * GetNode() const;
+    static Scaleform::Render::OrigScale9ParentState::Interface InterfaceImpl;
+};
+
+class Internal_MaskOwnerState : public Scaleform::Render::State {
+public:
+    typedef Scaleform::Render::StateData::Interface_Value Interface;
+    static Scaleform::Render::StateType GetType_Static();
+    Internal_MaskOwnerState(Scaleform::Render::TreeNode *);
+    Scaleform::Render::TreeNode * GetMaskOwner() const;
+    static Scaleform::Render::StateData::Interface_Value InterfaceImpl;
+};
+
+class FilterState : public Scaleform::Render::State {
+public:
+    typedef Scaleform::Render::StateData::Interface_RefCountImpl Interface;
+    static Scaleform::Render::StateType GetType_Static();
+    FilterState(Scaleform::Render::FilterSet *);
+    const Scaleform::Render::FilterSet * GetFilters() const;
+    unsigned __int64 GetFilterCount() const;
+    const Scaleform::Render::Filter * GetFilter(unsigned __int64) const;
+    static Scaleform::Render::StateData::Interface_RefCountImpl InterfaceImpl;
+};
+
+class OrigNodeBoundsState : public Scaleform::Render::State {
+public:
+    typedef Scaleform::Render::StateData::Interface_RefCountImpl Interface;
+    static Scaleform::Render::StateType GetType_Static();
+    OrigNodeBoundsState(const Scaleform::Render::RectRef<float> *);
+    const Scaleform::Render::RectRef<float> * GetBounds() const;
+    static Scaleform::Render::StateData::Interface_RefCountImpl InterfaceImpl;
+};
+
+}  // namespace Render
+
+}  // namespace Scaleform

@@ -1,0 +1,37 @@
+#pragma once
+#include "gamebryo/corelibs/nimain/niextradata.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
+
+class BSFixedString;
+class BSNonUniformScaleExtraData;
+class NiCloningProcess;
+class NiObject;
+class NiRTTI;
+class NiStream;
+
+class BSNonUniformScaleExtraData : public NiExtraData {
+public:
+    virtual const NiRTTI * GetRTTI() const;
+    virtual NiObject * CreateClone(NiCloningProcess &);
+    void CopyMembers(BSNonUniformScaleExtraData * pDest, NiCloningProcess & arCloneData);
+    virtual void LoadBinary(NiStream & arStream);
+    virtual void LinkObject(NiStream & arStream);
+    virtual bool RegisterStreamables(NiStream & arStream);
+    virtual void SaveBinary(NiStream & arStream);
+    virtual bool IsEqual(NiObject * apObject);
+    static NiObject * CreateObject();
+    BSNonUniformScaleExtraData(const NiPoint3 &);
+    BSNonUniformScaleExtraData();
+    virtual ~BSNonUniformScaleExtraData();
+    static const BSFixedString & QTag();
+    float QXScale() const;
+    float QYScale() const;
+    float QZScale() const;
+protected:
+    void Init();
+public:
+    static const NiRTTI ms_RTTI;
+protected:
+    static const BSFixedString TagS;
+    NiPoint3 Scale;  // 0x18
+};

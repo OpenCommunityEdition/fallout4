@@ -1,0 +1,195 @@
+#pragma once
+#include "bscore/bstarray.h"
+#include "bsmain/bspointerhandle.h"
+#include "game/ai/aitimer.h"
+#include "game/ai/combat/combatbehavior.h"
+#include "game/ai/combat/combatbehaviorcontext.h"
+#include "game/ai/combat/combatdefs.h"
+#include "game/ai/combat/combatobject.h"
+#include "game/gameenums.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/formcomponents/tesformdef.h"
+#include "shared/tesforms/objects/bgsobjectinstance.h"
+#include "shared/tesforms/world/bgsworldlocation.h"
+
+class Actor;
+class BGSLoadFormBuffer;
+class BGSLoadGameBuffer;
+class BGSSaveFormBuffer;
+class BGSSaveGameBuffer;
+class BSTArrayHeapAllocator;
+class CombatAcquireObject;
+class CombatAimController;
+class CombatBehaviorAcquireFurniture;
+class CombatBehaviorAcquireItem;
+class CombatBehaviorContextAcquireObject;
+class CombatController;
+class CombatDebugText;
+class CombatPath;
+class TESObjectREFR;
+class TESObjectWEAP;
+template <class T> class BGSObjectInstanceT;
+template <int T, int U> class BSUntypedPointerHandle;
+
+class CombatAcquireObject {
+public:
+    CombatAcquireObject(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, const BGSObjectInstance & arObject, float afRadius, const NiPoint3 & arLocation, float afAngle);
+    CombatAcquireObject();
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QRef() const;
+    const BGSObjectInstance & QObject() const;
+    float QRadius() const;
+    const NiPoint3 & QLocation() const;
+    float QAngle() const;
+    void SetRadius(float afRadius);
+    bool IsSet() const;
+    bool IsValid() const;
+    void Clear();
+    void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
+    void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
+    void DisplayDebugText(const CombatDebugText & arDebugText) const;
+protected:
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRef;  // 0x0
+    BGSObjectInstance Object;  // 0x8
+    float fRadius;  // 0x18
+    NiPoint3 Location;  // 0x1c
+    float fAngle;  // 0x28
+};
+
+class CombatBehaviorContextAcquireObject : public CombatBehaviorContext<CombatBehaviorContextAcquireObject> {
+public:
+    void Enter();
+    void Update();
+    void Exit();
+    const CombatAcquireObject & QObject() const;
+    const CombatAcquireObject & QSecondaryObject() const;
+    ENUM_FORM_ID GetObjectType();
+    bool IsFurniture();
+    bool QHasSecondaryObject() const;
+    void SetObject(const CombatAcquireObject & arObject);
+    void SetSecondaryObject(const CombatAcquireObject & arObject);
+    void ClearObject(const CombatAcquireObject & arObject);
+    bool AcquireObject(const CombatAcquireObject & arObject);
+    void StorePath(const NiPointer<CombatPath> & arspPath);
+    NiPointer<CombatPath> RetrievePath();
+    void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
+    void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
+protected:
+    bool CheckObject(const CombatAcquireObject & arObject) const;
+    CombatAcquireObject Object;  // 0x0
+    CombatAcquireObject SecondaryObject;  // 0x30
+    NiPointer<CombatPath> spPath;  // 0x60
+};
+
+class CombatBehaviorFindObject : public CombatBehaviorContextAction<CombatBehaviorContextAcquireObject> {
+public:
+    class SearchData {
+    public:
+        SearchData(CombatController * apCombatController);
+        ~SearchData();
+        ACQUIRE_RESULT CheckLocation(const BGSWorldLocation & arWorldLocation, float afDistanceSquared) const;
+        float CalculateModifiedMaxRadius(float afObjectScore, float afCurrentScore) const;
+        CombatController * pCombatController;  // 0x0
+        Actor * pAttacker;  // 0x8
+        float fAttackerRadius;  // 0x10
+        float fAttackerSpeed;  // 0x14
+        BGSWorldLocation AttackerWorldLocation;  // 0x18
+        BGSWorldLocation TargetWorldLocation;  // 0x30
+        float fCurrentOffensiveScore;  // 0x48
+        float fCurrentDefensiveScore;  // 0x4c
+        CombatRange AcquireRange;  // 0x50
+        bool bTargetUnreachable;  // 0x58
+    };
+    class ObjectData {
+    public:
+        ObjectData(const CombatAcquireObject & arObject, const CombatAcquireObject & arSecondaryObject, float afScore);
+        ObjectData(const CombatAcquireObject &, float);
+        ObjectData();
+        bool operator>(const CombatBehaviorFindObject::ObjectData & arObjectData) const;
+        CombatAcquireObject Object;  // 0x0
+        CombatAcquireObject SecondaryObject;  // 0x30
+        float fScore;  // 0x60
+    };
+    void Enter();
+    void Update();
+    void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
+    void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
+    void DisplayDebugText(const CombatDebugText & arDebugText) const;
+protected:
+    void FindWeapons(const CombatBehaviorFindObject::SearchData & arSearchData);
+    void FindFurniture(const CombatBehaviorFindObject::SearchData & arSearchData);
+    void EvaluateWeapon(TESObjectREFR * apWeaponRef, const BGSObjectInstanceT<TESObjectWEAP> & arWeapon, float afDistanceSquared, const CombatBehaviorFindObject::SearchData & arSearchData);
+    void EvaluateTurret(TESObjectREFR * apTurret, float afDistanceSquared, const CombatBehaviorFindObject::SearchData & arSearchData);
+    void EvaluateArmor(TESObjectREFR * apArmorRef, float afDistanceSquared, const CombatBehaviorFindObject::SearchData & arSearchData);
+    BSTArray<CombatBehaviorFindObject::ObjectData, BSTArrayHeapAllocator> ObjectArray;  // 0x0
+    NiPointer<CombatPath> spPath;  // 0x18
+};
+
+class CombatBehaviorAcquireItem : public CombatBehaviorContextAction<CombatBehaviorContextAcquireObject> {
+protected:
+    CombatBehaviorAcquireItem(CombatBehaviorAcquireItem & arItem);
+public:
+    CombatBehaviorAcquireItem(const CombatAcquireObject & arItem);
+    CombatBehaviorAcquireItem();
+    void Enter();
+    void Update();
+    void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
+    void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
+    void DisplayDebugText(const CombatDebugText & arDebugText) const;
+protected:
+    NiPointer<CombatPath> spPath;  // 0x0
+    CombatAcquireObject Item;  // 0x8
+    AITimer PickupTimer;  // 0x38
+    AITimer WaitTimer;  // 0x40
+};
+
+class CombatBehaviorAcquireFurniture : public CombatBehaviorAction {
+protected:
+    CombatBehaviorAcquireFurniture(CombatBehaviorAcquireFurniture & arFurniture);
+public:
+    CombatBehaviorAcquireFurniture(const CombatAcquireObject & arFurniture);
+    CombatBehaviorAcquireFurniture();
+    void Enter();
+    void Update();
+    void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
+    void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
+    void DisplayDebugText(const CombatDebugText & arDebugText) const;
+protected:
+    NiPointer<CombatPath> spPath;  // 0x0
+    NiPointer<CombatAimController> spAimController;  // 0x8
+    CombatAcquireObject Furniture;  // 0x10
+};
+
+class CombatBehaviorUseTurret : public CombatBehaviorAction {
+public:
+    void Enter();
+    void Update();
+    void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
+    void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
+    void DisplayDebugText(const CombatDebugText & arDebugText) const;
+protected:
+    AITimer UpdateTimer;  // 0x0
+};
+
+class CombatAcquireSearchDebugData : public CombatObject {
+public:
+    struct ObjectData {
+        ObjectData(const CombatAcquireObject & arObject, const CombatAcquireObject & arSecondaryObject, float afScore, ACQUIRE_RESULT aeResult);
+        ObjectData();
+        CombatAcquireObject Object;  // 0x0
+        CombatAcquireObject SecondaryObject;  // 0x30
+        float fScore;  // 0x60
+        ACQUIRE_RESULT eResult;  // 0x64
+    };
+    CombatAcquireSearchDebugData(Actor * apAttacker, Actor * apTarget, const CombatRange & arAcquireRange);
+    virtual ~CombatAcquireSearchDebugData();
+    virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
+    virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
+    virtual unsigned int GetObjectType() const;
+    static unsigned int GetClassType();
+protected:
+    BSTArray<CombatAcquireSearchDebugData::ObjectData, BSTArrayHeapAllocator> ObjectDataArray;  // 0x10
+    NiPoint3 AttackerLocation;  // 0x28
+    NiPoint3 TargetLocation;  // 0x34
+    CombatRange AcquireRange;  // 0x40
+};

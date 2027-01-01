@@ -1,0 +1,133 @@
+#pragma once
+#include <functional>
+#include "bscore/memorymanager.h"
+
+class BSCacheDriveSystemUtility;
+class BSDiscBootSystemUtility;
+class BSGameDataSystemUtility;
+class BSInputDevice;
+class BSMsgDialogSystemUtility;
+class BSSaveDataSystemUtility;
+class BSSysInfoSystemUtility;
+class BSSystemUtilitiesStrings;
+class BSSystemUtility;
+
+enum SYSUTIL_REGION {
+    SYSUTIL_REGION_UNKNOWN,
+    SYSUTIL_REGION_NTSC,
+    SYSUTIL_REGION_PAL,
+};
+
+class BSSystemUtility {
+public:
+    enum EVENT_NOTIFICATION {
+        EVENT_NOTIFICATION_CURRENT_USER_SIGN_OUT_STARTED,
+        EVENT_NOTIFICATION_CURRENT_USER_CHANGED,
+        EVENT_NOTIFICATION_CURRENT_USER_CHANGED_FROM_PICKER,
+        EVENT_NOTIFICATION_UTILITY_VISIBLE_BEGIN,
+        EVENT_NOTIFICATION_UTILITY_VISIBLE_END,
+        EVENT_NOTIFICATION_UTILITY_SYSTEM_MENU_OPEN,
+        EVENT_NOTIFICATION_UTILITY_SYSTEM_MENU_CLOSE,
+        EVENT_NOTIFICATION_USER_REQUEST_EXIT,
+        EVENT_NOTIFICATION_GPU_ENTER_CONSTRAINED_MODE,
+        EVENT_NOTIFICATION_GPU_ENTER_FULL_MODE,
+        EVENT_NOTIFICATION_GPU_ENTER_FULL_WITH_EXTENDED_SYSTEM_RESERVE_MODE,
+        EVENT_NOTIFICATION_UNKNOWN,
+    };
+    typedef void (*ValidateUserCallback)(bool);
+    typedef void (*EventNotificationCallback)(BSSystemUtility::EVENT_NOTIFICATION);
+    typedef void (*FocusNotificationCallback)(bool);
+    typedef void (*UserAuthNotificationCallback)(int);
+    virtual ~BSSystemUtility();
+    virtual void GetAuthenticationInfo(char *& astrAuthID, unsigned __int64 & aAuthIDSize);
+    virtual bool QHardwareDipSwitch(unsigned int);
+private:
+    virtual void DoInitialize(const char *, const char *, unsigned int, bool, bool);
+    virtual void DoDestroy();
+    virtual void DoUpdate();
+    virtual bool DoGetUserSignedIn() const;
+    virtual void DoGetUserName(char * apBuffer, unsigned __int64 auiBufferSize) const;
+    virtual bool DoGetUserIcon(MemoryManager::AutoScrapBuffer &, int &, int &) const;
+    virtual void DoDisplaySelectUserDialog();
+    virtual void DoDisplayNoUserWarningDialog();
+    virtual void DoDisplaySelectUserDialogAsync(void (*apfnValidateCB)(bool));
+    virtual void DoDisplayMarketplaceDialog(unsigned int);
+    virtual bool DoGetAdditionalContentIsOwned(unsigned int) const;
+    virtual bool DoGetAdditionalContentIsInstalled(unsigned int) const;
+    virtual bool DoGetAdditionalContentIsAvailable(unsigned int) const;
+    virtual bool DoGetAdditionalContentIsDownloaded(unsigned int) const;
+    virtual bool DoDeleteAdditionalContent(unsigned int);
+    virtual const char * DoGetAdditionalContentDataPrefix(unsigned int) const;
+    virtual void DoRequireMinimumProcessorResources(bool);
+    virtual bool DoSetUserFromController(BSInputDevice *);
+    virtual void DoResumeDeferredSignOut();
+    virtual void DoAuthenticateUser();
+public:
+    static BSSystemUtility & QInstance();
+    void Initialize(const char * apcTitle, const char * apcDefaultTitleID, unsigned int auiDefaultParentalLevel, bool abAllowDiscEjectChange, bool abClearCacheDrive, const void * apTitleNetworkId, const void * apTitleNetworkSignature);
+    void Destroy();
+    void Update();
+    bool GetUserSignedIn() const;
+    void GetUserNameA(char * apBuffer, unsigned __int64 auiBufferSize) const;
+    bool GetUserIcon(MemoryManager::AutoScrapBuffer & arImage, int & arWidth, int & arHeight) const;
+    void AuthenticateUser();
+    bool QUserEngaged() const;
+    bool QUserDisengaged() const;
+    void DisengageUser();
+    bool CheckAndClearDLCNewlyInstalled();
+    void DisplaySelectUserDialog();
+    void DisplaySelectUserDialogAsync(void (*apfnValidateCB)(bool));
+    void DisplayNoUserWarningDialog();
+    void DisplayMarketplaceDialog(unsigned int aDLCIndex);
+    bool GetAdditionalContentIsOwned(unsigned int aDLCIndex) const;
+    bool GetAdditionalContentIsAvailable(unsigned int aDLCIndex) const;
+    bool GetAdditionalContentIsInstalled(unsigned int aDLCIndex) const;
+    bool GetAdditionalContentIsDownloaded(unsigned int aDLCIndex) const;
+    bool DeleteAdditionalContent(unsigned int aDLCIndex);
+    const char * GetAdditionalContentDataPrefix(unsigned int aDLCIndex) const;
+    bool SetUserFromController(BSInputDevice * pDevice);
+    void ResumeDeferredSignOut();
+    const char * QTitle();
+    const void * QTitleNetworkId();
+    const void * QTitleNetworkSignature();
+    int QRegion();
+    BSDiscBootSystemUtility & QDiscBootUtility();
+    BSMsgDialogSystemUtility & QMsgDialogUtility();
+    BSSaveDataSystemUtility & QSaveDataUtility();
+    BSSysInfoSystemUtility & QSystemInfoUtility();
+    BSSystemUtilitiesStrings & QSystemStringsUtility();
+    BSGameDataSystemUtility & QGameDataUtility();
+    BSCacheDriveSystemUtility & QCacheDriveUtility();
+    void SetEventNotificationCallback(void (*apCallback)(BSSystemUtility::EVENT_NOTIFICATION));
+    void SetFocusNotificationCallback(void (*)(bool));
+    void SetUserAuthNotificationCallback(void (*apCallback)(int));
+    const unsigned int QMainThreadID() const;
+    const bool QVisible() const;
+    void SetLostFocus(bool abLostFocus);
+    const bool QLostFocus() const;
+    const bool QExitApp() const;
+    void SetMainThreadID(unsigned int aMainThreadID);
+    void RequireMinimumProcessorResources(bool aRequire);
+    void SetNoUserWarningCallback(std::function<void __cdecl(void)> val);
+protected:
+    BSSystemUtility();
+    void SetUserEngaged(bool aEngaged);
+    static const unsigned int BSSYSTEMUTILITY_MAX_TITLE_LENGTH;
+    char cTitle[128];  // 0x8
+    const void * pTitleNetworkId;  // 0x88
+    const void * pTitleNetworkSignature;  // 0x90
+    void (*pEventNotificationCallback)(BSSystemUtility::EVENT_NOTIFICATION);  // 0x98
+    void (*pFocusNotificationCallback)(bool);  // 0xa0
+    void (*pUserAuthNotificationCallback)(int);  // 0xa8
+    unsigned int MainThreadID;  // 0xb0
+    bool bVisible;  // 0xb4
+    SYSUTIL_REGION eRegion;  // 0xb8
+    bool bLostFocus;  // 0xbc
+    bool bExitApp;  // 0xbd
+    std::function<void __cdecl(void)> NoUserWarningDialog;  // 0xc0
+private:
+    int iRequireMinimumProcessor;  // 0xe0
+    bool UserEngaged;  // 0xe4
+protected:
+    bool DLCNewlyInstalled;  // 0xe5
+};

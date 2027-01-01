@@ -1,0 +1,67 @@
+#pragma once
+#include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "shared/camera/tescamerastate.h"
+
+class BGSLoadFormBuffer;
+class BGSSaveFormBuffer;
+class ButtonEvent;
+class InputEvent;
+class NiAVObject;
+class NiNode;
+class NiQuaternion;
+class TESCamera;
+template <class T, template <class> class U> class BSTSmartPointer;
+template <class T> struct BSTSmartPointerIntrusiveRefCount;
+
+class FirstPersonState : public TESCameraState {
+public:
+    FirstPersonState(TESCamera & arCamera, unsigned int auiID);
+    virtual ~FirstPersonState();
+    virtual void Begin();
+    virtual void End();
+    virtual void Update(BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> &);
+    virtual void GetRotation(NiQuaternion & arRotation) const;
+    virtual void GetTranslation(NiPoint3 & arTranslation) const;
+    void Init3D(NiAVObject & ar3DRoot, NiAVObject * apCameraParent);
+    void Clear3D();
+    virtual bool ShouldHandleEvent(const InputEvent * apEvent);
+    virtual void HandleEvent(const ButtonEvent * apEvent);
+    bool QCameraOverride() const;
+    void SetCameraOverride(bool abEnable);
+    void SetCameraPitchOverride(bool abEnable);
+    float GetCameraPitchFromNode() const;
+    virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
+    virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
+    virtual void Revert(BGSLoadFormBuffer *);
+    float QSittingRotation();
+    void SetSittingRotation(float afNewRotation);
+    float QSittingPitch();
+    void SetSittingPitch(float afValue);
+    void GetDampeningOffset(NiPoint3 & arOffset) const;
+    void GetGeometryOffset(NiPoint3 & arOffset) const;
+protected:
+    void UpdateSittingRotation();
+    void Set3rdPersonSittingValues();
+    float GetInitialPitchOffsetMult();
+    void CalculatePitchOffsetMult(float afTarget);
+    void UpdatePitchOffset();
+    void CalculatePitchOffsetChaseValue();
+    NiPoint3 LastPosition;  // 0x28
+    NiPoint3 LastFrameSpringVelocity;  // 0x34
+    NiPoint3 DampeningOffset;  // 0x40
+    NiAVObject * p1stPersonCameraObj;  // 0x50
+    NiNode * p1stPersonFOVControl;  // 0x58
+    float fSittingRotation;  // 0x60
+    float fSittingPitch;  // 0x64
+    float fCurrPitchOffsetMult;  // 0x68
+    float fPrevPitchOffsetMult;  // 0x6c
+    float fCurrentPitchOffset;  // 0x70
+    float fTargetPitchOffset;  // 0x74
+    float fIronSightsAnim;  // 0x78
+    float DampeningWeight;  // 0x7c
+    bool bCameraOverride;  // 0x80
+    bool bCameraPitchOverride;  // 0x81
+    bool bIsOffsettingPitch;  // 0x82
+    bool bTogglePOVPressRegistered;  // 0x83
+    bool bPrevInIronSights;  // 0x84
+};

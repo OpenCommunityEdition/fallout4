@@ -1,0 +1,32 @@
+#pragma once
+#include "gamebryo/corelibs/niparticle/nipsysmodifierfloatctlr.h"
+
+class NiCloningProcess;
+class NiObject;
+class NiObjectNET;
+class NiPSysInitialRotSpeedVarCtlr;
+class NiRTTI;
+class NiStream;
+
+class NiPSysInitialRotSpeedVarCtlr : public NiPSysModifierFloatCtlr {
+public:
+    virtual const NiRTTI * GetRTTI() const;
+    virtual NiObject * CreateClone(NiCloningProcess & kCloning);
+    void CopyMembers(NiPSysInitialRotSpeedVarCtlr * pkDest, NiCloningProcess & kCloning);
+    virtual void LoadBinary(NiStream & kStream);
+    virtual void LinkObject(NiStream & kStream);
+    virtual bool RegisterStreamables(NiStream & kStream);
+    virtual void SaveBinary(NiStream & kStream);
+    virtual bool IsEqual(NiObject * pkObject);
+    static NiObject * CreateObject();
+protected:
+    NiPSysInitialRotSpeedVarCtlr();
+public:
+    NiPSysInitialRotSpeedVarCtlr(const char * pcModifierName);
+protected:
+    virtual bool InterpTargetIsCorrectType(NiObjectNET * pkTarget) const;
+    virtual void GetTargetFloatValue(float & fValue);
+    virtual void SetTargetFloatValue(float fValue);
+public:
+    static const NiRTTI ms_RTTI;
+};

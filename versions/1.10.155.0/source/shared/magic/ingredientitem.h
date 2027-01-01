@@ -1,0 +1,86 @@
+#pragma once
+#include "shared/formcomponents/bgsdestructibleobjectform.h"
+#include "shared/formcomponents/bgsequiptype.h"
+#include "shared/formcomponents/bgsmodelmaterialswap.h"
+#include "shared/formcomponents/bgspickupputdownsounds.h"
+#include "shared/formcomponents/tesformdef.h"
+#include "shared/formcomponents/tesicon.h"
+#include "shared/formcomponents/tesvalueform.h"
+#include "shared/formcomponents/tesweightform.h"
+#include "shared/magic/magicitem.h"
+#include "shared/magic/magicsystemdefs.h"
+
+class ActorValueInfo;
+class BGSKeyword;
+class BGSLoadFormBuffer;
+class BGSLoadGameBuffer;
+class BGSSaveFormBuffer;
+class BGSSaveGameBuffer;
+class GameSettingCollection;
+class IngredientItem;
+class TESFile;
+template <class T> class SettingT;
+
+class IngredientItem : public MagicItem, public BGSModelMaterialSwap, public TESIcon, public TESWeightForm, public BGSEquipType, public BGSDestructibleObjectForm, public BGSPickupPutdownSounds, public TESValueForm {
+public:
+    enum IngredientFlag {
+        FLAG_END,
+    };
+    struct GameData {
+        GameData();
+        unsigned short usKnownEffectFlags;  // 0x0
+        unsigned short usPlayerUses;  // 0x2
+    };
+    IngredientItem();
+    virtual ~IngredientItem();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void InitItemImpl();
+    virtual BGSKeyword * GetDefaultKeyword() const;
+    virtual bool IsFood() const;
+    virtual MagicSystem::SpellType GetSpellType() const;
+    virtual MagicSystem::CastingType GetCastingType() const;
+    virtual MagicSystem::Delivery GetDelivery() const;
+    virtual unsigned int GetMaxEffectCount() const;
+    bool GetIngredientEffectLearned(unsigned int aiEffectIndex) const;
+    unsigned short QKnownEffectFlags() const;
+    void SetIngredientEffectLearned(unsigned int aiEffectIndex);
+    void LearnAllIngredientEffects();
+    unsigned int LearnNextIngredientEffect();
+    unsigned int AddIngredientUse(unsigned short asUses);
+    static unsigned __int64 GetPairKey(const IngredientItem & arItem1, const IngredientItem & arItem2);
+    static bool IsKnownFailure(const IngredientItem & arItem1, const IngredientItem & arItem2);
+    static void AddKnownFailure(const IngredientItem & arItem1, const IngredientItem & arItem2);
+    static void SaveSharedData(BGSSaveGameBuffer * apSaveGameBuffer);
+    static void LoadSharedData(BGSLoadGameBuffer * apLoadGameBuffer);
+    static void RevertSharedData(BGSLoadGameBuffer *);
+    virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
+    virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
+    virtual void Revert(BGSLoadFormBuffer * apLoadGameBuffer);
+    virtual bool GetSkillUsageData(MagicItem::SkillUsageData & arData) const;
+    virtual const ActorValueInfo * GetAssociatedSkill() const;
+    static float GetSkillUseModifier();
+    static void SetSkillUseModifier(float afVal);
+    static const float GetSkillUseModifierUseDefaultValue();
+protected:
+    virtual CHUNK_ID GetChunkID();
+    virtual const MagicItem::Data * GetData() const;
+    virtual MagicItem::Data * GetData();
+    virtual unsigned __int64 GetDataSize() const;
+    virtual void InitFromChunk(TESFile * apFile);
+    void SaveMagicItemComponents();
+    void SaveMagicItemData();
+    virtual void LoadMagicItemChunk(TESFile * apFile, CHUNK_ID apChunkID);
+    bool CompareMagicItemData(MagicItem * apCompare);
+    virtual void CopyMagicItemData(MagicItem * apCopy);
+public:
+    static const unsigned int uiMaxEffectCount;
+    static SettingT<GameSettingCollection> iIngredientUseEffectThreshold;
+    static SettingT<GameSettingCollection> iIngredientAlchemyUses;
+    static SettingT<GameSettingCollection> iIngredientWortcraftUses;
+    static const unsigned int uiTypeID;
+private:
+    static float fSkillUseModifier;
+    MagicItem::Data data;  // 0x178
+    IngredientItem::GameData gamedata;  // 0x180
+};

@@ -1,0 +1,35 @@
+#pragma once
+
+class IPostAnimationChannelUpdateFunctor;
+class NiPoint3;
+struct BSAnimationUpdateData;
+
+class IPostAnimationChannelUpdateFunctor {
+public:
+    virtual ~IPostAnimationChannelUpdateFunctor();
+private:
+    virtual void DoPostAnimationChannelUpdate() = 0;
+public:
+    void PostAnimationChannelUpdate();
+private:
+    IPostAnimationChannelUpdateFunctor(const IPostAnimationChannelUpdateFunctor &);
+protected:
+    IPostAnimationChannelUpdateFunctor();
+private:
+    IPostAnimationChannelUpdateFunctor & operator=(const IPostAnimationChannelUpdateFunctor &);
+};
+
+struct BSAnimationUpdateData {
+    BSAnimationUpdateData(const BSAnimationUpdateData & afDeltaTime);
+    BSAnimationUpdateData(float afDeltaTime, bool abForceUpdate, unsigned short ausMinUpdateBones, const NiPoint3 * apOptionalEyePosition, IPostAnimationChannelUpdateFunctor * apFunctor);
+    BSAnimationUpdateData(float afDeltaTime);
+    const BSAnimationUpdateData & operator=(const BSAnimationUpdateData &);
+    float fDeltaTime;  // 0x0
+    const NiPoint3 * pOptionalEyePosition;  // 0x8
+    IPostAnimationChannelUpdateFunctor * pUpdateFunctor;  // 0x10
+    unsigned short usMinUpdateBones;  // 0x18
+    bool bForceUpdate;  // 0x1a
+    bool bCanInterpolate;  // 0x1b
+    bool bVisible;  // 0x1c
+    bool bEnableFootIK;  // 0x1d
+};

@@ -1,0 +1,53 @@
+#pragma once
+#include "bsdevices/bsinputevent.h"
+#include "bssystem/bstsmartpointer.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/niquaternion.h"
+
+class BGSLoadFormBuffer;
+class BGSSaveFormBuffer;
+class NiPoint3;
+class NiQuaternion;
+class TESCamera;
+class TESCameraState;
+template <class T, template <class> class U> class BSTSmartPointer;
+template <class T> struct BSTSmartPointerIntrusiveRefCount;
+
+class TESCameraState : public BSIntrusiveRefCounted, public BSInputEventUser {
+public:
+    virtual void Begin();
+    virtual void End();
+    virtual void Update(BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> & aspNextState);
+    virtual void GetRotation(NiQuaternion & arRotation) const;
+    virtual void GetTranslation(NiPoint3 & arTranslation) const;
+    virtual void SaveGame(BGSSaveFormBuffer *);
+    virtual void LoadGame(BGSLoadFormBuffer *);
+    virtual void Revert(BGSLoadFormBuffer *);
+    TESCameraState(TESCamera & arCamera, unsigned int auiID);
+    virtual ~TESCameraState();
+    unsigned int QID();
+protected:
+    TESCamera & rCamera;  // 0x18
+    unsigned int uiID;  // 0x20
+};
+
+class TransitionState : public TESCameraState {
+public:
+    TransitionState(TESCamera & arCamera, unsigned int auiID);
+    virtual void GetTranslation(NiPoint3 & arTranslation) const;
+    void SetTarget(BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> & aspTargetState, float afDuration);
+    static void CorrectQuaternion(NiQuaternion & arQuat1, const NiQuaternion & arQuat2);
+    float QProgress() const;
+protected:
+    virtual void Update(BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> & aspNextState);
+    virtual void Begin();
+    NiQuaternion StartRotation;  // 0x28
+    NiQuaternion EndRotation;  // 0x38
+    NiPoint3 StartTranslation;  // 0x48
+    NiPoint3 EndTranslation;  // 0x54
+    unsigned __int64 uiStartTime;  // 0x60
+    float fDuration;  // 0x68
+    NiPoint3 Translation;  // 0x6c
+    float fProgress;  // 0x78
+    BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> spTargetState;  // 0x80
+};

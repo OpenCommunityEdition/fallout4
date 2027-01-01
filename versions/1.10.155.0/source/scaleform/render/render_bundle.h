@@ -1,0 +1,217 @@
+#pragma once
+#include "scaleform/kernel/sf_array.h"
+#include "scaleform/kernel/sf_refcount.h"
+#include "scaleform/render/render_states.h"
+
+namespace Scaleform { struct ArrayDefaultPolicy; }
+namespace Scaleform { namespace Render { class Bundle; class BundleEntry; class BundleEntryRange; class BundleIterator; class FilterSet; class MeshProvider; class PrimitiveFill; class Renderer2DImpl; class SortKey; class TreeCacheNode; class TreeCacheRoot; struct SortKeyInterface; template <class T> class Matrix3x4Ref; template <class T> class Matrix4x4Ref; }}
+
+namespace Scaleform {
+
+namespace Render {
+
+enum SortKeyFlags {
+    SKF_RangeStart = 0x1000,
+    SKF_MatchNoOverlap = 0x2000,
+    SKF_MatchSingleOverlap = 0x4000,
+    SKF_MatchNever = 0x8000,
+};
+
+enum SortKeyType {
+    SortKey_None,
+    SortKey_PrimitiveFill,
+    SortKey_MeshProvider,
+    SortKey_Text,
+    SortKey_MaskStart,
+    SortKey_MaskEnd,
+    SortKey_BlendModeStart,
+    SortKey_BlendModeEnd,
+    SortKey_FilterStart,
+    SortKey_FilterEnd,
+    SortKey_ViewMatrix3DStart,
+    SortKey_ViewMatrix3DEnd,
+    SortKey_ProjectionMatrix3DStart,
+    SortKey_ProjectionMatrix3DEnd,
+    SortKey_UserDataStart,
+    SortKey_UserDataEnd,
+};
+
+enum SortKeyMaskType {
+    SortKeyMask_Push,
+    SortKeyMask_End,
+    SortKeyMask_Pop,
+    SortKeyMask_Item_Count,
+};
+
+enum SortKeyTextType {
+    SortKeyText,
+};
+
+enum SortKeyTransition {
+    SKT_Skip,
+    SKT_Replace,
+    SKT_End,
+};
+
+struct SortKeyInterface {
+    virtual ~SortKeyInterface();
+    virtual void AddRef(void *);
+    virtual void Release(void *);
+    virtual Scaleform::Render::SortKeyTransition GetRangeTransition(void *, const Scaleform::Render::SortKey &);
+    virtual bool UpdateBundleEntry(void *, Scaleform::Render::BundleEntry *, Scaleform::Render::TreeCacheRoot *, Scaleform::Render::Renderer2DImpl *, const Scaleform::Render::BundleIterator &);
+    virtual void DrawBundleEntry(void *, Scaleform::Render::BundleEntry *, Scaleform::Render::Renderer2DImpl *);
+    SortKeyInterface(Scaleform::Render::SortKeyType, unsigned int);
+    static Scaleform::Render::SortKeyInterface NullInterface;
+    Scaleform::Render::SortKeyType Type;  // 0x8
+    unsigned int Flags;  // 0xc
+};
+
+struct SortKeyInterface_RefCountImpl : public Scaleform::Render::SortKeyInterface {
+    virtual void AddRef(void *);
+    virtual void Release(void *);
+    SortKeyInterface_RefCountImpl(Scaleform::Render::SortKeyType, unsigned int);
+};
+
+class SortKey {
+protected:
+    void addRef() const;
+    void release() const;
+    void initKey(Scaleform::Render::SortKeyInterface *, void *);
+public:
+    SortKey(Scaleform::Render::SortKeyType, Scaleform::Render::UserDataState::Data *);
+    SortKey(Scaleform::Render::SortKeyType, const Scaleform::Render::Matrix4x4Ref<float> *);
+    SortKey(Scaleform::Render::SortKeyType, const Scaleform::Render::Matrix3x4Ref<float> *);
+    SortKey(Scaleform::Render::SortKeyType, const Scaleform::Render::FilterSet *);
+    SortKey(Scaleform::Render::SortKeyTextType, bool);
+    SortKey(Scaleform::Render::SortKeyType, Scaleform::Render::BlendMode);
+    SortKey(Scaleform::Render::SortKeyMaskType);
+    SortKey(Scaleform::Render::MeshProvider *, bool);
+    SortKey(Scaleform::Render::PrimitiveFill *, bool);
+    SortKey(const Scaleform::Render::SortKey &);
+    SortKey(Scaleform::Render::SortKeyInterface *, void *);
+    SortKey();
+    ~SortKey();
+    Scaleform::Render::SortKeyType GetType() const;
+    unsigned int GetFlags() const;
+    void * GetData() const;
+    Scaleform::Render::PrimitiveFill * GetPrimitiveFill() const;
+    Scaleform::Render::MeshProvider * GetMeshProvider() const;
+    Scaleform::Render::SortKey & operator=(const Scaleform::Render::SortKey &);
+    bool operator==(const Scaleform::Render::SortKey &) const;
+    bool operator!=(const Scaleform::Render::SortKey &) const;
+    void SetData(void *);
+    bool MatchNoOverlap(const Scaleform::Render::SortKey &);
+    bool MatchSingleItemOverlap(const Scaleform::Render::SortKey &);
+    bool IsRangeStartKey() const;
+    Scaleform::Render::SortKeyTransition GetRangeTransition(const Scaleform::Render::SortKey &) const;
+    bool UpdateBundleEntry(Scaleform::Render::BundleEntry *, Scaleform::Render::TreeCacheRoot *, Scaleform::Render::Renderer2DImpl *, const Scaleform::Render::BundleIterator &);
+    void DrawBundleEntry(Scaleform::Render::BundleEntry *, Scaleform::Render::Renderer2DImpl *);
+protected:
+    Scaleform::Render::SortKeyInterface * pImpl;  // 0x0
+    void * Data;  // 0x8
+};
+
+class BundleEntry {
+public:
+    void SetBundle(Scaleform::Render::Bundle *, unsigned __int64);
+    void ClearBundle();
+    BundleEntry(Scaleform::Render::TreeCacheNode *, const Scaleform::Render::SortKey &);
+    ~BundleEntry();
+    void SetNextPattern(Scaleform::Render::BundleEntry *);
+    bool HasNextPattern() const;
+    Scaleform::Render::BundleEntry * GetNextPattern() const;
+    bool UpdateBundleEntry(Scaleform::Render::TreeCacheRoot *, Scaleform::Render::Renderer2DImpl *, const Scaleform::Render::BundleIterator &);
+    void DrawBundleEntry(Scaleform::Render::Renderer2DImpl *);
+private:
+    void clearBundlePtr();
+    Scaleform::Render::BundleEntry * pNextPattern;  // 0x0
+public:
+    Scaleform::Render::BundleEntry * pChain;  // 0x8
+    unsigned short ChainHeight;  // 0x10
+    unsigned short IndexHint;  // 0x12
+    Scaleform::Render::SortKey Key;  // 0x18
+    Scaleform::Ptr<Scaleform::Render::Bundle> pBundle;  // 0x28
+    bool Removed;  // 0x30
+    Scaleform::Render::TreeCacheNode * pSourceNode;  // 0x38
+};
+
+class BundleIterator {
+public:
+    BundleIterator(const Scaleform::Render::BundleIterator &);
+    BundleIterator(Scaleform::Render::BundleEntry *, Scaleform::Render::BundleEntry *);
+    BundleIterator();
+    Scaleform::Render::BundleEntry * operator->() const;
+    // TODO operator <type>: its parameters differ between instantiations
+    // TODO operator <type>: its parameters differ between instantiations
+    Scaleform::Render::BundleEntry * GetEntry() const;
+    Scaleform::Render::Bundle * GetBundle() const;
+    void operator++(int);
+private:
+    Scaleform::Render::BundleEntry * pFirst;  // 0x0
+    Scaleform::Render::BundleEntry * pLast;  // 0x8
+};
+
+enum BundleRangeType {
+    Range_Empty,
+    Range_Invalid = -2147483648,
+};
+
+class BundleEntryRange {
+public:
+    BundleEntryRange(Scaleform::Render::BundleRangeType);
+    Scaleform::Render::BundleIterator GetIterator() const;
+    void Clear(Scaleform::Render::BundleRangeType);
+    void Init(Scaleform::Render::BundleEntry *, Scaleform::Render::BundleEntry *, unsigned long);
+    bool IsEmpty() const;
+    bool IsValid() const;
+    unsigned int GetLength() const;
+    Scaleform::Render::BundleEntry * GetFirst() const;
+    Scaleform::Render::BundleEntry * GetLast() const;
+    Scaleform::Render::SortKey & GetFirstKey() const;
+    void SetToEntry(Scaleform::Render::BundleEntry *);
+    void VerifyValidChildDepth();
+    void StripChainsByDepth(unsigned int);
+    void StripChains();
+    void Append(Scaleform::Render::BundleEntryRange &);
+private:
+    Scaleform::Render::BundleEntry * pFirst;  // 0x0
+    Scaleform::Render::BundleEntry * pLast;  // 0x8
+    unsigned long Length;  // 0x10
+};
+
+class BundleEntryRangeMatcher : public Scaleform::Render::BundleEntryRange {
+    Scaleform::Render::BundleEntry * getLastEntry(unsigned __int64) const;
+    void setLastEntry(unsigned __int64, Scaleform::Render::BundleEntry *) const;
+public:
+    BundleEntryRangeMatcher(Scaleform::Render::BundleRangeType);
+    bool Match(Scaleform::Render::BundleEntryRange &, unsigned int *) const;
+    void MergeMatchingChains(Scaleform::Render::BundleEntryRange &, unsigned int);
+private:
+    Scaleform::Render::BundleEntry * pLastEntries[8];  // 0x18
+    unsigned __int64 LastEntryCount;  // 0x58
+};
+
+class Bundle : public Scaleform::RefCountBaseNTS<Scaleform::Render::Bundle, 67> {
+public:
+    virtual void InsertEntry(unsigned __int64, Scaleform::Render::BundleEntry *);
+    virtual void RemoveEntries(unsigned __int64, unsigned __int64);
+    virtual void UpdateMesh(Scaleform::Render::BundleEntry *);
+    Bundle(Scaleform::Render::BundleEntry *);
+    virtual ~Bundle();
+    void SetNeedsUpdate();
+    bool NeedsUpdate() const;
+    unsigned int GetEntryCount() const;
+    void UpdateChain(Scaleform::Render::BundleEntry *);
+    void RemoveEntry(Scaleform::Render::BundleEntry *);
+    bool findEntryIndex(unsigned __int64 *, Scaleform::Render::BundleEntry *);
+protected:
+    Scaleform::ArrayLH<Scaleform::Render::BundleEntry *, 2, Scaleform::ArrayDefaultPolicy> Entries;  // 0x10
+    Scaleform::Render::BundleEntry * pTop;  // 0x28
+    bool NeedUpdate;  // 0x30
+public:
+    unsigned int FrameId;  // 0x34
+};
+
+}  // namespace Render
+
+}  // namespace Scaleform

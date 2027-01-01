@@ -1,0 +1,31 @@
+#pragma once
+#include "gamebryo/corelibs/nimain/niextradata.h"
+
+class NiBooleanExtraData;
+class NiCloningProcess;
+class NiObject;
+class NiRTTI;
+class NiStream;
+
+class NiBooleanExtraData : public NiExtraData {
+public:
+    virtual const NiRTTI * GetRTTI() const;
+    virtual NiObject * CreateClone(NiCloningProcess & kCloning);
+    void CopyMembers(NiBooleanExtraData * pDest, NiCloningProcess & kCloning);
+    virtual void LoadBinary(NiStream & kStream);
+    virtual void LinkObject(NiStream & kStream);
+    virtual bool RegisterStreamables(NiStream & kStream);
+    virtual void SaveBinary(NiStream & kStream);
+    virtual bool IsEqual(NiObject * pObject);
+    static NiObject * CreateObject();
+protected:
+    NiBooleanExtraData();
+public:
+    NiBooleanExtraData(const bool);
+    virtual ~NiBooleanExtraData();
+    void SetValue(const bool);
+    bool GetValue() const;
+    static const NiRTTI ms_RTTI;
+protected:
+    bool m_bValue;  // 0x18
+};

@@ -22,6 +22,12 @@ the program then confirmed it, and every address that two functions share had to
 
 Comments such as `// src: PC_PDB_2019 0x141c02740` are from that project, and their addresses can be those of 1.10.163. The address after `// @f4` is that of 1.10.155.
 
+## The headers
+
+The PDB holds every class with its members, methods and the names of their parameters, and the file and line where it was defined. The headers were written from that:
+over 5,000 files with 12,600 classes, in the original's order. Templates were generalized from their instantiations. Places marked `TODO` could not be told from
+the PDB alone. Enumerations whose file it does not give are in `<folder>enums.h`, and classes of a `.cpp` in `<file>.local.h`.
+
 ## Layout
 
 | Path | Contents |
@@ -30,8 +36,8 @@ Comments such as `// src: PC_PDB_2019 0x141c02740` are from that project, and th
 | `config/<version>/objects.json` | the source file of every original object, also of those without source yet |
 | `config/<version>/matched.txt` | the functions that match, by address |
 | `config/<build>/names/` | what the original calls things that have another name in the source: see [Matching](matching.md#names) |
-| `versions/<build>/source` | the source, in the folders of the original |
-| `versions/<build>/include` | shared headers of our own |
+| `versions/<build>/source` | the source and headers, in the folders of the original. Headers have lower-case names, as in the PDB |
+| `versions/<build>/include` | older shared headers of f4_decomp, which the source still uses and the original's headers will replace |
 | `versions/<build>/unplaced` | functions of 1.10.163 without a place in this build; not compiled |
 | `third_party/` | zlib 1.2.7, unmodified, under its own license; not built yet |
 | `tools/` | the comparison, and what `bootstrap.py` needs |

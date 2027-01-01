@@ -1,0 +1,407 @@
+#pragma once
+#include "havok/common/base/container/string/hkstringptr.h"
+#include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/source/behavior/behavior/event/hkbevent.h"
+#include "havok/source/behavior/behavior/generator/hkbgenerator.h"
+#include "havok/source/behavior/behavior/node/hkbbindable.h"
+#include "havok/source/behavior/behavior/node/hkbnode.h"
+#include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/types/hkbasetypes.h"
+#include "havok/source/common/base/types/hkrefptr.h"
+
+class hkClass;
+class hkFinishLoadedObjectFlag;
+class hkbBehaviorGraph;
+class hkbBindableCollector;
+class hkbCharacter;
+class hkbCondition;
+class hkbContext;
+class hkbCustomIdSelector;
+class hkbEventPayload;
+class hkbEventProperty;
+class hkbGeneratorOutput;
+class hkbGeneratorSyncInfo;
+class hkbNodeInternalStateInfo;
+class hkbStateListener;
+class hkbStateMachine;
+class hkbSymbolIdMap;
+class hkbTransitionEffect;
+struct hkContainerHeapAllocator;
+struct hkInternalClassMember;
+template <class T, class U, class V> class hkPointerMap;
+template <class T> class hkLocalArray;
+
+class hkbStateMachine : public hkbGenerator {
+public:
+    enum StateMachineSelfTransitionMode {
+        SELF_TRANSITION_MODE_NO_TRANSITION,
+        SELF_TRANSITION_MODE_TRANSITION_TO_START_STATE,
+        SELF_TRANSITION_MODE_FORCE_TRANSITION_TO_START_STATE,
+    };
+    struct TimeInterval {
+        static void * operator new(unsigned __int64, void *);
+        static void * operator new(unsigned __int64);
+        static void operator delete(void *, void *);
+        static void operator delete(void *, unsigned __int64);
+        static void * operator new[](unsigned __int64, void *);
+        static void operator delete[](void *, void *);
+        static const hkClass & staticClass();
+        bool operator==(const hkbStateMachine::TimeInterval &);
+        static const hkInternalClassMember Members[0];
+        int m_enterEventId;  // 0x0
+        int m_exitEventId;  // 0x4
+        float m_enterTime;  // 0x8
+        float m_exitTime;  // 0xc
+    };
+    class TransitionInfo {
+    public:
+        enum TransitionFlags {
+            FLAG_USE_TRIGGER_INTERVAL = 1,
+            FLAG_USE_INITIATE_INTERVAL,
+            FLAG_UNINTERRUPTIBLE_WHILE_PLAYING = 4,
+            FLAG_UNINTERRUPTIBLE_WHILE_DELAYED = 8,
+            FLAG_DELAY_STATE_CHANGE = 16,
+            FLAG_DISABLED = 32,
+            FLAG_DISALLOW_RETURN_TO_PREVIOUS_STATE = 64,
+            FLAG_DISALLOW_RANDOM_TRANSITION = 128,
+            FLAG_DISABLE_CONDITION = 256,
+            FLAG_ALLOW_SELF_TRANSITION_BY_TRANSITION_FROM_ANY_STATE = 512,
+            FLAG_IS_GLOBAL_WILDCARD = 0x400,
+            FLAG_IS_LOCAL_WILDCARD = 0x800,
+            FLAG_FROM_NESTED_STATE_ID_IS_VALID = 0x1000,
+            FLAG_TO_NESTED_STATE_ID_IS_VALID = 0x2000,
+            FLAG_ABUT_AT_END_OF_FROM_GENERATOR = 0x4000,
+        };
+        enum InternalFlagBits {
+            FLAG_INTERNAL_IN_TRIGGER_INTERVAL = 1,
+            FLAG_INTERNAL_IN_INITIATE_INTERVAL,
+        };
+        typedef unsigned char InternalFlags;
+        static void * operator new(unsigned __int64, void *);
+        static void * operator new(unsigned __int64);
+        static void operator delete(void *, void *);
+        static void operator delete(void *, unsigned __int64);
+        static void * operator new[](unsigned __int64, void *);
+        static void operator delete[](void *, void *);
+        static const hkClass & staticClass();
+        TransitionInfo(int, int, hkbTransitionEffect *, hkbCondition *);
+        TransitionInfo();
+        bool operator==(const hkbStateMachine::TransitionInfo &);
+        bool isInitiateIntervalTimeBounded() const;
+        bool isTriggerIntervalTimeBounded() const;
+        static const hkInternalClassMember Members[0];
+        hkbStateMachine::TimeInterval m_triggerInterval;  // 0x0
+        hkbStateMachine::TimeInterval m_initiateInterval;  // 0x10
+        hkbTransitionEffect * m_transition;  // 0x20
+        hkbCondition * m_condition;  // 0x28
+        int m_eventId;  // 0x30
+        int m_toStateId;  // 0x34
+        int m_fromNestedStateId;  // 0x38
+        int m_toNestedStateId;  // 0x3c
+        short m_priority;  // 0x40
+        hkFlags<hkbStateMachine::TransitionInfo::TransitionFlags, short> m_flags;  // 0x42
+    };
+    struct TransitionInfoReference {
+        static void * operator new(unsigned __int64, void *);
+        static void * operator new(unsigned __int64);
+        static void operator delete(void *, void *);
+        static void operator delete(void *, unsigned __int64);
+        static void * operator new[](unsigned __int64, void *);
+        static void operator delete[](void *, void *);
+        static const hkClass & staticClass();
+        TransitionInfoReference(hkFinishLoadedObjectFlag);
+        TransitionInfoReference();
+        bool isValid() const;
+        void clear();
+        static const hkInternalClassMember Members[0];
+        static const short WILDCARD_STATE_INDEX;
+        static const short SAME_STATE_MACHINE_ID;
+        short m_fromStateIndex;  // 0x0
+        short m_transitionIndex;  // 0x2
+        short m_stateMachineId;  // 0x4
+    };
+    struct ActiveTransitionInfo {
+        static void * operator new(unsigned __int64, void *);
+        static void * operator new(unsigned __int64);
+        static void operator delete(void *, void *);
+        static void operator delete(void *, unsigned __int64);
+        static void * operator new[](unsigned __int64, void *);
+        static void operator delete[](void *, void *);
+        static const hkClass & staticClass();
+        ActiveTransitionInfo(hkFinishLoadedObjectFlag);
+        ActiveTransitionInfo();
+        ~ActiveTransitionInfo();
+        static const hkInternalClassMember Members[0];
+        hkbTransitionEffect * m_transitionEffect;  // 0x0
+        hkbNodeInternalStateInfo * m_transitionEffectInternalStateInfo;  // 0x8
+        hkbStateMachine::TransitionInfoReference m_transitionInfoReference;  // 0x10
+        hkbStateMachine::TransitionInfoReference m_transitionInfoReferenceForTE;  // 0x16
+        int m_fromStateId;  // 0x1c
+        int m_toStateId;  // 0x20
+        hkBool m_isReturnToPreviousState;  // 0x24
+    };
+    struct ProspectiveTransitionInfo {
+        static void * operator new(unsigned __int64, void *);
+        static void * operator new(unsigned __int64);
+        static void operator delete(void *, void *);
+        static void operator delete(void *, unsigned __int64);
+        static void * operator new[](unsigned __int64, void *);
+        static void operator delete[](void *, void *);
+        static const hkClass & staticClass();
+        ProspectiveTransitionInfo(hkFinishLoadedObjectFlag);
+        ProspectiveTransitionInfo();
+        void clear();
+        static const hkInternalClassMember Members[0];
+        hkbStateMachine::TransitionInfoReference m_transitionInfoReference;  // 0x0
+        hkbStateMachine::TransitionInfoReference m_transitionInfoReferenceForTE;  // 0x6
+        int m_toStateId;  // 0xc
+    };
+    class TransitionInfoArray : public hkReferencedObject {
+    public:
+        static void * operator new(unsigned __int64, void *);
+        static void * operator new(unsigned __int64);
+        static void operator delete(void *, void *);
+        static void operator delete(void *, unsigned __int64);
+        static void * operator new[](unsigned __int64, void *);
+        static void operator delete[](void *, void *);
+        static const hkClass & staticClass();
+        TransitionInfoArray(hkFinishLoadedObjectFlag);
+        TransitionInfoArray();
+        bool hasEventlessTransitions() const;
+        virtual ~TransitionInfoArray();
+        static const hkInternalClassMember Members[0];
+        hkArray<hkbStateMachine::TransitionInfo, hkContainerHeapAllocator> m_transitions;  // 0x10
+        hkBool m_hasEventlessTransitions;  // 0x20
+        hkBool m_hasTimeBoundedTransitions;  // 0x21
+    };
+    class EventPropertyArray : public hkReferencedObject {
+    public:
+        static void * operator new(unsigned __int64, void *);
+        static void * operator new(unsigned __int64);
+        static void operator delete(void *, void *);
+        static void operator delete(void *, unsigned __int64);
+        static void * operator new[](unsigned __int64, void *);
+        static void operator delete[](void *, void *);
+        static const hkClass & staticClass();
+        EventPropertyArray(hkFinishLoadedObjectFlag);
+        EventPropertyArray();
+        static const hkInternalClassMember Members[0];
+        hkArray<hkbEventProperty, hkContainerHeapAllocator> m_events;  // 0x10
+    };
+    class StateInfo : public hkbBindable {
+    public:
+        static void * operator new(unsigned __int64, void *);
+        static void * operator new(unsigned __int64);
+        static void operator delete(void *, void *);
+        static void operator delete(void *, unsigned __int64);
+        static void * operator new[](unsigned __int64, void *);
+        static void operator delete[](void *, void *);
+        static const hkClass & staticClass();
+        StateInfo(hkFinishLoadedObjectFlag);
+        StateInfo(int, hkbGenerator *, const char *);
+    private:
+        StateInfo(const hkbStateMachine::StateInfo &, const hkLocalArray<hkbStateListener *> &);
+    public:
+        StateInfo();
+        virtual ~StateInfo();
+        void setGenerator(hkbGenerator *);
+        hkbGenerator * getGenerator() const;
+        int getNumTransitions() const;
+        hkbStateMachine::TransitionInfo & getTransitionInfo(int index) const;
+        hkbStateMachine::TransitionInfoArray * getTransitions() const;
+        int getStateId() const;
+        void addListener(hkbStateListener *);
+        void removeListener(hkbStateListener *);
+        void addEnterNotifyEvent(int, hkbEventPayload *);
+        void addExitNotifyEvent(int, hkbEventPayload *);
+        void onUpdate(const hkbContext &, float, hkbStateMachine &);
+        void onEnter(const hkbContext &, hkbStateMachine &);
+        void onExit(const hkbContext &, hkbStateMachine &);
+        static const hkInternalClassMember Members[0];
+        hkArray<hkbStateListener *, hkContainerHeapAllocator> m_listeners;  // 0x30
+        hkRefPtr<hkbStateMachine::EventPropertyArray> m_enterNotifyEvents;  // 0x40
+        hkRefPtr<hkbStateMachine::EventPropertyArray> m_exitNotifyEvents;  // 0x48
+    private:
+        hkRefPtr<hkbStateMachine::TransitionInfoArray> m_transitions;  // 0x50
+        hkRefPtr<hkbGenerator> m_generator;  // 0x58
+    public:
+        hkStringPtr m_name;  // 0x60
+    private:
+        int m_stateId;  // 0x68
+    public:
+        float m_probability;  // 0x6c
+        hkBool m_enable;  // 0x70
+    private:
+        hkBool m_hasEventlessTransitions;  // 0x71
+    };
+    enum StartStateMode {
+        START_STATE_MODE_DEFAULT,
+        START_STATE_MODE_SYNC,
+        START_STATE_MODE_RANDOM,
+        START_STATE_MODE_CHOOSER,
+    };
+    struct NestedStateMachineData {
+        static void * operator new(unsigned __int64, void *);
+        static void * operator new(unsigned __int64);
+        static void operator delete(void *, void *);
+        static void operator delete(void *, unsigned __int64);
+        static void * operator new[](unsigned __int64, void *);
+        static void operator delete[](void *, void *);
+        static const hkClass & staticClass();
+        static const hkInternalClassMember Members[0];
+        hkbStateMachine * m_nestedStateMachine;  // 0x0
+        hkbSymbolIdMap * m_eventIdMap;  // 0x8
+    };
+    struct DelayedTransitionInfo {
+        static void * operator new(unsigned __int64, void *);
+        static void * operator new(unsigned __int64);
+        static void operator delete(void *, void *);
+        static void operator delete(void *, unsigned __int64);
+        static void * operator new[](unsigned __int64, void *);
+        static void operator delete[](void *, void *);
+        static const hkClass & staticClass();
+        DelayedTransitionInfo(hkFinishLoadedObjectFlag);
+        DelayedTransitionInfo();
+        static const hkInternalClassMember Members[0];
+        hkbStateMachine::ProspectiveTransitionInfo m_delayedTransition;  // 0x0
+        float m_timeDelayed;  // 0x10
+        hkBool m_isDelayedTransitionReturnToPreviousState;  // 0x14
+        hkBool m_wasInAbutRangeLastFrame;  // 0x15
+    };
+    typedef hkPointerMap<int, int, hkContainerHeapAllocator> StateIdToIndexMap;
+    static void * operator new(unsigned __int64, void *);
+    static void * operator new(unsigned __int64);
+    static void operator delete(void *, void *);
+    static void operator delete(void *, unsigned __int64);
+    static void * operator new[](unsigned __int64, void *);
+    static void operator delete[](void *, void *);
+    static const hkClass & staticClass();
+    hkbStateMachine(hkFinishLoadedObjectFlag);
+protected:
+    hkbStateMachine(const hkbStateMachine &, hkbBehaviorGraph &);
+public:
+    hkbStateMachine();
+    virtual ~hkbStateMachine();
+    virtual void collectBindables(hkbBindableCollector &);
+    virtual void activate(const hkbContext &);
+    virtual void update(const hkbContext &, float);
+    virtual void handleEvent(const hkbContext &, const hkbEvent);
+    virtual void deactivate(const hkbContext &);
+    virtual int getMaxNumChildren(int);
+    virtual void getChildren(int, hkbNode::ChildrenInfo &);
+    virtual bool isValid(const hkbCharacter *, hkStringPtr &) const;
+    virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;
+    virtual void getInternalStateUser(const hkbBehaviorGraph &, hkReferencedObject &) const;
+    virtual void setInternalStateUser(const hkbContext &, const hkReferencedObject &, hkPointerMap<short, const hkbNodeInternalStateInfo *, hkContainerHeapAllocator> &);
+    virtual void getActiveEvents(hkPointerMap<int, bool, hkContainerHeapAllocator> &) const;
+    virtual void getActiveVariablesSpecial(hkPointerMap<int, bool, hkContainerHeapAllocator> &) const;
+    virtual void generate(const hkbContext &, const hkbGeneratorOutput **, hkbGeneratorOutput &, float) const;
+    virtual bool canRecycleOutput() const;
+    virtual void updateSync(const hkbContext &);
+    virtual void startEcho(float);
+    hkbStateMachine::TransitionInfo * getTransitionInfo(const hkbBehaviorGraph &, const hkbStateMachine::TransitionInfoReference &) const;
+    hkbTransitionEffect * createTransitionEffect(const hkbContext &, const hkbStateMachine::TransitionInfoReference &) const;
+    const unsigned char * getInternalFlags(const hkbStateMachine::TransitionInfoReference &) const;
+    void addState(int, hkbGenerator *, const char *);
+    void removeState(int);
+    void setState(int, const hkbContext &, bool, bool, bool);
+    hkbStateMachine::TransitionInfo * addTransition(int, int, int, hkbTransitionEffect *, hkbCondition *);
+    hkbStateMachine::TransitionInfo * addTransitionFromAnyState(int, int, hkbTransitionEffect *, hkbCondition *);
+    void removeTransition(int, int, int, bool);
+    void removeTransitionFromAnyState(int, int, bool);
+    int getNumStates() const;
+    int getCurrentStateId(bool roundUp) const;
+    int getCurrentStateId() const;
+    const hkbStateMachine::StateInfo & getStateInfoByIndex(int stateIndex) const;
+    hkbStateMachine::StateInfo & getStateInfoByIndex(int stateIndex);
+    const hkbStateMachine::StateInfo & getStateInfoById(int stateId) const;
+    hkbStateMachine::StateInfo & getStateInfoById(int stateId);
+    bool isInTransition() const;
+    hkArray<hkbStateMachine::TransitionInfo, hkContainerHeapAllocator> * getTransitionsFromAnyState() const;
+    bool isActive();
+    const hkbStateMachine::ActiveTransitionInfo * getCurrentTransitionInfo() const;
+    const hkArray<hkbStateMachine::ActiveTransitionInfo, hkContainerHeapAllocator> & getActiveTransitionInfo();
+    int getUnusedStateId() const;
+    void changeStateId(int, int);
+    int getStateIndex(int) const;
+    void beginGlobalTransition(const hkbContext &, hkbStateMachine::ProspectiveTransitionInfo &);
+    void setNextStartStateIndexOverride(int);
+private:
+    bool isReturnToPreviousStateTransition(hkbStateMachine::TransitionInfo &, int);
+    bool isThereNextClosestStateId(const int, int, int &);
+    bool shouldTransition(const hkbStateMachine *, hkbStateMachine::TransitionInfo &, int, int, bool, bool, bool, bool, const hkbContext &);
+    bool canTransition(const hkbBehaviorGraph &) const;
+    void findValidTransitions(const hkbStateMachine *, int, int, int, bool, bool, const hkbContext &, hkArray<hkbStateMachine::TransitionInfoReference, hkContainerHeapAllocator> &);
+    void findValidTransitions(const hkbStateMachine *, short, int, int, bool, bool, bool, const hkbContext &, hkArray<hkbStateMachine::TransitionInfoReference, hkContainerHeapAllocator> &);
+    void findBestTransitions(const hkbBehaviorGraph &, int, int, int, bool, bool, hkbSymbolIdMap *, const hkbContext &, hkArray<hkbStateMachine::ProspectiveTransitionInfo, hkContainerHeapAllocator> &);
+    void findBestTransitions(const hkbStateMachine *, short, int, int, bool, bool, bool, const hkbContext &, hkArray<hkbStateMachine::TransitionInfoReference, hkContainerHeapAllocator> &);
+    void requestTransitions(const hkbContext &, hkArray<hkbStateMachine::ProspectiveTransitionInfo, hkContainerHeapAllocator> &, int, bool, bool);
+    void beginTransition(const hkbContext &, hkbStateMachine::ProspectiveTransitionInfo &, bool);
+    void endTransition(int, const hkbContext &, bool);
+    void processEvent(const hkbContext &, int);
+    void updateTransitions(const hkbContext &, int, bool);
+    static void removeTransitionsToState(int, hkbStateMachine::TransitionInfoArray *);
+    void removeTransitionsToState(int);
+    void setStateInternal(int, bool, const hkbContext &);
+    hkbStateMachine::TransitionInfo * addTransitionInternal(int, int, hkbTransitionEffect *, hkbCondition *, hkArray<hkbStateMachine::TransitionInfo, hkContainerHeapAllocator> &);
+    void removeTransitionInternal(int, int, bool, hkArray<hkbStateMachine::TransitionInfo, hkContainerHeapAllocator> &);
+    static void initTransitionInterval(const hkbStateMachine::TimeInterval &, unsigned char, unsigned char &);
+    void initTransitionIntervals(const hkbStateMachine::TransitionInfoArray *, hkArray<unsigned char, hkContainerHeapAllocator> &);
+    static unsigned char initTransitionIntervals(const hkbStateMachine::TransitionInfo &);
+    void updateTransitionIntervalForTime(float, const hkbStateMachine::TimeInterval &, unsigned char, unsigned char &);
+    void updateTransitionIntervalsForTime(float);
+    void updateTransitionIntervalsForTime(float, const hkbStateMachine::TransitionInfoArray *, hkArray<unsigned char, hkContainerHeapAllocator> &);
+    void updateTransitionIntervalsForTime(float, const hkbStateMachine::TransitionInfo &, unsigned char &);
+    void updateTransitionIntervalForEvent(int, const hkbStateMachine::TimeInterval &, unsigned char, unsigned char &);
+    void updateTransitionIntervalsForEvent(int);
+    void updateTransitionIntervalsForEvent(int, const hkbStateMachine::TransitionInfo &, unsigned char &);
+    void updateTransitionIntervalsForEvent(int, const hkbStateMachine::TransitionInfoArray *, hkArray<unsigned char, hkContainerHeapAllocator> &);
+    void updateActiveTransitions(const hkbContext &);
+    void setSyncVariable(const hkbContext &, int);
+    hkbStateMachine * getNestedStateMachineTemplate(const hkbBehaviorGraph &, int);
+    bool isCurrentNestedStateId(const hkbStateMachine *, int);
+    const hkbGenerator * getCurrentActiveChild() const;
+    bool allowDelayedAbuttedTransition(const hkbBehaviorGraph &, float);
+    bool isTransitionInAbutmentRange(const hkbGeneratorSyncInfo &, hkbTransitionEffect *) const;
+    int getStartStateId(const hkbContext &);
+    int getRandomState(const int * const, int, const hkbBehaviorGraph &);
+    void finish();
+    static void insertActiveEvents(const hkbStateMachine::TransitionInfoArray *, hkPointerMap<int, bool, hkContainerHeapAllocator> &);
+    static void computeNestedStateMachine(hkbGenerator *, hkbStateMachine::NestedStateMachineData &);
+public:
+    virtual hkReferencedObject * createInternalState();
+    virtual void getInternalState(hkReferencedObject &) const;
+    virtual void setInternalState(const hkReferencedObject &);
+    static const hkInternalClassMember Members[0];
+    hkbEvent m_eventToSendWhenStateOrTransitionChanges;  // 0x88
+    hkRefPtr<hkbCustomIdSelector> m_startStateIdSelector;  // 0xa0
+    int m_startStateId;  // 0xa8
+    int m_returnToPreviousStateEventId;  // 0xac
+    int m_randomTransitionEventId;  // 0xb0
+    int m_transitionToNextHigherStateEventId;  // 0xb4
+    int m_transitionToNextLowerStateEventId;  // 0xb8
+    int m_syncVariableIndex;  // 0xbc
+    int m_currentStateId;  // 0xc0
+    hkBool m_wrapAroundStateId;  // 0xc4
+    signed char m_maxSimultaneousTransitions;  // 0xc5
+    hkEnum<hkbStateMachine::StartStateMode, signed char> m_startStateMode;  // 0xc6
+    hkEnum<hkbStateMachine::StateMachineSelfTransitionMode, signed char> m_selfTransitionMode;  // 0xc7
+    hkBool m_isActive;  // 0xc8
+private:
+    hkArray<hkbStateMachine::StateInfo *, hkContainerHeapAllocator> m_states;  // 0xd0
+    hkbStateMachine::TransitionInfoArray * m_wildcardTransitions;  // 0xe0
+    hkPointerMap<int, int, hkContainerHeapAllocator> * m_stateIdToIndexMap;  // 0xe8
+protected:
+    hkArray<hkbStateMachine::ActiveTransitionInfo, hkContainerHeapAllocator> m_activeTransitions;  // 0xf0
+    hkArray<unsigned char, hkContainerHeapAllocator> m_transitionFlags;  // 0x100
+    hkArray<unsigned char, hkContainerHeapAllocator> m_wildcardTransitionFlags;  // 0x110
+    hkArray<hkbStateMachine::DelayedTransitionInfo, hkContainerHeapAllocator> m_delayedTransitions;  // 0x120
+    float m_timeInState;  // 0x130
+    float m_lastLocalTime;  // 0x134
+    int m_previousStateId;  // 0x138
+    int m_nextStartStateIndexOverride;  // 0x13c
+    hkBool m_stateOrTransitionChanged;  // 0x140
+    hkBool m_echoNextUpdate;  // 0x141
+    hkBool m_hasEventlessWildcardTransitions;  // 0x142
+};

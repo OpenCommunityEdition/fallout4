@@ -1,0 +1,62 @@
+#pragma once
+#include "gamebryo/corelibs/nianimation/nianimationkey.h"
+#include "gamebryo/corelibs/nianimation/nikeybasedinterpolator.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+
+class NiCloningProcess;
+class NiColorA;
+class NiFloatData;
+class NiFloatInterpolator;
+class NiFloatKey;
+class NiInterpolator;
+class NiObject;
+class NiObjectNET;
+class NiPoint3;
+class NiQuatTransform;
+class NiQuaternion;
+class NiRTTI;
+class NiStream;
+
+class NiFloatInterpolator : public NiKeyBasedInterpolator {
+public:
+    virtual const NiRTTI * GetRTTI() const;
+    virtual NiObject * CreateClone(NiCloningProcess & kCloning);
+    void CopyMembers(NiFloatInterpolator * pkDest, NiCloningProcess & kCloning);
+    virtual void LoadBinary(NiStream & kStream);
+    virtual void LinkObject(NiStream & kStream);
+    virtual bool RegisterStreamables(NiStream & kStream);
+    virtual void SaveBinary(NiStream & kStream);
+    virtual bool IsEqual(NiObject * pkObject);
+    static NiObject * CreateObject();
+    NiFloatInterpolator(float pkFloatData);
+    NiFloatInterpolator(NiFloatData * pkFloatData);
+    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, NiQuatTransform & kValue);
+    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, NiColorA & kValue);
+    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, NiPoint3 & kValue);
+    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, NiQuaternion & kValue);
+    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, bool & kValue);
+    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, float & kValue);
+    virtual bool IsFloatValueSupported() const;
+    NiFloatData * GetFloatData() const;
+    void SetFloatData(NiFloatData * pkFloatData);
+    void SetPoseValue(float fPoseValue);
+    NiFloatKey * GetKeys(unsigned int & uiNumKeys, NiAnimationKey::KeyType & eType, unsigned char & ucSize) const;
+    void ReplaceKeys(NiFloatKey * pkKeys, unsigned int uiNumKeys, NiAnimationKey::KeyType eType);
+    void SetKeys(NiFloatKey * pkKeys, unsigned int uiNumKeys, NiAnimationKey::KeyType eType);
+    virtual unsigned short GetKeyChannelCount() const;
+    virtual unsigned int GetKeyCount(unsigned short usChannel) const;
+    virtual NiAnimationKey::KeyType GetKeyType(unsigned short usChannel) const;
+    virtual NiAnimationKey::KeyContent GetKeyContent(unsigned short usChannel) const;
+    virtual NiAnimationKey * GetKeyArray(unsigned short usChannel) const;
+    virtual unsigned char GetKeyStride(unsigned short usChannel) const;
+    virtual bool GetChannelPosed(unsigned short usChannel) const;
+    virtual void Collapse();
+    virtual void GuaranteeTimeRange(float fStartTime, float fEndTime);
+    virtual NiInterpolator * GetSequenceInterpolator(float aStartTime, float aEndTime);
+    float GetFloat();
+    static const NiRTTI ms_RTTI;
+protected:
+    float m_fFloatValue;  // 0x18
+    NiPointer<NiFloatData> m_spFloatData;  // 0x20
+    unsigned int m_uiLastIdx;  // 0x28
+};

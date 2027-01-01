@@ -1,0 +1,405 @@
+#pragma once
+#include "scaleform/gfx/gfx_asstring.h"
+#include "scaleform/gfx/gfx_characterdef.h"
+#include "scaleform/gfx/gfx_displayobject.h"
+#include "scaleform/gfx/gfx_interactiveobject.h"
+#include "scaleform/gfx/gfx_player.h"
+#include "scaleform/gfx/gfx_textfielddef.h"
+#include "scaleform/gfx/gfx_types.h"
+#include "scaleform/gfx/text/text_editorkit.h"
+#include "scaleform/kernel/sf_array.h"
+#include "scaleform/kernel/sf_autoptr.h"
+#include "scaleform/kernel/sf_memory.h"
+#include "scaleform/kernel/sf_range.h"
+#include "scaleform/kernel/sf_refcount.h"
+#include "scaleform/kernel/sf_string.h"
+#include "scaleform/kernel/sf_stringhash.h"
+#include "scaleform/render/render_color.h"
+#include "scaleform/render/text/text_docview.h"
+#include "scaleform/render/text/text_styledtext.h"
+
+namespace Scaleform { class Range; struct ArrayDefaultPolicy; template <class T, class U> class HashsetCachedNodeEntry; template <class T, int U, class V, class W, class X> class StringHashLH; template <class T, int U, class V> class Array; template <class T, int U, class V> class ArrayDH; template <class T> class RangeData; }
+namespace Scaleform { namespace GFx { class ASMovieRootBase; class ASStringManager; class AvmTextFieldBase; class EventId; class FontResource; class MovieDefImpl; class MovieImpl; class ResourceBinding; class ResourceId; class Sprite; class TextField; }}
+namespace Scaleform { namespace GFx { namespace Text { class EditorKit; class StyleManager; }}}
+namespace Scaleform { namespace Render { class FilterSet; class TreeNode; template <class T> class Matrix2x4; template <class T> class Point; template <class T> class Rect; }}
+namespace Scaleform { namespace Render { namespace ContextImpl { class Context; }}}
+namespace Scaleform { namespace Render { namespace Text { class EditorKitBase; class ParagraphFormat; class StyleManagerBase; class TextFormat; struct ImageDesc; struct TextFilter; }}}
+
+namespace Scaleform {
+
+namespace GFx {
+
+class TextField : public Scaleform::GFx::InteractiveObject {
+public:
+    enum LinkEvent {
+        Link_press,
+        Link_release,
+        Link_rollover,
+        Link_rollout,
+    };
+    struct ShadowParams : public Scaleform::NewOverrideBase<323> {
+        ShadowParams(Scaleform::GFx::ASStringManager *);
+        Scaleform::Render::Color ShadowColor;  // 0x0
+        Scaleform::GFx::ASString ShadowStyleStr;  // 0x8
+        Scaleform::ArrayLH<Scaleform::Render::Point<float>, 2, Scaleform::ArrayDefaultPolicy> ShadowOffsets;  // 0x10
+        Scaleform::ArrayLH<Scaleform::Render::Point<float>, 2, Scaleform::ArrayDefaultPolicy> TextOffsets;  // 0x28
+    };
+    class TextDocumentListener : public Scaleform::Render::Text::DocView::DocumentListener {
+        Scaleform::GFx::TextField * GetTextField() const;
+    public:
+        TextDocumentListener();
+        void TranslatorChanged();
+        void OnScroll(Scaleform::Render::Text::DocView &);
+        virtual void View_OnHScroll(Scaleform::Render::Text::DocView &, unsigned int);
+        virtual void View_OnVScroll(Scaleform::Render::Text::DocView &, unsigned int);
+        virtual void View_OnMaxScrollChanged(Scaleform::Render::Text::DocView &);
+        virtual bool View_OnLineFormat(Scaleform::Render::Text::DocView &, Scaleform::Render::Text::DocView::LineFormatDesc &);
+        virtual void View_OnChanged(Scaleform::Render::Text::DocView &);
+        virtual bool View_PrepareBidiText(Scaleform::Render::Text::DocView &, const wchar_t *, unsigned __int64, wchar_t *, unsigned int *, bool *);
+        virtual void Editor_OnChanged(Scaleform::Render::Text::EditorKitBase &);
+        virtual void Editor_OnCursorMoved(Scaleform::Render::Text::EditorKitBase &);
+        virtual void Editor_OnCursorBlink(Scaleform::Render::Text::EditorKitBase &, bool);
+        virtual bool Editor_OnInsertingText(Scaleform::Render::Text::EditorKitBase &, unsigned __int64, unsigned __int64, const wchar_t *);
+        virtual bool Editor_OnRemovingText(Scaleform::Render::Text::EditorKitBase &, unsigned __int64, unsigned __int64);
+        virtual Scaleform::String GetCharacterPath();
+    };
+    struct CSSHolderBase : public Scaleform::NewOverrideBase<323> {
+        struct UrlZone {
+            UrlZone();
+            bool operator==(const Scaleform::GFx::TextField::CSSHolderBase::UrlZone &) const;
+            bool operator!=(const Scaleform::GFx::TextField::CSSHolderBase::UrlZone &) const;
+            Scaleform::Ptr<Scaleform::Render::Text::StyledText> SavedFmt;  // 0x0
+            unsigned int HitCount;  // 0x8
+            unsigned int OverCount;  // 0xc
+        };
+        struct MouseStateType {
+            MouseStateType();
+            unsigned int UrlZoneIndex;  // 0x0
+            bool OverBit;  // 0x4
+            bool HitBit;  // 0x5
+        };
+        virtual ~CSSHolderBase();
+        virtual bool HasASStyleSheet() const = 0;
+        virtual const Scaleform::Render::Text::StyleManagerBase * GetTextStyleManager() const = 0;
+        Scaleform::RangeDataArray<Scaleform::GFx::TextField::CSSHolderBase::UrlZone, Scaleform::Array<Scaleform::RangeData<Scaleform::GFx::TextField::CSSHolderBase::UrlZone>, 2, Scaleform::ArrayDefaultPolicy> > UrlZones;  // 0x8
+        Scaleform::GFx::TextField::CSSHolderBase::MouseStateType MouseState[1];  // 0x20
+    };
+    void SetDirtyFlag();
+    void SetAutoSize(bool);
+    void ClearAutoSize();
+    bool IsAutoSize() const;
+    void SetHtml(bool);
+    void ClearHtml();
+    bool IsHtml() const;
+    void SetOriginalHtml(bool);
+    void ClearOriginalHtml();
+    bool IsOriginalHtml() const;
+    void SetPassword(bool);
+    void ClearPassword();
+    bool IsPassword() const;
+    void SetCondenseWhite(bool);
+    void ClearCondenseWhite();
+    bool IsCondenseWhite() const;
+    void SetHandCursor(bool);
+    void ClearHandCursor();
+    bool IsHandCursor() const;
+    void SetMouseWheelEnabled(bool);
+    void ClearMouseWheelEnabled();
+    bool IsMouseWheelEnabled() const;
+    void SetSelectable(bool);
+    void ClearSelectable();
+    bool IsSelectable() const;
+    void SetNoTranslate(bool);
+    void ClearNoTranslate();
+    bool IsNoTranslate() const;
+    bool IsReadOnly() const;
+    void SetUseRichClipboard(bool);
+    void ClearUseRichClipboard();
+    bool DoesUseRichClipboard() const;
+    void SetAlwaysShowSelection(bool);
+    void ClearAlwaysShowSelection();
+    bool DoesAlwaysShowSelection() const;
+    void SetNoAutoSelection(bool);
+    void ClearNoAutoSelection();
+    bool IsNoAutoSelection() const;
+    void SetIMEDisabledFlag(bool);
+    void ClearIMEDisabledFlag();
+    bool IsIMEDisabledFlag() const;
+    void SetForceOneTimeAdvance(bool);
+    void ClearForceOneTimeAdvance();
+    bool IsForceOneTimeAdvance() const;
+    void SetForceAdvance(bool);
+    void ClearForceAdvance();
+    bool IsForceAdvance() const;
+    void SetNeedUpdateLayoutFlag(bool);
+    void ClearNeedUpdateLayoutFlag();
+    bool IsNeedUpdateLayoutFlag() const;
+    Scaleform::Ptr<Scaleform::GFx::Text::EditorKit> CreateEditorKit();
+    Scaleform::GFx::AvmTextFieldBase * GetAvmTextField();
+    const Scaleform::GFx::AvmTextFieldBase * GetAvmTextField() const;
+    TextField(Scaleform::GFx::TextFieldDef *, Scaleform::GFx::MovieDefImpl *, Scaleform::GFx::ASMovieRootBase *, Scaleform::GFx::InteractiveObject *, Scaleform::GFx::ResourceId);
+    virtual ~TextField();
+    void SetCSSData(Scaleform::GFx::TextField::CSSHolderBase *);
+    Scaleform::GFx::TextField::CSSHolderBase * GetCSSData() const;
+    virtual void UpdateTransform3D();
+    virtual void AdvanceFrame(bool, float);
+    virtual Scaleform::Render::Rect<float> GetBounds(const Scaleform::Render::Matrix2x4<float> &) const;
+    virtual Scaleform::Render::Rect<float> GetRectBounds(const Scaleform::Render::Matrix2x4<float> &) const;
+    virtual Scaleform::GFx::CharacterDef * GetCharacterDef() const;
+    virtual unsigned int GetCursorType() const;
+    virtual Scaleform::GFx::CharacterDef::CharacterDefType GetType() const;
+    virtual double GetX() const;
+    virtual double GetY() const;
+    virtual Scaleform::Ptr<Scaleform::Render::TreeNode> CreateRenderNode(Scaleform::Render::ContextImpl::Context &) const;
+    virtual void OnEventLoad();
+    virtual void OnEventUnload();
+    virtual bool PointTestLocal(const Scaleform::Render::Point<float> &, unsigned char) const;
+    virtual void SetRotation(double);
+    virtual void SetStateChangeFlags(unsigned char);
+    virtual void SetHeight(double);
+    virtual void SetWidth(double);
+    virtual void SetX(double);
+    virtual void SetY(double);
+    virtual void SetXScale(double);
+    virtual void SetYScale(double);
+    virtual void SetFilters(const Scaleform::Render::FilterSet *);
+    virtual const Scaleform::Render::FilterSet * GetFilters() const;
+    virtual int CheckAdvanceStatus(bool);
+    virtual Scaleform::GFx::DisplayObjectBase::TopMostResult GetTopMostMouseEntity(const Scaleform::Render::Point<float> &, Scaleform::GFx::DisplayObjectBase::TopMostDescr *);
+    virtual bool IsFocusEnabled(Scaleform::GFx::FocusMovedType) const;
+    virtual bool IsFocusRectEnabled() const;
+    virtual bool IsTabable() const;
+    virtual bool OnMouseEvent(const Scaleform::GFx::EventId &);
+    virtual bool OnKeyEvent(const Scaleform::GFx::EventId &, int *);
+    virtual bool OnCharEvent(unsigned long, unsigned int);
+    virtual bool IsFocusAllowed(Scaleform::GFx::MovieImpl *, unsigned int);
+    virtual bool IsFocusAllowed(Scaleform::GFx::MovieImpl *, unsigned int) const;
+    virtual void OnFocus(Scaleform::GFx::InteractiveObject::FocusEventType, Scaleform::GFx::InteractiveObject *, unsigned int, Scaleform::GFx::FocusMovedType);
+    virtual bool OnLosingKeyboardFocus(Scaleform::GFx::InteractiveObject *, unsigned int, Scaleform::GFx::FocusMovedType);
+    virtual bool OnMouseWheelEvent(int);
+    virtual void PropagateMouseEvent(const Scaleform::GFx::EventId &);
+    void AddIdImageDescAssoc(const char *, Scaleform::Render::Text::ImageDesc *);
+    void AppendText(const char *, unsigned __int64);
+    void AppendText(const wchar_t *, unsigned __int64);
+    void AppendHtml(const char *, unsigned __int64, bool, Scaleform::ArrayDH<Scaleform::Render::Text::StyledText::HTMLImageTagInfo, 2, Scaleform::ArrayDefaultPolicy> *);
+    void AppendHtml(const wchar_t *, unsigned __int64, bool, Scaleform::ArrayDH<Scaleform::Render::Text::StyledText::HTMLImageTagInfo, 2, Scaleform::ArrayDefaultPolicy> *);
+    bool ChangeUrlFormat(Scaleform::GFx::TextField::LinkEvent, unsigned int, const Scaleform::Range *);
+    void ClearAAForReadability();
+    void ClearAutoFit();
+    void ClearAutoSizeX();
+    void ClearAutoSizeY();
+    void ClearIdImageDescAssoc();
+    void ClearImageSubstitutor();
+    void ClearMultiline();
+    void ClearPasswordMode();
+    void ClearUseDeviceFont();
+    void ClearWordWrap();
+    void ClearUrlZones();
+    void CollectUrlZones();
+    Scaleform::Render::Text::DocView::ImageSubstitutor * CreateImageSubstitutor();
+    bool DoesUseDeviceFont() const;
+    void EnableSoftShadow();
+    void EnableBidirectionalText(bool);
+    void ForceCompleteReformat();
+    void ForceReformat();
+    Scaleform::Render::Text::DocView::ViewAlignment GetAlignment() const;
+    Scaleform::Render::Rect<float> GetCursorBounds(unsigned __int64, float *, float *);
+    __int64 GetCaretIndex() const;
+    Scaleform::Render::Color GetBackgroundColor() const;
+    unsigned long GetBackgroundColor24() const;
+    unsigned long GetBackgroundColor32() const;
+    float GetBlurX() const;
+    float GetBlurY() const;
+    float GetBlurStrength() const;
+    float GetOutline() const;
+    Scaleform::Render::Color GetBorderColor() const;
+    unsigned long GetBorderColor24() const;
+    unsigned long GetBorderColor32() const;
+    unsigned int GetBottomVScroll() const;
+    unsigned __int64 GetBeginIndex() const;
+    bool GetCharBoundaries(Scaleform::Render::Rect<float> *, unsigned __int64);
+    unsigned __int64 GetCharIndexAtPoint(float, float);
+    __int64 GetCursorPos() const;
+    const Scaleform::Render::Text::TextFormat * GetDefaultTextFormat() const;
+    const Scaleform::Render::Text::ParagraphFormat * GetDefaultParagraphFormat() const;
+    Scaleform::GFx::Text::EditorKit * GetEditorKit() const;
+    unsigned __int64 GetEndIndex() const;
+    bool GetExactCharBoundaries(Scaleform::Render::Rect<float> *, unsigned __int64);
+    bool GetFauxBold() const;
+    bool GetFauxItalic() const;
+    unsigned __int64 GetFirstCharInParagraph(unsigned __int64);
+    unsigned int GetFocusedControllerIdx() const;
+    float GetFontScaleFactor() const;
+    Scaleform::StringHashLH<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, 2, Scaleform::String::NoCaseHashFunctor, Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, Scaleform::String::NoCaseHashFunctor>, Scaleform::HashsetCachedNodeEntry<Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, Scaleform::String::NoCaseHashFunctor>::NodeHashF> > * GetImageDescAssoc() const;
+    double GetHScrollOffset() const;
+    double GetMaxHScroll() const;
+    unsigned int GetLineIndexAtPoint(float, float);
+    unsigned int GetLineIndexOfChar(unsigned __int64);
+    unsigned __int64 GetLineLength(unsigned int, bool *);
+    bool GetLineMetrics(unsigned int, Scaleform::Render::Text::DocView::LineMetrics *);
+    unsigned __int64 GetLineOffset(unsigned int);
+    const wchar_t * GetLineText(unsigned int, unsigned __int64 *);
+    unsigned int GetLinesCount() const;
+    unsigned int GetMaxLength() const;
+    unsigned int GetMaxVScroll() const;
+    const Scaleform::StringLH & GetOriginalTextValue() const;
+    Scaleform::GFx::ASString GetText(bool) const;
+    Scaleform::GFx::ASString GetHtml() const;
+    Scaleform::Render::Text::DocView::ViewTextAutoSize GetTextAutoSize() const;
+    unsigned __int64 GetTextLength() const;
+    Scaleform::GFx::TextFieldDef * GetTextFieldDef() const;
+    void GetInitialFormats(Scaleform::Render::Text::TextFormat *, Scaleform::Render::Text::ParagraphFormat *);
+    __int64 GetParagraphLength(unsigned __int64);
+    void GetPosition(Scaleform::GFx::Value::DisplayInfo *);
+    unsigned long GetSelectedBackgroundColor() const;
+    unsigned long GetSelectedTextColor() const;
+    float GetShadowAlpha() const;
+    float GetShadowAngle() const;
+    float GetShadowBlurX() const;
+    float GetShadowBlurY() const;
+    Scaleform::Render::Color GetShadowColor() const;
+    unsigned long GetShadowColor32() const;
+    float GetShadowDistance() const;
+    unsigned int GetShadowQuality() const;
+    float GetShadowStrength() const;
+    Scaleform::GFx::ASString GetShadowStyle() const;
+    const Scaleform::GFx::Text::StyleManager * GetStyleSheet() const;
+    bool GetTextAndParagraphFormat(const Scaleform::Render::Text::TextFormat **, const Scaleform::Render::Text::ParagraphFormat **, unsigned __int64);
+    void GetTextAndParagraphFormat(Scaleform::Render::Text::TextFormat *, Scaleform::Render::Text::ParagraphFormat *, unsigned __int64, unsigned __int64);
+    Scaleform::Render::Color GetTextColor() const;
+    unsigned long GetTextColor32() const;
+    double GetTextWidth() const;
+    double GetTextHeight() const;
+    Scaleform::Render::Text::DocView::ViewVAlignment GetVAlignment() const;
+    unsigned int GetVScrollOffset() const;
+    bool HasBackground() const;
+    bool HasBorder() const;
+    bool HasEditorKit() const;
+    bool HasMaxLength() const;
+    bool HasStyleSheet() const;
+    bool IsAAForReadability() const;
+    bool IsAutoFit() const;
+    bool IsAutoSizeX() const;
+    bool IsAutoSizeY() const;
+    bool IsBidirectionalTextEnabled() const;
+    bool IsMultiline() const;
+    bool IsOverwriteMode() const;
+    bool IsShadowHiddenObject() const;
+    bool IsShadowKnockOut() const;
+    bool IsUrlUnderMouseCursor(unsigned int, Scaleform::Render::Point<float> *, Scaleform::Range *);
+    bool IsUrlTheSame(unsigned int, const Scaleform::Range &);
+    bool IsWordWrap() const;
+    bool MayHaveUrl() const;
+    void NotifyChanged();
+    bool SetRestrict(const Scaleform::GFx::ASString &);
+    const Scaleform::String * GetRestrict() const;
+    void ClearRestrict();
+    void ProcessImageTags(Scaleform::ArrayDH<Scaleform::Render::Text::StyledText::HTMLImageTagInfo, 2, Scaleform::ArrayDefaultPolicy> &);
+    void RemoveIdImageDescAssoc(const char *);
+    void ReplaceTextA(const wchar_t *, unsigned __int64, unsigned __int64, unsigned __int64);
+    void ResetBlink(bool, bool);
+    void SetAAForReadability();
+    void SetAlignment(Scaleform::Render::Text::DocView::ViewAlignment);
+    void SetAutoFit();
+    void SetAutoSizeX();
+    void SetAutoSizeY();
+    void SetBackground(bool);
+    void SetBackgroundColor(const Scaleform::Render::Color &);
+    void SetBackgroundColor(unsigned long);
+    void SetBlurStrength(float);
+    void SetBlurX(float);
+    void SetBlurY(float);
+    void SetBorder(bool);
+    void SetBorderColor(const Scaleform::Render::Color &);
+    void SetBorderColor(unsigned long);
+    void SetDefaultParagraphFormat(const Scaleform::Render::Text::ParagraphFormat &);
+    void SetDefaultTextFormat(const Scaleform::Render::Text::TextFormat &);
+    void SetFauxBold(bool);
+    void SetFauxItalic(bool);
+    void SetTextFilters(const Scaleform::Render::Text::TextFilter &);
+    void SetFontScaleFactor(float);
+    void SetHScrollOffset(double);
+    void SetInitialFormatsAsDefault();
+    void SetMaxLength(unsigned __int64);
+    void SetMultiline();
+    void SetNeedUpdateGeomData();
+    void SetOverwriteMode(bool);
+    void SetParagraphFormat(const Scaleform::Render::Text::ParagraphFormat &, unsigned __int64, unsigned __int64);
+    void SetPasswordMode();
+    void SetSelection(__int64, __int64);
+    void SetShadowAlpha(float);
+    void SetShadowAngle(float);
+    void SetShadowBlurX(float);
+    void SetShadowBlurY(float);
+    void SetShadowColor(const Scaleform::Render::Color &);
+    void SetShadowColor(unsigned long);
+    void SetShadowDistance(float);
+    void SetShadowHideObject(bool);
+    void SetShadowKnockOut(bool);
+    void SetShadowQuality(unsigned int);
+    void SetShadowStrength(float);
+    void SetOutline(float) const;
+    bool SetShadowStyle(const char *);
+    void SetText(const wchar_t *, bool);
+    void SetText(const char *, bool);
+    void SetTextAutoSize(Scaleform::Render::Text::DocView::ViewTextAutoSize);
+    void SetTextColor(const Scaleform::Render::Color &);
+    void SetTextColor(unsigned long);
+    void SetTextFormat(const Scaleform::Render::Text::TextFormat &, unsigned __int64, unsigned __int64);
+    bool SetTextValue(const char *, bool, bool);
+    void SetUseDeviceFont();
+    void SetVAlignment(Scaleform::Render::Text::DocView::ViewVAlignment);
+    void SetVScrollOffset(unsigned int);
+    void SetWideCursor(bool);
+    void SetWordWrap();
+    Scaleform::Render::Point<float> TransformToTextRectSpace(const Scaleform::GFx::Value::DisplayInfo &) const;
+    Scaleform::GFx::DisplayObjectBase::GeomDataType & UpdateAndGetGeomData(Scaleform::GFx::DisplayObjectBase::GeomDataType *, bool);
+    void UpdateUrlStyles();
+    void ClearCompositionString();
+    void CommitCompositionString(const wchar_t *, unsigned __int64);
+    const wchar_t * GetCompositionString();
+    void CreateCompositionString();
+    Scaleform::GFx::FontResource * GetFontResource();
+    void SetCandidateListFont(Scaleform::GFx::Sprite *);
+    void HighlightCompositionStringText(unsigned __int64, unsigned __int64, Scaleform::GFx::Text::IMEStyle::Category);
+    bool IsIMEEnabled() const;
+    void ReleaseCompositionString();
+    void SetCompositionStringText(const wchar_t *, unsigned __int64);
+    void SetCompositionStringPosition(unsigned __int64);
+    unsigned __int64 GetCompositionStringPosition() const;
+    unsigned __int64 GetCompositionStringLength() const;
+    void SetCursorInCompositionString(unsigned __int64);
+protected:
+    Scaleform::Ptr<Scaleform::GFx::TextFieldDef> pDef;  // 0xd8
+    Scaleform::Ptr<Scaleform::Render::Text::DocView> pDocument;  // 0xe0
+    Scaleform::GFx::ResourceBinding * pBinding;  // 0xe8
+    Scaleform::Ptr<Scaleform::Render::FilterSet> pFilters;  // 0xf0
+    Scaleform::GFx::TextFieldDef::alignment Alignment;  // 0xf8
+    unsigned long Flags;  // 0xfc
+    Scaleform::StringLH OriginalTextValue;  // 0x100
+private:
+    Scaleform::AutoPtr<Scaleform::GFx::TextField::CSSHolderBase> pCSSData;  // 0x108
+    Scaleform::GFx::TextField::ShadowParams * pShadow;  // 0x118
+    Scaleform::StringHashLH<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, 2, Scaleform::String::NoCaseHashFunctor, Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, Scaleform::String::NoCaseHashFunctor>, Scaleform::HashsetCachedNodeEntry<Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, Scaleform::String::NoCaseHashFunctor>::NodeHashF> > * pImageDescAssoc;  // 0x120
+    unsigned int FocusedControllerIdx;  // 0x128
+    Scaleform::GFx::TextField::TextDocumentListener TextDocListener;  // 0x130
+};
+
+class AvmTextFieldBase : public Scaleform::GFx::AvmInteractiveObjBase {
+public:
+    virtual const Scaleform::GFx::Text::StyleManager * GetStyleSheet() const = 0;
+    virtual bool HasStyleSheet() const = 0;
+    virtual void NotifyChanged() = 0;
+    virtual void OnLinkEventEx(Scaleform::GFx::TextField::LinkEvent, unsigned int, unsigned int);
+    virtual bool OnMouseEvent(const Scaleform::GFx::EventId &) = 0;
+    virtual bool OnCharEvent(wchar_t, unsigned int) = 0;
+    virtual void OnScroll() = 0;
+    virtual bool OnEditorInsertingText(unsigned __int64, unsigned __int64, const wchar_t *, unsigned int) = 0;
+    virtual bool OnEditorRemovingText(unsigned __int64, unsigned __int64, unsigned int) = 0;
+    virtual bool UpdateTextFromVariable() = 0;
+    virtual void UpdateVariable() = 0;
+};
+
+}  // namespace GFx
+
+}  // namespace Scaleform

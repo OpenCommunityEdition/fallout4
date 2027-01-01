@@ -1,0 +1,122 @@
+#pragma once
+#include "bsmain/bspointerhandle.h"
+#include "shared/ai/tesconditiondef.h"
+#include "shared/tesforms/gameplay/tesscriptshared.h"
+
+class BGSKeyword;
+class BGSRefAlias;
+class TESConditionItem;
+class TESFile;
+class TESForm;
+class TESGlobal;
+class TESObjectREFR;
+struct CONDITION_ITEM_DATA;
+struct ConditionCheckParams;
+struct ConditionItemObjectDesc;
+struct FUNCTION_DATA;
+template <class T, class U> class BSPointerHandle;
+template <int T, int U> class BSUntypedPointerHandle;
+
+enum CONDITIONITEMOBJECT {
+    CIO_SELF,
+    CIO_TARGET,
+    CIO_REF,
+    CIO_COMBATTARGET,
+    CIO_LINKEDREF,
+    CIO_QUESTALIAS,
+    CIO_PACKDATA,
+    CIO_EVENTDATA,
+    CIO_COMMANDTARGET,
+    CIO_EVENT_CAMERA_REF,
+    CIO_MY_KILLER,
+    CIO_COUNT,
+};
+
+struct ConditionItemObjectDesc {
+    const char * cNameA;  // 0x0
+    char cAbbrev;  // 0x8
+};
+
+struct FUNCTION_DATA {
+    FUNCTION_DATA(const FUNCTION_DATA &);
+    FUNCTION_DATA();
+    FUNCTION_DATA & operator=(const FUNCTION_DATA &);
+    ~FUNCTION_DATA();
+    static const unsigned int uiFunctionDataParamsC;
+    unsigned short iFunction;  // 0x0
+    void * pParam[2];  // 0x8
+};
+
+struct CONDITION_ITEM_DATA {
+    CONDITION_ITEM_DATA();
+    void Copy(const CONDITION_ITEM_DATA & arCopyFrom);
+    bool Compare(const CONDITION_ITEM_DATA & arCompare) const;
+    CONDITIONITEMOBJECT QObject() const;
+    void SetObject(CONDITIONITEMOBJECT aeObj);
+    char QFlags() const;
+    void SetFlags(char aiNewFlags);
+    BGSKeyword * GetLinkedKeyword() const;
+    union {
+        TESGlobal * pGlobal;  // 0x0
+        float fValue;  // 0x0
+    };
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRunOnRef;  // 0x8
+    unsigned int uiDataID;  // 0xc
+    FUNCTION_DATA FunctionData;  // 0x10
+    char iFlags;  // 0x28
+protected:
+    unsigned char eObject;  // 0x29
+};
+
+class TESConditionItem {
+public:
+    TESConditionItem();
+    ~TESConditionItem();
+    TESConditionItem * QNext();
+    const TESConditionItem * const QNext() const;
+    TESConditionItem ** QNextAddr();
+    void SetNext(TESConditionItem * apNext);
+    void Save();
+    void Load(TESFile * apFile);
+    void InitItem(TESForm * apOwner);
+    void Copy(const TESConditionItem * apCopy, TESForm * apOwner);
+    bool Compare(const TESConditionItem * apCompare) const;
+    bool GetOr() const;
+    void SetOr(bool abOr);
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetRunOnRef() const;
+    void SetRunOnRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >);
+    unsigned int GetRunOnAlias() const;
+    CONDITIONITEMOBJECT GetObjectA() const;
+    void SetObject(CONDITIONITEMOBJECT aeCheck);
+    SCRIPT_OUTPUT GetConditionFunction() const;
+    void SetConditionFunction(SCRIPT_OUTPUT aiFunc);
+    const FUNCTION_DATA & GetConditionFunctionData() const;
+    void SetDefaultDataForFunction(SCRIPT_OUTPUT aiFunc, TESForm * apCondOwner);
+    bool HasAliasParams() const;
+    void SetHasAliasParams(bool abVal);
+    bool HasPackDataParams() const;
+    void SetHasPackDataParams(bool abVal);
+    bool GetSwapsSubjectAndTarget() const;
+    void SetSwapsSubjectAndTarget(bool);
+    CONDITION_PARAM_TYPE GetConditionParamType() const;
+    bool GetValueIsGlobal() const;
+    void SetValueIsGlobal(bool abIsGlobal);
+    float GetComparisonValue() const;
+    TESGlobal * GetComparisonValueGlobal() const;
+    void SetComparisonValueFloat(float afValue);
+    void SetComparisonValueGlobal(TESGlobal * apGlobal);
+    ENUM_COMPARISON_CONDITION GetComparisonCondition() const;
+    void SetComparisonCondition(ENUM_COMPARISON_CONDITION aiCond);
+    bool IsTrue(float aParamData) const;
+    bool IsTrue(ConditionCheckParams & aParamData) const;
+    bool IsTrue(TESObjectREFR * apActionRef, TESObjectREFR * apTargetRef) const;
+    bool IsTrue(TESObjectREFR *, TESObjectREFR *, BGSRefAlias *) const;
+    FUNCTION_DATA * GetConditionFunctionDataWritable();
+protected:
+    const CONDITION_ITEM_DATA * GetData() const;
+public:
+    static ConditionItemObjectDesc ObjectDescA[11];
+private:
+    TESConditionItem * pNext;  // 0x0
+    CONDITION_ITEM_DATA Data;  // 0x8
+};

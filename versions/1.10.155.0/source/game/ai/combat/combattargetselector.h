@@ -1,0 +1,117 @@
+#pragma once
+#include "bsmain/bspointerhandle.h"
+#include "game/ai/aitimer.h"
+#include "game/ai/combat/combatdefs.h"
+#include "game/ai/combat/combatobject.h"
+
+class Actor;
+class BGSLoadGameBuffer;
+class BGSSaveGameBuffer;
+class CombatController;
+class CombatTarget;
+class CombatTargetSelectorData;
+class CombatUnreachableTargetAddedEvent;
+template <class T, class U> class BSPointerHandle;
+template <int T, int U> class BSUntypedPointerHandle;
+
+class CombatTargetSelector : public CombatObject {
+public:
+    enum PRIORITY {
+        NONE,
+        LOW,
+        MEDIUM,
+        HIGH,
+        PRIORITY_COUNT,
+    };
+    enum FLAGS {
+        ACTIVE = 1,
+        DISABLED,
+    };
+    virtual void Update();
+    virtual BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > SelectTarget() = 0;
+    virtual void ClearCombatController();
+    virtual void FinishLoadGame(BGSLoadGameBuffer *);
+    bool QFlag(int aFlags) const;
+    bool QFlags(int) const;
+    void SetFlag(int aFlags, bool abValue);
+    CombatTargetSelector(CombatController * apCombatController, CombatTargetSelector::PRIORITY aePriority);
+    CombatTargetSelector();
+    virtual ~CombatTargetSelector();
+    void Start();
+    unsigned int QPriority() const;
+    bool QActive() const;
+    void Enable();
+    void Disable();
+    bool QEnabled() const;
+    void SetCombatController(CombatController * apCombatController);
+    static bool IsValidTarget(Actor * apAttacker, Actor * apTarget);
+    virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
+    virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
+    virtual unsigned int GetObjectType() const;
+    static unsigned int GetClassType();
+protected:
+    CombatController * pCombatController;  // 0x10
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hTarget;  // 0x18
+    CombatTargetSelector::PRIORITY ePriority;  // 0x1c
+    CombatFlagsT<int> Flags;  // 0x20
+};
+
+class CombatTargetSelectorStandard : public CombatTargetSelector {
+protected:
+    virtual float CalculateTargetScore(Actor * apAttacker, const CombatTarget * apCombatTarget, const CombatTargetSelectorData & arData) const;
+public:
+    CombatTargetSelectorStandard(CombatController * apCombatController, CombatTargetSelector::PRIORITY aePriority);
+    CombatTargetSelectorStandard();
+    virtual ~CombatTargetSelectorStandard();
+    virtual BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > SelectTarget();
+    virtual void ClearCombatController();
+    virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
+    virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
+    virtual void FinishLoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
+    virtual unsigned int GetObjectType() const;
+    static unsigned int GetClassType();
+protected:
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > FindBestTarget() const;
+    bool CheckAcquiringTargetDetection(Actor & arAttacker) const;
+    void ProcessEvent(const CombatUnreachableTargetAddedEvent & arEvent);
+    AITimer UpdateTimer;  // 0x28
+};
+
+class CombatTargetSelectorPreferred : public CombatTargetSelectorStandard {
+public:
+    CombatTargetSelectorPreferred(CombatController * apCombatController, Actor * apPreferredTarget, CombatTargetSelector::PRIORITY aePriority);
+    CombatTargetSelectorPreferred();
+    virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
+    virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
+    virtual unsigned int GetObjectType() const;
+    static unsigned int GetClassType();
+protected:
+    virtual float CalculateTargetScore(Actor * apAttacker, const CombatTarget * apCombatTarget, const CombatTargetSelectorData & arData) const;
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hPreferredTarget;  // 0x30
+};
+
+class CombatTargetSelectorFixed : public CombatTargetSelector {
+public:
+    CombatTargetSelectorFixed(CombatController * apCombatController, Actor * apTarget, CombatTargetSelector::PRIORITY aePriority);
+    CombatTargetSelectorFixed();
+    virtual void Update();
+    virtual BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > SelectTarget();
+    virtual unsigned int GetObjectType() const;
+    static unsigned int GetClassType();
+};
+
+class CombatTargetSelectorRandom : public CombatTargetSelector {
+public:
+    CombatTargetSelectorRandom(CombatController * apCombatController, CombatTargetSelector::PRIORITY aePriority, float aChance, float aInterval);
+    CombatTargetSelectorRandom();
+    virtual BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > SelectTarget();
+    virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
+    virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
+    virtual unsigned int GetObjectType() const;
+    static unsigned int GetClassType();
+private:
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > PickRandomTarget() const;
+    AITimer UpdateTimer;  // 0x28
+    float Chance;  // 0x30
+    float Interval;  // 0x34
+};

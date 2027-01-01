@@ -1,0 +1,14 @@
+#pragma once
+
+namespace WildCard {
+
+enum FLAGS {
+    CASEON = 1,
+    PATHON,
+    EXTON = 4,
+    SKIPLEADSPACE = 8,
+    INCLUDEESCAPES = 16,
+    ALL = 6,
+};
+
+}  // namespace WildCard

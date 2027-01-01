@@ -1,0 +1,35 @@
+#pragma once
+#include "bsshader/imagespaceeffect.h"
+#include "bsshader/imagespacetexture.h"
+
+class BSTriShape;
+class ImageSpaceEffectParam;
+class ImageSpaceManager;
+class NiPoint3;
+
+class ImageSpaceEffectRefraction : public ImageSpaceEffect {
+public:
+    enum EffectListEnum {
+        EFFECT_REFRACTION,
+        EFFECT_COUNT,
+    };
+    enum TextureListEnum {
+        TEXTURE_DEST,
+        TEXTURE_SRC,
+        TEXTURE_NORMALS,
+        TEXTURE_COUNT,
+    };
+    ImageSpaceEffectRefraction();
+    virtual ~ImageSpaceEffectRefraction();
+    virtual void Setup(ImageSpaceManager *, ImageSpaceEffectParam *);
+    static void SetActive();
+    virtual bool IsActive() const;
+    virtual void Render(BSTriShape * apGeometry, ImageSpaceEffectParam * apParam);
+    virtual bool UpdateParams(ImageSpaceEffectParam *);
+    static NiPoint3 kRenderNormalScreenSpaceBoundMin;
+    static NiPoint3 kRenderNormalScreenSpaceBoundMax;
+    static bool bClearedNormalsTexture;
+protected:
+    static bool bActive;
+    ImageSpaceTexture spRefractionNormalBuffer;  // 0xb0
+};

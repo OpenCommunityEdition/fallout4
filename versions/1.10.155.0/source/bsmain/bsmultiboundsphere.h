@@ -1,0 +1,45 @@
+#pragma once
+#include "bsmain/bsmultiboundshape.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
+
+class BSMultiBound;
+class BSMultiBoundSphere;
+class NiBound;
+class NiCloningProcess;
+class NiFrustumPlanes;
+class NiObject;
+class NiRTTI;
+class NiStream;
+class NiTransform;
+
+class BSMultiBoundSphere : public BSMultiBoundShape {
+public:
+    virtual const NiRTTI * GetRTTI() const;
+    virtual NiObject * CreateClone(NiCloningProcess & arCloneData);
+    void CopyMembers(BSMultiBoundSphere * pDest, NiCloningProcess & arCloneData);
+    virtual void LoadBinary(NiStream & arStream);
+    virtual void LinkObject(NiStream & arStream);
+    virtual bool RegisterStreamables(NiStream & arStream);
+    virtual void SaveBinary(NiStream & arStream);
+    virtual bool IsEqual(NiObject * apObject);
+    static NiObject * CreateObject();
+    BSMultiBoundSphere(const NiPoint3 & arCenter, float afRadius);
+    BSMultiBoundSphere();
+    virtual BSMultiBoundShape::BSMBShapeType QType() const;
+    const NiPoint3 & QCenter() const;
+    const float QRadius() const;
+    virtual void SetCenter(const NiPoint3 & arCenter);
+    void SetRadius(float afRadius);
+    virtual BSMultiBoundShape::BSMBIntersectResult CheckBound(const BSMultiBound & aTargetBound) const;
+    virtual BSMultiBoundShape::BSMBIntersectResult CheckBound(const NiBound & aTargetBound) const;
+    virtual bool WithinFrustum(const NiFrustumPlanes & aPlanes) const;
+    virtual bool CompletelyWithinFrustum(const NiFrustumPlanes & aPlanes) const;
+    virtual void GetNiBound(NiBound & aBound) const;
+    virtual float QMultiBoundRadius() const;
+    virtual bool GetPointWithin(const NiPoint3 & aPoint) const;
+    virtual bool MoveToWorld(const NiTransform & akWorld);
+    static const NiRTTI ms_RTTI;
+protected:
+    NiPoint3 Center;  // 0x18
+    float Radius;  // 0x24
+};

@@ -1,0 +1,224 @@
+#pragma once
+#include "bsmain/bspointerhandle.h"
+#include "bssystem/bsfixedstring.h"
+#include "bssystem/bstsmartpointer.h"
+#include "game/ai/combat/combatevent.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+
+class Actor;
+class BSPathingSolution;
+class CombatActorHitEvent;
+class CombatActorKilledEvent;
+class CombatAnimationEvent;
+class CombatAreaChangedEvent;
+class CombatGroup;
+class CombatGroupMergedEvent;
+class CombatHoldPositionAreaInvalidatedEvent;
+class CombatMeleeAttackEvent;
+class CombatMotionStateChangeEvent;
+class CombatMovementEvent;
+class CombatMovementRequest;
+class CombatMovementRequestEvent;
+class CombatNewThreatEvent;
+class CombatNonSupportContactEvent;
+class CombatPath;
+class CombatPathStartedEvent;
+class CombatPathStateChangeEvent;
+class CombatPathTeleportEvent;
+class CombatProjectileFiredEvent;
+class CombatUnreachableTargetAddedEvent;
+class Projectile;
+class TESObjectREFR;
+template <class T> struct BSTSmartPointerIntrusiveRefCount;
+template <int T, int U> class BSUntypedPointerHandle;
+
+class CombatNewThreatEvent : public CombatEventT<CombatNewThreatEvent> {
+};
+
+class CombatActorHitEvent : public CombatEventT<CombatActorHitEvent> {
+public:
+    CombatActorHitEvent(Actor * apAttacker, Actor * apTarget);
+    Actor * QAttacker() const;
+    Actor * QTarget() const;
+protected:
+    Actor * pAttacker;  // 0x0
+    Actor * pTarget;  // 0x8
+};
+
+class CombatNonSupportContactEvent : public CombatEventT<CombatNonSupportContactEvent> {
+public:
+    CombatNonSupportContactEvent(const NiPoint3 & arPoint, NiPointer<TESObjectREFR> aspObstacle);
+    const NiPoint3 & QContactPoint() const;
+    const NiPointer<TESObjectREFR> & QObstacle() const;
+protected:
+    NiPoint3 ContactPoint;  // 0x0
+    NiPointer<TESObjectREFR> spObstacle;  // 0x10
+};
+
+class CombatMeleeAttackEvent : public CombatEventT<CombatMeleeAttackEvent> {
+public:
+    CombatMeleeAttackEvent(Actor * apAttacker, Actor * apTarget);
+    Actor * QAttacker() const;
+    Actor * QTarget() const;
+protected:
+    Actor * pAttacker;  // 0x0
+    Actor * pTarget;  // 0x8
+};
+
+class CombatProjectileFiredEvent : public CombatEventT<CombatProjectileFiredEvent> {
+public:
+    CombatProjectileFiredEvent(Actor * apAttacker, Projectile * apProjectile);
+    Actor * QAttacker() const;
+    Projectile * QProjectile() const;
+protected:
+    Actor * pAttacker;  // 0x0
+    Projectile * pProjectile;  // 0x8
+};
+
+class CombatPathStateChangeEvent : public CombatEventT<CombatPathStateChangeEvent> {
+public:
+    CombatPathStateChangeEvent(Actor * apAttacker, CombatPath * apPath, unsigned int auiOldState, unsigned int auiNewState);
+    Actor * QAttacker() const;
+    CombatPath * QPath() const;
+    unsigned int QOldState() const;
+    unsigned int QNewState() const;
+protected:
+    Actor * pAttacker;  // 0x0
+    CombatPath * pPath;  // 0x8
+    unsigned int uiOldState;  // 0x10
+    unsigned int uiNewState;  // 0x14
+};
+
+class CombatUnreachableTargetAddedEvent : public CombatEventT<CombatUnreachableTargetAddedEvent> {
+public:
+    CombatUnreachableTargetAddedEvent(Actor * apAttacker, Actor * apUnreachableTarget);
+    Actor * QAttacker() const;
+    Actor * QUnreachableTarget() const;
+protected:
+    Actor * pAttacker;  // 0x0
+    Actor * pUnreachableTarget;  // 0x8
+};
+
+class CombatPathStartedEvent : public CombatEventT<CombatPathStartedEvent> {
+public:
+    CombatPathStartedEvent(Actor * apActor, const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & arspPath);
+    Actor * QActor() const;
+    const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & QPath() const;
+protected:
+    Actor * pActor;  // 0x0
+    BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> spPath;  // 0x8
+};
+
+class CombatPathTeleportEvent : public CombatEventT<CombatPathTeleportEvent> {
+public:
+    CombatPathTeleportEvent(Actor * apActor);
+    Actor * QActor() const;
+    static unsigned int GetClassType();
+protected:
+    Actor * pActor;  // 0x0
+};
+
+class CombatMovementEvent : public CombatEventT<CombatMovementEvent> {
+public:
+    CombatMovementEvent(Actor * apActor, const NiPoint3 & arLocation);
+    Actor * QActor() const;
+    const NiPoint3 & QLocation() const;
+protected:
+    Actor * pActor;  // 0x0
+    NiPoint3 Location;  // 0x8
+};
+
+class CombatMotionStateChangeEvent : public CombatEventT<CombatMotionStateChangeEvent> {
+public:
+    enum MOTION_STATE {
+        MOTION_DRIVEN,
+        ANIMATION_DRIVEN,
+        ALLOW_ROTATION,
+    };
+protected:
+    CombatMotionStateChangeEvent(const CombatMotionStateChangeEvent &);
+public:
+    CombatMotionStateChangeEvent(Actor & arActor, CombatMotionStateChangeEvent::MOTION_STATE aePreviousState, CombatMotionStateChangeEvent::MOTION_STATE aeNewState);
+    Actor & QActor() const;
+    CombatMotionStateChangeEvent::MOTION_STATE QPreviousState() const;
+    CombatMotionStateChangeEvent::MOTION_STATE QNewState() const;
+protected:
+    CombatMotionStateChangeEvent & operator=(const CombatMotionStateChangeEvent &);
+    Actor & rActor;  // 0x0
+    CombatMotionStateChangeEvent::MOTION_STATE ePreviousState;  // 0x8
+    CombatMotionStateChangeEvent::MOTION_STATE eNewState;  // 0xc
+};
+
+class CombatAnimationEvent : public CombatEventT<CombatAnimationEvent> {
+public:
+    CombatAnimationEvent(Actor & arActor, const BSFixedString & arEvent, const BSFixedString & arPayload);
+    Actor & QActor() const;
+    const BSFixedString & QEvent() const;
+    const BSFixedString & QPayload() const;
+protected:
+    void operator=(const CombatAnimationEvent &);
+    Actor & rActor;  // 0x0
+    BSFixedString Event;  // 0x8
+    BSFixedString Payload;  // 0x10
+};
+
+class CombatAreaChangedEvent : public CombatEventT<CombatAreaChangedEvent> {
+protected:
+    CombatAreaChangedEvent(const CombatAreaChangedEvent & arActor);
+public:
+    CombatAreaChangedEvent(Actor & arActor);
+    Actor & QActor() const;
+protected:
+    CombatAreaChangedEvent & operator=(const CombatAreaChangedEvent &);
+    Actor & rActor;  // 0x0
+};
+
+class CombatHoldPositionAreaInvalidatedEvent : public CombatEventT<CombatHoldPositionAreaInvalidatedEvent> {
+protected:
+    CombatHoldPositionAreaInvalidatedEvent(const CombatHoldPositionAreaInvalidatedEvent &);
+public:
+    CombatHoldPositionAreaInvalidatedEvent(Actor & arActor, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahArea, int aiAreaType);
+    Actor & QActor() const;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QArea() const;
+    int QAreaType() const;
+protected:
+    CombatHoldPositionAreaInvalidatedEvent & operator=(const CombatHoldPositionAreaInvalidatedEvent &);
+    Actor & rActor;  // 0x0
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hArea;  // 0x8
+    unsigned int iAreaType;  // 0xc
+};
+
+class CombatActorKilledEvent : public CombatEventT<CombatActorKilledEvent> {
+protected:
+    CombatActorKilledEvent(const CombatActorKilledEvent &);
+public:
+    CombatActorKilledEvent(Actor & arActor, Actor * apAttacker);
+    Actor & QActor() const;
+    Actor * QAttacker() const;
+protected:
+    CombatActorKilledEvent & operator=(const CombatActorKilledEvent &);
+    Actor & rActor;  // 0x0
+    Actor * pAttacker;  // 0x8
+};
+
+class CombatGroupMergedEvent : public CombatEventT<CombatGroupMergedEvent> {
+protected:
+    CombatGroupMergedEvent(const CombatGroupMergedEvent &);
+public:
+    CombatGroupMergedEvent(CombatGroup & arNewGroup, CombatGroup & arMergingGroup);
+    CombatGroup & QNewGroup() const;
+    CombatGroup & QMergingGroup() const;
+protected:
+    CombatGroupMergedEvent & operator=(const CombatGroupMergedEvent &);
+    CombatGroup & rNewGroup;  // 0x0
+    CombatGroup & rMergingGroup;  // 0x8
+};
+
+class CombatMovementRequestEvent : public CombatEventT<CombatMovementRequestEvent> {
+public:
+    CombatMovementRequestEvent(CombatMovementRequest * apRequest);
+    const NiPointer<CombatMovementRequest> & QRequest() const;
+protected:
+    NiPointer<CombatMovementRequest> spRequest;  // 0x0
+};

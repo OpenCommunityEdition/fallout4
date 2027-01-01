@@ -1,0 +1,69 @@
+#pragma once
+
+class BaseFormComponent;
+class FormComponentCollection;
+class TESForm;
+
+enum FORM_COMPONENT_TYPE {
+    FCT_FORM,
+    FCT_AIFORM,
+    FCT_ACTORBASEDATA,
+    FCT_ATTACKDAMAGEFORM,
+    FCT_BIPEDMODELFORM,
+    FCT_CONTAINER,
+    FCT_DESCRIPTION,
+    FCT_ENCHANTABLEFORM,
+    FCT_FULLNAME,
+    FCT_HEALTHFORM,
+    FCT_TEXTURE,
+    FCT_LEVELEDLIST,
+    FCT_MODEL,
+    FCT_PRODUCEFORM,
+    FCT_RACEFORM,
+    FCT_BIPEDOBJECTFORM,
+    FCT_SPELLLIST,
+    FCT_VALUEFORM,
+    FCT_WEIGHTFORM,
+    FCT_REACTIONFORM,
+    FCT_IDLECOLLECTION,
+    FCT_DESTRUCTIBLEOBJECTFORM,
+    FCT_EQUIPTYPE,
+    FCT_BIPEDMODELLIST,
+    FCT_IMAGESPACEMODIFIABLEFORM,
+    FCT_IMAGESPACEMODIFIABLECOUNTFORM,
+    FCT_MESSAGEICON,
+    FCT_PICKUPPUTDOWNSOUNDS,
+    FCT_SKINFORM,
+    FCT_KEYWORDFORM,
+    FCT_BLOCKBASHDATA,
+    FCT_MENUDISPLAYOBJECT,
+    FCT_ATTACKDATA,
+    FCT_OVERRIDEPACKCOLLECTION,
+    FCT_PERKRANKARRAY,
+    FCT_ATTACHPARENTARRAY,
+    FCT_OBJECTTEMPLATE,
+    FCT_PREVIEWTRANSFORM,
+    FCT_MODFILTERSOURCE,
+    FCT_INSTANCE_NAMING_RULES,
+    FCT_PROPERTYSHEET,
+    FCT_FORCEDLRT,
+    FCT_NATIVETERMINAL,
+    FCT_CRAFTINGUSESOUND,
+    FCT_SOUNDTAGCOMPONENT,
+    FCT_FEATUREDITEMMESSAGE,
+    FCT_COUNT,
+};
+
+class FormComponentCollection {
+public:
+    FormComponentCollection();
+    ~FormComponentCollection();
+    void InitFormComponentArray(TESForm * apForm);
+    void ClearFormComponentArray();
+    void InitializeDataAllComponents();
+    void ClearDataAllComponents();
+    void CopyAllComponents(FormComponentCollection * apFCC);
+    void InitAllComponents(TESForm * apOwner);
+private:
+    BaseFormComponent * pFCArray[46];  // 0x0
+};

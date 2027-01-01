@@ -1,0 +1,91 @@
+#pragma once
+#include "bsresource/bsresourceentrydb.h"
+#include "gamebryo/corelibs/nimain/nimatrix3.h"
+#include "gamebryo/corelibs/nimain/ninode.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/tesforms/character/tesnpcdef.h"
+
+class BSFaceGenAnimationData;
+class BSFaceGenNiNode;
+class BSFixedString;
+class BSTArrayHeapAllocator;
+class BSTriShape;
+class NiAVObject;
+class NiCloningProcess;
+class NiObject;
+class NiRTTI;
+class NiUpdateData;
+struct FaceGenUpdateData;
+template <class T, class U> class BSTArray;
+template <class T, class U> class BSTScrapHashMap;
+namespace BSModelDB { struct DBTraits; }
+namespace BSResource { template <class T, class U> class Entry; template <class T> class EntryDB; }
+
+class BSFaceGenNiNode : public NiNode {
+public:
+    enum eFaceNodeFlags {
+        FNF_FORCE_BASE_MORPH = 1,
+        FNF_FIXED_NORMALS,
+        FNF_ANIMATION_UPDATE = 4,
+        FNF_ROTATED_LAST_UPDATE = 8,
+        FNF_APPLY_ROTATION_TO_PARENT = 16,
+        FNF_PLAYER_CHARACTER = 32,
+        FNF_IN_DIALOGUE = 64,
+        FNF_DISABLE_MORPH_UPDATES = 128,
+        FNF_FORCE_MORPH_UPDATES = 256,
+        FNF_HAS_CURR_HEAD_TARGET = 0x400,
+        FNF_ACTOR_IS_IN_RANGE = 0x800,
+        FNF_IN_DIALOGUE_WITH_PLAYER = 0x1000,
+        FNF_FEMALE = 0x2000,
+    };
+    virtual void FixSkinInstances(NiNode * apRoot, bool abWarnOnFail);
+    virtual const NiRTTI * GetRTTI() const;
+    virtual NiObject * CreateClone(NiCloningProcess & arCloneData);
+    void CopyMembers(BSFaceGenNiNode * apDest, NiCloningProcess & arCloneData);
+    BSFaceGenNiNode();
+    virtual ~BSFaceGenNiNode();
+    bool GetFlag(unsigned short ausFlag) const;
+    void SetFlag(BSFaceGenNiNode::eFaceNodeFlags aeFlag, bool abSetting);
+    const NiPointer<BSFaceGenAnimationData> & GetAnimationData() const;
+    void SetAnimationData(BSFaceGenAnimationData * apData);
+    const NiMatrix3 & GetBaseRotation() const;
+    void SetBaseRotation(const NiMatrix3 & aRot);
+    bool GetAnimationUpdate() const;
+    void SetAnimationUpdate(bool abUpdate);
+    bool GetApplyRotToParent() const;
+    void SetApplyRotToParent(bool abApply);
+    bool GetIAmPlayerCharacter() const;
+    void SetIAmPlayerCharacter(bool abIAmPC);
+    bool GetIAmInDialogue() const;
+    void SetIAmInDialogue(bool);
+    bool GetForceBaseMorphs() const;
+    void SetForceBaseMorphs(bool abForceBaseMorph);
+    bool GetDisableMorphUpdates() const;
+    void SetDisableMorphUpdates(bool abDisable);
+    bool GetForceMorphUpdates() const;
+    void SetForceMorphUpdates(bool abForce);
+    SEX GetSex() const;
+    void SetSex(SEX aeSex);
+    virtual void UpdateDownwardPass(NiUpdateData & UpdateData, unsigned int auiFlags);
+    void FixSkinInstances(NiNode * apRoot, BSTriShape * apTri, BSTScrapHashMap<BSFixedString, NiAVObject *> & arBoneMap, bool abWarnOnFail);
+    void FixSkinInstances(NiNode * apRoot, BSTriShape * apTri, bool abWarnOnFail);
+    void UpdateAllChildrenMorphData(bool abChanged);
+    void ApplyFacialMorphs(FaceGenUpdateData & arObjData);
+    void ApplyMorphToChildren(unsigned int aeWhich, float afModifierValue);
+    bool QMorphLoaded(unsigned char auiWhich) const;
+    void ResetFaceBaseMorphData();
+    void ClearMorphingDataFromChildren();
+    void SetModelSource(BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > & aSource);
+private:
+    void UpdateMorphing(NiUpdateData & UpdateData);
+public:
+    static const NiRTTI ms_RTTI;
+protected:
+    static BSTArray<NiPointer<BSFaceGenNiNode>, BSTArrayHeapAllocator> MorphQueueA;
+    NiMatrix3 BaseRotation;  // 0x140
+    NiPointer<BSFaceGenAnimationData> spAnimationData;  // 0x170
+    float fLastTime;  // 0x178
+    unsigned short usFlags;  // 0x17c
+private:
+    BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > SourceModel;  // 0x180
+};

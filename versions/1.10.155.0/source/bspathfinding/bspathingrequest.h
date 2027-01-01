@@ -1,0 +1,219 @@
+#pragma once
+#include "bscore/bstarray.h"
+#include "bspathfinding/bspathingactorattributes.h"
+#include "bspathfinding/bspathingavoidnode.h"
+#include "bspathfinding/bspathinggoal.h"
+#include "bspathfinding/bspathingrestrictions.h"
+#include "bspathfinding/bspathingsearchparameters.h"
+#include "bspathfinding/bspathingstart.h"
+#include "bspathfinding/movementactoravoidanceparameters.h"
+#include "bssystem/bstsmartpointer.h"
+#include "gamebryo/corelibs/nimain/nipoint2.h"
+
+class BSPathingAvoidNodeArray;
+class BSPathingLocation;
+class BSPathingLockData;
+class BSPathingRequest;
+class BSPathingStreamRead;
+class BSPathingStreamWrite;
+class BSTArrayHeapAllocator;
+class IDebugText;
+class IMovementParameters;
+class IPathBuilderTracker;
+class NiPoint3;
+struct BSPathSmootherRayCastParams;
+struct BSPathingFaceTarget;
+struct FindTriangleForLocationFilter;
+struct MeanderSettingsData;
+template <class T> class NiPointer;
+template <class T> struct BSTSmartPointerIntrusiveRefCount;
+
+struct MeanderSettingsData {
+    enum MeanderType {
+        MT_None,
+        MT_StartLeft,
+        MT_StartRight,
+    };
+    MeanderSettingsData();
+    MeanderSettingsData::MeanderType eType;  // 0x0
+    NiPoint2 AmplitudeRange;  // 0x4
+    NiPoint2 WavelengthRange;  // 0xc
+};
+
+class BSPathingRequest : public BSIntrusiveRefCounted {
+public:
+    virtual ~BSPathingRequest();
+    virtual unsigned int GetType() const;
+    virtual void CopyTo(BSPathingRequest * apDest) const;
+    virtual void Write(BSPathingStreamWrite & arStream) const;
+    virtual void Read(BSPathingStreamRead & arStream);
+    virtual void CheckValid() const;
+    virtual void PrintDebugText(IDebugText * apDebugText) const;
+    virtual bool UpdateRequest();
+private:
+    BSPathingRequest(const BSPathingRequest &);
+public:
+    BSPathingRequest();
+    static void InitSDM();
+    static void KillSDM();
+    static unsigned int GetClassType();
+    bool QRequiresHavok() const;
+    void SetRequiresHavok(bool abRH);
+    bool QProcessSynchronously() const;
+    void SetProcessSynchronously(bool aRH);
+    bool QAllowUnattachedCell() const;
+    void SetAllowUnattachedCell(bool aAllowUnattachedCell);
+    bool QMustQueue() const;
+    void SetMustQueue(bool abRH);
+    void SetOrigin(const BSPathingLocation & arOrigin);
+    BSPathingLocation & GetOrigin();
+    const BSPathingLocation & GetOrigin() const;
+    void ClearOriginTriangleData();
+    bool ResolveOriginNavMeshInfo();
+    bool ResolveOriginNavMeshInfo(FindTriangleForLocationFilter & arFilter);
+    bool ResolveOriginToClosestNavmeshAndTriangle();
+    bool ResolveOriginToClosestNavmeshAndTriangle(FindTriangleForLocationFilter & arFilter);
+    void SetDestination(const BSPathingLocation & aDestination);
+    void SetNoDestination();
+    BSPathingLocation & GetDestination();
+    const BSPathingLocation & GetDestination() const;
+    void ClearDestinationTriangleData();
+    bool ResolveDestinationNavMeshInfo();
+    bool ResolveDestinationNavMeshInfo(FindTriangleForLocationFilter & arFilter);
+    bool ResolveDestinationToClosestNavmeshAndTriangle();
+    bool ResolveDestinationToClosestNavmeshAndTriangle(FindTriangleForLocationFilter & arFilter);
+    void SetActorRadius(float aRadius);
+    float GetActorRadius() const;
+    void SetActorHeight(float aHeight);
+    float GetActorHeight() const;
+    void SetActorFloatHeight(float afFloatHeight);
+    float GetActorFloatHeight() const;
+    void SetGoalZDelta(float aZDelta);
+    float GetGoalZDelta() const;
+    void SetTargetRadius(float afTargetRadius);
+    float GetTargetRadius() const;
+    void SetCenterRadius(const NiPoint3 & arCenter, float afOriginRadius);
+    float GetCenterRadius() const;
+    const NiPoint3 & GetCenter() const;
+    void SetActorLockData(const BSTSmartPointer<BSPathingLockData, BSTSmartPointerIntrusiveRefCount> & aspLockData);
+    const BSTSmartPointer<BSPathingLockData, BSTSmartPointerIntrusiveRefCount> & GetActorLockData() const;
+    void SetGoalAngleToFace(float afTargetAngle, float afTolerance);
+    void SetGoalPointToFace(const NiPoint3 & arPoint, float afTolerance);
+    void SetGoalAngleTolerance(float afTolerance);
+    void ClearGoalFaceTarget();
+    bool GetFaceTargetAtGoal() const;
+    float GetGoalAngleToFace(float afOnFailureValue) const;
+    bool HasGoalAngleToFace() const;
+    void SetNormalizedSpeedAtGoal(float afSpeed);
+    float QNormalizedSpeedAtGoal() const;
+    void SetStartsMoving(bool aStartsMoving);
+    bool QStartsMoving() const;
+    NiPointer<BSPathingAvoidNodeArray> & GetAvoidNodeArray();
+    const NiPointer<BSPathingAvoidNodeArray> & GetAvoidNodeArray() const;
+    void SetAvoidNodeArray(const NiPointer<BSPathingAvoidNodeArray> & aspAvoidNodeArray);
+    void RemoveAvoidNodes(BSPathingAvoidNode::AVOID_NODE_TYPE aeType);
+    unsigned char QTraversalFlags() const;
+    void SetTraversalFlags(const unsigned char aucTraversalFlags);
+    bool GetAllowIncompletePath() const;
+    void SetAllowIncompletePath(bool abAllow);
+    bool QUsePreferredPath() const;
+    void SetUsePreferredPath(bool abUsePreferredPath);
+    bool QAvoidPreferredPath() const;
+    void SetAvoidPreferredPath(bool abAvoidPreferredPath);
+    float GetPreferredTriangleCost() const;
+    void SetPreferredTriangleCost(float aCost);
+    bool GetSoftGoalRadius() const;
+    void SetSoftGoalRadius(bool abUseSoft);
+    bool GetGoalHeightFixed() const;
+    void SetGoalHeightFixed(bool abIsHeightFixed);
+    bool QCantOpenDoors() const;
+    void SetCantOpenDoors(bool abCantOpenDoors);
+    bool GetCanWalk() const;
+    void SetCanWalk(bool);
+    bool GetCanSwim() const;
+    void SetCanSwim(bool abCanSwim);
+    bool GetCanFly() const;
+    void SetCanFly(bool);
+    bool GetCanFloat() const;
+    void SetCanFloat(bool);
+    bool GetCanJump() const;
+    void SetCanJump(bool abCanJump);
+    bool GetWaitIfPlayerWaits() const;
+    void SetWaitIfPlayerWaits(bool abAbort);
+    void SetInitialPathHeading(float afInitialPathHeading);
+    void ClearInitialPathHeading();
+    bool GetFirstTangentUsesHeading() const;
+    float GetInitialPathHeading() const;
+    bool GetGoDirectIfPathingFails() const;
+    void SetGoDirectIfPathingFails(bool);
+    bool GetCanShortcut() const;
+    void SetCanShortcut(bool);
+    bool GetIgnoreSmoothingIfFails() const;
+    void SetIgnoreSmoothingIfFails(bool abIgnoreSmoothingIfFails);
+    bool GetResolveGoalToClosestValidLoc() const;
+    void SetResolveGoalToClosestValidLoc(bool aResolveGoal);
+    bool GetIgnoreLocks() const;
+    void SetIgnoreLocks(bool abIgnoreLocks);
+    unsigned short GetRetryCount() const;
+    void SetRetryCount(unsigned short);
+    bool GetFailIfGoalOccupied() const;
+    void SetFailIfGoalOccupied(bool);
+    void SetDefaultParameters(const BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount> & aspParameters);
+    const BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount> & QDefaultParameters() const;
+    void SetFaceTarget(const BSPathingFaceTarget & arNewFaceTarget);
+    MovementActorAvoidanceParameters & QActorAvoidanceParameters();
+    const MovementActorAvoidanceParameters & QActorAvoidanceParameters() const;
+    BSPathingActorAttributes & QActorAttributes();
+    const BSPathingActorAttributes & QActorAttributes() const;
+    void SetActorAvoidanceParametersAllActors();
+    void SetActorAvoidanceParametersNoActor();
+    void SetActorAvoidanceParametersIgnoreOneActor(unsigned int aiActorID);
+    static float GetDefaultRadius();
+    static float GetDefaultHeight();
+    const BSPathingStart & QStart() const;
+    const BSPathingGoal & QGoal() const;
+    void GetSmoothingParameters(BSPathSmootherRayCastParams & arOutParams) const;
+    void SetTangentSmoothingFactor(float afNewFactor);
+    float GetTangentSmoothingFactor() const;
+    void SetPathBuilderTracker(IPathBuilderTracker & arBuilderTracker);
+    IPathBuilderTracker & GetPathBuilderTracker() const;
+    bool IsValid() const;
+    void SetDisableRepathing(bool abDisable);
+    bool QDisableRepathing() const;
+    void SetStaticPathing(bool abIsStatic);
+    bool QStaticPathing() const;
+    void SetSkipRepathRestrictions(bool abSkip);
+    bool QSkipRepathRestrictions() const;
+    void SetAllowWarpOnConsecutiveFailure(bool abAllow);
+    bool QAllowWarpOnConsecutiveFailure() const;
+    void SetPathAsLargeCreature(bool abLarge);
+    bool GetLargeCreature() const;
+    void AddOptionalStart(const BSPathingLocation & aLocation, bool abUseInitialHeading, float afInitialPathHeading, const bool aStartsMovingC);
+    const BSTArray<BSPathingStart, BSTArrayHeapAllocator> & GetOptionalStartArray() const;
+    BSTArray<BSPathingStart, BSTArrayHeapAllocator> & GetOptionalStartArray();
+    void SetShouldMotionCorrectStartIdle(bool abNewState);
+    bool QShouldMotionCorrectStartIdle() const;
+    void SetRequiresPathStartIdle(bool abNewState);
+    bool QRequiresPathStartIdle() const;
+    void SetDisablePathEndIdle(bool abNewState);
+    bool QDisablePathEndIdle() const;
+    void SetMeanderSettings(const MeanderSettingsData &);
+    MeanderSettingsData & QMeanderSettings();
+private:
+    BSPathingRequest & operator=(const BSPathingRequest &);
+protected:
+    static const float fDefaultActorRadiusC;
+    static const float fDefaultActorHeightC;
+    BSPathingStart Start;  // 0x10
+    BSPathingGoal Goal;  // 0x48
+    BSPathingRestrictions Restrictions;  // 0x98
+    BSPathingSearchParameters SearchParameters;  // 0xb0
+    BSPathingActorAttributes ActorAttributes;  // 0xc0
+    MovementActorAvoidanceParameters ActorAvoidanceParameters;  // 0xe0
+    BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount> spDefaultParameters;  // 0x100
+    MeanderSettingsData MeanderSettings;  // 0x108
+    BSTArray<BSPathingStart, BSTArrayHeapAllocator> OptionalStartArray;  // 0x120
+    bool bShouldMotionCorrectStartIdle;  // 0x138
+    bool bRequiresPathStartIdle;  // 0x139
+    bool bDisablePathEndIdle;  // 0x13a
+};

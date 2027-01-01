@@ -1,0 +1,7 @@
+#pragma once
+
+enum ATTENUATION_METHODS {
+    E_CONSTANT,
+    E_INVERSE_DISTANCE,
+    E_INVERSE_SQUARED,
+};

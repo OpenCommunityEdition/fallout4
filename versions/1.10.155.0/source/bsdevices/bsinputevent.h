@@ -1,0 +1,230 @@
+#pragma once
+#include "bscore/bsreadwritelock.h"
+#include "bscore/bstsingleton.h"
+#include "bsdevices/bsinputdefines.h"
+#include "bsdevices/pc/bsinputdefines_pc.h"
+#include "bssystem/bsfixedstring.h"
+
+class BSFixedString;
+class BSInputEventQueue;
+class BSInputEventReceiver;
+class ButtonEvent;
+class CharacterEvent;
+class CursorMoveEvent;
+class DeviceConnectEvent;
+class InputEvent;
+class KinectEvent;
+class MouseMoveEvent;
+class ThumbstickEvent;
+template <class T> struct BSTSingletonSDMOpStaticBuffer;
+
+enum INPUT_EVENT_TYPE {
+    IET_BUTTON,
+    IET_MOUSE_MOVE,
+    IET_CURSOR_MOVE,
+    IET_CHAR,
+    IET_THUMBSTICK,
+    IET_DEVICE_CONNECT,
+    IET_KINECT,
+    IET_NONE,
+};
+
+class InputEvent {
+public:
+    enum HANDLED_RESULT {
+        HR_UNHANDLED,
+        HR_HANDLED_CONTINUE,
+        HR_HANDLED_STOP,
+    };
+    virtual ~InputEvent();
+    virtual bool HasIDCode() const;
+    virtual const BSFixedString & QUserEvent() const;
+    InputEvent();
+    INPUT_DEVICE QDevice() const;
+    int QDeviceID() const;
+    INPUT_EVENT_TYPE QEventType() const;
+    InputEvent * QNext() const;
+    bool GetHandled() const;
+    bool QStopped() const;
+    void SetHandled_Continue() const;
+    void SetHandled_Stop() const;
+protected:
+    INPUT_DEVICE eDevice;  // 0x8
+    int _DeviceID;  // 0xc
+    INPUT_EVENT_TYPE eEventType;  // 0x10
+    InputEvent * pNext;  // 0x18
+    unsigned int uiTimeCode;  // 0x20
+    InputEvent::HANDLED_RESULT eHandled;  // 0x24
+};
+
+class IDEvent : public InputEvent {
+public:
+    IDEvent();
+    virtual const BSFixedString & QUserEvent() const;
+    const BSFixedString & QRawUserEvent() const;
+    void SetUserEvent(const BSFixedString & arstrEventName);
+    bool QDisabled() const;
+    void SetDisabled(bool abFlag);
+    int QIDCode() const;
+    virtual bool HasIDCode() const;
+    static const BSFixedString UnmappedEventSC;
+    static const BSFixedString DisabledEventSC;
+protected:
+    BSFixedString strUserEvent;  // 0x28
+    int iIDCode;  // 0x30
+    bool bDisabled;  // 0x34
+};
+
+class ButtonEvent : public IDEvent {
+public:
+    ButtonEvent(const ButtonEvent & arCopyEvent);
+    ButtonEvent();
+    void Init(INPUT_DEVICE aeDevice, int aDeviceID, int aiButtonID, float afValue, float afHeldDownSecs);
+    float QAnalogValue() const;
+    float QHeldDownSecs() const;
+    bool QJustPressed() const;
+    bool QHeldDown(float afNumHeldSecs) const;
+    bool QReleased(float afNumHeldSecs) const;
+    BSBUTTON_MAP GetBSButtonCode() const;
+protected:
+    float fValue;  // 0x38
+    float fHeldDownSecs;  // 0x3c
+};
+
+class MouseMoveEvent : public IDEvent {
+public:
+    MouseMoveEvent();
+    void Init(int aDeviceID, int aiInputX, int aiInputY);
+    int QMouseInputX() const;
+    int QMouseInputY() const;
+    static const int c_iMouseMoveIDS;
+protected:
+    int iMouseInputX;  // 0x38
+    int iMouseInputY;  // 0x3c
+};
+
+class CursorMoveEvent : public IDEvent {
+public:
+    CursorMoveEvent();
+    void Init(int aDeviceID, int aiPosX, int aiPosY);
+    int QCursorPosX() const;
+    int QCursorPosY() const;
+protected:
+    int iCursorPosX;  // 0x38
+    int iCursorPosY;  // 0x3c
+};
+
+class ThumbstickEvent : public IDEvent {
+public:
+    enum THUMBSTICK_ID {
+        TI_LEFT = 11,
+        TI_RIGHT,
+    };
+    ThumbstickEvent();
+    void Init(int aDeviceID, ThumbstickEvent::THUMBSTICK_ID aeID, float afXValue, float afYValue, DIRECTION_VAL aePrevDirection, DIRECTION_VAL aeCurrentDir);
+    float QXValue() const;
+    float QYValue() const;
+    DIRECTION_VAL GetDirectionalPress() const;
+    DIRECTION_VAL GetDirectionalRelease() const;
+protected:
+    float fXValue;  // 0x38
+    float fYValue;  // 0x3c
+    DIRECTION_VAL ePrevDir;  // 0x40
+    DIRECTION_VAL eCurrDir;  // 0x44
+};
+
+class CharacterEvent : public InputEvent {
+public:
+    CharacterEvent();
+    void Init(unsigned int auiChar);
+    unsigned int QChar() const;
+protected:
+    unsigned int uiChar;  // 0x28
+};
+
+class DeviceConnectEvent : public InputEvent {
+public:
+    DeviceConnectEvent();
+    void Init(INPUT_DEVICE aeDevice, int aDeviceID, bool abConnected);
+    bool QConnected() const;
+protected:
+    bool bConnected;  // 0x28
+};
+
+class KinectEvent : public IDEvent {
+public:
+    KinectEvent();
+    void Init(const BSFixedString & astrEventName, const BSFixedString & astrHeard);
+    const BSFixedString & QHeard() const;
+protected:
+    BSFixedString strHeard;  // 0x38
+};
+
+class BSInputEventQueue : public BSTSingletonSDM<BSInputEventQueue, BSTSingletonSDMOpStaticBuffer> {
+public:
+    BSInputEventQueue();
+    void StartInputProcessing(BSInputEventReceiver & arReceiver);
+    void RestartTimeCount(BSInputEventReceiver & arReceiver);
+    void AddButtonEvent(INPUT_DEVICE aeDevice, int aDeviceID, int aiButtonID, float afValue, float afHeldDownSecs);
+    void AddCharEvent(unsigned int auiChar);
+    void AddMouseMoveEvent(int aDeviceID, int aiInputX, int aiInputY);
+    void AddCursorMoveEvent(int aDeviceID, int aiPosX, int aiPosY);
+    void AddThumbstickEvent(int aDeviceID, ThumbstickEvent::THUMBSTICK_ID aeID, float afXValue, float afYValue, DIRECTION_VAL aePrevDir, DIRECTION_VAL aeCurrDir);
+    void AddConnectEvent(INPUT_DEVICE aeDevice, int aDeviceID, bool abConnected);
+    void AddKinectEvent(const BSFixedString & astrEventName, const BSFixedString & astrHeard);
+protected:
+    InputEvent * RemoveOldestEventInQueue(INPUT_EVENT_TYPE);
+    InputEvent * GetQueueHead(unsigned int & arTimeCount);
+    void PushOntoInputQueue(InputEvent * apEvent);
+    static const unsigned char c_byMaxButtonEvents;
+    static const unsigned char c_byMaxCharEvents;
+    static const unsigned char c_byMaxMouseEvents;
+    static const unsigned char c_byMaxCursorEvents;
+    static const unsigned char c_byMaxThumbstickEvents;
+    static const unsigned char c_byMaxConnectEvents;
+    static const unsigned char c_byMaxKinectEvents;
+    ButtonEvent ButtonEventsA[30];  // 0x8
+    CharacterEvent CharEventsA[15];  // 0x788
+    MouseMoveEvent MouseEventsA[3];  // 0xa58
+    CursorMoveEvent CursorEventsA[3];  // 0xb18
+    ThumbstickEvent ThumbstickEventsA[6];  // 0xbd8
+    DeviceConnectEvent ConnectEventsA[3];  // 0xd88
+    KinectEvent KinectEventsA[3];  // 0xe18
+    BSReadWriteLock InputLock;  // 0xed8
+    InputEvent * pQueueHead;  // 0xee0
+    InputEvent * pQueueTail;  // 0xee8
+    unsigned int uiEventTimeCounter;  // 0xef0
+};
+
+class BSInputEventReceiver {
+protected:
+    virtual void PerformInputProcessing(const InputEvent *) = 0;
+public:
+    BSInputEventReceiver();
+protected:
+    unsigned int uiCurrInputTimeCount;  // 0x8
+};
+
+class BSInputEventUser {
+public:
+    virtual ~BSInputEventUser();
+    virtual bool ShouldHandleEvent(const InputEvent *);
+    virtual void HandleEvent(const ButtonEvent *);
+    virtual void HandleEvent(const CharacterEvent *);
+    virtual void HandleEvent(const MouseMoveEvent *);
+    virtual void HandleEvent(const CursorMoveEvent *);
+    virtual void HandleEvent(const ThumbstickEvent *);
+    virtual void HandleEvent(const DeviceConnectEvent *);
+    virtual void HandleEvent(const KinectEvent *);
+    BSInputEventUser();
+    void HandleInputEvent(const InputEvent * apEvent);
+    bool QInputEventHandlingEnabled() const;
+    void SetInputEventHandlingEnabled(bool abEnabled);
+protected:
+    bool InputEventHandlingEnabled;  // 0x8
+};
+
+class BSInputEventSingleUser : public BSInputEventReceiver, public BSInputEventUser {
+protected:
+    virtual void PerformInputProcessing(const InputEvent * apQueueHead);
+};

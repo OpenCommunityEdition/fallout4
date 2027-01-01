@@ -1,0 +1,48 @@
+#pragma once
+#include "bssystem/bstsmartpointer.h"
+#include "gamebryo/corelibs/nimain/niextradata.h"
+#include "gamebryo/corelibs/nimain/nipoint2.h"
+
+class BSFixedString;
+class BSShaderMaterial;
+class BSShaderProperty;
+class NiRTTI;
+
+class BSShaderMaterial : public BSIntrusiveRefCounted {
+public:
+    virtual ~BSShaderMaterial();
+    virtual BSShaderMaterial * Create() const;
+    virtual void CopyMembers(const BSShaderMaterial * apSource);
+    virtual unsigned int ComputeCRC32(unsigned int, bool) const;
+    virtual BSShaderMaterial * GetDefault() const;
+    virtual unsigned int GetFeature() const;
+    virtual unsigned int GetType() const;
+    virtual void ReceiveValuesFromRootMaterial(BSShaderProperty * apProp);
+private:
+    virtual bool DoIsCopy(const BSShaderMaterial *) const;
+public:
+    BSShaderMaterial();
+    const NiPoint2 & QTexCoordOffset() const;
+    const NiPoint2 & QTexCoordScale() const;
+    bool IsCopy(const BSShaderMaterial * apMaterial) const;
+    static void CreateDefault();
+    static void DestroyDefault();
+    static BSShaderMaterial * pDefault;
+    NiPoint2 kTexCoordOffset[2];  // 0xc
+    NiPoint2 kTexCoordScale[2];  // 0x1c
+    unsigned int uiHashKey;  // 0x2c
+    unsigned int uiUniqueCode;  // 0x30
+};
+
+class BSShaderMaterialExtraData : public NiExtraData {
+public:
+    virtual const NiRTTI * GetRTTI() const;
+    BSShaderMaterialExtraData(BSShaderMaterial * apShaderMaterial);
+    virtual ~BSShaderMaterialExtraData();
+    static const BSFixedString & Tag();
+    static const NiRTTI ms_RTTI;
+private:
+    static const BSFixedString TagS;
+public:
+    BSShaderMaterial * pSecondaryMaterial;  // 0x18
+};

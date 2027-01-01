@@ -1,0 +1,180 @@
+#pragma once
+#include "bscore/bstarray.h"
+#include "bsmain/bspointerhandle.h"
+#include "game/ai/aitimer.h"
+#include "game/gameenums.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "shared/misc/enums.h"
+#include "shared/tesforms/world/bgsworldlocation.h"
+
+class Actor;
+class BGSLoadFormBuffer;
+class BGSSaveFormBuffer;
+class BGSWorldLocation;
+class BSTArrayHeapAllocator;
+class CombatController;
+class CombatDebugText;
+class CombatThreat;
+class CombatUnreachableTarget;
+class DetectionState;
+class Projectile;
+class TESBoundObject;
+class TESObjectREFR;
+class TESObjectWEAP;
+class UnreachableLocation;
+template <class T> class NiPointer;
+template <int T, int U> class BSUntypedPointerHandle;
+
+class UnreachableLocation {
+public:
+    UnreachableLocation(const BGSWorldLocation & aLocation, float afTimeStamp);
+    UnreachableLocation();
+    void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
+    void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
+    BGSWorldLocation Location;  // 0x0
+    AITimeStamp fTimeStamp;  // 0x18
+};
+
+class CombatUnreachableTarget {
+public:
+    CombatUnreachableTarget(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahTarget, const BGSWorldLocation & arTargetLocation, float afDistance);
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QTarget() const;
+    float QDistance() const;
+    const BGSWorldLocation & QTargetLocation() const;
+    AITimeStamp QTimeStamp() const;
+    void SetLocation(const BGSWorldLocation & arTargetLocation, float afDistance);
+    void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
+    void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
+protected:
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hTarget;  // 0x0
+    BGSWorldLocation TargetLocation;  // 0x8
+    float fDistance;  // 0x20
+    AITimeStamp fTimeStamp;  // 0x24
+};
+
+class CombatState {
+public:
+    CombatState(CombatController * apCombatController);
+    ~CombatState();
+    void ChangeProcessLevel(PROCESS_TYPE aeOldLevel, PROCESS_TYPE aeNewLevel);
+    void DoInitialUpdate();
+    void Update();
+    void UpdateLow();
+    void CheckReferences();
+    void StartedRangedAttack();
+    void FiredProjectile(Projectile *);
+    void ReloadingWeapon(TESObjectWEAP *, bool);
+    void PerformedMeleeAttack(Actor *);
+    void DamagedByAttacker(Actor *, float);
+    void PreActivateReference(TESObjectREFR * apRef);
+    void ActivatedReference(TESObjectREFR *, TESBoundObject *, int, bool);
+    void UsedCombatItem(TESBoundObject *);
+    void Disarmed();
+    void TargetChanged();
+    void DisplayDebugText(const CombatDebugText & arDebugText) const;
+    bool QTargetDetected() const;
+    bool QTargetLost() const;
+    bool QTargetKnown() const;
+    bool QTargetSuspected() const;
+    bool QTargetInvestigated() const;
+    bool QTargetConfirmed() const;
+    bool QTargetUnknown() const;
+    bool QTargetLOS() const;
+    bool QTarget360LOS() const;
+    bool QTargetObstructed() const;
+    ACTOR_LOS_LOCATION QTargetLOSLocation() const;
+    const NiPoint3 & QTargetLastSeenLocation() const;
+    const NiPoint3 & QTargetLastVisibleLocation() const;
+    AITimeStamp QTargetLastSeenTimeStamp() const;
+    AITimeStamp QTargetLastDetectedTimeStamp() const;
+    AITimeStamp QTargetLastObstructedTimeStamp() const;
+    bool GetTargetLastSeenLocation(NiPoint3 & arLastSeenLocation) const;
+    bool GetTargetLastVisibleLocation(NiPoint3 & arLastVisibleLocation) const;
+    bool GetTargetLastDetectedLocation(NiPoint3 & arLastDetectedLocation) const;
+    bool GetTargetLastKnownLocation(NiPoint3 & arLastKnownLocation) const;
+    bool GetTargetLastSuspectedLocation(NiPoint3 & arLastSuspectedLocation) const;
+    const NiPoint3 & GetTargetLocation() const;
+    bool CheckTargetEngaged() const;
+    bool CheckTargetRecentlySeen() const;
+    float QTargetVisibility() const;
+    bool GetInitializing();
+    AITimeStamp GetLastAttackTimeStamp();
+    AITimeStamp GetLastAttackedTimeStamp();
+    AITimeStamp GetLastDamagedTimeStamp();
+    AITimeStamp GetLastIncapacitatedTimeStamp();
+    float GetThreatScore();
+    const BSTArray<NiPointer<CombatThreat>, BSTArrayHeapAllocator> * QAnticipatedThreatArray() const;
+    float GetThreatRatio();
+    CombatThreat * GetAnticipatedThreat(unsigned int auiThreatType) const;
+    void UpdateAnticipatedThreats();
+    void UpdateMissedThreats();
+    void SetPathStartedTimeStamp(float afTime);
+    AITimeStamp QPathStartedTimeStamp() const;
+    bool CheckMovement(const BGSWorldLocation & arWorldLocation);
+    void AddUnreachableLocation(const BGSWorldLocation & arWorldLocation);
+    bool IsLocationUnreachable(const BGSWorldLocation & arWorldLocation, float afRadius);
+    unsigned int QUnreachableLocationCount() const;
+    const BGSWorldLocation & QUnreachableLocation(unsigned int auiIndex) const;
+    unsigned char GetCurrentConfidence();
+    float GetConfidenceModifier();
+    bool BoostConfidence();
+    void SetConfidence(unsigned char aucConfidence);
+    void UpdateThreatRatio();
+    float GetContinuousDamageTaken() const;
+    void SetFleeing(bool abFleeing);
+    bool QFleeing() const;
+    bool CheckShouldFlee() const;
+    bool IsHiding() const;
+    bool CheckShouldHide() const;
+    void UpdateDetection(Actor * apTarget, const DetectionState * apDetectionState);
+    bool IsTargetUnreachable(Actor * apTarget) const;
+    const CombatUnreachableTarget * GetUnreachableTarget(Actor * apTarget) const;
+    float GetUnreachableTargetDistance(Actor * apTarget) const;
+    const BGSWorldLocation & GetUnreachableTargetLocation(Actor * apTarget) const;
+    float GetUnreachableTargetTime(Actor * apTarget) const;
+    unsigned int QUnreachableTargetCount() const;
+    const CombatUnreachableTarget & QUnreachableTarget(unsigned int auiIndex) const;
+    void RemoveUnreachableTarget(unsigned int auiIndex);
+    void AddUnreachableTarget(Actor * apTarget, const BGSWorldLocation & arTargetWorldLoc, float afDistance);
+    void AddUnreachableTarget(const BGSWorldLocation & arTargetWorldLoc, float afDistance);
+    void SetUnreachableTarget(Actor * apTarget, const BGSWorldLocation & arTargetWorldLoc, float afDistance);
+    void ModifyUnreachableTargetDistance(Actor * apTarget, const BGSWorldLocation & arTargetWorldLoc, float afDistance, bool abMax);
+    void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
+    void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
+private:
+    BSTArray<CombatUnreachableTarget, BSTArrayHeapAllocator> UnreachableTargetArray;  // 0x0
+    CombatController * pCombatController;  // 0x18
+    bool bTargetDetected;  // 0x20
+    bool bTargetLost;  // 0x21
+    bool bTargetKnown;  // 0x22
+    bool bTargetSuspected;  // 0x23
+    bool bTargetInvestigated;  // 0x24
+    bool bTargetConfirmed;  // 0x25
+    bool bTargetLOS;  // 0x26
+    bool bTarget360LOS;  // 0x27
+    bool bTargetObstructed;  // 0x28
+    ACTOR_LOS_LOCATION eTargetLOSLocation;  // 0x2c
+    NiPoint3 TargetLastSeenLocation;  // 0x30
+    NiPoint3 TargetLastVisibleLocation;  // 0x3c
+    AITimeStamp fTargetLastSeenTimeStamp;  // 0x48
+    AITimeStamp fTargetLastDetectedTimeStamp;  // 0x4c
+    AITimeStamp fTargetLastObstructedTimeStamp;  // 0x50
+    float fTargetVisibility;  // 0x54
+    AITimeStamp fLastAttackTimeStamp;  // 0x58
+    AITimeStamp fLastAttackedTimeStamp;  // 0x5c
+    AITimeStamp fLastDamagedTimeStamp;  // 0x60
+    AITimeStamp fLastIncapacitatedTimeStamp;  // 0x64
+    AITimeStamp fPathStartedTimeStamp;  // 0x68
+    bool bInitializing;  // 0x6c
+    bool bFleeing;  // 0x6d
+    unsigned char cStartingConfidence;  // 0x6e
+    unsigned char cCurrentConfidence;  // 0x6f
+    float fThreatRatio;  // 0x70
+    float fConfidenceModifier;  // 0x74
+    float fContinuousDamageTaken;  // 0x78
+    float fThreatScore;  // 0x7c
+    BSTArray<NiPointer<CombatThreat>, BSTArrayHeapAllocator> AnticipatedThreatArray;  // 0x80
+    BSTArray<UnreachableLocation, BSTArrayHeapAllocator> UnreachableLocations;  // 0x98
+    AITimer ThreatRatioUpdateTimer;  // 0xb0
+    AITimer ThreatUpdateTimer;  // 0xb8
+};

@@ -1,0 +1,21 @@
+#pragma once
+#include "bspathfinding/bspathinglocation.h"
+
+class BSPathingStreamRead;
+class BSPathingStreamWrite;
+class MovementAvoidBoxQuery;
+
+class MovementAvoidBoxQuery {
+public:
+    MovementAvoidBoxQuery(const MovementAvoidBoxQuery & arAvoidBoxQuery);
+    MovementAvoidBoxQuery(const BSPathingLocation &, float, float, float);
+    MovementAvoidBoxQuery();
+    ~MovementAvoidBoxQuery();
+    const MovementAvoidBoxQuery & operator=(const MovementAvoidBoxQuery &);
+    void Write(BSPathingStreamWrite & arStream) const;
+    void Read(BSPathingStreamRead & arStream);
+    BSPathingLocation Location;  // 0x0
+    float fRadius;  // 0x30
+    float fHeightOffset;  // 0x34
+    float fZAngle;  // 0x38
+};

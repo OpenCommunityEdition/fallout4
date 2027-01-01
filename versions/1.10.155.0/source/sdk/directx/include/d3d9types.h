@@ -1,0 +1,1330 @@
+#pragma once
+#include <windows.h>
+
+struct _D3DVECTOR {
+    float x;  // 0x0
+    float y;  // 0x4
+    float z;  // 0x8
+};
+
+struct _D3DCOLORVALUE {
+    float r;  // 0x0
+    float g;  // 0x4
+    float b;  // 0x8
+    float a;  // 0xc
+};
+
+struct _D3DRECT {
+    long x1;  // 0x0
+    long y1;  // 0x4
+    long x2;  // 0x8
+    long y2;  // 0xc
+};
+
+struct _D3DMATRIX {
+    float _11;  // 0x0
+    float _12;  // 0x4
+    float _13;  // 0x8
+    float _14;  // 0xc
+    float _21;  // 0x10
+    float _22;  // 0x14
+    float _23;  // 0x18
+    float _24;  // 0x1c
+    float _31;  // 0x20
+    float _32;  // 0x24
+    float _33;  // 0x28
+    float _34;  // 0x2c
+    float _41;  // 0x30
+    float _42;  // 0x34
+    float _43;  // 0x38
+    float _44;  // 0x3c
+    float m[4][4];  // 0x0
+};
+
+struct _D3DVIEWPORT9 {
+    unsigned long X;  // 0x0
+    unsigned long Y;  // 0x4
+    unsigned long Width;  // 0x8
+    unsigned long Height;  // 0xc
+    float MinZ;  // 0x10
+    float MaxZ;  // 0x14
+};
+
+struct _D3DCLIPSTATUS9 {
+    unsigned long ClipUnion;  // 0x0
+    unsigned long ClipIntersection;  // 0x4
+};
+
+struct _D3DMATERIAL9 {
+    _D3DCOLORVALUE Diffuse;  // 0x0
+    _D3DCOLORVALUE Ambient;  // 0x10
+    _D3DCOLORVALUE Specular;  // 0x20
+    _D3DCOLORVALUE Emissive;  // 0x30
+    float Power;  // 0x40
+};
+
+enum _D3DLIGHTTYPE {
+    D3DLIGHT_POINT = 1,
+    D3DLIGHT_SPOT,
+    D3DLIGHT_DIRECTIONAL,
+    D3DLIGHT_FORCE_DWORD = 0x7fffffff,
+};
+
+struct _D3DLIGHT9 {
+    _D3DLIGHTTYPE Type;  // 0x0
+    _D3DCOLORVALUE Diffuse;  // 0x4
+    _D3DCOLORVALUE Specular;  // 0x14
+    _D3DCOLORVALUE Ambient;  // 0x24
+    _D3DVECTOR Position;  // 0x34
+    _D3DVECTOR Direction;  // 0x40
+    float Range;  // 0x4c
+    float Falloff;  // 0x50
+    float Attenuation0;  // 0x54
+    float Attenuation1;  // 0x58
+    float Attenuation2;  // 0x5c
+    float Theta;  // 0x60
+    float Phi;  // 0x64
+};
+
+enum _D3DSHADEMODE {
+    D3DSHADE_FLAT = 1,
+    D3DSHADE_GOURAUD,
+    D3DSHADE_PHONG,
+    D3DSHADE_FORCE_DWORD = 0x7fffffff,
+};
+
+enum _D3DFILLMODE {
+    D3DFILL_POINT = 1,
+    D3DFILL_WIREFRAME,
+    D3DFILL_SOLID,
+    D3DFILL_FORCE_DWORD = 0x7fffffff,
+};
+
+enum _D3DBLEND {
+    D3DBLEND_ZERO = 1,
+    D3DBLEND_ONE,
+    D3DBLEND_SRCCOLOR,
+    D3DBLEND_INVSRCCOLOR,
+    D3DBLEND_SRCALPHA,
+    D3DBLEND_INVSRCALPHA,
+    D3DBLEND_DESTALPHA,
+    D3DBLEND_INVDESTALPHA,
+    D3DBLEND_DESTCOLOR,
+    D3DBLEND_INVDESTCOLOR,
+    D3DBLEND_SRCALPHASAT,
+    D3DBLEND_BOTHSRCALPHA,
+    D3DBLEND_BOTHINVSRCALPHA,
+    D3DBLEND_BLENDFACTOR,
+    D3DBLEND_INVBLENDFACTOR,
+    D3DBLEND_SRCCOLOR2,
+    D3DBLEND_INVSRCCOLOR2,
+    D3DBLEND_FORCE_DWORD = 0x7fffffff,
+};
+
+enum _D3DBLENDOP {
+    D3DBLENDOP_ADD = 1,
+    D3DBLENDOP_SUBTRACT,
+    D3DBLENDOP_REVSUBTRACT,
+    D3DBLENDOP_MIN,
+    D3DBLENDOP_MAX,
+    D3DBLENDOP_FORCE_DWORD = 0x7fffffff,
+};
+
+enum _D3DTEXTUREADDRESS {
+    D3DTADDRESS_WRAP = 1,
+    D3DTADDRESS_MIRROR,
+    D3DTADDRESS_CLAMP,
+    D3DTADDRESS_BORDER,
+    D3DTADDRESS_MIRRORONCE,
+    D3DTADDRESS_FORCE_DWORD = 0x7fffffff,
+};
+
+enum _D3DCULL {
+    D3DCULL_NONE = 1,
+    D3DCULL_CW,
+    D3DCULL_CCW,
+    D3DCULL_FORCE_DWORD = 0x7fffffff,
+};
+
+enum _D3DCMPFUNC {
+    D3DCMP_NEVER = 1,
+    D3DCMP_LESS,
+    D3DCMP_EQUAL,
+    D3DCMP_LESSEQUAL,
+    D3DCMP_GREATER,
+    D3DCMP_NOTEQUAL,
+    D3DCMP_GREATEREQUAL,
+    D3DCMP_ALWAYS,
+    D3DCMP_FORCE_DWORD = 0x7fffffff,
+};
+
+enum _D3DSTENCILOP {
+    D3DSTENCILOP_KEEP = 1,
+    D3DSTENCILOP_ZERO,
+    D3DSTENCILOP_REPLACE,
+    D3DSTENCILOP_INCRSAT,
+    D3DSTENCILOP_DECRSAT,
+    D3DSTENCILOP_INVERT,
+    D3DSTENCILOP_INCR,
+    D3DSTENCILOP_DECR,
+    D3DSTENCILOP_FORCE_DWORD = 0x7fffffff,
+};
+
+enum _D3DFOGMODE {
+    D3DFOG_NONE,
+    D3DFOG_EXP,
+    D3DFOG_EXP2,
+    D3DFOG_LINEAR,
+    D3DFOG_FORCE_DWORD = 0x7fffffff,
+};
+
+enum _D3DZBUFFERTYPE {
+    D3DZB_FALSE,
+    D3DZB_TRUE,
+    D3DZB_USEW,
+    D3DZB_FORCE_DWORD = 0x7fffffff,
+};
+
+enum _D3DPRIMITIVETYPE {
+    D3DPT_POINTLIST = 1,
+    D3DPT_LINELIST,
+    D3DPT_LINESTRIP,
+    D3DPT_TRIANGLELIST,
+    D3DPT_TRIANGLESTRIP,
+    D3DPT_TRIANGLEFAN,
+    D3DPT_FORCE_DWORD = 0x7fffffff,
+};
+
+enum _D3DTRANSFORMSTATETYPE {
+    D3DTS_VIEW = 2,
+    D3DTS_PROJECTION,
+    D3DTS_TEXTURE0 = 16,
+    D3DTS_TEXTURE1,
+    D3DTS_TEXTURE2,
+    D3DTS_TEXTURE3,
+    D3DTS_TEXTURE4,
+    D3DTS_TEXTURE5,
+    D3DTS_TEXTURE6,
+    D3DTS_TEXTURE7,
+    D3DTS_FORCE_DWORD = 0x7fffffff,
+};
+
+enum _D3DRENDERSTATETYPE {
+    D3DRS_ZENABLE = 7,
+    D3DRS_FILLMODE,
+    D3DRS_SHADEMODE,
+    D3DRS_ZWRITEENABLE = 14,
+    D3DRS_ALPHATESTENABLE,
+    D3DRS_LASTPIXEL,
+    D3DRS_SRCBLEND = 19,
+    D3DRS_DESTBLEND,
+    D3DRS_CULLMODE = 22,
+    D3DRS_ZFUNC,
+    D3DRS_ALPHAREF,
+    D3DRS_ALPHAFUNC,
+    D3DRS_DITHERENABLE,
+    D3DRS_ALPHABLENDENABLE,
+    D3DRS_FOGENABLE,
+    D3DRS_SPECULARENABLE,
+    D3DRS_FOGCOLOR = 34,
+    D3DRS_FOGTABLEMODE,
+    D3DRS_FOGSTART,
+    D3DRS_FOGEND,
+    D3DRS_FOGDENSITY,
+    D3DRS_RANGEFOGENABLE = 48,
+    D3DRS_STENCILENABLE = 52,
+    D3DRS_STENCILFAIL,
+    D3DRS_STENCILZFAIL,
+    D3DRS_STENCILPASS,
+    D3DRS_STENCILFUNC,
+    D3DRS_STENCILREF,
+    D3DRS_STENCILMASK,
+    D3DRS_STENCILWRITEMASK,
+    D3DRS_TEXTUREFACTOR,
+    D3DRS_WRAP0 = 128,
+    D3DRS_WRAP1,
+    D3DRS_WRAP2,
+    D3DRS_WRAP3,
+    D3DRS_WRAP4,
+    D3DRS_WRAP5,
+    D3DRS_WRAP6,
+    D3DRS_WRAP7,
+    D3DRS_CLIPPING,
+    D3DRS_LIGHTING,
+    D3DRS_AMBIENT = 139,
+    D3DRS_FOGVERTEXMODE,
+    D3DRS_COLORVERTEX,
+    D3DRS_LOCALVIEWER,
+    D3DRS_NORMALIZENORMALS,
+    D3DRS_DIFFUSEMATERIALSOURCE = 145,
+    D3DRS_SPECULARMATERIALSOURCE,
+    D3DRS_AMBIENTMATERIALSOURCE,
+    D3DRS_EMISSIVEMATERIALSOURCE,
+    D3DRS_VERTEXBLEND = 151,
+    D3DRS_CLIPPLANEENABLE,
+    D3DRS_POINTSIZE = 154,
+    D3DRS_POINTSIZE_MIN,
+    D3DRS_POINTSPRITEENABLE,
+    D3DRS_POINTSCALEENABLE,
+    D3DRS_POINTSCALE_A,
+    D3DRS_POINTSCALE_B,
+    D3DRS_POINTSCALE_C,
+    D3DRS_MULTISAMPLEANTIALIAS,
+    D3DRS_MULTISAMPLEMASK,
+    D3DRS_PATCHEDGESTYLE,
+    D3DRS_DEBUGMONITORTOKEN = 165,
+    D3DRS_POINTSIZE_MAX,
+    D3DRS_INDEXEDVERTEXBLENDENABLE,
+    D3DRS_COLORWRITEENABLE,
+    D3DRS_TWEENFACTOR = 170,
+    D3DRS_BLENDOP,
+    D3DRS_POSITIONDEGREE,
+    D3DRS_NORMALDEGREE,
+    D3DRS_SCISSORTESTENABLE,
+    D3DRS_SLOPESCALEDEPTHBIAS,
+    D3DRS_ANTIALIASEDLINEENABLE,
+    D3DRS_MINTESSELLATIONLEVEL = 178,
+    D3DRS_MAXTESSELLATIONLEVEL,
+    D3DRS_ADAPTIVETESS_X,
+    D3DRS_ADAPTIVETESS_Y,
+    D3DRS_ADAPTIVETESS_Z,
+    D3DRS_ADAPTIVETESS_W,
+    D3DRS_ENABLEADAPTIVETESSELLATION,
+    D3DRS_TWOSIDEDSTENCILMODE,
+    D3DRS_CCW_STENCILFAIL,
+    D3DRS_CCW_STENCILZFAIL,
+    D3DRS_CCW_STENCILPASS,
+    D3DRS_CCW_STENCILFUNC,
+    D3DRS_COLORWRITEENABLE1,
+    D3DRS_COLORWRITEENABLE2,
+    D3DRS_COLORWRITEENABLE3,
+    D3DRS_BLENDFACTOR,
+    D3DRS_SRGBWRITEENABLE,
+    D3DRS_DEPTHBIAS,
+    D3DRS_WRAP8 = 198,
+    D3DRS_WRAP9,
+    D3DRS_WRAP10,
+    D3DRS_WRAP11,
+    D3DRS_WRAP12,
+    D3DRS_WRAP13,
+    D3DRS_WRAP14,
+    D3DRS_WRAP15,
+    D3DRS_SEPARATEALPHABLENDENABLE,
+    D3DRS_SRCBLENDALPHA,
+    D3DRS_DESTBLENDALPHA,
+    D3DRS_BLENDOPALPHA,
+    D3DRS_FORCE_DWORD = 0x7fffffff,
+};
+
+enum _D3DMATERIALCOLORSOURCE {
+    D3DMCS_MATERIAL,
+    D3DMCS_COLOR1,
+    D3DMCS_COLOR2,
+    D3DMCS_FORCE_DWORD = 0x7fffffff,
+};
+
+enum _D3DTEXTURESTAGESTATETYPE {
+    D3DTSS_COLOROP = 1,
+    D3DTSS_COLORARG1,
+    D3DTSS_COLORARG2,
+    D3DTSS_ALPHAOP,
+    D3DTSS_ALPHAARG1,
+    D3DTSS_ALPHAARG2,
+    D3DTSS_BUMPENVMAT00,
+    D3DTSS_BUMPENVMAT01,
+    D3DTSS_BUMPENVMAT10,
+    D3DTSS_BUMPENVMAT11,
+    D3DTSS_TEXCOORDINDEX,
+    D3DTSS_BUMPENVLSCALE = 22,
+    D3DTSS_BUMPENVLOFFSET,
+    D3DTSS_TEXTURETRANSFORMFLAGS,
+    D3DTSS_COLORARG0 = 26,
+    D3DTSS_ALPHAARG0,
+    D3DTSS_RESULTARG,
+    D3DTSS_CONSTANT = 32,
+    D3DTSS_FORCE_DWORD = 0x7fffffff,
+};
+
+enum _D3DSAMPLERSTATETYPE {
+    D3DSAMP_ADDRESSU = 1,
+    D3DSAMP_ADDRESSV,
+    D3DSAMP_ADDRESSW,
+    D3DSAMP_BORDERCOLOR,
+    D3DSAMP_MAGFILTER,
+    D3DSAMP_MINFILTER,
+    D3DSAMP_MIPFILTER,
+    D3DSAMP_MIPMAPLODBIAS,
+    D3DSAMP_MAXMIPLEVEL,
+    D3DSAMP_MAXANISOTROPY,
+    D3DSAMP_SRGBTEXTURE,
+    D3DSAMP_ELEMENTINDEX,
+    D3DSAMP_DMAPOFFSET,
+    D3DSAMP_FORCE_DWORD = 0x7fffffff,
+};
+
+enum _D3DTEXTUREOP {
+    D3DTOP_DISABLE = 1,
+    D3DTOP_SELECTARG1,
+    D3DTOP_SELECTARG2,
+    D3DTOP_MODULATE,
+    D3DTOP_MODULATE2X,
+    D3DTOP_MODULATE4X,
+    D3DTOP_ADD,
+    D3DTOP_ADDSIGNED,
+    D3DTOP_ADDSIGNED2X,
+    D3DTOP_SUBTRACT,
+    D3DTOP_ADDSMOOTH,
+    D3DTOP_BLENDDIFFUSEALPHA,
+    D3DTOP_BLENDTEXTUREALPHA,
+    D3DTOP_BLENDFACTORALPHA,
+    D3DTOP_BLENDTEXTUREALPHAPM,
+    D3DTOP_BLENDCURRENTALPHA,
+    D3DTOP_PREMODULATE,
+    D3DTOP_MODULATEALPHA_ADDCOLOR,
+    D3DTOP_MODULATECOLOR_ADDALPHA,
+    D3DTOP_MODULATEINVALPHA_ADDCOLOR,
+    D3DTOP_MODULATEINVCOLOR_ADDALPHA,
+    D3DTOP_BUMPENVMAP,
+    D3DTOP_BUMPENVMAPLUMINANCE,
+    D3DTOP_DOTPRODUCT3,
+    D3DTOP_MULTIPLYADD,
+    D3DTOP_LERP,
+    D3DTOP_FORCE_DWORD = 0x7fffffff,
+};
+
+enum _D3DTEXTUREFILTERTYPE {
+    D3DTEXF_NONE,
+    D3DTEXF_POINT,
+    D3DTEXF_LINEAR,
+    D3DTEXF_ANISOTROPIC,
+    D3DTEXF_PYRAMIDALQUAD = 6,
+    D3DTEXF_GAUSSIANQUAD,
+    D3DTEXF_CONVOLUTIONMONO,
+    D3DTEXF_FORCE_DWORD = 0x7fffffff,
+};
+
+enum _D3DDECLUSAGE {
+    D3DDECLUSAGE_POSITION,
+    D3DDECLUSAGE_BLENDWEIGHT,
+    D3DDECLUSAGE_BLENDINDICES,
+    D3DDECLUSAGE_NORMAL,
+    D3DDECLUSAGE_PSIZE,
+    D3DDECLUSAGE_TEXCOORD,
+    D3DDECLUSAGE_TANGENT,
+    D3DDECLUSAGE_BINORMAL,
+    D3DDECLUSAGE_TESSFACTOR,
+    D3DDECLUSAGE_POSITIONT,
+    D3DDECLUSAGE_COLOR,
+    D3DDECLUSAGE_FOG,
+    D3DDECLUSAGE_DEPTH,
+    D3DDECLUSAGE_SAMPLE,
+};
+
+enum _D3DDECLMETHOD {
+    D3DDECLMETHOD_DEFAULT,
+    D3DDECLMETHOD_PARTIALU,
+    D3DDECLMETHOD_PARTIALV,
+    D3DDECLMETHOD_CROSSUV,
+    D3DDECLMETHOD_UV,
+    D3DDECLMETHOD_LOOKUP,
+    D3DDECLMETHOD_LOOKUPPRESAMPLED,
+};
+
+enum _D3DDECLTYPE {
+    D3DDECLTYPE_FLOAT1,
+    D3DDECLTYPE_FLOAT2,
+    D3DDECLTYPE_FLOAT3,
+    D3DDECLTYPE_FLOAT4,
+    D3DDECLTYPE_D3DCOLOR,
+    D3DDECLTYPE_UBYTE4,
+    D3DDECLTYPE_SHORT2,
+    D3DDECLTYPE_SHORT4,
+    D3DDECLTYPE_UBYTE4N,
+    D3DDECLTYPE_SHORT2N,
+    D3DDECLTYPE_SHORT4N,
+    D3DDECLTYPE_USHORT2N,
+    D3DDECLTYPE_USHORT4N,
+    D3DDECLTYPE_UDEC3,
+    D3DDECLTYPE_DEC3N,
+    D3DDECLTYPE_FLOAT16_2,
+    D3DDECLTYPE_FLOAT16_4,
+    D3DDECLTYPE_UNUSED,
+};
+
+struct _D3DVERTEXELEMENT9 {
+    unsigned short Stream;  // 0x0
+    unsigned short Offset;  // 0x2
+    unsigned char Type;  // 0x4
+    unsigned char Method;  // 0x5
+    unsigned char Usage;  // 0x6
+    unsigned char UsageIndex;  // 0x7
+};
+
+enum _D3DSHADER_INSTRUCTION_OPCODE_TYPE {
+    D3DSIO_NOP,
+    D3DSIO_MOV,
+    D3DSIO_ADD,
+    D3DSIO_SUB,
+    D3DSIO_MAD,
+    D3DSIO_MUL,
+    D3DSIO_RCP,
+    D3DSIO_RSQ,
+    D3DSIO_DP3,
+    D3DSIO_DP4,
+    D3DSIO_MIN,
+    D3DSIO_MAX,
+    D3DSIO_SLT,
+    D3DSIO_SGE,
+    D3DSIO_EXP,
+    D3DSIO_LOG,
+    D3DSIO_LIT,
+    D3DSIO_DST,
+    D3DSIO_LRP,
+    D3DSIO_FRC,
+    D3DSIO_M4x4,
+    D3DSIO_M4x3,
+    D3DSIO_M3x4,
+    D3DSIO_M3x3,
+    D3DSIO_M3x2,
+    D3DSIO_CALL,
+    D3DSIO_CALLNZ,
+    D3DSIO_LOOP,
+    D3DSIO_RET,
+    D3DSIO_ENDLOOP,
+    D3DSIO_LABEL,
+    D3DSIO_DCL,
+    D3DSIO_POW,
+    D3DSIO_CRS,
+    D3DSIO_SGN,
+    D3DSIO_ABS,
+    D3DSIO_NRM,
+    D3DSIO_SINCOS,
+    D3DSIO_REP,
+    D3DSIO_ENDREP,
+    D3DSIO_IF,
+    D3DSIO_IFC,
+    D3DSIO_ELSE,
+    D3DSIO_ENDIF,
+    D3DSIO_BREAK,
+    D3DSIO_BREAKC,
+    D3DSIO_MOVA,
+    D3DSIO_DEFB,
+    D3DSIO_DEFI,
+    D3DSIO_TEXCOORD = 64,
+    D3DSIO_TEXKILL,
+    D3DSIO_TEX,
+    D3DSIO_TEXBEM,
+    D3DSIO_TEXBEML,
+    D3DSIO_TEXREG2AR,
+    D3DSIO_TEXREG2GB,
+    D3DSIO_TEXM3x2PAD,
+    D3DSIO_TEXM3x2TEX,
+    D3DSIO_TEXM3x3PAD,
+    D3DSIO_TEXM3x3TEX,
+    D3DSIO_RESERVED0,
+    D3DSIO_TEXM3x3SPEC,
+    D3DSIO_TEXM3x3VSPEC,
+    D3DSIO_EXPP,
+    D3DSIO_LOGP,
+    D3DSIO_CND,
+    D3DSIO_DEF,
+    D3DSIO_TEXREG2RGB,
+    D3DSIO_TEXDP3TEX,
+    D3DSIO_TEXM3x2DEPTH,
+    D3DSIO_TEXDP3,
+    D3DSIO_TEXM3x3,
+    D3DSIO_TEXDEPTH,
+    D3DSIO_CMP,
+    D3DSIO_BEM,
+    D3DSIO_DP2ADD,
+    D3DSIO_DSX,
+    D3DSIO_DSY,
+    D3DSIO_TEXLDD,
+    D3DSIO_SETP,
+    D3DSIO_TEXLDL,
+    D3DSIO_BREAKP,
+    D3DSIO_PHASE = 0xfffd,
+    D3DSIO_COMMENT,
+    D3DSIO_END,
+    D3DSIO_FORCE_DWORD = 0x7fffffff,
+};
+
+enum _D3DSHADER_COMPARISON {
+    D3DSPC_RESERVED0,
+    D3DSPC_GT,
+    D3DSPC_EQ,
+    D3DSPC_GE,
+    D3DSPC_LT,
+    D3DSPC_NE,
+    D3DSPC_LE,
+    D3DSPC_RESERVED1,
+};
+
+enum _D3DSAMPLER_TEXTURE_TYPE {
+    D3DSTT_UNKNOWN,
+    D3DSTT_2D = 0x10000000,
+    D3DSTT_CUBE = 0x18000000,
+    D3DSTT_VOLUME = 0x20000000,
+    D3DSTT_FORCE_DWORD = 0x7fffffff,
+};
+
+enum _D3DSHADER_PARAM_REGISTER_TYPE {
+    D3DSPR_TEMP,
+    D3DSPR_INPUT,
+    D3DSPR_CONST,
+    D3DSPR_ADDR,
+    D3DSPR_TEXTURE = 3,
+    D3DSPR_RASTOUT,
+    D3DSPR_ATTROUT,
+    D3DSPR_TEXCRDOUT,
+    D3DSPR_OUTPUT = 6,
+    D3DSPR_CONSTINT,
+    D3DSPR_COLOROUT,
+    D3DSPR_DEPTHOUT,
+    D3DSPR_SAMPLER,
+    D3DSPR_CONST2,
+    D3DSPR_CONST3,
+    D3DSPR_CONST4,
+    D3DSPR_CONSTBOOL,
+    D3DSPR_LOOP,
+    D3DSPR_TEMPFLOAT16,
+    D3DSPR_MISCTYPE,
+    D3DSPR_LABEL,
+    D3DSPR_PREDICATE,
+    D3DSPR_FORCE_DWORD = 0x7fffffff,
+};
+
+enum _D3DSHADER_MISCTYPE_OFFSETS {
+    D3DSMO_POSITION,
+    D3DSMO_FACE,
+};
+
+enum _D3DVS_RASTOUT_OFFSETS {
+    D3DSRO_POSITION,
+    D3DSRO_FOG,
+    D3DSRO_POINT_SIZE,
+    D3DSRO_FORCE_DWORD = 0x7fffffff,
+};
+
+enum _D3DVS_ADDRESSMODE_TYPE {
+    D3DVS_ADDRMODE_ABSOLUTE,
+    D3DVS_ADDRMODE_RELATIVE = 0x2000,
+    D3DVS_ADDRMODE_FORCE_DWORD = 0x7fffffff,
+};
+
+enum _D3DSHADER_ADDRESSMODE_TYPE {
+    D3DSHADER_ADDRMODE_ABSOLUTE,
+    D3DSHADER_ADDRMODE_RELATIVE = 0x2000,
+    D3DSHADER_ADDRMODE_FORCE_DWORD = 0x7fffffff,
+};
+
+enum _D3DSHADER_PARAM_SRCMOD_TYPE {
+    D3DSPSM_NONE,
+    D3DSPSM_NEG = 0x1000000,
+    D3DSPSM_BIAS = 0x2000000,
+    D3DSPSM_BIASNEG = 0x3000000,
+    D3DSPSM_SIGN = 0x4000000,
+    D3DSPSM_SIGNNEG = 0x5000000,
+    D3DSPSM_COMP = 0x6000000,
+    D3DSPSM_X2 = 0x7000000,
+    D3DSPSM_X2NEG = 0x8000000,
+    D3DSPSM_DZ = 0x9000000,
+    D3DSPSM_DW = 0xa000000,
+    D3DSPSM_ABS = 0xb000000,
+    D3DSPSM_ABSNEG = 0xc000000,
+    D3DSPSM_NOT = 0xd000000,
+    D3DSPSM_FORCE_DWORD = 0x7fffffff,
+};
+
+enum _D3DBASISTYPE {
+    D3DBASIS_BEZIER,
+    D3DBASIS_BSPLINE,
+    D3DBASIS_CATMULL_ROM,
+    D3DBASIS_FORCE_DWORD = 0x7fffffff,
+};
+
+enum _D3DDEGREETYPE {
+    D3DDEGREE_LINEAR = 1,
+    D3DDEGREE_QUADRATIC,
+    D3DDEGREE_CUBIC,
+    D3DDEGREE_QUINTIC = 5,
+    D3DDEGREE_FORCE_DWORD = 0x7fffffff,
+};
+
+enum _D3DPATCHEDGESTYLE {
+    D3DPATCHEDGE_DISCRETE,
+    D3DPATCHEDGE_CONTINUOUS,
+    D3DPATCHEDGE_FORCE_DWORD = 0x7fffffff,
+};
+
+enum _D3DSTATEBLOCKTYPE {
+    D3DSBT_ALL = 1,
+    D3DSBT_PIXELSTATE,
+    D3DSBT_VERTEXSTATE,
+    D3DSBT_FORCE_DWORD = 0x7fffffff,
+};
+
+enum _D3DVERTEXBLENDFLAGS {
+    D3DVBF_DISABLE,
+    D3DVBF_1WEIGHTS,
+    D3DVBF_2WEIGHTS,
+    D3DVBF_3WEIGHTS,
+    D3DVBF_TWEENING = 255,
+    D3DVBF_0WEIGHTS,
+    D3DVBF_FORCE_DWORD = 0x7fffffff,
+};
+
+enum _D3DTEXTURETRANSFORMFLAGS {
+    D3DTTFF_DISABLE,
+    D3DTTFF_COUNT1,
+    D3DTTFF_COUNT2,
+    D3DTTFF_COUNT3,
+    D3DTTFF_COUNT4,
+    D3DTTFF_PROJECTED = 256,
+    D3DTTFF_FORCE_DWORD = 0x7fffffff,
+};
+
+enum _D3DDEVTYPE {
+    D3DDEVTYPE_HAL = 1,
+    D3DDEVTYPE_REF,
+    D3DDEVTYPE_SW,
+    D3DDEVTYPE_NULLREF,
+    D3DDEVTYPE_FORCE_DWORD = 0x7fffffff,
+};
+
+enum _D3DMULTISAMPLE_TYPE {
+    D3DMULTISAMPLE_NONE,
+    D3DMULTISAMPLE_NONMASKABLE,
+    D3DMULTISAMPLE_2_SAMPLES,
+    D3DMULTISAMPLE_3_SAMPLES,
+    D3DMULTISAMPLE_4_SAMPLES,
+    D3DMULTISAMPLE_5_SAMPLES,
+    D3DMULTISAMPLE_6_SAMPLES,
+    D3DMULTISAMPLE_7_SAMPLES,
+    D3DMULTISAMPLE_8_SAMPLES,
+    D3DMULTISAMPLE_9_SAMPLES,
+    D3DMULTISAMPLE_10_SAMPLES,
+    D3DMULTISAMPLE_11_SAMPLES,
+    D3DMULTISAMPLE_12_SAMPLES,
+    D3DMULTISAMPLE_13_SAMPLES,
+    D3DMULTISAMPLE_14_SAMPLES,
+    D3DMULTISAMPLE_15_SAMPLES,
+    D3DMULTISAMPLE_16_SAMPLES,
+    D3DMULTISAMPLE_FORCE_DWORD = 0x7fffffff,
+};
+
+enum _D3DFORMAT {
+    D3DFMT_UNKNOWN,
+    D3DFMT_R8G8B8 = 20,
+    D3DFMT_A8R8G8B8,
+    D3DFMT_X8R8G8B8,
+    D3DFMT_R5G6B5,
+    D3DFMT_X1R5G5B5,
+    D3DFMT_A1R5G5B5,
+    D3DFMT_A4R4G4B4,
+    D3DFMT_R3G3B2,
+    D3DFMT_A8,
+    D3DFMT_A8R3G3B2,
+    D3DFMT_X4R4G4B4,
+    D3DFMT_A2B10G10R10,
+    D3DFMT_A8B8G8R8,
+    D3DFMT_X8B8G8R8,
+    D3DFMT_G16R16,
+    D3DFMT_A2R10G10B10,
+    D3DFMT_A16B16G16R16,
+    D3DFMT_A8P8 = 40,
+    D3DFMT_P8,
+    D3DFMT_L8 = 50,
+    D3DFMT_A8L8,
+    D3DFMT_A4L4,
+    D3DFMT_V8U8 = 60,
+    D3DFMT_L6V5U5,
+    D3DFMT_X8L8V8U8,
+    D3DFMT_Q8W8V8U8,
+    D3DFMT_V16U16,
+    D3DFMT_A2W10V10U10 = 67,
+    D3DFMT_UYVY = 0x59565955,
+    D3DFMT_R8G8_B8G8 = 0x47424752,
+    D3DFMT_YUY2 = 0x32595559,
+    D3DFMT_G8R8_G8B8 = 0x42475247,
+    D3DFMT_DXT1 = 0x31545844,
+    D3DFMT_DXT2 = 0x32545844,
+    D3DFMT_DXT3 = 0x33545844,
+    D3DFMT_DXT4 = 0x34545844,
+    D3DFMT_DXT5 = 0x35545844,
+    D3DFMT_D16_LOCKABLE = 70,
+    D3DFMT_D32,
+    D3DFMT_D15S1 = 73,
+    D3DFMT_D24S8 = 75,
+    D3DFMT_D24X8 = 77,
+    D3DFMT_D24X4S4 = 79,
+    D3DFMT_D16,
+    D3DFMT_D32F_LOCKABLE = 82,
+    D3DFMT_D24FS8,
+    D3DFMT_D32_LOCKABLE,
+    D3DFMT_S8_LOCKABLE,
+    D3DFMT_L16 = 81,
+    D3DFMT_VERTEXDATA = 100,
+    D3DFMT_INDEX16,
+    D3DFMT_INDEX32,
+    D3DFMT_Q16W16V16U16 = 110,
+    D3DFMT_MULTI2_ARGB8 = 0x3154454d,
+    D3DFMT_R16F = 111,
+    D3DFMT_G16R16F,
+    D3DFMT_A16B16G16R16F,
+    D3DFMT_R32F,
+    D3DFMT_G32R32F,
+    D3DFMT_A32B32G32R32F,
+    D3DFMT_CxV8U8,
+    D3DFMT_A1,
+    D3DFMT_A2B10G10R10_XR_BIAS,
+    D3DFMT_BINARYBUFFER = 199,
+    D3DFMT_FORCE_DWORD = 0x7fffffff,
+};
+
+struct _D3DDISPLAYMODE {
+    unsigned int Width;  // 0x0
+    unsigned int Height;  // 0x4
+    unsigned int RefreshRate;  // 0x8
+    _D3DFORMAT Format;  // 0xc
+};
+
+struct _D3DDEVICE_CREATION_PARAMETERS {
+    unsigned int AdapterOrdinal;  // 0x0
+    _D3DDEVTYPE DeviceType;  // 0x4
+    HWND__ * hFocusWindow;  // 0x8
+    unsigned long BehaviorFlags;  // 0x10
+};
+
+enum _D3DSWAPEFFECT {
+    D3DSWAPEFFECT_DISCARD = 1,
+    D3DSWAPEFFECT_FLIP,
+    D3DSWAPEFFECT_COPY,
+    D3DSWAPEFFECT_OVERLAY,
+    D3DSWAPEFFECT_FLIPEX,
+    D3DSWAPEFFECT_FORCE_DWORD = 0x7fffffff,
+};
+
+enum _D3DPOOL {
+    D3DPOOL_DEFAULT,
+    D3DPOOL_MANAGED,
+    D3DPOOL_SYSTEMMEM,
+    D3DPOOL_SCRATCH,
+    D3DPOOL_FORCE_DWORD = 0x7fffffff,
+};
+
+struct _D3DPRESENT_PARAMETERS_ {
+    unsigned int BackBufferWidth;  // 0x0
+    unsigned int BackBufferHeight;  // 0x4
+    _D3DFORMAT BackBufferFormat;  // 0x8
+    unsigned int BackBufferCount;  // 0xc
+    _D3DMULTISAMPLE_TYPE MultiSampleType;  // 0x10
+    unsigned long MultiSampleQuality;  // 0x14
+    _D3DSWAPEFFECT SwapEffect;  // 0x18
+    HWND__ * hDeviceWindow;  // 0x20
+    int Windowed;  // 0x28
+    int EnableAutoDepthStencil;  // 0x2c
+    _D3DFORMAT AutoDepthStencilFormat;  // 0x30
+    unsigned long Flags;  // 0x34
+    unsigned int FullScreen_RefreshRateInHz;  // 0x38
+    unsigned int PresentationInterval;  // 0x3c
+};
+
+struct _D3DGAMMARAMP {
+    unsigned short red[256];  // 0x0
+    unsigned short green[256];  // 0x200
+    unsigned short blue[256];  // 0x400
+};
+
+enum _D3DBACKBUFFER_TYPE {
+    D3DBACKBUFFER_TYPE_MONO,
+    D3DBACKBUFFER_TYPE_LEFT,
+    D3DBACKBUFFER_TYPE_RIGHT,
+    D3DBACKBUFFER_TYPE_FORCE_DWORD = 0x7fffffff,
+};
+
+enum _D3DRESOURCETYPE {
+    D3DRTYPE_SURFACE = 1,
+    D3DRTYPE_VOLUME,
+    D3DRTYPE_TEXTURE,
+    D3DRTYPE_VOLUMETEXTURE,
+    D3DRTYPE_CUBETEXTURE,
+    D3DRTYPE_VERTEXBUFFER,
+    D3DRTYPE_INDEXBUFFER,
+    D3DRTYPE_FORCE_DWORD = 0x7fffffff,
+};
+
+enum _D3DCUBEMAP_FACES {
+    D3DCUBEMAP_FACE_POSITIVE_X,
+    D3DCUBEMAP_FACE_NEGATIVE_X,
+    D3DCUBEMAP_FACE_POSITIVE_Y,
+    D3DCUBEMAP_FACE_NEGATIVE_Y,
+    D3DCUBEMAP_FACE_POSITIVE_Z,
+    D3DCUBEMAP_FACE_NEGATIVE_Z,
+    D3DCUBEMAP_FACE_FORCE_DWORD = 0x7fffffff,
+};
+
+struct _D3DVERTEXBUFFER_DESC {
+    _D3DFORMAT Format;  // 0x0
+    _D3DRESOURCETYPE Type;  // 0x4
+    unsigned long Usage;  // 0x8
+    _D3DPOOL Pool;  // 0xc
+    unsigned int Size;  // 0x10
+    unsigned long FVF;  // 0x14
+};
+
+struct _D3DINDEXBUFFER_DESC {
+    _D3DFORMAT Format;  // 0x0
+    _D3DRESOURCETYPE Type;  // 0x4
+    unsigned long Usage;  // 0x8
+    _D3DPOOL Pool;  // 0xc
+    unsigned int Size;  // 0x10
+};
+
+struct _D3DSURFACE_DESC {
+    _D3DFORMAT Format;  // 0x0
+    _D3DRESOURCETYPE Type;  // 0x4
+    unsigned long Usage;  // 0x8
+    _D3DPOOL Pool;  // 0xc
+    _D3DMULTISAMPLE_TYPE MultiSampleType;  // 0x10
+    unsigned long MultiSampleQuality;  // 0x14
+    unsigned int Width;  // 0x18
+    unsigned int Height;  // 0x1c
+};
+
+struct _D3DVOLUME_DESC {
+    _D3DFORMAT Format;  // 0x0
+    _D3DRESOURCETYPE Type;  // 0x4
+    unsigned long Usage;  // 0x8
+    _D3DPOOL Pool;  // 0xc
+    unsigned int Width;  // 0x10
+    unsigned int Height;  // 0x14
+    unsigned int Depth;  // 0x18
+};
+
+struct _D3DLOCKED_RECT {
+    int Pitch;  // 0x0
+    void * pBits;  // 0x8
+};
+
+struct _D3DBOX {
+    unsigned int Left;  // 0x0
+    unsigned int Top;  // 0x4
+    unsigned int Right;  // 0x8
+    unsigned int Bottom;  // 0xc
+    unsigned int Front;  // 0x10
+    unsigned int Back;  // 0x14
+};
+
+struct _D3DLOCKED_BOX {
+    int RowPitch;  // 0x0
+    int SlicePitch;  // 0x4
+    void * pBits;  // 0x8
+};
+
+struct _D3DRANGE {
+    unsigned int Offset;  // 0x0
+    unsigned int Size;  // 0x4
+};
+
+struct _D3DRECTPATCH_INFO {
+    unsigned int StartVertexOffsetWidth;  // 0x0
+    unsigned int StartVertexOffsetHeight;  // 0x4
+    unsigned int Width;  // 0x8
+    unsigned int Height;  // 0xc
+    unsigned int Stride;  // 0x10
+    _D3DBASISTYPE Basis;  // 0x14
+    _D3DDEGREETYPE Degree;  // 0x18
+};
+
+struct _D3DTRIPATCH_INFO {
+    unsigned int StartVertexOffset;  // 0x0
+    unsigned int NumVertices;  // 0x4
+    _D3DBASISTYPE Basis;  // 0x8
+    _D3DDEGREETYPE Degree;  // 0xc
+};
+
+struct _D3DADAPTER_IDENTIFIER9 {
+    char Driver[512];  // 0x0
+    char Description[512];  // 0x200
+    char DeviceName[32];  // 0x400
+    _LARGE_INTEGER DriverVersion;  // 0x420
+    unsigned long VendorId;  // 0x428
+    unsigned long DeviceId;  // 0x42c
+    unsigned long SubSysId;  // 0x430
+    unsigned long Revision;  // 0x434
+    _GUID DeviceIdentifier;  // 0x438
+    unsigned long WHQLLevel;  // 0x448
+};
+
+struct _D3DRASTER_STATUS {
+    int InVBlank;  // 0x0
+    unsigned int ScanLine;  // 0x4
+};
+
+enum _D3DDEBUGMONITORTOKENS {
+    D3DDMT_ENABLE,
+    D3DDMT_DISABLE,
+    D3DDMT_FORCE_DWORD = 0x7fffffff,
+};
+
+enum _D3DQUERYTYPE {
+    D3DQUERYTYPE_VCACHE = 4,
+    D3DQUERYTYPE_RESOURCEMANAGER,
+    D3DQUERYTYPE_VERTEXSTATS,
+    D3DQUERYTYPE_EVENT = 8,
+    D3DQUERYTYPE_OCCLUSION,
+    D3DQUERYTYPE_TIMESTAMP,
+    D3DQUERYTYPE_TIMESTAMPDISJOINT,
+    D3DQUERYTYPE_TIMESTAMPFREQ,
+    D3DQUERYTYPE_PIPELINETIMINGS,
+    D3DQUERYTYPE_INTERFACETIMINGS,
+    D3DQUERYTYPE_VERTEXTIMINGS,
+    D3DQUERYTYPE_PIXELTIMINGS,
+    D3DQUERYTYPE_BANDWIDTHTIMINGS,
+    D3DQUERYTYPE_CACHEUTILIZATION,
+    D3DQUERYTYPE_MEMORYPRESSURE,
+};
+
+struct _D3DRESOURCESTATS {
+    int bThrashing;  // 0x0
+    unsigned long ApproxBytesDownloaded;  // 0x4
+    unsigned long NumEvicts;  // 0x8
+    unsigned long NumVidCreates;  // 0xc
+    unsigned long LastPri;  // 0x10
+    unsigned long NumUsed;  // 0x14
+    unsigned long NumUsedInVidMem;  // 0x18
+    unsigned long WorkingSet;  // 0x1c
+    unsigned long WorkingSetBytes;  // 0x20
+    unsigned long TotalManaged;  // 0x24
+    unsigned long TotalBytes;  // 0x28
+};
+
+struct _D3DDEVINFO_RESOURCEMANAGER {
+    _D3DRESOURCESTATS stats[8];  // 0x0
+};
+
+struct _D3DDEVINFO_D3DVERTEXSTATS {
+    unsigned long NumRenderedTriangles;  // 0x0
+    unsigned long NumExtraClippingTriangles;  // 0x4
+};
+
+struct _D3DDEVINFO_VCACHE {
+    unsigned long Pattern;  // 0x0
+    unsigned long OptMethod;  // 0x4
+    unsigned long CacheSize;  // 0x8
+    unsigned long MagicNumber;  // 0xc
+};
+
+struct _D3DDEVINFO_D3D9PIPELINETIMINGS {
+    float VertexProcessingTimePercent;  // 0x0
+    float PixelProcessingTimePercent;  // 0x4
+    float OtherGPUProcessingTimePercent;  // 0x8
+    float GPUIdleTimePercent;  // 0xc
+};
+
+struct _D3DDEVINFO_D3D9INTERFACETIMINGS {
+    float WaitingForGPUToUseApplicationResourceTimePercent;  // 0x0
+    float WaitingForGPUToAcceptMoreCommandsTimePercent;  // 0x4
+    float WaitingForGPUToStayWithinLatencyTimePercent;  // 0x8
+    float WaitingForGPUExclusiveResourceTimePercent;  // 0xc
+    float WaitingForGPUOtherTimePercent;  // 0x10
+};
+
+struct _D3DDEVINFO_D3D9STAGETIMINGS {
+    float MemoryProcessingPercent;  // 0x0
+    float ComputationProcessingPercent;  // 0x4
+};
+
+struct _D3DDEVINFO_D3D9BANDWIDTHTIMINGS {
+    float MaxBandwidthUtilized;  // 0x0
+    float FrontEndUploadMemoryUtilizedPercent;  // 0x4
+    float VertexRateUtilizedPercent;  // 0x8
+    float TriangleSetupRateUtilizedPercent;  // 0xc
+    float FillRateUtilizedPercent;  // 0x10
+};
+
+struct _D3DDEVINFO_D3D9CACHEUTILIZATION {
+    float TextureCacheHitRate;  // 0x0
+    float PostTransformVertexCacheHitRate;  // 0x4
+};
+
+struct _D3DMEMORYPRESSURE {
+    unsigned __int64 BytesEvictedFromProcess;  // 0x0
+    unsigned __int64 SizeOfInefficientAllocation;  // 0x8
+    unsigned long LevelOfEfficiency;  // 0x10
+};
+
+enum _D3DCOMPOSERECTSOP {
+    D3DCOMPOSERECTS_COPY = 1,
+    D3DCOMPOSERECTS_OR,
+    D3DCOMPOSERECTS_AND,
+    D3DCOMPOSERECTS_NEG,
+    D3DCOMPOSERECTS_FORCE_DWORD = 0x7fffffff,
+};
+
+struct _D3DCOMPOSERECTDESC {
+    unsigned short X;  // 0x0
+    unsigned short Y;  // 0x2
+    unsigned short Width;  // 0x4
+    unsigned short Height;  // 0x6
+};
+
+struct _D3DCOMPOSERECTDESTINATION {
+    unsigned short SrcRectIndex;  // 0x0
+    unsigned short Reserved;  // 0x2
+    short X;  // 0x4
+    short Y;  // 0x6
+};
+
+struct _D3DPRESENTSTATS {
+    unsigned int PresentCount;  // 0x0
+    unsigned int PresentRefreshCount;  // 0x4
+    unsigned int SyncRefreshCount;  // 0x8
+    _LARGE_INTEGER SyncQPCTime;  // 0x10
+    _LARGE_INTEGER SyncGPUTime;  // 0x18
+};
+
+enum D3DSCANLINEORDERING {
+    D3DSCANLINEORDERING_UNKNOWN,
+    D3DSCANLINEORDERING_PROGRESSIVE,
+    D3DSCANLINEORDERING_INTERLACED,
+};
+
+struct D3DDISPLAYMODEEX {
+    unsigned int Size;  // 0x0
+    unsigned int Width;  // 0x4
+    unsigned int Height;  // 0x8
+    unsigned int RefreshRate;  // 0xc
+    _D3DFORMAT Format;  // 0x10
+    D3DSCANLINEORDERING ScanLineOrdering;  // 0x14
+};
+
+struct D3DDISPLAYMODEFILTER {
+    unsigned int Size;  // 0x0
+    _D3DFORMAT Format;  // 0x4
+    D3DSCANLINEORDERING ScanLineOrdering;  // 0x8
+};
+
+enum D3DDISPLAYROTATION {
+    D3DDISPLAYROTATION_IDENTITY = 1,
+    D3DDISPLAYROTATION_90,
+    D3DDISPLAYROTATION_180,
+    D3DDISPLAYROTATION_270,
+};
+
+struct _D3D_OMAC {
+    unsigned char Omac[16];  // 0x0
+};
+
+enum _D3DAUTHENTICATEDCHANNELTYPE {
+    D3DAUTHENTICATEDCHANNEL_D3D9 = 1,
+    D3DAUTHENTICATEDCHANNEL_DRIVER_SOFTWARE,
+    D3DAUTHENTICATEDCHANNEL_DRIVER_HARDWARE,
+};
+
+struct _D3DAUTHENTICATEDCHANNEL_QUERY_INPUT {
+    _GUID QueryType;  // 0x0
+    void * hChannel;  // 0x10
+    unsigned int SequenceNumber;  // 0x18
+};
+
+struct _D3DAUTHENTICATEDCHANNEL_QUERY_OUTPUT {
+    _D3D_OMAC omac;  // 0x0
+    _GUID QueryType;  // 0x10
+    void * hChannel;  // 0x20
+    unsigned int SequenceNumber;  // 0x28
+    long ReturnCode;  // 0x2c
+};
+
+struct _D3DAUTHENTICATEDCHANNEL_PROTECTION_FLAGS {
+    union {
+        struct {
+            unsigned int ProtectionEnabled : 1;  // 0x0
+            unsigned int OverlayOrFullscreenRequired : 1;  // 0x0
+            unsigned int Reserved : 30;  // 0x0
+        };
+        unsigned int Value;  // 0x0
+    };
+};
+
+struct _D3DAUTHENTICATEDCHANNEL_QUERYPROTECTION_OUTPUT {
+    _D3DAUTHENTICATEDCHANNEL_QUERY_OUTPUT Output;  // 0x0
+    _D3DAUTHENTICATEDCHANNEL_PROTECTION_FLAGS ProtectionFlags;  // 0x30
+};
+
+struct _D3DAUTHENTICATEDCHANNEL_QUERYCHANNELTYPE_OUTPUT {
+    _D3DAUTHENTICATEDCHANNEL_QUERY_OUTPUT Output;  // 0x0
+    _D3DAUTHENTICATEDCHANNELTYPE ChannelType;  // 0x30
+};
+
+struct _D3DAUTHENTICATEDCHANNEL_QUERYDEVICEHANDLE_OUTPUT {
+    _D3DAUTHENTICATEDCHANNEL_QUERY_OUTPUT Output;  // 0x0
+    void * DeviceHandle;  // 0x30
+};
+
+struct _D3DAUTHENTICATEDCHANNEL_QUERYCRYPTOSESSION_INPUT {
+    _D3DAUTHENTICATEDCHANNEL_QUERY_INPUT Input;  // 0x0
+    void * DXVA2DecodeHandle;  // 0x20
+};
+
+struct _D3DAUTHENTICATEDCHANNEL_QUERYCRYPTOSESSION_OUTPUT {
+    _D3DAUTHENTICATEDCHANNEL_QUERY_OUTPUT Output;  // 0x0
+    void * DXVA2DecodeHandle;  // 0x30
+    void * CryptoSessionHandle;  // 0x38
+    void * DeviceHandle;  // 0x40
+};
+
+struct _D3DAUTHENTICATEDCHANNEL_QUERYRESTRICTEDSHAREDRESOURCEPROCESSCOUNT_OUTPUT {
+    _D3DAUTHENTICATEDCHANNEL_QUERY_OUTPUT Output;  // 0x0
+    unsigned int NumRestrictedSharedResourceProcesses;  // 0x30
+};
+
+struct _D3DAUTHENTICATEDCHANNEL_QUERYRESTRICTEDSHAREDRESOURCEPROCESS_INPUT {
+    _D3DAUTHENTICATEDCHANNEL_QUERY_INPUT Input;  // 0x0
+    unsigned int ProcessIndex;  // 0x20
+};
+
+enum _D3DAUTHENTICATEDCHANNEL_PROCESSIDENTIFIERTYPE {
+    PROCESSIDTYPE_UNKNOWN,
+    PROCESSIDTYPE_DWM,
+    PROCESSIDTYPE_HANDLE,
+};
+
+struct _D3DAUTHENTICATEDCHANNEL_QUERYRESTRICTEDSHAREDRESOURCEPROCESS_OUTPUT {
+    _D3DAUTHENTICATEDCHANNEL_QUERY_OUTPUT Output;  // 0x0
+    unsigned int ProcessIndex;  // 0x30
+    _D3DAUTHENTICATEDCHANNEL_PROCESSIDENTIFIERTYPE ProcessIdentifer;  // 0x34
+    void * ProcessHandle;  // 0x38
+};
+
+struct _D3DAUTHENTICATEDCHANNEL_QUERYUNRESTRICTEDPROTECTEDSHAREDRESOURCECOUNT_OUTPUT {
+    _D3DAUTHENTICATEDCHANNEL_QUERY_OUTPUT Output;  // 0x0
+    unsigned int NumUnrestrictedProtectedSharedResources;  // 0x30
+};
+
+struct _D3DAUTHENTICATEDCHANNEL_QUERYOUTPUTIDCOUNT_INPUT {
+    _D3DAUTHENTICATEDCHANNEL_QUERY_INPUT Input;  // 0x0
+    void * DeviceHandle;  // 0x20
+    void * CryptoSessionHandle;  // 0x28
+};
+
+struct _D3DAUTHENTICATEDCHANNEL_QUERYOUTPUTIDCOUNT_OUTPUT {
+    _D3DAUTHENTICATEDCHANNEL_QUERY_OUTPUT Output;  // 0x0
+    void * DeviceHandle;  // 0x30
+    void * CryptoSessionHandle;  // 0x38
+    unsigned int NumOutputIDs;  // 0x40
+};
+
+struct _D3DAUTHENTICATEDCHANNEL_QUERYOUTPUTID_INPUT {
+    _D3DAUTHENTICATEDCHANNEL_QUERY_INPUT Input;  // 0x0
+    void * DeviceHandle;  // 0x20
+    void * CryptoSessionHandle;  // 0x28
+    unsigned int OutputIDIndex;  // 0x30
+};
+
+struct _D3DAUTHENTICATEDCHANNEL_QUERYOUTPUTID_OUTPUT {
+    _D3DAUTHENTICATEDCHANNEL_QUERY_OUTPUT Output;  // 0x0
+    void * DeviceHandle;  // 0x30
+    void * CryptoSessionHandle;  // 0x38
+    unsigned int OutputIDIndex;  // 0x40
+    unsigned __int64 OutputID;  // 0x48
+};
+
+enum _D3DBUSTYPE {
+    D3DBUSTYPE_OTHER,
+    D3DBUSTYPE_PCI,
+    D3DBUSTYPE_PCIX,
+    D3DBUSTYPE_PCIEXPRESS,
+    D3DBUSTYPE_AGP,
+    D3DBUSIMPL_MODIFIER_INSIDE_OF_CHIPSET = 0x10000,
+    D3DBUSIMPL_MODIFIER_TRACKS_ON_MOTHER_BOARD_TO_CHIP = 0x20000,
+    D3DBUSIMPL_MODIFIER_TRACKS_ON_MOTHER_BOARD_TO_SOCKET = 0x30000,
+    D3DBUSIMPL_MODIFIER_DAUGHTER_BOARD_CONNECTOR = 0x40000,
+    D3DBUSIMPL_MODIFIER_DAUGHTER_BOARD_CONNECTOR_INSIDE_OF_NUAE = 0x50000,
+    D3DBUSIMPL_MODIFIER_NON_STANDARD = -2147483648,
+};
+
+struct _D3DAUTHENTICATEDCHANNEL_QUERYINFOBUSTYPE_OUTPUT {
+    _D3DAUTHENTICATEDCHANNEL_QUERY_OUTPUT Output;  // 0x0
+    _D3DBUSTYPE BusType;  // 0x30
+    int bAccessibleInContiguousBlocks;  // 0x34
+    int bAccessibleInNonContiguousBlocks;  // 0x38
+};
+
+struct _D3DAUTHENTICATEDCHANNEL_QUERYEVICTIONENCRYPTIONGUIDCOUNT_OUTPUT {
+    _D3DAUTHENTICATEDCHANNEL_QUERY_OUTPUT Output;  // 0x0
+    unsigned int NumEncryptionGuids;  // 0x30
+};
+
+struct _D3DAUTHENTICATEDCHANNEL_QUERYEVICTIONENCRYPTIONGUID_INPUT {
+    _D3DAUTHENTICATEDCHANNEL_QUERY_INPUT Input;  // 0x0
+    unsigned int EncryptionGuidIndex;  // 0x20
+};
+
+struct _D3DAUTHENTICATEDCHANNEL_QUERYEVICTIONENCRYPTIONGUID_OUTPUT {
+    _D3DAUTHENTICATEDCHANNEL_QUERY_OUTPUT Output;  // 0x0
+    unsigned int EncryptionGuidIndex;  // 0x30
+    _GUID EncryptionGuid;  // 0x34
+};
+
+struct _D3DAUTHENTICATEDCHANNEL_QUERYUNCOMPRESSEDENCRYPTIONLEVEL_OUTPUT {
+    _D3DAUTHENTICATEDCHANNEL_QUERY_OUTPUT Output;  // 0x0
+    _GUID EncryptionGuid;  // 0x30
+};
+
+struct _D3DAUTHENTICATEDCHANNEL_CONFIGURE_INPUT {
+    _D3D_OMAC omac;  // 0x0
+    _GUID ConfigureType;  // 0x10
+    void * hChannel;  // 0x20
+    unsigned int SequenceNumber;  // 0x28
+};
+
+struct _D3DAUTHENTICATEDCHANNEL_CONFIGURE_OUTPUT {
+    _D3D_OMAC omac;  // 0x0
+    _GUID ConfigureType;  // 0x10
+    void * hChannel;  // 0x20
+    unsigned int SequenceNumber;  // 0x28
+    long ReturnCode;  // 0x2c
+};
+
+struct _D3DAUTHENTICATEDCHANNEL_CONFIGUREINITIALIZE {
+    _D3DAUTHENTICATEDCHANNEL_CONFIGURE_INPUT Parameters;  // 0x0
+    unsigned int StartSequenceQuery;  // 0x30
+    unsigned int StartSequenceConfigure;  // 0x34
+};
+
+struct _D3DAUTHENTICATEDCHANNEL_CONFIGUREPROTECTION {
+    _D3DAUTHENTICATEDCHANNEL_CONFIGURE_INPUT Parameters;  // 0x0
+    _D3DAUTHENTICATEDCHANNEL_PROTECTION_FLAGS Protections;  // 0x30
+};
+
+struct _D3DAUTHENTICATEDCHANNEL_CONFIGURECRYPTOSESSION {
+    _D3DAUTHENTICATEDCHANNEL_CONFIGURE_INPUT Parameters;  // 0x0
+    void * DXVA2DecodeHandle;  // 0x30
+    void * CryptoSessionHandle;  // 0x38
+    void * DeviceHandle;  // 0x40
+};
+
+struct _D3DAUTHENTICATEDCHANNEL_CONFIGURESHAREDRESOURCE {
+    _D3DAUTHENTICATEDCHANNEL_CONFIGURE_INPUT Parameters;  // 0x0
+    _D3DAUTHENTICATEDCHANNEL_PROCESSIDENTIFIERTYPE ProcessIdentiferType;  // 0x30
+    void * ProcessHandle;  // 0x38
+    int AllowAccess;  // 0x40
+};
+
+struct _D3DAUTHENTICATEDCHANNEL_CONFIGUREUNCOMPRESSEDENCRYPTION {
+    _D3DAUTHENTICATEDCHANNEL_CONFIGURE_INPUT Parameters;  // 0x0
+    _GUID EncryptionGuid;  // 0x30
+};
+
+struct _D3DENCRYPTED_BLOCK_INFO {
+    unsigned int NumEncryptedBytesAtBeginning;  // 0x0
+    unsigned int NumBytesInSkipPattern;  // 0x4
+    unsigned int NumBytesInEncryptPattern;  // 0x8
+};
+
+struct _D3DAES_CTR_IV {
+    unsigned __int64 IV;  // 0x0
+    unsigned __int64 Count;  // 0x8
+};

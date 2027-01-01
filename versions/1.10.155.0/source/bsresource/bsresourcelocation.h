@@ -1,0 +1,73 @@
+#pragma once
+#include <windows.h>
+#include "bsresource/bsresourceconstants.h"
+
+template <class T, template <class> class U> class BSTSmartPointer;
+template <class T> struct BSTSmartPointerIntrusiveRefCount;
+namespace BSResource { class AsyncStream; class Location; class LocationTraverser; class Stream; struct Info; }
+
+namespace BSResource {
+
+struct Info {
+    Info();
+    _FILETIME ModifyTime;  // 0x0
+    _FILETIME CreateTime;  // 0x8
+    unsigned __int64 uiFileSize;  // 0x10
+};
+
+class Location {
+public:
+    virtual ~Location();
+private:
+    virtual BSResource::ErrorCode DoMount();
+    virtual void DoUnmount();
+    virtual BSResource::ErrorCode DoCreateStream(const char *, BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> &, BSResource::Location *&, bool, BSResource::LocationTraverser *) = 0;
+    virtual BSResource::ErrorCode DoCreateAsyncStream(const char *, BSTSmartPointer<BSResource::AsyncStream, BSTSmartPointerIntrusiveRefCount> &, BSResource::Location *&, bool, BSResource::LocationTraverser *);
+    virtual BSResource::ErrorCode DoTraversePrefix(const char *, BSResource::LocationTraverser &) = 0;
+    virtual BSResource::ErrorCode DoGetInfo(const char *, BSResource::Info &, BSResource::LocationTraverser *);
+    virtual BSResource::ErrorCode DoGetInfo(const char *, BSResource::Info &, BSResource::Location *&);
+    virtual BSResource::ErrorCode DoDelete(const char *);
+    virtual const char * DoGetName() const;
+    virtual unsigned int DoQBufferHint() const;
+    virtual unsigned int DoGetMinimumAsyncPacketSize() const;
+    Location(const BSResource::Location &);
+protected:
+    Location();
+    void SetMounted(bool abMounted);
+public:
+    BSResource::ErrorCode Mount();
+    void Unmount();
+    unsigned int QBufferHint() const;
+    unsigned int GetMinimumAsyncPacketSize() const;
+    BSResource::ErrorCode CreateStream(const char * apPath, BSTSmartPointer<BSResource::AsyncStream, BSTSmartPointerIntrusiveRefCount> & arpResult, BSResource::Location *& arpLocation, bool abWritable, BSResource::LocationTraverser * apTraverser);
+    BSResource::ErrorCode CreateStream(const char *, BSTSmartPointer<BSResource::AsyncStream, BSTSmartPointerIntrusiveRefCount> &, BSResource::LocationTraverser *);
+    BSResource::ErrorCode CreateStream(const char * apPath, BSTSmartPointer<BSResource::AsyncStream, BSTSmartPointerIntrusiveRefCount> & arpResult, bool abWritable, BSResource::LocationTraverser * apTraverser);
+    BSResource::ErrorCode CreateStream(const char * apPath, BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> & arpResult, BSResource::Location *& abWritable, BSResource::LocationTraverser * apTraverser);
+    BSResource::ErrorCode CreateStream(const char * apPath, BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> & arpResult, BSResource::Location *& arpLocation, bool abWritable, BSResource::LocationTraverser * apTraverser);
+    BSResource::ErrorCode CreateStream(const char *, BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> &, BSResource::LocationTraverser *);
+    BSResource::ErrorCode CreateStream(const char * apPath, BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> & arpResult, bool abWritable, BSResource::LocationTraverser * apTraverser);
+    BSResource::ErrorCode CreateAsyncStream(const char * apPath, BSTSmartPointer<BSResource::AsyncStream, BSTSmartPointerIntrusiveRefCount> & arpResult, BSResource::Location *& abWritable, BSResource::LocationTraverser * apTraverser);
+    BSResource::ErrorCode CreateAsyncStream(const char * apPath, BSTSmartPointer<BSResource::AsyncStream, BSTSmartPointerIntrusiveRefCount> & arpResult, BSResource::Location *& arpLocation, bool abWritable, BSResource::LocationTraverser * apTraverser);
+    BSResource::ErrorCode CreateAsyncStream(const char *, BSTSmartPointer<BSResource::AsyncStream, BSTSmartPointerIntrusiveRefCount> &, BSResource::LocationTraverser *);
+    BSResource::ErrorCode CreateAsyncStream(const char * apPath, BSTSmartPointer<BSResource::AsyncStream, BSTSmartPointerIntrusiveRefCount> & arpResult, bool abWritable, BSResource::LocationTraverser * apTraverser);
+    BSResource::ErrorCode TraversePrefix(const char * apPrefix, BSResource::LocationTraverser & arTraverser);
+    BSResource::ErrorCode GetInfo(const char * apPath, BSResource::Info & arResult, BSResource::Location *& arpLocation);
+    BSResource::ErrorCode GetInfo(const char * apPath, BSResource::Info & arResult, BSResource::LocationTraverser * arpLocation);
+    BSResource::ErrorCode Delete(const char * apPath);
+    const char * GetName() const;
+private:
+    BSResource::Location & operator=(const BSResource::Location &);
+    static const unsigned int uiDefaultBufferHint;
+    bool bMounted;  // 0x8
+};
+
+class LocationTraverser {
+protected:
+    virtual ~LocationTraverser();
+private:
+    virtual void ProcessName(const char *, BSResource::Location &) = 0;
+public:
+    void operator()(const char * apNameText, BSResource::Location & arSource);
+};
+
+}  // namespace BSResource

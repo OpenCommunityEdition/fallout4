@@ -1,0 +1,14 @@
+#pragma once
+#include "bssystem/bstsmartpointer.h"
+
+class hkbBehaviorGraph;
+struct LoadedBehavior;
+template <class T> struct BSTSmartPointerHavokRefCount;
+
+struct LoadedBehavior {
+    LoadedBehavior(const LoadedBehavior & apLoadedBehavior);
+    LoadedBehavior(hkbBehaviorGraph * apLoadedBehavior);
+    LoadedBehavior();
+    bool operator==(const LoadedBehavior & arLoadedBehavior) const;
+    BSTSmartPointer<hkbBehaviorGraph, BSTSmartPointerHavokRefCount> spLoadedBehavior;  // 0x0
+};

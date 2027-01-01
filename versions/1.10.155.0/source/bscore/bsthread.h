@@ -1,0 +1,73 @@
+#pragma once
+#include "bscore/bscriticalsection.h"
+
+class BSThread;
+namespace BSThreadEvent { struct ThreadEvent; }
+
+class BSThread {
+public:
+    enum StackSize {
+        SS_16K = 0x4000,
+        SS_32K = 0x8000,
+        SS_64K = 0x10000,
+        SS_128K = 0x20000,
+        SS_256K = 0x40000,
+        SS_512K = 0x80000,
+        SS_1024K = 0x100000,
+        INHERIT_MAIN = 0,
+        SMALL_STACK_SIZE = 0x4000,
+        MEDIUM_STACK_SIZE = 0x8000,
+        LARGE_STACK_SIZE = 0x10000,
+        MAINTHREAD_STACK_SIZE = 0x20000,
+        VERY_LARGE_STACK_SIZE = 0x40000,
+    };
+    virtual ~BSThread();
+    virtual unsigned int ThreadProc();
+private:
+    BSThread(const BSThread &);
+public:
+    BSThread();
+    bool Initialize(BSThread::StackSize aeStackSize, const char * apName);
+    void Close();
+    void Exit(unsigned __int64 auiReturnCode);
+    void SetThreadProcessor(unsigned int);
+    void SetThreadPriority(int aiPriority);
+    bool QIsThreadActive() const;
+    unsigned int GetThreadID() const;
+    void SetName(const char * apName);
+    unsigned int CallThreadProc();
+    static bool QAllowAffinity();
+    void * QHandle();
+private:
+    BSThread & operator=(const BSThread &);
+    static bool bAllowAffinityS;
+public:
+    BSCriticalSection CriticalSection;  // 0x8
+protected:
+    void * m_ThreadHandle;  // 0x30
+    void * m_ParentHandle;  // 0x38
+    unsigned int m_ThreadID;  // 0x40
+    unsigned int m_ParentID;  // 0x44
+    volatile bool bThreadIsActive;  // 0x48
+};
+
+namespace BSThreadEvent {
+
+enum Event {
+    BSTE_ON_STARTUP,
+    BSTE_ON_SHUTDOWN,
+};
+
+struct ThreadEvent {
+protected:
+    ThreadEvent(const BSThreadEvent::ThreadEvent &);
+public:
+    ThreadEvent(BSThread * apThread, BSThreadEvent::Event aeEventType);
+protected:
+    BSThreadEvent::ThreadEvent & operator=(const BSThreadEvent::ThreadEvent &);
+public:
+    const BSThread * pThread;  // 0x0
+    const BSThreadEvent::Event eInstance;  // 0x8
+};
+
+}  // namespace BSThreadEvent

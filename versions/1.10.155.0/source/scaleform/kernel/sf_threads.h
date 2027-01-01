@@ -1,0 +1,239 @@
+#pragma once
+#include "scaleform/kernel/sf_array.h"
+#include "scaleform/kernel/sf_atomic.h"
+#include "scaleform/kernel/sf_memory.h"
+#include "scaleform/kernel/sf_refcount.h"
+
+namespace Scaleform { class AcquireInterface; class DefaultAcquireInterface; class Mutex; class MutexImpl; class Semaphore; class Thread; class WaitConditionImpl; class Waitable; template <int T, int U, int V> struct ArrayConstPolicy; }
+
+namespace Scaleform {
+
+class AcquireInterface {
+public:
+    virtual ~AcquireInterface();
+    virtual bool CanAcquire();
+    virtual bool TryAcquire();
+    virtual bool TryAcquireCommit();
+    virtual bool TryAcquireCancel();
+    static bool AcquireMultipleObjects(Scaleform::Waitable **, unsigned int, unsigned int);
+    static int AcquireOneOfMultipleObjects(Scaleform::Waitable **, unsigned int, unsigned int);
+};
+
+class DefaultAcquireInterface : public Scaleform::AcquireInterface {
+public:
+    virtual ~DefaultAcquireInterface();
+    static Scaleform::DefaultAcquireInterface * GetDefaultAcquireInterface();
+};
+
+class Waitable : public Scaleform::RefCountBase<Scaleform::Waitable, 2> {
+public:
+    class HandlerStruct {
+    public:
+        HandlerStruct(const Scaleform::Waitable::HandlerStruct &);
+        HandlerStruct(void (*)(void *), void *);
+        HandlerStruct();
+        Scaleform::Waitable::HandlerStruct & operator=(const Scaleform::Waitable::HandlerStruct &);
+        bool operator==(const Scaleform::Waitable::HandlerStruct &);
+        void (*Handler)(void *);  // 0x0
+        void * pUserData;  // 0x8
+    };
+    struct HandlerArray : public Scaleform::NewOverrideBase<2> {
+        typedef Scaleform::ArrayConstPolicy<0, 16, 1> SizePolicyType;
+        typedef Scaleform::Array<Scaleform::Waitable::HandlerStruct, 2, Scaleform::ArrayConstPolicy<0, 16, 1> > HandlerArrayType;
+        HandlerArray();
+        void AddRef();
+        void Release();
+        void CallWaitHandlers();
+        Scaleform::AtomicInt<long> RefCount;  // 0x0
+        Scaleform::Array<Scaleform::Waitable::HandlerStruct, 2, Scaleform::ArrayConstPolicy<0, 16, 1> > Handlers;  // 0x8
+        Scaleform::Lock HandlersLock;  // 0x20
+    };
+    class CallableHandlers {
+    public:
+        CallableHandlers();
+        void CallWaitHandlers();
+    private:
+        Scaleform::Ptr<Scaleform::Waitable::HandlerArray> pArray;  // 0x0
+    };
+    typedef void (*WaitHandler)(void *);
+    virtual bool IsSignaled() const;
+    virtual Scaleform::AcquireInterface * GetAcquireInterface();
+    Waitable(bool);
+    virtual ~Waitable();
+    void CallWaitHandlers();
+    void GetCallableHandlers(Scaleform::Waitable::CallableHandlers *);
+    bool AddWaitHandler(void (*)(void *), void *);
+    bool RemoveWaitHandler(void (*)(void *), void *);
+    bool Wait(unsigned int);
+    bool Acquire(unsigned int);
+protected:
+    Scaleform::Waitable::HandlerArray * pHandlers;  // 0x10
+};
+
+class Mutex : public Scaleform::Waitable, public Scaleform::AcquireInterface {
+public:
+    class Locker {
+    public:
+        Locker(Scaleform::Mutex *);
+        ~Locker();
+        Scaleform::Mutex * pMutex;  // 0x0
+    };
+    Mutex(bool, bool);
+    virtual ~Mutex();
+    void DoLock();
+    bool TryLock();
+    void Unlock();
+    bool IsLockedByAnotherThread();
+    virtual bool IsSignaled() const;
+    virtual Scaleform::AcquireInterface * GetAcquireInterface();
+    virtual bool CanAcquire();
+    virtual bool TryAcquire();
+    virtual bool TryAcquireCommit();
+    virtual bool TryAcquireCancel();
+private:
+    Scaleform::MutexImpl * pImpl;  // 0x20
+};
+
+class WaitCondition {
+public:
+    WaitCondition();
+    ~WaitCondition();
+    bool Wait(Scaleform::Mutex *, unsigned int);
+    void Notify();
+    void NotifyAll();
+private:
+    Scaleform::WaitConditionImpl * pImpl;  // 0x0
+};
+
+class Event : public Scaleform::Waitable, public Scaleform::AcquireInterface {
+public:
+    Event(bool, bool);
+    virtual ~Event();
+    bool Wait(unsigned int);
+    void SetEvent();
+    void ResetEvent();
+    void PulseEvent();
+    virtual bool IsSignaled() const;
+    virtual Scaleform::AcquireInterface * GetAcquireInterface();
+    virtual bool CanAcquire();
+    virtual bool TryAcquire();
+    virtual bool TryAcquireCommit();
+    virtual bool TryAcquireCancel();
+private:
+    volatile bool State;  // 0x20
+    volatile bool Temporary;  // 0x21
+    Scaleform::Mutex StateMutex;  // 0x28
+    Scaleform::WaitCondition StateWaitCondition;  // 0x50
+};
+
+class Semaphore : public Scaleform::Waitable, public Scaleform::AcquireInterface {
+public:
+    class Locker {
+    public:
+        Locker(Scaleform::Semaphore *, int);
+        ~Locker();
+        Scaleform::Semaphore * pSemaphore;  // 0x0
+        int Count;  // 0x8
+    };
+    Semaphore(int, bool);
+    virtual ~Semaphore();
+    int GetMaxValue() const;
+    int GetValue() const;
+    int GetAvailable() const;
+    bool ObtainSemaphore(int, unsigned int);
+    bool ReleaseSemaphore(int);
+    int operator++(int);
+    int operator--(int);
+    int operator+=(int);
+    int operator-=(int);
+    Scaleform::Waitable * CreateWaitableIncrement(int);
+    virtual bool CanAcquire();
+    virtual bool TryAcquire();
+    virtual bool TryAcquireCommit();
+    virtual bool TryAcquireCancel();
+    virtual bool IsSignaled() const;
+    virtual Scaleform::AcquireInterface * GetAcquireInterface();
+protected:
+    int MaxValue;  // 0x20
+    volatile int Value;  // 0x24
+    Scaleform::Mutex ValueMutex;  // 0x28
+    Scaleform::WaitCondition ValueWaitCondition;  // 0x50
+};
+
+class Thread : public Scaleform::Waitable, public Scaleform::AcquireInterface {
+public:
+    enum ThreadState {
+        NotRunning,
+        Running,
+        Suspended,
+    };
+    enum ThreadPriority {
+        CriticalPriority,
+        HighestPriority,
+        AboveNormalPriority,
+        NormalPriority,
+        BelowNormalPriority,
+        LowestPriority,
+        IdlePriority,
+    };
+    struct CreateParams {
+        CreateParams(int (*)(Scaleform::Thread *, void *), void *, unsigned __int64, int, Scaleform::Thread::ThreadState, Scaleform::Thread::ThreadPriority);
+        int (*threadFunction)(Scaleform::Thread *, void *);  // 0x0
+        void * userHandle;  // 0x8
+        unsigned __int64 stackSize;  // 0x10
+        int processor;  // 0x18
+        Scaleform::Thread::ThreadState initialState;  // 0x1c
+        Scaleform::Thread::ThreadPriority priority;  // 0x20
+    };
+    typedef int (*ThreadFn)(Scaleform::Thread *, void *);
+    virtual int Run();
+    virtual void OnExit();
+    virtual bool Start(Scaleform::Thread::ThreadState);
+    virtual void Exit(int);
+    virtual void SetThreadName(const char *);
+protected:
+    Thread(const Scaleform::Thread &);
+public:
+    Thread(const Scaleform::Thread::CreateParams &);
+    Thread(int (*)(Scaleform::Thread *, void *), void *, unsigned __int64, int, Scaleform::Thread::ThreadState);
+    Thread(unsigned __int64, int);
+    virtual ~Thread();
+    static void FinishAllThreads();
+    bool Suspend();
+    bool Resume();
+    bool GetExitFlag() const;
+    void SetExitFlag(bool);
+    bool IsFinished() const;
+    bool IsSuspended() const;
+    Scaleform::Thread::ThreadState GetThreadState() const;
+    static int GetCPUCount();
+    int GetExitCode() const;
+    void * GetOSHandle() const;
+    void * GetThreadId() const;
+    static int GetOSPriority(Scaleform::Thread::ThreadPriority);
+    static bool Sleep(unsigned int);
+    static bool MSleep(unsigned int);
+    virtual bool IsSignaled() const;
+    virtual Scaleform::AcquireInterface * GetAcquireInterface();
+    virtual bool CanAcquire();
+    virtual bool TryAcquire();
+protected:
+    void CleanupSystemThread();
+    int PRun();
+    void FinishAndRelease();
+    void Init(const Scaleform::Thread::CreateParams &);
+public:
+    int (*ThreadFunction)(Scaleform::Thread *, void *);  // 0x20
+    void * UserHandle;  // 0x28
+protected:
+    Scaleform::AtomicInt<unsigned long> ThreadFlags;  // 0x30
+    Scaleform::AtomicInt<long> SuspendCount;  // 0x34
+    unsigned __int64 StackSize;  // 0x38
+    int Processor;  // 0x40
+    Scaleform::Thread::ThreadPriority Priority;  // 0x44
+    void * ThreadHandle;  // 0x48
+    void * volatile IdValue;  // 0x50
+    int ExitCode;  // 0x58
+};
+
+}  // namespace Scaleform
