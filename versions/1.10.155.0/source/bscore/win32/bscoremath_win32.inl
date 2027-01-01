@@ -1,6 +1,6 @@
 #pragma once
 // The part of bscoremath.h that depends on the platform. Included at its end.
-#include "bscore/bscoremath.h"
+#include "bscore/bscoretypes.h"
 
 #include <DirectXMath.h>
 #include <intrin.h>

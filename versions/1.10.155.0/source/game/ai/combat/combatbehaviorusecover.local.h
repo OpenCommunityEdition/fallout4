@@ -33,7 +33,7 @@ public:
 class CombatPathingGoalPolicyFindFlankCover : public CombatPathingGoalPolicyFindCover {
 public:
     CombatPathingGoalPolicyFindFlankCover(CombatCoverSearch * apCoverSearch, float afThreatHeading);
-    CombatPathingGoalPolicyFindFlankCover();
+    CombatPathingGoalPolicyFindFlankCover() {}
     bool CheckAngle(const NiPoint3 & arLocation) const;
     CombatPathingGoalPolicy::RESULT IsGoal(const CombatNavmeshSearchNode & arNode) const;
     static unsigned int GetClassType();

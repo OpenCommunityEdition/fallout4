@@ -9,6 +9,8 @@
 #include "bscore/bstsingleton.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/bspointerhandlesmartpointer.h"
+#include "bssystem/bstsmartpointer.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/packagedefs.h"
 #include "shared/misc/enums.h"
 #include "shared/misc/handlemanager.h"
@@ -41,11 +43,9 @@ struct IMovementControllerFunctor;
 struct IMovementControllerNPCFunctor;
 struct IMovementState;
 struct PositionPlayerEvent;
-template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> class BSScrapArray;
 template <class T> class BSTEventSource;
 template <class T> struct BSTSingletonSDMOpStaticBuffer;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
 namespace BSJobs { class JobList; }
 
 class MobIterOperator {

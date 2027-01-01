@@ -20,11 +20,11 @@ public:
 private:
     virtual unsigned int ThreadProc();
     static const unsigned int uiDestructSleepTimeC;
-    BSEventFlag HaveWork;  // 0x50
-    bool bRunThread;  // 0x58
-    bool bWaitOnThread;  // 0x59
-    BSSpinLock kArrayLock;  // 0x5c
-    BSTArray<BSLog *, BSTArrayHeapAllocator> kLogs;  // 0x68
+    BSEventFlag HaveWork;
+    bool bRunThread;
+    bool bWaitOnThread;
+    BSSpinLock kArrayLock;
+    BSTArray<BSLog *, BSTArrayHeapAllocator> kLogs;
 };
 
 }  // namespace

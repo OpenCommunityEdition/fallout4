@@ -2,11 +2,15 @@
 #include "bscore/bstarray.h"
 #include "bsmain/bspointerhandle.h"
 #include "game/ai/aitimer.h"
+#include "game/ai/combat/combataimcontroller.h"
 #include "game/ai/combat/combatanimation.h"
 #include "game/ai/combat/combatbehaviorclosemovement.h"
 #include "game/ai/combat/combatbehaviorcontext.h"
 #include "game/ai/combat/combatbehaviorflowcontrol.h"
+#include "game/ai/combat/combatbehaviormisc.h"
 #include "game/ai/combat/combatpath.h"
+#include "game/ai/combat/combattargetmap.h"
+#include "game/ai/combat/combattargetselector.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/misc/bgsactiondata.h"
@@ -16,7 +20,6 @@ class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
 class BSTArrayHeapAllocator;
 class CombatActorHitEvent;
-class CombatAimController;
 class CombatBehaviorChargePast;
 class CombatBehaviorContextChargingMovement;
 class CombatBehaviorFlipDynamicObject;
@@ -26,15 +29,12 @@ class CombatBehaviorThread;
 class CombatBehaviorWithdraw;
 class CombatChargingSearchData;
 class CombatDebugText;
-class CombatDisableActionController;
 class CombatDisableAimController;
 class CombatMeleeAttackEvent;
 class CombatNonSupportContactEvent;
 class CombatPath;
-class CombatTargetLocation;
 class CombatTargetLocationSearch;
 class CombatTargetLocationSearchResult;
-class CombatTargetSelectorPreferred;
 class TESObjectREFR;
 template <int T, int U> class BSUntypedPointerHandle;
 
@@ -143,7 +143,7 @@ protected:
 class CombatBehaviorWithdraw : public CombatBehaviorContextAction<CombatBehaviorContextChargingMovement>, public CombatBehaviorEventSink<CombatBehaviorWithdraw, const CombatNonSupportContactEvent> {
 public:
     CombatBehaviorWithdraw(CombatPath::SPEED aeSpeed, CombatPath::SPEED aeGoalSpeed, bool abRelentMode);
-    CombatBehaviorWithdraw();
+    CombatBehaviorWithdraw() : eSpeed(CombatPath::SPEED_RUN), eGoalSpeed(CombatPath::SPEED_RUN), bRelentMode(false) {}
     void Enter();
     void Update();
     void Initialize();
@@ -199,7 +199,7 @@ protected:
 class CombatBehaviorAnimate : public CombatBehaviorContextAction<CombatBehaviorContextChargingMovement> {
 public:
     CombatBehaviorAnimate(CombatAnimation::ANIM aeAnimation, ActionInput::Data aActionData, bool abTurnTowardTarget);
-    CombatBehaviorAnimate();
+    CombatBehaviorAnimate() : eAnimation(CombatAnimation::INTIMIDATE), ActionData(0), bTurnTowardTarget(true) {}
     void Enter();
     void Update();
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
@@ -216,7 +216,7 @@ protected:
 
 class CombatBehaviorAOEAttack : public CombatBehaviorContextAction<CombatBehaviorContextChargingMovement> {
 public:
-    CombatBehaviorAOEAttack();
+    CombatBehaviorAOEAttack() {}
     void Enter();
     void Update();
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;

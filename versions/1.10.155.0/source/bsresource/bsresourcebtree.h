@@ -25,7 +25,7 @@ protected:
     ~BTReader();
 private:
     const BSResource::BTree::BTReader & operator=(const BSResource::BTree::BTReader &);
-    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> Lock;  // 0x0
+    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> Lock;
 };
 
 class BTWriter {
@@ -36,7 +36,7 @@ protected:
     ~BTWriter();
 private:
     const BSResource::BTree::BTWriter & operator=(const BSResource::BTree::BTWriter);
-    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> Lock;  // 0x0
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> Lock;
 };
 
 }  // namespace BTree

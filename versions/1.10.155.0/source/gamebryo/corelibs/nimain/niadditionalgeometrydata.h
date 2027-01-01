@@ -46,12 +46,10 @@ public:
             }
         }
         unsigned char ConvertFromConsistency(NiGeometryData::Consistency eConsistency) const {
-            switch (eConsistency) {
-            case NiGeometryData::MUTABLE:
-                return CONSISTENCY_MUTABLE;
-            default:
-                return CONSISTENCY_STATIC;
-            }
+            unsigned char ucFlags = CONSISTENCY_STATIC;
+            if (eConsistency == NiGeometryData::MUTABLE)
+                ucFlags = CONSISTENCY_MUTABLE;
+            return ucFlags;
         }
         NiTFlags<unsigned char, NiAGDDataStream> m_uFlags;
     public:

@@ -24,7 +24,9 @@ class SleepEventHandler;
 
 namespace GameScript {
 
-class SleepEventHandler : public BSTSingletonSDM<SleepEventHandler, BSTSingletonSDMOpStaticBuffer>, private BSTEventSink<TESSleepStartEvent>, private BSTEventSink<TESSleepStopEvent> {
+class SleepEventHandler : public BSTSingletonSDM<SleepEventHandler, BSTSingletonSDMOpStaticBuffer>,
+                          private BSTEventSink<TESSleepStartEvent>,
+                          private BSTEventSink<TESSleepStopEvent> {
     SleepEventHandler(const SleepEventHandler &);
 public:
     SleepEventHandler();

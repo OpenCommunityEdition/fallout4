@@ -30,7 +30,8 @@ private:
 public:
     StatsEvent(unsigned int auiRunningStacksCount, unsigned int auiSuspendedStacksCount, unsigned int auiFunctionMsgCount,
                unsigned int auiDetachedObjectCount)
-        : uiRunningStacksCount(auiRunningStacksCount), uiSuspendedStacksCount(auiSuspendedStacksCount), uiFunctionMsgCount(auiFunctionMsgCount),
+        : uiRunningStacksCount(auiRunningStacksCount), uiSuspendedStacksCount(auiSuspendedStacksCount),
+          uiFunctionMsgCount(auiFunctionMsgCount),
           uiDetachedObjectCount(auiDetachedObjectCount) {}
 private:
     StatsEvent &operator=(StatsEvent &);

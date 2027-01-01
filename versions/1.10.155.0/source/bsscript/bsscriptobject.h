@@ -74,7 +74,8 @@ private:
     }
 
     const Stack *QOwningStack() const {
-        return reinterpret_cast<const Stack *>(reinterpret_cast<unsigned __int64>(pLockStructure) & ~static_cast<unsigned __int64>(uiLockFlagC));
+        return reinterpret_cast<const Stack *>(reinterpret_cast<unsigned __int64>(pLockStructure) &
+                                               ~static_cast<unsigned __int64>(uiLockFlagC));
     }
 
     void Construct();

@@ -7,20 +7,20 @@ template <class T> struct BSTSingletonSDMOpStaticBuffer;
 namespace {
 
 struct BlockHeader {
-    BlockHeader * pPrev;  // 0x0
-    unsigned __int64 Size;  // 0x8
+    BlockHeader *pPrev;
+    unsigned __int64 Size;
 };
 
 struct BufferDesc : public BSTSingletonSDM<BufferDesc, BSTSingletonSDMOpStaticBuffer> {
     BufferDesc();
-    void * AllocateAlign(unsigned int, unsigned int);
+    void *AllocateAlign(unsigned int, unsigned int);
     void Deallocate(void *);
     ~BufferDesc();
-    void * pBase;  // 0x8
-    char * pCurr;  // 0x10
-    char * pEnd;  // 0x18
-    BlockHeader * pLastBlock;  // 0x20
-    BSSpinLock Lock;  // 0x28
+    void *pBase;
+    char *pCurr;
+    char *pEnd;
+    BlockHeader *pLastBlock;
+    BSSpinLock Lock;
 };
 
 }  // namespace

@@ -163,7 +163,12 @@ public:
     bool IsDone() const { return (uiFlags >> 18) & 1; }
     bool IsFinished() const { return (uiFlags >> 17) & 1; }
     bool IsStarted() const { return (uiFlags & STARTED) != 0; }
-    bool IsActive() const { return (uiFlags & INACTIVE) ? false : true; }
+
+    bool IsActive() const {
+        bool bInactive = (uiFlags & INACTIVE) ? true : false;
+        return !bInactive;
+    }
+
     bool FromWornEnchantment() const { return (uiFlags >> 8) & 1; }
     bool HasConditions() const { return (uiFlags >> 7) & 1; }
     bool IsExpired() const;

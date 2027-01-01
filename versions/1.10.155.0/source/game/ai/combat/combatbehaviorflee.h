@@ -1,20 +1,20 @@
 #pragma once
 #include <float.h>
 #include "game/ai/aitimer.h"
+#include "game/ai/combat/combataimcontroller.h"
 #include "game/ai/combat/combatbehavior.h"
 #include "game/ai/combat/combatbehaviorcontext.h"
+#include "game/ai/combat/combatcoverutilities.h"
+#include "game/ai/combat/combatpath.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/tesforms/world/bgsworldlocation.h"
 
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
-class CombatAimController;
 class CombatBehaviorContextFlee;
-class CombatCoverLocation;
 class CombatCoverSearch;
 class CombatCoverSearchResult;
 class CombatDebugText;
-class CombatPath;
 
 class CombatBehaviorContextFlee : public CombatBehaviorContext<CombatBehaviorContextFlee> {
 public:
@@ -97,7 +97,7 @@ protected:
 
 class CombatBehaviorContextHide : public CombatBehaviorContextFlee {
 public:
-    CombatBehaviorContextHide();
+    CombatBehaviorContextHide() : fUnreachableTargetDistance(0.0f) {}
     void Enter();
     void Update();
     void Exit() {}

@@ -14,7 +14,7 @@ class QueuedFile : public IOTask {
     virtual void DoOnTaskFinished();
     QueuedFile(const QueuedFile &);
 public:
-    QueuedFile(IO_TASK_PRIORITY aePriority, QueuedFile * apParent, bool abPausable);
+    QueuedFile(IO_TASK_PRIORITY aePriority, QueuedFile *apParent, bool abPausable);
     virtual ~QueuedFile();
     unsigned int GetChildCount() const;
     bool GetAllChildrenFinished() const;
@@ -24,30 +24,30 @@ public:
     virtual void Run();
     virtual void Finish();
     virtual void Requeue(IO_TASK_PRIORITY aeNewPriority);
-    virtual void Cancel(BS_TASK_STATE aePreviousState, void * apTaskOwner);
+    virtual void Cancel(BS_TASK_STATE aePreviousState, void *apTaskOwner);
 protected:
-    void AddChild(QueuedFile * apChild);
+    void AddChild(QueuedFile *apChild);
     void BeginQueuing();
 private:
     const QueuedFile & operator=(const QueuedFile &);
-    void SetParent(QueuedFile * apParent);
+    void SetParent(QueuedFile *apParent);
     void NotifyChildFinished();
     unsigned int GetChildCountFinished() const;
 protected:
-    MEM_CONTEXT eContext;  // 0x40
-    NiPointer<QueuedFile> spParent;  // 0x48
-    QueuedChildren * pChildren;  // 0x50
+    MEM_CONTEXT eContext;
+    NiPointer<QueuedFile> spParent;
+    QueuedChildren *pChildren;
 private:
-    volatile unsigned int uiState;  // 0x58
+    volatile unsigned int uiState;
 };
 
 class QueuedNamedFile : public QueuedFile {
 public:
     QueuedNamedFile(const char *, IO_TASK_PRIORITY, QueuedFile *);
     virtual ~QueuedNamedFile();
-    const char * GetFileName() const;
-    void SetFileName(const char * apFileName);
-    virtual bool GetDescription(char * apDescription, unsigned int aiSize) const;
+    const char *GetFileName() const;
+    void SetFileName(const char *apFileName);
+    virtual bool GetDescription(char *apDescription, unsigned int aiSize) const;
 private:
-    BSFixedString FileName;  // 0x60
+    BSFixedString FileName;
 };

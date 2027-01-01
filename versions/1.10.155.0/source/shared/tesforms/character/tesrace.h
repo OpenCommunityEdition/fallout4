@@ -1,4 +1,5 @@
 #pragma once
+#include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/character/bgsequipindex.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstscattertable.h"

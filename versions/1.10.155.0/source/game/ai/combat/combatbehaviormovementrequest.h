@@ -1,6 +1,7 @@
 #pragma once
 #include "bsmain/bspointerhandle.h"
 #include "game/ai/combat/combatbehaviorcontext.h"
+#include "game/ai/combat/combatbehaviorflowcontrol.h"
 #include "game/ai/combat/combatdefs.h"
 #include "game/ai/combat/combatobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"

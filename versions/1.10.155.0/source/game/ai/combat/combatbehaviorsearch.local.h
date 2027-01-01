@@ -33,7 +33,7 @@ public:
 class CombatPathingGoalPolicySearch : public CombatPathingGoalPolicy {
 public:
     CombatPathingGoalPolicySearch(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > & arhActor, const BSTSmartPointer<BSPathingLOSGridMap, BSTSmartPointerIntrusiveRefCount> & arspLOSGridMap, const NiPoint3 & arSearchLocation);
-    CombatPathingGoalPolicySearch();
+    CombatPathingGoalPolicySearch() {}
     CombatPathingGoalPolicy::RESULT IsGoal(const CombatNavmeshSearchNode & arNode);
     float GetHeuristic(const CombatNavmeshSearchNode & arNode);
     void Setup(CombatNavmeshSearch * apSearch);
@@ -64,7 +64,7 @@ public:
 class CombatPathingGoalPolicySearchWander : public CombatPathingGoalPolicy {
 public:
     CombatPathingGoalPolicySearchWander(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > & arhActor, const BSTSmartPointer<BSPathingLOSGridMap, BSTSmartPointerIntrusiveRefCount> & arspLOSGridMap);
-    CombatPathingGoalPolicySearchWander();
+    CombatPathingGoalPolicySearchWander() {}
     CombatPathingGoalPolicy::RESULT IsGoal(const CombatNavmeshSearchNode & arNode);
     float GetHeuristic(const CombatNavmeshSearchNode & arNode);
     void Setup(CombatNavmeshSearch * apSearch);
@@ -81,7 +81,7 @@ protected:
 class CombatPathingGoalPolicyInvestigateLocation : public CombatPathingGoalPolicyFindCover {
 public:
     CombatPathingGoalPolicyInvestigateLocation(CombatCoverSearch * apCoverSearch, float afLOSDistance);
-    CombatPathingGoalPolicyInvestigateLocation();
+    CombatPathingGoalPolicyInvestigateLocation() {}
     void SetData(CombatCoverSearch * apCoverSearch, float afLOSDistance);
     void Setup(CombatNavmeshSearch * apSearch);
     CombatPathingGoalPolicy::RESULT IsGoal(const CombatNavmeshSearchNode & arNode) const;

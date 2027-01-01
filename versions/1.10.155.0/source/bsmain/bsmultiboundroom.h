@@ -24,40 +24,40 @@ class BSMultiBoundRoom : public BSMultiBoundNode {
 public:
     typedef NiTPointerList<BSPortal *> PortalList;
     typedef NiTPointerList<BSOcclusionShape *> OccluderList;
-    virtual const NiRTTI * GetRTTI() const;
-    virtual NiObject * CreateClone(NiCloningProcess &);
+    virtual const NiRTTI *GetRTTI() const;
+    virtual NiObject *CreateClone(NiCloningProcess &);
     void CopyMembers(BSMultiBoundRoom *, NiCloningProcess &);
     virtual void LoadBinary(NiStream &);
     virtual void LinkObject(NiStream &);
     virtual bool RegisterStreamables(NiStream &);
     virtual void SaveBinary(NiStream &);
-    virtual bool IsEqual(NiObject * pkObject);
-    static NiObject * CreateObject();
+    virtual bool IsEqual(NiObject *pkObject);
+    static NiObject *CreateObject();
     BSMultiBoundRoom();
     virtual ~BSMultiBoundRoom();
-    virtual void OnVisible(NiCullingProcess & kCuller);
+    virtual void OnVisible(NiCullingProcess &kCuller);
     void OnOrderedVisible(NiCullingProcess &);
-    NiTPointerList<BSPortal *> & QPortalList();
-    virtual BSMultiBoundRoom * GetMultiBoundRoom();
-    void AddOccluder(BSOcclusionShape * apOccluder);
-    void RemoveOccluder(BSOcclusionShape * apOccluder);
+    NiTPointerList<BSPortal *> &QPortalList();
+    virtual BSMultiBoundRoom *GetMultiBoundRoom();
+    void AddOccluder(BSOcclusionShape *apOccluder);
+    void RemoveOccluder(BSOcclusionShape *apOccluder);
     void RemoveAllOccluders();
-    const NiTPointerList<BSOcclusionShape *> & GetOccluders();
-    void AddJoinedMultiBound(BSMultiBound * apJoinedShape);
-    virtual bool QPointWithin(const NiPoint3 & aPoint);
-    virtual BSMultiBoundShape::BSMBIntersectResult CheckBound(const BSMultiBound & aTargetBound);
-    virtual BSMultiBoundShape::BSMBIntersectResult CheckBound(const NiBound & aTargetBound);
+    const NiTPointerList<BSOcclusionShape *> &GetOccluders();
+    void AddJoinedMultiBound(BSMultiBound *apJoinedShape);
+    virtual bool QPointWithin(const NiPoint3 &aPoint);
+    virtual BSMultiBoundShape::BSMBIntersectResult CheckBound(const BSMultiBound &aTargetBound);
+    virtual BSMultiBoundShape::BSMBIntersectResult CheckBound(const NiBound &aTargetBound);
     virtual void UpdateWorldBound();
-    virtual void UpdateDownwardPass(NiUpdateData & UpdateData, unsigned int uFlags);
-    NiTPointerList<NiPointer<BSMultiBound> > & QJoinedMultiBoundList();
-    const BSTArray<BSLight *, BSTArrayHeapAllocator> & QLights() const;
-    BSTArray<BSLight *, BSTArrayHeapAllocator> & QLights();
+    virtual void UpdateDownwardPass(NiUpdateData &UpdateData, unsigned int uFlags);
+    NiTPointerList<NiPointer<BSMultiBound> > &QJoinedMultiBoundList();
+    const BSTArray<BSLight *, BSTArrayHeapAllocator> &QLights() const;
+    BSTArray<BSLight *, BSTArrayHeapAllocator> &QLights();
     void SetCullResult(BSMultiBoundShape::BSMBCullResult);
     void ResetCullResult();
     static const NiRTTI ms_RTTI;
 protected:
-    NiTPointerList<BSPortal *> kPortalList;  // 0x150
-    NiTPointerList<BSOcclusionShape *> lOccluderList;  // 0x168
-    NiTPointerList<NiPointer<BSMultiBound> > kJoinedMultiBoundList;  // 0x180
-    BSTArray<BSLight *, BSTArrayHeapAllocator> kLights;  // 0x198
+    NiTPointerList<BSPortal *> kPortalList;
+    NiTPointerList<BSOcclusionShape *> lOccluderList;
+    NiTPointerList<NiPointer<BSMultiBound> > kJoinedMultiBoundList;
+    BSTArray<BSLight *, BSTArrayHeapAllocator> kLights;
 };

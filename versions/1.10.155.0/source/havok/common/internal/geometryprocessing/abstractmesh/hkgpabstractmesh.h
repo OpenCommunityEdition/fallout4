@@ -3,9 +3,6 @@
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/internal/geometryprocessing/hkgeometryprocessing.h"
 
-struct hkContainerHeapAllocator;
-template <class T, class U, class V, class W> class hkgpAbstractMesh;
-
 struct hkgpAbstractMeshDefinitions {
     enum Error {
         VALID,
@@ -21,15 +18,15 @@ struct hkgpAbstractMeshDefinitions {
     struct List {
         struct Item : public U {
             HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Item);
-            T *&next();
-            T *next() const;
-            T *&prev();
-            T *prev() const;
+            __forceinline T *next() const { return m_next; }
+            __forceinline T *&next() { return m_next; }
+            __forceinline T *prev() const { return m_prev; }
+            __forceinline T *&prev() { return m_prev; }
         protected:
-            Item(const Item &);
+            __forceinline Item(const Item &) {}
         public:
-            Item();
-            Item &operator=(const Item &);
+            __forceinline Item() {}
+            __forceinline Item &operator=(const Item &) { return *this; }
         private:
             T *m_next;
             T *m_prev;
@@ -37,17 +34,27 @@ struct hkgpAbstractMeshDefinitions {
     private:
         List(const List<T, U, V> &);
     public:
-        List();
+        __forceinline List() : m_used(0), m_numUsed(0) {}
         ~List();
         void reset();
-        T *allocate(const T &);
+        T *allocate(const T &t);
         T *allocate();
-        void release(T *);
-        void moveUp(T *);
-        void moveDown(T *);
-        T *getFirst() const;
-        T *getLast() const;
-        int getSize() const;
+        void release(T *t);
+        void moveUp(T *t);
+        void moveDown(T *t);
+        __forceinline T *getFirst() const { return m_used; }
+
+        __forceinline T *getLast() const {
+            T *t = m_used;
+            if (t) {
+                while (t->next()) {
+                    t = t->next();
+                }
+            }
+            return t;
+        }
+
+        __forceinline int getSize() const { return m_numUsed; }
     private:
         void operator=(const List<T, U, V> &);
         V m_allocator;
@@ -59,19 +66,32 @@ struct hkgpAbstractMeshDefinitions {
     struct Vertex : public List<T, U, hkGeometryProcessing::PoolAllocator<T, 32, hkContainerHeapAllocator> >::Item {
         typedef typename List<T, U, hkGeometryProcessing::PoolAllocator<T, 32, hkContainerHeapAllocator> >::Item tBase;
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Vertex);
-        static bool isOrdered(const T *, const T *);
+
+        __forceinline static bool isOrdered(const T *a, const T *b) {
+            const int order = a->compare(*b);
+            if (order <= 0) {
+                return true;
+            }
+            return false;
+        }
     };
     template <class T, class U, class V>
     struct Triangle : public List<T, U, hkGeometryProcessing::PoolAllocator<T, 32, hkContainerHeapAllocator> >::Item {
         typedef typename List<T, U, hkGeometryProcessing::PoolAllocator<T, 32, hkContainerHeapAllocator> >::Item tBase;
         typedef const V &vParm;
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Triangle);
-        void setVertices(const V &, const V &, const V &);
-        bool hasReferences() const;
-        V &vertex(int);
-        V vertex(int) const;
-        unsigned __int64 &link(int);
-        unsigned __int64 link(int) const;
+
+        __forceinline void setVertices(const V &a, const V &b, const V &c) {
+            m_vertices[0] = a;
+            m_vertices[1] = b;
+            m_vertices[2] = c;
+        }
+
+        __forceinline bool hasReferences() const { return m_links[0] || m_links[1] || m_links[2]; }
+        __forceinline V vertex(int i) const { return m_vertices[i]; }
+        __forceinline V &vertex(int i) { return m_vertices[i]; }
+        __forceinline unsigned __int64 link(int i) const { return m_links[i]; }
+        __forceinline unsigned __int64 &link(int i) { return m_links[i]; }
     private:
         V m_vertices[3];
         unsigned __int64 m_links[3];
@@ -84,38 +104,78 @@ class hkgpAbstractMesh : public hkReferencedObject {
 public:
     struct VertexIterator {
     private:
-        VertexIterator(U *);
-        VertexIterator();
+        friend class hkgpAbstractMesh;
+        __forceinline VertexIterator() {}
+        __forceinline VertexIterator(U *p) : m_vertex(p) {}
     public:
-        VertexIterator operator++(int);
-        VertexIterator &operator++();
-        U *operator()() const;
-        operator const VertexIterator *() const;
+        __forceinline VertexIterator &operator++() {
+            if (m_vertex) {
+                m_vertex = m_vertex->next();
+            }
+            return *this;
+        }
+
+        __forceinline VertexIterator operator++(int) {
+            VertexIterator i = *this;
+            ++*this;
+            return i;
+        }
+
+        __forceinline U *operator()() const { return m_vertex; }
+        __forceinline operator const VertexIterator *() const { return m_vertex ? this : 0; }
     private:
         U *m_vertex;
     };
     struct TriangleIterator {
     private:
-        TriangleIterator(V *);
-        TriangleIterator();
+        friend class hkgpAbstractMesh;
+        __forceinline TriangleIterator() {}
+        __forceinline TriangleIterator(V *p) : m_triangle(p) {}
     public:
-        TriangleIterator operator++(int);
-        TriangleIterator &operator++();
-        V *operator()() const;
-        operator const TriangleIterator *() const;
+        __forceinline TriangleIterator &operator++() {
+            if (m_triangle) {
+                m_triangle = m_triangle->next();
+            }
+            return *this;
+        }
+
+        __forceinline TriangleIterator operator++(int) {
+            TriangleIterator i = *this;
+            ++*this;
+            return i;
+        }
+
+        __forceinline V *operator()() const { return m_triangle; }
+        __forceinline operator const TriangleIterator *() const { return m_triangle ? this : 0; }
     private:
         V *m_triangle;
     };
     struct AllEdgeIterator;
     struct EdgeIterator {
     private:
-        EdgeIterator(T);
-        EdgeIterator();
+        friend class hkgpAbstractMesh;
+        __forceinline EdgeIterator() {}
+        __forceinline EdgeIterator(T e) : m_edge(e) {
+            if (m_edge.isValid() && !m_edge.isMaster()) {
+                next();
+            }
+        }
     public:
-        EdgeIterator operator++(int);
-        EdgeIterator &operator++();
-        T operator()() const;
-        operator const EdgeIterator *() const;
+        __forceinline EdgeIterator &operator++() {
+            if (m_edge.isValid()) {
+                next();
+            }
+            return *this;
+        }
+
+        __forceinline EdgeIterator operator++(int) {
+            EdgeIterator i = *this;
+            next();
+            return i;
+        }
+
+        __forceinline T operator()() const { return m_edge; }
+        __forceinline operator const EdgeIterator *() const { return m_edge.isValid() ? this : 0; }
     private:
         void next();
         T m_edge;
@@ -140,10 +200,12 @@ public:
     T findEdgeOrdered(const U *, const U *) const;
     T findEdgeUnordered(const U *, const U *) const;
     V *findTriangleUnordered(const U *, const U *, const U *) const;
-    VertexIterator getVertexIterator() const;
-    TriangleIterator getTriangleIterator() const;
-    EdgeIterator getEdgeIterator() const;
+    __forceinline VertexIterator getVertexIterator() const { return VertexIterator(m_vertices.getFirst()); }
+    __forceinline TriangleIterator getTriangleIterator() const { return TriangleIterator(m_triangles.getFirst()); }
+    __forceinline EdgeIterator getEdgeIterator() const { return EdgeIterator(T(m_triangles.getFirst(), 0)); }
     AllEdgeIterator getAllEdgeIterator() const;
     hkgpAbstractMeshDefinitions::List<U, typename U::tBase, hkGeometryProcessing::PoolAllocator<U, 32, hkContainerHeapAllocator> > m_vertices;
     hkgpAbstractMeshDefinitions::List<V, typename U::tBase, hkGeometryProcessing::PoolAllocator<V, 32, hkContainerHeapAllocator> > m_triangles;
 };
+
+#include "havok/common/internal/geometryprocessing/abstractmesh/hkgpabstractmesh.inl"

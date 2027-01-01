@@ -32,8 +32,20 @@ public:
     };
     struct Vertex : public hkgpAbstractMeshDefinitions::Vertex<Vertex, hkgpConvexHull::Vertex> {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Vertex);
-        Vertex();
-        int compare(const Vertex &) const;
+        __forceinline Vertex() : m_scratch(0), m_index(-1) {}
+
+        __forceinline int compare(const Vertex &v) const {
+            for (int i = 0; i < 3; ++i) {
+                if (m_x[i] < v.m_x[i]) {
+                    return -1;
+                }
+                if (m_x[i] > v.m_x[i]) {
+                    return 1;
+                }
+            }
+            return 0;
+        }
+
         hkVector4f coordinateAsVector4() const;
         hkVector4f m_source;
         int m_x[3];
@@ -46,16 +58,16 @@ public:
             bool operator()(const Triangle *, const Triangle *) const;
         };
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Triangle);
-        Triangle();
+        __forceinline Triangle() : m_pid(-1), m_index(-1) {}
         Plane m_plane;
         int m_pid;
         int m_index;
     };
     struct Edge : public hkgpTopology::Edge<Edge, Vertex, Triangle, Vertex *> {
         typedef hkgpTopology::Edge<Edge, Vertex, Triangle, Vertex *> tBase;
-        Edge(unsigned __int64);
-        Edge(Triangle *, int);
-        Edge();
+        __forceinline Edge() {}
+        __forceinline Edge(Triangle *triangle, int index) : hkgpTopology::Edge<Edge, Vertex, Triangle, Vertex *>(triangle, index) {}
+        __forceinline Edge(unsigned __int64 uid) : hkgpTopology::Edge<Edge, Vertex, Triangle, Vertex *>(uid) {}
         const Plane &plane() const;
         bool samePlane() const;
     };

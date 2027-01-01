@@ -9,8 +9,8 @@ class NiRTTI;
 
 class BSSubIndexLandTriShape : public BSSubIndexTriShape {
 public:
-    virtual const NiRTTI * GetRTTI() const;
-    virtual NiObject * CreateClone(NiCloningProcess &);
+    virtual const NiRTTI *GetRTTI() const;
+    virtual NiObject *CreateClone(NiCloningProcess &);
     void CopyMembers(BSSubIndexLandTriShape *, NiCloningProcess &);
     BSSubIndexLandTriShape();
     virtual ~BSSubIndexLandTriShape();
@@ -22,5 +22,5 @@ public:
     static const NiRTTI ms_RTTI;
 protected:
     static bool bForceSingleDraw;
-    unsigned int * puiTextureMask;  // 0x190
+    unsigned int *puiTextureMask;
 };

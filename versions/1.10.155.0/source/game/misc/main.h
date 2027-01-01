@@ -87,7 +87,7 @@ public:
     void OnIdle_PollControls();
     void OnIdle_UpdateAudio();
     void OnIdle_UpdateProcessLists();
-    bool CheckProcessUpdate() const { return (bFreezeTime || bInMenuMode || GetSceneIsComplex()) == false; }
+    bool CheckProcessUpdate() const { return (bInMenuMode || bFreezeTime || GetSceneIsComplex()) == false; }
     void OnIdle_UpdatePlayer();
     void OnIdle_UpdateCurrentGridCell();
     void OnIdle_UpdateAnimationsAndEffects();

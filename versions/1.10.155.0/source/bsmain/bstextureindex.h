@@ -5,21 +5,11 @@
 #include "bscore/bstsmallindexscattertable.h"
 #include "bsmain/bstexturestreamertypes.h"
 #include "bsresource/bsresourceid.h"
+#include "bsresource/bsresourcestream.h"
 #include "bssystem/bstbtreefile.h"
+#include "bssystem/bstsmartpointer.h"
 
-class BSTArrayHeapAllocator;
-template <class T, class U> struct BSTSmallIndexScatterTableTraits;
-template <class T, template <class> class U> class BSTSmartPointer;
-template <class T> struct BSAutoLockReadLockPolicy;
-template <class T> struct BSAutoLockWriteLockPolicy;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace BSBTreeFile { template <class T, class U, int V> struct PGFSEDL; }
-namespace BSGraphics { struct TextureHeader; }
-namespace BSResource { class Stream; struct ID; }
-namespace BSTextureIndex { template <class T, class U> class Index; }
-namespace BSTextureIndex { namespace BTree { template <class T, class U> struct BTTraits; }}
-namespace BSTextureStreamer { class Pager; template <class T> struct NativeDesc; }
-
+// The index of the textures: a B+ tree in memory pages from the names to the descriptions, and the files that have the data.
 namespace BSTextureIndex {
 
 namespace BTree {
@@ -28,9 +18,9 @@ template <class T, class U>
 struct BTTraits {
     typedef T PagerType;
     typedef BSTextureStreamer::NativeDesc<U> EntryType;
-    // TODO typedef BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<U>, BSResource::ID, DEPENDENT> PG
-    // TODO typedef typename BSBTreeFile::BPTree<T, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<U>, BSResource::ID, DEPENDENT>, DEPENDENT> TreeType
-    typedef BSBTreeFile::BPTree<T, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<U>, BSResource::ID, 4096>, 16>::Cursor CursorType;
+    typedef BSBTreeFile::PGFSEDL<EntryType, BSResource::ID, 4096> PG;
+    typedef BSBTreeFile::BPTree<T, PG, 16> TreeType;
+    typedef typename TreeType::Cursor CursorType;
 };
 
 }  // namespace BTree
@@ -38,57 +28,122 @@ struct BTTraits {
 template <class T, class U>
 class Index {
 public:
-    class CursorWithEntry : public BSBTreeFile::BPTree<T, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<U>, BSResource::ID, 4096>, 16>::Cursor {
-        // TODO CursorWithEntry: DEPENDENT CursorWithEntry()
-        // TODO ~CursorWithEntry: DEPENDENT ~CursorWithEntry()
-    public:
-        BSTextureStreamer::NativeDesc<U> E;
-    };
-    class Writer : public BSTextureIndex::Index<T, U>::CursorWithEntry {
-        // TODO Writer: DEPENDENT Writer(const BSTextureIndex::Index<T, U>::Writer &)
-        // TODO Writer: DEPENDENT Writer(BSTextureIndex::Index<T, U> &)
-        // TODO ~Writer: DEPENDENT ~Writer()
-        BSTextureIndex::Index<T, U>::Writer & operator=(const BSTextureIndex::Index<T, U>::Writer &);
-        BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> Lock;
-        BSTextureIndex::Index<T, U> & rIndex;
-    };
-    class Reader : public BSTextureIndex::Index<T, U>::CursorWithEntry {
-        // TODO Reader: DEPENDENT Reader(const BSTextureIndex::Index<T, U>::Reader &)
-        // TODO Reader: DEPENDENT Reader(BSTextureIndex::Index<T, U> &)
-        // TODO ~Reader: DEPENDENT ~Reader()
-        BSTextureIndex::Index<T, U>::Reader & operator=(const BSTextureIndex::Index<T, U>::Reader &);
-        BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> Lock;
-        BSTextureIndex::Index<T, U> & rIndex;
-    };
-    struct NameIDAccess {
-        // TODO QKeyHash: DEPENDENT QKeyHash(const BSResource::ID *, DEPENDENT)
-    };
-    typedef BSTextureIndex::Index<T, U> MyType;
-    typedef BSTextureIndex::BTree::BTTraits<T, U> Traits;
+    typedef Index<T, U> MyType;
+    typedef BTree::BTTraits<T, U> Traits;
     typedef T PagerType;
-    // TODO typedef typename BSBTreeFile::BPTree<T, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<U>, BSResource::ID, DEPENDENT>, DEPENDENT> TreeType
-    typedef BSBTreeFile::BPTree<T, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<U>, BSResource::ID, 4096>, 16>::Cursor CursorType;
+    typedef typename Traits::TreeType TreeType;
+    typedef typename Traits::CursorType CursorType;
     typedef BSTextureStreamer::NativeDesc<U> EntryType;
-    // TODO Index: DEPENDENT Index(T *)
-    // TODO CursorGoto: DEPENDENT CursorGoto(BSBTreeFile::BPTree<T, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<U>, BSResource::ID, 4096>, 16>::Cursor &, const BSResource::ID &)
-    // TODO CursorGetAt: DEPENDENT CursorGetAt(BSTextureIndex::Index<T, U>::CursorWithEntry &)
-    // TODO CursorNext: DEPENDENT CursorNext(BSTextureIndex::Index<T, U>::CursorWithEntry &)
-    // TODO CursorInsertAt: DEPENDENT CursorInsertAt(BSTextureIndex::Index<T, U>::Writer &, const BSTextureStreamer::NativeDesc<U> &, DEPENDENT)
-    // TODO CursorInsert: DEPENDENT CursorInsert(BSTextureIndex::Index<T, U>::Writer &, const BSTextureStreamer::NativeDesc<U> &)
-    // TODO CursorRemoveAt: DEPENDENT CursorRemoveAt(BSTextureIndex::Index<T, U>::Writer &, BSTextureStreamer::NativeDesc<U> &)
-    // TODO QTotalEntries: DEPENDENT QTotalEntries()
-    // TODO QDataFileCount: DEPENDENT QDataFileCount()
-    // TODO GetDataFileAt: DEPENDENT GetDataFileAt(BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> &, DEPENDENT)
-    // TODO GetDataFileIndex: DEPENDENT GetDataFileIndex(const BSResource::ID &)
-    // TODO AddDataFile: DEPENDENT AddDataFile(const BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> &, const BSResource::ID &, DEPENDENT)
-    // TODO OnClearRegistry: DEPENDENT OnClearRegistry()
-    // TODO ~Index: DEPENDENT ~Index()
+
+    class CursorWithEntry : public Traits::CursorType {
+    public:
+        CursorWithEntry() {}
+        ~CursorWithEntry() {}
+
+        EntryType E;
+    };
+
+    // A cursor that keeps the index locked, for changes or for reading.
+    class Writer : public CursorWithEntry {
+        friend class Index<T, U>;
+
+    public:
+        Writer(Index<T, U> &arIndex) : Lock(arIndex.RWLock), rIndex(arIndex) {}
+        ~Writer() { rIndex.Tr.CursorRelease(*this); }
+
+    private:
+        Writer(const Writer &);
+        Writer &operator=(const Writer &);
+
+        BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> Lock;
+        Index<T, U> &rIndex;
+    };
+
+    class Reader : public CursorWithEntry {
+        friend class Index<T, U>;
+
+    public:
+        Reader(Index<T, U> &arIndex) : Lock(arIndex.RWLock), rIndex(arIndex) {}
+        ~Reader() { rIndex.Tr.CursorRelease(*this); }
+
+    private:
+        Reader(const Reader &);
+        Reader &operator=(const Reader &);
+
+        BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> Lock;
+        Index<T, U> &rIndex;
+    };
+
+    struct NameIDAccess {
+        static unsigned int QKeyHash(const BSResource::ID *apIDA, unsigned int auiIndex) { return apIDA[auiIndex].QFile(); }
+    };
+
+    Index(T *apPager) : Tr(apPager) {}
+    ~Index() {}
+
+    bool CursorGoto(CursorType &arCursor, const BSResource::ID &arID) { return Tr.CursorGoto(arCursor, arID); }
+    bool CursorGetAt(CursorWithEntry &arCursor) { return Tr.CursorGetAt(arCursor, arCursor.E); }
+    bool CursorNext(CursorWithEntry &arCursor) { return Tr.CursorNext(arCursor, arCursor.E); }
+
+    bool CursorInsertAt(Writer &arCursor, const EntryType &arEntry, bool abKeyFound) {
+        return Tr.CursorInsertAt(arCursor, arEntry, arCursor.E, abKeyFound);
+    }
+    bool CursorInsert(Writer &arCursor, const EntryType &arEntry) { return Tr.CursorInsert(arCursor, arEntry, arCursor.E); }
+    bool CursorRemoveAt(Writer &arCursor, EntryType &arPrev) { return Tr.CursorRemoveAt(arCursor, arPrev); }
+
+    unsigned int QTotalEntries() const { return Tr.QSize(); }
+    unsigned int QDataFileCount() const { return DataFileA.QSize(); }
+
+    bool GetDataFileAt(BSTSmartPointer<BSResource::Stream> &arspResult, unsigned int auiIndex) const {
+        bool bresult = auiIndex < DataFileA.QSize();
+        if (bresult)
+            arspResult = DataFileA[auiIndex];
+        return bresult;
+    }
+
+    // The index of the file with the name, or else the number of files.
+    unsigned int GetDataFileIndex(const BSResource::ID &arID) {
+        unsigned int uicount = DataFileA.QSize();
+        unsigned int uiresult = uicount;
+        unsigned int uichain = NameTable.GetFirst(arID.QFile());
+        bool bvalid = NameTableType::QValidIndex(uichain);
+        while (bvalid) {
+            unsigned int uiindex = NameTableType::QIndex(uichain);
+            if (DataFileNameIDA[uiindex] == arID)
+                uiresult = uiindex;
+            bvalid = uiresult == uicount && NameTableType::QValidNext(uichain);
+            if (bvalid)
+                uichain = NameTable.GetNext(uichain);
+        }
+        return uiresult;
+    }
+
+    void AddDataFile(const BSTSmartPointer<BSResource::Stream> &arspStream, const BSResource::ID &arID, unsigned int auiIndex) {
+        if (auiIndex == DataFileA.QSize()) {
+            DataFileA.Add(arspStream);
+            DataFileNameIDA[auiIndex] = arID;
+        } else {
+            DataFileA[auiIndex] = arspStream;
+        }
+    }
+
+    void OnClearRegistry() {
+        BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> lock(RWLock);
+        CursorType cursor;
+        Tr.CursorClear(cursor);
+        Tr.CursorRelease(cursor);
+        DataFileA.Clear(false);
+        NameTable.Clear(false);
+    }
+
 private:
-    static const DEPENDENT MaxDataFilesC;
-    // TODO Tr: its type differs between instantiations, such as ?
-    BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSResource::ID *, BSTextureIndex::Index<T, U>::NameIDAccess> > NameTable;
-    BSTArray<BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> DataFileA;
-    BSResource::ID DataFileNameIDA[256];
+    static const unsigned int MaxDataFilesC = 256;
+    typedef BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSResource::ID *, NameIDAccess> > NameTableType;
+
+    NameTableType NameTable;
+    BSTArray<BSTSmartPointer<BSResource::Stream> > DataFileA;
+    BSResource::ID DataFileNameIDA[MaxDataFilesC];
+    TreeType Tr;
     BSReadWriteLock RWLock;
 };
 

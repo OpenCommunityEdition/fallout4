@@ -145,8 +145,8 @@ void hkMapBase<KEY, VAL, OPS>::remove(Dummy *it) {
         }
         m_elem[i].key = m_elem[j].key;
         m_elem[i].val = m_elem[j].val;
-        i = j;
         OPS::invalidate(m_elem[j].key);
+        i = j;
     }
 }
 

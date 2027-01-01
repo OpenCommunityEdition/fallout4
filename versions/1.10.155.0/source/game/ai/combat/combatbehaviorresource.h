@@ -59,13 +59,13 @@ public:
         DONT_RETRY = 4,
         ACTIVE = -2147483648,
     };
-    CombatBehaviorAcquireResource(const BSFixedString & arResourceID, unsigned int auiPriority, CombatFlagsT<int> aFlags);
+    CombatBehaviorAcquireResource(const BSFixedString & arResourceID, unsigned int auiPriority, CombatFlagsT<int> aFlags = 0);
     CombatBehaviorAcquireResource();
     ~CombatBehaviorAcquireResource();
 private:
-    bool QFlag(int aFlags) const;
-    bool QFlags(int) const;
-    void SetFlag(int aFlags, bool abValue);
+    bool QFlag(int aFlags) const { return Flags.Check(aFlags); }
+    bool QFlags(int aFlags) const { return Flags.CheckAll(aFlags); }
+    void SetFlag(int aFlags, bool abValue) { Flags.Set(aFlags, abValue); }
 public:
     void Enter();
     void Update();
@@ -83,7 +83,7 @@ protected:
 class CombatBehaviorResetResource : public CombatBehaviorAction {
 public:
     CombatBehaviorResetResource(const BSFixedString & arResourceID);
-    CombatBehaviorResetResource();
+    CombatBehaviorResetResource() {}
     void Enter();
     void Update();
     void Exit();
@@ -96,7 +96,7 @@ protected:
 class CombatBehaviorChangeResourcePriority : public CombatBehaviorBranch {
 public:
     CombatBehaviorChangeResourcePriority(const BSFixedString & arResourceID, unsigned int auiPriority);
-    CombatBehaviorChangeResourcePriority();
+    CombatBehaviorChangeResourcePriority() {}
     void Enter();
     void Exit();
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;

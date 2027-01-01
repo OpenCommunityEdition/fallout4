@@ -48,9 +48,9 @@ protected:
     virtual void CalculateCachedLinearVelocity(TESObjectREFR * apThreat) const;
 public:
     CombatThreat();
-    bool QFlag(int aFlags) const;
-    bool QFlags(int) const;
-    void SetFlag(int aFlags, bool abValue);
+    bool QFlag(int aFlags) const { return Flags.Check(aFlags); }
+    bool QFlags(int aFlags) const { return Flags.CheckAll(aFlags); }
+    void SetFlag(int aFlags, bool abValue) { Flags.Set(aFlags, abValue); }
     void SetInvalid() { iThreatID = 0; }
     bool IsValid() const { return iThreatID != 0; }
     bool Update();

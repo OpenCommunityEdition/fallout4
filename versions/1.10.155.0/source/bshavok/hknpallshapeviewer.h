@@ -1,6 +1,7 @@
 #pragma once
 #include "bscore/bstarray.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/thread/task/hktaskqueue.h"
 #include "havok/physics/physics/extensions/viewers/shape/hknpshapeviewer.h"
 
 class BSTArrayHeapAllocator;

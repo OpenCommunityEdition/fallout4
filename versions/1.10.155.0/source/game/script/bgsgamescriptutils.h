@@ -65,7 +65,8 @@ bool SaveMap(const BSTHashMap<K, BSTSmartPointer<V>, BSTDefaultScatterTable> &aM
 
 template <class K, class V, class LoadKeyFunctor>
 bool LoadMap(BSTHashMap<K, BSTSmartPointer<V>, BSTDefaultScatterTable> &aMapToLoad, const LoadKeyFunctor &aLoadKeyFunctor,
-             const BSScript::IVMSaveLoadInterface &aSaveLoadInterface, const BSScript::IHandleReaderWriter &aHandleReaderWriter, const BSStorage &aStorage,
+             const BSScript::IVMSaveLoadInterface &aSaveLoadInterface, const BSScript::IHandleReaderWriter &aHandleReaderWriter,
+             const BSStorage &aStorage,
              bool &arDataValid) {
     unsigned int uiValueCount = 0;
     bool bRetVal = aStorage.Read(uiValueCount) == BSStorageDefs::NONE;
@@ -153,7 +154,7 @@ public:
 
     virtual BSContainer::ForEachResult operator()(const BGSRefAlias &arRefAlias) {
         unsigned __int64 hAlias = HandlePolicy.EmptyHandle();
-        if (&arRefAlias && arRefAlias.QType() == BGSRefAlias::CollType)
+        if (BGSRefCollectionAlias::IsRefCollectionAlias(&arRefAlias))
             hAlias = HandlePolicy.GetHandleForObject(BGSRefCollectionAlias::uiTypeID, &arRefAlias);
         else
             hAlias = HandlePolicy.GetHandleForObject(BGSRefAlias::uiTypeID, &arRefAlias);
@@ -170,7 +171,8 @@ private:
     BSTThreadScrapFunction<void __cdecl(const BSTSmartPointer<T> &)> Functor;
 };
 
-// Takes an object out of the values of a map, and those out of the map that are empty then. With an object as the key, the object is in the values only.
+// Takes an object out of the values of a map, and those out of the map that are empty then. With an object as the key, the object is in the
+// values only.
 template <class V>
 void ForceReleaseObjectMap(unsigned __int64 aObject, BSTHashMap<unsigned __int64, V, BSTDefaultScatterTable> &aMapToClean) {
     aMapToClean.ConditionalRemove([aObject](unsigned __int64 aTarget, const V &aspList, bool &arRemove) {

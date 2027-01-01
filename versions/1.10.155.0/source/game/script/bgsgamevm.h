@@ -11,6 +11,7 @@
 #include "bsscript/bsscriptmemorypagepolicy.h"
 #include "bssystem/bstmessagequeue.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/script/bgsgamescriptdelayfunctor.h"
 #include "game/script/bgsgamescriptfragmentsystem.h"
 #include "game/script/bgsgamescripthandlepolicy.h"
 #include "game/script/bgsgamescriptlogger.h"
@@ -57,7 +58,18 @@ namespace REFREventCallbacks {
 class IEventCallback;
 }
 
-class GameVM : public BSTSingletonSDM<GameVM, BSTSingletonSDMOpStaticBuffer>, private BSScript::IClientVM, private BSScript::IStackCallbackSaveInterface, private BSTEventSink<BSScript::StatsEvent>, private BSTEventSink<InputEnableLayerDestroyedEvent>, public BSTEventSink<PositionPlayerEvent>, private BSTEventSink<TESFormDeleteEvent>, private BSTEventSink<TESFormIDRemapEvent>, private BSTEventSink<TESInitScriptEvent>, private BSTEventSink<TESResolveNPCTemplatesEvent>, private BSTEventSink<TESUniqueIDChangeEvent>, private BSTEventSource<GameScript::StatsEvent> {
+class GameVM : public BSTSingletonSDM<GameVM, BSTSingletonSDMOpStaticBuffer>,
+               private BSScript::IClientVM,
+               private BSScript::IStackCallbackSaveInterface,
+               private BSTEventSink<BSScript::StatsEvent>,
+               private BSTEventSink<InputEnableLayerDestroyedEvent>,
+               public BSTEventSink<PositionPlayerEvent>,
+               private BSTEventSink<TESFormDeleteEvent>,
+               private BSTEventSink<TESFormIDRemapEvent>,
+               private BSTEventSink<TESInitScriptEvent>,
+               private BSTEventSink<TESResolveNPCTemplatesEvent>,
+               private BSTEventSink<TESUniqueIDChangeEvent>,
+               private BSTEventSource<GameScript::StatsEvent> {
 public:
     typedef BSTStaticFreeList<BSTSmartPointer<GameScript::DelayFunctor>, 512> DelayFunctorPool;
     typedef BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor> > DelayFunctorQueue;

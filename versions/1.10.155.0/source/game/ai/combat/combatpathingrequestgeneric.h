@@ -41,7 +41,7 @@ public:
     static unsigned int GetClassType() {
         static unsigned int uiclassType =
             GenerateClassType("CombatPathingRequestGeneric") ^
-            BSCRC32::CRC((static_cast<unsigned __int64>(T::GetClassType()) << 32) | U::GetClassType());
+            BSCRC32::CRC((static_cast<unsigned __int64>(T::GetClassType()) << 32) | U::GetClassType(), 0);
         return uiclassType;
     }
     virtual void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;

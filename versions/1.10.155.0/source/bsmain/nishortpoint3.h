@@ -23,7 +23,7 @@ public:
     void SetY(short);
     void SetZ(short);
     NiPoint3 GetAsNiPoint3();
-    short & operator[](int) const;
+    short &operator[](int) const;
     NiShortPoint3 & operator=(const NiShortPoint3 &);
     bool operator==(const NiShortPoint3 &) const;
     bool operator!=(const NiShortPoint3 &) const;
@@ -42,17 +42,17 @@ public:
     short SqrLength() const;
     short Dot(const NiShortPoint3 &) const;
     NiShortPoint3 Cross(const NiShortPoint3 &) const;
-    static const NiShortPoint3 * GetZERO();
-    static const NiShortPoint3 * GetUNIT_X();
-    static const NiShortPoint3 * GetUNIT_Y();
-    static const NiShortPoint3 * GetUNIT_Z();
-    static const NiShortPoint3 * GetUNIT_ALL();
+    static const NiShortPoint3 *GetZERO();
+    static const NiShortPoint3 *GetUNIT_X();
+    static const NiShortPoint3 *GetUNIT_Y();
+    static const NiShortPoint3 *GetUNIT_Z();
+    static const NiShortPoint3 *GetUNIT_ALL();
     void LoadBinary(NiStream &);
     void SaveBinary(NiStream &);
 protected:
-    short x;  // 0x0
-    short y;  // 0x2
-    short z;  // 0x4
+    short x;
+    short y;
+    short z;
 };
 
 class NiNPShortPoint3 {
@@ -60,7 +60,7 @@ public:
     NiNPShortPoint3(const NiNPShortPoint3 &);
     NiNPShortPoint3(short asX, short asY, short asZ);
     NiNPShortPoint3();
-    short & operator[](int) const;
+    short &operator[](int) const;
     NiNPShortPoint3 & operator=(const NiPoint3 & arPt);
     NiNPShortPoint3 & operator=(const NiNPShortPoint3 & arPt) {
         x = arPt.x;
@@ -74,7 +74,7 @@ public:
     bool operator!=(const NiNPShortPoint3 &) const;
     NiNPShortPoint3 operator+(const NiNPShortPoint3 &) const;
     NiNPShortPoint3 operator-() const;
-    NiNPShortPoint3 operator-(const NiNPShortPoint3 & arPt) const;
+    NiNPShortPoint3 operator-(const NiNPShortPoint3 &arPt) const;
     NiNPShortPoint3 operator*(float) const;
     short operator*(const NiNPShortPoint3 &) const;
     NiNPShortPoint3 operator/(float) const;
@@ -95,14 +95,14 @@ public:
     void SetFloatX(float afX);
     void SetFloatY(float afY);
     void SetFloatZ(float afZ);
-    static const NiNPShortPoint3 & GetZERO();
-    static const NiNPShortPoint3 & GetUNIT_X();
-    static const NiNPShortPoint3 & GetUNIT_Y();
-    static const NiNPShortPoint3 & GetUNIT_Z();
-    static const NiNPShortPoint3 & GetUNIT_ALL();
+    static const NiNPShortPoint3 &GetZERO();
+    static const NiNPShortPoint3 &GetUNIT_X();
+    static const NiNPShortPoint3 &GetUNIT_Y();
+    static const NiNPShortPoint3 &GetUNIT_Z();
+    static const NiNPShortPoint3 &GetUNIT_ALL();
     void LoadBinary(NiStream &);
     void SaveBinary(NiStream &);
-    short x;  // 0x0
-    short y;  // 0x2
-    short z;  // 0x4
+    short x;
+    short y;
+    short z;
 };

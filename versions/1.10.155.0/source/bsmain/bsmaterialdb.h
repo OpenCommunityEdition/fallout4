@@ -32,12 +32,12 @@ struct DBTraits {
         ArgsType(bool aIsEffectMaterial);
         ArgsType();
         bool QIsEffectMaterial() const;
-        bool IsEffectMaterial;  // 0x0
+        bool IsEffectMaterial;
     };
-    typedef BSShaderData * StorageType;
+    typedef BSShaderData *StorageType;
     static void Create(BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> &, const char *, const BSMaterialDB::DBTraits::ArgsType &, BSShaderData *&);
-    static void Destroy(BSShaderData *& arpMaterialData);
-    static bool IsReleasable(const BSResource::ID &, BSShaderData * const &);
+    static void Destroy(BSShaderData *&arpMaterialData);
+    static bool IsReleasable(const BSResource::ID &, BSShaderData *const &);
 };
 
 class QueuedHandles : public BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 2> {
@@ -48,10 +48,10 @@ private:
     QueuedHandles();
     QueuedHandles(const BSMaterialDB::QueuedHandles &);
 public:
-    QueuedHandles(IO_TASK_PRIORITY aePriority, QueuedFile * apParent);
+    QueuedHandles(IO_TASK_PRIORITY aePriority, QueuedFile *apParent);
     virtual ~QueuedHandles();
-    void AddRequest(const char * arID, bool aAllowSearch);
-    void AddRequest(const BSResource::ID & arID, bool aAllowSearch);
+    void AddRequest(const char *arID, bool aAllowSearch);
+    void AddRequest(const BSResource::ID &arID, bool aAllowSearch);
 private:
     BSMaterialDB::QueuedHandles & operator=(const BSMaterialDB::QueuedHandles &);
     virtual void OnErrorImpl(const BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits> > &, const BSFixedString &, BSResource::ErrorCode);
@@ -59,10 +59,10 @@ private:
 };
 
 class NameContext : public BSResource::NameContext {
-    NameContext(const BSMaterialDB::NameContext & apNameText);
+    NameContext(const BSMaterialDB::NameContext &apNameText);
     NameContext();
 public:
-    NameContext(const char * apNameText);
+    NameContext(const char *apNameText);
     ~NameContext();
 private:
     BSMaterialDB::NameContext & operator=(const BSMaterialDB::NameContext &);

@@ -1,4 +1,5 @@
 #pragma once
+#include "scaleform/kernel/sf_types.h"
 
 namespace Scaleform {
 
@@ -77,7 +78,7 @@ public:
     PathDataEncoder(ContainerType &data) : Data(&data) { }
 
     void Clear() { Data->Clear(); }
-    void WriteChar(char v) { Data->PushBack(static_cast<unsigned char>(v)); }
+    __forceinline void WriteChar(char v) { Data->PushBack(static_cast<unsigned char>(v)); }
 
     void WriteUInt16fixlen(unsigned v) {
         WriteChar(char(v));

@@ -39,7 +39,8 @@ public:
 
     float operator()(float afPercent) const {
         float fPercent = (1.0f - BSSin(afPercent * 3.1415927f + 1.5707964f)) * 0.5f;
-        return BSClamp(fPercent, 0.0f, 1.0f);
+        BSClamp(fPercent, 0.0f, 1.0f);
+        return fPercent;
     }
 };
 
@@ -49,7 +50,8 @@ public:
 
     float operator()(float afPercent) const {
         float fPercent = BSCos((1.0f - afPercent) * 1.5707964f);
-        return BSClamp(fPercent, 0.0f, 1.0f);
+        BSClamp(fPercent, 0.0f, 1.0f);
+        return fPercent;
     }
 };
 

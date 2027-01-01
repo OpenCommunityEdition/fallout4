@@ -26,30 +26,30 @@ public:
         BSOP_LINKTYPE_CHILD,
     };
     virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
-    virtual NiObject * CreateClone(NiCloningProcess & arCloneData);
-    void CopyMembers(BSOcclusionPlane * pDest, NiCloningProcess & arProcess);
-    BSOcclusionPlane(const NiPoint3 & arCenter, const NiPoint2 & arHalfExtents, const NiMatrix3 & arRotation);
+    virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
+    void CopyMembers(BSOcclusionPlane *pDest, NiCloningProcess &arProcess);
+    BSOcclusionPlane(const NiPoint3 &arCenter, const NiPoint2 &arHalfExtents, const NiMatrix3 &arRotation);
     BSOcclusionPlane();
     const NiPoint2 & QHalfExtents() const { return kHalfExtents; }
     bool QTwoSided() const;
-    void SetHalfExtents(const NiPoint2 & arHalfExtents);
+    void SetHalfExtents(const NiPoint2 &arHalfExtents);
     void SetTwoSided(const bool);
     void UpdateVertices();
-    void GetVertices(NiPoint3 * apPoints);
-    void GetAdjustedVertices(NiPoint3 * apPoints, const NiPoint3 & aAdjust);
-    void UpdateFrustumPlanes(const NiPoint3 & akViewPoint);
-    const NiFrustumPlanes & GetFrustumPlanes(const NiPoint3 & akViewPoint);
-    void GetFrustumPlanes(const NiPoint3 & akViewPoint, NiFrustumPlanes & akPlanes);
+    void GetVertices(NiPoint3 *apPoints);
+    void GetAdjustedVertices(NiPoint3 *apPoints, const NiPoint3 &aAdjust);
+    void UpdateFrustumPlanes(const NiPoint3 &akViewPoint);
+    const NiFrustumPlanes &GetFrustumPlanes(const NiPoint3 &akViewPoint);
+    void GetFrustumPlanes(const NiPoint3 &akViewPoint, NiFrustumPlanes &akPlanes);
     const NiFrustumPlanes & QCachedPlanes() const { return kCachedPlanes; }
-    bool WithinFrustum(const NiFrustumPlanes & aPlanes, bool abViewHitPlane, const NiPoint3 & akViewIntersection);
-    bool WithinAdjustedFrustum(const NiPoint3 & aViewPos);
-    bool WithinFrustumFullTest(const NiFrustumPlanes & aPlanes);
-    bool CompletelyWithinFrustum(const NiFrustumPlanes & aPlanes);
-    bool WithinFrustumDistFirst(const NiFrustumPlanes & aPlanes, const NiPoint3 & aViewPos);
-    bool TestIntersection(const NiBound & aBound);
-    bool ViewerOnCorrectSide(const NiPoint3 & akViewPoint);
-    void SetLinkedPlane(BSOcclusionPlane::BSOP_LINK akConnection, BSOcclusionPlane * apPlane);
-    BSOcclusionPlane * GetLinkedPlane(BSOcclusionPlane::BSOP_LINK akConnection);
+    bool WithinFrustum(const NiFrustumPlanes &aPlanes, bool abViewHitPlane, const NiPoint3 &akViewIntersection);
+    bool WithinAdjustedFrustum(const NiPoint3 &aViewPos);
+    bool WithinFrustumFullTest(const NiFrustumPlanes &aPlanes);
+    bool CompletelyWithinFrustum(const NiFrustumPlanes &aPlanes);
+    bool WithinFrustumDistFirst(const NiFrustumPlanes &aPlanes, const NiPoint3 &aViewPos);
+    bool TestIntersection(const NiBound &aBound);
+    bool ViewerOnCorrectSide(const NiPoint3 &akViewPoint);
+    void SetLinkedPlane(BSOcclusionPlane::BSOP_LINK akConnection, BSOcclusionPlane *apPlane);
+    BSOcclusionPlane *GetLinkedPlane(BSOcclusionPlane::BSOP_LINK akConnection);
     BSOcclusionPlane::BSOP_LINKTYPE GetJoinedPlaneType();
     BSOcclusionPlane::BSOP_LINK GetChildSide();
     BSOcclusionPlane::BSOP_LINK GetParentSide();
@@ -59,10 +59,10 @@ public:
     static const NiRTTI ms_RTTI;
     static const int BSOP_EDGE_ALLVIS;
 protected:
-    NiPoint2 kHalfExtents;  // 0x60
-    NiFrustumPlanes kCachedPlanes;  // 0x68
-    NiPoint3 kCachedVertices[4];  // 0xd8
-    bool bDisabledPlanes[4];  // 0x108
-    bool bTwoSided;  // 0x10c
-    BSOcclusionPlane * pLinkedPlanes[4];  // 0x110
+    NiPoint2 kHalfExtents;
+    NiFrustumPlanes kCachedPlanes;
+    NiPoint3 kCachedVertices[4];
+    bool bDisabledPlanes[4];
+    bool bTwoSided;
+    BSOcclusionPlane *pLinkedPlanes[4];
 };

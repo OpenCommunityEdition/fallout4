@@ -13,29 +13,29 @@ template <class T, class U> struct BSTDefaultScatterTable;
 
 class BSBoneMap : public NiExtraData {
 public:
-    virtual const NiRTTI * GetRTTI() const;
-    virtual NiObject * CreateClone(NiCloningProcess & arCloneData);
-    void CopyMembers(BSBoneMap * pDest, NiCloningProcess & arCloneData);
-    virtual void LoadBinary(NiStream & arStream);
-    virtual void LinkObject(NiStream & arStream);
-    virtual bool RegisterStreamables(NiStream & arStream);
-    virtual void SaveBinary(NiStream & arStream);
-    virtual bool IsEqual(NiObject * apObject);
-    static NiObject * CreateObject();
-    BSBoneMap(NiAVObject * ap3D);
+    virtual const NiRTTI *GetRTTI() const;
+    virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
+    void CopyMembers(BSBoneMap *pDest, NiCloningProcess &arCloneData);
+    virtual void LoadBinary(NiStream &arStream);
+    virtual void LinkObject(NiStream &arStream);
+    virtual bool RegisterStreamables(NiStream &arStream);
+    virtual void SaveBinary(NiStream &arStream);
+    virtual bool IsEqual(NiObject *apObject);
+    static NiObject *CreateObject();
+    BSBoneMap(NiAVObject *ap3D);
     BSBoneMap();
     virtual ~BSBoneMap();
-    bool GetBone(const BSFixedString & arBoneName, NiAVObject *& arpBone) const;
-    bool RemoveBone(const BSFixedString & arBoneName);
-    void AddBone(NiAVObject * ap3D);
-    void RefreshMap(NiAVObject * ap3D);
-    static void Create(NiAVObject * ap3D);
-    static const BSFixedString & QTag();
+    bool GetBone(const BSFixedString &arBoneName, NiAVObject *&arpBone) const;
+    bool RemoveBone(const BSFixedString &arBoneName);
+    void AddBone(NiAVObject *ap3D);
+    void RefreshMap(NiAVObject *ap3D);
+    static void Create(NiAVObject *ap3D);
+    static const BSFixedString &QTag();
 protected:
-    void CreateBoneMap(NiAVObject * ap3D);
+    void CreateBoneMap(NiAVObject *ap3D);
 public:
     static const NiRTTI ms_RTTI;
 protected:
     static const BSFixedString TagS;
-    BSTHashMap<BSFixedString, NiAVObject *, BSTDefaultScatterTable> mBoneNames;  // 0x18
+    BSTHashMap<BSFixedString, NiAVObject *, BSTDefaultScatterTable> mBoneNames;
 };

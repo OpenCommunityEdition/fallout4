@@ -1,5 +1,6 @@
 #pragma once
 #include "bspathfinding/bsnavmesh.h"
+#include "bspathfinding/bsnavmeshtriangle.h"
 #include "shared/pathfinding/pathing/pathfind.h"
 
 extern SettingT<GameSettingCollection> fCombatPathingTunnelHavokSearchDistance;
@@ -66,8 +67,8 @@ CombatNavmeshSearch::STATE CombatNavmeshSearchTunnel<T, U>::Search() {
         BSTArray<BSFastNavmeshEdgeHandle> &linkArray = this->LinkArray;
         BSTArray<CombatNavmeshSearchNode> &nodeArray = this->NodeArray;
         BSTArray<CombatNavmeshSearchNode> &waypointArray = this->WaypointArray;
-        unsigned int uiindex = Find(linkArray, static_cast<unsigned short>(USHRT_MAX), [](const BSFastNavmeshEdgeHandle &arLink,
-                                    unsigned short ausTriangle) {
+        unsigned int uiindex = Find(linkArray, static_cast<unsigned short>(USHRT_MAX), 0, [](const BSFastNavmeshEdgeHandle &arLink,
+                                    unsigned short ausTriangle) -> bool {
             return arLink.usTriangle == ausTriangle;
         });
         if (uiindex < UINT_MAX) {

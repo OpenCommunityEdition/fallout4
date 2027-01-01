@@ -1,4 +1,5 @@
 #pragma once
+#include "bssystem/bstsmartpointer.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstsingleton.h"
 

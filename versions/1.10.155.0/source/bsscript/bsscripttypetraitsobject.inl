@@ -5,7 +5,8 @@
 #include "bsscript/bsscriptobjectbindpolicy.h"
 #include "bsscript/bsscriptobjecttypeinfo.h"
 
-// The classes of the game that scripts can use. Each has uiTypeID, by which the virtual machine knows its script type. A script variable holds an object of
+// The classes of the game that scripts can use. Each has uiTypeID, by which the virtual machine knows its script type. A script variable
+// holds an object of
 // the script type, which is bound to the one of the game by a handle.
 
 namespace BSScript {
@@ -128,7 +129,7 @@ struct TypeTraits<T *> {
         bool bIsObj = akVar.QType().GetRawType() == TypeInfo::OBJECT;
         if (bIsObj) {
             const BSTSmartPointer<Object> &pObj = akVar.AsObjectReference();
-            bIsObj = pObj != 0 && Object::pHandlePolicy->HandleIsType(T::uiTypeID, pObj->GetHandle());
+            bIsObj = pObj != 0 && pObj->pHandlePolicy->HandleIsType(T::uiTypeID, pObj->GetHandle());
         }
         if (bIsObj)
             return true;
@@ -141,8 +142,8 @@ struct TypeTraits<T *> {
             const BSTSmartPointer<Object> &pObj = akVar.AsObjectReference();
             if (pObj) {
                 unsigned __int64 hHandle = pObj->GetHandle();
-                if (Object::pHandlePolicy->IsHandleLoaded(hHandle))
-                    pRetVal = static_cast<T *>(Object::pHandlePolicy->GetObjectForHandle(T::uiTypeID, hHandle));
+                if (pObj->pHandlePolicy->IsHandleLoaded(hHandle))
+                    pRetVal = static_cast<T *>(pObj->pHandlePolicy->GetObjectForHandle(T::uiTypeID, hHandle));
             }
         }
         return pRetVal;
@@ -172,7 +173,7 @@ struct TypeTraits<const T *> {
         bool bIsObj = akVar.QType().GetRawType() == TypeInfo::OBJECT;
         if (bIsObj) {
             const BSTSmartPointer<Object> &pObj = akVar.AsObjectReference();
-            bIsObj = pObj != 0 && Object::pHandlePolicy->HandleIsType(T::uiTypeID, pObj->GetHandle());
+            bIsObj = pObj != 0 && pObj->pHandlePolicy->HandleIsType(T::uiTypeID, pObj->GetHandle());
         }
         if (bIsObj)
             return true;
@@ -185,8 +186,8 @@ struct TypeTraits<const T *> {
             const BSTSmartPointer<Object> &pObj = akVar.AsObjectReference();
             if (pObj) {
                 unsigned __int64 hHandle = pObj->GetHandle();
-                if (Object::pHandlePolicy->IsHandleLoaded(hHandle))
-                    pRetVal = static_cast<const T *>(Object::pHandlePolicy->GetObjectForHandle(T::uiTypeID, hHandle));
+                if (pObj->pHandlePolicy->IsHandleLoaded(hHandle))
+                    pRetVal = static_cast<const T *>(pObj->pHandlePolicy->GetObjectForHandle(T::uiTypeID, hHandle));
             }
         }
         return pRetVal;
@@ -216,7 +217,7 @@ struct TypeTraits<T &> {
         bool bIsObj = akVar.QType().GetRawType() == TypeInfo::OBJECT;
         if (bIsObj) {
             const BSTSmartPointer<Object> &pObj = akVar.AsObjectReference();
-            bIsObj = pObj != 0 && Object::pHandlePolicy->HandleIsType(T::uiTypeID, pObj->GetHandle());
+            bIsObj = pObj != 0 && pObj->pHandlePolicy->HandleIsType(T::uiTypeID, pObj->GetHandle());
         }
         if (bIsObj)
             return true;
@@ -231,8 +232,8 @@ struct TypeTraits<T &> {
             const BSTSmartPointer<Object> &pObj = akVar.AsObjectReference();
             if (pObj) {
                 unsigned __int64 hHandle = pObj->GetHandle();
-                if (Object::pHandlePolicy->IsHandleLoaded(hHandle))
-                    pRetVal = static_cast<T *>(Object::pHandlePolicy->GetObjectForHandle(T::uiTypeID, hHandle));
+                if (pObj->pHandlePolicy->IsHandleLoaded(hHandle))
+                    pRetVal = static_cast<T *>(pObj->pHandlePolicy->GetObjectForHandle(T::uiTypeID, hHandle));
             }
         }
         return *pRetVal;
@@ -264,7 +265,7 @@ struct TypeTraits<const T &> {
         bool bIsObj = akVar.QType().GetRawType() == TypeInfo::OBJECT;
         if (bIsObj) {
             const BSTSmartPointer<Object> &pObj = akVar.AsObjectReference();
-            bIsObj = pObj != 0 && Object::pHandlePolicy->HandleIsType(T::uiTypeID, pObj->GetHandle());
+            bIsObj = pObj != 0 && pObj->pHandlePolicy->HandleIsType(T::uiTypeID, pObj->GetHandle());
         }
         if (bIsObj)
             return true;
@@ -279,8 +280,8 @@ struct TypeTraits<const T &> {
             const BSTSmartPointer<Object> &pObj = akVar.AsObjectReference();
             if (pObj) {
                 unsigned __int64 hHandle = pObj->GetHandle();
-                if (Object::pHandlePolicy->IsHandleLoaded(hHandle))
-                    pRetVal = static_cast<const T *>(Object::pHandlePolicy->GetObjectForHandle(T::uiTypeID, hHandle));
+                if (pObj->pHandlePolicy->IsHandleLoaded(hHandle))
+                    pRetVal = static_cast<const T *>(pObj->pHandlePolicy->GetObjectForHandle(T::uiTypeID, hHandle));
             }
         }
         return *pRetVal;

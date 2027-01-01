@@ -84,7 +84,7 @@ class CombatPathingGoalPolicyCharge : public CombatPathingGoalPolicyFindTargetLo
 public:
     typedef CombatPathingGoalPolicyCharge RepathPolicy;
     CombatPathingGoalPolicyCharge(CombatChargingSearchData * apSearchData, CombatTargetLocationSearch * apTargetLocationSearch);
-    CombatPathingGoalPolicyCharge();
+    CombatPathingGoalPolicyCharge() {}
     CombatPathingGoalPolicy::RESULT IsGoal(const CombatNavmeshSearchNode & arNode);
     bool GetGoalLocation(NiPoint3 & arGoalLocation);
     void Setup(CombatNavmeshSearch * apSearch);
@@ -99,7 +99,7 @@ class CombatPathingSearchPolicyCharge : public CombatPathingSearchPolicyStandard
 public:
     typedef BSTTuple<unsigned char, bool> NodeData;
     CombatPathingSearchPolicyCharge(CombatChargingSearchData * apSearchData, CombatTargetLocationSearch * apTargetLocationSearch);
-    CombatPathingSearchPolicyCharge();
+    CombatPathingSearchPolicyCharge() {}
     unsigned int GetNodeKey(const CombatNavmeshSearchNode & arNode);
     bool GetNodeConnections(const AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> * apNode, BSScrapArray<BSTTuple<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> > & arConnectionArray);
     float CalculateCost(const CombatNavmeshSearchNode & arStartLocation, const CombatNavmeshSearchNode & arEndLocation, const BSFastNavmeshEdgeHandle & arConnection, float afDistance);
@@ -117,7 +117,7 @@ protected:
 class CombatPathingSearchPolicyWithdraw : public CombatPathingSearchPolicyStandard {
 public:
     CombatPathingSearchPolicyWithdraw(float afDirection);
-    CombatPathingSearchPolicyWithdraw();
+    CombatPathingSearchPolicyWithdraw() : fGoalDirection(0.0f) {}
     float CalculateCost(const CombatNavmeshSearchNode & arStartLocation, const CombatNavmeshSearchNode & arEndLocation, const BSFastNavmeshEdgeHandle & arConnection, float afDistance);
     void operator=(const CombatPathingSearchPolicyWithdraw & arPolicy);
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
@@ -131,7 +131,7 @@ class CombatPathingGoalPolicyWithdraw : public CombatPathingGoalPolicy {
 public:
     typedef CombatPathingGoalPolicyWithdraw RepathPolicy;
     CombatPathingGoalPolicyWithdraw(float afChargeDistance);
-    CombatPathingGoalPolicyWithdraw();
+    CombatPathingGoalPolicyWithdraw() {}
     bool IsGoal(const CombatNavmeshSearchNode & arNode);
     bool GetGoalLocation(NiPoint3 &);
     void Setup(CombatNavmeshSearch * apSearch);
@@ -143,3 +143,5 @@ protected:
     NiPoint3 GoalLocation;  // 0x14
     float fChargeDistance;  // 0x20
 };
+
+inline CombatBehaviorSideswipe::CombatBehaviorSideswipe() : uiConsecutiveSideswipePathFailures(0) {}

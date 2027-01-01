@@ -5,14 +5,9 @@
 #include "havok/common/base/thread/criticalsection/hkcriticalsection.h"
 #include "havok/common/base/types/hkbasetypes.h"
 
-class hkExternalJobProfiler;
 class hkJobQueue;
 class hkSemaphore;
 class hkSpuThreadPool;
-struct hkContainerHeapAllocator;
-struct hkJob;
-struct hkJobQueueCinfo;
-template <class T> class hkArrayBase;
 
 enum hkJobType {
     HK_JOB_TYPE_DYNAMICS,
@@ -41,8 +36,8 @@ enum hkJobSpuType {
 };
 
 struct __declspec(align(16)) hkJob {
-    hkJob();
-    hkJob(hkJobType, unsigned int, unsigned short, hkJobSpuType);
+    hkJob() {}
+    hkJob(hkJobType type, unsigned int subType, unsigned short size, hkJobSpuType spuType);
     unsigned char m_jobSubType;
     hkEnum<hkJobType, unsigned char> m_jobType;
     hkEnum<hkJobSpuType, unsigned char> m_jobSpuType;
@@ -78,7 +73,7 @@ struct hkJobQueueHwSetup {
 
 struct hkJobQueueCinfo {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkJobQueueCinfo);
-    hkJobQueueCinfo();
+    hkJobQueueCinfo() : m_maxNumJobTypes(HK_JOB_TYPE_MAX) {}
     hkJobQueueHwSetup m_jobQueueHwSetup;
     int m_maxNumJobTypes;
 };
@@ -111,7 +106,7 @@ public:
     };
     struct JobQueueEntry : public hkJob {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(JobQueueEntry);
-        JobQueueEntry();
+        JobQueueEntry() {}
         unsigned char m_data[240];
     };
     struct JobTypeSpuStats {
@@ -141,8 +136,16 @@ public:
     };
     struct hkJobHandlerFuncs {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkJobHandlerFuncs);
-        void initProcessJobFuncs(JobStatus (**)(hkJobQueue &, JobQueueEntry &), int);
-        void registerProcessJobFunc(unsigned char, JobStatus (*)(hkJobQueue &, JobQueueEntry &));
+
+        void initProcessJobFuncs(JobStatus (**processJobFuncs)(hkJobQueue &, JobQueueEntry &), int numProcessJobFuncs) {
+            m_processJobFuncs = processJobFuncs;
+            m_numProcessJobFuncs = numProcessJobFuncs;
+        }
+
+        void registerProcessJobFunc(unsigned char jobSubType, JobStatus (*processJobFunc)(hkJobQueue &, JobQueueEntry &)) {
+            m_processJobFuncs[jobSubType] = processJobFunc;
+        }
+
         JobStatus (**m_processJobFuncs)(hkJobQueue &, JobQueueEntry &);
         int m_numProcessJobFuncs;
         JobPopFuncResult (*m_popJobFunc)(hkJobQueue &, DynamicData *, JobQueueEntry &, JobQueueEntry &);
@@ -231,3 +234,5 @@ public:
     hkArray<CustomJobTypeSetup, hkContainerHeapAllocator> m_customJobSetup;
     hkExternalJobProfiler *m_externalJobProfiler;
 };
+
+#include "havok/common/base/thread/jobqueue/hkjobqueue.inl"

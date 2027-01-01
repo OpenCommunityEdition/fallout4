@@ -21,7 +21,14 @@ template <int N>
 class hkMxRealf {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkMxRealf);
-    void operator=(const hkMxRealf<N> &);
+    hkMxRealf() {}
+    template <int I> const hkSimdFloat32 getReal() const;
+    template <int C> void setConstant();
+    template <int L> void setDot(const hkMxVectorf<N> &v0, const hkMxVectorf<N> &v1);
+    template <int L> void setDot(const hkMxSinglef<N> &v0, const hkMxVectorf<N> &v1);
+    template <int BYTE_OFFSET> void gatherWithOffset(const void **const base);
+    template <hkMathAccuracyMode A, hkMathNegSqrtMode S> void setSqrtInverse(const hkMxRealf<N> &r);
+    void operator=(const hkMxRealf<N> &r);
     void setBroadcast(const hkSimdFloat32 &r);
     void setBroadcast(const hkVector4f &r);
     void load(const float *);
@@ -65,3 +72,6 @@ public:
     void storePacked(hkVector4f &vOut) const;
     hkMxRealfStorage<N> m_real;
 };
+
+#include "havok/common/base/math/vector/mx/hkmxvectorf.h"
+#include "havok/common/base/math/vector/mx/hkmxrealf.inl"

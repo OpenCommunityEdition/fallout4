@@ -18,6 +18,9 @@ public:
     template <>
     hkBool get<hkBool>() const { return m_value != 0; }
 
+    template <>
+    bool get<bool>() const { return m_value != 0; }
+
     template <class T>
     void set(T value) { m_value = value; }
 

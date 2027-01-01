@@ -37,7 +37,8 @@ public:
     DistanceEventData(const BSTSmartPointer<BSScript::Object> &apObject, unsigned __int64 ahObj1, unsigned __int64 ahObj2,
                       EventType aeEventType, float afDistance);
     bool Update(const BSScript::IObjectHandlePolicy &aHandlePolicy,
-                const BSTThreadScrapFunction<void __cdecl(BSTSmartPointer<BSScript::Object> const &,TESObjectREFR *,TESObjectREFR *,float,enum EventType)> &aSendEventFunctor) const;
+                const BSTThreadScrapFunction<void __cdecl(BSTSmartPointer<BSScript::Object> const &,
+                                                          TESObjectREFR *, TESObjectREFR *, float, EventType)> &aSendEventFunctor) const;
     void ChangeDistance(float afNewDistance);
     bool Matches(const BSTSmartPointer<BSScript::Object> &apOtherObj, unsigned __int64 ahOtherObj1, unsigned __int64 ahOtherObj2,
                  EventType aeOtherEventType) const;

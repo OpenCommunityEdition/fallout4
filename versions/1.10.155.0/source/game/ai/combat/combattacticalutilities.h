@@ -43,9 +43,9 @@ public:
         CONTINUE = 0x40000000,
         CHECK_AVAILABLE = -2147483648,
     };
-    bool QFlag(int aFlags) const;
-    bool QFlags(int) const;
-    void SetFlag(int aFlags, bool abValue);
+    bool QFlag(int aFlags) const { return Flags.Check(aFlags); }
+    bool QFlags(int aFlags) const { return Flags.CheckAll(aFlags); }
+    void SetFlag(int aFlags, bool abValue) { Flags.Set(aFlags, abValue); }
     CombatSuppressiveFireBehavior(Actor * apSuppressor, Actor * apRequester, const NiPoint3 & arThreatLocation, CombatSuppressiveFireBehavior::TYPE aeType, CombatFlagsT<int> aFlags);
     CombatSuppressiveFireBehavior();
     virtual ~CombatSuppressiveFireBehavior();
@@ -90,9 +90,9 @@ public:
     const NiPointer<CombatSuppressiveFireBehavior> & QSuppressiveFireBehavior() const { return spBehavior; }
     const NiPointer<CombatSuppressiveFireBehavior> & CreateSuppressiveFireBehavior(Actor * apSuppressor);
     void SetSuppressiveFireBehavior(CombatSuppressiveFireBehavior * apBehavior);
-    bool QFlag(int aFlags) const;
-    bool QFlags(int) const;
-    void SetFlag(int aFlags, bool abValue);
+    bool QFlag(int aFlags) const { return Flags.Check(aFlags); }
+    bool QFlags(int aFlags) const { return Flags.CheckAll(aFlags); }
+    void SetFlag(int aFlags, bool abValue) { Flags.Set(aFlags, abValue); }
 protected:
     BSTArray<BSTTuple<float, CombatController *>, BSTArrayHeapAllocator> & QSuppressorArray() { return SuppressorArray; }
     BSTArray<BSTTuple<float, CombatController *>, BSTArrayHeapAllocator> SuppressorArray;  // 0x0

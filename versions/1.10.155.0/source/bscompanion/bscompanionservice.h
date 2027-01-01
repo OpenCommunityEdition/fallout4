@@ -1,5 +1,6 @@
 #pragma once
 #include <string>
+#include "bscompanion/bscompanionautodiscover.h"
 #include "bscompanion/bscompanionthread.h"
 #include "bscore/bssemaphore.h"
 #include "bscore/bsspinlock.h"
@@ -15,31 +16,34 @@ namespace OnCompanionDisconnected { struct Event; }
 // The server of the companion app. It has a thread to listen, one to receive and one to send.
 template <class T>
 class BSCompanionService : public BSTSingletonSDM<T, ::BSTSingletonSDMOpStaticBuffer>, public BSTEventSink<OnCompanionDisconnected::Event> {
+protected:
+    virtual void OnConnected() { BSCompanionAutodiscover::SetIsBusy(true); }
+    virtual void OnDisconnected() { BSCompanionAutodiscover::SetIsBusy(false); }
+    virtual void OnClientStarted() {}
+
 public:
     static void InitSDM();
     static void KillSDM();
 
-protected:
     BSCompanionService();
     virtual ~BSCompanionService() {}
 
-public:
     void Initialize();
     void Shutdown();
     void CloseConnections();
-    void Accept();
-    bool IsConnected() const;
-    void OnConnected();
-    void OnDisconnected();
-    void OnClientStarted();
 
 protected:
+    void Accept();
+    bool IsConnected() const { return pConnection && !bShouldCleanConnection; }
     virtual BSEventNotifyControl ProcessEvent(const OnCompanionDisconnected::Event &arEvent, BSTEventSource<OnCompanionDisconnected::Event> *apSrc);
+
+private:
     static unsigned int ServiceThreadFunc(void *apService);
     static unsigned int ReceiveThreadFunc(void *apService);
     static unsigned int SendThreadFunc(void *apService);
     bool ProcessConnection(BSCompanionConnection *apConnection);
 
+protected:
     BSSpinLock ConnectionLock;
     BSCompanionConnection *pConnection;
     std::string Settings;

@@ -15,7 +15,7 @@ protected:
     CombatBehaviorContextBlock(CombatBehaviorContextBlock &);
 public:
     CombatBehaviorContextBlock(const CombatInventoryItem * apEquippedItem, CombatBehaviorContextMelee::ATTACK_TYPE aeType);
-    CombatBehaviorContextBlock();
+    CombatBehaviorContextBlock() {}
     void Enter();
     bool CheckStopBlocking() const;
     bool CheckShouldParry() const;

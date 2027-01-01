@@ -58,7 +58,7 @@ private:
         unsigned int uiExpect = Ctrl.Get() & COUNT_MASK;
         unsigned int uiSeen;
         while ((uiSeen = Ctrl.CAS(uiExpect, uiExpect + 1)) != uiExpect) {
-            if (uiSeen & WRITE_MARK) {
+            if (uiSeen &WRITE_MARK) {
                 arSleeper.Sleep();
                 uiExpect = Ctrl.Get();
             } else {
@@ -224,14 +224,14 @@ ResourceState REntryCache<Traits>::PollStateImpl(const ID &arID) const {
 template <class Traits>
 REntryCache<Traits>::REntryCache() :
     Ctrl(0),
-    ppTable(static_cast<EntryType **>(AllocPol::Allocate(Traits::InitialSizeC * sizeof(EntryType *)))),
+    ppTable(static_cast<EntryType **>(AllocPol::Allocate(Traits::InitialSizeC *sizeof(EntryType *)))),
     TableSize(Traits::InitialSizeC),
     TombstoneCount(0),
     Active(0),
     MaxActive(16),
     Misses(0) {
     BSASSERT(342, ppTable, "Failed to allocate table.");
-    memset(ppTable, 0, Traits::InitialSizeC * sizeof(EntryType *));
+    memset(ppTable, 0, Traits::InitialSizeC *sizeof(EntryType *));
 }
 
 template <class Traits>
@@ -265,7 +265,7 @@ typename REntryCache<Traits>::EntryType *REntryCache<Traits>::Acquire(const ID &
                     if (TryAcquireWriteOrResetCtrl(sleeper)) {
                         presult = Create(arID);
                         arFunctor(*presult);
-                        if (TableSize > 32 && TombstoneCount > TableSize / 2) {
+                        if (TableSize > 32 &&TombstoneCount > TableSize / 2) {
                             RemoveTombstones();
                             AddToFreshTable(ppTable, TableSize, presult);
                         } else {
@@ -291,7 +291,7 @@ typename REntryCache<Traits>::EntryType *REntryCache<Traits>::Acquire(const ID &
             if (TryAcquireWriteOrResetCtrl(sleeper)) {
                 unsigned int uinewSize = TableSize * 2;
                 EntryType **ppnewTable = static_cast<EntryType **>(AllocPol::Allocate(uinewSize * sizeof(EntryType *)));
-                memset(ppnewTable, 0, uinewSize * sizeof(EntryType *));
+                memset(ppnewTable, 0, uinewSize *sizeof(EntryType *));
                 for (unsigned int ui = 0; ui < TableSize; ++ui) {
                     if (ppTable[ui] && ppTable[ui] != QTombstone())
                         AddToFreshTable(ppnewTable, uinewSize, ppTable[ui]);
@@ -364,7 +364,7 @@ typename REntryCache<Traits>::EntryType *REntryCache<Traits>::AcquireFresh(const
             if (TryAcquireWriteOrResetCtrl(sleeper)) {
                 unsigned int uinewSize = TableSize * 2;
                 EntryType **ppnewTable = static_cast<EntryType **>(AllocPol::Allocate(uinewSize * sizeof(EntryType *)));
-                memset(ppnewTable, 0, uinewSize * sizeof(EntryType *));
+                memset(ppnewTable, 0, uinewSize *sizeof(EntryType *));
                 for (unsigned int ui = 0; ui < TableSize; ++ui) {
                     if (ppTable[ui] && ppTable[ui] != QTombstone())
                         AddToFreshTable(ppnewTable, uinewSize, ppTable[ui]);
@@ -431,7 +431,7 @@ void REntryCache<Traits>::Remove(const EntryType *apEntry) {
         *ppEntry = QTombstone();
         ++TombstoneCount;
         --Active;
-        if (TableSize > 32 && TombstoneCount > TableSize / 2)
+        if (TableSize > 32 &&TombstoneCount > TableSize / 2)
             RemoveTombstones();
     }
     ReleaseWriteCtrl();
@@ -508,12 +508,12 @@ void REntryCache<Traits>::RemoveTombstones() {
                 entries.Add(ppTable[i]);
         }
         BSASSERT(897, entries.QSize() == Active, "Active count corrupted.");
-        memset(ppTable, 0, TableSize * sizeof(EntryType *));
+        memset(ppTable, 0, TableSize *sizeof(EntryType *));
         TombstoneCount = 0;
         for (typename ArenaType::Iterator it = entries.Begin(); it != entries.End(); ++it)
             AddToFreshTable(ppTable, TableSize, *it);
     } else {
-        memset(ppTable, 0, TableSize * sizeof(EntryType *));
+        memset(ppTable, 0, TableSize *sizeof(EntryType *));
         TombstoneCount = 0;
     }
 }

@@ -1,4 +1,5 @@
 #pragma once
+#include "shared/misc/xgamesetting.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/sharedenums.h"
 #include "shared/tesforms/objects/tesobjectmisc.h"

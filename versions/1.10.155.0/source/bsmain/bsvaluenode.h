@@ -15,36 +15,36 @@ class BSValueNode : public BSNiNode {
 public:
     virtual bool ParseNameForValue();
     virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
-    virtual NiObject * CreateClone(NiCloningProcess & arCloneData);
-    void CopyMembers(BSValueNode * pDest, NiCloningProcess & arCloneData);
-    virtual void LoadBinary(NiStream & arStream);
-    virtual void LinkObject(NiStream & arStream);
-    virtual bool RegisterStreamables(NiStream & arStream);
-    virtual void SaveBinary(NiStream & arStream);
-    virtual bool IsEqual(NiObject * apObject);
-    static NiObject * CreateObject();
+    virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
+    void CopyMembers(BSValueNode *pDest, NiCloningProcess &arCloneData);
+    virtual void LoadBinary(NiStream &arStream);
+    virtual void LinkObject(NiStream &arStream);
+    virtual bool RegisterStreamables(NiStream &arStream);
+    virtual void SaveBinary(NiStream &arStream);
+    virtual bool IsEqual(NiObject *apObject);
+    static NiObject *CreateObject();
 protected:
     void SetField(unsigned char, unsigned char, unsigned char);
     unsigned char GetField(unsigned char, unsigned char) const;
     void SetBit(bool bVal, unsigned char uMask);
     bool GetBit(unsigned char uMask) const;
 public:
-    BSValueNode(NiNode * apNode);
+    BSValueNode(NiNode *apNode);
     BSValueNode();
     int QValue() { return iValue; }
     void SetValue(int aiVal) { iValue = aiVal; }
     virtual void SetAppCulled(bool bAppCulled);
-    void ReserveAssociatedObject(NiObject * apObject);
+    void ReserveAssociatedObject(NiObject *apObject);
     void SetBillboardWorldZ(bool abBillboard);
     bool GetBillboardWorldZ();
     void SetUsePlayerAdjust(bool abTF);
     bool GetUsePlayerAdjust();
 protected:
-    virtual void UpdateWorldData(NiUpdateData * apData);
+    virtual void UpdateWorldData(NiUpdateData *apData);
 public:
     static const NiRTTI ms_RTTI;
 protected:
-    NiTFlags<unsigned char, BSValueNode> m_uFlags;  // 0x140
-    int iValue;  // 0x144
-    NiPointer<NiObject> spReservedObject;  // 0x148
+    NiTFlags<unsigned char, BSValueNode> m_uFlags;
+    int iValue;
+    NiPointer<NiObject> spReservedObject;
 };

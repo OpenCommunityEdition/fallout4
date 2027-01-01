@@ -13,25 +13,25 @@ class NiStream;
 class BSParentVelocityModifier : public NiPSysModifier {
 public:
     virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
-    virtual NiObject * CreateClone(NiCloningProcess & arCloneData);
-    void CopyMembers(BSParentVelocityModifier * apDest, NiCloningProcess & arCloneData);
-    virtual void LoadBinary(NiStream & arStream);
-    virtual void LinkObject(NiStream & arStream);
-    virtual bool RegisterStreamables(NiStream & arStream);
-    virtual void SaveBinary(NiStream & arStream);
-    virtual bool IsEqual(NiObject * apObject);
-    static NiObject * CreateObject();
-    BSParentVelocityModifier(const char * pcName);
+    virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
+    void CopyMembers(BSParentVelocityModifier *apDest, NiCloningProcess &arCloneData);
+    virtual void LoadBinary(NiStream &arStream);
+    virtual void LinkObject(NiStream &arStream);
+    virtual bool RegisterStreamables(NiStream &arStream);
+    virtual void SaveBinary(NiStream &arStream);
+    virtual bool IsEqual(NiObject *apObject);
+    static NiObject *CreateObject();
+    BSParentVelocityModifier(const char *pcName);
     BSParentVelocityModifier();
     void SetPercentage(float afDamping) { fDamping = afDamping; }
     virtual bool Update(float, NiPSysData *, NiPoint3 *, NiPoint3 *, NiColorA *);
-    virtual void Initialize(NiPSysData * apData, unsigned short aiNewParticle, NiPoint3 * apVerts);
+    virtual void Initialize(NiPSysData *apData, unsigned short aiNewParticle, NiPoint3 *apVerts);
     virtual void HandleReset();
     static const NiRTTI ms_RTTI;
-    static const char * pName;
-    float fLastTimeDelta;  // 0x30
-    float fTimeLast;  // 0x34
-    float fDamping;  // 0x38
-    NiPoint3 pntLast;  // 0x3c
-    NiPoint3 velLast;  // 0x48
+    static const char *pName;
+    float fLastTimeDelta;
+    float fTimeLast;
+    float fDamping;
+    NiPoint3 pntLast;
+    NiPoint3 velLast;
 };

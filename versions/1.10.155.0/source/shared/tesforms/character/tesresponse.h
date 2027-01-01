@@ -1,4 +1,6 @@
 #pragma once
+#include "shared/misc/xgamesetting.h"
+#include "bsmain/xinisetting.h"
 #include "bssystem/filefinder.h"
 #include "shared/misc/bgslocalizedstring.h"
 #include "shared/tesforms/character/bgskeyword.h"

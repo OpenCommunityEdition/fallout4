@@ -30,7 +30,8 @@ class StatsEventList;
 
 namespace GameScript {
 
-class TrackedStatsEventHandler : public BSTSingletonSDM<TrackedStatsEventHandler, BSTSingletonSDMOpStaticBuffer>, private BSTEventSink<TESTrackedStatsEvent> {
+class TrackedStatsEventHandler : public BSTSingletonSDM<TrackedStatsEventHandler, BSTSingletonSDMOpStaticBuffer>,
+                                 private BSTEventSink<TESTrackedStatsEvent> {
     TrackedStatsEventHandler(const TrackedStatsEventHandler &);
 public:
     TrackedStatsEventHandler();

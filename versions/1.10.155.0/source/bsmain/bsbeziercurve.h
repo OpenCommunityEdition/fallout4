@@ -14,31 +14,31 @@ public:
     public:
         Sample();
         const BSBezierCurve::Sample & operator=(const BSBezierCurve::Sample &);
-        void SetPosition(const NiPoint3 & arPos);
+        void SetPosition(const NiPoint3 &arPos);
         void SetApproximateDistance(float afApprox);
-        const NiPoint3 & QPosition() const;
+        const NiPoint3 &QPosition() const;
         float QApproximateDistance() const;
     protected:
-        NiPoint3 Position;  // 0x0
-        float fApproximateDistance;  // 0xc
+        NiPoint3 Position;
+        float fApproximateDistance;
     };
     typedef BSTArray<BSBezierCurve::Sample, BSTArrayHeapAllocator> SampleArray;
 private:
     BSBezierCurve(const BSBezierCurve &);
 public:
     BSBezierCurve();
-    void GenerateCurve(const BSScrapArray<NiPoint3> & aPointsA, unsigned int auiNumSamples);
-    void GenerateCurve(const BSTArray<NiPoint3, BSTArrayHeapAllocator> & aPointsA, unsigned int auiNumSamples);
+    void GenerateCurve(const BSScrapArray<NiPoint3> &aPointsA, unsigned int auiNumSamples);
+    void GenerateCurve(const BSTArray<NiPoint3, BSTArrayHeapAllocator> &aPointsA, unsigned int auiNumSamples);
     void Clear();
     NiPoint3 GetPosition(float afTime) const;
-    void GetPositionAtDistance(float afDistance, NiPoint3 & arPosition) const;
-    void GetTangentAtDistance(float afDistance, NiPoint3 & arTangent) const;
+    void GetPositionAtDistance(float afDistance, NiPoint3 &arPosition) const;
+    void GetTangentAtDistance(float afDistance, NiPoint3 &arTangent) const;
     float QApproximateLength() const;
-    void AddSamplePoint(const NiPoint3 & arPoint);
+    void AddSamplePoint(const NiPoint3 &arPoint);
     unsigned int QNumPoints() const;
-    const NiPoint3 & QPoint(unsigned int auiIndex) const;
+    const NiPoint3 &QPoint(unsigned int auiIndex) const;
     const BSTArray<BSBezierCurve::Sample, BSTArrayHeapAllocator> & QSamples() const { return SamplesA; }
-    void GenerateDebugGeometry(NiPointer<NiNode> & arspNode, float afControlPointGeometryRadius, unsigned int auiNumDisplaySamples, float afSampleGeometryRadius) const;
+    void GenerateDebugGeometry(NiPointer<NiNode> &arspNode, float afControlPointGeometryRadius, unsigned int auiNumDisplaySamples, float afSampleGeometryRadius) const;
 protected:
     float GetBernsteinValue(unsigned int auiN, unsigned int auiI, float afTime) const;
 private:
@@ -47,6 +47,6 @@ public:
     static const unsigned int stMaxPointsS;
 protected:
     static float stFactorialTableS[16];
-    BSTArray<NiPoint3, BSTArrayHeapAllocator> PointsA;  // 0x0
-    BSTArray<BSBezierCurve::Sample, BSTArrayHeapAllocator> SamplesA;  // 0x18
+    BSTArray<NiPoint3, BSTArrayHeapAllocator> PointsA;
+    BSTArray<BSBezierCurve::Sample, BSTArrayHeapAllocator> SamplesA;
 };

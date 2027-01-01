@@ -22,9 +22,9 @@ public:
     BSContainer::ForEachResult operator()(const BSResource::ID &, const BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > &);
 private:
     const OutputModelInfoFunctor & operator=(const OutputModelInfoFunctor &);
-    NiBinaryStream * pStream;  // 0x0
-    char cTextLine[388];  // 0x8
-    unsigned int uiMinReferences;  // 0x18c
+    NiBinaryStream *pStream;
+    char cTextLine[388];
+    unsigned int uiMinReferences;
 };
 
 }  // namespace

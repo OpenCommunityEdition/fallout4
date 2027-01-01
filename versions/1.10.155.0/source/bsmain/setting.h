@@ -302,12 +302,12 @@ public:
 
     virtual void Add(SettingType *apSetting) {
         AutoMemContext memContext(MC_GAME_SETTINGS, true, BS_FILE, 645);
-        if (apSetting && apSetting->Key())
+        if (apSetting &&apSetting->Key())
             Settings.SetAtIfNotPresent(apSetting->Key(), apSetting);
     }
 
     virtual void Remove(SettingType *apSetting) {
-        if (apSetting && apSetting->Key())
+        if (apSetting &&apSetting->Key())
             Settings.Remove(apSetting->Key());
     }
 

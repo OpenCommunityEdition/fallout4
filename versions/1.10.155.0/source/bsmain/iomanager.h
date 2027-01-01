@@ -128,7 +128,7 @@ public:
         BSTLocklessQueue::PtrMultiProdCons<IOTask, 512, 1> AddQueue;
         unsigned int IndexQueueA[7][2];
         void *pMemoryRoot;
-        IOTask ** TaskA;
+        IOTask **TaskA;
         unsigned int *LinkA;
         BSNonReentrantSpinLock Lock;
         unsigned int uiTableSize;
@@ -316,7 +316,7 @@ protected:
     unsigned __int64 iKey;
     IOTask *pLeft;
     IOTask *pRight;
-    IOTask ** ppRoot;
+    IOTask **ppRoot;
     unsigned __int64 uiParentAndBlack;
     volatile int iRefCount;
     BS_TASK_STATE eState;

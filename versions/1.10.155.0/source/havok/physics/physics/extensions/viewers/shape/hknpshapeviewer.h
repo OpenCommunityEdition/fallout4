@@ -4,6 +4,7 @@
 #include "havok/common/base/container/pointermap/hkpointermap.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/thread/task/hktaskqueue.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hkrefptr.h"
 #include "havok/physics/physics/collide/shape/hknpshape.h"

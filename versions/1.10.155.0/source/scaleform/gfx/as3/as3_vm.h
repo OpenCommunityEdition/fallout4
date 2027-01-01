@@ -995,6 +995,12 @@ public:
     Scaleform::GFx::AS3::Class * GetClass(const Scaleform::StringDataPtr &, Scaleform::GFx::AS3::VMAppDomain &);
     bool GetClassUnsafe(const Scaleform::StringDataPtr &, Scaleform::GFx::AS3::VMAppDomain &, Scaleform::GFx::AS3::Value &);
     Scaleform::GFx::AS3::CheckResult CreateObject(const char *, Scaleform::GFx::AS3::VMAppDomain &, Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value *);
+    // Makes an object of a class of the player.
+    template <class T>
+    CheckResult ConstructBuiltinObject(SPtr<T> &result, const char *className, unsigned argc = 0, const Value *argv = 0) {
+        return constructBuiltinObject(reinterpret_cast<SPtr<Object> &>(result), className, argc, argv);
+    }
+
     Scaleform::GFx::AS3::CheckResult ConstructBuiltinValue(Scaleform::GFx::AS3::Value &, const Scaleform::GFx::AS3::TypeInfo &, unsigned int, const Scaleform::GFx::AS3::Value *);
     Scaleform::GFx::AS3::CheckResult ConstructBuiltinValue(Scaleform::GFx::AS3::Value &, const char *, unsigned int, const Scaleform::GFx::AS3::Value *);
     void RegisterClassInfoTable(const Scaleform::GFx::AS3::ClassInfo **);
@@ -1098,6 +1104,13 @@ private:
     Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::GlobalObjectCPP> GlobalObject;  // 0x290
     Scaleform::GFx::AS3::Value GlobalObjectValue;  // 0x298
     Scaleform::ArrayLH_POD<Scaleform::GFx::AS3::VMAbcFile *, 329, Scaleform::ArrayDefaultPolicy> VMAbcFilesWeak;  // 0x2b8
+
+    template <class T>
+    Pickable<T> PrepareClassTraits(T *tr) {
+        InstanceTraits::Traits &itr = tr->GetInstanceTraits();
+        RegisterClassTraits(itr.GetName(), itr.GetNamespace(), *tr, GetSystemAppDomain());
+        return Pickable<T>(tr);
+    }
 };
 
 class InitializerGuard {

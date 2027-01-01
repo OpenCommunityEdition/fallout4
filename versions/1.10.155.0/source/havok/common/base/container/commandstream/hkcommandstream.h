@@ -5,10 +5,9 @@
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hkrefptr.h"
 
-class hkCommand;
 class hkOstream;
-class hkSecondaryCommandDispatcher;
 
+// The head of everything that is put into a command stream. Commands begin at multiples of 16 bytes.
 class hkCommand {
 public:
     enum PrimaryType {
@@ -22,7 +21,7 @@ public:
         TYPE_MAX,
     };
     hkCommand(PrimaryType type, unsigned short subType, int sizeInBytes);
-    int getSizeInBytes() const;
+    int getSizeInBytes() const { return m_sizePaddedTo16; }
     unsigned short m_sizePaddedTo16;
     unsigned char m_filterBits;
     hkEnum<PrimaryType, unsigned char> m_primaryType;
@@ -32,9 +31,9 @@ public:
 class hkSecondaryCommandDispatcher : public hkReferencedObject {
 public:
     virtual void exec(const hkCommand &) = 0;
-    virtual void print(const hkCommand &, hkOstream &) const;
+    virtual void print(const hkCommand &command, hkOstream &stream) const {}
     HK_DECLARE_CLASS_ALLOCATOR(hkSecondaryCommandDispatcher);
-    virtual ~hkSecondaryCommandDispatcher();
+    virtual ~hkSecondaryCommandDispatcher() {}
 };
 
 class hkBlockStreamCommandWriter : public hkSecondaryCommandDispatcher {
@@ -57,3 +56,5 @@ public:
     void print(const hkCommand &, hkOstream &);
     hkRefPtr<hkSecondaryCommandDispatcher> m_commandDispatcher[7];
 };
+
+#include "havok/common/base/container/commandstream/hkcommandstream.inl"

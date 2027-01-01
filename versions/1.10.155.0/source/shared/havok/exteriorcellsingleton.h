@@ -1,5 +1,6 @@
 #pragma once
 #include "bscore/bstsingleton.h"
+#include "bshavok/bhkworldm.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
 class ExteriorCellSingleton;

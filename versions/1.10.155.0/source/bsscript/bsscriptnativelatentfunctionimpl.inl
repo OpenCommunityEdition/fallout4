@@ -1,5 +1,7 @@
-// The native functions that return later, by IVirtualMachine::ReturnFromLatent, as class templates: NativeLatentFunction0 for no parameters up to
-// NativeLatentFunction10. What the function itself returns says if it has started. This file includes itself once for each number of parameters.
+// The native functions that return later, by IVirtualMachine::ReturnFromLatent, as class templates: NativeLatentFunction0 for no parameters
+// up to
+// NativeLatentFunction10. What the function itself returns says if it has started. This file includes itself once for each number of
+// parameters.
 
 #ifndef NF_NUM_PARAMS
 

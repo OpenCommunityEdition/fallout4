@@ -2,6 +2,7 @@
 #include "bshavok/bhkallocator.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/types/hkrefptr.h"
+#include "havok/physics/physics/collide/shape/hknpshape.h"
 
 class hkRotationf;
 class hkTransformf;

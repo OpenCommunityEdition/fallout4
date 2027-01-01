@@ -1,4 +1,5 @@
 #pragma once
+#include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/objects/bgsmod_object.h"
 #include "shared/extradata/bgsobjectinstanceextra.h"

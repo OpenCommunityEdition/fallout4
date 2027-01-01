@@ -32,20 +32,19 @@ private:
     static T *Iterate(T *apNode) {
         T *pNext = nullptr;
         if (apNode) {
-            T *pChild = Direction::QOtherSide(apNode);
-            if (pChild) {
-                while (Direction::QThisSide(pChild))
-                    pChild = Direction::QThisSide(pChild);
-                return pChild;
-            }
-
-            T *pParent = Access::QParent(apNode);
-            while (pParent && !pNext) {
-                if (Direction::QThisSide(pParent) == apNode) {
-                    pNext = pParent;
-                } else {
-                    apNode = pParent;
-                    pParent = Access::QParent(pParent);
+            if (Direction::QOtherSide(apNode)) {
+                pNext = Direction::QOtherSide(apNode);
+                while (Direction::QThisSide(pNext))
+                    pNext = Direction::QThisSide(pNext);
+            } else {
+                T *pParent = Access::QParent(apNode);
+                while (pParent && !pNext) {
+                    if (Direction::QThisSide(pParent) == apNode) {
+                        pNext = pParent;
+                    } else {
+                        apNode = pParent;
+                        pParent = Access::QParent(pParent);
+                    }
                 }
             }
         }
@@ -103,13 +102,15 @@ public:
             else
                 Access::SetRightChild(pParent, pNode);
 
-            while (Access::IsRed(pParent)) {
-                T *pGrandParent = Access::QParent(pParent);
-                bool bDone = pParent == Access::QLeftChild(pGrandParent)
-                                 ? ResolveInsertUpwards<LeftRight>(arpRoot, pNode, pParent, pGrandParent)
-                                 : ResolveInsertUpwards<RightLeft>(arpRoot, pNode, pParent, pGrandParent);
-                if (bDone)
-                    break;
+            if (Access::IsRed(pParent)) {
+                bool bDone;
+                do {
+                    T *pGrandParent = Access::QParent(pParent);
+                    if (pParent == Access::QLeftChild(pGrandParent))
+                        bDone = ResolveInsertUpwards<LeftRight>(arpRoot, pNode, pParent, pGrandParent);
+                    else
+                        bDone = ResolveInsertUpwards<RightLeft>(arpRoot, pNode, pParent, pGrandParent);
+                } while (!bDone);
             }
             arpFound = apNode;
         }
@@ -180,12 +181,15 @@ public:
         }
 
         if (bBlack) {
-            while (pChild != rpRoot && (!pChild || Access::IsBlack(pChild))) {
-                bool bDone = pChild == Access::QLeftChild(pParent) ? RebalanceAfterRemove<LeftRight>(rpRoot, pChild, pParent)
-                                                                   : RebalanceAfterRemove<RightLeft>(rpRoot, pChild, pParent);
-                if (bDone)
+            bool bDone;
+            do {
+                if (pChild == rpRoot || (pChild && !Access::IsBlack(pChild)))
                     break;
-            }
+                if (pChild == Access::QLeftChild(pParent))
+                    bDone = RebalanceAfterRemove<LeftRight>(rpRoot, pChild, pParent);
+                else
+                    bDone = RebalanceAfterRemove<RightLeft>(rpRoot, pChild, pParent);
+            } while (!bDone);
             if (pChild)
                 Access::SetBlack(pChild, true);
         }
@@ -267,16 +271,20 @@ private:
             Access::SetBlack(arpParent, true);
             Access::SetBlack(pUncle, true);
             arpParent = Access::QParent(apGrandParent);
-            if (!arpParent)
-                return true;
-            arpNode = apGrandParent;
-            Access::SetBlack(apGrandParent, false);
-            return Access::IsBlack(arpParent);
+            bool bDone;
+            if (arpParent) {
+                arpNode = apGrandParent;
+                Access::SetBlack(apGrandParent, false);
+                bDone = Access::IsBlack(arpParent);
+            } else {
+                bDone = true;
+            }
+            return bDone;
         }
 
         if (arpNode == Direction::QOtherSide(arpParent)) {
             Rotate<Direction>(arpRoot, arpParent);
-            BSSwap(arpParent, arpNode);
+            BSSwap(arpNode, arpParent);
         }
         Access::SetBlack(arpParent, true);
         Access::SetBlack(apGrandParent, false);
@@ -296,6 +304,7 @@ private:
 
         T *pNear = Direction::QThisSide(pSibling);
         T *pFar = Direction::QOtherSide(pSibling);
+        bool bDone;
         if ((pNear && !Access::IsBlack(pNear)) || (pFar && !Access::IsBlack(pFar))) {
             if (!pFar || Access::IsBlack(pFar)) {
                 Access::SetBlack(pNear, true);
@@ -309,12 +318,13 @@ private:
             if (pFar)
                 Access::SetBlack(pFar, true);
             Rotate<Direction>(arpRoot, arpParent);
-            return true;
+            bDone = true;
+        } else {
+            Access::SetBlack(pSibling, false);
+            arpChild = arpParent;
+            arpParent = Access::QParent(arpParent);
+            bDone = false;
         }
-
-        Access::SetBlack(pSibling, false);
-        arpChild = arpParent;
-        arpParent = Access::QParent(arpParent);
-        return false;
+        return bDone;
     }
 };

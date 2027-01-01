@@ -11,19 +11,19 @@ public:
     typedef BSScrapArray<NiPoint3> VertexArray;
     typedef BSScrapArray<NiColorA> ColorArray;
     typedef BSScrapArray<unsigned char> BoolArray;
-    BSNiLinesConstructor(NiNode * apParent);
+    BSNiLinesConstructor(NiNode *apParent);
     ~BSNiLinesConstructor();
-    void AddLine(const NiPoint3 & arStart, const NiPoint3 & arEnd, const NiColorA & arStartColor, const NiColorA & arEndColor);
-    void AddLine(const NiPoint3 & arStart, const NiPoint3 & arEnd, const NiColorA & arColor);
-    void AddLines(const BSScrapArray<NiPoint3> & arVertexArray, const BSScrapArray<NiColorA> & arColorArray, const BSScrapArray<unsigned char> & arBoolArray);
-    void AddLines(const unsigned int auiVertexCount, const NiPoint3 * apVertexArray, const NiColorA * apColorArray, const unsigned char * apBoolArray);
+    void AddLine(const NiPoint3 &arStart, const NiPoint3 &arEnd, const NiColorA &arStartColor, const NiColorA &arEndColor);
+    void AddLine(const NiPoint3 &arStart, const NiPoint3 &arEnd, const NiColorA &arColor);
+    void AddLines(const BSScrapArray<NiPoint3> &arVertexArray, const BSScrapArray<NiColorA> &arColorArray, const BSScrapArray<unsigned char> &arBoolArray);
+    void AddLines(const unsigned int auiVertexCount, const NiPoint3 *apVertexArray, const NiColorA *apColorArray, const unsigned char *apBoolArray);
     void Flush();
-    NiNode * QParentNode();
-    void SetParentNode(NiNode * apParent);
+    NiNode *QParentNode();
+    void SetParentNode(NiNode *apParent);
 protected:
-    unsigned int uiVertexCount;  // 0x0
-    NiPoint3 * pVertexArray;  // 0x8
-    NiColorA * pColorArray;  // 0x10
-    unsigned char * pBoolArray;  // 0x18
-    NiPointer<NiNode> spParentNode;  // 0x20
+    unsigned int uiVertexCount;
+    NiPoint3 *pVertexArray;
+    NiColorA *pColorArray;
+    unsigned char *pBoolArray;
+    NiPointer<NiNode> spParentNode;
 };

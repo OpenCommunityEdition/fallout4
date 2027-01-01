@@ -15,10 +15,10 @@ public:
     virtual float GetNearDistance();
     virtual void SetViewDistanceBasedOnFrameRate(float afTime);
     virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
-    BSSceneGraph(const char * apSceneGraphName, bool abMenuSceneGraph, NiCamera * apCamera);
+    BSSceneGraph(const char *apSceneGraphName, bool abMenuSceneGraph, NiCamera *apCamera);
     virtual ~BSSceneGraph();
-    NiNode * GetCameraRoot();
-    NiCamera * GetCamera();
+    NiNode *GetCameraRoot();
+    NiCamera *GetCamera();
     void SetCameraScene();
     float GetCameraFOV() { return fCurrentFOV; }
     void SetCurrentFOV(float afFOV) { fCurrentFOV = afFOV; }
@@ -37,9 +37,9 @@ public:
     static SettingT<INISettingCollection> fPipboy1stPersonFOV;
     static const float fLODFarDistance;
 protected:
-    NiPointer<NiCamera> spCamera;  // 0x140
-    NiVisibleArray * pVisArray;  // 0x148
-    BSCullingProcess * pCuller;  // 0x150
-    bool bMenuSceneGraph;  // 0x158
-    float fCurrentFOV;  // 0x15c
+    NiPointer<NiCamera> spCamera;
+    NiVisibleArray *pVisArray;
+    BSCullingProcess *pCuller;
+    bool bMenuSceneGraph;
+    float fCurrentFOV;
 };

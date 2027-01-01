@@ -1,4 +1,6 @@
 #pragma once
+#include "bssystem/bsbasicstreamer.h"
+#include "bscore/memorymanager.h"
 #include "bssystem/bsfixedstring.h"
 #include "shared/formcomponents/tesform.h"
 
@@ -130,8 +132,8 @@ public:
         uiSize = uidatasize / sizeof(unsigned int);
         if (uiSize) {
             pArray = new BGSTypedKeywordValue<T>[uiSize];
-            BSScrapBuffer buff(uiSize * sizeof(unsigned int));
-            unsigned int *pbuff = static_cast<unsigned int *>(buff.QBuffer());
+            MemoryManager::AutoScrapBuffer buff(uiSize * sizeof(unsigned int), 8);
+            unsigned int *pbuff = static_cast<unsigned int *>(buff.QPtr());
             apFile->GetChunkDataArray(pbuff, uiSize);
             for (unsigned int i = 0; i < uiSize; ++i)
                 pArray[i].Load(pbuff[i], apOwner);

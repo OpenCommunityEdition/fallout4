@@ -46,7 +46,8 @@ public:
     bool IsNone() const {
         TypeInfo::RawType eType = VarType.GetRawType();
         return eType == TypeInfo::NONE ||
-               ((VarType.QIsArrayType() || eType == TypeInfo::OBJECT || eType == TypeInfo::VAR || eType == TypeInfo::STRUCT) && uiValue == 0);
+               ((VarType.QIsArrayType() || eType == TypeInfo::OBJECT || eType == TypeInfo::VAR || eType == TypeInfo::STRUCT) &&
+                uiValue == 0);
     }
 
     const TypeInfo &QType() const { return VarType; }

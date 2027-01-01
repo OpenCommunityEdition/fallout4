@@ -178,7 +178,7 @@ public:
                 return !pres;
             };
             const HandleList *pcurr = this;
-            while (pcurr && compare(*pcurr))
+            while (pcurr &&compare(*pcurr))
                 pcurr = pcurr->pNext;
             return pres;
         }

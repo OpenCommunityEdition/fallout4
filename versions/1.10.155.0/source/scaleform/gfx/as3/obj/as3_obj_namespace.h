@@ -37,21 +37,21 @@ protected:
     virtual ~Namespace();
 public:
     Scaleform::GFx::AS3::Instances::fl::Namespace & operator=(const Scaleform::GFx::AS3::Instances::fl::Namespace &);
-    bool operator==(const Scaleform::GFx::AS3::Instances::fl::Namespace &) const;
-    bool operator!=(const Scaleform::GFx::AS3::Instances::fl::Namespace &) const;
+    bool operator==(const Scaleform::GFx::AS3::Instances::fl::Namespace & other) const { return Uri == other.Uri && Kind == other.Kind; }
+    bool operator!=(const Scaleform::GFx::AS3::Instances::fl::Namespace & other) const { return !(*this == other); }
     const Scaleform::GFx::AS3::Value & GetPrefix() const { return Prefix; }
     void SetPrefix(const Scaleform::GFx::AS3::Value & value) { Prefix.Assign(value); }
     const Scaleform::GFx::ASString & GetUri() const { return Uri; }
     void SetUri(const Scaleform::GFx::AS3::Value &);
-    void SetUri(const Scaleform::GFx::ASString &);
-    Scaleform::GFx::AS3::Abc::NamespaceKind GetKind() const;
-    void SetKind(Scaleform::GFx::AS3::Abc::NamespaceKind);
+    void SetUri(const Scaleform::GFx::ASString & uri) { Uri = uri; }
+    Scaleform::GFx::AS3::Abc::NamespaceKind GetKind() const { return static_cast<Scaleform::GFx::AS3::Abc::NamespaceKind>(Kind); }
+    void SetKind(Scaleform::GFx::AS3::Abc::NamespaceKind kind) { Kind = kind; }
     virtual void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;
-    static unsigned int CalcHash(Scaleform::GFx::AS3::Abc::NamespaceKind, const Scaleform::GFx::ASString &);
-    unsigned int GetHash() const;
+    static unsigned int CalcHash(Scaleform::GFx::AS3::Abc::NamespaceKind kind, const Scaleform::GFx::ASString & uri) { return (uri.GetHash() << 2) ^ kind; }
+    unsigned int GetHash() const { return CalcHash(GetKind(), Uri); }
     Scaleform::GFx::AS3::VM & GetVM() const { return VMRef; }
-    bool GetIsInterface() const;
-    void SetIsInterface(bool);
+    bool GetIsInterface() const { return IsInterface == 1; }
+    void SetIsInterface(bool value) { IsInterface = value; }
     void GetNextPropertyName(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::GlobalSlotIndex) const;
     Scaleform::GFx::AS3::GlobalSlotIndex GetNextPropIndex(Scaleform::GFx::AS3::GlobalSlotIndex) const;
     void GetNextPropertyValue(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::GlobalSlotIndex);

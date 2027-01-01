@@ -1,22 +1,22 @@
 #pragma once
 #include "game/ai/aitimer.h"
+#include "game/ai/combat/combataimcontroller.h"
 #include "game/ai/combat/combatbehavior.h"
 #include "game/ai/combat/combatbehaviorcontext.h"
+#include "game/ai/combat/combatpath.h"
+#include "game/ai/combat/combattargetmap.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
 class CombatBehaviorContextCloseMovement;
 class CombatDebugText;
-class CombatPath;
-class CombatTargetLocation;
 class CombatTargetLocationSearch;
 class CombatTargetLocationSearchResult;
-class CombatTrackTargetAimController;
 
 class CombatBehaviorContextCloseMovement : public CombatBehaviorContext<CombatBehaviorContextCloseMovement> {
 public:
-    CombatBehaviorContextCloseMovement();
+    CombatBehaviorContextCloseMovement() {}
     ~CombatBehaviorContextCloseMovement();
     void Enter();
     bool CheckOutOfRange() const;

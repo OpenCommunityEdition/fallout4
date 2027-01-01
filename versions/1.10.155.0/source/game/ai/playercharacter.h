@@ -15,6 +15,7 @@
 #include "game/ai/actordef.h"
 #include "game/ai/aitimer.h"
 #include "game/gameenums.h"
+#include "game/interface/hud/xpchangedata.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitmap.h"
@@ -129,7 +130,6 @@ struct PositionPlayerEvent;
 struct SayOnceTimeStampStruct;
 struct StolenItemValueStruct;
 struct SubgraphHandle;
-struct XPChangeData;
 struct hknpBodyId;
 template <class T, class U> class BSPointerHandle;
 template <class T, class U> class BSPointerHandleManagerInterface;
@@ -752,19 +752,19 @@ public:
     bool CenterOnCell(const char * apCellID, TESObjectCELL * apCellIn);
     bool HandlePositionPlayerRequest();
     BGSObjectInstanceT<TESObjectWEAP> GetCurrentWeapon() const;
-    AlchemyItem * GetCurrentWeaponPoison() const { return GetCurrentWeaponPoison(BGSEquipIndex::DEFAULT); }
-    TESAmmo * GetCurrentAmmo() const { return GetCurrentAmmo(BGSEquipIndex::DEFAULT); }
-    unsigned int GetCurrentAmmoCount() const { return GetCurrentAmmoCount(BGSEquipIndex::DEFAULT); }
+    AlchemyItem * GetCurrentWeaponPoison() const { return Actor::GetCurrentWeaponPoison(BGSEquipIndex::DEFAULT); }
+    TESAmmo * GetCurrentAmmo() const { return Actor::GetCurrentAmmo(BGSEquipIndex::DEFAULT); }
+    unsigned int GetCurrentAmmoCount() const { return Actor::GetCurrentAmmoCount(BGSEquipIndex::DEFAULT); }
     void SetCurrentAmmoCount(unsigned int auiCount, BGSEquipIndex aEquipIndex);
     void SetEquippingAmmoCount(int aCount) { EquippingAmmoCount = aCount; }
     virtual bool ReloadWeapon(const BGSObjectInstanceT<TESObjectWEAP> & arWeapon, BGSEquipIndex aEquipIndex);
     void AdjustArrowsInQuiver(const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> & aspBiped) {
-        AdjustArrowsInQuiver(aspBiped, BGSEquipIndex::DEFAULT, 0);
+        Actor::AdjustArrowsInQuiver(aspBiped, BGSEquipIndex::DEFAULT, 0);
     }
-    AimModel * GetAimModel() const { return GetAimModel(BGSEquipIndex::DEFAULT); }
-    NiAVObject * GetFireNode() const { return GetFireNode(BGSEquipIndex::DEFAULT); }
-    ATTACK_STATE_ENUM GetAttackState() const { return GetAttackState(BGSEquipIndex::DEFAULT); }
-    void SetAttackState(ATTACK_STATE_ENUM aeAttackState) { SetAttackState(BGSEquipIndex::DEFAULT, aeAttackState); }
+    AimModel * GetAimModel() const { return Actor::GetAimModel(BGSEquipIndex::DEFAULT); }
+    NiAVObject * GetFireNode() const { return Actor::GetFireNode(BGSEquipIndex::DEFAULT); }
+    ATTACK_STATE_ENUM GetAttackState() const { return Actor::GetAttackState(BGSEquipIndex::DEFAULT); }
+    void SetAttackState(ATTACK_STATE_ENUM aeAttackState) { Actor::SetAttackState(BGSEquipIndex::DEFAULT, aeAttackState); }
     NiPoint3 UpdateMagnetism(const NiPoint3 &, const NiPoint3 &);
     void CopyToInventoryActor(Actor * apInvActor);
     virtual void CreateInventoryList(const TESContainer * apContainer);

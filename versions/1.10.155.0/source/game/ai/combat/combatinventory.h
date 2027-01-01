@@ -102,9 +102,9 @@ public:
     };
     CombatInventory(CombatController * apCombatController);
     ~CombatInventory();
-    bool QFlag(short aFlags) const;
-    bool QFlags(short) const;
-    void SetFlag(short aFlags, bool abValue);
+    bool QFlag(short aFlags) const { return Flags.Check(aFlags); }
+    bool QFlags(short aFlags) const { return Flags.CheckAll(aFlags); }
+    void SetFlag(short aFlags, bool abValue) { Flags.Set(aFlags, abValue); }
     void Clear();
     void Init();
     void Update();

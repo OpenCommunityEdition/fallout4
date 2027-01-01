@@ -16,14 +16,14 @@ public:
     BSVisit::BSVisitControl operator()(NiAVObject *);
 private:
     FindNiParticlesFunctor & operator=(const FindNiParticlesFunctor &);
-    BSTArray<NiParticles *, BSTArrayHeapAllocator> & rParticlesA;  // 0x0
+    BSTArray<NiParticles *, BSTArrayHeapAllocator> &rParticlesA;
 };
 
 struct SortFunctor {
     SortFunctor();
     int operator()(const NiAVObject *, const NiAVObject *) const;
 private:
-    NiPoint3 kCameraLoc;  // 0x0
+    NiPoint3 kCameraLoc;
 };
 
 }  // namespace

@@ -77,7 +77,7 @@ private:
     BSTObjectArena<StringTableScrapPage, BSTObjectArenaScrapAlloc, 1> &GetScrapPageArena();
     BSScrapArray<StringEntry> &GetEntryArray();
     static const unsigned int uiStringTableScrapPageSizeC;
-    std::unique_ptr<BSTObjectArena<StringTableScrapPage, BSTObjectArenaScrapAlloc, 1>, std::default_delete<BSTObjectArena<StringTableScrapPage, BSTObjectArenaScrapAlloc, 1> > > spScrapPages;
+    std::unique_ptr<BSTObjectArena<StringTableScrapPage, BSTObjectArenaScrapAlloc, 1> > spScrapPages;
     std::unique_ptr<BSScrapArray<StringEntry>, std::default_delete<BSScrapArray<StringEntry> > > spEntries;
     StringIndexSize IndexSize;
 };
@@ -101,8 +101,8 @@ private:
     BSTScrapHashMap<BSFixedString, unsigned int> &GetReferenceMap();
     bool ValidateSize() const;
     bool WriteSizedInt(unsigned int aValue, BSStorage &arOutput) const;
-    std::unique_ptr<BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>, std::default_delete<BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> > > spStringTable;
-    std::unique_ptr<BSTScrapHashMap<BSFixedString, unsigned int>, std::default_delete<BSTScrapHashMap<BSFixedString, unsigned int> > > spStrReferenceMap;
+    std::unique_ptr<BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> > spStringTable;
+    std::unique_ptr<BSTScrapHashMap<BSFixedString, unsigned int> > spStrReferenceMap;
     const StringIndexSize IndexSize;
 };
 
@@ -190,7 +190,8 @@ protected:
     NativeFunctionStub(const NativeFunctionStub &akParams);
 public:
     NativeFunctionStub(CreationParameters &akParams)
-        : sName(akParams.sName), sObjName(akParams.sObjName), sStateName(akParams.sStateName), kRetType(akParams.kRetType), bStatic(akParams.bStatic),
+        : sName(akParams.sName), sObjName(akParams.sObjName), sStateName(akParams.sStateName), kRetType(akParams.kRetType),
+          bStatic(akParams.bStatic),
           bCallableFromTasklets(false), uiUserFlags(akParams.uiUserFlags), sDocString(akParams.sDocString) {
         kDescTable.Adopt(akParams.kDescTable);
     }

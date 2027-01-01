@@ -158,7 +158,8 @@ public:
 private:
     Function(const Function &);
 public:
-    Function() : sDocString(BSFixedString::QEmptyString()), bNative(false), bStatic(false), eFunctionType(IFunction::FT_NORMAL), FunctionCode(0) {}
+    Function()
+        : sDocString(BSFixedString::QEmptyString()), bNative(false), bStatic(false), eFunctionType(IFunction::FT_NORMAL), FunctionCode(0) {}
 
     void Swap(Function &arOther) {
         BSSwap(sReturnType, arOther.sReturnType);
@@ -268,7 +269,9 @@ struct Property {
 private:
     Property(const Property &);
 public:
-    Property() : ePermissions(PropertyTypeInfo::READ_WRITE), pGetFunction(0), pSetFunction(0), sDocString(BSFixedString::QEmptyString()), uiUserFlags(0) {}
+    Property()
+        : ePermissions(PropertyTypeInfo::READ_WRITE), pGetFunction(0), pSetFunction(0), sDocString(BSFixedString::QEmptyString()),
+          uiUserFlags(0) {}
     ~Property() { Clear(); }
     void Clear();
     void Swap(Property &arOther);
@@ -397,7 +400,9 @@ struct Object {
 private:
     Object(const Object &);
 public:
-    Object() : CompilationTime(0), bHasDebugInfo(false), sDocString(BSFixedString::QEmptyString()), bConst(false), uiUserFlags(0), uiTotalStateFunctions(0) {}
+    Object()
+        : CompilationTime(0), bHasDebugInfo(false), sDocString(BSFixedString::QEmptyString()), bConst(false), uiUserFlags(0),
+          uiTotalStateFunctions(0) {}
     ~Object();
     void ClearClassInfo();
 private:

@@ -86,7 +86,7 @@ public:
         MyType *pResult = 0;
         unsigned int uiCtrl = QCtrl();
         unsigned int uiState = uiCtrl & RS_MASK;
-        while (!pResult && IsAvailable(uiState)) {
+        while (!pResult &&IsAvailable(uiState)) {
             unsigned int uiSeen = CASCtrl(uiCtrl, uiCtrl + 1);
             if (uiSeen == uiCtrl)
                 pResult = this;
@@ -100,7 +100,7 @@ public:
         MyType *pResult = 0;
         unsigned int uiCtrl = QCtrl();
         unsigned int uiState = uiCtrl & RS_MASK;
-        while (!pResult && IsAvailableOrBusy(uiState)) {
+        while (!pResult &&IsAvailableOrBusy(uiState)) {
             unsigned int uiSeen = CASCtrl(uiCtrl, uiCtrl + 1);
             if (uiSeen == uiCtrl)
                 pResult = this;

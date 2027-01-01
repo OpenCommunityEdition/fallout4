@@ -1,6 +1,7 @@
 #pragma once
 #include <emmintrin.h>
 #include "havok/common/base/math/header/hkmathheaderconstantdefinitions.h"
+#include "havok/common/base/math/header/hkmathheaderenums.h"
 #include "havok/common/base/math/header/hkmathheaderunions.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 
@@ -34,15 +35,18 @@ struct HK_INT_VECTOR_UNKNOWN_CONSTANT {
 
 }  // namespace hkCompileError
 
+// Every vector of hkIntVectorConstant.
+extern const __declspec(align(16)) unsigned int g_intVectorConstants[][4];
+
 class hkIntVector {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkIntVector);
     void setZero();
-    void setAll(const int &);
-    void setFirstComponent(int);
+    void setAll(const int &i);
+    void setFirstComponent(int value);
     void setComponent(int I, int value);
     void set(int x, int y, int z, int w);
-    int getComponent(int) const;
+    int getComponent(int i) const;
     void loadAsFloat32BitRepresentation(const hkVector4d &);
     void loadAsFloat32BitRepresentation(const hkVector4f &);
     void storeAsFloat32BitRepresentation(hkVector4d &) const;
@@ -86,9 +90,9 @@ public:
     void setShiftLeft16(const hkIntVector &, int);
     void setShiftRight16(const hkIntVector &, int);
     void setShiftLeft32(const hkIntVector &, const hkIntVector &);
-    void setShiftLeft32(const hkIntVector &, int);
+    void setShiftLeft32(const hkIntVector &a, int shift);
     void setShiftRight32(const hkIntVector &, const hkIntVector &);
-    void setShiftRight32(const hkIntVector &, int);
+    void setShiftRight32(const hkIntVector &a, int shift);
     void setShiftRightS16(const hkIntVector &, const hkIntVector &);
     void setBitShiftLeft128(const hkIntVector &, const hkIntVector &);
     void setBitShiftRight128(const hkIntVector &, const hkIntVector &);
@@ -139,6 +143,37 @@ public:
     void setAbsS32(const hkIntVector &);
     void setFlipSignS32(const hkIntVector &, const hkVector4fComparison &);
     void setMul(const hkIntVector &, const hkIntVector &);
+    template <int I> void setComponent(int value);
+    template <int I> int getComponent() const;
+    template <int I> unsigned char getU8() const;
+    template <int I> unsigned short getU16() const;
+    template <int I> unsigned int getU32() const;
+    template <int N, hkMathIoMode A> void load(const unsigned int *p);
+    template <int N> void load(const unsigned int *p);
+    template <int N> void loadNotAligned(const unsigned int *p);
+    template <int N, hkMathIoMode A> void store(unsigned int *p) const;
+    template <int N> void store(unsigned int *p) const;
+    template <int N> void store(int *p) const;
+    template <int N> void storeNotAligned(unsigned int *p) const;
+    template <int I> void setShiftLeft16(const hkIntVector &a);
+    template <int I> void setShiftRight16(const hkIntVector &a);
+    template <int I> void setShiftLeft32(const hkIntVector &a);
+    template <int I> void setShiftRight32(const hkIntVector &a);
+    template <int I> void setShiftRightS32(const hkIntVector &a);
+    template <int I> void setShiftLeft128(const hkIntVector &a);
+    template <int I> void setShiftRight128(const hkIntVector &a);
+    template <hkVectorPermutation::Permutation P> void setPermutation(const hkIntVector &a);
+    template <int I> void setBroadcast(const hkIntVector &a);
+    template <int I> void splatImmediate32();
+    template <int M> void setSelect(const hkIntVector &trueValue, const hkIntVector &falseValue);
+    template <int vectorConstant> static const hkIntVector &getConstant();
+    template <int N> void setNegS32(const hkIntVector &a);
+    template <int N> int horizontalMinS32() const;
+    template <int N> int horizontalMaxS32() const;
+    template <int N> int horizontalXorS32() const;
+    template <int N> void setHorizontalMinS32(const hkIntVector &a);
+    template <int N> void setHorizontalMaxS32(const hkIntVector &a);
+    template <int N, hkMathSortDir D> void setSortS32(const hkIntVector &a);
     __m128i m_quad;
 };
 
@@ -162,3 +197,8 @@ union hkIntVectorConstantU8_ {
         hkIntVector v;
     };
 };
+
+#include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/math/vector/hkvector4d.h"
+#include "havok/common/base/math/vector/sse/hksseintvector.inl"
+#include "havok/common/base/math/vector/hkintvector.inl"

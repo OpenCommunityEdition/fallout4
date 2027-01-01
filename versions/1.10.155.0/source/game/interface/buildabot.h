@@ -35,7 +35,12 @@ class ModTreeNode {
 public:
     static BuildABot::ModTreeNode *BuildModTree(BSScrapArray<BSTTuple<const BGSMod::Attachment::Mod *, unsigned char> > &arModAndIdxA);
     static bool AddNodesFor3DConnectPoints(BuildABot::ModTreeNode &arRoot, NiAVObject *ap3d);
-    ~ModTreeNode() { ClearArray(ChildrenA, true); }
+
+    ~ModTreeNode() {
+        ClearArray(ChildrenA, true);
+        AvailableModA.Clear(true);
+    }
+
     unsigned char QIndex() const { return ucIndex; }
     const BSTArray<const BGSMod::Attachment::Mod *> &QAvailableModA() const { return AvailableModA; }
     unsigned int GetModsAvailable() const { return AvailableModA.QSize() > 0; }

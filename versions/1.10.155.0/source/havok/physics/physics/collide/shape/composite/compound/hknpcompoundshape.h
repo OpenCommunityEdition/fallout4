@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/physics/physics/collide/shape/composite/compound/hknpshapeinstance.h"
 #include "havok/common/base/container/freelistarray/hkfreelistarray.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/geometry/aabb/hkaabb.h"

@@ -228,7 +228,7 @@ public:
         return ActivateButtonEnabled == arRHS.ActivateButtonEnabled && SecondaryButtonEnabled == arRHS.SecondaryButtonEnabled &&
                Holotape == arRHS.Holotape && Legendary == arRHS.Legendary && TaggedForSearch == arRHS.TaggedForSearch &&
                RolloverNoun == arRHS.RolloverNoun && ActivateButtonText == arRHS.ActivateButtonText &&
-               ActivateButtonTextSecondary == arRHS.ActivateButtonTextSecondary;
+               ActivateButtonTextSecondary == arRHS.ActivateButtonTextSecondary && InputContextOverride == arRHS.InputContextOverride;
     }
 
     BSFixedString RolloverNoun;
@@ -371,7 +371,8 @@ struct HUDEnemyHealthDisplayData {
 
     bool operator==(const HUDEnemyHealthDisplayData &arRHS) const {
         return UseHUDWarningColor == arRHS.UseHUDWarningColor && BackgroundHealth == arRHS.BackgroundHealth &&
-               EnemyHealth == arRHS.EnemyHealth && TargetName == arRHS.TargetName;
+               EnemyHealth == arRHS.EnemyHealth && TargetName == arRHS.TargetName && ShowLegendaryIcon == arRHS.ShowLegendaryIcon &&
+               ShowSkullIcon == arRHS.ShowSkullIcon;
     }
 
     BSFixedString TargetName;

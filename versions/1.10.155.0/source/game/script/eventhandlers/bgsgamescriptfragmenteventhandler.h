@@ -27,7 +27,15 @@ class HandlePolicy;
 
 namespace GameScript {
 
-class FragmentEventHandler : public BSTSingletonSDM<FragmentEventHandler, BSTSingletonSDMOpStaticBuffer>, private BSTEventSink<TerminalMenuItemRunEvent>, private BSTEventSink<TESPackageEvent>, private BSTEventSink<TESPerkEntryRunEvent>, private BSTEventSink<TESQuestStageEvent>, private BSTEventSink<TESSceneActionEvent>, private BSTEventSink<TESSceneEvent>, private BSTEventSink<TESScenePhaseEvent>, private BSTEventSink<TESTopicInfoEvent> {
+class FragmentEventHandler : public BSTSingletonSDM<FragmentEventHandler, BSTSingletonSDMOpStaticBuffer>,
+                             private BSTEventSink<TerminalMenuItemRunEvent>,
+                             private BSTEventSink<TESPackageEvent>,
+                             private BSTEventSink<TESPerkEntryRunEvent>,
+                             private BSTEventSink<TESQuestStageEvent>,
+                             private BSTEventSink<TESSceneActionEvent>,
+                             private BSTEventSink<TESSceneEvent>,
+                             private BSTEventSink<TESScenePhaseEvent>,
+                             private BSTEventSink<TESTopicInfoEvent> {
     FragmentEventHandler(const FragmentEventHandler &apGameVM);
 public:
     FragmentEventHandler(GameVM *apGameVM);

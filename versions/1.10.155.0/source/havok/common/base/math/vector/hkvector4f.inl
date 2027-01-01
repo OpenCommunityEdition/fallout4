@@ -676,3 +676,28 @@ __forceinline void hkVector4f::store4a(float *p) const {
 __forceinline void hkVector4f::storeX(float *p) const {
     store<1, HK_IO_NATIVE_ALIGNED>(p);
 }
+
+template <int N>
+__forceinline int hkVector4f::findComponent(const hkSimdFloat32 &s) const {
+    const int mask = _mm_movemask_ps(_mm_cmpeq_ps(s.m_real, m_quad));
+    return mask & ((1 << N) - 1) ? hkVector4Comparison_maskToFirstIndex[mask] : -1;
+}
+
+// Returns the length, or 0 if it is too small: then the result is the x axis.
+template <int N, hkMathAccuracyMode A>
+__forceinline const hkSimdFloat32 hkVector4f::setNormalizedEnsureUnitLength(const hkVector4f &v) {
+    hkSimdFloat32 len2 = v.lengthSquared<N>();
+    const hkSimdFloat32 invLen = len2.sqrtInverse<A, HK_SQRT_IGNORE>();
+    const hkVector4fComparison isSmall = len2.less(hkSimdFloat32::getConstant<HK_QUADREAL_EPS_SQRD>());
+    hkVector4f n;
+    n.setMul(v, invLen);
+    hkSimdFloat32 len = len2 * invLen;
+    setSelect(isSmall, hkVector4f::getConstant<HK_QUADREAL_1000>(), n);
+    len.zeroIfTrue(isSmall);
+    return len;
+}
+
+template <int N>
+__forceinline const hkSimdFloat32 hkVector4f::setNormalizedEnsureUnitLength(const hkVector4f &v) {
+    return setNormalizedEnsureUnitLength<N, HK_ACC_23_BIT>(v);
+}

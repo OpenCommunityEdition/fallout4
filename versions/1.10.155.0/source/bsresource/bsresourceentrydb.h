@@ -519,7 +519,7 @@ bool EntryDBBase<Traits>::LoadEntryFromQueue(EntryType *apEntry, const CArgsType
         QueueRelease(apEntry);
     } else if (eaction == LFQA_LOAD) {
         BSFixedString streamName;
-        if (!pnameText && pcurr->GetName(streamName))
+        if (!pnameText &&pcurr->GetName(streamName))
             pnameText = streamName;
         CallFactoryCreate(pcurr, pnameText, arArgs.UserArgs, apEntry, BSIntToType<FactorySetsFlags<FactoryType>::Value>());
         if (PostLoadEntryFromQueueAction(apEntry) == LFQA_RELEASE)

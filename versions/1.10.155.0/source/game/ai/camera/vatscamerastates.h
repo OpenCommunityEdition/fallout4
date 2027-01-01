@@ -9,7 +9,6 @@ class Actor;
 class BSTArrayHeapAllocator;
 class NiAVObject;
 class NiPoint2;
-class NiPoint3;
 class TESObjectREFR;
 template <class T> class NiPointer;
 namespace BSSpring { template <class T> class SpringState; }
@@ -53,8 +52,8 @@ struct ModFuncSetPositionObject {
 
 template <class T>
 class ModFuncSpringData {
-    // TODO ModFuncSpringData: its parameters differ between instantiations
 public:
+    ModFuncSpringData() : fTimeDelta(0.0f) {}
     BSSpring::SpringState<T> SpringState;
     float fTimeDelta;
 };
@@ -75,9 +74,9 @@ public:
 template <class T, class U>
 class Modifier : public VATSCamera::ModifierBase {
 public:
-    Modifier(U & apData);
-    VATSCamera::Modifier<T, U> & operator=(const VATSCamera::Modifier<T, U> &);
-    virtual void Call(VATSCamera::StateOutput & arOutput);
+    Modifier(U &apData) : rData(apData) {}
+    Modifier<T, U> &operator=(const Modifier<T, U> &);
+    virtual void Call(StateOutput &arOutput) { T::Execute(arOutput, rData); }
 private:
     U & rData;
 };
@@ -137,7 +136,7 @@ protected:
 class ActorLookCameraState : public VATSCamera::BaseState {
 public:
     struct Data {
-        Data(const NiPointer<Actor> & aspActor, const VATSCamera::StateOutput & arState);
+        Data(const NiPointer<Actor> &aspActor, const StateOutput &arState) : spActor(aspActor), State(arState) {}
         void operator=(const VATSCamera::ActorLookCameraState::Data &);
         const NiPointer<Actor> & spActor;  // 0x0
         const VATSCamera::StateOutput & State;  // 0x8

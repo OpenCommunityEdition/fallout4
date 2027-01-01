@@ -1,6 +1,8 @@
 #pragma once
 #include "game/ai/aitimer.h"
+#include "game/ai/combat/combataimcontroller.h"
 #include "game/ai/combat/combatbehaviorcontext.h"
+#include "game/ai/combat/combatmagiccaster.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/magic/magicsystemdefs.h"
 
@@ -11,8 +13,6 @@ class BGSSaveFormBuffer;
 class CombatBehaviorContextMagic;
 class CombatDebugText;
 class CombatInventoryItem;
-class CombatMagicCaster;
-class CombatProjectileAimController;
 class MagicItem;
 template <class T> class CombatHandlePtrProxy;
 
@@ -21,7 +21,7 @@ protected:
     CombatBehaviorContextMagic(CombatBehaviorContextMagic & apEquippedItem);
 public:
     CombatBehaviorContextMagic(CombatInventoryItem * apEquippedItem);
-    CombatBehaviorContextMagic();
+    CombatBehaviorContextMagic() {}
     ~CombatBehaviorContextMagic();
     bool CastSpell(bool abDualCast) const;
     bool CheckReady() const;

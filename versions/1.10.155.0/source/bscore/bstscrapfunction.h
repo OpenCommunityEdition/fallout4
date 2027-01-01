@@ -25,7 +25,7 @@ public:
         : Functor(BSCore::CreateThreadScrapFunction<Signature>(std::forward<FunctorType>(aFunctor))) {}
 
     BSTThreadScrapFunction(BSTThreadScrapFunction<Signature> &&amOther) : Functor(std::move(amOther.Functor)) {}
-    ~BSTThreadScrapFunction() { Functor = nullptr; }
+    ~BSTThreadScrapFunction() {}
 
 private:
     BSTThreadScrapFunction<Signature> &operator=(const BSTThreadScrapFunction<Signature> &);

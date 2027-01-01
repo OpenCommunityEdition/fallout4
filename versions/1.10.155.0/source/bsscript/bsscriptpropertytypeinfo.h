@@ -32,7 +32,8 @@ public:
     PropertyTypeInfo(const BSFixedString &asParentObjName, const BSFixedString &asPropertyName, TypeInfo akType, Permissions aePermissions,
                      const BSTSmartPointer<IFunction> &akGetFunc, const BSTSmartPointer<IFunction> &akSetFunc, unsigned int auiAutoVarIndex,
                      unsigned int auiUserFlags, const BSFixedString &asDocString)
-        : sParentObjName(asParentObjName), sPropertyName(asPropertyName), kType(akType), ePermissions(aePermissions), uiAutoVarIndex(auiAutoVarIndex),
+        : sParentObjName(asParentObjName), sPropertyName(asPropertyName), kType(akType), ePermissions(aePermissions),
+          uiAutoVarIndex(auiAutoVarIndex),
           uiUserFlags(auiUserFlags), sDocString(asDocString) {
         if ((ePermissions == READ_ONLY || ePermissions == READ_WRITE) && !QIsAutoProp())
             kGetFunction = akGetFunc;
@@ -41,8 +42,10 @@ public:
     }
 
     PropertyTypeInfo(const PropertyTypeInfo &arOther)
-        : sParentObjName(arOther.sParentObjName), sPropertyName(arOther.sPropertyName), kType(arOther.kType), ePermissions(arOther.ePermissions),
-          kGetFunction(arOther.kGetFunction), kSetFunction(arOther.kSetFunction), uiAutoVarIndex(arOther.uiAutoVarIndex), uiUserFlags(arOther.uiUserFlags),
+        : sParentObjName(arOther.sParentObjName), sPropertyName(arOther.sPropertyName), kType(arOther.kType),
+          ePermissions(arOther.ePermissions),
+          kGetFunction(arOther.kGetFunction), kSetFunction(arOther.kSetFunction), uiAutoVarIndex(arOther.uiAutoVarIndex),
+          uiUserFlags(arOther.uiUserFlags),
           sDocString(arOther.sDocString) {}
 
     PropertyTypeInfo() : ePermissions(NONE), uiAutoVarIndex(uiInvalidAutoVarC), uiUserFlags(0), sDocString(BSFixedString::QEmptyString()) {}

@@ -1,17 +1,17 @@
 #pragma once
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/aitimer.h"
+#include "game/ai/combat/combataimcontroller.h"
 #include "game/ai/combat/combatbehaviorcontext.h"
+#include "game/ai/combat/combatpath.h"
+#include "game/ai/combat/combatthreatmap.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
 class BSPathingRequest;
-class CombatAimController;
 class CombatBehaviorContextAvoidThreat;
 class CombatDebugText;
-class CombatPath;
-class CombatThreat;
 class NiPoint3;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
@@ -66,7 +66,7 @@ protected:
 
 class CombatBehaviorAvoidThreat : public CombatBehaviorAvoidThreatBase {
 public:
-    CombatBehaviorAvoidThreat();
+    CombatBehaviorAvoidThreat() : fThreatScore(0.0f) {}
     void Enter();
     void Update();
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;

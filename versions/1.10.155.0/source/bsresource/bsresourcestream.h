@@ -263,10 +263,11 @@ ErrorCode StreamBuffer<Access>::ReadAt(void *apBuffer, unsigned __int64 auiPosit
     }
     char *pDest = static_cast<char *>(apBuffer);
     unsigned __int64 uiTotal = 0;
-    void *pSource;
-    unsigned __int64 uiAvailable;
+    unsigned __int64 uiNow = 0;
+    unsigned __int64 uiAvailable = 0;
+    void *pSource = 0;
     ErrorCode eResult = LockAtRead(pSource, uiAvailable, auiPosition);
-    unsigned __int64 uiNow = uiAvailable < auiBytes ? uiAvailable : auiBytes;
+    uiNow = uiAvailable < auiBytes ? uiAvailable : auiBytes;
     while (eResult == EC_NONE && uiNow && auiBytes) {
         if (uiAvailable) {
             memcpy_s(pDest, static_cast<unsigned int>(auiBytes), pSource, uiNow);
@@ -298,11 +299,11 @@ ErrorCode StreamBuffer<Access>::WriteAt(const void *apBuffer, unsigned __int64 a
                                         unsigned __int64 &auiWrite) {
     const char *pSource = static_cast<const char *>(apBuffer);
     unsigned __int64 uiTotal = 0;
-    void *pDest;
-    unsigned __int64 uiAvailable;
+    unsigned __int64 uiNow = 0;
+    unsigned __int64 uiAvailable = 0;
+    void *pDest = 0;
     ErrorCode eResult = LockAtWrite(pDest, uiAvailable, auiPosition);
     while (eResult == EC_NONE && auiBytes) {
-        unsigned __int64 uiNow;
         if (uiAvailable) {
             uiNow = uiAvailable < auiBytes ? uiAvailable : auiBytes;
             memcpy_s(pDest, static_cast<unsigned int>(uiAvailable), pSource, uiNow);
@@ -312,7 +313,8 @@ ErrorCode StreamBuffer<Access>::WriteAt(const void *apBuffer, unsigned __int64 a
             auiBytes -= uiNow;
             uiAvailable -= static_cast<unsigned int>(uiNow);
         } else {
-            eResult = Access::Write(rStream, pBuffer, uiBufferSize, uiNow);
+            unsigned __int64 uiWritten = 0;
+            eResult = Access::Write(rStream, pBuffer, uiBufferSize, uiWritten);
             uiAvailable = uiBufferSize;
             uiStartPosInStream = uiPosInStream;
             uiEndPosInStream = uiPosInStream + uiAvailable;

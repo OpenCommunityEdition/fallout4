@@ -12,8 +12,10 @@ struct BSAnimationGraphEvent {
 private:
     BSAnimationGraphEvent(const BSAnimationGraphEvent &);
 public:
-    BSAnimationGraphEvent(const BSFixedString & arTagC, const BSFixedString & arPayloadC, const __int64 auiHolderIDC);
-    BSAnimationGraphEvent(const BSFixedString & arTagC, const __int64 auiHolderIDC);
+    BSAnimationGraphEvent(const BSFixedString & arTagC, const BSFixedString & arPayloadC, const __int64 auiHolderIDC)
+        : uiHolderIDC(auiHolderIDC), TagC(arTagC), PayloadC(arPayloadC) {}
+
+    BSAnimationGraphEvent(const BSFixedString & arTagC, const __int64 auiHolderIDC) : uiHolderIDC(auiHolderIDC), TagC(arTagC) {}
 private:
     BSAnimationGraphEvent & operator=(const BSAnimationGraphEvent &);
 public:
@@ -25,7 +27,8 @@ public:
 class BSTransformDeltaEvent {
     BSTransformDeltaEvent(const BSTransformDeltaEvent &);
 public:
-    BSTransformDeltaEvent(const NiTransform & arnimTransformC, const hkQsTransformf & arStartTransformC, const hkQsTransformf & arEndTransformC);
+    BSTransformDeltaEvent(const NiTransform & arnimTransformC, const hkQsTransformf & arStartTransformC, const hkQsTransformf & arEndTransformC)
+        : nimTransformC(arnimTransformC), StartTransformC(arStartTransformC), EndTransformC(arEndTransformC) {}
     const NiTransform & getTransform() const { return nimTransformC; }
     const hkQsTransformf & QStartTransform() const { return StartTransformC; }
     const hkQsTransformf & QEndTransform() const { return EndTransformC; }
@@ -38,7 +41,8 @@ private:
 
 struct BSSubGraphActivationUpdate {
     BSSubGraphActivationUpdate(const BSSubGraphActivationUpdate &);
-    BSSubGraphActivationUpdate(const SubgraphIdentifier & arIdentifierC, const bool abActivatedC);
+    BSSubGraphActivationUpdate(const SubgraphIdentifier & arIdentifierC, const bool abActivatedC)
+        : IdentifierC(arIdentifierC), bActivatedC(abActivatedC) {}
     BSSubGraphActivationUpdate & operator=(const BSSubGraphActivationUpdate &);
     const SubgraphIdentifier IdentifierC;  // 0x0
     const bool bActivatedC;  // 0x8

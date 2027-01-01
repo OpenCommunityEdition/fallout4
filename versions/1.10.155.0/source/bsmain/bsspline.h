@@ -22,9 +22,9 @@ public:
     void AddControlPoint(const NiPoint3 &);
     void RemoveLastControlPoint();
     int GetControlPointCount();
-    NiNode * GenerateSplineGeom(int, float, bool, bool);
-    BSTArray<NiPoint3, BSTArrayHeapAllocator> ControlPoints;  // 0x0
+    NiNode *GenerateSplineGeom(int, float, bool, bool);
+    BSTArray<NiPoint3, BSTArrayHeapAllocator> ControlPoints;
 private:
-    SPLINE_TYPE eSplineType;  // 0x18
-    D3DXMATRIX fBasisMatrix;  // 0x1c
+    SPLINE_TYPE eSplineType;
+    D3DXMATRIX fBasisMatrix;
 };

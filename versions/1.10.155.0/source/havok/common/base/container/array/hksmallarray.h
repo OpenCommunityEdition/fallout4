@@ -1,22 +1,25 @@
 #pragma once
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/types/hkbasetypes.h"
 
-class hkBool;
-class hkFinishLoadedObjectFlag;
-template <class T> class hkSmallArray;
-
+// As hkArray, in 16 bytes.
 template <class T>
 class hkSmallArray {
 public:
+    enum {
+        CAPACITY_MASK = 0x3fff,
+        LOCKED_FLAG = 0x4000,
+        DONT_DEALLOCATE_FLAG = 0x8000,
+    };
     typedef T *iterator;
     typedef const T *const_iterator;
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkSmallArray);
-    hkSmallArray(hkFinishLoadedObjectFlag);
+    hkSmallArray(hkFinishLoadedObjectFlag) {}
 protected:
     hkSmallArray(const hkSmallArray<T> &);
 public:
     hkSmallArray(int);
-    hkSmallArray();
+    hkSmallArray() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
     ~hkSmallArray();
     int getSize() const;
     int getCapacity() const;
@@ -49,3 +52,5 @@ protected:
     unsigned short m_size;
     unsigned short m_capacityAndFlags;
 };
+
+#include "havok/common/base/container/array/hksmallarray.inl"

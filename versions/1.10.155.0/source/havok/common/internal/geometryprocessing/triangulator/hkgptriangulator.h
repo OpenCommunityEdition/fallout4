@@ -79,7 +79,7 @@ public:
     };
     struct Vertex : public hkgpAbstractMeshDefinitions::Vertex<Vertex, U> {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Vertex);
-        Vertex();
+        __forceinline Vertex() {}
         unsigned int isBoundary() const;
         unsigned int isCorner() const;
         unsigned int isConstrained() const;
@@ -89,7 +89,23 @@ public:
         unsigned int operator==(const Vertex &) const;
         unsigned int operator!=(const Vertex &) const;
         unsigned __int64 pack() const;
-        int compare(const Vertex &) const;
+
+        __forceinline int compare(const Vertex &v) const {
+            if (m_x < v.m_x) {
+                return -1;
+            }
+            if (m_x > v.m_x) {
+                return 1;
+            }
+            if (m_y < v.m_y) {
+                return -1;
+            }
+            if (m_y > v.m_y) {
+                return 1;
+            }
+            return 0;
+        }
+
         int m_x;
         int m_y;
         unsigned __int64 m_constraint : 1;
@@ -98,7 +114,7 @@ public:
     };
     struct Triangle : public hkgpAbstractMeshDefinitions::Triangle<Triangle, V, Vertex *>, public hkgpTriangulatorBase::SparseEdgeDataPolicy<hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>, hkContainerHeapAllocator>::TriangleExtras {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Triangle);
-        Triangle();
+        __forceinline Triangle() {}
         unsigned short m_constraints : 3;
         unsigned short m_root : 1;
         unsigned short m_marker : 1;
@@ -108,9 +124,9 @@ public:
     struct Edge : public hkgpTopology::Edge<Edge, Vertex, Triangle, Vertex *> {
         typedef hkgpTopology::Edge<Edge, Vertex, Triangle, Vertex *> tBase;
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Edge);
-        Edge(unsigned __int64);
-        Edge(Triangle *, unsigned int);
-        Edge();
+        __forceinline Edge() {}
+        __forceinline Edge(Triangle *triangle, unsigned int index) : hkgpTopology::Edge<Edge, Vertex, Triangle, Vertex *>(triangle, index) {}
+        __forceinline Edge(unsigned __int64 uid) : hkgpTopology::Edge<Edge, Vertex, Triangle, Vertex *>(uid) {}
         unsigned int isConstrained() const;
         void setConstrained() const;
         void clrConstrained() const;

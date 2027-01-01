@@ -1,5 +1,6 @@
 #pragma once
 #include "bscore/bstarray.h"
+#include "bspathfinding/bspathingsolution.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/aitimer.h"
 #include "game/ai/combat/combatdefs.h"
@@ -11,11 +12,7 @@ class BGSLoadGameBuffer;
 class BGSSaveGameBuffer;
 class BSPathingLocation;
 class BSPathingSolution;
-class BSTArrayHeapAllocator;
 class CombatMovementRequest;
-template <class T, class U> class BSPointerHandle;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-template <int T, int U> class BSUntypedPointerHandle;
 
 namespace CombatSharedPath {
 
@@ -29,26 +26,41 @@ enum FLAGS : unsigned __int64 {
     DISTANCE_MASK = 0xffff,
 };
 
+bool FindPartner(Actor &arActor, CombatFlagsT<__int64> aParameters, BSTArray<BSPointerHandle<Actor> > &arPartnerArray);
+
+// The parameters for a path that two actors share, who stay at the distance from each other.
+inline CombatFlagsT<__int64> Parameters(CombatFlagsT<__int64> aParameters, float afDistance) {
+    aParameters.Set(ENABLE, true);
+    aParameters.SetValue(DISTANCE_OFFSET, DISTANCE_MASK, static_cast<unsigned int>(afDistance));
+    return aParameters;
+}
+
 }  // namespace CombatSharedPath
 
+// A path of class T that an actor follows together with a partner. They meet first, and then one of them leads.
 template <class T>
 class CombatSharedPathT : public T {
 public:
-    CombatSharedPathT(Actor * apActor, CombatFlagsT<__int64> aParameters);
+    CombatSharedPathT(Actor *apActor, CombatFlagsT<__int64> aParameters);
     CombatSharedPathT();
     virtual ~CombatSharedPathT();
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QPartner() const;
+    BSPointerHandle<Actor> QPartner() const {
+        return PartnerArray.QSize() ? PartnerArray[0] : BSPointerHandle<Actor>(BSPointerHandle<Actor>::hNull);
+    }
     virtual void BuildRequest(CombatFlagsT<__int64> aParameters);
     virtual void Update();
     virtual void Start();
     virtual void Queue();
-    virtual bool GetPathDestination(BSPathingLocation & arDestination) const;
-    virtual bool GetPathDistance(float & arfPathDistance) const;
-    virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
-    virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
-    static unsigned int GetClassType();
+    virtual bool GetPathDestination(BSPathingLocation &arDestination) const;
+    virtual bool GetPathDistance(float &arfPathDistance) const;
+    virtual void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
+    virtual void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatSharedPath") ^ T::GetClassType();
+        return uiclassType;
+    }
 protected:
-    CombatPath::STATE QInternalState() const;
+    CombatPath::STATE QInternalState() const { return eInternalState; }
     void SetStates(CombatPath::STATE aeState, CombatPath::STATE aeInternalState);
     void BeginPath();
     void RetryPath();
@@ -59,18 +71,21 @@ protected:
     void UpdatePath();
     void BuildPartnerPath();
     void ClearCurrentPartner();
-    bool QInternalFlag(CombatSharedPath::FLAGS aeFlags) const;
-    float QPartnerSearchDistance() const;
-    const BSPathingLocation & QDestination() const;
-    BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> spPath;
+    // The upper half of the parameters is kept in the internal flags.
+    bool QInternalFlag(CombatSharedPath::FLAGS aeFlags) const { return InternalFlags.Check(static_cast<int>(aeFlags >> 32)); }
+    float QPartnerSearchDistance() const { return 0.0f; }
+    const BSPathingLocation &QDestination() const { return spPath->GetLastNode()->GetLocation(); }
+    BSTSmartPointer<BSPathingSolution> spPath;
     NiPointer<CombatPath> spMeetPartnerPath;
     NiPointer<CombatPath> spPartnerPath;
     NiPointer<CombatPath> spPartnerFollowPath;
     NiPointer<CombatMovementRequest> spMovementRequest;
-    BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> PartnerArray;
+    BSTArray<BSPointerHandle<Actor>> PartnerArray;
     CombatPath::STATE eInternalState;
     CombatFlagsT<int> InternalFlags;
     AITimer UpdateTimer;
     float fPathLength;
     float fFollowPathLength;
 };
+
+#include "game/ai/combat/combatsharedpath.inl"

@@ -35,7 +35,11 @@ class InventoryFilter;
 
 namespace GameScript {
 
-class InventoryEventHandler : public BSTSingletonSDM<InventoryEventHandler, BSTSingletonSDMOpStaticBuffer>, private BSTEventSink<HolotapeChatterEvent>, private BSTEventSink<HolotapePlayEvent>, private BSTEventSink<TESContainerChangedEvent>, private BSTEventSink<TESEquipEvent> {
+class InventoryEventHandler : public BSTSingletonSDM<InventoryEventHandler, BSTSingletonSDMOpStaticBuffer>,
+                              private BSTEventSink<HolotapeChatterEvent>,
+                              private BSTEventSink<HolotapePlayEvent>,
+                              private BSTEventSink<TESContainerChangedEvent>,
+                              private BSTEventSink<TESEquipEvent> {
     InventoryEventHandler(const InventoryEventHandler &apGameVM);
 public:
     InventoryEventHandler(GameVM *apGameVM);

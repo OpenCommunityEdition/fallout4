@@ -7,6 +7,7 @@
 #include "game/ai/actor.h"
 #include "game/ai/aitimer.h"
 #include "game/ai/combat/combatcontroller.h"
+#include "bspathfinding/bspathinglosgridmap.h"
 #include "game/ai/combat/combatdefs.h"
 #include "game/ai/combat/combatmathutilities.h"
 #include "game/ai/combat/combatobject.h"
@@ -52,7 +53,9 @@ public:
         UPDATE_DPS = 1,
     };
     CombatActor() : Flags(0) {}
-    CombatActor(Actor *apActor) : hActor(apActor), fWeightedDPS(-1.0f), fCombatStrength(-1.0f), Flags(0) {}
+    CombatActor(Actor *apActor)
+        : hActor(BSPointerHandleManagerInterface<Actor, HandleManager>::GetHandle(apActor)), fWeightedDPS(-1.0f), fCombatStrength(-1.0f),
+                 Flags(0) {}
     bool QFlag(int aFlags) const { return Flags.Check(aFlags); }
     bool QFlags(int aFlags) const { return Flags.CheckAll(aFlags); }
     void SetFlag(int aFlags, bool abValue) { Flags.Set(aFlags, abValue); }
@@ -409,7 +412,7 @@ public:
     CombatTarget *GetCombatTargetForActor(BSPointerHandle<Actor> apActor);
     CombatTarget *GetCombatTargetForActor(Actor *apActor);
     const CombatTarget *GetCombatTarget(unsigned int auiIndex) const { return &TargetArray.GetAt(auiIndex); }
-    CombatTarget *GetCombatTarget(unsigned int auiIndex) { return &TargetArray.GetAt(auiIndex); }
+    CombatTarget *GetCombatTarget(unsigned int auiIndex) { return &TargetArray[auiIndex]; }
     const BSTSmartPointer<BSPathingLOSGridMap> &GetSearchLOSGridMap() const {
         return spPathingLOSGridMap;
     }
@@ -533,7 +536,7 @@ private:
     CombatMember *GetCombatMemberForActor(BSPointerHandle<Actor> apActor);
     CombatMember *GetCombatMemberForActor(Actor *apActor);
     const CombatMember *GetCombatMember(unsigned int auiIndex) const { return &MemberArray.GetAt(auiIndex); }
-    CombatMember *GetCombatMember(unsigned int auiIndex) { return &MemberArray.GetAt(auiIndex); }
+    CombatMember *GetCombatMember(unsigned int auiIndex) { return &MemberArray[auiIndex]; }
     bool CheckRemoveCombatTarget(CombatTarget *apCombatTarget) const;
     bool IsTargetValid(Actor *apTarget) const;
     void UpdateCounts();

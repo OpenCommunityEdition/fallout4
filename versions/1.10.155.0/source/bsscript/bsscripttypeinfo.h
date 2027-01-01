@@ -81,7 +81,8 @@ public:
         return IsArrayType(uData.eRawType) || (QIsTypePtr() && (uData.uiComplexType & uiComplexTypeIsArrayFlagC) != 0);
     }
 
-    RawType GetArrayRawType() const { return QIsArrayType() ? GetElementType(GetRawType()) : NONE; }    ObjectTypeInfo *GetArrayObjectTypeInfo() const;
+    RawType GetArrayRawType() const { return QIsArrayType() ? GetElementType(GetRawType()) : NONE; }
+    ObjectTypeInfo *GetArrayObjectTypeInfo() const;
     StructTypeInfo *GetArrayStructTypeInfo() const;
 
     bool operator==(const TypeInfo &arOther) const { return arOther.uData.uiComplexType == uData.uiComplexType; }

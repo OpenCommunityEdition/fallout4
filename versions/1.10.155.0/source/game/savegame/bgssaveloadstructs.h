@@ -46,7 +46,6 @@ struct BGSSaveLoadFormHeader {
     BGSSaveLoadFormInfo FormInfo;
     unsigned char cVersion;
 };
-#pragma pack(pop)
 
 struct SaveGameFormInfo {
     SaveGameFormInfo() { memset(this, 0, sizeof(SaveGameFormInfo)); }
@@ -139,3 +138,5 @@ protected:
     BSFile *pFile;
     unsigned int uiOutputStats;
 };
+
+#pragma pack(pop)

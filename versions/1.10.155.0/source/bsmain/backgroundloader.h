@@ -35,7 +35,7 @@ protected:
     void WaitEndSemaphore();
     int GetEndCount();
 private:
-    bool m_bActive;  // 0x8
-    BackgroundLoader::LoadStatus m_eStatus;  // 0xc
-    BackgroundLoaderThread * m_pkThread;  // 0x10
+    bool m_bActive;
+    BackgroundLoader::LoadStatus m_eStatus;
+    BackgroundLoaderThread *m_pkThread;
 };

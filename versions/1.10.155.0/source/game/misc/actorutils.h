@@ -31,7 +31,7 @@ private:
 
 class ArmorRatingVisitor : public ActorUtils::ArmorRatingVisitorBase {
 public:
-    ArmorRatingVisitor(const Actor &arActor, bool abCheckEquipped) : ArmorRatingVisitorBase(arActor, abCheckEquipped), FoundArmorA(44) {}
+    ArmorRatingVisitor(const Actor &arActor, bool abCheckEquipped) : ArmorRatingVisitorBase(arActor, abCheckEquipped), FoundArmorA(44, 0) {}
     unsigned int GetArmorCount() const { return FoundArmorA.QSize(); }
     virtual bool ShouldProcess(TESBoundObject *apContainerObj) const { return Find(FoundArmorA, apContainerObj) == UINT_MAX; }
     virtual void PostProcess(TESBoundObject *apContainerObj) { FoundArmorA.Add(apContainerObj); }

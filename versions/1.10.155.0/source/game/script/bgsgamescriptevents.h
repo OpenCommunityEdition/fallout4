@@ -12,7 +12,8 @@ private:
 public:
     StatsEvent(unsigned int auiTimersCount, unsigned int auiLOSEventCount, unsigned int auiDistanceEventCount, unsigned int auiPersistCount,
                unsigned int auiPageMemSize)
-        : uiTimersCount(auiTimersCount), uiLOSEventCount(auiLOSEventCount), uiDistanceEventCount(auiDistanceEventCount), uiPersistCount(auiPersistCount),
+        : uiTimersCount(auiTimersCount), uiLOSEventCount(auiLOSEventCount), uiDistanceEventCount(auiDistanceEventCount),
+          uiPersistCount(auiPersistCount),
           uiPageMemSize(auiPageMemSize) {}
 private:
     StatsEvent &operator=(const StatsEvent &);

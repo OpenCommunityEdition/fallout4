@@ -10,16 +10,16 @@ class BSTextureAtlas {
 public:
     struct Entry {
         Entry();
-        BSGraphics::Texture * Texture;  // 0x0
-        unsigned int uiDim;  // 0x8
-        char Filename[260];  // 0xc
+        BSGraphics::Texture *Texture;
+        unsigned int uiDim;
+        char Filename[260];
     };
     struct Slot {
         Slot(unsigned int, unsigned int, unsigned int);
-        unsigned int x;  // 0x0
-        unsigned int y;  // 0x4
-        unsigned int uiDim;  // 0x8
-        BSGraphics::Texture * Texture;  // 0x10
+        unsigned int x;
+        unsigned int y;
+        unsigned int uiDim;
+        BSGraphics::Texture *Texture;
     };
     BSTextureAtlas(unsigned int, unsigned int);
     ~BSTextureAtlas();
@@ -32,15 +32,15 @@ public:
     bool ContainsTexture(BSGraphics::Texture *);
     bool ContainsTexture(const char *);
 private:
-    BSTextureAtlas::Entry * FindEntryByFilename(const char *);
-    BSTextureAtlas::Entry * FindEntryByTexture(BSGraphics::Texture *);
+    BSTextureAtlas::Entry *FindEntryByFilename(const char *);
+    BSTextureAtlas::Entry *FindEntryByTexture(BSGraphics::Texture *);
     bool PlaceEntryInSlot(const BSTextureAtlas::Entry &);
     void CreateTexture(const char *, BSGraphics::TextureFileFormat);
-    unsigned int uiMaxDimX;  // 0x0
-    unsigned int uiMaxDimY;  // 0x4
-    unsigned int LongDim;  // 0x8
-    unsigned int ShortDim;  // 0xc
-    BSTArray<BSTextureAtlas::Entry, BSTArrayHeapAllocator> Entries;  // 0x10
-    BSTArray<BSTextureAtlas::Slot, BSTArrayHeapAllocator> EmptySlots;  // 0x28
-    BSTArray<BSTextureAtlas::Slot, BSTArrayHeapAllocator> FilledSlots;  // 0x40
+    unsigned int uiMaxDimX;
+    unsigned int uiMaxDimY;
+    unsigned int LongDim;
+    unsigned int ShortDim;
+    BSTArray<BSTextureAtlas::Entry, BSTArrayHeapAllocator> Entries;
+    BSTArray<BSTextureAtlas::Slot, BSTArrayHeapAllocator> EmptySlots;
+    BSTArray<BSTextureAtlas::Slot, BSTArrayHeapAllocator> FilledSlots;
 };

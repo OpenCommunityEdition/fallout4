@@ -44,11 +44,37 @@ template <int N>
 class hkMxVectorf {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkMxVectorf);
+    hkMxVectorf() {}
+    template <int I> const hkVector4f &getVector() const;
+    template <int I> void getVector(hkVector4f &v) const;
+    template <int I> void setVector(const hkVector4f &v);
+    template <int I> void setScalarBroadcast(const hkMxVectorf<N> &v);
+    template <int C> void setConstant();
+    template <int L> void load(const float *r);
+    template <int L, hkMathAccuracyMode A, hkMathNegSqrtMode S> void normalize();
+    template <int L> void setNeg(const hkMxVectorf<N> &v);
+    template <hkMathAccuracyMode A, hkMathDivByZeroMode D> void setDiv(const hkMxVectorf<N> &v0, const hkMxVectorf<N> &v1);
+    template <int I> void zeroComponent();
+    template <int L> void horizontalAdd(hkVector4f &addsOut) const;
+    template <int L> void horizontalAdd(hkSimdFloat32 &addsOut) const;
+    template <int L> void horizontalMin(hkVector4f &minsOut) const;
+    template <int L> void horizontalMax(hkVector4f &maxsOut) const;
+    template <int L> void dot(const hkMxVectorf<N> &v, hkMxRealf<N> &dotsOut) const;
+    template <int L> void dot(const hkMxSinglef<N> &v, hkMxRealf<N> &dotsOut) const;
+    template <int L, hkMathAccuracyMode A, hkMathNegSqrtMode S> void length(hkMxRealf<N> &lensOut) const;
+    template <int BYTE_ADDRESS_INCREMENT> void gather(const hkVector4f *__restrict base);
+    template <int BYTE_ADDRESS_INCREMENT> void gather(const hkVector4f *__restrict base, const unsigned short *indices);
+    template <int BYTE_OFFSET> void gatherWithOffset(const void **const base);
+    template <int BYTE_ADDRESS_INCREMENT> void scatter(hkVector4f *base) const;
+    template <int BYTE_ADDRESS_INCREMENT> void scatter(hkVector4f *base, const unsigned short *indices) const;
+    template <int BYTE_ADDRESS_INCREMENT> void scatter(hkVector4f *base, const int *indices) const;
+    template <int BYTE_OFFSET> void scatterWithOffset(void **const base) const;
+    template <hkMxVectorPermutation::Permutation P> void setVectorPermutation(const hkMxVectorf<N> &m);
     void operator=(const hkMxVectorf<N> &v);
     void setBroadcast(const hkMxRealf<N> &r);
     void setAll(const hkPackedRealf &r);
     void setAll(const hkSimdFloat32 &r);
-    void moveLoad(const hkVector4f *v);
+    void moveLoad(const hkVector4f *__restrict v);
     void loadNotAligned(const float *);
     void loadNotCached(const float *);
     void moveStore(hkVector4f *) const;
@@ -126,3 +152,8 @@ public:
     void setAsBroadcast(const hkVector4f &);
     hkMxVectorfStorage<N> m_vec;
 };
+
+#include "havok/common/base/math/vector/mx/hkmxsinglef.h"
+#include "havok/common/base/math/vector/mx/hkmxmaskf.h"
+#include "havok/common/base/math/vector/mx/hkmxrealf.h"
+#include "havok/common/base/math/vector/mx/hkmxvectorf.inl"

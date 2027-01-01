@@ -1,6 +1,7 @@
 #pragma once
 #include "bscore/bsspinlock.h"
 #include "bscore/bsthashmap.h"
+#include "bsscript/bsscriptboundscript.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 
@@ -19,9 +20,8 @@ public:
     class Fragment : public BSIntrusiveRefCounted {
         Fragment(const Fragment &);
     public:
-        Fragment(const BSFixedString &asObjectName, const BSFixedString &asFunctionName) {
-                        : sObjectName(asObjectName), sFunctionName(asFunctionName) {}
-        }
+        Fragment(const BSFixedString &asObjectName, const BSFixedString &asFunctionName)
+            : sObjectName(asObjectName), sFunctionName(asFunctionName) {}
 
         const BSFixedString &QObjectName() const { return sObjectName; }
         const BSFixedString &QFunctionName() const { return sFunctionName; }

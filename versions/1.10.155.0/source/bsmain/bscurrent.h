@@ -7,10 +7,10 @@ namespace BSCurrent {
 
 class Velocities {
 public:
-    Velocities(const __m128 & arLinear, const __m128 & arAngular);
+    Velocities(const __m128 &arLinear, const __m128 &arAngular);
     Velocities();
     void Set3(const __m128 &, const __m128 &);
-    void Set4(const __m128 & arLinear, const __m128 & arAngular);
+    void Set4(const __m128 &arLinear, const __m128 &arAngular);
     void SetLinear3(const __m128 & arVel) { SetVel(arVel, Linear); }
     void SetAngular3(const __m128 & arVel) { SetVel(arVel, Angular); }
     void SetAngularWFloat(float);
@@ -19,10 +19,10 @@ public:
     const __m128 & QAngular() const { return Angular; }
     void operator+=(const BSCurrent::Velocities & arSource);
 protected:
-    static void SetVel(const __m128 & arVel, __m128 & arDest);
-    static void SetWAsFloat(__m128 & arDest, float afFloat);
-    __m128 Linear;  // 0x0
-    __m128 Angular;  // 0x10
+    static void SetVel(const __m128 &arVel, __m128 &arDest);
+    static void SetWAsFloat(__m128 &arDest, float afFloat);
+    __m128 Linear;
+    __m128 Angular;
 };
 
 class Point {
@@ -32,14 +32,14 @@ public:
         READY = 0x800000,
         HASVEL = -16777216,
     };
-    Point(const __m128 & arPoint, const __m128 & arInitialLinear, const __m128 & arInitialAngular);
-    void Finalize(bool abApplied, const BSCurrent::Velocities & arVels);
+    Point(const __m128 &arPoint, const __m128 &arInitialLinear, const __m128 &arInitialAngular);
+    void Finalize(bool abApplied, const BSCurrent::Velocities &arVels);
     const __m128 & QFinalForce() const { return FinalLinear; }
     const __m128 & QFinalTorque() const { return FinalAngular; }
 protected:
-    __m128 Position;  // 0x0
-    __m128 FinalLinear;  // 0x10
-    __m128 FinalAngular;  // 0x20
+    __m128 Position;
+    __m128 FinalLinear;
+    __m128 FinalAngular;
 };
 
 class Action : public BSCurrent::Velocities {
@@ -64,62 +64,62 @@ public:
         PLANE_NORMAL = 1,
         PLANE_ELEMENTS = 1,
     };
-    Action(const BSCurrent::Velocities & arVelocities, const __m128 & arValue0, const __m128 & arValue1, BSCurrent::Action::TYPE aeType);
-    Action(const BSCurrent::Velocities & arVelocities, const __m128 & arSphere);
-    Action(const BSCurrent::Velocities & arVelocities);
+    Action(const BSCurrent::Velocities &arVelocities, const __m128 &arValue0, const __m128 &arValue1, BSCurrent::Action::TYPE aeType);
+    Action(const BSCurrent::Velocities &arVelocities, const __m128 &arSphere);
+    Action(const BSCurrent::Velocities &arVelocities);
     static unsigned int QSize(BSCurrent::Action::TYPE aeType);
     unsigned int GetSize() const;
     void SetUseNormal(bool);
     void SetFalloff(float);
     BSCurrent::Action::TYPE GetType() const;
-    const BSCurrent::Action * GetNext() const;
-    bool TestAndApply(const BSCurrent::Point & arPoint, BSCurrent::Velocities & arAccum) const;
+    const BSCurrent::Action *GetNext() const;
+    bool TestAndApply(const BSCurrent::Point &arPoint, BSCurrent::Velocities &arAccum) const;
     void Clear();
-    const __m128 & Get(unsigned int auiIndex) const;
+    const __m128 &Get(unsigned int auiIndex) const;
 private:
-    void Set(unsigned int auiIndex, const __m128 & arValue);
+    void Set(unsigned int auiIndex, const __m128 &arValue);
     void SetType(BSCurrent::Action::TYPE aeType);
-    void ApplySimple(BSCurrent::Velocities & arDest) const;
-    void Apply(BSCurrent::Velocities & arDest, const __m128 & arRes) const;
-    bool SphereVsPoint(const BSCurrent::Point & arPoint, __m128 & arResult) const;
-    bool CapsuleVsPoint(const BSCurrent::Point & arPoint, __m128 & arResult) const;
-    bool PlaneVsPoint(const BSCurrent::Point & arPoint, __m128 & arResult) const;
+    void ApplySimple(BSCurrent::Velocities &arDest) const;
+    void Apply(BSCurrent::Velocities &arDest, const __m128 &arRes) const;
+    bool SphereVsPoint(const BSCurrent::Point &arPoint, __m128 &arResult) const;
+    bool CapsuleVsPoint(const BSCurrent::Point &arPoint, __m128 &arResult) const;
+    bool PlaneVsPoint(const BSCurrent::Point &arPoint, __m128 &arResult) const;
     static unsigned int Size[4];
-    __m128 ParamA[1];  // 0x20
+    __m128 ParamA[1];
 };
 
 class ActionArray {
     ActionArray();
 public:
-    ActionArray(__m128 * apBuffer, unsigned int auiSize);
-    ActionArray(__m128 * apBuffer, unsigned int auiEffectiveSize, unsigned int auiSize);
+    ActionArray(__m128 *apBuffer, unsigned int auiSize);
+    ActionArray(__m128 *apBuffer, unsigned int auiEffectiveSize, unsigned int auiSize);
     ActionArray(unsigned int auiSize);
     ~ActionArray();
     void Clear();
-    BSCurrent::Action * QFirst() const;
-    const BSCurrent::Action * GetNext(const BSCurrent::Action * apAction) const;
-    BSCurrent::Action * GetAt(unsigned int auiSize) const;
+    BSCurrent::Action *QFirst() const;
+    const BSCurrent::Action *GetNext(const BSCurrent::Action *apAction) const;
+    BSCurrent::Action *GetAt(unsigned int auiSize) const;
     unsigned int QCount() const { return uiCount; }
-    const __m128 * QBase() const;
+    const __m128 *QBase() const;
     unsigned int QEffectiveSize() const { return uiEffectiveSize; }
 private:
-    BSCurrent::Action * Add(unsigned int auiSize);
+    BSCurrent::Action *Add(unsigned int auiSize);
 public:
-    BSCurrent::Action * Add(const __m128 & arLinear, const __m128 & arAngular, const __m128 & arValue0, const __m128 & arValue1, BSCurrent::Action::TYPE aeType);
-    BSCurrent::Action * Add(const __m128 & arLinear, const __m128 & arAngular, const __m128 & arSphere);
-    BSCurrent::Action * Add(const __m128 & arLinear, const __m128 & arAngular);
-    unsigned int GetIndex(BSCurrent::Action * apAction) const;
-    BSCurrent::Action * GetFirstActionOfType(BSCurrent::Action::TYPE aeType, BSCurrent::Action * apStartAt) const;
-    void Remove(BSCurrent::Action * apAction);
-    bool Do(BSCurrent::Point & arPoint) const;
+    BSCurrent::Action *Add(const __m128 &arLinear, const __m128 &arAngular, const __m128 &arValue0, const __m128 &arValue1, BSCurrent::Action::TYPE aeType);
+    BSCurrent::Action *Add(const __m128 &arLinear, const __m128 &arAngular, const __m128 &arSphere);
+    BSCurrent::Action *Add(const __m128 &arLinear, const __m128 &arAngular);
+    unsigned int GetIndex(BSCurrent::Action *apAction) const;
+    BSCurrent::Action *GetFirstActionOfType(BSCurrent::Action::TYPE aeType, BSCurrent::Action *apStartAt) const;
+    void Remove(BSCurrent::Action *apAction);
+    bool Do(BSCurrent::Point &arPoint) const;
     static void SetDeltaTime(float);
 private:
     bool OnlyGlobalAction() const;
     void CalcCount();
-    __m128 * pBuffer;  // 0x0
-    unsigned int uiBufferSize;  // 0x8
-    unsigned int uiEffectiveSize;  // 0xc
-    unsigned int uiCount;  // 0x10
+    __m128 *pBuffer;
+    unsigned int uiBufferSize;
+    unsigned int uiEffectiveSize;
+    unsigned int uiCount;
 };
 
 }  // namespace BSCurrent

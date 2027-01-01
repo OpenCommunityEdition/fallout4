@@ -417,7 +417,7 @@ public:
 
     ~UnboxArgV0() {
         if (!Vm.IsException())
-            Impl::ConvertUnsafe<R, Value> tmp(Result, r);
+            ConvertUnsafe(Result, r);
     }
 
     VM &GetVM() const { return Vm; }

@@ -1,31 +1,31 @@
 #pragma once
 #include <float.h>
 #include "game/ai/aitimer.h"
+#include "game/ai/combat/combataimcontroller.h"
 #include "game/ai/combat/combatbehaviorcontext.h"
 #include "game/ai/combat/combatbehaviorflowcontrol.h"
+#include "game/ai/combat/combatcoverutilities.h"
+#include "game/ai/combat/combatpath.h"
+#include "game/ai/combat/combattacticalutilities.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/actordefshared.h"
 
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
 class CombatActorHitEvent;
-class CombatAimController;
 class CombatBehaviorAttackFromCover;
 class CombatBehaviorContextCover;
 class CombatBehaviorFindCover;
 class CombatBehaviorWaitBehindCover;
-class CombatCoverLocation;
 class CombatCoverSearch;
 class CombatCoverSearchResult;
 class CombatDebugText;
-class CombatPath;
-class CombatSuppressiveFireBehavior;
 class CombatSuppressiveFireRequest;
 class NiPoint3;
 
 class CombatBehaviorContextCover : public CombatBehaviorContext<CombatBehaviorContextCover> {
 public:
-    CombatBehaviorContextCover();
+    CombatBehaviorContextCover() : ucAttackFromCoverFailedCount(0), bAttackLocationThreatened(false), bAttackLocationInvalid(false) {}
     void Enter();
     void Update();
     void Exit();

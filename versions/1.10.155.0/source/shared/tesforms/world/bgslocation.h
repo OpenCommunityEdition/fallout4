@@ -236,7 +236,7 @@ public:
             SpecialRefData tempdata;
             ForEachNewSpecialRef([&](const BSTTuple<BGSLocationRefType *, unsigned int> &arNewData) -> BSContainer::ForEachResult {
                 tempdata.pType = arNewData.First;
-                tempdata.RefData.uiRefID = arNewData.Second;
+                tempdata.RefData.iRefID = arNewData.Second;
                 eres = aVisitor(tempdata);
                 return eres;
             });
@@ -254,7 +254,7 @@ public:
             SpecialRefData tempdata;
             ForEachNewSpecialRef([&](const BSTTuple<BGSLocationRefType *, unsigned int> &arNewData) -> BSContainer::ForEachResult {
                 tempdata.pType = arNewData.First;
-                tempdata.RefData.uiRefID = arNewData.Second;
+                tempdata.RefData.iRefID = arNewData.Second;
                 eres = aVisitor(tempdata);
                 return eres;
             });

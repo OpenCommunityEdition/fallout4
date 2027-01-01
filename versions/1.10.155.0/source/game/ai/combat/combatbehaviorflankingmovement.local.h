@@ -80,7 +80,7 @@ class CombatPathingGoalPolicyFlank : public CombatPathingGoalPolicyFindTargetLoc
 public:
     typedef CombatPathingGoalPolicyFlank RepathPolicy;
     CombatPathingGoalPolicyFlank(CombatFlankingSearchData * apSearchData, CombatTargetLocationSearch * apTargetLocationSearch);
-    CombatPathingGoalPolicyFlank();
+    CombatPathingGoalPolicyFlank() {}
     CombatPathingGoalPolicy::RESULT IsGoal(const CombatNavmeshSearchNode & arNode);
     bool GetGoalLocation(NiPoint3 & arGoalLocation);
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
@@ -94,7 +94,7 @@ class CombatPathingSearchPolicyFlank : public CombatPathingSearchPolicyStandard 
 public:
     typedef BSTTuple<unsigned char, bool> NodeData;
     CombatPathingSearchPolicyFlank(CombatFlankingSearchData * apSearchData, CombatTargetLocationSearch * apTargetLocationSearch);
-    CombatPathingSearchPolicyFlank();
+    CombatPathingSearchPolicyFlank() {}
     unsigned int GetNodeKey(const CombatNavmeshSearchNode & arNode);
     bool GetNodeConnections(const AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> * apNode, BSScrapArray<BSTTuple<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> > & arConnectionArray);
     float CalculateCost(const CombatNavmeshSearchNode & arStartLocation, const CombatNavmeshSearchNode & arEndLocation, const BSFastNavmeshEdgeHandle & arConnection, float afDistance);
@@ -115,7 +115,7 @@ class CombatPathingGoalPolicyFlankDistant : public CombatPathingGoalPolicy {
 public:
     typedef CombatPathingGoalPolicyFlankDistant RepathPolicy;
     CombatPathingGoalPolicyFlankDistant(float afFlankDistance);
-    CombatPathingGoalPolicyFlankDistant();
+    CombatPathingGoalPolicyFlankDistant() {}
     bool IsGoal(const CombatNavmeshSearchNode & arNode);
     bool GetGoalLocation(NiPoint3 &);
     void Setup(CombatNavmeshSearch * apSearch);
@@ -132,7 +132,7 @@ class CombatPathingGoalPolicyDistract : public CombatPathingGoalPolicyLocation {
 public:
     typedef CombatPathingGoalPolicyDistract RepathPolicy;
     CombatPathingGoalPolicyDistract(CombatFlankingSearchData * apSearchData);
-    CombatPathingGoalPolicyDistract();
+    CombatPathingGoalPolicyDistract() {}
     void Setup(CombatNavmeshSearch * apSearch);
     CombatPathingGoalPolicy::RESULT IsGoal(const CombatNavmeshSearchNode & arNode);
     bool GetGoalLocation(NiPoint3 & arGoalLocation) const;
@@ -146,7 +146,7 @@ protected:
 class CombatPathingSearchPolicyDistract : public CombatPathingSearchPolicyFlank {
 public:
     CombatPathingSearchPolicyDistract(CombatFlankingSearchData * apSearchData);
-    CombatPathingSearchPolicyDistract();
+    CombatPathingSearchPolicyDistract() {}
     bool GetNodeConnections(const AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> * apNode, BSScrapArray<BSTTuple<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> > & arConnectionArray);
     void Setup(CombatNavmeshSearch * apSearch);
     static unsigned int GetClassType();

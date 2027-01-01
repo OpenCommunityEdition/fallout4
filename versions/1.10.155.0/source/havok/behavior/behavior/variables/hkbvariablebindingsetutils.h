@@ -1,5 +1,4 @@
 #pragma once
-#include "havok/behavior/behavior/variables/hkbvariablebindingsetutils.inl"
 #include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/source/behavior/behavior/variables/hkbvariablebindingset.h"
@@ -70,3 +69,4 @@ private:
     static bool checkIsFinite<float>(float value) { return hkMath::isFinite(value); }
 };
 
+#include "havok/behavior/behavior/variables/hkbvariablebindingsetutils.inl"

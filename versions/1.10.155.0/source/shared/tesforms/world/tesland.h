@@ -1,4 +1,5 @@
 #pragma once
+#include "bsmain/xinisetting.h"
 #include <directxpackedvector.h>
 #include <windows.h>
 #include "bscore/bstarray.h"

@@ -150,7 +150,8 @@ Dummy *hkMultiMap<KEY, VAL, OPS, Allocator>::findKey(KEY key) const {
 template <class KEY, class VAL, class OPS, class Allocator>
 Dummy *hkMultiMap<KEY, VAL, OPS, Allocator>::findKeyWithValue(KEY key, VAL val) const {
     for (unsigned int i = OPS::hash(key, m_hashMod); OPS::isValid(m_elem[i].key); i = (i + 1) & m_hashMod) {
-        if (OPS::equal(m_elem[i].key, key) && m_elem[i].val == val) {
+        const Pair &p = m_elem[i];
+        if (OPS::equal(p.key, key) && p.val == val) {
             return reinterpret_cast<Dummy *>(static_cast<unsigned __int64>(i));
         }
     }
@@ -159,7 +160,7 @@ Dummy *hkMultiMap<KEY, VAL, OPS, Allocator>::findKeyWithValue(KEY key, VAL val) 
 
 template <class KEY, class VAL, class OPS, class Allocator>
 Dummy *hkMultiMap<KEY, VAL, OPS, Allocator>::findOrInsertKey(KEY key, VAL val) {
-    if (2 * (getSize() + 1) > m_hashMod) {
+    if (2 * (m_numElems + 1) > m_hashMod) {
         resizeTable(2 * m_hashMod + 2);
     }
     for (unsigned int i = OPS::hash(key, m_hashMod);; i = (i + 1) & m_hashMod) {
@@ -216,8 +217,8 @@ void hkMultiMap<KEY, VAL, OPS, Allocator>::remove(Dummy *it) {
         }
         m_elem[i].key = m_elem[j].key;
         m_elem[i].val = m_elem[j].val;
-        i = j;
         OPS::invalidate(m_elem[j].key);
+        i = j;
     }
 }
 

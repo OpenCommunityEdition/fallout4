@@ -30,7 +30,8 @@ __forceinline float hkSimdFloat32::getReal() const {
 }
 
 __forceinline void hkSimdFloat32::setFromFloat(const float &x) {
-    m_real = _mm_load_ps1(&x);
+    const __m128 fx = _mm_load_ss(&x);
+    m_real = _mm_shuffle_ps(fx, fx, 0);
 }
 
 __forceinline void hkSimdFloat32::setFromFloat(const double &x) {

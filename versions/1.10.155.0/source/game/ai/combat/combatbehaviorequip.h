@@ -12,7 +12,7 @@ protected:
     CombatBehaviorEquipContext(CombatBehaviorEquipContext & auiSlot);
 public:
     CombatBehaviorEquipContext(unsigned int auiSlot);
-    CombatBehaviorEquipContext();
+    CombatBehaviorEquipContext() {}
     bool CheckEquipmentChanged();
     bool CanEquipItem() const;
     bool EquipItem();

@@ -6,6 +6,7 @@
 #include "bscore/bstsingleton.h"
 #include "bscore/bststatichashmap.h"
 #include "bsresource/bsresourceconstants.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourcelocation.h"
 #include "bsresource/bsresourcestream.h"
 #include "bssystem/bstsmartpointer.h"
@@ -32,9 +33,9 @@ public:
     BSResource::ErrorCode operator()(BSResource::Location *, const char *);
 private:
     TCreateStreamFunctor<T> & operator=(const TCreateStreamFunctor<T> &);
-    T & rspResult;
-    BSResource::Location *& rpLocation;
-    BSResource::LocationTraverser * pTraverser;
+    T &rspResult;
+    BSResource::Location *&rpLocation;
+    BSResource::LocationTraverser *pTraverser;
     const bool bWriteable;
 };
 
@@ -58,8 +59,8 @@ public:
     BSResource::ErrorCode operator()(BSResource::Location *, const char *);
 private:
     GetInfoFunctor & operator=(const GetInfoFunctor &);
-    BSResource::Info & rResult;  // 0x0
-    BSResource::LocationTraverser * pTraverser;  // 0x8
+    BSResource::Info &rResult;
+    BSResource::LocationTraverser *pTraverser;
 };
 
 struct GetInfoLocationFunctor {
@@ -72,8 +73,8 @@ public:
     BSResource::ErrorCode operator()(BSResource::Location *, const char *);
 private:
     GetInfoLocationFunctor & operator=(const GetInfoLocationFunctor &);
-    BSResource::Info & rResult;  // 0x0
-    BSResource::Location *& rpLocation;  // 0x8
+    BSResource::Info &rResult;
+    BSResource::Location *&rpLocation;
 };
 
 class RegisterFoundStreamTraverser : public BSResource::LocationTraverser {
@@ -83,7 +84,7 @@ public:
 private:
     RegisterFoundStreamTraverser & operator=(const RegisterFoundStreamTraverser &);
     virtual void ProcessName(const char *, BSResource::Location &);
-    const BSResource::ID & rID;  // 0x8
+    const BSResource::ID &rID;
 };
 
 struct TraversePrefixFunctor {
@@ -95,7 +96,7 @@ public:
     BSResource::ErrorCode operator()(BSResource::Location *, const char *);
 private:
     TraversePrefixFunctor & operator=(const TraversePrefixFunctor &);
-    BSResource::LocationTraverser & rTraverser;  // 0x0
+    BSResource::LocationTraverser &rTraverser;
 };
 
 class GlobalLocations : public BSResource::Location, public BSTSingletonSDM<GlobalLocations, BSTSingletonSDMOpStaticBuffer> {
@@ -105,9 +106,9 @@ public:
         Entry(const GlobalLocations::Entry &);
     public:
         Entry();
-        GlobalLocations::Entry * pNext;  // 0x0
-        BSResource::Location * pLocation;  // 0x8
-        unsigned int uiPriority;  // 0x10
+        GlobalLocations::Entry *pNext;
+        BSResource::Location *pLocation;
+        unsigned int uiPriority;
     };
 private:
     void ClearList(GlobalLocations::Entry *&);
@@ -131,10 +132,10 @@ public:
     void Unregister(BSResource::Location *);
 private:
     GlobalLocations & operator=(const GlobalLocations &);
-    BSSpinLock Lock;  // 0x14
-    GlobalLocations::Entry * pHead;  // 0x20
-    GlobalLocations::Entry * pPendingMount;  // 0x28
-    GlobalLocations::Entry * pFree;  // 0x30
+    BSSpinLock Lock;
+    GlobalLocations::Entry *pHead;
+    GlobalLocations::Entry *pPendingMount;
+    GlobalLocations::Entry *pFree;
 };
 
 struct LocationTree : public BSResource::Location {
@@ -152,8 +153,8 @@ private:
     virtual BSResource::ErrorCode DoGetInfo(const char *, BSResource::Info &, BSResource::Location *&);
     virtual BSResource::ErrorCode DoGetInfo(const char *, BSResource::Info &, BSResource::LocationTraverser *);
     virtual BSResource::ErrorCode DoTraversePrefix(const char *, BSResource::LocationTraverser &);
-    BSResource::Location * pLhs;  // 0x10
-    BSResource::Location * pRhs;  // 0x18
+    BSResource::Location *pLhs;
+    BSResource::Location *pRhs;
 };
 
 class GlobalPaths : public BSResource::Location, public BSTSingletonSDM<GlobalPaths, BSTSingletonSDMOpStaticBuffer> {
@@ -173,8 +174,8 @@ private:
     virtual BSResource::ErrorCode DoGetInfo(const char *, BSResource::Info &, BSResource::LocationTraverser *);
     virtual BSResource::ErrorCode DoDelete(const char *);
     virtual BSResource::ErrorCode DoTraversePrefix(const char *, BSResource::LocationTraverser &);
-    BSTArray<BSFixedString, BSTArrayHeapAllocator> NamesA;  // 0x18
-    BSResource::Location * pRootLocation;  // 0x30
+    BSTArray<BSFixedString, BSTArrayHeapAllocator> NamesA;
+    BSResource::Location *pRootLocation;
 };
 
 class DevNull : public BSResource::Location, public BSTSingletonSDM<DevNull, BSTSingletonSDMOpStaticBuffer> {
@@ -207,8 +208,8 @@ private:
     virtual BSResource::ErrorCode DoCreateStream(const char *, BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> &, BSResource::Location *&, bool, BSResource::LocationTraverser *);
     virtual BSResource::ErrorCode DoTraversePrefix(const char *, BSResource::LocationTraverser &);
     const DevNull & operator=(const DevNull &);
-    BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> spNullReader;  // 0x18
-    BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> spNullWriter;  // 0x20
+    BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> spNullReader;
+    BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> spNullWriter;
 };
 
 class ExtensionToDB : public BSTSingletonSDM<ExtensionToDB, BSTSingletonSDMOpStaticBuffer> {
@@ -221,15 +222,15 @@ public:
     bool Unregister(unsigned int, BSResource::IEntryDB *&);
 private:
     ExtensionToDB & operator=(const ExtensionToDB &);
-    BSReadWriteLock Lock;  // 0x4
-    BSTStaticHashMap<unsigned int, BSResource::IEntryDB *, 128, BSResource::Hash::HPol> Map;  // 0x10
+    BSReadWriteLock Lock;
+    BSTStaticHashMap<unsigned int, BSResource::IEntryDB *, 128, BSResource::Hash::HPol> Map;
 };
 
 class EventSources : public BSTSingletonSDM<EventSources, BSTSingletonSDMOpStaticBuffer> {
 public:
     virtual ~EventSources();
     EventSources();
-    BSTEventSource<BSResource::NameFoundEvent> NameFoundEventSource;  // 0x10
+    BSTEventSource<BSResource::NameFoundEvent> NameFoundEventSource;
 };
 
 }  // namespace

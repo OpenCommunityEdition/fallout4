@@ -7,6 +7,7 @@
 #include "havok/geometry/internal/datastructures/simdtree/hkcdsimdtree.h"
 #include "havok/geometry/internal/datastructures/statictree/hkcdstatictree.h"
 #include "havok/geometry/internal/types/hkcdray.h"
+#include "havok/physics/physics/collide/query/collector/hknpcollisionquerycollector.h"
 #include "havok/physics/physics/collide/shape/composite/mesh/extern/hknpexternmeshshape.h"
 #include "havok/physics/physics/collide/shape/hknpshapesignals.h"
 

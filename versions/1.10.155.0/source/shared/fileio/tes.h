@@ -1,4 +1,5 @@
 #pragma once
+#include "bsmain/xinisetting.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "bscore/bsttuple.h"
 #include "bscore/bsassert.h"

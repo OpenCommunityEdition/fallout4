@@ -17,6 +17,7 @@
 #include "game/ai/detection/actorknowledge.h"
 #include "game/ai/actorpackage.h"
 #include "game/ai/aitimer.h"
+#include "bsanimation/animationstancedata.h"
 #include "game/ai/cachedvalues.h"
 #include "game/ai/procedure.h"
 #include "game/gameenums.h"

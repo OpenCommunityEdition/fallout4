@@ -14,7 +14,7 @@ public:
 class CombatPathingGoalPolicyFlee : public CombatPathingGoalPolicyRetreat {
 public:
     CombatPathingGoalPolicyFlee(const NiPoint3 & arLocation, float afMinDistance);
-    CombatPathingGoalPolicyFlee();
+    CombatPathingGoalPolicyFlee() {}
     bool IsGoal(const CombatNavmeshSearchNode & arNode);
     static unsigned int GetClassType();
 };

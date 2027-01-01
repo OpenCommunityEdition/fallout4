@@ -166,3 +166,44 @@ __forceinline void hkMatrix3f::setMul(const hkQuaternionf &qa, const hkMatrix3f 
     m_col1._setRotatedDir(qa, b.m_col1);
     m_col2._setRotatedDir(qa, b.m_col2);
 }
+
+// The largest of the trace and the three elements of the diagonal gives the component that is divided by.
+__forceinline void hkQuaternion_setFromRotationFpu(const hkRotationf &r, hkVector4f &vec) {
+    const float trace = r(0, 0) + r(1, 1) + r(2, 2);
+    hkVector4f qa;
+    if (trace > 0.0f) {
+        const float s = hkMath::sqrt(trace + 1.0f);
+        const float t = 0.5f / s;
+        qa(0) = (r(2, 1) - r(1, 2)) * t;
+        qa(1) = (r(0, 2) - r(2, 0)) * t;
+        qa(2) = (r(1, 0) - r(0, 1)) * t;
+        qa(3) = 0.5f * s;
+    } else {
+        const int next[] = {1, 2, 0};
+        int i = 0;
+        if (r(1, 1) > r(0, 0)) {
+            i = 1;
+        }
+        if (r(2, 2) > r(i, i)) {
+            i = 2;
+        }
+        const int j = next[i];
+        const int k = next[j];
+        const float s = hkMath::sqrt(r(i, i) - (r(j, j) + r(k, k)) + 1.0f);
+        const float t = 0.5f / s;
+        qa(i) = 0.5f * s;
+        qa(3) = (r(k, j) - r(j, k)) * t;
+        qa(j) = (r(j, i) + r(i, j)) * t;
+        qa(k) = (r(k, i) + r(i, k)) * t;
+    }
+    vec = qa;
+}
+
+__forceinline void hkQuaternionf::_set(const hkRotationf &r) {
+    hkQuaternion_setFromRotationFpu(r, m_vec);
+}
+
+__forceinline void hkQuaternionf::setAndNormalize(const hkRotationf &r) {
+    _set(r);
+    normalize();
+}

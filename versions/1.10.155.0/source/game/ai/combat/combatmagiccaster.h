@@ -3,6 +3,7 @@
 #include "bscore/bsthashmap.h"
 #include "bscore/bstsingleton.h"
 #include "bsmain/bspointerhandle.h"
+#include "game/ai/actor.h"
 #include "game/ai/aitimer.h"
 #include "game/ai/combat/combatcontroller.h"
 #include "game/ai/combat/combatinventoryitem.h"

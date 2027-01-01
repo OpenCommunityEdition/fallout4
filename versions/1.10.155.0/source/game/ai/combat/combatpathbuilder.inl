@@ -182,7 +182,7 @@ CombatNavmeshSearch::STATE CombatNavmeshSearchT<T, U>::Search() {
                 if (T::GetGoalLocation(goalLocation)) {
                     if (NodeArray.QSize() == 1)
                         NodeArray.Add(NodeArray[0]);
-                    if (spRequest->CheckGoalLocation(goalLocation, QBuilder().GetGoalRadius()))
+                    if (spRequest->CheckGoalLocation(goalLocation, CombatNavmeshSearch::QBuilder().GetGoalRadius()))
                         NodeArray[NodeArray.QSize() - 1].Location = goalLocation;
                     else
                         eresult = FAILED;

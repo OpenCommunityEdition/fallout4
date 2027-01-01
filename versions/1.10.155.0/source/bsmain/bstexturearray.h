@@ -11,10 +11,10 @@ namespace BSTextureArray { class StaticTextureIndexed; class Texture; struct Inf
 namespace BSTextureArray {
 
 struct Info {
-    unsigned int uiWidth;  // 0x0
-    unsigned int uiHeight;  // 0x4
-    unsigned int uiFormat;  // 0x8
-    unsigned int uiUserKey;  // 0xc
+    unsigned int uiWidth;
+    unsigned int uiHeight;
+    unsigned int uiFormat;
+    unsigned int uiUserKey;
 };
 
 class Texture : public NiTexture {
@@ -29,58 +29,58 @@ public:
     virtual void GetPhysicalIndexes(void *, unsigned int, const unsigned int *, unsigned int) = 0;
     virtual void UpdateMapping() = 0;
     virtual ~Texture();
-    virtual BSTextureArray::Texture * IsBSTextureArray();
+    virtual BSTextureArray::Texture *IsBSTextureArray();
     void SetLODLevel(unsigned int auiIndex, unsigned int auiLODLevel);
     void PreRender();
-    BSGraphics::StructuredBuffer * QLODLevelBuffer() const;
-    unsigned int AddDataFromTexture(const char * apName, BSGraphics::Texture * apRendererTexture);
-    unsigned int AddDataFromTexture(const char * apName);
-    unsigned int GetVirtualTextureIndex(const char * apName);
+    BSGraphics::StructuredBuffer *QLODLevelBuffer() const;
+    unsigned int AddDataFromTexture(const char *apName, BSGraphics::Texture *apRendererTexture);
+    unsigned int AddDataFromTexture(const char *apName);
+    unsigned int GetVirtualTextureIndex(const char *apName);
 protected:
-    Texture(const BSTextureArray::Info & arInfo);
-    float * pfLODLevel;  // 0x48
-    BSGraphics::StructuredBuffer * pLODLevelsBuffer;  // 0x50
-    bool bDirty;  // 0x58
+    Texture(const BSTextureArray::Info &arInfo);
+    float *pfLODLevel;
+    BSGraphics::StructuredBuffer *pLODLevelsBuffer;
+    bool bDirty;
 };
 
 class StaticTexture : public NiTexture {
 public:
     struct LoadDesc {
-        BSResource::ID ID;  // 0x0
-        unsigned int uiIndex;  // 0xc
-        unsigned int uiPriority;  // 0x10
-        bool bSuccess;  // 0x14
+        BSResource::ID ID;
+        unsigned int uiIndex;
+        unsigned int uiPriority;
+        bool bSuccess;
     };
-    virtual unsigned int StartLoadSlices(BSTextureArray::StaticTexture::LoadDesc * apToLoadA, unsigned int auiLoadCount);
+    virtual unsigned int StartLoadSlices(BSTextureArray::StaticTexture::LoadDesc *apToLoadA, unsigned int auiLoadCount);
     StaticTexture(unsigned int auiSliceCount, unsigned int auiMipCount, bool abSRGB);
     virtual ~StaticTexture();
-    unsigned int LoadSlices(BSTextureArray::StaticTexture::LoadDesc * apToLoadA, unsigned int auiLoadCount);
+    unsigned int LoadSlices(BSTextureArray::StaticTexture::LoadDesc *apToLoadA, unsigned int auiLoadCount);
     bool PollLoadSlices() const;
     void WaitLoadSlices() const;
     unsigned int GetSliceCount() const { return uiSliceCount; }
 protected:
-    bool LoadSliceFromDesc(BSTextureArray::StaticTexture::LoadDesc & arToLoad);
+    bool LoadSliceFromDesc(BSTextureArray::StaticTexture::LoadDesc &arToLoad);
 public:
     static const unsigned int uiMipCountAll;
 protected:
-    unsigned int uiSliceCount;  // 0x48
-    unsigned int uiMipCount;  // 0x4c
-    unsigned int uiLoadCount;  // 0x50
-    volatile unsigned int uiStreamLoadedCount;  // 0x54
-    unsigned int uiLooseLoadedCount;  // 0x58
-    unsigned int uiFailureCount;  // 0x5c
+    unsigned int uiSliceCount;
+    unsigned int uiMipCount;
+    unsigned int uiLoadCount;
+    volatile unsigned int uiStreamLoadedCount;
+    unsigned int uiLooseLoadedCount;
+    unsigned int uiFailureCount;
 };
 
 class StaticTextureIndexed : public BSTextureArray::StaticTexture {
 public:
     StaticTextureIndexed(unsigned int auiSliceCount, unsigned int auiMipCount, bool abSRGB);
     virtual ~StaticTextureIndexed();
-    virtual unsigned int StartLoadSlices(BSTextureArray::StaticTexture::LoadDesc * apToLoadA, unsigned int auiLoadCount);
-    void CopyFrom(BSTextureArray::StaticTextureIndexed * apToCopyFrom, bool shareMemory);
-    const BSResource::ID & GetSliceID(unsigned int aSlice) const;
-    unsigned int FindSlice(const BSResource::ID & arID) const;
+    virtual unsigned int StartLoadSlices(BSTextureArray::StaticTexture::LoadDesc *apToLoadA, unsigned int auiLoadCount);
+    void CopyFrom(BSTextureArray::StaticTextureIndexed *apToCopyFrom, bool shareMemory);
+    const BSResource::ID &GetSliceID(unsigned int aSlice) const;
+    unsigned int FindSlice(const BSResource::ID &arID) const;
 private:
-    BSTArray<BSResource::ID, BSTArrayHeapAllocator> ContainedIDs;  // 0x60
+    BSTArray<BSResource::ID, BSTArrayHeapAllocator> ContainedIDs;
 };
 
 }  // namespace BSTextureArray

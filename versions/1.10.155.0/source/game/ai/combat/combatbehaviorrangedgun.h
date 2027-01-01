@@ -1,8 +1,11 @@
 #pragma once
+#include <limits.h>
 #include "game/ai/actordef.h"
 #include "game/ai/aitimer.h"
+#include "game/ai/combat/combataimcontroller.h"
 #include "game/ai/combat/combatbehaviorcontext.h"
 #include "game/ai/combat/combatbehaviorflowcontrol.h"
+#include "game/ai/combat/combatpath.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/tesforms/character/bgsequipindex.h"
@@ -16,8 +19,6 @@ class CombatBehaviorContextGun;
 class CombatBehaviorGunReload;
 class CombatDebugText;
 class CombatInventoryItem;
-class CombatPath;
-class CombatProjectileAimController;
 
 class CombatBehaviorContextGun : public CombatBehaviorContext<CombatBehaviorContextGun> {
 public:
@@ -30,7 +31,7 @@ protected:
     CombatBehaviorContextGun(CombatBehaviorContextGun & apEquippedItem);
 public:
     CombatBehaviorContextGun(const CombatInventoryItem * apEquippedItem);
-    CombatBehaviorContextGun();
+    CombatBehaviorContextGun() : pCurrentAimController(0), Weapon(0, 0), EquipIndex(UINT_MAX) {}
     void Update();
     void Exit();
     CombatBehaviorContextGun::ATTACK_TYPE GetAttackType() const;
@@ -131,7 +132,7 @@ public:
 
 class CombatBehaviorGunReloadBehindCover : public CombatBehaviorGunReload {
 public:
-    CombatBehaviorGunReloadBehindCover();
+    CombatBehaviorGunReloadBehindCover() {}
     void Enter();
     void Update();
     void Exit();

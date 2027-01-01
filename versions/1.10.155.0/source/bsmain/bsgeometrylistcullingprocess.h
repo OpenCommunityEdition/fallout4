@@ -13,31 +13,31 @@ class NiVisibleArray;
 
 class BSGeometryListCullingProcess : public BSCullingProcess {
 public:
-    virtual const NiRTTI * GetRTTI() const;
-    BSGeometryListCullingProcess(NiVisibleArray * apVisibleSet);
+    virtual const NiRTTI *GetRTTI() const;
+    BSGeometryListCullingProcess(NiVisibleArray *apVisibleSet);
     virtual ~BSGeometryListCullingProcess();
-    virtual void AppendVirtual(BSGeometry & arVisible);
-    virtual void AppendNonAccum(NiAVObject & arVisible);
+    virtual void AppendVirtual(BSGeometry &arVisible);
+    virtual void AppendNonAccum(NiAVObject &arVisible);
     void ClearCollectedGeometry();
-    void RegisterCollectedGeometry(NiAccumulator * apAccumulator) const;
-    void CullCollectedGeometry(BSCullingProcess * apCuller) const;
+    void RegisterCollectedGeometry(NiAccumulator *apAccumulator) const;
+    void CullCollectedGeometry(BSCullingProcess *apCuller) const;
     void ResetCollectedGeometryArray();
     unsigned int QObjectCount() const;
     unsigned int QObjectArraySize() const;
-    void StartGroupingAlphas(const NiBound & aBound, bool abZPrePass);
+    void StartGroupingAlphas(const NiBound &aBound, bool abZPrePass);
     void StopGroupingAlphas();
 protected:
     const BSGeometryListCullingProcess & operator=(const BSGeometryListCullingProcess &);
 public:
     static const NiRTTI ms_RTTI;
 protected:
-    BSTArray<NiAVObject *, BSTArrayHeapAllocator> pObjectA;  // 0x1a0
-    BSTArray<unsigned int, BSTArrayHeapAllocator> AlphaGroupStartIndexA;  // 0x1b8
-    BSTArray<unsigned int, BSTArrayHeapAllocator> AlphaGroupStopIndexA;  // 0x1d0
-    BSTArray<const NiBound *, BSTArrayHeapAllocator> AlphaGroupBoundA;  // 0x1e8
-    BSTArray<bool, BSTArrayHeapAllocator> AlphaGroupZPrePassA;  // 0x200
-    const NiBound * pAlphaGroupBound;  // 0x218
-    int uiAlphaGroupIndex;  // 0x220
-    bool bAlphaGroupZPrePass;  // 0x224
-    bool bGroupingAlphas;  // 0x225
+    BSTArray<NiAVObject *, BSTArrayHeapAllocator> pObjectA;
+    BSTArray<unsigned int, BSTArrayHeapAllocator> AlphaGroupStartIndexA;
+    BSTArray<unsigned int, BSTArrayHeapAllocator> AlphaGroupStopIndexA;
+    BSTArray<const NiBound *, BSTArrayHeapAllocator> AlphaGroupBoundA;
+    BSTArray<bool, BSTArrayHeapAllocator> AlphaGroupZPrePassA;
+    const NiBound *pAlphaGroupBound;
+    int uiAlphaGroupIndex;
+    bool bAlphaGroupZPrePass;
+    bool bGroupingAlphas;
 };

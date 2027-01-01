@@ -1,4 +1,5 @@
 #pragma once
+#include "bsmain/xinisetting.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"

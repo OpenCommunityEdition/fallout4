@@ -16,8 +16,8 @@ public:
     BSVisit::BSVisitControl operator()(NiAVObject *);
 private:
     FillBoneMapFunctor & operator=(const FillBoneMapFunctor &);
-    BSTHashMap<BSFixedString, NiAVObject *, BSTDefaultScatterTable> & rBoneMap;  // 0x0
-    bool bTest;  // 0x8
+    BSTHashMap<BSFixedString, NiAVObject *, BSTDefaultScatterTable> &rBoneMap;
+    bool bTest;
 };
 
 class BoneMapCompareFunc {
@@ -28,8 +28,8 @@ public:
     BSContainer::ForEachResult operator()(const BSFixedString &, NiAVObject *);
 private:
     BoneMapCompareFunc & operator=(const BoneMapCompareFunc &);
-    const BSTHashMap<BSFixedString, NiAVObject *, BSTDefaultScatterTable> & rmBoneNames;  // 0x0
-    bool bIsEqual;  // 0x8
+    const BSTHashMap<BSFixedString, NiAVObject *, BSTDefaultScatterTable> &rmBoneNames;
+    bool bIsEqual;
 };
 
 }  // namespace

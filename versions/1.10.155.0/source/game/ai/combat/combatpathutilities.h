@@ -9,6 +9,8 @@
 #include "bspathfinding/movementmessage.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/aitimer.h"
+#include "game/ai/actor.h"
+#include "game/ai/combat/combataimcontroller.h"
 #include "game/ai/combat/combatcontroller.h"
 #include "game/ai/combat/combatdefs.h"
 #include "game/ai/combat/combatobject.h"
@@ -86,6 +88,12 @@ public:
     template <class GoalPolicy, class SearchPolicy, class Destination>
     static CombatPath *CreateGenericPath(Actor *apActor, const GoalPolicy &arGoalPolicy, const SearchPolicy &arSearchPolicy,
                                          const Destination &arDestination, CombatFlagsT<__int64> aParameters);
+
+    template <class Request, class Destination>
+    static CombatPath *CreateCustomPath(Actor *apActor, const Request &arRequest, const Destination &arDestination,
+                                        CombatFlagsT<__int64> aParameters) {
+        return CreateCombatPath<Request, Destination>(apActor, arRequest, arDestination, aParameters);
+    }
 
     static BSPathingSolution *BuildStraightPath(const BSPathingLocation &apActor, const BSPathingLocation &arDestination);
     static BSPathingSolution *BuildStraightPath(Actor *apActor, const NiPoint3 &arDestination);

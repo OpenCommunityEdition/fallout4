@@ -1,4 +1,5 @@
 #pragma once
+#include "gamebryo/corelibs/nimain/bsflattenedbonetree.h"
 #include "bscore/bststatichashmap.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 

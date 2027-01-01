@@ -14,7 +14,7 @@ protected:
     CombatBehaviorContextUsePotion(CombatBehaviorContextUsePotion & apEquippedItem);
 public:
     CombatBehaviorContextUsePotion(CombatInventoryItem * apEquippedItem);
-    CombatBehaviorContextUsePotion();
+    CombatBehaviorContextUsePotion() {}
     bool UsePotion() const;
     bool CheckUsePotion() const;
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;

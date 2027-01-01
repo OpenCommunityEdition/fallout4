@@ -24,7 +24,9 @@ class WaitEventHandler;
 
 namespace GameScript {
 
-class WaitEventHandler : public BSTSingletonSDM<WaitEventHandler, BSTSingletonSDMOpStaticBuffer>, private BSTEventSink<TESWaitStartEvent>, private BSTEventSink<TESWaitStopEvent> {
+class WaitEventHandler : public BSTSingletonSDM<WaitEventHandler, BSTSingletonSDMOpStaticBuffer>,
+                         private BSTEventSink<TESWaitStartEvent>,
+                         private BSTEventSink<TESWaitStopEvent> {
     WaitEventHandler(const WaitEventHandler &);
 public:
     WaitEventHandler();

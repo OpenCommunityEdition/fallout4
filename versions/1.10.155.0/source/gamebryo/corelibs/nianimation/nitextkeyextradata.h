@@ -1,11 +1,11 @@
 #pragma once
+#include "gamebryo/corelibs/nianimation/nitextkey.h"
 #include "gamebryo/corelibs/nimain/niextradata.h"
 
 class NiCloningProcess;
 class NiObject;
 class NiRTTI;
 class NiStream;
-class NiTextKey;
 class NiTextKeyExtraData;
 
 class NiTextKeyExtraData : public NiExtraData {

@@ -1,8 +1,8 @@
 #pragma once
 #include "bscore/bstsmallarray.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 
 class QueuedFile;
-template <class T> class NiPointer;
 
 class QueuedChildren {
 public:
@@ -10,11 +10,11 @@ public:
     ~QueuedChildren();
     void Add(NiPointer<QueuedFile> pthing);
     unsigned int QSize() const;
-    QueuedFile * GetAt(unsigned int i) const;
+    QueuedFile *GetAt(unsigned int i) const;
     void AddFinishedChild();
     unsigned int GetChildCountFinished() const;
     bool GetAllChildrenFinished() const;
 private:
-    volatile unsigned int iNumChildrenFinished;  // 0x0
-    BSTSmallArray<NiPointer<QueuedFile>, 5> pChildrenA;  // 0x8
+    volatile unsigned int iNumChildrenFinished;
+    BSTSmallArray<NiPointer<QueuedFile>, 5> pChildrenA;
 };

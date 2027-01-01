@@ -46,7 +46,7 @@ public:
     unsigned int QWritable() const { return uiFlags & SF_WRITEABLE; }
 
     void OrUserFlags(unsigned int auiFlags) {
-        _InterlockedOr(reinterpret_cast<volatile long *>(&uiFlags), auiFlags & SF_USER_FLAGS_MASK);
+        _InterlockedOr(reinterpret_cast<volatile long *>(&uiFlags), auiFlags &SF_USER_FLAGS_MASK);
     }
     void AndUserFlags(unsigned int auiFlags) {
         _InterlockedAnd(reinterpret_cast<volatile long *>(&uiFlags), auiFlags | SF_NON_USER_FLAGS_MASK);

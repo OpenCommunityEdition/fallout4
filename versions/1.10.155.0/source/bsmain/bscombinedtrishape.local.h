@@ -4,8 +4,8 @@
 namespace BSCombinedTriShapeUtil {
 
 struct CombineObjectsMaterialHandle {
-    unsigned int uiRefCount;  // 0x0
-    BSCombinedTriShape::CombineObjectsMaterial * Data;  // 0x8
+    unsigned int uiRefCount;
+    BSCombinedTriShape::CombineObjectsMaterial *Data;
 };
 
 }  // namespace BSCombinedTriShapeUtil

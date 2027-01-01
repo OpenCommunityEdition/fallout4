@@ -139,7 +139,7 @@ public:
     virtual void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
     static ID GetID(const BGSObjectInstance &arItem) {
-        return (static_cast<ID>(arItem.QObject()->GetFormID()) << 32) ^ reinterpret_cast<ID>(arItem.QInstanceData());
+        return (static_cast<ID>(arItem.QObject()->GetFormID()) << 32) ^ reinterpret_cast<ID>(arItem.QInstanceDataPtr().GetPtr());
     }
 protected:
     BGSObjectInstance Item;
@@ -413,7 +413,7 @@ public:
     virtual unsigned int GetObjectType() const { return GetClassType(); }
     static unsigned int GetClassType() {
         static unsigned int uiclassType =
-            CombatObjectBase::GenerateClassType("CombatInventoryItemMagicT") ^ U::GetClassType() ^ T::GetClassType();
+            CombatObjectBase::GenerateClassType("CombatInventoryItemMagicT") ^ T::GetClassType() ^ U::GetClassType();
         return uiclassType;
     }
 

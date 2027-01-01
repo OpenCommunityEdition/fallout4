@@ -50,3 +50,6 @@ public:
     hkQuaternionf m_rotation;
     hkVector4f m_translation;
 };
+
+#include "havok/common/base/math/matrix/hktransformf.h"
+#include "havok/common/base/math/qtransform/hkqtransformf.inl"

@@ -35,42 +35,42 @@ public:
         BSCP_OP_OCCLUSIONBOX,
     };
     struct FunctionOp {
-        int op;  // 0x0
-        int jp;  // 0x4
-        int jf;  // 0x8
+        int op;
+        int jp;
+        int jf;
     };
     typedef unsigned int CompoundFrustumCacheType;
     typedef BSTArrayHeapAllocator ArrayAllocType;
     BSCompoundFrustum();
     ~BSCompoundFrustum();
-    static BSCompoundFrustum * Allocate();
-    static void Free(BSCompoundFrustum * apFrustum);
-    void CopyMembers(BSCompoundFrustum * apDest);
+    static BSCompoundFrustum *Allocate();
+    static void Free(BSCompoundFrustum *apFrustum);
+    void CopyMembers(BSCompoundFrustum *apDest);
     void Reset();
-    bool Process(const NiBound & apObject);
-    bool Process(NiAVObject * apObject);
-    bool ProcessPlane(BSOcclusionPlane * apPlane);
-    bool ProcessMultiBound(BSMultiBoundShape * apBoundShape);
-    bool ProcessOcclusionShape(BSOcclusionShape * apShape);
-    void SetCamera(const NiCamera * apCamera);
+    bool Process(const NiBound &apObject);
+    bool Process(NiAVObject *apObject);
+    bool ProcessPlane(BSOcclusionPlane *apPlane);
+    bool ProcessMultiBound(BSMultiBoundShape *apBoundShape);
+    bool ProcessOcclusionShape(BSOcclusionShape *apShape);
+    void SetCamera(const NiCamera *apCamera);
     void StartGroupIntersection();
     void StartGroupUnion();
     void EndGroup();
     void AddPortal(BSPortal *, bool);
-    void AddOcclusionShapeIfVisible(BSOcclusionShape * apShape, BSCompoundFrustum * apCompoundFrustum);
-    void AddOcclusionShapeIfBaseVisible(BSOcclusionShape * apShape, const NiFrustumPlanes & aViewPlanes, bool & abAddIntersection);
-    void AddOcclusionPlane(BSOcclusionPlane * apPlane);
-    bool AddOcclusionBox(BSOcclusionBox * apBox);
-    void AddCompoundFrustum(BSCompoundFrustum * apFrustum);
+    void AddOcclusionShapeIfVisible(BSOcclusionShape *apShape, BSCompoundFrustum *apCompoundFrustum);
+    void AddOcclusionShapeIfBaseVisible(BSOcclusionShape *apShape, const NiFrustumPlanes &aViewPlanes, bool &abAddIntersection);
+    void AddOcclusionPlane(BSOcclusionPlane *apPlane);
+    bool AddOcclusionBox(BSOcclusionBox *apBox);
+    void AddCompoundFrustum(BSCompoundFrustum *apFrustum);
     void ShiftOps(int aiShift, bool abFillNoop);
     void MakeIntoUnion();
     void MakeIntoIntersection();
-    void BuildForPortal(BSCompoundFrustum * apExistingFrustum, BSPortal * apPortal);
+    void BuildForPortal(BSCompoundFrustum *apExistingFrustum, BSPortal *apPortal);
     bool QEmpty() { return iFreeOp == 0; }
     int QOpCount() { return iFreeOp; }
     int QFuncOpCount();
-    void GetActivePlaneState(int * apPlaneState, unsigned int auiBufferSize);
-    void SetActivePlaneState(int * apPlaneState, unsigned int auiBufferSize);
+    void GetActivePlaneState(int *apPlaneState, unsigned int auiBufferSize);
+    void SetActivePlaneState(int *apPlaneState, unsigned int auiBufferSize);
     void RemoveEmptyGroups();
     void PrethreadOpList();
     void SetSkipViewFrustum(bool abSkipViewFrustum) { bSkipViewFrustum = abSkipViewFrustum; }
@@ -79,8 +79,8 @@ public:
 protected:
     bool ProcessNiBound(NiBound *);
     bool ProcessOcclusionPlane(BSOcclusionPlane *);
-    bool TestIntersection(const NiBound & arBound, NiFrustumPlanes & apPlanes);
-    bool TestNotContained(const NiBound & arBound, NiFrustumPlanes & apPlanes);
+    bool TestIntersection(const NiBound &arBound, NiFrustumPlanes &apPlanes);
+    bool TestNotContained(const NiBound &arBound, NiFrustumPlanes &apPlanes);
 private:
     BSCompoundFrustum & operator=(const BSCompoundFrustum &);
 protected:
@@ -88,15 +88,15 @@ protected:
     static BSCompoundFrustum CompoundFrustumCache[32];
     static unsigned int uiCompoundFrustumCacheFreeFlags;
     static bool bAllocateFromCache;
-    BSTArray<NiFrustumPlanes, BSTArrayHeapAllocator> kPlanes;  // 0x0
-    BSTArray<BSCompoundFrustum::FunctionOp, BSTArrayHeapAllocator> kFunctionOperators;  // 0x18
-    NiFrustumPlanes kViewFrustum;  // 0x30
-    NiPoint3 kViewPosition;  // 0xa0
-    const NiCamera * pCamera;  // 0xb0
-    const BSCoreUtils::BSCPUFeatures * const pCPUFeatures;  // 0xb8
-    int iFreePlane;  // 0xc0
-    int iFreeOp;  // 0xc4
-    int iFirstOp;  // 0xc8
-    bool bSkipViewFrustum;  // 0xcc
-    bool bPrethreaded;  // 0xcd
+    BSTArray<NiFrustumPlanes, BSTArrayHeapAllocator> kPlanes;
+    BSTArray<BSCompoundFrustum::FunctionOp, BSTArrayHeapAllocator> kFunctionOperators;
+    NiFrustumPlanes kViewFrustum;
+    NiPoint3 kViewPosition;
+    const NiCamera *pCamera;
+    const BSCoreUtils::BSCPUFeatures *const pCPUFeatures;
+    int iFreePlane;
+    int iFreeOp;
+    int iFirstOp;
+    bool bSkipViewFrustum;
+    bool bPrethreaded;
 };

@@ -2,6 +2,7 @@
 #include "bscore/bseventflags.h"
 #include "bscore/bstsingleton.h"
 #include "bsmain/setting.h"
+#include "bsmain/xinisetting.h"
 
 class INISettingCollection;
 class bhkMultithreadedSystem;

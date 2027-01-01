@@ -1,4 +1,5 @@
 #pragma once
+#include "shared/misc/xgamesetting.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "bscore/bsautolock.h"
 #include "bscore/bstscattertable.h"

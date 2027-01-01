@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/math/header/hkmathheadermxclasses.h"
 
 class hknpMotion;
 class hknpMotionProperties;

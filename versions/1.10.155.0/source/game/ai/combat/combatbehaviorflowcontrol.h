@@ -14,7 +14,7 @@ class CombatDebugText;
 
 class CombatBehaviorSequence : public CombatBehaviorNode {
 public:
-    CombatBehaviorSequence();
+    CombatBehaviorSequence() : uiCurrentChild(0) {}
     void Enter();
     void Update();
     void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const;
@@ -172,15 +172,15 @@ public:
 protected:
     CombatBehaviorParallel(CombatBehaviorParallel &aFlags);
 public:
-    CombatBehaviorParallel(CombatFlagsT<int> aFlags = 0);
+    CombatBehaviorParallel(CombatFlagsT<int> aFlags = 0) : Flags(aFlags) {}
     ~CombatBehaviorParallel();
     void Enter();
     void Update();
     void Abort();
 private:
-    bool QFlag(int aFlags) const;
-    bool QFlags(int) const;
-    void SetFlag(int aFlags, bool abValue);
+    bool QFlag(int aFlags) const { return Flags.Check(aFlags); }
+    bool QFlags(int aFlags) const { return Flags.CheckAll(aFlags); }
+    void SetFlag(int aFlags, bool abValue) { Flags.Set(aFlags, abValue); }
 public:
     void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const;
     void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
@@ -194,7 +194,7 @@ class CombatBehaviorSpawnParallel : public CombatBehaviorParallel {
 protected:
     CombatBehaviorSpawnParallel(CombatBehaviorSpawnParallel &);
 public:
-    CombatBehaviorSpawnParallel(unsigned int auiCount = 2, CombatFlagsT<int> aFlags = 0);
+    CombatBehaviorSpawnParallel(unsigned int auiCount = 2, CombatFlagsT<int> aFlags = 0) : CombatBehaviorParallel(aFlags), uiCount(auiCount) {}
     void Enter();
     void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const;
     void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
@@ -227,16 +227,16 @@ public:
         FAILURE,
     };
 private:
-    bool QFlag(int aFlags) const;
-    bool QFlags(int) const;
+    bool QFlag(int aFlags) const { return Flags.Check(aFlags); }
+    bool QFlags(int aFlags) const { return Flags.CheckAll(aFlags); }
     void SetFlag(int, bool);
 protected:
     CombatBehaviorRepeat(CombatBehaviorRepeat &aeFlags);
 public:
-    CombatBehaviorRepeat(float, CombatBehaviorRepeat::FLAGS);
-    CombatBehaviorRepeat(CombatBehaviorRepeat::FLAGS aeFlags);
-    CombatBehaviorRepeat(float aeFlags);
-    CombatBehaviorRepeat();
+    CombatBehaviorRepeat(float afRepeatTime, FLAGS aeFlags) : Flags(aeFlags), fRepeatTime(afRepeatTime) {}
+    CombatBehaviorRepeat(FLAGS aeFlags) : Flags(aeFlags), fRepeatTime(0.001f) {}
+    CombatBehaviorRepeat(float afRepeatTime) : Flags(SUCCESS | FAILURE), fRepeatTime(afRepeatTime) {}
+    CombatBehaviorRepeat() : Flags(SUCCESS | FAILURE), fRepeatTime(0.001f) {}
     void Enter();
     void Update();
     void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const;

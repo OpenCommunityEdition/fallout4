@@ -29,7 +29,10 @@ class WaitingOnQuestStartScripts;
 
 namespace GameScript {
 
-class QuestCallbackMgr : public BSTSingletonSDM<QuestCallbackMgr, BSTSingletonSDMOpStaticBuffer>, private BSTEventSink<TESQuestStageItemDoneEvent>, private BSTEventSink<TESQuestStartStopEvent>, private BSTEventSink<BGSEventProcessedEvent> {
+class QuestCallbackMgr : public BSTSingletonSDM<QuestCallbackMgr, BSTSingletonSDMOpStaticBuffer>,
+                         private BSTEventSink<TESQuestStageItemDoneEvent>,
+                         private BSTEventSink<TESQuestStartStopEvent>,
+                         private BSTEventSink<BGSEventProcessedEvent> {
 public:
     QuestCallbackMgr();
     virtual ~QuestCallbackMgr();
@@ -65,7 +68,8 @@ private:
     BSSpinLock kWaitingOnQuestStageLock;
     BSTHashMap<unsigned int, BSTSmartPointer<QuestMgrInternal::WaitingOnQuestStageScripts>, BSTDefaultScatterTable> kWaitingOnQuestStage;
     BSSpinLock kWaitingOnProcessEventLock;
-    BSTHashMap<unsigned int, BSTSmartPointer<QuestMgrInternal::WaitingOnProcessEventScripts>, BSTDefaultScatterTable> kWaitingOnProcessEvent;
+    BSTHashMap<unsigned int, BSTSmartPointer<QuestMgrInternal::WaitingOnProcessEventScripts>, BSTDefaultScatterTable>
+        kWaitingOnProcessEvent;
 };
 
 }  // namespace GameScript

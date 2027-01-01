@@ -31,9 +31,9 @@ public:
     virtual void Update();
     virtual void ClearCombatController() { pCombatController = 0; }
     virtual void FinishLoadGame(BGSLoadGameBuffer *);
-    bool QFlag(int aFlags) const;
-    bool QFlags(int) const;
-    void SetFlag(int aFlags, bool abValue);
+    bool QFlag(int aFlags) const { return Flags.Check(aFlags); }
+    bool QFlags(int aFlags) const { return Flags.CheckAll(aFlags); }
+    void SetFlag(int aFlags, bool abValue) { Flags.Set(aFlags, abValue); }
     CombatViewController(CombatController * apCombatController, CombatViewController::PRIORITY aePriority);
     CombatViewController();
     virtual ~CombatViewController();

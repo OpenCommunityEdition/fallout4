@@ -1,21 +1,21 @@
 #pragma once
 
 template <class T, class INDEX, int GROWTH, class OPS>
-inline hkFreeListArray<T, INDEX, GROWTH, OPS>::hkFreeListArray() : m_firstFree(-1) {}
+__forceinline hkFreeListArray<T, INDEX, GROWTH, OPS>::hkFreeListArray() : m_firstFree(-1) {}
 
 template <class T, class INDEX, int GROWTH, class OPS>
-inline hkFreeListArray<T, INDEX, GROWTH, OPS>::~hkFreeListArray() {
+__forceinline hkFreeListArray<T, INDEX, GROWTH, OPS>::~hkFreeListArray() {
     clear();
 }
 
 template <class T, class INDEX, int GROWTH, class OPS>
-inline void hkFreeListArray<T, INDEX, GROWTH, OPS>::clear() {
+__forceinline void hkFreeListArray<T, INDEX, GROWTH, OPS>::clear() {
     _clear(hkTrait::TraitBool<OperationsImplementIsEmpty::val>());
 }
 
 // The list of the free elements tells which ones are not used.
 template <class T, class INDEX, int GROWTH, class OPS>
-inline void hkFreeListArray<T, INDEX, GROWTH, OPS>::_clear(CanNotCheckForEmpty) {
+__forceinline void hkFreeListArray<T, INDEX, GROWTH, OPS>::_clear(CanNotCheckForEmpty) {
     hkBitFieldBase<hkBitFieldStorage<hkLocalArray<unsigned int> > > isFree(m_elements.getSize(), hkBitFieldValue::ZERO);
     while (m_firstFree != -1) {
         isFree.set(m_firstFree);
@@ -30,7 +30,7 @@ inline void hkFreeListArray<T, INDEX, GROWTH, OPS>::_clear(CanNotCheckForEmpty) 
 }
 
 template <class T, class INDEX, int GROWTH, class OPS>
-inline void hkFreeListArray<T, INDEX, GROWTH, OPS>::_clear(CanCheckForEmpty) {
+__forceinline void hkFreeListArray<T, INDEX, GROWTH, OPS>::_clear(CanCheckForEmpty) {
     for (int i = 0; i < m_elements.getSize(); ++i) {
         T &t = m_elements[i].m_pod;
         if (!OPS::isEmpty(t)) {
@@ -56,7 +56,7 @@ inline void hkFreeListArray<T, INDEX, GROWTH, OPS>::grow(int growth) {
 }
 
 template <class T, class INDEX, int GROWTH, class OPS>
-inline INDEX hkFreeListArray<T, INDEX, GROWTH, OPS>::allocate() {
+__forceinline INDEX hkFreeListArray<T, INDEX, GROWTH, OPS>::allocate() {
     if (m_firstFree < 0) {
         grow(GROWTH);
     }
@@ -68,7 +68,7 @@ inline INDEX hkFreeListArray<T, INDEX, GROWTH, OPS>::allocate() {
 }
 
 template <class T, class INDEX, int GROWTH, class OPS>
-inline INDEX hkFreeListArray<T, INDEX, GROWTH, OPS>::allocate(const T &t) {
+__forceinline INDEX hkFreeListArray<T, INDEX, GROWTH, OPS>::allocate(const T &t) {
     if (m_firstFree < 0) {
         grow(GROWTH);
     }
@@ -80,7 +80,7 @@ inline INDEX hkFreeListArray<T, INDEX, GROWTH, OPS>::allocate(const T &t) {
 }
 
 template <class T, class INDEX, int GROWTH, class OPS>
-inline void hkFreeListArray<T, INDEX, GROWTH, OPS>::release(INDEX index) {
+__forceinline void hkFreeListArray<T, INDEX, GROWTH, OPS>::release(INDEX index) {
     T &t = (*this)[index];
     t.~T();
     OPS::setEmpty(t, m_firstFree);
@@ -88,27 +88,27 @@ inline void hkFreeListArray<T, INDEX, GROWTH, OPS>::release(INDEX index) {
 }
 
 template <class T, class INDEX, int GROWTH, class OPS>
-inline const T &hkFreeListArray<T, INDEX, GROWTH, OPS>::operator[](INDEX index) const {
+__forceinline const T &hkFreeListArray<T, INDEX, GROWTH, OPS>::operator[](INDEX index) const {
     return m_elements[index.value()].m_pod;
 }
 
 template <class T, class INDEX, int GROWTH, class OPS>
-inline T &hkFreeListArray<T, INDEX, GROWTH, OPS>::operator[](INDEX index) {
+__forceinline T &hkFreeListArray<T, INDEX, GROWTH, OPS>::operator[](INDEX index) {
     return m_elements[index.value()].m_pod;
 }
 
 template <class T, class INDEX, int GROWTH, class OPS>
-inline unsigned int hkFreeListArray<T, INDEX, GROWTH, OPS>::isAllocated(INDEX index) const {
+__forceinline unsigned int hkFreeListArray<T, INDEX, GROWTH, OPS>::isAllocated(INDEX index) const {
     return _isAllocated(index, hkTrait::TraitBool<OperationsImplementIsEmpty::val>());
 }
 
 template <class T, class INDEX, int GROWTH, class OPS>
-inline unsigned int hkFreeListArray<T, INDEX, GROWTH, OPS>::isFull() const {
+__forceinline unsigned int hkFreeListArray<T, INDEX, GROWTH, OPS>::isFull() const {
     return m_firstFree == -1;
 }
 
 template <class T, class INDEX, int GROWTH, class OPS>
-inline unsigned int hkFreeListArray<T, INDEX, GROWTH, OPS>::_isAllocated(INDEX index, CanNotCheckForEmpty) const {
+__forceinline unsigned int hkFreeListArray<T, INDEX, GROWTH, OPS>::_isAllocated(INDEX index, CanNotCheckForEmpty) const {
     for (int i = m_firstFree; i != -1; i = OPS::getNext(m_elements[i].m_pod)) {
         if (i == static_cast<int>(index.value())) {
             return 0;
@@ -118,42 +118,42 @@ inline unsigned int hkFreeListArray<T, INDEX, GROWTH, OPS>::_isAllocated(INDEX i
 }
 
 template <class T, class INDEX, int GROWTH, class OPS>
-inline unsigned int hkFreeListArray<T, INDEX, GROWTH, OPS>::_isAllocated(INDEX index, CanCheckForEmpty) const {
+__forceinline unsigned int hkFreeListArray<T, INDEX, GROWTH, OPS>::_isAllocated(INDEX index, CanCheckForEmpty) const {
     return !OPS::isEmpty((*this)[index]);
 }
 
 template <class T, class INDEX, int GROWTH, class OPS>
-inline int hkFreeListArray<T, INDEX, GROWTH, OPS>::getCapacity() const {
+__forceinline int hkFreeListArray<T, INDEX, GROWTH, OPS>::getCapacity() const {
     return m_elements.getSize();
 }
 
 template <class T, class INDEX, int GROWTH, class OPS>
-inline const T *hkFreeListArray<T, INDEX, GROWTH, OPS>::getBuffer() const {
+__forceinline const T *hkFreeListArray<T, INDEX, GROWTH, OPS>::getBuffer() const {
     return &m_elements.begin()->m_pod;
 }
 
 template <class T, class INDEX, int GROWTH, class OPS>
-inline INDEX hkFreeListArray<T, INDEX, GROWTH, OPS>::getMaxIndex() const {
+__forceinline INDEX hkFreeListArray<T, INDEX, GROWTH, OPS>::getMaxIndex() const {
     return INDEX(m_elements.getSize() - 1);
 }
 
 template <class T, class INDEX, int GROWTH, class OPS>
-inline const T &hkFreeListArray<T, INDEX, GROWTH, OPS>::getAtWithCache(INDEX index) const {
+__forceinline const T &hkFreeListArray<T, INDEX, GROWTH, OPS>::getAtWithCache(INDEX index) const {
     return (*this)[index];
 }
 
 template <class T, class INDEX, int GROWTH, class OPS>
-inline const hkArray<T, hkContainerHeapAllocator> &hkFreeListArray<T, INDEX, GROWTH, OPS>::getStorage() const {
+__forceinline const hkArray<T, hkContainerHeapAllocator> &hkFreeListArray<T, INDEX, GROWTH, OPS>::getStorage() const {
     return reinterpret_cast<const hkArray<T, hkContainerHeapAllocator> &>(m_elements);
 }
 
 template <class T, class INDEX, int GROWTH, class OPS>
-inline hkFreeListArray<T, INDEX, GROWTH, OPS>::Iterator::Iterator(const hkFreeListArray<T, INDEX, GROWTH, OPS> &fla) : m_freeListArray(fla), m_index(-1) {
+__forceinline hkFreeListArray<T, INDEX, GROWTH, OPS>::Iterator::Iterator(const hkFreeListArray<T, INDEX, GROWTH, OPS> &fla) : m_freeListArray(fla), m_index(-1) {
     next();
 }
 
 template <class T, class INDEX, int GROWTH, class OPS>
-inline void hkFreeListArray<T, INDEX, GROWTH, OPS>::Iterator::next() {
+__forceinline void hkFreeListArray<T, INDEX, GROWTH, OPS>::Iterator::next() {
     const int capacity = m_freeListArray.getCapacity();
     for (m_index++; m_index < capacity; m_index++) {
         if (m_freeListArray.isAllocated(getIndex())) {
@@ -164,16 +164,16 @@ inline void hkFreeListArray<T, INDEX, GROWTH, OPS>::Iterator::next() {
 }
 
 template <class T, class INDEX, int GROWTH, class OPS>
-inline bool hkFreeListArray<T, INDEX, GROWTH, OPS>::Iterator::isValid() const {
+__forceinline bool hkFreeListArray<T, INDEX, GROWTH, OPS>::Iterator::isValid() const {
     return m_index != -1;
 }
 
 template <class T, class INDEX, int GROWTH, class OPS>
-inline INDEX hkFreeListArray<T, INDEX, GROWTH, OPS>::Iterator::getIndex() const {
+__forceinline INDEX hkFreeListArray<T, INDEX, GROWTH, OPS>::Iterator::getIndex() const {
     return INDEX(m_index);
 }
 
 template <class T, class INDEX, int GROWTH, class OPS>
-inline const T &hkFreeListArray<T, INDEX, GROWTH, OPS>::Iterator::getValue() const {
+__forceinline const T &hkFreeListArray<T, INDEX, GROWTH, OPS>::Iterator::getValue() const {
     return m_freeListArray[getIndex()];
 }

@@ -29,6 +29,14 @@ inline void hkbEvent::setPayload(hkbEventPayload * payload) {
     m_payload = payload;
 }
 
+__forceinline void hkbEventProperty::setPayload(hkbEventPayload * payload) {
+    if (payload)
+        payload->addReference();
+    if (m_payload)
+        m_payload->removeReference();
+    m_payload = payload;
+}
+
 inline hkbEventProperty::hkbEventProperty(const hkbEventProperty & id) : hkbEventBase(id.m_id) {
     setPayload(id.m_payload);
 }
@@ -44,14 +52,7 @@ inline hkbEventProperty::hkbEventProperty(int id, hkbEventPayload * payload) : h
 inline hkbEventProperty::~hkbEventProperty() {
     if (m_payload)
         m_payload->removeReference();
-}
-
-inline void hkbEventProperty::setPayload(hkbEventPayload * payload) {
-    if (payload)
-        payload->addReference();
-    if (m_payload)
-        m_payload->removeReference();
-    m_payload = payload;
+    m_payload = 0;
 }
 
 inline void hkbEventProperty::operator=(const hkbEventProperty & e) {

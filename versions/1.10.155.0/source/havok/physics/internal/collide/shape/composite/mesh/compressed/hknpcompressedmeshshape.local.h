@@ -1,5 +1,7 @@
 #pragma once
+#include "havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternals.h"
 #include "havok/geometry/internal/datastructures/staticmeshtree/hkcdstaticmeshtree.h"
+#include "havok/physics/physics/collide/query/collector/hknpcollisionquerycollector.h"
 #include "havok/physics/physics/collide/shape/hknpshape.h"
 
 struct hkGeometry;

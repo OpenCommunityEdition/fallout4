@@ -12,14 +12,14 @@ class NiStream;
 class BSNonUniformScaleExtraData : public NiExtraData {
 public:
     virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
-    virtual NiObject * CreateClone(NiCloningProcess &);
-    void CopyMembers(BSNonUniformScaleExtraData * pDest, NiCloningProcess & arCloneData);
-    virtual void LoadBinary(NiStream & arStream);
-    virtual void LinkObject(NiStream & arStream);
-    virtual bool RegisterStreamables(NiStream & arStream);
-    virtual void SaveBinary(NiStream & arStream);
-    virtual bool IsEqual(NiObject * apObject);
-    static NiObject * CreateObject();
+    virtual NiObject *CreateClone(NiCloningProcess &);
+    void CopyMembers(BSNonUniformScaleExtraData *pDest, NiCloningProcess &arCloneData);
+    virtual void LoadBinary(NiStream &arStream);
+    virtual void LinkObject(NiStream &arStream);
+    virtual bool RegisterStreamables(NiStream &arStream);
+    virtual void SaveBinary(NiStream &arStream);
+    virtual bool IsEqual(NiObject *apObject);
+    static NiObject *CreateObject();
     BSNonUniformScaleExtraData(const NiPoint3 &);
     BSNonUniformScaleExtraData();
     virtual ~BSNonUniformScaleExtraData();
@@ -33,5 +33,5 @@ public:
     static const NiRTTI ms_RTTI;
 protected:
     static const BSFixedString TagS;
-    NiPoint3 Scale;  // 0x18
+    NiPoint3 Scale;
 };

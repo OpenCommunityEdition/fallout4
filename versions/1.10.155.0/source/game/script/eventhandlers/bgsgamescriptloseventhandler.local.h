@@ -41,7 +41,8 @@ public:
     };
     virtual ~LOSEventData();
     virtual bool Update(bool &, const BSScript::IObjectHandlePolicy &,
-                        const BSTThreadScrapFunction<void __cdecl(BSTSmartPointer<BSScript::Object> const &,bool,TESObjectREFR *,TESObjectREFR *)> &) = 0;
+                        const BSTThreadScrapFunction<void __cdecl(BSTSmartPointer<BSScript::Object> const &,
+                                                                  bool, TESObjectREFR *, TESObjectREFR *)> &) = 0;
     virtual DataType LOSType() const = 0;
     virtual void PreSave(BSScript::IVMSaveLoadInterface &) const;
     virtual bool Save(BSStorage &arStorage, const BSScript::IVMSaveLoadInterface &aSaveLoadInterface,
@@ -90,7 +91,8 @@ public:
                           LOSEventData::EventType aeEventType);
     LOSDetectionEventData();
     virtual bool Update(bool &arPerformedLOSCheck, const BSScript::IObjectHandlePolicy &aHandlePolicy,
-                        const BSTThreadScrapFunction<void __cdecl(BSTSmartPointer<BSScript::Object> const &,bool,TESObjectREFR *,TESObjectREFR *)> &aSendEventFunctor);
+                        const BSTThreadScrapFunction<void __cdecl(BSTSmartPointer<BSScript::Object> const &,
+                                                                  bool, TESObjectREFR *, TESObjectREFR *)> &aSendEventFunctor);
     virtual LOSEventData::DataType LOSType() const;
     static LOSEventData::DataType QType();
     virtual void ConvertToLogMessage(BSFixedString &arsMessage, const BSScript::IObjectHandlePolicy &aHandlePolicy) const;
@@ -108,7 +110,8 @@ public:
     LOSDirectEventData();
     void ChangeNodes(const BSFixedString &asViewerNode, const BSFixedString &asTargetNode);
     virtual bool Update(bool &arPerformedLOSCheck, const BSScript::IObjectHandlePolicy &aHandlePolicy,
-                        const BSTThreadScrapFunction<void __cdecl(BSTSmartPointer<BSScript::Object> const &,bool,TESObjectREFR *,TESObjectREFR *)> &aSendEventFunctor);
+                        const BSTThreadScrapFunction<void __cdecl(BSTSmartPointer<BSScript::Object> const &,
+                                                                  bool, TESObjectREFR *, TESObjectREFR *)> &aSendEventFunctor);
     virtual LOSEventData::DataType LOSType() const;
     virtual void PreSave(BSScript::IVMSaveLoadInterface &arSaveLoadInterface) const;
     virtual bool Save(BSStorage &arStorage, const BSScript::IVMSaveLoadInterface &aSaveLoadInterface,

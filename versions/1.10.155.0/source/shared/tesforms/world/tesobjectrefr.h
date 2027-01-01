@@ -1,4 +1,5 @@
 #pragma once
+#include "bsmain/xinisetting.h"
 #include "shared/misc/bgsinventorylist.h"
 #include "bscore/bsttuple.h"
 #include "bscore/bscoretypes.h"
@@ -936,7 +937,7 @@ public:
     template <class Functor>
     void ForEachInventoryItem(Functor &arFunctor, bool abSkipIfOriginalContainer = false) const {
         if (HasInventoryChanges()) {
-            pInventoryList->ForEach(arFunctor);
+            QInventoryList()->ForEach(arFunctor);
         } else if (!abSkipIfOriginalContainer) {
             TESContainer *pcontainer = HasContainer();
             if (pcontainer) {
@@ -957,7 +958,7 @@ public:
     template <class Functor>
     void ForEachInventoryItem(const Functor &arFunctor, bool abSkipIfOriginalContainer = false) const {
         if (HasInventoryChanges()) {
-            pInventoryList->ForEach(arFunctor);
+            QInventoryList()->ForEach(arFunctor);
         } else if (!abSkipIfOriginalContainer) {
             TESContainer *pcontainer = HasContainer();
             if (pcontainer) {
@@ -977,7 +978,7 @@ public:
     template <class Functor>
     void ForEachEquippedItem(Functor &arFunctor) const {
         if (HasInventoryChanges()) {
-            pInventoryList->ForEach([&](const BGSInventoryItem &arItem) -> BSContainer::ForEachResult {
+            QInventoryList()->ForEach([&](const BGSInventoryItem &arItem) -> BSContainer::ForEachResult {
                 return arItem.IsEquipped(0) ? arFunctor(arItem) : BSContainer::Continue;
             });
         }
@@ -986,7 +987,7 @@ public:
     template <class Functor>
     void ForEachEquippedItem(const Functor &arFunctor) const {
         if (HasInventoryChanges()) {
-            pInventoryList->ForEach([&](const BGSInventoryItem &arItem) -> BSContainer::ForEachResult {
+            QInventoryList()->ForEach([&](const BGSInventoryItem &arItem) -> BSContainer::ForEachResult {
                 return arItem.IsEquipped(0) ? arFunctor(arItem) : BSContainer::Continue;
             });
         }

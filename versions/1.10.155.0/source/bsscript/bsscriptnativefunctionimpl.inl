@@ -1,4 +1,5 @@
-// The native functions, as class templates: NativeFunction0 for no parameters up to NativeFunction11. This file includes itself once for each number of
+// The native functions, as class templates: NativeFunction0 for no parameters up to NativeFunction11. This file includes itself once for
+// each number of
 // parameters, in NF_NUM_PARAMS.
 
 #ifndef NF_NUM_PARAMS
@@ -150,7 +151,8 @@ public:
             bool bSuccess = true;
             typename SelfTraits<T>::Type self = TypeTraits<typename SelfTraits<T>::Type>::ExtractFromVariable(arSelf, *apVM);
             if (SelfTraits<T>::IsValid(self))
-                arRetValue = TypeTraits<R>::CreateVarFromValue((*apStub)(apVM, auiStackID, SelfTraits<T>::TypeToPointer(self) NF_EACH(NF_ARGUMENT)),
+                arRetValue = TypeTraits<R>::CreateVarFromValue((*apStub)(apVM, auiStackID,
+                SelfTraits<T>::TypeToPointer(self) NF_EACH(NF_ARGUMENT)),
                                                                *apVM);
             else
                 bSuccess = false;

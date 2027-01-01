@@ -34,7 +34,10 @@ class RadiationDamageRegistrationList;
 
 namespace GameScript {
 
-class CombatEventHandler : public BSTSingletonSDM<CombatEventHandler, BSTSingletonSDMOpStaticBuffer>, private BSTEventSink<TESHitEvent>, private BSTEventSink<TESMagicEffectApplyEvent>, private BSTEventSink<BGSRadiationDamageEvent> {
+class CombatEventHandler : public BSTSingletonSDM<CombatEventHandler, BSTSingletonSDMOpStaticBuffer>,
+                           private BSTEventSink<TESHitEvent>,
+                           private BSTEventSink<TESMagicEffectApplyEvent>,
+                           private BSTEventSink<BGSRadiationDamageEvent> {
 public:
     enum BoolFilter {
         FILTER_DO_NOT_CARE,
@@ -90,7 +93,8 @@ private:
     BSSpinLock HitLock;
     BSTHashMap<unsigned __int64, BSTSmartPointer<Internal::HitRegistrationList>, BSTDefaultScatterTable> HitEvents;
     BSSpinLock MagicEffectApplyLock;
-    BSTHashMap<unsigned __int64, BSTSmartPointer<Internal::MagicEffectApplyRegistrationList>, BSTDefaultScatterTable> MagicEffectApplyEvents;
+    BSTHashMap<unsigned __int64, BSTSmartPointer<Internal::MagicEffectApplyRegistrationList>, BSTDefaultScatterTable>
+        MagicEffectApplyEvents;
     BSSpinLock RadiationDamageLock;
     BSTHashMap<unsigned __int64, BSTSmartPointer<Internal::RadiationDamageRegistrationList>, BSTDefaultScatterTable> RadiationDamageEvents;
 };

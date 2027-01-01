@@ -3,9 +3,12 @@
 #include "bscore/bsthashmap.h"
 #include "bsmain/bspointerhandle.h"
 #include "game/ai/aitimer.h"
+#include "game/ai/combat/combataimcontroller.h"
+#include "game/ai/combat/combatarea.h"
 #include "game/ai/combat/combatbehavior.h"
 #include "game/ai/combat/combatbehaviorflowcontrol.h"
 #include "game/ai/combat/combatobject.h"
+#include "game/ai/combat/combatpath.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
 class AITimeStamp;
@@ -14,15 +17,12 @@ class BGSLoadFormBuffer;
 class BGSLoadGameBuffer;
 class BGSSaveFormBuffer;
 class BGSSaveGameBuffer;
-class CombatAimController;
-class CombatArea;
 class CombatAreaChangedEvent;
 class CombatBehaviorCheckUnreachableTarget;
 class CombatBehaviorFollowPath;
 class CombatBlackboardFlag;
 class CombatDebugText;
 class CombatDisableAimController;
-class CombatPath;
 class CombatTrackTargetAimController;
 class CombatUnreachableTargetAddedEvent;
 class NiPoint3;
@@ -82,7 +82,7 @@ protected:
 class CombatBehaviorEnableBlackboardFlag : public CombatBehaviorBranch {
 public:
     CombatBehaviorEnableBlackboardFlag(const CombatBlackboardFlag * apFlag);
-    CombatBehaviorEnableBlackboardFlag();
+    CombatBehaviorEnableBlackboardFlag() {}
     void Enter();
     void Exit();
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
@@ -94,17 +94,17 @@ protected:
 class CombatBehaviorSetBlackboardFlag : public CombatBehaviorAction {
 public:
     CombatBehaviorSetBlackboardFlag(const CombatBlackboardFlag * apFlag, bool abValue);
-    CombatBehaviorSetBlackboardFlag();
+    CombatBehaviorSetBlackboardFlag() {}
 };
 
 class CombatBehaviorSetBlackboardData : public CombatBehaviorAction {
 public:
-    CombatBehaviorSetBlackboardData();
+    CombatBehaviorSetBlackboardData() {}
 };
 
 class CombatBehaviorCheckUnreachableTarget : public CombatBehaviorAction, public CombatBehaviorEventSink<CombatBehaviorCheckUnreachableTarget, const CombatUnreachableTargetAddedEvent>, public CombatBehaviorEventSink<CombatBehaviorCheckUnreachableTarget, const CombatAreaChangedEvent> {
 public:
-    CombatBehaviorCheckUnreachableTarget();
+    CombatBehaviorCheckUnreachableTarget() {}
     ~CombatBehaviorCheckUnreachableTarget();
     void Enter();
     void Update();
@@ -145,12 +145,12 @@ public:
 class CombatBehaviorMoveToReference : public CombatBehaviorFollowPath {
 public:
     CombatBehaviorMoveToReference(TESObjectREFR * apRef, float afRadius);
-    CombatBehaviorMoveToReference();
+    CombatBehaviorMoveToReference() {}
 };
 
 class CombatBehaviorReturnToCombatArea : public CombatBehaviorAction {
 public:
-    CombatBehaviorReturnToCombatArea();
+    CombatBehaviorReturnToCombatArea() {}
     ~CombatBehaviorReturnToCombatArea();
     void Enter();
     void Update();
@@ -164,7 +164,7 @@ protected:
 
 class CombatBehaviorFindValidLocation : public CombatBehaviorAction {
 public:
-    CombatBehaviorFindValidLocation();
+    CombatBehaviorFindValidLocation() {}
     ~CombatBehaviorFindValidLocation();
     void Enter();
     void Update();

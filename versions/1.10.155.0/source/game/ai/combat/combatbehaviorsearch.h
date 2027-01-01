@@ -2,23 +2,23 @@
 #include "bsmain/bspointerhandle.h"
 #include "bspathfinding/bspathinglocation.h"
 #include "game/ai/aitimer.h"
+#include "game/ai/combat/combataimcontroller.h"
 #include "game/ai/combat/combatbehavior.h"
 #include "game/ai/combat/combatbehaviorcontext.h"
 #include "game/ai/combat/combatbehaviorflowcontrol.h"
+#include "game/ai/combat/combatcoverutilities.h"
 #include "game/ai/combat/combatgroup.h"
+#include "game/ai/combat/combatpath.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/tesforms/world/bgsworldlocation.h"
 
 class Actor;
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
-class CombatAimController;
 class CombatBehaviorContextSearch;
-class CombatCoverLocation;
 class CombatCoverSearch;
 class CombatCoverSearchResult;
 class CombatDebugText;
-class CombatPath;
 class CombatSearchLocation;
 class TESObjectREFR;
 template <int T, int U> class BSUntypedPointerHandle;
@@ -56,7 +56,7 @@ public:
 class CombatBehaviorSearch : public CombatBehaviorSearchAction {
 public:
     CombatBehaviorSearch(unsigned int auiPriority);
-    CombatBehaviorSearch();
+    CombatBehaviorSearch() {}
     void Enter();
     void Update();
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
@@ -70,7 +70,7 @@ protected:
 class CombatBehaviorSearchWander : public CombatBehaviorSearchAction {
 public:
     CombatBehaviorSearchWander(unsigned int auiPriority);
-    CombatBehaviorSearchWander();
+    CombatBehaviorSearchWander() {}
     void Enter();
     void Update();
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
@@ -104,7 +104,7 @@ protected:
 class CombatBehaviorSearchCenter : public CombatBehaviorSearchAction {
 public:
     CombatBehaviorSearchCenter(unsigned int auiPriority);
-    CombatBehaviorSearchCenter();
+    CombatBehaviorSearchCenter() {}
     void Enter();
     void Update();
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;

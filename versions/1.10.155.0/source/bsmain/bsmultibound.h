@@ -12,14 +12,14 @@ class NiStream;
 class BSMultiBound : public NiObject {
 public:
     virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
-    virtual NiObject * CreateClone(NiCloningProcess & arCloneData);
-    void CopyMembers(BSMultiBound * pDest, NiCloningProcess & arCloneData);
-    virtual void LoadBinary(NiStream & arStream);
-    virtual void LinkObject(NiStream & arStream);
-    virtual bool RegisterStreamables(NiStream & arStream);
-    virtual void SaveBinary(NiStream & arStream);
-    virtual bool IsEqual(NiObject * apObject);
-    static NiObject * CreateObject();
+    virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
+    void CopyMembers(BSMultiBound *pDest, NiCloningProcess &arCloneData);
+    virtual void LoadBinary(NiStream &arStream);
+    virtual void LinkObject(NiStream &arStream);
+    virtual bool RegisterStreamables(NiStream &arStream);
+    virtual void SaveBinary(NiStream &arStream);
+    virtual bool IsEqual(NiObject *apObject);
+    static NiObject *CreateObject();
     BSMultiBound();
     virtual ~BSMultiBound();
     static unsigned int QFrameCount();
@@ -27,13 +27,13 @@ public:
     unsigned int QBoundFrameCount() { return uiBoundFrameCount; }
     void IncBoundFrameCount();
     BSMultiBoundShape::BSMBCullResult QCullResult();
-    BSMultiBoundShape * QShape() const;
-    void SetShape(BSMultiBoundShape * apShape);
-    bool GetPointWithin(const NiPoint3 & aPoint) const;
+    BSMultiBoundShape *QShape() const;
+    void SetShape(BSMultiBoundShape *apShape);
+    bool GetPointWithin(const NiPoint3 &aPoint) const;
     float QMultiBoundRadius();
     static const NiRTTI ms_RTTI;
 protected:
     static unsigned int uiFrameCount;
-    unsigned int uiBoundFrameCount;  // 0x10
-    NiPointer<BSMultiBoundShape> spShape;  // 0x18
+    unsigned int uiBoundFrameCount;
+    NiPointer<BSMultiBoundShape> spShape;
 };

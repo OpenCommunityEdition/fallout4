@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/physics/physics/dynamics/body/hknpbody.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/bitfield/hkbitfield.h"
 #include "havok/common/base/container/blockstream/hkblockstream.h"

@@ -29,19 +29,19 @@ public:
         CONVEYOR = 0x4000,
         SEARCHED_CONVEYOR = 0x8000,
     };
-    virtual const NiRTTI * GetRTTI() const;
-    virtual NiObject * CreateClone(NiCloningProcess &);
-    void CopyMembers(BSXFlags * pDest, NiCloningProcess & arCloneData);
-    virtual void LoadBinary(NiStream & arStream);
-    virtual void LinkObject(NiStream & arStream);
-    virtual bool RegisterStreamables(NiStream & arStream);
-    virtual void SaveBinary(NiStream & arStream);
-    virtual bool IsEqual(NiObject * apObject);
-    static NiObject * CreateObject();
+    virtual const NiRTTI *GetRTTI() const;
+    virtual NiObject *CreateClone(NiCloningProcess &);
+    void CopyMembers(BSXFlags *pDest, NiCloningProcess &arCloneData);
+    virtual void LoadBinary(NiStream &arStream);
+    virtual void LinkObject(NiStream &arStream);
+    virtual bool RegisterStreamables(NiStream &arStream);
+    virtual void SaveBinary(NiStream &arStream);
+    virtual bool IsEqual(NiObject *apObject);
+    static NiObject *CreateObject();
     BSXFlags(const int aValue);
     BSXFlags();
     virtual ~BSXFlags();
-    static unsigned int GetFlags(NiObjectNET * apObject, unsigned int aiFlags);
+    static unsigned int GetFlags(NiObjectNET *apObject, unsigned int aiFlags);
     unsigned int GetFlags(unsigned int aFlags) const;
     void SetFlags(unsigned int aiFlags, bool abTF);
     void ClearFlags(unsigned int aiFlags);
@@ -62,8 +62,8 @@ public:
     bool QSearchedBreakable() const;
     bool QConveyor() const;
     bool QSearchedConveyor() const;
-    static const BSFixedString & Tag();
-    static BSXFlags * Find(NiObjectNET * apObject);
+    static const BSFixedString &Tag();
+    static BSXFlags *Find(NiObjectNET *apObject);
     virtual bool KeepForExport() const;
 protected:
     void Init();

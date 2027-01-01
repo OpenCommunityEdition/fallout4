@@ -1,7 +1,11 @@
 #pragma once
 #include <float.h>
 #include "game/ai/aitimer.h"
+#include "game/ai/combat/combataimcontroller.h"
 #include "game/ai/combat/combatbehavior.h"
+#include "game/ai/combat/combatbehaviormisc.h"
+#include "game/ai/combat/combatpath.h"
+#include "game/ai/combat/combattargetselector.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
@@ -12,10 +16,6 @@ class CombatBehaviorGroundAttack;
 class CombatBehaviorHover;
 class CombatBehaviorLand;
 class CombatDebugText;
-class CombatDisableActionController;
-class CombatPath;
-class CombatTargetSelectorFixed;
-class CombatTrackTargetAimController;
 class NiPoint3;
 class TESObjectREFR;
 
@@ -125,7 +125,7 @@ protected:
 
 class CombatBehaviorFlyingAttack : public CombatBehaviorAction {
 public:
-    CombatBehaviorFlyingAttack();
+    CombatBehaviorFlyingAttack() {}
     void Enter();
     void Update();
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;

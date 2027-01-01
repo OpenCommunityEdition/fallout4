@@ -10,9 +10,7 @@ class hkFourTransposedPointsf;
 class hkSimdFloat32;
 class hkTransformf;
 class hkVector4f;
-struct hkContainerHeapAllocator;
 struct hkGeometry;
-template <class T> class hkArrayBase;
 
 struct hkGeometryProcessing {
     enum Primes {
@@ -28,39 +26,52 @@ struct hkGeometryProcessing {
         NEXT_PRIME_AFTER_4096 = 0x1003,
         NEXT_PRIME_AFTER_8192 = 0x2011,
     };
+    // Buckets of elements that have getHash() and operator==.
     template <class T, class Allocator>
     class HashTable {
     public:
         class Iterator;
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(HashTable);
-        HashTable(int);
-        HashTable();
-        ~HashTable();
-        void setBucketsCount(int);
-        void clear();
-        void removeAll();
-        void reserve(int);
-        int getSize() const;
+        __forceinline HashTable() : m_numItems(0) {}
+        __forceinline HashTable(int numBuckets) : m_numItems(0) { setBucketsCount(numBuckets); }
+        __forceinline ~HashTable() {}
+        void setBucketsCount(int numBuckets);
+
+        __forceinline void clear() {
+            m_buckets.clearAndDeallocate();
+            m_numItems = 0;
+        }
+
+        __forceinline void removeAll() {
+            for (int i = 0; i < m_buckets.getSize(); ++i) {
+                m_buckets[i].clear();
+            }
+            m_numItems = 0;
+        }
+
+        void reserve(int numItems);
+        __forceinline int getSize() const { return m_numItems; }
         Iterator getIterator();
-        const hkArray<T, Allocator> &lookupBucket(int) const;
-        hkArray<T, Allocator> &lookupBucket(int);
-        T *find(const T &);
-        const T *find(const T &) const;
-        T *find(int, const T &);
-        const T *find(int, const T &) const;
-        T *insert(const T &);
-        T *insert(int, const T &);
-        void remove(const T &);
-        void remove(int, const T &);
-        void append(const HashTable<T, Allocator> &);
+        __forceinline hkArray<T, Allocator> &lookupBucket(int hash) { return m_buckets[static_cast<int>(static_cast<unsigned int>(hash) % m_buckets.getSize())]; }
+        __forceinline const hkArray<T, Allocator> &lookupBucket(int hash) const { return m_buckets[static_cast<int>(static_cast<unsigned int>(hash) % m_buckets.getSize())]; }
+        __forceinline T *find(const T &item) { return find(item.getHash(), item); }
+        __forceinline const T *find(const T &item) const { return find(item.getHash(), item); }
+        T *find(int hash, const T &item);
+        __forceinline const T *find(int hash, const T &item) const { return const_cast<HashTable<T, Allocator> *>(this)->find(hash, item); }
+        __forceinline T *insert(const T &item) { return insert(item.getHash(), item); }
+        T *insert(int hash, const T &item);
+        __forceinline void remove(const T &item) { remove(item.getHash(), item); }
+        void remove(int hash, const T &item);
+        void append(const HashTable<T, Allocator> &other);
         hkArray<hkArray<T, Allocator>, Allocator> m_buckets;
         int m_numItems;
     };
+    // Takes objects from pools of N. A pool is given back with the last of its objects: those that were released before are not used again.
     template <class T, int N, class Allocator>
     struct PoolAllocator {
         struct Item {
-            unsigned char m_data[sizeof(T)];
-            void *m_pool;
+            __declspec(align(16)) unsigned char m_data[sizeof(T)];
+            __declspec(align(16)) void *m_pool;
         };
         struct Pool {
             HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Pool);
@@ -72,17 +83,25 @@ struct hkGeometryProcessing {
     private:
         PoolAllocator(const PoolAllocator<T, N, Allocator> &);
     public:
-        PoolAllocator() : m_firstPool(0) {}
+        __forceinline PoolAllocator() : m_firstPool(0) {}
         ~PoolAllocator();
-        T *allocate(const T &);
-        T *allocate();
-        void release(T *);
-        bool needRelease() const;
+        __forceinline T *allocate() {
+            Item *item = allocateItem();
+            return item ? ::new (reinterpret_cast<hkPlacementNewArg *>(item)) T : 0;
+        }
+
+        __forceinline T *allocate(const T &t) {
+            Item *item = allocateItem();
+            return item ? ::new (reinterpret_cast<hkPlacementNewArg *>(item)) T(t) : 0;
+        }
+
+        void release(T *p);
+        __forceinline bool needRelease() const { return false; }
         void clear();
     private:
         Item *allocateItem();
         Pool *allocateNewPool();
-        void releasePool(Pool *);
+        void releasePool(Pool *pool);
         void operator=(const PoolAllocator<T, N, Allocator> &);
         Pool *m_firstPool;
     };
@@ -101,17 +120,30 @@ struct hkGeometryProcessing {
     };
     template <class T> class Span;
     struct IsoVertex {
-        IsoVertex(int, float);
-        IsoVertex();
+        IsoVertex() {}
+        IsoVertex(int edge, float solution) : m_edge(edge), m_solution(solution) {}
         static int solveTriangle(const float *, IsoVertex *, float);
         int m_edge;
         float m_solution;
     };
     struct Prng {
         Prng(unsigned int);
-        unsigned int nextUint32();
-        int nextInt32();
-        float nextReal();
+
+        // JKISS32 of George Marsaglia and David Jones
+        unsigned int nextUint32() {
+            m_y ^= m_y << 5;
+            m_y ^= m_y >> 7;
+            m_y ^= m_y << 22;
+            const int t = static_cast<int>(m_z + m_w + m_c);
+            m_z = m_w;
+            m_c = t < 0;
+            m_w = t & 0x7fffffff;
+            m_x += 1411392427;
+            return m_x + m_y + m_w;
+        }
+
+        int nextInt32() { return static_cast<int>(nextUint32() >> 1); }
+        float nextReal() { return static_cast<float>(nextUint32()) * (1.0f / 4294967296.0f); }
         void nextUnitVector3(hkVector4f &, const hkVector4f &);
         void nextBaryCenter3D(hkVector4f &);
         Prng nextPrng();
@@ -213,3 +245,5 @@ struct hkGeometryProcessing {
     static void detachTriangles(hkGeometry &);
     static void laplacianSmoothing(hkGeometry &, int, float);
 };
+
+#include "havok/common/internal/geometryprocessing/hkgeometryprocessing.inl"

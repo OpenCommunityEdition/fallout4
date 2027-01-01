@@ -1,4 +1,6 @@
 #pragma once
+#include <windows.h>
+#include <xinput.h>
 #include "bsdevices/bsgamepaddevice.h"
 #include "bsdevices/pc/bspcgamepaddevicedelegate.h"
 

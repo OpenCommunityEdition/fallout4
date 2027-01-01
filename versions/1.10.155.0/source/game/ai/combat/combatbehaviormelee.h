@@ -4,6 +4,7 @@
 #include "bsmain/bspointerhandle.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/ai/aitimer.h"
+#include "game/ai/combat/combataimcontroller.h"
 #include "game/ai/combat/combatbehaviorcontext.h"
 #include "game/ai/combat/combatbehaviorflowcontrol.h"
 #include "game/ai/combat/combatobject.h"
@@ -25,7 +26,6 @@ class CombatBehaviorAttack;
 class CombatBehaviorContextMelee;
 class CombatDebugText;
 class CombatInventoryItem;
-class CombatMeleeAimController;
 class CombatMotionStateChangeEvent;
 template <int T, int U> class BSUntypedPointerHandle;
 
@@ -120,7 +120,7 @@ protected:
 
 class CombatBehaviorAttack : public CombatBehaviorContextAction<CombatBehaviorContextMelee>, public CombatBehaviorEventSink<CombatBehaviorAttack, CombatMotionStateChangeEvent> {
 public:
-    CombatBehaviorAttack();
+    CombatBehaviorAttack() : pAttackData(0) {}
     void Enter();
     void Update();
     void Exit();

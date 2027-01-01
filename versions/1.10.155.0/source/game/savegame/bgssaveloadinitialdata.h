@@ -31,6 +31,7 @@ enum INITIAL_DATA_TYPE {
     INITIAL_DATA_TYPE_COUNT,
 };
 
+#pragma pack(push, 1)
 struct ExteriorCellInitialDataChar {
     unsigned short sWorldSpaceIDIndex;
     char cCellX;
@@ -84,6 +85,8 @@ struct MovedReferenceInitialData {
     short sOriginalCellX;
     short sOriginalCellY;
 };
+
+#pragma pack(pop)
 
 struct ReferenceInitialData {
     void Initialize(MovedReferenceInitialData *apReferenceLocationInitialData);

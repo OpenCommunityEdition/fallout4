@@ -4,7 +4,9 @@
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstset.h"
+#include "bscore/bstsmallsharedarray.h"
 #include "bsscript/bsscriptboundscript.h"
+#include "bsscript/bsscriptobject.h"
 #include "bsscript/bsscriptobjectbindpolicy.h"
 #include "bssystem/bstsmartpointer.h"
 
@@ -30,9 +32,8 @@ namespace GameScript {
 class ObjectBindPolicy : public BSScript::ObjectBindPolicy {
 public:
     struct QueuedObject {
-        QueuedObject(const BSTSmartPointer<BSScript::Object> &akCreatedObject, const BSScript::MergedBoundScript &akBoundInfo) {
-                        : kCreatedObject(akCreatedObject), kBoundInfo(akBoundInfo) {}
-        }
+        QueuedObject(const BSTSmartPointer<BSScript::Object> &akCreatedObject, const BSScript::MergedBoundScript &akBoundInfo)
+            : kCreatedObject(akCreatedObject), kBoundInfo(akBoundInfo) {}
 
         BSTSmartPointer<BSScript::Object> kCreatedObject;
         BSScript::MergedBoundScript kBoundInfo;

@@ -26,7 +26,7 @@ public:
 class CombatPathingGoalPolicyAvoidThreat : public CombatPathingGoalPolicy {
 public:
     CombatPathingGoalPolicyAvoidThreat(Actor * apActor, float afCurrentThreatScore);
-    CombatPathingGoalPolicyAvoidThreat();
+    CombatPathingGoalPolicyAvoidThreat() {}
     bool IsGoal(const CombatNavmeshSearchNode & arNode);
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);

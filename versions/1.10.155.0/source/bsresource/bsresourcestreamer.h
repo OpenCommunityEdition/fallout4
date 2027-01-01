@@ -87,10 +87,7 @@ public:
         static bool IsBlack(const StreamRequest *apReq) { return (apReq->ParentAndBlack & BlackBitMaskC) != 0; }
         static bool IsRed(const StreamRequest *apReq) { return (apReq->ParentAndBlack & BlackBitMaskC) == 0; }
         static void SetBlack(StreamRequest *apReq, bool abBlack) {
-            if (abBlack)
-                apReq->ParentAndBlack |= BlackBitMaskC;
-            else
-                apReq->ParentAndBlack &= ~BlackBitMaskC;
+            apReq->ParentAndBlack = abBlack ? (apReq->ParentAndBlack | BlackBitMaskC) : (apReq->ParentAndBlack & ~BlackBitMaskC);
         }
         static void SetRed(StreamRequest *apReq, bool abRed) { SetBlack(apReq, !abRed); }
 
@@ -269,7 +266,7 @@ bool Streamer<Handle, QUEUE_SIZE>::QProcessed(const EntryType *apEntry) {
 template <class Handle, int QUEUE_SIZE>
 typename Streamer<Handle, QUEUE_SIZE>::StreamRequest *Streamer<Handle, QUEUE_SIZE>::PruneHeadProcessed(StreamRequest **appDeadHead) {
     StreamRequest *preq = pLowest;
-    while (preq && QProcessed(preq->pEntry)) {
+    while (preq &&QProcessed(preq->pEntry)) {
         StreamRequest *pnext = SchedTree::GetSuccessor(preq);
         UnscheduleRequest(preq, pnext);
         TableRemove(preq);
@@ -400,14 +397,14 @@ void Streamer<Handle, QUEUE_SIZE>::Reschedule(unsigned int aOld, unsigned int aN
         while (preq && preq->QPriority() <= aOld) {
             StreamRequest *pnext = SchedTree::GetSuccessor(preq);
             UnscheduleRequest(preq, pnext);
-            if (!QProcessed(preq->pEntry)) {
-                preq->SetPriority(aNew);
-                preq->pRight = plive;
-                plive = preq;
-            } else {
+            if (QProcessed(preq->pEntry)) {
                 TableRemove(preq);
                 preq->pRight = pdead;
                 pdead = preq;
+            } else {
+                preq->SetPriority(aNew);
+                preq->pRight = plive;
+                plive = preq;
             }
             preq = pnext;
         }
@@ -419,14 +416,14 @@ void Streamer<Handle, QUEUE_SIZE>::Reschedule(unsigned int aOld, unsigned int aN
 
         for (StreamRequest *preq = Queue.Consume(); preq; preq = Queue.Consume()) {
             _mm_mfence();
-            if (!QProcessed(preq->pEntry)) {
+            if (QProcessed(preq->pEntry)) {
+                preq->pRight = pdead;
+                pdead = preq;
+            } else {
                 if (preq->QPriority() > aNew && preq->QPriority() <= aOld)
                     preq->SetPriority(aNew);
                 ScheduleRequest(preq);
                 TableInsert(preq);
-            } else {
-                preq->pRight = pdead;
-                pdead = preq;
             }
         }
     }
@@ -468,8 +465,8 @@ void Streamer<Handle, QUEUE_SIZE>::RescheduleEntry(EntryType *apEntry, unsigned 
 
 template <class Handle, int QUEUE_SIZE>
 typename Streamer<Handle, QUEUE_SIZE>::EntryType *Streamer<Handle, QUEUE_SIZE>::PopBestRequest(ArgsType &arArgsResult) {
-    StreamRequest *pdead = 0;
     EntryType *pentry = 0;
+    StreamRequest *pdead = 0;
     ConsumeToSchedule(&pdead);
     do {
         AutoLockType lock(SchedProtect);
@@ -481,7 +478,7 @@ typename Streamer<Handle, QUEUE_SIZE>::EntryType *Streamer<Handle, QUEUE_SIZE>::
             preq->pRight = pdead;
             pdead = preq;
         }
-    } while (!pentry && ConsumeToSchedule(&pdead));
+    } while (!pentry &&ConsumeToSchedule(&pdead));
     ReleaseRequestList(pdead);
     return pentry;
 }
@@ -489,8 +486,8 @@ typename Streamer<Handle, QUEUE_SIZE>::EntryType *Streamer<Handle, QUEUE_SIZE>::
 template <class Handle, int QUEUE_SIZE>
 typename Streamer<Handle, QUEUE_SIZE>::EntryType *Streamer<Handle, QUEUE_SIZE>::PopRequestIfSameOrBetter(unsigned int aPriority,
                                                                                                          ArgsType &arArgsResult) {
-    StreamRequest *pdead = 0;
     EntryType *pentry = 0;
+    StreamRequest *pdead = 0;
     ConsumeToSchedule(&pdead);
     do {
         AutoLockType lock(SchedProtect);
@@ -502,7 +499,7 @@ typename Streamer<Handle, QUEUE_SIZE>::EntryType *Streamer<Handle, QUEUE_SIZE>::
             preq->pRight = pdead;
             pdead = preq;
         }
-    } while (!pentry && ConsumeToSchedule(&pdead));
+    } while (!pentry &&ConsumeToSchedule(&pdead));
     ReleaseRequestList(pdead);
     return pentry;
 }

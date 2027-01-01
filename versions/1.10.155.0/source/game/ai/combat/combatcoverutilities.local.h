@@ -38,17 +38,17 @@ protected:
 
 template <class T>
 struct GreaterOrEqualFunctor {
-    GreaterOrEqualFunctor(T);
-    bool operator()(T) const;
-    bool TestRange(T, T) const;
+    GreaterOrEqualFunctor(T aValue) : Value(aValue) {}
+    bool operator()(T aValue) const { return aValue >= Value; }
+    bool TestRange(T aMinValue, T aMaxValue) const { return aMaxValue >= Value; }
     T Value;
 };
 
 template <class T>
 struct EqualFunctor {
-    // TODO EqualFunctor: DEPENDENT EqualFunctor(T)
-    // TODO operator(): DEPENDENT operator()(T)
-    // TODO TestRange: DEPENDENT TestRange(T, T)
+    EqualFunctor(T aValue) : Value(aValue) {}
+    bool operator()(T aValue) const { return aValue == Value; }
+    bool TestRange(T aMinValue, T aMaxValue) const { return aMinValue <= Value && Value <= aMaxValue; }
     T Value;
 };
 

@@ -19,7 +19,7 @@ enum DETECTION_PRIORITY {
 
 class DetectionLevels {
 public:
-    DetectionLevels(int aiVisualLevel, int aiSoundLevel);
+    DetectionLevels(int aiVisualLevel = -1000, int aiSoundLevel = -1000) : sVisualLevel(aiVisualLevel), sSoundLevel(aiSoundLevel) {}
     void Clear();
     int QDetectionLevel() const;
     int QVisualDetectionLevel() const { return sVisualLevel; }

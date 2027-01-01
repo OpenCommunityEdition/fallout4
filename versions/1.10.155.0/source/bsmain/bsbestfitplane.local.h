@@ -9,10 +9,10 @@ public:
     bool QLAlgorithm();
     void DecreasingSort();
     void GuaranteeRotation();
-    float mElement[3][3];  // 0x0
-    float m_afDiag[3];  // 0x24
-    float m_afSubd[3];  // 0x30
-    bool m_bIsRotation;  // 0x3c
+    float mElement[3][3];
+    float m_afDiag[3];
+    float m_afSubd[3];
+    bool m_bIsRotation;
 };
 
 }  // namespace SinglePrecision

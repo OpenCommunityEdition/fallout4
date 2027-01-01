@@ -178,7 +178,8 @@ public:
     unsigned int QSize() const { return uiFrames; }
     bool PopFrame();
     PushResult PushFrame(const BSTSmartPointer<IFunction> &apFunc,
-                         const BSTSmartPointer<ObjectTypeInfo> &apObjType, const Variable &akSelf, const BSScrapArray<Variable> &akArguments);
+                         const BSTSmartPointer<ObjectTypeInfo> &apObjType, const Variable &akSelf,
+                         const BSScrapArray<Variable> &akArguments);
     const StackFrame *QTopFrame() const { return pTop; }
     StackFrame *QTopFrame() { return pTop; }
     State QState() const { return eState; }

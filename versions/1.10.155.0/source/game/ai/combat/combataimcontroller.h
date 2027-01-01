@@ -86,9 +86,9 @@ public:
     virtual void ClearCombatController() { pCombatController = 0; }
     virtual CombatAimController * Clone() const;
     virtual void FinishLoadGame(BGSLoadGameBuffer *);
-    bool QFlag(int aFlags) const;
-    bool QFlags(int aFlags) const;
-    void SetFlag(int aFlags, bool abValue);
+    bool QFlag(int aFlags) const { return Flags.Check(aFlags); }
+    bool QFlags(int aFlags) const { return Flags.CheckAll(aFlags); }
+    void SetFlag(int aFlags, bool abValue) { Flags.Set(aFlags, abValue); }
     CombatAimController(CombatController * apCombatController, CombatAimController::PRIORITY aePriority, const NiPoint3 & arAimLocation);
     CombatAimController(CombatController * apCombatController, CombatAimController::PRIORITY aePriority);
     CombatAimController();

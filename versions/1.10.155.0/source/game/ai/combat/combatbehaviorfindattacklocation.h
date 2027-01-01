@@ -48,7 +48,8 @@ public:
         CHECK_AIM,
     };
     CombatPathingGoalPolicyFindAttackLocation(CombatAimController * apAimController, const CombatRange & arOptimalRange, const CombatRange & arMaximumRange);
-    CombatPathingGoalPolicyFindAttackLocation();
+    CombatPathingGoalPolicyFindAttackLocation() 
+        : OptimalRange(0.0f, 0.0f), MaximumRange(0.0f, 0.0f), LOSLocationOffset(NiPoint3::ZERO), GoalLocation(NiPoint3::ZERO) {}
     CombatPathingGoalPolicy::RESULT IsGoal(const CombatNavmeshSearchNode & arNode);
     float GetGoalHeuristic(const CombatNavmeshSearchNode &) const;
     float GetHeuristic(const CombatNavmeshSearchNode & arNode) const;

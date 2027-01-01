@@ -19,12 +19,12 @@ template <class T> class NiPointer;
 
 class PArrayPoint : public NiExtraData {
 public:
-    virtual const NiRTTI * GetRTTI() const;
-    virtual NiObject * CreateClone(NiCloningProcess &);
-    void CopyMembers(PArrayPoint * pDest, NiCloningProcess & arCloneData);
+    virtual const NiRTTI *GetRTTI() const;
+    virtual NiObject *CreateClone(NiCloningProcess &);
+    void CopyMembers(PArrayPoint *pDest, NiCloningProcess &arCloneData);
     PArrayPoint();
-    static NiObject * CreateObject();
-    static const BSFixedString & Tag();
+    static NiObject *CreateObject();
+    static const BSFixedString &Tag();
     static const NiRTTI ms_RTTI;
 protected:
     static const BSFixedString TagS;
@@ -37,36 +37,36 @@ public:
         PAT_SPECIFICOBJS,
         PAT_NODES,
     };
-    virtual const NiRTTI * GetRTTI() const;
-    virtual NiObject * CreateClone(NiCloningProcess & arCloneData);
-    void CopyMembers(BSPSysArrayEmitter * apDest, NiCloningProcess & arCloneData);
-    virtual void LoadBinary(NiStream & arStream);
-    virtual void LinkObject(NiStream & arStream);
-    virtual bool RegisterStreamables(NiStream & arStream);
-    virtual void SaveBinary(NiStream & arStream);
-    virtual bool IsEqual(NiObject * apObject);
-    static NiObject * CreateObject();
+    virtual const NiRTTI *GetRTTI() const;
+    virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
+    void CopyMembers(BSPSysArrayEmitter *apDest, NiCloningProcess &arCloneData);
+    virtual void LoadBinary(NiStream &arStream);
+    virtual void LinkObject(NiStream &arStream);
+    virtual bool RegisterStreamables(NiStream &arStream);
+    virtual void SaveBinary(NiStream &arStream);
+    virtual bool IsEqual(NiObject *apObject);
+    static NiObject *CreateObject();
 protected:
     BSPSysArrayEmitter();
 public:
-    BSPSysArrayEmitter(const char * apName, NiAVObject * apEmitter, BSPSysArrayEmitter::PARTICLEARRAYTYPE aeType, float afSpeed, float afSpeedV, float afDeclination, float afDeclinationV, float afPlanarAngle, float afPlanarAngleV, NiColorA aInitialColor, float afInitialRadius, float afLifeSpan, float afLifeSpanV, float afRadiusV);
+    BSPSysArrayEmitter(const char *apName, NiAVObject *apEmitter, BSPSysArrayEmitter::PARTICLEARRAYTYPE aeType, float afSpeed, float afSpeedV, float afDeclination, float afDeclinationV, float afPlanarAngle, float afPlanarAngleV, NiColorA aInitialColor, float afInitialRadius, float afLifeSpan, float afLifeSpanV, float afRadiusV);
     void SetArrayType(BSPSysArrayEmitter::PARTICLEARRAYTYPE);
     BSPSysArrayEmitter::PARTICLEARRAYTYPE GetArrayType();
-    virtual void SetEmitterObj(NiAVObject * apEmitter);
-    virtual void ProcessClone(NiCloningProcess & arCloneData);
+    virtual void SetEmitterObj(NiAVObject *apEmitter);
+    virtual void ProcessClone(NiCloningProcess &arCloneData);
     void SetupArray();
-    NiNode * Add(NiAVObject * apObject);
+    NiNode *Add(NiAVObject *apObject);
     void ClearAll();
 protected:
     virtual void ComputeVolumeInitialPositionAndVelocity(NiTransform &, NiPoint3 &, NiPoint3 &);
-    virtual void PostLinkObject(NiStream & arStream);
-    void SetObjectPointers(NiAVObject * apObject);
-    void GetAPoint(NiPoint3 & arPos, NiPoint3 & arVel);
-    void GetPointFromObject(NiAVObject * pObject, NiPoint3 & arPos, NiPoint3 & arVel);
-    void GetPointFromGeometry(NiAVObject * pObject, NiPoint3 & arPos, NiPoint3 & arVel);
+    virtual void PostLinkObject(NiStream &arStream);
+    void SetObjectPointers(NiAVObject *apObject);
+    void GetAPoint(NiPoint3 &arPos, NiPoint3 &arVel);
+    void GetPointFromObject(NiAVObject *pObject, NiPoint3 &arPos, NiPoint3 &arVel);
+    void GetPointFromGeometry(NiAVObject *pObject, NiPoint3 &arPos, NiPoint3 &arVel);
 public:
     static const NiRTTI ms_RTTI;
 protected:
-    BSPSysArrayEmitter::PARTICLEARRAYTYPE eType;  // 0x78
-    NiTPrimitiveArray<NiPointer<NiAVObject> > aObjects;  // 0x80
+    BSPSysArrayEmitter::PARTICLEARRAYTYPE eType;
+    NiTPrimitiveArray<NiPointer<NiAVObject> > aObjects;
 };

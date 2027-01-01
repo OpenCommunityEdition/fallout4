@@ -18,29 +18,29 @@ class NiTransform;
 class BSMultiBoundOBB : public BSMultiBoundAABB {
 public:
     virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
-    virtual NiObject * CreateClone(NiCloningProcess & arCloneData);
-    void CopyMembers(BSMultiBoundOBB * pDest, NiCloningProcess & arCloneData);
-    virtual void LoadBinary(NiStream & arStream);
-    virtual void LinkObject(NiStream & arStream);
-    virtual bool RegisterStreamables(NiStream & arStream);
-    virtual void SaveBinary(NiStream & arStream);
-    virtual bool IsEqual(NiObject * apObject);
-    static NiObject * CreateObject();
-    BSMultiBoundOBB(const NiPoint3 & arCenter, const NiPoint3 & arHalfExtents, const NiMatrix3 & arAxis);
+    virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
+    void CopyMembers(BSMultiBoundOBB *pDest, NiCloningProcess &arCloneData);
+    virtual void LoadBinary(NiStream &arStream);
+    virtual void LinkObject(NiStream &arStream);
+    virtual bool RegisterStreamables(NiStream &arStream);
+    virtual void SaveBinary(NiStream &arStream);
+    virtual bool IsEqual(NiObject *apObject);
+    static NiObject *CreateObject();
+    BSMultiBoundOBB(const NiPoint3 &arCenter, const NiPoint3 &arHalfExtents, const NiMatrix3 &arAxis);
     BSMultiBoundOBB();
     virtual BSMultiBoundShape::BSMBShapeType QType() const;
     const NiMatrix3 & QAxis() const { return Axis; }
-    void SetAxis(const NiMatrix3 & arAxis);
-    void GetVertices(NiPoint3 * apPoints) const;
-    void GetPlanes(NiPlane * apPlanes) const;
-    virtual BSMultiBoundShape::BSMBIntersectResult CheckBound(const BSMultiBound & aTargetBound) const;
-    virtual BSMultiBoundShape::BSMBIntersectResult CheckBound(const NiBound & aTargetBound) const;
-    virtual bool WithinFrustum(const NiFrustumPlanes & aPlanes) const;
-    virtual bool CompletelyWithinFrustum(const NiFrustumPlanes & aPlanes) const;
-    virtual bool IntersectPlane(const NiPlane & aPlane) const;
-    virtual bool GetPointWithin(const NiPoint3 & aPoint) const;
-    virtual bool MoveToWorld(const NiTransform & akWorld);
+    void SetAxis(const NiMatrix3 &arAxis);
+    void GetVertices(NiPoint3 *apPoints) const;
+    void GetPlanes(NiPlane *apPlanes) const;
+    virtual BSMultiBoundShape::BSMBIntersectResult CheckBound(const BSMultiBound &aTargetBound) const;
+    virtual BSMultiBoundShape::BSMBIntersectResult CheckBound(const NiBound &aTargetBound) const;
+    virtual bool WithinFrustum(const NiFrustumPlanes &aPlanes) const;
+    virtual bool CompletelyWithinFrustum(const NiFrustumPlanes &aPlanes) const;
+    virtual bool IntersectPlane(const NiPlane &aPlane) const;
+    virtual bool GetPointWithin(const NiPoint3 &aPoint) const;
+    virtual bool MoveToWorld(const NiTransform &akWorld);
     static const NiRTTI ms_RTTI;
 protected:
-    NiMatrix3 Axis;  // 0x40
+    NiMatrix3 Axis;
 };

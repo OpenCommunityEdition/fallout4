@@ -1,4 +1,6 @@
 #pragma once
+#include "bscore/memorymanager.h"
+#include "bssystem/bsbasicstreamer.h"
 #include "bscore/bsassert.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstscattertable.h"
@@ -240,10 +242,10 @@ public:
     template <class Key, class Value>
     bool GetChunkDataMap(CHUNK_ID aeValueChunkID, BSTHashMap<Key, Value> &arMap) {
         unsigned int uicount = GetChunkSize() / sizeof(Key);
-        BSScrapBuffer kkeysBuf(uicount * sizeof(Key));
-        BSScrapBuffer kvaluesBuf(uicount * sizeof(Value));
-        Key *pkeysBuf = static_cast<Key *>(kkeysBuf.QBuffer());
-        Value *pvaluesBuf = static_cast<Value *>(kvaluesBuf.QBuffer());
+        MemoryManager::AutoScrapBuffer kkeysBuf(uicount * sizeof(Key), 8);
+        MemoryManager::AutoScrapBuffer kvaluesBuf(uicount * sizeof(Value), 8);
+        Key *pkeysBuf = static_cast<Key *>(kkeysBuf.QPtr());
+        Value *pvaluesBuf = static_cast<Value *>(kvaluesBuf.QPtr());
         arMap.Clear();
         bool bres = GetChunkDataArray(pkeysBuf, uicount);
         if (bres) {

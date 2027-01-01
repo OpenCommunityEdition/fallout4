@@ -1,5 +1,7 @@
 #pragma once
+#include <limits.h>
 #include "game/ai/aitimer.h"
+#include "game/ai/combat/combataimcontroller.h"
 #include "game/ai/combat/combatbehaviorcontext.h"
 #include "game/ai/combat/combatbehaviorflowcontrol.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
@@ -11,7 +13,6 @@ class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
 class CombatBehaviorContextGrenade;
 class CombatInventoryItem;
-class CombatProjectileAimController;
 class CombatSuppressiveFireRequest;
 
 class CombatBehaviorContextGrenade : public CombatBehaviorContext<CombatBehaviorContextGrenade>, public CombatBehaviorEventSink<CombatBehaviorContextGrenade, CombatSuppressiveFireRequest> {
@@ -19,7 +20,7 @@ protected:
     CombatBehaviorContextGrenade(CombatBehaviorContextGrenade & apEquippedItem);
 public:
     CombatBehaviorContextGrenade(const CombatInventoryItem * apEquippedItem);
-    CombatBehaviorContextGrenade();
+    CombatBehaviorContextGrenade() : Weapon(0, 0), EquipIndex(UINT_MAX) {}
     bool StartThrow();
     void FinishThrow();
     bool CheckShouldThrow() const;

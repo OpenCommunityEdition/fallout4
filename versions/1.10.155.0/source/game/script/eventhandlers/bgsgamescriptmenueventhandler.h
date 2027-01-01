@@ -33,7 +33,10 @@ class EventRegistrationObjectList;
 
 namespace GameScript {
 
-class MenuEventHandler : public BSTSingletonSDM<MenuEventHandler, BSTSingletonSDMOpStaticBuffer>, private BSTEventSink<MenuOpenCloseEvent>, public BSTEventSink<LooksMenuEvent>, public BSTEventSink<TutorialEvent> {
+class MenuEventHandler : public BSTSingletonSDM<MenuEventHandler, BSTSingletonSDMOpStaticBuffer>,
+                         private BSTEventSink<MenuOpenCloseEvent>,
+                         public BSTEventSink<LooksMenuEvent>,
+                         public BSTEventSink<TutorialEvent> {
     MenuEventHandler(const MenuEventHandler &);
 public:
     MenuEventHandler();

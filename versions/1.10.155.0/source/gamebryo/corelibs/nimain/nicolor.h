@@ -13,28 +13,34 @@ public:
 
     NiColor operator+(const NiColor &c) const {
         NiColor kResult = *this;
-        return kResult += c;
+        kResult += c;
+        return kResult;
     }
     NiColor operator-() const { return NiColor(-r, -g, -b); }
     NiColor operator-(const NiColor &c) const {
         NiColor kResult = *this;
-        return kResult -= c;
+        kResult -= c;
+        return kResult;
     }
     NiColor operator*(const NiColor &fScalar) const {
         NiColor kResult = *this;
-        return kResult *= fScalar;
+        kResult *= fScalar;
+        return kResult;
     }
     NiColor operator*(float fScalar) const {
         NiColor kResult = *this;
-        return kResult *= fScalar;
+        kResult *= fScalar;
+        return kResult;
     }
     NiColor operator/(const NiColor &fScalar) const {
         NiColor kResult = *this;
-        return kResult /= fScalar;
+        kResult /= fScalar;
+        return kResult;
     }
     NiColor operator/(float fScalar) const {
         NiColor kResult = *this;
-        return kResult /= fScalar;
+        kResult /= fScalar;
+        return kResult;
     }
 
     NiColor Linearize() const;
@@ -144,6 +150,14 @@ public:
         a = aa;
     }
 
+    NiColorA &operator=(float fValue) {
+        r = fValue;
+        g = fValue;
+        b = fValue;
+        a = fValue;
+        return *this;
+    }
+
     // The color gets no alpha here, unlike in the constructor.
     NiColorA &operator=(const NiColor &arColor) {
         r = arColor.r;
@@ -158,28 +172,34 @@ public:
 
     NiColorA operator+(const NiColorA &c) const {
         NiColorA kResult = *this;
-        return kResult += c;
+        kResult += c;
+        return kResult;
     }
     NiColorA operator-() const { return NiColorA(-r, -g, -b, -a); }
     NiColorA operator-(const NiColorA &c) const {
         NiColorA kResult = *this;
-        return kResult -= c;
+        kResult -= c;
+        return kResult;
     }
     NiColorA operator*(const NiColorA &fScalar) const {
         NiColorA kResult = *this;
-        return kResult *= fScalar;
+        kResult *= fScalar;
+        return kResult;
     }
     NiColorA operator*(float fScalar) const {
         NiColorA kResult = *this;
-        return kResult *= fScalar;
+        kResult *= fScalar;
+        return kResult;
     }
     NiColorA operator/(const NiColorA &fScalar) const {
         NiColorA kResult = *this;
-        return kResult /= fScalar;
+        kResult /= fScalar;
+        return kResult;
     }
     NiColorA operator/(float fScalar) const {
         NiColorA kResult = *this;
-        return kResult /= fScalar;
+        kResult /= fScalar;
+        return kResult;
     }
 
     NiColorA Linearize() const;
@@ -285,3 +305,6 @@ public:
     float b;
     float a;
 };
+
+inline NiColor operator*(float fScalar, const NiColor &c) { return c * fScalar; }
+inline NiColorA operator*(float fScalar, const NiColorA &c) { return c * fScalar; }

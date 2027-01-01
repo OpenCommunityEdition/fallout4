@@ -29,29 +29,29 @@ public:
 class MasterTexture : public BSTextureArray::Texture {
 public:
     struct IDToVirtualEntry {
-        IDToVirtualEntry(const BSResource::ID & arID, unsigned int auiVirtualIndex);
-        IDToVirtualEntry(const BSTextureArray::MasterTexture::IDToVirtualEntry & arRhs);
+        IDToVirtualEntry(const BSResource::ID &arID, unsigned int auiVirtualIndex);
+        IDToVirtualEntry(const BSTextureArray::MasterTexture::IDToVirtualEntry &arRhs);
         IDToVirtualEntry();
         ~IDToVirtualEntry();
         const BSTextureArray::MasterTexture::IDToVirtualEntry & operator=(const BSTextureArray::MasterTexture::IDToVirtualEntry & arRhs);
-        const BSResource::ID & QKey() const;
-        BSResource::ID ID;  // 0x0
-        unsigned int uiVirtualIndex;  // 0xc
+        const BSResource::ID &QKey() const;
+        BSResource::ID ID;
+        unsigned int uiVirtualIndex;
     };
     struct PhysicalEntry {
-        BSTextureArray::MasterTexture::PhysicalEntry * pLeft;  // 0x0
-        BSTextureArray::MasterTexture::PhysicalEntry * pRight;  // 0x8
-        unsigned int uiPinCount;  // 0x10
-        unsigned int uiVirtualIndex;  // 0x14
-        volatile unsigned int uiReadComplete;  // 0x18
+        BSTextureArray::MasterTexture::PhysicalEntry *pLeft;
+        BSTextureArray::MasterTexture::PhysicalEntry *pRight;
+        unsigned int uiPinCount;
+        unsigned int uiVirtualIndex;
+        volatile unsigned int uiReadComplete;
     };
     struct VirtualToPhysicalEntry {
-        VirtualToPhysicalEntry(const BSResource::ID & arID);
-        BSResource::ID ID;  // 0x0
-        unsigned int uiRefCount;  // 0xc
-        BSTextureArray::MasterTexture::PhysicalEntry * pEntry;  // 0x10
-        unsigned int uiPriority;  // 0x18
-        unsigned int uiLastPrefetchFrame;  // 0x1c
+        VirtualToPhysicalEntry(const BSResource::ID &arID);
+        BSResource::ID ID;
+        unsigned int uiRefCount;
+        BSTextureArray::MasterTexture::PhysicalEntry *pEntry;
+        unsigned int uiPriority;
+        unsigned int uiLastPrefetchFrame;
     };
     typedef BSReadWriteLock LockType;
     typedef BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> AutoWriteLockType;
@@ -61,64 +61,64 @@ public:
     typedef BSBTreeFile::BPTree<BSTextureArray::PagerType, BSBTreeFile::PGFSEDL<BSTextureArray::MasterTexture::IDToVirtualEntry, BSResource::ID, 2048>, 7>::Cursor CursorType;
 private:
     static unsigned int QEstimatedCount(unsigned int auiWidth, unsigned int auiHeight);
-    unsigned short EntryToIndex(const BSTextureArray::MasterTexture::PhysicalEntry * apEntry) const;
-    BSTextureArray::MasterTexture::PhysicalEntry * AllocateEntry();
-    void DeallocateEntry(BSTextureArray::MasterTexture::PhysicalEntry * apEntry);
-    void RemoveFromLRU(BSTextureArray::MasterTexture::PhysicalEntry * apEntry);
-    void PushMRU(BSTextureArray::MasterTexture::PhysicalEntry * apEntry);
-    void PushLRU(BSTextureArray::MasterTexture::PhysicalEntry * apEntry);
-    BSTextureArray::MasterTexture::PhysicalEntry * GetFromLRU(unsigned int auiPriority);
-    unsigned int GetVirtualIndex(const BSResource::ID & arID, bool abPrefetch);
+    unsigned short EntryToIndex(const BSTextureArray::MasterTexture::PhysicalEntry *apEntry) const;
+    BSTextureArray::MasterTexture::PhysicalEntry *AllocateEntry();
+    void DeallocateEntry(BSTextureArray::MasterTexture::PhysicalEntry *apEntry);
+    void RemoveFromLRU(BSTextureArray::MasterTexture::PhysicalEntry *apEntry);
+    void PushMRU(BSTextureArray::MasterTexture::PhysicalEntry *apEntry);
+    void PushLRU(BSTextureArray::MasterTexture::PhysicalEntry *apEntry);
+    BSTextureArray::MasterTexture::PhysicalEntry *GetFromLRU(unsigned int auiPriority);
+    unsigned int GetVirtualIndex(const BSResource::ID &arID, bool abPrefetch);
     void RecycleVirtual(unsigned int auiIndex);
 public:
-    virtual unsigned int AddDataFromTexture(const BSResource::ID & arID, BSGraphics::Texture * apRendererTexture);
-    virtual unsigned int AddDataFromTexture(const BSResource::ID & arID);
+    virtual unsigned int AddDataFromTexture(const BSResource::ID &arID, BSGraphics::Texture *apRendererTexture);
+    virtual unsigned int AddDataFromTexture(const BSResource::ID &arID);
 private:
     void Initialize();
-    unsigned int AddDataToPhysicalEntry(const BSResource::ID & arID, BSTextureArray::MasterTexture::PhysicalEntry * apEntry);
+    unsigned int AddDataToPhysicalEntry(const BSResource::ID &arID, BSTextureArray::MasterTexture::PhysicalEntry *apEntry);
 public:
-    MasterTexture(const BSTextureArray::Info & arInfo, unsigned int auiRequiredSliceCount);
-    MasterTexture(const BSTextureArray::Info & arInfo);
+    MasterTexture(const BSTextureArray::Info &arInfo, unsigned int auiRequiredSliceCount);
+    MasterTexture(const BSTextureArray::Info &arInfo);
     virtual ~MasterTexture();
-    virtual unsigned int GetVirtualTextureIndex(const BSResource::ID & arID);
+    virtual unsigned int GetVirtualTextureIndex(const BSResource::ID &arID);
     virtual void PrefetchVirtualTextureIndex(unsigned int auiIndex, unsigned int auiPriority);
-    virtual void UpdateVirtualPriority(unsigned int auiPriority, const unsigned int * apIndexArray, unsigned int auiCount);
-    virtual void GetPhysicalIndexes(void * apIndexDest, unsigned int auiDestStride, const unsigned int * apIndexArray, unsigned int auiCount);
+    virtual void UpdateVirtualPriority(unsigned int auiPriority, const unsigned int *apIndexArray, unsigned int auiCount);
+    virtual void GetPhysicalIndexes(void *apIndexDest, unsigned int auiDestStride, const unsigned int *apIndexArray, unsigned int auiCount);
     virtual void UpdateMapping();
-    virtual void ReleaseVirtualIndexes(const unsigned int * apIndexArray, unsigned int auiCount);
+    virtual void ReleaseVirtualIndexes(const unsigned int *apIndexArray, unsigned int auiCount);
     virtual void RemoveDataFromTexture(unsigned int auiIndex);
     unsigned int QUsedSlices() const;
 private:
     static const unsigned int uiInPriorityArrayC;
     static const unsigned int uiPriorityMaskC;
-    BSBTreeFile::BPTree<BSTextureArray::PagerType, BSBTreeFile::PGFSEDL<BSTextureArray::MasterTexture::IDToVirtualEntry, BSResource::ID, 2048>, 7>::Cursor Cursor;  // 0x60
-    BSTextureArray::Info CreationInfo;  // 0xf0
-    BSTextureArray::PagerType Pg;  // 0x100
-    BSBTreeFile::BPTree<BSTextureArray::PagerType, BSBTreeFile::PGFSEDL<BSTextureArray::MasterTexture::IDToVirtualEntry, BSResource::ID, 2048>, 7> IDToVirtualTree;  // 0x108
-    BSTArray<BSTextureArray::MasterTexture::VirtualToPhysicalEntry, BSTArrayHeapAllocator> VirtualToPhysicalA;  // 0x128
-    BSTArray<unsigned int, BSTArrayHeapAllocator> VirtualPriorizedA;  // 0x140
-    BSTArray<unsigned int, BSTArrayHeapAllocator> VirtualAvailableA;  // 0x158
-    BSTextureArray::MasterTexture::PhysicalEntry * PhysicalEntryA;  // 0x170
-    BSTextureArray::MasterTexture::PhysicalEntry * pFree;  // 0x178
-    BSTextureArray::MasterTexture::PhysicalEntry * pLRU;  // 0x180
-    BSTextureArray::MasterTexture * pNext;  // 0x188
-    BSReadWriteLock Lock;  // 0x190
-    unsigned int uiTotalEntry;  // 0x198
-    unsigned int uiUsedSlices;  // 0x19c
-    bool bMappingPending;  // 0x1a0
+    BSBTreeFile::BPTree<BSTextureArray::PagerType, BSBTreeFile::PGFSEDL<BSTextureArray::MasterTexture::IDToVirtualEntry, BSResource::ID, 2048>, 7>::Cursor Cursor;
+    BSTextureArray::Info CreationInfo;
+    BSTextureArray::PagerType Pg;
+    BSBTreeFile::BPTree<BSTextureArray::PagerType, BSBTreeFile::PGFSEDL<BSTextureArray::MasterTexture::IDToVirtualEntry, BSResource::ID, 2048>, 7> IDToVirtualTree;
+    BSTArray<BSTextureArray::MasterTexture::VirtualToPhysicalEntry, BSTArrayHeapAllocator> VirtualToPhysicalA;
+    BSTArray<unsigned int, BSTArrayHeapAllocator> VirtualPriorizedA;
+    BSTArray<unsigned int, BSTArrayHeapAllocator> VirtualAvailableA;
+    BSTextureArray::MasterTexture::PhysicalEntry *PhysicalEntryA;
+    BSTextureArray::MasterTexture::PhysicalEntry *pFree;
+    BSTextureArray::MasterTexture::PhysicalEntry *pLRU;
+    BSTextureArray::MasterTexture *pNext;
+    BSReadWriteLock Lock;
+    unsigned int uiTotalEntry;
+    unsigned int uiUsedSlices;
+    bool bMappingPending;
 };
 
 class MasterTextureDB : public BSTSingletonSDM<BSTextureArray::MasterTextureDB, BSTSingletonSDMOpStaticBuffer> {
 public:
     struct Entry {
-        Entry(const BSTextureArray::Info & arKey, BSTextureArray::MasterTexture * apValue);
-        Entry(const BSTextureArray::MasterTextureDB::Entry & arRhs);
+        Entry(const BSTextureArray::Info &arKey, BSTextureArray::MasterTexture *apValue);
+        Entry(const BSTextureArray::MasterTextureDB::Entry &arRhs);
         Entry();
         ~Entry();
         const BSTextureArray::MasterTextureDB::Entry & operator=(const BSTextureArray::MasterTextureDB::Entry & arRhs);
-        const BSTextureArray::Info & QKey() const;
-        BSTextureArray::Info Key;  // 0x0
-        BSTextureArray::MasterTexture * pValue;  // 0x10
+        const BSTextureArray::Info &QKey() const;
+        BSTextureArray::Info Key;
+        BSTextureArray::MasterTexture *pValue;
     };
     typedef BSBTreeFile::PGFSEDL<BSTextureArray::MasterTextureDB::Entry, BSTextureArray::Info, 2048> PG;
     typedef BSBTreeFile::BPTree<BSTextureArray::PagerType, BSBTreeFile::PGFSEDL<BSTextureArray::MasterTextureDB::Entry, BSTextureArray::Info, 2048>, 7> TreeType;
@@ -127,21 +127,21 @@ public:
     typedef BSAutoLock<BSSpinLock, BSAutoLockDefaultPolicy> AutoLockType;
     MasterTextureDB();
     ~MasterTextureDB();
-    BSTextureArray::MasterTexture * Create(const BSTextureArray::Info & arInfo, unsigned int auiRequiredSlices);
-    BSTextureArray::MasterTexture * GetOrCreate(const BSTextureArray::Info & arInfo, unsigned int uiSliceCount);
-    void RemoveAt(const BSTextureArray::Info & arInfo, BSTextureArray::MasterTexture * apTexture);
+    BSTextureArray::MasterTexture *Create(const BSTextureArray::Info &arInfo, unsigned int auiRequiredSlices);
+    BSTextureArray::MasterTexture *GetOrCreate(const BSTextureArray::Info &arInfo, unsigned int uiSliceCount);
+    void RemoveAt(const BSTextureArray::Info &arInfo, BSTextureArray::MasterTexture *apTexture);
     void DumpContents();
-    void AddToPendingMappings(BSTextureArray::MasterTexture * apTexture);
+    void AddToPendingMappings(BSTextureArray::MasterTexture *apTexture);
     void UpdateMappings();
 private:
-    BSBTreeFile::BPTree<BSTextureArray::PagerType, BSBTreeFile::PGFSEDL<BSTextureArray::MasterTextureDB::Entry, BSTextureArray::Info, 2048>, 7>::Cursor Cursor;  // 0x8
-    BSTextureArray::MasterTextureDB::Entry LocalEntry;  // 0x98
-    BSTextureArray::PagerType Pg;  // 0xb0
-    BSBTreeFile::BPTree<BSTextureArray::PagerType, BSBTreeFile::PGFSEDL<BSTextureArray::MasterTextureDB::Entry, BSTextureArray::Info, 2048>, 7> Tr;  // 0xb8
-    BSTArray<NiPointer<BSTextureArray::MasterTexture>, BSTArrayHeapAllocator> PermanentMasterA;  // 0xd8
-    BSTArray<BSTextureArray::MasterTexture *, BSTArrayHeapAllocator> PendingMappingsA;  // 0xf0
-    BSSpinLock Lock;  // 0x108
-    unsigned int uiTotalTextures;  // 0x110
+    BSBTreeFile::BPTree<BSTextureArray::PagerType, BSBTreeFile::PGFSEDL<BSTextureArray::MasterTextureDB::Entry, BSTextureArray::Info, 2048>, 7>::Cursor Cursor;
+    BSTextureArray::MasterTextureDB::Entry LocalEntry;
+    BSTextureArray::PagerType Pg;
+    BSBTreeFile::BPTree<BSTextureArray::PagerType, BSBTreeFile::PGFSEDL<BSTextureArray::MasterTextureDB::Entry, BSTextureArray::Info, 2048>, 7> Tr;
+    BSTArray<NiPointer<BSTextureArray::MasterTexture>, BSTArrayHeapAllocator> PermanentMasterA;
+    BSTArray<BSTextureArray::MasterTexture *, BSTArrayHeapAllocator> PendingMappingsA;
+    BSSpinLock Lock;
+    unsigned int uiTotalTextures;
 };
 
 }  // namespace BSTextureArray

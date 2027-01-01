@@ -86,9 +86,9 @@ public:
     CombatCoverData(const CombatCoverData & arCoverData, CombatFlagsT<short> aFlags);
     CombatCoverData(COVER_TYPE aeCoverType, unsigned char aucMinCoverHeight, unsigned char aucMaxCoverHeight, CombatFlagsT<short> aFlags);
     CombatCoverData();
-    bool QFlag(short aFlags) const;
-    bool QFlags(short aFlags) const;
-    void SetFlag(short aFlags, bool abValue);
+    bool QFlag(short aFlags) const { return Flags.Check(aFlags); }
+    bool QFlags(short aFlags) const { return Flags.CheckAll(aFlags); }
+    void SetFlag(short aFlags, bool abValue) { Flags.Set(aFlags, abValue); }
     COVER_TYPE QCoverType() const { return eCoverType; }
     unsigned char QMinCoverHeight() const { return ucMinCoverHeight; }
     unsigned char QMaxCoverHeight() const { return ucMaxCoverHeight; }
@@ -220,9 +220,9 @@ public:
         ALTERNATE_THREAT = 0x40000,
         DEBUG = -2147483648,
     };
-    bool QFlag(int aFlags) const;
-    bool QFlags(int) const;
-    void SetFlag(int aFlags, bool abValue);
+    bool QFlag(int aFlags) const { return Flags.Check(aFlags); }
+    bool QFlags(int aFlags) const { return Flags.CheckAll(aFlags); }
+    void SetFlag(int aFlags, bool abValue) { Flags.Set(aFlags, abValue); }
     CombatCoverSearchData(CombatController * apCombatController, CombatFlagsT<int> aFlags, const CombatRange & arOptimalRange, const CombatRange & arMaximumRange);
     CombatCoverSearchData();
     ~CombatCoverSearchData();
@@ -433,9 +433,9 @@ public:
     CombatCoverLocation(const CombatCoverEdge & arCoverEdge, const CombatCoverEdgeSegment & arCoverEdgeSegment, const CombatCoverSearchData & arSearchData, float afCoverOffset);
     CombatCoverLocation();
     virtual ~CombatCoverLocation();
-    bool QFlag(int aFlags) const;
-    bool QFlags(int aFlags) const;
-    void SetFlag(int aFlags, bool abValue);
+    bool QFlag(int aFlags) const { return Flags.Check(aFlags); }
+    bool QFlags(int aFlags) const { return Flags.CheckAll(aFlags); }
+    void SetFlag(int aFlags, bool abValue) { Flags.Set(aFlags, abValue); }
     const CombatCoverEdge & QCoverEdge() const { return CoverEdge; }
     const CombatCoverEdgeSegment & QCoverEdgeSegment() const { return CoverEdgeSegment; }
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QActor() const;
@@ -558,7 +558,7 @@ public:
         CHECK_LOCATION,
     };
     CombatPathingGoalPolicyFindCover(CombatCoverSearch * apCoverSearch);
-    CombatPathingGoalPolicyFindCover();
+    CombatPathingGoalPolicyFindCover() {}
     void SetCoverSearch(CombatCoverSearch * apCoverSearch);
     void Setup(CombatNavmeshSearch * apSearch);
     CombatPathingGoalPolicy::RESULT IsGoal(const CombatNavmeshSearchNode & arNode) const;

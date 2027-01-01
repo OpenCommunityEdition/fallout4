@@ -17,7 +17,7 @@ struct hkgpIndexedMeshDefinitions {
     };
     struct Vertex : public hkgpAbstractMeshDefinitions::Vertex<Vertex, VertexBase> {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Vertex);
-        int compare(const Vertex &) const;
+        __forceinline int compare(const Vertex &v) const { return m_index < v.m_index ? -1 : (m_index > v.m_index ? 1 : 0); }
         unsigned __int64 m_index;
         int m_lidx;
         int m_numRefs;
@@ -34,9 +34,9 @@ struct hkgpIndexedMeshDefinitions {
         int m_lidx;
     };
     struct Edge : public hkgpTopology::Edge<Edge, Vertex, Triangle, Vertex *> {
-        Edge(unsigned __int64);
-        Edge(Triangle *, unsigned int);
-        Edge();
+        __forceinline Edge() {}
+        __forceinline Edge(Triangle *triangle, unsigned int index) : hkgpTopology::Edge<Edge, Vertex, Triangle, Vertex *>(triangle, index) {}
+        __forceinline Edge(unsigned __int64 uid) : hkgpTopology::Edge<Edge, Vertex, Triangle, Vertex *>(uid) {}
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkgpIndexedMeshDefinitions);
 };

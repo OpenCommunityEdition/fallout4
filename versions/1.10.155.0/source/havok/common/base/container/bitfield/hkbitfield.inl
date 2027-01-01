@@ -1,10 +1,10 @@
 #pragma once
 
 template <class Storage>
-inline hkBitFieldBase<Storage>::hkBitFieldBase() {}
+__forceinline hkBitFieldBase<Storage>::hkBitFieldBase() {}
 
 template <class Storage>
-inline hkBitFieldBase<Storage>::hkBitFieldBase(int numBits, hkBitFieldValue::Uninitialized) : m_storage(0, numBits) {}
+__forceinline hkBitFieldBase<Storage>::hkBitFieldBase(int numBits, hkBitFieldValue::Uninitialized) : m_storage(0, numBits) {}
 
 template <class Storage>
 __forceinline hkBitFieldBase<Storage>::hkBitFieldBase(int numBits, hkBitFieldValue::Initialized initialValue) : m_storage(0, numBits) {
@@ -12,7 +12,7 @@ __forceinline hkBitFieldBase<Storage>::hkBitFieldBase(int numBits, hkBitFieldVal
 }
 
 template <class Storage>
-inline hkBitFieldBase<Storage>::hkBitFieldBase(unsigned int *words, int startBit, int numBits) : m_storage(words, startBit, numBits) {}
+__forceinline hkBitFieldBase<Storage>::hkBitFieldBase(unsigned int *words, int startBit, int numBits) : m_storage(words, startBit, numBits) {}
 
 template <class Storage>
 __forceinline hkBitFieldBase<Storage>::hkBitFieldBase(const hkBitFieldBase<Storage> &other)
@@ -21,16 +21,16 @@ __forceinline hkBitFieldBase<Storage>::hkBitFieldBase(const hkBitFieldBase<Stora
 }
 
 template <class Storage>
-inline hkBitFieldBase<Storage>::~hkBitFieldBase() {}
+__forceinline hkBitFieldBase<Storage>::~hkBitFieldBase() {}
 
 template <class Storage>
-inline void hkBitFieldBase<Storage>::assignAll(int bitVal) {
+__forceinline void hkBitFieldBase<Storage>::assignAll(int bitVal) {
     hkString::memSet4(accessWords(), -bitVal, getNumWords());
 }
 
 template <class Storage>
 template <int BIT_VALUE>
-inline void hkBitFieldBase<Storage>::assignAll() {
+__forceinline void hkBitFieldBase<Storage>::assignAll() {
     hkString::memSet4(accessWords(), -BIT_VALUE, getNumWords());
 }
 
@@ -59,36 +59,36 @@ __forceinline void hkBitFieldBase<Storage>::assignRange(int startBit, int numBit
 }
 
 template <class Storage>
-inline int hkBitFieldBase<Storage>::getSize() const {
+__forceinline int hkBitFieldBase<Storage>::getSize() const {
     return m_storage.getSize();
 }
 
 template <class Storage>
-inline int hkBitFieldBase<Storage>::getStartBit() const {
+__forceinline int hkBitFieldBase<Storage>::getStartBit() const {
     return m_storage.getOffset() * 32;
 }
 
 template <class Storage>
-inline int hkBitFieldBase<Storage>::get(int index) const {
+__forceinline int hkBitFieldBase<Storage>::get(int index) const {
     const int word = (index >> 5) - getOffset();
     return (getWords()[word] >> (index & 31)) & 1;
 }
 
 template <class Storage>
-inline void hkBitFieldBase<Storage>::assign(int index, int bitVal) {
+__forceinline void hkBitFieldBase<Storage>::assign(int index, int bitVal) {
     unsigned int &word = accessWords()[(index >> 5) - getOffset()];
     const unsigned int mask = 1 << (index & 31);
     word = bitVal ? (word | mask) : (word & ~mask);
 }
 
 template <class Storage>
-inline void hkBitFieldBase<Storage>::set(int index) {
+__forceinline void hkBitFieldBase<Storage>::set(int index) {
     const int word = (index >> 5) - getOffset();
     accessWords()[word] |= 1 << (index & 31);
 }
 
 template <class Storage>
-inline void hkBitFieldBase<Storage>::clear(int index) {
+__forceinline void hkBitFieldBase<Storage>::clear(int index) {
     const int word = (index >> 5) - getOffset();
     accessWords()[word] &= ~(1 << (index & 31));
 }
@@ -114,44 +114,44 @@ static inline void inplaceBitwiseOp(hkBitFieldBase<StorageA> &a, const hkBitFiel
 
 template <class Storage>
 template <class OtherStorage>
-inline void hkBitFieldBase<Storage>::orWith(const hkBitFieldBase<OtherStorage> &other) {
+__forceinline void hkBitFieldBase<Storage>::orWith(const hkBitFieldBase<OtherStorage> &other) {
     hkBitFieldImpl::inplaceBitwiseOp(*this, other, hkBitFieldImpl::op_or);
 }
 
 template <class Storage>
 template <class OtherStorage>
-inline void hkBitFieldBase<Storage>::andWith(const hkBitFieldBase<OtherStorage> &other) {
+__forceinline void hkBitFieldBase<Storage>::andWith(const hkBitFieldBase<OtherStorage> &other) {
     hkBitFieldImpl::inplaceBitwiseOp(*this, other, hkBitFieldImpl::op_and);
 }
 
 template <class Storage>
 template <class OtherStorage>
-inline void hkBitFieldBase<Storage>::setNot(const hkBitFieldBase<OtherStorage> &other) {
+__forceinline void hkBitFieldBase<Storage>::setNot(const hkBitFieldBase<OtherStorage> &other) {
     hkBitFieldImpl::inplaceBitwiseOp(*this, other, hkBitFieldImpl::op_not_b);
 }
 
 template <class Storage>
-inline int hkBitFieldBase<Storage>::getNumWords() const {
+__forceinline int hkBitFieldBase<Storage>::getNumWords() const {
     return m_storage.m_words.getSize();
 }
 
 template <class Storage>
-inline int hkBitFieldBase<Storage>::getWordsCapacity() const {
+__forceinline int hkBitFieldBase<Storage>::getWordsCapacity() const {
     return m_storage.m_words.getCapacity();
 }
 
 template <class Storage>
-inline int hkBitFieldBase<Storage>::getOffset() const {
+__forceinline int hkBitFieldBase<Storage>::getOffset() const {
     return m_storage.getOffset();
 }
 
 template <class Storage>
-inline unsigned int *hkBitFieldBase<Storage>::accessWords() {
+__forceinline unsigned int *hkBitFieldBase<Storage>::accessWords() {
     return m_storage.m_words.begin();
 }
 
 template <class Storage>
-inline const unsigned int *hkBitFieldBase<Storage>::getWords() const {
+__forceinline const unsigned int *hkBitFieldBase<Storage>::getWords() const {
     return m_storage.m_words.begin();
 }
 
@@ -193,18 +193,18 @@ bool hkBitFieldBase<Storage>::anyIsSet() const {
 }
 
 template <class Storage>
-inline void hkBitFieldBase<Storage>::deallocate() {
+__forceinline void hkBitFieldBase<Storage>::deallocate() {
     m_storage.deallocate();
 }
 
 template <class Storage>
-inline void hkBitFieldBase<Storage>::clearStorage() {
+__forceinline void hkBitFieldBase<Storage>::clearStorage() {
     m_storage.clearStorage();
 }
 
 // Takes what both have of the words that begin at startWord.
 template <class Storage>
-inline void hkBitFieldBase<Storage>::copy(const unsigned int *__restrict words, int startWord, int numWords) {
+__forceinline void hkBitFieldBase<Storage>::copy(const unsigned int *__restrict words, int startWord, int numWords) {
     const int first = startWord - getOffset();
     const int start = hkMath::max2(first, 0);
     const int end = hkMath::min2(getNumWords(), first + numWords);
@@ -217,22 +217,22 @@ inline void hkBitFieldBase<Storage>::copy(const unsigned int *__restrict words, 
 
 template <class Storage>
 template <class OtherStorage>
-inline void hkBitFieldBase<Storage>::copy(const hkBitFieldBase<OtherStorage> &other) {
+__forceinline void hkBitFieldBase<Storage>::copy(const hkBitFieldBase<OtherStorage> &other) {
     hkString::memCpy4(accessWords(), other.getWords(), hkMath::min2(getNumWords(), other.getNumWords()));
 }
 
 template <class Storage>
-inline int hkBitFieldBase<Storage>::getNumWordsRequired(int numBits) {
+__forceinline int hkBitFieldBase<Storage>::getNumWordsRequired(int numBits) {
     return (numBits + 31) >> 5;
 }
 
 template <class Storage>
-inline void hkBitFieldBase<Storage>::resize(int startBit, int numBits) {
+__forceinline void hkBitFieldBase<Storage>::resize(int startBit, int numBits) {
     m_storage.resize(startBit, numBits);
 }
 
 template <class Storage>
-inline void hkBitFieldBase<Storage>::setSizeAndFill(int startBit, int numNewBits, int fillValue) {
+__forceinline void hkBitFieldBase<Storage>::setSizeAndFill(int startBit, int numNewBits, int fillValue) {
     const int numOldBits = getSize();
     if (numOldBits > 0 && numOldBits < numNewBits) {
         fillUnusedBits(fillValue);
@@ -244,7 +244,7 @@ inline void hkBitFieldBase<Storage>::setSizeAndFill(int startBit, int numNewBits
 }
 
 template <class Storage>
-inline void hkBitFieldBase<Storage>::fillUnusedBits(int fillValue) {
+__forceinline void hkBitFieldBase<Storage>::fillUnusedBits(int fillValue) {
     const int lastWord = (getSize() - 1) >> 5;
     unsigned int &word = accessWords()[lastWord - getOffset()];
     const int numUsed = getSize() - (lastWord << 5);
@@ -259,7 +259,7 @@ inline void hkBitFieldBase<Storage>::fillUnusedBits(int fillValue) {
 }
 
 template <class Storage>
-inline hkResult hkBitFieldBase<Storage>::trySetSize(int startBit, int numBits, int fillValue) {
+__forceinline hkResult hkBitFieldBase<Storage>::trySetSize(int startBit, int numBits, int fillValue) {
     if (m_storage.m_words.reserve(getNumWordsRequired(numBits)) != HK_SUCCESS) {
         return HK_FAILURE;
     }

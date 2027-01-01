@@ -214,7 +214,7 @@ class CombatPathingGoalPolicyFindTargetLocation : public CombatPathingGoalPolicy
 public:
     typedef CombatPathingGoalPolicyFindTargetLocation RepathPolicy;
     CombatPathingGoalPolicyFindTargetLocation(CombatTargetLocationSearch * apTargetLocationSearch);
-    CombatPathingGoalPolicyFindTargetLocation();
+    CombatPathingGoalPolicyFindTargetLocation() {}
     void Setup(CombatNavmeshSearch * apSearch);
     bool IsGoal(const CombatNavmeshSearchNode & arNode);
     bool GetGoalLocation(NiPoint3 & arGoalLocation);

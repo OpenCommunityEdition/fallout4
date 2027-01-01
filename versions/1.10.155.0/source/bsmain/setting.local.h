@@ -9,7 +9,7 @@ namespace {
 struct RemoveAtFunctor {
     RemoveAtFunctor(void (*)(const Setting &));
     bool operator()(const Setting *, void (*)(const Setting &));
-    void (*pFn)(const Setting &);  // 0x0
+    void (*pFn)(const Setting &);
 };
 
 }  // namespace

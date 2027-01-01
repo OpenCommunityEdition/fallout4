@@ -2,7 +2,6 @@
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 class hkClass;
-struct hkAabb24_16_24;
 struct hkInternalClassMember;
 
 struct __declspec(align(16)) hkAabb24_16_24 {
@@ -23,7 +22,7 @@ struct __declspec(align(16)) hkAabb24_16_24 {
     bool isEqual(const hkAabb24_16_24 &) const;
     bool isValid() const;
     unsigned __int64 disjoint(const hkAabb24_16_24 &) const;
-    static unsigned __int64 yzDisjoint(const hkAabb24_16_24 &, const hkAabb24_16_24 &);
+    static unsigned __int64 yzDisjoint(const hkAabb24_16_24 &a, const hkAabb24_16_24 &b);
     bool contains(const hkAabb24_16_24 &) const;
     bool containsDontTouch(const hkAabb24_16_24 &) const;
     unsigned __int64 disjoint_usingUint64(const hkAabb24_16_24 &) const;
@@ -35,8 +34,8 @@ struct __declspec(align(16)) hkAabb24_16_24 {
 };
 
 struct hkAabb24_16_24_WithKey : public hkAabb24_16_24 {
-    void getKey(unsigned int &) const;
-    void getKey(unsigned short &) const;
+    void getKey(unsigned int &key) const { key = m_key; }
+    void getKey(unsigned short &key) const { key = static_cast<unsigned short>(m_key); }
     void setEndMarker();
     bool isEmpty() const;
     bool isEndMarker() const;
@@ -44,3 +43,5 @@ struct hkAabb24_16_24_WithKey : public hkAabb24_16_24 {
     unsigned int getMaxXSortKey() const;
     unsigned int m_key;
 };
+
+#include "havok/common/base/types/geometry/aabb20/hkaabb20.inl"

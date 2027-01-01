@@ -4,10 +4,6 @@
 #include "havok/common/base/thread/task/hktaskgraph.h"
 #include "havok/common/base/types/hkhandle.h"
 
-class hkTask;
-struct hkContainerHeapAllocator;
-template <class T> class hkArrayBase;
-
 class hkTaskScheduler {
 public:
     enum ExecutionPolicy {
@@ -17,7 +13,14 @@ public:
     };
     struct TaskInfo {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(TaskInfo);
-        void set(const hkTaskGraph::TaskInfo &);
+
+        void set(const hkTaskGraph::TaskInfo &info) {
+            m_task = info.m_task;
+            m_numUnfinishedParents = 0;
+            m_numChildren = 0;
+            m_reaminingMultiplicity = static_cast<unsigned char>(info.m_multiplicity);
+        }
+
         hkTask *m_task;
         int m_firstChildIndex;
         unsigned short m_numUnfinishedParents;
@@ -25,8 +28,8 @@ public:
         unsigned char m_reaminingMultiplicity;
     };
     struct TaskDepth {
-        static bool lessDepthFirst(const TaskDepth &, const TaskDepth &);
-        static bool lessBreadthFirst(const TaskDepth &, const TaskDepth &);
+        static bool lessDepthFirst(const TaskDepth &a, const TaskDepth &b) { return b.m_depth < a.m_depth; }
+        static bool lessBreadthFirst(const TaskDepth &a, const TaskDepth &b) { return a.m_depth < b.m_depth; }
         hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant> m_taskId;
         int m_depth;
     };
@@ -37,10 +40,10 @@ public:
     void init(const hkTaskGraph *, ExecutionPolicy);
     unsigned int getNextTask();
     void activateTask(hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>, hkTask *);
-    hkTask *getTask(hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>) const;
+    hkTask *getTask(hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant> taskId) const { return m_taskInfos[taskId.value()].m_task; }
     unsigned int finishTask(hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>);
-    int getNumAvailableTasks() const;
-    unsigned int getNumUnfinishedTasks() const;
+    int getNumAvailableTasks() const { return m_numAvailableTasks; }
+    unsigned int getNumUnfinishedTasks() const { return m_numUnfinishedTasks; }
 protected:
     void calculateTaskDepths(hkArrayBase<TaskDepth> &);
     int calculateTaskDepthsRec(TaskDepth &, hkArrayBase<TaskDepth> &);

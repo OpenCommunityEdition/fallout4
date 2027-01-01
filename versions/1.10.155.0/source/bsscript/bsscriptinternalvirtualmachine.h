@@ -135,7 +135,11 @@ struct SuspendedStack {
     BSTSmartPointer<IFuncCallQuery> pFuncCallQuery;
 };
 
-class VirtualMachine : public IVirtualMachine, public IVMObjectBindInterface, public IVMSaveLoadInterface, public IVMDebugInterface, private BSTEventSource<StatsEvent> {
+class VirtualMachine : public IVirtualMachine,
+                       public IVMObjectBindInterface,
+                       public IVMSaveLoadInterface,
+                       public IVMDebugInterface,
+                       private BSTEventSource<StatsEvent> {
 public:
     enum FreezeState {
         FREEZE_UNFROZEN,
@@ -154,7 +158,8 @@ public:
     };
     struct LoadedArrayEntry {
         LoadedArrayEntry(unsigned int apNewArray) : uiArraySize(apNewArray) {}
-        LoadedArrayEntry(const BSTSmartPointer<Array> &apNewArray) : pArray(apNewArray), uiArraySize(apNewArray != 0 ? apNewArray->QElementCount() : 0) {}
+        LoadedArrayEntry(const BSTSmartPointer<Array> &apNewArray)
+            : pArray(apNewArray), uiArraySize(apNewArray != 0 ? apNewArray->QElementCount() : 0) {}
         LoadedArrayEntry() : uiArraySize(0) {}
         BSTSmartPointer<Array> pArray;
         unsigned int uiArraySize;

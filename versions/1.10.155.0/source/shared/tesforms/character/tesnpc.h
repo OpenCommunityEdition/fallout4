@@ -1,4 +1,5 @@
 #pragma once
+#include "shared/misc/xgamesetting.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bscoretypes.h"

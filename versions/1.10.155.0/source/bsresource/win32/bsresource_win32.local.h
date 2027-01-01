@@ -12,13 +12,13 @@ class DefaultLocationData : public BSTSingletonSDM<DefaultLocationData, BSTSingl
 public:
     virtual ~DefaultLocationData();
     DefaultLocationData();
-    BSResource::Location * QLocation() const;
-    BSResource::Location * QWorkingDirLocation() const;
-    BSResource::CacheDrive * QCacheDrive() const;
+    BSResource::Location *QLocation() const;
+    BSResource::Location *QWorkingDirLocation() const;
+    BSResource::CacheDrive *QCacheDrive() const;
 private:
-    BSResource::LooseFileLocation * pExeLocation;  // 0x10
-    BSResource::LooseFileLocation * pWorkingDirLocation;  // 0x18
-    BSResource::CacheDrive * pCacheDriveLocation;  // 0x20
+    BSResource::LooseFileLocation *pExeLocation;
+    BSResource::LooseFileLocation *pWorkingDirLocation;
+    BSResource::CacheDrive *pCacheDriveLocation;
 };
 
 }  // namespace

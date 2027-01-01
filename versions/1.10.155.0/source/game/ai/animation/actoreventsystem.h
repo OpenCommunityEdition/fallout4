@@ -1,32 +1,43 @@
 #pragma once
+#include "bscore/bsthashmap.h"
 
-template <class T, class U> class HandlerCreationMissPolicy;
-template <class T, class U> class PreloadResponsesInitializationPolicy;
-template <class T, class U> class ResponseDefinitionMissPolicy;
+// The policies of the event system of actors. T is what a map has for a key of class U.
 
+// Loads the definition of a response when it is first asked for
 template <class T, class U>
 class ResponseDefinitionMissPolicy {
-    // TODO ~ResponseDefinitionMissPolicy: DEPENDENT ~ResponseDefinitionMissPolicy()
-    // TODO OnMiss: DEPENDENT OnMiss(const U &, T &)
-    // TODO ResponseDefinitionMissPolicy: DEPENDENT ResponseDefinitionMissPolicy(const ResponseDefinitionMissPolicy<T, U> &)
-    // TODO ResponseDefinitionMissPolicy: DEPENDENT ResponseDefinitionMissPolicy()
-    ResponseDefinitionMissPolicy<T, U> & operator=(ResponseDefinitionMissPolicy<T, U> &);
+protected:
+    ResponseDefinitionMissPolicy() {}
+    virtual ~ResponseDefinitionMissPolicy() {}
+    virtual bool OnMiss(const U &arKey, T &arResult);
+
+private:
+    ResponseDefinitionMissPolicy(const ResponseDefinitionMissPolicy<T, U> &);
+    ResponseDefinitionMissPolicy<T, U> &operator=(ResponseDefinitionMissPolicy<T, U> &);
 };
 
+// Loads the definitions of all responses at the start
 template <class T, class U>
 class PreloadResponsesInitializationPolicy {
-    // TODO ~PreloadResponsesInitializationPolicy: DEPENDENT ~PreloadResponsesInitializationPolicy()
-    // TODO Initialize: DEPENDENT Initialize(BSTHashMap<U, T, BSTDefaultScatterTable> &)
-    // TODO PreloadResponsesInitializationPolicy: DEPENDENT PreloadResponsesInitializationPolicy(const PreloadResponsesInitializationPolicy<T, U> &)
-    // TODO PreloadResponsesInitializationPolicy: DEPENDENT PreloadResponsesInitializationPolicy()
-    PreloadResponsesInitializationPolicy<T, U> & operator=(PreloadResponsesInitializationPolicy<T, U> &);
+protected:
+    PreloadResponsesInitializationPolicy() {}
+    virtual ~PreloadResponsesInitializationPolicy() {}
+    virtual void Initialize(BSTHashMap<U, T> &arMap);
+
+private:
+    PreloadResponsesInitializationPolicy(const PreloadResponsesInitializationPolicy<T, U> &);
+    PreloadResponsesInitializationPolicy<T, U> &operator=(PreloadResponsesInitializationPolicy<T, U> &);
 };
 
+// Creates a handler when it is first asked for
 template <class T, class U>
 class HandlerCreationMissPolicy {
-    // TODO ~HandlerCreationMissPolicy: DEPENDENT ~HandlerCreationMissPolicy()
-    // TODO OnMiss: DEPENDENT OnMiss(const U &, T &)
-    // TODO HandlerCreationMissPolicy: DEPENDENT HandlerCreationMissPolicy(const HandlerCreationMissPolicy<T, U> &)
-    // TODO HandlerCreationMissPolicy: DEPENDENT HandlerCreationMissPolicy()
-    HandlerCreationMissPolicy<T, U> & operator=(HandlerCreationMissPolicy<T, U> &);
+protected:
+    HandlerCreationMissPolicy() {}
+    virtual ~HandlerCreationMissPolicy() {}
+    virtual bool OnMiss(const U &arKey, T &arResult);
+
+private:
+    HandlerCreationMissPolicy(const HandlerCreationMissPolicy<T, U> &);
+    HandlerCreationMissPolicy<T, U> &operator=(HandlerCreationMissPolicy<T, U> &);
 };

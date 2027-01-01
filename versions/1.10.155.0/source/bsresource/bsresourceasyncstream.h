@@ -11,14 +11,14 @@ namespace BSResource {
 class AsyncStream : public BSResource::StreamBase {
 public:
     struct PacketAlignedBuffer {
-        PacketAlignedBuffer(void * apPacketBuffer, unsigned int auiBufferSize);
+        PacketAlignedBuffer(void *apPacketBuffer, unsigned int auiBufferSize);
         PacketAlignedBuffer();
-        unsigned __int64 uiResultOffset;  // 0x0
-        unsigned int uiBufferSize;  // 0x8
-        void * pPacketBuffer;  // 0x10
-        unsigned int uiDataRequestSize;  // 0x18
-        unsigned int uiDataSize;  // 0x1c
-        void * pDataStart;  // 0x20
+        unsigned __int64 uiResultOffset;
+        unsigned int uiBufferSize;
+        void *pPacketBuffer;
+        unsigned int uiDataRequestSize;
+        unsigned int uiDataSize;
+        void *pDataStart;
     };
 private:
     virtual void DoClone(BSTSmartPointer<BSResource::AsyncStream, BSTSmartPointerIntrusiveRefCount> &) const = 0;
@@ -32,25 +32,25 @@ private:
     virtual BSResource::ErrorCode DoWait(unsigned __int64 &, bool) = 0;
     AsyncStream();
 protected:
-    AsyncStream(const BSResource::AsyncStream & arRhs);
+    AsyncStream(const BSResource::AsyncStream &arRhs);
 public:
     AsyncStream(unsigned int auiTotalSize, bool abWritable, unsigned int aMinPacketSize);
-    AsyncStream(unsigned int auiTotalSize, bool abWritable, BSResource::Location * aMinPacketSize);
-    AsyncStream(BSResource::Location * arRhs);
+    AsyncStream(unsigned int auiTotalSize, bool abWritable, BSResource::Location *aMinPacketSize);
+    AsyncStream(BSResource::Location *arRhs);
     virtual ~AsyncStream();
-    void Clone(BSTSmartPointer<BSResource::AsyncStream, BSTSmartPointerIntrusiveRefCount> & aspResult) const;
+    void Clone(BSTSmartPointer<BSResource::AsyncStream, BSTSmartPointerIntrusiveRefCount> &aspResult) const;
     BSResource::ErrorCode Open();
-    BSResource::ErrorCode StartRead(void * apBuffer, unsigned __int64 auiBytes, unsigned __int64 auiOffset) const;
-    BSResource::ErrorCode StartPacketAlignedBufferedRead(BSResource::AsyncStream::PacketAlignedBuffer * apBuffer, unsigned __int64 auiBytes, unsigned __int64 auiOffset) const;
-    BSResource::ErrorCode StartWrite(const void * apBuffer, unsigned __int64 auiBytes, unsigned __int64 auiOffset) const;
+    BSResource::ErrorCode StartRead(void *apBuffer, unsigned __int64 auiBytes, unsigned __int64 auiOffset) const;
+    BSResource::ErrorCode StartPacketAlignedBufferedRead(BSResource::AsyncStream::PacketAlignedBuffer *apBuffer, unsigned __int64 auiBytes, unsigned __int64 auiOffset) const;
+    BSResource::ErrorCode StartWrite(const void *apBuffer, unsigned __int64 auiBytes, unsigned __int64 auiOffset) const;
     BSResource::ErrorCode PrefetchAt(unsigned __int64, unsigned __int64, unsigned int) const;
     BSResource::ErrorCode Truncate(unsigned __int64 auiBytes) const;
-    BSResource::ErrorCode Wait(unsigned __int64 & auiTransferred, bool abBlock);
+    BSResource::ErrorCode Wait(unsigned __int64 &auiTransferred, bool abBlock);
     unsigned int QMinPacketSize() const { return uiMinPacketSize; }
 private:
     const BSResource::AsyncStream & operator=(const BSResource::AsyncStream &);
 protected:
-    unsigned int uiMinPacketSize;  // 0x10
+    unsigned int uiMinPacketSize;
 };
 
 }  // namespace BSResource

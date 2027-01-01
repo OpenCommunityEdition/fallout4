@@ -1,11 +1,11 @@
 #pragma once
 #include "bssystemutilities/bssystemutility.h"
+#include "sdk/steamworks/public/steam/isteamapps.h"
+#include "sdk/steamworks/public/steam/isteamfriends.h"
+#include "sdk/steamworks/public/steam/isteamuser.h"
 #include "sdk/steamworks/public/steam/steam_api.h"
 
 class BSSteamSystemUtility;
-struct DlcInstalled_t;
-struct EncryptedAppTicketResponse_t;
-struct GameOverlayActivated_t;
 
 class BSSteamSystemUtility : public BSSystemUtility {
 public:

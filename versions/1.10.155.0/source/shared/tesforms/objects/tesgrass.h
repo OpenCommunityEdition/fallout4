@@ -1,4 +1,5 @@
 #pragma once
+#include "bsmain/xinisetting.h"
 #include "shared/formcomponents/tesmodel.h"
 #include "shared/tesforms/objects/tesobject.h"
 

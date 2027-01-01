@@ -24,8 +24,20 @@ struct hkgpMeshBase {
     };
     struct Vertex : public hkgpAbstractMeshDefinitions::Vertex<Vertex, BaseVertex> {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Vertex);
-        int compare(const Vertex &) const;
-        Vertex();
+
+        __forceinline int compare(const Vertex &v) const {
+            for (int i = 0; i < 3; ++i) {
+                if (m_position(i) < v.m_position(i)) {
+                    return -1;
+                }
+                if (m_position(i) > v.m_position(i)) {
+                    return 1;
+                }
+            }
+            return 0;
+        }
+
+        __forceinline Vertex() : m_refs(-1), m_tag(-1) {}
         hkVector4f m_source;
         hkVector4f m_position;
         hkVector4f m_normal;
@@ -49,9 +61,9 @@ struct hkgpMeshBase {
     struct Edge : public hkgpTopology::Edge<Edge, Vertex, Triangle, Vertex *> {
         typedef hkgpTopology::Edge<Edge, Vertex, Triangle, Vertex *> tBase;
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Edge);
-        Edge(unsigned __int64);
-        Edge(Triangle *, unsigned int);
-        Edge();
+        __forceinline Edge() {}
+        __forceinline Edge(Triangle *triangle, unsigned int index) : hkgpTopology::Edge<Edge, Vertex, Triangle, Vertex *>(triangle, index) {}
+        __forceinline Edge(unsigned __int64 uid) : hkgpTopology::Edge<Edge, Vertex, Triangle, Vertex *>(uid) {}
         bool hasTetrahedralTopology() const;
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkgpMeshBase);

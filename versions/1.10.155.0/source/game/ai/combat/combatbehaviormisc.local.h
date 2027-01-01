@@ -26,7 +26,7 @@ public:
 class CombatPathingGoalPolicyReturnToCombatArea : public CombatPathingGoalPolicyLocation {
 public:
     typedef CombatPathingGoalPolicyReturnToCombatArea RepathPolicy;
-    CombatPathingGoalPolicyReturnToCombatArea(CombatArea * apCombatArea);
+    CombatPathingGoalPolicyReturnToCombatArea(CombatArea *apCombatArea = 0) : spCombatArea(apCombatArea) {}
     bool IsGoal(const CombatNavmeshSearchNode & arNode);
     bool GetGoalLocation(NiPoint3 & arLocation);
     void Setup(CombatNavmeshSearch * apSearch);

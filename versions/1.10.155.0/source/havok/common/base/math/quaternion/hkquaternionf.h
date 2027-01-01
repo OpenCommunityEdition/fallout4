@@ -33,7 +33,7 @@ public:
     void setFromEulerAngles(const hkSimdFloat32 &, const hkSimdFloat32 &, const hkSimdFloat32 &);
     void setFromEulerAngles(float, float, float);
     void setFromEulerAngles_Approximate(const hkSimdFloat32 &, const hkSimdFloat32 &, const hkSimdFloat32 &);
-    void _set(const hkRotationf &);
+    void _set(const hkRotationf &r);
     void removeAxisComponent(const hkVector4f &);
     void decomposeRestAxis(const hkVector4f &, hkQuaternionf &, hkSimdFloat32 &) const;
     void setSlerp(const hkQuaternionf &, const hkQuaternionf &, const hkSimdFloat32 &);
@@ -58,5 +58,5 @@ public:
     hkVector4f m_vec;
 };
 
-#include "havok/common/base/math/matrix/hkmatrix3f.h"
+#include "havok/common/base/math/matrix/hkrotationf.h"
 #include "havok/common/base/math/quaternion/hkquaternionf.inl"

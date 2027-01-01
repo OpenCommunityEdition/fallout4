@@ -1,4 +1,5 @@
 #pragma once
+#include "shared/misc/xgamesetting.h"
 #include "bscore/bstarray.h"
 #include "shared/formcomponents/baseformcomponent.h"
 #include "shared/sharedenums.h"

@@ -110,7 +110,7 @@ inline void hkbGeneratorOutput::clearTracks() {
 }
 
 inline bool hkbGeneratorOutput::trackExists(int trackId) const {
-    return trackId < m_tracks->m_masterHeader.m_numTracks && !m_tracks->m_trackHeaders[trackId].m_flags.anyIsSet(TRACK_FLAG_DISABLED);
+    return m_tracks->m_masterHeader.m_numTracks > trackId && !m_tracks->m_trackHeaders[trackId].m_flags.anyIsSet(TRACK_FLAG_DISABLED);
 }
 
 inline void hkbGeneratorOutput::setValid(int trackId) {

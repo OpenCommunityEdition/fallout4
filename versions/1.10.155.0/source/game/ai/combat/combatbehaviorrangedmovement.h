@@ -1,6 +1,8 @@
 #pragma once
 #include "game/ai/aitimer.h"
+#include "game/ai/combat/combataimcontroller.h"
 #include "game/ai/combat/combatbehaviorcontext.h"
+#include "game/ai/combat/combatpath.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
@@ -8,12 +10,10 @@ class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
 class CombatBehaviorContextRangedMovement;
 class CombatDebugText;
-class CombatPath;
-class CombatTrackTargetAimController;
 
 class CombatBehaviorContextRangedMovement : public CombatBehaviorContext<CombatBehaviorContextRangedMovement> {
 public:
-    CombatBehaviorContextRangedMovement();
+    CombatBehaviorContextRangedMovement() {}
     ~CombatBehaviorContextRangedMovement();
     void Enter();
     void Exit();

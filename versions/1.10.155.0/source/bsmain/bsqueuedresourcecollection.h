@@ -21,14 +21,14 @@ protected:
     virtual unsigned int DoGetBusyHandleCount() = 0;
     virtual void DoForceLoad() = 0;
 public:
-    BSQueuedResourceCollectionBase(IO_TASK_PRIORITY aePriority, QueuedFile * apParent, bool abPausable);
+    BSQueuedResourceCollectionBase(IO_TASK_PRIORITY aePriority, QueuedFile *apParent, bool abPausable);
     BSQueuedResourceCollectionBase();
-    QueuedFile * QParent() const;
-    virtual void Cancel(BS_TASK_STATE aePreviousState, void * apTaskOwner);
+    QueuedFile *QParent() const;
+    virtual void Cancel(BS_TASK_STATE aePreviousState, void *apTaskOwner);
     virtual void Requeue(IO_TASK_PRIORITY aeNewPriority);
     void SetWarnOnError(bool abTF) { bWarnOnError = abTF; }
     bool QWarnOnError() const { return bWarnOnError; }
-    virtual bool GetDescription(char * apDescription, unsigned int aiSize) const;
+    virtual bool GetDescription(char *apDescription, unsigned int aiSize) const;
 protected:
     virtual void DoOnQueueMe();
     virtual void DoOnChildrenFinished();
@@ -40,9 +40,9 @@ protected:
 private:
     virtual bool TryCompleteTask();
 protected:
-    unsigned int uiBusyCount;  // 0x78
-    IO_TASK_PRIORITY ePreviousPriority;  // 0x7c
-    bool bWarnOnError;  // 0x80
+    unsigned int uiBusyCount;
+    IO_TASK_PRIORITY ePreviousPriority;
+    bool bWarnOnError;
 };
 
 // Which files the tasks for a database read: part of the keys by which the tasks are sorted.

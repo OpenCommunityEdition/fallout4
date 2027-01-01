@@ -6,6 +6,7 @@
 #include "havok/common/base/types/hkrefptr.h"
 #include "havok/physics/physics/collide/query/hknpcollisionquery.h"
 #include "havok/physics/physics/collide/shape/tagcodec/hknpshapetagcodec.h"
+#include "havok/physics/physics/dynamics/material/hknpmateriallibrary.h"
 
 class hknpBody;
 class hknpCompositeShape;

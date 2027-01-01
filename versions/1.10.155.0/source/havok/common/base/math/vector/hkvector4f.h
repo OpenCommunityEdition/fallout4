@@ -273,6 +273,9 @@ public:
     hkSimdFloat32 horizontalAdd4() const;
     int getMaxElementIndex4() const;
     int getMajorAxis3() const;
+    template <int N, hkMathAccuracyMode A> const hkSimdFloat32 setNormalizedEnsureUnitLength(const hkVector4f &v);
+    template <int N> const hkSimdFloat32 setNormalizedEnsureUnitLength(const hkVector4f &v);
+    template <int N> int findComponent(const hkSimdFloat32 &s) const;
     template <int N> int getIndexOfMaxAbsComponent() const;
     template <int N> int getIndexOfMinAbsComponent() const;
     template <int N> int getIndexOfMaxComponent() const;

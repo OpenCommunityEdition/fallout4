@@ -8,10 +8,10 @@ namespace BSNiNodeUtils {
 
 class ReparentSkinInstanceFunctor {
 public:
-    ReparentSkinInstanceFunctor(NiNode * apNewParent);
-    BSVisit::BSVisitControl operator()(NiAVObject * apAVObject);
+    ReparentSkinInstanceFunctor(NiNode *apNewParent);
+    BSVisit::BSVisitControl operator()(NiAVObject *apAVObject);
 private:
-    NiNode * pNewParent;  // 0x0
+    NiNode *pNewParent;
 };
 
 }  // namespace BSNiNodeUtils
