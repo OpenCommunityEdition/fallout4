@@ -259,7 +259,7 @@ inline unsigned __int64 BSAtomicSubtract(unsigned __int64 volatile *apValue, uns
 
 template <class T>
 inline T BSAbs(T aValue) {
-    return abs(aValue);
+    return T(abs(aValue));
 }
 
 inline float BSSqrt(float afValue) { return sqrtf(afValue); }

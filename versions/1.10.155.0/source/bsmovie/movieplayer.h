@@ -106,8 +106,8 @@ public:
     void ClearPreloaded();
     void Pause();
     void Resume();
-    bool GetPlaying();
-    bool GetPlayingBackground();
+    bool GetPlaying() { return pCurrentMovie ? pCurrentMovie->QPlaying() : false; }
+    bool GetPlayingBackground() { return pCurrentMovie ? pCurrentMovie->QPlayingBackground() : false; }
     bool GetPlayingSequence();
     static unsigned long PlaySequenceThread(void * apString);
     void PlaySequence(char * apString);

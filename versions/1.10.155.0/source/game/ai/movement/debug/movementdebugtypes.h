@@ -1,4 +1,5 @@
 #pragma once
+#include "bssystem/bsfixedstring.h"
 #include "bscore/bstarray.h"
 #include "bspathfinding/movementmodifiers.h"
 #include "bspathfinding/movementtweenerdata.h"
@@ -112,3 +113,30 @@ struct SmallDeltaTweenerAgentOutputData {
     NiPoint3 Velocity;
     NiPoint3 RotationSpeed;
 };
+
+// The names of the viewers for movement data.
+namespace MovementDebugViewers {
+
+extern const BSFixedString NPCControllerStateType;
+extern const BSFixedString PathManagerStateType;
+extern const BSFixedString PathManagerViewerType;
+extern const BSFixedString PlannerViewerType;
+extern const BSFixedString PathFollowerViewerType;
+extern const BSFixedString PathFollowerFlightViewerType;
+extern const BSFixedString StaticAvoiderViewerType;
+extern const BSFixedString ActorAvoiderViewerType;
+extern const BSFixedString PathManagerAgentOutputType;
+extern const BSFixedString PlannerAgentOutputType;
+extern const BSFixedString HandlerAgentOutputType;
+extern const BSFixedString TweenerAgentOutputType;
+extern const BSFixedString NodeQueueViewerType;
+extern const BSFixedString PathingRequestType;
+extern const BSFixedString PathingRequestInfoType;
+extern const BSFixedString MaxSpeedViewerType;
+extern const BSFixedString PathBuilderMessagesType;
+extern const BSFixedString PlayerControlsType;
+extern const BSFixedString PathingRequestArrayType;
+extern const BSFixedString SprintActionAgentOutputType;
+extern const BSFixedString PathingSolutionType;
+
+}  // namespace MovementDebugViewers

@@ -20,6 +20,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl {
+
+extern const Scaleform::GFx::AS3::TypeInfo QNameTI;
+extern const Scaleform::GFx::AS3::ClassInfo QNameCI;
+
+}  // namespace fl
+
 namespace Instances {
 
 namespace fl {
@@ -37,7 +44,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl::QName ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl::QName TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl::QName;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl::QNameTI; }
 protected:
     QName(Scaleform::GFx::AS3::InstanceTraits::Traits &, const Scaleform::GFx::ASString &, Scaleform::GFx::AS3::Instances::fl::Namespace *);
     QName(Scaleform::GFx::AS3::InstanceTraits::Traits &);
@@ -121,7 +128,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl::QName SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl::QName ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl::QNameTI; }
     QName(Scaleform::GFx::AS3::ClassTraits::Traits &);
 public:
     virtual void InitPrototype(Scaleform::GFx::AS3::Object &) const;

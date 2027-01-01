@@ -12,6 +12,9 @@ class NiRTTI;
 class NiStream;
 class NiTimeController;
 
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\gamebryo\\corelibs\\nimain\\NiObjectNET.h"
+
 class NiObjectNET : public NiObject {
 public:
     enum CopyType {
@@ -43,7 +46,7 @@ public:
     // The extra data with this name. If there is none, the functor makes it.
     template <class Functor>
     NiExtraData *GetOrCreateExtraData(const BSFixedString &arKey, const Functor &aCreate) {
-        AutoMemContext context(MC_GB_EXTRADATA, false, __FILE__, __LINE__);
+        AutoMemContext memContext(MC_GB_EXTRADATA, true, BS_FILE, 108);
         if (!pExtra) {
             NiExtraDataContainer *pNew = new NiExtraDataContainer(1);
             if (_InterlockedCompareExchangePointer((void *volatile *)&pExtra, pNew, nullptr) != nullptr)

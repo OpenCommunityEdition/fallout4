@@ -20,6 +20,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_events {
+
+extern const Scaleform::GFx::AS3::TypeInfo ErrorEventTI;
+extern const Scaleform::GFx::AS3::ClassInfo ErrorEventCI;
+
+}  // namespace fl_events
+
 namespace Instances {
 
 namespace fl_events {
@@ -35,7 +42,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_events::ErrorEvent ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_events::ErrorEvent TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_events::ErrorEvent;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_events::ErrorEventTI; }
 protected:
     ErrorEvent(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual void AS3Constructor(unsigned int, const Scaleform::GFx::AS3::Value *);
@@ -104,7 +111,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_events::ErrorEvent SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_events::ErrorEvent ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_events::ErrorEventTI; }
     ErrorEvent(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_events::ErrorEvent & GetSelf();
 public:

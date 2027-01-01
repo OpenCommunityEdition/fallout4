@@ -35,6 +35,7 @@ public:
         TESCondition Conditions;
     };
     class MenuItem {
+        friend class HolotapeMenuItemHandler;
     public:
         enum Flag {
             TMIFLAG_BACK_TO_TOP,

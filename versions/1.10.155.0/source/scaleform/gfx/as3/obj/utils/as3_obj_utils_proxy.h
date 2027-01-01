@@ -17,6 +17,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_utils {
+
+extern const Scaleform::GFx::AS3::TypeInfo ProxyTI;
+extern const Scaleform::GFx::AS3::ClassInfo ProxyCI;
+
+}  // namespace fl_utils
+
 namespace Instances {
 
 namespace fl_utils {
@@ -39,7 +46,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_utils::Proxy ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_utils::Proxy TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_utils::Proxy;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_utils::ProxyTI; }
 protected:
     Proxy(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     Scaleform::GFx::AS3::CheckResult MakeName(const Scaleform::GFx::AS3::Multiname &, Scaleform::GFx::AS3::Value &) const;

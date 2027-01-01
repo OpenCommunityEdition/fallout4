@@ -69,4 +69,9 @@ protected:
 #ifdef BETAVERSION
     unsigned __int64 uiUserData;
 #endif
+#ifdef BETAVERSION
+public:
+    void SetUserData(unsigned __int64 auiData);
+    unsigned __int64 QUserData() const;
+#endif
 };

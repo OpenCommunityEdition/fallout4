@@ -271,7 +271,5 @@ typename BSPointerHandleManager<GenericHandle>::Entry BSPointerHandleManager<Gen
 
 template <class T, class GenericHandle>
 bool operator==(BSPointerHandle<T, GenericHandle> ahHandle, T *apPtr) {
-    if (apPtr)
-        return BSPointerHandleManagerInterface<T, HandleManager>::GetHandle(apPtr) == ahHandle;
-    return ahHandle == GenericHandle::hNull;
+    return apPtr ? BSPointerHandleManagerInterface<T, HandleManager>::GetHandle(apPtr) == ahHandle : ahHandle == GenericHandle::hNull;
 }

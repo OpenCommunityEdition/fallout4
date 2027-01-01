@@ -70,7 +70,7 @@ public:
 #ifdef BETAVERSION
     class PrintActorInfoFunctor {
     public:
-        PrintActorInfoFunctor();
+        PrintActorInfoFunctor() : pScene(0) {}
         BSContainer::ForEachResult operator()(unsigned int auiAliasID);
         BGSScene *pScene;
     };
@@ -78,7 +78,7 @@ public:
 #ifdef BETAVERSION
     class PrintActiveActionsFunctor {
     public:
-        PrintActiveActionsFunctor(BGSScene *apParent);
+        PrintActiveActionsFunctor(BGSScene *apParent) : pParentScene(apParent), pRef(0), pDebugText(0) {}
         BSContainer::ForEachResult operator()(BGSSceneAction *apAction);
         BGSScene *pParentScene;
         TESObjectREFR *pRef;

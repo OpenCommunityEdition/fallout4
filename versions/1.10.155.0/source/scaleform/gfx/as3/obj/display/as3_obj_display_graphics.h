@@ -21,6 +21,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_display {
+
+extern const Scaleform::GFx::AS3::TypeInfo GraphicsTI;
+extern const Scaleform::GFx::AS3::ClassInfo GraphicsCI;
+
+}  // namespace fl_display
+
 namespace Instances {
 
 namespace fl_display {
@@ -50,7 +57,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_display::Graphics ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_display::Graphics TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_display::Graphics;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_display::GraphicsTI; }
 protected:
     Graphics(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     void AcquirePath(bool);

@@ -15,6 +15,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_filters {
+
+extern const Scaleform::GFx::AS3::TypeInfo BitmapFilterQualityTI;
+extern const Scaleform::GFx::AS3::ClassInfo BitmapFilterQualityCI;
+
+}  // namespace fl_filters
+
 namespace ClassTraits {
 
 namespace fl_filters {
@@ -42,7 +49,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_filters::BitmapFilterQuality SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_filters::BitmapFilterQuality ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_filters::BitmapFilterQualityTI; }
     BitmapFilterQuality(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_filters::BitmapFilterQuality & GetSelf();
 public:

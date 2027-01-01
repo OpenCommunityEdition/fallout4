@@ -18,6 +18,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_display {
+
+extern const Scaleform::GFx::AS3::TypeInfo SimpleButtonTI;
+extern const Scaleform::GFx::AS3::ClassInfo SimpleButtonCI;
+
+}  // namespace fl_display
+
 namespace Instances {
 
 namespace fl_display {
@@ -46,7 +53,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_display::SimpleButton ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_display::SimpleButton TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_display::SimpleButton;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_display::SimpleButtonTI; }
 protected:
     SimpleButton(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     Scaleform::GFx::AS3::AvmButton * GetAvmButton() const;

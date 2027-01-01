@@ -99,4 +99,8 @@ private:
     static const BSGraphics::ComputeMode ComputeModeS;
     static bool ComputeShaderEnabledS;
     static BSPackedSharedGeometryBuilder * pBuilder;
+#ifdef BETAVERSION
+public:
+    static bool NeedsDataCopiedBack();
+#endif
 };

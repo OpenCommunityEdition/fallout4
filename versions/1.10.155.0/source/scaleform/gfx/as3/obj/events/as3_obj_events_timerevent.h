@@ -17,6 +17,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_events {
+
+extern const Scaleform::GFx::AS3::TypeInfo TimerEventTI;
+extern const Scaleform::GFx::AS3::ClassInfo TimerEventCI;
+
+}  // namespace fl_events
+
 namespace Instances {
 
 namespace fl_events {
@@ -32,7 +39,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_events::TimerEvent ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_events::TimerEvent TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_events::TimerEvent;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_events::TimerEventTI; }
 protected:
     TimerEvent(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual const char * GetEventName() const { return "TimerEvent"; }
@@ -100,7 +107,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_events::TimerEvent SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_events::TimerEvent ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_events::TimerEventTI; }
     TimerEvent(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_events::TimerEvent & GetSelf();
 public:

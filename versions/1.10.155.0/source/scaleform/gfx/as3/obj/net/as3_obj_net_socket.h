@@ -17,6 +17,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_net {
+
+extern const Scaleform::GFx::AS3::TypeInfo SocketTI;
+extern const Scaleform::GFx::AS3::ClassInfo SocketCI;
+
+}  // namespace fl_net
+
 namespace Instances {
 
 namespace fl_net {
@@ -80,7 +87,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_net::Socket ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_net::Socket TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_net::Socket;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_net::SocketTI; }
 protected:
     Socket(Scaleform::GFx::AS3::InstanceTraits::Traits &);
 public:

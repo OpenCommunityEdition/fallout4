@@ -3,6 +3,10 @@
 #include "bspathfinding/bspathfind.h"
 #include "bspathfinding/bspathingdoor.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#ifdef BETAVERSION
+#include "bscore/bstarray.h"
+struct BSNavmeshInfoSearchDebugData;
+#endif
 
 class BSNavmeshInfo;
 class BSPathingLockData;
@@ -30,6 +34,10 @@ private:
     bool bSameSpace;  // 0x23c
     bool bReverseDoorLockCheck;  // 0x23d
     bool bRestrictToLoadedArea;  // 0x23e
+#ifdef BETAVERSION
+public:
+    void SetDebugData(BSTArray<BSNavmeshInfoSearchDebugData> &aRetDebugData);
+#endif
 };
 
 class BSPrecomputedNavmeshInfoSearch : public BSNavmeshInfoSearch {

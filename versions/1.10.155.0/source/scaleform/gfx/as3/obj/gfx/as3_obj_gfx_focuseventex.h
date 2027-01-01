@@ -16,6 +16,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_gfx {
+
+extern const Scaleform::GFx::AS3::TypeInfo FocusEventExTI;
+extern const Scaleform::GFx::AS3::ClassInfo FocusEventExCI;
+
+}  // namespace fl_gfx
+
 namespace Instances {
 
 namespace fl_gfx {
@@ -26,7 +33,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_gfx::FocusEventEx ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_gfx::FocusEventEx TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_gfx::FocusEventEx;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_gfx::FocusEventExTI; }
 protected:
     FocusEventEx(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual Scaleform::GFx::AS3::Object * GetEventClass() const;

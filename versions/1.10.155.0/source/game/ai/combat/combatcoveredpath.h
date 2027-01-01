@@ -203,4 +203,8 @@ protected:
     BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> spPath;  // 0x10
     BSTArray<BSTTuple<unsigned int, NiPointer<CombatCoverSearchDebugData> >, BSTArrayHeapAllocator> CoverSearchDataArray;  // 0x18
     BSFixedString Name;  // 0x30
+#ifdef BETAVERSION
+public:
+    const BSTSmartPointer<BSPathingSolution> &QPath() const;
+#endif
 };

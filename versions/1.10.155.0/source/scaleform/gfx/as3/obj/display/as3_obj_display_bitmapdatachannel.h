@@ -15,6 +15,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_display {
+
+extern const Scaleform::GFx::AS3::TypeInfo BitmapDataChannelTI;
+extern const Scaleform::GFx::AS3::ClassInfo BitmapDataChannelCI;
+
+}  // namespace fl_display
+
 namespace ClassTraits {
 
 namespace fl_display {
@@ -42,7 +49,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_display::BitmapDataChannel SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_display::BitmapDataChannel ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_display::BitmapDataChannelTI; }
     BitmapDataChannel(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_display::BitmapDataChannel & GetSelf();
 public:

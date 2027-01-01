@@ -20,6 +20,7 @@ namespace AS3 {
 namespace fl_net {
 
 extern const Scaleform::GFx::AS3::TypeInfo NetConnectionTI;
+extern const Scaleform::GFx::AS3::ClassInfo NetConnectionCI;
 
 }  // namespace fl_net
 

@@ -17,6 +17,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_ui {
+
+extern const Scaleform::GFx::AS3::TypeInfo MultitouchTI;
+extern const Scaleform::GFx::AS3::ClassInfo MultitouchCI;
+
+}  // namespace fl_ui
+
 namespace ClassTraits {
 
 namespace fl_ui {
@@ -53,7 +60,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_ui::Multitouch SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_ui::Multitouch ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_ui::MultitouchTI; }
     Multitouch(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_ui::Multitouch & GetSelf();
 public:

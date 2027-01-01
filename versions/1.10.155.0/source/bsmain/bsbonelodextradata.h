@@ -34,6 +34,10 @@ public:
 protected:
     unsigned int uiDistance;
     BSFixedString BoneName;
+#ifdef BETAVERSION
+public:
+    void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings) const;
+#endif
 };
 
 class BSBoneLODExtraData : public NiExtraData {

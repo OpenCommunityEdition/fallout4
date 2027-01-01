@@ -62,7 +62,10 @@ enum FIND_OBJECT_FLAGS {
     FIND_OBJECT_ALLOW_STEALING = 8,
 };
 
+class BGSLoadedReferenceCollection;
+
 class FindObjectIterator {
+    friend class BGSLoadedReferenceCollection;
 public:
     struct ObjectData {
         ObjectData(BSPointerHandle<TESObjectREFR> ahRef, const BGSObjectInstance &arObject, float afDistanceSquared)

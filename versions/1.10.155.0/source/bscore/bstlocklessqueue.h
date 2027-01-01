@@ -54,7 +54,7 @@ public:
 
     // The first pointer, or nullptr when the queue is empty.
     T *Next() {
-        if (uiQueueStart == uiQueueEnd)
+        if (IsEmpty())
             return nullptr;
         T *pElement = QueueA[uiQueueStart];
         uiQueueStart = (uiQueueStart + 1) % Size;

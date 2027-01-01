@@ -453,4 +453,16 @@ private:
     static BSShaderAccumulator * pCurrentShaderAccumulator;
     static BSShaderManager::etRenderMode usRenderMode;
     static BSShaderManager Instance;
+#ifdef BETAVERSION
+public:
+    static void EnableShadows(bool abShadows);
+    static bool GetShadows();
+    static void SetEnabledPasses(int aiEnabledPasses);
+    static int GetEnabledPasses();
+    static const char *QLoadWarningFile();
+    static void SetLoadWarningFile(const char *apFilename);
+    static bool GetRenderDebugTexture();
+    static void RenderDebugTexture();
+    static void SetDebugRenderTexture(int aiRenderTarget);
+#endif
 };

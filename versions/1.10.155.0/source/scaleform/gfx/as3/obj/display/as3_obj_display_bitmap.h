@@ -18,6 +18,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_display {
+
+extern const Scaleform::GFx::AS3::TypeInfo BitmapTI;
+extern const Scaleform::GFx::AS3::ClassInfo BitmapCI;
+
+}  // namespace fl_display
+
 namespace Instances {
 
 namespace fl_display {
@@ -41,7 +48,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_display::Bitmap ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_display::Bitmap TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_display::Bitmap;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_display::BitmapTI; }
 protected:
     Bitmap(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;

@@ -149,9 +149,9 @@ public:
 
     HksDynamicVector(hkbInternal::lua_State * state)
         : m_state(state), m_stackNode(), m_bufferNextPlace(0), m_size(0), m_storageSize(0) {
+        m_bufferCurrentPlace = 0;
         m_firstNode = &m_stackNode;
         m_currentNode = &m_stackNode;
-        m_bufferCurrentPlace = 0;
         m_bufferNextPlace = m_firstNode->m_buffer;
         m_storageSize = SIZE;
     }

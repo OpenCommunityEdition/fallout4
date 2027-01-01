@@ -19,6 +19,7 @@ namespace AS3 {
 namespace fl_geom {
 
 extern const Scaleform::GFx::AS3::TypeInfo RectangleTI;
+extern const Scaleform::GFx::AS3::ClassInfo RectangleCI;
 
 }  // namespace fl_geom
 

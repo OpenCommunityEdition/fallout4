@@ -45,8 +45,8 @@ public:
         TK_LE,
         TK_NE,
         TK_NUMBER,
-        TK_LIGHTUSERDATA,
-        TK_UI64,
+        TK_64BIT_LITERAL,
+        TK_60BIT_LITERAL,
         TK_NAME,
         TK_STRING,
         TK_EOS,
@@ -99,9 +99,9 @@ public:
     static int getToken(const char *, const unsigned __int64);
     static unsigned int hashString(const char *, const unsigned __int64);
     static int tokenHashmapInit(unsigned int);
-    static const unsigned __int64 m_tokensSize;
+    static const unsigned __int64 m_tokensSize = 23;
     static const hkbInternal::hks::TrivialHash::TokenData m_tokens[];
-    static const unsigned int m_hashSeed;
+    static const unsigned int m_hashSeed = 0x3be7d3e7;
     static const int m_hashedTokens[];
 };
 
@@ -135,9 +135,9 @@ protected:
     int bufferLiteralType();
     hkbInternal::hks::CompilerToken readBOM();
 public:
-    static const unsigned __int64 c_maxKeywordLen;
+    static const unsigned __int64 c_maxKeywordLen = 10;
     static const char * const c_tokenNames[];
-    static const unsigned __int64 c_numKeywordTokens;
+    static const unsigned __int64 c_numKeywordTokens = 23;
 protected:
     hkbInternal::lua_State * const m_state;  // 0x0
     hkbInternal::hks::HksCharacterBuffer m_currentBuffer;  // 0x8

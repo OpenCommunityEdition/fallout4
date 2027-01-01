@@ -701,8 +701,11 @@ struct TACEvent {
 private:
     TACEvent(const TACEvents::TACEvent &aeType);
 public:
-    TACEvent(TACEvents::TAC_EVENT_TYPE aeType);
-    TACEvents::TAC_EVENT_TYPE QType() const;
+    TACEvent(TACEvents::TAC_EVENT_TYPE aeType) :
+        eType(aeType) {
+        BSASSERT(199, aeType < TACEvents::TET_COUNT, "TACEvents: Invalid event type.");
+    }
+    TACEvents::TAC_EVENT_TYPE QType() const { return eType; }
 private:
     TACEvents::TACEvent &operator=(const TACEvents::TACEvent &);
     TACEvents::TAC_EVENT_TYPE eType;

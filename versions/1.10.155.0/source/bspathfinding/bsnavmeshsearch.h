@@ -1,6 +1,10 @@
 #pragma once
 #include "bspathfinding/astarsearch.h"
 #include "bspathfinding/bsfastnavmeshlocation.h"
+#ifdef BETAVERSION
+#include "bscore/bstarray.h"
+struct BSNavmeshSearchDebugData;
+#endif
 
 class NiNode;
 struct BSFastNavmeshEdgeHandle;
@@ -26,4 +30,8 @@ protected:
     BSFastNavmeshTriLocation GoalNode;  // 0x188
     INavmeshSearchFilterSet * pFilters;  // 0x1a8
     float fPreferredTriangleMultiplier;  // 0x1b0
+#ifdef BETAVERSION
+public:
+    void SetDebugData(BSTArray<BSNavmeshSearchDebugData> &aRetDebugData);
+#endif
 };

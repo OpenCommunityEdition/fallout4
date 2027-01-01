@@ -15,6 +15,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_xml {
+
+extern const Scaleform::GFx::AS3::TypeInfo XMLNodeTypeTI;
+extern const Scaleform::GFx::AS3::ClassInfo XMLNodeTypeCI;
+
+}  // namespace fl_xml
+
 namespace ClassTraits {
 
 namespace fl_xml {
@@ -42,7 +49,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_xml::XMLNodeType SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_xml::XMLNodeType ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_xml::XMLNodeTypeTI; }
     XMLNodeType(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_xml::XMLNodeType & GetSelf();
 public:

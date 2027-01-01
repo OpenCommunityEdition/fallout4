@@ -39,4 +39,10 @@ public:
     static const unsigned int SINGLE_LEVEL_MODE_FLAG;
 protected:
     unsigned int uiNumPrimitivesA[3];  // 0x170
+#ifdef BETAVERSION
+public:
+    static void SetMeshLODDebug(bool abVal);
+    static bool QMeshLODDebugEnabled();
+    void DebugTintGeometry(unsigned int aLODLevel);
+#endif
 };

@@ -464,4 +464,9 @@ protected:
     float fActualImpactTime;  // 0xe8
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTarget;  // 0xec
     AITimeStamp fTimeStamp;  // 0xf0
+#ifdef BETAVERSION
+public:
+    const NiPoint3 &QAimLocation() const;
+    const NiPoint3 &QImpactLocation() const;
+#endif
 };

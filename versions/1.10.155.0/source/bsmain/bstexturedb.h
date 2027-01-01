@@ -110,6 +110,10 @@ struct DBTraits {
         bool bIsDDX;
         bool bIsSRGB;
         bool AllowDegrade;
+#ifdef BETAVERSION
+    public:
+        MEM_CONTEXT QContext() const;
+#endif
     };
     typedef NiPointer<NiTexture> StorageType;
     typedef NiPointer<NiTexture> DataType;

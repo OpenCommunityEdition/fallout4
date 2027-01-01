@@ -18,6 +18,7 @@ namespace AS3 {
 namespace fl_media {
 
 extern const Scaleform::GFx::AS3::TypeInfo SoundTransformTI;
+extern const Scaleform::GFx::AS3::ClassInfo SoundTransformCI;
 
 }  // namespace fl_media
 

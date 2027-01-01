@@ -17,6 +17,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl {
+
+extern const Scaleform::GFx::AS3::TypeInfo int_TI;
+extern const Scaleform::GFx::AS3::ClassInfo int_CI;
+
+}  // namespace fl
+
 namespace InstanceTraits {
 
 namespace fl {
@@ -74,7 +81,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl::int_ SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl::int_ ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl::int_TI; }
     int_(Scaleform::GFx::AS3::ClassTraits::Traits &);
 public:
     virtual void InitPrototype(Scaleform::GFx::AS3::Object &) const;

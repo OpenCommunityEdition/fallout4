@@ -17,6 +17,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_filters {
+
+extern const Scaleform::GFx::AS3::TypeInfo DropShadowFilterTI;
+extern const Scaleform::GFx::AS3::ClassInfo DropShadowFilterCI;
+
+}  // namespace fl_filters
+
 namespace Instances {
 
 namespace fl_filters {
@@ -52,7 +59,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_filters::DropShadowFilter ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_filters::DropShadowFilter TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_filters::DropShadowFilter;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_filters::DropShadowFilterTI; }
 protected:
     DropShadowFilter(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual void AS3Constructor(unsigned int, const Scaleform::GFx::AS3::Value *);

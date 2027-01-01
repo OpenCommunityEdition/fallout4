@@ -92,6 +92,11 @@ protected:
 #ifdef BETAVERSION
     bool needPickingData;
 #endif
+#ifdef BETAVERSION
+public:
+    bool QNeedPickingData() const;
+    void SetNeedPickingData(bool aNeedPickingData);
+#endif
 };
 
 class BSPackedSharedGeometryBuilder : public BSStaticTriShapeDB::Builder {

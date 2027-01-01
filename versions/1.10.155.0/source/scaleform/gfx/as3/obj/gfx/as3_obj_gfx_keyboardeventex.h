@@ -16,6 +16,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_gfx {
+
+extern const Scaleform::GFx::AS3::TypeInfo KeyboardEventExTI;
+extern const Scaleform::GFx::AS3::ClassInfo KeyboardEventExCI;
+
+}  // namespace fl_gfx
+
 namespace Instances {
 
 namespace fl_gfx {
@@ -26,7 +33,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_gfx::KeyboardEventEx ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_gfx::KeyboardEventEx TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_gfx::KeyboardEventEx;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_gfx::KeyboardEventExTI; }
 protected:
     KeyboardEventEx(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual Scaleform::GFx::AS3::Object * GetEventClass() const;

@@ -2,9 +2,7 @@
 #include "bsaudio/bsaudio.h"
 #include "bscore/bstsmallarray.h"
 #include "bsresource/bsresourceid.h"
-#ifdef BETAVERSION
 #include "bssystem/bsfixedstring.h"
-#endif
 
 class BSISoundCategory;
 class BSISoundOutputModel;
@@ -24,8 +22,26 @@ public:
     private:
         Resolution(const BSISoundDescriptor::Resolution &);
     public:
-        Resolution();
-        void CopyTo(BSISoundDescriptor::Resolution & arkOther) const;
+        Resolution()
+            : File(BSFixedString::QEmptyString()),
+#ifdef BETAVERSION
+              DebugName(BSFixedString::QEmptyString()),
+#endif
+              uiSourceID(0), uiAlternateID(0), uiFlags(0), pPlayback(nullptr), pOutput(nullptr), pCategory(nullptr) {
+        }
+        void CopyTo(BSISoundDescriptor::Resolution & arkOther) const {
+            arkOther.File = File;
+#ifdef BETAVERSION
+            arkOther.DebugName = DebugName;
+#endif
+            arkOther.uiSourceID = uiSourceID;
+            arkOther.uiAlternateID = uiAlternateID;
+            arkOther.uiFlags = uiFlags;
+            arkOther.pPlayback = pPlayback;
+            arkOther.pOutput = pOutput;
+            arkOther.pCategory = pCategory;
+            MonitorsA.CopyTo(arkOther.MonitorsA);
+        }
     private:
         BSISoundDescriptor::Resolution & operator=(const BSISoundDescriptor::Resolution &);
     public:

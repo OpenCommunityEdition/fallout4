@@ -1,13 +1,18 @@
 #pragma once
 #include "bsresource/bsresourceutil.h"
 
+class BGSKeyword;
 class BGSSoundDescriptorForm;
 namespace BGSAudio { class FXContext; class MusicContext; }
 
 namespace BGSAudio {
 
+BGSSoundDescriptorForm *GetSoundDescriptor(const char *apEditorID);
+BGSSoundDescriptorForm *GetSoundDescriptor(unsigned int auiID);
+unsigned int GetSoundKeywordPriority(const BGSKeyword &arKeyword);
+
 struct SoundResolver {
-    BGSSoundDescriptorForm * operator()(unsigned int & auiID);
+    BGSSoundDescriptorForm * operator()(unsigned int & auiID) { return GetSoundDescriptor(auiID); }
 };
 
 class FXContext : public BSResource::NameContext {

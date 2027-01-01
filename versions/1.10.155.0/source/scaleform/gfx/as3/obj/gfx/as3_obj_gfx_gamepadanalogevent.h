@@ -17,6 +17,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_gfx {
+
+extern const Scaleform::GFx::AS3::TypeInfo GamePadAnalogEventTI;
+extern const Scaleform::GFx::AS3::ClassInfo GamePadAnalogEventCI;
+
+}  // namespace fl_gfx
+
 namespace Instances {
 
 namespace fl_gfx {
@@ -39,7 +46,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_gfx::GamePadAnalogEvent ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_gfx::GamePadAnalogEvent TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_gfx::GamePadAnalogEvent;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_gfx::GamePadAnalogEventTI; }
 protected:
     GamePadAnalogEvent(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual void AS3Constructor(unsigned int, const Scaleform::GFx::AS3::Value *);
@@ -126,7 +133,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_gfx::GamePadAnalogEvent SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_gfx::GamePadAnalogEvent ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_gfx::GamePadAnalogEventTI; }
     GamePadAnalogEvent(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_gfx::GamePadAnalogEvent & GetSelf();
 public:

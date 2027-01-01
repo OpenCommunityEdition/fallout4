@@ -72,4 +72,8 @@ public:
 protected:
     BSPSysArrayEmitter::PARTICLEARRAYTYPE eType;
     NiTPrimitiveArray<NiPointer<NiAVObject> > aObjects;
+#ifdef BETAVERSION
+protected:
+    char *GetViewerString(const char *apPrefix, BSPSysArrayEmitter::PARTICLEARRAYTYPE aeType);
+#endif
 };

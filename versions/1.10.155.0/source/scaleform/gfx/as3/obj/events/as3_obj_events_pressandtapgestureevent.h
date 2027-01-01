@@ -17,6 +17,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_events {
+
+extern const Scaleform::GFx::AS3::TypeInfo PressAndTapGestureEventTI;
+extern const Scaleform::GFx::AS3::ClassInfo PressAndTapGestureEventCI;
+
+}  // namespace fl_events
+
 namespace Instances {
 
 namespace fl_events {
@@ -37,7 +44,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_events::PressAndTapGestureEvent ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_events::PressAndTapGestureEvent TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_events::PressAndTapGestureEvent;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_events::PressAndTapGestureEventTI; }
 protected:
     PressAndTapGestureEvent(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual void AS3Constructor(unsigned int, const Scaleform::GFx::AS3::Value *);
@@ -123,7 +130,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_events::PressAndTapGestureEvent SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_events::PressAndTapGestureEvent ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_events::PressAndTapGestureEventTI; }
     PressAndTapGestureEvent(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_events::PressAndTapGestureEvent & GetSelf();
 public:

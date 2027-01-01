@@ -23,6 +23,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl {
+
+extern const Scaleform::GFx::AS3::TypeInfo XMLTI;
+extern const Scaleform::GFx::AS3::ClassInfo XMLCI;
+
+}  // namespace fl
+
 class NamespaceArray {
 public:
     NamespaceArray(Scaleform::MemoryHeap * pheap) : Namespaces(pheap) { }
@@ -137,7 +144,7 @@ public:
     virtual Scaleform::GFx::AS3::CheckResult AS3Replace(const Scaleform::GFx::AS3::Multiname &, const Scaleform::GFx::AS3::Value &);
     virtual void SetChildren(const Scaleform::GFx::AS3::Value &);
     virtual Scaleform::GFx::AS3::CheckResult GetProperty(const Scaleform::GFx::AS3::Multiname &, Scaleform::GFx::AS3::Instances::fl::XMLList &);
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl::XMLTI; }
     XML(Scaleform::GFx::AS3::InstanceTraits::Traits &, const Scaleform::GFx::ASString &, Scaleform::GFx::AS3::Instances::fl::XML *);
 protected:
     XML(Scaleform::GFx::AS3::InstanceTraits::Traits &);
@@ -321,7 +328,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl::XML SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl::XML ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl::XMLTI; }
     XML(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl::XML & GetSelf();
     virtual void Construct(Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value *, bool);

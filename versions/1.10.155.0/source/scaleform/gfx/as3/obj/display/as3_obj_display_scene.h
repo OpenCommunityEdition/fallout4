@@ -19,6 +19,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_display {
+
+extern const Scaleform::GFx::AS3::TypeInfo SceneTI;
+extern const Scaleform::GFx::AS3::ClassInfo SceneCI;
+
+}  // namespace fl_display
+
 namespace Instances {
 
 namespace fl_display {
@@ -34,7 +41,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_display::Scene ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_display::Scene TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_display::Scene;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_display::SceneTI; }
 protected:
     Scene(Scaleform::GFx::AS3::InstanceTraits::Traits &);
 public:

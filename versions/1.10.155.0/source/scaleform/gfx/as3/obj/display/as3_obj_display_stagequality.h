@@ -15,6 +15,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_display {
+
+extern const Scaleform::GFx::AS3::TypeInfo StageQualityTI;
+extern const Scaleform::GFx::AS3::ClassInfo StageQualityCI;
+
+}  // namespace fl_display
+
 namespace ClassTraits {
 
 namespace fl_display {
@@ -42,7 +49,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_display::StageQuality SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_display::StageQuality ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_display::StageQualityTI; }
     StageQuality(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_display::StageQuality & GetSelf();
 public:

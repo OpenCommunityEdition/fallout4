@@ -65,6 +65,10 @@ protected:
     static const BSFixedString TagS;
     BSTArray<BSFixedString, BSTArrayHeapAllocator> ChildA;
     bool bSkinned;
+#ifdef BETAVERSION
+public:
+    void CheckSkin(NiAVObject *apObject);
+#endif
 };
 
 class Parent : public BSIntrusiveRefCounted {
@@ -105,6 +109,10 @@ private:
     NiQuaternion Rot;
     NiPoint3 Pos;
     float fScale;
+#ifdef BETAVERSION
+public:
+    void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings) const;
+#endif
 };
 
 class Parents : public NiExtraData {

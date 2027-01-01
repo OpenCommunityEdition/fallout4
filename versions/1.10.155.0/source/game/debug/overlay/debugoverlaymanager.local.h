@@ -19,6 +19,8 @@ public:
     private:
         LineInfo &operator=(const LineInfo &);
     public:
+        LineInfo() { Height = 0; }
+
         unsigned int Height;
         BSTArray<BSGUIWidget *> pWidgetsA;
         BSFixedString ViewerName;
@@ -46,8 +48,8 @@ public:
     virtual void RemoveWidget(BSGUIWidget *apWidget);
     void HideTitle();
     void ToggleExpandCollapse();
-    void IncRef();
-    unsigned int DecRef();
+    void IncRef() { DoIncRef(); }
+    unsigned int DecRef() { return DoDecRef(); }
 private:
     virtual bool DoUpdateVariable(const BSFixedString &, const void *, unsigned int) const;
     void SetupTitleBar();

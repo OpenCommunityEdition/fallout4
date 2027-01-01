@@ -38,7 +38,7 @@ public:
     typedef void (*ClosestPointsFunc)(hknpCollisionQueryContext *, const hknpClosestPointsQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *);
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpCollisionQueryDispatcherBase);
     hknpCollisionQueryDispatcherBase();
-    ~hknpCollisionQueryDispatcherBase() {}
+    ~hknpCollisionQueryDispatcherBase();
     void setBaseShapeType(hknpShapeType::Enum shapeType, BaseType dispatchType);
     BaseType getBaseShapeType(hknpShapeType::Enum shapeType) const;
     void castShape(hknpCollisionQueryContext *, const hknpShapeCastQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *, hknpCollisionQueryCollector *) const;
@@ -68,3 +68,5 @@ public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpGetClosestPointsQueryDispatcher);
     hknpGetClosestPointsQueryDispatcher(unsigned int);
 };
+
+#include "havok/physics/physics/collide/query/dispatcher/hknpcollisionquerydispatcher.inl"

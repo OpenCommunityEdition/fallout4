@@ -2,6 +2,7 @@
 #include "bscore/bsspinlock.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstsingleton.h"
+#include "bssystem/bstsmartpointer.h"
 #include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
 
 class UniqueBehaviorServerHelper;

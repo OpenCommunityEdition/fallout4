@@ -21,6 +21,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl {
+
+extern const Scaleform::GFx::AS3::TypeInfo DomainTI;
+extern const Scaleform::GFx::AS3::ClassInfo DomainCI;
+
+}  // namespace fl
+
 namespace Instances {
 
 namespace fl {
@@ -37,7 +44,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl::Domain ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl::Domain TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl::Domain;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl::DomainTI; }
 protected:
     Domain(Scaleform::GFx::AS3::InstanceTraits::Traits &);
 public:
@@ -115,7 +122,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl::Domain SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl::Domain ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl::DomainTI; }
     Domain(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl::Domain & GetSelf();
 public:

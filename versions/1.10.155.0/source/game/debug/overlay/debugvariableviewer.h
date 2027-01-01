@@ -73,3 +73,23 @@ struct AutoRegisterViewer : public AutoRegisterFactory<DebugVariableViewerTypedF
     AutoRegisterViewer(const BSFixedString &arType)
         : AutoRegisterFactory<DebugVariableViewerTypedFactory<T, Viewer>, DebugVariableViewerFactoryManager>(arType) {}
 };
+
+// The names of the viewers that are always there.
+namespace DebugViewers {
+
+extern const BSFixedString TextType;
+extern const BSFixedString FloatDistanceType;
+extern const BSFixedString FloatSpeedType;
+extern const BSFixedString FloatAngleType;
+extern const BSFixedString FloatAngleSpeedType;
+extern const BSFixedString NiPoint3SpeedType;
+extern const BSFixedString NiPoint3EulerType;
+extern const BSFixedString NiPoint3EulerSpeedType;
+extern const BSFixedString FloatDistanceGraphType;
+extern const BSFixedString FloatSpeedGraphType;
+extern const BSFixedString FloatAngleGraphType;
+extern const BSFixedString FloatAngleSpeedGraphType;
+extern const BSFixedString FloatSpeedStaticGraphType;
+extern const BSFixedString FloatAngleStaticGraphType;
+
+}  // namespace DebugViewers

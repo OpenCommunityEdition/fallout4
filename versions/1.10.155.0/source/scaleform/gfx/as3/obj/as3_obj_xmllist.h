@@ -22,6 +22,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl {
+
+extern const Scaleform::GFx::AS3::TypeInfo XMLListTI;
+extern const Scaleform::GFx::AS3::ClassInfo XMLListCI;
+
+}  // namespace fl
+
 namespace Instances {
 
 namespace fl {
@@ -85,7 +92,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl::XMLList ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl::XMLList TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl::XMLList;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl::XMLListTI; }
 protected:
     XMLList(Scaleform::GFx::AS3::InstanceTraits::Traits &);
 public:
@@ -265,7 +272,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl::XMLList SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl::XMLList ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl::XMLListTI; }
     XMLList(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl::XMLList & GetSelf();
     virtual void Construct(Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value *, bool);

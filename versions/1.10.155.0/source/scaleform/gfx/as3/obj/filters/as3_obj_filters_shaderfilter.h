@@ -7,11 +7,20 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { cl
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl_filters { class BitmapFilter; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_filters { class BitmapFilter; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { struct TypeInfo; }}}
+
 namespace Scaleform {
 
 namespace GFx {
 
 namespace AS3 {
+
+namespace fl_filters {
+
+extern const Scaleform::GFx::AS3::TypeInfo ShaderFilterTI;
+extern const Scaleform::GFx::AS3::ClassInfo ShaderFilterCI;
+
+}  // namespace fl_filters
 
 namespace ClassTraits {
 

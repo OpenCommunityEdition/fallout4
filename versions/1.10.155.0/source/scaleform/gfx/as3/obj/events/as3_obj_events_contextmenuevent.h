@@ -15,6 +15,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_events {
+
+extern const Scaleform::GFx::AS3::TypeInfo ContextMenuEventTI;
+extern const Scaleform::GFx::AS3::ClassInfo ContextMenuEventCI;
+
+}  // namespace fl_events
+
 namespace ClassTraits {
 
 namespace fl_events {
@@ -42,7 +49,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_events::ContextMenuEvent SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_events::ContextMenuEvent ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_events::ContextMenuEventTI; }
     ContextMenuEvent(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_events::ContextMenuEvent & GetSelf();
 public:

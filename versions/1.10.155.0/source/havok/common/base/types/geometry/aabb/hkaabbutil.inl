@@ -69,7 +69,7 @@ inline void hkAabbUtil::calcAabb(const hkTransformf &localToWorld, const hkVecto
     aabbOut.m_min.setAdd(min, centerInWorld);
 }
 
-inline void hkAabbUtil::transformAabbIntoLocalSpace(const hkTransformf &localToWorld, const hkAabb &aabbIn, hkAabb &aabbOut) {
+__forceinline void hkAabbUtil::transformAabbIntoLocalSpace(const hkTransformf &localToWorld, const hkAabb &aabbIn, hkAabb &aabbOut) {
     hkVector4f center;
     hkVector4f halfExtents;
     aabbIn.getCenter(center);

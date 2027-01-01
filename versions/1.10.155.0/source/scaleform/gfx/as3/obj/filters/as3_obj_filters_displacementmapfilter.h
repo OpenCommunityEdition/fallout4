@@ -22,6 +22,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_filters {
+
+extern const Scaleform::GFx::AS3::TypeInfo DisplacementMapFilterTI;
+extern const Scaleform::GFx::AS3::ClassInfo DisplacementMapFilterCI;
+
+}  // namespace fl_filters
+
 namespace Instances {
 
 namespace fl_filters {
@@ -53,7 +60,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_filters::DisplacementMapFilter ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_filters::DisplacementMapFilter TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_filters::DisplacementMapFilter;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_filters::DisplacementMapFilterTI; }
 protected:
     DisplacementMapFilter(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual void AS3Constructor(unsigned int, const Scaleform::GFx::AS3::Value *);

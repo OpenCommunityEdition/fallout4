@@ -18,6 +18,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_filters {
+
+extern const Scaleform::GFx::AS3::TypeInfo DisplacementMapFilterModeTI;
+extern const Scaleform::GFx::AS3::ClassInfo DisplacementMapFilterModeCI;
+
+}  // namespace fl_filters
+
 namespace ClassTraits {
 
 namespace fl_filters {
@@ -45,7 +52,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_filters::DisplacementMapFilterMode SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_filters::DisplacementMapFilterMode ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_filters::DisplacementMapFilterModeTI; }
     DisplacementMapFilterMode(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_filters::DisplacementMapFilterMode & GetSelf();
 public:

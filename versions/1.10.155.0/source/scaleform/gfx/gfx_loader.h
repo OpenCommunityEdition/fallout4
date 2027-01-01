@@ -93,7 +93,7 @@ public:
         TranslateInfo() : pKey(NULL), pResult(NULL), pInstanceName(NULL), Flags(0) { }
         const wchar_t * GetKey() const { return pKey; }
         bool IsKeyHtml() const;
-        const char * GetInstanceName() const;
+        const char * GetInstanceName() const { return pInstanceName; }
         void SetResult(const char *, unsigned __int64);
         void SetResult(const wchar_t *, unsigned __int64);
         void SetResultHtml(const char *, unsigned __int64);

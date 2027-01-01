@@ -21,6 +21,7 @@ namespace AS3 {
 namespace fl_filters {
 
 extern const Scaleform::GFx::AS3::TypeInfo BitmapFilterTI;
+extern const Scaleform::GFx::AS3::ClassInfo BitmapFilterCI;
 
 }  // namespace fl_filters
 

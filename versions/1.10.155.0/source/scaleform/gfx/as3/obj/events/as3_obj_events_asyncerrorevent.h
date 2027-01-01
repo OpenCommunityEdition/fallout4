@@ -18,6 +18,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_events {
+
+extern const Scaleform::GFx::AS3::TypeInfo AsyncErrorEventTI;
+extern const Scaleform::GFx::AS3::ClassInfo AsyncErrorEventCI;
+
+}  // namespace fl_events
+
 namespace Instances {
 
 namespace fl_events {
@@ -28,7 +35,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_events::AsyncErrorEvent ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_events::AsyncErrorEvent TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_events::AsyncErrorEvent;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_events::AsyncErrorEventTI; }
 private:
     AsyncErrorEvent(const Scaleform::GFx::AS3::Instances::fl_events::AsyncErrorEvent &);
 protected:
@@ -96,7 +103,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_events::AsyncErrorEvent SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_events::AsyncErrorEvent ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_events::AsyncErrorEventTI; }
     AsyncErrorEvent(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_events::AsyncErrorEvent & GetSelf();
 public:

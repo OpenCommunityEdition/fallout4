@@ -51,4 +51,8 @@ public:
     unsigned char ucTextureClampMode;  // 0xb4
     unsigned char ucLightingInfluence;  // 0xb5
     unsigned char ucEnvmapMinLOD;  // 0xb6
+#ifdef BETAVERSION
+public:
+    void ConcatPrintData(char *apBuffer, unsigned int auiSize) const;
+#endif
 };

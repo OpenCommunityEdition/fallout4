@@ -26,6 +26,7 @@ namespace AS3 {
 namespace fl {
 
 extern const Scaleform::GFx::AS3::TypeInfo ArrayTI;
+extern const Scaleform::GFx::AS3::ClassInfo ArrayCI;
 
 }  // namespace fl
 
@@ -436,7 +437,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl::Array SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl::Array ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl::ArrayTI; }
     Array(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl::Array & GetSelf();
     virtual void Call(const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value * const);

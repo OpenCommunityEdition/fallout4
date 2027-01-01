@@ -260,10 +260,10 @@ public:
         StrippableAssertMatcher() : m_state(STATE_START) {}
         hkbInternal::hks::Preprocessor::MatchStatus match(hkbInternal::hks::Preprocessor::Statement *, hkbInternal::hks::InternString **, unsigned __int64);
         static const hkbInternal::hks::Preprocessor::ActionType s_matchAssertPrefix[];
-        static const unsigned __int64 s_matchAssertPrefixLen;
-        static const unsigned __int64 s_matchAssertIdentPosition;
+        static const unsigned __int64 s_matchAssertPrefixLen = 6;
+        static const unsigned __int64 s_matchAssertIdentPosition = 3;
         static const hkbInternal::hks::Preprocessor::ActionType s_matchAssertPostfix[];
-        static const unsigned __int64 s_matchAssertPostfixLen;
+        static const unsigned __int64 s_matchAssertPostfixLen = 4;
     private:
         hkbInternal::hks::Preprocessor::StrippableAssertMatcher::State m_state;  // 0x0
     };

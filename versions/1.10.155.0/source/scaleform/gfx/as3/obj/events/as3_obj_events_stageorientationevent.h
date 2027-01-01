@@ -18,6 +18,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_events {
+
+extern const Scaleform::GFx::AS3::TypeInfo StageOrientationEventTI;
+extern const Scaleform::GFx::AS3::ClassInfo StageOrientationEventCI;
+
+}  // namespace fl_events
+
 namespace Instances {
 
 namespace fl_events {
@@ -34,7 +41,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_events::StageOrientationEvent ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_events::StageOrientationEvent TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_events::StageOrientationEvent;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_events::StageOrientationEventTI; }
 protected:
     StageOrientationEvent(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;
@@ -108,7 +115,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_events::StageOrientationEvent SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_events::StageOrientationEvent ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_events::StageOrientationEventTI; }
     StageOrientationEvent(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_events::StageOrientationEvent & GetSelf();
 public:

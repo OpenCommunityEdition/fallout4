@@ -81,4 +81,9 @@ private:
     NiPointer<NiNode> spDebugGeometry;  // 0x68
     IMovementAgentDataTracker<IMovementHandlerAgent, MovementHandlerUpdateDataSmallDelta> * pInDataTracker;  // 0x70
     IMovementAgentDataTracker<IMovementHandlerAgent, MovementHandlerOutputDataSmallDelta> * pOutDataTracker;  // 0x78
+#ifdef BETAVERSION
+private:
+    void ClearDebugGeometry();
+    void CreateDebugGeometry();
+#endif
 };

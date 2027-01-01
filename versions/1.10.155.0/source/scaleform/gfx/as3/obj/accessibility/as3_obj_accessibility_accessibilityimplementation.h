@@ -15,6 +15,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_accessibility {
+
+extern const Scaleform::GFx::AS3::TypeInfo AccessibilityImplementationTI;
+extern const Scaleform::GFx::AS3::ClassInfo AccessibilityImplementationCI;
+
+}  // namespace fl_accessibility
+
 namespace Instances {
 
 namespace fl_accessibility {
@@ -25,7 +32,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_accessibility::AccessibilityImplementation ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_accessibility::AccessibilityImplementation TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_accessibility::AccessibilityImplementation;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_accessibility::AccessibilityImplementationTI; }
 protected:
     AccessibilityImplementation(Scaleform::GFx::AS3::InstanceTraits::Traits &);
 public:

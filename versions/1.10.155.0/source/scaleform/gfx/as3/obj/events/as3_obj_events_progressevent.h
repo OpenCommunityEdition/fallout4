@@ -17,6 +17,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_events {
+
+extern const Scaleform::GFx::AS3::TypeInfo ProgressEventTI;
+extern const Scaleform::GFx::AS3::ClassInfo ProgressEventCI;
+
+}  // namespace fl_events
+
 namespace Instances {
 
 namespace fl_events {
@@ -35,7 +42,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_events::ProgressEvent ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_events::ProgressEvent TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_events::ProgressEvent;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_events::ProgressEventTI; }
 protected:
     ProgressEvent(Scaleform::GFx::AS3::InstanceTraits::Traits &);
 public:
@@ -114,7 +121,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_events::ProgressEvent SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_events::ProgressEvent ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_events::ProgressEventTI; }
     ProgressEvent(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_events::ProgressEvent & GetSelf();
 public:

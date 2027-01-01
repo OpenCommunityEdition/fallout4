@@ -1,6 +1,9 @@
 #pragma once
 #include "bspathfinding/bspathinglocation.h"
 #include "bssystem/bstsmartpointer.h"
+#ifdef BETAVERSION
+class IDebugText;
+#endif
 
 class BSNavmeshInfo;
 class BSPathingDoor;
@@ -41,4 +44,8 @@ public:
 private:
     BSPathingLocation Location;  // 0x0
     BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount> spActionAtNode;  // 0x30
+#ifdef BETAVERSION
+public:
+    void PrintDebugText(IDebugText *apDebugText);
+#endif
 };

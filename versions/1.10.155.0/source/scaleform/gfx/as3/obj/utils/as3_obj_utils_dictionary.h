@@ -18,6 +18,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_utils {
+
+extern const Scaleform::GFx::AS3::TypeInfo DictionaryTI;
+extern const Scaleform::GFx::AS3::ClassInfo DictionaryCI;
+
+}  // namespace fl_utils
+
 namespace Instances {
 
 namespace fl_utils {
@@ -28,7 +35,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_utils::Dictionary ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_utils::Dictionary TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_utils::Dictionary;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_utils::DictionaryTI; }
 protected:
     Dictionary(Scaleform::GFx::AS3::InstanceTraits::Traits &);
 public:

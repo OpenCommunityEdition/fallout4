@@ -46,6 +46,10 @@ protected:
 private:
     unsigned int uiFile;
     unsigned int uiExt;
+#ifdef BETAVERSION
+public:
+    ~FileID();
+#endif
 };
 
 // The name of a file with its folder.

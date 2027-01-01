@@ -15,6 +15,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_display {
+
+extern const Scaleform::GFx::AS3::TypeInfo StageAlignTI;
+extern const Scaleform::GFx::AS3::ClassInfo StageAlignCI;
+
+}  // namespace fl_display
+
 namespace ClassTraits {
 
 namespace fl_display {
@@ -42,7 +49,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_display::StageAlign SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_display::StageAlign ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_display::StageAlignTI; }
     StageAlign(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_display::StageAlign & GetSelf();
 public:

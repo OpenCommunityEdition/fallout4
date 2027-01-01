@@ -15,6 +15,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_utils {
+
+extern const Scaleform::GFx::AS3::TypeInfo EndianTI;
+extern const Scaleform::GFx::AS3::ClassInfo EndianCI;
+
+}  // namespace fl_utils
+
 namespace ClassTraits {
 
 namespace fl_utils {
@@ -42,7 +49,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_utils::Endian SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_utils::Endian ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_utils::EndianTI; }
     Endian(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_utils::Endian & GetSelf();
 public:

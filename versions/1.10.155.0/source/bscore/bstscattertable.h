@@ -255,16 +255,18 @@ public:
                 bResult = true;
             } else {
                 EntryType *pEntry = pHead;
-                do {
+                while (!bResult) {
                     BSASSERT(465, pEntry->pNext && SCATTER_TABLE_VALID_LINK(pEntry->pNext), "Scatter table has been trashed.");
                     if (pEntry->QKey() == aKey) {
                         arPreviousValueHandler = pEntry->QValue();
                         pEntry->SetValue(aValue);
                         bResult = true;
-                        break;
+                    } else {
+                        pEntry = pEntry->pNext;
+                        if (pEntry == pTerminator)
+                            break;
                     }
-                    pEntry = pEntry->pNext;
-                } while (pEntry != pTerminator);
+                }
 
                 if (!bResult) {
                     EntryType *pFree = GetNewEntry(apTable);

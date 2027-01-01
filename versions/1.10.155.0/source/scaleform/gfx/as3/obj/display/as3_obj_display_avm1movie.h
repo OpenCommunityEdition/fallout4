@@ -15,6 +15,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_display {
+
+extern const Scaleform::GFx::AS3::TypeInfo AVM1MovieTI;
+extern const Scaleform::GFx::AS3::ClassInfo AVM1MovieCI;
+
+}  // namespace fl_display
+
 namespace Instances {
 
 namespace fl_display {
@@ -25,7 +32,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_display::AVM1Movie ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_display::AVM1Movie TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_display::AVM1Movie;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_display::AVM1MovieTI; }
 protected:
     AVM1Movie(Scaleform::GFx::AS3::InstanceTraits::Traits &);
 };

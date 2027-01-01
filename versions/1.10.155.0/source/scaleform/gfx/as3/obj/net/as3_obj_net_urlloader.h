@@ -17,6 +17,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_net {
+
+extern const Scaleform::GFx::AS3::TypeInfo URLLoaderTI;
+extern const Scaleform::GFx::AS3::ClassInfo URLLoaderCI;
+
+}  // namespace fl_net
+
 namespace Instances {
 
 namespace fl_net {
@@ -32,7 +39,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_net::URLLoader ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_net::URLLoader TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_net::URLLoader;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_net::URLLoaderTI; }
 protected:
     URLLoader(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual void AS3Constructor(unsigned int, const Scaleform::GFx::AS3::Value *);

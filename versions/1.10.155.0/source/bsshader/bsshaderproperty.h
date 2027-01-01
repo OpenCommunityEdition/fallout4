@@ -284,4 +284,8 @@ protected:
     unsigned int uiLastAccumTime;  // 0x60
     float fLODFade;  // 0x64
     BSNonReentrantSpinLock ClearRenderPassesLock;  // 0x68
+#ifdef BETAVERSION
+public:
+    static const char *GetFlagString(unsigned int auiFlagNum);
+#endif
 };

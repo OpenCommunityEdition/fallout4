@@ -20,6 +20,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_text {
+
+extern const Scaleform::GFx::AS3::TypeInfo FontTI;
+extern const Scaleform::GFx::AS3::ClassInfo FontCI;
+
+}  // namespace fl_text
+
 namespace Instances {
 
 namespace fl_text {
@@ -39,7 +46,7 @@ public:
 protected:
     virtual bool CreateLibraryObject();
 public:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_text::FontTI; }
 protected:
     Font(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual void InitInstance(bool);
@@ -118,7 +125,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_text::Font SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_text::Font ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_text::FontTI; }
     Font(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_text::Font & GetSelf();
 public:

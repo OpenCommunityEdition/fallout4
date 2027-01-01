@@ -15,6 +15,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_events {
+
+extern const Scaleform::GFx::AS3::TypeInfo ActivityEventTI;
+extern const Scaleform::GFx::AS3::ClassInfo ActivityEventCI;
+
+}  // namespace fl_events
+
 namespace ClassTraits {
 
 namespace fl_events {
@@ -42,7 +49,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_events::ActivityEvent SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_events::ActivityEvent ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_events::ActivityEventTI; }
     ActivityEvent(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_events::ActivityEvent & GetSelf();
 public:

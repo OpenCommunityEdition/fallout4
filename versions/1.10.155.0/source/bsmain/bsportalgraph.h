@@ -130,4 +130,8 @@ protected:
     BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> kDetachAlwaysRenderQueue;
     BSTArray<NiPointer<NiNode>, BSTArrayHeapAllocator> kUnboundNodes;
     unsigned int uiWorldID;
+#ifdef BETAVERSION
+public:
+    void OutputToFile(BSPortalGraphEntry *apPGEntry);
+#endif
 };

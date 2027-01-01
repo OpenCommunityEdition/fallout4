@@ -18,6 +18,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_net {
+
+extern const Scaleform::GFx::AS3::TypeInfo URLRequestMethodTI;
+extern const Scaleform::GFx::AS3::ClassInfo URLRequestMethodCI;
+
+}  // namespace fl_net
+
 namespace ClassTraits {
 
 namespace fl_net {
@@ -45,7 +52,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_net::URLRequestMethod SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_net::URLRequestMethod ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_net::URLRequestMethodTI; }
     URLRequestMethod(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_net::URLRequestMethod & GetSelf();
 public:

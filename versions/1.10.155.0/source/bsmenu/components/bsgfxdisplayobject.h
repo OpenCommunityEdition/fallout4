@@ -2,6 +2,9 @@
 #include "bsmenu/components/bsgfxobject.h"
 #include "bssystem/bsfixedstring.h"
 #include "scaleform/gfx/gfx_player.h"
+#ifdef BETAVERSION
+namespace Scaleform { namespace GFx { class Value; }}
+#endif
 
 class BSGFxDisplayObject;
 class BSGFxDisplayObjectScopedUpdate;
@@ -106,4 +109,8 @@ private:
     BSGFxDisplayObject & RefDisplayObject;  // 0x0
     Scaleform::GFx::Value::DisplayInfo BeginningDisplayInfo;  // 0x10
     Scaleform::GFx::Value::DisplayInfo DisplayInfoUpdate;  // 0xf0
+#ifdef BETAVERSION
+public:
+    bool IsOkayToSetDisplayInfoValue(Scaleform::GFx::Value::DisplayInfo::Flags aeFlag);
+#endif
 };

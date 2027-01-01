@@ -66,4 +66,9 @@ private:
 #ifdef BETAVERSION
     NiPointer<NiNode> spDebugGeometry;
 #endif
+#ifdef BETAVERSION
+private:
+    void ClearDebugGeometry();
+    void CreateDebugGeometry();
+#endif
 };

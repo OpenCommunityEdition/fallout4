@@ -18,6 +18,7 @@ namespace AS3 {
 namespace fl_gfx {
 
 extern const Scaleform::GFx::AS3::TypeInfo IMECandidateListStyleTI;
+extern const Scaleform::GFx::AS3::ClassInfo IMECandidateListStyleCI;
 
 }  // namespace fl_gfx
 

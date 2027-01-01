@@ -22,6 +22,7 @@ namespace AS3 {
 namespace fl_display {
 
 extern const Scaleform::GFx::AS3::TypeInfo SpriteTI;
+extern const Scaleform::GFx::AS3::ClassInfo SpriteCI;
 
 }  // namespace fl_display
 

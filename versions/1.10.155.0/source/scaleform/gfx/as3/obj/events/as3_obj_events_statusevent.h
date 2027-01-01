@@ -17,6 +17,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_events {
+
+extern const Scaleform::GFx::AS3::TypeInfo StatusEventTI;
+extern const Scaleform::GFx::AS3::ClassInfo StatusEventCI;
+
+}  // namespace fl_events
+
 namespace Instances {
 
 namespace fl_events {
@@ -35,7 +42,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_events::StatusEvent ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_events::StatusEvent TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_events::StatusEvent;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_events::StatusEventTI; }
 protected:
     StatusEvent(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual Scaleform::GFx::AS3::Object * GetEventClass() const;
@@ -117,7 +124,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_events::StatusEvent SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_events::StatusEvent ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_events::StatusEventTI; }
     StatusEvent(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_events::StatusEvent & GetSelf();
 public:

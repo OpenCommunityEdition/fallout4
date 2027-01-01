@@ -120,7 +120,7 @@ public:
 #ifdef BETAVERSION
     class PrintSceneInfoFunctor {
     public:
-        PrintSceneInfoFunctor();
+        PrintSceneInfoFunctor() : pQuest(0) {}
         BSContainer::ForEachResult operator()(BGSScene *apScene);
         TESQuest *pQuest;
     };

@@ -112,4 +112,16 @@ private:
     static bool DisplayCombinedBoundsS;
 public:
 #endif
+#ifdef BETAVERSION
+public:
+    static void RecursiveClearWorldBoundChange(NiAVObject *apObject);
+    static bool ToggleDebugBoundVis(NiAVObject *apObj);
+    static void UpdateDebugBoundVis(NiAVObject *apObj, NiNode *apDebugVisNode);
+    static void UpdateDebugBoundVis();
+    static void ClearDebugBoundVis();
+    static void RunShaderMaterialsAnalysis(NiAVObject *ap3D, const char *apName);
+    static void SSGStdout(NiAVObject *apObject, char *apPrefix, unsigned __int64 auiPrefixSize);
+    static bool QDisplayCombinedBoundsS();
+    static void SetDisplayCombinedBoundsS(bool val);
+#endif
 };

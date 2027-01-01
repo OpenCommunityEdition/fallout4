@@ -22,6 +22,12 @@ public:
     virtual void Notify(unsigned int) = 0;
     virtual void StartGroup() = 0;
     virtual void EndGroup() = 0;
+
+    template <class T>
+    bool UpdateVariable(const BSFixedString &arName, const T &arValue) const {
+        return DoUpdateVariable(arName, &arValue, sizeof(T));
+    }
+
 private:
     virtual bool DoUpdateVariable(const BSFixedString &, const void *, unsigned int) const = 0;
     virtual void DoIncRef() = 0;

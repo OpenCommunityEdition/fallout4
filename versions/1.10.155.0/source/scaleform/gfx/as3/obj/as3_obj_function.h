@@ -22,6 +22,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl {
+
+extern const Scaleform::GFx::AS3::TypeInfo FunctionTI;
+extern const Scaleform::GFx::AS3::ClassInfo FunctionCI;
+
+}  // namespace fl
+
 namespace Instances {
 
 class FunctionBase : public Scaleform::GFx::AS3::Instances::fl::Object {

@@ -21,6 +21,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_display {
+
+extern const Scaleform::GFx::AS3::TypeInfo StageTI;
+extern const Scaleform::GFx::AS3::ClassInfo StageCI;
+
+}  // namespace fl_display
+
 namespace Instances {
 
 namespace fl_display {
@@ -85,7 +92,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_display::Stage ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_display::Stage TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_display::Stage;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_display::StageTI; }
 protected:
     Stage(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual ~Stage();
@@ -254,7 +261,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_display::Stage SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_display::Stage ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_display::StageTI; }
     Stage(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_display::Stage & GetSelf();
 public:

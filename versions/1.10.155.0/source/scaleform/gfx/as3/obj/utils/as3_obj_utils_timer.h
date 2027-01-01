@@ -18,6 +18,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_utils {
+
+extern const Scaleform::GFx::AS3::TypeInfo TimerTI;
+extern const Scaleform::GFx::AS3::ClassInfo TimerCI;
+
+}  // namespace fl_utils
+
 namespace Instances {
 
 namespace fl_utils {
@@ -39,7 +46,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_utils::Timer ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_utils::Timer TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_utils::Timer;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_utils::TimerTI; }
 protected:
     Timer(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual void AS3Constructor(unsigned int, const Scaleform::GFx::AS3::Value *);

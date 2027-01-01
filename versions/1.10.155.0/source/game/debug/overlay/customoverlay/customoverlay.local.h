@@ -74,7 +74,7 @@ private:
     unsigned int uiTitleTextWidth;
     BSPrecisionTimer RefreshTimer;
     bool bForceRefresh;
-    BSSpinLock ContextFuncLock;
+    mutable BSSpinLock ContextFuncLock;
     std::function<TESForm * __cdecl(void)> GetRootContextImpl;
     BSFixedString sContextString;
     BSFixedString sValidationString;
@@ -93,6 +93,10 @@ public:
     OverlayMap();
     unsigned int AddOverlay(CustomOverlayImpl *);
     void RemoveOverlay(CustomOverlayImpl *);
+
+    template <class T>
+    void RunOnOverlay(unsigned int auiOverlayID, const T &aFunction);
+
 private:
     unsigned int CalculateNextID();
     BSSpinLock DataLock;

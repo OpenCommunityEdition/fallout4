@@ -14,6 +14,10 @@
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#ifdef BETAVERSION
+class BSPathManager;
+class IDebugText;
+#endif
 
 class BSActorPathingMessageQueue;
 class BSPathingLocation;
@@ -156,6 +160,21 @@ private:
 #ifdef BETAVERSION
     BSSpinLock DebugPathRequestsSpinLock;
     BSTArray<BSPathManager::PathBuiltDebugStruct, BSTArrayHeapAllocator> DebugPathRequests;
+#endif
+#ifdef BETAVERSION
+public:
+    void PrintDebugText(IDebugText *apText);
+    void VisitPendingRequests(BSPathManager::IPendingRequestVisitor &arVisitor);
+    void OnRequestSubmitted(const BSTSmartPointer<BSPathingRequest> &aspRequest);
+    void OnRequestSubmittedRequiresHavok(const BSTSmartPointer<BSPathingRequest> &aspRequest);
+    void OnRequestSubmittedAndDenied(const BSTSmartPointer<BSPathingRequest> &aspRequest);
+    void OnRequestDenied(const BSTSmartPointer<BSPathingRequest> &aspRequest);
+    void OnRequestProcessed(const BSTSmartPointer<BSPathingRequest> &aspRequest, const BSTSmartPointer<BSPathingSolution> &aspSolution, PATHING_MESSAGE_TYPE aeResult);
+private:
+    static bool FindInfoForRequester(const BSPathManager::PathBuiltDebugStruct &arDebugInfo, unsigned int auiRequester);
+    static bool FindInfoForRequest(const BSPathManager::PathBuiltDebugStruct &arDebugInfo, const BSTSmartPointer<BSPathingRequest> &aspRequest);
+    void UpdateInfoForPaths();
+    BSPathManager::PathBuiltDebugStruct &OnNewRequest(const BSTSmartPointer<BSPathingRequest> &aspRequest);
 #endif
 };
 

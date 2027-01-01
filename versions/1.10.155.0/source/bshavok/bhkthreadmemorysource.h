@@ -140,4 +140,10 @@ private:
     int iTotalFreeBlocks;
     int iTotalBlocks;
     bool bAllowDecommits;
+#ifdef BETAVERSION
+public:
+    static void KillSDM();
+    void TrackAllocation(void *apAllocation, unsigned __int64 aulSize);
+    void TrackDeallocation(void *apDeallocation, unsigned __int64 aulSize);
+#endif
 };

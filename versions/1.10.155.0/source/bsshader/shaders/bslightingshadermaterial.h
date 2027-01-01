@@ -120,6 +120,10 @@ public:
     float fBackLightPower;  // 0xb4
     float fLookupScale;  // 0xb8
     BSNonReentrantSpinLock LoadTextureSetLock;  // 0xbc
+#ifdef BETAVERSION
+public:
+    void ConcatPrintData(char *apBuffer, unsigned int auiSize) const;
+#endif
 };
 
 class BSLightingShaderMaterial : public BSLightingShaderMaterialBase {

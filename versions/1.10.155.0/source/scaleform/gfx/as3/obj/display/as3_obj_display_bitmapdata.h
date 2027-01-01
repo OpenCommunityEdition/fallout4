@@ -27,6 +27,7 @@ namespace AS3 {
 namespace fl_display {
 
 extern const Scaleform::GFx::AS3::TypeInfo BitmapDataTI;
+extern const Scaleform::GFx::AS3::ClassInfo BitmapDataCI;
 
 }  // namespace fl_display
 

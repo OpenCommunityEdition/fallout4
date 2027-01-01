@@ -8,7 +8,7 @@ struct hkcdTreeQueriesStacks {
         typedef ITEM ItemType;
 
         Dynamic(int reserve) : m_stack(reserve > SIZE ? reserve : SIZE) {}
-        ~Dynamic() {}
+        __forceinline ~Dynamic() {}
         ITEM &push() { return m_stack.expandOne(); }
         const ITEM &pop() {
             const ITEM &item = m_stack.back();

@@ -19,6 +19,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl {
+
+extern const Scaleform::GFx::AS3::TypeInfo CatchTI;
+extern const Scaleform::GFx::AS3::ClassInfo CatchCI;
+
+}  // namespace fl
+
 namespace Instances {
 
 namespace fl {
@@ -29,7 +36,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl::Catch ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl::Catch TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl::Catch;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl::CatchTI; }
 protected:
     Catch(Scaleform::GFx::AS3::InstanceTraits::Traits &);
 };
@@ -86,7 +93,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl::Catch SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl::Catch ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl::CatchTI; }
     Catch(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl::Catch & GetSelf();
 public:

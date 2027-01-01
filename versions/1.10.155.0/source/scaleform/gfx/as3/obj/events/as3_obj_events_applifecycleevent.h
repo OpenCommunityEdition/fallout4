@@ -19,6 +19,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_events {
+
+extern const Scaleform::GFx::AS3::TypeInfo AppLifecycleEventTI;
+extern const Scaleform::GFx::AS3::ClassInfo AppLifecycleEventCI;
+
+}  // namespace fl_events
+
 namespace Instances {
 
 namespace fl_events {
@@ -34,7 +41,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_events::AppLifecycleEvent ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_events::AppLifecycleEvent TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_events::AppLifecycleEvent;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_events::AppLifecycleEventTI; }
 protected:
     AppLifecycleEvent(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;
@@ -105,7 +112,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_events::AppLifecycleEvent SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_events::AppLifecycleEvent ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_events::AppLifecycleEventTI; }
     AppLifecycleEvent(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_events::AppLifecycleEvent & GetSelf();
 public:

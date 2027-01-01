@@ -5,6 +5,9 @@
 #include "bspathfinding/movementavoidboxquery.h"
 #include "bspathfinding/movementavoidboxresultsignal.h"
 #include "bssystem/bstsmartpointer.h"
+#ifdef BETAVERSION
+class NiColorA;
+#endif
 
 class BSFixedString;
 class BSPathingDoor;
@@ -67,5 +70,10 @@ private:
     bool bCanOpenDoors;  // 0xb0
 #ifdef BETAVERSION
     NiPointer<NiNode> spDebugGeometry;
+#endif
+#ifdef BETAVERSION
+private:
+    void ClearDebugGeometry();
+    void CreateDebugGeometry(const NiColorA &arColor);
 #endif
 };

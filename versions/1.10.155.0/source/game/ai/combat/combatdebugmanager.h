@@ -9,6 +9,7 @@
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bscore/bsthashmaputils.h"
 #include "bscore/bsttuple.h"
 #include "bscore/memorycontexttracker.h"
 #include "bsmain/bspointerhandle.h"
@@ -64,7 +65,7 @@ public:
     typedef BSTHashMap<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, BSTArray<BSTTuple<AITimeStamp, NiPointer<T> >, BSTArrayHeapAllocator> *, BSTDefaultScatterTable> DebugDataMap;
     CombatDebugDataMap(unsigned int auiMaxCount, float afMaxTime)
         : uiActiveIndex(UINT_MAX), uiActiveSecondaryIndex(UINT_MAX), uiActiveTertiaryIndex(UINT_MAX), uiMaxCount(auiMaxCount), fMaxTime(afMaxTime) {}
-    ~CombatDebugDataMap() {}
+    ~CombatDebugDataMap() { BSContainer::ClearHashMap(Map, false); }
     void AddDebugData(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor, const NiPointer<T> &arspDebugData);
     void RemoveDebugData(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor);
     void UpdateDebugData() const;
@@ -261,7 +262,7 @@ void CombatDebugDataMap<T>::AddDebugData(BSPointerHandle<Actor, BSUntypedPointer
             }
         }
 
-        parray->Add(AITimeStamp(AITimer::QTimer()), arspDebugData);
+        parray->Add(AITimer::QTimer(), arspDebugData);
     }
 }
 

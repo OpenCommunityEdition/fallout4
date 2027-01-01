@@ -17,6 +17,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_events {
+
+extern const Scaleform::GFx::AS3::TypeInfo AccelerometerEventTI;
+extern const Scaleform::GFx::AS3::ClassInfo AccelerometerEventCI;
+
+}  // namespace fl_events
+
 namespace Instances {
 
 namespace fl_events {
@@ -39,7 +46,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_events::AccelerometerEvent ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_events::AccelerometerEvent TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_events::AccelerometerEvent;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_events::AccelerometerEventTI; }
 protected:
     AccelerometerEvent(Scaleform::GFx::AS3::InstanceTraits::Traits &);
 public:
@@ -123,7 +130,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_events::AccelerometerEvent SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_events::AccelerometerEvent ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_events::AccelerometerEventTI; }
     AccelerometerEvent(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_events::AccelerometerEvent & GetSelf();
 public:

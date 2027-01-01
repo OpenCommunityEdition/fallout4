@@ -22,6 +22,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl {
+
+extern const Scaleform::GFx::AS3::TypeInfo NamespaceTI;
+extern const Scaleform::GFx::AS3::ClassInfo NamespaceCI;
+
+}  // namespace fl
+
 namespace Instances {
 
 namespace fl {
@@ -131,7 +138,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl::Namespace SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl::Namespace ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl::NamespaceTI; }
     Namespace(Scaleform::GFx::AS3::ClassTraits::Traits &);
 public:
     virtual void InitPrototype(Scaleform::GFx::AS3::Object &) const;

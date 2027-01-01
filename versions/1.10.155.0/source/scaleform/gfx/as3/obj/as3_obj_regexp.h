@@ -21,6 +21,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl {
+
+extern const Scaleform::GFx::AS3::TypeInfo RegExpTI;
+extern const Scaleform::GFx::AS3::ClassInfo RegExpCI;
+
+}  // namespace fl
+
 namespace Instances {
 
 namespace fl {
@@ -43,7 +50,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl::RegExp ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl::RegExp TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl::RegExp;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl::RegExpTI; }
 protected:
     RegExp(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual void AS3Constructor(unsigned int, const Scaleform::GFx::AS3::Value *);
@@ -150,7 +157,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl::RegExp SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl::RegExp ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl::RegExpTI; }
     RegExp(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl::RegExp & GetSelf();
     virtual void Call(const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value * const);

@@ -242,4 +242,11 @@ private:
     unsigned int uiPathWaitForUpdateFrameCount;  // 0x1f0
     MovementAgentPathFollowerStandard::CANNED_TURN_STATE eCannedTurnState;  // 0x1f4
     bool bNextActionNormalized;  // 0x1f8
+#ifdef BETAVERSION
+private:
+    void ClearPathDebugGeometry();
+    void CreatePathDebugGeometry();
+    void ClearCurrentStateDebugGeometry();
+    void CreateCurrentStateDebugGeometry();
+#endif
 };

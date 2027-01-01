@@ -19,6 +19,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl {
+
+extern const Scaleform::GFx::AS3::TypeInfo DateTI;
+extern const Scaleform::GFx::AS3::ClassInfo DateCI;
+
+}  // namespace fl
+
 namespace Instances {
 
 namespace fl {
@@ -173,7 +180,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl::Date ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl::Date TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl::Date;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl::DateTI; }
 protected:
     Date(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual void AS3Constructor(unsigned int, const Scaleform::GFx::AS3::Value *);
@@ -419,7 +426,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl::Date SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl::Date ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl::DateTI; }
     Date(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl::Date & GetSelf();
     virtual void Call(const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value * const);

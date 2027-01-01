@@ -17,6 +17,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_gfx {
+
+extern const Scaleform::GFx::AS3::TypeInfo FocusManagerTI;
+extern const Scaleform::GFx::AS3::ClassInfo FocusManagerCI;
+
+}  // namespace fl_gfx
+
 namespace ClassTraits {
 
 namespace fl_gfx {
@@ -63,7 +70,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_gfx::FocusManager SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_gfx::FocusManager ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_gfx::FocusManagerTI; }
     FocusManager(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_gfx::FocusManager & GetSelf();
 public:

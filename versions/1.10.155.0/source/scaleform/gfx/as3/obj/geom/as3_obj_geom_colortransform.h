@@ -20,6 +20,7 @@ namespace AS3 {
 namespace fl_geom {
 
 extern const Scaleform::GFx::AS3::TypeInfo ColorTransformTI;
+extern const Scaleform::GFx::AS3::ClassInfo ColorTransformCI;
 
 }  // namespace fl_geom
 

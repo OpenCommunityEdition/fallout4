@@ -21,6 +21,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_display {
+
+extern const Scaleform::GFx::AS3::TypeInfo LoaderTI;
+extern const Scaleform::GFx::AS3::ClassInfo LoaderCI;
+
+}  // namespace fl_display
+
 namespace Instances {
 
 namespace fl_display {
@@ -40,7 +47,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_display::Loader ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_display::Loader TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_display::Loader;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_display::LoaderTI; }
 protected:
     Loader(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;

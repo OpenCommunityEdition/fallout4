@@ -15,6 +15,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_vec {
+
+extern const Scaleform::GFx::AS3::TypeInfo VectorTI;
+extern const Scaleform::GFx::AS3::ClassInfo VectorCI;
+
+}  // namespace fl_vec
+
 namespace ClassTraits {
 
 namespace fl_vec {
@@ -41,7 +48,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_vec::Vector SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_vec::Vector ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_vec::VectorTI; }
     Vector(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_vec::Vector & GetSelf();
 public:

@@ -10,6 +10,9 @@
 #include "bsmenu/uidefs.h"
 #include "bssystem/bsfixedstring.h"
 #ifdef BETAVERSION
+class IDebugText;
+#endif
+#ifdef BETAVERSION
 struct DebugOverlayUpdateEvent;
 #endif
 
@@ -182,4 +185,8 @@ private:
     bool bMenuSystemVisible;  // 0x248
     bool bClosingAllMenus;  // 0x249
     bool bFreezeFrameScreenshotReady;  // 0x24a
+#ifdef BETAVERSION
+public:
+    void DisplayDebugText(const BSFixedString &arMenu, IDebugText &arDebugText);
+#endif
 };

@@ -103,4 +103,9 @@ private:
     NiPointer<NiNode> spRequestDebugGeometry;
 #endif
     IMovementPathManagerDataTracker * pDataTracker;  // 0x78
+#ifdef BETAVERSION
+private:
+    void ClearRequestDebugGeometry();
+    void CreateRequestDebugGeometry();
+#endif
 };

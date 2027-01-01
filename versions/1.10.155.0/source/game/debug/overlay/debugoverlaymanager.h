@@ -8,6 +8,11 @@
 
 class DebugOverlayManager : public IDebugVariableCollectionManager, public BSTSingletonSDM<DebugOverlayManager, BSTSingletonSDMOpStaticBuffer> {
 public:
+    // Both bases are singletons.
+    typedef BSTSingletonSDM<DebugOverlayManager, ::BSTSingletonSDMOpStaticBuffer> SingletonType;
+    using SingletonType::QInstance;
+    using SingletonType::QInitialized;
+
     DebugOverlayManager();
     virtual ~DebugOverlayManager();
     void Kill();

@@ -129,8 +129,8 @@ public:
         ~D3DBufferHeap();
         void Init(StoreBlockAlloc * apAllocator);
         void AllocateD3DBuffer();
-        bool TryAlloc(BSGraphics::Buffer * apBuffer);
-        bool TryFree(BSGraphics::Buffer * apBuffer);
+        bool TryAlloc(BSGraphics::Buffer * __restrict apBuffer);
+        bool TryFree(BSGraphics::Buffer * __restrict apBuffer);
     private:
         BSD3DResourceCreator::BufferAllocator::D3DBufferHeap & operator=(const BSD3DResourceCreator::BufferAllocator::D3DBufferHeap &);
         static const unsigned int SmallBlockMinSizeC = 0x100;
@@ -152,8 +152,8 @@ public:
     };
     BufferAllocator();
     ~BufferAllocator();
-    bool AllocateFor(BSGraphics::Buffer * apBuffer);
-    void DeallocateFor(BSGraphics::Buffer * apBuffer);
+    bool AllocateFor(BSGraphics::Buffer * __restrict apBuffer);
+    void DeallocateFor(BSGraphics::Buffer * __restrict apBuffer);
 private:
     static const unsigned int MaxHeapC = 8;
     BSD3DResourceCreator::BufferAllocator::D3DBufferHeap HeapA[MaxHeapC];  // 0x0

@@ -95,31 +95,31 @@ public:
     void Clear();
     void Update();
     void SetDraw(bool abDraw);
-    bool GetDraw();
+    bool GetDraw() { return bDraw; }
     void SetRenderMode(NavMeshRender::NAVMESH_RENDER_MODE aeNewMode);
     NavMeshRender::NAVMESH_RENDER_MODE GetRenderMode() const;
     void CycleRenderMode();
     void SetDrawCover(bool);
     bool IsDrawingCover() const;
-    void ToggleDrawCover();
+    void ToggleDrawCover() { bDrawCover = !bDrawCover; }
     void SetDrawTunnels(bool);
     bool IsDrawingTunnels() const;
-    void ToggleDrawTunnels();
+    void ToggleDrawTunnels() { bDrawTunnels = !bDrawTunnels; }
     void SetDrawWaypoints(bool);
     bool IsDrawingWaypoints() const;
-    void ToggleDrawWaypoints();
+    void ToggleDrawWaypoints() { bDrawWaypoints = !bDrawWaypoints; }
     void SetDrawLinkage(bool);
     bool IsDrawingLinkage() const;
-    void ToggleDrawLinkage();
+    void ToggleDrawLinkage() { bDrawLinkage = !bDrawLinkage; }
     void SetDrawConnections(bool);
     bool IsDrawingConnections() const;
-    void ToggleDrawConnections();
+    void ToggleDrawConnections() { bDrawConnections = !bDrawConnections; }
     void SetDrawHeights(bool);
     bool IsDrawingHeights() const;
-    void ToggleDrawHeights();
+    void ToggleDrawHeights() { bDrawHeights = !bDrawHeights; }
     void SetDrawPortals(bool);
     bool IsDrawingPortals() const;
-    void ToggleDrawPortals();
+    void ToggleDrawPortals() { bDrawPortals = !bDrawPortals; }
     void UpdateRenderOnlyNavMeshes();
     void Refresh();
     void SetNeedsUpdate(const bool abNeedsUpdate);

@@ -22,6 +22,7 @@ namespace AS3 {
 namespace fl_utils {
 
 extern const Scaleform::GFx::AS3::TypeInfo ByteArrayTI;
+extern const Scaleform::GFx::AS3::ClassInfo ByteArrayCI;
 
 }  // namespace fl_utils
 
@@ -300,7 +301,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_utils::ByteArray SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_utils::ByteArray ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_utils::ByteArrayTI; }
     ByteArray(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_utils::ByteArray & GetSelf();
 public:

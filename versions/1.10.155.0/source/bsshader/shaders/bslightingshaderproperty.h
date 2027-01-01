@@ -190,4 +190,8 @@ protected:
     unsigned int ClearCommandBufferCount;  // 0xdc
     unsigned short usDebugTintIndex;  // 0xe0
     unsigned short uiStencilRef;  // 0xe2
+#ifdef BETAVERSION
+public:
+    void CheckForMultipleUniqueFeatures(const char *apObjectName, const char *apGeometryName) const;
+#endif
 };

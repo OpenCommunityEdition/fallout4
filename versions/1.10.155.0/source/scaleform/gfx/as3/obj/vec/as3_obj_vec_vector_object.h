@@ -25,6 +25,7 @@ namespace AS3 {
 namespace fl_vec {
 
 extern const Scaleform::GFx::AS3::TypeInfo Vector_objectTI;
+extern const Scaleform::GFx::AS3::ClassInfo Vector_objectCI;
 
 }  // namespace fl_vec
 
@@ -198,7 +199,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_vec::Vector_object SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_vec::Vector_object ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_vec::Vector_objectTI; }
     Vector_object(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_vec::Vector_object & GetSelf();
     virtual void Call(const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value * const);

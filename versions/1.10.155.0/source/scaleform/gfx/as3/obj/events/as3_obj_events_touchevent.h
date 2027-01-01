@@ -19,6 +19,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_events {
+
+extern const Scaleform::GFx::AS3::TypeInfo TouchEventTI;
+extern const Scaleform::GFx::AS3::ClassInfo TouchEventCI;
+
+}  // namespace fl_events
+
 namespace Instances {
 
 namespace fl_events {
@@ -64,7 +71,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_events::TouchEvent ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_events::TouchEvent TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_events::TouchEvent;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_events::TouchEventTI; }
 protected:
     TouchEvent(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;
@@ -211,7 +218,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_events::TouchEvent SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_events::TouchEvent ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_events::TouchEventTI; }
     TouchEvent(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_events::TouchEvent & GetSelf();
 public:

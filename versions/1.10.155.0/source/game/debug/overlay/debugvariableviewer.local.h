@@ -10,10 +10,10 @@ class IBSGraphWidget;
 class IBSTextWidget;
 class IDebugOverlay;
 
-class DebugVariableViewerText : public DebugVariableViewer {
+class DebugVariableViewerText : public DebugVariableViewerTyped<const char *> {
 public:
     DebugVariableViewerText(IDebugOverlay &, const BSFixedString &);
-    virtual bool Update(const char *&);
+    virtual bool Update(const char *const &apText);
     virtual void DoSetEnabled(bool abEnabled);
     virtual ~DebugVariableViewerText();
 private:

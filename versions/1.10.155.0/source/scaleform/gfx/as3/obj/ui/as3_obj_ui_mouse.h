@@ -16,6 +16,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_ui {
+
+extern const Scaleform::GFx::AS3::TypeInfo MouseTI;
+extern const Scaleform::GFx::AS3::ClassInfo MouseCI;
+
+}  // namespace fl_ui
+
 namespace ClassTraits {
 
 namespace fl_ui {
@@ -50,7 +57,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_ui::Mouse SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_ui::Mouse ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_ui::MouseTI; }
     Mouse(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_ui::Mouse & GetSelf();
 public:

@@ -439,7 +439,10 @@ public:
         if (auiID && apOwner) {
             AddCompileIndex(auiID, apOwner->GetFile(-1));
             apData = Resolver()(auiID);
-            return apData ? true : false;
+            if (apData)
+                return true;
+            else
+                return false;
         }
         return true;
     }

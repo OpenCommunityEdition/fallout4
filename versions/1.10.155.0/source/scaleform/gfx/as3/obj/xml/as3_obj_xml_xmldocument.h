@@ -17,6 +17,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_xml {
+
+extern const Scaleform::GFx::AS3::TypeInfo XMLDocumentTI;
+extern const Scaleform::GFx::AS3::ClassInfo XMLDocumentCI;
+
+}  // namespace fl_xml
+
 namespace Instances {
 
 namespace fl_xml {
@@ -27,7 +34,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_xml::XMLDocument ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_xml::XMLDocument TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_xml::XMLDocument;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_xml::XMLDocumentTI; }
 protected:
     XMLDocument(Scaleform::GFx::AS3::InstanceTraits::Traits &);
 public:

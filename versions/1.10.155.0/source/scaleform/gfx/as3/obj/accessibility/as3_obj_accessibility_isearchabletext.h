@@ -7,11 +7,20 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { cl
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { class Interface; }}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl { class Object; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { struct TypeInfo; }}}
+
 namespace Scaleform {
 
 namespace GFx {
 
 namespace AS3 {
+
+namespace fl_accessibility {
+
+extern const Scaleform::GFx::AS3::TypeInfo ISearchableTextTI;
+extern const Scaleform::GFx::AS3::ClassInfo ISearchableTextCI;
+
+}  // namespace fl_accessibility
 
 namespace ClassTraits {
 

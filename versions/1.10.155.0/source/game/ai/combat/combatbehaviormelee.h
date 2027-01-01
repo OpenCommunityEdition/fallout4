@@ -199,4 +199,8 @@ protected:
     NiPoint3 TargetLocation;  // 0x28
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hTarget;  // 0x34
     BSTArray<CombatMeleeDebugData::AttackData, BSTArrayHeapAllocator> ResultArray;  // 0x38
+#ifdef BETAVERSION
+public:
+    const CombatMeleeDebugData::AttackData &QAttackData(unsigned int auiIndex) const;
+#endif
 };

@@ -15,6 +15,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_events {
+
+extern const Scaleform::GFx::AS3::TypeInfo FullScreenEventTI;
+extern const Scaleform::GFx::AS3::ClassInfo FullScreenEventCI;
+
+}  // namespace fl_events
+
 namespace ClassTraits {
 
 namespace fl_events {
@@ -42,7 +49,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_events::FullScreenEvent SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_events::FullScreenEvent ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_events::FullScreenEventTI; }
     FullScreenEvent(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_events::FullScreenEvent & GetSelf();
 public:

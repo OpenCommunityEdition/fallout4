@@ -528,7 +528,7 @@ void ReplaceTagsWithText(BSStringT<char, -1, DynamicMemoryManagementPol> &aInOut
 class NiTexture;
 
 struct TextureCollectorFunctor {
-    TextureCollectorFunctor();
+    TextureCollectorFunctor() {}
     BSVisit::BSVisitControl operator()(NiAVObject *apObject);
     BSScrapArray<NiTexture *> TexturesA;
 };
@@ -538,7 +538,10 @@ struct TextureCollectorFunctor {
 class TESObjectREFR;
 
 struct FindRefsWithTexturesFunctor {
-    FindRefsWithTexturesFunctor(BSScrapArray<TESObjectREFR *> &arRefsA, const BSScrapArray<NiTexture *> &arTexturesA);
+    FindRefsWithTexturesFunctor(BSScrapArray<TESObjectREFR *> &arRefsA, const BSScrapArray<NiTexture *> &arTexturesA) :
+        rRefsA(arRefsA),
+        rTexturesA(arTexturesA) {
+    }
     void operator=(FindRefsWithTexturesFunctor &);
     BSContainer::ForEachResult operator()(TESObjectREFR *apRef) const;
     BSScrapArray<TESObjectREFR *> &rRefsA;

@@ -332,6 +332,10 @@ protected:
     BSTSmartPointer<CombatPathingRequest> spRequest;
     CombatFlagsT<int> Flags;
     BSFixedString Name;
+#ifdef BETAVERSION
+public:
+    bool QFlags(int) const;
+#endif
 };
 
 #include "game/ai/combat/combatpathbuilder.h"

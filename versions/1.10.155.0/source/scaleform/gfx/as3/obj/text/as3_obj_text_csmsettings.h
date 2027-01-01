@@ -15,6 +15,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_text {
+
+extern const Scaleform::GFx::AS3::TypeInfo CSMSettingsTI;
+extern const Scaleform::GFx::AS3::ClassInfo CSMSettingsCI;
+
+}  // namespace fl_text
+
 namespace Instances {
 
 namespace fl_text {
@@ -25,7 +32,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_text::CSMSettings ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_text::CSMSettings TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_text::CSMSettings;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_text::CSMSettingsTI; }
 protected:
     CSMSettings(Scaleform::GFx::AS3::InstanceTraits::Traits &);
 public:

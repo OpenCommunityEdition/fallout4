@@ -19,4 +19,9 @@ private:
     unsigned int MaxActive;  // 0x18
     BSTAtomicValue<unsigned int> UniqueCounter;  // 0x1c
     BSTAtomicValue<volatile unsigned int> Ctrl;  // 0x20
+#ifdef BETAVERSION
+public:
+    const BSShaderMaterial *QMaterial(const unsigned int auiHash) const;
+    unsigned int PrintAllMaterials();
+#endif
 };

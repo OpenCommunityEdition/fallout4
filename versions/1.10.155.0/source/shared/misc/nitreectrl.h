@@ -31,7 +31,7 @@ public:
     static int Callback(void *pObject, int iFlag, unsigned int uiParam1, unsigned int uiParam2);
     void DestroyTree();
     static bool QAnyTreeCtrlWindowsOpen();
-    void CreateCharacterControllerTree(NiCollisionObject *apCol);
+    void CreateCharacterControllerTree(NiCollisionObject *apCol) { CreateHavokTree(m_hTreeRoot, apCol, "Character Controller"); }
 protected:
     void CreateWindows(int iXPos, int iYPos, int iWidth, int iHeight);
     void CreateImageList();

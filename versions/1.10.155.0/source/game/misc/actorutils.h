@@ -43,11 +43,10 @@ private:
 template <class InstanceData>
 void ModifyActorValueProperties(Actor &arActor, const InstanceData *apInstanceData, bool abAdd) {
     if (apInstanceData) {
-        apInstanceData->ForEachActorValue([&arActor, &abAdd](TESForm *apForm, BGSTypedFormValuePair::SharedVal aValue)
-                                              -> BSContainer::ForEachResult {
+        apInstanceData->ForEachActorValue([&arActor, &abAdd](TESForm *apForm, unsigned int auiValue) -> BSContainer::ForEachResult {
             const ActorValueInfo *pInfo = GetFormAsTypeChecked<ActorValueInfo>(apForm);
-            if (pInfo && aValue.i)
-                arActor.ModActorValue(AVM_TEMPORARY, *pInfo, aValue.i * (abAdd ? 1.0f : -1.0f));
+            if (pInfo && auiValue)
+                arActor.ModActorValue(AVM_TEMPORARY, *pInfo, auiValue * (abAdd ? 1.0f : -1.0f));
             return BSContainer::Continue;
         });
     }

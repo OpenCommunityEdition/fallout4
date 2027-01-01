@@ -20,6 +20,7 @@ namespace AS3 {
 namespace fl_geom {
 
 extern const Scaleform::GFx::AS3::TypeInfo PerspectiveProjectionTI;
+extern const Scaleform::GFx::AS3::ClassInfo PerspectiveProjectionCI;
 
 }  // namespace fl_geom
 

@@ -22,6 +22,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_net {
+
+extern const Scaleform::GFx::AS3::TypeInfo SharedObjectTI;
+extern const Scaleform::GFx::AS3::ClassInfo SharedObjectCI;
+
+}  // namespace fl_net
+
 namespace Instances {
 
 namespace fl_net {
@@ -49,7 +56,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_net::SharedObject ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_net::SharedObject TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_net::SharedObject;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_net::SharedObjectTI; }
 protected:
     SharedObject(Scaleform::GFx::AS3::InstanceTraits::Traits &);
 public:
@@ -157,7 +164,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_net::SharedObject ClassType;
     typedef Scaleform::GFx::ASStringHash<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_net::SharedObject> > SOLookupType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_net::SharedObjectTI; }
     SharedObject(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_net::SharedObject & GetSelf();
 public:

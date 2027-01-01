@@ -7,11 +7,20 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { cl
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { class Interface; }}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl { class Object; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { struct TypeInfo; }}}
+
 namespace Scaleform {
 
 namespace GFx {
 
 namespace AS3 {
+
+namespace fl_utils {
+
+extern const Scaleform::GFx::AS3::TypeInfo IExternalizableTI;
+extern const Scaleform::GFx::AS3::ClassInfo IExternalizableCI;
+
+}  // namespace fl_utils
 
 namespace ClassTraits {
 

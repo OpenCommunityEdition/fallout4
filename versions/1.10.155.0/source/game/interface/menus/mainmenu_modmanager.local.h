@@ -21,6 +21,14 @@ enum INIT_STATE : unsigned int {
     IS_COMPLETE,
 };
 
+enum QUEUED_ACTIONS : unsigned int {
+    QA_INIT_MANAGER = 0x1,
+    QA_POPULATE_MODS = 0x2,
+    QA_CLOSE_MANAGER = 0x4,
+    QA_ENTER_TEXT = 0x8,
+    QA_RELEASE_TEXTURES = 0x10,
+};
+
 enum CUSTOM_CATEGORIES : unsigned int {
     CC_FEATURED,
     CC_SEARCH_RESULTS,

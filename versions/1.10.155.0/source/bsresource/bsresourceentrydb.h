@@ -107,6 +107,11 @@ private:
 #endif
 
     EntryBucketQueue<PostFlushNotify, 8> PostFlushNotifyQueue;
+#ifdef BETAVERSION
+public:
+    static bool QDisplayStallHazardWarning();
+    static void SetDisplayStallHazardWarning(bool);
+#endif
 };
 
 // The changes of the state of an entry, which are the same for all databases.

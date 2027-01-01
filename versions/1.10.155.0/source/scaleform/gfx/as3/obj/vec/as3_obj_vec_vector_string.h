@@ -21,6 +21,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_vec {
+
+extern const Scaleform::GFx::AS3::TypeInfo Vector_StringTI;
+extern const Scaleform::GFx::AS3::ClassInfo Vector_StringCI;
+
+}  // namespace fl_vec
+
 namespace Instances {
 
 namespace fl_vec {
@@ -56,7 +63,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_vec::Vector_String ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_vec::Vector_String TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_vec::Vector_String;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_vec::Vector_StringTI; }
 protected:
     Vector_String(Scaleform::GFx::AS3::InstanceTraits::Traits &);
 public:
@@ -186,7 +193,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_vec::Vector_String SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_vec::Vector_String ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_vec::Vector_StringTI; }
     Vector_String(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_vec::Vector_String & GetSelf();
     virtual void Call(const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value * const);

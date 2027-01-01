@@ -24,6 +24,7 @@ namespace AS3 {
 namespace fl_text {
 
 extern const Scaleform::GFx::AS3::TypeInfo TextFormatTI;
+extern const Scaleform::GFx::AS3::ClassInfo TextFormatCI;
 
 }  // namespace fl_text
 

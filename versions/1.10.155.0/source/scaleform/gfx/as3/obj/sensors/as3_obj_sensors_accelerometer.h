@@ -17,6 +17,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_sensors {
+
+extern const Scaleform::GFx::AS3::TypeInfo AccelerometerTI;
+extern const Scaleform::GFx::AS3::ClassInfo AccelerometerCI;
+
+}  // namespace fl_sensors
+
 namespace Instances {
 
 namespace fl_sensors {
@@ -31,7 +38,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_sensors::Accelerometer ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_sensors::Accelerometer TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_sensors::Accelerometer;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_sensors::AccelerometerTI; }
 protected:
     Accelerometer(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual ~Accelerometer();
@@ -103,7 +110,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_sensors::Accelerometer SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_sensors::Accelerometer ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_sensors::AccelerometerTI; }
     Accelerometer(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_sensors::Accelerometer & GetSelf();
 public:

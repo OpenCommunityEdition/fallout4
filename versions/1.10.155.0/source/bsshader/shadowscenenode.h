@@ -15,6 +15,9 @@
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitexture.h"
 #include "sdk/directx/include/d3dx9math.h"
+#ifdef BETAVERSION
+class NiNode;
+#endif
 #undef small // rpcndr.h defines it, Havok has variables of this name
 
 class BSBitFieldHeapAllocator;
@@ -351,4 +354,15 @@ protected:
     bool bUnlitPreviewMode;
 #endif
     float fWindMagnitude;  // 0x328
+#ifdef BETAVERSION
+public:
+    NiCamera *QFrozenCamera();
+    NiNode *QDebugNode();
+    void AddDebugGeometryFrustum(const NiCamera *apCamera, const char *apName);
+    bool ToggleCloudTest();
+    void SetForceWetness(float afWetness);
+    float QForceWetness();
+    void SetUnlitMode(bool);
+    bool QUnlitMode();
+#endif
 };

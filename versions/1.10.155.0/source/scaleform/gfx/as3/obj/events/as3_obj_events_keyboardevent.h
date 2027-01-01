@@ -18,6 +18,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_events {
+
+extern const Scaleform::GFx::AS3::TypeInfo KeyboardEventTI;
+extern const Scaleform::GFx::AS3::ClassInfo KeyboardEventCI;
+
+}  // namespace fl_events
+
 namespace Instances {
 
 namespace fl_events {
@@ -49,7 +56,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_events::KeyboardEvent ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_events::KeyboardEvent TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_events::KeyboardEvent;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_events::KeyboardEventTI; }
 protected:
     KeyboardEvent(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual Scaleform::GFx::AS3::Object * GetEventClass() const;
@@ -152,7 +159,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_events::KeyboardEvent SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_events::KeyboardEvent ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_events::KeyboardEventTI; }
     KeyboardEvent(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_events::KeyboardEvent & GetSelf();
 public:

@@ -16,6 +16,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_system {
+
+extern const Scaleform::GFx::AS3::TypeInfo SecurityTI;
+extern const Scaleform::GFx::AS3::ClassInfo SecurityCI;
+
+}  // namespace fl_system
+
 namespace ClassTraits {
 
 namespace fl_system {
@@ -46,7 +53,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_system::Security SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_system::Security ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_system::SecurityTI; }
     Security(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_system::Security & GetSelf();
 public:

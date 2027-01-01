@@ -23,6 +23,7 @@ namespace AS3 {
 namespace fl_text {
 
 extern const Scaleform::GFx::AS3::TypeInfo TextFieldTI;
+extern const Scaleform::GFx::AS3::ClassInfo TextFieldCI;
 
 }  // namespace fl_text
 

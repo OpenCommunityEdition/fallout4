@@ -17,6 +17,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_text {
+
+extern const Scaleform::GFx::AS3::TypeInfo StaticTextTI;
+extern const Scaleform::GFx::AS3::ClassInfo StaticTextCI;
+
+}  // namespace fl_text
+
 namespace Instances {
 
 namespace fl_text {
@@ -30,7 +37,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_text::StaticText ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_text::StaticText TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_text::StaticText;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_text::StaticTextTI; }
 protected:
     StaticText(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     Scaleform::GFx::StaticTextCharacter * GetStaticTextChar() const { return static_cast<StaticTextCharacter *>(pDispObj.GetPtr()); }

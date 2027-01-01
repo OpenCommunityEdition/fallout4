@@ -19,6 +19,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_display {
+
+extern const Scaleform::GFx::AS3::TypeInfo MovieClipTI;
+extern const Scaleform::GFx::AS3::ClassInfo MovieClipCI;
+
+}  // namespace fl_display
+
 namespace Instances {
 
 namespace fl_display {
@@ -83,7 +90,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_display::MovieClip ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_display::MovieClip TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_display::MovieClip;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_display::MovieClipTI; }
 protected:
     MovieClip(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;

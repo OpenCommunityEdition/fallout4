@@ -63,4 +63,8 @@ private:
     float TimeSinceRun;  // 0x88
     bool WaitingForAnimation;  // 0x8c
     bool LargeDeltaAnimFailed;  // 0x8d
+#ifdef BETAVERSION   // only for the debug pages
+public:
+    void GetPathControlledIdleAnimationInfo(BSFixedString &) const;
+#endif
 };

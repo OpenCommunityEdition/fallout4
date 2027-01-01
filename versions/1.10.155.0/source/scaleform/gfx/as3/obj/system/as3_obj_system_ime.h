@@ -16,6 +16,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_system {
+
+extern const Scaleform::GFx::AS3::TypeInfo IMETI;
+extern const Scaleform::GFx::AS3::ClassInfo IMECI;
+
+}  // namespace fl_system
+
 namespace ClassTraits {
 
 namespace fl_system {
@@ -52,7 +59,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_system::IME SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_system::IME ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_system::IMETI; }
     IME(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_system::IME & GetSelf();
 public:

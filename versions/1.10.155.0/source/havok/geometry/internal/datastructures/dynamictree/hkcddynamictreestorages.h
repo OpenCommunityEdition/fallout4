@@ -24,7 +24,7 @@ struct DynamicStorage : public hkcdDynamicTree::AnisotropicMetric {
     static const hkClass &staticClass();
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(DynamicStorage);
     DynamicStorage(hkFinishLoadedObjectFlag f) : m_nodes(f) {}
-    DynamicStorage() : m_firstFree(0) {}
+    DynamicStorage() { m_firstFree = 0; }
     NODE *getNodesBuffer() { return m_nodes.begin(); }
     const NODE *getNodesBuffer() const { return m_nodes.begin(); }
     int getNodeCapacity() const { return m_nodes.getSize(); }
@@ -51,9 +51,9 @@ struct DynamicStorage : public hkcdDynamicTree::AnisotropicMetric {
             if (m_nodes.reserve(m_nodes.getSize() + numAdditionalNodes + 1) != HK_SUCCESS) {
                 return HK_FAILURE;
             }
-            const int numNew = m_nodes.getCapacity() - m_nodes.getSize();
-            NODE *nodes = m_nodes.expandBy(numNew);
-            hkString::memSet(nodes, 0, numNew * sizeof(NODE));
+            const int numOld = m_nodes.getSize();
+            m_nodes.expandBy(m_nodes.getCapacity() - m_nodes.getSize());
+            hkString::memSet(&m_nodes[numOld], 0, (m_nodes.getSize() - numOld) * sizeof(NODE));
             const int last = m_nodes.getSize() - 1;
             for (int i = first; i <= last; ++i) {
                 reinterpret_cast<Index &>(m_nodes[i]) = static_cast<Index>(i < last ? i + 1 : m_firstFree);

@@ -18,6 +18,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_filters {
+
+extern const Scaleform::GFx::AS3::TypeInfo ColorMatrixFilterTI;
+extern const Scaleform::GFx::AS3::ClassInfo ColorMatrixFilterCI;
+
+}  // namespace fl_filters
+
 namespace Instances {
 
 namespace fl_filters {
@@ -33,7 +40,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_filters::ColorMatrixFilter ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_filters::ColorMatrixFilter TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_filters::ColorMatrixFilter;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_filters::ColorMatrixFilterTI; }
 protected:
     ColorMatrixFilter(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual void AS3Constructor(unsigned int, const Scaleform::GFx::AS3::Value *);

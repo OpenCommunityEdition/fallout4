@@ -23,6 +23,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_display {
+
+extern const Scaleform::GFx::AS3::TypeInfo LoaderInfoTI;
+extern const Scaleform::GFx::AS3::ClassInfo LoaderInfoCI;
+
+}  // namespace fl_display
+
 namespace Instances {
 
 namespace fl_display {
@@ -58,7 +65,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_display::LoaderInfo ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_display::LoaderInfo TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_display::LoaderInfo;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_display::LoaderInfoTI; }
 protected:
     LoaderInfo(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;
@@ -186,7 +193,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_display::LoaderInfo SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_display::LoaderInfo ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_display::LoaderInfoTI; }
     LoaderInfo(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_display::LoaderInfo & GetSelf();
 public:

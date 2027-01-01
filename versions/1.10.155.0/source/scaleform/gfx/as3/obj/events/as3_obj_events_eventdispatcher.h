@@ -25,6 +25,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_events {
+
+extern const Scaleform::GFx::AS3::TypeInfo EventDispatcherTI;
+extern const Scaleform::GFx::AS3::ClassInfo EventDispatcherCI;
+
+}  // namespace fl_events
+
 namespace Instances {
 
 namespace fl_events {
@@ -67,7 +74,7 @@ public:
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_events::EventDispatcher;
     typedef Scaleform::ArrayLH<Scaleform::GFx::AS3::Instances::fl_events::EventDispatcher::Listener, 2, Scaleform::ArrayDefaultPolicy> ListenersArray;
     typedef Scaleform::ArrayStaticBuff<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::DisplayObject>, 32, 2> EventFlowArrayType;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_events::EventDispatcherTI; }
 protected:
     EventDispatcher(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;
@@ -170,7 +177,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_events::EventDispatcher SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_events::EventDispatcher ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_events::EventDispatcherTI; }
     EventDispatcher(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_events::EventDispatcher & GetSelf();
 public:

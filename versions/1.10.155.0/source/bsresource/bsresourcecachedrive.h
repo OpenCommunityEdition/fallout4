@@ -86,6 +86,7 @@ public:
         unsigned int uiNumPartitions;
     };
     class Op : public BSResource::ICacheDriveOp {
+        friend class BSResource::CacheDrive::Task;
         Op(const BSResource::CacheDrive::Op &);
         Op();
     public:

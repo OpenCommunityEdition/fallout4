@@ -19,6 +19,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_external {
+
+extern const Scaleform::GFx::AS3::TypeInfo ExtensionContextTI;
+extern const Scaleform::GFx::AS3::ClassInfo ExtensionContextCI;
+
+}  // namespace fl_external
+
 namespace Instances {
 
 namespace fl_external {
@@ -35,7 +42,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_external::ExtensionContext ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_external::ExtensionContext TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_external::ExtensionContext;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_external::ExtensionContextTI; }
 protected:
     ExtensionContext(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual ~ExtensionContext();
@@ -110,7 +117,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_external::ExtensionContext SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_external::ExtensionContext ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_external::ExtensionContextTI; }
     ExtensionContext(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_external::ExtensionContext & GetSelf();
 public:

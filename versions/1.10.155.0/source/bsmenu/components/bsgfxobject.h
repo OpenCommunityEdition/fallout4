@@ -129,4 +129,8 @@ public:
 protected:
     static Scaleform::GFx::Value AcquireFlashObjectByMemberName(const Scaleform::GFx::Value & arFlashObject, const char * apRelativePathToMember);
     static Scaleform::GFx::Value AcquireFlashObjectByPath(const Scaleform::GFx::Movie & arParentMovie, const char * arAbsolutePathToMember);
+#ifdef BETAVERSION
+protected:
+    const char *TypeToString() const;
+#endif
 };

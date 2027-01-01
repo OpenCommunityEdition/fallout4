@@ -16,6 +16,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_gfx {
+
+extern const Scaleform::GFx::AS3::TypeInfo GamePadTI;
+extern const Scaleform::GFx::AS3::ClassInfo GamePadCI;
+
+}  // namespace fl_gfx
+
 namespace ClassTraits {
 
 namespace fl_gfx {
@@ -48,7 +55,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_gfx::GamePad SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_gfx::GamePad ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_gfx::GamePadTI; }
     GamePad(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_gfx::GamePad & GetSelf();
 public:

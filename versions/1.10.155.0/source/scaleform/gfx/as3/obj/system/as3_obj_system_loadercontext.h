@@ -19,6 +19,7 @@ namespace AS3 {
 namespace fl_system {
 
 extern const Scaleform::GFx::AS3::TypeInfo LoaderContextTI;
+extern const Scaleform::GFx::AS3::ClassInfo LoaderContextCI;
 
 }  // namespace fl_system
 

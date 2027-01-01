@@ -404,4 +404,8 @@ protected:
     bool bIsReady;  // 0x1b4
     bool bSaveTarget;  // 0x1b5
     bool UseBokehDepthOfField;  // 0x1b6
+#ifdef BETAVERSION
+public:
+    static void ReloadLUTDataTexture(const char *apFilename);
+#endif
 };

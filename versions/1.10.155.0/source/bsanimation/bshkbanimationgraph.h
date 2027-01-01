@@ -189,7 +189,7 @@ public:
     bool QFootIKEnabled() const { return bFootIKEnabled; }
     bool QIsInLoad() const { return bIsInLoad; }
     void QueueRelinkGlobalTransitions() { bQueuedRelinkGlobalTransitions = true; }
-    bool QHasUserControlledClipGenerators() { return pProjectDBData && pProjectDBData->bHasUserControlledClipGenerators; }
+    bool QHasUserControlledClipGenerators() { return pProjectDBData ? pProjectDBData->bHasUserControlledClipGenerators : false; }
 protected:
     BShkbAnimationGraphSwapData *& QSwapData() { return pSwapData; }
 private:

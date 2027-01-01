@@ -17,6 +17,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_display {
+
+extern const Scaleform::GFx::AS3::TypeInfo FrameLabelTI;
+extern const Scaleform::GFx::AS3::ClassInfo FrameLabelCI;
+
+}  // namespace fl_display
+
 namespace Instances {
 
 namespace fl_display {
@@ -31,7 +38,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_display::FrameLabel ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_display::FrameLabel TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_display::FrameLabel;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_display::FrameLabelTI; }
 protected:
     FrameLabel(Scaleform::GFx::AS3::InstanceTraits::Traits &);
 public:

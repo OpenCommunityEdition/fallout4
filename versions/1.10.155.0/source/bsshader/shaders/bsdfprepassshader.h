@@ -45,4 +45,8 @@ protected:
     static const int W;
     unsigned int uiCurrentTechniqueID;  // 0x118
     unsigned int uiCurrentDecl;  // 0x11c
+#ifdef BETAVERSION
+public:
+    static void ToggleAlphaTestGeometryEnabled();
+#endif
 };

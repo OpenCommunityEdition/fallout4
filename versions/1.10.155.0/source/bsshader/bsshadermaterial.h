@@ -43,6 +43,11 @@ public:
     NiPoint2 kTexCoordScale[2];  // 0x1c
     unsigned int uiHashKey;  // 0x2c
     unsigned int uiUniqueCode;  // 0x30
+#ifdef BETAVERSION
+public:
+    void DebugCompare(const BSShaderMaterial &arOther, char *apBuf, unsigned int auiBufLen) const;
+    void ConcatPrintData(char *apBuffer, unsigned int auiSize) const;
+#endif
 };
 
 class BSShaderMaterialExtraData : public NiExtraData {

@@ -18,6 +18,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_filters {
+
+extern const Scaleform::GFx::AS3::TypeInfo BevelFilterTI;
+extern const Scaleform::GFx::AS3::ClassInfo BevelFilterCI;
+
+}  // namespace fl_filters
+
 namespace Instances {
 
 namespace fl_filters {
@@ -58,7 +65,7 @@ public:
 protected:
     virtual Scaleform::Render::BevelFilter * GetBevelFilterData() const { return static_cast<Render::BevelFilter *>(FilterData.GetPtr()); }
 public:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_filters::BevelFilterTI; }
 protected:
     BevelFilter(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual void AS3Constructor(unsigned int, const Scaleform::GFx::AS3::Value *);

@@ -108,4 +108,9 @@ protected:
     BSShaderTechniqueIDMap::MapType<BSGraphics::ComputeShader *> ComputeShaderMap;  // 0xe0
 private:
     const char * pFXPFilename;  // 0x110
+#ifdef BETAVERSION
+public:
+    static bool LoadFile(const char *apFilename, char *& apBuffer, unsigned int &auiBufferSize);
+    static void FreeFileBuffer(char *apBuffer);
+#endif
 };

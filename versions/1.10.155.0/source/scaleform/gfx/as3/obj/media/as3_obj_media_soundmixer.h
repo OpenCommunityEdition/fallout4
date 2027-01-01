@@ -15,6 +15,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_media {
+
+extern const Scaleform::GFx::AS3::TypeInfo SoundMixerTI;
+extern const Scaleform::GFx::AS3::ClassInfo SoundMixerCI;
+
+}  // namespace fl_media
+
 namespace ClassTraits {
 
 namespace fl_media {
@@ -41,7 +48,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_media::SoundMixer SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_media::SoundMixer ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_media::SoundMixerTI; }
     SoundMixer(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_media::SoundMixer & GetSelf();
 };

@@ -7,11 +7,20 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { cl
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl_events { class EventDispatcher; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_events { class EventDispatcher; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { struct TypeInfo; }}}
+
 namespace Scaleform {
 
 namespace GFx {
 
 namespace AS3 {
+
+namespace fl_security {
+
+extern const Scaleform::GFx::AS3::TypeInfo XMLSignatureValidatorTI;
+extern const Scaleform::GFx::AS3::ClassInfo XMLSignatureValidatorCI;
+
+}  // namespace fl_security
 
 namespace ClassTraits {
 

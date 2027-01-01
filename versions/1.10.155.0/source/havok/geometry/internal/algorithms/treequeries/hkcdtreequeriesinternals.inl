@@ -463,8 +463,11 @@ struct hkcdTreeQueries<STACK, STACK_SIZE, STACKLESS_FLAGS>::RayCastWrapperExtern
 
     template <class TREE, class NODE>
     unsigned int processNode(const NODE &node) const {
-        hkSimdFloat32 fraction = this->m_query.getFraction();
-        return this->filterNode(node) ? hkcdIntersectRayAabb(m_ray, node.m_aabb, &fraction) : 0;
+        if (this->filterNode(node)) {
+            hkSimdFloat32 fraction = this->m_query.getFraction();
+            return hkcdIntersectRayAabb(m_ray, node.m_aabb, &fraction);
+        }
+        return 0;
     }
 
     template <class TREE, class NODE>
@@ -512,11 +515,14 @@ struct hkcdTreeQueries<STACK, STACK_SIZE, STACKLESS_FLAGS>::AabbCastWrapperExter
 
     template <class TREE, class NODE>
     unsigned int processNode(const NODE &node) const {
-        hkSimdFloat32 fraction = this->m_query.getFraction();
-        hkAabb extAabb;
-        extAabb.m_min.setSub(node.m_aabb.m_min, m_halfExtent);
-        extAabb.m_max.setAdd(node.m_aabb.m_max, m_halfExtent);
-        return this->filterNode(node) ? hkcdIntersectRayAabb(m_ray, extAabb, &fraction) : 0;
+        if (this->filterNode(node)) {
+            hkSimdFloat32 fraction = this->m_query.getFraction();
+            hkAabb extAabb;
+            extAabb.m_min.setSub(node.m_aabb.m_min, m_halfExtent);
+            extAabb.m_max.setAdd(node.m_aabb.m_max, m_halfExtent);
+            return hkcdIntersectRayAabb(m_ray, extAabb, &fraction);
+        }
+        return 0;
     }
 
     template <class NODE>
@@ -570,7 +576,7 @@ struct hkcdTreeQueries<STACK, STACK_SIZE, STACKLESS_FLAGS>::ClosestFromPointWrap
     int processChildren(const NODE *nodes) {
         const hkSimdFloat32 d0 = pointAabbDistanceSquared(m_point, nodes[0].m_aabb);
         const hkSimdFloat32 d1 = pointAabbDistanceSquared(m_point, nodes[1].m_aabb);
-        int rt = (d1.isLessEqual(m_distanceSquared) ? IPC_RIGHT : 0) | (d0.isLessEqual(m_distanceSquared) ? IPC_LEFT : 0);
+        int rt = (d0.isLessEqual(m_distanceSquared) ? IPC_LEFT : 0) | (d1.isLessEqual(m_distanceSquared) ? IPC_RIGHT : 0);
         if (rt == IPC_BOTH) {
             m_selectResult = d1 < d0;
         }
@@ -619,7 +625,7 @@ struct hkcdTreeQueries<STACK, STACK_SIZE, STACKLESS_FLAGS>::ClosestFromAabbWrapp
     int processChildren(const NODE *nodes) {
         const hkSimdFloat32 d0 = AabbAabbDistanceSquared(nodes[0].m_aabb);
         const hkSimdFloat32 d1 = AabbAabbDistanceSquared(nodes[1].m_aabb);
-        int rt = (d1.isLessEqual(m_distanceSquared) ? IPC_RIGHT : 0) | (d0.isLessEqual(m_distanceSquared) ? IPC_LEFT : 0);
+        int rt = (d0.isLessEqual(m_distanceSquared) ? IPC_LEFT : 0) | (d1.isLessEqual(m_distanceSquared) ? IPC_RIGHT : 0);
         if (rt == IPC_BOTH) {
             m_selectResult = d1 < d0;
         }

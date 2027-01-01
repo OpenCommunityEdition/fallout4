@@ -18,6 +18,7 @@ namespace AS3 {
 namespace fl_ui {
 
 extern const Scaleform::GFx::AS3::TypeInfo ContextMenuBuiltInItemsTI;
+extern const Scaleform::GFx::AS3::ClassInfo ContextMenuBuiltInItemsCI;
 
 }  // namespace fl_ui
 

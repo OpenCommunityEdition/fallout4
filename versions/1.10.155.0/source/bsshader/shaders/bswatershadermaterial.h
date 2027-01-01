@@ -56,4 +56,8 @@ public:
     bool bUpdateConstants;  // 0x160
     bool bUseDefaultReflectionTexture;  // 0x161
     bool bUseSSR;  // 0x162
+#ifdef BETAVERSION
+public:
+    void ConcatPrintData(char *apBuffer, unsigned int auiSize) const;
+#endif
 };

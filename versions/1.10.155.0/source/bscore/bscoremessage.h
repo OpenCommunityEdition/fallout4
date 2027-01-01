@@ -92,6 +92,10 @@ private:
     BSCoreMessage::Event::ParamType ParamA[3];
 };
 
+#ifdef BETAVERSION
+void DebugString(const char *apFormat, ...);
+#endif
+
 }  // namespace BSCoreMessage
 
 // Messages are sent where a spin lock could block for long.

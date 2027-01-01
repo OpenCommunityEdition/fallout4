@@ -116,4 +116,11 @@ private:
     NiPointer<NiNode> spCurrentStateDebugGeometry;
 #endif
     BSPathingFaceTarget CurrentFaceTarget;  // 0xc0
+#ifdef BETAVERSION
+private:
+    void ClearPathAndRequestDebugGeometry();
+    void CreatePathAndRequestDebugGeometry();
+    void ClearCurrentStateDebugGeometry();
+    void CreateCurrentStateDebugGeometry(const NiPoint3 &arCurrentPointOnPath, const NiPoint3 &arNextPointOnPath);
+#endif
 };

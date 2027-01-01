@@ -25,6 +25,7 @@ namespace AS3 {
 namespace fl_net {
 
 extern const Scaleform::GFx::AS3::TypeInfo URLRequestTI;
+extern const Scaleform::GFx::AS3::ClassInfo URLRequestCI;
 
 }  // namespace fl_net
 

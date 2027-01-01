@@ -212,14 +212,14 @@ CLEANUP_QUEUE::~CleanupQueue() {
 
 CLEANUP_QUEUE_TEMPLATE
 void CLEANUP_QUEUE::Add(const ItemType &aItem) {
-    AutoMemContext context(static_cast<MEM_CONTEXT>(QueuePolicy::iMemContext), false, __FILE__, __LINE__);
+    AutoMemContext memContext(static_cast<MEM_CONTEXT>(QueuePolicy::iMemContext), true, BS_FILE, 542);
     if (!ItemProcessPolicy.Push(aItem))
         ItemQueue.Push(aItem);
 }
 
 CLEANUP_QUEUE_TEMPLATE
 void CLEANUP_QUEUE::CleanupNow(const ItemType &aItem) {
-    AutoMemContext context(static_cast<MEM_CONTEXT>(QueuePolicy::iMemContext), false, __FILE__, __LINE__);
+    AutoMemContext memContext(static_cast<MEM_CONTEXT>(QueuePolicy::iMemContext), true, BS_FILE, 554);
     ItemType processedItem;
     if (ItemProcessPolicy.ProcessNow(aItem, processedItem) == Success) {
         if (!ItemCleanupPolicy.CleanupItem(processedItem))
@@ -229,13 +229,15 @@ void CLEANUP_QUEUE::CleanupNow(const ItemType &aItem) {
 
 CLEANUP_QUEUE_TEMPLATE
 bool CLEANUP_QUEUE::PumpQueue() {
-    AutoMemContext context(static_cast<MEM_CONTEXT>(QueuePolicy::iMemContext), false, __FILE__, __LINE__);
-    return ProcessNextItem() || CleanNextItem();
+    AutoMemContext memContext(static_cast<MEM_CONTEXT>(QueuePolicy::iMemContext), true, BS_FILE, 568);
+    bool bRetVal = ProcessNextItem();
+    bRetVal = CleanNextItem() || bRetVal;
+    return bRetVal;
 }
 
 CLEANUP_QUEUE_TEMPLATE
 void CLEANUP_QUEUE::PostCleanup() {
-    AutoMemContext context(static_cast<MEM_CONTEXT>(QueuePolicy::iMemContext), false, __FILE__, __LINE__);
+    AutoMemContext memContext(static_cast<MEM_CONTEXT>(QueuePolicy::iMemContext), true, BS_FILE, 611);
     ItemType item;
     while (ItemPostCleanupPolicy.Pop(item))
         ItemQueue.Push(item);

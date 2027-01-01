@@ -72,11 +72,11 @@ public:
     // arpFound is the node in the tree with the key: apNode, unless there was one already. Then apNode is not inserted.
     static void Insert(T *&arpRoot, T *apNode, T *&arpFound) {
         if (!arpRoot) {
+            Access::SetLeftChild(apNode, nullptr);
+            Access::SetRightChild(apNode, nullptr);
             Access::SetParent(apNode, nullptr);
             Access::SetBlack(apNode, true);
             Access::SetRootPtr(apNode, &arpRoot);
-            Access::SetLeftChild(apNode, nullptr);
-            Access::SetRightChild(apNode, nullptr);
             arpRoot = apNode;
             arpFound = apNode;
             return;
@@ -104,7 +104,7 @@ public:
             Access::SetLeftChild(pNode, nullptr);
             Access::SetRightChild(pNode, nullptr);
             Access::SetParent(pNode, pParent);
-            Access::SetBlack(pNode, false);
+            Access::SetRed(pNode, true);
             Access::SetRootPtr(pNode, &arpRoot);
             if (key < Access::QKey(pParent)) {
                 BSASSERT(147, !Access::QLeftChild(pParent), "Error in tree traversal");
@@ -251,7 +251,7 @@ public:
     static T *GetSuccessor(T *apNode) { return Iterate<LeftRight>(apNode); }
 
     // Puts apNewNode, which has the same key, in the place of apOldNode.
-    static void ReplaceTreeNode(T *&arpRoot, T *apOldNode, T *apNewNode) {
+    static __forceinline void ReplaceTreeNode(T *&arpRoot, T *apOldNode, T *apNewNode) {
         BSASSERT(389, Access::QKey(apNewNode) == Access::QKey(apOldNode), "Keys should match");
         Access::SetBlack(apNewNode, Access::IsBlack(apOldNode));
         T *pParent = Access::QParent(apOldNode);
@@ -321,7 +321,7 @@ private:
             bool bDone;
             if (arpParent) {
                 arpNode = apGrandParent;
-                Access::SetBlack(apGrandParent, false);
+                Access::SetRed(apGrandParent, true);
                 bDone = Access::IsBlack(arpParent);
             } else {
                 bDone = true;
@@ -335,7 +335,7 @@ private:
             BSASSERT(527, Access::QParent(arpNode) == arpParent, "Rotation didn't do what we expected");
         }
         Access::SetBlack(arpParent, true);
-        Access::SetBlack(apGrandParent, false);
+        Access::SetRed(apGrandParent, true);
         Rotate<typename Direction::Flipped>(arpRoot, apGrandParent);
         BSASSERT(533, Access::QParent(arpNode) && Access::IsBlack(Access::QParent(arpNode)), "Something's odd...");
         return true;
@@ -346,18 +346,22 @@ private:
         T *pSibling = Direction::QOtherSide(arpParent);
         if (Access::IsRed(pSibling)) {
             Access::SetBlack(pSibling, true);
-            Access::SetBlack(arpParent, false);
+            Access::SetRed(arpParent, true);
             Rotate<Direction>(arpRoot, arpParent);
             pSibling = Direction::QOtherSide(arpParent);
         }
 
         T *pNear = Direction::QThisSide(pSibling);
         T *pFar = Direction::QOtherSide(pSibling);
-        bool bDone;
-        if ((pNear && !Access::IsBlack(pNear)) || (pFar && !Access::IsBlack(pFar))) {
+        bool bDone = false;
+        if ((!pNear || Access::IsBlack(pNear)) && (!pFar || Access::IsBlack(pFar))) {
+            Access::SetRed(pSibling, true);
+            arpChild = arpParent;
+            arpParent = Access::QParent(arpParent);
+        } else {
             if (!pFar || Access::IsBlack(pFar)) {
                 Access::SetBlack(pNear, true);
-                Access::SetBlack(pSibling, false);
+                Access::SetRed(pSibling, true);
                 Rotate<typename Direction::Flipped>(arpRoot, pSibling);
                 pSibling = Direction::QOtherSide(arpParent);
             }
@@ -368,11 +372,6 @@ private:
                 Access::SetBlack(pFar, true);
             Rotate<Direction>(arpRoot, arpParent);
             bDone = true;
-        } else {
-            Access::SetBlack(pSibling, false);
-            arpChild = arpParent;
-            arpParent = Access::QParent(arpParent);
-            bDone = false;
         }
         return bDone;
     }

@@ -756,4 +756,12 @@ protected:
     BSTArray<CombatCoverSearchDebugData::EdgeData, BSTArrayHeapAllocator> ResultArray;  // 0x28
     NiPoint3 ThreatLocation;  // 0x40
     NiPoint3 ThreatAimLocation;  // 0x4c
+#ifdef BETAVERSION
+public:
+    void SetCoverSearch(CombatCoverSearch *apCoverSearch);
+    void SetSearchArea(CombatPathingSearchArea *apSearchArea);
+    const NiPointer<CombatPathingSearchArea> &QSearchArea() const;
+    const NiPoint3 &QThreatLocation() const;
+    const NiPoint3 &QThreatAimLocation() const;
+#endif
 };

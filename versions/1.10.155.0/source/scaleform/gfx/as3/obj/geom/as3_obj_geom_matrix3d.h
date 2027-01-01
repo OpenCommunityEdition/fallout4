@@ -22,6 +22,7 @@ namespace AS3 {
 namespace fl_geom {
 
 extern const Scaleform::GFx::AS3::TypeInfo Matrix3DTI;
+extern const Scaleform::GFx::AS3::ClassInfo Matrix3DCI;
 
 }  // namespace fl_geom
 

@@ -54,6 +54,10 @@ protected:
     short x;
     short y;
     short z;
+#ifdef BETAVERSION
+public:
+    char *GetViewerString(const char *) const;
+#endif
 };
 
 class NiNPShortPoint3 {
@@ -109,4 +113,8 @@ public:
     short x;
     short y;
     short z;
+#ifdef BETAVERSION
+public:
+    char *GetViewerString(const char *) const;
+#endif
 };

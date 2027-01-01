@@ -124,4 +124,8 @@ private:
     BSPrecisionTimer UpdateTimer;  // 0x8
     BSPerformanceTimer PerformanceTimer;  // 0x18
     bool bForceImmediate;  // 0x19
+#ifdef BETAVERSION
+public:
+    void VisitPendingRequests(BSPathManager::IPendingRequestVisitor &arVisitor) const;
+#endif
 };

@@ -18,6 +18,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl {
+
+extern const Scaleform::GFx::AS3::TypeInfo ErrorTI;
+extern const Scaleform::GFx::AS3::ClassInfo ErrorCI;
+
+}  // namespace fl
+
 namespace Instances {
 
 namespace fl {
@@ -33,7 +40,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl::Error ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl::Error TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl::Error;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl::ErrorTI; }
     Error(Scaleform::GFx::AS3::InstanceTraits::Traits &, int);
 protected:
     Error(Scaleform::GFx::AS3::InstanceTraits::Traits &);
@@ -120,7 +127,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl::Error SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl::Error ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl::ErrorTI; }
     Error(Scaleform::GFx::AS3::ClassTraits::Traits &);
 public:
     virtual void InitPrototype(Scaleform::GFx::AS3::Object &) const;

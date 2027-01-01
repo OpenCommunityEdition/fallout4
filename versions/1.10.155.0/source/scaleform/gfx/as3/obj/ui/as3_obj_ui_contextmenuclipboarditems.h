@@ -15,6 +15,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_ui {
+
+extern const Scaleform::GFx::AS3::TypeInfo ContextMenuClipboardItemsTI;
+extern const Scaleform::GFx::AS3::ClassInfo ContextMenuClipboardItemsCI;
+
+}  // namespace fl_ui
+
 namespace Instances {
 
 namespace fl_ui {
@@ -25,7 +32,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_ui::ContextMenuClipboardItems ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_ui::ContextMenuClipboardItems TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_ui::ContextMenuClipboardItems;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_ui::ContextMenuClipboardItemsTI; }
 protected:
     ContextMenuClipboardItems(Scaleform::GFx::AS3::InstanceTraits::Traits &);
 public:

@@ -17,6 +17,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_gfx {
+
+extern const Scaleform::GFx::AS3::TypeInfo IMEEventExTI;
+extern const Scaleform::GFx::AS3::ClassInfo IMEEventExCI;
+
+}  // namespace fl_gfx
+
 namespace Instances {
 
 namespace fl_gfx {
@@ -27,7 +34,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_gfx::IMEEventEx ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_gfx::IMEEventEx TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_gfx::IMEEventEx;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_gfx::IMEEventExTI; }
 protected:
     IMEEventEx(Scaleform::GFx::AS3::InstanceTraits::Traits &);
 public:
@@ -88,7 +95,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_gfx::IMEEventEx SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_gfx::IMEEventEx ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_gfx::IMEEventExTI; }
     IMEEventEx(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_gfx::IMEEventEx & GetSelf();
 public:

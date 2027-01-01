@@ -1,5 +1,4 @@
 #pragma once
-// Included by the .cpp files that make a dispatcher, which pass the shapes they need: the functions of the others are not linked in.
 #include "havok/common/base/math/matrix/hktransformf.h"
 #include "havok/common/base/math/matrix/hktransformutil.h"
 #include "havok/physics/physics/collide/filter/hknpcollisionfilter.h"
@@ -34,7 +33,7 @@ enum UnwrapMode {
     UNWRAP_BOTH,
 };
 
-hknpCollisionQueryDispatcherBase::BaseType _getDefaultBaseType(hknpShapeType::Enum shapeType) {
+inline hknpCollisionQueryDispatcherBase::BaseType _getDefaultBaseType(hknpShapeType::Enum shapeType) {
     switch (shapeType) {
     case hknpShapeType::DUMMY:
         return hknpCollisionQueryDispatcherBase::NONE;
@@ -97,7 +96,7 @@ bool _isCollisionEnabled(const QUERY &query, const hknpShapeQueryInfo &queryShap
     return true;
 }
 
-void _dispatchClosestPointsQuery(const hknpCollisionQueryDispatcherBase::DispatchTable<hknpCollisionQueryDispatcherBase::ClosestPointsFunc> &dispatchTable, hknpCollisionQueryContext *queryContext, const hknpClosestPointsQuery &query, const hknpShapeQueryInfo &queryShapeInfo, const hknpShape *targetShape, const hknpQueryFilterData &targetShapeFilterData, const hknpShapeQueryInfo &targetShapeInfo, const hkTransformf &queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector) {
+inline void _dispatchClosestPointsQuery(const hknpCollisionQueryDispatcherBase::DispatchTable<hknpCollisionQueryDispatcherBase::ClosestPointsFunc> &dispatchTable, hknpCollisionQueryContext *queryContext, const hknpClosestPointsQuery &query, const hknpShapeQueryInfo &queryShapeInfo, const hknpShape *targetShape, const hknpQueryFilterData &targetShapeFilterData, const hknpShapeQueryInfo &targetShapeInfo, const hkTransformf &queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector) {
     if (_isCollisionEnabled<hknpCollisionQueryType::GET_CLOSEST_POINTS>(query, queryShapeInfo, targetShape, targetShapeFilterData,
         targetShapeInfo,
                                                                      queryAndTargetSwapped)) {
@@ -110,7 +109,7 @@ void _dispatchClosestPointsQuery(const hknpCollisionQueryDispatcherBase::Dispatc
     }
 }
 
-void _dispatchShapeCastQuery(const hknpCollisionQueryDispatcherBase::DispatchTable<hknpCollisionQueryDispatcherBase::ShapeCastFunc> &dispatchTable, hknpCollisionQueryContext *queryContext, const hknpShapeCastQuery &query, const hknpShapeQueryInfo &queryShapeInfo, const hknpShape *targetShape, const hknpQueryFilterData &targetShapeFilterData, const hknpShapeQueryInfo &targetShapeInfo, const hkTransformf &queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector, hknpCollisionQueryCollector *startPointCollector) {
+inline void _dispatchShapeCastQuery(const hknpCollisionQueryDispatcherBase::DispatchTable<hknpCollisionQueryDispatcherBase::ShapeCastFunc> &dispatchTable, hknpCollisionQueryContext *queryContext, const hknpShapeCastQuery &query, const hknpShapeQueryInfo &queryShapeInfo, const hknpShape *targetShape, const hknpQueryFilterData &targetShapeFilterData, const hknpShapeQueryInfo &targetShapeInfo, const hkTransformf &queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector, hknpCollisionQueryCollector *startPointCollector) {
     if (_isCollisionEnabled<hknpCollisionQueryType::SHAPE_CAST>(query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo,
                                                                      queryAndTargetSwapped)) {
         const hknpCollisionQueryDispatcherBase *dispatcher = queryContext->m_dispatcher;
@@ -138,7 +137,7 @@ void nopShapeCast(hknpCollisionQueryContext *, const hknpShapeCastQuery &, const
                   hknpCollisionQueryCollector *) {}
 
 // The shape in the mask takes the place of the mask.
-void _unwrapMaskedShape(const hknpShape *&shape, hknpShapeQueryInfo *shapeInfo) {
+inline void _unwrapMaskedShape(const hknpShape *&shape, hknpShapeQueryInfo *shapeInfo) {
     const hknpMaskedShape *maskedShape = static_cast<const hknpMaskedShape *>(shape);
     shapeInfo->m_shapeKeyMask = maskedShape->getMask();
     shape = maskedShape->getCoreShape();
@@ -192,7 +191,7 @@ void unwrapMaskedShapeShapeCastFunc(hknpCollisionQueryContext *queryContext, con
                             queryAndTargetSwapped, collector, startPointCollector);
 }
 
-void _unwrapLodShape(const hknpShape *&shape, int levelOfDetail, hknpShapeQueryInfo *shapeInfo) {
+inline void _unwrapLodShape(const hknpShape *&shape, int levelOfDetail, hknpShapeQueryInfo *shapeInfo) {
     const hknpLodShape *lodShape = static_cast<const hknpLodShape *>(shape);
     shape = lodShape->resolveLod(levelOfDetail, shapeInfo);
 }
@@ -245,7 +244,7 @@ void unwrapLodShapeShapeCastFunc(hknpCollisionQueryContext *queryContext, const 
                             queryAndTargetSwapped, collector, startPointCollector);
 }
 
-const hknpShape *unwrapScaledConvexShape(const hknpScaledConvexShape *scaledShape, hknpShapeQueryInfo &shapeInfo) {
+inline const hknpShape *unwrapScaledConvexShape(const hknpScaledConvexShape *scaledShape, hknpShapeQueryInfo &shapeInfo) {
     shapeInfo.m_shapeConvexRadius = scaledShape->m_convexRadius;
     if (!scaledShape->getScale().allEqual<3>(hkVector4f::getConstant<HK_QUADREAL_1>(), hkSimdFloat32::getConstant<HK_QUADREAL_EPS>())) {
         shapeInfo.m_shapeIsScaled = true;
@@ -323,180 +322,231 @@ struct hknpClosestPointFuncs {
     static void convexVsConvex(hknpCollisionQueryContext *queryContext, const hknpClosestPointsQuery &query,
                                const hknpShapeQueryInfo &queryShapeInfo, const hknpShape *targetShape,
                                const hknpQueryFilterData &targetShapeFilterData, const hknpShapeQueryInfo &targetShapeInfo,
-                               const hkTransformf &queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector) {
-        const hknpConvexShape *queryConvex = query.m_shape->asConvexShape();
-        const hknpConvexShape *targetConvex = targetShape->asConvexShape();
-        hknpConvexShapeUtil::getClosestPointsWithScale(queryConvex->getVertices().begin(), queryConvex->getVertices().getSize(),
-                                                       query.m_filterData, queryShapeInfo, targetConvex->getVertices().begin(),
-                                                       targetConvex->getVertices().getSize(), targetShapeFilterData, targetShapeInfo,
-                                                       queryToTarget, collector);
-    }
-
+                               const hkTransformf &queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector);
     static void convexVsCompressedMesh(hknpCollisionQueryContext *queryContext, const hknpClosestPointsQuery &query,
                                  const hknpShapeQueryInfo &queryShapeInfo, const hknpShape *targetShape,
                                  const hknpQueryFilterData &targetShapeFilterData, const hknpShapeQueryInfo &targetShapeInfo,
-                                 const hkTransformf &queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector) {
-        hknpCompressedMeshShapeUtil::getClosestPointsToConvex(queryContext, query, queryShapeInfo,
-                                                              static_cast<const hknpCompressedMeshShape *>(targetShape),
-                                                              targetShapeFilterData, targetShapeInfo, queryToTarget,
-                                                              queryAndTargetSwapped, collector);
-    }
-
+                                 const hkTransformf &queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector);
     static void convexVsExternMesh(hknpCollisionQueryContext *queryContext, const hknpClosestPointsQuery &query,
                              const hknpShapeQueryInfo &queryShapeInfo, const hknpShape *targetShape,
                              const hknpQueryFilterData &targetShapeFilterData, const hknpShapeQueryInfo &targetShapeInfo,
-                             const hkTransformf &queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector) {
-        hknpExternMeshShapeUtil::getClosestPointsToConvex(queryContext, query, queryShapeInfo,
-                                                          static_cast<const hknpExternMeshShape *>(targetShape),
-                                                          targetShapeFilterData, targetShapeInfo, queryToTarget,
-                                                          queryAndTargetSwapped, collector);
-    }
-
+                             const hkTransformf &queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector);
     static void convexVsHeightField(hknpCollisionQueryContext *queryContext, const hknpClosestPointsQuery &query,
                               const hknpShapeQueryInfo &queryShapeInfo, const hknpShape *targetShape,
                               const hknpQueryFilterData &targetShapeFilterData, const hknpShapeQueryInfo &targetShapeInfo,
-                              const hkTransformf &queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector) {
-        hknpHeightFieldShape::getClosestPointsImpl(queryContext, query, queryShapeInfo,
-                                                   static_cast<const hknpHeightFieldShape *>(targetShape),
-                                                   targetShapeFilterData, targetShapeInfo, queryToTarget,
-                                                   queryAndTargetSwapped, collector);
-    }
-
+                              const hkTransformf &queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector);
     static void convexVsStaticCompound(hknpCollisionQueryContext *queryContext, const hknpClosestPointsQuery &query,
                                  const hknpShapeQueryInfo &queryShapeInfo, const hknpShape *targetShape,
                                  const hknpQueryFilterData &targetShapeFilterData, const hknpShapeQueryInfo &targetShapeInfo,
-                                 const hkTransformf &queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector) {
-        hknpStaticCompoundShape::getClosestPointsImpl(queryContext, query, queryShapeInfo,
-                                                      static_cast<const hknpStaticCompoundShape *>(targetShape),
-                                                      targetShapeFilterData, targetShapeInfo, queryToTarget,
-                                                      queryAndTargetSwapped, collector);
-    }
-
+                                 const hkTransformf &queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector);
     static void convexVsDynamicCompound(hknpCollisionQueryContext *queryContext, const hknpClosestPointsQuery &query,
                                   const hknpShapeQueryInfo &queryShapeInfo, const hknpShape *targetShape,
                                   const hknpQueryFilterData &targetShapeFilterData, const hknpShapeQueryInfo &targetShapeInfo,
-                                  const hkTransformf &queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector) {
-        hknpDynamicCompoundShape::getClosestPointsImpl(queryContext, query, queryShapeInfo,
-                                                       static_cast<const hknpDynamicCompoundShape *>(targetShape),
-                                                       targetShapeFilterData, targetShapeInfo, queryToTarget,
-                                                       queryAndTargetSwapped, collector);
-    }
-
+                                  const hkTransformf &queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector);
     static void compressedMeshVsCompressedMesh(hknpCollisionQueryContext *queryContext, const hknpClosestPointsQuery &query,
                                          const hknpShapeQueryInfo &queryShapeInfo, const hknpShape *targetShape,
                                          const hknpQueryFilterData &targetShapeFilterData, const hknpShapeQueryInfo &targetShapeInfo,
                                          const hkTransformf &queryToTarget, bool queryAndTargetSwapped,
-                                         hknpCollisionQueryCollector *collector) {
-        hknpCompressedMeshShapeUtil::getClosestPointsToCompressedMesh(queryContext, query, queryShapeInfo,
-                                                                      static_cast<const hknpCompressedMeshShape *>(targetShape),
-                                                                          targetShapeFilterData, targetShapeInfo, queryToTarget,
-                                                                          queryAndTargetSwapped, collector);
-    }
-
+                                         hknpCollisionQueryCollector *collector);
     static void heightFieldVsCompressedMesh(hknpCollisionQueryContext *queryContext, const hknpClosestPointsQuery &query,
                                       const hknpShapeQueryInfo &queryShapeInfo, const hknpShape *targetShape,
                                       const hknpQueryFilterData &targetShapeFilterData, const hknpShapeQueryInfo &targetShapeInfo,
                                       const hkTransformf &queryToTarget, bool queryAndTargetSwapped,
-                                      hknpCollisionQueryCollector *collector) {
-        hknpCompressedMeshShapeUtil::getClosestPointsToHeightfield(queryContext, query, queryShapeInfo,
-                                                                   static_cast<const hknpCompressedMeshShape *>(targetShape),
-                                                                   targetShapeFilterData, targetShapeInfo, queryToTarget,
-                                                                   queryAndTargetSwapped, collector);
-    }
-
+                                      hknpCollisionQueryCollector *collector);
     static void heightFieldVsHeightfield(hknpCollisionQueryContext *queryContext, const hknpClosestPointsQuery &query,
                                    const hknpShapeQueryInfo &queryShapeInfo, const hknpShape *targetShape,
                                    const hknpQueryFilterData &targetShapeFilterData, const hknpShapeQueryInfo &targetShapeInfo,
-                                   const hkTransformf &queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector) {
-        hknpHeightFieldShape::getClosestPointsToHeightfieldImpl(queryContext, query, queryShapeInfo,
-                                                                static_cast<const hknpHeightFieldShape *>(targetShape),
-                                                                targetShapeFilterData, targetShapeInfo, queryToTarget,
-                                                                queryAndTargetSwapped, collector);
-    }
-
+                                   const hkTransformf &queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector);
     static void externMeshVsShape(hknpCollisionQueryContext *queryContext, const hknpClosestPointsQuery &query,
                                   const hknpShapeQueryInfo &queryShapeInfo, const hknpShape *targetShape,
                                   const hknpQueryFilterData &targetShapeFilterData, const hknpShapeQueryInfo &targetShapeInfo,
-                                  const hkTransformf &queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector) {
-        const hknpExternMeshShape *queryMesh = static_cast<const hknpExternMeshShape *>(query.m_shape.val());
-        const hknpExternMeshShapeGeometry *geometry = queryMesh->getGeometry();
-        for (int i = 0; i < geometry->getNumTriangles(); i++) {
-            hkVector4f vertices[3];
-            geometry->getTriangleVertices(i, vertices);
-            hknpTriangleShape *triangle = queryContext->m_queryTriangle;
-            triangle->setVertices(vertices[0], vertices[1], vertices[2]);
-            triangle->m_convexRadius = targetShape->m_convexRadius;
-
-            hknpShapeQueryInfo triangleInfo(&queryShapeInfo);
-            triangleInfo.m_shapeKeyPath.appendSubKey(i, queryMesh->getNumShapeKeyBits());
-            hknpClosestPointsQuery triangleQuery = query;
-            triangleQuery.m_shape = triangle;
-            if (queryContext->m_shapeTagCodec) {
-                const unsigned short shapeTag = geometry->getTriangleShapeTag(i);
-                queryContext->m_shapeTagCodec->decode(shapeTag, hknpCollisionQueryType::GET_CLOSEST_POINTS, queryShapeInfo.m_body,
-                                                      queryShapeInfo.m_rootShape, queryMesh, triangleInfo.m_shapeKeyPath.getKey(), triangle,
-                                                      &triangleQuery.m_filterData);
-            }
-
-            queryContext->m_dispatcher->getClosestPoints(queryContext, triangleQuery, triangleInfo, targetShape, targetShapeFilterData,
-                                                         targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
-        }
-    }
-
+                                  const hkTransformf &queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector);
     static void compoundVsShape(hknpCollisionQueryContext *queryContext, const hknpClosestPointsQuery &query,
                                 const hknpShapeQueryInfo &queryShapeInfo, const hknpShape *targetShape,
                                 const hknpQueryFilterData &targetShapeFilterData, const hknpShapeQueryInfo &targetShapeInfo,
-                                const hkTransformf &queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector) {
-        const hknpCompoundShape *compound = static_cast<const hknpCompoundShape *>(query.m_shape.val());
-        typedef hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant> InstanceId;
-        typedef hkFreeListArray<hknpShapeInstance, InstanceId, 8, hknpShapeInstance>::Iterator InstanceIterator;
-        for (InstanceIterator it = compound->getShapeInstanceIterator(); it.isValid(); it.next()) {
-            const hknpShapeInstance &instance = compound->getInstance(it.getIndex());
-            hkTransformf instanceToTarget;
-            instanceToTarget.setMul(queryToTarget, instance.getTransform());
-            hkTransformf instanceToWorld;
-            hkTransformfUtil::_mulTransformTransform(*queryShapeInfo.m_shapeToWorld, instance.getTransform(), &instanceToWorld);
-            const hknpShape *instanceShape = instance.getShape();
-
-            hknpShapeQueryInfo instanceInfo(&queryShapeInfo);
-            instanceInfo.m_shapeKeyPath.appendSubKey(it.getIndex().value(), compound->getNumShapeKeyBits());
-            instanceInfo.m_shapeToWorld = &instanceToWorld;
-            instanceInfo.m_shapeConvexRadius = instanceShape->m_convexRadius;
-            const hkVector4f scale = instance.getScale();
-            if (!scale.allEqual<3>(hkVector4f::getConstant<HK_QUADREAL_1>(), hkSimdFloat32::getConstant<HK_QUADREAL_EPS>())) {
-                instanceInfo.m_shapeIsScaled = true;
-                instanceInfo.m_shapeScaleMode = instance.getScaleMode();
-                instanceInfo.m_shapeScale = scale;
-                instanceInfo.m_shapeScaleOffset.setZero();
-            }
-
-            hknpClosestPointsQuery instanceQuery = query;
-            instanceQuery.m_shape = instanceShape;
-            if (queryContext->m_shapeTagCodec) {
-                queryContext->m_shapeTagCodec->decode(instance.getShapeTag(), hknpCollisionQueryType::GET_CLOSEST_POINTS, queryShapeInfo.m_body,
-                                                      queryShapeInfo.m_rootShape, compound, instanceInfo.m_shapeKeyPath.getKey(), instanceShape,
-                                                      &instanceQuery.m_filterData);
-            }
-
-            queryContext->m_dispatcher->getClosestPoints(queryContext, instanceQuery, instanceInfo, targetShape, targetShapeFilterData,
-                                                         targetShapeInfo, instanceToTarget, queryAndTargetSwapped, collector);
-        }
-    }
-
+                                const hkTransformf &queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector);
     static void compoundVsCompound(hknpCollisionQueryContext *queryContext, const hknpClosestPointsQuery &query,
                              const hknpShapeQueryInfo &queryShapeInfo, const hknpShape *targetShape,
                              const hknpQueryFilterData &targetShapeFilterData, const hknpShapeQueryInfo &targetShapeInfo,
-                             const hkTransformf &queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector) {
-        // The one with more children is opened first.
-        if (query.m_shape->getNumShapeKeyBits() > targetShape->getNumShapeKeyBits()) {
-            getClosestPointsFlipped<&compoundVsShape>(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData,
-                                                      targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
-        } else {
-            compoundVsShape(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo,
-                            queryToTarget, queryAndTargetSwapped, collector);
-        }
-    }
+                             const hkTransformf &queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector);
 };
+
+void hknpClosestPointFuncs::convexVsConvex(hknpCollisionQueryContext *queryContext, const hknpClosestPointsQuery &query,
+                                           const hknpShapeQueryInfo &queryShapeInfo, const hknpShape *targetShape,
+                                           const hknpQueryFilterData &targetShapeFilterData, const hknpShapeQueryInfo &targetShapeInfo,
+                                           const hkTransformf &queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector) {
+    const hknpConvexShape *queryConvex = query.m_shape->asConvexShape();
+    const hknpConvexShape *targetConvex = targetShape->asConvexShape();
+    hknpConvexShapeUtil::getClosestPointsWithScale(queryConvex->getVertices().begin(), queryConvex->getVertices().getSize(),
+                                                   query.m_filterData, queryShapeInfo, targetConvex->getVertices().begin(),
+                                                   targetConvex->getVertices().getSize(), targetShapeFilterData, targetShapeInfo,
+                                                   queryToTarget, collector);
+}
+
+void hknpClosestPointFuncs::convexVsCompressedMesh(hknpCollisionQueryContext *queryContext, const hknpClosestPointsQuery &query,
+                                                   const hknpShapeQueryInfo &queryShapeInfo, const hknpShape *targetShape,
+                                                   const hknpQueryFilterData &targetShapeFilterData, const hknpShapeQueryInfo &targetShapeInfo,
+                                                   const hkTransformf &queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector) {
+    hknpCompressedMeshShapeUtil::getClosestPointsToConvex(queryContext, query, queryShapeInfo,
+                                                          static_cast<const hknpCompressedMeshShape *>(targetShape),
+                                                          targetShapeFilterData, targetShapeInfo, queryToTarget,
+                                                          queryAndTargetSwapped, collector);
+}
+
+void hknpClosestPointFuncs::convexVsExternMesh(hknpCollisionQueryContext *queryContext, const hknpClosestPointsQuery &query,
+                                               const hknpShapeQueryInfo &queryShapeInfo, const hknpShape *targetShape,
+                                               const hknpQueryFilterData &targetShapeFilterData, const hknpShapeQueryInfo &targetShapeInfo,
+                                               const hkTransformf &queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector) {
+    hknpExternMeshShapeUtil::getClosestPointsToConvex(queryContext, query, queryShapeInfo,
+                                                      static_cast<const hknpExternMeshShape *>(targetShape),
+                                                      targetShapeFilterData, targetShapeInfo, queryToTarget,
+                                                      queryAndTargetSwapped, collector);
+}
+
+void hknpClosestPointFuncs::convexVsHeightField(hknpCollisionQueryContext *queryContext, const hknpClosestPointsQuery &query,
+                                                const hknpShapeQueryInfo &queryShapeInfo, const hknpShape *targetShape,
+                                                const hknpQueryFilterData &targetShapeFilterData, const hknpShapeQueryInfo &targetShapeInfo,
+                                                const hkTransformf &queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector) {
+    hknpHeightFieldShape::getClosestPointsImpl(queryContext, query, queryShapeInfo,
+                                               static_cast<const hknpHeightFieldShape *>(targetShape),
+                                               targetShapeFilterData, targetShapeInfo, queryToTarget,
+                                               queryAndTargetSwapped, collector);
+}
+
+void hknpClosestPointFuncs::convexVsStaticCompound(hknpCollisionQueryContext *queryContext, const hknpClosestPointsQuery &query,
+                                                   const hknpShapeQueryInfo &queryShapeInfo, const hknpShape *targetShape,
+                                                   const hknpQueryFilterData &targetShapeFilterData, const hknpShapeQueryInfo &targetShapeInfo,
+                                                   const hkTransformf &queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector) {
+    hknpStaticCompoundShape::getClosestPointsImpl(queryContext, query, queryShapeInfo,
+                                                  static_cast<const hknpStaticCompoundShape *>(targetShape),
+                                                  targetShapeFilterData, targetShapeInfo, queryToTarget,
+                                                  queryAndTargetSwapped, collector);
+}
+
+void hknpClosestPointFuncs::convexVsDynamicCompound(hknpCollisionQueryContext *queryContext, const hknpClosestPointsQuery &query,
+                                                    const hknpShapeQueryInfo &queryShapeInfo, const hknpShape *targetShape,
+                                                    const hknpQueryFilterData &targetShapeFilterData, const hknpShapeQueryInfo &targetShapeInfo,
+                                                    const hkTransformf &queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector) {
+    hknpDynamicCompoundShape::getClosestPointsImpl(queryContext, query, queryShapeInfo,
+                                                   static_cast<const hknpDynamicCompoundShape *>(targetShape),
+                                                   targetShapeFilterData, targetShapeInfo, queryToTarget,
+                                                   queryAndTargetSwapped, collector);
+}
+
+void hknpClosestPointFuncs::compressedMeshVsCompressedMesh(hknpCollisionQueryContext *queryContext, const hknpClosestPointsQuery &query,
+                                                           const hknpShapeQueryInfo &queryShapeInfo, const hknpShape *targetShape,
+                                                           const hknpQueryFilterData &targetShapeFilterData, const hknpShapeQueryInfo &targetShapeInfo,
+                                                           const hkTransformf &queryToTarget, bool queryAndTargetSwapped,
+                                                           hknpCollisionQueryCollector *collector) {
+    hknpCompressedMeshShapeUtil::getClosestPointsToCompressedMesh(queryContext, query, queryShapeInfo,
+                                                                  static_cast<const hknpCompressedMeshShape *>(targetShape),
+                                                                      targetShapeFilterData, targetShapeInfo, queryToTarget,
+                                                                      queryAndTargetSwapped, collector);
+}
+
+void hknpClosestPointFuncs::heightFieldVsCompressedMesh(hknpCollisionQueryContext *queryContext, const hknpClosestPointsQuery &query,
+                                                        const hknpShapeQueryInfo &queryShapeInfo, const hknpShape *targetShape,
+                                                        const hknpQueryFilterData &targetShapeFilterData, const hknpShapeQueryInfo &targetShapeInfo,
+                                                        const hkTransformf &queryToTarget, bool queryAndTargetSwapped,
+                                                        hknpCollisionQueryCollector *collector) {
+    hknpCompressedMeshShapeUtil::getClosestPointsToHeightfield(queryContext, query, queryShapeInfo,
+                                                               static_cast<const hknpCompressedMeshShape *>(targetShape),
+                                                               targetShapeFilterData, targetShapeInfo, queryToTarget,
+                                                               queryAndTargetSwapped, collector);
+}
+
+void hknpClosestPointFuncs::heightFieldVsHeightfield(hknpCollisionQueryContext *queryContext, const hknpClosestPointsQuery &query,
+                                                     const hknpShapeQueryInfo &queryShapeInfo, const hknpShape *targetShape,
+                                                     const hknpQueryFilterData &targetShapeFilterData, const hknpShapeQueryInfo &targetShapeInfo,
+                                                     const hkTransformf &queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector) {
+    hknpHeightFieldShape::getClosestPointsToHeightfieldImpl(queryContext, query, queryShapeInfo,
+                                                            static_cast<const hknpHeightFieldShape *>(targetShape),
+                                                            targetShapeFilterData, targetShapeInfo, queryToTarget,
+                                                            queryAndTargetSwapped, collector);
+}
+
+void hknpClosestPointFuncs::externMeshVsShape(hknpCollisionQueryContext *queryContext, const hknpClosestPointsQuery &query,
+                                              const hknpShapeQueryInfo &queryShapeInfo, const hknpShape *targetShape,
+                                              const hknpQueryFilterData &targetShapeFilterData, const hknpShapeQueryInfo &targetShapeInfo,
+                                              const hkTransformf &queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector) {
+    const hknpExternMeshShape *queryMesh = static_cast<const hknpExternMeshShape *>(query.m_shape.val());
+    const hknpExternMeshShapeGeometry *geometry = queryMesh->getGeometry();
+    for (int i = 0; i < geometry->getNumTriangles(); i++) {
+        hkVector4f vertices[3];
+        geometry->getTriangleVertices(i, vertices);
+        hknpTriangleShape *triangle = queryContext->m_queryTriangle;
+        triangle->setVertices(vertices[0], vertices[1], vertices[2]);
+        triangle->m_convexRadius = targetShape->m_convexRadius;
+
+        hknpShapeQueryInfo triangleInfo(&queryShapeInfo);
+        triangleInfo.m_shapeKeyPath.appendSubKey(i, queryMesh->getNumShapeKeyBits());
+        hknpClosestPointsQuery triangleQuery = query;
+        triangleQuery.m_shape = triangle;
+        if (queryContext->m_shapeTagCodec) {
+            const unsigned short shapeTag = geometry->getTriangleShapeTag(i);
+            queryContext->m_shapeTagCodec->decode(shapeTag, hknpCollisionQueryType::GET_CLOSEST_POINTS, queryShapeInfo.m_body,
+                                                  queryShapeInfo.m_rootShape, queryMesh, triangleInfo.m_shapeKeyPath.getKey(), triangle,
+                                                  &triangleQuery.m_filterData);
+        }
+
+        queryContext->m_dispatcher->getClosestPoints(queryContext, triangleQuery, triangleInfo, targetShape, targetShapeFilterData,
+                                                     targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
+    }
+}
+
+void hknpClosestPointFuncs::compoundVsShape(hknpCollisionQueryContext *queryContext, const hknpClosestPointsQuery &query,
+                                            const hknpShapeQueryInfo &queryShapeInfo, const hknpShape *targetShape,
+                                            const hknpQueryFilterData &targetShapeFilterData, const hknpShapeQueryInfo &targetShapeInfo,
+                                            const hkTransformf &queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector) {
+    const hknpCompoundShape *compound = static_cast<const hknpCompoundShape *>(query.m_shape.val());
+    typedef hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant> InstanceId;
+    typedef hkFreeListArray<hknpShapeInstance, InstanceId, 8, hknpShapeInstance>::Iterator InstanceIterator;
+    for (InstanceIterator it = compound->getShapeInstanceIterator(); it.isValid(); it.next()) {
+        const hknpShapeInstance &instance = compound->getInstance(it.getIndex());
+        hkTransformf instanceToTarget;
+        instanceToTarget.setMul(queryToTarget, instance.getTransform());
+        hkTransformf instanceToWorld;
+        hkTransformfUtil::_mulTransformTransform(*queryShapeInfo.m_shapeToWorld, instance.getTransform(), &instanceToWorld);
+        const hknpShape *instanceShape = instance.getShape();
+
+        hknpShapeQueryInfo instanceInfo(&queryShapeInfo);
+        instanceInfo.m_shapeKeyPath.appendSubKey(it.getIndex().value(), compound->getNumShapeKeyBits());
+        instanceInfo.m_shapeToWorld = &instanceToWorld;
+        instanceInfo.m_shapeConvexRadius = instanceShape->m_convexRadius;
+        const hkVector4f scale = instance.getScale();
+        if (!scale.allEqual<3>(hkVector4f::getConstant<HK_QUADREAL_1>(), hkSimdFloat32::getConstant<HK_QUADREAL_EPS>())) {
+            instanceInfo.m_shapeIsScaled = true;
+            instanceInfo.m_shapeScaleMode = instance.getScaleMode();
+            instanceInfo.m_shapeScale = scale;
+            instanceInfo.m_shapeScaleOffset.setZero();
+        }
+
+        hknpClosestPointsQuery instanceQuery = query;
+        instanceQuery.m_shape = instanceShape;
+        if (queryContext->m_shapeTagCodec) {
+            queryContext->m_shapeTagCodec->decode(instance.getShapeTag(), hknpCollisionQueryType::GET_CLOSEST_POINTS, queryShapeInfo.m_body,
+                                                  queryShapeInfo.m_rootShape, compound, instanceInfo.m_shapeKeyPath.getKey(), instanceShape,
+                                                  &instanceQuery.m_filterData);
+        }
+
+        queryContext->m_dispatcher->getClosestPoints(queryContext, instanceQuery, instanceInfo, targetShape, targetShapeFilterData,
+                                                     targetShapeInfo, instanceToTarget, queryAndTargetSwapped, collector);
+    }
+}
+
+void hknpClosestPointFuncs::compoundVsCompound(hknpCollisionQueryContext *queryContext, const hknpClosestPointsQuery &query,
+                                               const hknpShapeQueryInfo &queryShapeInfo, const hknpShape *targetShape,
+                                               const hknpQueryFilterData &targetShapeFilterData, const hknpShapeQueryInfo &targetShapeInfo,
+                                               const hkTransformf &queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector) {
+    // The one with more children is opened first.
+    if (query.m_shape->getNumShapeKeyBits() > targetShape->getNumShapeKeyBits()) {
+        getClosestPointsFlipped<&compoundVsShape>(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData,
+                                                  targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
+    } else {
+        compoundVsShape(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo,
+                        queryToTarget, queryAndTargetSwapped, collector);
+    }
+}
 
 struct hknpCastShapeFuncs {
     template <hknpCollisionQueryDispatcherBase::ShapeCastFunc FUNC>
@@ -549,116 +599,75 @@ struct hknpCastShapeFuncs {
                                 const hknpShapeQueryInfo &queryShapeInfo, const hknpShape *targetShape,
                                 const hknpQueryFilterData &targetShapeFilterData, const hknpShapeQueryInfo &targetShapeInfo,
                                 const hkTransformf &queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector,
-                                hknpCollisionQueryCollector *startPointCollector) {
-        const hknpConvexShape *queryConvex = static_cast<const hknpConvexShape *>(query.m_shape.val());
-        const hknpConvexShape *targetConvex = static_cast<const hknpConvexShape *>(targetShape);
+                                hknpCollisionQueryCollector *startPointCollector);
+};
 
-        hkTransformf queryToTargetAtFraction = queryToTarget;
-        bool isHit = false;
-        hkSimdFloat32 fraction;
-        fraction.setZero();
-        hkSimdFloat32 distance = hkSimdFloat32::getConstant<HK_QUADREAL_MAX>();
-        const hkSimdFloat32 accuracy = hkSimdFloat32::fromFloat(query.m_accuracy);
-        const hkSimdFloat32 startTolerance = hkSimdFloat32::fromFloat(query.m_startTolerance);
-        hkVector4f normal;
-        normal.setZero();
-        hkVector4f pointOnTarget;
-        pointOnTarget.setZero();
+void hknpCastShapeFuncs::castShapeConvex(hknpCollisionQueryContext *queryContext, const hknpShapeCastQuery &query,
+                                         const hknpShapeQueryInfo &queryShapeInfo, const hknpShape *targetShape,
+                                         const hknpQueryFilterData &targetShapeFilterData, const hknpShapeQueryInfo &targetShapeInfo,
+                                         const hkTransformf &queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector,
+                                         hknpCollisionQueryCollector *startPointCollector) {
+    const hknpConvexShape *queryConvex = static_cast<const hknpConvexShape *>(query.m_shape.val());
+    const hknpConvexShape *targetConvex = static_cast<const hknpConvexShape *>(targetShape);
 
-        const int numQueryVertices = queryConvex->getVertices().getSize();
-        const int numTargetVertices = targetConvex->getVertices().getSize();
-        const hkcdVertex *queryVertices = queryConvex->getVertices().begin();
-        const hkcdVertex *targetVertices = targetConvex->getVertices().begin();
-        float queryRadius = queryConvex->m_convexRadius;
-        float targetRadius = targetConvex->m_convexRadius;
+    hkTransformf queryToTargetAtFraction = queryToTarget;
+    bool isHit = false;
+    hkSimdFloat32 fraction;
+    fraction.setZero();
+    hkSimdFloat32 distance = hkSimdFloat32::getConstant<HK_QUADREAL_MAX>();
+    const hkSimdFloat32 accuracy = hkSimdFloat32::fromFloat(query.m_accuracy);
+    const hkSimdFloat32 startTolerance = hkSimdFloat32::fromFloat(query.m_startTolerance);
+    hkVector4f normal;
+    normal.setZero();
+    hkVector4f pointOnTarget;
+    pointOnTarget.setZero();
 
-        if (queryShapeInfo.m_shapeIsScaled) {
-            hkcdVertex *scaledVertices = hkAllocateStack<hkcdVertex>(numQueryVertices);
-            for (int i = 0; i < numQueryVertices; i++) {
-                const hkcdVertex &vertex = queryVertices[i];
-                hkVector4f scaled;
-                scaled.setMul(vertex, queryShapeInfo.m_shapeScale);
-                scaled.add(queryShapeInfo.m_shapeScaleOffset);
-                scaledVertices[i].setXYZ_W(scaled, vertex);
-            }
-            queryVertices = scaledVertices;
-            queryRadius = queryShapeInfo.m_shapeConvexRadius;
+    const int numQueryVertices = queryConvex->getVertices().getSize();
+    const int numTargetVertices = targetConvex->getVertices().getSize();
+    const hkcdVertex *queryVertices = queryConvex->getVertices().begin();
+    const hkcdVertex *targetVertices = targetConvex->getVertices().begin();
+    float queryRadius = queryConvex->m_convexRadius;
+    float targetRadius = targetConvex->m_convexRadius;
+
+    if (queryShapeInfo.m_shapeIsScaled) {
+        hkcdVertex *scaledVertices = hkAllocateStack<hkcdVertex>(numQueryVertices);
+        for (int i = 0; i < numQueryVertices; i++) {
+            const hkcdVertex &vertex = queryVertices[i];
+            hkVector4f scaled;
+            scaled.setMul(vertex, queryShapeInfo.m_shapeScale);
+            scaled.add(queryShapeInfo.m_shapeScaleOffset);
+            scaledVertices[i].setXYZ_W(scaled, vertex);
+        }
+        queryVertices = scaledVertices;
+        queryRadius = queryShapeInfo.m_shapeConvexRadius;
+    }
+
+    if (targetShapeInfo.m_shapeIsScaled) {
+        hkcdVertex *scaledVertices = hkAllocateStack<hkcdVertex>(numTargetVertices);
+        for (int i = 0; i < numTargetVertices; i++) {
+            const hkcdVertex &vertex = targetVertices[i];
+            hkVector4f scaled;
+            scaled.setMul(vertex, targetShapeInfo.m_shapeScale);
+            scaled.add(targetShapeInfo.m_shapeScaleOffset);
+            scaledVertices[i].setXYZ_W(scaled, vertex);
+        }
+        targetVertices = scaledVertices;
+        targetRadius = targetShapeInfo.m_shapeConvexRadius;
+    }
+
+    for (int i = 0; i < 256; i++) {
+        if (!hknpConvexShapeUtil::getClosestPoints(queryVertices, numQueryVertices, queryRadius, targetVertices, numTargetVertices,
+                                                   targetRadius, queryToTargetAtFraction, &distance, &normal, &pointOnTarget)) {
+            break;
         }
 
-        if (targetShapeInfo.m_shapeIsScaled) {
-            hkcdVertex *scaledVertices = hkAllocateStack<hkcdVertex>(numTargetVertices);
-            for (int i = 0; i < numTargetVertices; i++) {
-                const hkcdVertex &vertex = targetVertices[i];
-                hkVector4f scaled;
-                scaled.setMul(vertex, targetShapeInfo.m_shapeScale);
-                scaled.add(targetShapeInfo.m_shapeScaleOffset);
-                scaledVertices[i].setXYZ_W(scaled, vertex);
-            }
-            targetVertices = scaledVertices;
-            targetRadius = targetShapeInfo.m_shapeConvexRadius;
-        }
-
-        for (int i = 0; i < 256; i++) {
-            if (!hknpConvexShapeUtil::getClosestPoints(queryVertices, numQueryVertices, queryRadius, targetVertices, numTargetVertices,
-                                                       targetRadius, queryToTargetAtFraction, &distance, &normal, &pointOnTarget)) {
-                break;
-            }
-
-            const hkSimdFloat32 distanceToHit = distance + hkSimdFloat32::fromFloat(query.m_hitTolerance);
-            if (i == 0 && startPointCollector && distance <= startTolerance) {
-                hknpCollisionResult result;
-                result.m_queryType = hknpCollisionQueryType::GET_CLOSEST_POINTS;
-                result.m_position._setTransformedPos(*targetShapeInfo.m_shapeToWorld, pointOnTarget);
-                result.m_normal._setRotatedDir(targetShapeInfo.m_shapeToWorld->getRotation(), normal);
-                result.m_fraction = distance.getReal();
-
-                result.m_queryBodyInfo.m_bodyId = queryShapeInfo.m_body ? queryShapeInfo.m_body->m_id : hknpBodyId(hknpBodyId::INVALID);
-                result.m_queryBodyInfo.m_shapeKey = queryShapeInfo.m_shapeKeyPath.getKey();
-                result.m_queryBodyInfo.m_shapeMaterialId = query.m_filterData.m_materialId;
-                result.m_queryBodyInfo.m_shapeCollisionFilterInfo = query.m_filterData.m_collisionFilterInfo;
-                result.m_queryBodyInfo.m_shapeUserData = query.m_filterData.m_userData;
-
-                result.m_hitBodyInfo.m_bodyId = targetShapeInfo.m_body ? targetShapeInfo.m_body->m_id : hknpBodyId(hknpBodyId::INVALID);
-                result.m_hitBodyInfo.m_shapeKey = targetShapeInfo.m_shapeKeyPath.getKey();
-                result.m_hitBodyInfo.m_shapeMaterialId = targetShapeFilterData.m_materialId;
-                result.m_hitBodyInfo.m_shapeCollisionFilterInfo = targetShapeFilterData.m_collisionFilterInfo;
-                result.m_hitBodyInfo.m_shapeUserData = targetShapeFilterData.m_userData;
-                startPointCollector->addHit(result);
-            }
-
-            if (distanceToHit <= accuracy) {
-                isHit = true;
-                break;
-            }
-
-            const hkSimdFloat32 approach = query.m_ray.m_direction.dot<3>(normal);
-            if (approach.isGreaterEqualZero()) {
-                break;
-            }
-
-            hkSimdFloat32 step;
-            step.setDiv<HK_ACC_23_BIT, HK_DIV_IGNORE>(distanceToHit, approach);
-            const hkSimdFloat32 newFraction = fraction - step;
-            if (newFraction > collector->getEarlyOutThreshold()) {
-                break;
-            }
-            fraction = newFraction;
-            queryToTargetAtFraction.getTranslation().setAddMul(queryToTarget.getTranslation(), query.m_ray.m_direction, fraction);
-        }
-
-        if (targetShapeInfo.m_shapeIsScaled) {
-            hkDeallocateStack(const_cast<hkcdVertex *>(targetVertices), numTargetVertices);
-        }
-        if (queryShapeInfo.m_shapeIsScaled) {
-            hkDeallocateStack(const_cast<hkcdVertex *>(queryVertices), numQueryVertices);
-        }
-
-        if (isHit) {
+        const hkSimdFloat32 distanceToHit = distance + hkSimdFloat32::fromFloat(query.m_hitTolerance);
+        if (i == 0 && startPointCollector && distance <= startTolerance) {
             hknpCollisionResult result;
-            result.m_queryType = hknpCollisionQueryType::SHAPE_CAST;
+            result.m_queryType = hknpCollisionQueryType::GET_CLOSEST_POINTS;
             result.m_position._setTransformedPos(*targetShapeInfo.m_shapeToWorld, pointOnTarget);
             result.m_normal._setRotatedDir(targetShapeInfo.m_shapeToWorld->getRotation(), normal);
-            result.m_fraction = fraction.getReal();
+            result.m_fraction = distance.getReal();
 
             result.m_queryBodyInfo.m_bodyId = queryShapeInfo.m_body ? queryShapeInfo.m_body->m_id : hknpBodyId(hknpBodyId::INVALID);
             result.m_queryBodyInfo.m_shapeKey = queryShapeInfo.m_shapeKeyPath.getKey();
@@ -671,10 +680,57 @@ struct hknpCastShapeFuncs {
             result.m_hitBodyInfo.m_shapeMaterialId = targetShapeFilterData.m_materialId;
             result.m_hitBodyInfo.m_shapeCollisionFilterInfo = targetShapeFilterData.m_collisionFilterInfo;
             result.m_hitBodyInfo.m_shapeUserData = targetShapeFilterData.m_userData;
-            collector->addHit(result);
+            startPointCollector->addHit(result);
         }
+
+        if (distanceToHit <= accuracy) {
+            isHit = true;
+            break;
+        }
+
+        const hkSimdFloat32 approach = query.m_ray.m_direction.dot<3>(normal);
+        if (approach.isGreaterEqualZero()) {
+            break;
+        }
+
+        hkSimdFloat32 step;
+        step.setDiv<HK_ACC_23_BIT, HK_DIV_IGNORE>(distanceToHit, approach);
+        const hkSimdFloat32 newFraction = fraction - step;
+        if (newFraction > collector->getEarlyOutThreshold()) {
+            break;
+        }
+        fraction = newFraction;
+        queryToTargetAtFraction.getTranslation().setAddMul(queryToTarget.getTranslation(), query.m_ray.m_direction, fraction);
     }
-};
+
+    if (targetShapeInfo.m_shapeIsScaled) {
+        hkDeallocateStack(const_cast<hkcdVertex *>(targetVertices), numTargetVertices);
+    }
+    if (queryShapeInfo.m_shapeIsScaled) {
+        hkDeallocateStack(const_cast<hkcdVertex *>(queryVertices), numQueryVertices);
+    }
+
+    if (isHit) {
+        hknpCollisionResult result;
+        result.m_queryType = hknpCollisionQueryType::SHAPE_CAST;
+        result.m_position._setTransformedPos(*targetShapeInfo.m_shapeToWorld, pointOnTarget);
+        result.m_normal._setRotatedDir(targetShapeInfo.m_shapeToWorld->getRotation(), normal);
+        result.m_fraction = fraction.getReal();
+
+        result.m_queryBodyInfo.m_bodyId = queryShapeInfo.m_body ? queryShapeInfo.m_body->m_id : hknpBodyId(hknpBodyId::INVALID);
+        result.m_queryBodyInfo.m_shapeKey = queryShapeInfo.m_shapeKeyPath.getKey();
+        result.m_queryBodyInfo.m_shapeMaterialId = query.m_filterData.m_materialId;
+        result.m_queryBodyInfo.m_shapeCollisionFilterInfo = query.m_filterData.m_collisionFilterInfo;
+        result.m_queryBodyInfo.m_shapeUserData = query.m_filterData.m_userData;
+
+        result.m_hitBodyInfo.m_bodyId = targetShapeInfo.m_body ? targetShapeInfo.m_body->m_id : hknpBodyId(hknpBodyId::INVALID);
+        result.m_hitBodyInfo.m_shapeKey = targetShapeInfo.m_shapeKeyPath.getKey();
+        result.m_hitBodyInfo.m_shapeMaterialId = targetShapeFilterData.m_materialId;
+        result.m_hitBodyInfo.m_shapeCollisionFilterInfo = targetShapeFilterData.m_collisionFilterInfo;
+        result.m_hitBodyInfo.m_shapeUserData = targetShapeFilterData.m_userData;
+        collector->addHit(result);
+    }
+}
 
 __forceinline void _initializeUnwrapClosestPointsFunctions(unsigned int shapeMask,
                                                            hknpCollisionQueryDispatcherBase::DispatchTable<hknpCollisionQueryDispatcherBase::ClosestPointsFunc> &table) {
@@ -712,7 +768,7 @@ __forceinline void _initializeUnwrapShapeCastFunctions(unsigned int shapeMask,
     table.setFunction(Base::SCALED_CONVEX, Base::SCALED_CONVEX, unwrapScaledConvexShapeShapeCastFunc<UNWRAP_BOTH>, shapeMask);
 }
 
-void _initializeGetClosestPoints(unsigned int shapeMask,
+__forceinline void _initializeGetClosestPoints(unsigned int shapeMask,
                                  hknpCollisionQueryDispatcherBase::DispatchTable<hknpCollisionQueryDispatcherBase::ClosestPointsFunc> &table) {
     typedef hknpCollisionQueryDispatcherBase Base;
     for (int i = 0; i < Base::NUM_BASE_TYPES; i++) {
@@ -769,7 +825,7 @@ void _initializeGetClosestPoints(unsigned int shapeMask,
     _initializeUnwrapClosestPointsFunctions(shapeMask, table);
 }
 
-void _initializeShapeCast(unsigned int shapeMask,
+__forceinline void _initializeShapeCast(unsigned int shapeMask,
                           hknpCollisionQueryDispatcherBase::DispatchTable<hknpCollisionQueryDispatcherBase::ShapeCastFunc> &table) {
     typedef hknpCollisionQueryDispatcherBase Base;
     for (int i = 0; i < Base::NUM_BASE_TYPES; i++) {
@@ -833,6 +889,36 @@ void _initializeShapeCast(unsigned int shapeMask,
 }
 
 }  // namespace
+
+__forceinline hknpCollisionQueryDispatcherBase::hknpCollisionQueryDispatcherBase() {
+    for (int i = 0; i < hknpShapeType::NUM_SHAPE_TYPES; i++) {
+        const hknpShapeType::Enum shapeType = static_cast<hknpShapeType::Enum>(i);
+        m_baseTypeMap[shapeType] = _getDefaultBaseType(shapeType);
+    }
+}
+
+inline hknpCollisionQueryDispatcherBase::~hknpCollisionQueryDispatcherBase() {}
+
+inline hknpShapeCastQueryDispatcher::hknpShapeCastQueryDispatcher(unsigned int shapeMask) {
+    _initializeShapeCast(shapeMask, m_shapeCastDispatchTable);
+}
+
+inline hknpGetClosestPointsQueryDispatcher::hknpGetClosestPointsQueryDispatcher(unsigned int shapeMask) {
+    _initializeGetClosestPoints(shapeMask, m_closestPointsDispatchTable);
+}
+
+inline hknpCollisionQueryDispatcher::hknpCollisionQueryDispatcher(unsigned int shapeMask) {
+    _initializeGetClosestPoints(shapeMask, m_closestPointsDispatchTable);
+    _initializeShapeCast(shapeMask, m_shapeCastDispatchTable);
+}
+
+inline void hknpCollisionQueryDispatcherBase::setBaseShapeType(hknpShapeType::Enum shapeType, BaseType dispatchType) {
+    m_baseTypeMap[shapeType] = dispatchType;
+}
+
+inline hknpCollisionQueryDispatcherBase::BaseType hknpCollisionQueryDispatcherBase::getBaseShapeType(hknpShapeType::Enum shapeType) const {
+    return m_baseTypeMap[shapeType];
+}
 
 template <class FUNC>
 inline void hknpCollisionQueryDispatcherBase::DispatchTable<FUNC>::setFunction(const BaseType queryType, const BaseType targetType,

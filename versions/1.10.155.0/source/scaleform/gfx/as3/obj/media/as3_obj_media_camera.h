@@ -15,6 +15,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_media {
+
+extern const Scaleform::GFx::AS3::TypeInfo CameraTI;
+extern const Scaleform::GFx::AS3::ClassInfo CameraCI;
+
+}  // namespace fl_media
+
 namespace ClassTraits {
 
 namespace fl_media {
@@ -41,7 +48,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_media::Camera SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_media::Camera ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_media::CameraTI; }
     Camera(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_media::Camera & GetSelf();
 };

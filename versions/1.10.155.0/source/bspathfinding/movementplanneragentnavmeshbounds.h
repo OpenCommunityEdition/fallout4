@@ -78,4 +78,9 @@ private:
     BSTSmallArray<VelocityObstacle::ObstaclePolygon, 4> CurrentObstacles;  // 0x58
     BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> spPath;  // 0x308
     float fNormalizedPathSpeed;  // 0x310
+#ifdef BETAVERSION
+private:
+    void ClearDebugGeometry();
+    void CreateDebugGeometry();
+#endif
 };

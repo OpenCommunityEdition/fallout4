@@ -20,6 +20,7 @@ namespace AS3 {
 namespace fl_geom {
 
 extern const Scaleform::GFx::AS3::TypeInfo PointTI;
+extern const Scaleform::GFx::AS3::ClassInfo PointCI;
 
 }  // namespace fl_geom
 
@@ -133,7 +134,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_geom::Point SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_geom::Point ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_geom::PointTI; }
     Point(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_geom::Point & GetSelf();
 public:

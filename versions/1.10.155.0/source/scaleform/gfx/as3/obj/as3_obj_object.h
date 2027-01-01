@@ -19,6 +19,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl {
+
+extern const Scaleform::GFx::AS3::TypeInfo ObjectTI;
+extern const Scaleform::GFx::AS3::ClassInfo ObjectCI;
+
+}  // namespace fl
+
 namespace Instances {
 
 namespace fl {
@@ -41,7 +48,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl::Object ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl::Object TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl::Object;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl::ObjectTI; }
 private:
     Object(Scaleform::GFx::AS3::VM &);
 protected:
@@ -113,7 +120,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl::Object ClassType;
 private:
     virtual void SetupSlotValues(Scaleform::GFx::AS3::Classes::fl::Object &) const;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl::ObjectTI; }
     Object(Scaleform::GFx::AS3::ClassTraits::Traits &);
 public:
     virtual void InitPrototype(Scaleform::GFx::AS3::Object &) const;

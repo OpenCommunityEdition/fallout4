@@ -19,6 +19,7 @@ namespace AS3 {
 namespace fl_accessibility {
 
 extern const Scaleform::GFx::AS3::TypeInfo AccessibilityPropertiesTI;
+extern const Scaleform::GFx::AS3::ClassInfo AccessibilityPropertiesCI;
 
 }  // namespace fl_accessibility
 

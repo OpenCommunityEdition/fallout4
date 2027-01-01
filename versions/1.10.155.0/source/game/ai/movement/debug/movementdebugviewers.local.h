@@ -1,4 +1,6 @@
 #pragma once
+#include "game/debug/overlay/debugvariableviewer.h"
+#include "game/debug/overlay/debugvariableviewert.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstpoint2.h"
 #include "bscore/bstpointbase.h"

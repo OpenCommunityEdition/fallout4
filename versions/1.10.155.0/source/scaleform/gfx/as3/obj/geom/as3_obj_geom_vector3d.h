@@ -21,6 +21,7 @@ namespace AS3 {
 namespace fl_geom {
 
 extern const Scaleform::GFx::AS3::TypeInfo Vector3DTI;
+extern const Scaleform::GFx::AS3::ClassInfo Vector3DCI;
 
 }  // namespace fl_geom
 
@@ -183,7 +184,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_geom::Vector3D SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_geom::Vector3D ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_geom::Vector3DTI; }
     Vector3D(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_geom::Vector3D & GetSelf();
 public:

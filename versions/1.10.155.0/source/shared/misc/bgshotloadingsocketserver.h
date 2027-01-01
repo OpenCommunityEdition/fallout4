@@ -14,8 +14,8 @@ public:
         NUM_TYPES,
     };
     BGSHotLoadingSocketMessage(unsigned int, BGSHotLoadingSocketMessage::TYPE);
-    unsigned int QMsgSize() const;
-    BGSHotLoadingSocketMessage::TYPE QType() const;
+    unsigned int QMsgSize() const { return MsgSize; }
+    BGSHotLoadingSocketMessage::TYPE QType() const { return eType; }
 protected:
     unsigned int MsgSize;
     BGSHotLoadingSocketMessage::TYPE eType;
@@ -29,7 +29,7 @@ public:
 class BGSHotLoadPluginSocketMessage : public BGSHotLoadingSocketMessage {
 public:
     BGSHotLoadPluginSocketMessage(const char *);
-    const char *QPluginName() const;
+    const char *QPluginName() const { return cPluginA; }
 protected:
     char cPluginA[260];
 };

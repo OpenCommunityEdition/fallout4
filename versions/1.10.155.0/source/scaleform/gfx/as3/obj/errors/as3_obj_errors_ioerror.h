@@ -7,11 +7,20 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { cl
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl { class Error; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl { class Error; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { struct TypeInfo; }}}
+
 namespace Scaleform {
 
 namespace GFx {
 
 namespace AS3 {
+
+namespace fl_errors {
+
+extern const Scaleform::GFx::AS3::TypeInfo IOErrorTI;
+extern const Scaleform::GFx::AS3::ClassInfo IOErrorCI;
+
+}  // namespace fl_errors
 
 namespace ClassTraits {
 

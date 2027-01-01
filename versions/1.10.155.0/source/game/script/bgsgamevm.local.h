@@ -143,15 +143,18 @@ private:
 
 template <class T>
 class ForEachCounter {
-    // TODO ForEachCounter: DEPENDENT ForEachCounter(const ForEachCounter<T> &)
-    // TODO ForEachCounter: DEPENDENT ForEachCounter()
-    // TODO Reset: DEPENDENT Reset()
-    // TODO QCount: DEPENDENT QCount()
+    ForEachCounter(const ForEachCounter<T> &);
 public:
-    BSContainer::ForEachResult operator()(const T &);
+    ForEachCounter() : uiCount(0) {}
+    void Reset() { uiCount = 0; }
+    unsigned int QCount() const { return uiCount; }
+    BSContainer::ForEachResult operator()(const T &) {
+        ++uiCount;
+        return BSContainer::Continue;
+    }
 private:
-    ForEachCounter<T> operator=(const ForEachCounter<T> &);
-    // TODO uiCount: its type differs between instantiations, such as unsigned int
+    ForEachCounter<T> &operator=(const ForEachCounter<T> &);
+    unsigned int uiCount;
 };
 
 class SaveDelayedFunctorsFunctor {

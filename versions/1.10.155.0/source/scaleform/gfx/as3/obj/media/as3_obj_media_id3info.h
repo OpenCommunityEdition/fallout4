@@ -16,6 +16,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_media {
+
+extern const Scaleform::GFx::AS3::TypeInfo ID3InfoTI;
+extern const Scaleform::GFx::AS3::ClassInfo ID3InfoCI;
+
+}  // namespace fl_media
+
 namespace Instances {
 
 namespace fl_media {
@@ -26,7 +33,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_media::ID3Info ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_media::ID3Info TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_media::ID3Info;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_media::ID3InfoTI; }
 protected:
     ID3Info(Scaleform::GFx::AS3::InstanceTraits::Traits &);
 public:

@@ -17,6 +17,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_gfx {
+
+extern const Scaleform::GFx::AS3::TypeInfo TextEventExTI;
+extern const Scaleform::GFx::AS3::ClassInfo TextEventExCI;
+
+}  // namespace fl_gfx
+
 namespace Instances {
 
 namespace fl_gfx {
@@ -27,7 +34,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_gfx::TextEventEx ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_gfx::TextEventEx TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_gfx::TextEventEx;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_gfx::TextEventExTI; }
 protected:
     TextEventEx(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual Scaleform::GFx::AS3::Object * GetEventClass() const;
@@ -92,7 +99,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_gfx::TextEventEx SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_gfx::TextEventEx ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_gfx::TextEventExTI; }
     TextEventEx(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_gfx::TextEventEx & GetSelf();
 public:

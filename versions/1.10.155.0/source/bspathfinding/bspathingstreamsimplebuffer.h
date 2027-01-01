@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bscrc32.h"
 #include "bspathfinding/bspathingstream.h"
 
 class BSFixedString;
@@ -14,7 +15,12 @@ public:
         uiBufferSize(auiBufferSize) {
     }
     virtual unsigned int GetType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int icrc = 0;
+        if (icrc == 0)
+            BSCRC32::GenerateCRC(icrc, "BSPathingStreamSimpleBufferRead", BSCRC32::FORCE_CASE_NONE, 0);
+        return icrc;
+    }
     const char * QPointer() const;
 private:
     virtual bool DoRead(BSFixedString & arRetInt);
@@ -47,7 +53,12 @@ public:
     BSPathingStreamSimpleBufferWrite(char (&aBuffer)[SIZE]) : pBuffer(aBuffer), pPointer(aBuffer), uiBufferSize(SIZE) {}
 
     virtual unsigned int GetType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int icrc = 0;
+        if (icrc == 0)
+            BSCRC32::GenerateCRC(icrc, "BSPathingStreamSimpleBufferWrite", BSCRC32::FORCE_CASE_NONE, 0);
+        return icrc;
+    }
     const char * QPointer() const;
 private:
     virtual bool DoWrite(const BSFixedString & aInt);

@@ -443,6 +443,20 @@ public:
     void (*ResetRenderTargets)();  // 0x8
 private:
     BSGraphics::RendererData Data;  // 0x10
+#ifdef BETAVERSION
+public:
+    void SynchronizeCPUGPUData(BSGraphics::TriShape *apShape);
+    BSGraphics::VertexShader *CompileVertexShaderFromBuffer(const char *apBuffer, unsigned __int64 auiBufferSize);
+    BSGraphics::PixelShader *CompilePixelShaderFromBuffer(const char *apBuffer, unsigned __int64 auiBufferSize);
+    void SetCurrentRenderStatsGroup(unsigned int aRSG);
+    unsigned int QCurrentRenderStatsGroup() const;
+    void ClearRenderStats();
+    void AddRenderStats(unsigned int aTriCount);
+    void SetRenderStatsTextureMemory(unsigned __int64);
+    void SetPresentInterval(unsigned int aInterval);
+    RenderStatsEntry *QRenderStats(RenderStatsGroup aRSG);
+    RenderStatsEntry *GetRenderStatsTotal(RenderStatsEntry *apRenderStatsA);
+#endif
 };
 
 }  // namespace BSGraphics
@@ -451,6 +465,20 @@ private:
 
 #ifdef BETAVERSION
 namespace BSGraphics {
+
+inline RenderStatsEntry *Renderer::QRenderStats(RenderStatsGroup aRSG) { return &pCurContext->RenderStatsA[aRSG]; }
+
+// The last entry is the sum of those of all groups that count.
+inline RenderStatsEntry *Renderer::GetRenderStatsTotal(RenderStatsEntry *apRenderStatsA) {
+    RenderStatsEntry &rentryTotal = apRenderStatsA[RENDER_STATS_GROUP_TOTAL];
+    rentryTotal.uiDrawCount = apRenderStatsA[0].uiDrawCount;
+    rentryTotal.uiTriangleCount = apRenderStatsA[0].uiTriangleCount;
+    for (unsigned int ui = 1; ui < RENDER_STATS_GROUP_TOTAL; ++ui) {
+        rentryTotal.uiDrawCount += apRenderStatsA[ui].uiDrawCount;
+        rentryTotal.uiTriangleCount += apRenderStatsA[ui].uiTriangleCount;
+    }
+    return &rentryTotal;
+}
 
 struct AutoDebugMarker {
     AutoDebugMarker(const char *apName);

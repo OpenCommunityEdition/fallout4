@@ -12,16 +12,18 @@ inline unsigned int hkAabb::overlaps(const hkAabb &other) const {
 
 // Where the boxes do not overlap on an axis, smallestNonHitAabbInOut is cut so that it ends before the other box.
 inline unsigned int hkAabb::overlapsUpdateSmallestNonExtraHitAabb(const hkAabb &other, hkAabb &smallestNonHitAabbInOut) const {
-    const hkVector4fComparison minOk = m_min.lessEqual(other.m_max);
-    const hkVector4fComparison maxOk = other.m_min.lessEqual(m_max);
-    hkVector4fComparison both;
-    both.setAnd(minOk, maxOk);
-    hkVector4f newMin;
+    hkVector4fComparison mincomp;
+    hkVector4fComparison maxcomp;
+    mincomp = m_min.lessEqual(other.m_max);
+    maxcomp = other.m_min.lessEqual(m_max);
     hkVector4f newMax;
-    newMin.setMax(smallestNonHitAabbInOut.m_min, other.m_max);
+    hkVector4f newMin;
     newMax.setMin(smallestNonHitAabbInOut.m_max, other.m_min);
-    smallestNonHitAabbInOut.m_min.setSelect(minOk, smallestNonHitAabbInOut.m_min, newMin);
-    smallestNonHitAabbInOut.m_max.setSelect(maxOk, smallestNonHitAabbInOut.m_max, newMax);
+    newMin.setMax(smallestNonHitAabbInOut.m_min, other.m_max);
+    hkVector4fComparison both;
+    both.setAnd(maxcomp, mincomp);
+    smallestNonHitAabbInOut.m_min.setSelect(mincomp, smallestNonHitAabbInOut.m_min, newMin);
+    smallestNonHitAabbInOut.m_max.setSelect(maxcomp, smallestNonHitAabbInOut.m_max, newMax);
     return both.allAreSet<hkVector4ComparisonMask::MASK_XYZ>();
 }
 

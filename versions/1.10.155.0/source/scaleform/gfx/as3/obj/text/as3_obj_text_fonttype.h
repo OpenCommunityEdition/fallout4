@@ -15,6 +15,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_text {
+
+extern const Scaleform::GFx::AS3::TypeInfo FontTypeTI;
+extern const Scaleform::GFx::AS3::ClassInfo FontTypeCI;
+
+}  // namespace fl_text
+
 namespace ClassTraits {
 
 namespace fl_text {
@@ -42,7 +49,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_text::FontType SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_text::FontType ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_text::FontTypeTI; }
     FontType(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_text::FontType & GetSelf();
 public:

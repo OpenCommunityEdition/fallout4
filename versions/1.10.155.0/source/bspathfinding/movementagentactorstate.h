@@ -68,4 +68,9 @@ private:
 #endif
     BSReadWriteLock Lock;  // 0x68
     MovementAgentActorState::FACE_TARGET_PRIORITY ePriority;  // 0x70
+#ifdef BETAVERSION
+private:
+    void CreateDebugGeometry();
+    void ClearDebugGeometry();
+#endif
 };

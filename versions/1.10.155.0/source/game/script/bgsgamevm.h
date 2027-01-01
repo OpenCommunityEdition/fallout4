@@ -220,9 +220,9 @@ private:
     GameScript::FragmentSystem kFragmentSystem;
     GameScript::Profiler kProfiler;
     GameScript::SavePatcher kSavePatcher;
-    BSSpinLock kFreezeLock;
+    mutable BSSpinLock kFreezeLock;
     bool bFrozen;
-    BSSpinLock kVMTimeLock;
+    mutable BSSpinLock kVMTimeLock;
     unsigned int uiCurrentTime;
     unsigned int uiCurrentMenuModeTime;
     unsigned int uiCurrentGameTime;

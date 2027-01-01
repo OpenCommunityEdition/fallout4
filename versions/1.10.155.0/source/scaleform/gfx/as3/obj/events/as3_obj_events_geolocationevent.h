@@ -17,6 +17,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_events {
+
+extern const Scaleform::GFx::AS3::TypeInfo GeolocationEventTI;
+extern const Scaleform::GFx::AS3::ClassInfo GeolocationEventCI;
+
+}  // namespace fl_events
+
 namespace Instances {
 
 namespace fl_events {
@@ -47,7 +54,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_events::GeolocationEvent ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_events::GeolocationEvent TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_events::GeolocationEvent;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_events::GeolocationEventTI; }
 protected:
     GeolocationEvent(Scaleform::GFx::AS3::InstanceTraits::Traits &);
 public:
@@ -151,7 +158,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_events::GeolocationEvent SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_events::GeolocationEvent ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_events::GeolocationEventTI; }
     GeolocationEvent(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_events::GeolocationEvent & GetSelf();
 public:

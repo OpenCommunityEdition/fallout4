@@ -18,6 +18,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_events {
+
+extern const Scaleform::GFx::AS3::TypeInfo NetStatusEventTI;
+extern const Scaleform::GFx::AS3::ClassInfo NetStatusEventCI;
+
+}  // namespace fl_events
+
 namespace Instances {
 
 namespace fl_events {
@@ -34,7 +41,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_events::NetStatusEvent ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_events::NetStatusEvent TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_events::NetStatusEvent;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_events::NetStatusEventTI; }
 protected:
     NetStatusEvent(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual void AS3Constructor(unsigned int, const Scaleform::GFx::AS3::Value *);
@@ -108,7 +115,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_events::NetStatusEvent SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_events::NetStatusEvent ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_events::NetStatusEventTI; }
     NetStatusEvent(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_events::NetStatusEvent & GetSelf();
 public:

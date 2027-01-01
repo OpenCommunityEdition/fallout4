@@ -17,6 +17,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_gfx {
+
+extern const Scaleform::GFx::AS3::TypeInfo MouseEventExTI;
+extern const Scaleform::GFx::AS3::ClassInfo MouseEventExCI;
+
+}  // namespace fl_gfx
+
 namespace Instances {
 
 namespace fl_gfx {
@@ -27,7 +34,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_gfx::MouseEventEx ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_gfx::MouseEventEx TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_gfx::MouseEventEx;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_gfx::MouseEventExTI; }
 protected:
     MouseEventEx(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual Scaleform::GFx::AS3::Object * GetEventClass() const;
@@ -94,7 +101,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_gfx::MouseEventEx SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_gfx::MouseEventEx ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_gfx::MouseEventExTI; }
     MouseEventEx(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_gfx::MouseEventEx & GetSelf();
 public:

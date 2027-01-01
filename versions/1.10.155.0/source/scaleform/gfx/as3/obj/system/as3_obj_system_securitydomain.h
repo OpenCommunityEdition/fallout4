@@ -16,6 +16,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_system {
+
+extern const Scaleform::GFx::AS3::TypeInfo SecurityDomainTI;
+extern const Scaleform::GFx::AS3::ClassInfo SecurityDomainCI;
+
+}  // namespace fl_system
+
 namespace Instances {
 
 namespace fl_system {
@@ -26,7 +33,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_system::SecurityDomain ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_system::SecurityDomain TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_system::SecurityDomain;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_system::SecurityDomainTI; }
 protected:
     SecurityDomain(Scaleform::GFx::AS3::InstanceTraits::Traits &);
 };
@@ -87,7 +94,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_system::SecurityDomain SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_system::SecurityDomain ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_system::SecurityDomainTI; }
     SecurityDomain(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_system::SecurityDomain & GetSelf();
 public:

@@ -153,13 +153,30 @@ public:
     unsigned int QDepthPassIndex() const { return uiDepthPassIndex; }
     void SetDepthPassIndex(unsigned int auiIndex) { uiDepthPassIndex = auiIndex; }
     void GetDebugStats(unsigned int & auiGeom, unsigned int & auiTri, unsigned int & auiPass, unsigned int & auiPassTri, unsigned int & auiMemory) {
+#ifdef BETAVERSION
+        auiGeom = Stats.uiTotalGeometry;
+        auiTri = Stats.uiTotalTriangles;
+        auiPass = Stats.uiTotalPasses;
+        auiPassTri = Stats.uiTotalPassTriangles;
+        auiMemory = Stats.uiQueueMemory;
+#else
         auiGeom = 0;
         auiTri = 0;
         auiPass = 0;
         auiPassTri = 0;
         auiMemory = 0;
+#endif
     }
+#ifdef BETAVERSION
+    void GetGroupDebugStats(unsigned int & auiSkinnedTri, unsigned int & auiTreeTri, unsigned int & auiBlendedTri, unsigned int & auiDistantLODTri) {
+        auiSkinnedTri = Stats.uiSkinnedTriangles;
+        auiTreeTri = Stats.uiTreeTriangles;
+        auiBlendedTri = Stats.uiBlendedTriangles;
+        auiDistantLODTri = Stats.uiDistantLODTriangles;
+    }
+#else
     void GetGroupDebugStats(unsigned int & auiSkinnedTri, unsigned int & auiTreeTri, unsigned int & auiBlendedTri, unsigned int & auiDistantLODTri);
+#endif
     void GetFadeNodeDebugStats(const BSFadeNode *, unsigned int &, unsigned int &);
     void SetEyePosition(const NiPoint3 & aPosition) {
         kEyePosition.x = aPosition.x;
@@ -217,5 +234,19 @@ protected:
 #ifdef BETAVERSION
     BSTHashMap<NiAVObject *, bool, BSTDefaultScatterTable> kRegisterMap;
     BSSpinLock BSCPRegisterCrit;
+#endif
+#ifdef BETAVERSION
+public:
+    BSShaderAccumulator::DebugStats &GetStats();
+    void IncrementTotalGeometry(BSShaderAccumulator::DebugStats &arStats);
+    void IncrementTotalPasses(BSShaderAccumulator::DebugStats &arStats);
+    void AddTotalTriangles(BSShaderAccumulator::DebugStats &arStats, unsigned int auiCount);
+    void AddTotalPassTriangles(BSShaderAccumulator::DebugStats &arStats, unsigned int auiCount);
+    void AddQueueMemory(BSShaderAccumulator::DebugStats &arStats, unsigned int auiQueue);
+    void AddSkinnedTriangles(BSShaderAccumulator::DebugStats &arStats, unsigned int auiCount);
+    void AddTreeTriangles(BSShaderAccumulator::DebugStats &arStats, unsigned int auiCount);
+    void AddBlendedTriangles(BSShaderAccumulator::DebugStats &arStats, unsigned int auiCount);
+    void AddDistantLODTriangles(BSShaderAccumulator::DebugStats &arStats, unsigned int auiCount);
+    void SetFadeNodeDebugStats(BSShaderAccumulator::DebugStats &arStats, const BSFadeNode *apFadeNode, unsigned int auiFadeNodeTri);
 #endif
 };

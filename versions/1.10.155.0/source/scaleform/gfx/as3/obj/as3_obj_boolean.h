@@ -16,6 +16,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl {
+
+extern const Scaleform::GFx::AS3::TypeInfo BooleanTI;
+extern const Scaleform::GFx::AS3::ClassInfo BooleanCI;
+
+}  // namespace fl
+
 namespace InstanceTraits {
 
 namespace fl {
@@ -67,7 +74,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl::Boolean SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl::Boolean ClassType;
 private:
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl::BooleanTI; }
     Boolean(Scaleform::GFx::AS3::ClassTraits::Traits &);
 public:
     virtual void InitPrototype(Scaleform::GFx::AS3::Object &) const;

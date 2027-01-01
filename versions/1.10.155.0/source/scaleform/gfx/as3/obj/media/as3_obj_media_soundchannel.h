@@ -15,6 +15,13 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_media {
+
+extern const Scaleform::GFx::AS3::TypeInfo SoundChannelTI;
+extern const Scaleform::GFx::AS3::ClassInfo SoundChannelCI;
+
+}  // namespace fl_media
+
 namespace Instances {
 
 namespace fl_media {
@@ -33,7 +40,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_media::SoundChannel ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_media::SoundChannel TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_media::SoundChannel;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_media::SoundChannelTI; }
 protected:
     SoundChannel(Scaleform::GFx::AS3::InstanceTraits::Traits &);
 public:
